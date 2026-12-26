@@ -19,6 +19,7 @@ import base
 import informativos_tjsc as I
 import regras as R
 import regras_tj as J
+import reprocessar
 import reler_tjsc
 import tjsc
 import base
@@ -348,6 +349,24 @@ class Superiores(unittest.TestCase):
             for some in ("0700001", "0719392", "u-1", "J.D.D.J", "A. B. C"):
                 self.assertNotIn(some, str({k: v for k, v in r.items() if k != "chave"}))
         self.assertNotIn("segredo", str(aberto))
+
+    def test_segredo_esconde_na_duvida(self):
+        h = R.esconder_em_segredo
+        for texto, sobra in (
+                ("prisão preventiva de (i) Zuleicson Fictoni da Silva e (ii) Bellarmina Fictoni", "prisão preventiva de (i) [nome omitido] e (ii) [nome omitido]"),
+                ("conduta do Governador do Distrito Federal, ZULEICSON FICTONI. 2. Manutenção da prisão.", "conduta do Governador do Distrito Federal, [nome omitido]. 2. Manutenção da prisão."),
+                ("a prisão temporária de felipe fictoni vorlando em prisão preventiva", "a prisão temporária de [nome omitido] em prisão preventiva"),
+                ("denúncia contra RAMOS [nome omitido], [nome omitido] da Silva e [nome omitido] (Pastor Zuleicson)", "denúncia contra [nome omitido], [nome omitido] e [nome omitido] ([nome omitido])"),
+                ("participação de ZULEICSON FICTONIem organização criminosa", "participação de [nome omitido] em organização criminosa")):
+            self.assertEqual(h(texto), sobra)
+            self.assertEqual(h(sobra), sobra)
+        fica = "Rel. Min. Teori Zavascki, Segunda Turma. Voto do Ministro Gilmar Mendes. Poder Judiciário do Rio de Janeiro. DISCURSO DE ÓDIO. [nome omitido] (Deputado Federal)"
+        self.assertEqual(h(fica), fica)
+        self.assertEqual(h("interposto por Klebérson [parte]", "[parte]"), "interposto por [parte]")
+
+    def test_reaplicar_as_regras_no_segredo(self):
+        e = "Agravo regimental. Prisão de Zuleicson Fictoni mantida. Agravo desprovido."
+        self.assertNotIn("Zuleicson", reprocessar.refazer("STF", "Pet", "", e, None, "", "", "Pet em segredo de justiça")[0])
 
     def test_segredo_troca_a_copia_com_numero(self):
         con = base.abrir(":memory:")

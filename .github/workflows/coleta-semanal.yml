@@ -43,6 +43,8 @@ jobs:
       - run: for t in STF STJ TJSC TJSC-novo; do coleta/estado.sh baixar $t; done   # TJSC-novo só existe depois da primeira coleta
       - name: Aplicar as regras atuais às bases
         run: ls dados/bases/*.sqlite | xargs -P3 -I{} python3 coleta/reprocessar.py {}
+      # a base guardada é pública: troca a cópia pela que já tem os nomes escondidos pela regra atual
+      - run: coleta/estado.sh enviar STF
       - name: Súmulas, temas repetitivos e teses do STF
         run: |
           sudo apt-get install -y -q poppler-utils >/dev/null
