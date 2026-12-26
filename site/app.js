@@ -1,7 +1,7 @@
 import { destaques, numeroDoProcesso } from "./nucleo/busca.js";
 import { buscador } from "./base.js";
 import { CONFIG, RESULTADOS } from "./config.js";
-import { num, dataBr, esc, perguntaIa, tribunalDoNumero } from "./formatar.js";
+import { num, dataBr, esc, paginaTema, perguntaIa, tribunalDoNumero } from "./formatar.js";
 import { $, recado, barraPlacar, faixa, aceitosEm, graficoAnos, itemAcordao, atosDoAcordao, abrirIa, gradeAreas, listaTemas, listaTribunais, nomeDaEscolha, padroes, ondeProcurou, quantosAcordaos, NOTA_PLACAR } from "./pecas.js";
 import { ligarSugestoes, temaDaPesquisa, tesesDaPesquisa, corrigir, palavrasConhecidas, assuntoDeTrabalho } from "./sugestoes.js";
 import { ligarTrecho, ehTrecho } from "./colar.js";
@@ -116,7 +116,7 @@ function escolherAno(a) { const { de, ate, ...f } = estado.filtros; estado.filtr
 function desenharTema(r, n) {
   const t = temaDaPesquisa(estado.q, temas), resumo = (x) => (x.length > 260 ? x.slice(0, 240).replace(/\s+\S*$/, "") + "\u00a0…" : x);
   const caixa = (l) => { const slug = t?.slug ?? l[0]?.slug, tema = t ?? temas.find((x) => x.slug === slug);
-    $("temaPronto").innerHTML = !tema ? "" : `<section class="tema-pronto" data-area="${esc(tema.area)}">${l.map((x) => `<h2>${esc(x.nome)}</h2><p>${esc(resumo(x.texto))}</p>`).join("") || `<h2>${esc(tema.titulo)}</h2>`}<a href="tema.html?t=${esc(slug)}">${l.length ? "Ver o tema completo" : "Ver o tema pronto"}</a></section>`; };
+    $("temaPronto").innerHTML = !tema ? "" : `<section class="tema-pronto" data-area="${esc(tema.area)}">${l.map((x) => `<h2>${esc(x.nome)}</h2><p>${esc(resumo(x.texto))}</p>`).join("") || `<h2>${esc(tema.titulo)}</h2>`}<a href="${paginaTema(esc(slug))}">${l.length ? "Ver o tema completo" : "Ver o tema pronto"}</a></section>`; };
   caixa([]); return () => r.total && teses().then((l) => { const achou = tesesDaPesquisa(r.consulta.grupos, l); if (n === vez && achou.length) caixa(achou); }).catch(() => {}); // sem a lista de teses, fica só o tema
 }
 $("placar").addEventListener("click", (e) => { const b = e.target.closest("[data-resultado]"); if (!b) return;

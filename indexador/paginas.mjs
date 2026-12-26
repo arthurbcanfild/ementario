@@ -1,6 +1,6 @@
-// Prepara as páginas para publicar: cartão do link (WhatsApp, redes, buscadores) e um endereço próprio para cada tema.
+// Prepara as páginas para publicar: cartão do link (WhatsApp, redes, buscadores), um endereço próprio para cada tema, com o resumo já escrito, e o mapa do site.
 import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url";
-import { CONFIG } from "../site/config.js"; import { esc } from "../site/formatar.js";
+import { CONFIG } from "../site/config.js"; import { esc, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { temasPorArea } from "../site/pecas.js";
 
 const titulo = (h) => /<title>([^<]*)<\/title>/.exec(h)[1], descricao = (h) => /<meta name="description" content="([^"]*)">/.exec(h)?.[1] ?? "";
 export function comCartao(html, arquivo) {
@@ -15,12 +15,35 @@ export const paginaDoTema = (modelo, t) => modelo.replace('<html lang="pt-BR">',
   .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(t.titulo)} | ${CONFIG.nome}</title>`)
   .replace(/(<meta name="description" content=")[^"]*/, (_, a) => `${a}${esc(t.pergunta)} Veja o resumo, os números por ano e decisões dos dois lados, com link oficial.`);
 
+// O buscador lê o HTML antes de rodar o JavaScript, e às vezes só ele: título, pergunta e resumo já vão escritos. A página troca pelo mesmo texto quando abre.
+const trocar = (html, de, para) => { if (html.split(de).length !== 2) throw new Error(`a página mudou e a montagem não achou: ${de}`); return html.replace(de, () => para); };
+export function comResumo(html, T) {
+  return [['<body>', `<body data-area="${esc(T.area)}">`], ['id="titulo"></h1>', `id="titulo">${esc(T.titulo)}</h1>`], ['id="pergunta"></p>', `id="pergunta">${esc(T.pergunta)}</p>`],
+    // o que fica acima do resumo já vem à vista, para o texto não pular
+    ['id="area" hidden', 'id="area"'], ['id="compartilhar" hidden', 'id="compartilhar"'], ['aria-label="Partes desta página" hidden', 'aria-label="Partes desta página"'],
+    ['<div id="carregando" class="carregando" role="status">', '<div id="carregando" class="carregando" role="status" hidden>'], ['<div id="tudo" hidden>', '<div id="tudo" class="so-resumo">'],
+    ['<section id="resumo"></section>', `<section id="resumo">${resumoDoTema(T)}</section>`]].reduce((h, [de, para]) => trocar(h, de, para), html);
+}
+export const comTemas = (html, temas) => trocar(html, '<div id="temas"><p class="carregando">Carregando…</p></div>', `<div id="temas">${temasPorArea(temas)}</div>`);
+// Mapa do site: a lista que se entrega ao Google. `paginas`: [arquivo, data da última mudança ou ""]
+export const mapaDoSite = (paginas) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map(([f, dia]) => `<url><loc>${esc(CONFIG.endereco + f)}</loc>${dia ? `<lastmod>${dia}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
+const semBuscador = (html) => html.replace("</head>", '<meta name="robots" content="noindex">\n</head>'); // pasta da pessoa e molde dos temas: vazios para quem chega pelo Google
+const provaDoGoogle = (html) => (CONFIG.google ? html.replace("</head>", `<meta name="google-site-verification" content="${esc(CONFIG.google)}">\n</head>`) : html);
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const pasta = process.argv[2] ?? "dados/pronto", ler = (f) => fs.readFileSync(path.join(pasta, f), "utf8"), gravar = (f, h) => fs.writeFileSync(path.join(pasta, f), h);
   const modelo = ler("tema.html"), { temas } = JSON.parse(ler("dados/entendimentos/indice.json"));
-  for (const t of temas) gravar(`tema-${t.slug}.html`, comCartao(paginaDoTema(modelo, t), `tema-${t.slug}.html`));
-  for (const f of ["index.html", "entendimentos.html", "pasta.html", "tema.html", "cobertura.html", "sobre.html"]) gravar(f, comCartao(ler(f), f));
+  const mapa = [], dias = [];
+  for (const t of temas) {
+    const f = paginaTema(t.slug), T = JSON.parse(ler(`dados/entendimentos/${t.slug}.json`)); gravar(f, comCartao(comResumo(paginaDoTema(modelo, t), T), f));
+    mapa.push([f, T.atualizado]); dias.push(T.atualizado);
+  }
+  const ultimo = dias.filter(Boolean).sort().at(-1) ?? "";
+  gravar("index.html", provaDoGoogle(comCartao(ler("index.html"), "index.html"))); gravar("entendimentos.html", comCartao(comTemas(ler("entendimentos.html"), temas), "entendimentos.html"));
+  for (const f of ["cobertura.html", "sobre.html"]) gravar(f, comCartao(ler(f), f));
+  for (const f of ["pasta.html", "tema.html"]) gravar(f, semBuscador(comCartao(ler(f), f)));
+  gravar("sitemap.xml", mapaDoSite([["", ultimo], ["entendimentos.html", ultimo], ["cobertura.html", ultimo], ["sobre.html", ""], ...mapa]));
   // a hospedagem mostra esta página em qualquer endereço que não existe: os links precisam partir da raiz do site
   gravar("404.html", ler("404.html").replace("<head>", `<head>\n<base href="${new URL(CONFIG.endereco).pathname}">`));
-  console.log(`páginas: ${temas.length} temas com endereço próprio`);
+  console.log(`páginas: ${temas.length} temas com endereço próprio e ${mapa.length + 4} endereços no mapa do site`);
 }

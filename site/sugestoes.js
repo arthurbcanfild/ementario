@@ -2,7 +2,7 @@
 import { semAcento, radical, tokens, VAZIAS } from "./nucleo/texto.js";
 import { FALA } from "./nucleo/busca.js";
 import { GRUPOS } from "./nucleo/sinonimos.js";
-import { esc, num } from "./formatar.js";
+import { esc, num, paginaTema } from "./formatar.js";
 
 const palavras = (t) => semAcento(t).split(/[^a-z0-9]+/).filter(Boolean);
 const TERMOS = [...new Set(GRUPOS.flat().map((x) => x.trim()).filter((x) => x.includes(" ") || x.length > 8))].map((t) => [t, palavras(t)]);
@@ -84,7 +84,7 @@ export function ligarSugestoes(campo, caixa, temas, pesquisar) {
     const s = sugerir(campo.value, temas()); if (!s.temas.length && !s.termos.length) return fechar();
     let i = 0;
     caixa.innerHTML = s.termos.map((t) => `<a role="option" id="sug${i++}" href="?q=${encodeURIComponent(t)}" data-q="${esc(t)}">${esc(t)}</a>`).join("") +
-      s.temas.map((t) => `<a role="option" id="sug${i++}" class="tema" data-area="${esc(t.area)}" href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b><small>Tema pronto, ${num(t.total)} acórdãos</small></a>`).join("");
+      s.temas.map((t) => `<a role="option" id="sug${i++}" class="tema" data-area="${esc(t.area)}" href="${paginaTema(esc(t.slug))}"><b>${esc(t.titulo)}</b><small>Tema pronto, ${num(t.total)} acórdãos</small></a>`).join("");
     opcoes = [...caixa.children]; caixa.hidden = false; campo.setAttribute("aria-expanded", "true"); marcar(-1);
   };
   campo.addEventListener("input", abrir);
