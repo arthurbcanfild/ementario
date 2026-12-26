@@ -39,7 +39,7 @@ jobs:
         run: |
           tam=$(du -sm dados/publicar | cut -f1); echo "Índice de $TRIBUNAIS: $tam MB" | tee -a "$GITHUB_STEP_SUMMARY"
           node -e 'for (const t of JSON.parse(require("fs").readFileSync("dados/publicar/cobertura.json")).tribunais) console.log(`- ${t.sigla}: ${t.n} acórdãos, de ${t.de} a ${t.ate}`)' | tee -a "$GITHUB_STEP_SUMMARY"
-          [ "$tam" -lt 1000 ] || { echo "::error::Passou de 1 GB. Divida em mais repositórios."; exit 1; }
+          [ "$tam" -lt 930 ] || { echo "::error::$tam MB: a hospedagem já recusou 983. Divida em mais repositórios."; exit 1; }
           echo '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Dados do Ementário</title><p>Aqui ficam só os arquivos de dados. <a href="https://arthurbcanfild.github.io/projeto-jurisprudencia/">Abrir a pesquisa</a></p>' > dados/publicar/index.html
       - uses: actions/upload-pages-artifact@v3
         with: { path: dados/publicar }

@@ -13,6 +13,7 @@ Atualizado em 26/12/2026.
 - **STF na pesquisa:** 50.067 acórdãos do plenário e das turmas, 49 MB no site principal. Os placares e resumos de Entendimentos continuam só com STJ e TJSC, porque foram escritos com esses dois.
 - **TST na pesquisa:** 742.256 acórdãos, uma base por ano, atrás do botão "Mais tribunais". Os cinco anos juntos passaram de 1 GB: 2023 a 2026 ficam no `jurisprudencia-dados-2` e 2022, no `jurisprudencia-dados-6`.
 - **TJDFT na pesquisa e nos Entendimentos:** 540.148 acórdãos, de 21/01/2022 a 17/12/2026, atrás de "Mais tribunais" e de "Ver outros estados". Moram em duas partes: 2022 e 2023 no `jurisprudencia-dados-4` (265 MB, junto com o TJSC novo) e de 2024 em diante no `jurisprudencia-dados-7` (690 MB). Destes, 53.534 correm em segredo: entram só com a ementa que o tribunal publica, sem número, sem link e com os nomes escondidos.
+- **TJPR na pesquisa:** 1.430.553 acórdãos, atrás de "Mais tribunais" e de "Ver outros estados". Moram em três partes: 2026 no `jurisprudencia-dados-8`, 2023 e 2024 no `-9`, 2021, 2022 e 2025 no `-10`. O 2025 saiu do `-8` porque, junto com 2026, deu 983 MB e a hospedagem recusou.
 - **BPC/LOAS nos Entendimentos:** o primeiro tema com os TRFs. São 6.610 acórdãos: STJ 35, TRF2 2.421 e TRF6 4.154. Uma linha por tribunal, com quantidade, percentual aceito e o que ele decide; antes dela, o que o STF e o STJ já fixaram. O resumo saiu da leitura de 63 ementas inteiras (20 do STJ, 21 do TRF2 e 22 do TRF6). Mandado de segurança pela demora do INSS, devolução de valores e aposentadoria rural ficam de fora da conta.
 - **Entendimentos do TST:** 22 temas na área Trabalhista, só com o TST (`"tribunais": ["TST"]`), sobre os 742.256 acórdãos.
   - Uma ementa do TST julga vários assuntos, cada um com título e conclusão próprios. `indexador/tst.mjs` separa o trecho do assunto do tema, e dali saem o resultado e quem recorreu. O resultado do assunto difere do resultado do recurso inteiro em 8% a 30% dos acórdãos, conforme o tema.
@@ -102,7 +103,7 @@ Busca por significado com modelo pequeno e gratuito: testada e descartada. Acert
 
 | Hospedagem | Preço | Limite |
 |---|---|---|
-| **GitHub Pages** (escolhida) | R$ 0 | 1 GB por site e 100 GB de tráfego por mês; exige repositório público |
+| **GitHub Pages** (escolhida) | R$ 0 | 1 GB por site e 100 GB de tráfego por mês; exige repositório público. Na prática, aceitou 870 MB e recusou 983 MB (medidos com `du -sm`); a montagem para em 930 |
 | Cloudflare Pages | US$ 0 | Exige criar conta. Até 25 MB por arquivo e [não entrega pedaços de arquivo](https://developers.cloudflare.com/pages/configuration/serving-pages/), de que a busca depende: seria preciso refazer o índice em arquivos pequenos |
 | Cloudflare R2 | US$ 0 até 10 GB; depois US$ 0,015 por GB ao mês (US$ 0,0185 para contas novas a partir de 01/01/2027) | Exige criar conta. 20 GB custariam cerca de US$ 0,19 ao mês, além das leituras acima de 10 milhões por mês |
 | Hugging Face | US$ 0, sem garantia de espaço público | Exige criar conta. Leitura em pedaços não testada |
@@ -229,7 +230,7 @@ Testes feitos em 26/12/2026.
 | TJCE | O endereço da pesquisa leva ao portal geral do e-SAJ. Falta achar o endereço novo. |
 | TJRR | A página abre. Contagem não feita. |
 | TJDFT | Publicado em 26/12/2026 (`coleta/tjdft.py`), inteiro: 540.148 acórdãos em cinco anos, com as turmas recursais, em duas partes (`jurisprudencia-dados-4` e `-7`). Do total, 53.534 estão marcados pelo site como segredo de justiça: o tribunal publica só a ementa, e eles entram sem o número e sem o link, por decisão do dono do projeto (`regras.sob_segredo`; vale também para os 181 do STF sob sigilo). API aberta, com ementa, decisão e link oficial. |
-| TJPR | Em coleta (`coleta/tjpr.py`), inteiro, com as turmas recursais, uma base por ano: cerca de 1,2 milhão do tribunal e mais uns 250 mil das turmas em cinco anos. O site marca segredo de justiça em quase um quarto; deles sai só a ementa, sem número nem link. A pesquisa junta sentenças da Corte Interamericana, que não entram. |
+| TJPR | Coletado (`coleta/tjpr.py`), inteiro, com as turmas recursais, uma base por ano: 1.430.553 acórdãos, de 27/12/2021 a 17/12/2026. O site marca segredo de justiça em cerca de 13%; deles sai só a ementa, com os nomes escondidos, sem número nem link. A pesquisa junta sentenças da Corte Interamericana, que não entram. Os resumos dos temas ainda não têm o texto do TJPR. |
 | TJBA | Em coleta (`coleta/tjba.py`), inteiro, com as turmas recursais, uma base por ano: cerca de 200 a 260 mil por ano. O site não informa a data do julgamento: `julgado` fica vazio e `publicado` traz a da publicação. O cabeçalho com os nomes das partes sai, e eles são apagados do resto do texto. O site não marca segredo de justiça; quando as partes vêm só por iniciais, o acórdão entra sem número nem link. |
 | TJMG, TJGO, TJSE, TJAP, TJMA | Captcha. |
 | TJRS, TJPE, TJMS, TJAC, TJAL, TJAM, TJPI, TJES, TJPB, TJRN, TJRO, TJMT | Recusam a conexão a partir da nuvem. |

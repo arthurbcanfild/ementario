@@ -68,9 +68,9 @@ jobs:
       - run: "[ ! -d dados/pronto/dados/TJSC-novo ] || node indexador/mudar.mjs dados/pronto/dados TJSC-novo https://arthurbcanfild.github.io/jurisprudencia-dados-4/"
       - name: Conferir o tamanho
         run: |
-          mb=$(du -sm dados/pronto | cut -f1); echo "site inteiro: $mb MB (limite da hospedagem gratuita: 1000)" | tee -a "$GITHUB_STEP_SUMMARY"
-          [ "$mb" -lt 1000 ] || { echo "::error::O site passou de 1000 MB. Leve um tribunal para um repositório de dados (ver ANDAMENTO.md)."; exit 1; }
-          [ "$mb" -lt 900 ] || echo "::warning::O site está com $mb MB, perto do limite de 1000."
+          mb=$(du -sm dados/pronto | cut -f1); echo "site inteiro: $mb MB (a hospedagem gratuita já recusou 983)" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$mb" -lt 930 ] || { echo "::error::O site está com $mb MB, e a hospedagem já recusou 983. Leve um tribunal para um repositório de dados (ver ANDAMENTO.md)."; exit 1; }
+          [ "$mb" -lt 850 ] || echo "::warning::O site está com $mb MB, perto do limite de 930."
       # Só publica a partir da main e com o contato de remoção preenchido em site/config.js.
       - id: pode
         if: github.ref == 'refs/heads/main'
