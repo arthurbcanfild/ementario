@@ -13,7 +13,8 @@ const QUEM = [null, "defesa", "mp", "autor", "reu"], LADO = ["favor", "contra", 
 const CITA = /\[([A-Z0-9]+-[\w-]+)\]/g, FORA = /\b(?:AgRg|AgInt|AREsp|REsp|RHC|HC|EDcl|EREsp|RE|ARE|RMS|RR|AIRR|RRAg|ROT)\b[^.;]{0,20}\d/;
 const b = abrirIndice(PUB), cob = await b.cobertura(); let ruim = 0;
 for (const slug of process.argv.slice(2)) {
-  const tema = temas.find((t) => t.slug === slug), arq = path.join("temas/notas", `${slug}.json`), n = JSON.parse(fs.readFileSync(arq)), erros = [], { docs } = await acharTema(b, tema, n.notas), { partes, faltou } = await partesDeFora(b.web ? { tribunais: cob.tribunais.filter((x) => outroEstado(x.sigla)) } : cob, tema), porId = new Map([...docs, ...partes.flatMap((p) => p.docs)].map((d) => [d.uid, d]));
+  const tema = temas.find((t) => t.slug === slug), arq = path.join("temas/notas", `${slug}.json`), n = JSON.parse(fs.readFileSync(arq)), erros = [], { docs } = await acharTema(b, tema, n.notas), { partes: deLonge, faltou } = await partesDeFora(b.web ? { tribunais: cob.tribunais.filter((x) => outroEstado(x.sigla)) } : cob, tema),
+    partes = b.web ? deLonge.map((p) => ({ ...p, linhas: p.linhas.filter(([t]) => outroEstado(t)) })) : deLonge, porId = new Map([...docs, ...partes.flatMap((p) => p.docs)].map((d) => [d.uid, d]));
   // tribunal guardado em outro repositório que ainda não publicou este tema: as notas dele esperam, não reprovam
   // ou que publicou antes de esta nota existir
   const espera = new Set(faltou), conhece = new Set(partes.flatMap((p) => p.lidos ?? Object.keys(n.notas))), deLa = new Set(partes.flatMap((p) => p.linhas.map((x) => x[0]))), adiar = (uid) => { const t = uid.split("-")[0]; return !porId.has(uid) && (espera.has(t) || (deLa.has(t) && !conhece.has(uid)) || !cob.tribunais.some((x) => x.sigla === t)); }; let adiadas = 0;

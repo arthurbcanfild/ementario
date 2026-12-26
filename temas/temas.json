@@ -946,7 +946,8 @@
    709,
    1126,
    1320,
-   1347
+   1347,
+   1440
   ],
   "vigiar": "falta (?:grave|disciplinar)",
   "stf": {
@@ -1875,6 +1876,7 @@
  {
   "slug": "juros-abusivos",
   "enunciados": [427],
+  "orientacoes": {"procon-sp": [3]},
   "titulo": "Juros abusivos em empréstimo",
   "area": "Bancário",
   "pergunta": "Quando os juros de um empréstimo são altos demais e o juiz manda baixar?",
@@ -2165,6 +2167,7 @@
  {
   "slug": "plano-de-saude-cobertura",
   "enunciados": [2316, 2305, 2308, 2285],
+  "orientacoes": {"cnj-saude": [144, 24, 169, 36, 170, 20]},
   "titulo": "Plano de saúde que nega tratamento",
   "area": "Saúde",
   "pergunta": "O plano pode recusar o tratamento que o médico pediu?",
@@ -2263,6 +2266,7 @@
  {
   "slug": "plano-de-saude-reajuste",
   "enunciados": [2310, 2289, 2303],
+  "orientacoes": {"cnj-saude": [35]},
   "titulo": "Aumento da mensalidade do plano de saúde",
   "area": "Saúde",
   "pergunta": "Quando o aumento do plano de saúde é abusivo?",
@@ -2336,6 +2340,7 @@
  {
   "slug": "erro-medico",
   "enunciados": [416, 2299, 362],
+  "orientacoes": {"cnj-saude": [66]},
   "titulo": "Erro médico e de hospital",
   "area": "Saúde",
   "pergunta": "Quando o médico ou o hospital precisa indenizar o paciente?",
@@ -2407,6 +2412,7 @@
  {
   "slug": "fornecimento-de-medicamento",
   "enunciados": [2282, 2315, 2291, 2296, 2327],
+  "orientacoes": {"cnj-saude": [132, 131, 127, 161, 153, 134]},
   "titulo": "Remédio e tratamento pelo SUS",
   "area": "Saúde",
   "pergunta": "Quando o poder público é obrigado a fornecer o remédio?",
@@ -6672,6 +6678,7 @@
  {
   "slug": "superendividamento",
   "enunciados": [1786, 923],
+  "orientacoes": {"fonasuper": [1, 2, 3, 5, 7, 8, 16]},
   "titulo": "Superendividamento",
   "area": "Bancário",
   "pergunta": "Quem deve mais do que consegue pagar pode renegociar tudo na Justiça?",
@@ -6799,6 +6806,7 @@
  {
   "slug": "tratamento-de-autismo",
   "enunciados": [2290, 2300],
+  "orientacoes": {"cnj-saude": [99, 165, 139, 164, 142]},
   "titulo": "Plano de saúde e tratamento de autismo",
   "area": "Saúde",
   "pergunta": "O plano de saúde precisa pagar as terapias da criança com autismo?",

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { quemCriminal, quemCivel, donoDoRecurso } from "../site/nucleo/quem.js";
 import { doAssunto, secoes } from "../indexador/tst.mjs";
-import { orientacoesDoTema, mudancas, vigiados, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades } from "../indexador/temas.mjs";
+import { orientacoesDoTema, fontesDoQuadro, mudancas, vigiados, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades } from "../indexador/temas.mjs";
 
 const temas = JSON.parse(fs.readFileSync("temas/temas.json"));
 
@@ -164,5 +164,9 @@ test("outras orientações: nome, texto e link; o cancelado não entra calado", 
   const cjf = { fonte: "https://x/", itens: { 5: { jornada: "I Jornada de Direito Civil", numero: "37", texto: "Texto." }, 6: { jornada: "J", numero: "1", texto: "Cancelado pelo En. 2." }, 7: { jornada: "J", numero: "2", texto: "", antiga: "Velho." } } };
   assert.deepEqual(orientacoesDoTema({ slug: "a", enunciados: [5] }, cjf), [{ nome: "Enunciado 37 da I Jornada de Direito Civil do CJF", texto: "Texto.", link: "https://x/5" }]);
   assert.deepEqual(orientacoesDoTema({ slug: "a" }, cjf), []);
+  const outras = { p: { nome: "Súmula {} do Procon", de: "Procon", link: "https://p/", atualizado: "2026-12-26", itens: { 3: { texto: "Juros." }, 4: { texto: "" } } } };
+  assert.deepEqual(orientacoesDoTema({ slug: "a", orientacoes: { p: [3] } }, cjf, outras), [{ nome: "Súmula 3 do Procon", texto: "Juros.", link: "https://p/" }]);
+  assert.deepEqual(fontesDoQuadro({ enunciados: [5], orientacoes: { p: [3] } }, { ...cjf, atualizado: "2026-12-25" }, outras), [["Conselho da Justiça Federal", "2026-12-25"], ["Procon", "2026-12-26"]]);
+  for (const o of [{ p: [4] }, { p: [9] }, { z: [1] }]) assert.throws(() => orientacoesDoTema({ slug: "a", orientacoes: o }, cjf, outras), /não vale mais/);
   for (const id of [6, 7, 8]) assert.throws(() => orientacoesDoTema({ slug: "a", enunciados: [id] }, cjf), /cadastro/);
 });
