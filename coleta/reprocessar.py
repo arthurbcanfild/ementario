@@ -15,6 +15,7 @@ import regras
 import regras_tj
 import superiores
 import tjdft
+import tjpr
 import tjsc
 import trf4
 
@@ -37,6 +38,8 @@ def refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado, proces
         return e, decisao, *trf4.classificar(e, decisao, orgao, classe, tribunal)
     if tribunal == "TJDFT":
         return e, decisao, *tjdft.classificar(e, decisao, orgao, classe)
+    if tribunal == "TJPR":
+        return e, decisao, *tjpr.classificar(e, decisao, orgao, classe)
     if tribunal in ("STF", "TST"):
         return e, decisao, *superiores.classificar(e, decisao, orgao, classe, tribunal)
     return e, decisao, regras_tj.materia(e, orgao, classe, tjsc.competencia(orgao)), regras_tj.resultado(e)

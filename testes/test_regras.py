@@ -21,6 +21,7 @@ import regras as R
 import regras_tj as J
 import reprocessar
 import reler_tjsc
+import tjpr
 import tjsc
 import base
 import coletor
@@ -329,6 +330,35 @@ class Superiores(unittest.TestCase):
         return tjdft.converter({"uuid": "u-1", "identificador": "123", "dataJulgamento": "2026-11-04T03:00:00.000Z", "dataPublicacao": None, "codigoClasseCnj": 198, "segredoJustica": False,
                                 "processo": "0700001-02.2025.8.07.0001", "nomeRelator": "ALVARO CIARLINI", "descricaoOrgaoJulgador": "2ª TURMA CÍVEL",
                                 "ementa": "APELAÇÃO CÍVEL. CONSUMIDOR. PLANO DE SAÚDE. NEGATIVA DE COBERTURA.", "decisao": "CONHECIDO. PROVIDO. UNÂNIME", **k})
+
+    def tjpr(self, segredo="Não", ementa="EMENTA: APELAÇÃO CÍVEL. PLANO DE SAÚDE. I. CASO EM EXAME1. Negativa de cobertura.", integra="Ante o exposto, voto no sentido de CONHECER e DAR PROVIMENTO ao recurso. É como voto."):
+        campos = "".join(f'<tr><td colspan="5"><b>{n}:</b> {v}</td></tr>' for n, v in (("Segredo de Justiça", segredo), ("Relator(a)", "substituto jose de tal e souza</br> <i>Desembargador</i>"),
+                         ("Órgão Julgador", "9ª Câmara Cível"), ("Data do Julgamento", "Fri Nov 06 00:00:00 BRT 2026"), ("Fonte/Data da Publicação", "Mon Nov 09 00:00:00 BRT 2026")))
+        return (f'DOCUMENTO 1</b><input name="idsSelecionadosImp" value="41001"><td><b>Processo:</b><div>0000001-02.2025.8.16.0001</div> (Acórdão)</td>{campos}'
+                f'<div id="ementa41001">{ementa}</div>' + (f"<b>Íntegra do Acórdão</b><div>{integra}</div>" if integra else ""))
+
+    def test_tjpr(self):
+        b = tjpr.blocos(self.tjpr())
+        self.assertEqual(list(b), ["41001"])
+        r, _ = tjpr.converter(b["41001"])
+        self.assertEqual((r["processo"], r["orgao"], r["relator"], r["julgado"], r["publicado"], r["resultado"], r["decisao"]),
+                         ("Apelação 0000001-02.2025.8.16.0001", "9ª Câmara Cível", "Jose de Tal e Souza", "2026-11-06", "2026-11-09", "aceitou", "voto no sentido de CONHECER e DAR PROVIMENTO ao recurso."))
+        self.assertEqual(r["ementa"], "APELAÇÃO CÍVEL. PLANO DE SAÚDE. I. CASO EM EXAME 1. Negativa de cobertura.")
+        self.assertEqual(r["link"], "https://portal.tjpr.jus.br/jurisprudencia/j/41001/Ac%C3%B3rd%C3%A3o-0000001-02.2025.8.16.0001")
+        turma = "Autos nº. 0000001-02.2025.8.16.0001 Recurso Inominado Cível n° 0000001-02.2025.8.16.0001 RecIno. Esta Turma resolve julgar pelo(a) Com Resolução do Mérito - Não-Provimento nos exatos termos do voto"
+        r, _ = tjpr.converter(self.tjpr(integra=turma))
+        self.assertEqual((r["classe"], r["resultado"]), ("Recurso Inominado Cível", "negou"))
+        self.assertEqual(tjpr.converter(self.tjpr(integra="Autos n.º 0000001-02.2025.8.16.0001 Recurso: 0000001-02.2025.8.16.0001 Classe Processual: Agravo de Instrumento Assunto Principal: Seguro"))[0]["classe"], "Agravo de Instrumento")
+        self.assertEqual(tjpr.converter(self.tjpr(integra=turma.replace("Não-", "Não- ")))[0]["resultado"], "negou")
+        self.assertEqual(tjpr.arrumar("a { color: #464feb;}tr th, tr td { border: 1px;}RECURSO INOMINADO."), "RECURSO INOMINADO.")
+        self.assertEqual(tjpr.converter("Caso: X Vs. Brasil (Sentença da Corte IDH)"), (None, "Corte Interamericana"))
+
+    def test_tjpr_segredo(self):
+        for marca in ("Sim", ""):  # sem a marca, na dúvida, vale como segredo
+            r, _ = tjpr.converter(self.tjpr(marca, "APELAÇÃO CÍVEL. GUARDA. Recurso de Zuleicson Fictoni nos autos 0000001-02.2025.8.16.0001.", ""))
+            self.assertEqual((r["processo"], r["link"], r["decisao"]), ("Apelação em segredo de justiça", "https://portal.tjpr.jus.br/jurisprudencia/", None))
+            for some in ("0000001", "41001", "Zuleicson"):
+                self.assertNotIn(some, str({k: v for k, v in r.items() if k != "chave"}))
 
     def test_tjdft(self):
         r, _ = self.tjdft()

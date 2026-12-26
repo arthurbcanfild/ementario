@@ -162,7 +162,8 @@ Testes feitos em 26/12/2026.
 | TJCE | O endereço da pesquisa leva ao portal geral do e-SAJ. Falta achar o endereço novo. |
 | TJRR | A página abre. Contagem não feita. |
 | TJDFT | Em coleta (`coleta/tjdft.py`), inteiro, com as turmas recursais: 540.067 acórdãos em cinco anos. Destes, 53.561 estão marcados pelo site como segredo de justiça: o tribunal publica só a ementa, e eles entram sem o número e sem o link, por decisão do dono do projeto (`regras.sob_segredo`; vale também para os 181 do STF sob sigilo). API aberta, com ementa, decisão e link oficial. |
-| TJBA, TJPR, TJSP | Respondem. Adiados para caber em 1 GB. Só o TJDFT tem cerca de 540 mil. |
+| TJPR | Em coleta (`coleta/tjpr.py`), inteiro, com as turmas recursais, uma base por ano: cerca de 1,2 milhão do tribunal e mais uns 250 mil das turmas em cinco anos. O site marca segredo de justiça em quase um quarto; deles sai só a ementa, sem número nem link. A pesquisa junta sentenças da Corte Interamericana, que não entram. |
+| TJBA | Responde, com serviço aberto e rápido (cerca de 200 a 260 mil por ano). Falta o coletor: a ementa começa com os nomes das partes e o site não informa a data do julgamento, só a da publicação. |
 | TJMG, TJGO, TJSE, TJAP, TJMA | Captcha. |
 | TJRS, TJPE, TJMS, TJAC, TJAL, TJAM, TJPI, TJES, TJPB, TJRN, TJRO, TJMT | Recusam a conexão a partir da nuvem. |
 
