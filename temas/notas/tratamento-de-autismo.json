@@ -1,0 +1,422 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-000883015": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O STJ manteve a ordem para o plano pagar as terapias de um paciente com autismo, inclusive equoterapia (com cavalos) e musicoterapia. É decisão de setembro de 2024.",
+   "trecho": "inclusive no que diz respeito especificamente à prescrição de equoterapia e musicoterapia"
+  },
+  "STJ-1432043": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O paciente queria que o plano pagasse as terapias feitas na escola e perdeu. O STJ disse que o plano só é obrigado a pagar atendimento na escola ou em casa se o contrato previr isso de forma expressa.",
+   "trecho": "não se estende, salvo previsão contratual expressa, ao ambiente escolar ou domiciliar"
+  },
+  "STJ-1507263": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. O STJ manteve o pagamento das terapias para autismo, incluído o método ABA, sem limite de sessões. A integração sensorial também entra, porque é uma técnica da terapia ocupacional.",
+   "trecho": "É devida a cobertura do tratamento multidisciplinar para TEA, incluindo o método ABA, com sessões ilimitadas"
+  },
+  "STJ-1526632": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. O STJ aplicou o Tema 1.295: é abusivo limitar o número de sessões das terapias indicadas para autismo. A regra vale mesmo que, na época da recusa, a norma da ANS fosse outra.",
+   "trecho": "é abusiva a limitação do número de sessões de terapia multidisciplinar prescritas a pacientes com Transtorno do Espectro Autista"
+  },
+  "STJ-000896609": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O paciente queria um assistente terapêutico pago pelo plano na escola e em casa e perdeu. Para o STJ, o plano não é obrigado a pagar esse acompanhamento quando feito por profissional do ensino.",
+   "trecho": "não se estende ao acompanhamento em ambiente escolar ou domiciliar realizado por profissional do ensino"
+  },
+  "STJ-929212": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O plano ganhou em parte. A musicoterapia deve ser paga, porque está na lista da ANS e tem apoio científico. A equoterapia não é obrigatória: falta a prova científica que a lei e o STF exigem. No caso, isso só vale a partir da publicação da decisão.",
+   "trecho": "Recurso parcialmente provido para afastar a obrigatoriedade de cobertura de equoterapia, mantida a cobertura de musicoterapia"
+  },
+  "STJ-000854992": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. Mesmo entendendo que a lista da ANS é, em regra, fechada, o STJ manteve que é abusivo recusar as terapias para autismo ou limitar o número de sessões.",
+   "trecho": "manteve o entendimento pela abusividade da recusa de cobertura e da limitação do número de sessões de terapia multidisciplinar"
+  },
+  "STJ-000913498": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A paciente pedia assistente terapêutico em casa e na escola. O recurso não foi examinado, porque não apontou qual lei teria sido violada. O STJ acrescentou que já decidiu que o plano não precisa pagar esse acompanhamento.",
+   "trecho": "desnecessidade de cobertura pelo plano de saúde para assistente terapêutico domiciliar e escolar"
+  },
+  "STJ-929213": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O plano ganhou em parte. O STJ manteve o pagamento da musicoterapia e dispensou o da equoterapia, por falta de prova científica de que funcione para autismo. No caso, a dispensa só vale a partir da publicação da decisão.",
+   "trecho": "não possui cobertura obrigatória pelos planos de saúde, porquanto ainda não existe a devida demonstração da eficácia científica do tratamento"
+  },
+  "STJ-940174": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. Ele deve pagar o tratamento pelo método ABA a uma criança ou adolescente com autismo e TDAH, sem limite de sessões. O STJ lembrou que esse método está incluído nas sessões de psicoterapia da lista da ANS.",
+   "trecho": "para o tratamento de autismo, não há mais limitação de sessões no Rol"
+  },
+  "STJ-000832954": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. Em 2022, a Segunda Seção confirmou que a lista da ANS é, em regra, fechada, mas que o tratamento de autismo pelo método ABA deve ser pago, sem limite de sessões.",
+   "trecho": "ser devida a cobertura para tratamento multidisciplinar de autismo pelo método ABA, sem limitação de sessões"
+  },
+  "STJ-000889631": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O STJ manteve o pagamento de musicoterapia, hidroterapia, equoterapia e psicopedagogia feita por psicólogo. Ficou de fora a psicopedagogia na escola ou em casa, ou feita por profissional do ensino, salvo se o contrato previr. É decisão de 2024.",
+   "trecho": "A psicopedagogia há de ser considerada como contemplada nas sessões de psicologia"
+  },
+  "STJ-1501903": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O caso é sobre coparticipação, a parte do custo que o cliente paga. O plano ganhou: o teto mensal continua, mas o que passar dele pode ser cobrado nos meses seguintes, até quitar, respeitado o mesmo teto a cada mês.",
+   "trecho": "não afasta a exigibilidade dos valores excedentes nos períodos subsequentes, até a integral quitação do débito"
+  },
+  "STJ-939535": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou. Ele não precisa pagar assistente terapêutico na escola. O STJ disse que terapias na escola ou em casa, ou feitas por profissional da área pedagógica, só são obrigatórias se o contrato previr.",
+   "trecho": "afasta a obrigatoriedade de cobertura por planos de saúde para terapias desenvolvidas em ambiente escolar ou domiciliar"
+  },
+  "STJ-1451928": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano ganhou na discussão sobre a coparticipação. O cliente paga por mês até 2 vezes o valor da mensalidade, mas o que passar disso pode ser cobrado em parcelas depois. O tribunal de origem tinha proibido essa cobrança futura.",
+   "trecho": "limita-se o desembolso mensal em até 2 (duas) vezes o valor da mensalidade e autoriza-se a quitação parcelada do valor excedente"
+  },
+  "STJ-1493169": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O paciente ganhou. A cláusula de coparticipação é válida, mas não pode virar barreira ao tratamento. O STJ limitou a cobrança mensal ao valor da mensalidade, porque o custo das terapias passava muito dela.",
+   "trecho": "mostra-se legítima a limitação da coparticipação ao valor da mensalidade, de modo a assegurar o acesso contínuo ao tratamento necessário"
+  },
+  "STJ-1526667": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. Ficou mantido o teto de coparticipação em duas mensalidades, sem cobrança do que passar disso nos meses seguintes. O STJ não reexaminou as provas nem o contrato.",
+   "trecho": "foi legitimamente limitada ao equivalente a duas mensalidades, com vedação de cobrança do excedente em meses futuros"
+  },
+  "STJ-1527322": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O plano ganhou em parte na discussão sobre a coparticipação. O teto de duas mensalidades por mês foi mantido, para não impedir o tratamento. Mas o saldo que passar disso pode ser cobrado depois, até a quitação.",
+   "trecho": "permite a cobrança futura do saldo remanescente de coparticipação validamente contratada, até integral quitação"
+  },
+  "TJSC-321780488097719148069824355812": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Os dois lados recorreram. O recurso do plano sobre as terapias não foi examinado, porque trazia argumentos que não tinham sido usados antes. A paciente pedia dano moral e não conseguiu: a recusa do plano, sozinha, não basta para isso.",
+   "trecho": "NEGATIVA EXTRAJUDICIAL INCAPAZ DE, POR SI SÓ, GERAR DANO MORAL INDENIZÁVEL"
+  },
+  "TJSC-321751327299460875440096428904": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O paciente queria reembolso de uma clínica particular fora da rede e perdeu. O plano não negou o tratamento e provou ter clínicas credenciadas aptas. O reembolso só é obrigatório em urgência ou quando não há serviço credenciado na região.",
+   "trecho": "A existência de clínicas credenciadas aptas a realizar o tratamento afasta a obrigação de reembolso pelo plano de saúde"
+  },
+  "TJSC-321780611122757714981306855872": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram e perderam. O plano deve pagar todas as sessões indicadas pelo médico, porque limitar o número é abusivo (Tema 1.295 do STJ). O dano moral foi negado: não houve prova de piora da criança.",
+   "trecho": "LIMITAÇÃO DE SESSÕES. ABUSIVIDADE. COBERTURA INTEGRAL DEVIDA"
+  },
+  "TJSC-321677255471658170502999545604": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. Deve pagar as terapias indicadas pelo médico, incluída a musicoterapia, e o valor inteiro quando não há o tratamento na rede credenciada.",
+   "trecho": "CUSTEIO INTEGRAL DO TRATAMENTO PELO PLANO DE SAÚDE PARA A HIPÓTESE EM QUE NÃO HÁ O TRATAMENTO NA REDE CREDENCIADA"
+  },
+  "TJSC-321785523609930677505726504736": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A família pediu, logo no início do processo, um limite para a coparticipação das terapias e perdeu. A cobrança é válida se não fizer o cliente pagar tudo nem impedir o tratamento, e não houve prova de que isso ocorria.",
+   "trecho": "não há prova de que inviabilizem o acesso às terapias"
+  },
+  "TJSC-321712947486587700035998615544": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a ordem urgente de pagar equoterapia, musicoterapia e natação e perdeu. As terapias foram indicadas pelo médico, e o contrato não as excluía de forma expressa. É decisão de abril de 2024.",
+   "trecho": "NECESSIDADE DE TRATAMENTO MULTIDISCIPLINAR. PRESCRIÇÃO MÉDICA. AUSÊNCIA DE EXCLUSÃO EXPRESSA"
+  },
+  "TJSC-321717623125154295095841593607": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O paciente recorreu e ganhou em parte. As terapias devem ser fornecidas sem limite de sessões. O dano moral foi negado, porque descumprir o contrato, sozinho, não gera indenização.",
+   "trecho": "LIMITAÇÃO DAS SESSÕES QUE CONFIGURA ABUSIVIDADE. NECESSIDADE DE FORNECIMENTO DAS TERAPIAS DE FORMA ILIMITADA"
+  },
+  "TJSC-321752850329348380209684138860": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A paciente queria continuar em clínica fora da rede e perdeu. O plano ofereceu a terapia em cidade vizinha, na mesma região metropolitana. Não houve prova de que a troca de clínica causaria piora.",
+   "trecho": "Não há comprovação de que a mudança de clínica causará retrocesso no tratamento da menor"
+  },
+  "TJSC-321794584479723313375839704258": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O plano recorreu contra um limite provisório de coparticipação, mas a sentença saiu antes, e o recurso perdeu a razão de ser. O TJSC não decidiu se o limite era correto.",
+   "trecho": "Ausente utilidade prática no exame do recurso dirigido contra decisão interlocutória"
+  },
+  "TJSC-321793727486591006165964129429": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O paciente ganhou em parte. A coparticipação cobrada por mês não pode passar do valor da mensalidade. O pedido de assistente terapêutica na escola não foi examinado, porque não estava no pedido inicial.",
+   "trecho": "MONTANTE QUE NÃO PODE ULTRAPASSAR O EQUIVALENTE AO VALOR PAGO DE MENSALIDADE"
+  },
+  "TJSC-321786728116060344712028256542": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O plano ganhou, e caiu o teto que a sentença tinha fixado para a coparticipação. Para a câmara, o contrato previa a cobrança, e não se provou abuso nem que ela impedia o tratamento. Fazer muitas sessões não torna a cláusula abusiva.",
+   "trecho": "somente admite limitação judicial mediante demonstração concreta de abusividade"
+  },
+  "TJSC-321749576409465765256400122283": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A paciente recorreu e ganhou. O plano deve pagar equoterapia duas vezes por semana, sem limite anual, e oferecer profissionais especializados em autismo. É decisão de junho de 2025.",
+   "trecho": "A operadora de plano de saúde é obrigada a custear o tratamento de equoterapia prescrito por profissional da saúde"
+  },
+  "TJSC-321793880506197752964602065718": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O plano ganhou em parte. Deve pagar a musicoterapia, que está nas normas da ANS, e o tratamento fora da rede, porque não havia credenciado apto na região. Não precisa pagar a equoterapia, por falta de prova científica firme.",
+   "trecho": "afasta-se o dever de cobertura da equoterapia quando desprovida de comprovação científica robusta de sua eficácia"
+  },
+  "TJSC-321718303301938600177175412392": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou. A família pedia o reembolso de musicoterapia e equoterapia particulares. O contrato tinha acabado em abril de 2022, antes de valer a norma da ANS que o TJSC usou como marco para o reembolso (1-7-2022).",
+   "trecho": "só são reembolsados os gastos realizados após 1-7-2022"
+  },
+  "TJSC-321759082696193212623200462922": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A família ganhou em parte. A coparticipação foi limitada ao triplo da mensalidade, porque o valor ameaçava o tratamento. Mas o plano não precisa pagar acompanhamento terapêutico fora da clínica nem a sandália ortopédica.",
+   "trecho": "Não é obrigatória a cobertura, por plano de saúde, de acompanhamento terapêutico realizado fora de ambiente clínico"
+  },
+  "TJSC-321728559175741532375599195852": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e ganhou só em parte. Continua obrigado a pagar as terapias indicadas, sem limite de sessões. A sentença já tinha deixado de fora equoterapia e musicoterapia. O dano moral foi retirado.",
+   "trecho": "É obrigatória a cobertura de tratamentos multidisciplinares indicados para pacientes com TEA, sem limitação de sessões"
+  },
+  "TJSC-321797688685344174843385071041": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e ganhou só em parte. Deve pagar a hidroterapia, indicada pelo médico, e a musicoterapia, com profissional habilitado. O reembolso fora da rede é exceção: depende de aviso ao plano e de ele não indicar prestador no prazo.",
+   "trecho": "COMUNICAÇÃO PRÉVIA E FALTA DE INDICAÇÃO DE PRESTADOR NO PRAZO REGULATÓRIO"
+  },
+  "TJSC-321797611979333978976090019212": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano mudou o atendimento para a rede credenciada sem mostrar que ela dava conta, e a criança regrediu. O TJSC manteve o dano moral, mas baixou de R$ 45.000,00 para R$ 8.000,00. O plano pode usar a rede, desde que ela atenda de verdade.",
+   "trecho": "desde que disponibilize, de forma efetiva e tempestiva, os tratamentos cobertos nas frequências prescritas"
+  },
+  "TJDFT-3612c484-7006-4864-b4bd-b08eeeb8b7e6": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O paciente recorreu e ganhou, por maioria. O plano deve pagar assistente terapêutico na escola, indicado em relatório médico, e R$ 10.000,00 de dano moral pela recusa.",
+   "trecho": "a obrigação do plano de saúde disponibilizar assistente terapêutico em ambiente escolar"
+  },
+  "TJDFT-93c2486a-8b24-4bd1-8856-d6c439a6b81d": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou. Ele provou ter clínica credenciada com capacidade e horários para o tratamento. Sem urgência, não há reembolso da clínica particular nem dano moral.",
+   "trecho": "há rede credenciada apta a realizar o tratamento do autor em Brasília"
+  },
+  "TJDFT-b318ef72-17e4-4452-b0b0-c9c1fcb30f9f": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O TJDFT reviu a própria decisão para seguir o Tema 1.295 do STJ. A hidroterapia e a psicomotricidade ficam sem limite de sessões, e cai a coparticipação de 50% que era cobrada nas sessões a mais.",
+   "trecho": "A operadora deve custeá-las sem limitação do número de sessões"
+  },
+  "TJDFT-38996289-1635-4bcd-9596-c80c6a191988": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A família recorreu e ganhou uma decisão urgente. O médico indicou 25 sessões por semana, e o plano só autorizava 12. A turma disse que quem define o tratamento é o profissional de saúde e que limitar sessões é abusivo.",
+   "trecho": "A cláusula que limita tempo ou quantidade de sessões é abusiva"
+  },
+  "TJDFT-a8064101-3de4-4f7d-b34f-c8406a68f9e5": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. Deve pagar o tratamento fora da rede, porque não havia clínica credenciada apta perto da casa do paciente. Para a turma, a distância pode prejudicar o tratamento de quem tem autismo.",
+   "trecho": "A proximidade geográfica do local de tratamento não constitui mera conveniência do paciente"
+  },
+  "TJDFT-b3d4ee1a-1d76-4205-a81a-8ed727943598": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram. O plano deve pagar as terapias, com método ABA e terapia alimentar, fora da rede enquanto a rede própria não tiver condições. A recusa gerou dano moral de R$ 3.000,00.",
+   "trecho": "A ausência de rede credenciada apta impõe à operadora custeio integral em clínica não conveniada"
+  },
+  "TJDFT-b98939e5-60dd-4ab6-b7d0-732ad547b672": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A família pagava R$ 346,51 de mensalidade e cerca de R$ 1.207,38 por mês de coparticipação. A turma limitou a cobrança mensal ao valor da mensalidade, com o excedente parcelado, e garantiu a continuidade do tratamento.",
+   "trecho": "pode ser limitada ao valor da mensalidade individual do beneficiário, com parcelamento do excedente"
+  },
+  "TJDFT-34de0a27-0774-4607-a8f7-5c8e7513bf83": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A turma manteve a ordem para o plano parar de cobrar uma coparticipação muito maior que a mensalidade, porque ela ameaçava as terapias da criança. O plano não explicou o cálculo. O dano moral foi reduzido para R$4.000,00.",
+   "trecho": "A conduta restringe, de forma indireta, o acesso ao tratamento e caracteriza prática abusiva"
+  },
+  "TJDFT-6d6069df-d9bd-4ae0-bd8d-a511203d9173": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou, por maioria. Ele não é obrigado a pagar a clínica escolhida pela família se tem clínicas credenciadas aptas. O atendimento fora da rede só cabe quando não há credenciado na cidade ou nas vizinhas.",
+   "trecho": "não é obrigado a custear tratamento em clínica de livre escolha do beneficiário se houver prestadores credenciados aptos"
+  },
+  "TJDFT-4d49b9b2-8458-485a-811b-dbfb4a17b6cb": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano ganhou só em parte. Continua obrigado a pagar as terapias, com método ABA e musicoterapia, sem limite de sessões, e R$ 5.000,00 de dano moral. O reembolso segue o contrato se houver rede apta; se não houver, é integral.",
+   "trecho": "A negativa de custeio ou a limitação de sessões mostra-se abusiva"
+  },
+  "TJDFT-8594666a-d575-4323-adbe-1a976092ff7a": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou. Ele tinha indicado clínica credenciada apta às terapias, então não precisa pagar por tempo indefinido a clínica particular escolhida pela família. Também não houve dano moral.",
+   "trecho": "afasta o custeio integral e indefinido de clínica particular escolhida pelo beneficiário"
+  },
+  "TJDFT-934236e5-0c32-4887-9939-c27fad7c9573": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A família recorreu e perdeu. O plano pode mudar a criança para outra clínica credenciada equivalente, e a responsável não aceitou a troca. Além disso, a perícia não confirmou o autismo nem a necessidade do método ABA em vinte horas semanais.",
+   "trecho": "A perícia judicial não confirmou o diagnóstico de Transtorno do Espectro Autista"
+  }
+ },
+ "resumo": {
+  "frase": "Sim. O plano deve pagar as terapias indicadas pelo médico, como psicologia, fonoaudiologia, fisioterapia e terapia ocupacional, sem limite de sessões, como fixou o STJ no Tema 1295. Mas, em regra, o atendimento é na rede credenciada, e o plano não é obrigado a pagar acompanhamento na escola ou em casa se o contrato não previr.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Sem limite de sessões",
+    "texto": "Em março de 2026, no Tema 1295, o STJ fixou que é abusivo limitar o número de sessões de psicologia, fonoaudiologia, fisioterapia e terapia ocupacional indicadas para autismo, e já aplicou a regra a recusas antigas [STJ-1526632]. Isso inclui o método ABA, uma forma de terapia que trabalha o comportamento [STJ-1507263] [STJ-940174]. O TJSC decide do mesmo modo [TJSC-321780611122757714981306855872] [TJSC-321717623125154295095841593607]."
+   },
+   {
+    "titulo": "Musicoterapia e equoterapia",
+    "texto": "Nos casos lidos do STJ, o plano teve de pagar a musicoterapia [STJ-929212] [STJ-000883015], e o TJSC decidiu igual em novembro de 2026 [TJSC-321793880506197752964602065718]. Até esta leitura, de dezembro de 2026, o STJ ainda não tinha fixado uma regra geral, no Tema 1463. Na equoterapia, a terapia com cavalos, houve mudança: em 2024, a Terceira Turma do STJ mandava pagar [STJ-000889631], mas, em outubro de 2025, a Quarta Turma dispensou os planos, por falta de prova científica exigida pelo STF [STJ-929212]. No TJSC, uma câmara mandou pagar em junho de 2025 [TJSC-321749576409465765256400122283], e outra negou em novembro de 2026 [TJSC-321793880506197752964602065718]."
+   },
+   {
+    "titulo": "Na escola e em casa",
+    "texto": "O STJ decidiu que o plano não precisa pagar assistente terapêutico nem terapias na escola ou em casa, a não ser que o contrato preveja [STJ-939535] [STJ-1432043] [STJ-000896609]. No TJSC, uma câmara também negou o acompanhamento fora da clínica [TJSC-321759082696193212623200462922]. A psicopedagogia feita por psicólogo, fora da escola e de casa, deve ser paga [STJ-000889631]."
+   },
+   {
+    "titulo": "Clínica fora da rede",
+    "texto": "No TJSC, se o plano tem clínica credenciada apta, a família não pode exigir que ele pague uma particular [TJSC-321751327299460875440096428904], nem quando a clínica fica em cidade vizinha [TJSC-321752850329348380209684138860]. Se não há profissional credenciado apto na região, o plano paga fora da rede [TJSC-321793880506197752964602065718] [TJSC-321677255471658170502999545604]. O plano pode levar a criança de volta para a rede, mas só se ela der conta das terapias na frequência indicada [TJSC-321797611979333978976090019212]."
+   },
+   {
+    "titulo": "Coparticipação",
+    "texto": "É a parte do custo que o cliente paga a cada uso. Ela é válida, mas não pode impedir o tratamento: o STJ já aceitou como teto mensal o valor de uma mensalidade [STJ-1493169] ou de duas [STJ-1451928] [STJ-1527322]. O que passa do teto pode ser cobrado nos meses seguintes [STJ-1501903] [STJ-1527322], embora uma decisão de novembro de 2026 tenha mantido a proibição dessa cobrança [STJ-1526667]. No TJSC, o teto foi de uma mensalidade em um caso [TJSC-321793727486591006165964129429] e de três em outro [TJSC-321759082696193212623200462922]; em dois, foi negado porque não se provou que a cobrança impedia o tratamento [TJSC-321786728116060344712028256542] [TJSC-321785523609930677505726504736]."
+   },
+   {
+    "titulo": "Dano moral",
+    "texto": "Nos casos lidos do TJSC, a recusa do plano, sozinha, não gerou indenização [TJSC-321780488097719148069824355812] [TJSC-321780611122757714981306855872] [TJSC-321728559175741532375599195852]. Foi diferente quando a troca de atendimento interrompeu as terapias e a criança regrediu: a indenização ficou em R$ 8.000,00 [TJSC-321797611979333978976090019212]."
+   }
+  ],
+  "favor": [
+   "STJ-1526632",
+   "STJ-1507263",
+   "STJ-940174",
+   "TJSC-321780611122757714981306855872",
+   "TJSC-321717623125154295095841593607",
+   "TJSC-321797688685344174843385071041"
+  ],
+  "contra": [
+   "STJ-939535",
+   "STJ-1432043",
+   "STJ-1501903",
+   "TJSC-321751327299460875440096428904",
+   "TJSC-321752850329348380209684138860",
+   "TJSC-321786728116060344712028256542"
+  ],
+  "tribunais": {
+   "STJ": "O plano deve pagar as terapias para autismo, inclusive pelo método ABA, sem limite de sessões [STJ-1526632] [STJ-940174]. Não precisa pagar atendimento na escola ou em casa se o contrato não previr [STJ-939535]. A musicoterapia entra; a equoterapia deixou de ser obrigatória para a Quarta Turma em outubro de 2025 [STJ-929212]. A coparticipação vale, com teto mensal quando ameaça o tratamento [STJ-1493169].",
+   "TJSC": "Também manda pagar as terapias sem limite de sessões [TJSC-321780611122757714981306855872]. O acompanhamento fora da clínica não é obrigatório [TJSC-321759082696193212623200462922], e a clínica particular só é paga se a rede credenciada não atender [TJSC-321751327299460875440096428904]. Em novembro de 2026, uma câmara negou a equoterapia [TJSC-321793880506197752964602065718]. A coparticipação pode ter teto mensal [TJSC-321793727486591006165964129429].",
+   "relacao": "igual",
+   "comparacao": "Os dois mandam pagar as terapias sem limite de sessões e não obrigam o plano a custear acompanhamento na escola. O teto da coparticipação varia de caso a caso nos dois: no STJ, uma ou duas mensalidades; no TJSC, uma, três ou nenhum teto, quando não se provou que a cobrança impedia o tratamento."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Também manda pagar as terapias sem limite de sessões [TJDFT-b318ef72-17e4-4452-b0b0-c9c1fcb30f9f], de preferência na rede credenciada [TJDFT-8594666a-d575-4323-adbe-1a976092ff7a]. Em julho de 2025, uma turma mandou pagar assistente terapêutico na escola, em votação dividida [TJDFT-3612c484-7006-4864-b4bd-b08eeeb8b7e6]. Limitou a coparticipação ao valor da mensalidade [TJDFT-b98939e5-60dd-4ab6-b7d0-732ad547b672]. A recusa indevida gerou dano moral [TJDFT-b3d4ee1a-1d76-4205-a81a-8ed727943598].",
+    "relacao": "parte",
+    "comparacao": "Nos casos lidos do TJDFT, uma turma mandou pagar assistente na escola, e a recusa indevida gerou dano moral. No TJSC, o acompanhamento fora da clínica não é obrigatório, e a recusa sozinha não gera indenização."
+   }
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-18",
+  "tribunais": {
+   "TJDFT": {
+    "total": 177,
+    "placar": {
+     "aceitou": 27,
+     "em_parte": 35,
+     "negou": 92,
+     "outro": 22,
+     "nao_conheceu": 1
+    }
+   },
+   "TJSC": {
+    "total": 132,
+    "placar": {
+     "negou": 62,
+     "em_parte": 36,
+     "outro": 16,
+     "aceitou": 12,
+     "nao_identificado": 5,
+     "nao_conheceu": 1
+    }
+   },
+   "STJ": {
+    "total": 106,
+    "placar": {
+     "nao_conheceu": 31,
+     "negou": 41,
+     "aceitou": 13,
+     "em_parte": 19,
+     "outro": 2
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 201,
+    "placar": {
+     "negou": 172,
+     "em_parte": 12,
+     "nao_conheceu": 2,
+     "aceitou": 11,
+     "outro": 4
+    }
+   },
+   "TJSC": {
+    "total": 22,
+    "placar": {
+     "outro": 6,
+     "negou": 15,
+     "em_parte": 1
+    }
+   },
+   "TJDFT": {
+    "total": 16,
+    "placar": {
+     "em_parte": 2,
+     "negou": 13,
+     "outro": 1
+    }
+   }
+  },
+  "precedentes": {
+   "ADI 7265 do STF": "com tese",
+   "Tema 1295": "com tese (2026-03-11)",
+   "Tema 1316": "com tese (2026-03-05)",
+   "Tema 1463": "sem tese"
+  }
+ }
+}

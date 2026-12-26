@@ -240,6 +240,90 @@
    "lado": "neutro",
    "nota": "O STJ rejeitou um pedido de esclarecimento e manteve a decisão de não rever as provas do caso. Não decidiu se o atraso foi bem comprovado. O texto não diz quem recorreu.",
    "trecho": "o acórdão embargado enfrentou a tese de inaplicabilidade dos óbices sumulares e concluiu pela incidência da Súmula n. 7 do STJ"
+  },
+  "TJDFT-41581206-853b-4bc0-9aac-ee58c40a769b": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor recorreu e perdeu. O aviso de atraso foi enviado ao endereço do contrato, e isso basta, mesmo sem ele receber. O tribunal não reviu as cláusulas ditas abusivas, porque ele não pagou a dívida, e disse que não havia prova de negociação em andamento.",
+   "trecho": "não se afigura possível a revisão de cláusulas contratuais sob a alegação de abusividade quando não efetuada a purga da mora"
+  },
+  "TJDFT-4f231aa2-cc94-471f-99cd-7358cfcf8de4": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O banco recorreu e ganhou. O aviso foi para o endereço do contrato e voltou como \"ausente\" depois de três tentativas. Para o tribunal, isso prova o atraso, e o mesmo vale quando volta como \"mudou-se\" ou \"desconhecido\".",
+   "trecho": "ainda que a notificação retorne com o aviso de ausente, desconhecido, mudou-se, insuficiência de endereço"
+  },
+  "TJDFT-b4814c91-08e6-4c01-a78b-9153e2dd49af": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor recorreu e perdeu. Ter pago grande parte do contrato não impede a tomada do veículo: para recuperá-lo, era preciso pagar a dívida inteira em 5 dias, e ele não pagou. As contas do leilão têm de ser pedidas em outra ação.",
+   "trecho": "não efetuou o pagamento integral da dívida no prazo de 5 (cinco) dias, pelo que é inviável o reconhecimento da purgação da mora"
+  },
+  "TJDFT-dc71c7be-e484-4914-9de2-5285ba5c93a4": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. Ele vendeu o veículo tomado, mas não mostrou em detalhes para onde foi o dinheiro. Por isso, terá de devolver ao devedor o que tiver sobrado depois de paga a dívida, em valor ainda a calcular.",
+   "trecho": "deve demonstrar, de forma clara e detalhada, a destinação do produto da venda, bem como restituir ao devedor eventual saldo excedente"
+  },
+  "TJDFT-7eb7ec75-3f0a-4568-92f5-2d48490cb5ca": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor recorreu e perdeu. O aviso foi para o endereço do contrato, e a taxa de juros era menor que a média do mercado, então o atraso continuou valendo. Para ficar com o veículo, tinha de pagar a dívida inteira em cinco dias, e não só as parcelas vencidas.",
+   "trecho": "tampouco autoriza a quitação limitada às parcelas vencidas"
+  },
+  "TJDFT-b7d4f067-e047-44c8-a828-ee550157a19b": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre as contas da venda do veículo. O banco recorreu contra uma ordem de prestar contas dentro da própria ação, mas o tribunal disse que essa ordem não existia. A lei manda prestar contas depois da venda, sem exigir que seja ali.",
+   "trecho": "não implica, por si só, determinação para que a prestação de contas ocorra nos autos da ação de busca e apreensão"
+  },
+  "TJDFT-b8cb68da-fa48-475c-a8ef-7dc6a0c52d46": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor recorreu e perdeu. Depositar só as parcelas atrasadas não basta: é preciso pagar a dívida inteira, com as parcelas que ainda vão vencer. Sem isso, o tribunal também não examinou se os juros e as tarifas eram abusivos.",
+   "trecho": "pressupõe o pagamento da integralidade da dívida pendente, parcelas vencidas e vincendas, sendo insuficiente o depósito somente das prestações em atraso"
+  },
+  "TJDFT-0dd502f1-9832-4da2-bb0a-68ac92917e79": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A devedora recorreu e perdeu. Ela dizia ter pago quase todo o contrato, mas essa defesa não vale no financiamento em que o próprio veículo é a garantia. O atraso ficou provado com o aviso enviado ao endereço do contrato.",
+   "trecho": "a teoria do adimplemento substancial não se aplica aos contratos de alienação fiduciária em garantia"
+  },
+  "TJDFT-8e81a1b5-8d87-4a78-8acf-1a0d21231cfe": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O banco recorreu e ganhou. O juiz tinha encerrado a ação porque o aviso voltou três vezes como \"ausente\". O tribunal mandou o processo seguir: basta provar o envio ao endereço do contrato, sem provar que alguém recebeu.",
+   "trecho": "é suficiente o envio de notificação extrajudicial ao endereço indicado no contrato, sendo dispensada a prova do recebimento"
+  },
+  "TJDFT-9adb11cf-b443-4d74-81e5-d4b5c2a600c0": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O banco recorreu e ganhou. A ação tinha sido encerrada porque o veículo ainda estava no nome de outra pessoa. Para o tribunal, bastam o contrato e a prova do atraso: transferir o veículo no Detran é obrigação de quem comprou.",
+   "trecho": "A ausência de registro do veículo em nome do devedor fiduciante não impede o ajuizamento"
+  },
+  "TJDFT-af428d99-f396-4643-bcb0-86ec7b020bb3": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O banco recorreu e ganhou. O juiz queria prova de que o veículo estava no nome do devedor, como nota fiscal ou comunicação de venda. O tribunal disse que a lei não exige isso: bastam o contrato e a prova do atraso.",
+   "trecho": "a apresentação de ATPV-e, nota fiscal ou comunicação de venda não constitui pressuposto processual da ação"
+  },
+  "TJDFT-cfefc74f-522f-47cc-a8c6-9c876d57f85f": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O banco recorreu e ganhou. A ação tinha sido encerrada porque o aviso voltou como \"ausente\" nas três tentativas. O tribunal decidiu que o aviso vale com o simples envio ao endereço que está no contrato.",
+   "trecho": "a medida reputa-se aperfeiçoada com a remessa"
+  },
+  "TJDFT-62d198c6-a02e-4695-adbd-30baa940dce7": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O caso é de outra dívida. Um credor pediu a penhora dos direitos do devedor sobre um veículo ainda financiado. O tribunal permitiu, mas negou novos bloqueios de circulação e de transferência, para não prejudicar quem financiou o veículo.",
+   "trecho": "É admissível a penhora dos direitos aquisitivos decorrentes de contrato de alienação fiduciária incidente sobre veículo automotor"
+  },
+  "TJDFT-75864d35-ff24-4250-8dd4-28d335ba2170": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O banco recorreu e ganhou. Depois da apreensão e dos cinco dias sem o pagamento de toda a dívida, o bloqueio do veículo no sistema de trânsito deve ser retirado, sem esperar a citação do devedor.",
+   "trecho": "inicia-se o prazo de cinco dias para o pagamento integral da dívida"
   }
  },
  "resumo": {
@@ -292,6 +376,13 @@
    "TJSC": "Também aceita o aviso enviado ao endereço do contrato [TJSC-321733397149843474211587702426], mas encerrou a ação quando ele voltou como \"não existe o número\" e o devedor provou que o número existia [TJSC-321720706739979618910774995055]. Exige a dívida inteira em cinco dias [TJSC-321726153920634202710362824458]. Juros abusivos afastam o atraso [TJSC-321741803504921858721341647401]; em março de 2024, ainda exigia depósito antes [TJSC-321711488371833081792567837576].",
    "relacao": "igual",
    "comparacao": "Hoje a regra é a mesma nos três pontos: aviso, prazo para pagar tudo e efeito dos juros abusivos. Antes havia uma diferença: para afastar o atraso, o TJSC exigia que o devedor depositasse a parte da dívida que reconhecia, e o STJ não exige. O TJSC mudou de posição, como registra uma decisão de março de 2025."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "O banco precisa provar o contrato e o envio do aviso de atraso ao endereço que está nele, mesmo que volte como \"ausente\" [TJDFT-4f231aa2-cc94-471f-99cd-7358cfcf8de4]. O veículo nem precisa estar no nome do devedor [TJDFT-9adb11cf-b443-4d74-81e5-d4b5c2a600c0]. Depois da apreensão, o devedor tem cinco dias para pagar a dívida inteira [TJDFT-7eb7ec75-3f0a-4568-92f5-2d48490cb5ca]. Há decisão que, sem esse pagamento, não examina se os juros e as tarifas são abusivos [TJDFT-b8cb68da-fa48-475c-a8ef-7dc6a0c52d46]; outra examinou os juros e não viu abuso [TJDFT-7eb7ec75-3f0a-4568-92f5-2d48490cb5ca].",
+    "relacao": "parte",
+    "comparacao": "No TJSC, juros abusivos afastam o atraso, e decisões mais novas não exigem depósito para discuti-los. No TJDFT, duas das decisões lidas só aceitam essa discussão depois de paga a dívida inteira."
+   }
   }
  },
  "retrato": {

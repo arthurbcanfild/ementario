@@ -82,6 +82,42 @@ class Nomes(unittest.TestCase):
                   "RECURSO DE WILLIAN TERRAPLANAGEM LTDA CONTRA A SENTENÇA", "GILMAR MENDES E ALEXANDRE DE MORAES"):
             self.assertEqual(J.esconder(t), t)
 
+    def test_prenome_raro_sozinho(self):
+        for t, some in (("DAR PROVIMENTO AO RECURSO DE DORGEVAL E NEGAR AO DO MP", "DORGEVAL"), ("Provido o recurso de Dorgeval e parcialmente providos os demais", "Dorgeval"),
+                        ("RECURSO DO RÉU GLEUDES PROVIDO", "GLEUDES"), ("contra sentença que condenou Pedro pelos crimes", "Pedro"), ("drogas do corréu Vigan, pois", "Vigan"),
+                        ("NEGAR PROVIMENTO AO RECURSO DO MATHEUS", "MATHEUS"), ("O APELO DE EUGINO. UNÂNIME", "EUGINO"), ("interpostas por [nome omitido] Diniz contra", "Diniz")):
+            s = R.esconder_pessoas(t)
+            self.assertNotIn(some, s); self.assertIn("[nome omitido]", s)
+
+    def test_dativo_punibilidade_lista_oab_e_placa(self):
+        for antes, depois in [
+            ("honorários do defensor dativo Ito de Sá (OAB/SC n. 21.520) em R$ 409,11", "honorários do defensor dativo [nome omitido] (OAB/SC n. [número omitido]) em R$ 409,11"),
+            ("EXTINTA A PUNIBILIDADE DE ZOE DOMINGUES DE FREITAS E CASTRO, COM FUNDAMENTO", "EXTINTA A PUNIBILIDADE DE [nome omitido], COM FUNDAMENTO"),
+            ("de cada um (Luana, Joelso e Fernando Silveira).", "de cada um ([nome omitido], [nome omitido] e [nome omitido])."),
+            ("da primeira recorrente (Mariana), apesar", "da primeira recorrente ([nome omitido]), apesar"),
+            ("o veículo Gol, placas ABC1D23, foi", "o veículo Gol, placas [dado omitido], foi"),
+        ]:
+            self.assertEqual(regras.esconder_pessoas(antes), depois)
+        for fica in ["EXTINÇÃO DA PUNIBILIDADE DE OFÍCIO. EXTINTA A PUNIBILIDADE DO CRIME DE FURTO QUALIFICADO.", "Estatuto da OAB 8.906/94", "a OAB/SC atuou", "em Florianópolis e Joinville", "o réu (Santa)", "Rel. Des. Fed. Baltazar de Figueiredo Bezerra Filho, D.E. 17.10.2016, julgou",
+                     "apelação interposta por Cervejaria HNK BR Ltda. contra", "Apelação interposta por Centro Oncológico AZ do Triângulo"]:
+            self.assertEqual(regras.esconder_pessoas(fica), fica)
+
+    def test_julgadora_autor_e_empresa_ficam(self):
+        for t in ("REsp 1.234/SP, Rel. Minª Maria Thereza de Assis Moura, Primeira Seção", "relatora Min.ª Maria Isabel Gallotti, Quarta Turma", "Rel.ª Des.ª Ângela de Lourdes Rodrigues, Oitava Turma", "Rel. Des. Aiston Henrique de Souza, Quarta Turma",
+                  "Na lição de Sérgio Cavalieri Filho, o dano", "Como ensina José de Aguiar Dias, quem", "(NEVES, Daniel Amorim Assumpção. Manual de direito", "interposto por GOL Linhas Aéreas S/A contra", "interposta por MARINA MORENA COMÉRCIO LTDA",
+                  "Mina. MARIA ISABEL GALLOTTI, DJe", "Rel. WILDE MARIA SILVA JUSTINIANO RIBEIRO, 1ª Turma", "Relator Designado: FERNANDO ANTONIO TAVERNARD LIMA, TURMA", "Rel. Des. J.J. Costa Carvalho, 2ª Turma", "Magazine Luiza S/A, recorrida",
+                  "Rel. Des. Fed. Nelton Agnaldo Moraes dos Santos, 3ª Turma", "Juíza Federal Conv. Lilian Oliveira da Costa Tourinho, j. 3", "RECURSO DE REVISTA INTERPOSTO PELA GENERAL MOTORS. CORREÇÃO", "AGRAVO DE INSTRUMENTO INTERPOSTO PELO SINTTEL RIO. DISPENSA",
+                  "Relator (a): Ademir Modesto de Souza; Órgão Julgador", "CENTRO ESTADUAL DE EDUCACAO TECNOLOGICA PAULA SOUZA. ACÓRDÃO"):
+            self.assertEqual(R.esconder_pessoas(t), t)
+        for t in ("O réu João Carlos da Silva foi", "Relatora do caso, a vítima Maria Isabel Souza disse", "A TESTEMUNHA SILVA, JOÃO CARLOS PEREIRA. NEGOU"):
+            self.assertIn("[nome omitido]", R.esconder_pessoas(t))
+
+    def test_prenome_raro_mantem(self):
+        for t in ("Apelação interposta por Samarco Mineração S.A. contra sentença", "RECURSO DE PERSICO PIZZAMIGLIO S.A.", "RECURSO DA RÉ QUALILOG E DA LITISDENUNCIADA", "a ré Tiger não integra a rede de corretoras",
+                  "SUBSTITUIÇÃO DA PENA POR RESTRITIVA DE DIREITOS", "PENA DE RECLUSÃO", "SOB PENA DE CONDESCENDER COM A POSTERGAÇÃO", "O ACUSADO GOLPEOU A VÍTIMA COM FACADAS", "DETERMINANDO QUE A RÉ INSTALASSE RELÓGIO",
+                  "AGRAVO DE INTRUMENTO", "EMBARGOS DE DECLA RAÇÃO", "RECURSO DE QUALICORP NÃO PROVIDO", "Turma de Recursos de Criciúma, rel.", "apelação interposta por SERPRAM - SERVIÇO DE PRESTAÇÃO DE ASSISTÊNCIA"):
+            self.assertEqual(R.esconder_pessoas(t), t)
+
     def test_mantem(self):
         for t in ("(REsp 1/SP, Rel. Ministro PAULO DE TARSO SANSEVERINO, TERCEIRA TURMA)",
                   "Lei Maria da Penha no Município de Antônio Carlos",

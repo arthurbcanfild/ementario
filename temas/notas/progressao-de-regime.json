@@ -240,6 +240,90 @@
    "lado": "contra",
    "nota": "Habeas corpus negado. O crime é anterior à Lei 14.843/2024, então o exame exige motivo concreto. O STJ aceitou como motivo a gravidade concreta do crime: produzir e guardar material sexual envolvendo criança ou adolescente.",
    "trecho": "Admite-se que o exame criminológico seja exigido com base na gravidade concreta da conduta objeto da condenação"
+  },
+  "TJDFT-47104e5c-8b8c-4fdd-969c-2cffebe0145f": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A passagem do semiaberto para o aberto foi negada. O preso tinha uma falta média e ainda não tinha passado o prazo de 3 meses para recuperar o bom comportamento. A falta média não faz voltar de regime, mas impede a melhora.",
+   "trecho": "a sua ocorrência se mostra incompatível com o conceito de bom comportamento"
+  },
+  "TJDFT-edf08c5a-fa5a-4ce3-aeca-720852eeb6d3": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Mãe de três filhas pediu a progressão com 1/8 da pena, regra especial para mães, e perdeu. Ela descumpriu várias vezes as regras da tornozeleira. Mesmo com o prazo das faltas vencido, o juiz pode olhar todo o histórico.",
+   "trecho": "não impede que o Juízo da execução considere o histórico global de faltas para avaliar o requisito subjetivo"
+  },
+  "TJDFT-d442e81f-bfe3-426b-b878-ac4a34f4e372": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A ida para o semiaberto foi negada porque havia uma falta grave ainda em apuração, e o prazo máximo de 180 dias para apurar não tinha acabado. O bom comportamento é exigido junto com o tempo de pena.",
+   "trecho": "A pendência de apuração de falta grave, quando ainda não esgotado o prazo amplo"
+  },
+  "TJDFT-1c9ee2c4-7493-4b5b-8d83-403fb4602424": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O preso foi condenado por novo crime cometido durante a pena e perdeu o recurso. O crime é falta grave: faz a contagem do tempo recomeçar e mostra mau comportamento. O relatório da pena, sozinho, não garante a progressão.",
+   "trecho": "A falta grave compromete, simultaneamente, os requisitos objetivo e subjetivo exigidos para a progressão."
+  },
+  "TJDFT-feebc05a-6d4b-41a3-8bc0-06643134b5d9": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O preso já tinha o tempo de pena para o regime aberto, mas fugiu antes de a mudança acontecer de fato. A fuga é falta grave e derrubou o bom comportamento. Perdeu também o livramento condicional.",
+   "trecho": "ocorrida antes da efetiva implementação da progressão de regime, demonstra a ausência do requisito subjetivo"
+  },
+  "TJDFT-2f3d534f-8b8a-4384-81e8-828db9676c8f": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu livramento condicional e progressão e perdeu. Havia suspeita de fuga ainda em apuração, e isso já impede reconhecer o bom comportamento por enquanto.",
+   "trecho": "A prática de falta grave decorrente de fuga, ainda que pendente de homologação, impede o reconhecimento do requisito subjetivo"
+  },
+  "TJDFT-34d798b9-d9c7-4adf-8852-b00eac26f2a2": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A progressão ao aberto já tinha sido reconhecida, mas chegou notícia de falta grave antes de ela ser posta em prática. O juiz pôde voltar atrás por cautela, mesmo com a apuração em andamento.",
+   "trecho": "A progressão de regime somente se efetiva após sua implementação, sendo possível sua revogação"
+  },
+  "TJDFT-1e1b17b5-4f12-4a18-9c66-dd088981d48d": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O recurso foi negado. Com notícia de falta grave, o preso não vai para o semiaberto até a apuração terminar. O prazo de 90 dias, que pode ser prorrogado por mais 90, ainda não tinha passado.",
+   "trecho": "não pode ser beneficiado com a progressão ao regime semiaberto até que se conclua o procedimento disciplinar"
+  },
+  "TJDFT-f7ddc56e-54bd-4c9d-a653-9976100b7bd2": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Trata dos benefícios externos do semiaberto, não da progressão. O exame criminológico pôde ser exigido, porque havia razões concretas, mas com prazo: se o Estado não fizer o exame a tempo, os benefícios são liberados.",
+   "trecho": "A morosidade estatal na realização do exame não pode impedir, indefinidamente, o exercício dos direitos"
+  },
+  "TJDFT-14d57832-a1ac-4b29-9229-8c035c75dbe0": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público ganhou e a progressão caiu. Havia falta grave em apuração, e é preciso esperar o fim do processo disciplinar para decidir. Para a turma, falta grave ou média já impede, mesmo ainda não apurada.",
+   "trecho": "ainda que pendente de apuração, inviabiliza o deferimento da progressão de regime"
+  },
+  "TJDFT-a411a277-aade-4d46-9a82-9b4ec511ceec": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa ganhou em parte. A apuração da falta grave passou do limite de 180 dias, e o preso não pode ser prejudicado sem fim pela demora do Estado. O juiz vai conferir as outras exigências para o regime aberto.",
+   "trecho": "O apenado não pode ser indefinidamente prejudicado pela demora estatal na apuração da falta grave"
+  },
+  "TJDFT-6d6199c8-51ad-4aee-9ea2-a8a406847c27": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "O tribunal afastou o exame criminológico exigido antes da progressão. Nada de particular no caso justificava o exame, e a gravidade geral do crime não basta para pedi-lo, ainda mais se ele atrasa o benefício.",
+   "trecho": "a gravidade abstrata do delito pelo qual foi condenado não é fundamento suficiente para sua realização"
+  },
+  "TJDFT-5908af25-7b5d-40e9-a126-07c5641ac0a1": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "A progressão ao semiaberto já estava dada; o caso é de saída temporária e trabalho externo. O exame criminológico foi afastado: a Lei 14.843/2024 não vale para crimes anteriores a ela, e faltou motivo concreto para exigi-lo.",
+   "trecho": "não retroage para atingir fatos anteriores à sua entrada em vigor"
+  },
+  "TJDFT-7839fced-42f8-46c3-8032-12d81b33b530": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Trata de saída temporária, não de progressão. Foi negada a condenado por estupro de vulnerável: havia escolas perto do endereço indicado, e o exame criminológico apontou falta de autocrítica.",
+   "trecho": "elementos técnicos individualizados que apontam ausência de autocrítica do apenado"
   }
  },
  "resumo": {
@@ -292,6 +376,13 @@
    "TJSC": "Também nega por falta grave recente, mesmo com atestado de bom comportamento [TJSC-321730408745709803356657268426], e por exame desfavorável [TJSC-321758670465722795019977288078]. De julho de 2024 a janeiro de 2025, câmaras exigiram o exame na hora, por verem a lei nova como regra de processo [TJSC-321722375895480055944205825102] [TJSC-321731620036496969393629700332] [TJSC-321737669933781233077908384222].",
    "relacao": "parte",
    "comparacao": "Os dois olham faltas graves, histórico e exame, mas o STJ não aplica o exame obrigatório da Lei 14.843/2024 a crimes anteriores a ela, e câmaras do TJSC aplicaram a lei na hora. Nos casos lidos do TJSC de abril a junho de 2025, o crime já era posterior à lei; o STF vai decidir no Tema 1408."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Olha, juntos, o tempo de pena e o bom comportamento. Falta grave ainda em apuração impede a progressão [TJDFT-d442e81f-bfe3-426b-b878-ac4a34f4e372], mas a 2ª Turma Criminal afastou esse impedimento quando a apuração passou de 180 dias [TJDFT-a411a277-aade-4d46-9a82-9b4ec511ceec]. Falta média recente também impediu [TJDFT-47104e5c-8b8c-4fdd-969c-2cffebe0145f]. A gravidade geral do crime não basta para exigir exame criminológico [TJDFT-6d6199c8-51ad-4aee-9ea2-a8a406847c27]. Num caso de saídas e trabalho externo, a lei de 2024 sobre o exame não valeu para crime anterior [TJDFT-5908af25-7b5d-40e9-a126-07c5641ac0a1].",
+    "relacao": "parte",
+    "comparacao": "O TJDFT não aplicou a lei de 2024 sobre o exame criminológico a crime anterior a ela, num caso de 2026 sobre saídas e trabalho externo; câmaras do TJSC, de julho de 2024 a janeiro de 2025, aplicaram a lei na hora."
+   }
   }
  },
  "retrato": {

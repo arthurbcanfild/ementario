@@ -384,6 +384,90 @@
    "lado": "neutro",
    "nota": "Os dois lados recorreram e nenhum ganhou. O aposentado pode continuar no plano da empresa se pagar a mensalidade inteira. Mas o valor não pode ser fixado de antemão: segue os aumentos do contrato e da idade, como para quem está na ativa.",
    "trecho": "VALORES SUJEITOS ÀS CORREÇÕES CONTRATUAIS E ÀS FAIXAS ETÁRIAS, NAS MESMAS CONDIÇÕES DOS USUÁRIOS EM ATIVIDADE"
+  },
+  "TJDFT-b5dcc367-8f0e-4476-a2e2-8342d1b2cb1b": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Não é consumidor contestando aumento: a operadora cobrou de uma empresa valores ligados ao uso do plano, e os dois lados recorreram. A cobrança foi mantida, porque o contrato previa pagar pelas despesas depois de feitas e a perícia confirmou o cálculo. Caiu só a multa por má-fé.",
+   "trecho": "A cobrança por sinistralidade em contrato de plano de saúde é válida quando baseada no regime pós-estabelecido previsto contratualmente."
+  },
+  "TJDFT-86fd5d8a-6ed6-4149-b724-3d63a250dd92": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor recorreu e ganhou. O aumento por idade foi considerado abusivo, e o plano não podia cancelar o contrato por falta de pagamento de mensalidades que subiram de forma ilegal. O contrato volta a valer, com R$ 10.000,00 por danos morais.",
+   "trecho": "Revela-se indevida a resilição unilateral do contrato fundada em inadimplemento de mensalidades decorrente de reajustes abusivos"
+  },
+  "TJDFT-9ee7328c-5a1e-4d41-84d2-7f5dc392ea60": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. O aumento de 69,91% aos 50 anos foi abusivo: o contrato tinha seis faixas de idade, e a norma exige sete, o que concentrou os aumentos. O percentual certo será calculado depois. Já o aumento anual de 6,91% respeitou o teto da ANS e valeu.",
+   "trecho": "o percentual aplicado não foi amparado por base atuarial idônea e desrespeitou norma regulatória, configurando abusividade"
+  },
+  "TJDFT-dd9a2095-c6b7-4118-8ac4-ead624d4e1ee": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal desfez uma decisão antiga que tinha aceitado o aumento de 131,73% aos 59 anos. Aquela conta estava errada: pela fórmula certa, o aumento acumulado nas últimas faixas de idade (251,17%) passava o das primeiras (144,92%), o que a norma da ANS proíbe.",
+   "trecho": "a variação acumulada entre a sétima e a décima faixas (251,17%) é superior à variação acumulada entre a primeira e a sétima faixas (144,92%)"
+  },
+  "TJDFT-9f2cc375-884a-46ec-abf3-0a2743ab1f97": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor recorreu e ganhou. O contrato, antigo, falava em aumento por idade sem dizer as faixas nem os percentuais, e o plano admitiu não ter o cálculo. O aumento de 84,70% foi retirado, e o que foi pago a mais deve ser devolvido.",
+   "trecho": "a ré reconheceu não possuir memória de cálculo para justificar o índice aplicado na mensalidade"
+  },
+  "TJDFT-809c041d-fa6d-4a98-987f-25c9a1990777": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O tribunal negou o recurso e disse que só dá para saber se o aumento é abusivo depois de reunir provas e ouvir os dois lados. Lembrou que o aumento pelo uso do plano e pelo custo médico é permitido, mas o plano precisa comprovar que esses gastos subiram.",
+   "trecho": "deve o plano de saúde comprovar o incremento da sinistralidade, bem como o aumento dos custos médico-hospitalares, sob pena de configurar abusividade"
+  },
+  "TJDFT-84e2e318-b273-487e-9a4f-3832e1a4c66a": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor recorreu e perdeu. O aumento de 23,32% para quem tem 71 anos ou mais estava previsto no contrato, e a perícia disse que ele tem base técnica e fica abaixo da média do mercado. O aumento anual, pela alta dos custos médicos, também foi mantido.",
+   "trecho": "evidenciando que o reajuste de 23,32% para a faixa etária de 71 anos ou mais está abaixo da média de mercado"
+  },
+  "TJDFT-784b4d76-4680-4ffa-95bb-fad85326180d": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O plano recorreu e perdeu, por votação dividida, numa questão de prova. Em plano coletivo, é a operadora que deve mostrar o cálculo do aumento pelo uso, porque os dados estão com ela. O tribunal ainda não decidiu se o aumento é abusivo.",
+   "trecho": "os elementos necessários à demonstração da regularidade dos reajustes por sinistralidade estão predominantemente em poder da operadora"
+  },
+  "TJDFT-ea3ebfcc-7bf4-4028-969e-f2f513652cf6": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os consumidores recorreram e ganharam com urgência. O aumento por idade estava no contrato, mas o percentual para quem tem 59 anos ou mais foi alto demais e deve ser afastado. Prever aumento por idade não é abusivo por si só; é preciso olhar cada caso.",
+   "trecho": "o percentual de aumento estabelecido para a décima faixa etária (59 anos ou mais) foi demasiadamente elevado"
+  },
+  "TJDFT-1abcaff2-eb8b-420e-898f-e01b9fe8950e": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A consumidora recorreu e ganhou. O plano individual aumentou acima do teto da ANS, mesmo depois de decisão judicial que o obrigava a respeitar esse limite. Deve devolver em dobro o que cobrou a mais e não pode passar do teto nos próximos aumentos anuais, sob pena de multa.",
+   "trecho": "abster-se de lançar, nas parcelas vincendas, reajustes anuais superiores aos percentuais máximos fixados pela ANS para planos individuais ou familiares"
+  },
+  "TJDFT-abad060d-a28b-409f-93f9-266cbcc08bb4": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A consumidora recorreu e ganhou em parte. O aumento de 74,7% aos 50 anos estava no contrato, mas o plano não mostrou os cálculos, mesmo cobrado; o percentual certo será calculado depois. Os aumentos anuais de 15,5% e 9,63% respeitaram o limite da ANS e foram mantidos.",
+   "trecho": "não demonstrou, mesmo instada para tanto no curso do processo de origem, os cálculos contábeis para justificar a alteração relevante do valor da mensalidade"
+  },
+  "TJDFT-44bdec39-f7a3-41dd-a9ad-d476c3263277": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou, por votação dividida: caiu a ordem urgente que suspendia o aumento anual de 39,90% em plano coletivo. A falta dos cálculos no começo do processo não basta para provar o abuso, que ainda será examinado com mais provas.",
+   "trecho": "não constitui, isoladamente, prova suficiente da abusividade do reajuste"
+  },
+  "TJDFT-82c73137-feb9-4038-837c-34b6f8338025": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O pedido urgente para baixar a mensalidade de um plano coletivo foi negado. O contrato cita o índice FIPE Saúde, mas também permite considerar outros custos, e é preciso reunir provas. O teto da ANS para planos individuais não vale de forma automática para os coletivos.",
+   "trecho": "Os índices da ANS destinados aos planos individuais ou familiares não constituem parâmetro automático para os contratos coletivos."
+  },
+  "TJDFT-1868f58c-0a8a-40f5-8105-51a3c2eaf670": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Não trata de aumento, e sim de tratamento negado. O plano dos servidores do Distrito Federal recorreu e perdeu: deve pagar a infiltração de ácido hialurônico nos dois ombros do paciente, que já tinha tentado remédios e fisioterapia sem melhora.",
+   "trecho": "A solicitação foi recusada pelo plano, tendo em vista a previsão de viscossuplementação (infiltração de ácido hialurônico) apenas para a articulação do joelho"
   }
  },
  "resumo": {
@@ -436,6 +520,12 @@
    "TJSC": "Segue as mesmas regras: manteve aumentos por idade em que a perícia não achou irregularidade [TJSC-321747049139605988581387477037] e anulou o que dobrou a mensalidade aos 60 anos sem base técnica [TJSC-321680904237201262295589297666]. No aumento pelo uso, manteve o que o plano provou com cálculo [TJSC-321678390054147040512334776035] e tirou o que ele não provou [TJSC-321749746737886491745467770884]. Também anulou sentença dada sem perícia [TJSC-321758826389812060956431831972].",
    "relacao": "igual",
    "comparacao": "Os dois aplicam os Temas 952 e 1016 ao aumento por idade e aceitam o aumento pelo uso do plano, se não for exagerado e o plano provar o que o justifica. Quando falta a conta técnica, os dois mandam fazê-la, em geral depois da sentença; o TJSC também já anulou sentenças para fazer a perícia antes."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "É abusivo o aumento por idade que o plano não justifica com cálculos, como o de 74,7% aos 50 anos [TJDFT-abad060d-a28b-409f-93f9-266cbcc08bb4], ou que desrespeita as faixas de idade da norma [TJDFT-9ee7328c-5a1e-4d41-84d2-7f5dc392ea60]. O de 23,32% para quem tem 71 anos ou mais valeu, porque estava no contrato e passou pela perícia [TJDFT-84e2e318-b273-487e-9a4f-3832e1a4c66a]. No plano individual, o aumento anual não pode passar do teto da ANS [TJDFT-1abcaff2-eb8b-420e-898f-e01b9fe8950e]. No coletivo, em regra, esse teto não vale, mas o plano deve provar a base do aumento pelo uso [TJDFT-784b4d76-4680-4ffa-95bb-fad85326180d].",
+    "relacao": "igual"
+   }
   }
  },
  "retrato": {

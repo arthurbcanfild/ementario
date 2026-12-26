@@ -1,0 +1,415 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-000876684": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de contrabando. O STJ manteve a prova porque a defesa não apontou nada que pusesse em dúvida a forma como ela foi preservada.",
+   "trecho": "a defesa não apontou nenhum elemento capaz de desacreditar a preservação das provas produzidas"
+  },
+  "STJ-000894358": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de tráfico. As amostras de droga foram para a perícia sem lacre, mas o STJ manteve o laudo: não havia sinal de adulteração nem prejuízo demonstrado. A defesa só conseguiu um regime inicial mais leve, o semiaberto.",
+   "trecho": "A ausência de lacre nas amostras periciais não configura, por si só, quebra da cadeia de custódia"
+  },
+  "STJ-1439444": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de estupro de vulnerável. O STJ manteve as conversas de aplicativo como prova: foram gravadas inteiras em vídeo, tinham sequência lógica e não havia sinal concreto de manipulação.",
+   "trecho": "descrevendo a gravação integral em vídeo, a coerência narrativa e a sequência lógica temporal das mensagens"
+  },
+  "STJ-000890774": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Habeas corpus da defesa contra condenação por estupro de vulnerável. O STJ aceitou os prints de WhatsApp: foram feitos por um familiar da vítima, com ferramentas do próprio aplicativo, e a vítima e o réu confirmaram a troca de mensagens.",
+   "trecho": "tanto a vítima quanto o réu confirmaram a troca de mensagens"
+  },
+  "STJ-000892735": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Habeas corpus da defesa em caso de tráfico, porque o material apreendido estava sem lacre. O STJ negou: falta de lacre ou de ficha de acompanhamento não anula a prova sozinha. Era preciso mostrar adulteração ou contaminação, o que não ocorreu.",
+   "trecho": "a simples ausência de lacre ou ficha de acompanhamento não implica, por si só, na nulidade da prova"
+  },
+  "STJ-000904582": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de tráfico, contra provas digitais. O STJ negou: não se presume que a prova digital é confiável, mas também não se presume que foi adulterada. A defesa fez alegações genéricas e não mostrou nenhuma alteração.",
+   "trecho": "não pode ser presumida a existência de vícios ou de adulterações nas evidências digitais"
+  },
+  "STJ-1465015": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de contrabando de cigarros eletrônicos. O STJ manteve a condenação: os documentos da fiscalização bastam para provar o crime e a origem da mercadoria, e as regras de guarda da prova não tornam a perícia direta obrigatória.",
+   "trecho": "não impõe alteração desse entendimento quando a materialidade é comprovada por meios idôneos"
+  },
+  "STJ-1487617": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa contra mensagens e áudios tirados de celulares. O STJ manteve a prova: a perícia seguiu normas técnicas e usou o código hash, que mostra se o arquivo mudou. A defesa não apontou nenhum defeito concreto.",
+   "trecho": "a quebra da cadeia de custódia não gera nulidade automática, exigindo-se a avaliação da confiabilidade da prova"
+  },
+  "STJ-000894753": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de crime sexual, contra uma prova de áudio. O STJ negou: não houve prejuízo, porque o áudio nem foi usado para condenar. Bastaram os depoimentos e a palavra da vítima.",
+   "trecho": "A prova questionada não foi utilizada para a condenação, sendo suficientes os depoimentos e a palavra da vítima"
+  },
+  "STJ-1467100": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de associação criminosa e incêndio. A polícia mexeu nos celulares antes da extração técnica, mas o STJ manteve a prova: havia ordem judicial, relatórios e códigos de conferência, e a defesa teve acesso a tudo sem apontar erro.",
+   "trecho": "A inobservância de formalidades da cadeia de custódia não acarreta nulidade automática das provas digitais"
+  },
+  "STJ-1490243": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "Recurso do Ministério Público, negado. O STJ anulou a condenação e mandou retirar as provas: eram só relatórios e fotos da tela do celular, sem perícia, sem cópia fiel e sem código de conferência. É o Estado que deve provar que o material é íntegro.",
+   "trecho": "É ônus do Estado comprovar integridade e autenticidade da prova digital por meio da documentação da cadeia de custódia"
+  },
+  "STJ-1496161": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa contra prints de WhatsApp mostrados pela vítima na delegacia. O STJ manteve a prova: foi feita por particular, confirmada em juízo, sem sinal de manipulação, e o réu admitiu ter enviado mensagem.",
+   "trecho": "Prints de mensagens de WhatsApp obtidos por particular, confirmados em juízo e sem indícios de manipulação, não configuram violação"
+  },
+  "STJ-000896972": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Recurso da defesa em caso de tráfico. As amostras de droga foram para a perícia sem lacre numerado. O STJ entendeu que isso quebra a cadeia de custódia, anulou a prova da droga e absolveu o réu.",
+   "trecho": "A ausência de lacres com numeração individualizada nas amostras enviadas para perícia constitui quebra da cadeia de custódia"
+  },
+  "STJ-000836125": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Recurso da defesa em caso de furto, organização criminosa e lavagem. A polícia não registrou nada do que fez com os computadores apreendidos. O STJ, por maioria, proibiu o uso das provas tiradas deles e das que vieram delas.",
+   "trecho": "a polícia não documentou nenhum dos atos por ela praticados na arrecadação, armazenamento e análise dos computadores apreendidos"
+  },
+  "STJ-1515281": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Habeas corpus da defesa em caso de estupro, contra prints de WhatsApp entregues pela vítima. O STJ manteve a prova: falta de perícia não anula sozinha, e a defesa não questionou as mensagens nas instâncias anteriores. Só a pena foi reduzida.",
+   "trecho": "não enseja, por si só, violação da cadeia de custódia ou torna nula a prova obtida"
+  },
+  "STJ-939347": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Recurso da defesa em caso de organização criminosa. O processo não explicava como a polícia obteve as capturas de tela do celular. O STJ anulou o julgamento da apelação e mandou refazê-lo; se a prova vale ou não, o tribunal local ainda vai decidir.",
+   "trecho": "anular o acórdão de apelação e determinar o retorno dos autos ao Tribunal de origem para novo julgamento"
+  },
+  "STJ-1528495": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Habeas corpus da defesa contra condenação definitiva por tráfico. O STJ negou: não cabia essa via no lugar do recurso, as instâncias anteriores já tinham rejeitado a falha na extração dos celulares e havia outras provas.",
+   "trecho": "a condenação se apoiou em conjunto probatório robusto, não exclusivamente em dados extraídos dos aparelhos celulares"
+  },
+  "STJ-1528345": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Habeas corpus da defesa contra prisão preventiva por tráfico. O STJ manteve a prisão e não decidiu sobre a guarda da prova: isso exige produzir e analisar provas, o que não cabe em habeas corpus.",
+   "trecho": "A análise de suposta quebra da cadeia de custódia demanda dilação probatória e revolvimento fático-probatório"
+  },
+  "TJSC-321796319067940923892262974977": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de tráfico e porte de arma. O TJSC manteve os dados do celular: o aparelho chegou lacrado à perícia, e a extração teve controle técnico. Não ter gerado o código hash na hora da apreensão, sozinho, não invalida a prova.",
+   "trecho": "A ausência de geração de código hash no exato momento da apreensão, desacompanhada de elemento concreto indicativo de adulteração, não basta para invalidar a prova"
+  },
+  "TJSC-321695299667131442075197768100": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Habeas corpus da defesa para encerrar ação por tráfico, porque a droga estaria sem lacre. O TJSC não analisou o pedido: a questão deve ser discutida na fase de provas do processo, e não havia indício de adulteração.",
+   "trecho": "MATÉRIA QUE DEVE SER DEBATIDA DURANTE A INSTRUÇÃO CRIMINAL"
+  },
+  "TJSC-321784665165353881845930063143": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Recurso da defesa de réu condenado por crime militar. As filmagens e o áudio não tinham registro de como foram obtidos e guardados, nem perícia. O TJSC desconsiderou essas provas e, como o resto não bastava, absolveu.",
+   "trecho": "o que compromete a confiabilidade das filmagens e do arquivo de áudio"
+  },
+  "TJSC-321787755897106167880219299444": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de tráfico e arma, contra imagens das câmeras de um condomínio. O TJSC manteve a prova: não havia sinal concreto de adulteração, e a condenação também se apoiou em depoimentos, apreensões e laudos.",
+   "trecho": "A mera inobservância de procedimentos técnicos ideais não conduz automaticamente à nulidade da prova"
+  },
+  "TJSC-321789665079093299659993602917": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Habeas corpus da defesa em ação por roubo e lavagem de dinheiro. O TJSC não analisou o pedido: discutir a guarda e a integridade da prova digital exige análise de provas, e não havia risco à liberdade dos réus.",
+   "trecho": "demandam aprofundamento do conjunto fático-probatório e dilação probatória, incompatíveis com a cognição sumária do habeas corpus"
+  },
+  "TJSC-321794516952204713968745189055": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa contra decisão que manteve prova tirada de celular. O TJSC confirmou: a lei exige registrar o caminho da prova, mas não um método técnico único. Faltar o código hash ou a cópia espelhada não derruba a prova automaticamente.",
+   "trecho": "afastando, contudo, a existência de método técnico único ou de causa automática de inadmissibilidade"
+  },
+  "TJSC-321777400733331044615402307474": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de crime ambiental, que dizia faltar resposta sobre a guarda da prova e a falta de perícia. O TJSC rejeitou: a tese já tinha sido analisada e recusada, e a impossibilidade da perícia estava justificada.",
+   "trecho": "IMPOSSIBILIDADE DE REALIZAÇÃO DE PERÍCIA SUFICIENTEMENTE JUSTIFICADA"
+  },
+  "TJSC-321774647583860774255732050633": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Recurso da defesa em caso de furto. As filmagens de câmera interna foram copiadas sem código hash e sem registro de quem coletou e como. O TJSC desconsiderou as imagens, anulou também o reconhecimento do réu e o absolveu.",
+   "trecho": "INEXISTÊNCIA DE HASH CRIPTOGRÁFICO E REGISTRO DE AUDITABILIDADE"
+  },
+  "TJSC-321789481172735927434804464549": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de tráfico. A perícia não separou as pedras achadas com o réu da porção maior achada perto. O TJSC viu falha, mas manteve a prova: os exames deram cocaína, e ele admitiu a posse e a venda.",
+   "trecho": "não demonstra, por si só, a imprestabilidade integral da prova material"
+  },
+  "TJSC-321741891450970120240602942311": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Habeas corpus da defesa em caso de peculato, contra decisão que manteve provas digitais. O TJSC não conheceu do pedido, porque exigiria análise aprofundada de provas, e não viu ilegalidade evidente. A decisão que manteve as provas continua valendo.",
+   "trecho": "ANÁLISE DE QUEBRA DA CADEIA DE CUSTÓDIA DE PROVAS DIGITAIS QUE DEMANDA APROFUNDADA INCURSÃO PROBATÓRIA"
+  },
+  "TJSC-321793737013280259426998359098": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Habeas corpus da defesa para encerrar ação por tráfico. Os objetos foram guardados juntos, o que pode ter dificultado saber qual tinha resíduo de cocaína. O TJSC manteve o laudo e os dados dos celulares: nada indicava troca ou alteração.",
+   "trecho": "tal circunstância não compromete a aptidão probatória do laudo nem torna imprestável o elemento de convicção produzido"
+  },
+  "TJSC-321752607113388282164185168366": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de tráfico. O laudo definitivo não trazia o número do lacre. O TJSC manteve a prova sobre os 240 micropontos de LSD: a descrição do que foi apreendido e do que foi periciado era a mesma. Só a pena mudou.",
+   "trecho": "EQUIVALÊNCIA NA DESCRIÇÃO DO MATERIAL PERICIADO E APREENDIDO"
+  },
+  "TJSC-321772537091205473286528501514": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Recurso da defesa em caso de roubo. O TJSC absolveu por falta de prova de quem cometeu o crime, com dúvida sobre a cor da moto e sem perícia. A guarda da prova só aparece como reforço; não houve julgamento sobre falha nela.",
+   "trecho": "A ausência de prova técnica íntegra fragiliza a confiabilidade dos indícios colhidos"
+  },
+  "TJSC-321784739045001893523610085236": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de tráfico. A droga foi transportada sem lacre, mas o TJSC manteve a prova: cada etapa, da apreensão ao laudo final, estava registrada sem falhas no caminho. A pena foi reduzida por outros motivos.",
+   "trecho": "ELOS DOCUMENTADOS DE FORMA CONTÍNUA E RASTREÁVEL, DA APREENSÃO AO LAUDO PERICIAL DEFINITIVO"
+  },
+  "TJSC-321796920121183914807548329648": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Recursos da defesa em caso de droga e celulares achados em presídio. O material só chegou à Polícia Civil cinco dias depois, sem registro de quem o guardou, onde e como. O TJSC, por maioria, anulou a prova e absolveu os três réus.",
+   "trecho": "Vestígios materiais entregues à Polícia Civil cinco dias após a ocorrência, sem auto contemporâneo de apreensão"
+  },
+  "TJSC-321790717064020537131025879215": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de associação para o tráfico. O TJSC manteve os dados do celular: havia registro do recebimento, lacração, transporte, perícia e novo lacre, e os laudos explicaram as dúvidas da defesa. Só as penas foram reduzidas.",
+   "trecho": "permitindo a completa rastreabilidade do vestígio digital"
+  },
+  "TJSC-321797542137335018999922144264": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Recurso da defesa em caso de estupro de vulnerável. O TJSC não analisou a falha na guarda dos áudios, porque a defesa não levantou isso na primeira instância. A condenação foi mantida; só a indenização por dano moral caiu.",
+   "trecho": "não foram submetidas ao juízo de origem, de modo que sua apreciação direta em grau recursal configuraria supressão de instância"
+  },
+  "TJSC-321797615154024069882726450687": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de tráfico. O peso da droga era diferente nos documentos, mas o TJSC manteve a prova: apreensão, exame inicial e laudo final batiam entre si, sem sinal de troca, adulteração ou extravio.",
+   "trecho": "A divergência de massas não comprometeu a autenticidade da prova, inexistindo prejuízo à defesa"
+  },
+  "TJDFT-21a779d5-2aab-4af5-9fe8-cec571b7ebb8": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de ameaça contra mulher. O TJDFT aceitou os prints de WhatsApp sem perícia: foram confirmados em juízo e não havia sinal de adulteração. Para a turma, cabe à defesa provar a falha.",
+   "trecho": "cabendo à Defesa o ônus de comprovar a alegada quebra da cadeia de custódia"
+  },
+  "TJDFT-34047491-cb3f-4c7b-8dd6-bbd9d5823a7c": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de ameaça e injúria racial em contexto de violência doméstica. O TJDFT manteve as provas digitais, reconhecidas pelo próprio acusado, porque não foi mostrada adulteração. A pena e a indenização foram reduzidas.",
+   "trecho": "Não há nulidade por suposta quebra da cadeia de custódia quando não comprovada adulteração, manipulação ou prejuízo"
+  },
+  "TJDFT-c727af12-13c6-4312-a9c8-7c6ddffebfc4": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de perseguição contra mulher. O TJDFT manteve as mensagens e os áudios apresentados pela vítima: não eram a única prova e não havia sinal de alteração.",
+   "trecho": "não foram o único meio de prova, bem como não demonstrado qualquer indício de adulteração ou de alteração das conversas"
+  },
+  "TJDFT-2f497659-3195-4932-8806-c1860b04d173": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de posse de munição. O TJDFT rejeitou a falha na guarda do material: alegar adulteração sem prova não basta. O réu foi absolvido por outro motivo: ter uma só munição foi considerado insignificante.",
+   "trecho": "A mera alegação, sem prova, de adulteração ou interferência no material apreendido"
+  },
+  "TJDFT-2c6722c0-2f0b-42f1-a59f-aaa10d1658f1": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de ameaça contra mulher. O TJDFT aceitou a captura de tela sem perícia: a vítima entregou as mensagens logo após os fatos, e ninguém mostrou manipulação. O número do telefone era o mesmo usado para intimar o réu.",
+   "trecho": "A ausência de perícia técnica não invalida a prova digital quando inexiste controvérsia concreta acerca da autenticidade"
+  },
+  "TJDFT-e031cc39-210c-4243-8936-8da2b82fa23b": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de injúria racial e racismo por mensagens. O TJDFT manteve a prova: a vítima enviou os arquivos, eles passaram por perícia e não havia sinal de adulteração. A alegação de falha era genérica.",
+   "trecho": "Os arquivos digitais foram encaminhados pela vítima, juntados aos autos e submetidos à perícia"
+  },
+  "TJDFT-4d5923f5-3745-4d3e-8169-74155707b18d": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de descumprimento de medida protetiva. O TJDFT manteve os prints de WhatsApp, confirmados pela vítima e sem sinal concreto de adulteração. O réu foi absolvido por outro motivo: a vítima concordou com o contato.",
+   "trecho": "a defesa não apresentou qualquer indício concreto de adulteração, e as mensagens guardam coerência lógica e temporal"
+  },
+  "TJDFT-ad170b92-4ed2-464a-a267-70ca4633efed": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de ameaça contra mulher. O TJDFT aceitou o print de conversa do Instagram porque foi entregue por quem participou da conversa e confirmado pelas outras provas.",
+   "trecho": "desde que fornecida voluntariamente por um dos interlocutores e seja corroborada pelas demais provas produzidas em Juízo"
+  },
+  "TJDFT-1fc3ef60-936e-4e45-8b2f-010682ff53ba": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de ameaça contra mulher. O TJDFT manteve os prints de WhatsApp entregues pela vítima, porque o próprio réu confirmou em juízo que enviou as mensagens.",
+   "trecho": "A confirmação espontânea do envio das mensagens em juízo pelo réu valida o conteúdo probatório"
+  },
+  "TJDFT-a73878c3-d764-4672-848f-422a9daf885e": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de resistência e lesão corporal, contra áudios entregues por testemunha. O TJDFT manteve a prova: as regras de guarda valem com menos rigor para material entregue por vontade própria, e havia outras provas.",
+   "trecho": "não se aplica com o mesmo rigor a elementos informativos entregues voluntariamente à autoridade policial"
+  },
+  "TJDFT-4f53f8cb-fcb7-4011-a159-559e3b65a6c5": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Recurso da defesa em caso de ameaça contra mulher, contra uma gravação de tela. O TJDFT manteve a prova: a alegação era genérica, o réu confessou em juízo o envio das mensagens, e a vítima confirmou o conteúdo.",
+   "trecho": "sobretudo quando o réu confessa em juízo o envio das mensagens e a vítima confirma seu recebimento e teor"
+  },
+  "TJDFT-7c732c38-9f64-4858-a5dc-7814cb92af96": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Habeas corpus da defesa para encerrar ação por perseguição. O TJDFT negou e não decidiu se as capturas de tela valem: isso deve ser discutido na fase de provas, e o juiz do caso ainda não tinha analisado o pedido.",
+   "trecho": "é própria da instrução processual, momento em que se viabilizam o contraditório e o exame técnico"
+  }
+ },
+ "resumo": {
+  "frase": "Não automaticamente. Nos casos lidos do STJ e do TJSC, a prova foi mantida quando não havia sinal de que alguém mexeu nela, e foi anulada quando faltou lacre ou registro de como o material foi guardado ou copiado, a ponto de não dar para confiar que era o mesmo.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "A falha não anula sozinha",
+    "texto": "Cadeia de custódia é o registro do caminho da prova, da coleta até o julgamento. STJ e TJSC dizem que uma falha nesse registro não derruba a prova automaticamente: é preciso ver se ela ainda é confiável [STJ-1487617] [STJ-1467100] [TJSC-321789481172735927434804464549]. Alegação genérica da defesa não bastou nos casos lidos [STJ-000904582] [TJSC-321787755897106167880219299444]. Mas há decisões do STJ dizendo que é o Estado que deve provar que o material é íntegro, quando a polícia não registrou o que fez [STJ-000836125] [STJ-1490243]."
+   },
+   {
+    "titulo": "Droga sem lacre: há decisões nos dois sentidos",
+    "texto": "Na Quinta Turma do STJ, em novembro de 2024, a falta de lacre numerado nas amostras levou à absolvição [STJ-000896972]. No mesmo mês e no seguinte, a mesma turma decidiu que a falta de lacre, sozinha, não anula, porque não havia sinal de adulteração [STJ-000892735] [STJ-000894358]. No TJSC, a prova foi mantida quando o laudo não trazia o número do lacre, mas a descrição da droga era a mesma [TJSC-321752607113388282164185168366], e quando a droga foi transportada sem lacre, mas cada etapa estava registrada [TJSC-321784739045001893523610085236]."
+   },
+   {
+    "titulo": "Celular, computador e câmera",
+    "texto": "No STJ, a prova caiu quando a polícia não registrou como tratou os computadores [STJ-000836125] ou só juntou fotos da tela do celular, sem perícia [STJ-1490243]. Foi mantida quando houve perícia com hash, um código que mostra se o arquivo mudou [STJ-1487617]. No TJSC, a 6ª Câmara Criminal desconsiderou filmagens copiadas sem esse código e sem registro da coleta [TJSC-321774647583860774255732050633] [TJSC-321784665165353881845930063143]. Já a 4ª Câmara manteve imagens das câmeras de um condomínio, porque ninguém mostrou adulteração e havia outras provas [TJSC-321787755897106167880219299444]."
+   },
+   {
+    "titulo": "Print de conversa entregue pela vítima",
+    "texto": "No STJ, prints de WhatsApp feitos pela vítima ou por um familiar foram aceitos quando não havia sinal de manipulação [STJ-1496161] [STJ-000890774] [STJ-1515281]. A falta de perícia, sozinha, não os anulou [STJ-1515281]. Uma das decisões explica a diferença: os julgados que a defesa citou tratavam de prova digital colhida pela polícia sem técnica adequada, e não de material feito por particular e confirmado em juízo [STJ-1496161]. Os casos lidos do TJSC não trataram desse ponto."
+   },
+   {
+    "titulo": "O que acontece quando a prova cai",
+    "texto": "As provas que só existem por causa dela caem junto [STJ-000836125] [TJSC-321796920121183914807548329648]. Se não sobra prova suficiente, o réu é absolvido: foi o que houve com droga e celulares de um presídio que ficaram cinco dias sem registro de guarda [TJSC-321796920121183914807548329648]. O STJ também já mandou dar nova sentença sem a prova anulada [STJ-1490243] e refazer um julgamento que não explicou como as telas do celular foram obtidas [STJ-939347]. Se há outras provas válidas, a condenação pode continuar [STJ-000894753] [TJSC-321787755897106167880219299444]."
+   },
+   {
+    "titulo": "Hora e lugar de reclamar",
+    "texto": "O TJSC não analisou a falha quando a defesa só a apontou no recurso, sem ter falado disso na primeira instância [TJSC-321797542137335018999922144264]. No habeas corpus, a discussão costuma esbarrar na necessidade de analisar provas, e o assunto fica para o andamento normal do processo [STJ-1528345] [TJSC-321789665079093299659993602917] [TJSC-321695299667131442075197768100]. Mas o STJ já anulou uma condenação em habeas corpus, por iniciativa própria [STJ-1490243]."
+   }
+  ],
+  "favor": [
+   "STJ-1490243",
+   "STJ-000896972",
+   "STJ-000836125",
+   "TJSC-321796920121183914807548329648",
+   "TJSC-321784665165353881845930063143",
+   "TJSC-321774647583860774255732050633"
+  ],
+  "contra": [
+   "STJ-1487617",
+   "STJ-000892735",
+   "STJ-1496161",
+   "TJSC-321787755897106167880219299444",
+   "TJSC-321796319067940923892262974977",
+   "TJSC-321784739045001893523610085236"
+  ],
+  "tribunais": {
+   "STJ": "A falha não anula a prova automaticamente; pesa se ela ainda é confiável [STJ-1467100]. Anulou provas de computadores sem nenhum registro do trabalho da polícia [STJ-000836125] e fotos de tela de celular sem perícia [STJ-1490243]. Sobre droga sem lacre, há decisões nos dois sentidos: uma absolveu [STJ-000896972], outra manteve o laudo por não haver sinal de adulteração [STJ-000894358].",
+   "TJSC": "Também não anula automaticamente: olha se há sinal de troca, adulteração ou perda de confiança na prova [TJSC-321789481172735927434804464549] [TJSC-321787755897106167880219299444]. Droga transportada sem lacre valeu porque cada etapa estava registrada [TJSC-321784739045001893523610085236]. A 6ª Câmara Criminal anulou provas sem registro de guarda [TJSC-321796920121183914807548329648] e filmagens sem controle técnico [TJSC-321774647583860774255732050633].",
+   "relacao": "igual",
+   "comparacao": "Nos dois, a falha não anula a prova sozinha: o que pesa é se ainda dá para confiar nela. E os dois têm decisões que anularam provas por falta de registro de como foram guardadas ou copiadas. A diferença de rigor aparece dentro de cada tribunal, não entre um e outro."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Também não anula automaticamente. Muitos casos lidos tratam de mensagens ou áudios entregues pela vítima ou por testemunha, e a prova foi aceita sem perícia quando não havia sinal de adulteração [TJDFT-2c6722c0-2f0b-42f1-a59f-aaa10d1658f1] [TJDFT-21a779d5-2aab-4af5-9fe8-cec571b7ebb8]. Pesou o réu confirmar as mensagens em juízo [TJDFT-1fc3ef60-936e-4e45-8b2f-010682ff53ba]. Alegação sem prova não bastou [TJDFT-2f497659-3195-4932-8806-c1860b04d173].",
+    "relacao": "igual"
+   }
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "STJ": {
+    "total": 127,
+    "placar": {
+     "em_parte": 15,
+     "negou": 84,
+     "aceitou": 4,
+     "nao_conheceu": 18,
+     "outro": 5,
+     "nao_identificado": 1
+    }
+   },
+   "TJDFT": {
+    "total": 533,
+    "placar": {
+     "em_parte": 127,
+     "negou": 321,
+     "aceitou": 11,
+     "outro": 74
+    }
+   },
+   "TJSC": {
+    "total": 489,
+    "placar": {
+     "negou": 293,
+     "nao_conheceu": 14,
+     "aceitou": 19,
+     "em_parte": 112,
+     "outro": 43,
+     "nao_identificado": 8
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 821,
+    "placar": {
+     "negou": 772,
+     "outro": 13,
+     "em_parte": 11,
+     "aceitou": 6,
+     "nao_conheceu": 18,
+     "nao_identificado": 1
+    }
+   },
+   "TJSC": {
+    "total": 24,
+    "placar": {
+     "negou": 24
+    }
+   },
+   "TJDFT": {
+    "total": 32,
+    "placar": {
+     "negou": 30,
+     "aceitou": 1,
+     "em_parte": 1
+    }
+   }
+  },
+  "precedentes": {}
+ }
+}

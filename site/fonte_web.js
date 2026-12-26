@@ -16,7 +16,8 @@ export function fonteWeb(raiz, espera = 5000) {
       const url = endereco(n);
       if (tam === undefined) return new Uint8Array(await (await pegar(url)).arrayBuffer());
       if (inteiros.has(url)) return (await inteiros.get(url)).subarray(ini, ini + tam);
-      const r = await pegar(url, { headers: { Range: `bytes=${ini}-${ini + tam - 1}` } });
+      // Cada pedaço com endereço próprio: no mesmo endereço, o navegador baixa um de cada vez, e um pedido parado segura todos os outros.
+      const r = await pegar(`${url}${url.includes("?") ? "&" : "?"}p=${ini}-${tam}`, { headers: { Range: `bytes=${ini}-${ini + tam - 1}` } });
       const b = new Uint8Array(await r.arrayBuffer());
       if (r.status === 206) return b;
       inteiros.set(url, Promise.resolve(b)); // hospedagem sem Range: guarda o arquivo todo

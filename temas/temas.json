@@ -114,6 +114,12 @@
    "SV": [
     59
    ]
+  },
+  "lei": {
+   "nome": "Lei 15.358/2026",
+   "desde": "2026-03-25",
+   "texto": "A pena do tráfico dobra quando o crime é cometido por integrante de organização criminosa ultraviolenta ou de milícia, dentro dessa atuação. Pena mais dura só vale para crime cometido a partir dessa data.",
+   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
   }
  },
  {
@@ -163,7 +169,13 @@
    676
   ],
   "temas": [],
-  "vigiar": "(?:decret|convert|convers|requisito|manuten|revog|reavali)[^.]{0,60}prisao preventiva|prisao preventiva[^.]{0,40}(?:de oficio|requisito|reavali)"
+  "vigiar": "(?:decret|convert|convers|requisito|manuten|revog|reavali)[^.]{0,60}prisao preventiva|prisao preventiva[^.]{0,40}(?:de oficio|requisito|reavali)",
+  "lei": {
+   "nome": "Lei 15.358/2026",
+   "desde": "2026-03-25",
+   "texto": "O crime cometido por integrante de organização criminosa ultraviolenta ou de milícia, dentro dessa atuação, entrou na lista dos que admitem prisão preventiva.",
+   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
+  }
  },
  {
   "slug": "busca-domiciliar",
@@ -816,7 +828,13 @@
    "progressão de regime exame criminológico desfavorável",
    "exame criminológico fundamentação gravidade abstrata",
    "progressão de regime bom comportamento carcerário"
-  ]
+  ],
+  "lei": {
+   "nome": "Lei 15.358/2026",
+   "desde": "2026-03-25",
+   "texto": "O tempo mínimo para progredir subiu nos crimes hediondos e equiparados, como o tráfico: 70% da pena para o primário e 80% para o reincidente nesse tipo de crime. São 75% no feminicídio e 85% para o reincidente em crime hediondo com morte. Regra mais dura só vale para crime cometido a partir dessa data.",
+   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
+  }
  },
  {
   "slug": "falta-grave",
@@ -5118,6 +5136,1541 @@
    "semiliberdade ato infracional",
    "ato infracional insuficiência de provas improcedência",
    "medida socioeducativa prescrição"
+  ]
+ },
+ {
+  "slug": "associacao-para-o-trafico",
+  "titulo": "Associação para o tráfico",
+  "area": "Criminal",
+  "pergunta": "O que precisa ser provado para condenar alguém por associação para o tráfico?",
+  "apelidos": "art. 35, facção, estabilidade, permanência, lei de drogas, grupo",
+  "pesquisa": "associação para o tráfico estabilidade permanência",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "associac(?:ao|oes) (?:para|ao) ?(?:o |a )?(?:trafico|narcotrafic|pratica do trafico)|art(?:igo|\\.)? ?35\\b",
+  "noTexto": "estabilidade|estavel|permanen|affectio|vinculo associativo|animus associativo",
+  "foraDoTitulo": "prisao preventiva|excesso de prazo|execucao penal|progressao",
+  "lados": {
+   "favor": "Absolveram: faltou prova do vínculo estável",
+   "contra": "Condenaram: vínculo estável provado"
+  },
+  "recortes": [
+   {
+    "nome": "Domínio de facção na área",
+    "regra": "faccao|comando vermelho|terceiro comando|\\bpcc\\b|\\bpgc\\b|primeiro (?:comando|grupo)|(?:area|local|localidade|regiao)[^.;]{0,30}domina"
+   },
+   {
+    "nome": "Mensagens de celular ou interceptação",
+    "regra": "interceptac|celular|mensagens|whatsapp|conversas"
+   },
+   {
+    "nome": "Rádio comunicador ou \"olheiro\"",
+    "regra": "radio|olheiro|fogueteiro|\\bvapor\\b"
+   },
+   {
+    "nome": "Divisão de tarefas",
+    "regra": "divisao de (?:tarefas|funcoes)|funcoes definidas"
+   },
+   {
+    "nome": "Reunião só naquele dia",
+    "regra": "eventual|ocasional|episodic|coautoria|concurso de (?:pessoas|agentes)"
+   },
+   {
+    "nome": "Efeito no tráfico privilegiado",
+    "regra": "privilegiad|33, ?§ ?4|minorante|redutor"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "associacao para o trafico",
+  "tambem": [
+   "associação para o tráfico absolvição falta de prova do vínculo estável",
+   "associação para o tráfico condenação mantida estabilidade e permanência demonstradas",
+   "art. 35 da Lei 11.343/2006 vínculo estável",
+   "associação para o tráfico facção criminosa área dominada"
+  ],
+  "lei": {
+   "nome": "Lei 15.358/2026",
+   "desde": "2026-03-25",
+   "texto": "A pena da associação para o tráfico dobra quando o crime é cometido por integrante de organização criminosa ultraviolenta ou de milícia, dentro dessa atuação. Pena mais dura só vale para crime cometido a partir dessa data.",
+   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
+  }
+ },
+ {
+  "slug": "droga-para-uso-proprio",
+  "titulo": "Droga para uso próprio ou tráfico",
+  "area": "Criminal",
+  "pergunta": "Como os tribunais separam quem usa de quem vende droga?",
+  "apelidos": "usuário, maconha, 40 gramas, art. 28, desclassificação, porte para consumo",
+  "pesquisa": "desclassificação tráfico para uso próprio",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "(?:uso|consumo) (?:proprio|pessoal)|art(?:igo|\\.)? ?28\\b|desclassificac|usuari",
+  "noTexto": "drogas?|entorpecente|maconha|cannabis|trafico",
+  "foraDoTitulo": "prisao preventiva|falta grave|progressao|lesao corporal|homicidio|roubo|furto",
+  "lados": {
+   "favor": "Reconheceram o uso próprio",
+   "contra": "Mantiveram como tráfico"
+  },
+  "recortes": [
+   {
+    "nome": "Maconha até 40 gramas",
+    "regra": "40 ?(?:g|gramas|\\()|quarenta gramas|\\b506\\b|635\\.?659"
+   },
+   {
+    "nome": "Quantidade da droga",
+    "regra": "quantidade"
+   },
+   {
+    "nome": "Dinheiro, balança ou embalagens",
+    "regra": "balanca|embalag|fracionad|porcionad|dinheiro|caderno|anotac"
+   },
+   {
+    "nome": "Palavra dos policiais",
+    "regra": "(?:palavra|depoimento|testemunho|relato)s?[^.;]{0,30}polic"
+   },
+   {
+    "nome": "Usuário que também vende",
+    "regra": "(?:condicao|qualidade) de usuari|usuario[^.;]{0,40}(?:nao (?:exclui|afasta|impede)|trafic)|concomit"
+   },
+   {
+    "nome": "Dentro da prisão",
+    "regra": "(?:estabelecimento|unidade|interior d[oa]) (?:prisional|presidio|penitenci|cadeia)|presidio"
+   }
+  ],
+  "sumulas": [
+   630
+  ],
+  "temas": [],
+  "stf": {
+   "RG": [
+    506
+   ]
+  },
+  "vigiar": "consumo (?:proprio|pessoal)",
+  "tambem": [
+   "desclassificação para o art. 28 da Lei 11.343/2006 consumo pessoal",
+   "posse de maconha para consumo pessoal tema 506",
+   "pequena quantidade de droga usuário desclassificação",
+   "tráfico pedido de desclassificação para porte de drogas para consumo próprio negado"
+  ]
+ },
+ {
+  "slug": "furto-noturno-e-qualificado",
+  "titulo": "Furto noturno e furto qualificado",
+  "area": "Criminal",
+  "pergunta": "O que faz a pena do furto aumentar ou diminuir?",
+  "apelidos": "arrombamento, escalada, repouso noturno, abuso de confiança, perícia, furto privilegiado, art. 155",
+  "pesquisa": "furto qualificado rompimento de obstáculo escalada perícia",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "furto",
+  "noTexto": "qualificad|repouso noturno|rompimento de obstaculo|escalada|abuso de confianca|privilegi",
+  "foraDoTitulo": "insignific|bagatela|prisao preventiva|execucao penal|falta grave|receptac|energia|seguro|estacionamento|responsabilidade civil",
+  "lados": {
+   "favor": "Tiraram ou reduziram o aumento da pena",
+   "contra": "Mantiveram o aumento da pena"
+  },
+  "recortes": [
+   {
+    "nome": "Falta de perícia no arrombamento",
+    "regra": "pericia|laudo|exame de corpo de delito|prova pericial"
+   },
+   {
+    "nome": "À noite",
+    "regra": "repouso noturno|periodo noturno"
+   },
+   {
+    "nome": "Noturno e qualificado juntos",
+    "regra": "1\\.?087|(?:incompatib|incabivel|inaplicab)[^.;]{0,80}(?:noturno|majorante|qualificad)"
+   },
+   {
+    "nome": "Réu primário e valor pequeno",
+    "regra": "privilegi|pequeno valor|155, ?§ ?2"
+   },
+   {
+    "nome": "Duas ou mais pessoas",
+    "regra": "concurso de (?:agentes|pessoas)"
+   },
+   {
+    "nome": "Escalada",
+    "regra": "escalada|muro|telhado|janela"
+   },
+   {
+    "nome": "Funcionário ou pessoa de confiança",
+    "regra": "abuso de confianca|empregad|funcionari"
+   }
+  ],
+  "sumulas": [
+   442,
+   511,
+   567
+  ],
+  "temas": [
+   1087,
+   1107,
+   1144,
+   561,
+   934
+  ],
+  "vigiar": "furto[^.]{0,80}(?:noturno|qualificad|privilegi)|repouso noturno",
+  "tambem": [
+   "furto repouso noturno causa de aumento",
+   "furto qualificado repouso noturno incompatibilidade tema 1087",
+   "furto privilegiado qualificado primário pequeno valor",
+   "furto qualificado concurso de agentes",
+   "furto qualificadora afastada ausência de laudo pericial",
+   "furto abuso de confiança qualificadora"
+  ],
+  "lei": {
+   "nome": "Lei 15.397/2026",
+   "desde": "2026-05-04",
+   "texto": "A pena geral do furto passou de 1 a 4 anos para 1 a 6 anos, e o aumento do furto à noite, de um terço para metade. Furto de celular, computador, arma de fogo ou animal doméstico tem pena de 4 a 10 anos. Pena mais dura só vale para crime cometido a partir dessa data.",
+   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15397-30-abril-2026-799020-publicacaooriginal-179083-pl.html"
+  }
+ },
+ {
+  "slug": "posse-e-porte-de-arma",
+  "titulo": "Posse e porte de arma e munição",
+  "area": "Criminal",
+  "pergunta": "Ter arma ou munição sem registro é sempre crime?",
+  "apelidos": "revólver, munição, numeração raspada, arma em casa, registro vencido, Estatuto do Desarmamento, CAC",
+  "pesquisa": "porte ilegal de arma de fogo atipicidade perigo abstrato",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "(?:porte|posse|posse ou porte)[^.]{0,40}(?:arma|munic|artefato)|art(?:igo|\\.)?s? ?(?:12|14|16)\\b|estatuto do desarmamento|10\\.826",
+  "noTexto": "arma|munic",
+  "foraDoTitulo": "prisao preventiva|roubo|homicidio|execucao penal|falta grave|branca|civil|mandado de seguranca",
+  "lados": {
+   "favor": "Absolveram ou reduziram a acusação",
+   "contra": "Mantiveram a condenação"
+  },
+  "recortes": [
+   {
+    "nome": "Só munição, sem arma",
+    "regra": "(?:apenas|so|somente|pequena quantidade de|posse de|porte de) munic|munic(?:ao|oes)[^.;]{0,40}(?:desacompanhad|sem (?:a )?arma|isolad)"
+   },
+   {
+    "nome": "Arma sem munição ou quebrada",
+    "regra": "desmunici|inapt|ineficaz|inoperan|defeit"
+   },
+   {
+    "nome": "Registro vencido",
+    "regra": "registro (?:vencid|expirad)|(?:vencid|expirad)[^.;]{0,30}registro"
+   },
+   {
+    "nome": "Numeração raspada",
+    "regra": "raspad|suprimid|adulterad|numerac"
+   },
+   {
+    "nome": "Em casa ou na rua",
+    "regra": "residencia|domicilio|interior d[ae] (?:casa|veiculo)|desclassificac"
+   },
+   {
+    "nome": "Junto com o tráfico",
+    "regra": "trafico|consunc|absorc|40, ?(?:inciso )?iv"
+   },
+   {
+    "nome": "Legítima defesa ou ameaças",
+    "regra": "legitima defesa|estado de necessidade|ameac|inexigibilidade"
+   }
+  ],
+  "sumulas": [
+   513,
+   668
+  ],
+  "temas": [
+   596,
+   1259
+  ],
+  "stf": {
+   "RG": [
+    650
+   ]
+  },
+  "vigiar": "(?:posse|porte)[^.]{0,40}arma de fogo|municao",
+  "tambem": [
+   "posse de munição sem arma princípio da insignificância",
+   "posse irregular de arma de fogo registro vencido",
+   "arma de fogo com numeração raspada",
+   "porte de arma desmuniciada crime de perigo abstrato",
+   "porte ilegal de arma de fogo desclassificação para posse",
+   "porte de arma e tráfico absorção consunção"
+  ],
+  "lei": {
+   "nome": "Lei 15.358/2026",
+   "desde": "2026-03-25",
+   "texto": "A pena da posse e do porte ilegal de arma aumenta em dois terços quando o crime está ligado ao tráfico de drogas. Pena mais dura só vale para crime cometido a partir dessa data.",
+   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
+  }
+ },
+ {
+  "slug": "receptacao",
+  "titulo": "Receptação: comprar coisa roubada",
+  "area": "Criminal",
+  "pergunta": "Quem é pego com um bem roubado responde mesmo dizendo que não sabia?",
+  "apelidos": "celular roubado, carro roubado, produto de crime, receptação culposa, art. 180",
+  "pesquisa": "receptação ciência da origem ilícita",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "receptac",
+  "noTexto": "origem|proveniencia|procedencia|dolo|ciencia|onus|culpos",
+  "foraDoTitulo": "prisao preventiva|execucao penal|falta grave|latrocinio",
+  "lados": {
+   "favor": "Absolveram ou reduziram para culposa",
+   "contra": "Condenaram: sabia ou devia saber"
+  },
+  "recortes": [
+   {
+    "nome": "Quem precisa provar",
+    "regra": "onus|156|inversao"
+   },
+   {
+    "nome": "Veículo",
+    "regra": "veiculo|automovel|motocicleta|placas?|chassi"
+   },
+   {
+    "nome": "Celular",
+    "regra": "celular|telefone|smartphone|iphone"
+   },
+   {
+    "nome": "Preço muito baixo ou sem nota",
+    "regra": "nota fiscal|preco|valor (?:muito |bem )?(?:inferior|abaixo|irrisorio)|vil"
+   },
+   {
+    "nome": "Comerciante (receptação qualificada)",
+    "regra": "qualificad|atividade (?:comercial|empresarial)|desmanche|ferro[- ]velho|sucata"
+   },
+   {
+    "nome": "Receptação culposa",
+    "regra": "culposa|180, ?§ ?3"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1434
+  ],
+  "vigiar": "receptacao",
+  "tambem": [
+   "receptação dolo ônus da prova origem lícita",
+   "receptação absolvição ausência de prova do dolo",
+   "receptação desclassificação para a forma culposa",
+   "receptação qualificada atividade comercial",
+   "receptação veículo furtado posse do bem inversão do ônus"
+  ],
+  "lei": {
+   "nome": "Lei 15.397/2026",
+   "desde": "2026-05-04",
+   "texto": "A pena da receptação simples passou de 1 a 4 anos para 2 a 6 anos. Vender ou revender animal de criação ou doméstico de origem criminosa passou a ter pena de 3 a 8 anos. Pena mais dura só vale para crime cometido a partir dessa data.",
+   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15397-30-abril-2026-799020-publicacaooriginal-179083-pl.html"
+  }
+ },
+ {
+  "slug": "estelionato",
+  "titulo": "Estelionato e golpes: processo criminal",
+  "area": "Criminal",
+  "pergunta": "A vítima de golpe precisa pedir o processo, e quando o golpe é crime?",
+  "apelidos": "golpe, pix, representação da vítima, art. 171, falso anúncio, fraude eletrônica, pacote anticrime",
+  "pesquisa": "estelionato representação da vítima",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "estelionato|fraude eletronica|art(?:igo|\\.)? ?171",
+  "noTexto": "representac|dolo|ardil|fraude|vantagem|condicao de procedibilidade",
+  "foraDoTitulo": "prisao preventiva|execucao penal|previdenciari|conflito (?:negativo )?de competencia|inss|seguro[- ]desemprego|judicial",
+  "lados": {
+   "favor": "Encerraram a ação ou absolveram",
+   "contra": "Mantiveram o processo ou a condenação"
+  },
+  "recortes": [
+   {
+    "nome": "Vítima não representou",
+    "regra": "representac|condicao de procedibilidade|decadenc"
+   },
+   {
+    "nome": "Crime anterior a 2020",
+    "regra": "13\\.964|pacote anticrime|retroa"
+   },
+   {
+    "nome": "Só dívida ou contrato não cumprido",
+    "regra": "ilicito civil|inadimplemento|descumprimento contratual|esfera civ"
+   },
+   {
+    "nome": "Golpe pela internet ou Pix",
+    "regra": "\\bpix\\b|internet|eletronic|whatsapp|rede social|\\bolx\\b|marketplace"
+   },
+   {
+    "nome": "Dono da conta que recebeu",
+    "regra": "conta (?:bancaria|corrente|de titularidade)|titular da conta|emprest(?:ou|imo) (?:d[ae] )?(?:sua )?conta|laranja"
+   },
+   {
+    "nome": "Vítima idosa",
+    "regra": "idos[oa]|171, ?§ ?4"
+   }
+  ],
+  "sumulas": [
+   17,
+   24,
+   48,
+   73,
+   244
+  ],
+  "temas": [
+   1138
+  ],
+  "vigiar": "estelionato",
+  "tambem": [
+   "estelionato representação retroatividade Lei 13.964/2019",
+   "estelionato ausência de dolo ilícito civil descumprimento de contrato",
+   "estelionato autoria comprovada conta bancária que recebeu o valor",
+   "estelionato fraude eletrônica",
+   "estelionato decadência representação inequívoca"
+  ],
+  "lei": {
+   "nome": "Lei 15.397/2026",
+   "desde": "2026-05-04",
+   "texto": "O pedido da vítima deixou de ser exigido: a lei revogou o § 5º do art. 171 do Código Penal. Ceder a conta bancária para receber dinheiro de crime (\"conta laranja\") passou a ser punido como estelionato. Para golpes anteriores a essa data, uma decisão do TJSC manteve a exigência do pedido.",
+   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15397-30-abril-2026-799020-publicacaooriginal-179083-pl.html"
+  }
+ },
+ {
+  "slug": "roubo-com-arma",
+  "titulo": "Roubo com arma",
+  "area": "Criminal",
+  "pergunta": "É preciso achar a arma para aumentar a pena do roubo?",
+  "apelidos": "assalto, simulacro, arma de brinquedo, faca, arma não apreendida, perícia, art. 157",
+  "pesquisa": "roubo majorado emprego de arma de fogo apreensão e perícia desnecessárias",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "roubo",
+  "noTexto": "\\barmas?\\b|simulacro|\\bfaca\\b",
+  "foraDoTitulo": "prisao preventiva|execucao penal|falta grave|latrocinio|progressao|responsabilidade civil|seguro|carga|dano moral",
+  "lados": {
+   "favor": "Afastaram ou reduziram o aumento",
+   "contra": "Mantiveram o aumento"
+  },
+  "recortes": [
+   {
+    "nome": "Arma não encontrada ou sem perícia",
+    "regra": "apreens|pericia|periciad|nao (?:foi )?(?:apreendid|localizad)"
+   },
+   {
+    "nome": "Palavra da vítima",
+    "regra": "(?:palavra|depoimento|relato|declarac)[^.;]{0,30}vitima"
+   },
+   {
+    "nome": "Simulacro ou arma de brinquedo",
+    "regra": "simulacro|brinquedo|replica"
+   },
+   {
+    "nome": "Faca ou outra arma branca",
+    "regra": "arma branca|\\bfaca\\b|arma impropria"
+   },
+   {
+    "nome": "Dois aumentos somados",
+    "regra": "\\b68\\b|cumulac|cumulativ|cascata|443"
+   },
+   {
+    "nome": "Várias vítimas",
+    "regra": "concurso formal|vitimas distintas|patrimonios (?:distintos|diversos)"
+   }
+  ],
+  "sumulas": [
+   443,
+   582
+  ],
+  "temas": [
+   916,
+   1110,
+   1171,
+   1192,
+   1407
+  ],
+  "vigiar": "roubo[^.]{0,100}arma|simulacro",
+  "tambem": [
+   "roubo arma de fogo não apreendida palavra da vítima majorante",
+   "roubo emprego de arma branca",
+   "roubo simulacro de arma",
+   "roubo cumulação de causas de aumento concurso de agentes e arma",
+   "roubo desclassificação para furto grave ameaça",
+   "roubo tentativa ou consumado posse do bem"
+  ],
+  "lei": {
+   "nome": "Lei 15.397/2026",
+   "desde": "2026-05-04",
+   "texto": "A pena geral do roubo passou de 4 a 10 anos para 6 a 10 anos. Roubar celular, computador ou arma de fogo virou motivo de aumento. O aumento por usar arma no roubo, assunto desta página, não mudou. Pena mais dura só vale para crime cometido a partir dessa data.",
+   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15397-30-abril-2026-799020-publicacaooriginal-179083-pl.html"
+  }
+ },
+ {
+  "slug": "crimes-em-sequencia",
+  "titulo": "Crimes em sequência (continuidade delitiva)",
+  "area": "Criminal",
+  "pergunta": "Quando vários crimes parecidos contam como um só para a pena?",
+  "apelidos": "crime continuado, art. 71, concurso material, soma das penas, habitualidade",
+  "pesquisa": "continuidade delitiva requisitos unidade de desígnios",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "continuidade delitiva|crime continuado|crimes continuados|continuidade especifica",
+  "noTexto": "continuidade delitiva|crime continuado",
+  "foraDoTitulo": "prisao preventiva|tributari|previdenciari",
+  "lados": {
+   "favor": "Reconheceram a continuidade",
+   "contra": "Negaram a continuidade"
+  },
+  "recortes": [
+   {
+    "nome": "Intervalo de mais de 30 dias",
+    "regra": "(?:30|trinta) \\(?(?:trinta\\) )?dias|lapso temporal|intervalo"
+   },
+   {
+    "nome": "Plano único entre os crimes",
+    "regra": "unidade de designios|liame subjetivo|vinculo subjetivo|objetivo-subjetiva"
+   },
+   {
+    "nome": "Criminoso habitual",
+    "regra": "habitualidade|reiterac(?:ao)? (?:delitiva|criminosa)|criminoso habitual"
+   },
+   {
+    "nome": "Quanto a pena aumenta",
+    "regra": "fracao|numero de (?:infrac|delit|crimes)|659"
+   },
+   {
+    "nome": "Crimes sexuais",
+    "regra": "estupro|sexual|sexuais"
+   },
+   {
+    "nome": "Crimes diferentes ou cidades diferentes",
+    "regra": "especies? d(?:istint|ivers)|comarcas|cidades|modus operandi|condicoes de (?:tempo|lugar)"
+   }
+  ],
+  "sumulas": [
+   659
+  ],
+  "temas": [
+   1353
+  ],
+  "vigiar": "continuidade delitiva|crime continuado",
+  "tambem": [
+   "crime continuado reiteração criminosa habitualidade",
+   "continuidade delitiva fração de aumento número de infrações",
+   "continuidade delitiva intervalo superior a trinta dias",
+   "continuidade delitiva afastada concurso material",
+   "reconhecimento da continuidade delitiva unificação das penas"
+  ]
+ },
+ {
+  "slug": "indenizacao-na-sentenca-criminal",
+  "titulo": "Indenização para a vítima na sentença criminal",
+  "area": "Criminal",
+  "pergunta": "O juiz criminal pode mandar o réu indenizar a vítima?",
+  "apelidos": "art. 387, IV, valor mínimo, reparação de danos, dano moral, violência doméstica",
+  "pesquisa": "reparação de danos à vítima sentença penal art. 387 IV valor mínimo",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "387|(?:reparac|indenizac)[^.]{0,60}(?:vitima|danos?|minim|fixad|civel|morais)|danos? (?:morais?|materia)|valor minimo",
+  "noTexto": "387",
+  "foraDoTitulo": "responsabilidade civil|consumidor|execucao penal",
+  "lados": {
+   "favor": "Mantiveram ou fixaram a indenização",
+   "contra": "Tiraram ou negaram a indenização"
+  },
+  "penal": true,
+  "recortes": [
+   {
+    "nome": "Pedido na denúncia",
+    "regra": "pedido (?:expresso|formal|explicito)|denuncia"
+   },
+   {
+    "nome": "Valor indicado e prova do dano",
+    "regra": "instrucao (?:probatoria )?especifica|indicac(?:ao)? d[eo] valor|quantia|quantum|contraditorio"
+   },
+   {
+    "nome": "Violência doméstica",
+    "regra": "violencia domestica|maria da penha|983|lesao corporal|mulher"
+   },
+   {
+    "nome": "Dano presumido",
+    "regra": "in re ipsa|presumid"
+   },
+   {
+    "nome": "Réu sem dinheiro",
+    "regra": "hipossufici|capacidade (?:economica|financeira)|condic(?:ao|oes) (?:economica|financeira)"
+   },
+   {
+    "nome": "Crimes contra o patrimônio",
+    "regra": "furto|roubo|estelionato|prejuizo material|dano material"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   983,
+   1389
+  ],
+  "vigiar": "387|reparacao[^.]{0,40}danos?[^.]{0,80}vitima",
+  "tambem": [
+   "indenização mínima à vítima pedido expresso na denúncia",
+   "dano moral in re ipsa violência doméstica valor mínimo",
+   "fixação de valor mínimo para reparação dos danos morais instrução específica",
+   "exclusão da indenização à vítima ausência de pedido",
+   "indenização à vítima capacidade econômica do réu redução"
+  ]
+ },
+ {
+  "slug": "excesso-de-prazo-na-prisao",
+  "titulo": "Preso há muito tempo sem julgamento",
+  "area": "Criminal",
+  "pergunta": "Quando a demora do processo faz soltar quem está preso?",
+  "apelidos": "excesso de prazo, prisão provisória, réu preso, demora, razoável duração do processo, habeas corpus",
+  "pesquisa": "prisão preventiva excesso de prazo instrução",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "excesso de prazo|demora|relaxamento|duracao razoavel|razoavel duracao",
+  "noTexto": "excesso de prazo|demora",
+  "foraDoTitulo": "administrativ|disciplinar|inquerito civil|execucao fiscal|progressao|beneficio|mandado de seguranca",
+  "lados": {
+   "favor": "Soltaram pela demora",
+   "contra": "Mantiveram preso: demora justificada"
+  },
+  "recortes": [
+   {
+    "nome": "Processo complexo, muitos réus",
+    "regra": "complex|pluralidade de (?:reus|acusados)|numero de (?:reus|acusados)"
+   },
+   {
+    "nome": "Instrução já encerrada",
+    "regra": "encerra(?:da|mento)|sumula (?:n\\.? ?)?52|alegacoes finais"
+   },
+   {
+    "nome": "Demora causada pela defesa",
+    "regra": "(?:causad|provocad|contribu)[^.;]{0,30}defesa|sumula (?:n\\.? ?)?64"
+   },
+   {
+    "nome": "Demora no júri",
+    "regra": "juri|pronuncia|sumula (?:n\\.? ?)?21"
+   },
+   {
+    "nome": "Demora para julgar o recurso",
+    "regra": "julgamento d[oa] (?:apelac|recurso)|apelacao"
+   },
+   {
+    "nome": "Revisão a cada 90 dias",
+    "regra": "90 (?:\\(noventa\\) )?dias|noventa dias|316"
+   }
+  ],
+  "sumulas": [
+   21,
+   52,
+   64
+  ],
+  "temas": [],
+  "vigiar": "excesso de prazo[^.]{0,60}(?:instrucao|prisao|penal)",
+  "tambem": [
+   "excesso de prazo não configurado complexidade do feito pluralidade de réus",
+   "excesso de prazo reconhecido relaxamento da prisão",
+   "excesso de prazo julgamento da apelação réu preso",
+   "excesso de prazo encerramento da instrução súmula 52",
+   "demora injustificada constrangimento ilegal soltura"
+  ]
+ },
+ {
+  "slug": "cadeia-de-custodia",
+  "titulo": "Quebra da cadeia de custódia",
+  "area": "Criminal",
+  "pergunta": "Falha ao guardar ou lacrar a prova anula o processo?",
+  "apelidos": "lacre, prova digital, print de WhatsApp, laudo, vestígio, art. 158-A, nulidade",
+  "pesquisa": "quebra da cadeia de custódia nulidade",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "cadeia (?:de )?custodia|158-?[a-f]\\b|nulidade|ilicitude|provas? digita",
+  "noTexto": "cadeia (?:de|da) custodia",
+  "foraDoTitulo": "civil|trabalh",
+  "lados": {
+   "favor": "Anularam ou desconsideraram a prova",
+   "contra": "Mantiveram a prova"
+  },
+  "recortes": [
+   {
+    "nome": "Falta de lacre",
+    "regra": "lacre|lacrad|acondicion|embalag"
+   },
+   {
+    "nome": "Prints e conversas de celular",
+    "regra": "whatsapp|prints?\\b|capturas? de tela|mensagens|celular"
+   },
+   {
+    "nome": "Arquivos e perícia digital",
+    "regra": "hash|espelhament|extrac|digita|midia"
+   },
+   {
+    "nome": "Droga apreendida",
+    "regra": "droga|entorpecente|toxicologic"
+   },
+   {
+    "nome": "Falta de prova do prejuízo",
+    "regra": "prejuizo|pas de nullite|563"
+   },
+   {
+    "nome": "Outras provas confirmam",
+    "regra": "(?:outros|demais) (?:elementos|provas)|corrobor|conjunto probatorio"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "cadeia de custodia",
+  "tambem": [
+   "cadeia de custódia ausência de lacre prejuízo",
+   "cadeia de custódia prova digital integridade",
+   "cadeia de custódia prints de whatsapp",
+   "inobservância da cadeia de custódia confiabilidade da prova absolvição",
+   "art. 158-A do CPP cadeia de custódia"
+  ]
+ },
+ {
+  "slug": "prescricao-penal",
+  "titulo": "Prescrição do crime",
+  "area": "Criminal",
+  "pergunta": "Quando o crime prescreve e o réu não pode mais ser punido?",
+  "apelidos": "prazo para punir, prescrição retroativa, extinção da punibilidade, menor de 21 anos, art. 109",
+  "pesquisa": "prescrição da pretensão punitiva extinção da punibilidade",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "prescric|extincao da punibilidade",
+  "noTexto": "pretensao (?:punitiva|executoria)|prescricao (?:retroativa|intercorrente|superveniente|virtual)|\\b1(?:09|10|15|17)\\b",
+  "foraDoTitulo": "disciplinar|administrativ|execucao fiscal|falta grave|improbidade|civel|ato infracional|medida socioeducativa",
+  "lados": {
+   "favor": "Reconheceram a prescrição",
+   "contra": "Negaram a prescrição"
+  },
+  "recortes": [
+   {
+    "nome": "Contada pela pena aplicada",
+    "regra": "retroativa|pena (?:aplicada|concret|in concreto)|em concreto"
+   },
+   {
+    "nome": "Depois da condenação final",
+    "regra": "executoria|788|transito em julgado para a acusacao"
+   },
+   {
+    "nome": "Réu com menos de 21 ou mais de 70",
+    "regra": "115|menor(?:idade)? (?:de|relativa)|21 anos|vinte e um|70 anos|setenta"
+   },
+   {
+    "nome": "Recurso que confirma a condenação",
+    "regra": "acordao confirmatorio|117, ?(?:inciso )?iv|confirmatori"
+   },
+   {
+    "nome": "Multa",
+    "regra": "pena de multa|114"
+   },
+   {
+    "nome": "Prescrição \"em perspectiva\"",
+    "regra": "perspectiva|virtual|hipotetic|projetad|438"
+   }
+  ],
+  "sumulas": [
+   220,
+   438
+  ],
+  "temas": [],
+  "stf": {
+   "RG": [
+    239,
+    788
+   ]
+  },
+  "vigiar": "prescricao[^.]{0,60}pretensao (?:punitiva|executoria)",
+  "tambem": [
+   "prescrição retroativa pena aplicada",
+   "prescrição da pretensão executória termo inicial trânsito em julgado",
+   "prescrição réu menor de 21 anos prazo pela metade",
+   "prescrição intercorrente penal acórdão confirmatório interrompe",
+   "prescrição não ocorrida marcos interruptivos"
+  ]
+ },
+ {
+  "slug": "livramento-condicional",
+  "titulo": "Livramento condicional",
+  "area": "Execução penal",
+  "pergunta": "O que o preso precisa para sair em livramento condicional?",
+  "apelidos": "liberdade antecipada, bom comportamento, exame criminológico, falta grave, cálculo da pena",
+  "pesquisa": "livramento condicional requisito subjetivo",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "livramento condicional",
+  "noTexto": "livramento condicional",
+  "foraDoTitulo": "indulto|remic|visita",
+  "lados": {
+   "favor": "Deram ou mantiveram o livramento",
+   "contra": "Negaram ou revogaram o livramento"
+  },
+  "recortes": [
+   {
+    "nome": "Falta grave no passado",
+    "regra": "falta(?:s)? (?:disciplinar(?:es)? )?(?:de natureza )?grave|historico"
+   },
+   {
+    "nome": "Últimos 12 meses",
+    "regra": "12 \\(?(?:doze\\) )?(?:ultimos )?meses|doze meses|13\\.964"
+   },
+   {
+    "nome": "Exame criminológico",
+    "regra": "criminologic"
+   },
+   {
+    "nome": "Novo crime ou descumprimento",
+    "regra": "revogac|suspens|novo (?:crime|delito)|periodo de prova|descumpr"
+   },
+   {
+    "nome": "Tempo de pena",
+    "regra": "requisito objetivo|fracao|1/3|metade|2/3|lapso"
+   },
+   {
+    "nome": "Crime hediondo ou facção",
+    "regra": "hediond|faccao|organizacao criminosa"
+   }
+  ],
+  "sumulas": [
+   441,
+   617
+  ],
+  "temas": [
+   1161,
+   1367
+  ],
+  "stf": {
+   "RG": [
+    1377
+   ]
+  },
+  "vigiar": "livramento condicional",
+  "tambem": [
+   "livramento condicional falta grave últimos doze meses bom comportamento",
+   "livramento condicional exame criminológico",
+   "livramento condicional revogação novo crime",
+   "livramento condicional requisito objetivo fração reincidente",
+   "livramento condicional deferido requisitos preenchidos"
+  ],
+  "lei": {
+   "nome": "Lei 15.358/2026",
+   "desde": "2026-03-25",
+   "texto": "Não têm direito ao livramento condicional: quem comanda organização criminosa ultraviolenta formada para crime hediondo, o condenado por feminicídio e o reincidente em crime hediondo com morte. Também não o admite o novo crime de domínio social estruturado, ligado a facções e milícias. Regra mais dura só vale para crime cometido a partir dessa data.",
+   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
+  }
+ },
+ {
+  "slug": "pena-de-multa",
+  "titulo": "Condenado que não pode pagar a multa",
+  "area": "Execução penal",
+  "pergunta": "Quem cumpriu a prisão, mas não pagou a multa, fica livre da pena?",
+  "apelidos": "multa penal, extinção da punibilidade, hipossuficiente, pobreza, execução da multa, Defensoria",
+  "pesquisa": "pena de multa extinção da punibilidade hipossuficiência tema 931",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "multa",
+  "noTexto": "inadimpl|extincao da punibilidade|hipossufici|execucao da (?:pena de )?multa|impossibilidade (?:de|do) pag|931|peculio",
+  "foraDoTitulo": "administrativ|astreinte|ambiental|contratual|tributari|transito|penhora de salario",
+  "lados": {
+   "favor": "Dispensaram a multa",
+   "contra": "Exigiram a multa"
+  },
+  "recortes": [
+   {
+    "nome": "Prova de que é pobre",
+    "regra": "hipossufici|pobre|miserabilidade|condic(?:ao|oes) (?:economica|financeira)"
+   },
+   {
+    "nome": "Atendido pela Defensoria",
+    "regra": "defensoria|defensor(?:a)? public"
+   },
+   {
+    "nome": "Execução de valor pequeno",
+    "regra": "valor (?:infimo|irrisorio|baixo|diminuto|minimo)|interesse (?:de agir|processual)"
+   },
+   {
+    "nome": "Dinheiro do trabalho na prisão",
+    "regra": "peculio|remuneracao do (?:preso|trabalho)|penhora"
+   },
+   {
+    "nome": "Progressão de regime",
+    "regra": "progress"
+   },
+   {
+    "nome": "Prescrição da multa",
+    "regra": "prescric"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   931,
+   1152,
+   1383,
+   1405
+  ],
+  "stf": {
+   "RG": [
+    1219
+   ]
+  },
+  "vigiar": "pena de multa",
+  "tambem": [
+   "inadimplemento da pena de multa condenado hipossuficiente",
+   "execução da pena de multa valor ínfimo Ministério Público",
+   "extinção da punibilidade sem pagamento da multa presunção de pobreza Defensoria Pública",
+   "penhora de pecúlio pena de multa",
+   "progressão de regime pagamento da multa"
+  ]
+ },
+ {
+  "slug": "dano-causado-pelo-estado",
+  "titulo": "Dano causado pelo Estado",
+  "area": "Administrativo",
+  "pergunta": "Quando o Estado ou a prefeitura precisa indenizar?",
+  "apelidos": "buraco na rua, morte de preso, erro policial, hospital público, escola, omissão, prefeitura, bala perdida",
+  "pesquisa": "responsabilidade civil do Estado omissão indenização",
+  "noTitulo": "responsabilidade[^.]{0,30}(?:civil|objetiva|estatal)|danos? mora|indenizat|indenizac",
+  "noTexto": "(?:responsabilidade|dever)[^.;]{0,50}(?:estad|municip|distrito federal|ente public|poder public|administrac)|37, ?§ ?6",
+  "foraDoTitulo": "consumidor|penal|servidor|concurso|erro medico|banco|desapropriac|improbidade|execucao fiscal|energia|ambiental|trabalh|plano de saude",
+  "lados": {
+   "favor": "Mandaram indenizar",
+   "contra": "Negaram a indenização"
+  },
+  "partes": {
+   "autor": "vitimas?|familiares|genitor(?:a|es)?|autor(?:a|es)?|filh[oa]s?",
+   "reu": "estado|municipio|distrito federal|uniao|ente public[oa]|fazenda publica|autarquia"
+  },
+  "nomes": {
+   "autor": "Quem sofreu o dano",
+   "reu": "Estado ou município"
+  },
+  "recortes": [
+   {
+    "nome": "Buraco, queda ou via mal cuidada",
+    "regra": "buraco|bueiro|calcada|via public|rodovia|sinalizac|queda"
+   },
+   {
+    "nome": "Preso morto ou ferido",
+    "regra": "detent|\\bpreso\\b|custodia|presidio|penitenci|carcer"
+   },
+   {
+    "nome": "Ação da polícia",
+    "regra": "polic|abordagem|disparo|prisao (?:ilegal|indevida)"
+   },
+   {
+    "nome": "Escola pública",
+    "regra": "escola|creche|alun|ensino"
+   },
+   {
+    "nome": "Culpa da própria vítima",
+    "regra": "culpa (?:exclusiva|concorrente)|fato exclusivo"
+   },
+   {
+    "nome": "Falta de prova do que causou",
+    "regra": "nexo (?:causal|de causalidade)"
+   },
+   {
+    "nome": "Valor da indenização",
+    "regra": "quantum|major|minorac|valor d[ao] indeniz"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    130,
+    362,
+    365,
+    592,
+    1237
+   ]
+  },
+  "vigiar": "responsabilidade (?:civil|objetiva)[^.]{0,20}(?:do )?(?:estado|municipio)",
+  "tambem": [
+   "queda em buraco na via pública município indenização",
+   "morte de detento responsabilidade do Estado",
+   "abordagem policial excesso dano moral Estado",
+   "prisão indevida indenização Estado",
+   "acidente em escola pública responsabilidade do município",
+   "responsabilidade objetiva do Estado culpa exclusiva da vítima"
+  ]
+ },
+ {
+  "slug": "suspensao-da-cnh",
+  "titulo": "Suspensão e cassação da carteira de motorista",
+  "area": "Administrativo",
+  "pergunta": "Quando a suspensão da carteira de motorista pode ser anulada?",
+  "apelidos": "CNH, Detran, pontos, bafômetro, multa, notificação, permissão para dirigir, recusa",
+  "pesquisa": "suspensão do direito de dirigir processo administrativo notificação",
+  "noTitulo": "\\bcnh\\b|direito de dirigir|carteira nacional|detran|infrac(?:ao|oes) (?:de|administrativas? de) transito|auto(?:s)? de infracao|permissao para dirigir|etilometro|bafometro",
+  "noTexto": "\\bcnh\\b|direito de dirigir|carteira nacional|permissao para dirigir|habilitac|165-?a|etilometro|bafometro",
+  "foraDoTitulo": "penal|embriaguez ao volante|306|homicidio|lesao corporal|execucao de titulo|medidas? (?:executiva|coercitiva)s? atipica|139|ambiental|trabalh",
+  "lados": {
+   "favor": "Anularam a punição",
+   "contra": "Mantiveram a punição"
+  },
+  "partes": {
+   "autor": "condutor(?:a)?|motorista|proprietari[oa]|autor(?:a)?|impetrante",
+   "reu": "detran|estado|distrito federal|municipio|autarquia|departamento"
+  },
+  "nomes": {
+   "autor": "Motorista",
+   "reu": "Detran ou poder público"
+  },
+  "recortes": [
+   {
+    "nome": "Não recebeu a notificação",
+    "regra": "notificac"
+   },
+   {
+    "nome": "Recusou o bafômetro",
+    "regra": "bafometro|etilometro|165-?a|recusa"
+   },
+   {
+    "nome": "Quem dirigia era outra pessoa",
+    "regra": "real (?:condutor|infrator)|indicac(?:ao)? d[oe] condutor|condutor infrator"
+   },
+   {
+    "nome": "Carteira provisória",
+    "regra": "permissao|provisoria|definitiva"
+   },
+   {
+    "nome": "Demora e prescrição",
+    "regra": "prescric|decadenc|282"
+   },
+   {
+    "nome": "Vendeu o carro e não transferiu",
+    "regra": "transferencia|alienac|venda|134"
+   }
+  ],
+  "sumulas": [
+   434
+  ],
+  "temas": [],
+  "stf": {
+   "RG": [
+    1079
+   ]
+  },
+  "vigiar": "infracao[^.]{0,20}transito|direito de dirigir",
+  "tambem": [
+   "cassação da CNH Detran nulidade",
+   "recusa ao bafômetro art. 165-A infração",
+   "multa de trânsito notificação expedida prazo de 30 dias",
+   "suspensão da CNH prescrição decadência Detran",
+   "permissão para dirigir infração grave CNH definitiva",
+   "indicação do real condutor infração de trânsito"
+  ]
+ },
+ {
+  "slug": "divida-de-condominio",
+  "titulo": "Dívida de condomínio",
+  "area": "Imobiliário",
+  "pergunta": "Quem responde pela dívida do condomínio, e o apartamento pode ser penhorado?",
+  "apelidos": "taxa condominial, cota, inadimplência, comprador, antigo dono, alienação fiduciária, construtora, síndico",
+  "pesquisa": "cobrança de taxas condominiais responsabilidade",
+  "noTitulo": "condomini",
+  "noTexto": "(?:taxas?|cotas?|quotas?|despesas?|contribuic(?:ao|oes)|debitos?|encargos|dividas?)[^.;]{0,25}condomini",
+  "foraDoTitulo": "agua|hidrometro|penal|extincao de condominio|assembleia|prestacao de contas|trabalh|vicios? (?:construtivos?|de construcao)|energia|infiltrac",
+  "lados": {
+   "favor": "Aceitaram a cobrança",
+   "contra": "Afastaram ou limitaram a cobrança"
+  },
+  "partes": {
+   "autor": "condominio|associacao",
+   "reu": "condomin[oa]s?|proprietari[oa]s?|devedor(?:a|es)?|executad[oa]s?|construtora|incorporadora"
+  },
+  "nomes": {
+   "autor": "Condomínio",
+   "reu": "Quem é cobrado"
+  },
+  "recortes": [
+   {
+    "nome": "Comprador ou antigo dono",
+    "regra": "promi(?:tente|ssario)s? (?:comprador|vendedor)|compromisso de compra|registro|886"
+   },
+   {
+    "nome": "Imóvel financiado pelo banco",
+    "regra": "alienacao fiduciaria|credor(?:a)? fiduciari|devedor(?:a)? fiduciante"
+   },
+   {
+    "nome": "Antes da entrega das chaves",
+    "regra": "chaves|imissao na posse|construtora|incorporadora"
+   },
+   {
+    "nome": "Penhora do imóvel",
+    "regra": "penhora|propter rem|leilao|arremat"
+   },
+   {
+    "nome": "Prazo para cobrar",
+    "regra": "prescric|quinquenal"
+   },
+   {
+    "nome": "Loteamento e associação de moradores",
+    "regra": "associacao de moradores|loteamento"
+   },
+   {
+    "nome": "Multa e juros",
+    "regra": "\\bmulta\\b|juros|1\\.?336"
+   }
+  ],
+  "sumulas": [
+   260,
+   478
+  ],
+  "temas": [
+   886,
+   949,
+   1266,
+   1349,
+   1391
+  ],
+  "vigiar": "(?:cotas?|despesas?|debitos?|taxas?|obrigacoes) condominia",
+  "tambem": [
+   "despesas condominiais promissário comprador imissão na posse",
+   "taxas condominiais penhora do imóvel alienação fiduciária",
+   "cotas condominiais prescrição cinco anos",
+   "execução de despesas condominiais arrematante",
+   "taxa condominial construtora entrega das chaves",
+   "associação de moradores taxa de manutenção"
+  ]
+ },
+ {
+  "slug": "carro-usado-com-defeito",
+  "titulo": "Carro usado com defeito",
+  "area": "Consumidor",
+  "pergunta": "Quem compra carro usado com defeito tem direito a devolver ou ser indenizado?",
+  "apelidos": "vício oculto, vício redibitório, motor fundido, garantia, revendedora, vistoria, quilometragem adulterada",
+  "pesquisa": "veículo usado vício oculto",
+  "noTitulo": "veiculo|automovel|motocicleta|caminhao|carro",
+  "noTexto": "(?:usad|seminov|vicio|defeito|hodometro|sinistr)",
+  "foraDoTitulo": "penal|seguro|busca e apreensao|acidente de transito|tributari|ipva|execucao fiscal|consignad|transporte|locac|multa",
+  "lados": {
+   "favor": "Deram razão a quem comprou",
+   "contra": "Negaram o pedido de quem comprou"
+  },
+  "partes": {
+   "autor": "consumidor(?:a)?|comprador(?:a)?|adquirente|autor(?:a)?",
+   "reu": "vendedor(?:a)?|revendedora|concessionaria|fabricante|montadora|loja|fornecedor(?:a)?|re\\b|reu"
+  },
+  "nomes": {
+   "autor": "Comprador",
+   "reu": "Vendedor"
+  },
+  "recortes": [
+   {
+    "nome": "Desgaste natural do carro",
+    "regra": "desgaste|tempo de uso|anos de uso|quilometragem elevada"
+   },
+   {
+    "nome": "Comprou sem levar ao mecânico",
+    "regra": "cautela|vistoria|mecanico|diligencia"
+   },
+   {
+    "nome": "Quilometragem adulterada",
+    "regra": "hodometro|quilometragem"
+   },
+   {
+    "nome": "Carro batido ou de leilão",
+    "regra": "sinistr|leilao|colisao|recuperad"
+   },
+   {
+    "nome": "Vendedor particular",
+    "regra": "particular(?:es)?\\b|relacao (?:civil|paritaria)|redibitori|codigo civil"
+   },
+   {
+    "nome": "Prazo para reclamar",
+    "regra": "decadenc|prescric|90 dias|noventa dias|180 dias"
+   },
+   {
+    "nome": "Dano moral",
+    "regra": "dano(?:s)? mora"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "vicio[^.]{0,40}(?:veiculo|automovel)",
+  "tambem": [
+   "compra e venda de veículo usado defeito no motor rescisão",
+   "vício redibitório automóvel usado garantia noventa dias",
+   "veículo usado desgaste natural dever de cautela do comprador",
+   "adulteração de hodômetro indenização",
+   "revendedora de veículos seminovos vício do produto dano moral",
+   "compra de veículo sinistrado leilão omissão de informação"
+  ]
+ },
+ {
+  "slug": "cheque-e-nota-promissoria",
+  "titulo": "Cheque e nota promissória antigos",
+  "area": "Civil",
+  "pergunta": "Cheque ou nota promissória vencidos há anos ainda podem ser cobrados?",
+  "apelidos": "ação monitória, cheque prescrito, agiotagem, título de crédito, cheque sem fundo, prazo de cinco anos",
+  "pesquisa": "ação monitória cheque prescrito",
+  "noTitulo": "cheques?|notas? promissorias?|cambial|titulos? de credito",
+  "noTexto": "cheques?|notas? promissorias?",
+  "foraDoTitulo": "penal|estelionato|tributari|execucao fiscal|cheque especial|falencia|fraude bancaria|devolucao indevida|clonad|cedula",
+  "lados": {
+   "favor": "Permitiram a cobrança",
+   "contra": "Barraram a cobrança"
+  },
+  "partes": {
+   "autor": "credor(?:a|es)?|portador(?:a)?|exequente|autor(?:a)?",
+   "reu": "devedor(?:a|es)?|emitente|embargante|executad[oa]s?|avalista"
+  },
+  "nomes": {
+   "autor": "Quem cobra",
+   "reu": "Quem é cobrado"
+  },
+  "recortes": [
+   {
+    "nome": "Passaram mais de 5 anos",
+    "regra": "prescric|quinquenal|503|504"
+   },
+   {
+    "nome": "Precisa explicar a origem da dívida",
+    "regra": "causa debendi|origem d[ao] (?:divida|debito)|negocio (?:juridico )?subjacente|531"
+   },
+   {
+    "nome": "Agiotagem",
+    "regra": "agiota|usura"
+   },
+   {
+    "nome": "Cheque passado a terceiro",
+    "regra": "terceiro|endoss|boa-fe|inoponib|abstrac"
+   },
+   {
+    "nome": "Quando os juros começam",
+    "regra": "termo inicial|juros de mora|correcao monetaria"
+   },
+   {
+    "nome": "Falta de assinatura ou preenchimento",
+    "regra": "assinatura|preench|falsi|grafotecnic"
+   },
+   {
+    "nome": "Dívida já paga",
+    "regra": "pagamento|quitac"
+   }
+  ],
+  "sumulas": [
+   258,
+   299,
+   370,
+   388,
+   503,
+   504,
+   531
+  ],
+  "temas": [],
+  "vigiar": "cheque|nota promissoria",
+  "tambem": [
+   "nota promissória ação monitória prescrição quinquenal",
+   "cheque agiotagem ônus da prova",
+   "execução de nota promissória exigibilidade causa debendi",
+   "cheque prescrito discussão da origem da dívida",
+   "ação monitória termo inicial dos juros de mora",
+   "cheque sustado desacordo comercial terceiro de boa-fé"
+  ]
+ },
+ {
+  "slug": "superendividamento",
+  "titulo": "Superendividamento",
+  "area": "Bancário",
+  "pergunta": "Quem deve mais do que consegue pagar pode renegociar tudo na Justiça?",
+  "apelidos": "Lei 14.181, mínimo existencial, repactuação de dívidas, limitar descontos em 30%, plano de pagamento, consumidor endividado",
+  "pesquisa": "superendividamento repactuação de dívidas",
+  "noTitulo": "superendivid|repactuacao de dividas|14\\.181|minimo existencial",
+  "noTexto": "superendivid|14\\.181",
+  "foraDoTitulo": "penal|alimentos|execucao fiscal",
+  "lados": {
+   "favor": "Aceitaram a renegociação ou o limite",
+   "contra": "Negaram o pedido"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|cliente|titular|autor(?:a|es)?|devedor(?:a|es)?|mutuari[oa]s?",
+   "reu": "bancos?|instituic(?:ao|oes) financeiras?|financeira|credor(?:a|es)?|cooperativa"
+  },
+  "nomes": {
+   "autor": "Quem deve",
+   "reu": "Banco ou credor"
+  },
+  "recortes": [
+   {
+    "nome": "Quanto precisa sobrar por mês",
+    "regra": "minimo existencial|600,00|11\\.150|11\\.567"
+   },
+   {
+    "nome": "Descontos no salário ou na conta",
+    "regra": "desconto|consignad|limitac|35 ?%|30 ?%"
+   },
+   {
+    "nome": "Audiência com os credores",
+    "regra": "audiencia|conciliac|104-?a"
+   },
+   {
+    "nome": "Plano imposto pelo juiz",
+    "regra": "plano (?:judicial )?compulsorio|104-?b|plano de pagamento"
+   },
+   {
+    "nome": "Pedido urgente",
+    "regra": "tutela|urgencia|liminar"
+   },
+   {
+    "nome": "Gasto de luxo ou má-fé",
+    "regra": "ma-fe|luxo|boa-fe|suntu"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1085
+  ],
+  "vigiar": "superendividamento",
+  "tambem": [
+   "superendividamento mínimo existencial Decreto 11.150",
+   "superendividamento limitação dos descontos tutela de urgência",
+   "superendividamento plano judicial compulsório",
+   "Lei 14.181/2021 audiência de conciliação credores",
+   "superendividamento empréstimo consignado exclusão"
+  ]
+ },
+ {
+  "slug": "desistir-do-consorcio",
+  "titulo": "Desistir do consórcio",
+  "area": "Bancário",
+  "pergunta": "Quem desiste do consórcio recebe o dinheiro de volta, e quando?",
+  "apelidos": "consórcio, cota cancelada, contemplação, taxa de administração, promessa de contemplação, carta de crédito",
+  "pesquisa": "consórcio desistência restituição dos valores pagos",
+  "noTitulo": "consorcio|consorciad",
+  "noTexto": "consorcio|consorciad",
+  "foraDoTitulo": "penal|licitac|intermunicipal|busca e apreensao|litisconsorcio|execucao fiscal|publico|trabalh|empresas consorciadas",
+  "lados": {
+   "favor": "Deram razão a quem desistiu",
+   "contra": "Deram razão à administradora"
+  },
+  "partes": {
+   "autor": "consorciad[oa]s?|consumidor(?:a)?|autor(?:a)?|desistente",
+   "reu": "administradora|empresa|re\\b"
+  },
+  "nomes": {
+   "autor": "Consorciado",
+   "reu": "Administradora"
+  },
+  "recortes": [
+   {
+    "nome": "Devolução na hora ou no fim do grupo",
+    "regra": "imediat|encerramento|final do grupo|30 dias|trinta dias|contemplac"
+   },
+   {
+    "nome": "Vendedor prometeu carta contemplada",
+    "regra": "promessa|garantia de contempl|contemplac(?:ao)? (?:imediata|garantida|rapida)|vicio de consentimento|dolo|erro"
+   },
+   {
+    "nome": "Taxa de administração",
+    "regra": "taxa de administracao"
+   },
+   {
+    "nome": "Multa por desistir",
+    "regra": "clausula penal|multa"
+   },
+   {
+    "nome": "Correção e juros",
+    "regra": "correcao monetaria|juros|sumula (?:n\\.? ?)?35"
+   },
+   {
+    "nome": "Dano moral",
+    "regra": "dano(?:s)? mora"
+   }
+  ],
+  "sumulas": [
+   35,
+   538
+  ],
+  "temas": [
+   312,
+   499
+  ],
+  "vigiar": "consorci(?:o|ad)",
+  "tambem": [
+   "consórcio restituição imediata encerramento do grupo",
+   "consórcio promessa de contemplação vício de consentimento",
+   "consórcio cláusula penal prejuízo ao grupo",
+   "consórcio taxa de administração retenção",
+   "consórcio contemplação por sorteio desistente"
+  ]
+ },
+ {
+  "slug": "tratamento-de-autismo",
+  "titulo": "Plano de saúde e tratamento de autismo",
+  "area": "Saúde",
+  "pergunta": "O plano de saúde precisa pagar as terapias da criança com autismo?",
+  "apelidos": "TEA, ABA, terapia ocupacional, fonoaudiologia, psicopedagogia, número de sessões, rol da ANS, clínica fora da rede, coparticipação",
+  "pesquisa": "transtorno do espectro autista plano de saúde terapia",
+  "noTitulo": "autis|espectro|\\btea\\b|multidisciplinar|plano de saude|\\baba\\b",
+  "noTexto": "autis|\\btea\\b",
+  "foraDoTitulo": "penal|servidor|ipva|isenc|tributari|pensao|bpc|beneficio assistencial|creche|curatela|guarda|carga horaria|municipio|transporte aereo",
+  "lados": {
+   "favor": "Mandaram o plano pagar",
+   "contra": "Deram razão ao plano"
+  },
+  "partes": {
+   "autor": "beneficiari[oa]|segurad[oa]|menor|autor(?:a)?|infante|crianca|paciente",
+   "reu": "operadora|plano de saude|seguradora|cooperativa|re\\b"
+  },
+  "nomes": {
+   "autor": "Paciente",
+   "reu": "Plano de saúde"
+  },
+  "recortes": [
+   {
+    "nome": "Limite de sessões",
+    "regra": "limitac(?:ao)?[^.;]{0,30}sesso|numero de sessoes|1\\.?295"
+   },
+   {
+    "nome": "Método ABA e similares",
+    "regra": "\\baba\\b|denver|bobath|metodo"
+   },
+   {
+    "nome": "Clínica fora da rede",
+    "regra": "fora da rede|rede (?:credenciada|referenciada|conveniada)|reembolso"
+   },
+   {
+    "nome": "Terapeuta na escola ou em casa",
+    "regra": "escol|domicili|assistente terapeutico|acompanhante"
+   },
+   {
+    "nome": "Musicoterapia, equoterapia e outras",
+    "regra": "musicoterapia|equoterapia|psicomotric|hidroterapia|psicopedagog"
+   },
+   {
+    "nome": "Coparticipação",
+    "regra": "coparticipac"
+   },
+   {
+    "nome": "Dano moral",
+    "regra": "dano(?:s)? mora"
+   },
+   {
+    "nome": "Plano cancelado durante o tratamento",
+    "regra": "rescis|cancelamento|resilic"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1295,
+   1316,
+   1463
+  ],
+  "stf": {
+   "ADI": [
+    7265
+   ]
+  },
+  "vigiar": "autis|terapia multidisciplinar",
+  "tambem": [
+   "autismo método ABA cobertura plano de saúde",
+   "TEA limitação de sessões abusividade",
+   "autismo clínica fora da rede credenciada reembolso",
+   "autismo coparticipação limite",
+   "assistente terapêutico ambiente escolar plano de saúde",
+   "musicoterapia equoterapia plano de saúde autismo"
+  ]
+ },
+ {
+  "slug": "divida-parada-na-justica",
+  "titulo": "Dívida parada na Justiça (prescrição intercorrente)",
+  "area": "Processo civil",
+  "pergunta": "A cobrança que ficou anos parada pode ser encerrada?",
+  "apelidos": "prescrição intercorrente, execução suspensa, inércia do credor, arquivo, art. 921, falta de bens",
+  "pesquisa": "prescrição intercorrente execução de título extrajudicial",
+  "noTitulo": "prescricao intercorrente|prescric",
+  "noTexto": "prescricao intercorrente",
+  "foraDoTitulo": "execuc(?:ao|oes) fisca|fiscal|penal|tributari|administrativ|disciplinar|ambiental|improbidade|punitiva|cda\\b",
+  "lados": {
+   "favor": "Encerraram a cobrança",
+   "contra": "Mantiveram a cobrança"
+  },
+  "partes": {
+   "autor": "exequentes?|credor(?:a|es)?|banco|instituicao financeira|cooperativa",
+   "reu": "executad[oa]s?|devedor(?:a|es)?"
+  },
+  "nomes": {
+   "autor": "Quem cobra",
+   "reu": "Quem deve"
+  },
+  "recortes": [
+   {
+    "nome": "Culpa de quem cobra",
+    "regra": "inercia|desidia|paralisa"
+   },
+   {
+    "nome": "Credor precisa ser avisado antes",
+    "regra": "intimac"
+   },
+   {
+    "nome": "Lei nova de 2021",
+    "regra": "14\\.195|921"
+   },
+   {
+    "nome": "Não achou bens",
+    "regra": "(?:ausencia|falta|inexistencia|localizac)[^.;]{0,30}bens|infrutifer"
+   },
+   {
+    "nome": "Demora da própria Justiça",
+    "regra": "106|morosidade|mecanismo(?:s)? d[ao] (?:justica|judiciari)|maquina judiciaria"
+   },
+   {
+    "nome": "Honorários no fim do processo",
+    "regra": "honorari|causalidade|sucumb"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "prescricao intercorrente",
+  "tambem": [
+   "prescrição intercorrente inércia do credor intimação prévia",
+   "prescrição intercorrente art. 921 Lei 14.195/2021",
+   "prescrição intercorrente suspensão da execução ausência de bens",
+   "prescrição intercorrente diligências infrutíferas",
+   "prescrição intercorrente honorários princípio da causalidade"
   ]
  }
 ]

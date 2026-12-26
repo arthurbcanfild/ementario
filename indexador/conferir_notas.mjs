@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { Buscador } from "../site/nucleo/busca.js";
 import { fonteLocal } from "./fonte_local.mjs";
+import { CONFIG, outroEstado } from "../site/config.js";
 import { acharTema, partesDeFora, retrato, lerPrecedentes } from "./temas.mjs";
 
 const PUB = process.env.INDICE ?? "dados/publicar", temas = JSON.parse(fs.readFileSync("temas/temas.json")), prec = lerPrecedentes();
@@ -16,7 +17,8 @@ const b = new Buscador(fonteLocal(PUB)), cob = await b.cobertura(); let ruim = 0
 for (const slug of process.argv.slice(2)) {
   const tema = temas.find((t) => t.slug === slug), arq = path.join("temas/notas", `${slug}.json`), n = JSON.parse(fs.readFileSync(arq)), erros = [], { docs } = await acharTema(b, tema, n.notas), { partes, faltou } = await partesDeFora(cob, tema), porId = new Map([...docs, ...partes.flatMap((p) => p.docs)].map((d) => [d.uid, d]));
   // tribunal guardado em outro repositório que ainda não publicou este tema: as notas dele esperam, não reprovam
-  const espera = new Set(faltou), adiar = (uid) => espera.has(uid.split("-")[0]) && !porId.has(uid); let adiadas = 0;
+  // ou que publicou antes de esta nota existir
+  const espera = new Set(faltou), conhece = new Set(partes.flatMap((p) => p.lidos ?? Object.keys(n.notas))), deLa = new Set(partes.flatMap((p) => p.linhas.map((x) => x[0]))), adiar = (uid) => { const t = uid.split("-")[0]; return !porId.has(uid) && (espera.has(t) || (deLa.has(t) && !conhece.has(uid)) || !cob.tribunais.some((x) => x.sigla === t)); }; let adiadas = 0;
   const oficial = (s, onde, ementas = []) => { for (const m of s.matchAll(/(Súmula|Tema)(?:\s+(?:repetitivo|vinculante|n\.?º?))?\s+([\d.]+\d)/gi)) if (!(m[1].toLowerCase() === "tema" ? [...(tema.temas ?? []), ...(tema.stf?.RG ?? [])] : [...(tema.sumulas ?? []), ...(tema.stf?.SV ?? [])]).includes(+m[2].replace(".", "")) && !ementas.some((e) => e.replaceAll(".", "").includes(m[2].replace(".", "")))) erros.push(`${onde}: ${m[0]} não está na lista oficial do tema nem na ementa`); if (FORA.test(s.replace(CITA, ""))) erros.push(`${onde}: cita processo pelo número`); };
   let certo = 0, disse = 0, comparou = 0;
   for (const [uid, x] of Object.entries(n.notas)) {
@@ -51,6 +53,18 @@ for (const slug of process.argv.slice(2)) {
     if (!comparacao || comparacao.length > 340 || comparacao.match(CITA)) erros.push(`tribunais: comparação vazia, longa (${comparacao?.length}) ou com citação`);
     for (const v of valores(comparacao ?? "")) if (!todos.some(adiar) && !todos.some((id) => porId.get(id) && temValor(v, porId.get(id).ementa))) erros.push(`tribunais: valor ${v} da comparação não está nos citados`);
     oficial(comparacao ?? "", "tribunais", todos.map((id) => porId.get(id)?.ementa ?? ""));
+  }
+  // outros estados: um texto por tribunal, comparado com o do estado de base
+  for (const [t, e] of Object.entries(R.estados ?? {})) {
+    const ids = [...e.texto.matchAll(CITA)].map((m) => m[1]), tam = e.texto.replace(CITA, "").length, lidos = Object.keys(n.notas).filter((u) => u.startsWith(`${t}-`)).length, c = e.comparacao ?? "";
+    if (!outroEstado(t)) erros.push(`estados: ${t} não é outro estado`); if (lidos < 5) erros.push(`estados: só ${lidos} acórdãos lidos do ${t}`);
+    if (![null, "igual", "parte", "diferente"].includes(e.relacao)) erros.push(`estados ${t}: relação inválida (${e.relacao})`);
+    if (e.relacao && !R.tribunais?.[CONFIG.estado]) erros.push(`estados ${t}: sem texto do ${CONFIG.estado} para comparar`);
+    if (["parte", "diferente"].includes(e.relacao) !== !!c || c.length > 240 || c.match(CITA)) erros.push(`estados ${t}: comparação falta, sobra ou é longa (${c.length})`);
+    if (!ids.length) erros.push(`estados ${t}: sem citação`); if (tam > 490) erros.push(`estados ${t}: texto longo (${tam})`);
+    for (const id of ids) if (!n.notas[id] || !id.startsWith(`${t}-`)) erros.push(`estados ${t}: ${id} não é acórdão lido do ${t}`);
+    for (const v of valores(e.texto)) if (!ids.some(adiar) && !ids.some((id) => porId.get(id) && temValor(v, porId.get(id).ementa))) erros.push(`estados ${t}: valor ${v} não está nos citados`);
+    if (!ids.some(adiar)) oficial(e.texto, `estados ${t}`, ids.map((id) => porId.get(id)?.ementa ?? ""));
   }
   oficial(R.frase, "frase"); for (const l of ["favor", "contra"]) for (const id of R[l]) if (n.notas[id]?.lado !== l) erros.push(`${id}: listado como ${l}, mas a nota diz ${n.notas[id]?.lado}`);
   if (erros.length) { ruim++; console.log(`${slug}: ${erros.length} problema(s)\n  ` + erros.join("\n  ")); }

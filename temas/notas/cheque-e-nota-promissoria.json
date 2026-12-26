@@ -1,0 +1,435 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-929858": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O espólio do devedor dizia que a dívida tinha prescrito e perdeu. A nota promissória é de 2012 e a ação, de 2015; a citação só saiu em 2021, mas por erro da Justiça, não por descuido do credor. Vale a data em que a ação começou.",
+   "trecho": "a letargia na citação se operou em razão de erro atribuível à máquina do judiciário, não havendo desídia do autor"
+  },
+  "STJ-000827653": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O recurso foi negado. O tribunal local tinha seguido a regra: cinco anos, contados do dia seguinte ao vencimento, para a ação monitória com nota promissória. Os juros correm desde o vencimento da dívida.",
+   "trecho": "não interfere na data de início da fluência dos juros de mora, a qual recai no dia do vencimento"
+  },
+  "STJ-959854": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O credor perdeu. A nota promissória foi anulada porque não havia dívida por trás dela. Como o papel não passou a outra pessoa, o devedor podia discutir a origem. O STJ não reviu as provas.",
+   "trecho": "a autonomia da nota promissória prevista no art. 75 da LUG é mitigável entre partes originárias quando não há circulação"
+  },
+  "STJ-942484": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O credor perdeu a cobrança de cheques prescritos. O emitente provou que o negócio que deu origem a eles foi desfeito na Justiça. O credor não precisa contar a origem da dívida no início, mas o devedor pode discuti-la na defesa.",
+   "trecho": "o réu demonstrou o desfazimento judicial do negócio que originou a emissão dos cheques"
+  },
+  "STJ-1513947": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os devedores perderam. Eles podiam discutir de onde veio a dívida do cheque prescrito, mas não provaram nada que derrubasse a cobrança. O STJ não reviu as provas.",
+   "trecho": "os réus não demonstraram fato impeditivo, modificativo ou extintivo"
+  },
+  "STJ-1469589": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor perdeu. Podia questionar a origem da dívida do cheque prescrito, mas não provou o que alegava. Também foi mantida a multa por ter usado pedidos de esclarecimento só para atrasar o processo.",
+   "trecho": "apesar de não ser exigida a prova da origem da dívida para admissibilidade da ação monitória fundada em cheque prescrito"
+  },
+  "STJ-000812735": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem emitiu o cheque prescrito perdeu. O credor não precisa explicar a origem da dívida. O devedor pode se defender dizendo que o negócio não existiu ou tinha defeito, mas aqui não provou.",
+   "trecho": "a parte ré pode formular defesa baseada em eventuais vícios ou na inexistência do negócio jurídico subjacente"
+  },
+  "STJ-1520399": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor dizia que a dívida do cheque tinha sido trocada por outra, em uma confissão de dívida, e perdeu. O documento não mostrava que esse cheque estava incluído. O cheque prescrito continua valendo como prova da dívida.",
+   "trecho": "cabendo ao emitente o ônus de provar a má-fé do portador ou a inexistência da dívida"
+  },
+  "STJ-000886552": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ só confirmou a regra: são cinco anos, contados do dia seguinte ao vencimento, para cobrar em ação monitória a nota promissória que perdeu a força de execução. A ementa não diz se neste caso o prazo tinha acabado.",
+   "trecho": "o prazo para ajuizamento de ação monitória em face do emitente de nota promissória sem força executiva é quinquenal"
+  },
+  "STJ-952543": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor dizia ter pago as notas promissórias com materiais e veículos e perdeu. As notas tinham sido passadas a outra pessoa por endosso, e contra ela não dá para usar defesas ligadas ao credor original.",
+   "trecho": "impede a oposição de exceções pessoais ao portador quando houve circulação por endosso"
+  },
+  "STJ-937364": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O emitente do cheque prescrito perdeu. Quem cobrava era outra pessoa, que recebeu o cheque depois. Contra ela, só vale discutir o negócio original se houver má-fé provada, e não houve. O credor pode cobrar só do emitente.",
+   "trecho": "A oposição de exceções pessoais contra o portador do título somente é admitida em caso de má-fé comprovada"
+  },
+  "STJ-950655": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem estava com o cheque prescrito pode cobrar de quem o emitiu, mesmo sem ter feito negócio com ele. O tribunal local tinha tirado a emitente do processo; o STJ a pôs de volta. A existência da dívida será discutida depois.",
+   "trecho": "o cheque prescrito mantém sua natureza de confissão de dívida e prova literal da obrigação"
+  },
+  "STJ-000869345": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor dizia ter pago a dívida, garantida por duas notas promissórias. Ficou valendo a conclusão de que restava saldo a pagar. O prazo para cobrar é de cinco anos. Só a data de início dos juros volta para ser decidida.",
+   "trecho": "A nota promissória não perde a executoriedade se vinculada a contrato que contém dívida líquida e certa"
+  },
+  "STJ-000873712": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Cobrança de notas promissórias por uma seguradora que pagou a dívida no lugar do cliente dela. O prazo é de cinco anos, e ela só pode cobrar até o valor que pagou. A ementa não diz se alguma nota prescreveu.",
+   "trecho": "o sub-rogado não poderá exercer os direitos e as ações do credor, senão até a soma que tiver desembolsado"
+  },
+  "STJ-000836206": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O processo volta para o devedor provar a origem do cheque prescrito. Para a turma, com a prescrição o cheque perde a proteção de título, e o emitente pode usar suas defesas até contra quem o recebeu de outro.",
+   "trecho": "Ocorrida a prescrição cambial, o cheque perde os atributos cambiários"
+  },
+  "STJ-957133": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O recurso foi aceito para permitir a discussão da origem do cheque prescrito, mesmo com o cheque nas mãos de outra pessoa. A ementa não diz se a dívida acabou mantida ou não.",
+   "trecho": "sendo possível, na ação monitória, a discussão do negócio jurídico subjacente e a oposição de exceções pessoais a portadores precedentes"
+  },
+  "STJ-1521360": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O emitente do cheque prescrito perdeu. O credor não precisa contar a origem da dívida, e quem emitiu é que deve provar que o negócio era ilícito. A conta do valor cobrado também foi aceita.",
+   "trecho": "O cheque prescrito sustenta a ação monitória, dispensada a menção à causa debendi"
+  },
+  "STJ-1517437": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A cobrança de dois cheques prescritos foi mantida. O devedor dizia que já tinha pago ao primeiro credor e que o portador agiu de má-fé, mas o STJ não reviu as provas. Ele só se livrou de uma multa do processo.",
+   "trecho": "a pretensão de reconhecer má-fé do portador e quitação prévia ao endossante para infirmar a cobrança demanda revolvimento do conteúdo fático-probatório"
+  },
+  "TJSC-321723134277337848813732606226": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Não é cobrança de cheque antigo. Clientes de uma loja de móveis planejados queriam indenização da lotérica que ficou com o cheque sustado. A lotérica recebeu o cheque de boa-fé e não responde pela briga com a loja.",
+   "trecho": "DESCABENDO A DISCUSSÃO DA CAUSA DEBENDI AO TERCEIRO DE BOA-FÉ NA AQUISIÇÃO DO TÍTULO CAMBIÁRIO"
+  },
+  "TJSC-321729195653464275739445913224": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Quem emitiu três cheques prescritos ganhou. Disse que nunca recebeu a mercadoria, e a empresa que cobrava não provou a entrega nem tinha nota fiscal. Como é difícil provar que algo não aconteceu, a prova ficou com a credora.",
+   "trecho": "AUTORA QUE NÃO COMPROVOU A ENTREGA DO PRODUTO À RÉ E SEQUER EMITIU NOTA FISCAL DA VENDA"
+  },
+  "TJSC-321750109769230820832319203776": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O acórdão só decidiu qual câmara do tribunal julga o caso. A discussão era sobre penhorar parte de um benefício previdenciário, e não sobre o cheque prescrito que deu origem à dívida.",
+   "trecho": "não é suficiente para atrair a competência especializada"
+  },
+  "TJSC-321779997783003290946310758587": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor perdeu. A nota promissória pode ser assinada em branco e preenchida depois; quem diz que houve abuso precisa provar, e ele não provou. O prazo de cinco anos desde o vencimento ainda não tinha acabado.",
+   "trecho": "AUSÊNCIA DE PROVA DE PREENCHIMENTO ABUSIVO, ÔNUS QUE INCUMBIA À PARTE EMBARGANTE"
+  },
+  "TJSC-321776196270725459357769374009": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A empresa que comprou os cheques não pôde cobrar e pagará dano moral pelo protesto. Os cheques já estavam sustados e não tinham a assinatura que os transfere, o endosso. Sem ela, valem as defesas contra o primeiro credor.",
+   "trecho": "A operação configura cessão civil, visto que os cheques não foram transmitidos mediante endosso"
+  },
+  "TJSC-321682606597052059246607286943": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A credora perdeu a cobrança da nota promissória. O prazo é de cinco anos desde o dia seguinte ao vencimento, e o devedor não foi citado a tempo. A demora foi culpa dela, não da Justiça.",
+   "trecho": "ÔNUS DA DEMANDANTE DE PROMOVER AS DILIGÊNCIAS NECESSÁRIAS À CITAÇÃO VÁLIDA DENTRO DOS PRAZOS LEGAIS"
+  },
+  "TJSC-321685446855192634304865108763": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem emitiu o cheque queria cancelar o protesto e perdeu. O cheque tinha passado a outra pessoa, que se presume de boa-fé. Sustar o cheque impede o banco de pagar, mas não tira de quem o recebeu o direito de cobrar.",
+   "trecho": "A sustação de cheque por desacordo comercial obsta a compensação, mas não interfere no exercício do direito creditório"
+  },
+  "TJSC-321698343496003386024419952290": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O emitente perdeu. Os cheques foram assinados em branco e depois sustados por furto ou extravio, mas quem cobrava os recebeu por endosso e ninguém falou em má-fé dela. A execução continua.",
+   "trecho": "INOPONIBILIDADE DE EXCEÇÕES PESSOAIS CONTRA O TERCEIRO DE BOA-FÉ"
+  },
+  "TJSC-321789042138095964944687696026": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor falou em agiotagem, coação e pagamento parcial com um bem, mas não juntou nenhum documento, recibo ou mensagem. Sem prova mínima, a cobrança dos cheques foi mantida.",
+   "trecho": "A alegação de agiotagem e coação exige prova mínima dos fatos constitutivos do direito alegado"
+  },
+  "TJSC-321791979625521131682700064713": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A cobrança dos cheques prescritos foi mantida. O credor não precisa dizer qual foi o negócio, e o devedor não provou que pagou tudo nem que o valor estava errado. Os juros de 1% ao mês foram aceitos.",
+   "trecho": "é dispensável a indicação do negócio jurídico subjacente à emissão da cártula"
+  },
+  "TJSC-321796931351066827549342671252": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A credora não conseguiu cobrar um cheque de R$ 15.000,00, de janeiro de 2020. A emitente negou ter recebido dinheiro, e cabia à credora provar o empréstimo. As provas indicaram garantia de dívida do filho da própria credora.",
+   "trecho": "competindo ao credor demonstrar a efetiva entrega da coisa fungível"
+  },
+  "TJSC-321782320741870529169881330860": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A empresa que vendeu móveis planejados não pôde cobrar o cheque da última parcela, que a cliente tinha sustado. Ela fechou e não terminou o serviço, que foi concluído pela fabricante.",
+   "trecho": "é inexigível a última parcela quando demonstrado que o credor não cumpriu a prestação contratual que lhe incumbia"
+  },
+  "TJSC-321670934255613414972630921811": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor ganhou porque o prazo de cinco anos já tinha acabado. A nota promissória trazia duas datas de vencimento diferentes, e valeu a que estava escrita por extenso.",
+   "trecho": "PREVALÊNCIA DA DATA INDICADA POR EXTENSO"
+  },
+  "TJSC-321774009999219176168606960543": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A sentença foi anulada. O devedor pode discutir a origem do cheque prescrito, e o processo volta para que o credor tenha a chance de provar que entregou a mercadoria.",
+   "trecho": "não impede que o requerido discuta a origem da dívida nos embargos"
+  },
+  "TJSC-321732218556433809696284631318": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor conseguiu continuar a cobrança da nota promissória. O prazo é de cinco anos, mas foi interrompido porque ele apresentou a nota no inventário. O processo volta para seguir.",
+   "trecho": "TÍTULO DE CRÉDITO APRESENTADO EM JUÍZO DE INVENTÁRIO"
+  },
+  "TJSC-321720708709651524970748734872": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco que recebeu o cheque por endosso podia protestar e negativar o emitente, e não deve dano moral. A briga entre o emitente e o primeiro credor não atinge quem recebeu o cheque de boa-fé.",
+   "trecho": "DESAVENÇA COMERCIAL ENTRE O EMITENTE E O ENDOSSANTE DOS CHEQUES QUE NÃO AFETA O PORTADOR DE BOA-FÉ"
+  },
+  "TJSC-321797613039776868010056212023": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa credora ganhou também a parte da dívida que estava em notas fiscais. O devedor foi citado, não pagou nem se defendeu, e com isso a cobrança se tornou definitiva. Os cheques prescritos já tinham sido aceitos.",
+   "trecho": "CONSTITUIÇÃO DE PLENO DIREITO DO TÍTULO EXECUTIVO JUDICIAL, INDEPENDENTEMENTE DE NOVO PRONUNCIAMENTO JURISDICIONAL"
+  },
+  "TJSC-321797535002718033884726995102": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa que emitiu os cheques perdeu. Dizia que eram garantia de um empréstimo informal com agiota. A agiotagem não anula a dívida, só pode reduzir os juros, e ela não disse qual valor seria o certo.",
+   "trecho": "PRÁTICA DE AGIOTAGEM QUE NÃO ACARRETA A NULIDADE DO NEGÓCIO JURÍDICO, MAS APENAS A EVENTUAL READEQUAÇÃO DOS JUROS EXCESSIVOS"
+  },
+  "TJDFT-556f1408-ac96-45da-9233-c47edb18ca1b": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor ganhou no tribunal. A devedora dizia ter pago em dinheiro a um intermediário e falava em agiotagem, mas não indicou data, valor nem recibo. Outros processos do credor não provam agiotagem.",
+   "trecho": "A alegação de quitação exige prova mínima do pagamento, como recibo, comprovante de transferência, mensagens ou prova testemunhal"
+  },
+  "TJDFT-65678f0a-c8c6-4d7f-bcbf-17e759050f4c": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor perdeu. A nota promissória era garantia de um contrato, e por isso a origem da dívida podia ser discutida. Mas cabia a ele provar que a cobrança estava errada, e ele não provou.",
+   "trecho": "é ônus do Embargante/Executado infirmar a força probante do título"
+  },
+  "TJDFT-554ad1e6-341e-445c-a1d0-34e0d702eb5b": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A devedora perdeu. A cobrança das notas promissórias respeitou o prazo de cinco anos, contado do dia seguinte ao vencimento. O credor não precisa mostrar a origem da dívida, e a planilha de cálculo bastou.",
+   "trecho": "As notas promissórias constituem título hábil para aparelhar a demanda, dispensada a demonstração da causa debendi"
+  },
+  "TJDFT-658e5b62-4dbe-4025-b7b5-7ff93f5b37e6": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor pode seguir com a execução de uma nota promissória de R$ 1.125,00. O juiz tinha encerrado o processo por falta de explicação sobre a origem da dívida, mas isso só pode ser discutido pelo devedor, na defesa.",
+   "trecho": "prescinde da demonstração da causa debendi"
+  },
+  "TJDFT-a1d8b1f3-17f7-4044-963e-950ed588521c": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem emitiu os cheques prescritos perdeu. Eles servem de prova da dívida, e o credor não precisa contar a origem dela. Não ter contrato com quem cobra não livra quem assinou o cheque.",
+   "trecho": "A responsabilidade cambiária do emitente decorre da emissão voluntária do cheque"
+  },
+  "TJDFT-cebdbcc2-daf2-4b07-ad77-26a113204c5b": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O credor perdeu a cobrança de um cheque de R$ 97.000,00. O cheque foi assinado em branco e preenchido por outra pessoa sem autorização do emitente, e não havia prova das vendas ou dos empréstimos alegados.",
+   "trecho": "A entrega de cheque assinado em branco não configura, por si só, confissão de dívida"
+  },
+  "TJDFT-d4e84ce4-abb0-4daa-8f8f-311d8f13d108": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A cobrança do cheque foi mantida. O devedor falou em agiotagem, mas não mostrou o valor emprestado nem os juros. Conseguiu só que os juros da dívida contem da citação, porque o aviso anterior foi para o endereço errado.",
+   "trecho": "ante a inexistência de indícios suficientes da prática de agiotagem"
+  },
+  "TJDFT-07557448-1829-4674-b460-82e082ff6999": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "As devedoras perderam. Para cobrar cheque prescrito, o credor não precisa contar a origem da dívida nem ter apresentado o cheque ao banco antes.",
+   "trecho": "desnecessária a prévia apresentação da cártula à instituição financeira"
+  },
+  "TJDFT-d604d903-dc9d-4dbe-8b18-1efdb0888995": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Resultado dividido. Os devedores provaram que já tinham pago parte dos cheques prescritos. Restaram dois cheques de R$ 2.000,00 cada, com correção desde a emissão e juros desde a primeira apresentação ao banco.",
+   "trecho": "os réus/devedores/apelantes comprovaram ter pago parcialmente a dívida"
+  },
+  "TJDFT-91adcafa-7299-4ab8-8316-36416862bb66": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A credora pode seguir com a execução da nota promissória, que tinha passado a outra pessoa. O juiz não podia exigir, logo no início, a explicação da origem da dívida. Quem deve se defender é o devedor.",
+   "trecho": "sendo desnecessária a indicação da causa debendi para o recebimento da petição inicial"
+  },
+  "TJDFT-eac8c2a7-cb81-4167-a330-67692afb83a0": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A emitente vai pagar R$ 14.800,00 por quatro cheques sustados, comprados por uma empresa de crédito. Acabado o prazo da execução, ainda há dois anos para a ação de enriquecimento contra quem emitiu o cheque.",
+   "trecho": "A sustação impede o pagamento pelo banco, mas não extingue a obrigação cambiária perante o portador"
+  },
+  "TJDFT-d6aca41c-7d23-4ace-ac3f-07da22f56520": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A emitente dos cheques prescritos continua devendo. Queria passar a conta a outras pessoas, mas não provou a ligação delas com a dívida. Problemas com terceiros não atingem quem recebeu o cheque de boa-fé.",
+   "trecho": "Compete à devedora demonstrar fato impeditivo, modificativo ou extintivo do direito alegado, como pagamento, compensação ou novação"
+  }
+ },
+ "resumo": {
+  "frase": "Sim, em até cinco anos, pela ação monitória, que é a cobrança com prova escrita. Na nota promissória, eles são contados do dia seguinte ao vencimento; no cheque, do dia seguinte à data de emissão. O credor não precisa explicar de onde veio a dívida, mas o devedor pode provar, por exemplo, que o negócio foi desfeito.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "O prazo é de cinco anos",
+    "texto": "Ação monitória é a cobrança de quem tem prova escrita da dívida, mas já não pode usar a execução, que é mais direta. Na nota promissória, ela cabe em até cinco anos do dia seguinte ao vencimento, pela Súmula 504 [STJ-000886552] [TJSC-321779997783003290946310758587]. No cheque, os cinco anos contam do dia seguinte à data de emissão, pela Súmula 503. Depois disso, credores perderam a cobrança no TJSC [TJSC-321682606597052059246607286943] [TJSC-321670934255613414972630921811]."
+   },
+   {
+    "titulo": "O que segura o prazo",
+    "texto": "Se a demora para citar o devedor, isto é, avisá-lo do processo, foi culpa da Justiça, vale a data em que a ação começou: uma citação de 2021 foi aceita em ação de 2015 [STJ-929858]. Se foi descuido do credor, a dívida prescreve, ou seja, não pode mais ser cobrada desse jeito [TJSC-321682606597052059246607286943]. Apresentar a nota promissória no inventário também interrompeu o prazo [TJSC-321732218556433809696284631318]. Se a nota traz duas datas de vencimento, vale a escrita por extenso [TJSC-321670934255613414972630921811]."
+   },
+   {
+    "titulo": "Origem da dívida e prova",
+    "texto": "Quem cobra cheque prescrito não precisa contar a origem da dívida, pela Súmula 531 [STJ-1521360] [TJSC-321791979625521131682700064713]. O devedor pode discuti-la na defesa: a cobrança caiu quando ele provou que o negócio foi desfeito [STJ-942484]. Para o STJ, essa prova cabe a quem emitiu o cheque [STJ-1520399] [STJ-000812735]. Já duas decisões do TJSC exigiram que o credor provasse a entrega da mercadoria ou do dinheiro, quando o cheque não passou a outra pessoa e o emitente negou ter recebido [TJSC-321729195653464275739445913224] [TJSC-321796931351066827549342671252]."
+   },
+   {
+    "titulo": "Cheque que passou a outra pessoa",
+    "texto": "O STJ tem decisões nos dois sentidos sobre o cheque prescrito. Em novembro de 2025 e março de 2026, protegeu quem o recebeu de boa-fé: a defesa ligada ao primeiro negócio só valeria com má-fé provada [STJ-937364] [STJ-950655]. Em fevereiro de 2023 e abril de 2026, permitiu discutir a origem da dívida também nesse caso [STJ-000836206] [STJ-957133]. No TJSC, sustar o cheque não tirou o direito de quem o recebeu por endosso, a assinatura que transfere o título [TJSC-321685446855192634304865108763] [TJSC-321720708709651524970748734872]; sem endosso, a empresa que comprou os cheques perdeu [TJSC-321776196270725459357769374009]."
+   },
+   {
+    "titulo": "Agiotagem e serviço não feito",
+    "texto": "Só falar em agiotagem não basta: sem documento, recibo ou mensagem, a cobrança foi mantida [TJSC-321789042138095964944687696026]. Uma câmara do TJSC disse ainda que a agiotagem não anula a dívida, apenas pode reduzir os juros [TJSC-321797535002718033884726995102]. Quem não cumpriu sua parte no contrato não pôde cobrar o cheque da última parcela [TJSC-321782320741870529169881330860]."
+   },
+   {
+    "titulo": "Título em branco e juros",
+    "texto": "Assinar em branco não anula o título. No TJSC, ele pode ser preenchido depois, e quem alega abuso precisa provar [TJSC-321779997783003290946310758587] [TJSC-321797535002718033884726995102]. No STJ, os juros da nota promissória correm desde o vencimento [STJ-000827653], e os do cheque, desde a primeira apresentação ao banco [STJ-000836206]."
+   }
+  ],
+  "favor": [
+   "STJ-929858",
+   "STJ-1521360",
+   "STJ-950655",
+   "TJSC-321732218556433809696284631318",
+   "TJSC-321791979625521131682700064713",
+   "TJSC-321779997783003290946310758587"
+  ],
+  "contra": [
+   "STJ-942484",
+   "STJ-959854",
+   "TJSC-321682606597052059246607286943",
+   "TJSC-321670934255613414972630921811",
+   "TJSC-321729195653464275739445913224",
+   "TJSC-321796931351066827549342671252"
+  ],
+  "tribunais": {
+   "STJ": "O cheque prescrito ainda prova a dívida, e o credor não precisa contar a origem dela [STJ-1521360]. Na nota promissória, o prazo é de cinco anos desde o vencimento [STJ-000886552]. O emitente pode provar que o negócio foi desfeito [STJ-942484]. Se o cheque passou a terceiro, há decisões que só aceitam essa defesa com má-fé [STJ-937364] e outras que a admitem [STJ-957133].",
+   "TJSC": "Aceita a cobrança dentro dos cinco anos [TJSC-321779997783003290946310758587] e a barra depois [TJSC-321682606597052059246607286943]. Também dispensa contar, no início, a origem da dívida [TJSC-321791979625521131682700064713]. Quando o cheque não passou a outra pessoa e o emitente negou ter recebido a mercadoria ou o dinheiro, duas decisões exigiram que o credor provasse a entrega [TJSC-321729195653464275739445913224] [TJSC-321796931351066827549342671252].",
+   "relacao": "parte",
+   "comparacao": "Concordam no prazo e em não exigir, no início, a origem da dívida. A diferença lida está na prova: o STJ diz que cabe a quem emitiu o cheque provar que a dívida não existe; duas decisões do TJSC, de 2024 e 2026, deixaram com o credor a prova da entrega, porque não dá para exigir prova de que algo não aconteceu."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Segue as mesmas regras: cinco anos para a nota promissória [TJDFT-554ad1e6-341e-445c-a1d0-34e0d702eb5b] e cheque prescrito cobrado sem contar a origem da dívida [TJDFT-a1d8b1f3-17f7-4044-963e-950ed588521c]. Quem alega pagamento ou agiotagem precisa provar [TJDFT-556f1408-ac96-45da-9233-c47edb18ca1b]. O credor perdeu quando o cheque foi preenchido por outra pessoa sem autorização e faltava prova da dívida [TJDFT-cebdbcc2-daf2-4b07-ad77-26a113204c5b]. Há ainda a ação de enriquecimento, em até dois anos depois do prazo da execução [TJDFT-eac8c2a7-cb81-4167-a330-67692afb83a0].",
+    "relacao": "igual"
+   }
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "TJDFT": {
+    "total": 269,
+    "placar": {
+     "aceitou": 64,
+     "negou": 174,
+     "em_parte": 17,
+     "outro": 13,
+     "nao_identificado": 1
+    }
+   },
+   "TJSC": {
+    "total": 591,
+    "placar": {
+     "negou": 401,
+     "em_parte": 60,
+     "outro": 40,
+     "aceitou": 78,
+     "nao_identificado": 7,
+     "nao_conheceu": 5
+    }
+   },
+   "STJ": {
+    "total": 53,
+    "placar": {
+     "negou": 31,
+     "nao_conheceu": 13,
+     "aceitou": 6,
+     "em_parte": 3
+    }
+   }
+  },
+  "internos": {
+   "TJDFT": {
+    "total": 12,
+    "placar": {
+     "negou": 10,
+     "aceitou": 1,
+     "em_parte": 1
+    }
+   },
+   "STJ": {
+    "total": 42,
+    "placar": {
+     "negou": 37,
+     "em_parte": 2,
+     "nao_conheceu": 1,
+     "outro": 1,
+     "aceitou": 1
+    }
+   },
+   "TJSC": {
+    "total": 35,
+    "placar": {
+     "negou": 25,
+     "outro": 5,
+     "em_parte": 2,
+     "aceitou": 3
+    }
+   }
+  },
+  "precedentes": {
+   "Súmula 48": "vigente",
+   "Súmula 244": "vigente",
+   "Súmula 258": "vigente",
+   "Súmula 299": "vigente",
+   "Súmula 370": "vigente",
+   "Súmula 388": "vigente",
+   "Súmula 503": "vigente",
+   "Súmula 504": "vigente",
+   "Súmula 531": "vigente",
+   "Súmula 572": "vigente",
+   "Tema 564": "com tese (2013-02-04)",
+   "Tema 576": "com tese (2013-08-14)",
+   "Tema 586": "com tese (2013-06-12)",
+   "Tema 628": "com tese (2013-12-11)",
+   "Tema 641": "com tese (2013-12-11)",
+   "Tema 874": "com tese (2015-09-09)",
+   "Tema 942": "com tese (2016-06-22)",
+   "Tema 945": "com tese (2016-04-27)"
+  }
+ }
+}

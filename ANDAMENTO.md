@@ -6,15 +6,18 @@ Atualizado em 26/12/2026.
 - **Site no ar desde 26/12/2026:** [arthurbcanfild.github.io/projeto-jurisprudencia](https://arthurbcanfild.github.io/projeto-jurisprudencia/). Testado no endereço real, no tamanho de um celular: início, uma pesquisa, os 20 temas listados, um tema, cobertura e "Como funciona", sem erros.
 - **STJ, últimos 5 anos:** 232.481 acórdãos na conferência de hoje, de 02/02/2022 a 26/11/2026. A coleta semanal já trouxe mais 1.571 (234.052).
 - **Pesquisa:** palavras, frase exata, exclusão, sinônimos jurídicos, filtros, placar, gráfico por ano, copiar citação e "Analisar com a minha IA". "Sem registro" e "não contratado" agora sobem na lista, em vez de serem ignorados.
-- **Entendimentos:** 71 temas em 14 áreas, com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
-- **STJ e TJSC lado a lado:** cada tema mostra o que cada tribunal decide e se a regra é a mesma. Dos 71 temas, em 46 a regra é a mesma e em 18 há diferença em algum ponto; em 7 não há comparação, com o motivo na página ou por falta de casos lidos. Texto feito por IA, com citação conferida por programa.
+- **Entendimentos:** 95 temas em 14 áreas, com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
+- **STJ e TJSC lado a lado:** cada tema mostra o que cada tribunal decide e se a regra é a mesma. Dos 95 temas, em 63 a regra é a mesma e em 25 há diferença em algum ponto; em 7 não há comparação, com o motivo na página ou por falta de casos lidos. Texto feito por IA, com citação conferida por programa.
 - **Família, infância e crimes sexuais:** entram na pesquisa pela ementa que o próprio tribunal publica, com os nomes escondidos (STJ e TJSC desde 26/12/2026). As iniciais de crianças, vítimas e partes também saem nesses assuntos, porque com a cidade ou a escola elas apontam a pessoa.
 - **TRF2 e TRF6 na pesquisa:** Rio de Janeiro e Espírito Santo (338.179 acórdãos, de 24/01/2022 a 17/12/2026) e Minas Gerais (126.287, de fevereiro de 2024 em diante). Moram no `jurisprudencia-dados-3` e aparecem no botão "Mais tribunais", para a pesquisa comum continuar rápida.
 - **STF na pesquisa:** 50.067 acórdãos do plenário e das turmas, 49 MB no site principal. Os placares e resumos de Entendimentos continuam só com STJ e TJSC, porque foram escritos com esses dois.
 - **TST na pesquisa:** 742.256 acórdãos, uma base por ano, atrás do botão "Mais tribunais". Os cinco anos juntos passaram de 1 GB: 2023 a 2026 ficam no `jurisprudencia-dados-2` e 2022, no `jurisprudencia-dados-6`.
 - **BPC/LOAS nos Entendimentos:** o primeiro tema com os TRFs. São 6.610 acórdãos: STJ 35, TRF2 2.421 e TRF6 4.154. Uma linha por tribunal, com quantidade, percentual aceito e o que ele decide; antes dela, o que o STF e o STJ já fixaram. O resumo saiu da leitura de 63 ementas inteiras (20 do STJ, 21 do TRF2 e 22 do TRF6). Mandado de segurança pela demora do INSS, devolução de valores e aposentadoria rural ficam de fora da conta.
 - **Resultado nos TRFs:** "negar provimento à apelação, mantendo a sentença que julgou procedente" contava como "Outro desfecho". Agora vale só o que se decidiu sobre o recurso. Mudou cerca de 4% dos acórdãos do TRF2 e do TRF6; nas amostras lidas depois da mudança, os casos estavam certos.
-- **Outros estados nos Entendimentos:** o TJSC é o estado de base (`estado` em `site/config.js`) e abre ao lado do STJ. Qualquer outro tribunal com sigla TJ entra sozinho em todos os temas, em "Ver outros estados", com números próprios e fora das somas. O texto do que ele decide depende de leitura (`--ler slug n SIGLA`). Testado no computador de desenvolvimento com os 192 mil acórdãos do TJDFT, que ainda não está no ar.
+- **Outros estados nos Entendimentos:** o TJSC é o estado de base (`estado` em `site/config.js`) e abre ao lado do STJ. Qualquer outro tribunal com sigla TJ entra sozinho em todos os temas, em "Ver outros estados", com números próprios e fora das somas. O texto do que o TJDFT decide já está escrito em 80 temas (77 com comparação com o TJSC) e aparece quando os dados dele forem publicados; enquanto isso, as notas dele ficam "à espera" e não reprovam a montagem.
+- **Aviso "A lei mudou":** o campo `lei` em `temas/temas.json` (nome, data, texto curto e link do texto oficial) põe um aviso no alto do resumo. Entrou em 10 temas criminais, pela Lei 15.397/2026 (furto, roubo, receptação e estelionato, de 04/05/2026) e pela Lei 15.358/2026 (facções, de 25/03/2026), lidas no site da Câmara. Os outros temas ainda não foram conferidos contra as leis novas.
+- **Pedaços baixados ao mesmo tempo (`site/fonte_web.js`):** cada pedaço do índice tem endereço próprio. No mesmo endereço, o navegador baixava um por vez e um pedido parado segurava os outros. Com internet de celular simulada: STJ de 5,4 s para 3,1 s e TJSC de 7,2 s para 6,6 s.
+- **Trava dos processos em segredo:** `"segredo": false` em `indexador/tribunais.json` deixa de fora os acórdãos "em segredo de justiça" até a amostra do tribunal ser conferida. Vale para TJDFT, TJPR e TJBA.
 - **Tribunal que só informa a data de publicação (TJBA):** com `julgado` vazio, a data de publicação vale na ordem, no ano e no filtro, e o acórdão e a citação dizem "publicado em". Testado com dados inventados, em pasta temporária.
 - **Colar a minuta inteira, sem IA (`site/peca.js`, `site/minuta.js`):** o site separa a peça pelos títulos ou parágrafos, acha em cada tópico os assuntos, artigos, súmulas e temas citados, e a pessoa marca quais quer pesquisar. Cada tópico mostra os números, os acórdãos com link oficial e botão de citação, e o tema pronto quando há. A minuta fica só na memória da página: nem ela nem trecho dela vai para o endereço. Há um botão para levar tudo para a IA da própria pessoa, que esconde CPF, telefone e número de processo e só copia depois de ela conferir que tirou os nomes. Testado com três minutas inventadas (consumidor, criminal e previdenciário em texto corrido), no tamanho de celular e de computador, e com uma peça de 113 mil letras. Não testado com minuta de verdade nem no Safari.
 - **Busca por súmula, tema, artigo e lei:** "Súmula 7", "Tema 1.069", "art. 14" e "Lei 8.078/90" agora valem como uma coisa só, com ou sem "n." no meio. Antes, "Súmula 7" trazia qualquer ementa com a palavra "súmula" e um 7 em outro lugar. As siglas CDC, CPC, CPP, LEP, CLT, CTN, CTB e ECA também acham o nome por extenso.
@@ -101,6 +104,17 @@ Furto foi lido na conversa principal (60 acórdãos, de 35 a 45 mil tokens). Os 
 | Partilha de bens | 464 | 186 | Concurso público | 322 | 204 |
 | União estável | 323 | 191 | Medicamento | 481 | 261 |
 | Paternidade | 214 | 202 | Cobertura de plano | 3.187 | 182 |
+
+### Os 23 temas da terceira leva e o TJDFT, de 26/12/2026
+Oito ajudantes leram cerca de 48 acórdãos por tema (STJ, TJSC e TJDFT), um por um: 1.086 notas. Outros oito já tinham lido 812 acórdãos do TJDFT para os temas que existiam. Os 95 temas passaram em `conferir_notas`, com e sem os dados do TJDFT nos 72 antigos. O tema "vaga em creche" ficou de fora: só 19 acórdãos.
+
+Os trechos citados foram conferidos de novo com a regra de nomes nova (`ESCONDE` 10): nenhum quebrou em 5.214 acórdãos.
+
+O que os ajudantes marcaram como duvidoso, para uma pessoa olhar:
+- **Suspensão da CNH, TJDFT x TJSC:** compara falhas de aviso parecidas, mas não idênticas.
+- **Crimes em sequência, STJ x TJSC:** a diferença dos 30 dias se apoia em uma decisão do TJSC que negou o pedido por outros motivos.
+- **Posse de arma, STJ x TJSC:** a diferença do registro vencido se apoia em um só habeas corpus.
+- **Multa penal:** nenhum acórdão lido do TJSC dispensou a multa por pobreza depois de cumprida a pena.
 
 ### Os 11 temas de família e crimes, de 26/12/2026
 Seis ajudantes leram 571 acórdãos inteiros, do STJ e do TJSC, um por um. Os 71 temas passaram em `conferir_notas` (o trecho citado está mesmo na ementa). As súmulas e os temas citados existem na lista oficial. Falta a leitura por uma pessoa.
@@ -193,6 +207,7 @@ Em `temas/temas.json`, `"tribunais": ["STJ", "TRF"]` diz quem entra; sem o campo
 - **Skill para as principais IAs** (ideia de 26/12/2026): instruções prontas para a pessoa pesquisar no nosso site de dentro do Claude, do ChatGPT e do Gemini, sempre com o link oficial. Hoje a busca roda no navegador, então uma IA que só lê páginas não consegue usá-la: é o primeiro ponto a resolver.
 - Nos percentuais dos temas, separar o recurso principal dos agravos internos e embargos de declaração. No TJSC, o principal tem 32% de aceitos em 2025 e em 2026; os outros, menos de 10%, e a parte deles cresceu.
 - Levar os TRFs aos outros temas previdenciários e tributários.
+- Conferir as leis novas de 2025 e 2026 nos temas que ainda não têm o aviso "A lei mudou".
 
 ## Próximo passo
 1. **TJSC depois de outubro de 2025 (`TJSC-novo`)**: 161.272 acórdãos de 24/02 a 18/12/2026 no `jurisprudencia-dados-4`; a coleta segue de trás para a frente até 09/10/2025. As duas partes juntas passam de 1 GB, então o passo `indexador/mudar.mjs` da coleta semanal aponta a pesquisa para lá. Quando a coleta terminar: publicar de novo o `jurisprudencia-dados-4`, depois o site, acertar as datas no aviso do TJSC em `indexador/tribunais.json` e tirar a linha de `indexador/pendentes.json`.

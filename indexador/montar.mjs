@@ -41,7 +41,7 @@ class Pacote { // grava blocos em arquivos numerados; bloco nunca cruza arquivo
   fechar() { if (this.fd !== null) fs.closeSync(this.fd); }
 }
 
-function montar(db, tribunal, destino, maximo = 0) {
+function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
   const pasta = destino + ".novo";
   fs.rmSync(pasta, { recursive: true, force: true });
   fs.mkdirSync(pasta, { recursive: true });
@@ -52,7 +52,8 @@ function montar(db, tribunal, destino, maximo = 0) {
   // teto do tribunal: ficam os dias mais recentes que cabem, sempre inteiros
   let desde = "", cabe = maximo;
   if (maximo) for (const r of db.prepare(`SELECT ${DATA} dia, count(*) n FROM acordaos WHERE tribunal=? GROUP BY 1 ORDER BY 1 DESC`).all(tribunal)) { if ((cabe -= r.n) < 0 && desde) break; desde = r.dia; }
-  const ONDE = `WHERE tribunal=?${desde ? ` AND ${DATA}>='${desde}'` : ""}${fora.length ? ` AND uid NOT IN (${fora.map((u) => `'${u.replaceAll("'", "''")}'`)})` : ""}`;
+  // "segredo": false na ficha do tribunal: os processos que ele marca como segredo de justiça ficam de fora até alguém conferir uma amostra
+  const ONDE = `WHERE tribunal=?${semSegredo ? " AND processo NOT LIKE '%em segredo de justiça'" : ""}${desde ? ` AND ${DATA}>='${desde}'` : ""}${fora.length ? ` AND uid NOT IN (${fora.map((u) => `'${u.replaceAll("'", "''")}'`)})` : ""}`;
   const N = db.prepare(`SELECT count(*) n FROM acordaos ${ONDE}`).get(tribunal).n;
   const listas = { materia: [], resultado: [], orgao: [], relator: [], classe: [] };
   const mapas = Object.fromEntries(Object.keys(listas).map((k) => [k, new Map()]));
@@ -135,7 +136,7 @@ for (const arq of bases) {
   for (const { t } of db.prepare("SELECT DISTINCT tribunal t FROM acordaos").all()) {
     vistos.add(t);
     if (so.length && !so.includes(t)) continue;
-    const nome = path.basename(arq, ".sqlite"), id = nome.startsWith(`${t}-`) ? nome : t, info = montar(db, t, path.join(saida, id), +(process.env.MAXIMO ?? fichas[t]?.maximo ?? 0));
+    const nome = path.basename(arq, ".sqlite"), id = nome.startsWith(`${t}-`) ? nome : t, info = montar(db, t, path.join(saida, id), +(process.env.MAXIMO ?? fichas[t]?.maximo ?? 0), fichas[t]?.segredo === false || process.env.SEGREDO === "fora");
     info.atualizado = (db.prepare("SELECT max(em) e FROM arquivos").get()?.e ?? new Date().toISOString()).slice(0, 10);
     partes.set(t, [...(partes.get(t) ?? []).filter((p) => p.id !== id && fs.existsSync(path.join(saida, p.id))), info]);
   }

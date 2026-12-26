@@ -240,6 +240,90 @@
    "lado": "favor",
    "nota": "O fisco recorreu e perdeu. O tribunal local entendeu que houve compra de lote e empréstimo para construir depois, e deixou a construção futura fora do cálculo do ITBI. O STJ não reexaminou o contrato nem as provas.",
    "trecho": "para afastar a inclusão da construção futura na base de cálculo do ITBI"
+  },
+  "TJDFT-40714442-52b1-4e51-8b9b-403cce02a6a8": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Distrito Federal recorreu e perdeu. O imóvel custou R$ 230.000,00, mas o imposto foi cobrado sobre um valor definido só pelo governo. Como não houve processo administrativo para discutir o preço, vale o valor declarado, e a diferença deve ser devolvida.",
+   "trecho": "Não se verifica nos autos que o ente estatal tenha instaurado processo administrativo próprio (art. 148 do CTN)"
+  },
+  "TJDFT-8d69d563-3cb5-4e1f-a527-20ee335b4e8d": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Distrito Federal recorreu e perdeu. Imóvel usado para formar o capital de uma empresa não paga ITBI, mesmo que ela trabalhe com imóveis. Só pode haver imposto sobre a parte do valor que passar do capital formado.",
+   "trecho": "A imunidade do ITBI limita-se ao valor do bem efetivamente destinado à integralização do capital social, incidindo o imposto sobre eventual valor excedente."
+  },
+  "TJDFT-d51c2418-de97-477a-8cdf-4e2d5422559a": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Distrito Federal recorreu e perdeu. O ITBI só é devido quando a transferência é registrada no cartório. Por isso, o governo não pode cobrar multa e juros contando de um prazo anterior ao registro, como tentou em um caso de partilha de bens.",
+   "trecho": "não pode o Fisco imputar os consectários da mora em desfavor do contribuinte, com base em prazo de pagamento fixado em momento diverso daquele determinado pela lei"
+  },
+  "TJDFT-118c256f-01f5-4df2-b4f5-303bad2356be": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Distrito Federal recorreu e perdeu, por votação dividida. A escritura dizia R$ 1.150.000,00, e o imposto saiu sobre R$ 1.287.992,54, valor posto na declaração eletrônica. Sem processo para discutir o preço, vale o da escritura, e a diferença deve ser devolvida.",
+   "trecho": "deve prevalecer o valor de R$ 1.150.000,00 consignado na escritura pública como base de cálculo do ITBI"
+  },
+  "TJDFT-3a9976ba-ba57-4d1d-bea0-b597b05a25b7": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O contribuinte recorreu e vai receber R$ 31.712,23 de volta. Ele preencheu a declaração com o valor da tabela do governo, mas só porque o sistema não emitia a guia com valor menor. Isso não é concordar com a cobrança: vale o preço da escritura.",
+   "trecho": "O preenchimento da declaração eletrônica com o valor da pauta fiscal não configura manifestação de vontade livre e consciente do contribuinte."
+  },
+  "TJDFT-412d3e28-e07f-452e-bc5d-af870641a90a": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Distrito Federal recorreu e perdeu. Uma empresa recebeu um imóvel para formar seu capital, e a cobrança do ITBI foi anulada. Não importa se ela trabalha com imóveis; só haveria imposto sobre o que passasse do capital, o que não ficou mostrado.",
+   "trecho": "na hipótese de integralização de capital social, é incondicionada e independe da atividade preponderante da pessoa jurídica adquirente"
+  },
+  "TJDFT-403747d8-ebcf-48e7-86a5-9d1fe6a34dae": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Distrito Federal recorreu e perdeu. A compradora pagou R$200.000,00 pelo imóvel, e o governo calculou o imposto sobre R$550.113,42. O próprio governo reconheceu que não abriu processo para apurar o preço de mercado; por isso, vale o valor declarado.",
+   "trecho": "o próprio Fisco reconheceu, em documento interno juntado aos autos, que não foi instaurado processo administrativo fiscal para apuração do valor de mercado do imóvel"
+  },
+  "TJDFT-387bf18c-1512-488b-be65-98597c7c729b": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O governo recorreu e perdeu. O imóvel custou R$ 1.463.757,40, e o imposto foi cobrado sobre R$ 1.737.508,01. A avaliação feita só pelo governo, sem processo administrativo, não derruba o preço declarado. Devem ser devolvidos R$ 8.212,52.",
+   "trecho": "A utilização de avaliação unilateral da Administração, desacompanhada do devido procedimento administrativo, não se mostra suficiente para afastar a presunção do valor declarado."
+  },
+  "TJDFT-7e23d10a-5cee-46ab-8fe1-5dd30d9c1e47": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Distrito Federal recorreu e perdeu. Ele ignorou o preço declarado e usou um valor de referência criado por ele mesmo, sem processo administrativo. O imposto não pode ser cobrado por simples estimativa, e a diferença paga a mais deve ser devolvida.",
+   "trecho": "A prévia adoção de um valor de referência pela Administração configura indevido lançamento de ofício do ITBI por mera estimativa"
+  },
+  "TJDFT-bc06e9c3-cb27-44dd-923d-211ce6c3d8f4": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O Distrito Federal recorreu e ganhou. A empresa recebeu um imóvel para formar seu capital, e o imposto é devido sobre o que passa desse capital, pelo preço de mercado. Aqui o governo abriu processo e deu à empresa a chance de apresentar provas, então o valor apurado valeu.",
+   "trecho": "Demonstrado nos autos que o Fisco instaurou regular procedimento administrativo, assegurando à contribuinte oportunidade de apresentação de elementos probatórios"
+  },
+  "TJDFT-6c832327-c6ca-4b21-8a65-12dea0adc160": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O governo recorreu e só mudou a forma de correção da dívida. A compra foi de R$ 4.656.425,00, mas o sistema levou ao valor da tabela, e o imposto saiu sobre R$ 5.588.000,00. Sem processo administrativo, devem ser devolvidos R$ 27.947,25.",
+   "trecho": "a base adotada derivou da limitação sistêmica atrelada ao valor de referência, e não da livre indicação do preço pela adquirente"
+  },
+  "TJDFT-f5b7e738-fceb-4cf7-b29b-1e564d952839": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa recorreu e ganhou. Recebeu um imóvel para formar seu capital e não precisa pagar ITBI, trabalhe ou não com imóveis. Não ter mandado documentos ao governo não muda isso. Ainda pode haver imposto sobre o que passar do valor do capital.",
+   "trecho": "é irrelevante a apuração de atividade imobiliária preponderante"
+  },
+  "TJDFT-a48472db-0c77-409f-b4ea-8730ab370ecb": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O governo pediu para rever a decisão, dizendo que a compradora escolheu o valor maior por conta própria, e perdeu. O valor usado era quase igual ao da tabela do governo, e não houve processo administrativo. Continua a devolução de R$ 27.947,25.",
+   "trecho": "Como a base coincidiu com a pauta fiscal e não houve processo de arbitramento, o acórdão afastou a tese de que o Fisco apenas acolheu a declaração da contribuinte."
+  },
+  "TJDFT-d5801983-c2d8-4325-9ea7-9e79382a22ad": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Revisão obrigatória de sentença contra o governo, sem mudança. Seguindo decisão do STF, imóvel usado para formar o capital de empresa não paga ITBI, mesmo que ela trabalhe com imóveis, até o valor desse capital e salvo simulação ou fraude.",
+   "trecho": "o Distrito Federal não pode exigir a comprovação da atividade preponderante como condição para o reconhecimento da imunidade"
   }
  },
  "resumo": {
@@ -292,6 +376,12 @@
    "TJSC": "Segue a regra do STJ e manda devolver a diferença quando a prefeitura aumentou o valor sem processo [TJSC-321739975438507494489652066534] [TJSC-321751479361836955516078454602]. Manteve a cobrança maior quando a contribuinte pôde contestar o novo valor [TJSC-321687369180494154223490397363] e, em fevereiro de 2024, porque o contribuinte não provou exagero [TJSC-321708436833445442312736365735]. Sem registro no cartório, não há imposto sobre a cessão do direito de comprar [TJSC-321732832872512033720702072336].",
    "relacao": "igual",
    "comparacao": "Os dois partem do preço declarado e exigem processo para a prefeitura cobrar mais. Fica um alerta: entre dezembro de 2023 e maio de 2024, uma câmara do TJSC manteve três cobranças porque o contribuinte não provou exagero, e as ementas não dizem se houve processo. Depois, ela voltou a exigi-lo."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Sobre o preço declarado na compra. O governo do DF não pode usar um valor definido só por ele, sem abrir processo [TJDFT-403747d8-ebcf-48e7-86a5-9d1fe6a34dae], mesmo que o comprador tenha posto o valor da tabela porque o sistema exigia [TJDFT-3a9976ba-ba57-4d1d-bea0-b597b05a25b7]. O valor maior foi aceito quando houve processo e a empresa pôde se defender [TJDFT-bc06e9c3-cb27-44dd-923d-211ce6c3d8f4]. Imóvel usado para formar o capital de empresa não paga o imposto, salvo sobre o que passar desse capital [TJDFT-d5801983-c2d8-4325-9ea7-9e79382a22ad]. O ITBI só é devido com o registro no cartório [TJDFT-d51c2418-de97-477a-8cdf-4e2d5422559a].",
+    "relacao": "igual"
+   }
   }
  },
  "retrato": {

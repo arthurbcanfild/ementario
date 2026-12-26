@@ -51,6 +51,17 @@ Não escrever número de processo; súmula e tema só se estiverem na ementa.
 - `comparacao`: 1 ou 2 frases (até 340 letras), sem citação: onde combinam e onde diferem. Diferença precisa aparecer nas ementas; não inventar divergência porque os casos são diferentes.
 - O STJ não reexamina provas: recurso negado por isso não quer dizer que ele concorda com a tese. Decisão do TJSC anterior a uma mudança do STJ (tema, súmula, lei) não é divergência: dizer que é anterior, com a data.
 
+**resumo.estados** (outros estaduais, em "Ver outros estados"; só com pelo menos 5 acórdãos lidos do tribunal)
+
+```json
+"estados":{"TJDFT":{"texto":"... [TJDFT-...]","relacao":"parte","comparacao":"..."}}
+```
+
+- `texto`: como os de `tribunais`, só com acórdãos lidos daquele tribunal. `relacao`: comparada com o texto do TJSC (`null` se não der para comparar). `comparacao`: 1 frase, até 240 letras, com o ponto em que difere do TJSC; só em `"parte"` e `"diferente"`.
+- As notas desses acórdãos ficam em `notas`, com as outras, mas não contam no "Leitura de N acórdãos" do alto da página, que é do STJ e do TJSC.
+- Para ler: `node indexador/temas.mjs --ler <slug> 14 TJDFT`, com `INDICE` apontando para um índice que tenha o tribunal.
+- Publicar na ordem: juntar as notas, publicar o repositório de dados do tribunal e só então o site. Fora de ordem nada quebra: as notas que o outro repositório ainda não conhece esperam.
+
 Tema com TRFs (`"tribunais": ["STJ", "TRF"]`): os acórdãos dos TRFs estão no índice do repositório de dados. Para ler, rode `--ler` com `INDICE` apontando para o índice deles; na conferência, as notas de um tribunal que ainda não publicou a parte dele ficam como "ainda sem conferir".
 
 Se um dos tribunais não julga a mesma questão, não escreva `tribunais`: ponha o motivo em `semComparacao`, em `temas/temas.json`.
@@ -58,3 +69,12 @@ Se um dos tribunais não julga a mesma questão, não escreva `tribunais`: ponha
 Para completar um tema com acórdãos de um só tribunal: `node indexador/temas.mjs --ler <slug> 14 TJSC` separa os mais relevantes dele que ainda não foram lidos.
 
 Exemplo pronto: `temas/notas/furto-insignificancia.json`.
+
+## Lei nova
+
+Quando uma lei recente muda a resposta do tema, ponha o campo `lei` no tema, em `temas/temas.json`. Ele vira o aviso "A lei mudou em ..." no alto do resumo:
+
+"lei":{"nome":"Lei 15.397/2026","desde":"2026-05-04","texto":"O que mudou, em até 420 letras.","link":"https://www2.camara.leg.br/..."}
+
+- Leia o texto oficial (Câmara ou Planalto), não notícia nem blog. `desde` é o dia em que a lei passou a valer.
+- Diga o que mudou para o assunto da página e para quais fatos vale. Se a lei não mudou o ponto central do tema, diga isso.

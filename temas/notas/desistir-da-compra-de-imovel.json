@@ -240,6 +240,90 @@
    "lado": "contra",
    "nota": "O negócio foi desfeito por culpa do comprador. O STJ disse que o vendedor pode reter entre 10% e 25% do que foi pago, conforme o caso, e não reexaminou o percentual escolhido pelo tribunal local.",
    "trecho": "é cabível a retenção, pelo vendedor, dos valores pagos pelo comprador entre 10% (dez por cento) e 25% (vinte e cinco por cento) desse montante"
+  },
+  "TJDFT-db5d7601-bfd7-4dfd-af23-4127a44b7e77": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A compradora culpava a construtora e queria tudo de volta, até a corretagem. Perdeu: pediu para sair cerca de 20 meses antes do fim do prazo de entrega e devia parcelas. A empresa pode ficar com uma parte, e a corretagem estava clara no contrato.",
+   "trecho": "configura rescisão por iniciativa do comprador, autorizando a retenção parcial dos valores pagos"
+  },
+  "TJDFT-797e7713-384d-47a5-bbc6-03b9cb65f805": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A sentença tinha baixado de 50% para 25% a parte que a empresa podia reter. O tribunal voltou aos 50%, porque a obra tem patrimônio de afetação (dinheiro separado do resto da empresa). A devolução sai até 30 dias depois do habite-se ou da revenda.",
+   "trecho": "A cláusula de retenção de cinquenta por cento (50%) dos valores pagos é válida quando o contrato está sob patrimônio de afetação"
+  },
+  "TJDFT-20585c85-d563-419d-815e-b70319461fcc": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O comprador não conseguia mais pagar, e a sentença mandava devolver tudo menos 20%. A vendedora recorreu e venceu: com alienação fiduciária (imóvel em garantia), vale a lei própria, mesmo sem registro em cartório, e não o Código do Consumidor.",
+   "trecho": "O não cumprimento da exigência de registro posta no artigo 23 da Lei n. 9.514/1997 não afasta a incidência desse Diploma legal"
+  },
+  "TJDFT-9ff7d18b-a589-417c-a366-b5b652214160": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A culpa foi só da vendedora, que tem de devolver tudo, até a corretagem, sem esperar o habite-se (licença para morar). No recurso, as empresas só conseguiram limitar o valor ao que o comprador provou ter pago.",
+   "trecho": "A rescisão contratual por culpa exclusiva da construtora impõe a restituição integral dos valores pagos pelo promissário comprador, inclusive a comissão de corretagem"
+  },
+  "TJDFT-ca53b80d-17f3-4e5f-a4fc-05bb891d07a7": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Uma decisão urgente tinha suspendido as parcelas de quem pediu para desfazer a compra. O tribunal derrubou a suspensão: a garantia com o imóvel vale entre as partes mesmo sem registro. Quanto será devolvido ainda não foi decidido.",
+   "trecho": "a ausência de registro do contrato de alienação fiduciária não afeta a validade do contrato, que permanece eficaz entre os contratantes"
+  },
+  "TJDFT-e8c51ce0-4d49-47ce-be62-ae8ea16c15f0": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A sentença mandava devolver 90% do que foi pago a quem desistiu. A vendedora recorreu e venceu: com alienação fiduciária (imóvel em garantia), a saída segue a lei própria, mesmo sem registro em cartório, e não o Código do Consumidor.",
+   "trecho": "a resilição unilateral do contrato por parte dos compradores deve observar os termos expressamente pactuados, assim como os ditames da respectiva Lei de alienação fiduciária"
+  },
+  "TJDFT-2423a674-8ea5-4b1f-915d-50a4e3c53b06": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Lote comprado antes da lei de 2018. As vendedoras recorreram e perderam: ficam só com 10% do que foi pago e devolvem o resto de uma vez. Também não cobram pelo uso, porque o lote não foi usado, nem IPTU sem prova da dívida.",
+   "trecho": "O percentual de 10% fixado na sentença se mostra adequado e proporcional às circunstâncias do caso"
+  },
+  "TJDFT-7ccd2ae3-2c0f-4831-bf62-8255bd196fc0": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A compradora desistiu antes da entrega, e os dois lados recorreram. A vendedora queria ficar com 50%, mas não provou que a obra tinha dinheiro separado (patrimônio de afetação), e ficou com 10%. A compradora não ganhou dano moral.",
+   "trecho": "A retenção de até 50% (cinquenta por cento) dos valores pagos em rescisão de promessa de compra e venda exige prova idônea da submissão do empreendimento ao patrimônio de afetação"
+  },
+  "TJDFT-82283b17-4fa2-43c7-b0c5-7da56b86927f": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Compradores de lote queriam parar de pagar enquanto pediam o fim do contrato por desinteresse. O tribunal manteve a cobrança: com o imóvel em garantia, mesmo sem registro, a saída segue lei própria. O acerto dos valores ficou para o juiz do caso.",
+   "trecho": "O pedido de resilição por desinteresse do adquirente em contrato com pacto adjeto de alienação fiduciária configura quebra antecipada do contrato"
+  },
+  "TJDFT-0c075708-7653-4408-9641-38f6f9f761a2": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A compradora desistiu e queria tudo de volta. O tribunal negou: a vendedora não descumpriu o contrato e, com o imóvel em garantia registrada em cartório, vale a lei própria, e não o Código do Consumidor. O recurso teve só um ganho parcial, que a ementa não explica.",
+   "trecho": "A desistência do comprador equipara-se ao inadimplemento contratual, não sendo cabível a restituição integral das parcelas pagas."
+  },
+  "TJDFT-accd969a-98e3-44e4-8f90-61822d47b5bb": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A construtora mandou um novo contrato, com cobranças que não estavam no primeiro. O comprador desistiu no dia seguinte. Para o tribunal, a culpa foi só da empresa, que não fica com os 50% que queria e devolve tudo, até a corretagem.",
+   "trecho": "A culpa exclusiva da construtora na rescisão contratual impõe restituição integral dos valores pagos, inclusive comissão de corretagem."
+  },
+  "TJDFT-d2e385a8-c3e2-483e-8809-0937bc302a5a": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O negócio foi desfeito porque um dos compradores morreu depois de assinar. Uma corretora recorreu e não precisa devolver os R$ 18.000,00 da comissão: o serviço dela terminou com o contrato assinado e o sinal pago, e não houve falha.",
+   "trecho": "O falecimento de um dos compradores, embora evento extraordinário e involuntário, não desconstitui retroativamente a atividade de corretagem já realizada"
+  },
+  "TJDFT-c4c79344-d7d8-4929-8587-1330617e0378": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "No acordo para desfazer a compra, uma cláusula livrava a vendedora de devolver as parcelas. A empresa parceira não pagou tudo, e os compradores recorreram. O tribunal anulou a cláusula: as duas respondem juntas pelo que falta devolver.",
+   "trecho": "É nula a cláusula de distrato que exonera a promitente vendedora da restituição das parcelas pagas"
+  },
+  "TJDFT-75af3cf3-9b23-4c11-8a0b-3a8926a084c1": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A sentença deixava a empresa ficar com metade do que foi pago. Os dois lados recorreram, e o tribunal reduziu essa parte: 50% é o limite, e o juiz pode baixar se houver excesso. A ementa não diz o novo percentual. A corretagem não volta.",
+   "trecho": "Esse percentual constitui limite máximo, mas não impede a redução equitativa prevista no art. 413 do Código Civil"
   }
  },
  "resumo": {
@@ -292,6 +376,13 @@
    "TJSC": "Nos casos lidos, também aceitou a retenção de 50% em contrato posterior à lei de 2018, com o dinheiro da obra separado [TJSC-321716812427588736111563286699]. Com culpa da empresa, mandou devolver tudo, até a corretagem [TJSC-321678123783468953804097783749]. Em lote comprado depois da lei, reduziu a multa, que levaria mais da metade do que foi pago, para 25% desse valor [TJSC-321751549460169929425506076045].",
    "relacao": "igual",
    "comparacao": "Combinam nos dois pontos que ambos decidiram: devolução de tudo quando a culpa é da empresa, e retenção de 50% nas obras com dinheiro separado. Nenhum caso lido do TJSC mostra a retenção em contrato anterior à lei de 2018. Para lotes comprados depois dela, o STJ ainda vai fixar a regra (Tema 1464)."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Se o comprador desiste, aceita que a empresa fique com até 50% quando o dinheiro da obra é separado do resto dela [TJDFT-797e7713-384d-47a5-bbc6-03b9cb65f805], mas já reduziu essa parte por excesso [TJDFT-75af3cf3-9b23-4c11-8a0b-3a8926a084c1]; sem prova da separação, deixou só 10% [TJDFT-7ccd2ae3-2c0f-4831-bf62-8255bd196fc0]. Se o imóvel ficou em garantia (alienação fiduciária), manda seguir a lei própria e negou a devolução pelo Código do Consumidor [TJDFT-e8c51ce0-4d49-47ce-be62-ae8ea16c15f0]. Se a culpa é só da empresa, ela devolve tudo, até a corretagem [TJDFT-accd969a-98e3-44e4-8f90-61822d47b5bb].",
+    "relacao": "parte",
+    "comparacao": "Os dois aceitam a retenção de 50% nas obras com dinheiro separado, mas o TJDFT admite reduzi-la se for excessiva e, sem prova dessa separação, deixou só 10%. No TJSC, em um lote comprado depois da lei de 2018, ficou em 25%."
+   }
   }
  },
  "retrato": {

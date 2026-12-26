@@ -96,6 +96,12 @@ test("outros estados: STJ e TJSC seguem lado a lado, e os demais ficam guardados
   assert.ok(guardado > h.lastIndexOf('class="tribunal"') && h.indexOf("Tribunal de Justiça do Distrito Federal") > guardado); assert.ok(t.startsWith(sem.slice(0, sem.indexOf("O percentual mostra")).trimEnd()));
   assert.ok(semHtml(quadroTribunais({ dim, cubo: linhas, semComparacao: "É da Justiça Federal." }, String)).includes("Por isso não há comparação.Ver outros estados: TJDFT"));
 });
+test("outros estados com resumo: mostra se a regra é a do TJSC, o texto e quantos foram lidos", () => {
+  const dim = { ...CUBO.dim, tribunal: [...CUBO.dim.tribunal, "TJDFT"] }, cubo = [...CUBO.cubo, [2, 0, 0, 0, 0, 0, 100]], ver = (e) => semHtml(quadroTribunais({ dim, cubo, texto: { estados: { TJDFT: e } } }, String));
+  const p = ver({ texto: "Decide assim.", relacao: "parte", comparacao: "Exige mais prova.", lidos: 14 });
+  assert.ok(p.includes("Ver outros estados: TJDFT TJDFT difere do TJSC") && p.includes("Difere em um ponto do TJSC. Exige mais prova.") && p.includes("Decide assim.") && p.includes("Resumo feito por IA, ainda não conferido por uma pessoa. Leitura de 14 acórdãos do TJDFT."));
+  const i = ver({ texto: "Decide assim.", relacao: "igual", lidos: 14 }); assert.ok(i.includes("Mesma regra do TJSC.") && !i.includes("difere do TJSC") && !i.includes("Ainda sem resumo"));
+});
 test("filtro dos temas em que os tribunais diferem", () => {
   const T = [["a", "igual"], ["b", "parte"], ["c", "diferente"], ["d", null]].map(([slug, relacao]) => ({ slug, relacao, titulo: slug, pergunta: "", area: "x" }));
   assert.deepEqual(filtrarTemas(T, { dif: true }).map((t) => t.slug), ["b", "c"]); assert.equal(filtrarTemas(T, {}).length, 4);

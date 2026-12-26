@@ -240,6 +240,90 @@
    "lado": "favor",
    "nota": "O credor cobrou a mais, e a dívida foi reduzida. Ele recorreu dos honorários e perdeu, em novembro de 2026: o ganho do outro lado é exatamente o que foi cobrado a mais, e o percentual da lei é calculado sobre isso, sem equidade.",
    "trecho": "o proveito econômico por eles obtido corresponde exatamente a esse excesso"
+  },
+  "TJDFT-68c7cb6f-6f30-468c-b482-94aae022c056": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Ação para tirar um nome do cadastro de devedores, com valor da causa de R$ 1.000,00. Quem recorreu queria ao menos R$ 5.000,00 de honorários ou a tabela da OAB. Ganhou em parte: o valor por equidade subiu de R$ 600,00 para R$ 2.000,00, porque a tabela só orienta o juiz.",
+   "trecho": "A fixação de honorários por equidade, nos termos do art. 85, § 8º, do CPC, é cabível em causas de baixo valor ou proveito econômico inestimável."
+  },
+  "TJDFT-1e88cfbb-f5c0-4616-928a-278b723ff47e": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A causa tinha valor alto, e o percentual daria honorários altos demais para o trabalho feito: só uma defesa e uma petição simples. O TJDFT reviu o caso por causa do Tema 1.076 do STJ, disse que a situação era diferente e manteve R$ 3.500,00 por equidade.",
+   "trecho": "A atuação do causídico, sem robusta produção probatória e limitada ao oferecimento de duas peças processuais, justifica o arbitramento por equidade"
+  },
+  "TJDFT-20e03210-2415-463d-bf5e-892fd5818cf2": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O autor desistiu da ação antes da sentença, e os honorários ficaram em R$ 2.000,00, por equidade. O recurso pedia R$ 11.192,10, valor da tabela da OAB, e foi negado: a causa tinha valor baixo e era simples, e a tabela não obriga o juiz.",
+   "trecho": "A tabela da OAB possui natureza orientadora e não vincula o magistrado na fixação dos honorários advocatícios por equidade."
+  },
+  "TJDFT-c3e6b304-f2e2-44b2-b28a-987736cd73a3": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Cobrança contra o governo que acabou porque o prazo passou. Quem cobrava queria honorários por equidade, já que a causa era simples e o outro lado trabalhou pouco. Não conseguiu: isso conta para escolher o percentual dentro da lei, mas não para fugir dele.",
+   "trecho": "não autorizam o afastamento dessas faixas nem sua substituição pela apreciação equitativa"
+  },
+  "TJDFT-cc0a23b0-2f4e-4a73-8f20-25baa4637792": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma cobrança de tributos foi extinta, e o ganho em dinheiro foi igual a zero. Mesmo assim, o TJDFT não usou a equidade: os honorários são calculados sobre o valor atualizado da causa. O recurso só foi aceito para limitar a soma com os honorários do outro processo ligado à cobrança.",
+   "trecho": "O arbitramento por equidade não se aplica às hipóteses de inexistência de proveito econômico positivo quando o valor da causa é determinável"
+  },
+  "TJDFT-1cc815dc-ebed-439d-83ac-36c31f52f1b9": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Uma ação de interdição foi negada, com honorários de R$ 500,00. O recurso pedia R$ 15.000,00 e conseguiu R$ 3.000,00, por equidade, porque os advogados atuaram por quase dois anos. A tabela da OAB só orienta o juiz.",
+   "trecho": "É cabível a majoração dos honorários quando o valor arbitrado se mostrar irrisório diante do trabalho desenvolvido pelo advogado."
+  },
+  "TJDFT-2112f0aa-4a95-4fc4-aafa-81f90d994b1e": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Ação para tirar um nome do cadastro de devedores, em que a empresa também cobrou parcelas do autor. Ele queria a tabela da OAB e não conseguiu. Na cobrança, o percentual daria quase nada, e os honorários passaram a ser por equidade: R$ 200,00 para um lado e R$ 300,00 para o outro.",
+   "trecho": "resultaria em quantias irrisórias, autorizando o arbitramento por equidade"
+  },
+  "TJDFT-bd9b2fea-7dbf-4a89-8f13-1a33fb750717": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O caso é de tratamento de saúde em casa (home care). O TJDFT tinha trocado a equidade pelo percentual e manteve isso ao negar um pedido de esclarecimento. O custo do tratamento pode ser calculado depois, então dá para medir o ganho, e ele não é pequeno.",
+   "trecho": "o caso não permite a fixação de honorários por apreciação equitativa pois o proveito econômico é estimável e não é irrisório"
+  },
+  "TJDFT-1702abe4-92dd-435d-8580-aa9cefc30f43": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O autor processou um banco que não devia estar na ação e paga os honorários dele. O valor segue por equidade, porque o percentual daria quase nada. Mas os R$ 3.795,40, baseados na tabela da OAB, foram reduzidos: passavam dos R$ 1.510,80 discutidos no processo.",
+   "trecho": "A fixação dos honorários por equidade é adequada quando a aplicação dos percentuais legais conduziria a verba ínfima"
+  },
+  "TJDFT-1f85abcf-8caf-4b96-b4f6-ba8fb916d644": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Uma cobrança contra o Distrito Federal acabou por desistência, e a sentença não deu honorários. O DF recorreu e ganhou, mas em valor fixo, por equidade: o percentual da lei daria um valor desproporcional para quem apresentou uma única peça. O TJDFT disse que o caso difere do Tema 1.076.",
+   "trecho": "A aplicação dos percentuais legais resultaria em valor desproporcional frente ao trabalho desempenhado, justificando a fixação por apreciação equitativa"
+  },
+  "TJDFT-7257b31c-d57f-4e53-82f3-82b705ac5f26": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O autor conseguiu tirar o nome do cadastro de devedores e recorreu dos honorários. Os 10% do valor da causa davam cerca de R$ 231,72, e o TJDFT achou pouco. Trocou por R$ 1.000,00, por equidade, e não pelos R$ 9.326,75 da tabela da OAB.",
+   "trecho": "resultando em aproximadamente R$ 231,72, valor insuficiente para remunerar adequadamente o trabalho do advogado"
+  },
+  "TJDFT-4c22abc0-4dd2-4105-96ff-037e27bcc8f0": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O autor conseguiu cancelar uma anotação de dívida de R$ 1.111,67 e recorreu para aumentar os honorários. Como a causa tinha valor muito baixo, ficou a equidade, e o valor subiu de R$ 700,00 para R$ 1.000,00. A tabela da OAB não foi aplicada, porque daria um valor alto demais.",
+   "trecho": "A fixação de honorários advocatícios por equidade é cabível quando o valor da causa é muito baixo"
+  },
+  "TJDFT-e326507d-3e71-4506-bfa7-f25bd62a6f74": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O DF teve de pagar a internação psiquiátrica de uma paciente com dependência química. Os honorários ficaram por equidade, porque o ganho com a saúde não pode ser medido em dinheiro e a causa tinha valor baixo. O caso subiu por revisão obrigatória, e nada mudou.",
+   "trecho": "Nas demandas de saúde de proveito econômico inestimável e valor da causa reduzido, admite-se a fixação dos honorários advocatícios por apreciação equitativa"
+  },
+  "TJDFT-1a2d145c-abfa-48fc-8f2a-22e2a327e575": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Os dois lados pediram a correção de um erro: a decisão dizia “20% (dez por cento)”. O TJDFT esclareceu que os honorários são de 20% da condenação. O pedido para trocar por equidade não foi analisado, porque foi feito fora do prazo e na peça errada.",
+   "trecho": "Não se conhece do pedido de fixação dos honorários recursais por equidade, formulado pelo autor nas contrarrazões"
   }
  },
  "resumo": {
@@ -292,6 +376,13 @@
    "TJSC": "Nos casos lidos, aplicou a mesma tese: não baixou honorários por serem altos [TJSC-321670923443049431033332295757] e manteve o percentual em condenação de R$ 6.770,22 [TJSC-321742034480792170485558266857]. Usou a equidade em ação de saúde [TJSC-321708530752278121312703699994] e em causa de valor muito baixo [TJSC-321745349544928335523173606137]. Trata a tabela da OAB só como orientação [TJSC-321716928654036731323722748088].",
    "relacao": "igual",
    "comparacao": "Os dois seguem o Tema 1076, de março de 2022, também nas ações de saúde. Sobre a tabela da OAB, o TJSC diz que é só orientação, como a Terceira Turma do STJ em junho de 2026; a Quarta Turma, em setembro de 2025, mandou observar os valores mínimos. O Tema 1388 ainda vai definir isso."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Usa a equidade em causa de valor muito baixo, sem seguir à risca a tabela da OAB [TJDFT-4c22abc0-4dd2-4105-96ff-037e27bcc8f0], e em ação de saúde contra o DF [TJDFT-e326507d-3e71-4506-bfa7-f25bd62a6f74]. As turmas divergem quando a causa é simples e o percentual fica alto demais para o trabalho feito: duas aceitaram a equidade em 2026 [TJDFT-1e88cfbb-f5c0-4616-928a-278b723ff47e] [TJDFT-1f85abcf-8caf-4b96-b4f6-ba8fb916d644], e outra, no mesmo ano, exigiu o percentual da lei [TJDFT-c3e6b304-f2e2-44b2-b28a-987736cd73a3].",
+    "relacao": "parte",
+    "comparacao": "A regra geral é a mesma. Mas, em dois casos lidos, o TJDFT usou a equidade porque o percentual ficaria alto demais para o trabalho do advogado. No TJSC, nos casos lidos, o valor alto não foi aceito como motivo."
+   }
   }
  },
  "retrato": {

@@ -240,6 +240,90 @@
    "lado": "contra",
    "nota": "O trabalhador tem incapacidade total e permanente, mas perdeu. A perícia só pôde confirmar a incapacidade em 2017, quando ele já não era segurado do INSS: o último emprego tinha acabado em 2012. O STJ não reexaminou as provas.",
    "trecho": "haja vista a ausência da qualidade de segurado da Previdência Social no termo inicial da incapacidade laboral apurada pelo perito médico judicial"
+  },
+  "TJDFT-6fdfc4c9-351b-4b62-9856-7efcbe05f0eb": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A segurada queria a aposentadoria por invalidez e perdeu. A lei só dá essa aposentadoria a quem não pode ser preparado para outro trabalho, e o TJDFT considerou comprovada a reabilitação dela. A incapacidade era permanente, mas parcial.",
+   "trecho": "não há que se falar em concessão da aposentadoria por invalidez, uma vez comprovada a reabilitação da segurada"
+  },
+  "TJDFT-d0688b91-8d66-4e3e-aaf6-08aa100f121d": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O recurso foi aceito para dar o auxílio-doença por acidente de trabalho desde a data em que o INSS cortou, sem razão, o auxílio-doença comum. O TJDFT considerou provados os requisitos da lei.",
+   "trecho": "o auxílio-doença acidentário é devido desde a cessação indevida do pagamento do auxílio-doença previdenciário"
+  },
+  "TJDFT-2822a924-6b68-414c-a266-9753d61715fd": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma pessoa da área da saúde foi agredida no trabalho e ficou com estresse pós-traumático. Recorreu e ganhou uma parte: o auxílio-doença conta do corte feito pelo INSS, e não do dia da perícia, porque outras provas já mostravam a incapacidade antes do exame.",
+   "trecho": "ignorando a presunção de que a incapacidade não surge abruptamente no momento da perícia"
+  },
+  "TJDFT-41c17ff8-1617-42f3-9d57-054dcad36ecc": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O segurado recorreu e ganhou uma parte. Recebe o auxílio-doença só pelos períodos em que a perícia viu incapacidade: julho a setembro de 2015 e novembro de 2021 a maio de 2024. Como hoje ele pode trabalhar, não há volta do benefício nem aposentadoria por invalidez.",
+   "trecho": "pelo período compreendido entre julho e setembro de 2015 e entre novembro de 2021 e maio de 2024"
+  },
+  "TJDFT-572eca89-8067-475b-8460-fa53d6e3d67b": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma bancária com doença causada pelo trabalho pediu aposentadoria ou auxílio-doença e perdeu. Os exames mostravam a doença, mas a perícia não viu limitação que a impedisse de trabalhar hoje. Ter a doença não basta.",
+   "trecho": "exige a comprovação de incapacidade laborativa atual, sendo insuficiente a mera demonstração da existência de doença"
+  },
+  "TJDFT-5b0c7cf1-968c-4474-b465-6369d41ae1ca": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A segurada tinha o auxílio-doença, recorreu e ganhou a aposentadoria por invalidez. O laudo falava em incapacidade parcial, mas pesaram as condições pessoais, o trabalho braçal e as limitações permanentes. O pagamento conta de quando o INSS foi chamado ao processo.",
+   "trecho": "As condições pessoais da beneficiária, associadas à natureza braçal da atividade exercida e às limitações físicas permanentes, demonstram incapacidade laboral total"
+  },
+  "TJDFT-6a117451-ca5c-4af6-bf79-89dcf61a387d": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A trabalhadora recorreu contra o corte do auxílio-doença e perdeu. A perícia de revisão do INSS concluiu que ela já podia trabalhar. Também ficou negado o pagamento de atrasados desde 20.2.2017. O auxílio é temporário e dura enquanto for necessário para a recuperação.",
+   "trecho": "concluiu que não subsiste a incapacidade laborativa, o que motivou a cessação do benefício de auxílio-doença"
+  },
+  "TJDFT-7c2c71c5-e2d4-4e6d-aff1-2da100d3276e": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O segurado tinha ganhado o auxílio-doença e recorreu para trocar por aposentadoria por invalidez. Perdeu essa parte: a perícia viu lesões no ombro e nos joelhos, mas com chance de recuperação. Falar das dificuldades sociais não basta quando o laudo diz que a incapacidade é temporária.",
+   "trecho": "A mera alegação de dificuldades socioambientais é insuficiente para a concessão do benefício, quando o laudo pericial atesta a possibilidade de recuperação"
+  },
+  "TJDFT-41a1ffa5-f4bf-4185-9499-c85ff073c1e6": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O segurado recorreu e ganhou uma parte. A aposentadoria por invalidez foi negada, porque uma cirurgia ainda pode permitir a volta ao trabalho. Mas o auxílio-doença fica sem data para acabar: o INSS só pode cortar depois de verificar a recuperação, com direito de defesa.",
+   "trecho": "A cessação do benefício não pode decorrer apenas do decurso do tempo."
+  },
+  "TJDFT-09978cdb-fa57-4660-90a7-02c7fe1ab1c6": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A segurada já tinha a aposentadoria por invalidez, porque a perícia viu incapacidade total e permanente para qualquer trabalho depois de um acidente. Recorreu para receber desde antes e ganhou: conta do pedido feito ao INSS, e não do dia da perícia.",
+   "trecho": "deve termo como termo inicial a data em que ultimada a prévia postulação administrativa volvida à conversão do benefício"
+  },
+  "TJDFT-c65e40a4-dbe3-48da-9150-923958c24ed4": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma empregada doméstica ficou sem auxílio-doença entre outubro de 2024 e março de 2025, recorreu e ganhou esse período. A perícia do juiz dizia que ela podia trabalhar, mas os documentos médicos e o novo auxílio dado pelo próprio INSS mostraram o contrário. A dúvida favoreceu a segurada.",
+   "trecho": "admitindo-se o restabelecimento do benefício quando subsiste dúvida razoável quanto à cessação da incapacidade laboral"
+  },
+  "TJDFT-d45158ed-706a-498f-9391-549ab6268fea": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O aposentado por invalidez já tinha ganhado o acréscimo de 25% para quem precisa de ajuda permanente de outra pessoa. Recorreu para receber desde antes e ganhou: o acréscimo conta da data do pedido ao INSS, e não da data do laudo.",
+   "trecho": "O termo inicial do acréscimo de vinte e cinco por cento previsto no art. 45 da Lei nº 8.213/1991 deve ser fixado na data do requerimento administrativo."
+  },
+  "TJDFT-bb5f140d-58eb-41d0-a25d-f182dc28b09f": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador sofreu acidente com a moto da empresa, durante entregas. Recorreu e conseguiu só o reconhecimento de que foi acidente de trabalho. O benefício foi negado, porque a perícia viu a lesão curada, sem sequela que o impeça de trabalhar.",
+   "trecho": "a consolidação da lesão sem sequelas incapacitantes e a plena capacidade laboral do segurado"
+  },
+  "TJDFT-c69cf5f9-69b3-48c9-9817-454abd2379cc": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A trabalhadora estava incapaz por um tempo, mas perdeu o benefício por acidente de trabalho: a perícia não ligou as doenças ao trabalho dela. O TJDFT avisou que ela ainda pode pedir o benefício comum ao INSS ou à Justiça Federal.",
+   "trecho": "A constatação de incapacidade laboral, isoladamente, não autoriza a concessão de benefício acidentário."
   }
  },
  "resumo": {
@@ -291,6 +375,12 @@
    "TJSC": "Nos casos lidos, deu aposentadoria quando a idade, o pouco estudo e a vida em trabalho braçal, somados à saúde, tornavam improvável voltar a trabalhar [TJSC-321682434216915312839469656606]. Com incapacidade temporária, manteve só o auxílio-doença em 2025 [TJSC-321750096961861590500993707212], mas deu a aposentadoria em um caso de 2024, pelo risco de piora e pelas condições pessoais [TJSC-321725992098627578633408362071]. Em 2022, negou a reabilitação a quem podia se recuperar, mas exigiu nova perícia do INSS antes do corte [TJSC-321671191499653220519848987902].",
    "relacao": "igual",
    "comparacao": "Os dois contam o início do pagamento do mesmo jeito e não dão reabilitação a quem pode voltar ao mesmo trabalho; já dizer se a pessoa está incapaz fica com o TJSC, porque o STJ não refaz a perícia. A nova perícia antes do corte, que o TJSC exigiu de 2022 a 2024, agora depende do que o STF decidiu no Tema 1196."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Exige prova de que a pessoa não consegue trabalhar hoje; ter a doença não basta [TJDFT-572eca89-8067-475b-8460-fa53d6e3d67b]. Para o benefício por acidente, exige também a ligação com o trabalho [TJDFT-c69cf5f9-69b3-48c9-9817-454abd2379cc]. Deu aposentadoria com laudo de incapacidade parcial, pelas condições pessoais e pelo trabalho braçal [TJDFT-5b0c7cf1-968c-4474-b465-6369d41ae1ca]. Se há chance de recuperação, fica o auxílio-doença [TJDFT-7c2c71c5-e2d4-4e6d-aff1-2da100d3276e], que não pode acabar só pelo passar do tempo [TJDFT-41a1ffa5-f4bf-4185-9499-c85ff073c1e6].",
+    "relacao": "igual"
+   }
   }
  },
  "retrato": {

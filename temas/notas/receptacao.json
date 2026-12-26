@@ -1,0 +1,410 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-1494296": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Quem vendia celulares havia 15 anos comprou um aparelho sem nota fiscal e sem saber de quem. A defesa disse que tinha consultado o IMEI, o número de identificação do celular, em aplicativo. Não bastou: a consulta não é oficial e não substitui os documentos. A condenação ficou.",
+   "trecho": "A consulta de IMEI em aplicativo sem caráter oficial e sem garantia de atualização em tempo real não substitui a exigência de documentação fiscal"
+  },
+  "STJ-1464613": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa dizia que não havia comércio habitual e pediu a forma simples do crime. O pedido foi rejeitado. Comércio irregular ou clandestino conta como atividade comercial, e nessa forma do crime não é preciso provar certeza sobre a origem: basta que a pessoa devesse saber.",
+   "trecho": "dispensando prova de ciência inequívoca da origem ilícita do bem"
+  },
+  "STJ-1512150": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A pessoa estava com um veículo furtado, com placas trocadas, e a versão que deu não se sustentou. O tribunal manteve a condenação e disse que, achado o bem com a pessoa, a defesa deve mostrar a origem lícita ou que houve só descuido.",
+   "trecho": "compete à defesa demonstrar a origem lícita do bem ou a conduta culposa"
+  },
+  "STJ-1496439": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa disse que o réu era colecionador, negociava de vez em quando e comprou um relógio de boa-fé. Perdeu: comércio informal também conta, cabia a ele mostrar a origem lícita, e o STJ não pode reexaminar as provas.",
+   "trecho": "a inexistência de estabelecimento formal não impede o reconhecimento da receptação qualificada"
+  },
+  "STJ-000844892": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa disse que o réu era mototaxista e só transportou mercadoria para um cliente, sem pedir nota fiscal. O tribunal estadual já tinha rejeitado essa versão, e o STJ não reexamina provas. A condenação ficou.",
+   "trecho": "condenado por transportar mercadoria a pedido de cliente, sem ter exigido previamente a nota fiscal do objeto"
+  },
+  "STJ-1476760": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O recurso não foi analisado, porque a defesa não rebateu os motivos da decisão anterior. Ficou valendo a condenação: o bem estava com o réu, que tentou vendê-lo por valor irrisório e não explicou de onde veio.",
+   "trecho": "apreensão do objeto subtraído em poder do réu, tentativa de venda por valor irrisório, ausência de justificativa plausível para a origem lícita"
+  },
+  "STJ-1517805": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu foi pego com outra pessoa em um contexto que envolvia veículo de origem criminosa e ferramentas típicas desse crime. A defesa pediu absolvição por falta de provas. O STJ não reexamina provas e manteve a condenação e a pena.",
+   "trecho": "apreensão em contexto com veículo produto de crime e petrechos, oitivas e interrogatórios"
+  },
+  "STJ-1513323": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Condenação por receptação em atividade comercial. O tribunal repetiu que cabe à defesa mostrar a origem lícita quando o bem está com a pessoa, e não viu prova suficiente de boa-fé. Também negou o perdão judicial, que não vale para quem agiu sabendo.",
+   "trecho": "não havendo contraprova suficiente de boa-fé"
+  },
+  "STJ-000891372": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu a redução para a forma culposa, a do descuido. O tribunal negou: a prova mostrou que o réu sabia da origem dos bens e não deu explicação aceitável. Também disse que a compra simulada pela polícia não foi armadilha ilegal.",
+   "trecho": "a prova produzida demonstrou que o paciente tinha ciência da origem ilícita dos bens, sem apresentar justificativa plausível para a posse dos objetos"
+  },
+  "STJ-000864059": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu participava do comércio da empresa do pai, que se beneficiou de bens de origem criminosa. O tribunal estadual concluiu que ele sabia da origem. O STJ manteve a condenação, sem reexaminar as provas.",
+   "trecho": "o réu participava, de forma ativa, das atividades comerciais da empresa que se beneficiou da receptação"
+  },
+  "STJ-000908022": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "O dono de uma mercearia anunciou bens usados e de baixo valor que vieram de um catador. O recurso não passou, mas o tribunal, por conta própria, reduziu o crime para a forma culposa: não havia prova direta de que ele sabia, e o contexto indicava só descuido.",
+   "trecho": "sugerem que o agravante agiu com negligência"
+  },
+  "STJ-938175": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "O recurso não foi analisado. Os pedidos de absolvição e de redução para a forma culposa já tinham sido tratados em um habeas corpus anterior, e esta ementa não diz qual foi a resposta.",
+   "trecho": "PREJUDICIALIDADE CONSTATADA"
+  },
+  "STJ-000897430": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O tribunal estadual tinha absolvido por falta de prova de que o réu sabia da origem. O Ministério Público recorreu e ganhou: para o STJ, achado o bem com a pessoa, cabe à defesa provar que a posse era lícita. A condenação voltou.",
+   "trecho": "A apreensão dos bens em poder do acusado transfere à defesa o ônus de comprovar a licitude da posse"
+  },
+  "STJ-960016": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "O diretor comercial de uma empresa foi condenado porque ela instalou cabos de fibra óptica que eram de outra. O STJ absolveu: ninguém apontou um ato dele, e a defesa só precisa explicar a origem quando o bem é achado com a própria pessoa.",
+   "trecho": "a \"posse indireta\" da empresa não se equipara à posse do indivíduo e não autoriza a inversão probatória"
+  },
+  "STJ-000909202": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "A denúncia falava em receptação com intenção, e a condenação saiu pela forma culposa, a do descuido. O tribunal disse que essa troca é permitida, porque os fatos eram os mesmos. Só retirou o aumento de pena ligado à calamidade pública.",
+   "trecho": "A desclassificação para receptação culposa não representou inovação fática"
+  },
+  "STJ-1525925": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa disse que a condenação presumiu a intenção e jogou a prova para o réu. O tribunal manteve a condenação: cabe à defesa mostrar a origem lícita ou o simples descuido, e habeas corpus não serve para reexaminar provas.",
+   "trecho": "compete à defesa a demonstração da origem lícita do bem ou da conduta culposa"
+  },
+  "STJ-1526002": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu dirigia um carro de locadora que não tinha sido devolvido. Não tinha habilitação, contrato nem documento, e disse que ia levá-lo à região de fronteira a pedido de outra pessoa. O conjunto mostrou que ele sabia da origem.",
+   "trecho": "a ausência de documentação, a entrega do veículo por terceiro, a condução em região de fronteira"
+  },
+  "STJ-1524672": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Um computador foi achado na casa dos acusados poucos dias depois de levado do dono. A versão deles era frágil. O tribunal manteve a condenação e disse que exigir da defesa a prova da origem lícita não é inverter o ônus da prova.",
+   "trecho": "a localização do computador na residência dos acusados poucos dias após a subtração"
+  },
+  "TJSC-321777582952203739523128573980": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu dirigia um veículo furtado poucas horas antes. Disse que comprou de um desconhecido, sem documento e bem abaixo do valor de mercado. O tribunal viu nisso prova de que ele sabia e negou a absolvição e a forma culposa.",
+   "trecho": "preço significativamente inferior ao valor de mercado, ausência de documentação e tratativas informais com pessoa desconhecida"
+  },
+  "TJSC-321780440149877066262699884270": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A ré estava com o bem logo depois do furto, pagou muito menos do que ele valia e não provou a origem. A condenação ficou. O perdão judicial foi negado, porque só vale para a forma culposa, a do descuido.",
+   "trecho": "a desproporção entre o valor do bem e o preço pago, a inexistência de comprovação da origem lícita e a forma clandestina da negociação"
+  },
+  "TJSC-321775081686990583400809529798": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu estava com um veículo furtado, com a chave escondida junto ao corpo e documentos adulterados. Não deu explicação aceitável. A condenação foi mantida.",
+   "trecho": "apreensão de chave ocultada na posse do acusado e documentação adulterada"
+  },
+  "TJSC-321785441710568352187166199267": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu comprou carnes desviadas por preço muito baixo, sem nota fiscal e com entrega clandestina. Para o tribunal, ele no mínimo assumiu o risco de a mercadoria ser de crime, o que basta na forma ligada ao comércio.",
+   "trecho": "aquisição por preço significativamente inferior ao de mercado, ausência de documentação fiscal, entrega clandestina"
+  },
+  "TJSC-321778771732890705807740857692": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu estava dentro de um carro furtado horas antes, em mau estado visível, houve tentativa de fuga e ninguém explicou a origem. Para condenar, não era preciso que ele estivesse dirigindo: bastava ter o carro à disposição. A pena-base caiu.",
+   "trecho": "sendo prescindível que o réu estivesse na condução do automóvel, bastando o domínio ou a disponibilidade sobre a coisa proveniente de crime"
+  },
+  "TJSC-321795809970899682873288490523": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu comprou um notebook barato, sem nota, de pessoa que não identificou. Segundo os policiais, ele admitiu saber que era furtado, e em juízo confirmou os fatos. A condenação por receptação com intenção foi mantida.",
+   "trecho": "adquiriu o notebook de pessoa não identificada, sem nota fiscal ou outro comprovante, por valor reduzido e sem averiguar sua procedência"
+  },
+  "TJSC-321789481172735927434802096894": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Resultado dividido entre quatro réus. Foram mantidas as condenações do motorista do carro furtado e do responsável pelo imóvel usado como desmanche. Dois que só foram buscar o motorista em outro carro foram absolvidos, por falta de prova de participação.",
+   "trecho": "A mera proximidade com o autor, o conhecimento de possível atividade ilícita ou a participação em conduta posterior não demonstram, por si sós, contribuição causal"
+  },
+  "TJSC-321780001338869751006717341012": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Vários veículos furtados e roubados estavam na casa do réu, que tinha um galpão de desmanche. A defesa não explicou a posse e a condenação ficou. O pedido do Ministério Público para somar as penas da receptação e da placa adulterada foi negado.",
+   "trecho": "A apreensão de diversos veículos furtados e roubados no imóvel utilizado pelo acusado como residência e galpão de desmanche caracteriza receptação qualificada"
+  },
+  "TJSC-321792674575513865715591854346": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Resultado dividido. O motorista do carro furtado foi condenado, porque estava com ele logo após o furto e não deu explicação. A passageira foi absolvida: não havia prova segura de que ela soubesse, nem de que comprou, dirigiu ou recebeu o carro.",
+   "trecho": "As circunstâncias indicaram suspeita, mas não certeza suficiente para condenação"
+  },
+  "TJSC-321777582952203739523127052506": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "As rés levavam grande quantidade de roupas novas, com etiqueta e lacre de loja, compradas por valor irrisório. Mudaram a versão em juízo. A condenação foi mantida, porque os sinais mostravam que elas sabiam da origem.",
+   "trecho": "A posse injustificada de expressiva quantidade de bens novos, com lacres de segurança, adquiridos por valor irrisório"
+  },
+  "TJSC-321790183842346652664386323490": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu disse que recebeu um carro como garantia de dívida de R$ 50,00 a R$ 60,00, sem documento. Uma oficina o avisou de que havia registro de furto, e mesmo assim ele continuou usando e tentou repassar. A condenação ficou.",
+   "trecho": "foi expressamente advertido em oficina mecânica de que o veículo possuía registro de furto"
+  },
+  "TJSC-321779466395970273070884575316": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu estava com uma moto furtada, de placa adulterada, e admitiu ter comprado abaixo do preço e sem documento. A condenação foi mantida pelos dois crimes, receptação e adulteração da placa, com penas separadas.",
+   "trecho": "A posse de res furtiva pelo acusado autoriza a inversão do ônus da prova"
+  },
+  "TJSC-321781189315399096712226272197": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "O réu foi absolvido. A câmara disse que estar com o bem não basta, que cabe só à acusação provar que a pessoa sabia da origem e que não se pode passar essa prova para a defesa. Não havia outro elemento mostrando que ele sabia.",
+   "trecho": "sendo indevida a inversão do ônus probatório ou a construção de presunções desfavoráveis ao acusado"
+  },
+  "TJSC-321781034819169504175053388616": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu absolvição por furto, duas receptações e corrupção de menores. As condenações foram mantidas, porque o tribunal entendeu que o réu sabia da origem dos bens que transportava. A pena caiu por outros motivos.",
+   "trecho": "CIÊNCIA DA ORIGEM ILÍCITA DOS BENS TRANSPORTADOS. CONDENAÇÃO MANTIDA"
+  },
+  "TJSC-321797623721204809985126563679": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O réu tinha sido absolvido e o Ministério Público recorreu. O tribunal condenou: ele comprou uma moto sem placa e sem documento, pagou em dinheiro a pessoa que nem soube identificar e ficou com ela sem conferir a origem.",
+   "trecho": "motocicleta sem placa e sem qualquer documento de procedência, adquirida de pessoa não identificada, mediante pagamento em espécie"
+  },
+  "TJSC-321784314829157679949855667507": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A ré deu versões contraditórias e não provou a origem do bem, que tinha sinais de quem era o verdadeiro dono. Para o tribunal, isso vai além do descuido. A condenação foi mantida.",
+   "trecho": "ELEMENTOS QUE SUPERAM A MERA NEGLIGÊNCIA E DEMONSTRAM A CIÊNCIA DA ORIGEM ILÍCITA DO BEM"
+  },
+  "TJSC-321797593521494536533872326640": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu dirigia de madrugada um carro furtado, com placas trocadas e ligado com instrumento improvisado. Disse que recebeu de alguém que só conhecia pelo apelido. As circunstâncias mostraram que ele sabia, e a condenação ficou.",
+   "trecho": "conduzia veículo produto de furto, durante a madrugada, com placas divergentes das originais e acionamento por instrumento improvisado"
+  },
+  "TJSC-321797615154024069882774016480": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O carro foi achado poucas horas depois do crime, em outra cidade, com o réu, que tinha a chave. Ele alegou negócio informal por valor irrisório, sem documento. O tribunal negou a absolvição e a forma culposa.",
+   "trecho": "subtração recente, localização poucas horas depois em município diverso, posse da chave, transporte do bem, negociação informal por valor irrisório"
+  },
+  "TJDFT-14b35910-a236-4332-bbea-3ac617ffd62f": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A ré comprou um celular furtado e disse que não sabia. Não mostrou quem vendeu nem comprovante da compra. O tribunal disse que cabia à defesa provar a origem lícita e manteve a condenação.",
+   "trecho": "A ausência de identificação do suposto vendedor, de comprovantes da transação e de outros elementos verificáveis fragiliza a tese defensiva"
+  },
+  "TJDFT-4c5b2e47-0d64-4ddc-a781-821121773951": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O caso era sobretudo de roubo. Na parte da receptação, a condenação de uma das pessoas foi mantida, porque as circunstâncias em que ela recebeu o bem mostravam que sabia da origem. A pena foi de 1 ano, em regime aberto.",
+   "trecho": "Mantém-se a condenação por receptação quando as circunstâncias objetivas do recebimento e da posse do bem"
+  },
+  "TJDFT-db82fa0f-4bdc-4e77-9a39-ac55d03aeb8a": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa disse que o tribunal não tinha analisado o pedido de redução para a forma culposa. O pedido foi rejeitado: o assunto já tinha sido tratado, e continuou valendo a decisão que negou essa redução.",
+   "trecho": "afastou a tese de desclassificação da receptação dolosa para forma culposa"
+  },
+  "TJDFT-e8e21941-b091-4ae9-9e5b-3328efd04295": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu revendia celulares de modo informal. Não tinha comprovante da compra, e o aparelho foi habilitado logo depois do roubo. Para o tribunal, quem vende com frequência deve conferir a origem, ou assume o risco.",
+   "trecho": "O comerciante habitual deve adotar diligência na verificação da procedência dos bens adquiridos"
+  },
+  "TJDFT-f8532b0b-4bc7-4741-8e52-237b4f2adac5": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu estava com bem levado do dono havia pouco tempo, sem documento nem explicação aceitável. O tribunal disse que ele devia ao menos trazer elementos que gerassem dúvida, e manteve a condenação.",
+   "trecho": "incumbe ao possuidor apresentar versão plausível e elementos mínimos capazes de gerar dúvida razoável"
+  },
+  "TJDFT-33794f70-45b3-4577-bdcc-8c6f97c33372": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Compra de moto sem placa, muito abaixo do preço, de desconhecido e sem documento: para o tribunal, isso mostra que a pessoa sabia da origem. O pedido do Ministério Público foi aceito para somar as penas da receptação e da placa adulterada.",
+   "trecho": "A aquisição de motocicleta sem placa, por valor significativamente inferior ao de mercado, de pessoa desconhecida"
+  },
+  "TJDFT-6a60c76f-8861-4289-8d62-1584905753a1": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu comprou por valor irrisório roupas novas, com etiqueta, de uma passageira que confessou o furto. Não tomou nenhum cuidado para saber a origem. O tribunal entendeu que ele assumiu o risco, e não que houve simples descuido.",
+   "trecho": "A ausência de cautela quanto à procedência de bens novos e com etiquetas caracteriza dolo eventual, e não culpa"
+  },
+  "TJDFT-b480949a-aa61-46bd-8a57-aa90922f640b": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu negociava vários aparelhos em casa, abaixo do preço e sem nota fiscal. O tribunal manteve a condenação pela forma ligada ao comércio, mesmo sem loja formal, porque ele assumiu o risco.",
+   "trecho": "a negociação de múltiplos aparelhos em ambiente residencial, o valor abaixo do mercado e a falta de documentação fiscal evidenciam a assunção do risco"
+  },
+  "TJDFT-b5782309-8f8a-4e99-ac2f-4dd7f4a8d04d": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Caso de drogas e receptação. O crime de tráfico caiu para porte de uso, mas a condenação por receptação ficou: achado o bem com o acusado, cabia a ele provar que acreditava na origem lícita.",
+   "trecho": "compete a ele apresentar provas de que acreditava na origem lícita"
+  },
+  "TJDFT-0094c3c1-d42e-4699-a1bf-269981cd6559": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Caso de drogas e receptação de celular. A negociação foi muito informal, sem documento, e o réu se contradisse. O tribunal concluiu que ele sabia da origem e negou a forma culposa. Só a conta da pena foi revista.",
+   "trecho": "a extrema informalidade da negociação, a ausência de documentação e as contradições do agente revelam ciência da origem criminosa do objeto"
+  },
+  "TJDFT-07c912ae-7096-4c53-9854-e751b55f7a7a": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "A defesa só pediu regime aberto e não discutiu a condenação por receptação de celular furtado. O tribunal manteve o semiaberto, porque o réu era reincidente (já tinha condenação) e cometeu o crime enquanto cumpria outra pena.",
+   "trecho": "A Defesa requer exclusivamente a fixação do regime aberto"
+  },
+  "TJDFT-46f598fd-6767-4252-8a63-cdec30552c7a": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "O celular furtado foi achado com outra pessoa. O que ligava o réu a ele era um registro de telefonia que não estava no processo. O tribunal absolveu: a defesa só precisa provar a origem lícita quando o bem é achado com o próprio acusado.",
+   "trecho": "A transferência à Defesa do ônus de demonstrar a origem lícita do bem pressupõe a apreensão da coisa em poder do acusado"
+  }
+ },
+ "resumo": {
+  "frase": "Pode responder, sim: nos casos lidos, quando o bem foi achado com a pessoa, dizer só que não sabia não bastou, e o STJ e o TJSC costumam esperar que a defesa mostre a origem lícita. Houve absolvição, ou redução para um crime mais leve, quando faltou prova de que a pessoa sabia ou de que participou.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Quem precisa provar",
+    "texto": "No STJ, se o bem é achado com a pessoa, cabe à defesa mostrar que a origem era lícita ou que houve só descuido [STJ-1512150] [STJ-1524672]. O tribunal diz que isso não fere a presunção de inocência, porque a acusação continua tendo de provar o crime [STJ-1494296]. O TJSC aplicou a mesma regra em vários casos [TJSC-321778771732890705807740857692] [TJSC-321780440149877066262699884270], mas uma câmara decidiu o contrário em junho de 2026: a prova de que a pessoa sabia cabe só à acusação, e estar com o bem não basta [TJSC-321781189315399096712226272197]. O STJ separou o Tema 1434 para fixar uma regra sobre isso, ainda sem resposta nesta leitura, de dezembro de 2026."
+   },
+   {
+    "titulo": "O que indica que a pessoa sabia",
+    "texto": "Ninguém precisa confessar: o juiz olha as circunstâncias. No TJSC, pesaram preço muito baixo, falta de documento e vendedor desconhecido [TJSC-321777582952203739523128573980] [TJSC-321797623721204809985126563679], roupas novas ainda com lacre de loja [TJSC-321777582952203739523127052506] e o aviso de uma oficina de que o carro era furtado [TJSC-321790183842346652664386323490]. No STJ, pesaram placas trocadas com versão que não se sustentou [STJ-1512150] e carro de locadora sem contrato nem documento [STJ-1526002]."
+   },
+   {
+    "titulo": "Quem compra para revender",
+    "texto": "Para quem compra ou vende no comércio, o crime é mais grave, a receptação qualificada, e basta que a pessoa devesse saber da origem [STJ-1464613]. Vale também para comércio informal, sem loja aberta [STJ-1496439]. Um vendedor de celulares foi condenado mesmo tendo consultado o IMEI, o número de identificação do aparelho, porque comprou sem nota e sem identificar o fornecedor [STJ-1494296]. No TJSC, a compra de carnes muito abaixo do preço, sem nota e com entrega clandestina, teve o mesmo fim [TJSC-321785441710568352187166199267]."
+   },
+   {
+    "titulo": "Quando foi só descuido",
+    "texto": "A receptação culposa é a forma mais leve: a pessoa não sabia, mas devia ter desconfiado. O STJ reduziu para ela a condenação do dono de uma mercearia que anunciou objetos usados, de baixo valor, vindos de um catador, porque não havia prova direta de que ele sabia [STJ-000908022]. O TJSC negou a redução quando a pessoa admitiu circunstâncias suspeitas da compra [TJSC-321779466395970273070884575316] ou já sabia que o bem era furtado [TJSC-321795809970899682873288490523]."
+   },
+   {
+    "titulo": "Passageiro, diretor de empresa",
+    "texto": "Estar por perto não basta. O TJSC absolveu uma passageira de carro furtado [TJSC-321792674575513865715591854346] e duas pessoas que só foram buscar o motorista em outro veículo [TJSC-321789481172735927434802096894]. Mas outra câmara condenou quem estava no carro sem ser apontado como motorista, porque houve tentativa de fuga, o carro tinha sinais visíveis de irregularidade e ninguém explicou a origem [TJSC-321778771732890705807740857692]. O STJ absolveu o diretor de uma empresa condenado só pelo cargo: a defesa só precisa explicar a origem quando o bem está com a própria pessoa [STJ-960016]."
+   },
+   {
+    "titulo": "Carro com placa trocada",
+    "texto": "Andar com veículo de placa adulterada é outro crime, se a pessoa devia saber da troca, mesmo que não tenha sido ela a fazer [TJSC-321797593521494536533872326640]. As câmaras do TJSC divergem sobre somar as penas. Uma decidiu que são dois crimes separados [TJSC-321779466395970273070884575316]. Outra, no mesmo mês, decidiu que o crime da placa absorve a receptação quando tudo acontece no mesmo contexto [TJSC-321780001338869751006717341012]."
+   }
+  ],
+  "favor": [
+   "STJ-000908022",
+   "STJ-960016",
+   "TJSC-321781189315399096712226272197"
+  ],
+  "contra": [
+   "STJ-000897430",
+   "STJ-1494296",
+   "STJ-1526002",
+   "TJSC-321777582952203739523128573980",
+   "TJSC-321797623721204809985126563679",
+   "TJSC-321790183842346652664386323490"
+  ],
+  "tribunais": {
+   "STJ": "Achado o bem com a pessoa, cabe à defesa mostrar a origem lícita ou o simples descuido [STJ-1525925]. Por isso, restabeleceu uma condenação que tinha caído por falta de prova de que o réu sabia [STJ-000897430]. A regra não vale quando o bem não estava com a própria pessoa [STJ-960016]. Muitos recursos da defesa param porque o STJ não reexamina provas [STJ-1517805].",
+   "TJSC": "Costuma aplicar a mesma regra e olhar as circunstâncias da compra, como preço muito baixo, falta de documento e vendedor desconhecido [TJSC-321777582952203739523128573980] [TJSC-321797623721204809985126563679]. Mas, em junho de 2026, uma câmara absolveu dizendo que a posse não basta e que a prova de que a pessoa sabia cabe só à acusação [TJSC-321781189315399096712226272197]. Passageira sem ligação provada com o carro foi absolvida [TJSC-321792674575513865715591854346].",
+   "relacao": "parte",
+   "comparacao": "A regra mais usada é a mesma: quem é achado com o bem precisa explicar a origem. A diferença lida está em uma câmara do TJSC, que em junho de 2026 proibiu passar essa prova para a defesa. O STJ exige da defesa essa prova e ainda vai fixar a regra geral no Tema 1434."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Achado o bem com o acusado, cabe a ele mostrar a origem lícita ou trazer elementos que gerem dúvida [TJDFT-f8532b0b-4bc7-4741-8e52-237b4f2adac5]. Celular sem comprovante nem vendedor identificado levou à condenação [TJDFT-14b35910-a236-4332-bbea-3ac617ffd62f], assim como a revenda informal de aparelhos em casa [TJDFT-b480949a-aa61-46bd-8a57-aa90922f640b]. Se o bem foi achado com outra pessoa, a regra não vale, e o réu foi absolvido [TJDFT-46f598fd-6767-4252-8a63-cdec30552c7a].",
+    "relacao": "parte",
+    "comparacao": "A regra mais usada é a mesma. Mas uma câmara do TJSC, em junho de 2026, deixou essa prova só com a acusação; nos casos lidos do TJDFT, a defesa precisa explicar quando o bem é achado com o acusado."
+   }
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "TJDFT": {
+    "total": 945,
+    "placar": {
+     "negou": 655,
+     "em_parte": 220,
+     "outro": 37,
+     "aceitou": 33
+    }
+   },
+   "TJSC": {
+    "total": 1106,
+    "placar": {
+     "negou": 710,
+     "em_parte": 264,
+     "outro": 62,
+     "aceitou": 45,
+     "nao_identificado": 21,
+     "nao_conheceu": 4
+    }
+   },
+   "STJ": {
+    "total": 21,
+    "placar": {
+     "nao_conheceu": 4,
+     "negou": 15,
+     "aceitou": 1,
+     "em_parte": 1
+    }
+   }
+  },
+  "internos": {
+   "TJDFT": {
+    "total": 17,
+    "placar": {
+     "negou": 16,
+     "aceitou": 1
+    }
+   },
+   "STJ": {
+    "total": 138,
+    "placar": {
+     "negou": 135,
+     "em_parte": 1,
+     "outro": 2
+    }
+   },
+   "TJSC": {
+    "total": 8,
+    "placar": {
+     "negou": 7,
+     "nao_conheceu": 1
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 1434": "sem tese"
+  }
+ }
+}

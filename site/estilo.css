@@ -278,6 +278,7 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 .dois-lados > div:first-child h3 { margin-top: .6rem; }
 .exemplos-lado { margin: .3rem 0 0; padding: 0; list-style: none; }
 .exemplos-lado li { padding: .65rem 0; border-top: 1px solid var(--linha); max-width: 68ch; }
+.outros-estados > summary small { display: block; padding-left: 1.15rem; color: var(--suave); font-size: .9375rem; font-weight: 400; }
 .dobra { margin-top: 1rem; } .dobra > summary { border-top: 1px solid var(--linha); }
 .dois { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-bottom: 1.1rem; font-size: .9375rem; }
 .dois label { min-width: 0; }

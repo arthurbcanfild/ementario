@@ -37,7 +37,7 @@ const CITAS = /\s*((?:\[[A-Z0-9]+-[\w-]+\]\s*)+)/g;
 const varios = () => principais().length > 2;
 const curto = (d) => (varios() && / \d{7}-[\d.]+$/.test(d.processo) ? d.tribunal : d.processo.replace(/ \d{7}-[\d.]+$/, ""));
 const cita = (id, curta) => { const d = porId.get(id); return d ? `<a class="cita" data-uid="${esc(id)}" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(processoBr(curta ? curto(d) : d.processo))}, <span>${dataBr(d.julgado)}</span></a>` : ""; };
-const comCitas = (t) => esc(t).replace(CITAS, (_, g) => ` (${[...g.matchAll(/\[([^\]]+)\]/g)].map((m) => cita(m[1], true)).filter(Boolean).join("; ")})`).replace(/\)(?=[A-ZÀ-Úa-zà-ú])/g, ") ");
+const comCitas = (t) => esc(t).replace(CITAS, (_, g) => { const l = [...g.matchAll(/\[([^\]]+)\]/g)].map((m) => cita(m[1], true)).filter(Boolean); return l.length ? ` (${l.join("; ")})` : ""; }).replace(/\)(?=[A-ZÀ-Úa-zà-ú])/g, ") ");
 function desenharResumo() {
   const R = T.texto;
   if (!R) { $("resumo").innerHTML = `<h2>Resumo</h2><p>Este tema ainda não tem resumo. Os números e os acórdãos abaixo já estão prontos.</p>`; return; }
@@ -45,6 +45,7 @@ function desenharResumo() {
   $("resumo").innerHTML = `<h2>Resumo</h2>
     <p class="ia"><b>Resumo feito por IA, ainda não conferido por uma pessoa. Veja o link oficial.</b> Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map(esc).join(", do ").replace(/, (do [^,]+)$/, " e $1")}` : ""} em ${dataBr(R.feito)}. Toque em uma citação para ver a ementa e o link.</p>
     ${T.mudou.length ? `<p class="aviso">Mudou depois deste resumo: ${esc(T.mudou.join("; "))}.</p>` : ""}
+    ${T.lei ? `<p class="aviso atencao"><b>A lei mudou em ${dataBr(T.lei.desde)}.</b> ${esc(T.lei.texto)} <a href="${esc(T.lei.link)}" target="_blank" rel="noopener">Ler a ${esc(T.lei.nome)}</a></p>` : ""}
     <p class="frase">${esc(R.frase)}</p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
     ${R.pontos.map((p) => `<h3>${esc(p.titulo)}</h3><p>${comCitas(p.texto)}</p>`).join("")}`;
   // no celular, recolhido: são duas telas de exemplos entre o resumo e a comparação

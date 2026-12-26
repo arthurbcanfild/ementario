@@ -240,6 +240,90 @@
    "lado": "favor",
    "nota": "A cobrança de impostos não para com a recuperação, e a penhora é decidida pelo juiz da execução fiscal. O juiz da recuperação só pode tratar da troca do bem penhorado, quando ele for essencial para a empresa trabalhar.",
    "trecho": "O deferimento da recuperação judicial não suspende ou impede o prosseguimento da execução fiscal"
+  },
+  "TJDFT-2275e966-491f-475c-b7df-169cd3071c37": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O sócio avalista queria encerrar a cobrança também contra ele, por causa da recuperação da empresa. Perdeu: o aval é uma obrigação separada, e a recuperação da empresa não alcança a pessoa física do avalista.",
+   "trecho": "não implica, por si só, novação da dívida ou extinção da obrigação do sócio avalista"
+  },
+  "TJDFT-0c002261-8742-4f69-a634-ab2938c2af3b": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O credor dizia que a dívida venceu depois do pedido de recuperação e perdeu. O que conta é o período em que a área do aeroporto foi usada (maio e junho de 2024), antes do pedido. A dívida de R$ 383.992,09 entra na recuperação.",
+   "trecho": "o fato gerador ocorre no período de fruição do espaço, e não na data posterior de vencimento"
+  },
+  "TJDFT-5af830a2-f87c-419d-9099-361b5873e09d": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O credor de uma indenização por danos morais recorreu do fim da cobrança e perdeu. O fato é de 2021, antes do pedido de recuperação de 2023, então a dívida entra nela, mesmo com condenação definitiva só em 2024.",
+   "trecho": "A execução individual de crédito concursal viola o princípio da par conditio creditorum"
+  },
+  "TJDFT-4f68aebd-6b39-4c43-9ec0-f3c00cfd8d73": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa queria derrubar a penhora e perdeu. Ela só passou a responder pela dívida depois de encerrada a sua recuperação, por decisão de desconsideração da personalidade jurídica. A cobrança segue pelo valor total, sem os limites do plano.",
+   "trecho": "O crédito, em relação à agravante, é extraconcursal e não se submete ao plano de recuperação judicial."
+  },
+  "TJDFT-eb83dc9c-cc0a-44b0-8062-3d98aec330af": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "As empresas ganharam e a cobrança foi encerrada. Com o plano homologado, a dívida antiga foi trocada pela do plano. Se o plano não for cumprido, o credor pode pedir a falência ou cobrar a dívida nova, não a original.",
+   "trecho": "Operada a novação, a execução individual deve ser extinta, sendo vedada sua retomada com base no crédito original."
+  },
+  "TJDFT-90a179f1-b2e4-408a-b994-9b309a58c9b9": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os avalistas queriam parar a cobrança porque o plano da empresa foi aprovado com apoio do credor. Perderam: o credor não concordou de forma específica em liberar os avalistas, que continuam respondendo por toda a dívida.",
+   "trecho": "não houve anuência específica do credor para exoneração dos avalistas"
+  },
+  "TJDFT-95a5ef83-2f77-4166-b771-a32786645444": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor ganhou em parte: a cobrança não pode ser encerrada para os outros que respondem pela dívida. O plano só muda a dívida da empresa, e o credor não tinha votado a favor dele.",
+   "trecho": "A novação decorrente da recuperação judicial afeta somente as obrigações do devedor principal"
+  },
+  "TJDFT-a75e0d1f-82ab-4d72-b964-5b177c78069c": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A dívida de aluguel de geradores é de antes do pedido e entra na recuperação, mesmo sem o credor se inscrever. Ele pode retomar a cobrança, porque a recuperação já acabou, mas só nas condições do plano aprovado.",
+   "trecho": "o crédito sofrerá os efeitos da recuperação e da novação da obrigação nos termos do plano aprovado"
+  },
+  "TJDFT-cebc6743-1138-4c6c-9681-217aaec8e21e": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O recurso contra o fim da execução foi negado. Em regra, o avalista pode ser cobrado, mas neste caso ele também estava em recuperação judicial, concedida junto com a da empresa, e isso impede a cobrança.",
+   "trecho": "ao coobrigado foi concedida, conjuntamente, a recuperação judicial, o que impede o prosseguimento da presente execução"
+  },
+  "TJDFT-c61bf09c-e3ee-4be4-a342-cfe487b1a4f6": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. O dano moral aconteceu em 2023, antes do pedido de recuperação de 2025. Por isso a indenização entra na recuperação, mesmo reconhecida só em 2026, e o credor tem de se inscrever nela.",
+   "trecho": "determinando que a parte agravada promova a habilitação do referido crédito no juízo da recuperação judicial"
+  },
+  "TJDFT-f491c7b8-4d02-49b5-9697-4ec9ca9e37e2": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "As empresas ganharam e a cobrança foi encerrada, não apenas suspensa, porque o plano foi homologado, ainda que caiba recurso. Dúvidas sobre o cumprimento do plano vão para o juiz da recuperação.",
+   "trecho": "a execução individual fundada em crédito concursal deve ser extinta, e não apenas suspensa"
+  },
+  "TJDFT-bc039a89-8738-44b0-9b62-7e41b4511667": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor ganhou e pode seguir cobrando o fiador, que é sócio da empresa. A fiança é uma obrigação separada, e o credor votou contra o plano, então as cláusulas que suspendem garantias não valem para ele.",
+   "trecho": "votou contra o plano de recuperação judicial, razão pela qual eventuais cláusulas de suspensão de garantias"
+  },
+  "TJDFT-55161f40-a28b-4c13-b49a-57b5f86aa1b0": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A credora ganhou. Só se inscrever na recuperação não encerra a cobrança, porque a dívida só muda depois da homologação do plano. O pedido para alcançar os sócios e outras empresas do grupo também pode seguir.",
+   "trecho": "A habilitação do crédito perante o juízo recuperacional não acarreta, por si só, a novação da obrigação"
+  },
+  "TJDFT-9b3386c9-b678-47b1-a4b3-49b97051f8f3": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A loja ganhou em parte. O despejo pode ser julgado, porque o imóvel é de outra pessoa, mas a saída fica suspensa até o juiz da recuperação dizer se o ponto é essencial. Os aluguéis de antes do pedido dependem do plano.",
+   "trecho": "O cumprimento da ordem de desocupação fica suspenso até deliberação do juízo recuperacional"
   }
  },
  "resumo": {
@@ -292,6 +376,13 @@
    "TJSC": "Deixa cobrar o avalista, porque o plano só muda a dívida da empresa [TJSC-321730394057516618796356514824], e em 2024 anulou cláusulas do plano que suspendiam ou encerravam essas cobranças [TJSC-321727201084091085210920749862]. A dívida com garantia fiduciária fica fora, mas o bem essencial não pode sair da empresa enquanto as cobranças estão suspensas [TJSC-321726778292308032615838744269]. Acabado esse prazo, a proteção termina [TJSC-321755531505233271150832060876].",
    "relacao": "parte",
    "comparacao": "Combinam na garantia fiduciária, nos bens essenciais e na cobrança do avalista como regra. Diferem na cláusula do plano que livra o avalista: o TJSC a anulou em setembro de 2024; no STJ, em 2026, uma turma a aplicou a todos os credores e outra, só a quem aprovou o plano sem ressalvas."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Contra a empresa, a dívida que nasceu antes do pedido entra na recuperação; conta a data do fato, não a do vencimento [TJDFT-0c002261-8742-4f69-a634-ab2938c2af3b] nem a da condenação [TJDFT-5af830a2-f87c-419d-9099-361b5873e09d]. Homologado o plano, a cobrança separada é encerrada [TJDFT-eb83dc9c-cc0a-44b0-8062-3d98aec330af]. Avalistas e fiadores podem ser cobrados, salvo se o credor concordou em liberá-los [TJDFT-90a179f1-b2e4-408a-b994-9b309a58c9b9] ou se o avalista também está em recuperação [TJDFT-cebc6743-1138-4c6c-9681-217aaec8e21e].",
+    "relacao": "parte",
+    "comparacao": "O TJSC anulou, em 2024, cláusulas do plano que livravam avalistas. O TJDFT admite que o avalista seja liberado se o credor concordar de forma específica, o que não ocorreu nos casos lidos."
+   }
   }
  },
  "retrato": {

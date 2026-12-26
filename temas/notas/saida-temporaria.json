@@ -276,6 +276,90 @@
    "lado": "favor",
    "nota": "O Ministério Público Federal recorreu e perdeu, em setembro de 2026. O STJ repetiu que a Lei 14.843/2024 não vale para fatos anteriores. Também disse que não precisa esperar o STF julgar o Tema 1381, porque não houve ordem de suspensão.",
    "trecho": "afasta o sobrestamento automático no Superior Tribunal de Justiça, não havendo óbice à apreciação da controvérsia"
+  },
+  "TJDFT-ec7e7cbc-4cec-4849-aa29-33b3614e9a13": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu para o preso do semiaberto fazer faculdade presencial e perdeu. Pela lei, sair para estudar é um tipo de saída temporária e exige um tempo mínimo de pena, que ele não tinha. Poder trabalhar fora não muda isso.",
+   "trecho": "Trabalho externo e saída temporária para estudo são institutos distintos, com regimes jurídicos próprios"
+  },
+  "TJDFT-1b7a427c-6d3b-4e31-a53c-83b6f1581a8f": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Trata da punição de quem não voltou da saída temporária. O preso alegou problema de saúde, mas não provou nem avisou, e teve de ser recapturado. Foi para o regime fechado e perdeu 1/6 dos dias remidos.",
+   "trecho": "O não retorno voluntário à unidade prisional após o término do benefício de saída temporária configura falta grave de fuga"
+  },
+  "TJDFT-9d4d61de-16e1-43a0-8900-0d68fc4948bc": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público ganhou e a saída foi cancelada. Os crimes são de 2025 e 2026, depois da Lei 14.843/2024, que acabou com a visita à família. Só resta a saída para estudo, e não havia curso comprovado.",
+   "trecho": "a saída temporária somente é admitida para a finalidade educacional"
+  },
+  "TJDFT-2c2239b9-a0fc-423f-9419-669e9ff3ee8d": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "O pedido perdeu a razão de ser: a defesa reclamava da demora do juiz, mas ele já deu a progressão, e o período da saída pedida já passou. O tribunal não decidiu se havia direito à saída.",
+   "trecho": "O transcurso do período de saída temporária indicado na impetração retira a utilidade do pedido correspondente."
+  },
+  "TJDFT-e3bd4d30-7866-44ae-800c-d3dc9a11fd50": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público recorreu contra a saída e perdeu. O que conta é o comportamento recente, e as faltas eram antigas e já superadas. A gravidade do crime e o tempo de pena que falta não bastam para negar.",
+   "trecho": "deve considerar o comportamento recente do apenado"
+  },
+  "TJDFT-7839fced-42f8-46c3-8032-12d81b33b530": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A saída foi negada a condenado por estupro de vulnerável. Havia escolas perto do endereço indicado, e o exame criminológico apontou falta de autocrítica. A tornozeleira não afastaria o risco às crianças.",
+   "trecho": "justifica o indeferimento da saída temporária para proteção de crianças e adolescentes"
+  },
+  "TJDFT-9547d92b-0ddd-4d84-b82b-89044b2bdfa1": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu a saída para estudo e trabalho antes do tempo mínimo e perdeu. É preciso cumprir 1/6 da pena, ou 1/4 se reincidente, mesmo para quem já começou no semiaberto. O juiz não pode dispensar essa exigência.",
+   "trecho": "Não há previsão legal que autorize a dispensa ou flexibilização do requisito temporal para a saída temporária"
+  },
+  "TJDFT-86060e67-0980-4d9d-ad7e-dbb6ae59bb67": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público ganhou e a saída para visitar a família foi cancelada. O juiz tinha considerado a Lei 14.843/2024 inconstitucional, mas o tribunal a aplica enquanto o STF não decidir. Ela só vale para crimes cometidos depois dela.",
+   "trecho": "somente incidem sobre fatos praticados após a entrada em vigor das respectivas disposições"
+  },
+  "TJDFT-a116c89b-0ee1-428b-b605-25d5ecb7ec96": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "O pedido era de saída antecipada do presídio com prisão domiciliar e tornozeleira. Foi negado porque o preso ainda não podia ter a saída temporária: tinha cumprido 8 meses e 28 dias, e o mínimo (1/6 da pena) era de 10 meses.",
+   "trecho": "No caso, o lapso corresponde a 10 meses, tendo o apenado cumprido 8 meses e 28 dias"
+  },
+  "TJDFT-a8644099-2d0e-410f-9d9e-3790d971dfa1": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "A defesa ganhou em parte. O crime é anterior à Lei 14.843/2024, que não se aplica, mas faltava cumprir 1/6 da pena para a saída temporária. Já a saída quinzenal, de quem trabalha fora e não recebe visitas, será reanalisada.",
+   "trecho": "por serem mais gravosas, não alcançam crime praticado antes de sua vigência"
+  },
+  "TJDFT-4451301e-dd56-4b87-ac4d-c8c17d8ca704": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público ganhou e a saída de um condenado por roubo foi cancelada. A Lei 14.843/2024 proíbe a saída em crime com violência ou ameaça, e o tribunal considerou válida essa proibição para crimes posteriores a ela.",
+   "trecho": "A vedação à saída temporária para condenados por crimes hediondos ou praticados com violência ou grave ameaça constitui restrição legítima"
+  },
+  "TJDFT-9ce81006-6d71-4746-87fe-b326c2e8ccb2": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público ganhou. O furto foi cometido depois da Lei 14.843/2024, que tirou a visita à família dos motivos para sair. Sem curso comprovado, único motivo que restou, a saída foi negada.",
+   "trecho": "Não tendo sido comprovada frequência a curso educacional, única hipótese legal remanescente"
+  },
+  "TJDFT-49b8f0c6-671a-41f0-b608-280c8b1f0ae0": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A saída foi negada a condenado por crime sexual contra criança. Não havia menores na casa, mas o endereço ficava perto de escolas, e o relatório recomendava acompanhamento especializado.",
+   "trecho": "A inexistência de menores na residência não afasta a inadequação do endereço"
+  },
+  "TJDFT-34aa6db8-a53f-4cf2-afb8-03da8578ccd2": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "Condenado por crime com violência ou ameaça manteve a autorização. O caso trata mais do trabalho externo, que pode ser fiscalizado por órgão conveniado e pelo patrão. A saída também pode ser mantida, se a análise for individual.",
+   "trecho": "As saídas temporárias podem ser mantidas quando reconhecido, mediante exame individualizado da execução penal"
   }
  },
  "resumo": {
@@ -328,6 +412,12 @@
    "TJSC": "Nas decisões mais recentes lidas, segue a mesma regra: crime anterior à lei de 2024 ainda permite a saída para visitar a família [TJSC-321759336243722022960111972517]; crime posterior, não [TJSC-321747341381785234582216393464]. Duas câmaras chegaram a aplicar a lei a crimes antigos [TJSC-321733412239194534082295852307] e mudaram de posição em 2025 [TJSC-321742475951899045321848935032] [TJSC-321759345759820199670806870009].",
    "relacao": "igual",
    "comparacao": "Hoje os dois dizem o mesmo: a lei de 2024 não atinge crime cometido antes dela. Em 2024 e em parte de 2025, câmaras do TJSC decidiam o contrário, e o STJ devolveu a saída em casos de Santa Catarina. O STF ainda vai decidir a questão no Tema 1381."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "A visita à família acabou para crime cometido depois da Lei 14.843/2024; restou a saída para estudo [TJDFT-9d4d61de-16e1-43a0-8900-0d68fc4948bc], e a 1ª Turma Criminal nega a saída em crime violento [TJDFT-4451301e-dd56-4b87-ac4d-c8c17d8ca704]. A 2ª Turma, em caso ligado ao trabalho externo, disse que ela pode ser mantida nesse tipo de crime, com análise individual [TJDFT-34aa6db8-a53f-4cf2-afb8-03da8578ccd2]. A lei não atinge crime anterior [TJDFT-a8644099-2d0e-410f-9d9e-3790d971dfa1]. Quem ainda pode sair precisa do tempo mínimo de pena e de bom comportamento recente [TJDFT-e3bd4d30-7866-44ae-800c-d3dc9a11fd50].",
+    "relacao": "igual"
+   }
   }
  },
  "retrato": {

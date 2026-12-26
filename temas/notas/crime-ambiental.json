@@ -240,6 +240,90 @@
    "lado": "contra",
    "nota": "Homem absolvido em primeiro grau por dano pequeno foi condenado depois por derrubar cerca de 200 m² de mata em área protegida. A condenação ficou: para o STJ, rever a importância do dano exigiria reexaminar as provas, o que ele não faz.",
    "trecho": "não equivalem ao reconhecimento de inexistência ou de insignificância da lesão ambiental"
+  },
+  "TJDFT-97606578-10c8-4f76-8ceb-990dee4216ec": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Resultado dividido, com recursos da defesa e do Ministério Público. Uma empresa foi absolvida do crime de poluição, por falta de prova técnica do risco à saúde ou à natureza, mas seguiu condenada por outro crime ambiental, com reparação de R$ 164.601,75.",
+   "trecho": "Na ausência de prova técnica sobre tal lesividade, impõe-se a absolvição"
+  },
+  "TJDFT-629e87c1-43fa-4e2b-a7fc-3caa25f889d6": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público recorreu e perdeu. O acusado de queimar resíduos em área pública seguiu absolvido: os policiais não se lembravam dos fatos no processo, não havia perícia e não se provou que a queima podia causar dano.",
+   "trecho": "A inexistência de prova pericial e a ausência de demonstração judicializada da potencialidade lesiva da conduta fragilizam"
+  },
+  "TJDFT-5c9b0991-4ca4-4a01-b09d-709413dce9dc": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre aparelhos de som de carro, apreendidos em um processo por poluição sonora. O tribunal não devolveu: eles teriam sido usados para passar do limite de ruído, e deixá-los com os investigados traria risco de repetição.",
+   "trecho": "A apreensão de instrumentos utilizados em crime ambiental submete-se ao regime específico da Lei nº 9.605/98"
+  },
+  "TJDFT-bfdc416d-3a98-4e07-a85f-fe4588a63e8f": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu guardava em casa 24 aves silvestres sem licença e pediu perdão da pena, dizendo que só as admirava. O tribunal negou: guardar já é crime, mesmo sem venda, e ele confessou que caçava os pássaros e já tinha condenação igual.",
+   "trecho": "a mera guarda ilegal permite a conclusão pela sua consumação"
+  },
+  "TJDFT-7cf89743-0f77-461e-8542-37503a0e2203": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu explorava minério e não recuperou a área degradada no prazo da licença ambiental. A condenação foi mantida: ele conhecia a obrigação, e cumprir depois não apaga o crime. O prazo para punir só começa quando a omissão termina.",
+   "trecho": "O cumprimento posterior da obrigação ambiental não afasta a consumação do delito"
+  },
+  "TJDFT-7d98e242-d8ef-4c94-9a0f-d50c5103b899": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Condenado por pôr à venda uma arara-canindé sem autorização, o réu alegou que o dano era pequeno. O tribunal negou: mesmo sendo um só animal, a conduta não é insignificante. Também negou o perdão, porque ele queria lucrar.",
+   "trecho": "ainda que se trate de um único indivíduo, não pode ser considerada materialmente insignificante"
+  },
+  "TJDFT-942b64dc-65ce-4498-9fd6-cb22a93ec258": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Condenação mantida por lotear área sem autorização e derrubar 5.000 m² de vegetação em área protegida. Mas o crime de impedir a mata de crescer de novo foi absorvido pelo de dano à área, e a reparação caiu para R$ 54.892,15.",
+   "trecho": "As provas atestam a supressão de vegetação nativa e o impedimento da regeneração natural em Unidade de Conservação"
+  },
+  "TJDFT-44e3cb3e-7194-4769-9161-71466c987fb7": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Condenação mantida por derrubar vegetação em 10.000 m², aterrar e construir em área de preservação permanente sem autorização. O réu mandou outras pessoas fazerem a obra, e isso basta para responder pelo crime.",
+   "trecho": "atesta supressão de vegetação em 10.000 m², aterramento de 3.000 m² e construção de edificações em APP"
+  },
+  "TJDFT-a87c2484-3f48-47d4-ba9f-3fe76e47d7e9": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A defesa perdeu, e o Ministério Público ganhou em parte. Foi mantida a condenação por loteamento irregular com dano a uma área de proteção ambiental, e a pena foi refeita com um agravante, porque o crime foi cometido para ganhar dinheiro com a venda dos lotes.",
+   "trecho": "ocasionando danos diretos e indiretos à unidade de conservação"
+  },
+  "TJDFT-63070bc5-50dc-4692-96c7-3ea87461e4f8": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Resultado dividido em um caso de loteamento com aterro em área de preservação. Quem fez o aterro sem licença seguiu condenado pelo crime ambiental. Um sócio foi absolvido desse crime, por falta de prova segura de que participou da degradação.",
+   "trecho": "não há prova segura de sua participação na degradação ambiental, impondo-se sua absolvição quanto ao crime do art. 63"
+  },
+  "TJDFT-49117eff-fef4-4968-ba74-84aac0fd23ec": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu pôs fogo em lixo em áreas públicas. O tribunal manteve a condenação por poluição, sem exigir laudo: basta a fumaça poder fazer mal à saúde. Ele só foi absolvido do dano a um banco de ferro, por falta de perícia e de intenção.",
+   "trecho": "não exige demonstração, por laudo pericial, de que houve efetivamente dano, sendo suficiente a potencialidade"
+  },
+  "TJDFT-4b680e1f-d3a5-4ae4-b2ef-c377725dd7bb": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Condenação mantida por lotear área pública protegida sem autorização: o réu sabia que não tinha título nem licença ambiental. A defesa ganhou só em um ponto: impedir a mata de crescer de novo foi absorvido pelo crime de dano à área protegida.",
+   "trecho": "porque o réu tinha ciência da irregularidade da ocupação e da inexistência de título legítimo e de licença ambiental"
+  },
+  "TJDFT-00444f7f-808c-433e-a009-e218124fa5fc": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O comprador de um imóvel com construção em área de preservação foi absolvido de tudo. Não ficou provado quem fez a obra nem que ele sabia que parte do terreno era protegida. O recurso do Ministério Público foi negado, e a reparação caiu.",
+   "trecho": "exige prova de que ele tinha ciência de que parte do imóvel se situava em área de preservação permanente"
+  },
+  "TJDFT-d59694ed-0fc2-468d-8372-a7208746b1c9": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "O caso é de maus-tratos a um cão, também punidos pela lei ambiental. A condenação foi mantida: o réu puxou o animal à força, com cabos amarrados sobre feridas abertas. Não importa quem causou os ferimentos, e a pobreza dele não justifica.",
+   "trecho": "conduzir cão de forma forçada, mediante guia improvisada amarrada sobre feridas expostas"
   }
  },
  "resumo": {
@@ -292,6 +376,12 @@
    "TJSC": "Também condena por poluição que pode fazer mal à saúde [TJSC-321759864232722015765152382351] e não viu como pequeno o corte de 0,9 hectare de mata [TJSC-321683059691639157111603890150]. Já absolveu por falta de laudo de perito [TJSC-321698411621380319901424890225] e já condenou com outras provas [TJSC-321744739213085389100551851764]. Em 2025, decidiu que o prazo para punir obra em área protegida só começa quando ela é retirada [TJSC-321741891450970120241583276928].",
    "relacao": "igual",
    "comparacao": "Nos casos lidos, aplicam as mesmas regras: na poluição basta o risco à saúde, dano pequeno poucas vezes livra o réu e, nas decisões mais novas, o prazo para punir não corre enquanto o dano dura. A dúvida sobre exigir laudo para mata derrubada existe dentro de cada tribunal, não entre eles."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Derrubar vegetação, aterrar ou construir em área protegida sem autorização levou a condenação [TJDFT-44e3cb3e-7194-4769-9161-71466c987fb7]. Já quem comprou o imóvel com a obra feita só responde se sabia que a área era protegida [TJDFT-00444f7f-808c-433e-a009-e218124fa5fc]. Na poluição, uma decisão condenou sem laudo, porque basta o risco à saúde [TJDFT-49117eff-fef4-4968-ba74-84aac0fd23ec]; outra manteve a absolvição, sem perícia nem outra prova desse risco [TJDFT-629e87c1-43fa-4e2b-a7fc-3caa25f889d6]. Os casos lidos não tratam de pesca.",
+    "relacao": "igual"
+   }
   }
  },
  "retrato": {
