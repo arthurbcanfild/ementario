@@ -4,7 +4,8 @@ Enunciado não é decisão de tribunal: é a posição aprovada por juristas num
 reprodução parcial ou total desde que indicada a fonte" (PDFs das Jornadas de Direito Civil e de Processo Civil).
 A base oficial tem uma página por enunciado, com número de cadastro em sequência. Um pedido por vez, com pausa; retoma de onde parou.
 
-Uso: python3 coleta/enunciados_cjf.py [coleta/enunciados_cjf.json]
+Uso: python3 coleta/enunciados_cjf.py dados/cjf.json            lê a lista inteira (cerca de uma hora)
+     python3 coleta/enunciados_cjf.py dados/cjf.json --escolher  guarda em coleta/enunciados_cjf.json só os que os temas usam
 """
 import html
 import json
@@ -56,6 +57,16 @@ def pedir(n):
     raise SystemExit(f"Sem resposta no cadastro {n}. Rode de novo para continuar.")
 
 
+def escolher(arq):
+    raiz = pathlib.Path(__file__).resolve().parent.parent
+    lista, usados = json.loads(arq.read_text("utf-8")), {i for t in json.loads((raiz / "temas/temas.json").read_text("utf-8")) for i in t.get("enunciados", [])}
+    # a base repete o número ou o artigo no começo de alguns textos
+    arruma = lambda x: {**x, "numero": x["numero"].lstrip("0"), "texto": re.sub(r"^(?:Enunciado \d+ - |Art\. [\d.]+(?:-[A-Z])?(?:, inc\. [IVX]+)?: )", "", x["texto"])}
+    lista["itens"] = {str(i): arruma(lista["itens"][str(i)]) for i in sorted(usados)}
+    (raiz / "coleta/enunciados_cjf.json").write_text(json.dumps(lista, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    print(f"{len(usados)} enunciados guardados")
+
+
 def main(arq):
     itens = {int(k): v for k, v in json.loads(arq.read_text("utf-8"))["itens"].items()} if arq.exists() else {}
     n, vazios = max(itens, default=0) + 1, 0
@@ -74,4 +85,4 @@ def main(arq):
 
 
 if __name__ == "__main__":
-    main(pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "coleta/enunciados_cjf.json"))
+    (escolher if "--escolher" in sys.argv else main)(pathlib.Path(sys.argv[1]))

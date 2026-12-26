@@ -145,7 +145,7 @@ function desenharOficial() {
 // O que não é decisão de tribunal fica à parte e dobrado: ajuda a argumentar, mas não obriga o juiz.
 function desenharOrientacoes() {
   const l = T.orientacoes ?? []; $("orientacoes").hidden = !l.length; if (!l.length) return;
-  $("orientacoes").innerHTML = `<h2>Outras orientações</h2><p class="nota"><b>Não são decisões de tribunal.</b> São enunciados aprovados por juristas nas Jornadas do Conselho da Justiça Federal. Ajudam a argumentar, mas o juiz não é obrigado a seguir.</p>
+  $("orientacoes").innerHTML = `<h2>Outras orientações</h2><p class="nota"><b>Não são decisões de tribunal.</b> São enunciados aprovados por juristas nas Jornadas do Conselho da Justiça Federal. Ajudam a argumentar, mas o juiz não é obrigado a seguir. Alguns são antigos: confira se a lei citada mudou.</p>
     <details class="dobra"><summary>${l.length === 1 ? "Ver o enunciado" : `Ver os ${l.length} enunciados`}</summary><ul class="oficiais">${l.map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a><div>${esc(x.texto)}</div></li>`).join("")}</ul></details>
     <p class="nota">Fonte: Conselho da Justiça Federal, lista de ${dataBr(T.orientacoesEm)}.</p>`;
 }
