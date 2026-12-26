@@ -18,17 +18,17 @@ RELER = 60  # dias: semanas mais novas que isso são lidas de novo, porque os tr
 
 
 _INICIO = time.time()
-_lento, _parou = threading.Event(), threading.Event()
+FILAS = 5  # semanas lidas ao mesmo tempo, por tribunal
+_falhas, _parou = [], threading.Event()
 
 
 def esperar(segundos, erro=""):
     """Os coletores chamam depois de um pedido que falhou, antes de tentar de novo.
 
-    A partir daí a coleta volta a uma semana por vez. Se outra fila já parou, esta também para.
+    A cada falha a coleta fica com uma fila a menos, até uma só. Se outra fila já parou, esta também para.
     """
-    if not _lento.is_set():
-        print(f"o site falhou ({erro}): volta a um pedido por vez", flush=True)
-    _lento.set()
+    _falhas.append(erro)
+    print(f"o site falhou ({erro}): uma fila a menos", flush=True)
     if _parou.wait(segundos):
         raise Parar("outra fila parou")
 
@@ -83,7 +83,7 @@ def rodar(sigla, ler_semana, converter, marca="", desde="", por_ano=False, filas
     corte = date.fromisoformat(max(base.corte(), desde))
     dia = date.fromisoformat(a.semana) if a.semana else ate
     seg = dia - timedelta(dia.weekday())  # semanas de segunda a domingo
-    _lento.clear()
+    _falhas.clear()
     _parou.clear()
     semanas = []
     while seg + timedelta(6) >= corte:
@@ -95,7 +95,7 @@ def rodar(sigla, ler_semana, converter, marca="", desde="", por_ano=False, filas
     fim, aviso, lendo = _INICIO + a.horas * 3600, None, {}  # o limite vale para o programa todo, mesmo com duas leituras
     with ThreadPoolExecutor(filas) as grupo:
         while semanas or lendo:
-            while semanas and not aviso and time.time() < fim and len(lendo) < (1 if _lento.is_set() else filas):
+            while semanas and not aviso and time.time() < fim and len(lendo) < max(1, filas - len(_falhas)):
                 seg = semanas.pop(0)
                 lendo[grupo.submit(ler_semana, max(seg, corte), min(seg + timedelta(6), ate))] = seg
             if not lendo:
