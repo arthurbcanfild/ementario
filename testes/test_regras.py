@@ -93,8 +93,8 @@ class Nomes(unittest.TestCase):
     def test_sobrenome_que_ficou_para_tras(self):
         self.assertEqual(regras.esconder_pessoas("A testemunha MARCELO DIAS FERREIRA JUNIOR, policial"), "A testemunha [nome omitido], policial")
         self.assertEqual(regras.esconder_pessoas("a [nome omitido] costa receber na data"), "a [nome omitido] costa receber na data")
-        fica = "Min.(a) Diva Malerbi (Desembargadora Convocada TRF 3ª Região), Segunda Turma"
-        self.assertEqual(regras.esconder_pessoas(fica), fica)
+        for fica in ("Min.(a) Diva Malerbi (Desembargadora Convocada TRF 3ª Região), Segunda Turma", "a 40 minutos (trator John Deere 6145) no período"):
+            self.assertEqual(regras.esconder_pessoas(fica), fica)
 
     def test_dativo_punibilidade_lista_oab_e_placa(self):
         for antes, depois in [

@@ -522,7 +522,7 @@ def _esconder_livres(t):
         p = [x for x in sem_acento(nome).lower().split() if x not in ("da", "de", "do", "das", "dos")]
         if len(p) < 2 or p[0] in _LIVRE_COMECO or not (p[0] in _PRENOMES or p[-1] in _SOBRENOMES or p[0] not in _COMUNS and len(set(p[1:]) & _SOBRENOMES)):
             return m[0]
-        if p[:2] == ["marco", "legal"] or _NAO_NOME.search(nome) or _LUGAR.search(nome) or sem_acento(nome).lower() in _JULGADORES or _LIVRE_EMPRESA.match(m.string[m.start(2) + len(nome):]):
+        if p[:2] == ["marco", "legal"] or _NAO_NOME.search(nome) or _LUGAR.search(nome) or sem_acento(nome).lower() in _JULGADORES or set(p) & _MARCAS or _LIVRE_EMPRESA.match(m.string[m.start(2) + len(nome):]):
             return m[0]
         if m[1] in ("da ", "de ", "do ", "das ", "dos ") and _LIVRE_MEIO.search(antes):  # "Hélio do Valle Pereira": é o meio de um nome
             return m[0]
