@@ -1,0 +1,429 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-952431": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem desistiu ganhou em parte. O tribunal de origem deixava a administradora ficar com 30% do valor pago como taxa. O STJ mandou descontar a taxa só na proporção do tempo em que a pessoa ficou no grupo. O dinheiro volta no prazo do Tema 312, e não na hora.",
+   "trecho": "somente é legítima a retenção do percentual adiantado a título de taxa administrativa de modo proporcional ao período em que o consorciado efetivamente permaneceu no grupo"
+  },
+  "STJ-000835617": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O caso nasceu de uma desistência de consórcio, mas o STJ só tratou de questões do processo: disse que a decisão anterior estava bem justificada e que não cabia aumentar os honorários do advogado no recurso. Não decidiu quando nem quanto devolver.",
+   "trecho": "não enseja o arbitramento de honorários recursais de sucumbência, pois houve parcial provimento da apelação"
+  },
+  "STJ-1496835": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Não é caso de desistência: o participante morreu e havia seguro para quitar a dívida. A administradora queria devolver só no fim do grupo e perdeu. O STJ disse que o Tema 312 vale para quem desiste ou é excluído, e manteve a devolução imediata.",
+   "trecho": "não abrangendo hipóteses de resolução por fato involuntário"
+  },
+  "STJ-000901929": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O STJ manteve a decisão que calcula a taxa de administração sobre as parcelas que a pessoa de fato pagou, e não sobre o valor total do contrato. Assim, o desconto na devolução fica menor.",
+   "trecho": "incide sobre as parcelas efetivamente pagas, e não sobre o valor total do contrato"
+  },
+  "STJ-1478568": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A administradora recorreu e perdeu. As parcelas devolvidas devem ser corrigidas desde a data de cada pagamento, por um índice que mostre a perda de valor do dinheiro, e não pela variação do preço do bem do consórcio.",
+   "trecho": "operando-se a partir de cada desembolso, o que não corresponde à variação do valor do bem objeto do consórcio"
+  },
+  "STJ-954936": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consorciado queria de volta parte da taxa de administração cobrada na adesão e perdeu. O STJ manteve a decisão que não devolve essa taxa antecipada. Ele recebe 90% do que pagou, em até 30 dias do encerramento do grupo.",
+   "trecho": "admite a retenção da taxa de administração antecipada nos contratos de consórcio"
+  },
+  "STJ-000824484": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O STJ manteve a regra de que, na desistência, a devolução do que foi pago deve ocorrer em até 30 dias depois do encerramento do grupo de consórcio.",
+   "trecho": "a restituição dos valores pagos deve ocorrer em até 30 (trinta) dias após o encerramento do grupo do consórcio"
+  },
+  "STJ-931115": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A administradora recorreu e perdeu. O valor é corrigido pela perda do poder de compra, e não pelo preço do bem. A multa pela saída só vale se ela provar que o grupo teve prejuízo. Os juros correm a partir do 31º dia após o encerramento do grupo.",
+   "trecho": "está condicionada à demonstração pela administradora de que a saída de consorciado prejudicou o grupo"
+  },
+  "STJ-1479072": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem desistiu ganhou em parte: a taxa de administração descontada deve ser calculada sobre as parcelas pagas, e não sobre o valor total do contrato. O pedido de dano moral não foi aceito, porque não se mostrou ato ilícito da administradora.",
+   "trecho": "sob pena de enriquecimento ilícito da administradora"
+  },
+  "STJ-1477831": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os autores diziam ter recebido promessa de contemplação imediata em um consórcio de imóvel e perderam. O tribunal de origem viu declarações assinadas e uma gravação que mostravam que eles conheciam as regras. O STJ não reexamina essas provas.",
+   "trecho": "a gravação apresentada indicava ciência sobre a forma de contemplação e a devolução dos valores"
+  },
+  "STJ-1473800": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A administradora recorreu e perdeu. A taxa é proporcional ao tempo no grupo e ao valor pago, e a multa caiu por falta de prova de prejuízo. A devolução sai por sorteio dos excluídos ou até 60 dias após o encerramento do grupo.",
+   "trecho": "definiu a devolução por sorteio dos excluídos ou até 60 dias após o encerramento do grupo, com correção monetária desde cada desembolso"
+  },
+  "STJ-950120": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Os dois lados recorreram e perderam. Quem desistiu não recebe na hora, e a taxa proporcional e o seguro comprovado são descontados. A administradora não pode cobrar taxa de adesão em duplicidade, nem multa e fundo de reserva sem provar prejuízo ao grupo.",
+   "trecho": "A retenção de cláusula penal e fundo de reserva exige prova de prejuízo concreto ao grupo"
+  },
+  "STJ-951179": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem desistiu recorreu e ganhou. O grupo tinha acabado em janeiro de 2022 e a administradora não devolveu o dinheiro. O STJ disse que essa recusa é ilegal. Do valor, saem a taxa de administração e o seguro.",
+   "trecho": "a recusa na devolução dos valores sob a alegação genérica de validade das cláusulas contratuais configura ato ilícito e enseja o dever de restituir"
+  },
+  "STJ-1449197": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Não é caso de desistência: o participante morreu e não havia seguro. O STJ equiparou os herdeiros a quem é excluído: recebem quando a cota for sorteada ou no fim do grupo, e não na hora. A multa por saída não se aplica à morte.",
+   "trecho": "equipara-se à situação de consorciado excluído. Dessa forma, a devolução não é imediata"
+  },
+  "STJ-921619": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O caso trata dos juros por atraso. A administradora tem até trinta dias depois do fim previsto para o grupo para devolver o dinheiro. Se não pagar, os juros começam no trigésimo primeiro dia após o encerramento.",
+   "trecho": "implica a incidência de juros moratórios a partir do trigésimo primeiro dia do encerramento do grupo consorcial"
+  },
+  "STJ-1516374": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem desistiu queria o dinheiro na hora e dizia ter sido enganado na contratação. Perdeu: a devolução só ocorre depois do encerramento do grupo, e o STJ não reexamina as provas sobre a contratação.",
+   "trecho": "A restituição das parcelas pagas por consorciado desistente não é imediata, devendo ocorrer após o encerramento do grupo"
+  },
+  "STJ-1487421": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O caso trata de provas, e não da devolução. O consorciado alegava propaganda enganosa em um consórcio de imóvel e queria perícia em um áudio. O STJ manteve a decisão: os documentos do contrato bastavam e não mostravam promessa garantida.",
+   "trecho": "reconhecendo a suficiência dos documentos contratuais para solução do caso e a desnecessidade de perícia fonética em áudio"
+  },
+  "STJ-1478466": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A administradora recorreu e perdeu. A devolução ocorre em 30 dias da contemplação ou do encerramento do grupo, com correção desde cada pagamento. Taxa de administração, fundo de reserva e seguro são descontados só na proporção.",
+   "trecho": "juros moratórios a partir do vencimento do prazo de restituição e retenções proporcionais de taxa de administração, fundo de reserva e seguro"
+  },
+  "TJSC-321789672946243606110817423243": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram. O consumidor tinha recebido promessa de contemplação rápida, e o TJSC viu propaganda enganosa. O contrato foi desfeito, com devolução imediata e integral, sem descontos. O dano moral foi negado.",
+   "trecho": "RESTITUIÇÃO IMEDIATA E INTEGRAL. INAPLICABILIDADE DO TEMA 312 DO STJ"
+  },
+  "TJSC-321700492380560840549604886604": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem desistiu queria o dinheiro na hora e perdeu. A devolução sai em até trinta dias do fim previsto para o grupo, para não faltar dinheiro aos outros participantes.",
+   "trecho": "REPETIÇÃO CONDICIONADA AO ENCERRAMENTO DO GRUPO CONSORCIAL"
+  },
+  "TJSC-321758837047590332737559477480": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A administradora não queria devolver o valor do seguro e perdeu. O contrato obrigava o cliente a pagar o seguro, sem poder recusar nem escolher a seguradora. O TJSC viu venda casada, que é proibida, e manteve a devolução.",
+   "trecho": "IMPOSSIBILIDADE DE O CONSORCIADO OPTAR PELA NÃO CONTRATAÇÃO"
+  },
+  "TJSC-321788978543852442279115407200": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem desistiu pediu a devolução na hora e dano moral, e perdeu. A cláusula que deixa o pagamento para depois do encerramento do grupo não foi considerada abusiva: ela protege o caixa dos demais participantes.",
+   "trecho": "MEDIDA QUE SERVE PARA MITIGAR DESFALQUE FINANCEIRO QUE, ENTÃO, DEVERIA SER SUPORTADO PELO GRUPO CONSORTIL"
+  },
+  "TJSC-321797551013183858718915927828": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A administradora ganhou em parte. A taxa continua proporcional ao tempo no grupo, mas pelo percentual mensal do contrato: 0,2958% por mês, em 11 parcelas pagas. O TJSC negou a cobrança de 24% sobre tudo o que foi pago. O saldo é corrigido pelo INCC, como no contrato.",
+   "trecho": "PODE SER RETIDA PROPORCIONALMENTE AO PERÍODO DE EFETIVA PARTICIPAÇÃO DO CONSORCIADO NO GRUPO"
+  },
+  "TJSC-321780074823312259514531967738": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "As empresas recorreram e perderam. Elas prometeram contemplação em 40 a 60 dias mediante entrada de R$ 44.658,87, com provas em áudios e depoimentos. O contrato foi anulado, com devolução imediata e integral e dano moral de R$ 10.000,00.",
+   "trecho": "Anulado o contrato por dolo, impõe-se a restituição integral e imediata das quantias pagas"
+  },
+  "TJSC-321788538375043343522220801195": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem desistiu queria receber na hora e perdeu. O TJSC seguiu o Tema 312 do STJ: a devolução ocorre em até 30 dias após o encerramento do grupo. A taxa descontada é proporcional ao tempo de participação, e não há multa.",
+   "trecho": "Inexiste fundamento para determinar a restituição imediata dos valores pagos"
+  },
+  "TJSC-321789075178360569648141086521": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O autor dizia ter sido enganado com promessa de contemplação e perdeu. Ele assinou seis propostas identificadas como consórcio, com aviso de que não havia garantia, e a gravação de pós-venda mostrou que conhecia as regras.",
+   "trecho": "assina seis propostas de adesão a regulamento de consórcio, todas identificadas de forma expressa como contratos de consórcio"
+  },
+  "TJSC-321669379388689436757876026623": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A autora comprou uma cota já contemplada, foi recusada por pendências no cadastro e parou de pagar. O TJSC negou a devolução imediata: ela só pode pedir as parcelas 30 dias depois do prazo previsto para o encerramento do grupo.",
+   "trecho": "INEXISTÊNCIA DA OBRIGAÇÃO DE RESTITUIÇÃO IMEDIATA DOS VALORES PAGOS"
+  },
+  "TJSC-321783203186591741782433941560": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem desistiu queria o dinheiro na hora e perdeu. Para o TJSC, não é abusivo devolver só por sorteio específico ou no encerramento do grupo, porque o consórcio é um contrato coletivo.",
+   "trecho": "não configurando abusividade a devolução mediante sorteio específico ou ao encerramento do grupo"
+  },
+  "TJSC-321784546655469042363313284902": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram e perderam. Houve promessa de contemplação em prazo certo ou de dinheiro de volta, o que foi visto como propaganda enganosa. O contrato foi anulado, com devolução do que os autores pagaram. O dano moral foi negado.",
+   "trecho": "impõe-se a restituição das quantias efetivamente desembolsadas, sendo inaplicável o regime do consorciado desistente"
+  },
+  "TJSC-321783108293646662112497288438": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consorciado alegou ter sido enganado, mas não provou. Frustrar-se por não ser contemplado conta como desistência. O dinheiro volta quando a cota for sorteada ou até 30 dias após o fim do grupo, sem a taxa proporcional e sem o seguro.",
+   "trecho": "A FRUSTRAÇÃO DE EXPECTATIVA QUANTO À CONTEMPLAÇÃO CARACTERIZA DESISTÊNCIA VOLUNTÁRIA DO CONSORCIADO"
+  },
+  "TJSC-321758648888529060517715784488": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A administradora recorreu e ganhou. O contrato avisava com destaque que não havia promessa de contemplação imediata, e o cliente confirmou isso em ligação. As mensagens e os áudios não provaram a promessa. Os pedidos foram negados.",
+   "trecho": "não demonstram promessa inequívoca de contemplação imediata, mas sim expectativa comum ao sistema de consórcio"
+  },
+  "TJSC-321793371048171909908597261760": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A administradora ganhou em parte. A taxa contratada, de 21% e 17%, incide sobre as parcelas pagas, pelo tempo no grupo, e não dividida pelo número total de meses do plano. A correção conta desde cada pagamento, como diz a Súmula 35 do STJ.",
+   "trecho": "a taxa de administração deve ser retida sobre as parcelas efetivamente pagas, proporcionalmente ao período de participação no grupo"
+  },
+  "TJSC-321726775465902521365725597898": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem desistiu depois de 1 mês recorreu e ganhou. A taxa cobrada antes da hora deve ser proporcional ao tempo no grupo. A devolução pode sair quando a cota for sorteada ou no fim do grupo, o que vier primeiro.",
+   "trecho": "POR MEIO DE CONTEMPLAÇÃO OU AO FINAL DO GRUPO, O QUE OCORRER PRIMEIRO"
+  },
+  "TJSC-321749127209937044271157252619": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A administradora ganhou em parte. A sentença mandava devolver tudo e pagar dano moral. Para o TJSC, o contrato era claro sobre sorteio e lance, e não houve engano. A devolução sai na contemplação da cota ou após o encerramento do grupo.",
+   "trecho": "DEVOLUÇÃO QUE DEVE OCORRER POR OCASIÃO DE CONTEMPLAÇÃO OU APÓS O ENCERRAMENTO DO GRUPO"
+  },
+  "TJSC-321797630292295406864009885965": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor queria anular o contrato assinado por meio eletrônico e receber tudo de volta. Perdeu: o documento dizia que era consórcio, e a gravação da ligação de confirmação mostrou que ele conhecia as regras.",
+   "trecho": "a gravação da ligação de confirmação revela ciência do consumidor quanto à modalidade contratada"
+  },
+  "TJSC-321797549065245429357556323471": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A autora dizia ter recebido promessa de crédito imediato para comprar um veículo e perdeu por falta de prova. O contrato falava em sorteio ou lance. Sem engano provado, a devolução segue os prazos da lei do consórcio, e não é imediata.",
+   "trecho": "Inviabilidade da restituição imediata e integral das quantias pagas"
+  },
+  "TJDFT-31e8ea99-d56f-4a67-be60-438e215cb4c6": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem desistiu depois de três parcelas queria o dinheiro na hora e perdeu. Não provou a promessa de contemplação. A devolução fica para depois do encerramento do grupo, com desconto da taxa de 22% prevista no contrato.",
+   "trecho": "deve ser mantida a sentença quanto à restituição dos valores apenas no prazo aplicável ao encerramento do grupo"
+  },
+  "TJDFT-f4c16734-3f92-4294-9dd2-a7efe71d1531": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem desistiu ganhou em parte. Para a turma, é abusiva a cláusula que só devolve no fim do grupo ou por sorteio. O dinheiro deve voltar em até um ano da desistência, com desconto proporcional da taxa e do seguro e sem multa.",
+   "trecho": "deve ocorrer no prazo de até um ano da manifestação de desistência"
+  },
+  "TJDFT-fdf43402-f5d9-4c75-84ce-f7ed92e7efd2": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O recurso contra a anulação do contrato foi negado. Uma representante da administradora garantiu, em declaração assinada, contemplação imediata ou revenda da cota. Houve engano, e a devolução é imediata, sem esperar o fim do grupo.",
+   "trecho": "não se aplica a regra de restituição após o encerramento do grupo consorcial, sendo devida a devolução imediata das parcelas quitadas"
+  },
+  "TJDFT-8378238c-509c-4fb1-83c6-3f11945845c1": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A autora queria receber na hora, e isso foi negado: vale o prazo de até 30 dias após o fim previsto para o grupo. Ela ganhou só um ponto: se a cota cancelada for contemplada antes, o dinheiro sai antes.",
+   "trecho": "Mantida a improcedência do pedido de restituição imediata"
+  },
+  "TJDFT-11323cd0-b4fa-4d65-bb5c-c47be7fa4c69": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A administradora recorreu e perdeu. A cota de quem desistiu já tinha sido sorteada, então não é preciso esperar o fim do grupo. O fundo de reserva também volta, porque não se provou prejuízo ao consórcio.",
+   "trecho": "incontroverso que houve a contemplação, não há que se aguardar o encerramento do grupo"
+  },
+  "TJDFT-b1a27086-41ef-4120-8025-271346675a49": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora dizia ter sido enganada com promessa de contemplação imediata e perdeu. Em áudio de pós-venda, ela confirmou que conhecia as regras. A devolução segue o prazo de até 30 dias após o encerramento do grupo.",
+   "trecho": "A promessa de contemplação imediata não se presume e deve ser comprovada por prova robusta"
+  },
+  "TJDFT-ca0a0c45-4967-4e19-8154-29969e72c80d": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A administradora recorreu, e a devolução foi fixada em R$ 6.059,12. A taxa de administração pode ser descontada, mas foi reduzida. Taxa de adesão, fundo de reserva e seguro voltam para quem desistiu, por falta de prova que justificasse o desconto.",
+   "trecho": "A retenção cumulativa de taxa de adesão e taxa de administração é indevida"
+  },
+  "TJDFT-eb9328a1-d879-41a2-960b-2cff40c22af7": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem desistiu ganhou em parte. Não recebe na hora: espera o sorteio ou até trinta dias após o fim do grupo. Mas a taxa de 17% passa a ser calculada sobre o que pagou, e a multa caiu por falta de prova de prejuízo ao grupo.",
+   "trecho": "deve ser redimensionado ao valor total pago pelo consorciado desistente"
+  },
+  "TJDFT-19a8fdfc-ee19-436c-b84c-0553b3afe62b": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem desistiu ganhou em parte. A administradora não pode ficar com a taxa do plano inteiro, só com a parte do tempo no grupo. A devolução alcança o que foi para o fundo comum e sai na contemplação da cota ou após o fim do grupo.",
+   "trecho": "vedada a retenção integral e antecipada, restituindo-se o excedente"
+  },
+  "TJDFT-1c5d020e-55cf-46cd-af21-0f5a112bdc2d": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A administradora recorreu e ganhou. A turma considerou válida a cláusula que só devolve quando a cota é contemplada ou no fim do grupo. Caiu a ordem de devolver R$ 11.856,09 na hora.",
+   "trecho": "A restituição antecipada fere o direito coletivo do grupo e afeta a estabilidade financeira do consórcio"
+  },
+  "TJDFT-7468d5d7-fae2-47e4-aee5-a31ddb5b8f90": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consorciado foi excluído por falta de pagamento e queria as cotas de volta ou o dinheiro na hora. Perdeu: a exclusão seguiu a lei e o regulamento, e a devolução espera o prazo previsto para o encerramento do plano.",
+   "trecho": "A restituição dos valores pagos pelo consorciado excluído não é imediatamente exigível"
+  },
+  "TJDFT-60456fb4-8808-4502-b1d4-c8ca83d9e600": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram, e quem desistiu ganhou em parte. A taxa de administração cobrada antes da hora só vale pelo tempo no grupo, e o que passar disso volta de imediato. O fundo comum espera o prazo do Tema 312.",
+   "trecho": "o excedente deve ser restituído de imediato"
+  }
+ },
+ "resumo": {
+  "frase": "Recebe, mas em regra não na hora. O dinheiro volta quando a cota cancelada é sorteada ou em até 30 dias depois do fim previsto para o grupo, corrigido e com desconto da taxa de administração pelo tempo de participação. Se ficar provado que a pessoa foi enganada na venda, o TJSC manda devolver tudo, sem essa espera.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Quando o dinheiro volta",
+    "texto": "No Tema 312, o STJ fixou que a devolução não é imediata: sai em até 30 dias depois do fim do grupo previsto no contrato, e isso segue valendo [STJ-1516374] [STJ-000824484]. O TJSC aplica a mesma regra, para não faltar dinheiro aos outros participantes [TJSC-321788538375043343522220801195] [TJSC-321788978543852442279115407200]. Se a cota cancelada for sorteada antes, a devolução sai antes [TJSC-321783108293646662112497288438] [TJSC-321726775465902521365725597898]. Em um caso, o STJ manteve o prazo de até 60 dias após o encerramento [STJ-1473800]."
+   },
+   {
+    "titulo": "A taxa de administração",
+    "texto": "Ela pode ser descontada, mas na proporção do tempo em que a pessoa ficou no grupo [STJ-952431] [STJ-1473800] e sobre o que ela pagou, não sobre o valor total do contrato [STJ-1479072] [STJ-000901929]. O TJSC também desconta a taxa de forma proporcional [TJSC-321793371048171909908597261760] [TJSC-321726775465902521365725597898]. Uma decisão destoa: em março de 2026, a Quarta Turma do STJ manteve um julgado que não devolve a taxa paga de forma antecipada, na adesão [STJ-954936]."
+   },
+   {
+    "titulo": "Multa e seguro",
+    "texto": "A multa pela saída só vale se a administradora provar que o grupo teve prejuízo [STJ-931115] [STJ-950120]. O seguro pode ser descontado quando foi mesmo contratado [STJ-950120], e o TJSC também negou a devolução dele em um caso de julho de 2026 [TJSC-321783108293646662112497288438]. Mas, em setembro de 2025, outra câmara do TJSC mandou devolver o seguro porque o cliente era obrigado a contratar, sem poder escolher a seguradora [TJSC-321758837047590332737559477480]."
+   },
+   {
+    "titulo": "Correção e juros",
+    "texto": "As parcelas são corrigidas desde a data de cada pagamento [STJ-1478568] [TJSC-321793371048171909908597261760]. Para o STJ, o índice deve mostrar a perda de valor do dinheiro, e não a variação do preço do bem [STJ-931115]. Os juros por atraso só começam se a administradora passar do prazo, a partir do 31º dia após o encerramento do grupo [STJ-921619] [TJSC-321788538375043343522220801195]. Se o grupo já acabou, recusar a devolução é ilegal [STJ-951179]."
+   },
+   {
+    "titulo": "Quando houve engano na venda",
+    "texto": "Contemplação é a liberação do crédito, por sorteio ou lance. No TJSC, quando ficou provada a promessa de contemplação rápida ou em prazo certo, o contrato foi desfeito, e o dinheiro devolvido sem esperar o fim do grupo e sem os descontos da desistência [TJSC-321789672946243606110817423243] [TJSC-321780074823312259514531967738]. Sem essa prova, ou quando a gravação da ligação mostrou que o cliente conhecia as regras, o pedido foi negado [TJSC-321789075178360569648141086521] [TJSC-321797630292295406864009885965] [TJSC-321797549065245429357556323471]. O STJ manteve uma dessas negativas, porque não reexamina provas [STJ-1477831]."
+   },
+   {
+    "titulo": "Quando o participante morre",
+    "texto": "Não é desistência, e o STJ trata de outro modo. Se havia seguro para quitar a dívida, a devolução é imediata [STJ-1496835]. Sem seguro, e se os herdeiros não quiserem continuar, eles recebem quando a cota for sorteada ou no fim do grupo, sem multa e com os rendimentos da aplicação financeira do fundo do grupo [STJ-1449197]."
+   }
+  ],
+  "favor": [
+   "STJ-951179",
+   "STJ-952431",
+   "STJ-1473800",
+   "TJSC-321780074823312259514531967738",
+   "TJSC-321789672946243606110817423243",
+   "TJSC-321726775465902521365725597898"
+  ],
+  "contra": [
+   "STJ-1516374",
+   "STJ-000824484",
+   "STJ-954936",
+   "TJSC-321788538375043343522220801195",
+   "TJSC-321788978543852442279115407200",
+   "TJSC-321783203186591741782433941560"
+  ],
+  "tribunais": {
+   "STJ": "Quem desiste recebe, mas não de imediato: até 30 dias depois do fim previsto para o grupo [STJ-1516374]. A taxa de administração é descontada pelo tempo de participação [STJ-952431], sobre o que foi pago [STJ-1479072]. A multa só vale com prova de prejuízo ao grupo [STJ-931115]. Terminado o grupo, a administradora não pode recusar a devolução [STJ-951179].",
+   "TJSC": "Segue a mesma regra: devolução no sorteio da cota cancelada ou em até 30 dias após o fim do grupo [TJSC-321783108293646662112497288438] [TJSC-321788538375043343522220801195], com taxa proporcional ao tempo [TJSC-321793371048171909908597261760]. Quando fica provada promessa enganosa na venda, desfaz o contrato e manda devolver tudo de imediato [TJSC-321780074823312259514531967738] [TJSC-321789672946243606110817423243].",
+   "relacao": "igual",
+   "comparacao": "Os dois aplicam a mesma regra para quem desiste: devolução no fim do grupo, com desconto proporcional da taxa. O TJSC também julga casos de engano na venda, em que a devolução é imediata; nos casos lidos, o STJ não reexaminou as provas desse tipo de promessa."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Em regra, a devolução sai no sorteio da cota cancelada ou em até 30 dias após o fim do grupo [TJDFT-8378238c-509c-4fb1-83c6-3f11945845c1] [TJDFT-eb9328a1-d879-41a2-960b-2cff40c22af7]. Uma turma destoou em outubro de 2025: achou essa espera abusiva e fixou até um ano da desistência [TJDFT-f4c16734-3f92-4294-9dd2-a7efe71d1531]. Com engano provado na venda, a devolução é imediata [TJDFT-fdf43402-f5d9-4c75-84ce-f7ed92e7efd2]. O excesso de taxa cobrado antes da hora também volta de imediato, segundo outra turma [TJDFT-60456fb4-8808-4502-b1d4-c8ca83d9e600].",
+    "relacao": "parte",
+    "comparacao": "A regra geral é a mesma. Mas a 6ª Turma do TJDFT considerou abusivo esperar o fim do grupo ou o sorteio e mandou devolver em até um ano; no TJSC, uma câmara decidiu, em 2026, que essa espera não é abusiva."
+   }
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-18",
+  "tribunais": {
+   "STJ": {
+    "total": 15,
+    "placar": {
+     "em_parte": 2,
+     "negou": 9,
+     "aceitou": 2,
+     "nao_conheceu": 2
+    }
+   },
+   "TJDFT": {
+    "total": 222,
+    "placar": {
+     "negou": 159,
+     "em_parte": 29,
+     "aceitou": 19,
+     "outro": 14,
+     "nao_conheceu": 1
+    }
+   },
+   "TJSC": {
+    "total": 286,
+    "placar": {
+     "outro": 41,
+     "negou": 169,
+     "em_parte": 45,
+     "aceitou": 23,
+     "nao_identificado": 5,
+     "nao_conheceu": 3
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 15,
+    "placar": {
+     "em_parte": 2,
+     "negou": 13
+    }
+   },
+   "TJDFT": {
+    "total": 24,
+    "placar": {
+     "em_parte": 4,
+     "negou": 19,
+     "aceitou": 1
+    }
+   },
+   "TJSC": {
+    "total": 12,
+    "placar": {
+     "negou": 7,
+     "em_parte": 1,
+     "outro": 3,
+     "nao_conheceu": 1
+    }
+   }
+  },
+  "precedentes": {
+   "Súmula 35": "vigente",
+   "Súmula 538": "vigente",
+   "Tema 76": "com tese (2008-11-12)",
+   "Tema 205": "com tese (2010-02-24)",
+   "Tema 206": "com tese (2010-02-24)",
+   "Tema 312": "com tese (2010-04-14)",
+   "Tema 315": "com tese (2009-12-09)",
+   "Tema 499": "com tese (2012-06-13)",
+   "Tema 586": "com tese (2013-06-12)",
+   "Tema 973": "com tese (2018-06-20)",
+   "Tema 976": "com tese (2017-12-13)",
+   "Tema 1131": "com tese (2025-05-14)",
+   "Tema 1310": "sem tese",
+   "Tema 1384": "com tese (2026-09-09)"
+  }
+ }
+}

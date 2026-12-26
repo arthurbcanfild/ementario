@@ -1,0 +1,427 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-1437514": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Quem comprou o imóvel em leilão judicial não paga as cotas antigas. O edital dizia que essas dívidas sairiam do preço pago no leilão. O comprador só responderia se o edital previsse a dívida para ele ou se ele soubesse dela com certeza.",
+   "trecho": "inexiste responsabilidade do arrematante pelo pagamento das despesas condominiais pretéritas"
+  },
+  "STJ-1526992": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O condomínio recorreu e perdeu. O tribunal local tinha limitado a cobrança às cotas dos últimos cinco anos, porque o condomínio demorou a agir e só incluiu uma das pessoas cobradas em 2019. O STJ não reexaminou essas provas.",
+   "trecho": "a decisão consignou desídia do credor e ausência de interrupção da prescrição em relação ao proprietário originalmente demandado"
+  },
+  "STJ-1517410": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A nova dona dizia que parte da dívida tinha prescrito, porque a ação antiga era só contra a dona anterior. O tribunal local manteve a dívida inteira. O STJ não analisou o recurso, porque a lei citada nele não tratava do assunto.",
+   "trecho": "Tribunal estadual manteve a exigibilidade integral do débito, reconhecendo a natureza propter rem das cotas condominiais"
+  },
+  "STJ-000876893": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Foi negada a penhora de apartamento financiado com alienação fiduciária (o imóvel fica em nome do banco até a quitação). Só podiam ser penhorados os direitos do devedor sobre o contrato. A decisão é de junho de 2024.",
+   "trecho": "não se admite a penhora do imóvel, ainda que para satisfação de taxas condominiais, sendo possível apenas a penhora de direitos do devedor"
+  },
+  "STJ-000910561": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A vendedora do imóvel dizia que a dívida era do comprador e perdeu. Ela não provou que o comprador já tinha a posse nem que o condomínio sabia da venda. Por isso continuou respondendo pelas cotas.",
+   "trecho": "era imprescindível a demonstração da ciência do Condomínio acerca da respectiva transação"
+  },
+  "STJ-948774": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O condomínio queria penhorar o apartamento financiado e perdeu. O imóvel até pode ser penhorado pela dívida de condomínio, mas só quando o banco que tem a garantia é citado para entrar na execução, e isso não tinha ocorrido.",
+   "trecho": "quando o credor fiduciário for citado para integrar a execução"
+  },
+  "STJ-930378": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O condomínio pediu a penhora de apartamento com alienação fiduciária e perdeu, porque o banco não fazia parte da execução. A decisão cita a posição da Segunda Seção: a penhora só é possível se o banco for citado.",
+   "trecho": "somente é possível a penhora de bem alienado fiduciariamente, ainda que para a satisfação de taxas condominiais dele decorrentes"
+  },
+  "STJ-000815815": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O recurso foi negado com a regra geral do STJ: o que define quem paga é a posse do comprador e o condomínio saber da venda, não o registro. A ementa não diz quem ficou responsável neste caso.",
+   "trecho": "a responsabilidade pela taxa condominial possui relação direta com a imissão de posse do comprador, independente do registro do negócio jurídico"
+  },
+  "STJ-937476": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Quem compra o imóvel em leilão judicial paga as cotas que vencem depois do auto de arrematação, o documento que fecha a compra. Não importa se ainda não recebeu a posse do imóvel.",
+   "trecho": "O arrematante responde pelas despesas condominiais vencidas após a lavratura do auto de arrematação, ainda que não imitido na posse do imóvel"
+  },
+  "STJ-951115": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A companhia de habitação que vendeu o imóvel deixou de responder pelas cotas. Ficou provado que o comprador já tinha a posse e que o condomínio sabia da venda. A exclusão vale para o período posterior à averbação da promessa e à ocupação do imóvel.",
+   "trecho": "ficou comprovado que houve imissão na posse pelo promitente-comprador e que o condomínio tinha ciência inequívoca da transação"
+  },
+  "STJ-000875013": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O comprador em leilão judicial responde pelas cotas desde que a arrematação foi concluída, mesmo sem ter recebido a posse e sem registro. Esses problemas não podem ser jogados para o condomínio.",
+   "trecho": "respondendo o arrematante pelos débitos constituídos a partir da conclusão da arrematação do imóvel, ainda que não imitido na posse do bem"
+  },
+  "STJ-000884374": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Foi negada a penhora do apartamento inteiro, porque ele estava em alienação fiduciária. Em setembro de 2024, a Terceira Turma só aceitava penhorar os direitos do devedor sobre o contrato de financiamento.",
+   "trecho": "em se tratando de bem alienado fiduciariamente, não se admite a penhora do imóvel, ainda que para satisfação de taxas condominiais"
+  },
+  "STJ-953276": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os antigos donos pediram para sair da cobrança depois do leilão do imóvel e ganharam. Como o edital previa a dívida, quem arrematou responde por tudo, até pelas cotas anteriores ao leilão.",
+   "trecho": "prevista a dívida no edital, o arrematante responde inclusive pelos débitos anteriores, impondo-se a exclusão dos antigos executados"
+  },
+  "STJ-930805": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Caso de atraso na entrega de imóvel. O comprador só paga condomínio e IPTU a partir da posse efetiva. Cobrar antes disso é abusivo, a não ser que o atraso seja culpa só do comprador.",
+   "trecho": "A responsabilidade pelo pagamento das taxas condominiais e do IPTU é do adquirente a partir da efetiva posse do imóvel"
+  },
+  "STJ-1504643": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Quem arrematou o imóvel responde pelas cotas que vencem depois da assinatura do auto de arrematação, mesmo sem ter a posse. A dívida segue quem tem o direito sobre o imóvel, não só quem o ocupa.",
+   "trecho": "o arrematante responde pelas cotas vencidas após a lavratura do auto de arrematação, independentemente da imissão na posse"
+  },
+  "STJ-000899537": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O recurso foi aceito em parte com a regra do Tema 886: se o comprador já tinha a posse e o condomínio sabia da venda, o vendedor não responde pelas cotas desse período. A ementa não diz o que ficou provado neste caso.",
+   "trecho": "afasta-se a legitimidade passiva do promitente vendedor para responder por despesas condominiais relativas a período em que a posse foi exercida pelo promissário comprador"
+  },
+  "STJ-1520362": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Não é cobrança do condomínio: compradores pediram de volta à incorporadora cotas, IPTU e outras despesas. O prazo para esse pedido é de dez anos. O STJ não reviu o contrato nem as provas sobre quem devia pagar.",
+   "trecho": "A pretensão de restituição dos valores pagos a título de IPTU, cotas condominiais e despesas de individualização da matrícula"
+  },
+  "STJ-1520022": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Em uma cobrança de taxas de condomínio, o STJ não analisou quem deve pagar. O recurso não apontou direito a parte da lei que teria sido violada e pedia novo exame de provas.",
+   "trecho": "O reexame de fatos e provas em recurso especial é inadmissível"
+  },
+  "TJSC-321790286213267350215127322244": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Foi mantida a penhora do próprio apartamento financiado, pela dívida de condomínio, desde que o banco seja citado para entrar na execução. Quem arrematar o imóvel não assume o saldo do financiamento, que é pago com o preço do leilão.",
+   "trecho": "A natureza vinculada ao bem da dívida condominial autoriza a penhora do próprio imóvel alienado fiduciariamente"
+  },
+  "TJSC-321791552371211889717892369768": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O condomínio queria cobrar da dona que consta no registro e perdeu. No período, a posse era dos compradores e o condomínio sabia. Também não pode cobrar à parte os honorários do advogado previstos na convenção.",
+   "trecho": "a responsabilidade não decorre apenas do registro imobiliário"
+  },
+  "TJSC-321792759325720399646207903648": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Por maioria, foi mantida a prescrição das cotas de julho de 2015 a janeiro de 2016. A cobrança anterior contra o banco que financiou não parou o prazo para cobrar os donos financiados, porque cada um devia cotas de períodos diferentes.",
+   "trecho": "a citação daquela na execução anterior não interrompe a prescrição em relação a estes"
+  },
+  "TJSC-321794244995720647750643640912": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O banco queria que a penhora atingisse só os direitos do devedor sobre o financiamento e perdeu. O próprio apartamento pode ser penhorado pela dívida de condomínio, e o banco tinha sido avisado antes, como é preciso.",
+   "trecho": "POSSIBILIDADE DE PENHORA DO PRÓPRIO IMÓVEL, MESMO QUE ALIENADO FIDUCIARIAMENTE"
+  },
+  "TJSC-321701883390588380755553886956": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem vendeu o apartamento continuou respondendo pelas cotas, porque não avisou o condomínio e a venda não foi registrada. O tempo passado desde a venda, sozinho, não prova que o condomínio sabia dela.",
+   "trecho": "não exime a alienante, que figura como proprietária registral, de responder à demanda ante a omissão em notificar o Condomínio"
+  },
+  "TJSC-321741813427946021842381500191": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Em 11 de março de 2025, a câmara derrubou a penhora do apartamento financiado, seguindo o que chamou de posição majoritária do STJ na época. Só podiam ser penhorados os direitos do contrato de alienação fiduciária.",
+   "trecho": "permitindo-se, contudo, a constrição dos direitos decorrentes do contrato de alienação fiduciária"
+  },
+  "TJSC-321747049139605988581387954785": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O condomínio perdeu a cobrança de R$ 3.327,05. Mais de cinco anos depois de entrar com a ação, o devedor ainda não tinha sido citado, porque os endereços informados estavam errados. A dívida prescreveu.",
+   "trecho": "CITAÇÃO NÃO PERFECTIBILIZADA MESMO APÓS O DECURSO DE MAIS DE CINCO ANOS DESDE O AJUIZAMENTO DA DEMANDA"
+  },
+  "TJSC-321696540604109856505187447784": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O antigo dono queria que o comprador em leilão pagasse as cotas atrasadas e perdeu. O edital não deixava essa dívida clara, então ela deve ser paga com o dinheiro do próprio leilão, respeitada a ordem dos credores.",
+   "trecho": "AS DESPESAS CONDOMINIAIS DEVEM CONSTAR DO EDITAL DO LEILÃO PARA QUE SEJAM IMPUTADAS AO ARREMATANTE"
+  },
+  "TJSC-321724335916638184909740147857": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Foi negada a penhora do apartamento financiado pela dívida de condomínio. Em agosto de 2024, a câmara seguiu a posição do STJ daquele momento: só os direitos do contrato podiam ser penhorados.",
+   "trecho": "a atual posição majoritária do Superior Tribunal de Justiça é no sentido de não admitir"
+  },
+  "TJSC-321729605203513740902255913026": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A incorporadora responde pelas taxas até entregar as chaves aos compradores e perdeu o recurso. A regra que ela mesma pôs na convenção para pagar taxa menor foi considerada abusiva. Terá de pagar o valor inteiro.",
+   "trecho": "RESPONSABILIDADE DA INCORPORADORA ATÉ A EFETIVA ENTREGA DAS CHAVES AOS ADQUIRENTES DAS UNIDADES HABITACIONAIS"
+  },
+  "TJSC-321785184334584519020149857390": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O condomínio perdeu as cotas de fevereiro de 2017 a maio de 2020. Ele processou a antiga dona quando a venda já estava no registro do imóvel. Cobrar a pessoa errada não parou o prazo de cinco anos para cobrar o dono atual.",
+   "trecho": "A citação direcionada à parte ilegítima não interrompe o prazo prescricional em relação ao réu legítimo"
+  },
+  "TJSC-321716416206207751439295360931": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Foi negada a penhora do apartamento financiado. Em maio de 2024, a câmara seguiu a posição do STJ daquele momento, que só aceitava penhorar os direitos do devedor sobre o contrato de alienação fiduciária.",
+   "trecho": "a atual posição majoritária do Superior Tribunal de Justiça é no sentido de não admitir"
+  },
+  "TJSC-321794242624929746922465544638": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Parte das cotas prescreveu, porque o credor atrasou o pagamento da despesa necessária para citar o devedor. O prazo é de cinco anos, contado do dia seguinte ao vencimento. O credor só se livrou dos honorários do advogado da outra parte.",
+   "trecho": "A pretensão de cobrança de cota condominial submete-se ao prazo prescricional de cinco anos, contado do dia seguinte ao vencimento da prestação"
+  },
+  "TJSC-321732630133347431859442186874": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O dono de imóvel alugado responde pelas cotas e pelo fundo de reserva, mesmo sem ter a posse. Se o contrato mandava o inquilino pagar, o dono cobra dele em outra ação. Duas parcelas já pagas saíram da conta.",
+   "trecho": "recaindo sobre o proprietário do imóvel, independentemente do exercício de posse ou da existência de relação locatícia"
+  },
+  "TJSC-321792531386980952650543645088": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O condomínio conseguiu continuar a cobrança. A ação foi proposta dentro dos cinco anos, mas a devedora já tinha morrido, e o juiz mandou trocar pelos herdeiros. A demora veio dessa ordem e da Justiça, não de descuido do condomínio.",
+   "trecho": "Não há prescrição quando a demora na citação decorre do cumprimento de ordem judicial e não de desídia da parte"
+  },
+  "TJSC-321683291109884121735894514324": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor conseguiu que o edital do leilão avisasse sobre a dívida de condomínio. Com esse aviso, quem arrematar o imóvel pode responder também pelas cotas vencidas antes do leilão.",
+   "trecho": "POSSIBILIDADE DE TRANSFERÊNCIA DA RESPONSABILIDADE POR DÉBITOS DESSA NATUREZA AO ARREMATANTE, MEDIANTE PREVISÃO NO INSTRUMENTO CONVOCATÓRIO"
+  },
+  "TJSC-321797613039776868019972184823": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O condomínio perdeu parte das cotas, com mais de cinco anos. Registros feitos por ele mesmo sobre contatos de cobrança não provam que o devedor reconheceu a dívida, e por isso não param o prazo. O resto da cobrança foi mantido.",
+   "trecho": "REGISTROS UNILATERAIS DE CONTATOS DE COBRANÇA INSUFICIENTES PARA DEMONSTRAR O RECONHECIMENTO INEQUÍVOCO DA DÍVIDA PELO DEVEDOR"
+  },
+  "TJSC-321797630292295406864002868400": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O acórdão tratou de qual Justiça julga o caso. O banco que tem a garantia do imóvel é federal e precisa entrar na execução para haver penhora. Por isso o processo foi para a Justiça Federal. A penhora já tinha sido examinada em outro recurso.",
+   "trecho": "A necessidade de citação implica a integração ao polo passivo, independentemente de consolidação da propriedade ou imissão na posse"
+  },
+  "TJDFT-7ba89a3d-2e79-4600-b4d5-712d6448be17": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A construtora foi condenada a pagar as cotas de 07/2020 a 07/2025, porque não entregou as chaves. Ela segurava as chaves até a compradora cumprir obrigações do contrato, e isso não conta como entrega do imóvel.",
+   "trecho": "A retenção das chaves pela construtora, condicionada ao cumprimento de obrigações contratuais pela adquirente, impede o reconhecimento da efetiva disponibilização do bem"
+  },
+  "TJDFT-9b99134e-b292-4566-897a-946355a849d0": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O comprador se livrou das cotas de antes da entrega das chaves, em junho de 2023. Ele só responde pelo período posterior, quando já tinha a posse do imóvel.",
+   "trecho": "Comprovada a entrega das chaves em junho de 2023, é indevida a cobrança das taxas anteriores a essa data"
+  },
+  "TJDFT-26229e5a-e0fb-4933-b48f-68e29272c069": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Pedido de esclarecimento sobre decisão anterior, que não mudou. Quem arrematou o imóvel paga as cotas posteriores ao leilão e só paga as antigas se o edital avisar. O devedor original não é trocado automaticamente no processo.",
+   "trecho": "o arrematante responde pelas despesas condominiais posteriores à arrematação, bem como por eventuais débitos anteriores, desde que previstos no edital"
+  },
+  "TJDFT-3af242d4-571f-4c52-98b9-c0ef29a4b5bb": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A compradora pediu de volta taxas que pagou para poder receber as chaves e ganhou quase tudo. Quem vendeu responde pelo condomínio até a entrega. A taxa de enxoval, prevista no contrato, não foi devolvida.",
+   "trecho": "é responsável pelas taxas condominiais, referentes ao imóvel até que os compradores recebam a posse direta da unidade"
+  },
+  "TJDFT-6fc224ac-6b1a-4a82-a196-ded132c2330a": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Resultado dividido. A construtora responde pelas taxas até entregar as chaves, mas as de mais de cinco anos prescreveram. O que os novos donos já pagaram em outra ação não se discute de novo. A compradora receberá R$ 5.000,00 de dano moral.",
+   "trecho": "A construtora responde pelas taxas condominiais até a efetiva entrega das chaves ao adquirente"
+  },
+  "TJDFT-9323d0a4-1078-457b-8ef8-15490dc41a02": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A moradora de loteamento irregular terá de pagar as taxas da associação, mesmo sem ser associada formal. Ela usava os serviços comuns e já tinha pago taxas antes. O caso foi separado dos loteamentos regulares, que seguem outra regra.",
+   "trecho": "O ocupante de lote em condomínio de fato deve contribuir para as despesas comuns quando usufrui dos serviços coletivos prestados pela associação"
+  },
+  "TJDFT-673e5c3a-81b5-493c-a39c-641f4844a4b4": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A construtora, dona no registro, ficou fora da cobrança. O comprador já tinha a posse e o próprio condomínio juntou a escritura da venda, o que mostrou que sabia dela. A cobrança segue só contra o comprador.",
+   "trecho": "o que legitima o possuidor a figurar exclusivamente no polo passivo da execução"
+  },
+  "TJDFT-c2031f50-e0a7-4b19-89ae-920d03e3f6fd": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O comprador não deve as taxas de antes da entrega das chaves e terá de volta R$ 1.238,07. É nula a cláusula do contrato que jogava essa conta para ele. O condomínio também não pode cobrar dele esse período.",
+   "trecho": "é nula a cláusula inserida no contrato de compra e venda que atribui ao consumidor a responsabilização pelos pagamentos das despesas condominiais antes da imissão na posse"
+  },
+  "TJDFT-9177aea4-e2e3-4730-a9dd-2c883ba8ccc0": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Quem arrematou o imóvel só paga as cotas a partir da assinatura completa do auto de arrematação, que faltava no primeiro documento. As cotas anteriores a essa data saem do preço pago no leilão.",
+   "trecho": "As despesas condominiais anteriores à assinatura válida do auto de arrematação constituem débitos pretéritos e se sub-rogam no preço da arrematação"
+  },
+  "TJDFT-11a45c06-377f-4844-91f0-02d1518f25d4": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O comprador de imóvel na planta recebe de volta o condomínio e o IPTU pagos antes das chaves, entregues em 15/07/2024. A devolução é simples, sem dobro, porque a cobrança seguia uma cláusula do contrato.",
+   "trecho": "as despesas condominiais vencidas anteriormente ao recebimento das chaves do imóvel são de responsabilidade do vendedor"
+  },
+  "TJDFT-76379293-5c77-4d83-a82d-ecb70dee2f30": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O acórdão tratou só do lugar da ação. A associação de moradores pode cobrar as taxas no foro do condomínio, onde elas devem ser pagas, e não apenas onde mora o devedor. O processo volta para seguir.",
+   "trecho": "estabelece que as taxas condominiais devem ser pagas no domicílio do condomínio"
+  },
+  "TJDFT-114b15b9-b2bc-4305-b849-a9cac4e4dca2": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O acórdão tratou só do lugar da ação. A cobrança pode correr no foro escolhido na convenção, onde fica o imóvel, mesmo que o devedor more em outra região. A decisão que encerrou o processo foi anulada.",
+   "trecho": "a demanda pode ser proposta no foro do lugar em que a obrigação deve ser satisfeita"
+  }
+ },
+ "resumo": {
+  "frase": "Responde quem está com o imóvel: o comprador que já recebeu a posse, se o condomínio sabia da venda. Sem essa prova, o vendedor continua devendo. Nos casos lidos, o apartamento financiado pôde ser penhorado por essa dívida, desde que o banco fosse chamado ao processo.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Comprador ou antigo dono",
+    "texto": "Pelo Tema 886, um recurso repetitivo (decisão que serve para todos os casos iguais), a posse conta mais que o registro. Se o comprador já tinha a posse e o condomínio sabia da venda, o vendedor fica fora da cobrança [STJ-951115] [TJSC-321791552371211889717892369768]. Sem essa prova, o vendedor continua responsável [STJ-000910561]; o tempo passado desde a venda não prova que o condomínio sabia dela [TJSC-321701883390588380755553886956]. O STJ vai rever essa regra no Tema 1349, para dizer se o vendedor pode ser cobrado mesmo quando o condomínio sabia; até esta leitura, de dezembro de 2026, não havia resposta."
+   },
+   {
+    "titulo": "Antes das chaves e imóvel alugado",
+    "texto": "Em imóvel novo, a incorporadora responde pelas taxas até entregar as chaves, e pelo valor inteiro [TJSC-321729605203513740902255913026]. Para o STJ, cobrar do comprador antes da posse é abusivo, a não ser que a demora seja culpa só dele [STJ-930805]. Em imóvel alugado, quem deve ao condomínio é o dono; se o contrato manda o inquilino pagar, o dono cobra dele em outra ação [TJSC-321732630133347431859442186874]."
+   },
+   {
+    "titulo": "Apartamento financiado pode ser penhorado",
+    "texto": "No financiamento com alienação fiduciária, o imóvel fica em nome do banco até a quitação. O STJ aceita a penhora do apartamento pela dívida de condomínio só se o banco for citado para entrar na execução, e a negou quando isso não tinha ocorrido [STJ-930378] [STJ-948774]. O TJSC manteve a penhora em 2026 seguindo essa regra [TJSC-321790286213267350215127322244] [TJSC-321794244995720647750643640912]. As decisões de 2024 que só deixavam penhorar os direitos do devedor sobre o contrato são anteriores a essa posição, de março de 2025 [STJ-000884374] [TJSC-321724335916638184909740147857]. O STJ ainda vai fixar a regra geral no Tema 1266, sem resposta até esta leitura."
+   },
+   {
+    "titulo": "Quem compra em leilão",
+    "texto": "Quem arremata o imóvel paga as cotas que vencem depois do auto de arrematação, o documento que fecha a compra, mesmo sem ter recebido a posse [STJ-1504643] [STJ-000875013]. As cotas antigas dependem do edital: se ele avisa da dívida, o comprador paga tudo [STJ-953276]; se diz que ela sai do preço do leilão, ele não paga [STJ-1437514]. No TJSC, sem aviso claro no edital, as cotas antigas saem do dinheiro do leilão [TJSC-321696540604109856505187447784], e o credor pode exigir que o aviso seja incluído [TJSC-321683291109884121735894514324]."
+   },
+   {
+    "titulo": "Prazo de cinco anos",
+    "texto": "O condomínio tem cinco anos para cobrar cada cota, contados do dia seguinte ao vencimento (Tema 949) [TJSC-321794242624929746922465544638] [TJSC-321797613039776868019972184823]. No TJSC, processar a pessoa errada não parou esse prazo [TJSC-321785184334584519020149857390], nem a demora causada por endereços errados [TJSC-321747049139605988581387954785]; quando a demora foi da Justiça, a cobrança continuou [TJSC-321792531386980952650543645088]. Há decisão em outro sentido: um tribunal estadual aceitou que a ação contra a dona anterior também valia contra a nova dona, e o STJ não chegou a examinar esse ponto [STJ-1517410]."
+   },
+   {
+    "titulo": "O que estes casos não respondem",
+    "texto": "As decisões lidas sobre penhora são de apartamento financiado ou de leilão já feito [STJ-948774] [STJ-953276] [TJSC-321790286213267350215127322244]. Nenhuma discutiu o apartamento quitado em que a família mora. Quem está nessa situação precisa pesquisar esse ponto à parte."
+   }
+  ],
+  "favor": [
+   "STJ-000910561",
+   "STJ-953276",
+   "STJ-1504643",
+   "TJSC-321790286213267350215127322244",
+   "TJSC-321729605203513740902255913026",
+   "TJSC-321732630133347431859442186874"
+  ],
+  "contra": [
+   "STJ-951115",
+   "STJ-948774",
+   "STJ-1437514",
+   "TJSC-321791552371211889717892369768",
+   "TJSC-321785184334584519020149857390",
+   "TJSC-321696540604109856505187447784"
+  ],
+  "tribunais": {
+   "STJ": "Olha a posse do comprador e se o condomínio sabia da venda. Provados os dois, o vendedor não paga [STJ-951115]; sem prova, paga [STJ-000910561]. Quem arremata em leilão paga a partir do auto de arrematação [STJ-1504643] e, se o edital avisar, também as cotas antigas [STJ-953276]. O apartamento financiado só pode ser penhorado se o banco for citado [STJ-948774].",
+   "TJSC": "Aplica a mesma regra: livra o vendedor quando o condomínio sabia que o comprador estava na posse [TJSC-321791552371211889717892369768] e cobra dele quando não houve aviso [TJSC-321701883390588380755553886956]. Em 2026, manteve a penhora do apartamento financiado, com o banco chamado ao processo [TJSC-321790286213267350215127322244] [TJSC-321794244995720647750643640912]. No leilão, as cotas antigas só vão para o comprador se o edital avisar [TJSC-321696540604109856505187447784].",
+   "relacao": "igual",
+   "comparacao": "Aplicam as mesmas regras para vendedor, comprador e leilão. Na penhora do apartamento financiado, o TJSC a negava em 2024 e ainda em 11 de março de 2025, como fazia parte do STJ. No dia seguinte, a Segunda Seção do STJ a admitiu, com o banco citado, e em 2026 o TJSC já decidia assim."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Até a entrega das chaves, quem paga é a construtora ou vendedora [TJDFT-7ba89a3d-2e79-4600-b4d5-712d6448be17] [TJDFT-9b99134e-b292-4566-897a-946355a849d0], mesmo se a demora veio do financiamento do comprador [TJDFT-11a45c06-377f-4844-91f0-02d1518f25d4]. Depois, com o comprador na posse e o condomínio sabendo, o vendedor sai da cobrança [TJDFT-673e5c3a-81b5-493c-a39c-641f4844a4b4]. Quem arremata em leilão paga a partir do auto assinado, e as cotas antigas saem do preço [TJDFT-9177aea4-e2e3-4730-a9dd-2c883ba8ccc0]. Nenhum caso lido trata da penhora do apartamento.",
+    "relacao": "igual"
+   }
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-18",
+  "tribunais": {
+   "TJDFT": {
+    "total": 812,
+    "placar": {
+     "negou": 405,
+     "aceitou": 240,
+     "em_parte": 124,
+     "outro": 41,
+     "nao_identificado": 1,
+     "nao_conheceu": 1
+    }
+   },
+   "TJSC": {
+    "total": 841,
+    "placar": {
+     "negou": 437,
+     "aceitou": 235,
+     "em_parte": 103,
+     "outro": 39,
+     "nao_identificado": 19,
+     "nao_conheceu": 8
+    }
+   },
+   "STJ": {
+    "total": 132,
+    "placar": {
+     "nao_conheceu": 20,
+     "negou": 71,
+     "aceitou": 24,
+     "em_parte": 12,
+     "outro": 5
+    }
+   }
+  },
+  "internos": {
+   "TJSC": {
+    "total": 159,
+    "placar": {
+     "negou": 139,
+     "em_parte": 2,
+     "aceitou": 10,
+     "nao_identificado": 1,
+     "outro": 7
+    }
+   },
+   "TJDFT": {
+    "total": 82,
+    "placar": {
+     "aceitou": 6,
+     "negou": 68,
+     "em_parte": 7,
+     "outro": 1
+    }
+   },
+   "STJ": {
+    "total": 116,
+    "placar": {
+     "negou": 109,
+     "aceitou": 4,
+     "outro": 2,
+     "em_parte": 1
+    }
+   }
+  },
+  "precedentes": {
+   "Súmula 260": "vigente",
+   "Súmula 478": "vigente",
+   "Tema 886": "com tese (2015-04-08)",
+   "Tema 949": "com tese (2016-11-23)",
+   "Tema 1266": "sem tese",
+   "Tema 1349": "sem tese",
+   "Tema 1391": "com tese (2026-05-13)"
+  }
+ }
+}

@@ -242,7 +242,7 @@ _NAO_NOME = re.compile(
     r"|instituto|inss|companhia|cia|ltda|s\.?/?a|eireli|associa\w*|sindicato|conselho|funda[çc]\w*|empresa|cooperativa|seguradora|sa[úu]de|recurso|agravo|especial"
     r"|habeas|corpus|embargos|apela\w*|a[çc][ãa]o|direito|processo|civil|penal|estatuto|regimento|carta|magna|pol[ií]cia|delegad\w*|receita|ag[êe]ncia|secretaria|governo|presidente"
     r"|provid\w*|desprovid\w*|conhecid\w*|parcial\w*|n[ãa]o|preliminar\w*|m[ée]rito|alega\w*|incid[êe]ncia|inciso|c\.?|cpc|cpp|stj|stf|universidade|escola|hospital|condom[ií]nio|esp[óo]lio|sociedade|servi[çc]os?|com[ée]rcio|ind[úu]stria"
-    r"|ltda|engenharia|constru\w*|incorpora\w*|imobili[áa]ri\w*|transport\w*|telecom\w*|seguros?|energia|supermercado\w*|produtos|participa[çc]\w*|administra\w*|holding|comiss[ãa]o|territ[óo]rios?|autarqui\w*|departamento|superintend[êe]ncia|assembleia|prefeitura|c[âa]mbio|cr[ée]dito|consórcio|clube|igreja|col[ée]gio|laborat[óo]rio|farm[áa]cia|na[çc]\w*|brasil\w*|consumidor\w*|servidor\w*|trabalhador\w*|contribuinte\w*|parte|outros?|outras?"
+    r"|cervejaria|fertilizantes|centro|cl[íi]nicas?|hotel|hot[ée]is|restaurante|padaria|lojas?|f[áa]brica|gr[áa]fica|editora|frigor[íi]fico|oncol[óo]gic\w*|ltda|engenharia|constru\w*|incorpora\w*|imobili[áa]ri\w*|transport\w*|telecom\w*|seguros?|energia|supermercado\w*|produtos|participa[çc]\w*|administra\w*|holding|comiss[ãa]o|territ[óo]rios?|autarqui\w*|departamento|superintend[êe]ncia|assembleia|prefeitura|c[âa]mbio|cr[ée]dito|consórcio|clube|igreja|col[ée]gio|laborat[óo]rio|farm[áa]cia|na[çc]\w*|brasil\w*|consumidor\w*|servidor\w*|trabalhador\w*|contribuinte\w*|parte|outros?|outras?"
     r"|dano\w*|prova\w*|pretens\w*|aus[êe]ncia|viola[çc]\w*|benef[ií]cio|pris[ãa]o|crime\w*|pena|absolvi\w*|preenchi\w*|requisito\w*|pedido|decis[ãa]o|ac[óo]rd[ãa]o|senten[çc]a|reexame|necessidade|possibilidade|impossibilidade"
     r"|segur\w+|contrat\w*|respons\w*|legitimidade|ilegitimidade|prescri\w*|execu[çc]\w*|condena\w*|multa|reincident\w*|prim[áa]ri\w*|r[ée]u\w*|pessoa|menor\w*|idos\w*|advogad\w*|honor[áa]rios)\b")
 
@@ -456,6 +456,35 @@ _LIVRE_CASO = re.compile(r" (?:seja|sejam|venha|venham|esteja|estejam|fique|fiqu
 _LIVRE_EMPRESA = re.compile(r"[^.;,]{0,60}?(?:&|(?i:\bltda|\beireli|\bcia\b)|S\.? ?/?A\b|\bME\b|\bEPP\b|\bSPE\b)")
 
 
+# o que ainda sobrava: "defensor dativo Ito de Sá", "extinta a punibilidade de Zoe Domingues", "(Luana, Joelso e [nome omitido])",
+# "da primeira recorrente (Mariana)", "OAB/SC 19.508" e placa de veículo
+_DATIVO = re.compile(r"(?i:(?<![\wÀ-ÿ])(?:defensora?|advogad[oa]|curadora?)(?: especial)? (?:dativ[oa]|nomead[oa]),? (?:dra?\.? )?)(" + _NOME + ")")
+_PUNIBILIDADE = re.compile(r"(?i:\bpunibilidade d[aeo]s? (?:r[ée]us? |acusad[oa] |agente |apelante |paciente |sentenciad[oa] |recorrente )?)(" + _NOME + ")")
+_PAR_MINUSCULO = re.compile(r"(?<![\wÀ-ÿ.])([A-ZÀ-Ü][a-zà-ÿ]{2,})(, e | e |, )(?=\[nome omitido\])")
+_ENTRE_PARENTESES = re.compile(r"(?i:\b(?:recorrentes?|recorrid[oa]s?|apelantes?|apelad[oa]s?|agravantes?|agravad[oa]s?|embargantes?|r[ée]us?|corr[ée]us?|autora?|v[íi]timas?|acusad[oa]s?|pacientes?|testemunhas?|filh[oa]s?|menor|crian[çc]a|genitora?|m[ãa]e|pai|ofendid[oa]s?) )\(([A-ZÀ-Ü][a-zà-ÿ]{2,})\)")
+_OAB = re.compile(r"(\bOAB(?: ?[/-]? ?[A-Z]{2}\b)?(?:,? (?:sob )?(?:o )?n[.ºo°]*)? ?)(?!8\.?906)\d{1,3}\.?\d{3}(?:-?[A-Z]\b)?")
+
+
+def _esconder_sobras(t):
+    def nome_de_gente(m):
+        nome = so_o_nome(m[1])
+        p = [x for x in sem_acento(nome).lower().split() if len(x) > 3 or x not in ("da", "de", "do", "das", "dos", "e")]
+        if len(p) < 2 or _NAO_NOME.search(nome) or _LUGAR.search(nome) or not (p[0] in _PRENOMES or _raro(p[0])) or not (m.re is _DATIVO or _raro(p[-1]) or p[-1] in _SOBRENOMES):
+            return m[0]
+        return m[0][:-len(m[1])] + "[nome omitido]" + m[1][len(nome):]
+    t = _PUNIBILIDADE.sub(nome_de_gente, _DATIVO.sub(nome_de_gente, t))
+    t = _ENTRE_PARENTESES.sub(lambda m: m[0].replace("(" + m[1] + ")", "([nome omitido])") if sem_acento(m[1]).lower() in _PRENOMES else m[0], t)
+    for _ in range(4):
+        def vizinho(m):
+            p = sem_acento(m[1]).lower()
+            return "[nome omitido]" + m[2] if p not in _SOLTO_NAO and p not in _MARCAS and (p in _PRENOMES or m[2] == " e " and re.search(r"[(,] $", m.string[:m.start()]) and _raro(m[1])) else m[0]
+        n = _PAR_MINUSCULO.sub(vizinho, t)
+        if n == t:
+            break
+        t = n
+    return t
+
+
 def _esconder_livres(t):
     achados = set()
 
@@ -498,6 +527,9 @@ def sensivel(texto):
     return bool(_SENSIVEL.search(sem_acento(texto or "").lower()))
 
 
+_FILHO_SOBRENOME = re.compile(r"(?<![\wÀ-ÿ])[A-ZÀ-Ü][a-zà-ÿ]{2,} Filho,? $")  # "Bezerra Filho, D.E. 17.10.2016": é o Diário Eletrônico
+
+
 def _esconder_iniciais(t, sempre=False):
     if not (_INICIAIS.search(t) or _INICIAIS_SOLTAS.search(t) or _INICIAIS_JUNTAS.search(t)):
         return t
@@ -506,6 +538,8 @@ def _esconder_iniciais(t, sempre=False):
     def troca(m):
         antes = m.string[max(0, m.start() - 30):m.start()]
         if not (tudo or _TERMINA_EM_CRIANCA.search(antes)) or _AUTOR_CITADO.search(antes):
+            return m[0]
+        if _FILHO_SOBRENOME.search(antes):
             return m[0]
         letras = re.sub(r"\b(?:d[aeo]s?|e|D[AEO]S|D[AEO](?= )|E(?= ))\b|[^A-ZÀ-Ü]", "", m[0])
         if sem_acento(re.sub(r"[^A-ZÀ-Ü]", "", m[0])) in _SIGLA | {"SAE", "CCE", "AME", "AAE"} and not (letras not in ("SA", "CC") and _TERMINA_EM_PAPEL.search(antes)):
@@ -683,6 +717,7 @@ def esconder_pessoas(texto):
     t = _SOBRA_ANTES.sub(lambda m: m.group(0) if _NAO_NOME.search(m.group(2)) else m.group(1) + "[nome omitido]", t)
     t = _esconder_iniciais(_esconder_livres(_esconder_soltos(_esconder_recorrente(t))))
     t = _SOBROU.sub(lambda m: "[nome omitido]" if sem_acento(m[2]).lower() in _SOBRENOMES or _raro(m[2]) and sem_acento(m[2]).lower() not in _SOBROU_FICA | _MARCAS else m[0], t)
+    t = _OAB.sub(r"\1[número omitido]", _PLACA.sub("[dado omitido]", _esconder_sobras(t)))
     return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t)
 
 

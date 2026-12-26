@@ -45,6 +45,7 @@ function desenharResumo() {
   $("resumo").innerHTML = `<h2>Resumo</h2>
     <p class="ia"><b>Resumo feito por IA, ainda não conferido por uma pessoa. Veja o link oficial.</b> Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map(esc).join(", do ").replace(/, (do [^,]+)$/, " e $1")}` : ""} em ${dataBr(R.feito)}. Toque em uma citação para ver a ementa e o link.</p>
     ${T.mudou.length ? `<p class="aviso">Mudou depois deste resumo: ${esc(T.mudou.join("; "))}.</p>` : ""}
+    ${T.lei ? `<p class="aviso atencao"><b>A lei mudou em ${dataBr(T.lei.desde)}.</b> ${esc(T.lei.texto)} <a href="${esc(T.lei.link)}" target="_blank" rel="noopener">Ler a ${esc(T.lei.nome)}</a></p>` : ""}
     <p class="frase">${esc(R.frase)}</p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
     ${R.pontos.map((p) => `<h3>${esc(p.titulo)}</h3><p>${comCitas(p.texto)}</p>`).join("")}`;
   // no celular, recolhido: são duas telas de exemplos entre o resumo e a comparação

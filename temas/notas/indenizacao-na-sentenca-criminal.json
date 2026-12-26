@@ -1,0 +1,422 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-000804719": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A indenização fixada numa condenação por tentativa de latrocínio (roubo com morte) foi mantida. O pedido estava na acusação desde o começo, e a defesa pôde responder. A reparação também cobre dano moral.",
+   "trecho": "para que haja a fixação na sentença do valor mínimo devido a título de indenização, é necessário pedido expresso"
+  },
+  "STJ-000920957": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O assistente de acusação (advogado da vítima) recorreu e perdeu. A denúncia não pedia a indenização, e o prejuízo material não foi provado. Pedir só nas alegações finais, com as provas já encerradas, não resolve.",
+   "trecho": "O simples ingresso da vítima como assistente de acusação, com pedido nas alegações finais, após a instrução encerrada, não supre a ausência de pedido inicial"
+  },
+  "STJ-922606": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa ganhou e a indenização por dano moral foi retirada. A denúncia não pedia a reparação de forma expressa, e o assunto não foi discutido com provas no processo.",
+   "trecho": "no sentido de afastar o valor fixado a título de reparação pelo dano moral causado pela infração penal"
+  },
+  "STJ-923382": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Em um caso de estupro, o STJ mandou aumentar a indenização por dano moral da vítima. O valor tinha sido reduzido só por causa da condição econômica do réu, sem levar em conta a gravidade e a violência do crime. A ementa não diz o novo valor.",
+   "trecho": "REDUÇÃO DO VALOR BASEADA EXCLUSIVAMENTE NA CAPACIDADE ECONÔMICA DO RÉU"
+  },
+  "STJ-000881912": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "Em homicídio qualificado, a denúncia pediu indenização, mas não disse o valor. Por isso ela não pôde ser fixada. A dispensa do valor só vale na violência doméstica contra a mulher, que não era o caso.",
+   "trecho": "Embora a denúncia haja formulado pedido indenizatório, não apresentou expressamente o valor mínimo requerido"
+  },
+  "STJ-000894399": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Réus condenados por roubo recorreram e ganharam. A denúncia pedia a indenização, mas não dizia o valor. Sem isso, a defesa não teve como discutir a quantia, e a indenização foi retirada.",
+   "trecho": "A ausência de especificação do valor fragiliza o contraditório dos recorrentes"
+  },
+  "STJ-1453819": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa queria tirar ou reduzir a indenização em caso de violência doméstica e perdeu. Havia pedido expresso na denúncia, e o dano moral é presumido. Ficaram os três salários-mínimos, valor considerado proporcional.",
+   "trecho": "no caso, o montante de três salários-mínimos mostra-se proporcional"
+  },
+  "STJ-000915889": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu e perdeu. Em homicídio culposo no trânsito, a denúncia fez só um pedido genérico de indenização para a família, sem dizer o valor. Para dano moral, é preciso pedir e indicar a quantia.",
+   "trecho": "o Ministério Público tão somente formulou pedido genérico de fixação de indenização mínima à vítima, sem, contudo, estimar o valor pretendido"
+  },
+  "STJ-1453433": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "Em violência doméstica, a acusação queria aumentar a indenização, reduzida pelo tribunal local a um salário-mínimo por causa da renda do réu. O STJ manteve esse valor: só muda se a desproporção for evidente.",
+   "trecho": "A modificação do quantum da indenização mínima fixada com base no art. 387, IV, do CPP somente é cabível quando demonstrada flagrante desproporcionalidade ou ilegalidade"
+  },
+  "STJ-1464878": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público ganhou. Em injúria racial, o dano moral é presumido, sem precisar provar o sofrimento. Como a denúncia pediu a indenização e indicou o valor, o STJ fixou dois salários mínimos para a vítima.",
+   "trecho": "A injúria racial configura dano moral presumido, na modalidade in re ipsa"
+  },
+  "STJ-000894364": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público queria indenização por dano moral coletivo em uma condenação por tráfico de drogas e perdeu. Não houve produção de provas específica sobre esse dano durante o processo.",
+   "trecho": "A ausência de instrução probatória específica inviabiliza a fixação de indenização por danos morais coletivos"
+  },
+  "STJ-000909147": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu e perdeu em um caso de roubo. O pedido na denúncia era genérico: não dizia o valor nem se o dano era material ou moral. Para dano material, é preciso ainda prova específica no processo.",
+   "trecho": "formulou na denúncia pedido genérico de reparação de danos causados pela infração, sem definição do valor pretendido e da natureza do dano"
+  },
+  "STJ-000920452": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa ganhou em um caso de lesão culposa no trânsito. A indenização por danos materiais e morais foi retirada, porque a denúncia fez só um pedido genérico, sem dizer o valor.",
+   "trecho": "o Ministério Público formulou apenas pedido genérico de fixação de indenização mínima à vítima, sem estimar o valor pretendido"
+  },
+  "STJ-000892697": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público ganhou em um caso de estupro. Bastou o pedido expresso na denúncia: o dano moral é presumido pela gravidade do crime. A decisão disse que faltar o valor exato não impede a indenização, se a defesa pôde responder.",
+   "trecho": "A ausência de indicação do valor exato na denúncia não impede a fixação de indenização mínima, desde que garantido o contraditório e a ampla defesa"
+  },
+  "STJ-937016": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Em um crime de trânsito, a vítima teve o pé e a perna amputados. A defesa conseguiu tirar a indenização de R$ 50.000,00, porque a denúncia não dizia o valor pretendido. Mas não conseguiu o desconto na pena que pedia.",
+   "trecho": "A ausência de indicação do valor pretendido na denúncia viola os princípios do contraditório, da ampla defesa e da congruência, impossibilitando a fixação de indenização mínima"
+  },
+  "STJ-000894347": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O tribunal de Santa Catarina tinha fixado indenização por dano moral a vítimas de furtos e roubos sem que a denúncia dissesse o valor. O STJ retirou: sem a quantia, o juiz define sozinho e a defesa não tem como discutir.",
+   "trecho": "Recurso provido para excluir a fixação do valor indenizatório mínimo"
+  },
+  "STJ-1528047": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Um réu que fez delação premiada disse que não podia pagar multa e também indenização. O pedido foi rejeitado: a multa é pena, a indenização repara o dano. O que ele já pagou pelo acordo pode ser descontado da indenização.",
+   "trecho": "A indenização prevista no acordo de colaboração premiada não impede a condenação ao pagamento de multa penal e de valor mínimo para reparação dos danos"
+  },
+  "STJ-1527983": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Tentativa de feminicídio. O pedido para voltar ao valor de indenização dado na sentença não foi analisado, porque exigiria rever as provas do prejuízo. O STJ só decidiu sobre a pena, que voltou a ser a da sentença.",
+   "trecho": "A pretensão de restabelecimento do valor mínimo de reparação dos danos fixado na sentença demanda o reexame da extensão do prejuízo suportado pela vítima"
+  },
+  "TJSC-321776952599788430278979168667": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa queria baixar a indenização de R$ 5.000,00 por vítima para um salário mínimo, porque o réu é pobre. Não conseguiu: o que mais pesa é a gravidade do fato e o tamanho do dano, e a renda não é o único critério.",
+   "trecho": "A condição econômica do condenado não constitui critério exclusivo ou determinante para a fixação da indenização mínima"
+  },
+  "TJSC-321788972949271304987418841341": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Motorista sem habilitação feriu gravemente a vítima e fugiu. A defesa achava alta a indenização de R$ 15.000,00 e perdeu: a denúncia pediu e indicou o valor, e houve cirurgia no crânio e sequelas permanentes.",
+   "trecho": "O Ministério Público formulou pedido expresso de fixação de indenização mínima na denúncia, com indicação do valor pretendido"
+  },
+  "TJSC-321790355156097494893074133922": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa queria tirar a indenização porque a denúncia não dizia o valor. Perdeu: era crime sexual contra uma menina dentro da família. Na violência doméstica contra a mulher, basta o pedido expresso (Tema 983 do STJ).",
+   "trecho": "a fixação de indenização mínima por danos morais exige apenas pedido expresso da acusação, sendo dispensáveis a indicação prévia do quantum e a instrução probatória específica"
+  },
+  "TJSC-321797362863218353052143935643": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "O réu queria reduzir a indenização por dano moral de R$ 500.000,00 para R$ 50.000,00 e perdeu, por maioria. A vítima teve lesões gravíssimas e permanentes. O valor “mínimo” da lei não precisa ser baixo, se o dano está provado.",
+   "trecho": "A natureza mínima da reparação prevista no art. 387, IV, do Código de Processo Penal não impõe a fixação de valor modesto"
+  },
+  "TJSC-321783950092665166523635394425": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Réu condenado por agressão sem lesão (vias de fato) contra a mulher queria tirar a indenização de R$ 5.000,00 e perdeu. Na violência doméstica, o dano moral é presumido e basta pedido expresso, na denúncia ou nas alegações finais.",
+   "trecho": "mostra-se cabível quando houver pedido expresso na denúncia ou nas alegações finais, sendo desnecessária a produção de prova específica acerca do dano moral"
+  },
+  "TJSC-321793358421601967207442046009": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A condenação por estupro de vulnerável ficou, mas a indenização de R$ 20.000,00 caiu: a denúncia não dizia o valor. O réu era vizinho, e o caso não era de violência doméstica, em que o valor é dispensado.",
+   "trecho": "o delito não foi praticado em contexto de violência doméstica ou familiar contra a mulher, mas em razão da vulnerabilidade etária da vítima"
+  },
+  "TJSC-321779364353325481170566866869": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Em um roubo contra pessoa idosa, a defesa queria tirar ou reduzir a indenização de R$ 2.000,00 e perdeu. Havia pedido expresso, e o prejuízo material foi provado por depoimentos consistentes.",
+   "trecho": "requisitos observados no caso, em que o prejuízo material foi demonstrado por prova oral consistente"
+  },
+  "TJSC-321788473961290752065110371242": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Motorista atropelou pedestre na faixa e continuou condenado, mas a indenização por dano moral foi retirada. A denúncia pediu a reparação sem indicar o valor, e isso prejudicou a defesa.",
+   "trecho": "A denúncia formulou pedido de reparação com base no art. 387, inc. IV, do CPP, mas não indicou o valor pretendido"
+  },
+  "TJSC-321787340363541274286226033861": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Réu condenado por resistir à abordagem e ferir um policial militar. A indenização de R$ 1.500,00 foi retirada: ninguém a tinha pedido, nem na denúncia nem nas alegações finais.",
+   "trecho": "não houve requerimento na peça acusatória nem nas alegações finais"
+  },
+  "TJSC-321789058332765005576887073150": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Réu condenado por desacato, por ofender policiais militares, queria tirar a indenização e perdeu. Havia pedido expresso na denúncia, e o dano moral decorre da própria ofensa, sem precisar de prova específica.",
+   "trecho": "A indenização mínima foi regularmente fixada porque houve pedido expresso na denúncia, assegurando-se o contraditório e a ampla defesa"
+  },
+  "TJSC-321785441710568352187155848460": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público recorreu e ganhou. Em roubo com violência, o dano moral é presumido. Como a denúncia pedia e indicava o valor, foram fixados R$ 3.000,00 para a vítima, que chegou a ser internada.",
+   "trecho": "Nos crimes patrimoniais praticados com violência, o dano moral é presumido (in re ipsa)"
+  },
+  "TJSC-321779121278623070994402202325": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Neta condenada por tirar cerca de R$ 145.000,00 da conta da avó idosa, com dezenas de saques e transferências. A defesa perdeu, e a reparação do prejuízo ficou, porque o valor foi comprovado no processo.",
+   "trecho": "sendo o montante devidamente comprovado nos autos"
+  },
+  "TJSC-321790256018115482192037384014": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Réu condenado por tentar beijar à força uma adolescente de 13 anos na rua. A condenação ficou, mas a indenização foi retirada: a denúncia pediu, mas não disse o valor, e não era caso de violência doméstica.",
+   "trecho": "Embora houvesse pedido expresso na denúncia, não houve indicação do valor pretendido para a reparação civil"
+  },
+  "TJSC-321787934322437672678540601654": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público ganhou em um caso de estelionato. O réu, que conseguiu um veículo por meio de fraude, vai pagar o prejuízo da vítima. Bastaram o pedido expresso na denúncia e a prova do prejuízo. A defesa também recorreu, para mudar a pena, e não conseguiu.",
+   "trecho": "sendo desnecessária a liquidação exaustiva do dano na esfera penal"
+  },
+  "TJSC-321778166718775675584385908142": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Réu condenado por descumprir medida protetiva, com mensagens e ligações, queria tirar a indenização e perdeu. Havia pedido expresso na denúncia, e o dano moral é presumido na violência doméstica.",
+   "trecho": "sendo o dano presumido em casos de violência doméstica, independentemente de prova específica"
+  },
+  "TJSC-321797510521696641727010071880": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Em violência doméstica, a indenização ficou, mas caiu de R$ 2.000,00 para R$ 1.000,00 para cada uma das três vítimas. Pesou a situação do réu: pescador, renda variável, dois filhos e pensão a pagar.",
+   "trecho": "a redução da compensação mínima de R$ 2.000,00 para R$ 1.000,00 em favor de cada uma das três vítimas atende aos critérios de razoabilidade"
+  },
+  "TJSC-321797617218300086878518236912": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Réu condenado por ameaça, depois de jogar pedra na janela da ex-companheira, queria reduzir a indenização de R$ 5.000,00 e perdeu. Dizer que é pobre, sem mais, não basta para baixar o valor.",
+   "trecho": "A alegação genérica de hipossuficiência econômica e a concessão da gratuidade da justiça não justificam, por si sós, a redução do valor arbitrado"
+  },
+  "TJSC-321797628227468114579913570661": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Crime ambiental de uma empresa. O prazo para punir acabou (prescrição) e, com a condenação, caiu também a indenização fixada na sentença. O dano ainda pode ser cobrado em ação civil. Os outros acusados seguem absolvidos.",
+   "trecho": "Afastamento do capítulo reparatório da sentença penal, sem prejuízo da apuração e exigência de eventual responsabilidade civil pelos danos ambientais"
+  },
+  "TJDFT-13518747-234f-4a58-9456-14c7257efe37": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Em lesão por violência doméstica, a indenização ficou, porque o dano moral é presumido e houve pedido expresso. Mas caiu de um salário-mínimo para R$ 500,00: o réu é autônomo e ganha cerca de R$ 2.000,00 por mês.",
+   "trecho": "revela-se desproporcional à capacidade econômica do réu"
+  },
+  "TJDFT-d5d05a31-8d4d-40b5-9447-d50e8386cb98": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Caso com duas vítimas, pai e mãe do réu, e denúncia sem valor. A indenização de R$ 500,00 da mãe ficou, porque na violência doméstica contra a mulher basta o pedido. A do pai foi retirada: essa regra não vale para vítima homem.",
+   "trecho": "Essa orientação não se estende à vítima homem"
+  },
+  "TJDFT-633df0b2-dc86-447e-a843-99b2b5d545ef": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A indenização por dano moral em caso de violência doméstica foi aumentada. Valor muito baixo esvazia a reparação, e não havia prova de que o réu não podia pagar. A ementa não diz o novo valor.",
+   "trecho": "A fixação de valores demasiadamente reduzidos esvazia a função reparatória e simbólica da indenização em contexto de violência doméstica"
+  },
+  "TJDFT-7360f9b8-4a50-4a03-9baa-f35bbc5de57c": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Réu condenado por lesão e ameaça em violência doméstica. A indenização ficou, porque o dano é presumido, mas caiu de R$ 1.000,00 para R$ 500,00 pelas condições pessoais dele e por ser um valor mínimo.",
+   "trecho": "o valor fixado inicialmente mostrou-se excessivo, sendo razoável a sua redução para R$ 500,00"
+  },
+  "TJDFT-b57c4f95-c261-4e97-868c-00e12f13164b": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "O réu foi absolvido de uma das acusações (vias de fato), mas segue condenado por ameaça em violência doméstica. A decisão disse que a indenização é cabível, porque o dano é presumido. A ementa não informa o valor final.",
+   "trecho": "A indenização por danos morais em casos de violência doméstica é cabível com fundamento no art. 387, IV, do CPP"
+  },
+  "TJDFT-28b24876-1ad3-44d4-a4a5-163287010dbc": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa ganhou em um caso de cinco furtos. A denúncia não pedia indenização, e por isso ela foi retirada, mesmo com as vítimas tendo contado o prejuízo ao juiz. Elas ainda podem cobrar por outra ação.",
+   "trecho": "A ausência de pretensão reparatória na denúncia impede a manutenção da indenização estabelecida na sentença"
+  },
+  "TJDFT-344ad879-654e-4660-b7eb-5eec772254e3": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "Golpe em site de vendas, com dinheiro recebido na conta da ré. O Ministério Público ganhou a reparação que a sentença tinha negado: não faz sentido reconhecer o prejuízo e dizer que falta base para o valor. A defesa também recorreu e perdeu.",
+   "trecho": "Configura contradição na sentença o reconhecimento do prejuízo patrimonial decorrente do delito e, simultaneamente, o afastamento da fixação de reparação"
+  },
+  "TJDFT-caec6ebd-7815-4688-8fd6-1e71823adfed": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Resultado dividido, em violência doméstica. Os R$ 800,00 por dano moral ficaram, porque o dano é presumido. Os R$ 500,00 pelo celular quebrado foram retirados: não havia mais como punir o crime de dano, e a reparação dele caiu junto.",
+   "trecho": "extinta a punibilidade da infração patrimonial, não subsiste condenação a que se vincule a reparação"
+  },
+  "TJDFT-f2103f84-f55b-4479-80fe-4ce2095c12b9": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Réu condenado por ameaça à ex-companheira. A indenização de um salário mínimo ficou, porque bastou o pedido expresso, mesmo sem valor. Pela renda dele, o tribunal deixou pagar em quatro parcelas.",
+   "trecho": "é razoável determinar que o pagamento ocorra em quatro parcelas, mantendo-se o valor fixado de um salário mínimo"
+  },
+  "TJDFT-7319ca3c-80b0-42a2-b2c8-57e369873c6b": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Motorista que tinha bebido causou acidente e feriu um pedestre. A indenização ficou, mas caiu de R$ 10.000,00 para R$ 5.000,00: o dano estético não foi provado, ele já tinha ajudado a vítima e está sem emprego formal.",
+   "trecho": "O dano estético, porém, não foi demonstrado, pois o laudo não encontrou elementos para afirmar debilidade ou deformidade permanentes"
+  },
+  "TJDFT-899bb048-6bda-4f8b-a91c-6f4dad414d2e": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Padrasto condenado por agredir a enteada, que teve um dente fraturado. A indenização de R$ 3.000,00 ficou: bastou o pedido expresso, o valor combina com a gravidade da lesão e não se provou que ele não pode pagar.",
+   "trecho": "não havendo prova de incapacidade econômica do réu"
+  },
+  "TJDFT-f03844e0-f13a-4241-914c-3d86f9159f9b": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A vítima, pelo assistente de acusação, queria subir a indenização de R$ 1.000,00 para R$ 20.000,00, e a defesa pedia a absolvição. Os dois perderam. A lesão foi leve e sem sequela; o resto pode ser cobrado na Justiça cível.",
+   "trecho": "não comporta majoração quando a lesão é leve e sem sequela, ressalvada a complementação no Juízo Cível"
+  }
+ },
+ "resumo": {
+  "frase": "Sim. A própria sentença criminal pode fixar um valor mínimo de indenização para a vítima, desde que haja pedido expresso. Fora da violência doméstica contra a mulher, as decisões lidas mais recentes do STJ e do TJSC também cobram que a denúncia (a acusação formal) diga o valor pedido.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Sem pedido, não há indenização",
+    "texto": "O juiz não pode fixar por conta própria. O STJ retirou a indenização quando a denúncia não a pedia [STJ-922606], e o pedido feito só nas alegações finais, depois das provas, não resolveu [STJ-000920957]. O TJSC retirou R$ 1.500,00 que ninguém tinha pedido [TJSC-321787340363541274286226033861]. Em um caso de violência doméstica, o TJSC admitiu que o pedido viesse na denúncia ou nas alegações finais [TJSC-321783950092665166523635394425]."
+   },
+   {
+    "titulo": "A denúncia precisa dizer o valor",
+    "texto": "Fora da violência doméstica, pedido genérico não bastou no STJ em roubo [STJ-000894399], homicídio [STJ-000881912] e acidente de trânsito [STJ-000920452]. O TJSC decidiu igual em atropelamento [TJSC-321788473961290752065110371242] e em estupro de vulnerável cometido por vizinho [TJSC-321793358421601967207442046009]. Uma decisão destoa: em novembro de 2024, a Quinta Turma do STJ disse, em caso de estupro, que faltar o valor exato não impede a indenização [STJ-000892697]. No mês seguinte, a mesma turma retirou a indenização por falta do valor [STJ-000894347]."
+   },
+   {
+    "titulo": "Violência doméstica contra a mulher",
+    "texto": "Aqui a regra é mais simples. Pelo Tema 983 do STJ, basta o pedido expresso, mesmo sem valor, e o dano moral é presumido, sem precisar provar o sofrimento [STJ-1453819]. O TJSC aplicou isso a uma ameaça [TJSC-321797617218300086878518236912], ao descumprimento de medida protetiva [TJSC-321778166718775675584385908142] e a crime sexual contra uma menina dentro da família [TJSC-321790355156097494893074133922]."
+   },
+   {
+    "titulo": "É preciso provar o dano?",
+    "texto": "Para prejuízo material, o STJ pede prova específica no processo [STJ-000909147]. O TJSC aceitou depoimentos consistentes [TJSC-321779364353325481170566866869]. O dano moral foi presumido em injúria racial, no STJ [STJ-1464878], e em roubo com violência, no TJSC [TJSC-321785441710568352187155848460]. Mas o STJ também já exigiu prova específica para dano moral [STJ-922606] e para dano moral coletivo em tráfico [STJ-000894364]. O STJ vai fixar uma regra geral no Tema 1389, que não tinha resposta nesta leitura, de dezembro de 2026."
+   },
+   {
+    "titulo": "Quanto se paga",
+    "texto": "Pesam a gravidade do crime, o tamanho do dano e a renda do réu. No TJSC, o valor caiu de R$ 2.000,00 para R$ 1.000,00 por vítima porque o réu provou renda baixa [TJSC-321797510521696641727010071880], mas alegar pobreza sem detalhar não bastou [TJSC-321797617218300086878518236912]. Por lesões gravíssimas e permanentes, ficou em R$ 500.000,00, por maioria [TJSC-321797362863218353052143935643]. O STJ só mexe no valor quando a desproporção é evidente [STJ-1453433]; aumentou em um estupro em que ele tinha sido reduzido só pela renda do réu [STJ-923382]."
+   },
+   {
+    "titulo": "Se a condenação cai",
+    "texto": "Quando o prazo para punir acaba (prescrição), a indenização fixada na sentença criminal cai junto, mas o dano ainda pode ser cobrado em uma ação civil [TJSC-321797628227468114579913570661]. Quem fez acordo de delação premiada pode ter de pagar multa e indenização, com desconto do que já pagou para reparar o dano [STJ-1528047]."
+   }
+  ],
+  "favor": [
+   "STJ-1464878",
+   "STJ-1453819",
+   "STJ-923382",
+   "TJSC-321785441710568352187155848460",
+   "TJSC-321790355156097494893074133922",
+   "TJSC-321797362863218353052143935643"
+  ],
+  "contra": [
+   "STJ-000915889",
+   "STJ-000894347",
+   "STJ-922606",
+   "TJSC-321788473961290752065110371242",
+   "TJSC-321793358421601967207442046009",
+   "TJSC-321787340363541274286226033861"
+  ],
+  "tribunais": {
+   "STJ": "Permite, com condições. Em regra, a denúncia precisa pedir a indenização e dizer o valor [STJ-000915889] [STJ-000894347]. Na violência doméstica contra a mulher, basta o pedido, e o dano moral é presumido [STJ-1453819]. Também foi presumido na injúria racial [STJ-1464878]. Para prejuízo material, pede ainda prova específica no processo [STJ-000909147].",
+   "TJSC": "Segue a mesma linha. Retirou a indenização quando a denúncia não dizia o valor [TJSC-321788473961290752065110371242] [TJSC-321790256018115482192037384014] e a manteve, só com o pedido, na violência doméstica contra a mulher [TJSC-321790355156097494893074133922]. Em estelionato, mandou pagar o prejuízo com base no pedido expresso e nas provas do processo [TJSC-321787934322437672678540601654].",
+   "relacao": "igual",
+   "comparacao": "A regra é a mesma: pedido expresso sempre e, fora da violência doméstica contra a mulher, também o valor. Em alguns casos de prejuízo material, a ementa do TJSC fala só em pedido expresso e prova, sem dizer se a denúncia trazia o valor; por isso não dá para apontar divergência."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Segue a mesma linha. Na violência doméstica contra a mulher, basta o pedido expresso, e o dano moral é presumido [TJDFT-899bb048-6bda-4f8b-a91c-6f4dad414d2e]; para vítima homem, sem valor na denúncia, a indenização foi retirada [TJDFT-d5d05a31-8d4d-40b5-9447-d50e8386cb98]. Em furto sem pedido na denúncia, também [TJDFT-28b24876-1ad3-44d4-a4a5-163287010dbc]. A renda do réu já fez o valor cair para R$ 500,00 [TJDFT-13518747-234f-4a58-9456-14c7257efe37] ou ser parcelado [TJDFT-f2103f84-f55b-4479-80fe-4ce2095c12b9].",
+    "relacao": "igual"
+   }
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-18",
+  "tribunais": {
+   "STJ": {
+    "total": 46,
+    "placar": {
+     "aceitou": 9,
+     "negou": 21,
+     "nao_conheceu": 4,
+     "outro": 8,
+     "em_parte": 4
+    }
+   },
+   "TJDFT": {
+    "total": 820,
+    "placar": {
+     "em_parte": 333,
+     "aceitou": 36,
+     "outro": 48,
+     "negou": 402,
+     "nao_conheceu": 1
+    }
+   },
+   "TJSC": {
+    "total": 411,
+    "placar": {
+     "negou": 190,
+     "em_parte": 142,
+     "aceitou": 36,
+     "outro": 38,
+     "nao_conheceu": 3,
+     "nao_identificado": 2
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 168,
+    "placar": {
+     "negou": 156,
+     "nao_conheceu": 3,
+     "aceitou": 3,
+     "em_parte": 3,
+     "outro": 2,
+     "nao_identificado": 1
+    }
+   },
+   "TJDFT": {
+    "total": 31,
+    "placar": {
+     "aceitou": 9,
+     "negou": 17,
+     "em_parte": 5
+    }
+   },
+   "TJSC": {
+    "total": 17,
+    "placar": {
+     "negou": 13,
+     "aceitou": 2,
+     "nao_conheceu": 1,
+     "outro": 1
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 983": "com tese (2018-02-28)",
+   "Tema 1110": "com tese (2022-05-25)",
+   "Tema 1389": "sem tese"
+  }
+ }
+}

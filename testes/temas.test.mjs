@@ -23,6 +23,12 @@ test("temas: endereço único, regras válidas e até 30 recortes", () => {
     for (const r of [t.noTitulo, t.noTexto, t.foraDoTitulo, t.vigiar, ...t.recortes.map((x) => x.regra)]) if (r) { new RegExp(r); assert.doesNotMatch(r.replace(/\\[A-Z]/g, ""), /[À-ÿ]/, `${t.slug}: regra com acento nunca casa`); }
   }
 });
+test("aviso de lei nova: nome, data, texto curto e texto oficial", () => {
+  for (const { slug, lei } of temas.filter((t) => t.lei)) {
+    assert.match(lei.nome, /^Lei (Complementar )?[\d.]+\/20\d{2}$/, slug); assert.match(lei.desde, /^20\d{2}-\d{2}-\d{2}$/, slug);
+    assert.ok(lei.texto.length > 60 && lei.texto.length <= 420, `${slug}: ${lei.texto.length}`); assert.match(lei.link, /^https:\/\/(www2\.camara\.leg\.br|www\.planalto\.gov\.br)\//, slug);
+  }
+});
 test("tema só pede para refazer com súmula, repetitivo ou mudança clara", () => {
   const tema = { sumulas: [], temas: [], vigiar: "furto" }, prec = { sumulas: [{ numero: 1, texto: "Furto simples", cancelada: false }], temas: [] };
   const d = (n, tribunal, resultado) => Array.from({ length: n }, () => ({ julgado: "2024-01-01", tribunal, resultado })), antigos = [...d(90, "STJ", "negou"), ...d(10, "STJ", "aceitou"), ...d(50, "TJSC", "negou"), ...d(50, "TJSC", "aceitou")], antes = retrato(antigos, tema, prec);

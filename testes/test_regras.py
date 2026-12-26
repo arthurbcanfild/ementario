@@ -89,6 +89,19 @@ class Nomes(unittest.TestCase):
             s = R.esconder_pessoas(t)
             self.assertNotIn(some, s); self.assertIn("[nome omitido]", s)
 
+    def test_dativo_punibilidade_lista_oab_e_placa(self):
+        for antes, depois in [
+            ("honorários do defensor dativo Ito de Sá (OAB/SC n. 21.520) em R$ 409,11", "honorários do defensor dativo [nome omitido] (OAB/SC n. [número omitido]) em R$ 409,11"),
+            ("EXTINTA A PUNIBILIDADE DE ZOE DOMINGUES DE FREITAS E CASTRO, COM FUNDAMENTO", "EXTINTA A PUNIBILIDADE DE [nome omitido], COM FUNDAMENTO"),
+            ("de cada um (Luana, Joelso e Fernando Silveira).", "de cada um ([nome omitido], [nome omitido] e [nome omitido])."),
+            ("da primeira recorrente (Mariana), apesar", "da primeira recorrente ([nome omitido]), apesar"),
+            ("o veículo Gol, placas ABC1D23, foi", "o veículo Gol, placas [dado omitido], foi"),
+        ]:
+            self.assertEqual(regras.esconder_pessoas(antes), depois)
+        for fica in ["EXTINÇÃO DA PUNIBILIDADE DE OFÍCIO. EXTINTA A PUNIBILIDADE DO CRIME DE FURTO QUALIFICADO.", "Estatuto da OAB 8.906/94", "a OAB/SC atuou", "em Florianópolis e Joinville", "o réu (Santa)", "Rel. Des. Fed. Baltazar de Figueiredo Bezerra Filho, D.E. 17.10.2016, julgou",
+                     "apelação interposta por Cervejaria HNK BR Ltda. contra", "Apelação interposta por Centro Oncológico AZ do Triângulo"]:
+            self.assertEqual(regras.esconder_pessoas(fica), fica)
+
     def test_julgadora_autor_e_empresa_ficam(self):
         for t in ("REsp 1.234/SP, Rel. Minª Maria Thereza de Assis Moura, Primeira Seção", "relatora Min.ª Maria Isabel Gallotti, Quarta Turma", "Rel.ª Des.ª Ângela de Lourdes Rodrigues, Oitava Turma", "Rel. Des. Aiston Henrique de Souza, Quarta Turma",
                   "Na lição de Sérgio Cavalieri Filho, o dano", "Como ensina José de Aguiar Dias, quem", "(NEVES, Daniel Amorim Assumpção. Manual de direito", "interposto por GOL Linhas Aéreas S/A contra", "interposta por MARINA MORENA COMÉRCIO LTDA",

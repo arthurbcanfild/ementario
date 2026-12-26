@@ -69,3 +69,12 @@ Se um dos tribunais não julga a mesma questão, não escreva `tribunais`: ponha
 Para completar um tema com acórdãos de um só tribunal: `node indexador/temas.mjs --ler <slug> 14 TJSC` separa os mais relevantes dele que ainda não foram lidos.
 
 Exemplo pronto: `temas/notas/furto-insignificancia.json`.
+
+## Lei nova
+
+Quando uma lei recente muda a resposta do tema, ponha o campo `lei` no tema, em `temas/temas.json`. Ele vira o aviso "A lei mudou em ..." no alto do resumo:
+
+"lei":{"nome":"Lei 15.397/2026","desde":"2026-05-04","texto":"O que mudou, em até 420 letras.","link":"https://www2.camara.leg.br/..."}
+
+- Leia o texto oficial (Câmara ou Planalto), não notícia nem blog. `desde` é o dia em que a lei passou a valer.
+- Diga o que mudou para o assunto da página e para quais fatos vale. Se a lei não mudou o ponto central do tema, diga isso.

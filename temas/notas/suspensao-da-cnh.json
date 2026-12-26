@@ -1,0 +1,378 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-000848676": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista recusou o bafômetro e perdeu. A recusa, sozinha, já é infração de trânsito, mesmo antes de a lei criar um artigo só para ela (o 165-A do Código de Trânsito).",
+   "trecho": "a recusa do condutor em se submeter ao teste do bafômetro, mesmo antes da edição do art. 165-A do CTB, enquadra-se na previsão do art. 277, § 3º"
+  },
+  "STJ-000822296": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista recusou o bafômetro e queria anular a autuação. Perdeu: quem recusa o teste recebe a mesma punição de quem dirige depois de beber, mesmo em caso anterior ao artigo 165-A do Código de Trânsito.",
+   "trecho": "cominava para a recusa do condutor a se submeter o teste do bafômetro a mesma sanção prevista para a condução sob a influência de álcool"
+  },
+  "STJ-000832367": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista recusou o bafômetro e perdeu. A punição do artigo 165-A do Código de Trânsito vale mesmo que o auto de infração não aponte sinais de bebida ou de droga.",
+   "trecho": "ainda que não conste do auto de infração evidenciada a ingestão de bebida alcóolica ou substância psicoativa"
+  },
+  "STJ-956069": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discussão sobre o prazo do Detran para suspender a carteira. O STJ não decidiu a questão: o pedido não mostrou decisões diferentes entre tribunais e exigiria rever provas e uma resolução do Contran, que não é lei federal.",
+   "trecho": "não se enquadra no conceito de lei federal, razão pela qual é insuscetível de revisão na via eleita"
+  },
+  "STJ-000804299": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Um motorista com permissão provisória queria a carteira definitiva, negada por infração grave. Perdeu: os recursos contra as multas já tinham acabado, e o STJ não reexamina provas. Não é caso de suspensão.",
+   "trecho": "objetivando o afastamento do bloqueio de seu prontuário e reconhecimento do direito à obtenção de sua carteira de habilitação definitiva"
+  },
+  "STJ-000839595": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O Detran do Rio Grande do Sul recorreu e ganhou. Quem tem a permissão provisória e comete infração grave pode ficar sem a carteira definitiva, mesmo que a infração seja só administrativa, como não registrar o carro no prazo. Não é caso de suspensão.",
+   "trecho": "é lícito ao Órgão de trânsito indeferir o pedido de Carteira Nacional de Habilitação ao condutor que, portador da Permissão para Dirigir, cometeu infração grave"
+  },
+  "STJ-000808812": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista teve a carteira cassada porque houve uma infração no carro dele enquanto estava suspenso. Disse que era outra pessoa dirigindo e que não foi avisado, mas não provou. A cassação ficou.",
+   "trecho": "muito menos prova de que o impetrante não estava na direção do veículo quando da ocorrência das infrações"
+  },
+  "STJ-1484335": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista dizia que as infrações eram de outra pessoa e que os avisos tinham falhas. Perdeu: as provas mostravam que ele sabia das infrações e até pagou penalidades. O recurso também não comparou os casos como se exige.",
+   "trecho": "demonstraram a ciência inequívoca do recorrente acerca das infrações, evidenciada, inclusive, pelo pagamento de penalidades"
+  },
+  "STJ-1497135": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O STJ fixou uma tese, em outubro de 2026: o prazo para o Detran enviar o aviso da suspensão ou da cassação conta do fim do processo aberto só para essa punição. No caso, o aviso saiu dentro dos 180 dias, e a motorista perdeu.",
+   "trecho": "conta da conclusão do processo administrativo específico instaurado para sua aplicação"
+  },
+  "STJ-1497136": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cassação de quem dirigiu com a carteira suspensa. O STJ fixou, em outubro de 2026, que o prazo do aviso conta do fim do processo aberto para a cassação, e não da multa. O aviso saiu em até 180 dias, e o motorista perdeu.",
+   "trecho": "conta-se da conclusão do respectivo processo administrativo instaurado para a aplicação da penalidade"
+  },
+  "STJ-1525241": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discussão sobre quando começa o prazo para avisar da suspensão da carteira. O STJ não decidiu a questão: faltou comparar os casos como se exige, e seria preciso rever as datas do processo, o que ele não faz.",
+   "trecho": "configura vedado reexame fático-probatório"
+  },
+  "STJ-1497216": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista queria anular a cassação por perda do prazo e perdeu. As decisões anteriores contaram o prazo a partir do fim do processo de cassação. O STJ não aceitou o pedido, por falta de diferença real entre os casos comparados.",
+   "trecho": "o prazo decadencial teria início com a conclusão do processo administrativo de cassação"
+  },
+  "TJSC-321776277464361698966992833820": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O motorista com permissão provisória cometeu infração grave e queria a carteira definitiva por liminar. Perdeu: a lei não separa infração administrativa das outras, e o argumento do trabalho não mudou o resultado. Não é caso de suspensão.",
+   "trecho": "sem distinguir a natureza administrativa ou não da infração"
+  },
+  "TJSC-321778770479216779987864800315": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista queria parar a suspensão, dizendo que o aviso por edital (publicado) era inválido. Perdeu, em decisão provisória: a carta foi para o único endereço que ele deu, e voltou por endereço insuficiente.",
+   "trecho": "a notificação foi enviada ao único endereço fornecido e que o administrado não adotou as providências necessárias para o seu recebimento"
+  },
+  "TJSC-321669739147604874636149677943": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Quem tinha a permissão provisória cometeu infrações graves no primeiro ano, por estacionar em desacordo com a sinalização. A carteira definitiva foi negada, como manda o Código de Trânsito. Não é caso de suspensão.",
+   "trecho": "EXISTÊNCIA DE INFRAÇÕES GRAVES NO PERÍODO DE UM ANO DA PERMISSÃO"
+  },
+  "TJSC-321789764002349951871518732698": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Motorista que recusou o bafômetro perdeu. A recusa já é infração, sem precisar provar embriaguez. Os prazos criados pelas leis de 2020 e 2021 não valem para infração anterior, e o processo começou dentro de cinco anos.",
+   "trecho": "não retroagem para alcançar infração consumada sob regime jurídico anterior"
+  },
+  "TJSC-321742929924729004799454968781": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O Detran recorreu e ganhou. As cartas voltaram porque o número da casa não existia, e o endereço errado foi dado pela própria motorista. Por isso, o aviso por edital (publicado) valeu e a suspensão ficou.",
+   "trecho": "A responsabilidade pelo fornecimento e atualização do endereço junto ao órgão de trânsito é da parte impetrante"
+  },
+  "TJSC-321793397958017722951433387704": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Detran recorreu e perdeu. A carta voltou com a anotação “não procurado”, e o órgão publicou logo o edital, sem outra tentativa de achar o motorista. O processo é nulo, e o prazo para punir também já tinha acabado.",
+   "trecho": "sem a realização de outras diligências para localização do administrado, circunstância que compromete a validade do procedimento administrativo"
+  },
+  "TJSC-321788203103239253376906186413": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A suspensão foi anulada. O Detran tinha 180 dias para enviar o aviso da punição e só comunicou em janeiro de 2023, fora do prazo. O aviso por edital também exige antes tentar achar o motorista pelos meios comuns.",
+   "trecho": "A comunicação da decisão administrativa ocorreu apenas em janeiro de 2023, após o esgotamento do prazo legal"
+  },
+  "TJSC-321756502167629852362612709789": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Quem tinha a permissão provisória foi multado por película proibida no vidro, infração grave. A carteira definitiva foi negada, e não importa que a infração seja só administrativa. Não é caso de suspensão.",
+   "trecho": "cometido infração de natureza grave ou gravíssima ou seja reincidente em infração média"
+  },
+  "TJSC-321702666448487012597576530624": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O motorista tinha conseguido a carteira definitiva mesmo com infração gravíssima no período de permissão. O tribunal mudou a decisão para seguir o STF e o STJ: infração administrativa também impede a carteira. Não é caso de suspensão.",
+   "trecho": "REFORMA DA SENTENÇA COM A DENEGAÇÃO DA SEGURANÇA"
+  },
+  "TJSC-321791906110677847085713330793": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Detran recorreu e perdeu. O endereço no cadastro estava certo, mas a carta voltou e o órgão passou direto ao edital. A suspensão é nula. Ter se defendido depois não corrige a falta do primeiro aviso.",
+   "trecho": "O comparecimento espontâneo e a apresentação de defesa, em fase posterior do procedimento, não convalidam a nulidade"
+  },
+  "TJSC-321790691069978004399570703773": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Infração gravíssima durante a permissão provisória impede a carteira definitiva. O Detran lançou o bloqueio cedo demais, com recurso pendente, mas depois o recurso foi negado e a discussão acabou. O motorista perdeu. Não é caso de suspensão.",
+   "trecho": "ainda que tenha ocorrido lançamento prematuro do impedimento enquanto pendente recurso administrativo já julgado"
+  },
+  "TJSC-321790179716900324793961566108": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A suspensão foi anulada. O motorista não foi avisado do resultado do recurso: a carta voltou, e não houve nova tentativa. Com isso, perdeu a chance de recorrer de novo. O próprio órgão reconheceu a falha.",
+   "trecho": "INEXISTÊNCIA DE NOVAS TENTATIVAS DE CIENTIFICAÇÃO OU DE COMPROVAÇÃO DO ESGOTAMENTO DOS MEIOS DE COMUNICAÇÃO"
+  },
+  "TJSC-321785250838755935798429749591": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O Detran recorreu e ganhou, em decisão provisória. O prazo de 360 dias criado em 2021 para avisar da punição não vale para infrações de antes da lei. As do caso eram de março de 2020 ou anteriores, e a suspensão voltou a valer.",
+   "trecho": "A INFRAÇÃO MAIS RECENTE QUE EMBASOU O PSS SE DEU EM MARÇO DE 2020, ANTES DA ENTRADA EM VIGOR DA LEI N. 14.229/2021"
+  },
+  "TJSC-321785336393974627167043127391": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A motorista ganhou e a suspensão foi anulada. O endereço dela estava certo, mas outra pessoa, um operador, mudou o cadastro. Ela não foi avisada do processo, e o Detran publicou o edital sem esgotar as tentativas.",
+   "trecho": "ENDEREÇO ALTERADO NO RENACH POR OPERADOR TERCEIRO"
+  },
+  "TJSC-321722445446561364751521524685": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O motorista com permissão provisória ganhou uma decisão provisória, em julho de 2024. A infração foi como dono da moto, dirigida por outra pessoa com carteira vencida. Para essa câmara, isso não impede a carteira definitiva. Não é caso de suspensão.",
+   "trecho": "PRATICADAS NA QUALIDADE DE PROPRIETÁRIO DO VEÍCULO, E NÃO DE CONDUTOR, NÃO TÊM O CONDÃO DE IMPEDIR A CONCESSÃO DA HABILITAÇÃO DEFINITIVA"
+  },
+  "TJSC-321774459084724327505630901456": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O motorista conseguiu parar a suspensão, em decisão provisória. O Detran mandou uma só carta, devolvida como “não procurado”, e publicou logo o edital. Esse tipo de aviso é exceção e exige antes esgotar as tentativas.",
+   "trecho": "SEM DEMONSTRAÇÃO DE DILIGÊNCIAS MÍNIMAS PARA ASSEGURAR A CIÊNCIA EFETIVA"
+  },
+  "TJSC-321797609337325004870043050281": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista perdeu. Precisar da carteira para trabalhar não anula punição aplicada do jeito certo. O processo começou antes de cinco anos e não ficou parado mais de três, e o carro ser de outra pessoa não o livra.",
+   "trecho": "A necessidade da habilitação para o exercício de atividade profissional não constitui causa legal autônoma para afastar penalidade de trânsito"
+  },
+  "TJSC-321797451062194358384129541185": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista perdeu. A carta foi para o endereço do cadastro e voltou como “não procurado”, depois de três tentativas e do prazo para buscar na agência. O aviso valeu, e o processo começou antes de cinco anos.",
+   "trecho": "devolvida com a anotação \"não procurado\", após três tentativas de entrega e o decurso do prazo para retirada do objeto na agência"
+  },
+  "TJDFT-77f9c8c1-5d28-4b86-b2ef-bfee12509479": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista dirigiu durante a suspensão e teve a carteira cassada. Faltou avisá-lo do resultado de um recurso, mas isso só reabriu o prazo para recorrer. A cassação não foi anulada, e o prazo para punir não acabou.",
+   "trecho": "determinando a reabertura do prazo recursal à instância superior, sem anular o ato de cassação nem o procedimento desde a origem"
+  },
+  "TJDFT-8f1f99cc-cec0-46dc-a8c4-ca7d81ce09f4": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Um motorista com carteira provisória dizia que a mãe dirigia na hora da infração. Dá para discutir isso na Justiça mesmo fora do prazo, mas é preciso prova forte. Só a declaração dos dois não bastou. O caso é de pontos na carteira, não de suspensão.",
+   "trecho": "a mera declaração das partes, desacompanhada de outros elementos probatórios, é insuficiente"
+  },
+  "TJDFT-914b87b3-4fc0-4d85-be15-bcec6cd6313a": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A motorista recusou o bafômetro em 2019 e queria anular a suspensão pelo prazo. Perdeu: as leis de 2020 e 2021 não valem para infração anterior, e os prazos ficaram parados na pandemia de Covid-19.",
+   "trecho": "os prazos e procedimentos do Sistema Nacional de Trânsito permaneceram suspensos entre 1º/07/2020 e 3/1/2022 em razão da pandemia Covid-19"
+  },
+  "TJDFT-4c75dfdf-608f-4f05-8254-777e721818b4": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista recusou o bafômetro e queria anular a suspensão. Perdeu: o aviso tinha uma falha de forma, mas ele se defendeu mesmo assim, sem prejuízo. O prazo para punir também não tinha acabado.",
+   "trecho": "apresenta defesa-prévia sem qualquer prejuízo ao exercitamento do amplo direito de defesa que o assiste"
+  },
+  "TJDFT-6e7ee75c-427c-4a9a-9452-3163bdeb20ec": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Carteira cassada por infrações durante a suspensão. O motorista dizia que eram de outras pessoas e que o prazo passou. A cassação ficou: os prazos pararam na pandemia. A sentença só tirou dele duas das infrações.",
+   "trecho": "houve suspensão da contagem entre 01/07/2020 e 03/01/2022, em razão da pandemia de COVID-19"
+  },
+  "TJDFT-818abc4d-843f-4812-927d-933216b047dc": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Motorista autuado por dirigir depois de beber apontou dúvida na data escrita à mão e perda de prazo. Perdeu: assinou o auto na hora, e o papel do bafômetro mostrava a data certa. O processo cumpriu os prazos.",
+   "trecho": "o anexo do laudo relativo ao teste do etilômetro realizado deixa cristalina a data do fato"
+  },
+  "TJDFT-83377c42-f241-4163-99d4-0d3c1b92684f": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista recusou o bafômetro e perdeu. Não é preciso descrever sinais de embriaguez nem motivo especial para a abordagem. A suspensão de 12 meses está na lei, e o STF já a considerou válida (Tema 1.079).",
+   "trecho": "Não é necessária a presença de justa causa, a descrição do estado físico e mental do condutor"
+  },
+  "TJDFT-bd69bd56-2ecb-48e0-a2a1-1fd512722686": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A motorista cometeu infração então grave durante a permissão, em 2011, e ficou sem a carteira definitiva. A lei depois tornou a infração média, mas a mudança não vale para trás. Ela perdeu. Não é caso de suspensão.",
+   "trecho": "considerando que a infração, ao tempo em que foi cometida, era de natureza grave, não é possível a emissão da CNH definitiva da autora"
+  },
+  "TJDFT-70a7a001-2498-42a4-b35d-6707d768f502": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O motorista recusou o bafômetro em 2016, mas a suspensão foi anulada: o processo ficou parado mais de três anos, entre 2016 e 2019. As falhas que ele apontava nos avisos não foram reconhecidas.",
+   "trecho": "Considerando que houve a paralisação do feito por período superior a três anos, resta configurada a prescrição intercorrente"
+  },
+  "TJDFT-e1f9a07b-a557-44d2-86a5-e66a74da6f14": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Multas por velocidade caíram no nome da dona do carro, mas quem dirigia era o marido. Mesmo fora do prazo, a Justiça passou os pontos para ele: havia seguro com ele como principal motorista e a confissão dele. O caso é de pontos, não de suspensão.",
+   "trecho": "A preclusão do prazo administrativo para indicação do condutor infrator não afasta a possibilidade de análise judicial da matéria"
+  },
+  "TJDFT-701b541b-07a1-46c9-9e99-6e01501fa73c": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O órgão de trânsito ganhou, e a suspensão voltou a valer. A infração era de 2016, e o prazo criado em 2021 não se aplica. O motorista reclamava dos avisos, mas recorreu duas vezes, o que mostra que sabia do processo.",
+   "trecho": "inexistindo demonstração de prejuízo concreto decorrente da alegada irregularidade notificatória"
+  },
+  "TJDFT-4a10c4bd-dee8-4413-b1a4-d9925d9965c0": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista recusou o bafômetro e disse que tinha pontos na boca, por tratamento no dentista. Perdeu: o atestado só recomendava repouso e não dizia que ele não podia soprar. A recusa, sozinha, já é infração.",
+   "trecho": "não indicando qual o tratamento efetivamente realizado ou a impossibilidade de assoprar"
+  }
+ },
+ "resumo": {
+  "frase": "Quando o motorista não foi avisado do jeito certo ou quando acabou o prazo para punir. Nos casos lidos, não bastou dizer que precisa da carteira para trabalhar, que recusou o bafômetro sem ter bebido ou que outra pessoa dirigia, sem provar.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Aviso que não chegou",
+    "texto": "São dois avisos, o da infração e o da punição, e publicar edital é exceção [TJSC-321774459084724327505630901456]. O TJSC anulou suspensões em que a carta voltou e o Detran foi direto ao edital [TJSC-321793397958017722951433387704], mesmo com o endereço certo no cadastro [TJSC-321791906110677847085713330793], ou em que não avisou do resultado do recurso [TJSC-321790179716900324793961566108]. Já o aviso valeu quando o endereço errado foi dado pelo próprio motorista [TJSC-321742929924729004799454968781] e quando houve três tentativas de entrega e prazo para buscar a carta [TJSC-321797451062194358384129541185]."
+   },
+   {
+    "titulo": "Prazo para punir",
+    "texto": "O processo de suspensão tem de começar em até cinco anos da infração [TJSC-321789764002349951871518732698], e a punição também pode cair se ele ficar parado por mais de três anos, o que não aconteceu no caso lido [TJSC-321797609337325004870043050281]. Há ainda um prazo para enviar o aviso da punição. Em outubro de 2026, o STJ decidiu que ele conta do fim do processo aberto para suspender ou cassar, e não da multa [STJ-1497135] [STJ-1497136]."
+   },
+   {
+    "titulo": "Infrações antigas",
+    "texto": "O prazo para enviar o aviso da punição foi criado por leis de 2020 e 2021. Duas câmaras do TJSC disseram que ele não vale para infração anterior a elas [TJSC-321785250838755935798429749591] [TJSC-321789764002349951871518732698]. Em julho de 2026, antes da tese do STJ, outra decisão aplicou o prazo a um processo que já estava em curso e anulou a suspensão, porque o aviso passou dos 180 dias [TJSC-321788203103239253376906186413]."
+   },
+   {
+    "titulo": "Recusar o bafômetro",
+    "texto": "A recusa, sozinha, já é infração e leva à suspensão, mesmo sem sinal de bebida. É o que dizem o STJ [STJ-000832367] [STJ-000848676] e o TJSC [TJSC-321789764002349951871518732698]. O STF decidiu, no Tema 1079, que essa punição não contraria a Constituição."
+   },
+   {
+    "titulo": "Permissão provisória",
+    "texto": "Aqui não se trata de suspensão: quem comete infração grave ou gravíssima no período da permissão fica sem a carteira definitiva, mesmo que a infração seja só administrativa, como a de não registrar o carro no prazo [STJ-000839595] ou a de película proibida [TJSC-321756502167629852362612709789]. O TJSC repetiu isso em 2026 [TJSC-321776277464361698966992833820]. Uma decisão provisória de julho de 2024 foi em sentido contrário, para infração cometida como dono do veículo, e não como motorista [TJSC-321722445446561364751521524685]."
+   },
+   {
+    "titulo": "Argumentos que não bastaram",
+    "texto": "Precisar da carteira para trabalhar não anula a punição [TJSC-321797609337325004870043050281]. Dizer que outra pessoa dirigia exige prova: sem ela, o STJ manteve a cassação de quem teve infração registrada durante a suspensão [STJ-000808812]. Em outro caso, pesou contra o motorista ter pagado penalidades, sinal de que sabia das infrações [STJ-1484335]."
+   }
+  ],
+  "favor": [
+   "TJSC-321793397958017722951433387704",
+   "TJSC-321791906110677847085713330793",
+   "TJSC-321785336393974627167043127391",
+   "TJSC-321790179716900324793961566108",
+   "TJSC-321788203103239253376906186413"
+  ],
+  "contra": [
+   "STJ-1497135",
+   "STJ-000832367",
+   "STJ-000808812",
+   "TJSC-321742929924729004799454968781",
+   "TJSC-321797609337325004870043050281"
+  ],
+  "tribunais": {
+   "STJ": "Nos casos lidos, não anulou nenhuma punição. O prazo para avisar da suspensão ou da cassação conta do fim do processo aberto para isso [STJ-1497135]. Recusar o bafômetro já basta para punir [STJ-000832367]. Infração grave na permissão provisória impede a carteira definitiva, mesmo que seja só administrativa [STJ-000839595]. E dizer que outro dirigia exige prova [STJ-000808812].",
+   "TJSC": "Anula quando o Detran publica edital sem antes tentar de verdade avisar o motorista [TJSC-321793397958017722951433387704] [TJSC-321791906110677847085713330793]. Mantém quando o endereço errado foi dado pelo próprio motorista [TJSC-321742929924729004799454968781]. Sobre bafômetro e contagem do prazo [TJSC-321789764002349951871518732698] e sobre permissão provisória [TJSC-321776277464361698966992833820], segue a mesma linha do STJ.",
+   "relacao": "igual",
+   "comparacao": "Aplicam a mesma regra na recusa do bafômetro, na permissão provisória e na contagem do prazo; uma decisão do TJSC de julho de 2024 destoou na permissão provisória, mas as de 2025 e 2026 seguem o STJ. As falhas no aviso por edital só aparecem nos casos lidos do TJSC."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Anulou a suspensão quando o processo ficou parado por mais de três anos [TJDFT-70a7a001-2498-42a4-b35d-6707d768f502] e passou os pontos ao marido que provou ser o motorista [TJDFT-e1f9a07b-a557-44d2-86a5-e66a74da6f14]. Manteve a punição na recusa do bafômetro [TJDFT-83377c42-f241-4163-99d4-0d3c1b92684f] e quando o motorista reclamava do aviso, mas tinha se defendido no processo [TJDFT-701b541b-07a1-46c9-9e99-6e01501fa73c] [TJDFT-4c75dfdf-608f-4f05-8254-777e721818b4].",
+    "relacao": "parte",
+    "comparacao": "A diferença está na falha do aviso: no TJDFT, quem se defendeu no processo não conseguiu anular a punição; uma câmara do TJSC decidiu que se defender depois não corrige a falta do primeiro aviso."
+   }
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "TJDFT": {
+    "total": 456,
+    "placar": {
+     "negou": 376,
+     "aceitou": 49,
+     "em_parte": 22,
+     "outro": 5,
+     "nao_conheceu": 4
+    }
+   },
+   "TJSC": {
+    "total": 128,
+    "placar": {
+     "negou": 70,
+     "aceitou": 31,
+     "nao_identificado": 16,
+     "em_parte": 5,
+     "outro": 6
+    }
+   },
+   "STJ": {
+    "total": 3,
+    "placar": {
+     "aceitou": 1,
+     "negou": 2
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 9,
+    "placar": {
+     "negou": 9
+    }
+   },
+   "TJSC": {
+    "total": 25,
+    "placar": {
+     "negou": 22,
+     "aceitou": 2,
+     "outro": 1
+    }
+   },
+   "TJDFT": {
+    "total": 16,
+    "placar": {
+     "negou": 14,
+     "aceitou": 1,
+     "em_parte": 1
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 1079 do STF (repercussão geral)": "com tese",
+   "Súmula 434": "vigente",
+   "Tema 123": "com tese (2009-06-24)",
+   "Tema 124": "com tese (2009-06-24)",
+   "Tema 901": "com tese (2015-03-11)",
+   "Tema 965": "com tese (2018-02-28)"
+  }
+ }
+}

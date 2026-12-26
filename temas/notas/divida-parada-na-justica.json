@@ -1,0 +1,437 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-000833131": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A cobrança já tinha sido encerrada pelo tempo parado. A discussão era quem paga o advogado do devedor. O STJ decidiu que o credor não paga honorários nesse caso, porque foi a falta de pagamento que deu origem ao processo.",
+   "trecho": "é incabível, à luz do princípio da causalidade, a fixação de verba honorária em favor do executado"
+  },
+  "STJ-000899555": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor queria retomar a cobrança e perdeu. Procurar bens e não achar nada não suspende o prazo: é preciso bloquear ou penhorar algum bem do devedor. Rever o resto exigiria reexame de provas.",
+   "trecho": "diligências infrutíferas não suspendem o prazo da prescrição intercorrente, sendo necessária a efetiva constrição de bens do devedor"
+  },
+  "STJ-937748": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Cobrança iniciada quando valia o Código de Processo Civil de 1973. O devedor queria encerrar, mas a cobrança seguiu: além do tempo, é preciso mostrar que o credor ficou parado, e ele fez várias buscas de bens. O STJ não reexaminou esses fatos.",
+   "trecho": "mas também a comprovação da inércia ou desídia do exequente na condução do processo, quando da vigência do CPC/1973"
+  },
+  "STJ-000861270": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Discussão só sobre honorários depois do fim da cobrança. O devedor queria aumentar o valor e perdeu. Para sentenças posteriores a 26/8/2021, data da Lei 14.195/2021, não há mais condenação em custas e honorários.",
+   "trecho": "não cabe mais a condenação ao pagamento de custas e honorários de sucumbência"
+  },
+  "STJ-940375": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor recorreu e a cobrança foi encerrada. O prazo era de três anos e terminou em maio de 2018, sem nenhuma penhora. Para o STJ, só movimentar o processo com buscas que não acham nada não impede o encerramento.",
+   "trecho": "a promoção de diligências infrutíferas não tem o condão de suspender ou interromper o prazo prescricional, sob pena de tornar a dívida imprescritível"
+  },
+  "STJ-1489281": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor perdeu. São exigidos o tempo previsto em lei e a falta de providências dele. Buscas sem resultado não param o prazo, e não é preciso avisar o credor pessoalmente para que ele movimente o processo.",
+   "trecho": "É desnecessária a intimação pessoal do exequente para dar andamento ao processo como requisito para a prescrição intercorrente"
+  },
+  "STJ-1523229": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Cobrança já encerrada pelo tempo parado. O devedor queria honorários de 10% a 20% para o advogado dele. O STJ negou: nesse tipo de encerramento, o credor não é condenado a pagar honorários.",
+   "trecho": "afastando a condenação em honorários sucumbenciais contra o exequente e tornando incabível verba honorária em favor dos devedores"
+  },
+  "STJ-000900394": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A discussão era se o credor paga honorários quando a cobrança acaba pelo tempo parado. O STJ negou: pela Lei 14.195/2021, esse encerramento não gera despesas para nenhum dos lados.",
+   "trecho": "a extinção da execução por prescrição intercorrente não gera ônus para as partes"
+  },
+  "STJ-1439301": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor ficou parado além do prazo, contado desde setembro de 2014, e a cobrança foi encerrada. A regra de transição do código de 2015 não reabre o prazo, porque o processo não estava suspenso quando ele entrou em vigor. Não era preciso aviso pessoal.",
+   "trecho": "sendo vedada interpretação que viabilize o reinício ou a reabertura de prazo prescricional já consumado"
+  },
+  "STJ-953606": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Dívida de cédula de crédito bancário (título de empréstimo). O prazo de três anos começou um ano depois da suspensão do processo e acabou em fevereiro de 2023. Como as buscas não resultaram em penhora, a cobrança foi encerrada.",
+   "trecho": "as diligências realizadas pela exequente foram infrutíferas e não resultaram em penhora efetiva"
+  },
+  "STJ-1486105": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Cobrança iniciada em 2012. O devedor queria encerrar, mas houve penhora de veículos e a credora não ficou parada por cinco anos. O STJ disse ainda que a Lei 14.195/2021 não vale para trás. A cobrança continuou.",
+   "trecho": "A ocorrência de penhora de veículos, registrada no acórdão recorrido, configura constrição patrimonial efetiva"
+  },
+  "STJ-1448306": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cobrança ficou mais de cinco anos sem movimento útil, apesar de várias buscas sem resultado. O encerramento foi mantido: essas buscas não param o prazo, e o STJ não reexamina os fatos.",
+   "trecho": "mais de cinco anos de paralisação sem movimentação útil, apesar de diligências reiteradas e inócuas"
+  },
+  "STJ-957728": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A cobrança acabou porque o devedor ou os bens dele não foram achados. O credor recorreu e ganhou: ele não pode ser condenado a pagar honorários, porque quem deu causa ao processo foi o devedor, que não pagou.",
+   "trecho": "não afasta a aplicação do princípio da causalidade em desfavor do executado, que deu causa à instauração do processo ao não adimplir a obrigação"
+  },
+  "STJ-000919751": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O tribunal estadual tinha mantido a cobrança porque o credor movimentou o processo. O devedor recorreu e ganhou: vários pedidos de busca que não acharam nada não interrompem nem suspendem o prazo.",
+   "trecho": "a mera realização de variadas diligências requeridas pelo credor que se revelaram infrutíferas não constitui hipótese de interrupção ou suspensão"
+  },
+  "STJ-000831629": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Cobrança encerrada porque não se acharam bens. O credor conseguiu não pagar honorários ao advogado do devedor: quem não cumpriu a obrigação não pode se beneficiar disso.",
+   "trecho": "não pode o devedor se beneficiar do não-cumprimento de sua obrigação"
+  },
+  "STJ-928447": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discussão sobre quem arca com os honorários quando a cobrança acaba pelo tempo parado. Para o STJ, pesa a falta de pagamento do devedor, que deu causa ao processo, tenha o credor resistido ou não. Também foi retirada uma multa.",
+   "trecho": "É, sobretudo, o inadimplemento do devedor, responsável pela instauração do feito executório"
+  },
+  "STJ-1526963": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Cobrança de duplicatas contra os avalistas (quem garantiu a dívida), depois da falência da empresa devedora. A cobrança continuou, porque a credora agiu e não ficou parada. O STJ não reexaminou esses fatos nem decidiu se a falência suspende o prazo para o avalista.",
+   "trecho": "a inviabilidade da prescrição intercorrente quando a suspensão decorre de falência/recuperação judicial, registrou a diligência da exequente e a ausência de inércia"
+  },
+  "STJ-1527098": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Pedido de esclarecimento sobre uma decisão anterior, rejeitado. Discutia-se o aviso pelo sistema eletrônico e a data em que terminou a suspensão da cobrança. A ementa não diz se a cobrança foi encerrada.",
+   "trecho": "tomada como suficiente para encerrar a suspensão e iniciar a contagem do prazo"
+  },
+  "TJSC-321777570653625651793020421615": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A credora recorreu e a cobrança voltou a andar. Antes da Lei 14.195/2021, o prazo só começava com uma ordem de suspensão, que não houve. Pela lei nova, ele conta da primeira busca sem resultado, e os três anos ainda não tinham passado.",
+   "trecho": "TERMO INICIAL FIXADO NA CIÊNCIA DA PRIMEIRA TENTATIVA INFRUTÍFERA DE LOCALIZAÇÃO DE BENS"
+  },
+  "TJSC-321776281970722487086838983621": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O juiz tinha encerrado a cobrança achando que nada fora bloqueado. O tribunal viu que houve bloqueio de valores na conta dos devedores, o que interrompe o prazo. A cobrança voltou a andar.",
+   "trecho": "PEDIDO DE PENHORA COM A EFETIVA CONSTRIÇÃO DE VALORES NA CONTA DOS EXECUTADOS"
+  },
+  "TJSC-321783015714052819792754276133": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Dívida de cédula de crédito bancário, com prazo de três anos. A cobrança foi retomada: o processo ficou suspenso por menos de um ano, não foi arquivado, e o credor deu andamento dentro do prazo.",
+   "trecho": "EXEQUENTE QUE EFETIVAMENTE IMPULSIONOU O FEITO DENTRO DO LAPSO PRESCRICIONAL"
+  },
+  "TJSC-321785512320837481234549569938": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor queria encerrar a cobrança e perdeu. Repetir buscas sem resultado não basta, mas a credora fez um pedido com base em informação nova antes do fim do prazo. A suspensão de prazos da Lei 14.010/2020 também entrou na conta.",
+   "trecho": "o requerimento fundamentado em informação nova, apresentado antes do escoamento do prazo prescricional, afasta a caracterização da inércia da exequente"
+  },
+  "TJSC-321787835431539913330854055660": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor dizia que não ficou parado, pois pediu várias buscas de bens. Perdeu: buscas sem resultado não param o prazo, mesmo sem descuido dele. Ele foi avisado e ouvido antes do encerramento.",
+   "trecho": "A ausência de desídia subjetiva do credor não afasta, por si só, a prescrição intercorrente"
+  },
+  "TJSC-321784214661326802760849574095": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Dívida de cédula de crédito rural, com prazo de três anos. O processo ficou suspenso e depois parado por todo esse tempo, sem andamento útil da credora. O encerramento foi confirmado.",
+   "trecho": "PROCESSO PARALISADO DURANTE LAPSO PRESCRICIONAL. AUSENTE EFETIVO IMPULSO PELA EXEQUENTE"
+  },
+  "TJSC-321776258933275375826470084178": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O encerramento foi anulado. A suspensão tinha sido ordenada antes da Lei 14.195/2021, então a lei nova não valia. O juiz terá de contar o prazo pela regra antiga e ver se a credora ficou parada sem motivo ou se a demora foi da Justiça.",
+   "trecho": "NECESSIDADE, OUTROSSIM, DE AVALIAR SE HOUVE INÉRCIA INJUSTIFICADA DO CREDOR E AUSÊNCIA DE CULPA DO PODER JUDICIÁRIO"
+  },
+  "TJSC-321781202000522995622596138015": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor queria encerrar a cobrança, dizendo que o bloqueio de R$ 155,59 era pequeno demais para contar. Perdeu: qualquer bloqueio efetivo interrompe o prazo, e o efeito volta à data em que foi pedido.",
+   "trecho": "A efetiva constrição patrimonial, ainda que de valor reduzido, constitui ato executivo útil apto a interromper a prescrição intercorrente"
+  },
+  "TJSC-321795711956278388849080843863": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Dívida com prazo de 6 meses. Depois da Lei 14.195/2021, a primeira busca na conta não achou nada, e o prazo passou sem nenhum bloqueio. A cobrança foi encerrada, e o pedido para afastar os encargos do processo também foi negado.",
+   "trecho": "transcorreu o prazo legal sem qualquer constrição patrimonial efetiva"
+  },
+  "TJSC-321691700336388665917829620410": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor ficou sem agir por tempo maior que o prazo da dívida, e os devedores não tinham bens. O encerramento foi confirmado. O credor precisa ser ouvido antes, mas não é preciso aviso pessoal para dar andamento.",
+   "trecho": "INÉRCIA DO CREDOR EM DAR IMPULSO À EXECUÇÃO POR PRAZO SUPERIOR AO DE PRESCRIÇÃO DO TÍTULO EXECUTIVO"
+  },
+  "TJSC-321784214661326802760841698900": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Cobrança de cheque, que tem prazo de seis meses. O processo foi suspenso e ficou parado por mais tempo que isso, sem andamento útil da credora. O encerramento foi confirmado, pelas regras anteriores à lei de 2021.",
+   "trecho": "PRAZO PRESCRICIONAL DE SEIS MESES APLICÁVEL AO CASO"
+  },
+  "TJSC-321787248450576107876823697455": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Dívida de cédula de crédito bancário. O juiz tinha encerrado a cobrança, mas o tribunal a retomou: usou o prazo de cinco anos e viu que o credor deu andamento ao processo dentro dele.",
+   "trecho": "EVIDENCIADO O EFETIVO IMPULSIONAMENTO DO PROCESSO EXECUTIVO PELO CREDOR NO LAPSO PRESCRICIONAL"
+  },
+  "TJSC-321778614311177448951269085572": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O fim da cobrança não foi discutido, só os encargos. O banco ficou mais de dez anos sem nenhuma medida útil, por questões internas, embora conhecesse bens dos devedores. Por isso foi condenado a pagar honorários de 10% do valor da causa.",
+   "trecho": "PERMANECEU MAIS DE UMA DÉCADA SEM FORMULAR QUALQUER DILIGÊNCIA CONSTRITIVA ÚTIL"
+  },
+  "TJSC-321789750632919789299349254083": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O encerramento foi anulado. A cobrança começou antes da Lei 14.195/2021, nunca houve ordem de suspensão e a credora deu andamento normal. A lei nova não vale para trás. O juiz vai analisar de novo se houve abandono.",
+   "trecho": "AUSÊNCIA DE COMANDO DE SUSPENSÃO DO PROCESSO. EXECUÇÃO AJUIZADA ANTES DA ALTERAÇÃO LEGISLATIVA"
+  },
+  "TJSC-321784222139086404739527354600": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cobrança voltou a andar. Ela começou antes da Lei 14.195/2021, não houve ordem de suspensão e a credora movimentou o processo. A lei nova não foi aplicada, e o juiz terá de examinar de novo se ela ficou parada sem motivo.",
+   "trecho": "CREDORA/EXEQUENTE QUE PROMOVEU O REGULAR PROSSEGUIMENTO DO FEITO"
+  },
+  "TJSC-321776464324413848645942090882": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Dívida de cédula de crédito bancário, com prazo de três anos. O juiz tinha encerrado a cobrança, mas o tribunal a retomou, porque o credor deu andamento efetivo ao processo dentro desse prazo.",
+   "trecho": "EVIDENCIADO O EFETIVO IMPULSIONAMENTO DO PROCESSO EXECUTIVO PELO CREDOR NO LAPSO PRESCRICIONAL. INOCORRÊNCIA DA PRESCRIÇÃO"
+  },
+  "TJSC-321797591080673434494395685760": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Dívida de serviços educacionais, com prazo de cinco anos. O devedor queria encerrar e perdeu: a credora se manifestou durante a suspensão e depois houve bloqueio de dinheiro, que pagou parte da dívida antes do fim do prazo.",
+   "trecho": "AUSÊNCIA DE TRANSCURSO INTEGRAL DO PRAZO PRESCRICIONAL ANTES DA MEDIDA CONSTRITIVA"
+  },
+  "TJSC-321797630292295406863998170250": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O prazo de cinco anos começou depois de um ano de suspensão e acabou sem nenhum bloqueio de bens. Uma segunda suspensão não reabriu a contagem. A credora foi ouvida antes, e a cobrança foi encerrada.",
+   "trecho": "A nova suspensão processual não reabriu o prazo anual nem deslocou o termo inicial da prescrição"
+  },
+  "TJDFT-88d76621-b881-4e4c-b1e3-19bb1250fcdb": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O juiz encerrou a cobrança cedo demais. O ano de suspensão não entra na conta: depois dele tinham passado pouco mais de 4 anos, e o prazo era de cinco. O processo voltou a andar.",
+   "trecho": "O período de suspensão legal da execução não integra a contagem do prazo prescricional intercorrente"
+  },
+  "TJDFT-a9bd8d97-6836-491a-94d3-c138024088e8": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Dívida de cédula de crédito bancário, com prazo de três anos. A credora ficou parada, e a cobrança foi encerrada. Os avisos feitos pelo portal eletrônico do tribunal valem como pessoais.",
+   "trecho": "exige a paralisação do curso do processo de execução por inércia do credor"
+  },
+  "TJDFT-4e3df7b7-951c-4ac5-88bd-26f92c6c398c": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor dizia que não parou o processo nem foi avisado antes. Perdeu: para esta turma, não é preciso ouvi-lo antes de encerrar a cobrança e, neste caso, ele tinha sido avisado por meio do advogado.",
+   "trecho": "É desnecessária a prévia intimação do credor para se manifestar acerca da prescrição intercorrente"
+  },
+  "TJDFT-220f174b-bd5b-40cc-95d1-8f729b8384db": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor pediu esclarecimentos sobre a decisão que encerrou a cobrança. O pedido foi rejeitado: o tribunal já tinha explicado que buscas sem resultado não param o prazo e que as partes foram ouvidas antes.",
+   "trecho": "requerimentos para diligências infrutíferas não suspendem nem interrompem a prescrição intercorrente"
+  },
+  "TJDFT-62ce90cc-9d09-4437-accc-353d1b7d6e59": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Não foram achados bens do devedor, e a cobrança foi encerrada. O prazo é o mesmo da dívida e contou da primeira busca sem resultado. Honorários podem ser cobrados à parte.",
+   "trecho": "A prescrição intercorrente inicia-se após a ciência da primeira tentativa infrutífera de localização do devedor ou de bens penhoráveis"
+  },
+  "TJDFT-cc3e8c52-aa35-4e60-bbf1-3872cba1e6bc": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Dívida de cédula de crédito bancário. Terminado o ano de suspensão, passaram três anos sem nenhum bloqueio de bens. Os pedidos de busca do credor mostravam interesse, mas não pararam o prazo. A cobrança foi encerrada.",
+   "trecho": "diligências ou requerimentos sem resultado útil não interrompem o prazo prescricional, ainda que evidenciem interesse do credor"
+  },
+  "TJDFT-11b1d042-5c73-488c-87af-7e05df4de925": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Depois do ano de suspensão, passaram cinco anos sem medida útil para receber a dívida. Só movimentar o processo não basta. A cobrança foi encerrada, sem honorários, como prevê a Lei 14.195/2021.",
+   "trecho": "A mera movimentação processual, desacompanhada de atos efetivos de constrição patrimonial ou de impulso útil da execução"
+  },
+  "TJDFT-18a8127f-a9ec-4425-8dba-fee0dd6215c2": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Dívida de aluguel comercial, com prazo de três anos. Várias buscas não acharam bens, e a cobrança foi encerrada. Bastou ouvir o credor antes, sem aviso pessoal. A suspensão de prazos da Lei 14.010/2020 foi descontada.",
+   "trecho": "O reconhecimento da prescrição intercorrente prescinde de intimação pessoal do exequente, bastando sua prévia oitiva"
+  },
+  "TJDFT-a20fce54-d8cc-4669-9add-c156db87f3ab": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Resultado dividido. A cobrança acabou para as devedoras vivas, porque as buscas não acharam bens. Mas continuou contra o espólio (os bens deixados) de um devedor que morreu, já que o processo parou para incluir os sucessores.",
+   "trecho": "impedem o reconhecimento da prescrição intercorrente, no mesmo período, em relação ao respectivo espólio"
+  },
+  "TJDFT-a71bf22f-869a-446c-b2d0-2b03faec46da": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cobrança voltou a andar. A credora fez um pedido em 2020 que não foi examinado, e os avisos saíram sem o nome dos novos advogados. A demora foi da Justiça, não dela. Além disso, ela devia ter sido ouvida antes do encerramento.",
+   "trecho": "A prescrição intercorrente não se configura quando a paralisação do feito decorre de mora exclusiva do Poder Judiciário"
+  },
+  "TJDFT-621e1817-0722-4046-87e2-48c2c003986b": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cobrança de duplicatas, com prazo de três anos. O processo ficou suspenso enquanto se discutia a desconsideração da personalidade jurídica (cobrar dos sócios). Esse tempo não conta, então o prazo não tinha terminado e a cobrança continuou.",
+   "trecho": "Durante a sua tramitação, não corre o prazo da prescrição intercorrente, independentemente do resultado do incidente"
+  },
+  "TJDFT-bf33d6a2-5320-4079-a778-aa5b4724acb3": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O credor queria mais tempo para indicar bens. O tribunal negou, suspendeu a cobrança e disse que o prazo conta da primeira busca sem resultado. A cobrança não foi encerrada; isso será discutido depois.",
+   "trecho": "permanecendo possível a discussão da matéria por ocasião de eventual reconhecimento da prescrição"
+  }
+ },
+ "resumo": {
+  "frase": "Sim. Se o processo fica sem resultado útil até passar o prazo que a lei dá para cobrar aquela dívida, o juiz pode encerrá-lo: é a prescrição intercorrente. Nos casos lidos, buscas que não acham nada em geral não param esse prazo; bloquear ou penhorar algum bem, sim.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Quanto tempo precisa passar",
+    "texto": "Quando não se acham bens, o processo pode ficar suspenso por um ano, e depois corre o prazo da própria dívida [STJ-953606] [TJSC-321797630292295406863998170250]. Nos casos lidos, ele foi de seis meses para cheque [TJSC-321784214661326802760841698900] e de cinco anos para serviços educacionais [TJSC-321797591080673434494395685760]. Para cédula de crédito bancário (título de empréstimo), o STJ usou três anos [STJ-953606]. No TJSC, a mesma câmara usou três anos em abril de 2026 [TJSC-321776464324413848645942090882] e cinco em agosto [TJSC-321787248450576107876823697455]."
+   },
+   {
+    "titulo": "Buscar bens e não achar nada",
+    "texto": "Pedidos de busca sem resultado não param o prazo, no STJ [STJ-940375] [STJ-000919751] e no TJSC [TJSC-321787835431539913330854055660]. O que para é atingir de fato algum bem. O STJ considerou a penhora de veículos [STJ-1486105], e o TJSC aceitou até um bloqueio de R$ 155,59, com efeito desde a data do pedido [TJSC-321781202000522995622596138015]."
+   },
+   {
+    "titulo": "Quando o credor não ficou parado",
+    "texto": "Aqui as decisões variam. O STJ manteve uma cobrança iniciada pelas regras de 1973 porque o tribunal estadual viu que o credor fez várias buscas [STJ-937748]; em outra, também pelas regras de 1973, buscas inúteis não evitaram o fim [STJ-1448306]. No TJSC, um pedido baseado em informação nova salvou a cobrança [TJSC-321785512320837481234549569938]. Já outra decisão disse que o credor pode perder mesmo sem ter sido descuidado [TJSC-321787835431539913330854055660]."
+   },
+   {
+    "titulo": "O credor precisa ser avisado?",
+    "texto": "Antes de encerrar, o juiz deve ouvir o credor sobre a prescrição, segundo o TJSC [TJSC-321691700336388665917829620410] [TJSC-321787835431539913330854055660]. Mas não é preciso avisá-lo pessoalmente para que ele dê andamento ao processo, no STJ [STJ-1489281] [STJ-1439301] e no TJSC [TJSC-321797630292295406863998170250]."
+   },
+   {
+    "titulo": "A lei de 2021",
+    "texto": "A Lei 14.195/2021 mudou o começo da contagem: ela parte da primeira busca sem resultado [TJSC-321777570653625651793020421615]. Ela não vale para trás, segundo o STJ [STJ-1486105] e o TJSC [TJSC-321776258933275375826470084178]. No TJSC, falta acordo sobre processos antigos que nunca foram suspensos: uma câmara não aplicou a lei nova [TJSC-321789750632919789299349254083], e outra disse que ela alcança as buscas sem resultado feitas depois dela [TJSC-321797630292295406863998170250]."
+   },
+   {
+    "titulo": "Quem paga os honorários no fim",
+    "texto": "No STJ, o credor não paga o advogado do devedor quando a cobrança acaba assim, porque foi a falta de pagamento que gerou o processo [STJ-1523229] [STJ-957728]. Para sentenças posteriores a 26/8/2021, não há condenação em custas nem honorários [STJ-000861270]. O TJSC decidiu diferente em um caso com sentença anterior à lei: condenou um banco a pagar 10%, porque ele ficou mais de dez anos parado conhecendo bens dos devedores [TJSC-321778614311177448951269085572]."
+   }
+  ],
+  "favor": [
+   "STJ-940375",
+   "STJ-000919751",
+   "STJ-953606",
+   "STJ-1439301",
+   "TJSC-321787835431539913330854055660",
+   "TJSC-321797630292295406863998170250"
+  ],
+  "contra": [
+   "STJ-1486105",
+   "STJ-937748",
+   "TJSC-321781202000522995622596138015",
+   "TJSC-321785512320837481234549569938",
+   "TJSC-321776281970722487086838983621",
+   "TJSC-321783015714052819792754276133"
+  ],
+  "tribunais": {
+   "STJ": "Encerra a cobrança quando o prazo da dívida passa sem resultado útil. Buscas que não acham bens não param a contagem [STJ-940375] [STJ-000919751]; a penhora de veículos afastou o encerramento [STJ-1486105]. Não exige avisar o credor pessoalmente [STJ-1489281]. No fim, o credor não paga honorários ao advogado do devedor [STJ-1523229].",
+   "TJSC": "Também encerra, e buscas sem resultado não param o prazo [TJSC-321787835431539913330854055660]. A cobrança segue se houve bloqueio, mesmo pequeno [TJSC-321781202000522995622596138015], ou pedido baseado em informação nova [TJSC-321785512320837481234549569938]. Já condenou em honorários um banco que ficou parado mais de dez anos [TJSC-321778614311177448951269085572] e negou a outro credor o pedido para afastar os encargos [TJSC-321795711956278388849080843863].",
+   "relacao": "parte",
+   "comparacao": "Os dois encerram a cobrança quando o prazo passa sem resultado útil. A diferença lida está nos honorários: o STJ não os cobra do credor, porque foi o devedor que não pagou; o TJSC, em maio de 2026, cobrou de um banco que ficou parado mais de dez anos conhecendo bens dos devedores."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Conta o prazo da dívida depois de um ano de suspensão [TJDFT-88d76621-b881-4e4c-b1e3-19bb1250fcdb], e buscas sem resultado não o param [TJDFT-cc3e8c52-aa35-4e60-bbf1-3872cba1e6bc]. A cobrança continuou quando a demora foi da própria Justiça [TJDFT-a71bf22f-869a-446c-b2d0-2b03faec46da]. Sobre ouvir o credor antes de encerrar, uma turma exigiu [TJDFT-a71bf22f-869a-446c-b2d0-2b03faec46da] e outra disse que não é preciso [TJDFT-4e3df7b7-951c-4ac5-88bd-26f92c6c398c].",
+    "relacao": "parte",
+    "comparacao": "A regra do prazo é a mesma. A diferença lida está no aviso: nos casos do TJSC, o credor deve ser ouvido antes do encerramento; em julho de 2025, uma turma do TJDFT disse que isso não é necessário."
+   }
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-18",
+  "tribunais": {
+   "STJ": {
+    "total": 331,
+    "placar": {
+     "nao_conheceu": 86,
+     "aceitou": 40,
+     "negou": 177,
+     "em_parte": 23,
+     "outro": 5
+    }
+   },
+   "TJDFT": {
+    "total": 1856,
+    "placar": {
+     "aceitou": 456,
+     "negou": 1324,
+     "em_parte": 51,
+     "outro": 22,
+     "nao_conheceu": 2,
+     "nao_identificado": 1
+    }
+   },
+   "TJSC": {
+    "total": 3029,
+    "placar": {
+     "aceitou": 1008,
+     "negou": 1650,
+     "em_parte": 219,
+     "outro": 72,
+     "nao_identificado": 42,
+     "nao_conheceu": 38
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 308,
+    "placar": {
+     "negou": 280,
+     "aceitou": 13,
+     "outro": 3,
+     "em_parte": 8,
+     "nao_conheceu": 4
+    }
+   },
+   "TJDFT": {
+    "total": 186,
+    "placar": {
+     "negou": 164,
+     "aceitou": 8,
+     "em_parte": 10,
+     "outro": 4
+    }
+   },
+   "TJSC": {
+    "total": 412,
+    "placar": {
+     "negou": 330,
+     "em_parte": 9,
+     "aceitou": 32,
+     "outro": 31,
+     "nao_conheceu": 7,
+     "nao_identificado": 3
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 100": "com tese (2009-05-27)",
+   "Tema 134": "com tese (2009-06-10)",
+   "Tema 179": "com tese (2009-12-09)",
+   "Tema 328": "com tese (2010-03-24)",
+   "Tema 566": "com tese (2018-09-12)",
+   "Tema 567": "com tese (2018-09-12)",
+   "Tema 568": "com tese (2018-09-12)",
+   "Tema 569": "com tese (2018-09-12)",
+   "Tema 570": "com tese (2018-09-12)",
+   "Tema 571": "com tese (2018-09-12)",
+   "Tema 1229": "com tese (2024-10-09)",
+   "Tema 1253": "com tese (2024-08-14)",
+   "Tema 1293": "com tese (2025-03-12)",
+   "Tema 1294": "com tese (2025-12-10)"
+  }
+ }
+}
