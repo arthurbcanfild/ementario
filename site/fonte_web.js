@@ -1,10 +1,13 @@
 // Lê pedaços dos arquivos do índice pela internet (cabeçalho Range). Endereço completo é de tribunal guardado em outro site de dados.
-export function fonteWeb(raiz) {
+export function fonteWeb(raiz, espera = 5000) {
   const inteiros = new Map(), endereco = (n) => (/^https?:/.test(n) ? n : raiz + n);
   const pegar = async (url, op) => {
+    // A hospedagem às vezes deixa um pedido parado por mais de 40 s. Sem resposta em 5 s (depois 10 s), larga e pede de novo.
     for (let i = 0; ; i++) {
-      try { const r = await fetch(url, op); if (r.ok) return r; throw new Error(`HTTP ${r.status}`); }
-      catch (e) { if (i === 2) throw e; await new Promise((k) => setTimeout(k, 400 * 2 ** i)); }
+      const corte = new AbortController(), relogio = i < 2 ? setTimeout(() => corte.abort(), espera * (i + 1)) : 0;
+      try { const r = await fetch(url, { ...op, signal: corte.signal }); if (r.ok) return r; throw new Error(`HTTP ${r.status}`); }
+      catch (e) { if (i === 2) throw e; if (!corte.signal.aborted) await new Promise((k) => setTimeout(k, 400 * 2 ** i)); }
+      finally { clearTimeout(relogio); }
     }
   };
   return {

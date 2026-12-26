@@ -129,6 +129,13 @@ test("tribunal dividido por ano, com uma parte em outro endereço, responde igua
     }
   } finally { perto.close(); fora.close(); }
 });
+test("pedido parado é largado e feito de novo", async () => {
+  const { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http");
+  let n = 0; const s = http.createServer((q, r) => { if (n++ < 2) return; r.writeHead(206); r.end("abc"); }); // os dois primeiros ficam sem resposta
+  await new Promise((k) => s.listen(0, "127.0.0.1", k));
+  try { assert.equal(new TextDecoder().decode(await fonteWeb(`http://127.0.0.1:${s.address().port}/`, 60).ler("x.bin", 0, 3)), "abc"); assert.equal(n, 3); } finally { s.closeAllConnections(); s.close(); }
+});
+
 test("tribunal que não abre sozinho só entra na pesquisa quando escolhido", async () => {
   const f = fonteLocal(path.join(pasta, "ind")), c = structuredClone(await f.json("cobertura.json")); c.tribunais.find((t) => t.sigla === "TJXX").padrao = false;
   const d = new Buscador({ ...f, json: async (n, ...r) => (n === "cobertura.json" ? c : f.json(n, ...r)) });

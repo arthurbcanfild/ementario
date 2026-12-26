@@ -47,6 +47,13 @@ class Nomes(unittest.TestCase):
         self.esconde("pedido de extensão de Franco João Pedro da Silva", "Franco", "Silva")
         self.esconde("CPF 123.456.789-09 e fulano@exemplo.com, tel. (48) 99999-1234", "123.456", "fulano@", "99999")
 
+    def test_papel_antes_do_nome_em_maiusculas(self):
+        for t in ("RECURSO DE REVISTA INTERPOSTO PELO RECLAMANTE ROBERTO JUNIOR FICTONI DA SILVA. HORAS EXTRAS.", "AGRAVO INTERPOSTO PELA PARTE EXECUTADA MARTA MARIA FICTONI. EXECUÇÃO.",
+                  "RECURSO INTERPOSTO PELO ESPÓLIO DE JOÃO PEREIRA FICTONI. VÍNCULO."):
+            self.assertNotIn("FICTONI", J.esconder(t))
+        for t in ("RECURSO INTERPOSTO PELO RECLAMADO MUNICÍPIO DE SÃO JOAQUIM DA BARRA. TERCEIRIZAÇÃO.", "RECURSO INTERPOSTO PELA RECLAMADA. HORAS EXTRAS.", "RECURSO INTERPOSTO PELA RECLAMADA FUNDAÇÃO OSWALDO CRUZ. HORAS EXTRAS."):
+            self.assertEqual(J.esconder(t), t)
+
     def test_sobrenome_pessoa(self):
         for t in ("Agravo interposto por Marcelo Pessoa Fictoni contra decisão.", "Denúncia oferecida contra Maria Pessoa de Fictoni em relação aos crimes."):
             self.assertNotIn("Fictoni", R.esconder_pessoas(t))

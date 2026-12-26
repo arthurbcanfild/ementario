@@ -274,6 +274,9 @@ _MANTER = re.compile("|".join((
 # "RECURSO INTERPOSTO PELA CASA BANCÁRIA": em maiúsculas, só é nome se tiver um prenome ou duas palavras que não são comuns
 _MES_MAIUSC = {"ABRIL", "MARCO", "MARCOS"}
 _PELA_MAIUSC = re.compile(r"\b(?:INTERPOST|OPOST|IMPETRAD|AJUIZAD|PROPOST)\w+ (?:POR|PEL[OA]) (" + regras._NOME + r")")
+# "INTERPOSTO PELO RECLAMANTE FULANO DE TAL": o papel vem antes do nome
+_PAPEL_ANTES = re.compile(r"(?:(?:PARTE|PRIMEIR[OA]|SEGUND[OA]|TERCEIR[OA]|QUART[OA]|RECLAMANTES?|RECLAMAD[OA]S?|EXEQUENTES?|EXECUTAD[OA]S?|AUTOR(?:A|ES|AS)?|R[ÉE]US?|R[ÉE]S?|S[ÓO]CI[OA]S?|INTERESSAD[OA]S?"
+                          r"|EMBARGANTES?|EMBARGAD[OA]S?|AGRAVANTES?|AGRAVAD[OA]S?|RECORRENTES?|RECORRID[OA]S?|APELANTES?|APELAD[OA]S?|LITISCONSORTES?|IMPETRANTES?|SUSCITANTES?|DEMANDANTES?|DEMANDAD[OA]S?|SEGURAD[OA]S?|ESP[ÓO]LIO)(?: D[EOA])?,? )+")
 _SOBRA_MAIUSC = re.compile(r"\b((?:DE|DA|DO|POR|E|A|AO) )([A-ZÀ-Ü]{3,}) \[nome omitido\]")
 _SO_PRENOME = re.compile(r"\b((?:ACUSAD|DENUNCIAD|CONDENAD|SENTENCIAD|APENAD)[OA]S? |(?:COR)?R[ÉE]US? |(?:APELANTE|AGRAVANTE|EMBARGANTE|RECORRENTE|PACIENTE|V[ÍI]TIMA|TESTEMUNHA)S? |\[nome omitido\](?:,| E) )([A-ZÀ-Ü]{3,})(?=[ .,;)]|$)")
 _SOBRA_NAO = re.compile(r"PARTE|RECLAMO|APELO|DEMANDA\w*|ACIONA\w*|INTERES\w*|SUPLIC\w*|INSURG\w*|CASAL|IRM\w*|FILH\w*|V[ÍI]TIMA\w*|TESTEMUNHA\w*|SEGURAD\w*")
@@ -288,6 +291,9 @@ def esconder(texto):
         return f"\ue000{len(guarda) - 1}\ue001"
 
     def pela(m):
+        resto = _PAPEL_ANTES.sub("", m.group(1), count=1) if _PAPEL_ANTES.match(m.group(1)) else ""
+        if resto and sem_acento(resto.split()[0]).lower().strip(".,") in regras._PRENOMES:
+            return m.group(0)  # é gente: as regras de nome cuidam do resto
         so = regras.so_o_nome(m.group(1))
         tem = any(sem_acento(p).lower() in regras._PRENOMES for p in so.split()) or " " in so and not so.endswith(" S.") and not regras._NAO_NOME.search(so) and not _LUGAR.search(so)
         return m.group(0) if not m.group(1).isupper() or tem else tirar(m)
