@@ -555,6 +555,17 @@ class Superiores(unittest.TestCase):
         self.assertNotIn("Sirlene", tjba.esconder(t, "")[0])
         self.assertIn("Sirlene", tjba.esconder(t.replace("Estupro de vulnerável", "Cobrança"), "")[0])
 
+    def test_tjba_cabecalho_dentro_da_ementa(self):
+        """O cabeçalho de um processo, colado na ementa, não mostra o nome das pessoas; empresa, órgão e tese ficam."""
+        t = "PROCESSO Nº: 1 RECORRENTE: ZULEIDE FICTONI PRADO RECORRIDA: COELBA COMPANHIA DE ELETRICIDADE RELATORA: JUÍZA MARIA RELATORA EMENTA: CONSUMIDOR. Zuleide Fictoni Prado pagou."
+        r = tjba.esconder(t, None, "Consumidor")[0]
+        self.assertNotIn("FICTONI", r.upper()); self.assertIn("RECORRIDA: COELBA COMPANHIA DE ELETRICIDADE", r); self.assertIn("MARIA RELATORA", r)
+        self.assertNotIn("YADNE", tjba.esconder("APELANTE: YADNE [nome omitido] ADVOGADO: [nome omitido] EMENTA: APELAÇÃO.", None, "Civil")[0])
+        for t in ("1º APELANTE: PLEITO DE ABSOLVIÇÃO POR FALTA DE PROVAS – IMPOSSIBILIDADE – PROVA FIRME DA AUTORIA E DA MATERIALIDADE, COM CONFISSÃO E TESTEMUNHAS OUVIDAS EM JUÍZO. 2º APELANTE: REDUÇÃO DA PENA.",
+                  "1ª APELANTE: RECONHECIMENTO DA ATENUANTE 2º APELANTE: REDUÇÃO DA PENA.", "RECORRENTE: CLARO S/A RECORRIDO: BANCO X EMENTA: CONSUMIDOR.",
+                  "APELANTE: MUNICÍPIO DE BOA VISTA APELADO: BANCO DO BRASIL S.A. EMENTA: APELAÇÃO CÍVEL."):
+            self.assertEqual(tjba.esconder(t, None, "Consumidor")[0], t)
+
     def test_tjba_mais_de_dez_mil(self):
         """Passou do que o site entrega por busca: divide o período e confere a soma."""
         from datetime import date, timedelta

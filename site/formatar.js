@@ -7,12 +7,14 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.char
 // Cada tema tem a própria página, feita na montagem
 export const paginaTema = (slug) => `tema-${slug}.html`;
 export const processoBr = (p) => p.replace(/ (\d{4,8})$/, (_, n) => " " + Number(n).toLocaleString("pt-BR"));
-const RELATOR = { STJ: "Rel. Min.", STF: "Rel. Min.", TST: "Rel. Min.", TJSC: "Rel. Des.", TJDFT: "Rel. Des.", TJPR: "Rel. Des.", TRF2: "Rel. Des. Fed.", TRF4: "Rel. Des. Fed.", TRF6: "Rel. Des. Fed." };
+const RELATOR = { STJ: "Rel. Min.", STF: "Rel. Min.", TST: "Rel. Min.", TJSC: "Rel. Des.", TJDFT: "Rel. Des.", TJPR: "Rel. Des.", TJBA: "Rel. Des.", TJRR: "Rel. Des.", TRF2: "Rel. Des. Fed.", TRF4: "Rel. Des. Fed.", TRF6: "Rel. Des. Fed." };
+// Nas turmas recursais dos juizados quem relata é juiz ou juíza, não desembargador: fica só "Rel.".
+const cargo = (d) => (/recursa/i.test(d.orgao ?? "") ? undefined : RELATOR[d.tribunal]);
 
 // quando o tribunal só informa a publicação, `julgado` traz essa data (para ordem e filtro) e `soPublicacao` avisa
 export const quando = (d) => `${d.soPublicacao ? "publicado" : "julgado"} em ${dataBr(d.julgado)}`;
 export function citacao(d) {
-  const partes = [d.tribunal, processoBr(d.processo), `${RELATOR[d.tribunal] ?? "Rel."} ${d.relator}`, d.orgao, quando(d)];
+  const partes = [d.tribunal, processoBr(d.processo), `${cargo(d) ?? "Rel."} ${d.relator}`, d.orgao, quando(d)];
   if (d.publicado && !d.soPublicacao) partes.push(`publicado em ${dataBr(d.publicado)}`);
   return `(${partes.join(", ")})`;
 }
@@ -40,7 +42,7 @@ export function referenciaAbnt(d, hoje = new Date()) {
   if (ementa.length > 350) { const ponto = ementa.lastIndexOf(". ", 350); ementa = ementa.slice(0, ponto > 80 ? ponto + 1 : ementa.lastIndexOf(" ", 350)).trim(); }
   else if (ementa.length < inteira.length && !/[.!?]$/.test(ementa)) ementa = ementa.replace(/\s+\S*$/, "");
   ementa = ementa.length < inteira.length ? `${ementa.replace(/[\s,;:–-]+$/, "")} [...]` : ementa;
-  const titulo = /^(?:Ministr|Desembargador)/i.test(d.relator ?? "") ? "" : (RELATOR[d.tribunal] ?? "").replace(/^Rel\.\s*/, ""), hojeIso = `${hoje.getFullYear()}-${hoje.getMonth() + 1}-${hoje.getDate()}`;
+  const titulo = /^(?:Ministr|Desembargador)/i.test(d.relator ?? "") ? "" : (cargo(d) ?? "").replace(/^Rel\.\s*/, ""), hojeIso = `${hoje.getFullYear()}-${hoje.getMonth() + 1}-${hoje.getDate()}`;
   return [`${lugar}. ${corte}${entre ? ` (${entre})` : ""}`, tipoAbnt(processoBr(d.processo)), ementa, !turma && orgao, `Relator: ${titulo ? titulo + " " : ""}${d.relator}, ${d.soPublicacao ? "publicado" : "julgado"} em ${dataAbnt(d.julgado)}`, `Disponível em: ${d.link}`, `Acesso em: ${dataAbnt(hojeIso)}`]
     .filter(Boolean).map((x) => (/[.\]]$/.test(x) ? x : x + ".")).join(" ");
 }
@@ -136,6 +138,6 @@ export const emSegredo = (d) => (d.processo ?? "").endsWith(" em segredo de just
 // Devolve a sigla, "" se o tribunal não está na base, ou null no número antigo, que não diz.
 export function tribunalDoNumero(n, siglas) {
   if (n.length !== 20) return null;
-  const ramo = n[13], tr = n.slice(14, 16), sigla = ramo === "5" ? "TST" : ramo === "4" ? `TRF${+tr}` : { "05": "TJBA", "07": "TJDFT", 16: "TJPR", 24: "TJSC" }[ramo === "8" ? tr : ""];
+  const ramo = n[13], tr = n.slice(14, 16), sigla = ramo === "5" ? "TST" : ramo === "4" ? `TRF${+tr}` : { "05": "TJBA", "07": "TJDFT", 16: "TJPR", 23: "TJRR", 24: "TJSC" }[ramo === "8" ? tr : ""];
   return siglas.includes(sigla) ? sigla : "";
 }

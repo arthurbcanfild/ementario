@@ -75,12 +75,16 @@ test("teto do tribunal guarda os dias mais recentes e acerta a cobertura", () =>
   const c = JSON.parse(fs.readFileSync(path.join(sai, "cobertura.json"))).tribunais.find((x) => x.sigla === "STJ");
   assert.deepEqual([c.n, c.de, c.ate, Object.keys(c.anos).length], [3, "2024-03-01", "2026-03-01", 3]);
 });
+test("em turma recursal quem relata não é desembargador", async () => {
+  const { citacao } = await import("../site/formatar.js"), d = { tribunal: "TJPR", processo: "Recurso 1", relator: "Fulano Fictício", orgao: "Primeira Turma Recursal", julgado: "2025-01-02" };
+  assert.ok(citacao(d).includes(", Rel. Fulano Fictício,")); assert.ok(citacao({ ...d, orgao: "1ª Câmara Cível" }).includes(", Rel. Des. Fulano Fictício,"));
+});
 test("processo em segredo só entra depois de liberado", () => {
   const copia = path.join(pasta, "segredo.sqlite"), conta = (env) => { const sai = path.join(pasta, `seg-${env ?? "livre"}`); execFileSync("node", ["--no-warnings", "indexador/montar.mjs", copia, sai, "STJ"], { env: { ...process.env, ...(env && { SEGREDO: env }) } });
     return JSON.parse(fs.readFileSync(path.join(sai, "cobertura.json"))).tribunais[0].n; };
   fs.copyFileSync(arq, copia); const b = new DatabaseSync(copia); b.exec("UPDATE acordaos SET processo='Apelação Cível em segredo de justiça' WHERE uid='STJ-3'"); b.close();
   assert.equal(conta() - conta("fora"), 1);
-  assert.deepEqual(["TJDFT", "TJPR", "TJBA"].map((t) => JSON.parse(fs.readFileSync("indexador/tribunais.json"))[t].segredo), [undefined, undefined, false]);
+  assert.deepEqual(["TJDFT", "TJPR", "TJBA", "TJRR"].map((t) => JSON.parse(fs.readFileSync("indexador/tribunais.json"))[t].segredo), [undefined, undefined, undefined, undefined]);
 });
 test("tribunais, exclusão, filtros e placar batem", async () => {
   assert.equal((await busca("previdenciário")).total, 6);
