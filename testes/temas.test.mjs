@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { quemCriminal, quemCivel } from "../indexador/quem.mjs";
-import { mudancas, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema } from "../indexador/temas.mjs";
+import { mudancas, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades } from "../indexador/temas.mjs";
 
 const temas = JSON.parse(fs.readFileSync("temas/temas.json"));
 
@@ -47,6 +47,13 @@ test("tema só pede para refazer com súmula, repetitivo ou mudança clara", () 
   const deInternos = [...internos(200), ...d(50, "TJSC", "negou")], subiram = internos(60, novo).map((x) => ({ ...x, resultado: "aceitou" }));
   assert.deepEqual(mudancas(retrato(deInternos, tema, prec), [...deInternos, ...subiram, ...d(60, "TJSC", "aceitou", novo)], tema, prec), ["no TJSC, os agravos internos e embargos aceitos passaram de 0% para 100% nos 60 acórdãos julgados depois de 01/01/2024"]);
   assert.equal(mudancas(antes, antigos, tema, { ...prec, sumulas: [...prec.sumulas, { numero: 2, texto: "Furto noturno", cancelada: false }] }).length, 1);
+});
+test("página do tema só avisa de súmula ou tema novo, em palavras, e nunca de percentual", () => {
+  const tema = { sumulas: [], temas: [], vigiar: "furto", stf: { RG: [9] } }, T = (numero, tese, porPublicar) => ({ tipo: "Tema", numero, questao: "Furto", tese, julgado: "2026-01-01", porPublicar });
+  const era = { sumulas: [{ numero: 1, texto: "Furto simples" }], temas: [T(5, "")], stf: [{ tipo: "RG", numero: 9, questao: "Furto", tese: "" }] }, antes = retrato([], tema, era);
+  assert.deepEqual(novidades(null, tema, era), []); assert.deepEqual(novidades(antes, tema, era), []);
+  assert.deepEqual(novidades(antes, tema, { sumulas: [{ numero: 1, texto: "Furto simples", cancelada: true }, { numero: 2, texto: "Furto noturno" }], temas: [T(5, "Tese."), T(6, ""), T(7, "", true)], stf: [{ tipo: "RG", numero: 9, questao: "Furto", tese: "Tese." }] }),
+    ["o Tema 9 do STF (repercussão geral) foi decidido", "a Súmula 1 do STJ foi cancelada", "nova Súmula 2 do STJ", "o Tema 5 do STJ foi decidido", "novo Tema 6 do STJ, ainda sem decisão", "novo Tema 7 do STJ, já julgado, com a tese por publicar"]);
 });
 test("tema julgado sem a tese na lista: não conta como tese e avisa quando ela sair", () => {
   const tema = { recortes: [], sumulas: [], temas: [7], stf: { RG: [8] } }, stj = (tese) => semAguardando([{ tipo: "Tema", numero: 7, tese, questao: "Q7", situacao: "Mérito Julgado", julgado: "2026-12-09" }]);
