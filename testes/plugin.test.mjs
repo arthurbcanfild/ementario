@@ -1,11 +1,11 @@
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
-import { criar, FERRAMENTAS } from "../plugin/servidor.mjs"; import { Consulta, textoDaPesquisa } from "../plugin/consulta.mjs";
+import { criar, FERRAMENTAS } from "../plugin/servidor.mjs"; import { Consulta, textoDaPesquisa, palavras } from "../plugin/consulta.mjs";
 
 const d = (n, resultado, x = {}) => ({ uid: `TJSC-${n}`, tribunal: "TJSC", processo: `Apelação 500000${n}-11.2024.8.24.0001`, relator: "Fulana Relatora", orgao: "1ª Câmara de Direito Civil", julgado: "2024-05-10", publicado: "2024-05-12", materia: "Consumidor", resultado, decisao: "", ementa: "PLANO DE SAÚDE. CIRURGIA. <b>RECURSO</b> DESPROVIDO.", link: "https://exemplo/1", ...x });
 const cob = { tribunais: [{ sigla: "STJ", nome: "Superior", n: 1, de: "2024-01-01", ate: "2024-12-31" }, { sigla: "TJSC", nome: "Santa Catarina", n: 2, de: "2024-01-01", ate: "2024-12-31" }, { sigla: "TJPR", nome: "Paraná", n: 9, de: "2024-01-01", ate: "2024-12-31", padrao: false }] };
 function montar(docs = [d(1, "negou"), d(2, "aceitou", { ementa: "A ".repeat(2000) })]) {
   const pedidos = [], c = new Consulta({ fonte: { json: async (n) => ({ "entendimentos/indice.json": { temas: [{ slug: "avos", titulo: "Pensão dos avós", area: "Família", pergunta: "Quando?", total: 5 }] }, "entendimentos/teses.json": { teses: [] } })[n] } });
-  c.base = () => ({ cobertura: async () => cob, buscar: async (q, op) => { pedidos.push([q, op]); if (q === "quebra") throw Error("segredo interno"); return { total: docs.length, semTermo: [], ampliada: false, placar: { negou: 1, aceitou: 1 }, anos: { 2024: { negou: 1, aceitou: 1 } }, facetas: { tribunal: { TJSC: 2 }, materia: { Consumidor: 2 } }, consulta: { grupos: [] }, pagina: async (de, n) => docs.slice(de, de + n) }; } });
+  c.base = () => ({ cobertura: async () => cob, buscar: async (q, op) => { pedidos.push([q, op]); if (q === "quebra") throw Error("segredo interno"); return { total: docs.length, semTermo: [], ampliada: false, placar: { negou: 1, aceitou: 1 }, anos: { 2024: { negou: 1, aceitou: 1 } }, facetas: { tribunal: { TJSC: 2 }, materia: { Consumidor: 2 }, relator: { "Fulana Relatora": 2 }, orgao: op.filtros?.resultado ? { "1ª Câmara de Direito Civil": 1 } : { "1ª Câmara de Direito Civil": 1, "Primeira Câmara de Direito Civil": 1 } }, consulta: { grupos: [] }, pagina: async (de, n) => docs.slice(de, de + n) }; } });
   return { pedidos, r: criar(c) };
 }
 const mandar = (r, corpo) => r(new Request("https://x/mcp", { method: "POST", body: typeof corpo === "string" ? corpo : JSON.stringify(corpo) }));
@@ -42,4 +42,13 @@ test("plugin do Claude: arquivos apontam uns para os outros e para o servidor", 
   assert.equal(ler(`${pasta}/.claude-plugin/plugin.json`).name, p.name); assert.match(ler(`${pasta}/.mcp.json`).mcpServers.ementario.url, /^https:\/\/[\w.-]+\/mcp$/);
   const skill = fs.readFileSync(`${pasta}/skills/pesquisar-jurisprudencia/SKILL.md`, "utf8"); for (const f of FERRAMENTAS) assert.ok(skill.includes(f.name), f.name); assert.match(skill, /^---\nname: pesquisar-jurisprudencia\ndescription: .{50,1024}\n---/);
   assert.equal(ler("vercel.json").rewrites[0].source, "/");
+});
+test("plugin: câmara e relator pelo nome que a pessoa escreve, e comparação entre câmaras", async () => {
+  assert.deepEqual(palavras("Décima Primeira Câmara Cível"), palavras("11ª Câmara Civil")); assert.deepEqual(palavras("Quarta Câmara de Direito Civil"), palavras("4a. câmara de direito civil")); assert.deepEqual(palavras("Des. Yhon Tostes"), ["yhon", "tostes"]);
+  const { r, pedidos } = montar(); await chamar(r, "pesquisar_jurisprudencia", { consulta: "x", tribunais: ["TJSC"], camara: "1ª câmara cível", relator: "Des. fulana" });
+  assert.deepEqual(pedidos.at(-1)[1].filtros, { orgao: ["1ª Câmara de Direito Civil", "Primeira Câmara de Direito Civil"], relator: ["Fulana Relatora"] });
+  const e = await chamar(r, "pesquisar_jurisprudencia", { consulta: "x", camara: "11ª câmara" }); assert.equal(e.isError, true); assert.match(e.content[0].text, /não há acórdão com a câmara.*1ª Câmara de Direito Civil/);
+  const c = (await chamar(r, "comparar_camaras", { consulta: "x" })).content[0].text; assert.match(c, /- 1ª Câmara de Direito Civil: 2 acórdãos; aceitou 1 \(50%\), em parte 0 \(0%\), negou 1 \(50%\); poucos acórdãos/); assert.match(c, /não quem ganhou/); assert.equal((c.match(/Câmara de Direito Civil:/g) ?? []).length, 1);
+  assert.equal((await chamar(r, "comparar_camaras", { consulta: "x", por: "constructor" })).isError, true);
+  assert.match(fs.readFileSync("site/ia.html", "utf8"), new RegExp(JSON.parse(fs.readFileSync("plugin/ementario/.mcp.json", "utf8")).mcpServers.ementario.url));
 });

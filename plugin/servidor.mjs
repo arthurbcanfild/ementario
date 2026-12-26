@@ -1,6 +1,6 @@
 // Servidor do plugin: recebe pedidos no padrão MCP (Claude, ChatGPT) em /mcp e mostra a mesma pesquisa em página simples em /pesquisa.
 // Só leitura, sem login e sem guardar nada. Função pura de Request para Response: roda em qualquer hospedagem.
-import { Consulta, Engano, textoDaPesquisa, textoDoNumero, textoDoTema, textoDosTribunais } from "./consulta.mjs";
+import { Consulta, Engano, textoDaPesquisa, textoDaComparacao, textoDoNumero, textoDoTema, textoDosTribunais } from "./consulta.mjs";
 import { CONFIG, RESULTADOS } from "../site/config.js"; import { esc } from "../site/formatar.js";
 
 const VERSOES = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"], LIMITE = 1e5;
@@ -10,10 +10,11 @@ Como usar:
 2. Se a pessoa citou um tribunal, use só ele. Se não citou, deixe em branco.
 3. Faça de 2 a 4 pesquisas com termos diferentes antes de concluir. Se vierem menos de 5 acórdãos, simplifique os termos.
 4. Procure os dois lados: repita com resultado "aceitou" e "em_parte", e depois com "negou".
-5. Leia as ementas antes de dizer o entendimento. O placar é do recurso, não de quem ganhou: negar o recurso do plano de saúde é vitória do paciente.
-6. Responda: o entendimento em uma ou duas frases; quantos acórdãos foram achados e lidos; as decisões contrárias e o que mudou o resultado; as citações copiadas como vieram, com o link oficial.
-7. Cite só o que esta ferramenta devolveu. Nunca complete com julgado de memória. Se não achou, diga que não achou.
-8. Avise que a base pode não ter todos os julgados e que o inteiro teor deve ser conferido antes de citar em peça.`;
+5. Se a pessoa disse a câmara ou o relator, use os filtros camara e relator; para ver se as câmaras divergem, use comparar_camaras.
+6. Leia as ementas antes de dizer o entendimento. O placar é do recurso, não de quem ganhou: negar o recurso do plano de saúde é vitória do paciente.
+7. Responda: o entendimento em uma ou duas frases; quantos acórdãos foram achados e lidos; as decisões contrárias e o que mudou o resultado; as citações copiadas como vieram, com o link oficial.
+8. Cite só o que esta ferramenta devolveu. Nunca complete com julgado de memória. Se não achou, diga que não achou.
+9. Avise que a base pode não ter todos os julgados e que o inteiro teor deve ser conferido antes de citar em peça.`;
 
 const LEITURA = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, texto = (description) => ({ type: "string", description });
 const TRIBUNAIS = { type: "array", items: { type: "string" }, maxItems: 4, description: 'Siglas, até 4. Ex.: ["TJSC"]. Vazio: STF, STJ, TJSC e TRF4. Veja todos em listar_tribunais.' };
@@ -25,9 +26,12 @@ export const FERRAMENTAS = [
       tribunais: TRIBUNAIS,
       resultado: { type: "array", items: { type: "string", enum: Object.keys(RESULTADOS) }, description: "Só recursos com este resultado." },
       materia: texto("Só esta matéria, com o nome que aparece em MATÉRIAS no resultado."),
+      camara: texto("Só esta câmara ou turma, com o nome completo. Ex.: 1ª Câmara de Direito Civil"), relator: texto("Só este relator. Ex.: Yhon Tostes"),
       de: texto("Julgados a partir desta data, AAAA-MM-DD."), ate: texto("Julgados até esta data, AAAA-MM-DD."),
       ordem: { type: "string", enum: ["relevancia", "recentes"], description: "Padrão: relevancia." }, pagina: { type: "integer", minimum: 1, maximum: 50, description: "Página de 8 acórdãos. Padrão: 1." } } },
     fazer: async (c, x) => textoDaPesquisa(await c.pesquisar(x)) },
+  { name: "comparar_camaras", title: "Comparar câmaras ou relatores", annotations: LEITURA, description: "Mostra, para um assunto, quantos recursos cada câmara, turma ou relator de um tribunal aceitou, aceitou em parte e negou. Use quando a pessoa disser em que câmara ou com que relator está o recurso, ou perguntar se as câmaras divergem.",
+    inputSchema: { type: "object", required: ["consulta"], additionalProperties: false, properties: { consulta: texto("Assunto, em 2 a 5 termos jurídicos."), tribunal: texto("Uma sigla. Padrão: TJSC."), por: { type: "string", enum: ["camara", "relator"], description: "Padrão: camara." }, de: texto("A partir desta data, AAAA-MM-DD."), ate: texto("Até esta data, AAAA-MM-DD.") } }, fazer: async (c, x) => textoDaComparacao(await c.comparar(x)) },
   { name: "abrir_decisao", title: "Abrir decisão pelo número", annotations: LEITURA, description: "Mostra a ementa inteira de um acórdão pelo número do processo. Serve também para conferir se uma citação existe na base.",
     inputSchema: { type: "object", required: ["processo"], additionalProperties: false, properties: { processo: texto("Número completo. Ex.: 5014093-60.2026.8.24.0022 ou REsp 2160810"), tribunal: texto("Sigla, se souber.") } }, fazer: async (c, x) => textoDoNumero(await c.decisao(x)) },
   { name: "ver_tema", title: "Ver tema pronto", annotations: LEITURA, description: "Resumo pronto de assuntos frequentes: resposta curta, pontos com citações, números, súmulas, temas repetitivos e lei nova. Sem `tema`, lista todos.",
@@ -55,7 +59,7 @@ export function criar(consulta = new Consulta(), espera = 45000) {
     if (m.id === undefined) return null; // aviso: não tem resposta
     const ok = (result) => ({ jsonrpc: "2.0", id: m.id, result });
     switch (m.method) {
-      case "initialize": return ok({ protocolVersion: VERSOES.includes(m.params?.protocolVersion) ? m.params.protocolVersion : VERSOES[0], capabilities: { tools: { listChanged: false } }, serverInfo: { name: "ementario", title: CONFIG.nome, version: "1.0.0", websiteUrl: CONFIG.endereco }, instructions: INSTRUCOES });
+      case "initialize": return ok({ protocolVersion: VERSOES.includes(m.params?.protocolVersion) ? m.params.protocolVersion : VERSOES[0], capabilities: { tools: { listChanged: false } }, serverInfo: { name: "ementario", title: CONFIG.nome, version: "1.1.0", websiteUrl: CONFIG.endereco }, instructions: INSTRUCOES });
       case "ping": return ok({});
       case "tools/list": return ok({ tools: FERRAMENTAS.map(({ fazer, ...f }) => f) });
       case "tools/call": { const r = await usar(m.params?.name, m.params?.arguments); return r ? ok(r) : erro(m.id, -32602, "Ferramenta desconhecida"); }
@@ -75,7 +79,7 @@ export function criar(consulta = new Consulta(), espera = 45000) {
     if (pedido.method !== "GET" && pedido.method !== "HEAD") return new Response(null, { status: 405, headers: CORS });
     if (rota === "/pesquisa") {
       const g = (k) => u.searchParams.get(k) ?? undefined;
-      const r = await usar("pesquisar_jurisprudencia", { consulta: g("q"), tribunais: g("tribunal"), resultado: g("resultado"), materia: g("materia"), de: g("de"), ate: g("ate"), ordem: g("ordem"), pagina: g("pagina") });
+      const r = await usar("pesquisar_jurisprudencia", { consulta: g("q"), tribunais: g("tribunal"), resultado: g("resultado"), materia: g("materia"), camara: g("camara"), relator: g("relator"), de: g("de"), ate: g("ate"), ordem: g("ordem"), pagina: g("pagina") });
       return pagina(`${g("q") ?? "Pesquisa"} | ${CONFIG.nome}`, `<h1>${CONFIG.nome}</h1><pre>${esc(r.content[0].text)}</pre>`, r.isError ? 400 : 200);
     }
     if (rota === "/") return pagina(`${CONFIG.nome} para IAs`, `<h1>${CONFIG.nome} para IAs</h1><p>Este endereço liga o <a href="${CONFIG.endereco}">${CONFIG.nome}</a> ao Claude e ao ChatGPT. O endereço do conector é <b>${esc(u.origin)}/mcp</b>.</p><h2>Privacidade</h2><p>Recebemos só os termos que a IA pesquisa. Eles não são guardados por nós nem usados para outra coisa. Não há login nem cookie. A hospedagem pode registrar por pouco tempo dados técnicos do acesso. O que você escreve na conversa segue as regras da IA que você usa.</p><h2>Uso</h2><p>Ementas oficiais e públicas. A base pode não ter todos os julgados: confira no site do tribunal antes de citar. Contato: ${esc(CONFIG.contato)}.</p>`);

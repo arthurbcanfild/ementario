@@ -220,6 +220,7 @@ export function abrirIa(texto, explica) {
   $("corpoIa").innerHTML = `<p>${explica}</p>
     <p><button class="botao cheio" type="button" id="copiarIa">Copiar pergunta e acórdãos</button></p>
     <p>Depois, cole na sua IA:</p><div class="linha-botoes"><a class="botao leve" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT</a><a class="botao leve" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude</a><a class="botao leve" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir Gemini</a></div>
+    <p>Para não precisar colar, <a href="ia.html">ligue o Ementário ao Claude ou ao ChatGPT</a>: a IA pesquisa sozinha.</p>
     <p class="nota">Nada é enviado por este site. A IA pode errar: confira cada decisão no link oficial.</p>
     <details><summary>Ver o texto (${num(texto.length)} letras)</summary><pre>${esc(texto)}</pre></details>`;
   $("copiarIa").onclick = () => copiar(texto, "Copiado. Agora cole na sua IA."); $("folhaIa").showModal();

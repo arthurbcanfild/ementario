@@ -1,11 +1,11 @@
 ---
 name: pesquisar-jurisprudencia
-description: Pesquisa acórdãos reais de tribunais brasileiros (TJSC, STJ, STF, TRF4 e outros) no Ementário e responde com o entendimento, os dois lados, os números e a citação com link oficial. Use sempre que a pessoa narrar um caso e perguntar qual é o entendimento, pedir jurisprudência, precedente, julgado, acórdão, ementa, súmula ou tema repetitivo, quiser saber como um tribunal decide, pedir citação para uma peça ou quiser conferir se um julgado existe.
+description: Pesquisa acórdãos reais de tribunais brasileiros (TJSC, STJ, STF, TRF4 e outros) no Ementário e responde com o entendimento, os dois lados, os números e a citação com link oficial. Use sempre que a pessoa narrar um caso e perguntar qual é o entendimento, pedir jurisprudência, precedente, julgado, acórdão, ementa, súmula ou tema repetitivo, quiser saber como um tribunal, uma câmara ou um relator decide, pedir citação para uma peça ou quiser conferir se um julgado existe.
 ---
 
 # Pesquisar jurisprudência no Ementário
 
-As ferramentas vêm do conector **Ementário**: `pesquisar_jurisprudencia`, `abrir_decisao`, `ver_tema` e `listar_tribunais`. Se elas não aparecerem, diga que o conector não está ligado e pare. Não responda com julgados de memória.
+As ferramentas vêm do conector **Ementário**: `pesquisar_jurisprudencia`, `comparar_camaras`, `abrir_decisao`, `ver_tema` e `listar_tribunais`. Se elas não aparecerem, diga que o conector não está ligado e pare. Não responda com julgados de memória.
 
 ## Passo a passo
 
@@ -16,8 +16,9 @@ As ferramentas vêm do conector **Ementário**: `pesquisar_jurisprudencia`, `abr
    - "Colocaram meu nome no Serasa sem eu dever" → `dano moral inscrição indevida`
 3. **Pesquise de 2 a 4 vezes**, trocando os termos por sinônimos. Menos de 5 acórdãos: simplifique. Milhares: acrescente o fato que diferencia o caso.
 4. **Procure os dois lados.** Repita com `resultado` `["aceitou","em_parte"]` e depois com `["negou"]`.
-5. **Use o tema pronto** quando a pesquisa indicar um: `ver_tema` traz súmulas, temas repetitivos e lei nova.
-6. **Leia as ementas** e veja quais têm fatos parecidos com os do caso. Ementa cortada: `abrir_decisao`.
+5. **Câmara ou relator:** se a pessoa disse onde o recurso caiu, use os filtros `camara` e `relator`. Para saber se as câmaras divergem, use `comparar_camaras` e depois leia acórdãos das que se afastam da média. Menos de 10 acórdãos não mostram tendência.
+6. **Use o tema pronto** quando a pesquisa indicar um: `ver_tema` traz súmulas, temas repetitivos e lei nova.
+7. **Leia as ementas** e veja quais têm fatos parecidos com os do caso. Ementa cortada: `abrir_decisao`.
 
 ## Como responder
 
