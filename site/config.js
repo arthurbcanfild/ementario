@@ -1,5 +1,8 @@
 // Ajustes do site. `contato` aparece na página de remoção: preencher antes de publicar. `endereco` é o do site no ar, usado nos links de compartilhar.
-export const CONFIG = { nome: "Ementário", endereco: "https://arthurbcanfild.github.io/projeto-jurisprudencia/", dados: "dados/", contato: "deckbox27@gmail.com" };
+// `estado`: o tribunal estadual que aparece ao lado do STJ nos Entendimentos.
+export const CONFIG = { nome: "Ementário", endereco: "https://arthurbcanfild.github.io/projeto-jurisprudencia/", dados: "dados/", estado: "TJSC", contato: "deckbox27@gmail.com" };
+// Os demais estaduais ficam em "Ver outros estados" e fora das somas: juntar vários daria uma média que não vale para nenhum.
+export const outroEstado = (sigla) => sigla.startsWith("TJ") && sigla !== CONFIG.estado;
 export const RESULTADOS = {
   negou: { nome: "Negou", placar: ["negou o recurso ou pedido", "negaram o recurso ou pedido"], cor: "var(--r-negou)", texto: "#fff" },
   nao_conheceu: { nome: "Não conheceu", placar: ["nem analisou o mérito (não conheceu)", "nem analisaram o mérito (não conheceram)"], cor: "var(--r-nc)", texto: "var(--tinta)" },
