@@ -817,7 +817,7 @@ _S_SOLTO_QUE = re.compile(r"(?:(?<=(?<![\wÀ-ÿ])(?:que|QUE) )|(?<=(?:vulgo|sogr
 _S_PRENOME_FICA = re.compile(r"(?i)(?<![\wÀ-ÿ])(?:rel(?:ator\w*|ª|a|atoria)?|red(?:ator\w*)?|des(?:embargador\w*|ª|a)?|min(?:istr\w+)?|ju[íi]z\w*|procurador\w*|promotor\w*|professor\w*|prof|doutrina\w*|autor(?:es)? cit\w*|li[çc][ãa]o|ensina\w*|leciona\w*|in|apud|coord|org|curso|manual|c[óo]digo|ed|editora|lei|s[úu]mula|hospital|cl[íi]nica|escola|col[ée]gio"
                               r"|creche|rua|avenida|av|rodovia|pra[çc]a|bairro|vila|jardim|parque|comarca|cidade|munic[íi]pio|foro|regi[ãa]o|regional|distrito|vara|turma|c[âa]mara|santa|santo|s[ãa]o|nova|porto|dona|coronel|doutor|general|marechal|presidente|sistema|papai|visual anal[óo]gica|maria da penha)(?![\wÀ-ÿ])(?: ?\([ao]s?\))?(?:[^;()“”\[\]]| p/)*$")
 _S_CITACAO_ANTES = re.compile(r"(?:[A-ZÀ-Ý]{3,}|[A-ZÀ-Ý][a-zà-ÿ]+|\[nome omitido\])(?: (?:JR|JÚNIOR|Júnior|FILHO|Filho|NETO|Neto)\.?)?[,.;] $")
-_S_CITACAO_DEPOIS = re.compile(r"(?: (?:[A-ZÀ-Ý]\.|[A-ZÀ-Ý][A-Za-zà-ÿ]+|d[aeo]s?|e))*(?:[.;:,)] ?(?:\(|[“\"]|[A-ZÀ-Ý][a-zà-ÿ]+|\[nome omitido\]|\[\.\.\.)|\[\.\.\.)")
+_S_CITACAO_DEPOIS = re.compile(r"(?: (?:[A-ZÀ-Ý]\.|[A-ZÀ-Ý][A-Za-zà-ÿ]+|d[aeo]s?|e))*(?:[.;:,)] ?(?:\(|[“\"]|[A-ZÀ-Ý][a-zà-ÿ]*|\[nome omitido\]|\[\.\.\.)|\[\.\.\.)")
 _S_AUTOR_ANTES = re.compile(r"[”\"’.] ?\($")  # ...se pretende impugnar” (Fulano, Beltrano. Novo código
 _S_PRENOME = re.compile(r"(?<![\wÀ-ÿ/-])[A-ZÀ-Ý][A-Za-zÀ-ÿ]{2,}(?![\wÀ-ÿ-])")
 
@@ -830,13 +830,15 @@ def _esconder_todo_prenome(t):
             return m[0]
         if _S_PRENOME_FICA.search(antes) or _S_JULGADOR.search(antes[-40:]) or re.match(r"(?: [A-ZÀ-Ý][\wÀ-ÿ]+)? ?[/(–-] ?[A-Z]{2}\b", t[m.end():]):
             return m[0]
-        if (_S_CITACAO_ANTES.search(antes) and antes[-2:] == ", " and not re.match(",", t[m.end():]) or _S_AUTOR_ANTES.search(antes)) and _S_CITACAO_DEPOIS.match(t, m.end()) and not m[0].isupper():
+        autor = re.sub(r"(?<=, )(?:[A-ZÀ-Ý][a-zà-ÿ]+ ){1,2}$", "", antes)  # "FACHIN, Luiz Edson."
+        if (_S_CITACAO_ANTES.search(autor) and autor[-2:] == ", " and not re.match(",", t[m.end():]) or _S_AUTOR_ANTES.search(antes)) and _S_CITACAO_DEPOIS.match(t, m.end()) and not m[0].isupper():
             return m[0]
         resto = sem_acento(t[m.start():m.start() + 40]).lower()
         if any(resto.startswith(j) or j.startswith(w + " ") and resto.startswith(j[:len(w) + 4]) for j in _JULGADORES):
             return m[0]
         # palavra em maiúscula colada antes ("Edson" em "Luiz Edson") ou depois: nome composto que as outras regras decidiram manter
-        if re.search(r"(?<![.!?:] )(?<![\wÀ-ÿ])[A-ZÀ-Ý][a-zà-ÿ]+ $", antes) and not m[0].isupper() or re.match(r" [A-ZÀ-Ý][a-zà-ÿ]", t[m.end():]):
+        vizinho = lambda v: v and (p := sem_acento(v[1]).lower()) not in _PRENOMES and p not in ("para", "quanto", "por", "com", "que", "segundo", "conforme", "contra", "entre")
+        if vizinho(re.search(r"(?<![.!?:] )(?<![\wÀ-ÿ])([A-ZÀ-Ý][a-zà-ÿ]+) $", antes)) and not m[0].isupper() or vizinho(re.match(r" ([A-ZÀ-Ý][a-zà-ÿ]+)", t[m.end():])):
             return m[0]
         return "[nome omitido]"
     return _S_PRENOME.sub(troca, t)

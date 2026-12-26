@@ -16,6 +16,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from datetime import timedelta
 
 import base
 import coletor
@@ -30,6 +31,7 @@ PESQUISA = "https://jurisprudencia.tjba.jus.br/"
 INTEIRO_TEOR = "https://jurisprudenciaws.tjba.jus.br/inteiroTeor/"  # abre a decisão direto
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
 PAUSA = 2
+LIMITE = 10000
 POR_PAGINA = 1000
 _CONSULTA = """query filter($decisaoFilter: DecisaoFilter!,$pageNumber: Int!,$itemsPerPage: Int!) {
 filter(decisaoFilter: $decisaoFilter,pageNumber: $pageNumber,itemsPerPage: $itemsPerPage) {
@@ -84,20 +86,35 @@ def de_passagem(r):
     return bool(re.search(r"ADMISSIBILIDADE|PRESID", ((r.get("orgaoJulgador") or {}).get("nome") or "").upper()))
 
 
-def ler_semana(ini, fim):
-    """O site repete a mesma decisão (até metade dos itens de um dia) e conta as repetições no total."""
-    itens, vieram, total, pagina = {}, 0, None, 0
+def linhas(ini, fim):
+    """Total e linhas do período; o site só entrega as primeiras LIMITE de cada busca, então o período maior vai em partes."""
+    vieram, total, pagina = [], None, 0
     while total is None or pagina * POR_PAGINA < total:
         d = pedir(ini, fim, pagina)
         time.sleep(PAUSA)
         total = d["itemCount"]
-        for r in d["decisoes"]:
-            i = identificar(r)
-            vieram += 1
-            if i not in itens or de_passagem(itens[i]) and not de_passagem(r):
-                itens[i] = r
+        if total > LIMITE:
+            if ini == fim:
+                raise Parar(f"{ini} tem {total} acórdãos, e o site só entrega {LIMITE} por busca")
+            meio = ini + (fim - ini) // 2
+            (a, x), (b, y) = linhas(ini, meio), linhas(meio + timedelta(1), fim)
+            if a + b != total:
+                raise Parar(f"{ini} a {fim}: as partes somam {a + b}, e o site informa {total}")
+            return total, x + y
+        vieram += d["decisoes"]
         pagina += 1
-    return total, [*itens.values(), *[None] * (vieram - len(itens))]
+    return total, vieram
+
+
+def ler_semana(ini, fim):
+    """O site repete a mesma decisão (até metade dos itens de um dia) e conta as repetições no total."""
+    itens = {}
+    total, vieram = linhas(ini, fim)
+    for r in vieram:
+        i = identificar(r)
+        if i not in itens or de_passagem(itens[i]) and not de_passagem(r):
+            itens[i] = r
+    return total, [*itens.values(), *[None] * (len(vieram) - len(itens))]
 
 
 def separar(texto, relator=""):
