@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 10  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
+ESCONDE = 11  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -45,7 +45,7 @@ _LHE = r"(?:-?\s?(?:lhes?|se-lhes?|se)\b,?)?"
 _ADV = r"(?: (?:integral|total|tambem|igualmente|ainda|,)+)*"
 _EVENTOS = [
     ("de_oficio", r"(?:conced\w*|concessao)[^,;.]{0,80},? (?:de|ex) oficio|de oficio,? (?:para )?(?:conced\w*|determin\w*)[^,;.]{0,60}"),
-    ("parcial", r"\bconhec\w* (?:parcialmente|em parte)|parcialmente conhec\w*|conhec\w* (?:d[aeo]s? [^,;.]{3,60}? )(?:parcialmente|em parte)\b"),
+    ("parcial", r"\bconhec\w* (?:parcialmente|em parte)|parcialmente conhec\w*|conhec\w* (?:d[aeo]s? (?:(?!prov|\bd(?:ar|eu|ando)\b|reform)[^,;.]){3,60}? )(?:parcialmente|em parte)\b"),
     ("nao_conheceu", r"\bnao (?:se )?(?:os? |as? )?conhec\w*|\bnao conhecimento|negar seguimento|negou seguimento|nao (?:os )?admit\w*"),
     ("em_parte", r"(?:dar|deu|deram|dando)" + _LHE + r"(?: lhes?)?,? parcial(?:mente)? provimento"
                  r"|(?:dar|deu|deram|dando)" + _LHE + r",? em parte,? provimento"
@@ -87,11 +87,40 @@ def dispositivo(decisao):
     return t[ini:fim].strip(" ,.;"), base[ini:fim]
 
 
+# "Dar provimento ao recurso para julgar improcedente o pedido": o recurso foi aceito; "improcedente" é a consequência.
+_DO_RECURSO = re.compile(r"provi|prover|desprov|improv")
+_CONSEQUENCIA = re.compile(r"\b(?:para|a fim|fim de|de modo|consequen\w*|consectari\w*|corolario|reform\w*|julg\w*)\b")
+_ARTIGO = r"^\W*(?:(?:os?|as?|aos?|ambos|tambem|igualmente|integralmente|totalmente|por unanimidade|por maioria)\b\W*){0,3}"
+_OBJ_RECURSO = re.compile(_ARTIGO + r"(?:recurso|apela|apelo|agravo|reclamo|insurgencia|remessa|reexame)")
+_OBJ_OUTRO = re.compile(_ARTIGO + r"(?:embargos|aclaratorios|ordem|seguranca|writ|habeas|mandado|revisao)")
+
+
+# aceitar o agravo interno para negar o pedido principal não é aceitar o pedido
+_INTERNO = re.compile(r"\bagravos? (?:intern|regiment)|\baos? agravos?\b(?! (?:de|em) )")
+
+
+def _eventos(texto):
+    """Resultados achados no texto, sem o que é só consequência de um recurso já decidido."""
+    ms = [m for m in _RE_EVENTOS.finditer(texto) if m.lastgroup != "de_oficio"]
+    sao = [bool(_DO_RECURSO.search(m.group(0))) for m in ms]
+    ultimo, saida, interno = None, [], _INTERNO.search(texto)
+    for i, m in enumerate(ms):
+        if sao[i]:
+            ultimo = m
+        elif m.lastgroup in ("aceitou", "em_parte", "negou") and any(sao) and not interno:
+            obj = re.sub(r"^(?:nao )?\w+", "", m.group(0)) + texto[m.end():m.end() + 60]
+            if ultimo is None:
+                # antes do recurso: "rejeitar a preliminar e dar provimento"
+                if m.lastgroup == "negou" and not (_OBJ_RECURSO.search(obj) or _OBJ_OUTRO.search(obj)):
+                    continue
+            elif not _OBJ_RECURSO.search(obj) and (_CONSEQUENCIA.search(texto, ultimo.end(), m.end()) or not _OBJ_OUTRO.search(obj)):
+                continue
+        saida.append(m.lastgroup)
+    return saida
+
+
 def _combinar(texto):
-    ev = []
-    for m in _RE_EVENTOS.finditer(texto):
-        if m.lastgroup != "de_oficio":
-            ev.append(m.lastgroup)
+    ev = _eventos(texto)
     parcial = "parcial" in ev
     ev = [e for e in ev if e != "parcial"]
     if not ev:

@@ -101,6 +101,8 @@ def classificar(ementa, decisao, orgao, classe):
     # o site escreve no particípio: "CONHECIDO. PROVIDO. UNÂNIME", "RECURSO CONHECIDO E DESPROVIDO. MAIORIA"
     d = re.sub(r"(?i)[\s.,;]*\b(?:un[âa]nime|(?:por )?maioria|decis[ãa]o un[âa]nime|un[âa]nimidade)\b.*$", "", decisao or "")
     d = re.sub(r"(?i)\b(conhecid[oa]s?)\.\s+", r"\1 e ", d)
+    if re.search(r"(?i)prov", d):  # "NEGAR PROVIMENTO AO AGRAVO DE INSTRUMENTO, JULGAR PREJUDICADO O AGRAVO INTERNO": vale o recurso principal
+        d = re.sub(r"(?i)[\s,;.]*\b(?:e )?(?:(?:julgar |declarar )?prejudicad[oa]s? os? agravos? internos?|agravos? internos? (?:julgados? )?prejudicados?)\b", "", d)
     if re.search(r"(?i)(?<!não )\bprovid", d) and re.search(r"(?i)desprovid|improvid|não provid", d):
         return regras_tj.materia(ementa, orgao, classe, ("Criminal",) if crime else _FORA_CRIMINAL), "outro"     # um recurso sim, outro não
     r = d and (regras.resultado_ementa("Recurso " + d) or regras.resultado(d)) or "nao_identificado"

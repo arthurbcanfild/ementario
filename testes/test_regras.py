@@ -271,6 +271,22 @@ class Resultado(unittest.TestCase):
             self.assertEqual(R.resultado("Vistos, acordam os Ministros, " + texto + ", nos termos do voto. "
                                          "Os Srs. Ministros A e B votaram com o Sr. Ministro Relator."), esperado, texto)
 
+    def test_consequencia_nao_muda_o_resultado(self):
+        """"Dar provimento para julgar improcedente o pedido" aceitou o recurso; a preliminar rejeitada também não conta."""
+        for esperado, texto in (
+            ("aceitou", "dar provimento ao recurso do INSS, para julgar improcedente o pedido inicial"),
+            ("aceitou", "conhecer do recurso, rejeitar a preliminar e, no mérito, dar-lhe provimento para julgar procedentes os pedidos"),
+            ("aceitou", "dar provimento ao recurso para julgar parcialmente procedentes os pedidos iniciais"),
+            ("em_parte", "rejeitar a preliminar e dar-lhe parcial provimento, para indeferir a tutela"),
+            ("em_parte", "conhecer do recurso e dar-lhe provimento em parte para reformar a sentença e julgar improcedente o pedido de dano moral"),
+            ("negou", "negar provimento ao recurso, observada a gratuidade da justiça concedida à autora"),
+            # recursos diferentes com sortes diferentes continuam de fora da conta
+            ("outro", "negar provimento ao apelo do réu e dar provimento ao recurso da autora"),
+            ("outro", "rejeitar os embargos de declaração do banco e dar provimento ao recurso da autora"),
+            ("outro", "dar provimento ao agravo interno para, no mérito, denegar a segurança"),
+        ):
+            self.assertEqual(R.resultado("por unanimidade, " + texto + "."), esperado, texto)
+
     def test_agravo_aceito_para_negar_o_principal(self):
         d = "acordam, por unanimidade, dar provimento ao recurso, nos termos do voto."
         self.assertEqual(R.resultado(d, "X. 5. Agravo interno provido para reconsiderar a decisão e conhecer do agravo para não conhecer do recurso especial."), "outro")
@@ -460,7 +476,9 @@ class Superiores(unittest.TestCase):
 
     def test_tjdft_resultado(self):
         for decisao, r in (("CONHECIDO. PARCIALMENTE PROVIDO. UNÂNIME.", "em_parte"), ("RECURSO CONHECIDO E DESPROVIDO. MAIORIA", "negou"), ("NÃO CONHECIDO. UNÂNIME", "nao_conheceu"),
-                           ("RECURSO NÃO PROVIDO. UNÂNIME", "negou"), ("ORDEM CONCEDIDA", "aceitou"), ("APELO DO AUTOR PROVIDO. APELO DO RÉU DESPROVIDO", "outro")):
+                           ("RECURSO NÃO PROVIDO. UNÂNIME", "negou"), ("ORDEM CONCEDIDA", "aceitou"), ("APELO DO AUTOR PROVIDO. APELO DO RÉU DESPROVIDO", "outro"),
+                           ("REJEITAR A PRELIMINAR E, NO MÉRITO, DAR PROVIMENTO. UNÂNIME.", "aceitou"), ("AGRAVO INTERNO PREJUDICADO. UNÂNIME.", "outro"),
+                           ("NEGAR PROVIMENTO AO AGRAVO DE INSTRUMENTO, JULGAR PREJUDICADO O AGRAVO INTERNO, UNÂNIME", "negou")):
             self.assertEqual(self.tjdft(decisao=decisao)[0]["resultado"], r, decisao)
 
     def test_tjdft_segredo(self):
