@@ -440,14 +440,50 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 743,
-  "placar": {
-   "negou": 573,
-   "outro": 23,
-   "aceitou": 91,
-   "nao_conheceu": 14,
-   "em_parte": 30,
-   "nao_identificado": 12
+  "tribunais": {
+   "STJ": {
+    "total": 47,
+    "placar": {
+     "negou": 21,
+     "nao_conheceu": 8,
+     "aceitou": 13,
+     "em_parte": 4,
+     "outro": 1
+    }
+   },
+   "TJSC": {
+    "total": 364,
+    "placar": {
+     "negou": 244,
+     "aceitou": 70,
+     "em_parte": 20,
+     "nao_identificado": 12,
+     "outro": 17,
+     "nao_conheceu": 1
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 275,
+    "placar": {
+     "negou": 260,
+     "outro": 3,
+     "aceitou": 3,
+     "nao_conheceu": 4,
+     "em_parte": 5
+    }
+   },
+   "TJSC": {
+    "total": 57,
+    "placar": {
+     "negou": 48,
+     "outro": 2,
+     "aceitou": 5,
+     "nao_conheceu": 1,
+     "em_parte": 1
+    }
+   }
   },
   "precedentes": {
    "Tema 161 do STF (repercussão geral)": "com tese",

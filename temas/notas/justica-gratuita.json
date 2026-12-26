@@ -296,14 +296,53 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 8980,
-  "placar": {
-   "negou": 5457,
-   "aceitou": 1733,
-   "em_parte": 1000,
-   "nao_conheceu": 324,
-   "nao_identificado": 215,
-   "outro": 251
+  "tribunais": {
+   "TJSC": {
+    "total": 5931,
+    "placar": {
+     "negou": 2921,
+     "aceitou": 1570,
+     "em_parte": 928,
+     "nao_identificado": 200,
+     "nao_conheceu": 117,
+     "outro": 195
+    }
+   },
+   "STJ": {
+    "total": 339,
+    "placar": {
+     "em_parte": 25,
+     "negou": 121,
+     "nao_conheceu": 150,
+     "aceitou": 37,
+     "outro": 5,
+     "nao_identificado": 1
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 625,
+    "placar": {
+     "negou": 539,
+     "aceitou": 20,
+     "em_parte": 22,
+     "outro": 25,
+     "nao_conheceu": 18,
+     "nao_identificado": 1
+    }
+   },
+   "TJSC": {
+    "total": 2085,
+    "placar": {
+     "negou": 1876,
+     "nao_conheceu": 39,
+     "aceitou": 106,
+     "outro": 26,
+     "em_parte": 25,
+     "nao_identificado": 13
+    }
+   }
   },
   "precedentes": {
    "Súmula 481": "vigente",

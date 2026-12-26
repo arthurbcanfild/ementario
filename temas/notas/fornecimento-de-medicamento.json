@@ -440,14 +440,53 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 1357,
-  "placar": {
-   "negou": 856,
-   "outro": 130,
-   "aceitou": 147,
-   "em_parte": 157,
-   "nao_identificado": 33,
-   "nao_conheceu": 34
+  "tribunais": {
+   "TJSC": {
+    "total": 751,
+    "placar": {
+     "negou": 342,
+     "outro": 107,
+     "aceitou": 115,
+     "em_parte": 148,
+     "nao_identificado": 24,
+     "nao_conheceu": 15
+    }
+   },
+   "STJ": {
+    "total": 50,
+    "placar": {
+     "outro": 13,
+     "aceitou": 7,
+     "negou": 10,
+     "nao_conheceu": 12,
+     "nao_identificado": 5,
+     "em_parte": 3
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 431,
+    "placar": {
+     "negou": 401,
+     "em_parte": 2,
+     "aceitou": 16,
+     "nao_conheceu": 6,
+     "outro": 4,
+     "nao_identificado": 2
+    }
+   },
+   "TJSC": {
+    "total": 125,
+    "placar": {
+     "negou": 103,
+     "aceitou": 9,
+     "em_parte": 4,
+     "outro": 6,
+     "nao_conheceu": 1,
+     "nao_identificado": 2
+    }
+   }
   },
   "precedentes": {
    "Tema 6 do STF (repercussão geral)": "com tese",

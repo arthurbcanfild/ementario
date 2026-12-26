@@ -391,14 +391,49 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 1012,
-  "placar": {
-   "nao_conheceu": 40,
-   "negou": 784,
-   "aceitou": 85,
-   "em_parte": 83,
-   "nao_identificado": 5,
-   "outro": 15
+  "tribunais": {
+   "STJ": {
+    "total": 88,
+    "placar": {
+     "nao_conheceu": 7,
+     "negou": 43,
+     "aceitou": 24,
+     "em_parte": 5,
+     "outro": 9
+    }
+   },
+   "TJSC": {
+    "total": 480,
+    "placar": {
+     "negou": 323,
+     "aceitou": 56,
+     "em_parte": 76,
+     "nao_identificado": 4,
+     "nao_conheceu": 16,
+     "outro": 5
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 436,
+    "placar": {
+     "negou": 412,
+     "aceitou": 4,
+     "nao_conheceu": 17,
+     "nao_identificado": 1,
+     "outro": 1,
+     "em_parte": 1
+    }
+   },
+   "TJSC": {
+    "total": 8,
+    "placar": {
+     "em_parte": 1,
+     "negou": 6,
+     "aceitou": 1
+    }
+   }
   },
   "precedentes": {
    "Tema 1412 do STF (repercussão geral)": "com tese",

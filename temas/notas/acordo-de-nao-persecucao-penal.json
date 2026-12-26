@@ -296,14 +296,53 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 1515,
-  "placar": {
-   "negou": 1066,
-   "aceitou": 92,
-   "outro": 60,
-   "nao_identificado": 43,
-   "em_parte": 91,
-   "nao_conheceu": 163
+  "tribunais": {
+   "TJSC": {
+    "total": 344,
+    "placar": {
+     "negou": 157,
+     "aceitou": 36,
+     "outro": 37,
+     "nao_identificado": 39,
+     "nao_conheceu": 26,
+     "em_parte": 49
+    }
+   },
+   "STJ": {
+    "total": 112,
+    "placar": {
+     "aceitou": 24,
+     "negou": 54,
+     "outro": 6,
+     "em_parte": 12,
+     "nao_conheceu": 15,
+     "nao_identificado": 1
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 852,
+    "placar": {
+     "negou": 749,
+     "nao_identificado": 1,
+     "aceitou": 28,
+     "outro": 14,
+     "em_parte": 25,
+     "nao_conheceu": 35
+    }
+   },
+   "TJSC": {
+    "total": 207,
+    "placar": {
+     "negou": 106,
+     "nao_conheceu": 87,
+     "nao_identificado": 2,
+     "em_parte": 5,
+     "outro": 3,
+     "aceitou": 4
+    }
+   }
   },
   "precedentes": {
    "Tema 1098": "com tese (2024-10-23)",

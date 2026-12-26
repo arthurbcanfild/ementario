@@ -296,14 +296,48 @@
  },
  "retrato": {
   "ate": "2026-11-19",
-  "total": 809,
-  "placar": {
-   "negou": 512,
-   "aceitou": 107,
-   "em_parte": 114,
-   "nao_conheceu": 25,
-   "nao_identificado": 24,
-   "outro": 27
+  "tribunais": {
+   "STJ": {
+    "total": 31,
+    "placar": {
+     "negou": 17,
+     "em_parte": 3,
+     "aceitou": 5,
+     "outro": 4,
+     "nao_conheceu": 2
+    }
+   },
+   "TJSC": {
+    "total": 584,
+    "placar": {
+     "aceitou": 93,
+     "negou": 316,
+     "em_parte": 110,
+     "nao_conheceu": 19,
+     "nao_identificado": 24,
+     "outro": 22
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 163,
+    "placar": {
+     "negou": 153,
+     "aceitou": 6,
+     "em_parte": 1,
+     "nao_conheceu": 2,
+     "outro": 1
+    }
+   },
+   "TJSC": {
+    "total": 31,
+    "placar": {
+     "negou": 26,
+     "aceitou": 3,
+     "nao_conheceu": 2
+    }
+   }
   },
   "precedentes": {
    "Tema 648 do STF (repercussão geral)": "com tese",

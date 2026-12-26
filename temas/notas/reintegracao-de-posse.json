@@ -296,14 +296,51 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 2327,
-  "placar": {
-   "negou": 1663,
-   "nao_conheceu": 66,
-   "aceitou": 266,
-   "em_parte": 167,
-   "nao_identificado": 73,
-   "outro": 92
+  "tribunais": {
+   "STJ": {
+    "total": 146,
+    "placar": {
+     "nao_conheceu": 38,
+     "negou": 75,
+     "em_parte": 14,
+     "aceitou": 13,
+     "outro": 6
+    }
+   },
+   "TJSC": {
+    "total": 1914,
+    "placar": {
+     "negou": 1364,
+     "aceitou": 235,
+     "em_parte": 150,
+     "nao_identificado": 70,
+     "outro": 73,
+     "nao_conheceu": 22
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 155,
+    "placar": {
+     "negou": 141,
+     "nao_conheceu": 5,
+     "aceitou": 6,
+     "outro": 2,
+     "em_parte": 1
+    }
+   },
+   "TJSC": {
+    "total": 112,
+    "placar": {
+     "aceitou": 12,
+     "negou": 83,
+     "outro": 11,
+     "nao_conheceu": 1,
+     "nao_identificado": 3,
+     "em_parte": 2
+    }
+   }
   },
   "precedentes": {
    "Súmula 564": "vigente",

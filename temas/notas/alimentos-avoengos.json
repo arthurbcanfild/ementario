@@ -266,13 +266,32 @@
  },
  "retrato": {
   "ate": "2026-10-27",
-  "total": 35,
-  "placar": {
-   "negou": 19,
-   "outro": 4,
-   "em_parte": 3,
-   "aceitou": 5,
-   "nao_conheceu": 4
+  "tribunais": {
+   "STJ": {
+    "total": 9,
+    "placar": {
+     "outro": 4,
+     "nao_conheceu": 3,
+     "negou": 2
+    }
+   },
+   "TJSC": {
+    "total": 16,
+    "placar": {
+     "em_parte": 3,
+     "aceitou": 5,
+     "negou": 8
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 10,
+    "placar": {
+     "negou": 9,
+     "nao_conheceu": 1
+    }
+   }
   },
   "precedentes": {
    "Súmula 596": "vigente",

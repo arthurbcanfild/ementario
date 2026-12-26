@@ -296,14 +296,47 @@
  },
  "retrato": {
   "ate": "2026-11-19",
-  "total": 1639,
-  "placar": {
-   "nao_conheceu": 51,
-   "aceitou": 342,
-   "negou": 1094,
-   "em_parte": 124,
-   "outro": 23,
-   "nao_identificado": 5
+  "tribunais": {
+   "STJ": {
+    "total": 63,
+    "placar": {
+     "nao_conheceu": 18,
+     "aceitou": 18,
+     "negou": 20,
+     "outro": 5,
+     "em_parte": 2
+    }
+   },
+   "TJSC": {
+    "total": 1024,
+    "placar": {
+     "negou": 533,
+     "aceitou": 320,
+     "em_parte": 120,
+     "outro": 16,
+     "nao_conheceu": 30,
+     "nao_identificado": 5
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 546,
+    "placar": {
+     "negou": 536,
+     "aceitou": 4,
+     "outro": 1,
+     "nao_conheceu": 3,
+     "em_parte": 2
+    }
+   },
+   "TJSC": {
+    "total": 6,
+    "placar": {
+     "negou": 5,
+     "outro": 1
+    }
+   }
   },
   "precedentes": {
    "Tema 1408 do STF (repercussão geral)": "sem tese",

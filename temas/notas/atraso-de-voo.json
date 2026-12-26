@@ -296,14 +296,49 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 997,
-  "placar": {
-   "negou": 600,
-   "em_parte": 215,
-   "outro": 41,
-   "aceitou": 111,
-   "nao_conheceu": 11,
-   "nao_identificado": 19
+  "tribunais": {
+   "STJ": {
+    "total": 42,
+    "placar": {
+     "em_parte": 5,
+     "negou": 14,
+     "nao_conheceu": 9,
+     "aceitou": 12,
+     "outro": 1,
+     "nao_identificado": 1
+    }
+   },
+   "TJSC": {
+    "total": 872,
+    "placar": {
+     "outro": 37,
+     "negou": 511,
+     "em_parte": 208,
+     "aceitou": 97,
+     "nao_identificado": 18,
+     "nao_conheceu": 1
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 53,
+    "placar": {
+     "negou": 47,
+     "em_parte": 1,
+     "outro": 2,
+     "aceitou": 2,
+     "nao_conheceu": 1
+    }
+   },
+   "TJSC": {
+    "total": 30,
+    "placar": {
+     "negou": 28,
+     "outro": 1,
+     "em_parte": 1
+    }
+   }
   },
   "precedentes": {
    "Tema 210 do STF (repercussão geral)": "com tese",

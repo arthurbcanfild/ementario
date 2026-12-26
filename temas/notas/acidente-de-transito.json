@@ -296,14 +296,52 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 3937,
-  "placar": {
-   "negou": 2317,
-   "nao_conheceu": 82,
-   "aceitou": 247,
-   "em_parte": 782,
-   "outro": 455,
-   "nao_identificado": 54
+  "tribunais": {
+   "STJ": {
+    "total": 201,
+    "placar": {
+     "negou": 95,
+     "nao_conheceu": 59,
+     "em_parte": 33,
+     "aceitou": 12,
+     "outro": 2
+    }
+   },
+   "TJSC": {
+    "total": 3297,
+    "placar": {
+     "negou": 1855,
+     "em_parte": 718,
+     "aceitou": 219,
+     "outro": 435,
+     "nao_identificado": 50,
+     "nao_conheceu": 20
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 281,
+    "placar": {
+     "negou": 262,
+     "aceitou": 3,
+     "em_parte": 10,
+     "nao_identificado": 1,
+     "outro": 3,
+     "nao_conheceu": 2
+    }
+   },
+   "TJSC": {
+    "total": 158,
+    "placar": {
+     "em_parte": 21,
+     "negou": 105,
+     "outro": 15,
+     "nao_conheceu": 1,
+     "aceitou": 13,
+     "nao_identificado": 3
+    }
+   }
   },
   "precedentes": {
    "Súmula 6": "vigente",

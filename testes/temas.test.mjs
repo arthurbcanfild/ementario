@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { quemCriminal, quemCivel } from "../indexador/quem.mjs";
-import { mudancas, retrato, escolherLeitura } from "../indexador/temas.mjs";
+import { mudancas, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, regraDoTema, acharTema } from "../indexador/temas.mjs";
 
 const temas = JSON.parse(fs.readFileSync("temas/temas.json"));
 
@@ -25,13 +25,47 @@ test("temas: endereço único, regras válidas e até 30 recortes", () => {
 });
 test("tema só pede para refazer com súmula, repetitivo ou mudança clara", () => {
   const tema = { sumulas: [], temas: [], vigiar: "furto" }, prec = { sumulas: [{ numero: 1, texto: "Furto simples", cancelada: false }], temas: [] };
-  const d = (n, julgado, resultado) => Array.from({ length: n }, () => ({ julgado, resultado })), antigos = [...d(90, "2024-01-01", "negou"), ...d(10, "2024-01-01", "aceitou")], antes = retrato(antigos, tema, prec);
+  const d = (n, tribunal, resultado) => Array.from({ length: n }, () => ({ julgado: "2024-01-01", tribunal, resultado })), antigos = [...d(90, "STJ", "negou"), ...d(10, "STJ", "aceitou"), ...d(50, "TJSC", "negou"), ...d(50, "TJSC", "aceitou")], antes = retrato(antigos, tema, prec);
   assert.deepEqual(mudancas(antes, antigos, tema, prec), []);
-  assert.deepEqual(mudancas(antes, [...antigos, ...d(20, "2025-01-01", "aceitou")], tema, prec), [], "20 novos é pouco");
-  assert.equal(mudancas(antes, [...antigos, ...d(60, "2025-01-01", "aceitou")], tema, prec).length, 1);
+  assert.deepEqual(mudancas(antes, [...antigos, ...d(20, "STJ", "aceitou")], tema, prec), [], "20 novos é pouco");
+  assert.deepEqual(mudancas(antes, [...antigos, ...d(60, "STJ", "aceitou")], tema, prec), ["no STJ, os recursos aceitos passaram de 10% para 100% nos 60 acórdãos que entraram depois"]);
+  assert.deepEqual(mudancas(antes, [...antigos, ...d(500, "TJSC", "negou"), ...d(500, "TJSC", "aceitou"), ...d(90, "TRF2", "aceitou")], tema, prec), [], "mais acórdãos de um tribunal, com a mesma média dele, não é mudança");
+  const internos = (n) => d(n, "TJSC", "negou").map((x) => ({ ...x, processo: "Apelação 1", ementa: "AGRAVO INTERNO EM APELAÇÃO. FURTO." }));
+  assert.deepEqual(mudancas(antes, [...antigos, ...internos(300)], tema, prec), [], "agravo interno não entra na média dos recursos");
+  const deInternos = [...internos(200), ...d(50, "TJSC", "negou")], subiram = internos(60).map((x) => ({ ...x, resultado: "aceitou" }));
+  assert.deepEqual(mudancas(retrato(deInternos, tema, prec), [...deInternos, ...subiram, ...d(60, "TJSC", "aceitou")], tema, prec), ["no TJSC, os agravos internos e embargos aceitos passaram de 0% para 100% nos 60 acórdãos que entraram depois"]);
+  assert.equal(mudancas(antes, antigos, tema, prec, [contarParte(d(60, "STJ", "aceitou").map((x, i) => ({ ...x, uid: `STJ-${i}`, orgao: "o", mascara: 0 })), { recortes: [] }, null)]).length, 1, "conta também a parte guardada em outro repositório");
   assert.equal(mudancas(antes, antigos, tema, { ...prec, sumulas: [...prec.sumulas, { numero: 2, texto: "Furto noturno", cancelada: false }] }).length, 1);
 });
 test("leitura mistura relevantes, aceitos e recentes, sem repetir", () => {
   const docs = Array.from({ length: 200 }, (_, i) => ({ uid: "u" + i, julgado: `20${20 + (i % 5)}-01-01`, resultado: i > 150 ? "aceitou" : "negou" })), l = escolherLeitura(docs, 50);
   assert.equal(new Set(l.map((x) => x.uid)).size, 50); assert.ok(l.filter((x) => x.resultado === "aceitou").length >= 5);
+});
+test("tribunais do tema: STJ e TJSC se nada for dito, e TRF vale por todos os TRFs", () => {
+  const todos = ["STF", "STJ", "TJSC", "TRF2", "TRF4", "TRF6", "TST"];
+  assert.deepEqual(doTema({}, todos), ["STJ", "TJSC"]); assert.deepEqual(doTema({ tribunais: ["STJ", "TRF"] }, todos), ["STJ", "TRF2", "TRF4", "TRF6"]);
+});
+test("partes do tema: juntar dá as mesmas contas de fazer tudo no mesmo lugar", () => {
+  const tema = { recortes: [{ nome: "a", regra: "a" }] }, quem = ["autor", "reu", null], res = ["negou", "aceitou", "em_parte"];
+  const docs = ["STJ", "TRF2", "TRF6"].flatMap((t, k) => Array.from({ length: 60 + 20 * k }, (_, i) => ({ uid: `${t}-${i}`, tribunal: t, orgao: "o" + (i % 3), julgado: `202${2 + (i % 4)}-01-0${1 + (i % 9)}`, resultado: res[i % 3], quem: quem[(i + k) % 3], mascara: i % 2, ementa: "x" })));
+  const n = { notas: { "TRF6-50": { quem: "reu", lado: "favor", nota: "n", trecho: "t" } } }, copia = () => docs.map((d) => ({ ...d })), de = (t) => copia().filter((d) => d.tribunal === t);
+  const junto = juntarPartes([contarParte(copia(), tema, n)]), partes = juntarPartes([contarParte(de("STJ"), tema, n), contarParte([], tema, n), ...["TRF2", "TRF6"].map((t) => JSON.parse(JSON.stringify(contarParte(de(t), tema, n, { recentes: 6, porRecorte: 2 }))))]);
+  const linhas = (J) => J.cubo.map(([t, o, a, x, q, m, c]) => [J.dim.tribunal[t], J.dim.orgao[o], J.dim.ano[a], J.dim.resultado[x], J.dim.quem[q], m, c].join("|")).sort();
+  assert.deepEqual(linhas(partes), linhas(junto)); assert.deepEqual([partes.total, partes.de, partes.ate, partes.placar, partes.contas], [junto.total, junto.de, junto.ate, junto.placar, junto.contas]);
+  assert.equal(partes.docs.find((d) => d.uid === "TRF6-50").nota.lado, "favor"); assert.deepEqual(partes.docs.slice(0, 3).map((d) => d.tribunal), ["STJ", "TRF2", "TRF6"]);
+});
+test("partes do tema: sem a parte, ou com a regra antiga, o tribunal fica de fora e o site segue", async () => {
+  const tema = { slug: "x", tribunais: ["STJ", "TRF"], recortes: [] }, cob = { tribunais: [{ sigla: "STJ", partes: [{}] }, { sigla: "TRF2", partes: [{ onde: "a/" }] }, { sigla: "TRF4", partes: [{ onde: "b/" }, { onde: "c/" }] }] }, pedidos = [];
+  const boa = { regra: regraDoTema(tema), total: 1 }, resposta = { "a/entendimentos/x.json": boa, "b/entendimentos/x.json": { ...boa, regra: "velha" } };
+  const { partes, faltou } = await partesDeFora(cob, tema, async (u) => (pedidos.push(u), { ok: u in resposta, json: async () => resposta[u] }));
+  assert.deepEqual(partes, [boa]); assert.deepEqual(faltou, ["TRF4"]); assert.equal(pedidos.length, 3);
+});
+test("acórdão já lido que caiu abaixo do corte da busca volta pelo trecho citado, se ainda couber no tema", async () => {
+  const doc = (uid, titulo) => ({ uid, tribunal: "STJ", processo: `REsp ${uid.slice(4)}`, ementa: `${titulo}. O preso trabalhou fora e provou a jornada.`, resultado: "negou" });
+  const base = [doc("STJ-1", "REMIÇÃO DE PENA"), doc("STJ-2", "REMIÇÃO POR TRABALHO"), doc("STJ-3", "LIVRAMENTO CONDICIONAL")], pedidos = [];
+  const lista = (l) => ({ total: l.length, ampliada: false, consulta: {}, pagina: async (i, n) => l.slice(i, i + n) });
+  const b = { cobertura: async () => ({ tribunais: [{ sigla: "STJ", partes: [{}] }] }), buscar: async (q, o) => (pedidos.push([q, o.tribunais]), lista(q === "remição" ? base.slice(0, 1) : base)) };
+  const tema = { pesquisa: "remição", noTitulo: "remic", recortes: [] }, x = { trecho: "trabalhou fora e provou a JORNADA." }, uids = async (n) => (await acharTema(b, tema, n)).docs.map((d) => d.uid);
+  assert.deepEqual(await uids(), ["STJ-1"]); assert.deepEqual(await uids({ "STJ-1": x }), ["STJ-1"]);
+  assert.deepEqual(await uids({ "STJ-1": x, "STJ-2": x, "STJ-3": x, "TRF2-9": x }), ["STJ-1", "STJ-2"]); assert.deepEqual(pedidos.at(-1), ["trabalhou fora e provou a jornada", ["STJ"]]);
 });

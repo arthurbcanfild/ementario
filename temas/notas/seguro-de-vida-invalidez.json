@@ -293,14 +293,50 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 2891,
-  "placar": {
-   "negou": 2145,
-   "em_parte": 214,
-   "aceitou": 301,
-   "nao_conheceu": 24,
-   "outro": 118,
-   "nao_identificado": 89
+  "tribunais": {
+   "STJ": {
+    "total": 84,
+    "placar": {
+     "em_parte": 11,
+     "aceitou": 26,
+     "negou": 33,
+     "nao_conheceu": 13,
+     "outro": 1
+    }
+   },
+   "TJSC": {
+    "total": 2561,
+    "placar": {
+     "negou": 1930,
+     "aceitou": 242,
+     "em_parte": 190,
+     "outro": 104,
+     "nao_identificado": 85,
+     "nao_conheceu": 10
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 91,
+    "placar": {
+     "negou": 81,
+     "em_parte": 3,
+     "aceitou": 5,
+     "outro": 2
+    }
+   },
+   "TJSC": {
+    "total": 155,
+    "placar": {
+     "negou": 101,
+     "aceitou": 28,
+     "outro": 11,
+     "nao_identificado": 4,
+     "em_parte": 10,
+     "nao_conheceu": 1
+    }
+   }
   },
   "precedentes": {
    "Súmula 61": "cancelada",

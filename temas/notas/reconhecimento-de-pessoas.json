@@ -440,14 +440,51 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 2226,
-  "placar": {
-   "nao_conheceu": 145,
-   "negou": 1795,
-   "aceitou": 104,
-   "em_parte": 122,
-   "nao_identificado": 23,
-   "outro": 37
+  "tribunais": {
+   "STJ": {
+    "total": 246,
+    "placar": {
+     "nao_conheceu": 93,
+     "aceitou": 56,
+     "negou": 83,
+     "nao_identificado": 1,
+     "outro": 4,
+     "em_parte": 9
+    }
+   },
+   "TJSC": {
+    "total": 402,
+    "placar": {
+     "negou": 238,
+     "em_parte": 101,
+     "nao_conheceu": 24,
+     "nao_identificado": 20,
+     "aceitou": 8,
+     "outro": 11
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 1568,
+    "placar": {
+     "negou": 1467,
+     "em_parte": 11,
+     "nao_conheceu": 27,
+     "nao_identificado": 1,
+     "aceitou": 40,
+     "outro": 22
+    }
+   },
+   "TJSC": {
+    "total": 10,
+    "placar": {
+     "negou": 7,
+     "nao_conheceu": 1,
+     "nao_identificado": 1,
+     "em_parte": 1
+    }
+   }
   },
   "precedentes": {
    "Tema 1380 do STF (repercussão geral)": "sem tese",

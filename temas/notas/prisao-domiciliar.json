@@ -296,14 +296,47 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 1287,
-  "placar": {
-   "negou": 1126,
-   "aceitou": 80,
-   "em_parte": 22,
-   "nao_conheceu": 32,
-   "nao_identificado": 14,
-   "outro": 13
+  "tribunais": {
+   "STJ": {
+    "total": 66,
+    "placar": {
+     "negou": 34,
+     "aceitou": 19,
+     "nao_conheceu": 9,
+     "outro": 3,
+     "em_parte": 1
+    }
+   },
+   "TJSC": {
+    "total": 468,
+    "placar": {
+     "aceitou": 50,
+     "negou": 359,
+     "em_parte": 20,
+     "nao_conheceu": 17,
+     "nao_identificado": 13,
+     "outro": 9
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 752,
+    "placar": {
+     "negou": 732,
+     "nao_conheceu": 6,
+     "aceitou": 11,
+     "outro": 1,
+     "nao_identificado": 1,
+     "em_parte": 1
+    }
+   },
+   "TJSC": {
+    "total": 1,
+    "placar": {
+     "negou": 1
+    }
+   }
   },
   "precedentes": {
    "Tema 423 do STF (repercussão geral)": "com tese",

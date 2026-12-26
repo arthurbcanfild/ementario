@@ -2,7 +2,8 @@
 import { num, esc } from "./formatar.js";
 import { faixa, porCento, NOMES_QUEM } from "./pecas.js";
 
-export const NOMES_TRIBUNAL = { STJ: "Superior Tribunal de Justiça", TJSC: "Tribunal de Justiça de Santa Catarina", STF: "Supremo Tribunal Federal" };
+export const NOMES_TRIBUNAL = { STJ: "Superior Tribunal de Justiça", TJSC: "Tribunal de Justiça de Santa Catarina", STF: "Supremo Tribunal Federal", TST: "Tribunal Superior do Trabalho", TJDFT: "Tribunal de Justiça do Distrito Federal e dos Territórios",
+  TRF2: "Justiça Federal: RJ e ES", TRF4: "Justiça Federal: PR, SC e RS", TRF6: "Justiça Federal: MG" };
 export const RELACAO = { igual: "Aplicam a mesma regra", parte: "Diferem em um ponto", diferente: "Decidem de forma diferente" };
 // menos que isto não representa o tribunal: o quadro diz que é pouco em vez de mostrar percentual
 export const MINIMO = 30;
@@ -29,15 +30,24 @@ export function quadroTribunais(T, comCitas) {
   if (siglas.length < 2) return "";
   const poucos = siglas.filter((s) => contas[s].total < MINIMO), quem = poucos.length ? [] : quemComparar(contas), nome = (q) => T.nomes?.[q] ?? NOMES_QUEM[q];
   if (T.semComparacao && !X) return `<h2>${siglas.join(" e ")} lado a lado</h2><p>${esc(T.semComparacao)} Por isso não há comparação.</p>`;
-  if (poucos.length && !X) return `<h2>${siglas.join(" e ")} lado a lado</h2><p>A base tem só ${poucos.map((s) => `${num(contas[s].total)} ${contas[s].total === 1 ? "acórdão" : "acórdãos"} do ${s}`).join(" e ")} neste assunto. É pouco para comparar.</p>`;
+  const varios = siglas.length > 2;
+  if (poucos.length && !X && !varios) return `<h2>${siglas.join(" e ")} lado a lado</h2><p>A base tem só ${poucos.map((s) => `${num(contas[s].total)} ${contas[s].total === 1 ? "acórdão" : "acórdãos"} do ${s}`).join(" e ")} neste assunto. É pouco para comparar.</p>`;
+  const botao = (s, c) => `<button class="ler" type="button" data-tribunal="${esc(s)}">Ver os ${num(c.total)} acórdãos do ${esc(s)}, de ${c.de} a ${c.ate}</button>`;
+  // três ou mais: uma linha por tribunal, que abre com o que ele decide
+  const linha = (s) => {
+    const c = contas[s], q = quemComparar({ [s]: c, _: c });
+    return `<details class="linha-tribunal"><summary><b>${esc(s)}</b><small>${esc(NOMES_TRIBUNAL[s] ?? "")}</small><span class="aceitou">${c.total < MINIMO ? "poucos casos" : `<b>${porCento(aceitos(c.placar), c.total)}</b> aceitos`}</span><span class="de">de ${num(c.total)}</span>${faixa(c.placar)}</summary>
+      <div>${X?.[s] ? `<p>${comCitas(X[s])}</p>` : `<p class="nota">Ainda sem resumo deste tribunal. Os números são da base.</p>`}${q.length ? porQuem(c, q) : ""}${botao(s, c)}</div></details>`;
+  };
+  const porQuem = (c, quem) => `${varios ? `<p class="titulo-quem">Aceitos, por quem recorreu</p>` : ""}<ul class="porquem">${quem.map((q) => `<li><span>${esc(nome(q))}</span><b>${porCento(aceitos(c.quem[q].placar), c.quem[q].total)}</b><small>de ${num(c.quem[q].total)}</small></li>`).join("")}</ul>`;
   const folha = (s) => {
     const c = contas[s];
     return `<article class="tribunal"><h3>${esc(s)} <small>${esc(NOMES_TRIBUNAL[s] ?? "")}</small></h3>${X?.[s] ? `<p>${comCitas(X[s])}</p>` : ""}
-      ${c.total < MINIMO ? `<p class="nota">Só ${num(c.total)} acórdãos na base.</p>` : `${faixa(c.placar)}<p class="conta"><b>${porCento(aceitos(c.placar), c.total)}</b> dos recursos ou pedidos aceitos, no todo ou em parte</p>${quem.length ? `<ul class="porquem">${quem.map((q) => `<li><span>${esc(nome(q))}</span><b>${porCento(aceitos(c.quem[q].placar), c.quem[q].total)}</b><small>de ${num(c.quem[q].total)}</small></li>`).join("")}</ul>` : ""}`}
-      <button class="ler" type="button" data-tribunal="${esc(s)}">Ver os ${num(c.total)} acórdãos do ${esc(s)}, de ${c.de} a ${c.ate}</button></article>`;
+      ${c.total < MINIMO ? `<p class="nota">Só ${num(c.total)} acórdãos na base.</p>` : `${faixa(c.placar)}<p class="conta"><b>${porCento(aceitos(c.placar), c.total)}</b> dos recursos ou pedidos aceitos, no todo ou em parte</p>${quem.length ? porQuem(c, quem) : ""}`}
+      ${botao(s, c)}</article>`;
   };
-  return `<h2>${siglas.join(" e ")} lado a lado</h2>
+  return `<h2>${varios ? "O que cada tribunal decide" : `${siglas.join(" e ")} lado a lado`}</h2>
     ${X ? `${RELACAO[X.relacao] ? `<p class="veredito">${desenho(X.relacao)}<b>${esc(RELACAO[X.relacao])}</b></p>` : ""}<p>${esc(X.comparacao)}</p>` : ""}
-    <div class="tribunais-lado">${siglas.map(folha).join("")}</div>
-    <p class="nota">${X ? "Os textos foram feitos por IA a partir dos acórdãos lidos e ainda não foram conferidos por uma pessoa. " : ""}O percentual mostra o que aconteceu com os recursos, não qual tribunal é mais favorável: o STJ recebe casos do país inteiro e, em regra, não reexamina provas.${quem.length ? " Por quem recorreu, valem só os casos em que a ementa deixa claro." : ""}</p>`;
+    ${varios ? `<div class="tribunais-linhas">${siglas.map(linha).join("")}</div>` : `<div class="tribunais-lado">${siglas.map(folha).join("")}</div>`}
+    <p class="nota">${X ? "Os textos foram feitos por IA a partir dos acórdãos lidos e ainda não foram conferidos por uma pessoa. " : ""}O percentual mostra o que aconteceu com os recursos, não qual tribunal é mais favorável: o STJ recebe casos do país inteiro e, em regra, não reexamina provas.${quem.length || varios ? " Por quem recorreu, valem só os casos em que a ementa deixa claro." : ""}</p>`;
 }

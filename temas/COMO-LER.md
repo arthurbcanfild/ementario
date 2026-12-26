@@ -51,6 +51,8 @@ Não escrever número de processo; súmula e tema só se estiverem na ementa.
 - `comparacao`: 1 ou 2 frases (até 340 letras), sem citação: onde combinam e onde diferem. Diferença precisa aparecer nas ementas; não inventar divergência porque os casos são diferentes.
 - O STJ não reexamina provas: recurso negado por isso não quer dizer que ele concorda com a tese. Decisão do TJSC anterior a uma mudança do STJ (tema, súmula, lei) não é divergência: dizer que é anterior, com a data.
 
+Tema com TRFs (`"tribunais": ["STJ", "TRF"]`): os acórdãos dos TRFs estão no índice do repositório de dados. Para ler, rode `--ler` com `INDICE` apontando para o índice deles; na conferência, as notas de um tribunal que ainda não publicou a parte dele ficam como "ainda sem conferir".
+
 Se um dos tribunais não julga a mesma questão, não escreva `tribunais`: ponha o motivo em `semComparacao`, em `temas/temas.json`.
 
 Para completar um tema com acórdãos de um só tribunal: `node indexador/temas.mjs --ler <slug> 14 TJSC` separa os mais relevantes dele que ainda não foram lidos.

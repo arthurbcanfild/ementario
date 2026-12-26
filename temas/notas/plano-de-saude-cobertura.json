@@ -440,14 +440,52 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 4922,
-  "placar": {
-   "negou": 3277,
-   "outro": 144,
-   "nao_conheceu": 418,
-   "em_parte": 517,
-   "aceitou": 498,
-   "nao_identificado": 68
+  "tribunais": {
+   "TJSC": {
+    "total": 1615,
+    "placar": {
+     "outro": 94,
+     "negou": 978,
+     "aceitou": 225,
+     "nao_identificado": 63,
+     "em_parte": 245,
+     "nao_conheceu": 10
+    }
+   },
+   "STJ": {
+    "total": 1385,
+    "placar": {
+     "nao_conheceu": 387,
+     "negou": 551,
+     "em_parte": 228,
+     "aceitou": 198,
+     "nao_identificado": 4,
+     "outro": 17
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 1802,
+    "placar": {
+     "negou": 1653,
+     "aceitou": 63,
+     "outro": 25,
+     "em_parte": 43,
+     "nao_conheceu": 17,
+     "nao_identificado": 1
+    }
+   },
+   "TJSC": {
+    "total": 120,
+    "placar": {
+     "negou": 95,
+     "em_parte": 1,
+     "outro": 8,
+     "nao_conheceu": 4,
+     "aceitou": 12
+    }
+   }
   },
   "precedentes": {
    "ADI 7265 do STF": "com tese",

@@ -296,14 +296,51 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 3894,
-  "placar": {
-   "negou": 1840,
-   "aceitou": 1380,
-   "em_parte": 500,
-   "nao_identificado": 92,
-   "nao_conheceu": 46,
-   "outro": 36
+  "tribunais": {
+   "TJSC": {
+    "total": 3138,
+    "placar": {
+     "aceitou": 1317,
+     "negou": 1243,
+     "em_parte": 463,
+     "nao_identificado": 91,
+     "outro": 19,
+     "nao_conheceu": 5
+    }
+   },
+   "STJ": {
+    "total": 121,
+    "placar": {
+     "negou": 47,
+     "aceitou": 25,
+     "nao_conheceu": 36,
+     "em_parte": 10,
+     "outro": 3
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 417,
+    "placar": {
+     "negou": 383,
+     "nao_conheceu": 4,
+     "aceitou": 19,
+     "em_parte": 7,
+     "nao_identificado": 1,
+     "outro": 3
+    }
+   },
+   "TJSC": {
+    "total": 218,
+    "placar": {
+     "negou": 167,
+     "em_parte": 20,
+     "aceitou": 19,
+     "outro": 11,
+     "nao_conheceu": 1
+    }
+   }
   },
   "precedentes": {
    "Tema 1153": "com tese (2024-06-05)",

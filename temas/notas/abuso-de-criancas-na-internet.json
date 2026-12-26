@@ -384,13 +384,37 @@
  },
  "retrato": {
   "ate": "2026-11-19",
-  "total": 66,
-  "placar": {
-   "negou": 49,
-   "outro": 6,
-   "em_parte": 3,
-   "aceitou": 5,
-   "nao_conheceu": 3
+  "tribunais": {
+   "TJSC": {
+    "total": 5,
+    "placar": {
+     "negou": 3,
+     "em_parte": 1,
+     "aceitou": 1
+    }
+   },
+   "STJ": {
+    "total": 13,
+    "placar": {
+     "outro": 4,
+     "aceitou": 3,
+     "negou": 3,
+     "nao_conheceu": 2,
+     "em_parte": 1
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 48,
+    "placar": {
+     "negou": 43,
+     "em_parte": 1,
+     "outro": 2,
+     "aceitou": 1,
+     "nao_conheceu": 1
+    }
+   }
   },
   "precedentes": {
    "Tema 393 do STF (repercussão geral)": "com tese",

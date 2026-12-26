@@ -12,9 +12,11 @@ if (!t) fica("não há essa parte aqui");
 const r = await fetch(`${onde}cobertura.json`, { cache: "no-store" }).catch((e) => ({ status: e.message }));
 if (!r.ok) fica(`${onde} respondeu ${r.status}`);
 const la = (await r.json()).tribunais.find((x) => x.sigla === t.sigla)?.partes.find((p) => p.id === id);
-// lá pode faltar o que chegou há poucos dias, mas não uma fatia da base
-if (!la || la.n < aqui.n * 0.97) fica(`${onde} tem ${la?.n ?? 0} acórdãos e aqui há ${aqui.n}`);
+// as duas partes juntas não cabem neste site, então vale a de lá mesmo que falte o que a coleta trouxe depois.
+// Menos da metade é sinal de publicação errada.
+if (!la || la.n < aqui.n * 0.5) fica(`${onde} tem ${la?.n ?? 0} acórdãos e aqui há ${aqui.n}`);
 Object.assign(t, juntar(t.sigla, t.partes.map((p) => (p === aqui ? { ...la, onde } : p))));
 fs.writeFileSync(arq, JSON.stringify(cob));
 fs.rmSync(path.join(pasta, id), { recursive: true });
+if (la.n < aqui.n * 0.97) console.log(`::warning::${onde} está ${aqui.n - la.n} acórdãos atrás: publique de novo por lá.`);
 console.log(`${id}: a pesquisa busca ${la.n} acórdãos em ${onde}`);

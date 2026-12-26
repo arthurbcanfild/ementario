@@ -440,14 +440,50 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 3677,
-  "placar": {
-   "negou": 3006,
-   "aceitou": 253,
-   "outro": 71,
-   "nao_conheceu": 126,
-   "em_parte": 190,
-   "nao_identificado": 31
+  "tribunais": {
+   "TJSC": {
+    "total": 743,
+    "placar": {
+     "negou": 536,
+     "aceitou": 28,
+     "outro": 24,
+     "em_parte": 114,
+     "nao_conheceu": 20,
+     "nao_identificado": 21
+    }
+   },
+   "STJ": {
+    "total": 539,
+    "placar": {
+     "negou": 262,
+     "aceitou": 140,
+     "outro": 12,
+     "nao_conheceu": 76,
+     "em_parte": 47,
+     "nao_identificado": 2
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 2372,
+    "placar": {
+     "negou": 2190,
+     "aceitou": 83,
+     "em_parte": 29,
+     "nao_conheceu": 27,
+     "nao_identificado": 8,
+     "outro": 35
+    }
+   },
+   "TJSC": {
+    "total": 23,
+    "placar": {
+     "aceitou": 2,
+     "negou": 18,
+     "nao_conheceu": 3
+    }
+   }
   },
   "precedentes": {
    "Tema 656 do STF (repercussão geral)": "com tese",

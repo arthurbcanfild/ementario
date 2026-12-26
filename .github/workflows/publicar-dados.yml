@@ -29,6 +29,8 @@ jobs:
       # sem "onde": aqui o índice é montado de verdade
       - run: node -e 'const f="indexador/tribunais.json",fs=require("fs"),t=JSON.parse(fs.readFileSync(f));for(const x of Object.values(t))delete x.onde;fs.writeFileSync(f,JSON.stringify(t))'
       - run: node --no-warnings indexador/montar.mjs
+      # a parte destes tribunais nos Entendimentos: o site principal busca e junta com a dos outros
+      - run: node --no-warnings indexador/temas.mjs --partes
       - name: Conferir o tamanho
         run: |
           tam=$(du -sm dados/publicar | cut -f1); echo "Índice de $TRIBUNAIS: $tam MB" | tee -a "$GITHUB_STEP_SUMMARY"

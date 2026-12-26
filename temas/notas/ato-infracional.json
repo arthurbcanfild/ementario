@@ -386,14 +386,46 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 573,
-  "placar": {
-   "nao_conheceu": 22,
-   "negou": 453,
-   "aceitou": 43,
-   "em_parte": 39,
-   "nao_identificado": 8,
-   "outro": 8
+  "tribunais": {
+   "STJ": {
+    "total": 47,
+    "placar": {
+     "nao_conheceu": 16,
+     "aceitou": 7,
+     "negou": 22,
+     "outro": 2
+    }
+   },
+   "TJSC": {
+    "total": 251,
+    "placar": {
+     "em_parte": 37,
+     "aceitou": 30,
+     "negou": 169,
+     "nao_identificado": 8,
+     "outro": 6,
+     "nao_conheceu": 1
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 270,
+    "placar": {
+     "negou": 261,
+     "nao_conheceu": 4,
+     "em_parte": 2,
+     "aceitou": 3
+    }
+   },
+   "TJSC": {
+    "total": 5,
+    "placar": {
+     "aceitou": 3,
+     "nao_conheceu": 1,
+     "negou": 1
+    }
+   }
   },
   "precedentes": {
    "Súmula 108": "vigente",

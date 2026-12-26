@@ -296,14 +296,50 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 947,
-  "placar": {
-   "negou": 544,
-   "nao_conheceu": 49,
-   "em_parte": 189,
-   "outro": 67,
-   "aceitou": 91,
-   "nao_identificado": 7
+  "tribunais": {
+   "STJ": {
+    "total": 276,
+    "placar": {
+     "nao_conheceu": 42,
+     "em_parte": 51,
+     "outro": 7,
+     "aceitou": 55,
+     "negou": 121
+    }
+   },
+   "TJSC": {
+    "total": 329,
+    "placar": {
+     "negou": 133,
+     "em_parte": 117,
+     "outro": 53,
+     "nao_identificado": 5,
+     "aceitou": 18,
+     "nao_conheceu": 3
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 325,
+    "placar": {
+     "negou": 277,
+     "aceitou": 17,
+     "em_parte": 20,
+     "outro": 5,
+     "nao_conheceu": 4,
+     "nao_identificado": 2
+    }
+   },
+   "TJSC": {
+    "total": 17,
+    "placar": {
+     "negou": 13,
+     "outro": 2,
+     "em_parte": 1,
+     "aceitou": 1
+    }
+   }
   },
   "precedentes": {
    "Súmula 543": "vigente",

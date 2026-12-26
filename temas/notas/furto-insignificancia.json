@@ -500,14 +500,48 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 1664,
-  "placar": {
-   "negou": 1334,
-   "aceitou": 139,
-   "outro": 23,
-   "nao_identificado": 11,
-   "nao_conheceu": 29,
-   "em_parte": 128
+  "tribunais": {
+   "STJ": {
+    "total": 93,
+    "placar": {
+     "aceitou": 31,
+     "negou": 41,
+     "em_parte": 7,
+     "nao_conheceu": 11,
+     "outro": 3
+    }
+   },
+   "TJSC": {
+    "total": 447,
+    "placar": {
+     "aceitou": 73,
+     "negou": 246,
+     "nao_conheceu": 5,
+     "em_parte": 112,
+     "nao_identificado": 7,
+     "outro": 4
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 1122,
+    "placar": {
+     "negou": 1046,
+     "aceitou": 34,
+     "outro": 16,
+     "nao_identificado": 4,
+     "nao_conheceu": 13,
+     "em_parte": 9
+    }
+   },
+   "TJSC": {
+    "total": 2,
+    "placar": {
+     "aceitou": 1,
+     "negou": 1
+    }
+   }
   },
   "precedentes": {
    "Súmula 511": "vigente",

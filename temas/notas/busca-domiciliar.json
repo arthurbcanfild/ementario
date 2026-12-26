@@ -440,14 +440,49 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 3991,
-  "placar": {
-   "negou": 3393,
-   "aceitou": 269,
-   "em_parte": 145,
-   "nao_conheceu": 107,
-   "outro": 48,
-   "nao_identificado": 29
+  "tribunais": {
+   "TJSC": {
+    "total": 592,
+    "placar": {
+     "negou": 448,
+     "aceitou": 28,
+     "nao_conheceu": 8,
+     "em_parte": 77,
+     "outro": 18,
+     "nao_identificado": 13
+    }
+   },
+   "STJ": {
+    "total": 560,
+    "placar": {
+     "negou": 254,
+     "aceitou": 172,
+     "em_parte": 50,
+     "nao_conheceu": 72,
+     "nao_identificado": 6,
+     "outro": 6
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 2737,
+    "placar": {
+     "negou": 2590,
+     "aceitou": 69,
+     "outro": 24,
+     "em_parte": 18,
+     "nao_conheceu": 27,
+     "nao_identificado": 9
+    }
+   },
+   "TJSC": {
+    "total": 102,
+    "placar": {
+     "negou": 101,
+     "nao_identificado": 1
+    }
+   }
   },
   "precedentes": {
    "Tema 280 do STF (repercussão geral)": "com tese",

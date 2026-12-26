@@ -290,14 +290,47 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 1673,
-  "placar": {
-   "negou": 1350,
-   "aceitou": 77,
-   "em_parte": 148,
-   "nao_conheceu": 46,
-   "outro": 46,
-   "nao_identificado": 6
+  "tribunais": {
+   "STJ": {
+    "total": 150,
+    "placar": {
+     "negou": 65,
+     "aceitou": 36,
+     "nao_conheceu": 29,
+     "em_parte": 13,
+     "outro": 7
+    }
+   },
+   "TJSC": {
+    "total": 500,
+    "placar": {
+     "aceitou": 21,
+     "nao_identificado": 6,
+     "negou": 322,
+     "em_parte": 129,
+     "outro": 22
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 1016,
+    "placar": {
+     "negou": 959,
+     "em_parte": 5,
+     "aceitou": 20,
+     "nao_conheceu": 17,
+     "outro": 15
+    }
+   },
+   "TJSC": {
+    "total": 7,
+    "placar": {
+     "outro": 2,
+     "em_parte": 1,
+     "negou": 4
+    }
+   }
   },
   "precedentes": {
    "Tema 1485 do STF (repercussão geral)": "sem tese",

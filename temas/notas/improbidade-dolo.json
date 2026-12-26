@@ -440,14 +440,52 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 1472,
-  "placar": {
-   "negou": 913,
-   "aceitou": 232,
-   "outro": 114,
-   "em_parte": 151,
-   "nao_conheceu": 39,
-   "nao_identificado": 23
+  "tribunais": {
+   "STJ": {
+    "total": 86,
+    "placar": {
+     "aceitou": 13,
+     "em_parte": 19,
+     "outro": 14,
+     "negou": 24,
+     "nao_conheceu": 14,
+     "nao_identificado": 2
+    }
+   },
+   "TJSC": {
+    "total": 698,
+    "placar": {
+     "em_parte": 94,
+     "negou": 364,
+     "aceitou": 142,
+     "outro": 68,
+     "nao_identificado": 18,
+     "nao_conheceu": 12
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 582,
+    "placar": {
+     "negou": 433,
+     "outro": 27,
+     "em_parte": 37,
+     "nao_conheceu": 13,
+     "aceitou": 70,
+     "nao_identificado": 2
+    }
+   },
+   "TJSC": {
+    "total": 106,
+    "placar": {
+     "negou": 92,
+     "aceitou": 7,
+     "outro": 5,
+     "nao_identificado": 1,
+     "em_parte": 1
+    }
+   }
   },
   "precedentes": {
    "Tema 1199 do STF (repercussão geral)": "com tese",

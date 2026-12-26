@@ -296,14 +296,49 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 865,
-  "placar": {
-   "aceitou": 62,
-   "negou": 646,
-   "em_parte": 63,
-   "nao_conheceu": 25,
-   "outro": 61,
-   "nao_identificado": 8
+  "tribunais": {
+   "STJ": {
+    "total": 83,
+    "placar": {
+     "aceitou": 10,
+     "em_parte": 12,
+     "nao_conheceu": 15,
+     "negou": 44,
+     "outro": 1,
+     "nao_identificado": 1
+    }
+   },
+   "TJSC": {
+    "total": 538,
+    "placar": {
+     "negou": 385,
+     "em_parte": 40,
+     "aceitou": 43,
+     "outro": 57,
+     "nao_conheceu": 6,
+     "nao_identificado": 7
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 219,
+    "placar": {
+     "negou": 195,
+     "aceitou": 8,
+     "em_parte": 11,
+     "outro": 1,
+     "nao_conheceu": 4
+    }
+   },
+   "TJSC": {
+    "total": 25,
+    "placar": {
+     "negou": 22,
+     "aceitou": 1,
+     "outro": 2
+    }
+   }
   },
   "precedentes": {
    "Tema 940 do STF (repercussão geral)": "com tese"

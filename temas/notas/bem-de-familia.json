@@ -296,14 +296,52 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 1800,
-  "placar": {
-   "negou": 1248,
-   "aceitou": 278,
-   "em_parte": 108,
-   "nao_identificado": 27,
-   "nao_conheceu": 120,
-   "outro": 19
+  "tribunais": {
+   "STJ": {
+    "total": 295,
+    "placar": {
+     "negou": 130,
+     "aceitou": 47,
+     "em_parte": 23,
+     "nao_identificado": 1,
+     "nao_conheceu": 92,
+     "outro": 2
+    }
+   },
+   "TJSC": {
+    "total": 971,
+    "placar": {
+     "negou": 640,
+     "nao_identificado": 25,
+     "aceitou": 204,
+     "em_parte": 75,
+     "outro": 10,
+     "nao_conheceu": 17
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 424,
+    "placar": {
+     "negou": 383,
+     "aceitou": 19,
+     "em_parte": 6,
+     "outro": 6,
+     "nao_conheceu": 10
+    }
+   },
+   "TJSC": {
+    "total": 110,
+    "placar": {
+     "negou": 95,
+     "aceitou": 8,
+     "em_parte": 4,
+     "outro": 1,
+     "nao_identificado": 1,
+     "nao_conheceu": 1
+    }
+   }
   },
   "precedentes": {
    "Tema 1127 do STF (repercussão geral)": "com tese",

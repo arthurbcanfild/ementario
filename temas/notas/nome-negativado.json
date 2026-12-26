@@ -296,14 +296,49 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 5116,
-  "placar": {
-   "negou": 2824,
-   "nao_conheceu": 101,
-   "outro": 607,
-   "em_parte": 910,
-   "nao_identificado": 66,
-   "aceitou": 608
+  "tribunais": {
+   "STJ": {
+    "total": 152,
+    "placar": {
+     "nao_conheceu": 60,
+     "aceitou": 21,
+     "negou": 61,
+     "nao_identificado": 1,
+     "em_parte": 9
+    }
+   },
+   "TJSC": {
+    "total": 4579,
+    "placar": {
+     "negou": 2435,
+     "em_parte": 884,
+     "outro": 595,
+     "nao_identificado": 65,
+     "aceitou": 562,
+     "nao_conheceu": 38
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 156,
+    "placar": {
+     "negou": 143,
+     "outro": 4,
+     "aceitou": 3,
+     "em_parte": 6
+    }
+   },
+   "TJSC": {
+    "total": 229,
+    "placar": {
+     "negou": 185,
+     "aceitou": 22,
+     "nao_conheceu": 3,
+     "outro": 8,
+     "em_parte": 11
+    }
+   }
   },
   "precedentes": {
    "Súmula 359": "vigente",

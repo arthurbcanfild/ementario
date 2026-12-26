@@ -296,14 +296,48 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 2225,
-  "placar": {
-   "negou": 1966,
-   "aceitou": 95,
-   "outro": 39,
-   "nao_conheceu": 42,
-   "em_parte": 73,
-   "nao_identificado": 10
+  "tribunais": {
+   "TJSC": {
+    "total": 950,
+    "placar": {
+     "negou": 817,
+     "aceitou": 38,
+     "em_parte": 64,
+     "outro": 18,
+     "nao_conheceu": 5,
+     "nao_identificado": 8
+    }
+   },
+   "STJ": {
+    "total": 115,
+    "placar": {
+     "aceitou": 32,
+     "outro": 5,
+     "negou": 52,
+     "nao_conheceu": 21,
+     "em_parte": 5
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 1154,
+    "placar": {
+     "negou": 1092,
+     "aceitou": 25,
+     "outro": 16,
+     "nao_conheceu": 15,
+     "nao_identificado": 2,
+     "em_parte": 4
+    }
+   },
+   "TJSC": {
+    "total": 6,
+    "placar": {
+     "nao_conheceu": 1,
+     "negou": 5
+    }
+   }
   },
   "precedentes": {
    "Tema 1392 do STF (repercussão geral)": "sem tese",

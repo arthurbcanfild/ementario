@@ -3894,6 +3894,100 @@
   ]
  },
  {
+  "slug": "bpc-loas",
+  "titulo": "BPC/LOAS: idoso e pessoa com deficiência",
+  "area": "Previdenciário",
+  "pergunta": "Quem consegue o benefício de um salário mínimo do INSS sem ter contribuído?",
+  "apelidos": "INSS, LOAS, benefício assistencial, prestação continuada, amparo social, autismo, miserabilidade",
+  "tribunais": [
+   "STJ",
+   "TRF"
+  ],
+  "pesquisa": "benefício assistencial prestação continuada",
+  "filtros": {
+   "materia": [
+    "Previdenciário"
+   ]
+  },
+  "noTitulo": "beneficio (?:de prestacao continuada|assistencial)|prestacao continuada|\\bloas\\b|\\bbpc\\b|amparo (?:social|assistencial)|assistencia social",
+  "foraDoTitulo": "conflito (?:negativo |positivo )?de competencia|mandado de seguranca|mora administrativa|demora|razoavel duracao|prazo razoavel|devolucao|repeticao|ressarcimento|irrepetib|estelionato|competencia|pensao por morte|pensao vitalicia|\\brural|segurad[oa] especial|boa-fe|ma-fe|cobranca|consignacao|auxilio emergencial|inexigibilidade",
+  "lados": {
+   "favor": "Reconheceram o direito",
+   "contra": "Não reconheceram o direito"
+  },
+  "partes": {
+   "autor": "segurad[oa]s?|beneficiari[oa]s?|idos[oa]s?|pessoa com deficiencia|menor",
+   "reu": "inss|instituto nacional d[oe] segur[oi](?:dade)? social|autarquia(?: previdenciaria| federal)?"
+  },
+  "nomes": {
+   "autor": "Quem pediu o benefício",
+   "reu": "INSS ou outro órgão"
+  },
+  "recortes": [
+   {
+    "nome": "Renda da família",
+    "regra": "renda (?:familiar|per capita|mensal|do nucleo)|miserabilidade|hipossuficiencia (?:economica|financeira)|vulnerabilidade (?:social|economica|socioeconomica)|requisito (?:socio)?economico|estado de pobreza"
+   },
+   {
+    "nome": "Renda acima de 1/4 do salário mínimo",
+    "regra": "1/4|¼|(?:um|1) quarto|tema(?: repetitivo)?(?: n[.o]*)? ?185\\b"
+   },
+   {
+    "nome": "Outro benefício de um salário mínimo na família",
+    "regra": "(?:exclu|desconsider|nao (?:sera |deve ser |pode ser )?comput)[^.;]{0,140}(?:beneficio|salario minimo|valor minimo|aposentadoria)|art(?:igo|\\.) 34\\b|tema(?: repetitivo)?(?: n[.o]*)? ?640\\b|\\b20, ?§ ?14|§ ?14"
+   },
+   {
+    "nome": "Deficiência e impedimento de longo prazo",
+    "regra": "impedimentos? de longo prazo|longo prazo|barreiras"
+   },
+   {
+    "nome": "Autismo",
+    "regra": "autis|espectro|\\btea\\b"
+   },
+   {
+    "nome": "Criança ou adolescente",
+    "regra": "crianca|adolescente|menor de (?:idade|16|dezesseis)|impubere"
+   },
+   {
+    "nome": "Idoso com 65 anos ou mais",
+    "regra": "\\b(?:pessoa )?idos[oa]\\b|65 (?:\\(?sessenta e cinco\\)? )?anos"
+   },
+   {
+    "nome": "Perícia e estudo social",
+    "regra": "pericia|laudo|estudo social|avaliacao (?:social|biopsicossocial)"
+   },
+   {
+    "nome": "Data de início e atrasados",
+    "regra": "termo inicial|\\bdib\\b|data d[eo] inicio|parcelas (?:vencidas|atrasadas)"
+   },
+   {
+    "nome": "Corte ou volta do benefício",
+    "regra": "cessacao|cessad[oa]|suspens(?:ao|o) d[oe] beneficio|restabelec|revisao administrativa"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   185,
+   640
+  ],
+  "stf": {
+   "RG": [
+    27,
+    312,
+    173
+   ]
+  },
+  "vigiar": "beneficio assistencial|prestacao continuada|\\bloas\\b|lei n?[.o ]*8\\.742",
+  "tambem": [
+   "BPC",
+   "LOAS",
+   "benefício assistencial idoso",
+   "benefício assistencial pessoa com deficiência",
+   "benefício de prestação continuada",
+   "amparo social"
+  ]
+ },
+ {
   "slug": "improbidade-dolo",
   "titulo": "Improbidade administrativa e prova da intenção",
   "area": "Administrativo",

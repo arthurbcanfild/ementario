@@ -29,14 +29,17 @@ function somar({ quem = est.quem, recortes = est.recortes, ano: soAno = est.ano,
 // ---------- resumo
 const CITAS = /\s*((?:\[[A-Z0-9]+-[\w-]+\]\s*)+)/g;
 // no meio da frase, o número único (20 algarismos) atrapalha a leitura: fica só na ementa, que abre ao toque
-const cita = (id, curta) => { const d = porId.get(id); return d ? `<a class="cita" data-uid="${esc(id)}" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(processoBr(curta ? d.processo.replace(/ \d{7}-[\d.]+$/, "") : d.processo))}, <span>${dataBr(d.julgado)}</span></a>` : ""; };
+// com vários tribunais, "Apelação Cível" não diz de onde veio: entra a sigla
+const varios = () => T.dim.tribunal.length > 2;
+const curto = (d) => (varios() && / \d{7}-[\d.]+$/.test(d.processo) ? d.tribunal : d.processo.replace(/ \d{7}-[\d.]+$/, ""));
+const cita = (id, curta) => { const d = porId.get(id); return d ? `<a class="cita" data-uid="${esc(id)}" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(processoBr(curta ? curto(d) : d.processo))}, <span>${dataBr(d.julgado)}</span></a>` : ""; };
 const comCitas = (t) => esc(t).replace(CITAS, (_, g) => ` (${[...g.matchAll(/\[([^\]]+)\]/g)].map((m) => cita(m[1], true)).filter(Boolean).join("; ")})`).replace(/\)(?=[A-ZÀ-Úa-zà-ú])/g, ") ");
 function desenharResumo() {
   const R = T.texto;
   if (!R) { $("resumo").innerHTML = `<h2>Resumo</h2><p>Este tema ainda não tem resumo. Os números e os acórdãos abaixo já estão prontos.</p>`; return; }
   const lado = (k) => (R[k].length ? `<div><h3>${esc(T.lados[k])}</h3><ul class="exemplos-lado">${R[k].map((id) => { const d = porId.get(id); return d ? `<li>${esc(d.nota.texto)} <span class="junto">${cita(id)}</span></li>` : ""; }).join("")}</ul></div>` : `<div><h3>${esc(T.lados[k])}</h3><p>Nenhum entre os acórdãos lidos.</p></div>`);
   $("resumo").innerHTML = `<h2>Resumo</h2>
-    <p class="ia"><b>Resumo feito por IA, ainda não conferido por uma pessoa. Veja o link oficial.</b> Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map(esc).join(" e do ")}` : ""} em ${dataBr(R.feito)}. Toque em uma citação para ver a ementa e o link.</p>
+    <p class="ia"><b>Resumo feito por IA, ainda não conferido por uma pessoa. Veja o link oficial.</b> Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map(esc).join(", do ").replace(/, (do [^,]+)$/, " e $1")}` : ""} em ${dataBr(R.feito)}. Toque em uma citação para ver a ementa e o link.</p>
     ${T.mudou.length ? `<p class="aviso">Mudou depois deste resumo: ${esc(T.mudou.join("; "))}.</p>` : ""}
     <p class="frase">${esc(R.frase)}</p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
     ${R.pontos.map((p) => `<h3>${esc(p.titulo)}</h3><p>${comCitas(p.texto)}</p>`).join("")}`;
@@ -47,7 +50,9 @@ function desenharResumo() {
 // ---------- comparação entre tribunais
 function desenharTribunais() {
   const h = quadroTribunais(T, comCitas); $("tribunais").hidden = $("irTribunais").hidden = !h; $("tribunais").innerHTML = h;
-  $("irTribunais").textContent = T.dim.tribunal.length > 2 ? "Tribunais" : [...T.dim.tribunal].sort((a) => (a === "STJ" ? -1 : 1)).join(" e ");
+  // primeiro o que o STF e o STJ já fixaram, depois como cada tribunal aplica
+  if (h && varios()) { $("tudo").classList.add("varios"); $("tribunais").before($("oficial")); $("irTribunais").before($("partes").querySelector('[href="#oficial"]')); }
+  $("irTribunais").textContent = varios() ? "Tribunais" : [...T.dim.tribunal].sort((a) => (a === "STJ" ? -1 : 1)).join(" e ");
 }
 $("tribunais").addEventListener("click", (e) => {
   const b = e.target.closest("[data-tribunal]"); if (!b) return;
