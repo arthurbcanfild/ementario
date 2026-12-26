@@ -1,8 +1,11 @@
-"""Coleta os acórdãos do TJSC na pesquisa pública antiga, devagar e com retomada.
+"""Coleta os acórdãos do TJSC na pesquisa pública antiga, com retomada.
 
 O portal antigo (busca.tjsc.jus.br) parou em outubro de 2025. O novo usa captcha
 e não é acessado. Vai do dia mais recente para o mais antigo; cada dia completo
 fica anotado, então uma nova execução continua de onde parou.
+
+Lê poucas páginas ao mesmo tempo. Se o site demora a responder, espera mais; se recusa
+ou pede verificação, para tudo na hora.
 
 Uso: python3 coleta/tjsc.py [--horas 5] [--maximo 440000] [--dia AAAA-MM-DD] [--base arquivo]
 """
@@ -10,10 +13,13 @@ import argparse
 import html
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 
 import base
@@ -23,7 +29,8 @@ import regras_tj
 URL = "https://busca.tjsc.jus.br/jurisprudencia/"
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
 ULTIMO_DIA = date(2025, 10, 8)
-PAUSA = 1.0          # segundos, no mínimo, entre uma resposta e o próximo pedido; um pedido por vez
+PAUSA = 0.3          # segundos entre uma resposta e o próximo pedido da mesma linha
+LINHAS = 6           # páginas lidas ao mesmo tempo; no teste, o portal respondeu no mesmo tempo com 1 e com 6
 POR_PAGINA = 50      # máximo aceito pelo portal
 MESES = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 CIVIL = ("Família e sucessões", "Consumidor", "Empresarial", "Civil", "Ambiental", "Previdenciário", "Processo civil")
@@ -108,38 +115,58 @@ def converter(bloco):
                 link=f"{URL}html.do?q=&only_ementa=&frase=&id={ident[1]}&categoria={ident[2]}", fonte="TJSC pesquisa pública"), None
 
 
-def ler_dia(con, dia):
-    """Baixa e grava um dia inteiro. Devolve (total informado, gravados, motivos)."""
-    pagina, total, blocos, motivos, gravados = 1, None, 0, {}, 0
-    while True:
-        antes = time.time()
-        t = pedir(dia, pagina)
-        time.sleep(max(PAUSA, min(20, (time.time() - antes) / 2)))  # site lento: espera mais
-        m = re.search(r"<b>([\d.]+)</b>\s*resultados? encontrad", t)
-        if not m:
-            if pagina == 1 and re.search(r"n.o encontrou resultados", t):
-                return 0, 0, {}
-            raise Parar(f"resposta fora do formato em {dia}, página {pagina}")
-        total = int(m[1].replace(".", ""))
-        itens = re.split(r'<div class="resultados">', t)[1:]
-        blocos += len(itens)
-        for b in itens:
-            reg, motivo = converter(b)
-            if reg and base.gravar(con, reg):
-                gravados += 1
-            else:
-                motivos[motivo or "repetido"] = motivos.get(motivo or "repetido", 0) + 1
-        if blocos >= total or not itens:
-            if blocos < total:
-                raise Parar(f"{dia}: vieram {blocos} de {total}")
-            return total, gravados, motivos
-        pagina += 1
+def ler_pagina(dia, pagina, parar):
+    """Baixa uma página. Devolve (total do dia, itens da página)."""
+    if parar.is_set():
+        raise Parar("interrompido porque outro pedido foi recusado")
+    antes = time.time()
+    t = pedir(dia, pagina)
+    demora = time.time() - antes
+    time.sleep(PAUSA if demora < 4 else min(20, demora))  # site lento: espera mais
+    m = re.search(r"<b>([\d.]+)</b>\s*resultados? encontrad", t)
+    if not m:
+        if pagina == 1 and re.search(r"n.o encontrou resultados", t):
+            return 0, []
+        raise Parar(f"resposta fora do formato em {dia}, página {pagina}")
+    return int(m[1].replace(".", "")), re.split(r'<div class="resultados">', t)[1:]
+
+
+def juntar(dia, primeira, outras):
+    """Junta as páginas de um dia. Se faltar algum acórdão, o dia não vale."""
+    total, itens = primeira
+    for f in outras:
+        t, novos = f.result()
+        if t != total:
+            raise Parar(f"{dia}: o total mudou de {total} para {t} durante a leitura")
+        itens = itens + novos
+    if len(itens) != total:
+        raise Parar(f"{dia}: vieram {len(itens)} de {total}")
+    return total, itens
+
+
+def gravar_dia(con, dia, total, itens):
+    """Converte e grava um dia completo. Devolve quantos entraram."""
+    motivos, gravados = {}, 0
+    for b in itens:
+        reg, motivo = converter(b)
+        if reg and base.gravar(con, reg):
+            gravados += 1
+        else:
+            motivos[motivo or "repetido"] = motivos.get(motivo or "repetido", 0) + 1
+    chave = f"tjsc/{dia}"
+    con.execute("INSERT OR REPLACE INTO arquivos(chave,versao,lidos) VALUES(?,?,?)", (chave, base.versao(str(total)), total))
+    con.executemany("INSERT OR REPLACE INTO fora VALUES(?,?,?)", [(chave, m, q) for m, q in motivos.items()])
+    con.commit()
+    if total:
+        print(dia, total, gravados, motivos or "", flush=True)
+    return gravados
 
 
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--horas", type=float, default=5)
     a.add_argument("--maximo", type=int, default=440000)  # o que cabe no site grátis, com folga; o mesmo teto está em tribunais.json
+    a.add_argument("--linhas", type=int, default=LINHAS)
     a.add_argument("--dia")
     a.add_argument("--base", default="dados/bases/TJSC.sqlite")
     a = a.parse_args()
@@ -150,25 +177,41 @@ def main():
     fim, corte = time.time() + a.horas * 3600, date.fromisoformat(base.corte())
     dia = date.fromisoformat(a.dia) if a.dia else ULTIMO_DIA
     n = con.execute("SELECT count(*) FROM acordaos").fetchone()[0]
-    aviso = None
-    while dia >= corte and time.time() < fim and n < a.maximo:
-        chave = f"tjsc/{dia}"
-        if chave not in feitos:
+    aviso, parar, fila = None, threading.Event(), deque()
+
+    def sair(e):
+        nonlocal aviso
+        parar.set()
+        aviso = aviso or str(e)
+
+    def seguinte():
+        """O próximo dia que falta, ou None."""
+        nonlocal dia
+        while dia >= corte:
+            d, dia = dia, (corte if a.dia else dia) - timedelta(1)
+            if f"tjsc/{d}" not in feitos:
+                return d
+        return None
+
+    # Primeiro a página 1 de cada dia, que diz o total; depois as outras, repartidas entre as linhas.
+    with ThreadPoolExecutor(a.linhas) as grupo:
+        abertos = deque()  # dias com a página 1 pedida
+        while True:
+            while not aviso and len(abertos) + len(fila) < a.linhas * 2 and time.time() < fim and n < a.maximo and (d := seguinte()):
+                abertos.append((d, grupo.submit(ler_pagina, d, 1, parar)))
+            if not abertos and not fila:
+                break
             try:
-                total, gravados, motivos = ler_dia(con, dia)
+                while abertos and (not fila or abertos[0][1].done()) and sum(len(o) for _, _, o in fila) < a.linhas * 8:
+                    d, f = abertos.popleft()
+                    primeira = f.result()
+                    paginas = -(-primeira[0] // POR_PAGINA)
+                    fila.append((d, primeira, [grupo.submit(ler_pagina, d, p, parar) for p in range(2, paginas + 1)]))
+                d, primeira, outras = fila.popleft()  # grava na ordem, do mais recente para o mais antigo
+                n += gravar_dia(con, d, *juntar(d, primeira, outras))
             except Parar as e:
                 con.rollback()
-                aviso = str(e)
-                break
-            con.execute("INSERT OR REPLACE INTO arquivos(chave,versao,lidos) VALUES(?,?,?)", (chave, base.versao(str(total)), total))
-            con.executemany("INSERT OR REPLACE INTO fora VALUES(?,?,?)", [(chave, m, q) for m, q in motivos.items()])
-            con.commit()
-            n += gravados
-            if total:
-                print(dia, total, gravados, motivos or "", flush=True)
-        if a.dia:
-            break
-        dia -= timedelta(1)
+                sair(e)
     print(f"TJSC: {n} acórdãos na base, até {dia}." + (f" PAROU: {aviso}" if aviso else ""))
     return 3 if aviso else 4 if dia < corte or n >= a.maximo else 0  # 3: o site pediu para parar; 4: terminou ou chegou ao máximo
 
