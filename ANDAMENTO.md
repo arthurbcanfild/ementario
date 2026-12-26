@@ -144,7 +144,8 @@ Testes feitos em 26/12/2026.
 ## Limites conhecidos
 - Até maio de 2026 o STJ publicava só uma seleção de acórdãos nos dados abertos; de junho em diante publica muito mais. O salto em 2026 não significa mais julgamentos.
 - Os dados do STJ não dizem se o processo corre em segredo de justiça. O site mostra só o que o tribunal já publica, sem nomes de partes.
-- TJSC: sem segredo de justiça e sem turmas recursais (cerca de 109 mil acórdãos).
+- TJSC: sem turmas recursais (cerca de 109 mil acórdãos).
+- Família, infância e crimes sexuais: por decisão do dono do projeto, de 26/12/2026, entram quando o próprio tribunal publica a ementa, com os nomes escondidos. No portal antigo do TJSC eles eram pulados por engano; os dias em que isso aconteceu são lidos de novo (`coleta/tjsc.py`). O portal não abre o inteiro teor deles nem tem página direta: o link leva à pesquisa do tribunal.
 - Os resumos dos temas leram só a ementa, e de uma amostra: "igual" ou "diferente" vale para os casos lidos.
 - Regras automáticas erram. O link oficial está em todos os resultados.
 

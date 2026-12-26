@@ -45,7 +45,7 @@ O melhor modelo é `coleta/trf4.py` (`converter`, `classificar`). Em resumo:
 - `regras.registrar_julgadores([relator])` antes de esconder nomes, para o relator não ser escondido. Ao abrir uma base que já existe, registre todos os relatores dela.
 - `regras_tj.esconder(ementa)` esconde nomes de partes; `regras.esconder_na_decisao(decisao)` faz o mesmo no dispositivo.
 - `regras_tj.materia(ementa, orgao, classe, competencia)` e `regras_tj.resultado(ementa)`; se houver dispositivo separado, tente antes `regras.resultado(decisao)`.
-- Processo em segredo de justiça não entra. Na dúvida, fica de fora.
+- Processo em segredo de justiça (família, infância, crimes sexuais) entra quando o próprio tribunal publica a ementa, sempre com os nomes escondidos. Sem ementa publicada, fica de fora.
 
 Se um tribunal escrever o resultado de um jeito que as regras não entendem, acrescente a regra com um teste em `testes/test_regras.py`, sem mudar o que já funciona, e aumente `VERSAO`.
 

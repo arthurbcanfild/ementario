@@ -2,7 +2,7 @@
  "STJ": {"nome": "Superior Tribunal de Justiça", "fonte": "Portal de Dados Abertos do STJ", "url": "https://dadosabertos.web.stj.jus.br/group/jurisprudencia", "licenca": "CC-BY",
   "aviso": "a partir de junho de 2026 o tribunal passou a publicar muito mais acórdãos nos dados abertos; antes, só uma seleção. O salto em 2026 não quer dizer que houve mais julgamentos."},
  "TJSC": {"nome": "Tribunal de Justiça de Santa Catarina", "fonte": "Pesquisa pública de jurisprudência (portal antigo)", "url": "https://busca.tjsc.jus.br/jurisprudencia/", "licenca": "", "maximo": 440000,
-  "aviso": "até 08/10/2025, acórdãos das câmaras. Depois disso o tribunal mudou para uma pesquisa com captcha: entram só as decisões que ele mesmo escolhe e publica no informativo mensal, cerca de 35 por mês. Processos em segredo de justiça e turmas recursais ficam de fora. Para caber na hospedagem gratuita, ficam no máximo 440 mil acórdãos, os mais recentes."},
+  "aviso": "até 08/10/2025, acórdãos das câmaras. Depois disso o tribunal mudou para uma pesquisa com captcha: entram só as decisões que ele mesmo escolhe e publica no informativo mensal, cerca de 35 por mês. Família, infância e crimes sexuais entram pela ementa que o tribunal publica, com os nomes escondidos; o inteiro teor deles não é aberto. Turmas recursais ficam de fora. Para caber na hospedagem gratuita, ficam no máximo 440 mil acórdãos, os mais recentes."},
  "TRF4": {"nome": "Tribunal Regional Federal da 4ª Região", "fonte": "Pesquisa pública de jurisprudência do TRF4", "url": "https://jurisprudencia.trf4.jus.br/", "licenca": "",
   "aviso": "só acórdãos de processos vindos de Santa Catarina. O tribunal também julga os casos do Paraná e do Rio Grande do Sul, que não cabem na hospedagem gratuita."}
 }
