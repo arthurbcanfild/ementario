@@ -4269,5 +4269,761 @@
    "animal silvestre guarda crime ambiental"
   ],
   "penal": true
+ },
+ {
+  "slug": "alimentos-avoengos",
+  "titulo": "Pensão paga pelos avós",
+  "area": "Família e sucessões",
+  "pergunta": "Quando os avós têm de pagar pensão aos netos?",
+  "apelidos": "alimentos avoengos, avó, avô, neto, obrigação subsidiária, complementar, Súmula 596",
+  "pesquisa": "alimentos avoengos",
+  "filtros": {
+   "materia": [
+    "Família e sucessões"
+   ]
+  },
+  "noTitulo": "avoeng|\\bavos?\\b|progenitor|ascendente",
+  "noTexto": "avoeng|\\bavos?\\b",
+  "foraDoTitulo": "guarda|convivencia|visita|adocao|paternidade",
+  "lados": {
+   "favor": "Mandaram os avós pagar ou mantiveram a pensão",
+   "contra": "Afastaram ou reduziram a pensão dos avós"
+  },
+  "partes": {
+   "autor": "alimentand[oa]s?|exequentes?|net[oa]s?|credor[ae]?s?",
+   "reu": "alimentantes?|avos?|avo patern[oa]|avo matern[oa]|executad[oa]s?|demandad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem pede a pensão",
+   "reu": "Os avós"
+  },
+  "habeas": "reu",
+  "recortes": [
+   {
+    "nome": "Falta de recursos dos pais",
+    "regra": "(?:incapacidade|impossibilidade|insuficiencia|esgotamento|exaurimento|exauri|esgota)[^.;]{0,80}(?:genitor|pais?\\b|pai|mae|total|parcial|meios)|capacidade[^.;]{0,30}(?:genitor|pai\\b|mae)"
+   },
+   {
+    "nome": "Obrigação complementar e subsidiária",
+    "regra": "subsidiari|complementar|\\b596\\b"
+   },
+   {
+    "nome": "Dinheiro e idade dos avós",
+    "regra": "(?:capacidade|possibilidade|condic)[^.;]{0,50}(?:avo|financeira d[oa]s? (?:alimentante|demandad|requerid|reu))|idos[oa]|aposentad|problemas? de saude"
+   },
+   {
+    "nome": "Todos os avós no processo",
+    "regra": "litisconsorcio|chamamento|avos (?:paternos e maternos|maternos e paternos)|demais avos"
+   },
+   {
+    "nome": "Prisão dos avós por dívida",
+    "regra": "prisao|coercitiv"
+   }
+  ],
+  "sumulas": [
+   596
+  ],
+  "temas": [
+   1310
+  ],
+  "vigiar": "\\bavos\\b.{0,80}aliment|aliment.{0,80}\\bavos\\b",
+  "tambem": [
+   "obrigação alimentar dos avós",
+   "pensão alimentícia avós complementar subsidiária",
+   "alimentos avós paternos"
+  ]
+ },
+ {
+  "slug": "guarda-e-convivencia",
+  "titulo": "Guarda dos filhos e direito de visita",
+  "area": "Família e sucessões",
+  "pergunta": "Com quem ficam os filhos e quando a guarda muda?",
+  "apelidos": "guarda compartilhada, guarda unilateral, visitas, convivência, alienação parental, lar de referência, avós, custódia",
+  "pesquisa": "guarda compartilhada melhor interesse",
+  "filtros": {
+   "materia": [
+    "Família e sucessões"
+   ]
+  },
+  "noTitulo": "\\bguarda\\b|convivencia|visita|alienacao parental|custodia",
+  "noTexto": "\\bguarda\\b|convivencia (?:patern|matern|familiar|com)|visita",
+  "foraDoTitulo": "poder familiar|adocao|acolhimento|previdenciari|pensao por morte|guarda municipal|divida alimentar|prisao|sentenca estrangeira contestada",
+  "lados": {
+   "favor": "Mudaram ou ampliaram a guarda ou a convivência",
+   "contra": "Mantiveram como estava"
+  },
+  "partes": {
+   "autor": "autor(?:a|es)?",
+   "reu": "re(?:u|us)?"
+  },
+  "nomes": {
+   "autor": "Quem entrou com a ação",
+   "reu": "A outra parte"
+  },
+  "recortes": [
+   {
+    "nome": "Guarda compartilhada",
+    "regra": "compartilhad"
+   },
+   {
+    "nome": "Guarda com um só dos pais",
+    "regra": "unilateral|exclusiv"
+   },
+   {
+    "nome": "Visitas e convivência",
+    "regra": "visita|convivencia (?:patern|matern|familiar|com)|pernoite"
+   },
+   {
+    "nome": "Alienação parental",
+    "regra": "alienacao parental"
+   },
+   {
+    "nome": "Guarda com avós ou parentes",
+    "regra": "\\bavos?\\b|\\bti[oa]s?\\b|terceir|familia extensa"
+   },
+   {
+    "nome": "Mudança de cidade ou país",
+    "regra": "mudanca de (?:domicilio|residencia|cidade|endereco)|exterior|outro (?:pais|estado|municipio)|haia|subtracao internacional"
+   },
+   {
+    "nome": "Estudo social e escuta da criança",
+    "regra": "estudo (?:social|psicossocial)|laudo (?:social|psico)|psicolog|oitiva d[oa]s? (?:menor|crianc|adolesc|infante)|escuta"
+   }
+  ],
+  "sumulas": [
+   383
+  ],
+  "temas": [],
+  "vigiar": "guarda (?:compartilhada|dos? filh|do menor|unilateral)|alienacao parental",
+  "tambem": [
+   "modificação de guarda",
+   "guarda unilateral genitora",
+   "regulamentação de visitas convivência",
+   "alienação parental",
+   "guarda avós netos"
+  ]
+ },
+ {
+  "slug": "poder-familiar-e-adocao",
+  "titulo": "Perda do poder familiar e adoção",
+  "area": "Família e sucessões",
+  "pergunta": "Quando os pais perdem os filhos e a adoção é autorizada?",
+  "apelidos": "destituição, acolhimento institucional, abrigo, cadastro de adoção, adoção à brasileira, intuitu personae, adoção unilateral, ECA",
+  "pesquisa": "destituição do poder familiar",
+  "noTitulo": "poder familiar|\\badocao\\b|adotant|adotand|acolhimento (?:institucional|familiar)",
+  "noTexto": "poder familiar|\\badocao (?:d[aeo]|unilateral|conjunta|intuitu|a brasileira|avoenga|tardia|postuma|post)|adotant|adotand|cadastro (?:nacional )?de (?:adocao|adotantes)|acolhimento institucional",
+  "foraDoTitulo": "licenca|adicional|salario|previdenciari|penal|estupro|adocao (?:de medidas|d[oa]s? (?:fundament|razoes|teoria|tese|procedimento|tabela|regime|sistema))|per relationem",
+  "lados": {
+   "favor": "Mantiveram a criança com a família ou devolveram",
+   "contra": "Retiraram a criança ou o poder familiar, ou autorizaram a adoção"
+  },
+  "partes": {
+   "autor": "ministerio publico|autor(?:a|es)?|adotantes?|requerentes?",
+   "reu": "re(?:u|us)?|genitor(?:a|es)?|mae|pai|pais"
+  },
+  "nomes": {
+   "autor": "Ministério Público ou quem quer adotar",
+   "reu": "Os pais"
+  },
+  "recortes": [
+   {
+    "nome": "Negligência e abandono",
+    "regra": "negligenc|abandon|descumprimento[^.;]{0,40}deveres"
+   },
+   {
+    "nome": "Drogas ou álcool",
+    "regra": "drog|entorpecent|quimic|alcool|etilic|toxic"
+   },
+   {
+    "nome": "Violência ou abuso",
+    "regra": "violencia|abuso|agress|maus[- ]tratos"
+   },
+   {
+    "nome": "Avós e outros parentes",
+    "regra": "\\bavos?\\b|\\bti[oa]s?\\b|familia extensa|parentes"
+   },
+   {
+    "nome": "Fila de adoção e entrega direta",
+    "regra": "cadastro|intuitu personae|adocao (?:direta|a brasileira|irregular)|burla"
+   },
+   {
+    "nome": "Adoção de enteado, neto ou adulto",
+    "regra": "unilateral|padrasto|madrasta|avoenga|\\bmaior(?:es)? de (?:idade|18|dezoito)|adocao de maior"
+   },
+   {
+    "nome": "Criança acolhida em abrigo",
+    "regra": "acolhimento|abrig"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "poder familiar|\\badocao de (?:crianc|menor|adolesc)|adotante",
+  "tambem": [
+   "adoção destituição do poder familiar negligência",
+   "adoção cadastro nacional intuitu personae",
+   "acolhimento institucional criança melhor interesse",
+   "adoção avós neto",
+   "adoção unilateral",
+   "destituição do poder familiar dependência química"
+  ]
+ },
+ {
+  "slug": "valor-da-pensao",
+  "titulo": "Valor da pensão: aumentar ou diminuir",
+  "area": "Família e sucessões",
+  "pergunta": "O que faz a pensão subir ou descer?",
+  "apelidos": "revisão de alimentos, revisional, majoração, redução, minoração, binômio necessidade possibilidade, trinômio, percentual, salário mínimo",
+  "pesquisa": "revisão de alimentos necessidade possibilidade",
+  "filtros": {
+   "materia": [
+    "Família e sucessões"
+   ]
+  },
+  "noTitulo": "aliment|pensao|verba alimentar",
+  "noTexto": "major|reduc|reduz|minora|revis(?:ao|ional)|binomio|trinomio|fixa(?:cao|dos|da)|quantum",
+  "foraDoTitulo": "exonera|execucao|cumprimento de sentenca|prisao|avoeng|\\bavos?\\b|partilha|inventario|gestante|gravidic|acidente|ex delicto|indenizacao|ato ilicito|previdenciari|homologacao de decisao estrangeira",
+  "lados": {
+   "favor": "Aumentaram a pensão ou negaram a redução",
+   "contra": "Diminuíram a pensão ou negaram o aumento"
+  },
+  "partes": {
+   "autor": "alimentand[oa]s?|filh[oa]s?|credor[ae]?s?",
+   "reu": "alimentantes?|genitor|devedor[ae]?s?|pai",
+   "invertido": "^(?!.*(?:movida|ajuizada|proposta) (?:por|pel[oa]s?) (?:filh|alimentand|menor))(?:.*revis(?:ao|ional).{0,120}(?:improcedencia|indefer).*(?:reducao|minora)|.*revis(?:ao|ional) de alimentos[^.]{0,40} (?:pelo|por) (?:genitor|alimentante|pai))"
+  },
+  "nomes": {
+   "autor": "Quem recebe a pensão",
+   "reu": "Quem paga a pensão"
+  },
+  "recortes": [
+   {
+    "nome": "Perda de renda ou desemprego",
+    "regra": "desempreg|(?:perda|reducao|diminuicao|decrescimo|alteracao|modificacao)[^.;]{0,50}(?:renda|capacidade|condic|situacao|financeir|rendiment|possibilidade)"
+   },
+   {
+    "nome": "Outro filho ou nova família",
+    "regra": "nov[oa]s? (?:filh|famil|prole)|outr[oa]s? filh|nascimento|constituicao de nova"
+   },
+   {
+    "nome": "Filho com doença ou deficiência",
+    "regra": "autis|deficien|doenca|enfermidade|tratamento|necessidades especiais|saude"
+   },
+   {
+    "nome": "Porcentagem do salário",
+    "regra": "%|por cento|percentual|rendimentos liquidos|salario minimo"
+   },
+   {
+    "nome": "13º, férias e outras verbas",
+    "regra": "decimo terceiro|13|ferias|horas extras|participacao nos lucros|\\bplr\\b|verbas rescis"
+   },
+   {
+    "nome": "Sinais de riqueza",
+    "regra": "sinais exteriores|padrao de vida|teoria da aparencia|ostenta"
+   }
+  ],
+  "sumulas": [
+   277,
+   621
+  ],
+  "temas": [
+   192
+  ],
+  "stf": {
+   "RG": [
+    821
+   ]
+  },
+  "vigiar": "pensao alimenticia|\\balimentos\\b.{0,60}(?:fixa|revis|major|reduz)",
+  "tambem": [
+   "majoração dos alimentos filho menor",
+   "redução dos alimentos capacidade financeira",
+   "minoração pensão alimentícia genitor",
+   "fixação de alimentos percentual rendimentos",
+   "revisional de alimentos alteração situação financeira"
+  ]
+ },
+ {
+  "slug": "fim-da-pensao",
+  "titulo": "Fim da pensão: filho maior e ex-cônjuge",
+  "area": "Família e sucessões",
+  "pergunta": "Quando quem paga pensão pode parar de pagar?",
+  "apelidos": "exoneração de alimentos, maioridade, faculdade, estudante, ex-esposa, ex-marido, alimentos transitórios, Súmula 358",
+  "pesquisa": "exoneração de alimentos",
+  "filtros": {
+   "materia": [
+    "Família e sucessões"
+   ]
+  },
+  "noTitulo": "exonera|maioridade|ex-? ?(?:conjuge|espos|companheir|mulher|marido)|transitori",
+  "noTexto": "exonera|maioridade|transitori|ex-? ?(?:conjuge|espos|companheir|mulher|marido)[^.]{0,120}aliment|aliment[^.]{0,120}ex-? ?(?:conjuge|espos|companheir|mulher|marido)",
+  "foraDoTitulo": "prisao|partilha|avoeng|usucap|aluguel|alugue(?:is|res)|execucao|cumprimento de sentenca|paternidade|modificacao de guarda|acao de guarda|inventario",
+  "lados": {
+   "favor": "Mantiveram a pensão",
+   "contra": "Encerraram a pensão ou deram prazo para acabar"
+  },
+  "partes": {
+   "autor": "alimentand[oa]s?|filh[oa]s?|credor[ae]?s?|ex-?(?:espos|mulher|companheira)a?|virago",
+   "reu": "alimentantes?|genitor|devedor[ae]?s?|pai|ex-?marido|varao",
+   "invertido": "exonera"
+  },
+  "nomes": {
+   "autor": "Quem recebe a pensão",
+   "reu": "Quem paga a pensão"
+  },
+  "recortes": [
+   {
+    "nome": "Filho que fez 18 anos",
+    "regra": "maioridade|maior(?:es)? de idade|filh[oa]s? maior"
+   },
+   {
+    "nome": "Filho que estuda",
+    "regra": "estud|universi|faculdade|ensino|curs(?:o|ando)|matricul"
+   },
+   {
+    "nome": "Ex-marido ou ex-mulher",
+    "regra": "ex-? ?(?:conjuge|espos|companheir|mulher|marido)|entre conjuges"
+   },
+   {
+    "nome": "Pensão com prazo para acabar",
+    "regra": "transitori|prazo (?:certo|determinado|razoavel)|carater temporario|tempo suficiente"
+   },
+   {
+    "nome": "Doença ou idade avançada",
+    "regra": "doenca|enfermidade|incapac|idade avancada|deficien|saude"
+   },
+   {
+    "nome": "Novo casamento ou união",
+    "regra": "nov[ao] (?:casamento|uniao|relacionamento|companheir)|contraiu|uniao estavel"
+   }
+  ],
+  "sumulas": [
+   358,
+   621
+  ],
+  "temas": [],
+  "vigiar": "exonera.{0,80}aliment|aliment.{0,80}exonera",
+  "tambem": [
+   "exoneração de alimentos maioridade",
+   "alimentos ex-cônjuge transitórios",
+   "alimentos filho maior universitário",
+   "exoneração pensão ex-esposa",
+   "maioridade necessidade alimentos prova"
+  ]
+ },
+ {
+  "slug": "curatela",
+  "titulo": "Curatela e interdição",
+  "area": "Família e sucessões",
+  "pergunta": "Quando alguém passa a precisar de curador, e para quais atos?",
+  "apelidos": "interdição, incapacidade, curador, Estatuto da Pessoa com Deficiência, Alzheimer, idoso, tomada de decisão apoiada",
+  "pesquisa": "curatela interdição",
+  "noTitulo": "curatela|interdic(?:ao|t)|interditand|curador",
+  "noTexto": "curatela|curatelad|interditand|interditad|acao de interdicao|\\bcurador(?:a)?\\b(?! especial)",
+  "foraDoTitulo": "interdicao (?:de|do|parcial de|temporaria de|total de) (?:direit|estabelec|ativid|comerc|obra|exercicio|funcion)|curador especial|penal|estabelecimento|vigilancia sanitaria|poder de policia|execucao fiscal|consignado|suspensao de liminar|vicios construtivos|edificio|comunidade terapeutica|parque industrial|declaratoria de nulidade de ato|impenhorabilidade|inventariante|acidente de trabalho|carga horaria|plano de saude|pensao graciosa|exibicao de documentos|doacao",
+  "lados": {
+   "favor": "Decretaram, mantiveram ou ampliaram a curatela",
+   "contra": "Negaram, limitaram ou encerraram a curatela"
+  },
+  "partes": {
+   "autor": "autor(?:a|es)?|requerentes?",
+   "reu": "interditand[oa]|interditad[oa]|curatelad[oa]|re(?:u|us)?|requerid[oa]"
+  },
+  "nomes": {
+   "autor": "Quem pediu a curatela",
+   "reu": "A pessoa curatelada ou a outra parte"
+  },
+  "recortes": [
+   {
+    "nome": "Laudo e entrevista",
+    "regra": "pericia|laudo|entrevista|equipe multidisciplinar|prova tecnica"
+   },
+   {
+    "nome": "Quem será o curador",
+    "regra": "(?:nomeac|escolha|substitui|remocao|destitui)[^.;]{0,40}curador|curatela compartilhada|ordem de preferencia"
+   },
+   {
+    "nome": "Limites: só bens e negócios",
+    "regra": "patrimoni|negocia|limites da curatela|medida extraordinaria|absolutamente incapaz|incapacidade (?:relativa|absoluta)"
+   },
+   {
+    "nome": "Prestação de contas",
+    "regra": "prestacao de contas|prestar contas"
+   },
+   {
+    "nome": "Idoso e Alzheimer",
+    "regra": "idos[oa]|alzheimer|demencia"
+   },
+   {
+    "nome": "Venda de bens do curatelado",
+    "regra": "alvara|alienacao de (?:bem|imovel)|venda"
+   },
+   {
+    "nome": "Atos feitos antes da curatela",
+    "regra": "nulidade d[oe]|anulac|efeitos (?:retroativ|ex)|ex (?:nunc|tunc)|anterior(?:es)? a (?:sentenca|interdicao)"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    1096
+   ]
+  },
+  "vigiar": "curatela|interditad",
+  "tambem": [
+   "interdição incapacidade relativa curador",
+   "ação de interdição laudo pericial",
+   "curatela estatuto da pessoa com deficiência",
+   "remoção de curador",
+   "curatela prestação de contas"
+  ]
+ },
+ {
+  "slug": "medidas-protetivas",
+  "titulo": "Medidas protetivas da Lei Maria da Penha",
+  "area": "Criminal",
+  "pergunta": "Quando a medida protetiva é dada, mantida ou encerrada?",
+  "apelidos": "violência doméstica, afastamento do lar, proibição de contato, distância, descumprimento, art. 24-A, prazo, revogação",
+  "pesquisa": "medidas protetivas de urgência",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "protetiva|24-a",
+  "noTexto": "medidas? protetivas?",
+  "foraDoTitulo": "homicidio|feminicidio|juri\\b|pronuncia|estupro|dosimetria|trafico",
+  "lados": {
+   "favor": "Revogaram, encurtaram ou negaram a medida, ou absolveram",
+   "contra": "Deram ou mantiveram a medida ou a condenação"
+  },
+  "recortes": [
+   {
+    "nome": "Prazo e duração",
+    "regra": "prazo|vigencia|duracao|indeterminad|temporari|perdur|\\b1\\.?249\\b"
+   },
+   {
+    "nome": "Palavra da vítima",
+    "regra": "(?:palavra|relato|depoimento|declarac)[a-z]*[^.;]{0,30}(?:vitima|ofendid)"
+   },
+   {
+    "nome": "Descumprir a medida (art. 24-A)",
+    "regra": "24-a|descumpri"
+   },
+   {
+    "nome": "Prisão por descumprir",
+    "regra": "prisao preventiva|custodia cautelar|segregacao"
+   },
+   {
+    "nome": "Contato aceito pela vítima",
+    "regra": "consentimento|anuencia|aproximacao[^.;]{0,30}(?:vitima|voluntaria)|reconcilia|iniciativa da vitima"
+   },
+   {
+    "nome": "Sem inquérito ou processo",
+    "regra": "(?:independ|ausencia|inexist|arquiv|autonom)[^.;]{0,60}(?:inquerito|acao penal|boletim|processo|persecucao)"
+   },
+   {
+    "nome": "Quando a lei se aplica",
+    "regra": "(?:aplicabilidade|incidencia|inaplicabilidade)[^.;]{0,30}(?:lei maria|lei n?\\.? ?11\\.340)|genero|coabitacao|vulnerabilidade|competencia d[oa] (?:juizado|vara)"
+   }
+  ],
+  "sumulas": [
+   600
+  ],
+  "temas": [
+   1249,
+   1186
+  ],
+  "stf": {
+   "RG": [
+    1412
+   ]
+  },
+  "vigiar": "medidas? protetivas?",
+  "tambem": [
+   "medidas protetivas revogação ausência de risco",
+   "descumprimento de medida protetiva art. 24-A",
+   "medidas protetivas prazo tema 1249",
+   "medida protetiva prisão preventiva descumprimento",
+   "medidas protetivas arquivamento do inquérito"
+  ]
+ },
+ {
+  "slug": "violencia-domestica-provas",
+  "titulo": "Violência doméstica: provas e pena",
+  "area": "Criminal",
+  "pergunta": "A palavra da vítima basta para condenar por violência doméstica?",
+  "apelidos": "Maria da Penha, lesão corporal, ameaça, vias de fato, laudo, dano moral, substituição da pena, sursis, perseguição, stalking",
+  "pesquisa": "violência doméstica palavra da vítima",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "violencia domestica|maria da penha|11\\.340|contra (?:a )?mulher|ambito (?:domestico|familiar)|lesao corporal|ameaca|vias de fato",
+  "noTexto": "violencia domestica|maria da penha|11\\.340|(?:ambito|contexto) (?:domestico|familiar)",
+  "foraDoTitulo": "protetiva|24-a|homicidio|feminicidio|juri\\b|pronuncia|estupro|prisao preventiva|competencia|excesso de prazo|trafico|conflito (?:negativo |positivo )?de jurisdicao|prisao cautelar|execucao penal|comutacao",
+  "lados": {
+   "favor": "Absolveram ou reduziram a pena",
+   "contra": "Mantiveram a condenação"
+  },
+  "recortes": [
+   {
+    "nome": "Palavra da vítima",
+    "regra": "(?:palavra|depoimento|relato|declarac)[a-z]*[^.;]{0,30}(?:vitima|ofendid)"
+   },
+   {
+    "nome": "Exame de corpo de delito",
+    "regra": "laudo|exame de corpo|pericia|prontuario|atestado"
+   },
+   {
+    "nome": "Vítima que voltou atrás",
+    "regra": "retrata|desinteresse da vitima|renuncia a representacao|reconcilia|audiencia (?:do|prevista no) art"
+   },
+   {
+    "nome": "Legítima defesa e agressões dos dois",
+    "regra": "legitima defesa|agressoes (?:mutua|reciproca)"
+   },
+   {
+    "nome": "Indenização à vítima",
+    "regra": "dano moral|danos morais|387|indenizac|reparac"
+   },
+   {
+    "nome": "Troca da prisão por outra pena",
+    "regra": "substituicao|restritiva|sursis|suspensao condicional|\\b588\\b|\\b536\\b"
+   },
+   {
+    "nome": "Ameaça e perseguição",
+    "regra": "ameaca|perseguicao|147"
+   }
+  ],
+  "sumulas": [
+   536,
+   542,
+   588,
+   589,
+   600
+  ],
+  "temas": [
+   983,
+   1167,
+   1186,
+   1189,
+   1197,
+   1333
+  ],
+  "stf": {
+   "RG": [
+    1370
+   ]
+  },
+  "vigiar": "violencia domestica|maria da penha",
+  "tambem": [
+   "lesão corporal violência doméstica absolvição insuficiência de provas",
+   "violência doméstica dano moral tema 983",
+   "ameaça violência doméstica palavra da vítima",
+   "violência doméstica substituição pena restritiva súmula 588",
+   "lesão corporal doméstica legítima defesa",
+   "vias de fato violência doméstica"
+  ]
+ },
+ {
+  "slug": "estupro-e-importunacao-sexual",
+  "titulo": "Estupro e importunação sexual",
+  "area": "Criminal",
+  "pergunta": "A partir dos 14 anos da vítima: o que basta para provar, e quando é importunação e não estupro?",
+  "apelidos": "dignidade sexual, art. 213, art. 215-A, assédio, palavra da vítima, violência, grave ameaça, desclassificação",
+  "pesquisa": "estupro palavra da vítima importunação sexual",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "estupro|importunacao|215-a|\\b213\\b|dignidade sexual|assedio sexual",
+  "noTexto": "\\bestupro\\b|importunacao sexual|215-a|assedio sexual",
+  "foraDoTitulo": "vulneravel|217-a|prisao preventiva|progressao|indulto|execucao penal|homicidio|excesso de prazo|criminologic|14 anos|quatorze|catorze",
+  "lados": {
+   "favor": "Absolveram, reduziram a pena ou mudaram para crime mais leve",
+   "contra": "Mantiveram a condenação"
+  },
+  "recortes": [
+   {
+    "nome": "Palavra da vítima",
+    "regra": "(?:palavra|depoimento|relato|declarac)[a-z]*[^.;]{0,30}(?:vitima|ofendid)"
+   },
+   {
+    "nome": "Importunação sexual (art. 215-A)",
+    "regra": "importunacao|215-a"
+   },
+   {
+    "nome": "Mudança para crime mais leve",
+    "regra": "desclassifica"
+   },
+   {
+    "nome": "Violência ou grave ameaça",
+    "regra": "(?:violencia|grave ameaca|dissenso|resistencia|consentimento)"
+   },
+   {
+    "nome": "Exame e vestígios",
+    "regra": "laudo|exame|pericia|vestigio|\\bdna\\b"
+   },
+   {
+    "nome": "Tentativa ou crime completo",
+    "regra": "tentativa|tentad[oa]|consuma"
+   },
+   {
+    "nome": "Pena e regime",
+    "regra": "dosimetria|pena-base|regime|continuidade delitiva|226"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   581,
+   1215
+  ],
+  "vigiar": "\\bestupro\\b|importunacao sexual|dignidade sexual",
+  "tambem": [
+   "importunação sexual palavra da vítima",
+   "estupro desclassificação importunação sexual",
+   "estupro absolvição insuficiência de provas",
+   "estupro grave ameaça violência consentimento",
+   "importunação sexual absolvição",
+   "assédio sexual palavra da vítima"
+  ]
+ },
+ {
+  "slug": "abuso-de-criancas-na-internet",
+  "titulo": "Abuso sexual infantil na internet",
+  "area": "Criminal",
+  "pergunta": "Guardar e compartilhar material de abuso infantil são crimes separados?",
+  "apelidos": "pornografia infantil, art. 241-A, art. 241-B, ECA, armazenar, compartilhar, pedofilia, busca em celular, competência federal",
+  "pesquisa": "pornografia infantil 241-A 241-B",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "pornogra|241|estatuto da crianca|crianca|adolescente|infant",
+  "noTexto": "pornogra|241-?[abcd]|cena de sexo",
+  "foraDoTitulo": "trafico|homicidio|ato infracional|expulsao",
+  "lados": {
+   "favor": "Absolveram, anularam ou reduziram a pena",
+   "contra": "Mantiveram a condenação, a prisão ou a investigação"
+  },
+  "recortes": [
+   {
+    "nome": "Guardar e compartilhar",
+    "regra": "consuncao|absorc|autonom|concurso material|241-a[^.;]{0,60}241-b|\\b1\\.?168\\b"
+   },
+   {
+    "nome": "Provas no celular ou computador",
+    "regra": "celular|computador|dispositiv|arquivos|cadeia de custodia|hash|pericia|laudo|busca e apreensao"
+   },
+   {
+    "nome": "Justiça Federal ou Estadual",
+    "regra": "justica (?:federal|estadual)|competencia|transnacional|internacional"
+   },
+   {
+    "nome": "Vários episódios (continuidade)",
+    "regra": "continuidade delitiva|crime continuado|\\b71\\b"
+   },
+   {
+    "nome": "Prisão antes da condenação",
+    "regra": "prisao preventiva|custodia|medidas cautelares|ordem publica"
+   },
+   {
+    "nome": "Pena e regime",
+    "regra": "dosimetria|pena-base|regime|causa de aumento"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1168
+  ],
+  "stf": {
+   "RG": [
+    393
+   ]
+  },
+  "vigiar": "pornogra|241-[ab]",
+  "tambem": [
+   "armazenamento pornografia infantil art. 241-B",
+   "pornografia infantil competência justiça federal",
+   "pornografia infantil prisão preventiva",
+   "pornografia infantil art. 241-A art. 241-B crimes autônomos",
+   "pornografia infantil busca e apreensão"
+  ]
+ },
+ {
+  "slug": "ato-infracional",
+  "titulo": "Adolescente: internação e outras medidas",
+  "area": "Criminal",
+  "pergunta": "Quando o adolescente pode ser internado?",
+  "apelidos": "ato infracional, medida socioeducativa, internação, semiliberdade, liberdade assistida, ECA, menor infrator, art. 122",
+  "pesquisa": "ato infracional medida socioeducativa internação",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "infraciona|socioeducativ|socio-educativ|adolescente|eca\\b|crianca e d[oe] adolescente",
+  "noTexto": "infraciona|socioeducativ|socio-educativ",
+  "foraDoTitulo": "corrupcao de menor|pena-base|organizacao criminosa|prisao preventiva|servidor|agente|revisao criminal|trafico privilegiado",
+  "lados": {
+   "favor": "Afastaram ou trocaram a medida por outra mais leve",
+   "contra": "Aplicaram ou mantiveram a medida"
+  },
+  "recortes": [
+   {
+    "nome": "Internação",
+    "regra": "internacao"
+   },
+   {
+    "nome": "Tráfico de drogas",
+    "regra": "trafico|\\b492\\b|entorpecent"
+   },
+   {
+    "nome": "Violência ou grave ameaça",
+    "regra": "violencia|grave ameaca|roubo|estupro|homicidio"
+   },
+   {
+    "nome": "Repetição de atos",
+    "regra": "reitera|reinciden|antecedentes"
+   },
+   {
+    "nome": "Semiliberdade e liberdade assistida",
+    "regra": "semiliberdade|liberdade assistida|prestacao de servicos"
+   },
+   {
+    "nome": "Depois dos 18 anos",
+    "regra": "maioridade|21 anos|vinte e um anos|\\b605\\b|\\b992\\b"
+   },
+   {
+    "nome": "Tempo passado e prescrição",
+    "regra": "prescri|atualidade|contemporaneidade|decurso do tempo|lapso"
+   }
+  ],
+  "sumulas": [
+   108,
+   265,
+   338,
+   342,
+   492,
+   605
+  ],
+  "temas": [
+   992,
+   1269,
+   1361
+  ],
+  "vigiar": "ato infracional|atos infracionais|socioeducativ|socio-educativ",
+  "tambem": [
+   "internação ato infracional tráfico súmula 492",
+   "ato infracional roubo internação grave ameaça",
+   "medida socioeducativa maioridade extinção",
+   "semiliberdade ato infracional",
+   "ato infracional insuficiência de provas improcedência",
+   "medida socioeducativa prescrição"
+  ]
  }
 ]

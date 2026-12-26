@@ -48,7 +48,7 @@ def converter(r, fonte):
     return dict(uid="STJ-" + r["id"], chave=base.chave("STJ", processo, julgado, ementa), tribunal="STJ",
                 processo=processo, classe=classe, orgao=nome_proprio(orgao), relator=nome_proprio(r["ministroRelator"]),
                 julgado=julgado, publicado=pub, ementa=regras.esconder_pessoas(regras.sem_rotulo(ementa)),
-                decisao=regras.limpar_decisao(r.get("decisao")),
+                decisao=regras.limpar_decisao(r.get("decisao"), ementa),
                 materia=regras.materia(ementa, orgao, classe, leis, COMPETENCIA.get(orgao)),
                 resultado=regras.resultado(r.get("decisao"), ementa), link=link, fonte=fonte)
 

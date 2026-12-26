@@ -6,7 +6,7 @@ import { radical, tokens } from "../site/nucleo/texto.js";
 import { fonteLocal } from "../indexador/fonte_local.mjs";
 import { citacao, frasePlacar, perguntaIa, esc } from "../site/formatar.js";
 
-// textos inventados, só em pasta temporária: nunca entram na base
+// textos inventados, só em pasta temporária: nunca entram na base. As siglas vão no comando para a montagem não buscar na rede os tribunais de outros repositórios
 const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "indice-")), arq = path.join(pasta, "b.sqlite");
 const T = [
   ["2026-03-01", "FAMÍLIA. GUARDA COMPARTILHADA. MELHOR INTERESSE. 1. Texto sobre a criança.", "Família e sucessões", "negou"],
@@ -21,7 +21,7 @@ execFileSync("python3", ["-c", "import sys;sys.path.insert(0,'coleta');import ba
 const db = new DatabaseSync(arq), ins = db.prepare("INSERT INTO acordaos VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 for (const trib of ["STJ", "TJXX"]) T.forEach(([d, e, m, r], i) => ins.run(`${trib}-${i}`, `${trib}${i}`, trib, `REsp ${1000000 + i}`, "REsp", "Terceira Turma", "Nancy Andrighi", d, d, e, "por unanimidade", m, r, "https://exemplo", "teste"));
 db.close();
-execFileSync("node", ["--no-warnings", "indexador/montar.mjs", arq, path.join(pasta, "ind")]);
+execFileSync("node", ["--no-warnings", "indexador/montar.mjs", arq, path.join(pasta, "ind"), "STJ", "TJXX"]);
 const b = new Buscador(fonteLocal(path.join(pasta, "ind")));
 const busca = async (q, o) => { const r = await b.buscar(q, o); return { ...r, docs: await r.pagina(0, 20) }; };
 test.after(() => fs.rmSync(pasta, { recursive: true }));
@@ -66,12 +66,12 @@ test("acórdão com pedido de remoção sai da montagem, só no tribunal certo",
   const x = new DatabaseSync(so); x.exec("DELETE FROM acordaos WHERE tribunal='TJXX'"); x.close();
   execFileSync("node", ["--no-warnings", "indexador/remover.mjs", so, "REsp 1.000.000"], { env });
   assert.doesNotMatch(fs.readFileSync(env.REMOCOES, "utf8"), /STJ|1000000/);
-  execFileSync("node", ["--no-warnings", "indexador/montar.mjs", arq, sai], { env });
+  execFileSync("node", ["--no-warnings", "indexador/montar.mjs", arq, sai, "STJ", "TJXX"], { env });
   assert.equal(n("STJ"), T.length - 1); assert.equal(n("TJXX"), T.length);
   assert.throws(() => execFileSync("node", ["--no-warnings", "indexador/remover.mjs", so, "9999999"], { env, stdio: "ignore" }));
 });
 test("teto do tribunal guarda os dias mais recentes e acerta a cobertura", () => {
-  const sai = path.join(pasta, "ind3"); execFileSync("node", ["--no-warnings", "indexador/montar.mjs", arq, sai], { env: { ...process.env, MAXIMO: "3" } });
+  const sai = path.join(pasta, "ind3"); execFileSync("node", ["--no-warnings", "indexador/montar.mjs", arq, sai, "STJ", "TJXX"], { env: { ...process.env, MAXIMO: "3" } });
   const c = JSON.parse(fs.readFileSync(path.join(sai, "cobertura.json"))).tribunais.find((x) => x.sigla === "STJ");
   assert.deepEqual([c.n, c.de, c.ate, Object.keys(c.anos).length], [3, "2024-03-01", "2026-03-01", 3]);
 });
@@ -111,7 +111,7 @@ test("tribunal dividido por ano, com uma parte em outro endereço, responde igua
   so("STJ.sqlite", "tribunal='STJ'");
   fs.copyFileSync(arq, path.join(dir, "TJXX-2022.sqlite")); so("TJXX-2022.sqlite", "tribunal='TJXX' AND julgado<'2023'");
   fs.copyFileSync(arq, path.join(dir, "TJXX-2023.sqlite")); so("TJXX-2023.sqlite", "tribunal='TJXX' AND julgado>='2023'");
-  execFileSync("node", ["--no-warnings", "indexador/montar.mjs", dir, sai]);
+  execFileSync("node", ["--no-warnings", "indexador/montar.mjs", dir, sai, "STJ", "TJXX"]);
   const cob = JSON.parse(fs.readFileSync(path.join(sai, "cobertura.json"))), t = cob.tribunais.find((x) => x.sigla === "TJXX");
   assert.deepEqual(t.partes.map((p) => p.id), ["TJXX-2023", "TJXX-2022"]); assert.deepEqual([t.n, t.de, t.ate], [T.length, "2022-03-01", "2026-03-01"]);
   // a parte mais antiga vai para outro servidor, que guarda uma versão mais nova que a conhecida aqui
@@ -134,4 +134,17 @@ test("tribunal que não abre sozinho só entra na pesquisa quando escolhido", as
   const d = new Buscador({ ...f, json: async (n, ...r) => (n === "cobertura.json" ? c : f.json(n, ...r)) });
   assert.deepEqual((await d.buscar("previdenciário")).facetas.tribunal, { STJ: 3 });
   assert.deepEqual((await d.buscar("previdenciário", { tribunais: ["TJXX"] })).facetas.tribunal, { TJXX: 3 });
+});
+
+test("juntar soma as partes de um tribunal, aqui e em outro repositório", async () => {
+  const { juntar } = await import("../indexador/partes.mjs");
+  const t = juntar("TJSC", [{ id: "TJSC", n: 3, de: "2021-01-05", ate: "2025-10-08", atualizado: "2026-12-26", anos: { 2021: 1, 2025: 2 } }, { id: "TJSC-novo", n: 2, de: "2025-10-09", ate: "2026-12-18", atualizado: "2026-12-20", anos: { 2025: 1, 2026: 1 }, onde: "https://x/" }]);
+  assert.deepEqual([t.n, t.de, t.ate, t.atualizado, t.anos], [5, "2021-01-05", "2026-12-18", "2026-12-26", { 2021: 1, 2025: 3, 2026: 1 }]);
+  assert.equal(t.partes.find((p) => p.id === "TJSC-novo").onde, "https://x/");
+});
+
+test("nome do órgão todo em maiúsculas fica legível", async () => {
+  const { nomeDoOrgao } = await import("../indexador/partes.mjs");
+  assert.deepEqual(["8ª TURMA ESPECIALIZADA", "1a. SEÇÃO ESPECIALIZADA", "CÂMARA DE DIREITO CIVIL", "2ª Turma - PREV/SERV"].map(nomeDoOrgao),
+    ["8ª Turma Especializada", "1ª Seção Especializada", "Câmara de Direito Civil", "2ª Turma - PREV/SERV"]);
 });

@@ -382,6 +382,41 @@ class NomeSemPapel(unittest.TestCase):
                   "APELAÇÃO CÍVEL. AÇÃO DE APLICAÇÃO DE MEDIDAS DE PROTEÇÃO. SENTENÇA DE PROCEDÊNCIA. RECURSO DOS RÉUS."):
             self.assertEqual(J.materia(t, "Primeira Câmara de Direito Civil", "Apelação", tjsc.competencia("Primeira Câmara de Direito Civil")), "Família e sucessões")
 
+    def test_iniciais_de_crianca_e_vitima_saem(self):
+        for t, fora in (("ESTUPRO DE VULNERÁVEL. VÍTIMAS P. C. B. E D. C. RECURSO DA DEFESA.", "P. C. B."),
+                        ("a criança M. H. F. DE A. mora com a avó", "M. H. F."),
+                        ("TRÁFICO. ENVOLVIMENTO DO ADOLESCENTE S.L.M. NO CRIME", "S.L.M."),
+                        ("ação de alimentos proposta por P H M em favor de M DE L P", "P H M"),
+                        ("ATO INFRACIONAL. APELO DE J. G. DOS S. CONHECIDO", "J. G. DOS S.")):
+            r = R.esconder_pessoas(t)
+            self.assertIn("[nome omitido]", r); self.assertNotIn(fora, r)
+        d = R.esconder_na_decisao("conceder a ordem para que os pacientes, JCSB, LRSB e AASB, fiquem com a avó", "ACOLHIMENTO INSTITUCIONAL")
+        self.assertEqual(d, "conceder a ordem para que os pacientes, [parte], fiquem com a avó")
+
+    def test_resultado_do_recurso_nos_trfs(self):
+        import trf4
+        for d, r in (("Por unanimidade, negar provimento à apelação, mantendo a sentença que julgou procedente o pedido", "negou"),
+                     ("Por unanimidade, NEGO PROVIMENTO à apelação. Honorários suspensos pela gratuidade de justiça concedida", "negou"),
+                     ("Por unanimidade, dar provimento à apelação do INSS para reformar a sentença e julgar improcedente o pedido", "aceitou"),
+                     ("Por unanimidade, não conhecer da remessa necessária e dar parcial provimento à apelação", "em_parte"),
+                     ("Por unanimidade, parcial provimento à apelação da defesa", "em_parte"),
+                     ("Por unanimidade, conhecer do agravo e dou-lhe provimento", "aceitou"),
+                     ("Por unanimidade, dar provimento aos embargos de declaração, sem efeitos infringentes", "outro"),
+                     ("Por unanimidade, negar provimento à apelação do INSS e dou provimento à apelação do autor", "outro"),
+                     ("Por unanimidade, julgar prejudicado o agravo de instrumento", "outro"),
+                     ("Por unanimidade, conceder a ordem de habeas corpus", "aceitou")):
+            self.assertEqual(trf4.resultado(d), r, d)
+
+    def test_relator_citado_fica(self):
+        for t in ("(TRF2, AC 1, Rel. do Acórdão - Marcelo Pereira da Silva, DJe 1/2/2020)", "TRF2, AC 2, Rel. Des, Fed. MARCELO PEREIRA DA SILVA, DJE 3/4/2021"):
+            self.assertEqual(R.esconder_pessoas(t), t)
+
+    def test_iniciais_que_ficam(self):
+        for t in ("TRÁFICO DE DROGAS. APELO DE J. G. DOS S. CONHECIDO", "ESTUPRO. EMPRESA X S.A. E OUTRO, C.C. ART. 226",
+                  "AÇÃO DE ALIMENTOS. JUROS DE 1% A.M. E MULTA", "estupro. (MARQUES, I. L.; ROSSATO, L. A.; GOMES, L. F.)",
+                  "ESTUPRO. FACÇÃO C.V. NO LOCAL", "estupro. '§ 4º-A. É absoluta a presunção'", "guarda, art. 1.583, I, A. É caso de", "estupro, REsp n. 1/DF, C.E., DJe 20/5/2022"):
+            self.assertEqual(R.esconder_pessoas(t), t)
+
 
 if __name__ == "__main__":
     unittest.main()

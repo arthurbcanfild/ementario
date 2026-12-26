@@ -6,8 +6,11 @@ Atualizado em 26/12/2026.
 - **Site no ar desde 26/12/2026:** [arthurbcanfild.github.io/projeto-jurisprudencia](https://arthurbcanfild.github.io/projeto-jurisprudencia/). Testado no endereço real, no tamanho de um celular: início, uma pesquisa, os 20 temas listados, um tema, cobertura e "Como funciona", sem erros.
 - **STJ, últimos 5 anos:** 232.481 acórdãos na conferência de hoje, de 02/02/2022 a 26/11/2026. A coleta semanal já trouxe mais 1.571 (234.052).
 - **Pesquisa:** palavras, frase exata, exclusão, sinônimos jurídicos, filtros, placar, gráfico por ano, copiar citação e "Analisar com a minha IA". "Sem registro" e "não contratado" agora sobem na lista, em vez de serem ignorados.
-- **Entendimentos:** 60 temas em 14 áreas, com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
-- **STJ e TJSC lado a lado:** cada tema mostra o que cada tribunal decide e se a regra é a mesma. Dos 60 temas, em 40 a regra é a mesma e em 14 há diferença em algum ponto; em 6 não há comparação, com o motivo na página ou por falta de casos lidos. Texto feito por IA, com citação conferida por programa.
+- **Entendimentos:** 71 temas em 14 áreas, com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
+- **STJ e TJSC lado a lado:** cada tema mostra o que cada tribunal decide e se a regra é a mesma. Dos 71 temas, em 46 a regra é a mesma e em 18 há diferença em algum ponto; em 7 não há comparação, com o motivo na página ou por falta de casos lidos. Texto feito por IA, com citação conferida por programa.
+- **Família, infância e crimes sexuais:** entram na pesquisa pela ementa que o próprio tribunal publica, com os nomes escondidos (STJ e TJSC desde 26/12/2026). As iniciais de crianças, vítimas e partes também saem nesses assuntos, porque com a cidade ou a escola elas apontam a pessoa.
+- **TRF2 e TRF6 na pesquisa:** Rio de Janeiro e Espírito Santo (338.179 acórdãos, de 24/01/2022 a 17/12/2026) e Minas Gerais (126.287, de fevereiro de 2024 em diante). Moram no `jurisprudencia-dados-3` e aparecem no botão "Mais tribunais", para a pesquisa comum continuar rápida.
+- **Resultado nos TRFs:** "negar provimento à apelação, mantendo a sentença que julgou procedente" contava como "Outro desfecho". Agora vale só o que se decidiu sobre o recurso. Mudou cerca de 4% dos acórdãos do TRF2 e do TRF6; nas amostras lidas depois da mudança, os casos estavam certos.
 - **Colar a minuta inteira, sem IA (`site/peca.js`, `site/minuta.js`):** o site separa a peça pelos títulos ou parágrafos, acha em cada tópico os assuntos, artigos, súmulas e temas citados, e a pessoa marca quais quer pesquisar. Cada tópico mostra os números, os acórdãos com link oficial e botão de citação, e o tema pronto quando há. A minuta fica só na memória da página: nem ela nem trecho dela vai para o endereço. Há um botão para levar tudo para a IA da própria pessoa, que esconde CPF, telefone e número de processo e só copia depois de ela conferir que tirou os nomes. Testado com três minutas inventadas (consumidor, criminal e previdenciário em texto corrido), no tamanho de celular e de computador, e com uma peça de 113 mil letras. Não testado com minuta de verdade nem no Safari.
 - **Busca por súmula, tema, artigo e lei:** "Súmula 7", "Tema 1.069", "art. 14" e "Lei 8.078/90" agora valem como uma coisa só, com ou sem "n." no meio. Antes, "Súmula 7" trazia qualquer ementa com a palavra "súmula" e um 7 em outro lugar. As siglas CDC, CPC, CPP, LEP, CLT, CTN, CTB e ECA também acham o nome por extenso.
 - **Pesquisa em várias bases:** um tribunal pode vir dividido por ano e morar em outro repositório de dados (`"onde"` em `indexador/tribunais.json`; modelo em `indexador/repositorio-de-dados.yml`, receita em `.github/workflows/publicar-dados.yml`). Testado com dados inventados: dividido e em outro servidor, dá o mesmo resultado do inteiro. Os repositórios `jurisprudencia-dados-2`, `-3` e `-4` já existem, com o Pages ligado; falta receber as bases.
@@ -94,6 +97,18 @@ Furto foi lido na conversa principal (60 acórdãos, de 35 a 45 mil tokens). Os 
 | União estável | 323 | 191 | Medicamento | 481 | 261 |
 | Paternidade | 214 | 202 | Cobertura de plano | 3.187 | 182 |
 
+### Os 11 temas de família e crimes, de 26/12/2026
+Seis ajudantes leram 571 acórdãos inteiros, do STJ e do TJSC, um por um. Os 71 temas passaram em `conferir_notas` (o trecho citado está mesmo na ementa). As súmulas e os temas citados existem na lista oficial. Falta a leitura por uma pessoa.
+
+| Tema | STJ | TJSC | Tema | STJ | TJSC |
+|---|---|---|---|---|---|
+| Pensão paga pelos avós | 19 | 14 | Medidas protetivas | 524 | 479 |
+| Guarda e visitas | 80 | 216 | Violência doméstica: provas e pena | 380 | 571 |
+| Perda do poder familiar e adoção | 98 | 46 | Estupro e importunação sexual | 138 | 84 |
+| Valor da pensão | 125 | 324 | Abuso infantil na internet | 58 | 5 |
+| Fim da pensão | 103 | 127 | Adolescente: internação e medidas | 324 | 245 |
+| Curatela | 36 | 33 | | | |
+
 ### Os 24 temas da segunda leva, de 26/12/2026
 Entraram as áreas Execução penal, Bancário, Saúde, Imobiliário e Ambiental. Ajudantes leram cerca de 40 acórdãos por tema, do STJ e do TJSC, e completaram com o TJSC os temas antigos que só tinham STJ. Conferência: os 60 temas passaram em `conferir_notas`; 12 acórdãos por trás das diferenças entre os tribunais foram relidos, sem erro. Falta a leitura por uma pessoa.
 
@@ -134,8 +149,8 @@ Testes feitos em 26/12/2026.
 | TRF4 | Em coleta desde 26/12/2026 (`coleta/trf4.py`), inteiro (Santa Catarina, Paraná e Rio Grande do Sul): cerca de 160 mil acórdãos por ano, uma base por ano (`TRF4-2026`). A pesquisa é aberta, sem captcha nem `robots.txt`, com ementa completa e link oficial. |
 | TJSC depois de 08/10/2025 | Em coleta desde 26/12/2026 (`coleta/tjsc_novo.py`). A pesquisa nova respondeu sem captcha: 210.999 acórdãos de 09/10/2025 em diante, com ementa, decisão e link oficial. Ela não marca processo em segredo; família e crimes sexuais entram, com os nomes escondidos, por decisão do dono do projeto. |
 | TST | Em coleta (`coleta/tst.py`), inteiro: 742.636 acórdãos em cinco anos, uma base por ano (`TST-2026`). O `robots.txt` do site pede que robôs não entrem; a coleta foi decidida pelo dono do projeto. |
-| TRF2 | Em coleta (`coleta/trf2.py`), inteiro: 338.210 acórdãos (Rio de Janeiro 296.615, Espírito Santo 41.595). Mesma pesquisa do TRF4. |
-| TRF6 (Minas Gerais) | Em coleta (`coleta/trf6.py`): 126.299, quase tudo de 2025 em diante. Mesma pesquisa do TRF4. |
+| TRF2 | Publicado em 26/12/2026 (`coleta/trf2.py`), inteiro: 338.179 de 338.210 acórdãos (Rio de Janeiro 296.615, Espírito Santo 41.595). Mesma pesquisa do TRF4. |
+| TRF6 (Minas Gerais) | Publicado em 26/12/2026 (`coleta/trf6.py`): 126.287 de 126.299, quase tudo de 2025 em diante. Mesma pesquisa do TRF4. |
 | TRF3 | A página abre pelo trawl, mas a pesquisa devolveu zero resultado para qualquer busca em 26/12/2026. Tentar de novo. |
 | TRF1, TRF5, TNU | O portal do CJF e o do TRF5 derrubam a conexão da nuvem antes de abrir a página. O trawl não resolve isso. |
 | TRTs | A pesquisa nacional (Falcão, do CSJT) abre e traz a ementa, mas só entrega 10 por página e não mostra mais de 10 mil por busca. Falta achar o filtro de data. |
@@ -164,4 +179,6 @@ Testes feitos em 26/12/2026.
 - TJSC: teto de 480 mil acórdãos, os mais recentes (`maximo` em `indexador/tribunais.json`). Hoje a base tem 453.040 e cabe inteira; o site fica com cerca de 700 MB dos 1.000. Baixar o teto tira os mais antigos e derruba os resumos que os citam.
 
 ## Próximo passo
-Receber as bases dos outros tribunais (PR 8) e publicar: TRF4 no `jurisprudencia-dados-2`, TRF2 e TRF6 no `-3`, TST no `-4`. Se algum passar de 1 GB, criar mais um.
+1. **TJSC depois de outubro de 2025 (`TJSC-novo`)**: quando a coleta terminar, publicar no `jurisprudencia-dados-4` e republicar o site. O passo `indexador/mudar.mjs` da coleta semanal aponta a pesquisa para lá sozinho, se a parte já estiver no ar com pelo menos 97% dos acórdãos. Depois, atualizar o aviso do TJSC em `indexador/tribunais.json` e tirar a linha de `indexador/pendentes.json`.
+2. **TRF4**: publicar no `jurisprudencia-dados-2`. São cerca de 160 mil acórdãos por ano; se passar de 1 GB, dividir por ano e criar mais um repositório.
+3. Mudou regra em `coleta/regras.py`: publicar de novo os repositórios de dados, além do site.

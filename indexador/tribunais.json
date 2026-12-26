@@ -3,5 +3,11 @@
   "aviso": "a partir de junho de 2026 o tribunal passou a publicar muito mais acórdãos nos dados abertos; antes, só uma seleção. O salto em 2026 não quer dizer que houve mais julgamentos."},
  "TJSC": {"nome": "Tribunal de Justiça de Santa Catarina", "fonte": "Pesquisa pública de jurisprudência (portal antigo)", "url": "https://busca.tjsc.jus.br/jurisprudencia/", "licenca": "", "maximo": 480000,
   "aviso": "até 08/10/2025, acórdãos das câmaras. Depois disso o tribunal mudou para uma pesquisa com captcha: entram só as decisões que ele mesmo escolhe e publica no informativo mensal, cerca de 35 por mês. Família, infância e crimes sexuais entram pela ementa que o tribunal publica, com os nomes escondidos; o inteiro teor deles não é aberto. Turmas recursais ficam de fora."},
- "TRF4": {"nome": "Tribunal Regional Federal da 4ª Região", "fonte": "Pesquisa pública de jurisprudência do TRF4", "url": "https://jurisprudencia.trf4.jus.br/", "licenca": ""}
+ "TRF4": {"nome": "Tribunal Regional Federal da 4ª Região", "fonte": "Pesquisa pública de jurisprudência do TRF4", "url": "https://jurisprudencia.trf4.jus.br/", "licenca": ""},
+ "TRF2": {"nome": "Tribunal Regional Federal da 2ª Região (Rio de Janeiro e Espírito Santo)", "fonte": "Pesquisa pública de jurisprudência do TRF2", "url": "https://eproc.trf2.jus.br/eproc/externo_controlador.php?acao=jurisprudencia@jurisprudencia/pesquisar", "licenca": "", "padrao": false,
+  "onde": ["https://arthurbcanfild.github.io/jurisprudencia-dados-3/"],
+  "aviso": "acórdãos das turmas e seções do tribunal. Turmas recursais e juizados ficam de fora."},
+ "TRF6": {"nome": "Tribunal Regional Federal da 6ª Região (Minas Gerais)", "fonte": "Pesquisa pública de jurisprudência do TRF6", "url": "https://eproc2g.trf6.jus.br/eproc/externo_controlador.php?acao=jurisprudencia@jurisprudencia/pesquisar", "licenca": "", "padrao": false,
+  "onde": ["https://arthurbcanfild.github.io/jurisprudencia-dados-3/"],
+  "aviso": "a pesquisa do tribunal só mostra acórdãos a partir de fevereiro de 2024, e poucos até o começo de 2025. Turmas recursais e juizados ficam de fora."}
 }

@@ -9,6 +9,7 @@ import path from "node:path";
 import { tokens, fimDoTitulo } from "../site/nucleo/texto.js";
 import { grupoClasse } from "./classes.mjs";
 import { retirados } from "./remover.mjs";
+import { juntar, nomeDoOrgao } from "./partes.mjs";
 
 const PARTE = 40e6;      // tamanho máximo de cada arquivo
 const DOCS_BLOCO = 16;   // ementas por bloco comprimido
@@ -61,7 +62,7 @@ function montar(db, tribunal, destino, maximo = 0) {
   const descarregar = () => { if (lote.length) { blocosTxt.push(txt.por(deflateRawSync(JSON.stringify(lote), { level: 9 }))); lote = []; } };
   for (const r of db.prepare(`SELECT * FROM acordaos ${ONDE} ORDER BY julgado DESC, uid`).iterate(tribunal)) {
     col.materia[d] = cod("materia", r.materia); col.resultado[d] = cod("resultado", r.resultado);
-    col.orgao[d] = cod("orgao", r.orgao); col.relator[d] = cod("relator", r.relator);
+    col.orgao[d] = cod("orgao", nomeDoOrgao(r.orgao)); col.relator[d] = cod("relator", r.relator);
     col.classe[d] = Math.min(255, cod("classe", grupoClasse(tribunal, r.classe)));
     col.dia[d] = Math.max(0, (Date.parse(r.julgado) - DIA0) / 864e5);
     const num = r.processo.match(/[\d.\-]+$/)?.[0].replace(/\D/g, "") ?? "";
@@ -147,8 +148,6 @@ for (const [t, f] of Object.entries(fichas)) if (f.onde && (!so.length || so.inc
   }
   partes.set(t, l); vistos.add(t);
 }
-const juntar = (sigla, l) => ({ sigla, n: l.reduce((s, p) => s + p.n, 0), de: l.map((p) => p.de).sort()[0], ate: l.map((p) => p.ate).sort().at(-1), atualizado: l.map((p) => p.atualizado).sort().at(-1),
-  anos: l.reduce((o, p) => { for (const [a, n] of Object.entries(p.anos)) o[a] = (o[a] ?? 0) + n; return o; }, {}), partes: l.sort((a, b) => (a.id < b.id ? 1 : -1)) });
 cob.tribunais = [...partes].map(([t, l]) => juntar(t, l));
 const lugar = (s) => { const i = ordemFixa.indexOf(s); return i < 0 ? 999 : i; };
 cob.tribunais = cob.tribunais.filter((x) => vistos.has(x.sigla)).map((x) => ({ ...x, ...fichas[x.sigla] })).sort((a, b) => lugar(a.sigla) - lugar(b.sigla));
