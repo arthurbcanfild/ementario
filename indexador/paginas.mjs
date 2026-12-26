@@ -1,6 +1,6 @@
 // Prepara as páginas para publicar: cartão do link (WhatsApp, redes, buscadores), um endereço próprio para cada tema, com o resumo já escrito, e o mapa do site.
 import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url";
-import { CONFIG } from "../site/config.js"; import { esc, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { temasPorArea } from "../site/pecas.js";
+import { CONFIG } from "../site/config.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { temasPorArea } from "../site/pecas.js";
 
 const titulo = (h) => /<title>([^<]*)<\/title>/.exec(h)[1], descricao = (h) => /<meta name="description" content="([^"]*)">/.exec(h)?.[1] ?? "";
 export function comCartao(html, arquivo) {
@@ -13,12 +13,12 @@ export function comCartao(html, arquivo) {
 }
 export const paginaDoTema = (modelo, t) => modelo.replace('<html lang="pt-BR">', `<html lang="pt-BR" data-tema="${esc(t.slug)}">`)
   .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(t.titulo)} | ${CONFIG.nome}</title>`)
-  .replace(/(<meta name="description" content=")[^"]*/, (_, a) => `${a}${esc(t.pergunta)} Veja o resumo, os números por ano e decisões dos dois lados, com link oficial.`);
+  .replace(/(<meta name="description" content=")[^"]*/, (_, a) => `${a}Como os tribunais decidem: ${esc(assuntos(t.assuntos, 110))}. Resumo, números por ano e decisões dos dois lados, com link oficial.`);
 
-// O buscador lê o HTML antes de rodar o JavaScript, e às vezes só ele: título, pergunta e resumo já vão escritos. A página troca pelo mesmo texto quando abre.
+// O buscador lê o HTML antes de rodar o JavaScript, e às vezes só ele: título, assuntos e resumo já vão escritos. A página troca pelo mesmo texto quando abre.
 const trocar = (html, de, para) => { if (html.split(de).length !== 2) throw new Error(`a página mudou e a montagem não achou: ${de}`); return html.replace(de, () => para); };
 export function comResumo(html, T) {
-  return [['<body>', `<body data-area="${esc(T.area)}">`], ['id="titulo"></h1>', `id="titulo">${esc(T.titulo)}</h1>`], ['id="pergunta"></p>', `id="pergunta">${esc(T.pergunta)}</p>`],
+  return [['<body>', `<body data-area="${esc(T.area)}">`], ['id="titulo"></h1>', `id="titulo">${esc(T.titulo)}</h1>`], ['id="assuntos"></p>', `id="assuntos">Assuntos: ${esc(assuntos(T.assuntos))}.</p>`],
     // o que fica acima do resumo já vem à vista, para o texto não pular
     ['id="area" hidden', 'id="area"'], ['id="compartilhar" hidden', 'id="compartilhar"'], ['aria-label="Partes desta página" hidden', 'aria-label="Partes desta página"'],
     ['<div id="carregando" class="carregando" role="status">', '<div id="carregando" class="carregando" role="status" hidden>'], ['<div id="tudo" hidden>', '<div id="tudo" class="so-resumo">'],

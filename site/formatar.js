@@ -52,6 +52,13 @@ export function frasePlacar(total, placar) {
   return { total: `${num(total)} ${total === 1 ? "acórdão" : "acórdãos"}`, partes: p };
 }
 
+// O que um tema cobre, em uma frase: "furto qualificado, valor do bem e mais 3". `limite`: letras antes de resumir o resto em número.
+export function assuntos(nomes = [], limite = 150) {
+  const l = nomes.map((n) => n.replace(/\?$/, "")).map((n) => (/^(.[A-ZÀ-Ú]|Justiça|Fazenda|Pix|Tema|União,)/.test(n) ? n : n[0].toLowerCase() + n.slice(1)));
+  let q = Math.min(2, l.length); while (q < l.length && l.slice(0, q + 1).join(", ").length <= limite) q++;
+  const v = l.slice(0, q), fim = q < l.length ? `mais ${l.length - q}` : v.length > 1 ? v.pop() : "";
+  return v.join(v.some((n) => n.includes(",")) ? "; " : ", ") + (fim && ` e ${fim}`); // assunto com vírgula no nome pede ponto e vírgula entre um e outro
+}
 export function perguntaIa(consulta, filtros, docs, total, placar) {
   // sem placar: são os acórdãos da pasta da pessoa, que não vêm de uma pesquisa só
   const f = placar && frasePlacar(total, placar);

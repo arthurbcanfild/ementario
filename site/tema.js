@@ -1,7 +1,7 @@
 // Página de um tema: lê um arquivo pronto (dados/entendimentos/<tema>.json), sem baixar o índice da pesquisa.
 import { CONFIG, RESULTADOS, outroEstado } from "./config.js";
 import { resumoDoTema, citasDe, principaisDe, escRS } from "./resumo.js";
-import { num, dataBr, esc, processoBr, frasePlacar } from "./formatar.js";
+import { num, dataBr, esc, assuntos, processoBr, frasePlacar } from "./formatar.js";
 import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao, porCento, NOMES_QUEM } from "./pecas.js";
 import { quadroTribunais } from "./comparar.js";
 import { destaques } from "./nucleo/busca.js";
@@ -83,10 +83,10 @@ function desenharFiltros() {
   $("tribunal").value = est.tribunal; $("orgao").value = est.orgao;
 }
 
-// ---------- compartilhar: o endereço próprio do tema mostra título e pergunta no cartão do link
+// ---------- compartilhar: o endereço próprio do tema mostra título e assuntos no cartão do link
 $("compartilhar").onclick = async () => {
   const url = `${CONFIG.endereco}tema-${T.slug}.html`;
-  if (navigator.share) try { await navigator.share({ title: T.titulo, text: T.pergunta, url }); return; } catch (e) { if (e.name === "AbortError") return; }
+  if (navigator.share) try { await navigator.share({ title: T.titulo, text: `${T.titulo}: ${assuntos(T.assuntos)}.`, url }); return; } catch (e) { if (e.name === "AbortError") return; }
   copiar(url, "Link copiado.");
 };
 
@@ -166,7 +166,7 @@ try {
   const r = await fetch(`${CONFIG.dados}entendimentos/${slug}.json`, { cache: "no-cache" });
   if (!slug || r.status === 404) throw Object.assign(new Error("tema"), { semTema: true });
   T = await r.json(); porId = new Map(T.docs.map((d) => [d.uid, d]));
-  document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("pergunta").textContent = T.pergunta; $("compartilhar").hidden = false;
+  document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("assuntos").textContent = `Assuntos: ${assuntos(T.assuntos)}.`; $("compartilhar").hidden = false;
   $("tudo").hidden = $("partes").hidden = false; $("tudo").classList.remove("so-resumo"); $("carregando").hidden = true;
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${doTST() ? `<p class="nota">No TST, o mesmo acórdão costuma tratar de vários assuntos. Aqui o resultado é o deste assunto, tirado do trecho da ementa que fala dele; na pesquisa, aparece o do recurso inteiro. Boa parte é agravo contra a decisão que barrou o recurso: quando ele é negado, em geral o TST não chegou a examinar o assunto.</p>` : ""}${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
   desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); desenharLista(); marcarParte();
