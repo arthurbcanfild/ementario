@@ -219,6 +219,12 @@ Testes feitos em 26/12/2026.
 Em `temas/temas.json`, `"tribunais": ["STJ", "TRF"]` diz quem entra; sem o campo, valem STJ e TJSC. `"TRF"` vale por todos os TRFs, inclusive os que ainda vão entrar. Cada repositório de dados faz a conta dos seus tribunais (`node indexador/temas.mjs --partes`) e o site junta na montagem. **Mudou a regra de um tema desses: publicar primeiro o repositório de dados e depois o site**, senão o tribunal fica de fora (com aviso na execução) até a próxima montagem.
 
 ## Ideias para depois
+- **Entendimentos do TST** (ideia de 26/12/2026): temas trabalhistas só com o TST, como o BPC já faz com os TRFs (`"tribunais": ["TST"]` em `temas/temas.json`). A base já está na pesquisa: 742.256 acórdãos, de fevereiro de 2022 em diante. Falta ver se a página se sustenta sem o quadro STJ x TJSC e juntar as súmulas e teses do próprio TST.
+- **Calculadora de cumprimento de sentença cível** (ideia de 26/12/2026): a pessoa manda o print ou o PDF da sentença, a página lê os valores, as datas, os índices e os honorários, a pessoa confere, e o cálculo sai com a memória do art. 524 do CPC.
+  - Primeira versão: condenação em dinheiro entre particulares. Várias parcelas, pagamentos já feitos, custas, honorários e a multa de 10% com os honorários de 10% do art. 523. Fazenda Pública e alimentos têm regras próprias e ficam para a segunda.
+  - Vale o que a sentença fixou. Se ela não disser: Selic até 29/08/2024 (Tema 1368 do STJ) e, desde 30/08/2024, IPCA com a taxa legal (Lei 14.905/2024). A página mostra qual regra usou.
+  - Já verificado: o Banco Central libera IPCA (433), INPC (188), Selic (4390) e taxa legal (29541 a 29543) para leitura direto do navegador, sem senha. O leitor de imagem Tesseract (licença livre, cerca de 4 MB) leu certo um print de teste em 0,6 segundo. Falta testar com foto de papel e no celular.
+  - O arquivo não sai do aparelho da pessoa. Antes de publicar, comparar os resultados com as calculadoras oficiais.
 - **Skill para as principais IAs** (ideia de 26/12/2026): instruções prontas para a pessoa pesquisar no nosso site de dentro do Claude, do ChatGPT e do Gemini, sempre com o link oficial. Hoje a busca roda no navegador, então uma IA que só lê páginas não consegue usá-la: é o primeiro ponto a resolver.
 - Nos percentuais dos temas, separar o recurso principal dos agravos internos e embargos de declaração. No TJSC, o principal tem 32% de aceitos em 2025 e em 2026; os outros, menos de 10%, e a parte deles cresceu.
 - Levar os TRFs aos outros temas previdenciários e tributários.
