@@ -43,7 +43,8 @@ Cada amostra foi lida por outra instância da IA, sem ver o resultado das regras
 | Onde falha | "revisão da vida toda" (a base do STJ quase não tem), "medicamento sem registro na Anvisa", "auxílio-doença", "BPC deficiente renda" |
 | Tempo de cálculo | mediana 28 ms, pior 106 ms (computador, sem contar a rede) |
 | Dados por pesquisa | mediana 249 KB, pior 2,4 MB |
-| Links e ementas comparados com a fonte oficial | 14 de 15 iguais; 1 não pôde ser verificado |
+| STJ: links e ementas comparados com a fonte oficial | 14 de 15 iguais; 1 não pôde ser verificado |
+| TJSC: número, ementa, data e relator comparados com a fonte oficial | 15 de 15 iguais (amostra anterior à base completa) |
 
 Busca por significado com modelo pequeno e gratuito: testada e descartada. Acertou menos (67 contra 74) e exigiria baixar cerca de 135 MB no celular.
 
@@ -60,6 +61,8 @@ Busca por significado com modelo pequeno e gratuito: testada e descartada. Acert
 | Hugging Face | US$ 0, sem garantia de espaço público | Exige criar conta. Leitura em pedaços não testada |
 
 Preços lidos em 26/12/2026: [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), [Cloudflare R2](https://developers.cloudflare.com/r2/pricing/), [Hugging Face](https://huggingface.co/docs/hub/storage-limits). A leitura em pedaços, que a busca usa, funcionou em um site do GitHub Pages.
+
+Montagem testada com 465 mil acórdãos em um só tribunal: 882 MB de memória, 131 segundos e pesquisa mediana de 38 ms.
 
 GitHub Actions: cerca de 2.000 minutos por mês grátis em repositório privado; em público, o uso é grátis. A coleta semanal gasta cerca de 5 minutos.
 
@@ -103,7 +106,7 @@ Testes feitos em 26/12/2026.
 ## Decisões
 - Dos estaduais, só o TJSC por enquanto, para não estourar o 1 GB grátis.
 - Índice estático, lido em pedaços pelo navegador: não há servidor para pagar nem para cair.
-- Se a coleta do TJSC passar do espaço, ficam os acórdãos mais recentes.
+- TJSC: teto de 440 mil acórdãos, os mais recentes, para o site ficar perto de 860 MB e sobrar espaço para o STJ crescer. O número está em `indexador/tribunais.json`.
 
 ## Próximo passo
 Terminar a coleta do TJSC, medir o espaço, remontar o índice e conferir os links do TJSC com a fonte.
