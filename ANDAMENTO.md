@@ -275,12 +275,16 @@ Testes feitos em 26/12/2026.
 Em `temas/temas.json`, `"tribunais": ["STJ", "TRF"]` diz quem entra; sem o campo, valem STJ e TJSC. `"TRF"` vale por todos os TRFs, inclusive os que ainda vão entrar. Cada repositório de dados faz a conta dos seus tribunais (`node indexador/temas.mjs --partes`) e o site junta na montagem. **Mudou a regra de um tema desses: publicar primeiro o repositório de dados e depois o site**, senão o tribunal fica de fora (com aviso na execução) até a próxima montagem.
 
 ## Ideias para depois
+### Escolhidas pelo dono em 26/12/2026, para fazer depois que as coletas terminarem
+1. **O que o STJ e o STF ainda vão decidir:** em cada tema, os repetitivos e as repercussões gerais afetados e ainda sem tese. Os dados já estão no projeto (75 afetados e 28 em julgamento na última conta).
+2. **Juros do contrato e a média do Banco Central:** a pessoa informa a modalidade, o mês e a taxa, e a página mostra a média daquele mês e quantas vezes o contrato passa dela. Não diz sozinha que o juro é abusivo: mostra ao lado o que o STJ e o TJSC exigem.
+3. **Pensão atrasada na calculadora:** parcelas mensais, pagamentos parciais e a separação entre o que cabe na cobrança com prisão (as três últimas antes do pedido e as que vencerem depois) e o que cabe só na penhora. Conferir o método contra decisões do TJSC antes de publicar.
+4. **Valores de dano moral no TJSC:** quanto se fixa, por assunto e por câmara, sempre com a quantidade de casos e o link. Na amostra de inscrição indevida, 674 de 1.696 ementas traziam valor. Pede leitura de conferência, porque a ementa também cita valor pedido, valor da sentença e valor de outros casos.
+
+Ficou fora da escolha: conferir as citações de uma peça.
+
+### Outras
 - **Mais temas do TST:** banco de horas, prescrição de dois e de cinco anos, juros e correção da dívida trabalhista, penhora de salário, dispensa em empresa pública e gratificação incorporada.
-- **Calculadora de cumprimento de sentença cível** (ideia de 26/12/2026): a pessoa manda o print ou o PDF da sentença, a página lê os valores, as datas, os índices e os honorários, a pessoa confere, e o cálculo sai com a memória do art. 524 do CPC.
-  - Primeira versão: condenação em dinheiro entre particulares. Várias parcelas, pagamentos já feitos, custas, honorários e a multa de 10% com os honorários de 10% do art. 523. Fazenda Pública e alimentos têm regras próprias e ficam para a segunda.
-  - Vale o que a sentença fixou. Se ela não disser: Selic até 29/08/2024 (Tema 1368 do STJ) e, desde 30/08/2024, IPCA com a taxa legal (Lei 14.905/2024). A página mostra qual regra usou.
-  - Já verificado: o Banco Central libera IPCA (433), INPC (188), Selic (4390) e taxa legal (29541 a 29543) para leitura direto do navegador, sem senha. O leitor de imagem Tesseract (licença livre, cerca de 4 MB) leu certo um print de teste em 0,6 segundo. Falta testar com foto de papel e no celular.
-  - O arquivo não sai do aparelho da pessoa. Antes de publicar, comparar os resultados com as calculadoras oficiais.
 - **Skill para as principais IAs** (ideia de 26/12/2026): instruções prontas para a pessoa pesquisar no nosso site de dentro do Claude, do ChatGPT e do Gemini, sempre com o link oficial. Hoje a busca roda no navegador, então uma IA que só lê páginas não consegue usá-la: é o primeiro ponto a resolver.
 - Nos percentuais dos temas, separar o recurso principal dos agravos internos e embargos de declaração. No TJSC, o principal tem 32% de aceitos em 2025 e em 2026; os outros, menos de 10%, e a parte deles cresceu.
 - Levar os TRFs aos outros temas previdenciários e tributários.
