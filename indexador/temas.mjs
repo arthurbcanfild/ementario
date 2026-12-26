@@ -28,12 +28,12 @@ export async function acharTema(b, tema) {
   for (const d of todos) {
     const t = limpo(d.ementa), cab = limpo(d.ementa.slice(0, fimDoTitulo(d.ementa)));
     if ((noTitulo && !noTitulo.test(cab)) || (noTexto && !noTexto.test(t)) || (fora && fora.test(cab))) continue;
-    d.classeProc = d.processo.replace(/ \d+$/, "");
+    d.classeProc = d.processo.replace(/ [\d.\-/]+$/, "");
     if (tema.area === "Criminal") {
       d.quem = quemCriminal(d.classeProc, d.ementa);
       // dedução certa: quem perdeu queria o contrário do que foi mantido
       if (!d.quem && d.resultado === "negou") { const a = ded.defesa?.test(cab), m = ded.mp?.test(cab); if (a !== m && (a || m)) d.quem = a ? "defesa" : "mp"; }
-    } else d.quem = tema.habeas && /^(HC|RHC)$/.test(d.classeProc) ? tema.habeas : quemCivel(d.classeProc, d.ementa, tema.partes);
+    } else d.quem = tema.habeas && /^(HC|RHC|Habeas Corpus.*)$/.test(d.classeProc) ? tema.habeas : quemCivel(d.classeProc, d.ementa, tema.partes);
     d.mascara = recortes.reduce((m, x, i) => m | (x.test(t) ? 1 << i : 0), 0);
     d.repetido = vistos.has(d.processo); vistos.add(d.processo);
     docs.push(d);

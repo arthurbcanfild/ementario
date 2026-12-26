@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "coleta"))
 import io
 
 import regras as R
+import regras_tj as J
 from leitor_json import objetos
 
 R.registrar_julgadores(["Marco Aurélio Bellizze"])
@@ -32,6 +33,42 @@ class Nomes(unittest.TestCase):
                   "MARCO TEMPORAL DA PRESCRIÇÃO", "interposto pelo Estado de Santa Catarina",
                   "ajuizada por Construtora Tenda S.A."):
             self.assertEqual(R.esconder_pessoas(t), t)
+
+
+class Estaduais(unittest.TestCase):
+    """Formatos reais das ementas do TJSC, com o texto encurtado."""
+
+    def test_resultado(self):
+        for esperado, texto in (
+            ("negou", "DIREITO CIVIL. APELAÇÃO CÍVEL. USUCAPIÃO. RECURSO DESPROVIDO. I. CASO EM EXAME 1. Apelação contra sentença. IV. DISPOSITIVO E TESE 7. Recurso conhecido e desprovido. Tese de julgamento: 1. A posse. Dispositivos relevantes citados: CC, art. 1.238. Jurisprudência relevante citada: TJSC, Apelação n. 1, rel. X, recurso provido, j. 1.1.2024."),
+            ("negou", "DIREITO DO CONSUMIDOR. RECURSO DA PARTE RÉ. DESPROVIMENTO. I. CASO EM EXAME 1. Trata-se de ação. II. QUESTÃO EM DISCUSSÃO 2. A questão."),
+            ("em_parte", "APELAÇÃO CÍVEL. AÇÃO REVISIONAL. RECURSO PARCIALMENTE CONHECIDO E, NESSA PORÇÃO, PROVIDO."),
+            ("outro", "APELAÇÕES CRIMINAIS. RECURSO DA RÉ DESPROVIDO E APELO DO AUTOR PARCIALMENTE PROVIDO."),
+            ("negou", "EMBARGOS DE DECLARAÇÃO EM APELAÇÃO. OMISSÃO. INEXISTÊNCIA. REDISCUSSÃO. ACLARATÓRIOS REJEITADOS."),
+            ("outro", "EMBARGOS DE DECLARAÇÃO. I. CASO EM EXAME 1. X. IV. DISPOSITIVO 5. Embargos de declaração acolhidos, sem efeitos infringentes."),
+            ("aceitou", "ENERGIA ELÉTRICA. IV. DISPOSITIVO E TESE 7. Recurso conhecido e provido, julgando-se improcedentes os pedidos da ação principal."),
+            ("negou", "MANDADO DE SEGURANÇA. ORDEM CONCEDIDA NA ORIGEM. RECURSO CONHECIDO E DESPROVIDO."),
+            ("outro", "MEDICAMENTO. TEMA 1234. JUÍZO DE RETRATAÇÃO NEGATIVO. ACÓRDÃO MANTIDO."),
+            ("nao_identificado", "APELAÇÃO CÍVEL. SENTENÇA QUE JULGOU PROCEDENTE O PEDIDO. HONORÁRIOS MAJORADOS PARA 15%."),
+        ):
+            self.assertEqual(J.resultado(texto), esperado, texto)
+
+    def test_materia(self):
+        civil, publico = ("Consumidor", "Empresarial", "Civil", "Processo civil"), ("Previdenciário", "Tributário", "Administrativo", "Ambiental", "Processo civil")
+        self.assertEqual(J.materia("APELAÇÃO CÍVEL. AÇÃO REVISIONAL. CONTRATO DE EMPRÉSTIMO PESSOAL.", "Quarta Câmara de Direito Comercial", "Apelação", civil), "Consumidor")
+        self.assertEqual(J.materia("ACIDENTE DO TRABALHO - ALEGADA REDUÇÃO DA CAPACIDADE", "Quinta Câmara de Direito Público", "Apelação", publico), "Previdenciário")
+        self.assertEqual(J.materia("EMBARGOS DE DECLARAÇÃO. ART. 1.022 DO CPC. REJEITADOS.", "Quarta Câmara de Direito Comercial", "Apelação", civil), "Processo civil")
+
+    def test_nomes(self):
+        self.assertNotIn("Schultz", J.esconder("Apelação interposta pelo espólio de Egon Schultz e outros"))
+        self.assertNotIn("Reslan", J.esconder("O demandante, Vyctor Reslan Fabeni, interpôs recurso"))
+        self.assertNotIn("Kormann", J.esconder("Reexame de apelação por Orides Kormann. Na hipótese, tem-se que Orides Kormann não recorreu"))
+        self.assertNotIn("BRUNO", J.esconder("CONDENAÇÃO MANTIDA. ACUSADOS BRUNO E RODRIGO. DOSIMETRIA. ACUSADO BRUNO. PENA."))
+        # julgador, doutrina, cidade, mês e parte que é empresa ficam
+        for t in ("Apelação n. 5005667-07.2023.8.24.0041, rel. Volnei Celso Tomazini, Segunda Câmara de Direito Público", "NOS MESES DE MARÇO E ABRIL DE 1990",
+                  "RECURSO INTERPOSTO PELA CASA BANCÁRIA. JUROS", "conforme leciona Daniel Amorim Assumpção Neves, deve o recorrente", "INSTAURADO TEMPESTIVAMENTE. MARCOS INTERRUPTIVOS",
+                  "contra o Município de Lages", "proprietário no Loteamento Esplanada Verde", "em face de Banco Bradesco S.A."):
+            self.assertEqual(J.esconder(t), t)
 
 
 class Resultado(unittest.TestCase):

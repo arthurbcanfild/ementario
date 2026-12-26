@@ -9,7 +9,13 @@ const FEITO = "(?:interpost[oa]s?|opost[oa]s?|manejad[oa]s?|apresentad[oa]s?|for
 
 // O recurso julgado agora, conforme a classe: num agravo regimental, "recurso especial
 // interposto pelo Ministério Público" fala do recurso anterior e não serve.
-function nomesDoRecurso(classe) {
+function nomesDoRecurso(classe, t = "") {
+  // tribunais estaduais: a classe é a do processo; o recurso julgado está no começo da ementa
+  if (/^(Apelação|Agravo|Recurso|Remessa|Embargos|Correição)/.test(classe)) {
+    const c = t.slice(0, 160);
+    if (/^(?:recursos? de )?embargos de declaracao|^[^.]{0,60}\.? ?embargos de declaracao (?:em|no|na)\b/.test(c)) return "(?:embargos(?: de declaracao)?|aclaratorios|declaratorios|recurso)";
+    return "(?:apelac(?:ao|oes)(?: (?:civel|criminal))?|apelos?|recursos?|reclamos?|agravo(?: (?:de instrumento|interno|em execucao))?)";
+  }
   if (/^(EDcl|EDv|EREsp|EAREsp|ED)\b/.test(classe)) return "(?:embargos(?: de (?:declaracao|divergencia))?|declaratorios|aclaratorios)";
   if (/^(AgRg|AgInt)\b/.test(classe)) return "(?:agravo (?:regimental|interno)|regimental|agravo)";
   if (/^AREsp\b/.test(classe)) return "(?:agravo em recurso especial|agravo|recurso especial|recurso)";
@@ -20,8 +26,8 @@ const limpo = (s) => semAcento(s).replace(/\s+/g, " ");
 const algum = (t, ...rs) => rs.some((r) => r.test(t));
 
 export function quemCriminal(classe, ementa, decisao = "") {
-  const t = limpo(ementa), nome = nomesDoRecurso(classe);
-  if (/^(HC|RHC)\b/.test(classe)) return /(?:impetrad[oa]|interpost[oa]) pel[oa] ministerio publico/.test(t) ? "mp" : "defesa";
+  const t = limpo(ementa), nome = nomesDoRecurso(classe, t);
+  if (/^(HC|RHC|Habeas Corpus)\b/.test(classe)) return /(?:impetrad[oa]|interpost[oa]) pel[oa] ministerio publico/.test(t) ? "mp" : "defesa";
   if (!nome) return null;
   const mp = algum(t,
     new RegExp(`\\b${nome}(?: [a-z]+){0,3} ${FEITO} ${POR} ${MP}\\b`), new RegExp(`\\b${nome} (?:do|da) ${MP}\\b`), new RegExp(`\\b${nome} (?:ministerial|acusatorio)\\b`),
@@ -43,7 +49,7 @@ export function quemCriminal(classe, ementa, decisao = "") {
 
 // Fora do criminal: `partes` = {autor: "segurad|autor", reu: "inss|autarquia"} (expressões do tema)
 export function quemCivel(classe, ementa, partes) {
-  const nome = nomesDoRecurso(classe), t = limpo(ementa).slice(0, 2500);
+  const t = limpo(ementa).slice(0, 2500), nome = nomesDoRecurso(classe, t);
   if (!nome) return null;
   const lado = (extra, base) => {
     const P = `(?:${[base, extra].filter(Boolean).join("|")})`;

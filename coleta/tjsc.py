@@ -18,6 +18,7 @@ from datetime import date, timedelta
 
 import base
 import regras
+import regras_tj
 
 URL = "https://busca.tjsc.jus.br/jurisprudencia/"
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
@@ -102,8 +103,8 @@ def converter(bloco):
     processo = f"{classe} {numero[0]}"
     return dict(uid="TJSC-" + ident[1], chave=base.chave("TJSC", processo, julgado, ementa), tribunal="TJSC", processo=processo,
                 classe=classe, orgao=orgao, relator=relator, julgado=julgado, publicado=None,
-                ementa=regras.esconder_pessoas(regras.sem_rotulo(ementa)), decisao=None,
-                materia=regras.materia(ementa, orgao, classe, "", competencia(orgao)), resultado=regras.resultado(None, ementa),
+                ementa=regras_tj.esconder(regras.sem_rotulo(ementa)), decisao=None,
+                materia=regras_tj.materia(ementa, orgao, classe, competencia(orgao)), resultado=regras_tj.resultado(ementa),
                 link=f"{URL}html.do?q=&only_ementa=&frase=&id={ident[1]}&categoria={ident[2]}", fonte="TJSC pesquisa pública"), None
 
 

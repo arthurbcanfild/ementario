@@ -1,7 +1,9 @@
 [
- {"sigla": "STF, TRFs, TNU e juizados federais", "motivo": "O portal de dados abertos do CJF não respondeu ao nosso coletor em 26/12/2026. Novas tentativas serão feitas."},
- {"sigla": "TJSC", "motivo": "Prioridade entre os estaduais. A nova busca do tribunal usa captcha, que não contornamos."},
- {"sigla": "TJDFT, TST, TJBA, TJPR, TJSP", "motivo": "A pesquisa pública respondeu nos testes. Coleta a fazer."},
+ {"sigla": "STF", "motivo": "O site do tribunal recusa o nosso coletor. As teses e súmulas vinculantes já aparecem em Entendimentos, pelo Banco Nacional de Precedentes do CNJ; os acórdãos, não."},
+ {"sigla": "TRFs, TNU e juizados federais", "motivo": "O portal de dados abertos do CJF não respondeu ao nosso coletor em 26/12/2026. Novas tentativas serão feitas."},
+ {"sigla": "TJSC depois de outubro de 2025", "motivo": "A nova pesquisa do tribunal usa captcha, que não contornamos."},
+ {"sigla": "TST", "motivo": "O arquivo robots.txt do site pede que robôs não acessem a pesquisa. Respeitamos."},
+ {"sigla": "TJDFT, TJBA, TJPR, TJSP", "motivo": "A pesquisa pública respondeu nos testes. Ficaram para depois, para caber na hospedagem gratuita."},
  {"sigla": "TJMG, TJGO, TJSE, TJAP, TJMA", "motivo": "A pesquisa pública exige captcha."},
  {"sigla": "TJRS, TJPE, TJMS, TJAC, TJAL, TJAM, TJPI, TJES, TJPB, TJRN, TJRO, TJMT", "motivo": "O site recusou a conexão do nosso coletor."},
  {"sigla": "TJCE, TJPA, TJRJ, TJRR, TJTO e TRTs", "motivo": "Em avaliação."}
