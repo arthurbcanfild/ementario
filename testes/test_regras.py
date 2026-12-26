@@ -516,6 +516,13 @@ class Superiores(unittest.TestCase):
                              ("agravo (Petição STF n. 0123119/2023)", "agravo (Petição STF n. [número omitido])"), ("veículo, placa ABC1D23, apreendido", "veículo, placa [dado omitido], apreendido"),
                              ("petição inicial. Art. 5 da Lei 8.038/1990", "petição inicial. Art. 5 da Lei 8.038/1990")):
             self.assertEqual(R.esconder_em_segredo(texto), sobra)
+        # prenome sozinho no meio da frase: some; lugar, autor de livro citado e julgador ficam
+        for texto, sobra in (("entregou a criança a um homem chamado Renan. O homem fugiu.", "entregou a criança a um homem chamado [nome omitido]. O homem fugiu."),
+                             ("A testemunha presencial Karla relatou.", "A testemunha presencial [nome omitido] relatou."), ("A testemunha Raniele informou.", "A testemunha [nome omitido] informou."), ("praticado contra a vítima Danielly e outros", "praticado contra a vítima [nome omitido] e outros"),
+                             ("sua sobrinha-neta, Sabrina, ameaçando-as", "sua sobrinha-neta, [nome omitido], ameaçando-as")):
+            self.assertEqual(R.esconder_pessoas(R.esconder_em_segredo(texto)), sobra)
+        for fica in ("mora em Salvador/BA e em Salvador há anos", "da eventualidade (Gajardoni, Fernando. Processo", "(FACHIN, Luiz Edson. A filiação", "Cidade de Santa Maria", "Rel. Min. Benjamin, 2ª Turma"):
+            self.assertEqual(R.esconder_em_segredo(fica), fica)
             self.assertEqual(R.esconder_em_segredo(sobra), sobra)
         r = R.sob_segredo(dict(uid="STF-1", tribunal="STF", processo="HC 230.123 AgR", classe="HC", ementa="No HC 230123 e no HC 230.123, negou-se. HC 100.200.", decisao=None), "p")
         self.assertEqual(r["ementa"], "No HC [número omitido] e no HC [número omitido], negou-se. HC 100.200.")

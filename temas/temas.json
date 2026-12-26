@@ -6860,5 +6860,576 @@
    "prescrição intercorrente diligências infrutíferas",
    "prescrição intercorrente honorários princípio da causalidade"
   ]
+ },
+ {
+  "slug": "tempo-para-progredir",
+  "titulo": "Tempo de pena para mudar de regime",
+  "area": "Execução penal",
+  "pergunta": "Quanto da pena é preciso cumprir para mudar de regime?",
+  "apelidos": "porcentagem, fração, reincidente, crime hediondo, pacote anticrime, unificação de penas, 1/8, mãe presa, data-base",
+  "pesquisa": "progressão de regime percentual reincidência requisito objetivo",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "progress|execucao penal[^\n]{0,120}(?:penas unificadas|calculo de beneficio)",
+  "noTexto": "percentua|fracao|fracoes|lapso temporal|\\b1/[68]\\b|\\b[23]/5\\b|data-base|progressao (?:de regime )?especial|calculo d[aeo]s? beneficios",
+  "foraDoTitulo": "criminologic|prisao preventiva|excesso de prazo|saida temporaria|indulto|falta grave",
+  "lados": {
+   "favor": "Aplicaram a conta mais leve",
+   "contra": "Mantiveram a conta mais pesada"
+  },
+  "recortes": [
+   {
+    "nome": "Reincidente em crime hediondo",
+    "regra": "reincidenc?[^.;]{0,30}especific|especific[^.;]{0,20}hediond"
+   },
+   {
+    "nome": "Reincidente em crime comum",
+    "regra": "reincidenc?[^.;]{0,30}generic|nao especific"
+   },
+   {
+    "nome": "Lei de 2019 (Pacote Anticrime)",
+    "regra": "13\\.964|pacote anticrime"
+   },
+   {
+    "nome": "Mais de uma condenação",
+    "regra": "unificac|unificad|mesma execucao|percentuais distintos"
+   },
+   {
+    "nome": "Gestante, mãe ou responsável",
+    "regra": "gestante|progressao especial|\\b1/8\\b|112, ?§ ?3"
+   },
+   {
+    "nome": "Crime com morte",
+    "regra": "resultado morte|latrocinio|homicidio"
+   },
+   {
+    "nome": "De quando conta o prazo",
+    "regra": "data-base|termo inicial|marco inicial"
+   }
+  ],
+  "sumulas": [
+   471
+  ],
+  "temas": [
+   1006,
+   1084,
+   1165,
+   1196,
+   1208,
+   1354,
+   1374
+  ],
+  "stf": {
+   "RG": [
+    59,
+    1169
+   ]
+  },
+  "leis": [
+   {
+    "nome": "Lei 15.358/2026",
+    "desde": "2026-03-25",
+    "texto": "O tempo mínimo para progredir subiu nos crimes hediondos e equiparados, como o tráfico: 70% da pena para o primário e 80% para o reincidente nesse tipo de crime. São 75% no feminicídio e 85% para o reincidente em crime hediondo com morte. Regra mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
+   }
+  ],
+  "vigiar": "progressao (?:de regime|especial)|fracao[^.]{0,40}progressao",
+  "tambem": [
+   "progressão de regime reincidência específica crime hediondo 60%",
+   "reincidente genérico crime hediondo 40% progressão",
+   "progressão especial 1/8 mãe de criança organização criminosa",
+   "unificação de penas percentuais distintos por condenação progressão",
+   "progressão de regime crime hediondo resultado morte 50%",
+   "data-base progressão de regime unificação de penas"
+  ]
+ },
+ {
+  "slug": "regime-inicial",
+  "titulo": "Regime inicial e troca da prisão por outra pena",
+  "area": "Criminal",
+  "pergunta": "Quando a pena começa em regime mais leve ou vira prestação de serviços?",
+  "apelidos": "aberto, semiaberto, fechado, pena alternativa, restritiva de direitos, serviços à comunidade, reincidente, maus antecedentes",
+  "pesquisa": "regime inicial fechado fundamentação substituição da pena restritiva de direitos",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "regime (?:inicial|prisional|inicialmente|mais (?:grav|bran|rigor)|aberto|semiaberto|semi-aberto|fechado)|restritivas? de direito|substituicao da (?:pena|reprimenda|sancao|privativa)",
+  "noTexto": "regime|restritiva",
+  "foraDoTitulo": "execucao penal|agravo (?:de|em) execucao|progressao|prisao preventiva|excesso de prazo|remicao|indulto|domiciliar|tribunal do juri|embargos de declaracao",
+  "lados": {
+   "favor": "Deram regime mais leve ou outra pena",
+   "contra": "Mantiveram regime mais pesado ou a prisão"
+  },
+  "recortes": [
+   {
+    "nome": "Reincidente",
+    "regra": "reinciden"
+   },
+   {
+    "nome": "Maus antecedentes ou pena-base alta",
+    "regra": "antecedentes|circunstancias? judicia\\w+ (?:negativ|desfavorav)"
+   },
+   {
+    "nome": "Só a gravidade do crime",
+    "regra": "gravidade abstrata|sumula[^.;]{0,20}440"
+   },
+   {
+    "nome": "Tráfico privilegiado",
+    "regra": "privilegiad|33, ?§ ?4|vinculante[^.;]{0,10}59"
+   },
+   {
+    "nome": "Crime com violência ou ameaça",
+    "regra": "grave ameaca|violencia|588"
+   },
+   {
+    "nome": "Troca da prisão por outra pena",
+    "regra": "restritivas? de direito"
+   }
+  ],
+  "sumulas": [
+   269,
+   440,
+   588
+  ],
+  "temas": [
+   1171
+  ],
+  "stf": {
+   "RG": [
+    626,
+    972
+   ],
+   "SV": [
+    59
+   ]
+  },
+  "vigiar": "regime (?:inicial|prisional) |substituicao da pena privativa",
+  "tambem": [
+   "regime inicial semiaberto reincidente pena inferior a quatro anos",
+   "substituição da pena privativa de liberdade reincidência medida socialmente recomendável",
+   "regime inicial fechado gravidade abstrata do delito Súmula 440",
+   "regime aberto tráfico privilegiado substituição restritivas de direitos",
+   "regime mais gravoso circunstância judicial negativa fundamentação concreta"
+  ]
+ },
+ {
+  "slug": "desacato-desobediencia-e-resistencia",
+  "titulo": "Desacato, desobediência e resistência",
+  "area": "Criminal",
+  "pergunta": "Quando xingar, desobedecer ou resistir a um agente público vira condenação?",
+  "apelidos": "ofender policial, fugir da blitz, ordem de parada, palavra do policial, funcionário público, art. 329, art. 330, art. 331",
+  "pesquisa": "desacato desobediência resistência palavra dos policiais",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "desacato|desobedienc|crime de resistencia|resistencia (?:a|e|\\(|qualificada)|\\b(?:329|330|331)\\b",
+  "noTexto": "policia|funcionari|servidor|agente",
+  "foraDoTitulo": "prisao preventiva|execucao penal|excesso de prazo|medidas? protetivas?|descumprimento de medida|tribunal do juri|sinal identificador",
+  "lados": {
+   "favor": "Absolveram ou tiraram o crime",
+   "contra": "Mantiveram a condenação"
+  },
+  "recortes": [
+   {
+    "nome": "Fugiu da ordem de parada",
+    "regra": "ordem (?:legal )?de parada|fuga|1\\.?060"
+   },
+   {
+    "nome": "Xingamento ou ofensa",
+    "regra": "ofens|xing|injuri|ofendid|palavras de baixo calao|humilh|menospre"
+   },
+   {
+    "nome": "Alegou nervosismo ou bebida",
+    "regra": "nervos|animos|embriagu|exaltac|calor da"
+   },
+   {
+    "nome": "Palavra dos policiais",
+    "regra": "(?:palavra|depoimento|relato|testemunho|declarac\\w+)s? (?:firmes? )?(?:e [a-z]+ )?d[oae]s? (?:policia|agente|servidor|guarda)"
+   },
+   {
+    "nome": "Mais de um crime na mesma ação",
+    "regra": "absorc|consunc|concurso (?:formal|material)|bis in idem|crime unico"
+   },
+   {
+    "nome": "Multa ou punição administrativa já prevista",
+    "regra": "sancao administrativa|esfera administrativa|195 do (?:ctb|codigo de transito)|infracao administrativa"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1060
+  ],
+  "stf": {
+   "RG": [
+    1242
+   ]
+  },
+  "vigiar": "desacato|desobediencia a ordem|art\\. 330",
+  "tambem": [
+   "desobediência ordem de parada policial fuga tipicidade",
+   "desacato ofensa a policial militar dolo exaltação de ânimos",
+   "resistência violência contra policial condenação mantida",
+   "desacato absolvição insuficiência de provas",
+   "desobediência atipicidade sanção administrativa",
+   "desacato e resistência consunção concurso"
+  ]
+ },
+ {
+  "slug": "icms-declarado-e-nao-pago",
+  "titulo": "ICMS declarado e não pago: quando é crime",
+  "area": "Tributário",
+  "penal": true,
+  "pergunta": "Quando deixar de pagar o ICMS que a própria empresa declarou é crime?",
+  "apelidos": "apropriação indébita tributária, dono da empresa, sonegação, dificuldade financeira, dolo de apropriação, Lei 8.137, devedor contumaz",
+  "pesquisa": "ICMS declarado e não recolhido dolo de apropriação contumácia",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "icms|ordem tributaria|8\\.137|apropriacao indebita tributaria",
+  "noTexto": "icms",
+  "foraDoTitulo": "execucao fiscal|execucao penal|sucess[^.;]{0,10}empres|conflito de competencia|prisao preventiva",
+  "lados": {
+   "favor": "Absolveram ou encerraram o processo",
+   "contra": "Mantiveram o processo ou a condenação"
+  },
+  "recortes": [
+   {
+    "nome": "Vários meses sem pagar",
+    "regra": "contumac|contumaz|reiterad|habitual"
+   },
+   {
+    "nome": "Dificuldade financeira da empresa",
+    "regra": "dificuldades? financeira|inexigibilidade|crise"
+   },
+   {
+    "nome": "Quem responde: sócio ou administrador",
+    "regra": "administrador|socio|responsabilidade penal objetiva|autoria"
+   },
+   {
+    "nome": "Valor baixo",
+    "regra": "insignificancia|bagatela|valor (?:minimo|irrisorio)"
+   },
+   {
+    "nome": "Parcelou ou pagou",
+    "regra": "parcelament|pagamento integral|quitac"
+   },
+   {
+    "nome": "Nota ou declaração falsa",
+    "regra": "falsa|omiss|fraude|fraudul|inserir elementos|1º, (?:i|ii|iii|iv)\\b"
+   }
+  ],
+  "sumulas": [
+   658
+  ],
+  "temas": [],
+  "stf": {
+   "RG": [
+    937
+   ],
+   "SV": [
+    24
+   ]
+  },
+  "vigiar": "apropriacao indebita tributaria|crime[^.]{0,30}ordem tributaria|declarado e nao (?:pago|recolhido)",
+  "tambem": [
+   "art. 2º II Lei 8.137/1990 ICMS condenação dolo de apropriação",
+   "ICMS inadimplemento absolvição ausência de contumácia",
+   "crime contra a ordem tributária dificuldades financeiras inexigibilidade de conduta diversa ICMS",
+   "ICMS declarado administrador da empresa autoria",
+   "ICMS crime tributário parcelamento suspensão da pretensão punitiva",
+   "princípio da insignificância ICMS crime tributário"
+  ]
+ },
+ {
+  "slug": "citacao-por-edital",
+  "titulo": "Citação por edital",
+  "area": "Processo civil",
+  "pergunta": "Quando a citação por edital pode ser anulada?",
+  "apelidos": "réu não encontrado, endereço, nulidade, curador especial, buscas, Defensoria Pública, processo sem saber",
+  "pesquisa": "citação por edital nulidade esgotamento das diligências de localização",
+  "noTitulo": "edital|citacao ficta",
+  "noTexto": "citac",
+  "foraDoTitulo": "penal|criminal|366|concurso publico|licitac|leilao|arremat|trafico|\\bcp\\b|\\bcpp\\b|usucap",
+  "lados": {
+   "favor": "Anularam a citação",
+   "contra": "Validaram a citação"
+  },
+  "partes": {
+   "autor": "autor(?:a)?|exequente|credor(?:a)?|banco|instituicao financeira|fazenda|municipio|estado|uniao",
+   "reu": "re\\b|reu|executad[oa]|devedor(?:a)?|curador(?:a)?|defensoria|citand[oa]"
+  },
+  "nomes": {
+   "autor": "Quem cobra ou processa",
+   "reu": "Quem foi citado"
+  },
+  "recortes": [
+   {
+    "nome": "Faltou consultar sistemas ou concessionárias",
+    "regra": "concessionari|sisbajud|bacenjud|renajud|infojud|siel|oficio|sistemas (?:conveniad|informatizad)|1\\.?338"
+   },
+   {
+    "nome": "Havia endereço não tentado",
+    "regra": "endereco[^.;]{0,60}(?:nao (?:foi )?(?:diligenciad|tentad)|constante|indicad|conhecid)|nao esgotad"
+   },
+   {
+    "nome": "Execução fiscal",
+    "regra": "execucao fiscal|414"
+   },
+   {
+    "nome": "Defesa por curador especial",
+    "regra": "curador"
+   },
+   {
+    "nome": "Réu apareceu no processo",
+    "regra": "comparecimento espontaneo"
+   },
+   {
+    "nome": "Família",
+    "regra": "divorci|aliment|paternidade|guarda"
+   }
+  ],
+  "sumulas": [
+   282,
+   414
+  ],
+  "temas": [
+   102,
+   1338
+  ],
+  "vigiar": "citacao (?:por edital|ficta)",
+  "tambem": [
+   "citação por edital validade tentativas frustradas",
+   "citação por edital curador especial defensoria nulidade",
+   "citação por edital ofícios concessionárias de serviços públicos",
+   "citação por edital execução fiscal oficial de justiça Súmula 414",
+   "nulidade da citação por edital endereço nos autos",
+   "citação por edital consulta sistemas Sisbajud Infojud Renajud"
+  ]
+ },
+ {
+  "slug": "venda-de-veiculo-sem-transferir",
+  "titulo": "Carro vendido e não transferido",
+  "area": "Administrativo",
+  "pergunta": "Quem vendeu o carro e não avisou o Detran paga as multas, o IPVA e os acidentes?",
+  "apelidos": "comunicação de venda, Detran, multa no meu nome, pontos na CNH, recibo, DUT, ATPV, antigo dono, bloqueio, revendedora",
+  "pesquisa": "veículo vendido sem transferência comunicação de venda Detran responsabilidade do antigo proprietário",
+  "noTitulo": "veiculo|automovel|motocicleta|\\bctb\\b|ipva|detran|transito",
+  "noTexto": "(?:comunicac\\w+|transferenc\\w+)[^.;]{0,80}(?:venda|veiculo|propriedade|alienac|detran|titularidade|registro)|134",
+  "foraDoTitulo": "penal|busca e apreensao|consorcio|vicio|usucap|execucao de titulo|seguro|embargos de terceiro|roubo|receptac|leasing|consignad|conflito (?:negativo |positivo )?de competencia",
+  "lados": {
+   "favor": "Livraram quem vendeu",
+   "contra": "Cobraram de quem vendeu"
+  },
+  "partes": {
+   "autor": "vendedor(?:a)?|alienante|antig[oa] proprietari[oa]|ex-proprietari[oa]|autor(?:a)?|impetrante",
+   "reu": "detran|estado|municipio|comprador(?:a)?|adquirente|re\\b|reu|fazenda|revendedora|loja", "invertido": "acidente|colisao|execucao fiscal|embargos (?:a|do) (?:execucao|devedor)|(?:acao|demanda) (?:de )?(?:cobranca|regressiva|ressarcimento)"
+  },
+  "nomes": {
+   "autor": "Quem vendeu",
+   "reu": "Comprador, loja ou poder público"
+  },
+  "recortes": [
+   {
+    "nome": "Multas e pontos",
+    "regra": "multa|infrac|pontuac|penalidade"
+   },
+   {
+    "nome": "IPVA e dívida ativa",
+    "regra": "ipva|divida ativa|tribut"
+   },
+   {
+    "nome": "Acidente depois da venda",
+    "regra": "acidente|colisao|sumula[^.;]{0,15}132"
+   },
+   {
+    "nome": "Dano moral de quem vendeu",
+    "regra": "danos? mora"
+   },
+   {
+    "nome": "Entregou o carro a uma loja",
+    "regra": "revendedora|concessionaria|garagem|loja|consignac"
+   },
+   {
+    "nome": "Obrigar o comprador a transferir",
+    "regra": "obrigacao de fazer|obrigar|compelir|astreinte|multa (?:diaria|cominatoria)"
+   }
+  ],
+  "sumulas": [
+   132,
+   585
+  ],
+  "temas": [
+   1118,
+   1324
+  ],
+  "vigiar": "alienante[^.]{0,80}veiculo|veiculo[^.]{0,60}(?:comunicac|transferenc)",
+  "tambem": [
+   "comunicação de venda de veículo art. 134 CTB responsabilidade solidária multas",
+   "IPVA veículo alienado sem comunicação ao Detran Súmula 585",
+   "obrigação de fazer transferência de veículo comprador dano moral",
+   "acidente de trânsito veículo vendido sem transferência antigo proprietário ilegitimidade",
+   "ação declaratória negativa de propriedade de veículo",
+   "concessionária veículo dado como parte do pagamento transferência multas",
+   "tradição do veículo prova da venda infrações de trânsito"
+  ]
+ },
+ {
+  "slug": "leilao-de-imovel-financiado",
+  "titulo": "Casa financiada: atraso e leilão",
+  "area": "Imobiliário",
+  "pergunta": "Quando o leilão da casa financiada pode ser barrado ou anulado?",
+  "apelidos": "alienação fiduciária, banco tomou o imóvel, consolidação da propriedade, purgar a mora, intimação, preço vil, Caixa, direito de preferência",
+  "pesquisa": "alienação fiduciária de imóvel leilão extrajudicial nulidade intimação do devedor",
+  "noTitulo": "fiduciari|9\\.514|leilao|consolidac|purgac",
+  "noTexto": "imove",
+  "foraDoTitulo": "penal|veiculo|execucao fiscal|recuperacao judicial|usucap|condomini|desistencia|penhora|arrematac\\w* judicial|bem movel",
+  "lados": {
+   "favor": "Barraram ou anularam o leilão",
+   "contra": "Mantiveram o leilão"
+  },
+  "partes": {
+   "autor": "devedor(?:a)?(?: fiduciante)?|fiduciante|mutuari[oa]|autor(?:a)?|comprador(?:a)?",
+   "reu": "banco|credor(?:a)?(?: fiduciari[oa])?|instituicao financeira|cooperativa|caixa|re\\b|reu|arrematante|incorporadora"
+  },
+  "nomes": {
+   "autor": "Quem financiou",
+   "reu": "Banco ou credor"
+  },
+  "recortes": [
+   {
+    "nome": "Não foi avisado do leilão",
+    "regra": "intimac\\w*[^.;]{0,80}(?:leilao|leiloes|hasta|praca)|(?:leilao|leiloes)[^.;]{0,60}intimac"
+   },
+   {
+    "nome": "Não foi avisado da dívida",
+    "regra": "intimac\\w*[^.;]{0,60}(?:mora|consolidac|purga)|constituicao em mora"
+   },
+   {
+    "nome": "Quis pagar o atraso",
+    "regra": "purgac|purgar|deposito|preferencia"
+   },
+   {
+    "nome": "Preço baixo no leilão",
+    "regra": "preco vil|valor vil|50%|cinquenta por cento"
+   },
+   {
+    "nome": "Contrato com juros ou cláusulas abusivas",
+    "regra": "abusiv|revis(?:ao|ional)|capitalizac"
+   },
+   {
+    "nome": "Desocupar a casa",
+    "regra": "imissao|desocupac|taxa de ocupacao|reintegrac"
+   },
+   {
+    "nome": "Sobra de dinheiro do leilão",
+    "regra": "saldo|sobejar|restituic|devoluc|quitac"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1095,
+   1288
+  ],
+  "stf": {
+   "RG": [
+    982
+   ]
+  },
+  "vigiar": "9\\.514|alienacao fiduciaria[^.]{0,60}imove|leilao extrajudicial",
+  "tambem": [
+   "consolidação da propriedade fiduciária purgação da mora Lei 13.465/2017",
+   "leilão extrajudicial falta de intimação pessoal da data",
+   "leilão extrajudicial preço vil alienação fiduciária",
+   "suspensão do leilão extrajudicial tutela de urgência imóvel",
+   "imissão na posse arrematante leilão extrajudicial taxa de ocupação",
+   "direito de preferência devedor fiduciante leilão"
+  ]
+ },
+ {
+  "slug": "fiador",
+  "titulo": "Fiador: até quando responde",
+  "area": "Civil",
+  "pergunta": "Quando o fiador deixa de responder pela dívida?",
+  "apelidos": "fiança, aluguel, contrato de locação, exoneração, prorrogação, cônjuge que não assinou, outorga, aval, bem de família",
+  "pesquisa": "fiador exoneração da fiança prorrogação do contrato",
+  "noTitulo": "fiador(?:a|es|as)?\\b|fianca",
+  "noTexto": "fiador|fianca",
+  "foraDoTitulo": "penal|fianca (?:bancaria|criminal|policial)|seguro[- ]garantia|execucao fiscal|habeas|liberdade provisoria|flagrante|trabalh",
+  "lados": {
+   "favor": "Livraram o fiador",
+   "contra": "Mantiveram a cobrança do fiador"
+  },
+  "partes": {
+   "autor": "fiador(?:a|es|as)?|garantidor(?:a|es)?",
+   "reu": "locador(?:a|es)?|credor(?:a)?|banco|exequente|imobiliaria|instituicao financeira|cooperativa", "invertido": "^(?!.*(?:embargos (?:a|do|de) (?:execucao|devedor|terceiro)|embargos monitorios|(?:acao|pedido) (?:declaratoria|anulatoria|de exoneracao|revisional|de nulidade))).*(?:despejo|cobranca|execucao|monitoria|confissao de divida)"
+  },
+  "nomes": {
+   "autor": "Fiador",
+   "reu": "Quem cobra"
+  },
+  "recortes": [
+   {
+    "nome": "Contrato renovado sozinho",
+    "regra": "prorrogac|prazo indeterminado|renovac|656"
+   },
+   {
+    "nome": "Pediu para sair da fiança",
+    "regra": "exonerac|notificac|835"
+   },
+   {
+    "nome": "Marido ou mulher não assinou",
+    "regra": "outorga|conjuge|332|uxoria|venia"
+   },
+   {
+    "nome": "Mudaram o contrato sem o fiador",
+    "regra": "aditamento|aditivo|novac|anuencia|214|moratoria"
+   },
+   {
+    "nome": "Fiança de aluguel",
+    "regra": "locac|alug|despejo"
+   },
+   {
+    "nome": "Fiança em contrato de banco",
+    "regra": "cedula|bancari|credito|emprestimo|capital de giro"
+   },
+   {
+    "nome": "Casa do fiador",
+    "regra": "bem de familia|549"
+   }
+  ],
+  "sumulas": [
+   214,
+   268,
+   332,
+   549,
+   656
+  ],
+  "temas": [
+   1091
+  ],
+  "stf": {
+   "RG": [
+    1127
+   ]
+  },
+  "vigiar": "fiador|\\bfianca\\b(?! bancaria)",
+  "tambem": [
+   "fiança locação prorrogação por prazo indeterminado responsabilidade até a entrega das chaves",
+   "fiança sem outorga do cônjuge ineficácia",
+   "exoneração do fiador notificação",
+   "fiador aditamento sem anuência Súmula 214",
+   "fiança contrato bancário prorrogação automática validade",
+   "fiador ação de despejo cobrança ilegitimidade",
+   "fiança novação moratória extinção"
+  ]
  }
 ]

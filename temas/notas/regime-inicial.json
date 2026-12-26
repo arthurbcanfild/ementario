@@ -1,0 +1,532 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-000897713": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa contestou o regime fechado em um roubo com pena de 4 anos. O tribunal mudou para o aberto: o réu é primário, a pena inicial ficou no mínimo e a decisão anterior só falava da gravidade do crime em geral, sem fato do caso (Súmula 440).",
+   "trecho": "o Tribunal a quo manteve o regime inicial fechado com base em fundamentos genéricos sobre a gravidade do crime"
+  },
+  "TJDFT-1e267a0f-a49b-44a9-8929-7b0e38ed8ebb": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu o regime aberto e a troca da prisão por outra pena em um caso de receptação. O tribunal negou os dois: o réu é reincidente, e isso justifica o semiaberto. Por ele ter voltado a cometer crime, a troca também não foi considerada adequada.",
+   "trecho": "A reincidência constitui fundamento idôneo para a manutenção do regime inicial semiaberto"
+  },
+  "TJSC-321797419816457530272831190882": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu o regime aberto para uma pena de 2 anos por disparo de arma de fogo. O tribunal manteve o semiaberto: o resto era favorável ao réu, mas ele é reincidente, e isso afasta o aberto (Súmula 269).",
+   "trecho": "o réu é reincidente, condição que afasta a hipótese prevista no art. 33, § 2º, \"c\", do Código Penal para a adoção do regime aberto"
+  },
+  "STJ-000901837": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Furto de 5 peças de carne, de R$ 203,38, com pena de 1 ano. A defesa conseguiu mudar o regime de fechado para semiaberto: não houve violência nem motivo concreto para o fechado. A troca da prisão por outra pena continuou negada, pela reincidência e pelas circunstâncias do caso.",
+   "trecho": "inexistindo gravidade concreta da conduta que justifique o regime inicial fechado"
+  },
+  "TJDFT-6fad1711-630a-4da0-8e48-3312fddd5e32": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou o regime semiaberto em um furto com pena de 3 anos e 6 meses. O tribunal manteve: dois pontos pesaram contra o réu, os maus antecedentes e o furto ter sido dentro da casa da vítima. Isso justifica um regime mais duro.",
+   "trecho": "Verificadas duas circunstâncias judiciais desfavoráveis, evidencia-se a existência de fundamentação idônea para a fixação de regime prisional inicial mais gravoso"
+  },
+  "TJSC-321792781818776111306844622105": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Lesão corporal contra a ex-companheira, com pena de 1 ano e 2 meses. A defesa pediu o regime aberto. O tribunal manteve o semiaberto porque o réu é reincidente, embora a pena seja menor que 4 anos e o resto seja favorável a ele (Súmula 269).",
+   "trecho": "o acusado é reincidente, circunstância que autoriza a imposição do regime semiaberto"
+  },
+  "STJ-1487567": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu a troca da prisão por outra pena: disse que o réu trabalha e que o crime anterior era diferente. O tribunal negou. Ele é reincidente, há outro ponto contra ele, e a decisão explicou por que a troca não era adequada.",
+   "trecho": "a reincidência, ainda que não específica, aliada à conclusão de que a medida não é socialmente recomendável, impede a substituição"
+  },
+  "TJDFT-e79a818e-122b-4dee-869e-8726450855f8": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Os réus pediram o desconto do tráfico privilegiado, o regime aberto e a troca da prisão. Nada foi aceito: a quantidade de droga e os objetos usados na venda indicavam dedicação ao crime, e faltavam os requisitos da lei para os outros pedidos.",
+   "trecho": "A substituição da pena e a fixação de regime inicial aberto foram indeferidas, por ausência dos requisitos legais previstos nos arts. 44 e 77 do Código Penal"
+  },
+  "TJSC-321773245533289036909043890204": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Dois réus, por tráfico e posse de arma, tiveram a pena recalculada. O reincidente ficou com mais de 8 anos e continuou no fechado. O primário ficou com menos de 4 anos, mas foi para o semiaberto, e não para o aberto, por ter pontos contra ele.",
+   "trecho": "PENA INFERIOR A 4 ANOS, COM CIRCUNSTÂNCIAS JUDICIAIS NEGATIVAS AO RECORRENTE PRIMÁRIO - MODIFICAÇÃO PARA O REGIME SEMIABERTO"
+  },
+  "STJ-1527144": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Tentativa de homicídio qualificado, com pena de 7 anos, 1 mês e 15 dias. O tribunal manteve o regime fechado: a culpabilidade (o quanto a conduta merece reprovação) já tinha aumentado a pena inicial, e isso justifica um regime mais duro.",
+   "trecho": "houve a consideração de circunstância judicial negativa (culpabilidade) na exasperação da pena-base, fundamento a justificar a fixação de regime prisional mais gravoso"
+  },
+  "TJDFT-07dc79d0-7d2c-4ede-a7c3-aaa500e3e72f": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Posse ilegal de arma. A defesa pediu a troca da prisão por outra pena, já que o crime anterior não era igual. O tribunal negou: o réu já tinha recebido a troca em outra condenação pela lei das armas e voltou a cometer crime.",
+   "trecho": "A posterior prática de novo delito demonstra a ineficácia da medida alternativa anteriormente aplicada para prevenir a reiteração criminosa"
+  },
+  "TJSC-321789678649471903061415542657": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Falsidade ideológica, com pena de 1 ano e 6 meses. Os dois lados recorreram, e só a acusação ganhou: o regime foi do semiaberto para o fechado, porque o réu é reincidente e tem sete condenações definitivas como maus antecedentes. A troca da prisão por outra pena foi negada.",
+   "trecho": "Réu reincidente e portador de circunstância judicial desfavorável, consistente nos maus antecedentes. Ausência de circunstâncias judiciais integralmente favoráveis. Inadequação do regime semiaberto."
+  },
+  "STJ-000882163": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou o regime semiaberto em um caso de furto qualificado. O tribunal manteve: a pena é menor que 4 anos, mas o réu é reincidente, e isso justifica o semiaberto.",
+   "trecho": "a reincidência do agravante justifica a manutenção do regime inicial semiaberto"
+  },
+  "TJDFT-305ff0c1-5797-409e-b5ab-ed59847405b0": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "Tentativa de furto, com pena de 1 ano, 6 meses e 20 dias. O Ministério Público pediu o fechado, porque o réu é reincidente e tem um ponto contra ele. O tribunal manteve o semiaberto: a pena é menor que 4 anos, e só esse ponto era desfavorável (Súmula 269).",
+   "trecho": "possui circunstâncias judiciais majoritariamente favoráveis (apenas uma negativada) e a pena foi fixada em patamar inferior a 4 (quatro) anos"
+  },
+  "TJSC-321792013710693758236263280054": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Furto qualificado, com pena de 3 anos, 3 meses e 10 dias. A defesa pediu regime mais leve e a troca da prisão por outra pena. O tribunal manteve o fechado e negou a troca, pela reincidência somada a outros pontos desfavoráveis da sentença.",
+   "trecho": "a reincidência, somada às circunstâncias judiciais desfavoráveis reconhecidas na sentença, autoriza a manutenção do regime inicial fechado"
+  },
+  "STJ-000901043": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Receptação qualificada, com pena de 3 anos e 6 meses. A defesa perdeu. O fechado ficou, porque o réu é reincidente e foi preso em flagrante quando estava em liberdade provisória em outro processo. A troca da prisão por outra pena foi negada pela reincidência.",
+   "trecho": "considerando a reincidência do réu e o fato de ter sido preso em flagrante enquanto gozava de liberdade provisória em outro processo penal"
+  },
+  "TJDFT-569dae64-c37f-4119-a536-71aa4f2418d3": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa conseguiu o desconto máximo do tráfico privilegiado, para réu primário, com bons antecedentes e que não se dedica a crimes. A pena caiu de 4 anos e 2 meses para 1 ano e 8 meses, em regime aberto, e a prisão foi trocada por duas outras penas.",
+   "trecho": "com fixação do regime inicial aberto e substituição da pena privativa de liberdade por 2 (duas) restritivas de direitos"
+  },
+  "TJSC-321792059088660535683905425615": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Furto qualificado. A defesa pediu o regime aberto ou, pelo menos, o semiaberto, e conseguiu o semiaberto. O réu é reincidente, o que impede o aberto, mas a pena não passa de 4 anos e o resto é favorável a ele (Súmula 269).",
+   "trecho": "A reincidência impede, no caso, a fixação do regime inicial aberto, enquanto as circunstâncias judiciais favoráveis autorizam a adoção do regime semiaberto"
+  },
+  "STJ-000902382": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "Roubo com pena de 5 anos e 4 meses. O Ministério Público recorreu contra o regime semiaberto e perdeu: o réu é primário, a pena inicial foi a mínima, e o fechado tinha sido justificado só com a gravidade comum a esse tipo de crime (Súmula 440).",
+   "trecho": "A gravidade abstrata do crime não constitui motivação idônea para a imposição de regime inicial mais severo"
+  },
+  "TJDFT-74b29a8b-38c7-4032-aa6d-97e2e9b8aaf6": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Dirigir embriagado e sem habilitação, com pena de 1 ano em regime aberto. A defesa pediu a troca da prisão por outra pena. O tribunal negou: o réu é reincidente e já tinha descumprido penas alternativas antes.",
+   "trecho": "A reincidência em crime doloso, aliada ao histórico de descumprimento anterior de penas restritivas de direitos, evidencia que a substituição"
+  },
+  "TJSC-321795713828045244142747249800": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu assinou fichas com horas de serviço à comunidade que não fez, para parecer que cumpria uma pena anterior. A defesa pediu a troca da nova prisão por outra pena. O tribunal negou: o próprio caso mostra que esse tipo de pena não basta para ele.",
+   "trecho": "o novo delito foi praticado precisamente para conferir aparência de cumprimento à pena restritiva de direitos imposta na condenação anterior"
+  },
+  "STJ-000825387": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Furto, com pena reduzida para 1 ano e 2 meses. Mesmo com pena menor que 4 anos, o tribunal aceitou o regime fechado: o réu já tinha condenação pelo mesmo crime e maus antecedentes. Por isso, a Súmula 269 não se aplica.",
+   "trecho": "o acusado detém circunstância judicial desfavorável e é reincidente específico, sendo admitido o regime fechado"
+  },
+  "TJDFT-cac5ff4d-be04-4691-bb9f-c6ebc6f14a76": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Tráfico com 178,79g de maconha. A defesa conseguiu o desconto máximo do tráfico privilegiado, e a pena caiu para 1 ano, 4 meses e 20 dias. O regime passou a ser o aberto, e a prisão foi trocada por duas outras penas, como o STF exige nesse caso.",
+   "trecho": "diante da recente orientação firmada pelo STF quanto à obrigatoriedade da substituição da pena privativa de liberdade por restritivas de direitos nos casos de tráfico privilegiado"
+  },
+  "TJSC-321785441710568352187162160346": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Tentativa de furto qualificado, com pena de 1 ano, 9 meses e 10 dias. A defesa perdeu: o fechado ficou e a troca da prisão foi negada. O réu é reincidente, cometeu o crime enquanto cumpria outra pena e agiu em horário de menor vigilância.",
+   "trecho": "Mantém-se o regime inicial fechado diante da reincidência e da existência de circunstâncias judiciais desfavoráveis"
+  },
+  "STJ-000896613": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Tentativa de roubo, com pena de 2 anos e 8 meses. A defesa conseguiu mudar o regime de fechado para aberto: o réu é primário, e a decisão anterior só citou o que já faz parte do próprio crime (Súmula 440).",
+   "trecho": "fixou regime mais severo com base em elementos inerentes ao dispositivo violado"
+  },
+  "TJDFT-6ba9f917-937f-4c8b-89ec-490ec6077738": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Tráfico, com pena de 4 anos e 2 meses em regime semiaberto. A defesa conseguiu o desconto máximo do tráfico privilegiado, porque o réu é primário e a droga não era muita. Com isso, vieram o regime aberto e a troca da prisão por outras penas.",
+   "trecho": "com a fixação do regime aberto e substituição da pena privativa de liberdade por restritivas de direitos"
+  },
+  "TJSC-321789400838816461322279214373": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Furto qualificado, com pena de 3 anos. A defesa queria que valesse o voto que dava o semiaberto. O tribunal manteve o fechado, com três votos contrários: o réu é reincidente, tem maus antecedentes, e a forma do crime também pesou contra ele.",
+   "trecho": "A presença simultânea de reincidência e vetores judiciais negativos constitui fundamento concreto e suficiente para a imposição do regime inicial fechado"
+  },
+  "STJ-000899918": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Tentativa de furto de um televisor, com pena de 10 meses e 27 dias. A defesa perdeu: o fechado ficou, porque o réu já tinha condenação pelo mesmo crime e maus antecedentes. Pelos mesmos motivos, a prisão não foi trocada por outra pena.",
+   "trecho": "O regime inicial fechado está fundamentado na reincidência específica e nos maus antecedentes do recorrente"
+  },
+  "TJDFT-f695eef9-2954-413d-9d26-534060177f46": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Furto de cabos de telefonia. A defesa recorreu e perdeu. O tribunal manteve o regime fechado e negou a troca da prisão por outra pena, porque o réu é reincidente e tem maus antecedentes.",
+   "trecho": "O regime inicial fechado está corretamente justificado pela reincidência e análise desfavorável dos antecedentes penais"
+  },
+  "TJSC-321773346889956717048999746347": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Tráfico com 3,9 g de cocaína. A defesa conseguiu o desconto máximo do tráfico privilegiado. A pena caiu para 1 ano e 8 meses, e o regime foi do fechado para o aberto. A prisão foi trocada por serviços à comunidade e pagamento de 1 salário mínimo.",
+   "trecho": "presentes os requisitos do § 4º do art. 33, impõe-se a redução máxima, o regime aberto e a substituição por restritivas"
+  },
+  "STJ-000897705": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Lesão corporal e ameaça, com pena de 5 meses e 12 dias. A defesa queria descontar o tempo de prisão provisória para ter regime mais leve. O tribunal manteve o semiaberto: ele se baseia na reincidência e em outros pontos contra o réu, e não no tamanho da pena.",
+   "trecho": "o que transcende o quantum de pena aplicada, tornando irrelevante a aplicação da detração"
+  },
+  "TJDFT-0609ac45-e90a-462b-9831-7f01b814aec2": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Tráfico de skunk e cocaína. A defesa pediu desconto maior do tráfico privilegiado, regime aberto e troca da prisão. O desconto continuou em 1/6, pelo tipo e pela quantidade da droga. Com penas acima de 4 anos, ficou o semiaberto, sem troca.",
+   "trecho": "A substituição das penas privativas de liberdade por restritivas de direitos é incabível porque as reprimendas definitivas ultrapassam 4 anos de reclusão"
+  },
+  "TJSC-321785509946605199425080149082": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Furto de cabos de telefonia, com pena de 2 anos, 9 meses e 18 dias. A defesa pediu o semiaberto e a troca da prisão por outra pena. O tribunal negou os dois: os réus são reincidentes, e o furto foi planejado, em grupo e com escalada.",
+   "trecho": "ambos os apelantes são reincidentes e ostentam circunstâncias judiciais desfavoráveis"
+  },
+  "STJ-1459292": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Estupro, com pena de 6 anos. A defesa contestou o regime fechado. O tribunal manteve: a decisão citou fatos do caso, como a repetição do crime e os graves efeitos psicológicos na vítima adolescente. Além disso, a condenação já era definitiva.",
+   "trecho": "A fixação do regime inicial fechado foi motivada por elementos concretos extraídos do caso, como a continuidade delitiva"
+  },
+  "TJDFT-61a1c588-d3d5-4fb4-8daf-af29ad1d9374": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Furto de produtos de R$ 223,76 em um comércio, com pena de 1 ano e 2 meses. A defesa pediu a absolvição ou o regime aberto. O tribunal manteve o semiaberto, porque o réu é reincidente (Súmula 269).",
+   "trecho": "A reincidência justifica a fixação do regime inicial semiaberto para pena inferior a quatro anos"
+  },
+  "TJSC-321790171115327845585203558703": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Posse irregular de arma, com pena de 1 ano, já trocada por outra pena na sentença. A defesa pediu o regime aberto. O tribunal manteve o semiaberto: a reincidência afasta o aberto, mesmo em crime sem violência e com o resto favorável ao réu (Súmula 269).",
+   "trecho": "Reincidência que afasta o regime inicial aberto ao condenado a pena igual ou inferior a quatro anos, ainda que favoráveis as circunstâncias judiciais"
+  },
+  "STJ-922383": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Tráfico. A defesa pediu o desconto do tráfico privilegiado, o regime aberto e a troca da prisão. O tribunal negou tudo: havia uma estrutura organizada para guardar e vender droga, sinal de dedicação ao crime. E pena acima de 4 anos não pode ser trocada.",
+   "trecho": "O quantum da pena aplicada, superior a 4 anos, obsta a substituição da pena privativa de liberdade por restritivas de direitos"
+  },
+  "TJDFT-346aa0ce-6963-42ce-a9f5-d0c5fd77aec5": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Furto simples, com pena de 1 ano em regime aberto. A defesa pediu a troca da prisão, porque o crime anterior era diferente. O tribunal negou: a reincidência em outro crime não impede a troca por si só, mas o réu tem várias condenações.",
+   "trecho": "A reincidência genérica não constitui impedimento absoluto à substituição da pena privativa de liberdade por restritiva de direitos"
+  },
+  "TJSC-321779114545332165693709394104": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Transporte de droga. A defesa conseguiu o desconto máximo do tráfico privilegiado, e a pena caiu de 6 anos e 8 meses para 1 ano e 8 meses. Com pena menor que 4 anos e nada contra a ré, vieram o regime aberto e a troca da prisão por duas outras penas.",
+   "trecho": "Fixada a pena definitiva em patamar inferior a 4 anos e sendo as circunstâncias judiciais totalmente favoráveis, impõe-se o regime inicial aberto"
+  },
+  "STJ-000809224": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Receptação. A defesa pediu a troca da prisão por outra pena e perdeu. O tamanho da pena permitia, mas o réu é reincidente e tem condenação anterior por roubo, crime com ameaça à pessoa. Por isso a troca não foi considerada adequada.",
+   "trecho": "os maus antecedentes (anterior condenação pelo delito de roubo), situação bastante a afastar o requisito subjetivo descrito no art. 44, III, do Código Penal"
+  },
+  "TJDFT-e3890a19-8d43-49ca-b12a-858500e63ae7": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Tráfico. A defesa conseguiu o desconto máximo do tráfico privilegiado: o tipo da droga, sozinho, não justifica desconto menor, e a quantidade era pequena. Com pena menor que 4 anos, vieram o regime aberto e a troca da prisão por outras penas.",
+   "trecho": "Redimensionada a pena para patamar inferior a 4 anos e presentes condições favoráveis, é cabível a fixação do regime aberto"
+  },
+  "TJSC-321796913058433373371393353807": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Furto qualificado, com pena de 2 anos, 4 meses e 20 dias. A defesa pediu o semiaberto e a troca da prisão. O tribunal negou: o réu é reincidente, tem maus antecedentes e entrou várias vezes na empresa, inclusive de madrugada. Assim, a Súmula 269 não se aplica.",
+   "trecho": "Regime inicial fechado compatível com pena inferior a quatro anos quando presentes reincidência e duas circunstâncias judiciais desfavoráveis"
+  },
+  "STJ-000865447": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Estupro, com pena de 6 anos. O tribunal confirmou o regime semiaberto: ser crime hediondo não obriga o fechado, e a decisão anterior só trazia frases genéricas. O réu é primário, e a pena inicial foi a mínima (Súmula 440).",
+   "trecho": "foi aplicado sem motivação idônea, com fulcro, tão somente, na hediondez do delito e em fundamentação demasiadamente genérica"
+  },
+  "STJ-000894412": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Tráfico, com pena de 5 anos em regime fechado. A defesa conseguiu o desconto máximo do tráfico privilegiado: a quantidade de droga, sozinha, não prova dedicação ao crime. A pena caiu para 1 ano e 8 meses, em regime aberto, trocada por duas outras penas.",
+   "trecho": "REDIMENSIONAR A PENA DO RECORRENTE PARA 1 ANO E 8 MESES DE RECLUSÃO, EM REGIME ABERTO"
+  },
+  "STJ-955760": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Tráfico, com pena de 5 anos e réu primário. A defesa não conseguiu o desconto do tráfico privilegiado, mas mudou o regime de fechado para semiaberto: a decisão só falava da gravidade do tráfico em geral, sem motivo do caso (Súmula 440).",
+   "trecho": "baseou-se em fundamentação genérica e na gravidade abstrata do delito"
+  },
+  "STJ-000901053": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Roubo em grupo, com pena de 5 anos e 4 meses. A defesa conseguiu mudar o regime de fechado para semiaberto: dizer que o crime foi na rua, de dia, com comparsas, e que o roubo intranquiliza a sociedade é argumento genérico (Súmula 440).",
+   "trecho": "sendo a fundamentação baseada em elementos inerentes ao tipo penal e em argumentos genéricos"
+  },
+  "STJ-000892868": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Tráfico. A defesa conseguiu o desconto máximo do tráfico privilegiado: o réu é primário, tem bons antecedentes, e a quantidade de droga não era exagerada. A pena caiu para 1 ano e 8 meses, em regime aberto, trocada por duas outras penas.",
+   "trecho": "A pena foi reduzida para 1 ano e 8 meses de reclusão, em regime inicial aberto, com substituição por duas penas restritivas de direitos"
+  },
+  "STJ-000894256": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Tráfico com 79,7 g de maconha e 7,9 g de cocaína. A defesa conseguiu o desconto máximo do tráfico privilegiado. A pena caiu para 1 ano e 8 meses, o que permite o regime aberto e a troca da prisão por duas outras penas. O outro réu também foi beneficiado.",
+   "trecho": "resultando em pena inferior a quatro anos de reclusão, o que permite o regime inicial aberto"
+  },
+  "STJ-000892660": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Tráfico com 10g de cocaína, 107g de maconha e 1,31g de crack. A defesa conseguiu o desconto máximo do tráfico privilegiado: o réu é primário, e a quantidade não era grande a ponto de impedir. A pena caiu para 1 ano e 8 meses, em regime aberto, trocada por duas outras penas.",
+   "trecho": "A pena foi reduzida para 1 ano e 8 meses de reclusão, em regime inicial aberto, com substituição por duas penas restritivas de direitos"
+  },
+  "STJ-000892675": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Tráfico com 11,2g de maconha e 24,8g de cocaína. A defesa conseguiu o desconto máximo do tráfico privilegiado: o réu é primário, e a quantidade não era grande a ponto de impedir. A pena caiu para 1 ano e 8 meses, em regime aberto, trocada por duas outras penas.",
+   "trecho": "A pena foi reduzida para 1 ano e 8 meses de reclusão, em regime inicial aberto, com substituição por duas penas restritivas de direitos"
+  },
+  "TJDFT-d680b521-9683-4982-a2d1-722750029f3e": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Crime de trânsito, com pena de 6 meses. A defesa conseguiu a troca da prisão por outra pena para um reincidente: a condenação anterior era por receptação culposa (sem intenção), e a negativa só trazia frases gerais, sem fato do caso.",
+   "trecho": "a falta de fundamento individualizado que demonstre a insuficiência da sanção alternativa tornam cabível a substituição"
+  },
+  "STJ-000893330": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Tráfico com 9,47g de cocaína e 118g de maconha. A defesa conseguiu o desconto máximo do tráfico privilegiado: o réu é primário, e a quantidade não era grande a ponto de impedir. A pena caiu para 1 ano e 8 meses, em regime aberto, trocada por duas outras penas.",
+   "trecho": "A pena foi reduzida para 1 ano e 8 meses de reclusão, em regime inicial aberto, com substituição por duas penas restritivas de direitos"
+  },
+  "TJDFT-160a15b8-91f9-4a15-993d-9637ed1bb9ac": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Porte de arma branca, com pena de menos de um mês. A defesa conseguiu a troca da prisão por outra pena, mesmo com o réu reincidente: a condenação anterior era antiga e por fato diferente, e o novo caso era pouco grave.",
+   "trecho": "É socialmente recomendável a substituição da pena quando a condenação anterior é remota, inexistindo reincidência específica"
+  },
+  "STJ-000893331": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Tráfico com 22,05g de cocaína e 20,22g de maconha. A defesa conseguiu o desconto máximo do tráfico privilegiado, porque a quantidade era pequena. A pena caiu de 4 anos e 2 meses para 1 ano e 8 meses, em regime aberto, trocada por duas outras penas.",
+   "trecho": "o que viabiliza o cumprimento em regime inicial aberto, bem como a substituição da pena privativa de liberdade por duas penas restritivas de direitos"
+  },
+  "TJDFT-8044f6db-c82c-4969-9706-4f897b868efe": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Posse de moto com sinais de identificação adulterados, com pena menor que 4 anos. A defesa conseguiu mudar o regime de fechado para semiaberto: o réu é reincidente, mas o resto é favorável a ele (Súmula 269).",
+   "trecho": "Regime inicial de cumprimento de pena alterado do fechado para o semiaberto"
+  },
+  "STJ-000893743": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Tráfico com 90g de cocaína e 29g de crack. A defesa conseguiu o desconto máximo do tráfico privilegiado: o réu é primário, e a quantidade não era grande a ponto de impedir. A pena caiu para 1 ano e 8 meses, em regime aberto, trocada por duas outras penas.",
+   "trecho": "A pena foi reduzida para 1 ano e 8 meses de reclusão, em regime inicial aberto, com substituição por duas penas restritivas de direitos"
+  },
+  "TJDFT-7d967fe6-c6b1-42cc-8e51-e9d154d22558": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Posse de arma e munições. A pena de 3 anos, 4 meses e 16 dias passou do fechado para o semiaberto: o réu é reincidente e cometeu o crime cumprindo outra pena, mas o fechado era excessivo para menos de 4 anos. A troca da prisão por outra pena não foi dada.",
+   "trecho": "a pena de reclusão fixada é inferior a quatro anos, razão pela qual o regime fechado revela-se excessivo"
+  },
+  "TJSC-321797628227468114579937595740": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Porte de munições e posse de arma com numeração raspada. A defesa baixou a pena de 5 anos para 3 anos e 6 meses. Como o réu é primário e nada pesa contra ele, veio o regime aberto, e a prisão foi trocada por serviços à comunidade e 1 salário mínimo.",
+   "trecho": "Fixação do regime inicial aberto, considerando a quantidade da reprimenda, a primariedade do acusado e a ausência de circunstâncias judiciais desfavoráveis"
+  },
+  "TJSC-321797612760824186045563228757": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Fuga de moto de uma fiscalização, com dano, resistência e lesão a um agente, e pena de 1 ano, 8 meses e 10 dias. A defesa pediu o regime aberto. O tribunal manteve o semiaberto, porque o réu é reincidente (Súmula 269).",
+   "trecho": "O regime semiaberto é adequado ao réu reincidente condenado a pena inferior a 4 anos com circunstâncias judiciais favoráveis"
+  },
+  "TJSC-321797593521494536533870264995": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Furto de bicicleta presa com cadeados, com pena de 3 anos e 6 meses. A defesa pediu o regime semiaberto. O tribunal manteve o fechado, porque o réu tem sete condenações definitivas e maus antecedentes.",
+   "trecho": "A multirreincidência, aliada à existência de circunstância judicial desfavorável, justifica a manutenção do regime inicial fechado"
+  },
+  "TJDFT-3982da77-628a-4b5d-ade2-47d155cb0be3": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Lesão corporal contra a ex-companheira, com pena de 3 anos, 7 meses e 22 dias. A defesa pediu o regime aberto. O semiaberto ficou: o réu é reincidente e bateu com um pedaço de madeira. A prisão não pode ser trocada por outra pena, pela violência (Súmula 588).",
+   "trecho": "são incabíveis a substituição da pena privativa de liberdade por restritivas de direitos, em razão da violência contra a pessoa"
+  },
+  "TJSC-321797511237182208889529118147": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Tentativa de homicídio em contexto de violência doméstica, com pena definitiva de 7 anos. A defesa pediu o semiaberto em um habeas corpus. O fechado ficou, baseado em fatos do caso: pena menor que 8 anos não garante o semiaberto.",
+   "trecho": "A pena definitiva de sete anos de reclusão, embora inferior a oito anos, não determina automaticamente a fixação do regime semiaberto"
+  },
+  "TJDFT-3948689b-d1f1-457b-95a3-f8f4cd46268e": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "Roubo em grupo com arma branca. O Ministério Público conseguiu a condenação a 5 anos e 4 meses, em regime semiaberto: o réu é primário, e um único ponto contra ele não basta para o fechado. A prisão não foi trocada por outra pena, pela violência e ameaça.",
+   "trecho": "A existência de uma única circunstância judicial negativa, diante das demais circunstâncias favoráveis ou neutras, não justifica, por si só, a imposição do regime fechado"
+  },
+  "TJSC-321797510710076217107756344556": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Falsificação de documento público, com pena de 2 anos. A defesa pediu o regime aberto. O tribunal manteve o semiaberto: a pena é menor que 4 anos e o resto é favorável, mas o réu é reincidente.",
+   "trecho": "a reincidência impede a aplicação da regra prevista no art. 33, § 2º, c, do Código Penal"
+  },
+  "TJSC-321797508070779152797827424600": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "Porte de armas e munições, com pena menor que 4 anos. O Ministério Público ganhou: o regime passou a ser o semiaberto, e caiu a troca da prisão por outra pena. O motivo foi a condenação definitiva anterior por roubo, que conta como mau antecedente.",
+   "trecho": "A valoração negativa dos antecedentes também afasta o requisito previsto no art. 44, III, do Código Penal"
+  },
+  "TJDFT-899bb048-6bda-4f8b-a91c-6f4dad414d2e": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Lesão corporal contra a enteada, com pena de 1 ano, 7 meses e 7 dias. A defesa pediu o regime aberto. O tribunal manteve o semiaberto: o réu é reincidente, e a fratura de um dente da vítima também pesou contra ele (Súmula 269).",
+   "trecho": "a Súmula 269 do STJ admite o regime semiaberto, não o aberto, ao reincidente condenado a pena igual ou inferior a 4 anos"
+  }
+ },
+ "resumo": {
+  "frase": "O réu primário, com pena de até 4 anos e nada que pese contra ele, começa no regime aberto, e a prisão pode virar serviços à comunidade ou pagamento se o crime não teve violência nem ameaça. A reincidência e os maus antecedentes levam a um regime mais duro; a gravidade do crime, só em tese, não.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "O tamanho da pena é só o começo",
+    "texto": "O regime é o rigor com que a pena começa a ser cumprida: o fechado é o mais duro, o semiaberto fica no meio e o aberto é o mais leve. Para o réu primário (sem condenação definitiva anterior) e sem nada que pese contra ele, penas de até 4 anos ficaram no aberto [TJSC-321797628227468114579937595740] [STJ-000897713]. Acima de 4 e até 8 anos, a regra é o semiaberto [TJDFT-3948689b-d1f1-457b-95a3-f8f4cd46268e], como em penas de 5 anos e 4 meses [STJ-000902382] e de 6 anos [STJ-000865447]. Acima de 8 anos, o TJSC manteve o fechado [TJSC-321773245533289036909043890204]."
+   },
+   {
+    "titulo": "Gravidade do crime, só em tese, não basta",
+    "texto": "Quando a pena inicial fica no mínimo, o juiz não pode impor regime mais duro só porque aquele tipo de crime é grave (Súmula 440 do STJ). Por isso o STJ tirou do fechado condenados por roubo [STJ-000897713] [STJ-000901053] e por tráfico [STJ-955760]. Nem crime hediondo, que a lei trata com mais rigor, obriga o fechado (Tema 972 do STF) [STJ-000865447]. Já fatos do próprio caso justificam o fechado, como a repetição do crime e os graves efeitos psicológicos na vítima adolescente de um estupro [STJ-1459292]."
+   },
+   {
+    "titulo": "Reincidência e maus antecedentes",
+    "texto": "Reincidente é quem comete novo crime depois de uma condenação definitiva. Com pena de até 4 anos e o resto favorável, ele começa no semiaberto, e não no aberto (Súmula 269 do STJ) [TJSC-321797419816457530272831190882] [TJDFT-899bb048-6bda-4f8b-a91c-6f4dad414d2e]. Se também tem maus antecedentes (outras condenações definitivas) ou outro ponto contra ele, o fechado foi aceito mesmo com pena menor que 4 anos, no STJ [STJ-000825387] [STJ-000899918] e no TJSC [TJSC-321789678649471903061415542657] [TJSC-321796913058433373371393353807]. Aqui há divergência: no TJSC, uma decisão de agosto de 2026 teve três votos contrários [TJSC-321789400838816461322279214373]; no TJDFT, a 1ª Turma manteve o fechado em maio de 2025 [TJDFT-f695eef9-2954-413d-9d26-534060177f46], e a 3ª Turma ficou no semiaberto em 2026, quando havia um só ponto contra o réu [TJDFT-305ff0c1-5797-409e-b5ab-ed59847405b0] [TJDFT-7d967fe6-c6b1-42cc-8e51-e9d154d22558]. Para o primário com pontos contra ele, pena menor que 4 anos levou ao semiaberto, e não ao aberto [TJSC-321773245533289036909043890204]."
+   },
+   {
+    "titulo": "Tráfico privilegiado",
+    "texto": "É o desconto na pena para réu primário, com bons antecedentes, que não se dedica a crimes nem participa de organização criminosa. Com ele reconhecido e nada contra o réu no início do cálculo, o juiz tem de dar o regime aberto e trocar a prisão por outra pena, se cumpridas as demais exigências da lei (Súmula Vinculante 59). A lei não pode proibir essa troca só por se tratar de tráfico (Tema 626 do STF). Foi o que aconteceu no STJ [STJ-000894412] [STJ-000894256], no TJSC [TJSC-321773346889956717048999746347] [TJSC-321779114545332165693709394104] e no TJDFT [TJDFT-cac5ff4d-be04-4691-bb9f-c6ebc6f14a76], com penas que caíram para menos de 2 anos. Não houve regime aberto nem troca quando o desconto foi pequeno e a pena passou de 4 anos [TJDFT-0609ac45-e90a-462b-9831-7f01b814aec2], ou quando havia sinais de dedicação ao crime [STJ-922383] [TJDFT-e79a818e-122b-4dee-869e-8726450855f8]."
+   },
+   {
+    "titulo": "Quando a prisão pode ser trocada",
+    "texto": "A prisão pode virar outra pena, como serviços à comunidade e pagamento em dinheiro [TJSC-321797628227468114579937595740] [TJSC-321773346889956717048999746347]. A pena não pode passar de 4 anos [STJ-922383] [TJDFT-0609ac45-e90a-462b-9831-7f01b814aec2], e o crime não pode ter violência nem ameaça [TJDFT-3948689b-d1f1-457b-95a3-f8f4cd46268e]. Por isso a troca não cabe em violência contra a mulher no ambiente doméstico (Súmula 588 do STJ) [TJDFT-3982da77-628a-4b5d-ade2-47d155cb0be3], nem em roubo com imitação de arma (Tema 1171 do STJ, de dezembro de 2023). Maus antecedentes também podem impedir: o TJSC desfez a troca dada a um condenado que já tinha condenação por roubo [TJSC-321797508070779152797827424600]."
+   },
+   {
+    "titulo": "Quando o reincidente consegue a troca",
+    "texto": "A reincidência não impede sempre a troca: ela é possível se a condenação anterior não foi pelo mesmo crime e se a medida for adequada ao caso, o que os juízes chamam de \"socialmente recomendável\" [STJ-000901837] [TJDFT-346aa0ce-6963-42ce-a9f5-d0c5fd77aec5]. Nos casos lidos, quem concedeu foi o TJDFT: a um réu com condenação antiga e caso novo pouco grave [TJDFT-160a15b8-91f9-4a15-993d-9637ed1bb9ac] e a outro que tinha sido condenado por crime sem intenção [TJDFT-d680b521-9683-4982-a2d1-722750029f3e]. A troca foi negada a quem tinha sete condenações definitivas [TJSC-321789678649471903061415542657], a quem fraudou o serviço à comunidade de uma pena anterior [TJSC-321795713828045244142747249800] e a quem já tinha recebido a troca e voltou a cometer crime [TJDFT-07dc79d0-7d2c-4ede-a7c3-aaa500e3e72f]. Uma decisão do STJ de fevereiro de 2025 negou a troca citando só a reincidência [STJ-000901043]."
+   }
+  ],
+  "favor": [
+   "STJ-000897713",
+   "STJ-000901053",
+   "STJ-000894412",
+   "TJSC-321792059088660535683905425615",
+   "TJSC-321773346889956717048999746347",
+   "TJSC-321797628227468114579937595740"
+  ],
+  "contra": [
+   "STJ-1527144",
+   "STJ-000899918",
+   "STJ-1487567",
+   "TJSC-321789400838816461322279214373",
+   "TJSC-321789678649471903061415542657",
+   "TJSC-321797419816457530272831190882"
+  ],
+  "tribunais": {
+   "STJ": "Muda o regime mais duro quando ele foi justificado só com a gravidade do crime em geral [STJ-000901053], mas aceita o fechado quando há fato do próprio caso [STJ-1459292] ou reincidência somada a maus antecedentes [STJ-000899918]. No tráfico privilegiado, deu o regime aberto e a troca da prisão [STJ-000894412]. Para o reincidente, negou a troca quando ela não era adequada ao caso [STJ-1487567].",
+   "TJSC": "Nos casos lidos, o reincidente com pena de até 4 anos começou no semiaberto quando o resto era favorável [TJSC-321792059088660535683905425615] e no fechado quando também havia maus antecedentes ou outro ponto contra ele [TJSC-321789400838816461322279214373], e aí a troca da prisão foi negada [TJSC-321796913058433373371393353807]. Deu o regime aberto e a troca a réu primário sem nada contra ele [TJSC-321797628227468114579937595740], inclusive no tráfico privilegiado [TJSC-321773346889956717048999746347].",
+   "relacao": "igual",
+   "comparacao": "Os dois dão o semiaberto ao reincidente com o resto favorável, aceitam o fechado se ele também tem maus antecedentes e dão o aberto e a troca no tráfico privilegiado. Nos casos lidos, só o STJ mudou regime justificado apenas com a gravidade do crime; no TJSC, a discussão foi outra, sobretudo a reincidência."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "O reincidente com pena de até 4 anos começa no semiaberto, e não no aberto [TJDFT-899bb048-6bda-4f8b-a91c-6f4dad414d2e]. Quando ele tem um só ponto contra si, a 3ª Turma recusou o fechado em 2026 [TJDFT-305ff0c1-5797-409e-b5ab-ed59847405b0]; a 1ª Turma manteve o fechado em maio de 2025, por reincidência e maus antecedentes [TJDFT-f695eef9-2954-413d-9d26-534060177f46]. O tribunal deu a troca da prisão a um reincidente condenado a 6 meses por crime de trânsito [TJDFT-d680b521-9683-4982-a2d1-722750029f3e]. No tráfico privilegiado, deu o regime aberto e a troca [TJDFT-cac5ff4d-be04-4691-bb9f-c6ebc6f14a76].",
+    "relacao": "parte",
+    "comparacao": "O TJSC manteve ou impôs o fechado ao reincidente com maus antecedentes. No TJDFT, a 3ª Turma ficou no semiaberto quando havia um só ponto contra o réu, e houve troca da prisão dada a reincidente."
+   }
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "STJ": {
+    "total": 227,
+    "placar": {
+     "aceitou": 51,
+     "em_parte": 32,
+     "negou": 72,
+     "nao_conheceu": 67,
+     "outro": 4,
+     "nao_identificado": 1
+    }
+   },
+   "TJDFT": {
+    "total": 1438,
+    "placar": {
+     "negou": 824,
+     "em_parte": 512,
+     "aceitou": 45,
+     "outro": 57
+    }
+   },
+   "TJSC": {
+    "total": 669,
+    "placar": {
+     "negou": 328,
+     "em_parte": 230,
+     "outro": 53,
+     "aceitou": 43,
+     "nao_conheceu": 5,
+     "nao_identificado": 10
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 1308,
+    "placar": {
+     "negou": 1232,
+     "aceitou": 20,
+     "outro": 9,
+     "em_parte": 27,
+     "nao_conheceu": 20
+    }
+   },
+   "TJSC": {
+    "total": 5,
+    "placar": {
+     "negou": 5
+    }
+   },
+   "TJDFT": {
+    "total": 3,
+    "placar": {
+     "negou": 3
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 626 do STF (repercussão geral)": "com tese",
+   "Tema 972 do STF (repercussão geral)": "com tese",
+   "Súmula Vinculante 59 do STF": "com tese",
+   "Súmula 269": "vigente",
+   "Súmula 440": "vigente",
+   "Súmula 588": "vigente",
+   "Tema 993": "com tese (2018-08-22)",
+   "Tema 1006": "com tese (2018-12-18)",
+   "Tema 1171": "com tese (2023-12-13)",
+   "Tema 1347": "com tese (2025-11-12)"
+  }
+ }
+}
