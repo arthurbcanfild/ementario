@@ -6,7 +6,10 @@ on:
     inputs:
       tribunais: { type: string, required: true, description: "Siglas separadas por espaço. TST pega TST-2024, TST-2025...; sem elas, a base única. TJDFT@2022-2023 ou TJDFT@2024- publica só esses anos." }
 jobs:
+  recesso: { uses: arthurbcanfild/projeto-jurisprudencia/.github/workflows/recesso.yml@main }
   publicar:
+    needs: recesso
+    if: needs.recesso.outputs.parado != 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     environment: { name: github-pages, url: "${{ steps.p.outputs.page_url || steps.p2.outputs.page_url }}" }

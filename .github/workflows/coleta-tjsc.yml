@@ -4,14 +4,14 @@ name: Atualização do TJSC
 on:
   schedule: [{ cron: "23 5 * * 1" }]   # segunda, 2h23 em Brasília, antes de o site ser montado
   workflow_dispatch:
-  push:
-    branches: [claude/youthful-johnson-d6aomc]
-    paths: [.github/workflows/coleta-tjsc.yml]
 permissions:
   contents: write
 concurrency: { group: coleta-tjsc, cancel-in-progress: false }
 jobs:
+  recesso: { uses: ./.github/workflows/recesso.yml }
   tjsc:
+    needs: recesso
+    if: needs.recesso.outputs.parado != 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     env: { GH_TOKEN: "${{ github.token }}" }

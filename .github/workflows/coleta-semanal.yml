@@ -9,9 +9,11 @@ permissions:
   contents: write
 concurrency: { group: coleta, cancel-in-progress: false }
 jobs:
+  recesso: { uses: ./.github/workflows/recesso.yml }
   # Só na coleta da semana: mudança no site usa a base guardada, sem pedir nada ao STJ.
   stj:
-    if: github.event_name != 'push'
+    needs: recesso
+    if: github.event_name != 'push' && needs.recesso.outputs.parado != 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -26,8 +28,8 @@ jobs:
       - run: coleta/estado.sh enviar STJ
   # Monta o site inteiro. Se o STJ não responder, vale a base guardada; se a montagem ou a conferência falhar, o site publicado fica como estava.
   site:
-    needs: stj
-    if: ${{ !cancelled() }}
+    needs: [recesso, stj]
+    if: ${{ !cancelled() && needs.recesso.outputs.parado != 'sim' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs: { publicar: "${{ steps.pode.outputs.publicar }}" }
