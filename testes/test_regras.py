@@ -405,6 +405,8 @@ class Superiores(unittest.TestCase):
                          ("reprovabilidade das condutas de PATRICK, uma vez", "reprovabilidade das condutas de [nome omitido], uma vez"), ("morto por [nome omitido], Fernando, Datinho (vulgo)", "morto por [nome omitido], [nome omitido], Datinho (vulgo)"),
                          ("dias-multa; Ana Paula, pela prática", "dias-multa; [nome omitido], pela prática"), ("3.7 Para Alexandre (apelo 2)", "3.7 Para [nome omitido] (apelo 2)"),
                          ("(FACHIN, Luiz Edson. Questões de direito civil)", None),
+                         ("ao quarto da Declarante Durval afirmou", "ao quarto da Declarante [nome omitido] afirmou"), ("até região do matagal. Segundo narrado por JONAS, as ameaças", "até região do matagal. Segundo narrado por [nome omitido], as ameaças"),
+                        
                          ("teme que LARISSA esteja sendo citada", "teme que [nome omitido] esteja sendo citada"), ("INDICATIVA DE QUE VANDERLEI FOI AUTOR", "INDICATIVA DE QUE [nome omitido] FOI AUTOR"),
                          ("(TARTUCE, Flávio. Manual de Direito Civil)", None), ("a mudança para João Pessoa/PB foi comunicada", None)):
             self.assertEqual(regras.esconder_em_segredo(t), certo or t)
