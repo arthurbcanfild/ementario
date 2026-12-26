@@ -1,0 +1,6 @@
+{
+  "name": "ementario",
+  "description": "Pesquisa pública e gratuita de jurisprudência brasileira",
+  "owner": { "name": "Ementário" },
+  "plugins": [{ "name": "ementario", "source": "./plugin/ementario", "description": "Pesquisa acórdãos reais do TJSC, STJ, STF, TRF4 e outros tribunais e responde com citação e link oficial." }]
+}
