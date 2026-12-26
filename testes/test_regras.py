@@ -391,6 +391,12 @@ class Superiores(unittest.TestCase):
         return (f'DOCUMENTO 1</b><input name="idsSelecionadosImp" value="41001"><td><b>Processo:</b><div>0000001-02.2025.8.16.0001</div> (Acórdão)</td>{campos}'
                 f'<div id="ementa41001">{ementa}</div>' + (f"<b>Íntegra do Acórdão</b><div>{integra}</div>" if integra else ""))
 
+    def test_segredo_prenome_solto_e_numero_com_digito_a_mais(self):
+        for t, certo in (("em regime fechado. Lucas foi condenado", "em regime fechado. [nome omitido] foi condenado"), ("o recorrente/Fabiano suscita nulidade", "o recorrente/[nome omitido] suscita nulidade"),
+                         ("pelo vulgo “Danilo” em seus", "pelo vulgo “[nome omitido]” em seus"), ("medidas dos autos n. 00000001-60.2026.8.07.0019 em vigor", "medidas dos autos n. [número omitido] em vigor"),
+                         ("(TARTUCE, Flávio. Manual de Direito Civil)", None), ("a mudança para João Pessoa/PB foi comunicada", None)):
+            self.assertEqual(regras.esconder_em_segredo(t), certo or t)
+
     def test_papel_com_prenome_fora_da_lista(self):
         for t, fica in (("BOLSA DA VÍTIMA ZULDINA FICTA DE SOUSA, MEDIANTE AMEAÇA. ZULDINA FICTA DE SOUSA CONFIRMOU.", "BOLSA DA VÍTIMA [nome omitido], MEDIANTE AMEAÇA. [nome omitido] CONFIRMOU."),
                         ("A ré ZULDINÉIA PAES DA SILVA DOS SANTOS apelou.", "A ré [nome omitido] apelou."), ("a vítima, Sra. Zuldina Rocha, morreu", "a vítima, Sra. [nome omitido], morreu"),
