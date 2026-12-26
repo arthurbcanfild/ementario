@@ -49,6 +49,14 @@ class Estaduais(unittest.TestCase):
             ("aceitou", "ENERGIA ELÉTRICA. IV. DISPOSITIVO E TESE 7. Recurso conhecido e provido, julgando-se improcedentes os pedidos da ação principal."),
             ("negou", "MANDADO DE SEGURANÇA. ORDEM CONCEDIDA NA ORIGEM. RECURSO CONHECIDO E DESPROVIDO."),
             ("outro", "MEDICAMENTO. TEMA 1234. JUÍZO DE RETRATAÇÃO NEGATIVO. ACÓRDÃO MANTIDO."),
+            # o resultado fecha o cabeçalho; o texto corrido fala de outra coisa
+            ("negou", "EMBARGOS DE DECLARAÇÃO. AUSÊNCIA DE OMISSÃO. ACLARATÓRIOS REJEITADOS. 1. Os embargos de declaração não se prestam à reforma do ato decisório. 2. A complementação do julgamento, nesse contexto, não autoriza a prorrogação argumentativa sobre questão já decidida."),
+            ("negou", "TRIBUTÁRIO - ICMS - DECADÊNCIA - ORDEM CONCEDIDA. 1. O prazo é de cinco anos. 2. A notificação é o marco. 3. Remessa necessária desprovida."),
+            # partes diferentes com sortes diferentes
+            ("outro", "ACIDENTE DE TRABALHO. RECURSO DO AUTOR PROVIDO PARA FIXAR A NATUREZA ACIDENTÁRIA E RECURSO DO INSS DESPROVIDO. Comprovada a sequela, o segurado faz jus ao benefício previsto na lei."),
+            ("outro", "APELAÇÕES CRIMINAIS. TRÁFICO. RECURSOS CONHECIDOS E PROVIDO TÃO SOMENTE AQUELE INTERPOSTO PELO MINISTÉRIO PÚBLICO."),
+            ("outro", "APELAÇÕES CÍVEIS. RECURSO DA AUTORA CONHECIDO E PROVIDO. RECLAMO DO INSS CONHECIDO E DESPROVIDO. HONORÁRIOS RECURSAIS FIXADOS."),
+            ("outro", "CONFLITO NEGATIVO DE COMPETÊNCIA. VARA ÚNICA. COMPETÊNCIA DO JUÍZO SUSCITADO. CONFLITO NEGATIVO DE COMPETÊNCIA ACOLHIDO."),
             ("nao_identificado", "APELAÇÃO CÍVEL. SENTENÇA QUE JULGOU PROCEDENTE O PEDIDO. HONORÁRIOS MAJORADOS PARA 15%."),
         ):
             self.assertEqual(J.resultado(texto), esperado, texto)

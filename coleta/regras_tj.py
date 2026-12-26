@@ -8,7 +8,7 @@ import re
 import regras
 from regras import juntar, sem_acento
 
-VERSAO = 1  # aumentar quando estas regras mudarem: coleta/reprocessar.py refaz a base
+VERSAO = 2  # aumentar quando estas regras mudarem: coleta/reprocessar.py refaz a base
 
 # o que vem depois disto fala de outros processos
 _CAUDA = re.compile(r"(?:dispositivos?|legislacao|normas?)(?: \w+)? (?:relevantes? )?citad[oa]s?|jurisprudencias? (?:\w+ )?(?:relevantes? )?citadas?|(?:precedentes|doutrina)(?: \w+)? citad[oa]s?|ementa (?:elaborada|redigida|produzida)|_{4,}|\* ?\* ?\*")
@@ -17,9 +17,9 @@ _TESE = re.compile(r"teses? (?:de|do) julgamento|teses? (?:fixada|firmada|juridi
 _CASO = re.compile(r"\b(?:i|1)\s?[.\-–)]+\s?(?:do )?caso em exame|\bcaso em exame\b")
 
 _RECURSO = (r"(?:recursos?|apelos?|apelac\w+|agravos?|embargos|aclaratorios?|declaratorios|insurgencias?|inconformismos?|irresignac\w+|reclamos?|reclamac\w+|ordem|writ|habeas corpus"
-            r"|remessas?|reexames?|seguranca|mandado|mandamus|pedidos?|impugnac\w+|incidentes?|correic\w+|revis(?:ao|ional)(?: criminal)?|pretens(?:ao|oes)|conflito|excecao|agr(?:avo)?s?|pleitos?|suspeicao|preliminar)")
+            r"|remessas?|reexames?|seguranca|mandado|mandamus|pedidos?|impugnac\w+|incidentes?|correic\w+|revis(?:ao|ional)(?: criminal)?|pretens(?:ao|oes)|conflito|excecao|agr(?:avo)?s?|pleitos?|suspeicao|preliminar|rebeldia)")
 _RECURSAL = re.compile(r"\b(?:recursos?|apelos?|apelac\w+|agravos?|embargos|aclaratorios?|declaratorios|insurgencias?|inconformismos?|irresignac\w+|reclamos?|remessas?|reexames?)\b")
-_NEGA = r"desprovi\w+|improvi\w+|\bnao (?:provid|acolhid|concedid)\w*|\bnao (?:provimento|acolhimento)|rejeitad\w+|rejeicao|denegad\w+|denegacao|desacolhid\w+|desacolhimento|neg(?:ado|a-se|ar|ou|a)(?:-lhes?)? (?:seguimento e )?provimento|improceden\w+|indeferid\w+|inacolhid\w+|provimento negado"
+_NEGA = r"desprovi\w+|improvi\w+|\bnao (?:provid|acolhid|concedid)\w*|\bnao (?:provimento|acolhimento)|rejei?ti?ad\w+|rejeicao|denegad\w+|denegacao|desacolhid\w+|desacolhimento|neg(?:ado|a-se|ar|ou|a)(?:-lhes?)? (?:seguimento e )?provimento|improceden\w+|indeferid\w+|inacolhid\w+|provimento negado"
 _PARTE = (r"(?:parcialmente|em parte|parcial) (?:provid|acolhid|concedid|procedente|provimento|acolhimento|reformad)\w*|(?:provid|acolhid|concedid|procedente)\w*,? (?:parcialmente|em parte)\b|(?:provimento|acolhimento)(?:,? (?:parcial|em parte))|parcial(?:mente)? provimento"
           r"|(?:provid|acolhid|concedid)\w* (?:apenas |somente |tao somente )?(?:parcialmente|em parte)")
 _ACEITA = r"\bprovid\w+|\bacolhid\w+|\bacolhimento|\bconcedid\w+|\bconcessao da (?:ordem|seguranca)|(?:da-se|dar|deu|dado|da)(?:-lhes?)? (?:integral |total )?provimento|\bprovimento\b|\bprocedente"
@@ -29,14 +29,14 @@ _EV = re.compile("|".join(f"(?P<{n}>{p})" for n, p in (("naoconh", _NAOCONH), ("
 _TEM_RECURSO = re.compile(r"\b" + _RECURSO + r"\b")
 # frases que contam o que a decisão anterior fez, ou a sorte de um ponto só
 _OUTRA_DECISAO = re.compile(r"\b(?:sentenca|decisao|acordao|decisum|pronunciamento|togad[oa]|juiz\w*|magistrad\w|juizo)\b[^.;]{0,90}\b(?:que|de|a)\b|\bque (?:deu|negou|acolh\w+|rejeit\w+|julg\w+|conhec\w+|indefer\w+|defer\w+)\b"
-                            r"|\b(?:preliminar(?:es)?|prefacial|prejudicial|tese|teses|contradita|arguicao|alegac\w+)\b[^.;]{0,60}(?:rejeitad|afastad|acolhid|desacolhid)|\bcontrarrazoes\b|justica gratuita (?:conced|indefer|defer)|tutela (?:de urgencia |antecipada |provisoria )?(?:conced|indefer|defer)|honorarios|gratuidade")
+                            r"|\b(?:preliminar(?:es)?|prefacial|prejudicial|tese|teses|contradita|arguicao|alegac\w+)\b[^.;]{0,60}(?:rejeitad|afastad|acolhid|desacolhid)|\bcontrarrazoes\b|pedidos? de (?:tutela|efeito suspensivo|justica gratuita|antecipacao)|justica gratuita (?:conced|indefer|defer)|tutela (?:de urgencia |antecipada |provisoria )?(?:conced|indefer|defer)|honorarios|gratuidade")
 _SO_PONTO = re.compile(r"no ponto|neste ponto|nesse ponto|no topico|neste topico|nesse topico|nesse aspecto|neste aspecto|no particular")
 _CONHECIDO_PARTE = re.compile(r"(?:parcialmente conhecid\w+|conhecid\w+ (?:em parte|parcialmente|na parte[^,;.]{0,30}))(?:,? e)?,? ?(?:(?:nessa|nesta|na)(?: (?:parte|extensao|medida|porcao))?(?: conhecida| admitida)?,? ?)?")
 _FRASE = re.compile(r"(?<=\))\s(?=(?:recursos?|apelos?|aclaratorios|embargos) )|(?<=[a-z0-9)\"\]])[.;](?:\s|$)|\s[-–]\s|(?<=[a-z])\.(?=[a-z]{4})|\s(?=\d{1,2}\.\s)")
 
 
 # "provido para julgar improcedente o pedido": o que vem depois do resultado é consequência
-_CONSEQUENCIA = re.compile(r"((?:provid|acolhid|rejeitad|concedid|denegad|conhecid)\w*(?:,? (?:parcialmente|em parte))?),? (?:para|a fim de|julgando|com (?:a )?(?:reforma|rejeicao|a consequente)|e,? no merito,? julgar|e julgad|declarando|reformando|determinando|extinguindo|apenas para|tao somente para)\b.*")
+_CONSEQUENCIA = re.compile(r"((?:provid|acolhid|rejeitad|concedid|denegad|conhecid)\w*(?:,? (?:parcialmente|em parte))?),? (?:para|a fim de|julgando|com (?:a )?(?:reforma|rejeicao|a consequente)|e,? no merito,? julgar|e julgad|declarando|reformando|determinando|extinguindo|apenas para|tao somente para)\b(?:(?!(?:,| e) (?:recursos?|apelos?|reclamos?|insurgencia|desprovid|provid) ?).)*")
 _PRELIMINAR = re.compile(r"(?:(?:nao )?(?:acolhid|rejeitad|afastad|conhecid)\w+ (?:as|a) (?:preliminar(?:es)?|prefacia(?:l|is)|prejudicia(?:l|is))|(?:as|a)? ?(?:preliminar(?:es)?|prefacia(?:l|is))[^,;.]{0,30}(?:rejeitad|afastad|nao acolhid)\w+),?(?: e,?)?")
 _RETRATACAO = re.compile(r"juizo de (?:retratacao|adequacao|conformacao|readequacao)[^.;]{0,30} (?:negativ|positiv|nao exercid|exercid)")
 _SECO = re.compile(r"(?:conhecimento e |parcial )?(?:desprovimento|improvimento|provimento(?: parcial)?|rejeicao|acolhimento(?: parcial)?|nao conhecimento|nao provimento|denegacao)")
@@ -45,7 +45,7 @@ _SECO = re.compile(r"(?:conhecimento e |parcial )?(?:desprovimento|improvimento|
 _DIRETA = re.compile(r"(?:" + _RECURSO + r")\b[^,;]{0,60}?(?:conhecid\w+,? (?:e,? )?)?(?:nao |parcialmente )?(?:provid|desprovid|improvid|acolhid|rejeitad|denegad|concedid|conhecid)\w+(?: em parte| parcialmente)?")
 
 # "improvimento da insurgência", "rejeição que se impõe"
-_NOMINAL = re.compile(r"(?:(?:conhecimento e )?(?:parcial )?(?:desprovimento|improvimento|provimento|rejeicao|acolhimento|nao conhecimento|nao acolhimento)(?: parcial)?)"
+_NOMINAL = re.compile(r"(?:(?:conhecimento e )?(?:parcial |integral |total )?(?:desprovimento|improvimento|provimento|rejeicao|acolhimento|nao conhecimento|nao acolhimento)(?: parcial)?)"
                       r"(?: (?:d[oa]s? )(?:" + _RECURSO + r")(?: (?:defensiv\w+|ministerial|interpost\w+|recursal|de declaracao))?(?: que se impoe| impositiv\w)?| que se impoe| impositiv\w)")
 _EMBARGOS = re.compile(r"\W*(?:(?:processual )?civil[ .\-]+)?(?:(?:segundos |novos )?embargos de declaracao|embargos d[oa])")
 _AGRAVO_INTERNO = re.compile(r"\W*(?:direito[^.]{0,60}\. ?)?agravo (?:interno|regimental)")
@@ -65,6 +65,24 @@ def _eventos(frase):
     if "#parcial#" in f and "aceita" in ev and "nega" not in ev:
         ev = ["parte" if e == "aceita" else e for e in ev]
     return ev
+
+
+_SUJEITO = re.compile(r"\b(?:recursos?|apelos?|apelac\w+|reclamos?|insurgencias?|inconformismos?|agravos?|embargos|aclaratorios) (?:interpost\w+ |opost\w+ )?(?:d[oa]s?|pel[oa]s?) (?!lei|codigo|art)([a-z]+(?: [a-z]+)?)|\b(primeir|segund|terceir)[oa] (?:recurso|apelo|apelacao|reclamo)|\b(?:recurso|apelo|reclamo) (\d|adesivo|principal|defensivo|ministerial)")
+# "recursos conhecidos e provido tão somente aquele do Ministério Público"
+_SO_UM = re.compile(r"\b(?:recursos|apelos|apelacoes|reclamos)\b[^.;]{0,45}\b(?:des|im)?provido (?:parcialmente |em parte )?(?:d[oa]|somente|tao|apenas|aquele|o)\b")
+
+
+def _sortes_diferentes(frases):
+    """Verdadeiro se partes ou recursos diferentes tiveram resultados diferentes."""
+    sorte = {}
+    for f in frases:
+        if _SO_UM.search(f):
+            return True
+        for ped in re.split(r"(?:,| e) (?=(?:recurso|apelo|reclamo|insurgencia|apelacao|o d[oa]) )", f):
+            m, ev = _SUJEITO.search(ped), set(_eventos(ped)) - {"outro"}
+            if m and len(ev) == 1:
+                sorte.setdefault(next(x for x in m.groups() if x), ev.pop())
+    return len(sorte) > 1 and len(set(sorte.values())) > 1
 
 
 def _juntar_eventos(ev, texto):
@@ -90,10 +108,17 @@ def _frases(t):
     return [f.strip(" .;-–:*\"'") for f in _FRASE.split(t) if f and len(f.strip(" .;-–:*\"'")) > 5]
 
 
-def _no_fim(texto, janela, sozinho=False):
+_COMECA_RECURSO = re.compile(r"(?:\d+\.?\s*)?(?:primeir[oa] |segund[oa] |demais )?" + _RECURSO + r"\b")
+
+
+def _no_fim(texto, janela, sozinho=False, direto=False):
     """Últimas frases que dizem a sorte do recurso; frases vizinhas somam."""
     achou, vazias = [], 0
-    for f in reversed(_frases(texto)[-janela:]):
+    for i, f in enumerate(reversed(_frases(texto)[-janela:])):
+        if direto and (len(f) > 220 or not _COMECA_RECURSO.match(f)):
+            if achou or i > 1:
+                break
+            continue
         ev = [] if _OUTRA_DECISAO.search(f) and not re.match(r"(?:" + _RECURSO + r")\b[^,]{0,60}(?:provid|acolhid|rejeitad|conhecid|denegad|concedid)", f) else _eventos(f)
         serve = ev and not _SO_PONTO.search(f) and (_TEM_RECURSO.search(f) or (sozinho and len(f) < 60))
         if serve:
@@ -108,6 +133,8 @@ def _no_fim(texto, janela, sozinho=False):
     # "ordem concedida na origem. recurso desprovido": vale a sorte do recurso
     recursais = [x for x in achou if _RECURSAL.search(x[1])]
     achou = recursais or achou
+    if _sortes_diferentes([f for _, f in achou]):
+        return "outro"
     return _juntar_eventos([e for ev, _ in achou for e in ev], " ".join(f for _, f in achou))
 
 
@@ -133,6 +160,8 @@ def partes(ementa):
 def resultado(ementa):
     titulo, disp, corpo = partes(ementa)
     r = None
+    if re.match(r".{0,260}\bconflito (?:negativo |positivo )?de (?:competencia|jurisdicao)", corpo) and any("conflito" in f for f in _frases(corpo)[-4:] + _frases(titulo)[-4:] + _frases(disp)[:4]):
+        return "outro"
     if disp:
         ev, fr = [], []
         for f in _frases(disp)[:6]:
@@ -140,9 +169,14 @@ def resultado(ementa):
             if e and (_TEM_RECURSO.search(f) or len(f) < 60):
                 ev += e
                 fr.append(f)
-        r = _juntar_eventos(ev, " ".join(fr))
+        r = "outro" if _sortes_diferentes(fr) else _juntar_eventos(ev, " ".join(fr))
     if not r and titulo:
         r = _no_fim(titulo, 4, sozinho=True)
+    antigo = "" if titulo or disp else _titulo_antigo(ementa)
+    if not r:  # última frase dizendo o resultado: "3. Recurso desprovido."
+        r = _no_fim(corpo, 6, direto=True)
+    if not r and antigo and len(corpo) - len(antigo) > 80:  # o resultado fecha o cabeçalho; depois vem a explicação
+        r = _no_fim(antigo, 4, sozinho=True)
     r = r or _no_fim(corpo, 5)
     if r:
         return r
@@ -155,11 +189,17 @@ def resultado(ementa):
         return "outro"
     # resultado seguido de várias frases sobre honorários: só aceita a forma direta
     embargos = _EMBARGOS.match(corpo)
-    for onde in (fs[-16:], _frases(_titulo_antigo(ementa))[-8:]):
+    for onde in (fs[-16:], _frases(antigo)[-8:]):
         diretas = [f for f in onde if _DIRETA.fullmatch(f) or _NOMINAL.fullmatch(f) or (embargos and _SECO.fullmatch(f))]
         r = _juntar_eventos([e for f in diretas for e in _eventos(f)], " ".join(diretas))
         if r:
             return r
+    # embargos com "omissão - inocorrência - rediscussão" e nenhuma palavra de acolhimento
+    vicio = r"(?:omissao|omissoes|contradicao|contradicoes|obscuridade|erro material|vicios?)"
+    if (re.match(r"\W*(?:processual civil|embargos de declaracao)\W", corpo) and re.search(r"os embargos de declaracao|^\W*embargos de declaracao", corpo)
+            and re.search(vicio + r"[^.]{0,60}\b(?:inocorren|inexisten|ausen)|\b(?:inexistencia|ausencia|inocorrencia) d[aeo] (?:qualquer )?" + vicio, corpo[:400])
+            and re.search(r"rediscuss|rediscutir", corpo[:700]) and not re.search(r"efeitos? (?:infringente|modificativo)|\bacolhidos\b|acolhimento parcial|parcial acolhimento", corpo)):
+        return "negou"
     # agravo interno em que só se diz que a decisão agravada fica como está
     if _AGRAVO_INTERNO.match(corpo) and fs and re.fullmatch(r"(?:manutencao da )?decisao(?: (?:agravada|monocratica|unipessoal|recorrida))?(?: mantida| que se mantem)?", fs[-1]) and re.search("mant|manut", fs[-1]):
         return "negou"
@@ -170,7 +210,7 @@ def resultado(ementa):
 _BANCO = re.compile(r"cartao de credito|emprestimos? (?:pessoa|consignad)\w*|consignad[oa]|reserva de margem|\brmc\b|\brcc\b|margem consignavel|telefonia|internet|energia eletrica|operadora|seguro prestamista|instituicao de ensino|servicos educacionais"
                     r"|revis(?:ao|ional)[^.]{0,60}(?:bancari|financiament|emprestimo|contrat)|(?:inexistencia|inexigibilidade|nulidade)[^.]{0,30}(?:debito|divida|relacao juridica|contrat|emprestimo)|inscricao indevida|cadastro restritivo|orgaos? de protecao ao credito|taxa media de mercado|golpe do")
 _ACIDENTE = re.compile(r"acidente d[oe] trabalho|acidentari|auxilio-acidente|capacidade (?:laborativa|laboral|para o trabalho)|acidente de trajeto|doenca ocupacional")
-_PUBLICO = re.compile(r"(?:contra|em face d[oe]|responsabilidade (?:civil |objetiva )?d[oe]) (?:o |a )?(?:estado|municipio|ente publico|poder publico|autarquia)|detento|estabelecimento prisional|energia eletrica|servico publico|concessionaria|obra publica|politica publica"
+_PUBLICO = re.compile(r"erro medico|acao indenizatoria|indenizacao por danos|auxilio-alimentacao|sindicato|servidor|concurso publico|(?:contra|em face d[oe]|responsabilidade (?:civil |objetiva )?d[oe]) (?:o |a )?(?:estado|municipio|ente publico|poder publico|autarquia)|detento|estabelecimento prisional|energia eletrica|servico publico|concessionaria|obra publica|politica publica"
                       r"|precatori|fazenda publica|municip|acao civil publica|direito constitucional|direito urbanistic|poder publico|celesc|casan|detran|transito")
 _CREDITO = re.compile(r"titulo extrajudicial|monitoria|bancari|\bbanco\b|instituicao financeira|casa bancaria|revisional|direito autoral|imissao na posse|direitos? autora")
 
@@ -186,12 +226,16 @@ def materia(ementa, orgao, classe, competencia):
         return m
     t = sem_acento(juntar(ementa)).lower()[:700]
     # embargos e recursos sobre o próprio processo continuam em "Processo civil"
+    if m in ("Não identificada", "Civil") and re.match(r"\W*agravos? (?:interno|de instrumento|regimental)", t) and re.search(r"gratuidade (?:judiciaria|da justica|de justica)|justica gratuita|hipossuficiencia|dialeticidade|(?:nao admitiu|negou conhecimento|nao conheceu)[^.]{0,30}(?:recurso|agravo|apel)|decisao monocratica|falta de cabimento", t[:260]):
+        return "Processo civil"
     processual = m == "Processo civil" and (t[:140].find("processual civil") >= 0 or re.match(r"(?:recursos? de )?embargos de declaracao", t))
     publico = competencia and "Administrativo" in competencia
     if publico:
         if m in ("Processo civil", "Não identificada") and not processual:
             return "Previdenciário" if _ACIDENTE.search(t) else "Administrativo" if _PUBLICO.search(t) else m
         return m
+    if m == "Previdenciário" and competencia and re.search(r"consignad|cartao de credito|\brmc\b|inexistencia de (?:debito|relacao|contrat)", t[:300]):
+        return "Consumidor"  # desconto de banco no benefício não é matéria previdenciária
     if m in ("Civil", "Processo civil", "Não identificada", "Empresarial") and not processual:
         if (_BANCO.search(t) or re.search(r"superendividamento|repactuacao de dividas", t)) and not (m == "Empresarial" and re.search(r"falenc|recuperacao judicial|societ|duplicata", t)):
             return "Consumidor"

@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { tokens, fimDoTitulo } from "../site/nucleo/texto.js";
 import { grupoClasse } from "./classes.mjs";
+import { retirados } from "./remover.mjs";
 
 const PARTE = 40e6;      // tamanho máximo de cada arquivo
 const DOCS_BLOCO = 16;   // ementas por bloco comprimido
@@ -41,7 +42,10 @@ function montar(db, tribunal, destino) {
   const pasta = destino + ".novo";
   fs.rmSync(pasta, { recursive: true, force: true });
   fs.mkdirSync(pasta, { recursive: true });
-  const N = db.prepare("SELECT count(*) n FROM acordaos WHERE tribunal=?").get(tribunal).n;
+  // pedidos de remoção atendidos: ficam fora de tudo (texto, busca, placar e contagem)
+  const fora = retirados(db.prepare("SELECT uid FROM acordaos WHERE tribunal=?").all(tribunal).map((r) => r.uid));
+  const ONDE = `WHERE tribunal=?${fora.length ? ` AND uid NOT IN (${fora.map((u) => `'${u.replaceAll("'", "''")}'`)})` : ""}`;
+  const N = db.prepare(`SELECT count(*) n FROM acordaos ${ONDE}`).get(tribunal).n;
   const listas = { materia: [], resultado: [], orgao: [], relator: [], classe: [] };
   const mapas = Object.fromEntries(Object.keys(listas).map((k) => [k, new Map()]));
   const cod = (k, v) => { v ||= "Não informado"; let i = mapas[k].get(v); if (i === undefined) { i = listas[k].length; listas[k].push(v); mapas[k].set(v, i); } return i; };
@@ -50,7 +54,7 @@ function montar(db, tribunal, destino) {
   const txt = new Pacote(pasta, "texto"), blocosTxt = [];
   let lote = [], d = 0, soma = 0;
   const descarregar = () => { if (lote.length) { blocosTxt.push(txt.por(deflateRawSync(JSON.stringify(lote), { level: 9 }))); lote = []; } };
-  for (const r of db.prepare("SELECT * FROM acordaos WHERE tribunal=? ORDER BY julgado DESC, uid").iterate(tribunal)) {
+  for (const r of db.prepare(`SELECT * FROM acordaos ${ONDE} ORDER BY julgado DESC, uid`).iterate(tribunal)) {
     col.materia[d] = cod("materia", r.materia); col.resultado[d] = cod("resultado", r.resultado);
     col.orgao[d] = cod("orgao", r.orgao); col.relator[d] = cod("relator", r.relator);
     col.classe[d] = Math.min(255, cod("classe", grupoClasse(tribunal, r.classe)));
@@ -103,7 +107,8 @@ function montar(db, tribunal, destino) {
   fs.renameSync(pasta, destino);
   const MB = (x) => (x / 1e6).toFixed(1) + " MB";
   console.log(`${tribunal}: ${N} acórdãos, ${ordem.length} termos | textos ${MB(txt.total)}, listas ${MB(post.total)}, posições ${MB(pos.total)}, termos ${MB(dic.total)}, colunas ${MB(off)}`);
-  return { sigla: tribunal, n: N, ...datas, versao };
+  const anos = Object.fromEntries(db.prepare(`SELECT substr(julgado,1,4) a, count(*) n FROM acordaos ${ONDE} GROUP BY 1`).all(tribunal).map((r) => [r.a, r.n]));
+  return { sigla: tribunal, n: N, ...datas, versao, anos };
 }
 
 // Cada tribunal tem a própria base: dados/bases/STJ.sqlite
@@ -120,7 +125,6 @@ for (const arq of bases) {
     vistos.add(t);
     if (so.length && !so.includes(t)) continue;
     const info = montar(db, t, path.join(saida, t));
-    info.anos = Object.fromEntries(db.prepare("SELECT substr(julgado,1,4) a, count(*) n FROM acordaos WHERE tribunal=? GROUP BY 1").all(t).map((r) => [r.a, r.n]));
     info.atualizado = (db.prepare("SELECT max(em) e FROM arquivos").get()?.e ?? new Date().toISOString()).slice(0, 10);
     cob.tribunais = [...cob.tribunais.filter((x) => x.sigla !== t), info];
   }
