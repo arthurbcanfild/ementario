@@ -324,6 +324,126 @@
    "lado": "neutro",
    "nota": "O processo acabou antes de se discutir a posse. A autora misturou dois pedidos diferentes, um de quem é dono e outro de quem já tinha a posse, e não esclareceu qual queria, mesmo chamada várias vezes. O tribunal manteve o encerramento.",
    "trecho": "não é possível a conversão ou fungibilidade entre ações petitórias e possessórias"
+  },
+  "TJSC-321796308748563152826557370778": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A autora tinha perdido e ganhou no tribunal. Ela provou que recebeu os direitos de posse e que os réus moravam ali de graça, com autorização. Depois do prazo dado na notificação, a permanência virou injusta, e eles devem pagar pelo uso do imóvel.",
+   "trecho": "A posterior notificação para desocupação, sem restituição do imóvel no prazo concedido, converte a permanência em posse precária"
+  },
+  "TJSC-321796300232157479626743386155": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O juiz tinha trocado a devolução por indenização, porque a construção já estava pronta. O tribunal mandou devolver a área e demolir a parte construída nela: os ocupantes continuaram a obra depois da notificação para sair e da própria ação.",
+   "trecho": "A consolidação posterior da construção não pode ser invocada pelos próprios ocupantes para afastar a restituição do imóvel"
+  },
+  "TJSC-321796300232157479626727524303": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os herdeiros tinham perdido e ganharam no tribunal. A posse passou para eles com a morte do antigo possuidor. O imóvel estava vazio e malconservado, mas não abandonado, porque eles cuidavam dele e o defendiam. Quem ocupa tem 60 dias para sair.",
+   "trecho": "A desocupação e o estado precário de conservação do imóvel, isoladamente, não caracterizam abandono"
+  },
+  "TJSC-321796308748563152826558622776": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma associação recuperou no tribunal uma área onde havia jogos de futebol. Ficar um tempo sem jogos não é perder a posse: ela continuava cuidando do lugar. O réu, que derrubou árvores, pagará o valor da madeira.",
+   "trecho": "A ausência de jogos de futebol por determinado período não se confunde, por si só, com perda da posse"
+  },
+  "TJSC-321795791265206074150551184849": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O autor tinha perdido e ganhou no tribunal. Provou a posse com a entrega das chaves e com as reformas que fez, mesmo sem morar no imóvel. O negócio do réu foi fechado depois que o imóvel já tinha sido passado ao autor.",
+   "trecho": "POSSE ANTERIOR DEMONSTRADA PELA ENTREGA DAS CHAVES E PELA REALIZAÇÃO DE REFORMAS NO IMÓVEL"
+  },
+  "TJSC-321797451062194358384166918430": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma concessionária tinha perdido e ganhou no tribunal. Uma placa de publicidade avançava sobre a faixa da BR-101, que é área pública. Não foi preciso provar posse anterior nem desapropriação. A placa sai, e o acesso à rodovia deve ser regularizado.",
+   "trecho": "A perícia judicial constatou a projeção de placa sobre o espaço pertencente à União, circunstância que justifica sua remoção"
+  },
+  "TJSC-321797445061630864258063101323": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma concessionária tinha perdido e recuperou a faixa da BR-116. Construção antiga e boa-fé não dão direito a ficar em área pública. Mas só sai o que avança sobre a faixa, em 120 dias, sem demolir o prédio inteiro.",
+   "trecho": "A antiguidade da construção, a eventual boa-fé e ausência de providências para combater o esbulho não legitimam a permanência na área"
+  },
+  "TJSC-321797451062194358384200926069": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal tinha dado razão aos ocupantes de uma faixa de rodovia federal. O STJ mandou julgar de novo um recurso da concessionária, e ela ganhou: a devolução não depende de provar a desapropriação. Só vale para o estacionamento e parte da cerca.",
+   "trecho": "cuja concessão não está condicionada à comprovação da prévia e regular desapropriação"
+  },
+  "TJSC-321795796965173582090248654793": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os moradores de uma área rural tinham perdido e ganharam no tribunal. O espólio (os bens do dono falecido) não provou que ele usava de fato a área ocupada. Sem isso, a discussão é sobre quem é o dono e exige outro tipo de ação.",
+   "trecho": "Ausente prova do exercício de senhorio de fato pelo falecido sobre a área ocupada, inexiste posse a ser reintegrada"
+  },
+  "TJSC-321797537129956753234530757701": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A ré derrubou a liminar que a tirava de casa com os filhos. A autora dizia ter emprestado o imóvel de boca, mas não provou o empréstimo. A notificação para sair não substitui essa prova. O juiz pode decidir de novo se surgirem outras provas.",
+   "trecho": "A notificação extrajudicial não supre a prova da constituição do comodato e, por si só, não caracteriza o esbulho"
+  },
+  "TJSC-321796999743722217330887556223": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os ocupantes derrubaram a liminar. Eles entraram com um contrato escrito de cessão da posse, ligado ao pagamento de pensão. O fim da pensão e as notificações não acabam sozinhos com o contrato, que ainda está em discussão.",
+   "trecho": "O contrato não contém cláusula de resolução automática da cessão em razão da exoneração da obrigação alimentar"
+  },
+  "TJSC-321797514375151590248436483490": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem usava uma área rural por contrato conseguiu a liminar contra os próprios donos, que fecharam o portão e passaram a exigir autorização para entrar. Dizer que o contrato foi descumprido não permite retomar a área sozinho enquanto isso é discutido.",
+   "trecho": "O ingresso pontual e condicionado no imóvel não equivale à continuidade do exercício autônomo da posse direta"
+  },
+  "TJSC-321797439472928760118520896561": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Os ocupantes de área pública anularam a sentença que os mandava sair. O juiz decidiu sem perícia e sem testemunhas, e não se sabia ao certo o que cada um ocupava. O processo volta, e a ordem de saída fica suspensa até nova decisão.",
+   "trecho": "A prova documental, isoladamente, não delimita com precisão o objeto da reintegração"
+  },
+  "TJSC-321796300232157479624024096697": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O juiz encerrou o caso porque não havia aviso formal para a ocupante de imóvel emprestado de boca sair. O tribunal anulou a decisão: outras provas podem mostrar que ela já sabia. As testemunhas serão ouvidas.",
+   "trecho": "A notificação formal, contudo, pode ser dispensada quando demonstrada, por outros meios, a ciência inequívoca do ocupante"
+  },
+  "TJSC-321795801726790947896191440296": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Os ocupantes construíram uma moradia no imóvel da dona, com a concordância dela. Já tinham direito a indenização e a ficar até receber. No recurso, ganharam o valor atual da obra, e não só o que gastaram. A devolução não estava em discussão.",
+   "trecho": "Ao possuidor de boa-fé, a indenização das benfeitorias observa o valor atual, sendo a opção pelo custo reservada à hipótese de má-fé"
+  },
+  "TJSC-321796325405770505793741895934": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O réu, que usava um imóvel emprestado de boca, não saiu no prazo da notificação. No recurso, ganhou o direito de ficar até receber pelas benfeitorias. Mas terá de pagar aluguel nesse período, contado do fim do prazo que recebeu para sair.",
+   "trecho": "O exercício do direito de retenção não exonera o réu do pagamento dos aluguéis correspondentes ao período em que permanecer no imóvel"
+  },
+  "TJSC-321796332941681499231691674910": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma mulher recuperou o imóvel público de onde tinha saído por coação, em meio a conflito doméstico e medidas protetivas. Entre particulares, o imóvel ser público não impede proteger a posse. O direito de uso dado ao outro pela administração não mudou isso.",
+   "trecho": "A natureza pública do imóvel não impede a proteção possessória, sem prejuízo dos direitos do titular do domínio"
+  },
+  "TJSC-321796308748563152826548651996": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O autor pedia de volta uma área de assentamento da reforma agrária e perdeu. Mesmo com um contrato entre as partes, a ocupação dele era irregular. Por ser área pública, o tribunal viu só detenção, sem posse a proteger.",
+   "trecho": "a permanência do autor na área não se qualifica como posse protegida, razão pela qual não se configura esbulho"
+  },
+  "TJSC-321797514375151590248459887578": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A ex-companheira terá de devolver o imóvel, que ele já ocupava sozinho antes da união. Para o tribunal, ela morava ali por permissão dele. Direito à moradia e proteção da filha em comum não bastam, sozinhos, para ficar.",
+   "trecho": "constitui ato de mera permissão ou tolerância, que não induz posse"
+  },
+  "TJSC-321797446147081804230377838124": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A ocupante queria ficar até receber em mãos o dinheiro das benfeitorias e perdeu. A decisão final exigia só o depósito do valor na Justiça, e ele foi feito. O dinheiro continua bloqueado, mas isso não impede a saída.",
+   "trecho": "o depósito judicial integral da indenização satisfaz a condição fixada no título"
   }
  },
  "resumo": {
@@ -332,33 +452,33 @@
   "pontos": [
    {
     "titulo": "O que é preciso provar",
-    "texto": "É preciso mostrar que tinha a posse antes, que a perdeu por ato injusto de outra pessoa (o chamado esbulho) e quando isso aconteceu [TJSC-321694022126635814702562372170] [STJ-930174]. Alegar que é dono não basta: o STJ manteve a negativa a quem não provou posse anterior, em área ocupada por outros havia mais de 30 anos [STJ-953209]. O inverso também aparece: no TJSC, quem comprou em 1981 e nunca registrou a escritura recuperou o imóvel, que foi vendido de novo em 2022, porque provou a posse antiga [TJSC-321734027348032802325959842337]."
+    "texto": "É preciso mostrar que tinha a posse antes, que a perdeu por ato injusto de outra pessoa (o chamado esbulho) e quando isso aconteceu [TJSC-321694022126635814702562372170] [STJ-930174]. Alegar que é dono não basta: o STJ manteve a negativa a quem não provou posse anterior, em área ocupada por outros havia mais de 30 anos [STJ-953209]. O inverso também aparece: no TJSC, quem comprou em 1981 e nunca registrou a escritura recuperou o imóvel, que foi vendido de novo em 2022, porque provou a posse antiga [TJSC-321734027348032802325959842337]. Não é preciso morar no imóvel. Em novembro e dezembro de 2026, o TJSC deu razão a quem tinha recebido as chaves e feito reformas [TJSC-321795791265206074150551184849] e a herdeiros que cuidavam de um imóvel vazio [TJSC-321796300232157479626727524303]. Mas um espólio (os bens de quem morreu) perdeu, porque não provou que o falecido usava de fato a área [TJSC-321795796965173582090248654793]."
    },
    {
     "titulo": "Imóvel emprestado de boca",
-    "texto": "Quem empresta (comodato) pode pedir o imóvel de volta, porque continua com a chamada posse indireta [TJSC-321750965580528623212272323204]. No TJSC, a recusa em sair depois da notificação foi tratada como esbulho nos casos da ex-mulher do filho da dona [TJSC-321694022126635814702562372170] e da companheira do pai já falecido [TJSC-321750965580528623212272323204]. No STJ, decisões estaduais parecidas continuaram valendo, sem reexame das provas [STJ-1468502] [STJ-1473655]. Mas também continuou valendo uma negativa em que o esbulho não foi reconhecido e a posse do ocupante era pacífica e contínua [STJ-958497]."
+    "texto": "Quem empresta (comodato) pode pedir o imóvel de volta, porque continua com a chamada posse indireta [TJSC-321750965580528623212272323204]. No TJSC, a recusa em sair depois da notificação foi tratada como esbulho nos casos da ex-mulher do filho da dona [TJSC-321694022126635814702562372170] e da companheira do pai já falecido [TJSC-321750965580528623212272323204]. No STJ, decisões estaduais parecidas continuaram valendo, sem reexame das provas [STJ-1468502] [STJ-1473655]. Mas também continuou valendo uma negativa em que o esbulho não foi reconhecido e a posse do ocupante era pacífica e contínua [STJ-958497]. Em dezembro de 2026, o TJSC disse que o aviso formal pode ser dispensado se outras provas mostrarem que o ocupante já sabia que devia sair [TJSC-321796300232157479624024096697]. E que só o aviso não basta quando o próprio empréstimo não está provado [TJSC-321797537129956753234530757701]."
    },
    {
     "titulo": "Imóvel público",
-    "texto": "O poder público não precisa provar que tinha a posse antes, porque ela vem com a propriedade [STJ-000832165]. A ocupação irregular é vista como simples detenção, sem direito a ficar nem a receber por benfeitorias, como diz a Súmula 619 [STJ-1460059]. Nem mais de trinta anos de moradia evitaram a saída de um casal de idosos, em ordem que já era definitiva [TJSC-321720013560596373318715302927]. Há exceção: uma construção em área pública, de imóvel comprado por escritura em 1982, pôde ficar por não atrapalhar a companhia de energia, e o STJ manteve isso sem reexaminar as provas [STJ-000889177]."
+    "texto": "O poder público não precisa provar que tinha a posse antes, porque ela vem com a propriedade [STJ-000832165]. A ocupação irregular é vista como simples detenção, sem direito a ficar nem a receber por benfeitorias, como diz a Súmula 619 [STJ-1460059]. Nem mais de trinta anos de moradia evitaram a saída de um casal de idosos, em ordem que já era definitiva [TJSC-321720013560596373318715302927]. Há exceção: uma construção em área pública, de imóvel comprado por escritura em 1982, pôde ficar por não atrapalhar a companhia de energia, e o STJ manteve isso sem reexaminar as provas [STJ-000889177]. Nas faixas de rodovia, o TJSC devolveu a área sem exigir prova da desapropriação [TJSC-321797451062194358384166918430] [TJSC-321797451062194358384200926069], mas mandou retirar só o que avança sobre a faixa [TJSC-321797445061630864258063101323]. Quando não se sabia o que cada um ocupava, a sentença foi anulada para fazer perícia [TJSC-321797439472928760118520896561]. Entre dois particulares, o resultado variou no fim de 2026: a 2ª Câmara de Direito Civil protegeu quem saiu de imóvel público por coação [TJSC-321796332941681499231691674910], e a 3ª negou proteção em área de reforma agrária [TJSC-321796308748563152826548651996]."
    },
    {
     "titulo": "Liminar para sair logo no começo",
-    "texto": "O TJSC concedeu ou manteve a liminar quando já havia prova da posse anterior e do esbulho [TJSC-321733772130745400840404860126] [TJSC-321741197341917534107955400579]. Derrubou quando a área não estava bem identificada [TJSC-321732792198563413338968485747] ou quando havia dúvida sobre um acordo verbal para desfazer a venda [TJSC-321747749050821350595559691972]. Não bastaram contratos de compra com terceiros [TJSC-321748371277809338610040711487] nem boletim de ocorrência [TJSC-321702947157940089196989515882]. Quando a prova inicial era fraca, duas câmaras mandaram fazer uma audiência para completar as provas e reavaliar o pedido [TJSC-321702947157940089196989515882] [TJSC-321681486963560410986702648518]."
+    "texto": "O TJSC concedeu ou manteve a liminar quando já havia prova da posse anterior e do esbulho [TJSC-321733772130745400840404860126] [TJSC-321741197341917534107955400579]. Derrubou quando a área não estava bem identificada [TJSC-321732792198563413338968485747] ou quando havia dúvida sobre um acordo verbal para desfazer a venda [TJSC-321747749050821350595559691972]. Também derrubou quando o ocupante tinha contrato escrito ainda em discussão [TJSC-321796999743722217330887556223]. A liminar pode valer até contra o dono: foi assim com quem usava uma área rural por contrato e encontrou o portão fechado [TJSC-321797514375151590248436483490]. Não bastaram contratos de compra com terceiros [TJSC-321748371277809338610040711487] nem boletim de ocorrência [TJSC-321702947157940089196989515882]. Quando a prova inicial era fraca, duas câmaras mandaram fazer uma audiência para completar as provas e reavaliar o pedido [TJSC-321702947157940089196989515882] [TJSC-321681486963560410986702648518]."
    },
    {
     "titulo": "Benfeitorias e aluguel",
-    "texto": "Entre particulares, quem fez benfeitorias de boa-fé pode ter direito a indenização e a ficar até receber, a chamada retenção [TJSC-321745357031857608304103477221]. O que vale é o que a decisão final garantiu: se ela deu a retenção, a saída espera o pagamento [TJSC-321743699119923553641086588097]; se deu só a indenização, a saída pode vir antes [TJSC-321755779436112522957473496677]. O TJSC divergiu sobre o aluguel nesse período: em abril de 2025, uma câmara o afastou [TJSC-321745357031857608304103477221]; em 2023, outras duas disseram que ele pode ser cobrado [TJSC-321694652295655631507180680167] [TJSC-321679938646936750634628170451]."
+    "texto": "Entre particulares, quem fez benfeitorias de boa-fé pode ter direito a indenização e a ficar até receber, a chamada retenção [TJSC-321745357031857608304103477221]. O que vale é o que a decisão final garantiu: se ela deu a retenção, a saída espera o pagamento [TJSC-321743699119923553641086588097]; se deu só a indenização, a saída pode vir antes [TJSC-321755779436112522957473496677]; se exigiu só o depósito na Justiça, basta depositar [TJSC-321797446147081804230377838124]. Quem construiu de boa-fé, com a concordância da dona, recebe o valor atual da obra [TJSC-321795801726790947896191440296]. Quem continuou a obra depois de avisado para sair terá de demolir o que construiu na área [TJSC-321796300232157479626743386155]. O TJSC divergiu sobre cobrar aluguel de quem fica no imóvel até receber: em abril de 2025, uma câmara o afastou [TJSC-321745357031857608304103477221]; em 2023, outras duas disseram que ele pode ser cobrado [TJSC-321694652295655631507180680167] [TJSC-321679938646936750634628170451], e em dezembro de 2026 mais uma decidiu assim [TJSC-321796325405770505793741895934]."
    },
    {
     "titulo": "Ex-casal, filhos e vizinhos",
-    "texto": "O ex-companheiro que ficou no imóvel dos dois não cometeu esbulho, mas terá de pagar metade do aluguel à outra parte [TJSC-321680716842376321577214891317]. Em outro caso, a liminar caiu porque a moradia dos filhos menores estava ligada à pensão, e o STJ não reexaminou as provas [STJ-1526690]. Entre vizinhos, foi protegido quem usava sozinho, há décadas, a única passagem até a casa [TJSC-inf5038961592023824003820261117]. Já a liminar sobre uma passagem que não aparecia nos documentos dos imóveis foi derrubada, até haver mais provas [TJSC-321699130625032333716789941638]."
+    "texto": "O ex-companheiro que ficou no imóvel dos dois não cometeu esbulho, mas terá de pagar metade do aluguel à outra parte [TJSC-321680716842376321577214891317]. É diferente quando o imóvel já era ocupado só por um deles antes da união: a ex-companheira teve de sair, mesmo com filha em comum [TJSC-321797514375151590248459887578]. Em outro caso, a liminar caiu porque a moradia dos filhos menores estava ligada à pensão, e o STJ não reexaminou as provas [STJ-1526690]. Entre vizinhos, foi protegido quem usava sozinho, há décadas, a única passagem até a casa [TJSC-inf5038961592023824003820261117]. Já a liminar sobre uma passagem que não aparecia nos documentos dos imóveis foi derrubada, até haver mais provas [TJSC-321699130625032333716789941638]."
    }
   ],
   "favor": [
    "TJSC-321734027348032802325959842337",
    "TJSC-321694022126635814702562372170",
-   "TJSC-321750965580528623212272323204",
+   "TJSC-321796300232157479626727524303",
    "TJSC-321759874167260430886191531842",
    "STJ-1460059",
    "STJ-000832165"
@@ -368,12 +488,12 @@
    "STJ-1430803",
    "STJ-000889177",
    "TJSC-321680716842376321577214891317",
-   "TJSC-321747749050821350595559691972",
+   "TJSC-321795796965173582090248654793",
    "TJSC-321748371277809338610040711487"
   ],
   "tribunais": {
    "STJ": "Exige prova de que a pessoa tinha a posse antes: alegar que é dona não basta [STJ-953209]. O poder público não precisa dessa prova [STJ-000832165], e quem ocupa imóvel público não pode exigir pagamento por benfeitorias para sair [STJ-1460059]. Em caso de imóvel emprestado de boca, o STJ não reexaminou as provas, e a ordem de devolver continuou valendo [STJ-1473655].",
-   "TJSC": "Pede a mesma prova: devolveu o imóvel a quem teve a posse por mais de 40 anos, mesmo sem registro da compra [TJSC-321734027348032802325959842337], e negou a liminar a quem só mostrou contratos com terceiros [TJSC-321748371277809338610040711487]. Quem emprestou de boca recupera o imóvel se a pessoa não sai depois de notificada [TJSC-321694022126635814702562372170]. Também devolveu ao município um imóvel público ocupado, mesmo sem registro no cartório [TJSC-321759874167260430886191531842].",
+   "TJSC": "Pede a mesma prova: devolveu o imóvel a quem teve a posse por mais de 40 anos, mesmo sem registro da compra [TJSC-321734027348032802325959842337], e negou a liminar a quem só mostrou contratos com terceiros [TJSC-321748371277809338610040711487]. Imóvel vazio não é, só por isso, imóvel abandonado [TJSC-321796300232157479626727524303]. Quem emprestou de boca recupera o imóvel se a pessoa não sai depois de notificada [TJSC-321694022126635814702562372170]. Também devolveu ao município um imóvel público ocupado, mesmo sem registro no cartório [TJSC-321759874167260430886191531842].",
    "relacao": "igual",
    "comparacao": "A regra é a mesma: provar a posse anterior e a tomada do imóvel. Os dois também tratam a ocupação irregular de imóvel público como simples detenção, que em regra não dá direito a ficar. Sobre benfeitorias e aluguel entre particulares, só o TJSC discutiu a fundo nos casos lidos."
   },
@@ -385,8 +505,19 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-24",
+  "ate": "2026-12-18",
   "tribunais": {
+   "TJSC": {
+    "total": 3302,
+    "placar": {
+     "negou": 2361,
+     "em_parte": 288,
+     "aceitou": 422,
+     "nao_identificado": 72,
+     "outro": 123,
+     "nao_conheceu": 36
+    }
+   },
    "STJ": {
     "total": 146,
     "placar": {
@@ -397,15 +528,48 @@
      "outro": 6
     }
    },
-   "TJSC": {
-    "total": 1914,
+   "TJDFT": {
+    "total": 1617,
     "placar": {
-     "negou": 1364,
-     "aceitou": 235,
-     "em_parte": 150,
-     "nao_identificado": 70,
-     "outro": 73,
-     "nao_conheceu": 22
+     "negou": 1269,
+     "aceitou": 151,
+     "em_parte": 125,
+     "outro": 67,
+     "nao_conheceu": 2,
+     "nao_identificado": 3
+    }
+   },
+   "TJBA": {
+    "total": 913,
+    "placar": {
+     "negou": 660,
+     "em_parte": 69,
+     "aceitou": 167,
+     "outro": 14,
+     "nao_identificado": 2,
+     "nao_conheceu": 1
+    }
+   },
+   "TJPR": {
+    "total": 4692,
+    "placar": {
+     "negou": 3219,
+     "aceitou": 854,
+     "outro": 178,
+     "em_parte": 350,
+     "nao_identificado": 31,
+     "nao_conheceu": 60
+    }
+   },
+   "TJRR": {
+    "total": 199,
+    "placar": {
+     "negou": 148,
+     "em_parte": 8,
+     "nao_identificado": 4,
+     "aceitou": 28,
+     "outro": 8,
+     "nao_conheceu": 3
     }
    }
   },
@@ -421,14 +585,14 @@
     }
    },
    "TJSC": {
-    "total": 112,
+    "total": 285,
     "placar": {
-     "aceitou": 12,
-     "negou": 83,
-     "outro": 11,
-     "nao_conheceu": 1,
-     "nao_identificado": 3,
-     "em_parte": 2
+     "negou": 226,
+     "aceitou": 20,
+     "outro": 28,
+     "em_parte": 5,
+     "nao_conheceu": 3,
+     "nao_identificado": 3
     }
    }
   },
