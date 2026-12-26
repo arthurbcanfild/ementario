@@ -83,3 +83,6 @@ Link oficial: ${d.link}
 Ementa: ${d.ementa}`).join("\n")}`; }).join("\n")}
 `;
 }
+
+// Família, infância e crimes sexuais no TJSC: a ementa é pública, mas não há página direta, e o link é o da pesquisa do tribunal.
+export const soEmenta = (d) => /\/jurisprudencia\/$/.test(d.link);

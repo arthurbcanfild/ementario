@@ -1,6 +1,6 @@
 // Peças usadas na pesquisa e nas páginas de entendimento.
 import { RESULTADOS } from "./config.js";
-import { num, dataBr, esc, processoBr, citacao } from "./formatar.js";
+import { num, dataBr, esc, processoBr, citacao, soEmenta } from "./formatar.js";
 export const $ = (id) => document.getElementById(id);
 
 let relogio;
@@ -166,7 +166,7 @@ export function itemAcordao(d, marcas, i, { nota = "", tam = 340 } = {}) {
       <p class="dados">${esc(d.orgao)}, relator(a) ${esc(d.relator)}. Julgado em ${dataBr(d.julgado)}. ${esc(d.materia)}.</p>${nota}
       <div class="ementa">${a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${b < d.ementa.length ? " …" : ""}</div>
       ${cortada ? `<button class="ler" type="button" data-a="inteira" aria-expanded="false">Ler ementa inteira</button>` : ""}${d.decisao && !curta ? `<p class="decidiu">Decisão: ${esc(d.decisao)}.</p>` : ""}
-      <div class="atos"><button type="button" data-a="citar">Copiar citação</button><button type="button" data-a="ementa">Copiar ementa</button><a href="${esc(d.link)}" target="_blank" rel="noopener">Abrir no ${esc(d.tribunal)}</a></div></li>`;
+      <div class="atos"><button type="button" data-a="citar">Copiar citação</button><button type="button" data-a="ementa">Copiar ementa</button><a href="${esc(d.link)}" target="_blank" rel="noopener">${soEmenta(d) ? "Pesquisar" : "Abrir"} no ${esc(d.tribunal)}</a></div>${soEmenta(d) ? `<p class="nota">O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele.</p>` : ""}</li>`;
 }
 
 // Escolha de tribunais. Os que não abrem sozinhos ("padrao": false) ficam atrás de "Mais tribunais", a menos que já estejam no link.

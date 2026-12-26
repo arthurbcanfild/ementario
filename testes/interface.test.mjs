@@ -154,3 +154,10 @@ test("cartão do link: cada tema tem endereço, título e pergunta próprios, se
   assert.match(h, /og:title" content="Guarda &#38; &#34;visitas&#34;"/); assert.match(h, /og:description" content="Vale \$1 &#60;ou&#62; não\?/); assert.match(h, /og:url" content="https:\/\/[^"]+\/tema-guarda\.html"/);
   assert.equal(h.match(/<\/head>/g).length, 1); assert.match(comCartao(fs.readFileSync("site/index.html", "utf8"), "index.html"), /og:url" content="https:\/\/[^"]+\/projeto-jurisprudencia\/"/);
 });
+
+test("acórdão sem página direta: o botão leva à pesquisa do tribunal e avisa como conferir", async () => {
+  const { soEmenta } = await import("../site/formatar.js");
+  assert.equal(soEmenta({ link: "https://busca.tjsc.jus.br/jurisprudencia/" }), true);
+  assert.equal(soEmenta({ link: "https://busca.tjsc.jus.br/jurisprudencia/html.do?q=&id=1&categoria=acordao" }), false);
+  assert.equal(soEmenta({ link: "https://jurisprudencia.stf.jus.br/pages/search/sjur1/false" }), false);
+});

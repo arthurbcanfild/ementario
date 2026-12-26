@@ -35,7 +35,7 @@ Mudanças pequenas e separadas são mais fáceis de revisar. Se mexer em uma reg
 ## Regras que não mudam
 
 2. **Sem chute.** Se a regra não reconhece o resultado, a matéria ou quem recorreu, o site mostra "não identificado".
-3. **Privacidade.** Nomes de partes são ocultados antes de gravar. Processo em segredo de justiça não entra. Nada de senha, chave ou dado bruto no repositório.
+3. **Privacidade.** Nomes de partes são ocultados antes de gravar. Processo em segredo de justiça só entra quando o próprio tribunal publica a ementa, sempre com os nomes escondidos. Nada de senha, chave ou dado bruto no repositório.
 4. **Nunca mostrar dado de teste como se fosse real.**
 5. **Custo zero.** O site é estático e não usa serviço pago nem IA paga por uso.
 
