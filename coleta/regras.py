@@ -10,7 +10,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 20  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
+ESCONDE = 21  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -973,6 +973,24 @@ _P_FICA = re.compile(r"[/–-] ?[A-Z]{2}\b|^\W*(?:Santo|Santa|S[ãa]o|San|Avenid
 _P_FICA_ANTES = re.compile(r"(?i)(?<![\wÀ-ÿ])(?:(?:rel|min|des|conv|desa|mina)(?:\w*)[.ªa]*(?: (?:p/|para) ac[óo]rd[ãa]o)?:?|(?:relatora?|ju[íi]z[a]?|desembargadora?|ministr[oa]|procuradora?|promotora?)\.?:?(?: (?:substitut[oa]|convocad[oa]|federal|plantonista|de direito|titular|subst\.|conv\.|de justi[çc]a|:))*|(?:rel|min|des)\w*\.? (?:subst|conv|fed)\w*\.?|relator\(a\):|professora?|cidade:|(?:li[çc][õo]es|li[çc][ãa]o|magist[ée]rio|ensinamentos?|doutrina) d[aeo]s?|segundo leciona|viaduto|travessa|fazenda|povoado|conjunto|residencial|edif[íi]cio|est[áa]dio|largo d[aeo]|morro d[aeo]) $")
 
 
+# "Rel. Substituta Angela Regina Ramina de Lucca": o nome da relatora começa antes do pedaço que a regra tiraria
+_C_JULGADOR = re.compile(r"(?:(?<![\wÀ-ÿ])(?i:rel(?:ator[a]?)?|min(?:istr[oa])?|des(?:embargador[a]?|a|ª)?|ju[íi]z[a]?)(?![\wÀ-ÿ])[.ª]*:?|\bRel\. M\.) (?:(?:(?i:desa?|desª|min|substª?|substitut[oa]|convocad[oa]|conv|federal)[.ª]*|(?i:de direito|em segundo grau|d[eo] TJ[A-Z]{2})|\[nome omitido\][.]?|[A-ZÀ-Ý][A-Za-zÀ-ÿ]*\.?|d[aeo]s?|D[AEO]S?) ){0,9}$")
+_C_LUGAR = re.compile(r"^[\W\d]*(?:(?i:j[úu]ri|pacto) d[eo] )?(?:Santo|SANTO|Santa|SANTA|S[ãa]o|S[ÃA]O|San|SAN) [A-ZÀ-Ý]")
+_C_ANTES = re.compile(r"(?i)(?:opera[çc][ãa]o [\"“'‘]?|(?:firmad|assinad|celebrad)[oa]s? em |doutrina \((?:[\wÀ-ÿ]+ ){0,3})$")
+_C_LIVRO = re.compile(r"(?i)\b(?:curso|manual|c[óo]digo|tratado|coment[áa]rios|teoria|editora|ed\.|economia|processo penal|direito|\(?org\.)")
+_C_OBRA = re.compile(r"\b(?:Manual|Curso|Tratado) de |volume único|\d\. ?ed\b")
+_C_MARCA = re.compile(r"(?i)\bmercedes[- ]benz|\bjohn deere\b|\btexto magno\b|\bcarta magna\b")
+
+
+def _fica_no_criminal(antes, velho, depois):
+    """Julgador, autor de livro, lugar, operação policial e marca: não são gente do processo."""
+    if _C_JULGADOR.search(antes) or _C_LUGAR.search(velho) or _C_ANTES.search(antes) or _C_MARCA.search(antes[-12:] + velho + depois[:12]):
+        return True
+    if re.search(r"(?<![\wÀ-ÿ])[A-ZÀ-Ý]{3,}(?: JR\.?)?, [A-ZÀ-Ý][a-zà-ÿ]+", antes[-25:] + velho) and _C_LIVRO.search(depois[:80]):  # NUCCI, Guilherme de Souza. Código...
+        return True
+    return len(re.findall(r"[A-ZÀ-Ý][a-zà-ÿ]{2,}", velho)) > 1 and bool(_C_OBRA.search(depois[:45]) or _C_OBRA.search(antes[-60:]))
+
+
 def esconder_no_criminal(t):
     """Criminal comum: da regra dura do segredo, fica só o que é prenome ou alcunha. Lugar, "Júri" e número de precedente continuam."""
     duro = esconder_em_segredo(t)
@@ -987,9 +1005,9 @@ def esconder_no_criminal(t):
             continue
         antes = "".join(a[max(0, i - 12):i])
         palavras = [w for w in re.findall(r"[A-ZÀ-Ý][A-Za-zÀ-ÿ]{2,}", velho) if (x := sem_acento(w).lower()) in _PRENOMES and x not in _COMUNS and x not in _SOLTO_NAO]
-        lugar = _S_LUGAR_ANTES.search(antes) or _P_FICA.search(velho) or _P_FICA_ANTES.search(antes)
+        lugar = _S_LUGAR_ANTES.search(antes) or _P_FICA.search(velho) or _P_FICA_ANTES.search(antes) or _fica_no_criminal(antes, velho, "".join(a[j:j + 12]))
         novo = "".join(b[k:q])
-        if "[nome omitido]" in novo and (palavras and not lugar or _DEPOIS_DE_ALCUNHA.search(antes)):
+        if "[nome omitido]" in novo and (palavras and not lugar or _DEPOIS_DE_ALCUNHA.search(antes) and not re.match(r"(?i)d[aeo]s? (?:cor)?(?:r[ée]u|acusad|apelant|pacient)", velho)):
             saida.append(novo)
             pessoas.update(palavras)
         else:

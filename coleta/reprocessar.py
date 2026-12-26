@@ -25,6 +25,7 @@ import tjto
 import trf4
 
 LOTE = 20000
+NO_CRIMINAL = {"TRF4", "TJPR", "TJDFT", "STF"}  # TJBA, TJTO e TJRR já aplicam a mesma regra dentro de tjba.esconder
 
 
 RAIZ = pathlib.Path(__file__).parent
@@ -70,6 +71,13 @@ def versao():
 
 
 def refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado, processo=""):
+    e, decisao, materia, resultado = _refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado, processo)
+    if tribunal in NO_CRIMINAL and materia == "Criminal" and not processo.endswith(regras.SEGREDO):
+        e = regras.esconder_no_criminal(e)
+    return e, decisao, materia, resultado
+
+
+def _refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado, processo):
     if processo.endswith(regras.SEGREDO):
         ementa, decisao = regras.esconder_em_segredo(ementa), regras.esconder_em_segredo(decisao, "[parte]")
     if tribunal == "STJ":
