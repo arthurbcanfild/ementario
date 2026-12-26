@@ -35,9 +35,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - run: coleta/estado.sh baixar STJ && coleta/estado.sh baixar TJSC
+      - run: for t in STJ TJSC TJSC-novo; do coleta/estado.sh baixar $t; done   # TJSC-novo só existe depois da primeira coleta
       - name: Aplicar as regras atuais à base do TJSC
-        run: "[ ! -f dados/bases/TJSC.sqlite ] || python3 coleta/reprocessar.py dados/bases/TJSC.sqlite"
+        run: for b in dados/bases/TJSC*.sqlite; do [ ! -f "$b" ] || python3 coleta/reprocessar.py "$b"; done
       - name: Súmulas, temas repetitivos e teses do STF
         run: |
           sudo apt-get install -y -q poppler-utils >/dev/null
@@ -56,6 +56,11 @@ jobs:
           [ -z "$refazer" ] || echo "::warning::Há tema de Entendimentos para refazer. Veja o resumo desta execução."
           echo "resumos conferidos: $certos de $todos"
           [ "$certos" = "$todos" ] || { grep -v -h "^  regra" conf-*.txt | grep -v ": ok" | head -40; exit 1; }
+      - name: Conferir o tamanho
+        run: |
+          mb=$(du -sm dados/pronto | cut -f1); echo "site inteiro: $mb MB (limite da hospedagem gratuita: 1000)" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$mb" -lt 1000 ] || { echo "::error::O site passou de 1000 MB. Leve um tribunal para um repositório de dados (ver ANDAMENTO.md)."; exit 1; }
+          [ "$mb" -lt 900 ] || echo "::warning::O site está com $mb MB, perto do limite de 1000."
       # Só publica a partir da main e com o contato de remoção preenchido em site/config.js.
       - id: pode
         if: github.ref == 'refs/heads/main'
