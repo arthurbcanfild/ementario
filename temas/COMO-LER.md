@@ -38,6 +38,7 @@ Não escrever número de processo; súmula e tema só se estiverem na ementa.
 - Dizer "nos casos lidos" quando for o que se viu na amostra. Não falar em maioria, percentuais nem "pacífico" com base na amostra.
 - `favor` e `contra`: 4 a 6 uids cada, os casos mais claros (menos, se não houver).
 - Se houver acórdão lido de mais de um tribunal, dizer qual tribunal quando só um deles afirmou aquilo.
+- Ao dizer que o STF ou o STJ "ainda vai decidir" um tema, procurar o número dele nos acórdãos mais novos: os tribunais aplicam a decisão antes de a tese entrar na lista oficial (foi assim no ITBI, com o Tema 1348 do STF).
 - Não citar lei, súmula, tema ou julgado que não apareça nas ementas lidas ou na lista `sumulas`/`temas` do tema.
 
 **resumo.tribunais** (comparação entre tribunais; só quando houver pelo menos 5 acórdãos lidos de cada um)

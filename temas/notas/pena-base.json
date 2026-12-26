@@ -386,51 +386,71 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-27",
+  "ate": "2026-12-17",
   "tribunais": {
    "STJ": {
-    "total": 1116,
+    "total": 1124,
     "placar": {
-     "nao_conheceu": 355,
-     "negou": 378,
+     "nao_conheceu": 358,
+     "negou": 382,
+     "em_parte": 192,
      "aceitou": 169,
-     "em_parte": 191,
      "nao_identificado": 2,
      "outro": 21
     }
    },
-   "TJSC": {
-    "total": 668,
+   "TJDFT": {
+    "total": 4295,
     "placar": {
-     "em_parte": 200,
-     "aceitou": 48,
-     "outro": 28,
-     "negou": 347,
-     "nao_identificado": 25,
-     "nao_conheceu": 20
+     "negou": 2233,
+     "em_parte": 1790,
+     "outro": 169,
+     "aceitou": 102,
+     "nao_conheceu": 1
+    }
+   },
+   "TJSC": {
+    "total": 1995,
+    "placar": {
+     "em_parte": 695,
+     "negou": 946,
+     "aceitou": 126,
+     "nao_conheceu": 54,
+     "outro": 142,
+     "nao_identificado": 32
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 5444,
+    "total": 5515,
     "placar": {
-     "negou": 5112,
-     "em_parte": 119,
+     "negou": 5178,
+     "em_parte": 120,
      "aceitou": 63,
-     "outro": 65,
-     "nao_conheceu": 82,
+     "nao_conheceu": 84,
+     "outro": 67,
      "nao_identificado": 3
     }
    },
-   "TJSC": {
-    "total": 19,
+   "TJDFT": {
+    "total": 149,
     "placar": {
-     "aceitou": 4,
-     "em_parte": 2,
-     "negou": 11,
-     "nao_identificado": 1,
+     "aceitou": 69,
+     "negou": 54,
+     "em_parte": 25,
      "nao_conheceu": 1
+    }
+   },
+   "TJSC": {
+    "total": 97,
+    "placar": {
+     "em_parte": 5,
+     "aceitou": 14,
+     "negou": 65,
+     "outro": 8,
+     "nao_identificado": 2,
+     "nao_conheceu": 3
     }
    }
   },
@@ -449,7 +469,7 @@
    "Tema 1241": "com tese (2026-06-18)",
    "Tema 1262": "com tese (2025-08-13)",
    "Tema 1318": "com tese (2025-05-08)",
-   "Tema 1351": "com tese (2026-12-09)",
+   "Tema 1351": "julgado, tese por publicar",
    "Tema 1394": "com tese (2026-05-07)"
   }
  }

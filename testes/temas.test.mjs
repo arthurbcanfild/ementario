@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { quemCriminal, quemCivel } from "../indexador/quem.mjs";
-import { mudancas, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema } from "../indexador/temas.mjs";
+import { mudancas, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema } from "../indexador/temas.mjs";
 
 const temas = JSON.parse(fs.readFileSync("temas/temas.json"));
 
@@ -47,6 +47,13 @@ test("tema só pede para refazer com súmula, repetitivo ou mudança clara", () 
   const deInternos = [...internos(200), ...d(50, "TJSC", "negou")], subiram = internos(60, novo).map((x) => ({ ...x, resultado: "aceitou" }));
   assert.deepEqual(mudancas(retrato(deInternos, tema, prec), [...deInternos, ...subiram, ...d(60, "TJSC", "aceitou", novo)], tema, prec), ["no TJSC, os agravos internos e embargos aceitos passaram de 0% para 100% nos 60 acórdãos julgados depois de 01/01/2024"]);
   assert.equal(mudancas(antes, antigos, tema, { ...prec, sumulas: [...prec.sumulas, { numero: 2, texto: "Furto noturno", cancelada: false }] }).length, 1);
+});
+test("tema julgado sem a tese na lista: não conta como tese e avisa quando ela sair", () => {
+  const tema = { recortes: [], sumulas: [], temas: [7], stf: { RG: [8] } }, stj = (tese) => semAguardando([{ tipo: "Tema", numero: 7, tese, questao: "Q7", situacao: "Mérito Julgado", julgado: "2026-12-09" }]);
+  const prec = (t7, t8) => ({ sumulas: [], temas: stj(t7), stf: [{ tipo: "RG", numero: 8, tese: t8, questao: "Q8", situacao: "Há repercussão geral. Leading case: mérito julgado" }] }), antes = prec("*Aguardando a publicação do acórdão do julgamento de mérito.", "");
+  assert.deepEqual(precedentesDoTema(tema, antes).map((x) => [x.texto, x.semTese, x.falta]), [["Q8", true, true], ["Q7", true, true]]);
+  assert.deepEqual(precedentesDoTema(tema, prec("T7", "T8")).map((x) => [x.texto, x.semTese, x.falta]), [["T8", false, false], ["T7", false, false]]);
+  const r = retrato([], { ...tema, vigiar: "q7" }, antes); assert.deepEqual(mudancas(r, [], { ...tema, vigiar: "q7" }, antes), []); assert.equal(mudancas(r, [], { ...tema, vigiar: "q7" }, prec("Q7 sim", "T8")).length, 2);
 });
 test("leitura mistura relevantes, aceitos e recentes, sem repetir", () => {
   const docs = Array.from({ length: 200 }, (_, i) => ({ uid: "u" + i, julgado: `20${20 + (i % 5)}-01-01`, resultado: i > 150 ? "aceitou" : "negou" })), l = escolherLeitura(docs, 50);

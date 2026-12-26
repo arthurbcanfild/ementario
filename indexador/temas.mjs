@@ -93,20 +93,24 @@ export function escolherLeitura(docs, n = 60) {
 
 export function precedentesDoTema(tema, prec) {
   const s = (tema.sumulas ?? []).map((n) => prec.sumulas.find((x) => x.numero === n)).filter(Boolean).map((x) => ({ nome: `Súmula ${x.numero} do STJ`, texto: x.texto, julgado: x.julgado, situacao: x.cancelada ? "Cancelada" : "", link: x.link }));
-  const t = (tema.temas ?? []).map((n) => prec.temas.find((x) => x.tipo === "Tema" && x.numero === n)).filter(Boolean).map((x) => ({ nome: `Tema repetitivo ${x.numero} do STJ`, texto: x.tese || x.questao, semTese: !x.tese, julgado: x.julgado, situacao: x.situacao, link: x.link }));
-  return [...doSTF(tema, prec).map((x) => ({ nome: NOME_STF[x.tipo](x.numero), texto: x.tese || x.questao, semTese: !x.tese, situacao: x.tese ? "" : "Ainda sem decisão final", link: x.link })), ...s, ...t];
+  const t = (tema.temas ?? []).map((n) => prec.temas.find((x) => x.tipo === "Tema" && x.numero === n)).filter(Boolean).map((x) => ({ nome: `Tema repetitivo ${x.numero} do STJ`, texto: x.tese || x.questao, semTese: !x.tese, falta: !!x.porPublicar, julgado: x.julgado, situacao: x.porPublicar ? "Já julgado; a tese ainda não foi publicada" : x.situacao, link: x.link }));
+  return [...doSTF(tema, prec).map((x) => ({ nome: NOME_STF[x.tipo](x.numero), texto: x.tese || x.questao, semTese: !x.tese, falta: jaJulgado(x), situacao: x.tese ? "" : jaJulgado(x) ? "A lista do STF diz “mérito julgado”, mas ainda não traz a tese" : "Ainda sem decisão final", link: x.link })), ...s, ...t];
 }
+// o STF julga e a tese demora a entrar na lista oficial; nesse meio-tempo os tribunais já aplicam a decisão
+const jaJulgado = (x) => !x.tese && /m[ée]rito julgado|ac[óo]rd[ãa]o publicado/i.test(x.situacao ?? "");
 const NOME_STF = { RG: (n) => `Tema ${n} do STF (repercussão geral)`, SV: (n) => `Súmula Vinculante ${n} do STF`, ADI: (n) => `ADI ${n} do STF` };
 const doSTF = (tema, prec) => Object.entries(tema.stf ?? {}).flatMap(([tipo, l]) => l.map((n) => {
   const x = prec.stf.find((y) => y.tipo === tipo && y.numero === n); if (!x) throw new Error(`${tema.slug}: ${tipo} ${n} do STF não está na lista oficial`); return x; }));
-export const lerPrecedentes = () => { const p = ler("dados/precedentes/STJ.json"), f = ler("dados/precedentes/STF.json"); return { ...p, stf: f.itens, atualizado: [p.atualizado, f.atualizado].sort()[0] }; };
+// "Aguardando a publicação do acórdão" ocupa o lugar da tese, mas não é tese: quando a verdadeira sair, o tema precisa ser relido
+export const semAguardando = (temas) => temas.map((x) => (/^\W*aguardando/i.test(x.tese ?? "") ? { ...x, tese: "", porPublicar: true } : x));
+export const lerPrecedentes = () => { const p = ler("dados/precedentes/STJ.json"), f = ler("dados/precedentes/STF.json"); return { ...p, temas: semAguardando(p.temas), stf: f.itens, atualizado: [p.atualizado, f.atualizado].sort()[0] }; };
 // tudo o que é oficial e fala do assunto; serve para avisar quando surgir algo novo
 export function vigiados(tema, prec) {
   const v = re(tema.vigiar), r = {};
-  for (const x of doSTF(tema, prec)) r[NOME_STF[x.tipo](x.numero)] = x.tese ? "com tese" : "sem tese";
+  for (const x of doSTF(tema, prec)) r[NOME_STF[x.tipo](x.numero)] = x.tese ? "com tese" : jaJulgado(x) ? "julgado, tese fora da lista" : "sem tese";
   if (!v) return r;
   for (const x of prec.sumulas) if (v.test(limpo(x.texto)) || tema.sumulas?.includes(x.numero)) r[`Súmula ${x.numero}`] = x.cancelada ? "cancelada" : "vigente";
-  for (const x of prec.temas) if (x.tipo === "Tema" && (v.test(limpo(`${x.questao} ${x.tese}`)) || tema.temas?.includes(x.numero))) r[`Tema ${x.numero}`] = x.tese ? `com tese (${x.julgado})` : "sem tese";
+  for (const x of prec.temas) if (x.tipo === "Tema" && (v.test(limpo(`${x.questao} ${x.tese}`)) || tema.temas?.includes(x.numero))) r[`Tema ${x.numero}`] = x.tese ? `com tese (${x.julgado})` : x.porPublicar ? "julgado, tese por publicar" : "sem tese";
   return r;
 }
 // agravo interno e embargos de declaração são negados quase sempre; uma base que traz mais deles baixa a média

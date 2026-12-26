@@ -324,6 +324,42 @@
    "lado": "favor",
    "nota": "Revisão obrigatória de sentença contra o governo, sem mudança. Seguindo decisão do STF, imóvel usado para formar o capital de empresa não paga ITBI, mesmo que ela trabalhe com imóveis, até o valor desse capital e salvo simulação ou fraude.",
    "trecho": "o Distrito Federal não pode exigir a comprovação da atividade preponderante como condição para o reconhecimento da imunidade"
+  },
+  "TJSC-321795538136219285171433544540": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa recorreu e ganhou em parte. Imóvel usado para formar o capital não paga ITBI, mesmo em empresa imobiliária, até o valor desse capital e salvo fraude (Tema 1.348 do STF). Vale para as operações futuras; as passadas não tinham documentos.",
+   "trecho": "APLICAÇÃO IMEDIATA DO PRECEDENTE, QUE INDEPENDE DA PUBLICAÇÃO DO ACÓRDÃO OU DO TRÂNSITO EM JULGADO"
+  },
+  "TJSC-321795630544006929035286296920": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa recorreu e ganhou. O mesmo tribunal tinha negado o pedido porque ela vive de imóveis. Depois do Tema 1.348 do STF, voltou atrás: imóvel usado para formar o capital não paga ITBI, salvo simulação ou fraude, que aqui não apareceram.",
+   "trecho": "A atividade preponderantemente imobiliária da pessoa jurídica não afasta a imunidade do ITBI na integralização de capital social"
+  },
+  "TJSC-321796133091983902505837394647": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa recorreu e ganhou. O imóvel usado para formar o capital não paga ITBI, qualquer que seja o ramo dela. A prefeitura ainda tinha fixado um valor mais de nove vezes maior que o declarado sem provar que abriu processo, e a cobrança caiu.",
+   "trecho": "FIXAÇÃO, NA ESPÉCIE, DE BASE DE CÁLCULO EM MONTANTE SUPERIOR A NOVE VEZES O VALOR ATRIBUÍDO NA OPERAÇÃO SOCIETÁRIA"
+  },
+  "TJSC-321796150022621726921971669692": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa recorreu e ganhou em parte. Ela trabalha com imóveis e, mesmo assim, não paga ITBI sobre os que usou para formar o capital. A ementa diz que o tribunal mudou de posição por causa do STF. A prefeitura ainda pode apurar o que passar do capital.",
+   "trecho": "APLICAÇÃO. ALTERAÇÃO DA JURISPRUDÊNCIA DESTE TRIBUNAL"
+  },
+  "TJSC-321797451062194358384195435502": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A empresa recorreu e não se livrou do ITBI, porque vive de compra, venda ou aluguel de imóveis. Em dezembro de 2026, a decisão ainda tratou o Tema 1.348 do STF como pendente. A cobrança só ficou suspensa porque o valor está depositado na Justiça.",
+   "trecho": "A pendência de julgamento do Tema 1.348/STF não impede a aplicação da orientação atualmente adotada"
+  },
+  "TJSC-321797551266389874989175721774": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A empresa recorreu e perdeu. Ela recebeu imóveis na divisão de outra empresa (cisão). A regra nova do STF, de não cobrar ITBI, vale para quem põe imóvel no capital; na cisão, a empresa que vive de imóveis continua pagando.",
+   "trecho": "A transferência patrimonial decorrente de cisão parcial não se confunde com a integralização autônoma de capital social"
   }
  },
  "resumo": {
@@ -348,7 +384,7 @@
    },
    {
     "titulo": "Imóvel colocado em empresa",
-    "texto": "Passar um imóvel para a empresa como parte do capital dela não paga ITBI, mas só até o valor desse capital; o que passa disso é cobrado (Tema 796 do STF) [STJ-000847394] [TJSC-321727205286485632580973118637]. No TJSC, nos casos lidos, essa vantagem (imunidade) não vale para empresa que tem como atividade principal vender ou alugar imóveis [TJSC-321708449064592384514579045113] [TJSC-321747764570950601547399028828] [TJSC-321738358116850176550089128366]. Já uma holding familiar (empresa que cuida dos bens da família) não pagou, porque a venda e o aluguel de imóveis não passavam de 50% da receita [TJSC-321677692095726736798816891490]. O STJ tem deixado o assunto para o STF [STJ-000907721] [STJ-1066303], que ainda vai definir, no Tema 1348, como fica a empresa que vive de imóveis."
+    "texto": "Passar um imóvel para a empresa como parte do capital dela não paga ITBI, mas só até o valor desse capital; o que passa disso é cobrado (Tema 796 do STF) [STJ-000847394] [TJSC-321727205286485632580973118637]. Em outubro de 2026, o STF decidiu, no Tema 1348, que isso vale também para a empresa que vive de vender ou alugar imóveis, salvo simulação ou fraude. Antes, o TJSC cobrava dessas empresas [TJSC-321708449064592384514579045113] [TJSC-321738358116850176550089128366]; desde novembro, tem afastado a cobrança [TJSC-321795538136219285171433544540] [TJSC-321795630544006929035286296920] [TJSC-321796150022621726921971669692]. Há exceções: em dezembro, uma decisão ainda tratou o tema como pendente e manteve o imposto [TJSC-321797451062194358384195435502], e outra continuou cobrando quando o imóvel veio da divisão de uma empresa (cisão) [TJSC-321797551266389874989175721774]."
    },
    {
     "titulo": "Imóvel na planta, alíquota e divórcio",
@@ -360,20 +396,20 @@
    "STJ-1521453",
    "STJ-000848037",
    "TJSC-321739975438507494489652066534",
-   "TJSC-321677692095726736798816891490",
+   "TJSC-321795630544006929035286296920",
    "TJSC-321732832872512033720702072336"
   ],
   "contra": [
    "STJ-000876227",
    "STJ-000847394",
    "TJSC-321687369180494154223490397363",
-   "TJSC-321747764570950601547399028828",
+   "TJSC-321797551266389874989175721774",
    "TJSC-321708436833445442312736365735",
    "TJSC-321727205286485632580973118637"
   ],
   "tribunais": {
    "STJ": "Vale o preço declarado na compra, presumido igual ao de mercado. Para cobrar mais, a prefeitura precisa abrir um processo administrativo e ouvir o contribuinte; não pode impor um valor de referência criado por ela nem usar o do IPTU como mínimo [STJ-000802411] [STJ-1521453]. Em leilão, vale o lance vencedor [STJ-000848037]. O imposto só nasce com o registro no cartório [STJ-1484132].",
-   "TJSC": "Segue a regra do STJ e manda devolver a diferença quando a prefeitura aumentou o valor sem processo [TJSC-321739975438507494489652066534] [TJSC-321751479361836955516078454602]. Manteve a cobrança maior quando a contribuinte pôde contestar o novo valor [TJSC-321687369180494154223490397363] e, em fevereiro de 2024, porque o contribuinte não provou exagero [TJSC-321708436833445442312736365735]. Sem registro no cartório, não há imposto sobre a cessão do direito de comprar [TJSC-321732832872512033720702072336].",
+   "TJSC": "Segue a regra do STJ e manda devolver a diferença quando a prefeitura aumentou o valor sem processo [TJSC-321739975438507494489652066534] [TJSC-321751479361836955516078454602]. Manteve a cobrança maior quando a contribuinte pôde contestar o novo valor [TJSC-321687369180494154223490397363]. Sem registro no cartório, não há imposto sobre a cessão do direito de comprar [TJSC-321732832872512033720702072336]. Desde novembro de 2026, seguindo o STF, não cobra da empresa imobiliária que recebe imóvel para formar o capital [TJSC-321795630544006929035286296920] [TJSC-321796133091983902505837394647].",
    "relacao": "igual",
    "comparacao": "Os dois partem do preço declarado e exigem processo para a prefeitura cobrar mais. Fica um alerta: entre dezembro de 2023 e maio de 2024, uma câmara do TJSC manteve três cobranças porque o contribuinte não provou exagero, e as ementas não dizem se houve processo. Depois, ela voltou a exigi-lo."
   },
@@ -385,29 +421,48 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-24",
+  "ate": "2026-12-17",
   "tribunais": {
+   "TJDFT": {
+    "total": 154,
+    "placar": {
+     "negou": 122,
+     "aceitou": 16,
+     "em_parte": 10,
+     "outro": 6
+    }
+   },
+   "TJSC": {
+    "total": 499,
+    "placar": {
+     "negou": 376,
+     "em_parte": 32,
+     "outro": 27,
+     "aceitou": 53,
+     "nao_identificado": 11
+    }
+   },
    "STJ": {
     "total": 8,
     "placar": {
      "outro": 2,
-     "negou": 2,
      "nao_conheceu": 2,
+     "negou": 2,
      "aceitou": 2
-    }
-   },
-   "TJSC": {
-    "total": 334,
-    "placar": {
-     "negou": 262,
-     "outro": 15,
-     "aceitou": 33,
-     "nao_identificado": 10,
-     "em_parte": 14
     }
    }
   },
   "internos": {
+   "TJSC": {
+    "total": 151,
+    "placar": {
+     "negou": 135,
+     "outro": 10,
+     "aceitou": 4,
+     "em_parte": 1,
+     "nao_conheceu": 1
+    }
+   },
    "STJ": {
     "total": 41,
     "placar": {
@@ -415,21 +470,21 @@
      "aceitou": 1
     }
    },
-   "TJSC": {
-    "total": 79,
+   "TJDFT": {
+    "total": 35,
     "placar": {
-     "negou": 73,
-     "em_parte": 1,
-     "aceitou": 2,
-     "outro": 3
+     "negou": 29,
+     "aceitou": 3,
+     "em_parte": 2,
+     "nao_conheceu": 1
     }
    }
   },
   "precedentes": {
    "Tema 796 do STF (repercussão geral)": "com tese",
    "Tema 993 do STF (repercussão geral)": "com tese",
-   "Tema 1124 do STF (repercussão geral)": "sem tese",
-   "Tema 1348 do STF (repercussão geral)": "sem tese",
+   "Tema 1124 do STF (repercussão geral)": "julgado, tese fora da lista",
+   "Tema 1348 do STF (repercussão geral)": "julgado, tese fora da lista",
    "Tema 1113": "com tese (2022-02-24)"
   }
  }
