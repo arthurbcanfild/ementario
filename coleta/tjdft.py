@@ -3,7 +3,7 @@
 São cerca de 540 mil em cinco anos, com as turmas recursais. O site marca quais correm em segredo
 de justiça (cerca de 10%) e publica só a ementa deles: são lidos depois, à parte, e entram sem número e sem link.
 
-Até cinco semanas ao mesmo tempo, cada uma com um pedido por vez e pausa. Cada semana é conferida com o total que o site informa.
+Até oito semanas ao mesmo tempo, cada uma com um pedido por vez e pausa. Cada semana é conferida com o total que o site informa.
 
 Uso: python3 coleta/tjdft.py [--horas 5] [--semana AAAA-MM-DD] [--base arquivo]
 """
@@ -26,6 +26,7 @@ from trf4 import _FORA_CRIMINAL
 API = "https://jurisdf.tjdft.jus.br/api/v1/pesquisa"
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
 PESQUISA = "https://jurisdf.tjdft.jus.br/"
+FILAS = 8
 PAUSA = 1
 POR_PAGINA = 40      # máximo aceito pelo site
 # A pesquisa devolve só o código da classe (tabela do CNJ). Nomes conferidos no filtro do próprio site em 26/12/2026.
@@ -127,7 +128,7 @@ def converter(r):
 
 
 if __name__ == "__main__":
-    fim = coletor.rodar("TJDFT", ler_semana, converter, filas=coletor.FILAS)
+    fim = coletor.rodar("TJDFT", ler_semana, converter, filas=FILAS)
     if fim == 4:
-        fim = coletor.rodar("TJDFT", lambda i, f: ler_semana(i, f, True), converter, marca="tjdft-segredo", filas=coletor.FILAS)
+        fim = coletor.rodar("TJDFT", lambda i, f: ler_semana(i, f, True), converter, marca="tjdft-segredo", filas=FILAS)
     sys.exit(fim)

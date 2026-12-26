@@ -87,4 +87,4 @@ def converter(s):
 
 if __name__ == "__main__":
     aba = navegador.Aba("stf", PAGINA)
-    sys.exit(coletor.rodar("STF", lambda i, f: ler_semana(aba, i, f), converter))
+    sys.exit(coletor.rodar("STF", lambda i, f: ler_semana(aba, i, f), converter, marca="stf-2"))

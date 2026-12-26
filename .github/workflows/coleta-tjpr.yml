@@ -1,0 +1,21 @@
+name: Coleta do TJPR
+# Uma base por ano, cada ano numa máquina, com dois pedidos por vez: até dez ao todo (do sexto ano só restam dias). Cada execução continua de onde a anterior parou; depois de completa, só relê as semanas recentes. Os processos em segredo saem com a regra de nomes mais dura (regras.esconder_em_segredo).
+on:
+  schedule: [{ cron: "52 22 * * 0" }]   # domingo, 19h52 em Brasília, antes de o site ser montado
+  workflow_dispatch:
+  push:
+    branches: [claude/cool-goldberg-vafaz7]
+    paths: [.github/workflows/coleta-tjpr.yml]
+permissions:
+  contents: write
+concurrency: { group: coleta-TJPR, cancel-in-progress: false }
+jobs:
+  tjpr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy: { fail-fast: false, max-parallel: 5, matrix: { ano: [0, 1, 2, 3, 4, 5] } }
+    env: { GH_TOKEN: "${{ github.token }}", FILAS: 2 }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q testes/test_regras.py
+      - run: coleta/coletar.sh TJPR tjpr.py ano-${{ matrix.ano }}

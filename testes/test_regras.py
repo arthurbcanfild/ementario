@@ -21,6 +21,7 @@ import regras as R
 import regras_tj as J
 import reprocessar
 import reler_tjsc
+import tjpr
 import tjsc
 import base
 import coletor
@@ -330,6 +331,54 @@ class Superiores(unittest.TestCase):
                                 "processo": "0700001-02.2025.8.07.0001", "nomeRelator": "ALVARO CIARLINI", "descricaoOrgaoJulgador": "2ª TURMA CÍVEL",
                                 "ementa": "APELAÇÃO CÍVEL. CONSUMIDOR. PLANO DE SAÚDE. NEGATIVA DE COBERTURA.", "decisao": "CONHECIDO. PROVIDO. UNÂNIME", **k})
 
+    def tjpr(self, segredo="Não", ementa="EMENTA: APELAÇÃO CÍVEL. PLANO DE SAÚDE. I. CASO EM EXAME1. Negativa de cobertura.", integra="Ante o exposto, voto no sentido de CONHECER e DAR PROVIMENTO ao recurso. É como voto."):
+        campos = "".join(f'<tr><td colspan="5"><b>{n}:</b> {v}</td></tr>' for n, v in (("Segredo de Justiça", segredo), ("Relator(a)", "substituto jose de tal e souza</br> <i>Desembargador</i>"),
+                         ("Órgão Julgador", "9ª Câmara Cível"), ("Data do Julgamento", "Fri Nov 06 00:00:00 BRT 2026"), ("Fonte/Data da Publicação", "Mon Nov 09 00:00:00 BRT 2026")))
+        return (f'DOCUMENTO 1</b><input name="idsSelecionadosImp" value="41001"><td><b>Processo:</b><div>0000001-02.2025.8.16.0001</div> (Acórdão)</td>{campos}'
+                f'<div id="ementa41001">{ementa}</div>' + (f"<b>Íntegra do Acórdão</b><div>{integra}</div>" if integra else ""))
+
+    def test_tjpr(self):
+        b = tjpr.blocos(self.tjpr())
+        self.assertEqual(list(b), ["41001"])
+        r, _ = tjpr.converter(b["41001"])
+        self.assertEqual((r["processo"], r["orgao"], r["relator"], r["julgado"], r["publicado"], r["resultado"], r["decisao"]),
+                         ("Apelação 0000001-02.2025.8.16.0001", "9ª Câmara Cível", "Jose de Tal e Souza", "2026-11-06", "2026-11-09", "aceitou", "voto no sentido de CONHECER e DAR PROVIMENTO ao recurso."))
+        self.assertEqual(r["ementa"], "APELAÇÃO CÍVEL. PLANO DE SAÚDE. I. CASO EM EXAME 1. Negativa de cobertura.")
+        self.assertEqual(r["link"], "https://portal.tjpr.jus.br/jurisprudencia/j/41001/Ac%C3%B3rd%C3%A3o-0000001-02.2025.8.16.0001")
+        turma = "Autos nº. 0000001-02.2025.8.16.0001 Recurso Inominado Cível n° 0000001-02.2025.8.16.0001 RecIno. Esta Turma resolve julgar pelo(a) Com Resolução do Mérito - Não-Provimento nos exatos termos do voto"
+        r, _ = tjpr.converter(self.tjpr(integra=turma))
+        self.assertEqual((r["classe"], r["resultado"]), ("Recurso Inominado Cível", "negou"))
+        self.assertEqual(tjpr.converter(self.tjpr(integra="Autos n.º 0000001-02.2025.8.16.0001 Recurso: 0000001-02.2025.8.16.0001 Classe Processual: Agravo de Instrumento Assunto Principal: Seguro"))[0]["classe"], "Agravo de Instrumento")
+        self.assertEqual(tjpr.converter(self.tjpr(integra=turma.replace("Não-", "Não- ")))[0]["resultado"], "negou")
+        self.assertEqual(tjpr.arrumar("a { color: #464feb;}tr th, tr td { border: 1px;}RECURSO INOMINADO."), "RECURSO INOMINADO.")
+        self.assertEqual(tjpr.converter("Caso: X Vs. Brasil (Sentença da Corte IDH)"), (None, "Corte Interamericana"))
+
+    def test_tjpr_pagina_trocada(self):
+        """O site às vezes devolve outra página, ou uma busca vazia: pede de novo."""
+        from datetime import date
+        from unittest import mock
+        def pagina(total, inicio, n, dia="Fri Nov 06 00:00:00 BRT 2026"):
+            return f"{total} registro(s) encontrado(s), exibindo de {inicio} at&eacute; 9" + "".join(
+                f'DOCUMENTO {i}</b><input name="idsSelecionadosImp" value="{inicio + i}"><b>Data do Julgamento:</b> {dia}</td>' for i in range(n))
+        ini, fim = date(2026, 11, 2), date(2026, 11, 8)
+        certas = [pagina(60, 1, 50), pagina(60, 51, 10)]
+        self.assertIsNone(tjpr.conferir(certas[1], ini, fim, 1))
+        self.assertIsNone(tjpr.conferir(pagina(60, 1, 50, "Fri Nov 13 00:00:00 BRT 2026"), ini, fim, 1))
+        with mock.patch.object(tjpr.time, "sleep"), mock.patch("builtins.print"):
+            for respostas in (certas, [pagina(1, 1, 1), *certas], [certas[0], pagina(1, 1, 1), "manutenção", certas[1]]):
+                with mock.patch.object(tjpr, "pedir", side_effect=respostas):
+                    itens = {}
+                    self.assertEqual((tjpr.ler(ini, fim, itens), len(itens)), (60, 60))
+            with mock.patch.object(tjpr, "pedir", return_value="manutenção"), self.assertRaises(tjpr.Parar):
+                tjpr.ler(ini, fim, {})
+
+    def test_tjpr_segredo(self):
+        for marca in ("Sim", ""):  # sem a marca, na dúvida, vale como segredo
+            r, _ = tjpr.converter(self.tjpr(marca, "APELAÇÃO CÍVEL. GUARDA. Recurso de Zuleicson Fictoni nos autos 0000001-02.2025.8.16.0001.", ""))
+            self.assertEqual((r["processo"], r["link"], r["decisao"]), ("Apelação em segredo de justiça", "https://portal.tjpr.jus.br/jurisprudencia/", None))
+            for some in ("0000001", "41001", "Zuleicson"):
+                self.assertNotIn(some, str({k: v for k, v in r.items() if k != "chave"}))
+
     def test_tjdft(self):
         r, _ = self.tjdft()
         self.assertEqual((r["processo"], r["orgao"], r["julgado"], r["resultado"]), ("Apelação Cível 0700001-02.2025.8.07.0001", "2ª Turma Cível", "2026-11-04", "aceitou"))
@@ -357,12 +406,28 @@ class Superiores(unittest.TestCase):
                 ("conduta do Governador do Distrito Federal, ZULEICSON FICTONI. 2. Manutenção da prisão.", "conduta do Governador do Distrito Federal, [nome omitido]. 2. Manutenção da prisão."),
                 ("a prisão temporária de felipe fictoni vorlando em prisão preventiva", "a prisão temporária de [nome omitido] em prisão preventiva"),
                 ("denúncia contra RAMOS [nome omitido], [nome omitido] da Silva e [nome omitido] (Pastor Zuleicson)", "denúncia contra [nome omitido], [nome omitido] e [nome omitido] ([nome omitido])"),
+                ("contra [nome omitido] SILVESTRE DE [nome omitido], pela", "contra [nome omitido], pela"),
+                ("ABSOLVIÇÃO (ANDERSON, CLEVERSON, [nome omitido] E ROBERTO). PENA DE CLEVERSON (ANGELA).", "ABSOLVIÇÃO ([nome omitido], [nome omitido], [nome omitido] E [nome omitido]). PENA DE [nome omitido] ([nome omitido])."),
                 ("participação de ZULEICSON FICTONIem organização criminosa", "participação de [nome omitido] em organização criminosa")):
             self.assertEqual(h(texto), sobra)
             self.assertEqual(h(sobra), sobra)
         fica = "Rel. Min. Teori Zavascki, Segunda Turma. Voto do Ministro Gilmar Mendes. Poder Judiciário do Rio de Janeiro. DISCURSO DE ÓDIO. [nome omitido] (Deputado Federal)"
         self.assertEqual(h(fica), fica)
         self.assertEqual(h("interposto por Klebérson [parte]", "[parte]"), "interposto por [parte]")
+
+    def test_segredo_mantem_o_que_nao_e_nome(self):
+        for fica in ("Rel. Des. Fulano, Segunda Turma Cível, julgado em 1º/2/2024.", "Aplica-se a Lei Maria da Penha. MARIA DA PENHA.", "STF, ADI 7265; CPC 1022.", "EAREsp n. 2.099.111/SP", "Juízo da Décima Segunda Vara Cível de Brasília",
+                     "Vara de Família e de Órfãos e Sucessões de Águas Claras", "aquisição do Toyota Corolla pelo casal", "Relator Ministro Zuleicson Fictoni."):
+            self.assertEqual(R.esconder_em_segredo(fica), fica)
+
+    def test_segredo_numeros_e_placa(self):
+        for texto, sobra in (("acesso aos autos da Petição 6.485, de ofício", "acesso aos autos da Petição [número omitido], de ofício"), ("STF, INQ 3.983, Rel.", "STF, INQ [número omitido], Rel."),
+                             ("agravo (Petição STF n. 0123119/2023)", "agravo (Petição STF n. [número omitido])"), ("veículo, placa ABC1D23, apreendido", "veículo, placa [dado omitido], apreendido"),
+                             ("petição inicial. Art. 5 da Lei 8.038/1990", "petição inicial. Art. 5 da Lei 8.038/1990")):
+            self.assertEqual(R.esconder_em_segredo(texto), sobra)
+            self.assertEqual(R.esconder_em_segredo(sobra), sobra)
+        r = R.sob_segredo(dict(uid="STF-1", tribunal="STF", processo="HC 230.123 AgR", classe="HC", ementa="No HC 230123 e no HC 230.123, negou-se. HC 100.200.", decisao=None), "p")
+        self.assertEqual(r["ementa"], "No HC [número omitido] e no HC [número omitido], negou-se. HC 100.200.")
 
     def test_reaplicar_as_regras_no_segredo(self):
         e = "Agravo regimental. Prisão de Zuleicson Fictoni mantida. Agravo desprovido."
