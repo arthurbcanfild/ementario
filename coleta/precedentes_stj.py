@@ -3,7 +3,7 @@
 Uso: python3 coleta/precedentes_stj.py [saida]   (padrão dados/precedentes/STJ.json)
 Precisa do pdftotext (pacote poppler-utils).
 """
-import csv, datetime, io, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import csv, datetime, io, json, os, re, subprocess, sys, tempfile, time, unicodedata, urllib.error, urllib.request
 
 AGENTE = "ementario-coletor/0.1 (pesquisa publica de jurisprudencia)"
 PACOTE = "https://dadosabertos.web.stj.jus.br/api/3/action/package_show?id=precedentes-qualificados"
@@ -28,19 +28,39 @@ def juntar(s):
     return " ".join((s or "").split())
 
 
+# Quem fica parado enquanto o STJ não decide: "todos" os processos do país, os que já estão na "segunda" instância,
+# só os que chegaram ao "recurso" especial, ou "nenhum". Vazio: o texto oficial não é claro, e a página mostra só ele.
+def suspende(t):
+    t = "".join(c for c in unicodedata.normalize("NFD", juntar(t).lower()) if not unicodedata.combining(c))
+    if not t or re.match(r"apos |em despacho|a (?:primeira|segunda|terceira) secao|a corte especial", t) or "juizados especiais da fazenda" in t:
+        return ""
+    if re.match(r"nao |ha determinacao de nao|determinou-se a comunicacao .{0,120}nao apliquem|considera-se necessaria a manutencao do tramite normal", t):
+        return "nenhum"
+    # "todos os processos nos quais tenha havido a interposição de recurso especial" são só os que já recorreram
+    if re.search(r"(?:n[oa]s? qua(?:l|is)|em que) (?:tenha|haja)[^.]{0,30}(?:interposicao|inteposicao)|processos com recurso especial", t) and "tambem daqueles" not in t:
+        return "recurso"
+    if re.search(r"todos (?:os )?processos|processos pendentes|processos e recursos|dos processos, individuais", t) and not re.search(r"(?:apenas|somente) (?:dos|os) recursos", t):
+        return "segunda" if re.search(r"em curso ja na segunda|perante o tribunal de origem", t) else "todos"
+    return "recurso" if re.search(r"recursos? (?:ordinarios, )?especia", t) else ""
+
+
 def ler_temas(texto):
-    """CSV dos dados abertos -> só temas repetitivos e IACs, sem os cancelados."""
-    saida = []
+    """CSV dos dados abertos -> só temas repetitivos e IACs, sem os cancelados.
+    Desde o fim de 2026 os temas julgados pelo filtro da relevância seguem a mesma numeração, mas vêm sem o tipo preenchido."""
+    saida = {}
     for r in csv.DictReader(io.StringIO(texto)):
-        if r["tipoPrecedente"] not in ("Tema", "IAC") or r["situacao"].startswith("Cancelad"):
+        tipo = r["tipoPrecedente"].strip() or "Tema"
+        if tipo not in ("Tema", "IAC") or r["situacao"].startswith("Cancelad") or not r["numeroPrecedente"].strip().isdigit():
             continue
-        n = int(r["numeroPrecedente"])
-        saida.append({
-            "tipo": r["tipoPrecedente"], "numero": n, "situacao": r["situacao"],
+        n, pendente = int(r["numeroPrecedente"]), not juntar(r["teseFirmada"])
+        saida[(tipo, n)] = ({
+            "tipo": tipo, "numero": n, "situacao": r["situacao"],
             "questao": juntar(r["questaoSubmetidaAJulgamento"]), "tese": juntar(r["teseFirmada"]),
             "afetado": r["dataPrimeiraAfetacao"][:10], "julgado": r["dataJulgamento"][:10], "assuntos": juntar(r["Assuntos"]),
-            "link": TEMA.format(n) if r["tipoPrecedente"] == "Tema" else "https://processo.stj.jus.br/repetitivos/temas_repetitivos/"})
-    return sorted(saida, key=lambda t: (t["tipo"], t["numero"]))
+            "link": TEMA.format(n) if tipo == "Tema" else "https://processo.stj.jus.br/repetitivos/temas_repetitivos/",
+            **({} if r["tipoPrecedente"].strip() else {"relevancia": True}),
+            **({"orgao": r.get("orgaoJulgador", ""), "suspende": suspende(r.get("informacoesComplementares")), "ordem": juntar(r.get("informacoesComplementares"))} if pendente else {})})
+    return [saida[k] for k in sorted(saida)]
 
 
 def ler_sumulas(texto):

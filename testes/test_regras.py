@@ -924,5 +924,29 @@ class IndicesDaCalculadora(unittest.TestCase):
                 arrumar("LEGAL", ruim)
 
 
+class TemasPendentesDoSTJ(unittest.TestCase):
+    def test_quem_fica_parado(self):
+        from precedentes_stj import suspende
+        casos = {
+            "Há determinação de suspensão nacional de todos os processos pendentes, individuais ou coletivos. Ressalvando que não se aplica o sobrestamento às transações.": "todos",
+            "Há determinação de suspensão do processamento de todos os processos que versem sobre a mesma matéria, nos quais tenha havido a interposição de recurso especial.": "recurso",
+            "Há determinação de suspensão dos recursos especiais e agravos em recurso especial em segunda instância e/ou no STJ.": "recurso",
+            "Há determinação de suspensão da tramitação de todos os processos pendentes (art. 1.037, II, do CPC) e que estejam em curso já na segunda instância.": "segunda",
+            "Não aplicação do disposto na parte final do § 1º do art. 1.036 do CPC (suspensão do trâmite dos processos pendentes).": "nenhum",
+            "Há determinação de não suspensão do trâmite dos processos pendentes.": "nenhum",
+            "Após a determinação de suspensão do processamento dos recursos especiais, o Ministro Relator proferiu nova decisão.": "", "": "", None: ""}
+        for t, v in casos.items():
+            self.assertEqual(suspende(t), v, t)
+
+    def test_tema_da_relevancia_vem_sem_tipo(self):
+        from precedentes_stj import ler_temas
+        campos = ["tipoPrecedente", "numeroPrecedente", "situacao", "questaoSubmetidaAJulgamento", "teseFirmada", "dataPrimeiraAfetacao", "dataJulgamento", "Assuntos", "orgaoJulgador", "informacoesComplementares"]
+        linhas = [["", "1475", "Relevância reconhecida", "Questão nova", "", "2026-10-15", "", "", "S1", ""]] * 2 + [["Controvérsia", "7", "Pendente", "x", "", "", "", "", "S1", ""], ["Tema", "5", "Trânsito em Julgado", "y", "Tese", "", "2012-01-01", "", "S2", "Ordem antiga"]]
+        l = ler_temas(";".join(campos).replace(";", ",") + "\n" + "\n".join(",".join(x) for x in linhas))
+        self.assertEqual([(t["numero"], t["tipo"]) for t in l], [(5, "Tema"), (1475, "Tema")])  # repetido entra uma vez; controvérsia, não
+        self.assertTrue(l[1]["relevancia"])
+        self.assertNotIn("ordem", l[0])
+
+
 if __name__ == "__main__":
     unittest.main()

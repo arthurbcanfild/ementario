@@ -3,12 +3,12 @@ import { fonteWeb } from "./fonte_web.js";
 import { CONFIG, RESULTADOS } from "./config.js";
 import { resumoDoTema, citasDe, escRS } from "./resumo.js";
 import { num, dataBr, esc, assuntos, processoBr, frasePlacar } from "./formatar.js";
-import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao, porCento, botoesOrdem, NOMES_QUEM } from "./pecas.js";
+import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao, porCento, botoesOrdem, aDecidir, cortar, NOMES_QUEM } from "./pecas.js";
 import { quadroTribunais, botoesTribunais, padraoDe, emOrdem } from "./comparar.js";
 import { lerEstado, guardarEstado } from "./guardados.js";
 import { destaques } from "./nucleo/busca.js";
 
-const PAGINA = 5, SUMULAS = 4; // o que aparece antes do "ver mais"
+const PAGINA = 5, SUMULAS = 4, PENDENTES = 2; // o que aparece antes do "ver mais"
 const p0 = new URLSearchParams(location.search), slug = (p0.get("t") ?? document.documentElement.dataset.tema ?? /\/tema-([a-z0-9-]+)\.html$/.exec(location.pathname)?.[1] ?? "").replace(/[^a-z0-9-]/g, "");
 let T, porId, visiveis = [], mostrados = 0;
 // `comparar`: os tribunais marcados, que valem para a página toda. `tribunal`: um só, pelo botão "Ver os acórdãos do…"
@@ -136,10 +136,11 @@ function desenharLista(zerar = true) {
 }
 
 function desenharOficial() {
-  const texto = (x) => { const v = x.texto.length > 380 ? x.texto.slice(0, 260).replace(/\s+\S*$/, "") : ""; return v ? `${esc(v)} … <details class="resto"><summary>Ler o texto inteiro</summary>${esc(x.texto)}</details>` : esc(x.texto); };
-  const li = (x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<div>${x.falta ? "Questão: " : x.semTese ? "<b>Ainda sem tese fixada.</b> Questão em análise: " : ""}${texto(x)}</div></li>`;
-  $("oficial").innerHTML = `<h2>${doTST() ? "Súmulas, orientações e temas do STF e do TST" : "Súmulas e temas do STF e do STJ"}</h2>` + (T.precedentes.length ? `<ul class="oficiais">${T.precedentes.slice(0, SUMULAS).map(li).join("")}</ul>${T.precedentes.length > SUMULAS ? `<details class="dobra"><summary>Ver mais ${T.precedentes.length - SUMULAS}</summary><ul class="oficiais">${T.precedentes.slice(SUMULAS).map(li).join("")}</ul></details>` : ""}
-    <p class="nota">Fontes: ${doTST() ? "pesquisa de jurisprudência do TST (súmulas e orientações) e Banco Nacional de Precedentes do CNJ (temas do STF e do TST)" : "Superior Tribunal de Justiça e Banco Nacional de Precedentes do CNJ (textos do STF)"}, listas de ${dataBr(T.precedentesEm)}.</p>` : `<p>Não encontramos súmula ou tema do STF ou do ${doTST() ? "TST" : "STJ"} sobre este assunto.</p>`);
+  const li = (x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<div>${x.falta ? "Questão: " : ""}${cortar(x.texto)}</div></li>`;
+  const [pendentes, l] = [T.precedentes.filter((x) => x.semTese && !x.falta).sort((a, b) => ((a.desde ?? "") < (b.desde ?? "") ? 1 : -1)), T.precedentes.filter((x) => !x.semTese || x.falta)], casa = doTST() ? "TST" : "STJ";
+  $("oficial").innerHTML = (pendentes.length ? `<h2>O que ainda vai ser decidido</h2><p class="nota">${pendentes.length === 1 ? "Esta questão já foi escolhida e a resposta" : "Estas questões já foram escolhidas e a resposta de cada uma"} vai valer para os casos iguais em todo o país. <a href="a-decidir.html">Ver a lista completa</a></p><ul class="oficiais">${pendentes.slice(0, PENDENTES).map(aDecidir).join("")}</ul>${pendentes.length > PENDENTES ? `<details class="dobra"><summary>Ver mais ${pendentes.length - PENDENTES}</summary><ul class="oficiais">${pendentes.slice(PENDENTES).map(aDecidir).join("")}</ul></details>` : ""}` : "") +
+    `<h2>${doTST() ? "Súmulas, orientações e temas do STF e do TST" : "Súmulas e temas do STF e do STJ"}</h2>` + (l.length ? `<ul class="oficiais">${l.slice(0, SUMULAS).map(li).join("")}</ul>${l.length > SUMULAS ? `<details class="dobra"><summary>Ver mais ${l.length - SUMULAS}</summary><ul class="oficiais">${l.slice(SUMULAS).map(li).join("")}</ul></details>` : ""}` : `<p>Não encontramos súmula ou tema já decidido do STF ou do ${casa} sobre este assunto.</p>`) +
+    (T.precedentes.length ? `<p class="nota">Fontes: ${doTST() ? "pesquisa de jurisprudência do TST (súmulas e orientações) e Banco Nacional de Precedentes do CNJ (temas do STF e do TST)" : "Superior Tribunal de Justiça e Banco Nacional de Precedentes do CNJ (textos do STF)"}, listas de ${dataBr(T.precedentesEm)}.</p>` : "");
 }
 
 // O que não é decisão de tribunal fica à parte e dobrado: ajuda a argumentar, mas não obriga o juiz.
