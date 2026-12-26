@@ -1,0 +1,20 @@
+name: Coleta do TJBA
+# Uma base por ano, um pedido por vez: o site corta a conexão quando recebe pedidos juntos. Cada execução continua de onde a anterior parou.
+on:
+  schedule: [{ cron: "22 22 * * 0" }]   # domingo, 19h22 em Brasília, antes de o site ser montado
+  workflow_dispatch:
+  push:
+    branches: [claude/cool-goldberg-vafaz7]
+    paths: [.github/workflows/coleta-tjba.yml]
+permissions:
+  contents: write
+concurrency: { group: coleta-TJBA, cancel-in-progress: false }
+jobs:
+  tjba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q testes/test_regras.py
+      - run: coleta/coletar.sh TJBA tjba.py por-ano

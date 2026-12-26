@@ -94,10 +94,13 @@ def rodar(sigla, ler_semana, converter, marca="", desde="", por_ano=False, filas
         seg -= timedelta(7)
     fim, aviso, lendo = _INICIO + a.horas * 3600, None, {}  # o limite vale para o programa todo, mesmo com duas leituras
     with ThreadPoolExecutor(filas) as grupo:
-        while semanas or lendo:
+        def encher():
             while semanas and not aviso and time.time() < fim and len(lendo) < max(1, filas - len(_falhas)):
                 seg = semanas.pop(0)
                 lendo[grupo.submit(ler_semana, max(seg, corte), min(seg + timedelta(6), ate))] = seg
+
+        while semanas or lendo:
+            encher()
             if not lendo:
                 break
             for f in wait(lendo, return_when=FIRST_COMPLETED).done:
@@ -108,6 +111,7 @@ def rodar(sigla, ler_semana, converter, marca="", desde="", por_ano=False, filas
                     aviso = aviso or str(e)
                     _parou.set()
                     continue
+                encher()  # o site responde à próxima semana enquanto esta é gravada
                 gravar_semana(con, marca, seg, total, itens, converter)
     n = con.execute("SELECT count(*) FROM acordaos").fetchone()[0]
     faltou = con.execute("SELECT 1 FROM fora WHERE motivo='não vieram' AND chave LIKE ?", (marca + "/%",)).fetchone()

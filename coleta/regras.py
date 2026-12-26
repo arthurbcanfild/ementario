@@ -9,15 +9,22 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 8  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
+ESCONDE = 9  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
             "Processo civil", "Não identificada")
 
 
+_ACENTOS = re.compile("[\u0300-\u036f]+")
+_OUTRO_ALFABETO = re.compile("[\u0483-\u1fff\u20d0-\u20ff\u2c00-\U0010ffff]")
+
+
 def sem_acento(s):
-    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+    if s.isascii():
+        return s
+    s = _ACENTOS.sub("", unicodedata.normalize("NFD", s))
+    return "".join(c for c in s if unicodedata.category(c) != "Mn") if _OUTRO_ALFABETO.search(s) else s
 
 
 def juntar(s):
@@ -521,6 +528,45 @@ def _esconder_pessoa_sobrenome(t):
     return _SOBRENOME_PESSOA.sub(troca, t)
 
 
+_PAPEL_SOBRENOME = re.compile(_PAPEL_SO.replace("(?:cor)?r[ée]us?", "(?:cor)?r[ée](?:us?|s)?").replace("|\\[nome omitido\\](?:,| e))", ")") + r",? (?:(?i:d[ae] )?(?i:sra?\.?|senhora?) )?(?=[A-ZÀ-Ý])")
+
+
+def _antes_de_sobrenome(resto):
+    """"PAES" é nome em "PAES DA SILVA"."""
+    m = re.match(r" (?:(?i:d[aeo]s?) )?([A-ZÀ-Ý][A-Za-zÀ-ÿ]+)", resto)
+    return bool(m) and sem_acento(m[1]).lower() in _SOBRENOMES
+
+
+def _esconder_por_sobrenome(t):
+    """"VÍTIMA EDIVALNA FICTA DE SOUSA": depois do papel, prenome fora da lista conta se vier com um sobrenome conhecido."""
+    saida, ult, nomes = [], 0, set()
+    for m in _PAPEL_SOBRENOME.finditer(t):
+        if m.end() < ult:
+            continue
+        palavras, fim, tem = re.finditer(r"[A-Za-zÀ-ÿ'’-]+", t[m.end():m.end() + 90]), m.end(), False
+        for i, p in enumerate(palavras):
+            w, simples = p[0], sem_acento(p[0]).lower()
+            if m.end() + p.start() > fim + 1:
+                break  # pontuação no meio: acabou o nome
+            if i and simples in ("de", "da", "do", "dos", "das"):
+                prox = re.match(r" ([A-Za-zÀ-ÿ]+)", t[m.end() + p.end():])
+                if not prox or not prox[1][0].isupper() or sem_acento(prox[1]).lower() not in _SOBRENOMES and not _raro(prox[1]):
+                    break
+                fim = m.end() + p.end()
+                continue
+            if not w[0].isupper() or len(w) < 3 or simples not in _SOBRENOMES | _PRENOMES and not _raro(w) and not (i and _antes_de_sobrenome(t[m.end() + p.end():])) or not i and simples in _SOBRENOMES and simples in _COMUNS:
+                break
+            tem, fim = tem or i > 0 and simples in _SOBRENOMES, m.end() + p.end()
+        if tem and not _EMPRESA.search(t[m.end():fim]) and not re.match(r"\s*(?:&|(?:LTDA|S\.?/?A|EIRELI|ME|EPP|ADVOGAD\w+|ADVOCACIA|COM[ÉE]RCIO|IND[ÚU]STRIA)\b)", t[fim:], re.I):
+            saida += [t[ult:m.end()], "[nome omitido]"]
+            ult = fim
+            nomes.add(t[m.end():fim])
+    t = "".join(saida) + t[ult:] if saida else t
+    for n in sorted(nomes, key=len, reverse=True):  # o mesmo nome, mais adiante, sem o papel ao lado
+        t = re.sub(r"(?i)(?<![\wÀ-ÿ])" + re.escape(n) + r"(?![\wÀ-ÿ])", "[nome omitido]", t)
+    return t
+
+
 def esconder_pessoas(texto):
     """Troca nomes de partes por [nome omitido] e apaga documentos e contatos."""
     if not texto:
@@ -554,6 +600,7 @@ def esconder_pessoas(texto):
         if novo == t:
             break
         t = novo
+    t = _esconder_por_sobrenome(t)
     t = _SOBRA_ANTES.sub(lambda m: m.group(0) if _NAO_NOME.search(m.group(2)) else m.group(1) + "[nome omitido]", t)
     t = _esconder_iniciais(_esconder_livres(_esconder_soltos(t)))
     return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t)
