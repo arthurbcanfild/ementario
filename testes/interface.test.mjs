@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, desfecho } from "../site/pecas.js";
 import { sugerir, temaDaPesquisa, filtrarTemas } from "../site/sugestoes.js";
+import { prepararAssuntos, assuntosDoTrecho, temasDoTrecho } from "../site/trecho.js";
 
 const semHtml = (h) => h.replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, x) => String.fromCharCode(x));
 
@@ -49,4 +50,15 @@ test("cartão do tema: diz o que foi negado e de quem era o pedido, sem percentu
   const t = { total: 1000, placar: { negou: 800, aceitou: 200 }, nomes: { reu: "Banco" }, quem: { autor: { total: 12, negou: 6 }, reu: { total: 300, negou: 150 } } };
   assert.equal(semHtml(desfecho(t)), "1.000 acórdãos. 80% negaram o recurso ou pedido.Banco: 300 pedidos identificados, 50% negados");
   assert.equal(semHtml(desfecho({ total: 2, placar: { aceitou: 2 } })), "2 acórdãos.");
+});
+
+test("trecho colado: acha os assuntos escritos nele, sem repetir a mesma ideia, e aponta o tema pronto", () => {
+  const por = prepararAssuntos([["tráfico de drogas", 18000], ["tráfico privilegiado", 1500], ["reconhecimento do tráfico privilegiado", 85], ["violação de domicílio", 640], ["danos morais", 8000], ["busca domiciliar", 580], ["nulidade absoluta", 90]]);
+  const t = "Os policiais entraram na casa sem mandado, em clara violação do domicílio. Pede-se, ainda, o reconhecimento do tráfico privilegiado.", l = assuntosDoTrecho(t, por).map((a) => a.texto);
+  assert.ok(l.includes("violação de domicílio")); assert.equal(l.filter((x) => /privilegiado/.test(x)).length, 1);
+  assert.ok(!l.includes("danos morais") && !l.includes("busca domiciliar"));
+  assert.deepEqual(assuntosDoTrecho("Fui ao mercado comprar pão e café.", por), []);
+  assert.deepEqual(assuntosDoTrecho("violação " + "outra coisa qualquer aqui ".repeat(5) + "domicílio", por).map((a) => a.texto), []);
+  const temas = [{ titulo: "Tráfico privilegiado", pesquisa: "tráfico privilegiado" }, { titulo: "Partilha de bens no divórcio", pesquisa: "partilha de bens divórcio" }];
+  assert.deepEqual(temasDoTrecho(t, temas, por).map((x) => x.titulo), ["Tráfico privilegiado"]);
 });

@@ -58,7 +58,9 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; text-wrap: balance; }
 .capa .exemplos { margin: .9rem 0 0; font-size: .9375rem; max-width: 44rem; }
 .exemplos a { color: var(--tinta); margin-right: 1rem; display: inline-block; padding: .3rem 0; }
 .com-busca .capa { padding: .9rem 0; }
-.com-busca .capa h1, .com-busca .exemplos { display: none; }
+.com-busca .capa h1, .com-busca .exemplos, .com-busca .abrir-trecho { display: none; }
+.abrir-trecho { margin: .5rem 0 0; min-height: 2.75rem; padding: .45rem .95rem; border: 1.5px solid var(--tinta); border-radius: .3rem; background: none; color: var(--tinta); font-weight: 600; font-size: .9375rem; }
+.abrir-trecho:hover { background: var(--papel); }
 
 main.largura { padding-top: 1.5rem; padding-bottom: 3.5rem; }
 .aviso { background: var(--mesa); padding: .7rem .9rem; margin: 0 0 1rem; max-width: 46rem; }
@@ -77,6 +79,15 @@ main.largura { padding-top: 1.5rem; padding-bottom: 3.5rem; }
 .tema-pronto { display: block; background: var(--capa); color: var(--tinta); text-decoration: none; padding: .75rem 1rem .8rem; margin: .6rem 0 1.4rem; border-radius: 0 .5rem .5rem .5rem; line-height: 1.4; }
 .tema-pronto b { display: block; font: 700 1.0625rem/1.3 var(--titulo); }
 .tema-pronto span { font-size: .9375rem; }
+
+/* ---------- pesquisar por um trecho */
+.rotulo { display: block; font-weight: 600; margin-bottom: .45rem; }
+#trecho { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: var(--papel); border: 2px solid var(--tinta); border-radius: .4rem; padding: .65rem .75rem; resize: vertical; }
+#achadosTrecho h3 { margin: 1.3rem 0 0; font-size: 1.125rem; } #achadosTrecho .nota { margin-top: .2rem; }
+.assuntos { display: flex; flex-wrap: wrap; gap: .45rem; margin: .7rem 0 1.2rem; }
+.assuntos button { min-height: 2.75rem; padding: .4rem .85rem; border: 1.5px solid var(--tinta); border-radius: .3rem; background: var(--papel); color: var(--tinta); font-size: .9375rem; font-weight: 600; text-align: left; }
+.assuntos button[aria-pressed=true] { background: var(--tinta); color: #fff; }
+.botao:disabled { background: var(--mesa); border-color: var(--linha); color: var(--suave); cursor: default; }
 
 /* ---------- placar e pilhas */
 .placar h2 { font-size: 1.4375rem; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 .5rem; }

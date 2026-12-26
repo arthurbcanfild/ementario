@@ -35,6 +35,16 @@ test("expressão exata exige as palavras juntas", async () => {
   assert.equal((await busca('"guarda compartilhada"', { tribunais: ["STJ"] })).total, 1);
   assert.equal((await busca("guarda compartilhada", { tribunais: ["STJ"] })).docs[0].uid, "STJ-0");
 });
+test("OU soma duas pesquisas, só em maiúsculas e fora das aspas", async () => {
+  const so = { tribunais: ["STJ"] }, ids = async (q) => (await busca(q, so)).docs.map((d) => d.uid).sort();
+  const a = await ids('"guarda compartilhada"'), c = await ids('"auxílio-doença"'), soma = await ids('"guarda compartilhada" OU "auxílio-doença"');
+  assert.deepEqual(soma, [...new Set([...a, ...c])].sort()); assert.ok(a.length && c.length);
+  assert.deepEqual(await ids('guarda compartilhada OU xilofone'), await ids("guarda compartilhada"));
+  assert.deepEqual(await ids('OU guarda compartilhada OU'), await ids("guarda compartilhada"));
+  assert.ok(!(await ids('"guarda compartilhada" OU "auxílio-doença" -guarda')).includes(a[0]));
+  assert.equal(interpretar("dano moral ou material").lados, 1); assert.equal(interpretar('"dano moral OU material"').lados, 1);
+  assert.equal(interpretar("dano moral OU dano material").lados, 2);
+});
 test("sinônimos encontram o nome novo do benefício; aspas não", async () => {
   assert.equal((await busca("auxílio-doença", { tribunais: ["STJ"] })).total, 2);
   assert.equal((await busca('"auxílio-doença"', { tribunais: ["STJ"] })).total, 1);
