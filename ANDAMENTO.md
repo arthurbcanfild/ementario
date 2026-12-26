@@ -15,9 +15,9 @@ Atualizado em 26/12/2026.
 
 ## Depende de uma pessoa
 1. ~~Tornar o repositório público~~: feito em 26/12/2026.
-2. **Publicar.** O Pages já está ligado. O site sai quando o contato do item 4 entrar na `main`; sem ele, a coleta semanal monta o site e não publica.
+2. **Publicar.** O Pages já está ligado e o contato está preenchido. O site entra no ar quando o pedido de alterações 2 for juntado à `main`.
 3. ~~Juntar o primeiro pedido de alterações na `main`~~: feito em 26/12/2026. O agendamento semanal já vale.
-4. **Contato para pedidos de remoção,** em `site/config.js`. Não usar issues, que são públicas.
+4. ~~Contato para pedidos de remoção~~: preenchido em `site/config.js`.
 5. **Nome do site.** "Ementário" é provisório.
 6. **Enviar o pedido ao TJSC** pelos acórdãos posteriores a 08/10/2025: texto em [docs/pedido-ao-tjsc.md](docs/pedido-ao-tjsc.md).
 
