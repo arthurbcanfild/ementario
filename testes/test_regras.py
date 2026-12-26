@@ -357,12 +357,27 @@ class Superiores(unittest.TestCase):
                 ("conduta do Governador do Distrito Federal, ZULEICSON FICTONI. 2. Manutenção da prisão.", "conduta do Governador do Distrito Federal, [nome omitido]. 2. Manutenção da prisão."),
                 ("a prisão temporária de felipe fictoni vorlando em prisão preventiva", "a prisão temporária de [nome omitido] em prisão preventiva"),
                 ("denúncia contra RAMOS [nome omitido], [nome omitido] da Silva e [nome omitido] (Pastor Zuleicson)", "denúncia contra [nome omitido], [nome omitido] e [nome omitido] ([nome omitido])"),
+                ("contra [nome omitido] SILVESTRE DE [nome omitido], pela", "contra [nome omitido], pela"),
                 ("participação de ZULEICSON FICTONIem organização criminosa", "participação de [nome omitido] em organização criminosa")):
             self.assertEqual(h(texto), sobra)
             self.assertEqual(h(sobra), sobra)
         fica = "Rel. Min. Teori Zavascki, Segunda Turma. Voto do Ministro Gilmar Mendes. Poder Judiciário do Rio de Janeiro. DISCURSO DE ÓDIO. [nome omitido] (Deputado Federal)"
         self.assertEqual(h(fica), fica)
         self.assertEqual(h("interposto por Klebérson [parte]", "[parte]"), "interposto por [parte]")
+
+    def test_segredo_mantem_o_que_nao_e_nome(self):
+        for fica in ("Rel. Des. Fulano, Segunda Turma Cível, julgado em 1º/2/2024.", "Aplica-se a Lei Maria da Penha. MARIA DA PENHA.", "STF, ADI 7265; CPC 1022.", "EAREsp n. 2.099.111/SP", "Juízo da Décima Segunda Vara Cível de Brasília",
+                     "Vara de Família e de Órfãos e Sucessões de Águas Claras", "aquisição do Toyota Corolla pelo casal", "Relator Ministro Zuleicson Fictoni."):
+            self.assertEqual(R.esconder_em_segredo(fica), fica)
+
+    def test_segredo_numeros_e_placa(self):
+        for texto, sobra in (("acesso aos autos da Petição 6.485, de ofício", "acesso aos autos da Petição [número omitido], de ofício"), ("STF, INQ 3.983, Rel.", "STF, INQ [número omitido], Rel."),
+                             ("agravo (Petição STF n. 0123119/2023)", "agravo (Petição STF n. [número omitido])"), ("veículo, placa ABC1D23, apreendido", "veículo, placa [dado omitido], apreendido"),
+                             ("petição inicial. Art. 5 da Lei 8.038/1990", "petição inicial. Art. 5 da Lei 8.038/1990")):
+            self.assertEqual(R.esconder_em_segredo(texto), sobra)
+            self.assertEqual(R.esconder_em_segredo(sobra), sobra)
+        r = R.sob_segredo(dict(uid="STF-1", tribunal="STF", processo="HC 230.123 AgR", classe="HC", ementa="No HC 230123 e no HC 230.123, negou-se. HC 100.200.", decisao=None), "p")
+        self.assertEqual(r["ementa"], "No HC [número omitido] e no HC [número omitido], negou-se. HC 100.200.")
 
     def test_reaplicar_as_regras_no_segredo(self):
         e = "Agravo regimental. Prisão de Zuleicson Fictoni mantida. Agravo desprovido."

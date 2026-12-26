@@ -1,5 +1,5 @@
 name: Coleta do STF
-# O site do STF só responde a um navegador; o trawl abre um, só para esta máquina.
+# O site do STF só responde a um navegador; o trawl abre um, só para esta máquina. Reler os cinco anos leva cerca de 15 minutos.
 on:
   schedule: [{ cron: "37 0 * * 1" }]   # domingo, 21h37 em Brasília, antes de o site ser montado
   workflow_dispatch:
