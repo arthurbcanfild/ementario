@@ -586,6 +586,9 @@ _S_JULGADOR = re.compile(r"(?i)\b(?:min(?:istr[oa]s?)?|rel(?:ator[a]?)?|des(?:em
 _S_ANTES = re.compile(r"(?<![\wÀ-ÿ.])([A-ZÀ-Ü][A-Za-zÀ-ÿ]{2,}) (?:(?i:d[aeo]s?) )?\[nome omitido\]")
 _S_DEPOIS = re.compile(r"\[nome omitido\] (?:(?i:d[aeo]s?) )?([A-ZÀ-Ü][A-Za-zÀ-ÿ]{2,})(?![\wÀ-ÿ])")
 _S_ENTRE = re.compile(r"\[nome omitido\] ([A-ZÀ-Ü][A-Za-zÀ-ÿ]{2,}) (?i:d[aeo]s?) \[nome omitido\]")  # prenome que também é palavra, entre dois pedaços
+_S_LISTA_ANTES = re.compile(r"(?<![\wÀ-ÿ.])([A-ZÀ-Ü][A-Za-zÀ-ÿ]{2,})((?:, e| [eE]|,|/) ?)(?=\[nome omitido\])")
+_S_LISTA_DEPOIS = re.compile(r"(\[nome omitido\](?:, e| [eE]|,|/) ?)([A-ZÀ-Ü][A-Za-zÀ-ÿ]{2,})(?=[,;)\]/]| [eE] |\. )")
+_S_SOZINHO = re.compile(r"\(([A-ZÀ-Ü][A-Za-zÀ-ÿ]{2,})\)")
 _S_APELIDO = re.compile(r"(\[nome omitido\] ?\()([A-ZÀ-Ü][^()\[\]]{2,40})(?=\))")
 
 
@@ -660,6 +663,23 @@ def esconder_em_segredo(t, marca="[nome omitido]"):
     resto = lambda p: _forte(p) or sem_acento(p).lower() in _SOBRENOMES | _PRENOMES
     t = _S_ANTES.sub(lambda m: "[nome omitido]" if resto(m[1]) else m[0], t)
     t = _S_DEPOIS.sub(lambda m: "[nome omitido]" if resto(m[1]) else m[0], t)
+    vizinho = lambda p: resto(p) and not _NAO_NOME.fullmatch(p) and not _S_FICA.fullmatch(p) and (p.isupper() or sem_acento(p).lower() in _PRENOMES)
+    soltos = set()
+
+    def da_lista(p):
+        if vizinho(p):
+            soltos.add(p)
+            return True
+    while True:  # prenomes soltos em lista: "(ANDERSON, ANGELA, [nome omitido])"
+        novo = _S_LISTA_ANTES.sub(lambda m: "[nome omitido]" + m[2] if da_lista(m[1]) else m[0], t)
+        novo = _S_LISTA_DEPOIS.sub(lambda m: m[1] + "[nome omitido]" if da_lista(m[2]) else m[0], novo)
+        for p in soltos:  # e o mesmo prenome sozinho adiante
+            if len(p) > 3 and _forte(p) and sem_acento(p).lower() not in dos_julgadores:
+                novo = re.sub(r"(?<![\wÀ-ÿ])" + p + r"(?![\wÀ-ÿ])", "[nome omitido]", novo)
+        if novo == t:
+            break
+        t = novo
+    t = _S_SOZINHO.sub(lambda m: "([nome omitido])" if sem_acento(m[1]).lower() in _PRENOMES and vizinho(m[1]) else m[0], t)
     t = _S_ENTRE.sub(lambda m: m[0] if _NAO_NOME.fullmatch(m[1]) or _S_FICA.fullmatch(m[1]) else "[nome omitido]", t)
     return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t).replace("[nome omitido]", marca)
 
