@@ -1,17 +1,21 @@
+import contextlib
+import io
 import os
 import sys
 import unittest
+from datetime import date
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "coleta"))
-import io
-
 import informativos_tjsc as I
 import regras as R
 import regras_tj as J
 import reler_tjsc
 import tjsc
+import base
+import coletor
+import repetidos_tjsc
 import trf4
-import stf
 import superiores
 import tst
 from leitor_json import objetos
@@ -217,26 +221,6 @@ class Trf4(unittest.TestCase):
 
 
 class Superiores(unittest.TestCase):
-    PARTES = "PACTE.(S)  : JOÃO DA SILVA TESTE \nADV.(A/S)  : MARIA ADVOGADA (1/SC)\nCOATOR(A/S)(ES) : SUPERIOR TRIBUNAL DE JUSTIÇA"
-
-    def stf(self, **k):
-        return stf.converter({"id": "sjur1", "titulo": "HC 1 AgR", "processo_classe_processual_unificada_classe_sigla": "HC", "relator_processo_nome": "EDSON FACHIN (Presidente)",
-                              "julgamento_data": "2026-01-02", "orgao_julgador": "Primeira Turma", "ementa_texto": "Ementa: Direito penal. Habeas corpus de João da Silva Teste. Tráfico de drogas.",
-                              "acordao_ata": "A Turma, por unanimidade, negou provimento ao agravo regimental, nos termos do voto do Relator. Falou a Dra. Maria Advogada. Primeira Turma, Sessão Virtual.",
-                              "partes_lista_texto": self.PARTES, **k})
-
-    def test_stf(self):
-        r, _ = self.stf()
-        self.assertNotIn("Silva", r["ementa"])
-        self.assertNotIn("Advogada", r["decisao"])
-        self.assertEqual((r["relator"], r["materia"], r["resultado"], r["orgao"]), ("Edson Fachin", "Criminal", "negou", "Primeira Turma"))
-
-    def test_stf_sigilo(self):
-        self.assertEqual(self.stf(partes_lista_texto="PACTE.(S) : SOB SIGILO"), (None, "segredo"))
-
-    def test_stf_partes_publicas(self):
-        self.assertEqual(stf.pessoas("AGTE.(S) : ESTADO DE SANTA CATARINA\nAGDO.(A/S) : FULANO DE TAL E OUTRO(A/S)"), {"FULANO DE TAL"})
-
     def test_tst(self):
         r, _ = tst.converter({"id": "a", "numFormatado": "Ag-ROT - 0000001-02.2025.5.12.0000", "dtaJulgamento": "2026-01-02", "ementa": "RECURSO ORDINÁRIO. AÇÃO RESCISÓRIA. PROVA NOVA.",
                               "nomRelatorSemTratamento": "MORGANA DE ALMEIDA", "orgaoJudicante": {"descricao": "SDI-2"}, "codCPFSignatario": "11122233344",
@@ -248,6 +232,44 @@ class Superiores(unittest.TestCase):
         self.assertEqual(trf4.competencia("1ª Turma - CRIMINAL", "Apelação", "TRF6"), ("Criminal",))
         self.assertNotEqual(trf4.competencia("7ª TURMA ESPECIALIZADA", "Apelação Cível", "TRF2"), ("Criminal",))
         self.assertEqual(trf4.competencia("7ª Turma", "Apelação"), ("Criminal",))
+
+
+class Coletor(unittest.TestCase):
+    def registro(self, uid, julgado="2025-10-20", processo="Apelação 5000001-02.2025.8.24.0001"):
+        r = dict.fromkeys(base.CAMPOS, "x")
+        return {**r, "uid": uid, "chave": uid, "tribunal": "TJSC", "processo": processo, "julgado": julgado}
+
+    def rodar(self, con, marca, ler, *args):
+        with mock.patch.object(base, "abrir", return_value=con), mock.patch.object(sys, "argv", ["x", *args]), contextlib.redirect_stdout(io.StringIO()):
+            return coletor.rodar("TST", ler, lambda b: (self.registro(b), None), marca=marca, por_ano=True)
+
+    def test_marca_nova_le_tudo_de_novo(self):
+        con, lidas = base.abrir(":memory:"), []
+        ano = str(date.today().year - 1)
+        def ler(ini, fim):
+            lidas.append((ini, fim))
+            return 1, [f"TST-{ini}"]
+        self.assertEqual(self.rodar(con, "tst", ler, "--ano", ano), 4)
+        self.assertEqual((str(min(lidas)[0]), str(max(lidas)[1])), (f"{ano}-01-01", f"{ano}-12-31"))
+        primeira = len(lidas)
+        self.rodar(con, "tst", ler, "--ano", ano)
+        self.assertLess(len(lidas) - primeira, 12)     # só as semanas recentes
+        antes = len(lidas)
+        self.rodar(con, "tst-todos", ler, "--ano", ano)
+        self.assertEqual(len(lidas) - antes, primeira)
+
+    def test_semana_incompleta_nao_conta(self):
+        con = base.abrir(":memory:")
+        self.assertEqual(self.rodar(con, "tst", lambda i, f: (100, [f"TST-{i}"]), "--ano", str(date.today().year - 1)), 0)
+        self.assertEqual(con.execute("SELECT count(*) FROM arquivos").fetchone()[0], 0)
+
+    def test_repetido_do_informativo(self):
+        con = base.abrir(":memory:")
+        for u, j in (("TJSC-1", "2025-10-20"), ("TJSC-2", "2025-11-20")):
+            base.gravar(con, self.registro(u, j))
+        self.assertEqual(repetidos_tjsc.tirar(con, [("Apelação Cível 5000001-02.2025.8.24.0001", "2025-10-20")]), 1)
+        self.assertFalse(base.gravar(con, self.registro("TJSC-1")))
+        self.assertEqual([r[0] for r in con.execute("SELECT uid FROM acordaos")], ["TJSC-2"])
 
 
 class Relator(unittest.TestCase):

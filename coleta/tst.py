@@ -1,12 +1,10 @@
 """Coleta os acórdãos do TST na pesquisa pública de jurisprudência, com retomada.
 
-O tribunal inteiro (cerca de 743 mil em cinco anos) não cabe na hospedagem gratuita. Entram os
-órgãos que uniformizam o entendimento das turmas: as duas subseções de dissídios individuais,
-a seção de dissídios coletivos e o Tribunal Pleno.
+São cerca de 743 mil acórdãos em cinco anos; por isso, uma base por ano (TST-2026).
 
 Um pedido por vez, com pausa. Cada semana é conferida com o total que o site informa.
 
-Uso: python3 coleta/tst.py [--horas 5] [--semana AAAA-MM-DD] [--base arquivo]
+Uso: python3 coleta/tst.py --ano 2026 [--horas 5] [--semana AAAA-MM-DD] [--base arquivo]
 """
 import json
 import re
@@ -25,9 +23,9 @@ from tjsc import Parar
 
 API = "https://jurisprudencia-backend.tst.jus.br/rest/pesquisa-textual"
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
-ORGAOS = [53, 58, 47, 360]  # SDI-1, SDI-2, SDC e Pleno
+ORGAOS = [69, 74, 79, 84, 89, 516, 517, 518, 53, 58, 519, 47, 360, 41, 364, 405]  # todos os da lista do site
 PAUSA = 2
-POR_PAGINA = 100
+POR_PAGINA = 500
 
 
 def pedir(ini, fim, de, orgaos):
@@ -53,7 +51,7 @@ def pedir(ini, fim, de, orgaos):
 
 def ler_semana(ini, fim):
     """Entre uma página e outra o site muda a ordem dos empates, repete uns e pula outros: lê de novo até completar."""
-    total, itens = ler(ini, fim, ORGAOS, {})
+    total, itens = ler(ini, fim, [], {})
     for orgao in ORGAOS * 2:
         if len(itens) >= total:
             break
@@ -94,4 +92,4 @@ def converter(r):
 
 
 if __name__ == "__main__":
-    sys.exit(coletor.rodar("TST", ler_semana, converter))
+    sys.exit(coletor.rodar("TST", ler_semana, converter, marca="tst-todos", por_ano=True))

@@ -1,17 +1,15 @@
-"""Coleta os acórdãos do TRF4 vindos de Santa Catarina na pesquisa pública, com retomada.
+"""Coleta os acórdãos do TRF4 na pesquisa pública, com retomada.
 
-A pesquisa do tribunal é aberta e não usa captcha. O TRF4 inteiro não cabe na hospedagem
-gratuita, por isso entram só os processos de um estado. Vai da semana mais recente para a
-mais antiga; cada semana completa fica anotada, então uma nova execução continua de onde
-parou. As semanas recentes são lidas de novo, porque o tribunal publica com atraso.
+Lê a 4ª Região inteira. São cerca de 160 mil acórdãos por ano; por isso, uma base por ano (TRF4-2026).
 
 O site responde ora de uma cópia do banco, ora de outra, e cada uma põe os acórdãos do mesmo
 dia em ordem diferente: passar de página repete uns e pula outros. Por isso o pedido é dividido
 pelos filtros do próprio site (órgão, relator, classe, assunto) até caber em uma página só.
 
 Faz um pedido por vez. Se o site recusa ou pede verificação, para tudo na hora.
+O laço por semana está em coleta/coletor.py; trf2.py, trf6.py e tjsc_novo.py usam este leitor.
 
-Uso: python3 coleta/trf4.py [--horas 5] [--semana AAAA-MM-DD] [--base arquivo]
+Uso: python3 coleta/trf4.py --ano 2026 [--horas 5] [--semana AAAA-MM-DD] [--base arquivo]
 """
 import html
 import http.cookiejar
@@ -29,12 +27,12 @@ import regras_tj
 import tjsc
 from tjsc import Parar
 
-# Tribunais que usam a mesma pesquisa (eproc): endereço, estado (None: todos) e órgãos que só julgam crimes
+# Tribunais que usam a mesma pesquisa (eproc): endereço e órgãos que só julgam crimes
 FONTES = {
-    "TRF4": ("https://jurisprudencia.trf4.jus.br/eproc2trf4/", "SC", r"(?:7|8)ª Turma|4ª Se[çc][ãa]o"),
-    "TRF2": ("https://eproc.trf2.jus.br/eproc/", "ES", None),
-    "TRF6": ("https://eproc2g.trf6.jus.br/eproc/", None, r".*CRIMINAL"),
-    "TJSC": ("https://eprocwebcon.tjsc.jus.br/consulta2g/", None, None),
+    "TRF4": ("https://jurisprudencia.trf4.jus.br/eproc2trf4/", r"(?:7|8)ª Turma|4ª Se[çc][ãa]o"),
+    "TRF2": ("https://eproc.trf2.jus.br/eproc/", None),
+    "TRF6": ("https://eproc2g.trf6.jus.br/eproc/", r".*CRIMINAL"),
+    "TJSC": ("https://eprocwebcon.tjsc.jus.br/consulta2g/", None),
 }
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
 PAUSA = 2            # segundos entre uma resposta e o próximo pedido
@@ -45,8 +43,8 @@ _FORA_CRIMINAL = ("Tributário", "Administrativo", "Previdenciário", "Ambiental
 
 def configurar(sigla):
     """Escolhe o tribunal que as funções deste arquivo vão ler."""
-    global SIGLA, URL, ESTADO
-    SIGLA, (endereco, ESTADO, _) = sigla, FONTES[sigla]
+    global SIGLA, URL
+    SIGLA, endereco = sigla, FONTES[sigla][0]
     URL = endereco + "externo_controlador.php?acao=jurisprudencia@jurisprudencia/"
 
 
@@ -64,7 +62,7 @@ def pedir(acesso, ini, fim, filtros=(), pagina=1):
     corpo = urllib.parse.urlencode([
         ("txtPesquisa", ""), ("rdoCampo", "E"), ("selOrigem[]", "1"), ("selTipoDocumento[]", "1"),
         ("dtDecisaoInicio", i), ("dtDecisaoFim", f), ("hdnDecisaoInicio", i), ("hdnDecisaoFim", f),
-        *([("ckbFiltrosig_uf[]", ESTADO)] if ESTADO else []), ("selTamanhoPagina", POR_PAGINA), ("hdnPaginaAtual", pagina), *filtros], encoding="cp1252", errors="replace").encode()
+        ("selTamanhoPagina", POR_PAGINA), ("hdnPaginaAtual", pagina), *filtros], encoding="cp1252", errors="replace").encode()
     acao = "listar_resultados" if pagina == 1 else "ajax_paginar_resultado"
     for espera in (15, 60, 240, None):
         try:
@@ -108,7 +106,7 @@ def competencia(orgao, classe, sigla="TRF4"):
     """No TRF4, 4ª Seção, 7ª e 8ª Turmas julgam crimes. Onde a turma julga de tudo, a classe decide."""
     if sigla == "TJSC":
         return tjsc.competencia(orgao)
-    crime = FONTES[sigla][2]
+    crime = FONTES[sigla][1]
     if crime and re.match(crime, orgao) or re.search(r"(?i)criminal|penal|habeas corpus|em sentido estrito", classe):
         return ("Criminal",)
     return _FORA_CRIMINAL
@@ -231,4 +229,4 @@ def main(sigla="TRF4", **opcoes):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(marca="trf4-todos", por_ano=True))
