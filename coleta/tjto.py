@@ -1,5 +1,8 @@
 """Coleta os acórdãos do TJTO na pesquisa pública, com retomada.
 
+PARADO em 26/12/2026: o site pede verificação contra robôs (AWS WAF, resposta 202 "challenge") até com um pedido por vez. O coletor para
+quando ela aparece e não tenta de novo; por isso está fora do agendamento. Só volta com autorização do tribunal ou se a verificação sair.
+
 São cerca de 50 mil por ano, com as turmas recursais. O filtro de datas da página não funciona, mas a caixa de pesquisa aceita o
 intervalo de julgamento; a contagem bate com a que a própria página mostra para cada mês. A decisão vem só na ementa.
 
@@ -41,6 +44,8 @@ def pedir(ini, fim, inicio):
     for espera in (15, 60, 240, None):
         try:
             with urllib.request.urlopen(ped, timeout=90) as r:
+                if r.status == 202 or r.headers.get("x-amzn-waf-action"):
+                    raise Parar("o site pediu verificação contra robôs")
                 pagina = r.read().decode("utf-8", "replace")
             if (m := _TOTAL.search(pagina)) and "</html>" in pagina[-300:].lower():
                 return int(m[1].replace(".", "")), partes(pagina)

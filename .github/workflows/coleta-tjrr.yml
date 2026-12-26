@@ -1,0 +1,21 @@
+name: Coleta do TJRR
+# Até três pedidos ao mesmo tempo. Cada execução continua de onde a anterior parou; depois de completa, só relê as semanas recentes.
+# O TJTO não é coletado: o site pede verificação contra robôs (ver coleta/tjto.py).
+on:
+  schedule: [{ cron: "37 0 * * 1" }]   # domingo, 21h37 em Brasília, antes de o site ser montado
+  workflow_dispatch:
+  push:
+    branches: [claude/cool-goldberg-vafaz7]
+    paths: [.github/workflows/coleta-tjrr.yml]
+permissions:
+  contents: write
+concurrency: { group: coleta-TJRR, cancel-in-progress: false }
+jobs:
+  tjrr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q testes/test_regras.py
+      - run: coleta/coletar.sh TJRR tjrr.py
