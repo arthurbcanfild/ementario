@@ -1,10 +1,11 @@
 import { Buscador, destaques } from "./nucleo/busca.js";
 import { fonteWeb } from "./fonte_web.js";
 import { CONFIG, RESULTADOS } from "./config.js";
-import { num, dataBr, esc, citacao, frasePlacar, perguntaIa } from "./formatar.js";
-import { $, recado, copiar, botoesTribunais, barraPlacar, graficoAnos, itemAcordao, alternarEmenta, gaveta, seguirAba, chavesDe, NOTA_PLACAR } from "./pecas.js";
+import { num, dataBr, esc, frasePlacar, perguntaIa } from "./formatar.js";
+import { $, recado, copiar, botoesTribunais, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao, gaveta, seguirAba, chavesDe, NOTA_PLACAR } from "./pecas.js";
 import { ligarSugestoes, temaDaPesquisa } from "./sugestoes.js";
 import { ligarTrecho, ehTrecho } from "./colar.js";
+import { ligarMinuta } from "./minuta.js";
 
 const buscador = new Buscador(fonteWeb(CONFIG.dados));
 const PAGINA = 10, NA_IA = 15;
@@ -34,7 +35,7 @@ function gravarEndereco() {
 
 // ---------- pesquisa
 async function pesquisar(gravar = true) {
-  const n = ++vez;
+  const n = ++vez; minuta.mostrar(false);
   if (gravar) gravarEndereco();
   $("q").value = estado.q; $("ordem").value = estado.ordem;
   document.title = estado.q ? `${estado.q} | ${CONFIG.nome}` : `${CONFIG.nome}: pesquisa gratuita de jurisprudência`;
@@ -109,10 +110,7 @@ async function maisResultados(n = vez) {
 }
 $("lista").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-a]"); if (!b) return;
-  const li = b.closest("li"), d = mostrados[li.dataset.i];
-  if (b.dataset.a === "citar") copiar(citacao(d), "Citação copiada.");
-  if (b.dataset.a === "ementa") copiar(`${d.ementa}\n${citacao(d)}`, "Ementa e citação copiadas.");
-  if (b.dataset.a === "inteira") alternarEmenta(b, d, destaques(d.ementa, atual.consulta));
+  atosDoAcordao(b, mostrados, (d) => destaques(d.ementa, atual.consulta));
 });
 $("mais").onclick = async () => { $("mais").disabled = true; try { await maisResultados(); } catch { recado("Não carregou. Toque de novo."); } $("mais").disabled = false; };
 
@@ -179,7 +177,14 @@ $("ia").onclick = async () => {
 
 // ---------- início
 function irPara(q) { fecharSugestoes(); $("q").blur(); if (q !== estado.q) estado.filtros = {}; estado.q = q; pesquisar(); }
-const abrirTrecho = ligarTrecho({ temas: () => temas, pesquisar: (q) => irPara(q),
+// A minuta tem um lugar no histórico, sem nada escrito no endereço: o botão Voltar do celular funciona.
+const minuta = ligarMinuta({ buscar: (q) => buscador.buscar(q, { tribunais: estado.t }), pesquisar: (q) => { irPara(q); scrollTo(0, 0); }, aoSair: () => { minuta.esquecer(); estado = { q: "", t: estado.t, filtros: {}, ordem: "relevancia" }; pesquisar(); scrollTo(0, 0); } });
+function verMinuta(texto, topicos) {
+  estado = { q: "", t: estado.t, filtros: {}, ordem: "relevancia" }; vez++; naTela = "";
+  if (!history.state?.minuta) history.pushState({ minuta: true }, "", location.pathname);
+  pesquisar(false); $("inicio").hidden = true; document.body.classList.add("com-busca"); minuta.abrir(texto, topicos); scrollTo(0, 0);
+}
+const abrirTrecho = ligarTrecho({ temas: () => temas, verMinuta, pesquisar: (q) => irPara(q),
   carregar: () => fetch(CONFIG.dados + "assuntos.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }),
   contar: (q) => buscador.buscar(q, { tribunais: estado.t }).then((r) => r.total) });
 $("busca").addEventListener("submit", (e) => {
@@ -194,10 +199,13 @@ $("tribunais").addEventListener("change", (e) => {
   if (e.target.value === "") cs.forEach((c) => (c.checked = c.value === ""));
   else { const m = cs.filter((c) => c.value && c.checked); cs[0].checked = !m.length; }
   estado.t = cs.filter((c) => c.value && c.checked).map((c) => c.value);
-  if (estado.q) pesquisar();
+  if (estado.q) pesquisar(); else if (minuta.aberta()) minuta.refazer();
 });
 function marcarTribunais() { for (const c of $("tribunais").querySelectorAll("input")) c.checked = c.value ? estado.t.includes(c.value) : !estado.t.length; }
-window.addEventListener("popstate", () => { estado = lerEndereco(); marcarTribunais(); pesquisar(false); });
+window.addEventListener("popstate", (e) => {
+  estado = lerEndereco(); marcarTribunais(); pesquisar(false);
+  if (e.state?.minuta && minuta.tem()) { minuta.mostrar(true); $("inicio").hidden = true; document.body.classList.add("com-busca"); }
+});
 
 (async () => {
   estado = lerEndereco();

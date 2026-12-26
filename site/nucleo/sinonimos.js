@@ -77,3 +77,8 @@ horas extras | jornada extraordinária | sobrejornada
 justa causa | dispensa por justa causa
 vínculo de emprego | vínculo empregatício | relação de emprego
 `.trim().split("\n").map((l) => l.split("|").map((x) => x.trim()).filter(Boolean)).filter((g) => g.length > 1);
+
+// Códigos e leis pela sigla. Ficam à parte: ajudam a achar, mas não são assunto para sugerir.
+// "CC" e "CP" sozinhos ficam de fora: também querem dizer outras coisas.
+export const CODIGOS = [["CDC", "Código de Defesa do Consumidor"], ["CPC", "Código de Processo Civil"], ["CPP", "Código de Processo Penal"], ["LEP", "Lei de Execução Penal"],
+  ["CLT", "Consolidação das Leis do Trabalho"], ["CTN", "Código Tributário Nacional"], ["CTB", "Código de Trânsito Brasileiro"], ["ECA", "Estatuto da Criança e do Adolescente"]];

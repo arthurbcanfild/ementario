@@ -5,6 +5,8 @@ import { empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, desf
 import { sugerir, temaDaPesquisa, filtrarTemas } from "../site/sugestoes.js";
 import { porTribunal, quemComparar, quadroTribunais } from "../site/comparar.js";
 import { prepararAssuntos, assuntosDoTrecho, temasDoTrecho } from "../site/trecho.js";
+import { separarTopicos, ehTitulo, citacoesDoTexto, esconderDados } from "../site/peca.js";
+import { perguntaMinuta } from "../site/formatar.js";
 
 const semHtml = (h) => h.replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, x) => String.fromCharCode(x));
 
@@ -89,4 +91,45 @@ test("escolha de tribunais: os que não abrem sozinhos ficam guardados, menos os
   assert.equal(semHtml(botoesTribunais(T)), "TodosSTJTJSC"); assert.equal(botoesTribunais([T[0]]), "");
   assert.ok(semHtml(botoesTribunais(M)).endsWith("Mais 2 tribunais")); assert.equal(botoesTribunais(M).split("<label hidden>").length, 3);
   assert.ok(semHtml(botoesTribunais(M, ["TJSP"])).endsWith("Mais 1 tribunal")); assert.equal(botoesTribunais(M, ["TJSP"]).split("<label hidden>").length, 2);
+});
+
+// ---------- minuta inteira (textos inventados)
+const MINUTA = `EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO
+Processo n. 0000000-00.2026.8.24.0000
+FULANO DE TAL, CPF 000.000.000-00, telefone (48) 99999-0000, vem apresentar defesa.
+
+1. PRELIMINAR: VIOLAÇÃO DE DOMICÍLIO
+Os policiais entraram na casa sem mandado, em violação do domici-
+lio, contra o art. 5º, XI, da Constituição Federal e o art. 240
+do CPP.
+3
+II.2 – Do tráfico privilegiado
+Cabe o redutor do art. 33, § 4º, da Lei n. 11.343/2006, conforme o Tema 1.139 do STJ e as Súmulas 718 e 719 do STF.
+III – DOS PEDIDOS
+Requer a absolvição.`;
+test("minuta: separa os tópicos pelos títulos e junta as linhas quebradas do PDF", () => {
+  const l = separarTopicos(MINUTA);
+  assert.deepEqual(l.filter((t) => t.comTitulo).map((t) => t.titulo), ["Preliminar: violação de domicílio", "Do tráfico privilegiado", "Dos pedidos"]);
+  assert.match(l.find((t) => /domicílio/.test(t.titulo)).texto, /violação do domicilio, contra .* art\. 240 do CPP\.$/);
+  for (const t of ["DO DANO MORAL", "II – DO DIREITO", "2.1. Do dano moral", "Do dano moral", "a) Da prescrição"]) assert.ok(ehTitulo(t), t);
+  for (const t of ["O autor comprou a passagem.", "conforme a Súmula 7 do STJ;", "2019 foi um ano difícil para o autor, que perdeu tudo o que tinha construído na vida", "“É devida a indenização”"]) assert.ok(!ehTitulo(t), t);
+  const corrido = separarTopicos("A autora pediu o benefício e teve o pedido negado pela perícia, que não viu incapacidade para o trabalho habitual na lavoura, embora os exames mostrem a doença na coluna.\n\nO banco descontou parcelas de um empréstimo que ela nunca fez, e a assinatura do contrato é falsa, como a perícia nos papéis vai mostrar sem nenhuma dificuldade nesta ação.");
+  assert.equal(corrido.length, 2); assert.ok(corrido.every((t) => t.titulo.endsWith("…")));
+});
+test("minuta: acha artigos com a lei, súmulas, temas e listas de números", () => {
+  const r = (t) => citacoesDoTexto(t).map((c) => c.rotulo);
+  assert.deepEqual(r(MINUTA).sort(), ["Súmula 718 do STF", "Súmula 719 do STF", "Tema 1.139 do STJ", "art. 240 do CPP", "art. 33 da Lei 11.343", "art. 5º da Constituição"].sort());
+  assert.deepEqual(r("arts. 926 e 927 do Código de Processo Civil"), ["art. 926 do CPC", "art. 927 do CPC"]);
+  assert.deepEqual(r("art. 14, § 3º, II, do CDC"), ["art. 14 do CDC"]); assert.deepEqual(r("Súmula Vinculante 59 do STF"), ["Súmula Vinculante 59"]);
+  assert.deepEqual(r("no art. 5º ficou dito, em 2019, com 3 testemunhas"), []);
+});
+test("minuta: esconde documentos e telefones antes de ir para a IA, sem mexer em lei e súmula", () => {
+  const { texto, n } = esconderDados(MINUTA + "\nCNPJ 00.000.000/0001-00, fulano@exemplo.com, CEP 88000-000, OAB/SC 12.345");
+  assert.equal(n, 7); assert.ok(!/000\.000\.000-00|99999|0000000-00|0001-00|@exemplo|88000|12\.345/.test(texto));
+  for (const x of ["11.343/2006", "Tema 1.139", "Súmulas 718 e 719", "art. 240"]) assert.ok(texto.includes(x), x);
+});
+test("minuta para a IA: numera os acórdãos de todos os tópicos e avisa sobre o resultado", () => {
+  const d = { tribunal: "STJ", processo: "REsp 1", relator: "X", orgao: "Quinta Turma", julgado: "2025-01-02", resultado: "negou", link: "https://exemplo", ementa: "EMENTA." };
+  const t = perguntaMinuta("texto", [{ titulo: "A", assuntos: ["a"], total: 9, placar: { negou: 9 }, docs: [d, d] }, { titulo: "B", assuntos: ["b"], total: 1, placar: { negou: 1 }, docs: [d] }]);
+  assert.ok(t.includes("[3] (STJ, REsp 1") && !t.includes("[4]")); assert.match(t, /não se ele ajuda a minha tese/);
 });

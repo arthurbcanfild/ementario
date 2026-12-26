@@ -21,7 +21,7 @@
       <fieldset class="tribunais" id="tribunais" hidden><legend>Tribunais</legend></fieldset>
     </form>
     <p class="exemplos" id="exemplos"></p>
-    <button class="abrir-trecho" id="abrirTrecho" type="button">Colar um trecho da peça</button>
+    <button class="abrir-trecho" id="abrirTrecho" type="button">Colar minha minuta ou um trecho</button>
   </div></div>
 </header>
 <main class="largura">
@@ -41,6 +41,7 @@
       <button class="botao" id="mais" type="button" hidden>Mostrar mais</button>
     </div>
   </div>
+  <section id="minuta" class="minuta" hidden></section>
   <section id="inicio"></section>
 </main>
 <dialog id="filtros" aria-label="Filtros"><div class="folha">
@@ -52,11 +53,11 @@
   <header><h2>Analisar com a minha IA</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
   <div class="corpo" id="corpoIa"></div>
 </div></dialog>
-<dialog id="folhaTrecho" aria-label="Pesquisar por um trecho"><div class="folha">
-  <header><h2>Pesquisar por um trecho</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+<dialog id="folhaTrecho" aria-label="Pesquisar pela minuta ou por um trecho"><div class="folha">
+  <header><h2>Pesquisar pela minuta</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
   <div class="corpo">
-    <label class="rotulo" for="trecho">Cole um parágrafo da petição, da sentença ou da denúncia</label>
-    <textarea id="trecho" rows="6" autocomplete="off" spellcheck="false" aria-describedby="privado"></textarea>
+    <label class="rotulo" for="trecho">Cole a minuta inteira ou só um parágrafo</label>
+    <textarea id="trecho" class="campo" rows="6" autocomplete="off" spellcheck="false" aria-describedby="privado"></textarea>
     <p class="nota" id="privado">O texto não sai do seu aparelho: nada é enviado nem guardado.</p>
     <div id="achadosTrecho" aria-live="polite"></div>
   </div>

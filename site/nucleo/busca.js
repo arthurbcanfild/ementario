@@ -1,7 +1,7 @@
 // Motor de busca. Não sabe de onde vêm os bytes: recebe um leitor
 // ler(caminho, inicio, tamanho) -> Uint8Array e json(caminho) -> objeto.
 import { tokens } from "./texto.js";
-import { GRUPOS } from "./sinonimos.js";
+import { GRUPOS, CODIGOS } from "./sinonimos.js";
 
 const DIA0 = Date.UTC(2015, 0, 1);
 const K1 = 1.2, B = 0.5, PESO_TITULO = 3;
@@ -18,7 +18,7 @@ const chaveDe = (texto) => util(texto).map((k) => k.t).join(" ");
 
 const EXPRESSOES = new Map(); // "plano saud" -> [grupos]
 let maiorExpressao = 1;
-for (const g of GRUPOS) for (const e of g) {
+for (const g of [...GRUPOS, ...CODIGOS]) for (const e of g) {
   const c = chaveDe(e);
   if (!c) continue;
   if (!EXPRESSOES.has(c)) EXPRESSOES.set(c, []);
@@ -29,6 +29,19 @@ for (const g of GRUPOS) for (const e of g) {
 function alternativa(texto) {
   const ts = util(texto), p0 = ts[0].p;
   return { ts: ts.map((k) => k.t), des: ts.map((k) => k.p - p0) };
+}
+
+// "Súmula 7", "Tema 1.069", "art. 14", "Lei 8.078/90": o número só vale junto da palavra, com ou sem "n." no meio.
+const MEIO = { sumul: "vinculant", tema: "repetitiv", lei: "complementar" };
+export function citacaoEm(ts, i, texto) {
+  const a = ts[i].t; if (!["sumul", "tema", "art", "artig", "lei"].includes(a)) return null;
+  const meio = MEIO[a] && ts[i + 1]?.t === MEIO[a] ? [MEIO[a]] : [], j = i + 1 + meio.length, n = ts[j]; if (!n || !/^\d+$/.test(n.t) || n.p - ts[i].p > 2 + meio.length) return null;
+  const inicio = [a, ...meio], k = inicio.length, forma = (ini, salto) => ({ ts: [...ini, n.t], des: [...ini.keys(), ini.length + salto] });
+  const alts = a === "art" || a === "artig" ? [forma([a], 0), forma([a === "art" ? "artig" : "art"], 0)] : [forma(inicio, 0), forma(inicio, 1)];
+  if (a === "tema") { const outra = k === 1 ? ["tema", "repetitiv"] : ["tema"]; alts.push(forma(outra, 0), forma(outra, 1)); }
+  if (a === "sumul" && k === 1) alts.push({ ts: ["enunciad", n.t, "sumul"], des: [0, 1, 3] }, { ts: ["enunciad", n.t, "sumul"], des: [0, 2, 4] });
+  const ano = a === "lei" && texto[n.f] === "/" && ts[j + 1]?.i === n.f + 1; // "8.078/90": o ano não é outro termo
+  return { rotulo: texto.slice(ts[i].i, n.f), alts, usado: j - i + 1 + (ano ? 1 : 0), n: n.t, i: ts[i].i, f: ano ? ts[j + 1].f : n.f };
 }
 
 // "dano moral OU dano material": cada lado é uma pesquisa, e vale o acórdão que servir a qualquer uma.
@@ -70,6 +83,7 @@ function interpretarLado(consulta, comSinonimos) {
         if (n === 2) g.soltas = ts.slice(i, i + n).map((k) => k.t);
         grupos.push(g); usado = n; break;
       }
+      const c = !usado && citacaoEm(ts, i, livre); if (c) { grupos.push({ rotulo: c.rotulo, alts: c.alts, citacao: true }); usado = c.usado; }
       if (!usado) { grupos.push({ rotulo: livre.slice(ts[i].i, ts[i].f), alts: [{ ts: [ts[i].t], des: [0] }] }); usado = 1; }
       i += usado;
     }
@@ -77,7 +91,7 @@ function interpretarLado(consulta, comSinonimos) {
   const vistos = new Set();
   const unicos = grupos.filter((g) => { const c = g.alts[0].ts.join(" "); if (vistos.has(c)) return false; vistos.add(c); return true; });
   // se a pessoa escreveu duas expressões, uma não vale como sinônimo da outra
-  for (const g of unicos) g.alts = g.alts.filter((a, i) => !i || !vistos.has(a.ts.join(" ")));
+  for (const g of unicos) if (!g.citacao) g.alts = g.alts.filter((a, i) => !i || !vistos.has(a.ts.join(" ")));
   return { grupos: unicos, fora, pares, negados };
 }
 
