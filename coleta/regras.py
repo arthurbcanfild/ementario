@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 11  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
+ESCONDE = 12  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -370,7 +370,7 @@ def _estender_nome(t, i):
 
 # nome sozinho só some quando o papel vem colado: "o adolescente Fulano", "RÉU FULANO", "a outra vítima, Fulano,"
 _PAPEL_SO = (r"(?i:\b(?:infantes?|menor(?:es)?|crian[çc]as?|filh[oa]s?|adolescentes?|genitor(?:a|es|as)?|m[ãa]e|pai|irm[ãa]os?|irm[ãa]s?|espos[oa]|companheir[oa]|v[íi]timas?|(?:cor)?r[ée]us?|autor(?:a|es|as)?|pacientes?"
-             r"|apelad[oa]s?|apelantes?|agravad[oa]s?|agravantes?|embargantes?|embargad[oa]s?|acusad[oa]s?|testemunhas?|denunciad[oa]s?|condenad[oa]s?|sentenciad[oa]s?|recorrentes?|recorrid[oa]s?"
+             r"|apelad[oa]s?|apelantes?|agravad[oa]s?|agravantes?|embargantes?|embargad[oa]s?|acusad[oa]s?|informantes?|testemunhas?(?: (?:presencia(?:l|is)|ocular(?:es)?|policia(?:l|is)|sigilosas?|protegidas?))?|denunciad[oa]s?|condenad[oa]s?|sentenciad[oa]s?|recorrentes?|recorrid[oa]s?"
              r"|requerid[oa]s?|requerentes?|exequentes?|executad[oa]s?|inventariantes?|herdeir[oa]s?|segurad[oa]s?|demandad[oa]s?|demandantes?)|\[nome omitido\](?:,| e))")
 _SO_COLADO, _SO_VIRGULA = re.compile(_PAPEL_SO + " $"), re.compile(_PAPEL_SO + ", $")
 _MARCO = re.compile(r"(?i)marcos? (?:tempora|inicia|fina|interrupt|suspensiv|modulat|estabelecid|fixad|definid|legal|civil|regulat|zero|prescri|para|d[aeo])")
@@ -779,6 +779,12 @@ _S_DEPOIS = re.compile(r"\[nome omitido\] (?:(?i:d[aeo]s?) )?([A-ZÀ-Ü][A-Za-z�
 _S_ENTRE = re.compile(r"\[nome omitido\] ([A-ZÀ-Ü][A-Za-zÀ-ÿ]{2,}) (?i:d[aeo]s?) \[nome omitido\]")  # prenome que também é palavra, entre dois pedaços
 _S_LISTA_ANTES = re.compile(r"(?<![\wÀ-ÿ.])([A-ZÀ-Ü][A-Za-zÀ-ÿ]{2,})((?:, e| [eE]|,|/) ?)(?=\[nome omitido\])")
 _S_LISTA_DEPOIS = re.compile(r"(\[nome omitido\](?:, e| [eE]|,|/) ?)([A-ZÀ-Ü][A-Za-zÀ-ÿ]{2,})(?=[,;)\]/]| [eE] |\. )")
+_S_NO_MEIO = re.compile(r"(?<=[a-zà-ÿ,:] )[A-ZÀ-Ü][a-zà-ÿ]{2,}(?![\wÀ-ÿ]|(?: d[aeo]s?)? [A-ZÀ-Ü]|-[A-ZÀ-Ü]|/[A-ZÀ-Ü0-9])")
+_S_PAPEL = re.compile(r"(?<![\wÀ-ÿ])((?:v[íi]tima|testemunha|informante|agente|policial(?: militar| civil| penal)?|menor|adolescente|crian[çc]a|infante|genitora?|filh[ao]|irm[ãa]o?|ti[ao]|sobrinh[ao]|av[óô]|vizinh[ao]|companheir[ao]|padrasto|madrasta"
+                      r"|corr[ée]u?|acusad[ao]|denunciad[ao]|r[ée]u?|usu[áa]ri[ao] denominad[ao]|chamad[ao]|de nome),? )(?!Todavia|Major|Sra?\b|Dra?\b)([A-ZÀ-Ü][a-zà-ÿ]{2,})(?![\wÀ-ÿ]|/[A-ZÀ-Ü0-9])")
+_S_COMUM_ANTES = re.compile(r"(?<![\wÀ-ÿ])(?:[a-zà-ÿ][\wà-ÿ-]*|Já|Então|Depois|Ainda|\d[\d/]*)(?:\[?[),:]*)? $")
+_S_LUGAR = re.compile(r"Salvador|Noel|Max|Mar[çc]o|Abril|Mercedes|Santiago|Bento|Belmiro|Vit[óo]ria|Concei[çc][ãa]o|Aparecida|Get[úu]lio|Israel|Penha")
+_S_CITADO = re.compile(r"(?:[(“\"]|\b[Ii]n:? |\bCf\. ?|; )[A-ZÀ-Ü][A-Za-zÀ-ÿ]+(?: [A-ZÀ-Ü][A-Za-zÀ-ÿ]+)?, $|\bS[ãa]o $|\b(?:professor|autor|doutrinador|mestre)a? $")
 _S_SOZINHO = re.compile(r"\(([A-ZÀ-Ü][A-Za-zÀ-ÿ]{2,})\)")
 _S_APELIDO = re.compile(r"(\[nome omitido\] ?\()([A-ZÀ-Ü][^()\[\]]{2,40})(?=\))")
 
@@ -871,6 +877,11 @@ def esconder_em_segredo(t, marca="[nome omitido]"):
             break
         t = novo
     t = _S_SOZINHO.sub(lambda m: "([nome omitido])" if sem_acento(m[1]).lower() in _PRENOMES and vizinho(m[1]) else m[0], t)
+    # nome incomum logo depois do papel no processo: "a testemunha Fulana informou"
+    t = _S_PAPEL.sub(lambda m: m[1] + "[nome omitido]" if _forte(m[2]) and not _S_LUGAR.fullmatch(m[2]) else m[0], t)
+    # prenome sozinho no meio da frase ("entregou a criança a Fulano"); autor de livro citado e lugar ficam
+    t = _S_NO_MEIO.sub(lambda m: "[nome omitido]" if sem_acento(m[0]).lower() in _PRENOMES and vizinho(m[0]) and not _S_LUGAR.fullmatch(m[0]) and _S_COMUM_ANTES.search(t, max(0, m.start() - 60), m.start())
+                       and not _ANTES_JULGADOR.search(t, max(0, m.start() - 60), m.start()) and not _S_CITADO.search(t, max(0, m.start() - 60), m.start()) else m[0], t)
     t = _S_ENTRE.sub(lambda m: m[0] if _NAO_NOME.fullmatch(m[1]) or _S_FICA.fullmatch(m[1]) else "[nome omitido]", t)
     return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t).replace("[nome omitido]", marca)
 

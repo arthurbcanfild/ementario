@@ -1,0 +1,517 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-1437839": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa disse que era só dívida e que a empresa estava em crise. O STJ manteve a condenação por 25 períodos de ICMS não repassado: a dívida, de R$ 113.290,36, passava do capital da empresa, e não havia registro de parcelamento. Crise não autoriza usar o imposto pago pelo cliente.",
+   "trecho": "O valor integral atualizado dos débitos inscritos em dívida ativa (R$ 113.290,36) supera o capital da empresa"
+  },
+  "TJSC-321773360540858759000350337286": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou que a crise obrigou a empresa a não pagar. O TJSC manteve a condenação do sócio-administrador: foram 24 meses seguidos, em 2019 e 2020, com dívida acima de R$ 1.190.000,00. Dificuldade financeira não afasta a intenção nem a culpa.",
+   "trecho": "o réu deixou de recolher o ICMS por 24 meses consecutivos (2019-2020), apesar de declarar os valores devidos"
+  },
+  "TJDFT-20486d13-36c6-40ce-9bd5-4ae788c332d9": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Outro crime, com fraude: documentos fiscais foram omitidos para não pagar ICMS. O TJDFT manteve a condenação e disse que a tese do valor baixo não vale para valor expressivo com conduta intencional. Também decidiu que não cabe fixar reparação de danos, porque o Fisco tem meios próprios de cobrar.",
+   "trecho": "O princípio da insignificância não se aplica a crimes tributários com valores expressivos e condutas dolosas"
+  },
+  "STJ-000899225": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou crise e recuperação judicial (plano para a empresa em dificuldade pagar os credores). O STJ manteve a condenação por nove faltas de pagamento: o sócio-administrador usou o ICMS para pagar despesas da empresa, e a recuperação judicial não tira a responsabilidade dele.",
+   "trecho": "utilizando os valores do ICMS para o pagamento de despesas da empresa"
+  },
+  "TJSC-321778782890067517338963539577": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu da absolvição, dada pelo valor baixo da dívida. O TJSC condenou por dez faltas de pagamento: vale o limite da lei estadual para inscrever a dívida, superado no caso, e não o da portaria que diz a partir de quanto o Estado cobra na Justiça.",
+   "trecho": "O valor mínimo estabelecido em portaria administrativa para fins de ajuizamento de execução fiscal não se confunde com critério de tipicidade penal"
+  },
+  "TJDFT-9afd60c6-25f2-4de6-8391-56435925f958": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público recorreu da absolvição. O TJDFT manteve: a acusação era de sonegar com fraude, mas o ICMS tinha sido declarado, sem nada escondido. Ter sócios só no papel é irregular, mas não prova, sozinho, fraude no imposto.",
+   "trecho": "embora constitua irregularidade societária, não demonstra, isoladamente, fraude tributária"
+  },
+  "STJ-1482852": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou crise e disse que deu preferência aos salários. O STJ não mexeu na condenação: a falta de pagamento foi repetida, a dívida passava do capital da empresa e não houve tentativa de parcelar. Rever isso exigiria reexaminar provas, o que não cabe em habeas corpus.",
+   "trecho": "Dificuldades financeiras, folha de pagamento e despesas operacionais não configuram inexigibilidade de conduta diversa"
+  },
+  "TJSC-321779277537432469171448260373": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou simples atraso e crise. O TJSC manteve a condenação do administrador: a falta repetida, em vários meses declarados, permite concluir que houve intenção de ficar com o imposto, e falar em crise de forma genérica não prova uma situação excepcional e inevitável.",
+   "trecho": "A alegação genérica de dificuldades financeiras não comprova situação excepcional, inevitável e devidamente demonstrada"
+  },
+  "TJDFT-2dfb2309-3cca-4b85-8104-ff658c4d78a6": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Outro crime, com fraude, em empresa de sócios fictícios. Réus e acusação recorreram. O TJDFT absolveu o contador terceirizado, porque saber da dívida do cliente não prova que ele aderiu à fraude, e manteve a condenação de quem comandava a empresa na prática.",
+   "trecho": "não bastando o exercício da escrituração nem o conhecimento da inadimplência fiscal do cliente"
+  },
+  "STJ-1495301": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A defesa tentou derrubar a condenação por ICMS próprio declarado e não pago. O STJ negou: o recurso não rebateu o ponto de que a dívida passava do capital da empresa, e o tribunal não reexamina provas. Dificuldade financeira não afasta a intenção de ficar com o imposto.",
+   "trecho": "existência de débitos inscritos em dívida ativa em valor superior ao capital social integralizado"
+  },
+  "TJSC-321788358243228140512962857220": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A ré era administradora só no papel. O TJSC a absolveu de doze faltas de pagamento de 2017: a prova oral e uma procuração mostraram que o marido tocava o restaurante, e a acusação não provou que ela decidiu, autorizou ou aderiu a deixar de pagar.",
+   "trecho": "a embargante havia se afastado da administração do restaurante desde 2016"
+  },
+  "TJDFT-0642bde3-623d-4dca-bf41-94dd1d380ee5": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Os réus recorreram. O TJDFT manteve as condenações por fraude e por ICMS declarado e não pago: um saiu da sociedade no papel, mas seguiu administrando; o outro atuava na gestão, tratava com a contabilidade e fez parcelamentos. Só caiu o aumento de pena por dívida grande.",
+   "trecho": "embora retirado formalmente do quadro societário, permanece, de fato, exercendo funções de administração"
+  },
+  "STJ-1492152": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu habeas corpus contra uma condenação já definitiva. O STJ negou: alegar crise de forma genérica, mesmo depois da pandemia, não basta, é preciso prova robusta. Manteve também o valor mínimo de reparação ao Estado, porque o pedido estava na acusação.",
+   "trecho": "A alegação genérica de dificuldades financeiras, inclusive em contexto pós-pandemia, não afasta, por si só, a tipicidade penal"
+  },
+  "TJSC-321795016389511367271687886651": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Por maioria, o TJSC absolveu a titular da empresa, condenada por 16 meses sem pagar, no valor de R$ 111.016,46. Só a repetição não prova a intenção: faltaram sinais de fraude, ocultação ou plano para reter o dinheiro. Ser titular no papel também não basta.",
+   "trecho": "A multiplicidade de competências inadimplidas não supre a necessidade de demonstração concreta desse elemento subjetivo"
+  },
+  "TJDFT-73e7bfa4-ff91-40a5-a290-0117e56ba459": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Defesas e Ministério Público recorreram. O TJDFT manteve condenações por organização criminosa, fraude e ICMS declarado e não pago, em grupo de empresas abertas em nome de terceiros. Declarar e não pagar é crime quando fica provada a intenção de ficar com o dinheiro público.",
+   "trecho": "quando demonstrado o dolo de se apropriar de valores devidos ao erário"
+  },
+  "STJ-1498885": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa dizia que não havia intenção de ficar com o dinheiro. O STJ manteve a condenação: foram os doze meses de 2023 sem pagar, além de valores de vários anos discutidos em outras ações penais. Rever isso exigiria reexaminar provas.",
+   "trecho": "omissão ininterrupta ao longo dos doze meses do exercício de 2023"
+  },
+  "TJSC-321781189315399096712221532003": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa alegou simples atraso. O TJSC absolveu o réu, condenado por doze faltas em 2021: o ICMS foi declarado, não houve fraude nem sinal de intenção de ficar com o dinheiro, e condenações em outros processos não servem para presumir o crime.",
+   "trecho": "inadmissível presumir conduta delitiva a partir de condenações em outros feitos"
+  },
+  "STJ-000899236": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou crise. O STJ manteve a condenação por 19 meses sem pagar, entre junho de 2018 e dezembro de 2019: o administrador não mostrou ter tentado renegociar nem parcelar, e escolher pagar outras contas não afasta a intenção de ficar com o imposto.",
+   "trecho": "a reiterada inadimplência do ICMS em 19 oportunidades demonstra a contumácia e o dolo específico de apropriação"
+  },
+  "TJSC-321797508070779152797855234939": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou falta de intenção e de dinheiro. O TJSC manteve a condenação das administradoras e afirmou que basta deixar de pagar por vontade própria e várias vezes, sem precisar provar um objetivo específico de ficar com o imposto. Crise é risco do negócio.",
+   "trecho": "evidencia o dolo genérico exigido pelo tipo penal, sendo desnecessária finalidade específica de apropriação"
+  },
+  "STJ-1522653": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Outro crime: usar notas fiscais irregulares para pagar menos ICMS. A empresa parcelou a dívida em 2025, já na fase de recurso, e o STJ suspendeu o processo enquanto durar o parcelamento. O crime é de 2010, antes da lei que passou a exigir parcelamento anterior à aceitação da acusação pelo juiz.",
+   "trecho": "A exigência de parcelamento anterior ao recebimento da denúncia, inserida no art. 83, § 2º, da Lei n. 9.430/1996 pela Lei n. 12.382/2011, é mais gravosa e não retroage"
+  },
+  "TJSC-321772537091205473286529929582": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público recorreu da absolvição. O TJSC manteve: foram 11 faltas em período crítico da pandemia, com parcelamento, novo parcelamento e parcelas pagas, sem histórico anterior nem má-fé. Isso afasta a repetição e a intenção que o crime exige.",
+   "trecho": "débitos pontuais, em período crítico da pandemia, com parcelamento, reparcelamento e adimplemento das parcelas"
+  },
+  "STJ-1524330": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa dizia que faltavam repetição e intenção. O STJ manteve a condenação por 14 meses sem pagar, entre agosto de 2017 e outubro de 2018. A crise alegada não ajuda quando não se mostra nenhuma tentativa de renegociar ou parcelar.",
+   "trecho": "não configuram excludente de culpabilidade quando não demonstradas medidas de regularização do débito (renegociação ou parcelamento)"
+  },
+  "TJSC-321779189526517784223760515826": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "O réu, condenado por 14 meses de 2019 e 2020, dizia que não cuidava das finanças e tinha se afastado da empresa. O TJSC o absolveu por falta de prova da intenção: o ICMS foi declarado, sem fraude, e não havia histórico de prática repetida.",
+   "trecho": "O inadimplemento isolado, sem histórico de prática reiterada, sem tentativa de obstrução à fiscalização"
+  },
+  "STJ-000810201": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu absolvição por falta de intenção e por crise. O STJ manteve a condenação: doze faltas de pagamento em sequência mostram a repetição e a intenção de ficar com o imposto. Não é preciso haver fraude, porque esse crime não é praticado às escondidas.",
+   "trecho": "A contumácia delitiva e o dolo de apropriação foram estabelecidos com base nas 12 ações delituosas praticadas em sequência"
+  },
+  "TJSC-321779972542179344493669282287": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou valor baixo e falta de intenção. O TJSC manteve a condenação por oito meses seguidos, sem tentativa de acerto: somada, a dívida passava do limite estadual de R$ 2.500,00. Só retirou a reparação de danos, porque o Estado tem meios próprios de cobrar.",
+   "trecho": "devendo ser considerado o montante global da conduta continuada"
+  },
+  "STJ-000891336": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu absolvição por falta de intenção e de dinheiro. O STJ manteve a condenação por onze faltas de pagamento em sequência, em 2018: a intenção foi deduzida da repetição, e rever isso exigiria reexaminar provas.",
+   "trecho": "as instâncias ordinárias concluíram pela presença do dolo de apropriação, aferido pela contumácia delitiva"
+  },
+  "TJSC-321784812871706472872797354758": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou simples atraso e crise. O TJSC manteve a condenação: basta a vontade consciente de não pagar, vista na demora longa e na falta de tentativa de acerto. Crise é risco do negócio. A reparação de danos foi retirada, porque o Estado tem meios próprios de cobrar.",
+   "trecho": "por consistirem em risco inerente à atividade empresarial e não afastarem o dever de repasse de tributo cobrado de terceiros"
+  },
+  "STJ-1493579": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu absolvição pelo valor baixo e por falta de intenção. O STJ negou: R$ 62.281,69 passa muito do limite de R$ 2.500,00 da lei estadual, e foram oito meses seguidos, de março a outubro de 2020, sem nenhuma tentativa de parcelar.",
+   "trecho": "sem jamais efetuar qualquer tentativa de parcelamento ou regularização dos débitos"
+  },
+  "TJSC-321787680672801366512003004890": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa negava a participação de uma das acusadas. O TJSC manteve as condenações, por 19 e 10 faltas: os dois réus eram administradores no contrato, e nada provou o contrário. A dívida era muito maior que o capital da empresa. O crime vale também para o ICMS da própria venda.",
+   "trecho": "inexistindo prova apta a afastar a responsabilidade decorrente do exercício da administração societária"
+  },
+  "STJ-000914412": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou valor baixo e simples atraso. O STJ manteve a condenação por sete meses de 2018: a dívida de R$ 33.435,91 passava do limite estadual da época, de R$ 5.000,00, e a portaria de 2021 que fixou R$ 50.000 não vale para trás.",
+   "trecho": "não pode ser aplicada retroativamente para fins de reconhecimento da insignificância penal"
+  },
+  "TJSC-321779114545332165693712273408": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público recorreu da absolvição de administradores acusados de 22 faltas de pagamento. O TJSC manteve: houve parcelamentos, as dívidas foram tratadas como pontuais, e não havia sinal de má-fé nem de intenção de ficar com o dinheiro.",
+   "trecho": "tentativas de regularização mediante parcelamentos, débitos pontuais, ausência de má-fé"
+  },
+  "STJ-000913602": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu absolvição pelo valor baixo e por falta de intenção. O STJ negou: foram 26 meses sem pagar, a dívida passava de R$ 50.000,00, e a portaria estadual de 2021, que a defesa queria usar, saiu depois do início da ação penal.",
+   "trecho": "o réu deixou de recolher o ICMS durante 26 meses, o que, conforme o precedente citado, demonstra o dolo de apropriação"
+  },
+  "TJSC-321787934322437672678519537068": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa citou parcelamentos e crise. O TJSC manteve a condenação por 23 meses sem pagar em cerca de dois anos: parcelamentos desfeitos, sem quitar parte relevante da dívida, não livram do crime, e a crise exige prova concreta de que era impossível pagar.",
+   "trecho": "Os parcelamentos fiscais posteriormente rescindidos não afastam a responsabilidade penal quando demonstram apenas tentativas frustradas de regularização"
+  },
+  "STJ-1440876": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa queria suspender o processo por causa de um parcelamento ou conseguir a absolvição. O STJ negou: o recurso não rebateu o motivo da recusa, e dez faltas de pagamento, em dois períodos, bastaram para mostrar a repetição e a intenção.",
+   "trecho": "foram identificadas dez ações ilícitas, intercaladas em dois períodos e em sequência"
+  },
+  "TJSC-321788441576968094041695242530": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu dizia ser \"laranja\" (dono só no papel) e alegava crise. O TJSC manteve a condenação: dívida acima de R$ 400.000,00, vários parcelamentos desfeitos e aumentos do capital da empresa no mesmo período, o que não combina com falta de dinheiro.",
+   "trecho": "Sucessivas alterações contratuais com expressivos aumentos de capital social durante o período de inadimplência fiscal"
+  },
+  "STJ-1524878": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa citou um parecer do Ministério Público pela absolvição, mas o STJ manteve a condenação: 14 meses sem pagar nem regularizar, condenação anterior pelo mesmo crime e a escolha de gastar o dinheiro em outras despesas. A repetição também afasta a tese do valor baixo.",
+   "trecho": "opção deliberada do agravante de empregar os valores recebidos dos consumidores em outras despesas da empresa"
+  },
+  "TJSC-321788442371898936423387039929": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Defesa e Ministério Público recorreram. O TJSC manteve a condenação da sócia-administradora por cinco faltas de pagamento: ela não comprovou com documentos que outra pessoa comandava a empresa, nem uma falta de dinheiro excepcional. A reparação de danos foi retirada.",
+   "trecho": "A alegação de administração de fato por terceiro permaneceu sem comprovação documental idônea"
+  },
+  "STJ-1439984": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa dizia que faltava intenção. O STJ manteve a condenação por 28 faltas entre 2021 e 2023, com dívida muito acima do capital da empresa. O tribunal de origem falou em \"dolo genérico\" (só a vontade de não pagar), mas os fatos mostravam a intenção que o STF exige.",
+   "trecho": "A contumácia está caracterizada pela reiteração de 28 infrações entre 2021 e 2023"
+  },
+  "TJSC-321775757374275676021679108341": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou valor baixo e falta de intenção. O TJSC manteve a condenação por 19 meses seguidos, com outras dívidas em aberto: o valor passava do limite aceito, e a demora longa mostra a intenção de ficar com o imposto. Só retirou a reparação de danos.",
+   "trecho": "A reiteração por 19 meses consecutivos e a existência de outros débitos inscritos em aberto"
+  },
+  "STJ-1499669": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa queria suspender o processo por causa do parcelamento. O STJ negou: ele só suspende se for feito antes de o juiz receber a denúncia (a acusação formal), e isso vale também para imposto estadual. A repetição e a intenção não foram revistas, porque seria reexaminar provas.",
+   "trecho": "condiciona a suspensão/extinção da pretensão punitiva à formalização anterior ao recebimento da denúncia"
+  },
+  "TJSC-321777566390164916191401916933": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu da absolvição de um sócio que dizia ser só de fachada. O TJSC condenou: quem empresta o nome para a empresa funcionar também responde. Pesaram onze meses seguidos sem pagar, nenhuma tentativa de acerto e a dívida alta diante do capital.",
+   "trecho": "ao permitir a utilização de seu nome para constituição e funcionamento da pessoa jurídica, assumiu posição de garante"
+  },
+  "STJ-1514429": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa dizia que os fatos não provavam a intenção. O STJ manteve a condenação por seis meses seguidos, de julho a dezembro de 2017: dívida de cerca de R$ 54.000,00 contra capital de R$ 10.000,00, nenhuma tentativa de pagar e outras quatro ações penais pelo mesmo crime.",
+   "trecho": "6 (seis) omissões consecutivas e na ausência de tentativa de quitação"
+  },
+  "TJSC-321779114545332165693712539144": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público recorreu da absolvição por 11 faltas entre março de 2021 e janeiro de 2022. O TJSC manteve: dívidas pontuais, sem histórico anterior, com adesão a parcelamentos e sem sinal de má-fé, não mostram intenção de ficar com o imposto.",
+   "trecho": "débitos pontuais, ausência de histórico prévio, adesão a parcelamentos e inexistência de sinais de má-fé"
+  },
+  "TJSC-321783016959906020143414801857": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Outro crime: a empresa aplicou alíquotas menores e registrou ICMS a menos, de 2014 a 2017. A defesa pediu a suspensão do processo por causa do parcelamento. O TJSC negou, porque ele veio depois de o juiz receber a acusação, e manteve a condenação.",
+   "trecho": "O parcelamento somente suspende a pretensão punitiva quando formalizado antes do recebimento da denúncia"
+  },
+  "TJSC-321794428793002319339604350345": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Por maioria, o TJSC absolveu a titular de uma empresa, condenada por oito meses de 2020. O ICMS foi declarado, sem nada escondido, e faltou prova de uso do dinheiro como capital de giro e de que ela decidiu não pagar. Meses seguidos em aberto, sozinhos, não bastam.",
+   "trecho": "não se confundindo com a mera sucessão de competências fiscais inadimplidas"
+  },
+  "TJSC-321779114545332165693709038793": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Os réus tinham sido condenados por 28 faltas de pagamento. O TJSC absolveu: houve parcelamentos, as dívidas foram vistas como pontuais, o ICMS foi declarado sem fraude, e nada mostrava intenção de ficar com o dinheiro.",
+   "trecho": "tentativas de regularização mediante parcelamentos, débitos pontuais, ausência de má-fé"
+  },
+  "TJSC-321795117790513587277882403965": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou crise. O TJSC manteve a condenação da sócia-administradora por 14 meses sem pagar e sem tentar regularizar. Manteve também a reparação ao Estado, com juros e sem a multa fiscal: poder cobrar a dívida por outra via não impede esse pedido.",
+   "trecho": "A reiteração da conduta em quatorze competências, a inscrição dos valores em dívida ativa e a expressividade do débito evidenciam o dolo de apropriação"
+  },
+  "TJSC-321779114545332165693704543860": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa pediu absolvição ou prescrição (perda do prazo para punir). O TJSC absolveu o réu, condenado por nove faltas: o ICMS foi declarado, e não havia fraude, enriquecimento, obstáculo à fiscalização nem uso de terceiros que mostrasse intenção de ficar com o dinheiro.",
+   "trecho": "A mera inadimplência não comprova contumácia qualificada nem intenção de apropriação"
+  },
+  "TJSC-321789078448243379268484223664": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou crise. O TJSC manteve a condenação da administradora, que confessou: 17 meses sem pagar e outras ações pelo mesmo tipo de crime. Faltaram documentos contábeis que provassem que era impossível pagar. A pena caiu, porque a dívida não chegava a R$ 1.000.000,00.",
+   "trecho": "não foi comprovada por documentação contábil ou financeira apta a demonstrar impossibilidade absoluta de adimplemento"
+  },
+  "TJSC-321796319950814271768047423614": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu da absolvição. O TJSC condenou dois sócios: sete meses seguidos de 2020, dívida de R$ 180.027,75, cerca de quatro vezes e meia o capital, e parcelamento cancelado após 7 das 120 parcelas. Alegar a pandemia não basta sem balanço ou fluxo de caixa.",
+   "trecho": "não foram apresentados balanços, demonstrativos de fluxo de caixa ou outros elementos contábeis contemporâneos"
+  },
+  "TJSC-321773358179102468420098023790": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "O TJSC absolveu a sócia-administradora, condenada por 14 meses de 2017 e 2018: a prova oral indicou que outra pessoa cuidava das finanças. E repetir dívidas pontuais não basta; o crime exige falta de pagamento longa, planejada e voltada a ficar com o imposto.",
+   "trecho": "A prova oral produzida em juízo indicou que a administração financeira da empresa era exercida por terceira pessoa"
+  },
+  "TJSC-321774471456928410907273311210": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "O TJSC absolveu o administrador, condenado por três meses soltos, entre 2019 e 2021. O ICMS foi declarado, e ele contou que clientes não pagaram e que deu preferência a fornecedores e salários. Nada mostrava intenção de ficar com o imposto.",
+   "trecho": "tendo priorizado o pagamento de fornecedores e folha salarial"
+  },
+  "TJSC-321779114545332165693711921819": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Dois condenados por 52 faltas de pagamento recorreram. O TJSC absolveu: a prova indicava empresa em crise, troca na administração, pandemia, demissões em massa e longo afastamento de um deles por saúde. Para a câmara, isso afasta a intenção de ficar com o dinheiro.",
+   "trecho": "dificuldades financeiras da empresa, mudança administrativa, impactos da pandemia, demissões em massa"
+  },
+  "TJSC-321781289742614063491787204468": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou crise. O TJSC manteve a condenação por 20 meses sem pagar e sem tentar acertar a dívida: não havia documento que provasse a crise, e o imposto pago pelo cliente não é dinheiro da empresa. Só retirou a reparação de danos.",
+   "trecho": "demonstrada pela omissão em 20 competências mensais, aliada à ausência de tentativa de regularização do débito"
+  },
+  "TJSC-321788511430799006559337968486": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Por maioria, o TJSC absolveu o administrador, que também tinha sido condenado a reparar R$ 984.939,27. Não pagar o ICMS declarado e ser administrador não provam que o imposto foi usado de propósito para financiar a empresa. Na dúvida, vale a presunção de inocência.",
+   "trecho": "A dúvida quanto aos elementos que distinguem o ilícito penal do inadimplemento tributário deve ser resolvida em favor do acusado"
+  },
+  "TJSC-321791463799237984528623852437": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Por maioria, o TJSC absolveu o administrador, condenado por 70 faltas de pagamento. Não ficou provada fraude, ocultação de bens, obstáculo à fiscalização nem uso de \"laranjas\" (donos só no papel). A dívida em aberto, sozinha, não mostra a intenção de ficar com o dinheiro.",
+   "trecho": "A condição de administrador da empresa e a existência de débitos tributários regularmente constituídos não bastam, por si sós"
+  },
+  "TJSC-321779114545332165693710336836": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa alegou simples atraso e crise. O TJSC absolveu o administrador, condenado por dez meses de 2021: houve tentativas de parcelar, o ICMS foi declarado sem fraude, e nada mostrava intenção de ficar com o dinheiro.",
+   "trecho": "tentativas de regularização mediante parcelamentos, débitos pontuais, ausência de má-fé"
+  },
+  "TJSC-321797538962523730936287632240": {
+   "quem": "mp",
+   "lado": "neutro",
+   "nota": "O Ministério Público recorreu só para incluir na condenação, por 22 faltas de pagamento, a reparação ao Estado. O TJSC fixou R$ 41.220,69, com juros e sem a multa fiscal. Poder cobrar o imposto por outra via não impede isso, mas o que já foi pago deve ser descontado.",
+   "trecho": "A possibilidade de execução fiscal não impede a fixação da reparação mínima"
+  },
+  "TJSC-321797535586142383504566009262": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou simples atraso e crise. O TJSC encerrou o caso quanto a três meses de 2013, porque aquela dívida foi toda paga, e manteve a condenação por outros 16. O crime vale também para o ICMS da própria venda, e a crise excepcional não foi provada.",
+   "trecho": "QUITAÇÃO INTEGRAL DO DÉBITO VINCULADO A UM DOS TÍTULOS TRIBUTÁRIOS"
+  },
+  "TJSC-321797535586142383504562366409": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou pandemia e incêndio na empresa. O TJSC manteve a condenação por 22 faltas: a administradora cuidava mesmo da gestão e admitiu ter pago antes fornecedores e outras contas. O incêndio foi provado, mas veio depois da maior parte das faltas.",
+   "trecho": "INCÊNDIO POSTERIOR À MAIOR PARTE DAS OMISSÕES"
+  },
+  "TJSC-321797615154024069882711951190": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O contrato da empresa indicava um administrador que não mandava de fato, o que é falsidade. O TJSC manteve essa condenação e a do ICMS: faltas repetidas, uso de outra pessoa como sócia, parcelamento frustrado e a admissão de que o dinheiro foi para outras despesas.",
+   "trecho": "pela utilização de interposta pessoa no quadro societário, pela tentativa frustrada de regularização"
+  },
+  "TJSC-321797510794829557617392556843": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou crise e afastamento por saúde. O TJSC manteve a condenação: mais de cinco anos sem pagar, dívida de R$ 6.440.774,73, maior que o capital, e parcelamentos descumpridos. Não houve prova de que outra pessoa assumiu as finanças. A reparação de danos caiu.",
+   "trecho": "inadimplemento reiterado por mais de cinco anos, no passivo tributário superior ao capital social"
+  },
+  "TJSC-321797537593760772674851085355": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu para encerrar o processo antes do julgamento, dizendo que faltavam repetição e intenção. O TJSC negou: são 14 faltas, com parcelamentos e pagamentos parciais, e isso precisa ser analisado com provas, durante o processo, e não em habeas corpus.",
+   "trecho": "exige exame das circunstâncias dos inadimplementos, dos parcelamentos e dos pagamentos parciais"
+  },
+  "TJSC-321797593521494536533805870831": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa alegou crise e divisão de tarefas. O TJSC manteve a condenação de dois administradores por 25 meses entre 2017 e 2021, com R$ 276.101,06 de imposto: os dois sabiam da dívida e escolheram pagar salários e outras contas. Os parcelamentos foram cancelados.",
+   "trecho": "decisão consciente de priorizar salários, financiamentos, manutenção da frota e outras despesas empresariais"
+  },
+  "TJSC-321797341710629161356228702237": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "Outro crime, com fraude: a empresa usou notas fiscais sem lastro e omitiu vendas para pagar menos ICMS. A defesa alegou falta de intenção e crise, com incêndio e clientes que não pagaram. O TJSC manteve a condenação, porque não era simples atraso, mas burla repetida.",
+   "trecho": "não se tratando de mero inadimplemento tributário, mas de condutas voltadas à supressão e redução do tributo estadual, mediante burla"
+  },
+  "TJSC-321797430959826521383457622194": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu entrou na empresa em fevereiro de 2022 e alegou crise. O TJSC manteve a condenação pelos doze meses daquele ano, no total de R$ 58.462,16, mais que o capital: o imposto de janeiro venceu quando ele já administrava. Negociar parcelamento depois não mudou o resultado.",
+   "trecho": "o tributo venceu em 10.02.2022, quando já exercia a administração da pessoa jurídica"
+  }
+ },
+ "resumo": {
+  "frase": "É crime quando a empresa deixa de repassar o ICMS várias vezes e com a intenção de ficar com o dinheiro cobrado do cliente; o simples atraso não basta. O TJSC se divide sobre como provar essa intenção: há câmaras que condenam pela falta repetida sem acerto da dívida e câmaras que absolvem se não houver outros sinais.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Quando a dívida vira crime",
+    "texto": "A empresa cobra o ICMS do cliente, declara o valor e não o repassa ao Estado. Em dezembro de 2019, o STF decidiu que isso só é crime com contumácia, que é deixar de pagar de forma repetida, e dolo de apropriação, a intenção de ficar com o dinheiro [STJ-000914412] [STJ-000899225]. Vale para o ICMS da própria venda e para a substituição tributária, em que uma empresa recolhe o imposto de outras (Súmula 658 do STJ) [TJSC-321797535586142383504566009262] [TJSC-321787680672801366512003004890]. Omitir vendas ou usar nota fiscal irregular é outro crime, de sonegação com fraude [TJSC-321797341710629161356228702237], e o TJDFT recusou essa acusação quando o imposto tinha sido declarado, sem fraude [TJDFT-9afd60c6-25f2-4de6-8391-56435925f958]."
+   },
+   {
+    "titulo": "Quantos meses sem pagar",
+    "texto": "As ementas lidas não trazem um número mínimo: o STJ manteve condenações por seis meses seguidos, com dívida maior que o capital da empresa, nenhuma tentativa de pagar e outras quatro ações penais [STJ-1514429], e por oito meses seguidos sem tentar parcelar [STJ-1493579]. No TJSC, a 5ª Câmara Criminal manteve condenação por cinco faltas [TJSC-321788442371898936423387039929] e a 4ª condenou por sete meses seguidos [TJSC-321796319950814271768047423614]. Já a 6ª Câmara absolveu réus condenados por 28 [TJSC-321779114545332165693709038793] e 52 faltas [TJSC-321779114545332165693711921819], e a 3ª, por maioria de votos, por 16 [TJSC-321795016389511367271687886651] e 70 [TJSC-321791463799237984528623852437]: para elas, dever não basta, é preciso provar a intenção de ficar com o dinheiro. A própria 3ª Câmara, em maio de 2026, tinha mantido uma condenação com base na falta repetida [TJSC-321779277537432469171448260373]."
+   },
+   {
+    "titulo": "Empresa em crise",
+    "texto": "No STJ, a crise não livrou do crime, porque quem paga o imposto é o cliente, e a empresa só deve repassar [STJ-1437839]. Também não bastou alegar crise de forma genérica, sem prova robusta [STJ-1492152], nem dizer que a prioridade foram os salários [STJ-1482852]. No TJSC, a 1ª e a 4ª Câmaras pediram prova concreta de que era impossível pagar, como documentos contábeis, balanços e fluxo de caixa [TJSC-321789078448243379268484223664] [TJSC-321796319950814271768047423614]; um incêndio comprovado não bastou, porque veio depois da maior parte das faltas [TJSC-321797535586142383504562366409]. A 6ª Câmara do TJSC decidiu de outro modo: absolveu quando a prova indicava pandemia, demissões em massa e um réu afastado por saúde [TJSC-321779114545332165693711921819], e quando o réu contou que clientes não pagaram e que priorizou fornecedores e salários [TJSC-321774471456928410907273311210]."
+   },
+   {
+    "titulo": "Quem responde na empresa",
+    "texto": "No TJSC, há decisões de que constar no contrato como administrador não basta: foi absolvida uma mulher porque o marido tocava o negócio, com procuração [TJSC-321788358243228140512962857220], e outra porque uma terceira pessoa cuidava das finanças [TJSC-321773358179102468420098023790]. A 5ª Câmara foi mais dura: condenou quem emprestou o nome para a empresa funcionar [TJSC-321777566390164916191401916933] e cobrou documentos de quem dizia que outra pessoa mandava [TJSC-321788442371898936423387039929]. No TJDFT, respondeu quem saiu do contrato, mas continuou administrando de fato [TJDFT-0642bde3-623d-4dca-bf41-94dd1d380ee5]. No STJ, a recuperação judicial, plano para a empresa em crise pagar os credores, não livrou o sócio-administrador [STJ-000899225]."
+   },
+   {
+    "titulo": "Parcelou ou pagou",
+    "texto": "Em dezembro de 2026, a 4ª Câmara do TJSC encerrou o caso quanto a três meses que foram totalmente pagos e manteve a condenação pelos outros 16 [TJSC-321797535586142383504566009262]. Já o parcelamento só suspende o processo se for feito antes de o juiz receber a denúncia, a acusação formal, decidiu o STJ em outubro de 2026 [STJ-1499669]. Ele também conta na prova da intenção: nunca ter tentado parcelar pesou contra o réu no STJ [STJ-1437839], e tentar ajudou a absolver na 6ª Câmara do TJSC [TJSC-321772537091205473286529929582] [TJSC-321779114545332165693712273408]. Para a 4ª e a 5ª, parcelamento desfeito depois de poucas parcelas pagas não ajuda [TJSC-321796319950814271768047423614] [TJSC-321788441576968094041695242530]."
+   },
+   {
+    "titulo": "Valor baixo e reparação ao Estado",
+    "texto": "Dívida muito pequena pode não ser crime, pelo princípio da insignificância, mas o limite depende da lei de cada estado: o STJ usou os limites estaduais de R$ 2.500,00 [STJ-1493579] e de R$ 5.000,00 e não aceitou aplicar para trás uma portaria catarinense de 2021 que fixou R$ 50.000 [STJ-000914412]. Nos acórdãos lidos, essa defesa não foi aceita, e a 5ª Câmara do TJSC condenou um réu que tinha sido absolvido por isso [TJSC-321778782890067517338963539577]. Há divergência sobre incluir na condenação a devolução do valor ao Estado. A 4ª Câmara do TJSC inclui, sem a multa fiscal [TJSC-321797538962523730936287632240], e a 5ª retira, porque o Estado tem meios próprios de cobrar [TJSC-321779972542179344493669282287]; no STJ, uma decisão de setembro de 2026 aceitou essa reparação [STJ-1492152]."
+   }
+  ],
+  "favor": [
+   "TJSC-321788358243228140512962857220",
+   "TJSC-321795016389511367271687886651",
+   "TJSC-321791463799237984528623852437",
+   "TJSC-321779114545332165693711921819",
+   "TJSC-321772537091205473286529929582",
+   "TJSC-321774471456928410907273311210"
+  ],
+  "contra": [
+   "STJ-1514429",
+   "STJ-1437839",
+   "STJ-1493579",
+   "TJSC-321796319950814271768047423614",
+   "TJSC-321777566390164916191401916933",
+   "TJSC-321797593521494536533805870831"
+  ],
+  "tribunais": {
+   "STJ": "Segue o STF, que em 2019 exigiu falta de pagamento repetida e intenção de ficar com o dinheiro [STJ-000914412], e tira essa intenção dos fatos [STJ-1439984]: pesaram seis meses seguidos sem pagar, com dívida acima do capital da empresa [STJ-1514429], e nenhum parcelamento [STJ-1437839]. Nos casos lidos sobre esse crime, manteve as condenações, várias vezes por não poder reexaminar provas [STJ-1498885].",
+   "TJSC": "Segue a mesma regra, mas as câmaras divergem sobre a prova da intenção. A 4ª e a 5ª condenaram pela falta repetida, sem acerto da dívida [TJSC-321796319950814271768047423614] [TJSC-321781289742614063491787204468]; em um caso de dezembro de 2026, a 5ª disse que basta deixar de pagar por vontade própria, várias vezes [TJSC-321797508070779152797855234939]. A 6ª absolveu réus condenados por 52 faltas [TJSC-321779114545332165693711921819] e a 3ª, por maioria, por 70, sem outros sinais da intenção [TJSC-321791463799237984528623852437].",
+   "relacao": "parte",
+   "comparacao": "Os dois exigem falta de pagamento repetida e intenção de ficar com o dinheiro. A diferença está na prova: o STJ, que não reexamina provas, aceitou condenações por poucos meses seguidos sem acerto da dívida, e a 3ª e a 6ª Câmaras do TJSC absolveram em casos com muito mais faltas, por não verem outros sinais da intenção."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Dois dos acórdãos lidos condenam por esse crime: declarar e não pagar é crime quando há intenção de ficar com o dinheiro público [TJDFT-73e7bfa4-ff91-40a5-a290-0117e56ba459], e responde quem administra de fato, mesmo fora do contrato [TJDFT-0642bde3-623d-4dca-bf41-94dd1d380ee5]. Em outro, acusados de sonegar com fraude ficaram absolvidos, porque o ICMS tinha sido declarado [TJDFT-9afd60c6-25f2-4de6-8391-56435925f958]. Os demais tratam só de fraude, que é outro crime, e nenhum dos cinco diz quantos meses sem pagar são necessários.",
+    "relacao": null
+   }
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "TJSC": {
+    "total": 1450,
+    "placar": {
+     "negou": 888,
+     "em_parte": 202,
+     "aceitou": 201,
+     "outro": 149,
+     "nao_identificado": 8,
+     "nao_conheceu": 2
+    }
+   },
+   "STJ": {
+    "total": 8,
+    "placar": {
+     "negou": 5,
+     "aceitou": 2,
+     "nao_conheceu": 1
+    }
+   },
+   "TJDFT": {
+    "total": 5,
+    "placar": {
+     "em_parte": 3,
+     "negou": 1,
+     "outro": 1
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 82,
+    "placar": {
+     "negou": 77,
+     "aceitou": 4,
+     "em_parte": 1
+    }
+   },
+   "TJSC": {
+    "total": 25,
+    "placar": {
+     "nao_identificado": 1,
+     "negou": 22,
+     "aceitou": 1,
+     "outro": 1
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 937 do STF (repercussão geral)": "com tese",
+   "Súmula Vinculante 24 do STF": "com tese",
+   "Súmula 446": "vigente",
+   "Súmula 658": "vigente",
+   "Tema 256": "com tese (2009-11-25)"
+  }
+ }
+}

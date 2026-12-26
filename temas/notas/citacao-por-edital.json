@@ -1,0 +1,532 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-000889197": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A ré queria anular a citação porque ninguém pediu o endereço dela a órgãos públicos e concessionárias (empresas como as de luz e água). O STJ não anulou: esse pedido é uma possibilidade, não uma obrigação, e o juiz avalia caso a caso. As buscas feitas não são revistas ali (Súmula 7).",
+   "trecho": "A norma processual não impõe a obrigatoriedade da expedição de ofícios a cadastros públicos e concessionárias de serviços públicos antes da citação por edital"
+  },
+  "TJDFT-1cbb3780-dfb0-4357-bab2-73445e462f78": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O Distrito Federal queria citar uma devedora por edital numa cobrança de dívida pública, sem ter mandado o oficial de justiça. O TJDFT negou: o edital só cabe quando falham a carta e o oficial, e ainda havia cadastros a consultar, como os das concessionárias.",
+   "trecho": "o Distrito Federal não comprovou que houve tentativa frustrada de citação por oficial de justiça"
+  },
+  "TJSC-321689359175990976212164188651": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Num despejo com cobrança de aluguéis, a ré foi defendida pela Defensoria Pública como curadora especial (quem defende a pessoa citada por edital que não aparece). O TJSC manteve a citação: houve defesa técnica e nenhum prejuízo. A ementa não diz quais buscas foram feitas.",
+   "trecho": "CURADOR ESPECIAL QUE APRESENTA DEFESA FORMAL E TÉCNICA. AUSÊNCIA DE PREJUÍZO."
+  },
+  "STJ-000847417": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A devedora não foi achada em 7 endereços, obtidos nos sistemas Bacenjud, Renajud, Infojud e Siel. O STJ manteve o edital: pedir dados às empresas de serviços públicos, como luz e água, é uma alternativa do juiz, não uma imposição da lei.",
+   "trecho": "a requisição de informações às concessionárias de serviços públicos consiste em uma alternativa dada ao Juízo, e não uma imposição legal"
+  },
+  "TJDFT-68a271f1-833d-4c44-9525-520511ed977d": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "As cartas a um réu voltaram com “destinatário ausente”, e as pesquisas mostravam endereços certos. O oficial de justiça não foi lá. A turma anulou a citação e a sentença. Como ele já veio ao processo com advogado, não precisa de nova citação, mas ganha prazo para se defender.",
+   "trecho": "não demonstra que o local seja desconhecido, inexistente ou desvinculado do citando"
+  },
+  "TJSC-321782826389501643783608406300": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Numa cobrança de notas fiscais, houve três cartas, visita do oficial de justiça e pesquisa em sistemas oficiais e nas empresas de água e luz. O TJSC manteve o edital: não é preciso consultar todos os cadastros, como Serasa e SPC, e o réu teve curador especial.",
+   "trecho": "A ausência de consultas específicas a cadastros privados como SERASA, SPC e SINESP não invalida o ato citatório"
+  },
+  "STJ-000827885": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Ao corrigir uma omissão, o STJ mudou a decisão anterior. Disse que o edital exige esgotar os meios comuns de localização e tratou como necessário pedir dados a órgãos públicos e concessionárias. A ementa não conta o que faltou nem o resultado final do caso.",
+   "trecho": "REQUISIÇÃO NOS CADASTROS DE ÓRGÃOS PÚBLICOS E DE CONCESSIONÁRIAS DE SERVIÇOS PÚBLICOS. NECESSIDADE."
+  },
+  "TJDFT-ea165e88-bb84-456e-8e10-d0be81037652": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O réu, cobrado pelo aluguel de um veículo, dizia que faltou procurá-lo onde o carro foi achado. O TJDFT manteve o edital: era só um ponto na rua, sem número, e todos os endereços encontrados nos sistemas já tinham sido tentados.",
+   "trecho": "consiste apenas em referência ao local em que o veículo foi encontrado em via pública"
+  },
+  "TJSC-321787334615632493715671633618": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O TJSC manteve o edital, porque as tentativas de citação pessoal falharam. Aplicou a decisão do STJ de março de 2026: pedir dados a órgãos públicos e concessionárias não é obrigatório, e o juiz avalia se as buscas bastaram.",
+   "trecho": "CITAÇÃO POR EDITAL - VALIDADE - TENTATIVAS DE CITAÇÃO PESSOAL FRUSTRADAS"
+  },
+  "STJ-000894641": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A parte citada por edital numa cobrança de dívida tentou anular a citação. O STJ manteve: houve busca nos sistemas Bacenjud, Renajud e Infojud e tentativas em endereços diferentes. Pedir dados às concessionárias é opção do juiz.",
+   "trecho": "não sendo obrigatória, contudo, a requisição de informações a concessionárias de serviços públicos"
+  },
+  "TJDFT-6ab4add7-fadb-41c6-88c7-346522c83f36": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Depois de 19 tentativas em 12 endereços, o juiz ainda mandou tentar mais um, que vinha só de um registro financeiro isolado. Quem cobrava recorreu, e o TJDFT validou o edital: não se exige busca sem fim, ainda mais quando o devedor parece se esquivar.",
+   "trecho": "não se exigindo o exaurimento absoluto e ilimitado de todas as possibilidades teóricas de localização"
+  },
+  "TJSC-321688164669602846796946206698": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A parte cobrada por serviços de ensino, defendida pela Defensoria Pública como curadora especial, pediu para anular a citação. O TJSC manteve: houve defesa técnica e nenhum prejuízo. A ementa não diz quais buscas foram feitas.",
+   "trecho": "TESE DE NULIDADE DA CITAÇÃO POR EDITAL. INOCORRÊNCIA. VALIDADE DO ATO."
+  },
+  "STJ-941655": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os réus disseram que havia endereços no processo sem tentativa. O STJ não analisou o recurso, porque teria de rever provas (Súmula 7). Ficou valendo a decisão local: houve tentativas nos endereços fornecidos e pesquisas no Renajud, no Infojud e no Sisbajud.",
+   "trecho": "a análise da suficiência das diligências realizadas é matéria fático-probatória, insuscetível de revisão em recurso especial"
+  },
+  "TJDFT-ac905988-31fc-438e-9a2e-2ef72d48776a": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A carta voltou com “endereço insuficiente”, e o edital saiu sem visita do oficial de justiça. O TJDFT anulou a citação, a sentença e a cobrança que veio depois. Esse erro pode ser apontado por simples pedido no processo, mesmo na fase de cobrança.",
+   "trecho": "A frustração da citação postal impõe a tentativa de citação por oficial de justiça antes da adoção da citação ficta"
+  },
+  "TJSC-321698787402427612850780370572": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A parte cobrada, por meio do curador especial (quem defende a pessoa citada por edital que não aparece), pediu a anulação. O TJSC manteve: houve várias tentativas sem sucesso e consulta ao Sisbajud, ao Infojud, ao Detran e ao Renajud, entre outros.",
+   "trecho": "CONSULTA AOS SISTEMAS DO SISBAJUD, INFOJUD, DETRAN, RENAJUD, ENTRE OUTROS. VÁRIAS INVESTIDAS INEXITOSAS."
+  },
+  "STJ-955034": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O réu dizia que nem todos os endereços conhecidos foram tentados. O STJ manteve o edital: o tribunal local concluiu que as tentativas se esgotaram e que houve pesquisa em cadastros oficiais. Mudar isso exigiria rever provas (Súmula 7).",
+   "trecho": "É válida a citação por edital quando reconhecido pelas instâncias ordinárias o exaurimento das tentativas de citação pessoal"
+  },
+  "TJDFT-c7eaf302-2d29-4474-b32c-c3e5d1345211": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O oficial de justiça certificou por engano que o endereço não existia, mas o carteiro já tinha ido lá três vezes. O TJDFT desfez a sentença, que já era definitiva, e mandou repetir o processo a partir da citação.",
+   "trecho": "os elementos dos autos demonstram que o endereço era conhecido, existia e era localizável"
+  },
+  "TJSC-321787687035845548492603549042": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram, e o devedor ganhou. Só o endereço da petição inicial foi tentado, e só uma vez; outros, que estavam no processo, ficaram de fora. O TJSC anulou a citação e a sentença. O processo volta para tentar esses endereços.",
+   "trecho": "Embora constassem outros endereços em pesquisa juntada aos autos, não houve tentativa de citação nesses locais antes do deferimento da citação ficta"
+  },
+  "STJ-000811701": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Era uma cobrança de dívida pública (execução fiscal). O oficial de justiça foi ao endereço fiscal e soube que a parte não morava mais lá. O STJ manteve o edital: mandar carta para o mesmo lugar seria inútil. As provas não são revistas ali (Súmula 7).",
+   "trecho": "Dessa forma, a citação por carta, no mesmo endereço, seria inócua"
+  },
+  "TJDFT-1c91f16a-cd5e-4c4d-9d7e-dca9d58bc629": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Em novembro de 2025, o TJDFT tinha anulado esta citação por achar que só um sistema foi consultado. O banco mostrou pesquisas em vários, com endereços já tentados, e a decisão mudou: o edital vale. A parte citada também já tinha vindo ao processo se defender.",
+   "trecho": "foram realizadas pesquisas em múltiplos sistemas (SISBAJUD, RENAJUD, SERASAJUD e SINESP/INFOSEG)"
+  },
+  "TJSC-321789474652951634032271001343": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor dizia que faltou consultar outros bancos de dados e usar números de telefone. O TJSC manteve: houve várias buscas sem achar endereço útil, e a lei não exige pesquisa sem limite. Aplicou o Tema 1338 do STJ.",
+   "trecho": "o ordenamento jurídico não exige pesquisa ilimitada e exaustiva em toda e qualquer base de dados existente"
+  },
+  "STJ-1440213": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O STJ desfez uma decisão que já era definitiva. O edital foi usado porque uma autoridade estrangeira disse não saber onde a pessoa estava. Só que se afirmava que ela morava no Brasil, e ninguém mostrou que a procurou aqui. O processo volta à citação.",
+   "trecho": "a citação ficta foi deferida sem a demonstração de providências concretas de localização do demandado no Brasil"
+  },
+  "TJDFT-3338a440-71a1-47f8-8568-899768654ed5": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem cobrava a dívida pública pediu o edital depois que a carta e o oficial de justiça falharam. O TJDFT negou: ainda havia sistemas de pesquisa disponíveis, já sugeridos no processo, que não tinham sido consultados.",
+   "trecho": "A existência de outros sistemas de pesquisa disponíveis ao exequente para obtenção do endereço da executada, sugeridos inclusive, mas ainda não consultados"
+  },
+  "TJSC-321796146953473557726644664359": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Um documento do processo trazia o endereço completo da ré na Itália, e ninguém tentou citá-la lá. O TJSC anulou a citação e a sentença. Ela recorreu com advogada própria, não precisa ser citada de novo e tem 15 dias úteis para se defender.",
+   "trecho": "Existindo endereço completo da ré na Itália, indicado em documento juntado aos autos"
+  },
+  "STJ-000836971": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Numa cobrança de condomínio, o devedor dizia que faltaram buscas. O STJ manteve o edital: houve muitas tentativas e pesquisas em órgãos públicos, concessionárias e cadastros de crédito. Quem avalia se as buscas bastaram é o tribunal local (Súmula 7).",
+   "trecho": "PESQUISAS REALIZADAS JUNTO A ÓRGÃOS PÚBLICOS, CONCESSIONÁRIAS DE SERVIÇO PÚBLICO E CADASTROS DE RESTRIÇÃO DE CRÉDITO"
+  },
+  "TJDFT-e67675b4-6957-454c-ba60-d2868094f409": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A validade do edital não estava em discussão. O réu queria novo prazo de recurso porque a sentença só foi comunicada à Defensoria Pública, sua curadora especial. O TJDFT negou: esse aviso eletrônico basta, e o advogado que chega depois não reabre prazos.",
+   "trecho": "O ingresso posterior de advogado constituído não reabre prazos recursais já consumados quando a parte esteve regularmente representada por curadoria especial"
+  },
+  "TJSC-321677781233207147729228279632": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor pediu a anulação durante a cobrança. O TJSC manteve: o oficial de justiça certificou que o endereço atual era desconhecido, e o devedor foi defendido por curador especial, o que afastou o prejuízo.",
+   "trecho": "CERTIDÃO DE OFICIAL DE JUSTIÇA DE QUE O ENDEREÇO ATUAL DO EXECUTADO É DESCONHECIDO"
+  },
+  "STJ-1478589": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O curador especial, que defende quem foi citado por edital, só informou um endereço depois da publicação. O STJ manteve a citação: a validade se mede pelo que se sabia na hora, e todos os endereços disponíveis até ali tinham sido tentados.",
+   "trecho": "O endereço informado pela curadoria especial somente depois da citação ficta não invalida o ato regularmente praticado"
+  },
+  "TJDFT-08ad6286-5289-414a-8950-f29e19be31ee": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem cobrava a dívida pública pediu o edital. O TJDFT negou: só um dos dois endereços encontrados foi tentado, e não houve consulta aos sistemas do tribunal nem às concessionárias, como as de luz e água.",
+   "trecho": "A simples frustração da citação por carta e por Oficial de Justiça não justifica a citação por edital quando não foram diligenciados todos os endereços do Executado"
+  },
+  "TJSC-321712689312435756008495002105": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A ré reclamava da forma de publicação do edital. O TJSC manteve: a plataforma do Conselho Nacional de Justiça ainda não funcionava, e sair no diário oficial do tribunal bastou. A dívida não prescreveu (não passou do prazo), porque a credora não ficou parada.",
+   "trecho": "PUBLICAÇÃO DO EDITAL NO DIÁRIO OFICIAL DESTE TRIBUNAL QUE SUPRE O PRESSUPOSTO EXIGIDO"
+  },
+  "STJ-1460029": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Era uma ação para anular outro processo, sobre reconhecimento de mãe e pai socioafetivos (por afeto, não por sangue). O STJ não analisou o recurso sobre a falta de buscas, porque teria de rever provas (Súmula 7). Ficou valendo a decisão que confirmou o edital.",
+   "trecho": "A aferição do esgotamento das diligências de localização para autorizar a citação por edital demanda reexame do conjunto fático-probatório"
+  },
+  "TJDFT-38efcaef-717c-415c-85d2-d58283f8857c": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor pediu a anulação já na fase de cobrança. O TJDFT manteve: houve tentativas por oficial de justiça e por sistemas, o endereço do processo foi tentado várias vezes, e o outro era impreciso. Aplicou o Tema 1338: não é preciso esgotar todos os meios.",
+   "trecho": "o endereço constante dos autos foi reiteradamente diligenciado, e o endereço indicado como alternativo revela-se impreciso"
+  },
+  "TJSC-321797609767324635790676967290": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O juízo obteve um endereço novo num sistema oficial, mas ninguém tentou citar o réu lá. O TJSC anulou a citação e tudo o que veio depois, inclusive a sentença. Nomear um curador especial não conserta a falta de citação válida.",
+   "trecho": "É nula a citação por edital quando não diligenciado endereço novo obtido em sistema oficial à disposição do juízo"
+  },
+  "STJ-941322": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Depois de mandar publicar o edital, o próprio juiz determinou nova visita do oficial de justiça. Para o STJ, isso mostra que as tentativas não tinham acabado. As rés deixaram de ser tratadas como quem perdeu o prazo de defesa (revelia).",
+   "trecho": "determinou nova diligência de citação por oficial de justiça, o que evidencia a ausência de exaurimento das tentativas de localização"
+  },
+  "TJDFT-88deded4-4a6c-4c8c-9c47-5963d5778aaf": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O TJDFT anulou a citação por entender que só o sistema Sisbajud foi consultado, sem Renajud e Infojud. Atenção: em abril de 2026, no mesmo processo, o tribunal viu que houve outras pesquisas, voltou atrás e validou o edital.",
+   "trecho": "O juízo singular deferiu consulta apenas ao sistema SISBAJUD para promover a localização das agravantes"
+  },
+  "TJSC-321683285286576846625276025615": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ré não foi achada por carta nem pelo oficial de justiça, e a pesquisa no Infoseg deu o mesmo endereço. O TJSC manteve o edital. A empresa estava extinta na Junta Comercial desde 1993, com paradeiro desconhecido.",
+   "trecho": "CONSULTA AO SISTEMA INFOSEG QUE APONTOU ENDEREÇO IDÊNTICO AO DA DILIGÊNCIA FRUSTRADA"
+  },
+  "STJ-951456": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O edital já tinha sido anulado por falta de buscas. Para o STJ, com isso a ação não segurou o prazo de cobrança desde o início: mensalidades de 2013, cobradas em 2018, prescreveram (passaram do prazo). A Defensoria, que venceu como curadora especial, recebe honorários.",
+   "trecho": "há descumprimento do art. 240, § 2, do CPC, o que afasta a retroação da interrupção prevista no § 1 e impõe o reconhecimento da prescrição"
+  },
+  "TJDFT-114deea0-fd48-4911-bdb5-a45535b20839": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O Distrito Federal queria o edital para cobrar IPTU e TLP (taxa de limpeza pública). O TJDFT negou: faltou provar consulta a cadastros como os da Neoenergia e da Caesb (luz e água) ou pedido ao juiz. A Súmula 414 do STJ não dispensa buscas razoáveis.",
+   "trecho": "O Distrito Federal não comprovou consulta a bancos de dados relevantes, como Neoenergia, CAESB e outros"
+  },
+  "TJSC-321779583113387509843540482844": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Cartas voltaram com “não procurado” ou “endereço insuficiente”, e o oficial de justiça não foi a todos os endereços. Também faltou consultar o INSS e o Caged (cadastro de empregos), o que o TJSC tratou como obrigatório. A citação e a sentença foram anuladas.",
+   "trecho": "O esgotamento dos meios de localização inclui a consulta obrigatória aos sistemas auxiliares da justiça, como o INSS e o CAGED"
+  },
+  "STJ-1516489": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Numa ação por acidente de trânsito, a parte citada por edital teve curador especial e só apareceu depois. O STJ manteve a citação: não viu prejuízo que obrigasse a repetir o processo e disse que, em regra, bastam os sistemas de pesquisa do Judiciário.",
+   "trecho": "O esgotamento das diligências não se confunde com a realização de todas as buscas imagináveis"
+  },
+  "TJDFT-d0f57104-46c6-4a62-a9c0-ae20dd4216ec": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O réu dizia que faltou tentar um endereço que aparecia no Sisbajud. O TJDFT manteve o edital: o endereço era impreciso, incompleto e sem prova de ligação com ele. Antes houve carta, oficial de justiça e consulta a cinco sistemas.",
+   "trecho": "por se tratar de informação imprecisa, incompleta e sem comprovação de vínculo efetivo com o domicílio do agravante"
+  },
+  "TJSC-321797611979333978977831963092": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O cadastro de uma concessionária mostrava um endereço, mas a carta voltou “não procurado”, e o oficial de justiça não foi lá. O réu só apareceu depois da fase de provas. O TJSC anulou a sentença e reabriu o prazo de defesa, sem precisar de nova citação.",
+   "trecho": "não convalida os atos anteriores quando demonstrado prejuízo decorrente da supressão de oportunidades essenciais ao contraditório"
+  },
+  "STJ-000908943": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Aqui o STJ só escolheu o recurso que viraria o Tema 1338, sobre ser ou não obrigatório pedir dados a órgãos públicos e concessionárias antes do edital, e mandou suspender os recursos iguais. A resposta veio depois, em março de 2026.",
+   "trecho": "se há obrigatoriedade de expedição de ofício a cadastros de órgãos públicos e concessionárias de serviços públicos para localizar o réu antes da citação por edital"
+  },
+  "TJDFT-12dfa9fd-3b90-4203-8cec-e2599d2b7936": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A parte cobrada provou que morava em endereço fixo antes mesmo do processo. Para o TJDFT, consultar uma concessionária, como a de luz, seria simples e eficaz para achá-la. A citação e tudo o que veio depois foram anulados.",
+   "trecho": "a consulta a cadastros de concessionárias de serviço público, como a de energia elétrica, seria diligência simples e eficaz para a sua localização"
+  },
+  "TJSC-321722263426897102765756108028": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Endereços e telefones que apareceram na consulta judicial foram ignorados. A pedido da Defensoria Pública, curadora especial da ré, o TJSC anulou a citação por edital e tudo o que veio depois, inclusive a sentença.",
+   "trecho": "MEIOS DE CIENTIFICAÇÃO NÃO ESGOTADOS. ENDEREÇOS E TELEFONES DE CONSULTA JUDICIAL IGNORADOS."
+  },
+  "TJSC-321725368724317606128122173970": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma empresa foi citada por edital sem consulta a todos os sistemas do Judiciário nem às concessionárias, principalmente para achar o sócio administrador. O TJSC anulou a citação e os atos seguintes. A decisão é de 2024, anterior ao Tema 1338 do STJ.",
+   "trecho": "E A OUTROS ÓRGÃOS, COMO EMPRESAS CONCESSIONÁRIAS DE SERVIÇOS PÚBLICOS, ESPECIALMENTE PARA LOCALIZAÇÃO DO SÓCIO ADMINISTRADOR DA PESSOA JURÍDICA"
+  },
+  "TJSC-321796332941681499231772085769": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "As pesquisas mostravam endereços novos de dois réus, e ninguém tentou citá-los lá. O TJSC anulou a sentença: a defesa genérica do curador especial não substitui a da própria pessoa, que não pôde pedir provas nem participar da perícia.",
+   "trecho": "A contestação por negativa geral apresentada pela curadoria especial não sana a nulidade"
+  },
+  "TJDFT-2400d6de-6784-4562-8a36-597486b2afda": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem cobrava a dívida pública pediu o edital, e o juiz negou. O TJDFT permitiu: carta, oficial de justiça e pesquisas falharam. Pelo Tema 1338 do STJ, pedir dados a órgãos públicos e concessionárias não é obrigatório.",
+   "trecho": "mostra-se indevida a exigência de diligências adicionais a sistemas aos quais a parte não possui acesso integral"
+  },
+  "TJSC-321676570705881119581259334632": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem cobrava recorreu e ganhou. O TJSC validou o edital: as tentativas de citação pessoal falharam, e o oficial de justiça certificou que o endereço atual era desconhecido. A cobrança continua.",
+   "trecho": "NULIDADE DE CITAÇÃO POR EDITAL. INOCORRÊNCIA. TENTATIVAS FRUSTRADAS DE CITAÇÃO PESSOAL."
+  },
+  "TJSC-321693335461804663739144056101": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os sistemas informatizados mostraram endereços do réu, e ninguém tentou citá-lo neles. A pedido da Defensoria Pública, curadora especial, o TJSC anulou a citação e a sentença.",
+   "trecho": "INEXISTÊNCIA DE TENTATIVA DE CITAÇÃO NOS ENDEREÇOS FORNECIDOS PELOS SISTEMAS INFORMATIZADOS"
+  },
+  "TJDFT-5c00618b-1051-49bf-8fc2-22acff7aaf71": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O endereço do réu estava no processo e foi confirmado por pesquisas, mas não houve ordem de citação para lá. O TJDFT anulou a citação e a condenação dele e mandou liberar o dinheiro penhorado. Esse erro pode ser apontado mesmo depois da decisão definitiva.",
+   "trecho": "o endereço efetivamente vinculado ao recorrente, embora conhecido, não foi regularmente diligenciado"
+  },
+  "TJDFT-f89d7518-8ec1-4a6f-9667-7df2c05add7b": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Por erro, a ordem de citação foi para um endereço que não era o da pessoa; o certo estava no processo. O TJDFT considerou nulo o edital feito depois e desfez decisão anterior que supôs, sem base no processo, que o prazo de defesa tinha sido devolvido.",
+   "trecho": "torna nula a citação por edital feita posteriormente, já que o endereço real, que consta dos autos, sequer foi diligenciado"
+  },
+  "TJSC-321727988979942881592790553217": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Houve só uma carta, e os endereços achados na pesquisa eletrônica não foram todos tentados nem descartados. A pedido da Defensoria Pública, curadora especial, o TJSC anulou a citação por edital e os atos seguintes.",
+   "trecho": "APENAS UMA TENTATIVA DE CITAÇÃO VIA POSTAL. ENDEREÇOS INDICADOS NA CONSULTA ELETRÔNICA QUE NÃO FORAM ESGOTADOS"
+  },
+  "TJDFT-c4df459d-af75-402d-b6b9-23284427c0f3": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O réu tinha informado um endereço no Rio de Janeiro em outro processo com o mesmo banco, no mesmo juízo, e ninguém tentou lá. O TJDFT anulou a citação e a sentença. A falta de consulta ao Sisbajud pesou, mas sozinha não anularia.",
+   "trecho": "endereço no Rio de Janeiro/RJ informado pelo próprio demandado em processo contemporâneo entre as mesmas partes"
+  },
+  "TJSC-321681936619027337083863421007": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Numa cobrança de dívida pública (execução fiscal), ninguém mandou o oficial de justiça ao endereço da empresa. O TJSC anulou o edital: nesse tipo de cobrança, ele só cabe depois que falham a carta e o oficial.",
+   "trecho": "NO ENDEREÇO DA EMPRESA EXECUTADA, NÃO SE TENTOU A CITAÇÃO POR OFICIAL DE JUSTIÇA"
+  },
+  "TJSC-321793288817417458241576011251": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma certidão dizia que o réu estaria preso no Paraná, e isso não foi conferido. O TJSC anulou a citação e a sentença: não se exige busca total, mas uma informação concreta como essa tinha de ser verificada antes do edital.",
+   "trecho": "a informação prestada por suposto ex-sogro de que ele estaria custodiado no Estado do Paraná"
+  },
+  "TJDFT-466016f2-0580-49bd-b9d1-cf01f07bbd24": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O oficial de justiça foi uma só vez ao local e anotou que a pessoa estava ausente. O TJDFT anulou a citação e os atos seguintes: faltaram visitas em outros horários ou sinais de que ela se escondia. A defesa ganha novo prazo.",
+   "trecho": "A única tentativa de citação presencial realizada por oficial de justiça, em dia e horário únicos, com simples anotação de ausência"
+  },
+  "TJSC-321797688685344174843408437426": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor apontou que uma pesquisa no Bacenjud, mandada pelo juiz, não foi comprovada. O TJSC manteve o edital mesmo assim: houve tentativas seguidas em endereços diferentes, e o Tema 1338 do STJ exige esgotamento razoável, não total.",
+   "trecho": "SUCESSIVAS TENTATIVAS DE LOCALIZAÇÃO EM DIFERENTES ENDEREÇOS - ESGOTAMENTO RAZOÁVEL DOS MEIOS DISPONÍVEIS"
+  },
+  "TJSC-321797622815396214654270612650": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O caso não é de citação, mas do aviso de um bloqueio de dinheiro feito por edital. O TJSC usou o mesmo raciocínio do Tema 1338 do STJ e validou o aviso: carta, oficial de justiça e pesquisas em sistemas não tinham dado resultado.",
+   "trecho": "restou justificada a intimação do executado pela via editalícia"
+  },
+  "TJSC-321797549065245429357577336725": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O TJSC manteve o edital: houve mandados, cartas e pesquisas nos sistemas do Judiciário. Os réus apareceram depois, mas o prazo de defesa já tinha acabado. Como a citação valia, aparecer não devolve o prazo.",
+   "trecho": "não possuindo o posterior comparecimento espontâneo das partes demandadas o condão de restituir prazo processual regularmente consumado"
+  },
+  "TJSC-321797550940758235879188835678": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O TJSC não aceitou o pedido de anulação: ele já tinha sido rejeitado em outro recurso, de forma definitiva, e o curador especial não tocou no assunto na defesa. As buscas feitas também foram consideradas suficientes.",
+   "trecho": "A mesma tese já foi apreciada e rejeitada em agravo de instrumento julgado por esta Câmara, com trânsito em julgado"
+  },
+  "TJSC-321797610438035651101318815143": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A citação foi mantida: a carta, o pedido a outra comarca e as pesquisas no Infojud e no Siel não deram resultado, e nenhum endereço certo surgiu depois. A sentença caiu por outro motivo: os réus não puderam produzir provas.",
+   "trecho": "Inexistindo indicação de endereço certo posteriormente identificado, afasta-se a nulidade"
+  },
+  "TJSC-321797609767324635790706294000": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem cobrava tentou salvar o edital e perdeu. Endereços vindos de sistemas oficiais e de bancos, além de telefones, não foram usados, e o juiz não explicou por quê. A citação segue anulada, mas a dívida continua; por isso, o credor não paga honorários.",
+   "trecho": "não sendo válida quando subsistem endereços e contatos disponíveis sem diligência efetiva ou descarte fundamentado"
+  },
+  "TJSC-321797610438035651101331669830": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Só um endereço foi tentado, embora houvesse outros nos sistemas, na resposta de uma operadora de telefonia e num ofício da Fazenda Municipal. O TJSC anulou a citação e a sentença. Disse que esse erro pode ser apontado depois, se ainda não foi decidido.",
+   "trecho": "sem a realização de diligências nos demais endereços obtidos nos sistemas conveniados"
+  },
+  "TJSC-321797536232642109843477389380": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O TJSC manteve o edital: falharam as tentativas no endereço do contrato e nos achados pelos sistemas do juízo, o que basta pelo Tema 1338 do STJ. A dívida também não prescreveu (não passou do prazo de cobrança) antes da citação.",
+   "trecho": "TENTATIVAS FRUSTRADAS EM ENDEREÇO INFORMADO QUANDO DA CONTRATAÇÃO E NAQUELES OBTIDOS POR SISTEMAS DISPONÍVEIS AO JUÍZO"
+  },
+  "TJSC-321797457889725703631294763312": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem cobrava queria o edital num pedido para alcançar o patrimônio de uma empresa. O TJSC negou por enquanto: só houve duas cartas, e havia outros endereços no processo ainda não tentados. Se tudo falhar, o edital pode ser pedido de novo.",
+   "trecho": "EXISTÊNCIA DE OUTROS ENDEREÇOS IDENTIFICADOS NOS AUTOS E AINDA NÃO DILIGENCIADOS"
+  }
+ },
+ "resumo": {
+  "frase": "Quando o edital saiu cedo demais: havia endereço que ninguém tentou ou faltaram buscas razoáveis, o que o juiz avalia caso a caso. Citação é o aviso oficial de que há um processo; por edital, ele é só publicado, porque a pessoa não foi encontrada.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Não é preciso procurar em todo lugar",
+    "texto": "Em 18 de março de 2026, no Tema 1338, o STJ decidiu que pedir dados a órgãos públicos e concessionárias (empresas como as de luz e água) não é obrigatório: em regra, basta tentar os endereços do processo e os achados nos sistemas de pesquisa do Judiciário. Antes, uma decisão do STJ de 2022 tratou esse pedido como necessário [STJ-000827885]; outras, de 2023 e 2024, já diziam que era só uma opção do juiz [STJ-000847417] [STJ-000889197]. O TJSC, em 2024, e o TJDFT, em 2025, anularam citações em que faltou consultar concessionárias [TJSC-321725368724317606128122173970] [TJDFT-12dfa9fd-3b90-4203-8cec-e2599d2b7936]. Depois do Tema 1338, os dois aplicaram a regra nova [TJSC-321789474652951634032271001343] [TJDFT-2400d6de-6784-4562-8a36-597486b2afda]."
+   },
+   {
+    "titulo": "Endereço conhecido que ninguém tentou",
+    "texto": "Mesmo depois do Tema 1338, isso leva à anulação. O TJSC anulou quando havia endereço novo em sistema oficial [TJSC-321797609767324635790676967290], endereço completo na Itália [TJSC-321796146953473557726644664359] ou notícia, não conferida, de que o réu estaria preso [TJSC-321793288817417458241576011251]; o TJDFT, quando o réu tinha dado o endereço em outro processo com o mesmo banco [TJDFT-c4df459d-af75-402d-b6b9-23284427c0f3]. Mas, para o TJDFT, endereço vago, sem número ou sem ligação com a pessoa não conta [TJDFT-ea165e88-bb84-456e-8e10-d0be81037652] [TJDFT-d0f57104-46c6-4a62-a9c0-ae20dd4216ec]. E, para o STJ, endereço que só apareceu depois do edital não anula [STJ-1478589]."
+   },
+   {
+    "titulo": "Quando a carta volta",
+    "texto": "Se a carta volta com anotações como “não procurado”, “endereço insuficiente” ou “destinatário ausente”, falta mandar o oficial de justiça, servidor que leva a ordem do juiz em mãos; sem isso, houve anulação no TJSC [TJSC-321797611979333978977831963092] e no TJDFT [TJDFT-ac905988-31fc-438e-9a2e-2ef72d48776a] [TJDFT-68a271f1-833d-4c44-9525-520511ed977d]. O TJDFT também anulou quando ele foi uma só vez e anotou ausência [TJDFT-466016f2-0580-49bd-b9d1-cf01f07bbd24]. Do outro lado, o edital valeu depois de três cartas, visita do oficial e pesquisa em vários sistemas [TJSC-321782826389501643783608406300], e depois de 19 tentativas em 12 endereços [TJDFT-6ab4add7-fadb-41c6-88c7-346522c83f36]."
+   },
+   {
+    "titulo": "Cobrança de dívida pública",
+    "texto": "Na execução fiscal (cobrança de impostos e outras dívidas públicas), o edital cabe quando falham as outras formas de citação (Súmula 414 e Tema 102 do STJ). Em 2023, o TJSC anulou porque o oficial de justiça não foi ao endereço da empresa [TJSC-321681936619027337083863421007]; em 2022, o STJ manteve a decisão que validou o edital: ele tinha ido lá, e a carta para o mesmo lugar seria inútil [STJ-000811701]. Em 2025, o TJDFT negou o edital mesmo após carta e oficial, porque faltavam outros cadastros ou endereços [TJDFT-3338a440-71a1-47f8-8568-899768654ed5] [TJDFT-08ad6286-5289-414a-8950-f29e19be31ee]. Em junho de 2026, com o Tema 1338, permitiu: tentativas e pesquisas já tinham falhado [TJDFT-2400d6de-6784-4562-8a36-597486b2afda]."
+   },
+   {
+    "titulo": "Curador especial e quem aparece depois",
+    "texto": "Curador especial é quem defende a pessoa citada por edital que não aparece, papel que pode ser da Defensoria Pública. No TJSC, decisões de julho de 2023 e junho de 2026 mantiveram a citação também porque essa defesa evitou prejuízo [TJSC-321689359175990976212164188651] [TJSC-321782826389501643783608406300]; outras, de dezembro de 2026, dizem que ela não conserta o erro [TJSC-321797609767324635790676967290] [TJSC-321796332941681499231772085769]. Quem vem ao processo depois não precisa ser citado de novo, mas ganha novo prazo de defesa se a citação era nula e houve prejuízo [TJSC-321797611979333978977831963092]; se era válida, o prazo perdido não volta [TJSC-321797549065245429357577336725]. O STJ manteve a citação de quem teve curador, apareceu depois e não sofreu prejuízo [STJ-1516489]."
+   },
+   {
+    "titulo": "O que acontece com o processo",
+    "texto": "Anulada a citação, caem os atos seguintes, inclusive a sentença, e o processo volta para a citação ou para a defesa [TJSC-321797609767324635790676967290] [TJSC-321796146953473557726644664359]; dinheiro penhorado (bloqueado para pagar a dívida) pode ser liberado [TJDFT-5c00618b-1051-49bf-8fc2-22acff7aaf71]. O erro pode ser apontado até contra decisão definitiva [STJ-1440213] [TJDFT-c7eaf302-2d29-4474-b32c-c3e5d1345211], mas não se o pedido já foi rejeitado de forma definitiva [TJSC-321797550940758235879188835678]. A dívida não some só por isso [TJSC-321797609767324635790706294000]. Mas pode prescrever, isto é, passar do prazo de cobrança: no STJ, foi o que ocorreu com mensalidades de 2013 cobradas em 2018, porque a citação anulada não segurou o prazo [STJ-951456]."
+   }
+  ],
+  "favor": [
+   "STJ-1440213",
+   "STJ-941322",
+   "STJ-951456",
+   "TJSC-321797609767324635790676967290",
+   "TJSC-321796146953473557726644664359",
+   "TJSC-321793288817417458241576011251"
+  ],
+  "contra": [
+   "STJ-000847417",
+   "STJ-1478589",
+   "STJ-1516489",
+   "TJSC-321782826389501643783608406300",
+   "TJSC-321789474652951634032271001343",
+   "TJSC-321797688685344174843408437426"
+  ],
+  "tribunais": {
+   "STJ": "O edital vale quando as buscas razoáveis falharam; não é preciso fazer todas as imagináveis, e o juiz avalia caso a caso [STJ-1516489]. Endereço informado só depois não anula [STJ-1478589]. Anulou quando ninguém mostrou ter procurado a pessoa no Brasil [STJ-1440213] e quando o próprio juiz ainda mandava procurá-la [STJ-941322]. Em outros casos, nem analisou se as buscas bastaram, porque isso exigiria rever provas (Súmula 7) [STJ-941655].",
+   "TJSC": "Aplica o Tema 1338: em setembro e dezembro de 2026, o edital valeu depois de várias tentativas [TJSC-321797688685344174843408437426], mesmo sem consulta a todos os bancos de dados [TJSC-321789474652951634032271001343]. Anula quando havia endereço conhecido sem tentativa [TJSC-321797609767324635790676967290] ou notícia, não conferida, de que o réu estaria preso [TJSC-321793288817417458241576011251]. Em setembro de 2024, antes do Tema 1338, anulou também por falta de consulta a todos os sistemas e às concessionárias [TJSC-321725368724317606128122173970].",
+   "relacao": "igual",
+   "comparacao": "A regra é a mesma: bastam buscas razoáveis, mas endereço conhecido tem de ser tentado. A decisão do TJSC que exigiu consultar concessionárias é de 2024, anterior ao Tema 1338. Em maio de 2026, já depois dele, uma câmara do TJSC ainda tratou como obrigatória a consulta ao INSS e ao Caged; em setembro, outra não exigiu todos os cadastros."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Aplica o Tema 1338: em junho de 2026, permitiu o edital em cobrança de dívida pública sem exigir mais cadastros [TJDFT-2400d6de-6784-4562-8a36-597486b2afda]; em novembro, manteve a citação quando o endereço apontado era impreciso [TJDFT-38efcaef-717c-415c-85d2-d58283f8857c]. Anula quando havia endereço no processo sem tentativa [TJDFT-5c00618b-1051-49bf-8fc2-22acff7aaf71] ou quando o oficial de justiça foi uma só vez ao local [TJDFT-466016f2-0580-49bd-b9d1-cf01f07bbd24]. Em novembro de 2025, antes do Tema 1338, anulou por falta de consulta a concessionárias, como a de luz [TJDFT-12dfa9fd-3b90-4203-8cec-e2599d2b7936].",
+    "relacao": "igual"
+   }
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-18",
+  "tribunais": {
+   "STJ": {
+    "total": 47,
+    "placar": {
+     "negou": 24,
+     "nao_conheceu": 10,
+     "aceitou": 8,
+     "outro": 3,
+     "em_parte": 2
+    }
+   },
+   "TJDFT": {
+    "total": 385,
+    "placar": {
+     "negou": 261,
+     "aceitou": 75,
+     "outro": 18,
+     "em_parte": 31
+    }
+   },
+   "TJSC": {
+    "total": 910,
+    "placar": {
+     "negou": 488,
+     "aceitou": 270,
+     "outro": 43,
+     "em_parte": 98,
+     "nao_identificado": 9,
+     "nao_conheceu": 2
+    }
+   }
+  },
+  "internos": {
+   "TJDFT": {
+    "total": 40,
+    "placar": {
+     "aceitou": 2,
+     "negou": 32,
+     "outro": 4,
+     "em_parte": 1,
+     "nao_conheceu": 1
+    }
+   },
+   "STJ": {
+    "total": 49,
+    "placar": {
+     "aceitou": 5,
+     "negou": 40,
+     "em_parte": 1,
+     "nao_conheceu": 2,
+     "outro": 1
+    }
+   },
+   "TJSC": {
+    "total": 70,
+    "placar": {
+     "aceitou": 7,
+     "negou": 52,
+     "outro": 8,
+     "em_parte": 3
+    }
+   }
+  },
+  "precedentes": {
+   "Súmula 282": "vigente",
+   "Súmula 414": "vigente",
+   "Tema 82": "com tese (2009-05-13)",
+   "Tema 102": "com tese (2009-03-25)",
+   "Tema 1338": "com tese (2026-03-18)"
+  }
+ }
+}
