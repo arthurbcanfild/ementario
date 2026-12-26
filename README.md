@@ -1,1 +1,56 @@
-# projeto-jurisprudencia
+# Ementário: pesquisa gratuita de jurisprudência
+
+Site público, sem login e sem anúncios, para pesquisar acórdãos dos últimos 5 anos. A busca roda no navegador e lê só os pedaços do índice de que precisa, então não há servidor nem IA paga: o resultado vem direto da base.
+
+- **Pesquisa** por palavras, frase exata, exclusão e sinônimos jurídicos, com filtros, placar do que aconteceu com os recursos e link oficial em cada acórdão.
+- **Entendimentos:** 20 temas com recortes, placar por ano, súmulas e temas do STF e do STJ, e um resumo feito por IA a partir das ementas, sempre com aviso.
+- **Cobertura:** o que há na base, até quando, e quais tribunais faltam e por quê.
+
+Números, limites e próximos passos: [ANDAMENTO.md](ANDAMENTO.md). Quer ajudar? Veja [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Pastas
+
+| Pasta | O que faz |
+|---|---|
+| `coleta/` | Baixa os dados de cada tribunal, padroniza, classifica por regras e oculta dados pessoais |
+| `indexador/` | Transforma a base em arquivos de busca e monta as páginas de temas |
+| `temas/` | Pesquisas prontas, notas e resumos de cada tema |
+| `site/` | Páginas e motor de busca |
+| `testes/` | Testes das regras e da busca, e as 30 pesquisas de conferência |
+| `.github/workflows/` | Coleta semanal e montagem na nuvem |
+
+Os dados brutos e as bases não ficam no código (`dados/` é ignorada). As bases de trabalho, já com nomes de partes ocultados, ficam na *release* `base`.
+
+## Rodar
+
+Requer Python 3.11+ e Node 22.13+; não há dependências para instalar. Os precedentes do STJ usam o `pdftotext` (pacote `poppler-utils`).
+
+```bash
+python3 coleta/baixar_stj.py && python3 coleta/importar_stj.py
+```
+
+```bash
+python3 coleta/precedentes_stj.py && python3 coleta/precedentes_stf.py
+```
+
+```bash
+npm run montar && npm run servir
+```
+
+```bash
+npm run teste
+```
+
+`npm run montar` deixa o site completo em `dados/pronto`, que pode ser servido por qualquer hospedagem de arquivos que aceite leitura parcial (HTTP Range).
+
+## Licença e fontes
+
+O código usa a [licença MIT](LICENSE). Os textos das decisões são públicos e pertencem às fontes:
+
+- STJ: [Portal de Dados Abertos](https://dadosabertos.web.stj.jus.br/), licença CC-BY.
+- TJSC: [pesquisa pública de jurisprudência](https://busca.tjsc.jus.br/jurisprudencia/).
+- Teses e súmulas vinculantes do STF: [Banco Nacional de Precedentes](https://pangeabnp.pdpj.jus.br/), do CNJ.
+
+Fonte tipográfica: Atkinson Hyperlegible Next (licença OFL).
+
+Matéria e resultado são definidos por regras automáticas e podem ter erro. O site não substitui a leitura da decisão no link oficial.

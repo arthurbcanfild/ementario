@@ -1,0 +1,141 @@
+// Monta o índice estático de cada tribunal a partir da base única.
+// Uso: node indexador/montar.mjs [pasta_das_bases] [pasta_saida] [TRIBUNAL...]
+import { DatabaseSync } from "node:sqlite";
+import { deflateRawSync } from "node:zlib";
+import fs from "node:fs";
+import path from "node:path";
+import { tokens, fimDoTitulo } from "../site/nucleo/texto.js";
+import { grupoClasse } from "./classes.mjs";
+import { retirados } from "./remover.mjs";
+
+const PARTE = 40e6;      // tamanho máximo de cada arquivo
+const DOCS_BLOCO = 16;   // ementas por bloco comprimido
+const TERMOS_BLOCO = 128;
+export const DIA0 = Date.UTC(2015, 0, 1);
+
+class Vetor { // bytes que crescem
+  constructor() { this.b = new Uint8Array(12); this.n = 0; }
+  byte(x) {
+    if (this.n === this.b.length) { const c = new Uint8Array(this.n * 2); c.set(this.b); this.b = c; }
+    this.b[this.n++] = x;
+  }
+  num(x) { while (x > 127) { this.byte((x & 127) | 128); x >>>= 7; } this.byte(x); }
+  fim() { return this.b.subarray(0, this.n); }
+}
+
+class Pacote { // grava blocos em arquivos numerados; bloco nunca cruza arquivo
+  constructor(pasta, nome) { Object.assign(this, { pasta, nome, parte: -1, pos: 0, total: 0, fd: null }); }
+  por(buf) {
+    if (this.fd === null || (this.pos && this.pos + buf.length > PARTE)) {
+      if (this.fd !== null) fs.closeSync(this.fd);
+      this.fd = fs.openSync(path.join(this.pasta, `${this.nome}-${++this.parte}.bin`), "w"); this.pos = 0;
+    }
+    fs.writeSync(this.fd, buf);
+    const r = [this.parte, this.pos, buf.length];
+    this.pos += buf.length; this.total += buf.length;
+    return r;
+  }
+  fechar() { if (this.fd !== null) fs.closeSync(this.fd); }
+}
+
+function montar(db, tribunal, destino, maximo = 0) {
+  const pasta = destino + ".novo";
+  fs.rmSync(pasta, { recursive: true, force: true });
+  fs.mkdirSync(pasta, { recursive: true });
+  // pedidos de remoção atendidos: ficam fora de tudo (texto, busca, placar e contagem)
+  const fora = retirados(db.prepare("SELECT uid FROM acordaos WHERE tribunal=?").all(tribunal).map((r) => r.uid));
+  // teto do tribunal: ficam os dias mais recentes que cabem, sempre inteiros
+  let desde = "", cabe = maximo;
+  if (maximo) for (const r of db.prepare("SELECT julgado, count(*) n FROM acordaos WHERE tribunal=? GROUP BY 1 ORDER BY 1 DESC").all(tribunal)) { if ((cabe -= r.n) < 0 && desde) break; desde = r.julgado; }
+  const ONDE = `WHERE tribunal=?${desde ? ` AND julgado>='${desde}'` : ""}${fora.length ? ` AND uid NOT IN (${fora.map((u) => `'${u.replaceAll("'", "''")}'`)})` : ""}`;
+  const N = db.prepare(`SELECT count(*) n FROM acordaos ${ONDE}`).get(tribunal).n;
+  const listas = { materia: [], resultado: [], orgao: [], relator: [], classe: [] };
+  const mapas = Object.fromEntries(Object.keys(listas).map((k) => [k, new Map()]));
+  const cod = (k, v) => { v ||= "Não informado"; let i = mapas[k].get(v); if (i === undefined) { i = listas[k].length; listas[k].push(v); mapas[k].set(v, i); } return i; };
+  const col = { materia: new Uint8Array(N), resultado: new Uint8Array(N), orgao: new Uint16Array(N), relator: new Uint16Array(N), classe: new Uint8Array(N), dia: new Uint16Array(N), tam: new Uint8Array(N) };
+  const termos = new Map(); // raiz -> {df, ult, post, pos}
+  const txt = new Pacote(pasta, "texto"), blocosTxt = [];
+  let lote = [], d = 0, soma = 0;
+  const descarregar = () => { if (lote.length) { blocosTxt.push(txt.por(deflateRawSync(JSON.stringify(lote), { level: 9 }))); lote = []; } };
+  for (const r of db.prepare(`SELECT * FROM acordaos ${ONDE} ORDER BY julgado DESC, uid`).iterate(tribunal)) {
+    col.materia[d] = cod("materia", r.materia); col.resultado[d] = cod("resultado", r.resultado);
+    col.orgao[d] = cod("orgao", r.orgao); col.relator[d] = cod("relator", r.relator);
+    col.classe[d] = Math.min(255, cod("classe", grupoClasse(tribunal, r.classe)));
+    col.dia[d] = Math.max(0, (Date.parse(r.julgado) - DIA0) / 864e5);
+    const num = r.processo.match(/[\d.\-]+$/)?.[0].replace(/\D/g, "") ?? "";
+    const corte = fimDoTitulo(r.ementa), ocor = new Map();
+    let q = 0;
+    for (const k of tokens(r.ementa)) {
+      if (k.vazia) continue;
+      q++;
+      for (const t of k.neg ? [k.t, k.neg] : [k.t]) {
+        let o = ocor.get(t); if (!o) ocor.set(t, o = { ti: 0, co: 0, ps: [] });
+        if (k.i < corte) o.ti++; else o.co++;
+        o.ps.push(k.p);
+      }
+    }
+    if (num && !ocor.has(num)) ocor.set(num, { ti: 1, co: 0, ps: [] });
+    col.tam[d] = Math.min(255, Math.round(Math.sqrt(q) * 5)); soma += q;
+    for (const [t, o] of ocor) {
+      let e = termos.get(t); if (!e) termos.set(t, e = { df: 0, ult: -1, post: new Vetor(), pos: new Vetor() });
+      e.df++; e.post.num(d - e.ult - 1); e.ult = d;
+      e.post.byte((Math.min(15, o.ti) << 4) | Math.min(15, o.co));
+      e.pos.num(o.ps.length); let a = 0; for (const p of o.ps) { e.pos.num(p - a); a = p; }
+    }
+    lote.push([r.uid, r.processo, r.publicado, r.ementa, r.decisao, r.link]);
+    if (lote.length === DOCS_BLOCO) descarregar();
+    d++;
+  }
+  descarregar(); txt.fechar();
+
+  const post = new Pacote(pasta, "listas"), pos = new Pacote(pasta, "posicoes"), dic = new Pacote(pasta, "termos");
+  const ordem = [...termos.keys()].sort((a, b) => (a < b ? -1 : 1)), blocosDic = [];
+  for (let i = 0; i < ordem.length; i += TERMOS_BLOCO) {
+    const linhas = {};
+    for (const t of ordem.slice(i, i + TERMOS_BLOCO)) {
+      const e = termos.get(t);
+      linhas[t] = [e.df, ...post.por(e.post.fim()), ...pos.por(e.pos.fim())];
+    }
+    blocosDic.push([ordem[i], ...dic.por(deflateRawSync(JSON.stringify(linhas), { level: 9 }))]);
+  }
+  post.fechar(); pos.fechar(); dic.fechar();
+  const colunas = {}, partes = []; let off = 0;
+  for (const [k, v] of Object.entries(col)) {
+    const z = deflateRawSync(Buffer.from(v.buffer), { level: 9 });
+    colunas[k] = [off, z.length, v.BYTES_PER_ELEMENT]; off += z.length; partes.push(z);
+  }
+  fs.writeFileSync(path.join(pasta, "colunas.bin"), Buffer.concat(partes));
+  const datas = db.prepare(`SELECT min(julgado) de, max(julgado) ate FROM acordaos ${ONDE}`).get(tribunal);
+  const versao = Date.now().toString(36);
+  fs.writeFileSync(path.join(pasta, "indice.json"), JSON.stringify({ tribunal, versao, n: N, media: soma / N, docsBloco: DOCS_BLOCO, listas, colunas, termos: blocosDic, textos: blocosTxt }));
+  fs.rmSync(destino, { recursive: true, force: true });
+  fs.renameSync(pasta, destino);
+  const MB = (x) => (x / 1e6).toFixed(1) + " MB";
+  console.log(`${tribunal}: ${N} acórdãos, ${ordem.length} termos | textos ${MB(txt.total)}, listas ${MB(post.total)}, posições ${MB(pos.total)}, termos ${MB(dic.total)}, colunas ${MB(off)}`);
+  const anos = Object.fromEntries(db.prepare(`SELECT substr(julgado,1,4) a, count(*) n FROM acordaos ${ONDE} GROUP BY 1`).all(tribunal).map((r) => [r.a, r.n]));
+  return { sigla: tribunal, n: N, ...datas, versao, anos };
+}
+
+// Cada tribunal tem a própria base: dados/bases/STJ.sqlite
+const [origem = "dados/bases", saida = "dados/publicar", ...so] = process.argv.slice(2);
+const local = (n) => JSON.parse(fs.readFileSync(new URL(n, import.meta.url)));
+const fichas = local("tribunais.json"), ordemFixa = Object.keys(fichas);
+const bases = fs.statSync(origem).isDirectory() ? fs.readdirSync(origem).filter((f) => f.endsWith(".sqlite")).map((f) => path.join(origem, f)) : [origem];
+fs.mkdirSync(saida, { recursive: true });
+const arqCob = path.join(saida, "cobertura.json");
+const cob = fs.existsSync(arqCob) ? JSON.parse(fs.readFileSync(arqCob)) : { tribunais: [] }, vistos = new Set();
+for (const arq of bases) {
+  const db = new DatabaseSync(arq, { readOnly: true });
+  for (const { t } of db.prepare("SELECT DISTINCT tribunal t FROM acordaos").all()) {
+    vistos.add(t);
+    if (so.length && !so.includes(t)) continue;
+    const info = montar(db, t, path.join(saida, t), +(process.env.MAXIMO ?? fichas[t]?.maximo ?? 0));
+    info.atualizado = (db.prepare("SELECT max(em) e FROM arquivos").get()?.e ?? new Date().toISOString()).slice(0, 10);
+    cob.tribunais = [...cob.tribunais.filter((x) => x.sigla !== t), info];
+  }
+  db.close();
+}
+const lugar = (s) => { const i = ordemFixa.indexOf(s); return i < 0 ? 999 : i; };
+cob.tribunais = cob.tribunais.filter((x) => vistos.has(x.sigla)).map((x) => ({ ...x, ...fichas[x.sigla] })).sort((a, b) => lugar(a.sigla) - lugar(b.sigla));
+cob.pendentes = local("pendentes.json");
+fs.writeFileSync(arqCob, JSON.stringify(cob));

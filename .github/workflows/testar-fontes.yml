@@ -1,0 +1,21 @@
+name: Testar acesso às fontes
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/testar-fontes.yml]
+permissions:
+  contents: read
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Uma requisição leve por fonte
+        run: |
+          for u in https://jurisprudencia.cjf.jus.br/dados-abertos \
+                   https://dadosabertos.web.stj.jus.br/group/jurisprudencia \
+                   https://jurisprudencia.stf.jus.br/ \
+                   https://eprocwebcon.tjsc.jus.br/ ; do
+            curl -sS -L -m 40 -o corpo.html -w "%{http_code} %{size_download} $u\n" "$u" || echo "FALHOU $u"
+            sleep 2
+          done

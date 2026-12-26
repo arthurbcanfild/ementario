@@ -1,0 +1,70 @@
+name: Coleta semanal
+on:
+  schedule: [{ cron: "17 7 * * 1" }]   # segunda, 4h17 em Brasília
+  workflow_dispatch:
+  push:
+    branches: [claude/youthful-johnson-d6aomc]
+    paths: [.github/workflows/coleta-semanal.yml, coleta/estado.sh]
+permissions:
+  contents: write
+concurrency: { group: coleta, cancel-in-progress: false }
+jobs:
+  stj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q testes/test_regras.py
+      - run: coleta/estado.sh baixar STJ
+      - run: python3 coleta/baixar_stj.py dados/stj dados/bases/STJ.sqlite
+      - run: python3 coleta/importar_stj.py dados/stj dados/bases/STJ.sqlite
+      - run: python3 coleta/reprocessar.py dados/bases/STJ.sqlite
+      - run: coleta/estado.sh enviar STJ
+  # Monta o site inteiro. Se uma fonte falhar, o trabalho para e o site publicado fica como estava.
+  site:
+    needs: stj
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NODE_OPTIONS: --max-old-space-size=12000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: coleta/estado.sh baixar STJ && coleta/estado.sh baixar TJSC
+      - name: Aplicar as regras atuais à base do TJSC
+        run: "[ ! -f dados/bases/TJSC.sqlite ] || python3 coleta/reprocessar.py dados/bases/TJSC.sqlite"
+      - name: Súmulas, temas repetitivos e teses do STF
+        run: |
+          sudo apt-get install -y -q poppler-utils >/dev/null
+          python3 coleta/precedentes_stj.py & a=$!
+          python3 coleta/precedentes_stf.py & b=$!
+          wait $a; wait $b
+      - run: npm run -s montar
+      - run: npm run -s teste
+      - name: Conferir resumos e avisar o que precisa ser refeito
+        run: |
+          ls temas/notas | sed 's/.json$//' | xargs -P4 -I{} sh -c 'node indexador/conferir_notas.mjs {} > conf-{}.txt 2>&1 || echo "{}: FALHOU" >> conf-{}.txt'
+          cat conf-*.txt | grep -E "^[a-z0-9-]+: (ok|FALHOU)" > conferido.txt || true
+          certos=$(grep -c ": ok" conferido.txt || true); todos=$(ls temas/notas | wc -l)
+          refazer=$(sed -n '/^PRECISAM SER REFEITOS/,$p' montagem.txt | tail -n +2)
+          { echo "## Temas para refazer"; echo "${refazer:-Nenhum.}"; echo; echo "## Conferência dos resumos: $certos de $todos"; cat conferido.txt; echo; du -sh dados/pronto; } >> "$GITHUB_STEP_SUMMARY"
+          [ -z "$refazer" ] || echo "::warning::Há tema de Entendimentos para refazer. Veja o resumo desta execução."
+          echo "resumos conferidos: $certos de $todos"
+          [ "$certos" = "$todos" ] || { grep -v -h "^  regra" conf-*.txt | grep -v ": ok" | head -40; exit 1; }
+      # Publicação desligada. Para ligar: Settings > Pages > Source "GitHub Actions" e a variável PUBLICAR = sim.
+      - if: vars.PUBLICAR == 'sim'
+        uses: actions/upload-pages-artifact@v3
+        with: { path: dados/pronto }
+  publicar:
+    needs: site
+    if: vars.PUBLICAR == 'sim'
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.p.outputs.page_url }}" }
+    steps:
+      - id: p
+        uses: actions/deploy-pages@v4

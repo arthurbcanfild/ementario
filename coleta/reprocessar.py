@@ -1,0 +1,62 @@
+"""Reaplica as regras a uma base já coletada, sem baixar nada.
+
+Tribunais estaduais: matéria, resultado e nomes ocultos. STJ: só os nomes, porque
+matéria e resultado usam campos que a base não guarda.
+
+Uso: python3 coleta/reprocessar.py dados/bases/TJSC.sqlite
+"""
+import hashlib
+import multiprocessing
+import sys
+import time
+
+import base
+import regras
+import regras_tj
+import tjsc
+
+LOTE = 20000
+
+
+def versao():
+    """Muda quando muda uma regra ou a lista de prenomes."""
+    nomes = hashlib.sha1(" ".join(sorted(regras._PRENOMES)).encode()).hexdigest()[:8]
+    return f"r{regras.VERSAO}t{regras_tj.VERSAO}n{nomes}"
+
+
+def refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado):
+    if tribunal == "STJ":
+        return regras.esconder_pessoas(ementa), regras.esconder_na_decisao(decisao) if decisao else decisao, materia, resultado
+    e = regras_tj.esconder(ementa)
+    return e, decisao, regras_tj.materia(e, orgao, classe, tjsc.competencia(orgao)), regras_tj.resultado(e)
+
+
+def _um(linha):
+    rid, *campos = linha
+    novo = refazer(*campos)
+    return (*novo, rid) if novo != tuple(campos[3:]) else None
+
+
+def main(arquivo):
+    con = base.abrir(arquivo)
+    con.execute("CREATE TABLE IF NOT EXISTS feito(nome TEXT PRIMARY KEY, versao TEXT)")
+    marca = "{}#{}#{}".format(versao(), *con.execute("SELECT count(*), max(rowid) FROM acordaos").fetchone())
+    if con.execute("SELECT versao FROM feito WHERE nome='regras'").fetchone() == (marca,):
+        print("nada a fazer")
+        return
+    regras.registrar_julgadores(r[0] for r in con.execute("SELECT DISTINCT relator FROM acordaos"))
+    t0, lidos, mudou, ultimo = time.time(), 0, 0, 0
+    # os processos nascem depois do registro dos julgadores e herdam a lista
+    with multiprocessing.get_context("fork").Pool() as grupo:
+        while lote := con.execute("SELECT rowid, tribunal, classe, orgao, ementa, decisao, materia, resultado FROM acordaos WHERE rowid>? ORDER BY rowid LIMIT ?", (ultimo, LOTE)).fetchall():
+            novos = [x for x in grupo.imap_unordered(_um, lote, chunksize=250) if x]
+            con.executemany("UPDATE acordaos SET ementa=?, decisao=?, materia=?, resultado=? WHERE rowid=?", novos)
+            con.commit()
+            lidos, mudou, ultimo = lidos + len(lote), mudou + len(novos), lote[-1][0]
+    con.execute("INSERT OR REPLACE INTO feito VALUES('regras',?)", (marca,))
+    con.commit()
+    print(f"{lidos} acórdãos revistos, {mudou} atualizados em {time.time() - t0:.0f} s")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

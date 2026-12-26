@@ -1,0 +1,388 @@
+"""Regras (sem IA) de resultado, matéria e proteção de dados pessoais.
+
+Valem para todos os tribunais. O que não for reconhecido fica como
+"não identificado": nunca chutar.
+"""
+import os
+import re
+import unicodedata
+
+VERSAO = 2  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
+RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
+MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
+            "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
+            "Processo civil", "Não identificada")
+
+
+def sem_acento(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
+
+def juntar(s):
+    return " ".join((s or "").split())
+
+
+def sem_rotulo(ementa):
+    """Tira a palavra "EMENTA" colada no começo do texto."""
+    return re.sub(r"^\W*E\s?MENTA(?:[\s:.\-–]+|(?=[A-ZÁÂÃÉÊÍÓÔÕÚÇ]{3}))", "", ementa)
+
+
+# ---------------------------------------------------------------- resultado
+_FIM = re.compile(
+    r"\b(?:(?:os|as|o|a) (?:srs?|sras?|exm[oa]s?)\.?,? (?:mins?|ministr|desembargador|juiz)[^.]{0,400}?\bvot"
+    r"|votaram|votou com|presidiu|presidencia d|lavrara|sustent(?:ou|aram)|ausente|impedid[oa]s? (?:o|a)\b"
+    r"|nao participou|dr[a]?\. )")
+_LHE = r"(?:-?\s?(?:lhes?|se-lhes?|se)\b,?)?"
+_ADV = r"(?: (?:integral|total|tambem|igualmente|ainda|,)+)*"
+_EVENTOS = [
+    ("de_oficio", r"(?:conced\w*|concessao)[^,;.]{0,80},? (?:de|ex) oficio|de oficio,? (?:para )?(?:conced\w*|determin\w*)[^,;.]{0,60}"),
+    ("parcial", r"\bconhec\w* (?:parcialmente|em parte)|parcialmente conhec\w*|conhec\w* (?:d[aeo]s? [^,;.]{3,60}? )(?:parcialmente|em parte)\b"),
+    ("nao_conheceu", r"\bnao (?:se )?(?:os? |as? )?conhec\w*|\bnao conhecimento|negar seguimento|negou seguimento|nao (?:os )?admit\w*"),
+    ("em_parte", r"(?:dar|deu|deram|dando)" + _LHE + r"(?: lhes?)?,? parcial(?:mente)? provimento"
+                 r"|(?:dar|deu|deram|dando)" + _LHE + r",? em parte,? provimento"
+                 r"|(?:dar|deu|deram|dando)" + _LHE + _ADV + r" provimento (?:parcial|em parte)"
+                 r"|(?:dar|deu|deram|dando)" + _LHE + r" provimento ao[^,;.]{3,60}? em parte\b"
+                 r"|parcialmente (?:prover|provid\w*|proced\w*|acolh\w*|conced\w*|defer\w*)|prover (?:parcialmente|em parte)"
+                 r"|(?:acolh\w*|conced\w*|defer\w*)" + _LHE + r" (?:parcialmente|em parte|parcial)"
+                 r"|(?:acolh\w*|conced\w*|defer\w*) [^,;.]{3,60}? (?:parcialmente|em parte)\b"
+                 r"|(?:julg\w* )?parcialmente procedente|procedente em parte|provimento parcial"),
+    ("negou", r"(?:se )?neg(?:ar|ou|aram|ando|a|ado)\b" + _LHE + r"(?: lhes?)?" + _ADV + r" provimento"
+              r"|neg(?:ar|ou)-?lhes?,?[^,;.]{0,30}, provimento"
+              r"|nao (?:prov\w+|dar provimento|acolh\w*|conced\w*)|desprov\w*|improv\w*|deneg\w*|rejeit\w*|indefer\w*"
+              r"|(?:julg\w*[^,;.]{0,40} )?improced\w*|mant(?:er|iveram|eve) (?:a|o) (?:decisao|acordao)"),
+    ("aceitou", r"(?:dar|deu|deram|dando)" + _LHE + r"(?: lhes?)?" + _ADV + r" (?:total |integral )?provimento"
+                r"|\bprover\b|conced\w*|acolh\w*|\bdefer\w*|(?:julg\w*[^,;.]{0,40} )?\bprocedente"),
+    ("outro", r"prejudicad\w*|afet(?:ar|ou|aram)\b|homolog\w*|(?:conhec\w*|dirim\w*)[^,;.]{0,30} (?:conflito)|declar\w* (?:a )?(?:competen|competente|extint)"
+              r"|extin(?:guir|to|cao)|receb(?:er|eu|eram)a? (?:a )?(?:denuncia|queixa)|julg\w* extint|incompetencia|admitiu o incidente|ratific\w*|cancelamento do tema|desist|questao de ordem|suspen(?:der|sao)"),
+]
+_RE_EVENTOS = re.compile("|".join(f"(?P<{n}>{p})" for n, p in _EVENTOS))
+_SEM_EFEITO = re.compile(r"sem (?:\w+ ){0,3}efeitos? (?:modificativ|infringent)|sem (?:altera|modifica)\w+ (?:d[oe]|no) (?:resultado|julgado)|(?:apenas|somente|tao somente)[^.]{0,40}(?:esclarec|erro material|corrig|sanar)|sem efeitos? (?:modificativ|infringent)")
+
+
+def dispositivo(decisao):
+    """Trecho da decisão que diz o resultado, sem votos, presença e advogados."""
+    t = juntar(decisao)
+    base = sem_acento(t).lower()
+    if len(base) != len(t):  # acento decomposto na origem
+        t = unicodedata.normalize("NFC", t)
+        base = "".join(sem_acento(c).lower()[:1] or " " for c in t)
+    ini = 0
+    m = re.search(r"\bacord(?:am|a|ao|aram)\b", base)
+    if m:
+        ini = m.end()
+    m = re.search(r"por (?:unanimidade|maioria)|unanimemente|a unanimidade|decid(?:iu|e|em|iram)\b", base[ini:])
+    if m:
+        ini += m.start()
+    f = _FIM.search(base, ini)
+    fim = f.start() if f else len(t)
+    return t[ini:fim].strip(" ,.;"), base[ini:fim]
+
+
+def _combinar(texto):
+    ev = []
+    for m in _RE_EVENTOS.finditer(texto):
+        if m.lastgroup != "de_oficio":
+            ev.append(m.lastgroup)
+    parcial = "parcial" in ev
+    ev = [e for e in ev if e != "parcial"]
+    if not ev:
+        return None
+    s = set(ev)
+    if s == {"outro"}:
+        return "outro"
+    s.discard("outro")
+    if s == {"aceitou"}:
+        if re.search(r"acolh", texto) and _SEM_EFEITO.search(texto) and "provimento" not in texto:
+            return "outro"  # embargos só para esclarecer: o resultado não mudou
+        return "em_parte" if parcial else "aceitou"
+    if len(s) == 1:
+        if s == {"em_parte"} and _SEM_EFEITO.search(texto) and "provimento" not in texto:
+            return "outro"
+        return s.pop()
+    if s == {"negou", "nao_conheceu"}:
+        return "negou"
+    if s == {"aceitou", "em_parte"}:
+        return "em_parte"
+    return "outro"  # recursos diferentes com resultados diferentes no mesmo acórdão
+
+
+_FIM_EMENTA = re.compile(
+    r"(?:agravos?|recursos?|embargos|ordem|habeas corpus|writ|apelac\w+|pedido|remessa|mandado|seguranca|reclamacao|acao|incidente)"
+    r"[^.;:]{0,140}")
+
+
+_SO_AGRAVO = re.compile(r"(?:agravo (?:interno|regimental)|embargos(?: de declaracao)?)[^.;]{0,60}(?:provid|acolhid)")
+_DEPOIS_NEGA = re.compile(r"(?:para|e|\.) (?:[^.]{0,80} )?(?:nao conhecer|negar(?:-lhe)? provimento|nao conhecido|desprovido|nao provido)|(?:recurso especial|agravo em recurso especial) (?:nao (?:conhecid|provid)|desprovid)")
+
+
+def resultado(decisao, ementa=""):
+    r = _combinar(dispositivo(decisao)[1]) if decisao else None
+    if r == "aceitou" and ementa:
+        # agravo interno aceito só para, em seguida, rejeitar o recurso principal
+        fim = sem_acento(juntar(ementa)).lower()[-420:]
+        m = _SO_AGRAVO.search(fim)
+        if m and "nao" not in m.group(0) and "desprov" not in m.group(0) and _DEPOIS_NEGA.search(fim, m.end()):
+            return "outro"
+    return r or resultado_ementa(ementa) or "nao_identificado"
+
+
+def resultado_ementa(ementa):
+    """Última frase da ementa ("Agravo interno não provido.")."""
+    base = sem_acento(juntar(ementa)).lower()
+    frases = [f for f in re.split(r"(?<=[a-z)])[.;](?:\s|$)", base[-420:]) if len(f) > 8]
+    for f in reversed(frases[-2:]):
+        m = _FIM_EMENTA.search(f)
+        if not m:
+            continue
+        x = m.group(0)
+        x = re.sub(r"\bparcialmente conhecido e,? (?:nessa|nesta) (?:parte|extensao),? ", "", x)
+        x = re.sub(r"\bconhecido (?:em parte|parcialmente),? e,? (?:nessa|nesta) (?:parte|extensao),? ", "", x)
+        if re.search(r"nao conhecid", x) and not re.search(r"provid", x):
+            return "nao_conheceu"
+        if re.search(r"parcialmente (?:provid|conced|acolhid)|(?:provid|conced|acolhid)\w* em parte|provimento parcial|parcial provimento", x):
+            return "em_parte"
+        if re.search(r"nao provid|desprovid|improvid|denegad|rejeitad|indeferid|improcedente|nega(?:do|-se) provimento|a que se nega|nao acolhid", x):
+            return "negou"
+        if re.search(r"\bprovid|concedid|\bacolhid|\bdeferid|\bprocedente|da-se provimento", x):
+            return "aceitou"
+        if re.search(r"prejudicad", x):
+            return "outro"
+    return None
+
+
+# ----------------------------------------------------------------- matéria
+# (peso no começo da ementa, peso no resto)
+_TEMAS = {
+    "Criminal": r"direito penal|\bpenal\b|processo penal|processual penal|execucao penal|habeas corpus|trafico|estupro|homicidio|roubo|furto|prisao preventiva|dosimetria|lei maria da penha|estelionato|tribunal do juri|organizacao criminosa|crime|latrocinio|receptacao|entorpecente",
+    "Família e sucessões": r"direito de familia|\bfamilia\b|alimentos|alimenticia|alimentante|guarda (?:compartilhada|unilateral|d[aeo])|divorcio|uniao estavel|partilha|inventario|sucessoes|heranca|herdeir|testament|paternidade|curatela|interdicao|adocao|regime de bens|visitas|alienacao parental|poder familiar|investigacao de paternidade|sucessao legitima",
+    "Consumidor": r"consumidor|consumerista|relacao de consumo|plano de saude|codigo de defesa|\bcdc\b|fornecedor|negativacao|cadastro de inadimplentes|vicio do produto|transporte aereo|cobranca indevida|fortuito interno|operadora de (?:plano|saude)|fraude bancaria",
+    "Previdenciário": r"previdenciari|aposentadoria|auxilio-doenca|auxilio-acidente|beneficio assistencial|\bbpc\b|\bloas\b|pensao por morte|\binss\b|segurado especial|salario-maternidade|\brgps\b|incapacidade (?:laborativa|temporaria|permanente)|tempo de (?:servico|contribuicao)|atividade especial|periodo de carencia|previdencia (?:complementar|privada)",
+    "Tributário": r"tributari|execucao fiscal|\bicms\b|\bipi\b|\biss\b|\bissqn\b|\biptu\b|\bitbi\b|\bitcmd\b|\bpis\b|cofins|imposto|credito tributario|\bcsll\b|\birpj\b|\birpf\b|contribuicao (?:previdenciaria|social)|\bcda\b|taxa de|isencao|\bcarf\b",
+    "Administrativo": r"administrativ|servidor|concurso publico|improbidade|licitac|desapropria|militar|fornecimento de medicamento|responsabilidade civil do estado|mandado de seguranca|poder de policia|conselho (?:regional|profissional)|contrato administrativo|ensino superior|agencia reguladora|\banatel\b|\bans\b|\baneel\b|\bsus\b",
+    "Ambiental": r"ambiental|desmatamento|area de preservacao|codigo florestal|poluicao|\bibama\b|licenciamento ambiental|reserva legal",
+    "Empresarial": r"empresarial|recuperacao judicial|falencia|falimentar|falid|societari|propriedade industrial|\bmarca\b|patente|\binpi\b|sociedade anonima|acionista|titulo de credito|duplicata|desconsideracao da personalidade|franquia|sociedade limitada|cedula de credito",
+    "Trabalho": r"direito do trabalho|reclamante|reclamada|verbas rescisorias|horas extras|vinculo empregaticio|\bclt\b|justa causa|insalubridade|adicional de periculosidade|\bfgts\b|terceirizacao",
+    "Civil": r"direito civil|direito privado|(?<!processo )(?<!processual )\bcivil\b(?! publica| e processual civil\. agravo)|responsabilidade civil|sistema financeiro da habitacao|busca e apreensao|contratual|mutuo|corretagem|hipoteca|direitos autorais|direito de vizinhanca|associacao de moradores|acidente de (?:transito|veiculo)|dever de reparar|erro medico|usucapiao|possessori|reintegracao de posse|condomini|locacao|contratos?\b(?! administrativ)|compra e venda|danos? mora|imobiliari|seguro|promessa de compra|alienacao fiduciaria|indenizac|arrendamento",
+    "Processo civil": r"processual civil|processo civil|direito processual|embargos de declaracao|impugnacao especifica|art(?:igo|s)?\.? (?:489|1\.?022|932)|sumulas? n?[.ºos ]*(?:182|115|187|168|315)|desercao|preparo|intempestiv|honorarios (?:recursais|advocaticios|de sucumbencia|sucumbenciais)|cumprimento de sentenca|recurso extraordinario|dissidio jurisprudencial|admissibilidade|prequestionamento|negativa de prestacao",
+}
+_TEMAS = {k: re.compile(v) for k, v in _TEMAS.items()}
+_LEIS = {
+    "Criminal": r"DEL:002848|DEL:003689|LEI:011343|LEI:007210|LEI:012850|LEI:010826|LEI:011340",
+    "Consumidor": r"LEI:008078|LEI:009656",
+    "Previdenciário": r"LEI:008213|LEI:008212|LEI:008742",
+    "Tributário": r"LEI:005172|LEI:006830",
+    "Administrativo": r"LEI:008112|LEI:008429|LEI:008666|LEI:014133|LEI:012016",
+    "Ambiental": r"LEI:012651|LEI:009605|LEI:006938",
+    "Empresarial": r"LEI:011101|LEI:009279|LEI:006404",
+    "Trabalho": r"DEL:005452",
+}
+_LEIS = {k: re.compile(v) for k, v in _LEIS.items()}
+_ESPECIFICAS = ("Família e sucessões", "Previdenciário", "Consumidor", "Empresarial", "Ambiental",
+                "Tributário", "Trabalho", "Administrativo", "Civil")
+
+
+def materia(ementa, orgao="", classe="", leis="", permitidas=None):
+    """`permitidas`: competência do órgão, quando ela define a matéria."""
+    if permitidas and len(permitidas) == 1:
+        return permitidas[0]
+    base = sem_acento(juntar(ementa)).lower()
+    # títulos da ementa: até a primeira tese numerada
+    m = re.search(r"\s(?:1\s?[.\-)]|i\s?[.\-)]|i\. caso em exame)\s", base[:1500])
+    titulo = base[: m.start() if m and m.start() > 25 else 350]
+    resto = base[len(titulo):]
+    pontos = {}
+    for nome, r in _TEMAS.items():
+        if permitidas and nome not in permitidas:
+            continue
+        no_titulo = {x.group(0) for x in r.finditer(titulo)}
+        # rótulo do ramo na abertura ("TRIBUTÁRIO.", "DIREITO DO CONSUMIDOR.") vale mais
+        abre = bool(r.search(titulo[:90]))
+        p = 3 * len(no_titulo) + 2 * abre + min(3, len(r.findall(resto)) * 0.5)
+        if nome in _LEIS and leis and _LEIS[nome].search(leis):
+            p += 2
+        if p:
+            pontos[nome] = p
+    proc = pontos.pop("Processo civil", 0)
+    pontos = {k: v for k, v in pontos.items() if v >= 2}
+    if pontos:
+        # "Civil" é genérica: um ramo específico no título ganha dela
+        espec = {k: v for k, v in pontos.items() if k != "Civil"}
+        if espec and max(espec.values()) >= 3:
+            pontos = espec
+        return max(pontos, key=lambda k: (pontos[k], -MATERIAS.index(k)))
+    return "Processo civil" if proc else "Não identificada"
+
+
+# -------------------------------------------------------- dados pessoais
+_CPF = re.compile(r"\b\d{3}\.?\d{3}\.?\d{3}-\d{2}\b")
+_RG = re.compile(r"\b(RG|CPF|CTPS|CNH|NIT|PIS/PASEP)((?:/MF)?\s*(?:n[.ºo°]*\s*)?:?\s*)[\d][\d.\-/xX]{4,}")
+_EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
+_FONE = re.compile(r"\(\d{2}\)\s?9?\d{4}[-\s]?\d{4}\b")
+_NOME_P = r"(?:[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ][a-záâãàéêíóôõúçü]+|[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ]{3,}|[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ]\.)"
+_NOME = _NOME_P + r"(?:\s+(?:d[aeo]s?|DA|DE|DO|DOS|DAS|e|E)\s+" + _NOME_P + r"|\s+" + _NOME_P + r"){1,6}"
+_PAPEL = (r"(?:[Pp]aciente|[Rr]éus?|[Rr]é|[Cc]orréus?|[Cc]orré|[Vv]ítimas?|[Aa]cusad[oa]s?|[Dd]enunciad[oa]s?|[Ss]entenciad[oa]s?"
+          r"|[Cc]ondenad[oa]s?|[Aa]utor(?:a|es|as)?|[Aa]gravantes?|[Aa]gravad[oa]s?|[Rr]ecorrentes?|[Rr]ecorrid[oa]s?|[Ee]mbargantes?|[Ee]mbargad[oa]s?"
+          r"|[Aa]pelantes?|[Aa]pelad[oa]s?|[Ii]mpetrantes?|[Rr]equerentes?|[Rr]equerid[oa]s?|[Ee]xecutad[oa]s?|[Ee]xequentes?|[Ii]nvestigad[oa]s?"
+          r"|[Tt]estemunhas?|[Gg]enitora?|[Mm]enor|[Ff]alecid[oa]|[Dd]e cujus|[Ss]egurad[oa]|[Ss]ra?\.|[Ss]enhora?|[Dd]ra?\.|[Aa]dvogad[oa]s?"
+          r"|em favor d[eo]|nome d[eo])")
+_CITA_NOME = re.compile(r"\b(" + _PAPEL + r")(,?\s+)(" + _NOME + r")")
+# palavras com inicial maiúscula que não são nome de pessoa
+_NAO_NOME = re.compile(
+    r"(?i)\b(?:min(?:istr[oa])?s?|desembargador\w*|ju[ií]z\w*|rel(?:ator\w*)?|tribuna\w*|turma|se[çc][ãa]o|c[âa]mara|corte|superior|supremo|federa\w*|estad\w*|uni[ãa]o"
+    r"|fazenda|p[úu]blic\w*|minist[ée]rio|procurador\w*|defensor\w*|munic[ií]pio|distrito|justi[çc]a|c[óo]digo|lei|constitui\w*|s[úu]mula|tema|art|artigo|banco|caixa"
+    r"|instituto|inss|companhia|cia|ltda|s\.?/?a|eireli|associa\w*|sindicato|conselho|funda[çc]\w*|empresa|cooperativa|seguradora|sa[úu]de|recurso|agravo|especial"
+    r"|habeas|corpus|embargos|apela\w*|a[çc][ãa]o|direito|processo|civil|penal|estatuto|regimento|carta|magna|pol[ií]cia|delegad\w*|receita|ag[êe]ncia|secretaria|governo|presidente"
+    r"|provid\w*|desprovid\w*|conhecid\w*|parcial\w*|n[ãa]o|preliminar\w*|m[ée]rito|alega\w*|incid[êe]ncia|inciso|c\.?|cpc|cpp|stj|stf|universidade|escola|hospital|condom[ií]nio|esp[óo]lio|sociedade|servi[çc]os?|com[ée]rcio|ind[úu]stria"
+    r"|ltda|engenharia|constru\w*|incorpora\w*|imobili[áa]ri\w*|transport\w*|telecom\w*|seguros?|energia|supermercado\w*|produtos|participa[çc]\w*|administra\w*|holding|comiss[ãa]o|territ[óo]rios?|autarqui\w*|departamento|superintend[êe]ncia|assembleia|prefeitura|c[âa]mbio|cr[ée]dito|consórcio|clube|igreja|col[ée]gio|laborat[óo]rio|farm[áa]cia|na[çc]\w*|brasil\w*|consumidor\w*|servidor\w*|trabalhador\w*|contribuinte\w*|parte|outros?|outras?"
+    r"|dano\w*|prova\w*|pretens\w*|aus[êe]ncia|viola[çc]\w*|benef[ií]cio|pris[ãa]o|crime\w*|pena|absolvi\w*|preenchi\w*|requisito\w*|pedido|decis[ãa]o|ac[óo]rd[ãa]o|senten[çc]a|reexame|necessidade|possibilidade|impossibilidade"
+    r"|segur\w+|contrat\w*|respons\w*|legitimidade|ilegitimidade|prescri\w*|execu[çc]\w*|condena\w*|multa|reincident\w*|prim[áa]ri\w*|r[ée]u\w*|pessoa|menor\w*|idos\w*|advogad\w*|honor[áa]rios)\b")
+
+
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "prenomes.txt"), encoding="utf-8") as _f:
+    _PRENOMES = frozenset(_f.read().split())
+_TOKEN = re.compile(r"[A-Za-zÀ-ÿ]+\.?|\S")
+_INICIAL = re.compile(r"\b[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ][A-Za-zÀ-ÿ]{2,}")
+_LIGA = {"da", "de", "do", "das", "dos", "e"}
+# antes de um nome que deve ficar: julgador, doutrina com cargo, lugar, lei, instituição
+_ANTES_MANTER = re.compile(
+    r"(?i)(?<![\w])(?:min(?:istr[oa])?s?\.?|rela?(?:tor)?(?:a)?\.?|relator\w*|relator\(a\):?|ac[óo]rd[ãa]o|desembargador\w*|des\.?|ju[ií]z\w*|vista|p/|lei|leis|munic[ií]pios?|cidades?|comarcas?|foro|rua|avenida|av\.|bairro|localidade|distrito|loteamento|praia|balne[áa]rio"
+    r"|s[ãa]o|san|santo|santa|porto|hospital|funda[çc][ãa]o|universidade|instituto|escola|caso|penitenci[áa]ri[ao]|pres[ií]dio|opera[çc][ãa]o|projeto|aeroporto|rodovia|fazenda|usina|col[ée]gio"
+    r"|marca|dom|doutrina|professor\w*|prof\.|in|apud|editora|casa|banco|lojas?|grupo|construtora|empresa|sociedade|companhia)"
+    r"(?:\s+(?:o|a|d[aeo]s?|para|convocad\w+|federal|tjsp|tjrs|trf\w*|\())*[\s,:(\"“'‘]*$")
+_JULGADORES = {sem_acento(n).lower() for n in (
+    "Roberto Barroso", "Luís Roberto Barroso", "Gilmar Mendes", "Edson Fachin", "Luiz Edson Fachin", "Ricardo Lewandowski",
+    "André Mendonça", "Flávio Dino", "Alexandre de Moraes", "Cármen Lúcia", "Luiz Fux", "Joaquim Barbosa", "Celso de Mello",
+    "Marco Aurélio", "Marco Aurélio Mello", "Dias Toffoli", "Nunes Marques", "Cristiano Zanin", "Rosa Weber", "Teori Zavascki",
+    "Cezar Peluso", "Ellen Gracie", "Ayres Britto", "Eros Grau", "Sepúlveda Pertence", "Helio Tornaghi")}
+
+
+def registrar_julgadores(nomes):
+    """Relatores conhecidos nunca são escondidos."""
+    _JULGADORES.update(sem_acento(juntar(n)).lower() for n in nomes if n)
+
+
+def _estender_nome(t, i):
+    """A partir de i, avança por palavras de nome próprio. Devolve (fim, quantas)."""
+    fim, n, pos = i, 0, i
+    maiusc = None
+    while pos < len(t):
+        m = re.compile(r"[A-Za-zÀ-ÿ']+").match(t, pos)
+        if not m:
+            break
+        p = m.group(0)
+        if p.lower() in _LIGA and n:
+            pos = m.end() + 1
+            if t[m.end():pos] != " ":
+                break
+            continue
+        if not p[0].isupper() or _NAO_NOME.fullmatch(p) or (len(p) == 1 and n == 0):
+            break
+        if maiusc is None:
+            maiusc = p.isupper()
+        elif maiusc != p.isupper() and len(p) > 1:
+            break
+        fim, n = m.end(), n + 1
+        if n == 7:
+            break
+        prox = t[fim:fim + 2]
+        if prox[:1] == " ":
+            pos = fim + 1
+        elif len(p) == 1 and prox == ". ":
+            pos = fim + 2
+        else:
+            break
+    return fim, n
+
+
+_MARCO = re.compile(r"(?i)marcos? (?:tempora|inicia|fina|interrupt|suspensiv|legal|civil|regulat|zero|prescri|para|d[aeo])")
+
+
+def _esconder_por_prenome(t):
+    saida, ult, pular = [], 0, 0
+    for m in _INICIAL.finditer(t):
+        if m.start() < max(ult, pular):
+            continue
+        if sem_acento(m.group(0)).lower() not in _PRENOMES:
+            continue
+        if _MARCO.match(t, m.start()):
+            continue
+        fim, n = _estender_nome(t, m.start())
+        pular = fim
+        antes = t[max(0, m.start() - 45):m.start()]
+        if n < 2:
+            # prenome sozinho: só quando o contexto deixa claro que é parte
+            if n == 1 and re.search(r"(?:" + _PAPEL + r"|[Rr]ecursos?(?: especia(?:l|is))?(?: d[eo])|[Aa]gravos?(?: \w+)? de|RECURSO(?: ESPECIAL)? DE|\[nome omitido\](?:,| e)) $", antes):
+                saida += [t[ult:m.start()], "[nome omitido]"]
+                ult = fim
+            continue
+        nome = sem_acento(t[m.start():fim]).lower()
+        if _ANTES_MANTER.search(antes) or nome.startswith("maria da penha") or nome.startswith("carolina dieckmann"):
+            continue
+        if any(nome.startswith(j) or j.startswith(nome) or j.endswith(" " + nome) for j in _JULGADORES):
+            continue
+        if re.match(r"\s*(?:&|LTDA|Ltda|S\.?/?A\b|EIRELI|Eireli|ME\b|EPP\b)", t[fim:]):
+            continue
+        saida += [t[ult:m.start()], "[nome omitido]"]
+        ult = fim
+    return "".join(saida) + t[ult:] if saida else t
+
+
+_INTERPOSTO = re.compile(r"\b((?:[Ii]nterpost\w+|[Oo]post\w+|[Ii]mpetrad\w+|[Aa]juizad\w+|[Pp]ropost\w+|INTERPOST\w+|OPOST\w+|IMPETRAD\w+) (?:por|pel[oa]|POR|PEL[OA]) )(" + _NOME + ")")
+_LISTA = re.compile(r"(\[nome omitido\])((?:,| e| E) )(" + _NOME + ")")
+
+
+# primeiro nome raro que sobrou antes do trecho já escondido: "de Franco [nome omitido]"
+_SOBRA_ANTES = re.compile(r"(\b(?:d[aeo]|por|em favor de|e|a|ao)\s)([A-ZÁÂÃÉÊÍÓÔÕÚÇ][a-záâãéêíóôõúçü]+)\s\[nome omitido\]")
+
+
+def esconder_pessoas(texto):
+    """Troca nomes de partes por [nome omitido] e apaga documentos e contatos."""
+    if not texto:
+        return texto
+    t = _CPF.sub("[dado omitido]", texto)
+    t = _RG.sub(r"\1\2[dado omitido]", t)
+    t = _EMAIL.sub("[dado omitido]", t)
+    t = _FONE.sub("[dado omitido]", t)
+
+    def troca(m):
+        nome = m.group(m.lastindex)
+        if _NAO_NOME.search(nome) or len(nome.replace(" ", "")) < 6:
+            return m.group(0)
+        if m.re is _CITA_NOME and m.group(1).isupper():
+            return m.group(0)  # título em maiúsculas: não dá para separar nome de assunto
+        if sem_acento(nome).lower() in _JULGADORES:
+            return m.group(0)
+        return m.group(0)[:-len(nome)] + "[nome omitido]"
+    t = _CITA_NOME.sub(troca, t)
+    t = _INTERPOSTO.sub(troca, t)
+    t = _esconder_por_prenome(t)
+    for _ in range(6):  # listas: "[nome omitido], Fulano e Beltrano"
+        novo = _LISTA.sub(troca, t)
+        if novo == t:
+            break
+        t = novo
+    t = _SOBRA_ANTES.sub(lambda m: m.group(0) if _NAO_NOME.search(m.group(2)) else m.group(1) + "[nome omitido]", t)
+    return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t)
+
+
+_DISP_NOME = re.compile(r"\b((?:interposto|oposto|opostos|impetrado|agravo\w*|recurso\w*|embargos|interno|regimental|especial)[^,.;]{0,25}?\s(?:d[aeo]s?|por|pel[ao])\s)(" + _NOME + r"(?:\s(?:S\.?/?A\.?|LTDA\.?|Ltda\.?))?)")
+
+
+_ADVOGADO = re.compile(r"[^,;]*\b(?:Dr[a]?\.|advogad[oa]|OAB)[^;]*")
+
+
+def esconder_na_decisao(decisao):
+    """Para decisão já limpa: só procura de novo os nomes."""
+    return esconder_pessoas(decisao).replace("[nome omitido]", "[parte]")
+
+
+def limpar_decisao(decisao):
+    """Só votação e resultado: advogados, votos e presença ficam de fora."""
+    d = dispositivo(decisao)[0]
+    d = re.sub(r",?\s*n?os termos do voto.*$", "", d)
+    d = re.sub(r",?\s*vencid[oa]s?,? .*?(?=, (?:n[ãa]o|dar|negar|conhecer|acolher|rejeitar|conceder|denegar|julgar)|$)", "", d)
+    def troca(m):
+        return m.group(0) if _NAO_NOME.search(m.group(2)) else m.group(1) + "[parte]"
+    d = _ADVOGADO.sub("", d)
+    d = _DISP_NOME.sub(troca, esconder_pessoas(d)).replace("[nome omitido]", "[parte]")
+    return d[:600].strip(" ,.;")

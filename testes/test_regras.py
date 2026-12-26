@@ -1,0 +1,135 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "coleta"))
+import io
+
+import regras as R
+import regras_tj as J
+from leitor_json import objetos
+
+R.registrar_julgadores(["Marco Aurélio Bellizze"])
+
+
+class Nomes(unittest.TestCase):
+    def esconde(self, texto, *nomes):
+        t = R.esconder_pessoas(texto)
+        for n in nomes:
+            self.assertNotIn(n, t)
+        return t
+
+    def test_partes(self):
+        self.esconde("Recurso especial de LEANDRO provido. Recurso de IGOR não conhecido", "LEANDRO", "IGOR")
+        self.esconde("interposto por EDEGAR LUÍS CASPERS STRAGLIOTTO e, por fim", "EDEGAR", "CASPERS", "STRAGL")
+        self.esconde("vítimas Ana Souza, Gabriele Serafim Antonin, Carla Fernanda Wolf e outros", "Ana", "Gabriele", "Carla", "Wolf")
+        self.esconde("pedido de extensão de Franco João Pedro da Silva", "Franco", "Silva")
+        self.esconde("CPF 123.456.789-09 e fulano@exemplo.com, tel. (48) 99999-1234", "123.456", "fulano@", "99999")
+
+    def test_mantem(self):
+        for t in ("(REsp 1/SP, Rel. Ministro PAULO DE TARSO SANSEVERINO, TERCEIRA TURMA)",
+                  "Lei Maria da Penha no Município de Antônio Carlos",
+                  "de relatoria do Ministro João Otávio de Noronha", "Marco Aurélio Bellizze votou",
+                  "MARCO TEMPORAL DA PRESCRIÇÃO", "interposto pelo Estado de Santa Catarina",
+                  "ajuizada por Construtora Tenda S.A."):
+            self.assertEqual(R.esconder_pessoas(t), t)
+
+
+class Estaduais(unittest.TestCase):
+    """Formatos reais das ementas do TJSC, com o texto encurtado."""
+
+    def test_resultado(self):
+        for esperado, texto in (
+            ("negou", "DIREITO CIVIL. APELAÇÃO CÍVEL. USUCAPIÃO. RECURSO DESPROVIDO. I. CASO EM EXAME 1. Apelação contra sentença. IV. DISPOSITIVO E TESE 7. Recurso conhecido e desprovido. Tese de julgamento: 1. A posse. Dispositivos relevantes citados: CC, art. 1.238. Jurisprudência relevante citada: TJSC, Apelação n. 1, rel. X, recurso provido, j. 1.1.2024."),
+            ("negou", "DIREITO DO CONSUMIDOR. RECURSO DA PARTE RÉ. DESPROVIMENTO. I. CASO EM EXAME 1. Trata-se de ação. II. QUESTÃO EM DISCUSSÃO 2. A questão."),
+            ("em_parte", "APELAÇÃO CÍVEL. AÇÃO REVISIONAL. RECURSO PARCIALMENTE CONHECIDO E, NESSA PORÇÃO, PROVIDO."),
+            ("outro", "APELAÇÕES CRIMINAIS. RECURSO DA RÉ DESPROVIDO E APELO DO AUTOR PARCIALMENTE PROVIDO."),
+            ("negou", "EMBARGOS DE DECLARAÇÃO EM APELAÇÃO. OMISSÃO. INEXISTÊNCIA. REDISCUSSÃO. ACLARATÓRIOS REJEITADOS."),
+            ("outro", "EMBARGOS DE DECLARAÇÃO. I. CASO EM EXAME 1. X. IV. DISPOSITIVO 5. Embargos de declaração acolhidos, sem efeitos infringentes."),
+            ("aceitou", "ENERGIA ELÉTRICA. IV. DISPOSITIVO E TESE 7. Recurso conhecido e provido, julgando-se improcedentes os pedidos da ação principal."),
+            ("negou", "MANDADO DE SEGURANÇA. ORDEM CONCEDIDA NA ORIGEM. RECURSO CONHECIDO E DESPROVIDO."),
+            ("outro", "MEDICAMENTO. TEMA 1234. JUÍZO DE RETRATAÇÃO NEGATIVO. ACÓRDÃO MANTIDO."),
+            # o resultado fecha o cabeçalho; o texto corrido fala de outra coisa
+            ("negou", "EMBARGOS DE DECLARAÇÃO. AUSÊNCIA DE OMISSÃO. ACLARATÓRIOS REJEITADOS. 1. Os embargos de declaração não se prestam à reforma do ato decisório. 2. A complementação do julgamento, nesse contexto, não autoriza a prorrogação argumentativa sobre questão já decidida."),
+            ("negou", "TRIBUTÁRIO - ICMS - DECADÊNCIA - ORDEM CONCEDIDA. 1. O prazo é de cinco anos. 2. A notificação é o marco. 3. Remessa necessária desprovida."),
+            # partes diferentes com sortes diferentes
+            ("outro", "ACIDENTE DE TRABALHO. RECURSO DO AUTOR PROVIDO PARA FIXAR A NATUREZA ACIDENTÁRIA E RECURSO DO INSS DESPROVIDO. Comprovada a sequela, o segurado faz jus ao benefício previsto na lei."),
+            ("outro", "APELAÇÕES CRIMINAIS. TRÁFICO. RECURSOS CONHECIDOS E PROVIDO TÃO SOMENTE AQUELE INTERPOSTO PELO MINISTÉRIO PÚBLICO."),
+            ("outro", "APELAÇÕES CÍVEIS. RECURSO DA AUTORA CONHECIDO E PROVIDO. RECLAMO DO INSS CONHECIDO E DESPROVIDO. HONORÁRIOS RECURSAIS FIXADOS."),
+            ("outro", "CONFLITO NEGATIVO DE COMPETÊNCIA. VARA ÚNICA. COMPETÊNCIA DO JUÍZO SUSCITADO. CONFLITO NEGATIVO DE COMPETÊNCIA ACOLHIDO."),
+            ("nao_identificado", "APELAÇÃO CÍVEL. SENTENÇA QUE JULGOU PROCEDENTE O PEDIDO. HONORÁRIOS MAJORADOS PARA 15%."),
+        ):
+            self.assertEqual(J.resultado(texto), esperado, texto)
+
+    def test_materia(self):
+        civil, publico = ("Consumidor", "Empresarial", "Civil", "Processo civil"), ("Previdenciário", "Tributário", "Administrativo", "Ambiental", "Processo civil")
+        self.assertEqual(J.materia("APELAÇÃO CÍVEL. AÇÃO REVISIONAL. CONTRATO DE EMPRÉSTIMO PESSOAL.", "Quarta Câmara de Direito Comercial", "Apelação", civil), "Consumidor")
+        self.assertEqual(J.materia("ACIDENTE DO TRABALHO - ALEGADA REDUÇÃO DA CAPACIDADE", "Quinta Câmara de Direito Público", "Apelação", publico), "Previdenciário")
+        self.assertEqual(J.materia("EMBARGOS DE DECLARAÇÃO. ART. 1.022 DO CPC. REJEITADOS.", "Quarta Câmara de Direito Comercial", "Apelação", civil), "Processo civil")
+
+    def test_nomes(self):
+        self.assertNotIn("Schultz", J.esconder("Apelação interposta pelo espólio de Egon Schultz e outros"))
+        self.assertNotIn("Reslan", J.esconder("O demandante, Vyctor Reslan Fabeni, interpôs recurso"))
+        self.assertNotIn("Kormann", J.esconder("Reexame de apelação por Orides Kormann. Na hipótese, tem-se que Orides Kormann não recorreu"))
+        self.assertNotIn("JACQUELINE", J.esconder("PRETENSA ABSOLVIÇÃO DA APELANTE JACQUELINE. MATERIALIDADE"))
+        self.assertNotIn("BRUNO", J.esconder("CONDENAÇÃO MANTIDA. ACUSADOS BRUNO E RODRIGO. DOSIMETRIA. ACUSADO BRUNO. PENA."))
+        # julgador, doutrina, cidade, mês e parte que é empresa ficam
+        for t in ("Apelação n. 5005667-07.2023.8.24.0041, rel. Volnei Celso Tomazini, Segunda Câmara de Direito Público", "NOS MESES DE MARÇO E ABRIL DE 1990",
+                  "RECURSO INTERPOSTO PELA CASA BANCÁRIA. JUROS", "conforme leciona Daniel Amorim Assumpção Neves, deve o recorrente", "INSTAURADO TEMPESTIVAMENTE. MARCOS INTERRUPTIVOS",
+                  "débitos com a ré TIM S.A., mas julgou improcedente", "concurso\". (STJ, Min. Hamilton Carvalhido).", 'OPERAÇÃO "ROSA DOS VENTOS".', "contra o Município de Lages", "proprietário no Loteamento Esplanada Verde", "em face de Banco Bradesco S.A."):
+            self.assertEqual(J.esconder(t), t)
+
+
+class Resultado(unittest.TestCase):
+    def test_decisoes(self):
+        for esperado, texto in (
+            ("negou", "por unanimidade, negar provimento ao recurso"),
+            ("negou", "por unanimidade, conhecer parcialmente do recurso, mas lhe negar provimento"),
+            ("negou", "por unanimidade, negar provimento ao recurso e conceder a ordem, de ofício"),
+            ("negou", "por unanimidade, conhecer do agravo para negar provimento ao recurso especial"),
+            ("nao_conheceu", "por unanimidade, não conhecer do pedido e conceder \"Habeas Corpus\" de ofício"),
+            ("aceitou", "por maioria, dar provimento ao recurso"),
+            ("aceitou", "por unanimidade, conhecer do recurso e lhe dar provimento"),
+            ("em_parte", "por unanimidade, conhecer do recurso e lhe dar parcial provimento"),
+            ("em_parte", "por unanimidade, conhecer parcialmente do recurso e, nessa parte dar-lhe provimento"),
+            ("outro", "por unanimidade, acolher os embargos de declaração, sem efeitos modificativos"),
+            ("outro", "por unanimidade, negar provimento ao recurso de X e dar provimento ao recurso de Y"),
+            ("nao_identificado", "por unanimidade, nos termos do voto"),
+        ):
+            self.assertEqual(R.resultado("Vistos, acordam os Ministros, " + texto + ", nos termos do voto. "
+                                         "Os Srs. Ministros A e B votaram com o Sr. Ministro Relator."), esperado, texto)
+
+    def test_agravo_aceito_para_negar_o_principal(self):
+        d = "acordam, por unanimidade, dar provimento ao recurso, nos termos do voto."
+        self.assertEqual(R.resultado(d, "X. 5. Agravo interno provido para reconsiderar a decisão e conhecer do agravo para não conhecer do recurso especial."), "outro")
+        self.assertEqual(R.resultado(d, "X. 5. Recurso especial provido."), "aceitou")
+
+    def test_decisao_sem_advogado(self):
+        d = R.limpar_decisao("Vistos, acordam os Ministros, por unanimidade, negar provimento ao recurso, nos termos do voto. "
+                             "Sustentou oralmente o Dr. Pedro Silva, pela parte AGRAVANTE: MARIA SILVA")
+        self.assertEqual(d, "por unanimidade, negar provimento ao recurso")
+
+
+class Materia(unittest.TestCase):
+    def test_ramos(self):
+        for esperado, texto in (
+            ("Processo civil", "PROCESSUAL CIVIL. EMBARGOS DE DECLARAÇÃO NO AGRAVO INTERNO. OMISSÃO. 1. Ausentes os vícios do art. 1.022 do CPC."),
+            ("Processo civil", "AGRAVO INTERNO. AUSÊNCIA DE IMPUGNAÇÃO ESPECÍFICA. SÚMULA Nº 182/STJ. 1. A decisão deve ser impugnada."),
+            ("Civil", "DIREITO CIVIL. AÇÃO DE USUCAPIÃO. 1. Posse mansa."),
+            ("Civil", "RESPONSABILIDADE CIVIL. ACIDENTE DE TRÂNSITO. 1. Dever de indenizar."),
+            ("Família e sucessões", "CIVIL E PROCESSUAL CIVIL. FAMÍLIA. ALIMENTOS. 1. Pensão."),
+            ("Consumidor", "PROCESSUAL CIVIL. PLANO DE SAÚDE. NEGATIVA DE COBERTURA. 1. Rol da ANS."),
+            ("Tributário", "PROCESSUAL CIVIL E TRIBUTÁRIO. ICMS. 1. Base de cálculo."),
+        ):
+            self.assertEqual(R.materia(texto), esperado, texto)
+
+
+class Leitor(unittest.TestCase):
+    def test_chave_sobrando_e_blocos(self):
+        b = '[ {"a": "ção }{"},\r\n{"a": 2}\r\n} ]'.encode()
+        for bloco in (1, 7, 1000):
+            self.assertEqual([o["a"] for o in objetos(io.BytesIO(b), bloco)], ["ção }{", 2])
+
+
+if __name__ == "__main__":
+    unittest.main()

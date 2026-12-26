@@ -1,0 +1,112 @@
+# Andamento
+
+Atualizado em 26/12/2026.
+
+## Pronto
+- **STJ, últimos 5 anos:** 232.481 acórdãos na conferência de hoje, de 02/02/2022 a 26/11/2026. A coleta semanal já trouxe mais 1.571 (234.052).
+- **Pesquisa:** palavras, frase exata, exclusão, sinônimos jurídicos, filtros, placar, gráfico por ano, copiar citação e "Analisar com a minha IA". "Sem registro" e "não contratado" agora sobem na lista, em vez de serem ignorados.
+- **Entendimentos:** 20 temas com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
+- **Coleta semanal na nuvem:** baixa o que há de novo, monta o site inteiro, confere os resumos e avisa se algum tema precisa ser refeito. Testada em 26/12/2026.
+- **Repositório pronto para receber contribuições:** licença MIT, [CONTRIBUTING.md](CONTRIBUTING.md), testes automáticos em cada proposta. Histórico conferido: sem senha, chave, e-mail pessoal ou dado bruto.
+- **Remoção de acórdão a pedido:** `node indexador/remover.mjs BASE NUMERO` tira o acórdão na próxima montagem.
+
+## Em andamento
+- **TJSC:** coleta das câmaras, do mais recente para o mais antigo, no portal antigo. Roda no GitHub Actions em três partes e retoma de onde parou.
+
+## Depende de uma pessoa
+1. **Tornar o repositório público.** O GitHub Pages grátis só funciona assim. A *release* `base` fica pública junto.
+2. **Publicar.** Está pronto e desligado. Em Settings > Pages, escolher Source "GitHub Actions"; em Settings > Secrets and variables > Actions > Variables, criar `PUBLICAR` com o valor `sim`; depois rodar a "Coleta semanal".
+3. **Juntar o pedido de alterações na `main`.** O agendamento semanal do GitHub só vale a partir da `main`.
+4. **Contato para pedidos de remoção,** em `site/config.js`. Não usar issues, que são públicas.
+5. **Nome do site.** "Ementário" é provisório.
+6. **Enviar o pedido ao TJSC** pelos acórdãos posteriores a 08/10/2025: texto em [docs/pedido-ao-tjsc.md](docs/pedido-ao-tjsc.md).
+
+## Números reais
+
+### Acerto das regras
+Cada amostra foi lida por outra instância da IA, sem ver o resultado das regras. Nenhuma pessoa conferiu.
+
+| Tribunal | Amostra | Resultado do recurso | Matéria aceitável |
+|---|---|---|---|
+| STJ | 120 | 119 certos (99,2%) | 111 (92,5%) |
+| TJSC, 1ª amostra | 120 | 99 certos (82,5%), 10 não identificados, 11 errados | 111 (92,5%) |
+| TJSC, 2ª amostra, depois de corrigir as regras | 120 | 106 certos (88,3%), 9 não identificados, 5 errados | 116 (96,7%) |
+
+- No TJSC, 12 dos 120 da 2ª amostra tinham o mesmo texto padrão, o que pode melhorar um pouco o número.
+- Matéria "aceitável" inclui casos de fronteira, como Consumidor ou Civil. Exigindo a mesma matéria: STJ 105, TJSC 88 de 120 na 2ª amostra.
+- Nomes: nenhum exposto na amostra do STJ e um em cada amostra do TJSC. A lista de prenomes foi ampliada depois disso e ocultou nomes em mais 125 ementas do STJ.
+
+### Busca
+| Medida | Valor |
+|---|---|
+| 30 pesquisas de teste, 5 primeiros de cada | 140 de 150 tratam do assunto (leitura da própria IA que fez o site) |
+| Onde falha | "revisão da vida toda" (a base do STJ quase não tem), "medicamento sem registro na Anvisa", "auxílio-doença", "BPC deficiente renda" |
+| Tempo de cálculo | mediana 28 ms, pior 106 ms (computador, sem contar a rede) |
+| Dados por pesquisa | mediana 249 KB, pior 2,4 MB |
+| STJ: links e ementas comparados com a fonte oficial | 14 de 15 iguais; 1 não pôde ser verificado |
+| TJSC: número, ementa, data e relator comparados com a fonte oficial | 15 de 15 iguais (amostra anterior à base completa) |
+
+Busca por significado com modelo pequeno e gratuito: testada e descartada. Acertou menos (67 contra 74) e exigiria baixar cerca de 135 MB no celular.
+
+### Tamanho e custo
+| Parte | Tamanho pronto para o site |
+|---|---|
+| STJ | 291 MB no total do site (cerca de 1,25 KB por acórdão) |
+| TJSC | cerca de 1,28 KB por acórdão na amostra; as câmaras têm cerca de 590 mil acórdãos no período |
+
+| Hospedagem | Preço | Limite |
+|---|---|---|
+| **GitHub Pages** (escolhida) | R$ 0 | 1 GB por site e 100 GB de tráfego por mês; exige repositório público |
+| Cloudflare R2 | US$ 0 até 10 GB; depois US$ 0,015 por GB ao mês (US$ 0,0185 para contas novas a partir de 01/01/2027) | Exige criar conta. 20 GB custariam cerca de US$ 0,19 ao mês, além das leituras acima de 10 milhões por mês |
+| Hugging Face | US$ 0, sem garantia de espaço público | Exige criar conta. Leitura em pedaços não testada |
+
+Preços lidos em 26/12/2026: [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), [Cloudflare R2](https://developers.cloudflare.com/r2/pricing/), [Hugging Face](https://huggingface.co/docs/hub/storage-limits). A leitura em pedaços, que a busca usa, funcionou em um site do GitHub Pages.
+
+Montagem testada com 465 mil acórdãos em um só tribunal: 882 MB de memória, 131 segundos e pesquisa mediana de 38 ms.
+
+GitHub Actions: cerca de 2.000 minutos por mês grátis em repositório privado; em público, o uso é grátis. A coleta semanal gasta cerca de 5 minutos.
+
+### Quanto cada tema consumiu
+Furto foi lido na conversa principal (60 acórdãos, de 35 a 45 mil tokens). Os outros 19 foram lidos por ajudantes, 50 acórdãos cada, de 167 a 261 mil tokens por tema. A conferência das cerca de 680 citações, por outros cinco ajudantes, usou 1,16 milhão. Ela não achou erro de quem ganhou, data ou órgão; cerca de 28 imprecisões foram corrigidas.
+
+| Tema | Acórdãos | Tokens (mil) | Tema | Acórdãos | Tokens (mil) |
+|---|---|---|---|---|---|
+| Furto e insignificância | 1.204 | 35 a 45 | Reajuste de plano | 514 | 185 |
+| Tráfico privilegiado | 6.627 | 182 | Golpe e fraude bancária | 352 | 214 |
+| Prisão preventiva | 7.458 | 174 | Atraso de imóvel | 1.033 | 187 |
+| Busca domiciliar | 3.184 | 190 | Aposentadoria especial | 254 | 185 |
+| Busca pessoal | 2.731 | 167 | Pensão por morte | 156 | 221 |
+| Reconhecimento | 1.779 | 183 | Aposentadoria rural | 186 | 202 |
+| Prisão por alimentos | 283 | 207 | Improbidade e dolo | 668 | 196 |
+| Partilha de bens | 464 | 186 | Concurso público | 322 | 204 |
+| União estável | 323 | 191 | Medicamento | 481 | 261 |
+| Paternidade | 214 | 202 | Cobertura de plano | 3.187 | 182 |
+
+## Tribunais pendentes e motivo
+Testes feitos em 26/12/2026.
+
+| Tribunal | Situação |
+|---|---|
+| TRFs, TNU, juizados | O portal de dados abertos do CJF derruba a conexão, daqui e do GitHub Actions. Nova tentativa hoje, mesmo resultado. |
+| STF | O site recusa o acesso (403). As teses e súmulas vinculantes vêm do Banco Nacional de Precedentes, do CNJ; os links para o site do STF não puderam ser abertos daqui. |
+| TJSC depois de 08/10/2025 | A pesquisa nova mostra captcha até em navegador comum aberto na nuvem. Consulta manual, no computador de uma pessoa, funciona, mas não serve para baixar a base. |
+| TST | O `robots.txt` pede que robôs não acessem a pesquisa. São cerca de 743 mil acórdãos no período. |
+| TJDFT, TJBA, TJPR, TJSP | Respondem. Adiados para caber em 1 GB. Só o TJDFT tem cerca de 540 mil. |
+| TJMG, TJGO, TJSE, TJAP, TJMA | Captcha. |
+| TJRS, TJPE, TJMS, TJAC, TJAL, TJAM, TJPI, TJES, TJPB, TJRN, TJRO, TJMT | Recusam a conexão a partir da nuvem. |
+| TJCE, TJPA, TJRJ, TJRR, TJTO, TRTs | Em avaliação. |
+
+## Limites conhecidos
+- Até maio de 2026 o STJ publicava só uma seleção de acórdãos nos dados abertos; de junho em diante publica muito mais. O salto em 2026 não significa mais julgamentos.
+- Os dados do STJ não dizem se o processo corre em segredo de justiça. O site mostra só o que o tribunal já publica, sem nomes de partes.
+- TJSC: sem segredo de justiça e sem turmas recursais (cerca de 109 mil acórdãos).
+- Os resumos dos temas leram só acórdãos do STJ e só a ementa.
+- Regras automáticas erram. O link oficial está em todos os resultados.
+
+## Decisões
+- Dos estaduais, só o TJSC por enquanto, para não estourar o 1 GB grátis.
+- Índice estático, lido em pedaços pelo navegador: não há servidor para pagar nem para cair.
+- TJSC: teto de 440 mil acórdãos, os mais recentes, para o site ficar perto de 860 MB e sobrar espaço para o STJ crescer. O número está em `indexador/tribunais.json`.
+
+## Próximo passo
+Terminar a coleta do TJSC, medir o espaço, remontar o índice e conferir os links do TJSC com a fonte.
