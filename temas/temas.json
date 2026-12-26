@@ -115,12 +115,14 @@
     59
    ]
   },
-  "lei": {
-   "nome": "Lei 15.358/2026",
-   "desde": "2026-03-25",
-   "texto": "A pena do tráfico dobra quando o crime é cometido por integrante de organização criminosa ultraviolenta ou de milícia, dentro dessa atuação. Pena mais dura só vale para crime cometido a partir dessa data.",
-   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
-  }
+  "leis": [
+   {
+    "nome": "Lei 15.358/2026",
+    "desde": "2026-03-25",
+    "texto": "A pena do tráfico dobra quando o crime é cometido por integrante de organização criminosa ultraviolenta ou de milícia, dentro dessa atuação. Pena mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
+   }
+  ]
  },
  {
   "slug": "prisao-preventiva",
@@ -170,12 +172,20 @@
   ],
   "temas": [],
   "vigiar": "(?:decret|convert|convers|requisito|manuten|revog|reavali)[^.]{0,60}prisao preventiva|prisao preventiva[^.]{0,40}(?:de oficio|requisito|reavali)",
-  "lei": {
-   "nome": "Lei 15.358/2026",
-   "desde": "2026-03-25",
-   "texto": "O crime cometido por integrante de organização criminosa ultraviolenta ou de milícia, dentro dessa atuação, entrou na lista dos que admitem prisão preventiva.",
-   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
-  }
+  "leis": [
+   {
+    "nome": "Lei 15.358/2026",
+    "desde": "2026-03-25",
+    "texto": "O crime cometido por integrante de organização criminosa ultraviolenta ou de milícia, dentro dessa atuação, entrou na lista dos que admitem prisão preventiva.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
+   },
+   {
+    "nome": "Lei 15.272/2025",
+    "desde": "2025-11-27",
+    "texto": "A lei agora lista o que o juiz deve olhar para medir o perigo: o modo de agir, a participação em organização criminosa, a quantidade de drogas ou armas e o risco de novos crimes, inclusive por outros inquéritos e processos em curso. Também diz que a gravidade do crime em tese não basta.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2025/lei-15272-26-novembro-2025-798356-publicacaooriginal-177119-pl.html"
+   }
+  ]
  },
  {
   "slug": "busca-domiciliar",
@@ -479,6 +489,14 @@
    "pronúncia exclusão de qualificadoras",
    "pronúncia desclassificação dolo eventual",
    "impronúncia homicídio in dubio pro societate"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.358/2026",
+    "desde": "2026-03-25",
+    "texto": "O homicídio cometido por integrante de organização criminosa ultraviolenta ou de milícia, quando ligado aos crimes de facção criados por essa lei, passou a ser julgado por um grupo de juízes, e não pelo júri.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
+   }
   ]
  },
  {
@@ -624,6 +642,20 @@
    "estupro de vulnerável desclassificação importunação sexual",
    "estupro de vulnerável erro de tipo idade da vítima",
    "estupro de vulnerável continuidade delitiva fração"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.353/2026",
+    "desde": "2026-03-08",
+    "texto": "A lei passou a dizer que a vulnerabilidade da vítima é absoluta e não pode ser relativizada. As penas valem mesmo com consentimento, experiência sexual anterior ou gravidez.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15353-8-marco-2026-798789-publicacaooriginal-178382-pl.html"
+   },
+   {
+    "nome": "Lei 15.280/2025",
+    "desde": "2025-12-08",
+    "texto": "A pena passou de 8 a 15 anos para 10 a 18 anos. Pena mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2025/lei-15280-5-dezembro-2025-798428-publicacaooriginal-177255-pl.html"
+   }
   ]
  },
  {
@@ -829,12 +861,20 @@
    "exame criminológico fundamentação gravidade abstrata",
    "progressão de regime bom comportamento carcerário"
   ],
-  "lei": {
-   "nome": "Lei 15.358/2026",
-   "desde": "2026-03-25",
-   "texto": "O tempo mínimo para progredir subiu nos crimes hediondos e equiparados, como o tráfico: 70% da pena para o primário e 80% para o reincidente nesse tipo de crime. São 75% no feminicídio e 85% para o reincidente em crime hediondo com morte. Regra mais dura só vale para crime cometido a partir dessa data.",
-   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
-  }
+  "leis": [
+   {
+    "nome": "Lei 15.358/2026",
+    "desde": "2026-03-25",
+    "texto": "O tempo mínimo para progredir subiu nos crimes hediondos e equiparados, como o tráfico: 70% da pena para o primário e 80% para o reincidente nesse tipo de crime. São 75% no feminicídio e 85% para o reincidente em crime hediondo com morte. Regra mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
+   },
+   {
+    "nome": "Lei 15.280/2025",
+    "desde": "2025-12-08",
+    "texto": "Condenado por crime sexual só vai para regime mais leve se o exame criminológico indicar que não deve repetir esse tipo de crime. Regra mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2025/lei-15280-5-dezembro-2025-798428-publicacaooriginal-177255-pl.html"
+   }
+  ]
  },
  {
   "slug": "falta-grave",
@@ -917,6 +957,14 @@
    "falta grave monitoramento eletrônico violação",
    "falta grave novo crime regressão de regime",
    "falta grave desclassificação para média"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.410/2026",
+    "desde": "2026-05-21",
+    "texto": "Entrou uma nova falta grave: o condenado por violência doméstica contra a mulher que se aproxima da casa ou do trabalho da vítima ou da família dela, quando há medida protetiva, no regime aberto, no semiaberto ou em saída autorizada.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15410-20-maio-2026-799133-publicacaooriginal-179393-pl.html"
+   }
   ]
  },
  {
@@ -996,6 +1044,14 @@
    "indulto pena de multa",
    "indulto tráfico privilegiado",
    "indulto falta grave"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.358/2026",
+    "desde": "2026-03-25",
+    "texto": "Os crimes de domínio social estruturado, criados por essa lei e ligados a facções e milícias, não podem receber indulto, graça nem anistia.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
+   }
   ]
  },
  {
@@ -1067,6 +1123,14 @@
    "remição trabalho externo domiciliar comprovação",
    "remição jornada de trabalho horas extras",
    "remição ensino médio concluído antes"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.402/2026",
+    "desde": "2026-05-08",
+    "texto": "Cumprir a pena em casa não impede o desconto por trabalho ou estudo: isso agora está escrito na lei. O STF validou essa lei em dezembro de 2026.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15402-8-maio-2026-799086-publicacaooriginal-179231-pl.html"
+   }
   ]
  },
  {
@@ -1138,6 +1202,14 @@
    "saída temporária requisito objetivo um quarto da pena",
    "saída temporária falta grave",
    "trabalho externo Lei 14.843/2024"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.280/2025",
+    "desde": "2025-12-08",
+    "texto": "Condenado por crime sexual só recebe benefício que permite sair do presídio se o exame criminológico indicar que não deve repetir esse tipo de crime. Regra mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2025/lei-15280-5-dezembro-2025-798428-publicacaooriginal-177255-pl.html"
+   }
   ]
  },
  {
@@ -1563,6 +1635,14 @@
    "seguro de vida doença preexistente má-fé",
    "seguro de vida doença ocupacional equiparação acidente pessoal",
    "seguro de vida prescrição ciência inequívoca invalidez"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.040/2024",
+    "desde": "2025-12-11",
+    "texto": "Pela nova Lei dos Seguros, o prazo de um ano para o segurado cobrar conta de quando ele recebe a recusa da seguradora, que precisa ser clara e explicar o motivo. Para beneficiários, o prazo é de três anos. As decisões lidas nesta página contam o prazo pela regra anterior.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2024/lei-15040-9-dezembro-2024-796661-publicacaooriginal-173706-pl.html"
+   }
   ]
  },
  {
@@ -1916,6 +1996,14 @@
    "empréstimo consignado contratação digital biometria",
    "desconto indevido benefício previdenciário empréstimo dano moral",
    "empréstimo consignado fraude restituição em dobro"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.327/2026",
+    "desde": "2026-01-07",
+    "texto": "O benefício do INSS fica bloqueado para empréstimo consignado e só é liberado com biometria e assinatura eletrônica segura da própria pessoa. O banco que faz desconto indevido tem 30 dias, depois de avisado, para devolver o valor inteiro corrigido.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15327-6-janeiro-2026-798630-publicacaooriginal-177702-pl.html"
+   }
   ]
  },
  {
@@ -1979,6 +2067,14 @@
    "reserva de margem consignável RMC dano moral",
    "cartão consignado vício de consentimento",
    "cartão consignado dever de informação"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.327/2026",
+    "desde": "2026-01-07",
+    "texto": "O benefício do INSS fica bloqueado para empréstimo consignado e só é liberado com biometria e assinatura eletrônica segura da própria pessoa. O banco que faz desconto indevido tem 30 dias, depois de avisado, para devolver o valor inteiro corrigido.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15327-6-janeiro-2026-798630-publicacaooriginal-177702-pl.html"
+   }
   ]
  },
  {
@@ -3436,6 +3532,14 @@
    "execução fiscal prescrição citação interrupção",
    "execução fiscal arquivamento inércia da fazenda",
    "execução fiscal honorários prescrição intercorrente"
+  ],
+  "leis": [
+   {
+    "nome": "Lei Complementar 236/2026",
+    "desde": "2026-09-04",
+    "texto": "A sentença que encerra a cobrança porque não achou o devedor ou bens passou a zerar o prazo de cinco anos, se a prescrição intercorrente ainda não tinha começado. O protesto da dívida em cartório e a cobrança fora da Justiça, quando prevista em lei, também zeram o prazo.",
+    "link": "https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-236-4-setembro-2026-799905-publicacaooriginal-181228-pl.html"
+   }
   ]
  },
  {
@@ -3506,6 +3610,14 @@
    "ITBI arbitramento processo administrativo",
    "ITBI atividade preponderante holding",
    "ITBI restituição pagamento a maior"
+  ],
+  "leis": [
+   {
+    "nome": "Lei Complementar 227/2026",
+    "desde": "2026-01-14",
+    "texto": "O Código Tributário passou a dizer que o ITBI é cobrado sobre o preço à vista do imóvel em condições normais de mercado, estimado por critérios técnicos. A prefeitura tem de divulgar os critérios, e o contribuinte pode contestar com outra avaliação. A decisão do STJ de novembro de 2026 citada nesta página não fala dessa lei.",
+    "link": "https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-227-13-janeiro-2026-798657-publicacaooriginal-177770-pl.html"
+   }
   ]
  },
  {
@@ -3909,6 +4021,14 @@
    "auxílio-doença termo inicial cessação indevida",
    "aposentadoria por invalidez termo inicial citação",
    "auxílio-doença alta programada"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.157/2025",
+    "desde": "2025-07-02",
+    "texto": "O aposentado por incapacidade que a perícia considerou permanente, irreversível ou irrecuperável não precisa mais ser reavaliado, salvo suspeita fundamentada de fraude ou erro. Quem tem aids, Alzheimer, Parkinson ou ELA também fica dispensado.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2025/lei-15157-1-julho-2025-797676-publicacaooriginal-175783-pl.html"
+   }
   ]
  },
  {
@@ -4003,6 +4123,14 @@
    "benefício assistencial pessoa com deficiência",
    "benefício de prestação continuada",
    "amparo social"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.157/2025",
+    "desde": "2025-07-02",
+    "texto": "Quem tem impedimento permanente, irreversível ou irrecuperável não precisa mais passar por nova perícia de tempos em tempos, salvo suspeita fundamentada de fraude ou erro.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2025/lei-15157-1-julho-2025-797676-publicacaooriginal-175783-pl.html"
+   }
   ]
  },
  {
@@ -4380,7 +4508,15 @@
    "crime ambiental prescrição crime permanente",
    "animal silvestre guarda crime ambiental"
   ],
-  "penal": true
+  "penal": true,
+  "leis": [
+   {
+    "nome": "Lei 15.587/2026",
+    "desde": "2026-12-16",
+    "texto": "A pena de caçar, matar ou apanhar animal silvestre sem autorização passou de 6 meses a 1 ano de detenção para 2 a 5 anos de reclusão. Maus-tratos a animais silvestres e a cavalos, jumentos e mulas também passaram a ter pena de 2 a 5 anos. Pena mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15587-15-dezembro-2026-800521-publicacaooriginal-182544-pl.html"
+   }
+  ]
  },
  {
   "slug": "alimentos-avoengos",
@@ -4858,6 +4994,14 @@
    "medidas protetivas prazo tema 1249",
    "medida protetiva prisão preventiva descumprimento",
    "medidas protetivas arquivamento do inquérito"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.383/2026",
+    "desde": "2026-04-10",
+    "texto": "A tornozeleira para o agressor virou medida protetiva, com alerta para a vítima quando ele se aproxima. Tem prioridade quando já houve descumprimento ou há risco iminente, e o juiz precisa explicar se não aplicar. Violar a área proibida ou o aparelho aumenta a pena do descumprimento de um terço até a metade.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15383-9-abril-2026-798938-publicacaooriginal-178826-pl.html"
+   }
   ]
  },
  {
@@ -4937,6 +5081,14 @@
    "violência doméstica substituição pena restritiva súmula 588",
    "lesão corporal doméstica legítima defesa",
    "vias de fato violência doméstica"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.438/2026",
+    "desde": "2026-06-19",
+    "texto": "Nos crimes que dependem do pedido da vítima (queixa ou representação), o prazo para pedir o processo passou de 6 para 12 meses, contados de quando ela soube quem é o autor.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15438-18-junho-2026-799371-publicacaooriginal-179994-pl.html"
+   }
   ]
  },
  {
@@ -5064,6 +5216,14 @@
    "pornografia infantil prisão preventiva",
    "pornografia infantil art. 241-A art. 241-B crimes autônomos",
    "pornografia infantil busca e apreensão"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.487/2026",
+    "desde": "2026-08-07",
+    "texto": "A pena de compartilhar passou de 3 a 6 anos para 4 a 10 anos, e a de guardar, de 1 a 4 anos para 3 a 6 anos. A lei agora inclui imagem feita por inteligência artificial. Pena mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15487-6-agosto-2026-799703-publicacaooriginal-180718-pl.html"
+   }
   ]
  },
  {
@@ -5192,12 +5352,14 @@
    "art. 35 da Lei 11.343/2006 vínculo estável",
    "associação para o tráfico facção criminosa área dominada"
   ],
-  "lei": {
-   "nome": "Lei 15.358/2026",
-   "desde": "2026-03-25",
-   "texto": "A pena da associação para o tráfico dobra quando o crime é cometido por integrante de organização criminosa ultraviolenta ou de milícia, dentro dessa atuação. Pena mais dura só vale para crime cometido a partir dessa data.",
-   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
-  }
+  "leis": [
+   {
+    "nome": "Lei 15.358/2026",
+    "desde": "2026-03-25",
+    "texto": "A pena da associação para o tráfico dobra quando o crime é cometido por integrante de organização criminosa ultraviolenta ou de milícia, dentro dessa atuação. Pena mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
+   }
+  ]
  },
  {
   "slug": "droga-para-uso-proprio",
@@ -5331,12 +5493,14 @@
    "furto qualificadora afastada ausência de laudo pericial",
    "furto abuso de confiança qualificadora"
   ],
-  "lei": {
-   "nome": "Lei 15.397/2026",
-   "desde": "2026-05-04",
-   "texto": "A pena geral do furto passou de 1 a 4 anos para 1 a 6 anos, e o aumento do furto à noite, de um terço para metade. Furto de celular, computador, arma de fogo ou animal doméstico tem pena de 4 a 10 anos. Pena mais dura só vale para crime cometido a partir dessa data.",
-   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15397-30-abril-2026-799020-publicacaooriginal-179083-pl.html"
-  }
+  "leis": [
+   {
+    "nome": "Lei 15.397/2026",
+    "desde": "2026-05-04",
+    "texto": "A pena geral do furto passou de 1 a 4 anos para 1 a 6 anos, e o aumento do furto à noite, de um terço para metade. Furto de celular, computador, arma de fogo ou animal doméstico tem pena de 4 a 10 anos. Pena mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15397-30-abril-2026-799020-publicacaooriginal-179083-pl.html"
+   }
+  ]
  },
  {
   "slug": "posse-e-porte-de-arma",
@@ -5409,12 +5573,14 @@
    "porte ilegal de arma de fogo desclassificação para posse",
    "porte de arma e tráfico absorção consunção"
   ],
-  "lei": {
-   "nome": "Lei 15.358/2026",
-   "desde": "2026-03-25",
-   "texto": "A pena da posse e do porte ilegal de arma aumenta em dois terços quando o crime está ligado ao tráfico de drogas. Pena mais dura só vale para crime cometido a partir dessa data.",
-   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
-  }
+  "leis": [
+   {
+    "nome": "Lei 15.358/2026",
+    "desde": "2026-03-25",
+    "texto": "A pena da posse e do porte ilegal de arma aumenta em dois terços quando o crime está ligado ao tráfico de drogas. Pena mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
+   }
+  ]
  },
  {
   "slug": "receptacao",
@@ -5473,12 +5639,14 @@
    "receptação qualificada atividade comercial",
    "receptação veículo furtado posse do bem inversão do ônus"
   ],
-  "lei": {
-   "nome": "Lei 15.397/2026",
-   "desde": "2026-05-04",
-   "texto": "A pena da receptação simples passou de 1 a 4 anos para 2 a 6 anos. Vender ou revender animal de criação ou doméstico de origem criminosa passou a ter pena de 3 a 8 anos. Pena mais dura só vale para crime cometido a partir dessa data.",
-   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15397-30-abril-2026-799020-publicacaooriginal-179083-pl.html"
-  }
+  "leis": [
+   {
+    "nome": "Lei 15.397/2026",
+    "desde": "2026-05-04",
+    "texto": "A pena da receptação simples passou de 1 a 4 anos para 2 a 6 anos. Vender ou revender animal de criação ou doméstico de origem criminosa passou a ter pena de 3 a 8 anos. Pena mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15397-30-abril-2026-799020-publicacaooriginal-179083-pl.html"
+   }
+  ]
  },
  {
   "slug": "estelionato",
@@ -5543,12 +5711,14 @@
    "estelionato fraude eletrônica",
    "estelionato decadência representação inequívoca"
   ],
-  "lei": {
-   "nome": "Lei 15.397/2026",
-   "desde": "2026-05-04",
-   "texto": "O pedido da vítima deixou de ser exigido: a lei revogou o § 5º do art. 171 do Código Penal. Ceder a conta bancária para receber dinheiro de crime (\"conta laranja\") passou a ser punido como estelionato. Para golpes anteriores a essa data, uma decisão do TJSC manteve a exigência do pedido.",
-   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15397-30-abril-2026-799020-publicacaooriginal-179083-pl.html"
-  }
+  "leis": [
+   {
+    "nome": "Lei 15.397/2026",
+    "desde": "2026-05-04",
+    "texto": "O pedido da vítima deixou de ser exigido: a lei revogou o § 5º do art. 171 do Código Penal. Ceder a conta bancária para receber dinheiro de crime (\"conta laranja\") passou a ser punido como estelionato. Para golpes anteriores a essa data, uma decisão do TJSC manteve a exigência do pedido.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15397-30-abril-2026-799020-publicacaooriginal-179083-pl.html"
+   }
+  ]
  },
  {
   "slug": "roubo-com-arma",
@@ -5615,12 +5785,14 @@
    "roubo desclassificação para furto grave ameaça",
    "roubo tentativa ou consumado posse do bem"
   ],
-  "lei": {
-   "nome": "Lei 15.397/2026",
-   "desde": "2026-05-04",
-   "texto": "A pena geral do roubo passou de 4 a 10 anos para 6 a 10 anos. Roubar celular, computador ou arma de fogo virou motivo de aumento. O aumento por usar arma no roubo, assunto desta página, não mudou. Pena mais dura só vale para crime cometido a partir dessa data.",
-   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15397-30-abril-2026-799020-publicacaooriginal-179083-pl.html"
-  }
+  "leis": [
+   {
+    "nome": "Lei 15.397/2026",
+    "desde": "2026-05-04",
+    "texto": "A pena geral do roubo passou de 4 a 10 anos para 6 a 10 anos. Roubar celular, computador ou arma de fogo virou motivo de aumento. O aumento por usar arma no roubo, assunto desta página, não mudou. Pena mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15397-30-abril-2026-799020-publicacaooriginal-179083-pl.html"
+   }
+  ]
  },
  {
   "slug": "crimes-em-sequencia",
@@ -5921,6 +6093,14 @@
    "prescrição réu menor de 21 anos prazo pela metade",
    "prescrição intercorrente penal acórdão confirmatório interrompe",
    "prescrição não ocorrida marcos interruptivos"
+  ],
+  "leis": [
+   {
+    "nome": "Lei 15.160/2025",
+    "desde": "2025-07-04",
+    "texto": "O prazo pela metade para menor de 21 ou maior de 70 anos deixou de valer quando o crime envolve violência sexual contra a mulher. Regra mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2025/lei-15160-3-julho-2025-797687-publicacaooriginal-175804-pl.html"
+   }
   ]
  },
  {
@@ -5989,12 +6169,14 @@
    "livramento condicional requisito objetivo fração reincidente",
    "livramento condicional deferido requisitos preenchidos"
   ],
-  "lei": {
-   "nome": "Lei 15.358/2026",
-   "desde": "2026-03-25",
-   "texto": "Não têm direito ao livramento condicional: quem comanda organização criminosa ultraviolenta formada para crime hediondo, o condenado por feminicídio e o reincidente em crime hediondo com morte. Também não o admite o novo crime de domínio social estruturado, ligado a facções e milícias. Regra mais dura só vale para crime cometido a partir dessa data.",
-   "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
-  }
+  "leis": [
+   {
+    "nome": "Lei 15.358/2026",
+    "desde": "2026-03-25",
+    "texto": "Não têm direito ao livramento condicional: quem comanda organização criminosa ultraviolenta formada para crime hediondo, o condenado por feminicídio e o reincidente em crime hediondo com morte. Também não o admite o novo crime de domínio social estruturado, ligado a facções e milícias. Regra mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15358-24-marco-2026-798846-publicacaooriginal-178585-pl.html"
+   }
+  ]
  },
  {
   "slug": "pena-de-multa",
