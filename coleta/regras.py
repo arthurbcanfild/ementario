@@ -290,7 +290,7 @@ _ANTES_MANTER = re.compile(
     r"(?i)(?<![\w])(?:min(?:istr[oa])?s?\.?|rela?(?:tor)?(?:a)?\.?|relator\w*|relator\(a\):?|ac[óo]rd[ãa]o|desembargador\w*|des\.?|ju[ií]z\w*|vista|p/|lei|leis|munic[ií]pios?|cidades?|comarcas?|foro|rua|avenida|av\.|bairro|localidade|distrito|loteamento|praia|balne[áa]rio"
     r"|s[ãa]o|san|santo|santa|porto|hospital|funda[çc][ãa]o|universidade|instituto|escola|caso|penitenci[áa]ri[ao]|pres[ií]dio|opera[çc][ãa]o|projeto|aeroporto|rodovia|fazenda|usina|col[ée]gio"
     r"|marca|tecnol[óo]gica|portos|dom|doutrina|professor\w*|prof\.|in|apud|editora|casa|banco|lojas?|grupo|construtora|empresa|sociedade|companhia)"
-    r"(?:,?\s+(?:o|a|d[aeo]s?|para|convocad\w+|fed(?:eral|\.:?)|tjsp|tjrs|trf\w*|\())*[\s,:(\"“'‘–-]*$")
+    r"(?:,?\s+(?:o|a|d[aeo]s?|para|convocad\w+|municipal|regional|fed(?:eral|\.:?)|tjsp|tjrs|trf\w*|\())*[\s,:(\"“'‘–-]*$")
 _JULGADORES = {sem_acento(n).lower() for n in (
     "Roberto Barroso", "Luís Roberto Barroso", "Gilmar Mendes", "Edson Fachin", "Luiz Edson Fachin", "Ricardo Lewandowski",
     "André Mendonça", "Flávio Dino", "Alexandre de Moraes", "Cármen Lúcia", "Luiz Fux", "Joaquim Barbosa", "Celso de Mello",

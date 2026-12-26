@@ -56,12 +56,12 @@ def gravar_semana(con, marca, ini, total, itens, converter):
     return gravados
 
 
-def rodar(sigla, ler_semana, converter, marca="", desde="", por_ano=False, filas=1):
+def rodar(sigla, ler_semana, converter, marca="", desde="", ultimo="", por_ano=False, filas=1):
     """Lê da semana mais nova para a mais antiga.
 
     `marca`: nome com que as semanas prontas ficam anotadas. Mudou o que se lê do site, muda a marca;
     senão as semanas já lidas são puladas e o resto nunca vem.
-    `por_ano`: uma base por ano (TST-2026), escolhido com --ano. `desde`: não lê antes deste dia.
+    `por_ano`: uma base por ano (TST-2026), escolhido com --ano. `desde` e `ultimo`: não lê antes nem depois destes dias.
     `filas`: quantas semanas são lidas ao mesmo tempo, cada uma com um pedido por vez.
     Devolve 0: ainda falta; 3: o site parou de responder; 4: completo.
     """
@@ -72,7 +72,7 @@ def rodar(sigla, ler_semana, converter, marca="", desde="", por_ano=False, filas
     if por_ano:
         a.add_argument("--ano", type=int, required=True)
     a = a.parse_args()
-    marca, hoje, ate = marca or sigla.lower(), date.today(), date.today()
+    marca, hoje, ate = marca or sigla.lower(), date.today(), date.fromisoformat(ultimo) if ultimo else date.today()
     if por_ano:
         sigla, desde, ate = f"{sigla}-{a.ano}", f"{a.ano}-01-01", min(hoje, date(a.ano, 12, 31))
     con = base.abrir(a.base or f"dados/bases/{sigla}.sqlite")

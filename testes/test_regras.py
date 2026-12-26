@@ -338,6 +338,27 @@ class Trf4(unittest.TestCase):
         h = '<input type="checkbox" name="ckbFiltrorelator[]" id="r1" value="FULANA &amp; CIA"/> <label for="r1"> FULANA (1.234)</label>'
         self.assertEqual(trf4.opcoes(h, "ckbFiltrorelator[]"), [("FULANA & CIA", 1234)])
 
+    def test_origem_no_formulario(self):
+        """TJSC e turmas recursais usam o mesmo site: o que muda é a origem e o tipo de documento do pedido."""
+        try:
+            for sigla, esperado in (("TRSC", ("3", "7")), ("TJSC", ("1", "1")), ("TRF4", ("1", "1"))):
+                trf4.configurar(sigla)
+                self.assertEqual((trf4.SIGLA, trf4.ORIGEM, trf4.TIPO), (sigla, *esperado))
+        finally:
+            trf4.configurar("TRF4")
+        self.assertEqual(trf4.competencia("1ª Turma Recursal", "Apelação Criminal", "TRSC"), ("Criminal",))
+        for classe, ementa, area in (("PROCEDIMENTO DO JUIZADO ESPECIAL CÍVEL", "RECURSO INOMINADO. AÇÃO INDENIZATÓRIA. FALHA NA PRESTAÇÃO DO SERVIÇO. TELEFONIA MÓVEL.", "Consumidor"),
+                                     ("RECURSO CÍVEL", "RECURSO INOMINADO. JUIZADO ESPECIAL DA FAZENDA PÚBLICA. ADICIONAL DE INSALUBRIDADE. SERVIDORA MUNICIPAL.", "Administrativo")):
+            self.assertEqual(trf4.classificar(ementa, "Por unanimidade, negar provimento ao recurso.", "1ª Turma Recursal", classe, "TRSC"), (area, "negou"))
+
+    def test_cidade_e_relator_designado_ficam(self):
+        """Cidade com nome de gente e relator designado não são partes. O nome ao lado continua escondido."""
+        for t in ("SERVIDORA DO MUNICÍPIO DE GOVERNADOR CELSO RAMOS. CARGO DE AUXILIAR", "HOSPITAL MUNICIPAL RUTH CARDOSO",
+                  "REL. PAULO MARCOS DE FARIAS E BORBA, REL. DESIGNADO (A) JAQUELINE FATIMA ROVER, J. 06-03-2025"):
+            self.assertEqual(regras_tj.esconder(t), t)
+        self.assertEqual(regras_tj.esconder("MUNICÍPIO DE LAGES E JOÃO CARLOS PEREIRA. RECURSO"), "MUNICÍPIO DE LAGES E [nome omitido]. RECURSO")
+        self.assertEqual(regras_tj.esconder("RECURSO DO MUNICÍPIO DE BLUMENAU CONTRA PEDRO DA SILVA"), "RECURSO DO MUNICÍPIO DE BLUMENAU CONTRA [nome omitido]")
+
     def test_classificar(self):
         m, r = trf4.classificar("PREVIDENCIÁRIO. APOSENTADORIA ESPECIAL. 1. Ruído.", "Por unanimidade, dar parcial provimento à apelação.", "9ª Turma", "Apelação Cível")
         self.assertEqual((m, r), ("Previdenciário", "em_parte"))
