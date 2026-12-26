@@ -1,5 +1,5 @@
 name: Coleta do TJDFT
-# Até cinco pedidos ao mesmo tempo. Cada execução continua de onde a anterior parou; depois de completa, só relê as semanas recentes.
+# Até cinco pedidos ao mesmo tempo. Cada execução continua de onde a anterior parou; depois de completa, só relê as semanas recentes. Os processos em segredo saem com a regra de nomes mais dura (regras.esconder_em_segredo).
 on:
   schedule: [{ cron: "22 0 * * 1" }]   # domingo, 21h22 em Brasília, antes de o site ser montado
   workflow_dispatch:
