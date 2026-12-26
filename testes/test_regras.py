@@ -279,7 +279,7 @@ class Superiores(unittest.TestCase):
         self.assertEqual((r["relator"], r["materia"], r["resultado"], r["orgao"]), ("Edson Fachin", "Criminal", "negou", "Primeira Turma"))
 
     def test_stf_sigilo(self):
-        self.assertEqual(self.stf(partes_lista_texto="PACTE.(S) : SOB SIGILO"), (None, "segredo"))
+        self.assertEqual(self.stf(partes_lista_texto="PACTE.(S) : SOB SIGILO"), (None, "sigilo"))
 
     def test_stf_partes_publicas(self):
         self.assertEqual(stf.pessoas("AGTE.(S) : ESTADO DE SANTA CATARINA\nAGDO.(A/S) : FULANO DE TAL E OUTRO(A/S)"), {"FULANO DE TAL"})

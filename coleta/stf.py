@@ -69,7 +69,7 @@ def converter(s):
     """Devolve (registro, motivo): sem registro, o motivo diz por que ficou de fora."""
     ementa = regras.juntar(s.get("ementa_texto") or "")
     if _SIGILO.search(s.get("partes_lista_texto") or "") or _SIGILO.search(ementa[:200]):
-        return None, "segredo"
+        return None, "sigilo"
     if len(ementa) < 30 or not s.get("julgamento_data") or not s.get("titulo"):
         return None, "sem dados"
     relator = tjsc.nome_relator(re.sub(r"\s*\(.*", "", s.get("relator_acordao_nome") or s.get("relator_processo_nome") or ""))
