@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de cumprimento de sentença | Ementário</title>
+<meta name="description" content="Calcule de graça o valor atualizado de uma condenação cível: correção, juros, Selic, taxa legal, honorários, pagamentos e multa do art. 523. Lê print e PDF da sentença no seu aparelho.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="cor.js"></script>
+<link rel="stylesheet" href="estilo.css">
+<link rel="modulepreload" href="calculadora.js">
+<link rel="modulepreload" href="nucleo/calculo.js">
+<link rel="modulepreload" href="leitura.js">
+<link rel="modulepreload" href="guardados.js">
+</head>
+<body data-area="Processo civil">
+<header class="topo">
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculadora.html" aria-current="page"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="capa"><div class="largura">
+    <h1>Quanto falta pagar da sentença?</h1>
+    <p>Para cumprimento de sentença cível. O cálculo e a leitura de arquivos acontecem no seu aparelho: nada é enviado.</p>
+    <button class="botao ler-sentenca" type="button" id="abrirLeitura">Ler print ou PDF da sentença</button>
+  </div></div>
+</header>
+<main class="largura calculo">
+<form id="conta" autocomplete="off" novalidate>
+  <section id="valores"><h2>O que a sentença mandou pagar</h2><div id="verbas"></div><button class="botao" type="button" id="maisVerba">Somar outro valor</button></section>
+  <section id="regra"><h2>Correção e juros</h2>
+    <div class="regras" role="radiogroup" aria-label="Regra de correção e juros">
+      <label><input type="radio" name="tipo" value="stj" checked><span><b>Juros legais</b> Selic até 29/08/2024 e, depois, IPCA mais taxa legal. Use quando a sentença fala em “juros legais” ou não diz a taxa.</span></label>
+      <label><input type="radio" name="tipo" value="mista"><span><b>Taxa escrita na sentença até 29/08/2024</b> Depois, IPCA mais taxa legal. Use quando a sentença escreveu, por exemplo, 1% ao mês.</span></label>
+      <label><input type="radio" name="tipo" value="titulo"><span><b>Só o que está na sentença, até o fim</b> O mesmo índice e a mesma taxa em todo o período, sem a lei nova.</span></label>
+    </div>
+    <div class="campos"><label><span>Índice de correção</span><select name="indice"><option value="INPC">INPC</option><option value="IPCA">IPCA</option><option value="IPCAE">IPCA-E</option><option value="IGPM">IGP-M</option><option value="">Sem correção</option></select></label>
+      <label data-so="mista titulo"><span>Juros ao mês (%)</span><input name="taxa" inputmode="decimal" value="1"></label></div>
+    <label class="confere" id="linhaAntes" hidden><input type="checkbox" name="antes"><span>Antes da correção começar, descontar o IPCA da Selic</span></label>
+    <details class="dobra-calc"><summary>Qual regra usar?</summary>
+      <p>Vale o que está escrito na decisão final do seu processo. Quando ela só diz “juros legais”, o STJ decidiu no <b>Tema 1.368</b> que a taxa é a Selic, que já inclui a correção. Desde 30/08/2024, a Lei 14.905 manda corrigir pelo IPCA e somar a taxa legal.</p>
+      <p>Quando a decisão final escreveu 1% ao mês, as câmaras do TJSC costumam manter essa taxa até 29/08/2024 e aplicar a lei nova depois. Nem todas decidem igual.</p>
+      <p><a href="./?q=%22Tema+1368%22+Selic+juros+cumprimento+de+senten%C3%A7a&amp;t=TJSC">Ver o que o TJSC decide sobre isso</a></p></details>
+  </section>
+  <section id="extras"><h2>Honorários e custas</h2>
+    <div class="campos"><label><span>Honorários (%)</span><input name="hPct" inputmode="decimal" placeholder="Ex.: 10"></label><label><span>Calculados sobre</span><select name="hSobre"><option value="condenacao">A condenação</option><option value="causa">O valor da causa</option><option value="fixo">Valor fixo em reais</option></select></label></div>
+    <div class="campos" data-honorario hidden><label><span id="rotuloH">Valor da causa</span><input name="hValor" inputmode="decimal" placeholder="0,00" data-dinheiro></label><label><span>Corrigir desde</span><input type="date" name="hCorrecao"></label><label><span>Juros desde</span><input type="date" name="hJuros"></label></div>
+    <p class="nota" data-honorario hidden id="notaH"></p>
+    <div id="custas"></div><button class="botao texto" type="button" id="maisCusta">Somar custas pagas</button>
+  </section>
+  <section id="pagos"><h2>Já houve pagamento?</h2><div id="pagamentos"></div><button class="botao texto" type="button" id="maisPagamento">Descontar um pagamento</button></section>
+  <section id="prazo"><h2>Passou o prazo de 15 dias sem pagar?</h2>
+    <label class="confere"><input type="checkbox" name="multa"><span>Sim, somar a multa de 10% e os honorários de 10% (art. 523 do CPC)</span></label>
+    <div data-multa hidden><div class="campos"><label><span>Último dia do prazo</span><input type="date" name="multaFim"></label></div>
+    <label class="confere"><input type="checkbox" name="juizado"><span>O processo é do Juizado Especial: só a multa</span></label></div>
+  </section>
+  <section><h2>Calcular até que dia?</h2><div class="campos"><label><span>Data do cálculo</span><input type="date" name="data"></label></div></section>
+  <button class="botao texto" type="button" id="limpar">Apagar tudo e recomeçar</button>
+</form>
+<section id="resultado" aria-live="polite"></section>
+</main>
+<dialog id="folhaLeitura" aria-label="Ler a sentença"><div class="folha">
+  <header><h2>Ler a sentença</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+  <div class="corpo">
+    <p>Escolha o print, a foto ou o PDF da parte final da decisão, onde estão os valores.</p>
+    <label class="botao cheio escolher"><input type="file" id="arquivos" accept="image/*,application/pdf" multiple class="so-leitor">Escolher arquivo</label>
+    <p class="nota">O arquivo não sai do seu aparelho. Na primeira vez, o site baixa um leitor de cerca de 6 MB.</p>
+    <div id="lendo" role="status" hidden><p id="lendoTexto"></p><progress id="lendoQuanto" max="1" value="0"></progress></div>
+    <details class="dobra-calc" id="colarTexto"><summary>Ou cole o texto</summary><textarea class="campo" id="textoSentenca" rows="6" spellcheck="false" aria-label="Texto da sentença"></textarea></details>
+    <div id="achadosSentenca" aria-live="polite"></div>
+  </div>
+  <footer hidden><button class="botao cheio" type="button" id="usar">Preencher com isso</button></footer>
+</div></dialog>
+<div class="barra-total" id="barraTotal" hidden><div class="largura"><span><small id="barraRotulo"></small><b id="barraValor"></b></span><button type="button" id="verConta">Ver a conta</button></div></div>
+<div class="recado" id="recado" role="status" hidden></div>
+<footer class="pe"><div class="largura">
+  <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>
+  <p><a href="sobre.html">Como funciona</a><a href="ia.html">Perguntar pela sua IA</a><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
+</div></footer>
+<noscript><p class="largura">Esta página precisa de JavaScript ligado.</p></noscript>
+<script type="module" src="calculadora.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
+import { calcular } from "../site/nucleo/calculo.js"; import { lerData, lerSentenca, lerValor } from "../site/leitura.js";
+const I = JSON.parse(fs.readFileSync("site/indices.json", "utf8"));
+const conta = (p) => calcular({ regra: { tipo: "stj", indice: "INPC", taxa: 1 }, custas: [], pagamentos: [], ...p }, I);
+const perto = (a, b, folga = 0.021) => assert.ok(Math.abs(a - b) <= folga, `${a} deveria ser ${b}`);
+
+// Esperado tirado dos fatores da planilha oficial da contadoria do TJSC (edição de 12/2026), para R$ 10.000,00.
+// correção desde, juros desde, até, juros legais (Tema 1.368), 1% e depois a lei nova, INPC + 1% até o fim
+const PLANILHA = [
+  ["2021-01-15", "2021-06-10", "2024-08-29", 13872.58, 17222.69, 17222.69],
+  ["2022-03-10", "2022-08-02", "2026-11-20", 16298.06, 17588.00, 18535.55],
+  ["2024-09-15", "2025-01-10", "2026-10-31", 12807.49, 12807.49, 13398.27],
+  ["2012-05-05", "2013-02-28", "2026-06-15", 25165.80, 55558.27, 57047.46],
+  ["2005-07-01", "2005-07-01", "2025-12-31", 31740.32, 101931.98, 103077.98],
+];
+test("calculadora dá o mesmo que a planilha da contadoria do TJSC", () => {
+  for (const [correcao, juros, data, ...certo] of PLANILHA) ["stj", "mista", "titulo"].forEach((tipo, i) => perto(conta({ data, regra: { tipo, indice: "INPC", taxa: 1 }, verbas: [{ valor: 10000, correcao, juros }] }).total, certo[i]));
+});
+test("calculadora: honorários, em dobro, parcelas, pagamento e multa do art. 523", () => {
+  const v = { valor: 1000, correcao: "2022-03-10", juros: "2022-08-02" }, data = "2026-11-20", um = conta({ data, verbas: [v] }).total;
+  perto(conta({ data, verbas: [{ ...v, dobro: true }] }).total, um * 2); perto(conta({ data, verbas: [v], honorarios: { pct: 10 } }).total, um * 1.1);
+  const m = conta({ data, verbas: [v], multa: { fim: "2026-10-20", honorarios: true } }); perto(m.multa, um * 0.1); perto(m.total, um * 1.2);
+  const j = conta({ data, verbas: [v], multa: { fim: "2026-10-20", honorarios: false } }); assert.equal(j.honorarios523, 0); perto(j.total, um * 1.1);
+  const mensal = conta({ data, verbas: [{ valor: 100, correcao: "2024-01-31", juros: "2023-01-01", ate: "2024-04-30" }] }); assert.deepEqual(mensal.linhas[0].parcelas.map((p) => p.correcao), ["2024-01-31", "2024-02-29", "2024-03-31", "2024-04-30"]);
+  // pagar tudo no dia zera; pagar a mais sobra
+  const quando = conta({ data: "2024-05-10", verbas: [v] }).total, zerou = conta({ data, verbas: [v], pagamentos: [{ data: "2024-05-10", valor: quando + 50 }] }); perto(zerou.total, 0); perto(zerou.sobra, 50); assert.ok(zerou.avisos.includes("sobra"));
+});
+test("calculadora avisa quando o índice do mês ainda não saiu", () => {
+  const curto = structuredClone(I); curto.IPCA.taxas = curto.IPCA.taxas.slice(0, 376); // até 10/2026
+  assert.deepEqual(calcular({ data: "2026-11-20", regra: { tipo: "titulo", indice: "IPCA", taxa: 1 }, verbas: [{ valor: 100, correcao: "2026-09-10", juros: "2026-09-10" }], custas: [], pagamentos: [] }, curto).faltas, ["IPCA 2026-11"]);
+});
+test("leitura da sentença acha valores, datas, regra e honorários", () => {
+  assert.deepEqual(["1.234,56", "R$ 10.000", "1234.5", "12,5", "abc"].map(lerValor), [1234.56, 10000, 1234.5, 12.5, 0]); assert.deepEqual(["10 de março de 2022", "5/4/2023", "31/02/2024"].map(lerData), ["2022-03-10", "2023-04-05", ""]);
+  const r = lerSentenca(`Dou à causa o valor de R$ 50.000,00. ANTE O EXPOSTO, julgo procedentes os pedidos para condenar a ré ao pagamento de R$ 8.000,00 a título de danos morais, corrigidos pelo INPC desde a presente data e com juros de mora de 1% ao mês a contar do evento danoso (15/03/2021), e a restituir, em dobro, R$ 1.250,40, com correção monetária pelo INPC desde 10/03/2021 e juros de mora de 1% ao mês a partir da citação. Honorários advocatícios de 10% sobre o valor da condenação.`);
+  assert.deepEqual(r.verbas.map((v) => [v.nome, v.valor, v.dobro, v.correcao, v.juros, v.jurosMarco]), [["Dano moral", 8000, false, "", "2021-03-15", "evento danoso"], ["Restituição", 1250.4, true, "2021-03-10", "", "citação"]]);
+  assert.deepEqual([r.regra.tipo, r.regra.indice, r.regra.taxa, r.honorarios.pct, r.honorarios.sobre], ["mista", "INPC", 1, 10, "condenacao"]);
+  assert.equal(lerSentenca("Condeno ao pagamento de R$ 500,00, com juros pela taxa Selic desde a citação.").regra.tipo, "stj"); assert.equal(lerSentenca("Nego provimento ao recurso."), null); assert.equal(lerSentenca(""), null);
+});
+test("calculadora não manda nada para fora", () => { // os programas de leitura moram no próprio site
+  for (const f of ["calculadora.js", "leitura.js", "leitor.js", "nucleo/calculo.js"]) assert.doesNotMatch(fs.readFileSync(`site/${f}`, "utf8").replace(/href="https?:[^"]*"/g, ""), /https?:\/\/|sendBeacon|XMLHttpRequest|localStorage/, f);
+  assert.match(fs.readFileSync("site/leitor.js", "utf8"), /workerPath.*corePath.*langPath/);
+});

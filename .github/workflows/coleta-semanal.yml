@@ -41,6 +41,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
+      - name: Índices da calculadora (Banco Central)
+        run: timeout 300 python3 indexador/indices.py || echo "::warning::Os índices não foram atualizados. A calculadora fica com os que já tinha."
       # Só mudou página, estilo ou texto? Pega o último site publicado e troca essa parte: 3 minutos em vez de 30. Na dúvida ou se algo falhar, refaz tudo.
       - name: Ver se dá para publicar sem refazer a base
         id: modo

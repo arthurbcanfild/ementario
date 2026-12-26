@@ -79,6 +79,12 @@ test("em turma recursal quem relata não é desembargador", async () => {
   const { citacao } = await import("../site/formatar.js"), d = { tribunal: "TJPR", processo: "Recurso 1", relator: "Fulano Fictício", orgao: "Primeira Turma Recursal", julgado: "2025-01-02" };
   assert.ok(citacao(d).includes(", Rel. Fulano Fictício,")); assert.ok(citacao({ ...d, orgao: "1ª Câmara Cível" }).includes(", Rel. Des. Fulano Fictício,"));
 });
+test("juizados de SC: a citação sai com a sigla do tribunal e o número do processo é procurado nas câmaras e nas turmas", async () => {
+  const { citacao, comJuizados } = await import("../site/formatar.js");
+  assert.equal(citacao({ tribunal: "TRSC", processo: "Recurso 1", relator: "Fulano Fictício", orgao: "1ª Turma Recursal - Florianópolis", julgado: "2025-01-02" }), "(TJSC, Recurso 1, Rel. Fulano Fictício, 1ª Turma Recursal - Florianópolis, julgado em 02/01/2025)");
+  assert.deepEqual(comJuizados("TJSC", [{ sigla: "TJSC" }, { sigla: "TRSC" }]), ["TJSC", "TRSC"]);
+  assert.deepEqual(comJuizados("TJSC", [{ sigla: "TJSC" }]), ["TJSC"]); assert.deepEqual(comJuizados("STJ", [{ sigla: "TRSC" }]), ["STJ"]);
+});
 test("processo em segredo só entra depois de liberado", () => {
   const copia = path.join(pasta, "segredo.sqlite"), conta = (env) => { const sai = path.join(pasta, `seg-${env ?? "livre"}`); execFileSync("node", ["--no-warnings", "indexador/montar.mjs", copia, sai, "STJ"], { env: { ...process.env, ...(env && { SEGREDO: env }) } });
     return JSON.parse(fs.readFileSync(path.join(sai, "cobertura.json"))).tribunais[0].n; };
