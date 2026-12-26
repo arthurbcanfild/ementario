@@ -131,7 +131,9 @@ test("TST: aberto o caminho pelo agravo, vale o resultado do recurso de revista"
   assert.equal(r(e("Recurso de revista de que não se conhece.")), "nao_conheceu"); assert.equal(r(e("Recurso de revista a que se dá parcial provimento.")), "em_parte"); assert.equal(r(e("Juízo de retratação não exercido.")), "negou");
   // modelo de ementa do CNJ: o que "negou provimento" no relato do caso não é a conclusão
   assert.equal(r("DIREITO DO TRABALHO. GRUPO ECONÔMICO. I. CASO EM EXAME 1. Agravo contra decisão que negou provimento ao recurso. III. RAZÕES DE DECIDIR 2. Há prova. IV. DISPOSITIVO E TESE 3. Recurso de revista conhecido e provido. Tese de julgamento: não provido o pedido."), "aceitou");
-  assert.equal(r("RECURSO DE REVISTA. GRUPO ECONÔMICO. Prejudicado o exame."), null);
+  assert.equal(r("RECURSO DE REVISTA. GRUPO ECONÔMICO. Prejudicado o exame. HORAS EXTRAS. ÔNUS DA PROVA. Recurso de revista conhecido e provido."), null, "não toma a conclusão do assunto seguinte");
+  assert.equal(r("AGRAVO DE INSTRUMENTO. GRUPO ECONÔMICO. Fica prejudicado o exame da transcendência. HORAS EXTRAS. ÔNUS DA PROVA. Agravo de instrumento não provido."), "negou");
+  assert.equal(r("RECURSO DE EMBARGOS. JUÍZO DE RETRATAÇÃO NÃO EXERCIDO. GRUPO ECONÔMICO. Mantém-se a decisão que deu provimento aos embargos do reclamante."), "negou");
 });
 test("temas do TST: súmulas e teses de lá existem na lista, canceladas por último e com o motivo", () => {
   const lista = JSON.parse(fs.readFileSync("coleta/sumulas_tst.json")).itens, tem = new Set(lista.map((x) => `${x.tipo} ${x.numero}`)), doTST = temas.filter((t) => t.tribunais?.includes("TST"));

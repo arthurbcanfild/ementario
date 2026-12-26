@@ -9,6 +9,8 @@ const DIVISAO = /(?:\b[ivx]+[ .\-–)]+)?(?:caso em exame|questao em discussao|r
 const RECURSO = /\b(?:agravos?|recursos?|embargos|apelos?)\b/;
 // a palavra que fecha o julgamento: não conheceu, em parte, negou, deu
 const FIM = /\b(?:(nao (?:se )?(?:conhec|merec\w+ conhec)|nao conhecid)|((?:parcial(?:mente)? |em parte )(?:provi|(?:conhecid[oa]s?,? )?e,?(?: nessa parte,)? provi)|\bprovid[oa]s? (?:parcialmente|em parte)|parcial provimento)|(neg(?:a|ar|ado|ou|o)(?:-se|-lhe)?(?: se)?(?: lhe)? (?:seguimento|provimento)|(?:nao|e nao|des|im) ?provi(?:d|m)|desprovi|nao merec\w+ provimento|retratacao nao exercid)|(provid[oa]s?\b|d(?:a|ar|ado|ou|eu)(?:-se|-lhe)?(?: se)?(?: lhe)? (?:integral )?provimento))/g;
+// "prejudicado o exame da transcendência" é jeito de negar, não de deixar sem julgar
+const NAO_JULGOU = /(?<!transcendencia[ .:–-]{1,4})(?:analise|exame) prejudicad|prejudicad[oa]s? [oa]s? (?:analise|exame)(?! d[aeo]s? (?:\w+ d[aeo] )?transcendencia)|nao se analisa/;
 const conclusoes = (t) => [...t.matchAll(FIM)].map((f) => (f[1] ? "nao_conheceu" : f[2] ? "em_parte" : f[3] ? "negou" : "aceitou"));
 
 export function secoes(ementa) {
@@ -29,11 +31,13 @@ export function doAssunto(classe, ementa, noTitulo, foraDoTitulo, partes) {
   let resultado = null;
   for (const i of meus) {
     const corpo = t.slice(S[i].de + S[i].titulo.length, S[i].ate), disp = corpo.search(/\biv[ .\-–]+dispositivo|\bdispositivo(?: e tese)?\b[ .:]/);
-    // sem conclusão no próprio trecho, vale a próxima: assuntos em seguida podem ter uma só
-    const r = (disp >= 0 ? conclusoes(corpo.slice(disp))[0] : null) ?? conclusoes(corpo).at(-1) ?? conclusoes(t.slice(S[i].ate, S[i].ate + 8000))[0];
+    // sem conclusão no próprio trecho, vale a próxima: assuntos em seguida podem ter uma só. Assunto que ficou prejudicado não tem nenhuma.
+    const r = (disp >= 0 ? conclusoes(corpo.slice(disp))[0] : null) ?? conclusoes(corpo).at(-1) ?? (NAO_JULGOU.test(S[i].titulo + corpo) ? null : conclusoes(t.slice(S[i].ate, S[i].ate + 8000))[0]);
     if (r) resultado = r;   // aberto o caminho pelo agravo, o último é o do recurso de revista
   }
   const fim = meus.at(-1), dono = S.slice(0, fim + 1).findLast((s) => RECURSO.test(s.titulo));
+  // o caso voltou para a turma rever o que já tinha decidido, e ela manteve
+  if (/retratacao nao exercid/.test(meus.map((i) => S[i].titulo).join(" ") + (dono?.titulo ?? ""))) resultado = "negou";
   const trechos = []; let antes = -1;
   for (const i of meus) { const r = S.slice(0, i + 1).findLastIndex((s) => RECURSO.test(s.titulo)); if (r >= 0 && r !== i && r !== antes) trechos.push(ementa.slice(S[r].de, S[r].de + S[r].titulo.length).trim()); antes = r; trechos.push(ementa.slice(S[i].de, S[i].ate).trim()); }
   return { texto: trechos.join(" [...] "), resultado, quem: dono ? quemCivel(classe, dono.titulo, partes) : null };
