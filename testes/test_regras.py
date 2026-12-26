@@ -257,6 +257,32 @@ class Relator(unittest.TestCase):
         self.assertEqual(tjsc.nome_relator("JORGE LUIZ  DE BORBA"), "Jorge Luiz de Borba")
         self.assertEqual(tjsc.nome_relator("Silvio Franco"), "Silvio Franco")
 
+class NomeSemPapel(unittest.TestCase):
+    """Nome completo no meio da frase, sem "réu", "vítima" ou "autor" ao lado. Nomes inventados."""
+
+    def test_esconde_pessoa(self):
+        for t in ("pensão por morte instituída por Ozélio Proência da Silva, com efeitos financeiros",
+                  "casamento com Astrolábio Pereira, em 1992",
+                  "Garantia da integridade dos colaboradores premiados caso Fábio Fuzarcato e Adriano Pofinho sejam colocados em liberdade"):
+            r = R.esconder_pessoas(t)
+            self.assertIn("[nome omitido]", r)
+            for n in ("Proência", "Astrolábio", "Fuzarcato", "Pofinho"):
+                self.assertNotIn(n, r)
+
+    def test_mantem_lugar_empresa_julgador_e_autor(self):
+        for t in ("localizado no município de Pedro Teixeira/MG, durante o período",
+                  "ação ajuizada contra Residencial Vale Verde SPE S.A., com pedido",
+                  "embargos opostos por Everaldo Silva Ltda. contra o acórdão",
+                  "transferência do município de Engenheiro Navarro para Montes Claros",
+                  "nos dizeres de Aury Lopes Jr., a medida alternativa",
+                  "situado no Sítio Carvalho, de propriedade do genitor"):
+            self.assertEqual(R.esconder_pessoas(t), t)
+
+    def test_guarda_e_medida_de_protecao_sao_familia(self):
+        for t in ("AGRAVO DE INSTRUMENTO. AÇÃO DE GUARDA. DECISÃO QUE DETERMINOU A VISITAÇÃO ASSISTIDA.",
+                  "APELAÇÃO CÍVEL. AÇÃO DE APLICAÇÃO DE MEDIDAS DE PROTEÇÃO. SENTENÇA DE PROCEDÊNCIA. RECURSO DOS RÉUS."):
+            self.assertEqual(J.materia(t, "Primeira Câmara de Direito Civil", "Apelação", tjsc.competencia("Primeira Câmara de Direito Civil")), "Família e sucessões")
+
 
 if __name__ == "__main__":
     unittest.main()
