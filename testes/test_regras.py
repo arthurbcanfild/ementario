@@ -90,11 +90,17 @@ class Nomes(unittest.TestCase):
             s = R.esconder_pessoas(t)
             self.assertNotIn(some, s); self.assertIn("[nome omitido]", s)
 
+    def test_sobrenome_que_ficou_para_tras(self):
+        self.assertEqual(regras.esconder_pessoas("A testemunha MARCELO DIAS FERREIRA JUNIOR, policial"), "A testemunha [nome omitido], policial")
+        self.assertEqual(regras.esconder_pessoas("a [nome omitido] costa receber na data"), "a [nome omitido] costa receber na data")
+        fica = "Min.(a) Diva Malerbi (Desembargadora Convocada TRF 3ª Região), Segunda Turma"
+        self.assertEqual(regras.esconder_pessoas(fica), fica)
+
     def test_dativo_punibilidade_lista_oab_e_placa(self):
         for antes, depois in [
             ("honorários do defensor dativo Ito de Sá (OAB/SC n. 21.520) em R$ 409,11", "honorários do defensor dativo [nome omitido] (OAB/SC n. [número omitido]) em R$ 409,11"),
             ("EXTINTA A PUNIBILIDADE DE ZOE DOMINGUES DE FREITAS E CASTRO, COM FUNDAMENTO", "EXTINTA A PUNIBILIDADE DE [nome omitido], COM FUNDAMENTO"),
-            ("de cada um (Luana, Joelso e Fernando Silveira).", "de cada um ([nome omitido], [nome omitido] e [nome omitido])."),
+            ("de cada um (Luana, Joelsinor e Fernando Silveira).", "de cada um ([nome omitido], [nome omitido] e [nome omitido])."),
             ("da primeira recorrente (Mariana), apesar", "da primeira recorrente ([nome omitido]), apesar"),
             ("o veículo Gol, placas ABC1D23, foi", "o veículo Gol, placas [dado omitido], foi"),
         ]:
@@ -582,6 +588,15 @@ class Superiores(unittest.TestCase):
     def test_segredo_mantem_o_que_nao_e_nome(self):
         for fica in ("Rel. Des. Fulano, Segunda Turma Cível, julgado em 1º/2/2024.", "Aplica-se a Lei Maria da Penha. MARIA DA PENHA.", "STF, ADI 7265; CPC 1022.", "EAREsp n. 2.099.111/SP", "Juízo da Décima Segunda Vara Cível de Brasília",
                      "Vara de Família e de Órfãos e Sucessões de Águas Claras", "aquisição do Toyota Corolla pelo casal", "Relator Ministro Zuleicson Fictoni."):
+            self.assertEqual(R.esconder_em_segredo(fica), fica)
+
+    def test_segredo_nome_incomum_ao_lado_do_papel(self):
+        o = "[nome omitido]"
+        for texto, sobra in (("CONCESSÃO (RÉU ZULEICSO). IMPOSSIBILIDADE.", f"CONCESSÃO (RÉU {o}). IMPOSSIBILIDADE."), ("EM RELAÇÃO AO RÉU ZULEICSO (APELAÇÃO 1). MÉRITO.", f"EM RELAÇÃO AO RÉU {o} (APELAÇÃO 1). MÉRITO."),
+                             ("1.APELANTE ZULEICSO. ABSOLVIÇÃO.", f"1.APELANTE {o}. ABSOLVIÇÃO."), ("a prisão do paciente Zuleicso é justificada", f"a prisão do paciente {o} é justificada")):
+            self.assertEqual(R.esconder_em_segredo(texto), sobra)
+        for fica in ("apresentada pela executada Hammer Máquinas Ltda", "a agravada Unimed sustenta", "a ré SANEPAR recorre", "DECISÃO AGRAVADA RETOCADA. RECURSO", "(APELANTE REINCIDENTE)", "o recorrente Ministério Público",
+                     "do apelante Banco do Brasil", "[número omitido] - Jussara - Rel.: Des. Fulano", "MUNICÍPIO DE MARECHAL CÂNDIDO RONDON"):
             self.assertEqual(R.esconder_em_segredo(fica), fica)
 
     def test_segredo_numeros_e_placa(self):
