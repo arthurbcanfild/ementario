@@ -7,6 +7,10 @@ export const naPasta = (uid) => lerPasta().some((d) => d.uid === uid);
 export function guardar(d) { const l = lerPasta().filter((x) => x.uid !== d.uid); return gravar([...l, Object.fromEntries(CAMPOS.filter((k) => d[k] !== undefined && d[k] !== null).map((k) => [k, d[k]]))]); }
 export const tirar = (uid) => gravar(lerPasta().filter((d) => d.uid !== uid));
 export const esvaziar = () => gravar([]);
+// Estado que a pessoa escolheu ver ao lado do STJ nos temas. Também fica só neste navegador; vazio é o de base.
+const ESTADO = "ementario.estado";
+export function lerEstado() { try { return /^TJ[A-Z]{2,3}$/.exec(localStorage.getItem(ESTADO) ?? "")?.[0] ?? ""; } catch { return ""; } }
+export function guardarEstado(s) { try { s ? localStorage.setItem(ESTADO, s) : localStorage.removeItem(ESTADO); } catch { /* sem espaço ou sem permissão: vale só nesta página */ } }
 // número ao lado de "Minha pasta", em todas as páginas
 function contar() { const n = lerPasta().length; for (const x of document.querySelectorAll("[data-pasta]")) { x.textContent = n || ""; x.hidden = !n; } }
 if (typeof document !== "undefined") { contar(); addEventListener("storage", (e) => { if (e.key === CHAVE) contar(); }); }

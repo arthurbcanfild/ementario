@@ -1,10 +1,12 @@
 // Temas prontos, por área. A área aberta e o filtro ficam no endereço, para o "voltar" do navegador não perder nada.
 import { $, areaComTemas, temasPorArea } from "./pecas.js";
-import { filtrarTemas } from "./sugestoes.js";
-import { CONFIG } from "./config.js";
+import { filtrarTemas, difere } from "./sugestoes.js";
+import { emOrdem } from "./comparar.js";
+import { lerEstado, guardarEstado } from "./guardados.js";
+import { CONFIG, LUGAR } from "./config.js";
 import { esc } from "./formatar.js";
 
-const p = new URLSearchParams(location.search), est = { texto: p.get("f") ?? "", area: p.get("area"), dif: p.get("dif") === "1" };
+const p = new URLSearchParams(location.search), est = { texto: p.get("f") ?? "", area: p.get("area"), dif: p.get("dif") === "1", estado: lerEstado() };
 let temas = [];
 
 function gravar() {
@@ -14,8 +16,10 @@ function gravar() {
 // Sem filtro, as áreas e os temas da escolhida; com filtro, tudo o que foi achado, por área.
 function desenhar() {
   const l = filtrarTemas(temas, est), areas = [...new Set(l.map((t) => t.area))], q = est.texto.trim(), filtrou = q || est.dif;
-  $("quantos").textContent = !filtrou ? `${temas.length} temas. Escolha a área.` : l.length ? `${l.length} de ${temas.length} temas` : `Nenhum tema pronto${q ? ` sobre “${q}”` : ""}${est.dif ? " com diferença entre STJ e TJSC" : ""}.`;
-  $("temas").innerHTML = filtrou ? areas.map((a) => areaComTemas(a, l)).join("") : temasPorArea(temas, est.area);
+  const temDif = temas.some((t) => difere(t, est.estado)), par = est.estado ? `${est.estado} e ${CONFIG.estado}` : `STJ e ${CONFIG.estado}`;
+  $("caixaDif").hidden = !temDif && !est.dif; $("nomeDif").textContent = `Só onde ${par} diferem`;
+  $("quantos").textContent = !filtrou ? `${temas.length} temas. ${est.estado ? `Em ${temas.filter((t) => t.tribunais?.includes(est.estado)).length}, o ${est.estado} aparece ao lado do STJ. ` : ""}Escolha a área.` : l.length ? `${l.length} de ${temas.length} temas` : `Nenhum tema pronto${q ? ` sobre “${q}”` : ""}${est.dif ? ` com diferença entre ${par}` : ""}.`;
+  $("temas").innerHTML = filtrou ? areas.map((a) => areaComTemas(a, l, false, est.estado)).join("") : temasPorArea(temas, est.area, est.estado);
   $("naBase").innerHTML = q ? `<p class="procurar"><a class="botao" href="./?q=${encodeURIComponent(q)}">Pesquisar “${esc(q)}” em todos os acórdãos</a></p>` : "";
   gravar();
 }
@@ -26,7 +30,11 @@ try {
   $("f").value = est.texto;
   $("filtro").hidden = $("quantos").hidden = false;
   $("f").addEventListener("input", () => { est.texto = $("f").value; desenhar(); });
-  $("caixaDif").hidden = !temas.some((t) => t.relacao); $("dif").checked = est.dif;
+  $("dif").checked = est.dif;
+  // o estado escolhido abre ao lado do STJ em todos os temas e fica guardado neste navegador
+  const estados = emOrdem(new Set(temas.flatMap((t) => t.tribunais ?? []).filter((s) => s.startsWith("TJ")))); if (!estados.includes(est.estado)) est.estado = "";
+  $("estado").innerHTML = estados.map((s) => `<option value="${s === CONFIG.estado ? "" : esc(s)}">${esc(LUGAR[s] ?? s)} (${esc(s)})</option>`).join(""); $("estado").value = est.estado; $("caixaEstado").hidden = estados.length < 2;
+  $("estado").addEventListener("change", () => { est.estado = $("estado").value; guardarEstado(est.estado); if (!temas.some((t) => difere(t, est.estado))) $("dif").checked = est.dif = false; desenhar(); });
   $("dif").addEventListener("change", () => { est.dif = $("dif").checked; desenhar(); });
   $("temas").addEventListener("click", (e) => { const a = e.target.closest("button[data-area]")?.dataset.area; if (!a) return;
     est.area = est.area === a ? "" : a; desenhar(); $("temas").querySelector(`button[data-area="${CSS.escape(a)}"]`).focus({ preventScroll: true });

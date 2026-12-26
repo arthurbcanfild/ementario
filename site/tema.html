@@ -30,7 +30,7 @@
     <button class="botao leve compartilhar" type="button" id="compartilhar" hidden>Compartilhar</button>
   </div></div>
 </header>
-<nav class="partes" id="partes" aria-label="Partes desta página" hidden><div class="largura"><a href="#resumo">Resumo</a><a href="#oficial">Súmulas</a><a href="#numeros">Números</a><a href="#tribunais" id="irTribunais" hidden></a><a href="#acordaos">Acórdãos</a></div></nav>
+<nav class="partes" id="partes" aria-label="Partes desta página" hidden><div class="largura"><a href="#resumo">Resumo</a><a href="#oficial">Súmulas</a><a href="#numeros">Números</a><a href="#tribunais" id="irTribunais" hidden>Comparar</a><a href="#acordaos">Acórdãos</a></div></nav>
 <main class="largura">
   <div id="aviso" class="aviso" hidden></div>
   <div id="carregando" class="carregando" role="status"><p>Carregando o tema…</p><div class="brilho"></div></div>
@@ -38,11 +38,12 @@
     <section id="resumo"></section>
     <section id="oficial"></section>
     <section id="numeros"><h2>Números</h2>
+      <div id="marcar"></div>
       <div class="ativos" id="ativos"></div>
       <h3 id="total" aria-live="polite"></h3><div class="painel"><div class="grafico" id="grafico"></div><div class="placar" id="placar"></div></div>
       <p class="nota" id="notaPlacar"></p>
-      <details class="dobra"><summary>Escolher tribunal, assunto ou quem recorreu</summary>
-        <div class="dois"><label>Tribunal<select id="tribunal"></select></label><label>Órgão julgador<select id="orgao"></select></label></div>
+      <details class="dobra"><summary>Escolher assunto, órgão julgador ou quem recorreu</summary>
+        <div class="dois"><label>Órgão julgador<select id="orgao"></select></label></div>
         <h3>O que a ementa discute</h3><div id="recortes"></div>
         <div id="turmas" hidden><h3>Por turma</h3><p class="nota">O percentual mostra o que aconteceu com os recursos, não qual turma é mais favorável.</p><div id="porTurma"></div></div>
         <h3>Quem recorreu</h3><p class="nota" id="notaQuem"></p><div id="quem"></div></details>
