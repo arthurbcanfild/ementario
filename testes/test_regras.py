@@ -450,6 +450,20 @@ class Superiores(unittest.TestCase):
         return tjba.converter({"hash": codigo, "dataPublicacao": "2025-11-12T03:00:00.000Z", "numeroProcesso": "8000001-02.2025.8.05.0001", "relator": {"nome": "MARIA RELATORA FICTA"},
                                "orgaoJulgador": {"nome": "SEGUNDA CAMARA CÍVEL"}, "classe": {"descricao": "Apelação"}, "ementa": ementa})
 
+    def test_segredo_decretado(self):
+        numero = "0000001-02.2025.4.04.7000"
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(reprocessar, "DECRETADO", {reprocessar.codigo("Apelação " + numero)}):
+            con = base.abrir(os.path.join(d, "x.sqlite"))
+            r = dict(uid="TRF4-1", chave="a", tribunal="TRF4", processo="Apelação " + numero, classe="Apelação", orgao="1ª Turma", relator="Maria", julgado="2025-01-01", publicado=None,
+                     ementa=f"PENAL. Autos {numero} em exame.", decisao="Decretar o segredo de justiça.", materia="Criminal", resultado="outro", link="https://x/1", fonte="f")
+            base.gravar(con, r); base.gravar(con, dict(r, uid="TRF4-2", chave="b", processo="Apelação 0000009-02.2025.4.04.7000", ementa="PENAL. Outro caso."))
+            self.assertEqual((reprocessar.marcar_segredo(con), reprocessar.marcar_segredo(con)), (1, 0))
+            self.assertFalse(base.gravar(con, r))  # a coleta seguinte não traz de volta a cópia aberta
+            linhas = con.execute("SELECT uid, processo, link, ementa FROM acordaos ORDER BY processo").fetchall()
+            self.assertEqual((len(linhas), linhas[1][1]), (2, "Apelação em segredo de justiça"))
+            self.assertNotIn(numero, str(linhas)); self.assertNotIn("https://x/1", str(linhas[1])); self.assertEqual(linhas[0][2], "https://x/1")
+            con.close()
+
     def test_tjto(self):
         pagina = """<div class="panel-heading panel_doc"><button data-id="abc1"></button><button onclick="JusTo.jurisprudencia.setcopiarConteudo('0000001-02.2025.8.27.2700')"></button></div>
             <table><tr> <td class="x">Classe</td> <td >%s</td> </tr><tr><td>Competência</td><td>TURMAS DAS CAMARAS CIVEIS</td></tr><tr><td> Relator </td><td>MARIA RELATORA FICTA</td></tr>

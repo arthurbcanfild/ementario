@@ -6,7 +6,10 @@ matéria e resultado usam campos que a base não guarda.
 Uso: python3 coleta/reprocessar.py dados/bases/TJSC.sqlite
 """
 import hashlib
+import json
 import multiprocessing
+import pathlib
+import re
 import sys
 import time
 
@@ -22,6 +25,30 @@ import tjto
 import trf4
 
 LOTE = 20000
+
+
+RAIZ = pathlib.Path(__file__).parent
+# processos em que a própria decisão decretou o segredo, mas o tribunal continua a mostrar sem marca. Um código por linha
+# (sha256 dos algarismos do número), para a lista não apontar os processos. Entram depois de lidos por alguém.
+DECRETADO = {x for x in (RAIZ / "segredo_decretado.txt").read_text("utf-8").split() if len(x) == 64}
+
+
+def codigo(processo):
+    numero = re.search(r"\d{7}-\d\d\.\d{4}\.\d\.\d\d\.\d{4}", processo)
+    return hashlib.sha256(re.sub(r"\D", "", numero[0]).encode()).hexdigest() if numero else ""
+
+
+def marcar_segredo(con):
+    """Tira número e link de todos os acórdãos dos processos da lista. A chave fica: uma nova coleta não traz a cópia aberta de volta."""
+    paginas = json.loads((RAIZ.parent / "indexador" / "tribunais.json").read_text("utf-8"))
+    achados = [uid for uid, p in con.execute("SELECT uid, processo FROM acordaos") if codigo(p) in DECRETADO]
+    for uid in achados:
+        linha = dict(zip(base.CAMPOS, con.execute(f"SELECT {','.join(base.CAMPOS)} FROM acordaos WHERE uid=?", (uid,)).fetchone()))
+        reg = regras.sob_segredo(linha, paginas.get(linha["tribunal"], {}).get("url", ""))
+        con.execute("DELETE FROM acordaos WHERE uid=?", (uid,))
+        base.gravar(con, reg)
+    con.commit()
+    return len(achados)
 
 
 def versao():
@@ -65,6 +92,8 @@ def main(arquivo):
     for r in [r for (r,) in con.execute("SELECT DISTINCT relator FROM acordaos WHERE tribunal='TJSC'") if r.isupper()]:
         con.execute("UPDATE acordaos SET relator=? WHERE relator=?", (tjsc.nome_relator(r), r))
     con.commit()
+    if DECRETADO and (n := marcar_segredo(con)):
+        print(f"{n} acórdãos com segredo decretado na própria decisão: sem número e sem link")
     marca = "{}e{}#{}#{}".format(versao(), regras.ESCONDE, *con.execute("SELECT count(*), max(rowid) FROM acordaos").fetchone())
     if con.execute("SELECT versao FROM feito WHERE nome='regras'").fetchone() == (marca,):
         print("nada a fazer")
