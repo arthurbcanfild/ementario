@@ -55,6 +55,8 @@ def ficha(r):
             "link": SITE.format("SUM" if tipo == "SUM" else "OJ", urllib.parse.quote(" ".join(re.findall(r"[^\W\d_]{2,}", titulo)[:12])))}
 
 
+# O TST ainda não anotou na súmula: o STF derrubou o item I ao julgar a ADC 80 (dito no TST-fc4dc21b432970e9e220e7c07c513eca)
+AVISO = {("SUM", 463): "O STF declarou o item I inconstitucional na ADC 80, para processos abertos a partir de 16/9/2026"}
 # O CNJ publicou a pergunta no lugar da tese; esta é a que o próprio TST copia nos acórdãos (como no TST-94998e3d614ad235567cc9f462f62137)
 TESE_CERTA = {88: "A conduta do empregador, ao impedir o retorno do empregado ao trabalho e inviabilizar o percebimento da sua remuneração após a alta previdenciária, mostra-se ilícita e configura dano moral in re ipsa, sendo devida a indenização respectiva."}
 
@@ -91,6 +93,8 @@ def baixar_sumulas():
 def main(saida="dados/precedentes/TST.json"):
     with open(SUMULAS, encoding="utf-8") as f:
         guardadas = json.load(f)
+    for x in guardadas["itens"]:
+        x["situacao"] = x["situacao"] or AVISO.get((x["tipo"], x["numero"]), "")
     temas, pagina, total = {}, 1, None
     while total is None or (pagina - 1) * 100 < total:
         d = cnj.pedir(orgaos=["TST"], tipos=["IRR"], pagina=pagina)

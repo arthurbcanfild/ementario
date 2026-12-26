@@ -133,6 +133,7 @@ test("TST: aberto o caminho pelo agravo, vale o resultado do recurso de revista"
   const e = (fim) => `AGRAVO DE INSTRUMENTO. GRUPO ECONÔMICO. Agravo de instrumento provido. RECURSO DE REVISTA. GRUPO ECONÔMICO. EXECUÇÃO. A empresa não participou do processo. ${fim}`, r = (x) => doAssunto("RR", x, /grupo economico/).resultado;
   assert.equal(r(e("Recurso de revista de que não se conhece.")), "nao_conheceu"); assert.equal(r(e("Recurso de revista a que se dá parcial provimento.")), "em_parte"); assert.equal(r(e("Juízo de retratação não exercido.")), "negou");
   assert.equal(r("EMBARGOS DE DECLARAÇÃO. GRUPO ECONÔMICO. A turma deu provimento ao recurso da empresa e não há omissão. Embargos de declaração conhecidos e não acolhidos."), "negou");
+  assert.equal(r("RECURSO DE REVISTA. GRUPO ECONÔMICO. O STJ não conheceu do conflito de competência entre os juízos. Recurso de revista conhecido e provido."), "aceitou");
   // modelo de ementa do CNJ: o que "negou provimento" no relato do caso não é a conclusão
   assert.equal(r("DIREITO DO TRABALHO. GRUPO ECONÔMICO. I. CASO EM EXAME 1. Agravo contra decisão que negou provimento ao recurso. III. RAZÕES DE DECIDIR 2. Há prova. IV. DISPOSITIVO E TESE 3. Recurso de revista conhecido e provido. Tese de julgamento: não provido o pedido."), "aceitou");
   assert.equal(r("RECURSO DE REVISTA. GRUPO ECONÔMICO. Prejudicado o exame. HORAS EXTRAS. ÔNUS DA PROVA. Recurso de revista conhecido e provido."), null, "não toma a conclusão do assunto seguinte");
