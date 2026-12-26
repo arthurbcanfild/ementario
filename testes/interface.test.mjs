@@ -111,10 +111,14 @@ test("minuta: separa os tópicos pelos títulos e junta as linhas quebradas do P
   const l = separarTopicos(MINUTA);
   assert.deepEqual(l.filter((t) => t.comTitulo).map((t) => t.titulo), ["Preliminar: violação de domicílio", "Do tráfico privilegiado", "Dos pedidos"]);
   assert.match(l.find((t) => /domicílio/.test(t.titulo)).texto, /violação do domicilio, contra .* art\. 240 do CPP\.$/);
-  for (const t of ["DO DANO MORAL", "II – DO DIREITO", "2.1. Do dano moral", "Do dano moral", "a) Da prescrição"]) assert.ok(ehTitulo(t), t);
+  for (const t of ["2.1 Da autoria", "2 MÉRITO", "DO DANO MORAL", "II – DO DIREITO", "2.1. Do dano moral", "Do dano moral", "a) Da prescrição"]) assert.ok(ehTitulo(t), t);
   for (const t of ["O autor comprou a passagem.", "conforme a Súmula 7 do STJ;", "2019 foi um ano difícil para o autor, que perdeu tudo o que tinha construído na vida", "“É devida a indenização”"]) assert.ok(!ehTitulo(t), t);
   const corrido = separarTopicos("A autora pediu o benefício e teve o pedido negado pela perícia, que não viu incapacidade para o trabalho habitual na lavoura, embora os exames mostrem a doença na coluna.\n\nO banco descontou parcelas de um empréstimo que ela nunca fez, e a assinatura do contrato é falsa, como a perícia nos papéis vai mostrar sem nenhuma dificuldade nesta ação.");
   assert.equal(corrido.length, 2); assert.ok(corrido.every((t) => t.titulo.endsWith("…")));
+});
+test("minuta: ementa colada no meio da peça não vira tópico", () => {
+  const l = separarTopicos("1 AUTORIA\nA palavra dos policiais vale:\n\nAPELAÇÃO CRIMINAL. FURTO QUALIFICADO. SENTENÇA CONDENATÓRIA. RECURSO DA DEFESA.\nTESE AFASTADA. PALAVRAS DOS POLICIAIS MILITARES FIRMES E COERENTES EM JUÍZO.\n(TJSC, Apelação Criminal n. 0, j. 01-01-2024).\n\n2 DOSIMETRIA\nO réu é reincidente.");
+  assert.deepEqual(l.map((t) => t.titulo), ["Autoria", "Dosimetria"]);
 });
 test("minuta: acha artigos com a lei, súmulas, temas e listas de números", () => {
   const r = (t) => citacoesDoTexto(t).map((c) => c.rotulo);

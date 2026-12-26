@@ -8,8 +8,8 @@ import { esc, num } from "./formatar.js";
 const LONGO = 160; // letras: acima disso, o que foi colado na pesquisa é um trecho, e não um assunto
 const PECA = 900; // letras: acima disso, ou com títulos, o texto é lido como peça, tópico por tópico
 export const ehTrecho = (t) => t.length > LONGO;
-// Fatos, pedidos e endereçamento raramente têm tese para pesquisar: começam desmarcados
-const SEM_TESE = /^(?:d?[ao]s? ?)?(?:breve |s[íi]ntese |resumo )*(?:d[ao]s? )?(?:fatos?|pedidos?|requerimentos?(?: finais)?|come[çc]o da pe[çc]a|relat[óo]rio|conclus[ãa]o|tempestividade)\b/i;
+// Fatos, pedidos, nome da peça e endereçamento raramente têm tese para pesquisar: começam desmarcados
+const SEM_TESE = /^(?:d?[ao]s? ?)?(?:breve |s[íi]ntese |resumo )*(?:d[ao]s? )?(?:fatos?|pedidos?|requerimentos?(?: finais)?|come[çc]o da pe[çc]a|relat[óo]rio|conclus[ãa]o|tempestividade|alega[çc][õo]es finais|(?:contra)?raz[õo]es|contesta[çc][ãa]o|memoriais|r[ée]plica)\b/i;
 
 export function ligarTrecho({ carregar, temas, contar, pesquisar, verMinuta }) {
   const janela = $("folhaTrecho"), campo = $("trecho"), caixa = $("achadosTrecho"), ver = $("verTrecho");

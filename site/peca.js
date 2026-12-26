@@ -4,7 +4,7 @@ import { tokens } from "./nucleo/texto.js";
 import { citacaoEm } from "./nucleo/busca.js";
 import { assuntosDoTrecho, temasDoTrecho } from "./trecho.js";
 
-const FIM = /[.:;!?]["”')\]]*$/, NUMERADO = /^(?:[IVXLC]{1,6}|\d{1,2}|[a-zA-Z])(?:\.\d{1,2}){0,3}\s*(?:[.)\-–—:]+\s*)+(?=\p{L})/u;
+const FIM = /[.:;!?]["”')\]]*$/, NUMERADO = /^(?:[IVXLC]{1,6}|\d{1,2}|[a-zA-Z])(?:\.\d{1,2}){0,3}\s*(?:[.)\-–—:]+\s*)+(?=\p{L})|^\d{1,2}(?:\.\d{1,2}){1,3}\s+(?=\p{Lu})|^\d{1,2}\s+(?=\p{Lu}{4})/u; // "II.1 –", "2.", "2.1 Do", "2 MÉRITO"
 const LIXO = /^(?:\d{1,4}|p[áa]g(?:ina)?\.?\s*\d+(?:\s*(?:de|\/)\s*\d+)?|fls?\.\s*\d+|[-_–—*•.\s]+)$/i;
 const ABRE = /^(?:preliminar(?:es|mente)?|m[ée]rito|d[aeo]s?|n[ao]s?|breve|s[íi]ntese|introdu[çc][ãa]o|conclus[ãa]o|pedidos?|fatos?|fundamenta[çc][ãa]o|direito|tutela)\b/i;
 const palavras = (t) => t.split(/\s+/).filter(Boolean).length;
@@ -85,11 +85,13 @@ export function citacoesDoTexto(texto, quantos = 6) {
   return [...por.values()].filter((x) => !x.rotulo.startsWith("Lei ") || ![...por.keys()].some((r) => r.endsWith(`da ${x.rotulo}`))).sort((a, b) => b.peso - a.peso || b.n - a.n || a.ordem - b.ordem).slice(0, quantos).map(({ rotulo, q }) => ({ rotulo, q }));
 }
 
+// quem fala na peça e o nome dela aparecem em toda parte: não são assunto
+const DA_PECA = /^(?:minist[ée]rio p[úu]blico|defensoria p[úu]blica|estado d|munic[íi]pio d|contesta[çc][ãa]o$|contrarraz|condenat[óo]ria$|declarat[óo]ria$|demandad|requerid|impugnad|impugnante$)/i;
 // Os tópicos que têm o que pesquisar, com assuntos (o título vale mais), citações e tema pronto
 export function lerPeca(texto, por, temas) {
   return separarTopicos(texto).map((t) => {
     const doTitulo = assuntosDoTrecho(t.titulo, por, 3), junto = `${t.titulo}. ${t.texto}`, tem = new Set(doTitulo.flatMap((a) => a.ts));
-    const assuntos = [...doTitulo, ...assuntosDoTrecho(junto, por, 8).filter((a) => !a.ts.every((x) => tem.has(x)))].slice(0, 6).map((a) => a.texto);
+    const assuntos = [...doTitulo, ...assuntosDoTrecho(junto, por, 8).filter((a) => !a.ts.every((x) => tem.has(x)))].map((a) => a.texto).filter((a) => !DA_PECA.test(a)).slice(0, 6);
     return { ...t, assuntos, citacoes: citacoesDoTexto(junto), prontos: temasDoTrecho(junto, temas, por, 1) };
   }).filter((t) => t.assuntos.length || t.citacoes.length);
 }
