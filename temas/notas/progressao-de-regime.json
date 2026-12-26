@@ -386,35 +386,45 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-19",
+  "ate": "2026-12-17",
   "tribunais": {
    "STJ": {
     "total": 63,
     "placar": {
      "nao_conheceu": 18,
      "aceitou": 18,
-     "negou": 20,
      "outro": 5,
+     "negou": 20,
      "em_parte": 2
     }
    },
    "TJSC": {
-    "total": 1024,
+    "total": 1572,
     "placar": {
-     "negou": 533,
-     "aceitou": 320,
-     "em_parte": 120,
-     "outro": 16,
-     "nao_conheceu": 30,
+     "negou": 736,
+     "em_parte": 175,
+     "aceitou": 558,
+     "outro": 49,
+     "nao_conheceu": 49,
      "nao_identificado": 5
+    }
+   },
+   "TJDFT": {
+    "total": 119,
+    "placar": {
+     "negou": 84,
+     "em_parte": 22,
+     "aceitou": 9,
+     "nao_conheceu": 3,
+     "outro": 1
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 546,
+    "total": 559,
     "placar": {
-     "negou": 536,
+     "negou": 549,
      "aceitou": 4,
      "outro": 1,
      "nao_conheceu": 3,
@@ -422,10 +432,17 @@
     }
    },
    "TJSC": {
-    "total": 6,
+    "total": 17,
     "placar": {
-     "negou": 5,
-     "outro": 1
+     "negou": 13,
+     "outro": 3,
+     "aceitou": 1
+    }
+   },
+   "TJDFT": {
+    "total": 3,
+    "placar": {
+     "negou": 3
     }
    }
   },
@@ -435,7 +452,9 @@
    "Súmula 439": "vigente",
    "Súmula 534": "vigente",
    "Tema 709": "com tese (2014-02-12)",
-   "Tema 1165": "com tese (2024-08-14)"
+   "Tema 1165": "com tese (2024-08-14)",
+   "Tema 1354": "com tese (2026-06-18)",
+   "Tema 1374": "com tese (2026-08-12)"
   }
  }
 }

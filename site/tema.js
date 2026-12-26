@@ -119,7 +119,7 @@ function desenharLista(zerar = true) {
 
 function desenharOficial() {
   const texto = (x) => { const v = x.texto.length > 700 ? x.texto.slice(0, 500).replace(/\s+\S*$/, "") : ""; return v ? `${esc(v)} … <details class="resto"><summary>Ler o texto inteiro</summary>${esc(x.texto)}</details>` : esc(x.texto); };
-  $("oficial").innerHTML = `<h2>Súmulas e temas do STF e do STJ</h2>` + (T.precedentes.length ? `<ul class="oficiais">${T.precedentes.map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<div>${x.semTese ? "<b>Ainda sem tese fixada.</b> Questão em análise: " : ""}${texto(x)}</div></li>`).join("")}</ul>
+  $("oficial").innerHTML = `<h2>Súmulas e temas do STF e do STJ</h2>` + (T.precedentes.length ? `<ul class="oficiais">${T.precedentes.map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<div>${x.falta ? "Questão: " : x.semTese ? "<b>Ainda sem tese fixada.</b> Questão em análise: " : ""}${texto(x)}</div></li>`).join("")}</ul>
     <p class="nota">Fontes: Superior Tribunal de Justiça e Banco Nacional de Precedentes do CNJ (textos do STF), listas de ${dataBr(T.precedentesEm)}.</p>` : `<p>Não encontramos súmula ou tema do STF ou do STJ sobre este assunto.</p>`);
 }
 

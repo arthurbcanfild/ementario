@@ -2,7 +2,7 @@ import { Buscador, destaques } from "./nucleo/busca.js";
 import { fonteWeb } from "./fonte_web.js";
 import { CONFIG, RESULTADOS } from "./config.js";
 import { num, dataBr, esc, frasePlacar, perguntaIa } from "./formatar.js";
-import { $, recado, copiar, botoesTribunais, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao, gaveta, seguirAba, chavesDe, NOTA_PLACAR } from "./pecas.js";
+import { $, recado, copiar, botoesTribunais, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao, gaveta, ondeProcurou, seguirAba, chavesDe, NOTA_PLACAR } from "./pecas.js";
 import { ligarSugestoes, temaDaPesquisa } from "./sugestoes.js";
 import { ligarTrecho, ehTrecho } from "./colar.js";
 import { ligarMinuta } from "./minuta.js";
@@ -68,7 +68,7 @@ function desenharAvisos(r) {
   else if (!r.total) p.push(Object.keys(estado.filtros).length ? "Nenhum acórdão com esses filtros. Retire algum filtro ou use menos palavras." : "Nenhum acórdão encontrado. Tente menos palavras ou outra forma de dizer o mesmo assunto.");
   if (r.semTermo.length) p.push(`Sem nenhum resultado na base: ${r.semTermo.map((x) => `<b>${esc(x)}</b>`).join(", ")}. A pesquisa seguiu sem ${r.semTermo.length > 1 ? "essas palavras" : "essa palavra"}.`);
   if (r.ampliada && r.total) p.push("Nenhum acórdão tinha todas as palavras. Estes têm a maior parte delas.");
-  aviso(p.map((x) => `<p>${x}</p>`).join(""));
+  aviso(p.map((x) => `<p>${x}</p>`).join("") + (r.total || !r.consulta.grupos.length ? "" : ondeProcurou(cobertura.tribunais, estado.t)));
 }
 
 function desenharPlacar(r) {
@@ -79,7 +79,7 @@ function desenharPlacar(r) {
   const [k] = chavesDe(r.placar).sort((x, y) => r.placar[y] - r.placar[x]), n = r.placar[k], diz = RESULTADOS[k].placar;
   const achado = r.total === 1 ? `O tribunal ${diz[0]}.` : n === r.total ? `Todos ${diz[1]}.` : n === 1 ? "" : `${num(n)} ${diz[1]}.`;
   const todos = r.facetas.resultado, ano = anoEscolhido(), chave = [estado.q, estado.filtros.resultado].join(), nova = chave !== ultima; ultima = chave; // a legenda conta todos os resultados, mesmo com um escolhido
-  $("placar").innerHTML = `<h2>${f.total}. ${achado}</h2><div class="painel"><div class="grafico"></div>${barraPlacar(todos, Object.values(todos).reduce((s, x) => s + x, 0), { filtrar: Object.keys(todos).length > 1, escolhidos: estado.filtros.resultado })}</div>
+  $("placar").innerHTML = `<h2>${f.total}. ${achado}</h2>${ondeProcurou(cobertura.tribunais, estado.t)}<div class="painel"><div class="grafico"></div>${barraPlacar(todos, Object.values(todos).reduce((s, x) => s + x, 0), { filtrar: Object.keys(todos).length > 1, escolhidos: estado.filtros.resultado })}</div>
     <p class="nota">${Object.keys(todos).length > 1 ? "Toque em um resultado ou ano para filtrar. " : ""}${NOTA_PLACAR}</p>
     <details><summary>Entenda estes números</summary><div class="rolagem"></div>
       <p class="nota">“Não conheceu” quer dizer que o recurso nem chegou a ser analisado.</p>
@@ -201,9 +201,16 @@ $("tribunais").addEventListener("change", (e) => {
   estado.t = cs.filter((c) => c.value && c.checked).map((c) => c.value);
   if (estado.q) pesquisar(); else if (minuta.aberta()) minuta.refazer();
 });
+document.addEventListener("click", (e) => { const t = e.target.closest("[data-incluir]")?.dataset.incluir; if (!t) return;
+  estado.t = [...cobertura.tribunais.filter((x) => x.padrao !== false).map((x) => x.sigla), t]; desenharTribunais(); pesquisar();
+  $("tribunais").querySelector(`[value="${t}"]`)?.focus({ preventScroll: true }); });
+function desenharTribunais() {
+  for (const x of $("tribunais").querySelectorAll("label, button")) x.remove();
+  $("tribunais").insertAdjacentHTML("beforeend", botoesTribunais(cobertura.tribunais, estado.t)); marcarTribunais();
+}
 function marcarTribunais() { for (const c of $("tribunais").querySelectorAll("input")) c.checked = c.value ? estado.t.includes(c.value) : !estado.t.length; }
 window.addEventListener("popstate", (e) => {
-  estado = lerEndereco(); marcarTribunais(); pesquisar(false);
+  estado = lerEndereco(); desenharTribunais(); pesquisar(false);
   if (e.state?.minuta && minuta.tem()) { minuta.mostrar(true); $("inicio").hidden = true; document.body.classList.add("com-busca"); }
 });
 
@@ -217,8 +224,7 @@ window.addEventListener("popstate", (e) => {
   temas = await lendoTemas;
   fecharSugestoes = ligarSugestoes($("q"), $("sugestoes"), () => temas, irPara);
   const ts = cobertura.tribunais, total = ts.reduce((s, t) => s + t.n, 0);
-  $("tribunais").insertAdjacentHTML("beforeend", botoesTribunais(ts, estado.t));
-  $("tribunais").hidden = ts.length < 2; marcarTribunais();
+  desenharTribunais(); $("tribunais").hidden = ts.length < 2;
   $("inicio").innerHTML = (temas.length ? `<h2 class="secao">Ou abra uma pasta</h2><p class="abre">${temas.length} assuntos já organizados, com resumo, números e decisões dos dois lados.</p>${gaveta(temas, { aberta: LARGA.matches ? temas[0].area : "" })}` : "") +
     `<h2 class="secao">O que tem aqui</h2><p class="abre">${num(total)} acórdãos do ${ts.map((t) => t.sigla).join(", ").replace(/, ([^,]+)$/, " e $1")}, julgados de ${dataBr(ts.map((t) => t.de).sort()[0])} a ${dataBr(ts.map((t) => t.ate).sort().at(-1))}. Atualizado em ${dataBr(ts.map((t) => t.atualizado).sort().at(-1))}. <a href="cobertura.html">Ver a cobertura</a></p><p class="abre">Na pesquisa, use aspas para uma expressão exata, o sinal de menos para excluir uma palavra (<b class="junto">alimentos -avoengos</b>) e OU, em maiúsculas, para somar duas pesquisas (<b>usucapião OU reintegração de posse</b>).</p>`;
   if (estado.q) pesquisar(false); else buscador.abrir(estado.t).catch(() => {}); // adianta o índice

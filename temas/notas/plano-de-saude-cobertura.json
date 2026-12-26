@@ -529,32 +529,52 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-24",
+  "ate": "2026-12-18",
   "tribunais": {
-   "TJSC": {
-    "total": 1615,
+   "TJDFT": {
+    "total": 4305,
     "placar": {
-     "outro": 94,
-     "negou": 978,
-     "aceitou": 225,
-     "nao_identificado": 63,
-     "em_parte": 245,
-     "nao_conheceu": 10
+     "negou": 2703,
+     "aceitou": 518,
+     "outro": 400,
+     "em_parte": 664,
+     "nao_identificado": 5,
+     "nao_conheceu": 15
+    }
+   },
+   "TJSC": {
+    "total": 2447,
+    "placar": {
+     "negou": 1451,
+     "outro": 218,
+     "aceitou": 317,
+     "em_parte": 379,
+     "nao_identificado": 70,
+     "nao_conheceu": 12
     }
    },
    "STJ": {
     "total": 1385,
     "placar": {
-     "nao_conheceu": 387,
      "negou": 551,
      "em_parte": 228,
      "aceitou": 198,
-     "nao_identificado": 4,
-     "outro": 17
+     "nao_conheceu": 387,
+     "outro": 17,
+     "nao_identificado": 4
     }
    }
   },
   "internos": {
+   "TJDFT": {
+    "total": 469,
+    "placar": {
+     "outro": 61,
+     "negou": 354,
+     "em_parte": 33,
+     "aceitou": 21
+    }
+   },
    "STJ": {
     "total": 1802,
     "placar": {
@@ -567,13 +587,13 @@
     }
    },
    "TJSC": {
-    "total": 120,
+    "total": 290,
     "placar": {
-     "negou": 95,
-     "em_parte": 1,
-     "outro": 8,
-     "nao_conheceu": 4,
-     "aceitou": 12
+     "outro": 23,
+     "negou": 227,
+     "em_parte": 15,
+     "nao_conheceu": 5,
+     "aceitou": 20
     }
    }
   },
@@ -600,7 +620,7 @@
    "Tema 1295": "com tese (2026-03-11)",
    "Tema 1314": "sem tese",
    "Tema 1316": "com tese (2026-03-05)",
-   "Tema 1359": "com tese (2026-12-09)",
+   "Tema 1359": "julgado, tese por publicar",
    "Tema 1365": "com tese (2026-03-11)",
    "Tema 1375": "sem tese",
    "Tema 1463": "sem tese",

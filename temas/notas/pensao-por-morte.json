@@ -439,31 +439,49 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-26",
+  "ate": "2026-12-02",
   "tribunais": {
    "TJSC": {
-    "total": 171,
+    "total": 205,
     "placar": {
-     "negou": 106,
-     "em_parte": 15,
-     "aceitou": 30,
-     "outro": 14,
+     "negou": 125,
+     "aceitou": 41,
+     "em_parte": 16,
+     "outro": 17,
      "nao_conheceu": 2,
      "nao_identificado": 4
+    }
+   },
+   "TJDFT": {
+    "total": 98,
+    "placar": {
+     "negou": 72,
+     "aceitou": 15,
+     "em_parte": 10,
+     "outro": 1
     }
    },
    "STJ": {
     "total": 40,
     "placar": {
      "em_parte": 4,
-     "aceitou": 9,
      "negou": 10,
+     "aceitou": 9,
      "outro": 6,
      "nao_conheceu": 11
     }
    }
   },
   "internos": {
+   "TJDFT": {
+    "total": 16,
+    "placar": {
+     "negou": 10,
+     "nao_conheceu": 1,
+     "em_parte": 4,
+     "aceitou": 1
+    }
+   },
    "STJ": {
     "total": 116,
     "placar": {
@@ -473,11 +491,12 @@
     }
    },
    "TJSC": {
-    "total": 44,
+    "total": 62,
     "placar": {
-     "negou": 33,
-     "aceitou": 7,
-     "em_parte": 3,
+     "negou": 47,
+     "aceitou": 9,
+     "nao_conheceu": 1,
+     "em_parte": 4,
      "outro": 1
     }
    }
@@ -496,7 +515,7 @@
    "Tema 1057": "com tese (2021-06-23)",
    "Tema 1080": "com tese (2025-02-06)",
    "Tema 1188": "com tese (2024-09-11)",
-   "Tema 1341": "com tese (2026-12-09)",
+   "Tema 1341": "julgado, tese por publicar",
    "Tema 1360": "com tese (2026-03-11)",
    "Tema 1386": "com tese (2026-10-14)",
    "Tema 1421": "com tese (2026-06-10)"
