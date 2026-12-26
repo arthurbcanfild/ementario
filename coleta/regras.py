@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 17  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
+ESCONDE = 18  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -766,7 +766,7 @@ def esconder_na_decisao(decisao, ementa=""):
     return _esconder_iniciais(esconder_pessoas(decisao), sensivel(ementa)).replace("[nome omitido]", "[parte]")
 
 
-_NUMERO = re.compile(r"(?<!\d)\d{7,8}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4,}|(?<![\d.])(?:\d{7,8}-?\d{2}\.?\d{4}\.?\d\.?\d{2}\.?\d{4}|\d{4}\.\d{2}\.\d\.\d{6}-\d)(?!\d)")  # há quem escreva um zero a mais no começo
+_NUMERO = re.compile(r"(?<=MPPR-)\d[\d.-]*\d|(?<!\d)(?:\d{6,8}- ?\d{2} ?\.\d{4}(?:\.[\d.]*\d)?|(?:\d{4,5}- ?|\d{6,8}\.)\d{2}\.(?:19|20)\d{2}(?:\.[\d.]*\d)?|\d{1,5}- ?\d{2}\.\d{4}\.\d[\d.]*\d)|(?<![\d.])(?:\d{7,8}-?\d{2}\.?\d{4}\.?\d\.?\d{2}\.?\d{4}|\d{4}\.\d{2}\.(?:\d\.)?\d{6}-?\d)(?!\d)")  # há quem escreva um zero a mais no começo, só a primeira parte ("0025579-60.2022") ou sem os zeros ("1833-22.2021.8.16")
 SEGREDO = "em segredo de justiça"
 # "Petição 6.485", "Inq. 4.781", "Pet STF n. 0123119/2023": no STF, o próprio processo costuma ser citado assim. E placa de veículo.
 _PETICAO = re.compile(r"\b(P(?:et|ET)(?:i[çc](?:[ãa]o|[õo]es)|I[ÇC](?:[ÃA]O|[ÕO]ES))?|I(?:nq|NQ)(?:u[ée]ritos?|U[ÉE]RITOS?)?)(\.?(?: STF| PGR)?(?: [nN][.ºo°s]*)? ?)\d[\d.]*(?:/\d{2,4})?")

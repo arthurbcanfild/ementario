@@ -48,10 +48,7 @@ jobs:
       - name: Súmulas, temas repetitivos e teses do STF
         run: |
           sudo apt-get install -y -q poppler-utils >/dev/null
-          python3 coleta/precedentes_stj.py & a=$!
-          python3 coleta/precedentes_stf.py & b=$!
-          python3 coleta/precedentes_tst.py & c=$!
-          wait $a; wait $b; wait $c
+          coleta/precedentes.sh
       - run: npm run -s montar
       - run: npm run -s teste
       - name: Conferir resumos e avisar o que precisa ser refeito
@@ -68,9 +65,9 @@ jobs:
       - run: "[ ! -d dados/pronto/dados/TJSC-novo ] || node indexador/mudar.mjs dados/pronto/dados TJSC-novo https://arthurbcanfild.github.io/jurisprudencia-dados-4/"
       - name: Conferir o tamanho
         run: |
-          mb=$(du -sm dados/pronto | cut -f1); echo "site inteiro: $mb MB (limite da hospedagem gratuita: 1000)" | tee -a "$GITHUB_STEP_SUMMARY"
-          [ "$mb" -lt 1000 ] || { echo "::error::O site passou de 1000 MB. Leve um tribunal para um repositório de dados (ver ANDAMENTO.md)."; exit 1; }
-          [ "$mb" -lt 900 ] || echo "::warning::O site está com $mb MB, perto do limite de 1000."
+          mb=$(du -sm dados/pronto | cut -f1); echo "site inteiro: $mb MB (a hospedagem gratuita já recusou 983)" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$mb" -lt 930 ] || { echo "::error::O site está com $mb MB, e a hospedagem já recusou 983. Leve um tribunal para um repositório de dados (ver ANDAMENTO.md)."; exit 1; }
+          [ "$mb" -lt 850 ] || echo "::warning::O site está com $mb MB, perto do limite de 930."
       # Só publica a partir da main e com o contato de remoção preenchido em site/config.js.
       - id: pode
         if: github.ref == 'refs/heads/main'

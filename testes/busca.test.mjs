@@ -162,6 +162,18 @@ test("pedido só lento não é jogado fora, e erro repetido chega a quem pediu",
   } finally { s.closeAllConnections(); s.close(); }
 });
 
+test("resposta que para no meio: pede de novo; a que vem devagar é esperada; e tudo parado vira erro", async () => {
+  const { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), vistos = [];
+  const s = http.createServer((q, r) => { vistos.push(q.url); r.writeHead(206); r.write("a");
+    if (q.url.startsWith("/devagar")) { let i = 0; const t = setInterval(() => { r.write("b"); if (++i === 6) { clearInterval(t); r.end(); } }, 30); }
+    else if (q.url.startsWith("/meio") && q.url.includes("r=1")) r.end("bc"); }); // o resto começa e nunca termina
+  await new Promise((k) => s.listen(0, "127.0.0.1", k)); const f = fonteWeb(`http://127.0.0.1:${s.address().port}/`, 80), txt = async (n) => new TextDecoder().decode(await f.ler(n, 0, 9));
+  try {
+    assert.equal(await txt("meio.bin"), "abc"); assert.equal(vistos.length, 2);
+    vistos.length = 0; assert.equal(await txt("devagar.bin"), "abbbbbb"); assert.equal(vistos.length, 1);
+    vistos.length = 0; await assert.rejects(txt("nunca.bin"), /não respondeu/); assert.equal(vistos.length, 3);
+  } finally { s.closeAllConnections(); s.close(); }
+});
 test("um pedaço parado não segura os outros do mesmo arquivo", async () => {
   const { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), vistos = [];
   const s = http.createServer((q, r) => { vistos.push(q.url); r.writeHead(206); r.end("abc"); }); await new Promise((k) => s.listen(0, "127.0.0.1", k));

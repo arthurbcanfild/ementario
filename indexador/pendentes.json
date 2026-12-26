@@ -1,9 +1,8 @@
 [
  {"sigla": "TRF4 (Justiça Federal do Sul)", "motivo": "Coleta em andamento."},
  {"sigla": "TRF1, TRF3, TRF5, TNU e juizados federais", "motivo": "O portal de dados abertos do CJF não respondeu ao nosso coletor em 26/12/2026. Novas tentativas serão feitas."},
- {"sigla": "TJPR (Paraná)", "motivo": "Coleta em andamento."},
- {"sigla": "TJBA (Bahia)", "motivo": "Coleta em andamento."},
+ {"sigla": "TJBA (Bahia), TJTO (Tocantins) e TJRR (Roraima)", "motivo": "Coleta em andamento."},
  {"sigla": "TJSP, TJMG, TJGO, TJSE, TJAP, TJMA", "motivo": "A pesquisa pública exige captcha."},
  {"sigla": "TJRS, TJPE, TJMS, TJAC, TJAL, TJAM, TJPI, TJES, TJPB, TJRN, TJRO, TJMT", "motivo": "O site recusou a conexão do nosso coletor."},
- {"sigla": "TJCE, TJPA, TJRJ, TJRR, TJTO e TRTs", "motivo": "Em avaliação."}
+ {"sigla": "TJCE, TJPA, TJRJ e TRTs", "motivo": "Em avaliação."}
 ]

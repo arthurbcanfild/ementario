@@ -3,7 +3,7 @@
 Uso: python3 coleta/precedentes_stj.py [saida]   (padrão dados/precedentes/STJ.json)
 Precisa do pdftotext (pacote poppler-utils).
 """
-import csv, datetime, io, json, os, re, subprocess, sys, tempfile, time, urllib.request
+import csv, datetime, io, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 AGENTE = "ementario-coletor/0.1 (pesquisa publica de jurisprudencia)"
 PACOTE = "https://dadosabertos.web.stj.jus.br/api/3/action/package_show?id=precedentes-qualificados"
@@ -18,8 +18,8 @@ def baixar(url):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENTE}), timeout=90) as r:
                 return r.read()
-        except OSError:
-            if i == 3:
+        except OSError as e:
+            if i == 3 or isinstance(e, urllib.error.HTTPError) and e.code in (401, 403, 429):  # recusou: não insiste
                 raise
             time.sleep(5 * 2 ** i)
 
