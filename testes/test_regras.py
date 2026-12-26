@@ -21,6 +21,8 @@ import regras as R
 import regras_tj as J
 import reprocessar
 import reler_tjsc
+import regras
+import tjba
 import tjpr
 import tjsc
 import base
@@ -336,6 +338,41 @@ class Superiores(unittest.TestCase):
                          ("Órgão Julgador", "9ª Câmara Cível"), ("Data do Julgamento", "Fri Nov 06 00:00:00 BRT 2026"), ("Fonte/Data da Publicação", "Mon Nov 09 00:00:00 BRT 2026")))
         return (f'DOCUMENTO 1</b><input name="idsSelecionadosImp" value="41001"><td><b>Processo:</b><div>0000001-02.2025.8.16.0001</div> (Acórdão)</td>{campos}'
                 f'<div id="ementa41001">{ementa}</div>' + (f"<b>Íntegra do Acórdão</b><div>{integra}</div>" if integra else ""))
+
+    def test_papel_com_prenome_fora_da_lista(self):
+        for t, fica in (("BOLSA DA VÍTIMA ZULDINA FICTA DE SOUSA, MEDIANTE AMEAÇA. ZULDINA FICTA DE SOUSA CONFIRMOU.", "BOLSA DA VÍTIMA [nome omitido], MEDIANTE AMEAÇA. [nome omitido] CONFIRMOU."),
+                        ("A ré ZULDINÉIA PAES DA SILVA DOS SANTOS apelou.", "A ré [nome omitido] apelou."), ("a vítima, Sra. Zuldina Rocha, morreu", "a vítima, Sra. [nome omitido], morreu"),
+                        ("CULPA EXCLUSIVA DA VÍTIMA. SENTENÇA MANTIDA", None), ("RÉU PRESO EM FEIRA DE SANTANA. COSTA NEGADA", None), ("AUTORA ZULDINA ROCHA COMÉRCIO LTDA", None)):
+            self.assertEqual(regras._esconder_por_sobrenome(t), fica or t)
+
+    def tjba(self, ementa, codigo="abc-1"):
+        return tjba.converter({"hash": codigo, "dataPublicacao": "2025-11-12T03:00:00.000Z", "numeroProcesso": "8000001-02.2025.8.05.0001", "relator": {"nome": "MARIA RELATORA FICTA"},
+                               "orgaoJulgador": {"nome": "SEGUNDA CAMARA CÍVEL"}, "classe": {"descricao": "Apelação"}, "ementa": ementa})
+
+    def test_tjba(self):
+        cabeca = "PODER JUDICIÁRIO TRIBUNAL DE JUSTIÇA DO ESTADO DA BAHIA Segunda Câmara Cível Processo: APELAÇÃO CÍVEL n. 8000001-02.2025.8.05.0001 Órgão Julgador: Segunda Câmara Cível APELANTE: %s Advogado(s): JOANA ADVOGADA FICTA APELADO: BANCO FICTO S/A e outros Advogado(s):JOSE OUTRO FICTO ACORDÃO "
+        texto = "EMENTA: APELAÇÃO CÍVEL. PLANO DE SAÚDE. NEGATIVA DE COBERTURA. A consumidora Zuleide Fictoni Prado sofreu dano. RECURSO PROVIDO. ACÓRDÃO Vistos, relatados e discutidos, ACORDAM os Desembargadores, à unanimidade, em CONHECER E DAR PROVIMENTO ao recurso de Zuleide Fictoni Prado, nos termos do voto."
+        r, _ = self.tjba(cabeca % "ZULEIDE FICTONI PRADO" + texto)
+        self.assertTrue(r["ementa"].startswith("APELAÇÃO CÍVEL. PLANO DE SAÚDE"), r["ementa"])
+        self.assertNotRegex(str(r), "(?i)fictoni|joana|outro ficto")
+        self.assertEqual((r["julgado"], r["publicado"], r["resultado"], r["link"]), ("", "2025-11-12", "aceitou", "https://jurisprudenciaws.tjba.jus.br/inteiroTeor/abc-1"))
+        r, _ = self.tjba(cabeca % "M. A. R. D. A. e outros" + texto)  # as iniciais são o sinal de segredo
+        self.assertNotRegex(str(r), r"8000001|inteiroTeor|M\. A\.")
+        self.assertIn("segredo de justiça", r["processo"])
+        self.assertNotIn("segredo", self.tjba(cabeca % "J. C. COMERCIO LTDA" + texto)[0]["processo"])
+        self.assertEqual(self.tjba(cabeca % "ZULEIDE FICTONI PRADO" + "Zuleide Fictoni Prado pede.")[1], "sem ementa separada")
+        self.assertEqual(self.tjba(cabeca % "X Y" + texto, None)[0]["link"], tjba.PESQUISA)
+
+    def test_tjba_repetidos(self):
+        from datetime import date
+        from unittest import mock
+        def r(orgao, numero="1", codigo="a"):
+            return {"hash": codigo, "numeroProcesso": numero, "ementa": "x", "orgaoJulgador": {"nome": orgao}}
+        d = [r("TURMA RECURSAL DE ADMISSIBILIDADE"), r("PRIMEIRA TURMA RECURSAL"), r("PRIMEIRA TURMA RECURSAL", "2"), r("2ª VICE-PRESIDÊNCIA")]
+        with mock.patch.object(tjba.time, "sleep"), mock.patch.object(tjba, "pedir", return_value={"data": {"filter": {"itemCount": 4, "decisoes": d}}}):
+            total, itens = tjba.ler_semana(date(2025, 1, 6), date(2025, 1, 12))
+        self.assertEqual((total, itens), (4, [d[1], d[2], None, None]))
+        self.assertEqual(tjba.converter(None), (None, "repetido no site"))
 
     def test_tjpr(self):
         b = tjpr.blocos(self.tjpr())
