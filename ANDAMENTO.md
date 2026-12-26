@@ -147,6 +147,7 @@ Testes feitos em 26/12/2026.
 | Tribunal | Situação |
 |---|---|
 | TRF4 | Em coleta desde 26/12/2026 (`coleta/trf4.py`), inteiro (Santa Catarina, Paraná e Rio Grande do Sul): cerca de 160 mil acórdãos por ano, uma base por ano (`TRF4-2026`). A pesquisa é aberta, sem captcha nem `robots.txt`, com ementa completa e link oficial. |
+| STF | Em coleta desde 26/12/2026 (`coleta/stf.py`), inteiro: 50.248 acórdãos em cinco anos, com ementa e decisão. O site recusa pedidos sem navegador; a leitura passa pelo [trawl](https://github.com/germondai/trawl), que abre um. |
 | TJSC depois de 08/10/2025 | Em coleta desde 26/12/2026 (`coleta/tjsc_novo.py`). A pesquisa nova respondeu sem captcha: 210.999 acórdãos de 09/10/2025 em diante, com ementa, decisão e link oficial. Ela não marca processo em segredo; família e crimes sexuais entram, com os nomes escondidos, por decisão do dono do projeto. |
 | TST | Em coleta (`coleta/tst.py`), inteiro: 742.636 acórdãos em cinco anos, uma base por ano (`TST-2026`). O `robots.txt` do site pede que robôs não entrem; a coleta foi decidida pelo dono do projeto. |
 | TRF2 | Publicado em 26/12/2026 (`coleta/trf2.py`), inteiro: 338.179 de 338.210 acórdãos (Rio de Janeiro 296.615, Espírito Santo 41.595). Mesma pesquisa do TRF4. |
