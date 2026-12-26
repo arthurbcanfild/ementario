@@ -450,6 +450,17 @@ class Superiores(unittest.TestCase):
         return tjba.converter({"hash": codigo, "dataPublicacao": "2025-11-12T03:00:00.000Z", "numeroProcesso": "8000001-02.2025.8.05.0001", "relator": {"nome": "MARIA RELATORA FICTA"},
                                "orgaoJulgador": {"nome": "SEGUNDA CAMARA CÍVEL"}, "classe": {"descricao": "Apelação"}, "ementa": ementa})
 
+    def test_nomes_no_criminal_comum(self):
+        e = ("APELAÇÃO CRIMINAL. ROUBO. TRIBUNAL DO JÚRI. Sentença da Vara do Júri da Comarca de Lauro de Freitas/BA. Enquanto Wesley vigiava, Danilo, vulgo “Neguinho da 12”, "
+             "abordou o ofendido Rafael da Câmara Pacheco na Rua Jorge Andrade. TJBA, HC 8003493-62.2022.8.05.0000, Rel. Des. Mario Alberto Simões, j. 01/02/2022.")
+        n = tjba.esconder(e, None, "Criminal")[0]
+        for fora in ("Wesley", "Danilo", "Neguinho", "Rafael", "Pacheco"):
+            self.assertNotIn(fora, n)
+        for fica in ("Vara do Júri da Comarca de Lauro de Freitas/BA", "Rua Jorge Andrade", "8003493-62.2022.8.05.0000", "Mario Alberto Simões"):
+            self.assertIn(fica, n)
+        self.assertEqual(tjba.esconder(e, None, "Consumidor")[0], e)
+        self.assertEqual(regras.esconder_em_segredo("corréu Fulano Sant’Anna (HC 1)"), "corréu [nome omitido] (HC 1)")
+
     def test_segredo_decretado(self):
         numero = "0000001-02.2025.4.04.7000"
         with tempfile.TemporaryDirectory() as d, mock.patch.object(reprocessar, "DECRETADO", {reprocessar.codigo("Apelação " + numero)}):

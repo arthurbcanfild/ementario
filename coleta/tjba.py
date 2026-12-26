@@ -171,9 +171,11 @@ _DELICADO = re.compile(r"(?i)estupro|abusos? sexua|importuna[çc][ãa]o sexual|a
 
 
 def esconder(ementa, decisao, materia=""):
-    """O site não marca o segredo de justiça: em família, criança e violência doméstica ou sexual vale a regra de nomes mais dura."""
+    """O site não marca o segredo de justiça: em família, criança e violência doméstica ou sexual vale a regra de nomes mais dura; no resto do criminal, só a parte dela que trata de pessoas."""
     if materia == "Família e sucessões" or _DELICADO.search(ementa):
         return regras.esconder_em_segredo(ementa), regras.esconder_em_segredo(decisao, "[parte]")
+    if materia == "Criminal":
+        return regras.esconder_no_criminal(ementa), decisao
     return ementa, decisao
 
 
