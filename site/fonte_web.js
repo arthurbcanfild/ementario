@@ -8,43 +8,51 @@ async function noAparelho(url, r) {
     const este = new URL(url, location.href).href; for (const k of await g.keys()) if (k.url !== este && caminho(k.url) === caminho(url)) await g.delete(k); // só a versão nova
   } catch { /* sem espaço ou sem permissão: segue sem guardar */ }
 }
+// Junta a resposta aos poucos e avisa a cada pedaço que chega.
+async function corpo(r, andou) {
+  andou(); if (!r.body?.getReader) return new Uint8Array(await r.arrayBuffer());
+  const l = [], leitor = r.body.getReader(); let n = 0;
+  for (;;) { const { done, value } = await leitor.read(); if (done) break; l.push(value); n += value.length; andou(); }
+  const b = new Uint8Array(n); n = 0; for (const x of l) { b.set(x, n); n += x.length; } return b;
+}
 export function fonteWeb(raiz, espera = 5000) {
   const inteiros = new Map(), endereco = (n) => (/^https?:/.test(n) ? n : raiz + n);
-  // A hospedagem às vezes deixa um pedido parado por mais de 40 s. Sem resposta em 5 s (e de novo 10 s depois), pede outra vez
-  // sem largar o anterior: vale o primeiro que responder, e os outros são cortados. O "r" no endereço evita a fila do navegador.
+  // A hospedagem às vezes deixa um pedido parado por mais de 40 s, sem responder ou no meio da resposta. Se nada chega em 5 s (e de novo
+  // 10 s depois), pede outra vez sem largar o anterior: vale o primeiro que chegar inteiro, e os outros são cortados. Enquanto os dados
+  // vêm chegando, mesmo devagar, só espera. O "r" no endereço evita a fila do navegador.
   const pegar = (url, op) => new Promise((certo, errado) => {
     const vivos = new Set(); let pedidos = 0, fim = false, relogio;
+    const acabar = (como, x) => { if (fim) return; fim = true; clearTimeout(relogio); for (const c of vivos) c.abort(); como(x); };
+    const andou = () => { if (fim) return; clearTimeout(relogio); relogio = pedidos < 3 ? setTimeout(pedir, espera * pedidos) : setTimeout(acabar, espera * 6, errado, new Error("a hospedagem não respondeu")); };
     const pedir = async () => {
       if (fim) return;
-      const corte = new AbortController(), vez = pedidos++; vivos.add(corte); clearTimeout(relogio);
-      if (pedidos < 3) relogio = setTimeout(pedir, espera * pedidos);
+      const corte = new AbortController(), vez = pedidos++; vivos.add(corte); andou();
       try {
-        const r = await fetch(vez ? `${url}${url.includes("?") ? "&" : "?"}r=${vez}` : url, { ...op, signal: corte.signal }); if (!r.ok) throw new Error(`HTTP ${r.status}`); if (fim) return;
-        fim = true; clearTimeout(relogio); for (const c of vivos) if (c !== corte) c.abort(); certo(r);
+        const r = await fetch(vez ? `${url}${url.includes("?") ? "&" : "?"}r=${vez}` : url, { ...op, signal: corte.signal }); if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const b = await corpo(r, andou); vivos.delete(corte); acabar(certo, { status: r.status, b });
       } catch (e) {
         vivos.delete(corte); if (fim || vivos.size) return; // ainda há outro pedido a caminho
-        clearTimeout(relogio); if (pedidos === 3) { fim = true; errado(e); } else relogio = setTimeout(pedir, 400 * 2 ** vez);
+        if (pedidos === 3) acabar(errado, e); else { clearTimeout(relogio); relogio = setTimeout(pedir, 400 * 2 ** vez); }
       }
     };
     pedir();
   });
   const comGaveta = async (url) => {
-    if (typeof caches === "undefined" || !/[?&]v=/.test(url)) return pegar(url);
-    const tem = await doAparelho(url); if (tem) return tem;
-    const r = await pegar(url); noAparelho(url, r.clone()); return r;
+    if (typeof caches === "undefined" || !/[?&]v=/.test(url)) return (await pegar(url)).b;
+    const tem = await doAparelho(url); if (tem) return new Uint8Array(await tem.arrayBuffer());
+    const { b } = await pegar(url); noAparelho(url, new Response(b)); return b;
   };
   return {
-    json: async (n, novo = n === "cobertura.json") => (await (novo ? pegar(endereco(n), { cache: "no-cache" }) : comGaveta(endereco(n)))).json(),
+    json: async (n, novo = n === "cobertura.json") => JSON.parse(new TextDecoder().decode(novo ? (await pegar(endereco(n), { cache: "no-cache" })).b : await comGaveta(endereco(n)))),
     // tira do aparelho o índice daquela pasta
     async esquecer(n) { try { const g = await caches.open(GAVETA), c = caminho(endereco(n)); for (const k of await g.keys()) if (k.url.startsWith(c)) await g.delete(k); } catch { /* não havia nada guardado */ } },
     async ler(n, ini, tam) {
       const url = endereco(n);
-      if (tam === undefined) return new Uint8Array(await (await comGaveta(url)).arrayBuffer());
+      if (tam === undefined) return comGaveta(url);
       if (inteiros.has(url)) return (await inteiros.get(url)).subarray(ini, ini + tam);
       // Cada pedaço com endereço próprio: no mesmo endereço, o navegador baixa um de cada vez, e um pedido parado segura todos os outros.
-      const r = await pegar(`${url}${url.includes("?") ? "&" : "?"}p=${ini}-${tam}`, { headers: { Range: `bytes=${ini}-${ini + tam - 1}` } });
-      const b = new Uint8Array(await r.arrayBuffer());
-      if (r.status === 206) return b;
+      const { status, b } = await pegar(`${url}${url.includes("?") ? "&" : "?"}p=${ini}-${tam}`, { headers: { Range: `bytes=${ini}-${ini + tam - 1}` } });
+      if (status === 206) return b;
       inteiros.set(url, Promise.resolve(b)); // hospedagem sem Range: guarda o arquivo todo
       return b.subarray(ini, ini + tam);
     },
