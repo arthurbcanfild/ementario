@@ -71,11 +71,12 @@ class Estaduais(unittest.TestCase):
         self.assertNotIn("Schultz", J.esconder("Apelação interposta pelo espólio de Egon Schultz e outros"))
         self.assertNotIn("Reslan", J.esconder("O demandante, Vyctor Reslan Fabeni, interpôs recurso"))
         self.assertNotIn("Kormann", J.esconder("Reexame de apelação por Orides Kormann. Na hipótese, tem-se que Orides Kormann não recorreu"))
+        self.assertNotIn("JACQUELINE", J.esconder("PRETENSA ABSOLVIÇÃO DA APELANTE JACQUELINE. MATERIALIDADE"))
         self.assertNotIn("BRUNO", J.esconder("CONDENAÇÃO MANTIDA. ACUSADOS BRUNO E RODRIGO. DOSIMETRIA. ACUSADO BRUNO. PENA."))
         # julgador, doutrina, cidade, mês e parte que é empresa ficam
         for t in ("Apelação n. 5005667-07.2023.8.24.0041, rel. Volnei Celso Tomazini, Segunda Câmara de Direito Público", "NOS MESES DE MARÇO E ABRIL DE 1990",
                   "RECURSO INTERPOSTO PELA CASA BANCÁRIA. JUROS", "conforme leciona Daniel Amorim Assumpção Neves, deve o recorrente", "INSTAURADO TEMPESTIVAMENTE. MARCOS INTERRUPTIVOS",
-                  "contra o Município de Lages", "proprietário no Loteamento Esplanada Verde", "em face de Banco Bradesco S.A."):
+                  "débitos com a ré TIM S.A., mas julgou improcedente", "concurso\". (STJ, Min. Hamilton Carvalhido).", 'OPERAÇÃO "ROSA DOS VENTOS".', "contra o Município de Lages", "proprietário no Loteamento Esplanada Verde", "em face de Banco Bradesco S.A."):
             self.assertEqual(J.esconder(t), t)
 
 

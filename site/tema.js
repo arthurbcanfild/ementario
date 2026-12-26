@@ -33,7 +33,7 @@ function desenharResumo() {
   if (!R) { $("resumo").innerHTML = `<h2>Resumo</h2><p>Este tema ainda não tem resumo. Os números e os acórdãos abaixo já estão prontos.</p>`; return; }
   const lado = (k) => (R[k].length ? `<h3>${esc(T.lados[k])}</h3><ul class="exemplos-lado">${R[k].map((id) => { const d = porId.get(id); return d ? `<li>${esc(d.nota.texto)} <span class="junto">${cita(id)}</span></li>` : ""; }).join("")}</ul>` : `<h3>${esc(T.lados[k])}</h3><p>Nenhum entre os acórdãos lidos.</p>`);
   $("resumo").innerHTML = `<h2>Resumo</h2>
-    <p class="ia"><b>Resumo feito por IA, ainda não conferido por uma pessoa. Veja o link oficial.</b> Leitura de ${num(R.lidos)} acórdãos em ${dataBr(R.feito)}. Toque em uma citação para ver a ementa e o link.</p>
+    <p class="ia"><b>Resumo feito por IA, ainda não conferido por uma pessoa. Veja o link oficial.</b> Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map(esc).join(" e do ")}` : ""} em ${dataBr(R.feito)}. Toque em uma citação para ver a ementa e o link.</p>
     ${T.mudou.length ? `<p class="aviso">Mudou depois deste resumo: ${esc(T.mudou.join("; "))}.</p>` : ""}
     <p class="frase"><span>${esc(R.frase)}</span></p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
     ${R.pontos.map((p) => `<h3>${esc(p.titulo)}</h3><p>${comCitas(p.texto)}</p>`).join("")}

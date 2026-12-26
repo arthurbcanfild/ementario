@@ -102,13 +102,15 @@ async function principal() {
     const sel = new Map(), por = (l) => l.forEach((d) => sel.set(d.uid, d)), unicos = docs.filter((d) => !d.repetido);
     por(docs.filter((d) => d.nota)); if (!n) por(unicos.slice(0, 40));
     const recentes = [...unicos].sort((a, c) => (a.julgado < c.julgado ? 1 : -1)); por(recentes.slice(0, RECENTES));
+    // cada tribunal aparece na lista, mesmo que seus acórdãos sejam mais antigos que os do STJ
+    if (dim.tribunal.length > 1) for (const t of dim.tribunal) { por(unicos.filter((d) => d.tribunal === t).slice(0, 12)); por(recentes.filter((d) => d.tribunal === t).slice(0, 6)); }
     tema.recortes.forEach((_, i) => { const l = unicos.filter((d) => d.mascara & (1 << i)); por(l.slice(0, POR_RECORTE)); por([...l].sort((a, c) => (a.julgado < c.julgado ? 1 : -1)).slice(0, POR_RECORTE)); });
     const mudou = mudancas(n?.retrato, docs, tema, prec); if (mudou.length) avisos.push(`${tema.titulo}: ${mudou.join("; ")}`);
     const ordem = new Map(docs.map((d, i) => [d.uid, i])), datas = docs.map((d) => d.julgado).sort();
     const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, total: docs.length, de: datas[0], ate: datas.at(-1), resumo: !!n };
     fs.writeFileSync(path.join(SAIDA, `${tema.slug}.json`), JSON.stringify({ ...base, pesquisa: tema.pesquisa, filtros: tema.filtros ?? {}, atualizado: cob.tribunais.map((t) => t.atualizado).sort().at(-1),
       avisos: cob.tribunais.filter((t) => t.aviso && docs.some((d) => d.tribunal === t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, nomes: tema.nomes ?? null, quemPoucos: docs.filter((d) => d.quem).length < docs.length / 3, recortes: tema.recortes.map((x) => x.nome), dim, cubo: [...cubo].map(([k, v]) => [...k.split(",").map(Number), v]),
-      precedentes: precedentesDoTema(tema, prec), precedentesEm: prec.atualizado, consulta, texto: n ? { ...n.resumo, feito: n.feito, lidos: Object.keys(n.notas).length } : null, mudou,
+      precedentes: precedentesDoTema(tema, prec), precedentesEm: prec.atualizado, consulta, texto: n ? { ...n.resumo, feito: n.feito, lidos: Object.keys(n.notas).length, de: [...new Set(Object.keys(n.notas).map((u) => u.split("-")[0]))] } : null, mudou,
       docs: [...sel.values()].sort((a, c) => ordem.get(a.uid) - ordem.get(c.uid)).map((d) => ({ uid: d.uid, tribunal: d.tribunal, processo: d.processo, orgao: d.orgao, relator: d.relator, julgado: d.julgado, publicado: d.publicado, materia: d.materia, resultado: d.resultado, decisao: d.decisao, ementa: d.ementa, link: d.link, quem: d.quem ?? "", m: d.mascara, nota: d.nota && { texto: d.nota.nota, lado: d.nota.lado, trecho: d.nota.trecho } })) }));
     indice.push(base);
     const q = Object.groupBy(docs, (d) => d.quem ?? "não identificado"); console.log(`${tema.slug}: ${docs.length} acórdãos | ${Object.entries(q).map(([k, v]) => `${k} ${v.length}`).join(", ")} | recortes ${tema.recortes.map((_, i) => docs.filter((d) => d.mascara & (1 << i)).length)} | ${(fs.statSync(path.join(SAIDA, `${tema.slug}.json`)).size / 1e3).toFixed(0)} KB`);

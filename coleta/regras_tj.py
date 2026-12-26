@@ -8,7 +8,7 @@ import re
 import regras
 from regras import juntar, sem_acento
 
-VERSAO = 2  # aumentar quando estas regras mudarem: coleta/reprocessar.py refaz a base
+VERSAO = 3  # aumentar quando estas regras mudarem: coleta/reprocessar.py refaz a base
 
 # o que vem depois disto fala de outros processos
 _CAUDA = re.compile(r"(?:dispositivos?|legislacao|normas?)(?: \w+)? (?:relevantes? )?citad[oa]s?|jurisprudencias? (?:\w+ )?(?:relevantes? )?citadas?|(?:precedentes|doutrina)(?: \w+)? citad[oa]s?|ementa (?:elaborada|redigida|produzida)|_{4,}|\* ?\* ?\*")
@@ -99,7 +99,7 @@ def _juntar_eventos(ev, texto):
     if len(s) > 1:
         return "outro"  # recursos diferentes com resultados diferentes
     r = {"nega": "negou", "naoconh": "nao_conheceu", "parte": "em_parte", "aceita": "aceitou"}[s.pop()]
-    if r in ("aceitou", "em_parte") and re.search(r"embargos|aclaratorios|declaratorios", texto) and regras._SEM_EFEITO.search(texto):
+    if r in ("aceitou", "em_parte") and re.search(r"embargos|aclaratorios|declaratorios", texto) and (regras._SEM_EFEITO.search(texto) or (r == "em_parte" and re.search(r"suplementa|complementa|suprir|sanar|esclarec|integra(?:r|cao)", texto))):
         return "outro"  # embargos só para esclarecer: o resultado não mudou
     return r
 
@@ -262,9 +262,10 @@ _MANTER = re.compile("|".join((
     r"(?i:\brel(?:ator)?(?:\(a\)|[aª])?\.?ª?(?:\s*\(a\))?\s*:?\s*(?:p/\s*(?:o\s*)?ac[óo]rd[ãa]o\s*:?\s*)?(?:o |a )?(?:(?:des(?:embargador)?(?:\(a\)|[aª])?\.?ª?|min(?:istr[oa])?(?:\(a\)|[aª])?\.?ª?|ju[ií]za?|substitut[oa]|convocad[oa]|de direito|de segundo grau|de 2[ºo] grau|designad[oa]|em)\s*:?\s*)*)" + _NOME_LIVRE,
     r"(?i:\b(?:desembargador(?:a|es)?|des(?:a|ª)?\.|min(?:a|ª)?\.|ministr[oa]|ju[ií]za?(?: de direito)?(?: (?:substitut[oa]|convocad[oa]))?)\s+)" + _NOME_LIVRE,
     r"(?i:\b(?:leciona|ensina|elucida|assevera|preleciona|esclarece|li[çc](?:ão|ões) d[eo]|magist[ée]rio d[eo]|escólio d[eo]|doutrina(?:dor)?(?: d[eo])?|professor(?:a|es)?|obra d[eo])\s+)" + _NOME_LIVRE + r"(?:(?:,| e) " + _NOME_LIVRE + r"){0,3}",
-    r"\b[A-ZÀ-Ü]{3,}(?: [A-ZÀ-Ü]{3,})?, (?:[A-ZÀ-Ü][a-zà-ü]+(?: d[aeo]s?)? ?){1,5}\.(?= [\"“A-ZÀ-Ü])",
+    r"\b(?!(?:ST[JF]|T[JR][A-Z]{1,3}|CNJ),)[A-ZÀ-Ü]{3,}(?: [A-ZÀ-Ü]{3,})?, (?!(?:Min|Des|Rel|Ministr\w+)\b)(?:[A-ZÀ-Ü][a-zà-ü]+(?: d[aeo]s?)? ?){1,5}\.(?= [\"“A-ZÀ-Ü])",
     r"(?<=[\"”'] )\(" + _NOME_LIVRE + r"(?:(?:,| e) " + _NOME_LIVRE + r"){0,3}",
     r"\bn\.?[ºo°]? ?[\d./\-]{7,}(?:/[A-Z]{2})?, d[aeo] [^,;()]{3,40}(?=,)",
+    r"\b(?:[A-ZÀ-Ü][\wÀ-ÿ&.\-]*\s+(?:d[aeo]s?\s+|D[AEO]S?\s+)?){1,6}(?:S\.?\s?/?\s?A\b\.?|LTDA\b\.?|Ltda\b\.?|EIRELI\b|Eireli\b|S\.?C\.?C\b)",  # empresas
     r"(?i:\b" + _MESES + r"(?:(?:,| e|/| a) ?" + _MESES + r")*\b)")))
 # "RECURSO INTERPOSTO PELA CASA BANCÁRIA": em maiúsculas, só é nome se começar por um prenome
 _MES_MAIUSC = {"ABRIL", "MARCO", "MARCOS"}

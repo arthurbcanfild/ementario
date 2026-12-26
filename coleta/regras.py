@@ -245,10 +245,10 @@ _INICIAL = re.compile(r"\b[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ][A-Za-zÀ-ÿ]{2,}")
 _LIGA = {"da", "de", "do", "das", "dos", "e"}
 # antes de um nome que deve ficar: julgador, doutrina com cargo, lugar, lei, instituição
 _ANTES_MANTER = re.compile(
-    r"(?i)(?<![\w])(?:min(?:istr[oa])?s?\.?|rela?(?:tor)?(?:a)?\.?|relator\w*|relator\(a\):?|ac[óo]rd[ãa]o|desembargador\w*|des\.?|ju[ií]z\w*|vista|p/|lei|leis|munic[ií]pios?|cidades?|comarcas?|foro|rua|avenida|av\.|bairro"
+    r"(?i)(?<![\w])(?:min(?:istr[oa])?s?\.?|rela?(?:tor)?(?:a)?\.?|relator\w*|relator\(a\):?|ac[óo]rd[ãa]o|desembargador\w*|des\.?|ju[ií]z\w*|vista|p/|lei|leis|munic[ií]pios?|cidades?|comarcas?|foro|rua|avenida|av\.|bairro|localidade|distrito|loteamento|praia|balne[áa]rio"
     r"|s[ãa]o|san|santo|santa|porto|hospital|funda[çc][ãa]o|universidade|instituto|escola|caso|penitenci[áa]ri[ao]|pres[ií]dio|opera[çc][ãa]o|projeto|aeroporto|rodovia|fazenda|usina|col[ée]gio"
     r"|marca|dom|doutrina|professor\w*|prof\.|in|apud|editora|casa|banco|lojas?|grupo|construtora|empresa|sociedade|companhia)"
-    r"(?:\s+(?:o|a|d[aeo]s?|para|convocad\w+|federal|tjsp|tjrs|trf\w*|\())*[\s,:(]*$")
+    r"(?:\s+(?:o|a|d[aeo]s?|para|convocad\w+|federal|tjsp|tjrs|trf\w*|\())*[\s,:(\"“'‘]*$")
 _JULGADORES = {sem_acento(n).lower() for n in (
     "Roberto Barroso", "Luís Roberto Barroso", "Gilmar Mendes", "Edson Fachin", "Luiz Edson Fachin", "Ricardo Lewandowski",
     "André Mendonça", "Flávio Dino", "Alexandre de Moraes", "Cármen Lúcia", "Luiz Fux", "Joaquim Barbosa", "Celso de Mello",
@@ -369,6 +369,11 @@ _DISP_NOME = re.compile(r"\b((?:interposto|oposto|opostos|impetrado|agravo\w*|re
 
 
 _ADVOGADO = re.compile(r"[^,;]*\b(?:Dr[a]?\.|advogad[oa]|OAB)[^;]*")
+
+
+def esconder_na_decisao(decisao):
+    """Para decisão já limpa: só procura de novo os nomes."""
+    return esconder_pessoas(decisao).replace("[nome omitido]", "[parte]")
 
 
 def limpar_decisao(decisao):
