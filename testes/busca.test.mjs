@@ -14,7 +14,9 @@ const T = [
   ["2024-03-01", "PREVIDENCIÁRIO. AUXÍLIO POR INCAPACIDADE TEMPORÁRIA. 1. Benefício do segurado.", "Previdenciário", "em_parte"],
   ["2023-03-01", "PREVIDENCIÁRIO. AUXÍLIO-DOENÇA. 1. Seguradas do INSS.", "Previdenciário", "negou"],
   ["2022-03-01", "TRIBUTÁRIO. ICMS. 1. Contribuição de crédito. A vida é toda feita de revisão.", "Tributário", "nao_conheceu"],
-  ["2022-04-01", "PREVIDENCIÁRIO. REVISÃO DA VIDA INTEIRA. 1. Súmula 1.234 do tribunal.", "Previdenciário", "negou"]];
+  ["2022-04-01", "PREVIDENCIÁRIO. REVISÃO DA VIDA INTEIRA. 1. Súmula 1.234 do tribunal.", "Previdenciário", "negou"],
+  ["2022-05-01", "SAÚDE. REMÉDIO COM REGISTRO. REGISTRO VÁLIDO. 1. Remédio com registro, remédio em dia.", "Administrativo", "negou"],
+  ["2022-06-01", "SAÚDE. REMÉDIO SEM REGISTRO. 1. Texto.", "Administrativo", "negou"]];
 execFileSync("python3", ["-c", "import sys;sys.path.insert(0,'coleta');import base;base.abrir(sys.argv[1]).close()", arq]);
 const db = new DatabaseSync(arq), ins = db.prepare("INSERT INTO acordaos VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 for (const trib of ["STJ", "TJXX"]) T.forEach(([d, e, m, r], i) => ins.run(`${trib}-${i}`, `${trib}${i}`, trib, `REsp ${1000000 + i}`, "REsp", "Terceira Turma", "Nancy Andrighi", d, d, e, "por unanimidade", m, r, "https://exemplo", "teste"));
@@ -36,6 +38,21 @@ test("expressão exata exige as palavras juntas", async () => {
 test("sinônimos encontram o nome novo do benefício; aspas não", async () => {
   assert.equal((await busca("auxílio-doença", { tribunais: ["STJ"] })).total, 2);
   assert.equal((await busca('"auxílio-doença"', { tribunais: ["STJ"] })).total, 1);
+});
+test("sem registro vem antes de com registro", async () => {
+  assert.deepEqual((await busca("remédio sem registro", { tribunais: ["STJ"] })).docs.map((d) => d.uid), ["STJ-7", "STJ-6"]);
+  assert.equal((await busca("remédio com registro", { tribunais: ["STJ"] })).docs[0].uid, "STJ-6");
+});
+test("acórdão com pedido de remoção sai da montagem, só no tribunal certo", () => {
+  const env = { ...process.env, REMOCOES: path.join(pasta, "remocoes.txt") }, sai = path.join(pasta, "ind2");
+  const n = (t) => JSON.parse(fs.readFileSync(path.join(sai, "cobertura.json"))).tribunais.find((x) => x.sigla === t).n;
+  const so = path.join(pasta, "so.sqlite"); fs.copyFileSync(arq, so);
+  const x = new DatabaseSync(so); x.exec("DELETE FROM acordaos WHERE tribunal='TJXX'"); x.close();
+  execFileSync("node", ["--no-warnings", "indexador/remover.mjs", so, "REsp 1.000.000"], { env });
+  assert.doesNotMatch(fs.readFileSync(env.REMOCOES, "utf8"), /STJ|1000000/);
+  execFileSync("node", ["--no-warnings", "indexador/montar.mjs", arq, sai], { env });
+  assert.equal(n("STJ"), T.length - 1); assert.equal(n("TJXX"), T.length);
+  assert.throws(() => execFileSync("node", ["--no-warnings", "indexador/remover.mjs", so, "9999999"], { env, stdio: "ignore" }));
 });
 test("tribunais, exclusão, filtros e placar batem", async () => {
   assert.equal((await busca("previdenciário")).total, 6);

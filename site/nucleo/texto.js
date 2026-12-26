@@ -32,11 +32,14 @@ export function tokens(texto) {
     base = Array.from(texto, (c) => c.length > 1 ? "  " : (semAcento(c)[0] ?? " ")).join("");
   }
   const saida = [];
-  let p = 0;
+  let p = 0, antes = "";
   for (const m of base.matchAll(RE)) {
     const bruto = m[0].includes(".") ? m[0].replaceAll(".", "") : m[0];
     const vazia = VAZIAS.has(bruto) || (bruto.length === 1 && !/\d/.test(bruto));
     saida.push({ t: vazia ? bruto : radical(bruto), p: p++, i: m.index, f: m.index + m[0].length, vazia });
+    // "sem registro" e "não contratado" dizem o contrário da palavra sozinha
+    if (!vazia && (antes === "sem" || antes === "nao")) saida.at(-1).neg = `${antes}_${saida.at(-1).t}`;
+    antes = bruto;
   }
   return saida;
 }

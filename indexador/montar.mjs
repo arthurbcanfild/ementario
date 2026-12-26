@@ -65,9 +65,11 @@ function montar(db, tribunal, destino) {
     for (const k of tokens(r.ementa)) {
       if (k.vazia) continue;
       q++;
-      let o = ocor.get(k.t); if (!o) ocor.set(k.t, o = { ti: 0, co: 0, ps: [] });
-      if (k.i < corte) o.ti++; else o.co++;
-      o.ps.push(k.p);
+      for (const t of k.neg ? [k.t, k.neg] : [k.t]) {
+        let o = ocor.get(t); if (!o) ocor.set(t, o = { ti: 0, co: 0, ps: [] });
+        if (k.i < corte) o.ti++; else o.co++;
+        o.ps.push(k.p);
+      }
     }
     if (num && !ocor.has(num)) ocor.set(num, { ti: 1, co: 0, ps: [] });
     col.tam[d] = Math.min(255, Math.round(Math.sqrt(q) * 5)); soma += q;

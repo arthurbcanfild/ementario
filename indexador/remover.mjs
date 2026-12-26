@@ -1,11 +1,11 @@
 // Atende pedido de remoção: tira o acórdão do site na próxima montagem.
 // Uso: node indexador/remover.mjs dados/bases/TJSC.sqlite NUMERO_DO_PROCESSO
-// A lista guarda só um código embaralhado, porque o repositório pode ser público
-// e não deve apontar qual processo alguém pediu para retirar.
+// A lista guarda um código no lugar do número, para não expor à primeira vista qual
+// processo alguém pediu para retirar. Não é segredo: quem tiver a base consegue conferir.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
-const LISTA = new URL("remocoes.txt", import.meta.url);
+const LISTA = process.env.REMOCOES ?? new URL("remocoes.txt", import.meta.url);
 export const codigo = (uid) => crypto.createHash("sha256").update("remocao:" + uid).digest("hex");
 export function retirados(uids, lista = fs.existsSync(LISTA) ? fs.readFileSync(LISTA, "utf8") : "") {
   const s = new Set(lista.split("\n").map((x) => x.trim()).filter(Boolean));

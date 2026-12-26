@@ -62,6 +62,9 @@ sobrepartilha
 curatela | interdição
 adoção de criança | adoção de menor | adoção intuitu personae
 deficiente | pessoa com deficiência | portador de deficiência
+renda | miserabilidade | renda per capita | renda familiar
+imposto de renda | IRPF | IRPJ
+revisão da vida toda | Tema 1.102 | RE 1.276.977
 revisão da vida toda | vida toda
 negativa de cobertura | recusa de cobertura | recusa indevida de cobertura
 preso | detento | custodiado | reeducando

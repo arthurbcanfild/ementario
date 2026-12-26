@@ -33,7 +33,7 @@ function alternativa(texto) {
 
 // "guarda compartilhada" -mãe  =>  { grupos:[{rotulo, alts, exata}], fora:[...] }
 export function interpretar(consulta, comSinonimos = true) {
-  const grupos = [], fora = [], pares = [];
+  const grupos = [], fora = [], pares = [], negados = [];
   const partes = [...consulta.matchAll(/(-?)["“”]([^"“”]+)["“”]|([^"“”]+)/g)];
   for (const m of partes) {
     if (m[2]) {
@@ -46,6 +46,9 @@ export function interpretar(consulta, comSinonimos = true) {
     if (ts.some((k) => !FALA.has(k.t))) ts = ts.filter((k) => !FALA.has(k.t));
     // palavras vizinhas na pergunta: vale mais quando aparecem juntas também na ementa
     for (let i = 1; i < ts.length && pares.length < 5; i++) if (ts[i].p - ts[i - 1].p <= 3) pares.push({ ts: [ts[i - 1].t, ts[i].t], des: [0, ts[i].p - ts[i - 1].p] });
+    // "sem registro", "não contratado": sobem os que dizem isso, e não o contrário
+    for (const k of ts) if (k.neg && negados.length < 2) negados.push([{ ts: [k.neg], des: [0] },
+      ...(k.neg.startsWith("sem_") ? ["ausencia", "falta", "inexistencia"].map((x) => ({ ts: [tokens(x)[0].t, k.t], des: [0, 2] })) : [])]);
     for (let i = 0; i < ts.length;) {
       let usado = 0;
       if (comSinonimos) for (let n = Math.min(maiorExpressao, ts.length - i); n > 0; n--) {
@@ -66,7 +69,7 @@ export function interpretar(consulta, comSinonimos = true) {
   const unicos = grupos.filter((g) => { const c = g.alts[0].ts.join(" "); if (vistos.has(c)) return false; vistos.add(c); return true; });
   // se a pessoa escreveu duas expressões, uma não vale como sinônimo da outra
   for (const g of unicos) g.alts = g.alts.filter((a, i) => !i || !vistos.has(a.ts.join(" ")));
-  return { grupos: unicos, fora, pares };
+  return { grupos: unicos, fora, pares, negados };
 }
 
 class Tribunal {
@@ -192,6 +195,7 @@ export class Buscador {
       pares: await Promise.all(q.pares.map(async (p) => {
         const e = await Promise.all(p.ts.map((x) => t.termo(x)));
         return e.every((x) => x && x[0] < 60000) ? t.frase(p) : null; })),
+      negados: await Promise.all(q.negados.map((n) => Promise.all(n.map((a) => t.frase(a))))),
       fora: await Promise.all(q.fora.map((g) => t.frase(g.alts[0]))) })));
     // 2. tf de cada grupo por documento: melhor alternativa; a escrita pela pessoa vale um pouco mais
     const df = q.grupos.map(() => 0);
@@ -215,6 +219,12 @@ export class Buscador {
         const peso = 0.7 * Math.log(1 + x.t.n / (l.docs.length + 1));
         for (let i = 0; i < l.docs.length; i++) { const f = (l.tf[i] >> 4) * PESO_TITULO + (l.tf[i] & 15); x.junto[l.docs[i]] += peso * f / (f + 1); }
       }
+    }
+    for (const x of dados) for (const formas of x.negados) {
+      const v = new Float32Array(x.t.n);
+      for (const l of formas) if (l) for (let i = 0; i < l.docs.length; i++) { const f = (l.tf[i] >> 4) * PESO_TITULO + (l.tf[i] & 15); v[l.docs[i]] = Math.max(v[l.docs[i]], f); }
+      const n = v.reduce((s, f) => s + (f > 0), 0), peso = 3 * Math.log(1 + x.t.n / (n + 1));
+      for (let d = 0; d < v.length; d++) if (v[d]) x.junto[d] += peso * v[d] / (v[d] + 3);
     }
     const idf = df.map((n) => Math.log(1 + (N - n + 0.5) / (n + 0.5)));
     const achados = q.grupos.map((g, i) => df[i] > 0);
