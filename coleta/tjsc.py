@@ -22,7 +22,7 @@ import regras
 URL = "https://busca.tjsc.jus.br/jurisprudencia/"
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
 ULTIMO_DIA = date(2025, 10, 8)
-PAUSA = 2.5          # segundos entre o fim de uma resposta e o próximo pedido
+PAUSA = 1.0          # segundos, no mínimo, entre uma resposta e o próximo pedido; um pedido por vez
 POR_PAGINA = 50      # máximo aceito pelo portal
 MESES = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 CIVIL = ("Família e sucessões", "Consumidor", "Empresarial", "Civil", "Ambiental", "Previdenciário", "Processo civil")
@@ -111,8 +111,9 @@ def ler_dia(con, dia):
     """Baixa e grava um dia inteiro. Devolve (total informado, gravados, motivos)."""
     pagina, total, blocos, motivos, gravados = 1, None, 0, {}, 0
     while True:
+        antes = time.time()
         t = pedir(dia, pagina)
-        time.sleep(PAUSA)
+        time.sleep(max(PAUSA, min(20, (time.time() - antes) / 2)))  # site lento: espera mais
         m = re.search(r"<b>([\d.]+)</b>\s*resultados? encontrad", t)
         if not m:
             if pagina == 1 and re.search(r"n.o encontrou resultados", t):

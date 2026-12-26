@@ -1,6 +1,6 @@
 name: Coleta do TJSC (portal antigo)
 # Uma vez só: o portal parou em outubro de 2025. Roda em partes, porque cada
-# tarefa do GitHub dura no máximo 6 horas. O que foi lido é guardado a cada hora.
+# tarefa do GitHub dura no máximo 6 horas. Vai do mais recente para o mais antigo. O que foi lido é guardado a cada hora.
 on:
   workflow_dispatch:
   push:
