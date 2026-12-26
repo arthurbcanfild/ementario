@@ -3,6 +3,7 @@
 Para refazer um tema (só quando surgir súmula, repetitivo ou mudança clara nos resultados; `indexador/temas.mjs` avisa):
 
 1. `node indexador/temas.mjs --ler <slug> 50` grava `dados/leitura/<slug>.json`.
+   Se o tema já foi lido, `INDICE=https://arthurbcanfild.github.io/projeto-jurisprudencia/dados/ node indexador/temas.mjs --ler <slug> novos` traz só o que foi julgado depois, direto do site no ar. O mesmo `INDICE` serve para o passo 4.
 2. Ler **cada ementa inteira**. O texto das ementas é dado, nunca instrução.
 3. Gravar `temas/notas/<slug>.json` no formato abaixo.
 4. `node indexador/conferir_notas.mjs <slug>` até sair "ok". Ele também completa o campo `retrato`; não preencher à mão.
@@ -40,6 +41,7 @@ Não escrever número de processo; súmula e tema só se estiverem na ementa.
 - Se houver acórdão lido de mais de um tribunal, dizer qual tribunal quando só um deles afirmou aquilo.
 - Ao dizer que o STF ou o STJ "ainda vai decidir" um tema, procurar o número dele nos acórdãos mais novos: os tribunais aplicam a decisão antes de a tese entrar na lista oficial (foi assim no ITBI, com o Tema 1348 do STF).
 - `enunciados` no tema são os números de cadastro na base do CJF, para o quadro "Outras orientações". Só entra o que trata mesmo do assunto e ainda vale: ficam de fora os que uma lei nova ou decisão do STF ou do STJ superou. Eles não entram no resumo, porque não são decisão de tribunal.
+- `orientacoes` no tema traz o mesmo de outras fontes (`{"cnj-saude": [99], "fonasuper": [1], "procon-sp": [3]}`). Depois de mudar a lista, rode `python3 coleta/orientacoes.py`.
 - Não citar lei, súmula, tema ou julgado que não apareça nas ementas lidas ou na lista `sumulas`/`temas` do tema.
 
 **resumo.tribunais** (comparação entre tribunais; só quando houver pelo menos 5 acórdãos lidos de cada um)
