@@ -47,10 +47,12 @@ function montar(db, tribunal, destino, maximo = 0) {
   fs.mkdirSync(pasta, { recursive: true });
   // pedidos de remoção atendidos: ficam fora de tudo (texto, busca, placar e contagem)
   const fora = retirados(db.prepare("SELECT uid FROM acordaos WHERE tribunal=?").all(tribunal).map((r) => r.uid));
+  // há tribunal que só informa a publicação (TJBA): sem a data do julgamento, vale ela na ordem, no ano e no filtro, e o site diz qual é
+  const semData = !!db.prepare("SELECT 1 FROM acordaos WHERE tribunal=? AND julgado='' LIMIT 1").get(tribunal), DATA = semData ? "coalesce(nullif(julgado,''),publicado)" : "julgado";
   // teto do tribunal: ficam os dias mais recentes que cabem, sempre inteiros
   let desde = "", cabe = maximo;
-  if (maximo) for (const r of db.prepare("SELECT julgado, count(*) n FROM acordaos WHERE tribunal=? GROUP BY 1 ORDER BY 1 DESC").all(tribunal)) { if ((cabe -= r.n) < 0 && desde) break; desde = r.julgado; }
-  const ONDE = `WHERE tribunal=?${desde ? ` AND julgado>='${desde}'` : ""}${fora.length ? ` AND uid NOT IN (${fora.map((u) => `'${u.replaceAll("'", "''")}'`)})` : ""}`;
+  if (maximo) for (const r of db.prepare(`SELECT ${DATA} dia, count(*) n FROM acordaos WHERE tribunal=? GROUP BY 1 ORDER BY 1 DESC`).all(tribunal)) { if ((cabe -= r.n) < 0 && desde) break; desde = r.dia; }
+  const ONDE = `WHERE tribunal=?${desde ? ` AND ${DATA}>='${desde}'` : ""}${fora.length ? ` AND uid NOT IN (${fora.map((u) => `'${u.replaceAll("'", "''")}'`)})` : ""}`;
   const N = db.prepare(`SELECT count(*) n FROM acordaos ${ONDE}`).get(tribunal).n;
   const listas = { materia: [], resultado: [], orgao: [], relator: [], classe: [] };
   const mapas = Object.fromEntries(Object.keys(listas).map((k) => [k, new Map()]));
@@ -60,11 +62,11 @@ function montar(db, tribunal, destino, maximo = 0) {
   const txt = new Pacote(pasta, "texto"), blocosTxt = [];
   let lote = [], d = 0, soma = 0;
   const descarregar = () => { if (lote.length) { blocosTxt.push(txt.por(deflateRawSync(JSON.stringify(lote), { level: 9 }))); lote = []; } };
-  for (const r of db.prepare(`SELECT * FROM acordaos ${ONDE} ORDER BY julgado DESC, uid`).iterate(tribunal)) {
+  for (const r of db.prepare(`SELECT * FROM acordaos ${ONDE} ORDER BY ${DATA} DESC, uid`).iterate(tribunal)) {
     col.materia[d] = cod("materia", r.materia); col.resultado[d] = cod("resultado", r.resultado);
     col.orgao[d] = cod("orgao", nomeDoOrgao(r.orgao)); col.relator[d] = cod("relator", r.relator);
     col.classe[d] = Math.min(255, cod("classe", grupoClasse(tribunal, r.classe)));
-    col.dia[d] = Math.max(0, (Date.parse(r.julgado) - DIA0) / 864e5);
+    col.dia[d] = Math.max(0, (Date.parse(r.julgado || r.publicado) - DIA0) / 864e5);
     const num = r.processo.match(/[\d.\-]+$/)?.[0].replace(/\D/g, "") ?? "";
     const corte = fimDoTitulo(r.ementa), ocor = new Map();
     let q = 0;
@@ -85,7 +87,7 @@ function montar(db, tribunal, destino, maximo = 0) {
       e.post.byte((Math.min(15, o.ti) << 4) | Math.min(15, o.co));
       e.pos.num(o.ps.length); let a = 0; for (const p of o.ps) { e.pos.num(p - a); a = p; }
     }
-    lote.push([r.uid, r.processo, r.publicado, r.ementa, r.decisao, r.link]);
+    lote.push([r.uid, r.processo, r.publicado, r.ementa, r.decisao, r.link, ...(r.julgado ? [] : [1])]);
     if (lote.length === DOCS_BLOCO) descarregar();
     d++;
   }
@@ -108,15 +110,15 @@ function montar(db, tribunal, destino, maximo = 0) {
     colunas[k] = [off, z.length, v.BYTES_PER_ELEMENT]; off += z.length; partes.push(z);
   }
   fs.writeFileSync(path.join(pasta, "colunas.bin"), Buffer.concat(partes));
-  const datas = db.prepare(`SELECT min(julgado) de, max(julgado) ate FROM acordaos ${ONDE}`).get(tribunal);
+  const datas = db.prepare(`SELECT min(${DATA}) de, max(${DATA}) ate FROM acordaos ${ONDE}`).get(tribunal);
   const versao = Date.now().toString(36);
   fs.writeFileSync(path.join(pasta, "indice.json"), JSON.stringify({ tribunal, versao, n: N, media: soma / N, docsBloco: DOCS_BLOCO, listas, colunas, termos: blocosDic, textos: blocosTxt }));
   fs.rmSync(destino, { recursive: true, force: true });
   fs.renameSync(pasta, destino);
   const MB = (x) => (x / 1e6).toFixed(1) + " MB";
   console.log(`${tribunal}: ${N} acórdãos, ${ordem.length} termos | textos ${MB(txt.total)}, listas ${MB(post.total)}, posições ${MB(pos.total)}, termos ${MB(dic.total)}, colunas ${MB(off)}`);
-  const anos = Object.fromEntries(db.prepare(`SELECT substr(julgado,1,4) a, count(*) n FROM acordaos ${ONDE} GROUP BY 1`).all(tribunal).map((r) => [r.a, r.n]));
-  return { id: path.basename(destino), n: N, ...datas, versao, anos };
+  const anos = Object.fromEntries(db.prepare(`SELECT substr(${DATA},1,4) a, count(*) n FROM acordaos ${ONDE} GROUP BY 1`).all(tribunal).map((r) => [r.a, r.n]));
+  return { id: path.basename(destino), n: N, ...datas, versao, anos, ...(semData && { soPublicacao: true }) };
 }
 
 // Cada tribunal tem a própria base: dados/bases/STJ.sqlite

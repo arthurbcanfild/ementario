@@ -104,6 +104,16 @@ test("citação, placar e pergunta para IA", async () => {
   for (const x of ["A FAVOR", "CONTRA", "SOMENTE", "proibido citar", "[1]", "https://exemplo"]) assert.ok(p.includes(x), x);
   assert.equal(esc('<a b="1">'), "&#60;a b=&#34;1&#34;&#62;");
 });
+test("tribunal que só informa a publicação: a data vale na ordem, no ano e no filtro, e a citação não diz que é o julgamento", async () => {
+  const so = path.join(pasta, "pub.sqlite"), sai = path.join(pasta, "ind5"); fs.copyFileSync(arq, so);
+  const x = new DatabaseSync(so); x.exec("UPDATE acordaos SET julgado='' WHERE tribunal='TJXX' AND uid<>'TJXX-0'"); x.close();
+  execFileSync("node", ["--no-warnings", "indexador/montar.mjs", so, sai, "STJ", "TJXX"]);
+  const cob = JSON.parse(fs.readFileSync(path.join(sai, "cobertura.json"))).tribunais, t = cob.find((y) => y.sigla === "TJXX"), c = new Buscador(fonteLocal(sai));
+  assert.deepEqual([t.n, t.de, t.ate, t.anos["2022"], t.partes[0].soPublicacao], [T.length, "2022-03-01", "2026-03-01", 4, true]); assert.equal(cob.find((y) => y.sigla === "STJ").partes[0].soPublicacao, undefined);
+  const r = await c.buscar("guarda compartilhada", { tribunais: ["TJXX"] }), d = await r.pagina(0, 5), so1 = d.find((y) => y.uid === "TJXX-1"), com = d.find((y) => y.uid === "TJXX-0");
+  assert.equal(citacao(so1), "(TJXX, REsp 1.000.001, Rel. Nancy Andrighi, Terceira Turma, publicado em 01/03/2025)"); assert.ok(citacao(com).endsWith("julgado em 01/03/2026, publicado em 01/03/2026)"));
+  const f = await c.buscar("previdenciário", { tribunais: ["TJXX"], filtros: { de: "2023-01-01", ate: "2023-12-31" } }); assert.deepEqual((await f.pagina(0, 9)).map((y) => y.uid), ["TJXX-3"]);
+});
 test("tribunal dividido por ano, com uma parte em outro endereço, responde igual ao inteiro", async () => {
   const { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), dir = path.join(pasta, "partes"), sai = path.join(pasta, "ind4"), longe = path.join(pasta, "longe");
   fs.mkdirSync(dir); fs.copyFileSync(arq, path.join(dir, "STJ.sqlite"));

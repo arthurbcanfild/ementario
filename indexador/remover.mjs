@@ -16,7 +16,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const { DatabaseSync } = await import("node:sqlite"), [base, numero] = process.argv.slice(2), digitos = (numero ?? "").replace(/\D/g, "");
   const trecho = /\d[\d.\-/]{3,}$/.test(numero ?? "") ? "" : numero ?? "";
   if (trecho ? trecho.length < 30 : digitos.length < 4) { console.error("Informe a base e o número do processo, ou um trecho da ementa com 30 letras ou mais."); process.exit(1); }
-  const achados = new DatabaseSync(base, { readOnly: true }).prepare("SELECT uid, processo, julgado FROM acordaos" + (trecho ? " WHERE instr(ementa, ?) > 0" : "")).all(...(trecho ? [trecho] : [])).filter((r) => trecho || (r.processo.match(/[\d.\-/]+$/)?.[0] ?? "").replace(/\D/g, "") === digitos);
-  for (const r of achados) { console.log(`${r.processo}, julgado em ${r.julgado}: sai na próxima montagem`); if (!retirados([r.uid]).length) fs.appendFileSync(LISTA, codigo(r.uid) + "\n"); }
+  const achados = new DatabaseSync(base, { readOnly: true }).prepare("SELECT uid, processo, coalesce(nullif(julgado,''),publicado) dia FROM acordaos" + (trecho ? " WHERE instr(ementa, ?) > 0" : "")).all(...(trecho ? [trecho] : [])).filter((r) => trecho || (r.processo.match(/[\d.\-/]+$/)?.[0] ?? "").replace(/\D/g, "") === digitos);
+  for (const r of achados) { console.log(`${r.processo}, de ${r.dia}: sai na próxima montagem`); if (!retirados([r.uid]).length) fs.appendFileSync(LISTA, codigo(r.uid) + "\n"); }
   if (!achados.length) { console.error("Nenhum acórdão com esse número ou trecho nesta base."); process.exit(1); }
 }

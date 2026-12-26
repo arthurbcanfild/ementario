@@ -194,9 +194,9 @@ class Tribunal {
       const [p, o, n] = this.textosIdx[bl];
       this.textos.set(bl, this.fonte.ler(this.arq(`texto-${p}.bin`), o, n).then(inflar).then((x) => JSON.parse(paraTexto(x))));
     }
-    const [uid, processo, publicado, ementa, decisao, link] = (await this.textos.get(bl))[d % this.docsBloco];
+    const [uid, processo, publicado, ementa, decisao, link, soPublicacao] = (await this.textos.get(bl))[d % this.docsBloco];
     const c = this.col, L = this.listasNomes;
-    return { uid, tribunal: this.sigla, processo, publicado, ementa, decisao, link, julgado: new Date(DIA0 + c.dia[d] * 864e5).toISOString().slice(0, 10),
+    return { uid, tribunal: this.sigla, processo, publicado, ementa, decisao, link, julgado: new Date(DIA0 + c.dia[d] * 864e5).toISOString().slice(0, 10), ...(soPublicacao && { soPublicacao: true }),
       materia: L.materia[c.materia[d]], resultado: L.resultado[c.resultado[d]], orgao: L.orgao[c.orgao[d]], relator: L.relator[c.relator[d]], classe: L.classe[c.classe[d]] };
   }
 }
