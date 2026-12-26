@@ -53,6 +53,7 @@ O código usa a [licença MIT](LICENSE). Os textos das decisões são públicos 
 - TJSC: [pesquisa pública de jurisprudência](https://busca.tjsc.jus.br/jurisprudencia/).
 - STF: [pesquisa pública de jurisprudência](https://jurisprudencia.stf.jus.br/pages/search).
 - TST: [pesquisa pública de jurisprudência](https://jurisprudencia.tst.jus.br/).
+- TRF2 e TRF6: pesquisas públicas de jurisprudência do eproc de cada tribunal.
 - Teses e súmulas vinculantes do STF: [Banco Nacional de Precedentes](https://pangeabnp.pdpj.jus.br/), do CNJ.
 
 Fontes tipográficas: Besley e Libre Franklin (licença OFL, textos em `site/fontes/`).
