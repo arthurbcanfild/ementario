@@ -219,6 +219,7 @@ Testes feitos em 26/12/2026.
 Em `temas/temas.json`, `"tribunais": ["STJ", "TRF"]` diz quem entra; sem o campo, valem STJ e TJSC. `"TRF"` vale por todos os TRFs, inclusive os que ainda vão entrar. Cada repositório de dados faz a conta dos seus tribunais (`node indexador/temas.mjs --partes`) e o site junta na montagem. **Mudou a regra de um tema desses: publicar primeiro o repositório de dados e depois o site**, senão o tribunal fica de fora (com aviso na execução) até a próxima montagem.
 
 ## Ideias para depois
+- **Entendimentos do TST** (ideia de 26/12/2026): temas trabalhistas só com o TST, como o BPC já faz com os TRFs (`"tribunais": ["TST"]` em `temas/temas.json`). A base já está na pesquisa: 742.256 acórdãos, de fevereiro de 2022 em diante. Falta ver se a página se sustenta sem o quadro STJ x TJSC e juntar as súmulas e teses do próprio TST.
 - **Calculadora de cumprimento de sentença cível** (ideia de 26/12/2026): a pessoa manda o print ou o PDF da sentença, a página lê os valores, as datas, os índices e os honorários, a pessoa confere, e o cálculo sai com a memória do art. 524 do CPC.
   - Primeira versão: condenação em dinheiro entre particulares. Várias parcelas, pagamentos já feitos, custas, honorários e a multa de 10% com os honorários de 10% do art. 523. Fazenda Pública e alimentos têm regras próprias e ficam para a segunda.
   - Vale o que a sentença fixou. Se ela não disser: Selic até 29/08/2024 (Tema 1368 do STJ) e, desde 30/08/2024, IPCA com a taxa legal (Lei 14.905/2024). A página mostra qual regra usou.
