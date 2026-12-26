@@ -461,6 +461,22 @@ class Superiores(unittest.TestCase):
         self.assertEqual(tjba.esconder(e, None, "Consumidor")[0], e)
         self.assertEqual(regras.esconder_em_segredo("corréu Fulano Sant’Anna (HC 1)"), "corréu [nome omitido] (HC 1)")
 
+    def test_no_criminal_fica_quem_nao_e_do_processo(self):
+        for fica in ("TJPR, HC 1, Rel. Substituta Angela Regina Ramina de Lucca, j. 07.05.2025. Roubo.", "Roubo. (TÁVORA, Nestor; ALENCAR, Rosmar Rodrigues. Curso de Direito Processual Penal. 2017).",
+                     "Leciona o autor: Renato Brasileiro de Lima. Manual de Processo Penal. Roubo.", "Roubo. Tribunal do Júri de São Sebastião. Apelo.", "VIOLAÇÃO DO PACTO SAN JOSÉ DA COSTA RICA. ROUBO.",
+                     "Roubo. Investigado na operação “Dom Pablo” em 2024.", "Roubo de caminhão Mercedes-Benz Actros em rodovia."):
+            self.assertEqual(regras.esconder_no_criminal(fica), fica)
+        self.assertEqual(regras.esconder_no_criminal("Roubo. Durante a abordagem, Kelvin confessou o crime."), "Roubo. Durante a abordagem, [nome omitido] confessou o crime.")
+
+    def test_criminal_nos_tribunais_no_ar(self):
+        import reprocessar
+        e = "APELAÇÃO CRIMINAL. ROUBO. Durante a abordagem, Kelvin confessou o crime. Recurso conhecido e desprovido."
+        for t in ("TRF4", "TJPR", "TJDFT", "STF"):
+            novo = reprocessar.refazer(t, "Apelação Criminal", "1ª Câmara Criminal", e, None, "Criminal", "negou", "Apelação Criminal 1")
+            self.assertNotIn("Kelvin", novo[0], t)
+            self.assertEqual(novo[2], "Criminal")
+            self.assertEqual(reprocessar.refazer(t, "Apelação Criminal", "1ª Câmara Criminal", novo[0], *novo[1:], "Apelação Criminal 1"), novo)
+
     def test_segredo_decretado(self):
         numero = "0000001-02.2025.4.04.7000"
         with tempfile.TemporaryDirectory() as d, mock.patch.object(reprocessar, "DECRETADO", {reprocessar.codigo("Apelação " + numero)}):
