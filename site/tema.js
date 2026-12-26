@@ -34,22 +34,24 @@ function somar({ quem = est.quem, recortes = est.recortes, ano: soAno = est.ano,
 
 // ---------- resumo
 const CITAS = /\s*((?:\[[A-Z0-9]+-[\w-]+\]\s*)+)/g;
+// "R$ 5.000,00" não pode quebrar entre o cifrão e o número
+const escRS = (s) => esc(s).replace(/R\$ (?=\d)/g, "R$\u00a0");
 // no meio da frase, o número único (20 algarismos) atrapalha a leitura: fica só na ementa, que abre ao toque
 // com vários tribunais, "Apelação Cível" não diz de onde veio: entra a sigla
 const varios = () => principais().length > 2;
 const curto = (d) => (varios() && / \d{7}-[\d.]+$/.test(d.processo) ? d.tribunal : d.processo.replace(/ \d{7}-[\d.]+$/, ""));
 const cita = (id, curta) => { const d = porId.get(id); return d ? `<a class="cita" data-uid="${esc(id)}" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(processoBr(curta ? curto(d) : d.processo))}, <span>${dataBr(d.julgado)}</span></a>` : ""; };
-const comCitas = (t) => esc(t).replace(CITAS, (_, g) => { const l = [...g.matchAll(/\[([^\]]+)\]/g)].map((m) => cita(m[1], true)).filter(Boolean); return l.length ? ` (${l.join("; ")})` : ""; }).replace(/\)(?=[A-ZÀ-Úa-zà-ú])/g, ") ");
+const comCitas = (t) => escRS(t).replace(CITAS, (_, g) => { const l = [...g.matchAll(/\[([^\]]+)\]/g)].map((m) => cita(m[1], true)).filter(Boolean); return l.length ? ` (${l.join("; ")})` : ""; }).replace(/\)(?=[A-ZÀ-Úa-zà-ú])/g, ") ");
 function desenharResumo() {
   const R = T.texto;
   if (!R) { $("resumo").innerHTML = `<h2>Resumo</h2><p>Este tema ainda não tem resumo. Os números e os acórdãos abaixo já estão prontos.</p>`; return; }
-  const lado = (k) => (R[k].length ? `<div><h3>${esc(T.lados[k])}</h3><ul class="exemplos-lado">${R[k].map((id) => { const d = porId.get(id); return d ? `<li>${esc(d.nota.texto)} <span class="junto">${cita(id)}</span></li>` : ""; }).join("")}</ul></div>` : `<div><h3>${esc(T.lados[k])}</h3><p>Nenhum entre os acórdãos lidos.</p></div>`);
+  const lado = (k) => (R[k].length ? `<div><h3>${esc(T.lados[k])}</h3><ul class="exemplos-lado">${R[k].map((id) => { const d = porId.get(id); return d ? `<li>${escRS(d.nota.texto)} <span class="junto">${cita(id)}</span></li>` : ""; }).join("")}</ul></div>` : `<div><h3>${esc(T.lados[k])}</h3><p>Nenhum entre os acórdãos lidos.</p></div>`);
   $("resumo").innerHTML = `<h2>Resumo</h2>
     <p class="leitura">Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map(esc).join(", do ").replace(/, (do [^,]+)$/, " e $1")}` : ""} em ${dataBr(R.feito)}. Toque em uma citação para ver a ementa e o link oficial.</p>
     ${T.mudou.length ? `<p class="aviso"><b>Novidade depois deste resumo:</b> ${esc(T.mudou.join("; "))}. O texto abaixo ainda não considera isso.</p>` : ""}
-    ${T.leis?.length ? `<div class="aviso atencao">${T.leis.map((l) => `<p><b>A ${/^Lei/.test(l.nome) ? "lei" : "regra"} mudou em ${dataBr(l.desde)}.</b> ${esc(l.texto)} <a href="${esc(l.link)}" target="_blank" rel="noopener">${/^Lei/.test(l.nome) ? `Ler a ${esc(l.nome)}` : "Ler a notícia do STF"}</a></p>`).join("")}</div>` : ""}
-    <p class="frase">${esc(R.frase)}</p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
-    ${R.pontos.map((p) => `<h3>${esc(p.titulo)}</h3><p>${comCitas(p.texto)}</p>`).join("")}`;
+    ${T.leis?.length ? `<div class="aviso atencao">${T.leis.map((l) => `<p><b>A ${/^Lei/.test(l.nome) ? "lei" : "regra"} mudou em ${dataBr(l.desde)}.</b> ${escRS(l.texto)} <a href="${esc(l.link)}" target="_blank" rel="noopener">${/^Lei/.test(l.nome) ? `Ler a ${esc(l.nome)}` : "Ler a notícia do STF"}</a></p>`).join("")}</div>` : ""}
+    <p class="frase">${escRS(R.frase)}</p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
+    ${R.pontos.map((p) => `<h3>${escRS(p.titulo)}</h3><p>${comCitas(p.texto)}</p>`).join("")}`;
   // no celular, recolhido: são duas telas de exemplos entre o resumo e a comparação
   $("lados").innerHTML = `<details ${matchMedia("(min-width: 60rem)").matches ? "open" : ""}><summary><h2>Decisões dos dois lados</h2></summary><div class="dois-lados">${lado("favor")}${lado("contra")}</div></details>`; $("lados").hidden = false;
 }
@@ -109,7 +111,7 @@ function marcasDe(d) {
   if (d.nota?.trecho) { const m = new RegExp(d.nota.trecho.trim().split(/\s+/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+")).exec(d.ementa); if (m) return [[m.index, m.index + m[0].length]]; }
   return destaques(d.ementa, T.consulta);
 }
-const notaDe = (d) => (d.nota ? `<p class="anota"><b>Nota:</b> ${esc(d.nota.texto)}${d.quem ? ` <span class="junto">Quem recorreu: ${esc(d.quem === "mp" || /^INSS/.test(nomeQuem(d.quem)) ? nomeQuem(d.quem) : nomeQuem(d.quem).toLowerCase())}.</span>` : ""}</p>` : "");
+const notaDe = (d) => (d.nota ? `<p class="anota"><b>Nota:</b> ${escRS(d.nota.texto)}${d.quem ? ` <span class="junto">Quem recorreu: ${esc(d.quem === "mp" || /^INSS/.test(nomeQuem(d.quem)) ? nomeQuem(d.quem) : nomeQuem(d.quem).toLowerCase())}.</span>` : ""}</p>` : "");
 const item = (d) => itemAcordao(d, marcasDe(d), d.uid, { nota: notaDe(d) });
 function desenharLista(zerar = true) {
   if (zerar) {

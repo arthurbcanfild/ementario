@@ -25,6 +25,7 @@ Atualizado em 26/12/2026.
 - **Teses que ainda não saíram:** quando a lista do STJ ou do STF diz que o tema já foi julgado, mas não traz a tese, a página diz isso em vez de tratar o aviso como tese. O ITBI já conta que o TJSC aplica o Tema 1348 do STF.
 - **Resultado dos recursos:** "dar provimento para julgar improcedente o pedido" conta como recurso aceito, e a preliminar rejeitada não muda o resultado (`regras._eventos`, `ESCONDE` 11). O efeito maior é no TJDFT: "outro desfecho" cai de 4,8% para cerca de 3%.
 - **Aviso "A lei mudou":** o campo `leis` em `temas/temas.json` (nome, data, texto curto e link do texto oficial) põe um aviso no alto do resumo. São 32 avisos em 29 temas, todos lidos no site da Câmara. A busca foi feita nos códigos atualizados da Câmara, que dizem qual lei mudou cada artigo: Penal, Processo Penal, Execução Penal, Processo Civil, Civil, Consumidor, Criança e Adolescente, Maria da Penha, Drogas, Trânsito, Previdência, Assistência Social, Planos de Saúde, Inquilinato, Armas, Hediondos, Tributário, Improbidade, Crimes Ambientais, Falências e Bem de Família.
+- **Justiça gratuita, regra nova do STF (ADC 80):** desde 16/9/2026, só se presume a falta de dinheiro de quem ganha até R$ 5.000,00 por mês, em toda a Justiça. Os dois temas de justiça gratuita, o cível e o trabalhista, têm aviso no alto e um ponto do resumo sobre isso, com decisões do STJ, do TJSC e do TST. O site de notícias do STF recusa acesso daqui; o texto da decisão veio dos acórdãos do TST que a copiam, e a data, dos do TJDFT.
 - **Pedaços baixados ao mesmo tempo (`site/fonte_web.js`):** cada pedaço do índice tem endereço próprio. No mesmo endereço, o navegador baixava um por vez e um pedido parado segurava os outros. Com internet de celular simulada: STJ de 5,4 s para 3,1 s e TJSC de 7,2 s para 6,6 s.
 - **Trava dos processos em segredo:** `"segredo": false` em `indexador/tribunais.json` deixa de fora os acórdãos "em segredo de justiça" até a amostra do tribunal ser conferida. Vale para TJPR e TJBA. O TJDFT foi liberado em 26/12/2026.
 - **Tribunal grande em dois repositórios:** `TJDFT@2022-2023` ou `TJDFT@2024-`, na receita dos repositórios de dados, publica só esses anos (`coleta/recortar.py`).
@@ -115,6 +116,19 @@ Furto foi lido na conversa principal (60 acórdãos, de 35 a 45 mil tokens). Os 
 | Partilha de bens | 464 | 186 | Concurso público | 322 | 204 |
 | União estável | 323 | 191 | Medicamento | 481 | 261 |
 | Paternidade | 214 | 202 | Cobertura de plano | 3.187 | 182 |
+
+### Os 22 temas do TST, de 26/12/2026
+Onze ajudantes leram cerca de 45 acórdãos por tema, um por um (@@NOTAS@@ notas). Depois, outros seis, que não tinham escrito nada, conferiram cada citação dos resumos com a ementa. Eles corrigiram cerca de @@CORR@@ frases: a maior parte prometia mais do que a decisão dizia ou tratava recurso barrado como decisão sobre o direito. Os 22 passaram em `conferir_notas`. Nenhuma pessoa leu ainda.
+
+O que ficou marcado como duvidoso, para uma pessoa olhar:
+- **Gestante:** o Pleno fixou o marco de 10/10/2023 para o contrato temporário, e as turmas ainda o aplicam de formas diferentes (TST-51a05d3c, da 1ª Turma).
+- **Rescisão indireta:** há decisões opostas sobre a falta de um só mês de FGTS. Um acórdão da 6ª Turma (TST-d61346d5, de 9/10/2026) fala em suspensão dos casos do Tema 44, mas a 2ª Turma decidiu um em novembro.
+- **Equiparação salarial:** a 6ª Turma decidiu dos dois modos (TST-d1d9ea76 e TST-4a070849).
+- **Justa causa:** em 23 acórdãos a justa causa já tinha caído e só se julgou o resto; ficaram neutros.
+- **Terceirização no poder público:** parte da diferença entre as turmas pode vir dos fatos de cada caso.
+- **Intervalo de almoço:** TST-20966ca1 destoa da regra se os fatos forem de depois da reforma; só o inteiro teor resolve.
+- **Vínculo de emprego:** a suspensão do Tema 1.389 do STF está contada sem link, porque o acórdão que a explica fica fora do filtro do tema.
+- **Temas que o TST ainda vai decidir** (28, 38, 42, 44, 96, 103, 107, 117, 204, 210, 212, 293, 297 e outros): quando sair a tese, a montagem avisa que o resumo precisa ser refeito.
 
 ### Os 8 temas da quarta leva, de 26/12/2026
 Tempo para progredir, regime inicial, desacato, ICMS declarado e não pago, citação por edital, carro vendido e não transferido, leilão de imóvel financiado e fiador. Oito ajudantes leram 525 acórdãos (STJ, TJSC e TJDFT), um por um. Os oito passaram em `conferir_notas`. No fiador e no carro vendido, "quem recorreu" trocava os lados quando o dono do imóvel ou a vítima do acidente é que entrou na Justiça (`partes.invertido`): no fiador, os acertos foram de 10 para 17 em 17.

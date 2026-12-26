@@ -315,27 +315,27 @@
   "ate": "2026-12-15",
   "tribunais": {
    "TST": {
-    "total": 95415,
+    "total": 95439,
     "placar": {
-     "nao_conheceu": 7505,
-     "negou": 24290,
-     "aceitou": 61268,
+     "nao_conheceu": 7469,
+     "negou": 25341,
+     "aceitou": 61317,
      "em_parte": 1140,
-     "nao_identificado": 1111,
-     "outro": 101
+     "nao_identificado": 90,
+     "outro": 82
     }
    }
   },
   "internos": {
    "TST": {
-    "total": 57665,
+    "total": 57672,
     "placar": {
-     "negou": 45606,
-     "aceitou": 9355,
-     "nao_conheceu": 1284,
-     "em_parte": 387,
-     "nao_identificado": 814,
-     "outro": 219
+     "negou": 46912,
+     "aceitou": 8850,
+     "nao_conheceu": 1262,
+     "em_parte": 383,
+     "outro": 203,
+     "nao_identificado": 62
     }
    }
   },
