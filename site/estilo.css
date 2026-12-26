@@ -90,6 +90,8 @@ main.largura { padding-top: 1.25rem; padding-bottom: 3.5rem; }
 .tema-pronto b { display: block; font: 700 1.0625rem/1.3 var(--titulo); }
 .tema-pronto span { font-size: .9375rem; }
 .tema-pronto h2 { margin: 0; font-size: 1.0625rem; line-height: 1.3; } .tema-pronto p { margin: .3rem 0 0; max-width: 72ch; } .tema-pronto p + h2 { margin-top: .9rem; }
+.tema-pronto summary { display: block; min-height: 2.75rem; padding-right: 1.6rem; position: relative; cursor: pointer; list-style: none; } .tema-pronto summary::-webkit-details-marker { display: none; } .tema-pronto summary span { display: block; font-weight: 400; }
+.tema-pronto summary::after { content: ""; position: absolute; right: .3rem; top: .8rem; width: .55rem; height: .55rem; border: solid var(--tinta); border-width: 0 2px 2px 0; transform: rotate(45deg); } .tema-pronto details[open] summary::after { transform: rotate(-135deg); top: 1.05rem; } .tema-pronto details[open] summary { margin-bottom: .7rem; }
 .tema-pronto > a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-bottom: -.7rem; color: var(--tinta); font-weight: 600; }
 
 /* ---------- pesquisar por um trecho */
@@ -328,7 +330,7 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 .texto h2 { font-size: 1.3125rem; line-height: 1.25; margin: 2.2rem 0 .4rem; }
 .texto > h2:first-child, .texto > div:first-child > h2:first-child { margin-top: 0; }
 .texto li { margin: .25rem 0; }
-.base + .base { margin-top: 2.4rem; } .base h2 small { display: block; font: 400 1rem/1.4 Franklin, system-ui, sans-serif; color: var(--suave); } .base h2 { margin-top: 0; } .base > p { margin: .4rem 0 .7rem; }
+.base + .base { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--linha); } .base > details > summary { padding: .6rem 0; } .base > details { margin: 0; } .base h2 small { display: block; font: 400 1rem/1.4 Franklin, system-ui, sans-serif; color: var(--suave); } .base h2 { margin-top: 0; } .base > p { margin: .4rem 0 .7rem; }
 @media (max-width: 30rem) { #acordaos .acoes { gap: .5rem; } #acordaos .acoes select { flex: 1 1 9rem; min-width: 0; } #acordaos .acoes .botao { flex: 0 0 auto; padding: 0 .65rem; } }
 footer.pe { background: var(--mesa); padding: 1.4rem 0 2.2rem; font-size: .9375rem; color: var(--suave); }
 footer.pe p { margin: 0 0 .4rem; max-width: 70ch; }
@@ -339,7 +341,8 @@ footer.pe a { display: inline-block; padding: .3rem 0; margin-right: 1.25rem; }
 /* ---------- telas largas */
 @media (max-width: 44.99rem) { #busca .caixa button span { display: none; } #busca .caixa button svg { display: block; } #busca .caixa button { padding: 0 1rem; }
   .capa .largura { position: relative; } .abrir-trecho { position: absolute; right: var(--margem); bottom: 0; margin: 0; } #inicio > .secao:first-child { margin-top: 0; } }
-@media (max-width: 40rem) { .abas .inicio, .so-largo { display: none; } .nome { font-size: 1.1875rem; } .nome svg { width: 22px; margin-right: .4rem; } .cabeca { gap: .4rem; } .abas a { padding: 0 .6rem; } .abas [data-pasta] { margin-left: .3rem; } .atos .botao { padding: .4rem .7rem; } .atos .botao.texto { padding: .4rem .2rem; } #cheia > .linha-botoes .botao { font-size: .9375rem; padding: .4rem .7rem; } #cheia > .linha-botoes .texto { padding-left: 0; } } /* no celular, o nome do site leva à pesquisa */
+.so-cel { display: none; }
+@media (max-width: 40rem) { .so-largo { display: none; } .so-cel { display: inline; } .partes .largura { gap: .75rem; justify-content: space-between; } .partes a { font-size: .875rem; } .nome { font-size: 1.125rem; } .nome svg { width: 20px; margin-right: .35rem; } .cabeca { gap: .4rem; } .abas a { padding: 0 .55rem; position: relative; } .abas [data-pasta] { position: absolute; top: .1rem; right: .1rem; margin: 0; min-width: 1.05rem; padding: 0 .25rem; font-size: .6875rem; line-height: 1.05rem; } .linha-total { gap: .4rem .5rem; } .linha-total h2 { font-size: 1.3125rem; } .atalhos { gap: .4rem; } .atalhos .botao { padding: .4rem .6rem; font-size: .9375rem; } .atos .botao { padding: .4rem .7rem; } .atos .botao.texto { padding: .4rem .2rem; } #cheia > .linha-botoes .botao { font-size: .9375rem; padding: .4rem .7rem; } #cheia > .linha-botoes .texto { padding-left: 0; } }
 @media (max-width: 23rem) { .nome { font-size: 1rem; } .nome svg { display: none; } .abas a { padding: 0 .45rem; font-size: .875rem; } }
 @media (min-width: 45rem) {
   :root { --margem: 1.5rem; }

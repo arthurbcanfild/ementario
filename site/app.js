@@ -77,7 +77,7 @@ function desenharAvisos(r, novos = 0) {
   else if (!r.total && Object.keys(estado.filtros).length) p.push("Nenhum acórdão com esses filtros. Retire algum filtro.");
   else if (!r.total && numero) p.push(x?.sigla === "" ? "Este número é de um tribunal que ainda não está na base." : `Nenhum acórdão com este número${x?.sigla ? ` no ${esc(x.sigla)}` : ""}. A base tem só acórdãos, de ${ts.map((t) => t.de).sort()[0].slice(0, 4)} em diante: sentença e decisão de um juiz só não aparecem.`);
   else if (!r.total) p.push("Nenhum acórdão encontrado. Tente menos palavras ou outra forma de dizer o mesmo assunto.");
-  if (r.semTermo.length && !numero) p.push(`${r.total ? "A pesquisa seguiu sem" : "Não está na base:"} ${r.semTermo.map((x) => `<b>${esc(x)}</b>`).join(", ")}${r.total ? ", que não está na base" : ""}.`);
+  if (r.semTermo.length && !numero) p.push(`${r.total ? "A pesquisa seguiu sem" : "Não está na base:"} ${r.semTermo.map((x) => `<b>${esc(x)}</b>`).join(", ")}${r.total ? `, que não ${r.semTermo.length > 1 ? "estão" : "está"} na base` : ""}.`);
   if (novos) p.push(novos === 1 ? "1 acórdão novo neste assunto. Ele vem primeiro." : `${num(novos)} acórdãos novos neste assunto. Eles vêm primeiro.`);
   if (r.ampliada && r.total) p.push("Nenhum acórdão tinha todas as palavras. Estes têm a maior parte delas.");
   const trabalho = tst && !estado.t.includes("TST") && !numero && (assuntoDeTrabalho(estado.q) || temaDaPesquisa(estado.q, temas)?.area === "Trabalhista");
@@ -98,7 +98,7 @@ function desenharPlacar(r) {
   const avisos = cobertura.tribunais.filter((t) => t.aviso && r.facetas.tribunal[t.sigla]).map((t) => `${t.sigla}: ${t.aviso}`);
   const nomes = r.consulta.grupos.filter((g) => g.sinonimos?.length > 1).flatMap((g) => g.sinonimos.filter((s) => s.toLowerCase() !== g.rotulo.toLowerCase()).slice(0, 4)).slice(0, 7);
   const todos = r.facetas.resultado, soma = Object.values(todos).reduce((s, x) => s + x, 0), ano = anoEscolhido(); // a legenda conta todos os resultados, mesmo com um escolhido
-  $("placar").innerHTML = `<summary>${faixa(todos)}<span class="diz"><span>${aceitosEm(todos)}</span><span class="ver">Ver os números</span></span></summary>
+  $("placar").innerHTML = `<summary>${faixa(todos)}<span class="diz"><span>${estado.filtros.resultado?.length ? "Sem o filtro de resultado: " : ""}${aceitosEm(todos)}</span><span class="ver">Ver os números</span></span></summary>
     <div class="painel"><div class="grafico"></div>${barraPlacar(todos, soma, { filtrar: Object.keys(todos).length > 1, escolhidos: estado.filtros.resultado })}</div>
     <p class="nota">${Object.keys(todos).length > 1 ? "Toque em um resultado ou ano para filtrar. " : ""}${NOTA_PLACAR}</p>
     <details><summary>Entenda estes números</summary><div class="rolagem"></div>
@@ -113,10 +113,11 @@ let pintarGrafico = () => {}; $("placar").addEventListener("toggle", (e) => { if
 function anoEscolhido() { const { de, ate } = estado.filtros, a = de?.slice(0, 4); return de === `${a}-01-01` && ate === `${a}-12-31` ? a : ""; }
 function escolherAno(a) { const { de, ate, ...f } = estado.filtros; estado.filtros = a ? { ...f, de: `${a}-01-01`, ate: `${a}-12-31` } : f; pesquisar(); }
 // Primeiro o que o STF ou o STJ já fixou sobre isso, com as palavras oficiais; depois a porta para o tema pronto.
+// O texto das teses abre ao toque: aberto, ele empurrava o primeiro acórdão para fora da tela do celular.
 function desenharTema(r, n) {
   const t = temaDaPesquisa(estado.q, temas), resumo = (x) => (x.length > 260 ? x.slice(0, 240).replace(/\s+\S*$/, "") + "\u00a0…" : x);
   const caixa = (l) => { const slug = t?.slug ?? l[0]?.slug, tema = t ?? temas.find((x) => x.slug === slug);
-    $("temaPronto").innerHTML = !tema ? "" : `<section class="tema-pronto" data-area="${esc(tema.area)}">${l.map((x) => `<h2>${esc(x.nome)}</h2><p>${esc(resumo(x.texto))}</p>`).join("") || `<h2>${esc(tema.titulo)}</h2>`}<a href="${paginaTema(esc(slug))}">${l.length ? "Ver o tema completo" : "Ver o tema pronto"}</a></section>`; };
+    $("temaPronto").innerHTML = !tema ? "" : `<section class="tema-pronto" data-area="${esc(tema.area)}">${l.length ? `<details><summary><b>Súmulas e teses sobre isso</b><span>${esc(l.map((x) => x.nome).join(" e "))}</span></summary>${l.map((x) => `<h2>${esc(x.nome)}</h2><p>${esc(resumo(x.texto))}</p>`).join("")}</details>` : `<h2>${esc(tema.titulo)}</h2>`}<a href="${paginaTema(esc(slug))}">${l.length ? "Ver o tema completo" : "Ver o tema pronto"}</a></section>`; };
   caixa([]); return () => r.total && teses().then((l) => { const achou = tesesDaPesquisa(r.consulta.grupos, l); if (n === vez && achou.length) caixa(achou); }).catch(() => {}); // sem a lista de teses, fica só o tema
 }
 $("placar").addEventListener("click", (e) => { const b = e.target.closest("[data-resultado]"); if (!b) return;
