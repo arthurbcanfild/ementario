@@ -1,6 +1,12 @@
+import contextlib
+import io
 import os
 import sys
+import threading
+import time
 import unittest
+from datetime import date
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "coleta"))
 import contextlib
@@ -9,13 +15,17 @@ import tempfile
 from unittest import mock
 
 import base
-
 import informativos_tjsc as I
 import regras as R
 import regras_tj as J
 import reler_tjsc
 import tjsc
+import base
+import coletor
+import repetidos_tjsc
 import trf4
+import superiores
+import tst
 from leitor_json import objetos
 
 R.registrar_julgadores(["Marco Aurélio Bellizze"])
@@ -252,10 +262,125 @@ class Trf4(unittest.TestCase):
         self.assertEqual((m, r), ("Previdenciário", "em_parte"))
 
 
+class Superiores(unittest.TestCase):
+    def test_tst(self):
+        r, _ = tst.converter({"id": "a", "numFormatado": "Ag-ROT - 0000001-02.2025.5.12.0000", "dtaJulgamento": "2026-01-02", "ementa": "RECURSO ORDINÁRIO. AÇÃO RESCISÓRIA. PROVA NOVA.",
+                              "nomRelatorSemTratamento": "MORGANA DE ALMEIDA", "orgaoJudicante": {"descricao": "SDI-2"}, "codCPFSignatario": "11122233344",
+                              "dispositivo": ", por unanimidade, negar provimento ao agravo. Brasília, 2 de janeiro de 2026. MORGANA DE ALMEIDA Ministra Relatora"})
+        self.assertEqual((r["processo"], r["resultado"], r["decisao"]), ("Ag-ROT 0000001-02.2025.5.12.0000", "negou", "por unanimidade, negar provimento ao agravo."))
+        self.assertNotIn("11122233344", str(r))
+        self.assertIn("&numProc=0000001&digProc=02&anoProc=2025&numTribunal=12&numVara=0000&julgamentoInicial=2026-01-02&", r["link"])
+
+    def test_tst_cabecalho(self):
+        for antes in ("A C Ó R D Ã O(6ª Turma)GMACC/kors/hta", "A C Ó R D Ã O7ª TurmaGMAAB/KAB ", "GMLBC/cja/ ", "7ª Turma GMAAB/LP ", "A C Ó R D Ã OSbDI-1GMJRP/rb/JRP "):
+            self.assertEqual(tst._CABECALHO.sub("", antes + "AGRAVO INTERNO. HORAS"), "AGRAVO INTERNO. HORAS")
+        self.assertEqual(tst._CABECALHO.sub("", "AGRAVO DA 7ª Turma. GRATIFICAÇÃO"), "AGRAVO DA 7ª Turma. GRATIFICAÇÃO")
+
+    def test_eproc_cada_tribunal(self):
+        self.assertEqual(trf4.competencia("1ª Turma - CRIMINAL", "Apelação", "TRF6"), ("Criminal",))
+        self.assertNotEqual(trf4.competencia("7ª TURMA ESPECIALIZADA", "Apelação Cível", "TRF2"), ("Criminal",))
+        self.assertEqual(trf4.competencia("7ª Turma", "Apelação"), ("Criminal",))
+
+
+class Coletor(unittest.TestCase):
+    def registro(self, uid, julgado="2025-10-20", processo="Apelação 5000001-02.2025.8.24.0001"):
+        r = dict.fromkeys(base.CAMPOS, "x")
+        return {**r, "uid": uid, "chave": uid, "tribunal": "TJSC", "processo": processo, "julgado": julgado}
+
+    def rodar(self, con, marca, ler, *args):
+        with mock.patch.object(base, "abrir", return_value=con), mock.patch.object(sys, "argv", ["x", *args]), contextlib.redirect_stdout(io.StringIO()):
+            return coletor.rodar("TST", ler, lambda b: (self.registro(b), None), marca=marca, por_ano=True)
+
+    def test_marca_nova_le_tudo_de_novo(self):
+        con, lidas = base.abrir(":memory:"), []
+        ano = str(date.today().year - 1)
+        def ler(ini, fim):
+            lidas.append((ini, fim))
+            return 1, [f"TST-{ini}"]
+        self.assertEqual(self.rodar(con, "tst", ler, "--ano", ano), 4)
+        self.assertEqual((str(min(lidas)[0]), str(max(lidas)[1])), (f"{ano}-01-01", f"{ano}-12-31"))
+        primeira = len(lidas)
+        self.rodar(con, "tst", ler, "--ano", ano)
+        self.assertLess(len(lidas) - primeira, 12)     # só as semanas recentes
+        antes = len(lidas)
+        self.rodar(con, "tst-todos", ler, "--ano", ano)
+        self.assertEqual(len(lidas) - antes, primeira)
+
+    def test_ate_tres_filas_e_volta_a_uma(self):
+        con, agora, maior, trava = base.abrir(":memory:"), [0], [], threading.Lock()
+        def ler(ini, fim):
+            with trava:
+                agora[0] += 1
+                maior.append(agora[0])
+                vez = len(maior)
+            time.sleep(0.004)
+            if vez == 20:
+                coletor.esperar(0)      # um pedido falhou
+            with trava:
+                agora[0] -= 1
+            return 0, []
+        with mock.patch.object(base, "abrir", return_value=con), mock.patch.object(sys, "argv", ["x"]), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(coletor.rodar("TRF2", ler, None, filas=3), 4)
+        self.assertEqual(max(maior), 3)
+        self.assertEqual(max(maior[30:]), 1)
+
+    def test_recusa_para_todas_as_filas(self):
+        con, lidas = base.abrir(":memory:"), []
+        def ler(ini, fim):
+            lidas.append(ini)
+            if len(lidas) == 5:
+                raise coletor.Parar("recusou")
+            if len(lidas) > 5:
+                coletor.esperar(30)     # estava esperando para tentar de novo: para junto
+            return 0, []
+        with mock.patch.object(base, "abrir", return_value=con), mock.patch.object(sys, "argv", ["x"]), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(coletor.rodar("TRF2", ler, None, filas=3), 3)
+        self.assertLess(len(lidas), 9)
+
+    def test_semana_incompleta_nao_conta(self):
+        con = base.abrir(":memory:")
+        self.assertEqual(self.rodar(con, "tst", lambda i, f: (100, [f"TST-{i}"]), "--ano", str(date.today().year - 1)), 0)
+        self.assertEqual(con.execute("SELECT count(*) FROM arquivos").fetchone()[0], 0)
+
+    def test_repetido_do_informativo(self):
+        con = base.abrir(":memory:")
+        for u, j in (("TJSC-1", "2025-10-20"), ("TJSC-2", "2025-11-20")):
+            base.gravar(con, self.registro(u, j))
+        self.assertEqual(repetidos_tjsc.tirar(con, [("Apelação Cível 5000001-02.2025.8.24.0001", "2025-10-20")]), 1)
+        self.assertFalse(base.gravar(con, self.registro("TJSC-1")))
+        self.assertEqual([r[0] for r in con.execute("SELECT uid FROM acordaos")], ["TJSC-2"])
+
+
 class Relator(unittest.TestCase):
     def test_maiusculas(self):
         self.assertEqual(tjsc.nome_relator("JORGE LUIZ  DE BORBA"), "Jorge Luiz de Borba")
         self.assertEqual(tjsc.nome_relator("Silvio Franco"), "Silvio Franco")
+
+class NomeSemPapel(unittest.TestCase):
+    """Nome completo no meio da frase, sem "réu", "vítima" ou "autor" ao lado. Nomes inventados."""
+
+    def test_esconde_pessoa(self):
+        for t in ("pensão por morte instituída por Ozélio Proência da Silva, com efeitos financeiros",
+                  "casamento com Astrolábio Pereira, em 1992",
+                  "Garantia da integridade dos colaboradores premiados caso Fábio Fuzarcato e Adriano Pofinho sejam colocados em liberdade"):
+            r = R.esconder_pessoas(t)
+            self.assertIn("[nome omitido]", r)
+            for n in ("Proência", "Astrolábio", "Fuzarcato", "Pofinho"):
+                self.assertNotIn(n, r)
+
+    def test_mantem_lugar_empresa_julgador_e_autor(self):
+        for t in ("localizado no município de Pedro Teixeira/MG, durante o período",
+                  "ação ajuizada contra Residencial Vale Verde SPE S.A., com pedido",
+                  "embargos opostos por Everaldo Silva Ltda. contra o acórdão",
+                  "transferência do município de Engenheiro Navarro para Montes Claros",
+                  "nos dizeres de Aury Lopes Jr., a medida alternativa",
+                  "situado no Sítio Carvalho, de propriedade do genitor"):
+            self.assertEqual(R.esconder_pessoas(t), t)
+
+    def test_guarda_e_medida_de_protecao_sao_familia(self):
+        for t in ("AGRAVO DE INSTRUMENTO. AÇÃO DE GUARDA. DECISÃO QUE DETERMINOU A VISITAÇÃO ASSISTIDA.",
+                  "APELAÇÃO CÍVEL. AÇÃO DE APLICAÇÃO DE MEDIDAS DE PROTEÇÃO. SENTENÇA DE PROCEDÊNCIA. RECURSO DOS RÉUS."):
+            self.assertEqual(J.materia(t, "Primeira Câmara de Direito Civil", "Apelação", tjsc.competencia("Primeira Câmara de Direito Civil")), "Família e sucessões")
 
 
 if __name__ == "__main__":

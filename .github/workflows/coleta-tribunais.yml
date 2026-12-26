@@ -1,0 +1,32 @@
+name: Coleta dos tribunais
+# Um trabalho por tribunal, com até três pedidos ao mesmo tempo em cada site. Se um falha, volta a um por vez.
+# O TST fica de fora: o site não responde às máquinas do GitHub (tst.py roda em outra máquina). Cada execução continua de onde a
+# anterior parou; depois de completa, só relê as semanas recentes.
+on:
+  schedule: [{ cron: "7 0 * * 1" }]   # domingo, 21h07 em Brasília, antes de o site ser montado
+  workflow_dispatch:
+  push:
+    branches: [claude/cool-goldberg-vafaz7]
+    paths: [.github/workflows/coleta-tribunais.yml]
+permissions:
+  contents: write
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { base: TJSC-novo, coletor: tjsc_novo.py }
+          - { base: TRF4, coletor: trf4.py, anos: por-ano }
+          - { base: TRF2, coletor: trf2.py }
+          - { base: TRF6, coletor: trf6.py }
+    name: ${{ matrix.base }}
+    # nunca há duas coletas do mesmo tribunal ao mesmo tempo: a segunda espera a primeira
+    concurrency: { group: "coleta-${{ matrix.base == 'TRF4' && 'trf4' || matrix.base }}", cancel-in-progress: false }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q testes/test_regras.py
+      - run: coleta/coletar.sh ${{ matrix.base }} ${{ matrix.coletor }} ${{ matrix.anos }}

@@ -55,7 +55,7 @@ Se um tribunal escrever o resultado de um jeito que as regras não entendem, acr
 - Precisa **retomar de onde parou**: cada fatia lida (dia, semana, órgão) vai para a tabela `arquivos` com o total que o site informou. Fatia incompleta não é marcada como lida.
 - Opção `--horas N` para parar antes do limite de 6 horas do GitHub Actions e guardar o que já tem.
 - Comece pelos meses mais novos e venha voltando: assim o site já fica útil antes de terminar.
-- O workflow baixa a base, coleta, roda `coleta/reprocessar.py` e envia. Copie `coleta-trf4.yml`.
+- `coleta/coletar.sh` baixa a base, coleta, roda `coleta/reprocessar.py` e envia. Acrescente o tribunal à lista de `coleta-tribunais.yml`.
 
 ## O que escrever no PR
 

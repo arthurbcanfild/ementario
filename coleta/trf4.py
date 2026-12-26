@@ -1,43 +1,56 @@
-"""Coleta os acórdãos do TRF4 vindos de Santa Catarina na pesquisa pública, com retomada.
+"""Coleta os acórdãos do TRF4 na pesquisa pública, com retomada.
 
-A pesquisa do tribunal é aberta e não usa captcha. O TRF4 inteiro não cabe na hospedagem
-gratuita, por isso entram só os processos de um estado. Vai da semana mais recente para a
-mais antiga; cada semana completa fica anotada, então uma nova execução continua de onde
-parou. As semanas recentes são lidas de novo, porque o tribunal publica com atraso.
+Lê a 4ª Região inteira. São cerca de 160 mil acórdãos por ano; por isso, uma base por ano (TRF4-2026).
 
 O site responde ora de uma cópia do banco, ora de outra, e cada uma põe os acórdãos do mesmo
 dia em ordem diferente: passar de página repete uns e pula outros. Por isso o pedido é dividido
 pelos filtros do próprio site (órgão, relator, classe, assunto) até caber em uma página só.
 
-Faz um pedido por vez. Se o site recusa ou pede verificação, para tudo na hora.
+Lê até três semanas ao mesmo tempo, cada uma com um pedido por vez e pausa. Se o site falha, volta a uma;
+se recusa ou pede verificação, para tudo.
+O laço por semana está em coleta/coletor.py; trf2.py, trf6.py e tjsc_novo.py usam este leitor.
 
-Uso: python3 coleta/trf4.py [--horas 5] [--semana AAAA-MM-DD] [--base arquivo]
+Uso: python3 coleta/trf4.py --ano 2026 [--horas 5] [--semana AAAA-MM-DD] [--base arquivo]
 """
-import argparse
 import html
 import http.cookiejar
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, timedelta
 
 import base
+import coletor
 import regras
 import regras_tj
 import tjsc
 from tjsc import Parar
 
-URL = "https://jurisprudencia.trf4.jus.br/eproc2trf4/externo_controlador.php?acao=jurisprudencia@jurisprudencia/"
+# Tribunais que usam a mesma pesquisa (eproc): endereço e órgãos que só julgam crimes
+FONTES = {
+    "TRF4": ("https://jurisprudencia.trf4.jus.br/eproc2trf4/", r"(?:7|8)ª Turma|4ª Se[çc][ãa]o"),
+    "TRF2": ("https://eproc.trf2.jus.br/eproc/", None),
+    "TRF6": ("https://eproc2g.trf6.jus.br/eproc/", r".*CRIMINAL"),
+    "TJSC": ("https://eprocwebcon.tjsc.jus.br/consulta2g/", None),
+}
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
-ESTADO = "SC"
 PAUSA = 2            # segundos entre uma resposta e o próximo pedido
 POR_PAGINA = 100     # máximo oferecido pelo site
-RELER = 60           # dias: semanas mais novas que isso são lidas de novo a cada execução
 _FORA_CRIMINAL = ("Tributário", "Administrativo", "Previdenciário", "Ambiental", "Consumidor", "Civil", "Empresarial",
                   "Processo civil", "Trabalho", "Família e sucessões")
+
+
+def configurar(sigla):
+    """Escolhe o tribunal que as funções deste arquivo vão ler."""
+    global SIGLA, URL
+    SIGLA, endereco = sigla, FONTES[sigla][0]
+    URL = endereco + "externo_controlador.php?acao=jurisprudencia@jurisprudencia/"
+
+
+configurar("TRF4")
 
 
 def novo_acesso():
@@ -51,7 +64,7 @@ def pedir(acesso, ini, fim, filtros=(), pagina=1):
     corpo = urllib.parse.urlencode([
         ("txtPesquisa", ""), ("rdoCampo", "E"), ("selOrigem[]", "1"), ("selTipoDocumento[]", "1"),
         ("dtDecisaoInicio", i), ("dtDecisaoFim", f), ("hdnDecisaoInicio", i), ("hdnDecisaoFim", f),
-        ("ckbFiltrosig_uf[]", ESTADO), ("selTamanhoPagina", POR_PAGINA), ("hdnPaginaAtual", pagina), *filtros], encoding="cp1252", errors="replace").encode()
+        ("selTamanhoPagina", POR_PAGINA), ("hdnPaginaAtual", pagina), *filtros], encoding="cp1252", errors="replace").encode()
     acao = "listar_resultados" if pagina == 1 else "ajax_paginar_resultado"
     for espera in (15, 60, 240, None):
         try:
@@ -68,7 +81,7 @@ def pedir(acesso, ini, fim, filtros=(), pagina=1):
             erro = e
         if espera is None:
             raise Parar(f"sem resposta após 4 tentativas: {erro}")
-        time.sleep(espera)
+        coletor.esperar(espera, erro)
 
 
 def _limpo(s):
@@ -91,17 +104,20 @@ def _data(s):
     return f"{m[3]}-{m[2]}-{m[1]}" if m else None
 
 
-def competencia(orgao, classe):
-    """4ª Seção, 7ª e 8ª Turmas julgam crimes; as outras, não."""
-    if re.match(r"(?:7|8)ª Turma|4ª Se[çc][ãa]o", orgao) or re.search(r"(?i)criminal|penal|habeas corpus|em sentido estrito", classe):
+def competencia(orgao, classe, sigla="TRF4"):
+    """No TRF4, 4ª Seção, 7ª e 8ª Turmas julgam crimes. Onde a turma julga de tudo, a classe decide."""
+    if sigla == "TJSC":
+        return tjsc.competencia(orgao)
+    crime = FONTES[sigla][1]
+    if crime and re.match(crime, orgao) or re.search(r"(?i)criminal|penal|habeas corpus|em sentido estrito", classe):
         return ("Criminal",)
     return _FORA_CRIMINAL
 
 
-def classificar(ementa, decisao, orgao, classe):
+def classificar(ementa, decisao, orgao, classe, sigla="TRF4"):
     """(matéria, resultado). Aqui a pesquisa traz a decisão em separado, mais segura que a ementa."""
     r = regras.resultado(decisao) if decisao else "nao_identificado"
-    return (regras_tj.materia(ementa, orgao, classe, competencia(orgao, classe)),
+    return (regras_tj.materia(ementa, orgao, classe, competencia(orgao, classe, sigla)),
             r if r != "nao_identificado" else regras_tj.resultado(ementa))
 
 
@@ -111,23 +127,21 @@ def converter(bloco):
     numero = re.search(r"\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}", _campo(bloco, "PROCESSO"))
     ementa, decisao = _inteiro(bloco, "EMENTA"), _inteiro(bloco, "DECIS[ÃA]O")
     julgado = _data(_campo(bloco, "DATA DO JULGAMENTO"))
-    if re.search(r"(?i)segredo de justi[çc]a", ementa[:200]):
-        return None, "segredo"
     if not ident or not numero or not julgado or len(ementa) < 30:
         return None, "sem dados"
     m = re.search(r'numero-processo">.*?<span>(.*?)</span>', bloco, re.S)
     classe = re.sub(r"^\S+ - ", "", _limpo(m[1])) if m else ""
-    classe = re.sub(r"\s*\((?:Se[çc][ãa]o|Turma|Corte Especial|Presid[êe]ncia|Vice-Presid[êe]ncia)\)$", "", classe)
+    classe = re.sub(r"\s*\((?:Se[çc][ãa]o|Turma|Corte Especial|Presid[êe]ncia|Vice-Presid[êe]ncia|Grupo[^)]*|[ÓO]rg[ãa]o Especial|C[âa]mara[^)]*)\)$", "", classe)
     orgao = _campo(bloco, "ÓRGÃO JULGADOR")
     relator = tjsc.nome_relator(_campo(bloco, "RELATORA? PARA AC[ÓO]RD[ÃA]O") or _campo(bloco, r"RELATORA?(?! PARA)"))
     regras.registrar_julgadores([relator])
     processo = f"{classe} {numero[0]}".strip()
     decisao = regras.esconder_na_decisao(resumir(decisao)) if decisao else None
-    materia, resultado = classificar(ementa, decisao, orgao, classe)
-    return dict(uid="TRF4-" + ident[1], chave=base.chave("TRF4", processo, julgado, ementa), tribunal="TRF4", processo=processo,
+    materia, resultado = classificar(ementa, decisao, orgao, classe, SIGLA)
+    return dict(uid=f"{SIGLA}-{ident[1]}", chave=base.chave(SIGLA, processo, julgado, ementa), tribunal=SIGLA, processo=processo,
                 classe=classe, orgao=orgao, relator=relator, julgado=julgado, publicado=_data(_campo(bloco, "DATA DA PUBLICAÇÃO")),
                 ementa=regras_tj.esconder(regras.sem_rotulo(ementa)), decisao=decisao, materia=materia, resultado=resultado,
-                link=f"{URL}download_inteiro_teor&id_jurisprudencia={ident[1]}", fonte="TRF4 pesquisa pública"), None
+                link=f"{URL}download_inteiro_teor&id_jurisprudencia={ident[1]}", fonte=f"{SIGLA} pesquisa pública"), None
 
 
 def resumir(decisao):
@@ -208,62 +222,18 @@ def ler_semana(acesso, ini, fim):
     return total, list(itens.values())
 
 
-def gravar_semana(con, ini, total, itens):
-    motivos, gravados = {}, 0
-    for b in itens:
-        reg, motivo = converter(b)
-        if reg and base.gravar(con, reg):
-            gravados += 1
-        else:
-            motivos[motivo or "repetido"] = motivos.get(motivo or "repetido", 0) + 1
-    chave, faltam = f"trf4/{ini}", total - len(itens)
-    if faltam > max(3, total * 0.01):
-        motivos["não vieram"] = faltam  # a semana não conta como lida: a próxima execução tenta de novo
-        con.execute("DELETE FROM arquivos WHERE chave=?", (chave,))
-    else:
-        if faltam > 0:
-            motivos["não veio na pesquisa"] = faltam
-        con.execute("INSERT OR REPLACE INTO arquivos(chave,versao,lidos) VALUES(?,?,?)", (chave, base.versao(str(total)), total))
-    con.execute("DELETE FROM fora WHERE chave=?", (chave,))
-    con.executemany("INSERT INTO fora VALUES(?,?,?)", [(chave, m, q) for m, q in motivos.items()])
-    con.commit()
-    print(ini, total, gravados, motivos or "", flush=True)
-    return gravados
+def main(sigla="TRF4", **opcoes):
+    configurar(sigla)
+    fila = threading.local()      # cada fila tem a própria sessão no site
 
+    def semana(ini, fim):
+        if not hasattr(fila, "acesso"):
+            fila.acesso = novo_acesso()
+        return ler_semana(fila.acesso, ini, fim)
 
-def main():
-    a = argparse.ArgumentParser()
-    a.add_argument("--horas", type=float, default=5)
-    a.add_argument("--semana", help="lê só a semana deste dia")
-    a.add_argument("--base", default="dados/bases/TRF4.sqlite")
-    a = a.parse_args()
-    con = base.abrir(a.base)
-    con.execute("CREATE TABLE IF NOT EXISTS fora(chave TEXT, motivo TEXT, n INT, PRIMARY KEY(chave, motivo))")
-    regras.registrar_julgadores(r[0] for r in con.execute("SELECT DISTINCT relator FROM acordaos"))
-    feitos = {r[0] for r in con.execute("SELECT chave FROM arquivos")}
-    hoje, corte = date.today(), date.fromisoformat(base.corte())
-    dia = date.fromisoformat(a.semana) if a.semana else hoje
-    seg = dia - timedelta(dia.weekday())  # semanas de segunda a domingo
-    fim, acesso, aviso, completo = time.time() + a.horas * 3600, novo_acesso(), None, False
-    try:
-        while True:
-            if seg + timedelta(6) < corte:
-                completo = not con.execute("SELECT 1 FROM fora WHERE motivo='não vieram'").fetchone()
-                break
-            if time.time() > fim:
-                break
-            if a.semana or f"trf4/{seg}" not in feitos or (hoje - seg).days < RELER:
-                gravar_semana(con, seg, *ler_semana(acesso, max(seg, corte), min(seg + timedelta(6), hoje)))
-            if a.semana:
-                break
-            seg -= timedelta(7)
-    except Parar as e:
-        con.rollback()
-        aviso = str(e)
-    n = con.execute("SELECT count(*) FROM acordaos").fetchone()[0]
-    print(f"TRF4: {n} acórdãos na base, até {seg}." + (f" PAROU: {aviso}" if aviso else ""))
-    return 3 if aviso else 4 if completo else 0  # 3: o site pediu para parar; 4: chegou ao fim
+    opcoes.setdefault("filas", 3)
+    return coletor.rodar(opcoes.pop("arquivo", sigla), semana, converter, **opcoes)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(marca="trf4-todos", por_ano=True))
