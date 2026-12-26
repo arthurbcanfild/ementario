@@ -913,5 +913,16 @@ class NomeSemPapel(unittest.TestCase):
             self.assertEqual(R.esconder_pessoas(t), t)
 
 
+class IndicesDaCalculadora(unittest.TestCase):
+    def test_arrumar(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "indexador"))
+        from indices import arrumar
+        linha = lambda mes, v: {"data": "01/" + mes, "valor": v}
+        self.assertEqual(arrumar("LEGAL", [linha("07/2024", "1"), linha("08/2024", "0.5"), linha("09/2024", "0.6")]), {"de": "2024-08", "taxas": [0.5, 0.6]})
+        for ruim in ([], [linha("09/2024", "1")], [linha("08/2024", "1"), linha("10/2024", "1")], [linha("08/2024", "1"), linha("08/2024", "1")], [linha("08/2024", "80")]):
+            with self.assertRaises(ValueError):
+                arrumar("LEGAL", ruim)
+
+
 if __name__ == "__main__":
     unittest.main()
