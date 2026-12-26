@@ -72,6 +72,20 @@ def ler(ini, fim, orgaos, itens):
     return total, itens
 
 
+# "A C Ó R D Ã O(6ª Turma)GMACC/kors/hta": o cabeçalho do documento, grudado no começo de algumas ementas
+_CABECALHO = re.compile(r"^(?:A\s?C\s?[ÓO]\s?R\s?D\s?[ÃA]\s?O\s*)?(?:\(?(?:\d+ª\s*Turma|S[Bb]?DI-?\s?[12I]+|SDC|[ÓO]rg[ãa]o Especial|Tribunal Pleno)\)?\s*)?"
+                        r"G[MD][A-Z]{1,6}(?:/(?:[a-z]{1,6}|[A-Za-z]{1,6}(?=[\s/])))+/?\s*")
+
+
+def link(numero, julgado):
+    """A pesquisa do site já com o número e o dia do julgamento. O site não tem endereço por acórdão."""
+    m = re.fullmatch(r"(\d{1,7})-(\d\d)\.(\d{4})\.\d\.(\d\d)\.(\d{4})", numero)
+    if not m:
+        return "https://jurisprudencia.tst.jus.br/"
+    return ("https://jurisprudencia.tst.jus.br/?tipoJuris=ACORDAO&orgao=TST&pesquisar=1&numProc={}&digProc={}&anoProc={}&numTribunal={}&numVara={}".format(*m.groups())
+            + f"&julgamentoInicial={julgado}&julgamentoFinal={julgado}")
+
+
 def converter(r):
     """Devolve (registro, motivo): sem registro, o motivo diz por que ficou de fora."""
     ementa, julgado, num = regras.juntar(r.get("ementa") or ""), r.get("dtaJulgamento"), r.get("numFormatado") or ""
@@ -87,8 +101,8 @@ def converter(r):
     materia, resultado = superiores.classificar(ementa, decisao, orgao, classe, "TST")
     return dict(uid="TST-" + r["id"], chave=base.chave("TST", processo, julgado, ementa), tribunal="TST", processo=processo,
                 classe=classe, orgao=orgao, relator=relator, julgado=julgado, publicado=r.get("dtaPublicacao"),
-                ementa=regras_tj.esconder(regras.sem_rotulo(ementa)), decisao=decisao, materia=materia, resultado=resultado,
-                link=f"https://jurisprudencia.tst.jus.br/#{r['id']}", fonte="TST pesquisa pública"), None
+                ementa=regras_tj.esconder(regras.sem_rotulo(_CABECALHO.sub("", ementa))), decisao=decisao, materia=materia, resultado=resultado,
+                link=link(numero, julgado), fonte="TST pesquisa pública"), None
 
 
 if __name__ == "__main__":

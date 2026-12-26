@@ -229,6 +229,12 @@ class Superiores(unittest.TestCase):
                               "dispositivo": ", por unanimidade, negar provimento ao agravo. Brasília, 2 de janeiro de 2026. MORGANA DE ALMEIDA Ministra Relatora"})
         self.assertEqual((r["processo"], r["resultado"], r["decisao"]), ("Ag-ROT 0000001-02.2025.5.12.0000", "negou", "por unanimidade, negar provimento ao agravo."))
         self.assertNotIn("11122233344", str(r))
+        self.assertIn("&numProc=0000001&digProc=02&anoProc=2025&numTribunal=12&numVara=0000&julgamentoInicial=2026-01-02&", r["link"])
+
+    def test_tst_cabecalho(self):
+        for antes in ("A C Ó R D Ã O(6ª Turma)GMACC/kors/hta", "A C Ó R D Ã O7ª TurmaGMAAB/KAB ", "GMLBC/cja/ ", "7ª Turma GMAAB/LP ", "A C Ó R D Ã OSbDI-1GMJRP/rb/JRP "):
+            self.assertEqual(tst._CABECALHO.sub("", antes + "AGRAVO INTERNO. HORAS"), "AGRAVO INTERNO. HORAS")
+        self.assertEqual(tst._CABECALHO.sub("", "AGRAVO DA 7ª Turma. GRATIFICAÇÃO"), "AGRAVO DA 7ª Turma. GRATIFICAÇÃO")
 
     def test_eproc_cada_tribunal(self):
         self.assertEqual(trf4.competencia("1ª Turma - CRIMINAL", "Apelação", "TRF6"), ("Criminal",))
