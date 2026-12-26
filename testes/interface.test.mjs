@@ -75,7 +75,7 @@ test("comparação entre tribunais: soma certo e só compara quem recorreu com c
   assert.deepEqual(c.TJSC.placar, { negou: 60, aceitou: 90 }); assert.deepEqual(quemComparar(c), ["defesa"]);
   const h = semHtml(quadroTribunais({ ...CUBO, texto: { tribunais: { STJ: "Diz isto.", TJSC: "Diz <b>aquilo</b>.", relacao: "parte", comparacao: "Diferem no prazo." } } }, (t) => t.replaceAll("<", "&#60;")));
   assert.ok(h.indexOf("STJ e TJSC lado a lado") === 0 && h.includes("Diferem em um ponto") && h.includes("60% dos recursos") && h.includes("Defesa40%de 100") && h.includes("Defesa10%de 100"));
-  assert.ok(h.includes("feitos por IA")); assert.ok(!h.includes("Ministério Público"));
+  assert.ok(!/feitos? por IA/.test(h)); assert.ok(!h.includes("Ministério Público"));
 });
 test("comparação entre tribunais: não aparece com um tribunal só e avisa quando a base é pequena", () => {
   assert.equal(quadroTribunais({ dim: { ...CUBO.dim, tribunal: ["STJ"] }, cubo: [[0, 0, 0, 0, 0, 0, 50]] }, String), "");
@@ -99,7 +99,7 @@ test("outros estados: STJ e TJSC seguem lado a lado, e os demais ficam guardados
 test("outros estados com resumo: mostra se a regra é a do TJSC, o texto e quantos foram lidos", () => {
   const dim = { ...CUBO.dim, tribunal: [...CUBO.dim.tribunal, "TJDFT"] }, cubo = [...CUBO.cubo, [2, 0, 0, 0, 0, 0, 100]], ver = (e) => semHtml(quadroTribunais({ dim, cubo, texto: { estados: { TJDFT: e } } }, String));
   const p = ver({ texto: "Decide assim.", relacao: "parte", comparacao: "Exige mais prova.", lidos: 14 });
-  assert.ok(p.includes("Ver outros estados: TJDFT TJDFT difere do TJSC") && p.includes("Difere em um ponto do TJSC. Exige mais prova.") && p.includes("Decide assim.") && p.includes("Resumo feito por IA, ainda não conferido por uma pessoa. Leitura de 14 acórdãos do TJDFT."));
+  assert.ok(p.includes("Ver outros estados: TJDFT TJDFT difere do TJSC") && p.includes("Difere em um ponto do TJSC. Exige mais prova.") && p.includes("Decide assim.") && p.includes("Leitura de 14 acórdãos do TJDFT.") && !p.includes("IA"));
   const i = ver({ texto: "Decide assim.", relacao: "igual", lidos: 14 }); assert.ok(i.includes("Mesma regra do TJSC.") && !i.includes("difere do TJSC") && !i.includes("Ainda sem resumo"));
 });
 test("filtro dos temas em que os tribunais diferem", () => {
