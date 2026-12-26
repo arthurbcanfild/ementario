@@ -37,3 +37,9 @@ test("plugin: decisão pelo número confere o número inteiro; tema e página si
   const p = await r(new Request("https://x/pesquisa?q=%3Cscript%3E&tribunal=TJSC")), h = await p.text(); assert.equal(p.status, 200); assert.doesNotMatch(h, /<script>|<b>RECURSO/); assert.match(h, /Fulana Relatora/);
   assert.equal((await r(new Request("https://x/api/index?rota=mcp"))).status, 405); assert.match(await (await r(new Request("https://x/"))).text(), /https:\/\/x\/mcp/); assert.equal((await r(new Request("https://x/nada"))).status, 404);
 });
+test("plugin do Claude: arquivos apontam uns para os outros e para o servidor", () => {
+  const ler = (f) => JSON.parse(fs.readFileSync(f, "utf8")), [p] = ler(".claude-plugin/marketplace.json").plugins, pasta = p.source;
+  assert.equal(ler(`${pasta}/.claude-plugin/plugin.json`).name, p.name); assert.match(ler(`${pasta}/.mcp.json`).mcpServers.ementario.url, /^https:\/\/[\w.-]+\/mcp$/);
+  const skill = fs.readFileSync(`${pasta}/skills/pesquisar-jurisprudencia/SKILL.md`, "utf8"); for (const f of FERRAMENTAS) assert.ok(skill.includes(f.name), f.name); assert.match(skill, /^---\nname: pesquisar-jurisprudencia\ndescription: .{50,1024}\n---/);
+  assert.equal(ler("vercel.json").rewrites[0].source, "/");
+});
