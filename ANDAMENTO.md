@@ -148,7 +148,7 @@ Testes feitos em 26/12/2026.
 |---|---|
 | TRF4 | Em coleta desde 26/12/2026 (`coleta/trf4.py`), inteiro (Santa Catarina, Paraná e Rio Grande do Sul): cerca de 160 mil acórdãos por ano, uma base por ano (`TRF4-2026`). A pesquisa é aberta, sem captcha nem `robots.txt`, com ementa completa e link oficial. |
 | TJSC depois de 08/10/2025 | Em coleta desde 26/12/2026 (`coleta/tjsc_novo.py`). A pesquisa nova respondeu sem captcha: 210.999 acórdãos de 09/10/2025 em diante, com ementa, decisão e link oficial. Ela não marca processo em segredo; família e crimes sexuais entram, com os nomes escondidos, por decisão do dono do projeto. |
-| TST | Em coleta (`coleta/tst.py`), inteiro: 742.636 acórdãos em cinco anos, uma base por ano (`TST-2026`). O `robots.txt` do site pede que robôs não entrem; a coleta foi decidida pelo dono do projeto. |
+| TST | Coletado em 26/12/2026 (`coleta/tst.py`): 742.256 de 742.636 acórdãos em cinco anos, uma base por ano (`TST-2026`). Os arquivos ainda não estão na release: os que estão lá (791 bytes) são vazios. O site não responde às máquinas do GitHub, então a coleta semanal não o atualiza. O `robots.txt` do site pede que robôs não entrem; a coleta foi decidida pelo dono do projeto. |
 | TRF2 | Publicado em 26/12/2026 (`coleta/trf2.py`), inteiro: 338.179 de 338.210 acórdãos (Rio de Janeiro 296.615, Espírito Santo 41.595). Mesma pesquisa do TRF4. |
 | TRF6 (Minas Gerais) | Publicado em 26/12/2026 (`coleta/trf6.py`): 126.287 de 126.299, quase tudo de 2025 em diante. Mesma pesquisa do TRF4. |
 | TRF3 | A página abre pelo trawl, mas a pesquisa devolveu zero resultado para qualquer busca em 26/12/2026. Tentar de novo. |
