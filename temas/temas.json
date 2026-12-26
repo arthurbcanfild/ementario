@@ -4,6 +4,7 @@
   "titulo": "Furto e princípio da insignificância",
   "area": "Criminal",
   "pergunta": "Um furto de pequeno valor pode deixar de ser crime por insignificância?",
+  "apelidos": "bagatela, art. 155, valor pequeno",
   "pesquisa": "furto \"princípio da insignificância\"",
   "filtros": {
    "materia": [
@@ -15,10 +16,6 @@
   "lados": {
    "favor": "Aplicaram a insignificância",
    "contra": "Não aplicaram a insignificância"
-  },
-  "deduz": {
-   "defesa": "(?:insignificancia|bagatela|atipicidade material)[^a-z]{1,4}(?:[a-z ]{0,30}[^a-z]{1,3})?(?:inaplicabilidade|inaplicavel|impossibilidade|nao aplicacao|nao incidencia|nao reconhecimento|nao cabimento|inviabilidade|descabimento|afastamento|ausencia dos requisitos)|(?:inaplicabilidade|impossibilidade de (?:aplicacao|incidencia|reconhecimento)|nao aplicacao|nao incidencia|inviabilidade) d[oa] (?:aplicacao d[oa] )?(?:principio da )?(?:insignificancia|bagatela)",
-   "mp": "insignificancia\\. (?:aplicabilidade|possibilidade|incidencia|aplicacao)\\.|absolvicao mantida|atipicidade material reconhecida"
   },
   "recortes": [
    {
@@ -61,7 +58,8 @@
   "slug": "trafico-privilegiado",
   "titulo": "Tráfico privilegiado",
   "area": "Criminal",
-  "pergunta": "Quando a pena do tráfico pode ser reduzida pelo § 4º do art. 33?",
+  "pergunta": "Quando a pena do tráfico diminui para quem é primário e não vive do crime?",
+  "apelidos": "art. 33, § 4º, lei de drogas, minorante, redutor, causa de diminuição",
   "pesquisa": "tráfico privilegiado",
   "filtros": {
    "materia": [
@@ -73,10 +71,6 @@
   "lados": {
    "favor": "Aplicaram ou ampliaram a redução",
    "contra": "Negaram ou limitaram a redução"
-  },
-  "deduz": {
-   "defesa": "(?:privilegiad[oa]|minorante|33, ?§ ?4[^a-z]{0,6}(?:da lei n?[^a-z]{0,20})?)[^a-z]{1,4}(?:[a-z ]{0,30}[^a-z]{1,3})?(?:inaplicabilidade|inaplicavel|impossibilidade|nao aplicacao|nao incidencia|nao reconhecimento|nao cabimento|inviabilidade|descabimento|afastamento|afastad[oa])|dedicacao (?:do (?:agravante|reu|paciente) )?a(?:s)? atividades? criminosas?",
-   "mp": "minorante\\. (?:aplicabilidade|possibilidade|incidencia|aplicacao)\\."
   },
   "recortes": [
    {
@@ -127,6 +121,7 @@
   "titulo": "Prisão preventiva e garantia da ordem pública",
   "area": "Criminal",
   "pergunta": "O que justifica manter alguém preso antes da condenação?",
+  "apelidos": "art. 312, liberdade provisória, soltura, habeas corpus",
   "pesquisa": "prisão preventiva garantia da ordem pública",
   "filtros": {
    "materia": [
@@ -137,10 +132,6 @@
   "lados": {
    "favor": "Soltaram ou trocaram por medidas mais leves",
    "contra": "Mantiveram a prisão"
-  },
-  "deduz": {
-   "defesa": "constrangimento ilegal (?:nao |inexistente)|ausencia de constrangimento|prisao preventiva\\. fundamentacao idonea|custodia (?:devidamente )?fundamentada|segregacao (?:cautelar )?(?:devidamente )?fundamentada",
-   "mp": "fundamentacao inidonea|revogacao (?:da prisao )?mantida"
   },
   "recortes": [
    {
@@ -179,6 +170,7 @@
   "titulo": "Entrada da polícia em casa sem mandado",
   "area": "Criminal",
   "pergunta": "Quando a polícia pode entrar numa casa sem ordem do juiz?",
+  "apelidos": "invasão de domicílio, violação de domicílio, fundadas razões, flagrante, prova ilícita",
   "pesquisa": "busca domiciliar sem mandado fundadas razões",
   "filtros": {
    "materia": [
@@ -189,10 +181,6 @@
   "lados": {
    "favor": "Anularam a prova",
    "contra": "Validaram a entrada"
-  },
-  "deduz": {
-   "defesa": "(?:domicil|residencia)[^.]{0,60}\\. (?:nao ocorrencia|inocorrencia|inexistencia|legalidade|licitude|validade|fundadas razoes (?:demonstradas|configuradas|evidenciadas|presentes))|existencia de fundadas razoes|justa causa (?:configurada|demonstrada|evidenciada)",
-   "mp": "ausencia de (?:fundadas razoes|justa causa)|ilicitude das provas|nulidade (?:reconhecida|configurada)|ilegalidade (?:reconhecida|configurada)"
   },
   "recortes": [
    {
@@ -240,6 +228,7 @@
   "titulo": "Busca pessoal e abordagem policial",
   "area": "Criminal",
   "pergunta": "O que a polícia precisa ter para revistar alguém na rua?",
+  "apelidos": "revista, fundada suspeita, art. 244, prova ilícita, baculejo",
   "pesquisa": "busca pessoal fundada suspeita",
   "filtros": {
    "materia": [
@@ -250,10 +239,6 @@
   "lados": {
    "favor": "Anularam a busca",
    "contra": "Validaram a busca"
-  },
-  "deduz": {
-   "defesa": "fundada suspeita (?:configurada|demonstrada|evidenciada|presente|caracterizada)|(?:licitude|legalidade|validade) d[ao]|existencia de fundada suspeita|presenca de fundada suspeita|nulidade (?:nao|inexist|afastada)",
-   "mp": "ausencia de fundada suspeita|ilicitude das provas|absolvicao mantida"
   },
   "recortes": [
    {
@@ -307,6 +292,7 @@
   "titulo": "Reconhecimento de suspeito por foto ou pessoalmente",
   "area": "Criminal",
   "pergunta": "O reconhecimento feito sem as regras da lei serve para condenar?",
+  "apelidos": "reconhecimento fotográfico, art. 226, roubo",
   "pesquisa": "reconhecimento fotográfico art. 226 do CPP",
   "filtros": {
    "materia": [
@@ -317,10 +303,6 @@
   "lados": {
    "favor": "Invalidaram o reconhecimento",
    "contra": "Mantiveram a condenação ou a prisão"
-  },
-  "deduz": {
-   "defesa": "existencia de outr[ao]s (?:provas|elementos)|outras provas|provas? independentes?|nulidade (?:nao|inexist|afastada)",
-   "mp": "absolvicao mantida|insuficiencia (?:de provas|probatoria)"
   },
   "recortes": [
    {
@@ -364,10 +346,204 @@
   }
  },
  {
+  "slug": "progressao-de-regime",
+  "titulo": "Progressão de regime e exame criminológico",
+  "area": "Criminal",
+  "pergunta": "O que o juiz olha para passar o preso para um regime mais leve?",
+  "apelidos": "semiaberto, aberto, bom comportamento, falta grave, exame criminológico, execução penal, saída",
+  "pesquisa": "progressão de regime exame criminológico requisito subjetivo",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "progress|criminologic",
+  "noTexto": "subjetiv|criminologic|merito",
+  "lados": {
+   "favor": "Deram ou facilitaram a progressão",
+   "contra": "Negaram ou dificultaram a progressão"
+  },
+  "recortes": [
+   {
+    "nome": "Exame criminológico exigido",
+    "regra": "exame criminologico"
+   },
+   {
+    "nome": "Lei de 2024 (exame obrigatório)",
+    "regra": "14\\.843"
+   },
+   {
+    "nome": "Resultado do exame",
+    "regra": "(?:exame|parecer|laudo|relatorio)[^.;]{0,60}(?:desfavorav|favorav|negativ|contrari|inconclus)"
+   },
+   {
+    "nome": "Faltas graves",
+    "regra": "faltas? (?:grave|disciplinar)"
+   },
+   {
+    "nome": "Só a gravidade do crime",
+    "regra": "gravidade abstrata|longa pena|longevidade|gravidade d[oe]s? (?:delito|crime)"
+   },
+   {
+    "nome": "Crime sexual ou hediondo",
+    "regra": "hediond|estupro|sexua"
+   }
+  ],
+  "sumulas": [
+   439,
+   534
+  ],
+  "temas": [
+   709,
+   1165
+  ],
+  "vigiar": "exame criminologico|requisito subjetivo[^.]{0,80}progressao",
+  "stf": {
+   "RG": [
+    1408
+   ],
+   "SV": [
+    26
+   ]
+  },
+  "tambem": [
+   "progressão de regime falta grave requisito subjetivo",
+   "exame criminológico Lei 14.843/2024",
+   "progressão de regime exame criminológico desfavorável",
+   "exame criminológico fundamentação gravidade abstrata",
+   "progressão de regime bom comportamento carcerário"
+  ]
+ },
+ {
+  "slug": "acordo-de-nao-persecucao-penal",
+  "titulo": "Acordo para não ser processado (ANPP)",
+  "area": "Criminal",
+  "pergunta": "Quem pode fazer acordo com o Ministério Público em vez de responder ao processo?",
+  "apelidos": "ANPP, art. 28-A, confissão, recusa do promotor, processo antigo, retroatividade, direito ao acordo",
+  "pesquisa": "acordo de não persecução penal",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "nao[ -]persecucao|\\banpp\\b|28-a",
+  "lados": {
+   "favor": "Abriram caminho para o acordo",
+   "contra": "Negaram o acordo"
+  },
+  "recortes": [
+   {
+    "nome": "Processo antigo (retroatividade)",
+    "regra": "retroativ|(?:antes|anterior)[^.;]{0,40}13\\.964|185\\.?913|transit(?:o|ad)"
+   },
+   {
+    "nome": "Recusa do Ministério Público",
+    "regra": "(?:recus|negativa|nao oferec|discricionari|faculdade)[a-z]*"
+   },
+   {
+    "nome": "Confissão",
+    "regra": "confiss"
+   },
+   {
+    "nome": "Crime repetido ou habitual",
+    "regra": "habitual|reitera|reincid|profissional"
+   },
+   {
+    "nome": "Tráfico",
+    "regra": "trafic"
+   },
+   {
+    "nome": "Pedido de revisão ao órgão superior",
+    "regra": "orgao superior|28-a, ?§ ?14|camara de coordenacao|procurador[- ]geral|remessa"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1098,
+   1303
+  ],
+  "vigiar": "nao persecucao",
+  "tambem": [
+   "acordo de não persecução penal recusa Ministério Público fundamentação",
+   "acordo de não persecução penal retroatividade",
+   "ANPP direito subjetivo",
+   "ANPP confissão",
+   "ANPP conduta criminosa habitual",
+   "acordo de não persecução penal remessa órgão superior"
+  ]
+ },
+ {
+  "slug": "tribunal-do-juri-pronuncia",
+  "titulo": "Quando o réu vai a júri popular",
+  "area": "Criminal",
+  "pergunta": "Que provas bastam para mandar alguém a júri popular?",
+  "apelidos": "pronúncia, homicídio, tentativa, impronúncia, ouvir dizer, dúvida, qualificadora, in dubio pro societate",
+  "pesquisa": "pronúncia indícios suficientes de autoria",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "pronuncia|sumario da culpa",
+  "noTexto": "\\bjuri\\b|jurados|413|pronuncia",
+  "foraDoTitulo": "execucao provisoria|excesso de prazo",
+  "lados": {
+   "favor": "Livraram do júri ou reduziram a acusação",
+   "contra": "Mandaram ou mantiveram no júri"
+  },
+  "recortes": [
+   {
+    "nome": "Prova só do inquérito",
+    "regra": "inquisitori|inquerito|155 do|extrajudicia"
+   },
+   {
+    "nome": "Testemunha que só ouviu dizer",
+    "regra": "ouvir dizer|hearsay|testemunh[a-z]* indiret"
+   },
+   {
+    "nome": "Qualificadoras",
+    "regra": "qualificadora"
+   },
+   {
+    "nome": "Dúvida leva ao júri?",
+    "regra": "in dubio pro (?:societate|reo)|standard"
+   },
+   {
+    "nome": "Dolo eventual e trânsito",
+    "regra": "dolo eventual|embriag|transito|velocidade"
+   },
+   {
+    "nome": "Legítima defesa ou desclassificação",
+    "regra": "legitima defesa|desclassifica|animus necandi|intencao de matar|excludente"
+   }
+  ],
+  "sumulas": [
+   191
+  ],
+  "temas": [
+   1260
+  ],
+  "vigiar": "\\bpronuncia\\b[^.]{0,120}(?:inquerito|juri|indicios|testemunh)|despronuncia|impronuncia",
+  "stf": {
+   "RG": [
+    1392
+   ]
+  },
+  "tambem": [
+   "pronúncia testemunho de ouvir dizer",
+   "pronúncia elementos exclusivos do inquérito",
+   "despronúncia ausência de indícios",
+   "pronúncia exclusão de qualificadoras",
+   "pronúncia desclassificação dolo eventual",
+   "impronúncia homicídio in dubio pro societate"
+  ]
+ },
+ {
   "slug": "prisao-civil-alimentos",
   "titulo": "Prisão por dívida de pensão alimentícia",
   "area": "Família e sucessões",
   "pergunta": "Quem deve pensão pode ser preso em quais casos?",
+  "apelidos": "execução de alimentos, devedor, art. 528",
   "pesquisa": "prisão civil alimentos",
   "filtros": {
    "materia": [
@@ -430,6 +606,7 @@
   "titulo": "Partilha de bens no divórcio e na união estável",
   "area": "Família e sucessões",
   "pergunta": "O que entra na divisão dos bens do casal?",
+  "apelidos": "separação, meação, regime de bens, comunhão parcial",
   "pesquisa": "partilha de bens divórcio união estável",
   "filtros": {
    "materia": [
@@ -503,6 +680,7 @@
   "titulo": "Reconhecimento de união estável",
   "area": "Família e sucessões",
   "pergunta": "O que prova que o casal vivia em união estável?",
+  "apelidos": "companheiro, companheira, convivência, namoro",
   "pesquisa": "reconhecimento de união estável",
   "filtros": {
    "materia": [
@@ -572,6 +750,7 @@
   "titulo": "Reconhecimento e contestação de paternidade",
   "area": "Família e sucessões",
   "pergunta": "Quando a paternidade é reconhecida ou desfeita?",
+  "apelidos": "filiação, pai, negatória, exame de DNA, socioafetiva",
   "pesquisa": "investigação de paternidade",
   "filtros": {
    "materia": [
@@ -644,6 +823,7 @@
   "titulo": "Plano de saúde que nega tratamento",
   "area": "Consumidor",
   "pergunta": "O plano pode recusar o tratamento que o médico pediu?",
+  "apelidos": "convênio, ANS, negativa de cobertura, cirurgia, autismo, home care",
   "pesquisa": "plano de saúde negativa de cobertura tratamento",
   "filtros": {
    "materia": [
@@ -740,6 +920,7 @@
   "titulo": "Aumento da mensalidade do plano de saúde",
   "area": "Consumidor",
   "pergunta": "Quando o aumento do plano de saúde é abusivo?",
+  "apelidos": "convênio, ANS, faixa etária, sinistralidade, preço",
   "pesquisa": "plano de saúde reajuste mensalidade faixa etária",
   "noTitulo": "reajuste|faixa etaria|mensalidade|sinistralidade",
   "noTexto": "planos? (?:de|e|privado de assistencia a) saude|seguro.saude|saude suplementar",
@@ -811,6 +992,7 @@
   "titulo": "Golpes e fraudes bancárias",
   "area": "Consumidor",
   "pergunta": "O banco tem que devolver o dinheiro de quem caiu em golpe?",
+  "apelidos": "pix, boleto falso, falsa central, motoboy, estelionato, consignado, empréstimo",
   "pesquisa": "fraude bancária golpe responsabilidade da instituição financeira",
   "noTitulo": "fraude|golpe|fortuito|estelionato|fraudulent|transac(?:ao|oes)|operac(?:ao|oes) bancari|nao contratad|nao reconhecid",
   "noTexto": "banc|instituicao financeira|instituicoes financeiras",
@@ -883,6 +1065,7 @@
   "titulo": "Atraso na entrega de imóvel na planta",
   "area": "Consumidor",
   "pergunta": "O que o comprador recebe quando a construtora atrasa?",
+  "apelidos": "construtora, incorporadora, apartamento, lucros cessantes, promessa de compra e venda",
   "pesquisa": "atraso na entrega de imóvel promessa de compra e venda",
   "noTitulo": "atraso|mora da (?:construtora|vendedora|promitente)|inadimplemento",
   "noTexto": "(?:entrega|conclusao)[^.;]{0,40}(?:imove|obra|unidade|chaves|empreendimento|lote|apartamento)",
@@ -947,10 +1130,777 @@
   ]
  },
  {
+  "slug": "juros-abusivos",
+  "titulo": "Juros abusivos em empréstimo",
+  "area": "Consumidor",
+  "pergunta": "Quando os juros de um empréstimo são altos demais e o juiz manda baixar?",
+  "apelidos": "taxa média de mercado, revisional, cheque especial, financiamento, crefisa, agiotagem, Banco Central",
+  "pesquisa": "juros remuneratórios abusividade taxa média de mercado",
+  "noTitulo": "juros remuneratorios|taxa media",
+  "noTexto": "abusiv|limitac|revis|taxa media",
+  "foraDoTitulo": "poupanca|expurgo|acao civil publica|previdencia privada|precatorio|tributari|execucao fiscal",
+  "lados": {
+   "favor": "Reduziram os juros",
+   "contra": "Mantiveram os juros"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|cliente|titular|mutuari[oa]s?|correntista|aposentad[oa]|pensionista|segurad[oa]",
+   "reu": "bancos?|casa bancaria|instituic(?:ao|oes) (?:financeira|bancaria)s?|financeira"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Banco"
+  },
+  "recortes": [
+   {
+    "nome": "Taxa média do Banco Central",
+    "regra": "taxa media|media (?:de|do) mercado|bacen|banco central"
+   },
+   {
+    "nome": "Empréstimo pessoal sem consignação",
+    "regra": "emprestimo pessoal|credito pessoal|nao consignad"
+   },
+   {
+    "nome": "Financiamento de veículo",
+    "regra": "veiculo|automovel|alienacao fiduciaria"
+   },
+   {
+    "nome": "Cartão de crédito e cheque especial",
+    "regra": "cartao de credito|cheque especial|conta[ -]corrente"
+   },
+   {
+    "nome": "Juros sobre juros (capitalização)",
+    "regra": "capitalizac|anatocismo"
+   },
+   {
+    "nome": "Devolução do que foi pago a mais",
+    "regra": "repeticao d[eo] indebito|restituicao|devolucao"
+   },
+   {
+    "nome": "Mora afastada",
+    "regra": "(?:descaracteriza|afast|elisao|elid)[a-z]*[^.;]{0,30}\\bmora\\b"
+   }
+  ],
+  "sumulas": [
+   382,
+   530,
+   539,
+   541
+  ],
+  "temas": [
+   25,
+   27,
+   28,
+   234,
+   1378
+  ],
+  "vigiar": "abusividade d[oa]s? (?:taxa|juros)|juros remuneratorios[^.]{0,80}(?:abusiv|taxa media)",
+  "tambem": [
+   "revisão de contrato bancário juros remuneratórios",
+   "juros remuneratórios empréstimo pessoal abusivos",
+   "limitação dos juros remuneratórios à taxa média",
+   "ação revisional juros remuneratórios"
+  ]
+ },
+ {
+  "slug": "emprestimo-nao-contratado",
+  "titulo": "Empréstimo consignado que a pessoa não pediu",
+  "area": "Consumidor",
+  "pergunta": "O que acontece quando descontam do benefício um empréstimo que a pessoa diz não ter feito?",
+  "apelidos": "desconto no INSS, aposentado, assinatura falsa, contratação eletrônica, biometria, selfie, devolução em dobro",
+  "pesquisa": "empréstimo consignado não contratado desconto em benefício previdenciário",
+  "noTitulo": "emprestimos?|consignad[oa]|mutuo|desconto",
+  "noTexto": "^(?!.*(?:reserva de margem|\\brmc\\b|cartao (?:de credito )?consignad))(?=.*(?:emprestimo|mutuo)).*(?:(?:nao|sem|inexist|ausen|fals|fraud|negativa|nega)[^.;]{0,60}(?:contrat|relacao juridica|assinatura|debito|pactua)|declaratoria|contratacao (?:nao|valida|regular|comprovada|demonstrada)|regularidade da contratacao)",
+  "foraDoTitulo": "reserva de margem|\\brmc\\b|\\brcc\\b|cartao de credito|penal|estelionato|servidor publico|execucao|limitac|associac|sindicat",
+  "lados": {
+   "favor": "Anularam o empréstimo ou mandaram indenizar",
+   "contra": "Consideraram válido ou negaram a indenização"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|cliente|titular|mutuari[oa]s?|correntista|aposentad[oa]|pensionista|segurad[oa]",
+   "reu": "bancos?|casa bancaria|instituic(?:ao|oes) (?:financeira|bancaria)s?|financeira"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Banco"
+  },
+  "recortes": [
+   {
+    "nome": "Assinatura falsa ou perícia",
+    "regra": "grafotecnic|assinatura (?:fals|nao)|falsidade|autenticidade"
+   },
+   {
+    "nome": "Contratação pelo celular ou por biometria",
+    "regra": "biometri|selfie|eletronic|digital|geolocaliza"
+   },
+   {
+    "nome": "Devolução em dobro",
+    "regra": "em dobro|dobrad[oa]|forma simples"
+   },
+   {
+    "nome": "Dano moral",
+    "regra": "danos? mora"
+   },
+   {
+    "nome": "Dinheiro caiu na conta da pessoa",
+    "regra": "(?:deposito|credit|disponibiliza|transfer)[a-z]*[^.;]{0,50}(?:conta|valor|quantia|montante)"
+   },
+   {
+    "nome": "Pessoa que não sabe ler",
+    "regra": "analfabet|a rogo|iletrad"
+   }
+  ],
+  "sumulas": [
+   297,
+   479
+  ],
+  "temas": [
+   466,
+   929,
+   1061,
+   1116,
+   1435
+  ],
+  "vigiar": "autenticidade da assinatura|emprestimo consignado|restituicao em dobro do indebito",
+  "tambem": [
+   "declaração de inexistência de débito empréstimo consignado",
+   "empréstimo consignado assinatura falsa perícia grafotécnica",
+   "empréstimo consignado contratação digital biometria",
+   "desconto indevido benefício previdenciário empréstimo dano moral",
+   "empréstimo consignado fraude restituição em dobro"
+  ]
+ },
+ {
+  "slug": "cartao-consignado",
+  "titulo": "Cartão de crédito consignado (RMC)",
+  "area": "Consumidor",
+  "pergunta": "Quem pediu empréstimo e recebeu um cartão consignado consegue mudar o contrato?",
+  "apelidos": "reserva de margem consignável, RMC, RCC, BMG, dívida que não acaba, aposentado, saque",
+  "pesquisa": "cartão de crédito consignado reserva de margem consignável",
+  "noTitulo": "reserva de margem|margem consignavel|\\brmc\\b|\\brcc\\b|cartao (?:de credito )?consignad|cartao de credito (?:com|em|via) ",
+  "noTexto": "consigna|margem",
+  "foraDoTitulo": "penal|servidor publico",
+  "lados": {
+   "favor": "Anularam ou mudaram o contrato",
+   "contra": "Mantiveram o cartão"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|cliente|titular|mutuari[oa]s?|correntista|aposentad[oa]|pensionista|segurad[oa]",
+   "reu": "bancos?|casa bancaria|instituic(?:ao|oes) (?:financeira|bancaria)s?|financeira"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Banco"
+  },
+  "recortes": [
+   {
+    "nome": "Virou empréstimo comum",
+    "regra": "(?:conver|readequ|transform|adequ|transmud)[a-z]*[^.;]{0,60}(?:emprestimo|mutuo|contrato)"
+   },
+   {
+    "nome": "Falta de informação ao cliente",
+    "regra": "(?:dever|direito|falta|ausencia|deficien)[^.;]{0,25} informa|clareza|transparen"
+   },
+   {
+    "nome": "Contrato claro e assinado",
+    "regra": "(?:expressa|clar[ao]|inequivoc|ciencia)[^.;]{0,60}(?:contrat|modalidade|cartao|adesao)|termo de adesao"
+   },
+   {
+    "nome": "Cartão usado em compras ou saques",
+    "regra": "\\bsaques?\\b|\\bcompras?\\b|utiliza(?:cao|do|r)[^.;]{0,20} cartao"
+   },
+   {
+    "nome": "Dano moral",
+    "regra": "danos? mora"
+   },
+   {
+    "nome": "Prazo para entrar com a ação",
+    "regra": "prescri|decaden"
+   }
+  ],
+  "sumulas": [
+   297
+  ],
+  "temas": [
+   929,
+   1414
+  ],
+  "vigiar": "margem consignavel|cartao de credito consignado",
+  "tambem": [
+   "cartão de crédito consignado conversão em empréstimo consignado",
+   "reserva de margem consignável RMC dano moral",
+   "cartão consignado vício de consentimento",
+   "cartão consignado dever de informação"
+  ]
+ },
+ {
+  "slug": "nome-negativado",
+  "titulo": "Nome negativado por engano",
+  "area": "Consumidor",
+  "pergunta": "Quem teve o nome sujo sem dever recebe indenização?",
+  "apelidos": "SPC, Serasa, inscrição indevida, cadastro de inadimplentes, protesto, dívida que não existe, nome sujo",
+  "pesquisa": "inscrição indevida cadastro de inadimplentes dano moral",
+  "noTitulo": "inscric|negativac|cadastros?\\b|protecao ao credito|restricao (?:de|ao) credito|restritiv|inadimplentes",
+  "noTexto": "danos? mora|indeniz|abalo",
+  "foraDoTitulo": "penal|execucao fiscal|municipio|\\bcadin\\b|siafi|\\bcauc\\b|serasajud|782",
+  "lados": {
+   "favor": "Reconheceram o erro e a indenização",
+   "contra": "Negaram a indenização"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|cliente|titular|mutuari[oa]s?|correntista|aposentad[oa]|pensionista|segurad[oa]",
+   "reu": "bancos?|casa bancaria|instituic(?:ao|oes) (?:financeira|bancaria)s?|financeira|empresa|operadora|concessionaria|orgao"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Já havia outra dívida registrada",
+    "regra": "385|preexist|inscric(?:ao|oes) anterior|outras inscric|devedor contumaz"
+   },
+   {
+    "nome": "Valor da indenização",
+    "regra": "quantum|valor (?:da indenizacao|indenizatorio|arbitrado|fixado)|major|minor"
+   },
+   {
+    "nome": "Dano presumido (sem precisar provar)",
+    "regra": "in re ipsa|presumid"
+   },
+   {
+    "nome": "Aviso antes da inscrição",
+    "regra": "(?:previa|previo) (?:notifica|comunica|aviso)|notificacao previa|comunicacao previa"
+   },
+   {
+    "nome": "Dívida já paga",
+    "regra": "(?:divida|debito)s? (?:ja )?(?:pag|quitad)|quitac|adimplid"
+   },
+   {
+    "nome": "Telefone e internet",
+    "regra": "telefon|telecomunica|internet"
+   }
+  ],
+  "sumulas": [
+   359,
+   385,
+   404,
+   548
+  ],
+  "temas": [
+   40,
+   41,
+   59,
+   735,
+   922
+  ],
+  "vigiar": "cadastros? de (?:inadimplentes|protecao ao credito)|orgaos? de protecao ao credito",
+  "tambem": [
+   "negativação indevida dano moral presumido",
+   "inscrição indevida órgãos de proteção ao crédito indenização",
+   "inscrição preexistente súmula 385",
+   "manutenção indevida inscrição dívida paga",
+   "dano moral in re ipsa inscrição indevida valor da indenização"
+  ]
+ },
+ {
+  "slug": "usucapiao",
+  "titulo": "Usucapião",
+  "area": "Civil",
+  "pergunta": "Quando quem mora há anos em um imóvel vira dono dele?",
+  "apelidos": "posse antiga, dono do terreno, animus domini, extraordinária, familiar, herança, escritura",
+  "pesquisa": "usucapião requisitos posse",
+  "noTitulo": "usucap",
+  "foraDoTitulo": "penal|execucao fiscal|servidao|competencia",
+  "lados": {
+   "favor": "Reconheceram a usucapião",
+   "contra": "Negaram a usucapião"
+  },
+  "partes": {
+   "autor": "usucapiente|possuidor(?:a|es)?",
+   "reu": "proprietari[oa]s?|municipio|estado|uniao"
+  },
+  "nomes": {
+   "autor": "Quem pede o imóvel",
+   "reu": "Quem se opõe"
+  },
+  "recortes": [
+   {
+    "nome": "Só tolerância, aluguel ou favor",
+    "regra": "tolerancia|permissao|comodato|locac|\\bprecari|detencao|caseir"
+   },
+   {
+    "nome": "Imóvel de herança",
+    "regra": "herdeir|heranca|coproprietari|condomin|espolio|composse"
+   },
+   {
+    "nome": "Bem público",
+    "regra": "(?:bem|imovel|area|terra)s? public|terreno de marinha|\\buniao\\b(?! estavel)|dominio publico"
+   },
+   {
+    "nome": "Extraordinária",
+    "regra": "extraordinaria"
+   },
+   {
+    "nome": "Especial urbana ou rural",
+    "regra": "especial (?:urban|rural)|constitucional (?:urban|rural)|usucapiao (?:urban|rural)|pro labore|pro misero"
+   },
+   {
+    "nome": "Usada como defesa",
+    "regra": "(?:materia|tese|argui|alega|excec)[a-z]*[^.;]{0,30}(?:defesa|usucapiao)"
+   },
+   {
+    "nome": "Loteamento irregular ou área pequena",
+    "regra": "parcelamento do solo|loteamento|modulo|regulariza|desmembra"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   985,
+   1025
+  ],
+  "vigiar": "usucap",
+  "stf": {
+   "RG": [
+    815
+   ]
+  },
+  "tambem": [
+   "ação de usucapião animus domini",
+   "usucapião extraordinária posse mansa e pacífica",
+   "usucapião especial urbana",
+   "usucapião entre herdeiros",
+   "usucapião bem público",
+   "usucapião alegada em defesa"
+  ]
+ },
+ {
+  "slug": "acidente-de-transito",
+  "titulo": "Acidente de trânsito e indenização",
+  "area": "Civil",
+  "pergunta": "Quem paga e quanto paga depois de um acidente de trânsito?",
+  "apelidos": "batida, atropelamento, colisão, moto, seguro do carro, pensão, morte, dano estético",
+  "pesquisa": "acidente de trânsito indenização culpa",
+  "noTitulo": "acidente (?:de|em) (?:transito|veiculo)|acidente automobilistico|colisao|atropelamento|abalroamento",
+  "noTexto": "indeniz|repara|dano",
+  "foraDoTitulo": "penal|homicidio|dpvat|crime|seguro obrigatorio|previdenci|auxilio",
+  "lados": {
+   "favor": "Mantiveram ou deram a indenização",
+   "contra": "Negaram ou reduziram a indenização"
+  },
+  "partes": {
+   "autor": "vitimas?|familiares",
+   "reu": "condutor(?:a|es)?|motorista|proprietari[oa]s?|segurador[ae]s?|empresa|transportadora|concessionaria|municipio|estado"
+  },
+  "nomes": {
+   "autor": "Vítima ou família",
+   "reu": "Quem causou ou seguradora"
+  },
+  "recortes": [
+   {
+    "nome": "Culpa da vítima",
+    "regra": "culpa (?:exclusiva|concorrente)[^.;]{0,40}(?:vitima|autora?|condutor|motociclista|pedestre|falecid)|culpa concorrente|concorrencia de culpa"
+   },
+   {
+    "nome": "Pensão mensal",
+    "regra": "pensao|pensionamento"
+   },
+   {
+    "nome": "Morte",
+    "regra": "\\bmorte\\b|falecimento|obito|vitima fatal"
+   },
+   {
+    "nome": "Dono do veículo que não dirigia",
+    "regra": "(?:proprietari|don)[oa][^.;]{0,40}(?:veiculo|automovel|caminhao|solidari)|responsabilidade solidaria"
+   },
+   {
+    "nome": "Seguradora",
+    "regra": "segurador"
+   },
+   {
+    "nome": "Batida na traseira ou preferência",
+    "regra": "traseira|preferencia|preferencial|via principal|cruzamento"
+   },
+   {
+    "nome": "Dano estético",
+    "regra": "estetic|cicatri|deformidade"
+   }
+  ],
+  "sumulas": [
+   132,
+   246,
+   387,
+   537
+  ],
+  "temas": [
+   1122
+  ],
+  "vigiar": "acidentes? de (?:transito|veiculo)|acidentes causados",
+  "tambem": [
+   "acidente de trânsito danos morais e materiais",
+   "acidente de trânsito culpa exclusiva da vítima",
+   "acidente de trânsito pensão mensal",
+   "acidente de trânsito responsabilidade do proprietário do veículo",
+   "atropelamento indenização",
+   "colisão traseira presunção de culpa"
+  ]
+ },
+ {
+  "slug": "reintegracao-de-posse",
+  "titulo": "Reintegração de posse",
+  "area": "Civil",
+  "pergunta": "Quando a pessoa consegue de volta o imóvel que outra ocupou?",
+  "apelidos": "invasão, esbulho, comodato, ocupação, desocupar, liminar, bem público, benfeitoria",
+  "pesquisa": "reintegração de posse esbulho imóvel",
+  "noTitulo": "reintegracao (?:de|na) posse|possessori|esbulho|manutencao de posse",
+  "noTexto": "esbulh|reintegra|\\bposse\\b",
+  "foraDoTitulo": "rescis|resolucao|arrendamento mercantil|leasing|veiculo|alienacao fiduciaria|penal|automovel|busca e apreensao",
+  "lados": {
+   "favor": "Devolveram a posse",
+   "contra": "Negaram a devolução"
+  },
+  "partes": {
+   "autor": "possuidor(?:a|es)?|proprietari[oa]s?|municipio|concessionaria",
+   "reu": "ocupantes?|invasor(?:es)?|esbulhador(?:es)?|possuidor(?:a|es)? diret[oa]"
+  },
+  "nomes": {
+   "autor": "Quem pede o imóvel",
+   "reu": "Quem ocupa"
+  },
+  "recortes": [
+   {
+    "nome": "Bem público",
+    "regra": "(?:bem|imovel|area|terra)s? public|faixa de dominio|municipio|concessionaria"
+   },
+   {
+    "nome": "Emprestado ou por favor (comodato)",
+    "regra": "comodato|tolerancia|permissao|\\bprecari"
+   },
+   {
+    "nome": "Liminar",
+    "regra": "liminar|tutela (?:de urgencia|provisoria|antecipada)|forca nova"
+   },
+   {
+    "nome": "Posse anterior não provada",
+    "regra": "(?:ausencia|falta|nao)[^.;]{0,50}(?:posse|esbulho|requisitos)|onus da prova"
+   },
+   {
+    "nome": "Benfeitorias e direito de ficar até receber",
+    "regra": "benfeitoria|acess(?:ao|oes)|retencao"
+   },
+   {
+    "nome": "Discussão sobre quem é o dono",
+    "regra": "proprie(?:dade|tari)|dominio|titulo"
+   },
+   {
+    "nome": "Família e herança",
+    "regra": "herdeir|heranca|espolio|ex-c|companheir|divorci"
+   }
+  ],
+  "sumulas": [
+   619,
+   637
+  ],
+  "temas": [
+   1384
+  ],
+  "vigiar": "acoes possessorias|reintegracao de posse|ocupacao indevida de bem publico",
+  "tambem": [
+   "reintegração de posse requisitos art. 561",
+   "reintegração de posse liminar",
+   "reintegração de posse comodato",
+   "reintegração de posse bem público",
+   "reintegração de posse benfeitorias retenção",
+   "ocupação irregular reintegração de posse"
+  ]
+ },
+ {
+  "slug": "penhora-de-salario",
+  "titulo": "Penhora de salário e de conta",
+  "area": "Processo civil",
+  "pergunta": "O salário ou o dinheiro da conta pode ser tomado para pagar dívida?",
+  "apelidos": "bloqueio de conta, Sisbajud, aposentadoria, 40 salários mínimos, poupança, desconto na folha, execução",
+  "pesquisa": "penhora de salário impenhorabilidade",
+  "noTitulo": "penhora|impenhora|constric|bloqueio|sisbajud|bacenjud",
+  "noTexto": "salari|remunera|vencimento|provento|poupanca|aposentad",
+  "foraDoTitulo": "faturamento|penal|bem de familia|imovel|veiculo|rosto dos autos",
+  "lados": {
+   "favor": "Protegeram o dinheiro",
+   "contra": "Permitiram a penhora"
+  },
+  "partes": {
+   "autor": "exequentes?|credor(?:a|es)?|bancos?|instituicao financeira|cooperativa|fazenda|uniao|estado|municipio",
+   "reu": "executad[oa]s?|devedor(?:a|es)?"
+  },
+  "nomes": {
+   "autor": "Quem cobra",
+   "reu": "Quem deve"
+  },
+  "recortes": [
+   {
+    "nome": "Parte do salário (percentual)",
+    "regra": "\\d+ ?%|por cento|percentual"
+   },
+   {
+    "nome": "Até 40 salários mínimos",
+    "regra": "40 \\(?quarenta|quarenta salarios|40 salarios|833, ?(?:inc(?:iso|\\.)? ?)?x\\b|poupanca"
+   },
+   {
+    "nome": "Aposentadoria ou pensão",
+    "regra": "aposentad|proventos|beneficio previdenciario|pensao por morte"
+   },
+   {
+    "nome": "Dívida de pensão alimentícia",
+    "regra": "(?:prestacao|divida|credito|debito|natureza|execucao)[^.;]{0,20} aliment"
+   },
+   {
+    "nome": "Honorários de advogado",
+    "regra": "honorarios"
+   },
+   {
+    "nome": "Falta de prova de que era salário",
+    "regra": "(?:ausencia|falta|nao)[^.;]{0,40}(?:prova|comprov|demonstr)"
+   },
+   {
+    "nome": "Risco para o sustento da família",
+    "regra": "minimo existencial|dignidade|subsistencia|sustento"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1153,
+   1230,
+   1235,
+   1285
+  ],
+  "vigiar": "impenhora[^.]{0,60}(?:salari|remunera|quantia|verbas)|penhora[^.]{0,60}(?:salari|remunera)",
+  "tambem": [
+   "penhora percentual do salário mitigação",
+   "penhora de proventos de aposentadoria",
+   "impenhorabilidade quarenta salários mínimos poupança",
+   "bloqueio sisbajud conta verba salarial",
+   "penhora de remuneração dignidade do devedor"
+  ]
+ },
+ {
+  "slug": "bem-de-familia",
+  "titulo": "Bem de família: a casa pode ser penhorada?",
+  "area": "Processo civil",
+  "pergunta": "Quando a casa da família pode ser tomada para pagar dívida?",
+  "apelidos": "penhora de imóvel, impenhorabilidade, único imóvel, fiador, aluguel, condomínio, hipoteca, Lei 8.009",
+  "pesquisa": "bem de família impenhorabilidade",
+  "noTitulo": "bem de familia|impenhorabilidade do (?:imovel|bem)|8\\.?009",
+  "foraDoTitulo": "penal|usucapiao",
+  "lados": {
+   "favor": "Protegeram a casa",
+   "contra": "Permitiram a penhora"
+  },
+  "partes": {
+   "autor": "exequentes?|credor(?:a|es)?|bancos?|instituicao financeira|cooperativa|condominio|fazenda|uniao|estado|municipio",
+   "reu": "executad[oa]s?|devedor(?:a|es)?|fiador(?:a|es)?"
+  },
+  "nomes": {
+   "autor": "Quem cobra",
+   "reu": "Quem deve"
+  },
+  "recortes": [
+   {
+    "nome": "Prova de que a família mora lá",
+    "regra": "(?:prova|comprov|demonstr)[a-z]*[^.;]{0,60}(?:resid|morad|entidade familiar|unico|bem de familia)|onus da prova"
+   },
+   {
+    "nome": "Dado em garantia ou hipoteca",
+    "regra": "hipotec|garantia (?:real|hipotecaria)|alienacao fiduciaria|dad[oa] em garantia"
+   },
+   {
+    "nome": "Fiador de aluguel",
+    "regra": "fiador|fianca"
+   },
+   {
+    "nome": "Condomínio e IPTU",
+    "regra": "condomin|propter rem|iptu"
+   },
+   {
+    "nome": "Imóvel alugado para terceiros",
+    "regra": "(?:alugad|locad|locac)[a-z]*[^.;]{0,60}(?:renda|terceir|subsist)|\\b486\\b"
+   },
+   {
+    "nome": "Imóvel de alto valor ou parte dele",
+    "regra": "alto (?:valor|padrao)|luxo|elevado valor|vultos|desmembra|fracion|vaga de garagem"
+   },
+   {
+    "nome": "Fraude ou má-fé",
+    "regra": "fraude|ma-fe|abuso"
+   }
+  ],
+  "sumulas": [
+   364,
+   449,
+   486,
+   549
+  ],
+  "temas": [
+   1091,
+   1183,
+   1261,
+   1330
+  ],
+  "vigiar": "bem de familia",
+  "stf": {
+   "RG": [
+    1127
+   ]
+  },
+  "tambem": [
+   "penhora de imóvel residencial único bem de família",
+   "bem de família fiador locação",
+   "bem de família hipoteca garantia",
+   "bem de família despesas de condomínio",
+   "bem de família imóvel alugado",
+   "bem de família fraude à execução"
+  ]
+ },
+ {
+  "slug": "desconsideracao-da-personalidade-juridica",
+  "titulo": "Cobrar a dívida da empresa dos sócios",
+  "area": "Empresarial",
+  "pergunta": "Quando a dívida da empresa pode ser cobrada dos bens dos sócios?",
+  "apelidos": "desconsideração da personalidade jurídica, IDPJ, confusão patrimonial, desvio de finalidade, grupo econômico, empresa fechada",
+  "pesquisa": "desconsideração da personalidade jurídica",
+  "noTitulo": "desconsidera|\\bidpj\\b|personalidade juridica",
+  "noTexto": "desconsidera",
+  "foraDoTitulo": "penal|execucao fiscal|trabalhista|ambiental",
+  "lados": {
+   "favor": "Permitiram cobrar dos sócios",
+   "contra": "Não permitiram"
+  },
+  "partes": {
+   "autor": "exequentes?|credor(?:a|es)?|bancos?|consumidor(?:a|es)?|cooperativa|suscitantes?",
+   "reu": "executad[oa]s?|devedor(?:a|es)?|socios?|empresas?|suscitad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem cobra",
+   "reu": "Empresa ou sócios"
+  },
+  "recortes": [
+   {
+    "nome": "Bens misturados ou desvio de finalidade",
+    "regra": "confusao patrimonial|desvio de finalidade"
+   },
+   {
+    "nome": "Empresa fechada sem baixa",
+    "regra": "(?:encerra|dissolu|inativ|baixa)[a-z]*[^.;]{0,30}(?:irregular|atividade|empresa|sociedade)"
+   },
+   {
+    "nome": "Falta de bens",
+    "regra": "(?:ausencia|inexist|falta|insuficien|nao localiza)[^.;]{0,30}(?:bens|patrimonio|ativos)|insolven"
+   },
+   {
+    "nome": "Relação de consumo (regra mais fácil)",
+    "regra": "teoria menor|art(?:igo|\\.) ?28|28, ?(?:§|par)|consumidor|consumerista"
+   },
+   {
+    "nome": "Do sócio para a empresa (inversa)",
+    "regra": "inversa"
+   },
+   {
+    "nome": "Grupo de empresas",
+    "regra": "grupo economico|sucessao empresarial"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1210
+  ],
+  "vigiar": "desconsideracao da personalidade",
+  "tambem": [
+   "incidente de desconsideração da personalidade jurídica requisitos",
+   "desvio de finalidade confusão patrimonial art. 50",
+   "encerramento irregular da empresa desconsideração",
+   "desconsideração inversa",
+   "teoria menor desconsideração consumidor",
+   "grupo econômico desconsideração"
+  ]
+ },
+ {
+  "slug": "prescricao-na-execucao-fiscal",
+  "titulo": "Dívida de imposto que prescreveu",
+  "area": "Tributário",
+  "pergunta": "Quando uma cobrança de imposto parada na Justiça perde a validade?",
+  "apelidos": "prescrição intercorrente, execução fiscal, IPTU, dívida ativa, art. 40, processo parado, cinco anos",
+  "pesquisa": "prescrição intercorrente execução fiscal",
+  "noTitulo": "prescri",
+  "noTexto": "execuc(?:ao|oes) fisca",
+  "foraDoTitulo": "penal|ambiental|redirecionamento",
+  "lados": {
+   "favor": "Reconheceram a prescrição",
+   "contra": "Mantiveram a cobrança"
+  },
+  "partes": {
+   "autor": "fazenda|estado|municipio|uniao|exequente|fisco|procuradoria",
+   "reu": "executad[oa]s?|contribuintes?|devedor(?:a|es)?|curador"
+  },
+  "nomes": {
+   "autor": "Governo",
+   "reu": "Quem é cobrado"
+  },
+  "recortes": [
+   {
+    "nome": "Bens não encontrados",
+    "regra": "(?:nao|ausencia|falta|frustrad|infrut)[^.;]{0,40}(?:bens|localiza|constri|penhora|citacao)|bens penhoraveis"
+   },
+   {
+    "nome": "Demora por culpa da Justiça",
+    "regra": "\\b106\\b|mecanismo|morosidade|demora[^.;]{0,30}(?:judici|cartor)"
+   },
+   {
+    "nome": "Fazenda parada",
+    "regra": "inercia|desidia|paralisa"
+   },
+   {
+    "nome": "Parcelamento",
+    "regra": "parcelament"
+   },
+   {
+    "nome": "Honorários de advogado",
+    "regra": "honorarios"
+   },
+   {
+    "nome": "Aviso antes da decisão",
+    "regra": "(?:previa|previo) (?:intimac|oitiva|manifesta)|intimacao (?:previa|da fazenda)|nulidade|decisao surpresa"
+   }
+  ],
+  "sumulas": [
+   106,
+   314,
+   409
+  ],
+  "temas": [
+   179,
+   566,
+   567,
+   568,
+   1229
+  ],
+  "vigiar": "execuc(?:ao|oes) fisca[^.]{0,200}prescri|prescricao intercorrente",
+  "stf": {
+   "RG": [
+    390
+   ]
+  },
+  "tambem": [
+   "execução fiscal prescrição intercorrente art. 40 LEF",
+   "execução fiscal prescrição citação interrupção",
+   "execução fiscal arquivamento inércia da fazenda",
+   "execução fiscal honorários prescrição intercorrente"
+  ]
+ },
+ {
   "slug": "aposentadoria-especial",
   "titulo": "Aposentadoria especial e tempo especial",
   "area": "Previdenciário",
   "pergunta": "Que trabalho conta como especial para se aposentar antes?",
+  "apelidos": "INSS, insalubridade, periculosidade, ruído, PPP, EPI",
   "pesquisa": "aposentadoria especial tempo especial agentes nocivos",
   "filtros": {
    "materia": [
@@ -1035,6 +1985,7 @@
   "titulo": "Pensão por morte",
   "area": "Previdenciário",
   "pergunta": "Quem tem direito à pensão quando o segurado morre?",
+  "apelidos": "INSS, dependente, viúva, viúvo, companheira",
   "pesquisa": "pensão por morte dependente",
   "filtros": {
    "materia": [
@@ -1117,6 +2068,7 @@
   "titulo": "Aposentadoria do trabalhador rural",
   "area": "Previdenciário",
   "pergunta": "Como provar o trabalho no campo para se aposentar?",
+  "apelidos": "INSS, segurado especial, lavrador, boia-fria, agricultor",
   "pesquisa": "aposentadoria rural trabalho rural prova",
   "filtros": {
    "materia": [
@@ -1197,10 +2149,84 @@
   }
  },
  {
+  "slug": "auxilio-acidente",
+  "titulo": "Auxílio-acidente do INSS",
+  "area": "Previdenciário",
+  "pergunta": "Quem ficou com sequela de acidente recebe do INSS?",
+  "apelidos": "acidente de trabalho, sequela, redução da capacidade, perícia, benefício, doença do trabalho, LER, coluna",
+  "pesquisa": "auxílio-acidente redução da capacidade laborativa",
+  "noTitulo": "auxilio-? ?acidente|acidentari|infortunistic|acidente d[eo] trabalho",
+  "noTexto": "auxilio-? ?acidente",
+  "foraDoTitulo": "penal|servidor|execucao fiscal|empregador|responsabilidade civil",
+  "lados": {
+   "favor": "Deram o benefício",
+   "contra": "Negaram o benefício"
+  },
+  "partes": {
+   "autor": "segurad[oa]s?|obreir[oa]|trabalhador(?:a)?|acidentad[oa]",
+   "reu": "inss|autarquia|instituto nacional|orgao ancilar|ente ancilar"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "INSS"
+  },
+  "recortes": [
+   {
+    "nome": "Perícia contra o pedido",
+    "regra": "(?:laudo|pericia|perito|expert)[^.;]{0,80}(?:ausencia|inexist|nao|capacidade plena|contrari|oposto|afast)"
+   },
+   {
+    "nome": "Lesão pequena",
+    "regra": "minim[ao]|\\b416\\b|leve\\b"
+   },
+   {
+    "nome": "Ligação com o trabalho",
+    "regra": "nexo|concausa|\\borigem\\b"
+   },
+   {
+    "nome": "Desde quando recebe",
+    "regra": "termo inicial|data de inicio|\\bdib\\b|862"
+   },
+   {
+    "nome": "Junto com aposentadoria",
+    "regra": "cumula|aposentadoria"
+   },
+   {
+    "nome": "Coluna, ombro e esforço repetitivo",
+    "regra": "coluna|lombar|ombro|\\bler\\b|dort|esforcos? repetitiv|hernia|tendin"
+   },
+   {
+    "nome": "Mão, dedo ou perna",
+    "regra": "\\bdedos?\\b|\\bmaos?\\b|amputa|\\bpernas?\\b|\\bjoelhos?\\b|\\bpes?\\b"
+   }
+  ],
+  "sumulas": [
+   507
+  ],
+  "temas": [
+   22,
+   156,
+   416,
+   555,
+   862,
+   1246
+  ],
+  "vigiar": "auxilio-acidente",
+  "tambem": [
+   "auxílio-acidente sequela perícia",
+   "auxílio-acidente termo inicial",
+   "ação acidentária INSS auxílio-acidente",
+   "auxílio-acidente lesão mínima",
+   "auxílio-acidente cumulação aposentadoria",
+   "acidente do trabalho nexo causal benefício"
+  ]
+ },
+ {
   "slug": "improbidade-dolo",
   "titulo": "Improbidade administrativa e prova da intenção",
   "area": "Administrativo",
   "pergunta": "É preciso provar que o agente quis cometer a irregularidade?",
+  "apelidos": "dolo específico, prefeito, agente público, licitação, Lei 14.230",
   "pesquisa": "improbidade administrativa dolo Lei 14.230",
   "noTitulo": "improbidade|improb[oa]",
   "noTexto": "dolo|dolos|14\\.230",
@@ -1277,6 +2303,7 @@
   "titulo": "Concurso público e direito à nomeação",
   "area": "Administrativo",
   "pergunta": "Quem passou no concurso tem direito de ser chamado?",
+  "apelidos": "aprovado, cadastro de reserva, posse, vaga, edital",
   "pesquisa": "concurso público candidato aprovado nomeação",
   "filtros": {
    "materia": [
@@ -1357,6 +2384,7 @@
   "titulo": "Remédio e tratamento pelo SUS",
   "area": "Administrativo",
   "pergunta": "Quando o poder público é obrigado a fornecer o remédio?",
+  "apelidos": "fármaco, saúde, medicamento de alto custo, Tema 1234, Tema 6",
   "pesquisa": "fornecimento de medicamento SUS",
   "filtros": {
    "materia": [
@@ -1438,5 +2466,72 @@
     61
    ]
   }
+ },
+ {
+  "slug": "desapropriacao-indireta",
+  "titulo": "Terreno ocupado pelo governo sem pagar",
+  "area": "Administrativo",
+  "pergunta": "O que recebe o dono quando o governo usa o terreno sem desapropriar?",
+  "apelidos": "desapropriação indireta, rodovia, estrada, faixa de domínio, indenização, invasão pelo Estado, DEINFRA",
+  "pesquisa": "desapropriação indireta indenização",
+  "noTitulo": "desapropriac|apossamento|expropria",
+  "noTexto": "indiret|apossamento|esbulho",
+  "foraDoTitulo": "penal|reforma agraria|execucao fiscal",
+  "lados": {
+   "favor": "Mantiveram ou deram a indenização",
+   "contra": "Negaram a indenização"
+  },
+  "partes": {
+   "autor": "proprietari[oa]s?|expropriad[oa]s?|particular(?:es)?",
+   "reu": "estado|municipio|uniao|deinfra|autarquia|ente publico|expropriante|dnit|departamento|concessionaria|casan|celesc"
+  },
+  "nomes": {
+   "autor": "Dono do terreno",
+   "reu": "Governo"
+  },
+  "recortes": [
+   {
+    "nome": "Estrada ou rodovia",
+    "regra": "rodovia|estrada|\\bsc-|\\bbr-|faixa de dominio|deinfra|asfalt"
+   },
+   {
+    "nome": "Prazo para pedir",
+    "regra": "prescri"
+   },
+   {
+    "nome": "Só limitação de uso, sem tomar a área",
+    "regra": "limitac(?:ao|oes) administrativa|non aedificandi|area de preservacao|restric"
+   },
+   {
+    "nome": "Comprou depois da obra",
+    "regra": "(?:aquisi|adquir|compra)[a-z]*[^.;]{0,60}(?:posterior|apos|ja )|sub-?rog"
+   },
+   {
+    "nome": "Valor e perícia",
+    "regra": "laudo|pericia|perito|avaliac|valor (?:da indenizacao|de mercado|do imovel)"
+   },
+   {
+    "nome": "Juros",
+    "regra": "juros"
+   }
+  ],
+  "sumulas": [
+   69,
+   114,
+   119
+  ],
+  "temas": [
+   1004,
+   1019,
+   1432
+  ],
+  "vigiar": "desapropriac(?:ao|oes) indireta",
+  "tambem": [
+   "desapropriação indireta rodovia",
+   "desapropriação indireta prescrição prazo",
+   "desapropriação indireta juros compensatórios",
+   "apossamento administrativo indenização",
+   "limitação administrativa faixa non aedificandi indenização"
+  ]
  }
 ]

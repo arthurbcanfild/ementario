@@ -1,0 +1,308 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-000906773": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ ainda não deu a resposta aqui. Ele separou a dúvida para julgar de uma vez, com regra para todos os casos: existe dano moral automático quando o cartão com reserva de margem, descontado de benefício previdenciário, é anulado?",
+   "trecho": "Se há dano moral in re ipsa na hipótese de invalidação da contratação de cartão de crédito com reserva de margem consignável (RMC) em benefício previdenciário"
+  },
+  "TJSC-321752182148462752819740573150": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A sentença tinha transformado o cartão em empréstimo consignado comum, e o tribunal manteve essa mudança. A devolução dos valores é simples, não em dobro. O recurso foi aceito só em parte: o teto da multa por descumprimento caiu para R$ 10.000,00.",
+   "trecho": "É DE SER MANTIDA A CONVERSÃO DO CONTRATO DE RESERVA DE MARGEM CONSIGNÁVEL EM OPERAÇÃO DE EMPRÉSTIMO CONSIGNADO"
+  },
+  "STJ-1457816": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O tribunal estadual tinha reconhecido falha de informação e transformado o cartão em empréstimo consignado, com devolução simples. O recurso contra isso foi negado, porque o STJ não reexamina provas.",
+   "trecho": "vício de consentimento, falha no dever de informação, conversão do ajuste para empréstimo consignado e restituição simples dos valores descontados"
+  },
+  "TJSC-321758068655649480097158988561": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora perdeu. O banco apresentou documentos que falavam claramente em cartão benefício consignado, com desconto e saques, assinados a pedido dela diante de duas testemunhas. Ela não questionou a assinatura nem provou que foi enganada.",
+   "trecho": "DOCUMENTOS QUE CONTÊM CLARA INDICAÇÃO DA MODALIDADE DE SERVIÇO CONTRATADA E EXPRESSA MENÇÃO AO \"CARTÃO BENEFÍCIO CONSIGNADO PAN\""
+  },
+  "STJ-921965": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor queria anular o contrato e perdeu. Para o tribunal de origem, usar o cartão por longo período, com saques enviados à conta dele, mostrou que ele aceitou os termos. O STJ não reexaminou as provas.",
+   "trecho": "a utilização prolongada do cartão de crédito pelo autor, com saques transferidos para sua conta, caracteriza anuência tácita aos termos do contrato"
+  },
+  "TJSC-321692879190741884083386191916": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Uma decisão anterior já tinha mandado transformar o cartão em empréstimo consignado. O consumidor recorreu porque havia discordância sobre o valor lançado na mudança. O tribunal deixou o caso continuar, para calcular o saldo que falta.",
+   "trecho": "DIVERGÊNCIA EM RELAÇÃO AO VALOR A SER IMPLANTADO NA CONVERSÃO DO EMPRÉSTIMO VIA CARTÃO DE CRÉDITO PARA EMPRÉSTIMO CONSIGNADO"
+  },
+  "STJ-937693": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor perdeu em todas as etapas. Os tribunais concluíram, pelos documentos, que o banco informou bem e que a contratação foi regular. O STJ não analisou o pedido, porque precisaria reexaminar faturas e outras provas.",
+   "trecho": "concluiu que o banco recorrido cumpriu o dever de informação e que a contratação foi regular, com base em documentos apresentados nos autos"
+  },
+  "TJSC-321758204942529054883650874915": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor contestou a assinatura digital do cartão benefício (RCC) e perdeu. O contrato falava expressamente em cartão, e a assinatura tinha biometria facial, localização e endereço do aparelho na internet.",
+   "trecho": "CONTRATAÇÃO DIGITAL MEDIANTE ASSINATURA ELETRÔNICA, COM BIOMETRIA FACIAL, IDENTIFICAÇÃO DA GEOLOCALIZAÇÃO, DO ENDEREÇO DO IP"
+  },
+  "STJ-952146": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O tribunal de origem encerrou a ação da consumidora, por contar quatro anos desde a assinatura. O STJ aceitou o recurso dela: como os descontos se repetem todo mês, o prazo conta do último desconto. Não decidiu se o contrato é válido.",
+   "trecho": "O termo inicial do prazo prescricional, nesses casos, corresponde à data do último pagamento ou desconto"
+  },
+  "TJSC-321746557502955326359835452850": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor queria trocar o cartão por empréstimo consignado comum e perdeu. O contrato estava assinado, mencionava o cartão e trazia as informações exigidas pelo Código de Defesa do Consumidor.",
+   "trecho": "CLIENTE QUE ESTAVA CIENTE DA MODALIDADE CONTRATADA. IMPOSSIBILIDADE DE CONVERSÃO EM EMPRÉSTIMO CONSIGNADO"
+  },
+  "STJ-000822979": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O caso discutia se a cobrança do cartão com reserva de margem era legal. O STJ não respondeu, porque o recurso não indicou qual regra de lei teria recebido interpretações diferentes. O texto não diz quem recorreu.",
+   "trecho": "A ausência de indicação do dispositivo de lei em que apontada interpretação divergente, por outros tribunais, não autoriza o conhecimento do recurso especial"
+  },
+  "TJSC-321756490599399464001407789564": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor perdeu. O termo assinado em 2017 explicava o cartão, o desconto mínimo e as taxas. O termo de consentimento do INSS ainda não era exigido naquela data, e nunca ter usado o cartão em compras não anula o contrato.",
+   "trecho": "NÃO UTILIZAÇÃO DO CARTÃO PARA COMPRAS. IRRELEVÂNCIA PARA A HIGIDEZ DO CONTRATO"
+  },
+  "STJ-1438601": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora alegava engano e abuso. O tribunal de origem concluiu que ela sabia que era um cartão, porque assinou o termo de consentimento esclarecido. O STJ não reexaminou as provas nem as cláusulas do contrato.",
+   "trecho": "a ciência da consumidora sobre a modalidade contratada mediante assinatura de termo de consentimento esclarecido"
+  },
+  "TJSC-321754431166337170615450276248": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor dizia que só queria um empréstimo consignado e perdeu. O contrato digital falava expressamente em cartão e explicava a modalidade, e a assinatura eletrônica não foi contestada. Ele ainda recebeu multa pelo recurso.",
+   "trecho": "CONTRATO QUE POSSUI MENÇÃO EXPRESSA AO CARTÃO DE CRÉDITO E EXPLICA DE FORMA CLARA A MODALIDADE OFERTADA"
+  },
+  "STJ-1515245": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "As instâncias anteriores concluíram que o banco informou corretamente sobre o cartão consignado. O recurso contra isso não foi analisado: o STJ não reexamina provas, e outros pontos não tinham sido discutidos antes.",
+   "trecho": "A revisão do entendimento firmado pelas instâncias ordinárias, de que não houve falha no dever de informação na contratação do cartão de crédito consignado"
+  },
+  "TJSC-321683229190056194859438702352": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A aposentada pediu a anulação e indenização e perdeu. Ela assinou um termo de consentimento que trazia, em destaque, a figura de um cartão. Para o tribunal, isso mostrou que ela sabia o que contratava.",
+   "trecho": "TERMO DE CONSENTIMENTO ESCLARECIDO COM APOSIÇÃO DE FIGURA EXEMPLIFICATIVA E ILUSTRATIVA, EM DESTAQUE, DA TARJETA MAGNÉTICA"
+  },
+  "STJ-1426649": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor dizia que os documentos do banco não bastavam. O contrato assinado e os comprovantes de depósito, que ele não contestou, foram aceitos como prova da contratação. O STJ não reexaminou esse conjunto.",
+   "trecho": "está comprovada por instrumentos negociais assinados e comprovantes de depósito, não impugnados pela parte"
+  },
+  "TJSC-321730400684577231205673681589": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor queria anular o cartão benefício (RCC) e receber indenização. Perdeu, porque o contrato seguia as normas do INSS e ele foi informado antes sobre como o cartão funcionava. Não provou engano.",
+   "trecho": "CIÊNCIA PRÉVIA SOBRE AS PECULIARIDADES DA MODALIDADE CONTRATADA. VÍCIO DE CONSENTIMENTO E ATO ILÍCITO NÃO DEMONSTRADOS"
+  },
+  "STJ-1526013": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor queria o contrato original e uma perícia na assinatura. O STJ negou: o banco precisa provar que a assinatura contestada é verdadeira (Tema 1.061), mas pode usar outras provas, e ali ficou demonstrado que o cliente sabia do cartão.",
+   "trecho": "o qual pode ser cumprido por perícia grafotécnica ou por outros meios de prova idôneos"
+  },
+  "TJSC-321714090021812416775370790838": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor dizia ter contratado algo diferente do que queria. Perdeu, porque o cartão benefício (RCC) seguia as normas do INSS, o banco deu as informações e o engano não ficou provado.",
+   "trecho": "VÍCIO DE CONSENTIMENTO NÃO COMPROVADO. INSTITUIÇÃO FINANCEIRA QUE OBSERVOU O DIREITO DE INFORMAÇÃO"
+  },
+  "STJ-942721": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor perdeu pelo prazo. O STJ disse que são quatro anos para pedir a anulação por engano, contados da assinatura do contrato, e que esse prazo não recomeça a cada desconto. A ação foi aberta depois disso.",
+   "trecho": "o prazo decadencial não se renova a cada desconto indevido em contratos de trato sucessivo"
+  },
+  "TJSC-321731529491334886224373311984": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor queria transformar o cartão em empréstimo e receber indenização. Perdeu, porque os contratos assinados diziam que era cartão de crédito e traziam as informações exigidas em lei.",
+   "trecho": "CONTRATOS DEVIDAMENTE ASSINADOS, COM REFERÊNCIA EXPRESSA AO CARTÃO DE CRÉDITO (RMC)"
+  },
+  "STJ-949048": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco tentou afastar a revisão do contrato e perdeu. O STJ não reexaminou as provas sobre a irregularidade e a informação dada ao cliente. Disse ainda que o prazo é de dez anos, contados da assinatura, e não de quatro.",
+   "trecho": "Afastada a decadência, aplica-se o prazo prescricional decenal, com termo inicial na assinatura do contrato"
+  },
+  "TJSC-321756490599399464001407486172": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora perdeu. Ela assinou à mão o termo do cartão e as autorizações de saque. Havia também um áudio em que, depois de ouvir a explicação sobre o cartão, ela concordou com um novo saque.",
+   "trecho": "ÁUDIO DE CONFIRMAÇÃO EM QUE A CONSUMIDORA, APÓS EXPLICAÇÃO OBJETIVA SOBRE A NATUREZA RMC, ANUI EXPRESSAMENTE A NOVO SAQUE"
+  },
+  "STJ-952128": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O tribunal de origem considerou válida a contratação eletrônica, feita com biometria facial e localização, e o STJ não reexaminou essas provas. O consumidor só conseguiu retirar uma multa que tinha recebido no processo.",
+   "trecho": "reconheceu a regularidade da contratação de cartão de crédito consignado por meio eletrônico, com utilização de biometria facial e sistema de geolocalização"
+  },
+  "TJSC-321691164873482878821505980320": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora negava a contratação, feita por telefone. O banco apresentou os áudios, documentos e comprovantes de depósito na conta dela. Ela perdeu e foi multada por alterar a verdade dos fatos.",
+   "trecho": "ÁUDIOS DE CONTRATAÇÃO VIA TELEFONE. IDENTIDADE, VOZ E DADOS DO CONTRATO"
+  },
+  "STJ-952111": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O consumidor dizia que o dinheiro foi depositado em conta diferente. O STJ não analisou esse ponto, porque teria de rever provas e o contrato. Só retirou uma multa aplicada no processo. O texto não diz se o contrato valeu.",
+   "trecho": "O reconhecimento de inadimplemento positivo, por suposto depósito em conta diversa, esbarra nos óbices das Súmulas 5/STJ e 7/STJ"
+  },
+  "STJ-1449226": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ voltou atrás em decisão anterior e devolveu o processo ao tribunal de origem, para esperar o Tema 1.414. Nele, vai definir quando o contrato de cartão consignado é válido e o que acontece se for anulado. O texto não diz quem recorreu.",
+   "trecho": "definição de parâmetros objetivos para a aferição da validade dos contratos de cartão de crédito consignado, bem como às consequências jurídicas da eventual invalidação do ajuste"
+  },
+  "TJSC-321721331926084214934739712637": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco não apresentou o contrato do cartão benefício (RCC), e o tribunal desfez o negócio. A devolução será em dobro, porque a contratação é de 2022, depois da data de corte do STJ (30/3/2021). Não houve dano moral, por falta de prova.",
+   "trecho": "IN CASU, NÃO VEIO AOS AUTOS O CONTRATO CELEBRADO ENTRE AS PARTES NA MODALIDADE CARTÃO CONSIGNADO DE BENEFÍCIO (RCC)"
+  },
+  "TJSC-321710448667074763803555637211": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os dois lados recorreram, e o banco ganhou. Ele não apresentou o contrato, mas ficou provado que nada foi descontado da aposentadoria e que o cartão não foi usado. Só a reserva de margem, sem desconto, não gera devolução nem indenização.",
+   "trecho": "SIMPLES RESERVA DE MARGEM, SEM REALIZAÇÃO DE DESCONTOS, QUE NÃO ENSEJA INDENIZAÇÃO DE NATUREZA MATERIAL OU MORAL"
+  },
+  "TJSC-321720090366053940587385716568": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco não levou o contrato do cartão benefício (RCC) ao processo, e não foi possível saber se informou o cliente. O tribunal desfez o negócio e mandou devolver em dobro. Negou o dano moral, porque nada provou ofensa à dignidade.",
+   "trecho": "DEVER DE INFORMAÇÃO E BOA-FÉ CONTRATUAL DA CASA BANCÁRIA QUE NÃO PODEM SER VERIFICADOS"
+  },
+  "TJSC-321709229872056588025752475355": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu e ganhou. O contrato estava assinado e explicava o cartão com clareza. O termo de consentimento do INSS não era obrigatório na data da contratação. Os pedidos do consumidor foram negados.",
+   "trecho": "NATUREZA E CARACTERÍSTICAS DA PACTUAÇÃO ESPECIFICADAS DE FORMA CLARA NO DOCUMENTO"
+  },
+  "TJSC-321707401295324616325377622438": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O consumidor tinha ganhado uma parte na sentença, mas o banco recorreu e virou o resultado. O contrato assinado descrevia bem o cartão, e o termo de consentimento ainda não era exigido naquela data.",
+   "trecho": "DESNECESSIDADE, NO CASO, DE APRESENTAÇÃO DO TERMO DE CONSENTIMENTO ESCLARECIDO (TCE) EM RAZÃO DA DATA DA CELEBRAÇÃO DO CONTRATO"
+  },
+  "TJSC-321701964102699543316158137007": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu e ganhou. Apresentou o contrato assinado, com as características do cartão bem explicadas, e o consumidor não provou que foi levado a erro. Pela data, o termo de consentimento do INSS não era necessário.",
+   "trecho": "INSTRUMENTO CONTRATUAL ANEXADO AO PROCESSO E ASSINADO PELA PARTE AUTORA"
+  },
+  "TJSC-321709827631704136369447895966": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O contrato estava assinado, mas faltava o termo de consentimento esclarecido, já obrigatório pelas normas do INSS. O tribunal manteve a troca do cartão por empréstimo consignado. O banco só conseguiu retirar o dano moral.",
+   "trecho": "NEGÓCIO JURÍDICO, CONTUDO, DESACOMPANHADO DO TERMO DE CONSENTIMENTO ESCLARECIDO"
+  },
+  "STJ-1522970": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor perdeu pelo prazo: assinou em julho de 2018 e só entrou com a ação em novembro de 2023. O STJ manteve a regra de quatro anos contados da assinatura para anular o contrato por engano.",
+   "trecho": "fixa o termo inicial da decadência quadrienal na celebração do negócio jurídico por vício de consentimento"
+  },
+  "STJ-1521581": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "As instâncias anteriores concluíram que a contratação foi regular e que não houve engano. O recurso contra isso não foi analisado, porque o STJ não reexamina fatos e provas.",
+   "trecho": "É inviável rever o entendimento firmado pelas instâncias ordinárias acerca da ausência de vício de consentimento e da regularidade da contratação"
+  },
+  "STJ-1515243": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora contestou o contrato eletrônico e perdeu. O tribunal local aceitou como prova a biometria facial, a localização, a sequência de confirmações e o dinheiro recebido por ela. O STJ não reexaminou isso.",
+   "trecho": "diante da demonstração de biometria facial, geolocalização, encadeamento de aceites e efetivo proveito econômico obtido pela consumidora"
+  },
+  "STJ-1507345": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ negou a suspensão do processo à espera do Tema 1.414, porque o recurso não cumpriu os requisitos para ser julgado. Também não reviu as provas sobre engano e informação. O texto não diz quem recorreu nem quem tinha ganhado.",
+   "trecho": "não alcança processo cujo recurso especial não foi conhecido por ausência de preenchimento dos pressupostos de admissibilidade"
+  },
+  "STJ-1513467": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O tribunal local deu razão ao banco, por achar a contratação regular. O consumidor queria perícia na assinatura. O STJ negou: cabe ao banco provar que ela é verdadeira (Tema 1.061), mas outras provas podem bastar.",
+   "trecho": "não impondo a obrigatoriedade de apresentação de original nem a realização de perícia quando os elementos dos autos são suficientes"
+  }
+ },
+ "resumo": {
+  "frase": "Às vezes: depende do que o banco consegue provar sobre a informação dada ao cliente. Nos casos lidos, contrato claro e aceito manteve o cartão, enquanto a falta do contrato ou de informação levou a desfazer o negócio ou a trocá-lo por empréstimo; o STJ ainda vai fixar a regra geral no Tema 1414.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Quando o cartão foi mantido",
+    "texto": "No TJSC, o contrato valeu quando o documento assinado dizia com clareza que era um cartão com desconto no benefício, chamado de RMC ou RCC [TJSC-321746557502955326359835452850] [TJSC-321731529491334886224373311984]. Também serviram de prova a assinatura digital com biometria facial [TJSC-321758204942529054883650874915], um termo com a figura do cartão em destaque [TJSC-321683229190056194859438702352] e o áudio em que a cliente aceitou novo saque [TJSC-321756490599399464001407486172]. Nunca ter usado o cartão em compras não mudou o resultado [TJSC-321756490599399464001407789564], e usá-lo por longo período, com saques, pesou contra o cliente [STJ-921965]. No STJ, recursos de consumidores pararam porque o tribunal não reexamina provas, o que não significa que ele tenha aprovado cada contrato [STJ-1438601] [STJ-1515243]."
+   },
+   {
+    "titulo": "Quando o contrato foi desfeito ou mudado",
+    "texto": "Em dois casos do TJSC, o banco não levou ao processo o contrato do cartão: o negócio foi desfeito, e as partes voltaram à situação anterior [TJSC-321721331926084214934739712637] [TJSC-321720090366053940587385716568]. Em outro, o contrato estava assinado, mas faltava o termo de consentimento esclarecido, e o cartão virou empréstimo consignado comum [TJSC-321709827631704136369447895966]. O STJ deixou valer uma decisão que fez essa mesma troca por falha de informação, sem reexaminar as provas [STJ-1457816]. Mas nem sempre a falta do contrato basta: sem nenhum desconto no benefício, o TJSC não viu o que devolver ou indenizar [TJSC-321710448667074763803555637211]."
+   },
+   {
+    "titulo": "A data do contrato importa",
+    "texto": "O termo de consentimento esclarecido serve para mostrar que o cliente sabia que contratava um cartão [STJ-1438601]. Nos casos lidos, o TJSC só o considerou obrigatório a partir de uma norma do INSS publicada em 31/12/2018, que passou a valer noventa dias depois [TJSC-321709827631704136369447895966] [TJSC-321709229872056588025752475355]. Contratos mais antigos foram mantidos sem o termo, porque o documento assinado já explicava o cartão [TJSC-321756490599399464001407789564] [TJSC-321707401295324616325377622438]."
+   },
+   {
+    "titulo": "Prazo para entrar com a ação",
+    "texto": "As decisões lidas do STJ divergem. Em duas, quem diz que contratou por engano tem quatro anos para pedir a anulação, contados da assinatura; a mais recente é de novembro de 2026 [STJ-942721] [STJ-1522970]. Em março de 2026, a Terceira Turma contou o prazo a partir do último desconto, porque a cobrança se repete todo mês [STJ-952146]. Em fevereiro de 2026, a Quarta Turma aplicou dez anos, contados da assinatura, a um pedido de revisão por falta de informação [STJ-949048]."
+   },
+   {
+    "titulo": "Devolução do dinheiro e dano moral",
+    "texto": "O TJSC segue a tese de que anular o contrato não gera, por si só, dano moral: é preciso provar uma ofensa concreta [TJSC-321721331926084214934739712637] [TJSC-321709827631704136369447895966]. Nos dois casos desfeitos por falta do contrato, a devolução foi em dobro, com base em regra do STJ para cobranças contrárias à boa-fé feitas depois de 30/3/2021 [TJSC-321721331926084214934739712637] [TJSC-321720090366053940587385716568]. Em outros casos, a devolução foi simples [TJSC-321752182148462752819740573150] [STJ-1457816]. Atenção: em setembro de 2026, depois dessas decisões, o STJ fixou o Tema 929, que afasta a devolução em dobro quando a cláusula usada para cobrar só mais tarde é declarada nula."
+   },
+   {
+    "titulo": "O que o STJ ainda vai decidir",
+    "texto": "O Tema 1414 vai definir quando o contrato de cartão consignado é válido e o que acontece se for anulado; até lá, a ordem é suspender os processos sobre o assunto em todo o país [STJ-1449226]. A suspensão não alcança o caso em que o recurso ao STJ nem cumpriu os requisitos para ser julgado [STJ-1507345]. Em abril de 2025, o STJ também já tinha separado para julgamento a dúvida sobre dano moral automático [STJ-000906773]."
+   }
+  ],
+  "favor": [
+   "TJSC-321709827631704136369447895966",
+   "TJSC-321721331926084214934739712637",
+   "TJSC-321720090366053940587385716568",
+   "STJ-1457816",
+   "TJSC-321752182148462752819740573150",
+   "STJ-949048"
+  ],
+  "contra": [
+   "TJSC-321746557502955326359835452850",
+   "TJSC-321758204942529054883650874915",
+   "TJSC-321683229190056194859438702352",
+   "TJSC-321756490599399464001407486172",
+   "TJSC-321709229872056588025752475355",
+   "STJ-921965"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-11-17",
+  "total": 29522,
+  "placar": {
+   "outro": 2308,
+   "negou": 15962,
+   "nao_conheceu": 303,
+   "aceitou": 4846,
+   "em_parte": 5968,
+   "nao_identificado": 135
+  },
+  "precedentes": {
+   "Súmula 297": "vigente",
+   "Tema 929": "com tese (2026-09-15)",
+   "Tema 1414": "sem tese"
+  }
+ }
+}

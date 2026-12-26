@@ -1,0 +1,316 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-000802595": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Só discutiu desde quando o benefício é pago. Vale o dia seguinte ao fim do auxílio-doença; se não houve auxílio-doença nem pedido ao INSS, vale a data em que o INSS foi chamado ao processo. O texto não diz quem recorreu.",
+   "trecho": "o termo inicial do auxílio-acidente é a data seguinte ao dia da cessação do auxílio-doença, quando este for pago ao segurado"
+  },
+  "TJSC-321675192759567859136700723716": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O trabalhador tinha ganhado, mas o INSS recorreu e reverteu. O acidente de trabalho foi provado, só que a lesão no punho direito curou sem sequela e a perícia não viu perda de capacidade.",
+   "trecho": "LESÃO NO PUNHO DIREITO TRATADA E CONSOLIDADA SEM SEQUELA"
+  },
+  "STJ-000819962": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O segurado recebia auxílio-acidente desde 1993 e se aposentou em janeiro de 1998. Queria os dois e perdeu: só dá para juntar se a lesão e a aposentadoria forem anteriores à mudança da lei, em 1997.",
+   "trecho": "permitida somente quando a eclosão da lesão incapacitante e a concessão da aposentadoria forem anteriores à edição da Lei 9.528/1997"
+  },
+  "TJSC-321678900791720261565532508862": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu um pouco do movimento do polegar. O TJSC negou: lesão mínima pode dar direito, mas precisa trazer alguma dificuldade no trabalho, e o ortopedista disse duas vezes que não havia.",
+   "trecho": "As lesões podem ser mínimas e serem mínimas as dificuldades; mas elas devem existir"
+  },
+  "STJ-000845952": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O tribunal de origem disse que não havia perda de capacidade para o trabalho habitual. O segurado recorreu e o STJ negou, porque não reexamina provas.",
+   "trecho": "tendo o Tribunal a quo consignado que inexiste diminuição da capacidade para a atividade que o segurado habitualmente exercia"
+  },
+  "TJSC-321685461821428514844541866615": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Acidente de trabalho de 1980. O INSS recorreu e ganhou em parte: a ligação com o trabalho foi provada, mas valia a lei da época, que dava outro benefício, o auxílio-suplementar, e não o auxílio-acidente.",
+   "trecho": "CASO, TODAVIA, DE AUXÍLIO-SUPLEMENTAR. INCIDÊNCIA DA LEI N. 6.367/1976"
+  },
+  "STJ-000809505": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O segurado já tinha conseguido trocar o auxílio-suplementar por auxílio-acidente e queria valor maior. O STJ negou o aumento: vale a lei da data do acidente, e a lei que aumentou o benefício não volta no tempo.",
+   "trecho": "inviável a aplicação retroativa da legislação que majora o auxílio-acidente, devendo ser aplicada a legislação vigente ao tempo do evento danoso"
+  },
+  "TJSC-321733842497340172807589560493": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O INSS recorreu e reverteu o benefício: a perda de audição vinha da infância, e não se provou ligação com o trabalho.",
+   "trecho": "LESÃO AUDITIVA ADQUIRIDA NA INFÂNCIA. AUSÊNCIA DE PROVAS SOBRE O NEXO CAUSAL"
+  },
+  "STJ-000816960": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Perda de audição, mesmo pequena, pode dar direito, mas só se reduzir a capacidade de trabalho (Tema 22). Aqui o tribunal de origem não viu essa redução, e o STJ não reexaminou as provas.",
+   "trecho": "não houve comprovação da redução da capacidade laborativa, requisito essencial fixado em referido precedente"
+  },
+  "TJSC-321671024005379305399570287710": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Os dois lados recorreram. O trabalhador perdeu: a fratura da escápula (osso do ombro) curou sem sequela, segundo a perícia. O INSS ganhou o direito de receber do Estado o que adiantou para pagar o perito.",
+   "trecho": "a lesão já consolidada não causou qualquer sequela ou redução da capacidade laborativa"
+  },
+  "STJ-000855352": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O segurado tinha conseguido manter o auxílio-acidente de 1995 junto com a aposentadoria por idade de 2013. O INSS recorreu e reverteu: a lesão e a aposentadoria precisam ser anteriores à mudança da lei em 1997.",
+   "trecho": "e o início da aposentadoria sejam anteriores à alteração do art. 86, §§ 2º e 3º, da Lei 8.213/1991"
+  },
+  "TJSC-321689715960114141629590114072": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu: a perícia só notou menos massa muscular, com força, sensibilidade e movimento preservados. Lesão mínima dá direito, mas precisa atrapalhar o trabalho.",
+   "trecho": "confirmou preservação da sensibilidade, força e mobilidade do membro, o que representa capacidade para o labor"
+  },
+  "STJ-000833159": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Acidente de carro em 2005. O segurado ficou com limitação na perna, mas seguiu na mesma empresa, em funções mais bem pagas. O tribunal de origem negou o benefício, e o STJ não reexaminou as provas.",
+   "trecho": "continuou trabalhando na mesma empresa em que trabalhava à época do acidente, inclusive passando a exercer a função de maior remuneração"
+  },
+  "TJSC-321746634863801306337945813689": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O INSS reverteu o benefício de quem perdeu dois dedos da mão esquerda: não se provou que foi no trabalho, nem que a pessoa era segurada especial na época.",
+   "trecho": "AUSÊNCIA DE PROVAS SOBRE O NEXO CAUSAL ENTRE TAL LESÃO E O TRABALHO DO AUTOR, BEM COMO DE SUA CONDIÇÃO DE SEGURADO ESPECIAL"
+  },
+  "STJ-000847505": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A segurada quer receber auxílio-acidente junto com aposentadoria por tempo de contribuição. O STJ só decidiu que o processo não precisava esperar um julgamento do STF sobre outro assunto. O texto não diz quem recorreu.",
+   "trecho": "hipótese distinta da discutida nos presentes autos, em que a autora pretende a cumulação de auxílio-acidente com aposentadoria por tempo de contribuição"
+  },
+  "TJSC-321759266981517565963526905021": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O trabalhador tinha sequelas de um corte na mão esquerda e ganhou na primeira decisão. O INSS reverteu, porque não havia prova de que o acidente foi no trabalho.",
+   "trecho": "AUSÊNCIA DE PROVAS SOBRE A OCORRÊNCIA DE ACIDENTE DE TRABALHO. NEXO CAUSAL NÃO DEMONSTRADO"
+  },
+  "STJ-955964": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Trabalhador com silicose (doença do pulmão causada por poeira) ganhou auxílio-acidente de 50% do salário de benefício. O STJ antecipou o começo do pagamento: da entrega do laudo para a data em que o INSS foi chamado ao processo.",
+   "trecho": "na ausência de auxílio-doença anterior e de pedido administrativo, a data de início do benefício deve ser a da citação válida"
+  },
+  "TJSC-321684876072022994252066996954": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu: a leve redução na rotação do quadril não atrapalhava o trabalho. O TJSC também negou ouvir testemunhas, porque elas não mudariam a conclusão do perito.",
+   "trecho": "a leve redução de amplitude de rotação do quadril não traz nenhuma interferência no labor"
+  },
+  "STJ-000867509": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O auxílio-acidente era anterior à mudança da lei em 1997, mas a aposentadoria só veio em 2008. O segurado queria os dois e perdeu.",
+   "trecho": "a concessão do benefício de aposentadoria por tempo de contribuição ocorreu apenas em 12/5/2008, após a vigência da citada lei"
+  },
+  "TJSC-321706656778930294676016646145": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A trabalhadora se acidentou no trajeto, foi operada e tem placa de metal na clavícula. Mesmo assim perdeu: o laudo disse que não ficou sequela, e não havia prova em contrário.",
+   "trecho": "Não é pensionamento anômalo como decorrência de um infortúnio em si. O benefício exige que subsista restrição profissional"
+  },
+  "STJ-000812242": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O segurado queria somar auxílio-acidente e aposentadoria e perdeu: não tinha direito à aposentadoria antes da mudança da lei em 1997, então não havia direito adquirido.",
+   "trecho": "Não havendo implementado, em data anterior à alteração legal, o direito à aposentadoria, não tinha o segurado direito à cumulação em questão"
+  },
+  "TJSC-321710165463089539254024876463": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O INSS recorreu e perdeu. O trabalhador rompeu o menisco (no joelho), e o laudo confirmou que ele precisa de mais esforço para fazer o trabalho de sempre.",
+   "trecho": "SEQUELAS QUE EXIGEM MAIOR ESFORÇO PARA EXERCER O LABOR HABITUAL"
+  },
+  "STJ-000863198": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O auxílio-acidente começou em 2004 e a aposentadoria em 2011, os dois depois da mudança da lei em 1997. Por isso o segurado não pôde receber os dois juntos.",
+   "trecho": "de modo que é vedada a sua percepção conjuntamente com aquele benefício, nos termos da Súmula 507 do STJ"
+  },
+  "TJSC-321739971855729164929816383757": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A perícia não descartou a ligação da lesão com o trabalho, que exigia gestos repetitivos, e a dúvida favoreceu o segurado. O texto fala em benefício temporário no começo e em auxílio-acidente no fim. Não diz quem recorreu.",
+   "trecho": "há dúvida razoável que se resolve a favor do segurado para configuração do nexo acidentário"
+  },
+  "STJ-000868553": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Auxílio-acidente anterior à mudança da lei em 1997, mas aposentadoria só em 2004: o segurado não pôde receber os dois. O STJ também disse que o INSS não perdeu o prazo para rever o benefício.",
+   "trecho": "o auxílio-acidente mensal será devido até a véspera do início de qualquer aposentadoria ou até a data do óbito do segurado"
+  },
+  "TJSC-321697558098927672954304187745": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O INSS recorreu e perdeu. O perito disse que não havia perda de capacidade, mas reconheceu que o motorista, com lesão no punho, precisa de mais esforço para trabalhar. Isso bastou.",
+   "trecho": "o segurado precisa exercer maior esforço físico para desempenhar sua profissão"
+  },
+  "TJSC-321710851534969433936390275103": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O INSS reverteu o benefício: a sentença dava auxílio-acidente a partir de abril de 2020, mas o segurado já recebia aposentadoria por idade desde abril de 2019.",
+   "trecho": "IMPOSSIBILIDADE DE CUMULAÇÃO DO BENEFÍCIO DE AUXÍLIO-ACIDENTE COM QUALQUER ESPÉCIE DE APOSENTADORIA"
+  },
+  "TJSC-321751372911228470217102643468": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O segurado já tinha ganhado o auxílio-acidente em outro processo e pediu os atrasados desde o fim do auxílio-doença. Ganhou em parte: ficaram de fora as parcelas que passaram do prazo de cinco anos.",
+   "trecho": "AUXÍLIO-ACIDENTE DEVIDO DESDE O DIA SEGUINTE À CESSAÇÃO DO AUXÍLIO-DOENÇA NA ESFERA ADMINISTRATIVA"
+  },
+  "TJSC-321678900791720261565533134936": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Agricultor com lesão no punho direito. A perícia deste processo negou incapacidade, mas o laudo de outra ação mostrou limitações pequenas. O TJSC aceitou esse laudo e deu o benefício.",
+   "trecho": "Laudo em ação securitária, por sua vez, detalhou que existem concretamente limitações físicas, ainda que pequenas"
+  },
+  "TJSC-321753824162660006601817884089": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Motorista que perdeu parte da ponta de um dedo. O TJSC disse que essa perda importa para quem faz trabalho braçal, mas ainda faltava provar que foi no trabalho. Anulou a sentença para que as testemunhas sejam ouvidas.",
+   "trecho": "Recurso parcialmente provido para anular a sentença, retomando-se a instrução"
+  },
+  "TJSC-321726583862989468736095650053": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador perdeu a ponta do 4º dedo da mão direita. A perícia negou perda de capacidade, mas a câmara deu o benefício: quem perde parte do corpo, mesmo mínima, presume-se que faz mais esforço.",
+   "trecho": "EM RAZÃO DA PERDA ANATÔMICA, AINDA QUE MÍNIMA A LESÃO, É CABÍVEL O DEFERIMENTO DO BENEFÍCIO"
+  },
+  "TJSC-321735908096396861593217848526": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O INSS recorreu, mas o benefício ficou: o laudo confirmou perda parcial e permanente da capacidade por trauma no quarto dedo da mão direita. O recurso só foi aceito em parte; o texto trata também de correção e honorários.",
+   "trecho": "REDUÇÃO PARCIAL E PERMANENTE DA CAPACIDADE ATESTADA EM LAUDO PERICIAL"
+  },
+  "TJSC-321756230581915478514480925166": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A sentença mandou pagar desde o pedido ao INSS. O trabalhador recorreu e ganhou: o auxílio-acidente começa no dia seguinte ao fim do auxílio-doença.",
+   "trecho": "SENTENÇA QUE, INADVERTIDAMENTE, FIXOU O TERMO INICIAL DO BENEFÍCIO NA DATA DO REQUERIMENTO ADMINISTRATIVO"
+  },
+  "TJSC-321680026760934249874863309054": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Goleiro profissional com sequela no tornozelo. Tinha perdido e ganhou no recurso: mesmo pequena, a perda pesa para quem depende do corpo inteiro, e a carreira curta não tira o direito.",
+   "trecho": "Jogador de futebol profissional faz jus a auxílio-acidente"
+  },
+  "TJSC-321687526395911634901882106719": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu a ponta do 2º dedo da mão direita. O INSS reverteu o auxílio-acidente, porque o laudo disse que isso não limita o trabalho. O auxílio-doença por tempo determinado foi mantido.",
+   "trecho": "o laudo pericial evidenciou que o autor apresenta amputação da falange distal do 2º quirodáctilo direito; no entanto, a sequela não limita ou reduz a capacidade laborativa"
+  },
+  "TJSC-inf5007458752026824001820261124": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador levou relatórios médicos particulares para contestar a perícia e perdeu. O perito do juiz viu força, movimento e marcha normais, sem precisar de mais esforço no trabalho.",
+   "trecho": "Atestado particular não tem a força reflexiva de um laudo técnico"
+  },
+  "STJ-1527441": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador quis anular a perícia, que não viu sequela incapacitante. O STJ negou: não cabe a ele rediscutir a conclusão sobre incapacidade para o trabalho (Tema 1.246).",
+   "trecho": "é inadmissível Recurso Especial voltado à rediscussão das conclusões das instâncias ordinárias acerca da incapacidade laborativa"
+  },
+  "STJ-1526307": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O tribunal local disse que a doença não veio do trabalho nem foi agravada por ele. O trabalhador recorreu e o STJ negou, porque não reexamina provas.",
+   "trecho": "TRIBUNAL LOCAL QUE RECONHECE A INEXISTÊNCIA DE ORIGEM OCUPACIONAL DA PATOLOGIA"
+  },
+  "STJ-1526312": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador queria voltar a receber o benefício temporário e trocá-lo por auxílio-acidente. O tribunal local não viu ligação com o trabalho nem prova do acidente de trajeto, e o STJ não reexaminou as provas.",
+   "trecho": "tampouco a comprovação do acidente de trajeto, não há espaço para reforma pela via especial"
+  },
+  "STJ-1525615": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O trabalhador ganhou na primeira decisão, mas o tribunal encerrou o processo porque já havia outra ação igual, julgada antes. O STJ não analisou o caso, porque o recurso não atacou todos os motivos da recusa.",
+   "trecho": "reconhecer a existência de coisa julgada, diante da identidade entre a presente demanda e ação anteriormente ajuizada"
+  }
+ },
+ "resumo": {
+  "frase": "Recebe quem ficou com sequela permanente que reduz, mesmo que pouco, a capacidade para o trabalho que fazia. Só ter sofrido o acidente não basta: nos casos lidos, o pedido caiu quando a perícia não viu essa perda, quando faltou prova da ligação com o trabalho ou quando a aposentadoria veio depois de novembro de 1997.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Lesão pequena também pode dar direito",
+    "texto": "Pelo Tema 416, a sequela mínima basta, desde que atrapalhe o trabalho. No TJSC, ganharam um motorista com lesão no punho que precisa fazer mais esforço [TJSC-321697558098927672954304187745] e um goleiro com sequela no tornozelo [TJSC-321680026760934249874863309054]. Perderam quem teve pequena perda de movimento no polegar [TJSC-321678900791720261565532508862] ou no quadril [TJSC-321684876072022994252066996954], porque isso não interferia no trabalho."
+   },
+   {
+    "titulo": "Perda da ponta de um dedo: o TJSC divergiu",
+    "texto": "Em junho de 2023, a Quarta Câmara de Direito Público negou o auxílio-acidente, porque o laudo disse que a perda não limitava o trabalho [TJSC-321687526395911634901882106719]. Em setembro de 2024, a Terceira Câmara deu o benefício mesmo com perícia contrária, por presumir que a pessoa passa a fazer mais esforço [TJSC-321726583862989468736095650053]. Em julho de 2025, a Quinta Câmara também disse que essa perda importa para quem faz trabalho braçal, mas mandou antes ouvir testemunhas sobre a origem do acidente [TJSC-321753824162660006601817884089]."
+   },
+   {
+    "titulo": "A perícia pesa muito",
+    "texto": "Quando o perito do juiz diz que não ficou sequela nem perda de capacidade, o pedido pode ser negado mesmo com o acidente provado [TJSC-321675192759567859136700723716] [TJSC-321706656778930294676016646145]. Em novembro de 2026, relatórios de médicos particulares não bastaram para mudar isso [TJSC-inf5007458752026824001820261124]. Há exceção: um agricultor ganhou com o laudo de outro processo, que mostrava limitações pequenas [TJSC-321678900791720261565533134936]. O STJ não rediscute a conclusão sobre a capacidade para o trabalho, como diz o Tema 1246 [STJ-1527441]."
+   },
+   {
+    "titulo": "Ligação com o trabalho",
+    "texto": "A lei fala em acidente de qualquer natureza [STJ-000845952], mas nos processos por acidente de trabalho lidos foi preciso provar que a lesão veio dele. No TJSC, sem essa prova, o INSS reverteu o benefício de quem tinha sequelas de um corte na mão [TJSC-321759266981517565963526905021] e de quem perdeu audição na infância [TJSC-321733842497340172807589560493]. Quando a perícia não descartou a ligação e o trabalho exigia gestos repetitivos, a dúvida favoreceu o segurado [TJSC-321739971855729164929816383757]. Se o tribunal local diz que não há ligação, o STJ não reexamina as provas [STJ-1526307]."
+   },
+   {
+    "titulo": "Junto com aposentadoria",
+    "texto": "Só é possível receber os dois se a lesão e a aposentadoria forem anteriores a 11/11/1997, data da mudança da lei (Súmula 507 e Tema 555). Não adianta o auxílio-acidente ser antigo se a aposentadoria veio depois, como nos casos de 1998 [STJ-000819962], 2004 [STJ-000868553] e 2008 [STJ-000867509]. O TJSC decidiu no mesmo sentido e negou o auxílio a quem já recebia aposentadoria por idade [TJSC-321710851534969433936390275103]."
+   },
+   {
+    "titulo": "Desde quando recebe",
+    "texto": "O auxílio-acidente começa no dia seguinte ao fim do auxílio-doença, o benefício pago durante o afastamento. É o Tema 862, de junho de 2021, e no TJSC ele serviu para corrigir uma sentença que contava só do pedido ao INSS [TJSC-321756230581915478514480925166]. Também permitiu cobrar atrasados em um novo processo, menos as parcelas que passaram do prazo de cinco anos [TJSC-321751372911228470217102643468]. Se não houve auxílio-doença nem pedido ao INSS, conta da citação, que é quando o INSS é chamado ao processo [STJ-955964] [STJ-000802595]."
+   }
+  ],
+  "favor": [
+   "TJSC-321697558098927672954304187745",
+   "TJSC-321678900791720261565533134936",
+   "TJSC-321726583862989468736095650053",
+   "TJSC-321680026760934249874863309054",
+   "TJSC-321710165463089539254024876463",
+   "STJ-955964"
+  ],
+  "contra": [
+   "TJSC-321675192759567859136700723716",
+   "TJSC-inf5007458752026824001820261124",
+   "TJSC-321687526395911634901882106719",
+   "TJSC-321733842497340172807589560493",
+   "TJSC-321678900791720261565532508862",
+   "STJ-000868553"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-11-24",
+  "total": 4383,
+  "placar": {
+   "negou": 2791,
+   "aceitou": 888,
+   "em_parte": 274,
+   "nao_identificado": 267,
+   "outro": 128,
+   "nao_conheceu": 35
+  },
+  "precedentes": {
+   "Súmula 507": "vigente",
+   "Tema 18": "com tese (2009-04-22)",
+   "Tema 22": "com tese (2009-08-26)",
+   "Tema 156": "com tese (2009-11-25)",
+   "Tema 213": "com tese (2010-05-12)",
+   "Tema 416": "com tese (2010-08-25)",
+   "Tema 555": "com tese (2012-08-22)",
+   "Tema 556": "com tese (2012-08-22)",
+   "Tema 627": "com tese (2017-11-08)",
+   "Tema 862": "com tese (2021-06-09)",
+   "Tema 1246": "com tese (2024-11-13)"
+  }
+ }
+}

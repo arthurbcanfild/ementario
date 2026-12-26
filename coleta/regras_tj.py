@@ -256,18 +256,18 @@ _LUGAR = re.compile(r"(?i)\b(?:rua|avenida|bairro|loteamento|edif[ií]cio|reside
 
 _M = r"[A-ZÀ-Ü][A-Za-zÀ-ÿ'.]*"
 _NOME_LIVRE = _M + r"(?:\s+(?:d[aeo]s?|e|D[AEO]S?|E)\s+" + _M + r"|\s+" + _M + r"){0,6}"
-_MESES = r"(?:janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)"
+_MESES = r"(?:janeiro|fevereiro|março|(?<=de )marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)"
 # trechos que ficam como estão: julgadores, autores de livros, lugares em citações e meses
 _MANTER = re.compile("|".join((
-    r"(?i:\brel(?:ator)?(?:\(a\)|[aª])?\.?ª?(?:\s*\(a\))?\s*:?\s*(?:p/\s*(?:o\s*)?ac[óo]rd[ãa]o\s*:?\s*)?(?:o |a )?(?:(?:des(?:embargador)?(?:\(a\)|[aª])?\.?ª?|min(?:istr[oa])?(?:\(a\)|[aª])?\.?ª?|ju[ií]za?|substitut[oa]|convocad[oa]|de direito|de segundo grau|de 2[ºo] grau|designad[oa]|em)\s*:?\s*)*)" + _NOME_LIVRE,
+    r"(?i:\brel(?:ator)?(?:\(a\)|[aª])?(?![A-Za-zÀ-ÿ])\.?ª?(?:\s*\(a\))?\s*:?\s*(?:p/\s*(?:o\s*)?ac[óo]rd[ãa]o\s*:?\s*)?(?:o |a )?(?:(?:des(?:embargador)?(?:\(a\)|[aª])?\.?ª?|min(?:istr[oa])?(?:\(a\)|[aª])?\.?ª?|ju[ií]za?|substitut[oa]|convocad[oa]|de direito|de segundo grau|de 2[ºo] grau|designad[oa]|em)\s*:?\s*)*)" + _NOME_LIVRE,
     r"(?i:\b(?:desembargador(?:a|es)?|des(?:a|ª)?\.|min(?:a|ª)?\.|ministr[oa]|ju[ií]za?(?: de direito)?(?: (?:substitut[oa]|convocad[oa]))?)\s+)" + _NOME_LIVRE,
     r"(?i:\b(?:leciona|ensina|elucida|assevera|preleciona|esclarece|li[çc](?:ão|ões) d[eo]|magist[ée]rio d[eo]|escólio d[eo]|doutrina(?:dor)?(?: d[eo])?|professor(?:a|es)?|obra d[eo])\s+)" + _NOME_LIVRE + r"(?:(?:,| e) " + _NOME_LIVRE + r"){0,3}",
     r"\b(?!(?:ST[JF]|T[JR][A-Z]{1,3}|CNJ),)[A-ZÀ-Ü]{3,}(?: [A-ZÀ-Ü]{3,})?, (?!(?:Min|Des|Rel|Ministr\w+)\b)(?:[A-ZÀ-Ü][a-zà-ü]+(?: d[aeo]s?)? ?){1,5}\.(?= [\"“A-ZÀ-Ü])",
     r"(?<=[\"”'] )\(" + _NOME_LIVRE + r"(?:(?:,| e) " + _NOME_LIVRE + r"){0,3}",
     r"\bn\.?[ºo°]? ?[\d./\-]{7,}(?:/[A-Z]{2})?, d[aeo] [^,;()]{3,40}(?=,)",
-    r"\b(?:[A-ZÀ-Ü][\wÀ-ÿ&.\-]*\s+(?:d[aeo]s?\s+|D[AEO]S?\s+)?){1,6}(?:S\.?\s?/?\s?A\b\.?|LTDA\b\.?|Ltda\b\.?|EIRELI\b|Eireli\b|S\.?C\.?C\b)",  # empresas
+    r"\b(?:(?!(?:E|(?:CO)?R[ÉE]US?|R[ÉE]S?|AUTOR\w*|EXECUTAD\w*|APELAD\w*|APELANTES?|AGRAVAD\w*|AGRAVANTES?|REQUERID\w*)\s)[A-ZÀ-Ü][\wÀ-ÿ&.\-]*\s+(?:d[aeo]s?\s+|D[AEO]S?\s+)?){1,6}(?:S\.?\s?/?\s?A\b\.?|LTDA\b\.?|Ltda\b\.?|EIRELI\b|Eireli\b|S\.?C\.?C\b)",  # empresas
     r"(?i:\b" + _MESES + r"(?:(?:,| e|/| a) ?" + _MESES + r")*\b)")))
-# "RECURSO INTERPOSTO PELA CASA BANCÁRIA": em maiúsculas, só é nome se começar por um prenome
+# "RECURSO INTERPOSTO PELA CASA BANCÁRIA": em maiúsculas, só é nome se tiver um prenome ou duas palavras que não são comuns
 _MES_MAIUSC = {"ABRIL", "MARCO", "MARCOS"}
 _PELA_MAIUSC = re.compile(r"\b(?:INTERPOST|OPOST|IMPETRAD|AJUIZAD|PROPOST)\w+ (?:POR|PEL[OA]) (" + regras._NOME + r")")
 _SOBRA_MAIUSC = re.compile(r"\b((?:DE|DA|DO|POR|E|A|AO) )([A-ZÀ-Ü]{3,}) \[nome omitido\]")
@@ -284,14 +284,17 @@ def esconder(texto):
         return f"\ue000{len(guarda) - 1}\ue001"
 
     def pela(m):
-        p = sem_acento(m.group(1).split()[0]).lower()
-        return m.group(0) if not m.group(1).isupper() or p in regras._PRENOMES else tirar(m)
+        so = regras.so_o_nome(m.group(1))
+        tem = any(sem_acento(p).lower() in regras._PRENOMES for p in so.split()) or " " in so and not so.endswith(" S.") and not regras._NAO_NOME.search(so) and not _LUGAR.search(so)
+        return m.group(0) if not m.group(1).isupper() or tem else tirar(m)
 
     t = regras.esconder_pessoas(_PELA_MAIUSC.sub(pela, _MANTER.sub(tirar, texto)))
 
     def troca(m):
         nome = m.group(3)
-        if regras._NAO_NOME.search(nome) or _LUGAR.search(nome) or len(nome.replace(" ", "")) < 8 or " " not in nome.strip():
+        so = regras.so_o_nome(nome)
+        nome, resto = so, nome[len(so):]
+        if not nome or regras._NAO_NOME.search(nome) or _LUGAR.search(nome) or len(nome.replace(" ", "")) < 8 or " " not in nome.strip():
             return m.group(0)
         if nome.isupper() and not m.group(1).isupper():
             return m.group(0)
@@ -301,7 +304,7 @@ def esconder(texto):
         if re.match(r"\s*(?:&|LTDA|Ltda|S\.?/?A\b|EIRELI|Eireli|ME\b|EPP\b)", depois):
             return m.group(0)
         achados.add(nome)
-        return m.group(1) + m.group(2) + "[nome omitido]"
+        return m.group(1) + m.group(2) + "[nome omitido]" + resto
     achados = set()
     t = _CITA_TJ.sub(troca, t)
     for nome in achados:  # a mesma pessoa citada de novo, sem o papel ao lado

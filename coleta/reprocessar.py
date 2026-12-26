@@ -14,13 +14,14 @@ import base
 import regras
 import regras_tj
 import tjsc
+import trf4
 
 LOTE = 20000
 
 
 def versao():
     """Muda quando muda uma regra ou a lista de prenomes."""
-    nomes = hashlib.sha1(" ".join(sorted(regras._PRENOMES)).encode()).hexdigest()[:8]
+    nomes = hashlib.sha1(" ".join(sorted(regras._PRENOMES | regras._COMUNS)).encode()).hexdigest()[:8]
     return f"r{regras.VERSAO}t{regras_tj.VERSAO}n{nomes}"
 
 
@@ -28,6 +29,8 @@ def refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado):
     if tribunal == "STJ":
         return regras.esconder_pessoas(ementa), regras.esconder_na_decisao(decisao) if decisao else decisao, materia, resultado
     e = regras_tj.esconder(ementa)
+    if tribunal == "TRF4":
+        return e, decisao, *trf4.classificar(e, decisao, orgao, classe)
     return e, decisao, regras_tj.materia(e, orgao, classe, tjsc.competencia(orgao)), regras_tj.resultado(e)
 
 
@@ -40,7 +43,10 @@ def _um(linha):
 def main(arquivo):
     con = base.abrir(arquivo)
     con.execute("CREATE TABLE IF NOT EXISTS feito(nome TEXT PRIMARY KEY, versao TEXT)")
-    marca = "{}#{}#{}".format(versao(), *con.execute("SELECT count(*), max(rowid) FROM acordaos").fetchone())
+    for r in [r for (r,) in con.execute("SELECT DISTINCT relator FROM acordaos WHERE tribunal='TJSC'") if r.isupper()]:
+        con.execute("UPDATE acordaos SET relator=? WHERE relator=?", (tjsc.nome_relator(r), r))
+    con.commit()
+    marca = "{}e{}#{}#{}".format(versao(), regras.ESCONDE, *con.execute("SELECT count(*), max(rowid) FROM acordaos").fetchone())
     if con.execute("SELECT versao FROM feito WHERE nome='regras'").fetchone() == (marca,):
         print("nada a fazer")
         return

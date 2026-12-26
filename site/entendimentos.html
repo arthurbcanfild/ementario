@@ -17,24 +17,23 @@
   <div class="capa"><div class="largura">
     <h1>Como isso vem sendo decidido</h1>
     <p>Cada tema traz um resumo, os números por ano, as súmulas e as decisões dos dois lados, com link oficial.</p>
+    <form id="filtro" role="search" hidden>
+      <div class="caixa"><input id="f" type="search" enterkeyhint="done" autocomplete="off" aria-label="Procurar um tema" aria-controls="temas" placeholder="Procurar tema: pensão, pix…"></div>
+      <fieldset class="tribunais" id="areas" aria-label="Área"></fieldset>
+    </form>
   </div></div>
 </header>
 <main class="largura">
+<div id="achados" class="achados" hidden><p id="quantos" role="status"></p><p class="nota" id="oQueE"></p></div>
 <div id="temas" class="pastas"><p class="carregando">Carregando…</p></div>
-<p class="nota">As cores e o percentual contam o resultado dos recursos, não quem ganhou a causa.</p>
+<div id="naBase"></div>
+<p class="nota">As cores e os percentuais contam o resultado do recurso ou pedido, não quem ganhou a causa. A ementa nem sempre diz quem pediu: os pedidos identificados são só uma parte do total, e o percentual de cada lado vale só para eles.</p>
+<noscript><p>Esta página precisa de JavaScript ligado.</p></noscript>
 </main>
 <footer class="pe"><div class="largura">
   <p>As ementas vêm de bases públicas dos tribunais. A base pode não ter todos os julgados: confira sempre no site oficial antes de citar.</p>
   <p><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
 </div></footer>
-<script type="module">
-import { pasta } from "./pecas.js";
-import { CONFIG } from "./config.js";
-const caixa = document.getElementById("temas");
-try {
-  const { temas } = await (await fetch(CONFIG.dados + "entendimentos/indice.json", { cache: "no-cache" })).json(), areas = [...new Set(temas.map((t) => t.area))];
-  caixa.innerHTML = areas.map((a) => pasta(a, temas.filter((t) => t.area === a), { h: "h2", placar: true })).join("");
-} catch { caixa.innerHTML = "<p>Não foi possível carregar os temas. Confira sua conexão e recarregue a página.</p>"; }
-</script>
+<script type="module" src="entendimentos.js"></script>
 </body>
 </html>

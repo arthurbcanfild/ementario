@@ -14,6 +14,10 @@
 [data-area="Consumidor"] { --capa: #bcdcf3; }
 [data-area="Previdenciário"] { --capa: #f8d0af; }
 [data-area="Administrativo"] { --capa: #d7e1ae; }
+[data-area="Civil"] { --capa: #f5e19a; }
+[data-area="Processo civil"] { --capa: #e4d2b9; }
+[data-area="Empresarial"] { --capa: #ced6df; }
+[data-area="Tributário"] { --capa: #bde6bd; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 400 1.0625rem/1.55 Franklin, system-ui, sans-serif; color: var(--tinta); background: var(--papel); }
@@ -188,6 +192,12 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 .temas span { display: block; margin: .1rem 0 .5rem; line-height: 1.4; }
 .temas small { display: block; margin-top: .35rem; font-size: .875rem; }
 .temas .faixa { height: .4rem; gap: 1.5px; }
+.temas .pediu { margin-top: .1rem; }
+#filtro { margin-top: 1.1rem; } .capa #filtro + p { margin: 0; }
+.achados p { margin: 0; } #quantos { font-weight: 700; } .achados .nota { margin-top: .15rem; }
+.cores { list-style: none; display: flex; flex-wrap: wrap; gap: .15rem 1rem; margin: .35rem 0 0; padding: 0; color: var(--tinta); }
+.cores i { display: inline-block; width: .5rem; height: .95rem; margin-right: .4rem; vertical-align: -.1rem; }
+.procurar { margin: 1.5rem 0 0; }
 #inicio > .secao:first-child { margin-top: .4rem; } .secao + .abre { margin-top: .35rem; }
 /* gaveta: cada pasta fica na frente da anterior, com a aba em um terço diferente */
 .gaveta { --aba: 2.75rem; margin-top: 1rem; }
@@ -272,7 +282,7 @@ footer.pe a { display: inline-block; padding: .3rem 0; margin-right: 1.25rem; }
   #abrirFiltros { display: none; }
   .lado .legenda { grid-template-columns: 1fr; margin-top: .5rem; } .lado .legenda li, .lado .legenda button { min-height: 2.25rem; }
   .lado .filtro li label { font-size: .9375rem; padding: .28rem 0; }
-  .gaveta .pasta .aba { margin-left: calc(var(--i) * 19.2%); } .gaveta .pasta:last-child .aba { margin-left: auto; } .gaveta .pasta:first-child summary::after { border-top-left-radius: 0; }
+  .gaveta .pasta .aba { margin-left: calc(var(--i) / var(--ultima) * (100% - 17rem)); } .gaveta .pasta:last-child .aba { margin-left: auto; } .gaveta .pasta:first-child summary::after { border-top-left-radius: 0; }
   .gaveta .temas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; } .gaveta .temas li:nth-child(2) { border-top: 0; }
   .pastas { columns: 2; column-gap: 1.5rem; margin-top: 1.5rem; } .pastas .pasta { margin: 0; padding-bottom: 1.5rem; }
   #tudo { display: grid; grid-template-columns: minmax(0, 40rem) minmax(20rem, 1fr); grid-template-areas: "resumo numeros" "oficial numeros" "acordaos acordaos"; grid-template-rows: auto 1fr auto; gap: 0 clamp(2rem, 5vw, 4rem); }

@@ -21,24 +21,34 @@ export const porCento = (n, total) => { const x = (100 * n) / total; return n &&
 // Com `filtrar`, cada linha é um botão que liga e desliga aquele resultado; `escolhidos` são os ligados.
 export function barraPlacar(placar, total, { filtrar = false, escolhidos = [] } = {}) {
   return `<ul class="legenda${escolhidos.length ? " com-escolha" : ""}">${chavesDe({ ...Object.fromEntries(escolhidos.map((k) => [k, 0.1])), ...placar }).map((k) => {
-    const n = placar[k] ?? 0, x = `<i style="background:${RESULTADOS[k].cor}"></i><span>${RESULTADOS[k].nome}</span><b>${num(n)}<small>${porCento(n, total)}</small></b>`;
+    const n = placar[k] ?? 0, x = `<i style="background:${RESULTADOS[k].cor}"></i><span>${RESULTADOS[k].nome}</span><b>${num(n)}<small>${porCento(n, total).replace("menos de ", "&lt;")}</small></b>`;
     return `<li>${filtrar ? `<button type="button" data-resultado="${k}" aria-pressed="${escolhidos.includes(k)}">${x}</button>` : x}</li>`;
   }).join("")}</ul>`;
 }
 export const faixa = (placar) => `<div class="faixa" aria-hidden="true">${chavesDe(placar).map((k) => `<i style="flex:${placar[k]};background:${RESULTADOS[k].cor}"></i>`).join("")}</div>`;
 export const NOTA_PLACAR = "Isto é o resultado do recurso, não quem ganhou a causa. A base pode não ter todos os julgados.";
 
+// Quem recorreu ou pediu. Cada tema pode trocar "autor" e "réu" por nomes do assunto ("Consumidor", "Banco").
+export const NOMES_QUEM = { defesa: "Defesa", mp: "Ministério Público", autor: "Autor", reu: "Réu", "": "Não deu para identificar" };
+// O percentual precisa dizer o que foi negado e, quando a base permite saber, de quem era o pedido.
+export function desfecho(t) {
+  const quem = Object.entries(t.quem ?? {}).filter(([, x]) => x.total >= 30).sort((a, b) => b[1].total - a[1].total);
+  return `<small>${num(t.total)} acórdãos.${t.placar.negou ? ` ${porCento(t.placar.negou, t.total)} negaram o recurso ou pedido.` : ""}</small>` +
+    quem.map(([q, x]) => `<small class="pediu">${esc(t.nomes?.[q] ?? NOMES_QUEM[q])}: ${num(x.total)} pedidos identificados, ${porCento(x.negou, x.total)} negados</small>`).join("");
+}
+export const cores = () => `<ul class="cores">${Object.values(RESULTADOS).map((r) => `<li><i style="background:${r.cor}"></i>${esc(r.nome)}</li>`).join("")}</ul>`;
+
 // Uma pasta por área, com os temas dentro. `placar`: mostra também a faixa com os resultados.
 export function pasta(area, temas, { h = "h3", placar = false } = {}) {
-  const linha = (t) => `${placar && t.placar ? faixa(t.placar) : ""}<small>${num(t.total)} acórdãos${placar && t.placar?.negou ? `, ${porCento(t.placar.negou, t.total)} negaram` : ""}</small>`;
+  const linha = (t) => (placar && t.placar ? faixa(t.placar) + desfecho(t) : `<small>${num(t.total)} acórdãos</small>`);
   return `<section class="pasta" data-area="${esc(area)}"><${h}>${esc(area)}</${h}><ul class="temas">${temas.map((t) => `<li><a href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b><span>${esc(t.pergunta)}</span>${linha(t)}</a></li>`).join("")}</ul></section>`;
 }
 
 // Gaveta: as pastas ficam umas na frente das outras, só com a aba à mostra, e abrem ao toque (uma por vez).
 // `aberta`: já mostra a primeira (tela larga); no celular começam fechadas, para ver todas de uma vez.
-export const gaveta = (temas, aberta) => `<div class="gaveta">${[...new Set(temas.map((t) => t.area))].map((a, i) => {
+export const gaveta = (temas, aberta) => `<div class="gaveta" style="--ultima:${Math.max(1, new Set(temas.map((t) => t.area)).size - 1)}">${[...new Set(temas.map((t) => t.area))].map((a, i) => {
   const l = temas.filter((t) => t.area === a);
-  return `<details class="pasta" name="gaveta" data-area="${esc(a)}" style="--i:${i}" ${aberta && !i ? "open" : ""}><summary><span class="aba"><b>${esc(a)}</b> <small>${l.length} temas</small></span></summary><ul class="temas">${l.map((t) => `<li><a href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b><span>${esc(t.pergunta)}</span></a></li>`).join("")}</ul></details>`;
+  return `<details class="pasta" name="gaveta" data-area="${esc(a)}" style="--i:${i}" ${aberta && !i ? "open" : ""}><summary><span class="aba"><b>${esc(a)}</b> <small>${l.length} ${l.length === 1 ? "tema" : "temas"}</small></span></summary><ul class="temas">${l.map((t) => `<li><a href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b><span>${esc(t.pergunta)}</span></a></li>`).join("")}</ul></details>`;
 }).join("")}</div>`;
 
 // Pilhas de processos: uma por ano, cada folha com a cor do resultado. Puro, para poder testar.

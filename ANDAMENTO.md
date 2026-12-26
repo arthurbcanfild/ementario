@@ -6,14 +6,19 @@ Atualizado em 26/12/2026.
 - **Site no ar desde 26/12/2026:** [arthurbcanfild.github.io/projeto-jurisprudencia](https://arthurbcanfild.github.io/projeto-jurisprudencia/). Testado no endereço real, no tamanho de um celular: início, uma pesquisa, os 20 temas listados, um tema, cobertura e "Como funciona", sem erros.
 - **STJ, últimos 5 anos:** 232.481 acórdãos na conferência de hoje, de 02/02/2022 a 26/11/2026. A coleta semanal já trouxe mais 1.571 (234.052).
 - **Pesquisa:** palavras, frase exata, exclusão, sinônimos jurídicos, filtros, placar, gráfico por ano, copiar citação e "Analisar com a minha IA". "Sem registro" e "não contratado" agora sobem na lista, em vez de serem ignorados.
-- **Entendimentos:** 20 temas com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
+- **Entendimentos:** 36 temas com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
 - **Coleta semanal na nuvem:** baixa o que há de novo, monta o site inteiro, confere os resumos e avisa se algum tema precisa ser refeito. Testada em 26/12/2026.
 - **Repositório pronto para receber contribuições:** licença MIT, [CONTRIBUTING.md](CONTRIBUTING.md), testes automáticos em cada proposta. Histórico conferido: sem senha, chave, e-mail pessoal ou dado bruto.
 - **Remoção de acórdão a pedido:** `node indexador/remover.mjs BASE NUMERO` tira o acórdão na próxima montagem.
 
+- **Visual novo:** no ar desde 26/12/2026, testado no endereço real em navegador automático (Chromium), no tamanho de celular e de computador. Não testado no Safari.
+- **TJSC, portal antigo, completo:** 444.159 acórdãos das câmaras, de 22/11/2022 a 08/10/2025. Comparados 15 com a fonte oficial: 15 iguais.
+
 ## Em andamento
-- **Visual novo, esperando aprovação:** pastas coloridas por área, que abrem ao toque; gráfico em pilhas de folhas, em que tocar num ano ou resultado filtra a lista; sugestões enquanto a pessoa digita; tarja com o resultado em cada acórdão; ementa inteira dividida em parágrafos. Testado em navegador automático (Chromium) com telas de 320 a 1440 pontos; não foi testado num aparelho de verdade nem no Safari. Em 1.558 acórdãos reais, a ementa dividida ficou igual, letra por letra, à da base.
-- **TJSC:** coleta das câmaras, do mais recente para o mais antigo, no portal antigo. Roda no GitHub Actions, com 6 páginas ao mesmo tempo, e retoma de onde parou. No teste, 11.046 acórdãos em 87 segundos; os 440 mil devem levar cerca de 1 hora. Um dia lido pelo jeito antigo e pelo novo deu os mesmos 160 acórdãos.
+- **Decisões novas do TJSC (`coleta/informativos_tjsc.py`):** o tribunal publica todo mês, em PDF aberto, o Informativo da Jurisprudência Catarinense, com cerca de 50 decisões e a ementa inteira. As edições 155 a 170 deram 477 acórdãos que a base não tinha, o mais recente de 27/11/2026. É a seleção do próprio tribunal, não tudo o que ele julga. Ficam de fora turmas recursais, decisões que não são acórdão e assuntos que correm em segredo (família, infância, crimes sexuais). Entra no site com a próxima aprovação e depois toda segunda, sozinho.
+- **Nomes de partes:** regra corrigida. A antiga às vezes escondia, junto com o nome, um pedaço da frase em ementas em maiúsculas; os acórdãos afetados são relidos no portal (`coleta/reler_tjsc.py`). Na amostra de 90, achou os 90 e corrigiu 16.
+- **"Quem recorreu" nos temas:** a conta deduzia quem recorreu só quando o recurso era negado, e isso aumentava o percentual de negados. No tráfico privilegiado a defesa aparecia com 87%; nos acórdãos em que a ementa diz quem recorreu, são 75%. A dedução saiu.
+- **Entendimentos:** caixa de pesquisa e botões por área; cada tema diz o que foi negado e de quem era o pedido.
 
 ## Depende de uma pessoa
 1. ~~Tornar o repositório público~~: feito em 26/12/2026.
@@ -21,7 +26,7 @@ Atualizado em 26/12/2026.
 3. ~~Juntar o primeiro pedido de alterações na `main`~~: feito em 26/12/2026. O agendamento semanal já vale.
 4. ~~Contato para pedidos de remoção~~: preenchido em `site/config.js`.
 5. **Nome do site.** "Ementário" é provisório.
-6. **Enviar o pedido ao TJSC** pelos acórdãos posteriores a 08/10/2025: texto em [docs/pedido-ao-tjsc.md](docs/pedido-ao-tjsc.md).
+6. **Ler alguns resumos** dos temas antes de divulgar o site.
 
 ## Números reais
 
@@ -85,14 +90,29 @@ Furto foi lido na conversa principal (60 acórdãos, de 35 a 45 mil tokens). Os 
 | União estável | 323 | 191 | Medicamento | 481 | 261 |
 | Paternidade | 214 | 202 | Cobertura de plano | 3.187 | 182 |
 
+### Os 16 temas de 26/12/2026
+Escolhidos pela quantidade de acórdãos em cada área. Oito ajudantes leram 40 acórdãos por tema, do STJ e do TJSC. Conferência: os 36 temas passaram em `conferir_notas`; os números e datas de 129 frases foram comparados com a ementa ou com o texto oficial da súmula ou do tema; 41 acórdãos citados foram relidos. Nenhum erro encontrado. Falta a leitura por uma pessoa.
+
+| Tema | Acórdãos | Tema | Acórdãos |
+|---|---|---|---|
+| Cartão consignado | 29.522 | Reintegração de posse | 2.327 |
+| Juros abusivos | 15.479 | Júri popular | 2.137 |
+| Empréstimo não contratado | 9.547 | Prescrição na execução fiscal | 2.055 |
+| Nome negativado | 5.057 | Usucapião | 2.017 |
+| Auxílio-acidente | 4.383 | Bem de família | 1.791 |
+| Acidente de trânsito | 3.856 | Progressão de regime | 1.626 |
+| Penhora de salário | 3.847 | Acordo de não persecução penal | 1.484 |
+| Dívida da empresa e sócios | 2.828 | Desapropriação indireta | 1.118 |
+
 ## Tribunais pendentes e motivo
 Testes feitos em 26/12/2026.
 
 | Tribunal | Situação |
 |---|---|
-| TRFs, TNU, juizados | O portal de dados abertos do CJF derruba a conexão, daqui e do GitHub Actions. Nova tentativa hoje, mesmo resultado. |
+| TRF4, processos de Santa Catarina | Em coleta na nuvem desde 26/12/2026 (`coleta/trf4.py`). A pesquisa é aberta, sem captcha nem `robots.txt`, com ementa completa e link oficial. Estimativa: 115 mil acórdãos, de 5 a 14 horas. Paraná e Rio Grande do Sul ficam de fora: o tribunal inteiro passa de 1 GB. |
+| Outros TRFs, TNU, juizados | O portal de dados abertos do CJF derruba a conexão, daqui e do GitHub Actions. Nova tentativa hoje, mesmo resultado. |
 | STF | O site recusa o acesso (403). As teses e súmulas vinculantes vêm do Banco Nacional de Precedentes, do CNJ; os links para o site do STF não puderam ser abertos daqui. |
-| TJSC depois de 08/10/2025 | A pesquisa nova mostra captcha até em navegador comum aberto na nuvem. Consulta manual, no computador de uma pessoa, funciona, mas não serve para baixar a base. Alternativa a testar: a API pública do Diário de Justiça Eletrônico Nacional (`comunicaapi.pje.jus.br`), que recusa acesso de fora do Brasil. A nuvem do GitHub e esta ficam fora; precisaria de um computador no Brasil. Aberta no Brasil em 25/12/2026, para o dia 12/11/2025: a busca por "ementa" achou 159 publicações do TJSC, e a frase que fecha os acórdãos ("notas de julgamento") só 4. A primeira de cada busca era um despacho que citava acórdãos, não um acórdão. Pelo que vimos nesse dia, o Diário não parece servir para montar a base; não é prova definitiva. |
+| TJSC depois de 08/10/2025 | Entram só as decisões do informativo mensal. A pesquisa nova mostra captcha até em navegador comum aberto na nuvem. Consulta manual, no computador de uma pessoa, funciona, mas não serve para baixar a base. Alternativa a testar: a API pública do Diário de Justiça Eletrônico Nacional (`comunicaapi.pje.jus.br`), que recusa acesso de fora do Brasil. A nuvem do GitHub e esta ficam fora; precisaria de um computador no Brasil. Aberta no Brasil em 25/12/2026, para o dia 12/11/2025: a busca por "ementa" achou 159 publicações do TJSC, e a frase que fecha os acórdãos ("notas de julgamento") só 4. A primeira de cada busca era um despacho que citava acórdãos, não um acórdão. Pelo que vimos nesse dia, o Diário não parece servir para montar a base; não é prova definitiva. |
 | TST | O `robots.txt` pede que robôs não acessem a pesquisa. São cerca de 743 mil acórdãos no período. |
 | TJDFT, TJBA, TJPR, TJSP | Respondem. Adiados para caber em 1 GB. Só o TJDFT tem cerca de 540 mil. |
 | TJMG, TJGO, TJSE, TJAP, TJMA | Captcha. |
@@ -106,10 +126,12 @@ Testes feitos em 26/12/2026.
 - Os resumos dos temas leram só acórdãos do STJ e só a ementa.
 - Regras automáticas erram. O link oficial está em todos os resultados.
 
+- Um prenome raro, fora da lista de `coleta/prenomes.txt`, ainda pode aparecer sozinho em ementa em maiúsculas.
+
 ## Decisões
 - Dos estaduais, só o TJSC por enquanto, para não estourar o 1 GB grátis.
 - Índice estático, lido em pedaços pelo navegador: não há servidor para pagar nem para cair.
 - TJSC: teto de 440 mil acórdãos, os mais recentes, para o site ficar perto de 860 MB e sobrar espaço para o STJ crescer. O número está em `indexador/tribunais.json`.
 
 ## Próximo passo
-Terminar a coleta do TJSC, medir o espaço, remontar o índice e conferir os links do TJSC com a fonte.
+Aprovar o pedido de alterações aberto, conferir o site no ar com a base completa do TJSC e escolher os próximos temas.
