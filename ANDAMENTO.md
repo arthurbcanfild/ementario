@@ -155,3 +155,21 @@ Testes feitos em 26/12/2026.
 
 ## Próximo passo
 Receber as bases dos outros tribunais (PR 8) e publicar: TRF4 no `jurisprudencia-dados-2`, TRF2 e TRF6 no `-3`, TST no `-4`. Se algum passar de 1 GB, criar mais um.
+
+## Ideias para depois
+Pedidos do dono do projeto, ainda não começados. Vêm depois dos tribunais.
+
+### Colar a minuta inteira (pedido em 26/12/2026)
+Ampliar o "Colar um trecho da peça" para aceitar a peça toda, sem IA.
+1. Separar a peça por tópicos ou parágrafos.
+2. Achar em cada um os assuntos, artigos de lei, súmulas e temas citados.
+3. Deixar a pessoa marcar quais tópicos quer pesquisar.
+4. Mostrar os acórdãos de cada tópico, com link oficial e botão de copiar a citação, e indicar o tema pronto dos Entendimentos quando houver.
+5. O texto não pode sair do aparelho da pessoa.
+6. Opcional: botão para levar a minuta e os acórdãos para a IA da própria pessoa, com aviso para tirar nomes e dados do processo antes.
+
+Avisar na tela que o site acha por palavras e não entende a tese, e que o resultado mostra se o recurso foi aceito ou negado, não se ajuda o lado de quem pesquisa.
+Testar com minutas inventadas, no celular e no computador.
+
+O que já existe e serve de base: `site/colar.js` e `site/trecho.js` acham os assuntos de um parágrafo e o tema pronto, no próprio aparelho. Falta separar a peça em tópicos, reconhecer artigos, súmulas e temas citados, e mostrar o resultado por tópico.
+Cuidado com o item 5: hoje os assuntos escolhidos vão para o endereço da página (`?q=`). Na minuta, nem o texto nem trecho dele pode ir para lá.
