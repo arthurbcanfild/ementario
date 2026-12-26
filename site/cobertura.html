@@ -25,7 +25,7 @@ try {
   const c = await (await fetch(CONFIG.dados + "cobertura.json", { cache: "no-cache" })).json();
   document.getElementById("dentro").innerHTML = c.tribunais.map((t) => {
     const anos = Object.entries(t.anos), max = Math.max(...anos.map((a) => a[1]));
-    return `<h2>${esc(t.sigla)}, ${esc(t.nome)}</h2><p><b>${num(t.n)} acórdãos</b> julgados de ${dataBr(t.de)} a ${dataBr(t.ate)}.<br>Última atualização: ${dataBr(t.atualizado)}.<br>Fonte: <a href="${esc(t.url)}">${esc(t.fonte)}</a> ${t.licenca ? ` (licença ${esc(t.licenca)})` : ""}.</p>
+    return `<h2>${esc(t.sigla)}, ${esc(t.nome)}</h2><p><b>${num(t.n)} acórdãos</b> julgados de ${dataBr(t.de)} a ${dataBr(t.ate)}.<br>Última atualização: ${dataBr(t.atualizado)}.<br>Fonte: <a href="${esc(t.url)}">${esc(t.fonte)}</a>${t.licenca ? ` (licença ${esc(t.licenca)})` : ""}.</p>
     <table><thead><tr><th>Ano</th><th style="width:60%"></th><th class="n">Acórdãos</th></tr></thead><tbody>${anos.map(([a, n]) => `<tr><td>${a}</td><td><span style="display:block;height:.9rem;margin-top:.35rem;border-radius:0 4px 4px 0;background:var(--caneta);width:${(100 * n) / max}%"></span></td><td class="n">${num(n)}</td></tr>`).join("")}</tbody></table>${t.aviso ? `<p class="nota">Atenção: ${esc(t.aviso)}</p>` : ""}`;
   }).join("");
   document.getElementById("fora").innerHTML = `<table><tbody>${c.pendentes.map((p) => `<tr><th scope="row" style="width:38%">${esc(p.sigla)}</th><td>${esc(p.motivo)}</td></tr>`).join("")}</tbody></table>`;
