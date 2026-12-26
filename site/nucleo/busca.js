@@ -13,7 +13,7 @@ async function inflar(bytes) {
 const paraTexto = (b) => new TextDecoder().decode(b);
 const util = (texto) => tokens(texto).filter((k) => !k.vazia);
 // palavras comuns na fala, que não ajudam a achar o assunto
-const FALA = new Set("negou nega negaram quero preciso consegue conseguir quer saber caso assunto jurisprudencia acordao acordaos decisao decisoes julgado julgados".split(" ").map((p) => tokens(p)[0].t));
+const FALA = new Set("negou nega negaram quero preciso consegue conseguir quer saber fui fiz fez estou tenho tive queria gostaria caso assunto jurisprudencia acordao acordaos decisao decisoes julgado julgados".split(" ").map((p) => tokens(p)[0].t));
 const chaveDe = (texto) => util(texto).map((k) => k.t).join(" ");
 
 const EXPRESSOES = new Map(); // "plano saud" -> [grupos]
@@ -223,7 +223,7 @@ export class Buscador {
     // 3. exigência: até 3 termos, todos; acima disso tolera faltar os menos importantes
     let minimo = ng <= 3 ? 0.999 : 0.8, r = null;
     const obrig = q.grupos.map((g) => !!g.exata);
-    for (const tentativa of [minimo, 0.6]) {
+    for (const tentativa of [minimo, 0.6, 0.35]) {
       r = this.#pontuar(dados, idf, total * tentativa, obrig, filtros, ng);
       r.ampliada = tentativa !== minimo;
       if (r.hits.length >= (ng > 2 ? 3 : 1) || !ng || r.barrados) break;

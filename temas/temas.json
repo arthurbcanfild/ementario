@@ -1,0 +1,1314 @@
+[
+ {
+  "slug": "furto-insignificancia",
+  "titulo": "Furto e princípio da insignificância",
+  "area": "Criminal",
+  "pergunta": "Um furto de pequeno valor pode deixar de ser crime por insignificância?",
+  "pesquisa": "furto \"princípio da insignificância\"",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "insignific|bagatela",
+  "noTexto": "furt",
+  "lados": {
+   "favor": "Aplicaram a insignificância",
+   "contra": "Não aplicaram a insignificância"
+  },
+  "deduz": {
+   "defesa": "(?:insignificancia|bagatela|atipicidade material)[^a-z]{1,4}(?:[a-z ]{0,30}[^a-z]{1,3})?(?:inaplicabilidade|inaplicavel|impossibilidade|nao aplicacao|nao incidencia|nao reconhecimento|nao cabimento|inviabilidade|descabimento|afastamento|ausencia dos requisitos)|(?:inaplicabilidade|impossibilidade de (?:aplicacao|incidencia|reconhecimento)|nao aplicacao|nao incidencia|inviabilidade) d[oa] (?:aplicacao d[oa] )?(?:principio da )?(?:insignificancia|bagatela)",
+   "mp": "insignificancia\\. (?:aplicabilidade|possibilidade|incidencia|aplicacao)\\.|absolvicao mantida|atipicidade material reconhecida"
+  },
+  "recortes": [
+   {
+    "nome": "Réu reincidente ou com outros processos",
+    "regra": "reincid|reiteracao delitiva|habitualidade|contumacia|contumaz|maus antecedentes|multirreincid|outras acoes penais|acoes penais em curso"
+   },
+   {
+    "nome": "Furto qualificado",
+    "regra": "furto (?:[a-z]+ )?qualificado|furtos qualificados|qualificadora|forma qualificada|rompimento de obstaculo|escalada|concurso de (?:agentes|pessoas)|abuso de confianca"
+   },
+   {
+    "nome": "Valor acima de 10% do salário mínimo",
+    "regra": "(?:superior|acima|supera|superam|ultrapassa|ultrapassam|superava|ultrapassava|excede|excedente|superando|ultrapassando)[^.;]{0,60}(?:10|dez)[^.;]{0,20}(?:%|por cento)|mais de (?:10|dez) ?(?:%|\\(dez por cento)"
+   },
+   {
+    "nome": "Bem devolvido à vítima",
+    "regra": "restitui(?:cao|do|da|dos|das|ram)|devol(?:ucao|vid)|recuperad[oa]s?|recuperacao d[oa]s? (?:bens|bem|res|objeto)"
+   },
+   {
+    "nome": "Alimentos ou itens de higiene",
+    "regra": "generos? aliment|alimentos|comida|carne|chocolate|leite|queijo|desodorante|shampoo|xampu|sabonete|higiene|fralda|bebida|furto famelico"
+   },
+   {
+    "nome": "Repouso noturno",
+    "regra": "repouso noturno|periodo noturno|furto noturno"
+   }
+  ],
+  "sumulas": [
+   511,
+   567
+  ],
+  "temas": [
+   1205,
+   1144,
+   1087
+  ],
+  "vigiar": "insignific.*furt|furt.*insignific|bagatela.*furt"
+ },
+ {
+  "slug": "trafico-privilegiado",
+  "titulo": "Tráfico privilegiado",
+  "area": "Criminal",
+  "pergunta": "Quando a pena do tráfico pode ser reduzida pelo § 4º do art. 33?",
+  "pesquisa": "tráfico privilegiado",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "privilegiad|minorante|causa (?:especial )?de diminuicao|redutor|33, ?§ ?4",
+  "noTexto": "trafic",
+  "lados": {
+   "favor": "Aplicaram ou ampliaram a redução",
+   "contra": "Negaram ou limitaram a redução"
+  },
+  "deduz": {
+   "defesa": "(?:privilegiad[oa]|minorante|33, ?§ ?4[^a-z]{0,6}(?:da lei n?[^a-z]{0,20})?)[^a-z]{1,4}(?:[a-z ]{0,30}[^a-z]{1,3})?(?:inaplicabilidade|inaplicavel|impossibilidade|nao aplicacao|nao incidencia|nao reconhecimento|nao cabimento|inviabilidade|descabimento|afastamento|afastad[oa])|dedicacao (?:do (?:agravante|reu|paciente) )?a(?:s)? atividades? criminosas?",
+   "mp": "minorante\\. (?:aplicabilidade|possibilidade|incidencia|aplicacao)\\."
+  },
+  "recortes": [
+   {
+    "nome": "Quantidade ou tipo da droga",
+    "regra": "quantidade|natureza d[ao]s? (?:droga|entorpecente|substancia)"
+   },
+   {
+    "nome": "Processos ou inquéritos em andamento",
+    "regra": "(?:inqueritos?|acoes penais|acao penal|processos?)[^.;]{0,40} em (?:curso|andamento)"
+   },
+   {
+    "nome": "Atos infracionais",
+    "regra": "atos? infraciona"
+   },
+   {
+    "nome": "Quem transporta a droga (\"mula\")",
+    "regra": "\"?mulas?\\b|transporte (?:interestadual )?d[ae] (?:droga|grande)|transportador"
+   },
+   {
+    "nome": "Reincidência ou maus antecedentes",
+    "regra": "reincid|maus antecedentes"
+   },
+   {
+    "nome": "Arma, balança ou anotações",
+    "regra": "arma de fogo|municoes|municao|balanca|petrechos|anotacoes|caderno"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   600,
+   1139,
+   1154,
+   1241,
+   1381
+  ],
+  "vigiar": "33, ?§ ?4|trafico privilegiado"
+ },
+ {
+  "slug": "prisao-preventiva",
+  "titulo": "Prisão preventiva e garantia da ordem pública",
+  "area": "Criminal",
+  "pergunta": "O que justifica manter alguém preso antes da condenação?",
+  "pesquisa": "prisão preventiva garantia da ordem pública",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "prisao preventiva|custodia|segregacao|prisao cautelar",
+  "lados": {
+   "favor": "Soltaram ou trocaram por medidas mais leves",
+   "contra": "Mantiveram a prisão"
+  },
+  "deduz": {
+   "defesa": "constrangimento ilegal (?:nao |inexistente)|ausencia de constrangimento|prisao preventiva\\. fundamentacao idonea|custodia (?:devidamente )?fundamentada|segregacao (?:cautelar )?(?:devidamente )?fundamentada",
+   "mp": "fundamentacao inidonea|revogacao (?:da prisao )?mantida"
+  },
+  "recortes": [
+   {
+    "nome": "Quantidade de droga",
+    "regra": "quantidade[^.;]{0,40}(?:droga|entorpecente|cocaina|maconha|crack|apreendid)"
+   },
+   {
+    "nome": "Risco de novos crimes",
+    "regra": "reiteracao|reincid|antecedentes|contumacia|habitualidade"
+   },
+   {
+    "nome": "Prisão pedida muito depois do fato",
+    "regra": "contemporaneidade|contemporane[oa]"
+   },
+   {
+    "nome": "Medidas alternativas à prisão",
+    "regra": "medidas? cautelar(?:es)? (?:diversas?|alternativas?)|medidas alternativas|cautelares diversas"
+   },
+   {
+    "nome": "Mãe ou pai de criança",
+    "regra": "domiciliar[^.;]{0,120}(?:filh|crianca|mae|genitora|menor)|(?:filh|crianca|mae|genitora)[^.;]{0,120}domiciliar"
+   },
+   {
+    "nome": "Organização criminosa",
+    "regra": "organizacao criminosa|faccao|orcrim"
+   },
+   {
+    "nome": "Demora no processo",
+    "regra": "excesso de prazo"
+   }
+  ],
+  "sumulas": [
+   676
+  ],
+  "temas": [],
+  "vigiar": "prisao preventiva"
+ },
+ {
+  "slug": "busca-domiciliar",
+  "titulo": "Entrada da polícia em casa sem mandado",
+  "area": "Criminal",
+  "pergunta": "Quando a polícia pode entrar numa casa sem ordem do juiz?",
+  "pesquisa": "busca domiciliar sem mandado fundadas razões",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "domicil|residencia",
+  "lados": {
+   "favor": "Anularam a prova",
+   "contra": "Validaram a entrada"
+  },
+  "deduz": {
+   "defesa": "(?:domicil|residencia)[^.]{0,60}\\. (?:nao ocorrencia|inocorrencia|inexistencia|legalidade|licitude|validade|fundadas razoes (?:demonstradas|configuradas|evidenciadas|presentes))|existencia de fundadas razoes|justa causa (?:configurada|demonstrada|evidenciada)",
+   "mp": "ausencia de (?:fundadas razoes|justa causa)|ilicitude das provas|nulidade (?:reconhecida|configurada)|ilegalidade (?:reconhecida|configurada)"
+  },
+  "recortes": [
+   {
+    "nome": "Denúncia anônima",
+    "regra": "denuncias? anonimas?|delacao anonima|apocrif"
+   },
+   {
+    "nome": "Autorização do morador",
+    "regra": "(?:autorizacao|consentimento|anuencia|permissao)[^.;]{0,50}(?:morador|proprietari|residente|ingresso|entrada|reu|acusad|genitor|mae)|franque(?:ou|ada|ado)"
+   },
+   {
+    "nome": "Fuga para dentro de casa",
+    "regra": "fuga|fugiu|empreend(?:eu|eram)|correu"
+   },
+   {
+    "nome": "Droga ou arma vista de fora",
+    "regra": "visualiz|avist|cheiro|odor|arremess|dispens(?:ou|ar)"
+   },
+   {
+    "nome": "Vigilância antes da entrada",
+    "regra": "campana|monitoramento|investigacoes? previas?|diligencias? previas?|investigacao previa"
+   },
+   {
+    "nome": "Busca pessoal antes",
+    "regra": "busca pessoal|busca veicular|abordagem"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1163
+  ],
+  "vigiar": "ingresso.{0,60}(?:domicil|residencia)|inviolabilidade.{0,20}domicil|busca domiciliar",
+  "tambem": [
+   "ingresso em domicílio sem mandado",
+   "violação de domicílio fundadas razões"
+  ]
+ },
+ {
+  "slug": "busca-pessoal",
+  "titulo": "Busca pessoal e abordagem policial",
+  "area": "Criminal",
+  "pergunta": "O que a polícia precisa ter para revistar alguém na rua?",
+  "pesquisa": "busca pessoal fundada suspeita",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "busca pessoal|revista pessoal|busca veicular|fundada suspeita|abordagem|buscas? pessoa",
+  "lados": {
+   "favor": "Anularam a busca",
+   "contra": "Validaram a busca"
+  },
+  "deduz": {
+   "defesa": "fundada suspeita (?:configurada|demonstrada|evidenciada|presente|caracterizada)|(?:licitude|legalidade|validade) d[ao]|existencia de fundada suspeita|presenca de fundada suspeita|nulidade (?:nao|inexist|afastada)",
+   "mp": "ausencia de fundada suspeita|ilicitude das provas|absolvicao mantida"
+  },
+  "recortes": [
+   {
+    "nome": "Nervosismo da pessoa",
+    "regra": "nervos"
+   },
+   {
+    "nome": "Denúncia anônima",
+    "regra": "denuncias? anonimas?|delacao anonima|apocrif"
+   },
+   {
+    "nome": "Fuga ao ver a polícia",
+    "regra": "fuga|fugiu|fugir|empreend(?:eu|eram)|correu|evadi"
+   },
+   {
+    "nome": "Busca em veículo",
+    "regra": "veicul|automovel|motocicleta|carro"
+   },
+   {
+    "nome": "Guarda municipal",
+    "regra": "guardas? (?:civi[sl] )?(?:municipa|metropolitan)|guarda civil"
+   },
+   {
+    "nome": "Local conhecido por tráfico",
+    "regra": "(?:local|area|ponto|regiao)[^.;]{0,30}(?:conhecid|trafico|venda de drogas)"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1438,
+   1439,
+   1441
+  ],
+  "vigiar": "busca pessoal",
+  "tambem": [
+   "busca pessoal",
+   "busca veicular fundada suspeita"
+  ]
+ },
+ {
+  "slug": "reconhecimento-de-pessoas",
+  "titulo": "Reconhecimento de suspeito por foto ou pessoalmente",
+  "area": "Criminal",
+  "pergunta": "O reconhecimento feito sem as regras da lei serve para condenar?",
+  "pesquisa": "reconhecimento fotográfico art. 226 do CPP",
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "reconhecimento (?:fotograf|pessoal|de pessoa)|reconhecimento[^.]{0,30}226|art(?:igo)?\\.? 226",
+  "lados": {
+   "favor": "Invalidaram o reconhecimento",
+   "contra": "Mantiveram a condenação ou a prisão"
+  },
+  "deduz": {
+   "defesa": "existencia de outr[ao]s (?:provas|elementos)|outras provas|provas? independentes?|nulidade (?:nao|inexist|afastada)",
+   "mp": "absolvicao mantida|insuficiencia (?:de provas|probatoria)"
+  },
+  "recortes": [
+   {
+    "nome": "Há outras provas",
+    "regra": "outr[ao]s? (?:provas?|elementos)|provas? independentes?|elementos (?:de prova )?independentes|corroborad"
+   },
+   {
+    "nome": "Reconhecimento era a única prova",
+    "regra": "unic[ao] (?:prova|elemento)|exclusivamente (?:n[oa]|em) reconhecimento|apenas (?:n[oa]|em) reconhecimento|exclusivamente com base"
+   },
+   {
+    "nome": "Foto única ou álbum de suspeitos",
+    "regra": "album|foto(?:grafia)? unica|unica foto|show ?-?up|whatsapp|redes? socia"
+   },
+   {
+    "nome": "Repetido diante do juiz",
+    "regra": "(?:ratificad|confirmad|repetid|renovad)[^.;]{0,30}(?:juizo|judicial)|em juizo"
+   },
+   {
+    "nome": "Vítima já conhecia a pessoa",
+    "regra": "(?:ja )?(?:conhecia|conhecid[oa]) (?:d[ao] |o |a )|previamente conhecid|individualizacao"
+   },
+   {
+    "nome": "Prisão em flagrante logo depois",
+    "regra": "flagrante"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1258
+  ],
+  "vigiar": "reconhecimento (?:de pessoa|fotograf|pessoal)|art\\.? ?226",
+  "tambem": [
+   "reconhecimento fotográfico",
+   "reconhecimento de pessoas art. 226"
+  ]
+ },
+ {
+  "slug": "prisao-civil-alimentos",
+  "titulo": "Prisão por dívida de pensão alimentícia",
+  "area": "Família e sucessões",
+  "pergunta": "Quem deve pensão pode ser preso em quais casos?",
+  "pesquisa": "prisão civil alimentos",
+  "filtros": {
+   "materia": [
+    "Família e sucessões"
+   ]
+  },
+  "noTitulo": "alimentos|alimentar|alimenticia|prisao civil",
+  "noTexto": "prisao|prisional|coerc",
+  "lados": {
+   "favor": "Impediram, suspenderam ou aliviaram a prisão",
+   "contra": "Mantiveram a prisão"
+  },
+  "partes": {
+   "autor": "alimentand[oa]s?|exequentes?|credor[ae]?s?|filh[oa]s?",
+   "reu": "alimentantes?|devedor[ae]?s?|executad[oa]s?|pacientes?|genitor"
+  },
+  "nomes": {
+   "autor": "Quem recebe a pensão",
+   "reu": "Quem deve a pensão"
+  },
+  "habeas": "reu",
+  "recortes": [
+   {
+    "nome": "Pagou só uma parte",
+    "regra": "pagamento parcial|pagamentos parciais|parcialmente (?:pag|adimpl)|adimplemento (?:parcial|substancial)|quitacao parcial"
+   },
+   {
+    "nome": "Dívida antiga",
+    "regra": "(?:divida|debito|parcelas?|prestacoes)[^.;]{0,30}(?:antig|preterit)|atualidade|urgencia|tres (?:ultimas )?(?:prestacoes|parcelas)|sumula n?\\.? ?309"
+   },
+   {
+    "nome": "Desemprego ou falta de dinheiro",
+    "regra": "desempreg|incapacidade (?:financeira|economica|de pagar)|impossibilidade (?:absoluta|financeira|economica|de pagamento)|situacao financeira|hipossufici"
+   },
+   {
+    "nome": "Filho maior de idade",
+    "regra": "maioridade|maior(?:es)? de idade|filh[oa]s? maior|atingiu a maior|capaz"
+   },
+   {
+    "nome": "Ex-marido, ex-mulher ou avós",
+    "regra": "ex-?conjuge|ex-?espos|ex-?mulher|ex-?marido|ex-?companheir|avos\\b|avoeng|avo patern"
+   },
+   {
+    "nome": "Regime da prisão",
+    "regra": "domiciliar|regime (?:fechado|semiaberto|aberto)|pandemia|covid"
+   }
+  ],
+  "sumulas": [
+   309
+  ],
+  "temas": [],
+  "vigiar": "debito alimentar|prisao civil.{0,60}aliment|aliment.{0,60}prisao civil",
+  "tambem": [
+   "execução de alimentos prisão",
+   "devedor de alimentos prisão civil"
+  ]
+ },
+ {
+  "slug": "partilha-de-bens",
+  "titulo": "Partilha de bens no divórcio e na união estável",
+  "area": "Família e sucessões",
+  "pergunta": "O que entra na divisão dos bens do casal?",
+  "pesquisa": "partilha de bens divórcio união estável",
+  "filtros": {
+   "materia": [
+    "Família e sucessões"
+   ]
+  },
+  "noTitulo": "partilha|meacao",
+  "noTexto": "divorcio|uniao estavel|casamento|separacao judicial|regime de bens|conjuge|companheir|casal",
+  "lados": {
+   "favor": "Reconheceram o direito à partilha",
+   "contra": "Negaram a partilha ou a inclusão do bem"
+  },
+  "partes": {
+   "autor": "ex-?(?:espos|mulher|companheira)a?",
+   "reu": "ex-?(?:marido|companheiro)|varao"
+  },
+  "nomes": {
+   "autor": "Quem entrou com a ação",
+   "reu": "A outra parte"
+  },
+  "recortes": [
+   {
+    "nome": "Imóvel, inclusive financiado",
+    "regra": "imove(?:l|is)"
+   },
+   {
+    "nome": "FGTS, verbas do trabalho ou previdência",
+    "regra": "fgts|verbas? (?:trabalhista|rescisori|indenizatori)|previdencia (?:privada|complementar)|vgbl|pgbl|fundo de garantia"
+   },
+   {
+    "nome": "Empresa e cotas",
+    "regra": "quotas|cotas (?:societ|socia)|sociedade (?:empresari|limitada|simples|de advog)|participac(?:ao|oes) societ|empresa"
+   },
+   {
+    "nome": "Separação de bens",
+    "regra": "separacao (?:obrigatoria|legal|convencional|total|absoluta) de bens|regime da separacao|septuagenari|sumula n?\\.? ?377|sexagenari"
+   },
+   {
+    "nome": "Dívidas do casal",
+    "regra": "dividas?|passivo"
+   },
+   {
+    "nome": "Esforço comum",
+    "regra": "esforco comum"
+   },
+   {
+    "nome": "Herança ou doação",
+    "regra": "heranca|doacao|doad|herdad|sub-?rog"
+   }
+  ],
+  "sumulas": [
+   197,
+   655
+  ],
+  "temas": [],
+  "vigiar": "partilha.{0,60}(?:casal|conjug|divorcio|uniao)|separacao obrigatoria de bens|uniao estavel",
+  "tambem": [
+   "partilha de bens",
+   "meação regime de bens casamento",
+   "partilha divórcio",
+   "sobrepartilha"
+  ]
+ },
+ {
+  "slug": "uniao-estavel",
+  "titulo": "Reconhecimento de união estável",
+  "area": "Família e sucessões",
+  "pergunta": "O que prova que o casal vivia em união estável?",
+  "pesquisa": "reconhecimento de união estável",
+  "filtros": {
+   "materia": [
+    "Família e sucessões"
+   ]
+  },
+  "noTitulo": "uniao estavel|unioes estaveis",
+  "noTexto": "reconhec|configura|caracteriza",
+  "lados": {
+   "favor": "Reconheceram a união estável",
+   "contra": "Não reconheceram"
+  },
+  "partes": {
+   "autor": "companheir[oa]|convivente"
+  },
+  "nomes": {
+   "autor": "Quem entrou com a ação",
+   "reu": "A outra parte"
+  },
+  "recortes": [
+   {
+    "nome": "Depois da morte de um deles",
+    "regra": "post ?mortem|falecid|falecimento|de cujus|obito|morte"
+   },
+   {
+    "nome": "Relação ao mesmo tempo que um casamento",
+    "regra": "concubin|simultane|casad[oa]|paralel|separacao de fato|impediment"
+   },
+   {
+    "nome": "Namoro ou união estável",
+    "regra": "namoro"
+   },
+   {
+    "nome": "Moravam juntos",
+    "regra": "coabita|residiam|moravam|mesmo teto|vida em comum"
+   },
+   {
+    "nome": "Mesmo sexo",
+    "regra": "homoafetiv|mesmo sexo"
+   },
+   {
+    "nome": "Pensão por morte",
+    "regra": "pensao"
+   },
+   {
+    "nome": "Regime de bens",
+    "regra": "regime (?:de|da|patrimonial)|separacao obrigatoria|comunhao parcial"
+   }
+  ],
+  "sumulas": [
+   655
+  ],
+  "temas": [],
+  "vigiar": "uniao estavel",
+  "tambem": [
+   "reconhecimento e dissolução de união estável",
+   "união estável requisitos",
+   "união estável post mortem",
+   "união estável concubinato"
+  ]
+ },
+ {
+  "slug": "investigacao-de-paternidade",
+  "titulo": "Reconhecimento e contestação de paternidade",
+  "area": "Família e sucessões",
+  "pergunta": "Quando a paternidade é reconhecida ou desfeita?",
+  "pesquisa": "investigação de paternidade",
+  "filtros": {
+   "materia": [
+    "Família e sucessões"
+   ]
+  },
+  "noTitulo": "paternidade|filiacao|dna|parentalidade|vinculo (?:biologic|genetic)",
+  "lados": {
+   "favor": "Reconheceram ou mantiveram o vínculo",
+   "contra": "Negaram ou desfizeram o vínculo"
+  },
+  "partes": {
+   "autor": "investigante|filh[oa]",
+   "reu": "investigad[oa]s?|herdeiros|suposto pai|genitor|pai registral"
+  },
+  "nomes": {
+   "autor": "Quem entrou com a ação",
+   "reu": "A outra parte"
+  },
+  "recortes": [
+   {
+    "nome": "Recusa ao exame de DNA",
+    "regra": "recusa|negativa (?:em|de|a) (?:se )?(?:submet|realiz)|sumula n?\\.? ?301"
+   },
+   {
+    "nome": "Vínculo de afeto",
+    "regra": "socioafetiv|socio-afetiv|afetiv|multiparental"
+   },
+   {
+    "nome": "Processo antigo já encerrado",
+    "regra": "coisa julgada|rescisoria|relativizacao"
+   },
+   {
+    "nome": "Registro feito por engano",
+    "regra": "negatoria|anula(?:cao|toria)|vicio de consentimento|erro (?:substancial|no|quanto)|falsidade d[oe] registro"
+   },
+   {
+    "nome": "Suposto pai já morreu",
+    "regra": "post ?mortem|falecid|herdeir|espolio|exumacao|de cujus|avoeng"
+   },
+   {
+    "nome": "Alimentos junto",
+    "regra": "aliment"
+   }
+  ],
+  "sumulas": [
+   1,
+   277,
+   301
+  ],
+  "temas": [],
+  "vigiar": "investiga[a-z]+ de paternidade|\\bdna\\b|filiacao",
+  "tambem": [
+   "negatória de paternidade",
+   "paternidade socioafetiva",
+   "exame de DNA paternidade",
+   "anulação de registro civil paternidade"
+  ]
+ },
+ {
+  "slug": "plano-de-saude-cobertura",
+  "titulo": "Plano de saúde que nega tratamento",
+  "area": "Consumidor",
+  "pergunta": "O plano pode recusar o tratamento que o médico pediu?",
+  "pesquisa": "plano de saúde negativa de cobertura tratamento",
+  "filtros": {
+   "materia": [
+    "Consumidor"
+   ]
+  },
+  "noTitulo": "planos? (?:de|e|privado de assistencia a) saude|saude suplementar|operadora|seguro.saude",
+  "noTexto": "cobertura|custeio|custear|rol da ans|negativa|recusa",
+  "foraDoTitulo": "faixa etaria|reajuste",
+  "lados": {
+   "favor": "Mandaram cobrir ou indenizar",
+   "contra": "Não obrigaram a cobrir ou indenizar"
+  },
+  "partes": {
+   "autor": "beneficiari[oa]s?|consumidor(?:a|es)?|segurad[oa]s?|usuari[oa]s?|paciente",
+   "reu": "operadora|plano de saude|cooperativa|seguradora|administradora|unimed|entidade de autogestao"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Plano de saúde"
+  },
+  "recortes": [
+   {
+    "nome": "Fora da lista da ANS",
+    "regra": "rol (?:da|de|taxativ|exemplificativ|dos)|14\\.454"
+   },
+   {
+    "nome": "Dano moral",
+    "regra": "danos? mora(?:l|is)"
+   },
+   {
+    "nome": "Autismo",
+    "regra": "autis|\\btea\\b"
+   },
+   {
+    "nome": "Remédio em casa ou de uso não previsto na bula",
+    "regra": "off.?label|uso domiciliar|medicament|canabidiol|antineoplasic"
+   },
+   {
+    "nome": "Internação ou cuidado em casa",
+    "regra": "home care|internacao domiciliar|domiciliar"
+   },
+   {
+    "nome": "Cirurgia reparadora após bariátrica",
+    "regra": "bariatrica|reparador"
+   },
+   {
+    "nome": "Urgência ou carência",
+    "regra": "carencia|emergencia|urgencia"
+   },
+   {
+    "nome": "Fora da rede do plano",
+    "regra": "rede credenciada|fora da rede|reembolso|nao credenciad"
+   }
+  ],
+  "sumulas": [
+   302,
+   597,
+   608,
+   609
+  ],
+  "temas": [
+   990,
+   1032,
+   1067,
+   1069,
+   1082,
+   1316,
+   1365,
+   1375,
+   1463,
+   1467
+  ],
+  "vigiar": "planos? de saude",
+  "tambem": [
+   "plano de saúde cobertura",
+   "plano de saúde rol da ANS",
+   "plano de saúde recusa tratamento"
+  ]
+ },
+ {
+  "slug": "plano-de-saude-reajuste",
+  "titulo": "Aumento da mensalidade do plano de saúde",
+  "area": "Consumidor",
+  "pergunta": "Quando o aumento do plano de saúde é abusivo?",
+  "pesquisa": "plano de saúde reajuste mensalidade faixa etária",
+  "noTitulo": "reajuste|faixa etaria|mensalidade|sinistralidade",
+  "noTexto": "planos? (?:de|e|privado de assistencia a) saude|seguro.saude|saude suplementar",
+  "lados": {
+   "favor": "Reduziram ou mandaram rever o aumento",
+   "contra": "Mantiveram o aumento"
+  },
+  "partes": {
+   "autor": "beneficiari[oa]s?|consumidor(?:a|es)?|segurad[oa]s?|usuari[oa]s?|paciente",
+   "reu": "operadora|plano de saude|cooperativa|seguradora|administradora|unimed|entidade de autogestao"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Plano de saúde"
+  },
+  "recortes": [
+   {
+    "nome": "Mudança de idade",
+    "regra": "faixa etaria|faixas etarias|idos[oa]"
+   },
+   {
+    "nome": "Aumento pelo uso do plano (sinistralidade)",
+    "regra": "sinistralidade|vcmh|variacao de custos?"
+   },
+   {
+    "nome": "Plano coletivo",
+    "regra": "coletiv"
+   },
+   {
+    "nome": "Coletivo com poucas pessoas",
+    "regra": "falso coletivo|menos de (?:30|trinta)|poucos (?:beneficiari|participant|usuari)|atipic"
+   },
+   {
+    "nome": "Cálculo ou perícia",
+    "regra": "atuaria|pericia|percentual"
+   },
+   {
+    "nome": "Devolução do que pagou a mais",
+    "regra": "devolucao|restituicao|repeticao|prescri"
+   }
+  ],
+  "sumulas": [
+   608
+  ],
+  "temas": [
+   610,
+   952,
+   1016
+  ],
+  "vigiar": "reajuste.{0,120}plano|plano.{0,120}reajuste|faixa etaria",
+  "tambem": [
+   "plano de saúde reajuste",
+   "plano de saúde sinistralidade",
+   "plano de saúde faixa etária"
+  ]
+ },
+ {
+  "slug": "golpe-e-fraude-bancaria",
+  "titulo": "Golpes e fraudes bancárias",
+  "area": "Consumidor",
+  "pergunta": "O banco tem que devolver o dinheiro de quem caiu em golpe?",
+  "pesquisa": "fraude bancária golpe responsabilidade da instituição financeira",
+  "noTitulo": "fraude|golpe|fortuito|estelionato|fraudulent|transac(?:ao|oes)|operac(?:ao|oes) bancari|nao contratad|nao reconhecid",
+  "noTexto": "banc|instituicao financeira|instituicoes financeiras",
+  "foraDoTitulo": "licitacao|execucao fiscal|fraude a execucao|fraude contra credores|penal|habeas|trafico|lavagem",
+  "lados": {
+   "favor": "Responsabilizaram o banco",
+   "contra": "Não responsabilizaram o banco"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|correntista|cliente|titular",
+   "reu": "bancos?|instituic(?:ao|oes) (?:financeira|bancaria|de pagamento)s?|casa bancaria"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Banco"
+  },
+  "recortes": [
+   {
+    "nome": "Pix e transferências",
+    "regra": "\\bpix\\b|transferencias?|\\bted\\b"
+   },
+   {
+    "nome": "Cartão e senha",
+    "regra": "cartao|senha"
+   },
+   {
+    "nome": "Falso funcionário ou falsa central",
+    "regra": "falso funcionario|falsa central|central de atendimento|motoboy|engenharia social|preposto"
+   },
+   {
+    "nome": "Boleto falso",
+    "regra": "boleto"
+   },
+   {
+    "nome": "Empréstimo não contratado",
+    "regra": "emprestimo|consignad|mutuo"
+   },
+   {
+    "nome": "Culpa da vítima",
+    "regra": "culpa (?:exclusiva|concorrente)|fato exclusivo|fortuito externo"
+   },
+   {
+    "nome": "Dano moral",
+    "regra": "danos? mora(?:l|is)"
+   }
+  ],
+  "sumulas": [
+   479
+  ],
+  "temas": [
+   466,
+   1061
+  ],
+  "vigiar": "fraudes? e delitos praticados por terceiros|golpe|autenticidade da assinatura",
+  "tambem": [
+   "fortuito interno instituição financeira fraude",
+   "golpe do motoboy",
+   "golpe boleto falso",
+   "transações fraudulentas banco",
+   "súmula 479 fraude",
+   "empréstimo consignado fraude",
+   "golpe instituição financeira"
+  ]
+ },
+ {
+  "slug": "atraso-na-entrega-de-imovel",
+  "titulo": "Atraso na entrega de imóvel na planta",
+  "area": "Consumidor",
+  "pergunta": "O que o comprador recebe quando a construtora atrasa?",
+  "pesquisa": "atraso na entrega de imóvel promessa de compra e venda",
+  "noTitulo": "atraso|mora da (?:construtora|vendedora|promitente)|inadimplemento",
+  "noTexto": "(?:entrega|conclusao)[^.;]{0,40}(?:imove|obra|unidade|chaves|empreendimento|lote|apartamento)",
+  "lados": {
+   "favor": "Reconheceram direito do comprador",
+   "contra": "Negaram ou reduziram o direito do comprador"
+  },
+  "partes": {
+   "autor": "(?:promitentes? |promissari[oa]s? )?(?:comprador(?:a|es)?|adquirentes?)|consumidor(?:a|es)?",
+   "reu": "(?:promitentes? )?vendedor(?:a|es|as)?|construtoras?|incorporadoras?"
+  },
+  "nomes": {
+   "autor": "Comprador",
+   "reu": "Construtora"
+  },
+  "recortes": [
+   {
+    "nome": "Aluguel ou lucros cessantes",
+    "regra": "lucros cessantes|alugue(?:l|is)|locativ"
+   },
+   {
+    "nome": "Dano moral",
+    "regra": "danos? mora(?:l|is)|extrapatrimonia"
+   },
+   {
+    "nome": "Multa do contrato",
+    "regra": "clausula penal|multa (?:contratual|moratoria)|inversao da"
+   },
+   {
+    "nome": "Prazo extra de 180 dias",
+    "regra": "tolerancia|180"
+   },
+   {
+    "nome": "Devolução do que foi pago",
+    "regra": "rescisao|resolucao|restituicao|devolucao|distrato"
+   },
+   {
+    "nome": "Juros durante a obra",
+    "regra": "juros de obra|taxa de evolucao|evolucao da obra"
+   },
+   {
+    "nome": "Pandemia, chuva ou falta de material",
+    "regra": "pandemia|covid|forca maior|caso fortuito|fortuito"
+   }
+  ],
+  "sumulas": [
+   543
+  ],
+  "temas": [
+   970,
+   971,
+   996
+  ],
+  "vigiar": "atraso.{0,60}(?:entrega|imovel)|entrega d[oa] (?:imovel|unidade|chaves)",
+  "tambem": [
+   "atraso na entrega de imóvel",
+   "atraso entrega da obra construtora",
+   "atraso entrega unidade imobiliária"
+  ]
+ },
+ {
+  "slug": "aposentadoria-especial",
+  "titulo": "Aposentadoria especial e tempo especial",
+  "area": "Previdenciário",
+  "pergunta": "Que trabalho conta como especial para se aposentar antes?",
+  "pesquisa": "aposentadoria especial tempo especial agentes nocivos",
+  "filtros": {
+   "materia": [
+    "Previdenciário"
+   ]
+  },
+  "noTitulo": "especial|agentes? nociv|ruido|periculos|insalubr|vigilante",
+  "noTexto": "agentes? nociv|insalubr|periculos|ruido|\\bppp\\b|\\bepi\\b|condicoes especiais|atividades? especia|tempo especial",
+  "lados": {
+   "favor": "Reconheceram o tempo especial",
+   "contra": "Não reconheceram"
+  },
+  "partes": {
+   "autor": "segurad[oa]s?|beneficiari[oa]s?|pensionista|trabalhador(?:a)?|dependente",
+   "reu": "inss|instituto nacional d[oe] segur[oi](?:dade)? social|autarquia(?: previdenciaria| federal)?"
+  },
+  "nomes": {
+   "autor": "Segurado",
+   "reu": "INSS"
+  },
+  "recortes": [
+   {
+    "nome": "Ruído",
+    "regra": "ruido"
+   },
+   {
+    "nome": "Uso de equipamento de proteção",
+    "regra": "\\bepi\\b|equipamento de protecao"
+   },
+   {
+    "nome": "Eletricidade ou perigo",
+    "regra": "eletric|periculos"
+   },
+   {
+    "nome": "Vigilante",
+    "regra": "vigilante|vigilancia armada|guarda"
+   },
+   {
+    "nome": "Produtos químicos ou agentes biológicos",
+    "regra": "quimic|biologic|benzeno|hidrocarbonet|amianto|cancerig"
+   },
+   {
+    "nome": "Laudo e PPP",
+    "regra": "\\bppp\\b|laudo|perfil profissiograf|pericia"
+   },
+   {
+    "nome": "Contribuinte individual",
+    "regra": "contribuinte individual|autonomo|cooperad"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   694,
+   1031,
+   1083,
+   1090,
+   1124,
+   1291
+  ],
+  "vigiar": "atividade especial|tempo especial|aposentadoria especial|agente nocivo|condicoes especiais",
+  "tambem": [
+   "aposentadoria especial",
+   "tempo de serviço especial",
+   "atividade especial agentes nocivos",
+   "ruído PPP EPI",
+   "vigilante atividade especial"
+  ]
+ },
+ {
+  "slug": "pensao-por-morte",
+  "titulo": "Pensão por morte",
+  "area": "Previdenciário",
+  "pergunta": "Quem tem direito à pensão quando o segurado morre?",
+  "pesquisa": "pensão por morte dependente",
+  "filtros": {
+   "materia": [
+    "Previdenciário"
+   ]
+  },
+  "noTitulo": "pensao (?:por morte|previdenciaria)",
+  "lados": {
+   "favor": "Concederam, mantiveram ou ampliaram a pensão",
+   "contra": "Negaram ou limitaram a pensão"
+  },
+  "partes": {
+   "autor": "segurad[oa]s?|beneficiari[oa]s?|pensionista|trabalhador(?:a)?|dependente",
+   "reu": "inss|instituto nacional d[oe] segur[oi](?:dade)? social|autarquia(?: previdenciaria| federal)?"
+  },
+  "nomes": {
+   "autor": "Segurado",
+   "reu": "INSS"
+  },
+  "recortes": [
+   {
+    "nome": "Companheiro ou companheira",
+    "regra": "companheir|uniao estavel|concubin"
+   },
+   {
+    "nome": "Ex-cônjuge",
+    "regra": "ex-?conjuge|ex-?espos|ex-?marido|ex-?mulher|divorciad|separad[oa]"
+   },
+   {
+    "nome": "Criança sob guarda",
+    "regra": "menor sob guarda|sob (?:a )?guarda"
+   },
+   {
+    "nome": "Filho com deficiência ou inválido",
+    "regra": "invalid|deficien"
+   },
+   {
+    "nome": "Pais que dependiam do filho",
+    "regra": "genitor|mae|pais\\b|dependencia economica d[oa]s? (?:pais|mae|genitor)"
+   },
+   {
+    "nome": "Contribuição em dia",
+    "regra": "qualidade de segurado|carencia|contribuic"
+   },
+   {
+    "nome": "Data de início e atrasados",
+    "regra": "termo inicial|data do obito|habilitacao tardia|prescri|decadencia|parcelas vencidas"
+   }
+  ],
+  "sumulas": [
+   336,
+   416
+  ],
+  "temas": [
+   21,
+   643,
+   732,
+   1057,
+   1421
+  ],
+  "vigiar": "pensao por morte",
+  "tambem": [
+   "pensão por morte"
+  ]
+ },
+ {
+  "slug": "aposentadoria-rural",
+  "titulo": "Aposentadoria do trabalhador rural",
+  "area": "Previdenciário",
+  "pergunta": "Como provar o trabalho no campo para se aposentar?",
+  "pesquisa": "aposentadoria rural trabalho rural prova",
+  "filtros": {
+   "materia": [
+    "Previdenciário"
+   ]
+  },
+  "noTitulo": "rura(?:l|is)|ruricola|segurad[oa] especial|economia familiar|boia",
+  "lados": {
+   "favor": "Reconheceram o trabalho rural",
+   "contra": "Não reconheceram"
+  },
+  "partes": {
+   "autor": "segurad[oa]s?|beneficiari[oa]s?|pensionista|trabalhador(?:a)?|dependente",
+   "reu": "inss|instituto nacional d[oe] segur[oi](?:dade)? social|autarquia(?: previdenciaria| federal)?"
+  },
+  "nomes": {
+   "autor": "Segurado",
+   "reu": "INSS"
+  },
+  "recortes": [
+   {
+    "nome": "Só testemunhas",
+    "regra": "testemunh"
+   },
+   {
+    "nome": "Documentos usados como prova",
+    "regra": "inicio de prova|prova material|documenta|certidao"
+   },
+   {
+    "nome": "Documento em nome de parente",
+    "regra": "(?:conjuge|marido|espos|genitor|pai|familiar|terceiro)"
+   },
+   {
+    "nome": "Alguém da família trabalha na cidade",
+    "regra": "urban"
+   },
+   {
+    "nome": "Aposentadoria híbrida",
+    "regra": "hibrid|mista"
+   },
+   {
+    "nome": "Trabalho no campo perto da idade",
+    "regra": "imediatamente anterior|periodo (?:de )?carencia|idade minima|requisito etario"
+   },
+   {
+    "nome": "Tamanho da terra",
+    "regra": "modulos? fiscais|tamanho da propriedade|extensao da propriedade|grande produtor"
+   }
+  ],
+  "sumulas": [
+   149,
+   577
+  ],
+  "temas": [
+   297,
+   532,
+   533,
+   554,
+   638,
+   642,
+   1007,
+   1115
+  ],
+  "vigiar": "ruricola|segurado especial|servico rural|trabalh[a-z]+ rural|economia familiar",
+  "tambem": [
+   "aposentadoria rural",
+   "trabalhador rural prova testemunhal",
+   "segurado especial atividade rural",
+   "tempo de serviço rural",
+   "aposentadoria híbrida"
+  ]
+ },
+ {
+  "slug": "improbidade-dolo",
+  "titulo": "Improbidade administrativa e prova da intenção",
+  "area": "Administrativo",
+  "pergunta": "É preciso provar que o agente quis cometer a irregularidade?",
+  "pesquisa": "improbidade administrativa dolo Lei 14.230",
+  "noTitulo": "improbidade|improb[oa]",
+  "noTexto": "dolo|dolos|14\\.230",
+  "lados": {
+   "favor": "Mantiveram a condenação ou o processo",
+   "contra": "Absolveram, encerraram ou reduziram a pena"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: federal| estadual| do estado[a-z ]{0,25})?|parquet|mpf|municipio|uniao",
+   "reu": "agentes? publicos?|ex-?prefeit[oa]|particular(?:es)?|servidor(?:a|es)?|acusad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem acusa",
+   "reu": "Quem é acusado"
+  },
+  "recortes": [
+   {
+    "nome": "Lei nova em processo antigo",
+    "regra": "14\\.230|retroa|tema n?\\.? ?1\\.?199"
+   },
+   {
+    "nome": "Prova do dolo",
+    "regra": "dolo|dolos"
+   },
+   {
+    "nome": "Licitação ou contratação direta",
+    "regra": "licita|dispensa|inexigibilidade|fracionamento"
+   },
+   {
+    "nome": "Contratação sem concurso",
+    "regra": "sem concurso|temporari|nepotismo|contratacao (?:de )?(?:servidor|pessoal)"
+   },
+   {
+    "nome": "Bloqueio de bens",
+    "regra": "indisponibilidade|bloqueio"
+   },
+   {
+    "nome": "Prescrição",
+    "regra": "prescri"
+   },
+   {
+    "nome": "Tamanho da pena",
+    "regra": "dosimetria|proporcionalidade|sanc(?:ao|oes)|razoabilidade"
+   }
+  ],
+  "sumulas": [
+   634,
+   651
+  ],
+  "temas": [
+   1089,
+   1108,
+   1128,
+   1213,
+   1257,
+   1284,
+   1397
+  ],
+  "vigiar": "improbidade|8\\.429",
+  "tambem": [
+   "improbidade administrativa dolo específico",
+   "improbidade administrativa Lei 14.230 retroatividade"
+  ]
+ },
+ {
+  "slug": "concurso-publico-nomeacao",
+  "titulo": "Concurso público e direito à nomeação",
+  "area": "Administrativo",
+  "pergunta": "Quem passou no concurso tem direito de ser chamado?",
+  "pesquisa": "concurso público candidato aprovado nomeação",
+  "filtros": {
+   "materia": [
+    "Administrativo"
+   ]
+  },
+  "noTitulo": "concurso publico|candidat|nomeacao|certame|cadastro de reserva",
+  "noTexto": "nomea|convoca",
+  "lados": {
+   "favor": "Deram razão ao candidato",
+   "contra": "Negaram o pedido do candidato"
+  },
+  "partes": {
+   "autor": "candidat[oa]s?|impetrantes?|concursand[oa]",
+   "reu": "estado(?: d[eo] [a-z ]{3,20})?|uniao|municipio|distrito federal|ente publico|universidade|fazenda publica"
+  },
+  "nomes": {
+   "autor": "Candidato",
+   "reu": "Poder público"
+  },
+  "recortes": [
+   {
+    "nome": "Dentro das vagas do edital",
+    "regra": "dentro d[oa]s? (?:numero de )?vagas|numero de vagas (?:previst|ofertad|oferecid)"
+   },
+   {
+    "nome": "Cadastro de reserva",
+    "regra": "cadastro (?:de )?reserva|fora d[oa]s? (?:numero de )?vagas|excedente|alem d[oa]s? (?:numero de )?vagas"
+   },
+   {
+    "nome": "Contratação de temporários no lugar",
+    "regra": "temporari|precari|terceiriz|preteri"
+   },
+   {
+    "nome": "Desistência de quem estava na frente",
+    "regra": "desist|renuncia|exonerac"
+   },
+   {
+    "nome": "Prazo do concurso",
+    "regra": "prazo de validade|validade do (?:concurso|certame)|expirad|decadencia"
+   },
+   {
+    "nome": "Nomeação atrasada e indenização",
+    "regra": "nomeacao tardia|tardi|indeniza|remuneracao retroativa|efeitos (?:financeiros|funcionais)"
+   },
+   {
+    "nome": "Cotas ou pessoa com deficiência",
+    "regra": "cotas?\\b|deficien|autodeclara|heteroidentifica|negr[oa]s|pard[oa]s"
+   }
+  ],
+  "sumulas": [
+   266,
+   377
+  ],
+  "temas": [
+   1094
+  ],
+  "vigiar": "concurso publico",
+  "tambem": [
+   "concurso público nomeação",
+   "concurso público cadastro de reserva",
+   "concurso público preterição",
+   "candidato aprovado direito subjetivo à nomeação"
+  ]
+ },
+ {
+  "slug": "fornecimento-de-medicamento",
+  "titulo": "Remédio e tratamento pelo SUS",
+  "area": "Administrativo",
+  "pergunta": "Quando o poder público é obrigado a fornecer o remédio?",
+  "pesquisa": "fornecimento de medicamento SUS",
+  "filtros": {
+   "materia": [
+    "Administrativo"
+   ]
+  },
+  "noTitulo": "medicament|farmac|tratamento|saude|insumo",
+  "noTexto": "\\bsus\\b|sistema unico|ente(?:s)? (?:publico|federa)|estado|uniao|municipi",
+  "foraDoTitulo": "plano de saude|icms|tribut|farmaceutic[oa] responsavel|conselho regional",
+  "lados": {
+   "favor": "Mandaram fornecer ou favoreceram o paciente",
+   "contra": "Negaram ou limitaram o pedido"
+  },
+  "partes": {
+   "autor": "pacientes?|impetrantes?|particular",
+   "reu": "estado(?: d[eo] [a-z ]{3,20})?|uniao|municipio|distrito federal|entes? (?:publico|federativo)s?|fazenda publica"
+  },
+  "nomes": {
+   "autor": "Paciente",
+   "reu": "Poder público"
+  },
+  "recortes": [
+   {
+    "nome": "Remédio fora da lista do SUS",
+    "regra": "nao (?:incorporad|padronizad|constante|previst)|fora da lista|\\bconitec\\b|\\brename\\b|tema n?\\.? ?(?:106|1\\.?234|6)\\b"
+   },
+   {
+    "nome": "Sem registro na Anvisa",
+    "regra": "anvisa|sem registro|registro sanitario"
+   },
+   {
+    "nome": "Quem responde: União, estado ou município",
+    "regra": "solidari|polo passivo|litisconsorc|competencia|legitimidade"
+   },
+   {
+    "nome": "Falta de dinheiro do paciente",
+    "regra": "hipossufici|incapacidade financeira|capacidade financeira|carenci"
+   },
+   {
+    "nome": "Laudo médico",
+    "regra": "laudo|relatorio medico|prescric(?:ao|oes) medica|nat-?jus|pericia"
+   },
+   {
+    "nome": "Bloqueio de dinheiro público ou multa",
+    "regra": "bloqueio|sequestro|astreinte|multa diaria"
+   },
+   {
+    "nome": "Honorários do advogado",
+    "regra": "honorari"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   84,
+   98,
+   106,
+   686,
+   766
+  ],
+  "vigiar": "fornec[a-z]+ (?:de |do )?(?:medicament|tratamento)|medicamentos nao incorporados|tratamento medico",
+  "tambem": [
+   "fornecimento de medicamento",
+   "medicamento não incorporado SUS",
+   "medicamento União polo passivo",
+   "tratamento médico SUS"
+  ]
+ }
+]

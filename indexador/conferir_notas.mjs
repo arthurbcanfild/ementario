@@ -1,0 +1,44 @@
+// Confere as notas e o resumo de um tema contra as ementas. Uso: node indexador/conferir_notas.mjs slug...
+// Barra: acórdão fora da base, trecho que não está na ementa, valor que não está na ementa, citação sem nota,
+// processo, súmula ou tema citado que não veio da lista oficial do tema.
+import fs from "node:fs";
+import path from "node:path";
+import { Buscador } from "../site/nucleo/busca.js";
+import { fonteLocal } from "./fonte_local.mjs";
+import { acharTema, retrato } from "./temas.mjs";
+
+const PUB = process.env.INDICE ?? "dados/publicar", temas = JSON.parse(fs.readFileSync("temas/temas.json")), prec = JSON.parse(fs.readFileSync("dados/precedentes/STJ.json"));
+const junto = (s) => s.replace(/\s+/g, " ").trim(), valores = (s) => [...s.matchAll(/R\$\s?([\d.]+(?:,\d+)?)|(\d+(?:,\d+)?)\s?%/g)].map((m) => (m[1] ?? m[2] + "%").replace(/\.$/, ""));
+const temValor = (v, e) => { const x = e.replace(/\s/g, ""); return v.endsWith("%") ? x.includes(v) : [v, v.replace(/,00$/, ""), v.replaceAll(".", "")].some((k) => x.includes("R$" + k)); };
+const QUEM = [null, "defesa", "mp", "autor", "reu"], LADO = ["favor", "contra", "neutro"];
+const CITA = /\[([A-Z0-9]+-[\w-]+)\]/g, FORA = /\b(?:AgRg|AgInt|AREsp|REsp|RHC|HC|EDcl|EREsp|RE|ARE|RMS)\b[^.;]{0,20}\d/;
+const b = new Buscador(fonteLocal(PUB)); let ruim = 0;
+for (const slug of process.argv.slice(2)) {
+  const tema = temas.find((t) => t.slug === slug), arq = path.join("temas/notas", `${slug}.json`), n = JSON.parse(fs.readFileSync(arq)), erros = [], { docs } = await acharTema(b, tema), porId = new Map(docs.map((d) => [d.uid, d]));
+  const oficial = (s, onde) => { for (const m of s.matchAll(/(Súmula|Tema)(?:\s+(?:repetitivo|n\.?º?))?\s+([\d.]+\d)/gi)) if (!(m[1].toLowerCase() === "tema" ? tema.temas : tema.sumulas)?.includes(+m[2].replace(".", ""))) erros.push(`${onde}: ${m[0]} não está na lista oficial do tema`); if (FORA.test(s.replace(CITA, ""))) erros.push(`${onde}: cita processo pelo número`); };
+  let certo = 0, disse = 0, comparou = 0;
+  for (const [uid, x] of Object.entries(n.notas)) {
+    const d = porId.get(uid); if (!d) { erros.push(`${uid}: não está entre os acórdãos do tema`); continue; }
+    if (!QUEM.includes(x.quem)) erros.push(`${uid}: quem inválido`); if (!LADO.includes(x.lado)) erros.push(`${uid}: lado inválido`);
+    if (!x.trecho || x.trecho.length < 25 || !junto(d.ementa).includes(junto(x.trecho))) erros.push(`${uid}: trecho não é literal`);
+    if (!x.nota || x.nota.length > 330) erros.push(`${uid}: nota vazia ou longa (${x.nota?.length})`);
+    for (const v of valores(x.nota ?? "")) if (!temValor(v, d.ementa)) erros.push(`${uid}: valor ${v} não está na ementa`);
+    oficial(x.nota ?? "", uid);
+    if (x.quem) { comparou++; if (d.quem) { disse++; if (d.quem === x.quem) certo++; else console.log(`  regra x leitura ${uid}: ${d.quem} x ${x.quem}`); } } else if (d.quem) console.log(`  regra respondeu ${d.quem} onde a leitura não identificou: ${uid}`);
+  }
+  const R = n.resumo;
+  for (const p of R.pontos) {
+    const ids = [...p.texto.matchAll(CITA)].map((m) => m[1]); if (!ids.length) erros.push(`${p.titulo}: sem citação`);
+    for (const id of ids) if (!n.notas[id]) erros.push(`${p.titulo}: ${id} não foi lido`);
+    for (const v of valores(p.texto)) if (!ids.some((id) => porId.get(id) && temValor(v, porId.get(id).ementa))) erros.push(`${p.titulo}: valor ${v} não está nos citados`);
+    oficial(p.texto, p.titulo);
+  }
+  oficial(R.frase, "frase"); for (const l of ["favor", "contra"]) for (const id of R[l]) if (n.notas[id]?.lado !== l) erros.push(`${id}: listado como ${l}, mas a nota diz ${n.notas[id]?.lado}`);
+  if (erros.length) { ruim++; console.log(`${slug}: ${erros.length} problema(s)\n  ` + erros.join("\n  ")); }
+  else {
+    n.retrato = retrato(docs, tema, prec); fs.writeFileSync(arq, JSON.stringify(n, null, 1));
+    const c = Object.values(n.notas).reduce((o, x) => ((o[x.lado]++), o), { favor: 0, contra: 0, neutro: 0 });
+    console.log(`${slug}: ok, ${Object.keys(n.notas).length} notas ${JSON.stringify(c)}; regra de quem recorreu: respondeu ${disse} de ${comparou}, acertou ${certo}`);
+  }
+}
+process.exit(ruim ? 1 : 0);
