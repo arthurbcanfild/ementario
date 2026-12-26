@@ -248,7 +248,7 @@ Testes feitos em 26/12/2026.
 ## Decisões
 - O limite de 1 GB é de cada site do GitHub Pages. Tribunal que não couber aqui vai para outro repositório de dados, e a pesquisa junta tudo. Com muitos tribunais, só os principais abrem sozinhos ("padrao": false nos outros).
 - Índice estático, lido em pedaços pelo navegador: não há servidor para pagar nem para cair.
-- **Súmulas, temas e teses:** `coleta/precedentes.sh` baixa as três listas, e o site publica as que usou em `dados/precedentes/`. Se a fonte recusar (em 26/12/2026 o STJ respondeu 403 e derrubou uma montagem), vale a cópia que está no ar, com aviso na execução e a data certa na página do tema.
+- **Súmulas, temas e teses:** `coleta/precedentes.sh` baixa as três listas, e o site publica as que usou em `dados/precedentes/`. Se a fonte recusar (em 26/12/2026 o STJ respondeu 403 e derrubou uma montagem), vale a cópia que está no ar (ou a de `coleta/reserva/`), com aviso na execução e a data certa na página do tema.
 - TJSC: teto de 480 mil acórdãos, os mais recentes (`maximo` em `indexador/tribunais.json`). Hoje a base tem 453.040 e cabe inteira; o site fica com cerca de 700 MB dos 1.000. Baixar o teto tira os mais antigos e derruba os resumos que os citam.
 
 ## Como um tema junta tribunais guardados em repositórios diferentes
