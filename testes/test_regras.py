@@ -464,7 +464,8 @@ class Superiores(unittest.TestCase):
     def test_no_criminal_fica_quem_nao_e_do_processo(self):
         for fica in ("TJPR, HC 1, Rel. Substituta Angela Regina Ramina de Lucca, j. 07.05.2025. Roubo.", "Roubo. (TÁVORA, Nestor; ALENCAR, Rosmar Rodrigues. Curso de Direito Processual Penal. 2017).",
                      "Leciona o autor: Renato Brasileiro de Lima. Manual de Processo Penal. Roubo.", "Roubo. Tribunal do Júri de São Sebastião. Apelo.", "VIOLAÇÃO DO PACTO SAN JOSÉ DA COSTA RICA. ROUBO.",
-                     "Roubo. Investigado na operação “Dom Pablo” em 2024.", "Roubo de caminhão Mercedes-Benz Actros em rodovia."):
+                     "Roubo. Investigado na operação “Dom Pablo” em 2024.", "Roubo de caminhão Mercedes-Benz Actros em rodovia.",
+                     "Roubo ocorrido na Vila São José, à noite.", "Precedente: Caso José Roberto Morel versus Corte Especial. Roubo.", "Roubo (STJ - NOGUEIRA, Paulo Lúcio. Contravenções Penais Controvertidas)."):
             self.assertEqual(regras.esconder_no_criminal(fica), fica)
         self.assertEqual(regras.esconder_no_criminal("Roubo. Durante a abordagem, Kelvin confessou o crime."), "Roubo. Durante a abordagem, [nome omitido] confessou o crime.")
 
