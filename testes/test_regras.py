@@ -474,6 +474,15 @@ class Superiores(unittest.TestCase):
                         ("os membros da turma decidiram, por unanimidade de votos, PELO DESPROVIMENTO DO RECURSO.", "negou"), ("REJEITO OS ACLARATÓRIOS.", "negou")):
             self.assertEqual(tjba.classificar(t + voto + " Salvador, data do sistema. Juíza Relatora [1] DIDIER, Fredie. Curso de direito processual civil.", None, "Turma Recursal", "Recurso Inominado")[1], r)
 
+    def test_tst_embargos_nao_acolhidos_e_improcedencia_como_efeito(self):
+        r = lambda d, trib="TST": superiores.classificar("RECURSO DE REVISTA. TERCEIRIZAÇÃO.", d, "1ª Turma", "RR", trib)[1]
+        self.assertEqual(r("à unanimidade, conhecer dos embargos de declaração e, no mérito, não os acolher."), "negou")
+        self.assertEqual(r("à unanimidade, conhecer dos embargos de declaração e, no mérito, os acolher, com efeito modificativo."), "aceitou")
+        self.assertEqual(r("por unanimidade: I - conhecer e dar provimento ao agravo de instrumento para determinar o processamento do recurso de revista; II - conhecer do recurso de revista e, no mérito, "
+                           "dar-lhe provimento para julgar improcedente o pedido de responsabilidade subsidiária do ente público."), "aceitou")
+        self.assertEqual(r("por unanimidade: a) conhecer do agravo do banco e, no mérito, negar-lhe provimento; b) conhecer do recurso de revista da autora e, no mérito, dar-lhe provimento para condenar a ré."), "outro")
+        self.assertEqual(r("por unanimidade, julgar improcedente a ação rescisória."), "negou")
+
     def test_resultado_na_primeira_pessoa(self):
         for voto, r in (("CONHEÇO E NEGO PROVIMENTO AO RECURSO.", "negou"), ("Conheço do recurso e nego-lhe provimento.", "negou"), ("Conheço e dou provimento ao recurso.", "aceitou"),
                         ("Conheço do recurso e dou-lhe parcial provimento.", "em_parte"), ("Denego a ordem.", "negou")):

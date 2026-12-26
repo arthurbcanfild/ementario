@@ -264,6 +264,18 @@
    "lado": "neutro",
    "nota": "A empresa perdeu. A turma explicou que não anulou a norma coletiva: a discussão era se a mudança na natureza do auxílio-alimentação valia para quem já era empregado antes dela.",
    "trecho": "Em nenhum momento se declarou a invalidade da norma coletiva em si"
+  },
+  "TST-77ec3d8ef5325f2afdbf39c47d64d506": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa perdeu. O acordo previa turnos de 7h20, mas ela passava desse limite com frequência e não dava o intervalo combinado. Para a turma, quem descumpre o próprio acordo não pode usá-lo. A validade do acordo em si não foi negada.",
+   "trecho": "não se trata da análise da validade da norma coletiva pactuada entre as partes, mas do desrespeito ao pactuado pela própria reclamada"
+  },
+  "TST-ecc69f3f83e3686866e05b9bb07d2f0b": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. Valeu o acordo que deixa sem pagamento extra os 40 minutos antes e depois do turno, porque a turma entende que esse direito pode ser negociado.",
+   "trecho": "é válida a norma coletiva que estabelece que os 40 (quarenta) minutos anteriores e posteriores à jornada não serão computados como horas extras"
   }
  },
  "resumo": {
@@ -276,19 +288,19 @@
    },
    {
     "titulo": "O que já foi aceito",
-    "texto": "A SDI-1, seção do TST que resolve divergências entre as turmas, aceitou cortar o pagamento do tempo de trajeto [TST-baf3a018dd5bca54ab2b42e9ea35727c], mudar a conta da hora extra de quem trabalha 40 horas por semana [TST-ea09d9cba92d8747a0e67f5dc8a0a58c] e ter jornada de 8h48 em turnos de revezamento [TST-bd7ac350bf529c9d546680cb3263a0c5]. A Primeira Turma aceitou turnos de 12 horas, com quatro dias de trabalho e quatro de folga [TST-ce24dee36cd0547264f0c338b4a276b8], e intervalo de 45 minutos [TST-f8a7e48537b953d2454c358d243eb6f4]. Outras turmas validaram hora extra calculada só sobre parte do salário [TST-e42d0f1a7b6d9d459bf77376d463ccbb] [TST-c7e06404f4e4d670fffb902fcdb5fac8] e mais de seis aulas por dia para professor [TST-7418869638cdf5f381f7e8600372ff62]. Também vale adicional noturno maior que o da lei, mas só das 22h às 5h [TST-5980a8b27651d6e84fc5d01267997737], desde que esse limite esteja escrito [TST-32aff56a6597cfbc9787eb8196de8d39]."
+    "texto": "A SDI-1, seção do TST que resolve divergências entre as turmas, aceitou cortar o pagamento do tempo de trajeto [TST-baf3a018dd5bca54ab2b42e9ea35727c], mudar a conta da hora extra de quem trabalha 40 horas por semana (Tema 316) [TST-ea09d9cba92d8747a0e67f5dc8a0a58c] e ter jornada de 8h48 em turnos de revezamento [TST-bd7ac350bf529c9d546680cb3263a0c5]. A Primeira Turma aceitou turnos de 12 horas, com quatro dias de trabalho e quatro de folga [TST-ce24dee36cd0547264f0c338b4a276b8], e intervalo de 45 minutos [TST-f8a7e48537b953d2454c358d243eb6f4]. Outras turmas validaram hora extra calculada só sobre parte do salário [TST-e42d0f1a7b6d9d459bf77376d463ccbb] [TST-c7e06404f4e4d670fffb902fcdb5fac8] e mais de seis aulas por dia para professor [TST-7418869638cdf5f381f7e8600372ff62]. A Quinta Turma também validou adicional noturno maior que o da lei, mas só das 22h às 5h [TST-5980a8b27651d6e84fc5d01267997737], e a Oitava exige que esse limite esteja escrito [TST-32aff56a6597cfbc9787eb8196de8d39]; o TST ainda vai fixar a regra geral (Tema 92)."
    },
    {
     "titulo": "O que não pode ser cortado",
-    "texto": "Os exemplos que o tribunal dá são salário mínimo, normas de saúde e segurança, regras contra discriminação e liberdade de trabalho [TST-cccb94d8eabc7910df1b52a501c193d4]. O adicional de periculosidade está nesse grupo: a SDI-1 não aceitou pagar só em proporção ao tempo de risco [TST-bef4391e48177cf7f00cb2bc224873df] nem reduzir a base de cálculo de eletricitário com contrato encerrado antes da Lei 12.740/2012 [TST-cccb94d8eabc7910df1b52a501c193d4]. A Terceira Turma decidiu do mesmo modo [TST-622273646c97ad55998946dd519bc0cc]. Seguindo a SDI-1, a Quinta Turma também não aceitou a cláusula que dava participação proporcional nos lucros só a quem fosse demitido em certos meses, porque fere a igualdade [TST-b653e1e51d933929f1b3aef033d35e73]."
+    "texto": "Os exemplos que o STF deu são salário mínimo, normas de saúde e segurança, regras contra discriminação e liberdade de trabalho [TST-cccb94d8eabc7910df1b52a501c193d4]. O adicional de periculosidade está nesse grupo: a SDI-1 não aceitou pagar só em proporção ao tempo de risco [TST-bef4391e48177cf7f00cb2bc224873df] nem reduzir a base de cálculo de eletricitário com contrato encerrado antes da Lei 12.740/2012 [TST-cccb94d8eabc7910df1b52a501c193d4]. A Terceira Turma decidiu do mesmo modo [TST-622273646c97ad55998946dd519bc0cc]. Seguindo a SDI-1, a Quinta Turma também não aceitou a cláusula que dava participação proporcional nos lucros só a quem fosse demitido em certos meses, porque fere a igualdade [TST-b653e1e51d933929f1b3aef033d35e73]."
    },
    {
     "titulo": "Quando a empresa descumpre o acordo",
-    "texto": "Fazer horas extras com frequência, acima do combinado, não anula o acordo. A empresa paga como extra só o que passou do limite negociado, e não tudo o que passou da 6ª hora [TST-10a47defa62ad66d42573c7308a1349b] [TST-c5f143d5482271721ea87e3a4650ace1]. Isso mudou depois de uma decisão do STF de abril de 2024 [TST-ad486412c2922472f26244a7a28f32c1]: em 2022, a Segunda Turma ainda mandava pagar desde a 6ª hora, com base na Súmula 423, que foi cancelada [TST-e586c471bcaa3c7715314fca46e4724a]. A Terceira Turma ressalva a jornada que já era prejudicial ou impossível de cumprir desde o começo [TST-c5f143d5482271721ea87e3a4650ace1]."
+    "texto": "Em turnos de revezamento, fazer horas extras com frequência, acima do combinado, não anula o acordo, segundo a Sétima e a Terceira Turma. A empresa paga como extra só o que passou do limite negociado, e não tudo o que passou da 6ª hora [TST-10a47defa62ad66d42573c7308a1349b] [TST-c5f143d5482271721ea87e3a4650ace1]. A Segunda Turma mudou de posição depois de uma decisão do STF de abril de 2024 [TST-ad486412c2922472f26244a7a28f32c1]: em 2022, ainda mandava pagar desde a 6ª hora, com base na Súmula 423, que foi cancelada [TST-e586c471bcaa3c7715314fca46e4724a]. A Terceira Turma ressalva a jornada que já era prejudicial ou impossível de cumprir desde o começo [TST-c5f143d5482271721ea87e3a4650ace1]. Já a Sexta Turma, em dezembro de 2026, não deixou a empresa usar o acordo que ela mesma descumpria com frequência [TST-77ec3d8ef5325f2afdbf39c47d64d506]. O Pleno ainda vai fixar a regra geral (Tema 213)."
    },
    {
     "titulo": "Minutos antes e depois do turno: há divergência",
-    "texto": "Em dezembro de 2026, a Sexta Turma seguiu a SDI-1: a norma pode deixar sem pagamento até 15 minutos na entrada e 15 na saída, e por isso não valeu a que chegava a 40 por dia [TST-eed3f3773204a7ba4b8af5548dcf4f31]. Antes, a Primeira Turma tinha aceitado cláusula sem falar em limite de tempo [TST-d1bfd2d9f8e848b53af3a560d6294a7b] e outra de até 35 minutos para o café da manhã [TST-f8a7e48537b953d2454c358d243eb6f4]. O texto da cláusula também pesa: a Quarta Turma aceitou não pagar o tempo gasto com assuntos particulares [TST-c41aa2a78fd19ef7c1d881ee02567374], mas mandou pagar troca de uniforme e deslocamento interno, que interessam à empresa [TST-a1ebc3e861179641f6d529961c8813c8]."
+    "texto": "Em dezembro de 2026, a Sexta Turma seguiu a SDI-1: a norma pode deixar sem pagamento até 15 minutos na entrada e 15 na saída, e por isso não valeu a que chegava a 40 por dia [TST-eed3f3773204a7ba4b8af5548dcf4f31]. No mês anterior, a Quarta Turma tinha aceitado 40 minutos antes e depois do turno [TST-ecc69f3f83e3686866e05b9bb07d2f0b]. E a Primeira já tinha aceitado cláusula sem falar em limite de tempo [TST-d1bfd2d9f8e848b53af3a560d6294a7b] e outra de até 35 minutos para o café da manhã [TST-f8a7e48537b953d2454c358d243eb6f4]. O texto da cláusula também pesa: a Quarta Turma aceitou não pagar o tempo gasto com assuntos particulares [TST-c41aa2a78fd19ef7c1d881ee02567374], mas manteve o pagamento de troca de uniforme e deslocamento interno, que interessam à empresa [TST-a1ebc3e861179641f6d529961c8813c8]."
    },
    {
     "titulo": "O que o TST ainda vai decidir",
@@ -343,9 +355,12 @@
    "Tema 1046 do STF (repercussão geral)": "com tese",
    "Tema 28 do TST (recurso repetitivo)": "sem tese",
    "Tema 43 do TST (recurso repetitivo)": "sem tese",
+   "Tema 92 do TST (recurso repetitivo)": "sem tese",
    "Tema 149 do TST (recurso repetitivo)": "sem tese",
    "Tema 151 do TST (recurso repetitivo)": "sem tese",
+   "Tema 213 do TST (recurso repetitivo)": "sem tese",
    "Tema 315 do TST (recurso repetitivo)": "sem tese",
+   "Tema 316 do TST (recurso repetitivo)": "com tese",
    "Súmula 423 do TST": "cancelada",
    "Súmula 277 do TST": "cancelada",
    "OJ 15 da SDI-1 do TST": "cancelada",
@@ -389,7 +404,6 @@
    "Tema 13 do TST (recurso repetitivo)": "com tese",
    "Tema 51 do TST (recurso repetitivo)": "com tese",
    "Tema 78 do TST (recurso repetitivo)": "com tese",
-   "Tema 92 do TST (recurso repetitivo)": "sem tese",
    "Tema 102 do TST (recurso repetitivo)": "sem tese",
    "Tema 112 do TST (recurso repetitivo)": "com tese",
    "Tema 147 do TST (recurso repetitivo)": "sem tese",
@@ -397,14 +411,12 @@
    "Tema 167 do TST (recurso repetitivo)": "com tese",
    "Tema 178 do TST (recurso repetitivo)": "com tese",
    "Tema 205 do TST (recurso repetitivo)": "sem tese",
-   "Tema 213 do TST (recurso repetitivo)": "sem tese",
    "Tema 258 do TST (recurso repetitivo)": "com tese",
    "Tema 269 do TST (recurso repetitivo)": "com tese",
    "Tema 282 do TST (recurso repetitivo)": "com tese",
    "Tema 299 do TST (recurso repetitivo)": "sem tese",
    "Tema 300 do TST (recurso repetitivo)": "sem tese",
-   "Tema 309 do TST (recurso repetitivo)": "com tese",
-   "Tema 316 do TST (recurso repetitivo)": "com tese"
+   "Tema 309 do TST (recurso repetitivo)": "com tese"
   }
  }
 }

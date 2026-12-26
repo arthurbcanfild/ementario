@@ -326,7 +326,7 @@
   "pontos": [
    {
     "titulo": "Primeiro, o sócio tem de ser ouvido",
-    "texto": "Para cobrar o sócio, é preciso abrir um procedimento em que ele possa se defender: a Sexta Turma anulou uma cobrança feita sem isso [TST-7725469b40e69bead25132a773a5820b] e a Quarta também o exige [TST-18ef3e2d6ddf62ece01771624c458b3a]. O STF, no Tema 1.232, só admite cobrar quem ficou fora do começo do processo em caso de sucessão de empresas ou de abuso da personalidade jurídica, e com esse procedimento [TST-49334e90b4bb3be9664a28c75a4ead94]; em novembro de 2026, a Sétima Turma manteve a cobrança de um sócio chamado só na fase de cobrança, porque o procedimento foi seguido [TST-1b7f87f1cc20afff6ac5003d7a21018c]. Quem tem firma individual é diferente: responde direto com os próprios bens [TST-cf241fb53e940bef539182ffa2a511fb]. E, se há outra empresa condenada a pagar em segundo lugar, o trabalhador pode cobrar dela sem passar antes pelos sócios da principal, como diz o Tema 133 [TST-edd1e2053b3b95be55c05dad5bcab389]."
+    "texto": "Para cobrar o sócio, é preciso abrir um procedimento em que ele possa se defender: a Sexta Turma anulou uma cobrança feita sem isso [TST-7725469b40e69bead25132a773a5820b] e a Quarta também o exige [TST-18ef3e2d6ddf62ece01771624c458b3a]. O STF, no Tema 1.232, só admite cobrar quem ficou fora do começo do processo em caso de sucessão de empresas ou de abuso da personalidade jurídica, e com esse procedimento [TST-49334e90b4bb3be9664a28c75a4ead94]; em novembro de 2026, a Sétima Turma manteve a cobrança de um sócio chamado só na fase de cobrança, porque o procedimento foi seguido [TST-1b7f87f1cc20afff6ac5003d7a21018c]. Quem tem firma individual é diferente: responde direto com os próprios bens [TST-cf241fb53e940bef539182ffa2a511fb]. E, se a empresa principal não paga e há outra condenada a pagar em segundo lugar, o trabalhador pode cobrar dela sem passar antes pelos sócios da principal, como diz o Tema 133 [TST-edd1e2053b3b95be55c05dad5bcab389]."
    },
    {
     "titulo": "Empresa em recuperação judicial",
@@ -342,7 +342,7 @@
    },
    {
     "titulo": "Quem já saiu da empresa",
-    "texto": "O ex-sócio responde pelas dívidas do tempo em que era sócio, se a ação foi aberta até dois anos depois do registro da saída. Vale a data da ação, e não a do pedido para cobrá-lo, como disseram a Segunda Turma em 2023 [TST-dad4427c6b90f2fe6947efb34958884] e a Primeira em outubro de 2026; esta também não reduziu a conta por ele ter uma parte pequena da empresa [TST-5a6644fdd1cd3498bd5e8907815b594c]. O prazo não protege quem saiu do contrato social e continuou administrando [TST-3cbf4b4d940b3e476685655973f032d1]. Se o contrato de trabalho e a saída são anteriores ao Código Civil de 2002, a Segunda Turma não aplicou o limite de dois anos [TST-df898f03efc65da84241cadbcbd7a4ff]."
+    "texto": "O ex-sócio responde pelas dívidas do tempo em que era sócio, se a ação foi aberta até dois anos depois do registro da saída. Vale a data da ação, e não a do pedido para cobrá-lo, como disseram a Segunda Turma em 2023 [TST-dad4427c6b90f2fe6947efb34958884] e a Primeira em outubro de 2026; esta também não reduziu a conta por ele ter uma parte pequena da empresa [TST-5a6644fdd1cd3498bd5e8907815b594c]. Quem saiu do contrato social, mas continuou administrando, também foi cobrado: quando a saída é fraude, o ex-sócio responde junto com os outros [TST-3cbf4b4d940b3e476685655973f032d1]. Se o contrato de trabalho e a saída são anteriores ao Código Civil de 2002, a Segunda Turma não aplicou o limite de dois anos [TST-df898f03efc65da84241cadbcbd7a4ff]."
    },
    {
     "titulo": "Sociedade anônima e entidade sem lucro",
@@ -372,10 +372,10 @@
    "TST": {
     "total": 3380,
     "placar": {
-     "aceitou": 595,
-     "negou": 2350,
+     "aceitou": 601,
+     "negou": 2351,
      "em_parte": 15,
-     "nao_conheceu": 412,
+     "nao_conheceu": 405,
      "outro": 7,
      "nao_identificado": 1
     }
@@ -385,8 +385,8 @@
    "TST": {
     "total": 5215,
     "placar": {
-     "negou": 4477,
-     "nao_conheceu": 600,
+     "negou": 4478,
+     "nao_conheceu": 599,
      "aceitou": 108,
      "outro": 11,
      "em_parte": 19

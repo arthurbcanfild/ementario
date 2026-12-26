@@ -264,6 +264,12 @@
    "lado": "favor",
    "nota": "A empresa dona da obra perdeu. Em regra ela não responderia, mas o estatuto dela inclui a construção de ferrovias, e a obra era de ferrovia. Por isso responde pela dívida da empreiteira. O contrato era anterior a 11/5/2017.",
    "trecho": "restou comprovado que a empresa tinha como um dos seus objetos a construção de ferrovias"
+  },
+  "TST-baec7b5e9fcf6fb1761fff0a4735fdee": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa que comprava as peças continuou responsável. O tribunal regional viu que ela mandava na produção e tinha exclusividade, e o TST não reexamina provas.",
+   "trecho": "O Tribunal Regional constatou o desvirtuamento do contrato de facção, ante a presença concomitante de exclusividade e ingerência da quarta reclamada no processo produtivo"
   }
  },
  "resumo": {
@@ -272,7 +278,7 @@
   "pontos": [
    {
     "titulo": "Terceirizar é permitido, até na atividade principal",
-    "texto": "O STF decidiu, no Tema 725, que a empresa pode terceirizar qualquer atividade. Trabalhar na atividade principal da contratante, como no teleatendimento de um banco, não basta para virar empregado dela [TST-f9e0757ba7032caa2f26713406ea4882] [TST-353cbe4bbe94eb80d61823ea80d2fe93]. Também não tem direito ao mesmo salário e aos mesmos benefícios dos empregados dela [TST-aae872004237acb63285e16257628fcf]. O item I da Súmula 331, usado antes para reconhecer esse emprego direto, foi declarado inconstitucional pelo STF [TST-e9d12e25b3e42823cfd687bc71703111] e não vale mais."
+    "texto": "O STF decidiu, no Tema 725, que a empresa pode terceirizar qualquer atividade. Trabalhar na atividade principal da contratante, como no teleatendimento de um banco, não basta para virar empregado dela [TST-f9e0757ba7032caa2f26713406ea4882] [TST-353cbe4bbe94eb80d61823ea80d2fe93]. O terceirizado também não tem direito ao mesmo salário e aos mesmos benefícios dos empregados dela [TST-aae872004237acb63285e16257628fcf]. O item I da Súmula 331, usado antes para reconhecer esse emprego direto, foi declarado inconstitucional pelo STF [TST-e9d12e25b3e42823cfd687bc71703111] e não vale mais."
    },
    {
     "titulo": "Mas quem contrata responde se a terceirizada não pagar",
@@ -280,7 +286,7 @@
    },
    {
     "titulo": "Contratos que não são terceirização",
-    "texto": "Contratar transporte de mercadorias é negócio comercial, e a contratante não responde pelas dívidas da transportadora (Tema 59) [TST-62ad6e7db64f9cb18ef622417f32079c]. Isso valeu até para um motorista que fazia entregas só para uma loja [TST-f4c30e7e7bbf7e9892ce6b63ef62e3b9]. A Sétima Turma decidiu do mesmo modo em contrato de distribuição [TST-a47d97e351d7efe1432c913526845697]. No contrato de facção, em que se compra o produto pronto, a Primeira e a Segunda Turma livraram a compradora que não mandava na produção nem tinha exclusividade [TST-7069fe9a49faa33c94e61d451a46416a] [TST-7cf881d06f458a2fb65fad0b8339fcb6]; o TST ainda vai fixar a regra geral (Tema 48)."
+    "texto": "Contratar transporte de mercadorias é negócio comercial, e a contratante não responde pelas dívidas da transportadora (Tema 59) [TST-62ad6e7db64f9cb18ef622417f32079c]. Isso valeu até para um motorista que fazia entregas só para uma rede de lojas [TST-f4c30e7e7bbf7e9892ce6b63ef62e3b9]. A Sétima Turma decidiu do mesmo modo em contrato de distribuição [TST-a47d97e351d7efe1432c913526845697]. No contrato de facção, em que se compra o produto pronto, a Primeira e a Segunda Turma livraram a compradora que não mandava na produção nem tinha exclusividade [TST-7069fe9a49faa33c94e61d451a46416a] [TST-7cf881d06f458a2fb65fad0b8339fcb6]. Quando havia as duas coisas, a Sexta manteve a compradora responsável, sem reexaminar as provas [TST-baec7b5e9fcf6fb1761fff0a4735fdee]. O TST ainda vai fixar a regra geral (Tema 48)."
    },
    {
     "titulo": "Dono da obra",

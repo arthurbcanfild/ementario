@@ -264,10 +264,16 @@
    "lado": "neutro",
    "nota": "A 1ª Turma só esclareceu que os honorários são consequência de perder o processo e que a forma de cobrar será definida na fase de execução. O texto não fala de justiça gratuita nem diz quem deve.",
    "trecho": "A condenação em honorários advocatícios é decorrência do princípio da sucumbência"
+  },
+  "TST-de31fbfe6da57cc05f58fb404f3922fa": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou e ficou livre dos honorários. Em maio de 2022, a 1ª Turma entendia que, depois da decisão do STF, quem tem justiça gratuita nem podia ser condenado. A turma mudou de posição depois.",
+   "trecho": "resultou na impossibilidade da condenação do beneficiário da justiça gratuita em honorários sucumbenciais"
   }
  },
  "resumo": {
-  "frase": "Nos processos abertos desde a reforma trabalhista (11/11/2017), o trabalhador pode ser condenado, mas não paga na hora: a cobrança fica suspensa por dois anos e não pode ser descontada do que ele ganhou em nenhum processo. Só pode ser cobrado se, nesse prazo, ficar provado que ele já tem como pagar; depois disso, a dívida acaba.",
+  "frase": "Nos processos abertos desde a reforma trabalhista (11/11/2017), o trabalhador com justiça gratuita pode ser condenado, mas não paga na hora: a cobrança fica suspensa por dois anos e não pode ser descontada do que ele ganhou em nenhum processo. Só pode ser cobrado se, nesse prazo, ficar provado que ele já tem como pagar; depois disso, a dívida acaba.",
   "conclusivo": true,
   "pontos": [
    {
@@ -276,11 +282,11 @@
    },
    {
     "titulo": "O dinheiro ganho no processo não paga essa conta",
-    "texto": "O trecho derrubado pelo STF era o que permitia cobrar logo quando o trabalhador ganhasse algum valor na Justiça [TST-4d56876ec8f01f8d93b3390e1c50be06]. Por isso, o TST proíbe descontar os honorários do que ele ganhou nesse ou em outro processo [TST-15fc5fd44ea49239f6eeeea87a7fcca8] [TST-3e0a0852f274bec68be847fba89623a9]. A 6ª Turma aplicou isso a um caso em que o tribunal regional admitia cobrar de indenização por dano moral [TST-c186e49ffb8ce3a77b53451d1c9ea5f4]. Vencer uma causa, sozinho, não prova que a pessoa pode pagar [TST-48f1be44a73af2dc5252309b61a8c97d]."
+    "texto": "O trecho derrubado pelo STF era o que permitia cobrar logo quando o trabalhador ganhasse na Justiça o suficiente para pagar [TST-4d56876ec8f01f8d93b3390e1c50be06]. Por isso, o TST proíbe descontar os honorários do que ele ganhou nesse ou em outro processo [TST-15fc5fd44ea49239f6eeeea87a7fcca8] [TST-3e0a0852f274bec68be847fba89623a9]. A 6ª Turma aplicou isso a um caso em que o tribunal regional admitia cobrar de indenização por dano moral [TST-c186e49ffb8ce3a77b53451d1c9ea5f4]. Vencer uma causa, sozinho, não prova que a pessoa pode pagar [TST-48f1be44a73af2dc5252309b61a8c97d]."
    },
    {
-    "titulo": "Ficar totalmente isento não foi aceito",
-    "texto": "Quando o tribunal regional livrou o trabalhador por ter justiça gratuita, a 5ª e a 7ª Turmas mudaram a decisão e o condenaram, com a cobrança suspensa [TST-55d6e4f6a94a5287a1391e403b28b5ce] [TST-7bbe627777c0e321110569071b57ab61]. A 1ª Turma também diz que o benefício suspende, mas não isenta [TST-97d7f83b5c2dc17c05f52239a2822881]. Há discordância: uma relatora da seção que unifica as turmas (SDI-1) escreveu que não deveria haver condenação nenhuma, mas seguiu o STF [TST-4d56876ec8f01f8d93b3390e1c50be06]. A 7ª Turma já disse que o parágrafo inteiro da lei caiu e que o prazo pode ser de dois ou de cinco anos, mas também condena com a cobrança suspensa [TST-7bbe627777c0e321110569071b57ab61] [TST-2749bf15ee25466c7e8bd7793db19caa]."
+    "titulo": "Ficar totalmente isento: não é aceito nas decisões mais novas",
+    "texto": "Quando o tribunal regional livrou o trabalhador por ter justiça gratuita, a 5ª e a 7ª Turmas mudaram a decisão e o condenaram, com a cobrança suspensa [TST-55d6e4f6a94a5287a1391e403b28b5ce] [TST-7bbe627777c0e321110569071b57ab61]. A 1ª Turma, que em maio de 2022 ainda isentava por completo [TST-de31fbfe6da57cc05f58fb404f3922fa], hoje diz que o benefício suspende, mas não isenta [TST-97d7f83b5c2dc17c05f52239a2822881]. Há discordância: uma relatora da seção que unifica as turmas (SDI-1) escreveu que não deveria haver condenação nenhuma, mas seguiu o STF [TST-4d56876ec8f01f8d93b3390e1c50be06]. A 7ª Turma já disse que o parágrafo inteiro da lei caiu e que o prazo pode ser de dois ou de cinco anos, mas também condena com a cobrança suspensa [TST-7bbe627777c0e321110569071b57ab61] [TST-2749bf15ee25466c7e8bd7793db19caa]."
    },
    {
     "titulo": "Só conta o pedido perdido por inteiro",

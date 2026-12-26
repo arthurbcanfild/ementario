@@ -264,6 +264,18 @@
    "lado": "favor",
    "nota": "A empresa recorreu e perdeu. O assédio moral praticado por um chefe ficou provado, e a 2ª Turma não reexamina provas. A indenização de R$ 7.000,00 foi mantida, por não ser exagerada.",
    "trecho": "reconheceu a ocorrência de assédio moral praticado por superior hierárquico, mantendo a condenação ao pagamento de indenização no valor de R$ 7.000,00"
+  },
+  "TST-7bed1dbce5e6d0dac1de73796c70f84f": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O Pleno fixou para todos os casos que a empresa que impede a volta ao trabalho depois da alta do INSS, e deixa a pessoa sem salário, tem de indenizar. O dano moral é presumido.",
+   "trecho": "mostra-se ilícita e configura dano moral in re ipsa, sendo devida a indenização respectiva"
+  },
+  "TST-69bdf63fe0bbf85285d38d00795fca7b": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O Pleno aceitou decidir, para todos os casos, se o atraso repetido de salários gera dano moral presumido. Ele reconheceu que as turmas não decidem todas da mesma forma. Ainda não há resposta.",
+   "trecho": "ausência de jurisprudência uniforme entre as Turmas do TST"
   }
  },
  "resumo": {
@@ -272,19 +284,19 @@
   "pontos": [
    {
     "titulo": "Quando o dano é presumido",
-    "texto": "Basta provar o fato, e não o sofrimento. O TST fixou isso para quem transporta dinheiro sem ser especializado (Tema 61) [TST-596ca314eddd9af0ff9407d45eb676a], tem a carteira de trabalho retida além do prazo (Tema 192) [TST-396c778073a0644f341ea958080eb885], é dispensado por justa causa com acusação de desonestidade que não se confirma (Tema 62) [TST-ab8a2b5938d3f5a015564e12b5f9e5ef] ou é impedido de voltar ao trabalho depois da alta do INSS (Tema 88). Nos casos lidos, o dano também foi presumido para quem ficou sem tarefas de propósito [TST-636c02417d9d8b435c467db75c503fb9], para quem não recebeu um bônus por ter feito greve [TST-c071b4fdbfaaeebb14adf4a4a5b86cb1] e para o aprovado em concurso trocado por terceirizados [TST-84c9831067933a90365e6a4ef5d6ce86]."
+    "texto": "Basta provar o fato, e não o sofrimento. O TST fixou isso para quem transporta dinheiro sem ser especializado (Tema 61) [TST-596ca314eddd9af0ff9407d45eb676a], tem a carteira de trabalho retida além do prazo (Tema 192) [TST-396c778073a0644f341ea958080eb885], é dispensado por justa causa com acusação de desonestidade que não se confirma (Tema 62) [TST-ab8a2b5938d3f5a015564e12b5f9e5ef] ou é impedido de voltar ao trabalho e fica sem salário depois da alta do INSS (Tema 88) [TST-7bed1dbce5e6d0dac1de73796c70f84f]. Nos casos lidos, o dano também foi presumido para quem ficou sem tarefas de propósito [TST-636c02417d9d8b435c467db75c503fb9], para quem não recebeu um bônus por ter feito greve [TST-c071b4fdbfaaeebb14adf4a4a5b86cb1] e para o aprovado em concurso trocado por terceirizados [TST-84c9831067933a90365e6a4ef5d6ce86]."
    },
    {
     "titulo": "Quando é preciso provar o prejuízo",
-    "texto": "A falha da empresa, sozinha, não basta quando ela deixa de anotar o contrato na carteira (Tema 60) ou quando atrasa ou não paga as verbas da rescisão (Tema 143) [TST-4fc37e3844b3b85520df7e5331563c33]. O mesmo vale para a jornada excessiva: é preciso mostrar que ela prejudicou a vida pessoal, familiar ou social [TST-a8166a20903ab04500833b8eb362bda9] [TST-eeb1a97c3b21114b9dfef46168cdf110]. O motorista que dorme na cabine do caminhão tem de provar que a condição era humilhante [TST-ea3f5f02334c60ecc946d4c4cbda7f13]. E ser dispensado, ou ter a dispensa anulada na Justiça, não gera dano moral por si só [TST-99e2bfd7bb7de922f869b6ceaf70ce0c] [TST-f61a709164f1c2e98f23e5f1cfcb3035]."
+    "texto": "A falha da empresa, sozinha, não basta quando ela deixa de anotar o contrato na carteira (Tema 60) ou quando atrasa ou não paga as verbas da rescisão (Tema 143) [TST-4fc37e3844b3b85520df7e5331563c33]. O mesmo vale para a jornada excessiva: é preciso mostrar que ela prejudicou a vida pessoal, familiar ou social [TST-a8166a20903ab04500833b8eb362bda9] [TST-eeb1a97c3b21114b9dfef46168cdf110]. O motorista que dorme na cabine do caminhão tem de provar que a condição era humilhante [TST-ea3f5f02334c60ecc946d4c4cbda7f13]. E ser dispensado, ou ter a dispensa anulada na Justiça, não gera dano moral por si só [TST-99e2bfd7bb7de922f869b6ceaf70ce0c] [TST-f61a709164f1c2e98f23e5f1cfcb3035]. A exceção é o professor: dispensar sem justa causa no começo do semestre, ou nos dias antes, gera indenização pela chance perdida, fixou o Pleno em novembro de 2026 (Tema 319). Uma professora dispensada no meio do semestre também foi indenizada [TST-7a8ade9c31ac409b1f6ebad4b92fd0b8]."
    },
    {
     "titulo": "Assédio moral e assédio sexual",
-    "texto": "É preciso provar o assédio; provado ele, o sofrimento é presumido [TST-887693037da2ac639eb06826f70102a9] [TST-19a5e3fe800a6e1136dff2c36ef3a1b7]. Foram aceitos xingamentos e isolamento dos colegas [TST-18ad31c9a7c8b34b93b3d5afc1e48b93], ameaças frequentes do chefe, mesmo dirigidas a todos [TST-887693037da2ac639eb06826f70102a9], e pressão para não entregar atestado médico [TST-5e718850673b557d068ee72d49956724]. No assédio sexual, um único ato grave basta, e punir o agressor não livra a empresa de indenizar [TST-2a0774add5aa7992c266db6ab466ebd]."
+    "texto": "É preciso provar o assédio; provado ele, o sofrimento é presumido [TST-887693037da2ac639eb06826f70102a9]. Geraram indenização xingamentos e isolamento dos colegas [TST-18ad31c9a7c8b34b93b3d5afc1e48b93], ameaças frequentes do chefe, mesmo dirigidas a todos [TST-887693037da2ac639eb06826f70102a9], e pressão para não entregar atestado médico [TST-5e718850673b557d068ee72d49956724]. No assédio sexual, um único ato grave basta, e punir o agressor não livra a empresa de indenizar [TST-2a0774add5aa7992c266db6ab466ebd]."
    },
    {
     "titulo": "Salário atrasado e uso do banheiro: falta a palavra final",
-    "texto": "Nos casos lidos, da Segunda e da Sexta Turmas, o atraso repetido de salários gerou dano moral presumido [TST-2b8321393941ed828e75a322e03c3476] [TST-1ebc1213b3f938bbe1ec00a77e0acdab], como já entende a SDI-1, que unifica as turmas [TST-a903cb9044be4dd666442292437b7ae3]. A Quinta e a Sétima Turmas decidiram o mesmo para o controle das idas ao banheiro [TST-7b99687fe716b2d7853b6b10f17d1dff] [TST-fa8dc346711e285435b49120a0af1e29]. Mas o Pleno do TST ainda vai fixar a regra que valerá para todos, tanto para o salário (Tema 103) quanto para o banheiro (Tema 117). No caso do banheiro, ele reconheceu que as turmas não decidem todas da mesma forma [TST-6df1dcc09e5b640d9b7005c90d30ec8a]."
+    "texto": "Nos casos lidos, da Segunda e da Sexta Turmas, o atraso repetido de salários gerou dano moral presumido [TST-2b8321393941ed828e75a322e03c3476] [TST-1ebc1213b3f938bbe1ec00a77e0acdab], como já entende a SDI-1, que unifica as turmas [TST-a903cb9044be4dd666442292437b7ae3]. A Quinta e a Sétima Turmas decidiram o mesmo para o controle das idas ao banheiro [TST-7b99687fe716b2d7853b6b10f17d1dff] [TST-fa8dc346711e285435b49120a0af1e29]. Mas o Pleno do TST ainda vai fixar a regra que valerá para todos, tanto para o salário (Tema 103) quanto para o banheiro (Tema 117). Nos dois casos, ele reconheceu que as turmas não decidem todas da mesma forma [TST-69bdf63fe0bbf85285d38d00795fca7b] [TST-6df1dcc09e5b640d9b7005c90d30ec8a]."
    },
    {
     "titulo": "Revista, antecedentes criminais e condições de trabalho",
@@ -307,7 +319,6 @@
    "TST-ea3f5f02334c60ecc946d4c4cbda7f13",
    "TST-f61a709164f1c2e98f23e5f1cfcb3035",
    "TST-4fc37e3844b3b85520df7e5331563c33",
-   "TST-9da9e069690fc005a500ae3ae333567d",
    "TST-aaebcfbf096b2a5f43d8b48b94af1013",
    "TST-99e2bfd7bb7de922f869b6ceaf70ce0c"
   ]
@@ -354,6 +365,7 @@
    "Tema 103 do TST (recurso repetitivo)": "sem tese",
    "Tema 107 do TST (recurso repetitivo)": "sem tese",
    "Tema 117 do TST (recurso repetitivo)": "sem tese",
+   "Tema 319 do TST (recurso repetitivo)": "com tese",
    "Súmula 392 do TST": "com tese",
    "OJ 327 da SDI-1 do TST": "cancelada",
    "OJ 421 da SDI-1 do TST": "com tese",

@@ -23,8 +23,18 @@ def _reler(decisao):
     return achou[0] if len(achou) == 1 and achou != ["aceitou"] else None
 
 
+def _sem_consequencia(decisao, tribunal):
+    """"Conhecer dos embargos e não os acolher" é negar. No TST, "dar provimento ao agravo e ao recurso
+    para julgar improcedente a ação" é aceitar o recurso: a improcedência é o efeito, não outro resultado."""
+    d = re.sub(r"(?i)\bn[ãa]o (?:[oa]s?|lhes?) (acolh|prov|conced)", r"não \1", decisao)
+    if tribunal == "TST" and re.search(r"(?i)\bprovimento\b", d):
+        d = re.sub(r"(?i)(?:\bjulg\w+[^.;]{0,90}? )?\b(?:im)?proced(?:entes?|[êe]ncia)\b", "", d)
+    return d
+
+
 def classificar(ementa, decisao, orgao, classe, tribunal):
     """(matéria, resultado). No TST tudo é Trabalho, menos o que é só regra de processo."""
+    decisao = _sem_consequencia(decisao, tribunal) if decisao else decisao
     r = regras.resultado(decisao) if decisao else "nao_identificado"
     if decisao and r in ("outro", "nao_identificado"):
         r = _reler(decisao) or r

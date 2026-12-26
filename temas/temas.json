@@ -3267,7 +3267,7 @@
    {
     "nome": "ADC 80 do STF",
     "desde": "2026-09-16",
-    "texto": "O STF decidiu que só se presume sem dinheiro para o processo quem ganha até R$ 5.000,00 por mês ou é atendido pela Defensoria Pública. Quem ganha mais precisa provar que não pode pagar. Mesmo abaixo desse valor, o juiz pode negar se os bens ou a renda da família não combinarem com o pedido. Vale em toda a Justiça, para processos abertos a partir dessa data.",
+    "texto": "O STF decidiu que só se presume sem dinheiro para o processo quem ganha até R$ 5.000,00 por mês ou é atendido pela Defensoria Pública. Quem ganha mais precisa provar que não pode. Mesmo abaixo desse valor, o juiz pode pedir prova da renda e negar se os bens ou a renda da família não combinarem com o pedido. Vale para processos abertos desde essa data, em toda a Justiça, menos no primeiro grau dos Juizados Especiais.",
     "link": "https://noticias.stf.jus.br/postsnoticias/stf-define-criterios-para-concessao-da-justica-gratuita-em-todo-o-judiciario/"
    }
   ]
@@ -4148,6 +4148,14 @@
   "titulo": "Improbidade administrativa e prova da intenção",
   "area": "Administrativo",
   "pergunta": "É preciso provar que o agente quis cometer a irregularidade?",
+  "leis": [
+   {
+    "nome": "ADIs 7.156 e 7.236 do STF",
+    "desde": "2026-07-01",
+    "texto": "O STF terminou de julgar a reforma da Lei de Improbidade, feita em 2021. Manteve a exigência de intenção e a lista fechada de condutas contra os princípios da administração. Derrubou, entre outros pontos, o corte pela metade do prazo de prescrição durante o processo.",
+    "link": "https://noticias.stf.jus.br/postsnoticias/stf-invalida-reducao-de-prazo-de-prescricao-prevista-na-reforma-da-lei-de-improbidade-administrativa/"
+   }
+  ],
   "apelidos": "dolo específico, prefeito, agente público, licitação, Lei 14.230",
   "pesquisa": "improbidade administrativa dolo Lei 14.230",
   "noTitulo": "improbidade|improb[oa]",
@@ -7693,7 +7701,8 @@
     122,
     151,
     136,
-    300
+    300,
+    239
    ]
   },
   "vigiar": "registro de (?:ponto|jornada)|cart(?:ao|oes) de ponto|controles? de (?:ponto|frequencia|jornada)|trabalho externo|teletrabalho",
@@ -8220,9 +8229,12 @@
    "IRR": [
     28,
     43,
+    92,
     149,
     151,
-    315
+    213,
+    315,
+    316
    ],
    "SUM": [
     423,
@@ -8520,7 +8532,8 @@
     34,
     103,
     107,
-    117
+    117,
+    319
    ],
    "SUM": [
     392
@@ -8748,7 +8761,7 @@
    {
     "nome": "ADC 80 do STF",
     "desde": "2026-09-16",
-    "texto": "O STF decidiu que só se presume sem dinheiro para o processo quem ganha até R$ 5.000,00 por mês ou é atendido pela Defensoria Pública. Quem ganha mais precisa provar que não pode pagar. Mesmo abaixo desse valor, o juiz pode negar se os bens ou a renda da família não combinarem com o pedido. Vale em toda a Justiça, para processos abertos a partir dessa data.",
+    "texto": "O STF decidiu que só se presume sem dinheiro para o processo quem ganha até R$ 5.000,00 por mês ou é atendido pela Defensoria Pública. Quem ganha mais precisa provar que não pode. Mesmo abaixo desse valor, o juiz pode pedir prova da renda e negar se os bens ou a renda da família não combinarem com o pedido. Vale para processos abertos desde essa data, em toda a Justiça, menos no primeiro grau dos Juizados Especiais.",
     "link": "https://noticias.stf.jus.br/postsnoticias/stf-define-criterios-para-concessao-da-justica-gratuita-em-todo-o-judiciario/"
    },
    {
@@ -9271,7 +9284,8 @@
     270,
     60,
     168,
-    30
+    30,
+    120
    ],
    "SUM": [
     386
