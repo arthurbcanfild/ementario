@@ -8,7 +8,7 @@ const TITULO = /(?:^|(?<=[.\s–\-—:;)]))[^a-zà-ú]{14,}/g, letras = (s) => (
 const DIVISAO = /(?:\b[ivx]+[ .\-–)]+)?(?:caso em exame|questao em discussao|razoes de decidir|dispositivo e tese|tese de julgamento|dispositivos relevantes|jurisprudencia relevante)|\b[ivx]+[ .\-–)]+dispositivo\b/;
 const RECURSO = /\b(?:agravos?|recursos?|embargos|apelos?)\b/;
 // a palavra que fecha o julgamento: não conheceu, em parte, negou, deu
-const FIM = /\b(?:(nao (?:se )?(?:conhec|merec\w+ conhec)|nao conhecid)|((?:parcial(?:mente)? |em parte )(?:provi|(?:conhecid[oa]s?,? )?e,?(?: nessa parte,)? provi)|\bprovid[oa]s? (?:parcialmente|em parte)|parcial provimento)|(neg(?:a|ar|ado|ou|o)(?:-se|-lhe)?(?: se)?(?: lhe)? (?:seguimento|provimento)|(?:nao|e nao|des|im) ?provi(?:d|m)|desprovi|nao merec\w+ provimento|retratacao nao exercid)|(provid[oa]s?\b|d(?:a|ar|ado|ou|eu)(?:-se|-lhe)?(?: se)?(?: lhe)? (?:integral )?provimento))/g;
+const FIM = /\b(?:(nao (?:se )?(?:conhec|merec\w+ conhec)|nao conhecid)|((?:parcial(?:mente)? |em parte )(?:provi|(?:conhecid[oa]s?,? )?e,?(?: nessa parte,)? provi)|\bprovid[oa]s? (?:parcialmente|em parte)|parcial provimento)|(neg(?:a|ar|ado|ou|o)(?:-se|-lhe)?(?: se)?(?: lhe)? (?:seguimento|provimento)|(?:nao|e nao|des|im) ?provi(?:d|m)|desprovi|nao merec\w+ provimento|retratacao nao exercid|embargos (?:de declaracao |declaratorios )?(?:(?:de que se conhece|conhecidos)(?: e|,? mas)? )?(?:rejeitados|nao acolhidos))|(provid[oa]s?\b|d(?:a|ar|ado|ou|eu)(?:-se|-lhe)?(?: se)?(?: lhe)? (?:integral )?provimento))/g;
 // "prejudicado o exame da transcendência" é jeito de negar, não de deixar sem julgar
 const NAO_JULGOU = /(?<!transcendencia[ .:–-]{1,4})(?:analise|exame) prejudicad|prejudicad[oa]s? [oa]s? (?:analise|exame)(?! d[aeo]s? (?:\w+ d[aeo] )?transcendencia)|nao se analisa/;
 const conclusoes = (t) => [...t.matchAll(FIM)].map((f) => (f[1] ? "nao_conheceu" : f[2] ? "em_parte" : f[3] ? "negou" : "aceitou"));
@@ -17,7 +17,10 @@ export function secoes(ementa) {
   const t = semAcento(ementa), l = [];
   for (const m of ementa.matchAll(TITULO)) {
     const s = t.slice(m.index, m.index + m[0].length), corte = s.search(DIVISAO), titulo = corte < 0 ? s : s.slice(0, corte);
-    if (letras(titulo) >= 12) l.push({ de: m.index, titulo });
+    if (letras(titulo) < 12) continue;
+    // "NORMA COLETIVA (1º.1.2020 a 31.12.2021)": uma palavrinha minúscula não acaba o título
+    const p = l.at(-1), meio = p ? t.slice(p.de + p.titulo.length, m.index) : "";
+    if (p && /^\s*[a-z]{1,3}\s*$/.test(meio)) p.titulo += meio + titulo; else l.push({ de: m.index, titulo });
   }
   if (!l.length || l[0].de > 0) l.unshift({ de: 0, titulo: l.length ? "" : t });
   return l.map((s, i) => ({ ...s, ate: l[i + 1]?.de ?? t.length }));
