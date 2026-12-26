@@ -31,8 +31,17 @@ function alternativa(texto) {
   return { ts: ts.map((k) => k.t), des: ts.map((k) => k.p - p0) };
 }
 
-// "guarda compartilhada" -mãe  =>  { grupos:[{rotulo, alts, exata}], fora:[...] }
+// "dano moral OU dano material": cada lado é uma pesquisa, e vale o acórdão que servir a qualquer uma.
+// Só em maiúsculas e fora das aspas; o sinal de menos vale para a pesquisa inteira.
 export function interpretar(consulta, comSinonimos = true) {
+  const partes = consulta.split(/\s+OU\s+(?=(?:[^"“”]*["“”][^"“”]*["“”])*[^"“”]*$)/).map((c) => interpretarLado(c, comSinonimos));
+  const lados = partes.filter((p) => p.grupos.length), junta = (k) => partes.flatMap((p) => p[k]);
+  lados.forEach((p, i) => p.grupos.forEach((g) => { g.lado = i; }));
+  return { grupos: junta("grupos"), fora: junta("fora"), pares: junta("pares"), negados: junta("negados"), lados: Math.max(1, lados.length) };
+}
+
+// "guarda compartilhada" -mãe  =>  { grupos:[{rotulo, alts, exata}], fora:[...] }
+function interpretarLado(consulta, comSinonimos) {
   const grupos = [], fora = [], pares = [], negados = [];
   const partes = [...consulta.matchAll(/(-?)["“”]([^"“”]+)["“”]|([^"“”]+)/g)];
   for (const m of partes) {
@@ -228,14 +237,18 @@ export class Buscador {
     }
     const idf = df.map((n) => Math.log(1 + (N - n + 0.5) / (n + 0.5)));
     const achados = q.grupos.map((g, i) => df[i] > 0);
-    const total = idf.reduce((s, x, i) => s + (achados[i] ? x : 0), 0);
     const ng = achados.filter(Boolean).length;
-    // 3. exigência: até 3 termos, todos; acima disso tolera faltar os menos importantes
-    let minimo = ng <= 3 ? 0.999 : 0.8, r = null;
+    // 3. exigência, em cada lado do OU: até 3 termos, todos; acima disso tolera faltar os menos importantes
+    const lados = Array.from({ length: q.lados }, (_, l) => {
+      const gs = q.grupos.flatMap((g, i) => (g.lado === l ? [i] : [])), bons = gs.filter((i) => achados[i]);
+      return { gs, n: bons.length, total: bons.reduce((s, i) => s + idf[i], 0) };
+    }).filter((l) => l.n);
+    let r = null;
     const obrig = q.grupos.map((g) => !!g.exata);
-    for (const tentativa of [minimo, 0.6, 0.35]) {
-      r = this.#pontuar(dados, idf, total * tentativa, obrig, filtros, ng);
-      r.ampliada = tentativa !== minimo;
+    for (const tentativa of [0, 0.6, 0.35]) {
+      for (const l of lados) l.minimo = l.total * (tentativa || (l.n <= 3 ? 0.999 : 0.8));
+      r = this.#pontuar(dados, idf, lados, obrig, filtros, ng);
+      r.ampliada = tentativa !== 0;
       if (r.hits.length >= (ng > 2 ? 3 : 1) || !ng || r.barrados) break;
     }
     if (ordem === "recentes") r.hits.sort((a, b) => b.t.col.dia[b.d] - a.t.col.dia[a.d]);
@@ -245,7 +258,7 @@ export class Buscador {
       pagina: (de, n) => Promise.all(r.hits.slice(de, de + n).map(async (h) => ({ ...(await h.t.texto(h.d)), pontos: h.s }))) };
   }
 
-  #pontuar(dados, idf, minimo, obrig, filtros, ng) {
+  #pontuar(dados, idf, lados, obrig, filtros, ng) {
     let barrados = 0;
     const hits = [], placar = {}, anos = {}, todosAnos = {}, facetas = { tribunal: {}, materia: {}, resultado: {}, orgao: {}, relator: {}, classe: {} };
     const dia = (s, padrao) => (s ? (Date.parse(s) - DIA0) / 864e5 : padrao);
@@ -258,13 +271,17 @@ export class Buscador {
       for (let d = 0; d < t.n; d++) {
         if (veto[d]) continue;
         if (!ng) break; // nada do que foi escrito existe na base
-        let massa = 0, s = 0;
+        let s = 0;
         const q = c.tam[d] / 5, norma = K1 * (1 - B + B * (q * q) / t.media);
-        for (let g = 0; g < tfs.length; g++) {
-          const f = tfs[g][d];
-          if (f) { massa += idf[g]; s += idf[g] * f * (K1 + 1) / (f + norma); } else if (obrig[g]) { massa = -1; break; }
+        for (const lado of lados) { // vale o lado que mais combina
+          let massa = 0, x = 0;
+          for (const g of lado.gs) {
+            const f = tfs[g][d];
+            if (f) { massa += idf[g]; x += idf[g] * f * (K1 + 1) / (f + norma); } else if (obrig[g]) { massa = -1; break; }
+          }
+          if (massa >= lado.minimo && x > s) s = x;
         }
-        if (massa < minimo || (ng && !s)) continue;
+        if (!s) continue;
         // as contagens de um filtro ignoram o próprio filtro
         let falhas = 0, qual = -1;
         for (let k = 0; k < campos.length; k++) if (passa[k] && !passa[k][c[campos[k]][d]]) { falhas++; qual = k; }

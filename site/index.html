@@ -21,6 +21,7 @@
       <fieldset class="tribunais" id="tribunais" hidden><legend>Tribunais</legend></fieldset>
     </form>
     <p class="exemplos" id="exemplos"></p>
+    <button class="abrir-trecho" id="abrirTrecho" type="button">Colar um trecho da peça</button>
   </div></div>
 </header>
 <main class="largura">
@@ -50,6 +51,16 @@
 <dialog id="folhaIa" aria-label="Analisar com a minha IA"><div class="folha">
   <header><h2>Analisar com a minha IA</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
   <div class="corpo" id="corpoIa"></div>
+</div></dialog>
+<dialog id="folhaTrecho" aria-label="Pesquisar por um trecho"><div class="folha">
+  <header><h2>Pesquisar por um trecho</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+  <div class="corpo">
+    <label class="rotulo" for="trecho">Cole um parágrafo da petição, da sentença ou da denúncia</label>
+    <textarea id="trecho" rows="6" autocomplete="off" spellcheck="false" aria-describedby="privado"></textarea>
+    <p class="nota" id="privado">O texto não sai do seu aparelho: nada é enviado nem guardado.</p>
+    <div id="achadosTrecho" aria-live="polite"></div>
+  </div>
+  <footer><button class="botao cheio" type="button" id="verTrecho" disabled>Escolha um assunto</button></footer>
 </div></dialog>
 <div class="recado" id="recado" role="status" hidden></div>
 <footer class="pe"><div class="largura">

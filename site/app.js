@@ -4,6 +4,7 @@ import { CONFIG, RESULTADOS } from "./config.js";
 import { num, dataBr, esc, citacao, frasePlacar, perguntaIa } from "./formatar.js";
 import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, alternarEmenta, gaveta, chavesDe, NOTA_PLACAR } from "./pecas.js";
 import { ligarSugestoes, temaDaPesquisa } from "./sugestoes.js";
+import { ligarTrecho, ehTrecho } from "./colar.js";
 
 const buscador = new Buscador(fonteWeb(CONFIG.dados));
 const PAGINA = 10, NA_IA = 15;
@@ -178,7 +179,13 @@ $("ia").onclick = async () => {
 
 // ---------- início
 function irPara(q) { fecharSugestoes(); $("q").blur(); if (q !== estado.q) estado.filtros = {}; estado.q = q; pesquisar(); }
-$("busca").addEventListener("submit", (e) => { e.preventDefault(); irPara($("q").value.trim()); });
+const abrirTrecho = ligarTrecho({ temas: () => temas, pesquisar: (q) => irPara(q),
+  carregar: () => fetch(CONFIG.dados + "assuntos.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }),
+  contar: (q) => buscador.buscar(q, { tribunais: estado.t }).then((r) => r.total) });
+$("busca").addEventListener("submit", (e) => {
+  e.preventDefault(); const q = $("q").value.trim();
+  if (ehTrecho(q)) { $("q").value = estado.q; fecharSugestoes(); abrirTrecho(q); } else irPara(q);
+});
 // ao trocar de pasta, a anterior fecha: a aba tocada não pode sumir para cima da tela
 $("inicio").addEventListener("toggle", (e) => { if (e.target.open) setTimeout(() => { if (e.target.getBoundingClientRect().top < 0) e.target.scrollIntoView({ behavior: "smooth" }); }, 320); }, true);
 $("tribunais").addEventListener("change", (e) => {
@@ -203,6 +210,6 @@ window.addEventListener("popstate", () => { estado = lerEndereco(); marcarTribun
   $("tribunais").insertAdjacentHTML("beforeend", (ts.length > 1 ? [["", "Todos"]] : [["", ts[0].sigla]]).concat(ts.length > 1 ? ts.map((t) => [t.sigla, t.sigla]) : []).map(([v, n]) => `<label><input type="checkbox" value="${v}"><span>${n}</span></label>`).join(""));
   $("tribunais").hidden = ts.length < 2; marcarTribunais();
   $("inicio").innerHTML = (temas.length ? `<h2 class="secao">Ou abra uma pasta</h2><p class="abre">${temas.length} assuntos já organizados, com resumo, números e decisões dos dois lados.</p>${gaveta(temas, LARGA.matches)}` : "") +
-    `<h2 class="secao">O que tem aqui</h2><p class="abre">${num(total)} acórdãos do ${ts.map((t) => t.sigla).join(" e do ")}, julgados de ${dataBr(ts.map((t) => t.de).sort()[0])} a ${dataBr(ts.map((t) => t.ate).sort().at(-1))}. Atualizado em ${dataBr(ts.map((t) => t.atualizado).sort().at(-1))}. <a href="cobertura.html">Ver a cobertura</a></p><p class="abre">Na pesquisa, use aspas para uma expressão exata e o sinal de menos para excluir uma palavra: <b class="junto">alimentos -avoengos</b>.</p>`;
+    `<h2 class="secao">O que tem aqui</h2><p class="abre">${num(total)} acórdãos do ${ts.map((t) => t.sigla).join(" e do ")}, julgados de ${dataBr(ts.map((t) => t.de).sort()[0])} a ${dataBr(ts.map((t) => t.ate).sort().at(-1))}. Atualizado em ${dataBr(ts.map((t) => t.atualizado).sort().at(-1))}. <a href="cobertura.html">Ver a cobertura</a></p><p class="abre">Na pesquisa, use aspas para uma expressão exata, o sinal de menos para excluir uma palavra (<b class="junto">alimentos -avoengos</b>) e OU, em maiúsculas, para somar duas pesquisas (<b>usucapião OU reintegração de posse</b>).</p>`;
   if (estado.q) pesquisar(false); else buscador.abrir(estado.t).catch(() => {}); // adianta o índice
 })();
