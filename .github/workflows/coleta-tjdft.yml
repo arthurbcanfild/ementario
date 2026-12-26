@@ -10,7 +10,10 @@ permissions:
   contents: write
 concurrency: { group: coleta-TJDFT, cancel-in-progress: false }
 jobs:
+  recesso: { uses: ./.github/workflows/recesso.yml }
   tjdft:
+    needs: recesso
+    if: needs.recesso.outputs.parado != 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     env: { GH_TOKEN: "${{ github.token }}" }
