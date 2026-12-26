@@ -17,6 +17,7 @@ import coletor
 import repetidos_tjsc
 import trf4
 import superiores
+import tjdft
 import tst
 from leitor_json import objetos
 
@@ -227,6 +228,26 @@ class Superiores(unittest.TestCase):
                               "dispositivo": ", por unanimidade, negar provimento ao agravo. Brasília, 2 de janeiro de 2026. MORGANA DE ALMEIDA Ministra Relatora"})
         self.assertEqual((r["processo"], r["resultado"], r["decisao"]), ("Ag-ROT 0000001-02.2025.5.12.0000", "negou", "por unanimidade, negar provimento ao agravo."))
         self.assertNotIn("11122233344", str(r))
+
+    def tjdft(self, **k):
+        return tjdft.converter({"uuid": "u-1", "identificador": "123", "dataJulgamento": "2026-11-04T03:00:00.000Z", "dataPublicacao": None, "codigoClasseCnj": 198, "segredoJustica": False,
+                                "processo": "0700001-02.2025.8.07.0001", "nomeRelator": "ALVARO CIARLINI", "descricaoOrgaoJulgador": "2ª TURMA CÍVEL",
+                                "ementa": "APELAÇÃO CÍVEL. CONSUMIDOR. PLANO DE SAÚDE. NEGATIVA DE COBERTURA.", "decisao": "CONHECIDO. PROVIDO. UNÂNIME", **k})
+
+    def test_tjdft(self):
+        r, _ = self.tjdft()
+        self.assertEqual((r["processo"], r["orgao"], r["julgado"], r["resultado"]), ("Apelação Cível 0700001-02.2025.8.07.0001", "2ª Turma Cível", "2026-11-04", "aceitou"))
+        self.assertEqual(r["link"], "https://jurisdf.tjdft.jus.br/acordaos/123/inteiro-teor/u-1")
+        self.assertEqual(self.tjdft(descricaoOrgaoJulgador="1ª TURMA CRIMINAL", codigoClasseCnj=417)[0]["materia"], "Criminal")
+
+    def test_tjdft_resultado(self):
+        for decisao, r in (("CONHECIDO. PARCIALMENTE PROVIDO. UNÂNIME.", "em_parte"), ("RECURSO CONHECIDO E DESPROVIDO. MAIORIA", "negou"), ("NÃO CONHECIDO. UNÂNIME", "nao_conheceu"),
+                           ("RECURSO NÃO PROVIDO. UNÂNIME", "negou"), ("ORDEM CONCEDIDA", "aceitou"), ("APELO DO AUTOR PROVIDO. APELO DO RÉU DESPROVIDO", "outro")):
+            self.assertEqual(self.tjdft(decisao=decisao)[0]["resultado"], r, decisao)
+
+    def test_tjdft_segredo(self):
+        self.assertEqual(self.tjdft(segredoJustica=True), (None, "segredo"))
+        self.assertEqual(self.tjdft(segredoJustica=None), (None, "segredo"))
 
     def test_eproc_cada_tribunal(self):
         self.assertEqual(trf4.competencia("1ª Turma - CRIMINAL", "Apelação", "TRF6"), ("Criminal",))
