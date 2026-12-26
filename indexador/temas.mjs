@@ -116,13 +116,13 @@ export function retrato(docs, tema, prec, partes = []) {
   return { ate: docs.reduce((m, d) => (d.julgado > m ? d.julgado : m), ""), tribunais, internos, precedentes: vigiados(tema, prec) };
 }
 // Um tema só é refeito se surgir súmula ou repetitivo, ou se o resultado mudar claramente. Cada tribunal é comparado com ele
-// mesmo, e agravo interno e embargos à parte: se entram muitos acórdãos do TJSC, que aceita mais recursos que o STJ, a média sobe sem que nada tenha mudado.
+// mesmo e só no tipo de recurso que ele mais julga no tema (no STJ, em geral, agravos internos; no TJSC, apelações): se entram muitos acórdãos do TJSC, que aceita mais recursos que o STJ, a média sobe sem que nada tenha mudado.
 export function mudancas(antes, docs, tema, prec, partes = []) {
   if (!antes) return [];
   const agora = retrato(docs, tema, prec, partes), m = [], aceitos = (p) => (p.aceitou ?? 0) + (p.em_parte ?? 0);
   for (const [k, v] of Object.entries(agora.precedentes)) if (antes.precedentes[k] !== v) m.push(`${/STF/.test(k) ? k : k + " do STJ"}: ${antes.precedentes[k] ? "situação alterada" : "novo"}`);
   for (const [grupo, nome] of [["tribunais", "recursos"], ["internos", "agravos internos e embargos"]]) for (const [t, a] of Object.entries(antes[grupo] ?? {})) {
-    const h = agora[grupo][t]; if (!h || h.total - a.total < 50) continue;
+    const h = agora[grupo][t]; if (((antes[grupo === "internos" ? "tribunais" : "internos"] ?? {})[t]?.total ?? 0) > a.total) continue; if (!h || h.total - a.total < 50) continue;
     const era = aceitos(a.placar) / a.total, novos = h.total - a.total, n = Math.min(1, Math.max(0, (aceitos(h.placar) - aceitos(a.placar)) / novos));
     if (Math.abs(n - era) >= 0.1) m.push(`no ${t}, os ${nome} aceitos passaram de ${Math.round(era * 100)}% para ${Math.round(n * 100)}% nos ${novos} acórdãos que entraram depois`);
   }
