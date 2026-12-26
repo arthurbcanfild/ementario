@@ -306,6 +306,42 @@
    "lado": "favor",
    "nota": "A trabalhadora ficava em ambiente frio e não recebia todas as pausas para se aquecer. A Terceira Turma reconheceu o adicional, mesmo com equipamento de proteção considerado eficaz, porque a pausa é obrigatória (Tema 80).",
    "trecho": "O trabalho em ambiente frio sem o regular gozo do intervalo térmico previsto no art. 253 da CLT, ainda que com o uso de EPI’s, atrai o direito à percepção do adicional de insalubridade"
+  },
+  "TST-373fd08e4dcb5f7ae3f95db407ab3eae": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem varre rua costuma ter direito ao grau máximo, mas a norma coletiva fixava um percentual menor. A Primeira Turma manteve o que a norma dizia, porque a lei permite que ela trate do grau de insalubridade.",
+   "trecho": "terá prevalência sobre a lei a norma coletiva que dispuser sobre enquadramento do grau de insalubridade"
+  },
+  "TST-47e3c5ee67cb22f0441f9a3dae458fe3": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O ruído passava do limite, mas a empresa entregava o equipamento de proteção e ele era usado. A Sétima Turma manteve a decisão que negou o adicional e disse que a tese do STF sobre ruído não se aplicava ao caso.",
+   "trecho": "NEUTRALIZAÇÃO DA INSALUBRIDADE PELO FORNECIMENTO REGULAR E USO DE EQUIPAMENTOS DE PROTEÇÃO INDIVIDUAL"
+  },
+  "TST-97d71d2b7c8b9196e48f6e1ec5c7ce8c": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Todo o trabalho a céu aberto foi feito depois da portaria de 09/12/2019. A Primeira Turma negou o adicional: desde ela, o calor do sol não está mais na lista de atividades insalubres.",
+   "trecho": "foi excluído o trabalho desempenhado a céu aberto, sob calor do sol, das atividades e operações insalubres"
+  },
+  "TST-402be9eaaee20994aa729adb6ea7b79b": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A trabalhadora colhia laranjas e foi contratada em 2022. A Quinta Turma tirou o adicional por calor que ela tinha ganhado, porque a portaria de dezembro de 2019 excluiu as fontes naturais de calor da lista.",
+   "trecho": "as fontes naturais de calor foram excluídas do rol de atividades ou operações insalubres"
+  },
+  "TST-d3447bef26d04c86da4036ee1e60e2b5": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O contrato foi de 2023 a 2024. A Segunda Turma manteve o adicional pelo calor a céu aberto, porque uma portaria de outubro de 2021 vale sempre que há calor, e a perícia apontou calor acima do limite.",
+   "trecho": "que ela se aplica sempre que presente o agente calor, sem qualquer limitação"
+  },
+  "TST-490f4e7c464d5c6d43014ab84f58860c": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador rural foi contratado em 2023. A Segunda Turma negou o adicional: depois da portaria de dezembro de 2019, o calor do trabalho a céu aberto não dá mais esse direito.",
+   "trecho": "a exposição do empregado ao calor, decorrente do trabalho a céu aberto, não enseja a condenação da empresa ao pagamento do adicional de insalubridade"
   }
  },
  "resumo": {
@@ -318,7 +354,7 @@
    },
    {
     "titulo": "Limpeza de banheiro e lixo",
-    "texto": "Limpar banheiro de uso público, ou de uso coletivo com grande circulação, dá direito ao grau máximo; limpar casa ou escritório, não (Súmula 448, II). Nos casos lidos, ganhou quem limpava banheiros de escola [TST-5a5c7ac5d1b7c0175889615d14ebf919] [TST-4e10bd13bef22e85fc1524bb183a2d17] e de um laboratório com cerca de 430 clientes por dia [TST-59d2512e1b75d414dd6b34cbddd64eb8], e quem desentupia vasos em escolas, mesmo sem ser o tempo todo [TST-daa955aa497bee5783c5f7a0631a8445]. Quem varre rua em contato permanente com lixo urbano também recebe o grau máximo (Tema 171), e a Segunda Turma não deixou a norma coletiva baixar para o médio [TST-b2b3c5cc921bcc2b1367e3a60286f831]. O Pleno ainda vai decidir três pontos: o que é \"grande circulação\" (Tema 33), se a norma coletiva pode mexer no grau (Tema 43) e se o lixo de condomínio residencial dá direito (Tema 100)."
+    "texto": "Limpar banheiro de uso público, ou de uso coletivo com grande circulação, dá direito ao grau máximo; limpar casa ou escritório, não (Súmula 448, II). Nos casos lidos, ganhou quem limpava banheiros de escola [TST-5a5c7ac5d1b7c0175889615d14ebf919] [TST-4e10bd13bef22e85fc1524bb183a2d17] e de um laboratório com cerca de 430 clientes por dia [TST-59d2512e1b75d414dd6b34cbddd64eb8], e quem desentupia vasos em escolas, mesmo sem ser o tempo todo [TST-daa955aa497bee5783c5f7a0631a8445]. Quem varre rua em contato permanente com lixo urbano também recebe o grau máximo (Tema 171), mas as turmas divergem se a norma coletiva pode baixar esse grau: a Segunda não deixou [TST-b2b3c5cc921bcc2b1367e3a60286f831]; a Primeira deixou, em dezembro de 2026 [TST-373fd08e4dcb5f7ae3f95db407ab3eae]. O Pleno ainda vai decidir três pontos: o que é \"grande circulação\" (Tema 33), se a norma coletiva pode mexer no grau (Tema 43) e se o lixo de condomínio residencial dá direito (Tema 100)."
    },
    {
     "titulo": "Contato com pacientes",
@@ -330,7 +366,7 @@
    },
    {
     "titulo": "Ruído, calor, frio e equipamento",
-    "texto": "Se o equipamento de proteção elimina o risco, o adicional não é devido (Súmula 80); só entregar o equipamento, sem cuidar do uso, não livra a empresa (Súmula 289). No ruído, as turmas divergem: a Primeira, a Quarta e a Quinta negam o adicional quando o protetor de ouvido funciona [TST-573361fa53bb1bc6efa5bc3f3ad25090] [TST-d3a0eb1c5dd3227c1a6237ff912143e3] [TST-98a033de576a23ee3300804088657668]; a Segunda, a Terceira e a Sétima reconhecem mesmo assim [TST-cd85e30bd8aebc3372b268dcefda8244] [TST-eeafb478495f853282a5743bf5dee0dd] [TST-4dbd8e8b2092b820b2f0d6338e8856f4]. No frio artificial, a falta da pausa para se aquecer dá o direito mesmo com equipamento, pelo Tema 80 [TST-bfb3f92903c95b564c579f5ea49b770e]. O sol, sozinho, não basta, mas o calor acima do limite conta também a céu aberto (OJ 173), como no corte de cana [TST-ce07d7383cfe2086ae87bfde4288c4bc] [TST-1a6ae94f39738c0c42c060bdcd6777f1]."
+    "texto": "Se o equipamento de proteção elimina o risco, o adicional não é devido (Súmula 80); só entregar o equipamento, sem cuidar do uso, não livra a empresa (Súmula 289). No ruído, as turmas divergem: a Primeira, a Quarta e a Quinta negam o adicional quando o protetor de ouvido funciona [TST-573361fa53bb1bc6efa5bc3f3ad25090] [TST-d3a0eb1c5dd3227c1a6237ff912143e3] [TST-98a033de576a23ee3300804088657668]; a Segunda, a Terceira e a Sétima reconhecem mesmo assim [TST-cd85e30bd8aebc3372b268dcefda8244] [TST-eeafb478495f853282a5743bf5dee0dd] [TST-4dbd8e8b2092b820b2f0d6338e8856f4], embora a Sétima também tenha decisão contrária, de novembro de 2026 [TST-47e3c5ee67cb22f0441f9a3dae458fe3]. No frio artificial, a falta da pausa para se aquecer dá o direito mesmo com equipamento, pelo Tema 80 [TST-bfb3f92903c95b564c579f5ea49b770e]. O sol, sozinho, não basta, mas o calor acima do limite conta também a céu aberto (OJ 173), como no corte de cana [TST-ce07d7383cfe2086ae87bfde4288c4bc] [TST-1a6ae94f39738c0c42c060bdcd6777f1]. Só que uma portaria de 09/12/2019 tirou da lista o calor do sol. Para o trabalho posterior a ela, a Primeira e a Quinta negam [TST-97d71d2b7c8b9196e48f6e1ec5c7ce8c] [TST-402be9eaaee20994aa729adb6ea7b79b]. A Segunda reconheceu em março de 2026, com base em outra portaria, de 2021 [TST-d3447bef26d04c86da4036ee1e60e2b5], e negou em agosto [TST-490f4e7c464d5c6d43014ab84f58860c]."
    },
    {
     "titulo": "Quanto se paga e quem responde",
@@ -403,6 +439,9 @@
    "Tema 100 do TST (recurso repetitivo)": "sem tese",
    "Tema 198 do TST (recurso repetitivo)": "sem tese",
    "Tema 209 do TST (recurso repetitivo)": "sem tese",
+   "Tema 8 do TST (recurso repetitivo)": "com tese",
+   "Tema 140 do TST (recurso repetitivo)": "com tese",
+   "Tema 212 do TST (recurso repetitivo)": "sem tese",
    "OJ 173 da SDI-1 do TST": "com tese",
    "Súmula 228 do TST": "cancelada",
    "OJ 2 da SDI-1 do TST": "cancelada",
@@ -433,11 +472,8 @@
    "Súmula 292 do TST": "cancelada",
    "Súmula 293 do TST": "com tese",
    "Súmula 349 do TST": "cancelada",
-   "Tema 8 do TST (recurso repetitivo)": "com tese",
    "Tema 13 do TST (recurso repetitivo)": "com tese",
-   "Tema 140 do TST (recurso repetitivo)": "com tese",
    "Tema 149 do TST (recurso repetitivo)": "sem tese",
-   "Tema 212 do TST (recurso repetitivo)": "sem tese",
    "Tema 248 do TST (recurso repetitivo)": "com tese"
   }
  }
