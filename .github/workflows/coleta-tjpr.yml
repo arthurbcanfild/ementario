@@ -10,7 +10,10 @@ permissions:
   contents: write
 concurrency: { group: coleta-TJPR, cancel-in-progress: false }
 jobs:
+  recesso: { uses: ./.github/workflows/recesso.yml }
   tjpr:
+    needs: recesso
+    if: needs.recesso.outputs.parado != 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     strategy: { fail-fast: false, max-parallel: 5, matrix: { ano: [0, 1, 2, 3, 4, 5] } }

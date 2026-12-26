@@ -11,7 +11,10 @@ on:
 permissions:
   contents: write
 jobs:
+  recesso: { uses: ./.github/workflows/recesso.yml }
   coleta:
+    needs: recesso
+    if: needs.recesso.outputs.parado != 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     strategy:

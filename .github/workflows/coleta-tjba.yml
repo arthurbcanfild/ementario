@@ -11,7 +11,10 @@ permissions:
   contents: write
 concurrency: { group: coleta-TJBA, cancel-in-progress: false }
 jobs:
+  recesso: { uses: ./.github/workflows/recesso.yml }
   tjba:
+    needs: recesso
+    if: needs.recesso.outputs.parado != 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     strategy: { fail-fast: false, max-parallel: 1, matrix: { ano: "${{ fromJSON(inputs.anos || '[4, 5, 0, 1, 2, 3]') }}" } }   # um ano de cada vez

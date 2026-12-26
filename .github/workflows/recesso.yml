@@ -1,0 +1,19 @@
+name: Recesso (chamado pelos agendamentos)
+# De 20 de dezembro a 6 de janeiro os tribunais estão em recesso e não há julgamento novo: as rodadas agendadas não fazem nada.
+# Quem inicia à mão continua podendo. A primeira rodada depois disso alcança o que ficou, porque cada uma relê os últimos 60 dias.
+on:
+  workflow_call:
+    outputs:
+      parado: { description: "sim quando é rodada agendada no recesso", value: "${{ jobs.ver.outputs.parado }}" }
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: { parado: "${{ steps.v.outputs.parado }}" }
+    steps:
+      - id: v
+        env: { EVENTO: "${{ github.event_name }}" }
+        run: |
+          d=$(TZ=America/Sao_Paulo date +%m%d); p=nao
+          if [ "$EVENTO" = schedule ] && { [ "$d" -ge 1220 ] || [ "$d" -le 0106 ]; }; then p=sim; echo "::notice::Recesso do Judiciário: esta rodada agendada não faz nada."; fi
+          echo "parado=$p" >> "$GITHUB_OUTPUT"
