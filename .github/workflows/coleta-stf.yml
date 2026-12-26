@@ -1,0 +1,26 @@
+name: Coleta do STF
+# O site do STF só responde a um navegador; o trawl abre um, só para esta máquina.
+on:
+  schedule: [{ cron: "37 0 * * 1" }]   # domingo, 21h37 em Brasília, antes de o site ser montado
+  workflow_dispatch:
+  push:
+    branches: [claude/cool-goldberg-vafaz7-stf]
+    paths: [.github/workflows/coleta-stf.yml]
+permissions:
+  contents: write
+concurrency: { group: coleta-STF, cancel-in-progress: false }
+jobs:
+  stf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q testes/test_regras.py
+      - name: Ligar o trawl
+        run: |
+          docker run -d --name trawl -p 127.0.0.1:8191:8191 --shm-size=1gb \
+            -e SESSION_CACHE_DRIVER=memory -e BROWSER_POOL_SIZE=1 -e BROWSER_LOCALE=pt-BR ghcr.io/germondai/trawl:2.0.1
+          for i in $(seq 60); do curl -sf http://127.0.0.1:8191/health >/dev/null && exit 0; sleep 2; done
+          docker logs --tail 30 trawl; exit 1
+      - run: coleta/coletar.sh STF stf.py
