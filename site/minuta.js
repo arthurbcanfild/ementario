@@ -1,0 +1,90 @@
+// Resultado da minuta colada: uma pasta por tópico, com os assuntos achados, os números e os acórdãos.
+// A minuta fica só na memória desta página: não é enviada, não entra no endereço e some ao recarregar.
+import { destaques } from "./nucleo/busca.js";
+import { esconderDados } from "./peca.js";
+import { $, copiar, recado, itemAcordao, atosDoAcordao, faixa, chavesDe, porCento } from "./pecas.js";
+import { esc, num, perguntaMinuta } from "./formatar.js";
+import { RESULTADOS } from "./config.js";
+
+const POUCOS = 30, VEZ = 3, NA_IA = 4; // com menos que POUCOS acórdãos, não soma outro assunto sozinho
+
+export function ligarMinuta({ buscar, pesquisar, aoSair }) {
+  const tela = $("minuta");
+  let minuta = "", topicos = [], rodada = 0;
+  const opcoes = (t) => [...t.assuntos.map((x) => ({ rotulo: x, q: x })), ...t.citacoes];
+  const consulta = (t) => opcoes(t).filter((o) => t.usa.has(o.q)).map((o) => o.q).join(" ");
+
+  // começa pelo assunto principal e soma os seguintes enquanto ainda houver acórdãos bastantes
+  async function escolher(t) {
+    t.usa = new Set(); t.r = null;
+    for (const o of opcoes(t).slice(0, 4)) {
+      if (t.usa.size === 3) break;
+      t.usa.add(o.q); const r = await buscar(consulta(t));
+      if (r.total && (!t.r || (r.total >= POUCOS && !r.ampliada))) t.r = r; else t.usa.delete(o.q);
+    }
+  }
+  async function encher(t, quantos = VEZ) {
+    const novos = t.r?.total ? await t.r.pagina(t.docs.length, quantos) : []; t.docs.push(...novos); return novos;
+  }
+  const itens = (t, docs, de) => docs.map((d, i) => itemAcordao(d, destaques(d.ementa, t.r.consulta), de + i, { tam: 260 })).join("");
+  const materia = (t) => Object.entries(t.r?.facetas.materia ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
+  const resumo = (t) => { if (!t.r) return "Procurando…"; const { total, placar } = t.r; if (!total) return "Nenhum acórdão com tudo isso"; const [k] = chavesDe(placar).sort((a, b) => placar[b] - placar[a]);
+    return `${num(total)} ${total === 1 ? "acórdão" : "acórdãos"}${total === 1 ? `, que ${RESULTADOS[k].placar[0]}` : `, ${porCento(placar[k], total)} ${RESULTADOS[k].placar[1]}`}`; };
+  function dentro(t, i) {
+    const q = consulta(t);
+    return `<p class="rotulo" id="rot${i}">Assuntos usados na pesquisa</p><div class="assuntos" role="group" aria-labelledby="rot${i}">${opcoes(t).map((o) => `<button type="button" data-q="${esc(o.q)}" aria-pressed="${t.usa.has(o.q)}">${esc(o.rotulo)}</button>`).join("")}</div>` +
+      t.prontos.map((p) => `<a class="tema-pronto" data-area="${esc(p.area)}" target="_blank" href="tema.html?t=${esc(p.slug)}"><b>${esc(p.titulo)}</b><span>Já há uma pasta com resumo, súmulas e decisões dos dois lados. <u>Abrir a pasta</u></span></a>`).join("") +
+      (t.r?.total ? `${faixa(t.r.placar)}<ol class="lista">${itens(t, t.docs, 0)}</ol><div class="linha-botoes">${t.docs.length < t.r.total ? `<button class="botao" type="button" data-mais>Mostrar mais ${VEZ}</button>` : ""}<button class="botao leve" type="button" data-pesquisar>Filtrar na pesquisa</button></div>` :
+        `<p>${q ? "Nenhum acórdão da base trata de tudo isso junto. Desmarque um dos assuntos." : "Marque ao menos um assunto."}</p>`);
+  }
+  function pintar(i) {
+    const t = topicos[i], caixa = tela.querySelector(`[data-topico="${i}"]`); if (!caixa) return;
+    caixa.dataset.area = materia(t); caixa.querySelector("summary small").textContent = resumo(t); caixa.querySelector(".dentro").innerHTML = t.r ? dentro(t, i) : "";
+  }
+  async function abrir(texto, escolhidos) {
+    const n = ++rodada; minuta = texto; topicos = escolhidos.map((t) => ({ ...t, usa: new Set(), docs: [], r: null, vez: 0 }));
+    tela.innerHTML = `<div class="linha-titulo"><h2 class="secao">${topicos.length === 1 ? "1 tópico da sua minuta" : `${topicos.length} tópicos da sua minuta`}</h2><button class="botao leve" type="button" data-sair>Fechar a minuta</button></div>
+      <div class="aviso"><p><b>O site acha por palavras. Ele não entende a sua tese.</b> Os números mostram se o recurso foi aceito ou negado, não se a decisão ajuda o seu lado. Leia cada decisão antes de citar.</p><p>A minuta continua só no seu aparelho e some quando você fecha ou recarrega a página.</p></div>
+      ${topicos.map((t, i) => `<details class="topico" data-topico="${i}" ${i ? "" : "open"}><summary><b>${esc(t.titulo)}</b><small>Procurando…</small></summary><div class="dentro"></div></details>`).join("")}
+      <div class="levar"><h3>Levar para a minha IA</h3><p>Junta a minuta e os acórdãos de cada tópico em um texto só, para você colar na IA que usa.</p><button class="botao cheio" type="button" data-ia>Preparar o texto</button></div>`;
+    mostrar(true);
+    try { for (const [i, t] of topicos.entries()) { await escolher(t); if (n !== rodada) return; await encher(t); if (n !== rodada) return; t.r ??= { total: 0, placar: {} }; pintar(i); } }
+    catch (e) { if (n !== rodada) return; console.error(e); recado("Não carregou os acórdãos. Confira a conexão e tente de novo."); }
+  }
+  function mostrar(sim) { tela.hidden = !sim; document.body.classList.toggle("com-minuta", sim); }
+
+  tela.addEventListener("click", async (e) => {
+    if (e.target.closest("[data-sair]")) return aoSair();
+    if (e.target.closest("[data-ia]")) return levar();
+    const caixa = e.target.closest("[data-topico]"); if (!caixa) return;
+    const i = +caixa.dataset.topico, t = topicos[i], b = e.target.closest("button"); if (!b) return;
+    if ("pesquisar" in b.dataset) return pesquisar(consulta(t)); // na mesma página: o botão Voltar traz a minuta de novo
+    if (b.dataset.a) return atosDoAcordao(b, t.docs, (d) => destaques(d.ementa, t.r.consulta));
+    try {
+      if ("mais" in b.dataset) { b.disabled = true; const de = t.docs.length, novos = await encher(t); caixa.querySelector(".lista").insertAdjacentHTML("beforeend", itens(t, novos, de)); b.disabled = false; if (t.docs.length >= t.r.total) b.remove(); return; }
+      if (b.dataset.q) {
+        const q = b.dataset.q, n = ++t.vez; if (t.usa.has(q)) t.usa.delete(q); else t.usa.add(q); b.setAttribute("aria-pressed", t.usa.has(q));
+        const c = consulta(t), r = c ? await buscar(c) : { total: 0, placar: {} }; if (n !== t.vez) return;
+        t.r = r; t.docs = []; await encher(t); if (n !== t.vez) return;
+        pintar(i); [...caixa.querySelectorAll("[data-q]")].find((x) => x.dataset.q === q)?.focus({ preventScroll: true });
+      }
+    } catch { b.disabled = false; recado("Não carregou. Toque de novo."); }
+  });
+
+  // ---------- IA da própria pessoa: ela vê e corrige a minuta antes de copiar
+  async function levar() {
+    const { texto, n } = esconderDados(minuta), lista = topicos.filter((t) => t.docs.length);
+    if (!lista.length) return recado("Espere aparecerem os acórdãos.");
+    $("corpoIa").innerHTML = `<div class="aviso atencao"><p><b>Antes de copiar, tire nomes e dados do processo.</b> ${n ? `Já trocamos ${n === 1 ? "1 dado" : `${num(n)} dados`} com número, como CPF, telefone e processo.` : "Procuramos CPF, telefone e número de processo e não achamos."} Nomes e endereços você precisa apagar.</p></div>
+      <label class="rotulo" for="minutaIa">Sua minuta, que você pode corrigir aqui</label><textarea id="minutaIa" class="campo" rows="9" autocomplete="off" spellcheck="false">${esc(texto)}</textarea>
+      <label class="confere"><input type="checkbox" id="confereIa"><span>Conferi: não há nomes nem dados do processo</span></label>
+      <p><button class="botao cheio" type="button" id="copiarIa" disabled>Copiar minuta e acórdãos</button></p>
+      <p class="nota">Este site não envia nada. Ao colar, o texto vai para a empresa da IA que você usa. A IA pode errar: confira cada decisão no link oficial.</p>
+      <div class="linha-botoes"><a class="botao leve" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT</a><a class="botao leve" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude</a></div>`;
+    $("confereIa").onchange = () => ($("copiarIa").disabled = !$("confereIa").checked);
+    $("minutaIa").oninput = () => { $("confereIa").checked = false; $("copiarIa").disabled = true; };
+    $("copiarIa").onclick = () => copiar(perguntaMinuta($("minutaIa").value, lista.map((t) => ({ titulo: t.titulo, assuntos: opcoes(t).filter((o) => t.usa.has(o.q)).map((o) => o.rotulo), total: t.r.total, placar: t.r.placar, docs: t.docs.slice(0, NA_IA) }))), "Copiado. Agora cole na sua IA.");
+    $("folhaIa").showModal();
+  }
+  return { abrir, mostrar, aberta: () => !tela.hidden, refazer: () => abrir(minuta, topicos), tem: () => !!topicos.length, esquecer: () => { rodada++; minuta = ""; topicos = []; tela.replaceChildren(); mostrar(false); } };
+}

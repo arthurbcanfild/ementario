@@ -8,7 +8,9 @@ Atualizado em 26/12/2026.
 - **Pesquisa:** palavras, frase exata, exclusão, sinônimos jurídicos, filtros, placar, gráfico por ano, copiar citação e "Analisar com a minha IA". "Sem registro" e "não contratado" agora sobem na lista, em vez de serem ignorados.
 - **Entendimentos:** 60 temas em 14 áreas, com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
 - **STJ e TJSC lado a lado:** cada tema mostra o que cada tribunal decide e se a regra é a mesma. Dos 60 temas, em 40 a regra é a mesma e em 14 há diferença em algum ponto; em 6 não há comparação, com o motivo na página ou por falta de casos lidos. Texto feito por IA, com citação conferida por programa.
-- **Pesquisa em várias bases:** um tribunal pode vir dividido por ano e morar em outro repositório de dados (`"onde"` em `indexador/tribunais.json`; modelo em `indexador/repositorio-de-dados.yml`, receita em `.github/workflows/publicar-dados.yml`). Testado com dados inventados: dividido e em outro servidor, dá o mesmo resultado do inteiro. Os repositórios `jurisprudencia-dados-2`, `-3` e `-4` já existem; falta ligar o Pages neles e receber as bases.
+- **Colar a minuta inteira, sem IA (`site/peca.js`, `site/minuta.js`):** o site separa a peça pelos títulos ou parágrafos, acha em cada tópico os assuntos, artigos, súmulas e temas citados, e a pessoa marca quais quer pesquisar. Cada tópico mostra os números, os acórdãos com link oficial e botão de citação, e o tema pronto quando há. A minuta fica só na memória da página: nem ela nem trecho dela vai para o endereço. Há um botão para levar tudo para a IA da própria pessoa, que esconde CPF, telefone e número de processo e só copia depois de ela conferir que tirou os nomes. Testado com três minutas inventadas (consumidor, criminal e previdenciário em texto corrido), no tamanho de celular e de computador, e com uma peça de 113 mil letras. Não testado com minuta de verdade nem no Safari.
+- **Busca por súmula, tema, artigo e lei:** "Súmula 7", "Tema 1.069", "art. 14" e "Lei 8.078/90" agora valem como uma coisa só, com ou sem "n." no meio. Antes, "Súmula 7" trazia qualquer ementa com a palavra "súmula" e um 7 em outro lugar. As siglas CDC, CPC, CPP, LEP, CLT, CTN, CTB e ECA também acham o nome por extenso.
+- **Pesquisa em várias bases:** um tribunal pode vir dividido por ano e morar em outro repositório de dados (`"onde"` em `indexador/tribunais.json`; modelo em `indexador/repositorio-de-dados.yml`, receita em `.github/workflows/publicar-dados.yml`). Testado com dados inventados: dividido e em outro servidor, dá o mesmo resultado do inteiro. Os repositórios `jurisprudencia-dados-2`, `-3` e `-4` já existem, com o Pages ligado; falta receber as bases.
 - **Coleta semanal na nuvem:** baixa o que há de novo, monta o site inteiro, confere os resumos e avisa se algum tema precisa ser refeito. Testada em 26/12/2026.
 - **Repositório pronto para receber contribuições:** licença MIT, [CONTRIBUTING.md](CONTRIBUTING.md), testes automáticos em cada proposta. Histórico conferido: sem senha, chave, e-mail pessoal ou dado bruto.
 - **Remoção de acórdão a pedido:** `node indexador/remover.mjs BASE NUMERO` tira o acórdão na próxima montagem.
@@ -155,21 +157,3 @@ Testes feitos em 26/12/2026.
 
 ## Próximo passo
 Receber as bases dos outros tribunais (PR 8) e publicar: TRF4 no `jurisprudencia-dados-2`, TRF2 e TRF6 no `-3`, TST no `-4`. Se algum passar de 1 GB, criar mais um.
-
-## Ideias para depois
-Pedidos do dono do projeto, ainda não começados. Vêm depois dos tribunais.
-
-### Colar a minuta inteira (pedido em 26/12/2026)
-Ampliar o "Colar um trecho da peça" para aceitar a peça toda, sem IA.
-1. Separar a peça por tópicos ou parágrafos.
-2. Achar em cada um os assuntos, artigos de lei, súmulas e temas citados.
-3. Deixar a pessoa marcar quais tópicos quer pesquisar.
-4. Mostrar os acórdãos de cada tópico, com link oficial e botão de copiar a citação, e indicar o tema pronto dos Entendimentos quando houver.
-5. O texto não pode sair do aparelho da pessoa.
-6. Opcional: botão para levar a minuta e os acórdãos para a IA da própria pessoa, com aviso para tirar nomes e dados do processo antes.
-
-Avisar na tela que o site acha por palavras e não entende a tese, e que o resultado mostra se o recurso foi aceito ou negado, não se ajuda o lado de quem pesquisa.
-Testar com minutas inventadas, no celular e no computador.
-
-O que já existe e serve de base: `site/colar.js` e `site/trecho.js` acham os assuntos de um parágrafo e o tema pronto, no próprio aparelho. Falta separar a peça em tópicos, reconhecer artigos, súmulas e temas citados, e mostrar o resultado por tópico.
-Cuidado com o item 5: hoje os assuntos escolhidos vão para o endereço da página (`?q=`). Na minuta, nem o texto nem trecho dele pode ir para lá.

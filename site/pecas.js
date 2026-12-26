@@ -1,6 +1,6 @@
 // Peças usadas na pesquisa e nas páginas de entendimento.
 import { RESULTADOS } from "./config.js";
-import { num, dataBr, esc, processoBr } from "./formatar.js";
+import { num, dataBr, esc, processoBr, citacao } from "./formatar.js";
 export const $ = (id) => document.getElementById(id);
 
 let relogio;
@@ -150,6 +150,13 @@ export function alternarEmenta(botao, d, marcas) {
   if (aberta) { caixa.innerHTML = caixa.dataset.curta; delete caixa.dataset.curta; if (li.getBoundingClientRect().top < 0) li.scrollIntoView(); }
   else { caixa.dataset.curta = caixa.innerHTML; caixa.innerHTML = ementaInteira(d.ementa, marcas); }
   botao.textContent = aberta ? "Ler ementa inteira" : "Recolher ementa"; botao.setAttribute("aria-expanded", !aberta);
+}
+// Botões de cada acórdão da lista: `marcasDe(d)` diz o que destacar na ementa inteira
+export function atosDoAcordao(b, docs, marcasDe) {
+  const d = docs[b.closest("li").dataset.i];
+  if (b.dataset.a === "citar") copiar(citacao(d), "Citação copiada.");
+  if (b.dataset.a === "ementa") copiar(`${d.ementa}\n${citacao(d)}`, "Ementa e citação copiadas.");
+  if (b.dataset.a === "inteira") alternarEmenta(b, d, marcasDe(d));
 }
 // `nota`: html já pronto que entra antes da ementa
 export function itemAcordao(d, marcas, i, { nota = "", tam = 340 } = {}) {
