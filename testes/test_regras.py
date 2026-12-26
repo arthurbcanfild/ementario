@@ -394,6 +394,11 @@ class Superiores(unittest.TestCase):
     def test_segredo_prenome_solto_e_numero_com_digito_a_mais(self):
         for t, certo in (("em regime fechado. Lucas foi condenado", "em regime fechado. [nome omitido] foi condenado"), ("o recorrente/Fabiano suscita nulidade", "o recorrente/[nome omitido] suscita nulidade"),
                          ("pelo vulgo “Danilo” em seus", "pelo vulgo “[nome omitido]” em seus"), ("medidas dos autos n. 00000001-60.2026.8.07.0019 em vigor", "medidas dos autos n. [número omitido] em vigor"),
+                         ("nos autos nº 0006974-30.2023.8.16.00130, pela", "nos autos nº [número omitido], pela"), ("não provido.0035991-16.2023.8.16.0000 (", "não provido.[número omitido] ("),
+                         ("reprovabilidade das condutas de PATRICK, uma vez", "reprovabilidade das condutas de [nome omitido], uma vez"), ("morto por [nome omitido], Fernando, Datinho (vulgo)", "morto por [nome omitido], [nome omitido], Datinho (vulgo)"),
+                         ("dias-multa; Ana Paula, pela prática", "dias-multa; [nome omitido], pela prática"), ("3.7 Para Alexandre (apelo 2)", "3.7 Para [nome omitido] (apelo 2)"),
+                         ("(FACHIN, Luiz Edson. Questões de direito civil)", None),
+                         ("teme que LARISSA esteja sendo citada", "teme que [nome omitido] esteja sendo citada"), ("INDICATIVA DE QUE VANDERLEI FOI AUTOR", "INDICATIVA DE QUE [nome omitido] FOI AUTOR"),
                          ("(TARTUCE, Flávio. Manual de Direito Civil)", None), ("a mudança para João Pessoa/PB foi comunicada", None)):
             self.assertEqual(regras.esconder_em_segredo(t), certo or t)
 
@@ -429,6 +434,29 @@ class Superiores(unittest.TestCase):
         with mock.patch.object(tjba.urllib.request, "urlopen", side_effect=respostas), mock.patch.object(tjba.coletor, "esperar") as esperou:
             self.assertEqual(tjba.pedir(date(2022, 12, 5), date(2022, 12, 11), 0), {"itemCount": 0, "decisoes": []})
         esperou.assert_called_once()
+
+    def test_tjba_caso_delicado(self):
+        """O TJBA não marca o segredo: nos casos delicados vale a regra dura, com número e link mantidos."""
+        t = "Estupro de vulnerável. O fato foi contado por ela. Sirlene, à época dos fatos, ajudava na casa."
+        self.assertNotIn("Sirlene", tjba.esconder(t, "")[0])
+        self.assertIn("Sirlene", tjba.esconder(t.replace("Estupro de vulnerável", "Cobrança"), "")[0])
+
+    def test_tjba_mais_de_dez_mil(self):
+        """Passou do que o site entrega por busca: divide o período e confere a soma."""
+        from datetime import date, timedelta
+        por_dia = 1500
+        def pedir(ini, fim, pagina):
+            n = ((fim - ini).days + 1) * por_dia
+            return {"itemCount": n, "decisoes": [{"hash": f"{ini}{i}"} for i in range(pagina * 1000, min(n, pagina * 1000 + 1000))]}
+        antes, tjba.pedir, tjba.PAUSA = (tjba.pedir, tjba.PAUSA), pedir, 0
+        try:
+            total, itens = tjba.ler_semana(date(2022, 12, 5), date(2022, 12, 11))
+            self.assertEqual((total, len(itens), None in itens), (10500, 10500, False))
+            por_dia = 10001
+            with self.assertRaises(tjba.Parar):
+                tjba.ler_semana(date(2022, 12, 5), date(2022, 12, 5))
+        finally:
+            tjba.pedir, tjba.PAUSA = antes
 
     def test_tjba_repetidos(self):
         from datetime import date

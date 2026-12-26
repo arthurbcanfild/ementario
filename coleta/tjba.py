@@ -16,6 +16,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from datetime import timedelta
 
 import base
 import coletor
@@ -30,6 +31,7 @@ PESQUISA = "https://jurisprudencia.tjba.jus.br/"
 INTEIRO_TEOR = "https://jurisprudenciaws.tjba.jus.br/inteiroTeor/"  # abre a decisão direto
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
 PAUSA = 2
+LIMITE = 10000
 POR_PAGINA = 1000
 _CONSULTA = """query filter($decisaoFilter: DecisaoFilter!,$pageNumber: Int!,$itemsPerPage: Int!) {
 filter(decisaoFilter: $decisaoFilter,pageNumber: $pageNumber,itemsPerPage: $itemsPerPage) {
@@ -84,20 +86,35 @@ def de_passagem(r):
     return bool(re.search(r"ADMISSIBILIDADE|PRESID", ((r.get("orgaoJulgador") or {}).get("nome") or "").upper()))
 
 
-def ler_semana(ini, fim):
-    """O site repete a mesma decisão (até metade dos itens de um dia) e conta as repetições no total."""
-    itens, vieram, total, pagina = {}, 0, None, 0
+def linhas(ini, fim):
+    """Total e linhas do período; o site só entrega as primeiras LIMITE de cada busca, então o período maior vai em partes."""
+    vieram, total, pagina = [], None, 0
     while total is None or pagina * POR_PAGINA < total:
         d = pedir(ini, fim, pagina)
         time.sleep(PAUSA)
         total = d["itemCount"]
-        for r in d["decisoes"]:
-            i = identificar(r)
-            vieram += 1
-            if i not in itens or de_passagem(itens[i]) and not de_passagem(r):
-                itens[i] = r
+        if total > LIMITE:
+            if ini == fim:
+                raise Parar(f"{ini} tem {total} acórdãos, e o site só entrega {LIMITE} por busca")
+            meio = ini + (fim - ini) // 2
+            (a, x), (b, y) = linhas(ini, meio), linhas(meio + timedelta(1), fim)
+            if a + b != total:
+                raise Parar(f"{ini} a {fim}: as partes somam {a + b}, e o site informa {total}")
+            return total, x + y
+        vieram += d["decisoes"]
         pagina += 1
-    return total, [*itens.values(), *[None] * (vieram - len(itens))]
+    return total, vieram
+
+
+def ler_semana(ini, fim):
+    """O site repete a mesma decisão (até metade dos itens de um dia) e conta as repetições no total."""
+    itens = {}
+    total, vieram = linhas(ini, fim)
+    for r in vieram:
+        i = identificar(r)
+        if i not in itens or de_passagem(itens[i]) and not de_passagem(r):
+            itens[i] = r
+    return total, [*itens.values(), *[None] * (len(vieram) - len(itens))]
 
 
 def separar(texto, relator=""):
@@ -146,6 +163,17 @@ def apagar(texto, nomes):
     return texto
 
 
+_DELICADO = re.compile(r"(?i)estupro|abusos? sexua|importuna[çc][ãa]o sexual|ass[ée]dio sexual|pornografia|explora[çc][ãa]o sexual|viol[êe]ncia dom[ée]stica|maria da penha|medidas? protetivas?|feminic[íi]dio|maus[- ]tratos|direito de fam[íi]lia|a[çc][ãa]o de alimentos|execu[çc][ãa]o de alimentos|pens[ãa]o aliment[íi]cia"
+                       r"|\bguarda (?:compartilhada|unilateral|d[aeo]s? )|poder familiar|paternidade|div[óo]rcio|uni[ãa]o est[áa]vel|ado[çc][ãa]o de (?:crian|menor)|interdi[çc][ãa]o|curatela|alien[ãa]?[çc][ãa]o parental|ato infracional|crian[çc]as?\b|adolescentes?\b|\bmenor(?:es)? (?:de idade|impúbere|portador)|transtorno do espectro")
+
+
+def esconder(ementa, decisao, materia=""):
+    """O site não marca o segredo de justiça: em família, criança e violência doméstica ou sexual vale a regra de nomes mais dura."""
+    if materia == "Família e sucessões" or _DELICADO.search(ementa):
+        return regras.esconder_em_segredo(ementa), regras.esconder_em_segredo(decisao, "[parte]")
+    return ementa, decisao
+
+
 def decidir(resto):
     """O dispositivo do acórdão: "ACORDAM ..., à unanimidade, CONHECER E NEGAR PROVIMENTO ao recurso"."""
     m = re.search(r"(?i)\b(?:acordam|decid\w+|resolve\w*|proferiu a seguinte decis[ãa]o)\b.{0,400}?((?:(?:por |[àa] )?(?:unanimidade|maioria)\b.{0,60}?)?\b(?:conhecer|n[ãa]o conhecer|negar|dar (?:parcial |total )?provimento|julgar|rejeitar|acolher|conceder|denegar|n[ãa]o conhecimento|recursos? (?:conhecido|n[ãa]o (?:conhecid|provid)\w*))\b.{5,260}?)(?:\.(?=\s|$)|, nos termos|, pel[ao]s raz|, conforme)", resto)
@@ -189,6 +217,7 @@ def converter(r):
                 classe=classe, orgao=orgao, relator=relator, julgado="", publicado=publicado, ementa=regras_tj.esconder(regras.sem_rotulo(apagar(ementa, gente))),
                 decisao=decisao, materia=materia, resultado=resultado, link=INTEIRO_TEOR + r["hash"] if r.get("hash") else PESQUISA, fonte="TJBA pesquisa pública")
     # o site não marca o segredo; as partes só por iniciais (crianças, saúde, família) são o sinal dele
+    reg["ementa"], reg["decisao"] = esconder(reg["ementa"], reg["decisao"], materia)
     sigilo = any(_INICIAIS.match(c) for c in campos) or re.search(r"(?i)(?:processo|feito|autos|tramita\w*|corre\w*) (?:que tramita )?(?:em|sob) (?:segredo de justi[çc]a|sigilo)", ementa)
     return regras.sob_segredo(reg, PESQUISA) if sigilo else reg, None
 
