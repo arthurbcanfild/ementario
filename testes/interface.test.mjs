@@ -305,6 +305,7 @@ test("ordem da lista à mão: dois botões, um marcado", async () => {
 
 test("modo escuro: toda página escolhe a cor antes de carregar o estilo, e nenhuma cor fixa escapa da troca", () => {
   for (const f of fs.readdirSync("site").filter((x) => x.endsWith(".html"))) { const h = fs.readFileSync(`site/${f}`, "utf8"); assert.ok(h.includes('<script src="cor.js"></script>\n<link rel="stylesheet" href="estilo.css">'), f); }
+  const cor = fs.readFileSync("site/cor.js", "utf8"); assert.match(cor, /querySelector\("\.abas"\)\?\.prepend\(b\)/); assert.doesNotMatch(fs.readFileSync("site/estilo.css", "utf8"), /\.cor-topo \{[^}]*display: none/); // o botão fica no topo, também no celular
   const css = fs.readFileSync("site/estilo.css", "utf8"), semVariaveis = css.replace(/--[\w-]+:[^;}]*/g, "").replace("color: #0e2b2f", ""); assert.doesNotMatch(semVariaveis, /#[0-9a-f]{3,6}\b(?=[^{}]*\})|rgb\(/i);
   const nomes = (b) => [...b.matchAll(/data-area="([^"]+)"\] \{/g)].map((m) => m[1]).sort(), [claro, escuro] = css.split("@media screen {"); assert.deepEqual(nomes(escuro.split("\n}\n")[0]), nomes(claro));
 });
