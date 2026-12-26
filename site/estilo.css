@@ -64,7 +64,8 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; text-wrap: balance; }
 .capa .exemplos { margin: .9rem 0 0; font-size: .9375rem; max-width: 44rem; }
 .exemplos a { color: var(--tinta); margin-right: 1rem; display: inline-block; padding: .3rem 0; }
 .com-busca .capa { padding: .9rem 0; }
-.com-busca .capa h1, .com-busca .exemplos, .com-busca .abrir-trecho { display: none; }
+.com-busca .exemplos, .com-busca .abrir-trecho { display: none; }
+.so-leitor, .com-busca .capa h1 { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* só para leitor de tela */
 .abrir-trecho { margin: .5rem 0 0; min-height: 2.75rem; padding: .45rem .95rem; border: 1.5px solid var(--tinta); border-radius: .3rem; background: none; color: var(--tinta); font-weight: 600; font-size: .9375rem; }
 .abrir-trecho:hover { background: var(--papel); }
 
