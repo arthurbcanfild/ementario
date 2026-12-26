@@ -524,7 +524,7 @@ class Superiores(unittest.TestCase):
             self.assertEqual(R.esconder_em_segredo(texto), sobra)
         # prenome sozinho no meio da frase: some; lugar, autor de livro citado e julgador ficam
         for texto, sobra in (("entregou a criança a um homem chamado Renan. O homem fugiu.", "entregou a criança a um homem chamado [nome omitido]. O homem fugiu."),
-                             ("A testemunha presencial Karla relatou.", "A testemunha presencial [nome omitido] relatou."), ("A testemunha Raniele informou.", "A testemunha [nome omitido] informou."), ("praticado contra a vítima Danielly e outros", "praticado contra a vítima [nome omitido] e outros"),
+                             ("A testemunha presencial Karla relatou.", "A testemunha presencial [nome omitido] relatou."), ("A testemunha Raniele informou.", "A testemunha [nome omitido] informou."), ("a vizinha informou que Rúbia era desconhecida", "a vizinha informou que [nome omitido] era desconhecida"), ("praticado contra a vítima Danielly e outros", "praticado contra a vítima [nome omitido] e outros"),
                              ("sua sobrinha-neta, Sabrina, ameaçando-as", "sua sobrinha-neta, [nome omitido], ameaçando-as")):
             self.assertEqual(R.esconder_pessoas(R.esconder_em_segredo(texto)), sobra)
         for fica in ("mora em Salvador/BA e em Salvador há anos", "da eventualidade (Gajardoni, Fernando. Processo", "(FACHIN, Luiz Edson. A filiação", "Cidade de Santa Maria", "Rel. Min. Benjamin, 2ª Turma"):
@@ -616,6 +616,30 @@ class Coletor(unittest.TestCase):
         self.assertEqual(repetidos_tjsc.tirar(con, [("Apelação Cível 5000001-02.2025.8.24.0001", "2025-10-20")]), 1)
         self.assertFalse(base.gravar(con, self.registro("TJSC-1")))
         self.assertEqual([r[0] for r in con.execute("SELECT uid FROM acordaos")], ["TJSC-2"])
+
+
+class Recorte(unittest.TestCase):
+    """Um tribunal grande dividido por ano em dois repositórios de dados."""
+    def test_cada_ano_fica_em_uma_parte_so(self):
+        import recortar
+        partes = {}
+        for anos, nome in (("2022-2023", "TJXX-2022a2023.sqlite"), ("2024-", "TJXX-2024ahoje.sqlite")):
+            with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+                arq = os.path.join(d, "TJXX.sqlite")
+                con = base.abrir(arq)
+                for i, (julgado, publicado) in enumerate((("2022-02-01", ""), ("2023-12-31", "2024-01-10"), ("2024-01-01", ""), ("", "2023-05-05"), ("2026-12-01", ""))):
+                    con.execute("INSERT INTO acordaos(uid, tribunal, processo, julgado, publicado, ementa, chave, materia, resultado, link, fonte) VALUES(?,?,?,?,?,?,?,?,?,?,?)", (f"u{i}", "TJXX", f"Teste {i}", julgado, publicado, "texto inventado", f"c{i}", "Civil", "negou", "https://exemplo.invalid/", "teste"))
+                con.commit()
+                con.close()
+                novo = recortar.recortar(arq, anos)
+                self.assertEqual((os.path.basename(novo), os.path.exists(arq)), (nome, False))
+                con = base.abrir(novo)
+                partes[anos] = {u for (u,) in con.execute("SELECT uid FROM acordaos")}
+                con.close()
+        self.assertEqual(partes, {"2022-2023": {"u0", "u1", "u3"}, "2024-": {"u2", "u4"}})
+        for ruim in ("2023", "2024-2022", "tudo"):
+            with self.assertRaises(SystemExit):
+                recortar.recortar("nao-existe.sqlite", ruim)
 
 
 class Relator(unittest.TestCase):

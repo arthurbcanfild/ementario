@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 13  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
+ESCONDE = 14  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -781,7 +781,7 @@ _S_LISTA_ANTES = re.compile(r"(?<![\wÀ-ÿ.])([A-ZÀ-Ü][A-Za-zÀ-ÿ]{2,})((?:, 
 _S_LISTA_DEPOIS = re.compile(r"(\[nome omitido\](?:, e| [eE]|,|/) ?)([A-ZÀ-Ü][A-Za-zÀ-ÿ]{2,})(?=[,;)\]/]| [eE] |\. )")
 _S_NO_MEIO = re.compile(r"(?<=[a-zà-ÿ,:] )[A-ZÀ-Ü][a-zà-ÿ]{2,}(?![\wÀ-ÿ]|(?: d[aeo]s?)? [A-ZÀ-Ü]|-[A-ZÀ-Ü]|/[A-ZÀ-Ü0-9])")
 _S_PAPEL = re.compile(r"(?<![\wÀ-ÿ])((?:v[íi]tima|testemunha|informante|agente|policial(?: militar| civil| penal)?|menor|adolescente|crian[çc]a|infante|genitora?|filh[ao]|irm[ãa]o?|ti[ao]|sobrinh[ao]|av[óô]|vizinh[ao]|companheir[ao]|padrasto|madrasta"
-                      r"|corr[ée]u?|acusad[ao]|denunciad[ao]|r[ée]u?|usu[áa]ri[ao] denominad[ao]|chamad[ao]|de nome),? )(?!Todavia|Major|Sra?\b|Dra?\b)([A-ZÀ-Ü][a-zà-ÿ]{2,})(?![\wÀ-ÿ]|/[A-ZÀ-Ü0-9])")
+                      r"|corr[ée]u?|acusad[ao]|denunciad[ao]|r[ée]u?|usu[áa]ri[ao] denominad[ao]|chamad[ao]|de nome|(?:inform|relat|diss|narr|confirm|declar|cont)(?:ou|e|aram|eram) que),? )(?!Todavia|Major|Sra?\b|Dra?\b)([A-ZÀ-Ü][a-zà-ÿ]{2,})(?![\wÀ-ÿ]|/[A-ZÀ-Ü0-9])")
 _S_COMUM_ANTES = re.compile(r"(?<![\wÀ-ÿ])(?:[a-zà-ÿ][\wà-ÿ-]*|Já|Então|Depois|Ainda|\d[\d/]*)(?:\[?[),:]*)? $")
 _S_LUGAR = re.compile(r"Salvador|Noel|Max|Mar[çc]o|Abril|Mercedes|Santiago|Bento|Belmiro|Vit[óo]ria|Concei[çc][ãa]o|Aparecida|Get[úu]lio|Israel|Penha")
 _S_CITADO = re.compile(r"(?:[(“\"]|\b[Ii]n:? |\bCf\. ?|; )[A-ZÀ-Ü][A-Za-zÀ-ÿ]+(?: [A-ZÀ-Ü][A-Za-zÀ-ÿ]+)?, $|\bS[ãa]o $|\b(?:professor|autor|doutrinador|mestre)a? $")
