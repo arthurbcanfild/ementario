@@ -6,7 +6,7 @@ Atualizado em 26/12/2026.
 - **Site no ar desde 26/12/2026:** [arthurbcanfild.github.io/projeto-jurisprudencia](https://arthurbcanfild.github.io/projeto-jurisprudencia/). Testado no endereço real, no tamanho de um celular: início, uma pesquisa, os 20 temas listados, um tema, cobertura e "Como funciona", sem erros.
 - **STJ, últimos 5 anos:** 232.481 acórdãos na conferência de hoje, de 02/02/2022 a 26/11/2026. A coleta semanal já trouxe mais 1.571 (234.052).
 - **Pesquisa:** palavras, frase exata, exclusão, sinônimos jurídicos, filtros, placar, gráfico por ano, copiar citação e "Analisar com a minha IA". "Sem registro" e "não contratado" agora sobem na lista, em vez de serem ignorados.
-- **Entendimentos:** 20 temas com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
+- **Entendimentos:** 36 temas com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
 - **Coleta semanal na nuvem:** baixa o que há de novo, monta o site inteiro, confere os resumos e avisa se algum tema precisa ser refeito. Testada em 26/12/2026.
 - **Repositório pronto para receber contribuições:** licença MIT, [CONTRIBUTING.md](CONTRIBUTING.md), testes automáticos em cada proposta. Histórico conferido: sem senha, chave, e-mail pessoal ou dado bruto.
 - **Remoção de acórdão a pedido:** `node indexador/remover.mjs BASE NUMERO` tira o acórdão na próxima montagem.

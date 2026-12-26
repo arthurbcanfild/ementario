@@ -1,0 +1,308 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-000870672": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "A acusação perdeu. As provas contra o réu vinham do inquérito, e o primeiro juiz e o tribunal já tinham decidido não mandá-lo a júri. A turma manteve: a ideia de que a dúvida leva ao júri não serve para cobrir falta de prova.",
+   "trecho": "o in dubio pro societate não pode ser utilizado para suprir lacunas probatórias, ainda que o standard exigido para a pronúncia seja menos rigoroso do que aquele para a condenação"
+  },
+  "TJSC-321756409575841655322945404714": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu, em caso de tentativa de homicídio com tiros. Havia laudo das lesões, testemunhas e reconhecimento por foto. Mudanças nos depoimentos devem ser avaliadas pelos jurados.",
+   "trecho": "os indicíos suficientes de autoria pela prova testemunhal, além do reconhecimento fotográfico do acusado"
+  },
+  "STJ-000874255": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa ganhou, e o réu não vai a júri. A decisão se apoiava só no que foi colhido no inquérito. É preciso um mínimo de prova produzida diante do juiz, com direito de defesa.",
+   "trecho": "não se pode admitir a pronúncia do réu, dada a sua carga decisória, sem qualquer lastro probatório colhido em juízo"
+  },
+  "TJSC-321748638637249183828055220660": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu, em caso de tiros contra policiais durante uma fuga. Havia confissão parcial, depoimentos das vítimas e de testemunhas e reconhecimento do réu. A dúvida sobre a autoria fica para o júri.",
+   "trecho": "notadamente a confissão parcial do réu, os depoimentos das vítimas e testemunhas e o reconhecimento do acusado"
+  },
+  "STJ-000908525": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa ganhou, por maioria. A ré era apontada como mandante só por relatos indiretos e por um depoimento que a própria testemunha desmentiu diante do juiz. Isso não basta para o júri.",
+   "trecho": "A decisão de pronúncia não pode se basear exclusivamente em depoimentos indiretos e em um depoimento retratado, sem outros indícios suficientes de autoria"
+  },
+  "TJSC-321716913472875985292022828191": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público recorreu e perdeu, em caso de tentativa de homicídio. O que foi colhido no inquérito não se confirmou diante do juiz, e o policial se contradisse. A dúvida não serve para cobrir falta de prova.",
+   "trecho": "ELEMENTOS DE INFORMAÇÃO COLHIDOS EM INQUÉRITO POLICIAL E NÃO COMPROVADOS DURANTE A PRIMEIRA FASE DO RITO DO TRIBUNAL DO JÚRI"
+  },
+  "STJ-1442050": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "A acusação recorreu e perdeu. Só havia elementos do inquérito e testemunhas que ouviram dizer. Sem nenhum indício de autoria produzido diante do juiz, o acusado não vai a júri.",
+   "trecho": "A ausência de elementos probatórios produzidos em Juízo, sob contraditório e ampla defesa, que indiquem minimamente indícios de autoria, impede a submissão do acusado a julgamento"
+  },
+  "TJSC-321730469940993060622966232731": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu que o caso fosse tratado como homicídio culposo (sem intenção) e perdeu. Havia indícios de que o réu assumiu o risco de matar, e essa dúvida cabe ao júri.",
+   "trecho": "INDÍCIOS DE DOLO EVENTUAL. DÚVIDA A RESPEITO DO ELEMENTO SUBJETIVO DO TIPO. MATÉRIA DE COMPETÊNCIA DO TRIBUNAL DO JÚRI"
+  },
+  "STJ-922733": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "A acusação perdeu. A ré vai a júri, mas sem a acusação de motivo fútil (banal). A morte veio depois de uma luta de pelo menos meia hora, com agressões dos dois lados, e por isso essa parte era claramente sem base.",
+   "trecho": "foi o clímax de um histórico de desentendimentos e de uma luta corporal que se estendeu por, no mínimo, meia hora, com agressões mútuas"
+  },
+  "TJSC-321741905211623759812005239038": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu. Havia laudo da morte, testemunhas protegidas, imagens de câmeras e reconhecimento por foto. Para a câmara, bastam indícios suficientes, sem prova completa da autoria.",
+   "trecho": "incluindo imagens de câmeras de vigilância e termos de reconhecimento fotográfico"
+  },
+  "STJ-923549": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público recorreu e perdeu, em caso de morte no trânsito. O tribunal local viu imprudência e falta de perícia ao dirigir, sem intenção de matar, e tirou o caso do júri. O STJ manteve e disse que não pode reexaminar as provas.",
+   "trecho": "o sinistro automobilístico que provocou o óbito da vítima foi ocasionado por imprudência e imperícia do réu na direção de veículo automotor"
+  },
+  "TJSC-321708106387418277928597547841": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu, em caso de homicídio e organização criminosa. Havia duas versões e um mínimo de prova para a da acusação. Quem escolhe entre elas é o júri, que também julga o crime ligado ao homicídio.",
+   "trecho": "DUAS VERSÕES SOBRE OS FATOS. LASTRO PROBATÓRIO NO SENTIDO DA TESE ACUSATÓRIA"
+  },
+  "STJ-000848725": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa queria tirar o réu do júri por falta de indícios e perdeu. O recurso tinha falha técnica, e o STJ acrescentou que não pode reexaminar as provas.",
+   "trecho": "PLEITO DE DESPRONÚNCIA CALCADO NA AUSÊNCIA DE INDÍCIOS DE AUTORIA. INADMISSIBILIDADE. SÚMULA 7/STJ."
+  },
+  "TJSC-321725392398786949530511849652": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu. As provas mostravam o crime e davam indícios suficientes de quem o cometeu. As circunstâncias que agravam o homicídio também tinham apoio nas provas e vão ser julgadas pelo júri.",
+   "trecho": "CONJUNTO PROBATÓRIO QUE COMPROVA A MATERIALIDADE E APONTA INDÍCIOS SUFICIENTES DA AUTORIA"
+  },
+  "STJ-000849787": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu, em caso de tentativa de homicídio. É ilegal mandar alguém a júri só com elementos do inquérito, mas aqui a decisão também usou o que foi colhido diante do juiz.",
+   "trecho": "a sentença de pronúncia, que decidiu pela presença da materialidade e indícios da autoria delitiva, fundamentou-se em elementos colhidos na fase inquisitiva e em juízo"
+  },
+  "TJSC-321728677781138461135009358124": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu, em caso de tentativa de homicídio. Alegou falha no reconhecimento do réu, mas a câmara disse que havia outras provas. Com duas versões e provas consistentes da acusação, quem decide é o júri.",
+   "trecho": "PRONÚNCIA AMPARADA TAMBÉM EM OUTRAS PROVAS"
+  },
+  "STJ-000855431": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu. O tribunal local tinha retirado circunstâncias que agravam o homicídio, como o meio cruel. O STJ as devolveu ao júri, porque havia alguma prova delas, como agressões de diferentes policiais.",
+   "trecho": "as qualificadoras só devem ser excluídas na fase de pronúncia quando estão claramente dissociadas dos elementos probatórios"
+  },
+  "TJSC-321698846097080377356931687109": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu. A investigação e os depoimentos dados diante do juiz indicavam a possível participação do réu. O motivo fútil também será analisado pelos jurados, e a prisão foi mantida.",
+   "trecho": "INVESTIGAÇÃO POLICIAL E PROVA ORAL COLHIDA DURANTE A INSTRUÇÃO QUE SINALIZAM A POSSÍVEL PARTICIPAÇÃO DO RECORRENTE"
+  },
+  "STJ-000918430": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público de Goiás recorreu e perdeu. Os depoimentos da polícia não se confirmaram diante do juiz, e a única testemunha ouvida lá não viu os fatos. O STJ também disse que não pode reexaminar as provas.",
+   "trecho": "os depoimentos prestados na fase policial não foram confirmados em juízo, e a única testemunha ouvida na fase judicial não presenciou os fatos"
+  },
+  "TJSC-321699483728032658884174837124": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu. Pedia para retirar o motivo fútil e o recurso que dificultou a defesa da vítima, mas havia indícios dos dois. O furto ligado ao caso também vai a júri.",
+   "trecho": "INDÍCIOS QUE DÃO MARGEM À INCIDÊNCIA DAS QUALIFICADORAS RECONHECIDAS NA DECISÃO DE PRONÚNCIA"
+  },
+  "STJ-1510827": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu, em caso de morte no trânsito. Além de álcool e velocidade, havia a força da batida, a falta de freada e a fuga com tentativa de esconder o carro. Se o réu assumiu o risco de matar, quem decide é o júri.",
+   "trecho": "conjunto indiciário que extrapola o mero binômio embriaguez e excesso de velocidade"
+  },
+  "TJSC-321680215355616881453449825154": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu. Pedia para retirar as circunstâncias que agravam o homicídio, mas havia indícios delas, e a dúvida fica para o júri. A ocultação de cadáver e a fraude processual ligadas ao caso vão junto.",
+   "trecho": "CRIMES CONEXOS QUE TAMBÉM DEVERÃO SER OBJETO DE DELIBERAÇÃO DO JÚRI"
+  },
+  "STJ-1528273": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "A acusação recorreu e perdeu. Os indícios vinham só de prova trazida de outro processo, com testemunhas que ouviram dizer e sem identificar o suposto mandante. A ré não vai a júri.",
+   "trecho": "Testemunho de ouvir dizer e prova emprestada que não identifica o suposto mandante não geram indícios suficientes de autoria aptos a embasar a pronúncia."
+  },
+  "TJSC-321698180030564278107124385844": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "As defesas perderam, em caso de tentativa de homicídio. A investigação e os depoimentos dados diante do juiz indicavam a possível participação dos réus, e os jurados devem examinar as provas.",
+   "trecho": "NECESSIDADE DO EXAME DOS ELEMENTOS PROBATÓRIOS PELOS JURADOS"
+  },
+  "STJ-000861494": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa ganhou, e o réu não vai a júri. O único depoimento que o apontava como autor era de alguém que só tinha ouvido dizer.",
+   "trecho": "o único depoimento que imputa ao paciente a autoria delitiva se refere a testemunho indireto (por \"ouvir dizer\"), inadmissível pela jurisprudência para tanto"
+  },
+  "TJSC-321730416590673210907457774133": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "As defesas perderam, em caso de um homicídio e uma tentativa. A câmara aplicou a regra de que, nesta fase, a dúvida se resolve em favor da sociedade. As circunstâncias que agravam o crime foram mantidas.",
+   "trecho": "PRONÚNCIA QUE CONSTITUI UM JUÍZO PRELIMINAR QUE ADMITE A ACUSAÇÃO. DÚVIDAS QUE SE RESOLVEM EM FAVOR DA SOCIEDADE."
+  },
+  "STJ-000837466": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "A acusação ganhou, e o réu vai a júri. Um exame mostrou que a arma apreendida depois com ele foi a mesma usada no homicídio. Isso foi considerado indício suficiente.",
+   "trecho": "a arma apreendida posteriormente com o agravado foi a mesma utilizada no homicídio da vítima, conforme confronto entre os projéteis utilizados"
+  },
+  "STJ-000812521": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa ganhou, e até o júri já realizado foi anulado. Sem as testemunhas que só ouviram dizer, não sobrava nenhum indício colhido diante do juiz. A decisão também valeu para o outro réu.",
+   "trecho": "não subsiste um único indício colhido na fase judicial que aponte para o agravante como autor do homicídio que lhe foi imputado"
+  },
+  "STJ-000909175": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa ganhou. Os depoimentos eram indiretos, de quem ouviu dizer, e não bastavam para o júri. A prisão foi revogada, e a decisão também valeu para o outro réu.",
+   "trecho": "Os depoimentos indiretos e de ouvir dizer geralmente são insuficientes para fundamentar a pronúncia"
+  },
+  "STJ-1521678": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa ganhou, e o réu deve ser solto se não houver outro motivo de prisão. A decisão se apoiava só em testemunhas que ouviram dizer, sem nada confirmado diante do juiz.",
+   "trecho": "A sentença de pronúncia baseou-se apenas em relatos indiretos das testemunhas, ambos de \"ouvir dizer\", sem corroboração por provas produzidas sob contraditório judicial"
+  },
+  "STJ-000865863": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa ganhou. Os policiais chegaram depois do crime e só repetiram o que populares contaram; o resto vinha do inquérito. O réu saiu do júri, mas o caso pode ser reaberto se surgirem provas novas.",
+   "trecho": "chegaram ao local após a prática do fato delituoso, de modo que não presenciaram o ocorrido"
+  },
+  "STJ-000864027": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa ganhou. O tribunal local usou só depoimentos do inquérito para mandar o réu a júri. A decisão foi anulada, mas o caso pode ser reaberto se surgirem provas novas.",
+   "trecho": "O Tribunal de origem faz notória e exclusiva referência a declarações e testemunhos prestados no âmbito do inquérito policial para fundamentar a pronúncia do recorrente"
+  },
+  "STJ-1465073": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa ganhou, e a turma mudou a própria decisão. O réu ia a júri só por causa de um depoimento dado na investigação e não confirmado diante do juiz. O medo da comunidade não justificou a exceção neste caso.",
+   "trecho": "a pronúncia encontra-se baseada apenas em depoimento extrajudicial não confirmado em juízo"
+  },
+  "STJ-1453338": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Em março de 2026, por maioria, a turma disse que a testemunha que ouviu dizer, se falou diante do juiz, pode ser usada para mandar a júri, desde que o relato seja plausível e confirmado por outras provas.",
+   "trecho": "constitui, em princípio, meio probatório válido para a pronúncia, desde que haja plausibilidade e corroboração por outros elementos do acervo"
+  },
+  "TJSC-321756487651089440381099798161": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público ganhou. Voltou a acusação de que a vítima não pôde se defender: já ferida por uma pedrada, foi atacada de novo na casa da filha, quando não esperava.",
+   "trecho": "OFENDIDO MACHUCADO QUE FOI NOVAMENTE AGREDIDO NA RESIDÊNCIA DE SUA FILHA, QUANDO NÃO ESPERAVA"
+  },
+  "STJ-1528519": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre a prisão. A defesa perdeu: a turma manteve a prisão, porque ele teria saído do local e voltado com arma branca para dar o golpe fatal.",
+   "trecho": "afastamento do local e retorno munido de arma branca para desferir golpe fatal"
+  },
+  "STJ-1528534": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu. A testemunha era indireta, mas havia medo generalizado por causa do crime organizado e pessoas que voltaram atrás por temor. Nessa situação, o STJ aceita esse tipo de prova, conforme o Tema 1.260.",
+   "trecho": "contexto de intimidação generalizada, com incidência da \"lei do silêncio\" e atuação de criminalidade organizada, além de retratações em juízo por temor"
+  },
+  "STJ-1527279": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu. Queria rever se os indícios bastavam e retirar o motivo torpe, mas o STJ não reexamina provas nesse tipo de recurso. A decisão que mandou o réu a júri continuou valendo.",
+   "trecho": "A análise da suficiência dos indícios de autoria e da idoneidade dos elementos que embasaram a pronúncia demanda revolvimento fático-probatório"
+  },
+  "STJ-1525791": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu. As testemunhas eram indiretas, mas havia violência ligada ao tráfico, intimidação e outras provas colhidas diante do juiz no mesmo sentido. O STJ não reexaminou as provas.",
+   "trecho": "quando houver contexto fático de violência associada ao tráfico de drogas e intimidação de testemunhas, com elementos judicializados e convergentes"
+  },
+  "STJ-1524581": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa queria anular a decisão que manda a júri, dizendo que o juiz já dava o caso como certo. Perdeu: palavras como \"confirmar\" e \"corroborar\", num texto comedido, não influenciam os jurados.",
+   "trecho": "O emprego de verbos como \"confirmar\" e \"corroborar\", quando inserido em fundamentação sóbria e comedida"
+  }
+ },
+ "resumo": {
+  "frase": "Bastam a prova de que o crime aconteceu e indícios suficientes de que o réu participou, sem exigir certeza. Mas, em regra, esses indícios não podem vir só do inquérito policial nem só de testemunha que ouviu dizer: é preciso alguma prova produzida diante do juiz.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "O que já bastou para ir a júri",
+    "texto": "A decisão que manda o réu a júri se chama pronúncia, e ela não exige certeza de quem é o autor [STJ-000874255]. Foi suficiente, no STJ, o exame que ligou a arma apreendida com o réu às balas do crime [STJ-000837466]. No TJSC, bastaram imagens de câmeras com testemunhas e reconhecimento por foto [TJSC-321741905211623759812005239038], ou a confissão parcial com o relato das vítimas [TJSC-321748638637249183828055220660]. Às vezes a pronúncia continua valendo só porque o STJ não reexamina provas naquele tipo de recurso [STJ-1527279] [STJ-000848725]."
+   },
+   {
+    "titulo": "Prova só do inquérito",
+    "texto": "O que foi colhido só na investigação da polícia não basta: é preciso um mínimo de prova feita diante do juiz, com direito de defesa [STJ-000874255] [STJ-000864027]. Foi assim com um único depoimento que não se confirmou diante do juiz [STJ-1465073] e, no TJSC, com um inquérito não confirmado e um policial que se contradisse [TJSC-321716913472875985292022828191]. Se a decisão usa também provas colhidas diante do juiz, ela vale [STJ-000849787]. Sair do júri por falta de prova não é absolvição: o caso pode ser reaberto se surgirem provas novas [STJ-000865863] [STJ-000864027]."
+   },
+   {
+    "titulo": "Testemunha que só ouviu dizer",
+    "texto": "Sozinha, a testemunha que só soube do crime por outras pessoas não leva ninguém a júri [STJ-000861494] [STJ-1521678], e um júri já realizado foi anulado por isso [STJ-000812521]. Em março de 2026, por maioria, a Sexta Turma aceitou esse relato quando confirmado por outras provas [STJ-1453338]. Em 12/8/2026, no Tema 1260, o STJ fixou que ele não basta sozinho, mas pode pesar mais quando há intimidação ou crime organizado, exceção usada em novembro de 2026 [STJ-1528534]; outra decisão do mesmo mês não mudou a pronúncia apoiada em relatos indiretos, em caso ligado ao tráfico, com testemunhas intimidadas e outras provas [STJ-1525791]. O STF ainda vai decidir a questão no Tema 1392, sem tese na data desta leitura."
+   },
+   {
+    "titulo": "Na dúvida, vai a júri?",
+    "texto": "No TJSC, decisões de 2023 a 2025 dizem que, nesta fase, a dúvida leva ao júri, em favor da sociedade (in dubio pro societate) [TJSC-321699483728032658884174837124] [TJSC-321730416590673210907457774133] [TJSC-321741905211623759812005239038]. O STJ diz que essa ideia não serve para cobrir falta de prova [STJ-000870672] [STJ-1528273], e uma câmara do TJSC seguiu essa posição em 2024 [TJSC-321716913472875985292022828191]. É diferente quando há duas versões e algum apoio nas provas para a da acusação: aí quem escolhe é o júri [TJSC-321708106387418277928597547841] [TJSC-321728677781138461135009358124]."
+   },
+   {
+    "titulo": "Circunstâncias que agravam o homicídio",
+    "texto": "São as qualificadoras, como motivo fútil (banal) ou meio cruel, que aumentam a pena. O juiz só pode retirá-las antes do júri quando são claramente sem base, e por isso o STJ devolveu ao júri as que um tribunal local tinha retirado [STJ-000855431]. O TJSC decidiu no mesmo sentido, a pedido do Ministério Público [TJSC-321756487651089440381099798161]. Já o motivo fútil foi retirado num caso em que a morte veio depois de pelo menos meia hora de luta, com agressões dos dois lados [STJ-922733]."
+   },
+   {
+    "titulo": "Morte no trânsito e intenção de matar",
+    "texto": "O caso vai a júri quando há indícios de que o motorista assumiu o risco de matar, o chamado dolo eventual. O STJ manteve no júri o caso de um motorista em que, além de álcool e velocidade, havia falta de freada, fuga e tentativa de esconder o carro [STJ-1510827]. Em outro acidente, o tribunal local viu só imprudência e imperícia, e o STJ manteve o caso fora do júri, sem reexaminar as provas [STJ-923549]. No TJSC, a dúvida sobre a intenção ficou para os jurados num caso com indícios de dolo eventual [TJSC-321730469940993060622966232731]."
+   }
+  ],
+  "favor": [
+   "STJ-000861494",
+   "STJ-1521678",
+   "STJ-000864027",
+   "STJ-1442050",
+   "TJSC-321716913472875985292022828191",
+   "STJ-922733"
+  ],
+  "contra": [
+   "STJ-000837466",
+   "STJ-1528534",
+   "STJ-1510827",
+   "STJ-000855431",
+   "TJSC-321741905211623759812005239038",
+   "TJSC-321756487651089440381099798161"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-11-26",
+  "total": 2137,
+  "placar": {
+   "negou": 1887,
+   "aceitou": 91,
+   "outro": 37,
+   "nao_conheceu": 41,
+   "em_parte": 70,
+   "nao_identificado": 11
+  },
+  "precedentes": {
+   "Tema 1392 do STF (repercussão geral)": "sem tese",
+   "Súmula 191": "vigente",
+   "Tema 1260": "com tese (2026-08-12)"
+  }
+ }
+}

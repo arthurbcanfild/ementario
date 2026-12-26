@@ -40,10 +40,13 @@ export async function acharTema(b, tema) {
   return { docs, consulta };
 }
 
-// 50 a 100 acórdãos para ler: os mais relevantes, reforço dos que aceitaram e os mais novos
+// 40 a 100 acórdãos para ler: os mais relevantes, reforço dos que aceitaram e os mais novos
 export function escolherLeitura(docs, n = 60) {
   const unicos = docs.filter((d) => !d.repetido), sel = new Map(), por = (l, k) => { for (const d of l) { if (sel.size >= k) break; sel.set(d.uid, d); } };
-  por(unicos, Math.round(n * 0.65));
+  // os mais relevantes de cada tribunal, um de cada por vez: o que um tribunal julga não representa o outro
+  const filas = Object.values(Object.groupBy(unicos, (d) => d.tribunal)), vez = [];
+  for (let i = 0; i < n; i++) for (const f of filas) if (f[i]) vez.push(f[i]);
+  por(vez, Math.round(n * 0.65));
   por(unicos.filter((d) => ["aceitou", "em_parte"].includes(d.resultado)), Math.round(n * 0.87));
   por([...unicos].sort((a, b) => (a.julgado < b.julgado ? 1 : -1)), n);
   por(unicos, n);
