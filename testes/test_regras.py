@@ -388,7 +388,7 @@ class Superiores(unittest.TestCase):
                 ("a prisão temporária de felipe fictoni vorlando em prisão preventiva", "a prisão temporária de [nome omitido] em prisão preventiva"),
                 ("denúncia contra RAMOS [nome omitido], [nome omitido] da Silva e [nome omitido] (Pastor Zuleicson)", "denúncia contra [nome omitido], [nome omitido] e [nome omitido] ([nome omitido])"),
                 ("contra [nome omitido] SILVESTRE DE [nome omitido], pela", "contra [nome omitido], pela"),
-                ("ABSOLVIÇÃO (ANDERSON, ANGELA, [nome omitido] E ROBERTO). PENA (CLEVERSON).", "ABSOLVIÇÃO ([nome omitido], [nome omitido], [nome omitido] E [nome omitido]). PENA ([nome omitido])."),
+                ("ABSOLVIÇÃO (ANDERSON, CLEVERSON, [nome omitido] E ROBERTO). PENA DE CLEVERSON (ANGELA).", "ABSOLVIÇÃO ([nome omitido], [nome omitido], [nome omitido] E [nome omitido]). PENA DE [nome omitido] ([nome omitido])."),
                 ("participação de ZULEICSON FICTONIem organização criminosa", "participação de [nome omitido] em organização criminosa")):
             self.assertEqual(h(texto), sobra)
             self.assertEqual(h(sobra), sobra)
