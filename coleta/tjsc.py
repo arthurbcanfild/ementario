@@ -96,16 +96,16 @@ def converter(bloco):
     """Devolve (registro, motivo): sem registro, o motivo diz por que ficou de fora."""
     m = re.search(r"<textarea[^>]*>(.*?)</textarea>", bloco, re.S)
     ident = re.search(r"html\.do\?[^\"']*?&(?:amp;)?id=(\d+)&(?:amp;)?categoria=(\w+)", bloco)
-    # Processo em segredo de justiça: o próprio portal não abre o inteiro teor.
-    if "integra.do?rowid" not in bloco:
-        return None, "segredo"
+    # Família, infância e crimes sexuais: o portal publica a ementa, já sem as partes, mas não abre o inteiro teor.
+    # Entram pela ementa, com os nomes escondidos; não há página direta, e o link leva à pesquisa do portal.
+    so_ementa = "integra.do?rowid" not in bloco
+    if so_ementa:
+        ident = re.search(r"abreIntegra\('\d+','(\d+)','(\w+)'", bloco)
     if not m or not ident:
         return None, "sem dados"
     texto = html.unescape(m[1])
     corte = texto.rfind("(TJSC,")
     ementa = regras.juntar(texto[:corte] if corte > 0 else texto)
-    if re.search(r"(?i)segredo de justi[çc]a", ementa[:200]):
-        return None, "segredo"
     quando = re.search(r"\w{3} (\w{3}) (\d\d) [\d:]+ \S+ (\d{4})", _campo(bloco, "Julgado em"))
     numero = re.search(r"\d{7}-\d{2}\.\d{4}\.8\.24\.\d{4}|[\d.\-/]{8,}", _campo(bloco, "Processo"))
     if len(ementa) < 30 or not quando or not numero:
@@ -118,7 +118,7 @@ def converter(bloco):
                 classe=classe, orgao=orgao, relator=relator, julgado=julgado, publicado=None,
                 ementa=regras_tj.esconder(regras.sem_rotulo(ementa)), decisao=None,
                 materia=regras_tj.materia(ementa, orgao, classe, competencia(orgao)), resultado=regras_tj.resultado(ementa),
-                link=f"{URL}html.do?q=&only_ementa=&frase=&id={ident[1]}&categoria={ident[2]}", fonte="TJSC pesquisa pública"), None
+                link=URL if so_ementa else f"{URL}html.do?q=&only_ementa=&frase=&id={ident[1]}&categoria={ident[2]}", fonte="TJSC pesquisa pública"), None
 
 
 def ler_pagina(dia, pagina, parar, trecho=""):
@@ -160,6 +160,7 @@ def gravar_dia(con, dia, total, itens):
         else:
             motivos[motivo or "repetido"] = motivos.get(motivo or "repetido", 0) + 1
     chave = f"tjsc/{dia}"
+    con.execute("DELETE FROM fora WHERE chave=?", (chave,))
     con.execute("INSERT OR REPLACE INTO arquivos(chave,versao,lidos) VALUES(?,?,?)", (chave, base.versao(str(total)), total))
     con.executemany("INSERT OR REPLACE INTO fora VALUES(?,?,?)", [(chave, m, q) for m, q in motivos.items()])
     con.commit()
@@ -180,6 +181,8 @@ def main():
     con.execute("CREATE TABLE IF NOT EXISTS fora(chave TEXT, motivo TEXT, n INT, PRIMARY KEY(chave, motivo))")
     regras.registrar_julgadores(r[0] for r in con.execute("SELECT DISTINCT relator FROM acordaos"))
     feitos = {r[0] for r in con.execute("SELECT chave FROM arquivos")}
+    # até dezembro de 2026 os acórdãos só com ementa (família, crimes sexuais) eram pulados: esses dias são lidos de novo
+    reler = {r[0] for r in con.execute("SELECT chave FROM fora WHERE motivo='segredo' AND n>0 AND chave LIKE 'tjsc/%'")}
     fim, corte = time.time() + a.horas * 3600, date.fromisoformat(base.corte())
     dia = date.fromisoformat(a.dia) if a.dia else ULTIMO_DIA
     n = con.execute("SELECT count(*) FROM acordaos").fetchone()[0]
@@ -195,7 +198,7 @@ def main():
         nonlocal dia
         while dia >= corte:
             d, dia = dia, (corte if a.dia else dia) - timedelta(1)
-            if f"tjsc/{d}" not in feitos:
+            if f"tjsc/{d}" in reler or n < a.maximo and f"tjsc/{d}" not in feitos:
                 return d
         return None
 
@@ -203,7 +206,7 @@ def main():
     with ThreadPoolExecutor(a.linhas) as grupo:
         abertos = deque()  # dias com a página 1 pedida
         while True:
-            while not aviso and len(abertos) + len(fila) < a.linhas * 2 and time.time() < fim and n < a.maximo and (d := seguinte()):
+            while not aviso and len(abertos) + len(fila) < a.linhas * 2 and time.time() < fim and (d := seguinte()):
                 abertos.append((d, grupo.submit(ler_pagina, d, 1, parar)))
             if not abertos and not fila:
                 break
@@ -214,7 +217,8 @@ def main():
                     paginas = -(-primeira[0] // POR_PAGINA)
                     fila.append((d, primeira, [grupo.submit(ler_pagina, d, p, parar) for p in range(2, paginas + 1)]))
                 d, primeira, outras = fila.popleft()  # grava na ordem, do mais recente para o mais antigo
-                n += gravar_dia(con, d, *juntar(d, primeira, outras))
+                gravar_dia(con, d, *juntar(d, primeira, outras))
+                n = con.execute("SELECT count(*) FROM acordaos").fetchone()[0]
             except Parar as e:
                 con.rollback()
                 sair(e)

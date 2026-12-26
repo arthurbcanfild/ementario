@@ -22,7 +22,7 @@ import tjsc
 LISTA = "https://www.tjsc.jus.br/web/jurisprudencia/informativos-lista"
 PRIMEIRO = 155        # a edição de setembro de 2025 ainda traz decisões de antes da parada do portal
 PAUSA = 1.0
-ESQUEMA = "i1"        # mudou a leitura do PDF: lê de novo todas as edições
+ESQUEMA = "i2"        # mudou a leitura do PDF: lê de novo todas as edições
 
 NUM = r"\d{7}- ?\d\d\. ?\d{4}\. ?8\. ?24\. ?\d{4}"
 DATA = r"(\d\d)/(\d\d)/(\d{4})"
@@ -47,11 +47,6 @@ SIGLAS = {
     "IRDR": "Incidente de Resolução de Demandas Repetitivas", "IRDR - Incidente de Resolução de Demandas Repetitivas": "Incidente de Resolução de Demandas Repetitivas",
     "IAC": "Incidente de Assunção de Competência", "IAC - Incidente de Assunção de Competência": "Incidente de Assunção de Competência"}
 ORDINAIS = "Primeira Segunda Terceira Quarta Quinta Sexta Sétima Oitava Nona Décima".split()
-# Assuntos que correm em segredo por lei (CPC, art. 189, II; ECA; CP, art. 234-B). O PDF não diz se há segredo; na dúvida, fica de fora.
-SEGREDO = re.compile(
-    r"(?i)segredo de justi[çc]a|\balimentos\b|alimentante|alimentando|\bguarda\b(?! (?:municipal|civil|de ve[íi]culo|d[eo]s? bens|de arma|e dep[óo]sito))|div[óo]rcio|uni[ãa]o est[áa]vel|separa[çc][ãa]o judicial"
-    r"|paternidade|maternidade socio|filia[çc][ãa]o socio|poder familiar|ado[çc][ãa]o (?:de |da |do )?(?:crian|menor|adolesc)|conviv[êe]ncia (?:familiar|materna|paterna|av[óo])|\binterdi[çc][ãa]o (?:d[aeo] pessoa|civil)|\bcuratela"
-    r"|ato infracional|medida s[óo]cio-?educativa|acolhimento institucional|estupro|vulner[áa]vel \(|importuna[çc][ãa]o sexual|crimes? sexua|ass[ée]dio sexual|dignidade sexual|explora[çc][ãa]o sexual|pornogr")
 
 
 def baixar(url):
@@ -162,8 +157,6 @@ def converter(numero, url, item, relatores):
     ementa = regras.sem_rotulo(re.sub(r"^EMENTA ?[:.–-] ?", "", ementa))
     if len(ementa) < 60:
         return None, "sem dados"
-    if SEGREDO.search(ementa):
-        return None, "segredo"
     processo = re.sub(r"\s", "", g["na"] or g["nb"])
     dia, mes, ano = re.fullmatch(DATA, g["da"] or g["db"]).groups()
     relator = re.sub(r"^(?:Relatora? )?(?:Des(?:embargador)?a?\b\.?|Ju[ií]za?\b(?: de Direito(?: de (?:Segundo|2º) Grau)?)?|Dra?\.)\s*", "", regras.juntar(g["ra"] or g["rb"]))

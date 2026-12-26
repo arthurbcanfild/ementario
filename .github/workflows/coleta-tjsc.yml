@@ -13,13 +13,16 @@ concurrency: { group: coleta-tjsc, cancel-in-progress: false }
 jobs:
   tjsc:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 340
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest -q testes/test_regras.py
       - run: coleta/estado.sh baixar TJSC
       - run: sudo apt-get install -y -q poppler-utils >/dev/null
+      # Família, infância e crimes sexuais eram pulados; os dias em que isso aconteceu são lidos de novo. Depois, não faz nada.
+      - name: Reler os dias com acórdão pulado
+        run: python3 coleta/tjsc.py --horas 4.5 --maximo 0 || [ $? = 4 ] || echo "::warning::A releitura parou antes do fim. Continua na próxima execução."
       # Se uma fonte falhar, avisa e segue: a base continua valendo com o que já tem.
       - name: Informativos do tribunal
         run: python3 coleta/informativos_tjsc.py dados/bases/TJSC.sqlite || echo "::warning::Não deu para ler os informativos do TJSC. Fica para a próxima semana."

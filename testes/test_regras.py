@@ -3,7 +3,12 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "coleta"))
+import contextlib
 import io
+import tempfile
+from unittest import mock
+
+import base
 
 import informativos_tjsc as I
 import regras as R
@@ -93,7 +98,41 @@ class Informativo(unittest.TestCase):
         self.assertEqual((reg["processo"], reg["julgado"], reg["orgao"], reg["relator"], reg["resultado"], reg["link"]),
                          ("Apelação 5000001-11.2026.8.24.0000", "2026-11-03", "Quarta Câmara de Direito Civil", "Fulano de Teste", "negou", "https://exemplo/170.pdf#page=1"))
         self.assertIn("CABE AO DEVEDOR", reg["ementa"])
-        self.assertEqual(I.converter(170, "u", itens[1], {}), (None, "segredo"))  # família corre em segredo: na dúvida, fica fora
+        familia, motivo = I.converter(170, "u", itens[1], {})  # família entra: o tribunal publica a ementa, sem as partes
+        self.assertEqual((motivo, familia["materia"], familia["resultado"]), (None, "Família e sucessões", "negou"))
+
+
+class SoEmenta(unittest.TestCase):
+    """O portal antigo do TJSC publica a ementa de família e de crimes sexuais, mas não abre o inteiro teor."""
+    BLOCO = """<strong>Processo:</strong> <a href="#"><u>5000003-33.2024.8.24.0000 (Acórdão)</u></a><br />
+      <strong>Relator:</strong> Fulano de Teste<br /><strong>Orgão Julgador:</strong> Quarta Câmara de Direito Civil<br />
+      <strong>Julgado em:</strong> Thu Feb 01 00:00:00 GMT-03:00 2024 <a href='#' onclick="abreIntegra('1','%s','acordao_eproc','7');return false;" ></a><br />
+      <strong>Classe:</strong> Apelação<br /><textarea>APELAÇÃO CÍVEL. ALIMENTOS AVOENGOS. OBRIGAÇÃO SUBSIDIÁRIA DOS AVÓS. APELO DE JOSÉ DA SILVA TESTE. RECURSO DESPROVIDO. (TJSC, Apelação n. 5000003-33.2024.8.24.0000)</textarea>"""
+
+    def test_entra_sem_nome_e_com_link_da_pesquisa(self):
+        reg, motivo = tjsc.converter(self.BLOCO % "123")
+        self.assertIsNone(motivo)
+        self.assertEqual((reg["uid"], reg["julgado"], reg["materia"], reg["resultado"], reg["link"]), ("TJSC-123", "2024-02-01", "Família e sucessões", "negou", tjsc.URL))
+        self.assertIn("[nome omitido]", reg["ementa"])
+        self.assertNotIn("SILVA", reg["ementa"])
+
+    def test_dia_que_tinha_pulado_e_lido_de_novo(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            arq = os.path.join(pasta, "t.sqlite")
+            con = base.abrir(arq)
+            con.execute("CREATE TABLE fora(chave TEXT, motivo TEXT, n INT, PRIMARY KEY(chave, motivo))")
+            con.executemany("INSERT INTO arquivos(chave,versao,lidos) VALUES(?,'v',1)", [("tjsc/2025-10-08",), ("tjsc/2025-10-07",)])
+            con.execute("INSERT INTO fora VALUES('tjsc/2025-10-07','segredo',1)")
+            con.commit()
+            lidos = []
+            def pagina(dia, pagina, parar, trecho=""):
+                lidos.append(str(dia))
+                return 1, [self.BLOCO.replace("Thu Feb 01", "Tue Oct 07").replace("2024 <a", "2025 <a") % "9"]
+            with mock.patch.object(tjsc, "ler_pagina", pagina), mock.patch.object(sys, "argv", ["tjsc.py", "--maximo", "0", "--base", arq]), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(tjsc.main(), 4)
+            self.assertEqual(lidos, ["2025-10-07"])
+            con = base.abrir(arq)
+            self.assertEqual((con.execute("SELECT uid FROM acordaos").fetchall()[0][0], con.execute("SELECT count(*) FROM fora").fetchone()[0]), ("TJSC-9", 0))
 
 
 class Releitura(unittest.TestCase):
