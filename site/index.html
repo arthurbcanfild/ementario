@@ -5,39 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ementário: pesquisa gratuita de jurisprudência</title>
 <meta name="description" content="Pesquise acórdãos dos últimos 5 anos, veja quantos negaram ou aceitaram o recurso e abra a decisão no site oficial do tribunal. Grátis e sem login.">
-<meta name="theme-color" content="#ffe14a">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="preload" href="fontes/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header class="topo">
-  <div class="largura">
-    <div class="barra"><a class="nome" href="./">Ementário</a><nav><a href="entendimentos.html">Entendimentos</a><a href="cobertura.html">Cobertura</a><a href="sobre.html">Como funciona</a></nav></div>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-nc)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" aria-current="page">Pesquisa</a><a href="entendimentos.html">Entendimentos</a><a href="cobertura.html">Cobertura</a><a href="sobre.html">Como funciona</a></nav></div>
+  <div class="capa"><div class="largura">
     <h1>O que os tribunais decidiram sobre isso?</h1>
     <form id="busca" role="search" action="./">
-      <div class="caixa"><input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Assunto da pesquisa" placeholder="Ex.: guarda compartilhada"><button>Buscar</button></div>
-      <fieldset class="tribunais" id="tribunais"><legend>Tribunais</legend></fieldset>
+      <div class="caixa"><input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Assunto da pesquisa" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" placeholder="Ex.: guarda compartilhada"><button>Buscar</button><div id="sugestoes" class="sugestoes" role="listbox" aria-label="Sugestões" hidden></div></div>
+      <fieldset class="tribunais" id="tribunais" hidden><legend>Tribunais</legend></fieldset>
     </form>
     <p class="exemplos" id="exemplos"></p>
-  </div>
+  </div></div>
 </header>
 <main class="largura">
   <div id="aviso" class="aviso" hidden></div>
   <div id="carregando" class="carregando" hidden role="status"><p>Procurando nos acórdãos…</p><div class="brilho"></div></div>
-  <section id="placar" class="placar" hidden aria-live="polite"></section>
-  <div class="acoes" id="acoes" hidden>
-    <button class="botao cheio" id="ia" type="button">Analisar com a minha IA</button>
-    <button class="botao" id="abrirFiltros" type="button">Filtrar</button>
-    <select id="ordem" aria-label="Ordenar"><option value="relevancia">Mais relevantes</option><option value="recentes">Mais recentes</option></select>
+  <div class="pesquisa">
+    <div class="lado"><section id="placar" class="placar" hidden aria-live="polite"></section><div id="filtrosLado"></div></div>
+    <div class="centro">
+      <div class="acoes" id="acoes" hidden>
+        <button class="botao cheio" id="ia" type="button">Analisar com a minha IA</button>
+        <button class="botao" id="abrirFiltros" type="button">Filtrar</button>
+        <select id="ordem" aria-label="Ordenar"><option value="relevancia">Mais relevantes</option><option value="recentes">Mais recentes</option></select>
+      </div>
+      <div class="ativos" id="ativos"></div>
+      <div id="temaPronto"></div>
+      <ol class="lista" id="lista"></ol>
+      <button class="botao" id="mais" type="button" hidden>Mostrar mais</button>
+    </div>
   </div>
-  <div class="ativos" id="ativos"></div>
-  <ol class="lista" id="lista"></ol>
-  <button class="botao" id="mais" type="button" hidden>Mostrar mais</button>
   <section id="inicio"></section>
 </main>
 <dialog id="filtros" aria-label="Filtros"><div class="folha">
-  <header><h2>Filtrar</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+  <header><h2>Filtrar e ordenar</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
   <div class="corpo" id="corpoFiltros"></div>
   <footer><button class="botao leve" type="button" id="limpar">Limpar filtros</button><button class="botao cheio" type="button" id="aplicar">Ver resultados</button></footer>
 </div></dialog>
@@ -48,7 +54,7 @@
 <div class="recado" id="recado" role="status" hidden></div>
 <footer class="pe"><div class="largura">
   <p>As ementas vêm de bases públicas dos tribunais. A base pode não ter todos os julgados: confira sempre no site oficial antes de citar.</p>
-  <p><a href="cobertura.html">O que já está na base</a> &nbsp; <a href="sobre.html#remocao">Pedir remoção de dados pessoais</a></p>
+  <p><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
 </div></footer>
 <noscript><p class="largura">A pesquisa roda no seu navegador e precisa de JavaScript ligado.</p></noscript>
 <script type="module" src="app.js"></script>

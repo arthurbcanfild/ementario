@@ -3,6 +3,7 @@
 Atualizado em 26/12/2026.
 
 ## Pronto
+- **Site no ar desde 26/12/2026:** [arthurbcanfild.github.io/projeto-jurisprudencia](https://arthurbcanfild.github.io/projeto-jurisprudencia/). Testado no endereço real, no tamanho de um celular: início, uma pesquisa, os 20 temas listados, um tema, cobertura e "Como funciona", sem erros.
 - **STJ, últimos 5 anos:** 232.481 acórdãos na conferência de hoje, de 02/02/2022 a 26/11/2026. A coleta semanal já trouxe mais 1.571 (234.052).
 - **Pesquisa:** palavras, frase exata, exclusão, sinônimos jurídicos, filtros, placar, gráfico por ano, copiar citação e "Analisar com a minha IA". "Sem registro" e "não contratado" agora sobem na lista, em vez de serem ignorados.
 - **Entendimentos:** 20 temas com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
@@ -11,11 +12,12 @@ Atualizado em 26/12/2026.
 - **Remoção de acórdão a pedido:** `node indexador/remover.mjs BASE NUMERO` tira o acórdão na próxima montagem.
 
 ## Em andamento
+- **Visual novo, esperando aprovação:** pastas coloridas por área, que abrem ao toque; gráfico em pilhas de folhas, em que tocar num ano ou resultado filtra a lista; sugestões enquanto a pessoa digita; tarja com o resultado em cada acórdão; ementa inteira dividida em parágrafos. Testado em navegador automático (Chromium) com telas de 320 a 1440 pontos; não foi testado num aparelho de verdade nem no Safari. Em 1.558 acórdãos reais, a ementa dividida ficou igual, letra por letra, à da base.
 - **TJSC:** coleta das câmaras, do mais recente para o mais antigo, no portal antigo. Roda no GitHub Actions, com 6 páginas ao mesmo tempo, e retoma de onde parou. No teste, 11.046 acórdãos em 87 segundos; os 440 mil devem levar cerca de 1 hora. Um dia lido pelo jeito antigo e pelo novo deu os mesmos 160 acórdãos.
 
 ## Depende de uma pessoa
 1. ~~Tornar o repositório público~~: feito em 26/12/2026.
-2. **Publicar.** O Pages já está ligado e o contato está preenchido. O site entra no ar quando o pedido de alterações 2 for juntado à `main`.
+2. ~~Publicar~~: feito em 26/12/2026.
 3. ~~Juntar o primeiro pedido de alterações na `main`~~: feito em 26/12/2026. O agendamento semanal já vale.
 4. ~~Contato para pedidos de remoção~~: preenchido em `site/config.js`.
 5. **Nome do site.** "Ementário" é provisório.
@@ -90,7 +92,7 @@ Testes feitos em 26/12/2026.
 |---|---|
 | TRFs, TNU, juizados | O portal de dados abertos do CJF derruba a conexão, daqui e do GitHub Actions. Nova tentativa hoje, mesmo resultado. |
 | STF | O site recusa o acesso (403). As teses e súmulas vinculantes vêm do Banco Nacional de Precedentes, do CNJ; os links para o site do STF não puderam ser abertos daqui. |
-| TJSC depois de 08/10/2025 | A pesquisa nova mostra captcha até em navegador comum aberto na nuvem. Consulta manual, no computador de uma pessoa, funciona, mas não serve para baixar a base. Alternativa a testar: a API pública do Diário de Justiça Eletrônico Nacional (`comunicaapi.pje.jus.br`), que recusa acesso de fora do Brasil. A nuvem do GitHub e esta ficam fora; precisaria de um computador no Brasil. Aberta no Brasil em 25/12/2026, trouxe o texto inteiro de uma decisão de 1º grau. Falta ver um acórdão das câmaras. |
+| TJSC depois de 08/10/2025 | A pesquisa nova mostra captcha até em navegador comum aberto na nuvem. Consulta manual, no computador de uma pessoa, funciona, mas não serve para baixar a base. Alternativa a testar: a API pública do Diário de Justiça Eletrônico Nacional (`comunicaapi.pje.jus.br`), que recusa acesso de fora do Brasil. A nuvem do GitHub e esta ficam fora; precisaria de um computador no Brasil. Aberta no Brasil em 25/12/2026, para o dia 12/11/2025: a busca por "ementa" achou 159 publicações do TJSC, e a frase que fecha os acórdãos ("notas de julgamento") só 4. A primeira de cada busca era um despacho que citava acórdãos, não um acórdão. Pelo que vimos nesse dia, o Diário não parece servir para montar a base; não é prova definitiva. |
 | TST | O `robots.txt` pede que robôs não acessem a pesquisa. São cerca de 743 mil acórdãos no período. |
 | TJDFT, TJBA, TJPR, TJSP | Respondem. Adiados para caber em 1 GB. Só o TJDFT tem cerca de 540 mil. |
 | TJMG, TJGO, TJSE, TJAP, TJMA | Captcha. |

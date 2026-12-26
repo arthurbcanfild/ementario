@@ -1,0 +1,42 @@
+// Peças da interface que decidem o que a pessoa lê. Textos inventados para teste.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar } from "../site/pecas.js";
+import { sugerir, temaDaPesquisa } from "../site/sugestoes.js";
+
+const semHtml = (h) => h.replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, x) => String.fromCharCode(x));
+
+test("pilhas: a soma das folhas acompanha o ano, e nenhum ano com acórdão fica vazio", () => {
+  const { vale, pilhas } = empilhar({ 2023: { negou: 1 }, 2024: { negou: 900, aceitou: 100 }, 2025: { negou: 250, aceitou: 250 } });
+  assert.ok(vale * 14 >= 1000); assert.ok(pilhas[2024].length <= 14); assert.equal(pilhas[2023].length, 1);
+  assert.equal(pilhas[2025].filter((x) => x === "negou").length, Math.round(pilhas[2025].length / 2));
+  assert.deepEqual(empilhar({ 2024: { negou: 2, aceitou: 1 } }), { vale: 1, pilhas: { 2024: ["negou", "negou", "aceitou"] } });
+});
+
+test("ementa inteira: só ganha quebras, sem perder nem trocar letra", () => {
+  const t = 'DIREITO CIVIL. AGRAVO "INTERNO". ART. 5º. 1. Primeiro ponto & outro <x>. 2. Segundo, na forma da Lei 1. 2 vezes. 3. Terceiro. 7. Não é item.';
+  const h = ementaInteira(t, [[t.indexOf("Segundo"), t.indexOf("Segundo") + 7]]);
+  assert.equal(semHtml(h), t); assert.match(h, /<mark>Segundo<\/mark>/);
+  assert.equal(itensDaEmenta(t).length, 3); assert.equal(t.slice(fimDoVerbete(t)).startsWith("1. Primeiro"), true);
+  assert.equal(fimDoVerbete("Recurso em sentido estrito. Texto comum."), 0);
+});
+
+test("legenda: o resultado escolhido fica marcado e não some quando zera", () => {
+  const h = barraPlacar({ negou: 3 }, 3, { filtrar: true, escolhidos: ["aceitou"] });
+  assert.match(h, /data-resultado="aceitou" aria-pressed="true"/); assert.match(h, /data-resultado="negou" aria-pressed="false"/); assert.doesNotMatch(h, /0,1/);
+});
+
+const TEMAS = [
+  { slug: "a", titulo: "Partilha de bens no divórcio", pergunta: "O que divide?", pesquisa: "partilha de bens divórcio união estável", area: "Família" },
+  { slug: "b", titulo: "Reconhecimento de união estável", pergunta: "O que prova?", pesquisa: "reconhecimento de união estável", area: "Família" },
+  { slug: "c", titulo: "Furto e princípio da insignificância", pergunta: "É crime?", pesquisa: "furto", area: "Criminal" },
+];
+test("sugestões: acham sem acento e pela metade da palavra", () => {
+  assert.deepEqual(sugerir("insignif", TEMAS).temas.map((t) => t.slug), ["c"]);
+  assert.ok(sugerir("pensao al", TEMAS).termos.includes("pensão alimentícia"));
+  assert.deepEqual(sugerir("de", TEMAS), { temas: [], termos: [] });
+});
+test("tema pronto: prefere o título e não chuta com palavra solta", () => {
+  assert.equal(temaDaPesquisa("união estável", TEMAS).slug, "b"); assert.equal(temaDaPesquisa("furto", TEMAS).slug, "c");
+  assert.equal(temaDaPesquisa("estável", TEMAS), null); assert.equal(temaDaPesquisa("guarda compartilhada", TEMAS), null);
+});

@@ -2,13 +2,15 @@ import { Buscador, destaques } from "./nucleo/busca.js";
 import { fonteWeb } from "./fonte_web.js";
 import { CONFIG, RESULTADOS } from "./config.js";
 import { num, dataBr, esc, citacao, frasePlacar, perguntaIa } from "./formatar.js";
-import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, marcar } from "./pecas.js";
+import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, alternarEmenta, gaveta, chavesDe, NOTA_PLACAR } from "./pecas.js";
+import { ligarSugestoes, temaDaPesquisa } from "./sugestoes.js";
 
 const buscador = new Buscador(fonteWeb(CONFIG.dados));
 const PAGINA = 10, NA_IA = 15;
 const CAMPOS = { resultado: "Resultado", materia: "Matéria", orgao: "Órgão julgador", relator: "Relator", classe: "Classe" };
 const EXEMPLOS = ["guarda compartilhada", "plano de saúde cirurgia bariátrica", "tráfico privilegiado", "auxílio-doença", "\"golpe do pix\""];
-let estado = { q: "", t: [], filtros: {}, ordem: "relevancia" }, atual = null, mostrados = [], vez = 0, cobertura = null;
+const LARGA = matchMedia("(min-width: 60rem)"); // nela os filtros ficam ao lado da lista
+let estado = { q: "", t: [], filtros: {}, ordem: "relevancia" }, atual = null, mostrados = [], vez = 0, cobertura = null, temas = [], naTela = "", fecharSugestoes = () => {};
 
 const nomeDe = (campo, v) => (campo === "resultado" ? RESULTADOS[v].nome : v);
 
@@ -35,26 +37,26 @@ async function pesquisar(gravar = true) {
   if (gravar) gravarEndereco();
   $("q").value = estado.q; $("ordem").value = estado.ordem;
   document.title = estado.q ? `${estado.q} | ${CONFIG.nome}` : `${CONFIG.nome}: pesquisa gratuita de jurisprudência`;
-  document.body.classList.toggle("com-busca", !!estado.q);
-  for (const x of ["aviso", "placar", "acoes", "mais"]) $(x).hidden = true;
-  $("lista").replaceChildren(); $("ativos").replaceChildren(); $("inicio").hidden = !!estado.q;
-  mostrados = [];
-  if (!estado.q) { $("carregando").hidden = true; return; }
-  $("carregando").hidden = false;
+  document.body.classList.toggle("com-busca", !!estado.q); $("inicio").hidden = !!estado.q;
+  const limparTela = () => { for (const x of ["aviso", "placar", "acoes", "mais"]) $(x).hidden = true; for (const x of ["lista", "ativos", "temaPronto"]) $(x).replaceChildren(); mostrados = []; };
+  // ao só mexer em filtro, a tela antiga fica até a nova chegar: nada pula
+  const mesma = estado.q && estado.q === naTela; if (!mesma) limparTela();
+  if (!estado.q) { $("filtrosLado").replaceChildren(); $("carregando").hidden = true; naTela = ""; return; }
+  $("carregando").hidden = mesma; document.body.classList.toggle("atualizando", mesma);
   try {
     const r = await buscador.buscar(estado.q, { tribunais: estado.t, filtros: estado.filtros, ordem: estado.ordem });
     if (n !== vez) return;
-    atual = r;
-    desenharAvisos(r); desenharAtivos();
+    atual = r; naTela = estado.q; if (mesma) limparTela();
+    desenharAvisos(r); desenharAtivos(); desenharLado(); desenharTema();
     if (r.total) { desenharPlacar(r); await maisResultados(n); }
     if (n !== vez) return;
     $("acoes").hidden = !r.total && !Object.keys(estado.filtros).length;
     $("ia").hidden = !r.total;
   } catch (e) {
     if (n !== vez) return;
-    console.error(e);
+    console.error(e); limparTela(); naTela = "";
     aviso(`<p>Não foi possível carregar a base. Confira sua conexão e toque em Buscar de novo.</p>`, true);
-  } finally { if (n === vez) $("carregando").hidden = true; }
+  } finally { if (n === vez) { $("carregando").hidden = true; document.body.classList.remove("atualizando"); } }
 }
 function aviso(html, erro) { $("aviso").innerHTML = html; $("aviso").classList.toggle("erro", !!erro); $("aviso").hidden = !html; }
 
@@ -72,14 +74,29 @@ function desenharPlacar(r) {
   const avisos = cobertura.tribunais.filter((t) => t.aviso && r.facetas.tribunal[t.sigla]).map((t) => `${t.sigla}: ${t.aviso}`);
   const sin = r.consulta.grupos.filter((g) => g.sinonimos?.length > 1);
   const nomes = sin.flatMap((g) => g.sinonimos.filter((s) => s.toLowerCase() !== g.rotulo.toLowerCase()).slice(0, 4)).slice(0, 7);
-  $("placar").innerHTML = `<h2>${f.total} sobre ${esc(estado.q)}</h2>
-    ${barraPlacar(r.placar, r.total)}
-    <p class="nota">Isto é o resultado do recurso, não quem ganhou a causa. A base pode não ter todos os julgados.</p>
-    ${nomes.length ? `<p class="nota">Também procuramos: ${nomes.map(esc).join(", ")}. Para buscar só o que você escreveu, use aspas.</p>` : ""}
-    <details id="porAno"><summary>Ver por ano</summary><div class="grafico"></div>${avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}<div class="rolagem"></div></details>`;
+  const [k] = chavesDe(r.placar).sort((x, y) => r.placar[y] - r.placar[x]), n = r.placar[k], diz = RESULTADOS[k].placar;
+  const achado = r.total === 1 ? `O tribunal ${diz[0]}.` : n === r.total ? `Todos ${diz[1]}.` : n === 1 ? "" : `${num(n)} ${diz[1]}.`;
+  const todos = r.facetas.resultado, ano = anoEscolhido(), chave = [estado.q, estado.filtros.resultado].join(), nova = chave !== ultima; ultima = chave; // a legenda conta todos os resultados, mesmo com um escolhido
+  $("placar").innerHTML = `<h2>${f.total}. ${achado}</h2><div class="painel"><div class="grafico"></div>${barraPlacar(todos, Object.values(todos).reduce((s, x) => s + x, 0), { filtrar: Object.keys(todos).length > 1, escolhidos: estado.filtros.resultado })}</div>
+    <p class="nota">${Object.keys(todos).length > 1 ? "Toque em um resultado ou em um ano para ver só esses. " : ""}${NOTA_PLACAR}</p>
+    <details><summary>Entenda estes números</summary><div class="rolagem"></div>
+      <p class="nota">“Não conheceu” quer dizer que o recurso nem chegou a ser analisado.</p>
+      ${nomes.length ? `<p class="nota">Também procuramos: ${nomes.map(esc).join(", ")}. Para buscar só o que você escreveu, use aspas.</p>` : ""}${avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}</details>`;
   $("placar").hidden = false;
-  $("porAno").addEventListener("toggle", () => $("porAno").open && !$("porAno").dataset.ok && (($("porAno").dataset.ok = 1), graficoAnos($("porAno").querySelector(".grafico"), $("porAno").querySelector(".rolagem"), r.anos)));
+  graficoAnos($("placar").querySelector(".grafico"), $("placar").querySelector(".rolagem"), ano ? r.todosAnos : r.anos, { nova, ano, aoEscolher: Object.keys(r.todosAnos).length > 1 && escolherAno });
 }
+// Um ano inteiro escolhido no gráfico vira o filtro de data de 1º de janeiro a 31 de dezembro.
+let ultima = "";
+function anoEscolhido() { const { de, ate } = estado.filtros, a = de?.slice(0, 4); return de === `${a}-01-01` && ate === `${a}-12-31` ? a : ""; }
+function escolherAno(a) { const { de, ate, ...f } = estado.filtros; estado.filtros = a ? { ...f, de: `${a}-01-01`, ate: `${a}-12-31` } : f; pesquisar(); }
+function desenharTema() {
+  const t = temaDaPesquisa(estado.q, temas);
+  $("temaPronto").innerHTML = t ? `<a class="tema-pronto" data-area="${esc(t.area)}" href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b><span>Já há uma pasta com resumo, súmulas e decisões dos dois lados. <u>Abrir a pasta</u></span></a>` : "";
+}
+$("placar").addEventListener("click", (e) => { const b = e.target.closest("[data-resultado]"); if (!b) return;
+  const { resultado = [], ...f } = estado.filtros, k = b.dataset.resultado, novo = resultado.includes(k) ? resultado.filter((x) => x !== k) : [...resultado, k];
+  estado.filtros = novo.length ? { ...f, resultado: novo } : f; pesquisar().then(() => $("placar").querySelector(`[data-resultado="${k}"]`)?.focus({ preventScroll: true }));
+});
 
 // ---------- lista
 async function maisResultados(n = vez) {
@@ -94,37 +111,51 @@ $("lista").addEventListener("click", (e) => {
   const li = b.closest("li"), d = mostrados[li.dataset.i];
   if (b.dataset.a === "citar") copiar(citacao(d), "Citação copiada.");
   if (b.dataset.a === "ementa") copiar(`${d.ementa}\n${citacao(d)}`, "Ementa e citação copiadas.");
-  if (b.dataset.a === "inteira") { li.querySelector(".ementa").innerHTML = marcar(d.ementa, destaques(d.ementa, atual.consulta)); b.remove(); }
+  if (b.dataset.a === "inteira") alternarEmenta(b, d, destaques(d.ementa, atual.consulta));
 });
 $("mais").onclick = async () => { $("mais").disabled = true; try { await maisResultados(); } catch { recado("Não carregou. Toque de novo."); } $("mais").disabled = false; };
 
 // ---------- filtros
 function desenharAtivos() {
   const itens = [];
-  for (const [k, v] of Object.entries(estado.filtros)) for (const x of [v].flat()) itens.push([k, x, k === "de" ? `desde ${dataBr(x)}` : k === "ate" ? `até ${dataBr(x)}` : nomeDe(k, x)]);
+  const ano = anoEscolhido(); if (ano) itens.push(["ano", ano, ano]);
+  for (const [k, v] of Object.entries(estado.filtros)) if (!ano || (k !== "de" && k !== "ate")) for (const x of [v].flat()) itens.push([k, x, k === "de" ? `desde ${dataBr(x)}` : k === "ate" ? `até ${dataBr(x)}` : nomeDe(k, x)]);
   $("ativos").innerHTML = itens.map(([k, x, t]) => `<button data-k="${k}" data-v="${esc(x)}" aria-label="Retirar filtro ${esc(t)}">${esc(t)} ✕</button>`).join("");
 }
 $("ativos").onclick = (e) => {
   const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.k === "ano") return escolherAno("");
   const { k, v } = b.dataset, f = structuredClone(estado.filtros);
   if (Array.isArray(f[k])) { f[k] = f[k].filter((x) => x !== v); if (!f[k].length) delete f[k]; } else delete f[k];
   estado.filtros = f; pesquisar();
 };
-$("abrirFiltros").onclick = () => {
-  const f = estado.filtros;
-  $("corpoFiltros").innerHTML = `<div class="filtro"><details open><summary>Data do julgamento</summary><div class="periodo"><label>De<input type="date" name="de" value="${f.de ?? ""}"></label><label>Até<input type="date" name="ate" value="${f.ate ?? ""}"></label></div></details></div>` +
-    Object.entries(CAMPOS).map(([k, nome]) => {
+function htmlFiltros(abertos) {
+  const f = estado.filtros, abre = (k, padrao) => ((abertos ? abertos.includes(k) : padrao) ? "open" : "");
+  const ordem = LARGA.matches ? "" : `<div class="filtro"><label class="ordenar">Ordenar por <select name="ordem">${[...$("ordem").options].map((o) => `<option value="${o.value}" ${o.value === estado.ordem ? "selected" : ""}>${o.text}</option>`).join("")}</select></label></div>`;
+  return ordem + `<div class="filtro"><details data-c="data" ${abre("data", !LARGA.matches || !!(f.de || f.ate))}><summary>Data do julgamento</summary><div class="periodo"><label>De<input type="date" name="de" value="${f.de ?? ""}"></label><label>Até<input type="date" name="ate" value="${f.ate ?? ""}"></label></div></details></div>` +
+    Object.entries(CAMPOS).filter(([k]) => !LARGA.matches || k !== "resultado").map(([k, nome]) => {
       const cont = { ...Object.fromEntries((f[k] ?? []).map((x) => [x, 0])), ...atual.facetas[k] };
       const itens = Object.entries(cont).sort((a, b) => b[1] - a[1]);
-      return `<div class="filtro"><details ${f[k] || k === "resultado" ? "open" : ""}><summary>${nome}</summary><ul>${itens.map(([v, n]) => `<li><label><input type="checkbox" name="${k}" value="${esc(v)}" ${f[k]?.includes(v) ? "checked" : ""}><span>${esc(nomeDe(k, v))}</span><small>${num(n)}</small></label></li>`).join("")}</ul></details></div>`;
+      return `<div class="filtro"><details data-c="${k}" ${abre(k, !!f[k] || k === (LARGA.matches ? "materia" : "resultado"))}><summary>${nome}</summary><ul>${itens.map(([v, n]) => `<li><label><input type="checkbox" name="${k}" value="${esc(v)}" ${f[k]?.includes(v) ? "checked" : ""}><span>${esc(nomeDe(k, v))}</span><small>${num(n)}</small></label></li>`).join("")}</ul></details></div>`;
     }).join("");
-  $("filtros").showModal();
-};
-$("aplicar").onclick = () => {
+}
+function lerFiltros(caixa) {
   const f = {};
-  for (const i of $("corpoFiltros").querySelectorAll("input")) { if (i.type === "date") { if (i.value) f[i.name] = i.value; } else if (i.checked) (f[i.name] ??= []).push(i.value); }
-  estado.filtros = f; $("filtros").close(); pesquisar();
-};
+  for (const i of caixa.querySelectorAll("input")) { if (i.type === "date") { if (i.value) f[i.name] = i.value; } else if (i.checked) (f[i.name] ??= []).push(i.value); }
+  return f;
+}
+// Na tela larga os filtros ficam sempre à vista e valem na hora.
+function desenharLado() {
+  const c = $("filtrosLado");
+  if (!LARGA.matches || !estado.q || (!atual?.total && !Object.keys(estado.filtros).length)) { c.replaceChildren(); return; }
+  const foco = c.contains(document.activeElement) ? [document.activeElement.name, document.activeElement.value] : null, abertos = c.firstChild ? [...c.querySelectorAll("details[open]")].map((d) => d.dataset.c) : null;
+  c.innerHTML = htmlFiltros(abertos);
+  if (foco) [...c.querySelectorAll("input")].find((i) => i.name === foco[0] && (i.type === "date" || i.value === foco[1]))?.focus({ preventScroll: true });
+}
+$("filtrosLado").addEventListener("change", () => { estado.filtros = { ...(estado.filtros.resultado && { resultado: estado.filtros.resultado }), ...lerFiltros($("filtrosLado")) }; pesquisar(); });
+LARGA.addEventListener("change", desenharLado);
+$("abrirFiltros").onclick = () => { $("corpoFiltros").innerHTML = htmlFiltros(); $("filtros").showModal(); };
+$("aplicar").onclick = () => { estado.filtros = lerFiltros($("corpoFiltros")); estado.ordem = $("corpoFiltros").querySelector("[name=ordem]")?.value ?? estado.ordem; $("filtros").close(); pesquisar(); };
 $("limpar").onclick = () => { estado.filtros = {}; $("filtros").close(); pesquisar(); };
 $("ordem").onchange = () => { estado.ordem = $("ordem").value; pesquisar(); };
 for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-fechar]")) d.close(); });
@@ -146,11 +177,10 @@ $("ia").onclick = async () => {
 };
 
 // ---------- início
-$("busca").addEventListener("submit", (e) => {
-  e.preventDefault(); $("q").blur();
-  const q = $("q").value.trim(); if (q !== estado.q) estado.filtros = {};
-  estado.q = q; pesquisar();
-});
+function irPara(q) { fecharSugestoes(); $("q").blur(); if (q !== estado.q) estado.filtros = {}; estado.q = q; pesquisar(); }
+$("busca").addEventListener("submit", (e) => { e.preventDefault(); irPara($("q").value.trim()); });
+// ao trocar de pasta, a anterior fecha: a aba tocada não pode sumir para cima da tela
+$("inicio").addEventListener("toggle", (e) => { if (e.target.open) setTimeout(() => { if (e.target.getBoundingClientRect().top < 0) e.target.scrollIntoView({ behavior: "smooth" }); }, 320); }, true);
 $("tribunais").addEventListener("change", (e) => {
   const cs = [...$("tribunais").querySelectorAll("input")];
   if (e.target.value === "") cs.forEach((c) => (c.checked = c.value === ""));
@@ -167,10 +197,12 @@ window.addEventListener("popstate", () => { estado = lerEndereco(); marcarTribun
   try {
     cobertura = await buscador.cobertura();
   } catch { aviso("<p>Não foi possível carregar a base. Confira sua conexão e recarregue a página.</p>", true); return; }
-  const temasInicio = await fetch(CONFIG.dados + "entendimentos/indice.json", { cache: "no-cache" }).then((r) => r.json()).then(({ temas }) => `<h2>Como isso vem sendo decidido</h2><ul class="temas">${[...new Set(temas.map((t) => t.area))].map((a) => temas.find((t) => t.area === a)).map((t) => `<li><a href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b><span>${esc(t.pergunta)}</span></a></li>`).join("")}</ul><p><a class="botao" href="entendimentos.html">Ver os ${temas.length} temas</a></p>`).catch(() => "");
+  temas = await fetch(CONFIG.dados + "entendimentos/indice.json", { cache: "no-cache" }).then((r) => r.json()).then((x) => x.temas).catch(() => []);
+  fecharSugestoes = ligarSugestoes($("q"), $("sugestoes"), () => temas, irPara);
   const ts = cobertura.tribunais, total = ts.reduce((s, t) => s + t.n, 0);
   $("tribunais").insertAdjacentHTML("beforeend", (ts.length > 1 ? [["", "Todos"]] : [["", ts[0].sigla]]).concat(ts.length > 1 ? ts.map((t) => [t.sigla, t.sigla]) : []).map(([v, n]) => `<label><input type="checkbox" value="${v}"><span>${n}</span></label>`).join(""));
-  marcarTribunais();
-  $("inicio").innerHTML = `<p>${num(total)} acórdãos de ${ts.length === 1 ? `1 tribunal (${ts[0].sigla})` : `${ts.length} tribunais`}, julgados entre ${dataBr(ts.map((t) => t.de).sort()[0])} e ${dataBr(ts.map((t) => t.ate).sort().at(-1))}. Atualizado em ${dataBr(ts.map((t) => t.atualizado).sort().at(-1))}. <a href="cobertura.html">Ver a cobertura</a></p><p>Escreva o assunto com suas palavras. Use aspas para uma expressão exata e o sinal de menos para excluir uma palavra: <b class="junto">alimentos -avoengos</b>.</p>${temasInicio}`;
+  $("tribunais").hidden = ts.length < 2; marcarTribunais();
+  $("inicio").innerHTML = (temas.length ? `<h2 class="secao">Ou abra uma pasta</h2><p class="abre">${temas.length} assuntos já organizados, com resumo, números e decisões dos dois lados.</p>${gaveta(temas, LARGA.matches)}` : "") +
+    `<h2 class="secao">O que tem aqui</h2><p class="abre">${num(total)} acórdãos do ${ts.map((t) => t.sigla).join(" e do ")}, julgados de ${dataBr(ts.map((t) => t.de).sort()[0])} a ${dataBr(ts.map((t) => t.ate).sort().at(-1))}. Atualizado em ${dataBr(ts.map((t) => t.atualizado).sort().at(-1))}. <a href="cobertura.html">Ver a cobertura</a></p><p class="abre">Na pesquisa, use aspas para uma expressão exata e o sinal de menos para excluir uma palavra: <b class="junto">alimentos -avoengos</b>.</p>`;
   if (estado.q) pesquisar(false); else buscador.abrir(estado.t).catch(() => {}); // adianta o índice
 })();

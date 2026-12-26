@@ -5,14 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Como funciona | Ementário</title>
 <meta name="description" content="Como a pesquisa funciona, limites, privacidade e pedido de remoção.">
-<meta name="theme-color" content="#ffe14a">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<header class="topo baixo"><div class="largura"><div class="barra"><a class="nome" href="./">Ementário</a><nav><a href="entendimentos.html">Entendimentos</a><a href="cobertura.html">Cobertura</a><a href="sobre.html" aria-current="page">Como funciona</a></nav></div></div></header>
+<header class="topo">
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-nc)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./">Pesquisa</a><a href="entendimentos.html">Entendimentos</a><a href="cobertura.html">Cobertura</a><a href="sobre.html" aria-current="page">Como funciona</a></nav></div>
+  <div class="capa"><div class="largura">
+    <h1>Como funciona</h1>
+  </div></div>
+</header>
 <main class="largura texto">
-<h1>Como funciona</h1>
 <p>O site procura o assunto nas ementas publicadas pelos tribunais e mostra primeiro as que tratam mais diretamente dele. Na pesquisa não há inteligência artificial escolhendo ou resumindo: o que aparece é o texto oficial.</p>
 <p>Só as páginas de <a href="entendimentos.html">Entendimentos</a> têm resumo e notas feitos por IA, sempre com aviso. <a href="#ia">Veja como são feitos</a>.</p>
 <h2>Como pesquisar</h2>
@@ -53,6 +59,10 @@
 <p id="contato"></p>
 <p>O documento original continua no site do tribunal. Para mudar lá, o pedido é feito ao próprio tribunal.</p>
 </main>
+<footer class="pe"><div class="largura">
+  <p>As ementas vêm de bases públicas dos tribunais. A base pode não ter todos os julgados: confira sempre no site oficial antes de citar.</p>
+  <p><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
+</div></footer>
 <script type="module">
 import { CONFIG } from "./config.js";
 const p = document.getElementById("contato");
