@@ -51,6 +51,7 @@ O código usa a [licença MIT](LICENSE). Os textos das decisões são públicos 
 
 - STJ: [Portal de Dados Abertos](https://dadosabertos.web.stj.jus.br/), licença CC-BY.
 - TJSC: [pesquisa pública de jurisprudência](https://busca.tjsc.jus.br/jurisprudencia/).
+- STF: [pesquisa pública de jurisprudência](https://jurisprudencia.stf.jus.br/pages/search).
 - Teses e súmulas vinculantes do STF: [Banco Nacional de Precedentes](https://pangeabnp.pdpj.jus.br/), do CNJ.
 
 Fontes tipográficas: Besley e Libre Franklin (licença OFL, textos em `site/fontes/`).

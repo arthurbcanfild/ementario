@@ -1,4 +1,6 @@
 {
+ "STF": {"nome": "Supremo Tribunal Federal", "fonte": "Pesquisa pública de jurisprudência do STF", "url": "https://jurisprudencia.stf.jus.br/pages/search", "licenca": "",
+  "aviso": "acórdãos do plenário e das turmas. Decisões de um ministro só e processos em sigilo ficam de fora."},
  "STJ": {"nome": "Superior Tribunal de Justiça", "fonte": "Portal de Dados Abertos do STJ", "url": "https://dadosabertos.web.stj.jus.br/group/jurisprudencia", "licenca": "CC-BY",
   "aviso": "a partir de junho de 2026 o tribunal passou a publicar muito mais acórdãos nos dados abertos; antes, só uma seleção. O salto em 2026 não quer dizer que houve mais julgamentos."},
  "TJSC": {"nome": "Tribunal de Justiça de Santa Catarina", "fonte": "Pesquisa pública de jurisprudência (portal antigo)", "url": "https://busca.tjsc.jus.br/jurisprudencia/", "licenca": "", "maximo": 480000,
