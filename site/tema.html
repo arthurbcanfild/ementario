@@ -6,10 +6,17 @@
 <title>Entendimento | Ementário</title>
 <meta name="description" content="Como o assunto vem sendo decidido: resumo, números por ano e decisões dos dois lados, com link oficial.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
+<link rel="modulepreload" href="config.js">
+<link rel="modulepreload" href="formatar.js">
+<link rel="modulepreload" href="pecas.js">
+<link rel="modulepreload" href="comparar.js">
+<link rel="modulepreload" href="nucleo/busca.js">
+<link rel="modulepreload" href="nucleo/texto.js">
+<link rel="modulepreload" href="nucleo/sinonimos.js">
 </head>
 <body>
 <header class="topo">
@@ -17,6 +24,7 @@
   <div class="capa"><div class="largura">
     <a class="voltar" href="entendimentos.html" id="area" hidden>Voltar aos temas</a>
     <h1 class="tema" id="titulo"></h1><p class="pergunta" id="pergunta"></p>
+    <button class="botao leve compartilhar" type="button" id="compartilhar" hidden>Compartilhar</button>
   </div></div>
 </header>
 <nav class="partes" id="partes" aria-label="Partes desta página" hidden><div class="largura"><a href="#resumo">Resumo</a><a href="#tribunais" id="irTribunais" hidden></a><a href="#numeros">Números</a><a href="#oficial">Súmulas</a><a href="#acordaos">Acórdãos</a></div></nav>
@@ -25,6 +33,7 @@
   <div id="carregando" class="carregando" role="status"><p>Carregando o tema…</p><div class="brilho"></div></div>
   <div id="tudo" hidden>
     <section id="resumo"></section>
+    <section id="lados" hidden></section>
     <section id="tribunais" hidden></section>
     <section id="numeros"><h2>Números</h2>
       <div class="dois"><label>Tribunal<select id="tribunal"></select></label><label>Órgão julgador<select id="orgao"></select></label></div>
@@ -37,7 +46,7 @@
     </section>
     <section id="oficial"></section>
     <section id="acordaos"><h2>Acórdãos</h2>
-      <div class="acoes"><select id="ordem" aria-label="Ordenar"><option value="relevancia">Mais relevantes</option><option value="recentes">Mais recentes</option></select><a class="botao" id="naPesquisa" href="./">Ver todos na pesquisa</a></div>
+      <div class="acoes"><select id="ordem" aria-label="Ordenar"><option value="relevancia">Mais relevantes</option><option value="recentes">Mais recentes</option></select><a class="botao" id="naPesquisa" href="./">Ver na pesquisa</a></div>
       <p class="nota" id="notaLista"></p>
       <ol class="lista" id="lista"></ol><button class="botao" id="mais" type="button" hidden>Mostrar mais</button>
     </section>

@@ -6,7 +6,7 @@ import { quadroTribunais } from "./comparar.js";
 import { destaques } from "./nucleo/busca.js";
 
 const PAGINA = 5;
-const p0 = new URLSearchParams(location.search), slug = (p0.get("t") ?? "").replace(/[^a-z0-9-]/g, "");
+const p0 = new URLSearchParams(location.search), slug = (p0.get("t") ?? document.documentElement.dataset.tema ?? "").replace(/[^a-z0-9-]/g, "");
 let T, porId, visiveis = [], mostrados = 0;
 const est = { tribunal: "", orgao: "", quem: null, ano: "", resultado: "", recortes: new Set(), ordem: "relevancia" };
 
@@ -34,13 +34,14 @@ const comCitas = (t) => esc(t).replace(CITAS, (_, g) => ` (${[...g.matchAll(/\[(
 function desenharResumo() {
   const R = T.texto;
   if (!R) { $("resumo").innerHTML = `<h2>Resumo</h2><p>Este tema ainda não tem resumo. Os números e os acórdãos abaixo já estão prontos.</p>`; return; }
-  const lado = (k) => (R[k].length ? `<h3>${esc(T.lados[k])}</h3><ul class="exemplos-lado">${R[k].map((id) => { const d = porId.get(id); return d ? `<li>${esc(d.nota.texto)} <span class="junto">${cita(id)}</span></li>` : ""; }).join("")}</ul>` : `<h3>${esc(T.lados[k])}</h3><p>Nenhum entre os acórdãos lidos.</p>`);
+  const lado = (k) => (R[k].length ? `<div><h3>${esc(T.lados[k])}</h3><ul class="exemplos-lado">${R[k].map((id) => { const d = porId.get(id); return d ? `<li>${esc(d.nota.texto)} <span class="junto">${cita(id)}</span></li>` : ""; }).join("")}</ul></div>` : `<div><h3>${esc(T.lados[k])}</h3><p>Nenhum entre os acórdãos lidos.</p></div>`);
   $("resumo").innerHTML = `<h2>Resumo</h2>
     <p class="ia"><b>Resumo feito por IA, ainda não conferido por uma pessoa. Veja o link oficial.</b> Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map(esc).join(" e do ")}` : ""} em ${dataBr(R.feito)}. Toque em uma citação para ver a ementa e o link.</p>
     ${T.mudou.length ? `<p class="aviso">Mudou depois deste resumo: ${esc(T.mudou.join("; "))}.</p>` : ""}
     <p class="frase">${esc(R.frase)}</p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
-    ${R.pontos.map((p) => `<h3>${esc(p.titulo)}</h3><p>${comCitas(p.texto)}</p>`).join("")}
-    <details class="dobra" open><summary>Decisões dos dois lados</summary>${lado("favor")}${lado("contra")}</details>`;
+    ${R.pontos.map((p) => `<h3>${esc(p.titulo)}</h3><p>${comCitas(p.texto)}</p>`).join("")}`;
+  // no celular, recolhido: são duas telas de exemplos entre o resumo e a comparação
+  $("lados").innerHTML = `<details ${matchMedia("(min-width: 60rem)").matches ? "open" : ""}><summary><h2>Decisões dos dois lados</h2></summary><div class="dois-lados">${lado("favor")}${lado("contra")}</div></details>`; $("lados").hidden = false;
 }
 
 // ---------- comparação entre tribunais
@@ -75,6 +76,13 @@ function desenharFiltros() {
   $("orgao").innerHTML = `<option value="">Todos</option>` + [...cont].sort((a, b) => b[1] - a[1]).map(([o, n]) => `<option value="${esc(T.dim.orgao[o])}">${esc(T.dim.orgao[o])} (${num(n)})</option>`).join("");
   $("tribunal").value = est.tribunal; $("orgao").value = est.orgao;
 }
+
+// ---------- compartilhar: o endereço próprio do tema mostra título e pergunta no cartão do link
+$("compartilhar").onclick = async () => {
+  const url = `${CONFIG.endereco}tema-${T.slug}.html`;
+  if (navigator.share) try { await navigator.share({ title: T.titulo, text: T.pergunta, url }); return; } catch (e) { if (e.name === "AbortError") return; }
+  copiar(url, "Link copiado.");
+};
 
 // ---------- acórdãos
 function marcasDe(d) {
@@ -132,14 +140,26 @@ document.addEventListener("click", (e) => {
 });
 $("folha").addEventListener("click", (e) => { if (e.target === $("folha") || e.target.closest("[data-fechar]")) $("folha").close(); });
 
+// A barra marca a parte que está na tela. Só em uma coluna: na tela larga, duas partes aparecem ao mesmo tempo.
+function marcarParte() {
+  const barra = $("partes").firstElementChild, links = [...barra.querySelectorAll("a:not([hidden])")], naTela = new Set();
+  const vigia = new IntersectionObserver((es) => {
+    for (const e of es) naTela[e.isIntersecting ? "add" : "delete"]("#" + e.target.id);
+    const aqui = links.find((a) => naTela.has(a.hash)); if (!aqui) return;
+    for (const a of links) a === aqui ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current");
+    barra.scrollLeft = aqui.offsetLeft - barra.offsetLeft - 60;
+  }, { rootMargin: "-15% 0px -70%" });
+  for (const a of links) vigia.observe($(a.hash.slice(1)));
+}
+
 try {
   const r = await fetch(`${CONFIG.dados}entendimentos/${slug}.json`, { cache: "no-cache" });
   if (!slug || r.status === 404) throw Object.assign(new Error("tema"), { semTema: true });
   T = await r.json(); porId = new Map(T.docs.map((d) => [d.uid, d]));
-  document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("pergunta").textContent = T.pergunta;
+  document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("pergunta").textContent = T.pergunta; $("compartilhar").hidden = false;
   $("tudo").hidden = $("partes").hidden = false; $("carregando").hidden = true;
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
-  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); desenharLista();
+  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); desenharLista(); if (!matchMedia("(min-width: 60rem)").matches) marcarParte();
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 } catch (e) {
   if (!e.semTema) console.error(e);

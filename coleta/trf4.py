@@ -6,7 +6,8 @@ O site responde ora de uma cópia do banco, ora de outra, e cada uma põe os ac�
 dia em ordem diferente: passar de página repete uns e pula outros. Por isso o pedido é dividido
 pelos filtros do próprio site (órgão, relator, classe, assunto) até caber em uma página só.
 
-Faz um pedido por vez. Se o site recusa ou pede verificação, para tudo na hora.
+Lê até três semanas ao mesmo tempo, cada uma com um pedido por vez e pausa. Se o site falha, volta a uma;
+se recusa ou pede verificação, para tudo.
 O laço por semana está em coleta/coletor.py; trf2.py, trf6.py e tjsc_novo.py usam este leitor.
 
 Uso: python3 coleta/trf4.py --ano 2026 [--horas 5] [--semana AAAA-MM-DD] [--base arquivo]
@@ -15,6 +16,7 @@ import html
 import http.cookiejar
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -79,7 +81,7 @@ def pedir(acesso, ini, fim, filtros=(), pagina=1):
             erro = e
         if espera is None:
             raise Parar(f"sem resposta após 4 tentativas: {erro}")
-        time.sleep(espera)
+        coletor.esperar(espera, erro)
 
 
 def _limpo(s):
@@ -125,8 +127,6 @@ def converter(bloco):
     numero = re.search(r"\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}", _campo(bloco, "PROCESSO"))
     ementa, decisao = _inteiro(bloco, "EMENTA"), _inteiro(bloco, "DECIS[ÃA]O")
     julgado = _data(_campo(bloco, "DATA DO JULGAMENTO"))
-    if re.search(r"(?i)segredo de justi[çc]a", ementa[:200]):
-        return None, "segredo"
     if not ident or not numero or not julgado or len(ementa) < 30:
         return None, "sem dados"
     m = re.search(r'numero-processo">.*?<span>(.*?)</span>', bloco, re.S)
@@ -224,8 +224,15 @@ def ler_semana(acesso, ini, fim):
 
 def main(sigla="TRF4", **opcoes):
     configurar(sigla)
-    acesso = novo_acesso()
-    return coletor.rodar(opcoes.pop("arquivo", sigla), lambda ini, fim: ler_semana(acesso, ini, fim), converter, **opcoes)
+    fila = threading.local()      # cada fila tem a própria sessão no site
+
+    def semana(ini, fim):
+        if not hasattr(fila, "acesso"):
+            fila.acesso = novo_acesso()
+        return ler_semana(fila.acesso, ini, fim)
+
+    opcoes.setdefault("filas", 3)
+    return coletor.rodar(opcoes.pop("arquivo", sigla), semana, converter, **opcoes)
 
 
 if __name__ == "__main__":

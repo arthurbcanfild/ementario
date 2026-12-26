@@ -1,6 +1,6 @@
 // Peças usadas na pesquisa e nas páginas de entendimento.
 import { RESULTADOS } from "./config.js";
-import { num, dataBr, esc, processoBr } from "./formatar.js";
+import { num, dataBr, esc, processoBr, citacao, soEmenta } from "./formatar.js";
 export const $ = (id) => document.getElementById(id);
 
 let relogio;
@@ -33,24 +33,25 @@ export const NOMES_QUEM = { defesa: "Defesa", mp: "Ministério Público", autor:
 // O percentual precisa dizer o que foi negado e, quando a base permite saber, de quem era o pedido.
 export function desfecho(t) {
   const quem = Object.entries(t.quem ?? {}).filter(([, x]) => x.total >= 30).sort((a, b) => b[1].total - a[1].total);
-  return `<small>${num(t.total)} acórdãos.${t.placar.negou ? ` ${porCento(t.placar.negou, t.total)} negaram o recurso ou pedido.` : ""}</small>` +
-    quem.map(([q, x]) => `<small class="pediu">${esc(t.nomes?.[q] ?? NOMES_QUEM[q])}: ${num(x.total)} pedidos identificados, ${porCento(x.negou, x.total)} negados</small>`).join("");
+  return `<small>${num(t.total)} acórdãos${t.placar.negou ? `, ${porCento(t.placar.negou, t.total)} negaram o recurso ou pedido` : ""}.</small>` +
+    (quem.length ? `<small class="pediu">Pedidos negados: ${quem.map(([q, x]) => `${esc(t.nomes?.[q] ?? NOMES_QUEM[q])} ${porCento(x.negou, x.total)} de ${num(x.total)}`).join(", ")}.</small>` : "");
 }
 export const cores = () => `<ul class="cores">${Object.values(RESULTADOS).map((r) => `<li><i style="background:${r.cor}"></i>${esc(r.nome)}</li>`).join("")}</ul>`;
 
-const RELACAO_CURTA = { igual: "aplicam a mesma regra", parte: "diferem em um ponto", diferente: "decidem de forma diferente" };
-// Uma pasta por área, com os temas dentro. `placar`: mostra também a faixa com os resultados.
-export function pasta(area, temas, { h = "h3", placar = false } = {}) {
-  const linha = (t) => (placar && t.placar ? faixa(t.placar) + desfecho(t) + (RELACAO_CURTA[t.relacao] ? `<small class="pediu">STJ e TJSC: ${RELACAO_CURTA[t.relacao]}</small>` : "") : `<small>${num(t.total)} acórdãos</small>`);
-  return `<section class="pasta" data-area="${esc(area)}"><${h}>${esc(area)}</${h}><ul class="temas">${temas.map((t) => `<li><a href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b><span>${esc(t.pergunta)}</span>${linha(t)}</a></li>`).join("")}</ul></section>`;
-}
+// Um tema na lista. `placar`: mostra também a faixa com os resultados e avisa quando os tribunais diferem.
+const DIFEREM = { parte: "STJ e TJSC diferem em um ponto", diferente: "STJ e TJSC decidem de forma diferente" };
+const umTema = (t, placar) => `<li><a href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b><span>${esc(t.pergunta)}</span>${placar && t.placar ? faixa(t.placar) + desfecho(t) + (DIFEREM[t.relacao] ? `<small class="diferem">${DIFEREM[t.relacao]}</small>` : "") : ""}</a></li>`;
+// Uma pasta por área, aberta, com os temas dentro.
+export const pasta = (area, temas) => `<section class="pasta" data-area="${esc(area)}"><h2>${esc(area)}</h2><ul class="temas">${temas.map((t) => umTema(t, true)).join("")}</ul></section>`;
 
 // Gaveta: as pastas ficam umas na frente das outras, só com a aba à mostra, e abrem ao toque (uma por vez).
-// `aberta`: já mostra a primeira (tela larga); no celular começam fechadas, para ver todas de uma vez.
-export const gaveta = (temas, aberta) => `<div class="gaveta" style="--ultima:${Math.max(1, new Set(temas.map((t) => t.area)).size - 1)}">${[...new Set(temas.map((t) => t.area))].map((a, i) => {
+// `aberta`: área que já começa aberta; no celular nenhuma, para ver todas de uma vez.
+export const gaveta = (temas, { aberta = "", placar = false } = {}) => `<div class="gaveta" style="--ultima:${Math.max(1, new Set(temas.map((t) => t.area)).size - 1)}">${[...new Set(temas.map((t) => t.area))].map((a, i) => {
   const l = temas.filter((t) => t.area === a);
-  return `<details class="pasta" name="gaveta" data-area="${esc(a)}" style="--i:${i}" ${aberta && !i ? "open" : ""}><summary><span class="aba"><b>${esc(a)}</b> <small>${l.length} ${l.length === 1 ? "tema" : "temas"}</small></span></summary><ul class="temas">${l.map((t) => `<li><a href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b><span>${esc(t.pergunta)}</span></a></li>`).join("")}</ul></details>`;
+  return `<details class="pasta" name="gaveta" data-area="${esc(a)}" style="--i:${i}" ${a === aberta ? "open" : ""}><summary><span class="aba"><b>${esc(a)}</b> <small>${l.length} ${l.length === 1 ? "tema" : "temas"}</small></span></summary><ul class="temas">${l.map((t) => umTema(t, placar)).join("")}</ul></details>`;
 }).join("")}</div>`;
+// Ao trocar de pasta, a anterior fecha: a aba tocada não pode sumir para cima da tela.
+export const seguirAba = (caixa) => caixa.addEventListener("toggle", (e) => { if (e.target.open) setTimeout(() => { if (e.target.getBoundingClientRect().top < 0) e.target.scrollIntoView({ behavior: "smooth" }); }, 320); }, true);
 
 // Pilhas de processos: uma por ano, cada folha com a cor do resultado. Puro, para poder testar.
 // anos: { 2024: { negou: 10, ... } } -> { vale, pilhas: { 2024: ["negou", "negou", "aceitou"] } }
@@ -150,6 +151,13 @@ export function alternarEmenta(botao, d, marcas) {
   else { caixa.dataset.curta = caixa.innerHTML; caixa.innerHTML = ementaInteira(d.ementa, marcas); }
   botao.textContent = aberta ? "Ler ementa inteira" : "Recolher ementa"; botao.setAttribute("aria-expanded", !aberta);
 }
+// Botões de cada acórdão da lista: `marcasDe(d)` diz o que destacar na ementa inteira
+export function atosDoAcordao(b, docs, marcasDe) {
+  const d = docs[b.closest("li").dataset.i];
+  if (b.dataset.a === "citar") copiar(citacao(d), "Citação copiada.");
+  if (b.dataset.a === "ementa") copiar(`${d.ementa}\n${citacao(d)}`, "Ementa e citação copiadas.");
+  if (b.dataset.a === "inteira") alternarEmenta(b, d, marcasDe(d));
+}
 // `nota`: html já pronto que entra antes da ementa
 export function itemAcordao(d, marcas, i, { nota = "", tam = 340 } = {}) {
   const [a, b] = melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado], cortada = a > 0 || b < d.ementa.length, curta = d.decisao && d.decisao.length <= 90;
@@ -158,7 +166,7 @@ export function itemAcordao(d, marcas, i, { nota = "", tam = 340 } = {}) {
       <p class="dados">${esc(d.orgao)}, relator(a) ${esc(d.relator)}. Julgado em ${dataBr(d.julgado)}. ${esc(d.materia)}.</p>${nota}
       <div class="ementa">${a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${b < d.ementa.length ? " …" : ""}</div>
       ${cortada ? `<button class="ler" type="button" data-a="inteira" aria-expanded="false">Ler ementa inteira</button>` : ""}${d.decisao && !curta ? `<p class="decidiu">Decisão: ${esc(d.decisao)}.</p>` : ""}
-      <div class="atos"><button type="button" data-a="citar">Copiar citação</button><button type="button" data-a="ementa">Copiar ementa</button><a href="${esc(d.link)}" target="_blank" rel="noopener">Abrir no ${esc(d.tribunal)}</a></div></li>`;
+      <div class="atos"><button type="button" data-a="citar">Copiar citação</button><button type="button" data-a="ementa">Copiar ementa</button><a href="${esc(d.link)}" target="_blank" rel="noopener">${soEmenta(d) ? "Pesquisar" : "Abrir"} no ${esc(d.tribunal)}</a></div>${soEmenta(d) ? `<p class="nota">O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele.</p>` : ""}</li>`;
 }
 
 // Escolha de tribunais. Os que não abrem sozinhos ("padrao": false) ficam atrás de "Mais tribunais", a menos que já estejam no link.
