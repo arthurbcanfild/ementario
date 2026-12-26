@@ -14,6 +14,7 @@ import base
 import regras
 import regras_tj
 import superiores
+import tjdft
 import tjsc
 import trf4
 
@@ -32,6 +33,8 @@ def refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado):
     e, decisao = regras_tj.esconder(ementa), regras.esconder_na_decisao(decisao, ementa) if decisao else decisao
     if tribunal in trf4.FONTES and (tribunal != "TJSC" or decisao):  # o portal antigo do TJSC não traz a decisão
         return e, decisao, *trf4.classificar(e, decisao, orgao, classe, tribunal)
+    if tribunal == "TJDFT":
+        return e, decisao, *tjdft.classificar(e, decisao, orgao, classe)
     if tribunal in ("STF", "TST"):
         return e, decisao, *superiores.classificar(e, decisao, orgao, classe, tribunal)
     return e, decisao, regras_tj.materia(e, orgao, classe, tjsc.competencia(orgao)), regras_tj.resultado(e)

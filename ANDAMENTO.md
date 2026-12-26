@@ -159,7 +159,8 @@ Testes feitos em 26/12/2026.
 | TJRJ | A página abre e usa reCAPTCHA. Contagem não feita. |
 | TJCE | O endereço da pesquisa leva ao portal geral do e-SAJ. Falta achar o endereço novo. |
 | TJRR | A página abre. Contagem não feita. |
-| TJDFT, TJBA, TJPR, TJSP | Respondem. Adiados para caber em 1 GB. Só o TJDFT tem cerca de 540 mil. |
+| TJDFT | Em coleta (`coleta/tjdft.py`), inteiro, com as turmas recursais: 486.506 acórdãos em cinco anos. Outros 53.561 estão marcados pelo site como segredo de justiça e ficam de fora. API aberta, com ementa, decisão e link oficial. |
+| TJBA, TJPR, TJSP | Respondem. Adiados para caber em 1 GB. Só o TJDFT tem cerca de 540 mil. |
 | TJMG, TJGO, TJSE, TJAP, TJMA | Captcha. |
 | TJRS, TJPE, TJMS, TJAC, TJAL, TJAM, TJPI, TJES, TJPB, TJRN, TJRO, TJMT | Recusam a conexão a partir da nuvem. |
 
