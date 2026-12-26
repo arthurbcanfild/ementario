@@ -401,6 +401,10 @@ class Superiores(unittest.TestCase):
                 f'<div id="ementa41001">{ementa}</div>' + (f"<b>Íntegra do Acórdão</b><div>{integra}</div>" if integra else ""))
 
     def test_segredo_prenome_solto_e_numero_com_digito_a_mais(self):
+        for t in ("(USUÁRIO IDENTIFICADO COMO “LUIS_FICTO12”). FIM", "USUÁRIO “LUIS_FICTO12”). FIM", "o perfil “luisficto” enviou. FIM", "a conta @luisficto no aplicativo. FIM", "o e-mail luisficto@exemplo.com foi. FIM"):
+            self.assertNotIn("ficto", regras.esconder_em_segredo(t).lower()); self.assertIn("FIM", regras.esconder_em_segredo(t))
+        for t in ("CONHECIDO E DESPROVIDO_________Dispositivos relevantes", "danos1____________ morais"):
+            self.assertEqual(regras.esconder_em_segredo(t), t)
         for t, certo in (("em regime fechado. Lucas foi condenado", "em regime fechado. [nome omitido] foi condenado"), ("o recorrente/Fabiano suscita nulidade", "o recorrente/[nome omitido] suscita nulidade"),
                          ("pelo vulgo “Danilo” em seus", "pelo vulgo “[nome omitido]” em seus"), ("medidas dos autos n. 00000001-60.2026.8.07.0019 em vigor", "medidas dos autos n. [número omitido] em vigor"),
                          ("nos autos nº 0006974-30.2023.8.16.00130, pela", "nos autos nº [número omitido], pela"), ("não provido.0035991-16.2023.8.16.0000 (", "não provido.[número omitido] ("),
@@ -437,6 +441,13 @@ class Superiores(unittest.TestCase):
         r = ler("Agravo de Instrumento (PROCESSO ORIGINÁRIO SIGILOSO)", "ALIMENTOS. Processo 0000001-02.2025.8.27.2700.")
         self.assertEqual((r["processo"], r["link"]), ("Agravo de Instrumento em segredo de justiça", tjto.SITE))
         self.assertNotIn("0000001", r["ementa"] + r["uid"])
+
+    def test_tjrr_repetido_na_pagina(self):
+        item = lambda n: {"numero": str(n), "julgado": "06/06/2025", "classe": "AC", "ementa": "x"}
+        voltas = iter([(3, [item(1), item(1), item(2)]), (3, [item(2), item(3), item(1)])])
+        with mock.patch.object(tjrr, "pesquisar", lambda *a: next(voltas)):
+            total, itens = tjrr.ler_semana(date(2025, 6, 6), date(2025, 6, 6))
+        self.assertEqual((total, sorted(r["numero"] for r in itens)), (3, ["1", "2", "3"]))
 
     def test_tjrr(self):
         pagina = """<div class="tituloDocumento"></div><div class="docTitulo">PROCESSO </div> <div class="docTexto">AC - Apelação Cível <br /><br />08000015620228230047 <br />%s</div>

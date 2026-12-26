@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 18  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
+ESCONDE = 19  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -868,6 +868,11 @@ def _esconder_solto_em_segredo(t):
     return _esconder_todo_prenome(_S_SOLTO_QUE.sub(troca, _S_SOLTO_BARRA.sub(troca, _S_SOLTO.sub(troca, t))))
 
 
+# nome de usuário e e-mail: usuário “fulano_12”, @fulano, fulano@site.com
+_USUARIO = re.compile(r"(?<![\w.%+-])[\w.%+-]*[A-Za-z0-9]@[\w-]+(?:\.\w+)+|(?<![\w.@/])@[A-Za-z][\w.]{2,}|(?i:(?<=usu[áa]rio )|(?<=usu[áa]ria )|(?<=perfil )|(?<=login )|(?<=nickname ))[\"“][^\"”\s]{3,40}[\"”]"
+                      r"|(?<![\w./?=&-])[A-Za-zÀ-ÿ]{3,}[_.]?[A-Za-zÀ-ÿ]*_\w*\d\w*(?![\w/=&])")
+
+
 def esconder_em_segredo(t, marca="[nome omitido]"):
     """`marca`: o que o texto usa no lugar do nome ("[parte]" nas decisões)."""
     if not t:
@@ -875,6 +880,7 @@ def esconder_em_segredo(t, marca="[nome omitido]"):
     t = _PLACA.sub("[dado omitido]", _PETICAO.sub(r"\1\2[número omitido]", _NUMERO.sub("[número omitido]", t)))
     t = t.replace(marca, "[nome omitido]")
     t = re.sub(r"([A-ZÀ-Ü]{4,})(?=[a-zà-ÿ]{2})(?!sps?\b)", r"\1 ", t)  # "SOBRENOMEem": o espaço some em algumas ementas
+    t = _USUARIO.sub("[dado omitido]", t)
     achados, citados, dos_julgadores = set(), set(), {x for j in _JULGADORES for x in j.split()}
 
     def nome(partes):
