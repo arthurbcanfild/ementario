@@ -1,0 +1,35 @@
+// Publicação rápida: quando só mudaram páginas, estilo ou textos, aproveita o último site publicado e troca essa parte, sem refazer a base.
+// Uso: node indexador/rapido.mjs pode COMMIT_PUBLICADO   (responde "sim" ou "nao: motivo")
+//      node indexador/rapido.mjs trocar [pasta]          (a pasta tem o último site publicado)
+import { execFileSync } from "node:child_process"; import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url";
+
+// Arquivos do site que também entram na conta da base e dos temas (busca, regras de texto…): acha sozinho, seguindo os "import" da montagem.
+export function daConta(inicio = ["montar", "temas", "assuntos", "mudar", "conferir_notas"].map((x) => `indexador/${x}.mjs`)) {
+  const vistos = new Set(), fila = [...inicio];
+  for (let f; (f = fila.pop());) {
+    if (vistos.has(f)) continue; vistos.add(f);
+    for (const [, de] of fs.readFileSync(f, "utf8").matchAll(/(?:from|import)\s*\(?\s*["'](\.[^"']+)["']/g)) fila.push(path.posix.join(path.posix.dirname(f), de));
+  }
+  return vistos;
+}
+// Só o que está nesta lista permite o caminho rápido. Qualquer outro arquivo refaz tudo.
+export function motivoParaRefazer(mudou, conta = daConta()) {
+  const leve = (f) => !conta.has(f) && (/^(site|testes|plugin)\//.test(f) || f === "indexador/paginas.mjs" || /^[^/]+\.md$/.test(f) || f === "LICENSE");
+  return mudou.find((f) => !leve(f)) ?? "";
+}
+export function trocar(pasta = "dados/pronto") {
+  if (!fs.existsSync(path.join(pasta, "dados/cobertura.json")) || !fs.existsSync(path.join(pasta, "dados/entendimentos/indice.json"))) throw new Error(`${pasta} não tem um site publicado inteiro`);
+  for (const f of fs.readdirSync(pasta)) if (f !== "dados") fs.rmSync(path.join(pasta, f), { recursive: true });
+  fs.cpSync("site", pasta, { recursive: true, filter: (f) => path.normalize(f) !== path.normalize("site/dados") });
+  execFileSync("node", ["indexador/paginas.mjs", pasta], { stdio: "inherit" });
+}
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  const [acao, x] = process.argv.slice(2);
+  if (acao === "trocar") trocar(x);
+  else {
+    let motivo;
+    try { motivo = motivoParaRefazer(execFileSync("git", ["diff", "--name-only", "--no-renames", x, "HEAD", "--"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split("\n").filter(Boolean)); if (motivo) motivo = `mudou ${motivo}`; }
+    catch { motivo = "não achei o que está publicado"; }
+    console.log(motivo ? `nao: ${motivo}` : "sim");
+  }
+}
