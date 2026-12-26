@@ -271,7 +271,7 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 #tudo h3 { font: 700 1.125rem/1.3 Franklin, system-ui, sans-serif; margin: 1.6rem 0 .25rem; } #tudo #total { margin: 0 0 .6rem; font-size: 1.25rem; }
 #tudo .lista h3 { font: 700 1.1875rem/1.3 var(--titulo); margin: 0 0 .1rem; }
 #tudo section > p, #tudo details > p { max-width: 68ch; }
-.ia { background: var(--mesa); padding: .7rem .9rem; font-size: .9375rem; margin: 0 0 1.1rem; }
+.leitura { background: var(--mesa); padding: .7rem .9rem; font-size: .9375rem; margin: 0 0 1.1rem; }
 .frase { font: 500 1.3125rem/1.45 var(--titulo); margin: 0 0 1.2rem; text-wrap: pretty; }
 #resumo p { margin-top: 0; }
 .cita { font-size: .875em; overflow-wrap: anywhere; text-decoration-color: rgb(28 63 166 / .35); }

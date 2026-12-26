@@ -43,7 +43,7 @@ function desenharResumo() {
   if (!R) { $("resumo").innerHTML = `<h2>Resumo</h2><p>Este tema ainda não tem resumo. Os números e os acórdãos abaixo já estão prontos.</p>`; return; }
   const lado = (k) => (R[k].length ? `<div><h3>${esc(T.lados[k])}</h3><ul class="exemplos-lado">${R[k].map((id) => { const d = porId.get(id); return d ? `<li>${esc(d.nota.texto)} <span class="junto">${cita(id)}</span></li>` : ""; }).join("")}</ul></div>` : `<div><h3>${esc(T.lados[k])}</h3><p>Nenhum entre os acórdãos lidos.</p></div>`);
   $("resumo").innerHTML = `<h2>Resumo</h2>
-    <p class="ia"><b>Resumo feito por IA, ainda não conferido por uma pessoa. Veja o link oficial.</b> Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map(esc).join(", do ").replace(/, (do [^,]+)$/, " e $1")}` : ""} em ${dataBr(R.feito)}. Toque em uma citação para ver a ementa e o link.</p>
+    <p class="leitura">Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map(esc).join(", do ").replace(/, (do [^,]+)$/, " e $1")}` : ""} em ${dataBr(R.feito)}. Toque em uma citação para ver a ementa e o link oficial.</p>
     ${T.mudou.length ? `<p class="aviso">Mudou depois deste resumo: ${esc(T.mudou.join("; "))}.</p>` : ""}
     ${T.leis?.length ? `<div class="aviso atencao">${T.leis.map((l) => `<p><b>A lei mudou em ${dataBr(l.desde)}.</b> ${esc(l.texto)} <a href="${esc(l.link)}" target="_blank" rel="noopener">Ler a ${esc(l.nome)}</a></p>`).join("")}</div>` : ""}
     <p class="frase">${esc(R.frase)}</p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
@@ -99,7 +99,7 @@ function marcasDe(d) {
   if (d.nota?.trecho) { const m = new RegExp(d.nota.trecho.trim().split(/\s+/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+")).exec(d.ementa); if (m) return [[m.index, m.index + m[0].length]]; }
   return destaques(d.ementa, T.consulta);
 }
-const notaDe = (d) => (d.nota ? `<p class="anota"><b>Nota da IA:</b> ${esc(d.nota.texto)}${d.quem ? ` <span class="junto">Quem recorreu: ${esc(d.quem === "mp" || /^INSS/.test(nomeQuem(d.quem)) ? nomeQuem(d.quem) : nomeQuem(d.quem).toLowerCase())}.</span>` : ""}</p>` : "");
+const notaDe = (d) => (d.nota ? `<p class="anota"><b>Nota:</b> ${esc(d.nota.texto)}${d.quem ? ` <span class="junto">Quem recorreu: ${esc(d.quem === "mp" || /^INSS/.test(nomeQuem(d.quem)) ? nomeQuem(d.quem) : nomeQuem(d.quem).toLowerCase())}.</span>` : ""}</p>` : "");
 const item = (d) => itemAcordao(d, marcasDe(d), d.uid, { nota: notaDe(d) });
 function desenharLista(zerar = true) {
   if (zerar) {

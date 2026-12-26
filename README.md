@@ -5,7 +5,7 @@
 Site público, sem login e sem anúncios, para pesquisar acórdãos dos últimos 5 anos. A busca roda no navegador e lê só os pedaços do índice de que precisa, então não há servidor nem IA paga: o resultado vem direto da base.
 
 - **Pesquisa** por palavras, frase exata, exclusão e sinônimos jurídicos, com filtros, placar do que aconteceu com os recursos e link oficial em cada acórdão.
-- **Entendimentos:** 95 temas, com STJ e TJSC lado a lado, recortes, placar por ano, súmulas e temas do STF e do STJ, e um resumo feito por IA a partir das ementas, sempre com aviso.
+- **Entendimentos:** 95 temas, com STJ e TJSC lado a lado, recortes, placar por ano, súmulas e temas do STF e do STJ, e um resumo feito por IA a partir das ementas.
 - **Cobertura:** o que há na base, até quando, e quais tribunais faltam e por quê.
 
 Números, limites e próximos passos: [ANDAMENTO.md](ANDAMENTO.md). Quer ajudar? Veja [CONTRIBUTING.md](CONTRIBUTING.md).
