@@ -1,5 +1,5 @@
 // Página de um tema: lê um arquivo pronto (dados/entendimentos/<tema>.json), sem baixar o índice da pesquisa.
-import { CONFIG, RESULTADOS } from "./config.js";
+import { CONFIG, RESULTADOS, outroEstado } from "./config.js";
 import { num, dataBr, esc, processoBr, citacao, frasePlacar } from "./formatar.js";
 import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, alternarEmenta, porCento, NOMES_QUEM } from "./pecas.js";
 import { quadroTribunais } from "./comparar.js";
@@ -13,13 +13,17 @@ const est = { tribunal: "", orgao: "", quem: null, ano: "", resultado: "", recor
 const nomeQuem = (q) => T.nomes?.[q] ?? NOMES_QUEM[q];
 const aceitos = (p) => (p.aceitou ?? 0) + (p.em_parte ?? 0);
 
+// Sem escolher tribunal, valem o STJ e o estado de base; os outros estados entram quando escolhidos.
+const principais = () => T.dim.tribunal.filter((t) => !outroEstado(t)), vale = (sigla) => (est.tribunal ? sigla === est.tribunal : !outroEstado(sigla));
+const juntos = () => principais().sort((a) => (a === "STJ" ? -1 : 1)).join(" e ");
+
 // ---------- contas sobre o cubo: [tribunal, órgão, ano, resultado, quem, recortes, quantidade]
 function somar({ quem = est.quem, recortes = est.recortes, ano: soAno = est.ano, resultado = est.resultado } = {}) {
-  const { dim } = T, tri = est.tribunal ? dim.tribunal.indexOf(est.tribunal) : -1, org = est.orgao ? dim.orgao.indexOf(est.orgao) : -1, q = quem === null ? -1 : dim.quem.indexOf(quem);
+  const { dim } = T, dentro = dim.tribunal.map(vale), org = est.orgao ? dim.orgao.indexOf(est.orgao) : -1, q = quem === null ? -1 : dim.quem.indexOf(quem);
   const masc = [...recortes].reduce((m, i) => m | (1 << i), 0), r = { total: 0, placar: {}, anos: {} };
   if (quem !== null && q < 0) return r;
   for (const [t, o, a, x, k, m, n] of T.cubo) {
-    if ((tri >= 0 && t !== tri) || (org >= 0 && o !== org) || (q >= 0 && k !== q) || (m & masc) !== masc) continue;
+    if (!dentro[t] || (org >= 0 && o !== org) || (q >= 0 && k !== q) || (m & masc) !== masc) continue;
     const res = dim.resultado[x], ano = dim.ano[a]; if ((soAno && ano !== soAno) || (resultado && res !== resultado)) continue;
     r.total += n; r.placar[res] = (r.placar[res] ?? 0) + n; (r.anos[ano] ??= {})[res] = (r.anos[ano][res] ?? 0) + n;
   }
@@ -30,7 +34,7 @@ function somar({ quem = est.quem, recortes = est.recortes, ano: soAno = est.ano,
 const CITAS = /\s*((?:\[[A-Z0-9]+-[\w-]+\]\s*)+)/g;
 // no meio da frase, o número único (20 algarismos) atrapalha a leitura: fica só na ementa, que abre ao toque
 // com vários tribunais, "Apelação Cível" não diz de onde veio: entra a sigla
-const varios = () => T.dim.tribunal.length > 2;
+const varios = () => principais().length > 2;
 const curto = (d) => (varios() && / \d{7}-[\d.]+$/.test(d.processo) ? d.tribunal : d.processo.replace(/ \d{7}-[\d.]+$/, ""));
 const cita = (id, curta) => { const d = porId.get(id); return d ? `<a class="cita" data-uid="${esc(id)}" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(processoBr(curta ? curto(d) : d.processo))}, <span>${dataBr(d.julgado)}</span></a>` : ""; };
 const comCitas = (t) => esc(t).replace(CITAS, (_, g) => ` (${[...g.matchAll(/\[([^\]]+)\]/g)].map((m) => cita(m[1], true)).filter(Boolean).join("; ")})`).replace(/\)(?=[A-ZÀ-Úa-zà-ú])/g, ") ");
@@ -52,7 +56,7 @@ function desenharTribunais() {
   const h = quadroTribunais(T, comCitas); $("tribunais").hidden = $("irTribunais").hidden = !h; $("tribunais").innerHTML = h;
   // primeiro o que o STF e o STJ já fixaram, depois como cada tribunal aplica
   if (h && varios()) { $("tudo").classList.add("varios"); $("tribunais").before($("oficial")); $("irTribunais").before($("partes").querySelector('[href="#oficial"]')); }
-  $("irTribunais").textContent = varios() ? "Tribunais" : [...T.dim.tribunal].sort((a) => (a === "STJ" ? -1 : 1)).join(" e ");
+  $("irTribunais").textContent = varios() ? "Tribunais" : juntos();
 }
 $("tribunais").addEventListener("click", (e) => {
   const b = e.target.closest("[data-tribunal]"); if (!b) return;
@@ -75,9 +79,9 @@ function desenharNumeros() {
   $("ativos").innerHTML = [...est.recortes].map((i) => [`data-r="${i}"`, T.recortes[i]]).concat(est.tribunal ? [[`data-t="${est.tribunal}"`, est.tribunal]] : [], est.quem === null ? [] : [[`data-q="${est.quem}"`, nomeQuem(est.quem)]], est.ano ? [[`data-ano="${est.ano}"`, est.ano]] : [], est.resultado ? [[`data-resultado="${est.resultado}"`, RESULTADOS[est.resultado].nome]] : []).map(([a, n]) => `<button type="button" ${a} aria-label="Retirar filtro ${esc(n)}">${esc(n)} ✕</button>`).join("");
 }
 function desenharFiltros() {
-  $("tribunal").innerHTML = `<option value="">${T.dim.tribunal.length > 1 ? "Todos" : `${esc(T.dim.tribunal[0])} (único na base)`}</option>` + (T.dim.tribunal.length > 1 ? T.dim.tribunal.map((t) => `<option>${esc(t)}</option>`).join("") : "");
-  const cont = new Map(), tri = est.tribunal ? T.dim.tribunal.indexOf(est.tribunal) : -1;
-  for (const [t, o, , , , , n] of T.cubo) if (tri < 0 || t === tri) cont.set(o, (cont.get(o) ?? 0) + n);
+  $("tribunal").innerHTML = `<option value="">${principais().length < T.dim.tribunal.length ? juntos() : T.dim.tribunal.length > 1 ? "Todos" : `${esc(T.dim.tribunal[0])} (único na base)`}</option>` + (T.dim.tribunal.length > 1 ? T.dim.tribunal.map((t) => `<option>${esc(t)}</option>`).join("") : "");
+  const cont = new Map(), dentro = T.dim.tribunal.map(vale);
+  for (const [t, o, , , , , n] of T.cubo) if (dentro[t]) cont.set(o, (cont.get(o) ?? 0) + n);
   $("orgao").innerHTML = `<option value="">Todos</option>` + [...cont].sort((a, b) => b[1] - a[1]).map(([o, n]) => `<option value="${esc(T.dim.orgao[o])}">${esc(T.dim.orgao[o])} (${num(n)})</option>`).join("");
   $("tribunal").value = est.tribunal; $("orgao").value = est.orgao;
 }
@@ -99,7 +103,7 @@ const item = (d) => itemAcordao(d, marcasDe(d), d.uid, { nota: notaDe(d) });
 function desenharLista(zerar = true) {
   if (zerar) {
     const masc = [...est.recortes].reduce((m, i) => m | (1 << i), 0);
-    visiveis = T.docs.filter((d) => (!est.tribunal || d.tribunal === est.tribunal) && (!est.orgao || d.orgao === est.orgao) && (est.quem === null || d.quem === est.quem) && (!est.ano || d.julgado.startsWith(est.ano)) && (!est.resultado || d.resultado === est.resultado) && (d.m & masc) === masc);
+    visiveis = T.docs.filter((d) => vale(d.tribunal) && (!est.orgao || d.orgao === est.orgao) && (est.quem === null || d.quem === est.quem) && (!est.ano || d.julgado.startsWith(est.ano)) && (!est.resultado || d.resultado === est.resultado) && (d.m & masc) === masc);
     if (est.ordem === "recentes") visiveis = [...visiveis].sort((a, b) => (a.julgado < b.julgado ? 1 : -1));
     mostrados = 0; $("lista").replaceChildren();
     const u = new URLSearchParams({ q: T.pesquisa }); for (const [k, v] of Object.entries(T.filtros)) for (const x of v) u.append(k, x);

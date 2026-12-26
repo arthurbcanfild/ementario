@@ -89,6 +89,13 @@ test("comparação com três tribunais ou mais: uma linha para cada, STJ primeir
   assert.ok(h.startsWith("O que cada tribunal decide") && h.includes("Aplicam a mesma regra") && h.indexOf("Diz isto.") < h.indexOf("TRF2") && h.indexOf("TRF2") < h.indexOf("Diz aquilo."));
   assert.ok(h.includes("poucos casos") && h.includes("40% aceitos") && h.includes("Ainda sem resumo deste tribunal") && h.includes("Ver os 9 acórdãos do STJ"));
 });
+test("outros estados: STJ e TJSC seguem lado a lado, e os demais ficam guardados, cada um com os seus números", () => {
+  const linhas = [...CUBO.cubo, [2, 0, 0, 0, 0, 0, 30], [2, 0, 0, 1, 0, 0, 70]], dim = { ...CUBO.dim, tribunal: [...CUBO.dim.tribunal, "TJDFT"] };
+  const h = quadroTribunais({ dim, cubo: linhas }, String), t = semHtml(h), sem = semHtml(quadroTribunais(CUBO, String)), guardado = h.indexOf("outros-estados");
+  assert.ok(t.startsWith("STJ e TJSC lado a lado") && t.includes("Ver outros estados: TJDFT") && t.includes("70% aceitos") && t.includes("Ainda sem resumo deste tribunal"));
+  assert.ok(guardado > h.lastIndexOf('class="tribunal"') && h.indexOf("Tribunal de Justiça do Distrito Federal") > guardado); assert.ok(t.startsWith(sem.slice(0, sem.indexOf("O percentual mostra")).trimEnd()));
+  assert.ok(semHtml(quadroTribunais({ dim, cubo: linhas, semComparacao: "É da Justiça Federal." }, String)).includes("Por isso não há comparação.Ver outros estados: TJDFT"));
+});
 test("filtro dos temas em que os tribunais diferem", () => {
   const T = [["a", "igual"], ["b", "parte"], ["c", "diferente"], ["d", null]].map(([slug, relacao]) => ({ slug, relacao, titulo: slug, pergunta: "", area: "x" }));
   assert.deepEqual(filtrarTemas(T, { dif: true }).map((t) => t.slug), ["b", "c"]); assert.equal(filtrarTemas(T, {}).length, 4);

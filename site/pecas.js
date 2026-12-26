@@ -1,6 +1,6 @@
 // Peças usadas na pesquisa e nas páginas de entendimento.
 import { RESULTADOS } from "./config.js";
-import { num, dataBr, esc, processoBr, citacao, soEmenta, emSegredo } from "./formatar.js";
+import { num, dataBr, esc, processoBr, citacao, quando, soEmenta, emSegredo } from "./formatar.js";
 export const $ = (id) => document.getElementById(id);
 
 let relogio;
@@ -163,7 +163,7 @@ export function itemAcordao(d, marcas, i, { nota = "", tam = 340 } = {}) {
   const [a, b] = melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado], cortada = a > 0 || b < d.ementa.length, curta = d.decisao && d.decisao.length <= 90;
   return `<li data-i="${i}"><p class="desfecho"><span class="tarja" style="background:${R.cor};color:${R.texto}">${R.nome}</span>${curta ? `<span>${esc(d.decisao)}</span>` : ""}</p>
       <h3>${esc(d.tribunal)}, ${esc(processoBr(d.processo))}</h3>
-      <p class="dados">${esc(d.orgao)}, relator(a) ${esc(d.relator)}. Julgado em ${dataBr(d.julgado)}. ${esc(d.materia)}.</p>${nota}
+      <p class="dados">${esc(d.orgao)}, relator(a) ${esc(d.relator)}. ${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc(d.materia)}.</p>${nota}
       <div class="ementa">${a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${b < d.ementa.length ? " …" : ""}</div>
       ${cortada ? `<button class="ler" type="button" data-a="inteira" aria-expanded="false">Ler ementa inteira</button>` : ""}${d.decisao && !curta ? `<p class="decidiu">Decisão: ${esc(d.decisao)}.</p>` : ""}
       <div class="atos"><button type="button" data-a="citar">Copiar citação</button><button type="button" data-a="ementa">Copiar ementa</button><a href="${esc(d.link)}" target="_blank" rel="noopener">${soEmenta(d) ? "Pesquisar" : "Abrir"} no ${esc(d.tribunal)}</a></div>${soEmenta(d) ? `<p class="nota">${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}</li>`;

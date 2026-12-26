@@ -9,12 +9,13 @@ import { Buscador } from "../site/nucleo/busca.js";
 import { semAcento, fimDoTitulo } from "../site/nucleo/texto.js";
 import { fonteLocal } from "./fonte_local.mjs";
 import { emSegredo } from "../site/formatar.js";
+import { outroEstado } from "../site/config.js";
 import { quemCriminal, quemCivel } from "./quem.mjs";
 
 const PUB = process.env.INDICE ?? "dados/publicar", SAIDA = path.join(PUB, "entendimentos");
-// Tribunais do tema: estes dois, ou a lista "tribunais" dele em temas.json. "TRF" vale por todos os TRFs, os de hoje e os que entrarem.
-const PADRAO = ["STJ", "TJSC"];
-export const doTema = (tema, siglas) => siglas.filter((s) => (tema.tribunais ?? PADRAO).some((t) => t === s || (t === "TRF" && s.startsWith("TRF"))));
+// Tribunais do tema: estes, ou a lista "tribunais" dele em temas.json. "TJ" vale por todos os estaduais e "TRF", por todos os TRFs, os de hoje e os que entrarem.
+const PADRAO = ["STJ", "TJ"], GRUPOS = ["TJ", "TRF"];
+export const doTema = (tema, siglas) => siglas.filter((s) => (tema.tribunais ?? PADRAO).some((t) => t === s || (GRUPOS.includes(t) && s.startsWith(t))));
 const RECENTES = 20, POR_RECORTE = 5, PENAL = new Set(["Criminal", "Execução penal"]);
 const ler = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const limpo = (s) => semAcento(s).replace(/\s+/g, " ");
@@ -24,6 +25,8 @@ const re = (s) => (s ? new RegExp(s) : null);
 const deFora = (x) => [...new Set((x.partes ?? []).map((p) => p.onde).filter(Boolean))];
 // Muda quando muda o que o tema procura ou recorta: contas feitas com a regra antiga não se juntam às novas.
 export const regraDoTema = (x) => crypto.createHash("sha1").update(JSON.stringify([x.pesquisa, x.tambem, x.filtros, x.noTitulo, x.noTexto, x.foraDoTitulo, x.recortes, x.partes, x.habeas, x.penal])).digest("hex").slice(0, 12);
+// Tema que vive dos tribunais de fora (o BPC, dos TRFs): sem nenhum deles, a página enganaria. Outro estado que falte só fica de fora do quadro.
+export const incompleto = (faltou, partes) => !partes.length && faltou.some((t) => !outroEstado(t));
 // As partes do tema calculadas nos repositórios de dados. O que faltar é avisado e fica de fora até eles publicarem de novo.
 export async function partesDeFora(cob, tema, pegar = fetch) {
   const partes = [], faltou = [], donos = cob.tribunais.filter((x) => doTema(tema, [x.sigla]).length);
@@ -141,20 +144,20 @@ export function contarParte(docs, tema, n, { recentes: novos = RECENTES, porReco
   // cada tribunal aparece na lista, mesmo que seus acórdãos sejam mais antigos que os do STJ
   if (tribunais.length > 1 || novos < RECENTES) for (const t of tribunais) { por(unicos.filter((d) => d.tribunal === t).slice(0, 12)); por(recentes.filter((d) => d.tribunal === t).slice(0, 6)); }
   tema.recortes.forEach((_, i) => { const l = unicos.filter((d) => d.mascara & (1 << i)); por(l.slice(0, porRecorte)); por([...l].sort((a, c) => (a.julgado < c.julgado ? 1 : -1)).slice(0, porRecorte)); });
-  const ordem = new Map(docs.map((d, i) => [d.uid, i])), datas = docs.map((d) => d.julgado).sort();
+  const ordem = new Map(docs.map((d, i) => [d.uid, i])), daBase = docs.filter((d) => !outroEstado(d.tribunal)), datas = (daBase.length ? daBase : docs).map((d) => d.julgado).sort();
   return { total: docs.length, de: datas[0], ate: datas.at(-1), linhas: [...linhas].map(([k, v]) => [...JSON.parse(k), v]),
-    docs: [...sel.values()].sort((a, c) => ordem.get(a.uid) - ordem.get(c.uid)).map((d) => ({ uid: d.uid, tribunal: d.tribunal, processo: d.processo, orgao: d.orgao, relator: d.relator, julgado: d.julgado, publicado: d.publicado, materia: d.materia, resultado: d.resultado, decisao: d.decisao, ementa: d.ementa, link: d.link, quem: d.quem ?? "", m: d.mascara, nota: d.nota && { texto: d.nota.nota, lado: d.nota.lado, trecho: d.nota.trecho } })) };
+    docs: [...sel.values()].sort((a, c) => ordem.get(a.uid) - ordem.get(c.uid)).map((d) => ({ uid: d.uid, tribunal: d.tribunal, processo: d.processo, orgao: d.orgao, relator: d.relator, julgado: d.julgado, publicado: d.publicado, ...(d.soPublicacao && { soPublicacao: true }), materia: d.materia, resultado: d.resultado, decisao: d.decisao, ementa: d.ementa, link: d.link, quem: d.quem ?? "", m: d.mascara, nota: d.nota && { texto: d.nota.nota, lado: d.nota.lado, trecho: d.nota.trecho } })) };
 }
-// Junta o que foi contado aqui e nos repositórios de dados. Na lista, um acórdão de cada parte por vez, na ordem de cada uma.
+// Junta o que foi contado aqui e nos repositórios de dados. Total e placar são do STJ e do estado de base; os outros estados ficam só no cubo. Na lista, um acórdão de cada parte por vez, na ordem de cada uma.
 export function juntarPartes(partes) {
-  const cheias = partes.filter((p) => p.total), dim = { tribunal: [], orgao: [], ano: [], resultado: [], quem: [] }, cubo = [], placar = {}, contas = {}, docs = [];
+  const cheias = partes.filter((p) => p.total), daBase = cheias.filter((p) => p.linhas.some(([t]) => !outroEstado(t))), dim = { tribunal: [], orgao: [], ano: [], resultado: [], quem: [] }, cubo = [], placar = {}, contas = {}, docs = [];
   const ix = (k, v) => { const i = dim[k].indexOf(v); return i < 0 ? dim[k].push(v) - 1 : i; };
   for (const p of cheias) for (const [t, o, a, x, q, m, n] of p.linhas) {
-    cubo.push([ix("tribunal", t), ix("orgao", o), ix("ano", a), ix("resultado", x), ix("quem", q), m, n]);
+    cubo.push([ix("tribunal", t), ix("orgao", o), ix("ano", a), ix("resultado", x), ix("quem", q), m, n]); if (outroEstado(t)) continue;
     placar[x] = (placar[x] ?? 0) + n; const c = (contas[q || "não identificado"] ??= { total: 0, negou: 0 }); c.total += n; if (x === "negou") c.negou += n;
   }
   for (let i = 0; cheias.some((p) => i < p.docs.length); i++) for (const p of cheias) if (p.docs[i]) docs.push(p.docs[i]);
-  return { total: cheias.reduce((s, p) => s + p.total, 0), de: cheias.map((p) => p.de).sort()[0], ate: cheias.map((p) => p.ate).sort().at(-1), dim, cubo, placar, contas, docs };
+  return { total: Object.values(placar).reduce((s, n) => s + n, 0), de: daBase.map((p) => p.de).sort()[0], ate: daBase.map((p) => p.ate).sort().at(-1), dim, cubo, placar, contas, docs };
 }
 
 async function principal() {
@@ -180,8 +183,7 @@ async function principal() {
   for (const tema of temas) {
     if (args.length && !args.includes(tema.slug)) continue;
     const n = notasDe(tema), { docs, consulta } = await acharTema(b, tema, n?.notas), { partes, faltou } = await partesDeFora(cob, tema);
-    // tema que vive dos tribunais de fora: sem nenhum deles, a página enganaria
-    if (faltou.length && !partes.length) { console.log(`${tema.slug}: fora do site até ${faltou.join(" e ")} publicar a parte dele`); continue; }
+    if (incompleto(faltou, partes)) { console.log(`${tema.slug}: fora do site até ${faltou.join(" e ")} publicar a parte dele`); continue; }
     const mudou = mudancas(n?.retrato, docs, tema, prec, partes); if (mudou.length) avisos.push(`${tema.titulo}: ${mudou.join("; ")}`);
     const J = juntarPartes([contarParte(docs, tema, n), ...partes]), { contas } = J, sabe = J.total - (contas["não identificado"]?.total ?? 0), quemPoucos = sabe < J.total / 3, quem = {};
     if (!quemPoucos) for (const [k, v] of Object.entries(contas)) if (k !== "não identificado") quem[k] = v;

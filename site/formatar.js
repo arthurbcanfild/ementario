@@ -6,9 +6,11 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.char
 export const processoBr = (p) => p.replace(/ (\d{4,8})$/, (_, n) => " " + Number(n).toLocaleString("pt-BR"));
 const RELATOR = { STJ: "Rel. Min.", STF: "Rel. Min.", TST: "Rel. Min.", TJSC: "Rel. Des.", TJDFT: "Rel. Des.", TJPR: "Rel. Des.", TRF2: "Rel. Des. Fed.", TRF4: "Rel. Des. Fed.", TRF6: "Rel. Des. Fed." };
 
+// quando o tribunal só informa a publicação, `julgado` traz essa data (para ordem e filtro) e `soPublicacao` avisa
+export const quando = (d) => `${d.soPublicacao ? "publicado" : "julgado"} em ${dataBr(d.julgado)}`;
 export function citacao(d) {
-  const partes = [d.tribunal, processoBr(d.processo), `${RELATOR[d.tribunal] ?? "Rel."} ${d.relator}`, d.orgao, `julgado em ${dataBr(d.julgado)}`];
-  if (d.publicado) partes.push(`publicado em ${dataBr(d.publicado)}`);
+  const partes = [d.tribunal, processoBr(d.processo), `${RELATOR[d.tribunal] ?? "Rel."} ${d.relator}`, d.orgao, quando(d)];
+  if (d.publicado && !d.soPublicacao) partes.push(`publicado em ${dataBr(d.publicado)}`);
   return `(${partes.join(", ")})`;
 }
 

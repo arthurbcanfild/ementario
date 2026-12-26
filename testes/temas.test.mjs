@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { quemCriminal, quemCivel } from "../indexador/quem.mjs";
-import { mudancas, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, regraDoTema, acharTema } from "../indexador/temas.mjs";
+import { mudancas, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, regraDoTema, acharTema } from "../indexador/temas.mjs";
 
 const temas = JSON.parse(fs.readFileSync("temas/temas.json"));
 
@@ -41,9 +41,9 @@ test("leitura mistura relevantes, aceitos e recentes, sem repetir", () => {
   const docs = Array.from({ length: 200 }, (_, i) => ({ uid: "u" + i, julgado: `20${20 + (i % 5)}-01-01`, resultado: i > 150 ? "aceitou" : "negou" })), l = escolherLeitura(docs, 50);
   assert.equal(new Set(l.map((x) => x.uid)).size, 50); assert.ok(l.filter((x) => x.resultado === "aceitou").length >= 5);
 });
-test("tribunais do tema: STJ e TJSC se nada for dito, e TRF vale por todos os TRFs", () => {
-  const todos = ["STF", "STJ", "TJSC", "TRF2", "TRF4", "TRF6", "TST"];
-  assert.deepEqual(doTema({}, todos), ["STJ", "TJSC"]); assert.deepEqual(doTema({ tribunais: ["STJ", "TRF"] }, todos), ["STJ", "TRF2", "TRF4", "TRF6"]);
+test("tribunais do tema: STJ e estaduais se nada for dito, e TRF vale por todos os TRFs", () => {
+  const todos = ["STF", "STJ", "TJSC", "TJDFT", "TRF2", "TRF4", "TRF6", "TST"];
+  assert.deepEqual(doTema({}, todos), ["STJ", "TJSC", "TJDFT"]); assert.deepEqual(doTema({ tribunais: ["STJ", "TRF"] }, todos), ["STJ", "TRF2", "TRF4", "TRF6"]);
 });
 test("partes do tema: juntar dá as mesmas contas de fazer tudo no mesmo lugar", () => {
   const tema = { recortes: [{ nome: "a", regra: "a" }] }, quem = ["autor", "reu", null], res = ["negou", "aceitou", "em_parte"];
@@ -53,6 +53,18 @@ test("partes do tema: juntar dá as mesmas contas de fazer tudo no mesmo lugar",
   const linhas = (J) => J.cubo.map(([t, o, a, x, q, m, c]) => [J.dim.tribunal[t], J.dim.orgao[o], J.dim.ano[a], J.dim.resultado[x], J.dim.quem[q], m, c].join("|")).sort();
   assert.deepEqual(linhas(partes), linhas(junto)); assert.deepEqual([partes.total, partes.de, partes.ate, partes.placar, partes.contas], [junto.total, junto.de, junto.ate, junto.placar, junto.contas]);
   assert.equal(partes.docs.find((d) => d.uid === "TRF6-50").nota.lado, "favor"); assert.deepEqual(partes.docs.slice(0, 3).map((d) => d.tribunal), ["STJ", "TRF2", "TRF6"]);
+});
+test("outros estados: ficam no cubo e na lista, mas não mudam total, datas nem placar do tema", () => {
+  const tema = { recortes: [] }, d = (t, i, r, j) => ({ uid: `${t}-${i}`, tribunal: t, orgao: "o", julgado: j, resultado: r, quem: "autor", mascara: 0, ementa: "x" });
+  const base = () => [d("STJ", 1, "negou", "2024-02-01"), d("TJSC", 1, "aceitou", "2025-03-01")], fora = () => [d("TJDFT", 1, "aceitou", "2021-01-01"), d("TJDFT", 2, "aceitou", "2026-12-01")];
+  const so = juntarPartes([contarParte(base(), tema, null)]), longe = juntarPartes([contarParte(base(), tema, null), contarParte(fora(), tema, null)]), perto = juntarPartes([contarParte([...fora(), ...base()], tema, null)]);
+  for (const J of [longe, perto]) {
+    assert.deepEqual([J.total, J.de, J.ate, J.placar, J.contas], [so.total, so.de, so.ate, so.placar, so.contas]);
+    assert.equal(J.cubo.filter((c) => J.dim.tribunal[c[0]] === "TJDFT").reduce((s, c) => s + c[6], 0), 2); assert.equal(J.docs.filter((x) => x.tribunal === "TJDFT").length, 2);
+  }
+});
+test("outro estado que falte não tira o tema do site; faltando todos os TRFs do BPC, tira", () => {
+  assert.equal(incompleto(["TJDFT", "TJPR"], []), false); assert.equal(incompleto(["TRF2", "TRF6"], []), true); assert.equal(incompleto(["TRF2"], [{}]), false); assert.equal(incompleto([], []), false);
 });
 test("partes do tema: sem a parte, ou com a regra antiga, o tribunal fica de fora e o site segue", async () => {
   const tema = { slug: "x", tribunais: ["STJ", "TRF"], recortes: [] }, cob = { tribunais: [{ sigla: "STJ", partes: [{}] }, { sigla: "TRF2", partes: [{ onde: "a/" }] }, { sigla: "TRF4", partes: [{ onde: "b/" }, { onde: "c/" }] }] }, pedidos = [];
