@@ -17,9 +17,11 @@ export function sugerir(texto, temas) {
   };
 }
 // Filtro da página de Temas: por área e pelo que a pessoa digita. Acha pelo título, pela pergunta, pelos recortes e por outros nomes do assunto.
-export function filtrarTemas(temas, { texto = "", dif = false } = {}) {
+// `estado`: o que a pessoa escolheu no lugar do de base; aí a diferença é dele com o de base
+export const difere = (t, estado = "") => ["parte", "diferente"].includes(estado ? t.estados?.[estado] : t.relacao);
+export function filtrarTemas(temas, { texto = "", dif = false, estado = "" } = {}) {
   const ps = palavras(texto).filter((x) => !VAZIAS.has(x)).map((x) => (x.length > 4 ? x.replace(/s$/, "") : x));
-  return temas.filter((t) => (!dif || ["parte", "diferente"].includes(t.relacao)) && (!ps.length || casa(ps, palavras(`${t.titulo} ${t.pergunta} ${t.pesquisa ?? ""} ${t.area} ${t.busca ?? ""}`))));
+  return temas.filter((t) => (!dif || difere(t, estado)) && (!ps.length || casa(ps, palavras(`${t.titulo} ${t.pergunta} ${t.pesquisa ?? ""} ${t.area} ${t.busca ?? ""}`))));
 }
 // Tema pronto sobre o que foi pesquisado, se houver. Todas as palavras precisam estar no tema; uma palavra só serve se apontar para um tema único.
 export const temaDaPesquisa = (q, temas) => {

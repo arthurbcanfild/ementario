@@ -14,6 +14,7 @@
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="formatar.js">
 <link rel="modulepreload" href="sugestoes.js">
+<link rel="modulepreload" href="comparar.js">
 <link rel="modulepreload" href="nucleo/texto.js">
 <link rel="modulepreload" href="nucleo/busca.js">
 <link rel="modulepreload" href="nucleo/quem.js">
@@ -27,7 +28,8 @@
     <h1>Temas prontos</h1>
     <form id="filtro" role="search" hidden>
       <div class="caixa"><input id="f" type="search" enterkeyhint="done" autocomplete="off" aria-label="Procurar um tema" aria-controls="temas" placeholder="Procurar tema: pensão, pix…"></div>
-      <label class="so-diferem" id="caixaDif" hidden><input type="checkbox" id="dif"> Só onde STJ e TJSC diferem</label>
+      <div class="opcoes-temas"><label class="do-estado" id="caixaEstado" hidden>Comparar o STJ com <select id="estado"></select></label>
+      <label class="so-diferem" id="caixaDif" hidden><input type="checkbox" id="dif"> <span id="nomeDif">Só onde STJ e TJSC diferem</span></label></div>
     </form>
   </div></div>
 </header>

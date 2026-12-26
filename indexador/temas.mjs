@@ -238,11 +238,12 @@ async function principal() {
     const J = juntarPartes([contarParte(docs, tema, n), ...partes]), { contas } = J, sabe = J.total - (contas["não identificado"]?.total ?? 0), quemPoucos = sabe < J.total / 3, quem = {};
     if (!quemPoucos) for (const [k, v] of Object.entries(contas)) if (k !== "não identificado") quem[k] = v;
     const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, assuntos: tema.recortes.map((x) => x.nome), pesquisa: tema.pesquisa, total: J.total, de: J.de, ate: J.ate, resumo: !!n, placar: J.placar, nomes: tema.nomes ?? null, leis: tema.leis ?? [], relacao: n?.resumo.tribunais?.relacao ?? null };
+    const texto = n ? textoDaPagina(n, J.dim.tribunal) : null, estados = Object.fromEntries(Object.entries(texto?.estados ?? {}).map(([s, e]) => [s, e.relacao]));
     const tam = gravar(tema.slug, { ...base, filtros: tema.filtros ?? {}, atualizado: cob.tribunais.map((t) => t.atualizado).sort().at(-1),
       avisos: cob.tribunais.filter((t) => t.aviso && J.dim.tribunal.includes(t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, semComparacao: tema.semComparacao ?? null, quemPoucos, recortes: tema.recortes.map((x) => x.nome), dim: J.dim, cubo: J.cubo,
-      precedentes: precedentesDoTema(tema, prec), precedentesEm: soTST(tema) ? prec.sumulasTST : prec.atualizado, consulta: consulta ?? partes[0]?.consulta, texto: n ? textoDaPagina(n, J.dim.tribunal) : null, mudou: novidades(n?.retrato, tema, prec), docs: J.docs });
+      precedentes: precedentesDoTema(tema, prec), precedentesEm: soTST(tema) ? prec.sumulasTST : prec.atualizado, consulta: consulta ?? partes[0]?.consulta, texto, mudou: novidades(n?.retrato, tema, prec), docs: J.docs });
     teses.push({ slug: tema.slug, precedentes: precedentesDoTema(tema, prec) });
-    indice.push({ ...base, tribunais: J.dim.tribunal, quem, busca: `${tema.apelidos ?? ""}, ${tema.recortes.map((x) => x.nome).join(", ")}` });
+    indice.push({ ...base, tribunais: J.dim.tribunal, estados, quem, busca: `${tema.apelidos ?? ""}, ${tema.recortes.map((x) => x.nome).join(", ")}` });
     console.log(`${tema.slug}: ${J.total} acórdãos | ${Object.entries(contas).map(([k, v]) => `${k} ${v.total}`).join(", ")} | recortes ${tema.recortes.map((_, i) => J.cubo.reduce((s, c) => s + (c[5] & (1 << i) ? c[6] : 0), 0))} | ${tam}`);
   }
   if (!args.length) fs.writeFileSync(path.join(SAIDA, "indice.json"), JSON.stringify({ temas: indice })), fs.writeFileSync(path.join(SAIDA, "teses.json"), JSON.stringify({ teses: tesesFixadas(teses) }));
