@@ -1,5 +1,5 @@
-// Ajustes do site. `contato` aparece na página de remoção: preencher antes de publicar.
-export const CONFIG = { nome: "Ementário", dados: "dados/", contato: "deckbox27@gmail.com" };
+// Ajustes do site. `contato` aparece na página de remoção: preencher antes de publicar. `endereco` é o do site no ar, usado nos links de compartilhar.
+export const CONFIG = { nome: "Ementário", endereco: "https://arthurbcanfild.github.io/projeto-jurisprudencia/", dados: "dados/", contato: "deckbox27@gmail.com" };
 export const RESULTADOS = {
   negou: { nome: "Negou", placar: ["negou o recurso ou pedido", "negaram o recurso ou pedido"], cor: "var(--r-negou)", texto: "#fff" },
   nao_conheceu: { nome: "Não conheceu", placar: ["nem analisou o mérito (não conheceu)", "nem analisaram o mérito (não conheceram)"], cor: "var(--r-nc)", texto: "var(--tinta)" },

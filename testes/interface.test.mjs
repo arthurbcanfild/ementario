@@ -146,3 +146,11 @@ test("cada página avisa o navegador de todos os módulos que usa, para carregar
     assert.deepEqual([...html.matchAll(/rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]).sort(), [...usados(raiz)].sort(), p);
   }
 });
+
+test("cartão do link: cada tema tem endereço, título e pergunta próprios, sem deixar o HTML quebrar", async () => {
+  const { comCartao, paginaDoTema } = await import("../indexador/paginas.mjs"), modelo = fs.readFileSync("site/tema.html", "utf8");
+  const h = comCartao(paginaDoTema(modelo, { slug: "guarda", titulo: 'Guarda & "visitas"', pergunta: "Vale $1 <ou> não?" }), "tema-guarda.html");
+  assert.match(h, /<html lang="pt-BR" data-tema="guarda">/); assert.match(h, /<title>Guarda &#38; &#34;visitas&#34; \| Ementário<\/title>/);
+  assert.match(h, /og:title" content="Guarda &#38; &#34;visitas&#34;"/); assert.match(h, /og:description" content="Vale \$1 &#60;ou&#62; não\?/); assert.match(h, /og:url" content="https:\/\/[^"]+\/tema-guarda\.html"/);
+  assert.equal(h.match(/<\/head>/g).length, 1); assert.match(comCartao(fs.readFileSync("site/index.html", "utf8"), "index.html"), /og:url" content="https:\/\/[^"]+\/projeto-jurisprudencia\/"/);
+});
