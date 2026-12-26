@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 15  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
+ESCONDE = 16  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -295,7 +295,7 @@ _JULGADORES = {sem_acento(n).lower() for n in (
     "Roberto Barroso", "Luís Roberto Barroso", "Gilmar Mendes", "Edson Fachin", "Luiz Edson Fachin", "Ricardo Lewandowski",
     "André Mendonça", "Flávio Dino", "Alexandre de Moraes", "Cármen Lúcia", "Luiz Fux", "Joaquim Barbosa", "Celso de Mello",
     "Marco Aurélio", "Marco Aurélio Mello", "Dias Toffoli", "Nunes Marques", "Cristiano Zanin", "Rosa Weber", "Teori Zavascki",
-    "Cezar Peluso", "Ellen Gracie", "Ayres Britto", "Eros Grau", "Sepúlveda Pertence", "Helio Tornaghi")}
+    "Diva Malerbi", "Enrico Tullio Liebman", "Nídia Corrêa Lima", "Cezar Peluso", "Ellen Gracie", "Ayres Britto", "Eros Grau", "Sepúlveda Pertence", "Helio Tornaghi")}
 
 
 def registrar_julgadores(nomes):
@@ -402,7 +402,7 @@ def _esconder_por_prenome(t):
                 ult = fim
             continue
         nome = sem_acento(t[m.start():fim]).lower()
-        if _ANTES_MANTER.search(antes) or _ANTES_JULGADOR.search(antes) or _ANTES_CITADO.search(antes) and not t[m.start():fim].isupper() or nome.startswith("maria da penha") or nome.startswith("carolina dieckmann"):
+        if _ANTES_MANTER.search(antes) or _ANTES_JULGADOR.search(antes) or _ANTES_CITADO.search(antes) and not t[m.start():fim].isupper() or nome.startswith(("maria da penha", "carolina dieckmann", "john deere")):
             continue
         if any(nome.startswith(j) or j.startswith(nome) or j.endswith(" " + nome) for j in _JULGADORES):
             continue
@@ -522,7 +522,7 @@ def _esconder_livres(t):
         p = [x for x in sem_acento(nome).lower().split() if x not in ("da", "de", "do", "das", "dos")]
         if len(p) < 2 or p[0] in _LIVRE_COMECO or not (p[0] in _PRENOMES or p[-1] in _SOBRENOMES or p[0] not in _COMUNS and len(set(p[1:]) & _SOBRENOMES)):
             return m[0]
-        if p[:2] == ["marco", "legal"] or _NAO_NOME.search(nome) or _LUGAR.search(nome) or sem_acento(nome).lower() in _JULGADORES or _LIVRE_EMPRESA.match(m.string[m.start(2) + len(nome):]):
+        if p[:2] == ["marco", "legal"] or _NAO_NOME.search(nome) or _LUGAR.search(nome) or sem_acento(nome).lower() in _JULGADORES or set(p) & _MARCAS or _LIVRE_EMPRESA.match(m.string[m.start(2) + len(nome):]):
             return m[0]
         if m[1] in ("da ", "de ", "do ", "das ", "dos ") and _LIVRE_MEIO.search(antes):  # "Hélio do Valle Pereira": é o meio de um nome
             return m[0]
@@ -645,7 +645,7 @@ _RECORRENTE_VERBO = re.compile(r"(?<![\wÀ-ÿ])((?i:condenou|condenar|absolveu|a
 _CRIME = re.compile(r"(?i)\b(?:penal|penas?|crimes?|crimina(?:l|is)|den[úu]ncia|delitos?|tr[áa]fico|r[ée]u preso|corr[ée]us?)\b")
 _SO_CRIME = re.compile(r"(?i)(?:corr[ée]us?|corr[ée]|acusad[oa]s?|sentenciad[oa]s?|denunciad[oa]s?|condenad[oa]s?|r[ée]us?) $")
 _RAMO = re.compile(r"(?i)[^.;]{0,45}?(?:&|\bltda|\beireli|\bcia\b|\bs\.? ?/?a\b|\bepp\b|\bspe\b|\b(?:com[ée]rci|ind[úu]stri|cooperativ|transport|engenhari|constru|servi[çc]os|associa[çc]|funda[çc]|institut|sociedade|advogados|advocacia|empreendiment|distribuidor|administra(?:dora|[çc][ãa]o de)|segur(?:os|adora)|banco|unibanco|bank|incorpora|fundo|consultoria|participa[çc][õo]es|alimentos|energ|centrais|hospital|cl[íi]nica|centro|usina|via[çc][ãa]o|minera[çc]|confedera|sindicato|multimarcas|tecnologia|telecom|internet|brasil|empresa|companhia|editora|assessoria|cr[ée]dito|imobili[áa]ri|agropecu[áa]ri|loca[çc][ãa]o|franchis|qu[íi]mic|farmac|residencial|condom[íi]nio|limitada))| ?[-–(] ?[A-ZÀ-Ü]")
-_MARCAS = set("""qualicorp unimed mpdft mpsc mpf itau terracap neoenergia detran bradesco pasep amil novacap inas previ ceam facebook geap cebraspe uber caixa caesb allcare santander
+_MARCAS = set("""deere sanepar copel clinipam amil samae raizen econorte microsoft bytedance tiktok nubank unipar cohapar paranaprevidencia parana hammer qualicorp unimed mpdft mpsc mpf itau terracap neoenergia detran bradesco pasep amil novacap inas previ ceam facebook geap cebraspe uber caixa caesb allcare santander
 inss pagseguro aymore jari fgts azul iprev multimarcas picpay decolar funcef facta mastercard latam mapfre igesdf iges stellantis cassi cardif notre serasa booking gotogate quallity codhab amazon petrobras
 petros hapvida premiere samedil aerovias premium direcional crefisa samsung brasilseg ebac fundefe allianz ibram stone yamaha servix pjbank expedia sistel avianca unity ecad eventim generali urbanizadora
 google itaucard fidc mercadolivre delta ibfc funger renault hyundai porsche americanas anhanguera ticketmaster agibank assefaz equatorial shineray pirelli sabemi mondelez globalbev ipanema eletrobras infraero
@@ -709,6 +709,10 @@ def _esconder_recorrente(t):
     return t
 
 
+# o sobrenome que ficou para trás: "[nome omitido] FERREIRA JUNIOR", de "MARCELO DIAS FERREIRA JUNIOR"
+_SOBRENOME_SOLTO = re.compile(r"(?i)(?<=\[nome omitido\])(?: (?:d[aeo]s? )?(?:" + "|".join(sorted(_SOBRENOMES, key=len, reverse=True)) + r")\b)+(?: (?:j[uú]nior|filho|neto|sobrinho)\b)?")
+
+
 def esconder_pessoas(texto):
     """Troca nomes de partes por [nome omitido] e apaga documentos e contatos."""
     if not texto:
@@ -746,6 +750,7 @@ def esconder_pessoas(texto):
     t = _SOBRA_ANTES.sub(lambda m: m.group(0) if _NAO_NOME.search(m.group(2)) else m.group(1) + "[nome omitido]", t)
     t = _esconder_iniciais(_esconder_livres(_esconder_soltos(_esconder_recorrente(t))))
     t = _SOBROU.sub(lambda m: "[nome omitido]" if sem_acento(m[2]).lower() in _SOBRENOMES or _raro(m[2]) and sem_acento(m[2]).lower() not in _SOBROU_FICA | _MARCAS else m[0], t)
+    t = _SOBRENOME_SOLTO.sub(lambda m: "" if m[0].split()[-1][0].isupper() else m[0], t)
     t = _OAB.sub(r"\1[número omitido]", _PLACA.sub("[dado omitido]", _esconder_sobras(t)))
     return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t)
 
@@ -782,6 +787,10 @@ _S_LISTA_DEPOIS = re.compile(r"(\[nome omitido\](?:, e| [eE]|,|/) ?)([A-ZÀ-Ü][
 _S_NO_MEIO = re.compile(r"(?<=[a-zà-ÿ,:] )[A-ZÀ-Ü][a-zà-ÿ]{2,}(?![\wÀ-ÿ]|(?: d[aeo]s?)? [A-ZÀ-Ü]|-[A-ZÀ-Ü]|/[A-ZÀ-Ü0-9])")
 _S_PAPEL = re.compile(r"(?<![\wÀ-ÿ])((?:v[íi]tima|testemunha|informante|agente|policial(?: militar| civil| penal)?|menor|adolescente|crian[çc]a|infante|genitora?|filh[ao]|irm[ãa]o?|ti[ao]|sobrinh[ao]|av[óô]|vizinh[ao]|companheir[ao]|padrasto|madrasta"
                       r"|corr[ée]u?|acusad[ao]|denunciad[ao]|r[ée]u?|usu[áa]ri[ao] denominad[ao]|chamad[ao]|de nome|(?:inform|relat|diss|narr|confirm|declar|cont)(?:ou|e|aram|eram) que),? )(?!Todavia|Major|Sra?\b|Dra?\b)([A-ZÀ-Ü][a-zà-ÿ]{2,})(?![\wÀ-ÿ]|/[A-ZÀ-Ü0-9])")
+# nome incomum que só aparece ao lado do papel: "(RÉU JOELSO)", "RÉU ALEFF (APELO 2)", "1. APELANTE EROS.", "do paciente Ivalcir é justificada"
+_S_PARTE = r"(?:(?:COR)?R[ÉE]U|(?:COR)?R[ÉE]|V[ÍI]TIMA|OFENDID[OA]|APELANTE|APELAD[OA]|AGRAVANTE|AGRAVAD[OA]|RECORRENTE|RECORRID[OA]|EMBARGANTE|EMBARGAD[OA]|PACIENTE|ACUSAD[OA]|DENUNCIAD[OA]|SENTENCIAD[OA]|REQUERID[OA]|REQUERENTE|INVESTIGAD[OA]|ALIMENTAND[OA]|ALIMENTANTE|EXECUTAD[OA]|EXEQUENTE)"
+_S_PARTE_MAI = re.compile(r"(?:(\(" + _S_PARTE + r" (?:\d{1,2} )?)([A-ZÀ-Ý]{3,})(?=\))|((?<![\wÀ-ÿ])" + _S_PARTE + r" )([A-ZÀ-Ý]{3,})(?= \((?:APEL|REC|FATO|\d))|((?<!\d)\d{1,2}[.)] ?" + _S_PARTE + r" )([A-ZÀ-Ý]{3,})(?=[.:]))")
+_S_PARTE_MIN = re.compile(r"((?<![\wÀ-ÿ])[dopa]*[ao] (?:" + _S_PARTE.lower() + r") )([A-ZÀ-Ý][A-Za-zÀ-ÿ]{2,})(?=[,.;:)]| [a-zà-ÿ(])(?! (?:e|&) [A-Z]|[.]com)")
 _S_COMUM_ANTES = re.compile(r"(?<![\wÀ-ÿ])(?:[a-zà-ÿ][\wà-ÿ-]*|Já|Então|Depois|Ainda|\d[\d/]*)(?:\[?[),:]*)? $")
 _S_LUGAR = re.compile(r"Salvador|Noel|Max|Mar[çc]o|Abril|Mercedes|Santiago|Bento|Belmiro|Vit[óo]ria|Concei[çc][ãa]o|Aparecida|Get[úu]lio|Israel|Penha")
 _S_CITADO = re.compile(r"(?:[(“\"]|\b[Ii]n:? |\bCf\. ?|; )[A-ZÀ-Ü][A-Za-zÀ-ÿ]+(?: [A-ZÀ-Ü][A-Za-zÀ-ÿ]+)?, $|\bS[ãa]o $|\b(?:professor|autor|doutrinador|mestre)a? $")
@@ -794,7 +803,7 @@ _S_FICA = re.compile(r"[óo]dio|discursos?|poder(?:es)?|judici[áa]ri\w*|legisla
     r"|recogni[çc][ãa]o|visuogr\w*|(?:des)?informa[çc]\w*|corroer|extremistas?|populistas?|digita\w*|maci[çc]a|divulga[çc]\w*|quart[ée]\w*|generais|twitter|facebook|instagram|whatsapp|telegram|google|educa[çc]\w*|comarcas?|prefeituras?|vara|monitoramento|dispositivos"
     r"|c[íi]ve(?:l|is)|primeir[ao]|segund[ao]|terceir[ao]|quart[ao]|quint[ao]|sext[ao]|s[ée]tim[ao]|oitav[ao]|non[ao]|d[ée]cim[ao]|trma|circunscri[çc]\w*|portarias?|promotorias?|[óo]rf[ãa]os|sucess[õo]es|suscita(?:nte|d[oa])s?|bombeiros?|militares|pra[çc]as"
     r"|bras[íi]lia|taguatinga|samambaia|ceil[âa]ndia|[áa]guas|claras|guar[áa]|planaltina|sobradinho|gama|brazl[âa]ndia|parano[áa]|santa|catarina|porto|alegre|tj[a-z]{2,3}|stj|stf|toyota|fiat|honda|ford|chevrolet|volkswagen|corolla|civic|siena|corsa|classic"
-    r"|sisbajud|renajud|infojud|sniper|times|roman|acetato|ciproterona|fonoaudiol[óo]gic\w*|m[ée]todo|prompt|compliance|bahia|peru|portugal|lisboa|r[úu]ssia|argentina|espanha|it[áa]lia", re.I)
+    r"|sisbajud|renajud|infojud|sniper|times|roman|acetato|ciproterona|fonoaudiol[óo]gic\w*|m[ée]todo|prompt|compliance|bahia|marechal|c[âa]ndido|rondon|peru|portugal|lisboa|r[úu]ssia|argentina|espanha|it[áa]lia", re.I)
 
 
 def _forte(p):
@@ -828,7 +837,7 @@ def _esconder_todo_prenome(t):
         w, antes = sem_acento(m[0]).lower(), t[max(0, m.start() - 75):m.start()]
         if w not in _PRENOMES or w in _COMUNS or w in _SOLTO_NAO or _NAO_NOME.fullmatch(m[0]) or _S_FICA.fullmatch(m[0]) or _S_LUGAR.fullmatch(m[0]):
             return m[0]
-        if _S_PRENOME_FICA.search(antes) or _S_JULGADOR.search(antes[-40:]) or re.match(r"(?: [A-ZÀ-Ý][\wÀ-ÿ]+)? ?[/(–-] ?[A-Z]{2}\b", t[m.end():]):
+        if _S_PRENOME_FICA.search(antes) or _S_JULGADOR.search(antes[-40:]) or re.match(r"(?: [A-ZÀ-Ý][\wÀ-ÿ]+)? ?[/(–-] ?[A-Z]{2}\b|(?: d[aeo]s?| [A-ZÀ-Ý][\wÀ-ÿ]+)* - Rel\b", t[m.end():]):  # a última: "- Jussara - Rel.", a comarca
             return m[0]
         autor = re.sub(r"(?<=, )(?:[A-ZÀ-Ý][a-zà-ÿ]+ ){1,2}$", "", antes)  # "FACHIN, Luiz Edson."
         if (_S_CITACAO_ANTES.search(autor) and autor[-2:] == ", " and not re.match(",", t[m.end():]) or _S_AUTOR_ANTES.search(antes)) and _S_CITACAO_DEPOIS.match(t, m.end()) and not m[0].isupper():
@@ -930,6 +939,8 @@ def esconder_em_segredo(t, marca="[nome omitido]"):
     t = _S_SOZINHO.sub(lambda m: "([nome omitido])" if sem_acento(m[1]).lower() in _PRENOMES and vizinho(m[1]) else m[0], t)
     # nome incomum logo depois do papel no processo: "a testemunha Fulana informou"
     t = _S_PAPEL.sub(lambda m: m[1] + "[nome omitido]" if _forte(m[2]) and not _S_LUGAR.fullmatch(m[2]) else m[0], t)
+    incomum = lambda antes, p: antes + ("[nome omitido]" if _forte(p) and sem_acento(p).lower() not in _MARCAS and not _S_FICA.fullmatch(p) and not _S_LUGAR.fullmatch(p) else p)
+    t = _S_PARTE_MIN.sub(lambda m: incomum(m[1], m[2]), _S_PARTE_MAI.sub(lambda m: incomum(*[g for g in m.groups() if g]), t))
     # prenome sozinho no meio da frase ("entregou a criança a Fulano"); autor de livro citado e lugar ficam
     t = _S_NO_MEIO.sub(lambda m: "[nome omitido]" if sem_acento(m[0]).lower() in _PRENOMES and vizinho(m[0]) and not _S_LUGAR.fullmatch(m[0]) and _S_COMUM_ANTES.search(t, max(0, m.start() - 60), m.start())
                        and not _ANTES_JULGADOR.search(t, max(0, m.start() - 60), m.start()) and not _S_CITADO.search(t, max(0, m.start() - 60), m.start()) else m[0], t)
