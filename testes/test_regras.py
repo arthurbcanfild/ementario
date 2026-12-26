@@ -394,6 +394,7 @@ class Superiores(unittest.TestCase):
     def test_segredo_prenome_solto_e_numero_com_digito_a_mais(self):
         for t, certo in (("em regime fechado. Lucas foi condenado", "em regime fechado. [nome omitido] foi condenado"), ("o recorrente/Fabiano suscita nulidade", "o recorrente/[nome omitido] suscita nulidade"),
                          ("pelo vulgo “Danilo” em seus", "pelo vulgo “[nome omitido]” em seus"), ("medidas dos autos n. 00000001-60.2026.8.07.0019 em vigor", "medidas dos autos n. [número omitido] em vigor"),
+                         ("teme que LARISSA esteja sendo citada", "teme que [nome omitido] esteja sendo citada"), ("INDICATIVA DE QUE VANDERLEI FOI AUTOR", "INDICATIVA DE QUE [nome omitido] FOI AUTOR"),
                          ("(TARTUCE, Flávio. Manual de Direito Civil)", None), ("a mudança para João Pessoa/PB foi comunicada", None)):
             self.assertEqual(regras.esconder_em_segredo(t), certo or t)
 
@@ -429,6 +430,12 @@ class Superiores(unittest.TestCase):
         with mock.patch.object(tjba.urllib.request, "urlopen", side_effect=respostas), mock.patch.object(tjba.coletor, "esperar") as esperou:
             self.assertEqual(tjba.pedir(date(2022, 12, 5), date(2022, 12, 11), 0), {"itemCount": 0, "decisoes": []})
         esperou.assert_called_once()
+
+    def test_tjba_caso_delicado(self):
+        """O TJBA não marca o segredo: nos casos delicados vale a regra dura, com número e link mantidos."""
+        t = "Estupro de vulnerável. O fato foi contado por ela. Sirlene, à época dos fatos, ajudava na casa."
+        self.assertNotIn("Sirlene", tjba.esconder(t, "")[0])
+        self.assertIn("Sirlene", tjba.esconder(t.replace("Estupro de vulnerável", "Cobrança"), "")[0])
 
     def test_tjba_repetidos(self):
         from datetime import date

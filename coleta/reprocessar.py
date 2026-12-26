@@ -40,6 +40,7 @@ def refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado, proces
     if tribunal == "TJDFT":
         return e, decisao, *tjdft.classificar(e, decisao, orgao, classe)
     if tribunal == "TJBA":
+        e, decisao = tjba.esconder(e, decisao, materia)
         return e, decisao, *tjba.classificar(e, decisao, orgao, classe)
     if tribunal == "TJPR":
         return e, decisao, *tjpr.classificar(e, decisao, orgao, classe)

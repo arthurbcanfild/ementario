@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 14  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
+ESCONDE = 15  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -808,13 +808,19 @@ _S_SOLTO = re.compile(r"""(?:(?<=[“"'‘/])|(?<=[.,;:] )|(?<=(?<![\wÀ-ÿ])a )
 _S_SOLTO_BARRA = re.compile(r"(?<=[a-zà-ÿ]/)([A-ZÀ-Ý][a-zà-ÿ]{2,})(?= [a-zà-ÿ])")
 
 
+# "que FULANA esteja sendo citada", "QUE FULANO FOI AUTOR", "alimentado FULANO que conta", ". Fulana, à época dos fatos,"
+_S_SOLTO_QUE = re.compile(r"(?:(?<=(?<![\wÀ-ÿ])(?:que|QUE) )|(?<=(?:vulgo|sogra|sogro) )|(?<=(?:avó|avô|tia|tio) )|(?<=(?:ALIMENTAD[OA]|alimentad[oa]) ))([A-ZÀ-Ý][A-Za-zÀ-ÿ]{2,})(?= (?:[a-zà-ÿ]|FOI\b|ERA\b|É\b|ESTAVA\b|QUE\b|SE\b|TERIA\b|TINHA\b|NÃO\b|CONTA\b)|,)"
+                          r"|(?<=[a-zà-ÿ]\. )([A-ZÀ-Ý][a-zà-ÿ]{2,})(?=, (?:à|ao|que|por|em|no|na|então|sua|seu|mãe|pai|tia|tio) )")
+
+
 def _esconder_solto_em_segredo(t):
     def troca(m):
-        w = sem_acento(m[1]).lower()
-        if w not in _PRENOMES or w in _COMUNS or w in _SOLTO_NAO or _S_FICA.fullmatch(m[1]) or _S_LUGAR.fullmatch(m[1]) or _S_JULGADOR.search(t[max(0, m.start() - 40):m.start()]) or _S_CITADO.search(t, max(0, m.start() - 60), m.start()):
+        p = next(filter(None, m.groups()))
+        w = sem_acento(p).lower()
+        if w not in _PRENOMES or w in _COMUNS or w in _SOLTO_NAO or _S_FICA.fullmatch(p) or _S_LUGAR.fullmatch(p) or _S_JULGADOR.search(t[max(0, m.start() - 40):m.start()]) or _S_CITADO.search(t, max(0, m.start() - 60), m.start()):
             return m[0]
         return "[nome omitido]"
-    return _S_SOLTO_BARRA.sub(troca, _S_SOLTO.sub(troca, t))
+    return _S_SOLTO_QUE.sub(troca, _S_SOLTO_BARRA.sub(troca, _S_SOLTO.sub(troca, t)))
 
 
 def esconder_em_segredo(t, marca="[nome omitido]"):

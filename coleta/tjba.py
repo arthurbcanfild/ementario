@@ -146,6 +146,17 @@ def apagar(texto, nomes):
     return texto
 
 
+_DELICADO = re.compile(r"(?i)estupro|abusos? sexua|importuna[çc][ãa]o sexual|ass[ée]dio sexual|pornografia|explora[çc][ãa]o sexual|viol[êe]ncia dom[ée]stica|maria da penha|medidas? protetivas?|feminic[íi]dio|maus[- ]tratos|direito de fam[íi]lia|a[çc][ãa]o de alimentos|execu[çc][ãa]o de alimentos|pens[ãa]o aliment[íi]cia"
+                       r"|\bguarda (?:compartilhada|unilateral|d[aeo]s? )|poder familiar|paternidade|div[óo]rcio|uni[ãa]o est[áa]vel|ado[çc][ãa]o de (?:crian|menor)|interdi[çc][ãa]o|curatela|alien[ãa]?[çc][ãa]o parental|ato infracional|crian[çc]as?\b|adolescentes?\b|\bmenor(?:es)? (?:de idade|impúbere|portador)|transtorno do espectro")
+
+
+def esconder(ementa, decisao, materia=""):
+    """O site não marca o segredo de justiça: em família, criança e violência doméstica ou sexual vale a regra de nomes mais dura."""
+    if materia == "Família e sucessões" or _DELICADO.search(ementa):
+        return regras.esconder_em_segredo(ementa), regras.esconder_em_segredo(decisao, "[parte]")
+    return ementa, decisao
+
+
 def decidir(resto):
     """O dispositivo do acórdão: "ACORDAM ..., à unanimidade, CONHECER E NEGAR PROVIMENTO ao recurso"."""
     m = re.search(r"(?i)\b(?:acordam|decid\w+|resolve\w*|proferiu a seguinte decis[ãa]o)\b.{0,400}?((?:(?:por |[àa] )?(?:unanimidade|maioria)\b.{0,60}?)?\b(?:conhecer|n[ãa]o conhecer|negar|dar (?:parcial |total )?provimento|julgar|rejeitar|acolher|conceder|denegar|n[ãa]o conhecimento|recursos? (?:conhecido|n[ãa]o (?:conhecid|provid)\w*))\b.{5,260}?)(?:\.(?=\s|$)|, nos termos|, pel[ao]s raz|, conforme)", resto)
@@ -189,6 +200,7 @@ def converter(r):
                 classe=classe, orgao=orgao, relator=relator, julgado="", publicado=publicado, ementa=regras_tj.esconder(regras.sem_rotulo(apagar(ementa, gente))),
                 decisao=decisao, materia=materia, resultado=resultado, link=INTEIRO_TEOR + r["hash"] if r.get("hash") else PESQUISA, fonte="TJBA pesquisa pública")
     # o site não marca o segredo; as partes só por iniciais (crianças, saúde, família) são o sinal dele
+    reg["ementa"], reg["decisao"] = esconder(reg["ementa"], reg["decisao"], materia)
     sigilo = any(_INICIAIS.match(c) for c in campos) or re.search(r"(?i)(?:processo|feito|autos|tramita\w*|corre\w*) (?:que tramita )?(?:em|sob) (?:segredo de justi[çc]a|sigilo)", ementa)
     return regras.sob_segredo(reg, PESQUISA) if sigilo else reg, None
 
