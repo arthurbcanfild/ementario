@@ -27,7 +27,9 @@ def versao():
     return f"r{regras.VERSAO}t{regras_tj.VERSAO}n{nomes}"
 
 
-def refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado):
+def refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado, processo=""):
+    if processo.endswith(regras.SEGREDO):
+        ementa, decisao = regras.esconder_em_segredo(ementa), regras.esconder_em_segredo(decisao, "[parte]")
     if tribunal == "STJ":
         return regras.esconder_pessoas(ementa), regras.esconder_na_decisao(decisao, ementa) if decisao else decisao, materia, resultado
     e, decisao = regras_tj.esconder(regras.sem_rotulo(ementa)), regras.esconder_na_decisao(decisao, ementa) if decisao else decisao
@@ -43,7 +45,7 @@ def refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado):
 def _um(linha):
     rid, *campos = linha
     novo = refazer(*campos)
-    return (*novo, rid) if novo != tuple(campos[3:]) else None
+    return (*novo, rid) if novo != tuple(campos[3:7]) else None
 
 
 def main(arquivo):
@@ -60,7 +62,7 @@ def main(arquivo):
     t0, lidos, mudou, ultimo = time.time(), 0, 0, 0
     # os processos nascem depois do registro dos julgadores e herdam a lista
     with multiprocessing.get_context("fork").Pool() as grupo:
-        while lote := con.execute("SELECT rowid, tribunal, classe, orgao, ementa, decisao, materia, resultado FROM acordaos WHERE rowid>? ORDER BY rowid LIMIT ?", (ultimo, LOTE)).fetchall():
+        while lote := con.execute("SELECT rowid, tribunal, classe, orgao, ementa, decisao, materia, resultado, processo FROM acordaos WHERE rowid>? ORDER BY rowid LIMIT ?", (ultimo, LOTE)).fetchall():
             novos = [x for x in grupo.imap_unordered(_um, lote, chunksize=250) if x]
             con.executemany("UPDATE acordaos SET ementa=?, decisao=?, materia=?, resultado=? WHERE rowid=?", novos)
             con.commit()

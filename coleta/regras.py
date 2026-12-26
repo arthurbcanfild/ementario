@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 6  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
+ESCONDE = 7  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -574,13 +574,90 @@ _NUMERO = re.compile(r"(?<![\d.])(?:\d{7}-?\d{2}\.?\d{4}\.?\d\.?\d{2}\.?\d{4}|\d
 SEGREDO = "em segredo de justiça"
 
 
+# Em segredo, o tribunal não informa as partes, e um nome incomum passa pelas regras gerais. Aqui vale o contrário:
+# sai toda sequência com cara de nome, em qualquer caixa, a menos que seja de julgador. Pode sumir uma cidade ou uma operação.
+_S_MIN = re.compile(r"(?<![\wÀ-ÿ])[A-ZÀ-Ü][a-zà-ÿ'’]+(?: (?:d[aeo]s? |e )?[A-ZÀ-Ü][a-zà-ÿ'’]+){1,7}(?![\wÀ-ÿ])")
+_S_MAI = re.compile(r"(?<![\wÀ-ÿ])[A-ZÀ-Ü'’]{3,}(?: (?:D[AEO]S? )?[A-ZÀ-Ü'’]{3,})+(?![\wÀ-ÿ])")
+_S_BAIXA = re.compile(r"(?<![\wÀ-ÿ])[a-zà-ÿ]{3,}(?= [a-zà-ÿ]{2,})")
+_S_JULGADOR = re.compile(r"(?i)\b(?:min(?:istr[oa]s?)?|rel(?:ator[a]?)?|des(?:embargador[a]?)?|li[çc][ãa]o|doutrina)\b[.:\s(]*(?:p/ ?|para )?(?:o |a )?(?:ac[óo]rd[ãa]o:? ?)?(?:min(?:istr[oa])?\.? ?)?$")
+_S_ANTES = re.compile(r"(?<![\wÀ-ÿ.])([A-ZÀ-Ü][A-Za-zÀ-ÿ]{2,}) (?:(?i:d[aeo]s?) )?\[nome omitido\]")
+_S_DEPOIS = re.compile(r"\[nome omitido\] (?:(?i:d[aeo]s?) )?([A-ZÀ-Ü][A-Za-zÀ-ÿ]{2,})(?![\wÀ-ÿ])")
+_S_APELIDO = re.compile(r"(\[nome omitido\] ?\()([A-ZÀ-Ü][^()\[\]]{2,40})(?=\))")
+
+
+# palavras das ementas do STF que faltam em comuns.txt, tirado do TJSC
+_S_FICA = re.compile(r"[óo]dio|discursos?|poder(?:es)?|judici[áa]ri\w*|legislativ\w*|executiv\w*|rio|janeiro|rep[úu]blica|gabinetes?|deputad\w*|senador\w*|governador\w*|pal[áa]cio|planalto|presid[êe]ncia|chefe|diretor\w*|regiona\w*|secret[áa]ri\w*"
+    r"|recogni[çc][ãa]o|visuogr\w*|(?:des)?informa[çc]\w*|corroer|extremistas?|populistas?|digita\w*|maci[çc]a|divulga[çc]\w*|quart[ée]\w*|generais|twitter|facebook|instagram|whatsapp|telegram|google|educa[çc]\w*|comarcas?|prefeituras?|vara|monitoramento|dispositivos"
+    r"|compliance|bahia|peru|portugal|lisboa|r[úu]ssia|argentina|espanha|it[áa]lia", re.I)
+
+
+def _forte(p):
+    """Palavra que só pode ser nome: a que nunca aparece em minúsculas nas ementas."""
+    q = sem_acento(p).lower().strip("'’")
+    return q not in _LIGA and q not in _COMUNS and not _NAO_NOME.fullmatch(p) and not _S_FICA.fullmatch(p)
+
+
+def esconder_em_segredo(t, marca="[nome omitido]"):
+    """`marca`: o que o texto usa no lugar do nome ("[parte]" nas decisões)."""
+    if not t:
+        return t
+    t = t.replace(marca, "[nome omitido]")
+    t = re.sub(r"([A-ZÀ-Ü]{4,})(?=[a-zà-ÿ]{2})", r"\1 ", t)  # "SOBRENOMEem": o espaço some em algumas ementas
+    achados, dos_julgadores = set(), {x for j in _JULGADORES for x in j.split()}
+
+    def nome(partes):
+        limpas = [p for p in partes if p.lower() not in _LIGA]
+        inteiro = sem_acento(" ".join(partes)).lower()
+        return len(limpas) > 1 and any(map(_forte, limpas)) and not any(j == inteiro or inteiro in j or j in inteiro for j in _JULGADORES)
+
+    def troca(m):
+        antes, partes = m.string[max(0, m.start() - 40):m.start()], m[0].split()
+        while partes and (partes[0].lower() in _LIGA or _NAO_NOME.fullmatch(partes[0]) or not _forte(partes[0]) and sem_acento(partes[0]).lower() not in _PRENOMES):
+            partes.pop(0)
+        while partes and (partes[-1].lower() in _LIGA or _NAO_NOME.fullmatch(partes[-1]) or not _forte(partes[-1]) and sem_acento(partes[-1]).lower() not in _SOBRENOMES | _PRENOMES):
+            partes.pop()
+        if not nome(partes) or _S_JULGADOR.search(antes):
+            return m[0]
+        achado = re.search(r"\s".join(map(re.escape, partes)), m[0])
+        achados.add(achado[0])
+        return m[0][:achado.start()] + "[nome omitido]" + m[0][achado.end():]
+    t = _S_MAI.sub(troca, _S_MIN.sub(troca, t))
+    saida, fim = [], 0
+    for m in _S_BAIXA.finditer(t):  # "prisão temporária de fulano de tal em prisão preventiva"
+        if m.start() < fim or not (sem_acento(m[0]) in _PRENOMES and _forte(m[0])):
+            continue
+        partes = [m[0]]
+        for p in re.findall(r"[^ ]+", t[m.end():m.end() + 80])[:6]:
+            if not re.fullmatch(r"[a-zà-ÿ]+", p) or not (p in _LIGA - {"e"} or _forte(p) or sem_acento(p) in _SOBRENOMES | _PRENOMES):
+                break
+            partes.append(p)
+        while partes[-1] in _LIGA:
+            partes.pop()
+        if nome(partes):
+            achados.add(" ".join(partes))
+            saida += [t[fim:m.start()], "[nome omitido]"]
+            fim = m.start() + len(" ".join(partes))
+    t = "".join(saida) + t[fim:]
+    for n in sorted(achados, key=len, reverse=True):  # o mesmo nome em outra caixa, e o sobrenome raro sozinho
+        t = re.sub(r"(?i)(?<![\wÀ-ÿ])" + re.escape(n) + r"(?![\wÀ-ÿ])", "[nome omitido]", t)
+        for p in n.split():
+            if len(p) > 3 and _forte(p) and sem_acento(p).lower() not in dos_julgadores:
+                t = re.sub(r"(?i)(?<![\wÀ-ÿ])" + re.escape(p) + r"(?![\wÀ-ÿ])", "[nome omitido]", t)
+    t = _S_APELIDO.sub(lambda m: m[0] if _NAO_NOME.search(m[2]) else m[1] + "[nome omitido]", t)
+    # o pedaço que ficou ao lado: "Fulano [nome omitido]", "[nome omitido] da Silva"
+    resto = lambda p: _forte(p) or sem_acento(p).lower() in _SOBRENOMES | _PRENOMES
+    t = _S_ANTES.sub(lambda m: "[nome omitido]" if resto(m[1]) else m[0], t)
+    t = _S_DEPOIS.sub(lambda m: "[nome omitido]" if resto(m[1]) else m[0], t)
+    return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t).replace("[nome omitido]", marca)
+
+
 def sob_segredo(reg, pagina):
-    """Processo que o tribunal marca como segredo, com a ementa publicada: entra sem número, sem link direto e sem iniciais.
+    """Processo que o tribunal marca como segredo, com a ementa publicada: entra sem número, sem link direto, sem iniciais e com a regra de nomes mais dura.
 
     `pagina`: a pesquisa do tribunal, no lugar do link. O uid vira um código, porque o da fonte leva ao processo.
     A chave continua a do número verdadeiro: é por ela que a cópia antiga, com número, sai da base (base.gravar).
     """
-    sem = lambda t: t and _esconder_iniciais(_NUMERO.sub("[número omitido]", t), True)
+    sem = lambda t: t and esconder_em_segredo(_esconder_iniciais(_NUMERO.sub("[número omitido]", t), True))
     return dict(reg, uid=f"{reg['tribunal']}-{hashlib.sha256(('segredo:' + reg['uid']).encode()).hexdigest()[:32]}", processo=f"{reg['classe'] or 'Processo'} {SEGREDO}",
                 ementa=sem(reg["ementa"]), decisao=reg["decisao"] and sem(reg["decisao"]).replace("[nome omitido]", "[parte]"), link=pagina, segredo=True)
 
