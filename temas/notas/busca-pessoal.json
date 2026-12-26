@@ -468,58 +468,370 @@
    "lado": "contra",
    "nota": "A defesa pediu esclarecimentos sobre a abordagem de um homem com uma faca e perdeu. Ela queria saber se a faca foi vista antes ou só durante a revista. O tribunal manteve a abordagem como regular, lembrando que a faca estava à mostra na cintura, e não reabriu a discussão.",
    "trecho": "a faca era portada ostensivamente na cintura do recorrente demonstra que a conclusão acerca da regularidade da abordagem decorreu do conjunto probatório"
+  },
+  "TJSC-321797501987669257585925907085": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa conseguiu a absolvição. O carro foi revistado por estar em local conhecido por tráfico, pelas características dele e porque o motorista ficou nervoso. Para a câmara, isso permite parar o carro, mas não revistá-lo. A informação sobre entregas de droga só veio depois da busca.",
+   "trecho": "Tais circunstâncias podiam justificar a abordagem policial, mas não forneciam justa causa para a busca veicular"
+  },
+  "TJSC-321797423882251794355642385988": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e a prisão preventiva e perdeu. Antes da abordagem, os policiais viram várias interações que pareciam venda de droga, com tarefas divididas entre os envolvidos. Não foi só por a pessoa estar em local conhecido por tráfico.",
+   "trecho": "os policiais observaram sucessivas interações compatíveis com a comercialização de entorpecentes e aparente divisão de tarefas entre os envolvidos"
+  },
+  "TJSC-321796829645775846805518935026": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu da absolvição e ganhou. A polícia já tinha o nome do suspeito e o modelo, a cor e a placa da moto, e confirmou os dados na abordagem. O condutor também reagiu ao ver a viatura. A câmara validou a revista e a entrada na casa e condenou.",
+   "trecho": "INFORMAÇÕES PRÉVIAS E INDIVIDUALIZADAS DA AGÊNCIA DE INTELIGÊNCIA, COM INDICAÇÃO DO NOME DO SUSPEITO E DO MODELO, COR E PLACA DA MOTOCICLETA"
+  },
+  "TJSC-321797414632579012537967556687": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e a prisão preventiva e perdeu. A pessoa jogou fora uma embalagem à vista dos policiais, e eles viram que havia droga nela. Isso foi aceito como motivo para a revista.",
+   "trecho": "precedida da constatação de substância entorpecente em invólucro dispensado pelo paciente à vista dos agentes públicos"
+  },
+  "TJSC-321796311814013851306058050148": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e perdeu. Não havia só denúncia anônima: a polícia recebeu a descrição física e as roupas do suspeito, conferiu no local, e ele tentou se esconder entre carros estacionados.",
+   "trecho": "O comportamento evasivo do acusado, que tentou ocultar-se entre veículos estacionados"
+  },
+  "TJSC-321797524805656724331435859592": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e perdeu nesse ponto. A polícia foi avisada da negociação de uma arma, com o local e as características da pessoa, e encontrou alguém que batia com a descrição. O recurso só foi aceito em parte por causa da pena.",
+   "trecho": "recebeu informação específica sobre a negociação de arma de fogo, com indicação do local e das características do envolvido"
+  },
+  "TJSC-321797610422507600641409288470": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a busca no carro e perdeu. Antes da revista, o próprio motorista contou que havia uma arma irregular no carro, e não ficou provado que tenha sido forçado a falar. Isso foi aceito como motivo para a busca.",
+   "trecho": "A comunicação espontânea do condutor acerca da existência de arma de fogo irregular no interior do automóvel, antes da efetiva revista veicular"
+  },
+  "TJSC-321797593521494536533814420964": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e perdeu. Em local conhecido por tráfico, o policial viu uma troca que parecia venda de droga e depois viu a pessoa jogar um recipiente no chão. Tudo isso aconteceu antes da revista.",
+   "trecho": "uma transação compatível com a entrega de entorpecente em troca de dinheiro"
+  },
+  "TJSC-321797414632579012537991541257": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A defesa e o Ministério Público recorreram e perderam. A defesa contestava a busca no carro, mas a polícia já tinha informação do setor de inteligência sobre aquele veículo, com características específicas e a rota acompanhada. Isso foi aceito como motivo.",
+   "trecho": "informações do setor de inteligência acerca de veículo determinado, identificado por características específicas e rota previamente monitorada"
+  },
+  "TJSC-321797414632579012537946770821": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e perdeu. A pessoa estava em local conhecido por tráfico e tentou esconder a bolsa que levava ao ver os policiais. Isso foi aceito como motivo. A decisão cita também a droga achada depois.",
+   "trecho": "na tentativa de ocultar bolsa que portava ao avistar a guarnição policial"
+  },
+  "TJSC-321797510710076217107681339217": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa conseguiu a absolvição. A denúncia anônima só dizia que alguns homens vendiam drogas em frente a uma festa, sem descrever ninguém. Os policiais revistaram três homens sem ter visto venda, fuga ou gesto suspeito. Caíram também os dados do celular apreendido.",
+   "trecho": "não individualizou o recorrente por nome, descrição física, vestimenta, veículo ou qualquer outra característica"
+  },
+  "TJSC-321797441779631293429270381480": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O caso é de um adolescente e de quatro episódios. As revistas valeram: ele estava em pontos conhecidos de tráfico, tentou fugir ao ver a polícia e, em uma das vezes, jogou um objeto fora. O Ministério Público ganhou em parte, só quanto à medida aplicada.",
+   "trecho": "na tentativa de fuga ao avistar a guarnição policial e, em uma das ocasiões, no descarte de objeto durante a aproximação dos agentes"
+  },
+  "TJSC-321797274021847294328510887178": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a busca no carro e a prisão preventiva e perdeu. A polícia tinha informação do setor de inteligência, acompanhou os suspeitos e viu entrega de droga e recolhimento de dinheiro antes da abordagem.",
+   "trecho": "inclusive entrega de entorpecentes e recolhimento de valores provenientes da atividade ilícita"
+  },
+  "TJSC-321797544333983560963789332930": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa conseguiu a absolvição. O carro estava com faróis apagados e havia falta de cinto, e a busca foi decidida porque o motorista usava tornozeleira eletrônica. Para a câmara, nada disso indica que ele levava droga, nem o local ser conhecido por tráfico.",
+   "trecho": "MONITORAMENTO ELETRÔNICO QUE INDICA SITUAÇÃO PROCESSUAL, E NÃO POSSE ATUAL DE OBJETO ILÍCITO"
+  },
+  "TJSC-321797274021847294328691598809": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público recorreu e perdeu: a acusação não pôde seguir. A pessoa estava em local conhecido por tráfico, com uma moto parada perto da praia, e só isso não autoriza a revista. Caíram também as provas da casa e do celular, mesmo com autorização posterior do juiz.",
+   "trecho": "A presença do acusado em local conhecido pelo comércio de entorpecentes e o estacionamento de motocicleta nas proximidades da praia não constituem motivos suficientes"
+  },
+  "TJSC-321797615154024069882764416050": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e perdeu nesse ponto. Havia aviso de um homem armado em um carro de certo modelo, e a polícia confirmou o modelo e viu ocupantes com roupa de segurança antes da revista. O recurso só foi aceito para baixar a prestação em dinheiro.",
+   "trecho": "informação específica acerca de um homem armado em um veículo VW Voyage"
+  },
+  "TJSC-321797430959826521383417626312": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e perdeu nesse ponto. A pessoa fugiu de repente ao ver os policiais, e uma testemunha civil confirmou. A decisão diz que a criminalidade da região, sozinha, não basta. O recurso só foi aceito para devolver o celular.",
+   "trecho": "A fuga repentina do acusado ao avistar os policiais, contudo, constitui circunstância objetiva apta a justificar a abordagem"
+  },
+  "TJSC-321796161658287146952235995934": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A defesa e o Ministério Público recorreram e perderam. A busca no carro valeu: a polícia tinha informações, acompanhou o acusado e viu como ele agiu ao notar os policiais, mas o texto não conta o que ele fez. A decisão cita também a droga achada depois.",
+   "trecho": "aliadas ao acompanhamento do acusado, à sua conduta ao perceber a presença policial"
+  },
+  "TJSC-321796907802029735226649853608": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a busca no carro e perdeu nesse ponto. A polícia tinha informação sobre um veículo parecido, ligado a furtos, e viu irregularidades ao consultar a placa. A arma apareceu quando o motorista pediu que tirassem um casaco do carro. O recurso só mudou a pena.",
+   "trecho": "veículo branco utilizado na coleta de sucata estaria relacionado a furtos na região"
+  },
+  "TJSC-321796911666664133238509362778": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e perdeu nesse ponto. Os policiais viram vários contatos seguidos da pessoa com terceiros, e ela fugiu quando eles se aproximaram. O recurso só foi aceito para começar a pena em regime mais leve e pagar o defensor.",
+   "trecho": "sucessivos contatos do acusado com terceiros e fuga diante da aproximação policial"
+  },
+  "TJSC-321796918367325613436787274046": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e a prisão preventiva e perdeu. Segundo os policiais, a pessoa vendia drogas em local conhecido por tráfico e fugiu pulando muros ao vê-los. As imagens de câmeras trazidas pela defesa não mostraram com clareza uma ilegalidade.",
+   "trecho": "empreenderam fuga ao perceberem a aproximação das guarnições, ingressando em imóveis residenciais, transpondo muros"
+  },
+  "TJSC-321796161658287146952184565404": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Dois acusados recorreram. A revista foi mantida: havia denúncias de tráfico e de posse de arma, e a polícia viu movimento no endereço indicado. A decisão cita também a droga achada depois. Os dois ganharam, no todo ou em parte, por outros motivos.",
+   "trecho": "decorrentes das denúncias acerca da prática de tráfico e posse de arma, da movimentação observada no endereço indicado"
+  },
+  "TJSC-321796290638252794371197201140": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou as buscas e a prisão preventiva e perdeu. A polícia tinha o modelo, a cor e o final da placa de um carro que seria usado para vender drogas e o achou na área indicada. Para a câmara, isso já era motivo para revistar a pessoa e o carro.",
+   "trecho": "determinado veículo, identificado pelo modelo, pela cor e pelo final da placa, estaria sendo utilizado para a comercialização de drogas na região"
+  },
+  "TJSC-321797430959826521383371616981": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou as buscas e a prisão preventiva e perdeu. A revista valeu porque a polícia tinha informações anteriores sobre tráfico, fez diligências e a pessoa tentou fugir. Com ela havia cerca de 100 g de haxixe.",
+   "trecho": "decorrente de informações prévias sobre tráfico de drogas, diligências policiais, tentativa de evasão"
+  },
+  "TJSC-321796911666664133238469549061": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a busca no carro e a prisão preventiva e perdeu. Havia informação sobre venda de drogas com entrega, e a polícia acompanhou a situação em dois dias diferentes antes da abordagem.",
+   "trecho": "corroboradas por monitoramento policial em dois dias distintos, circunstâncias que justificaram a busca veicular"
+  },
+  "TJSC-321796912857708240909771233808": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Dois acusados recorreram e as buscas foram mantidas. Um tinha um volume grande no bolso da jaqueta, fugiu e invadiu uma casa. No carro do outro, o policial viu um tablete de maconha no chão. Eles só ganharam redução de pena.",
+   "trecho": "visualizaram volume expressivo no bolso frontal da jaqueta de um dos acusados, que empreendeu fuga imediata"
+  },
+  "TJSC-321797370210169101200333372590": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a busca no carro e perdeu nesse ponto. A polícia já acompanhava o suspeito, com registro desse trabalho, e viu uma movimentação típica de entrega de droga. O recurso foi aceito em parte, para devolver dois celulares.",
+   "trecho": "O monitoramento documentado da atuação do investigado, somado à movimentação típica de entrega presenciada pelos agentes"
+  },
+  "TJSC-321797527423938166044252741131": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e a entrada na casa e perdeu. Havia informações anteriores de venda de drogas no endereço, e a pessoa tentou esconder um objeto e entrou de repente em casa ao notar a polícia.",
+   "trecho": "tentativa de ocultação de objeto não identificado e entrada repentina do acusado na residência ao perceber a presença policial"
+  },
+  "TJSC-321797593521494536533929222222": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a busca no carro e a falta de gravação da abordagem, e perdeu. A polícia já tinha apurado que o carro servia para distribuir drogas e o acompanhava. A falta de vídeo não anulou a prova, porque não havia câmeras corporais disponíveis.",
+   "trecho": "A identificação prévia do veículo e seu monitoramento constituem elementos objetivos suficientes para caracterizar a fundada suspeita"
+  },
+  "TJSC-321797538962523730936294947024": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a abordagem e perdeu nesse ponto. Ao notar a viatura, a pessoa mudou o ritmo e jogou fora um celular e uma chave de carro. A chave levou ao carro, com cerca de 5 kg de maconha. O recurso só foi aceito para o Ministério Público reavaliar um acordo.",
+   "trecho": "alterou seu ritmo de deslocamento e dispensou um aparelho celular e uma chave de veículo"
+  },
+  "TJSC-321797615154024069882748549312": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu a absolvição por desobediência e perdeu. Um casal andava à noite, com mochila, em local deserto, apressou o passo ao ver a viatura e passou a acompanhar o movimento dela. A câmara aceitou isso como motivo para a revista, que o homem impediu.",
+   "trecho": "ao perceber a viatura, acelerou o passo e passou a acompanhar o deslocamento policial, o que justificou a intervenção"
+  },
+  "TJSC-321796912857708240909720403714": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a busca no carro e a prisão preventiva e perdeu. A polícia tinha informações específicas sobre o veículo, que fazia o trajeto informado, e o motorista hesitou em obedecer à ordem de parar.",
+   "trecho": "pela compatibilidade de seu deslocamento com o trajeto informado e pela hesitação do condutor em atender à ordem de parada"
+  },
+  "TJSC-321797510710076217107765949086": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A revista foi mantida em um caso de violência contra a mulher e roubo. A polícia atendia a um conflito doméstico, com relato de agressividade, e o homem, muito alterado, dificultava que vissem sua cintura. O recurso da defesa só foi aceito para corrigir a pena.",
+   "trecho": "a postura destinada a dificultar a visualização da região da cintura"
+  },
+  "TJSC-321796342902119127292352842481": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A defesa e o Ministério Público recorreram. A busca no carro valeu: a polícia atendia uma ocorrência de violência doméstica e, na revista da pessoa, achou dinheiro e objeto ligado ao uso de drogas. Pesou também um antecedente por tráfico. A defesa só ganhou em outros pontos.",
+   "trecho": "posse de quantia em espécie, objeto associado ao consumo de entorpecentes e antecedente por tráfico de drogas"
+  },
+  "TJSC-321796290638252794371205001583": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou as buscas e a prisão preventiva e perdeu. A polícia tinha informação de que ocupantes de um carro com características específicas vendiam drogas e achou o carro perto do local indicado. Para a câmara, isso bastava para a revista.",
+   "trecho": "posteriormente localizado nas imediações indicadas, circunstâncias consideradas suficientes para configurar fundada suspeita"
+  },
+  "TJSC-321796161658287146952209103586": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e perdeu nesse ponto. A polícia já acompanhava a pessoa e tinha informações específicas sobre ela, seus movimentos e o carro usado. O recurso só foi aceito para diminuir a pena.",
+   "trecho": "precedida de monitoramento prévio com informações específicas sobre o suspeito, sua movimentação, o veículo utilizado"
+  },
+  "TJSC-321796992943183780523733807608": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou as buscas e perdeu nesse ponto. Os policiais viram a pessoa tirar um objeto de um carro parado e ir até outro, no que parecia uma entrega. A decisão diz que a revista não foi feita só por causa do local. O recurso só mudou a pena.",
+   "trecho": "retirar objeto de seu interior e se dirigir a outro automóvel para aparente entrega de material"
+  },
+  "TJSC-321797264089664997328110458942": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e a prisão preventiva e perdeu. Em local conhecido por tráfico, a pessoa mudou de direção de repente e apressou o passo ao ver a viatura. A câmara aceitou esses fatos, somados, como motivo.",
+   "trecho": "APÓS MUDANÇA BRUSCA DE DIREÇÃO E ACELERAÇÃO DO PASSO AO AVISTAR A VIATURA POLICIAL"
+  },
+  "TJSC-321796166646629675137434782693": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e perdeu nesse ponto. Havia informações anteriores de tráfico no local, e os policiais já conheciam a pessoa e viram como ela agiu com a chegada da viatura. O texto não conta o que ela fez. O recurso só foi aceito por causa da pena.",
+   "trecho": "do comportamento observado pelos policiais com a aproximação da viatura e do conhecimento anterior acerca do recorrente"
+  },
+  "TJSC-321797264089664997328094746402": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e perdeu nesse ponto. A polícia tinha informação sobre a mulher, a casa dela e a moto usada nas entregas, e confirmou tudo vigiando antes da abordagem. O recurso só foi aceito em um ponto sobre a pena.",
+   "trecho": "DADOS CONFIRMADOS POR CAMPANA DA AGÊNCIA DE INTELIGÊNCIA ANTES DA ABORDAGEM"
+  },
+  "TJSC-321796142328055512981761858672": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou as buscas e perdeu, por maioria. A polícia tinha informação sobre um carro com características específicas usado para o tráfico. Quando se aproximou, uma embalagem com cocaína foi jogada pela janela do passageiro.",
+   "trecho": "DESCARTE DE INVÓLUCRO PELA JANELA DO PASSAGEIRO DURANTE A APROXIMAÇÃO DA GUARNIÇÃO"
+  },
+  "TJSC-321797634901798299556949234329": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e a prisão preventiva e perdeu. Havia notícia de venda de drogas e, em seguida, os próprios policiais viram uma movimentação que parecia tráfico.",
+   "trecho": "SEGUIDA DE CONSTATAÇÃO DIRETA, PELOS POLICIAIS, DE MOVIMENTAÇÃO APARENTEMENTE COMPATÍVEL COM O TRÁFICO"
+  },
+  "TJSC-321797017416298360379589569855": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A defesa e o Ministério Público recorreram. A revista valeu: a pessoa estava em local conhecido por tráfico, já havia informação de que ela participava da venda e ela fugiu ao ver a viatura. A defesa ganhou em parte, mas por outros motivos.",
+   "trecho": "patrulhamento em local conhecido pelo tráfico, informações prévias sobre o envolvimento do abordado com a traficância e fuga ao avistar a viatura"
+  },
+  "TJSC-321796305732490570035103124906": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Dois acusados recorreram, e um deles contestou a revista. Ela foi mantida: os policiais viram a pessoa ir até um portão, receber um objeto, esconder no bolso e sair. Esse recurso só foi aceito em parte, para diminuir a pena.",
+   "trecho": "DESLOCAMENTO ATÉ O PORTÃO, RECEBIMENTO DE OBJETO, OCULTAÇÃO NO BOLSO E SAÍDA DO LOCAL"
+  },
+  "TJSC-321797527423938166044227113347": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A defesa e o Ministério Público recorreram e perderam. A polícia vigiava uma casa investigada por tráfico, viu um usuário entrar e sair rápido e seguiu o carro sem perdê-lo de vista. Isso justificou as buscas na pessoa e no carro.",
+   "trecho": "na entrada e saída rápida do usuário, no acompanhamento ininterrupto do automóvel"
+  },
+  "TJSC-321797414632579012537928783406": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Dois acusados recorreram. As buscas foram mantidas: havia informações do setor de inteligência, e a polícia já vigiava as casas indicadas como depósito de drogas. Um deles ganhou em parte, só na pena.",
+   "trecho": "precedidos de informações oriundas do setor de inteligência, monitoramento prévio das residências indicadas como locais de armazenamento de drogas"
+  },
+  "TJSC-321797449433926152822474422956": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa conseguiu a absolvição da acusação de tráfico. A mulher estava em frente à própria casa e foi revistada por uma informação de fonte não identificada, sem registro no processo. Nenhum fato concreto foi visto antes. A entrada na casa também foi anulada.",
+   "trecho": "ABORDAGEM ESCORADA EM INFORMAÇÃO DE FONTE NÃO IDENTIFICADA, SEM REGISTRO NOS AUTOS"
+  },
+  "TJSC-321796913058433373371301037679": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e perdeu. A pessoa fugiu ao notar a polícia e jogou fora a bolsa que levava. A decisão diz que isso vai além de só estar em local conhecido por tráfico.",
+   "trecho": "Circunstâncias que ultrapassam a mera presença em local conhecido pelo tráfico e configuram fundada suspeita"
+  },
+  "TJSC-321796829645775846805509529967": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e perdeu nesse ponto. A câmara disse que havia fundada suspeita, mas o texto publicado não conta o que levou à abordagem. O recurso só foi aceito para fixar os honorários da defensora.",
+   "trecho": "ABORDAGEM ESCORREITA QUE RESULTOU NA APREENSÃO DE DROGAS"
+  },
+  "TJSC-321796319067940923892287406487": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Dois acusados recorreram, contestaram a revista e perderam. Um deles jogou fora porções de crack ao notar a polícia, e os policiais já tinham visto os dois em contato.",
+   "trecho": "o descarte de porções de crack por um dos acusados ao perceber a aproximação da guarnição"
+  },
+  "TJSC-321797544333983560963781048109": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O tribunal tinha absolvido o acusado, mas o STF anulou essa decisão e considerou legal a ação da polícia. No novo julgamento, a câmara teve de seguir o STF e manteve a condenação. O texto não conta o que motivou a revista.",
+   "trecho": "LICITUDE DA DILIGÊNCIA RECONHECIDA PELO SUPREMO TRIBUNAL FEDERAL NESTE PROCESSO"
+  },
+  "TJSC-321797342216920342650339101811": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a abordagem e perdeu nesse ponto. A pessoa estava em local conhecido por tráfico, fugiu ao ver os policiais e jogou fora uma sacola. O recurso só foi aceito para começar a pena em regime mais leve.",
+   "trecho": "A fuga ao avistar a guarnição, a permanência em local conhecido pelo tráfico, o descarte da sacola"
   }
  },
  "resumo": {
-  "frase": "A polícia precisa de fundada suspeita: um motivo concreto, conhecido antes da revista, para achar que a pessoa leva arma, droga ou outro objeto de crime. Nos casos lidos do STJ, só nervosismo, só denúncia anônima ou só estar em local de tráfico não bastou; correr ou jogar algo fora ao ver a polícia foi aceito como motivo.",
+  "frase": "A polícia precisa de fundada suspeita: um motivo concreto, conhecido antes da revista, para achar que a pessoa leva arma, droga ou outro objeto de crime. Nos casos lidos do STJ e do TJSC, só nervosismo, só denúncia vaga ou só estar em local de tráfico não bastou; correr ou jogar algo fora ao ver a polícia foi aceito como motivo.",
   "conclusivo": true,
   "pontos": [
    {
     "titulo": "Nervosismo ou lugar, sozinhos",
-    "texto": "No STJ, foram anuladas revistas baseadas só no nervosismo [STJ-000843204] [STJ-000917062], só na presença em local de tráfico [STJ-000913718] ou nas duas coisas, sem outro indício [STJ-000918740]. O nervosismo pesou quando veio com outro fato, como jogar um objeto no chão [STJ-1496358] ou tentar escapar da abordagem [STJ-000909224]. Um caso destoa: uma decisão aceitou a revista em operação de rotina, em região com histórico de crimes, afirmando que havia fundada suspeita, mas sem a ementa dizer o que a pessoa fez [STJ-000898228]. Outras dizem que a rotina de policiamento, sozinha, não autoriza revista, embora nesses casos a busca tenha valido por outros fatos [STJ-000902527] [STJ-000887720]."
+    "texto": "No STJ, foram anuladas revistas baseadas só no nervosismo [STJ-000843204] [STJ-000917062], só na presença em local de tráfico [STJ-000913718] ou nas duas coisas, sem outro indício [STJ-000918740]. O TJSC decidiu do mesmo jeito em dezembro de 2026: anulou a revista de quem só estava em local de tráfico, com uma moto parada [TJSC-321797274021847294328691598809], e a busca em um carro por causa do lugar e do nervosismo do motorista [TJSC-321797501987669257585925907085]. Usar tornozeleira eletrônica também não serviu de motivo [TJSC-321797544333983560963789332930]. O nervosismo pesou quando veio com outro fato, como jogar um objeto no chão [STJ-1496358] ou tentar escapar da abordagem [STJ-000909224]. Um caso do STJ destoa: aceitou a revista em operação de rotina, em região com histórico de crimes, sem a ementa dizer o que a pessoa fez [STJ-000898228]; outras decisões dele dizem que a rotina, sozinha, não autoriza revista, embora tenham validado a busca por outros fatos [STJ-000902527] [STJ-000887720]."
    },
    {
     "titulo": "Denúncia anônima",
-    "texto": "No STJ, sozinha, não bastou [STJ-000831218] [STJ-000843110] [STJ-1528431], nem quando somada só ao nervosismo [STJ-000915061]. Foi aceita quando veio com tentativa de fuga [STJ-000893353] [STJ-000893943] ou quando era específica, foi conferida no local e a pessoa escondeu o rosto, tentou escapar e jogou fora um objeto [STJ-1528308]. Também valeu com nervosismo e um gesto de esconder algo, em caso que já tinha um veículo identificado [STJ-1528366]. O TJSC foi mais longe em um caso: em setembro de 2024, uma câmara decidiu que denúncias anônimas de que um carro específico era usado para vender drogas já justificam a busca nele [TJSC-321725359065559533759127429851]."
+    "texto": "No STJ, sozinha, não bastou [STJ-000831218] [STJ-000843110] [STJ-1528431], nem quando somada só ao nervosismo [STJ-000915061]. Foi aceita com tentativa de fuga [STJ-000893353] [STJ-000893943], com nervosismo e gesto de esconder algo, quando já havia um veículo identificado [STJ-1528366], ou quando era específica, foi conferida no local e a pessoa escondeu o rosto, tentou escapar e jogou fora um objeto [STJ-1528308]. O TJSC anulou revistas feitas por denúncia que não descrevia ninguém [TJSC-321797510710076217107681339217] ou por informação de fonte não identificada, sem registro no processo [TJSC-321797449433926152822474422956]. Aceitou a informação recebida quando a polícia a conferiu antes da revista: o suspeito descrito tentava se esconder [TJSC-321796311814013851306058050148], ou a vigilância confirmou a casa e a moto usadas nas entregas [TJSC-321797264089664997328094746402]. Sobre carro, o TJSC foi mais longe: em setembro de 2024, uma câmara decidiu que denúncias anônimas sobre um carro específico já justificam a busca nele [TJSC-321725359065559533759127429851], e, em dezembro de 2026, outra aceitou a informação sobre um carro descrito em detalhe e achado na área indicada, sem a ementa dizer de quem ela veio [TJSC-321796290638252794371197201140] [TJSC-321796290638252794371205001583]."
    },
    {
-    "titulo": "Fugir ou jogar algo fora",
-    "texto": "No STJ, correr ou tentar fugir ao ver a polícia foi aceito como motivo [STJ-000862930] [STJ-000897068]. Jogar uma sacola ou largar um embrulho nesse momento também [STJ-1528357] [STJ-000902527]. Reações mais discretas não bastaram: andar mais rápido [STJ-000914999], ficar parado [STJ-000880713] ou voltar pelo caminho [STJ-000874631]."
+    "titulo": "Fuga, descarte ou venda à vista",
+    "texto": "Correr ou tentar fugir ao ver a polícia foi aceito como motivo no STJ [STJ-000862930] [STJ-000897068] e no TJSC [TJSC-321797430959826521383417626312] [TJSC-321796911666664133238509362778]. Jogar algo fora nesse momento também, nos dois tribunais [STJ-1528357] [STJ-000902527] [TJSC-321797414632579012537967556687] [TJSC-321796913058433373371301037679]. No TJSC, valeu ainda o que os policiais viram antes da revista e parecia venda ou entrega de droga [TJSC-321797593521494536533814420964] [TJSC-321796992943183780523733807608] [TJSC-321796305732490570035103124906]. Reações mais discretas dividem: no STJ, não bastou andar mais rápido [STJ-000914999], ficar parado [STJ-000880713] ou voltar pelo caminho [STJ-000874631]. Já uma câmara do TJSC, em dezembro de 2026, aceitou apressar o passo ao ver a viatura quando havia outros fatos: mudar de direção de repente em local de tráfico [TJSC-321797264089664997328110458942], ou andar à noite em local deserto, com mochila, e passar a acompanhar o movimento da viatura [TJSC-321797615154024069882748549312]."
    },
    {
     "titulo": "O motivo tem que vir antes",
-    "texto": "No STJ, uma fuga que só aconteceu depois da revista não serviu para justificá-la [STJ-000901421]. Achar droga ou arma também não conserta uma revista feita sem motivo [STJ-922271] [STJ-1528431]. Quando a revista cai, cai junto o que foi encontrado por causa dela, até dentro de casa [STJ-000843204] [STJ-000880713]."
+    "texto": "No STJ, uma fuga que só aconteceu depois da revista não serviu para justificá-la [STJ-000901421]; no TJSC, uma informação obtida só depois da busca também não [TJSC-321797501987669257585925907085]. Achar droga ou arma não conserta uma revista feita sem motivo, dizem os dois tribunais [STJ-922271] [STJ-1528431] [TJSC-321797510710076217107681339217] [TJSC-321797274021847294328691598809]. Mesmo assim, algumas decisões do TJSC que validaram a busca citam a droga achada depois, ao lado de fatos anteriores [TJSC-321797414632579012537946770821] [TJSC-321796161658287146952235995934] [TJSC-321796161658287146952184565404]. Quando a revista cai, cai junto o que foi encontrado por causa dela, até dentro de casa [STJ-000843204] [STJ-000880713] [TJSC-321797449433926152822474422956] e no celular apreendido [TJSC-321797510710076217107681339217] [TJSC-321797274021847294328691598809]."
    },
    {
     "titulo": "Carro e guarda municipal",
-    "texto": "A busca em carro segue a mesma exigência da revista na pessoa [STJ-000842242] [STJ-1436719]. No STJ, foi aceita, por exemplo, quando os ocupantes se abaixaram ao ver a viatura [STJ-000912825] ou quando a pessoa abordada deu versões contraditórias [STJ-000895568], e anulada quando havia só uma denúncia anônima sobre o veículo [STJ-000898128]. Sobre a guarda municipal, uma decisão do STJ de outubro de 2024 anulou a revista por entender que ela não faz o trabalho de polícia [STJ-000887727]. Depois que o STF admitiu esse policiamento, no Tema 656, a Sexta Turma passou a perguntar só se havia motivo concreto, e anulou a revista nos dois casos lidos por falta dele [STJ-000915061] [STJ-922271]."
+    "texto": "A busca em carro segue a mesma exigência da revista na pessoa [STJ-000842242] [STJ-1436719]. Parar o carro é diferente de revistá-lo: no TJSC, fiscalização ou infração de trânsito, sozinha, não autorizou a busca [TJSC-inf5001502582022824016720260409] [TJSC-321797544333983560963789332930]. No STJ, ela foi aceita, por exemplo, quando os ocupantes se abaixaram ao ver a viatura [STJ-000912825] ou quando a pessoa abordada deu versões contraditórias [STJ-000895568], e anulada quando havia só uma denúncia anônima sobre o veículo [STJ-000898128]. No TJSC, foi aceita quando a polícia já acompanhava o suspeito [TJSC-321796911666664133238469549061] [TJSC-321797370210169101200333372590], sentiu cheiro de maconha numa blitz [TJSC-321702470929449850438208767250], viu a droga dentro do carro [TJSC-321796912857708240909771233808] ou ouviu do motorista que havia uma arma [TJSC-321797610422507600641409288470]. Sobre a guarda municipal, uma decisão do STJ de outubro de 2024 anulou a revista por entender que ela não faz o trabalho de polícia [STJ-000887727]; depois que o STF admitiu esse policiamento, no Tema 656, a Sexta Turma passou a perguntar só se havia motivo concreto, e anulou a revista nos dois casos lidos por falta dele [STJ-000915061] [STJ-922271]."
    },
    {
     "titulo": "Ainda falta a regra geral",
-    "texto": "O STJ separou três temas para fixar uma regra que valha para todos: fuga ao ver a polícia (Tema 1438), nervosismo (Tema 1439) e denúncia anônima (Tema 1441). Nesta leitura, de dezembro de 2026, nenhum deles tinha resposta. Por enquanto, o resultado depende dos fatos de cada caso: no mesmo dia de novembro de 2026, uma denúncia anônima vaga não bastou [STJ-1528431], mas uma denúncia específica sobre um carro, que acelerou ao ver a viatura, bastou [STJ-1528523]."
+    "texto": "O STJ separou três temas para fixar uma regra que valha para todos: fuga ao ver a polícia (Tema 1438), nervosismo (Tema 1439) e denúncia anônima (Tema 1441). Nesta leitura, de dezembro de 2026, nenhum deles tinha resposta. Por enquanto, o resultado depende dos fatos de cada caso: no mesmo dia de novembro de 2026, o STJ disse que uma denúncia anônima vaga não bastou [STJ-1528431], mas uma denúncia específica sobre um carro, que acelerou ao ver a viatura, bastou [STJ-1528523]. No TJSC, os casos lidos de 27 de novembro a 17 de dezembro de 2026 não mostram mudança: continua a exigência de motivo concreto, com buscas anuladas [TJSC-321797510710076217107681339217] [TJSC-321797449433926152822474422956] e validadas [TJSC-321797430959826521383417626312] [TJSC-321796911666664133238509362778]. Recurso aceito em parte nem sempre quer dizer busca anulada: em vários casos ela foi mantida e só mudou a pena ou outro ponto [TJSC-321797524805656724331435859592] [TJSC-321797615154024069882764416050] [TJSC-321797342216920342650339101811]."
    }
   ],
   "favor": [
    "STJ-000917062",
    "STJ-000914999",
-   "STJ-000880713",
    "STJ-000898128",
    "STJ-1528431",
-   "TJSC-inf5001502582022824016720260409"
+   "TJSC-321797501987669257585925907085",
+   "TJSC-321797510710076217107681339217"
   ],
   "contra": [
    "STJ-000862930",
-   "STJ-000912825",
    "STJ-1496358",
    "STJ-1528523",
    "STJ-1528308",
-   "TJSC-321702470929449850438208767250"
+   "TJSC-321797430959826521383417626312",
+   "TJSC-321797593521494536533814420964"
   ],
   "tribunais": {
-   "STJ": "Exige um motivo concreto, conhecido antes da revista. Só nervosismo não basta [STJ-000917062], e denúncia anônima sobre um carro, sem nenhuma conduta suspeita, também não [STJ-000898128]. Se a denúncia é específica e o motorista acelera ao ver a viatura, a busca vale [STJ-1528523]. Correr da polícia foi aceito como motivo [STJ-000862930].",
-   "TJSC": "Exige o mesmo motivo concreto. Aceitou cheiro de maconha sentido numa blitz [TJSC-321702470929449850438208767250] e movimento típico de venda em ponto de tráfico [TJSC-inf5002773442025824050820260430]. Para uma câmara, denúncias anônimas sobre um carro específico já bastam para a busca nele [TJSC-321725359065559533759127429851]. Outra decidiu que fiscalização de trânsito, sozinha, não autoriza revistar o interior do carro [TJSC-inf5001502582022824016720260409].",
+   "STJ": "Exige um motivo concreto, conhecido antes da revista. Não aceitou só nervosismo [STJ-000917062], só andar mais rápido ao ver a viatura [STJ-000914999] nem denúncia anônima sobre um carro, sem nenhuma conduta suspeita [STJ-000898128]. Aceitou correr da polícia [STJ-000862930] e denúncia específica sobre um carro que acelerou ao ver a viatura [STJ-1528523].",
+   "TJSC": "Exige o mesmo motivo concreto. Anulou buscas feitas pelo nervosismo do motorista em local de tráfico [TJSC-321797501987669257585925907085] e por denúncia que não descrevia ninguém [TJSC-321797510710076217107681339217]. Aceitou fuga ao ver a polícia [TJSC-321797430959826521383417626312] e, em algumas câmaras, passo apressado com mudança de direção em local de tráfico [TJSC-321797264089664997328110458942] e denúncias anônimas sobre um carro específico [TJSC-321725359065559533759127429851].",
    "relacao": "parte",
-   "comparacao": "A regra é a mesma: é preciso um motivo concreto antes da revista. A diferença lida está na denúncia anônima sobre um carro: em 2024, uma câmara do TJSC a considerou suficiente, e uma turma do STJ disse que, sozinha, ela não basta."
+   "comparacao": "A regra é a mesma: é preciso um motivo concreto antes da revista. A diferença está em pontos concretos: câmaras do TJSC aceitaram denúncias anônimas sobre um carro específico e passo apressado com mudança de direção em local de tráfico; turmas do STJ não aceitaram só a denúncia sobre um carro nem só o passo apressado."
   },
   "estados": {
    "TJDFT": {
@@ -530,49 +842,68 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-26",
+  "ate": "2026-12-17",
   "tribunais": {
-   "TJSC": {
-    "total": 743,
+   "TJDFT": {
+    "total": 611,
     "placar": {
-     "negou": 536,
-     "aceitou": 28,
-     "outro": 24,
-     "em_parte": 114,
-     "nao_conheceu": 20,
-     "nao_identificado": 21
+     "aceitou": 37,
+     "negou": 357,
+     "outro": 59,
+     "em_parte": 155,
+     "nao_conheceu": 3
+    }
+   },
+   "TJSC": {
+    "total": 1263,
+    "placar": {
+     "em_parte": 231,
+     "negou": 827,
+     "nao_identificado": 22,
+     "aceitou": 98,
+     "outro": 59,
+     "nao_conheceu": 26
     }
    },
    "STJ": {
-    "total": 539,
+    "total": 524,
     "placar": {
-     "negou": 262,
-     "aceitou": 140,
+     "negou": 255,
+     "aceitou": 137,
      "outro": 12,
-     "nao_conheceu": 76,
-     "em_parte": 47,
+     "nao_conheceu": 72,
+     "em_parte": 46,
      "nao_identificado": 2
     }
    }
   },
   "internos": {
-   "STJ": {
-    "total": 2372,
+   "TJSC": {
+    "total": 37,
     "placar": {
-     "negou": 2190,
-     "aceitou": 83,
-     "em_parte": 29,
-     "nao_conheceu": 27,
-     "nao_identificado": 8,
-     "outro": 35
+     "aceitou": 3,
+     "outro": 2,
+     "negou": 29,
+     "nao_conheceu": 3
     }
    },
-   "TJSC": {
-    "total": 23,
+   "STJ": {
+    "total": 2320,
     "placar": {
-     "aceitou": 2,
-     "negou": 18,
-     "nao_conheceu": 3
+     "negou": 2143,
+     "em_parte": 27,
+     "aceitou": 82,
+     "nao_identificado": 8,
+     "outro": 33,
+     "nao_conheceu": 27
+    }
+   },
+   "TJDFT": {
+    "total": 33,
+    "placar": {
+     "negou": 27,
+     "aceitou": 4,
+     "em_parte": 2
     }
    }
   },

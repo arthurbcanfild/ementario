@@ -843,7 +843,9 @@
   ],
   "temas": [
    709,
-   1165
+   1165,
+   1354,
+   1374
   ],
   "vigiar": "exame criminologico|requisito subjetivo[^.]{0,80}progressao",
   "stf": {
@@ -5344,7 +5346,10 @@
    }
   ],
   "sumulas": [],
-  "temas": [],
+  "temas": [
+   1355,
+   1374
+  ],
   "vigiar": "associacao para o trafico",
   "tambem": [
    "associação para o tráfico absolvição falta de prova do vínculo estável",
@@ -6154,6 +6159,7 @@
   ],
   "temas": [
    1161,
+   1355,
    1367
   ],
   "stf": {
