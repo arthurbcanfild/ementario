@@ -40,7 +40,7 @@
   "STJ-000874631": {
    "quem": "defesa",
    "lado": "favor",
-   "nota": "A defesa conseguiu anular as provas e absolver o acusado. Ele andava em frente a uma pensão e voltou para dentro ao ver os policiais. O tribunal disse que isso é só desconfiança dos policiais, sem fato concreto nem investigação antes.",
+   "nota": "A defesa conseguiu anular as provas e absolver o acusado. Ele andava em frente a uma pensão e voltou para a pensão ao ver os policiais. O tribunal disse que isso é só desconfiança dos policiais, sem fato concreto nem investigação antes.",
    "trecho": "além do simples fato de o paciente ter retornado de seu caminho, e o fato de os policiais terem desconfiado da sua conduta, por um critério subjetivo dos policiais"
   },
   "STJ-000909224": {
@@ -70,7 +70,7 @@
   "STJ-1436719": {
    "quem": "defesa",
    "lado": "contra",
-   "nota": "A defesa quis anular as buscas na pessoa e no carro e perdeu. O motorista fez um retorno brusco na via e, no início, resistiu à ordem de descer. O tribunal aceitou esses fatos como motivo concreto.",
+   "nota": "A defesa quis anular as buscas na pessoa e no carro e perdeu. O carro fez um retorno brusco na via e a pessoa, no início, resistiu à ordem de descer. O tribunal aceitou esses fatos como motivo concreto.",
    "trecho": "a circunstância de o veículo ter sido conduzido de forma abrupta em via pública, somada à resistência inicial do recorrente em acatar a ordem policial para descer do automóvel"
   },
   "STJ-000887720": {
@@ -312,7 +312,7 @@
    },
    {
     "titulo": "Denúncia anônima",
-    "texto": "Sozinha, não bastou [STJ-000831218] [STJ-000843110] [STJ-1528431], nem quando somada só ao nervosismo [STJ-000915061]. Foi aceita quando veio com tentativa de fuga [STJ-000893353] [STJ-000893943] ou quando era específica, foi conferida no local e a pessoa escondeu o rosto e jogou fora um objeto [STJ-1528308]. Também valeu com nervosismo e um gesto de esconder algo, em caso que já tinha um veículo identificado [STJ-1528366]."
+    "texto": "Sozinha, não bastou [STJ-000831218] [STJ-000843110] [STJ-1528431], nem quando somada só ao nervosismo [STJ-000915061]. Foi aceita quando veio com tentativa de fuga [STJ-000893353] [STJ-000893943] ou quando era específica, foi conferida no local e a pessoa escondeu o rosto, tentou escapar e jogou fora um objeto [STJ-1528308]. Também valeu com nervosismo e um gesto de esconder algo, em caso que já tinha um veículo identificado [STJ-1528366]."
    },
    {
     "titulo": "Fugir ou jogar algo fora",
@@ -324,11 +324,11 @@
    },
    {
     "titulo": "Carro e guarda municipal",
-    "texto": "A busca em carro segue a mesma exigência da revista na pessoa [STJ-000842242] [STJ-1436719]. Foi aceita, por exemplo, quando os ocupantes se abaixaram ao ver a viatura [STJ-000912825] ou quando a pessoa parada deu versões contraditórias [STJ-000895568]. Sobre a guarda municipal, uma decisão de outubro de 2024 anulou a revista por entender que ela não faz o trabalho de polícia [STJ-000887727]. Depois que o STF admitiu esse policiamento, no Tema 656, a Sexta Turma passou a perguntar só se havia motivo concreto, e anulou a revista nos dois casos lidos por falta dele [STJ-000915061] [STJ-922271]."
+    "texto": "A busca em carro segue a mesma exigência da revista na pessoa [STJ-000842242] [STJ-1436719]. Foi aceita, por exemplo, quando os ocupantes se abaixaram ao ver a viatura [STJ-000912825] ou quando a pessoa abordada deu versões contraditórias [STJ-000895568], e anulada quando havia só uma denúncia anônima sobre o veículo [STJ-000898128]. Sobre a guarda municipal, uma decisão de outubro de 2024 anulou a revista por entender que ela não faz o trabalho de polícia [STJ-000887727]. Depois que o STF admitiu esse policiamento, no Tema 656, a Sexta Turma passou a perguntar só se havia motivo concreto, e anulou a revista nos dois casos lidos por falta dele [STJ-000915061] [STJ-922271]."
    },
    {
     "titulo": "Ainda falta a regra geral",
-    "texto": "O STJ separou três temas para fixar uma regra que valha para todos: fuga ao ver a polícia (Tema 1438), nervosismo (Tema 1439) e denúncia anônima (Tema 1441). Nesta leitura, de dezembro de 2026, nenhum deles tinha resposta. Por enquanto, o resultado depende dos fatos de cada caso: no mesmo dia de novembro de 2026, uma denúncia anônima vaga não bastou [STJ-1528431] e uma específica, somada à fuga do carro descrito nela, bastou [STJ-1528523]."
+    "texto": "O STJ separou três temas para fixar uma regra que valha para todos: fuga ao ver a polícia (Tema 1438), nervosismo (Tema 1439) e denúncia anônima (Tema 1441). Nesta leitura, de dezembro de 2026, nenhum deles tinha resposta. Por enquanto, o resultado depende dos fatos de cada caso: no mesmo dia de novembro de 2026, uma denúncia anônima vaga não bastou [STJ-1528431], mas uma denúncia específica sobre um carro, que acelerou ao ver a viatura, bastou [STJ-1528523]."
    }
   ],
   "favor": [

@@ -214,7 +214,7 @@
   "STJ-936916": {
    "quem": "defesa",
    "lado": "contra",
-   "nota": "O réu perdeu nesse ponto: a polícia já investigava um roubo e viu a fuga dele, o que justificou a entrada. O recurso foi aceito em parte só para reduzir a pena.",
+   "nota": "O réu perdeu nesse ponto: a polícia já investigava um roubo e viu a fuga dele, o que justificou a entrada. O recurso foi aceito em parte, mas para reduzir a pena e abrandar o regime.",
    "trecho": "os policiais tinham investigação prévia de roubo e presenciaram a fuga do acusado"
   },
   "STJ-1526035": {
@@ -320,7 +320,7 @@
    },
    {
     "titulo": "O que foi visto ou sentido antes da entrada",
-    "texto": "A entrada foi aceita quando os policiais já tinham flagrado a venda [STJ-000903614], viram drogas e arma serem arremessadas de dentro da casa [STJ-000896622] ou vigiaram o suspeito e viram a entrega na rua [STJ-1492298]. O cheiro de droga também conta, mas o relato deve ser conferido com rigor; ele foi aceito num caso em que havia cerca de 80 kg na casa e as drogas foram vistas pela janela [STJ-1528445]. Descobrir o crime só depois de entrar não salva a busca [STJ-000893570] [STJ-1528445]. E, quando a suspeita era antiga e a polícia podia ter pedido o mandado, a prova foi anulada [STJ-000832482]."
+    "texto": "A entrada foi aceita quando os policiais já tinham flagrado a venda [STJ-000903614], viram drogas e arma serem arremessadas de dentro da casa [STJ-000896622] ou monitoraram antes, viram a entrega na rua e confirmaram que a droga ficava na casa [STJ-1492298]. O cheiro de droga também conta, mas o relato deve ser conferido com rigor; ele foi aceito num caso em que havia cerca de 80 kg na casa e as drogas foram vistas pela janela [STJ-1528445]. Descobrir o crime só depois de entrar não salva a busca [STJ-000893570] [STJ-1528445]. E, quando a suspeita era antiga e a polícia podia ter pedido o mandado, a prova foi anulada [STJ-000832482]."
    },
    {
     "titulo": "Autorização do morador",
@@ -347,5 +347,20 @@
    "STJ-1482339",
    "STJ-000903614"
   ]
+ },
+ "retrato": {
+  "ate": "2026-11-26",
+  "total": 3184,
+  "placar": {
+   "negou": 2742,
+   "aceitou": 240,
+   "outro": 29,
+   "nao_conheceu": 95,
+   "em_parte": 63,
+   "nao_identificado": 15
+  },
+  "precedentes": {
+   "Tema 1163": "sem tese"
+  }
  }
 }

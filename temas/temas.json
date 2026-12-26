@@ -93,7 +93,7 @@
    },
    {
     "nome": "Quem transporta a droga (\"mula\")",
-    "regra": "\"?mulas?\\b|transporte (?:interestadual )?d[ae] (?:droga|grande)|transportador"
+    "regra": "\\bmulas?\\b|transporte (?:interestadual )?d[ae] (?:droga|grande)|\\btransportador"
    },
    {
     "nome": "Reincidência ou maus antecedentes",
@@ -137,7 +137,7 @@
   "recortes": [
    {
     "nome": "Quantidade de droga",
-    "regra": "quantidade[^.;]{0,40}(?:droga|entorpecente|cocaina|maconha|crack|apreendid)"
+    "regra": "quantidade[^.;]{0,60}(?:drog|entorpec|cocaina|maconha|crack|apreend)|(?:drog|entorpec)[^.;]{0,40}quantidade|\\d ?(?:kg|g|gramas|quilos|quilogramas|toneladas?)\\b[^.;]{0,25}(?:drog|entorpec|cocaina|maconha|crack|haxixe|skunk|mdma)"
    },
    {
     "nome": "Risco de novos crimes",
@@ -148,16 +148,12 @@
     "regra": "contemporaneidade|contemporane[oa]"
    },
    {
-    "nome": "Medidas alternativas à prisão",
-    "regra": "medidas? cautelar(?:es)? (?:diversas?|alternativas?)|medidas alternativas|cautelares diversas"
-   },
-   {
     "nome": "Mãe ou pai de criança",
     "regra": "domiciliar[^.;]{0,120}(?:filh|crianca|mae|genitora|menor)|(?:filh|crianca|mae|genitora)[^.;]{0,120}domiciliar"
    },
    {
-    "nome": "Organização criminosa",
-    "regra": "organizacao criminosa|faccao|orcrim"
+    "nome": "Organização ou associação criminosa",
+    "regra": "(?:organizacao|associacao) criminosa|\\bfaccao|orcrim"
    },
    {
     "nome": "Demora no processo",
@@ -168,7 +164,7 @@
    676
   ],
   "temas": [],
-  "vigiar": "prisao preventiva"
+  "vigiar": "(?:decret|convert|convers|requisito|manuten|revog|reavali)[^.]{0,60}prisao preventiva|prisao preventiva[^.]{0,40}(?:de oficio|requisito|reavali)"
  },
  {
   "slug": "busca-domiciliar",
@@ -201,15 +197,15 @@
    },
    {
     "nome": "Fuga para dentro de casa",
-    "regra": "fuga|fugiu|empreend(?:eu|eram)|correu"
+    "regra": "\\bfuga|fugiu|fugir|empreend(?:eu|eram)|(?:saiu|sair|sairam) correndo|\\bcorreu (?:para|ao)|evadi"
    },
    {
     "nome": "Droga ou arma vista de fora",
-    "regra": "visualiz|avist|cheiro|odor|arremess|dispens(?:ou|ar)"
+    "regra": "(?:visualiz|avist)[^.;]{0,60}(?:drog|entorpec|maconha|cocaina|crack|\\barma|substancia|sacola|embalag|porco)|cheiro|\\bodor|arremess|dispens(?:ou|ar|ando)"
    },
    {
     "nome": "Vigilância antes da entrada",
-    "regra": "campana|monitoramento|investigacoes? previas?|diligencias? previas?|investigacao previa"
+    "regra": "campana|(?<!(?:sem|ausencia de|falta de|houvesse)[a-z ]{0,20})(?:monitoramento|(?:investigac(?:ao|oes)|diligencias?|observac(?:ao|oes)) (?:previas?|anterior(?:es)?|preliminar(?:es)?))"
    },
    {
     "nome": "Busca pessoal antes",
@@ -257,7 +253,7 @@
    },
    {
     "nome": "Fuga ao ver a polícia",
-    "regra": "fuga|fugiu|fugir|empreend(?:eu|eram)|correu|evadi"
+    "regra": "\\bfuga|fugiu|fugir|empreend(?:eu|eram)|(?:saiu|sair|sairam) correndo|\\bcorreu (?:para|ao)|evadi|evasao|acelerou|desvencilhar"
    },
    {
     "nome": "Busca em veículo",
@@ -270,6 +266,10 @@
    {
     "nome": "Local conhecido por tráfico",
     "regra": "(?:local|area|ponto|regiao)[^.;]{0,30}(?:conhecid|trafico|venda de drogas)"
+   },
+   {
+    "nome": "Jogou algo fora",
+    "regra": "dispens(?:ou|ar|ando|ado|ada)\\b|descart(?:ou|ar|ando|ado|ada)|arremess|\\bjog(?:ou|ar|ando)|abandon(?:ou|ar|ando)"
    }
   ],
   "sumulas": [],
@@ -307,11 +307,11 @@
   "recortes": [
    {
     "nome": "Há outras provas",
-    "regra": "outr[ao]s? (?:provas?|elementos)|provas? independentes?|elementos (?:de prova )?independentes|corroborad"
+    "regra": "(?<!(?:ausencia|falta|inexistencia|carencia|sem)(?: de)? )(?<!(?:inexist|nao ha|nao hav)[a-z]* )outr[ao]s (?:provas|elementos)|(?<!(?:ausencia|falta|inexistencia|sem)(?: de)? )(?:provas|elementos)[a-z ]{0,14} independentes|(?<!nao (?:foi |foram |fo(?:i|ram) sequer )?)corroborad"
    },
    {
     "nome": "Reconhecimento era a única prova",
-    "regra": "unic[ao] (?:prova|elemento)|exclusivamente (?:n[oa]|em) reconhecimento|apenas (?:n[oa]|em) reconhecimento|exclusivamente com base"
+    "regra": "unic[ao] (?:prova|elemento)|(?<!nao [a-z ]{0,25})(?:exclusivamente|apenas|unicamente|somente)(?: com base)? (?:n[oa]|em|pel[oa])s? (?:suposto )?reconhecimento|(?<!nao [a-z ]{0,25})(?:exclusivamente|unicamente) com base"
    },
    {
     "nome": "Foto única ou álbum de suspeitos",
@@ -323,11 +323,11 @@
    },
    {
     "nome": "Vítima já conhecia a pessoa",
-    "regra": "(?:ja )?(?:conhecia|conhecid[oa]) (?:d[ao] |o |a )|previamente conhecid|individualizacao"
+    "regra": "(?:pessoa|agente|autor|acusado|reu|suspeito)s? (?:ja )?(?:previamente )?conhecid|\\bconhecia[m]? (?:o |a |d)|(?:ja|previamente) conhec(?:ia|id)|interacao previa|identificacao nominal"
    },
    {
     "nome": "Prisão em flagrante logo depois",
-    "regra": "flagrante"
+    "regra": "(?<!nao (?:foi |foram )?)(?:pres[oa]s?|prisao|detid[oa]s?) em flagrante|(?:pres[oa]s?|detid[oa]s?|abordad[oa]s?|localizad[oa]s?) (?:logo|minutos|momentos|horas) (?:depois|apos)|logo apos (?:o crime|os fatos|o roubo|a pratica)"
    }
   ],
   "sumulas": [],
@@ -369,27 +369,27 @@
   "recortes": [
    {
     "nome": "Pagou só uma parte",
-    "regra": "pagamento parcial|pagamentos parciais|parcialmente (?:pag|adimpl)|adimplemento (?:parcial|substancial)|quitacao parcial"
+    "regra": "(?:pagamentos?|depositos?|adimplemento|quitacao) parcia(?:l|is)|adimplemento substancial|parcialmente (?:pag|adimpl|quit)|ainda que parcialmente"
    },
    {
     "nome": "Dívida antiga",
-    "regra": "(?:divida|debito|parcelas?|prestacoes)[^.;]{0,30}(?:antig|preterit)|atualidade|urgencia|tres (?:ultimas )?(?:prestacoes|parcelas)|sumula n?\\.? ?309"
+    "regra": "(?:divida|debito|parcela|prestac|aliment|montante|valor)[^.;]{0,50}(?:antig|preteri)|atualidade|contemporaneidade|(?:divida|debito)(?: e)? atual\\b|divida[^.;]{0,15}prolong|(?:trans|de)curso d[eo] tempo|inadimplemento ininterrupto|periodo de inadimplencia"
    },
    {
     "nome": "Desemprego ou falta de dinheiro",
-    "regra": "desempreg|incapacidade (?:financeira|economica|de pagar)|impossibilidade (?:absoluta|financeira|economica|de pagamento)|situacao financeira|hipossufici"
+    "regra": "desempreg|sem emprego|poucos recursos|capacidade (?:financeira|economica|de pag)|(?:condicao|situacao) (?:financeira|economica)|penuria|impossibilidade (?:absoluta|financeira|economica|de pagamento)|absoluta impossibilidade|hipossufici"
    },
    {
     "nome": "Filho maior de idade",
-    "regra": "maioridade|maior(?:es)? de idade|filh[oa]s? maior|atingiu a maior|capaz"
+    "regra": "maioridade|maior(?:es)? de idade|maior idade|(?:filh[oa]s?|credor(?:a|es|as)?|alimentand[oa]s?)(?: e| sao| ja)? maior(?:es)?\\b|maior(?:es)?,? (?:e )?capaz"
    },
    {
     "nome": "Ex-marido, ex-mulher ou avós",
-    "regra": "ex-?conjuge|ex-?espos|ex-?mulher|ex-?marido|ex-?companheir|avos\\b|avoeng|avo patern"
+    "regra": "(?<!em especial de )ex-? ?(?:conjuge|espos|mulher|marido|companheir)|avos\\b|avoeng|avo patern"
    },
    {
     "nome": "Regime da prisão",
-    "regra": "domiciliar|regime (?:fechado|semiaberto|aberto)|pandemia|covid"
+    "regra": "domiciliar|regime (?:prisional(?! (?:fechado|d[oe] cumprimento))|semi-?aberto|aberto)|(?:^|[.;] )regime fechado|(?:cumpri|substitu)[^.;]{0,60}regime fechado|arrefecimento da pandemia|(?:prisao|prisional|prisoes)[^.;]{0,60}(?:pandemia|covid|coronavirus)|(?:pandemia|covid|coronavirus)[^.;]{0,60}(?:prisao civil|prisoes civis)"
    }
   ],
   "sumulas": [
@@ -430,15 +430,15 @@
   "recortes": [
    {
     "nome": "Imóvel, inclusive financiado",
-    "regra": "imove(?:l|is)"
+    "regra": "imovel|(?<!moveis e )imoveis(?! e moveis)|terreno|benfeitoria"
    },
    {
     "nome": "FGTS, verbas do trabalho ou previdência",
-    "regra": "fgts|verbas? (?:trabalhista|rescisori|indenizatori)|previdencia (?:privada|complementar)|vgbl|pgbl|fundo de garantia"
+    "regra": "fgts|(?:verbas?|creditos?) (?:de natureza )?(?:trabalhista|rescisori|indenizatori|previdenciari)|(?:reclamatoria|reclamacao) trabalhista|previdencia (?:privada|complementar)|vgbl|pgbl|fundo de garantia"
    },
    {
     "nome": "Empresa e cotas",
-    "regra": "quotas|cotas (?:societ|socia)|sociedade (?:empresari|limitada|simples|de advog)|participac(?:ao|oes) societ|empresa"
+    "regra": "quotas|cotas (?:de sociedade|societ|socia)|sociedades? (?:empresari|limitada|simples|de advo[gc])|participac(?:ao|oes) societ|lucros societ|empresa"
    },
    {
     "nome": "Separação de bens",
@@ -446,15 +446,15 @@
    },
    {
     "nome": "Dívidas do casal",
-    "regra": "dividas?|passivo"
+    "regra": "dividas?\\b(?! passivas)|financiamento estudantil|passivo (?:do casal|comum|conjugal)"
    },
    {
     "nome": "Esforço comum",
     "regra": "esforco comum"
    },
    {
-    "nome": "Herança ou doação",
-    "regra": "heranca|doacao|doad|herdad|sub-?rog"
+    "nome": "Herança, doação ou bem próprio",
+    "regra": "heranca|herdad|direitos hereditarios|doac(?:ao|oes)|doad|sub-?rog"
    }
   ],
   "sumulas": [
@@ -497,11 +497,11 @@
   "recortes": [
    {
     "nome": "Depois da morte de um deles",
-    "regra": "post ?mortem|falecid|falecimento|de cujus|obito|morte"
+    "regra": "post.?mortem|postum[ao]|falecid|falecimento|de cujus|obito|morte"
    },
    {
-    "nome": "Relação ao mesmo tempo que um casamento",
-    "regra": "concubin|simultane|casad[oa]|paralel|separacao de fato|impediment"
+    "nome": "Casamento ou outra união ao mesmo tempo",
+    "regra": "concubin|separacao de fato|separad[oa]s? de fato|(?:concomitan|simultane|paralel)[^.]{0,40}(?:casamento|matrimonio)|(?:homem|mulher|pessoa|parceir[oa]|companheir[oa]|convivente) casad[oa]|(?:uniao|relacao|familia|relacionamento) (?:estavel )?(?:paralel|simultane|concomitan)|(?:unioes|relacoes|familias) (?:estaveis )?(?:paralel|simultane|concomitan)|periodos coincidentes"
    },
    {
     "nome": "Namoro ou união estável",
@@ -509,19 +509,15 @@
    },
    {
     "nome": "Moravam juntos",
-    "regra": "coabita|residiam|moravam|mesmo teto|vida em comum"
+    "regra": "(?<!deveres de |dever de |(?:espos[oa]|conjuges?).{0,40})coabita|residiam|moravam|morar juntos|mesmo teto|residencia comum"
    },
    {
     "nome": "Mesmo sexo",
     "regra": "homoafetiv|mesmo sexo"
    },
    {
-    "nome": "Pensão por morte",
-    "regra": "pensao"
-   },
-   {
     "nome": "Regime de bens",
-    "regra": "regime (?:de|da|patrimonial)|separacao obrigatoria|comunhao parcial"
+    "regra": "(?<!independentemente do |cessacao do )regime (?:patrimonial|(?:legal )?d[ae] (?:divisao de bens|bens|comunhao|separacao|participacao))|separacao (?:obrigatoria|legal|total|convencional)|comunhao (?:parcial|universal)|pacto antenupcial"
    }
   ],
   "sumulas": [
@@ -563,27 +559,27 @@
   "recortes": [
    {
     "nome": "Recusa ao exame de DNA",
-    "regra": "recusa|negativa (?:em|de|a) (?:se )?(?:submet|realiz)|sumula n?\\.? ?301"
+    "regra": "recus(?:a|ou|ar|ando)\\b|recursou-se|resistencia injustificada|(?:deixou de|nao) comparec\\w+ (?:ao|a) (?:exame|pericia)|negativa (?:em|de|a) (?:se )?(?:submet|realiz)|sumula n?\\.? ?301"
    },
    {
     "nome": "Vínculo de afeto",
-    "regra": "socioafetiv|socio-afetiv|afetiv|multiparental"
+    "regra": "socio[- ]?afetiv|(?:paternidade|maternidade|filiacao|parentalidade|pai|mae) afetiv|(?<!invocacao de )(?:vinculo|laco)s? (?:afetiv|de afeto)|multiparental|posse d[eo] estado de filh|adocao a brasileira"
    },
    {
     "nome": "Processo antigo já encerrado",
-    "regra": "coisa julgada|rescisoria|relativizacao"
+    "regra": "coisa julgada|rescisoria|relativizacao|querela nullitatis"
    },
    {
     "nome": "Registro feito por engano",
-    "regra": "negatoria|anula(?:cao|toria)|vicio de consentimento|erro (?:substancial|no|quanto)|falsidade d[oe] registro"
+    "regra": "negatoria (?:de|da) (?:investigacao de )?(?:paternidade|filiacao)|vicios? (?:de|do) consentimento|erro substancial|falsidade d[oe] registro"
    },
    {
     "nome": "Suposto pai já morreu",
-    "regra": "post ?mortem|falecid|herdeir|espolio|exumacao|de cujus|avoeng"
+    "regra": "post ?mortem|pos[- ]morte|falecid|pai (?:registral |biologico )?faleceu|apos o obito|espolio|exumacao|de cujus|peticao de heranca|herdeiros d[oe] (?:suposto |pretenso )?(?:pai|investigado|genitor)|herdeiros (?:ao|a|em) [a-z ]{0,30}dna"
    },
    {
     "nome": "Alimentos junto",
-    "regra": "aliment"
+    "regra": "\\balimentos\\b|(?:cumulada com|c\\.?/?c\\.?) (?:pedido de )?(?:fixacao de )?pensao alimenticia"
    }
   ],
   "sumulas": [
@@ -591,7 +587,9 @@
    277,
    301
   ],
-  "temas": [],
+  "temas": [
+   1200
+  ],
   "vigiar": "investiga[a-z]+ de paternidade|\\bdna\\b|filiacao",
   "tambem": [
    "negatória de paternidade",
@@ -633,31 +631,35 @@
    },
    {
     "nome": "Dano moral",
-    "regra": "danos? mora(?:l|is)"
+    "regra": "(?<!(?:c/c|c\\.c\\.|cumulad[ao] com)(?: pedido de)?(?: \\w+ (?:por|de))? )danos? mora(?:l|is)"
    },
    {
     "nome": "Autismo",
     "regra": "autis|\\btea\\b"
    },
    {
+    "nome": "Câncer",
+    "regra": "\\bcancer|\\bneoplas|oncolog|adenocarcinoma"
+   },
+   {
     "nome": "Remédio em casa ou de uso não previsto na bula",
-    "regra": "off.?label|uso domiciliar|medicament|canabidiol|antineoplasic"
+    "regra": "off.?label|fora da bula|canabidiol|antineoplasicos? ora(?:l|is)|uso domiciliar|(?:medicamentos?|medicacao) (?:\\w+ ){0,2}domiciliar"
    },
    {
     "nome": "Internação ou cuidado em casa",
-    "regra": "home care|internacao domiciliar|domiciliar"
+    "regra": "(?<!medicacao assistida \\()home care|(?<!(?:medicamentos?|medicacao) (?:para|de|em) )(?:internacao|atendimento|assistencia|tratamento|cuidados?) domiciliar"
    },
    {
     "nome": "Cirurgia reparadora após bariátrica",
-    "regra": "bariatrica|reparador"
+    "regra": "bariatrica|(?:cirurgia|plastica|procedimento|carater|natureza)s? (?:\\w+ ){0,3}reparador"
    },
    {
     "nome": "Urgência ou carência",
-    "regra": "carencia|emergencia|urgencia"
+    "regra": "carencia|(?<!saude as situacoes de )emergencia|(?<!tutelas? (?:\\w+ )?de )urgencia"
    },
    {
     "nome": "Fora da rede do plano",
-    "regra": "rede credenciada|fora da rede|reembolso|nao credenciad"
+    "regra": "fora da rede|reembols|nao credenciad|(?<!(?:profissiona(?:l|is)|medicos?|hospita(?:l|is)|clinicas?) da |por sua )rede credenciada"
    }
   ],
   "sumulas": [
@@ -672,6 +674,8 @@
    1067,
    1069,
    1082,
+   1295,
+   1314,
    1316,
    1365,
    1375,

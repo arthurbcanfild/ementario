@@ -46,7 +46,7 @@
   "STJ-935780": {
    "quem": "defesa",
    "lado": "contra",
-   "nota": "A defesa pediu a soltura. O tribunal negou: além de maconha e cocaína, havia arma de fogo e dinheiro, e o preso tinha várias condenações e respondia a outras ações penais.",
+   "nota": "A defesa pediu a soltura. O tribunal negou: além de maconha e cocaína, havia arma de fogo e dinheiro, e o preso era reincidente várias vezes e respondia a outras ações penais.",
    "trecho": "A reincidência do agravante e o fato de responder a outras ações penais demonstram risco concreto de reiteração delitiva"
   },
   "STJ-000828708": {
@@ -136,7 +136,7 @@
   "STJ-1518039": {
    "quem": "defesa",
    "lado": "contra",
-   "nota": "A defesa disse que a droga era pouca e que o preso tem residência e trabalho. O tribunal negou: eram 74 pinos de cocaína, 11 pedras de crack e 11 porções de maconha, e ele tem duas condenações anteriores, uma por tráfico.",
+   "nota": "A defesa disse que a quantidade de droga não justificava a prisão e que o preso tem residência e trabalho. O tribunal negou: eram 74 pinos de cocaína, 11 pedras de crack e 11 porções de maconha, e ele tem duas condenações anteriores, uma por tráfico.",
    "trecho": "possui duas condenações anteriores, uma delas pelo delito de tráfico de drogas"
   },
   "STJ-1498480": {
@@ -206,9 +206,9 @@
    "trecho": "demonstrada impossibilidade de tratamento no estabelecimento prisional da doença grave que o acomete"
   },
   "STJ-1453341": {
-   "quem": "mp",
+   "quem": null,
    "lado": "contra",
-   "nota": "Por maioria, o tribunal aceitou o recurso e decidiu pela prisão: cerca de 10,4 kg de maconha bastam para justificá-la, e o fim da fase de provas não obriga a soltar. A ementa não nomeia quem recorreu, mas todos os motivos são a favor da prisão, o que indica a acusação.",
+   "nota": "Por maioria, o tribunal aceitou o recurso e decidiu pela prisão: cerca de 10,4 kg de maconha bastam para justificá-la, e o fim da fase de provas não obriga a soltar. A ementa não diz quem recorreu.",
    "trecho": "A apreensão de aproximadamente 10,4 kg de maconha constitui dado objetivo suficiente para justificar a custódia cautelar"
   },
   "STJ-000805523": {
@@ -220,7 +220,7 @@
   "STJ-000812437": {
    "quem": "defesa",
    "lado": "favor",
-   "nota": "A defesa conseguiu trocar a prisão por medidas mais leves. O preso respondia a outra ação penal e já tinha recebido liberdade provisória, mas a quantidade de droga não era expressiva e não houve violência.",
+   "nota": "A defesa conseguiu parte do que pediu: a prisão foi trocada por medidas mais leves. O preso respondia a outra ação penal e já tinha recebido liberdade provisória, mas a quantidade de droga não era expressiva e não houve violência.",
    "trecho": "não foi apreendida quantidade de droga indicativa, por si só, da periculosidade do agente, a ponto de justificar o encarceramento preventivo"
   },
   "STJ-000817886": {
@@ -262,7 +262,7 @@
   "STJ-000811612": {
    "quem": "defesa",
    "lado": "favor",
-   "nota": "A defesa conseguiu trocar a prisão por medidas mais leves. O preso era reincidente no mesmo tipo de crime, mas a quantidade de drogas não era expressiva e não houve violência.",
+   "nota": "A defesa conseguiu parte do que pediu: a prisão foi trocada por medidas mais leves. O preso era reincidente no mesmo tipo de crime, mas a quantidade de drogas não era expressiva e não houve violência.",
    "trecho": "a prisão preventiva foi decretada em razão de o recorrente ser reincidente específico. Entretanto, não foi apreendida quantidade de droga indicativa, por si só, da periculosidade do agente"
   },
   "STJ-1528286": {
@@ -303,12 +303,12 @@
   }
  },
  "resumo": {
-  "frase": "É preciso apontar fatos concretos que mostrem perigo em soltar; a gravidade do crime em tese não basta. Nos casos lidos, a prisão foi mantida por violência grave, muita droga, armas, grupo criminoso ou risco de novos crimes, e foi trocada por medidas mais leves em casos de tráfico com pouca droga e sem violência.",
+  "frase": "É preciso apontar fatos concretos que mostrem perigo em soltar; a gravidade do crime em tese não basta. Nos casos lidos, a prisão foi mantida por violência grave, muita droga, armas, grupo criminoso ou risco de novos crimes, e foi trocada por medidas mais leves em casos de tráfico sem grande quantidade de droga e sem violência.",
   "conclusivo": true,
   "pontos": [
    {
     "titulo": "Gravidade do caso concreto",
-    "texto": "A prisão precisa se apoiar em circunstâncias do caso, e não só no tipo de crime [STJ-1528415]. Pesaram, por exemplo, a emboscada com extrema violência [STJ-000888094], as agressões até a morte no chamado \"tribunal do tráfico\" [STJ-1503145] e os abusos repetidos atribuídos ao padrasto da vítima [STJ-1528341]. Interromper a atuação de organização criminosa também serve de motivo [STJ-000842656] [STJ-000877226]."
+    "texto": "A prisão precisa se apoiar em circunstâncias do caso, e não só no tipo de crime [STJ-1528415]. Pesaram, por exemplo, a emboscada com extrema violência [STJ-000888094], as agressões até a morte no chamado \"tribunal do tráfico\" [STJ-1503145] e os abusos repetidos atribuídos ao padrasto da vítima [STJ-1528341]. Indícios de participação em organização criminosa também servem de motivo [STJ-000877226], pela necessidade de interromper ou diminuir a atuação do grupo [STJ-000842656]."
    },
    {
     "titulo": "Quantidade de droga",
@@ -320,7 +320,7 @@
    },
    {
     "titulo": "O tempo e o andamento do processo",
-    "texto": "O que conta é se os motivos da prisão continuam atuais, e não só a data do fato [STJ-1497838] [STJ-1503144]. O fim da fase de provas também não obriga a soltar se outro motivo permanece [STJ-1503145] [STJ-1453341]. Em um caso, por maioria, o risco para a investigação foi considerado superado depois da denúncia, e o preso, com doença grave sem tratamento na prisão, foi para a domiciliar [STJ-000871433]."
+    "texto": "O que conta é se os motivos da prisão continuam atuais, e não só a data do fato [STJ-1497838] [STJ-1503144]. O fim da fase de provas também não obriga a soltar se outro motivo permanece [STJ-1503145] [STJ-1453341]. Em um caso, por maioria, o risco para a investigação foi considerado superado depois da denúncia, e o preso, com doença grave que não podia ser tratada na cadeia, foi para a prisão domiciliar [STJ-000871433]."
    },
    {
     "titulo": "Bons antecedentes, trabalho e família",
@@ -361,8 +361,7 @@
   },
   "precedentes": {
    "Súmula 676": "vigente",
-   "Tema 1258": "com tese (2025-06-11)",
-   "Tema 1457": "sem tese"
+   "Tema 1258": "com tese (2025-06-11)"
   }
  }
 }
