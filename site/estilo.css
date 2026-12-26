@@ -34,7 +34,7 @@ button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--caneta); outline-offset: 2px; }
 h1, h2, h3 { font-family: var(--titulo); font-weight: 700; text-wrap: balance; }
 .largura { max-width: 70rem; margin: 0 auto; padding: 0 var(--margem); }
-.junto { white-space: nowrap; }
+.junto { display: inline-block; max-width: 100%; } /* desce inteiro para a outra linha, e só quebra se não couber nela */
 
 /* ---------- topo: nome, abas e capa */
 .cabeca { padding-top: .7rem; }
@@ -222,6 +222,7 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 .gaveta summary { display: block; list-style: none; padding: 0; font-weight: 400; } .gaveta summary::-webkit-details-marker { display: none; }
 .gaveta .aba { position: relative; display: flex; gap: .6rem; align-items: baseline; justify-content: space-between; width: fit-content; min-height: var(--aba); padding: .7rem 1rem 0; border-radius: .6rem .6rem 0 0; background: var(--capa); white-space: nowrap; }
 @media (max-width: 59.99rem) { .gaveta .pasta:nth-child(3n+2) .aba { margin-left: auto; } .gaveta .pasta:nth-child(3n) .aba { margin-left: 18%; } }
+@media (max-width: 23rem) { .gaveta .pasta:nth-child(3n) .aba { margin-left: 6%; } }
 .gaveta .aba b { font: 700 1.0625rem/1.3 var(--titulo); } .gaveta .aba small { font-size: .8125rem; }
 .gaveta summary::after { content: ""; display: block; height: calc(var(--aba) + .55rem); background: var(--capa); border-radius: .6rem .6rem 0 0; box-shadow: inset 0 1.5px 0 var(--dobra); }
 .gaveta .pasta:first-child summary::after { border-top-left-radius: 0; }
@@ -241,8 +242,8 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 
 /* ---------- página de um tema */
 .partes { position: sticky; top: 0; background: var(--papel); border-bottom: 1px solid var(--linha); z-index: 3; }
-.partes .largura { display: flex; gap: 1.4rem; overflow-x: auto; }
-.partes a { padding: .75rem 0; font-weight: 600; font-size: .9375rem; text-decoration: none; }
+.partes .largura { display: flex; gap: 1.1rem; overflow-x: auto; }
+.partes a { white-space: nowrap; padding: .75rem 0; font-weight: 600; font-size: .9375rem; text-decoration: none; }
 .partes a:hover { text-decoration: underline; }
 #tudo section { scroll-margin-top: 3.5rem; min-width: 0; margin-bottom: 2.75rem; }
 #tudo h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 .7rem; }
