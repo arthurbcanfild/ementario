@@ -68,8 +68,6 @@ def esconder(texto, nomes):
 def converter(s):
     """Devolve (registro, motivo): sem registro, o motivo diz por que ficou de fora."""
     ementa = regras.juntar(s.get("ementa_texto") or "")
-    if _SIGILO.search(s.get("partes_lista_texto") or "") or _SIGILO.search(ementa[:200]):
-        return None, "sigilo"
     if len(ementa) < 30 or not s.get("julgamento_data") or not s.get("titulo"):
         return None, "sem dados"
     relator = tjsc.nome_relator(re.sub(r"\s*\(.*", "", s.get("relator_acordao_nome") or s.get("relator_processo_nome") or ""))
@@ -79,10 +77,12 @@ def converter(s):
     decisao = superiores.so_a_decisao(s.get("acordao_ata"))
     decisao = esconder(decisao, nomes).replace("[nome omitido]", "[parte]") if decisao else None
     materia, resultado = superiores.classificar(ementa, decisao, orgao, classe, "STF")
-    return dict(uid="STF-" + s["id"], chave=base.chave("STF", processo, julgado, ementa), tribunal="STF", processo=processo,
-                classe=classe, orgao=orgao, relator=relator, julgado=julgado, publicado=(s.get("publicacao_data") or "")[:10] or None,
-                ementa=esconder(regras.sem_rotulo(ementa), nomes), decisao=decisao, materia=materia, resultado=resultado,
-                link=f"https://jurisprudencia.stf.jus.br/pages/search/{s['id']}/false", fonte="STF pesquisa pública"), None
+    reg = dict(uid="STF-" + s["id"], chave=base.chave("STF", processo, julgado, ementa), tribunal="STF", processo=processo,
+               classe=classe, orgao=orgao, relator=relator, julgado=julgado, publicado=(s.get("publicacao_data") or "")[:10] or None,
+               ementa=esconder(regras.sem_rotulo(ementa), nomes), decisao=decisao, materia=materia, resultado=resultado,
+               link=f"https://jurisprudencia.stf.jus.br/pages/search/{s['id']}/false", fonte="STF pesquisa pública")
+    sigilo = _SIGILO.search(s.get("partes_lista_texto") or "") or _SIGILO.search(ementa[:200])
+    return regras.sob_segredo(reg, PAGINA) if sigilo else reg, None
 
 
 if __name__ == "__main__":

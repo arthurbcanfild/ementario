@@ -1,6 +1,7 @@
 import contextlib
 import io
 import os
+import re
 import sys
 import threading
 import time
@@ -280,7 +281,9 @@ class Superiores(unittest.TestCase):
         self.assertEqual((r["relator"], r["materia"], r["resultado"], r["orgao"]), ("Edson Fachin", "Criminal", "negou", "Primeira Turma"))
 
     def test_stf_sigilo(self):
-        self.assertEqual(self.stf(partes_lista_texto="PACTE.(S) : SOB SIGILO"), (None, "sigilo"))
+        r, _ = self.stf(partes_lista_texto="PACTE.(S) : SOB SIGILO")
+        self.assertTrue(r["processo"].endswith(" em segredo de justiça") and not re.search(r"\d", r["processo"]))
+        self.assertEqual(r["link"], "https://jurisprudencia.stf.jus.br/pages/search")
 
     def test_stf_partes_publicas(self):
         self.assertEqual(stf.pessoas("AGTE.(S) : ESTADO DE SANTA CATARINA\nAGDO.(A/S) : FULANO DE TAL E OUTRO(A/S)"), {"FULANO DE TAL"})
@@ -315,8 +318,20 @@ class Superiores(unittest.TestCase):
             self.assertEqual(self.tjdft(decisao=decisao)[0]["resultado"], r, decisao)
 
     def test_tjdft_segredo(self):
-        self.assertEqual(self.tjdft(segredoJustica=True), (None, "sigilo"))
-        self.assertEqual(self.tjdft(segredoJustica=None), (None, "sigilo"))
+        aberto, _ = self.tjdft()
+        for marca in (True, None):  # sem a marca, na dúvida, vale como segredo
+            r, _ = self.tjdft(segredoJustica=marca, ementa="APELAÇÃO CÍVEL. CONSUMIDOR. Apelação de J.D.D.J. nos autos 0700001-02.2025.8.07.0001 e 07193921520208070000.", decisao="APELO DE A. B. C. PROVIDO")
+            self.assertEqual((r["processo"], r["link"]), ("Apelação Cível em segredo de justiça", "https://jurisdf.tjdft.jus.br/"))
+            for some in ("0700001", "0719392", "u-1", "J.D.D.J", "A. B. C"):
+                self.assertNotIn(some, str({k: v for k, v in r.items() if k != "chave"}))
+        self.assertNotIn("segredo", str(aberto))
+
+    def test_segredo_troca_a_copia_com_numero(self):
+        con = base.abrir(":memory:")
+        aberto, fechado = self.tjdft()[0], self.tjdft(segredoJustica=True)[0]
+        self.assertTrue(base.gravar(con, aberto) and base.gravar(con, fechado) and base.gravar(con, fechado))
+        self.assertFalse(base.gravar(con, aberto))  # não volta com o número
+        self.assertEqual(con.execute("SELECT processo FROM acordaos").fetchall(), [("Apelação Cível em segredo de justiça",)])
 
     def test_eproc_cada_tribunal(self):
         self.assertEqual(trf4.competencia("1ª Turma - CRIMINAL", "Apelação", "TRF6"), ("Criminal",))

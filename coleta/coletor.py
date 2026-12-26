@@ -17,6 +17,7 @@ from tjsc import Parar
 RELER = 60  # dias: semanas mais novas que isso são lidas de novo, porque os tribunais publicam com atraso
 
 
+_INICIO = time.time()
 _lento, _parou = threading.Event(), threading.Event()
 
 
@@ -91,7 +92,7 @@ def rodar(sigla, ler_semana, converter, marca="", desde="", por_ano=False, filas
         if a.semana:
             break
         seg -= timedelta(7)
-    fim, aviso, lendo = time.time() + a.horas * 3600, None, {}
+    fim, aviso, lendo = _INICIO + a.horas * 3600, None, {}  # o limite vale para o programa todo, mesmo com duas leituras
     with ThreadPoolExecutor(filas) as grupo:
         while semanas or lendo:
             while semanas and not aviso and time.time() < fim and len(lendo) < (1 if _lento.is_set() else filas):

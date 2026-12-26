@@ -160,4 +160,5 @@ test("acórdão sem página direta: o botão leva à pesquisa do tribunal e avis
   assert.equal(soEmenta({ link: "https://busca.tjsc.jus.br/jurisprudencia/" }), true);
   assert.equal(soEmenta({ link: "https://busca.tjsc.jus.br/jurisprudencia/html.do?q=&id=1&categoria=acordao" }), false);
   assert.equal(soEmenta({ link: "https://jurisprudencia.stf.jus.br/pages/search/sjur1/false" }), false);
+  assert.equal(soEmenta({ link: "https://jurisdf.tjdft.jus.br/", processo: "Apelação Cível em segredo de justiça" }), true);
 });
