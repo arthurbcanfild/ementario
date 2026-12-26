@@ -224,11 +224,11 @@ Testes feitos em 26/12/2026.
 | TRF3 | A página abre pelo trawl, mas a pesquisa devolveu zero resultado para qualquer busca em 26/12/2026. Tentar de novo. |
 | TRF1, TRF5, TNU | O portal do CJF e o do TRF5 derrubam a conexão da nuvem antes de abrir a página. O trawl não resolve isso. |
 | TRTs | A pesquisa nacional (Falcão, do CSJT) abre e traz a ementa, mas só entrega 10 por página e não mostra mais de 10 mil por busca. Falta achar o filtro de data. |
-| TJTO | Abre, com ementa completa: 267.832 acórdãos no total, sem recorte de cinco anos. O filtro de data ainda não funcionou. |
+| TJTO | Em coleta (`coleta/tjto.py`), cerca de 50 mil por ano, com as turmas recursais. O filtro de data da página não funciona, mas a caixa de pesquisa aceita o intervalo de julgamento. Só publicar depois de conferir a base completa e uma amostra dos casos delicados. |
 | TJPA | A página abre, mas a consulta de acórdãos devolveu erro do próprio site em todas as tentativas. |
 | TJRJ | A página abre e usa reCAPTCHA. Contagem não feita. |
 | TJCE | O endereço da pesquisa leva ao portal geral do e-SAJ. Falta achar o endereço novo. |
-| TJRR | A página abre. Contagem não feita. |
+| TJRR | Em coleta (`coleta/tjrr.py`), cerca de 8 mil por ano. O site não dá endereço próprio a cada acórdão: o link é o da pesquisa. Só publicar depois de conferir a base completa e uma amostra dos casos delicados. |
 | TJDFT | Publicado em 26/12/2026 (`coleta/tjdft.py`), inteiro: 540.148 acórdãos em cinco anos, com as turmas recursais, em duas partes (`jurisprudencia-dados-4` e `-7`). Do total, 53.534 estão marcados pelo site como segredo de justiça: o tribunal publica só a ementa, e eles entram sem o número e sem o link, por decisão do dono do projeto (`regras.sob_segredo`; vale também para os 181 do STF sob sigilo). API aberta, com ementa, decisão e link oficial. |
 | TJPR | Coletado (`coleta/tjpr.py`), inteiro, com as turmas recursais, uma base por ano: 1.430.553 acórdãos, de 27/12/2021 a 17/12/2026. O site marca segredo de justiça em cerca de 13%; deles sai só a ementa, com os nomes escondidos, sem número nem link. A pesquisa junta sentenças da Corte Interamericana, que não entram. Os resumos dos temas ainda não têm o texto do TJPR. |
 | TJBA | Em coleta (`coleta/tjba.py`), inteiro, com as turmas recursais, uma base por ano: cerca de 200 a 260 mil por ano. O site não informa a data do julgamento: `julgado` fica vazio e `publicado` traz a da publicação. O cabeçalho com os nomes das partes sai, e eles são apagados do resto do texto. O site não marca segredo de justiça; quando as partes vêm só por iniciais, o acórdão entra sem número nem link. |
