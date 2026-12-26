@@ -114,9 +114,29 @@ def competencia(orgao, classe, sigla="TRF4"):
     return _FORA_CRIMINAL
 
 
+_PROVIMENTO = re.compile(r"\b(?:provimento|prover|desprover|desprovid\w*|provid[oa]s?)\b")
+_CITA_OUTRA = re.compile(r"\bque,? (?:[a-z]+,? ){0,3}?(?:negou|negara|deu|dera|dava|negava|conheceu|julgou|julgara|rejeitou|acolheu|concedeu|denegou|deferiu|indeferiu|extinguiu|proveu|reconheceu|determinou)\b[^,;.]*")
+_DO_PEDIDO = re.compile(r"\b(?:im)?procede\w*|\b(?:conced|deneg|indefer|defer|acolh|rejeit|homolog|extin|mant|receb|suspen|declar|ratific|desist)\w*|\bnao (?:conced|acolh)\w*")
+_REMESSA_FORA = re.compile(r"\bnao conhecer d[ao] (?:remessa|reexame|duplo grau)[^,;.]*?(?=[,;.]| e |$)")
+
+
+def resultado(decisao):
+    """O resultado do recurso. "Negar provimento à apelação, mantendo a sentença que julgou procedente o pedido" negou:
+    o que vem depois fala da sentença ou do pedido, não do recurso."""
+    d = re.sub(r"\bnego\b", "negar", regras.dispositivo(decisao)[1])
+    d = re.sub(r"\b(?:dou|conceder|da|, )(?= ?(?:-lhes? )?(?:parcial |integral )?provimento)|\bdou(?=-lhe)", lambda m: ", dar " if m[0] == ", " else "dar", d.replace("pacial prov", "parcial prov"))
+    if not _PROVIMENTO.search(_CITA_OUTRA.sub("", d)):
+        return regras.resultado(decisao)
+    so = _DO_PEDIDO.sub(" ", _REMESSA_FORA.sub("", _CITA_OUTRA.sub("", d)))
+    r = regras._combinar(so) or regras.resultado(decisao)
+    if r in ("aceitou", "em_parte") and regras._SEM_EFEITO.search(d) and re.search(r"provimento (?:aos|a seus) embargos (?:de declaracao|declaratorios)", d) and not re.search(r"apelac|agravo", d):
+        return "outro"  # embargos só para esclarecer: o resultado não mudou
+    return r
+
+
 def classificar(ementa, decisao, orgao, classe, sigla="TRF4"):
     """(matéria, resultado). Aqui a pesquisa traz a decisão em separado, mais segura que a ementa."""
-    r = regras.resultado(decisao) if decisao else "nao_identificado"
+    r = resultado(decisao) if decisao else "nao_identificado"
     return (regras_tj.materia(ementa, orgao, classe, competencia(orgao, classe, sigla)),
             r if r != "nao_identificado" else regras_tj.resultado(ementa))
 
