@@ -3,13 +3,14 @@
 Valem para todos os tribunais. O que não for reconhecido fica como
 "não identificado": nunca chutar.
 """
+import difflib
 import hashlib
 import os
 import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 19  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
+ESCONDE = 20  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -827,7 +828,7 @@ _S_PRENOME_FICA = re.compile(r"(?i)(?<![\wÀ-ÿ])(?:rel(?:ator\w*|ª|a|atoria)?|
                               r"(?![\wÀ-ÿ])(?: ?\([ao]s?\))?(?:[^;()“”\[\]]| p/)*$")
 # lugar e instituição: só colado no nome, sem ponto nem vírgula no meio ("região do matagal. Segundo narrado por JONAS" não é lugar)
 _S_LUGAR_ANTES = re.compile(r"(?i)(?<![\wÀ-ÿ])(?:lei|s[úu]mula|hospital|cl[íi]nica|escola|col[ée]gio|creche|rua|avenida|av\.?|rodovia|pra[çc]a|bairro|vila|jardim|parque|condom[íi]nio|loteamento|comarca|cidade|munic[íi]pio|foro|regi[ãa]o|regional|distrito|vara|turma|c[âa]mara|santa|santo|s[ãa]o|nova|porto|dona|coronel|doutor|general|marechal|sistema|papai|visual anal[óo]gica|maria da penha)"
-                            r"(?: [^\s.,;()“”\[\]]+){0,4} $")
+                            r"(?: (?!(?:é|era|foi) )[^\s.,;()“”\[\]]+){0,4} $")
 _S_PAPEL_ANTES = ("declarante", "depoente", "vitima", "ofendida", "ofendido", "menor", "adolescente", "crianca", "acusado", "acusada", "reu", "re", "denunciado", "denunciada", "paciente", "apelante", "recorrente",
                   "representado", "representada", "testemunha", "informante", "genitor", "genitora", "mae", "pai", "padrasto", "madrasta", "avo", "tio", "tia", "irmao", "irma", "filho", "filha", "companheiro", "companheira", "delegado", "delegada")
 _S_CITACAO_ANTES = re.compile(r"(?:[A-ZÀ-Ý]{3,}|[A-ZÀ-Ý][a-zà-ÿ]+|\[nome omitido\])(?: (?:JR|JÚNIOR|Júnior|FILHO|Filho|NETO|Neto)\.?)?[,.;] $")
@@ -871,6 +872,11 @@ def _esconder_solto_em_segredo(t):
 # nome de usuário e e-mail: usuário “fulano_12”, @fulano, fulano@site.com
 _USUARIO = re.compile(r"(?<![\w.%+-])[\w.%+-]*[A-Za-z0-9]@[\w-]+(?:\.\w+)+|(?<![\w.@/])@[A-Za-z][\w.]{2,}|(?i:(?<=usu[áa]rio )|(?<=usu[áa]ria )|(?<=perfil )|(?<=login )|(?<=nickname ))[\"“][^\"”\s]{3,40}[\"”]"
                       r"|(?<![\w./?=&-])[A-Za-zÀ-ÿ]{3,}[_.]?[A-Za-zÀ-ÿ]*_\w*\d\w*(?![\w/=&])")
+
+
+# a alcunha, com ou sem aspas, e o resto do sobrenome com apóstrofo: vulgo “Fulaninho da 12”, alcunha Fulano, "[nome omitido]’Anna"
+_ALCUNHA = re.compile(r"(?i:(?<![\wÀ-ÿ])((?:vulgo|alcunhas?|apelidos?|apelidad[oa]s?)(?: (?:de|por|como|era|é|seria))?,?:? ))(?:([\"“'‘])(?!\[)[^\"”'’\n]{2,40}([\"”'’])|(?!\[)[A-ZÀ-Ý][\wÀ-ÿ]+(?: (?:d[aeo]s? )?[A-ZÀ-Ý][\wÀ-ÿ]+)*)")
+_APOSTROFO = re.compile(r"\[nome omitido\]['’´`][A-ZÀ-Ý][A-Za-zÀ-ÿ]+")
 
 
 def esconder_em_segredo(t, marca="[nome omitido]"):
@@ -957,7 +963,45 @@ def esconder_em_segredo(t, marca="[nome omitido]"):
                        and not _ANTES_JULGADOR.search(t, max(0, m.start() - 60), m.start()) and not _S_CITADO.search(t, max(0, m.start() - 60), m.start()) else m[0], t)
     t = _esconder_solto_em_segredo(t)
     t = _S_ENTRE.sub(lambda m: m[0] if _NAO_NOME.fullmatch(m[1]) or _S_FICA.fullmatch(m[1]) else "[nome omitido]", t)
+    t = _APOSTROFO.sub("[nome omitido]", _ALCUNHA.sub(lambda m: f"{m[1]}{m[2] or ''}[nome omitido]{m[3] or ''}", t))
     return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t).replace("[nome omitido]", marca)
+
+
+_DEPOIS_DE_ALCUNHA = re.compile(r"(?i)(?<![\wÀ-ÿ])(?:vulgo|alcunhas?|apelidos?|apelidad[oa]s?)(?: (?:de|por|como|era|é|seria))?,?:? $")
+
+_P_FICA = re.compile(r"[/–-] ?[A-Z]{2}\b|^\W*(?:Santo|Santa|S[ãa]o|San|Avenida|Av\.|Rua|Travessa|Viaduto|Morro|Pra[çc]a|Borracharia|Fazenda|Povoado|Loteamento|Conjunto|Residencial|Edif[íi]cio|Est[áa]dio|Aeroporto|Terminal|Esta[çc][ãa]o|Monte|regi[ãa]o)\b|^\([A-ZÀ-Ý]{3,}, ")
+_P_FICA_ANTES = re.compile(r"(?i)(?<![\wÀ-ÿ])(?:(?:rel|min|des|conv|desa|mina)(?:\w*)[.ªa]*(?: (?:p/|para) ac[óo]rd[ãa]o)?:?|(?:relatora?|ju[íi]z[a]?|desembargadora?|ministr[oa]|procuradora?|promotora?)\.?:?(?: (?:substitut[oa]|convocad[oa]|federal|plantonista|de direito|titular|subst\.|conv\.|de justi[çc]a|:))*|(?:rel|min|des)\w*\.? (?:subst|conv|fed)\w*\.?|relator\(a\):|professora?|cidade:|(?:li[çc][õo]es|li[çc][ãa]o|magist[ée]rio|ensinamentos?|doutrina) d[aeo]s?|segundo leciona|viaduto|travessa|fazenda|povoado|conjunto|residencial|edif[íi]cio|est[áa]dio|largo d[aeo]|morro d[aeo]) $")
+
+
+def esconder_no_criminal(t):
+    """Criminal comum: da regra dura do segredo, fica só o que é prenome ou alcunha. Lugar, "Júri" e número de precedente continuam."""
+    duro = esconder_em_segredo(t)
+    if not t or duro == t:
+        return t
+    a, b, saida = re.findall(r"\S+\s*|\s+", t), re.findall(r"\S+\s*|\s+", duro), []
+    pessoas = set()
+    for tipo, i, j, k, q in difflib.SequenceMatcher(None, a, b, False).get_opcodes():
+        velho = "".join(a[i:j])
+        if tipo == "equal":
+            saida.append(velho)
+            continue
+        antes = "".join(a[max(0, i - 12):i])
+        palavras = [w for w in re.findall(r"[A-ZÀ-Ý][A-Za-zÀ-ÿ]{2,}", velho) if (x := sem_acento(w).lower()) in _PRENOMES and x not in _COMUNS and x not in _SOLTO_NAO]
+        lugar = _S_LUGAR_ANTES.search(antes) or _P_FICA.search(velho) or _P_FICA_ANTES.search(antes)
+        novo = "".join(b[k:q])
+        if "[nome omitido]" in novo and (palavras and not lugar or _DEPOIS_DE_ALCUNHA.search(antes)):
+            saida.append(novo)
+            pessoas.update(palavras)
+        else:
+            saida.append(velho)
+    t = "".join(saida)
+    dos_julgadores = {x for j in _JULGADORES for x in j.split()}
+    for p in sorted(pessoas):  # o mesmo prenome em outro ponto da ementa
+        if sem_acento(p).lower() not in dos_julgadores:
+            t = re.sub(r"(?<![\wÀ-ÿ])" + p + r"(?![\wÀ-ÿ/]| (?:d[aeo]s? )?[A-ZÀ-Ý])",
+                       lambda m: m[0] if _S_LUGAR_ANTES.search(t, max(0, m.start() - 75), m.start()) or _P_FICA_ANTES.search(t, max(0, m.start() - 75), m.start())
+                       or re.search(r"[A-ZÀ-Ý][a-zà-ÿ]+ $", t[max(0, m.start() - 20):m.start()]) else "[nome omitido]", t)
+    return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t)
 
 
 def sob_segredo(reg, pagina):
