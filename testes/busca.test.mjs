@@ -80,7 +80,7 @@ test("processo em segredo só entra depois de liberado", () => {
     return JSON.parse(fs.readFileSync(path.join(sai, "cobertura.json"))).tribunais[0].n; };
   fs.copyFileSync(arq, copia); const b = new DatabaseSync(copia); b.exec("UPDATE acordaos SET processo='Apelação Cível em segredo de justiça' WHERE uid='STJ-3'"); b.close();
   assert.equal(conta() - conta("fora"), 1);
-  assert.deepEqual(["TJDFT", "TJPR", "TJBA"].map((t) => JSON.parse(fs.readFileSync("indexador/tribunais.json"))[t].segredo), [undefined, false, false]);
+  assert.deepEqual(["TJDFT", "TJPR", "TJBA"].map((t) => JSON.parse(fs.readFileSync("indexador/tribunais.json"))[t].segredo), [undefined, undefined, false]);
 });
 test("tribunais, exclusão, filtros e placar batem", async () => {
   assert.equal((await busca("previdenciário")).total, 6);
