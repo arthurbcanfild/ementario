@@ -1,0 +1,41 @@
+# Receita usada pelos repositórios de dados (cada um cabe em um site de 1 GB). Eles só dizem quais tribunais publicam:
+# veja indexador/repositorio-de-dados.yml. Mudou aqui, muda em todos.
+name: Publicar dados (chamado pelos repositórios de dados)
+on:
+  workflow_call:
+    inputs:
+      tribunais: { type: string, required: true, description: "Siglas separadas por espaço. TST pega TST-2024, TST-2025...; sem elas, a base única." }
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    environment: { name: github-pages, url: "${{ steps.p.outputs.page_url }}" }
+    env: { GH_TOKEN: "${{ github.token }}", NODE_OPTIONS: --max-old-space-size=12000, PROJETO: arthurbcanfild/projeto-jurisprudencia, TRIBUNAIS: "${{ inputs.tribunais }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: arthurbcanfild/projeto-jurisprudencia }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Baixar as bases
+        run: |
+          nomes=$(gh api "repos/$PROJETO/releases/tags/base" --jq '.assets[].name' | sed -n 's/\.sqlite\.zst$//p' | grep -v '\.novo$')
+          for t in $TRIBUNAIS; do
+            # com bases por ano (TST-2026), a base única antiga (TST) fica de fora, para não contar duas vezes
+            achou=$(grep -E "^$t-20[0-9]{2}$" <<<"$nomes" || grep -E "^$t(-|$)" <<<"$nomes" || true); [ -n "$achou" ] || { echo "::error::Não há base de $t na release."; exit 1; }
+            for p in $achou; do GITHUB_REPOSITORY=$PROJETO coleta/estado.sh baixar "$p"; done
+          done
+      - name: Aplicar as regras atuais
+        run: ls dados/bases/*.sqlite | xargs -P4 -I{} python3 coleta/reprocessar.py {}
+      # sem "onde": aqui o índice é montado de verdade
+      - run: node -e 'const f="indexador/tribunais.json",fs=require("fs"),t=JSON.parse(fs.readFileSync(f));for(const x of Object.values(t))delete x.onde;fs.writeFileSync(f,JSON.stringify(t))'
+      - run: node --no-warnings indexador/montar.mjs
+      - name: Conferir o tamanho
+        run: |
+          tam=$(du -sm dados/publicar | cut -f1); echo "Índice de $TRIBUNAIS: $tam MB" | tee -a "$GITHUB_STEP_SUMMARY"
+          node -e 'for (const t of JSON.parse(require("fs").readFileSync("dados/publicar/cobertura.json")).tribunais) console.log(`- ${t.sigla}: ${t.n} acórdãos, de ${t.de} a ${t.ate}`)' | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$tam" -lt 1000 ] || { echo "::error::Passou de 1 GB. Divida em mais repositórios."; exit 1; }
+          echo '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Dados do Ementário</title><p>Aqui ficam só os arquivos de dados. <a href="https://arthurbcanfild.github.io/projeto-jurisprudencia/">Abrir a pesquisa</a></p>' > dados/publicar/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dados/publicar }
+      - id: p
+        uses: actions/deploy-pages@v4

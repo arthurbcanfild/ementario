@@ -8,7 +8,7 @@ Atualizado em 26/12/2026.
 - **Pesquisa:** palavras, frase exata, exclusão, sinônimos jurídicos, filtros, placar, gráfico por ano, copiar citação e "Analisar com a minha IA". "Sem registro" e "não contratado" agora sobem na lista, em vez de serem ignorados.
 - **Entendimentos:** 60 temas em 14 áreas, com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
 - **STJ e TJSC lado a lado:** cada tema mostra o que cada tribunal decide e se a regra é a mesma. Dos 60 temas, em 40 a regra é a mesma e em 14 há diferença em algum ponto; em 6 não há comparação, com o motivo na página ou por falta de casos lidos. Texto feito por IA, com citação conferida por programa.
-- **Pesquisa em várias bases:** um tribunal pode vir dividido por ano e morar em outro repositório de dados (`"onde"` em `indexador/tribunais.json`; modelo em `indexador/repositorio-de-dados.yml`). Testado com dados inventados: dividido e em outro servidor, dá o mesmo resultado do inteiro. Ainda sem uso real.
+- **Pesquisa em várias bases:** um tribunal pode vir dividido por ano e morar em outro repositório de dados (`"onde"` em `indexador/tribunais.json`; modelo em `indexador/repositorio-de-dados.yml`, receita em `.github/workflows/publicar-dados.yml`). Testado com dados inventados: dividido e em outro servidor, dá o mesmo resultado do inteiro. Os repositórios `jurisprudencia-dados-2`, `-3` e `-4` já existem; falta ligar o Pages neles e receber as bases.
 - **Coleta semanal na nuvem:** baixa o que há de novo, monta o site inteiro, confere os resumos e avisa se algum tema precisa ser refeito. Testada em 26/12/2026.
 - **Repositório pronto para receber contribuições:** licença MIT, [CONTRIBUTING.md](CONTRIBUTING.md), testes automáticos em cada proposta. Histórico conferido: sem senha, chave, e-mail pessoal ou dado bruto.
 - **Remoção de acórdão a pedido:** `node indexador/remover.mjs BASE NUMERO` tira o acórdão na próxima montagem.
@@ -20,7 +20,7 @@ Atualizado em 26/12/2026.
 - **Decisões novas do TJSC (`coleta/informativos_tjsc.py`):** o tribunal publica todo mês, em PDF aberto, o Informativo da Jurisprudência Catarinense, com cerca de 50 decisões e a ementa inteira. As edições 155 a 170 deram 477 acórdãos que a base não tinha, o mais recente de 27/11/2026. É a seleção do próprio tribunal, não tudo o que ele julga. Ficam de fora turmas recursais, decisões que não são acórdão e assuntos que correm em segredo (família, infância, crimes sexuais). Entra no site com a próxima aprovação e depois toda segunda, sozinho.
 - **Nomes de partes:** regra corrigida. A antiga às vezes escondia, junto com o nome, um pedaço da frase em ementas em maiúsculas; os acórdãos afetados são relidos no portal (`coleta/reler_tjsc.py`). Na amostra de 90, achou os 90 e corrigiu 16.
 - **"Quem recorreu" nos temas:** a conta deduzia quem recorreu só quando o recurso era negado, e isso aumentava o percentual de negados. No tráfico privilegiado a defesa aparecia com 87%; nos acórdãos em que a ementa diz quem recorreu, são 75%. A dedução saiu.
-- **Entendimentos:** caixa de pesquisa e botões por área; cada tema diz o que foi negado e de quem era o pedido.
+- **Revisão visual de 26/12/2026:** a lista de Entendimentos virou a mesma gaveta de pastas do início (no celular, de cerca de 25 telas para menos de 3), com caixa de pesquisa e filtro dos temas em que STJ e TJSC diferem. Na página do tema, "Decisões dos dois lados" abre ao toque no celular e a barra marca a parte que está na tela. Cobertura mais enxuta.
 
 ## Depende de uma pessoa
 1. ~~Tornar o repositório público~~: feito em 26/12/2026.
@@ -154,4 +154,4 @@ Testes feitos em 26/12/2026.
 - TJSC: teto de 440 mil acórdãos, os mais recentes, para o site ficar perto de 860 MB e sobrar espaço para o STJ crescer. O número está em `indexador/tribunais.json`.
 
 ## Próximo passo
-Receber as bases dos outros tribunais (PR 8), medir o tamanho de cada uma e decidir a divisão em repositórios de dados.
+Receber as bases dos outros tribunais (PR 8) e publicar: TRF4 no `jurisprudencia-dados-2`, TRF2 e TRF6 no `-3`, TST no `-4`. Se algum passar de 1 GB, criar mais um.
