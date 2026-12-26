@@ -2,7 +2,7 @@
 
 São cerca de 743 mil acórdãos em cinco anos; por isso, uma base por ano (TST-2026).
 
-Um pedido por vez, com pausa. Cada semana é conferida com o total que o site informa.
+Até três semanas ao mesmo tempo, cada uma com um pedido por vez e pausa. Cada semana é conferida com o total que o site informa.
 
 Uso: python3 coleta/tst.py --ano 2026 [--horas 5] [--semana AAAA-MM-DD] [--base arquivo]
 """
@@ -46,7 +46,7 @@ def pedir(ini, fim, de, orgaos):
             erro = e
         if espera is None:
             raise Parar(f"sem resposta após 4 tentativas: {erro}")
-        time.sleep(espera)
+        coletor.esperar(espera)
 
 
 def ler_semana(ini, fim):
@@ -92,4 +92,4 @@ def converter(r):
 
 
 if __name__ == "__main__":
-    sys.exit(coletor.rodar("TST", ler_semana, converter, marca="tst-todos", por_ano=True))
+    sys.exit(coletor.rodar("TST", ler_semana, converter, marca="tst-todos", por_ano=True, filas=3))

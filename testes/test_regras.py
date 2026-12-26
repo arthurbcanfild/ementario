@@ -2,6 +2,8 @@ import contextlib
 import io
 import os
 import sys
+import threading
+import time
 import unittest
 from datetime import date
 from unittest import mock
@@ -257,6 +259,36 @@ class Coletor(unittest.TestCase):
         antes = len(lidas)
         self.rodar(con, "tst-todos", ler, "--ano", ano)
         self.assertEqual(len(lidas) - antes, primeira)
+
+    def test_ate_tres_filas_e_volta_a_uma(self):
+        con, agora, maior, trava = base.abrir(":memory:"), [0], [], threading.Lock()
+        def ler(ini, fim):
+            with trava:
+                agora[0] += 1
+                maior.append(agora[0])
+            time.sleep(0.004)
+            if len(maior) == 20:
+                coletor.esperar(0)      # um pedido falhou
+            with trava:
+                agora[0] -= 1
+            return 0, []
+        with mock.patch.object(base, "abrir", return_value=con), mock.patch.object(sys, "argv", ["x"]), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(coletor.rodar("TRF2", ler, None, filas=3), 4)
+        self.assertEqual(max(maior), 3)
+        self.assertEqual(max(maior[30:]), 1)
+
+    def test_recusa_para_todas_as_filas(self):
+        con, lidas = base.abrir(":memory:"), []
+        def ler(ini, fim):
+            lidas.append(ini)
+            if len(lidas) == 5:
+                raise coletor.Parar("recusou")
+            if len(lidas) > 5:
+                coletor.esperar(30)     # estava esperando para tentar de novo: para junto
+            return 0, []
+        with mock.patch.object(base, "abrir", return_value=con), mock.patch.object(sys, "argv", ["x"]), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(coletor.rodar("TRF2", ler, None, filas=3), 3)
+        self.assertLess(len(lidas), 9)
 
     def test_semana_incompleta_nao_conta(self):
         con = base.abrir(":memory:")
