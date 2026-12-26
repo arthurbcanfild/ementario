@@ -1,0 +1,8 @@
+[
+ {"sigla": "STF, TRFs, TNU e juizados federais", "motivo": "O portal de dados abertos do CJF não respondeu ao nosso coletor em 26/12/2026. Novas tentativas serão feitas."},
+ {"sigla": "TJSC", "motivo": "Prioridade entre os estaduais. A nova busca do tribunal usa captcha, que não contornamos."},
+ {"sigla": "TJDFT, TST, TJBA, TJPR, TJSP", "motivo": "A pesquisa pública respondeu nos testes. Coleta a fazer."},
+ {"sigla": "TJMG, TJGO, TJSE, TJAP, TJMA", "motivo": "A pesquisa pública exige captcha."},
+ {"sigla": "TJRS, TJPE, TJMS, TJAC, TJAL, TJAM, TJPI, TJES, TJPB, TJRN, TJRO, TJMT", "motivo": "O site recusou a conexão do nosso coletor."},
+ {"sigla": "TJCE, TJPA, TJRJ, TJRR, TJTO e TRTs", "motivo": "Em avaliação."}
+]

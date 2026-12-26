@@ -2,14 +2,18 @@
 
 Retomável: cada arquivo pronto fica registrado em manifesto.json com a data de
 modificação informada pelo portal; só baixa de novo o que mudou.
-Uso: python3 coleta/baixar_stj.py [pasta_destino]
+Se a base for informada, arquivos já importados não são baixados de novo.
+Uso: python3 coleta/baixar_stj.py [pasta_destino] [base]
 """
 import json
 import os
+import sqlite3
 import sys
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+import base
 
 API = "https://dadosabertos.web.stj.jus.br/api/3/action/"
 PAUSA = 0.5  # segundos entre downloads, por conexão
@@ -50,13 +54,18 @@ def baixar(url, destino, tentativas=4):
             time.sleep(2 ** (i + 1))
 
 
-def main(pasta):
+def main(pasta, arquivo_base=None):
     os.makedirs(pasta, exist_ok=True)
     caminho_manifesto = os.path.join(pasta, "manifesto.json")
     manifesto = {}
     if os.path.exists(caminho_manifesto):
         with open(caminho_manifesto) as f:
             manifesto = json.load(f)
+    importados = {}
+    if arquivo_base and os.path.exists(arquivo_base):
+        con = sqlite3.connect(arquivo_base)
+        importados = dict(con.execute("SELECT chave, versao FROM arquivos"))
+        con.close()
     falhas = novos = 0
     fila = []
     grupo = api("group_show?id=jurisprudencia&include_datasets=true")
@@ -72,6 +81,8 @@ def main(pasta):
             versao = r.get("last_modified") or r.get("created")
             destino = os.path.join(pasta, orgao, nome)
             if manifesto.get(chave, {}).get("versao") == versao and os.path.exists(destino):
+                continue
+            if importados.get("stj/" + chave) == base.versao(versao):
                 continue
             fila.append((chave, versao, url, destino))
     print(len(fila), "arquivos a baixar", flush=True)
@@ -104,4 +115,4 @@ def main(pasta):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "dados/stj"))
+    sys.exit(main(*(sys.argv[1:] or ["dados/stj"])))

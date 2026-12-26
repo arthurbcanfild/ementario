@@ -1,0 +1,292 @@
+// Motor de busca. Não sabe de onde vêm os bytes: recebe um leitor
+// ler(caminho, inicio, tamanho) -> Uint8Array e json(caminho) -> objeto.
+import { tokens } from "./texto.js";
+import { GRUPOS } from "./sinonimos.js";
+
+const DIA0 = Date.UTC(2015, 0, 1);
+const K1 = 1.2, B = 0.5, PESO_TITULO = 3;
+
+async function inflar(bytes) {
+  const s = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+const paraTexto = (b) => new TextDecoder().decode(b);
+const util = (texto) => tokens(texto).filter((k) => !k.vazia);
+// palavras comuns na fala, que não ajudam a achar o assunto
+const FALA = new Set("negou nega negaram quero preciso consegue conseguir quer saber caso assunto jurisprudencia acordao acordaos decisao decisoes julgado julgados".split(" ").map((p) => tokens(p)[0].t));
+const chaveDe = (texto) => util(texto).map((k) => k.t).join(" ");
+
+const EXPRESSOES = new Map(); // "plano saud" -> [grupos]
+let maiorExpressao = 1;
+for (const g of GRUPOS) for (const e of g) {
+  const c = chaveDe(e);
+  if (!c) continue;
+  if (!EXPRESSOES.has(c)) EXPRESSOES.set(c, []);
+  EXPRESSOES.get(c).push(g);
+  maiorExpressao = Math.max(maiorExpressao, c.split(" ").length);
+}
+
+function alternativa(texto) {
+  const ts = util(texto), p0 = ts[0].p;
+  return { ts: ts.map((k) => k.t), des: ts.map((k) => k.p - p0) };
+}
+
+// "guarda compartilhada" -mãe  =>  { grupos:[{rotulo, alts, exata}], fora:[...] }
+export function interpretar(consulta, comSinonimos = true) {
+  const grupos = [], fora = [], pares = [];
+  const partes = [...consulta.matchAll(/(-?)["“”]([^"“”]+)["“”]|([^"“”]+)/g)];
+  for (const m of partes) {
+    if (m[2]) {
+      if (!util(m[2]).length) continue;
+      (m[1] ? fora : grupos).push({ rotulo: `"${m[2]}"`, alts: [alternativa(m[2])], exata: true });
+      continue;
+    }
+    let livre = m[3].replace(/(^|\s)-(\p{L}[\p{L}\d]*)/gu, (_, a, p) => { if (util(p).length) fora.push({ alts: [alternativa(p)] }); return a; });
+    let ts = util(livre);
+    if (ts.some((k) => !FALA.has(k.t))) ts = ts.filter((k) => !FALA.has(k.t));
+    // palavras vizinhas na pergunta: vale mais quando aparecem juntas também na ementa
+    for (let i = 1; i < ts.length && pares.length < 5; i++) if (ts[i].p - ts[i - 1].p <= 3) pares.push({ ts: [ts[i - 1].t, ts[i].t], des: [0, ts[i].p - ts[i - 1].p] });
+    for (let i = 0; i < ts.length;) {
+      let usado = 0;
+      if (comSinonimos) for (let n = Math.min(maiorExpressao, ts.length - i); n > 0; n--) {
+        const gs = EXPRESSOES.get(ts.slice(i, i + n).map((k) => k.t).join(" "));
+        if (!gs) continue;
+        const proprio = livre.slice(ts[i].i, ts[i + n - 1].f), alts = new Map();
+        for (const e of [proprio, ...gs.flat()]) { const a = alternativa(e); alts.set(a.ts.join(" "), alts.get(a.ts.join(" ")) ?? a); }
+        // expressão de duas palavras: soltas também valem ("guarda deve ser compartilhada"), com peso menor
+        const g = { rotulo: proprio, alts: [...alts.values()], sinonimos: [...new Set(gs.flat())] };
+        if (n === 2) g.soltas = ts.slice(i, i + n).map((k) => k.t);
+        grupos.push(g); usado = n; break;
+      }
+      if (!usado) { grupos.push({ rotulo: livre.slice(ts[i].i, ts[i].f), alts: [{ ts: [ts[i].t], des: [0] }] }); usado = 1; }
+      i += usado;
+    }
+  }
+  const vistos = new Set();
+  const unicos = grupos.filter((g) => { const c = g.alts[0].ts.join(" "); if (vistos.has(c)) return false; vistos.add(c); return true; });
+  // se a pessoa escreveu duas expressões, uma não vale como sinônimo da outra
+  for (const g of unicos) g.alts = g.alts.filter((a, i) => !i || !vistos.has(a.ts.join(" ")));
+  return { grupos: unicos, fora, pares };
+}
+
+class Tribunal {
+  constructor(sigla, versao, fonte) { Object.assign(this, { sigla, versao, fonte, dic: new Map(), listas: new Map(), textos: new Map() }); }
+  arq(nome) { return `${this.sigla}/${nome}?v=${this.versao}`; }
+  abrir() {
+    return this.pronto ??= (async () => {
+      const [ind, bin] = await Promise.all([this.fonte.json(this.arq("indice.json")), this.fonte.ler(this.arq("colunas.bin"))]);
+      Object.assign(this, { n: ind.n, media: ind.media, docsBloco: ind.docsBloco, termos: ind.termos, listasNomes: ind.listas, textosIdx: ind.textos });
+      this.col = {};
+      await Promise.all(Object.entries(ind.colunas).map(async ([k, [o, n, w]]) => {
+        const b = await inflar(bin.subarray(o, o + n));
+        this.col[k] = w === 2 ? new Uint16Array(b.buffer, b.byteOffset, b.byteLength / 2) : b;
+      }));
+      this.ano = Uint16Array.from(this.col.dia, (d) => new Date(DIA0 + d * 864e5).getUTCFullYear());
+      return this;
+    })().catch((e) => { this.pronto = null; throw e; });
+  }
+  async termo(t) { // [df, parte,pos,tam, parte,pos,tam] ou undefined
+    let a = 0, b = this.termos.length - 1;
+    while (a < b) { const m = (a + b + 1) >> 1; if (this.termos[m][0] <= t) a = m; else b = m - 1; }
+    if (!this.dic.has(a)) {
+      const [, p, o, n] = this.termos[a];
+      this.dic.set(a, this.fonte.ler(this.arq(`termos-${p}.bin`), o, n).then(inflar).then((x) => JSON.parse(paraTexto(x))));
+    }
+    const bl = await this.dic.get(a);
+    return Object.hasOwn(bl, t) ? bl[t] : undefined;
+  }
+  lista(t) { // {docs, tf} do termo
+    if (!this.listas.has(t)) this.listas.set(t, (async () => {
+      const e = await this.termo(t);
+      if (!e) return null;
+      const b = await this.fonte.ler(this.arq(`listas-${e[1]}.bin`), e[2], e[3]);
+      const docs = new Uint32Array(e[0]), tf = new Uint8Array(e[0]);
+      for (let i = 0, j = 0, d = -1; i < e[0]; i++) {
+        let x = 0, s = 0, c; do { c = b[j++]; x |= (c & 127) << s; s += 7; } while (c > 127);
+        d += x + 1; docs[i] = d; tf[i] = b[j++];
+      }
+      return { docs, tf, e };
+    })());
+    return this.listas.get(t);
+  }
+  async posicoes(t) { // índice -> início em b
+    const l = await this.lista(t);
+    if (!l) return null;
+    return l.pos ??= (async () => {
+      const b = await this.fonte.ler(this.arq(`posicoes-${l.e[4]}.bin`), l.e[5], l.e[6]);
+      const ini = new Uint32Array(l.docs.length);
+      let j = 0;
+      const num = () => { let x = 0, s = 0, c; do { c = b[j++]; x |= (c & 127) << s; s += 7; } while (c > 127); return x; };
+      for (let i = 0; i < ini.length; i++) { ini[i] = j; for (let n = num(); n > 0; n--) num(); }
+      return { b, ini };
+    })();
+  }
+  async frase({ ts, des }) { // documentos onde os termos aparecem em sequência
+    const ls = await Promise.all(ts.map((t) => this.lista(t)));
+    if (ls.some((l) => !l)) return null;
+    if (ts.length === 1) return ls[0];
+    const ps = await Promise.all(ts.map((t) => this.posicoes(t)));
+    const ponteiros = ts.map(() => 0), docs = [], tf = [];
+    const base = ls.reduce((m, l, i) => (l.docs.length < ls[m].docs.length ? i : m), 0);
+    const lerPos = (k, i) => {
+      const { b, ini } = ps[k]; let j = ini[i];
+      const num = () => { let x = 0, s = 0, c; do { c = b[j++]; x |= (c & 127) << s; s += 7; } while (c > 127); return x; };
+      const r = []; let a = 0; for (let n = num(); n > 0; n--) r.push(a += num());
+      return r;
+    };
+    fora: for (let i = 0; i < ls[base].docs.length; i++) {
+      const d = ls[base].docs[i]; let min = ls[base].tf[i];
+      for (let k = 0; k < ts.length; k++) {
+        if (k === base) { ponteiros[k] = i; continue; }
+        const L = ls[k].docs; let p = ponteiros[k];
+        while (p < L.length && L[p] < d) p++;
+        ponteiros[k] = p;
+        if (p === L.length) break fora;
+        if (L[p] !== d) continue fora;
+        const x = ls[k].tf[p]; min = (Math.min(min >> 4, x >> 4) << 4) | Math.min(min & 15, x & 15);
+      }
+      let cand = lerPos(0, ponteiros[0]);
+      for (let k = 1; k < ts.length && cand.length; k++) { const s = new Set(lerPos(k, ponteiros[k])); cand = cand.filter((p) => s.has(p + des[k] - des[0])); }
+      if (cand.length) { docs.push(d); tf.push(min || 1); }
+    }
+    return { docs, tf };
+  }
+  async texto(d) {
+    const bl = Math.floor(d / this.docsBloco);
+    if (!this.textos.has(bl)) {
+      const [p, o, n] = this.textosIdx[bl];
+      this.textos.set(bl, this.fonte.ler(this.arq(`texto-${p}.bin`), o, n).then(inflar).then((x) => JSON.parse(paraTexto(x))));
+    }
+    const [uid, processo, publicado, ementa, decisao, link] = (await this.textos.get(bl))[d % this.docsBloco];
+    const c = this.col, L = this.listasNomes;
+    return { uid, tribunal: this.sigla, processo, publicado, ementa, decisao, link, julgado: new Date(DIA0 + c.dia[d] * 864e5).toISOString().slice(0, 10),
+      materia: L.materia[c.materia[d]], resultado: L.resultado[c.resultado[d]], orgao: L.orgao[c.orgao[d]], relator: L.relator[c.relator[d]], classe: L.classe[c.classe[d]] };
+  }
+}
+
+export class Buscador {
+  constructor(fonte) { this.fonte = fonte; this.tribunais = new Map(); }
+  async cobertura() {
+    return this.cob ??= this.fonte.json("cobertura.json").then((c) => {
+      for (const t of c.tribunais) this.tribunais.set(t.sigla, new Tribunal(t.sigla, t.versao, this.fonte));
+      return c;
+    });
+  }
+  async abrir(siglas) {
+    await this.cobertura();
+    const ts = (siglas?.length ? siglas : [...this.tribunais.keys()]).map((s) => this.tribunais.get(s)).filter(Boolean);
+    await Promise.all(ts.map((t) => t.abrir()));
+    return ts;
+  }
+
+  // filtros: {materia:[], resultado:[], orgao:[], relator:[], classe:[], de:"AAAA-MM-DD", ate}
+  async buscar(consulta, { tribunais = [], filtros = {}, sinonimos = true, ordem = "relevancia" } = {}) {
+    const q = interpretar(consulta, sinonimos), ts = await this.abrir(tribunais);
+    const N = ts.reduce((s, t) => s + t.n, 0);
+    // 1. documentos de cada grupo, por tribunal
+    const dados = await Promise.all(ts.map(async (t) => ({
+      t,
+      grupos: await Promise.all(q.grupos.map(async (g) => ({
+        alts: await Promise.all(g.alts.map((a) => t.frase(a))),
+        soltas: g.soltas ? await Promise.all(g.soltas.map((x) => t.lista(x))) : null }))),
+      pares: await Promise.all(q.pares.map(async (p) => {
+        const e = await Promise.all(p.ts.map((x) => t.termo(x)));
+        return e.every((x) => x && x[0] < 60000) ? t.frase(p) : null; })),
+      fora: await Promise.all(q.fora.map((g) => t.frase(g.alts[0]))) })));
+    // 2. tf de cada grupo por documento: melhor alternativa; a escrita pela pessoa vale um pouco mais
+    const df = q.grupos.map(() => 0);
+    for (const x of dados) {
+      x.tfs = x.grupos.map((g, gi) => {
+        const v = new Float32Array(x.t.n);
+        const soma = (l, peso) => { if (l) for (let i = 0; i < l.docs.length; i++) { const f = l.tf[i], w = peso * ((f >> 4) * PESO_TITULO + (f & 15)); if (w > v[l.docs[i]]) v[l.docs[i]] = w; } };
+        if (g.soltas && g.soltas.every(Boolean)) {
+          const c = new Uint8Array(x.t.n), m = new Float32Array(x.t.n).fill(99);
+          for (const l of g.soltas) for (let i = 0; i < l.docs.length; i++) { const d = l.docs[i], f = l.tf[i]; c[d]++; m[d] = Math.min(m[d], (f >> 4) * PESO_TITULO + (f & 15)); }
+          for (let d = 0; d < v.length; d++) if (c[d] === g.soltas.length) v[d] = 0.4 * m[d];
+        }
+        g.alts.forEach((l, i) => soma(l, i ? 0.75 : 1));
+        for (let d = 0; d < v.length; d++) if (v[d]) df[gi]++;
+        return v;
+      });
+    }
+    for (const x of dados) {
+      x.junto = new Float32Array(x.t.n);
+      for (const l of x.pares) if (l) {
+        const peso = 0.7 * Math.log(1 + x.t.n / (l.docs.length + 1));
+        for (let i = 0; i < l.docs.length; i++) { const f = (l.tf[i] >> 4) * PESO_TITULO + (l.tf[i] & 15); x.junto[l.docs[i]] += peso * f / (f + 1); }
+      }
+    }
+    const idf = df.map((n) => Math.log(1 + (N - n + 0.5) / (n + 0.5)));
+    const achados = q.grupos.map((g, i) => df[i] > 0);
+    const total = idf.reduce((s, x, i) => s + (achados[i] ? x : 0), 0);
+    const ng = achados.filter(Boolean).length;
+    // 3. exigência: até 3 termos, todos; acima disso tolera faltar os menos importantes
+    let minimo = ng <= 3 ? 0.999 : 0.8, r = null;
+    const obrig = q.grupos.map((g) => !!g.exata);
+    for (const tentativa of [minimo, 0.6]) {
+      r = this.#pontuar(dados, idf, total * tentativa, obrig, filtros, ng);
+      r.ampliada = tentativa !== minimo;
+      if (r.hits.length >= (ng > 2 ? 3 : 1) || !ng || r.barrados) break;
+    }
+    if (ordem === "recentes") r.hits.sort((a, b) => b.t.col.dia[b.d] - a.t.col.dia[a.d]);
+    else r.hits.sort((a, b) => b.s - a.s || b.t.col.dia[b.d] - a.t.col.dia[a.d]);
+    const semTermo = q.grupos.filter((g, i) => !achados[i]).map((g) => g.rotulo);
+    return { consulta: q, semTermo, total: r.hits.length, placar: r.placar, anos: r.anos, facetas: r.facetas, ampliada: r.ampliada,
+      pagina: (de, n) => Promise.all(r.hits.slice(de, de + n).map(async (h) => ({ ...(await h.t.texto(h.d)), pontos: h.s }))) };
+  }
+
+  #pontuar(dados, idf, minimo, obrig, filtros, ng) {
+    let barrados = 0;
+    const hits = [], placar = {}, anos = {}, facetas = { tribunal: {}, materia: {}, resultado: {}, orgao: {}, relator: {}, classe: {} };
+    const dia = (s, padrao) => (s ? (Date.parse(s) - DIA0) / 864e5 : padrao);
+    const de = dia(filtros.de, 0), ate = dia(filtros.ate, 65535), campos = ["materia", "resultado", "orgao", "relator", "classe"];
+    for (const { t, tfs, fora, junto } of dados) {
+      const c = t.col, L = t.listasNomes, veto = new Uint8Array(t.n);
+      for (const l of fora) if (l) for (const d of l.docs) veto[d] = 1;
+      const passa = campos.map((k) => filtros[k]?.length ? L[k].map((v) => filtros[k].includes(v)) : null);
+      const conta = campos.map((k) => new Uint32Array(L[k].length));
+      for (let d = 0; d < t.n; d++) {
+        if (veto[d]) continue;
+        if (!ng) break; // nada do que foi escrito existe na base
+        let massa = 0, s = 0;
+        const q = c.tam[d] / 5, norma = K1 * (1 - B + B * (q * q) / t.media);
+        for (let g = 0; g < tfs.length; g++) {
+          const f = tfs[g][d];
+          if (f) { massa += idf[g]; s += idf[g] * f * (K1 + 1) / (f + norma); } else if (obrig[g]) { massa = -1; break; }
+        }
+        if (massa < minimo || (ng && !s)) continue;
+        if (c.dia[d] < de || c.dia[d] > ate) { barrados++; continue; }
+        // as contagens de um filtro ignoram o próprio filtro
+        let falhas = 0, qual = -1;
+        for (let k = 0; k < campos.length; k++) if (passa[k] && !passa[k][c[campos[k]][d]]) { falhas++; qual = k; }
+        if (falhas) barrados++;
+        if (falhas > 1) continue;
+        if (falhas === 1) { conta[qual][c[campos[qual]][d]]++; continue; }
+        for (let k = 0; k < campos.length; k++) conta[k][c[campos[k]][d]]++;
+        hits.push({ t, d, s: s + junto[d] });
+        const res = L.resultado[c.resultado[d]], a = t.ano[d];
+        placar[res] = (placar[res] ?? 0) + 1;
+        (anos[a] ??= {})[res] = (anos[a][res] ?? 0) + 1;
+        facetas.tribunal[t.sigla] = (facetas.tribunal[t.sigla] ?? 0) + 1;
+      }
+      campos.forEach((k, i) => conta[i].forEach((n, j) => { if (n) facetas[k][L[k][j]] = (facetas[k][L[k][j]] ?? 0) + n; }));
+    }
+    return { hits, placar, anos, facetas, barrados };
+  }
+}
+
+// Trechos a destacar: [[início, fim], ...] no texto
+export function destaques(texto, consulta) {
+  const tk = tokens(texto), porPos = new Map(tk.map((k) => [k.p, k])), marcas = [];
+  const soltas = new Set(consulta.grupos.filter((g) => !g.exata).flatMap((g) => [...(g.soltas ?? []), ...(g.alts[0].ts.length === 1 ? g.alts[0].ts : [])]));
+  for (const k of tk) {
+    if (k.vazia) continue;
+    if (soltas.has(k.t)) marcas.push([k.i, k.f]);
+    for (const g of consulta.grupos) for (const a of g.alts) if (a.ts[0] === k.t && (a.ts.length > 1 || !soltas.has(k.t))) {
+      let u = k; if (a.ts.every((t, i) => (u = porPos.get(k.p + a.des[i]))?.t === t)) marcas.push([k.i, u.f]);
+    }
+  }
+  marcas.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const r = []; for (const m of marcas) { const u = r.at(-1); if (u && m[0] <= u[1] + 1) u[1] = Math.max(u[1], m[1]); else r.push([...m]); }
+  return r;
+}

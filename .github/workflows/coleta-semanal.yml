@@ -1,0 +1,23 @@
+name: Coleta semanal
+on:
+  schedule: [{ cron: "17 7 * * 1" }]   # segunda, 4h17 em Brasília
+  workflow_dispatch:
+  push:
+    branches: [claude/youthful-johnson-d6aomc]
+    paths: [.github/workflows/coleta-semanal.yml, coleta/estado.sh]
+permissions:
+  contents: write
+concurrency: { group: coleta, cancel-in-progress: false }
+jobs:
+  stj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q testes/test_regras.py
+      - run: coleta/estado.sh baixar STJ
+      - run: python3 coleta/baixar_stj.py dados/stj dados/bases/STJ.sqlite
+      - run: python3 coleta/importar_stj.py dados/stj dados/bases/STJ.sqlite
+      - run: coleta/estado.sh enviar STJ

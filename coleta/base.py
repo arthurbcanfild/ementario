@@ -3,6 +3,8 @@ import hashlib
 import sqlite3
 from datetime import date
 
+import regras
+
 ESQUEMA = """
 CREATE TABLE IF NOT EXISTS acordaos(
   uid TEXT PRIMARY KEY,          -- TRIBUNAL-id da fonte
@@ -30,6 +32,11 @@ def abrir(caminho):
     con.execute("PRAGMA synchronous=NORMAL")
     con.executescript(ESQUEMA)
     return con
+
+
+def versao(da_fonte):
+    """Versão do arquivo + versão das regras: mudou uma das duas, importa de novo."""
+    return f"{da_fonte}#r{regras.VERSAO}"
 
 
 def corte():

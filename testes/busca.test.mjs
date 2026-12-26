@@ -1,0 +1,68 @@
+import test from "node:test"; import assert from "node:assert/strict";
+import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { execFileSync } from "node:child_process";
+import { DatabaseSync } from "node:sqlite";
+import { Buscador, interpretar, destaques } from "../site/nucleo/busca.js";
+import { radical, tokens } from "../site/nucleo/texto.js";
+import { fonteLocal } from "../indexador/fonte_local.mjs";
+import { citacao, frasePlacar, perguntaIa, esc } from "../site/formatar.js";
+
+// textos inventados, só em pasta temporária: nunca entram na base
+const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "indice-")), arq = path.join(pasta, "b.sqlite");
+const T = [
+  ["2026-03-01", "FAMÍLIA. GUARDA COMPARTILHADA. MELHOR INTERESSE. 1. Texto sobre a criança.", "Família e sucessões", "negou"],
+  ["2025-03-01", "CIVIL. GUARDA DE VEÍCULO. 1. Garagem compartilhada entre vizinhos.", "Civil", "aceitou"],
+  ["2024-03-01", "PREVIDENCIÁRIO. AUXÍLIO POR INCAPACIDADE TEMPORÁRIA. 1. Benefício do segurado.", "Previdenciário", "em_parte"],
+  ["2023-03-01", "PREVIDENCIÁRIO. AUXÍLIO-DOENÇA. 1. Seguradas do INSS.", "Previdenciário", "negou"],
+  ["2022-03-01", "TRIBUTÁRIO. ICMS. 1. Contribuição de crédito. A vida é toda feita de revisão.", "Tributário", "nao_conheceu"],
+  ["2022-04-01", "PREVIDENCIÁRIO. REVISÃO DA VIDA INTEIRA. 1. Súmula 1.234 do tribunal.", "Previdenciário", "negou"]];
+execFileSync("python3", ["-c", "import sys;sys.path.insert(0,'coleta');import base;base.abrir(sys.argv[1]).close()", arq]);
+const db = new DatabaseSync(arq), ins = db.prepare("INSERT INTO acordaos VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
+for (const trib of ["STJ", "TJXX"]) T.forEach(([d, e, m, r], i) => ins.run(`${trib}-${i}`, `${trib}${i}`, trib, `REsp ${1000000 + i}`, "REsp", "Terceira Turma", "Nancy Andrighi", d, d, e, "por unanimidade", m, r, "https://exemplo", "teste"));
+db.close();
+execFileSync("node", ["--no-warnings", "indexador/montar.mjs", arq, path.join(pasta, "ind")]);
+const b = new Buscador(fonteLocal(path.join(pasta, "ind")));
+const busca = async (q, o) => { const r = await b.buscar(q, o); return { ...r, docs: await r.pagina(0, 20) }; };
+test.after(() => fs.rmSync(pasta, { recursive: true }));
+
+test("raiz junta plural e gênero, sem estragar latim", () => {
+  assert.equal(radical("seguradas"), radical("segurado")); assert.equal(radical("decisoes"), radical("decisao"));
+  assert.equal(radical("especiais"), radical("especial")); assert.equal(radical("corpus"), "corpus");
+  assert.equal(tokens("Súmula 1.234")[1].t, "1234");
+});
+test("expressão exata exige as palavras juntas", async () => {
+  assert.equal((await busca('"guarda compartilhada"', { tribunais: ["STJ"] })).total, 1);
+  assert.equal((await busca("guarda compartilhada", { tribunais: ["STJ"] })).docs[0].uid, "STJ-0");
+});
+test("sinônimos encontram o nome novo do benefício; aspas não", async () => {
+  assert.equal((await busca("auxílio-doença", { tribunais: ["STJ"] })).total, 2);
+  assert.equal((await busca('"auxílio-doença"', { tribunais: ["STJ"] })).total, 1);
+});
+test("tribunais, exclusão, filtros e placar batem", async () => {
+  assert.equal((await busca("previdenciário")).total, 6);
+  assert.equal((await busca("previdenciário -revisão", { tribunais: ["TJXX"] })).total, 2);
+  const r = await busca("previdenciário", { tribunais: ["STJ"], filtros: { resultado: ["negou"] } });
+  assert.deepEqual([r.total, r.placar, r.facetas.resultado], [2, { negou: 2 }, { negou: 2, em_parte: 1 }]);
+  assert.equal(r.docs.every((d) => d.resultado === "negou"), true);
+  assert.equal((await busca("previdenciário", { tribunais: ["STJ"], filtros: { de: "2023-01-01", ate: "2023-12-31" } })).total, 1);
+});
+test("número do processo e palavra inexistente", async () => {
+  assert.equal((await busca("1.000.003", { tribunais: ["STJ"] })).docs[0].uid, "STJ-3");
+  const r = await busca("icms zzzzqqq"); assert.deepEqual(r.semTermo, ["zzzzqqq"]); assert.equal(r.total, 2);
+  assert.equal((await busca("zzzzqqq")).total, 0);
+});
+test("palavras vizinhas pesam mais; ordem por data", async () => {
+  assert.equal((await busca("revisão da vida", { tribunais: ["STJ"] })).docs[0].uid, "STJ-5");
+  const r = await busca("previdenciário", { ordem: "recentes" }); assert.equal(r.docs[0].julgado, "2024-03-01");
+});
+test("destaque marca o trecho certo", () => {
+  const t = "A Guarda Compartilhada é a regra", m = destaques(t, interpretar("guarda compartilhada"));
+  assert.deepEqual(m.map((x) => t.slice(...x)), ["Guarda Compartilhada"]);
+});
+test("citação, placar e pergunta para IA", async () => {
+  const { docs, total, placar } = await busca("guarda compartilhada", { tribunais: ["STJ"] });
+  assert.equal(citacao(docs[0]), "(STJ, REsp 1.000.000, Rel. Min. Nancy Andrighi, Terceira Turma, julgado em 01/03/2026, publicado em 01/03/2026)");
+  assert.equal(frasePlacar(84, { negou: 61, aceitou: 19, em_parte: 4 }).partes.join(", "), "61 negaram o recurso ou pedido, 4 aceitaram em parte, 19 aceitaram");
+  const p = perguntaIa("guarda", "", docs, total, placar);
+  for (const x of ["A FAVOR", "CONTRA", "SOMENTE", "proibido citar", "[1]", "https://exemplo"]) assert.ok(p.includes(x), x);
+  assert.equal(esc('<a b="1">'), "&#60;a b=&#34;1&#34;&#62;");
+});

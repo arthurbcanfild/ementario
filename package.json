@@ -1,0 +1,2 @@
+{"name":"projeto-jurisprudencia","private":true,"type":"module","engines":{"node":">=22.13"},
+ "scripts":{"indexar":"node indexador/montar.mjs","servir":"node indexador/servir.mjs","teste":"node --test testes/*.test.mjs && python3 -m unittest -q testes/test_regras.py"}}

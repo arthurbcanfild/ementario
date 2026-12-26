@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como funciona | Ementário</title>
+<meta name="description" content="Como a pesquisa funciona, limites, privacidade e pedido de remoção.">
+<meta name="theme-color" content="#ffe14a">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo" style="padding-bottom:.75rem"><div class="largura"><div class="barra"><a class="nome" href="./">Ementário</a><nav><a href="cobertura.html">Cobertura</a><a href="sobre.html">Como funciona</a></nav></div></div></header>
+<main class="largura texto">
+<h1>Como funciona</h1>
+<p>O site procura o assunto nas ementas publicadas pelos tribunais e mostra primeiro as que tratam mais diretamente dele. Não há inteligência artificial escolhendo ou resumindo: o que aparece é o texto oficial.</p>
+<h2>Como pesquisar</h2>
+<ul>
+<li>Escreva o assunto com suas palavras: <b>plano de saúde cirurgia bariátrica</b>.</li>
+<li>Use aspas para a expressão exata: <b>"golpe do pix"</b>. Acentos e plural não fazem diferença.</li>
+<li>Use o sinal de menos para excluir: <b class="junto">alimentos -avoengos</b>.</li>
+<li>Expressões equivalentes entram sozinhas: quem busca <b>auxílio-doença</b> também vê <b>auxílio por incapacidade temporária</b>.</li>
+<li>Com até três termos, todos precisam aparecer. Com mais, pode faltar um dos menos importantes.</li>
+</ul>
+<h2>O que o placar quer dizer</h2>
+<p>O placar conta o que aconteceu com o recurso ou pedido julgado naquele acórdão. Ele não diz quem ganhou a causa: negar o recurso do réu, por exemplo, pode ser vitória do autor.</p>
+<ul>
+<li><b>Negou</b>: o tribunal analisou e manteve a decisão anterior.</li>
+<li><b>Não conheceu</b>: o recurso nem chegou a ser analisado, por um problema processual.</li>
+<li><b>Aceitou</b> ou <b>aceitou em parte</b>: a decisão mudou, no todo ou em parte.</li>
+<li><b>Outro desfecho</b>: embargos só para esclarecer, pedido prejudicado, conflito de competência, vários recursos com resultados diferentes.</li>
+<li><b>Não identificado</b>: a regra não reconheceu o texto. Não chutamos.</li>
+</ul>
+<p>Matéria e resultado são definidos por regras automáticas e podem ter erro. Confira a decisão no link oficial.</p>
+<h2>Privacidade</h2>
+<p>O site não tem login, não usa cookies e não guarda o que você pesquisa. A busca acontece no seu aparelho.</p>
+<p>Nomes de partes, documentos, telefones e e-mails são ocultados por regras automáticas. Ficam os nomes de julgadores. Alguma informação pode escapar: nesse caso, peça a remoção.</p>
+<h2 id="remocao">Pedir remoção</h2>
+<p>Se uma ementa mostra seus dados pessoais ou vem de processo em segredo de justiça, informe o tribunal, o número do processo e o que deve ser retirado.</p>
+<p id="contato"></p>
+<p>O documento original continua no site do tribunal. Para mudar lá, o pedido é feito ao próprio tribunal.</p>
+</main>
+<script type="module">
+import { CONFIG } from "./config.js";
+const p = document.getElementById("contato");
+if (CONFIG.contato) { const a = document.createElement("a"); a.className = "botao cheio"; a.href = CONFIG.contato.includes("@") ? `mailto:${CONFIG.contato}?subject=${encodeURIComponent("Pedido de remoção")}` : CONFIG.contato; a.textContent = "Enviar pedido de remoção"; p.append(a); }
+else p.textContent = "O canal de pedidos será aberto antes da publicação do site.";
+</script>
+</body></html>
