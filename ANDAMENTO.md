@@ -208,7 +208,7 @@ Em `temas/temas.json`, `"tribunais": ["STJ", "TRF"]` diz quem entra; sem o campo
 - Nos percentuais dos temas, separar o recurso principal dos agravos internos e embargos de declaração. No TJSC, o principal tem 32% de aceitos em 2025 e em 2026; os outros, menos de 10%, e a parte deles cresceu.
 - Levar os TRFs aos outros temas previdenciários e tributários.
 - Leis novas que ainda não viraram aviso: Lei 15.498/2026 (justiça gratuita na Justiça Federal; a data em que esse trecho passou a valer não ficou clara, porque parte do artigo foi vetada) e Lei 15.479/2026 (desconto automático da pensão, vale a partir de julho de 2027). A lei do bem de família (8.009/1990) não abriu no site da Câmara e ficou sem conferir.
-- Refazer os resumos em que o TJSC mudou depois da leitura (a lista sai em cada montagem, em "PRECISAM SER REFEITOS").
+- Refazer os resumos em que o TJSC mudou depois da leitura (a lista sai em cada montagem, em "PRECISAM SER REFEITOS"). Em 26/12/2026 eram dois: penhora de salário (de 54% para 40% aceitos) e busca pessoal (de 25% para 39%). A conta compara pela data do julgamento; antes ela misturava decisão antiga que a coleta trouxe depois e apontava nove temas.
 
 ## Próximo passo
 1. **TJSC depois de outubro de 2025 (`TJSC-novo`)**: 161.272 acórdãos de 24/02 a 18/12/2026 no `jurisprudencia-dados-4`; a coleta segue de trás para a frente até 09/10/2025. As duas partes juntas passam de 1 GB, então o passo `indexador/mudar.mjs` da coleta semanal aponta a pesquisa para lá. Quando a coleta terminar: publicar de novo o `jurisprudencia-dados-4`, depois o site, acertar as datas no aviso do TJSC em `indexador/tribunais.json` e tirar a linha de `indexador/pendentes.json`.

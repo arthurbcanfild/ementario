@@ -36,16 +36,16 @@ test("aviso de lei nova: nome, data, texto curto e texto oficial", () => {
 });
 test("tema só pede para refazer com súmula, repetitivo ou mudança clara", () => {
   const tema = { sumulas: [], temas: [], vigiar: "furto" }, prec = { sumulas: [{ numero: 1, texto: "Furto simples", cancelada: false }], temas: [] };
-  const d = (n, tribunal, resultado) => Array.from({ length: n }, () => ({ julgado: "2024-01-01", tribunal, resultado })), antigos = [...d(90, "STJ", "negou"), ...d(10, "STJ", "aceitou"), ...d(50, "TJSC", "negou"), ...d(50, "TJSC", "aceitou")], antes = retrato(antigos, tema, prec);
-  assert.deepEqual(mudancas(antes, antigos, tema, prec), []);
-  assert.deepEqual(mudancas(antes, [...antigos, ...d(20, "STJ", "aceitou")], tema, prec), [], "20 novos é pouco");
-  assert.deepEqual(mudancas(antes, [...antigos, ...d(60, "STJ", "aceitou")], tema, prec), ["no STJ, os recursos aceitos passaram de 10% para 100% nos 60 acórdãos que entraram depois"]);
-  assert.deepEqual(mudancas(antes, [...antigos, ...d(500, "TJSC", "negou"), ...d(500, "TJSC", "aceitou"), ...d(90, "TRF2", "aceitou")], tema, prec), [], "mais acórdãos de um tribunal, com a mesma média dele, não é mudança");
-  const internos = (n) => d(n, "TJSC", "negou").map((x) => ({ ...x, processo: "Apelação 1", ementa: "AGRAVO INTERNO EM APELAÇÃO. FURTO." }));
-  assert.deepEqual(mudancas(antes, [...antigos, ...internos(300)], tema, prec), [], "agravo interno não entra na média dos recursos");
-  const deInternos = [...internos(200), ...d(50, "TJSC", "negou")], subiram = internos(60).map((x) => ({ ...x, resultado: "aceitou" }));
-  assert.deepEqual(mudancas(retrato(deInternos, tema, prec), [...deInternos, ...subiram, ...d(60, "TJSC", "aceitou")], tema, prec), ["no TJSC, os agravos internos e embargos aceitos passaram de 0% para 100% nos 60 acórdãos que entraram depois"]);
-  assert.equal(mudancas(antes, antigos, tema, prec, [contarParte(d(60, "STJ", "aceitou").map((x, i) => ({ ...x, uid: `STJ-${i}`, orgao: "o", mascara: 0 })), { recortes: [] }, null)]).length, 1, "conta também a parte guardada em outro repositório");
+  const d = (n, tribunal, resultado, julgado = "2024-01-01") => Array.from({ length: n }, () => ({ julgado, tribunal, resultado })), novo = "2025-01-01";
+  const antigos = [...d(90, "STJ", "negou"), ...d(10, "STJ", "aceitou"), ...d(50, "TJSC", "negou"), ...d(50, "TJSC", "aceitou")], antes = retrato(antigos, tema, prec), ver = (...mais) => mudancas(antes, [...antigos, ...mais.flat()], tema, prec);
+  assert.deepEqual(ver(), []); assert.deepEqual(ver(d(20, "STJ", "aceitou", novo)), [], "20 novos é pouco");
+  assert.deepEqual(ver(d(60, "STJ", "aceitou", novo)), ["no STJ, os recursos aceitos passaram de 10% para 100% nos 60 acórdãos julgados depois de 01/01/2024"]);
+  assert.deepEqual(ver(d(300, "STJ", "aceitou")), [], "acórdão antigo que entrou depois não é mudança do tribunal");
+  assert.deepEqual(ver(d(500, "TJSC", "negou", novo), d(500, "TJSC", "aceitou", novo), d(90, "TRF2", "aceitou", novo)), [], "mais acórdãos de um tribunal, com a mesma média dele, não é mudança");
+  const internos = (n, julgado) => d(n, "TJSC", "negou", julgado).map((x) => ({ ...x, processo: "Apelação 1", ementa: "AGRAVO INTERNO EM APELAÇÃO. FURTO." }));
+  assert.deepEqual(ver(internos(90, novo)), [], "agravo interno não entra na média dos recursos");
+  const deInternos = [...internos(200), ...d(50, "TJSC", "negou")], subiram = internos(60, novo).map((x) => ({ ...x, resultado: "aceitou" }));
+  assert.deepEqual(mudancas(retrato(deInternos, tema, prec), [...deInternos, ...subiram, ...d(60, "TJSC", "aceitou", novo)], tema, prec), ["no TJSC, os agravos internos e embargos aceitos passaram de 0% para 100% nos 60 acórdãos julgados depois de 01/01/2024"]);
   assert.equal(mudancas(antes, antigos, tema, { ...prec, sumulas: [...prec.sumulas, { numero: 2, texto: "Furto noturno", cancelada: false }] }).length, 1);
 });
 test("leitura mistura relevantes, aceitos e recentes, sem repetir", () => {

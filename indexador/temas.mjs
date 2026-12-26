@@ -8,7 +8,7 @@ import path from "node:path";
 import { Buscador } from "../site/nucleo/busca.js";
 import { semAcento, fimDoTitulo } from "../site/nucleo/texto.js";
 import { fonteLocal } from "./fonte_local.mjs";
-import { emSegredo } from "../site/formatar.js";
+import { emSegredo, dataBr } from "../site/formatar.js";
 import { outroEstado } from "../site/config.js";
 import { quemCriminal, quemCivel } from "./quem.mjs";
 
@@ -119,16 +119,19 @@ export function retrato(docs, tema, prec, partes = []) {
   return { ate: docs.reduce((m, d) => (d.julgado > m ? d.julgado : m), ""), tribunais, internos, precedentes: vigiados(tema, prec) };
 }
 // Um tema só é refeito se surgir súmula ou repetitivo, ou se o resultado mudar claramente. Cada tribunal é comparado com ele
-// mesmo e só no tipo de recurso que ele mais julga no tema (no STJ, em geral, agravos internos; no TJSC, apelações): se entram muitos acórdãos do TJSC, que aceita mais recursos que o STJ, a média sobe sem que nada tenha mudado.
-export function mudancas(antes, docs, tema, prec, partes = []) {
+// mesmo, só no tipo de recurso que ele mais julga no tema (no STJ, em geral, agravos internos; no TJSC, apelações), e pela data
+// do julgamento: acórdão antigo que entra porque a coleta cresceu muda a média sem que o tribunal tenha mudado.
+// As partes guardadas nos repositórios de dados só trazem o ano e por isso não entram nesta conta.
+export function mudancas(antes, docs, tema, prec) {
   if (!antes) return [];
-  const agora = retrato(docs, tema, prec, partes), m = [], aceitos = (p) => (p.aceitou ?? 0) + (p.em_parte ?? 0);
-  for (const [k, v] of Object.entries(agora.precedentes)) if (antes.precedentes[k] !== v) m.push(`${/STF/.test(k) ? k : k + " do STJ"}: ${antes.precedentes[k] ? "situação alterada" : "novo"}`);
-  for (const [grupo, nome] of [["tribunais", "recursos"], ["internos", "agravos internos e embargos"]]) for (const [t, a] of Object.entries(antes[grupo] ?? {})) {
-    if (outroEstado(t)) continue; // o resumo do alto da página não fala dele
-    const h = agora[grupo][t]; if (((antes[grupo === "internos" ? "tribunais" : "internos"] ?? {})[t]?.total ?? 0) > a.total) continue; if (!h || h.total - a.total < 50) continue;
-    const era = aceitos(a.placar) / a.total, novos = h.total - a.total, n = Math.min(1, Math.max(0, (aceitos(h.placar) - aceitos(a.placar)) / novos));
-    if (Math.abs(n - era) >= 0.1) m.push(`no ${t}, os ${nome} aceitos passaram de ${Math.round(era * 100)}% para ${Math.round(n * 100)}% nos ${novos} acórdãos que entraram depois`);
+  const m = [], p100 = (x) => Math.round(x * 100), aceitos = (l) => l.filter((d) => ["aceitou", "em_parte"].includes(d.resultado)).length / l.length;
+  for (const [k, v] of Object.entries(vigiados(tema, prec))) if (antes.precedentes[k] !== v) m.push(`${/STF/.test(k) ? k : k + " do STJ"}: ${antes.precedentes[k] ? "situação alterada" : "novo"}`);
+  for (const [t, l] of Object.entries(Object.groupBy(docs, (d) => d.tribunal))) {
+    if (outroEstado(t) || !(antes.tribunais[t] || antes.internos?.[t])) continue; // o resumo do alto da página não fala dele
+    const { true: internos = [], false: outros = [] } = Object.groupBy(l, interno), maior = internos.length > outros.length ? internos : outros;
+    const velhos = maior.filter((d) => d.julgado <= antes.ate), novos = maior.filter((d) => d.julgado > antes.ate); if (novos.length < 50 || velhos.length < 50) continue;
+    const era = aceitos(velhos), agora = aceitos(novos);
+    if (Math.abs(agora - era) >= 0.1) m.push(`no ${t}, os ${maior === internos ? "agravos internos e embargos" : "recursos"} aceitos passaram de ${p100(era)}% para ${p100(agora)}% nos ${novos.length} acórdãos julgados depois de ${dataBr(antes.ate)}`);
   }
   return m;
 }
@@ -191,7 +194,7 @@ async function principal() {
     if (args.length && !args.includes(tema.slug)) continue;
     const n = notasDe(tema), { docs, consulta } = await acharTema(b, tema, n?.notas), { partes, faltou } = await partesDeFora(cob, tema);
     if (incompleto(faltou, partes)) { console.log(`${tema.slug}: fora do site até ${faltou.join(" e ")} publicar a parte dele`); continue; }
-    const mudou = mudancas(n?.retrato, docs, tema, prec, partes); if (mudou.length) avisos.push(`${tema.titulo}: ${mudou.join("; ")}`);
+    const mudou = mudancas(n?.retrato, docs, tema, prec); if (mudou.length) avisos.push(`${tema.titulo}: ${mudou.join("; ")}`);
     const J = juntarPartes([contarParte(docs, tema, n), ...partes]), { contas } = J, sabe = J.total - (contas["não identificado"]?.total ?? 0), quemPoucos = sabe < J.total / 3, quem = {};
     if (!quemPoucos) for (const [k, v] of Object.entries(contas)) if (k !== "não identificado") quem[k] = v;
     const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, pesquisa: tema.pesquisa, total: J.total, de: J.de, ate: J.ate, resumo: !!n, placar: J.placar, nomes: tema.nomes ?? null, leis: tema.leis ?? [], relacao: n?.resumo.tribunais?.relacao ?? null };
