@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { quemCriminal, quemCivel } from "../indexador/quem.mjs";
-import { mudancas, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, regraDoTema, acharTema } from "../indexador/temas.mjs";
+import { mudancas, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema } from "../indexador/temas.mjs";
 
 const temas = JSON.parse(fs.readFileSync("temas/temas.json"));
 
@@ -62,6 +62,16 @@ test("outros estados: ficam no cubo e na lista, mas não mudam total, datas nem 
     assert.deepEqual([J.total, J.de, J.ate, J.placar, J.contas], [so.total, so.de, so.ate, so.placar, so.contas]);
     assert.equal(J.cubo.filter((c) => J.dim.tribunal[c[0]] === "TJDFT").reduce((s, c) => s + c[6], 0), 2); assert.equal(J.docs.filter((x) => x.tribunal === "TJDFT").length, 2);
   }
+});
+test("texto da página: a leitura do alto conta só STJ e TJSC, e outro estado só aparece se os números dele também vierem", () => {
+  const n = { feito: "2026-12-26", notas: { "STJ-1": {}, "TJSC-1": {}, "TJSC-2": {}, "TJDFT-1": {}, "TJDFT-2": {}, "TJPR-1": {} }, resumo: { frase: "f", estados: { TJDFT: { texto: "a [TJDFT-1]", relacao: "igual" }, TJPR: { texto: "b", relacao: null } } } };
+  const t = textoDaPagina(n, ["STJ", "TJSC", "TJDFT"]);
+  assert.deepEqual([t.frase, t.lidos, t.de], ["f", 3, ["STJ", "TJSC"]]); assert.deepEqual(t.estados, { TJDFT: { texto: "a [TJDFT-1]", relacao: "igual", lidos: 2 } });
+  assert.deepEqual(textoDaPagina({ feito: "", notas: { "STJ-1": {} }, resumo: {} }, ["STJ"]).estados, {});
+});
+test("mudança em outro estado não aparece como mudança do resumo do alto", () => {
+  const prec = { stf: [], sumulas: [], temas: [] }, d = (n, r) => Array.from({ length: n }, () => ({ tribunal: "TJDFT", processo: "Apelação 1", ementa: "x", resultado: r, julgado: "2026-01-01" }));
+  assert.deepEqual(mudancas({ precedentes: {}, tribunais: { TJDFT: { total: 100, placar: { negou: 100 } } } }, d(300, "aceitou"), { recortes: [] }, prec), []);
 });
 test("outro estado que falte não tira o tema do site; faltando todos os TRFs do BPC, tira", () => {
   assert.equal(incompleto(["TJDFT", "TJPR"], []), false); assert.equal(incompleto(["TRF2", "TRF6"], []), true); assert.equal(incompleto(["TRF2"], [{}]), false); assert.equal(incompleto([], []), false);

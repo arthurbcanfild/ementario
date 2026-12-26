@@ -240,6 +240,90 @@
    "lado": "neutro",
    "nota": "O trabalhador ganhou na primeira decisão, mas o tribunal encerrou o processo porque já havia outra ação igual, julgada antes. O STJ não analisou o caso, porque o recurso não atacou todos os motivos da recusa.",
    "trecho": "reconhecer a existência de coisa julgada, diante da identidade entre a presente demanda e ação anteriormente ajuizada"
+  },
+  "TJDFT-531791d3-8cba-40cf-aa21-73c987b0dd31": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador queria receber o auxílio junto com a aposentadoria e perdeu. Para somar os dois, a lesão e a aposentadoria precisam ser anteriores a 11/11/1997, quando a lei mudou. Ele se aposentou já com a regra nova.",
+   "trecho": "O apelante aposentou sob à égide da Lei n. 9.528/97, assim, não preencheu integralmente aos requisitos exigidos"
+  },
+  "TJDFT-64e41493-92ef-4cdf-bc6b-1a063d3f548b": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador já tinha ganhado o auxílio e recorreu para receber desde antes. Conseguiu: o pagamento conta do dia seguinte ao fim do auxílio-doença, em 21/08/2017, porque a perícia mostrou que a perda de capacidade já existia. Parcelas com mais de cinco anos podem ficar de fora.",
+   "trecho": "fixando-se como termo inicial do benefício o dia seguinte à cessação do auxílio-doença"
+  },
+  "TJDFT-e4f7f5db-4ac7-4499-a2ca-7d50dc43c414": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador fraturou duas vértebras em acidente de trabalho, em 2018, e dizia sentir dor. Perdeu, porque a perícia viu as fraturas consolidadas, sem limitação de movimento nem perda de capacidade. Os documentos médicos dele não mostraram o contrário.",
+   "trecho": "concluiu inexistir incapacidade ou redução da capacidade laboral, registrando ausência de limitações funcionais"
+  },
+  "TJDFT-c611d460-109a-4446-a349-16ca72cbd9f7": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador fraturou ossos do pé em acidente de trabalho e recorreu para ter o auxílio. Perdeu: a perícia viu exame físico normal, sem deformidade nem limite de movimento, e nada mostrou que o trabalho passou a exigir mais esforço.",
+   "trecho": "A inexistência de sequela funcional confirmada por perícia judicial afasta o direito ao benefício."
+  },
+  "TJDFT-68d50a1b-9b4a-4ffe-a823-2e869d137794": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Um auxiliar de escritório caiu de moto no caminho do trabalho e pediu o auxílio. Perdeu. O TJDFT lembrou que basta uma perda mínima de capacidade, mas a perícia não encontrou nenhuma.",
+   "trecho": "o autor não apresenta qualquer incapacidade laborativa nem redução permanente de sua capacidade funcional atual"
+  },
+  "TJDFT-047804cd-5f36-42f5-9024-5ebbce7aed96": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O recurso para receber o auxílio foi negado. O perito do juiz concluiu que, depois de curada a lesão do acidente, não ficou incapacidade nem perda permanente de capacidade para o trabalho.",
+   "trecho": "conclusivo no sentido de não haver incapacidade ou redução permanente da capacidade laborativa"
+  },
+  "TJDFT-c2459722-8470-4da8-8e40-4738924d1045": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O INSS recorreu e perdeu. Um frentista ficou com limitação no joelho esquerdo depois de acidente de trabalho, e a perícia disse que isso atrapalha as tarefas dele. O tamanho do dano não importa. O auxílio é pago desde 01 de fevereiro de 2020, logo após o fim do auxílio-doença.",
+   "trecho": "A limitação funcional moderada do joelho esquerdo repercute diretamente na execução dessas atividades."
+  },
+  "TJDFT-c3451b09-b956-434d-aa4c-61961606e763": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O recurso para receber o auxílio foi negado. A perícia concluiu que não ficou incapacidade nem perda permanente de capacidade depois que as lesões do acidente se consolidaram.",
+   "trecho": "não haver incapacidade ou redução permanente da capacidade laborativa após a consolidação das lesões"
+  },
+  "TJDFT-9dc1f861-2067-491d-a4c9-98c6ad80a3ea": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador fraturou o braço direito, recebeu auxílio-doença e mudou de função. Perdeu o pedido: a perícia não viu perda de capacidade, e não havia registro médico da limitação de movimentos que ele alegava.",
+   "trecho": "O laudo pericial judicial concluiu que não há incapacidade de qualquer natureza ou redução permanente da capacidade laborativa do autor."
+  },
+  "TJDFT-b32f4c7f-9e96-4388-ace2-12dcc1e9c241": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O auxílio já estava garantido e se discutia desde quando pagar. O trabalhador recorreu e ganhou em parte: conta do fim do primeiro auxílio-doença, e não do último, porque todos vieram da mesma doença profissional. Mas não recebe os dois benefícios no mesmo período.",
+   "trecho": "observado o primeiro episódio de percepção do benefício pertinente ao auxílio-acidente, e não o último"
+  },
+  "TJDFT-0cdff565-93ef-48cc-9d7b-0cf7c4323f7c": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O recurso contra o benefício foi aceito. Havia perda de capacidade, mas a perícia mostrou que ela não veio do trabalho do segurado. Sem essa ligação, o TJDFT negou o auxílio.",
+   "trecho": "inexistência de causalidade entre a redução da capacidade laborativa e a atividade profissional do segurado"
+  },
+  "TJDFT-e7a03a8a-6c2f-4b6a-b120-f8391f291af7": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador recorreu para mudar a data de início do auxílio-acidente e ganhou. O TJDFT aplicou a regra do STJ: o pagamento começa no dia seguinte ao fim do auxílio-doença que veio antes, respeitado o limite de cinco anos para cobrar parcelas antigas.",
+   "trecho": "o termo inicial do auxílio-acidente deve recair no dia seguinte ao da cessação do auxílio-doença que lhe deu origem"
+  },
+  "TJDFT-1e477611-ace6-49c6-8813-0215da3f8e65": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma trabalhadora com transtorno de ansiedade dizia que a doença veio do trabalho e perdeu. Testemunhas falaram em cobrança por produtividade, mas a perícia não achou elementos para ligar a doença ao trabalho e viu incapacidade só temporária.",
+   "trecho": "não identificou elementos técnicos suficientes para estabelecer relação de causalidade entre o quadro psiquiátrico e as atividades laborais"
+  },
+  "TJDFT-472a012f-79b0-406c-8195-83f255c30323": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador fraturou os dois braços, perto dos punhos, no caminho do trabalho e pediu o auxílio. Perdeu: a perícia viu força e movimentos preservados. Dizer que mudou de profissão não basta sem mostrar que a lesão atrapalha o trabalho de sempre.",
+   "trecho": "concluiu pela consolidação das lesões, com amplitude de movimento e força muscular preservadas"
   }
  },
  "resumo": {
@@ -292,6 +376,12 @@
    "TJSC": "Nos casos lidos, aceitou sequela pequena que exige mais esforço [TJSC-321697558098927672954304187745] e negou a que não atrapalha o trabalho [TJSC-321678900791720261565532508862] ou sem prova de que veio dele [TJSC-321759266981517565963526905021]. Na perda da ponta de um dedo, uma câmara negou em 2023, seguindo o laudo [TJSC-321687526395911634901882106719], e outra deu em 2024, contra a perícia [TJSC-321726583862989468736095650053].",
    "relacao": "igual",
    "comparacao": "Os dois seguem o Tema 416 (sequela pequena basta, se reduzir a capacidade para o trabalho) e não deixam somar o benefício com aposentadoria posterior a novembro de 1997. Como o STJ não revê a perícia, essa parte acaba decidida no tribunal local, e câmaras do TJSC divergiram sobre a perda da ponta de um dedo."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Dá o auxílio quando a perícia mostra sequela permanente que reduz a capacidade para o trabalho que a pessoa fazia, e paga desde o dia seguinte ao fim do auxílio-doença [TJDFT-64e41493-92ef-4cdf-bc6b-1a063d3f548b]. Basta uma perda mínima, mas o laudo precisa mostrá-la [TJDFT-68d50a1b-9b4a-4ffe-a823-2e869d137794]; fratura provada, sozinha, não basta [TJDFT-e4f7f5db-4ac7-4499-a2ca-7d50dc43c414]. Nega se a perda não veio do trabalho [TJDFT-0cdff565-93ef-48cc-9d7b-0cf7c4323f7c] e não soma o auxílio com aposentadoria dada após a mudança da lei, em 1997 [TJDFT-531791d3-8cba-40cf-aa21-73c987b0dd31].",
+    "relacao": "igual"
+   }
   }
  },
  "retrato": {

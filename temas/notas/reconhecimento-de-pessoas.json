@@ -384,6 +384,90 @@
    "lado": "contra",
    "nota": "A defesa tentou anular o reconhecimento por foto em condenação por roubo e perdeu nesse ponto. Em setembro de 2025, a câmara deu a ele valor de prova testemunhal, mesmo fora das regras, e apontou provas independentes. Só a pena mudou em parte.",
    "trecho": "INOBSERVÂNCIA AO DISPOSITIVO LEGAL MENCIONADO QUE NÃO AFASTA A EFICÁCIA PROBATÓRIA. RECONHECIMENTO QUE, NO CASO, ASSUME VALOR DE PROVA TESTEMUNHAL"
+  },
+  "TJDFT-3e8329ca-1aec-4def-ba98-a270b6640d14": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Condenado por roubo pediu a revisão do processo, dizendo que o reconhecimento por foto foi irregular. O tribunal negou: mesmo sem a foto, restavam os depoimentos das vítimas e de uma testemunha e a confissão do réu diante do juiz.",
+   "trecho": "Mesmo que se desconsidere o reconhecimento fotográfico, subsiste base probatória autônoma e judicializada a sustentar a condenação"
+  },
+  "TJDFT-7e8b18ea-6047-448c-9f03-1765c37edf02": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Roubo com arma de fogo. O tribunal considerou que o reconhecimento seguiu a lei: a vítima descreveu o suspeito antes, viu fotos de pessoas semelhantes e confirmou pessoalmente. Além disso, o réu foi preso com o veículo roubado.",
+   "trecho": "realizado mediante apresentação de pessoas semelhantes e posteriormente confirmado em reconhecimento presencial igualmente formalizado"
+  },
+  "TJDFT-c012a0a4-924a-4382-b0c0-a161ab691104": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público pediu a condenação de um absolvido por roubo. O tribunal negou: a única prova era o reconhecimento por foto na delegacia, não confirmado com segurança diante do juiz, e o álbum de suspeitos da região podia ter induzido a vítima.",
+   "trecho": "A autoria delitiva, no caso, decorre exclusivamente de reconhecimento fotográfico realizado na delegacia, sem confirmação consistente em juízo"
+  },
+  "TJDFT-04d08ab7-9cd8-4a2c-8ec7-977a77aa256c": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Roubo de celulares. O tribunal manteve a condenação: as vítimas descreveram o autor antes de apontá-lo entre quatro fotos, houve novo reconhecimento diante do juiz e o réu confessou o roubo.",
+   "trecho": "identificaram o acusado dentre grupo composto por quatro fotografias, com lavratura dos respectivos termos de reconhecimento"
+  },
+  "TJDFT-9b41d8b5-2a6b-4aa0-9fbb-984a1f38ed60": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Furto. O tribunal manteve a condenação, dizendo que as regras da lei sobre reconhecimento são só uma recomendação e que havia outras provas, como declarações de testemunhas e mídias digitais.",
+   "trecho": "além do aludido artigo dispor a respeito de recomendação procedimental e não de exigência legal"
+  },
+  "TJDFT-195d8aaf-c0b5-4376-b6ea-bd89be1ff809": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Acusado de homicídio que vai a júri. O tribunal considerou válido o reconhecimento por foto, confirmado diante do juiz. Mesmo que houvesse falha, uma testemunha presencial e imagens de câmeras de segurança bastavam para levar o caso ao júri.",
+   "trecho": "a decisão de pronúncia não se fundamenta exclusivamente nesse elemento, sendo sustentada por um conjunto probatório autônomo e harmônico"
+  },
+  "TJDFT-70fcbfd7-9aea-4413-8ef6-9e8ad391bd11": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Roubo com faca. O tribunal lembrou que, pelo Tema 1258 do STJ, o reconhecimento irregular não vale como prova isolada. Mesmo assim, manteve a condenação, apoiada no relato da vítima ao juiz, em testemunhas e na investigação que localizou o veículo.",
+   "trecho": "A eventual irregularidade do reconhecimento fotográfico não contamina a condenação quando existem provas independentes e autônomas"
+  },
+  "TJDFT-5045ef97-75da-4f20-8de8-b713d02df4c5": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Homicídio julgado pelo júri. O tribunal considerou que o reconhecimento por foto seguiu a lei. Disse ainda que essas regras são só orientação e que o ato vale quando outras provas o confirmam, como os depoimentos dados ao juiz.",
+   "trecho": "ainda que assim não fosse, possui natureza orientadora, sendo válido quando corroborado por outros elementos probatórios"
+  },
+  "TJDFT-c12f3575-1a86-4323-9ec7-f9809da9e1a4": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Roubo de veículo. Para o tribunal, as regras da lei sobre reconhecimento são recomendações, e a falha não anula o ato se há outras provas. A condenação foi mantida porque a perícia achou a impressão digital do réu no carro roubado.",
+   "trecho": "laudo de perícia papiloscópica, que atestou a presença de impressão digital do réu no veículo subtraído"
+  },
+  "TJDFT-b43cbcb6-f9c4-4093-bc27-b736fe857e6f": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Roubo em grupo. O tribunal manteve a condenação: o reconhecimento por foto seguiu a lei, e a vítima e as testemunhas deram relatos firmes. Só refez a conta da pena, porque o réu tinha 20 anos na data do crime.",
+   "trecho": "Não há nulidade no reconhecimento fotográfico do réu realizado em observância ao art. 226, do CPP"
+  },
+  "TJDFT-c386c308-1b53-4aa6-9fd5-f857b2828a44": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "Condenado por roubo com arma de fogo foi absolvido. As vítimas viram imagens dele logo após o crime, e o reconhecimento foi feito sem outras pessoas parecidas. Não havia bens apreendidos, vídeos nem outra prova que o ligasse ao roubo.",
+   "trecho": "A condenação baseou-se exclusivamente no reconhecimento das vítimas, realizado de forma irregular"
+  },
+  "TJDFT-ba7dba16-0397-4640-8b03-3edf1d89698e": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Estelionato com papéis sem valor entregues como se fossem moeda estrangeira. O tribunal disse que as regras do reconhecimento são obrigatórias, mas manteve a condenação, porque documentos, perícia e depoimentos provaram a autoria sem depender da foto.",
+   "trecho": "a autoria está demonstrada por provas independentes e sem relação causal com o ato questionado"
+  },
+  "TJDFT-67a67db0-4d44-4496-93f3-8f71dd0125fb": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público pediu a condenação de dois absolvidos por roubo. O tribunal negou: a vítima já tinha recebido de terceiros os nomes dos suspeitos, a descrição das tatuagens não batia, e repetir o reconhecimento diante do juiz não é prova independente.",
+   "trecho": "A regularidade formal dos reconhecimentos não dispensa o exame de sua confiabilidade"
+  },
+  "TJDFT-9f8bc73b-f6f6-4f9b-a5bd-84d041dc56ff": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "Acusado de tentativa de homicídio continuou preso antes do julgamento. O tribunal disse que as regras do reconhecimento não se aplicam quando a vítima já conhecia a pessoa e apenas a identificou, e que havia risco de novos ataques contra ela.",
+   "trecho": "quando o ato consiste na mera identificação de pessoa previamente conhecida pelo depoente"
   }
  },
  "resumo": {
@@ -436,6 +520,12 @@
    "TJSC": "Manteve condenações quando havia outras provas, como imagens de câmeras [TJSC-inf5001363702025824053320251211], e absolveu quando o reconhecimento estava isolado [TJSC-321706821548083840433249505605]. Em 2023, uma câmara dizia que as regras da lei nem valiam, em princípio, para fotos [TJSC-321689708938110546408830249009]. Em setembro de 2025, já depois do Tema 1258, outra ainda deu valor ao reconhecimento irregular [TJSC-321759282475984852704142957620].",
    "relacao": "parte",
    "comparacao": "Nos casos lidos, os dois absolveram quando só havia o reconhecimento irregular e mantiveram condenações quando havia outras provas. A diferença é o peso dele: a regra do STJ, de junho de 2025, o declara inválido, e decisões posteriores do TJSC ainda lhe dão valor ao lado das outras provas."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Sozinho, não serve: absolveu quando o reconhecimento irregular era a única prova [TJDFT-c386c308-1b53-4aa6-9fd5-f857b2828a44] e manteve absolvição por falta de confirmação independente [TJDFT-67a67db0-4d44-4496-93f3-8f71dd0125fb]. Mantém a condenação se outras provas apontam o autor, como a impressão digital do réu no carro roubado [TJDFT-c12f3575-1a86-4323-9ec7-f9809da9e1a4]. Em setembro de 2026, uma turma tratou as regras da lei como obrigatórias [TJDFT-ba7dba16-0397-4640-8b03-3edf1d89698e], mas outra, em maio do mesmo ano, ainda as chamou de orientação [TJDFT-5045ef97-75da-4f20-8de8-b713d02df4c5].",
+    "relacao": "igual"
+   }
   }
  },
  "retrato": {

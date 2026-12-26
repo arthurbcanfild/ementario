@@ -240,6 +240,90 @@
    "lado": "neutro",
    "nota": "O caso era de fraude à execução: cotas transferidas depois de o devedor ser chamado ao processo. O STJ não analisou a cobrança dos sócios, porque o assunto não tinha relação com o que foi decidido antes.",
    "trecho": "Ausência de pertinência temática quanto à desconsideração da personalidade jurídica"
+  },
+  "TJDFT-24af421c-b4df-48fd-ac20-5e296eaa2bb7": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem cobrava recorreu e ganhou: a dívida pode ser cobrada de outra empresa e do sócio administrador. O tribunal viu abuso porque as empresas tinham os mesmos sócios e atividades iguais, e a ordem dos fatos mostrou mistura de bens.",
+   "trecho": "A identidade societária, a coincidência de atividades e a cronologia dos fatos evidenciam desvio de finalidade e confusão patrimonial"
+  },
+  "TJDFT-5c3cb185-b6c2-4830-8063-141638984268": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem cobrava não conseguiu incluir o sócio. O tribunal disse que a empresa não ter bens e ter fechado de forma irregular não basta: é preciso prova concreta de que ela foi usada para enganar credores ou de que os bens se misturaram.",
+   "trecho": "limitando-se o agravante a apontar a insolvência da empresa e sua situação irregular"
+  },
+  "TJDFT-80551d7e-c7ad-44e0-b520-7aa5a41814cb": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Dívida com consumidores. O tribunal deixou cobrar de outras empresas do mesmo grupo: tinham o mesmo diretor, endereços parecidos e a mesma atividade. Para o consumidor, basta que a empresa devedora seja obstáculo ao pagamento.",
+   "trecho": "identidade de Diretor/Presidente e de endereços físico e eletrônico"
+  },
+  "TJDFT-5bc7383d-ec7c-45db-9c4d-99bba9789a26": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O acórdão não decidiu se os sócios devem pagar. Tratou só do caminho do pedido: ele pode ser feito e analisado dentro da própria cobrança, sem um processo separado, se isso não prejudicar as partes.",
+   "trecho": "pode ser processado nos próprios autos do cumprimento de sentença, desde que respeitados os requisitos legais"
+  },
+  "TJDFT-76f25b2d-391d-41d8-af8b-24192cb89020": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem cobrava dizia que a empresa tinha passado contratos e receitas para outra e fechado. O tribunal negou a cobrança dos sócios: o CNPJ segue ativo e não ficou provado que a transferência foi fingida, gratuita ou de todo o patrimônio.",
+   "trecho": "tampouco demonstração de simulação ou transferência gratuita, elementos indispensáveis à caracterização do abuso"
+  },
+  "TJDFT-04224ef7-eeb9-450c-ab9a-0a18dc6b2cf4": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Por maioria, o tribunal não deixou cobrar do sócio nem de outra empresa. Mudança de endereço, falta de bens, um sócio em comum e atividades parecidas em parte não provam, sozinhos, que houve abuso ou mistura de bens.",
+   "trecho": "A existência de sócio comum entre empresas e a coincidência parcial de atividades não bastam para caracterizar grupo econômico"
+  },
+  "TJDFT-ae1e9229-9dd7-43f5-b1f2-f75edb10ece3": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Dívida com consumidor, cobrada desde 2021. O tribunal deixou alcançar sócios e empresas do grupo, mesmo com imóveis penhorados: o único bem leiloado rendeu valor irrisório perto da dívida, superior a R$ 600.000,00.",
+   "trecho": "indicando insuficiência dos ativos remanescentes"
+  },
+  "TJDFT-c42fb777-7eb8-406e-b65d-b0a7facaf3fb": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O pedido para cobrar a dívida da empresa dos sócios foi rejeitado, porque não havia prova clara de que ela foi usada de forma abusiva ou de que os bens se misturaram. A ementa não conta os fatos do caso.",
+   "trecho": "Ausente prova inequívoca da existência dos requisitos legais"
+  },
+  "TJDFT-3cc1fe3b-828c-442a-bb47-445de9719421": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Compra de veículo por consumidor. O tribunal manteve a cobrança contra quem recorreu, ligado à empresa: ela não tinha bens e fechou de forma irregular. Para o consumidor, não é preciso provar fraude nem mistura de bens.",
+   "trecho": "bastando que a personalidade jurídica constitua obstáculo à reparação dos danos ao consumidor"
+  },
+  "TJDFT-ea5d67bf-dddf-4584-8cd6-86ff7e1a5324": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Cobrança de honorários de advogado. O tribunal só mandou abrir o pedido para cobrar dos sócios, porque havia indícios de abuso, de mistura de bens e de que a empresa não consegue pagar. Se eles vão responder pela dívida, ainda será decidido.",
+   "trecho": "são suficientes para que seja determinada a instauração do incidente requerido"
+  },
+  "TJDFT-c14ec475-e74c-4952-a081-3fa20faee80a": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Cobrança de uma cédula de crédito bancário. O tribunal só mandou abrir o pedido para cobrar dos sócios, porque havia indícios de abuso, de mistura de bens e de que a empresa não consegue pagar. Se eles vão responder pela dívida, ainda será decidido.",
+   "trecho": "examinar a possibilidade de instauração de incidente de desconsideração da personalidade jurídica da empresa devedora"
+  },
+  "TJDFT-5afc995f-cc02-492b-95d8-e789b9cfafbb": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O juiz tinha recusado de início o pedido de cobrar de outras empresas. O tribunal mandou abrir e analisar o pedido: havia indícios de atuação conjunta, mais do que sócios ou endereços iguais. A cobrança em si ainda não foi decidida.",
+   "trecho": "indícios de grupo econômico e atuação conjunta entre empresas, o que ultrapassa a mera coincidência de sócios ou endereços"
+  },
+  "TJDFT-7e5f40c5-bc10-49a2-9624-f0e99eaa215a": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Um consumidor pagou R$ 5.000,00 por um procedimento que não foi feito. Um sócio com 13% da empresa e sem poder de administração recorreu. O tribunal anulou a decisão que o incluía e mandou produzir provas: ele só responde se contribuiu, mesmo que por descuido, para a gestão.",
+   "trecho": "não dispensa o exame individualizado da responsabilidade do sócio sem poderes de administração"
+  },
+  "TJDFT-621e1817-0722-4046-87e2-48c2c003986b": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O acórdão tratou do prazo para cobrar, e não da responsabilidade dos sócios. Enquanto o pedido para atingir os sócios é analisado, o processo fica parado e o prazo não corre, mesmo que o pedido seja negado depois. A cobrança continua.",
+   "trecho": "não corre o prazo da prescrição intercorrente, independentemente do resultado do incidente"
   }
  },
  "resumo": {
@@ -292,6 +376,12 @@
    "TJSC": "Aplica a mesma exigência: empresa fechada de forma irregular e sem bens não basta [TJSC-321675965635570923109128122309] [TJSC-321746562724024421880380334072], e quem cobra precisa provar o abuso [TJSC-321717017680116031683352648263]. Permitiu a cobrança contra frigoríficos do mesmo grupo familiar que esvaziavam os bens de um para proteger o outro [TJSC-321716900403645575872522196116] e contra a empresa que escondia os bens do devedor [TJSC-321740082974618460350935509455].",
    "relacao": "igual",
    "comparacao": "Os dois seguem a mesma regra: sem prova de abuso, os bens dos sócios ficam fora, mesmo que a empresa tenha fechado sem pagar. Nos dois, a cobrança passa quando há sinais somados de bens misturados ou escondidos. A regra mais fácil do consumidor só aparece nos casos lidos do STJ."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Exige prova de que a empresa foi usada de forma abusiva ou de que os bens se misturaram [TJDFT-24af421c-b4df-48fd-ac20-5e296eaa2bb7]. Falta de bens e fechamento irregular não bastam [TJDFT-5c3cb185-b6c2-4830-8063-141638984268]. Para o consumidor é mais fácil: basta que a empresa seja obstáculo ao pagamento, sem prova de fraude [TJDFT-3cc1fe3b-828c-442a-bb47-445de9719421]. Mas o sócio minoritário sem poder de administração só responde se ficar provado que contribuiu para a gestão [TJDFT-7e5f40c5-bc10-49a2-9624-f0e99eaa215a].",
+    "relacao": "igual"
+   }
   }
  },
  "retrato": {

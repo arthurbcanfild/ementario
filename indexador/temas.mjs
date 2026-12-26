@@ -125,6 +125,7 @@ export function mudancas(antes, docs, tema, prec, partes = []) {
   const agora = retrato(docs, tema, prec, partes), m = [], aceitos = (p) => (p.aceitou ?? 0) + (p.em_parte ?? 0);
   for (const [k, v] of Object.entries(agora.precedentes)) if (antes.precedentes[k] !== v) m.push(`${/STF/.test(k) ? k : k + " do STJ"}: ${antes.precedentes[k] ? "situação alterada" : "novo"}`);
   for (const [grupo, nome] of [["tribunais", "recursos"], ["internos", "agravos internos e embargos"]]) for (const [t, a] of Object.entries(antes[grupo] ?? {})) {
+    if (outroEstado(t)) continue; // o resumo do alto da página não fala dele
     const h = agora[grupo][t]; if (((antes[grupo === "internos" ? "tribunais" : "internos"] ?? {})[t]?.total ?? 0) > a.total) continue; if (!h || h.total - a.total < 50) continue;
     const era = aceitos(a.placar) / a.total, novos = h.total - a.total, n = Math.min(1, Math.max(0, (aceitos(h.placar) - aceitos(a.placar)) / novos));
     if (Math.abs(n - era) >= 0.1) m.push(`no ${t}, os ${nome} aceitos passaram de ${Math.round(era * 100)}% para ${Math.round(n * 100)}% nos ${novos} acórdãos que entraram depois`);
@@ -160,6 +161,12 @@ export function juntarPartes(partes) {
   return { total: Object.values(placar).reduce((s, n) => s + n, 0), de: daBase.map((p) => p.de).sort()[0], ate: daBase.map((p) => p.ate).sort().at(-1), dim, cubo, placar, contas, docs };
 }
 
+// O resumo do alto é do STJ e do estado de base; o de cada outro estado diz quantos acórdãos dele foram lidos e só vai se os números dele também forem.
+export function textoDaPagina({ resumo: { estados, ...resumo }, feito, notas }, tribunais) {
+  const de = Object.keys(notas).map((u) => u.split("-")[0]), base = de.filter((t) => !outroEstado(t));
+  return { ...resumo, feito, lidos: base.length, de: [...new Set(base)], estados: Object.fromEntries(Object.entries(estados ?? {}).filter(([t]) => tribunais.includes(t)).map(([t, e]) => [t, { ...e, lidos: de.filter((x) => x === t).length }])) };
+}
+
 async function principal() {
   const args = process.argv.slice(2), temas = ler("temas/temas.json"), prec = args[0] === "--partes" ? null : lerPrecedentes(), b = new Buscador(fonteLocal(PUB));
   const notasDe = (tema) => { const arq = `temas/notas/${tema.slug}.json`; return fs.existsSync(arq) ? ler(arq) : null; };
@@ -176,7 +183,7 @@ async function principal() {
   if (args[0] === "--partes") {
     for (const tema of temas) if (doTema(tema, cob.tribunais.map((x) => x.sigla)).length) {
       const n = notasDe(tema), { docs, consulta } = await acharTema(b, tema, n?.notas), p = contarParte(docs, tema, n, { recentes: 6, porRecorte: 2 });
-      console.log(`${tema.slug}: ${p.total} acórdãos | ${gravar(tema.slug, { regra: regraDoTema(tema), consulta, ...p })}`);
+      console.log(`${tema.slug}: ${p.total} acórdãos | ${gravar(tema.slug, { regra: regraDoTema(tema), lidos: Object.keys(n?.notas ?? {}), consulta, ...p })}`);
     }
     return;
   }
@@ -190,7 +197,7 @@ async function principal() {
     const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, pesquisa: tema.pesquisa, total: J.total, de: J.de, ate: J.ate, resumo: !!n, placar: J.placar, nomes: tema.nomes ?? null, relacao: n?.resumo.tribunais?.relacao ?? null };
     const tam = gravar(tema.slug, { ...base, filtros: tema.filtros ?? {}, atualizado: cob.tribunais.map((t) => t.atualizado).sort().at(-1),
       avisos: cob.tribunais.filter((t) => t.aviso && J.dim.tribunal.includes(t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, semComparacao: tema.semComparacao ?? null, quemPoucos, recortes: tema.recortes.map((x) => x.nome), dim: J.dim, cubo: J.cubo,
-      precedentes: precedentesDoTema(tema, prec), precedentesEm: prec.atualizado, consulta: consulta ?? partes[0]?.consulta, texto: n ? { ...n.resumo, feito: n.feito, lidos: Object.keys(n.notas).length, de: [...new Set(Object.keys(n.notas).map((u) => u.split("-")[0]))] } : null, mudou, docs: J.docs });
+      precedentes: precedentesDoTema(tema, prec), precedentesEm: prec.atualizado, consulta: consulta ?? partes[0]?.consulta, texto: n ? textoDaPagina(n, J.dim.tribunal) : null, mudou, docs: J.docs });
     indice.push({ ...base, tribunais: J.dim.tribunal, quem, busca: `${tema.apelidos ?? ""}, ${tema.recortes.map((x) => x.nome).join(", ")}` });
     console.log(`${tema.slug}: ${J.total} acórdãos | ${Object.entries(contas).map(([k, v]) => `${k} ${v.total}`).join(", ")} | recortes ${tema.recortes.map((_, i) => J.cubo.reduce((s, c) => s + (c[5] & (1 << i) ? c[6] : 0), 0))} | ${tam}`);
   }

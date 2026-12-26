@@ -384,6 +384,90 @@
    "lado": "contra",
    "nota": "A consumidora recorreu e perdeu. O empréstimo consignado foi feito por uma pessoa da família, no celular dela e com validação do seu rosto. Não havia sinal de operação fora do perfil nem falha do banco.",
    "trecho": "A inexistência de indícios de operação atípica ou incompatível com o perfil do consumidor afasta o dever do banco de acionar mecanismos extraordinários de segurança"
+  },
+  "TJDFT-886dad3f-6a5e-4372-89ca-034054c95ce8": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e continua obrigado a devolver o dinheiro. Houve uma sequência de operações fora do perfil do cliente e nenhum alerta do banco foi acionado. Só a indenização por dano moral foi retirada, porque não se provou humilhação ou abalo relevante.",
+   "trecho": "constata-se uma sequência de transações bancárias, destoadas do perfil de movimentação financeira do autor, sem que fosse acionado qualquer sistema de alerta bancário"
+  },
+  "TJDFT-a098b25f-bbd4-44fc-8b2d-3fc43db8f25f": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Uma cliente idosa pediu a devolução imediata do que saiu por Pix em uma suposta fraude, e o pedido urgente foi negado. Antes é preciso produzir prova técnica para saber se houve falha do banco ou culpa só da cliente. O caso ainda não teve resposta final.",
+   "trecho": "A verificação da dinâmica da fraude demanda dilação probatória, com análise de elementos técnicos como logs de acesso, geolocalização"
+  },
+  "TJDFT-6529f8e3-f1c1-4217-a0d1-56b9f9fe1268": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O recurso contra a decisão que livrou o banco foi rejeitado. Golpistas convenceram a cliente a passar informações e a agir por conta própria, em fraude iniciada fora do ambiente do banco. Não houve prova de falha na segurança dele.",
+   "trecho": "induziram a consumidora a fornecer informações e praticar atos voluntários, sem prova de falha nos sistemas de segurança da instituição financeira"
+  },
+  "TJDFT-716a8567-c67a-41ed-9de0-d28ba91fb2ba": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma cliente idosa caiu no golpe da falsa central, com ligação de número idêntico ao do banco. O gerente notou operações fora do comum e tentou falar com ela, mas nada foi bloqueado. Por maioria, voltou a valer a sentença que mandou o banco devolver o dinheiro.",
+   "trecho": "o gerente da conta identificou movimentações atípicas e tentou contato com a recorrente, sem adotar medidas para bloquear as transações"
+  },
+  "TJDFT-93fd1d12-7625-44f3-873b-935235cb4b7d": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. Ele emitiu cartões que a cliente não pediu, e terceiros fizeram compras fraudulentas debitadas na conta dela. A devolução é em dobro, porque o banco não provou engano justificável nem boa-fé.",
+   "trecho": "Correta a fixação da restituição em dobro, diante da ausência de boa-fé objetiva e erro escusável por parte da instituição financeira."
+  },
+  "TJDFT-fac8affa-2f1a-487c-b41c-f68f987c7872": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e terá de devolver R$ 3.800,00, desviados com acesso remoto à conta do cliente. As operações fugiam do perfil dele e foram feitas em pouco tempo. Ter sido enganado por uma ligação que imitava a do banco não foi visto como culpa do cliente.",
+   "trecho": "A realização de transações atípicas, em valores destoantes do perfil de consumo do correntista e em curto lapso temporal, evidencia defeito na prestação do serviço"
+  },
+  "TJDFT-0a783b9e-f9b2-4aca-974a-6a98c6d36b7d": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e terá de devolver tudo o que saiu da conta de uma empresa. O golpista fingiu ser gerente e conhecia dados internos da relação com o banco e da atualização cadastral pedida. Isso mostrou falha de segurança do banco.",
+   "trecho": "o estelionatário detinha informações específicas da relação bancária e do procedimento interno de atualização cadastral"
+  },
+  "TJDFT-27be2bf0-eb02-45d0-afb7-dc9829964432": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cliente recorreu e as cobranças da fraude foram canceladas. Um falso funcionário do banco a convenceu, pelo WhatsApp, a passar dados, e foram feitas operações com cartão virtual fora do perfil dela, sem bloqueio. O dano moral foi negado.",
+   "trecho": "A ocorrência de transferências em ritmo e valores destoantes do perfil da consumidora, evidencia a ausência de mecanismos eficazes de detecção e bloqueio da fraude"
+  },
+  "TJDFT-2e740d06-47a5-41bd-9d68-cbd5b34e1dab": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O banco recorreu e conseguiu reduzir a condenação. No golpe do motoboy, ele responde pelo prejuízo, mas a indenização deve ser proporcional, porque a vítima também teve culpa. O dano moral foi afastado. O texto não diz quanto cabe a cada um.",
+   "trecho": "é necessária a verificação de sua culpa concorrente para fins de fixação proporcional da indenização devida nos casos relacionados à fraude bancária conhecida como golpe do motoboy"
+  },
+  "TJDFT-e5e2cddf-9945-458a-9e2b-6f1e1dde0e01": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu e, por maioria, o banco de onde saiu o dinheiro terá de devolver tudo e pagar dano moral. No golpe da falsa central, ele não detectou operações totalmente fora do padrão. Outro banco, que não participou das operações, ficou livre.",
+   "trecho": "induzisse o consumidor a viabilizar operações bancárias inteiramente fora do padrão de sua movimentação ordinária"
+  },
+  "TJDFT-bb193043-11e6-4f0b-a684-991a68d580da": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu e ficou livre. No golpe da falsa central, a cliente seguiu as instruções de um desconhecido sem cuidados mínimos. Não houve prova de vazamento de dados nem de omissão do banco.",
+   "trecho": "A vítima, ao seguir instruções de terceiro desconhecido sem adotar cautelas mínimas, contribuiu de forma decisiva para o evento danoso"
+  },
+  "TJDFT-65cfe002-6561-47c8-bf04-571a195d0a32": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu e, por maioria, ganhou. O empréstimo foi anulado e o banco terá de devolver o dinheiro e pagar dano moral. Os golpistas usaram dados sigilosos dele, e o banco deixou passar operações incompatíveis com o seu perfil.",
+   "trecho": "A realização de operações manifestamente incompatíveis com o perfil do consumidor caracteriza falha na prestação do serviço"
+  },
+  "TJDFT-7c5cd2fa-7d28-4687-93e8-38c2a9e36f91": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente recorreu e perdeu. Ela dizia não reconhecer transferências por Pix no crédito, mas elas saíram de aparelho já autorizado e eram parecidas com outras recentes, para alguns dos mesmos destinatários. Não houve prova de invasão da conta.",
+   "trecho": "as operações questionadas guardam correspondência com o histórico recente da conta e foram processadas por dispositivo autorizado"
+  },
+  "TJDFT-b6a12044-b228-459e-97aa-f50d7add98d3": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O recurso do banco discutia só a forma de calcular juros e correção, e esse cálculo foi ajustado. Continuou valendo a decisão que mandou devolver todo o prejuízo da fraude, de R$ 4.700,00, sem dividir a culpa com a cliente e sem dano moral.",
+   "trecho": "permanecendo inalterados o reconhecimento da responsabilidade da instituição financeira, o afastamento da culpa concorrente"
   }
  },
  "resumo": {
@@ -436,6 +520,12 @@
    "TJSC": "O banco pagou quando não barrou gastos fora do padrão, no golpe do motoboy [TJSC-321732650332265621451569560808], e quando funcionários ignoraram o alerta do próprio sistema [TJSC-321752102951992139461879078265]. Não pagou quando a vítima deu seus dados por conta própria e ele não participou da fraude [TJSC-321680187795134932880466256045], nem no boleto falso recebido por WhatsApp, com outro beneficiário [TJSC-321706818615562081822925776331]. Em um caso, dividiu o prejuízo ao meio [TJSC-321740157727538287579535914829].",
    "relacao": "igual",
    "comparacao": "Os dois usam a mesma regra: o banco responde quando a segurança dele falha e fica livre quando não se prova falha. O que varia é dividir o prejuízo com a vítima: o TJSC dividiu ao meio em um caso de 2025; o STJ às vezes mantém a divisão, porque não reexamina provas, e às vezes a afasta, como em decisões de 2026."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Manda o banco devolver quando ele deixa passar operações fora do padrão do cliente, mesmo que a vítima tenha sido enganada [TJDFT-fac8affa-2f1a-487c-b41c-f68f987c7872] [TJDFT-716a8567-c67a-41ed-9de0-d28ba91fb2ba]. Não manda quando a vítima seguiu os golpistas e não se provou falha do banco [TJDFT-bb193043-11e6-4f0b-a684-991a68d580da], nem quando as operações combinavam com o histórico da conta e saíram de aparelho autorizado [TJDFT-7c5cd2fa-7d28-4687-93e8-38c2a9e36f91]. Em um golpe do motoboy, reduziu o valor porque a vítima também teve culpa [TJDFT-2e740d06-47a5-41bd-9d68-cbd5b34e1dab].",
+    "relacao": "igual"
+   }
   }
  },
  "retrato": {

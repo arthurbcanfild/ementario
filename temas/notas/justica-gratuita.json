@@ -240,6 +240,90 @@
    "lado": "contra",
    "nota": "A pessoa reclamou que perdeu o pedido sem ser chamada a provar a renda. O STJ manteve a negativa: o tribunal local viu fortes sinais de que ela podia pagar, e rever isso exigiria reexaminar provas.",
    "trecho": "por indícios robustos de capacidade econômica do recorrente"
+  },
+  "TJDFT-050a4bc8-ce16-4d04-a0d2-e3f9655dba48": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Servidor público idoso, em processo sobre excesso de dívidas, recorreu e ganhou. O tribunal olhou o que sobra de verdade, e não só o contracheque: descontos automáticos e despesas básicas deixavam o mês no negativo. A renda sozinha não basta para negar.",
+   "trecho": "A análise da hipossuficiência deve considerar a renda efetivamente disponível ao requerente, e não apenas o valor líquido indicado em contracheque."
+  },
+  "TJDFT-ed7c0c72-f1ac-4b67-b891-e72a08001453": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Recurso sobre a retirada da gratuidade já concedida. O tribunal negou o recurso: para retirar o benefício, é preciso provar que a pessoa pode pagar o processo sem prejudicar o próprio sustento, e essa prova não foi feita.",
+   "trecho": "A revogação da gratuidade de justiça depende de prova, não produzida, de que o beneficiário reúne condições de arcar com os custos financeiros do processo"
+  },
+  "TJDFT-714c7424-a03f-431d-9d76-8061b9de1f12": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem cobrava uma dívida pediu a gratuidade e perdeu. Havia muita movimentação em vários bancos e ganhos com a profissão, e faltaram documentos que o juiz pediu, como extratos de outras contas. A declaração de que não pode pagar caiu diante desses sinais.",
+   "trecho": "existência de expressiva movimentação financeira em diversas instituições bancárias, com recebimento frequente de valores por meio de transferências instantâneas"
+  },
+  "TJDFT-74a84b16-6c6d-4763-b7c7-22b18e7afb5f": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A gratuidade tinha sido retirada, e o tribunal aceitou o recurso contra isso. Para retirar o benefício, é preciso provar que a pessoa pode pagar o processo sem prejudicar o próprio sustento, e essa prova não foi feita.",
+   "trecho": "A revogação da gratuidade de justiça depende de prova, não produzida, de que o beneficiário reúne condições de arcar com os custos financeiros do processo"
+  },
+  "TJDFT-f4846f06-ca4d-4bdc-8385-16d967cb8d96": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Servidor público com salário bruto de R$ 15.235,88 ganhou a gratuidade. A renda líquida, de R$ 7.645,99, ficava abaixo de cinco salários mínimos, limite usado pela Defensoria Pública do Distrito Federal, e não havia sinais de riqueza.",
+   "trecho": "sua renda líquida corresponde a R$ 7.645,99, valor inferior ao parâmetro de cinco salários-mínimos adotado pela Defensoria Pública do Distrito Federal"
+  },
+  "TJDFT-2cb6dbd2-a9c5-4eed-a37c-30cb6380b997": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Uma empresa pediu a gratuidade e perdeu. Empresa precisa provar que não pode pagar, e faltaram balanços e declarações de imposto de renda. O extrato do Simples Nacional mostrava movimentação alta, e só ter dívida com o banco não basta.",
+   "trecho": "A empresa poderia ter apresentado documentos mais consistentes, como declarações de Imposto de Renda Pessoa Jurídica e balanços patrimoniais recentes, o que não foi feito."
+  },
+  "TJDFT-2df43986-d999-4dcf-be1f-76fe355b5569": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Recurso sobre a retirada da gratuidade já concedida. O tribunal negou o recurso, porque não houve prova de que a pessoa beneficiada pode pagar os custos do processo sem prejudicar o próprio sustento.",
+   "trecho": "depende de prova, não produzida, de que o beneficiário reúne condições de arcar com os custos financeiros do processo sem prejuízo da própria subsistência"
+  },
+  "TJDFT-434509ba-688e-47ae-beac-47ef4154fa18": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A devedora de uma cobrança judicial ganhou a gratuidade, por votação dividida. Mesmo sem os documentos financeiros que ela citou, nada mostrava que pudesse pagar: não se acharam bens para penhora, e o local onde mora combina com a situação declarada.",
+   "trecho": "A ausência de documentos comprobatórios, por si só, não autoriza o indeferimento da gratuidade de justiça quando inexistem elementos objetivos aptos a infirmar a presunção legal"
+  },
+  "TJDFT-b1c39be0-8785-4a68-87a6-3c1920f7e04f": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Herdou bens de mais de R$ 2.000.000,00 e mora em bairro nobre, mas ganhou a gratuidade. A herança estava tomada por dívidas e penhoras, ele mora de favor em imóvel da irmã, paga pensão às filhas e tem renda líquida de R$ 2.548,19, abaixo de cinco salários mínimos.",
+   "trecho": "A residência em bairro nobre não configura, por si só, sinal de riqueza, pois comprovado que o agravante reside de favor em imóvel pertencente à irmã."
+  },
+  "TJDFT-9b2a6441-0064-45ee-8a71-acf21019d2b8": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A autora de ação para rever contrato ganhou a gratuidade. A declaração de que não pode pagar vale até haver prova concreta do contrário; ter profissão, não juntar mais documentos ou ter advogado particular não basta para negar.",
+   "trecho": "O patrocínio por advogado particular não constitui óbice à concessão da gratuidade de justiça"
+  },
+  "TJDFT-bedc4557-df74-4ad9-87f1-5ebfe81399d2": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Empresa em liquidação, processo de encerramento determinado pela ANS, ganhou a gratuidade. Os documentos contábeis provaram que as dívidas eram muito maiores que os bens. O capital registrado no contrato social não mostra que há dinheiro disponível.",
+   "trecho": "A pessoa jurídica em liquidação extrajudicial tem direito à gratuidade quando comprova insuficiência de recursos por documentação contábil idônea."
+  },
+  "TJDFT-6bb4fe79-6aeb-4623-af73-b6855ec5cc0c": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Pessoa com renda líquida de R$ 5.165,00 ganhou a gratuidade. Ela apresentou declaração, contracheque e extrato que mostravam grande parte da renda tomada por descontos de dívidas, e o juiz havia exigido mais documentos sem apontar sinal de que ela pudesse pagar.",
+   "trecho": "A exigência apriorística de documentos comprobatórios adicionais, sem a presença de indícios objetivos de capacidade econômica, viola o direito fundamental de acesso à Justiça."
+  },
+  "TJDFT-282e1266-0aa0-4475-9a13-811453536d81": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O réu quis tirar a gratuidade dada a um espólio (os bens deixados por quem morreu) e perdeu. O que conta é a situação da herança, não a dos herdeiros, e ter bens não prova que há dinheiro disponível para pagar o processo.",
+   "trecho": "A indicação genérica de bens integrantes da herança não comprova a existência de recursos líquidos e disponíveis para o pagamento das custas e dos honorários advocatícios"
+  },
+  "TJDFT-46c370e7-035f-430d-9283-a89bba39b040": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em ação contra o próprio advogado, o autor perdeu o pedido de indenização, mas ganhou a gratuidade: a declaração, os comprovantes de renda e as despesas da família mostraram que boa parte da renda já estava comprometida.",
+   "trecho": "os comprovantes de renda e as despesas familiares apresentados com o recurso demonstram comprometimento relevante da renda disponível"
   }
  },
  "resumo": {
@@ -292,6 +376,13 @@
    "TJSC": "Também diz que a declaração pode cair quando renda e bens mostram que a pessoa pode pagar [TJSC-321753201413898527036550806502]. Nos casos lidos até março de 2025, usou como referência o limite da Defensoria Pública, de três salários mínimos: deu a quem ganhava menos [TJSC-321739373171165988687494253983] e negou a quem ganhava mais e não provou gastos fora do comum [TJSC-321739888602772287322387679817]. De empresas, exige prova [TJSC-321685387228902948565708607591].",
    "relacao": "igual",
    "comparacao": "A regra é a mesma: a declaração da pessoa física vale até que algo mostre o contrário, e empresa precisa provar. A conta de três salários mínimos só aparece nos casos lidos do TJSC, todos anteriores ao Tema 1178. Nele, em setembro de 2025, o STJ proibiu negar o pedido de imediato só por um critério fixo."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "A declaração da pessoa física de que não pode pagar vale até surgir sinal concreto do contrário [TJDFT-9b2a6441-0064-45ee-8a71-acf21019d2b8], como muita movimentação em vários bancos, sem os documentos pedidos [TJDFT-714c7424-a03f-431d-9d76-8061b9de1f12]. Renda líquida abaixo de cinco salários mínimos, sem sinais de riqueza, pesou a favor [TJDFT-f4846f06-ca4d-4bdc-8385-16d967cb8d96]; quem ganha mais também pode conseguir, se provar que descontos e despesas básicas consomem a renda [TJDFT-050a4bc8-ce16-4d04-a0d2-e3f9655dba48]. Empresas precisam provar, com documentos contábeis, que não podem pagar [TJDFT-bedc4557-df74-4ad9-87f1-5ebfe81399d2].",
+    "relacao": "parte",
+    "comparacao": "A referência de renda é outra: o TJDFT usou o limite da Defensoria Pública do Distrito Federal, de cinco salários mínimos; o TJSC usou o de três."
+   }
   }
  },
  "retrato": {

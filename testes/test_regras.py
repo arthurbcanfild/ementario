@@ -82,6 +82,19 @@ class Nomes(unittest.TestCase):
                   "RECURSO DE WILLIAN TERRAPLANAGEM LTDA CONTRA A SENTENÇA", "GILMAR MENDES E ALEXANDRE DE MORAES"):
             self.assertEqual(J.esconder(t), t)
 
+    def test_prenome_raro_sozinho(self):
+        for t, some in (("DAR PROVIMENTO AO RECURSO DE DORGEVAL E NEGAR AO DO MP", "DORGEVAL"), ("Provido o recurso de Dorgeval e parcialmente providos os demais", "Dorgeval"),
+                        ("RECURSO DO RÉU GLEUDES PROVIDO", "GLEUDES"), ("contra sentença que condenou Pedro pelos crimes", "Pedro"), ("drogas do corréu Vigan, pois", "Vigan"),
+                        ("NEGAR PROVIMENTO AO RECURSO DO MATHEUS", "MATHEUS"), ("O APELO DE EUGINO. UNÂNIME", "EUGINO"), ("interpostas por [nome omitido] Diniz contra", "Diniz")):
+            s = R.esconder_pessoas(t)
+            self.assertNotIn(some, s); self.assertIn("[nome omitido]", s)
+
+    def test_prenome_raro_mantem(self):
+        for t in ("Apelação interposta por Samarco Mineração S.A. contra sentença", "RECURSO DE PERSICO PIZZAMIGLIO S.A.", "RECURSO DA RÉ QUALILOG E DA LITISDENUNCIADA", "a ré Tiger não integra a rede de corretoras",
+                  "SUBSTITUIÇÃO DA PENA POR RESTRITIVA DE DIREITOS", "PENA DE RECLUSÃO", "SOB PENA DE CONDESCENDER COM A POSTERGAÇÃO", "O ACUSADO GOLPEOU A VÍTIMA COM FACADAS", "DETERMINANDO QUE A RÉ INSTALASSE RELÓGIO",
+                  "AGRAVO DE INTRUMENTO", "EMBARGOS DE DECLA RAÇÃO", "RECURSO DE QUALICORP NÃO PROVIDO", "Turma de Recursos de Criciúma, rel.", "apelação interposta por SERPRAM - SERVIÇO DE PRESTAÇÃO DE ASSISTÊNCIA"):
+            self.assertEqual(R.esconder_pessoas(t), t)
+
     def test_mantem(self):
         for t in ("(REsp 1/SP, Rel. Ministro PAULO DE TARSO SANSEVERINO, TERCEIRA TURMA)",
                   "Lei Maria da Penha no Município de Antônio Carlos",

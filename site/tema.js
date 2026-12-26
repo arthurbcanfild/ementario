@@ -37,7 +37,7 @@ const CITAS = /\s*((?:\[[A-Z0-9]+-[\w-]+\]\s*)+)/g;
 const varios = () => principais().length > 2;
 const curto = (d) => (varios() && / \d{7}-[\d.]+$/.test(d.processo) ? d.tribunal : d.processo.replace(/ \d{7}-[\d.]+$/, ""));
 const cita = (id, curta) => { const d = porId.get(id); return d ? `<a class="cita" data-uid="${esc(id)}" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(processoBr(curta ? curto(d) : d.processo))}, <span>${dataBr(d.julgado)}</span></a>` : ""; };
-const comCitas = (t) => esc(t).replace(CITAS, (_, g) => ` (${[...g.matchAll(/\[([^\]]+)\]/g)].map((m) => cita(m[1], true)).filter(Boolean).join("; ")})`).replace(/\)(?=[A-ZÀ-Úa-zà-ú])/g, ") ");
+const comCitas = (t) => esc(t).replace(CITAS, (_, g) => { const l = [...g.matchAll(/\[([^\]]+)\]/g)].map((m) => cita(m[1], true)).filter(Boolean); return l.length ? ` (${l.join("; ")})` : ""; }).replace(/\)(?=[A-ZÀ-Úa-zà-ú])/g, ") ");
 function desenharResumo() {
   const R = T.texto;
   if (!R) { $("resumo").innerHTML = `<h2>Resumo</h2><p>Este tema ainda não tem resumo. Os números e os acórdãos abaixo já estão prontos.</p>`; return; }

@@ -1,11 +1,13 @@
 // Comparação entre tribunais num tema: as contas saem do cubo do tema e o texto, da leitura. Puro, para poder testar.
 import { num, esc } from "./formatar.js";
 import { faixa, porCento, NOMES_QUEM } from "./pecas.js";
-import { outroEstado } from "./config.js";
+import { CONFIG, outroEstado } from "./config.js";
 
 export const NOMES_TRIBUNAL = { STJ: "Superior Tribunal de Justiça", TJSC: "Tribunal de Justiça de Santa Catarina", STF: "Supremo Tribunal Federal", TST: "Tribunal Superior do Trabalho", TJDFT: "Tribunal de Justiça do Distrito Federal e dos Territórios", TJPR: "Tribunal de Justiça do Paraná",
   TRF2: "Justiça Federal: RJ e ES", TRF4: "Justiça Federal: PR, SC e RS", TRF6: "Justiça Federal: MG" };
 export const RELACAO = { igual: "Aplicam a mesma regra", parte: "Diferem em um ponto", diferente: "Decidem de forma diferente" };
+// como outro estado se compara com o de base
+export const RELACAO_ESTADO = { igual: "Mesma regra do", parte: "Difere em um ponto do", diferente: "Decide diferente do" };
 // menos que isto não representa o tribunal: o quadro diz que é pouco em vez de mostrar percentual
 export const MINIMO = 30;
 const aceitos = (p) => (p.aceitou ?? 0) + (p.em_parte ?? 0);
@@ -30,18 +32,19 @@ export function quadroTribunais(T, comCitas) {
   const todas = porTribunal(T), ordem = Object.keys(todas).sort((a, b) => (a === "STJ" ? -1 : b === "STJ" ? 1 : a < b ? -1 : 1)), X = T.texto?.tribunais;
   // o STJ e o estado de base abrem a página; os outros estados ficam guardados e não entram na comparação
   const siglas = ordem.filter((s) => !outroEstado(s)), outros = ordem.filter(outroEstado), contas = Object.fromEntries(siglas.map((s) => [s, todas[s]]));
+  const diferem = outros.filter((s) => ["parte", "diferente"].includes(T.texto?.estados?.[s]?.relacao));
   if (siglas.length < 2) return outros.length ? `<h2>Tribunais</h2>${dosOutros()}` : "";
   const poucos = siglas.filter((s) => contas[s].total < MINIMO), quem = poucos.length ? [] : quemComparar(contas), nome = (q) => T.nomes?.[q] ?? NOMES_QUEM[q];
   if (T.semComparacao && !X) return `<h2>${siglas.join(" e ")} lado a lado</h2><p>${esc(T.semComparacao)} Por isso não há comparação.</p>${dosOutros()}`;
   const varios = siglas.length > 2;
   if (poucos.length && !X && !varios) return `<h2>${siglas.join(" e ")} lado a lado</h2><p>A base tem só ${poucos.map((s) => `${num(contas[s].total)} ${contas[s].total === 1 ? "acórdão" : "acórdãos"} do ${s}`).join(" e ")} neste assunto. É pouco para comparar.</p>${dosOutros()}`;
   function botao(s, c) { return `<button class="ler" type="button" data-tribunal="${esc(s)}">Ver os ${num(c.total)} acórdãos do ${esc(s)}, de ${c.de} a ${c.ate}</button>`; }
-  function dosOutros() { return outros.length ? `<details class="dobra outros-estados"><summary>Ver outros estados: ${outros.map(esc).join(", ")}</summary><div class="tribunais-linhas">${outros.map(linha).join("")}</div></details>` : ""; }
+  function dosOutros() { return outros.length ? `<details class="dobra outros-estados"><summary>Ver outros estados: ${outros.map(esc).join(", ")}${diferem.length ? ` <small>${diferem.map(esc).join(", ").replace(/, ([^,]+)$/, " e $1")} ${diferem.length > 1 ? "diferem" : "difere"} do ${CONFIG.estado}</small>` : ""}</summary><div class="tribunais-linhas">${outros.map(linha).join("")}</div></details>` : ""; }
   // três ou mais: uma linha por tribunal, que abre com o que ele decide
   function linha(s) {
-    const c = todas[s], q = quemComparar({ [s]: c, _: c });
+    const e = T.texto?.estados?.[s], texto = e?.texto ?? X?.[s], c = todas[s], q = quemComparar({ [s]: c, _: c });
     return `<details class="linha-tribunal"><summary><b>${esc(s)}</b><small>${esc(NOMES_TRIBUNAL[s] ?? "")}</small><span class="aceitou">${c.total < MINIMO ? "poucos casos" : `<b>${porCento(aceitos(c.placar), c.total)}</b> aceitos`}</span><span class="de">de ${num(c.total)}</span>${faixa(c.placar)}</summary>
-      <div>${X?.[s] ? `<p>${comCitas(X[s])}</p>` : `<p class="nota">Ainda sem resumo deste tribunal. Os números são da base.</p>`}${q.length ? porQuem(c, q, true) : ""}${botao(s, c)}</div></details>`;
+      <div>${e?.relacao ? `<p><b>${RELACAO_ESTADO[e.relacao]} ${CONFIG.estado}.</b>${e.comparacao ? ` ${esc(e.comparacao)}` : ""}</p>` : ""}${texto ? `<p>${comCitas(texto)}</p>` : `<p class="nota">Ainda sem resumo deste tribunal. Os números são da base.</p>`}${e ? `<p class="nota">Resumo feito por IA, ainda não conferido por uma pessoa. Leitura de ${num(e.lidos)} acórdãos do ${esc(s)}.</p>` : ""}${q.length ? porQuem(c, q, true) : ""}${botao(s, c)}</div></details>`;
   }
   function porQuem(c, quem, titulo) { return `${titulo ? `<p class="titulo-quem">Aceitos, por quem recorreu</p>` : ""}<ul class="porquem">${quem.map((q) => `<li><span>${esc(nome(q))}</span><b>${porCento(aceitos(c.quem[q].placar), c.quem[q].total)}</b><small>de ${num(c.quem[q].total)}</small></li>`).join("")}</ul>`; }
   const folha = (s) => {

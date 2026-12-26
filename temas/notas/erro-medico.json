@@ -240,6 +240,90 @@
    "lado": "neutro",
    "nota": "O paciente recorreu e ganhou um novo julgamento, em novembro de 2026. A tarefa de provar já tinha sido passada para o outro lado, e o tribunal estadual não podia devolvê-la ao paciente. Ainda não se decidiu se há indenização.",
    "trecho": "não se podendo reimpor ao autor o encargo probatório já redistribuído"
+  },
+  "TJDFT-1221873f-5a18-4025-b0fa-18a97301f486": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram. Gestante de alto risco, com exames alterados, pediu a antecipação do parto, e a médica preferiu esperar; o bebê morreu ainda na barriga. A perícia apontou imprudência, e a indenização por danos morais subiu de R$ 50.000,00 para R$ 80.000,00, metade para cada réu.",
+   "trecho": "O laudo pericial concluiu que houve imprudência do médico em não antecipar o parto, mesmo ciente do histórico de alto risco e exames alterados."
+  },
+  "TJDFT-13af90b7-6941-43a3-a6b5-1ec9a60ebd46": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Distrito Federal recorreu e perdeu. No parto em hospital público, a equipe usou técnicas contraindicadas, e a criança ficou com lesão permanente em nervos do braço. A perícia ligou a lesão ao atendimento, e a indenização por danos morais ficou em R$ 50.000,00.",
+   "trecho": "Demonstrado por prova técnica que a lesão permanente decorreu da condução inadequada do procedimento médico, está configurado o nexo causal"
+  },
+  "TJDFT-542573d9-3e2d-4751-9576-1520e870395b": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A paciente nasceu em hospital público com lesão no braço e fratura da clavícula, e pediu indenização. O tribunal negou: a perícia não achou erro técnico e disse que a lesão podia ocorrer mesmo com a técnica correta. A lotação do hospital também não foi ligada ao dano.",
+   "trecho": "O laudo pericial judicial não identificou erro técnico ou falha profissional."
+  },
+  "TJDFT-a95eb14b-f4c5-45c4-af34-23e7a11b1b02": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O intestino do paciente foi perfurado durante uma colonoscopia. A indenização foi negada porque a perícia concluiu que a perfuração é uma complicação possível do exame, feito dentro dos padrões técnicos, e não houve prova de falha da médica nem da clínica.",
+   "trecho": "a perfuração intestinal é complicação possível do exame de colonoscopia e que o procedimento foi realizado conforme os parâmetros técnicos aceitos"
+  },
+  "TJDFT-dc26d3ed-8bc7-4056-a095-8edd6ca7f67c": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram. Vítima de acidente com fratura no fêmur não fez a cirurgia definitiva no prazo adequado na rede pública e ficou com sequelas. O Distrito Federal foi responsabilizado por danos morais e materiais, com pensão vitalícia pela redução da capacidade de trabalho.",
+   "trecho": "A prova técnica indicou que a consolidação viciosa ocorreu devido à não realização da cirurgia definitiva dentro do prazo adequado"
+  },
+  "TJDFT-09c4b002-246b-4ad0-a2ec-5d3bf7f556cb": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Em parto na rede pública, a equipe não acompanhou os sinais vitais do bebê, que teve paralisia cerebral e hidrocefalia. Sem prova de outra causa, o Distrito Federal deve indenizar a criança, os pais e as irmãs, e pagar pensão mensal vitalícia à criança.",
+   "trecho": "não foi realizada a monitoração da vitalidade do feto, procedimentos recomendados pelo Ministério da Saúde"
+  },
+  "TJDFT-0ca90805-76af-4cb6-8a9a-2ab0a31eb52e": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O instituto que presta o serviço público de saúde recorreu e perdeu. Faltaram antibiótico e anticoagulante preventivos, e a infecção grave foi descoberta com 24 horas de atraso. A paciente perdeu uma chance real de se recuperar, e o filho recebe R$ 30.000,00 por danos morais.",
+   "trecho": "retira do paciente uma oportunidade real e séria de cura ou sobrevida"
+  },
+  "TJDFT-abc2a6c1-f3b7-453c-8f18-72bb0eb8e0f9": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Distrito Federal recorreu e perdeu. Após cirurgia em hospital público, a equipe ignorou sinais de perfuração no intestino, receitou procedimento contraindicado e demorou quatro dias para operar de novo; a paciente morreu. O irmão dela recebe R$ 50.000,00 por danos morais.",
+   "trecho": "atraso injustificado de quatro dias na reintervenção cirúrgica, em desacordo com a lex artis"
+  },
+  "TJDFT-c5ef76e6-1f16-40e2-b188-864713c3a9d1": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A paciente ficou insatisfeita com uma cirurgia plástica nas mamas e pediu indenização. O pedido foi negado: a perícia não encontrou falha do médico, e ficou provado que ela foi informada com clareza dos riscos e de que o resultado poderia não ser o esperado.",
+   "trecho": "ficou comprovado que a paciente foi informada de forma clara sobre os riscos do procedimento"
+  },
+  "TJDFT-50c92dd3-d75c-4d29-befc-3f9c3009289e": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Um paciente internado em hospital público, que não era diabético, recebeu por engano a insulina destinada a outra pessoa e teve reações adversas. A sentença tinha negado o pedido; o tribunal mudou a decisão e deu a indenização por danos morais.",
+   "trecho": "administrou medicamento destinado a outro paciente e que lhe causou danos a sua integridade física"
+  },
+  "TJDFT-906f4691-b182-4c7c-85fc-071d06623e21": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram. Uma gaze foi esquecida dentro do corpo da paciente em cirurgia de retirada da vesícula, o que é erro médico. O hospital responde pelo erro: dano moral aumentado para R$ 30.000,00 e dano estético mantido em R$ 3.000,00.",
+   "trecho": "O esquecimento de gaze no interior do corpo do paciente após cirurgia de retirada de vesícula constitui erro médico e falha na prestação do serviço"
+  },
+  "TJDFT-2dd98b60-f80e-4488-987b-5dfe8cbbcdb9": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O hospital recorreu e ganhou. O paciente sofreu queimaduras na cirurgia, quando o bisturi elétrico entrou em contato com oxigênio. Como o médico não era empregado nem subordinado ao hospital, e não houve falha nos serviços do próprio hospital, ele não precisa indenizar.",
+   "trecho": "Ausente vínculo empregatício ou de subordinação entre o médico e o hospital, e comprovada a inexistência de falha nos serviços próprios do nosocômio"
+  },
+  "TJDFT-e3835bdd-4aa8-4085-b1ce-ff8e79608f9a": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A paciente recorreu e ganhou em parte. No parto em hospital público, houve falhas de comunicação e de acolhimento, e faltava a ficha completa da anestesia. Mesmo com mãe e bebê bem, a indenização ficou em R$ 50.000,00. A pensão foi negada por falta de prova de perda de renda ou de capacidade de trabalho.",
+   "trecho": "O desfecho materno e neonatal favorável não afasta, por si só, a configuração do dano moral."
+  },
+  "TJDFT-738d50b6-41e7-443c-90fb-896bf43c381f": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O paciente teve o intestino perfurado após cirurgia de vesícula, com infecção grave e hérnia. A indenização foi negada: a perícia disse que é complicação rara, mas possível, sem sinal de descuido da equipe. Inverter a obrigação de provar não faz presumir a culpa do médico.",
+   "trecho": "constitui complicação possível, embora rara, do procedimento, não havendo elementos indicativos de negligência, imprudência ou imperícia da equipe médica"
   }
  },
  "resumo": {
@@ -292,6 +376,12 @@
    "TJSC": "Nos casos lidos, a perícia pesou muito: sem erro [TJSC-321677765738175520170005972884] ou sem ligação com o dano [TJSC-321711483393797553392648055933], o pedido foi negado. Houve indenização por resultado estético claramente ruim [TJSC-321680716842376321577232167727], por riscos não explicados [TJSC-321689116554788665436769380952] e por erro provado de equipe de hospital do Estado [TJSC-321695147422384308379131494216].",
    "relacao": "igual",
    "comparacao": "Os dois exigem prova do erro e da ligação com o dano, cobram que os riscos sejam explicados e deixam o hospital de fora quando o médico não tem vínculo com ele. A diferença sobre exigir ou não a culpa do médico da equipe para o hospital pagar aparece dentro do próprio STJ, entre duas turmas."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "O hospital, público [TJDFT-13af90b7-6941-43a3-a6b5-1ec9a60ebd46] ou particular [TJDFT-1221873f-5a18-4025-b0fa-18a97301f486], responde mesmo sem prova de culpa, mas é preciso mostrar a falha e que ela causou o dano; o médico, só com prova de culpa [TJDFT-1221873f-5a18-4025-b0fa-18a97301f486]. A perícia pesou muito: complicação possível, sem erro no atendimento, não gera indenização [TJDFT-738d50b6-41e7-443c-90fb-896bf43c381f]. O hospital particular ficou de fora quando o erro foi de médico sem vínculo com ele [TJDFT-2dd98b60-f80e-4488-987b-5dfe8cbbcdb9]. Falhas nos registros e na comunicação com a paciente também levaram a indenizar [TJDFT-e3835bdd-4aa8-4085-b1ce-ff8e79608f9a].",
+    "relacao": "igual"
+   }
   }
  },
  "retrato": {

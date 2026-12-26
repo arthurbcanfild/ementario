@@ -240,6 +240,90 @@
    "lado": "favor",
    "nota": "O consumidor já tinha indenização de R$ 10.000,00, porque não se provou o aviso sobre a dívida atual, e queria mais. O STJ negou o aumento e disse que o aviso por e-mail vale, se provados o envio e a entrega.",
    "trecho": "desde comprovados o envio e a entrega ao servidor de destino"
+  },
+  "TJDFT-1081efd5-b1c1-4569-866d-fa02ba3a5c64": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa de ensino recorreu e perdeu. Ela fez contrato com uma idosa considerada incapaz pela lei, sem conferir isso, e depois pôs o nome dela na Serasa. O contrato não vale, a cobrança é indevida, e o dano moral é presumido: não precisa de prova.",
+   "trecho": "ao incluir indevidamente o nome da apelada nos órgãos de proteção ao crédito pela cobrança oriunda de valores de contrato absolutamente nulo"
+  },
+  "TJDFT-990b2980-9cd3-41f9-ae0c-4508687cf97d": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor já tinha derrubado a dívida de R$ 303,47 e recorreu pelo dano moral. Perdeu: havia outra anotação, feita mais de um ano antes, e ele não provou que ela era irregular (Súmula 385 do STJ).",
+   "trecho": "comprova a existência de anotação negativa anterior realizada por instituição distinta, datada de 15/11/2021, mais de um ano antes da inscrição objeto da demanda"
+  },
+  "TJDFT-53e47d2c-1333-49c3-93bc-d5d1d0725a0d": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os contratos foram declarados inexistentes, e a consumidora ganhou dano moral pela inscrição na Serasa. O recurso, que discutia o valor e os honorários, foi negado. Ter o nome negativado por engano já gera o dano, sem outra prova. O texto não diz quem recorreu.",
+   "trecho": "a simples negativação por si só já enseja dano moral in re ipsa"
+  },
+  "TJDFT-74ca9705-8f6f-42ed-a829-025ce2a4a3bd": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e só mudou a conta de juros e correção. A dívida já estava paga, mas o nome do consumidor continuou no cadastro por meses, e uma compra dele foi recusada por isso. Ficou a indenização de R$ 4.000,00.",
+   "trecho": "foi demonstrada pelo recorrido a negativa de venda, em 28/2/2025, devido à pendência financeira"
+  },
+  "TJDFT-14b17db5-288d-4455-9a76-01b559396e24": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora reclamava de um registro no sistema do Banco Central (SCR), feito sem aviso, e perdeu. O sistema guarda o histórico de cada mês, e as informações eram verdadeiras. Nesse caso, a falta de aviso não gera dano moral.",
+   "trecho": "é insuscetível de gerar o dano moral se a informação retrata a realidade"
+  },
+  "TJDFT-387e551d-acd3-451b-b852-17ce21e1f511": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora renegociou e pagou a dívida, mas o nome dela continuou no cadastro. A anotação foi retirada, só que o dano moral foi negado: a empresa provou que havia outra inscrição anterior, e a consumidora não contestou o documento (Súmula 385 do STJ).",
+   "trecho": "a recorrida comprovou que a recorrente possui negativação anterior àquela por ele efetuada; a recorrente não impugnou o documento"
+  },
+  "TJDFT-57f04c51-1bdf-4f42-9573-3c09ae8b47ab": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Distrito Federal recorreu e perdeu. Ele inscreveu em dívida ativa, e em um caso protestou, um imposto já garantido por depósito judicial. Paga R$ 3.000,00 a cada autor, até a quem não teve protesto, e devolve o IPVA pago por causa do erro.",
+   "trecho": "A inscrição indevida em dívida ativa gera dano moral in re ipsa, por atingir a honra e o crédito do contribuinte"
+  },
+  "TJDFT-7fd77fc6-633b-4319-beba-312d35ce4baf": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu, por maioria: ficou a indenização de R$ 3.000,00. O consumidor negava ter feito o contrato, e o banco só mostrou extrato e faturas feitos por ele mesmo. Os outros documentos vieram tarde demais, já no recurso.",
+   "trecho": "A ausência de comprovação da origem do débito torna ilegítima a inscrição em cadastros de inadimplentes"
+  },
+  "TJDFT-87c66c95-bb43-4c2a-ab60-951145ee3bad": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu: paga R$ 5.000,00. O cliente quitou a fatura do cartão antes do vencimento, mas o sistema parcelou parte dela como se faltasse dinheiro, e o nome dele foi para a Serasa. A falha do sistema não livra o banco.",
+   "trecho": "foi cobrado indevidamente de forma parcelada parte dessa dívida que já tinha sido paga"
+  },
+  "TJDFT-8a2f559f-041a-43dc-958a-ed0f75561790": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma empresa que teve o nome negativado por engano recorreu e ganhou R$ 7.000,00 de dano moral. Para o tribunal, a inscrição errada também atinge a reputação de uma empresa.",
+   "trecho": "A inscrição indevida gerou abalo à honra objetiva da pessoa jurídica, configurando dano moral indenizável."
+  },
+  "TJDFT-8b9b9b3f-651f-4c01-9f62-91088e4645f8": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa de telefonia recorreu e se livrou de pagar R$ 5.000,00. A multa cobrada era abusiva, porque ela não atendia o novo endereço do consumidor. Mas ele já tinha outra inscrição ativa no cadastro, e por isso não há dano moral (Súmula 385 do STJ).",
+   "trecho": "demonstra inscrição preexistente (07/11/2023), a qual permanecia ativa em 10/04/2024, quando determinada a anotação da dívida ora discutida"
+  },
+  "TJDFT-21cf038c-c716-4cf5-b048-f15f1838c7ee": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e só conseguiu baixar a indenização, de R$ 10.000,00 para R$ 5.000,00. O nome do consumidor foi negativado de forma indevida por causa de um empréstimo, e nesse caso o dano moral é presumido.",
+   "trecho": "A inscrição indevida do nome do consumidor no cadastro de inadimplentes enseja o dano moral in re ipsa"
+  },
+  "TJDFT-973924bb-72c5-49d3-9df0-f07096220c9c": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os pais desistiram da escola antes das aulas, mas uma empresa que comprou os cheques das mensalidades os protestou. Eles recorreram, e os protestos foram cancelados: sem aula, não há dívida. O dano moral de R$ 20.000,00, só contra a escola, já era definitivo.",
+   "trecho": "os cheques correspondentes às mensalidades futuras tornam-se inexigíveis, sendo indevidos os protestos e eventuais restrições creditícias deles decorrentes"
+  },
+  "TJDFT-7c5cd2fa-7d28-4687-93e8-38c2a9e36f91": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora recorreu e perdeu. Não se provou fraude nas transferências por Pix que ela contestava, então a cobrança ficou. Ela também já tinha restrições e protestos anteriores, e não se mostrou uma inscrição nova só por essa dívida.",
+   "trecho": "os documentos apresentados pela própria autora revelam restrições e protestos anteriores"
   }
  },
  "resumo": {
@@ -292,6 +376,12 @@
    "TJSC": "Também dispensa a prova do prejuízo quando a dívida não existe ou já foi paga, e cabe à empresa mostrar de onde veio a dívida [TJSC-321753893076395411570665711638] [TJSC-321757618082809046799645706915]. Nega a indenização a quem já tinha outra anotação legítima [TJSC-321719930601067914078974418529], mas não quando ela já tinha sido retirada antes [TJSC-321706301459349397158695911927]. Quem diz que pagou e não prova perde [TJSC-321671122558344102400443499737].",
    "relacao": "igual",
    "comparacao": "Os dois aplicam a mesma regra: nome sujo por dívida que não existe dá indenização sem prova do prejuízo, e outra anotação legítima anterior costuma impedir o pagamento. O que muda é o assunto: nos casos lidos, o STJ discutiu mais o valor e o aviso antes da inscrição; o TJSC, se a dívida existia ou já estava paga."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Sim, quando a dívida já foi paga [TJDFT-87c66c95-bb43-4c2a-ab60-951145ee3bad] ou a empresa não prova de onde ela veio [TJDFT-7fd77fc6-633b-4319-beba-312d35ce4baf]: o dano moral é presumido, sem prova do prejuízo. Vale também para uma empresa negativada por engano [TJDFT-8a2f559f-041a-43dc-958a-ed0f75561790]. Não dá indenização a quem já tinha outra inscrição legítima [TJDFT-8b9b9b3f-651f-4c01-9f62-91088e4645f8], nem pelo registro no sistema do Banco Central (SCR) com dados verdadeiros [TJDFT-14b17db5-288d-4455-9a76-01b559396e24].",
+    "relacao": "igual"
+   }
   }
  },
  "retrato": {

@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 9  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
+ESCONDE = 10  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -567,6 +567,78 @@ def _esconder_por_sobrenome(t):
     return t
 
 
+# "RECURSO DE DORGEVAL", "RÉU GLEUDES", "condenou Pedro": prenome sozinho, mesmo raro. Empresa e órgão não são dado pessoal: ficam
+_QUEM = r"(?:(?:cor)?r[ée]us?|(?:cor)?r[ée]|(?:cor)?rés|(?:acusad|apelad|sentenciad|denunciad|condenad)[oa]s?|apelantes?|r[ée]us apelantes)"
+_RECORRENTE = re.compile(r"(?<![\wÀ-ÿ])((?i:(?:recursos?|apelos?|apela[çc](?:[ãa]o|[õo]es)|agravos?|embargos|insurg[êe]ncias?|irresigna[çc][ãa]o|penas?|condena[çc][ãa]o|absolvi[çc][ãa]o|pron[úu]ncia|defesa)"
+                         r" (?:(?:interpost|opost|manejad|apresentad|aplicad|impost)[oa]s? |defensiv[oa]s? )?(?:de|por|a) (?:" + _QUEM + r" )?|(?:d[oa]s? |ao |[àa]s? |pel[oa]s? |[oa]s? )" + _QUEM + r" ))([A-ZÀ-Ü][A-Za-zÀ-ÿ]{3,})(?![\wÀ-ÿ/-])")
+_RECORRENTE_VERBO = re.compile(r"(?<![\wÀ-ÿ])((?i:condenou|condenar|absolveu|absolver|pronunciou|impronunciou|denunciou|autuou|(?:recursos?|apelos?|apela[çc][ãa]o) d[oa]|em favor d[oa])(?i: o r[ée]u| a r[ée])? )([A-ZÀ-Ü][A-Za-zÀ-ÿ]{3,})(?![\wÀ-ÿ/-])")
+_CRIME = re.compile(r"(?i)\b(?:penal|penas?|crimes?|crimina(?:l|is)|den[úu]ncia|delitos?|tr[áa]fico|r[ée]u preso|corr[ée]us?)\b")
+_SO_CRIME = re.compile(r"(?i)(?:corr[ée]us?|corr[ée]|acusad[oa]s?|sentenciad[oa]s?|denunciad[oa]s?|condenad[oa]s?|r[ée]us?) $")
+_RAMO = re.compile(r"(?i)[^.;]{0,45}?(?:&|\bltda|\beireli|\bcia\b|\bs\.? ?/?a\b|\bepp\b|\bspe\b|\b(?:com[ée]rci|ind[úu]stri|cooperativ|transport|engenhari|constru|servi[çc]os|associa[çc]|funda[çc]|institut|sociedade|advogados|advocacia|empreendiment|distribuidor|administra(?:dora|[çc][ãa]o de)|segur(?:os|adora)|banco|unibanco|bank|incorpora|fundo|consultoria|participa[çc][õo]es|alimentos|energ|centrais|hospital|cl[íi]nica|centro|usina|via[çc][ãa]o|minera[çc]|confedera|sindicato|multimarcas|tecnologia|telecom|internet|brasil|empresa|companhia|editora|assessoria|cr[ée]dito|imobili[áa]ri|agropecu[áa]ri|loca[çc][ãa]o|franchis|qu[íi]mic|farmac|residencial|condom[íi]nio|limitada))| ?[-–(] ?[A-ZÀ-Ü]")
+_MARCAS = set("""qualicorp unimed mpdft mpsc mpf itau terracap neoenergia detran bradesco pasep amil novacap inas previ ceam facebook geap cebraspe uber caixa caesb allcare santander
+inss pagseguro aymore jari fgts azul iprev multimarcas picpay decolar funcef facta mastercard latam mapfre igesdf iges stellantis cassi cardif notre serasa booking gotogate quallity codhab amazon petrobras
+petros hapvida premiere samedil aerovias premium direcional crefisa samsung brasilseg ebac fundefe allianz ibram stone yamaha servix pjbank expedia sistel avianca unity ecad eventim generali urbanizadora
+google itaucard fidc mercadolivre delta ibfc funger renault hyundai porsche americanas anhanguera ticketmaster agibank assefaz equatorial shineray pirelli sabemi mondelez globalbev ipanema eletrobras infraero
+anatel incra funasa cefet unirio petros sabesp cedae cemig telemar embrapa ebct ecovix economus comlurb emgea cimed tenda kobrasco xerox gerdau celesc casan deinfra portonave whatsapp instagram telegram
+telefonica claro vivo oi tim banrisul nubank olx ifood airbnb netflix tesla toyota honda fiat chevrolet volkswagen ford nissan peugeot citroen jeep bmw samarco vale braskem localiza movida unidas azul gol
+sebrae senai senac sesc sesi funai ibama icmbio antt anvisa cade crea coren crefito cremesc oab fies fnde capes cnpq ufsc udesc furb acafe epagri cidasc unipac interlagos""".split())
+_LETRAS = "abcdefghijklmnopqrstuvwxyz"
+_TITULOS = {"repetitivo", "repetitivos", "civel", "civeis", "fazenda", "ministerio", "defensoria", "uniao", "distrito", "estado", "municipio", "superior", "inominado", "inominados"}
+
+
+# "O ACUSADO GOLPEOU A VÍTIMA", "O RÉU LOGRASSE": em maiúsculas, o verbo parece nome
+_VERBO_MAI = re.compile(r"\w{2,}(?:ou|eu|iu|[aei]sse|[aei]ssem|avam?|[aei]ram|[aei]ndo|ar|er|ir|[ao]rem|em)|\w+(?:mente|cao|coes|idade|ivel|aveis|avel|ada|adas|ado|ados)")
+_RESTO_MAI = {"nesse", "nessa", "neste", "nesta", "deste", "desta", "desse", "dessa", "assim", "entretanto", "todavia", "contudo", "filho", "filha", "filhos", "reveis", "revel", "empos", "apos", "como", "comos",
+              "confitente", "confitentes", "coembargante", "embas", "monografia", "prefacio", "desarmonicas", "roboradas", "encceja", "enem", "multirreincidente", "multirreincidentes"}
+
+
+def _erro_de_digitacao(p):
+    """"INTRUMENTO", "DECLARACAOEM": uma letra trocada, a mais ou a menos numa palavra comum. Só palavra longa: "alef" não é "alem"."""
+    if len(p) < 7:
+        return False
+    c = [(p[:i], p[i:]) for i in range(len(p) + 1)]
+    perto = {a + b[1:] for a, b in c if b} | {a + b[1] + b[0] + b[2:] for a, b in c if len(b) > 1} | {a + l + b[1:] for a, b in c if b for l in _LETRAS} | {a + l + b for a, b in c for l in _LETRAS}
+    return any(x in _COMUNS or x in _TITULOS for x in perto) or any(a in _COMUNS and b in _COMUNS for a, b in c if len(a) > 5 and b)
+
+
+# "[nome omitido] Diniz": o sobrenome que sobrou
+_SOBROU_FICA = {"assim", "rica", "dumont", "janeiro", "into", "actros", "axor", "axoit", "atego", "catarina", "aparecida"}
+_SOBROU = re.compile(r"\[nome omitido\]( (?:d[aeo]s? |D[AEO]S? )?)([A-ZÀ-Ü][A-Za-zÀ-ÿ]{3,})(?![\wÀ-ÿ/-])")
+
+
+def _esconder_recorrente(t):
+    crime = _CRIME.search(t)
+    for padrao in (_RECORRENTE, _RECORRENTE_VERBO):
+        saida, fim = [], 0
+        for m in padrao.finditer(t):
+            p = sem_acento(m[2]).lower()
+            conhecido = p in _PRENOMES
+            if m.start(2) < fim or p in _TITULOS or p in _MARCAS or not _raro(m[2]) or not conhecido and (padrao is _RECORRENTE_VERBO or len(p) < 5):
+                continue
+            # "a ré Tiger", "da ré QUALILOG": fora do crime, quase sempre é empresa
+            if not conhecido and re.search("(?i)" + _QUEM + " $", m[1]) and not (crime or _SO_CRIME.search(m[1])):
+                continue
+            antes = sem_acento(m[1]).lower()
+            if re.match("(?:pena|condenacao|absolvicao|pronuncia|defesa)s? ", antes) and (" por " in antes or t[max(0, m.start() - 4):m.start()].lower() == "sob ") or p in _LIVRE_COMECO or t[max(0, m.start() - 9):m.start()].lower().endswith(("turma de ", "junta de ")):
+                continue  # "absolvição por anemia probatória", "sob pena de..."
+            if not conhecido and (p in _RESTO_MAI or p.endswith(("cao", "coes", "mento", "mentos")) or m[2].isupper() and _VERBO_MAI.fullmatch(p) and re.search("(?i)" + _QUEM + " $", m[1])):
+                continue
+            junto = re.match(r" ([A-Za-zÀ-ÿ]{3,})", t[m.end():m.end() + 25])
+            if junto and p + sem_acento(junto[1]).lower() in _COMUNS or any(x.endswith(p) for x in ("declaracao", "instrumento", "apelacao")):
+                continue  # "EMBARGOS DE DECLA RAÇÃO"
+            f, _ = _estender_nome(t, m.start(2))
+            f = max(f, m.end())
+            palavras = sem_acento(t[m.start(2):f]).lower().split()
+            inteiro = " ".join(palavras)
+            if (_RAMO.match(t, m.end()) or _erro_de_digitacao(p) or any(x in _MARCAS or x in _COMUNS and x not in _PRENOMES and x not in _SOBRENOMES and x not in _LIGA for x in palavras[1:])
+                    or any(j == inteiro or " " in inteiro and j.startswith(inteiro + " ") for j in _JULGADORES)):
+                continue
+            saida += [t[fim:m.start(2)], "[nome omitido]"]
+            fim = f
+        t = "".join(saida) + t[fim:]
+    return t
+
+
 def esconder_pessoas(texto):
     """Troca nomes de partes por [nome omitido] e apaga documentos e contatos."""
     if not texto:
@@ -585,8 +657,8 @@ def esconder_pessoas(texto):
             return m.group(0)
         if m.re is _CITA_NOME and m.group(1).isupper():
             return m.group(0)  # título em maiúsculas: não dá para separar nome de assunto
-        if sem_acento(nome).lower() in _JULGADORES:
-            return m.group(0)
+        if sem_acento(nome).lower() in _JULGADORES or re.search(r"\sS\.?$", nome) and re.match(r"\s?/?A\b", m.string[m.end():]):
+            return m.group(0)  # "Samarco Mineração S.A."
         return m.group(0)[:-len(nome)] + "[nome omitido]" + nome[len(so):]
     t = _CITA_NOME.sub(troca, t)
     t = _INTERPOSTO.sub(troca, t)
@@ -602,7 +674,8 @@ def esconder_pessoas(texto):
         t = novo
     t = _esconder_por_sobrenome(t)
     t = _SOBRA_ANTES.sub(lambda m: m.group(0) if _NAO_NOME.search(m.group(2)) else m.group(1) + "[nome omitido]", t)
-    t = _esconder_iniciais(_esconder_livres(_esconder_soltos(t)))
+    t = _esconder_iniciais(_esconder_livres(_esconder_soltos(_esconder_recorrente(t))))
+    t = _SOBROU.sub(lambda m: "[nome omitido]" if sem_acento(m[2]).lower() in _SOBRENOMES or _raro(m[2]) and sem_acento(m[2]).lower() not in _SOBROU_FICA | _MARCAS else m[0], t)
     return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t)
 
 

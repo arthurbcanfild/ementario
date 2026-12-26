@@ -240,6 +240,90 @@
    "lado": "neutro",
    "nota": "O caso era outro: o prazo para quem foi multado por um conselho profissional pedir a anulação da multa. Para o tribunal local, a citação na cobrança não interrompeu esse prazo. O STJ não analisou o tema, por falhas do recurso.",
    "trecho": "afastou a interrupção da prescrição da pretensão anulatória pela citação na execução fiscal"
+  },
+  "TJDFT-2743580a-fbc9-46bd-998a-de951d4ba013": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A devedora recorreu e ganhou. A cobrança é de 2009, a primeira tentativa real de citar foi em 2021, e a citação só saiu em 2024. O governo não mostrou que agiu nesse tempo. Arquivar ou digitalizar o processo não para o prazo de um ano mais cinco.",
+   "trecho": "Procedimentos administrativos ou cartorários, como arquivamento provisório ou digitalização dos autos, não suspendem nem interrompem o prazo prescricional."
+  },
+  "TJDFT-9e6b4f50-ab6c-4d02-8810-78a0affd6c4f": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Os dois lados recorreram, e nada mudou: resultado dividido. Prescreveram as cobranças paradas por mais de cinco anos sem causa que parasse o prazo. Continuaram as que pararam só por lentidão da Justiça. Uma citação entregue em endereço errado foi anulada.",
+   "trecho": "Nas execuções em que a paralisação decorreu exclusivamente de morosidade do serviço judiciário, incide a Súmula 106 do STJ, afastando-se a prescrição intercorrente."
+  },
+  "TJDFT-b9b216dd-47d0-4f7a-a658-2497ded4cc24": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O Distrito Federal recorreu e perdeu. O imposto foi definido em 1997, a ação é de 2001 e a citação saiu em 2002, mais de cinco anos depois. Pela lei da época, só a citação interrompia o prazo, e a demora não foi culpa só da Justiça.",
+   "trecho": "somente a citação interromperia o prazo prescricional, mas ela ocorreu passados mais de 5 (cinco) anos da constituição definitiva do crédito tributário"
+  },
+  "TJDFT-cadd58d1-fff4-40fa-9ad3-c06e5e792103": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem era cobrado recorreu e ganhou. O governo soube em 2006 que não havia bens, e o processo ficou parado de julho de 2006 a maio de 2020, sem medida útil. A dívida prescreveu, e o bloqueio de dinheiro feito em 2024 foi considerado indevido.",
+   "trecho": "O processo permaneceu sem movimentação de julho de 2006 a maio de 2020, sem qualquer diligência útil, o que ensejou a prescrição intercorrente."
+  },
+  "TJDFT-1e831b9a-ed8b-4023-ab11-569fd5d2f47d": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O Distrito Federal recorreu e perdeu. Não foram achados bens, e o prazo de um ano de suspensão mais o da prescrição corre sozinho. A digitalização do processo e a lentidão da Justiça não param essa conta: o governo devia acompanhar o caso.",
+   "trecho": "A digitalização dos autos e a morosidade administrativa do Poder Judiciário não configuram causas aptas a suspender o curso do prazo prescricional."
+  },
+  "TJDFT-4c74624d-81e1-421d-8520-532ca8c42f28": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O governo recorreu e perdeu. Depois da última citação, em 1999, houve várias buscas, mas nenhum bem foi bloqueado de fato, e passaram mais de quinze anos sem medida útil. Não ficou provado que a demora foi só da Justiça.",
+   "trecho": "embora tenham sido realizadas diligências sucessivas, não houve constrição patrimonial efetiva após a última citação válida ocorrida em 19/10/1999"
+  },
+  "TJDFT-5c99fa10-0f05-4034-b73e-adeec127018e": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O Distrito Federal recorreu e ganhou: um sócio pode entrar na cobrança. Ele aparece como responsável pela dívida junto com outros, e a citação dos demais interrompeu o prazo também para ele. Por isso, a dívida não prescreveu.",
+   "trecho": "a interrupção da prescrição em razão da citação favorece ao sócio coobrigado, nos termos do art. 125, III do CTN, não havendo que se falar em ocorrência de prescrição"
+  },
+  "TJDFT-7e3bfdfb-9348-48d7-8fab-316063ad578c": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O governo recorreu e perdeu. A cobrança é de 2001, e a citação só valeu em 2019. Em 2004, um advogado tinha pedido para ver o processo, mas sem poder para receber citação e sem fazer defesa, e isso não conta como citação nem interrompe o prazo.",
+   "trecho": "o advogado constituído limitou-se a requerer vista dos autos, sem apresentar manifestação defensiva apta a revelar submissão inequívoca à jurisdição"
+  },
+  "TJDFT-8d6a3d8d-3682-4980-9f06-6155fd434987": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O Distrito Federal recorreu e perdeu. Disse que o atraso veio da digitalização do processo, mas a lei não prevê que isso pare o prazo. Sem bens encontrados, a prescrição corre sozinha depois de um ano, e só citação ou bloqueio de bens a interrompe.",
+   "trecho": "A alegação de paralisação por digitalização dos autos não constitui causa de suspensão do prazo prescricional, pois não há previsão legal nesse sentido"
+  },
+  "TJDFT-46d6c62f-4109-41da-b2d9-ba7d50f658b0": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O Distrito Federal recorreu e ganhou. A cobrança é de 2006 e o juiz mandou citar, mas a Justiça nunca expediu o mandado. Como a falha foi do Judiciário, a dívida não prescreveu, o protesto valeu e caiu a indenização de R$ 3.500,00.",
+   "trecho": "O prolongado período de paralisação processual decorreu de falha atribuível ao próprio Poder Judiciário, inexistindo demonstração de omissão ou desídia imputável ao Distrito Federal."
+  },
+  "TJDFT-9b899a29-04cf-425c-85ba-f30c8c445a05": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O governo recorreu e a cobrança continua. O parcelamento da dívida interrompeu o prazo, e o próprio juiz tinha decidido, em 2021, que a conta começaria na nova busca de bens sem resultado. Ele não podia mudar isso depois; os cinco anos ainda não tinham passado.",
+   "trecho": "configura ato de reconhecimento da dívida pelo devedor, constituindo causa suspensiva da exigibilidade do crédito e interrompendo o prazo prescricional quinquenal"
+  },
+  "TJDFT-39c0313e-01f5-4882-8d17-fc616abcd0ea": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Cobrança de IPVA parada por quase quinze anos, de 2010 a 2025, sem nenhum ato útil. O Distrito Federal não mostrou nada que parasse o prazo: a dívida prescreveu e os protestos foram cancelados. Ele só se livrou da indenização, porque ela não foi pedida no começo da ação.",
+   "trecho": "A paralisação por quase quinze anos configura a prescrição intercorrente reconhecida na sentença."
+  },
+  "TJDFT-ab05a1f6-f4f4-4bb6-ad13-0ebcb14b7622": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O Distrito Federal ganhou em parte. A cobrança de R$ 25.410,82 continua arquivada por ser de pequeno valor, mas esse arquivamento não dá início ao prazo de prescrição. Para isso, é preciso que o devedor ou os bens não tenham sido achados e que haja um ano de suspensão.",
+   "trecho": "O arquivamento provisório por critério administrativo de pequeno valor não se confunde com o arquivamento previsto no art. 40 da Lei nº 6.830/1980"
+  },
+  "TJDFT-b31de30e-64cd-4b33-b0fa-2f351602fa52": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O Distrito Federal pediu para rever a decisão e perdeu. O juiz mandou citar em 2008, mas não houve citação válida, bloqueio de bens nem outro ato útil por mais de dezesseis anos. A dívida continua prescrita e o protesto, cancelado.",
+   "trecho": "não houve posterior citação válida, constrição patrimonial ou qualquer ato efetivo de cobrança capaz de conferir resultado útil à execução"
   }
  },
  "resumo": {
@@ -292,6 +376,13 @@
    "TJSC": "Usa a mesma conta, que corre sozinha, sem precisar de ordem do juiz [TJSC-321723655442305059309061930596]. Reconheceu a prescrição quando o governo ficou mais de dez anos sem agir [TJSC-321700000168494292587986120380] e contou o prazo também de quando ele soube da citação e não indicou bens [TJSC-321730908996959333071299508207]. Se a citação atrasou só por lentidão da Justiça, a cobrança continua [TJSC-321708435874915525213484914952].",
    "relacao": "igual",
    "comparacao": "O TJSC aplica as regras que o STJ fixou para todos os casos iguais: um ano de suspensão, mais cinco de prescrição, sem punir o governo pela demora da Justiça. O que muda o resultado, nos dois, é quem deixou o processo parado e se houve citação ou bloqueio de bens dentro do prazo."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Sem achar o devedor ou bens, há um ano de suspensão e depois cinco de prescrição, que correm sozinhos; pedidos no processo não interrompem o prazo [TJDFT-1e831b9a-ed8b-4023-ab11-569fd5d2f47d]. Sobre a lentidão da Justiça, houve decisões diferentes: uma manteve a cobrança porque o Judiciário nunca expediu a citação [TJDFT-46d6c62f-4109-41da-b2d9-ba7d50f658b0]; outra reconheceu a prescrição e disse que arquivar ou digitalizar o processo não para o prazo [TJDFT-2743580a-fbc9-46bd-998a-de951d4ba013]. O parcelamento da dívida interrompe a contagem [TJDFT-9b899a29-04cf-425c-85ba-f30c8c445a05].",
+    "relacao": "parte",
+    "comparacao": "No TJDFT, há decisões que não aceitam a lentidão da Justiça ou a digitalização do processo como motivo para parar o prazo; no caso lido do TJSC, a cobrança continuou porque a citação atrasou só por culpa da Justiça."
+   }
   }
  },
  "retrato": {

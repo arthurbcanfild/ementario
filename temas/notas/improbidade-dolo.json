@@ -384,6 +384,90 @@
    "lado": "favor",
    "nota": "Houve irregularidades em uma licitação e em concursos de um município. Os dois lados recorreram e perderam: a condenação ficou, com intenção e prejuízo real provados, e a pena não aumentou. Devolver o dinheiro depois não apaga a improbidade.",
    "trecho": "A devolução posterior dos valores não afasta a ilicitude dos atos nem a necessidade de aplicação das sanções previstas na legislação de regência"
+  },
+  "TJDFT-3c65cc30-89d4-4d75-90b4-babfc1195da8": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Shows contratados sem licitação em 2010. O resultado ficou dividido: os agentes públicos foram absolvidos, porque falha no procedimento não prova intenção, e os particulares foram condenados, por simularem propostas e ficarem com parte do dinheiro dos artistas.",
+   "trecho": "não se admitindo a modalidade culposa nem a presunção de má-fé por falhas procedimentais, inabilidade técnica ou celeridade excessiva"
+  },
+  "TJDFT-935ebaee-53c2-435d-8be3-9ecfdc857603": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Dois condenados recorreram, e o resultado ficou dividido. Um continuou condenado, porque ficou provada a intenção de alcançar o resultado ilícito. O outro foi absolvido: tinha sido condenado por culpa, e a lei nova acabou com essa forma de improbidade.",
+   "trecho": "O outro embargante foi condenado originalmente por ato de improbidade na modalidade culposa, a qual foi extinta pela retroativa Lei nº 14.230/2021"
+  },
+  "TJDFT-7979670e-3460-43f8-9ff1-ca5ec371c214": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu e perdeu. Havia licitação dividida em partes, fiscalização precária e pagamento por obra não concluída, mas não se provou acordo entre os envolvidos nem a intenção de causar o dano. Irregularidade grave, sozinha, não é improbidade.",
+   "trecho": "não pode ser inferido a partir de presunções ou do simples encadeamento de irregularidades administrativas, ainda que graves e reprováveis"
+  },
+  "TJDFT-9b841ab6-5c55-42ea-8c99-49929ddee649": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu e perdeu. O telhado de um hospital público desabou, e o arquiteto do projeto agiu com imperícia, uma culpa grave, mas sem querer o desabamento nem o prejuízo. Assumir o risco também não basta: a lei exige intenção específica.",
+   "trecho": "A conduta culposa, mesmo que grave, não configura improbidade administrativa sob a legislação atual"
+  },
+  "TJDFT-2538d136-f255-43ca-98f8-2f934ee4039e": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O caso voltou para o tribunal conferir a condenação de um gerente de empresa privada com a lei nova. Ela foi mantida: ele assinou uma proposta que sabia ser falsa, para simular concorrência e permitir a contratação sem licitação.",
+   "trecho": "a conduta foi consciente, voluntária e finalística, destinada a frustrar a licitude do procedimento administrativo"
+  },
+  "TJDFT-6db0498e-a2b7-441a-8381-827a45b93d8b": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os responsáveis por fiscalizar e receber uma obra recorreram e perderam. Ela foi paga por inteiro, R$147.885,51, mas feita só em parte. A intenção foi deduzida dos documentos que eles assinaram, como atestados sem vistoria e entrega aceita em oito dias.",
+   "trecho": "o dolo não precisa ser demonstrado por confissão ou prova direta, podendo ser inferido das circunstâncias objetivas do caso"
+  },
+  "TJDFT-58794a9e-f921-4392-9e0f-00484b99d21a": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O condenado tentou anular uma decisão que já era definitiva, dizendo que a lei nova exige intenção específica. O tribunal negou: a lei nova não alcança condenações definitivas, e ele não usou esse argumento quando o processo ainda corria.",
+   "trecho": "a condenação por improbidade administrativa fundada em dolo genérico é válida quando proferida sob a vigência da redação anterior da Lei 8.429/1992"
+  },
+  "TJDFT-f32129d8-9189-4bd7-b3b3-18cfe9083756": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O recurso de quem acusava foi negado. Não ficou provado acordo para fraudar a licitação nem que os agentes públicos agiram com a intenção exigida pela lei. Sem isso, não há improbidade.",
+   "trecho": "Ausente a demonstração da existência de conluio para fraudar o procedimento licitatório"
+  },
+  "TJDFT-ad2ed83c-1ea3-430b-8370-1c1f67d5c418": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O Ministério Público recorreu e ganhou em parte. Os agentes compraram café e água várias vezes, em valores pequenos, só para fugir da licitação. A repetição e o acordo entre empresas mostraram a intenção. A punição foi multa e devolução do prejuízo.",
+   "trecho": "O fracionamento teve como único propósito evitar a obrigatoriedade da licitação"
+  },
+  "TJDFT-f5c30233-93c7-4f7c-a2b1-ff254fa2d011": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os dois acusados recorreram. A lei nova tirou da lista de improbidade parte das condutas, e essas condenações caíram. Só restou a da agente que divulgou dados sigilosos de investigação para obter vantagem, com penas menores: multa e proibição de contratar.",
+   "trecho": "divulgou informações sigilosas de investigação criminal, com dolo e finalidade de obter vantagem indevida"
+  },
+  "TJDFT-de933746-980b-4973-b9b3-4d54d8789ee3": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O caso voltou para o tribunal conferir a condenação de um ex-administrador regional com a lei nova. Ela foi mantida: ele assinou alvarás irregulares, e a empresa beneficiada pagou parte do imóvel dele. Só a multa tinha sido retirada antes.",
+   "trecho": "presença de dolo específico, consistente na vontade livre e consciente de alcançar resultado ilícito"
+  },
+  "TJDFT-760563ad-dd32-4cf3-93ba-0d554e96be15": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Dois acusados de desviar dinheiro da saúde, na contratação de UTIs sem licitação, tiveram o caso revisto por causa da lei nova. O tribunal manteve a decisão anterior, porque ela já tinha reconhecido, de forma expressa, que eles agiram com intenção.",
+   "trecho": "assentara, de forma expressa e fundamentada, a presença do elemento subjetivo doloso nas condutas imputadas aos recorrentes"
+  },
+  "TJDFT-40e91a05-88d0-41ba-ab4a-4d330fb06a0f": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma construtora e uma servidora tentaram rever a condenação por irregularidades em uma obra. O pedido da empresa nem foi analisado. O da servidora foi negado: a alegação de falta de intenção já tinha sido examinada e rejeitada antes.",
+   "trecho": "não demonstram vício enquadrável nas hipóteses do art. 1.022 do CPC, limitando-se a manifestar inconformismo"
+  },
+  "TJDFT-5617df10-f49b-47d1-8054-23f3d79e8cc4": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O caso não discute a prova da intenção. O condenado, já com decisão definitiva, dizia que o prazo para cobrar a pena tinha acabado. O tribunal negou e permitiu trocar a perda do cargo pela cassação da aposentadoria, porque ele já estava aposentado.",
+   "trecho": "A conversão da perda da função pública em cassação da aposentadoria não constitui criação de nova sanção"
   }
  },
  "resumo": {
@@ -436,6 +520,12 @@
    "TJSC": "Nos casos lidos, de 2023 a 2026, a lei nova também foi aplicada a processos antigos ainda em curso, com exigência de intenção específica [TJSC-321759353459573476031586197203] [TJSC-321718121293023953480219320633]. Sem essa prova, irregularidades na nomeação ou contratação de pessoal não bastaram para condenar [TJSC-321733274289971682986989482122] [TJSC-321702475779495618937529934289]. Com ela, foram condenados os responsáveis por dados falsos na folha de pagamento [TJSC-321750182471174980629973937374].",
    "relacao": "igual",
    "comparacao": "Os dois exigem prova de que a pessoa agiu com intenção, e vários casos lidos do TJSC seguem a linha mais exigente, que também aparece nas decisões do STJ de dezembro de 2025 e de outubro de 2026. A dúvida sobre aplicar essa exigência a casos antigos está dentro do próprio STJ, que vai decidir no Tema 1397."
+  },
+  "estados": {
+   "TJDFT": {
+    "texto": "Sim. Nos casos lidos, o TJDFT exige prova da vontade de alcançar o resultado ilícito, também nos processos antigos sem decisão definitiva [TJDFT-935ebaee-53c2-435d-8be3-9ecfdc857603]. Irregularidades graves [TJDFT-7979670e-3460-43f8-9ff1-ca5ec371c214] ou erro técnico grave [TJDFT-9b841ab6-5c55-42ea-8c99-49929ddee649], sozinhos, não bastam. Não é preciso confissão: a intenção pode ser deduzida do conjunto de documentos e fatos [TJDFT-6db0498e-a2b7-441a-8381-827a45b93d8b]. Condenação que já é definitiva não foi desfeita por causa da lei nova [TJDFT-58794a9e-f921-4392-9e0f-00484b99d21a].",
+    "relacao": "igual"
+   }
   }
  },
  "retrato": {
