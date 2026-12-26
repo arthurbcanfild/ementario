@@ -1,7 +1,7 @@
 // Ajustes do site. `contato` aparece na página de remoção: preencher antes de publicar. `endereco` é o do site no ar, usado nos links de compartilhar.
 // `google`: o código que o Google Search Console dá para provar que o site é nosso (só o que vem dentro de content="…"). Vazio, nada aparece.
 // `estado`: o tribunal estadual que aparece ao lado do STJ nos Temas.
-export const CONFIG = { nome: "Ementário", endereco: "https://arthurbcanfild.github.io/projeto-jurisprudencia/", dados: "dados/", estado: "TJSC", contato: "deckbox27@gmail.com", google: "" };
+export const CONFIG = { nome: "Ementário", endereco: "https://arthurbcanfild.github.io/projeto-jurisprudencia/", dados: "dados/", estado: "TJSC", contato: "deckbox27@gmail.com", google: "kxbTSZPhKjmZaVSAoKmkJjJ3D6bu2TlB2bJ37ITnSLU" };
 // Os demais estaduais ficam em "Ver outros estados" e fora das somas: juntar vários daria uma média que não vale para nenhum.
 export const outroEstado = (sigla) => sigla.startsWith("TJ") && sigla !== CONFIG.estado;
 // Nome curto de cada tribunal, na escolha de onde pesquisar.
