@@ -9,6 +9,7 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="cor.js"></script>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -98,8 +99,23 @@
 <script type="module">
 import { copiar } from "./pecas.js";
 const guias = [...document.querySelectorAll("[role=tab]")], abrir = (g, foco) => { for (const x of guias) { const e = x === g; x.setAttribute("aria-selected", e); x.tabIndex = e ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !e; } if (foco) g.focus(); };
+// A conversa acontece: a pergunta se escreve, a pesquisa roda e a resposta entra. Só enfeite: sem isto, ou para quem pede menos movimento, tudo já está na tela
+const parado = matchMedia("(prefers-reduced-motion: reduce)"), espera = (ms) => new Promise((f) => setTimeout(f, ms)); let vez = 0;
+async function encenar(c) {
+  const eu = ++vez, p = c.querySelector(".pergunta"), texto = (p.dataset.texto ??= p.textContent), partes = [...c.children].filter((x) => x !== p).flatMap((x) => (x.matches("ul") ? [...x.children] : [x]));
+  const pronto = () => { p.textContent = texto; c.classList.remove("escrevendo", "pesquisando"); for (const x of partes) x.classList.remove("falta"); };
+  for (const x of document.querySelectorAll(".conversa")) x.pronto?.(); if (parado.matches) return; c.pronto = pronto;
+  for (const x of partes) x.classList.add("falta"); c.classList.add("escrevendo");
+  const visto = document.createElement("span"), resto = document.createElement("span"); resto.className = "resto-pergunta"; p.replaceChildren(visto, resto);
+  for (let i = 0; i <= texto.length; i += 2) { visto.textContent = texto.slice(0, i); resto.textContent = texto.slice(i); await espera(24); if (eu !== vez) return; }
+  p.textContent = texto; c.classList.replace("escrevendo", "pesquisando"); await espera(1000); if (eu !== vez) return;
+  c.classList.remove("pesquisando"); for (const x of partes) { x.classList.remove("falta"); await espera(260); if (eu !== vez) return; }
+}
 abrir(guias[0]);
-guias.forEach((g, i) => { g.onclick = () => abrir(g); g.onkeydown = (e) => { const p = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (p) { e.preventDefault(); abrir(guias[(i + p + guias.length) % guias.length], true); } }; });
+const primeira = document.getElementById("c1"), olho = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { olho.disconnect(); encenar(primeira); } }, { threshold: .25 }); olho.observe(primeira);
+document.querySelector(".conversas").addEventListener("click", (e) => { const c = e.target.closest(".conversa"); if (c) { vez++; c.pronto?.(); } }); // um toque mostra tudo
+const mostrar = (g, foco) => { olho.disconnect(); abrir(g, foco); encenar(document.getElementById(g.getAttribute("aria-controls"))); };
+guias.forEach((g, i) => { g.onclick = () => mostrar(g); g.onkeydown = (e) => { const p = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (p) { e.preventDefault(); mostrar(guias[(i + p + guias.length) % guias.length], true); } }; });
 document.getElementById("copiarEndereco").onclick = () => copiar(document.getElementById("endereco").textContent, "Endereço copiado.");
 </script>
 <script type="module" src="guardados.js"></script>

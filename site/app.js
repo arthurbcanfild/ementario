@@ -131,10 +131,14 @@ $("placar").addEventListener("click", (e) => { const b = e.target.closest("[data
 
 // ---------- lista
 async function maisResultados(n = vez) {
-  const docs = await atual.pagina(mostrados.length, PAGINA);
+  // A hospedagem às vezes segura um arquivo recém-publicado: depois de 4 s, mostra o que já veio e guarda o lugar do que falta
+  const r = atual, base = mostrados.length, docs = Array(Math.min(PAGINA, r.total - base)).fill(undefined);
+  const pedidos = docs.map((_, i) => r.pagina(base + i, 1).then(([d]) => (docs[i] = d)));
+  await Promise.race([Promise.all(pedidos), Promise.all([Promise.any(pedidos), new Promise((ok) => setTimeout(ok, 4000))])]);
   if (n !== vez) return;
-  const base = mostrados.length; mostrados.push(...docs);
-  $("lista").insertAdjacentHTML("beforeend", docs.map((d, i) => itemAcordao(d, destaques(d.ementa, atual.consulta), base + i)).join(""));
+  const item = (d, i) => itemAcordao(d, destaques(d.ementa, r.consulta), i), trocar = (i, html) => { if (n === vez) $("lista").querySelector(`[data-vaga="${i}"]`).outerHTML = html; };
+  docs.forEach((d, i) => { mostrados.push(d); if (!d) pedidos[i].then((x) => { mostrados[base + i] = x; trocar(base + i, item(x, base + i)); }, () => trocar(base + i, `<li class="vaga">Uma decisão não carregou. Atualize a página para tentar de novo.</li>`)); });
+  $("lista").insertAdjacentHTML("beforeend", docs.map((d, i) => (d ? item(d, base + i) : `<li class="vaga" data-vaga="${base + i}">Uma decisão está demorando para chegar. Ela aparece aqui em instantes.</li>`)).join(""));
   $("mais").hidden = mostrados.length >= atual.total;
 }
 $("lista").addEventListener("click", (e) => {
