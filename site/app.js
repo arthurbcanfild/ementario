@@ -2,7 +2,7 @@ import { destaques, numeroDoProcesso } from "./nucleo/busca.js";
 import { buscador } from "./base.js";
 import { CONFIG, RESULTADOS } from "./config.js";
 import { num, dataBr, esc, paginaTema, perguntaIa, tribunalDoNumero } from "./formatar.js";
-import { $, recado, barraPlacar, faixa, aceitosEm, graficoAnos, itemAcordao, atosDoAcordao, abrirIa, gradeAreas, listaTemas, listaTribunais, nomeDaEscolha, padroes, ondeProcurou, quantosAcordaos, NOTA_PLACAR } from "./pecas.js";
+import { $, recado, barraPlacar, faixa, aceitosEm, graficoAnos, itemAcordao, atosDoAcordao, abrirIa, gradeAreas, listaTemas, listaTribunais, nomeDaEscolha, padroes, ondeProcurou, quantosAcordaos, botoesOrdem, NOTA_PLACAR } from "./pecas.js";
 import { ligarSugestoes, temaDaPesquisa, tesesDaPesquisa, corrigir, palavrasConhecidas, assuntoDeTrabalho } from "./sugestoes.js";
 import { ligarTrecho, ehTrecho } from "./colar.js";
 import { ligarMinuta } from "./minuta.js";
@@ -12,7 +12,6 @@ const PAGINA = 10, NA_IA = 15;
 const CAMPOS = { resultado: "Resultado", materia: "Matéria", orgao: "Órgão julgador", relator: "Relator", classe: "Classe" };
 let estado = { q: "", t: [], filtros: {}, ordem: "relevancia" }, atual = null, mostrados = [], vez = 0, cobertura = null, temas = [], naTela = "", fecharSugestoes = () => {};
 
-const ORDENS = { relevancia: "Mais relevantes", recentes: "Mais recentes" };
 const umaVez = (f) => { let p; return () => (p ??= f().catch((e) => { p = null; throw e; })); }; // baixa só quando precisa, e uma vez
 const lerJson = (n) => fetch(CONFIG.dados + n, { cache: "no-cache" }).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); });
 const assuntos = umaVez(() => lerJson("assuntos.json")), teses = umaVez(() => lerJson("entendimentos/teses.json").then((x) => x.teses));
@@ -42,7 +41,7 @@ async function pesquisar(gravar = true) {
   $("q").value = estado.q;
   document.title = estado.q ? `${estado.q} | ${CONFIG.nome}` : `${CONFIG.nome}: pesquisa gratuita de jurisprudência`;
   document.body.classList.toggle("com-busca", !!estado.q); $("inicio").hidden = !!estado.q; desenharAcompanhados();
-  const limparTela = () => { for (const x of ["aviso", "placar", "acoes", "mais", "ia", "acompanhar"]) $(x).hidden = true; for (const x of ["lista", "ativos", "temaPronto"]) $(x).replaceChildren(); mostrados = []; };
+  const limparTela = () => { for (const x of ["aviso", "placar", "acoes", "ordem", "mais", "ia", "acompanhar"]) $(x).hidden = true; for (const x of ["lista", "ativos", "temaPronto"]) $(x).replaceChildren(); mostrados = []; };
   // ao só mexer em filtro, a tela antiga fica até a nova chegar: nada pula
   const mesma = estado.q && estado.q === naTela; if (!mesma) limparTela();
   if (!estado.q) { $("carregando").hidden = true; naTela = ""; return; }
@@ -56,6 +55,7 @@ async function pesquisar(gravar = true) {
     const filtrou = Object.keys(estado.filtros).length; $("total").textContent = quantosAcordaos(r.total);
     $("acoes").hidden = !r.total && !filtrou; $("abrirFiltros").hidden = r.total < 2 && !filtrou;
     if (r.total > 1 || (r.total && filtrou)) desenharPlacar(r);
+    $("ordem").innerHTML = botoesOrdem(estado.ordem); $("ordem").hidden = r.total < 2;
     if (r.total) await maisResultados(n); fixado(); // a lista vem antes da súmula, que é um arquivo à parte
     if (n !== vez) return;
     $("ia").hidden = !r.total;
@@ -139,9 +139,12 @@ $("lista").addEventListener("click", (e) => {
 });
 $("mais").onclick = async () => { $("mais").disabled = true; try { await maisResultados(); } catch { recado("Não carregou. Toque de novo."); } $("mais").disabled = false; };
 
+$("ordem").onclick = (e) => { const o = e.target.closest("[data-ordem]")?.dataset.ordem; if (!o || o === estado.ordem) return;
+  estado.ordem = o; pesquisar().then(() => $("ordem").querySelector(`[data-ordem="${o}"]`)?.focus({ preventScroll: true })); };
+
 // ---------- filtros
 function desenharAtivos() {
-  const itens = estado.ordem === "relevancia" ? [] : [["ordem", "", ORDENS[estado.ordem]]];
+  const itens = [];
   const ano = anoEscolhido(); if (ano) itens.push(["ano", ano, ano]);
   for (const [k, v] of Object.entries(estado.filtros)) if (!ano || (k !== "de" && k !== "ate")) for (const x of [v].flat()) itens.push([k, x, k === "de" ? `desde ${dataBr(x)}` : k === "ate" ? `até ${dataBr(x)}` : nomeDe(k, x)]);
   $("ativos").innerHTML = itens.map(([k, x, t]) => `<button data-k="${k}" data-v="${esc(x)}" aria-label="Retirar filtro ${esc(t)}">${esc(t)} ✕</button>`).join("");
@@ -149,15 +152,13 @@ function desenharAtivos() {
 $("ativos").onclick = (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.k === "ano") return escolherAno("");
-  if (b.dataset.k === "ordem") { estado.ordem = "relevancia"; return pesquisar(); }
   const { k, v } = b.dataset, f = structuredClone(estado.filtros);
   if (Array.isArray(f[k])) { f[k] = f[k].filter((x) => x !== v); if (!f[k].length) delete f[k]; } else delete f[k];
   estado.filtros = f; pesquisar();
 };
 function htmlFiltros() {
   const f = estado.filtros, abre = (sim) => (sim ? "open" : "");
-  return `<div class="filtro"><label class="ordenar">Ordenar por <select name="ordem">${Object.entries(ORDENS).map(([v, n]) => `<option value="${v}" ${v === estado.ordem ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>` +
-    Object.entries(CAMPOS).map(([k, nome]) => {
+  return Object.entries(CAMPOS).map(([k, nome]) => {
       const cont = { ...Object.fromEntries((f[k] ?? []).map((x) => [x, 0])), ...atual.facetas[k] }, itens = Object.entries(cont).sort((a, b) => b[1] - a[1]);
       return `<div class="filtro"><details ${abre(!!f[k] || k === "resultado")}><summary>${nome}</summary><ul>${itens.map(([v, n]) => `<li><label><input type="checkbox" name="${k}" value="${esc(v)}" ${f[k]?.includes(v) ? "checked" : ""}><span>${esc(nomeDe(k, v))}</span><small>${num(n)}</small></label></li>`).join("")}</ul></details></div>`;
     }).join("") +
@@ -169,8 +170,8 @@ function lerFiltros(caixa) {
   return f;
 }
 $("abrirFiltros").onclick = () => { $("corpoFiltros").innerHTML = htmlFiltros(); $("filtros").showModal(); };
-$("aplicar").onclick = () => { estado.filtros = lerFiltros($("corpoFiltros")); estado.ordem = $("corpoFiltros").querySelector("[name=ordem]")?.value ?? estado.ordem; $("filtros").close(); pesquisar(); };
-$("limpar").onclick = () => { estado.filtros = {}; estado.ordem = "relevancia"; $("filtros").close(); pesquisar(); };
+$("aplicar").onclick = () => { estado.filtros = lerFiltros($("corpoFiltros")); $("filtros").close(); pesquisar(); };
+$("limpar").onclick = () => { estado.filtros = {}; $("filtros").close(); pesquisar(); };
 for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-fechar]")) d.close(); });
 
 // ---------- IA da própria pessoa
@@ -265,7 +266,7 @@ window.addEventListener("popstate", (e) => {
   desenharTribunais(); $("onde").hidden = ts.length < 2;
   let area = ""; const NO_INICIO = 8;
   const desenharAreas = () => { const l = temas.filter((t) => t.area === area);
-    $("inicio").innerHTML = (temas.length ? `<h2 class="secao">Temas prontos</h2><p class="abre">Escolha a área.</p>${gradeAreas(temas, area)}${area ? `<h3 class="secao" id="daArea">${esc(area)}</h3>${listaTemas(l.slice(0, NO_INICIO))}${l.length > NO_INICIO ? `<p><a class="ver-area" href="entendimentos.html?area=${encodeURIComponent(area)}">Ver os ${l.length} temas</a></p>` : ""}` : ""}` : "") +
+    $("inicio").innerHTML = `<p class="em-andamento"><b>Projeto em andamento.</b> O foco hoje é o TJSC, o TRF4 (por enquanto, só 2026) e os tribunais superiores, STJ e STF. Os outros tribunais serão adicionados com o tempo. <a href="cobertura.html">Ver o que já está na base</a></p>` + (temas.length ? `<h2 class="secao">Temas prontos</h2><p class="abre">Escolha a área.</p>${gradeAreas(temas, area)}${area ? `<h3 class="secao" id="daArea">${esc(area)}</h3>${listaTemas(l.slice(0, NO_INICIO))}${l.length > NO_INICIO ? `<p><a class="ver-area" href="entendimentos.html?area=${encodeURIComponent(area)}">Ver os ${l.length} temas</a></p>` : ""}` : ""}` : "") +
       `<p class="nota da-base">${num(total)} acórdãos, atualizados em ${dataBr(ts.map((t) => t.atualizado).sort().at(-1))}. <a href="sobre.html">Dicas de pesquisa</a></p>`; };
   desenharAreas();
   $("inicio").addEventListener("click", (e) => { const a = e.target.closest("button[data-area]")?.dataset.area; if (!a) return;

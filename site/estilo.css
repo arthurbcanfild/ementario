@@ -163,7 +163,6 @@ td.n, th.n { text-align: right; }
 .barra-ano { display: block; height: .9rem; margin-top: .3rem; background: var(--tinta); }
 summary { cursor: pointer; padding: .7rem 0; font-weight: 600; }
 
-.ordenar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 0; font-weight: 600; }
 /* ---------- botões */
 .acoes { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.1rem 0 .4rem; align-items: center; }
 .botao { min-height: 2.75rem; border: 1.5px solid var(--caneta); background: var(--papel); color: var(--caneta); border-radius: .3rem; padding: .45rem .9rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; }
@@ -175,7 +174,7 @@ summary { cursor: pointer; padding: .7rem 0; font-weight: 600; }
 .botao.pasta[aria-pressed=true] { background: var(--mesa); border-color: var(--mesa); color: var(--tinta); }
 .fim-lista { margin-top: 1.2rem; align-items: center; gap: .4rem 1rem; }
 .botao.leve { border-color: var(--linha); font-weight: 500; font-size: .9375rem; padding: .35rem .75rem; }
-.acoes select, .dois select, .ordenar select, .periodo input { min-height: 2.75rem; border: 1.5px solid var(--linha); border-radius: .3rem; background: var(--papel); padding: 0 .6rem; }
+.acoes select, .dois select, .periodo input { min-height: 2.75rem; border: 1.5px solid var(--linha); border-radius: .3rem; background: var(--papel); padding: 0 .6rem; }
 .ativos { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
 .ativos button { border: 0; background: var(--mesa); border-radius: .3rem; min-height: 2.5rem; padding: .35rem .8rem; font-size: .9375rem; font-weight: 600; }
 
@@ -318,6 +317,12 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 .linha-tribunal > div { padding: 0 0 1rem; } .linha-tribunal > div > p { margin: .2rem 0 .7rem; } .linha-tribunal .ler { margin-top: .5rem; min-height: 2.75rem; text-align: left; font-size: .9375rem; }
 @media (min-width: 40rem) { .linha-tribunal summary { grid-template-columns: 7rem 1fr 9rem 6rem; padding-right: 2rem; } .linha-tribunal summary > small, .linha-tribunal .de { grid-row: auto; } }
 /* marcar os tribunais que aparecem na página do tema: o ✓ diz quem está marcado sem depender da cor */
+.ordem { display: inline-flex; border: 1.5px solid var(--linha); border-radius: .4rem; overflow: hidden; } .ordem[hidden] { display: none; } #temaPronto + .ordem { margin: 0 0 1.1rem; }
+.ordem button { min-height: 2.75rem; padding: .3rem .9rem; border: 0; background: var(--papel); font-weight: 600; font-size: .9375rem; white-space: nowrap; } .ordem button + button { border-left: 1.5px solid var(--linha); }
+.ordem button[aria-pressed=true] { background: var(--tinta); color: var(--papel); } .ordem button:focus-visible { outline-offset: -4px; }
+.em-andamento { margin: 0 0 1.6rem; padding: .7rem .9rem; background: var(--mesa); border-left: .5rem solid var(--capa); font-size: .9375rem; line-height: 1.5; max-width: 72ch; }
+.ponto { border-top: 1px solid var(--linha); } .ponto:last-child { border-bottom: 1px solid var(--linha); } .ponto > summary { padding: .7rem 0; } .ponto > summary h3 { display: inline; margin: 0; } .ponto > p { padding-bottom: .9rem; margin-bottom: 0; } #abrirPontos { padding: 0; margin: 0 0 .3rem; }
+@media (max-width: 40rem) { #lista .anota ~ .ementa:not([data-curta]) { display: none; } } /* no celular a nota já conta o caso; a ementa abre no botão */
 .marcar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .5rem 0 1rem; } .marcar span { color: var(--suave); font-size: .9375rem; margin-right: .15rem; }
 .marcar button { min-height: 2.75rem; padding: .3rem .85rem; border: 1.5px solid var(--linha); border-radius: .3rem; background: var(--papel); font-weight: 600; }
 .marcar button[aria-pressed=true] { background: var(--capa); border-color: var(--capa); } .marcar button[aria-pressed=true]::before { content: "✓"; margin-right: .4rem; }

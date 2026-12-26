@@ -2,7 +2,7 @@
 import { CONFIG, RESULTADOS } from "./config.js";
 import { resumoDoTema, citasDe, escRS } from "./resumo.js";
 import { num, dataBr, esc, assuntos, processoBr, frasePlacar } from "./formatar.js";
-import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao, porCento, NOMES_QUEM } from "./pecas.js";
+import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao, porCento, botoesOrdem, NOMES_QUEM } from "./pecas.js";
 import { quadroTribunais, botoesTribunais, padraoDe, emOrdem } from "./comparar.js";
 import { lerEstado, guardarEstado } from "./guardados.js";
 import { destaques } from "./nucleo/busca.js";
@@ -35,8 +35,14 @@ function somar({ quem = est.quem, recortes = est.recortes, ano: soAno = est.ano,
 
 // ---------- resumo
 let cita, comCitas;
+const pontos = () => [...$("resumo").querySelectorAll(".ponto")], todosAbertos = () => pontos().every((d) => d.open);
+const nomearAbrir = () => { if ($("abrirPontos")) $("abrirPontos").textContent = todosAbertos() ? "Fechar os tópicos" : "Abrir todos os tópicos"; };
+$("resumo").addEventListener("click", (e) => { if (e.target.id !== "abrirPontos") return; const abre = !todosAbertos(); for (const d of pontos()) d.open = abre; });
+$("resumo").addEventListener("toggle", nomearAbrir, true); // "toggle" não sobe: só chega aqui na captura
+addEventListener("beforeprint", () => { for (const d of pontos()) d.open = true; }); // fechado, o tópico não sai no papel
 function desenharResumo() {
-  ({ cita, comCitas } = citasDe(T)); $("resumo").innerHTML = resumoDoTema(T); const R = T.texto; if (!R) return;
+  const abertos = pontos().map((d) => d.open); // o que a pessoa abriu antes de os dados chegarem continua aberto
+  ({ cita, comCitas } = citasDe(T)); $("resumo").innerHTML = resumoDoTema(T); pontos().forEach((d, i) => { d.open = abertos[i] || matchMedia("(min-width: 45rem)").matches; }); nomearAbrir(); const R = T.texto; if (!R) return;
   const lado = (k) => (R[k].length ? `<div><h3>${esc(T.lados[k])}</h3><ul class="exemplos-lado">${R[k].map((id) => { const d = porId.get(id); return d ? `<li>${escRS(d.nota.texto)} <span class="junto">${cita(id)}</span></li>` : ""; }).join("")}</ul></div>` : `<div><h3>${esc(T.lados[k])}</h3><p>Nenhum entre os acórdãos lidos.</p></div>`);
   $("lados").innerHTML = `<details><summary><h2>Decisões dos dois lados</h2></summary><div class="dois-lados">${lado("favor")}${lado("contra")}</div></details>`; $("lados").hidden = false;
 }
@@ -129,7 +135,7 @@ function desenharLista(zerar = true) {
 }
 
 function desenharOficial() {
-  const texto = (x) => { const v = x.texto.length > 700 ? x.texto.slice(0, 500).replace(/\s+\S*$/, "") : ""; return v ? `${esc(v)} … <details class="resto"><summary>Ler o texto inteiro</summary>${esc(x.texto)}</details>` : esc(x.texto); };
+  const texto = (x) => { const v = x.texto.length > 380 ? x.texto.slice(0, 260).replace(/\s+\S*$/, "") : ""; return v ? `${esc(v)} … <details class="resto"><summary>Ler o texto inteiro</summary>${esc(x.texto)}</details>` : esc(x.texto); };
   const li = (x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<div>${x.falta ? "Questão: " : x.semTese ? "<b>Ainda sem tese fixada.</b> Questão em análise: " : ""}${texto(x)}</div></li>`;
   $("oficial").innerHTML = `<h2>${doTST() ? "Súmulas, orientações e temas do STF e do TST" : "Súmulas e temas do STF e do STJ"}</h2>` + (T.precedentes.length ? `<ul class="oficiais">${T.precedentes.slice(0, SUMULAS).map(li).join("")}</ul>${T.precedentes.length > SUMULAS ? `<details class="dobra"><summary>Ver mais ${T.precedentes.length - SUMULAS}</summary><ul class="oficiais">${T.precedentes.slice(SUMULAS).map(li).join("")}</ul></details>` : ""}
     <p class="nota">Fontes: ${doTST() ? "pesquisa de jurisprudência do TST (súmulas e orientações) e Banco Nacional de Precedentes do CNJ (temas do STF e do TST)" : "Superior Tribunal de Justiça e Banco Nacional de Precedentes do CNJ (textos do STF)"}, listas de ${dataBr(T.precedentesEm)}.</p>` : `<p>Não encontramos súmula ou tema do STF ou do ${doTST() ? "TST" : "STJ"} sobre este assunto.</p>`);
@@ -149,7 +155,8 @@ const alternar = (e) => {
 };
 for (const x of ["recortes", "quem", "ativos", "placar", "porTurma"]) $(x).addEventListener("click", alternar);
 $("orgao").onchange = () => { est.orgao = $("orgao").value; refazer(); };
-$("ordem").onchange = () => { est.ordem = $("ordem").value; desenharLista(); };
+const desenharOrdem = () => { $("ordem").innerHTML = botoesOrdem(est.ordem); }; desenharOrdem();
+$("ordem").onclick = (e) => { const o = e.target.closest("[data-ordem]")?.dataset.ordem; if (!o || o === est.ordem) return; est.ordem = o; desenharOrdem(); desenharLista(); $("ordem").querySelector(`[data-ordem="${o}"]`).focus({ preventScroll: true }); };
 $("mais").onclick = () => desenharLista(false);
 document.addEventListener("click", (e) => {
   const c = e.target.closest("a.cita");
