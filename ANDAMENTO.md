@@ -90,12 +90,27 @@ Furto foi lido na conversa principal (60 acórdãos, de 35 a 45 mil tokens). Os 
 | União estável | 323 | 191 | Medicamento | 481 | 261 |
 | Paternidade | 214 | 202 | Cobertura de plano | 3.187 | 182 |
 
+### Os 16 temas de 26/12/2026
+Escolhidos pela quantidade de acórdãos em cada área. Oito ajudantes leram 40 acórdãos por tema, do STJ e do TJSC. Conferência: os 36 temas passaram em `conferir_notas`; os números e datas de 129 frases foram comparados com a ementa ou com o texto oficial da súmula ou do tema; 41 acórdãos citados foram relidos. Nenhum erro encontrado. Falta a leitura por uma pessoa.
+
+| Tema | Acórdãos | Tema | Acórdãos |
+|---|---|---|---|
+| Cartão consignado | 29.522 | Reintegração de posse | 2.327 |
+| Juros abusivos | 15.479 | Júri popular | 2.137 |
+| Empréstimo não contratado | 9.547 | Prescrição na execução fiscal | 2.055 |
+| Nome negativado | 5.057 | Usucapião | 2.017 |
+| Auxílio-acidente | 4.383 | Bem de família | 1.791 |
+| Acidente de trânsito | 3.856 | Progressão de regime | 1.626 |
+| Penhora de salário | 3.847 | Acordo de não persecução penal | 1.484 |
+| Dívida da empresa e sócios | 2.828 | Desapropriação indireta | 1.118 |
+
 ## Tribunais pendentes e motivo
 Testes feitos em 26/12/2026.
 
 | Tribunal | Situação |
 |---|---|
-| TRFs, TNU, juizados | O portal de dados abertos do CJF derruba a conexão, daqui e do GitHub Actions. Nova tentativa hoje, mesmo resultado. |
+| TRF4, processos de Santa Catarina | Em coleta na nuvem desde 26/12/2026 (`coleta/trf4.py`). A pesquisa é aberta, sem captcha nem `robots.txt`, com ementa completa e link oficial. Estimativa: 115 mil acórdãos, de 5 a 14 horas. Paraná e Rio Grande do Sul ficam de fora: o tribunal inteiro passa de 1 GB. |
+| Outros TRFs, TNU, juizados | O portal de dados abertos do CJF derruba a conexão, daqui e do GitHub Actions. Nova tentativa hoje, mesmo resultado. |
 | STF | O site recusa o acesso (403). As teses e súmulas vinculantes vêm do Banco Nacional de Precedentes, do CNJ; os links para o site do STF não puderam ser abertos daqui. |
 | TJSC depois de 08/10/2025 | Entram só as decisões do informativo mensal. A pesquisa nova mostra captcha até em navegador comum aberto na nuvem. Consulta manual, no computador de uma pessoa, funciona, mas não serve para baixar a base. Alternativa a testar: a API pública do Diário de Justiça Eletrônico Nacional (`comunicaapi.pje.jus.br`), que recusa acesso de fora do Brasil. A nuvem do GitHub e esta ficam fora; precisaria de um computador no Brasil. Aberta no Brasil em 25/12/2026, para o dia 12/11/2025: a busca por "ementa" achou 159 publicações do TJSC, e a frase que fecha os acórdãos ("notas de julgamento") só 4. A primeira de cada busca era um despacho que citava acórdãos, não um acórdão. Pelo que vimos nesse dia, o Diário não parece servir para montar a base; não é prova definitiva. |
 | TST | O `robots.txt` pede que robôs não acessem a pesquisa. São cerca de 743 mil acórdãos no período. |
@@ -111,7 +126,10 @@ Testes feitos em 26/12/2026.
 - Os resumos dos temas leram só acórdãos do STJ e só a ementa.
 - Regras automáticas erram. O link oficial está em todos os resultados.
 
+- Um prenome raro, fora da lista de `coleta/prenomes.txt`, ainda pode aparecer sozinho em ementa em maiúsculas.
+
 ## Decisões
+- Captcha e bloqueio não são contornados, nem com ferramenta pronta (o `trawl` foi avaliado e descartado por isso).
 - Dos estaduais, só o TJSC por enquanto, para não estourar o 1 GB grátis.
 - Índice estático, lido em pedaços pelo navegador: não há servidor para pagar nem para cair.
 - TJSC: teto de 440 mil acórdãos, os mais recentes, para o site ficar perto de 860 MB e sobrar espaço para o STJ crescer. O número está em `indexador/tribunais.json`.

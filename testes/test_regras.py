@@ -10,6 +10,7 @@ import regras as R
 import regras_tj as J
 import reler_tjsc
 import tjsc
+import trf4
 from leitor_json import objetos
 
 R.registrar_julgadores(["Marco Aurélio Bellizze"])
@@ -28,6 +29,22 @@ class Nomes(unittest.TestCase):
         self.esconde("vítimas Ana Souza, Gabriele Serafim Antonin, Carla Fernanda Wolf e outros", "Ana", "Gabriele", "Carla", "Wolf")
         self.esconde("pedido de extensão de Franco João Pedro da Silva", "Franco", "Silva")
         self.esconde("CPF 123.456.789-09 e fulano@exemplo.com, tel. (48) 99999-1234", "123.456", "fulano@", "99999")
+
+    def test_prenome_solto(self):
+        for t, nomes in (("PEDIDO DE CONDENAÇÃO DA RÉ DANIELA QUE NÃO PARTICIPOU DO ATO", ["DANIELA"]),
+                         ("CONDENAÇÃO DE LUCAS POR TRÁFICO DE DROGAS QUE SE IMPÕE. DROGAS QUE BRUNO GUARDAVA.", ["LUCAS", "BRUNO"]),
+                         ("RECURSO DOS RÉUS DOGLAS E LUAN. DEPOIMENTO PRESTADO POR BÁRBARA COMO TESTEMUNHA", ["DOGLAS", "LUAN", "BÁRBARA"]),
+                         ("acerca da participação de Thiago na ação criminosa", ["Thiago"])):
+            e = J.esconder(t)
+            for n in nomes:
+                self.assertNotIn(n, e)
+            self.assertIn(t.split()[-1], e)
+
+    def test_solto_mantem(self):
+        for t in ("AÇÃO AJUIZADA PELO MUNICÍPIO DE LAURO MULLER EM FACE DE PROPRIETÁRIO", "AUSÊNCIA DE MARCOS DIVISÓRIOS ENTRE OS IMÓVEIS",
+                  "ATÉ 30 DE MARÇO DE 2021", "HOSPITAL DE CARIDADE. CIDADE DE DIONÍSIO CERQUEIRA", "(REL. ANTONIO AUGUSTO BAGGIO E UBALDO, SEGUNDA CÂMARA)",
+                  "RECURSO DE WILLIAN TERRAPLANAGEM LTDA CONTRA A SENTENÇA", "GILMAR MENDES E ALEXANDRE DE MORAES"):
+            self.assertEqual(J.esconder(t), t)
 
     def test_mantem(self):
         for t in ("(REsp 1/SP, Rel. Ministro PAULO DE TARSO SANSEVERINO, TERCEIRA TURMA)",
@@ -178,6 +195,21 @@ class Leitor(unittest.TestCase):
         b = '[ {"a": "ção }{"},\r\n{"a": 2}\r\n} ]'.encode()
         for bloco in (1, 7, 1000):
             self.assertEqual([o["a"] for o in objetos(io.BytesIO(b), bloco)], ["ção }{", 2])
+
+
+class Trf4(unittest.TestCase):
+    def test_agrupar(self):
+        g = trf4.agrupar([("a", 60), ("b", 50), ("c", 40), ("d", 300), ("e", 10)])
+        self.assertEqual(sorted(v for vs, _ in g for v in vs), list("abcde"))
+        self.assertEqual([v for v, n in g if n > trf4.POR_PAGINA], [["d"]])
+
+    def test_opcoes(self):
+        h = '<input type="checkbox" name="ckbFiltrorelator[]" id="r1" value="FULANA &amp; CIA"/> <label for="r1"> FULANA (1.234)</label>'
+        self.assertEqual(trf4.opcoes(h, "ckbFiltrorelator[]"), [("FULANA & CIA", 1234)])
+
+    def test_classificar(self):
+        m, r = trf4.classificar("PREVIDENCIÁRIO. APOSENTADORIA ESPECIAL. 1. Ruído.", "Por unanimidade, dar parcial provimento à apelação.", "9ª Turma", "Apelação Cível")
+        self.assertEqual((m, r), ("Previdenciário", "em_parte"))
 
 
 class Relator(unittest.TestCase):

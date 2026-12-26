@@ -14,6 +14,7 @@ import base
 import regras
 import regras_tj
 import tjsc
+import trf4
 
 LOTE = 20000
 
@@ -28,6 +29,8 @@ def refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado):
     if tribunal == "STJ":
         return regras.esconder_pessoas(ementa), regras.esconder_na_decisao(decisao) if decisao else decisao, materia, resultado
     e = regras_tj.esconder(ementa)
+    if tribunal == "TRF4":
+        return e, decisao, *trf4.classificar(e, decisao, orgao, classe)
     return e, decisao, regras_tj.materia(e, orgao, classe, tjsc.competencia(orgao)), regras_tj.resultado(e)
 
 
@@ -43,7 +46,7 @@ def main(arquivo):
     for r in [r for (r,) in con.execute("SELECT DISTINCT relator FROM acordaos WHERE tribunal='TJSC'") if r.isupper()]:
         con.execute("UPDATE acordaos SET relator=? WHERE relator=?", (tjsc.nome_relator(r), r))
     con.commit()
-    marca = "{}#{}#{}".format(versao(), *con.execute("SELECT count(*), max(rowid) FROM acordaos").fetchone())
+    marca = "{}e{}#{}#{}".format(versao(), regras.ESCONDE, *con.execute("SELECT count(*), max(rowid) FROM acordaos").fetchone())
     if con.execute("SELECT versao FROM feito WHERE nome='regras'").fetchone() == (marca,):
         print("nada a fazer")
         return

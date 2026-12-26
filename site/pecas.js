@@ -46,9 +46,9 @@ export function pasta(area, temas, { h = "h3", placar = false } = {}) {
 
 // Gaveta: as pastas ficam umas na frente das outras, só com a aba à mostra, e abrem ao toque (uma por vez).
 // `aberta`: já mostra a primeira (tela larga); no celular começam fechadas, para ver todas de uma vez.
-export const gaveta = (temas, aberta) => `<div class="gaveta">${[...new Set(temas.map((t) => t.area))].map((a, i) => {
+export const gaveta = (temas, aberta) => `<div class="gaveta" style="--ultima:${Math.max(1, new Set(temas.map((t) => t.area)).size - 1)}">${[...new Set(temas.map((t) => t.area))].map((a, i) => {
   const l = temas.filter((t) => t.area === a);
-  return `<details class="pasta" name="gaveta" data-area="${esc(a)}" style="--i:${i}" ${aberta && !i ? "open" : ""}><summary><span class="aba"><b>${esc(a)}</b> <small>${l.length} temas</small></span></summary><ul class="temas">${l.map((t) => `<li><a href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b><span>${esc(t.pergunta)}</span></a></li>`).join("")}</ul></details>`;
+  return `<details class="pasta" name="gaveta" data-area="${esc(a)}" style="--i:${i}" ${aberta && !i ? "open" : ""}><summary><span class="aba"><b>${esc(a)}</b> <small>${l.length} ${l.length === 1 ? "tema" : "temas"}</small></span></summary><ul class="temas">${l.map((t) => `<li><a href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b><span>${esc(t.pergunta)}</span></a></li>`).join("")}</ul></details>`;
 }).join("")}</div>`;
 
 // Pilhas de processos: uma por ano, cada folha com a cor do resultado. Puro, para poder testar.
