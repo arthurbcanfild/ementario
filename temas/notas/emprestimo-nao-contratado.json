@@ -286,7 +286,13 @@
    "TJSC-321697741273234730681114690097",
    "STJ-949002",
    "TJSC-321732719743106818238842252673"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Quando a pessoa nega a assinatura, é o banco que precisa provar que ela é verdadeira [STJ-1527689]. O contrato digital vale quando há selfie, documentos e dinheiro na conta, sem sinal de fraude [STJ-950491]. O desconto indevido, sozinho, não dá direito a dano moral: é preciso mostrar o abalo [STJ-1505966]. O prazo para reclamar foi de cinco anos, contados do último desconto [STJ-1467494].",
+   "TJSC": "Também cobra do banco a prova da assinatura e anulou o contrato quando ele não entregou o original para a perícia [TJSC-321749659750029686636186323862]. Aceitou o contrato digital com biometria do rosto, localização e dinheiro na conta [TJSC-321758826389812060956429628374]. O dano moral também não é automático [TJSC-321742414057269163135709613944]. O prazo variou: cinco anos em uma câmara [TJSC-321698779003145689439918778092] e dez em outra [TJSC-321739376264758267107517137652].",
+   "relacao": "parte",
+   "comparacao": "Os dois seguem a mesma regra: o banco precisa provar o contrato, e o dano moral depende do caso. A diferença está no prazo para reclamar: o STJ aplicou cinco anos em agosto de 2026. No TJSC, uma câmara também usou cinco, em outubro de 2023, mas outra usou dez, em fevereiro de 2025."
+  }
  },
  "retrato": {
   "ate": "2026-11-24",

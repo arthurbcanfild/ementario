@@ -18,6 +18,11 @@
 [data-area="Processo civil"] { --capa: #e4d2b9; }
 [data-area="Empresarial"] { --capa: #ced6df; }
 [data-area="Tributário"] { --capa: #bde6bd; }
+[data-area="Execução penal"] { --capa: #edc3dd; }
+[data-area="Bancário"] { --capa: #c4cef4; }
+[data-area="Saúde"] { --capa: #b3e6e8; }
+[data-area="Imobiliário"] { --capa: #ecc7a4; }
+[data-area="Ambiental"] { --capa: #a8d8b4; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 400 1.0625rem/1.55 Franklin, system-ui, sans-serif; color: var(--tinta); background: var(--papel); }
@@ -29,7 +34,7 @@ button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--caneta); outline-offset: 2px; }
 h1, h2, h3 { font-family: var(--titulo); font-weight: 700; text-wrap: balance; }
 .largura { max-width: 70rem; margin: 0 auto; padding: 0 var(--margem); }
-.junto { white-space: nowrap; }
+.junto { display: inline-block; max-width: 100%; } /* desce inteiro para a outra linha, e só quebra se não couber nela */
 
 /* ---------- topo: nome, abas e capa */
 .cabeca { padding-top: .7rem; }
@@ -50,7 +55,8 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; text-wrap: balance; }
 .caixa button { border: 0; background: var(--tinta); color: #fff; font-weight: 700; padding: 0 1.15rem; margin: 0; }
 .tribunais { display: flex; flex-wrap: wrap; border: 0; margin: .75rem 0 0; padding: 0; gap: .4rem; }
 .tribunais legend { float: left; font-size: .9375rem; padding: .5rem .5rem 0 0; }
-.tribunais label { position: relative; }
+.tribunais label { position: relative; } .tribunais label[hidden] { display: none; }
+.tribunais button { min-height: 2.5rem; padding: .45rem .6rem; border: 0; background: none; color: var(--tinta); font-size: .9375rem; text-decoration: underline; }
 .tribunais input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
 .tribunais span { display: block; min-height: 2.5rem; padding: .45rem .9rem; border: 1.5px solid var(--tinta); border-radius: .3rem; font-weight: 600; font-size: .9375rem; }
 .tribunais input:checked + span { background: var(--tinta); color: #fff; }
@@ -216,6 +222,7 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 .gaveta summary { display: block; list-style: none; padding: 0; font-weight: 400; } .gaveta summary::-webkit-details-marker { display: none; }
 .gaveta .aba { position: relative; display: flex; gap: .6rem; align-items: baseline; justify-content: space-between; width: fit-content; min-height: var(--aba); padding: .7rem 1rem 0; border-radius: .6rem .6rem 0 0; background: var(--capa); white-space: nowrap; }
 @media (max-width: 59.99rem) { .gaveta .pasta:nth-child(3n+2) .aba { margin-left: auto; } .gaveta .pasta:nth-child(3n) .aba { margin-left: 18%; } }
+@media (max-width: 23rem) { .gaveta .pasta:nth-child(3n) .aba { margin-left: 6%; } }
 .gaveta .aba b { font: 700 1.0625rem/1.3 var(--titulo); } .gaveta .aba small { font-size: .8125rem; }
 .gaveta summary::after { content: ""; display: block; height: calc(var(--aba) + .55rem); background: var(--capa); border-radius: .6rem .6rem 0 0; box-shadow: inset 0 1.5px 0 var(--dobra); }
 .gaveta .pasta:first-child summary::after { border-top-left-radius: 0; }
@@ -235,8 +242,8 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 
 /* ---------- página de um tema */
 .partes { position: sticky; top: 0; background: var(--papel); border-bottom: 1px solid var(--linha); z-index: 3; }
-.partes .largura { display: flex; gap: 1.4rem; overflow-x: auto; }
-.partes a { padding: .75rem 0; font-weight: 600; font-size: .9375rem; text-decoration: none; }
+.partes .largura { display: flex; gap: 1.1rem; overflow-x: auto; }
+.partes a { white-space: nowrap; padding: .75rem 0; font-weight: 600; font-size: .9375rem; text-decoration: none; }
 .partes a:hover { text-decoration: underline; }
 #tudo section { scroll-margin-top: 3.5rem; min-width: 0; margin-bottom: 2.75rem; }
 #tudo h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 .7rem; }
@@ -246,7 +253,8 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 .ia { background: var(--mesa); padding: .7rem .9rem; font-size: .9375rem; margin: 0 0 1.1rem; }
 .frase { font: 500 1.3125rem/1.45 var(--titulo); margin: 0 0 1.2rem; text-wrap: pretty; }
 #resumo p { margin-top: 0; }
-.cita { font-size: .875em; white-space: nowrap; text-decoration-color: rgb(28 63 166 / .35); }
+.cita { font-size: .875em; overflow-wrap: anywhere; text-decoration-color: rgb(28 63 166 / .35); }
+.cita span { white-space: nowrap; }
 .exemplos-lado { margin: .3rem 0 0; padding: 0; list-style: none; }
 .exemplos-lado li { padding: .65rem 0; border-top: 1px solid var(--linha); max-width: 68ch; }
 .dobra { margin-top: 1rem; } .dobra > summary { border-top: 1px solid var(--linha); }
@@ -267,6 +275,19 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 .oficiais a { font-weight: 600; } .oficiais small { color: var(--suave); font-size: .9375rem; } .oficiais li > div { margin: .2rem 0 0; }
 .resto { margin-top: .2rem; } .resto summary { padding: .5rem 0; color: var(--caneta); }
 .anota { background: var(--mesa); padding: .6rem .8rem; margin: 0 0 .7rem; font-size: 1rem; max-width: 72ch; }
+
+/* comparação entre tribunais: uma folha por tribunal */
+.veredito { display: flex; align-items: center; gap: .7rem; margin: 0 0 .3rem; font-size: 1.125rem; } .veredito svg { flex: none; }
+.veredito + p { margin-top: 0; }
+.tribunais-lado { display: grid; gap: 1.6rem; margin-top: 1.2rem; }
+.tribunal { border-top: 3px solid var(--tinta); padding-top: .7rem; min-width: 0; }
+#tudo .tribunal h3 { margin: 0 0 .3rem; font: 700 1.25rem/1.25 var(--titulo); } .tribunal h3 small { display: block; font: 400 .9375rem/1.35 Franklin, system-ui, sans-serif; color: var(--suave); }
+.tribunal p { margin: 0 0 .8rem; } .tribunal .conta { margin: .4rem 0 0; font-size: .9375rem; line-height: 1.4; } .conta b { font-size: 1.25rem; }
+.porquem { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .9375rem; }
+.porquem li { display: grid; grid-template-columns: 1fr auto 4.6rem; gap: .5rem; align-items: baseline; padding: .35rem 0; border-top: 1px solid var(--linha); font-variant-numeric: tabular-nums; } .porquem small { color: var(--suave); text-align: right; font-size: .875rem; }
+.tribunal .ler { margin-top: .45rem; min-height: 2.75rem; text-align: left; font-size: .9375rem; }
+@media (min-width: 40rem) { .tribunais-lado { grid-template-columns: 1fr 1fr; gap: 1.75rem; } }
+.so-diferem { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; margin-top: .4rem; font-size: 1rem; } .so-diferem input { width: 1.2rem; height: 1.2rem; accent-color: var(--caneta); flex: none; }
 
 /* ---------- páginas de texto e rodapé */
 .texto > * { max-width: 44rem; }
@@ -296,8 +317,8 @@ footer.pe a { display: inline-block; padding: .3rem 0; margin-right: 1.25rem; }
   .gaveta .pasta .aba { margin-left: calc(var(--i) / var(--ultima) * (100% - 17rem)); } .gaveta .pasta:last-child .aba { margin-left: auto; } .gaveta .pasta:first-child summary::after { border-top-left-radius: 0; }
   .gaveta .temas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; } .gaveta .temas li:nth-child(2) { border-top: 0; }
   .pastas { columns: 2; column-gap: 1.5rem; margin-top: 1.5rem; } .pastas .pasta { margin: 0; padding-bottom: 1.5rem; }
-  #tudo { display: grid; grid-template-columns: minmax(0, 40rem) minmax(20rem, 1fr); grid-template-areas: "resumo numeros" "oficial numeros" "acordaos acordaos"; grid-template-rows: auto 1fr auto; gap: 0 clamp(2rem, 5vw, 4rem); }
-  #resumo { grid-area: resumo; } #numeros { grid-area: numeros; } #oficial { grid-area: oficial; } #acordaos { grid-area: acordaos; }
+  #tudo { display: grid; grid-template-columns: minmax(0, 40rem) minmax(20rem, 1fr); grid-template-areas: "resumo numeros" "tribunais numeros" "oficial numeros" "acordaos acordaos"; grid-template-rows: auto auto 1fr auto; gap: 0 clamp(2rem, 5vw, 4rem); }
+  #resumo { grid-area: resumo; } #tribunais { grid-area: tribunais; } #numeros { grid-area: numeros; } #oficial { grid-area: oficial; } #acordaos { grid-area: acordaos; }
   #numeros .legenda { grid-template-columns: 1fr; } #numeros .linhas button, #numeros .linhas-cab { grid-template-columns: 1fr 4.3rem 3.6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .brilho, .grafico.nova rect.folha-p { animation: none; } .gaveta details::details-content { transition: none; } }

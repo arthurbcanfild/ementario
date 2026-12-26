@@ -1,0 +1,319 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-1163401": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "As empresas em recuperação recorreram e perderam. A dívida garantida por alienação ou cessão fiduciária fica fora da recuperação, mesmo se foi posta por engano na lista de credores. Entrar com cobrança na Justiça não faz a cooperativa perder a garantia.",
+   "trecho": "A renúncia à garantia fiduciária deve ser expressa, não podendo ser presumida do ajuizamento de ação de execução ou monitória"
+  },
+  "TJSC-321732827796755671770182044864": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem era cobrado recorreu e perdeu. O plano de recuperação muda a dívida da empresa, mas não impede ações contra os outros que também respondem por ela. A cobrança da duplicata foi mantida.",
+   "trecho": "NOVAÇÃO DECORRENTE DA APROVAÇÃO DO PLANO DE SOERGUIMENTO QUE NÃO IMPEDE O PROSSEGUIMENTO DE AÇÕES AJUIZADAS CONTRA OS COOBRIGADOS."
+  },
+  "STJ-1445631": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A avalista recorreu e perdeu. A cobrança contra ela segue pelo valor original, descontado o que a empresa já tiver pago. A cláusula do plano que libera avalistas só vale para os credores que aprovaram o plano sem ressalva.",
+   "trecho": "a cláusula que estende a novação aos coobrigados é oponível apenas aos credores que aprovaram o plano de recuperação sem ressalvas"
+  },
+  "TJSC-321713369298212941292247237998": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O credor cobrou os avalistas tarde demais e perdeu por prescrição (fim do prazo para cobrar). A recuperação da empresa não suspende as ações contra os avalistas, e por isso o prazo contra eles continuou correndo.",
+   "trecho": "SUSPENSÃO DAS AÇÕES E EXECUÇÕES CONTRA A RECUPERANDA QUE NÃO SE ESTENDE AOS COOBRIGADOS E DEVEDORES SOLIDÁRIOS - CAUSA SUSPENSIVA INEXISTENTE"
+  },
+  "STJ-930006": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O credor recorreu e perdeu. A dívida nasceu antes do pedido de recuperação, então entra no plano. Também não cabem os acréscimos por falta de pagamento no prazo, porque a empresa só pode pagar conforme o plano aprovado.",
+   "trecho": "A classificação de créditos como concursais ou extraconcursais deve observar o momento do fato gerador da obrigação"
+  },
+  "TJSC-321755531505233271150827868049": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa queria prolongar a suspensão das cobranças e continuar com os bens essenciais. Perdeu: o plano já tinha sido aprovado pelos credores e o prazo de proteção acabou. A proteção dos bens só vale durante esse prazo.",
+   "trecho": "PLANO DE RECUPERAÇÃO APROVADO PELA ASSEMBLEIA GERAL DE CREDORES. OBJETIVO DA PROTEÇÃO CONFERIDA AO DEVEDOR ALCANÇADO."
+  },
+  "STJ-939189": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A cobrança era de taxas de condomínio. O STJ aceitou parte do recurso contra a execução: como a dívida nasceu antes do pedido de recuperação, ela entra no plano e deve ser paga como ele prevê.",
+   "trecho": "Os créditos atinentes às despesas condominiais anteriores ao pedido de recuperação judicial são concursais"
+  },
+  "TJSC-321730394057516618796356514824": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O avalista queria encerrar a execução também contra ele, já que ela acabou para a empresa com o plano homologado. Perdeu: a mudança da dívida pelo plano vale para a empresa, não para o avalista.",
+   "trecho": "NOVAÇÃO DA OBRIGAÇÃO DA DEVEDORA PRINCIPAL QUE, TODAVIA, NÃO ALCANÇA O AVALISTA"
+  },
+  "STJ-959217": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa queria liberar dinheiro penhorado por dívida com a Fazenda Nacional. Perdeu: a recuperação não para a cobrança de impostos, e dinheiro não é bem de capital essencial. Quem decide sobre essa penhora é o juiz da execução fiscal.",
+   "trecho": "valores em dinheiro não constituem \"bens de capital\" para fins de incidência da regra do art. 6º, § 7º-B, da Lei 11.101/2005"
+  },
+  "TJSC-321755531505233271150832060876": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa queria parar as apreensões e receber de volta os veículos. Perdeu: a proteção dos bens essenciais só vale durante o prazo de suspensão das cobranças, e esse prazo já tinha acabado.",
+   "trecho": "DECISÃO QUE INDEFERIU PEDIDO PARA SUSPENSÃO DOS ATOS CONSTRITIVOS E DEVOLUÇÃO DE VEÍCULOS."
+  },
+  "STJ-000863220": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O condomínio recorreu e perdeu. As taxas de antes do pedido de recuperação entram no plano, e a execução delas deve ser suspensa e depois extinta. As taxas de depois do pedido ficam fora e podem ser cobradas normalmente.",
+   "trecho": "os créditos atinentes às despesas condominiais posteriores ao pedido de recuperação judicial são, estes sim, extraconcursais"
+  },
+  "TJSC-321718315355267783448462459616": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O juiz tinha encerrado a execução por causa da recuperação da empresa. O banco recorreu e ganhou: a cobrança contra os avalistas continua, porque a obrigação deles é independente da obrigação da empresa.",
+   "trecho": "AVENTADA A POSSIBILIDADE DE EXERCER SEUS DIREITOS CONTRA OS AVALISTAS, MESMO APÓS O DEFERIMENTO DA RECUPERAÇÃO JUDICIAL. TESE ACOLHIDA."
+  },
+  "STJ-000910004": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco ganhou. A dívida garantida por valores que a empresa tem a receber (cessão fiduciária) fica fora da recuperação, mesmo quanto a valores futuros. Isso só vale até o valor da garantia; o que sobrar entra na recuperação.",
+   "trecho": "limita-se ao valor do bem dado em garantia, devendo eventual saldo devedor ser habilitado como crédito quirografário"
+  },
+  "TJSC-321726778292308032615838744269": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O banco recorreu e perdeu. A dívida com garantia fiduciária fica fora da recuperação, mas o bem essencial para a empresa trabalhar não pode ser vendido nem retirado durante o prazo de suspensão das cobranças.",
+   "trecho": "IMPOSSIBILIDADE DE VENDA OU RETIRADA DO ESTABELECIMENTO DO DEVEDOR, DOS BENS DE CAPITAL ESSENCIAIS À ATIVIDADE EMPRESARIAL DURANTE O STAY PERIOD."
+  },
+  "STJ-1449444": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O pedido de esclarecimento foi negado e a decisão anterior ficou: a suspensão das cobranças só passa de 360 dias se os credores aprovarem antes, em assembleia. Sem isso, seguem as cobranças de quem está fora da recuperação.",
+   "trecho": "a prorrogação do stay period além de 360 dias somente é possível mediante deliberação prévia e favorável da assembleia geral de credores"
+  },
+  "TJSC-321706210043177523109112470664": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor ganhou. O juiz tinha suspendido as cobranças contra a empresa em recuperação e também contra os sócios. O tribunal limitou a suspensão à empresa, que era uma sociedade limitada.",
+   "trecho": "A SUSPENSÃO DEVE FICAR RESTRITA À RECUPERANDA, DADO QUE CONSTITUÍDA SOB A FORMA DE SOCIEDADE LIMITADA."
+  },
+  "STJ-1492814": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "As empresas ganharam em parte. A execução foi extinta para a incorporadora em recuperação, porque o plano foi homologado. Mas segue contra a empresa criada só para a obra, que tem patrimônio separado e não entra na recuperação.",
+   "trecho": "as execuções individuais propostas contra a recuperanda são extintas, não apenas suspensas, conforme reiterada jurisprudência"
+  },
+  "TJSC-321710853108689215318892907498": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "As empresas queriam prolongar outra vez a suspensão das cobranças e perderam. A lei, mudada em 2020, só permite uma prorrogação, até 360 dias. O prazo já tinha passado, e os credores não aprovaram um novo aumento em assembleia.",
+   "trecho": "PERMITE UMA ÚNICA PRORROGAÇÃO DO PRAZO DE SUSPENSÃO DAS EXECUÇÕES EM DESFAVOR DAS RECUPERANDAS"
+  },
+  "STJ-1513421": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O credor recorreu e perdeu. Continuou valendo que o juiz da recuperação controla penhoras e apreensões de bens essenciais, mesmo por dívida que está fora dela. O STJ não reexaminou se os bens eram mesmo essenciais.",
+   "trecho": "competência do juízo da recuperação para controle de atos de constrição sobre bens essenciais, inclusive em créditos extraconcursais"
+  },
+  "TJSC-321726241264744105620615513251": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco ganhou e pôde ficar com os valores retidos. Os recebíveis dados em garantia (trava bancária) não são bem de capital, porque não são usados na produção nem estão na posse da empresa. A proteção dos bens essenciais não vale para eles.",
+   "trecho": "AUSÊNCIA DE ENQUADRAMENTO NO CONCEITO DE BEM DE CAPITAL. POSSIBILIDADE, PORTANTO, DE RETENÇÃO PELO CREDOR FIDUCIÁRIO."
+  },
+  "STJ-1526025": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O STJ decidiu qual juiz cuida da penhora de dinheiro por dívida com o governo: é o da execução fiscal, não o da recuperação. Dinheiro não é bem de capital, e dizer que ele é essencial para a empresa não derruba a penhora.",
+   "trecho": "A essencialidade reconhecida pelo juízo da recuperação não impede a manutenção da penhora em dinheiro"
+  },
+  "TJSC-321727201084091085210920749862": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor ganhou. O tribunal anulou as cláusulas do plano que suspendiam ou encerravam as ações contra avalistas e outros que respondem pela dívida. A mudança da dívida pelo plano só vale para a empresa.",
+   "trecho": "NULIDADE DA CLÁUSULA QUE DETERMINA A SUSPENSÃO DAS AÇÕES CONTRA AVALISTAS E COOBRIGADOS. ACOLHIMENTO."
+  },
+  "STJ-000891897": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O credor queria retirar bens dados em garantia fiduciária e perdeu. Mesmo com a dívida fora da recuperação, bens essenciais para a empresa funcionar não podem ser retirados. O STJ não reexaminou se os bens eram essenciais.",
+   "trecho": "não se admite a retirada do estabelecimento do devedor dos bens de capital essenciais à sua atividade empresarial"
+  },
+  "TJSC-321747919829784524924558795096": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O banco recorreu e perdeu. A suspensão das cobranças foi prorrogada, porque a assembleia de credores ainda não tinha ocorrido e as empresas não causaram o atraso. Os bens foram considerados essenciais para a produção, com laudo, mesmo já apreendidos.",
+   "trecho": "AINDA NÃO OCORREU, E NÃO FORAM DEMONSTRADAS ATITUDES DAS RECUPERANDAS PARA POSTERGAR A ANÁLISE DO PLANO DE SOERGUIMENTO"
+  },
+  "STJ-1476891": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa queria de volta valores de vendas no cartão retidos pelo credor e perdeu. Esses valores, dados em garantia, são do credor desde o contrato, inclusive os futuros. Não são bem de capital essencial.",
+   "trecho": "os valores retidos, decorrentes de cessão fiduciária de recebíveis de cartão de crédito, não configuram bem de capital essencial"
+  },
+  "TJSC-321706187034591524638452766259": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os avalistas queriam encerrar a execução e liberar um imóvel penhorado. Perderam: o plano só mudou a dívida da empresa e não previa estender isso aos avalistas. Eles também não provaram que a família morava no imóvel.",
+   "trecho": "INEXISTÊNCIA DE PREVISÃO NO PLANO DE RECUPERAÇÃO SOBRE A EXTENSÃO DA NOVAÇÃO TAMBÉM AOS COOBRIGADOS."
+  },
+  "STJ-1521734": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O recurso foi aceito em parte. O tribunal local errou ao olhar a data final da sentença: o que conta é quando surgiu o fato que gerou a dívida. O caso voltou para definir se ela entra na recuperação e até quando é corrigida.",
+   "trecho": "A adoção do trânsito em julgado como marco qualificatório da concursalidade/extraconcursalidade diverge da tese repetitiva."
+  },
+  "STJ-951117": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa queria encerrar a execução depois do plano homologado. O STJ manteve o processo só suspenso até o fim da recuperação, para o credor poder retomar depois. Nesse tempo não pode haver penhora, e valem as condições do plano.",
+   "trecho": "A suspensão da execução individual preserva a relação processual já estabelecida, mantendo-a em estado latente até o encerramento da recuperação judicial"
+  },
+  "STJ-959849": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os avalistas ganharam. O plano aprovado pela assembleia de credores dizia que as garantias pessoais acabavam. Para o STJ, essa cláusula vale para todos os credores da classe, até para quem votou contra ou faltou.",
+   "trecho": "tal deliberação vincula a devedora e todos os credores da respectiva classe, inclusive os que votaram contra, se abstiveram de votar ou estavam ausentes"
+  },
+  "STJ-951450": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. A dívida nasceu antes do pedido de recuperação e entrou no plano. Com o plano aprovado e homologado, a dívida antiga é trocada pelas condições dele, e a execução deve ser extinta, não só suspensa.",
+   "trecho": "impondo a extinção das execuções individuais, não apenas sua suspensão"
+  },
+  "STJ-952482": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco ganhou. A dívida com cessão fiduciária fica fora da recuperação. Acabado o prazo de suspensão das cobranças, a execução pode seguir, com leilão, mesmo de bens essenciais para a empresa.",
+   "trecho": "Expirado o prazo de suspensão legal, cessa a competência do Juízo Universal para impedir a expropriação de bens, ainda que essenciais"
+  },
+  "STJ-958371": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. A dívida de antes do pedido segue as regras do plano, mesmo que o credor escolha não se inscrever na recuperação. A correção do valor para na data do pedido, para tratar todos os credores igual.",
+   "trecho": "Apesar de ser uma faculdade do credor a habilitação do crédito, este se sujeita à novação e às condições do plano de soerguimento."
+  },
+  "STJ-955694": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor ganhou ao pedir a correção de uma omissão. A dívida tinha garantia fiduciária e estava fora da recuperação. Como o prazo de suspensão das cobranças já tinha acabado, a execução voltou a andar.",
+   "trecho": "encerrado o stay period, não subsiste fundamento para manter a suspensão da execução individual"
+  },
+  "STJ-931997": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor ganhou. A dívida garantida por valores que a empresa tem a receber fica fora da recuperação, mesmo que essa garantia não tenha registro público.",
+   "trecho": "dispensa o registro da cessão fiduciária para a exclusão dos créditos do plano de recuperação judicial"
+  },
+  "STJ-000917614": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor ganhou. Para tirar da recuperação a dívida com garantia fiduciária, não vale o prazo de 10 dias. Se o bem é essencial, só não pode ser retirado durante a suspensão das cobranças. Isso vale até o valor dos bens dados em garantia.",
+   "trecho": "A essencialidade dos bens garantidos por alienação fiduciária não afasta a extraconcursalidade do crédito, mas apenas impede a retirada dos bens durante o período de suspensão"
+  },
+  "STJ-1527953": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O caso é de falência. Quem prestou serviço depois do pedido de recuperação extrajudicial queria receber com preferência e perdeu, porque a recuperação judicial nunca chegou a ser aberta. Não se decidiu sobre cobrar empresa em recuperação judicial.",
+   "trecho": "serviços prestados após o pedido de recuperação extrajudicial e antes da decretação da falência"
+  },
+  "STJ-1527309": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A disputa era por sacas de soja arrestadas (bloqueadas para garantir a dívida). A dívida nasceu antes do pedido e entra na recuperação. O fim do prazo de suspensão, sozinho, não libera a apreensão depois do plano. O caso voltou para novo julgamento.",
+   "trecho": "o encerramento do stay period não autoriza, por si só, a constrição individual de bens afetados à recuperação após a novação"
+  },
+  "STJ-1526982": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O credor, com dívida fora da recuperação, perdeu. Continuou valendo que penhoras e apreensões passam pelo juiz da recuperação. O STJ não reexaminou se os bens eram essenciais nem se a suspensão das cobranças ainda valia.",
+   "trecho": "A Corte de origem manteve a competência do Juízo da recuperação para deliberar sobre atos de constrição, inclusive quanto a créditos extraconcursais"
+  },
+  "STJ-1526897": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pagou uma dívida trabalhista queria cobrá-la das outras devedoras fora da recuperação e perdeu. O que conta é a data em que a dívida nasceu, antes do pedido, e não a data em que esse pagamento foi feito.",
+   "trecho": "sendo irrelevante o momento do pagamento com sub-rogação, que não altera sua natureza jurídica"
+  },
+  "STJ-1526653": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A cobrança de impostos não para com a recuperação, e a penhora é decidida pelo juiz da execução fiscal. O juiz da recuperação só pode tratar da troca do bem penhorado, quando ele for essencial para a empresa trabalhar.",
+   "trecho": "O deferimento da recuperação judicial não suspende ou impede o prosseguimento da execução fiscal"
+  }
+ },
+ "resumo": {
+  "frase": "Depende da dívida: a que nasceu antes do pedido de recuperação, em regra, só é paga conforme o plano aprovado, mas a de depois do pedido, a de impostos, a de condomínio e a garantida por bem que fica em nome do credor (garantia fiduciária) podem ser cobradas à parte, com limites. Avalistas e fiadores também podem ser cobrados, em regra.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Dívida de antes ou de depois do pedido",
+    "texto": "O que decide é a data do fato que gerou a dívida, não a data em que a sentença ficou definitiva (Tema 1051) [STJ-1521734]. Se o fato é de antes do pedido, a dívida entra no plano, mesmo que o credor não se inscreva na recuperação, e a correção do valor para na data do pedido [STJ-958371]. A regra é a mesma para quem pagou a dívida no lugar de outro e quer o dinheiro de volta: vale a data em que ela nasceu [STJ-1526897]. Se o fato é de depois do pedido, a dívida fica fora da recuperação [STJ-1521734]."
+   },
+   {
+    "titulo": "A execução depois do plano aprovado",
+    "texto": "Com o plano homologado pelo juiz, a dívida antiga da empresa é trocada pelas condições dele. Por isso, decisões do STJ de março e de setembro de 2026 mandaram encerrar a execução contra a empresa [STJ-951450] [STJ-1492814]. Há divergência: no mesmo dia da decisão de março, a mesma turma deixou outra execução só suspensa até o fim da recuperação [STJ-951117]. Em novembro de 2026, o STJ disse que o fim do prazo de suspensão, sozinho, não libera a apreensão de bens por dívida que entrou no plano [STJ-1527309]."
+   },
+   {
+    "titulo": "Avalista e fiador",
+    "texto": "A recuperação da empresa não impede a cobrança contra avalistas e fiadores (Súmula 581 e Tema 885 do STJ) [TJSC-321718315355267783448462459616] [TJSC-321730394057516618796356514824]. Se o plano disser que essas garantias acabam, há divergência: em maio de 2026, a Terceira Turma do STJ aplicou a cláusula até a quem votou contra [STJ-959849]; em junho, a Quarta Turma disse que ela só vale para quem aprovou o plano sem ressalva [STJ-1445631]. O TJSC anulou em 2024 cláusulas que suspendiam ou encerravam as ações contra avalistas [TJSC-321727201084091085210920749862]. Cuidado com a demora: o prazo para cobrar o avalista continua correndo, e um credor perdeu por isso no TJSC [TJSC-321713369298212941292247237998]."
+   },
+   {
+    "titulo": "Banco com garantia fiduciária",
+    "texto": "Nessa garantia, o bem ou o valor a receber fica em nome do credor até a dívida ser paga. Ela deixa a dívida fora da recuperação [STJ-1163401] [STJ-952482], mesmo sem registro público quando a garantia são valores a receber [STJ-931997]. Mas só até o valor da garantia; o que sobrar entra na recuperação [STJ-000910004]. O banco pode reter os valores dados em garantia, como vendas no cartão, segundo o STJ [STJ-1476891] e o TJSC [TJSC-321726241264744105620615513251]."
+   },
+   {
+    "titulo": "Bem essencial e prazo de suspensão",
+    "texto": "Enquanto as cobranças estão suspensas (stay period), o credor não pode retirar da empresa os bens essenciais para ela trabalhar [TJSC-321726778292308032615838744269] [STJ-000917614]. Pela lei, mudada em 2020, esse prazo só pode ser prorrogado uma vez, até completar 360 dias; mais que isso, só se os credores aprovarem em assembleia [TJSC-321710853108689215318892907498] [STJ-1449444]. Depois do prazo, a cobrança de dívida que está fora da recuperação já pôde seguir até sobre bens essenciais [STJ-952482] [TJSC-321755531505233271150832060876]. Em outubro e novembro de 2026, porém, o STJ manteve decisões que deixavam o controle com o juiz da recuperação, sem reexaminar as provas [STJ-1513421] [STJ-1526982]."
+   },
+   {
+    "titulo": "Impostos e condomínio",
+    "texto": "A cobrança de impostos na Justiça (execução fiscal) não para, e dinheiro da empresa pode ser penhorado [STJ-959217] [STJ-1526025]. O juiz da recuperação só trata da troca da penhora quando ela atinge bem essencial para a empresa trabalhar [STJ-1526653]. No condomínio houve mudança: em 13/5/2026, no Tema 1391, o STJ fixou que a dívida fica fora da recuperação mesmo se for de antes do pedido. Decisões do próprio STJ de 2023 e 2025 diziam o contrário e ficaram superadas nesse ponto [STJ-000863220] [STJ-939189]."
+   }
+  ],
+  "favor": [
+   "STJ-952482",
+   "STJ-1163401",
+   "STJ-1476891",
+   "STJ-959217",
+   "TJSC-321718315355267783448462459616",
+   "TJSC-321727201084091085210920749862"
+  ],
+  "contra": [
+   "STJ-951450",
+   "STJ-958371",
+   "STJ-959849",
+   "STJ-1527309",
+   "TJSC-321726778292308032615838744269",
+   "TJSC-321747919829784524924558795096"
+  ],
+  "tribunais": {
+   "STJ": "A dívida de antes do pedido só é paga conforme o plano, mesmo que o credor não se inscreva [STJ-958371]. Ficam fora a dívida com garantia fiduciária, em que o bem é do credor até o pagamento [STJ-952482], e a de impostos [STJ-959217]. O avalista, em regra, pode ser cobrado. Se o plano acaba com essa garantia, as turmas divergem: para uma, vale para todos os credores [STJ-959849]; para outra, só para quem aprovou o plano sem ressalvas [STJ-1445631].",
+   "TJSC": "Deixa cobrar o avalista, porque o plano só muda a dívida da empresa [TJSC-321730394057516618796356514824], e em 2024 anulou cláusulas do plano que suspendiam ou encerravam essas cobranças [TJSC-321727201084091085210920749862]. A dívida com garantia fiduciária fica fora, mas o bem essencial não pode sair da empresa enquanto as cobranças estão suspensas [TJSC-321726778292308032615838744269]. Acabado esse prazo, a proteção termina [TJSC-321755531505233271150832060876].",
+   "relacao": "parte",
+   "comparacao": "Combinam na garantia fiduciária, nos bens essenciais e na cobrança do avalista como regra. Diferem na cláusula do plano que livra o avalista: o TJSC a anulou em setembro de 2024; no STJ, em 2026, uma turma a aplicou a todos os credores e outra, só a quem aprovou o plano sem ressalvas."
+  }
+ },
+ "retrato": {
+  "ate": "2026-11-24",
+  "total": 851,
+  "placar": {
+   "negou": 499,
+   "em_parte": 117,
+   "aceitou": 158,
+   "outro": 31,
+   "nao_conheceu": 32,
+   "nao_identificado": 14
+  },
+  "precedentes": {
+   "Súmula 480": "vigente",
+   "Súmula 581": "vigente",
+   "Tema 885": "com tese (2014-11-26)",
+   "Tema 1022": "com tese (2020-12-03)",
+   "Tema 1051": "com tese (2020-12-09)",
+   "Tema 1145": "com tese (2022-06-22)",
+   "Tema 1250": "com tese (2026-08-19)",
+   "Tema 1391": "com tese (2026-05-13)"
+  }
+ }
+}

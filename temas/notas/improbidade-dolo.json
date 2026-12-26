@@ -300,6 +300,90 @@
    "lado": "neutro",
    "nota": "O STJ não decidiu se houve intenção. Em caso de suposto direcionamento de licitação, manteve a ordem de produzir mais provas, porque a intenção ainda precisa ser apurada. O texto não deixa claro quem recorreu.",
    "trecho": "não dispensa a apuração, pelas instâncias ordinárias, do dolo exigido para a configuração do ato ímprobo"
+  },
+  "TJSC-321678841017551647799246749459": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Um juiz decidiu que o processo seguiria só pela lei antiga. O tribunal mudou isso em parte: a lei nova vale para casos em andamento e a intenção deve ser analisada por ela na sentença. O processo continua, e ainda não se decidiu se houve improbidade.",
+   "trecho": "RECONHECIMENTO DA APLICAÇÃO IMEDIATA DA NOVA LEI AOS CASOS EM ANDAMENTO"
+  },
+  "TJSC-321678841017551647799246838044": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Outro recurso com o mesmo texto e o mesmo resultado: a ação não foi encerrada, mas a sentença terá de analisar a intenção do agente pela lei nova, porque o processo ainda estava em andamento. O tribunal não decidiu se houve improbidade.",
+   "trecho": "PARA QUE A NOVA REGRA SEJA CONSIDERADA NA ANÁLISE DO DOLO DA CONDUTA DO AGENTE, EM SENTENÇA FINAL"
+  },
+  "TJSC-321747161577886763663172716470": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Foi rejeitado um pedido de esclarecimento que tentava discutir o caso outra vez. O tribunal disse que a intenção necessária para a improbidade já estava demonstrada na decisão anterior. O texto não conta os fatos nem deixa claro quem recorreu.",
+   "trecho": "DOLO NECESSÁRIO À CONFIGURAÇÃO DO ATO DE IMPROBIDADE DEVIDAMENTE DEMONSTRADO NA DECISÃO EMBARGADA"
+  },
+  "TJSC-321750182471174980629973937374": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O contador e o tesoureiro de um município puseram dados falsos na folha de pagamento e receberam gratificações sem autorização. Eles recorreram e perderam: documentos e confissões provaram a intenção específica, e a informalidade da prefeitura não serve de desculpa.",
+   "trecho": "A informalidade administrativa não afasta a caracterização de dolo específico quando demonstrada a atuação consciente e direcionada ao desvio de recursos públicos"
+  },
+  "TJSC-321741707894721662892483736310": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O condenado tentou escapar da multa na fase de cobrança e perdeu. A lei nova não muda condenação que já é definitiva, e o indulto de Natal só vale para penas criminais, não para a multa por improbidade.",
+   "trecho": "TERMOS DA LEI SUPERVENIENTE QUE NÃO INCIDEM OU ALTERAM COISA JULGADA"
+  },
+  "TJSC-321685635833737298633130271738": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Um médico do município lançou mais horas de plantão do que o ponto registrava. A acusação de improbidade continuou negada, pois é preciso provar intenção específica e o recurso de quem acusa não rebateu a sentença. Mas o médico terá de devolver o dinheiro.",
+   "trecho": "NECESSIDADE DE COMPROVAÇÃO DE DOLO ESPECÍFICO NAS AÇÕES DE IMPROBIDADE ADMINISTRATIVA EM CURSO"
+  },
+  "TJSC-321699895402004889878100002081": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Agentes públicos teriam deixado um comércio instalar um deck de madeira em área pública. Quem acusa recorreu e perdeu: a lei nova, aplicada ao caso antigo, exige ato intencional e perda real de dinheiro público, e essa perda não foi provada.",
+   "trecho": "a responsabilização por dano presumido ficou expressamente afastada, cabendo ao autor o ônus de demonstrar a efetiva perda patrimonial"
+  },
+  "TJSC-321759353459573476031586197203": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu em caso de uso de carro oficial para fins particulares e perdeu. Uma viagem era missão oficial, e a outra era exceção aceita pelo município. Não havia prova clara de intenção específica, exigida também para fatos antigos.",
+   "trecho": "Ausente prova robusta e inequívoca de dolo específico, não se configura ato de improbidade administrativa nos termos da legislação vigente"
+  },
+  "TJSC-321702475779495618937529934289": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O Ministério Público acusou uma ex-prefeita e fiscais temporários de burlar um concurso. Ele recorreu e perdeu: uma lei municipal autorizava as contratações, e não havia sinal de que foram feitas para beneficiar alguém. Só querer praticar o ato (dolo genérico) não basta.",
+   "trecho": "INEXISTÊNCIA DE INDÍCIOS DE QUE REFERIDAS CONTRATAÇÕES FORAM REALIZADAS COM A FINALIDADE DE BENEFICIAR"
+  },
+  "TJSC-321718121293023953480219320633": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os acusados já tinham perdido o recurso, mas a lei mudou e eles pediram nova análise. O tribunal os absolveu: a condenação se apoiava só na vontade de praticar o ato (dolo genérico) e em prejuízo presumido, e a lei nova exige intenção específica e perda real.",
+   "trecho": "EXIGÊNCIA DE DOLO ESPECÍFICO E DANO EFETIVO AO PATRIMÔNIO PÚBLICO. ELEMENTOS INEXISTENTES"
+  },
+  "TJSC-321733274289971682986989482122": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Um servidor foi nomeado para um cargo de confiança e fazia outro trabalho. Os acusados recorreram e foram absolvidos: o serviço foi prestado, e não ficou provado que agiram para causar prejuízo ou obter vantagem. Irregularidade nem sempre é improbidade.",
+   "trecho": "A mera voluntariedade da conduta não se confunde com o intento de alcançar o resultado ilícito"
+  },
+  "TJSC-321682073316322666858488076748": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Um então prefeito foi acusado de exigir dinheiro para desistir de desapropriar um imóvel. Ele recorreu e a condenação caiu: a regra usada na acusação foi revogada, e a lista da lei nova é fechada. O tribunal não chegou a discutir a intenção.",
+   "trecho": "CAPUT DO DISPOSITIVO ALTERADO PARA INTRODUZIR ROL TAXATIVO DE CONDUTAS ÍMPROBAS"
+  },
+  "TJSC-inf5001824102021824000720260721": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A ré tinha cargo de direção com dedicação exclusiva, trabalhava também em outro município e declarou, falsamente, que não acumulava cargos. A intenção específica foi provada e a condenação ficou. Mas a pena caiu: a devolução ficou só nas horas não cumpridas.",
+   "trecho": "DECLARAÇÃO FALSA DE NÃO ACUMULAÇÃO. DOLO ESPECÍFICO COMPROVADO"
+  },
+  "TJSC-inf0002621892008824001920251105": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Houve irregularidades em uma licitação e em concursos de um município. Os dois lados recorreram e perderam: a condenação ficou, com intenção e prejuízo real provados, e a pena não aumentou. Devolver o dinheiro depois não apaga a improbidade.",
+   "trecho": "A devolução posterior dos valores não afasta a ilicitude dos atos nem a necessidade de aplicação das sanções previstas na legislação de regência"
   }
  },
  "resumo": {
@@ -312,7 +396,7 @@
    },
    {
     "titulo": "Quando a intenção foi reconhecida",
-    "texto": "Contou como prova dispensar a licitação contra decisão do Tribunal de Contas [STJ-000903246] e dar consultoria paga a empresa durante licença da Receita, apesar de proibição expressa [STJ-1526145]. Também houve condenação de prefeito que usou evento público para se promover [STJ-928291] e de ex-prefeito que contratou, sem licitação e com dinheiro público, advogados para defendê-lo em processos pessoais [STJ-928269]. Nesses dois últimos casos a condenação ficou, mas a suspensão dos direitos políticos foi retirada por causa da Lei 14.230, de 2021, que mudou as regras da improbidade."
+    "texto": "Contou como prova dispensar a licitação contra decisão do Tribunal de Contas [STJ-000903246] e dar consultoria paga a empresa durante licença da Receita, apesar de proibição expressa [STJ-1526145]. Também houve condenação de prefeito que usou evento público para se promover [STJ-928291] e de ex-prefeito que contratou, sem licitação e com dinheiro público, advogados para defendê-lo em processos pessoais [STJ-928269]. Nesses dois últimos casos a condenação ficou, mas a suspensão dos direitos políticos foi retirada por causa da Lei 14.230, de 2021, que mudou as regras da improbidade. No TJSC, a intenção foi reconhecida em dados falsos na folha de pagamento [TJSC-321750182471174980629973937374] e na declaração falsa de quem acumulava cargos [TJSC-inf5001824102021824000720260721]."
    },
    {
     "titulo": "O prejuízo também precisa ser provado",
@@ -328,14 +412,14 @@
    },
    {
     "titulo": "Uma divergência a observar",
-    "texto": "A Corte Especial afirmou, em 2023, que a decisão do STF sobre a lei nova (Tema 1.199) não trata da intenção específica [STJ-000854691] [STJ-000854397]. Em junho de 2026, a Primeira Turma manteve uma condenação dizendo que, havendo intenção, a lei nova não se aplica a caso antigo [STJ-1450997]; em outubro, a mesma turma exigiu intenção específica nos processos em curso [STJ-1499778], como a Primeira Seção já tinha feito [STJ-938390]. O Tema 1397 do STJ, ainda sem tese, vai definir esse ponto."
+    "texto": "A Corte Especial do STJ afirmou, em 2023, que a decisão do STF sobre a lei nova (Tema 1.199) não trata da intenção específica [STJ-000854691] [STJ-000854397]. Em junho de 2026, a Primeira Turma do STJ manteve uma condenação dizendo que, havendo intenção, a lei nova não se aplica a caso antigo [STJ-1450997]; em outubro, a mesma turma exigiu intenção específica nos processos em curso [STJ-1499778], como a Primeira Seção já tinha feito [STJ-938390]. O Tema 1397 do STJ, ainda sem tese, vai definir esse ponto."
    }
   ],
   "favor": [
    "STJ-1526145",
    "STJ-000903246",
    "STJ-1450997",
-   "STJ-902414656",
+   "TJSC-321750182471174980629973937374",
    "STJ-1485068",
    "STJ-1528132"
   ],
@@ -343,10 +427,16 @@
    "STJ-938390",
    "STJ-1499778",
    "STJ-000912436",
-   "STJ-000903980",
+   "TJSC-321718121293023953480219320633",
    "STJ-000919575",
    "STJ-000875791"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Condenação por culpa, sem intenção, não vale mais nos processos ainda em curso [STJ-000848978]. Decisões recentes exigem a intenção de alcançar o resultado ilícito, até em casos antigos [STJ-938390] [STJ-1499778]. Mas, em junho de 2026, uma turma manteve uma condenação dizendo que a lei nova só alcança casos antigos sem intenção [STJ-1450997].",
+   "TJSC": "Nos casos lidos, de 2023 a 2026, a lei nova também foi aplicada a processos antigos ainda em curso, com exigência de intenção específica [TJSC-321759353459573476031586197203] [TJSC-321718121293023953480219320633]. Sem essa prova, irregularidades na nomeação ou contratação de pessoal não bastaram para condenar [TJSC-321733274289971682986989482122] [TJSC-321702475779495618937529934289]. Com ela, foram condenados os responsáveis por dados falsos na folha de pagamento [TJSC-321750182471174980629973937374].",
+   "relacao": "igual",
+   "comparacao": "Os dois exigem prova de que a pessoa agiu com intenção, e vários casos lidos do TJSC seguem a linha mais exigente, que também aparece nas decisões do STJ de dezembro de 2025 e de outubro de 2026. A dúvida sobre aplicar essa exigência a casos antigos está dentro do próprio STJ, que vai decidir no Tema 1397."
+  }
  },
  "retrato": {
   "ate": "2026-11-26",

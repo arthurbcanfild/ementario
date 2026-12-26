@@ -286,7 +286,13 @@
    "STJ-000901645",
    "STJ-000903671",
    "TJSC-321731620036496969393629700332"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Olha faltas graves, histórico na prisão e, quando há, o exame criminológico [STJ-1524328]; bom comportamento atestado conta, mas não garante a progressão [STJ-000903671]. A Lei 14.843/2024, que tornou o exame obrigatório, não vale para crimes anteriores a ela [STJ-959692]. Nesses casos, exigir o exame só pela gravidade geral do crime ou pela pena longa é ilegal [STJ-000901416].",
+   "TJSC": "Também nega por falta grave recente, mesmo com atestado de bom comportamento [TJSC-321730408745709803356657268426], e por exame desfavorável [TJSC-321758670465722795019977288078]. De julho de 2024 a janeiro de 2025, câmaras exigiram o exame na hora, por verem a lei nova como regra de processo [TJSC-321722375895480055944205825102] [TJSC-321731620036496969393629700332] [TJSC-321737669933781233077908384222].",
+   "relacao": "parte",
+   "comparacao": "Os dois olham faltas graves, histórico e exame, mas o STJ não aplica o exame obrigatório da Lei 14.843/2024 a crimes anteriores a ela, e câmaras do TJSC aplicaram a lei na hora. Nos casos lidos do TJSC de abril a junho de 2025, o crime já era posterior à lei; o STF vai decidir no Tema 1408."
+  }
  },
  "retrato": {
   "ate": "2026-11-19",

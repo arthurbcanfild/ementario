@@ -286,7 +286,13 @@
    "STJ-1486689",
    "TJSC-321754078371602391658450673249",
    "TJSC-321684442065250099666608506622"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "O juiz só pode baixar os juros quando o abuso fica provado no caso concreto: passar da taxa média do Banco Central não basta [STJ-000839327]. Se o tribunal local só comparou a taxa com a média, o STJ manda julgar de novo, tanto quando ele viu abuso [STJ-000906461] como quando o negou [STJ-1439053]. Provado o abuso, os juros caem para a taxa média [STJ-000905371].",
+   "TJSC": "Também trata a média como referência, e não como teto [TJSC-321711038318236495426624852141]. Nos casos lidos, baixou os juros para a média quando o banco não explicou o custo ou o risco daquele empréstimo [TJSC-321699904749162700797949589943] [TJSC-321733938759310431597928715589]. No consignado do INSS, comparou a taxa com o limite da norma do próprio INSS, e não com a média [TJSC-321754078371602391658450673249].",
+   "relacao": "igual",
+   "comparacao": "A regra é a mesma: passar da média, sozinho, não prova abuso, e é preciso olhar o caso concreto. Em março de 2025, o STJ mandou o TJSC julgar de novo um processo em que ele tinha olhado só a média. O limite da norma do INSS só apareceu nos casos lidos do TJSC."
+  }
  },
  "retrato": {
   "ate": "2026-11-24",

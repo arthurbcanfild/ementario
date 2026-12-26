@@ -286,7 +286,13 @@
    "TJSC-321680716842376321577214891317",
    "TJSC-321747749050821350595559691972",
    "TJSC-321748371277809338610040711487"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Exige prova de que a pessoa tinha a posse antes: alegar que é dona não basta [STJ-953209]. O poder público não precisa dessa prova [STJ-000832165], e quem ocupa imóvel público não pode exigir pagamento por benfeitorias para sair [STJ-1460059]. Em caso de imóvel emprestado de boca, o STJ não reexaminou as provas, e a ordem de devolver continuou valendo [STJ-1473655].",
+   "TJSC": "Pede a mesma prova: devolveu o imóvel a quem teve a posse por mais de 40 anos, mesmo sem registro da compra [TJSC-321734027348032802325959842337], e negou a liminar a quem só mostrou contratos com terceiros [TJSC-321748371277809338610040711487]. Quem emprestou de boca recupera o imóvel se a pessoa não sai depois de notificada [TJSC-321694022126635814702562372170]. Também devolveu ao município um imóvel público ocupado, mesmo sem registro no cartório [TJSC-321759874167260430886191531842].",
+   "relacao": "igual",
+   "comparacao": "A regra é a mesma: provar a posse anterior e a tomada do imóvel. Os dois também tratam a ocupação irregular de imóvel público como simples detenção, que em regra não dá direito a ficar. Sobre benfeitorias e aluguel entre particulares, só o TJSC discutiu a fundo nos casos lidos."
+  }
  },
  "retrato": {
   "ate": "2026-11-24",

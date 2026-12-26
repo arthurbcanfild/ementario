@@ -1,0 +1,330 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-952743": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O caso discutia se o INSS pode encerrar o auxílio-doença numa data marcada, sem nova perícia. O STJ desfez suas decisões anteriores e devolveu o processo, para o tribunal local seguir o que o STF decidiu no Tema 1.196. A ementa não diz quem pediu.",
+   "trecho": "impossibilidade de cancelamento automático de benefício previdenciário mediante alta programada"
+  },
+  "TJSC-321678273592346102189871040681": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O INSS recorreu e ganhou: não precisa reabilitar a segurada, porque a perícia disse que as lesões não impedem o trabalho. O auxílio-doença, que o INSS não contestou, acaba 30 dias depois da intimação da decisão.",
+   "trecho": "As lesões estão plenamente consolidadas e nos termos da própria perícia não impedem o trabalho, ainda que possam implicar maior esforço ou adaptação"
+  },
+  "STJ-1118866": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A pessoa já era aposentada por invalidez e queria receber desde o início o valor extra por precisar da ajuda de outra pessoa. Perdeu: essa necessidade só ficou provada na perícia, e o STJ não reexaminou as provas.",
+   "trecho": "a necessidade de auxílio de terceiro somente ficou demonstrada por ocasião da perícia médica, e não a contar da concessão de aposentadoria por invalidez"
+  },
+  "TJSC-321680182520890780801281275893": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O INSS recorreu e só conseguiu pagar metade das custas. O auxílio-doença volta desde a data em que foi cortado, e não desde a perícia, porque outras provas mostraram que a pessoa nunca deixou de estar incapaz.",
+   "trecho": "VASTO ACERVO PROBATÓRIO QUE REVELA QUE A PARTE SEGURADA PERMANECEU INAPTA DESDE A DATA DA CESSAÇÃO DO BENEFÍCIO ANTERIOR"
+  },
+  "STJ-1484404": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador pedia aposentadoria por invalidez ou a volta do auxílio-doença e perdeu. A perícia não viu incapacidade, e ele continuava trabalhando. O STJ não analisou o caso, por falhas do recurso.",
+   "trecho": "NO CASO A PERÍCIA MÉDICA CONCLUIU PELA AUSÊNCIA DE INCAPACIDADE LABORATIVA. A PARTE AUTORA CONTINUA EXERCENDO SUAS ATIVIDADES"
+  },
+  "TJSC-321721741424250818058208814825": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O segurado ganhou a aposentadoria por invalidez e recorreu para receber desde mais cedo. Ganhou em parte: como não houve antes auxílio-doença pelo mesmo motivo, vale a data em que o INSS foi chamado ao processo (Súmula 576).",
+   "trecho": "FIXAÇÃO DO TERMO DE INÍCIO DO BENEFÍCIO NA DATA DE CITAÇÃO DA AUTARQUIA FEDERAL"
+  },
+  "STJ-1467414": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A pessoa tem a aposentadoria por invalidez, mas queria receber desde o fim do auxílio-doença. Perdeu: a incapacidade só foi vista na perícia, e o pagamento ficou desde a data em que o INSS foi chamado ao processo.",
+   "trecho": "a invalidez foi detectada apenas na data da perícia, sendo a concessão do benefício retroagida à data da citação"
+  },
+  "TJSC-321725992098627578633408362071": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O segurado recorreu e ganhou: auxílio-doença até a perícia e aposentadoria por invalidez depois dela. O perito falou em incapacidade temporária, mas pesaram o risco de piora e as condições pessoais e sociais. O trabalho agravou a doença, e isso basta.",
+   "trecho": "FATORES SOCIOECONÔMICOS QUE DENOTAM A IMPOSSIBILIDADE DE REABILITAÇÃO OU REENQUADRAMENTO FUNCIONAL"
+  },
+  "STJ-1508627": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O segurado, com incapacidade total mas temporária, queria que o auxílio-doença só acabasse depois da reabilitação para outro trabalho. Perdeu nesse ponto: ela só é obrigatória para quem não pode voltar à atividade de sempre.",
+   "trecho": "tal obrigatoriedade se aplica apenas aos segurados que não possam se recuperar para sua atividade habitual, que não é o caso dos autos"
+  },
+  "TJSC-321750096961861590500993707212": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A segurada tinha ganhado o auxílio-doença e recorreu para se aposentar por invalidez. Perdeu essa parte: a perícia disse que a incapacidade é só temporária, e as condições pessoais, sozinhas, não bastam.",
+   "trecho": "CONDIÇÕES PESSOAIS QUE, POR SI SÓS, NÃO SÃO CAPAZES DE AUTORIZAR A CONCESSÃO DO BENEFÍCIO VINDICADO"
+  },
+  "STJ-000869572": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O benefício foi restabelecido, e a discussão era desde quando pagar. O STJ manteve o dia seguinte ao corte do auxílio-doença, respeitado o limite de cinco anos de atrasados. A ementa não diz quem recorreu.",
+   "trecho": "fixar o termo inicial do benefício no dia seguinte ao da cessação do auxílio-doença"
+  },
+  "TJSC-321671191499653220519848987902": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A segurada recorreu e ganhou uma parte. Não vai para a reabilitação, porque a perícia prevê melhora em 10 meses. Mas o INSS só pode cortar o auxílio-doença depois de uma nova perícia.",
+   "trecho": "NECESSIDADE DE SUBMETER A SEGURADA A NOVA PERÍCIA ADMINISTRATIVA APÓS O PRAZO MÍNIMO FIXADO, SOB PENA DE INDEVIDA ALTA PROGRAMADA"
+  },
+  "STJ-1523637": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Novo pedido no caso de quem queria a aposentadoria por invalidez desde o fim do auxílio-doença, em 2005. O STJ não viu falha na decisão anterior e não mudou nada: não ficou provado que a incapacidade já existia naquela época.",
+   "trecho": "cuja aplicação pressupõe a comprovação de que a invalidez persistia à época do cancelamento do benefício anterior"
+  },
+  "TJSC-321691155063129014362437447902": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O INSS recorreu e perdeu. A perícia viu incapacidade total só para a profissão de faxineira e parcial para outras. Mesmo assim, a aposentadoria por invalidez ficou, por causa da baixa escolaridade e da vida toda em trabalho braçal.",
+   "trecho": "CONDIÇÕES PESSOAIS E SOCIAIS QUE JUSTIFICAM A APOSENTAÇÃO"
+  },
+  "STJ-000838019": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Não é sobre auxílio-doença. Trata da pensão especial de ex-combatente para filha inválida, que pode ser recebida junto com a aposentadoria por invalidez do INSS, porque os motivos são diferentes. A ementa não diz quem recorreu.",
+   "trecho": "é possível a acumulação de pensão especial de ex-combatente com benefícios previdenciários, desde que não possuam o mesmo fato gerador"
+  },
+  "TJSC-321722377250757899994357198546": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A segurada queria a aposentadoria por invalidez e ganhou só uma parte. Fica com o auxílio-doença, porque pode melhorar com tratamento, é jovem e tem curso superior. O INSS deve avaliar se cabe reabilitação para outro trabalho.",
+   "trecho": "Apenas razões muito concretas, que permitam concluir por uma fática proscrição do mercado de trabalho"
+  },
+  "STJ-000801535": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O segurado pedia auxílio-doença, auxílio-acidente ou aposentadoria por invalidez e perdeu. Para o tribunal local, ter uma doença não é o mesmo que estar incapaz, e a perícia não provou incapacidade. O STJ não reexaminou as provas.",
+   "trecho": "considerando que a presença de uma doença não é necessariamente sinônimo de incapacidade, bem como observada a prova pericial produzida, não restou comprovada a incapacidade laboral"
+  },
+  "TJSC-321723755110488032759082247238": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O INSS recorreu e se livrou da multa por ter cortado o auxílio-doença. Antes do corte, o tribunal já tinha trocado o auxílio por aposentadoria por invalidez, e bastava a segurada pedir o cumprimento dessa decisão.",
+   "trecho": "o auxílio-doença estava de pleno direito superado pela aposentadoria deferida pelo Tribunal de Justiça"
+  },
+  "STJ-1100698": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A segurada perdeu a aposentadoria por invalidez e também o auxílio-doença, porque o tribunal local não viu prova de incapacidade, nem permanente nem temporária. O STJ não reexaminou as provas.",
+   "trecho": "não terem sido preenchidos os requisitos para a concessão de quaisquer dos benefícios previdenciários, uma vez não comprovada a incapacidade laborativa"
+  },
+  "TJSC-321682434216915312839469656606": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A segurada recorreu e ganhou a aposentadoria por invalidez. Além da saúde, pesaram a idade, o pouco estudo e décadas de trabalho braçal na agricultura: a chance real de conseguir outro trabalho era remota.",
+   "trecho": "as condições pessoais (como idade, escolaridade e experiência) tornam inverossímil efetiva nova posição"
+  },
+  "STJ-000836154": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O segurado queria receber desde o fim do primeiro auxílio-doença, em 2013. Perdeu, porque só entrou com a ação em 2018, mais de 5 anos depois. O pagamento conta do dia seguinte ao fim do último auxílio.",
+   "trecho": "a revisão do ato administrativo que indeferiu ou cessou o benefício previdenciário está sujeita à prescrição quinquenal"
+  },
+  "TJSC-321700168701151301705617621645": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A segurada tinha perdido, recorreu e ganhou a volta do auxílio-doença. O perito viu incapacidade, mas disse que a doença tem várias causas. A dúvida sobre a ligação com o trabalho foi resolvida a favor dela.",
+   "trecho": "ANÁLISE CONJUNTA DOS DEMAIS ELEMENTOS PROBATÓRIOS QUE ENSEJAM DÚVIDA RAZOÁVEL. APLICAÇÃO DO PRINCÍPIO IN DUBIO PRO MISERO"
+  },
+  "STJ-000841693": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O segurado pedia auxílio-doença ou aposentadoria por invalidez e perdeu. O tribunal local concluiu que ele consegue fazer o trabalho de sempre, e o STJ não reexaminou as provas.",
+   "trecho": "a parte demandante não se encontra incapacitada para o exercício das suas atividades laborais habituais, o que afasta o direito à concessão de auxílio-doença ou de aposentadoria por invalidez"
+  },
+  "TJSC-321702932299741200795445419193": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram e perderam. O trabalhador fica com o auxílio-doença até estar apto para uma profissão que o sustente. A aposentadoria foi negada por ser cedo: ainda há chance de reabilitação para outro trabalho.",
+   "trecho": "BENESSE DEVIDA ATÉ QUE O TRABALHADOR ESTEJA APTO À PROFISSÃO QUE ASSEGURE SEU SUSTENTO"
+  },
+  "STJ-000810172": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Ação para voltar a receber auxílio-doença ou aposentadoria por invalidez. O STJ não analisou o caso, por falhas do recurso, e disse que o juiz pode recusar nova perícia se já tiver provas suficientes. A ementa não diz quem recorreu nem quem ganhou.",
+   "trecho": "compete ao magistrado, como destinatário final da prova, avaliar a pertinência das diligências que as partes pretendem realizar"
+  },
+  "TJSC-321742822946526719618337392979": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O INSS cortou, depois de perícia própria, um auxílio-doença dado em outro processo. A segurada recorreu e ganhou de volta: a perícia do juiz mostrou que a incapacidade continuava desde o corte.",
+   "trecho": "LAUDO JUDICIAL, CONTUDO, QUE CONCLUIU QUE A INCAPACIDADE TOTAL E TEMPORÁRIA, PERSISTE DESDE A DATA DE CESSAÇÃO DO BENEFÍCIO"
+  },
+  "TJSC-321701709716398130207685128879": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O INSS recorreu e só conseguiu um limite para a multa. A aposentadoria por invalidez ficou. O perito disse que a doença não veio do trabalho, mas as normas presumem essa ligação na atividade dele, e a dúvida favoreceu o segurado.",
+   "trecho": "a qual desfruta de nexo presumido, nos termos da Lista C, do Anexo II do Decreto n. 3.048/1999"
+  },
+  "TJSC-321683041665368533311009573792": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O INSS recorreu e ganhou uma parte: o auxílio-doença não fica preso à conclusão da reabilitação. Mas segue sendo pago até o INSS avaliar se cabe reabilitação ou outro benefício, porque há incapacidade total para o trabalho de sempre.",
+   "trecho": "IMPOSSIBILIDADE DE CONDICIONAR A CESSAÇÃO DO BENEFÍCIO À REABILITAÇÃO"
+  },
+  "TJSC-321695768607942733244309882517": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A segurada recebia auxílio-doença havia quase 14 anos, recorreu e ganhou a aposentadoria por invalidez. Pesaram também a idade, o pouco estudo e a experiência só em serviços simples.",
+   "trecho": "mesmo hipoteticamente podendo haver trabalho, mediante realocação, isso se torna uma quimera"
+  },
+  "TJSC-321700231930608463673546324272": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O segurado queria trocar o auxílio-doença por aposentadoria. Não conseguiu, porque a perícia viu chance de cura, apesar da idade e do pouco estudo. Ganhou só a mudança para auxílio por doença ligada ao trabalho, que agravou o quadro.",
+   "trecho": "o perito judicial atestou a possibilidade de cura e reversão do quadro de saúde; logo, a conversão do auxílio-doença em aposentadoria por invalidez, neste momento, afigura-se prematura"
+  },
+  "TJSC-321730742888839168651993628250": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O segurado recorreu e ganhou o auxílio-doença desde o corte, e não só desde que parou de trabalhar. Ele tinha voltado ao trabalho por necessidade, e isso não tirou o direito. O fim do benefício depende de nova perícia do INSS.",
+   "trecho": "CESSAÇÃO INDEVIDA DO BENEFÍCIO. RETORNO AO TRABALHO POR NECESSIDADE ALIMENTAR. TEMA 1013 STJ"
+  },
+  "TJSC-321681936619027337083858812752": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram. O INSS queria cortar o auxílio-doença sem perícia e perdeu. A segurada não conseguiu a aposentadoria, porque a incapacidade é temporária, mas garantiu que o corte só venha depois de perícia.",
+   "trecho": "NECESSIDADE DE PERÍCIA ADMINISTRATIVA OU JUDICIAL PARA EVENTUAL CESSAÇÃO"
+  },
+  "TJSC-321683041665368533311082853220": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O INSS recorreu e ganhou só uma parte: não é obrigado a pôr o segurado na reabilitação. O auxílio-doença ficou, porque a incapacidade parcial, somada às condições pessoais, justifica o pagamento até uma nova avaliação.",
+   "trecho": "INCAPACIDADE PARCIAL, ALIADA ÀS CONDIÇÕES PESSOAIS DO AUTOR, QUE RECOMENDAM A CONCESSÃO DE AUXÍLIO-DOENÇA ACIDENTÁRIO"
+  },
+  "TJSC-321684876072022994252067097445": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A segurada recebia auxílio-doença havia quase 15 anos, recorreu e ganhou a aposentadoria por invalidez. Além da saúde, contaram a idade, o pouco estudo e a experiência só em serviços simples.",
+   "trecho": "A questão não será apenas médica, medindo objetivamente a limitação física, mas tipicamente previdenciária"
+  },
+  "TJSC-321697219769617688656859039787": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A segurada tinha perdido, recorreu e ganhou a volta do auxílio-doença desde o corte. A perícia viu incapacidade temporária. O prazo previsto de melhora já passou, mas o INSS precisa fazer nova perícia antes de cortar.",
+   "trecho": "ainda que estimado prazo de convalescença, a interrupção do benefício deve ser precedida de perícia administrativa"
+  },
+  "STJ-1482383": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O segurado ganhou o auxílio-doença, mas queria receber desde o pedido ao INSS. O tribunal local fixou a data em que a perícia disse que a incapacidade começou, e o STJ não reexaminou essa conclusão.",
+   "trecho": "a sentença foi reformada para fixar a data de início do benefício na data de início da incapacidade estabelecida pela perícia judicial"
+  },
+  "STJ-1479527": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O segurado tinha ganhado a aposentadoria por invalidez, mas o tribunal local reverteu: a doença era degenerativa e não vinha do trabalho. O STJ não reexaminou as provas, e a negativa ficou.",
+   "trecho": "a sentença foi reformada, julgando-se improcedente a demanda diante da ausência de nexo causal"
+  },
+  "STJ-1456561": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Não decidiu sobre o benefício, só qual Justiça julga o caso. Como o processo já foi tratado como acidente de trabalho, inclusive na sentença, ele fica na Justiça Estadual.",
+   "trecho": "Reconhecida a natureza acidentária da lide nas instâncias ordinárias, e afastada a possibilidade de reexame dessa conclusão na via eleita, impõe-se a fixação da competência da Justiça Estadual"
+  },
+  "STJ-1447225": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador pedia a volta do auxílio-doença com reabilitação, auxílio-acidente ou aposentadoria por invalidez, e perdeu nas duas decisões anteriores. O STJ não analisou o caso, porque o recurso não atacou bem os motivos da recusa.",
+   "trecho": "Na sentença o pedido foi julgado improcedente. No Tribunal a quo, a sentença foi mantida"
+  },
+  "STJ-942579": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador tem incapacidade total e permanente, mas perdeu. A perícia só pôde confirmar a incapacidade em 2017, quando ele já não era segurado do INSS: o último emprego tinha acabado em 2012. O STJ não reexaminou as provas.",
+   "trecho": "haja vista a ausência da qualidade de segurado da Previdência Social no termo inicial da incapacidade laboral apurada pelo perito médico judicial"
+  }
+ },
+ "resumo": {
+  "frase": "É preciso provar, em geral com perícia, que a pessoa não consegue trabalhar; ter a doença não basta. Se a incapacidade pode passar, o benefício é o auxílio-doença; a aposentadoria por invalidez fica para quem não tem chance real de voltar a trabalhar.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Sem incapacidade provada, não há benefício",
+    "texto": "Ter uma doença não é o mesmo que estar incapaz de trabalhar [STJ-000801535]. Nos casos lidos, o pedido foi negado quando a perícia ou as outras provas não mostraram incapacidade [STJ-1484404] [STJ-000841693] [STJ-1100698]. O STJ não refaz essa análise, como diz o Tema 1246 [STJ-1482383]. Também é preciso ser segurado do INSS quando a incapacidade começa: um trabalhador perdeu porque ela só foi confirmada anos depois do último emprego [STJ-942579]."
+   },
+   {
+    "titulo": "Quando vira aposentadoria",
+    "texto": "Se a perícia vê chance de melhora, fica o auxílio-doença [TJSC-321750096961861590500993707212] [TJSC-321681936619027337083858812752], e isso valeu até para quem já tinha mais idade e pouco estudo [TJSC-321700231930608463673546324272]. Se a volta ao trabalho é muito improvável, o TJSC soma à saúde a idade, a escolaridade e a profissão, e assim deu ou manteve a aposentadoria a quem só tinha feito trabalho braçal ou simples [TJSC-321682434216915312839469656606] [TJSC-321695768607942733244309882517] [TJSC-321691155063129014362437447902]. Em um caso de 2024, ela veio mesmo com o perito falando em incapacidade temporária [TJSC-321725992098627578633408362071]. Já uma segurada jovem e com curso superior ficou só com o auxílio [TJSC-321722377250757899994357198546]."
+   },
+   {
+    "titulo": "Data marcada para acabar",
+    "texto": "O STF decidiu, no Tema 1196, que a lei pode prever um prazo estimado para o fim do auxílio-doença. Em decisões de 2022 a 2024, o TJSC exigia nova perícia do INSS antes do corte [TJSC-321671191499653220519848987902] [TJSC-321697219769617688656859039787] [TJSC-321730742888839168651993628250]. Em março de 2026, o STJ devolveu um processo sobre esse corte automático para o tribunal local seguir a decisão do STF [STJ-952743]. Para benefício dado por decisão definitiva da Justiça, o Tema 1157, de maio de 2026, permite o corte pelo INSS sem nova ação, mas com perícia; e quem for cortado ainda pode provar em juízo que segue incapaz, como em um caso do TJSC [TJSC-321742822946526719618337392979]."
+   },
+   {
+    "titulo": "Reabilitação para outro trabalho",
+    "texto": "A reabilitação é para quem não pode mais voltar à atividade de sempre, e o auxílio é pago até ela terminar. Quem pode se recuperar para o mesmo trabalho não pode exigir isso, disse o STJ em outubro de 2026 [STJ-1508627]. No TJSC houve diferença: uma câmara manteve o auxílio até o trabalhador estar apto para outra profissão [TJSC-321702932299741200795445419193], e outra deixou o INSS avaliar se a reabilitação cabe, com o auxílio pago até essa avaliação [TJSC-321683041665368533311009573792] [TJSC-321683041665368533311082853220]."
+   },
+   {
+    "titulo": "Desde quando recebe",
+    "texto": "Em regra, desde o dia seguinte ao corte do auxílio-doença ou desde o pedido ao INSS; sem nenhum dos dois, desde a citação, que é quando o INSS é chamado ao processo (Súmula 576 e Tema 626) [STJ-000869572] [TJSC-321721741424250818058208814825]. Se a prova só mostra incapacidade mais tarde, a data também pode ser outra [STJ-1467414] [STJ-1482383]. Quem demora mais de 5 anos para contestar um corte não recebe desde aquela data [STJ-000836154]. Quem teve o benefício negado e trabalhou por necessidade enquanto esperava não perde os atrasados (Tema 1013) [TJSC-321730742888839168651993628250]."
+   },
+   {
+    "titulo": "Doença ligada ao trabalho",
+    "texto": "Nos processos por acidente ou doença do trabalho, é preciso haver ligação com o serviço. No TJSC, basta que o trabalho tenha agravado a doença [TJSC-321725992098627578633408362071] [TJSC-321700231930608463673546324272], e a dúvida sobre essa ligação favoreceu o segurado [TJSC-321700168701151301705617621645] [TJSC-321701709716398130207685128879]. Mas em setembro de 2026 o STJ deixou valer uma decisão que tirou a aposentadoria porque a doença era degenerativa e não vinha do trabalho [STJ-1479527]."
+   }
+  ],
+  "favor": [
+   "TJSC-321682434216915312839469656606",
+   "TJSC-321691155063129014362437447902",
+   "TJSC-321742822946526719618337392979",
+   "TJSC-321730742888839168651993628250",
+   "TJSC-321697219769617688656859039787",
+   "STJ-000869572"
+  ],
+  "contra": [
+   "STJ-1484404",
+   "STJ-000841693",
+   "STJ-000801535",
+   "STJ-942579",
+   "STJ-1479527"
+  ],
+  "tribunais": {
+   "STJ": "Sem prova de que a pessoa não consegue trabalhar, o pedido é negado, e o STJ não refaz essa análise [STJ-000841693] [STJ-1482383]. O pagamento conta do dia seguinte ao corte do auxílio-doença ou do pedido ao INSS; sem os dois, de quando o INSS é chamado ao processo [STJ-000869572]. O auxílio só dura até a reabilitação, o preparo para outro trabalho, se a pessoa não puder voltar à atividade de sempre [STJ-1508627].",
+   "TJSC": "Nos casos lidos, deu aposentadoria quando a idade, o pouco estudo e a vida em trabalho braçal, somados à saúde, tornavam improvável voltar a trabalhar [TJSC-321682434216915312839469656606]. Com incapacidade temporária, manteve só o auxílio-doença em 2025 [TJSC-321750096961861590500993707212], mas deu a aposentadoria em um caso de 2024, pelo risco de piora e pelas condições pessoais [TJSC-321725992098627578633408362071]. Em 2022, negou a reabilitação a quem podia se recuperar, mas exigiu nova perícia do INSS antes do corte [TJSC-321671191499653220519848987902].",
+   "relacao": "igual",
+   "comparacao": "Os dois contam o início do pagamento do mesmo jeito e não dão reabilitação a quem pode voltar ao mesmo trabalho; já dizer se a pessoa está incapaz fica com o TJSC, porque o STJ não refaz a perícia. A nova perícia antes do corte, que o TJSC exigiu de 2022 a 2024, agora depende do que o STF decidiu no Tema 1196."
+  }
+ },
+ "retrato": {
+  "ate": "2026-11-19",
+  "total": 782,
+  "placar": {
+   "aceitou": 209,
+   "em_parte": 135,
+   "negou": 354,
+   "outro": 42,
+   "nao_identificado": 29,
+   "nao_conheceu": 13
+  },
+  "precedentes": {
+   "Tema 1125 do STF (repercussão geral)": "com tese",
+   "Tema 1196 do STF (repercussão geral)": "com tese",
+   "Tema 1300 do STF (repercussão geral)": "com tese",
+   "Súmula 278": "vigente",
+   "Súmula 456": "vigente",
+   "Súmula 557": "vigente",
+   "Súmula 576": "vigente",
+   "Tema 186": "com tese (2010-04-28)",
+   "Tema 187": "com tese (2010-04-28)",
+   "Tema 188": "com tese (2010-04-28)",
+   "Tema 189": "com tese (2010-04-28)",
+   "Tema 556": "com tese (2012-08-22)",
+   "Tema 626": "com tese (2014-02-26)",
+   "Tema 704": "com tese (2013-12-11)",
+   "Tema 862": "com tese (2021-06-09)",
+   "Tema 998": "com tese (2019-06-26)",
+   "Tema 1013": "com tese (2020-06-24)",
+   "Tema 1157": "com tese (2026-05-07)",
+   "Tema 1246": "com tese (2024-11-13)",
+   "Tema 1342": "com tese (2025-08-13)"
+  }
+ }
+}

@@ -240,6 +240,18 @@
    "lado": "neutro",
    "nota": "O comprador posterior tinha tomado o lugar do antigo dono na cobrança. O STJ devolveu o caso para o tribunal rever isso pelo Tema 1004: o direito à indenização fica com quem era dono na época da ocupação.",
    "trecho": "A legitimidade para pleitear indenização por intervenção ou esbulho administrativos remanesce com o titular do domínio à época da restrição"
+  },
+  "TJSC-321732200695790272036975422293": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O dono de um terreno dentro do Parque Estadual do Acaraí recorreu e perdeu: o Estado não tomou posse da área, e a mata já não podia ser explorada antes do parque.",
+   "trecho": "AUSÊNCIA DE EFETIVO APOSSAMENTO DO IMÓVEL PELO ENTE PÚBLICO ESTADUAL"
+  },
+  "TJSC-321729599225259823734059559605": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Mandou o Estado indenizar o dono de um terreno dentro do Parque da Serra do Tabuleiro, porque o parque esgota o uso da propriedade. A ementa não diz quem recorreu.",
+   "trecho": "IMÓVEL INSERIDO NA UNIDADE DE CONSERVAÇÃO DE PROTEÇÃO INTEGRAL. ESGOTAMENTO DA PROPRIEDADE. DEVER DE INDENIZAR"
   }
  },
  "resumo": {
@@ -286,7 +298,13 @@
    "STJ-000880891",
    "TJSC-321724791759779779907917733313",
    "TJSC-321677773723790971918635569184"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Só há indenização se o governo ocupou de fato a área: decreto, sozinho, não basta [STJ-1472197]. A faixa vizinha à rodovia, onde só é proibido construir, em regra não dá direito [STJ-000877837]. Já a criação de um parque estadual conta como desapropriação [STJ-1519884]. O prazo para pedir é de 10 anos, e não de 5 [STJ-942684], e não começa na data do decreto [STJ-000869041].",
+   "TJSC": "Nega quando a estrada só aumentou no papel, sem tomar área nova [TJSC-321755719894628404941058299257], e paga só pela parte tomada pela obra [TJSC-321720119097312607400226074482]. Em terreno dentro de parque estadual, as câmaras se dividiram no fim de 2024: a Quinta negou, por falta de posse do Estado [TJSC-321732200695790272036975422293]; a Segunda mandou indenizar [TJSC-321729599225259823734059559605].",
+   "relacao": "parte",
+   "comparacao": "Como regra, os dois só mandam pagar se a área foi mesmo tomada. A diferença está no parque estadual: em novembro de 2026, o STJ disse que criar o parque já é desapropriar, em um caso contra Santa Catarina. No TJSC, em 2024, uma câmara pensava igual e outra exigia que o Estado tivesse tomado posse."
+  }
  },
  "retrato": {
   "ate": "2026-11-19",

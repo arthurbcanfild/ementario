@@ -33,6 +33,23 @@ for (const slug of process.argv.slice(2)) {
     for (const v of valores(p.texto)) if (!ids.some((id) => porId.get(id) && temValor(v, porId.get(id).ementa))) erros.push(`${p.titulo}: valor ${v} não está nos citados`);
     oficial(p.texto, p.titulo, ids.map((id) => porId.get(id)?.ementa ?? ""));
   }
+  // comparação entre tribunais: cada texto só pode citar acórdão lido do próprio tribunal
+  if (R.tribunais) {
+    const { relacao, comparacao, ...textos } = R.tribunais, todos = [], conta = (t) => Object.keys(n.notas).filter((u) => u.startsWith(`${t}-`)).length;
+    if (![null, "igual", "parte", "diferente"].includes(relacao)) erros.push(`tribunais: relação inválida (${relacao})`);
+    if (Object.keys(textos).length < 2) erros.push("tribunais: precisa de pelo menos dois");
+    for (const [t, texto] of Object.entries(textos)) {
+      const ids = [...texto.matchAll(CITA)].map((m) => m[1]), tam = texto.replace(CITA, "").length; todos.push(...ids);
+      if (conta(t) < 5) erros.push(`tribunais: só ${conta(t)} acórdãos lidos do ${t}`);
+      if (!ids.length) erros.push(`tribunais ${t}: sem citação`); if (tam > 480) erros.push(`tribunais ${t}: texto longo (${tam})`);
+      for (const id of ids) if (!n.notas[id] || !id.startsWith(`${t}-`)) erros.push(`tribunais ${t}: ${id} não é acórdão lido do ${t}`);
+      for (const v of valores(texto)) if (!ids.some((id) => porId.get(id) && temValor(v, porId.get(id).ementa))) erros.push(`tribunais ${t}: valor ${v} não está nos citados`);
+      oficial(texto, `tribunais ${t}`, ids.map((id) => porId.get(id)?.ementa ?? ""));
+    }
+    if (!comparacao || comparacao.length > 340 || comparacao.match(CITA)) erros.push(`tribunais: comparação vazia, longa (${comparacao?.length}) ou com citação`);
+    for (const v of valores(comparacao ?? "")) if (!todos.some((id) => porId.get(id) && temValor(v, porId.get(id).ementa))) erros.push(`tribunais: valor ${v} da comparação não está nos citados`);
+    oficial(comparacao ?? "", "tribunais", todos.map((id) => porId.get(id)?.ementa ?? ""));
+  }
   oficial(R.frase, "frase"); for (const l of ["favor", "contra"]) for (const id of R[l]) if (n.notas[id]?.lado !== l) erros.push(`${id}: listado como ${l}, mas a nota diz ${n.notas[id]?.lado}`);
   if (erros.length) { ruim++; console.log(`${slug}: ${erros.length} problema(s)\n  ` + erros.join("\n  ")); }
   else {

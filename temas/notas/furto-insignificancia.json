@@ -360,23 +360,107 @@
    "lado": "contra",
    "nota": "A defesa perdeu: várias condenações, crime durante o cumprimento de pena e tentativa anterior no mesmo estabelecimento.",
    "trecho": "A mera restituição do bem furtado não autoriza, por si só, a incidência do princípio da insignificância"
+  },
+  "TJSC-321715119715983786363343957672": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu e o processo vai continuar. O bem valia R$ 203,00, que a câmara não considerou irrisório. O acusado já tinha condenação por tentativa de furto e respondia a outras cinco ações por furto.",
+   "trecho": "o valor de R$ 203,00 da res furtiva, não pode ser considerado irrisório, somado ao fato do recorrido ser costumaz na prática delitiva"
+  },
+  "TJSC-321725540377448284436025715733": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu o fim da ação penal e perdeu. O acusado era primário, mas respondia a seis processos, cinco deles por crimes contra o patrimônio. O histórico e o objeto furtado pesaram contra ele.",
+   "trecho": "CONTUMÁCIA DELITIVA E OBJETO DO FURTO QUE NÃO PERMITEM O TRANCAMENTO DA AÇÃO PENAL"
+  },
+  "TJSC-321719338550431933265953943814": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O réu recorreu da condenação e perdeu. O furto foi cometido com abuso de confiança. Para a câmara, isso impede a insignificância, seja qual for o valor dos objetos e mesmo que tenham sido devolvidos.",
+   "trecho": "Não incide o princípio da insignificância se o furto é cometido mediante abuso de confiança, independentemente do valor dos objetos subtraídos ou de suas restituições à vítima"
+  },
+  "TJSC-321693954345218147573993462478": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu e a denúncia foi aceita. O acusado respondia a outros processos, sobretudo por crimes contra o patrimônio. Para a câmara, o risco de repetição impede a insignificância.",
+   "trecho": "por responder a outros processos, possa estar reiterando na prática de condutas criminosas, especialmente contra o patrimônio"
+  },
+  "TJSC-321755808732380226579901815524": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu da absolvição e ganhou. O bem valia mais de 10% do salário mínimo da época e foi furtado dentro da casa da vítima, o que a câmara considerou mais grave.",
+   "trecho": "VALOR DA RES FURTIVA QUE ULTRAPASSA 10% DO SALÁRIO MÍNIMO VIGENTE À ÉPOCA DOS FATOS"
+  },
+  "TJSC-321693588342207620276211383384": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu e a denúncia foi aceita. O acusado tinha condenações por furto, respondia a nove ações penais e estava preso. Para a câmara, isso impede a insignificância.",
+   "trecho": "MULTIRREINCIDÊNCIA E MAUS ANTECEDENTES QUE IMPEDEM A APLICAÇÃO DO PRINCÍPIO DA INSIGNIFICÂNCIA"
+  },
+  "TJSC-321700858169724260247909655298": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu da absolvição e conseguiu a condenação. O motivo foi o histórico do réu, com prática repetida de crimes. O texto publicado não diz o que foi furtado nem o valor.",
+   "trecho": "HABITUALIDADE DELITIVA DEVIDAMENTE COMPROVADA"
+  },
+  "TJSC-321750961842266856741662098266": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público recorreu e perdeu: a absolvição foi mantida. O bem valia menos de 10% do salário mínimo, e a única condenação anterior era por outro tipo de crime, encerrada havia sete anos.",
+   "trecho": "REINCIDÊNCIA POR DELITO DIVERSO, COM CONDENAÇÃO TRANSITADA EM JULGADO HÁ SETE ANOS"
+  },
+  "TJSC-321713285764873188061875057873": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu e a denúncia foi aceita. A acusada estava envolvida em outros crimes contra o patrimônio. A câmara também disse que câmeras e vigilância na loja não tornam o furto impossível.",
+   "trecho": "RECORRIDA ENVOLVIDA NA PRÁTICA DE OUTROS DELITOS CONTRA O PATRIMÔNIO. PROBABILIDADE DE REITERAÇÃO CRIMINOSA"
+  },
+  "TJSC-321691779609422514025955278751": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu da absolvição e ganhou: o processo vai continuar. Pesaram o valor do bem, a reincidência e o histórico criminal. O texto publicado não diz qual era o valor.",
+   "trecho": "VALOR DA RES FURTIVA, REINCIDÊNCIA E HISTÓRICO CRIMINAL DO DENUNCIADO QUE EVIDENCIAM A MAIOR REPROVABILIDADE DA CONDUTA"
+  },
+  "TJSC-321688568431654490259237336305": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu da absolvição e ganhou: o processo vai continuar. O acusado era reincidente, e o bem valia mais de 10% do salário mínimo da época.",
+   "trecho": "SUBTRAÇÃO DE VALOR SUPERIOR A 10% DO SALÁRIO MÍNIMO VIGENTE À ÉPOCA DOS FATOS"
+  },
+  "TJSC-321696542140554926085344306327": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu e a denúncia foi aceita. Era tentativa de furto por mais de uma pessoa, e os bens valiam mais de 10% do salário mínimo.",
+   "trecho": "VALOR DA RES FURTIVA SUPERIOR A 10% DO SALÁRIO MÍNIMO. CONCURSO DE PESSOAS"
+  },
+  "TJSC-inf0005251092018824003920261030": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público recorreu e perdeu: a absolvição foi mantida. Eram hortaliças de valor muito baixo. A escalada, a ajuda de outra pessoa e o furto à noite não bastaram, no caso concreto, para afastar a insignificância.",
+   "trecho": "As qualificadoras narradas na denúncia não impedem, por si sós, o reconhecimento da insignificância"
+  },
+  "TJSC-321759782997718700916688024130": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu a insignificância em uma tentativa de furto e perdeu. O bem valia mais de 10% do salário mínimo da época, e a condenação foi mantida.",
+   "trecho": "VALOR DA RES FURTIVA SUPERIOR A 10% (DEZ POR CENTO) DO SALÁRIO MÍNIMO VIGENTE À ÉPOCA DOS FATOS"
   }
  },
  "resumo": {
-  "frase": "Em regra, o STJ não aplica a insignificância quando o réu tem histórico de crimes, quando o furto é qualificado ou quando o bem vale mais de 10% do salário mínimo. Há exceções, muitas delas para comida ou objetos de valor muito baixo.",
+  "frase": "Em regra, o STJ e o TJSC não aplicam a insignificância quando o réu tem histórico de crimes, quando o furto é qualificado ou quando o bem vale mais de 10% do salário mínimo. Há exceções, muitas delas para comida ou objetos de valor muito baixo.",
   "conclusivo": true,
   "pontos": [
    {
     "titulo": "Réu reincidente ou com outros processos",
-    "texto": "É o motivo que mais aparece para negar. Vale mesmo quando o objeto custa pouco, como no caso de R$ 50,00 em que havia três condenações por furto [STJ-000914905] ou um hidratante de R$ 74,00 [STJ-000894427]. Mas não é uma trava absoluta: já se aplicou a insignificância a pessoas com outras condenações, em furtos de R$ 26,92 em chocolate [STJ-000814675] e de R$ 76,42 em carne, caso em que a ação penal foi encerrada [STJ-000912619]."
+    "texto": "É o motivo que mais aparece para negar. Vale mesmo quando o objeto custa pouco, como no caso de R$ 50,00 em que havia três condenações por furto [STJ-000914905] ou um hidratante de R$ 74,00 [STJ-000894427]. Mas não é uma trava absoluta: o STJ já aplicou a insignificância a pessoas com outras condenações, em furtos de R$ 26,92 em chocolate [STJ-000814675] e de R$ 76,42 em carne, caso em que a ação penal foi encerrada [STJ-000912619]."
    },
    {
     "titulo": "Furto qualificado",
-    "texto": "Arrombar, escalar, usar fraude ou agir com outra pessoa costuma afastar a insignificância [STJ-000893493] [STJ-000900360] [STJ-000920793] [STJ-000920767]. Há exceções quando a perda é quase nenhuma, como cerca de R$ 20,00 [STJ-000824756] ou uma tentativa em que o réu saiu sem levar nada [STJ-000838919]. A Quinta Turma já absolveu até no furto, com arrombamento, de um botijão de gás de R$ 280,00 [STJ-000892695]."
+    "texto": "Arrombar, escalar, usar fraude ou agir com outra pessoa costuma afastar a insignificância [STJ-000893493] [STJ-000900360] [STJ-000920793] [STJ-000920767]. Há exceções quando a perda é quase nenhuma, como cerca de R$ 20,00 [STJ-000824756] ou uma tentativa em que o réu saiu sem levar nada [STJ-000838919]. A Quinta Turma do STJ já absolveu até no furto, com arrombamento, de um botijão de gás de R$ 280,00 [STJ-000892695]. No TJSC, em outubro de 2026, foi mantida a absolvição no furto de hortaliças de valor muito baixo, mesmo com escalada, à noite e com mais de uma pessoa [TJSC-inf0005251092018824003920261030]."
    },
    {
     "titulo": "Valor do bem",
-    "texto": "A referência usada é 10% do salário mínimo na época do fato. Acima disso, a resposta costuma ser não [STJ-000904288] [STJ-000912778]. Há decisões que aceitaram valor maior por causa das circunstâncias: carne devolvida, com réu primário [STJ-000899891], e itens de higiene devolvidos a um supermercado [STJ-000819677]."
+    "texto": "A referência usada é 10% do salário mínimo na época do fato. Acima disso, a resposta costuma ser não [STJ-000904288] [STJ-000912778]. No STJ, há decisões que aceitaram valor maior por causa das circunstâncias: carne devolvida, com réu primário [STJ-000899891], e itens de higiene devolvidos a um supermercado [STJ-000819677]."
    },
    {
     "titulo": "Devolver o bem",
@@ -384,20 +468,20 @@
    },
    {
     "titulo": "Cabos de energia e de telefone",
-    "texto": "O tribunal costuma negar, porque o furto pode interromper um serviço de que muita gente depende [STJ-1528501] [STJ-000916623]. Em um dos casos, o tribunal disse que isso vale qualquer que seja o valor dos cabos [STJ-1528501]. Mas há absolvições no furto de cabos de cobre [STJ-000894542] e na tentativa de furto de fio de R$ 13,00 [STJ-000899911]."
+    "texto": "O STJ costuma negar, porque o furto pode interromper um serviço de que muita gente depende [STJ-1528501] [STJ-000916623]. Em um dos casos, o tribunal disse que isso vale qualquer que seja o valor dos cabos [STJ-1528501]. Mas há absolvições no furto de cabos de cobre [STJ-000894542] e na tentativa de furto de fio de R$ 13,00 [STJ-000899911]."
    },
    {
     "titulo": "Uma divergência a observar",
-    "texto": "Parte das decisões da Quinta Turma, entre novembro de 2024 e abril de 2025, olha só para o fato e diz que antecedentes não impedem a absolvição [STJ-000892695] [STJ-000894542] [STJ-000906767]. No mesmo período, a mesma turma também decidiu que o histórico de crimes impede [STJ-000893493] [STJ-000900360]. Nos casos lidos de novembro de 2026 que chegaram a analisar o ponto, a resposta foi sempre não [STJ-1524393] [STJ-1525923] [STJ-1525050]."
+    "texto": "Parte das decisões da Quinta Turma do STJ, entre novembro de 2024 e abril de 2025, olha só para o fato e diz que antecedentes não impedem a absolvição [STJ-000892695] [STJ-000894542] [STJ-000906767]. No mesmo período, a mesma turma também decidiu que o histórico de crimes impede [STJ-000893493] [STJ-000900360]. Nos casos do STJ lidos de novembro de 2026 que chegaram a analisar o ponto, a resposta foi sempre não [STJ-1524393] [STJ-1525923] [STJ-1525050]."
    }
   ],
   "favor": [
    "STJ-000905981",
    "STJ-000912619",
    "STJ-000898824",
-   "STJ-000814675",
    "STJ-000824756",
-   "STJ-000892695"
+   "STJ-000892695",
+   "TJSC-inf0005251092018824003920261030"
   ],
   "contra": [
    "STJ-000914905",
@@ -405,8 +489,14 @@
    "STJ-000904288",
    "STJ-1528501",
    "STJ-1524393",
-   "STJ-000920767"
-  ]
+   "TJSC-321715119715983786363343957672"
+  ],
+  "tribunais": {
+   "STJ": "Em regra, nega quando o réu tem histórico de crimes, mesmo que o bem valha R$ 50,00 [STJ-000914905], quando há arrombamento [STJ-000893493] ou quando o valor passa de 10% do salário mínimo [STJ-000904288]. Abre exceções: encerrou a ação pelo furto de uma peça de carne devolvida, com réu reincidente [STJ-000912619], e absolveu num furto qualificado de cerca de R$ 20,00 [STJ-000824756].",
+   "TJSC": "Também nega, em regra, quando há histórico de crimes [TJSC-321693588342207620276211383384] ou quando o valor passa de 10% do salário mínimo [TJSC-321688568431654490259237336305]. Manteve a absolvição quando o bem valia menos que isso e a única condenação era antiga e por outro tipo de crime [TJSC-321750961842266856741662098266], e no furto de hortaliças com escalada [TJSC-inf0005251092018824003920261030].",
+   "relacao": "igual",
+   "comparacao": "Os dois usam a mesma regra e admitem exceções quando o valor é muito baixo. O resultado de um caso ainda pode mudar: em maio de 2025, o STJ reverteu uma decisão do TJSC e encerrou a ação pelo furto de uma peça de carne devolvida, com réu reincidente."
+  }
  },
  "retrato": {
   "ate": "2026-11-26",

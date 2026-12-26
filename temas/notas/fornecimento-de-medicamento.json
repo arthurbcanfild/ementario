@@ -300,6 +300,90 @@
    "lado": "neutro",
    "nota": "O tribunal não aceitou discutir, em conflito de competência, se a União deve participar de uma ação por remédio. Quem decide isso é a Justiça Federal; se ela excluir a União, o processo volta ao juiz estadual.",
    "trecho": "o juízo federal deve restituir os autos ao juízo estadual, sem suscitar conflito, quando excluir o ente federal do processo"
+  },
+  "TJSC-321691676430614844505137338189": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O Estado recorreu para colocar a União no processo e perdeu. Enquanto o STF não terminava de julgar o Tema 1234, a ação por remédio fora do SUS ficava na Justiça escolhida pelo cidadão, sem incluir a União.",
+   "trecho": "DEVEM SER PROCESSADAS E JULGADAS PELO JUÍZO, ESTADUAL OU FEDERAL, AO QUAL FORAM DIRECIONADAS PELO CIDADÃO"
+  },
+  "TJSC-321707321726900249115810112231": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Estado recorreu e perdeu. O remédio já tinha entrado na lista do SUS, mas ainda não estava disponível na rede. Isso não tira o dever de fornecer, e a União não precisava participar do processo.",
+   "trecho": "PENDÊNCIA DE DISPONIBILIDADE NO SISTEMA PÚBLICO. IRRELEVÂNCIA. FÁRMACO PADRONIZADO. DEVER DE FORNECIMENTO."
+  },
+  "TJSC-321742326186109941096146836022": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O paciente pediu um tratamento fora do SUS, com consultas, exames e viagem, recorreu e perdeu. Ele não provou que não podia pagar nem que o SUS não tinha alternativa.",
+   "trecho": "o apelante não comprovou a hipossuficiência financeira nem a inexistência de alternativas de tratamento fornecidas pela rede pública de saúde"
+  },
+  "TJSC-321759861049487174635329263386": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O município queria passar a conta para o Estado e a União. Continuou obrigado a fornecer remédios fora do SUS, porque os entes públicos respondem juntos. O que gastou pode ser cobrado da União depois, por via administrativa.",
+   "trecho": "O acórdão recorrido reconheceu a responsabilidade solidária do Município e ponderou que eventual ressarcimento dos valores deve ocorrer na via administrativa"
+  },
+  "TJSC-321753202295246935927706351219": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A paciente comprou o remédio na farmácia e pediu o dinheiro de volta. Perdeu, porque não pediu autorização ao juiz antes nem provou que o remédio estava em falta na rede pública, como a decisão exigia.",
+   "trecho": "AUSÊNCIA DE PRÉVIA AUTORIZAÇÃO JUDICIAL E INEXISTÊNCIA DE COMPROVAÇÃO DA INDISPONIBILIDADE DO FÁRMACO NA REDE PÚBLICA"
+  },
+  "TJSC-321756832768298147128330290043": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A paciente tinha ganhado remédios fora do SUS, mas a sentença foi anulada. Faltavam o parecer do NatJus e a prova de que a recusa da Conitec foi ilegal. O caso volta para se adequar aos Temas 6 e 1234 do STF, que valem até para ação antiga.",
+   "trecho": "não foi comprovada a ilegalidade do ato de não incorporação pela Conitec nem houve prévia manifestação do NatJus, requisitos indispensáveis conforme a jurisprudência vinculante do STF"
+  },
+  "TJSC-321759266981517565963529387658": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A paciente pediu com urgência um remédio fora do SUS e perdeu. Não havia prova de que os tratamentos oferecidos pelo SUS não serviam para ela, como exigem os Temas 6 e 1234 do STF.",
+   "trecho": "AUSÊNCIA DE PROVA DE QUE OS TRATAMENTOS FORNECIDOS PELO SUS NÃO SÃO HÁBEIS PARA TRATAR DA PACIENTE"
+  },
+  "TJSC-321684279376444763109708736590": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O Estado queria incluir a União e levar o processo para a Justiça Federal, e perdeu. O STF tinha mandado que a Justiça estadual não enviasse esses casos enquanto o Tema 1234 não fosse julgado.",
+   "trecho": "PARA QUE A JUSTIÇA ESTADUAL SE ABSTENHA DE REMETER OS PROCESSSOS À JUSTIÇA FEDERAL"
+  },
+  "TJSC-321710958921176270587238810095": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O juiz tinha negado o pedido urgente, dizendo que o remédio era responsabilidade só do Ministério da Saúde. Quem pediu recorreu e ganhou, porque União, estados e municípios respondem juntos.",
+   "trecho": "OBRIGAÇÃO SOLIDÁRIA DOS ENTES PÚBLICOS QUE NÃO É PASSÍVEL DE QUETIONAMENTO"
+  },
+  "TJSC-321711485965803855232352294391": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem pediu remédios fora do SUS já tinha ganhado, com base nos documentos médicos. O Estado recorreu e só conseguiu incluir uma condição, a contracautela a cada seis meses, usada para confirmar que o paciente ainda precisa do remédio.",
+   "trecho": "PARA FAZER CONSTAR NO ACÓRDÃO EMBARGADO A FIXAÇÃO DA CONTRACAUTELA SEMESTRAL"
+  },
+  "TJSC-321715799436882971225460229092": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O Estado recorreu de uma ordem urgente para fornecer remédio fora do SUS. Queria incluir a União e trocar a multa diária pelo bloqueio de dinheiro. Ganhou em parte, mas a ementa não diz em qual dos pontos.",
+   "trecho": "PARA A INCLUSÃO DA UNIÃO NO POLO PASSIVO DA LIDE E PARA A SUBSTITUIÇÃO DA MULTA PELA MEDIDA DE SEQUESTRO"
+  },
+  "TJSC-321759874167260430886192542062": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O município continuou obrigado a fornecer um remédio fora do SUS, porque não era de alto custo e a ação era antiga. Ganhou o direito de pedir à União, por via administrativa, a devolução de 65% do que gastar.",
+   "trecho": "O Município pode ser responsabilizado diretamente pelo fornecimento de medicamento não incorporado ao SUS, quando este não for classificado como de alto custo"
+  },
+  "TJSC-321759852076839866906149658346": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O Estado recorreu e perdeu. A paciente provou que não podia pagar e que o remédio, fora do SUS, era indispensável, dentro dos Temas 6 e 1234 do STF. A Defensoria Pública também recorreu e ganhou honorários de R$ 1.300,00.",
+   "trecho": "Demonstrada a hipossuficiência da autora e a imprescindibilidade do medicamento por ela requerido, ainda que não padronizado"
+  },
+  "TJSC-321759242427667377542400170873": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O município recorreu para que só o Estado fornecesse o remédio e perdeu nesse ponto: em ação antiga, os entes públicos respondem juntos. O paciente apresenta receita atualizada a cada seis meses. Só os honorários mudaram.",
+   "trecho": "APRESENTAÇÃO DE RECEITA MÉDICA ATUALIZADA, A CADA SEIS MESES. SUFICIÊNCIA."
   }
  },
  "resumo": {
@@ -308,7 +392,7 @@
   "pontos": [
    {
     "titulo": "Remédio que já está no SUS",
-    "texto": "Quando o remédio já está no SUS, não valem as exigências feitas para remédio fora da lista, mesmo que ele só tenha entrado no SUS durante o processo [STJ-952520]. Quando o uso é fora da bula (off label), as decisões variam. Em 2022, foi concedido um remédio do SUS nesse uso, para uma mulher com osteoporose [STJ-000825644]; em 2026, a mesma turma tratou como fora da lista um remédio que o SUS só fornece para outras doenças, e negou [STJ-955307]."
+    "texto": "Quando o remédio já está no SUS, não valem as exigências feitas para remédio fora da lista, mesmo que ele só tenha entrado no SUS durante o processo [STJ-952520]. Quando o uso é fora da bula (off label), as decisões do STJ variam. Em 2022, foi concedido um remédio do SUS nesse uso, para uma mulher com osteoporose [STJ-000825644]; em 2026, a mesma turma tratou como fora da lista um remédio que o SUS só fornece para outras doenças, e negou [STJ-955307]."
    },
    {
     "titulo": "Remédio fora da lista: o que provar",
@@ -316,7 +400,7 @@
    },
    {
     "titulo": "Regras mais novas do STF",
-    "texto": "O Tema 6 do STF acrescentou exigências para remédio fora da lista. É preciso mostrar que a recusa da Conitec foi ilegal, que não houve pedido de análise ou que ela demorou sem justificativa; só discordar dos critérios dela não basta [STJ-1528158]. Também se pedem provas científicas fortes e consulta ao NatJus, núcleo técnico que apoia os juízes [STJ-1460431]. A liraglutida foi negada por essas regras, apesar da gravidade do caso [STJ-1523490], mas outra decisão de 2026 sobre remédio ainda citou só o Tema 106 do STJ [STJ-1451617]."
+    "texto": "O Tema 6 do STF acrescentou exigências para remédio fora da lista. É preciso mostrar que a recusa da Conitec foi ilegal, que não houve pedido de análise ou que ela demorou sem justificativa; só discordar dos critérios dela não basta [STJ-1528158]. Também se pedem provas científicas fortes e consulta ao NatJus, núcleo técnico que apoia os juízes [STJ-1460431]. A liraglutida foi negada por essas regras, apesar da gravidade do caso [STJ-1523490], mas outra decisão do STJ, de junho de 2026, sobre remédio ainda citou só o Tema 106 do STJ [STJ-1451617]. O TJSC já disse, em setembro de 2025, que o Tema 106 está superado: anulou uma sentença favorável porque faltava ouvir o NatJus e examinar a recusa da Conitec, mesmo em ação antiga [TJSC-321756832768298147128330290043]."
    },
    {
     "titulo": "Laudo do médico e parecer técnico",
@@ -324,7 +408,7 @@
    },
    {
     "titulo": "Terapias, troca e corte do remédio",
-    "texto": "Sobre terapias, há divergência: em outubro de 2026, a Segunda Turma usou o Tema 106 do STJ em um tratamento que não é remédio, que continuou negado [STJ-1482412], e disse em outro caso que ele não vale para a terapia ABA, usada no autismo [STJ-1502426]. Trocar ou incluir remédio durante o processo é possível, se for indispensável e pedido por médico da rede pública [STJ-000838631]. E o fornecimento não pode ser cortado como castigo ao doente [STJ-000905094]."
+    "texto": "Sobre terapias, há divergência: em outubro de 2026, a Segunda Turma do STJ usou o Tema 106 do STJ em um tratamento que não é remédio, que continuou negado [STJ-1482412], e disse em outro caso que ele não vale para a terapia ABA, usada no autismo [STJ-1502426]. Trocar ou incluir remédio durante o processo é possível, se for indispensável e pedido por médico da rede pública [STJ-000838631]. E o fornecimento não pode ser cortado como castigo ao doente [STJ-000905094]."
    },
    {
     "titulo": "Contra quem entrar e em qual Justiça",
@@ -346,7 +430,13 @@
    "STJ-1460431",
    "STJ-000821391",
    "STJ-1086781"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Remédio que já está no SUS deve ser fornecido, sem as exigências feitas para os de fora da lista [STJ-952520]. Para os de fora, é preciso provar que ele é indispensável, que os do SUS não servem, que falta dinheiro e que há registro na Anvisa [STJ-1451617]. Nas decisões lidas de agosto e novembro de 2026, cobrou também as regras do STF, que olham a recusa da Conitec e as provas científicas [STJ-1460431] [STJ-1528158].",
+   "TJSC": "Se o remédio entrou na lista, o Estado fornece, mesmo que ele ainda não tenha chegado à rede [TJSC-321707321726900249115810112231]. Fora da lista, segue as regras novas do STF: anulou sentença favorável que não tinha examinado a recusa da Conitec nem ouvido o NatJus [TJSC-321756832768298147128330290043] e negou quando não se provou que o tratamento do SUS não servia [TJSC-321759266981517565963529387658]. Com necessidade e falta de dinheiro provadas, mandou fornecer [TJSC-321759852076839866906149658346].",
+   "relacao": "igual",
+   "comparacao": "Os dois hoje cobram, para remédio fora da lista, as exigências do STF. O TJSC já dizia em setembro de 2025 que o Tema 106 do STJ estava superado por elas; no STJ, uma decisão de junho de 2026 ainda usou só o Tema 106, e as lidas de agosto e novembro usaram as do STF."
+  }
  },
  "retrato": {
   "ate": "2026-11-26",

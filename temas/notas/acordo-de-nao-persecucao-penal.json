@@ -286,7 +286,13 @@
    "STJ-000909611",
    "STJ-000851159",
    "TJSC-321700560783916946197983846312"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Quem decide é o Ministério Público, mas ele precisa explicar a recusa com fatos do caso: falar só da gravidade do tráfico não basta [STJ-1496356], e a recusa explicada e confirmada pelo órgão superior vale [STJ-1525739]. Não é preciso ter confessado antes da proposta [STJ-000910203]. Nos processos que corriam em 18/9/2024, o Ministério Público deve dizer se cabe o acordo [STJ-000914142].",
+   "TJSC": "Nos casos lidos, mandou o Ministério Público rever a recusa quando boletins antigos não mostravam crime habitual [TJSC-321740676313188123383144543154] e abriu espaço para o acordo em processo que já corria [TJSC-321729589140202110094984930469]. Negou a quem já tinha feito outro acordo havia menos de cinco anos [TJSC-321700560783916946197983846312] e a quem claramente não cumpria os requisitos da lei [TJSC-321758823654291880666029957771].",
+   "relacao": "igual",
+   "comparacao": "Os dois deixam a escolha com o Ministério Público, olham se a recusa foi explicada e, em processos antigos, só passaram a admitir o acordo depois da decisão do STF de 18/9/2024. Sobre mandar a recusa para revisão do órgão superior, cada tribunal tem decisões nos dois sentidos."
+  }
  },
  "retrato": {
   "ate": "2026-11-26",

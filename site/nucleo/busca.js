@@ -81,11 +81,14 @@ function interpretarLado(consulta, comSinonimos) {
   return { grupos: unicos, fora, pares, negados };
 }
 
+// Um pedaço do índice. Tribunal grande vem em partes (por ano), e cada parte pode morar em outro endereço (`onde`).
 class Tribunal {
-  constructor(sigla, versao, fonte) { Object.assign(this, { sigla, versao, fonte, dic: new Map(), listas: new Map(), textos: new Map() }); }
-  arq(nome) { return `${this.sigla}/${nome}?v=${this.versao}`; }
+  constructor(sigla, { id = sigla, versao, onde = "" }, fonte) { Object.assign(this, { sigla, id, versao, onde, fonte, dic: new Map(), listas: new Map(), textos: new Map() }); }
+  arq(nome) { return `${this.onde}${this.id}/${nome}?v=${this.versao}`; }
   abrir() {
     return this.pronto ??= (async () => {
+      // em outro endereço, a parte pode ter sido refeita depois deste site: vale a versão que está lá
+      if (this.onde) this.versao = (await this.fonte.json(`${this.onde}${this.id}/indice.json`, true)).versao;
       const [ind, bin] = await Promise.all([this.fonte.json(this.arq("indice.json")), this.fonte.ler(this.arq("colunas.bin"))]);
       Object.assign(this, { n: ind.n, media: ind.media, docsBloco: ind.docsBloco, termos: ind.termos, listasNomes: ind.listas, textosIdx: ind.textos });
       this.col = {};
@@ -180,13 +183,14 @@ export class Buscador {
   constructor(fonte) { this.fonte = fonte; this.tribunais = new Map(); }
   async cobertura() {
     return this.cob ??= this.fonte.json("cobertura.json").then((c) => {
-      for (const t of c.tribunais) this.tribunais.set(t.sigla, new Tribunal(t.sigla, t.versao, this.fonte));
+      for (const t of c.tribunais) this.tribunais.set(t.sigla, (t.partes ?? [t]).map((p) => new Tribunal(t.sigla, p, this.fonte)));
       return c;
     });
   }
   async abrir(siglas) {
-    await this.cobertura();
-    const ts = (siglas?.length ? siglas : [...this.tribunais.keys()]).map((s) => this.tribunais.get(s)).filter(Boolean);
+    const c = await this.cobertura();
+    // sem escolha, só os tribunais que abrem por padrão: com todos os estaduais juntos, pesaria demais no celular
+    const ts = (siglas?.length ? siglas : c.tribunais.filter((t) => t.padrao !== false).map((t) => t.sigla)).flatMap((s) => this.tribunais.get(s) ?? []);
     await Promise.all(ts.map((t) => t.abrir()));
     return ts;
   }

@@ -286,7 +286,13 @@
    "STJ-1521705",
    "STJ-000877100",
    "TJSC-321745340475381214792237949878"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Protege a casa da família, mesmo que o devedor tenha outros bens [STJ-000842920]. Permite a penhora contra o fiador de aluguel [STJ-000861808] e por dívida de condomínio do imóvel [STJ-1439051]. Se a casa garantiu dívida de outra pessoa, a proteção só cai com prova de que a família se beneficiou [STJ-958959]. Em 2026, disse que a fraude (passar o bem adiante para fugir da cobrança) não tira a proteção de forma automática [STJ-1477556], mas manteve a perda em outro caso, sem reexaminar as provas [STJ-950774].",
+   "TJSC": "Também protege quando fica provado que a família mora na casa [TJSC-321745526316814636291709641302], e exclui o fiador de aluguel [TJSC-321712860598708538866455792996] e a dívida de condomínio [TJSC-321681385039577304460694612655]. Um devedor que deu o imóvel em hipoteca perdeu porque não provou que a dívida não beneficiou a família [TJSC-321750953824699600032817532673]. Mesmo com doação em fraude, protegeu a casa que continuou sendo a moradia [TJSC-321747314708132799611635461431].",
+   "relacao": "igual",
+   "comparacao": "A regra e as exceções são as mesmas. Na casa dada em garantia, a prova coube a lados diferentes: nos casos lidos, o STJ a exigiu de quem cobra quando a dívida era de outra pessoa, e o TJSC a exigiu do próprio devedor. Como as situações não são iguais, isso não é divergência."
+  }
  },
  "retrato": {
   "ate": "2026-11-24",

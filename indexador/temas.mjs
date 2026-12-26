@@ -1,6 +1,6 @@
 // Monta as páginas "Entendimentos": cada tema é uma pesquisa pronta sobre a base.
 // Uso: node indexador/temas.mjs [slug...]          grava <publicar>/entendimentos/*.json
-//      node indexador/temas.mjs --ler slug [n]     grava dados/leitura/<slug>.json, para ler e anotar
+//      node indexador/temas.mjs --ler slug [n] [TRIBUNAL]   grava dados/leitura/<slug>.json, para ler e anotar
 import fs from "node:fs";
 import path from "node:path";
 import { Buscador } from "../site/nucleo/busca.js";
@@ -9,7 +9,7 @@ import { fonteLocal } from "./fonte_local.mjs";
 import { quemCriminal, quemCivel } from "./quem.mjs";
 
 const PUB = process.env.INDICE ?? "dados/publicar", SAIDA = path.join(PUB, "entendimentos");
-const RECENTES = 20, POR_RECORTE = 5;
+const RECENTES = 20, POR_RECORTE = 5, PENAL = new Set(["Criminal", "Execução penal"]);
 const ler = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const limpo = (s) => semAcento(s).replace(/\s+/g, " ");
 const re = (s) => (s ? new RegExp(s) : null);
@@ -31,7 +31,7 @@ export async function acharTema(b, tema) {
     d.classeProc = d.processo.replace(/ [\d.\-/]+$/, "");
     // Só vale o que a ementa diz. Deduzir pelo resultado ("negou e manteve a prisão, logo foi a defesa") só funciona
     // para quem perdeu e faz o percentual de negados de cada lado parecer maior do que é.
-    if (tema.area === "Criminal") d.quem = quemCriminal(d.classeProc, d.ementa);
+    if (tema.penal || PENAL.has(tema.area)) d.quem = quemCriminal(d.classeProc, d.ementa);
     else d.quem = tema.habeas && /^(HC|RHC|Habeas Corpus.*)$/.test(d.classeProc) ? tema.habeas : quemCivel(d.classeProc, d.ementa, tema.partes);
     d.mascara = recortes.reduce((m, x, i) => m | (x.test(t) ? 1 << i : 0), 0);
     d.repetido = vistos.has(d.processo); vistos.add(d.processo);
@@ -89,7 +89,9 @@ async function principal() {
   const args = process.argv.slice(2), temas = ler("temas/temas.json"), prec = lerPrecedentes(), b = new Buscador(fonteLocal(PUB));
   if (args[0] === "--ler") {
     fs.mkdirSync("dados/leitura", { recursive: true });
-    const tema = temas.find((t) => t.slug === args[1]), { docs } = await acharTema(b, tema), l = escolherLeitura(docs, +(args[2] ?? 60));
+    const tema = temas.find((t) => t.slug === args[1]), { docs } = await acharTema(b, tema), arq = `temas/notas/${tema.slug}.json`;
+    // com um tribunal no fim, separa só os dele que ainda não foram lidos (para completar a comparação entre tribunais)
+    const lidos = args[3] && fs.existsSync(arq) ? ler(arq).notas : {}, l = escolherLeitura(docs.filter((d) => !args[3] || (d.tribunal === args[3] && !lidos[d.uid])), +(args[2] ?? 60));
     fs.writeFileSync(`dados/leitura/${tema.slug}.json`, "[\n" + l.map((d) => JSON.stringify({ uid: d.uid, processo: d.processo, orgao: d.orgao, julgado: d.julgado, decisao: d.decisao, ementa: d.ementa })).join(",\n") + "\n]\n");
     console.log(`${tema.slug}: ${docs.length} acórdãos no tema, ${l.length} para ler, ${l.reduce((s, d) => s + d.ementa.length, 0)} letras`); return;
   }
@@ -112,9 +114,9 @@ async function principal() {
     const ordem = new Map(docs.map((d, i) => [d.uid, i])), datas = docs.map((d) => d.julgado).sort();
     const quemPoucos = docs.filter((d) => d.conta).length < docs.length / 3, quem = {};
     if (!quemPoucos) for (const d of docs) if (d.conta) { const x = (quem[d.conta] ??= { total: 0, negou: 0 }); x.total++; if (d.resultado === "negou") x.negou++; }
-    const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, pesquisa: tema.pesquisa, total: docs.length, de: datas[0], ate: datas.at(-1), resumo: !!n, placar: docs.reduce((p, d) => ((p[d.resultado] = (p[d.resultado] ?? 0) + 1), p), {}), nomes: tema.nomes ?? null };
+    const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, pesquisa: tema.pesquisa, total: docs.length, de: datas[0], ate: datas.at(-1), resumo: !!n, placar: docs.reduce((p, d) => ((p[d.resultado] = (p[d.resultado] ?? 0) + 1), p), {}), nomes: tema.nomes ?? null, relacao: n?.resumo.tribunais?.relacao ?? null };
     fs.writeFileSync(path.join(SAIDA, `${tema.slug}.json`), JSON.stringify({ ...base, filtros: tema.filtros ?? {}, atualizado: cob.tribunais.map((t) => t.atualizado).sort().at(-1),
-      avisos: cob.tribunais.filter((t) => t.aviso && docs.some((d) => d.tribunal === t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, quemPoucos, recortes: tema.recortes.map((x) => x.nome), dim, cubo: [...cubo].map(([k, v]) => [...k.split(",").map(Number), v]),
+      avisos: cob.tribunais.filter((t) => t.aviso && docs.some((d) => d.tribunal === t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, semComparacao: tema.semComparacao ?? null, quemPoucos, recortes: tema.recortes.map((x) => x.nome), dim, cubo: [...cubo].map(([k, v]) => [...k.split(",").map(Number), v]),
       precedentes: precedentesDoTema(tema, prec), precedentesEm: prec.atualizado, consulta, texto: n ? { ...n.resumo, feito: n.feito, lidos: Object.keys(n.notas).length, de: [...new Set(Object.keys(n.notas).map((u) => u.split("-")[0]))] } : null, mudou,
       docs: [...sel.values()].sort((a, c) => ordem.get(a.uid) - ordem.get(c.uid)).map((d) => ({ uid: d.uid, tribunal: d.tribunal, processo: d.processo, orgao: d.orgao, relator: d.relator, julgado: d.julgado, publicado: d.publicado, materia: d.materia, resultado: d.resultado, decisao: d.decisao, ementa: d.ementa, link: d.link, quem: d.quem ?? "", m: d.mascara, nota: d.nota && { texto: d.nota.nota, lado: d.nota.lado, trecho: d.nota.trecho } })) }));
     indice.push({ ...base, quem, busca: `${tema.apelidos ?? ""}, ${tema.recortes.map((x) => x.nome).join(", ")}` });
