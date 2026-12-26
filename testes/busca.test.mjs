@@ -54,6 +54,11 @@ test("acórdão com pedido de remoção sai da montagem, só no tribunal certo",
   assert.equal(n("STJ"), T.length - 1); assert.equal(n("TJXX"), T.length);
   assert.throws(() => execFileSync("node", ["--no-warnings", "indexador/remover.mjs", so, "9999999"], { env, stdio: "ignore" }));
 });
+test("teto do tribunal guarda os dias mais recentes e acerta a cobertura", () => {
+  const sai = path.join(pasta, "ind3"); execFileSync("node", ["--no-warnings", "indexador/montar.mjs", arq, sai], { env: { ...process.env, MAXIMO: "3" } });
+  const c = JSON.parse(fs.readFileSync(path.join(sai, "cobertura.json"))).tribunais.find((x) => x.sigla === "STJ");
+  assert.deepEqual([c.n, c.de, c.ate, Object.keys(c.anos).length], [3, "2024-03-01", "2026-03-01", 3]);
+});
 test("tribunais, exclusão, filtros e placar batem", async () => {
   assert.equal((await busca("previdenciário")).total, 6);
   assert.equal((await busca("previdenciário -revisão", { tribunais: ["TJXX"] })).total, 2);

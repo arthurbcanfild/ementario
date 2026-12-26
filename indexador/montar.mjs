@@ -38,13 +38,16 @@ class Pacote { // grava blocos em arquivos numerados; bloco nunca cruza arquivo
   fechar() { if (this.fd !== null) fs.closeSync(this.fd); }
 }
 
-function montar(db, tribunal, destino) {
+function montar(db, tribunal, destino, maximo = 0) {
   const pasta = destino + ".novo";
   fs.rmSync(pasta, { recursive: true, force: true });
   fs.mkdirSync(pasta, { recursive: true });
   // pedidos de remoção atendidos: ficam fora de tudo (texto, busca, placar e contagem)
   const fora = retirados(db.prepare("SELECT uid FROM acordaos WHERE tribunal=?").all(tribunal).map((r) => r.uid));
-  const ONDE = `WHERE tribunal=?${fora.length ? ` AND uid NOT IN (${fora.map((u) => `'${u.replaceAll("'", "''")}'`)})` : ""}`;
+  // teto do tribunal: ficam os dias mais recentes que cabem, sempre inteiros
+  let desde = "", cabe = maximo;
+  if (maximo) for (const r of db.prepare("SELECT julgado, count(*) n FROM acordaos WHERE tribunal=? GROUP BY 1 ORDER BY 1 DESC").all(tribunal)) { if ((cabe -= r.n) < 0 && desde) break; desde = r.julgado; }
+  const ONDE = `WHERE tribunal=?${desde ? ` AND julgado>='${desde}'` : ""}${fora.length ? ` AND uid NOT IN (${fora.map((u) => `'${u.replaceAll("'", "''")}'`)})` : ""}`;
   const N = db.prepare(`SELECT count(*) n FROM acordaos ${ONDE}`).get(tribunal).n;
   const listas = { materia: [], resultado: [], orgao: [], relator: [], classe: [] };
   const mapas = Object.fromEntries(Object.keys(listas).map((k) => [k, new Map()]));
@@ -102,7 +105,7 @@ function montar(db, tribunal, destino) {
     colunas[k] = [off, z.length, v.BYTES_PER_ELEMENT]; off += z.length; partes.push(z);
   }
   fs.writeFileSync(path.join(pasta, "colunas.bin"), Buffer.concat(partes));
-  const datas = db.prepare("SELECT min(julgado) de, max(julgado) ate FROM acordaos WHERE tribunal=?").get(tribunal);
+  const datas = db.prepare(`SELECT min(julgado) de, max(julgado) ate FROM acordaos ${ONDE}`).get(tribunal);
   const versao = Date.now().toString(36);
   fs.writeFileSync(path.join(pasta, "indice.json"), JSON.stringify({ tribunal, versao, n: N, media: soma / N, docsBloco: DOCS_BLOCO, listas, colunas, termos: blocosDic, textos: blocosTxt }));
   fs.rmSync(destino, { recursive: true, force: true });
@@ -126,7 +129,7 @@ for (const arq of bases) {
   for (const { t } of db.prepare("SELECT DISTINCT tribunal t FROM acordaos").all()) {
     vistos.add(t);
     if (so.length && !so.includes(t)) continue;
-    const info = montar(db, t, path.join(saida, t));
+    const info = montar(db, t, path.join(saida, t), +(process.env.MAXIMO ?? fichas[t]?.maximo ?? 0));
     info.atualizado = (db.prepare("SELECT max(em) e FROM arquivos").get()?.e ?? new Date().toISOString()).slice(0, 10);
     cob.tribunais = [...cob.tribunais.filter((x) => x.sigla !== t), info];
   }

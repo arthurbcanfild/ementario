@@ -1,6 +1,6 @@
 {
  "STJ": {"nome": "Superior Tribunal de Justiça", "fonte": "Portal de Dados Abertos do STJ", "url": "https://dadosabertos.web.stj.jus.br/group/jurisprudencia", "licenca": "CC-BY",
   "aviso": "a partir de junho de 2026 o tribunal passou a publicar muito mais acórdãos nos dados abertos; antes, só uma seleção. O salto em 2026 não quer dizer que houve mais julgamentos."},
- "TJSC": {"nome": "Tribunal de Justiça de Santa Catarina", "fonte": "Pesquisa pública de jurisprudência (portal antigo)", "url": "https://busca.tjsc.jus.br/jurisprudencia/", "licenca": "",
-  "aviso": "só há acórdãos julgados até 08/10/2025. Depois disso o tribunal mudou para uma pesquisa com captcha, que não contornamos. Processos em segredo de justiça e turmas recursais ficam de fora."}
+ "TJSC": {"nome": "Tribunal de Justiça de Santa Catarina", "fonte": "Pesquisa pública de jurisprudência (portal antigo)", "url": "https://busca.tjsc.jus.br/jurisprudencia/", "licenca": "", "maximo": 440000,
+  "aviso": "só há acórdãos julgados até 08/10/2025. Depois disso o tribunal mudou para uma pesquisa com captcha, que não contornamos. Processos em segredo de justiça e turmas recursais ficam de fora. Para caber na hospedagem gratuita, ficam no máximo 440 mil acórdãos, os mais recentes."}
 }

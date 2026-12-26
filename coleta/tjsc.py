@@ -4,7 +4,7 @@ O portal antigo (busca.tjsc.jus.br) parou em outubro de 2025. O novo usa captcha
 e não é acessado. Vai do dia mais recente para o mais antigo; cada dia completo
 fica anotado, então uma nova execução continua de onde parou.
 
-Uso: python3 coleta/tjsc.py [--horas 5] [--maximo 600000] [--dia AAAA-MM-DD] [--base arquivo]
+Uso: python3 coleta/tjsc.py [--horas 5] [--maximo 440000] [--dia AAAA-MM-DD] [--base arquivo]
 """
 import argparse
 import html
@@ -139,7 +139,7 @@ def ler_dia(con, dia):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--horas", type=float, default=5)
-    a.add_argument("--maximo", type=int, default=600000)
+    a.add_argument("--maximo", type=int, default=440000)  # o que cabe no site grátis, com folga; o mesmo teto está em tribunais.json
     a.add_argument("--dia")
     a.add_argument("--base", default="dados/bases/TJSC.sqlite")
     a = a.parse_args()
@@ -170,7 +170,7 @@ def main():
             break
         dia -= timedelta(1)
     print(f"TJSC: {n} acórdãos na base, até {dia}." + (f" PAROU: {aviso}" if aviso else ""))
-    return 3 if aviso else 4 if dia < corte else 0  # 3: o site pediu para parar; 4: terminou tudo
+    return 3 if aviso else 4 if dia < corte or n >= a.maximo else 0  # 3: o site pediu para parar; 4: terminou ou chegou ao máximo
 
 
 if __name__ == "__main__":
