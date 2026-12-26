@@ -29,12 +29,13 @@ import regras_tj
 import tjsc
 from tjsc import Parar
 
-# Tribunais que usam a mesma pesquisa (eproc): endereço e órgãos que só julgam crimes
+# Tribunais que usam a mesma pesquisa (eproc): endereço, órgãos que só julgam crimes e, se não for o padrão, a origem e o tipo de documento no formulário
 FONTES = {
     "TRF4": ("https://jurisprudencia.trf4.jus.br/eproc2trf4/", r"(?:7|8)ª Turma|4ª Se[çc][ãa]o"),
     "TRF2": ("https://eproc.trf2.jus.br/eproc/", None),
     "TRF6": ("https://eproc2g.trf6.jus.br/eproc/", r".*CRIMINAL"),
     "TJSC": ("https://eprocwebcon.tjsc.jus.br/consulta2g/", None),
+    "TRSC": ("https://eprocwebcon.tjsc.jus.br/consulta2g/", None, "3", "7"),  # turmas recursais dos juizados de Santa Catarina, só acórdãos
 }
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
 PAUSA = 1            # segundos entre uma resposta e o próximo pedido
@@ -45,8 +46,8 @@ _FORA_CRIMINAL = ("Tributário", "Administrativo", "Previdenciário", "Ambiental
 
 def configurar(sigla):
     """Escolhe o tribunal que as funções deste arquivo vão ler."""
-    global SIGLA, URL
-    SIGLA, endereco = sigla, FONTES[sigla][0]
+    global SIGLA, URL, ORIGEM, TIPO
+    SIGLA, endereco, (ORIGEM, TIPO) = sigla, FONTES[sigla][0], FONTES[sigla][2:] or ("1", "1")
     URL = endereco + "externo_controlador.php?acao=jurisprudencia@jurisprudencia/"
 
 
@@ -62,7 +63,7 @@ def novo_acesso():
 def pedir(acesso, ini, fim, filtros=(), pagina=1):
     i, f = ini.strftime("%d/%m/%Y"), fim.strftime("%d/%m/%Y")
     corpo = urllib.parse.urlencode([
-        ("txtPesquisa", ""), ("rdoCampo", "E"), ("selOrigem[]", "1"), ("selTipoDocumento[]", "1"),
+        ("txtPesquisa", ""), ("rdoCampo", "E"), ("selOrigem[]", ORIGEM), ("selTipoDocumento[]", TIPO),
         ("dtDecisaoInicio", i), ("dtDecisaoFim", f), ("hdnDecisaoInicio", i), ("hdnDecisaoFim", f),
         ("selTamanhoPagina", POR_PAGINA), ("hdnPaginaAtual", pagina), *filtros], encoding="cp1252", errors="replace").encode()
     acao = "listar_resultados" if pagina == 1 else "ajax_paginar_resultado"
@@ -104,13 +105,17 @@ def _data(s):
     return f"{m[3]}-{m[2]}-{m[1]}" if m else None
 
 
-def competencia(orgao, classe, sigla="TRF4"):
-    """No TRF4, 4ª Seção, 7ª e 8ª Turmas julgam crimes. Onde a turma julga de tudo, a classe decide."""
+def competencia(orgao, classe, sigla="TRF4", ementa=""):
+    """No TRF4, 4ª Seção, 7ª e 8ª Turmas julgam crimes. Onde a turma julga de tudo, a classe decide.
+    Nas turmas recursais, a classe ou o começo da ementa dizem de que juizado o processo veio."""
     if sigla == "TJSC":
         return tjsc.competencia(orgao)
     crime = FONTES[sigla][1]
     if crime and re.match(crime, orgao) or re.search(r"(?i)criminal|penal|habeas corpus|em sentido estrito", classe):
         return ("Criminal",)
+    if sigla == "TRSC":
+        de = f"{classe} {ementa[:160]}"
+        return tjsc.PUBLICO if re.search(r"(?i)fazenda|mandado de seguran[çc]a|medicamento|detran", de) else tjsc.COMERCIAL if re.search(r"(?i)juizado especial c[íi]vel", de) else _FORA_CRIMINAL
     return _FORA_CRIMINAL
 
 
@@ -137,7 +142,7 @@ def resultado(decisao):
 def classificar(ementa, decisao, orgao, classe, sigla="TRF4"):
     """(matéria, resultado). Aqui a pesquisa traz a decisão em separado, mais segura que a ementa."""
     r = resultado(decisao) if decisao else "nao_identificado"
-    return (regras_tj.materia(ementa, orgao, classe, competencia(orgao, classe, sigla)),
+    return (regras_tj.materia(ementa, orgao, classe, competencia(orgao, classe, sigla, ementa)),
             r if r != "nao_identificado" else regras_tj.resultado(ementa))
 
 

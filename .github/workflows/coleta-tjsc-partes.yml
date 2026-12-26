@@ -1,0 +1,25 @@
+name: Coleta das partes que faltam do TJSC
+# Só à mão. TJSC-inicio: do começo dos cinco anos até 21/11/2022, uma vez só. TRSC: turmas recursais dos juizados; depois de
+# completa, a atualização é a da "Coleta dos tribunais". Uma de cada vez, porque as duas leem o mesmo site.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - { base: TJSC-inicio, coletor: tjsc_inicio.py }
+          - { base: TRSC, coletor: trsc.py }
+    name: ${{ matrix.base }}
+    concurrency: { group: "coleta-${{ matrix.base }}", cancel-in-progress: false }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q testes/test_regras.py
+      - run: coleta/coletar.sh ${{ matrix.base }} ${{ matrix.coletor }}

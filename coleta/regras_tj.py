@@ -4,6 +4,7 @@ As ementas novas seguem o modelo do CNJ: título, "I. Caso em exame" ... "IV. Di
 e depois listas de leis e julgados citados. As antigas são um bloco único, com o resultado no fim.
 """
 import re
+from pathlib import Path
 
 import regras
 from regras import juntar, sem_acento
@@ -261,12 +262,15 @@ _LUGAR = regras._LUGAR
 _M = r"[A-ZÀ-Ü][A-Za-zÀ-ÿ'.]*"
 _NOME_LIVRE = _M + r"(?:\s+(?:d[aeo]s?|e|D[AEO]S?|E)\s+" + _M + r"|\s+" + _M + r"){0,6}"
 _MESES = r"(?:janeiro|fevereiro|março|(?<=de )marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)"
-# trechos que ficam como estão: julgadores, autores de livros, lugares em citações e meses
+# as cidades de Santa Catarina (lista do IBGE): várias têm nome de gente, como Governador Celso Ramos. As maiores primeiro
+_CIDADES = "|".join(re.escape(c) for c in sorted((Path(__file__).parent / "cidades_sc.txt").read_text("utf-8").split("\n"), key=len, reverse=True) if c)
+# trechos que ficam como estão: julgadores, autores de livros, lugares em citações, cidades e meses
 _MANTER = re.compile("|".join((
-    r"(?i:\brel(?:ator)?(?:\(a\)|[aª])?(?![A-Za-zÀ-ÿ])\.?ª?(?:\s*\(a\))?\s*:?\s*(?:p/\s*(?:o\s*)?ac[óo]rd[ãa]o\s*:?\s*)?(?:o |a )?(?:(?:des(?:embargador)?(?:\(a\)|[aª])?\.?ª?|min(?:istr[oa])?(?:\(a\)|[aª])?\.?ª?|ju[ií]za?|substitut[oa]|convocad[oa]|de direito|de segundo grau|de 2[ºo] grau|designad[oa]|em)\s*:?\s*)*)" + _NOME_LIVRE,
+    r"(?i:\brel(?:ator)?(?:\(a\)|[aª])?(?![A-Za-zÀ-ÿ])\.?ª?(?:\s*\(a\))?\s*:?\s*(?:p/\s*(?:o\s*)?ac[óo]rd[ãa]o\s*:?\s*)?(?:o |a )?(?:(?:designad[oa](?:\s*\([ao]\))?|des(?:embargador)?(?:\(a\)|[aª])?\.?ª?|min(?:istr[oa])?(?:\(a\)|[aª])?\.?ª?|ju[ií]za?|substitut[oa]|convocad[oa]|de direito|de segundo grau|de 2[ºo] grau|em)\s*:?\s*)*)" + _NOME_LIVRE,
     r"(?i:\b(?:desembargador(?:a|es)?|des(?:a|ª)?\.|min(?:a|ª)?\.|ministr[oa]|ju[ií]za?(?: de direito)?(?: (?:substitut[oa]|convocad[oa]))?)\s+)" + _NOME_LIVRE,
     r"(?i:\b(?:leciona|ensina|elucida|assevera|preleciona|esclarece|li[çc](?:ão|ões) d[eo]|magist[ée]rio d[eo]|escólio d[eo]|doutrina(?:dor)?(?: d[eo])?|professor(?:a|es)?|obra d[eo])\s+)" + _NOME_LIVRE + r"(?:(?:,| e) " + _NOME_LIVRE + r"){0,3}",
     r"\b(?!(?:ST[JF]|T[JR][A-Z]{1,3}|CNJ),)[A-ZÀ-Ü]{3,}(?: [A-ZÀ-Ü]{3,})?, (?!(?:Min|Des|Rel|Ministr\w+)\b)(?:[A-ZÀ-Ü][a-zà-ü]+(?: d[aeo]s?)? ?){1,5}\.(?= [\"“A-ZÀ-Ü])",
+    r"(?i:\bmunic[íi]pio de (?:" + _CIDADES + r")(?![\wÀ-ÿ]))",
     r"(?<=[\"”'] )\(" + _NOME_LIVRE + r"(?:(?:,| e) " + _NOME_LIVRE + r"){0,3}",
     r"\bn\.?[ºo°]? ?[\d./\-]{7,}(?:/[A-Z]{2})?, d[aeo] [^,;()]{3,40}(?=,)",
     r"\b(?:(?!(?:E|(?:CO)?R[ÉE]US?|R[ÉE]S?|AUTOR\w*|EXECUTAD\w*|APELAD\w*|APELANTES?|AGRAVAD\w*|AGRAVANTES?|REQUERID\w*)\s)[A-ZÀ-Ü][\wÀ-ÿ&.\-]*\s+(?:d[aeo]s?\s+|D[AEO]S?\s+)?){1,6}(?:S\.?\s?/?\s?A\b\.?|LTDA\b\.?|Ltda\b\.?|EIRELI\b|Eireli\b|S\.?C\.?C\b)",  # empresas
