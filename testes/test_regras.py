@@ -266,8 +266,9 @@ class Coletor(unittest.TestCase):
             with trava:
                 agora[0] += 1
                 maior.append(agora[0])
+                vez = len(maior)
             time.sleep(0.004)
-            if len(maior) == 20:
+            if vez == 20:
                 coletor.esperar(0)      # um pedido falhou
             with trava:
                 agora[0] -= 1

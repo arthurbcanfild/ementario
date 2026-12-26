@@ -81,7 +81,7 @@ def pedir(acesso, ini, fim, filtros=(), pagina=1):
             erro = e
         if espera is None:
             raise Parar(f"sem resposta após 4 tentativas: {erro}")
-        coletor.esperar(espera)
+        coletor.esperar(espera, erro)
 
 
 def _limpo(s):

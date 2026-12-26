@@ -46,7 +46,7 @@ def pedir(ini, fim, de, orgaos):
             erro = e
         if espera is None:
             raise Parar(f"sem resposta após 4 tentativas: {erro}")
-        coletor.esperar(espera)
+        coletor.esperar(espera, erro)
 
 
 def ler_semana(ini, fim):

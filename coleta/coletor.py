@@ -20,13 +20,13 @@ RELER = 60  # dias: semanas mais novas que isso são lidas de novo, porque os tr
 _lento, _parou = threading.Event(), threading.Event()
 
 
-def esperar(segundos):
+def esperar(segundos, erro=""):
     """Os coletores chamam depois de um pedido que falhou, antes de tentar de novo.
 
     A partir daí a coleta volta a uma semana por vez. Se outra fila já parou, esta também para.
     """
     if not _lento.is_set():
-        print("o site falhou: volta a um pedido por vez", flush=True)
+        print(f"o site falhou ({erro}): volta a um pedido por vez", flush=True)
     _lento.set()
     if _parou.wait(segundos):
         raise Parar("outra fila parou")
