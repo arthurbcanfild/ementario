@@ -166,12 +166,41 @@ def apagar(texto, nomes):
     return texto
 
 
+VERSAO = 1  # aumente ao mudar esconder() ou no_cabecalho(): as bases destes tribunais são revistas
+_OMITIDO = "[nome omitido]"
+_TESE = re.compile(r"(?i)[a-zà-ÿ]{3}(?:[çc][ãa]o|[çc][õo]es|mentos?|dades?|[êe]ncias?)\b")  # "1ª APELANTE: RECONHECIMENTO DA ATENUANTE"
+
+
+def no_cabecalho(texto):
+    """Às vezes a ementa traz junto o cabeçalho do processo, dela ou de outro citado: "RECORRENTE: FULANA DE TAL RECORRIDO: BANCO X". Sai o nome da pessoa, ali e no resto do texto."""
+    rotulos, nomes, campos = list(_ROTULO.finditer(texto)), set(), []
+    for m, prox in zip(rotulos, rotulos[1:] + [None]):
+        ini = m.end()
+        if not m["parte"]:
+            continue
+        fim = min([ini + 130] + [x.start() for x in (prox, _MARCA.search(texto, ini, ini + 160)) if x])
+        if fim == ini + 130:
+            continue  # sem outro rótulo logo depois, não é cabeçalho: "1º APELANTE: PLEITO DE ABSOLVIÇÃO..."
+        campo = texto[ini:fim].strip()
+        if _OMITIDO in campo:  # sobrou um pedaço do nome ao lado do que já saiu
+            resto = campo.replace(_OMITIDO, " ")
+            if re.fullmatch(r"[A-ZÀ-Ý' .-]*[A-ZÀ-Ý]{3}[A-ZÀ-Ý' .-]*", resto) and not _INSTITUICAO.search(resto) and not regras._NAO_NOME.search(resto):
+                campos.append((ini, fim))
+        else:
+            campo = re.sub(r"(?i)\bS ?/ ?A\b", "S.A.", campo)
+            nomes |= {n for n in pessoas([campo]) if len(n.split()) <= 8 and not regras._NAO_NOME.search(n) and not _TESE.search(n)}
+    for ini, fim in reversed(campos):
+        texto = f"{texto[:ini]} {_OMITIDO} {texto[fim:]}"
+    return apagar(texto, nomes) if nomes else texto
+
+
 _DELICADO = re.compile(r"(?i)estupro|abusos? sexua|importuna[çc][ãa]o sexual|ass[ée]dio sexual|pornografia|explora[çc][ãa]o sexual|viol[êe]ncia dom[ée]stica|maria da penha|medidas? protetivas?|feminic[íi]dio|maus[- ]tratos|direito de fam[íi]lia|a[çc][ãa]o de alimentos|execu[çc][ãa]o de alimentos|pens[ãa]o aliment[íi]cia"
                        r"|\bguarda (?:compartilhada|unilateral|d[aeo]s? )|poder familiar|paternidade|div[óo]rcio|uni[ãa]o est[áa]vel|ado[çc][ãa]o de (?:crian|menor)|interdi[çc][ãa]o|curatela|alien[ãa]?[çc][ãa]o parental|ato infracional|crian[çc]as?\b|adolescentes?\b|\bmenor(?:es)? (?:de idade|impúbere|portador)|transtorno do espectro")
 
 
 def esconder(ementa, decisao, materia=""):
     """O site não marca o segredo de justiça: em família, criança e violência doméstica ou sexual vale a regra de nomes mais dura; no resto do criminal, só a parte dela que trata de pessoas."""
+    ementa = no_cabecalho(ementa)
     if materia == "Família e sucessões" or _DELICADO.search(ementa):
         return regras.esconder_em_segredo(ementa), regras.esconder_em_segredo(decisao, "[parte]")
     if materia == "Criminal":
