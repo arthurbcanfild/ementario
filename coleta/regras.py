@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 12  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
+ESCONDE = 13  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -761,7 +761,7 @@ def esconder_na_decisao(decisao, ementa=""):
     return _esconder_iniciais(esconder_pessoas(decisao), sensivel(ementa)).replace("[nome omitido]", "[parte]")
 
 
-_NUMERO = re.compile(r"(?<![\d.])(?:\d{7}-?\d{2}\.?\d{4}\.?\d\.?\d{2}\.?\d{4}|\d{4}\.\d{2}\.\d\.\d{6}-\d)(?!\d)")
+_NUMERO = re.compile(r"(?<![\d.])(?:\d{7,8}-?\d{2}\.?\d{4}\.?\d\.?\d{2}\.?\d{4}|\d{4}\.\d{2}\.\d\.\d{6}-\d)(?!\d)")  # há quem escreva um zero a mais no começo
 SEGREDO = "em segredo de justiça"
 # "Petição 6.485", "Inq. 4.781", "Pet STF n. 0123119/2023": no STF, o próprio processo costuma ser citado assim. E placa de veículo.
 _PETICAO = re.compile(r"\b(P(?:et|ET)(?:i[çc](?:[ãa]o|[õo]es)|I[ÇC](?:[ÃA]O|[ÕO]ES))?|I(?:nq|NQ)(?:u[ée]ritos?|U[ÉE]RITOS?)?)(\.?(?: STF| PGR)?(?: [nN][.ºo°s]*)? ?)\d[\d.]*(?:/\d{2,4})?")
@@ -801,6 +801,20 @@ def _forte(p):
     """Palavra que só pode ser nome: a que nunca aparece em minúsculas nas ementas."""
     q = sem_acento(p).lower().strip("'’")
     return q not in _LIGA and q not in _COMUNS and not _NAO_NOME.fullmatch(p) and not _S_FICA.fullmatch(p)
+
+
+# prenome sozinho que sobrou: alcunha entre aspas, "recorrente/Fulano", ". Fulano xingou", "voz de prisão a FULANO e"
+_S_SOLTO = re.compile(r"""(?:(?<=[“"'‘/])|(?<=[.,;:] )|(?<=(?<![\wÀ-ÿ])a )|(?<=(?<![\wÀ-ÿ])(?:de|do|da|ao) )|(?<=(?<![\wÀ-ÿ])(?:por|com|que) ))([A-ZÀ-Ý][A-Za-zÀ-ÿ]{2,})(?=[”"'’]| (?:se|e|foi|era|estava|tinha|não|[a-zà-ÿ]{2,}(?:ou|eu|iu|ava|ia)) )""")
+_S_SOLTO_BARRA = re.compile(r"(?<=[a-zà-ÿ]/)([A-ZÀ-Ý][a-zà-ÿ]{2,})(?= [a-zà-ÿ])")
+
+
+def _esconder_solto_em_segredo(t):
+    def troca(m):
+        w = sem_acento(m[1]).lower()
+        if w not in _PRENOMES or w in _COMUNS or w in _SOLTO_NAO or _S_FICA.fullmatch(m[1]) or _S_LUGAR.fullmatch(m[1]) or _S_JULGADOR.search(t[max(0, m.start() - 40):m.start()]) or _S_CITADO.search(t, max(0, m.start() - 60), m.start()):
+            return m[0]
+        return "[nome omitido]"
+    return _S_SOLTO_BARRA.sub(troca, _S_SOLTO.sub(troca, t))
 
 
 def esconder_em_segredo(t, marca="[nome omitido]"):
@@ -882,6 +896,7 @@ def esconder_em_segredo(t, marca="[nome omitido]"):
     # prenome sozinho no meio da frase ("entregou a criança a Fulano"); autor de livro citado e lugar ficam
     t = _S_NO_MEIO.sub(lambda m: "[nome omitido]" if sem_acento(m[0]).lower() in _PRENOMES and vizinho(m[0]) and not _S_LUGAR.fullmatch(m[0]) and _S_COMUM_ANTES.search(t, max(0, m.start() - 60), m.start())
                        and not _ANTES_JULGADOR.search(t, max(0, m.start() - 60), m.start()) and not _S_CITADO.search(t, max(0, m.start() - 60), m.start()) else m[0], t)
+    t = _esconder_solto_em_segredo(t)
     t = _S_ENTRE.sub(lambda m: m[0] if _NAO_NOME.fullmatch(m[1]) or _S_FICA.fullmatch(m[1]) else "[nome omitido]", t)
     return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t).replace("[nome omitido]", marca)
 
