@@ -65,7 +65,7 @@ Os textos das decisões são públicos, não estão sob essas licenças e perten
 - TJDFT: [pesquisa pública de jurisprudência](https://jurisdf.tjdft.jus.br/).
 - TJPR: [pesquisa pública de jurisprudência](https://portal.tjpr.jus.br/jurisprudencia/).
 - TST: [pesquisa pública de jurisprudência](https://jurisprudencia.tst.jus.br/).
-- TRF2 e TRF6: pesquisas públicas de jurisprudência do eproc de cada tribunal.
+- TRF2, TRF4 e TRF6: pesquisas públicas de jurisprudência do eproc de cada tribunal.
 - Teses e súmulas vinculantes do STF: [Banco Nacional de Precedentes](https://pangeabnp.pdpj.jus.br/), do CNJ.
 
 Fontes tipográficas: Besley e Libre Franklin (licença OFL, textos em `site/fontes/`).
