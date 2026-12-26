@@ -287,7 +287,7 @@ Em `temas/temas.json`, `"tribunais": ["STJ", "TRF"]` diz quem entra; sem o campo
 - Busca pessoal: numa triagem só por cabeçalho, 48 das cerca de 57 buscas anuladas pelo TJSC em 2026 eram da 6ª Câmara Criminal. Pede uma leitura própria antes de entrar em qualquer resumo.
 
 ## Próximo passo
-1. **TJBA** (766.568 acórdãos, segredo e nomes conferidos em 26/12/2026): 2022 mora no `jurisprudencia-dados-8`, 2023 no `-9` e 2026 no `-4`. Faltam 2024 e 2025, que vão para um repositório novo (`-11`, cerca de 810 MB). Só depois pôr os quatro endereços em `onde`: a montagem para se um deles não responder.
+1. **TJBA** (766.568 acórdãos, até 27/10/2026, porque a pesquisa do tribunal responde zero dali em diante; segredo e nomes conferidos em 26/12/2026): 2022 mora no `jurisprudencia-dados-8`, 2023 no `-9` e 2026 no `-4`. Faltam 2024 e 2025, que vão para um repositório novo (`-11`, cerca de 810 MB). Só depois pôr os quatro endereços em `onde`: a montagem para se um deles não responder.
 2. **TRF4**: faltam 2022 e 2024. O `jurisprudencia-dados-5` tem 2023, 2025 e 2026 (cerca de 720 MB); o que não couber vai para o `-10`.
 3. **TJSC**: faltam as turmas recursais (TRSC), que vão para o `jurisprudencia-dados-6`.
 4. Mudou regra em `coleta/regras.py`: publicar de novo os repositórios de dados, além do site.
