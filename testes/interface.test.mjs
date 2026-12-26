@@ -246,6 +246,8 @@ test("página do tema para os buscadores: título, assuntos, pergunta e resumo j
   const h = comResumo(paginaDoTema(fs.readFileSync("site/tema.html", "utf8"), T), T);
   assert.ok(h.includes('id="titulo">Voo &#38; atraso</h1>') && h.includes('id="assuntos">Assuntos: prova e dano $&#38;.</p>') && h.includes('<h3 class="principal">Cabe $&#38; indenização?</h3><p class="frase">') && h.includes("Só com &#60;prova&#62;.") && h.includes('class="so-resumo"') && h.includes('<body data-area="Consumidor">'));
   assert.match(h, /Vale R\$\u00a05\.000,00 \(<a class="cita"[^>]*>REsp 1\.234\.567, <span>01\/02\/2025<\/span><\/a>\)\. Outro\./); assert.ok(!/\[STJ-/.test(h)); assert.equal(citasDe(T).cita("STJ-9"), "");
+  // cada tópico vem fechado, mas com o texto inteiro no HTML, para o buscador ler
+  assert.match(h, /<details class="ponto"><summary><h3>Prova<\/h3><\/summary><p>Vale/); assert.ok(!h.includes('id="abrirPontos"'));
   assert.throws(() => comResumo("<html></html>", T), /a página mudou/);
   const l = comTemas(fs.readFileSync("site/entendimentos.html", "utf8"), [T, { ...T, slug: "b", area: "Civil" }]); assert.deepEqual([...l.matchAll(/href="(tema-[^"]+)"/g)].map((m) => m[1]), ["tema-a.html", "tema-b.html"]); assert.equal(l.match(/<section class="area"[^>]* hidden>/g).length, 2);
   const m = mapaDoSite([["", "2026-12-26"], ["sobre.html", ""]]); assert.match(m, /^<\?xml/); assert.match(m, /<url><loc>https:\/\/[^<]+\/projeto-jurisprudencia\/<\/loc><lastmod>2026-12-26<\/lastmod><\/url>\n<url><loc>[^<]+sobre\.html<\/loc><\/url>/);
@@ -287,4 +289,9 @@ test("acompanhar assunto: só conta o que entrou depois, soma o que não foi vis
   A.acompanhar(e, ["STJ"], Array.from({ length: 2500 }, (_, i) => `3${"abcdefghij"[i % 10]}0${i}`), "b", "3a0"); assert.ok(um().agora.length <= 2000 && um().agora.every((x) => x.slice(0, 3) >= um().desde)); assert.equal(A.quantosNovos(um().antes, um().agora), 0);
   for (let i = 0; i < 9; i++) A.acompanhar({ q: `x${i}` }, ["STJ"], [], "b"); assert.equal(A.acompanhar({ q: "outro" }, ["STJ"], [], "b"), "cheio");
   m.set([...m.keys()][0], "{"); assert.deepEqual(A.lerAcompanhados(), []); delete globalThis.localStorage;
+});
+
+test("ordem da lista à mão: dois botões, um marcado", async () => {
+  const { botoesOrdem } = await import("../site/pecas.js"), h = botoesOrdem("recentes");
+  assert.deepEqual([...h.matchAll(/data-ordem="(\w+)" aria-pressed="(\w+)">([^<]+)/g)].map((m) => m.slice(1)), [["relevancia", "false", "Principais"], ["recentes", "true", "Mais recentes"]]);
 });

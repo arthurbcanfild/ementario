@@ -177,6 +177,9 @@ export function atosDoAcordao(b, achar, marcasDe) {
   }
 }
 const marcarGuardado = (b, sim) => { b.textContent = sim ? "Na pasta" : "Guardar"; b.setAttribute("aria-pressed", sim); };
+// A ordem da lista, à mão: um toque troca, sem abrir os filtros.
+export const ORDENS = { relevancia: "Principais", recentes: "Mais recentes" };
+export const botoesOrdem = (atual) => Object.entries(ORDENS).map(([v, n]) => `<button type="button" data-ordem="${v}" aria-pressed="${v === atual}">${n}</button>`).join("");
 export const quantosAcordaos = (n) => `${num(n)} ${n === 1 ? "acórdão" : "acórdãos"}`;
 export const copiarCitacoes = (docs) => copiar(docs.map(citacao).join("\n"), docs.length === 1 ? "Citação copiada." : `${num(docs.length)} citações copiadas.`);
 // Aparece embaixo da tela depois que a pessoa guarda algo; some quando a pasta fica vazia.
