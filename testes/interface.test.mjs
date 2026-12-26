@@ -218,6 +218,18 @@ test("cartão do link: cada tema tem endereço, título e pergunta próprios, se
   assert.equal(h.match(/<\/head>/g).length, 1); assert.match(comCartao(fs.readFileSync("site/index.html", "utf8"), "index.html"), /og:url" content="https:\/\/[^"]+\/projeto-jurisprudencia\/"/);
 });
 
+test("página do tema para os buscadores: título, pergunta e resumo já escritos, link de cada tema e mapa do site", async () => {
+  const { comResumo, comTemas, mapaDoSite, paginaDoTema } = await import("../indexador/paginas.mjs"), { citasDe } = await import("../site/resumo.js");
+  const T = { slug: "a", titulo: "Voo & atraso", area: "Consumidor", pergunta: "Cabe $& indenização?", dim: { tribunal: ["STJ", "TJSC"] }, mudou: [], leis: [], docs: [{ uid: "STJ-1", processo: "REsp 1234567", tribunal: "STJ", julgado: "2025-02-01", link: "https://exemplo/?a=1&b=2" }],
+    texto: { frase: "Só com <prova>.", conclusivo: true, lidos: 3, de: ["STJ"], feito: "2026-12-01", pontos: [{ titulo: "Prova", texto: "Vale R$ 5.000,00 [STJ-1]. Outro [STJ-9]." }] } };
+  const h = comResumo(paginaDoTema(fs.readFileSync("site/tema.html", "utf8"), T), T);
+  assert.ok(h.includes('id="titulo">Voo &#38; atraso</h1>') && h.includes('id="pergunta">Cabe $&#38; indenização?</p>') && h.includes("Só com &#60;prova&#62;.") && h.includes('class="so-resumo"') && h.includes('<body data-area="Consumidor">'));
+  assert.match(h, /Vale R\$\u00a05\.000,00 \(<a class="cita"[^>]*>REsp 1\.234\.567, <span>01\/02\/2025<\/span><\/a>\)\. Outro\./); assert.ok(!/\[STJ-/.test(h)); assert.equal(citasDe(T).cita("STJ-9"), "");
+  assert.throws(() => comResumo("<html></html>", T), /a página mudou/);
+  const l = comTemas(fs.readFileSync("site/entendimentos.html", "utf8"), [T, { ...T, slug: "b", area: "Civil" }]); assert.deepEqual([...l.matchAll(/href="(tema-[^"]+)"/g)].map((m) => m[1]), ["tema-a.html", "tema-b.html"]); assert.equal(l.match(/<section class="area"[^>]* hidden>/g).length, 2);
+  const m = mapaDoSite([["", "2026-12-26"], ["sobre.html", ""]]); assert.match(m, /^<\?xml/); assert.match(m, /<url><loc>https:\/\/[^<]+\/projeto-jurisprudencia\/<\/loc><lastmod>2026-12-26<\/lastmod><\/url>\n<url><loc>[^<]+sobre\.html<\/loc><\/url>/);
+});
+
 test("acórdão sem página direta: o botão leva à pesquisa do tribunal e avisa como conferir", async () => {
   const { soEmenta } = await import("../site/formatar.js");
   assert.equal(soEmenta({ link: "https://busca.tjsc.jus.br/jurisprudencia/" }), true);

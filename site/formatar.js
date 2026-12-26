@@ -4,6 +4,8 @@ import { fimDoTitulo } from "./nucleo/texto.js";
 export const num = (n) => n.toLocaleString("pt-BR");
 export const dataBr = (d) => (d ? d.split("-").reverse().join("/") : "");
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// Cada tema tem a própria página, feita na montagem
+export const paginaTema = (slug) => `tema-${slug}.html`;
 export const processoBr = (p) => p.replace(/ (\d{4,8})$/, (_, n) => " " + Number(n).toLocaleString("pt-BR"));
 const RELATOR = { STJ: "Rel. Min.", STF: "Rel. Min.", TST: "Rel. Min.", TJSC: "Rel. Des.", TJDFT: "Rel. Des.", TJPR: "Rel. Des.", TRF2: "Rel. Des. Fed.", TRF4: "Rel. Des. Fed.", TRF6: "Rel. Des. Fed." };
 

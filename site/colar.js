@@ -3,7 +3,7 @@
 import { prepararAssuntos, assuntosDoTrecho, temasDoTrecho } from "./trecho.js";
 import { lerPeca } from "./peca.js";
 import { $ } from "./pecas.js";
-import { esc, num } from "./formatar.js";
+import { esc, num, paginaTema } from "./formatar.js";
 
 const LONGO = 160; // letras: acima disso, o que foi colado na pesquisa é um trecho, e não um assunto
 const PECA = 900; // letras: acima disso, ou com títulos, o texto é lido como peça, tópico por tópico
@@ -36,7 +36,7 @@ export function ligarTrecho({ carregar, temas, contar, pesquisar, verMinuta }) {
     caixa.innerHTML = !texto ? "" : !achados.length ? `<p class="nota">Nenhum assunto reconhecido. Cole uma parte com os fatos, os pedidos ou os fundamentos.</p>` :
       `<h3>Assuntos no seu trecho</h3><p class="nota">Toque nos que quer pesquisar. Com dois ou mais, aparecem primeiro os acórdãos que tratam de todos.</p>
       <div class="assuntos">${achados.map((a) => `<button type="button" data-t="${esc(a.texto)}" aria-pressed="${escolhidos.includes(a.texto)}">${esc(a.texto)}</button>`).join("")}</div>` +
-      prontos.map((t) => `<a class="tema-pronto" data-area="${esc(t.area)}" href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b>Tema pronto, com resumo e decisões dos dois lados</a>`).join("");
+      prontos.map((t) => `<a class="tema-pronto" data-area="${esc(t.area)}" href="${paginaTema(esc(t.slug))}"><b>${esc(t.titulo)}</b>Tema pronto, com resumo e decisões dos dois lados</a>`).join("");
     atualizarBotao();
   }
   async function abrir(texto) {

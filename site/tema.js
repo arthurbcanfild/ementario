@@ -1,20 +1,20 @@
 // Página de um tema: lê um arquivo pronto (dados/entendimentos/<tema>.json), sem baixar o índice da pesquisa.
 import { CONFIG, RESULTADOS, outroEstado } from "./config.js";
+import { resumoDoTema, citasDe, principaisDe, escRS } from "./resumo.js";
 import { num, dataBr, esc, processoBr, frasePlacar } from "./formatar.js";
 import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao, porCento, NOMES_QUEM } from "./pecas.js";
 import { quadroTribunais } from "./comparar.js";
 import { destaques } from "./nucleo/busca.js";
 
 const PAGINA = 5, SUMULAS = 4; // o que aparece antes do "ver mais"
-const p0 = new URLSearchParams(location.search), slug = (p0.get("t") ?? document.documentElement.dataset.tema ?? "").replace(/[^a-z0-9-]/g, "");
+const p0 = new URLSearchParams(location.search), slug = (p0.get("t") ?? document.documentElement.dataset.tema ?? /\/tema-([a-z0-9-]+)\.html$/.exec(location.pathname)?.[1] ?? "").replace(/[^a-z0-9-]/g, "");
 let T, porId, visiveis = [], mostrados = 0;
 const est = { tribunal: "", orgao: "", quem: null, ano: "", resultado: "", recortes: new Set(), ordem: "relevancia" };
 
 const nomeQuem = (q) => T.nomes?.[q] ?? NOMES_QUEM[q];
 const aceitos = (p) => (p.aceitou ?? 0) + (p.em_parte ?? 0);
 
-// Sem escolher tribunal, valem o STJ e o estado de base; os outros estados entram quando escolhidos.
-const principais = () => T.dim.tribunal.filter((t) => !outroEstado(t)), vale = (sigla) => (est.tribunal ? sigla === est.tribunal : !outroEstado(sigla));
+const principais = () => principaisDe(T), vale = (sigla) => (est.tribunal ? sigla === est.tribunal : !outroEstado(sigla));
 // tema de um tribunal só (o TST): no lugar da comparação entre tribunais, a página mostra as turmas dele
 const doTST = () => T.dim.tribunal.length === 1 && T.dim.tribunal[0] === "TST", TURMA_MINIMO = 30;
 const juntos = () => principais().sort((a) => (a === "STJ" ? -1 : 1)).join(" e ");
@@ -33,25 +33,10 @@ function somar({ quem = est.quem, recortes = est.recortes, ano: soAno = est.ano,
 }
 
 // ---------- resumo
-const CITAS = /\s*((?:\[[A-Z0-9]+-[\w-]+\]\s*)+)/g;
-// "R$ 5.000,00" não pode quebrar entre o cifrão e o número
-const escRS = (s) => esc(s).replace(/R\$ (?=\d)/g, "R$\u00a0");
-// no meio da frase, o número único (20 algarismos) atrapalha a leitura: fica só na ementa, que abre ao toque
-// com vários tribunais, "Apelação Cível" não diz de onde veio: entra a sigla
-const varios = () => principais().length > 2;
-const curto = (d) => (varios() && / \d{7}-[\d.]+$/.test(d.processo) ? d.tribunal : d.processo.replace(/ \d{7}-[\d.]+$/, ""));
-const cita = (id, curta) => { const d = porId.get(id); return d ? `<a class="cita" data-uid="${esc(id)}" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(processoBr(curta ? curto(d) : d.processo))}, <span>${dataBr(d.julgado)}</span></a>` : ""; };
-const comCitas = (t) => escRS(t).replace(CITAS, (_, g) => { const l = [...g.matchAll(/\[([^\]]+)\]/g)].map((m) => cita(m[1], true)).filter(Boolean); return l.length ? ` (${l.join("; ")})` : ""; }).replace(/\)(?=[A-ZÀ-Úa-zà-ú])/g, ") ");
+let cita, comCitas; const varios = () => principais().length > 2;
 function desenharResumo() {
-  const R = T.texto;
-  if (!R) { $("resumo").innerHTML = `<h2>Resumo</h2><p>Este tema ainda não tem resumo. Os números e os acórdãos abaixo já estão prontos.</p>`; return; }
+  ({ cita, comCitas } = citasDe(T)); $("resumo").innerHTML = resumoDoTema(T); const R = T.texto; if (!R) return;
   const lado = (k) => (R[k].length ? `<div><h3>${esc(T.lados[k])}</h3><ul class="exemplos-lado">${R[k].map((id) => { const d = porId.get(id); return d ? `<li>${escRS(d.nota.texto)} <span class="junto">${cita(id)}</span></li>` : ""; }).join("")}</ul></div>` : `<div><h3>${esc(T.lados[k])}</h3><p>Nenhum entre os acórdãos lidos.</p></div>`);
-  $("resumo").innerHTML = `<h2>Resumo</h2>
-    <p class="leitura">Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map(esc).join(", do ").replace(/, (do [^,]+)$/, " e $1")}` : ""} em ${dataBr(R.feito)}. Toque em uma citação para ver a ementa e o link oficial.</p>
-    ${T.mudou.length ? `<p class="aviso"><b>Novidade depois deste resumo:</b> ${esc(T.mudou.join("; "))}. O texto abaixo ainda não considera isso.</p>` : ""}
-    ${T.leis?.length ? `<div class="aviso atencao">${T.leis.map((l) => `<p><b>A ${/^Lei/.test(l.nome) ? "lei" : "regra"} mudou em ${dataBr(l.desde)}.</b> ${escRS(l.texto)} <a href="${esc(l.link)}" target="_blank" rel="noopener">${/^Lei/.test(l.nome) ? `Ler a ${esc(l.nome)}` : "Ler a notícia do STF"}</a></p>`).join("")}</div>` : ""}
-    <p class="frase">${escRS(R.frase)}</p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
-    ${R.pontos.map((p) => `<h3>${escRS(p.titulo)}</h3><p>${comCitas(p.texto)}</p>`).join("")}`;
   $("lados").innerHTML = `<details><summary><h2>Decisões dos dois lados</h2></summary><div class="dois-lados">${lado("favor")}${lado("contra")}</div></details>`; $("lados").hidden = false;
 }
 
@@ -182,7 +167,7 @@ try {
   if (!slug || r.status === 404) throw Object.assign(new Error("tema"), { semTema: true });
   T = await r.json(); porId = new Map(T.docs.map((d) => [d.uid, d]));
   document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("pergunta").textContent = T.pergunta; $("compartilhar").hidden = false;
-  $("tudo").hidden = $("partes").hidden = false; $("carregando").hidden = true;
+  $("tudo").hidden = $("partes").hidden = false; $("tudo").classList.remove("so-resumo"); $("carregando").hidden = true;
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${doTST() ? `<p class="nota">No TST, o mesmo acórdão costuma tratar de vários assuntos. Aqui o resultado é o deste assunto, tirado do trecho da ementa que fala dele; na pesquisa, aparece o do recurso inteiro. Boa parte é agravo contra a decisão que barrou o recurso: quando ele é negado, em geral o TST não chegou a examinar o assunto.</p>` : ""}${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
   desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); desenharLista(); marcarParte();
   abrirParte(location.hash.slice(1)); if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

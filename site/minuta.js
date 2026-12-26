@@ -3,7 +3,7 @@
 import { destaques } from "./nucleo/busca.js";
 import { esconderDados } from "./peca.js";
 import { $, copiar, recado, itemAcordao, atosDoAcordao, faixa, chavesDe, porCento } from "./pecas.js";
-import { esc, num, perguntaMinuta } from "./formatar.js";
+import { esc, num, paginaTema, perguntaMinuta } from "./formatar.js";
 import { RESULTADOS } from "./config.js";
 
 const POUCOS = 30, VEZ = 3, NA_IA = 4; // com menos que POUCOS acórdãos, não soma outro assunto sozinho
@@ -33,7 +33,7 @@ export function ligarMinuta({ buscar, pesquisar, aoSair }) {
   function dentro(t, i) {
     const q = consulta(t);
     return `<p class="rotulo" id="rot${i}">Assuntos usados na pesquisa</p><div class="assuntos" role="group" aria-labelledby="rot${i}">${opcoes(t).map((o) => `<button type="button" data-q="${esc(o.q)}" aria-pressed="${t.usa.has(o.q)}">${esc(o.rotulo)}</button>`).join("")}</div>` +
-      t.prontos.map((p) => `<a class="tema-pronto" data-area="${esc(p.area)}" target="_blank" href="tema.html?t=${esc(p.slug)}"><b>${esc(p.titulo)}</b><span>Já há um tema pronto, com resumo e súmulas. <u>Ver o tema</u></span></a>`).join("") +
+      t.prontos.map((p) => `<a class="tema-pronto" data-area="${esc(p.area)}" target="_blank" href="${paginaTema(esc(p.slug))}"><b>${esc(p.titulo)}</b><span>Já há um tema pronto, com resumo e súmulas. <u>Ver o tema</u></span></a>`).join("") +
       (t.r?.total ? `${faixa(t.r.placar)}<ol class="lista">${itens(t, t.docs, 0)}</ol><div class="linha-botoes">${t.docs.length < t.r.total ? `<button class="botao" type="button" data-mais>Mostrar mais ${VEZ}</button>` : ""}<button class="botao leve" type="button" data-pesquisar>Filtrar na pesquisa</button></div>` :
         `<p>${q ? "Nenhum acórdão da base trata de tudo isso junto. Desmarque um dos assuntos." : "Marque ao menos um assunto."}</p>`);
   }

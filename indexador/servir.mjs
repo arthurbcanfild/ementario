@@ -4,6 +4,7 @@ const [site, dados, porta] = [path.resolve("site"), path.resolve(process.env.IND
 const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 http.createServer((q, r) => {
   let p = decodeURIComponent(new URL(q.url, "http://x").pathname); if (p.endsWith("/")) p += "index.html";
+  if (/^\/tema-[a-z0-9-]+\.html$/.test(p)) p = "/tema.html"; // no ar, cada tema tem a própria página, feita na montagem
   const [raiz, rel] = p.startsWith("/dados/") ? [dados, p.slice(7)] : [site, p.slice(1)], arq = path.resolve(raiz, rel);
   if (!arq.startsWith(raiz + path.sep) || !fs.existsSync(arq) || !fs.statSync(arq).isFile()) { r.writeHead(404).end("não encontrado"); return; }
   const t = fs.statSync(arq).size, h = { "Content-Type": TIPOS[path.extname(arq)] ?? "application/octet-stream", "Accept-Ranges": "bytes" }, m = /bytes=(\d+)-(\d+)/.exec(q.headers.range ?? "");

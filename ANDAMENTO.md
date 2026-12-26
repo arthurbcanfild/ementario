@@ -54,6 +54,7 @@ Atualizado em 26/12/2026.
 - **Referência ABNT:** "Copiar em ABNT" em cada acórdão aberto e "Em ABNT" na pasta, em ordem alfabética (`referenciaAbnt` em `site/formatar.js`). Segue a NBR 6023, itens 7.11.3 e 7.11.4, com a mudança de 2025 ("julgado em"). O texto de 2018 foi lido inteiro nesses itens; o de 2025, por um resumo publicado pela ECA-USP. Tribunal novo precisa do nome em `CORTE` (`site/config.js`); um teste cobra.
 - **Acompanhar assunto (`site/acompanhar.js`):** o início mostra quantos acórdãos novos entraram na pesquisa que a pessoa acompanha, até 10. Sem servidor, não há e-mail: a conta é feita no aparelho quando ela abre o site e a base mudou. Compara os últimos 180 dias por uma marca de dia, relator e tamanho da ementa; se uma regra nova mudar o texto de uma ementa recente, ela pode aparecer como nova uma vez. Testado simulando acórdãos que faltavam.
 - **Abertura mais rápida:** o índice fica guardado no navegador (só a versão atual), vem antes das colunas, e as posições das palavras vêm junto com as listas. Link direto, com celular simulado e os dados do ar: primeira visita de 3,1 s para 2,9 s; volta ao site de 3,1 s para 2,0 s. O que ainda pesa na primeira são 1,7 MB de colunas; dividi-las seria o próximo passo.
+- **Para o Google achar (`indexador/paginas.mjs`):** a montagem gera o `sitemap.xml`, com o início, as páginas fixas e uma por tema. Cada página de tema já sai com título, pergunta e resumo escritos; antes vinha vazia e dependia do JavaScript. Os links do site levam ao endereço próprio do tema, e a pasta e o molde `tema.html` ficam fora da busca. Conferido com os 103 temas do ar.
 - **Minha pasta (`site/guardados.js`):** os acórdãos guardados ficam no `localStorage` do navegador. Nada é enviado.
 - **Revisão visual de 26/12/2026:** a lista de Entendimentos virou a mesma gaveta de pastas do início (no celular, de cerca de 25 telas para menos de 3), com caixa de pesquisa e filtro dos temas em que STJ e TJSC diferem. Na página do tema, "Decisões dos dois lados" abre ao toque no celular e a barra marca a parte que está na tela. Cobertura mais enxuta.
 
@@ -64,6 +65,7 @@ Atualizado em 26/12/2026.
 4. ~~Contato para pedidos de remoção~~: preenchido em `site/config.js`.
 5. **Nome do site.** "Ementário" é provisório.
 6. **Ler alguns resumos** dos temas antes de divulgar o site.
+7. **Cadastrar o site no Google Search Console** (grátis, com a conta Google do dono): tipo "Prefixo do URL", endereço do site, opção "Tag HTML". O código entra em `google`, no `site/config.js`; depois de publicar, tocar em Verificar e enviar `sitemap.xml` em Sitemaps.
 
 ## Números reais
 
