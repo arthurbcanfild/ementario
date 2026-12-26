@@ -161,7 +161,7 @@ Testes feitos em 26/12/2026.
 ## Decisões
 - O limite de 1 GB é de cada site do GitHub Pages. Tribunal que não couber aqui vai para outro repositório de dados, e a pesquisa junta tudo. Com muitos tribunais, só os principais abrem sozinhos ("padrao": false nos outros).
 - Índice estático, lido em pedaços pelo navegador: não há servidor para pagar nem para cair.
-- TJSC: teto de 440 mil acórdãos, os mais recentes, para o site ficar perto de 860 MB e sobrar espaço para o STJ crescer. O número está em `indexador/tribunais.json`.
+- TJSC: teto de 480 mil acórdãos, os mais recentes (`maximo` em `indexador/tribunais.json`). Hoje a base tem 453.040 e cabe inteira; o site fica com cerca de 700 MB dos 1.000. Baixar o teto tira os mais antigos e derruba os resumos que os citam.
 
 ## Próximo passo
 Receber as bases dos outros tribunais (PR 8) e publicar: TRF4 no `jurisprudencia-dados-2`, TRF2 e TRF6 no `-3`, TST no `-4`. Se algum passar de 1 GB, criar mais um.
