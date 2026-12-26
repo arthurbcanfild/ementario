@@ -241,13 +241,13 @@ export class Buscador {
     if (ordem === "recentes") r.hits.sort((a, b) => b.t.col.dia[b.d] - a.t.col.dia[a.d]);
     else r.hits.sort((a, b) => b.s - a.s || b.t.col.dia[b.d] - a.t.col.dia[a.d]);
     const semTermo = q.grupos.filter((g, i) => !achados[i]).map((g) => g.rotulo);
-    return { consulta: q, semTermo, total: r.hits.length, placar: r.placar, anos: r.anos, facetas: r.facetas, ampliada: r.ampliada,
+    return { consulta: q, semTermo, total: r.hits.length, placar: r.placar, anos: r.anos, todosAnos: r.todosAnos, facetas: r.facetas, ampliada: r.ampliada,
       pagina: (de, n) => Promise.all(r.hits.slice(de, de + n).map(async (h) => ({ ...(await h.t.texto(h.d)), pontos: h.s }))) };
   }
 
   #pontuar(dados, idf, minimo, obrig, filtros, ng) {
     let barrados = 0;
-    const hits = [], placar = {}, anos = {}, facetas = { tribunal: {}, materia: {}, resultado: {}, orgao: {}, relator: {}, classe: {} };
+    const hits = [], placar = {}, anos = {}, todosAnos = {}, facetas = { tribunal: {}, materia: {}, resultado: {}, orgao: {}, relator: {}, classe: {} };
     const dia = (s, padrao) => (s ? (Date.parse(s) - DIA0) / 864e5 : padrao);
     const de = dia(filtros.de, 0), ate = dia(filtros.ate, 65535), campos = ["materia", "resultado", "orgao", "relator", "classe"];
     for (const { t, tfs, fora, junto } of dados) {
@@ -265,23 +265,24 @@ export class Buscador {
           if (f) { massa += idf[g]; s += idf[g] * f * (K1 + 1) / (f + norma); } else if (obrig[g]) { massa = -1; break; }
         }
         if (massa < minimo || (ng && !s)) continue;
-        if (c.dia[d] < de || c.dia[d] > ate) { barrados++; continue; }
         // as contagens de um filtro ignoram o próprio filtro
         let falhas = 0, qual = -1;
         for (let k = 0; k < campos.length; k++) if (passa[k] && !passa[k][c[campos[k]][d]]) { falhas++; qual = k; }
-        if (falhas) barrados++;
-        if (falhas > 1) continue;
+        const a = t.ano[d], foraData = c.dia[d] < de || c.dia[d] > ate;
+        if (!falhas) { const x = L.resultado[c.resultado[d]]; (todosAnos[a] ??= {})[x] = (todosAnos[a][x] ?? 0) + 1; }
+        if (falhas || foraData) barrados++;
+        if (falhas > 1 || foraData) continue;
         if (falhas === 1) { conta[qual][c[campos[qual]][d]]++; continue; }
         for (let k = 0; k < campos.length; k++) conta[k][c[campos[k]][d]]++;
         hits.push({ t, d, s: s + junto[d] });
-        const res = L.resultado[c.resultado[d]], a = t.ano[d];
+        const res = L.resultado[c.resultado[d]];
         placar[res] = (placar[res] ?? 0) + 1;
         (anos[a] ??= {})[res] = (anos[a][res] ?? 0) + 1;
         facetas.tribunal[t.sigla] = (facetas.tribunal[t.sigla] ?? 0) + 1;
       }
       campos.forEach((k, i) => conta[i].forEach((n, j) => { if (n) facetas[k][L[k][j]] = (facetas[k][L[k][j]] ?? 0) + n; }));
     }
-    return { hits, placar, anos, facetas, barrados };
+    return { hits, placar, anos, todosAnos, facetas, barrados };
   }
 }
 

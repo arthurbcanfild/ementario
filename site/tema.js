@@ -1,25 +1,26 @@
 // Página de um tema: lê um arquivo pronto (dados/entendimentos/<tema>.json), sem baixar o índice da pesquisa.
-import { CONFIG } from "./config.js";
+import { CONFIG, RESULTADOS } from "./config.js";
 import { num, dataBr, esc, processoBr, citacao, frasePlacar } from "./formatar.js";
-import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, marcar, porCento } from "./pecas.js";
+import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, alternarEmenta, porCento } from "./pecas.js";
 import { destaques } from "./nucleo/busca.js";
 
 const PAGINA = 5, NOMES = { defesa: "Defesa", mp: "Ministério Público", autor: "Autor", reu: "Réu", "": "Não deu para identificar" };
 const p0 = new URLSearchParams(location.search), slug = (p0.get("t") ?? "").replace(/[^a-z0-9-]/g, "");
 let T, porId, visiveis = [], mostrados = 0;
-const est = { tribunal: "", orgao: "", quem: null, recortes: new Set(), ordem: "relevancia" };
+const est = { tribunal: "", orgao: "", quem: null, ano: "", resultado: "", recortes: new Set(), ordem: "relevancia" };
 
 const nomeQuem = (q) => T.nomes?.[q] ?? NOMES[q];
 const aceitos = (p) => (p.aceitou ?? 0) + (p.em_parte ?? 0);
 
 // ---------- contas sobre o cubo: [tribunal, órgão, ano, resultado, quem, recortes, quantidade]
-function somar({ quem = est.quem, recortes = est.recortes } = {}) {
+function somar({ quem = est.quem, recortes = est.recortes, ano: soAno = est.ano, resultado = est.resultado } = {}) {
   const { dim } = T, tri = est.tribunal ? dim.tribunal.indexOf(est.tribunal) : -1, org = est.orgao ? dim.orgao.indexOf(est.orgao) : -1, q = quem === null ? -1 : dim.quem.indexOf(quem);
   const masc = [...recortes].reduce((m, i) => m | (1 << i), 0), r = { total: 0, placar: {}, anos: {} };
   if (quem !== null && q < 0) return r;
   for (const [t, o, a, x, k, m, n] of T.cubo) {
     if ((tri >= 0 && t !== tri) || (org >= 0 && o !== org) || (q >= 0 && k !== q) || (m & masc) !== masc) continue;
-    const res = dim.resultado[x], ano = dim.ano[a]; r.total += n; r.placar[res] = (r.placar[res] ?? 0) + n; (r.anos[ano] ??= {})[res] = (r.anos[ano][res] ?? 0) + n;
+    const res = dim.resultado[x], ano = dim.ano[a]; if ((soAno && ano !== soAno) || (resultado && res !== resultado)) continue;
+    r.total += n; r.placar[res] = (r.placar[res] ?? 0) + n; (r.anos[ano] ??= {})[res] = (r.anos[ano][res] ?? 0) + n;
   }
   return r;
 }
@@ -35,24 +36,25 @@ function desenharResumo() {
   $("resumo").innerHTML = `<h2>Resumo</h2>
     <p class="ia"><b>Resumo feito por IA, ainda não conferido por uma pessoa. Veja o link oficial.</b> Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map(esc).join(" e do ")}` : ""} em ${dataBr(R.feito)}. Toque em uma citação para ver a ementa e o link.</p>
     ${T.mudou.length ? `<p class="aviso">Mudou depois deste resumo: ${esc(T.mudou.join("; "))}.</p>` : ""}
-    <p class="frase"><span>${esc(R.frase)}</span></p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
+    <p class="frase">${esc(R.frase)}</p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
     ${R.pontos.map((p) => `<h3>${esc(p.titulo)}</h3><p>${comCitas(p.texto)}</p>`).join("")}
     <details class="dobra" open><summary>Decisões dos dois lados</summary>${lado("favor")}${lado("contra")}</details>`;
 }
 
 // ---------- números
-const linha = (attr, nome, r, ativo) => `<button type="button" ${attr} aria-pressed="${ativo}" ${r.total ? "" : "disabled"}><span>${esc(nome)}</span><b>${num(r.total)}</b><small>${r.total ? porCento(aceitos(r.placar), r.total) : "–"}</small></button>`;
+const linha = (attr, nome, r, ativo) => `<button type="button" ${attr} aria-pressed="${ativo}" ${r.total ? "" : "disabled"}><span>${esc(nome)}</span><b>${num(r.total)}</b><small>${r.total && !est.resultado ? porCento(aceitos(r.placar), r.total) : "–"}</small></button>`;
 const cabeca = (a) => `<div class="linhas-cab" aria-hidden="true"><span>${a}</span><span>Acórdãos</span><span>Aceitos</span></div>`;
 function desenharNumeros() {
-  const r = somar(), f = frasePlacar(r.total, r.placar);
-  $("placar").innerHTML = r.total ? `<p class="grande">${f.total}</p>${barraPlacar(r.placar, r.total)}<p class="nota">O placar conta recursos, não teses. Negar o recurso de um lado pode ser vitória do outro.</p>` : `<p>Nenhum acórdão com esses filtros.</p>`;
-  $("grafico").innerHTML = $("tabela").innerHTML = ""; if (r.total) graficoAnos($("grafico"), $("tabela"), r.anos);
+  const r = somar(), f = frasePlacar(r.total, r.placar), geral = somar({ resultado: "" }), anos = somar({ ano: "" }).anos;
+  $("total").textContent = r.total ? f.total : "";
+  $("placar").innerHTML = geral.total ? `${barraPlacar(geral.placar, geral.total, { filtrar: true, escolhidos: est.resultado ? [est.resultado] : [] })}<p class="nota">Toque em um resultado ou em um ano para ver só esses. O placar conta recursos, não teses. Negar o recurso de um lado pode ser vitória do outro.</p>` : `<p>Nenhum acórdão com esses filtros.</p>`;
+  $("grafico").innerHTML = $("tabela").innerHTML = ""; if (Object.keys(anos).length) graficoAnos($("grafico"), $("tabela"), anos, { ano: est.ano, aoEscolher: (a) => { est.ano = a; refazer(); } });
   $("recortes").innerHTML = `<div class="linhas">${cabeca("A ementa fala de")}${T.recortes.map((n, i) => linha(`data-r="${i}"`, n, somar({ recortes: new Set([...est.recortes, i]) }), est.recortes.has(i))).join("")}</div>`;
   const todos = ["defesa", "mp", "autor", "reu", ""].filter((q) => T.dim.quem.includes(q)).map((q) => [q, somar({ quem: q })]), ni = todos.find(([q]) => q === "")?.[1].total ?? 0, soma = todos.reduce((s, [, x]) => s + x.total, 0);
   // com poucos identificados, uma tabela enganaria: fica só a frase
   const poucos = T.quemPoucos; $("notaQuem").textContent = poucos ? `Neste assunto, a ementa só deixa claro quem recorreu em ${num(soma - ni)} de ${num(soma)} acórdãos. É pouco para um placar por quem recorreu; quando dá para saber, está escrito em cada acórdão abaixo.` : `A ementa permitiu identificar em ${num(soma - ni)} de ${num(soma)} acórdãos.`;
   $("quem").innerHTML = poucos ? "" : `<div class="linhas">${cabeca("Quem recorreu ou pediu")}${todos.map(([q, x]) => linha(`data-q="${q}"`, nomeQuem(q), x, est.quem === q)).join("")}</div>`;
-  $("ativos").innerHTML = [...est.recortes].map((i) => [`data-r="${i}"`, T.recortes[i]]).concat(est.quem === null ? [] : [[`data-q="${est.quem}"`, nomeQuem(est.quem)]]).map(([a, n]) => `<button type="button" ${a} aria-label="Retirar filtro ${esc(n)}">${esc(n)} ✕</button>`).join("");
+  $("ativos").innerHTML = [...est.recortes].map((i) => [`data-r="${i}"`, T.recortes[i]]).concat(est.quem === null ? [] : [[`data-q="${est.quem}"`, nomeQuem(est.quem)]], est.ano ? [[`data-ano="${est.ano}"`, est.ano]] : [], est.resultado ? [[`data-resultado="${est.resultado}"`, RESULTADOS[est.resultado].nome]] : []).map(([a, n]) => `<button type="button" ${a} aria-label="Retirar filtro ${esc(n)}">${esc(n)} ✕</button>`).join("");
 }
 function desenharFiltros() {
   $("tribunal").innerHTML = `<option value="">${T.dim.tribunal.length > 1 ? "Todos" : `${esc(T.dim.tribunal[0])} (único na base)`}</option>` + (T.dim.tribunal.length > 1 ? T.dim.tribunal.map((t) => `<option>${esc(t)}</option>`).join("") : "");
@@ -68,15 +70,15 @@ function marcasDe(d) {
   return destaques(d.ementa, T.consulta);
 }
 const notaDe = (d) => (d.nota ? `<p class="anota"><b>Nota da IA:</b> ${esc(d.nota.texto)}${d.quem ? ` <span class="junto">Quem recorreu: ${esc(d.quem === "mp" || /^INSS/.test(nomeQuem(d.quem)) ? nomeQuem(d.quem) : nomeQuem(d.quem).toLowerCase())}.</span>` : ""}</p>` : "");
-const item = (d) => itemAcordao(d, marcasDe(d), d.uid, { nota: notaDe(d), tam: 360 });
+const item = (d) => itemAcordao(d, marcasDe(d), d.uid, { nota: notaDe(d) });
 function desenharLista(zerar = true) {
   if (zerar) {
     const masc = [...est.recortes].reduce((m, i) => m | (1 << i), 0);
-    visiveis = T.docs.filter((d) => (!est.tribunal || d.tribunal === est.tribunal) && (!est.orgao || d.orgao === est.orgao) && (est.quem === null || d.quem === est.quem) && (d.m & masc) === masc);
+    visiveis = T.docs.filter((d) => (!est.tribunal || d.tribunal === est.tribunal) && (!est.orgao || d.orgao === est.orgao) && (est.quem === null || d.quem === est.quem) && (!est.ano || d.julgado.startsWith(est.ano)) && (!est.resultado || d.resultado === est.resultado) && (d.m & masc) === masc);
     if (est.ordem === "recentes") visiveis = [...visiveis].sort((a, b) => (a.julgado < b.julgado ? 1 : -1));
     mostrados = 0; $("lista").replaceChildren();
     const u = new URLSearchParams({ q: T.pesquisa }); for (const [k, v] of Object.entries(T.filtros)) for (const x of v) u.append(k, x);
-    if (est.tribunal) u.append("t", est.tribunal); if (est.orgao) u.append("orgao", est.orgao); if (est.ordem === "recentes") u.set("ordem", "recentes");
+    if (est.tribunal) u.append("t", est.tribunal); if (est.orgao) u.append("orgao", est.orgao); if (est.resultado) u.append("resultado", est.resultado); if (est.ano) { u.set("de", `${est.ano}-01-01`); u.set("ate", `${est.ano}-12-31`); } if (est.ordem === "recentes") u.set("ordem", "recentes");
     $("naPesquisa").href = "./?" + u;
     const total = somar().total;
     $("notaLista").textContent = visiveis.length ? `Aqui estão ${num(visiveis.length)} dos ${num(total)} acórdãos com esses filtros: os lidos para o resumo, os mais novos e exemplos de cada recorte.` : `Nenhum dos acórdãos separados para esta página tem esses filtros. Veja todos na pesquisa.`;
@@ -94,12 +96,14 @@ function desenharOficial() {
 const refazer = () => { desenharNumeros(); desenharLista(); };
 const alternar = (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  const sel = b.dataset.r !== undefined ? `#recortes [data-r="${b.dataset.r}"]` : `#quem [data-q="${b.dataset.q}"]`;
+  const x = b.dataset, sel = x.r !== undefined ? `#recortes [data-r="${x.r}"]` : x.resultado ? `#placar [data-resultado="${x.resultado}"]` : `#quem [data-q="${x.q}"]`;
   if (b.dataset.r !== undefined) { const i = +b.dataset.r; est.recortes.has(i) ? est.recortes.delete(i) : est.recortes.add(i); }
   else if (b.dataset.q !== undefined) est.quem = est.quem === b.dataset.q ? null : b.dataset.q;
+  else if (x.resultado) est.resultado = est.resultado === x.resultado ? "" : x.resultado;
+  else if (x.ano) est.ano = "";
   refazer(); if (e.currentTarget.id !== "ativos") document.querySelector(sel)?.focus({ preventScroll: true });
 };
-for (const x of ["recortes", "quem", "ativos"]) $(x).addEventListener("click", alternar);
+for (const x of ["recortes", "quem", "ativos", "placar"]) $(x).addEventListener("click", alternar);
 $("tribunal").onchange = () => { est.tribunal = $("tribunal").value; est.orgao = ""; desenharFiltros(); refazer(); };
 $("orgao").onchange = () => { est.orgao = $("orgao").value; refazer(); };
 $("ordem").onchange = () => { est.ordem = $("ordem").value; desenharLista(); };
@@ -111,7 +115,7 @@ document.addEventListener("click", (e) => {
   const li = b.closest("li"), d = porId.get(li.dataset.i);
   if (b.dataset.a === "citar") copiar(citacao(d), "Citação copiada.");
   if (b.dataset.a === "ementa") copiar(`${d.ementa}\n${citacao(d)}`, "Ementa e citação copiadas.");
-  if (b.dataset.a === "inteira") { li.querySelector(".ementa").innerHTML = marcar(d.ementa, marcasDe(d)); b.remove(); }
+  if (b.dataset.a === "inteira") alternarEmenta(b, d, marcasDe(d));
 });
 $("folha").addEventListener("click", (e) => { if (e.target === $("folha") || e.target.closest("[data-fechar]")) $("folha").close(); });
 
@@ -119,7 +123,7 @@ try {
   const r = await fetch(`${CONFIG.dados}entendimentos/${slug}.json`, { cache: "no-cache" });
   if (!slug || r.status === 404) throw Object.assign(new Error("tema"), { semTema: true });
   T = await r.json(); porId = new Map(T.docs.map((d) => [d.uid, d]));
-  document.title = `${T.titulo} | ${CONFIG.nome}`; $("titulo").textContent = T.titulo; $("pergunta").textContent = T.pergunta;
+  document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("pergunta").textContent = T.pergunta;
   $("tudo").hidden = $("partes").hidden = false; $("carregando").hidden = true;
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
   desenharResumo(); desenharFiltros(); desenharNumeros(); desenharOficial(); desenharLista();

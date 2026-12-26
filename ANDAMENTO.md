@@ -12,6 +12,7 @@ Atualizado em 26/12/2026.
 - **Remoção de acórdão a pedido:** `node indexador/remover.mjs BASE NUMERO` tira o acórdão na próxima montagem.
 
 ## Em andamento
+- **Visual novo, esperando aprovação:** pastas coloridas por área, que abrem ao toque; gráfico em pilhas de folhas, em que tocar num ano ou resultado filtra a lista; sugestões enquanto a pessoa digita; tarja com o resultado em cada acórdão; ementa inteira dividida em parágrafos. Testado em navegador automático (Chromium) com telas de 320 a 1440 pontos; não foi testado num aparelho de verdade nem no Safari. Em 1.558 acórdãos reais, a ementa dividida ficou igual, letra por letra, à da base.
 - **TJSC:** coleta das câmaras, do mais recente para o mais antigo, no portal antigo. Roda no GitHub Actions, com 6 páginas ao mesmo tempo, e retoma de onde parou. No teste, 11.046 acórdãos em 87 segundos; os 440 mil devem levar cerca de 1 hora. Um dia lido pelo jeito antigo e pelo novo deu os mesmos 160 acórdãos.
 
 ## Depende de uma pessoa

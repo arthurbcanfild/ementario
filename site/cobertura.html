@@ -5,19 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cobertura | Ementário</title>
 <meta name="description" content="Tribunais, período, quantidade de acórdãos e última atualização da base.">
-<meta name="theme-color" content="#ffe14a">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<header class="topo baixo"><div class="largura"><div class="barra"><a class="nome" href="./">Ementário</a><nav><a href="entendimentos.html">Entendimentos</a><a href="cobertura.html" aria-current="page">Cobertura</a><a href="sobre.html">Como funciona</a></nav></div></div></header>
+<header class="topo">
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-nc)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./">Pesquisa</a><a href="entendimentos.html">Entendimentos</a><a href="cobertura.html" aria-current="page">Cobertura</a><a href="sobre.html">Como funciona</a></nav></div>
+  <div class="capa"><div class="largura">
+    <h1>O que já está na base</h1>
+    <p>Tribunais incluídos, período, quantidade e o que ainda falta.</p>
+  </div></div>
+</header>
 <main class="largura texto">
-<h1>O que já está na base</h1>
 <div id="dentro"><p class="carregando">Carregando…</p></div>
 <h2>O que ainda falta</h2>
 <div id="fora"></div>
 <p class="nota">Mesmo nos tribunais já incluídos, a base pode não ter todos os julgados.</p>
 </main>
+<footer class="pe"><div class="largura">
+  <p>As ementas vêm de bases públicas dos tribunais. A base pode não ter todos os julgados: confira sempre no site oficial antes de citar.</p>
+  <p><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
+</div></footer>
 <script type="module">
 import { num, dataBr, esc } from "./formatar.js";
 import { CONFIG } from "./config.js";
@@ -26,7 +37,7 @@ try {
   document.getElementById("dentro").innerHTML = c.tribunais.map((t) => {
     const anos = Object.entries(t.anos), max = Math.max(...anos.map((a) => a[1]));
     return `<h2>${esc(t.sigla)}, ${esc(t.nome)}</h2><p><b>${num(t.n)} acórdãos</b> julgados de ${dataBr(t.de)} a ${dataBr(t.ate)}.<br>Última atualização: ${dataBr(t.atualizado)}.<br>Fonte: <a href="${esc(t.url)}">${esc(t.fonte)}</a>${t.licenca ? ` (licença ${esc(t.licenca)})` : ""}.</p>
-    <table><thead><tr><th>Ano</th><th style="width:60%"></th><th class="n">Acórdãos</th></tr></thead><tbody>${anos.map(([a, n]) => `<tr><td>${a}</td><td><span style="display:block;height:.9rem;margin-top:.35rem;border-radius:0 4px 4px 0;background:var(--caneta);width:${(100 * n) / max}%"></span></td><td class="n">${num(n)}</td></tr>`).join("")}</tbody></table>${t.aviso ? `<p class="nota">Atenção: ${esc(t.aviso)}</p>` : ""}`;
+    <table><thead><tr><th>Ano</th><th style="width:60%"></th><th class="n">Acórdãos</th></tr></thead><tbody>${anos.map(([a, n]) => `<tr><td>${a}</td><td><span class="barra-ano" style="width:${(100 * n) / max}%"></span></td><td class="n">${num(n)}</td></tr>`).join("")}</tbody></table>${t.aviso ? `<p class="nota">Atenção: ${esc(t.aviso)}</p>` : ""}`;
   }).join("");
   document.getElementById("fora").innerHTML = `<table><tbody>${c.pendentes.map((p) => `<tr><th scope="row" style="width:38%">${esc(p.sigla)}</th><td>${esc(p.motivo)}</td></tr>`).join("")}</tbody></table>`;
 } catch { document.getElementById("dentro").innerHTML = "<p>Não foi possível carregar. Confira sua conexão e recarregue a página.</p>"; }

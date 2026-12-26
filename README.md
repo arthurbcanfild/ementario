@@ -53,6 +53,6 @@ O código usa a [licença MIT](LICENSE). Os textos das decisões são públicos 
 - TJSC: [pesquisa pública de jurisprudência](https://busca.tjsc.jus.br/jurisprudencia/).
 - Teses e súmulas vinculantes do STF: [Banco Nacional de Precedentes](https://pangeabnp.pdpj.jus.br/), do CNJ.
 
-Fonte tipográfica: Atkinson Hyperlegible Next (licença OFL).
+Fontes tipográficas: Besley e Libre Franklin (licença OFL, textos em `site/fontes/`).
 
 Matéria e resultado são definidos por regras automáticas e podem ter erro. O site não substitui a leitura da decisão no link oficial.
