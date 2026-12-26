@@ -6,7 +6,9 @@ Atualizado em 26/12/2026.
 - **Site no ar desde 26/12/2026:** [arthurbcanfild.github.io/projeto-jurisprudencia](https://arthurbcanfild.github.io/projeto-jurisprudencia/). Testado no endereço real, no tamanho de um celular: início, uma pesquisa, os 20 temas listados, um tema, cobertura e "Como funciona", sem erros.
 - **STJ, últimos 5 anos:** 232.481 acórdãos na conferência de hoje, de 02/02/2022 a 26/11/2026. A coleta semanal já trouxe mais 1.571 (234.052).
 - **Pesquisa:** palavras, frase exata, exclusão, sinônimos jurídicos, filtros, placar, gráfico por ano, copiar citação e "Analisar com a minha IA". "Sem registro" e "não contratado" agora sobem na lista, em vez de serem ignorados.
-- **Entendimentos:** 36 temas com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
+- **Entendimentos:** 60 temas em 14 áreas, com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
+- **STJ e TJSC lado a lado:** cada tema mostra o que cada tribunal decide e se a regra é a mesma. Dos 60 temas, em 40 a regra é a mesma e em 14 há diferença em algum ponto; em 6 não há comparação, com o motivo na página ou por falta de casos lidos. Texto feito por IA, com citação conferida por programa.
+- **Pesquisa em várias bases:** um tribunal pode vir dividido por ano e morar em outro repositório de dados (`"onde"` em `indexador/tribunais.json`; modelo em `indexador/repositorio-de-dados.yml`). Testado com dados inventados: dividido e em outro servidor, dá o mesmo resultado do inteiro. Ainda sem uso real.
 - **Coleta semanal na nuvem:** baixa o que há de novo, monta o site inteiro, confere os resumos e avisa se algum tema precisa ser refeito. Testada em 26/12/2026.
 - **Repositório pronto para receber contribuições:** licença MIT, [CONTRIBUTING.md](CONTRIBUTING.md), testes automáticos em cada proposta. Histórico conferido: sem senha, chave, e-mail pessoal ou dado bruto.
 - **Remoção de acórdão a pedido:** `node indexador/remover.mjs BASE NUMERO` tira o acórdão na próxima montagem.
@@ -90,6 +92,24 @@ Furto foi lido na conversa principal (60 acórdãos, de 35 a 45 mil tokens). Os 
 | União estável | 323 | 191 | Medicamento | 481 | 261 |
 | Paternidade | 214 | 202 | Cobertura de plano | 3.187 | 182 |
 
+### Os 24 temas da segunda leva, de 26/12/2026
+Entraram as áreas Execução penal, Bancário, Saúde, Imobiliário e Ambiental. Ajudantes leram cerca de 40 acórdãos por tema, do STJ e do TJSC, e completaram com o TJSC os temas antigos que só tinham STJ. Conferência: os 60 temas passaram em `conferir_notas`; 12 acórdãos por trás das diferenças entre os tribunais foram relidos, sem erro. Falta a leitura por uma pessoa.
+
+| Tema | Acórdãos | Tema | Acórdãos |
+|---|---|---|---|
+| Justiça gratuita | 8.853 | Estupro de vulnerável: prova e consentimento | 1.173 |
+| Pena acima do mínimo (dosimetria) | 7.024 | Voo atrasado, cancelado ou mala perdida | 986 |
+| Carro financiado tomado por falta de pagamento | 3.729 | Desistir da compra de imóvel | 942 |
+| Valor dos honorários que o perdedor paga | 3.618 | Cobrar empresa em recuperação judicial | 851 |
+| Indulto e redução da pena por decreto | 3.306 | Erro médico e de hospital | 849 |
+| Seguro de vida e invalidez | 2.862 | Embriaguez ao volante | 831 |
+| Saída temporária ("saidinha") | 2.514 | Crime ambiental | 802 |
+| Falta grave na prisão | 2.274 | Auxílio-doença e aposentadoria por invalidez | 782 |
+| Falta ou corte de energia elétrica | 1.569 | Imóvel com defeito de construção | 725 |
+| Aluguel atrasado e despejo | 1.479 | Construção em área de preservação | 535 |
+| Remição: estudo, trabalho e leitura diminuem a pena | 1.344 | Ofensa na internet, na imprensa e uso de imagem | 481 |
+| Prisão domiciliar | 1.247 | ITBI: imposto na compra de imóvel | 461 |
+
 ### Os 16 temas de 26/12/2026
 Escolhidos pela quantidade de acórdãos em cada área. Oito ajudantes leram 40 acórdãos por tema, do STJ e do TJSC. Conferência: os 36 temas passaram em `conferir_notas`; os números e datas de 129 frases foram comparados com a ementa ou com o texto oficial da súmula ou do tema; 41 acórdãos citados foram relidos. Nenhum erro encontrado. Falta a leitura por uma pessoa.
 
@@ -123,15 +143,15 @@ Testes feitos em 26/12/2026.
 - Até maio de 2026 o STJ publicava só uma seleção de acórdãos nos dados abertos; de junho em diante publica muito mais. O salto em 2026 não significa mais julgamentos.
 - Os dados do STJ não dizem se o processo corre em segredo de justiça. O site mostra só o que o tribunal já publica, sem nomes de partes.
 - TJSC: sem segredo de justiça e sem turmas recursais (cerca de 109 mil acórdãos).
-- Os resumos dos temas leram só acórdãos do STJ e só a ementa.
+- Os resumos dos temas leram só a ementa, e de uma amostra: "igual" ou "diferente" vale para os casos lidos.
 - Regras automáticas erram. O link oficial está em todos os resultados.
 
 - Um prenome raro, fora da lista de `coleta/prenomes.txt`, ainda pode aparecer sozinho em ementa em maiúsculas.
 
 ## Decisões
-- Dos estaduais, só o TJSC por enquanto, para não estourar o 1 GB grátis.
+- O limite de 1 GB é de cada site do GitHub Pages. Tribunal que não couber aqui vai para outro repositório de dados, e a pesquisa junta tudo. Com muitos tribunais, só os principais abrem sozinhos ("padrao": false nos outros).
 - Índice estático, lido em pedaços pelo navegador: não há servidor para pagar nem para cair.
 - TJSC: teto de 440 mil acórdãos, os mais recentes, para o site ficar perto de 860 MB e sobrar espaço para o STJ crescer. O número está em `indexador/tribunais.json`.
 
 ## Próximo passo
-Aprovar o pedido de alterações aberto, conferir o site no ar com a base completa do TJSC e escolher os próximos temas.
+Receber as bases dos outros tribunais (PR 8), medir o tamanho de cada uma e decidir a divisão em repositórios de dados.

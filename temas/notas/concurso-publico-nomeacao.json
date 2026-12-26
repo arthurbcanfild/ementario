@@ -300,6 +300,90 @@
    "lado": "neutro",
    "nota": "O caso é de candidato fora das vagas, com vaga aberta só depois do fim do concurso. O tribunal decidiu apenas que o julgamento anterior foi bem explicado e não analisou o direito à nomeação. O texto não diz quem recorreu.",
    "trecho": "Inexiste ofensa aos arts. 489 e 1.022 do Código de Processo Civil (CPC) quando o Tribunal de origem aprecia fundamentadamente a controvérsia"
+  },
+  "TJSC-321678818148658360236953418166": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O candidato a advogado passou fora das vagas e pediu a nomeação. O tribunal negou: vagas novas ou outro concurso não dão, sozinhos, direito a ser chamado, e ele não provou que foi passado para trás.",
+   "trecho": "MERO SURGIMENTO DE NOVAS VAGAS OU ABERTURA DE NOVO CERTAME INSUFICIENTES PARA ASSEGURAR O DIREITO DE NOMEAÇÃO"
+  },
+  "TJSC-321685876669271914837251856833": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Candidatas ao magistério municipal, aprovadas fora das vagas, reclamaram da contratação de professores temporários no prazo do concurso. O tribunal negou: elas não juntaram ao mandado de segurança prova de que foram passadas para trás.",
+   "trecho": "AUSÊNCIA DE PROVA PRÉ-CONSTITUÍDA ACERCA DA ALEGADA PRETERIÇÃO"
+  },
+  "TJSC-321738689652357613514834755596": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O município recorreu contra a nomeação de um professor do cadastro de reserva e perdeu. Contratar temporários não basta para dar o direito, mas aqui ficou provado que uma temporária foi contratada ilegalmente para o mesmo cargo.",
+   "trecho": "A contratação ilegal de agente temporário configura preterição de candidato de concurso público aprovado em cadastro reserva para o mesmo cargo"
+  },
+  "TJSC-321730806761842738058393207529": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma sentença reduziu as vagas para pessoas com deficiência a 20%. Com o corte, a vaga pretendida deixou de existir, e o pedido de nomeação foi negado: chamar além do limite tiraria o lugar dos candidatos da lista geral.",
+   "trecho": "Se o número de vagas previsto no edital para pessoas com deficiência precisou de ajuste para 20%, com supressão, não se pode dizer que há direito subjetivo à nomeação"
+  },
+  "TJSC-321715627993047173926974049075": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O poder público recorreu e ganhou. O tribunal já tinha decidido que os temporários desse órgão eram irregulares e que quem coubesse nos cargos vagos tinha direito à vaga. Mas a candidata ficou numa posição além dessas novas vagas.",
+   "trecho": "A autora restou classificada fora das novas vagas previstas para a 21ª Região, razão pela qual carece de direito subjetivo à nomeação"
+  },
+  "TJSC-321686667788387373011450192759": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A candidata ficou em 2º lugar para uma única vaga. A 1ª colocada assumiu e depois pediu para sair, mas isso só aconteceu quando o prazo do concurso já tinha acabado. Por isso, o tribunal negou a nomeação.",
+   "trecho": "DESLIGAMENTO QUE SE DEU QUANDO JÁ ESGOTADO O PRAZO DE VALIDADE DO CERTAME"
+  },
+  "TJSC-321685876669271914837207237643": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A candidata passou fora das vagas em uma seleção de professores temporários e pediu para ser chamada. O tribunal negou: os outros professores foram contratados muito depois do fim do prazo da seleção. Ela só ganhou a justiça gratuita.",
+   "trecho": "ADMISSÃO DE OUTROS DOCENTES, EM CARÁTER TEMPORÁRIO, MUITO APÓS O ENCERRAMENTO DO PRAZO DE VALIDADE DO CERTAME"
+  },
+  "TJSC-321745438810572377222536083625": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Candidatos do cadastro de reserva do Banco do Brasil apontaram terceirizados no lugar deles. O tribunal negou a contratação e a indenização: as tarefas dos terceirizados não eram as do cargo de escriturário, e não ficou provado que foram passados para trás.",
+   "trecho": "INEXISTÊNCIA DE CORRELAÇÃO ENTRE AS FUNÇÕES DESEMPENHADAS PELOS TERCEIRIZADOS E AS ATRIBUIÇÕES DO CARGO DE ESCRITURÁRIO"
+  },
+  "TJSC-321734644714159674710689422093": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A candidata ficou em 1º lugar, mas o concurso era só para cadastro de reserva. Ela pediu uma ordem provisória por causa de temporários contratados depois, e o tribunal negou: contratar temporários, sozinho, não é passar o candidato para trás.",
+   "trecho": "A aprovação em concurso público para cadastro de reserva não gera direito subjetivo à nomeação, mas mera expectativa de direito"
+  },
+  "TJSC-321688404640044348082196745646": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Eram duas vagas, e só uma foi preenchida após quatro chamadas. A candidata, 6ª colocada, ganhou em parte: o município tem de chamar o próximo da lista, que é o 5º, e seguir a fila se ele não quiser. Ela não provou que o 5º desistiu.",
+   "trecho": "DESISTÊNCIAS QUE FIZERAM SURGIR O DIREITO SUBJETIVO DE NOMEAÇÃO AO QUINTO COLOCADO, PRÓXIMO DA LISTA CLASSIFICATÓRIA"
+  },
+  "TJSC-321715175829562992821373372144": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A candidata a técnica em enfermagem estava no cadastro de reserva e apontou vagas novas e uma seleção de temporários. O tribunal negou: a seleção foi na pandemia, quando a lei a permitia, e preencher vagas novas é escolha do poder público.",
+   "trecho": "PREENCHIMENTO DE NOVAS VAGAS SUJEITO AO JUÍZO DE CONVENIÊNCIA E OPORTUNIDADE DA ADMINISTRAÇÃO PÚBLICA"
+  },
+  "TJSC-321701785484829076615149822076": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A candidata perdeu a vaga porque não respondeu a um e-mail e a uma ligação, quase três anos depois do concurso. O tribunal lhe deu razão em parte: depois de tanto tempo, o poder público precisa se esforçar de verdade para achar o candidato.",
+   "trecho": "Não podem ser aceitos um único email e uma única ligação telefônica, sob pena de ferir-se a razoabilidade"
+  },
+  "TJSC-inf5000472682025824007420260324": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "As autoras foram nomeadas por erro, sem ter atingido a nota mínima da prova objetiva. O tribunal manteve a anulação: a nomeação contra a regra do concurso é nula, e o tempo no cargo não corrige isso. Elas puderam se defender antes.",
+   "trecho": "ERRO ADMINISTRATIVO QUE CULMINOU NA NOMEAÇÃO DAS AUTORAS SEM ATINGIR A NOTA MÍNIMA NA PROVA OBJETIVA"
+  },
+  "TJSC-321759848518376992055109951753": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Candidatos a professor auxiliar pediram uma ordem provisória para serem chamados e para barrar temporários. O tribunal negou: não provaram que a vaga do temporário deveria ser de um aprovado no concurso, e o município decide conforme a necessidade e os gastos.",
+   "trecho": "Não há comprovação de que a vaga ocupada por professor temporário deveria ser preenchida por candidato aprovado no concurso público"
   }
  },
  "resumo": {
@@ -316,7 +400,7 @@
    },
    {
     "titulo": "Temporários no lugar do concursado",
-    "texto": "Mostrar que há temporários na função não basta [STJ-1439769] [STJ-1511748] [STJ-000902325]. É preciso provar que existem cargos efetivos vagos e contratações irregulares durante o concurso, em número que alcance a posição do candidato [STJ-1439769] [STJ-1523491]. Quem conseguiu provar que havia vagas suficientes e que elas estavam ocupadas por contratados temporários ganhou [STJ-000813212]. Em outro caso, com temporários contratados antes do concurso, o tribunal voltou atrás e negou [STJ-1460191]."
+    "texto": "Mostrar que há temporários na função não basta [STJ-1439769] [STJ-1511748] [STJ-000902325]. É preciso provar que existem cargos efetivos vagos e contratações irregulares durante o concurso, em número que alcance a posição do candidato [STJ-1439769] [STJ-1523491]. Quem conseguiu provar que havia vagas suficientes e que elas estavam ocupadas por contratados temporários ganhou [STJ-000813212]; no TJSC, ganhou quem provou que uma temporária foi contratada ilegalmente para o mesmo cargo [TJSC-321738689652357613514834755596]. Em outro caso, com temporários contratados antes do concurso, o STJ voltou atrás e negou [STJ-1460191]."
    },
    {
     "titulo": "Desistência de quem estava na frente",
@@ -324,7 +408,7 @@
    },
    {
     "titulo": "Divergência: colega que tomou posse e depois saiu",
-    "texto": "Em junho de 2026, a Segunda Turma disse que só conta a desistência antes da posse. A exoneração de quem já tinha assumido não abre a vaga para o próximo, segundo decisões recentes do STF [STJ-1440357]. Em novembro de 2026, a mesma turma manteve o direito da 8ª colocada de um concurso de 7 vagas depois da exoneração de um colega, em um caso que também tinha temporários [STJ-1517054]. No mesmo mês, repetiu que a exoneração conta, mas negou o pedido por falta de prova [STJ-1528185]."
+    "texto": "Em junho de 2026, a Segunda Turma do STJ disse que só conta a desistência antes da posse. A exoneração de quem já tinha assumido não abre a vaga para o próximo, segundo decisões recentes do STF [STJ-1440357]. Em novembro de 2026, a mesma turma manteve o direito da 8ª colocada de um concurso de 7 vagas depois da exoneração de um colega, em um caso que também tinha temporários [STJ-1517054]. No mesmo mês, repetiu que a exoneração conta, mas negou o pedido por falta de prova [STJ-1528185]."
    },
    {
     "titulo": "Aviso, prazos e valores atrasados",
@@ -337,7 +421,7 @@
    "STJ-931974",
    "STJ-000819335",
    "STJ-000813212",
-   "STJ-000864596"
+   "TJSC-321738689652357613514834755596"
   ],
   "contra": [
    "STJ-926390",
@@ -345,8 +429,14 @@
    "STJ-1523491",
    "STJ-952887",
    "STJ-000902325",
-   "STJ-944277"
-  ]
+   "TJSC-321686667788387373011450192759"
+  ],
+  "tribunais": {
+   "STJ": "Quem passou dentro das vagas tem direito à nomeação; alegar crise, sem prova, não o afasta [STJ-1519247]. Fora das vagas, nem vaga nova nem temporários bastam: é preciso provar contratação irregular para o mesmo cargo [STJ-1439769] [STJ-000813212]. Também ganha o direito quem passa a caber nas vagas do edital com desistências no prazo do concurso [STJ-931974].",
+   "TJSC": "Nos casos lidos, fora das vagas, vaga nova ou temporários também não bastaram [TJSC-321678818148658360236953418166] [TJSC-321685876669271914837251856833]. Ganhou quem provou que uma temporária foi contratada ilegalmente para o mesmo cargo [TJSC-321738689652357613514834755596]. O tribunal mandou chamar o próximo da fila quando as desistências deixaram vazia uma vaga do edital [TJSC-321688404640044348082196745646], mas negou o pedido quando a saída foi depois do fim do prazo do concurso [TJSC-321686667788387373011450192759].",
+   "relacao": "igual",
+   "comparacao": "Os dois seguem o Tema 784 do STF: fora das vagas, só tem direito quem prova que foi passado para trás sem motivo. Os casos lidos do TJSC não tratam do ponto em que o STJ oscila: se, ainda no prazo do concurso, a saída de quem já tomou posse abre a vaga para o próximo."
+  }
  },
  "retrato": {
   "ate": "2026-11-26",

@@ -286,7 +286,13 @@
    "STJ-955859",
    "STJ-000898307",
    "STJ-1523555"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "A conta é de um ano de suspensão mais cinco de prescrição. Pedir a busca de bens não basta para interromper o prazo: é preciso citar o devedor ou bloquear bens de fato [STJ-955859]. Confirmou a prescrição em processo parado por mais de cinco anos sem medidas úteis [STJ-1526280]. Se a Justiça causou a demora e o governo não foi avisado de que faltavam bens, o prazo nem começa [STJ-800380].",
+   "TJSC": "Usa a mesma conta, que corre sozinha, sem precisar de ordem do juiz [TJSC-321723655442305059309061930596]. Reconheceu a prescrição quando o governo ficou mais de dez anos sem agir [TJSC-321700000168494292587986120380] e contou o prazo também de quando ele soube da citação e não indicou bens [TJSC-321730908996959333071299508207]. Se a citação atrasou só por lentidão da Justiça, a cobrança continua [TJSC-321708435874915525213484914952].",
+   "relacao": "igual",
+   "comparacao": "O TJSC aplica as regras que o STJ fixou para todos os casos iguais: um ano de suspensão, mais cinco de prescrição, sem punir o governo pela demora da Justiça. O que muda o resultado, nos dois, é quem deixou o processo parado e se houve citação ou bloqueio de bens dentro do prazo."
+  }
  },
  "retrato": {
   "ate": "2026-11-24",

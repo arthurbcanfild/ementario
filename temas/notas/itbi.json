@@ -1,0 +1,316 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-000802411": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Decisão que vale para todos os casos iguais (Tema 1113). O ITBI é calculado sobre o valor de mercado, e o preço declarado pelo contribuinte é presumido correto. A prefeitura não pode fixar sozinha um valor de referência: se discordar, precisa abrir processo administrativo.",
+   "trecho": "o Município não pode arbitrar previamente a base de cálculo do ITBI com respaldo em valor de referência por ele estabelecido unilateralmente"
+  },
+  "TJSC-321708449064592384514579045113": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A empresa recorreu e perdeu. Ela recebeu imóveis como parte do capital e queria ficar livre do ITBI. Como o contrato social previa aluguel, compra e venda de imóveis, o tribunal entendeu que essa era a atividade principal e manteve a cobrança.",
+   "trecho": "o objeto social da empresa é relacionado ao mercado imobiliário"
+  },
+  "STJ-000876227": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O contribuinte recorreu e perdeu. Na compra de imóvel na planta, o ITBI é calculado sobre o valor total do negócio. Esse valor inclui a parte do terreno e também a construção que o vendedor se obrigou a entregar.",
+   "trecho": "é o valor total da transação promovida entre as partes, que engloba remuneração pela fração ideal do bem imóvel transmitido e pela obrigação de fazer"
+  },
+  "TJSC-321727205286485632580973118637": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A empresa recorreu e perdeu. Os imóveis postos no capital valiam mais do que o declarado, e a prefeitura pode cobrar o ITBI sobre a diferença (Tema 796 do STF). Ela abriu processo administrativo para avaliar os bens e respeitou o direito de defesa.",
+   "trecho": "LEGITIMIDADE DO MUNICÍPIO EM APURAR O VALOR DE MERCADO DO IMÓVEL, TRIBUTANDO A DIFERENÇA ENTRE O VALOR APURADO E O DECLARADO"
+  },
+  "STJ-1526234": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O contribuinte recorreu e perdeu por razões processuais. Para o tribunal local, o mandado de segurança não serve para discutir o valor dos imóveis, porque isso exige produzir provas, e o recurso não rebateu esse motivo. O STJ não decidiu se o imposto é devido.",
+   "trecho": "o mandado de segurança não é a via adequada para hipóteses que demandam apuração probatória, como a verificação da base de cálculo do ITBI"
+  },
+  "TJSC-321734462164993935821562912511": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A prefeitura recorreu e perdeu. A promessa de compra e venda e a cessão desse direito a outra pessoa não transferem a propriedade. Sem compra e venda e registro no cartório de imóveis, não há ITBI. A decisão é provisória (liminar).",
+   "trecho": "cessão de direitos sobre compromisso de compra e venda não pode ser tributada"
+  },
+  "STJ-000917509": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O caso é de outro imposto, o ITCMD, que o estado cobra em herança e doação. O estado recorreu e perdeu: em mandado de segurança preventivo, sem cobrança concreta, não dava para aplicar o Tema 1113, que trata do ITBI.",
+   "trecho": "quando ainda não se noticiou nos autos o ato específico concreto de lançamento do tributo ou processo administrativo prévio"
+  },
+  "TJSC-321739975438507494489652066534": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A prefeitura recorreu e perdeu. Ela aumentou sozinha o valor usado no ITBI, sem abrir processo administrativo. Isso é ilegal, e o que foi pago a mais deve ser devolvido.",
+   "trecho": "O arbitramento unilateral do ITBI pelo Município, sem a instauração de processo administrativo, é ilegal"
+  },
+  "STJ-1066303": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O recurso foi negado sem decidir a questão. O caso discutia até onde vai a dispensa de ITBI (imunidade) para imóvel posto no capital de empresa. Como isso depende da Constituição, quem decide é o STF, não o STJ. A ementa não diz quem recorreu.",
+   "trecho": "é incabível o exame em recurso especial, sob pena de usurpação da competência do Supremo Tribunal Federal"
+  },
+  "TJSC-321751479361836955516078454602": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A prefeitura recorreu e perdeu. Ela trocou o valor declarado por outro e não provou que abriu processo administrativo. Terá de devolver a diferença do ITBI.",
+   "trecho": "O valor declarado pelo contribuinte goza de presunção de veracidade, que somente pode ser afastada mediante processo administrativo regular"
+  },
+  "STJ-941800": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A prefeitura recorreu e o STJ não analisou o recurso, porque teria de rever provas. Ficou valendo a decisão de que ela não derrubou o valor declarado pelo contribuinte, pois nem abriu processo administrativo.",
+   "trecho": "não infirmou a presunção de veracidade das declarações prestadas pelo contribuinte, não tendo sido sequer instaurado prévio processo administrativo"
+  },
+  "TJSC-321677692095726736798816891490": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A prefeitura recorreu e perdeu. A holding familiar (empresa que cuida dos bens da família) recebeu imóveis no capital e não paga ITBI: aluguel e venda de imóveis não passavam de 50% da receita, que vinha principalmente de aplicações e venda de ações.",
+   "trecho": "LOCAÇÃO E VENDA DE IMÓVEIS QUE NÃO CORRESPONDEM A MAIS DE 50% DA RECEITA OPERACIONAL DA PESSOA JURÍDICA"
+  },
+  "STJ-000848037": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O contribuinte recorreu e ganhou. No leilão extrajudicial, feito por falta de pagamento de financiamento com o imóvel em garantia, o ITBI é calculado sobre o valor do lance vencedor, e não sobre a avaliação da prefeitura.",
+   "trecho": "o valor deve ser aquele do direito transmitido, aquele obtido no leilão, independentemente do valor da avaliação do imóvel pela municipalidade"
+  },
+  "TJSC-321739284578664899277801685319": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A prefeitura recorreu e perdeu. O contribuinte conseguiu, por liminar, a certidão de que não há ITBI sobre promessa de compra e venda e cessão desses direitos, porque a propriedade só passa com o registro. O STF ainda vai definir o ponto no Tema 1124.",
+   "trecho": "TRANSFERÊNCIA DA PROPRIEDADE QUE SE CARACTERIZA COM O EFETIVO REGISTRO DO TÍTULO TRANSLATIVO NO CARTÓRIO DE REGISTRO DE IMÓVEIS"
+  },
+  "STJ-1515648": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O recurso foi negado porque exigiria rever provas. O STJ só repetiu a regra do Tema 1113: o valor declarado é presumido correto e pode ser afastado por processo administrativo regular se parecer fora da realidade. A ementa não diz quem recorreu nem como ficou o caso.",
+   "trecho": "pode ser afastada mediante processo administrativo regular quando o valor se mostrar, de pronto, incompatível com a realidade"
+  },
+  "TJSC-321746629446791724778024995907": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram, e só a contribuinte ganhou. A lei da cidade aumentava a alíquota do ITBI conforme o valor do imóvel, o que é inconstitucional (Súmula 656 do STF). Vale a alíquota mínima de 1,5%, e a diferença será devolvida.",
+   "trecho": "A progressividade do ITBI com base no valor venal do imóvel foi considerada inconstitucional pela Súmula 656, do STF"
+  },
+  "STJ-000824776": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A prefeitura recorreu e perdeu. Quando o imóvel é comprado em leilão da Justiça, o ITBI é calculado sobre o valor pago na arrematação (o lance vencedor).",
+   "trecho": "o valor venal corresponde ao valor pelo qual foi arrematado em hasta pública, inclusive para fins de cálculo do ITBI"
+  },
+  "TJSC-321747764570950601547399028828": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A empresa recorreu e perdeu. Passar imóvel para o capital de empresa não paga ITBI, mas essa vantagem não vale para quem se dedica a vender e alugar imóveis, como era o caso.",
+   "trecho": "não se aplica à sociedade empresária que exerça atividade imobiliária sobre os bens incorporados"
+  },
+  "STJ-000907721": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A prefeitura recorreu e perdeu. O tribunal local mandou devolver o ITBI pago por imóvel posto no capital da empresa. Ela dizia que a empresa compra e vende imóveis, mas o STJ não decidiu esse ponto, por ser da Constituição e caber ao STF.",
+   "trecho": "a não aplicação da imunidade tributária de ITBI quando a pessoa jurídica realizar compra e venda de imóveis"
+  },
+  "TJSC-321687366419130807503453240044": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O tribunal reviu a sentença por obrigação legal, sem recurso das partes, e a manteve. A prefeitura aumentou sozinha o valor usado no ITBI e não deu chance de reavaliação. Para mudar o valor, precisa abrir processo administrativo e ouvir o contribuinte.",
+   "trecho": "IMPRESCINDIBILIDADE DA ABERTURA DE PROCESSO ADMINISTRATIVO COM A OBSERVÂNCIA DO CONTRADITÓRIO (ART. 148 DO CTN)"
+  },
+  "STJ-000847394": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A empresa recorreu e perdeu. Os imóveis dos sócios valiam mais do que o capital da empresa. A dispensa do imposto (imunidade) vai só até o valor do capital, e o que passa disso paga ITBI (Tema 796 do STF). O STJ não reexaminou os valores.",
+   "trecho": "o valor dos bens imóveis dos sócios ultrapassa o importe do capital a ser integralizado, não estando, assim, o montante abrangido pela imunidade de ITBI"
+  },
+  "TJSC-321732832872512033720702072336": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A prefeitura recorreu e perdeu. Repassar a outra pessoa o direito de comprar um imóvel, sem registro da propriedade no cartório, não gera ITBI. Esse é o entendimento atual, até o STF decidir o Tema 1124.",
+   "trecho": "Cessão de direitos sobre imóvel, sem o registro formal de propriedade, não configura fato gerador do ITBI"
+  },
+  "STJ-1484132": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A prefeitura recorreu e perdeu. Em imóvel comprado em leilão, o ITBI é calculado sobre o valor da arrematação. O imposto só nasce com o registro da transferência no cartório de imóveis.",
+   "trecho": "somente se opera mediante o registro do negócio jurídico no ofício competente e que a base de cálculo do imposto corresponde ao valor da arrematação"
+  },
+  "TJSC-321738358116850176550089128366": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A empresa recorreu e perdeu. Ela dizia que imóvel posto no capital nunca paga ITBI. O tribunal respondeu que a vantagem depende de a empresa não ter o ramo imobiliário como atividade principal, e havia sinais de que essa holding explorava imóveis.",
+   "trecho": "CONDICIONADA À VERIFICAÇÃO DO NÃO EXERCÍCIO, PELA EMPRESA ADQUIRENTE DOS BENS, DE ATIVIDADE PREPONDERANTE NO RAMO IMOBILIÁRIO"
+  },
+  "STJ-1521453": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O contribuinte recorreu e ganhou, em ação para receber de volta ITBI pago a mais. O valor declarado na compra só pode ser afastado pela prefeitura em processo administrativo próprio (Tema 1113).",
+   "trecho": "somente pode ser elidida pelo Fisco mediante processo administrativo próprio, na forma do art. 148 do CTN"
+  },
+  "TJSC-321738666524409385195406693609": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A prefeitura recorreu e perdeu. A lei da cidade cobrava alíquota de ITBI maior conforme o valor do imóvel, o que é inconstitucional (Súmula 656 do STF). A empresa recebe de volta o que pagou a mais.",
+   "trecho": "A legislação municipal que prevê a progressividade do ITBI contraria o entendimento consolidado pelo STF"
+  },
+  "TJSC-321679416975777983879637457265": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O contribuinte recorreu e ganhou. A prefeitura usou um valor de referência criado só por ela, sem processo administrativo nem direito de defesa. Deve devolver a diferença, com correção e juros.",
+   "trecho": "ARBITRAMENTO COM BASE EM VALOR DE REFERÊNCIA ESTABELECIDO UNILATERALMENTE PELO MUNICÍPIO. IMPOSSIBILIDADE"
+  },
+  "TJSC-321687369180494154223490397363": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Os dois lados recorreram, e a prefeitura ganhou. Ela pode fixar outro valor quando o declarado é claramente menor que o de mercado. A contribuinte pôde contestar o novo valor e não apontou erro no processo administrativo.",
+   "trecho": "CASO EM QUE A AUTORA FOI OPORTUNIZADA A IMPUGNAR O NOVO MONTANTE E NÃO APONTA ILEGALIDADE DO PROCESSO ADMINISTRATIVO"
+  },
+  "TJSC-321719401011302858894234203703": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A contribuinte recorreu e ganhou. A prefeitura discordou do preço declarado e usou um valor de referência fixado só por ela, sem processo administrativo nem direito de defesa. Terá de devolver a diferença.",
+   "trecho": "TRIBUTO RECOLHIDO EM VALOR SUPERIOR AO DEVIDO. DIREITO À DEVOLUÇÃO DO MONTANTE DA DIFERENÇA"
+  },
+  "TJSC-321752166039405869098223543674": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O contribuinte recorreu e ganhou. A prefeitura fixou o valor do ITBI sem abrir processo administrativo. O ato foi anulado, e ela foi condenada a devolver o que recebeu a mais.",
+   "trecho": "CONDENAÇÃO DO MUNICÍPIO À REPETIÇÃO DO INDÉBITO"
+  },
+  "TJSC-321687526395911634901881207619": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O contribuinte recorreu e ganhou uma decisão provisória. A prefeitura trocou o valor declarado pelo valor usado no IPTU. Isso contraria a lei da própria cidade, que exige norma técnica de avaliação, e o Tema 1113, que proíbe ligar o ITBI ao IPTU.",
+   "trecho": "VEDA A VINCULAÇÃO DA BASE DE CÁLCULO DO IPTU À BASE DE CÁLCULO DO ITBI"
+  },
+  "STJ-955305": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O contribuinte recorreu e o caso volta ao tribunal local. A prefeitura cobrou ITBI contando uma construção no terreno. Falta esclarecer se ela existia quando o imposto nasceu, o que muda o valor. O STJ não disse quem tem razão.",
+   "trecho": "definir se a construção da edificação no imóvel transferido aconteceu antes ou após a ocorrência do fato gerador"
+  },
+  "TJSC-321708436833445442312736365735": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A prefeitura recorreu e ganhou. O tribunal citou o Tema 1113 e disse que ela pode rever o valor declarado. Como o contribuinte não provou que o valor fixado era exagerado, a cobrança ficou. A ementa não diz se houve processo administrativo.",
+   "trecho": "IMPETRANTE QUE NÃO COMPROVOU EVENTUAL EXCESSO OU DESPROPORCIONALIDADE NO ARBITRAMENTO REALIZADO PELA MUNICIPALIDADE"
+  },
+  "TJSC-321702996792853613742166878558": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A prefeitura recorreu e ganhou. A sentença favorável ao contribuinte foi derrubada, porque ele não provou exagero no valor fixado por ela para o ITBI. A ementa não diz se houve processo administrativo.",
+   "trecho": "IMPETRANTE QUE NÃO COMPROVOU EVENTUAL EXCESSO OU DESPROPORCIONALIDADE, NO ARBITRAMENTO REALIZADO PELA MUNICIPALIDADE"
+  },
+  "TJSC-321716989870537275749445310665": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A prefeitura recorreu e ganhou. O contribuinte tinha anulado a cobrança, mas o tribunal julgou o pedido improcedente, porque ele não provou que o valor fixado era exagerado. A ementa não diz se houve processo administrativo.",
+   "trecho": "SENTENÇA CASSADA. PEDIDO JULGADO IMPROCEDENTE"
+  },
+  "STJ-1519827": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A prefeitura recorreu e perdeu. Foi mantida a decisão que seguiu o Tema 1113: o valor declarado é presumido verdadeiro e só pode ser afastado depois de aberto um processo administrativo. Parte do recurso nem foi analisada, por falhas processuais.",
+   "trecho": "condicionando o afastamento dessa presunção à prévia instauração de processo administrativo específico"
+  },
+  "STJ-1523394": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O recurso foi negado porque dependia de interpretar leis da cidade, o que o STJ não faz nesse tipo de recurso. Ele só repetiu a regra do Tema 1113. A ementa não diz quem recorreu nem como ficou a cobrança.",
+   "trecho": "O exame da controvérsia a partir da interpretação de dispositivos de direito municipal é inviável em recurso especial"
+  },
+  "STJ-1525369": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O recurso foi rejeitado sem decidir se há ITBI. O caso discutia a dispensa do imposto para imóvel posto no capital de empresa e se ela tinha mesmo atividade e receita. Rever isso exigiria reexaminar a perícia, o que o STJ não faz. A ementa não diz quem recorreu.",
+   "trecho": "circunstâncias relacionadas à ausência de receita operacional demandaria nova apreciação do laudo pericial"
+  },
+  "STJ-1504967": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O contribuinte recorreu e perdeu. No divórcio, a lei da cidade manda somar só os imóveis para ver se um dos dois ficou com mais da metade e cobrar ITBI sobre isso. Ele queria contar todos os bens do casal. O STJ não reviu a lei local nem as provas.",
+   "trecho": "apenas os bens imóveis integrantes do patrimônio comum para a apuração do excesso de meação"
+  },
+  "STJ-1508607": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O fisco recorreu e perdeu. O tribunal local entendeu que houve compra de lote e empréstimo para construir depois, e deixou a construção futura fora do cálculo do ITBI. O STJ não reexaminou o contrato nem as provas.",
+   "trecho": "para afastar a inclusão da construção futura na base de cálculo do ITBI"
+  }
+ },
+ "resumo": {
+  "frase": "Em regra, sobre o preço declarado na compra, que é presumido igual ao valor de mercado. A prefeitura não pode impor um valor de referência criado só por ela nem usar o valor do IPTU como mínimo. Se discordar do preço, precisa abrir um processo administrativo e ouvir o contribuinte.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Vale o preço declarado na compra",
+    "texto": "Pelo Tema 1113, de fevereiro de 2022, o ITBI é calculado sobre o valor de mercado do imóvel, e o preço declarado pelo contribuinte é presumido correto [STJ-000802411]. A prefeitura não pode fixar antes, sozinha, um valor de referência, nem usar o valor do IPTU como piso [STJ-000802411]. O TJSC mandou devolver a diferença quando ela aumentou o valor sem processo administrativo [TJSC-321739975438507494489652066534] [TJSC-321751479361836955516078454602] [TJSC-321679416975777983879637457265]. O STJ confirmou a regra em novembro de 2026 [STJ-1521453]."
+   },
+   {
+    "titulo": "Quando a prefeitura pode cobrar mais",
+    "texto": "Se o preço declarado parecer fora da realidade, a prefeitura pode abrir um processo, ouvir o contribuinte e fixar outro valor [STJ-000802411]. No TJSC, a cobrança maior foi mantida quando a contribuinte pôde contestar o novo valor [TJSC-321687369180494154223490397363]. Há divergência: em três casos, entre dezembro de 2023 e maio de 2024, a Terceira Câmara de Direito Público do TJSC manteve o valor da prefeitura porque o contribuinte não provou exagero, e as ementas não dizem se houve processo [TJSC-321702996792853613742166878558] [TJSC-321708436833445442312736365735] [TJSC-321716989870537275749445310665]. Em outros casos, a mesma câmara mandou devolver a diferença porque faltou o processo [TJSC-321719401011302858894234203703] [TJSC-321751479361836955516078454602]."
+   },
+   {
+    "titulo": "Imóvel comprado em leilão",
+    "texto": "O imposto é calculado sobre o valor da arrematação (o lance vencedor), seja o leilão da Justiça [STJ-000824776] ou extrajudicial, por falta de pagamento de financiamento com o imóvel em garantia [STJ-000848037]. Não importa que a prefeitura avalie o imóvel por mais [STJ-000848037]. O STJ repetiu essa regra em setembro de 2026 [STJ-1484132]."
+   },
+   {
+    "titulo": "O imposto nasce com o registro",
+    "texto": "Para o STJ, só há ITBI quando a propriedade é transferida, o que acontece com o registro no cartório de imóveis [STJ-1484132]. Por isso, no TJSC, nos casos lidos, não houve imposto sobre a promessa de compra e venda nem sobre a cessão de direitos (repassar a outra pessoa o direito de comprar) sem registro da propriedade [TJSC-321734462164993935821562912511] [TJSC-321739284578664899277801685319] [TJSC-321732832872512033720702072336]. O STF ainda vai definir a cobrança na cessão de direitos, no Tema 1124."
+   },
+   {
+    "titulo": "Imóvel colocado em empresa",
+    "texto": "Passar um imóvel para a empresa como parte do capital dela não paga ITBI, mas só até o valor desse capital; o que passa disso é cobrado (Tema 796 do STF) [STJ-000847394] [TJSC-321727205286485632580973118637]. No TJSC, nos casos lidos, essa vantagem (imunidade) não vale para empresa que tem como atividade principal vender ou alugar imóveis [TJSC-321708449064592384514579045113] [TJSC-321747764570950601547399028828] [TJSC-321738358116850176550089128366]. Já uma holding familiar (empresa que cuida dos bens da família) não pagou, porque a venda e o aluguel de imóveis não passavam de 50% da receita [TJSC-321677692095726736798816891490]. O STJ tem deixado o assunto para o STF [STJ-000907721] [STJ-1066303], que ainda vai definir, no Tema 1348, como fica a empresa que vive de imóveis."
+   },
+   {
+    "titulo": "Imóvel na planta, alíquota e divórcio",
+    "texto": "Na compra na planta, em que o vendedor se obriga a entregar a obra pronta, o STJ calculou o imposto sobre o valor total do negócio [STJ-000876227]. Mas, quando o tribunal local viu compra de lote e empréstimo para construir depois, a construção ficou fora da conta, e o STJ não reexaminou o contrato [STJ-1508607]. O TJSC mandou devolver a diferença cobrada com base em lei municipal que aumentava a alíquota conforme o valor do imóvel, o que é inconstitucional (Súmula 656 do STF) [TJSC-321746629446791724778024995907] [TJSC-321738666524409385195406693609]. No divórcio, foi mantida a cobrança sobre o que passou da metade dos imóveis do casal, contados só os imóveis, como mandava a lei da cidade; o STJ não reviu essa lei [STJ-1504967]."
+   }
+  ],
+  "favor": [
+   "STJ-000802411",
+   "STJ-1521453",
+   "STJ-000848037",
+   "TJSC-321739975438507494489652066534",
+   "TJSC-321677692095726736798816891490",
+   "TJSC-321732832872512033720702072336"
+  ],
+  "contra": [
+   "STJ-000876227",
+   "STJ-000847394",
+   "TJSC-321687369180494154223490397363",
+   "TJSC-321747764570950601547399028828",
+   "TJSC-321708436833445442312736365735",
+   "TJSC-321727205286485632580973118637"
+  ],
+  "tribunais": {
+   "STJ": "Vale o preço declarado na compra, presumido igual ao de mercado. Para cobrar mais, a prefeitura precisa abrir um processo administrativo e ouvir o contribuinte; não pode impor um valor de referência criado por ela nem usar o do IPTU como mínimo [STJ-000802411] [STJ-1521453]. Em leilão, vale o lance vencedor [STJ-000848037]. O imposto só nasce com o registro no cartório [STJ-1484132].",
+   "TJSC": "Segue a regra do STJ e manda devolver a diferença quando a prefeitura aumentou o valor sem processo [TJSC-321739975438507494489652066534] [TJSC-321751479361836955516078454602]. Manteve a cobrança maior quando a contribuinte pôde contestar o novo valor [TJSC-321687369180494154223490397363] e, em fevereiro de 2024, porque o contribuinte não provou exagero [TJSC-321708436833445442312736365735]. Sem registro no cartório, não há imposto sobre a cessão do direito de comprar [TJSC-321732832872512033720702072336].",
+   "relacao": "igual",
+   "comparacao": "Os dois partem do preço declarado e exigem processo para a prefeitura cobrar mais. Fica um alerta: entre dezembro de 2023 e maio de 2024, uma câmara do TJSC manteve três cobranças porque o contribuinte não provou exagero, e as ementas não dizem se houve processo. Depois, ela voltou a exigi-lo."
+  }
+ },
+ "retrato": {
+  "ate": "2026-11-24",
+  "total": 461,
+  "placar": {
+   "outro": 20,
+   "negou": 376,
+   "nao_conheceu": 2,
+   "aceitou": 38,
+   "nao_identificado": 10,
+   "em_parte": 15
+  },
+  "precedentes": {
+   "Tema 796 do STF (repercussão geral)": "com tese",
+   "Tema 993 do STF (repercussão geral)": "com tese",
+   "Tema 1124 do STF (repercussão geral)": "sem tese",
+   "Tema 1348 do STF (repercussão geral)": "sem tese",
+   "Tema 1113": "com tese (2022-02-24)"
+  }
+ }
+}

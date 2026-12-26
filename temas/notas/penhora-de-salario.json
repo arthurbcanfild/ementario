@@ -286,7 +286,13 @@
    "TJSC-321701969641594122305877957038",
    "TJSC-321732644496734331190949178099",
    "STJ-1522909"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Aceita a penhora (retirada do dinheiro para pagar a dívida) de parte do salário, se sobrar o suficiente para viver [STJ-000857712] [STJ-1478072]. Já manteve a proteção de quem ganhava cerca de um salário mínimo [STJ-000828609]. Na poupança, protege até 40 salários mínimos [STJ-000881390]; fora dela, o devedor precisa provar que o dinheiro é reserva para o sustento ou vem de salário [STJ-1527771].",
+   "TJSC": "Também aceita o desconto que não compromete o sustento: manteve um de 10% [TJSC-321732644496734331190949178099] e reduziu outro de 30% para 15% [TJSC-321755035530984507899070227820]. Negou quando faltou prova de que sobraria o suficiente para dois idosos [TJSC-321752161749682390328337218839]. Em maio de 2023, protegia até 40 salários mínimos sem prova de que era poupança [TJSC-321684323534887232054131069888]; em março de 2025, exigiu prova do devedor na conta corrente [TJSC-321743196014719395047361020428].",
+   "relacao": "igual",
+   "comparacao": "A regra é a mesma, e o TJSC passou a exigir prova na conta corrente depois que o STJ mudou, em fevereiro de 2024. Todos os casos lidos do TJSC são anteriores ao Tema 1230, de setembro de 2026, em que o STJ fixou que cabe ao devedor provar que o desconto do salário compromete o seu sustento."
+  }
  },
  "retrato": {
   "ate": "2026-11-24",

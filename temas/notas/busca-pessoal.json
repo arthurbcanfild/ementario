@@ -300,31 +300,115 @@
    "lado": "contra",
    "nota": "A defesa contestou a revista e perdeu. A denúncia anônima era específica e foi conferida no local. Além disso, a pessoa escondeu o rosto, tentou escapar e jogou fora um objeto.",
    "trecho": "denúncia anônima específica, confirmada in loco, aliada a ocultação do rosto, tentativa de evasão e descarte de objeto"
+  },
+  "TJSC-321675179707188375825821909865": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "Foi mantida a anulação da busca. A suspeita da polícia era só esta: carros parados em frente a uma igreja, com pessoas dentro, por cerca de dez minutos. Para a câmara, isso não autoriza a busca nos veículos.",
+   "trecho": "consistem no fato de os veículos estarem estacionados na frente de uma igreja, com os tripulantes em seu interior, por cerca de dez minutos"
+  },
+  "TJSC-321688400700380112542401246489": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu para anular as buscas na pessoa e no carro e perdeu. A câmara disse que havia suspeita fundada de crime em andamento, mas o texto publicado não conta quais fatos levaram à abordagem.",
+   "trecho": "Havendo fundada suspeita da prática de crime permanente, cuja consumação se protrai no tempo (art. 303 do Código de Processo Penal), é lícita a busca pessoal e veicular"
+  },
+  "TJSC-321737459855441333637289799549": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa perdeu. O caso não é de abordagem na rua: a pessoa já era investigada por crimes como fraude à licitação e corrupção, e havia motivo para crer que levava o celular usado nas conversas. A revista valeu sem ordem específica do juiz.",
+   "trecho": "se há motivo fundado para supor que o paciente estivesse de posse do smartphone usado para travar tais diálogos"
+  },
+  "TJSC-321698247920328687954787065251": {
+   "quem": "defesa",
+   "lado": "neutro",
+   "nota": "A defesa pediu a revisão da condenação e perdeu. O tribunal não decidiu se a busca no carro foi válida, porque os fatos da abordagem não tinham sido discutidos com detalhe durante o processo.",
+   "trecho": "se não foram, durante a instrução, aferidas com maior detalhe as circunstâncias que levaram à conclusão a respeito da validade da diligência"
+  },
+  "TJSC-321728740776977122701617216698": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público recorreu da absolvição e perdeu. Os depoimentos dos policiais se contradiziam, e não ficou demonstrado motivo concreto para a revista nem para a entrada na casa.",
+   "trecho": "AUSÊNCIA DE FUNDADAS RAZÕES PARA A BUSCA PESSOAL E O INGRESSO FORÇADO NO IMÓVEL. CONTRADIÇÃO NOS DEPOIMENTOS DOS AGENTES PÚBLICOS"
+  },
+  "TJSC-321702470929449850438208767250": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu a revisão da condenação e perdeu. O carro foi parado ao acaso, em uma blitz, e um dos agentes sentiu forte cheiro de maconha vindo do veículo. Isso foi aceito como motivo para a busca.",
+   "trecho": "se um dos agentes públicos responsáveis pela ação percebem forte odor de maconha emanado do veículo"
+  },
+  "TJSC-321690551276904814727238729220": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa contestou a revista e a condenação por tráfico, e perdeu. A câmara considerou que os policiais tinham suspeita fundada, mas o texto publicado não conta quais fatos levaram à abordagem.",
+   "trecho": "A busca pessoal é legítima se amparada em fundadas razões, se devidamente justificadas pelas circunstâncias do caso concreto"
+  },
+  "TJSC-321750879525083083963048047615": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu a revisão da condenação e perdeu. O carro foi abordado por causa de escutas telefônicas autorizadas pelo juiz, que indicavam o transporte de droga no veículo. Isso justificou a busca.",
+   "trecho": "obtidas mediante interceptação telefônica judicialmente autorizada, no sentido de que determinada quantidade de droga era transportada no veículo"
+  },
+  "TJSC-321701284287346082202601519625": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A defesa pediu a revisão da condenação e perdeu. Em uma blitz de rotina, os policiais viram que o carro tinha registro de crime contra o patrimônio. Isso foi aceito como motivo para a busca.",
+   "trecho": "durante abordagem rodoviária rotineira, de que o automóvel parado na blitz tinha registro de crime patrimonial"
+  },
+  "TJSC-321758035933095913813434942821": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu e ganhou. O juiz tinha anulado as buscas na pessoa, no carro e na casa. Para a câmara, havia suspeita fundada de tráfico, confirmada depois pela droga achada. O texto não conta os fatos da abordagem.",
+   "trecho": "REVISTA PESSOAL QUE DECORREU DE FUNDADAS SUSPEITAS ACERCA DA PRÁTICA DO TRÁFICO DE DROGAS"
+  },
+  "TJSC-321725359065559533759127429851": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A câmara considerou válida a busca em um carro. Para ela, denúncias anônimas de que aquele carro específico era usado para vender drogas já são motivo suficiente. O texto não diz quem recorreu.",
+   "trecho": "Denúncias anônimas sobre o uso de veículo específico e determinado no desenvolvimento da prática do crime de tráfico de entorpecentes constituem fundadas razões"
+  },
+  "TJSC-321703002753274506023030876951": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu da absolvição e ganhou em parte. A guarda municipal foi verificar a invasão de um imóvel, e um abordado disse que o homem lá dentro vendia drogas. A revista valeu, mas ele só foi punido por ter droga para uso próprio.",
+   "trecho": "INDICAÇÃO, PELO PRIMEIRO CIDADÃO ABORDADO, DE QUE O \"RAPAZ\" NO INTERIOR DA CASA ESTARIA VENDENDO DROGAS"
+  },
+  "TJSC-inf5002773442025824050820260430": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O Ministério Público recorreu da absolvição e ganhou nesse ponto. Em local conhecido por tráfico, os policiais viram movimento típico de venda, e o grupo se dispersou. O conjunto justificou as buscas na pessoa e no carro.",
+   "trecho": "em local conhecido pela intensa mercancia de entorpecentes, aliada à movimentação típica de venda e à dispersão dos envolvidos"
+  },
+  "TJSC-inf5001502582022824016720260409": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A defesa conseguiu a absolvição. Numa fiscalização de trânsito, os policiais entraram no carro sem suspeita anterior. Para a câmara, esse tipo de fiscalização permite parar e olhar por fora, mas não abrir as portas nem revistar o interior.",
+   "trecho": "A fiscalização de trânsito autoriza a parada e a verificação externa do veículo, mas não legitima/autoriza, por si só, a abertura de portas"
   }
  },
  "resumo": {
-  "frase": "A polícia precisa de fundada suspeita: um motivo concreto, conhecido antes da revista, para achar que a pessoa leva arma, droga ou outro objeto de crime. Nos casos lidos, só nervosismo, só denúncia anônima ou só estar em local de tráfico não bastou; correr ou jogar algo fora ao ver a polícia foi aceito como motivo.",
+  "frase": "A polícia precisa de fundada suspeita: um motivo concreto, conhecido antes da revista, para achar que a pessoa leva arma, droga ou outro objeto de crime. Nos casos lidos do STJ, só nervosismo, só denúncia anônima ou só estar em local de tráfico não bastou; correr ou jogar algo fora ao ver a polícia foi aceito como motivo.",
   "conclusivo": true,
   "pontos": [
    {
     "titulo": "Nervosismo ou lugar, sozinhos",
-    "texto": "Foram anuladas revistas baseadas só no nervosismo [STJ-000843204] [STJ-000917062], só na presença em local de tráfico [STJ-000913718] ou nas duas coisas, sem outro indício [STJ-000918740]. O nervosismo pesou quando veio com outro fato, como jogar um objeto no chão [STJ-1496358] ou tentar escapar da abordagem [STJ-000909224]. Um caso destoa: uma decisão aceitou a revista em operação de rotina, em região com histórico de crimes, afirmando que havia fundada suspeita, mas sem a ementa dizer o que a pessoa fez [STJ-000898228]. Outras dizem que a rotina de policiamento, sozinha, não autoriza revista, embora nesses casos a busca tenha valido por outros fatos [STJ-000902527] [STJ-000887720]."
+    "texto": "No STJ, foram anuladas revistas baseadas só no nervosismo [STJ-000843204] [STJ-000917062], só na presença em local de tráfico [STJ-000913718] ou nas duas coisas, sem outro indício [STJ-000918740]. O nervosismo pesou quando veio com outro fato, como jogar um objeto no chão [STJ-1496358] ou tentar escapar da abordagem [STJ-000909224]. Um caso destoa: uma decisão aceitou a revista em operação de rotina, em região com histórico de crimes, afirmando que havia fundada suspeita, mas sem a ementa dizer o que a pessoa fez [STJ-000898228]. Outras dizem que a rotina de policiamento, sozinha, não autoriza revista, embora nesses casos a busca tenha valido por outros fatos [STJ-000902527] [STJ-000887720]."
    },
    {
     "titulo": "Denúncia anônima",
-    "texto": "Sozinha, não bastou [STJ-000831218] [STJ-000843110] [STJ-1528431], nem quando somada só ao nervosismo [STJ-000915061]. Foi aceita quando veio com tentativa de fuga [STJ-000893353] [STJ-000893943] ou quando era específica, foi conferida no local e a pessoa escondeu o rosto, tentou escapar e jogou fora um objeto [STJ-1528308]. Também valeu com nervosismo e um gesto de esconder algo, em caso que já tinha um veículo identificado [STJ-1528366]."
+    "texto": "No STJ, sozinha, não bastou [STJ-000831218] [STJ-000843110] [STJ-1528431], nem quando somada só ao nervosismo [STJ-000915061]. Foi aceita quando veio com tentativa de fuga [STJ-000893353] [STJ-000893943] ou quando era específica, foi conferida no local e a pessoa escondeu o rosto, tentou escapar e jogou fora um objeto [STJ-1528308]. Também valeu com nervosismo e um gesto de esconder algo, em caso que já tinha um veículo identificado [STJ-1528366]. O TJSC foi mais longe em um caso: em setembro de 2024, uma câmara decidiu que denúncias anônimas de que um carro específico era usado para vender drogas já justificam a busca nele [TJSC-321725359065559533759127429851]."
    },
    {
     "titulo": "Fugir ou jogar algo fora",
-    "texto": "Correr ou tentar fugir ao ver a polícia foi aceito como motivo [STJ-000862930] [STJ-000897068]. Jogar uma sacola ou largar um embrulho nesse momento também [STJ-1528357] [STJ-000902527]. Reações mais discretas não bastaram: andar mais rápido [STJ-000914999], ficar parado [STJ-000880713] ou voltar pelo caminho [STJ-000874631]."
+    "texto": "No STJ, correr ou tentar fugir ao ver a polícia foi aceito como motivo [STJ-000862930] [STJ-000897068]. Jogar uma sacola ou largar um embrulho nesse momento também [STJ-1528357] [STJ-000902527]. Reações mais discretas não bastaram: andar mais rápido [STJ-000914999], ficar parado [STJ-000880713] ou voltar pelo caminho [STJ-000874631]."
    },
    {
     "titulo": "O motivo tem que vir antes",
-    "texto": "Uma fuga que só aconteceu depois da revista não serviu para justificá-la [STJ-000901421]. Achar droga ou arma também não conserta uma revista feita sem motivo [STJ-922271] [STJ-1528431]. Quando a revista cai, cai junto o que foi encontrado por causa dela, até dentro de casa [STJ-000843204] [STJ-000880713]."
+    "texto": "No STJ, uma fuga que só aconteceu depois da revista não serviu para justificá-la [STJ-000901421]. Achar droga ou arma também não conserta uma revista feita sem motivo [STJ-922271] [STJ-1528431]. Quando a revista cai, cai junto o que foi encontrado por causa dela, até dentro de casa [STJ-000843204] [STJ-000880713]."
    },
    {
     "titulo": "Carro e guarda municipal",
-    "texto": "A busca em carro segue a mesma exigência da revista na pessoa [STJ-000842242] [STJ-1436719]. Foi aceita, por exemplo, quando os ocupantes se abaixaram ao ver a viatura [STJ-000912825] ou quando a pessoa abordada deu versões contraditórias [STJ-000895568], e anulada quando havia só uma denúncia anônima sobre o veículo [STJ-000898128]. Sobre a guarda municipal, uma decisão de outubro de 2024 anulou a revista por entender que ela não faz o trabalho de polícia [STJ-000887727]. Depois que o STF admitiu esse policiamento, no Tema 656, a Sexta Turma passou a perguntar só se havia motivo concreto, e anulou a revista nos dois casos lidos por falta dele [STJ-000915061] [STJ-922271]."
+    "texto": "A busca em carro segue a mesma exigência da revista na pessoa [STJ-000842242] [STJ-1436719]. No STJ, foi aceita, por exemplo, quando os ocupantes se abaixaram ao ver a viatura [STJ-000912825] ou quando a pessoa abordada deu versões contraditórias [STJ-000895568], e anulada quando havia só uma denúncia anônima sobre o veículo [STJ-000898128]. Sobre a guarda municipal, uma decisão do STJ de outubro de 2024 anulou a revista por entender que ela não faz o trabalho de polícia [STJ-000887727]. Depois que o STF admitiu esse policiamento, no Tema 656, a Sexta Turma passou a perguntar só se havia motivo concreto, e anulou a revista nos dois casos lidos por falta dele [STJ-000915061] [STJ-922271]."
    },
    {
     "titulo": "Ainda falta a regra geral",
@@ -334,19 +418,25 @@
   "favor": [
    "STJ-000917062",
    "STJ-000914999",
-   "STJ-000918740",
    "STJ-000880713",
    "STJ-000898128",
-   "STJ-1528431"
+   "STJ-1528431",
+   "TJSC-inf5001502582022824016720260409"
   ],
   "contra": [
    "STJ-000862930",
    "STJ-000912825",
    "STJ-1496358",
-   "STJ-000861207",
    "STJ-1528523",
-   "STJ-1528308"
-  ]
+   "STJ-1528308",
+   "TJSC-321702470929449850438208767250"
+  ],
+  "tribunais": {
+   "STJ": "Exige um motivo concreto, conhecido antes da revista. Só nervosismo não basta [STJ-000917062], e denúncia anônima sobre um carro, sem nenhuma conduta suspeita, também não [STJ-000898128]. Se a denúncia é específica e o motorista acelera ao ver a viatura, a busca vale [STJ-1528523]. Correr da polícia foi aceito como motivo [STJ-000862930].",
+   "TJSC": "Exige o mesmo motivo concreto. Aceitou cheiro de maconha sentido numa blitz [TJSC-321702470929449850438208767250] e movimento típico de venda em ponto de tráfico [TJSC-inf5002773442025824050820260430]. Para uma câmara, denúncias anônimas sobre um carro específico já bastam para a busca nele [TJSC-321725359065559533759127429851]. Outra decidiu que fiscalização de trânsito, sozinha, não autoriza revistar o interior do carro [TJSC-inf5001502582022824016720260409].",
+   "relacao": "parte",
+   "comparacao": "A regra é a mesma: é preciso um motivo concreto antes da revista. A diferença lida está na denúncia anônima sobre um carro: em 2024, uma câmara do TJSC a considerou suficiente, e uma turma do STJ disse que, sozinha, ela não basta."
+  }
  },
  "retrato": {
   "ate": "2026-11-26",

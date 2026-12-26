@@ -47,7 +47,9 @@ export function quemCriminal(classe, ementa, decisao = "") {
   return mp === defesa ? null : mp ? "mp" : "defesa";
 }
 
-// Fora do criminal: `partes` = {autor: "segurad|autor", reu: "inss|autarquia"} (expressões do tema)
+// Fora do criminal: `partes` = {autor: "segurad|autor", reu: "inss|autarquia"} (expressões do tema).
+// `partes.invertido`: ações em que quem entrou na Justiça é o lado que, no resto do tema, é o réu.
+const AUTORES = "autor|autora|autores|autoras|demandantes?|requerentes?|promoventes?|exequentes?", REUS = "reu|re|reus|res|demandad[oa]s?|requerid[oa]s?|promovid[oa]s?|executad[oa]s?";
 export function quemCivel(classe, ementa, partes) {
   const t = limpo(ementa).slice(0, 2500), nome = nomesDoRecurso(classe, t);
   if (!nome) return null;
@@ -56,7 +58,7 @@ export function quemCivel(classe, ementa, partes) {
     return algum(t, new RegExp(`\\b${nome}(?: [a-z]+){0,3} ${FEITO} ${POR} (?:part[e]s? )?${P}\\b`), new RegExp(`\\b${nome} (?:do|da|dos|das)(?: parte)? ${P}\\b`),
       new RegExp(`(?:insurgencia|irresignacao|inconformismo)(?: recursal)? (?:do|da|dos|das)(?: parte)? ${P}\\b`), new RegExp(`\\b(?:agravante|recorrente|embargante),? (?:o |a )?${P}\\b`));
   };
-  const autor = lado(partes?.autor, "autor|autora|autores|autoras|demandantes?|requerentes?|promoventes?|exequentes?");
-  const reu = lado(partes?.reu, "reu|re|reus|res|demandad[oa]s?|requerid[oa]s?|promovid[oa]s?|executad[oa]s?");
+  const [a, r] = partes?.invertido && new RegExp(partes.invertido).test(t) ? [REUS, AUTORES] : [AUTORES, REUS];
+  const autor = lado(partes?.autor, a), reu = lado(partes?.reu, r);
   return autor === reu ? null : autor ? "autor" : "reu";
 }

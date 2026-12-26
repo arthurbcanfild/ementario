@@ -286,7 +286,13 @@
    "TJSC-321756490599399464001407486172",
    "TJSC-321709229872056588025752475355",
    "STJ-921965"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Ainda não fixou a regra: vai dizer quando o cartão consignado é válido no Tema 1414, e mandou os processos sobre o assunto esperarem [STJ-1449226]. Até aqui, nos casos lidos, não reexaminou as provas e deixou valer o que o tribunal do estado decidiu, tanto para manter o cartão [STJ-1438601] [STJ-921965] como para trocá-lo por empréstimo [STJ-1457816].",
+   "TJSC": "Olha o que o banco provou sobre a informação dada ao cliente. Manteve o cartão quando o contrato assinado dizia com clareza o que era [TJSC-321746557502955326359835452850] [TJSC-321731529491334886224373311984]. Desfez o negócio quando o contrato não apareceu no processo [TJSC-321721331926084214934739712637] e trocou por empréstimo quando faltou o termo de consentimento, obrigatório pela norma do INSS [TJSC-321709827631704136369447895966].",
+   "relacao": null,
+   "comparacao": "Ainda não dá para comparar: o STJ vai fixar a regra no Tema 1414 e, nos casos lidos, quase sempre só disse que não podia reexaminar as provas. Isso não significa que ele concorde com o que cada tribunal decidiu. O TJSC decidiu caso a caso, pela clareza do contrato e pelos documentos do banco."
+  }
  },
  "retrato": {
   "ate": "2026-11-17",

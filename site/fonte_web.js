@@ -1,6 +1,6 @@
-// Lê pedaços dos arquivos do índice pela internet (cabeçalho Range).
+// Lê pedaços dos arquivos do índice pela internet (cabeçalho Range). Endereço completo é de tribunal guardado em outro site de dados.
 export function fonteWeb(raiz) {
-  const inteiros = new Map();
+  const inteiros = new Map(), endereco = (n) => (/^https?:/.test(n) ? n : raiz + n);
   const pegar = async (url, op) => {
     for (let i = 0; ; i++) {
       try { const r = await fetch(url, op); if (r.ok) return r; throw new Error(`HTTP ${r.status}`); }
@@ -8,9 +8,9 @@ export function fonteWeb(raiz) {
     }
   };
   return {
-    json: async (n) => (await pegar(raiz + n, n === "cobertura.json" ? { cache: "no-cache" } : {})).json(),
+    json: async (n, novo = n === "cobertura.json") => (await pegar(endereco(n), novo ? { cache: "no-cache" } : {})).json(),
     async ler(n, ini, tam) {
-      const url = raiz + n;
+      const url = endereco(n);
       if (tam === undefined) return new Uint8Array(await (await pegar(url)).arrayBuffer());
       if (inteiros.has(url)) return (await inteiros.get(url)).subarray(ini, ini + tam);
       const r = await pegar(url, { headers: { Range: `bytes=${ini}-${ini + tam - 1}` } });
