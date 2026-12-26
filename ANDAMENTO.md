@@ -11,6 +11,7 @@ Atualizado em 26/12/2026.
 - **Segredo decretado na própria decisão:** quando o tribunal continua mostrando o número, o processo entra em `coleta/segredo_decretado.txt` (em código) e sai sem número e sem link. O número também sai do texto de outras decisões que citam o processo.
 - **Família, infância e crimes sexuais:** entram na pesquisa pela ementa que o próprio tribunal publica, com os nomes escondidos (STJ e TJSC desde 26/12/2026). As iniciais de crianças, vítimas e partes também saem nesses assuntos, porque com a cidade ou a escola elas apontam a pessoa.
 - **TRF2 e TRF6 na pesquisa:** Rio de Janeiro e Espírito Santo (338.179 acórdãos, de 24/01/2022 a 17/12/2026) e Minas Gerais (126.287, de fevereiro de 2024 em diante). Moram no `jurisprudencia-dados-3` e aparecem no botão "Mais tribunais", para a pesquisa comum continuar rápida.
+- **TJSC, começo dos cinco anos:** 136.682 acórdãos de 11/01 a 17/11/2022 (`TJSC-inicio`), no `jurisprudencia-dados-6`. Entram também nas contas dos temas.
 - **Roraima (TJRR) na pesquisa:** 41.718 acórdãos, de 03/02/2022 a 17/12/2026, no `jurisprudencia-dados-6`, atrás de "Mais tribunais". Destes, 5.654 em segredo, só com a ementa. O site do tribunal não dá link para cada decisão.
 - **Nomes no cabeçalho da ementa (TJBA e TJRR):** quando a ementa traz junto "RECORRENTE: FULANA RECORRIDO: BANCO X", sai o nome da pessoa (`no_cabecalho` em `coleta/tjba.py`). Ao mudar essa regra, aumentar `VERSAO` ali.
 - **TRF4 na pesquisa, 2023, 2025 e 2026 (faltam 2022 e 2024, em coleta):** Santa Catarina, Paraná e Rio Grande do Sul, cerca de 529 mil acórdãos, no `jurisprudencia-dados-5`. Desde 26/12/2026 já vem marcado na pesquisa, junto com STF, STJ e TJSC, a pedido do dono (em internet de celular simulada, de 0 a 3,5 s a mais). Por decisão do dono do projeto, entra um ano de cada vez: quando outro ano terminar, acrescentar a sigla dele (`TRF4-2025`) em `publicar.yml` daquele repositório e mudar o aviso em `indexador/tribunais.json`. Conferido antes de publicar: datas, órgãos, relator e link em todos, nove casos lidos com o resultado certo, e nomes que sobraram.
@@ -288,5 +289,5 @@ Em `temas/temas.json`, `"tribunais": ["STJ", "TRF"]` diz quem entra; sem o campo
 ## Próximo passo
 1. **TJBA** (766.568 acórdãos, segredo e nomes conferidos em 26/12/2026): 2022 mora no `jurisprudencia-dados-8`, 2023 no `-9` e 2026 no `-4`. Faltam 2024 e 2025, que vão para um repositório novo (`-11`, cerca de 810 MB). Só depois pôr os quatro endereços em `onde`: a montagem para se um deles não responder.
 2. **TRF4**: faltam 2022 e 2024. O `jurisprudencia-dados-5` tem 2023, 2025 e 2026 (cerca de 720 MB); o que não couber vai para o `-10`.
-3. **TJSC**: o começo dos cinco anos e as turmas recursais (TRSC) vão para o `jurisprudencia-dados-6`.
+3. **TJSC**: faltam as turmas recursais (TRSC), que vão para o `jurisprudencia-dados-6`.
 4. Mudou regra em `coleta/regras.py`: publicar de novo os repositórios de dados, além do site.

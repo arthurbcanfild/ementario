@@ -478,6 +478,10 @@ class Superiores(unittest.TestCase):
             self.assertEqual(novo[2], "Criminal")
             self.assertEqual(reprocessar.refazer(t, "Apelação Criminal", "1ª Câmara Criminal", novo[0], *novo[1:], "Apelação Criminal 1"), novo)
 
+    def test_codigo_do_stj(self):
+        self.assertEqual(reprocessar.codigo("EDcl no AREsp 3000001"), reprocessar.codigo("AREsp 3000001"))
+        self.assertNotEqual(reprocessar.codigo("AREsp 3000001"), reprocessar.codigo("REsp 3000001"))
+
     def test_segredo_decretado(self):
         numero = "0000001-02.2025.4.04.7000"
         with tempfile.TemporaryDirectory() as d, mock.patch.object(reprocessar, "DECRETADO", {reprocessar.codigo("Apelação " + numero)}):
