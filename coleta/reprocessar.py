@@ -25,7 +25,7 @@ import tjto
 import trf4
 
 LOTE = 20000
-NO_CRIMINAL = {"TRF4", "TRF2", "TRF6", "TJPR", "TJDFT", "TJSC", "STF", "STJ"}  # TJBA, TJTO e TJRR já aplicam a mesma regra dentro de tjba.esconder
+NO_CRIMINAL = {"TRF4", "TJPR", "TJDFT", "STF"}  # TJBA, TJTO e TJRR já aplicam a mesma regra dentro de tjba.esconder
 
 
 RAIZ = pathlib.Path(__file__).parent
