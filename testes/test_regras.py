@@ -34,6 +34,7 @@ class Nomes(unittest.TestCase):
         for t, nomes in (("PEDIDO DE CONDENAÇÃO DA RÉ DANIELA QUE NÃO PARTICIPOU DO ATO", ["DANIELA"]),
                          ("CONDENAÇÃO DE LUCAS POR TRÁFICO DE DROGAS QUE SE IMPÕE. DROGAS QUE BRUNO GUARDAVA.", ["LUCAS", "BRUNO"]),
                          ("RECURSO DOS RÉUS DOGLAS E LUAN. DEPOIMENTO PRESTADO POR BÁRBARA COMO TESTEMUNHA", ["DOGLAS", "LUAN", "BÁRBARA"]),
+                         ("JUÍZO DE ADMISSIBILIDADE. NÃO CONHECIMENTO EM RELAÇÃO À RÉ LETÍCIA. INCONFORMISMO", ["LETÍCIA"]),
                          ("acerca da participação de Thiago na ação criminosa", ["Thiago"])):
             e = J.esconder(t)
             for n in nomes:

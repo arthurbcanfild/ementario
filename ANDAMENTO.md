@@ -129,7 +129,6 @@ Testes feitos em 26/12/2026.
 - Um prenome raro, fora da lista de `coleta/prenomes.txt`, ainda pode aparecer sozinho em ementa em maiúsculas.
 
 ## Decisões
-- Captcha e bloqueio não são contornados, nem com ferramenta pronta (o `trawl` foi avaliado e descartado por isso).
 - Dos estaduais, só o TJSC por enquanto, para não estourar o 1 GB grátis.
 - Índice estático, lido em pedaços pelo navegador: não há servidor para pagar nem para cair.
 - TJSC: teto de 440 mil acórdãos, os mais recentes, para o site ficar perto de 860 MB e sobrar espaço para o STJ crescer. O número está em `indexador/tribunais.json`.

@@ -8,7 +8,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 1  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
+ESCONDE = 2  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -383,7 +383,7 @@ _SOLTO_MIN = re.compile(r"(?<![\wÀ-ÿ])((?:de|por|com|à|a|ao|e|para|que|contra
 _SOLTO_NAO = {"marco", "marcos", "rosa", "conceicao", "lourdes", "aurora", "salete", "marina", "maria", "vitoria", "gloria", "socorro", "neves", "luz", "cruz", "edel", "abril", "domingos", "augusta", "salvador", "olinda", "catarina"}
 _SOLTO_LUGAR = re.compile(r"(?:MUNIC[ÍI]PIOS?|MUNICIPAL|MUNICIPALIDADE|CIDADES?|COMARCAS?|PREFEITURA|C[ÂA]MARA|BAIRRO|DISTRITO|LOCALIDADE|HOSPITAL|TRIBUNAL|JUSTI[ÇC]A|TABELIONATO|NOTAS|COL[ÉE]GIO|ESCOLA|RUA|AVENIDA|RODOVIA|PONTE|LOTEAMENTO|EDIF[ÍI]CIO|RESIDENCIAL|CONDOM[ÍI]NIO"
                           r"|VARAS?(?: [ÚU]NICA| C[ÍI]VEL| CRIMINAL)?|FORO|PRAIA|ESTADO|REGI[ÃA]O|CORA[ÇC][ÃA]O|SENHORA|FUNDA[ÇC][ÃA]O|INSTITUTO|LEI|SERRA|VALE|PORTO|PRES[ÍI]DIO|PENITENCI[ÁA]RIA|P[ÚU]BLICOS?|DOUTRINA|DIC[ÇC][ÃA]O|LI[ÇC][ÃA]O|LI[ÇC][ÕO]ES|FL[ÁA]VIO|SANTO|S[ÃA]O|GERCINO)"
-                          r"(?: D[EAO]| E)? $|(?:\bREL|\bDES|\bMIN|\bREL[AT]\w*|\bMINISTR\w+|\bDESEMBARG\w+|\bJU[ÍI]Z\w*|\bIN|\bAPUD)\b[^;]{0,45}$", re.I)
+                          r"(?: D[EAO]| E)? $|(?:\bREL|\bDES|\bMIN|\bRELATOR\w*|\bRELA|\bMINISTR[OA]S?|\bDESEMBARG\w+|\bJU[ÍI]ZA?|\bIN|\bAPUD)\b[^;]{0,45}$", re.I)
 _SOLTO_EMPRESA = re.compile(r"\s*&|[^.;]{0,40}?\b(?:LTDA|EIRELI|S\.?/?A|CIA|ME|EPP|NEG[ÓO]CIOS|RESTAURANTE|COM[ÉE]RCIO|IM[ÓO]VEIS|TRANSPORTES)\b")
 _PAR_ANTES = re.compile(r"(?<![\wÀ-ÿ])((?:DE|POR|COM|A|AO|ENTRE|PARA|QUE|R[ÉE]US?|R[ÉE]S?|APELANTES|ACUSADOS|CORR[ÉE]US|[A-ZÀ-Ü]{3,},) )([A-ZÀ-Ü]{4,})(,| E) \[nome omitido\]")
 _PAR_DEPOIS = re.compile(r"(\[nome omitido\](?:,| E) )([A-ZÀ-Ü]{4,})(?=[ .,;)]|$)(?! (?:TURMA|SE[ÇC][ÃA]O|C[ÂA]MARA|VARA|GRUPO|IND[ÚU]STRIA|COM[ÉE]RCIO|LTDA))")

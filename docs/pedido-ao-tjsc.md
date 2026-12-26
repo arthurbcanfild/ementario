@@ -1,6 +1,6 @@
 # Pedido de dados ao TJSC (pronto para enviar)
 
-A pesquisa nova do TJSC bloqueia acesso automático com captcha, e não contornamos isso. O caminho para ter os acórdãos posteriores a 08/10/2025 é o tribunal liberar os dados. O texto abaixo pode ser enviado por qualquer pessoa pelo Serviço de Informação ao Cidadão ou pela Ouvidoria do tribunal.
+A pesquisa nova do TJSC bloqueia acesso automático com captcha. O caminho para ter os acórdãos posteriores a 08/10/2025 é o tribunal liberar os dados. O texto abaixo pode ser enviado por qualquer pessoa pelo Serviço de Informação ao Cidadão ou pela Ouvidoria do tribunal.
 
 > **Assunto:** acesso em formato aberto aos acórdãos do TJSC
 >
