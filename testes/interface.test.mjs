@@ -45,11 +45,11 @@ test("tema pronto: prefere o título e não chuta com palavra solta", () => {
 test("filtro de temas: por outro nome do assunto, plural, área e sem achar nada", () => {
   const T = TEMAS.map((t) => ({ ...t, busca: t.slug === "c" ? "bagatela, art. 155, Repouso noturno" : "" })), f = (x) => filtrarTemas(T, x).map((t) => t.slug);
   assert.deepEqual(f({}), ["a", "b", "c"]); assert.deepEqual(f({ texto: "Bagatelas" }), ["c"]); assert.deepEqual(f({ texto: "art. 155" }), ["c"]);
-  assert.deepEqual(f({ area: "Família" }), ["a", "b"]); assert.deepEqual(f({ texto: "furto", area: "Família" }), []); assert.deepEqual(f({ texto: "divorcio" }), ["a"]);
+  assert.deepEqual(f({ texto: "família" }), ["a", "b"]); assert.deepEqual(f({ texto: "divorcio" }), ["a"]);
 });
 test("cartão do tema: diz o que foi negado e de quem era o pedido, sem percentual de amostra pequena", () => {
   const t = { total: 1000, placar: { negou: 800, aceitou: 200 }, nomes: { reu: "Banco" }, quem: { autor: { total: 12, negou: 6 }, reu: { total: 300, negou: 150 } } };
-  assert.equal(semHtml(desfecho(t)), "1.000 acórdãos. 80% negaram o recurso ou pedido.Banco: 300 pedidos identificados, 50% negados");
+  assert.equal(semHtml(desfecho(t)), "1.000 acórdãos, 80% negaram o recurso ou pedido.Pedidos negados: Banco 50% de 300.");
   assert.equal(semHtml(desfecho({ total: 2, placar: { aceitou: 2 } })), "2 acórdãos.");
 });
 

@@ -16,9 +16,9 @@ export function sugerir(texto, temas) {
   };
 }
 // Filtro da página de Entendimentos: por área e pelo que a pessoa digita. Acha pelo título, pela pergunta, pelos recortes e por outros nomes do assunto.
-export function filtrarTemas(temas, { texto = "", area = "", dif = false } = {}) {
+export function filtrarTemas(temas, { texto = "", dif = false } = {}) {
   const ps = palavras(texto).filter((x) => !VAZIAS.has(x)).map((x) => (x.length > 4 ? x.replace(/s$/, "") : x));
-  return temas.filter((t) => (!area || t.area === area) && (!dif || ["parte", "diferente"].includes(t.relacao)) && (!ps.length || casa(ps, palavras(`${t.titulo} ${t.pergunta} ${t.pesquisa ?? ""} ${t.area} ${t.busca ?? ""}`))));
+  return temas.filter((t) => (!dif || ["parte", "diferente"].includes(t.relacao)) && (!ps.length || casa(ps, palavras(`${t.titulo} ${t.pergunta} ${t.pesquisa ?? ""} ${t.area} ${t.busca ?? ""}`))));
 }
 // Tema pronto sobre o que foi pesquisado, se houver. Todas as palavras precisam estar no tema; uma palavra só serve se apontar para um tema único.
 export const temaDaPesquisa = (q, temas) => {

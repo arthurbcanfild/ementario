@@ -19,16 +19,15 @@
     <p>Cada tema traz um resumo, os números por ano, as súmulas e as decisões dos dois lados, com link oficial.</p>
     <form id="filtro" role="search" hidden>
       <div class="caixa"><input id="f" type="search" enterkeyhint="done" autocomplete="off" aria-label="Procurar um tema" aria-controls="temas" placeholder="Procurar tema: pensão, pix…"></div>
-      <fieldset class="tribunais" id="areas" aria-label="Área"></fieldset>
       <label class="so-diferem" id="caixaDif" hidden><input type="checkbox" id="dif"> Só temas em que STJ e TJSC diferem</label>
     </form>
   </div></div>
 </header>
 <main class="largura">
-<div id="achados" class="achados" hidden><p id="quantos" role="status"></p><p class="nota" id="oQueE"></p></div>
-<div id="temas" class="pastas"><p class="carregando">Carregando…</p></div>
+<p id="quantos" role="status" hidden></p>
+<div id="temas"><p class="carregando">Carregando…</p></div>
 <div id="naBase"></div>
-<p class="nota">As cores e os percentuais contam o resultado do recurso ou pedido, não quem ganhou a causa. A ementa nem sempre diz quem pediu: os pedidos identificados são só uma parte do total, e o percentual de cada lado vale só para eles.</p>
+<div id="oQueE" class="nota ler-cores" hidden><p>As cores mostram o que aconteceu com o recurso ou pedido:</p><div id="cores"></div><p>É o resultado do recurso, não quem ganhou a causa. A ementa nem sempre diz quem pediu: o percentual de cada lado vale só para os pedidos em que deu para identificar.</p></div>
 <noscript><p>Esta página precisa de JavaScript ligado.</p></noscript>
 </main>
 <footer class="pe"><div class="largura">
