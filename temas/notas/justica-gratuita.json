@@ -324,14 +324,54 @@
    "lado": "favor",
    "nota": "Em ação contra o próprio advogado, o autor perdeu o pedido de indenização, mas ganhou a gratuidade: a declaração, os comprovantes de renda e as despesas da família mostraram que boa parte da renda já estava comprometida.",
    "trecho": "os comprovantes de renda e as despesas familiares apresentados com o recurso demonstram comprometimento relevante da renda disponível"
+  },
+  "STJ-1515345": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O tribunal local tinha negado de imediato, porque a dívida discutida era alta. O STJ anulou a decisão: o valor da causa, sozinho, não basta, e é preciso pedir provas antes. Mandou seguir a regra nova do STF: até R$ 5.000,00 por mês, presume-se a falta de dinheiro; acima disso, a pessoa precisa provar.",
+   "trecho": "quanto à presunção relativa de insuficiência para quem percebe renda mensal até R$ 5.000,00"
+  },
+  "TJSC-321793389125109223490509138218": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O autor recorreu e conseguiu: está afastado do trabalho por acidente, recebe benefício do INSS e tem muitos gastos médicos. O tribunal diz que o valor de R$ 5.000,00 fixado pelo STF vale em toda a Justiça, mas bens e renda da família ainda podem levar à negativa.",
+   "trecho": "aplica-se aos diversos ramos do Poder Judiciário, sem impedir o indeferimento do benefício"
+  },
+  "TJSC-321796145521808647645159442314": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Um produtor rural processou a empresa de energia, que pediu para tirar a gratuidade dele. O tribunal manteve o benefício. A regra nova do STF não vale para processo aberto antes da publicação do julgamento; aplicou o Tema 1178 do STJ: renda e bens, sozinhos, não derrubam a declaração.",
+   "trecho": "não incide sobre a demanda ajuizada antes da publicação da ata do respectivo julgamento de mérito"
+  },
+  "TJSC-321790884121068242877824038006": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O autor recorreu e perdeu. O processo é de outubro de 2025, então a regra nova do STF não vale para ele. Os papéis não provaram a falta de dinheiro: ele tinha declarado renda de R$ 6.000,00 ao contratar um consórcio.",
+   "trecho": "NOVOS PARÂMETROS QUE NÃO INCIDEM SOBRE A DEMANDA"
+  },
+  "TJSC-321797630584369760182473375263": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma cozinheira com salário de R$ 2.961,22 conseguiu a gratuidade. Ganhar menos de R$ 5.000,00 é um forte sinal de que falta dinheiro, mas o tribunal ainda olhou o caso inteiro e não achou bens nem renda que dissessem o contrário.",
+   "trecho": "FORTE INDICATIVO DE INSUFICIÊNCIA DE RECURSOS"
+  },
+  "TJSC-321795102941132471591753947894": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O pedido foi negado. Quem ganha mais de R$ 5.000,00 precisa mostrar que as custas prejudicam o sustento, mesmo passando pouco desse valor. Não ter muitos bens e ter dependente, sozinhos, não provaram a falta de dinheiro.",
+   "trecho": "A PROXIMIDADE DOS RENDIMENTOS COM ESSE PATAMAR NÃO RESTABELECE A PRESUNÇÃO DE INSUFICIÊNCIA ECONÔMICA"
   }
  },
  "resumo": {
-  "frase": "Quem não consegue pagar as custas (as taxas do processo) sem prejudicar o próprio sustento. Para a pessoa física, a declaração de que não pode pagar vale até que algo no processo mostre o contrário; empresas e associações precisam provar.",
+  "frase": "Quem não consegue pagar as custas (as taxas do processo) sem prejudicar o próprio sustento. Nos processos abertos desde 16/9/2026, isso se presume de quem ganha até R$ 5.000,00 por mês; quem ganha mais precisa provar. Nos anteriores, a declaração vale até que algo mostre o contrário. Empresas sempre precisam provar.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Pessoa física: a declaração vale, mas pode cair",
+    "titulo": "Processo novo: a regra do STF, com o limite de R$ 5.000,00",
+    "texto": "Em setembro de 2026, na ADC 80, o STF decidiu que só se presume a falta de dinheiro de quem ganha até R$ 5.000,00 por mês. Quem ganha mais precisa provar que não pode pagar. Mesmo abaixo disso, o juiz pode negar se os bens ou a renda da família não combinarem com o pedido [STJ-1515345] [TJSC-321793389125109223490509138218]. A regra só obriga nos processos abertos depois da publicação do julgamento; nos anteriores, vale o Tema 1178 [TJSC-321796145521808647645159442314] [TJSC-321790884121068242877824038006]. O TJSC já usa o valor como referência: uma cozinheira com salário de R$ 2.961,22 conseguiu [TJSC-321797630584369760182473375263], e quem passava um pouco de R$ 5.000,00 e não provou os gastos ficou sem [TJSC-321795102941132471591753947894]."
+   },
+   {
+    "titulo": "Processo anterior a 16/9/2026: a declaração vale, mas pode cair",
     "texto": "O STJ deu a gratuidade só com a declaração quando nada no processo mostrava que a pessoa podia pagar [STJ-000847312] [STJ-957103]. Ter advogado particular não impede o benefício [STJ-000903443]. Mas o juiz pode pedir documentos e negar se houver sinais de que a pessoa tem dinheiro [STJ-1526740] [STJ-000881047]. Muitas vezes o STJ mantém a negativa sem rever as provas de renda, porque o recurso não permite [STJ-000835583] [STJ-1449193]."
    },
    {
@@ -386,25 +426,25 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-26",
+  "ate": "2026-12-18",
   "tribunais": {
    "TJSC": {
-    "total": 5931,
+    "total": 7856,
     "placar": {
-     "negou": 2921,
-     "aceitou": 1570,
-     "em_parte": 928,
-     "nao_identificado": 200,
-     "nao_conheceu": 117,
-     "outro": 195
+     "negou": 3779,
+     "em_parte": 1320,
+     "aceitou": 1992,
+     "outro": 420,
+     "nao_identificado": 207,
+     "nao_conheceu": 138
     }
    },
    "STJ": {
     "total": 339,
     "placar": {
      "em_parte": 25,
-     "negou": 121,
      "nao_conheceu": 150,
+     "negou": 121,
      "aceitou": 37,
      "outro": 5,
      "nao_identificado": 1
@@ -412,26 +452,26 @@
    }
   },
   "internos": {
+   "TJSC": {
+    "total": 4577,
+    "placar": {
+     "negou": 4063,
+     "aceitou": 172,
+     "outro": 166,
+     "em_parte": 79,
+     "nao_conheceu": 80,
+     "nao_identificado": 17
+    }
+   },
    "STJ": {
     "total": 625,
     "placar": {
-     "negou": 539,
      "aceitou": 20,
+     "negou": 539,
      "em_parte": 22,
      "outro": 25,
      "nao_conheceu": 18,
      "nao_identificado": 1
-    }
-   },
-   "TJSC": {
-    "total": 2085,
-    "placar": {
-     "negou": 1876,
-     "nao_conheceu": 39,
-     "aceitou": 106,
-     "outro": 26,
-     "em_parte": 25,
-     "nao_identificado": 13
     }
    }
   },

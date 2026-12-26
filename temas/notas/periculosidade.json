@@ -1,0 +1,430 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "TST-38d3569d6e9416c4ee8c38f9d679578b": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O trabalhador já tinha ganhado o adicional. A SDI-1, que uniformiza as turmas do TST, decidiu que ele também entra na conta das horas extras, porque tem natureza de salário.",
+   "trecho": "o adicional de periculosidade, uma vez que detém natureza salarial, deve integrar a base de cálculo das horas extras"
+  },
+  "TST-ec973820f9fd8ec3c3f4731174d32e4": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre o cálculo. Trabalhadores expostos ao sistema elétrico foram contratados antes da Lei 12.740/2012. A SDI-1 decidiu que a base menor trazida por essa lei só vale para contratos feitos depois dela.",
+   "trecho": "aplicam-se apenas aos contratos de trabalho celebrados após o início de sua vigência"
+  },
+  "TST-d4936b9e2bf4393c412a786ea5d45730": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O Pleno só abriu a discussão, sem decidir: se o vigia tem direito ao adicional que a lei dá ao vigilante. Reconheceu que as turmas do TST não têm posição uniforme.",
+   "trecho": "O adicional de periculosidade previsto no artigo 193, II, da CLT estende-se ao vigia, no exercício da sua função típica?"
+  },
+  "TST-d0e5ebfa94dfb152b9f1f49f5a63c92c": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O prédio tinha tanques com mais de 250 litros de líquido inflamável. A SDI-1 reconheceu o adicional: cumprir as medidas de prevenção de incêndio da NR 20 não afasta o direito.",
+   "trecho": "o armazenamento superior a 250 litros de líquidos inflamáveis autoriza o pagamento de adicional de periculosidade ao empregado que labora em área de risco"
+  },
+  "TST-ba5606b1de1b679e219980bdd01a0df": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre o cálculo. Uma empresa pública pagou o adicional por dez anos sobre os vencimentos integrais e quis passar para o salário básico. A SDI-1 não deixou, porque isso reduz o salário.",
+   "trecho": "tal condição mais benéfica incorporou-se ao patrimônio jurídico do trabalhador"
+  },
+  "TST-8ac829631370210499ddd67680678a20": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre o cálculo. A SDI-1 repetiu que nem empresa pública pode reduzir, por conta própria, a base do adicional que já pagava: isso muda o contrato para pior e diminui o salário.",
+   "trecho": "constitui alteração contratual lesiva e viola o princípio da irredutibilidade salarial"
+  },
+  "TST-1c611ec978a41b57575cac5fcf697406": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O carteiro que trabalha de moto pode receber, ao mesmo tempo, o adicional de periculosidade e o adicional que os Correios pagam por entrega e coleta externa. A SDI-1 aplicou a tese do Tema 15.",
+   "trecho": "o AADC e o adicional de periculosidade, percebido por carteiro motorizado que faz uso de motocicleta, podem ser recebidos cumulativamente"
+  },
+  "TST-9a904b665580bdccd2449df2bb79ad07": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O chefe de serviços patrimoniais de um shopping comandava a equipe de segurança terceirizada. A Quinta Turma negou o adicional: ele não era vigilante nem vigia e não ficava sempre exposto a roubo ou violência.",
+   "trecho": "o reclamante não estava exposto permanentemente a roubos ou outras espécies de violência física"
+  },
+  "TST-b023bfb326ecb2168e5f8bc137a75dcd": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Cerca de uma vez por semana, o trabalhador abastecia uma máquina com óleo diesel (15 minutos) e trocava o cilindro de gás da empilhadeira (10 minutos). A Quinta Turma reconheceu o adicional: a explosão pode acontecer a qualquer momento.",
+   "trecho": "o tempo de exposição a agente inflamável não deve ser aferido por simples critério quantitativo"
+  },
+  "TST-dede082e3b45d196df8a94d531115bf6": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empregada trabalhava em um prédio com tanques de líquido inflamável. A Terceira Turma reconheceu o adicional: vale a soma dos tanques, que passava de 250 litros, e o prédio inteiro é área de risco.",
+   "trecho": "levando em conta o somatório do volume do(s) tanque(s), enseja o pagamento de adicional de periculosidade"
+  },
+  "TST-a73b8584a9bc0e5eb17af637da455455": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A Sexta Turma negou o adicional por trabalho de moto, porque a portaria sobre o assunto estava suspensa para aquela empresa. A decisão é de 2023, anterior à tese do Pleno que dispensa a portaria (Tema 101).",
+   "trecho": "a disposição do § 4º não é autoaplicável, depende de regulamentação, porquanto não possui aplicabilidade imediata"
+  },
+  "TST-a906627af88a4ce3da5df6bcdc5c8fa5": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A perícia apontou líquidos inflamáveis guardados de forma irregular no prédio. A Oitava Turma reconheceu o adicional: a área de risco é toda a parte interna do prédio, e não só o recinto onde ficam os tanques.",
+   "trecho": "considerando-se como área de risco toda a área interna da construção vertical"
+  },
+  "TST-baa6daa123b1bd62db902f74aaf298b0": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ficava em ambiente fechado com tubulação de gás inflamável. A Terceira Turma reconheceu o adicional, porque o risco é igual ao das situações previstas na norma do Ministério do Trabalho.",
+   "trecho": "a existência de tubulação de gás inflamável em recinto fechado, como é o caso dos autos, consiste em risco à integridade do empregado"
+  },
+  "TST-23c3eb5965f254fc56b6fafb9bfb858c": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre o cálculo. O metroviário, equiparado a eletricitário, foi contratado em 2005. A Sexta Turma não aceitou a norma coletiva que limitava a conta ao salário básico e mandou usar todas as parcelas salariais.",
+   "trecho": "sendo inválida norma coletiva que restrinja essa base ao salário básico"
+  },
+  "TST-a6a8303d8928039465d776bf44d37324": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O operador de empilhadeira trocava o cilindro de gás da máquina. A Quinta Turma reconheceu o adicional, pela tese do Pleno (Tema 87): o direito existe mesmo que a troca leve muito pouco tempo.",
+   "trecho": "O adicional de periculosidade é devido a trabalhador que abastece empilhadeiras mediante a troca de cilindros de gás liquefeito de petróleo (GLP)"
+  },
+  "TST-d3d3529f2f4cbb9f318b76a8e2cffe1a": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O trabalhador só acompanhava o abastecimento do veículo, feito por outra pessoa. A Sétima Turma tirou o adicional, pela tese do Pleno (Tema 82): sem contato direto com o combustível, não há direito.",
+   "trecho": "não têm direito ao adicional de periculosidade quando apenas acompanham o abastecimento realizado por terceiro, sem contato direto com o combustível"
+  },
+  "TST-39271c7aa00c5c0c8a78bf501a7e2624": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O motorista dirigia caminhão com tanque original de fábrica de mais de 200 litros. A Segunda Turma reconheceu o adicional: não importa se o tanque é o original ou um extra.",
+   "trecho": "cujo tanque de armazenamento de combustível ultrapasse 200 litros, seja em tanque único original de fábrica, seja em tanque suplementar ou extra"
+  },
+  "TST-7a61824d08eabc5e2191c5b4d288cd3": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre o cálculo. A Oitava Turma aceitou a norma coletiva que limitava a conta do eletricitário ao salário básico, por entender que o Tema 1.046 do STF permite negociar esse ponto.",
+   "trecho": "não pode ser entendida como absolutamente indisponível. Logo, pode ser objeto de negociação coletiva"
+  },
+  "TST-8bfcd528b47d9ec6d06ee1c0b0267e31": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O trabalhador ficava em um bloco, e os tanques de combustível, no subsolo de outro. A Segunda Turma negou o adicional: ter o subsolo em comum não basta.",
+   "trecho": "a existência de subsolo comum não autoriza o reconhecimento da condição perigosa quando o tanque de combustível está situado em prédio adjacente"
+  },
+  "TST-a13eeb99070cecb8d58d24b53d83fa39": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "No segundo subsolo do prédio havia quatro tanques de óleo diesel, de 250 litros cada, junto de geradores. A Quinta Turma reconheceu o adicional: vale o limite de 250 litros da NR 16, e não o limite maior da NR 20.",
+   "trecho": "deve ser aplicada a NR 16 do MTE para verificação do limite do armazenamento de inflamáveis em tanques instalados na construção vertical"
+  },
+  "TST-8546171ce623c4fb584e03fb31d4f69e": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "No prédio havia só tanques ligados a geradores de energia. A Primeira Turma negou o adicional: esses tanques são pequenos e não têm como ser enterrados, ao contrário dos que servem para guardar combustível.",
+   "trecho": "Não é fisicamente possível enterrar tanques de abastecimento de geradores, pois para cumprirem seu objetivo necessitam ficar acoplados aos próprios geradores de energia"
+  },
+  "TST-16d8d04eb3c3bdb4a46f4aff279d0291": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O vigilante fazia segurança patrimonial e tinha registro na Polícia Federal. A Quarta Turma manteve o adicional, porque a lei pôs a segurança pessoal e patrimonial entre as atividades perigosas.",
+   "trecho": "o Reclamante trabalhava como vigilante, exercendo segurança patrimonial, devidamente registrado no Departamento de Polícia Federal"
+  },
+  "TST-3535bdb9a0ddf0f6213ddf0f88694512": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O agente socioeducativo, do Rio Grande do Sul, tinha escolhido o adicional de penosidade. Para a Sexta Turma, isso não tira o direito ao de periculosidade: a lei não proíbe receber os dois juntos.",
+   "trecho": "a opção do empregado pelo adicional de penosidade não afasta o direito à percepção dos adicionais de periculosidade ou insalubridade"
+  },
+  "TST-b1715397383bcc69e77f56ee9164d529": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O caminhão teve os tanques modificados pela empresa, sem prova de certificado. A Quinta Turma manteve o adicional. Para ela, com tanques certificados, o direito deixou de existir a partir da portaria de 10/12/2019.",
+   "trecho": "a operação só será considerada perigosa se os tanques originais de fábrica e suplementares não possuírem o certificado do órgão competente"
+  },
+  "TST-a9406270ef40fb279f23751b7f5141ee": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os geradores do prédio tinham tanques com 7.000 litros no total, no subsolo, e o trabalhador ficava no 14º andar. A Primeira Turma negou o adicional: a quantidade estava dentro dos limites da NR 20.",
+   "trecho": "assentada a premissa de que os tanques armazenavam quantidades inferiores ao limite máximo previsto na NR 20"
+  },
+  "TST-38366358f80e8b3a5e07ef9233dae631": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre o cálculo. O trabalhador, contratado em 2010, não era eletricitário, mas corria risco igual. A Sexta Turma manteve a conta sobre todas as parcelas salariais, porque o contrato era anterior à Lei 12.740/2012.",
+   "trecho": "atinge somente contrato de trabalho firmado a partir de sua vigência, de modo que, nesse caso, o cálculo será realizado exclusivamente sobre o salário básico"
+  },
+  "TST-e10a23c2a509ab1b2c7fd0536735963d": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O local de trabalho, fechado, guardava 15.000 litros de combustível. A Sétima Turma manteve o adicional, porque o limite é de 250 litros.",
+   "trecho": "a quantidade de combustível armazenada de 15.000 litros é muito superior ao limite posto na NR-16"
+  },
+  "TST-cb5ff4d5cbf959e6c3eca30930b79131": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os tanques do prédio, de 250 litros, só alimentavam geradores em caso de falta de luz. Para a Sexta Turma, as regras da NR 20 foram respeitadas, e a negativa do adicional continuou valendo.",
+   "trecho": "Diante da observância das regras insertas na NR-20, não tem lugar a aplicação da OJ 385 da SDI-1 do TST"
+  },
+  "TST-3b9e6b46920542bd70bab97fbb7c5169": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador era porteiro e vigia. A Segunda Turma negou o adicional: essas funções não se equiparam à de vigilante nem entram no que a norma chama de segurança pessoal ou patrimonial.",
+   "trecho": "o empregado que exerce a função de vigia ou de porteiro não faz jus ao pagamento do adicional de periculosidade"
+  },
+  "TST-99ad7faa7f7357757c119732088e2306": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os tanques de combustível no subsolo do prédio não estavam enterrados, e não houve justificativa para isso. A Sexta Turma manteve o adicional, mesmo com a quantidade dentro do limite.",
+   "trecho": "apesar de respeitado o limite do líquido inflamável, os tanques não estavam aterrados nem houve justificativa que pudesse autorizar o não aterramento"
+  },
+  "TST-586f77570abb3652a9db881a7d5e0992": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os tanques do prédio alimentavam geradores de emergência, com quantidade dentro do limite. A Sexta Turma deixou valer a negativa do adicional: a NR 20 abre exceção para esse tipo de tanque.",
+   "trecho": "não ocorrendo armazenamento em quantidade acima do limite legal, não tem lugar a aplicação da OJ 385 da SBDI-1 do TST"
+  },
+  "TST-622273646c97ad55998946dd519bc0cc": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre o cálculo. A Terceira Turma não aceitou a norma coletiva que reduzia a base do adicional do eletricitário: é regra de saúde e segurança, que não pode ser negociada.",
+   "trecho": "Não é válida norma coletiva mediante a qual se determina a incidência do referido adicional sobre o salário básico"
+  },
+  "TST-3b05fc3442a635c95f85e6f9032f7f04": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O local de trabalho guardava 60 litros de líquido inflamável. A Sétima Turma manteve a negativa do adicional, porque o limite é de 250 litros.",
+   "trecho": "a quantidade armazenada de 60 litros é inferior ao limite posto na NR-16, que é de no máximo 250 litros"
+  },
+  "TST-13695e159e63652308690d1245128aa9": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista não abastecia o caminhão, só acompanhava. A Sexta Turma manteve a negativa do adicional, de acordo com a perícia e com a tese do Pleno (Tema 82).",
+   "trecho": "acolhendo o laudo pericial que concluiu pela não caracterização da periculosidade"
+  },
+  "TST-9adc4c12b772c911580b1a6b3e826a1": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O adicional de periculosidade não foi julgado: o exame ficou para depois. A Sexta Turma mandou o tribunal regional completar a decisão em outros pontos, como o adicional noturno.",
+   "trecho": "fica prejudicado, por ora, o exame dos temas remanescentes, que poderão ser novamente submetidos a esta Corte após ser proferido novo acórdão regional"
+  },
+  "TST-2ece9e1bd9d39ddcfbcf14923d26dda3": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A Sexta Turma reconheceu o adicional do agente de apoio socioeducativo da Fundação Casa, em São Paulo, exposto a violência física no trabalho (Tema 16). O direito vale a partir de 03/12/2013, data da portaria que tratou do assunto.",
+   "trecho": "que implicam risco acentuado em virtude de exposição permanente a violência física no desempenho das atribuições profissionais de segurança pessoal e patrimonial"
+  },
+  "TST-aff21d1a62ccbd65718787fb772b2fd4": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O prédio guardava 1.500 litros de inflamáveis, em tanques de até 250 litros cada. A Segunda Turma reconheceu o adicional: o que conta é o total, e não a quantidade de cada tanque.",
+   "trecho": "constatado armazenamento total superior a 250 litros de líquidos inflamáveis em recinto fechado de edifício"
+  },
+  "TST-a63a3a4e5481eebdef19027538884a15": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A perícia não encontrou periculosidade no local de trabalho. A Sétima Turma manteve a negativa do adicional e não viu erro em seguir essa perícia, e não a prova trazida de outro processo.",
+   "trecho": "se baseou nos dados da perícia técnica, os quais demonstravam a ausência de periculosidade no local de labor do reclamante"
+  },
+  "TST-5b4dc3a6fc2d9aaef7c63c9b773fd46": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O trabalhador já recebia o adicional. Na fase de cobrança, a Quinta Turma manteve essa parcela na conta da indenização por estabilidade, porque ela faz parte do salário.",
+   "trecho": "a referência, no título executivo, aos salários abrange o adicional de periculosidade, considerada sua natureza salarial"
+  },
+  "TST-c798dfb7fc08c659466b74cbc3e59e53": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A perícia mostrou que o trabalhador ficava a 60 metros dos inflamáveis, que estavam em área externa. A negativa do adicional continuou valendo: a Quinta Turma só examinou se a decisão estava bem explicada, e disse que sim.",
+   "trecho": "a linha de produção em que o autor trabalhava ficava a 60 metros do local onde estariam os inflamáveis, em área externa"
+  },
+  "TST-7dfaa8190dcf9d27d8cde045ff2b363b": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Havia três litros de solvente no prédio do trabalhador e cerca de 150 litros de inflamáveis no prédio anexo. A Quinta Turma manteve a negativa do adicional, porque é preciso passar de 250 litros.",
+   "trecho": "depende da superação do limite de armazenamento de 250 litros, previsto no Anexo 2 da NR 16"
+  },
+  "TST-f732dbce9eeeafb03d2c56317d4a1dc2": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O prédio guardava óleo diesel no terceiro subsolo e no último pavimento. A Sexta Turma reconheceu o adicional: a área de risco não se limita aos andares onde está o combustível.",
+   "trecho": "armazenados 2 mil litros de óleo diesel no 3º subsolo e mil e trezentos litros no pavimento ático"
+  },
+  "TST-32a6e6e9c3fcb38fbac7c411525c3626": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre o cálculo. O petroleiro corria risco elétrico e foi contratado antes da Lei 12.740/2012. Para a Quinta Turma, a partir dessa lei a conta passa a ser só sobre o salário básico, mesmo em contrato antigo.",
+   "trecho": "a Lei nº 12.740/2012 é aplicável também aos contratos iniciados em período anterior à sua vigência, desde que permaneçam em curso após a entrada em vigor da referida legislação"
+  },
+  "TST-7c6e7e9f219fed7734f9b02f89cf98d1": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A Sexta Turma negou o adicional por trabalho de moto, porque a portaria estava suspensa para a empresa. A decisão é de maio de 2025, anterior à tese do Pleno que dispensa a portaria (Tema 101).",
+   "trecho": "em face da suspensão dos efeitos da Portaria 1.565 do MTE, não se há falar em direito ao adicional de periculosidade por exercício de atividade com motocicleta"
+  },
+  "TST-5e6b28ccd7b5f9e00713de0eae8ad5b7": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O Pleno do TST fixou uma tese que vale para todos os casos iguais: quem trabalha de moto em via pública tem direito ao adicional direto pela lei, sem depender de portaria. A empresa que alega exceção tem de provar com laudo.",
+   "trecho": "garante o direito ao adicional de periculosidade a todos os trabalhadores que executam atividade laboral com o uso de motocicletas em vias públicas"
+  },
+  "TST-af7b2912e37f5c2fe3b0c2c22119d008": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma turma tinha negado o adicional por falta de regulamentação. A SDI-1 mudou a decisão: quem usa moto em via pública no trabalho tem o direito, e não havia laudo que pusesse o caso em alguma exceção.",
+   "trecho": "A regulamentação administrativa não constitui o direito, mas pode disciplinar hipóteses técnicas excepcionais"
+  },
+  "TST-6b5f18d7438339bf55899beeea46a03a": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre o cálculo. A SDI-1 decidiu que não vale a norma coletiva que limita a conta do adicional dos eletricitários ao salário-base, porque é um direito que não pode ser negociado.",
+   "trecho": "São inválidas as normas coletivas que restringem a base de cálculo do adicional de periculosidade"
+  },
+  "TST-89b35d2a3997f90323eeaef1c10e496a": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A perícia mostrou que o trabalhador corria risco com energia elétrica. A Sexta Turma manteve o adicional (Tema 264): não importa se a empresa fornece ou só consome energia, e sim o risco.",
+   "trecho": "não é necessário verificar se a empregadora fornece ou consome energia elétrica, mas, tão somente se o trabalhador está exposto à condição de risco"
+  },
+  "TST-c12b1c93c240e01ad66480eebd6e2321": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O prédio tinha dois tanques de 200 litros ligados a geradores de emergência. A Quinta Turma negou o adicional: esses tanques são exceção na NR 20, têm menor potencial de risco e precisam ficar junto do gerador.",
+   "trecho": "os tanques de abastecimento acoplados aos geradores, em razão da sua capacidade inferior de armazenamento de combustível, possuem menor potencial de risco"
+  },
+  "TST-f55b2862f9d600d5bf58def6903c81e9": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Os tanques do prédio alimentavam geradores de energia e seguiam a NR 20. A Quarta Turma negou o adicional: para esse tipo de tanque, não vale o limite de 250 litros.",
+   "trecho": "comprovado pela prova pericial que o armazenamento de combustível no recinto respeita as diretrizes e limites quantitativos da NR-20, não se caracteriza o risco acentuado"
+  },
+  "TST-ddc401d4e9d6e30a93e97b3fa38ee67d": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A trabalhadora ficava no 5º e no 10º andar, e um tanque de 2.000 litros no subsolo abastecia os geradores do prédio. A Terceira Turma manteve o adicional: o que conta é o volume total, e o prédio inteiro é área de risco.",
+   "trecho": "fazem jus ao recebimento do adicional de periculosidade todos aqueles empregados que trabalham no prédio, ainda que não executem tarefas no mesmo ambiente"
+  }
+ },
+ "resumo": {
+  "frase": "Quem trabalha exposto, sempre ou de tempos em tempos, a inflamáveis, explosivos, energia elétrica, radiação ionizante ou violência na área de segurança, e quem usa moto em via pública a serviço. Se o contato com o risco é só eventual, em regra não há direito.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Combustível e gás",
+    "texto": "Quem opera bomba de gasolina tem direito (Súmula 39). O contato pode ser intermitente; só não conta, em regra, o eventual ou o que dura um tempo extremamente reduzido (Súmula 364, I). Com inflamáveis, porém, pouco tempo pode bastar: trocar o cilindro de gás da empilhadeira dá direito, por tese do Pleno (Tema 87) [TST-a6a8303d8928039465d776bf44d37324], e a Quinta Turma reconheceu o adicional de quem fazia isso cerca de uma vez por semana, por 10 minutos [TST-b023bfb326ecb2168e5f8bc137a75dcd]. Já quem só acompanha o abastecimento feito por outra pessoa não tem direito (Tema 82) [TST-d3d3529f2f4cbb9f318b76a8e2cffe1a] [TST-13695e159e63652308690d1245128aa9]. Para ambiente fechado com tubulação de gás, a Terceira Turma reconheceu [TST-baa6daa123b1bd62db902f74aaf298b0], mas o Pleno ainda vai decidir (Tema 104)."
+   },
+   {
+    "titulo": "Prédio com tanque de combustível",
+    "texto": "Se o prédio guarda inflamáveis acima do limite, toda a parte interna é área de risco, em qualquer andar (OJ 385) [TST-f732dbce9eeeafb03d2c56317d4a1dc2]. Para a SDI-1, que uniformiza as turmas, o limite é de 250 litros [TST-d0e5ebfa94dfb152b9f1f49f5a63c92c], e a Segunda Turma soma todos os tanques [TST-aff21d1a62ccbd65718787fb772b2fd4]. Quando o tanque só alimenta gerador, as turmas divergem. A Primeira e a Quarta negam se as regras da NR 20 foram seguidas [TST-a9406270ef40fb279f23751b7f5141ee] [TST-f55b2862f9d600d5bf58def6903c81e9]; a Terceira reconheceu em dezembro de 2026 [TST-ddc401d4e9d6e30a93e97b3fa38ee67d]. Na Quinta há decisões a favor [TST-a13eeb99070cecb8d58d24b53d83fa39] e contra [TST-c12b1c93c240e01ad66480eebd6e2321], e na Sexta também: a favor, com tanques não enterrados sem justificativa [TST-99ad7faa7f7357757c119732088e2306], e contra [TST-cb5ff4d5cbf959e6c3eca30930b79131]. Tanque em prédio vizinho com subsolo comum não bastou para a Segunda Turma [TST-8bfcd528b47d9ec6d06ee1c0b0267e31]. O Pleno ainda vai decidir sobre outro andar e prédio vizinho (Tema 154)."
+   },
+   {
+    "titulo": "Moto e caminhão",
+    "texto": "Quem usa moto em via pública para trabalhar tem direito direto pela lei, sem depender de portaria: é a tese do Tema 101, de abril de 2026 [TST-5e6b28ccd7b5f9e00713de0eae8ad5b7], já aplicada pela SDI-1 [TST-af7b2912e37f5c2fe3b0c2c22119d008]. A empresa que alega uma das exceções da norma precisa provar com laudo, e a exceção não vale para o passado. As decisões da Sexta Turma que negavam por falta de portaria, de 2023 e de 2025, são anteriores a essa tese [TST-a73b8584a9bc0e5eb17af637da455455] [TST-7c6e7e9f219fed7734f9b02f89cf98d1]. Para caminhão com tanque de mais de 200 litros, a Segunda Turma reconheceu o adicional mesmo com tanque de fábrica [TST-39271c7aa00c5c0c8a78bf501a7e2624]; a Quinta entende que, desde a portaria de 10/12/2019, só há direito se os tanques não forem certificados [TST-b1715397383bcc69e77f56ee9164d529]. O Pleno ainda vai decidir essa questão (Tema 45)."
+   },
+   {
+    "titulo": "Vigilante, vigia e porteiro",
+    "texto": "O vigilante tem direito, porque a lei pôs a segurança pessoal e patrimonial entre as atividades perigosas [TST-16d8d04eb3c3bdb4a46f4aff279d0291]. Também tem o agente de apoio socioeducativo da Fundação Casa, em São Paulo, a partir de 03/12/2013, pelo Tema 16 [TST-2ece9e1bd9d39ddcfbcf14923d26dda3]. Para vigia e porteiro, a Segunda Turma negou em setembro de 2026 [TST-3b9e6b46920542bd70bab97fbb7c5169]. A Quinta negou a um chefe da segurança de shopping, que não ficava sempre exposto a roubo ou violência [TST-9a904b665580bdccd2449df2bb79ad07]. O Pleno registrou que as turmas não decidem igual sobre o vigia e ainda vai dar a palavra final (Tema 97) [TST-d4936b9e2bf4393c412a786ea5d45730]."
+   },
+   {
+    "titulo": "Eletricidade e radiação",
+    "texto": "Com energia elétrica, o que vale é o risco: tem direito quem trabalha no sistema elétrico de potência ou em instalação com risco igual, mesmo que a empresa só consuma energia (Tema 264) [TST-89b35d2a3997f90323eeaef1c10e496a]. A regra alcança quem não é eletricitário, como um petroleiro exposto a esse risco [TST-32a6e6e9c3fcb38fbac7c411525c3626], e instaladores de linhas de telefonia na mesma situação (OJ 347). A exposição a radiação ionizante, como a de aparelhos de raio-X, também dá direito (Tema 248), mas não para quem só fica perto do aparelho móvel de raio-X, sem operar (Tema 10)."
+   },
+   {
+    "titulo": "Quanto se paga",
+    "texto": "Em regra, a conta é feita sobre o salário básico; para o eletricitário contratado antes da Lei 12.740/2012, sobre todas as parcelas salariais (Súmula 191). Há divergência: a SDI-1, em 2024, e a Sexta Turma mantêm essa base maior também depois da lei [TST-ec973820f9fd8ec3c3f4731174d32e4] [TST-23c3eb5965f254fc56b6fafb9bfb858c]; a Quinta passa para o salário básico a partir dela [TST-32a6e6e9c3fcb38fbac7c411525c3626]. A norma coletiva não pode reduzir a base do eletricitário, decidiu a SDI-1 em março de 2026 [TST-6b5f18d7438339bf55899beeea46a03a]; a Oitava Turma tinha aceitado a redução em novembro de 2025 [TST-7a61824d08eabc5e2191c5b4d288cd3]. O adicional entra na conta das horas extras [TST-38d3569d6e9416c4ee8c38f9d679578b] e não se soma ao de insalubridade (Tema 17), mas o carteiro de moto pode receber junto o adicional de entrega externa dos Correios [TST-1c611ec978a41b57575cac5fcf697406]."
+   }
+  ],
+  "favor": [
+   "TST-5e6b28ccd7b5f9e00713de0eae8ad5b7",
+   "TST-a6a8303d8928039465d776bf44d37324",
+   "TST-d0e5ebfa94dfb152b9f1f49f5a63c92c",
+   "TST-16d8d04eb3c3bdb4a46f4aff279d0291",
+   "TST-2ece9e1bd9d39ddcfbcf14923d26dda3",
+   "TST-89b35d2a3997f90323eeaef1c10e496a"
+  ],
+  "contra": [
+   "TST-d3d3529f2f4cbb9f318b76a8e2cffe1a",
+   "TST-3b9e6b46920542bd70bab97fbb7c5169",
+   "TST-9a904b665580bdccd2449df2bb79ad07",
+   "TST-7dfaa8190dcf9d27d8cde045ff2b363b",
+   "TST-8bfcd528b47d9ec6d06ee1c0b0267e31",
+   "TST-a9406270ef40fb279f23751b7f5141ee"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-12-15",
+  "tribunais": {
+   "TST": {
+    "total": 7150,
+    "placar": {
+     "aceitou": 1803,
+     "negou": 3781,
+     "nao_conheceu": 1380,
+     "outro": 14,
+     "em_parte": 167,
+     "nao_identificado": 5
+    }
+   }
+  },
+  "internos": {
+   "TST": {
+    "total": 14941,
+    "placar": {
+     "aceitou": 520,
+     "negou": 12957,
+     "nao_conheceu": 1371,
+     "em_parte": 59,
+     "outro": 33,
+     "nao_identificado": 1
+    }
+   }
+  },
+  "precedentes": {
+   "Súmula 364 do TST": "com tese",
+   "Súmula 191 do TST": "com item cancelado",
+   "Súmula 39 do TST": "com tese",
+   "Súmula 361 do TST": "com tese",
+   "Súmula 447 do TST": "com tese",
+   "Súmula 453 do TST": "com tese",
+   "Tema 101 do TST (recurso repetitivo)": "com tese",
+   "Tema 10 do TST (recurso repetitivo)": "com tese",
+   "Tema 17 do TST (recurso repetitivo)": "com tese",
+   "Tema 79 do TST (recurso repetitivo)": "com tese",
+   "Tema 82 do TST (recurso repetitivo)": "com tese",
+   "Tema 87 do TST (recurso repetitivo)": "com tese",
+   "Tema 248 do TST (recurso repetitivo)": "com tese",
+   "Tema 264 do TST (recurso repetitivo)": "com tese",
+   "Tema 266 do TST (recurso repetitivo)": "com tese",
+   "Tema 45 do TST (recurso repetitivo)": "sem tese",
+   "Tema 97 do TST (recurso repetitivo)": "sem tese",
+   "Tema 104 do TST (recurso repetitivo)": "sem tese",
+   "Tema 154 do TST (recurso repetitivo)": "sem tese",
+   "OJ 385 da SDI-1 do TST": "com tese",
+   "OJ 347 da SDI-1 do TST": "com tese",
+   "OJ 5 da SDI-1 do TST": "cancelada",
+   "OJ 165 da SDI-1 do TST": "com tese",
+   "OJ 172 da SDI-1 do TST": "com tese",
+   "OJ 174 da SDI-1 do TST": "cancelada",
+   "OJ 258 da SDI-1 do TST": "cancelada",
+   "OJ 259 da SDI-1 do TST": "com tese",
+   "OJ 267 da SDI-1 do TST": "cancelada",
+   "OJ 279 da SDI-1 do TST": "cancelada",
+   "OJ 280 da SDI-1 do TST": "cancelada",
+   "OJ 324 da SDI-1 do TST": "com tese",
+   "OJ 345 da SDI-1 do TST": "com tese",
+   "OJ 406 da SDI-1 do TST": "cancelada",
+   "OJ transitória 12 da SDI-1 do TST": "com tese",
+   "Súmula 70 do TST": "com tese",
+   "Súmula 132 do TST": "com tese",
+   "Súmula 271 do TST": "cancelada",
+   "Tema 13 do TST (recurso repetitivo)": "com tese",
+   "Tema 15 do TST (recurso repetitivo)": "com tese",
+   "Tema 16 do TST (recurso repetitivo)": "com tese",
+   "Tema 129 do TST (recurso repetitivo)": "com tese",
+   "Tema 140 do TST (recurso repetitivo)": "com tese"
+  }
+ }
+}

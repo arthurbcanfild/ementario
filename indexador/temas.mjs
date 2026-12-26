@@ -11,6 +11,7 @@ import { fonteLocal } from "./fonte_local.mjs";
 import { emSegredo, dataBr } from "../site/formatar.js";
 import { outroEstado } from "../site/config.js";
 import { quemCriminal, quemCivel } from "./quem.mjs";
+import { doAssunto } from "./tst.mjs";
 
 const PUB = process.env.INDICE ?? "dados/publicar", SAIDA = path.join(PUB, "entendimentos");
 // Tribunais do tema: estes, ou a lista "tribunais" dele em temas.json. "TJ" vale por todos os estaduais e "TRF", por todos os TRFs, os de hoje e os que entrarem.
@@ -24,7 +25,8 @@ const re = (s) => (s ? new RegExp(s) : null);
 // Endereços de outros repositórios onde o tribunal está guardado (vazio: está aqui mesmo).
 const deFora = (x) => [...new Set((x.partes ?? []).map((p) => p.onde).filter(Boolean))];
 // Muda quando muda o que o tema procura ou recorta: contas feitas com a regra antiga não se juntam às novas.
-export const regraDoTema = (x) => crypto.createHash("sha1").update(JSON.stringify([x.pesquisa, x.tambem, x.filtros, x.noTitulo, x.noTexto, x.foraDoTitulo, x.recortes, x.partes, x.habeas, x.penal])).digest("hex").slice(0, 12);
+const soTST = (x) => x.tribunais?.includes("TST");
+export const regraDoTema = (x) => crypto.createHash("sha1").update(JSON.stringify([x.pesquisa, x.tambem, x.filtros, x.noTitulo, x.noTexto, x.foraDoTitulo, x.recortes, x.partes, x.habeas, x.penal, ...(soTST(x) ? ["por assunto 1"] : [])])).digest("hex").slice(0, 12);
 // Tema que vive dos tribunais de fora (o BPC, dos TRFs): sem nenhum deles, a página enganaria. Outro estado que falte só fica de fora do quadro.
 export const incompleto = (faltou, partes) => !partes.length && faltou.some((t) => !outroEstado(t));
 // As partes do tema calculadas nos repositórios de dados. O que faltar é avisado e fica de fora até eles publicarem de novo.
@@ -63,12 +65,16 @@ export async function acharTema(b, tema, notas) {
   const noTitulo = re(tema.noTitulo), noTexto = re(tema.noTexto), fora = re(tema.foraDoTitulo), recortes = tema.recortes.map((x) => re(x.regra));
   const vistos = new Set(), docs = [];
   for (const d of todos) {
-    const t = limpo(d.ementa), cab = limpo(d.ementa.slice(0, fimDoTitulo(d.ementa)));
-    if ((noTitulo && !noTitulo.test(cab)) || (noTexto && !noTexto.test(t)) || (fora && fora.test(cab))) continue;
+    // no TST, um acórdão trata de vários assuntos: valem só o trecho, o resultado e o recurso do assunto deste tema
+    const a = d.tribunal === "TST" ? doAssunto(d.processo.split(" ")[0], d.ementa, noTitulo, fora, tema.partes) : null;
+    if (d.tribunal === "TST" && !a) continue;
+    const t = limpo(a?.texto ?? d.ementa), cab = limpo(d.ementa.slice(0, fimDoTitulo(d.ementa)));
+    if (a ? noTexto && !noTexto.test(t) : (noTitulo && !noTitulo.test(cab)) || (noTexto && !noTexto.test(t)) || (fora && fora.test(cab))) continue;
     d.classeProc = d.processo.replace(/ (?:[\d.\-/]+|em segredo de justiça)$/, "");
     // Só vale o que a ementa diz. Deduzir pelo resultado ("negou e manteve a prisão, logo foi a defesa") só funciona
     // para quem perdeu e faz o percentual de negados de cada lado parecer maior do que é.
-    if (tema.penal || PENAL.has(tema.area)) d.quem = quemCriminal(d.classeProc, d.ementa);
+    if (a) { d.quem = a.quem; d.resultado = a.resultado ?? d.resultado; d.assunto = a.texto; }
+    else if (tema.penal || PENAL.has(tema.area)) d.quem = quemCriminal(d.classeProc, d.ementa);
     else d.quem = tema.habeas && /^(HC|RHC|Habeas Corpus.*)$/.test(d.classeProc) ? tema.habeas : quemCivel(d.classeProc, d.ementa, tema.partes);
     d.mascara = recortes.reduce((m, x, i) => m | (x.test(t) ? 1 << i : 0), 0);
     const id = emSegredo(d) ? d.uid : d.processo;   // sem número, não dá para saber se é o mesmo processo
@@ -78,9 +84,19 @@ export async function acharTema(b, tema, notas) {
   return { docs, consulta };
 }
 
+const BARRADO = /896, ?§ ?1[.ºo°]*-?a|sumulas? (?:n[.º°o]* ?)?(?:126|422|297|296|337|23)\b|transcricao (?:do|integral|insuficiente|de trecho)|desfundamentad|prequestionament/;
 // 40 a 100 acórdãos para ler: os mais relevantes, reforço dos que aceitaram e os mais novos
 export function escolherLeitura(docs, n = 60) {
   const unicos = docs.filter((d) => !d.repetido), sel = new Map(), por = (l, k) => { for (const d of l) { if (sel.size >= k) break; sel.set(d.uid, d); } };
+  // no TST, a maioria é agravo barrado por motivo processual, que não responde à pergunta: primeiro quem uniformiza
+  // (SDI-1 e Pleno), depois os recursos de revista que julgaram a questão, dos dois lados, e os mais novos deles
+  if (unicos.some((d) => d.tribunal === "TST")) {
+    const merito = unicos.filter((d) => /^(?:E-|Emb-|IRR|IncJ|RR|ARR|RRAg)/.test(d.processo) && !BARRADO.test(limpo(d.assunto ?? d.ementa))), deu = (d) => ["aceitou", "em_parte"].includes(d.resultado);
+    por(merito.filter((d) => /^(?:Subseção I |Tribunal Pleno)/.test(d.orgao)), Math.round(n * 0.15));
+    por(merito.filter(deu), Math.round(n * 0.45)); por(merito.filter((d) => ["negou", "nao_conheceu"].includes(d.resultado)), Math.round(n * 0.75));
+    por([...merito].sort((a, b) => (a.julgado < b.julgado ? 1 : -1)), Math.round(n * 0.95)); por(unicos, n);
+    return [...sel.values()];
+  }
   // os mais relevantes de cada tribunal, um de cada por vez: o que um tribunal julga não representa o outro
   const filas = Object.values(Object.groupBy(unicos, (d) => d.tribunal)), vez = [];
   for (let i = 0; i < n; i++) for (const f of filas) if (f[i]) vez.push(f[i]);
@@ -94,27 +110,34 @@ export function escolherLeitura(docs, n = 60) {
 export function precedentesDoTema(tema, prec) {
   const s = (tema.sumulas ?? []).map((n) => prec.sumulas.find((x) => x.numero === n)).filter(Boolean).map((x) => ({ nome: `Súmula ${x.numero} do STJ`, texto: x.texto, julgado: x.julgado, situacao: x.cancelada ? "Cancelada" : "", link: x.link }));
   const t = (tema.temas ?? []).map((n) => prec.temas.find((x) => x.tipo === "Tema" && x.numero === n)).filter(Boolean).map((x) => ({ nome: `Tema repetitivo ${x.numero} do STJ`, texto: x.tese || x.questao, semTese: !x.tese, falta: !!x.porPublicar, julgado: x.julgado, situacao: x.porPublicar ? "Já julgado; a tese ainda não foi publicada" : x.situacao, link: x.link }));
-  return [...doSTF(tema, prec).map((x) => ({ nome: NOME_STF[x.tipo](x.numero), texto: x.tese || x.questao, semTese: !x.tese, falta: jaJulgado(x), situacao: x.tese ? "" : jaJulgado(x) ? "A lista do STF diz “mérito julgado”, mas ainda não traz a tese" : "Ainda sem decisão final", link: x.link })), ...s, ...t];
+  return [...oficiais(tema, prec).map((x) => ({ nome: nomeOficial(x), texto: x.tese || x.questao, semTese: !x.tese, falta: jaJulgado(x), situacao: x.situacao && NOME_TST[x.tipo] && x.tipo !== "IRR" ? x.situacao : x.tese ? "" : jaJulgado(x) ? "A lista oficial diz “mérito julgado”, mas ainda não traz a tese" : "Ainda sem decisão final", link: x.link })), ...s, ...t];
 }
 // o STF julga e a tese demora a entrar na lista oficial; nesse meio-tempo os tribunais já aplicam a decisão
 const jaJulgado = (x) => !x.tese && /m[ée]rito julgado|ac[óo]rd[ãa]o publicado/i.test(x.situacao ?? "");
 const NOME_STF = { RG: (n) => `Tema ${n} do STF (repercussão geral)`, SV: (n) => `Súmula Vinculante ${n} do STF`, ADI: (n) => `ADI ${n} do STF` };
-const doSTF = (tema, prec) => Object.entries(tema.stf ?? {}).flatMap(([tipo, l]) => l.map((n) => {
-  const x = prec.stf.find((y) => y.tipo === tipo && y.numero === n); if (!x) throw new Error(`${tema.slug}: ${tipo} ${n} do STF não está na lista oficial`); return x; }));
+const NOME_TST = { IRR: (n) => `Tema ${n} do TST (recurso repetitivo)`, SUM: (n) => `Súmula ${n} do TST`, OJ1: (n) => `OJ ${n} da SDI-1 do TST`, OJT: (n) => `OJ transitória ${n} da SDI-1 do TST`, OJ2: (n) => `OJ ${n} da SDI-2 do TST`, OJC: (n) => `OJ ${n} da SDC do TST`, OJP: (n) => `OJ ${n} do Pleno do TST` };
+export const nomeOficial = (x) => (NOME_STF[x.tipo] ?? NOME_TST[x.tipo])(x.numero);
+const listados = (corte, nomes, lista) => Object.entries(nomes ?? {}).flatMap(([tipo, l]) => l.map((n) => {
+  const x = lista.find((y) => y.tipo === tipo && y.numero === n); if (!x) throw new Error(`${tipo} ${n} do ${corte} não está na lista oficial`); return x; }));
+// do STF e do TST, na ordem escrita no tema; o que foi cancelado vai para o fim
+const oficiais = (tema, prec) => [...listados("STF", tema.stf, prec.stf), ...listados("TST", tema.tst, prec.tst ?? []).sort((a, b) => !!a.cancelada - !!b.cancelada)];
+const estado = (x) => (x.cancelada ? "cancelada" : x.tese ? (/cancelad/i.test(x.situacao ?? "") && x.tipo !== "IRR" ? "com item cancelado" : "com tese") : jaJulgado(x) ? "julgado, tese fora da lista" : "sem tese");
 // "Aguardando a publicação do acórdão" ocupa o lugar da tese, mas não é tese: quando a verdadeira sair, o tema precisa ser relido
 export const semAguardando = (temas) => temas.map((x) => (/^\W*aguardando/i.test(x.tese ?? "") ? { ...x, tese: "", porPublicar: true } : x));
-export const lerPrecedentes = () => { const p = ler("dados/precedentes/STJ.json"), f = ler("dados/precedentes/STF.json"); return { ...p, temas: semAguardando(p.temas), stf: f.itens, atualizado: [p.atualizado, f.atualizado].sort()[0] }; };
+export const lerPrecedentes = () => { const [p, f, t] = ["STJ", "STF", "TST"].map((x) => ler(`dados/precedentes/${x}.json`)); return { ...p, temas: semAguardando(p.temas), stf: f.itens, tst: t.itens, sumulasTST: t.sumulas, atualizado: [p.atualizado, f.atualizado].sort()[0] }; };
 // tudo o que é oficial e fala do assunto; serve para avisar quando surgir algo novo
 export function vigiados(tema, prec) {
   const v = re(tema.vigiar), r = {};
-  for (const x of doSTF(tema, prec)) r[NOME_STF[x.tipo](x.numero)] = x.tese ? "com tese" : jaJulgado(x) ? "julgado, tese fora da lista" : "sem tese";
+  for (const x of oficiais(tema, prec)) r[nomeOficial(x)] = estado(x);
   if (!v) return r;
+  // tema do TST: a lista vigiada é a dele, não a do STJ
+  if (tema.tribunais?.includes("TST")) { for (const x of prec.tst) if (v.test(limpo(`${x.titulo} ${x.questao} ${x.tese}`))) r[nomeOficial(x)] = estado(x); return r; }
   for (const x of prec.sumulas) if (v.test(limpo(x.texto)) || tema.sumulas?.includes(x.numero)) r[`Súmula ${x.numero}`] = x.cancelada ? "cancelada" : "vigente";
   for (const x of prec.temas) if (x.tipo === "Tema" && (v.test(limpo(`${x.questao} ${x.tese}`)) || tema.temas?.includes(x.numero))) r[`Tema ${x.numero}`] = x.tese ? `com tese (${x.julgado})` : x.porPublicar ? "julgado, tese por publicar" : "sem tese";
   return r;
 }
 // agravo interno e embargos de declaração são negados quase sempre; uma base que traz mais deles baixa a média
-const INTERNO = /^(?:AgRg|AgInt|EDcl)\b/, NO_TITULO = /embargos (?:de declara|declarat)|agravos? (?:interno|regimental)/;
+const INTERNO = /^(?:(?:AgRg|AgInt|EDcl)\b|(?:Ag|ED|EDCiv)-)/, NO_TITULO = /embargos (?:de declara|declarat)|agravos? (?:interno|regimental)/;
 const interno = (d) => INTERNO.test(d.processo ?? "") || NO_TITULO.test(limpo((d.ementa ?? "").slice(0, 160)));
 export function retrato(docs, tema, prec, partes = []) {
   const tribunais = {}, internos = {}, soma = (t, r, n, onde = tribunais) => { const x = (onde[t] ??= { total: 0, placar: {} }); x.total += n; x.placar[r] = (x.placar[r] ?? 0) + n; };
@@ -126,7 +149,7 @@ export function retrato(docs, tema, prec, partes = []) {
 export function novidades(antes, tema, prec) {
   if (!antes) return [];
   return Object.entries(vigiados(tema, prec)).filter(([k, v]) => antes.precedentes[k] !== v).flatMap(([k, v]) => {
-    const nome = /STF/.test(k) ? k : `${k} do STJ`, fem = /^(?:S[úu]mula|ADI)/.test(k), era = antes.precedentes[k], julgado = /^julgado/.test(v);
+    const nome = /STF|TST/.test(k) ? k : `${k} do STJ`, fem = /^(?:S[úu]mula|ADI|OJ)/.test(k), era = antes.precedentes[k], julgado = /^julgado/.test(v);
     if (v === "cancelada") return era ? [`a ${nome} foi cancelada`] : [];
     if (!era) return [`${fem ? "nova" : "novo"} ${nome}${v === "sem tese" ? ", ainda sem decisão" : julgado ? ", já julgado, com a tese por publicar" : ""}`];
     if (julgado) return [`o ${nome} foi julgado, mas a tese ainda não foi publicada`];
@@ -193,7 +216,7 @@ async function principal() {
     const tema = temas.find((t) => t.slug === args[1]), { docs } = await acharTema(b, tema, notasDe(tema)?.notas);
     // com um tribunal no fim, separa só os dele que ainda não foram lidos (para completar a comparação entre tribunais)
     const lidos = (args[3] && notasDe(tema)?.notas) || {}, l = escolherLeitura(docs.filter((d) => !args[3] || (d.tribunal === args[3] && !lidos[d.uid])), +(args[2] ?? 60));
-    fs.writeFileSync(`dados/leitura/${tema.slug}.json`, "[\n" + l.map((d) => JSON.stringify({ uid: d.uid, processo: d.processo, orgao: d.orgao, julgado: d.julgado, decisao: d.decisao, ementa: d.ementa })).join(",\n") + "\n]\n");
+    fs.writeFileSync(`dados/leitura/${tema.slug}.json`, "[\n" + l.map((d) => JSON.stringify({ uid: d.uid, processo: d.processo, orgao: d.orgao, julgado: d.julgado, decisao: d.decisao, ...(d.assunto ? { resultadoDoAssunto: d.resultado } : {}), ementa: d.assunto && d.ementa.length > 4000 ? d.assunto : d.ementa })).join(",\n") + "\n]\n");
     console.log(`${tema.slug}: ${docs.length} acórdãos no tema, ${l.length} para ler, ${l.reduce((s, d) => s + d.ementa.length, 0)} letras`); return;
   }
   fs.mkdirSync(SAIDA, { recursive: true });
@@ -215,7 +238,7 @@ async function principal() {
     const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, pesquisa: tema.pesquisa, total: J.total, de: J.de, ate: J.ate, resumo: !!n, placar: J.placar, nomes: tema.nomes ?? null, leis: tema.leis ?? [], relacao: n?.resumo.tribunais?.relacao ?? null };
     const tam = gravar(tema.slug, { ...base, filtros: tema.filtros ?? {}, atualizado: cob.tribunais.map((t) => t.atualizado).sort().at(-1),
       avisos: cob.tribunais.filter((t) => t.aviso && J.dim.tribunal.includes(t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, semComparacao: tema.semComparacao ?? null, quemPoucos, recortes: tema.recortes.map((x) => x.nome), dim: J.dim, cubo: J.cubo,
-      precedentes: precedentesDoTema(tema, prec), precedentesEm: prec.atualizado, consulta: consulta ?? partes[0]?.consulta, texto: n ? textoDaPagina(n, J.dim.tribunal) : null, mudou: novidades(n?.retrato, tema, prec), docs: J.docs });
+      precedentes: precedentesDoTema(tema, prec), precedentesEm: soTST(tema) ? prec.sumulasTST : prec.atualizado, consulta: consulta ?? partes[0]?.consulta, texto: n ? textoDaPagina(n, J.dim.tribunal) : null, mudou: novidades(n?.retrato, tema, prec), docs: J.docs });
     indice.push({ ...base, tribunais: J.dim.tribunal, quem, busca: `${tema.apelidos ?? ""}, ${tema.recortes.map((x) => x.nome).join(", ")}` });
     console.log(`${tema.slug}: ${J.total} acórdãos | ${Object.entries(contas).map(([k, v]) => `${k} ${v.total}`).join(", ")} | recortes ${tema.recortes.map((_, i) => J.cubo.reduce((s, c) => s + (c[5] & (1 << i) ? c[6] : 0), 0))} | ${tam}`);
   }

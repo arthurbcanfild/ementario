@@ -8,7 +8,7 @@ import re
 import regras
 from regras import juntar, sem_acento
 
-VERSAO = 5  # aumentar quando estas regras mudarem: coleta/reprocessar.py refaz a base
+VERSAO = 6  # aumentar quando estas regras mudarem: coleta/reprocessar.py refaz a base
 
 # o que vem depois disto fala de outros processos
 _CAUDA = re.compile(r"(?:dispositivos?|legislacao|normas?)(?: \w+)? (?:relevantes? )?citad[oa]s?|jurisprudencias? (?:\w+ )?(?:relevantes? )?citadas?|(?:precedentes|doutrina)(?: \w+)? citad[oa]s?|ementa (?:elaborada|redigida|produzida)|_{4,}|\* ?\* ?\*")

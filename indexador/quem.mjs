@@ -16,6 +16,8 @@ function nomesDoRecurso(classe, t = "") {
     if (/^(?:recursos? de )?embargos de declaracao|^[^.]{0,60}\.? ?embargos de declaracao (?:em|no|na)\b/.test(c)) return "(?:embargos(?: de declaracao)?|aclaratorios|declaratorios|recurso)";
     return "(?:apelac(?:ao|oes)(?: (?:civel|criminal))?|apelos?|recursos?|reclamos?|agravo(?: (?:de instrumento|interno|em execucao))?)";
   }
+  // TST: um acórdão costuma julgar o agravo e, aberto o caminho, o recurso de revista
+  if (/(?:^|-)(?:E|Emb|RR|AIRR|ARR|RRAg|ROT?|IRR)(?:-|$)/.test(classe.split(" ")[0])) return "(?:agravos?(?: (?:de instrumento|internos?|regimenta(?:l|is)))?(?: em (?:agravo(?: de instrumento)?(?: em)? )*recurso de revista(?: com agravo)?)?|recursos? de (?:revista(?: com agravo)?|embargos|ordinario)|embargos(?: de declaracao)?|recursos? ordinarios?|recursos?)";
   if (/^(EDcl|EDv|EREsp|EAREsp|ED)\b/.test(classe)) return "(?:embargos(?: de (?:declaracao|divergencia))?|declaratorios|aclaratorios)";
   if (/^(AgRg|AgInt)\b/.test(classe)) return "(?:agravo (?:regimental|interno)|regimental|agravo)";
   if (/^AREsp\b/.test(classe)) return "(?:agravo em recurso especial|agravo|recurso especial|recurso)";
