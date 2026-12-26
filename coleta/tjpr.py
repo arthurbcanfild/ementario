@@ -4,12 +4,14 @@ São cerca de 1,5 milhão em cinco anos, com as turmas recursais. O site marca q
 justiça (quase um quarto) e publica só a ementa deles: entram sem número e sem link.
 A pesquisa junta aos acórdãos as sentenças da Corte Interamericana, que ficam de fora mas contam no total.
 
-Até dez semanas ao mesmo tempo, cada uma com um pedido por vez e pausa. Cada semana é conferida com o total que o site informa.
+Até dez semanas ao mesmo tempo, somando os anos, cada uma com um pedido por vez e pausa. Cada página é conferida
+(posição, datas e total), e cada semana, com o total que o site informa.
 
 Uso: python3 coleta/tjpr.py --ano 2026 [--horas 5] [--semana AAAA-MM-DD] [--base arquivo]
 """
 import gzip
 import html
+import os
 import re
 import sys
 import time
@@ -28,10 +30,10 @@ from trf4 import _FORA_CRIMINAL
 
 SITE = "https://portal.tjpr.jus.br/jurisprudencia/"
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
-FILAS = 10           # em 26/12/2026 o site respondeu em 2,5 s tanto com 5 quanto com 10 pedidos ao mesmo tempo
+FILAS = int(os.environ.get("FILAS", 10))  # em 26/12/2026 o site respondeu em 2,5 s tanto com 5 quanto com 10 pedidos ao mesmo tempo
 PAUSA = 0.5
 POR_PAGINA = 50      # máximo aceito pelo site
-_TOTAL = re.compile(r"(\d[\d.]*) registro\(s\) encontrado\(s\), exibindo de")
+_TOTAL = re.compile(r"(\d[\d.]*) registro\(s\) encontrado\(s\), exibindo de (\d[\d.]*)")
 # Os acórdãos do tribunal não trazem a classe em separado: vale a primeira que a ementa diz.
 _CLASSES = [(re.compile(p, re.I), c) for p, c in (
     (r"embargos? de declara[çc][ãa]o", "Embargos de Declaração"), (r"agravo (?:interno|regimental)", "Agravo Interno"), (r"habeas corpus", "Habeas Corpus"),
@@ -82,18 +84,38 @@ def blocos(pagina):
     return r
 
 
+def conferir(t, ini, fim, pagina):
+    """(total, blocos) da página pedida; None se veio outra coisa: de vez em quando o site troca a resposta."""
+    n = _TOTAL.search(t)
+    if not n:
+        return (0, {}) if pagina == 1 and re.search(r"(?i)nenhum registro (?:foi )?encontrado|n[ãa]o foram encontrad", t) else None
+    total, bs = int(n[1].replace(".", "")), blocos(t)
+    datas = [d for b in bs.values() if (d := _data(_campo(b, "Data do Julgamento")))]
+    certa = int(n[2].replace(".", "")) == (pagina - 1) * POR_PAGINA + 1 and all(str(ini) <= d <= str(fim) for d in datas)
+    return (total, bs) if certa and len(bs) == min(POR_PAGINA, total - (pagina - 1) * POR_PAGINA) else None
+
+
 def ler(ini, fim, itens):
-    total, pagina = None, 1
+    total, pagina, outro, vazias = None, 1, None, 0
     while total is None or (pagina - 1) * POR_PAGINA < total:
-        t = pedir(ini, fim, pagina)
-        time.sleep(PAUSA)
-        n = _TOTAL.search(t)
-        if not n:
-            if re.search(r"(?i)nenhum registro|n[ãa]o foram encontrad", t):
-                return 0
+        for tentativa in range(5):
+            r = conferir(pedir(ini, fim, pagina), ini, fim, pagina)
+            time.sleep(PAUSA)
+            # busca que falha volta com 0 ou 1 resultado, como se a semana fosse vazia: só vale se repetir
+            if r and total is None and r[0] < 5 and vazias < 2:
+                vazias += 1
+                time.sleep(3)
+                continue
+            # o total só muda no meio da leitura se o site o repetir: entrou acórdão novo na semana
+            if r and (total in (None, r[0]) or outro == r[0]):
+                break
+            outro = r[0] if r else None
+            print(f"{ini}, página {pagina}: veio outra resposta, pedindo de novo", flush=True)
+            time.sleep(5 * tentativa)
+        else:
             raise Parar(f"resposta fora do formato em {ini}, página {pagina}")
-        total = int(n[1].replace(".", ""))
-        itens.update(blocos(t))
+        total = r[0]
+        itens.update(r[1])
         pagina += 1
     return total
 
@@ -173,6 +195,10 @@ def converter(bloco):
     if "Sentença da Corte IDH" in bloco[:20000] and not numero:
         return None, "Corte Interamericana"
     ementa, julgado = arrumar(_limpo(ident[2])) if ident else "", _data(_campo(bloco, "Data do Julgamento"))
+    if numero and not ident and not re.match(r"(?i)n[ãa]o\b", _campo(bloco, "Segredo de Justiça")):
+        return None, "em segredo, sem ementa publicada"
+    if "Corte Interamericana" in ementa[:200] and not numero:
+        return None, "Corte Interamericana"
     if not ident or not numero or not julgado or len(ementa) < 30:
         return None, "sem dados"
     m = re.search(r"Íntegra[^<]*</b>(.*)", bloco, re.S)

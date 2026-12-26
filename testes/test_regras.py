@@ -353,6 +353,25 @@ class Superiores(unittest.TestCase):
         self.assertEqual(tjpr.arrumar("a { color: #464feb;}tr th, tr td { border: 1px;}RECURSO INOMINADO."), "RECURSO INOMINADO.")
         self.assertEqual(tjpr.converter("Caso: X Vs. Brasil (Sentença da Corte IDH)"), (None, "Corte Interamericana"))
 
+    def test_tjpr_pagina_trocada(self):
+        """O site às vezes devolve outra página, ou uma busca vazia: pede de novo."""
+        from datetime import date
+        from unittest import mock
+        def pagina(total, inicio, n, dia="Fri Nov 06 00:00:00 BRT 2026"):
+            return f"{total} registro(s) encontrado(s), exibindo de {inicio} at&eacute; 9" + "".join(
+                f'DOCUMENTO {i}</b><input name="idsSelecionadosImp" value="{inicio + i}"><b>Data do Julgamento:</b> {dia}</td>' for i in range(n))
+        ini, fim = date(2026, 11, 2), date(2026, 11, 8)
+        certas = [pagina(60, 1, 50), pagina(60, 51, 10)]
+        self.assertIsNone(tjpr.conferir(certas[1], ini, fim, 1))
+        self.assertIsNone(tjpr.conferir(pagina(60, 1, 50, "Fri Nov 13 00:00:00 BRT 2026"), ini, fim, 1))
+        with mock.patch.object(tjpr.time, "sleep"), mock.patch("builtins.print"):
+            for respostas in (certas, [pagina(1, 1, 1), *certas], [certas[0], pagina(1, 1, 1), "manutenção", certas[1]]):
+                with mock.patch.object(tjpr, "pedir", side_effect=respostas):
+                    itens = {}
+                    self.assertEqual((tjpr.ler(ini, fim, itens), len(itens)), (60, 60))
+            with mock.patch.object(tjpr, "pedir", return_value="manutenção"), self.assertRaises(tjpr.Parar):
+                tjpr.ler(ini, fim, {})
+
     def test_tjpr_segredo(self):
         for marca in ("Sim", ""):  # sem a marca, na dúvida, vale como segredo
             r, _ = tjpr.converter(self.tjpr(marca, "APELAÇÃO CÍVEL. GUARDA. Recurso de Zuleicson Fictoni nos autos 0000001-02.2025.8.16.0001.", ""))
