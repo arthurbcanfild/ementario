@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que ainda vai ser decidido | Ementário</title>
+<meta name="description" content="Questões que o STJ, o STF e o TST já escolheram e ainda vão decidir, por área, e quais param os processos até lá.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="cor.js"></script>
+<link rel="stylesheet" href="estilo.css">
+<link rel="modulepreload" href="fonte_web.js">
+<link rel="modulepreload" href="pecas.js">
+<link rel="modulepreload" href="config.js">
+<link rel="modulepreload" href="formatar.js">
+<link rel="modulepreload" href="nucleo/texto.js">
+<link rel="modulepreload" href="nucleo/busca.js">
+<link rel="modulepreload" href="nucleo/quem.js">
+<link rel="modulepreload" href="guardados.js">
+<link rel="modulepreload" href="nucleo/sinonimos.js">
+</head>
+<body>
+<header class="topo">
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html" aria-current="page">Temas</a><a href="calculadora.html"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="capa"><div class="largura">
+    <a class="voltar" href="entendimentos.html">Voltar aos temas</a>
+    <h1>O que ainda vai ser decidido</h1>
+    <p>Questões que o STJ, o STF e o TST já escolheram para dar uma resposta que vale para todo o país.</p>
+    <form id="filtro" role="search" hidden>
+      <div class="caixa"><input id="f" type="search" enterkeyhint="done" autocomplete="off" aria-label="Procurar uma questão" aria-controls="lista" placeholder="Procurar: imóvel, busca pessoal…"></div>
+      <div class="opcoes-temas"><label class="do-estado">Área <select id="area"></select></label>
+      <label class="so-diferem"><input type="checkbox" id="para"> <span>Só as que param processos</span></label></div>
+    </form>
+  </div></div>
+</header>
+<main class="largura">
+<div class="marcar" id="tribunal" role="group" aria-label="Tribunal" hidden></div>
+<p id="quantos" role="status" hidden></p>
+<ul class="oficiais a-decidir" id="lista"><li class="carregando">Carregando…</li></ul>
+<button class="botao" id="mais" type="button" hidden>Mostrar mais</button>
+<section id="avisos" hidden></section>
+<noscript><p>Esta página precisa de JavaScript ligado.</p></noscript>
+</main>
+<footer class="pe"><div class="largura">
+  <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>
+  <p><a href="sobre.html">Como funciona</a><a href="ia.html">Perguntar pela sua IA</a><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
+</div></footer>
+<script type="module" src="a-decidir.js"></script>
+</body>
+</html>

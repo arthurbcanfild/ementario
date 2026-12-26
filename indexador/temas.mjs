@@ -14,6 +14,7 @@ import { emSegredo, dataBr } from "../site/formatar.js";
 import { outroEstado } from "../site/config.js";
 import { quemCriminal, quemCivel } from "../site/nucleo/quem.js";
 import { doAssunto } from "./tst.mjs";
+import { aDecidir } from "./adecidir.mjs";
 
 const PUB = process.env.INDICE ?? "dados/publicar", SAIDA = path.join(PUB, "entendimentos");
 // Tribunais do tema: estes, ou a lista "tribunais" dele em temas.json. "TJ" vale por todos os estaduais e "TRF", por todos os TRFs, os de hoje e os que entrarem.
@@ -116,7 +117,7 @@ export function escolherLeitura(docs, n = 60) {
 
 export function precedentesDoTema(tema, prec) {
   const s = (tema.sumulas ?? []).map((n) => prec.sumulas.find((x) => x.numero === n)).filter(Boolean).map((x) => ({ nome: `Súmula ${x.numero} do STJ`, texto: x.texto, julgado: x.julgado, situacao: x.cancelada ? "Cancelada" : "", link: x.link }));
-  const t = (tema.temas ?? []).map((n) => prec.temas.find((x) => x.tipo === "Tema" && x.numero === n)).filter(Boolean).map((x) => ({ nome: `Tema repetitivo ${x.numero} do STJ`, texto: x.tese || x.questao, semTese: !x.tese, falta: !!x.porPublicar, julgado: x.julgado, situacao: x.porPublicar ? "Já julgado; a tese ainda não foi publicada" : x.situacao, link: x.link }));
+  const t = (tema.temas ?? []).map((n) => prec.temas.find((x) => x.tipo === "Tema" && x.numero === n)).filter(Boolean).map((x) => ({ nome: x.relevancia ? `Tema ${x.numero} do STJ (relevância)` : `Tema repetitivo ${x.numero} do STJ`, texto: x.tese || x.questao, semTese: !x.tese, falta: !!x.porPublicar, julgado: x.julgado, ...(!x.tese && { desde: x.afetado || "", suspende: x.suspende ?? "", ordem: x.ordem ?? "" }), situacao: x.porPublicar ? "Já julgado; a tese ainda não foi publicada" : x.situacao, link: x.link }));
   return [...oficiais(tema, prec).map((x) => ({ nome: nomeOficial(x), texto: x.tese || x.questao, semTese: !x.tese, falta: jaJulgado(x), situacao: x.situacao && NOME_TST[x.tipo] && x.tipo !== "IRR" ? x.situacao : x.tese ? "" : jaJulgado(x) ? "A lista oficial diz “mérito julgado”, mas ainda não traz a tese" : "Ainda sem decisão final", link: x.link })), ...s, ...t];
 }
 // Quadro "Outras orientações": o que não é decisão de tribunal. `enunciados` no tema traz os números de cadastro da base do CJF.
@@ -147,7 +148,7 @@ const oficiais = (tema, prec) => [...listados("STF", tema.stf, prec.stf), ...lis
 const estado = (x) => (x.cancelada ? "cancelada" : x.tese ? (/cancelad/i.test(x.situacao ?? "") && x.tipo !== "IRR" ? "com item cancelado" : "com tese") : jaJulgado(x) ? "julgado, tese fora da lista" : "sem tese");
 // "Aguardando a publicação do acórdão" ocupa o lugar da tese, mas não é tese: quando a verdadeira sair, o tema precisa ser relido
 export const semAguardando = (temas) => temas.map((x) => (/^\W*aguardando/i.test(x.tese ?? "") ? { ...x, tese: "", porPublicar: true } : x));
-export const lerPrecedentes = () => { const [p, f, t] = ["STJ", "STF", "TST"].map((x) => ler(`dados/precedentes/${x}.json`)); return { ...p, temas: semAguardando(p.temas), stf: f.itens, tst: t.itens, sumulasTST: t.sumulas, cjf: JSON.parse(fs.readFileSync(new URL("../coleta/enunciados_cjf.json", import.meta.url))), outras: JSON.parse(fs.readFileSync(new URL("../coleta/orientacoes.json", import.meta.url))), atualizado: [p.atualizado, f.atualizado].sort()[0] }; };
+export const lerPrecedentes = () => { const [p, f, t] = ["STJ", "STF", "TST"].map((x) => ler(`dados/precedentes/${x}.json`)); return { ...p, temas: semAguardando(p.temas), stf: f.itens, tst: t.itens, sumulasTST: t.sumulas, cjf: JSON.parse(fs.readFileSync(new URL("../coleta/enunciados_cjf.json", import.meta.url))), outras: JSON.parse(fs.readFileSync(new URL("../coleta/orientacoes.json", import.meta.url))), atualizado: [p.atualizado, f.atualizado].sort()[0], listas: { STJ: p.atualizado, STF: f.atualizado, TST: t.atualizado } }; };
 // tudo o que é oficial e fala do assunto; serve para avisar quando surgir algo novo
 export function vigiados(tema, prec) {
   const v = re(tema.vigiar), r = {};
@@ -269,7 +270,7 @@ async function principal() {
     indice.push({ ...base, tribunais: J.dim.tribunal, estados, quem, busca: `${tema.apelidos ?? ""}, ${tema.recortes.map((x) => x.nome).join(", ")}` });
     console.log(`${tema.slug}: ${J.total} acórdãos | ${Object.entries(contas).map(([k, v]) => `${k} ${v.total}`).join(", ")} | recortes ${tema.recortes.map((_, i) => J.cubo.reduce((s, c) => s + (c[5] & (1 << i) ? c[6] : 0), 0))} | ${tam}`);
   }
-  if (!args.length) fs.writeFileSync(path.join(SAIDA, "indice.json"), JSON.stringify({ temas: indice })), fs.writeFileSync(path.join(SAIDA, "teses.json"), JSON.stringify({ teses: tesesFixadas(teses) }));
+  if (!args.length) fs.writeFileSync(path.join(SAIDA, "indice.json"), JSON.stringify({ temas: indice })), fs.writeFileSync(path.join(SAIDA, "teses.json"), JSON.stringify({ teses: tesesFixadas(teses) })), gravar("a-decidir", { em: prec.listas, itens: aDecidir(temas, prec) });
   if (avisos.length) console.log("\nPRECISAM SER REFEITOS\n" + avisos.join("\n"));
 }
 if (process.argv[1]?.endsWith("temas.mjs")) await principal();

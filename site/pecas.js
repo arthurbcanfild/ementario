@@ -1,6 +1,6 @@
 // Peças usadas na pesquisa e nas páginas de entendimento.
 import { CONFIG, RESULTADOS, LUGAR } from "./config.js";
-import { num, esc, assuntos, paginaTema, processoBr, citacao, referenciaAbnt, quando, soEmenta, emSegredo } from "./formatar.js";
+import { num, esc, dataBr, assuntos, paginaTema, processoBr, citacao, referenciaAbnt, quando, soEmenta, emSegredo } from "./formatar.js";
 import { donoDoRecurso } from "./nucleo/quem.js";
 import { lerPasta, naPasta, guardar, tirar } from "./guardados.js";
 export const $ = (id) => document.getElementById(id);
@@ -241,3 +241,9 @@ export function ondeProcurou(ts, marcados = []) {
   if (marcados.length || !fora.length || !dentro.length) return "";
   return `<p class="onde">Procuramos no ${emFila(dentro)}. <span>Incluir também: ${fora.map((t) => `<button type="button" data-incluir="${esc(t.sigla)}">${esc(t.sigla)}</button>`).join(" ")}</span></p>`;
 }
+
+// Questão que o STJ, o STF ou o TST ainda vai decidir. Só a lista do STJ diz quem fica parado até lá.
+export const SUSPENDE = { todos: "Param todos os processos sobre o assunto", segunda: "Param os que já estão na segunda instância", recurso: "Param só os recursos ao STJ", nenhum: "Os processos continuam andando" };
+export const cortar = (t, max = 380) => { const v = t.length > max ? t.slice(0, max - 120).replace(/\s+\S*$/, "") : ""; return v ? `${esc(v)} … <details class="resto"><summary>Ler o texto inteiro</summary>${esc(t)}</details>` : esc(t); };
+export const aDecidir = (x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.desde ? ` <small>desde ${dataBr(x.desde)}</small>` : ""}${x.comecou ? " <small>o julgamento já começou</small>" : ""}${x.admissao ? " <small>o STF ainda vai dizer se aceita julgar</small>" : ""}
+  <div>${cortar(x.questao ?? x.texto)}</div>${x.suspende || x.ordem ? `<details class="resto parado"><summary><span class="para" data-para="${esc(x.suspende || "ver")}">${esc(SUSPENDE[x.suspende] ?? "Ver se os processos param")}</span></summary>${esc(x.ordem)} <span class="nota">Texto da lista do STJ.</span></details>` : ""}${x.temas?.length ? `<p class="no-site">${x.temas.map((t) => `<a href="${paginaTema(esc(t.slug))}">Ver o tema: ${esc(t.titulo)}</a>`).join("")}</p>` : ""}</li>`;

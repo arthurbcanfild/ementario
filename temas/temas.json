@@ -104,7 +104,9 @@
    1139,
    1154,
    1241,
-   1381
+   1381,
+   1502,
+   1508
   ],
   "vigiar": "33, ?§ ?4|trafico privilegiado",
   "stf": {
@@ -415,7 +417,9 @@
   "sumulas": [],
   "temas": [
    1098,
-   1303
+   1303,
+   1497,
+   1500
   ],
   "vigiar": "nao persecucao",
   "tambem": [
@@ -560,7 +564,9 @@
    1262,
    1318,
    1351,
-   1394
+   1394,
+   1481,
+   1505
   ],
   "vigiar": "pena-base|maus antecedentes|circunstancias? judicia",
   "stf": {
@@ -953,7 +959,8 @@
    1126,
    1320,
    1347,
-   1440
+   1440,
+   1506
   ],
   "vigiar": "falta (?:grave|disciplinar)",
   "stf": {
@@ -1040,7 +1047,8 @@
   "temas": [
    1195,
    1277,
-   1336
+   1336,
+   1499
   ],
   "vigiar": "indulto|comutacao de pena",
   "stf": {
@@ -1125,6 +1133,7 @@
    917,
    1120,
    1236,
+   1270,
    1278,
    1357
   ],
@@ -1570,7 +1579,9 @@
    41,
    59,
    735,
-   922
+   922,
+   1264,
+   1482
   ],
   "vigiar": "cadastros? de (?:inadimplentes|protecao ao credito)|orgaos? de protecao ao credito",
   "tambem": [
@@ -1944,7 +1955,8 @@
    27,
    28,
    234,
-   1378
+   1378,
+   1474
   ],
   "vigiar": "abusividade d[oa]s? (?:taxa|juros)|juros remuneratorios[^.]{0,80}(?:abusiv|taxa media)",
   "tambem": [
@@ -2158,7 +2170,9 @@
    722,
    1040,
    1132,
-   1279
+   1279,
+   1488,
+   1511
   ],
   "vigiar": "busca e apreensao[^.]{0,120}(?:fiduci|911)|constituicao em mora|purga(?:cao)? da mora",
   "tambem": [
@@ -2252,10 +2266,13 @@
    1295,
    1314,
    1316,
+   1340,
    1365,
    1375,
    1463,
-   1467
+   1467,
+   1479,
+   1513
   ],
   "vigiar": "planos? de saude",
   "tambem": [
@@ -2640,6 +2657,7 @@
    938,
    1002,
    1095,
+   1348,
    1420,
    1464,
    1465,
@@ -3153,7 +3171,8 @@
    1153,
    1230,
    1235,
-   1285
+   1285,
+   1484
   ],
   "vigiar": "impenhora[^.]{0,60}(?:salari|remunera|quantia|verbas)|penhora[^.]{0,60}(?:salari|remunera)",
   "tambem": [
@@ -3293,7 +3312,9 @@
   ],
   "temas": [
    1178,
-   1424
+   1424,
+   1494,
+   1504
   ],
   "vigiar": "gratuidade (?:da|de) justica|gratuidade judiciaria|justica gratuita",
   "tambem": [
@@ -3359,7 +3380,8 @@
    1076,
    1265,
    1313,
-   1388
+   1388,
+   1453
   ],
   "vigiar": "apreciacao equitativa|equidade[^.]{0,60}honorari|honorari[^.]{0,100}equidade",
   "stf": {
@@ -3502,7 +3524,8 @@
    885,
    1051,
    1145,
-   1391
+   1391,
+   1510
   ],
   "vigiar": "recuperacao judicial",
   "tambem": [
@@ -3742,7 +3765,8 @@
    1090,
    1124,
    1291,
-   1366
+   1366,
+   1475
   ],
   "vigiar": "atividade especial|tempo especial|aposentadoria especial|agente nocivo|condicoes especiais",
   "tambem": [
@@ -4263,7 +4287,8 @@
    1213,
    1257,
    1284,
-   1397
+   1397,
+   1501
   ],
   "vigiar": "improbidade|8\\.429",
   "tambem": [
@@ -5142,7 +5167,9 @@
    1186,
    1189,
    1197,
-   1333
+   1333,
+   1498,
+   1503
   ],
   "stf": {
    "RG": [
@@ -5362,7 +5389,8 @@
   "temas": [
    992,
    1269,
-   1361
+   1361,
+   1509
   ],
   "vigiar": "ato infracional|atos infracionais|socioeducativ|socio-educativ",
   "tambem": [
@@ -5636,6 +5664,7 @@
   ],
   "temas": [
    596,
+   1256,
    1259
   ],
   "stf": {
@@ -5983,7 +6012,9 @@
   "sumulas": [],
   "temas": [
    983,
-   1389
+   1337,
+   1389,
+   1480
   ],
   "vigiar": "387|reparacao[^.]{0,40}danos?[^.]{0,80}vitima",
   "tambem": [
@@ -6531,7 +6562,8 @@
    949,
    1266,
    1349,
-   1391
+   1391,
+   1478
   ],
   "vigiar": "(?:cotas?|despesas?|debitos?|taxas?|obrigacoes) condominia",
   "tambem": [
@@ -6733,7 +6765,8 @@
   ],
   "sumulas": [],
   "temas": [
-   1085
+   1085,
+   1490
   ],
   "vigiar": "superendividamento",
   "tambem": [
@@ -7008,7 +7041,8 @@
    1196,
    1208,
    1354,
-   1374
+   1374,
+   1457
   ],
   "stf": {
    "RG": [
