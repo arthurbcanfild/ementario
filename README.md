@@ -32,7 +32,7 @@ python3 coleta/baixar_stj.py && python3 coleta/importar_stj.py
 ```
 
 ```bash
-python3 coleta/precedentes_stj.py && python3 coleta/precedentes_stf.py
+python3 coleta/precedentes_stj.py && python3 coleta/precedentes_stf.py && python3 coleta/precedentes_tst.py
 ```
 
 ```bash

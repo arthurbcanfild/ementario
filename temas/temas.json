@@ -7231,7 +7231,8 @@
   },
   "partes": {
    "autor": "vendedor(?:a)?|alienante|antig[oa] proprietari[oa]|ex-proprietari[oa]|autor(?:a)?|impetrante",
-   "reu": "detran|estado|municipio|comprador(?:a)?|adquirente|re\\b|reu|fazenda|revendedora|loja", "invertido": "acidente|colisao|execucao fiscal|embargos (?:a|do) (?:execucao|devedor)|(?:acao|demanda) (?:de )?(?:cobranca|regressiva|ressarcimento)"
+   "reu": "detran|estado|municipio|comprador(?:a)?|adquirente|re\\b|reu|fazenda|revendedora|loja",
+   "invertido": "acidente|colisao|execucao fiscal|embargos (?:a|do) (?:execucao|devedor)|(?:acao|demanda) (?:de )?(?:cobranca|regressiva|ressarcimento)"
   },
   "nomes": {
    "autor": "Quem vendeu",
@@ -7370,7 +7371,8 @@
   },
   "partes": {
    "autor": "fiador(?:a|es|as)?|garantidor(?:a|es)?",
-   "reu": "locador(?:a|es)?|credor(?:a)?|banco|exequente|imobiliaria|instituicao financeira|cooperativa", "invertido": "^(?!.*(?:embargos (?:a|do|de) (?:execucao|devedor|terceiro)|embargos monitorios|(?:acao|pedido) (?:declaratoria|anulatoria|de exoneracao|revisional|de nulidade))).*(?:despejo|cobranca|execucao|monitoria|confissao de divida)"
+   "reu": "locador(?:a|es)?|credor(?:a)?|banco|exequente|imobiliaria|instituicao financeira|cooperativa",
+   "invertido": "^(?!.*(?:embargos (?:a|do|de) (?:execucao|devedor|terceiro)|embargos monitorios|(?:acao|pedido) (?:declaratoria|anulatoria|de exoneracao|revisional|de nulidade))).*(?:despejo|cobranca|execucao|monitoria|confissao de divida)"
   },
   "nomes": {
    "autor": "Fiador",
@@ -7430,6 +7432,2049 @@
    "fiança contrato bancário prorrogação automática validade",
    "fiador ação de despejo cobrança ilegitimidade",
    "fiança novação moratória extinção"
+  ]
+ },
+ {
+  "slug": "terceirizacao-poder-publico",
+  "titulo": "Terceirização no poder público",
+  "area": "Trabalhista",
+  "pergunta": "Quando o governo responde pelo que a empresa terceirizada não pagou?",
+  "apelidos": "culpa in vigilando, ente público, responsabilidade subsidiária, Súmula 331, Tema 1118, fiscalização do contrato, prefeitura, Estado",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "responsabilidade subsidiária ente público fiscalização",
+  "noTitulo": "responsabilidade subsidiaria|responsabilidade (?:do|da) (?:ente|administracao|poder)|in vigilando|terceirizac",
+  "noTexto": "entes? publicos?|entidades? (?:da administracao )?publicas?|administracao publica|poder publico|tema (?:n[.o ]*)?(?:1\\.?118|246)\\b|in vigilando|71, ?(?:§|paragrafo) ?1|adc (?:n[.o ]*)?16\\b",
+  "lados": {
+   "favor": "Responsabilizaram o poder público",
+   "contra": "Livraram o poder público"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Poder público ou empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Quem prova a falta de fiscalização",
+    "regra": "onus (?:da prova|probatorio)|inversao do onus"
+   },
+   {
+    "nome": "Tema 1.118 do STF",
+    "regra": "1\\.?118\\b"
+   },
+   {
+    "nome": "Falta de fiscalização provada",
+    "regra": "(?:efetiva|comprovad[ao]|demonstrad[ao]|constatad[ao])[^.;]{0,60}(?:ausencia|falta|falha|culpa|negligencia|omissao)|falha na fiscalizacao|culpa (?:comprovada|demonstrada|efetiva)"
+   },
+   {
+    "nome": "Poder público avisado e parado",
+    "regra": "notificac|notificad|ciencia (?:inequivoca )?d[eo]s?[^.;]{0,40}(?:descumprimento|inadimpl)|inerte|inercia"
+   },
+   {
+    "nome": "Saúde e segurança do terceirizado",
+    "regra": "seguranca, higiene|condicoes de (?:seguranca|trabalho)|saude e seguranca|insalubr"
+   },
+   {
+    "nome": "Convênio e contrato de gestão",
+    "regra": "contrato de gestao|convenio|organizac(?:ao|oes) social|termo de (?:parceria|colaboracao)"
+   },
+   {
+    "nome": "Novo julgamento depois do STF",
+    "regra": "retratacao"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    1118,
+    246
+   ]
+  },
+  "tst": {
+   "SUM": [
+    331
+   ]
+  },
+  "vigiar": "administracao publica[^.]{0,200}(?:terceiriz|subsidiari)|(?:terceiriz|subsidiari)[^.]{0,200}(?:administracao|ente|poder) public",
+  "tambem": [
+   "culpa in vigilando",
+   "responsabilidade subsidiária administração pública",
+   "Tema 1118 terceirização",
+   "terceirização ente público ônus da prova"
+  ]
+ },
+ {
+  "slug": "terceirizacao-empresas",
+  "titulo": "Terceirização entre empresas privadas",
+  "area": "Trabalhista",
+  "pergunta": "A empresa que contrata terceirizados responde pelas dívidas com o trabalhador?",
+  "apelidos": "tomador de serviços, atividade-fim, dono da obra, empreiteira, facção, transporte de cargas, Súmula 331, Tema 725",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "terceirização licitude atividade-fim",
+  "noTitulo": "terceirizac|don[oa] da obra|tomador(?:a|es)? de servicos?|contrato de (?:faccao|empreitada|transporte|franquia)|pluralidade de tomador|responsabilidade subsidiaria",
+  "noTexto": "^(?!.*(?:in vigilando|71, ?§ ?1|1\\.?118\\b|entes? publicos?|poder publico|8\\.666))",
+  "foraDoTitulo": "entes? publicos?|entidades? (?:da administracao )?publicas?|administracao publica|poder publico|tema (?:n[.o ]*)?(?:1\\.?118|246)\\b|in vigilando|71, ?(?:§|paragrafo) ?1|adc (?:n[.o ]*)?16\\b",
+  "lados": {
+   "favor": "Responsabilizaram a empresa contratante",
+   "contra": "Não responsabilizaram"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Terceirização da atividade principal",
+    "regra": "atividade[- ]fim|tema (?:n[.o ]*)?725\\b|adpf (?:n[.o ]*)?324"
+   },
+   {
+    "nome": "Vínculo direto com a contratante",
+    "regra": "vinculo (?:de emprego|empregaticio|direto)|subordinacao direta"
+   },
+   {
+    "nome": "Dono da obra",
+    "regra": "don[oa] da obra|empreitada"
+   },
+   {
+    "nome": "Transporte de cargas",
+    "regra": "transporte (?:rodoviario )?de (?:carga|mercadoria|valor)"
+   },
+   {
+    "nome": "Vários contratantes ao mesmo tempo",
+    "regra": "(?:pluralidade|diversos|varios|multiplos|varias|diversas) (?:de )?(?:tomador|empresa)|exclusividade"
+   },
+   {
+    "nome": "Contrato de facção",
+    "regra": "faccao"
+   },
+   {
+    "nome": "Mesmo salário do empregado da contratante",
+    "regra": "isonomia|tema (?:n[.o ]*)?383\\b"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    725,
+    383
+   ]
+  },
+  "tst": {
+   "SUM": [
+    331
+   ],
+   "OJ1": [
+    191
+   ],
+   "IRR": [
+    6,
+    59,
+    81,
+    29,
+    48
+   ]
+  },
+  "vigiar": "terceiriz|dono da obra|faccao",
+  "tambem": [
+   "dono da obra responsabilidade",
+   "tomador de serviços responsabilidade subsidiária",
+   "contrato de facção",
+   "transporte de cargas responsabilidade subsidiária",
+   "Tema 725 terceirização",
+   "terceirização",
+   "responsabilidade subsidiária empresa privada",
+   "responsabilidade subsidiária tomador de serviços"
+  ]
+ },
+ {
+  "slug": "horas-extras-prova",
+  "titulo": "Horas extras: quem prova a jornada",
+  "area": "Trabalhista",
+  "pergunta": "Quem precisa provar as horas extras: o trabalhador ou a empresa?",
+  "apelidos": "cartão de ponto, controle de jornada, ponto britânico, trabalho externo, motorista, vendedor externo, home office, Súmula 338",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "horas extras ônus da prova cartões de ponto",
+  "noTitulo": "hora(?:s)? extra|jornada|cart(?:ao|oes)|controles? de|trabalho externo|atividade externa|teletrabalho|registros? de",
+  "noTexto": "cart(?:ao|oes)[- ]de[- ]ponto|(?:controles?|registros?|folhas?|espelhos?) de (?:ponto|jornada|horario|frequencia)|sumula (?:n[.o ]*)?338|trabalho externo|atividade externa|jornada externa|teletrabalho|art(?:igo|\\.)? ?62, ?(?:inciso )?i(?:ii)?\\b",
+  "foraDoTitulo": "intervalo|cargo de (?:confianca|gestao)|turnos? ininterrupt|\\b62, ii\\b|224",
+  "lados": {
+   "favor": "Reconheceram as horas extras",
+   "contra": "Não reconheceram"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Empresa não apresentou os cartões",
+    "regra": "(?:ausencia|falta|nao[- ]apresentacao|nao apresent|sem a apresentacao|nao junt|ausentes)[^.;]{0,80}(?:cart|controle|registro|folha|espelho)"
+   },
+   {
+    "nome": "Cartões com horário sempre igual",
+    "regra": "britanic|uniform|invariave"
+   },
+   {
+    "nome": "Trabalho externo",
+    "regra": "trabalho externo|atividade externa|jornada externa|servico externo"
+   },
+   {
+    "nome": "Home office",
+    "regra": "teletrabalho|home[- ]office|trabalho remoto"
+   },
+   {
+    "nome": "Cartão sem assinatura",
+    "regra": "assinatura|apocrif"
+   },
+   {
+    "nome": "Prova só de parte do período",
+    "regra": "parte do periodo|parcial(?:mente)? d[eo]s? (?:cart|controle)|orientacao jurisprudencial (?:n[.o ]*)?233|media"
+   },
+   {
+    "nome": "Registro só das exceções",
+    "regra": "ponto por excecao|controle(?: de jornada)? por excecao"
+   },
+   {
+    "nome": "Motorista",
+    "regra": "motorist|tacografo|rastread"
+   },
+   {
+    "nome": "Empregado doméstico",
+    "regra": "domestic"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tst": {
+   "SUM": [
+    338
+   ],
+   "OJ1": [
+    233,
+    332
+   ],
+   "IRR": [
+    73,
+    122,
+    151
+   ]
+  },
+  "vigiar": "registro de (?:ponto|jornada)|cart(?:ao|oes) de ponto|controles? de (?:ponto|frequencia|jornada)|trabalho externo|teletrabalho",
+  "tambem": [
+   "controles de jornada presunção relativa",
+   "Súmula 338 cartões de ponto",
+   "trabalho externo controle de jornada",
+   "cartões de ponto britânicos",
+   "ausência de controles de ponto",
+   "teletrabalho controle de jornada",
+   "controle de jornada horas extras",
+   "trabalho externo"
+  ]
+ },
+ {
+  "slug": "cargo-de-confianca",
+  "titulo": "Cargo de confiança sem hora extra",
+  "area": "Trabalhista",
+  "pergunta": "Quando o gerente ou o bancário com cargo de confiança perde o direito a horas extras?",
+  "apelidos": "bancário, gerente, art. 62, art. 224, gratificação de função, sétima e oitava horas, coordenador, supervisor",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "cargo de confiança horas extras",
+  "noTitulo": "cargo de (?:confianca|gestao)|funcao de confianca|bancari[oa]|artigo 224|art\\. 224|\\b62, ii\\b|gerente",
+  "noTexto": "(?:cargo|funcao|encargo)s? de (?:confianca|gestao)|224, ?§ ?2|\\b62, ?(?:inciso )?ii\\b|fiducia",
+  "foraDoTitulo": "incorporac|supressao da gratificacao|transferencia",
+  "lados": {
+   "favor": "Reconheceram o direito às horas extras",
+   "contra": "Consideraram cargo de confiança, sem hora extra"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Bancário (7ª e 8ª horas)",
+    "regra": "224|bancari"
+   },
+   {
+    "nome": "Gerente-geral de agência",
+    "regra": "gerente[- ]geral|sumula (?:n[.o ]*)?287"
+   },
+   {
+    "nome": "Gerente ou chefe de outra empresa",
+    "regra": "\\b62, ?(?:inciso )?ii\\b"
+   },
+   {
+    "nome": "Caixa Econômica Federal",
+    "regra": "caixa economica|\\bcef\\b|tesoureiro"
+   },
+   {
+    "nome": "Desconto da gratificação já paga",
+    "regra": "compensac|deduc|abatimento"
+   },
+   {
+    "nome": "Salário 40% maior",
+    "regra": "40%|quarenta por cento"
+   },
+   {
+    "nome": "Norma coletiva",
+    "regra": "norma coletiva|convencao coletiva|acordo coletivo|1\\.?046"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    1046
+   ]
+  },
+  "tst": {
+   "SUM": [
+    102,
+    287,
+    109
+   ],
+   "IRR": [
+    253,
+    86,
+    261,
+    308,
+    28,
+    210,
+    276
+   ]
+  },
+  "vigiar": "art(?:igo|\\.)? ?224|62, ?ii|cargos? de confianca|gerente",
+  "tambem": [
+   "bancário cargo de confiança artigo 224",
+   "sétima e oitava horas bancário",
+   "cargo de gestão artigo 62 II",
+   "gerente geral de agência horas extras",
+   "cargo de confiança",
+   "cargo de gestão",
+   "função de confiança bancário"
+  ]
+ },
+ {
+  "slug": "intervalo-almoco",
+  "titulo": "Intervalo para almoço e descanso",
+  "area": "Trabalhista",
+  "pergunta": "O que a empresa paga quando corta o intervalo para almoço?",
+  "apelidos": "intervalo intrajornada, art. 71, hora de almoço, Súmula 437, reforma trabalhista, pausa",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "intervalo intrajornada supressão pagamento",
+  "noTitulo": "intervalo intrajornada|intervalos intrajornada|intervalo para (?:repouso|refeicao|almoco|descanso)",
+  "lados": {
+   "favor": "Reconheceram o pagamento maior ao trabalhador",
+   "contra": "Reduziram ou negaram o pagamento"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Antes e depois da reforma de 2017",
+    "regra": "direito intertemporal|11[/.]11[/.]2017|reforma trabalhista|contratos?[^.;]{0,60}(?:em curso|iniciad|firmad|vigente)|(?:antes|apos|anterior(?:es|mente)?|posterior(?:es|mente)?|entrada em vigor|advento|alterac[a-z]+)[^.;]{0,60}13\\.467"
+   },
+   {
+    "nome": "Redução por norma coletiva",
+    "regra": "norma coletiva|negociacao coletiva|convencao coletiva|acordo coletivo|1\\.?046"
+   },
+   {
+    "nome": "Só o tempo cortado ou a hora cheia",
+    "regra": "(?:apenas|somente|so) (?:d?o )?(?:periodo|tempo)|periodo suprimido|minutos (?:suprimidos|faltantes)|pagamento total|integral"
+   },
+   {
+    "nome": "Natureza de indenização ou de salário",
+    "regra": "natureza (?:juridica )?(?:indenizat|salarial)"
+   },
+   {
+    "nome": "Corte de poucos minutos",
+    "regra": "infim|minutos residuais|cinco minutos|5 \\(?cinco"
+   },
+   {
+    "nome": "Motorista e cobrador",
+    "regra": "motorist|cobrador"
+   },
+   {
+    "nome": "Trabalho externo",
+    "regra": "extern"
+   },
+   {
+    "nome": "Trabalho noturno e 12x36",
+    "regra": "12 ?x ?36|noturn"
+   },
+   {
+    "nome": "Quem prova",
+    "regra": "onus da prova|pre-?assinala"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    1046
+   ]
+  },
+  "tst": {
+   "IRR": [
+    23,
+    14,
+    285,
+    85
+   ],
+   "SUM": [
+    437
+   ],
+   "OJ1": [
+    342
+   ]
+  },
+  "vigiar": "intervalo intrajornada",
+  "tambem": [
+   "intervalo intrajornada redução norma coletiva",
+   "concessão parcial do intervalo intrajornada",
+   "intervalo intrajornada Lei 13.467",
+   "intervalo intrajornada natureza indenizatória",
+   "intervalo intrajornada"
+  ]
+ },
+ {
+  "slug": "insalubridade",
+  "titulo": "Adicional de insalubridade",
+  "area": "Trabalhista",
+  "pergunta": "Quem tem direito ao adicional de insalubridade?",
+  "apelidos": "limpeza de banheiro, lixo, hospital, enfermagem, EPI, agente de saúde, calor, frio, ruído, NR 15",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "adicional de insalubridade",
+  "noTitulo": "insalubr",
+  "foraDoTitulo": "honorarios periciais",
+  "lados": {
+   "favor": "Reconheceram o adicional",
+   "contra": "Negaram o adicional"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa ou poder público"
+  },
+  "recortes": [
+   {
+    "nome": "Limpeza de banheiros e lixo",
+    "regra": "banheiro|sanitari|lixo|448"
+   },
+   {
+    "nome": "Hospital e saúde",
+    "regra": "hospital|enferm|pacient|biologic|isolamento|infectocontagi"
+   },
+   {
+    "nome": "Agente comunitário de saúde",
+    "regra": "agentes? (?:comunitari|de combate)"
+   },
+   {
+    "nome": "Equipamento de proteção (EPI)",
+    "regra": "\\bepis?\\b|equipamentos? de protecao"
+   },
+   {
+    "nome": "Frio",
+    "regra": "\\bfri[oa]\\b|frigorif|termic"
+   },
+   {
+    "nome": "Calor e sol",
+    "regra": "\\bcalor\\b|ceu aberto|\\bibutg\\b"
+   },
+   {
+    "nome": "Produtos químicos",
+    "regra": "quimic|alcalis|cimento|hidrocarbonet|oleo"
+   },
+   {
+    "nome": "Ruído",
+    "regra": "ruido"
+   },
+   {
+    "nome": "Base de cálculo",
+    "regra": "base de calculo|salario minimo"
+   },
+   {
+    "nome": "Grau máximo, médio ou mínimo",
+    "regra": "grau (?:maximo|medio|minimo)"
+   },
+   {
+    "nome": "Norma coletiva",
+    "regra": "norma coletiva|1\\.?046|convencao coletiva|acordo coletivo"
+   },
+   {
+    "nome": "Perícia",
+    "regra": "pericia|laudo"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "SV": [
+    4
+   ],
+   "RG": [
+    1046
+   ]
+  },
+  "tst": {
+   "SUM": [
+    448,
+    289,
+    80,
+    47,
+    139,
+    228
+   ],
+   "IRR": [
+    5,
+    17,
+    80,
+    118,
+    171,
+    180,
+    190,
+    231,
+    306,
+    321,
+    33,
+    43,
+    100,
+    198,
+    209
+   ],
+   "OJ1": [
+    173
+   ]
+  },
+  "vigiar": "insalubr",
+  "tambem": [
+   "adicional de insalubridade limpeza de banheiros",
+   "insalubridade grau máximo",
+   "insalubridade agentes biológicos",
+   "insalubridade agente comunitário de saúde",
+   "insalubridade base de cálculo",
+   "insalubridade EPI",
+   "insalubridade"
+  ]
+ },
+ {
+  "slug": "periculosidade",
+  "titulo": "Adicional de periculosidade",
+  "area": "Trabalhista",
+  "pergunta": "Quem tem direito ao adicional de periculosidade?",
+  "apelidos": "risco de vida, eletricista, motoboy, vigilante, inflamáveis, combustível, posto, NR 16, 30%",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "adicional de periculosidade",
+  "noTitulo": "periculos",
+  "lados": {
+   "favor": "Reconheceram o adicional",
+   "contra": "Negaram o adicional"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa ou poder público"
+  },
+  "recortes": [
+   {
+    "nome": "Moto",
+    "regra": "motocic|motoboy|\\bmoto\\b"
+   },
+   {
+    "nome": "Combustível e inflamável",
+    "regra": "inflamav|combustiv|abastec|\\bglp\\b"
+   },
+   {
+    "nome": "Tanque extra do caminhão",
+    "regra": "tanque"
+   },
+   {
+    "nome": "Prédio com tanque",
+    "regra": "edific|construcao vertical|predio"
+   },
+   {
+    "nome": "Energia elétrica",
+    "regra": "eletric"
+   },
+   {
+    "nome": "Vigilante e vigia",
+    "regra": "vigilan|vigia|seguranca (?:pessoal|patrimonial)"
+   },
+   {
+    "nome": "Contato eventual ou por pouco tempo",
+    "regra": "eventual|intermiten|extremamente reduzid"
+   },
+   {
+    "nome": "Raio-X e radiação",
+    "regra": "radiac|raios?[ -]x"
+   },
+   {
+    "nome": "Base de cálculo",
+    "regra": "base de calculo"
+   },
+   {
+    "nome": "Junto com a insalubridade",
+    "regra": "cumulac|cumulativ"
+   },
+   {
+    "nome": "Perícia",
+    "regra": "pericia|laudo"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tst": {
+   "SUM": [
+    364,
+    191,
+    39,
+    361,
+    447,
+    453
+   ],
+   "IRR": [
+    101,
+    10,
+    17,
+    79,
+    82,
+    87,
+    248,
+    264,
+    266,
+    45,
+    97,
+    104,
+    154
+   ],
+   "OJ1": [
+    385,
+    347
+   ]
+  },
+  "vigiar": "periculos",
+  "tambem": [
+   "adicional de periculosidade motocicleta",
+   "adicional de periculosidade inflamáveis",
+   "adicional de periculosidade vigilante",
+   "adicional de periculosidade eletricitário",
+   "periculosidade tanque de combustível",
+   "periculosidade armazenamento de líquido inflamável",
+   "periculosidade"
+  ]
+ },
+ {
+  "slug": "norma-coletiva",
+  "titulo": "Acordo coletivo que reduz direito",
+  "area": "Trabalhista",
+  "pergunta": "O acordo ou a convenção coletiva pode reduzir direito do trabalhador?",
+  "apelidos": "negociado sobre o legislado, Tema 1046, sindicato, convenção coletiva, turno de revezamento, horas de trajeto",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "norma coletiva validade Tema 1046",
+  "noTitulo": "norma coletiva|negociacao coletiva|(?:acordo|convencao) coletiv[oa]|1\\.?046|negociado sobre o legislado|instrumento coletivo",
+  "noTexto": "1\\.?046|indisponiv|1\\.121\\.633|autonomia (?:negocial|coletiva|privada)|(?:in)?valid(?:ade|a|o)",
+  "foraDoTitulo": "dissidio coletivo|ultratividade|contribuic",
+  "lados": {
+   "favor": "Afastaram a norma coletiva",
+   "contra": "Validaram a norma coletiva"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Turno de revezamento",
+    "regra": "turnos? ininterrupt"
+   },
+   {
+    "nome": "Intervalo para almoço",
+    "regra": "intervalo intrajornada"
+   },
+   {
+    "nome": "Horas de trajeto",
+    "regra": "in itinere|trajeto|percurso"
+   },
+   {
+    "nome": "Insalubridade",
+    "regra": "insalubr"
+   },
+   {
+    "nome": "Minutos antes e depois do turno",
+    "regra": "minutos (?:residuais|que antecedem)"
+   },
+   {
+    "nome": "Compensação e 12x36",
+    "regra": "compensacao|banco de horas|12 ?x ?36"
+   },
+   {
+    "nome": "Gratificação do bancário",
+    "regra": "bancari|224"
+   },
+   {
+    "nome": "Verba sem natureza de salário",
+    "regra": "natureza (?:juridica )?(?:indenizat|salarial)|base de calculo"
+   },
+   {
+    "nome": "Descumprimento do próprio acordo",
+    "regra": "descumpri|habitua(?:l|is|lidade)"
+   },
+   {
+    "nome": "Direito que não pode ser reduzido",
+    "regra": "indisponiv|patamar (?:minimo|civilizatorio)"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    1046
+   ]
+  },
+  "tst": {
+   "IRR": [
+    28,
+    43,
+    149,
+    151,
+    315
+   ],
+   "SUM": [
+    423,
+    277
+   ]
+  },
+  "vigiar": "norma coletiva|negociacao coletiva|1\\.?046",
+  "tambem": [
+   "negociado sobre o legislado",
+   "norma coletiva limitação de direitos trabalhistas",
+   "direito absolutamente indisponível norma coletiva",
+   "turnos ininterruptos de revezamento norma coletiva",
+   "horas in itinere norma coletiva",
+   "validade da norma coletiva",
+   "negociação coletiva"
+  ]
+ },
+ {
+  "slug": "execucao-socios",
+  "titulo": "Dívida trabalhista cobrada dos sócios",
+  "area": "Trabalhista",
+  "pergunta": "Quando os sócios pagam a dívida trabalhista da empresa?",
+  "apelidos": "desconsideração da personalidade jurídica, IDPJ, teoria menor, sócio retirante, execução, penhora",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "desconsideração da personalidade jurídica execução sócio",
+  "noTitulo": "desconsideracao|soci[oa]s?\\b|teoria (?:menor|maior)|administrador|diretor",
+  "noTexto": "desconsideracao|personalidade juridica|soci[oa]s?\\b[^.;]{0,120}(?:execu|responsab)|redirecionament",
+  "foraDoTitulo": "grupo economico|vinculo",
+  "lados": {
+   "favor": "Mantiveram a cobrança dos sócios",
+   "contra": "Livraram os sócios"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa ou sócio"
+  },
+  "recortes": [
+   {
+    "nome": "Sem prova de abuso (teoria menor)",
+    "regra": "teoria menor|28, ?§ ?5|insolvencia|mero inadimplemento"
+   },
+   {
+    "nome": "Abuso ou fraude (Código Civil)",
+    "regra": "teoria maior|art(?:igo|\\.) 50 |desvio de finalidade|confusao patrimonial"
+   },
+   {
+    "nome": "Ex-sócio",
+    "regra": "retirante|ex-socio|10-a|1\\.003|1\\.032"
+   },
+   {
+    "nome": "Empresa em recuperação judicial ou falência",
+    "regra": "recuperacao judicial|falencia|falida"
+   },
+   {
+    "nome": "Sociedade anônima e administrador",
+    "regra": "sociedade anonima|\\bs/?a\\b|acionista|administrador|diretor"
+   },
+   {
+    "nome": "Associação e entidade sem lucro",
+    "regra": "associacao|sem fins lucrativos|cooperativa"
+   },
+   {
+    "nome": "Desconsideração inversa",
+    "regra": "inversa"
+   },
+   {
+    "nome": "Bens do sócio",
+    "regra": "penhora|bem de familia|salario|aposentadoria"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    1232
+   ]
+  },
+  "tst": {
+   "IRR": [
+    26,
+    42,
+    133
+   ]
+  },
+  "vigiar": "desconsideracao da personalidade|socios",
+  "tambem": [
+   "teoria menor desconsideração sócios",
+   "sócio retirante responsabilidade execução",
+   "redirecionamento da execução sócios",
+   "desconsideração recuperação judicial sócios",
+   "desconsideração da personalidade jurídica",
+   "execução sócio responsabilidade"
+  ]
+ },
+ {
+  "slug": "grupo-economico",
+  "titulo": "Grupo econômico: cobrar de outra empresa",
+  "area": "Trabalhista",
+  "pergunta": "Quando uma empresa responde pela dívida trabalhista de outra do mesmo grupo?",
+  "apelidos": "responsabilidade solidária, empresas do mesmo grupo, Tema 1232, sucessão, execução, art. 2º da CLT",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "grupo econômico responsabilidade solidária",
+  "noTitulo": "grupo economico|1\\.?232",
+  "foraDoTitulo": "bancari|comiss",
+  "lados": {
+   "favor": "Reconheceram a responsabilidade da outra empresa",
+   "contra": "Não reconheceram"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Empresa incluída só na execução",
+    "regra": "1\\.?232|fase de (?:conhecimento|execucao)|nao participou|polo passivo"
+   },
+   {
+    "nome": "Comando de uma sobre a outra",
+    "regra": "hierarqu|subordinac"
+   },
+   {
+    "nome": "Só coordenação ou sócios em comum",
+    "regra": "coordenacao|identidade de socios|socios (?:em )?comu[mn]"
+   },
+   {
+    "nome": "Antes e depois da reforma de 2017",
+    "regra": "direito intertemporal|11[/.]11[/.]2017|reforma trabalhista|(?:antes|apos|anterior(?:es|mente)?|posterior(?:es|mente)?|entrada em vigor|advento|alterac[a-z]+)[^.;]{0,60}13\\.467"
+   },
+   {
+    "nome": "Sucessão de empresas",
+    "regra": "sucessao"
+   },
+   {
+    "nome": "Recuperação judicial e falência",
+    "regra": "recuperacao judicial|falencia|falida"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    1232
+   ]
+  },
+  "tst": {
+   "IRR": [
+    214
+   ],
+   "SUM": [
+    129,
+    205
+   ],
+   "OJ1": [
+    411
+   ]
+  },
+  "vigiar": "grupo economico",
+  "tambem": [
+   "grupo econômico coordenação",
+   "grupo econômico inclusão na execução",
+   "Tema 1232 grupo econômico",
+   "grupo econômico sócios em comum",
+   "grupo econômico"
+  ]
+ },
+ {
+  "slug": "dano-moral-trabalho",
+  "titulo": "Dano moral no trabalho",
+  "area": "Trabalhista",
+  "pergunta": "O que a Justiça do Trabalho aceita como dano moral?",
+  "apelidos": "assédio moral, assédio sexual, humilhação, metas, revista de bolsa, transporte de valores, atraso de salário, banheiro",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "indenização por dano moral empregado",
+  "noTitulo": "dano(?:s)? mora(?:l|is)|danos? extrapatrimonia|assedio",
+  "foraDoTitulo": "acidente|doenca|estetic|\\blesao|incapacidade|coletivo|coletiva|competencia|estabilidade|pre-?contratual|dano material|danos materiais",
+  "lados": {
+   "favor": "Reconheceram o dano moral",
+   "contra": "Negaram o dano moral"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Assédio moral e humilhação",
+    "regra": "assedio moral|humilh|constrang|vexat|ofens|xingament"
+   },
+   {
+    "nome": "Assédio sexual",
+    "regra": "assedio sexual"
+   },
+   {
+    "nome": "Cobrança de metas",
+    "regra": "\\bmetas?\\b"
+   },
+   {
+    "nome": "Atraso de salário",
+    "regra": "atraso[^.;]{0,60}salari|mora salarial|salarios? em atraso"
+   },
+   {
+    "nome": "Verbas da rescisão não pagas",
+    "regra": "verbas rescisorias|ctps|anotacao"
+   },
+   {
+    "nome": "Transporte de dinheiro",
+    "regra": "transporte de (?:valores|numerario|dinheiro)"
+   },
+   {
+    "nome": "Assalto",
+    "regra": "assalt|roubo"
+   },
+   {
+    "nome": "Revista de bolsas e armários",
+    "regra": "revista (?:intima|pessoal|visual|moderada|em (?:bolsa|pertence)|d[eo]s? (?:bolsa|pertence|mochila|armario)|nos? pertences|aos? pertences)|revistas (?:visuais|pessoais|intimas|em )"
+   },
+   {
+    "nome": "Uso do banheiro",
+    "regra": "banheiro|sanitari"
+   },
+   {
+    "nome": "Falta de higiene e alojamento",
+    "regra": "alojament|refeitorio|condicoes degradantes|agua potavel"
+   },
+   {
+    "nome": "Justa causa revertida",
+    "regra": "justa causa|improbidade"
+   },
+   {
+    "nome": "Racismo e discriminação",
+    "regra": "racis|discrimin|homofob|preconceito"
+   },
+   {
+    "nome": "Valor da indenização",
+    "regra": "valor (?:da indenizacao|arbitrado|fixado)|quantum|arbitrament|razoabilidade"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tst": {
+   "IRR": [
+    54,
+    58,
+    60,
+    61,
+    62,
+    84,
+    88,
+    143,
+    192,
+    1,
+    34,
+    103,
+    107,
+    117
+   ],
+   "SUM": [
+    392
+   ]
+  },
+  "vigiar": "dano(?:s)? mora|extrapatrimonia",
+  "tambem": [
+   "assédio moral indenização",
+   "assédio sexual trabalho indenização",
+   "atraso no pagamento de salários dano moral",
+   "transporte de valores dano moral",
+   "revista em bolsas dano moral",
+   "limitação uso do banheiro dano moral",
+   "valor da indenização por dano moral",
+   "dano moral",
+   "danos morais",
+   "dano extrapatrimonial",
+   "assédio moral"
+  ]
+ },
+ {
+  "slug": "acidente-doenca-trabalho",
+  "titulo": "Acidente e doença do trabalho",
+  "area": "Trabalhista",
+  "pergunta": "Quando a empresa indeniza o acidente ou a doença do trabalho?",
+  "apelidos": "doença ocupacional, LER, coluna, concausa, pensão, atividade de risco, morte, CAT, estabilidade",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "acidente de trabalho responsabilidade civil do empregador",
+  "noTitulo": "acidente (?:de|do|no|de percurso|de trajeto)|doenca (?:ocupacional|profissional|do trabalho)|acidentari|pensao (?:mensal|vitalicia)|concausa",
+  "foraDoTitulo": "prescri|competencia|contribuicao|\\bsat\\b",
+  "lados": {
+   "favor": "Responsabilizaram a empresa",
+   "contra": "Não responsabilizaram"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Atividade de risco (sem precisar provar culpa)",
+    "regra": "responsabilidade (?:civil )?objetiva|atividade de risco|risco acentuado|927|tema (?:n[.o ]*)?932\\b"
+   },
+   {
+    "nome": "Culpa do próprio trabalhador",
+    "regra": "culpa exclusiva|fato exclusivo|culpa concorrente"
+   },
+   {
+    "nome": "Trabalho que agravou a doença",
+    "regra": "concausa|agravament"
+   },
+   {
+    "nome": "Pensão mensal",
+    "regra": "pensao|pensionamento|lucros cessantes"
+   },
+   {
+    "nome": "Pensão paga de uma vez",
+    "regra": "parcela unica|de uma so vez|redutor|desagio"
+   },
+   {
+    "nome": "Morte do trabalhador",
+    "regra": "falec|morte|obito|ricochete|vitima fatal"
+   },
+   {
+    "nome": "Estabilidade de 12 meses",
+    "regra": "estabilidade|garantia provisoria|378|art(?:igo|\\.) 118"
+   },
+   {
+    "nome": "Coluna, LER e esforço repetitivo",
+    "regra": "coluna|lombar|\\bler\\b|dort|repetitiv|hernia|tendin"
+   },
+   {
+    "nome": "Doença mental",
+    "regra": "depress|burnout|psiqui|transtorno|ansiedade"
+   },
+   {
+    "nome": "Valor da indenização",
+    "regra": "valor (?:da indenizacao|arbitrado|fixado)|quantum|arbitrament|razoabilidade"
+   },
+   {
+    "nome": "Plano de saúde",
+    "regra": "plano de saude"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    932
+   ]
+  },
+  "tst": {
+   "SUM": [
+    378,
+    440,
+    392
+   ],
+   "IRR": [
+    125,
+    220,
+    145,
+    155,
+    77,
+    76,
+    181,
+    250,
+    263,
+    38,
+    200,
+    204
+   ]
+  },
+  "vigiar": "acidente d[eo] trabalho|doenca ocupacional|art(?:igo|\\.)? ?950",
+  "tambem": [
+   "doença ocupacional indenização",
+   "doença ocupacional concausa",
+   "acidente de trabalho culpa exclusiva da vítima",
+   "acidente de trabalho atividade de risco",
+   "pensão mensal incapacidade acidente de trabalho",
+   "estabilidade acidentária",
+   "acidente de trabalho",
+   "doença ocupacional",
+   "doença profissional",
+   "pensão mensal"
+  ]
+ },
+ {
+  "slug": "justica-gratuita-trabalho",
+  "titulo": "Justiça gratuita na Justiça do Trabalho",
+  "area": "Trabalhista",
+  "pergunta": "Basta declarar que não pode pagar para ter justiça gratuita?",
+  "apelidos": "gratuidade, declaração de pobreza, custas, 40% do teto do INSS, empresa sem dinheiro, sindicato, Súmula 463",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "justiça gratuita declaração de hipossuficiência",
+  "noTitulo": "justica gratuita|gratuidade|assistencia judiciaria|hipossuficien",
+  "foraDoTitulo": "honorarios",
+  "lados": {
+   "favor": "Concederam a justiça gratuita",
+   "contra": "Negaram a justiça gratuita"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Trabalhador que assinou a declaração",
+    "regra": "declaracao de (?:hipossuficiencia|pobreza|insuficiencia)|declarac"
+   },
+   {
+    "nome": "Salário acima de 40% do teto do INSS",
+    "regra": "40%|quarenta por cento|790, ?§ ?[34]"
+   },
+   {
+    "nome": "Empresa",
+    "regra": "pessoa juridica|empresa|empregador"
+   },
+   {
+    "nome": "Empresa em recuperação judicial",
+    "regra": "recuperacao judicial"
+   },
+   {
+    "nome": "Entidade filantrópica",
+    "regra": "filantrop|sem fins lucrativos|beneficente"
+   },
+   {
+    "nome": "Sindicato",
+    "regra": "sindicat"
+   },
+   {
+    "nome": "Patrão pessoa física",
+    "regra": "(?:empregador|reclamad[oa]|soci[oa])[^.;]{0,30} pessoa (?:fisica|natural)|domestic"
+   },
+   {
+    "nome": "Falta à audiência e custas",
+    "regra": "audiencia|844|arquivament"
+   },
+   {
+    "nome": "Recurso barrado por falta de pagamento",
+    "regra": "desercao|desert[oa]|preparo"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tst": {
+   "IRR": [
+    21,
+    175,
+    246,
+    283,
+    31,
+    94
+   ],
+   "SUM": [
+    463
+   ],
+   "OJ1": [
+    269
+   ]
+  },
+  "vigiar": "justica gratuita|gratuidade",
+  "tambem": [
+   "benefício da justiça gratuita reclamante salário superior 40%",
+   "justiça gratuita pessoa jurídica comprovação",
+   "Súmula 463 justiça gratuita",
+   "gratuidade de justiça Tema 21",
+   "justiça gratuita",
+   "gratuidade de justiça",
+   "assistência judiciária gratuita"
+  ]
+ },
+ {
+  "slug": "honorarios-trabalho",
+  "titulo": "Honorários: o trabalhador que perde paga?",
+  "area": "Trabalhista",
+  "pergunta": "O trabalhador com justiça gratuita paga honorários ao advogado da empresa?",
+  "apelidos": "honorários de sucumbência, ADI 5766, art. 791-A, suspensão da cobrança, sucumbência recíproca",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "honorários sucumbenciais beneficiário justiça gratuita ADI 5766",
+  "noTitulo": "honorarios (?:advocaticios|de sucumbencia|sucumbenciais|de advogado|assistenciais)|791-a|5\\.?766|sucumbencia",
+  "noTexto": "791-a|5\\.?766|sucumb",
+  "foraDoTitulo": "periciais|contratuais|embargos de terceiro|acao rescisoria",
+  "lados": {
+   "favor": "Decidiram a favor do trabalhador",
+   "contra": "Mantiveram a cobrança do trabalhador"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Cobrança suspensa por dois anos",
+    "regra": "suspens|dois anos|2 \\(?dois"
+   },
+   {
+    "nome": "Desconto do que ele ganhou no processo",
+    "regra": "creditos? (?:obtidos?|capaz|recebido)|deduc|compensac|abatimento"
+   },
+   {
+    "nome": "Processo anterior à reforma de 2017",
+    "regra": "(?:antes|anterior(?:mente)?)[^.;]{0,60}(?:13\\.467|vigencia)|sumula (?:n[.o ]*)?219|5\\.584"
+   },
+   {
+    "nome": "Ganhou só uma parte dos pedidos",
+    "regra": "reciproca|parcialmente procedente"
+   },
+   {
+    "nome": "Percentual",
+    "regra": "percentual|%"
+   },
+   {
+    "nome": "Execução e cumprimento de sentença",
+    "regra": "execucao|cumprimento de sentenca"
+   },
+   {
+    "nome": "Sindicato",
+    "regra": "sindicat"
+   },
+   {
+    "nome": "Desistência e processo extinto",
+    "regra": "desistencia|extin(?:to|cao)|arquivament"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tst": {
+   "IRR": [
+    242,
+    304,
+    182,
+    150
+   ],
+   "SUM": [
+    219
+   ]
+  },
+  "vigiar": "honorarios (?:advocaticios|sucumb|de sucumb)|791-a",
+  "tambem": [
+   "honorários advocatícios sucumbência recíproca",
+   "artigo 791-A § 4º condição suspensiva",
+   "honorários de sucumbência reclamante beneficiário da justiça gratuita",
+   "honorários advocatícios Lei 13.467",
+   "honorários advocatícios",
+   "honorários sucumbenciais"
+  ]
+ },
+ {
+  "slug": "prescricao-intercorrente",
+  "titulo": "Prescrição na execução trabalhista",
+  "area": "Trabalhista",
+  "pergunta": "A dívida trabalhista prescreve se o processo ficar parado?",
+  "apelidos": "prescrição intercorrente, art. 11-A, dois anos, execução parada, credor inerte, Súmula 114",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "prescrição intercorrente execução",
+  "noTitulo": "prescricao intercorrente|11-a\\b",
+  "lados": {
+   "favor": "Afastaram a prescrição",
+   "contra": "Reconheceram a prescrição"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Processo anterior à reforma de 2017",
+    "regra": "(?:antes|anterior(?:mente)?)[^.;]{0,80}(?:13\\.467|vigencia|reforma)|sumula (?:n[.o ]*)?114"
+   },
+   {
+    "nome": "Ordem do juiz depois da reforma",
+    "regra": "(?:apos|posterior|a partir|na vigencia)[^.;]{0,80}(?:13\\.467|11[/.]11[/.]2017|vigencia)"
+   },
+   {
+    "nome": "Credor avisado e parado",
+    "regra": "inercia|inerte|intima[cd]|determinac"
+   },
+   {
+    "nome": "Devedor sem bens",
+    "regra": "bens (?:penhoraveis|do devedor|passiveis)|localizacao de bens|sem exito|arquivo provisorio|suspensao"
+   },
+   {
+    "nome": "Execução coletiva ou individual",
+    "regra": "coletiv"
+   },
+   {
+    "nome": "Coisa julgada",
+    "regra": "coisa julgada"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tst": {
+   "IRR": [
+    39
+   ],
+   "SUM": [
+    114
+   ]
+  },
+  "vigiar": "prescricao intercorrente|11-a",
+  "tambem": [
+   "prescrição intercorrente artigo 11-A",
+   "prescrição intercorrente Lei 13.467 inércia do exequente",
+   "prescrição intercorrente título anterior",
+   "prescrição intercorrente"
+  ]
+ },
+ {
+  "slug": "rescisao-indireta",
+  "titulo": "Rescisão indireta: quando a empresa falha",
+  "area": "Trabalhista",
+  "pergunta": "Quando o trabalhador pode sair e receber tudo como se fosse demitido?",
+  "apelidos": "justa causa do patrão, art. 483, FGTS não depositado, atraso de salário, pedido de demissão",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "rescisão indireta do contrato de trabalho",
+  "noTitulo": "rescisao indireta|artigo 483|art\\. 483|falta grave (?:do|patronal)",
+  "foraDoTitulo": "multa|gestante",
+  "lados": {
+   "favor": "Reconheceram a rescisão indireta",
+   "contra": "Não reconheceram"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "FGTS não depositado",
+    "regra": "fgts"
+   },
+   {
+    "nome": "Salário atrasado",
+    "regra": "atraso[^.;]{0,50}salari|mora salarial|salarios? (?:em )?atras"
+   },
+   {
+    "nome": "Horas extras e intervalo",
+    "regra": "horas? extra|intervalo|jornada"
+   },
+   {
+    "nome": "Demora em reclamar",
+    "regra": "imediatidade|imediaticidade|perdao tacito|atualidade"
+   },
+   {
+    "nome": "Já tinha pedido demissão",
+    "regra": "pedido de demissao|conversao|vicio de (?:consentimento|vontade)"
+   },
+   {
+    "nome": "Assédio e dano moral",
+    "regra": "assedio|dano(?:s)? mora"
+   },
+   {
+    "nome": "Insalubridade",
+    "regra": "insalubr"
+   },
+   {
+    "nome": "Abandono de emprego",
+    "regra": "abandono"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tst": {
+   "IRR": [
+    70,
+    85,
+    52,
+    44,
+    212
+   ]
+  },
+  "vigiar": "rescisao indireta|art(?:igo|\\.)? ?483",
+  "tambem": [
+   "rescisão indireta FGTS ausência de depósitos",
+   "rescisão indireta atraso de salários",
+   "rescisão indireta imediatidade",
+   "conversão do pedido de demissão em rescisão indireta",
+   "rescisão indireta"
+  ]
+ },
+ {
+  "slug": "justa-causa",
+  "titulo": "Demissão por justa causa",
+  "area": "Trabalhista",
+  "pergunta": "Quando a justa causa é mantida e quando ela cai?",
+  "apelidos": "falta grave, abandono de emprego, improbidade, desídia, atestado falso, insubordinação, art. 482",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "justa causa falta grave empregado",
+  "noTitulo": "justa causa|falta grave|abandono de emprego|improbidade|desidia|insubordinacao",
+  "foraDoTitulo": "sem justa causa|gestante|rescisao indireta|multa|administracao publica|motivacao|empresa publica|improbidade administrativa|falta grave (?:do|patronal)",
+  "lados": {
+   "favor": "Derrubaram a justa causa",
+   "contra": "Mantiveram a justa causa"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Punição exagerada para a falta",
+    "regra": "proporcional|gradac|dosimetria"
+   },
+   {
+    "nome": "Demora em punir",
+    "regra": "imediat|perdao tacito"
+   },
+   {
+    "nome": "Abandono de emprego",
+    "regra": "abandono"
+   },
+   {
+    "nome": "Desonestidade (improbidade)",
+    "regra": "improbidade|furto|fraude|desvio"
+   },
+   {
+    "nome": "Atestado falso",
+    "regra": "atestado"
+   },
+   {
+    "nome": "Faltas e desleixo (desídia)",
+    "regra": "desidia|faltas (?:injustificadas|reiteradas)"
+   },
+   {
+    "nome": "Briga, ofensa ou insubordinação",
+    "regra": "insubordin|indisciplin|agress|ofens|briga"
+   },
+   {
+    "nome": "Celular, bebida e drogas",
+    "regra": "celular|embriag|alcool|drog"
+   },
+   {
+    "nome": "Dano moral pela acusação",
+    "regra": "dano(?:s)? mora"
+   },
+   {
+    "nome": "13º e férias proporcionais",
+    "regra": "ferias proporcionais|decimo terceiro|13[.o]* salario"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tst": {
+   "IRR": [
+    62,
+    71,
+    226,
+    96
+   ],
+   "SUM": [
+    32,
+    62,
+    73,
+    171
+   ]
+  },
+  "vigiar": "justa causa|abandono de emprego",
+  "tambem": [
+   "reversão da justa causa",
+   "justa causa proporcionalidade gradação das penas",
+   "abandono de emprego justa causa",
+   "justa causa ato de improbidade",
+   "justa causa atestado falso",
+   "justa causa desídia",
+   "justa causa",
+   "abandono de emprego"
+  ]
+ },
+ {
+  "slug": "gestante",
+  "titulo": "Estabilidade da gestante",
+  "area": "Trabalhista",
+  "pergunta": "A empregada demitida grávida tem direito a voltar ou a receber?",
+  "apelidos": "grávida, gravidez, licença-maternidade, contrato de experiência, temporário, pedido de demissão, recusa de voltar, Súmula 244",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "estabilidade provisória da gestante",
+  "noTitulo": "gestante|gravidez|gravida",
+  "foraDoTitulo": "insalubr",
+  "lados": {
+   "favor": "Reconheceram a estabilidade",
+   "contra": "Negaram a estabilidade"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Contrato de experiência ou por prazo certo",
+    "regra": "experiencia|prazo determinado|termo final"
+   },
+   {
+    "nome": "Contrato temporário (Lei 6.019)",
+    "regra": "6\\.019|temporari"
+   },
+   {
+    "nome": "Pediu demissão",
+    "regra": "pedido de demissao|assistencia (?:sindical|do sindicato)|500 da clt"
+   },
+   {
+    "nome": "Recusou voltar ao emprego",
+    "regra": "recusa|oferta de (?:emprego|reintegracao)|renuncia"
+   },
+   {
+    "nome": "Empresa não sabia da gravidez",
+    "regra": "desconhecimento|ciencia (?:do|da|previa)|confirmacao da gravidez|comunicac"
+   },
+   {
+    "nome": "Demorou para entrar na Justiça",
+    "regra": "abuso de direito|demora|399|apos o (?:termino|fim|periodo)"
+   },
+   {
+    "nome": "Aprendiz e cargo em comissão",
+    "regra": "aprendi|comissao"
+   },
+   {
+    "nome": "Perdeu o bebê",
+    "regra": "aborto|natimort|interrupcao da gestacao"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    497,
+    542
+   ]
+  },
+  "tst": {
+   "SUM": [
+    244
+   ],
+   "IRR": [
+    55,
+    119,
+    134,
+    163
+   ]
+  },
+  "vigiar": "gestante|gravidez",
+  "tambem": [
+   "gestante contrato por prazo determinado estabilidade",
+   "gestante contrato temporário Lei 6.019",
+   "gestante pedido de demissão assistência sindical",
+   "gestante recusa à reintegração",
+   "gestante contrato de experiência",
+   "gestante"
+  ]
+ },
+ {
+  "slug": "vinculo-de-emprego",
+  "titulo": "Vínculo de emprego: autônomo, PJ e aplicativo",
+  "area": "Trabalhista",
+  "pergunta": "Quando o autônomo, o PJ ou o motorista de aplicativo é empregado?",
+  "apelidos": "pejotização, Uber, iFood, motorista, entregador, corretor, representante comercial, diarista, carteira assinada",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "vínculo de emprego reconhecimento subordinação",
+  "noTitulo": "vinculo (?:de emprego|empregaticio)|relacao de emprego|pejotiz|aplicativo|plataforma digita",
+  "foraDoTitulo": "terceirizac|tomador|multa|estagi|contribuic|prescri|competencia",
+  "lados": {
+   "favor": "Reconheceram o vínculo de emprego",
+   "contra": "Não reconheceram"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Motorista e entregador de aplicativo",
+    "regra": "aplicativo|plataforma|uber|ifood"
+   },
+   {
+    "nome": "Contratado como empresa (PJ)",
+    "regra": "pejotiz|pessoa juridica|\\bpj\\b"
+   },
+   {
+    "nome": "Autônomo",
+    "regra": "autonom"
+   },
+   {
+    "nome": "Representante e vendedor",
+    "regra": "representante comercial|representacao comercial|vendedor"
+   },
+   {
+    "nome": "Corretor",
+    "regra": "corretor"
+   },
+   {
+    "nome": "Doméstica e diarista",
+    "regra": "domestic|diarista|faxineir"
+   },
+   {
+    "nome": "Médico e profissional liberal",
+    "regra": "medic|advogad|engenheir|dentista"
+   },
+   {
+    "nome": "Transportador de cargas",
+    "regra": "transportador|11\\.442"
+   },
+   {
+    "nome": "Franquia",
+    "regra": "franqu"
+   },
+   {
+    "nome": "Policial",
+    "regra": "policial"
+   },
+   {
+    "nome": "Quem prova",
+    "regra": "onus da prova"
+   },
+   {
+    "nome": "Decisões do STF",
+    "regra": "tema (?:n[.o ]*)?(?:725|1\\.?389|1\\.?291)\\b|adpf|supremo"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    1389,
+    1291,
+    725
+   ]
+  },
+  "tst": {
+   "IRR": [
+    270,
+    60,
+    168,
+    30
+   ],
+   "SUM": [
+    386
+   ]
+  },
+  "vigiar": "vinculo (?:de emprego|empregaticio)|relacao de emprego|pessoa juridica para",
+  "tambem": [
+   "pejotização vínculo de emprego",
+   "motorista de aplicativo vínculo de emprego",
+   "representante comercial vínculo de emprego",
+   "corretor de imóveis vínculo de emprego",
+   "diarista vínculo de emprego",
+   "trabalhador autônomo vínculo empregatício",
+   "vínculo de emprego",
+   "vínculo empregatício",
+   "relação de emprego"
+  ]
+ },
+ {
+  "slug": "dispensa-discriminatoria",
+  "titulo": "Demissão discriminatória por doença",
+  "area": "Trabalhista",
+  "pergunta": "Demitir empregado doente é discriminação?",
+  "apelidos": "HIV, câncer, doença grave, reintegração, Súmula 443, estigma, depressão",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "dispensa discriminatória doença grave estigma",
+  "noTitulo": "discriminat|discriminacao|estigma|sumula (?:n[.o ]*)?443",
+  "noTexto": "doenca|enfermidade|hiv|cancer|neoplasia|estigma|443",
+  "lados": {
+   "favor": "Reconheceram a discriminação",
+   "contra": "Não reconheceram"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Câncer",
+    "regra": "cancer|neoplasia|tumor|oncolog"
+   },
+   {
+    "nome": "HIV",
+    "regra": "\\bhiv\\b|aids"
+   },
+   {
+    "nome": "Doença psiquiátrica",
+    "regra": "depress|bipolar|psiqui|transtorno|esquizofren"
+   },
+   {
+    "nome": "Dependência de álcool ou drogas",
+    "regra": "alcool|dependencia quimica|drog"
+   },
+   {
+    "nome": "Doença que não gera estigma",
+    "regra": "nao (?:suscit|ger|caus|acarret|se enquadra)[^.;]{0,60}(?:estigma|preconceito)|nao (?:e )?estigmatizante"
+   },
+   {
+    "nome": "Quem prova",
+    "regra": "onus (?:da prova|probatorio)|presuncao|presum"
+   },
+   {
+    "nome": "Empresa sabia da doença",
+    "regra": "ciencia|conhecimento d"
+   },
+   {
+    "nome": "Reintegração",
+    "regra": "reintegra"
+   },
+   {
+    "nome": "Dano moral",
+    "regra": "dano(?:s)? mora|extrapatrimonia"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tst": {
+   "SUM": [
+    443
+   ],
+   "IRR": [
+    254
+   ]
+  },
+  "vigiar": "discriminat|estigma",
+  "tambem": [
+   "Súmula 443 dispensa discriminatória",
+   "dispensa discriminatória câncer",
+   "dispensa discriminatória HIV",
+   "dispensa discriminatória reintegração Lei 9.029",
+   "dispensa discriminatória"
+  ]
+ },
+ {
+  "slug": "equiparacao-salarial",
+  "titulo": "Equiparação salarial e desvio de função",
+  "area": "Trabalhista",
+  "pergunta": "Quando dá para receber o mesmo salário do colega?",
+  "apelidos": "mesma função, paradigma, art. 461, acúmulo de função, desvio de função, plano de cargos",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "equiparação salarial paradigma",
+  "noTitulo": "equiparacao salarial|desvio de funcao|acumulo de func",
+  "foraDoTitulo": "terceiriz",
+  "lados": {
+   "favor": "Reconheceram a diferença de salário",
+   "contra": "Negaram a diferença"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Mesma função que o colega",
+    "regra": "identidade (?:de|das) func|mesmas? (?:func|atividade|taref)"
+   },
+   {
+    "nome": "Quem prova",
+    "regra": "onus da prova|fato (?:impeditivo|constitutivo)"
+   },
+   {
+    "nome": "Colega que ganhou na Justiça",
+    "regra": "cadeia|paradigma remoto|em cadeia|decisao judicial"
+   },
+   {
+    "nome": "Diferença de tempo na função",
+    "regra": "dois anos|2 \\(?dois\\)? anos|tempo (?:de servico|na funcao)"
+   },
+   {
+    "nome": "Plano de cargos e quadro de carreira",
+    "regra": "quadro de carreira|plano de cargos|homologa"
+   },
+   {
+    "nome": "Mesma cidade ou estabelecimento",
+    "regra": "mesma localidade|mesmo estabelecimento|regiao metropolitana"
+   },
+   {
+    "nome": "Desvio de função",
+    "regra": "desvio de func"
+   },
+   {
+    "nome": "Acúmulo de função",
+    "regra": "acumulo de func"
+   },
+   {
+    "nome": "Reforma de 2017",
+    "regra": "(?:461|equipara)[^.;]{0,80}13\\.467|13\\.467[^.;]{0,80}(?:461|equipara)|direito intertemporal"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tst": {
+   "SUM": [
+    6,
+    455,
+    127,
+    275
+   ],
+   "OJ1": [
+    125,
+    296,
+    297
+   ],
+   "IRR": [
+    128
+   ]
+  },
+  "vigiar": "equiparacao salarial|desvio de funcao|acrescimo salarial",
+  "tambem": [
+   "equiparação salarial identidade de funções",
+   "equiparação salarial ônus da prova",
+   "desvio de função diferenças salariais",
+   "acúmulo de funções",
+   "equiparação salarial paradigma remoto",
+   "equiparação salarial",
+   "acúmulo de função"
+  ]
+ },
+ {
+  "slug": "multa-verbas-rescisorias",
+  "titulo": "Multa por atraso no acerto da demissão",
+  "area": "Trabalhista",
+  "pergunta": "Quando a empresa paga multa por não acertar a rescisão no prazo?",
+  "apelidos": "art. 477, art. 467, verbas rescisórias, dez dias, acerto, homologação, TRCT",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "multa do artigo 477 § 8º da CLT",
+  "noTitulo": "(?:multas?|penalidade)[^.]{0,80}(?:467|477)|(?:467|477)[^.]{0,40}multa",
+  "lados": {
+   "favor": "Aplicaram a multa",
+   "contra": "Afastaram a multa"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Multa do art. 477 (atraso)",
+    "regra": "\\b477\\b"
+   },
+   {
+    "nome": "Multa do art. 467 (verba sem discussão)",
+    "regra": "\\b467\\b"
+   },
+   {
+    "nome": "Vínculo reconhecido só na Justiça",
+    "regra": "vinculo"
+   },
+   {
+    "nome": "Justa causa revertida",
+    "regra": "justa causa"
+   },
+   {
+    "nome": "Rescisão indireta",
+    "regra": "rescisao indireta"
+   },
+   {
+    "nome": "Pagou no prazo, mas a menos",
+    "regra": "diferencas|pagamento (?:parcial|a menor)"
+   },
+   {
+    "nome": "Atraso só nos documentos",
+    "regra": "homologa|documento|guias|baixa"
+   },
+   {
+    "nome": "Recuperação judicial e falência",
+    "regra": "recuperacao judicial|falencia|massa falida"
+   },
+   {
+    "nome": "Morte do empregado",
+    "regra": "falecimento|morte"
+   },
+   {
+    "nome": "Poder público",
+    "regra": "ente publico|administracao publica|municipio|pessoa juridica de direito publico"
+   },
+   {
+    "nome": "Base de cálculo",
+    "regra": "base de calculo|parcelas de natureza salarial"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tst": {
+   "IRR": [
+    52,
+    71,
+    120,
+    127,
+    139,
+    142,
+    164,
+    168,
+    186,
+    238,
+    297
+   ],
+   "SUM": [
+    462,
+    388,
+    69
+   ],
+   "OJ1": [
+    238,
+    162
+   ]
+  },
+  "vigiar": "\\b477\\b|\\b467\\b",
+  "tambem": [
+   "multa artigo 477 atraso verbas rescisórias",
+   "multa do artigo 467 da CLT",
+   "multa 477 reversão justa causa",
+   "multa 477 entrega de documentos rescisão",
+   "multa 477 diferenças reconhecidas em juízo",
+   "multa artigo 477",
+   "multa artigo 467"
   ]
  }
 ]

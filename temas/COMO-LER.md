@@ -71,6 +71,19 @@ Para completar um tema com acórdãos de um só tribunal: `node indexador/temas.
 
 Exemplo pronto: `temas/notas/furto-insignificancia.json`.
 
+## Temas do TST (área Trabalhista)
+
+Tema com `"tribunais": ["TST"]` só tem acórdãos do TST: não escreva `tribunais` nem `estados`. O que muda na leitura:
+
+- Um acórdão do TST julga vários assuntos em sequência. Leia e anote **só o assunto do tema**; `[...]` marca os trechos de outros assuntos que foram tirados. `resultadoDoAssunto` é o que o programa entendeu: se a ementa disser outra coisa, avise no fim.
+- `quem`: `"autor"` é quem trabalhou (ou o sindicato, ou a família) e `"reu"` é a empresa, o banco ou o poder público, sempre pelo recurso **do assunto do tema**. "Autor" de ação rescisória ou de mandado de segurança pode ser a empresa: olhe quem é.
+- O caminho costuma ser agravo, agravo de instrumento e recurso de revista. O provimento do agravo só abre a porta: o `lado` vem do que foi decidido por último.
+- Recurso barrado por motivo processual (falta de transcrição, reexame de provas, "transcendência não reconhecida") é `neutro`, a não ser que a ementa diga o que ficou valendo e por quê.
+- Vale mais, nesta ordem: decisão do STF com repercussão geral, tema de recurso repetitivo do TST, decisão da SDI-1 ou do Pleno, decisão de turma. Se as turmas decidem diferente, isso é um ponto do resumo, com os dois lados citados e o nome das turmas.
+- Em 2025 o TST cancelou muitas súmulas, ou itens delas, por causa da reforma trabalhista (Lei 13.467/2017). Antes de escrever, leia os textos oficiais do tema: `node --no-warnings indexador/oficial.mjs <slug>`. Acórdão que aplica súmula cancelada, ou que trata de contrato anterior à reforma, precisa dessa ressalva no resumo.
+- Diga sempre para qual período vale a regra, quando a ementa separar antes e depois de 11/11/2017.
+- Fale em "trabalhador", "empresa", "poder público". Explique em poucas palavras o que for técnico ("agravo", "recurso de revista" quase nunca precisam aparecer).
+
 ## Lei nova
 
 Quando uma lei recente muda a resposta do tema, ponha a lei no campo `leis` do tema, em `temas/temas.json`. Ele vira o aviso "A lei mudou em ..." no alto do resumo:
