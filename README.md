@@ -48,12 +48,22 @@ npm run teste
 
 ## Licença e fontes
 
-O código usa a [licença MIT](LICENSE). Os textos das decisões são públicos e pertencem às fontes:
+O projeto é aberto para ler, usar sem fins comerciais e contribuir. **Não pode ser vendido nem entrar em um serviço pago.**
+
+- **Código:** [PolyForm Noncommercial 1.0.0](LICENSE).
+- **Resumos e temas** (pasta `temas/`): [CC BY-NC-SA 4.0](LICENSE-RESUMOS).
+- **Usar o site no trabalho é livre**, mesmo para quem cobra por ele: pesquisar, copiar ementas e citar os resumos em peças, pareceres e aulas.
+- **Quer usar em um produto ou serviço pago?** Peça antes, por uma *issue*.
+
+As versões publicadas até 26/12/2026 saíram com a licença MIT, que continua valendo para quem copiou aquelas versões.
+
+Os textos das decisões são públicos, não estão sob essas licenças e pertencem às fontes:
 
 - STJ: [Portal de Dados Abertos](https://dadosabertos.web.stj.jus.br/), licença CC-BY.
 - TJSC: [pesquisa pública de jurisprudência](https://busca.tjsc.jus.br/jurisprudencia/).
 - STF: [pesquisa pública de jurisprudência](https://jurisprudencia.stf.jus.br/pages/search).
 - TJDFT: [pesquisa pública de jurisprudência](https://jurisdf.tjdft.jus.br/).
+- TJPR: [pesquisa pública de jurisprudência](https://portal.tjpr.jus.br/jurisprudencia/).
 - TST: [pesquisa pública de jurisprudência](https://jurisprudencia.tst.jus.br/).
 - TRF2 e TRF6: pesquisas públicas de jurisprudência do eproc de cada tribunal.
 - Teses e súmulas vinculantes do STF: [Banco Nacional de Precedentes](https://pangeabnp.pdpj.jus.br/), do CNJ.

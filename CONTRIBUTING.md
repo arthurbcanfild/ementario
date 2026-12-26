@@ -54,4 +54,8 @@ As pesquisas prontas ficam em `temas/temas.json`; as notas e o resumo, em `temas
 node indexador/conferir_notas.mjs furto-insignificancia
 ```
 
-Ao contribuir, você concorda que o seu código fique sob a [licença MIT](LICENSE).
+## Licença
+
+O projeto é aberto, mas não pode ser vendido: o código usa a [PolyForm Noncommercial 1.0.0](LICENSE) e os resumos, a [CC BY-NC-SA 4.0](LICENSE-RESUMOS).
+
+Ao contribuir, você concorda que a sua contribuição saia com essas licenças e que quem mantém o projeto possa mudá-las ou autorizar outros usos no futuro. A autoria do que você fez continua sua.
