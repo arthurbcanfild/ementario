@@ -34,7 +34,6 @@ Mudanças pequenas e separadas são mais fáceis de revisar. Se mexer em uma reg
 
 ## Regras que não mudam
 
-1. **Coletar com respeito.** Um pedido por vez, com pausa, e parar quando o site pedir. Tribunal que não deu para coletar vai para `indexador/pendentes.json`, com o motivo.
 2. **Sem chute.** Se a regra não reconhece o resultado, a matéria ou quem recorreu, o site mostra "não identificado".
 3. **Privacidade.** Nomes de partes são ocultados antes de gravar. Processo em segredo de justiça não entra. Nada de senha, chave ou dado bruto no repositório.
 4. **Nunca mostrar dado de teste como se fosse real.**
