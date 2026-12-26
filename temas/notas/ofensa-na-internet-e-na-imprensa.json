@@ -296,14 +296,28 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 487,
-  "placar": {
-   "negou": 315,
-   "em_parte": 74,
-   "nao_conheceu": 16,
-   "aceitou": 57,
-   "outro": 22,
-   "nao_identificado": 3
+  "tribunais": {
+   "STJ": {
+    "total": 150,
+    "placar": {
+     "negou": 100,
+     "em_parte": 16,
+     "nao_conheceu": 11,
+     "aceitou": 20,
+     "outro": 3
+    }
+   },
+   "TJSC": {
+    "total": 337,
+    "placar": {
+     "negou": 215,
+     "em_parte": 58,
+     "aceitou": 37,
+     "nao_conheceu": 5,
+     "outro": 19,
+     "nao_identificado": 3
+    }
+   }
   },
   "precedentes": {
    "Tema 533 do STF (repercussão geral)": "com tese",

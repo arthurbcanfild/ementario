@@ -440,14 +440,28 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 742,
-  "placar": {
-   "negou": 462,
-   "aceitou": 73,
-   "nao_identificado": 4,
-   "nao_conheceu": 54,
-   "em_parte": 123,
-   "outro": 26
+  "tribunais": {
+   "STJ": {
+    "total": 514,
+    "placar": {
+     "negou": 327,
+     "aceitou": 42,
+     "nao_conheceu": 50,
+     "em_parte": 90,
+     "outro": 5
+    }
+   },
+   "TJSC": {
+    "total": 228,
+    "placar": {
+     "aceitou": 31,
+     "negou": 135,
+     "nao_identificado": 4,
+     "em_parte": 33,
+     "outro": 21,
+     "nao_conheceu": 4
+    }
+   }
   },
   "precedentes": {
    "Tema 381 do STF (repercussão geral)": "sem tese",

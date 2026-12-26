@@ -338,14 +338,28 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 1365,
-  "placar": {
-   "outro": 23,
-   "negou": 895,
-   "aceitou": 272,
-   "nao_conheceu": 56,
-   "em_parte": 116,
-   "nao_identificado": 3
+  "tribunais": {
+   "STJ": {
+    "total": 396,
+    "placar": {
+     "outro": 21,
+     "negou": 314,
+     "aceitou": 23,
+     "nao_conheceu": 27,
+     "em_parte": 11
+    }
+   },
+   "TJSC": {
+    "total": 969,
+    "placar": {
+     "negou": 581,
+     "aceitou": 249,
+     "em_parte": 105,
+     "nao_conheceu": 29,
+     "outro": 2,
+     "nao_identificado": 3
+    }
+   }
   },
   "precedentes": {
    "Súmula 341": "vigente",

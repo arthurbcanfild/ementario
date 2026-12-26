@@ -458,14 +458,29 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 9448,
-  "placar": {
-   "negou": 8970,
-   "aceitou": 238,
-   "nao_identificado": 37,
-   "em_parte": 60,
-   "nao_conheceu": 120,
-   "outro": 23
+  "tribunais": {
+   "TJSC": {
+    "total": 1788,
+    "placar": {
+     "negou": 1577,
+     "aceitou": 141,
+     "nao_identificado": 29,
+     "em_parte": 21,
+     "outro": 9,
+     "nao_conheceu": 11
+    }
+   },
+   "STJ": {
+    "total": 7660,
+    "placar": {
+     "negou": 7393,
+     "aceitou": 97,
+     "nao_conheceu": 109,
+     "nao_identificado": 8,
+     "em_parte": 39,
+     "outro": 14
+    }
+   }
   },
   "precedentes": {
    "Súmula 676": "vigente",

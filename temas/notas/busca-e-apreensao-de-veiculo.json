@@ -296,14 +296,28 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 3775,
-  "placar": {
-   "negou": 1814,
-   "aceitou": 938,
-   "em_parte": 616,
-   "nao_conheceu": 139,
-   "outro": 208,
-   "nao_identificado": 60
+  "tribunais": {
+   "STJ": {
+    "total": 338,
+    "placar": {
+     "negou": 201,
+     "aceitou": 69,
+     "em_parte": 24,
+     "nao_conheceu": 42,
+     "outro": 2
+    }
+   },
+   "TJSC": {
+    "total": 3437,
+    "placar": {
+     "em_parte": 592,
+     "negou": 1613,
+     "aceitou": 869,
+     "nao_conheceu": 97,
+     "outro": 206,
+     "nao_identificado": 60
+    }
+   }
   },
   "precedentes": {
    "Súmula 72": "vigente",

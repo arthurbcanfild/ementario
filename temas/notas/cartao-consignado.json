@@ -296,14 +296,28 @@
  },
  "retrato": {
   "ate": "2026-11-17",
-  "total": 30044,
-  "placar": {
-   "outro": 2350,
-   "negou": 16233,
-   "nao_conheceu": 309,
-   "aceitou": 4947,
-   "em_parte": 6069,
-   "nao_identificado": 136
+  "tribunais": {
+   "STJ": {
+    "total": 67,
+    "placar": {
+     "outro": 5,
+     "negou": 37,
+     "nao_conheceu": 21,
+     "aceitou": 2,
+     "em_parte": 2
+    }
+   },
+   "TJSC": {
+    "total": 29977,
+    "placar": {
+     "em_parte": 6067,
+     "negou": 16196,
+     "aceitou": 4945,
+     "nao_conheceu": 288,
+     "outro": 2345,
+     "nao_identificado": 136
+    }
+   }
   },
   "precedentes": {
    "Súmula 297": "vigente",

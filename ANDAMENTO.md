@@ -191,6 +191,6 @@ Em `temas/temas.json`, `"tribunais": ["STJ", "TRF"]` diz quem entra; sem o campo
 - Levar os TRFs aos outros temas previdenciários e tributários; estados na comparação, com o tribunal da pessoa primeiro.
 
 ## Próximo passo
-1. **TJSC depois de outubro de 2025 (`TJSC-novo`)**: quando a coleta terminar, publicar no `jurisprudencia-dados-4` e republicar o site. O passo `indexador/mudar.mjs` da coleta semanal aponta a pesquisa para lá sozinho, se a parte já estiver no ar com pelo menos 97% dos acórdãos. Depois, atualizar o aviso do TJSC em `indexador/tribunais.json` e tirar a linha de `indexador/pendentes.json`.
+1. **TJSC depois de outubro de 2025 (`TJSC-novo`)**: 161.272 acórdãos de 24/02 a 18/12/2026 no `jurisprudencia-dados-4`; a coleta segue de trás para a frente até 09/10/2025. As duas partes juntas passam de 1 GB, então o passo `indexador/mudar.mjs` da coleta semanal aponta a pesquisa para lá. Quando a coleta terminar: publicar de novo o `jurisprudencia-dados-4`, depois o site, acertar as datas no aviso do TJSC em `indexador/tribunais.json` e tirar a linha de `indexador/pendentes.json`.
 2. **TRF4**: publicar no `jurisprudencia-dados-2`. São cerca de 160 mil acórdãos por ano; se passar de 1 GB, dividir por ano e criar mais um repositório.
 3. Mudou regra em `coleta/regras.py`: publicar de novo os repositórios de dados, além do site.

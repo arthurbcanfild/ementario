@@ -392,14 +392,29 @@
  },
  "retrato": {
   "ate": "2026-11-17",
-  "total": 150,
-  "placar": {
-   "aceitou": 33,
-   "negou": 77,
-   "outro": 12,
-   "nao_conheceu": 19,
-   "em_parte": 6,
-   "nao_identificado": 3
+  "tribunais": {
+   "STJ": {
+    "total": 98,
+    "placar": {
+     "aceitou": 28,
+     "negou": 38,
+     "outro": 11,
+     "nao_conheceu": 17,
+     "em_parte": 2,
+     "nao_identificado": 2
+    }
+   },
+   "TJSC": {
+    "total": 52,
+    "placar": {
+     "negou": 39,
+     "aceitou": 5,
+     "em_parte": 4,
+     "nao_identificado": 1,
+     "nao_conheceu": 2,
+     "outro": 1
+    }
+   }
   },
   "precedentes": {
    "Súmula 594": "vigente",

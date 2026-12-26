@@ -296,14 +296,29 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 854,
-  "placar": {
-   "negou": 499,
-   "em_parte": 118,
-   "aceitou": 160,
-   "outro": 31,
-   "nao_conheceu": 32,
-   "nao_identificado": 14
+  "tribunais": {
+   "STJ": {
+    "total": 496,
+    "placar": {
+     "negou": 338,
+     "em_parte": 43,
+     "aceitou": 73,
+     "outro": 13,
+     "nao_conheceu": 27,
+     "nao_identificado": 2
+    }
+   },
+   "TJSC": {
+    "total": 358,
+    "placar": {
+     "negou": 161,
+     "aceitou": 87,
+     "nao_identificado": 12,
+     "nao_conheceu": 5,
+     "em_parte": 75,
+     "outro": 18
+    }
+   }
   },
   "precedentes": {
    "Súmula 480": "vigente",

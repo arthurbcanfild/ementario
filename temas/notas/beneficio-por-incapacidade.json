@@ -295,14 +295,28 @@
  },
  "retrato": {
   "ate": "2026-11-19",
-  "total": 821,
-  "placar": {
-   "aceitou": 218,
-   "em_parte": 141,
-   "negou": 370,
-   "outro": 44,
-   "nao_conheceu": 14,
-   "nao_identificado": 34
+  "tribunais": {
+   "STJ": {
+    "total": 30,
+    "placar": {
+     "aceitou": 4,
+     "negou": 20,
+     "nao_conheceu": 3,
+     "nao_identificado": 2,
+     "outro": 1
+    }
+   },
+   "TJSC": {
+    "total": 791,
+    "placar": {
+     "aceitou": 214,
+     "em_parte": 141,
+     "negou": 350,
+     "outro": 43,
+     "nao_conheceu": 11,
+     "nao_identificado": 32
+    }
+   }
   },
   "precedentes": {
    "Tema 1125 do STF (repercussão geral)": "com tese",

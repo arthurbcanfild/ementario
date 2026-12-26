@@ -308,14 +308,28 @@
  },
  "retrato": {
   "ate": "2026-11-19",
-  "total": 1160,
-  "placar": {
-   "negou": 490,
-   "aceitou": 199,
-   "em_parte": 230,
-   "nao_conheceu": 22,
-   "nao_identificado": 77,
-   "outro": 142
+  "tribunais": {
+   "STJ": {
+    "total": 174,
+    "placar": {
+     "negou": 122,
+     "aceitou": 13,
+     "em_parte": 17,
+     "nao_conheceu": 10,
+     "outro": 12
+    }
+   },
+   "TJSC": {
+    "total": 986,
+    "placar": {
+     "negou": 368,
+     "aceitou": 186,
+     "em_parte": 213,
+     "nao_identificado": 77,
+     "outro": 130,
+     "nao_conheceu": 12
+    }
+   }
   },
   "precedentes": {
    "Súmula 69": "vigente",

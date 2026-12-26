@@ -296,14 +296,28 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 2042,
-  "placar": {
-   "nao_conheceu": 65,
-   "negou": 1383,
-   "aceitou": 386,
-   "nao_identificado": 42,
-   "em_parte": 99,
-   "outro": 67
+  "tribunais": {
+   "STJ": {
+    "total": 366,
+    "placar": {
+     "nao_conheceu": 55,
+     "negou": 267,
+     "aceitou": 27,
+     "em_parte": 12,
+     "outro": 5
+    }
+   },
+   "TJSC": {
+    "total": 1676,
+    "placar": {
+     "negou": 1116,
+     "nao_identificado": 42,
+     "aceitou": 359,
+     "em_parte": 87,
+     "outro": 62,
+     "nao_conheceu": 10
+    }
+   }
   },
   "precedentes": {
    "Tema 815 do STF (repercussão geral)": "com tese",

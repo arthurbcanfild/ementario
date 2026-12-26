@@ -296,14 +296,26 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 462,
-  "placar": {
-   "outro": 20,
-   "negou": 377,
-   "nao_conheceu": 2,
-   "aceitou": 38,
-   "nao_identificado": 10,
-   "em_parte": 15
+  "tribunais": {
+   "STJ": {
+    "total": 49,
+    "placar": {
+     "outro": 2,
+     "negou": 42,
+     "nao_conheceu": 2,
+     "aceitou": 3
+    }
+   },
+   "TJSC": {
+    "total": 413,
+    "placar": {
+     "negou": 335,
+     "outro": 18,
+     "aceitou": 35,
+     "nao_identificado": 10,
+     "em_parte": 15
+    }
+   }
   },
   "precedentes": {
    "Tema 796 do STF (repercussão geral)": "com tese",

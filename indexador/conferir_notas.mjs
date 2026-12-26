@@ -14,7 +14,7 @@ const QUEM = [null, "defesa", "mp", "autor", "reu"], LADO = ["favor", "contra", 
 const CITA = /\[([A-Z0-9]+-[\w-]+)\]/g, FORA = /\b(?:AgRg|AgInt|AREsp|REsp|RHC|HC|EDcl|EREsp|RE|ARE|RMS)\b[^.;]{0,20}\d/;
 const b = new Buscador(fonteLocal(PUB)), cob = await b.cobertura(); let ruim = 0;
 for (const slug of process.argv.slice(2)) {
-  const tema = temas.find((t) => t.slug === slug), arq = path.join("temas/notas", `${slug}.json`), n = JSON.parse(fs.readFileSync(arq)), erros = [], { docs } = await acharTema(b, tema), { partes, faltou } = await partesDeFora(cob, tema), porId = new Map([...docs, ...partes.flatMap((p) => p.docs)].map((d) => [d.uid, d]));
+  const tema = temas.find((t) => t.slug === slug), arq = path.join("temas/notas", `${slug}.json`), n = JSON.parse(fs.readFileSync(arq)), erros = [], { docs } = await acharTema(b, tema, n.notas), { partes, faltou } = await partesDeFora(cob, tema), porId = new Map([...docs, ...partes.flatMap((p) => p.docs)].map((d) => [d.uid, d]));
   // tribunal guardado em outro repositório que ainda não publicou este tema: as notas dele esperam, não reprovam
   const espera = new Set(faltou), adiar = (uid) => espera.has(uid.split("-")[0]) && !porId.has(uid); let adiadas = 0;
   const oficial = (s, onde, ementas = []) => { for (const m of s.matchAll(/(Súmula|Tema)(?:\s+(?:repetitivo|vinculante|n\.?º?))?\s+([\d.]+\d)/gi)) if (!(m[1].toLowerCase() === "tema" ? [...(tema.temas ?? []), ...(tema.stf?.RG ?? [])] : [...(tema.sumulas ?? []), ...(tema.stf?.SV ?? [])]).includes(+m[2].replace(".", "")) && !ementas.some((e) => e.replaceAll(".", "").includes(m[2].replace(".", "")))) erros.push(`${onde}: ${m[0]} não está na lista oficial do tema nem na ementa`); if (FORA.test(s.replace(CITA, ""))) erros.push(`${onde}: cita processo pelo número`); };
@@ -55,7 +55,9 @@ for (const slug of process.argv.slice(2)) {
   oficial(R.frase, "frase"); for (const l of ["favor", "contra"]) for (const id of R[l]) if (n.notas[id]?.lado !== l) erros.push(`${id}: listado como ${l}, mas a nota diz ${n.notas[id]?.lado}`);
   if (erros.length) { ruim++; console.log(`${slug}: ${erros.length} problema(s)\n  ` + erros.join("\n  ")); }
   else {
-    n.retrato = retrato(docs, tema, prec); fs.writeFileSync(arq, JSON.stringify(n, null, 1));
+    // sem a parte de algum tribunal, o retrato antigo dele continua valendo
+    const novo = retrato(docs, tema, prec, partes); for (const [t, v] of Object.entries(n.retrato?.tribunais ?? {})) novo.tribunais[t] ??= v;
+    n.retrato = novo; fs.writeFileSync(arq, JSON.stringify(n, null, 1));
     const c = Object.values(n.notas).reduce((o, x) => ((o[x.lado]++), o), { favor: 0, contra: 0, neutro: 0 });
     console.log(`${slug}: ok, ${Object.keys(n.notas).length} notas ${JSON.stringify(c)}; regra de quem recorreu: respondeu ${disse} de ${comparou}, acertou ${certo}${adiadas ? `; ${adiadas} notas ainda sem conferir, de ${faltou.join(" e ")}` : ""}`);
   }

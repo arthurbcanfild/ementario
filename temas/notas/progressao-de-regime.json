@@ -296,14 +296,28 @@
  },
  "retrato": {
   "ate": "2026-11-19",
-  "total": 1639,
-  "placar": {
-   "nao_conheceu": 51,
-   "aceitou": 342,
-   "negou": 1094,
-   "em_parte": 124,
-   "outro": 23,
-   "nao_identificado": 5
+  "tribunais": {
+   "STJ": {
+    "total": 609,
+    "placar": {
+     "nao_conheceu": 21,
+     "aceitou": 22,
+     "negou": 556,
+     "outro": 6,
+     "em_parte": 4
+    }
+   },
+   "TJSC": {
+    "total": 1030,
+    "placar": {
+     "negou": 538,
+     "aceitou": 320,
+     "em_parte": 120,
+     "outro": 17,
+     "nao_conheceu": 30,
+     "nao_identificado": 5
+    }
+   }
   },
   "precedentes": {
    "Tema 1408 do STF (repercussão geral)": "sem tese",

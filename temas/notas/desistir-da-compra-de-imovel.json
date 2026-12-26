@@ -296,14 +296,29 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 947,
-  "placar": {
-   "negou": 544,
-   "nao_conheceu": 49,
-   "em_parte": 189,
-   "outro": 67,
-   "aceitou": 91,
-   "nao_identificado": 7
+  "tribunais": {
+   "STJ": {
+    "total": 601,
+    "placar": {
+     "negou": 398,
+     "nao_conheceu": 46,
+     "em_parte": 71,
+     "outro": 12,
+     "aceitou": 72,
+     "nao_identificado": 2
+    }
+   },
+   "TJSC": {
+    "total": 346,
+    "placar": {
+     "negou": 146,
+     "em_parte": 118,
+     "outro": 55,
+     "nao_identificado": 5,
+     "aceitou": 19,
+     "nao_conheceu": 3
+    }
+   }
   },
   "precedentes": {
    "Súmula 543": "vigente",

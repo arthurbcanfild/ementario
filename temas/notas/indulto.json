@@ -296,14 +296,28 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 3321,
-  "placar": {
-   "negou": 2352,
-   "aceitou": 432,
-   "nao_conheceu": 132,
-   "em_parte": 342,
-   "outro": 34,
-   "nao_identificado": 29
+  "tribunais": {
+   "STJ": {
+    "total": 691,
+    "placar": {
+     "negou": 604,
+     "aceitou": 43,
+     "nao_conheceu": 24,
+     "em_parte": 4,
+     "outro": 16
+    }
+   },
+   "TJSC": {
+    "total": 2630,
+    "placar": {
+     "negou": 1748,
+     "aceitou": 389,
+     "em_parte": 338,
+     "nao_conheceu": 108,
+     "outro": 18,
+     "nao_identificado": 29
+    }
+   }
   },
   "precedentes": {
    "Tema 1267 do STF (repercussão geral)": "com tese",

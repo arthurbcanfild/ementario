@@ -482,14 +482,29 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 669,
-  "placar": {
-   "negou": 443,
-   "em_parte": 77,
-   "aceitou": 74,
-   "outro": 27,
-   "nao_conheceu": 39,
-   "nao_identificado": 9
+  "tribunais": {
+   "STJ": {
+    "total": 323,
+    "placar": {
+     "negou": 233,
+     "em_parte": 20,
+     "aceitou": 27,
+     "outro": 8,
+     "nao_conheceu": 33,
+     "nao_identificado": 2
+    }
+   },
+   "TJSC": {
+    "total": 346,
+    "placar": {
+     "negou": 210,
+     "em_parte": 57,
+     "aceitou": 47,
+     "outro": 19,
+     "nao_conheceu": 6,
+     "nao_identificado": 7
+    }
+   }
   },
   "precedentes": {
    "Tema 529 do STF (repercussão geral)": "com tese",

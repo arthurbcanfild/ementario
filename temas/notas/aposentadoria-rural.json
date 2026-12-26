@@ -348,14 +348,28 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 283,
-  "placar": {
-   "negou": 200,
-   "em_parte": 17,
-   "outro": 9,
-   "nao_conheceu": 29,
-   "aceitou": 25,
-   "nao_identificado": 3
+  "tribunais": {
+   "STJ": {
+    "total": 186,
+    "placar": {
+     "negou": 145,
+     "em_parte": 2,
+     "outro": 7,
+     "nao_conheceu": 27,
+     "aceitou": 5
+    }
+   },
+   "TJSC": {
+    "total": 97,
+    "placar": {
+     "negou": 55,
+     "em_parte": 15,
+     "outro": 2,
+     "aceitou": 20,
+     "nao_identificado": 3,
+     "nao_conheceu": 2
+    }
+   }
   },
   "precedentes": {
    "Tema 350 do STF (repercussão geral)": "com tese",

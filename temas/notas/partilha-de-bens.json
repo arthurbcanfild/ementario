@@ -440,14 +440,29 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 911,
-  "placar": {
-   "negou": 565,
-   "em_parte": 133,
-   "aceitou": 105,
-   "nao_conheceu": 56,
-   "outro": 43,
-   "nao_identificado": 9
+  "tribunais": {
+   "STJ": {
+    "total": 464,
+    "placar": {
+     "negou": 309,
+     "em_parte": 36,
+     "aceitou": 55,
+     "nao_conheceu": 49,
+     "outro": 12,
+     "nao_identificado": 3
+    }
+   },
+   "TJSC": {
+    "total": 447,
+    "placar": {
+     "negou": 256,
+     "aceitou": 50,
+     "em_parte": 97,
+     "outro": 31,
+     "nao_identificado": 6,
+     "nao_conheceu": 7
+    }
+   }
   },
   "precedentes": {
    "Tema 1236 do STF (repercussão geral)": "com tese",

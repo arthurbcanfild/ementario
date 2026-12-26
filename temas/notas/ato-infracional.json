@@ -386,14 +386,28 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 573,
-  "placar": {
-   "nao_conheceu": 22,
-   "negou": 453,
-   "aceitou": 43,
-   "em_parte": 39,
-   "nao_identificado": 8,
-   "outro": 8
+  "tribunais": {
+   "STJ": {
+    "total": 317,
+    "placar": {
+     "nao_conheceu": 20,
+     "negou": 283,
+     "aceitou": 10,
+     "outro": 2,
+     "em_parte": 2
+    }
+   },
+   "TJSC": {
+    "total": 256,
+    "placar": {
+     "em_parte": 37,
+     "aceitou": 33,
+     "negou": 170,
+     "nao_identificado": 8,
+     "outro": 6,
+     "nao_conheceu": 2
+    }
+   }
   },
   "precedentes": {
    "Súmula 108": "vigente",

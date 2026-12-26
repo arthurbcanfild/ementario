@@ -350,14 +350,28 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 371,
-  "placar": {
-   "negou": 257,
-   "em_parte": 22,
-   "aceitou": 53,
-   "outro": 21,
-   "nao_conheceu": 14,
-   "nao_identificado": 4
+  "tribunais": {
+   "STJ": {
+    "total": 156,
+    "placar": {
+     "negou": 118,
+     "em_parte": 4,
+     "aceitou": 16,
+     "outro": 6,
+     "nao_conheceu": 12
+    }
+   },
+   "TJSC": {
+    "total": 215,
+    "placar": {
+     "negou": 139,
+     "em_parte": 18,
+     "aceitou": 37,
+     "outro": 15,
+     "nao_conheceu": 2,
+     "nao_identificado": 4
+    }
+   }
   },
   "precedentes": {
    "Tema 526 do STF (repercussão geral)": "com tese",

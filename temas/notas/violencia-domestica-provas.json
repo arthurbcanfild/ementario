@@ -372,14 +372,29 @@
  },
  "retrato": {
   "ate": "2026-11-19",
-  "total": 950,
-  "placar": {
-   "negou": 657,
-   "nao_conheceu": 18,
-   "aceitou": 53,
-   "em_parte": 204,
-   "outro": 15,
-   "nao_identificado": 3
+  "tribunais": {
+   "STJ": {
+    "total": 377,
+    "placar": {
+     "negou": 325,
+     "nao_conheceu": 17,
+     "aceitou": 20,
+     "em_parte": 7,
+     "outro": 7,
+     "nao_identificado": 1
+    }
+   },
+   "TJSC": {
+    "total": 573,
+    "placar": {
+     "negou": 332,
+     "aceitou": 33,
+     "em_parte": 197,
+     "outro": 8,
+     "nao_identificado": 2,
+     "nao_conheceu": 1
+    }
+   }
   },
   "precedentes": {
    "Tema 1370 do STF (repercussão geral)": "com tese",

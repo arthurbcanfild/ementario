@@ -293,14 +293,28 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 2301,
-  "placar": {
-   "negou": 1548,
-   "nao_conheceu": 110,
-   "em_parte": 195,
-   "aceitou": 349,
-   "outro": 61,
-   "nao_identificado": 38
+  "tribunais": {
+   "STJ": {
+    "total": 705,
+    "placar": {
+     "negou": 636,
+     "nao_conheceu": 40,
+     "aceitou": 19,
+     "outro": 7,
+     "em_parte": 3
+    }
+   },
+   "TJSC": {
+    "total": 1596,
+    "placar": {
+     "negou": 912,
+     "em_parte": 192,
+     "aceitou": 330,
+     "nao_conheceu": 70,
+     "nao_identificado": 38,
+     "outro": 54
+    }
+   }
   },
   "precedentes": {
    "Tema 477 do STF (repercussão geral)": "com tese",

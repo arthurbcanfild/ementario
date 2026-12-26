@@ -266,13 +266,23 @@
  },
  "retrato": {
   "ate": "2026-10-27",
-  "total": 35,
-  "placar": {
-   "negou": 19,
-   "outro": 4,
-   "em_parte": 3,
-   "aceitou": 5,
-   "nao_conheceu": 4
+  "tribunais": {
+   "STJ": {
+    "total": 19,
+    "placar": {
+     "negou": 11,
+     "outro": 4,
+     "nao_conheceu": 4
+    }
+   },
+   "TJSC": {
+    "total": 16,
+    "placar": {
+     "em_parte": 3,
+     "aceitou": 5,
+     "negou": 8
+    }
+   }
   },
   "precedentes": {
    "Súmula 596": "vigente",

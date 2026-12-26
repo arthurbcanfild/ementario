@@ -294,14 +294,28 @@
  },
  "retrato": {
   "ate": "2026-11-17",
-  "total": 543,
-  "placar": {
-   "negou": 358,
-   "outro": 32,
-   "em_parte": 70,
-   "aceitou": 66,
-   "nao_conheceu": 4,
-   "nao_identificado": 13
+  "tribunais": {
+   "STJ": {
+    "total": 119,
+    "placar": {
+     "negou": 86,
+     "outro": 2,
+     "em_parte": 17,
+     "aceitou": 11,
+     "nao_conheceu": 3
+    }
+   },
+   "TJSC": {
+    "total": 424,
+    "placar": {
+     "aceitou": 55,
+     "negou": 272,
+     "outro": 30,
+     "em_parte": 53,
+     "nao_identificado": 13,
+     "nao_conheceu": 1
+    }
+   }
   },
   "precedentes": {
    "Tema 999 do STF (repercussão geral)": "com tese",

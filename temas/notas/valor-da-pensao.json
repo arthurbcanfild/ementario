@@ -386,13 +386,27 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 445,
-  "placar": {
-   "aceitou": 31,
-   "negou": 269,
-   "nao_conheceu": 20,
-   "em_parte": 111,
-   "outro": 14
+  "tribunais": {
+   "STJ": {
+    "total": 120,
+    "placar": {
+     "aceitou": 5,
+     "negou": 84,
+     "nao_conheceu": 17,
+     "em_parte": 9,
+     "outro": 5
+    }
+   },
+   "TJSC": {
+    "total": 325,
+    "placar": {
+     "negou": 185,
+     "aceitou": 26,
+     "em_parte": 102,
+     "outro": 9,
+     "nao_conheceu": 3
+    }
+   }
   },
   "precedentes": {
    "Tema 821 do STF (repercussão geral)": "com tese",

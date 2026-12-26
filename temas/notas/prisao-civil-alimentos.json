@@ -440,14 +440,29 @@
  },
  "retrato": {
   "ate": "2026-11-17",
-  "total": 378,
-  "placar": {
-   "aceitou": 86,
-   "nao_conheceu": 53,
-   "negou": 199,
-   "em_parte": 19,
-   "outro": 19,
-   "nao_identificado": 2
+  "tribunais": {
+   "STJ": {
+    "total": 283,
+    "placar": {
+     "aceitou": 55,
+     "nao_conheceu": 51,
+     "negou": 150,
+     "em_parte": 9,
+     "outro": 17,
+     "nao_identificado": 1
+    }
+   },
+   "TJSC": {
+    "total": 95,
+    "placar": {
+     "negou": 49,
+     "aceitou": 31,
+     "nao_identificado": 1,
+     "outro": 2,
+     "em_parte": 10,
+     "nao_conheceu": 2
+    }
+   }
   },
   "precedentes": {
    "Súmula 309": "vigente"

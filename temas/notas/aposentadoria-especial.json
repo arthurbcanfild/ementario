@@ -350,14 +350,27 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 304,
-  "placar": {
-   "aceitou": 19,
-   "outro": 15,
-   "negou": 222,
-   "nao_conheceu": 34,
-   "nao_identificado": 2,
-   "em_parte": 12
+  "tribunais": {
+   "STJ": {
+    "total": 254,
+    "placar": {
+     "aceitou": 14,
+     "negou": 190,
+     "nao_conheceu": 34,
+     "outro": 8,
+     "em_parte": 8
+    }
+   },
+   "TJSC": {
+    "total": 50,
+    "placar": {
+     "outro": 7,
+     "negou": 32,
+     "aceitou": 5,
+     "nao_identificado": 2,
+     "em_parte": 4
+    }
+   }
   },
   "precedentes": {
    "Tema 555 do STF (repercussão geral)": "com tese",

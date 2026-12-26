@@ -435,12 +435,38 @@
  },
  "retrato": {
   "ate": "2026-11-19",
-  "total": 35,
-  "placar": {
-   "negou": 26,
-   "em_parte": 1,
-   "aceitou": 3,
-   "nao_conheceu": 5
+  "tribunais": {
+   "STJ": {
+    "total": 35,
+    "placar": {
+     "negou": 26,
+     "em_parte": 1,
+     "aceitou": 3,
+     "nao_conheceu": 5
+    }
+   },
+   "TRF2": {
+    "total": 2421,
+    "placar": {
+     "negou": 1272,
+     "aceitou": 561,
+     "nao_conheceu": 57,
+     "em_parte": 310,
+     "outro": 215,
+     "nao_identificado": 6
+    }
+   },
+   "TRF6": {
+    "total": 4154,
+    "placar": {
+     "aceitou": 719,
+     "em_parte": 354,
+     "negou": 2684,
+     "outro": 367,
+     "nao_identificado": 10,
+     "nao_conheceu": 20
+    }
+   }
   },
   "precedentes": {
    "Tema 27 do STF (repercussão geral)": "com tese",

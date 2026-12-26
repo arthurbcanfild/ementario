@@ -386,14 +386,28 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 294,
-  "placar": {
-   "negou": 177,
-   "nao_conheceu": 9,
-   "outro": 21,
-   "em_parte": 54,
-   "aceitou": 31,
-   "nao_identificado": 2
+  "tribunais": {
+   "STJ": {
+    "total": 73,
+    "placar": {
+     "negou": 44,
+     "nao_conheceu": 7,
+     "em_parte": 6,
+     "outro": 10,
+     "aceitou": 6
+    }
+   },
+   "TJSC": {
+    "total": 221,
+    "placar": {
+     "negou": 133,
+     "outro": 11,
+     "aceitou": 25,
+     "em_parte": 48,
+     "nao_identificado": 2,
+     "nao_conheceu": 2
+    }
+   }
   },
   "precedentes": {
    "Súmula 383": "vigente"

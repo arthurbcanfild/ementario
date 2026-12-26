@@ -295,14 +295,27 @@
  },
  "retrato": {
   "ate": "2026-11-17",
-  "total": 861,
-  "placar": {
-   "negou": 584,
-   "em_parte": 166,
-   "nao_conheceu": 21,
-   "aceitou": 62,
-   "outro": 18,
-   "nao_identificado": 10
+  "tribunais": {
+   "STJ": {
+    "total": 135,
+    "placar": {
+     "negou": 112,
+     "nao_conheceu": 12,
+     "aceitou": 8,
+     "outro": 3
+    }
+   },
+   "TJSC": {
+    "total": 726,
+    "placar": {
+     "negou": 472,
+     "em_parte": 166,
+     "aceitou": 54,
+     "outro": 15,
+     "nao_identificado": 10,
+     "nao_conheceu": 9
+    }
+   }
   },
   "precedentes": {
    "Súmula 664": "vigente",

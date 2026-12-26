@@ -293,14 +293,27 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 729,
-  "placar": {
-   "negou": 431,
-   "nao_conheceu": 37,
-   "aceitou": 64,
-   "em_parte": 135,
-   "nao_identificado": 11,
-   "outro": 51
+  "tribunais": {
+   "STJ": {
+    "total": 296,
+    "placar": {
+     "negou": 217,
+     "nao_conheceu": 37,
+     "aceitou": 24,
+     "em_parte": 17,
+     "outro": 1
+    }
+   },
+   "TJSC": {
+    "total": 433,
+    "placar": {
+     "negou": 214,
+     "em_parte": 118,
+     "aceitou": 40,
+     "nao_identificado": 11,
+     "outro": 50
+    }
+   }
   },
   "precedentes": {
    "Tema 1011 do STF (repercussão geral)": "com tese",

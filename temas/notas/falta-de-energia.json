@@ -338,14 +338,28 @@
  },
  "retrato": {
   "ate": "2026-11-19",
-  "total": 1582,
-  "placar": {
-   "em_parte": 201,
-   "negou": 1020,
-   "aceitou": 267,
-   "nao_conheceu": 17,
-   "outro": 59,
-   "nao_identificado": 18
+  "tribunais": {
+   "TJSC": {
+    "total": 1481,
+    "placar": {
+     "em_parte": 197,
+     "negou": 935,
+     "aceitou": 265,
+     "outro": 57,
+     "nao_conheceu": 9,
+     "nao_identificado": 18
+    }
+   },
+   "STJ": {
+    "total": 101,
+    "placar": {
+     "nao_conheceu": 8,
+     "em_parte": 4,
+     "negou": 85,
+     "outro": 2,
+     "aceitou": 2
+    }
+   }
   },
   "precedentes": {
    "Tema 428": "com tese (2010-09-22)",

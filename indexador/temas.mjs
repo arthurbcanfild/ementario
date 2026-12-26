@@ -36,7 +36,16 @@ export async function partesDeFora(cob, tema, pegar = fetch) {
   return { partes, faltou: [...new Set(faltou)] };
 }
 
-export async function acharTema(b, tema) {
+// o peso das palavras muda quando a base cresce, e um acórdão já lido pode cair logo abaixo do corte da busca:
+// o que falta é procurado pelo trecho citado dele. Continua valendo o filtro do tema, logo abaixo.
+async function acharLidos(b, tema, notas, tribunais, achados) {
+  for (const [uid, x] of Object.entries(notas ?? {})) {
+    if (achados.has(uid) || !tribunais.includes(uid.split("-")[0]) || !x.trecho) continue;
+    const r = await b.buscar(x.trecho.toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim(), { tribunais: [uid.split("-")[0]], filtros: tema.filtros ?? {} });
+    const d = (await r.pagina(0, 100)).find((y) => y.uid === uid); if (d) achados.set(uid, { d, pos: 1e6 + achados.size });
+  }
+}
+export async function acharTema(b, tema, notas) {
   // "tambem" traz outras formas de pedir o mesmo assunto; vale a melhor posição de cada acórdão
   const achados = new Map(), cob = await b.cobertura(); let consulta;
   const tribunais = doTema(tema, cob.tribunais.filter((x) => !deFora(x).length).map((x) => x.sigla));
@@ -46,6 +55,7 @@ export async function acharTema(b, tema) {
     if (r.ampliada) { console.log(`  ${tema.slug}: "${q}" só achou por aproximação; não usada`); continue; }
     for (let i = 0; i < r.total; i += 400) (await r.pagina(i, 400)).forEach((d, j) => { const a = achados.get(d.uid); if (!a) achados.set(d.uid, { d, pos: i + j }); else a.pos = Math.min(a.pos, i + j); });
   }
+  await acharLidos(b, tema, notas, tribunais, achados);
   const todos = [...achados.values()].sort((a, c) => a.pos - c.pos || (a.d.uid < c.d.uid ? -1 : 1)).map((x) => x.d);
   const noTitulo = re(tema.noTitulo), noTexto = re(tema.noTexto), fora = re(tema.foraDoTitulo), recortes = tema.recortes.map((x) => re(x.regra));
   const vistos = new Set(), docs = [];
@@ -96,17 +106,23 @@ export function vigiados(tema, prec) {
   for (const x of prec.temas) if (x.tipo === "Tema" && (v.test(limpo(`${x.questao} ${x.tese}`)) || tema.temas?.includes(x.numero))) r[`Tema ${x.numero}`] = x.tese ? `com tese (${x.julgado})` : "sem tese";
   return r;
 }
-export function retrato(docs, tema, prec) {
-  const placar = {}; for (const d of docs) placar[d.resultado] = (placar[d.resultado] ?? 0) + 1;
-  return { ate: docs.reduce((m, d) => (d.julgado > m ? d.julgado : m), ""), total: docs.length, placar, precedentes: vigiados(tema, prec) };
+export function retrato(docs, tema, prec, partes = []) {
+  const tribunais = {}, soma = (t, r, n) => { const x = (tribunais[t] ??= { total: 0, placar: {} }); x.total += n; x.placar[r] = (x.placar[r] ?? 0) + n; };
+  for (const d of docs) soma(d.tribunal, d.resultado, 1);
+  for (const p of partes) for (const [t, , , r, , , n] of p.linhas) soma(t, r, n);
+  return { ate: docs.reduce((m, d) => (d.julgado > m ? d.julgado : m), ""), tribunais, precedentes: vigiados(tema, prec) };
 }
-// Um tema só é refeito se surgir súmula ou repetitivo, ou se o resultado mudar claramente.
-export function mudancas(antes, docs, tema, prec) {
+// Um tema só é refeito se surgir súmula ou repetitivo, ou se o resultado mudar claramente. Cada tribunal é comparado com ele
+// mesmo: se entram muitos acórdãos do TJSC, que aceita mais recursos que o STJ, a média sobe sem que nada tenha mudado.
+export function mudancas(antes, docs, tema, prec, partes = []) {
   if (!antes) return [];
-  const m = [], agora = vigiados(tema, prec);
-  for (const [k, v] of Object.entries(agora)) if (antes.precedentes[k] !== v) m.push(`${/STF/.test(k) ? k : k + " do STJ"}: ${antes.precedentes[k] ? "situação alterada" : "novo"}`);
-  const novos = docs.filter((d) => d.julgado > antes.ate), taxa = (p, n) => ((p.aceitou ?? 0) + (p.em_parte ?? 0)) / n, pn = retrato(novos, tema, prec).placar;
-  if (novos.length >= 50) { const a = taxa(antes.placar, antes.total), n = taxa(pn, novos.length); if (Math.abs(n - a) >= 0.1) m.push(`recursos aceitos passaram de ${Math.round(a * 100)}% para ${Math.round(n * 100)}% nos ${novos.length} acórdãos mais novos`); }
+  const agora = retrato(docs, tema, prec, partes), m = [], aceitos = (p) => (p.aceitou ?? 0) + (p.em_parte ?? 0);
+  for (const [k, v] of Object.entries(agora.precedentes)) if (antes.precedentes[k] !== v) m.push(`${/STF/.test(k) ? k : k + " do STJ"}: ${antes.precedentes[k] ? "situação alterada" : "novo"}`);
+  for (const [t, a] of Object.entries(antes.tribunais ?? {})) {
+    const h = agora.tribunais[t]; if (!h || h.total - a.total < 50) continue;
+    const era = aceitos(a.placar) / a.total, novos = h.total - a.total, n = Math.min(1, Math.max(0, (aceitos(h.placar) - aceitos(a.placar)) / novos));
+    if (Math.abs(n - era) >= 0.1) m.push(`no ${t}, os recursos aceitos passaram de ${Math.round(era * 100)}% para ${Math.round(n * 100)}% nos ${novos} acórdãos que entraram depois`);
+  }
   return m;
 }
 
@@ -143,7 +159,7 @@ async function principal() {
   const notasDe = (tema) => { const arq = `temas/notas/${tema.slug}.json`; return fs.existsSync(arq) ? ler(arq) : null; };
   if (args[0] === "--ler") {
     fs.mkdirSync("dados/leitura", { recursive: true });
-    const tema = temas.find((t) => t.slug === args[1]), { docs } = await acharTema(b, tema);
+    const tema = temas.find((t) => t.slug === args[1]), { docs } = await acharTema(b, tema, notasDe(tema)?.notas);
     // com um tribunal no fim, separa só os dele que ainda não foram lidos (para completar a comparação entre tribunais)
     const lidos = (args[3] && notasDe(tema)?.notas) || {}, l = escolherLeitura(docs.filter((d) => !args[3] || (d.tribunal === args[3] && !lidos[d.uid])), +(args[2] ?? 60));
     fs.writeFileSync(`dados/leitura/${tema.slug}.json`, "[\n" + l.map((d) => JSON.stringify({ uid: d.uid, processo: d.processo, orgao: d.orgao, julgado: d.julgado, decisao: d.decisao, ementa: d.ementa })).join(",\n") + "\n]\n");
@@ -153,17 +169,17 @@ async function principal() {
   const cob = await b.cobertura(), indice = [], avisos = [], gravar = (slug, x) => { const f = path.join(SAIDA, `${slug}.json`); fs.writeFileSync(f, JSON.stringify(x)); return `${(fs.statSync(f).size / 1e3).toFixed(0)} KB`; };
   if (args[0] === "--partes") {
     for (const tema of temas) if (doTema(tema, cob.tribunais.map((x) => x.sigla)).length) {
-      const { docs, consulta } = await acharTema(b, tema), p = contarParte(docs, tema, notasDe(tema), { recentes: 6, porRecorte: 2 });
+      const n = notasDe(tema), { docs, consulta } = await acharTema(b, tema, n?.notas), p = contarParte(docs, tema, n, { recentes: 6, porRecorte: 2 });
       console.log(`${tema.slug}: ${p.total} acórdãos | ${gravar(tema.slug, { regra: regraDoTema(tema), consulta, ...p })}`);
     }
     return;
   }
   for (const tema of temas) {
     if (args.length && !args.includes(tema.slug)) continue;
-    const { docs, consulta } = await acharTema(b, tema), n = notasDe(tema), { partes, faltou } = await partesDeFora(cob, tema);
+    const n = notasDe(tema), { docs, consulta } = await acharTema(b, tema, n?.notas), { partes, faltou } = await partesDeFora(cob, tema);
     // tema que vive dos tribunais de fora: sem nenhum deles, a página enganaria
     if (faltou.length && !partes.length) { console.log(`${tema.slug}: fora do site até ${faltou.join(" e ")} publicar a parte dele`); continue; }
-    const mudou = docs.length ? mudancas(n?.retrato, docs, tema, prec) : []; if (mudou.length) avisos.push(`${tema.titulo}: ${mudou.join("; ")}`);
+    const mudou = mudancas(n?.retrato, docs, tema, prec, partes); if (mudou.length) avisos.push(`${tema.titulo}: ${mudou.join("; ")}`);
     const J = juntarPartes([contarParte(docs, tema, n), ...partes]), { contas } = J, sabe = J.total - (contas["não identificado"]?.total ?? 0), quemPoucos = sabe < J.total / 3, quem = {};
     if (!quemPoucos) for (const [k, v] of Object.entries(contas)) if (k !== "não identificado") quem[k] = v;
     const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, pesquisa: tema.pesquisa, total: J.total, de: J.de, ate: J.ate, resumo: !!n, placar: J.placar, nomes: tema.nomes ?? null, relacao: n?.resumo.tribunais?.relacao ?? null };

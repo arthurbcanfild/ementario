@@ -296,14 +296,29 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 3937,
-  "placar": {
-   "negou": 2317,
-   "nao_conheceu": 82,
-   "aceitou": 247,
-   "em_parte": 782,
-   "outro": 455,
-   "nao_identificado": 54
+  "tribunais": {
+   "STJ": {
+    "total": 482,
+    "placar": {
+     "negou": 357,
+     "nao_conheceu": 61,
+     "aceitou": 15,
+     "em_parte": 43,
+     "nao_identificado": 1,
+     "outro": 5
+    }
+   },
+   "TJSC": {
+    "total": 3455,
+    "placar": {
+     "negou": 1960,
+     "em_parte": 739,
+     "aceitou": 232,
+     "outro": 450,
+     "nao_identificado": 53,
+     "nao_conheceu": 21
+    }
+   }
   },
   "precedentes": {
    "Súmula 6": "vigente",

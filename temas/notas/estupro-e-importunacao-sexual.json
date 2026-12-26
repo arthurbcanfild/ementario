@@ -392,14 +392,27 @@
  },
  "retrato": {
   "ate": "2026-11-19",
-  "total": 223,
-  "placar": {
-   "negou": 165,
-   "nao_conheceu": 11,
-   "aceitou": 14,
-   "nao_identificado": 2,
-   "em_parte": 21,
-   "outro": 10
+  "tribunais": {
+   "STJ": {
+    "total": 138,
+    "placar": {
+     "negou": 111,
+     "nao_conheceu": 11,
+     "aceitou": 9,
+     "outro": 6,
+     "em_parte": 1
+    }
+   },
+   "TJSC": {
+    "total": 85,
+    "placar": {
+     "negou": 54,
+     "nao_identificado": 2,
+     "aceitou": 5,
+     "em_parte": 20,
+     "outro": 4
+    }
+   }
   },
   "precedentes": {
    "Súmula 593": "vigente",

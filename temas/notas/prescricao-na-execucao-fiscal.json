@@ -296,14 +296,28 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 2077,
-  "placar": {
-   "aceitou": 200,
-   "negou": 1718,
-   "outro": 45,
-   "em_parte": 60,
-   "nao_conheceu": 44,
-   "nao_identificado": 10
+  "tribunais": {
+   "STJ": {
+    "total": 268,
+    "placar": {
+     "aceitou": 12,
+     "negou": 221,
+     "outro": 3,
+     "nao_conheceu": 26,
+     "em_parte": 6
+    }
+   },
+   "TJSC": {
+    "total": 1809,
+    "placar": {
+     "negou": 1497,
+     "em_parte": 54,
+     "outro": 42,
+     "aceitou": 188,
+     "nao_identificado": 10,
+     "nao_conheceu": 18
+    }
+   }
   },
   "precedentes": {
    "Tema 390 do STF (repercussão geral)": "com tese",

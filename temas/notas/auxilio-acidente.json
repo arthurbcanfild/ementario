@@ -296,14 +296,28 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 4515,
-  "placar": {
-   "negou": 2854,
-   "aceitou": 923,
-   "em_parte": 284,
-   "nao_identificado": 281,
-   "outro": 138,
-   "nao_conheceu": 35
+  "tribunais": {
+   "STJ": {
+    "total": 132,
+    "placar": {
+     "negou": 110,
+     "aceitou": 7,
+     "em_parte": 5,
+     "outro": 3,
+     "nao_conheceu": 7
+    }
+   },
+   "TJSC": {
+    "total": 4383,
+    "placar": {
+     "aceitou": 916,
+     "negou": 2744,
+     "em_parte": 279,
+     "nao_identificado": 281,
+     "outro": 135,
+     "nao_conheceu": 28
+    }
+   }
   },
   "precedentes": {
    "Súmula 507": "vigente",

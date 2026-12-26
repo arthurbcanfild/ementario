@@ -296,14 +296,29 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 3571,
-  "placar": {
-   "negou": 1604,
-   "outro": 313,
-   "em_parte": 844,
-   "aceitou": 664,
-   "nao_conheceu": 65,
-   "nao_identificado": 81
+  "tribunais": {
+   "STJ": {
+    "total": 1203,
+    "placar": {
+     "negou": 786,
+     "outro": 34,
+     "em_parte": 140,
+     "aceitou": 183,
+     "nao_conheceu": 59,
+     "nao_identificado": 1
+    }
+   },
+   "TJSC": {
+    "total": 2368,
+    "placar": {
+     "em_parte": 704,
+     "negou": 818,
+     "aceitou": 481,
+     "outro": 279,
+     "nao_identificado": 80,
+     "nao_conheceu": 6
+    }
+   }
   },
   "precedentes": {
    "Tema 1255 do STF (repercussão geral)": "sem tese",

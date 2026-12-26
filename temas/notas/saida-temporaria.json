@@ -332,14 +332,27 @@
  },
  "retrato": {
   "ate": "2026-11-19",
-  "total": 2523,
-  "placar": {
-   "negou": 1607,
-   "aceitou": 573,
-   "em_parte": 138,
-   "nao_conheceu": 100,
-   "nao_identificado": 11,
-   "outro": 94
+  "tribunais": {
+   "STJ": {
+    "total": 155,
+    "placar": {
+     "negou": 137,
+     "em_parte": 6,
+     "nao_conheceu": 7,
+     "aceitou": 5
+    }
+   },
+   "TJSC": {
+    "total": 2368,
+    "placar": {
+     "negou": 1470,
+     "aceitou": 568,
+     "em_parte": 132,
+     "nao_identificado": 11,
+     "nao_conheceu": 93,
+     "outro": 94
+    }
+   }
   },
   "precedentes": {
    "Tema 1381 do STF (repercussão geral)": "sem tese",

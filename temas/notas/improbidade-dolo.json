@@ -440,14 +440,29 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 1472,
-  "placar": {
-   "negou": 913,
-   "aceitou": 232,
-   "outro": 114,
-   "em_parte": 151,
-   "nao_conheceu": 39,
-   "nao_identificado": 23
+  "tribunais": {
+   "STJ": {
+    "total": 668,
+    "placar": {
+     "negou": 457,
+     "aceitou": 83,
+     "outro": 41,
+     "em_parte": 56,
+     "nao_conheceu": 27,
+     "nao_identificado": 4
+    }
+   },
+   "TJSC": {
+    "total": 804,
+    "placar": {
+     "em_parte": 95,
+     "negou": 456,
+     "aceitou": 149,
+     "outro": 73,
+     "nao_identificado": 19,
+     "nao_conheceu": 12
+    }
+   }
   },
   "precedentes": {
    "Tema 1199 do STF (repercussão geral)": "com tese",

@@ -458,14 +458,29 @@
  },
  "retrato": {
   "ate": "2026-11-26",
-  "total": 8423,
-  "placar": {
-   "negou": 6860,
-   "em_parte": 556,
-   "outro": 157,
-   "aceitou": 427,
-   "nao_conheceu": 357,
-   "nao_identificado": 66
+  "tribunais": {
+   "TJSC": {
+    "total": 1596,
+    "placar": {
+     "negou": 904,
+     "em_parte": 310,
+     "outro": 81,
+     "aceitou": 153,
+     "nao_conheceu": 87,
+     "nao_identificado": 61
+    }
+   },
+   "STJ": {
+    "total": 6827,
+    "placar": {
+     "negou": 5956,
+     "aceitou": 274,
+     "em_parte": 246,
+     "outro": 76,
+     "nao_conheceu": 270,
+     "nao_identificado": 5
+    }
+   }
   },
   "precedentes": {
    "Tema 712 do STF (repercussão geral)": "com tese",

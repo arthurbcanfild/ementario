@@ -296,14 +296,28 @@
  },
  "retrato": {
   "ate": "2026-11-24",
-  "total": 15547,
-  "placar": {
-   "negou": 8247,
-   "nao_conheceu": 226,
-   "aceitou": 1182,
-   "em_parte": 3668,
-   "outro": 1992,
-   "nao_identificado": 232
+  "tribunais": {
+   "STJ": {
+    "total": 434,
+    "placar": {
+     "negou": 272,
+     "nao_conheceu": 69,
+     "em_parte": 48,
+     "aceitou": 36,
+     "outro": 9
+    }
+   },
+   "TJSC": {
+    "total": 15113,
+    "placar": {
+     "aceitou": 1146,
+     "negou": 7975,
+     "em_parte": 3620,
+     "outro": 1983,
+     "nao_conheceu": 157,
+     "nao_identificado": 232
+    }
+   }
   },
   "precedentes": {
    "Súmula 382": "vigente",

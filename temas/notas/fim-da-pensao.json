@@ -392,13 +392,26 @@
  },
  "retrato": {
   "ate": "2026-11-17",
-  "total": 204,
-  "placar": {
-   "negou": 142,
-   "em_parte": 23,
-   "aceitou": 20,
-   "nao_conheceu": 12,
-   "outro": 7
+  "tribunais": {
+   "STJ": {
+    "total": 93,
+    "placar": {
+     "negou": 62,
+     "em_parte": 6,
+     "aceitou": 10,
+     "nao_conheceu": 12,
+     "outro": 3
+    }
+   },
+   "TJSC": {
+    "total": 111,
+    "placar": {
+     "negou": 80,
+     "em_parte": 17,
+     "aceitou": 10,
+     "outro": 4
+    }
+   }
   },
   "precedentes": {
    "Súmula 358": "vigente",
