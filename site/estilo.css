@@ -113,6 +113,8 @@ main.largura { padding-top: 1.5rem; padding-bottom: 3.5rem; }
 
 /* ---------- placar e pilhas */
 .placar h2 { font-size: 1.4375rem; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 .5rem; }
+.onde { font-size: .9375rem; line-height: 1.4; margin: 0 0 .3rem; } .onde span { display: block; }
+.onde button { min-height: 2.5rem; padding: 0 .45rem; border: 0; background: none; color: var(--caneta); font: inherit; font-weight: 600; text-decoration: underline; }
 .grafico { position: relative; }
 .grafico svg { display: block; width: 100%; height: auto; }
 .grafico text { font-size: 13px; fill: var(--suave); font-family: inherit; }

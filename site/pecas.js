@@ -176,3 +176,10 @@ export function botoesTribunais(ts, marcados = []) {
   const some = extra.filter((t) => !marcados.includes(t.sigla));
   return caixa("", extra.length ? "Principais" : "Todos") + ts.map((t) => caixa(t.sigla, t.sigla, some.includes(t))).join("") + (some.length ? `<button type="button">Mais ${some.length} ${some.length === 1 ? "tribunal" : "tribunais"}</button>` : "");
 }
+
+// Diz onde a pesquisa foi feita quando ninguém escolheu tribunal e há outros de fora: "horas extras" sem o TST engana.
+export function ondeProcurou(ts, marcados = []) {
+  const fora = ts.filter((t) => t.padrao === false), dentro = ts.filter((t) => t.padrao !== false).map((t) => t.sigla);
+  if (marcados.length || !fora.length || !dentro.length) return "";
+  return `<p class="onde">Procuramos no ${dentro.join(", ").replace(/, ([^,]+)$/, " e $1")}. <span>Incluir também: ${fora.map((t) => `<button type="button" data-incluir="${esc(t.sigla)}">${esc(t.sigla)}</button>`).join(" ")}</span></p>`;
+}

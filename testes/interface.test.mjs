@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs"; import path from "node:path";
-import { empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, desfecho, botoesTribunais } from "../site/pecas.js";
+import { empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, desfecho, botoesTribunais, ondeProcurou } from "../site/pecas.js";
 import { sugerir, temaDaPesquisa, filtrarTemas } from "../site/sugestoes.js";
 import { porTribunal, quemComparar, quadroTribunais } from "../site/comparar.js";
 import { prepararAssuntos, assuntosDoTrecho, temasDoTrecho } from "../site/trecho.js";
@@ -111,6 +111,11 @@ test("escolha de tribunais: os que não abrem sozinhos ficam guardados, menos os
   assert.equal(semHtml(botoesTribunais(T)), "TodosSTJTJSC"); assert.equal(botoesTribunais([T[0]]), "");
   assert.ok(semHtml(botoesTribunais(M)).endsWith("Mais 2 tribunais")); assert.equal(botoesTribunais(M).split("<label hidden>").length, 3);
   assert.ok(semHtml(botoesTribunais(M, ["TJSP"])).endsWith("Mais 1 tribunal")); assert.equal(botoesTribunais(M, ["TJSP"]).split("<label hidden>").length, 2);
+});
+test("diz onde procurou quando há tribunal de fora e ninguém escolheu", () => {
+  const T = [{ sigla: "STF" }, { sigla: "STJ" }, { sigla: "TJSC" }, { sigla: "TST", padrao: false }, { sigla: "TRF2", padrao: false }];
+  assert.equal(semHtml(ondeProcurou(T)), "Procuramos no STF, STJ e TJSC. Incluir também: TST TRF2"); assert.equal(ondeProcurou(T).split("data-incluir").length, 3);
+  assert.equal(ondeProcurou(T, ["STJ"]), ""); assert.equal(ondeProcurou(T.slice(0, 3)), "");
 });
 
 // ---------- minuta inteira (textos inventados)
