@@ -402,7 +402,7 @@ def _esconder_por_prenome(t):
                 ult = fim
             continue
         nome = sem_acento(t[m.start():fim]).lower()
-        if _ANTES_MANTER.search(antes) or _ANTES_JULGADOR.search(antes) or _ANTES_CITADO.search(antes) and not t[m.start():fim].isupper() or nome.startswith("maria da penha") or nome.startswith("carolina dieckmann"):
+        if _ANTES_MANTER.search(antes) or _ANTES_JULGADOR.search(antes) or _ANTES_CITADO.search(antes) and not t[m.start():fim].isupper() or nome.startswith(("maria da penha", "carolina dieckmann", "john deere")):
             continue
         if any(nome.startswith(j) or j.startswith(nome) or j.endswith(" " + nome) for j in _JULGADORES):
             continue
