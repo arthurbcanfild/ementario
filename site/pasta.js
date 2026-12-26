@@ -1,7 +1,7 @@
 // Minha pasta: os acórdãos guardados, com a citação pronta. Lê só o que está neste navegador.
 import { $, copiar, recado, itemAcordao, atosDoAcordao, abrirIa, copiarCitacoes, quantosAcordaos } from "./pecas.js";
 import { lerPasta, tirar, esvaziar } from "./guardados.js";
-import { citacao, perguntaIa } from "./formatar.js";
+import { citacao, referenciasAbnt, perguntaIa } from "./formatar.js";
 
 let docs = [];
 function desenhar() {
@@ -16,6 +16,7 @@ $("lista").addEventListener("click", (e) => {
 });
 $("citacoes").onclick = () => copiarCitacoes(docs);
 $("ementas").onclick = () => copiar(docs.map((d) => `${d.ementa}\n${citacao(d)}`).join("\n\n"), "Ementas e citações copiadas.");
+$("abnt").onclick = () => copiar(referenciasAbnt(docs), docs.length === 1 ? "Referência ABNT copiada." : `${docs.length} referências ABNT copiadas, em ordem alfabética.`);
 $("ia").onclick = () => abrirIa(perguntaIa("", "", docs), `O texto leva ${docs.length === 1 ? "o acórdão" : `os ${docs.length} acórdãos`} da sua pasta e uma pergunta que proíbe citar julgado fora da lista.`);
 $("esvaziar").onclick = () => { if (confirm(`Tirar ${quantosAcordaos(docs.length)} da pasta?`)) { esvaziar(); desenhar(); } };
 $("folhaIa").addEventListener("click", (e) => { if (e.target === $("folhaIa") || e.target.closest("[data-fechar]")) $("folhaIa").close(); });

@@ -176,6 +176,27 @@ test("tribunal que não abre sozinho só entra na pesquisa quando escolhido", as
   assert.deepEqual((await d.buscar("previdenciário", { tribunais: ["TJXX"] })).facetas.tribunal, { TJXX: 3 });
 });
 
+test("assunto acompanhado: as marcas não mudam ao montar de novo, e o acórdão que entrou sobe para o começo", async () => {
+  const { marcaDoDia } = await import("../site/nucleo/busca.js"), mais = path.join(pasta, "mais.sqlite"), sai = path.join(pasta, "ind6"); fs.copyFileSync(arq, mais);
+  const antes = (await b.buscar("previdenciário", { tribunais: ["STJ"] })).marcas(marcaDoDia("2015-01-01")); assert.equal(antes.length, 3);
+  const x = new DatabaseSync(mais); x.prepare("INSERT INTO acordaos VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)").run("STJ-novo", "STJnovo", "STJ", "REsp 9", "REsp", "Terceira Turma", "Nancy Andrighi", "2022-02-01", "2022-02-01", "OUTRO. 1. Texto longo que fala uma vez só de tema previdenciário no meio.", "", "Civil", "negou", "https://exemplo", "teste"); x.close();
+  execFileSync("node", ["--no-warnings", "indexador/montar.mjs", mais, sai, "STJ"]);
+  const r = await new Buscador(fonteLocal(sai)).buscar("previdenciário", { tribunais: ["STJ"] }); assert.notEqual((await r.pagina(0, 1))[0].uid, "STJ-novo");
+  assert.equal(r.novosNaFrente(marcaDoDia("2022-02-02"), antes), 0); assert.equal(r.novosNaFrente(marcaDoDia("2015-01-01"), antes), 1);
+  assert.deepEqual((await r.pagina(0, 9)).map((d) => [d.uid === "STJ-novo", !!d.novo]), [[true, true], [false, false], [false, false], [false, false]]);
+});
+test("índice guardado no aparelho: a segunda visita não baixa de novo, e versão nova tira a antiga", async () => {
+  const { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), vistos = [], g = new Map(), abs = (k) => k.url ?? new URL(k, location.href).href;
+  globalThis.location = { href: "http://site/" };
+  globalThis.caches = { open: async () => ({ match: async (k) => g.get(abs(k))?.clone(), put: async (k, r) => { g.set(abs(k), r); }, keys: async () => [...g.keys()].map((url) => ({ url })), delete: async (k) => g.delete(abs(k)) }) };
+  const s = http.createServer((q, r) => { vistos.push(q.url); r.end('{"a":1}'); }); await new Promise((k) => s.listen(0, "127.0.0.1", k));
+  try { const url = `http://127.0.0.1:${s.address().port}/`, f = fonteWeb(url), espera = () => new Promise((k) => setTimeout(k, 20));
+    await f.json("STJ/indice.json?v=1"); await espera(); assert.deepEqual(await f.json("STJ/indice.json?v=1"), { a: 1 }); assert.equal(vistos.length, 1);
+    await f.ler("STJ/colunas.bin?v=1"); await f.json("STJ/indice.json?v=2"); await espera(); assert.deepEqual([...g.keys()].map((k) => k.replace(url, "")).sort(), ["STJ/colunas.bin?v=1", "STJ/indice.json?v=2"]);
+    await f.json("cobertura.json"); await espera(); assert.equal(g.size, 2); await f.esquecer("STJ/?v=2"); assert.equal(g.size, 0);
+  } finally { s.closeAllConnections(); s.close(); delete globalThis.caches; delete globalThis.location; }
+});
+
 test("juntar soma as partes de um tribunal, aqui e em outro repositório", async () => {
   const { juntar } = await import("../indexador/partes.mjs");
   const t = juntar("TJSC", [{ id: "TJSC", n: 3, de: "2021-01-05", ate: "2025-10-08", atualizado: "2026-12-26", anos: { 2021: 1, 2025: 2 } }, { id: "TJSC-novo", n: 2, de: "2025-10-09", ate: "2026-12-18", atualizado: "2026-12-20", anos: { 2025: 1, 2026: 1 }, onde: "https://x/" }]);

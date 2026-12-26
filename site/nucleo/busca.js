@@ -100,17 +100,21 @@ function interpretarLado(consulta, comSinonimos) {
   return { grupos: unicos, fora, pares, negados };
 }
 
+// Guarda a promessa para não baixar duas vezes; se falhar, esquece, para a próxima tentativa valer.
+const umaVez = (mapa, chave, f) => { if (!mapa.has(chave)) { const p = f(); mapa.set(chave, p); p.catch(() => mapa.delete(chave)); } return mapa.get(chave); };
+
 // Um pedaço do índice. Tribunal grande vem em partes (por ano), e cada parte pode morar em outro endereço (`onde`).
 class Tribunal {
-  constructor(sigla, { id = sigla, versao, onde = "" }, fonte) { Object.assign(this, { sigla, id, versao, onde, fonte, dic: new Map(), listas: new Map(), textos: new Map() }); }
+  constructor(sigla, { id = sigla, versao, onde = "" }, fonte) { Object.assign(this, { sigla, id, versao, onde, fonte, dic: new Map(), listas: new Map(), lugares: new Map(), textos: new Map() }); }
   arq(nome) { return `${this.onde}${this.id}/${nome}?v=${this.versao}`; }
-  // o cabeçalho já permite procurar as palavras; as colunas (data, resultado, órgão) chegam ao mesmo tempo
+  // o cabeçalho já permite procurar as palavras, enquanto as colunas (data, resultado, órgão) chegam
   comecar() {
     return this.inicio ??= (async () => {
       // em outro endereço, a parte pode ter sido refeita depois deste site: vale a versão que está lá
-      if (this.onde) this.versao = (await this.fonte.json(`${this.onde}${this.id}/indice.json`, true)).versao;
+      const ind = await (this.onde ? this.fonte.json(`${this.onde}${this.id}/indice.json`, true) : this.fonte.json(this.arq("indice.json")));
+      if (ind.versao) this.versao = ind.versao;
+      // As colunas pesam mais que o resto e só entram no fim da conta: vêm depois do índice, para não disputar a rede com ele e com as palavras.
       this.bin = this.fonte.ler(this.arq("colunas.bin")); this.bin.catch(() => {}); // o erro aparece em abrir()
-      const ind = await this.fonte.json(this.arq("indice.json"));
       Object.assign(this, { n: ind.n, media: ind.media, docsBloco: ind.docsBloco, termos: ind.termos, listasNomes: ind.listas, textosIdx: ind.textos });
       return ind;
     })().catch((e) => { this.inicio = null; throw e; });
@@ -123,6 +127,8 @@ class Tribunal {
         const b = await inflar(bin.subarray(o, o + n));
         this.col[k] = w === 2 ? new Uint16Array(b.buffer, b.byteOffset, b.byteLength / 2) : b;
       }));
+      // índice e colunas de versões diferentes (site publicado no meio da leitura): larga os dois, para não mostrar data ou resultado trocado
+      if (Object.values(this.col).some((c) => c.length !== this.n)) { await this.fonte.esquecer?.(this.arq("")); throw Error(`${this.id}: índice e colunas não combinam`); }
       this.ano = Uint16Array.from(this.col.dia, (d) => new Date(DIA0 + d * 864e5).getUTCFullYear());
       return this;
     })().catch((e) => { this.pronto = this.inicio = null; throw e; });
@@ -130,15 +136,12 @@ class Tribunal {
   async termo(t) { // [df, parte,pos,tam, parte,pos,tam] ou undefined
     let a = 0, b = this.termos.length - 1;
     while (a < b) { const m = (a + b + 1) >> 1; if (this.termos[m][0] <= t) a = m; else b = m - 1; }
-    if (!this.dic.has(a)) {
-      const [, p, o, n] = this.termos[a];
-      this.dic.set(a, this.fonte.ler(this.arq(`termos-${p}.bin`), o, n).then(inflar).then((x) => JSON.parse(paraTexto(x))));
-    }
-    const bl = await this.dic.get(a);
+    const [, p, o, n] = this.termos[a];
+    const bl = await umaVez(this.dic, a, () => this.fonte.ler(this.arq(`termos-${p}.bin`), o, n).then(inflar).then((x) => JSON.parse(paraTexto(x))));
     return Object.hasOwn(bl, t) ? bl[t] : undefined;
   }
   lista(t) { // {docs, tf} do termo
-    if (!this.listas.has(t)) this.listas.set(t, (async () => {
+    return umaVez(this.listas, t, async () => {
       const e = await this.termo(t);
       if (!e) return null;
       const b = await this.fonte.ler(this.arq(`listas-${e[1]}.bin`), e[2], e[3]);
@@ -147,27 +150,26 @@ class Tribunal {
         let x = 0, s = 0, c; do { c = b[j++]; x |= (c & 127) << s; s += 7; } while (c > 127);
         d += x + 1; docs[i] = d; tf[i] = b[j++];
       }
-      return { docs, tf, e };
-    })());
-    return this.listas.get(t);
+      return { docs, tf };
+    });
   }
-  async posicoes(t) { // índice -> início em b
-    const l = await this.lista(t);
-    if (!l) return null;
-    return l.pos ??= (async () => {
-      const b = await this.fonte.ler(this.arq(`posicoes-${l.e[4]}.bin`), l.e[5], l.e[6]);
-      const ini = new Uint32Array(l.docs.length);
+  posicoes(t) { // índice -> início em b
+    return umaVez(this.lugares, t, async () => {
+      const e = await this.termo(t);
+      if (!e) return null;
+      const b = await this.fonte.ler(this.arq(`posicoes-${e[4]}.bin`), e[5], e[6]);
+      const ini = new Uint32Array(e[0]);
       let j = 0;
       const num = () => { let x = 0, s = 0, c; do { c = b[j++]; x |= (c & 127) << s; s += 7; } while (c > 127); return x; };
       for (let i = 0; i < ini.length; i++) { ini[i] = j; for (let n = num(); n > 0; n--) num(); }
       return { b, ini };
-    })();
+    });
   }
   async frase({ ts, des }) { // documentos onde os termos aparecem em sequência
-    const ls = await Promise.all(ts.map((t) => this.lista(t)));
-    if (ls.some((l) => !l)) return null;
-    if (ts.length === 1) return ls[0];
-    const ps = await Promise.all(ts.map((t) => this.posicoes(t)));
+    if (ts.length === 1) return this.lista(ts[0]);
+    if ((await Promise.all(ts.map((t) => this.termo(t)))).some((e) => !e)) return null;
+    // as posições vêm junto com as listas: uma ida e volta a menos
+    const [ls, ps] = await Promise.all([Promise.all(ts.map((t) => this.lista(t))), Promise.all(ts.map((t) => this.posicoes(t)))]);
     const ponteiros = ts.map(() => 0), docs = [], tf = [];
     const base = ls.reduce((m, l, i) => (l.docs.length < ls[m].docs.length ? i : m), 0);
     const lerPos = (k, i) => {
@@ -194,16 +196,22 @@ class Tribunal {
     return { docs, tf };
   }
   async texto(d) {
-    const bl = Math.floor(d / this.docsBloco);
-    if (!this.textos.has(bl)) {
-      const [p, o, n] = this.textosIdx[bl];
-      this.textos.set(bl, this.fonte.ler(this.arq(`texto-${p}.bin`), o, n).then(inflar).then((x) => JSON.parse(paraTexto(x))));
-    }
-    const [uid, processo, publicado, ementa, decisao, link, soPublicacao] = (await this.textos.get(bl))[d % this.docsBloco];
+    const bl = Math.floor(d / this.docsBloco), [p, o, n] = this.textosIdx[bl];
+    const lote = await umaVez(this.textos, bl, () => this.fonte.ler(this.arq(`texto-${p}.bin`), o, n).then(inflar).then((x) => JSON.parse(paraTexto(x))));
+    const [uid, processo, publicado, ementa, decisao, link, soPublicacao] = lote[d % this.docsBloco];
     const c = this.col, L = this.listasNomes;
     return { uid, tribunal: this.sigla, processo, publicado, ementa, decisao, link, julgado: new Date(DIA0 + c.dia[d] * 864e5).toISOString().slice(0, 10), ...(soPublicacao && { soPublicacao: true }),
       materia: L.materia[c.materia[d]], resultado: L.resultado[c.resultado[d]], orgao: L.orgao[c.orgao[d]], relator: L.relator[c.relator[d]], classe: L.classe[c.classe[d]] };
   }
+}
+
+// Marca curta de um acórdão, feita só com as colunas (dia, relator e tamanho da ementa): diz se ele já estava na base sem baixar a ementa.
+// As 3 primeiras letras são o dia, então dá para comparar e cortar por data.
+export const marcaDoDia = (data) => Math.max(0, Math.floor((Date.parse(data) - DIA0) / 864e5)).toString(36).padStart(3, "0");
+function marcaDe({ t, d }) {
+  const c = t.col; let h = 2166136261;
+  for (const x of `${t.sigla}|${t.listasNomes.relator[c.relator[d]]}|${c.tam[d]}`) h = Math.imul(h ^ x.codePointAt(0), 16777619) >>> 0;
+  return c.dia[d].toString(36).padStart(3, "0") + h.toString(36);
 }
 
 export class Buscador {
@@ -289,7 +297,13 @@ export class Buscador {
     else r.hits.sort((a, b) => b.s - a.s || b.t.col.dia[b.d] - a.t.col.dia[a.d]);
     const semTermo = q.grupos.filter((g, i) => !achados[i]).map((g) => g.rotulo);
     return { consulta: q, semTermo, total: r.hits.length, placar: r.placar, anos: r.anos, todosAnos: r.todosAnos, facetas: r.facetas, ampliada: r.ampliada,
-      pagina: (de, n) => Promise.all(r.hits.slice(de, de + n).map(async (h) => ({ ...(await h.t.texto(h.d)), pontos: h.s }))) };
+      // assunto acompanhado: as marcas do que há desde aquele dia, e o que não estava na lista antiga sobe para o começo
+      marcas: (desde) => r.hits.map(marcaDe).filter((m) => m.slice(0, 3) >= desde),
+      novosNaFrente: (desde, antigas) => {
+        const tinha = new Map(), novos = [], resto = []; for (const m of antigas) tinha.set(m, (tinha.get(m) ?? 0) + 1);
+        for (const h of r.hits) { const m = marcaDe(h), n = tinha.get(m) ?? 0; if (n) tinha.set(m, n - 1); (h.novo = !n && m.slice(0, 3) >= desde) ? novos.push(h) : resto.push(h); }
+        r.hits = [...novos, ...resto]; return novos.length; },
+      pagina: (de, n) => Promise.all(r.hits.slice(de, de + n).map(async (h) => ({ ...(await h.t.texto(h.d)), pontos: h.s, ...(h.novo && { novo: true }) }))) };
   }
 
   #pontuar(dados, idf, lados, obrig, filtros, ng) {

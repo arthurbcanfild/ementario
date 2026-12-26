@@ -225,3 +225,33 @@ test("acórdão sem página direta: o botão leva à pesquisa do tribunal e avis
   assert.equal(soEmenta({ link: "https://jurisprudencia.stf.jus.br/pages/search/sjur1/false" }), false);
   assert.equal(soEmenta({ link: "https://jurisdf.tjdft.jus.br/", processo: "Apelação Cível em segredo de justiça" }), true);
 });
+
+test("referência ABNT: ordem da norma, turma entre parênteses, câmara depois da ementa e corte com [...]", async () => {
+  const { referenciaAbnt, referenciasAbnt, orgaoAbnt } = await import("../site/formatar.js"), { CORTE } = await import("../site/config.js"), hoje = new Date(2026, 11, 1);
+  const d = { tribunal: "STJ", processo: "AgInt nos EDcl no AREsp 2017566", relator: "Francisco Falcão", orgao: "Segunda Turma", julgado: "2023-03-06", link: "https://exemplo", ementa: "PROCESSUAL CIVIL. AGRAVO INTERNO. PRAZO. 1. Texto da tese." };
+  assert.equal(referenciaAbnt(d, hoje), "BRASIL. Superior Tribunal de Justiça (2. Turma). Agravo Interno nos Embargos de Declaração no Agravo em Recurso Especial 2.017.566. PROCESSUAL CIVIL. AGRAVO INTERNO. PRAZO. [...] Relator: Min. Francisco Falcão, julgado em 6 mar. 2023. Disponível em: https://exemplo. Acesso em: 1 dez. 2026.");
+  const s = referenciaAbnt({ ...d, tribunal: "TJSC", processo: "Apelação 5000000-00.2024.8.24.0001", orgao: "3ª Câmara de Direito Civil", soPublicacao: true, ementa: "APELAÇÃO CÍVEL." }, hoje);
+  assert.ok(s.startsWith("SANTA CATARINA. Tribunal de Justiça de Santa Catarina. Apelação 5000000-00.2024.8.24.0001. APELAÇÃO CÍVEL. 3. Câmara de Direito Civil. Relator: Des. Francisco Falcão, publicado em 6 mar. 2023."), s);
+  assert.ok(referenciaAbnt({ ...d, tribunal: "TRF2", processo: "Apelação Cível 1", orgao: "5ª Turma Especializada" }, hoje).startsWith("BRASIL. Tribunal Regional Federal (2. Região, 5. Turma Especializada). Apelação Cível 1."));
+  assert.ok(referenciaAbnt({ ...d, tribunal: "STF", processo: "RE 1542482 RG", relator: "Ministro Presidente", orgao: "Tribunal Pleno" }, hoje).includes("(Tribunal Pleno). Recurso Extraordinário 1542482 RG. ")); assert.ok(referenciaAbnt({ ...d, relator: "Ministro Presidente" }, hoje).includes("Relator: Ministro Presidente,"));
+  const longa = referenciaAbnt({ ...d, ementa: "PALAVRA ".repeat(80) + ". 1. Tese." }, hoje); assert.ok(longa.length < 700 && longa.includes("PALAVRA [...] Relator"));
+  assert.deepEqual(["Décima Primeira Câmara", "Décima Câmara", "06º Núcleo Civil", "Órgão Julgador: Oitava Câmara", "Órgão Especial", "Corte Especial"].map(orgaoAbnt), ["11. Câmara", "10. Câmara", "6. Núcleo Civil", "8. Câmara", "Órgão Especial", "Corte Especial"]);
+  assert.deepEqual(referenciasAbnt([d, { ...d, processo: "AREsp 1" }], hoje).split("\n\n").map((x) => /Agravo Interno/.test(x)), [false, true]);
+  for (const t of Object.keys(JSON.parse(fs.readFileSync("indexador/tribunais.json")))) assert.ok(CORTE[t], `${t} sem nome para a ABNT em site/config.js`);
+});
+
+test("acompanhar assunto: só conta o que entrou depois, soma o que não foi visto e não mexe em dado estragado", async () => {
+  const m = new Map(); globalThis.localStorage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
+  const A = await import("../site/acompanhar.js"), e = { q: "Guarda ", t: [], filtros: { materia: ["Civil"] } }, um = () => A.lerAcompanhados()[0];
+  assert.equal(A.acompanhar(e, ["STJ"], ["3aax", "3aax", "2zzy"], "b1", "3a0"), "ok"); assert.deepEqual(um().agora, ["3aax", "3aax"]); // antes do período, fica de fora
+  assert.ok(A.acompanhado({ q: "guarda", t: [], filtros: { materia: ["Civil"] }, ordem: "recentes" })); assert.ok(!A.acompanhado({ ...e, filtros: {} }));
+  const id = um().id, passa = (l, b) => A.atualizar(id, (a) => A.conferir(a, l, b, "3a0"));
+  passa(["3aax", "3aax"], "b2"); assert.deepEqual([um().novos, um().visto, um().base], [0, true, "b2"]);
+  passa(["3aax", "3aax", "3aax", "3abz"], "b3"); assert.deepEqual([um().novos, um().visto], [2, false]); // dois acórdãos iguais no mesmo dia contam um a um
+  passa(["3aax", "3aax", "3aax", "3abz", "3acw"], "b4"); assert.equal(um().novos, 3); // não abriu: continua somando
+  A.atualizar(id, (a) => ({ ...a, visto: true })); passa(["3aax", "3aax", "3aax", "3abz", "3acw", "3adk"], "b5"); assert.equal(um().novos, 1);
+  A.largar(id); assert.equal(A.lerAcompanhados().length, 0);
+  A.acompanhar(e, ["STJ"], Array.from({ length: 2500 }, (_, i) => `3${"abcdefghij"[i % 10]}0${i}`), "b", "3a0"); assert.ok(um().agora.length <= 2000 && um().agora.every((x) => x.slice(0, 3) >= um().desde)); assert.equal(A.quantosNovos(um().antes, um().agora), 0);
+  for (let i = 0; i < 9; i++) A.acompanhar({ q: `x${i}` }, ["STJ"], [], "b"); assert.equal(A.acompanhar({ q: "outro" }, ["STJ"], [], "b"), "cheio");
+  m.set([...m.keys()][0], "{"); assert.deepEqual(A.lerAcompanhados(), []); delete globalThis.localStorage;
+});

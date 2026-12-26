@@ -1,13 +1,13 @@
-import { Buscador, destaques, numeroDoProcesso } from "./nucleo/busca.js";
-import { fonteWeb } from "./fonte_web.js";
+import { destaques, numeroDoProcesso } from "./nucleo/busca.js";
+import { buscador } from "./base.js";
 import { CONFIG, RESULTADOS } from "./config.js";
 import { num, dataBr, esc, perguntaIa, tribunalDoNumero } from "./formatar.js";
 import { $, recado, barraPlacar, faixa, aceitosEm, graficoAnos, itemAcordao, atosDoAcordao, abrirIa, gradeAreas, listaTemas, listaTribunais, nomeDaEscolha, padroes, ondeProcurou, quantosAcordaos, NOTA_PLACAR } from "./pecas.js";
 import { ligarSugestoes, temaDaPesquisa, tesesDaPesquisa, corrigir, palavrasConhecidas, assuntoDeTrabalho } from "./sugestoes.js";
 import { ligarTrecho, ehTrecho } from "./colar.js";
 import { ligarMinuta } from "./minuta.js";
+import { lerAcompanhados, acompanhado, acompanhar, largar, conferir, atualizar, retratoDaBase, idDaPesquisa, desdeQuando } from "./acompanhar.js";
 
-const buscador = new Buscador(fonteWeb(CONFIG.dados));
 const PAGINA = 10, NA_IA = 15;
 const CAMPOS = { resultado: "Resultado", materia: "Matéria", orgao: "Órgão julgador", relator: "Relator", classe: "Classe" };
 let estado = { q: "", t: [], filtros: {}, ordem: "relevancia" }, atual = null, mostrados = [], vez = 0, cobertura = null, temas = [], naTela = "", fecharSugestoes = () => {};
@@ -41,8 +41,8 @@ async function pesquisar(gravar = true) {
   if (gravar) gravarEndereco();
   $("q").value = estado.q;
   document.title = estado.q ? `${estado.q} | ${CONFIG.nome}` : `${CONFIG.nome}: pesquisa gratuita de jurisprudência`;
-  document.body.classList.toggle("com-busca", !!estado.q); $("inicio").hidden = !!estado.q;
-  const limparTela = () => { for (const x of ["aviso", "placar", "acoes", "mais", "ia"]) $(x).hidden = true; for (const x of ["lista", "ativos", "temaPronto"]) $(x).replaceChildren(); mostrados = []; };
+  document.body.classList.toggle("com-busca", !!estado.q); $("inicio").hidden = !!estado.q; desenharAcompanhados();
+  const limparTela = () => { for (const x of ["aviso", "placar", "acoes", "mais", "ia", "acompanhar"]) $(x).hidden = true; for (const x of ["lista", "ativos", "temaPronto"]) $(x).replaceChildren(); mostrados = []; };
   // ao só mexer em filtro, a tela antiga fica até a nova chegar: nada pula
   const mesma = estado.q && estado.q === naTela; if (!mesma) limparTela();
   if (!estado.q) { $("carregando").hidden = true; naTela = ""; return; }
@@ -51,11 +51,12 @@ async function pesquisar(gravar = true) {
     const r = await buscador.buscar(estado.q, { tribunais: ondeBuscar(), filtros: estado.filtros, ordem: estado.ordem });
     if (n !== vez) return;
     atual = r; naTela = estado.q; if (mesma) limparTela();
-    desenharAvisos(r); desenharAtivos(); desenharTema(r, n);
+    const a = acompanhado(estado), novos = a?.novos ? r.novosNaFrente(a.desde, a.antes) : 0; if (a?.novos && !a.visto) atualizar(a.id, (x) => ({ ...x, visto: true }));
+    desenharAvisos(r, novos); desenharAtivos(); $("acompanhar").hidden = !a && !(r.total && !r.ampliada && !r.semTermo.length && !numeroDoProcesso(estado.q)); marcarAcompanhado(!!a); const fixado = desenharTema(r, n);
     const filtrou = Object.keys(estado.filtros).length; $("total").textContent = quantosAcordaos(r.total);
     $("acoes").hidden = !r.total && !filtrou; $("abrirFiltros").hidden = r.total < 2 && !filtrou;
     if (r.total > 1 || (r.total && filtrou)) desenharPlacar(r);
-    if (r.total) await maisResultados(n);
+    if (r.total) await maisResultados(n); fixado(); // a lista vem antes da súmula, que é um arquivo à parte
     if (n !== vez) return;
     $("ia").hidden = !r.total;
   } catch (e) {
@@ -70,13 +71,14 @@ function aviso(html, erro) { $("aviso").innerHTML = html; $("aviso").classList.t
 const doNumero = () => { const n = numeroDoProcesso(estado.q); return n && !estado.t.length ? { n, sigla: tribunalDoNumero(n, cobertura.tribunais.map((t) => t.sigla)) } : null; };
 const ondeBuscar = () => { const s = doNumero()?.sigla; return s ? [s] : estado.t; };
 
-function desenharAvisos(r) {
+function desenharAvisos(r, novos = 0) {
   const p = [], numero = numeroDoProcesso(estado.q), x = doNumero(), ts = cobertura.tribunais, tst = ts.find((t) => t.sigla === "TST" && t.padrao === false);
   if (!r.consulta.grupos.length) p.push("Escreva o assunto com palavras mais específicas, por exemplo: guarda compartilhada.");
   else if (!r.total && Object.keys(estado.filtros).length) p.push("Nenhum acórdão com esses filtros. Retire algum filtro.");
   else if (!r.total && numero) p.push(x?.sigla === "" ? "Este número é de um tribunal que ainda não está na base." : `Nenhum acórdão com este número${x?.sigla ? ` no ${esc(x.sigla)}` : ""}. A base tem só acórdãos, de ${ts.map((t) => t.de).sort()[0].slice(0, 4)} em diante: sentença e decisão de um juiz só não aparecem.`);
   else if (!r.total) p.push("Nenhum acórdão encontrado. Tente menos palavras ou outra forma de dizer o mesmo assunto.");
   if (r.semTermo.length && !numero) p.push(`${r.total ? "A pesquisa seguiu sem" : "Não está na base:"} ${r.semTermo.map((x) => `<b>${esc(x)}</b>`).join(", ")}${r.total ? ", que não está na base" : ""}.`);
+  if (novos) p.push(novos === 1 ? "1 acórdão novo neste assunto. Ele vem primeiro." : `${num(novos)} acórdãos novos neste assunto. Eles vêm primeiro.`);
   if (r.ampliada && r.total) p.push("Nenhum acórdão tinha todas as palavras. Estes têm a maior parte delas.");
   const trabalho = tst && !estado.t.includes("TST") && !numero && (assuntoDeTrabalho(estado.q) || temaDaPesquisa(estado.q, temas)?.area === "Trabalhista");
   if (trabalho) p.push(`Assunto de trabalho? Quem mais julga é o TST. <button class="ler" type="button" data-incluir="TST">Incluir o TST</button>`);
@@ -115,7 +117,7 @@ function desenharTema(r, n) {
   const t = temaDaPesquisa(estado.q, temas), resumo = (x) => (x.length > 260 ? x.slice(0, 240).replace(/\s+\S*$/, "") + "\u00a0…" : x);
   const caixa = (l) => { const slug = t?.slug ?? l[0]?.slug, tema = t ?? temas.find((x) => x.slug === slug);
     $("temaPronto").innerHTML = !tema ? "" : `<section class="tema-pronto" data-area="${esc(tema.area)}">${l.map((x) => `<h2>${esc(x.nome)}</h2><p>${esc(resumo(x.texto))}</p>`).join("") || `<h2>${esc(tema.titulo)}</h2>`}<a href="tema.html?t=${esc(slug)}">${l.length ? "Ver o tema completo" : "Ver o tema pronto"}</a></section>`; };
-  caixa([]); if (r.total) teses().then((l) => { const achou = tesesDaPesquisa(r.consulta.grupos, l); if (n === vez && achou.length) caixa(achou); }).catch(() => {}); // sem a lista de teses, fica só o tema
+  caixa([]); return () => r.total && teses().then((l) => { const achou = tesesDaPesquisa(r.consulta.grupos, l); if (n === vez && achou.length) caixa(achou); }).catch(() => {}); // sem a lista de teses, fica só o tema
 }
 $("placar").addEventListener("click", (e) => { const b = e.target.closest("[data-resultado]"); if (!b) return;
   const { resultado = [], ...f } = estado.filtros, k = b.dataset.resultado, novo = resultado.includes(k) ? resultado.filter((x) => x !== k) : [...resultado, k];
@@ -180,6 +182,37 @@ $("ia").onclick = async () => {
   finally { b.disabled = false; b.textContent = nome; }
 };
 
+// ---------- assuntos acompanhados: a comparação roda aqui mesmo, quando a base muda
+const onde = (t) => (t.length ? t : padroes(cobertura.tribunais));
+const marcarAcompanhado = (sim) => { $("acompanhar").textContent = sim ? "Acompanhando" : "Acompanhar"; $("acompanhar").setAttribute("aria-pressed", sim); };
+$("acompanhar").onclick = () => {
+  if (acompanhado(estado)) { largar(idDaPesquisa(estado)); marcarAcompanhado(false); return recado("Você não acompanha mais este assunto."); }
+  const t = onde(estado.t), desde = desdeQuando(), foi = acompanhar(estado, t, atual.marcas(desde), retratoDaBase(cobertura.tribunais, t), desde);
+  if (foi === "ok") marcarAcompanhado(true);
+  recado({ ok: "Pronto. Quando houver acórdão novo, ele aparece no início do site.", cheio: "Você já acompanha 10 assuntos. Pare um deles no início do site.", nao: "Seu navegador não deixou guardar." }[foi]);
+};
+function desenharAcompanhados() {
+  const l = lerAcompanhados(); $("acompanhados").hidden = !!estado.q || !l.length;
+  const detalhe = (a) => [a.t.join(", "), Object.keys(a.filtros).length ? "com filtros" : ""].filter(Boolean).join(", ");
+  $("acompanhados").innerHTML = `<h2 class="secao">Você acompanha</h2><ul>${l.map((a, i) => `<li><a href="./?q=${encodeURIComponent(a.q)}" data-ver="${i}">${esc(a.q)}</a>${detalhe(a) ? `<small>${esc(detalhe(a))}</small>` : ""}${a.novos && !a.visto ? `<span class="novo">${num(a.novos)} ${a.novos === 1 ? "novo" : "novos"}</span>` : `<small>Nada novo</small>`}<button class="ler" type="button" data-largar="${i}" aria-label="Parar de acompanhar ${esc(a.q)}">Parar</button></li>`).join("")}</ul>`;
+}
+$("acompanhados").addEventListener("click", (e) => {
+  const v = e.target.closest("[data-ver]"), p = e.target.closest("[data-largar]"), a = lerAcompanhados()[(v ?? p)?.dataset.ver ?? p?.dataset.largar]; if (!a) return;
+  if (p) { largar(a.id); desenharAcompanhados(); return recado("Você não acompanha mais este assunto."); }
+  if (e.ctrlKey || e.metaKey) return; e.preventDefault();
+  estado = { q: a.q, t: a.t, filtros: a.filtros, ordem: "relevancia" }; desenharTribunais(); pesquisar(); scrollTo(0, 0);
+});
+async function conferirAcompanhados() {
+  for (const { id } of lerAcompanhados()) {
+    const a = lerAcompanhados().find((x) => x.id === id), base = a && retratoDaBase(cobertura.tribunais, a.onde); if (!a || a.base === base) continue;
+    try { // sem todas as palavras, a pesquisa traz acórdãos parecidos: não contam como novos
+      const r = await buscador.buscar(a.q, { tribunais: a.onde, filtros: a.filtros }), certo = !r.ampliada && !r.semTermo.length;
+      atualizar(id, (x) => (certo ? conferir(x, r.marcas(x.desde), base) : { ...x, base })); desenharAcompanhados();
+    } catch { /* sem conexão: confere na próxima visita */ }
+  }
+}
+window.addEventListener("storage", desenharAcompanhados); // mudou em outra aba
+
 // ---------- início
 function irPara(q) { fecharSugestoes(); $("q").blur(); if (q !== estado.q) estado.filtros = {}; estado.q = q; pesquisar(); }
 // A minuta tem um lugar no histórico, sem nada escrito no endereço: o botão Voltar do celular funciona.
@@ -187,7 +220,7 @@ const minuta = ligarMinuta({ buscar: (q) => buscador.buscar(q, { tribunais: esta
 function verMinuta(texto, topicos) {
   estado = { q: "", t: estado.t, filtros: {}, ordem: "relevancia" }; vez++; naTela = "";
   if (!history.state?.minuta) history.pushState({ minuta: true }, "", location.pathname);
-  pesquisar(false); $("inicio").hidden = true; document.body.classList.add("com-busca"); minuta.abrir(texto, topicos); scrollTo(0, 0);
+  pesquisar(false); $("inicio").hidden = $("acompanhados").hidden = true; document.body.classList.add("com-busca"); minuta.abrir(texto, topicos); scrollTo(0, 0);
 }
 const abrirTrecho = ligarTrecho({ temas: () => temas, verMinuta, pesquisar: (q) => irPara(q),
   carregar: assuntos,
@@ -216,14 +249,14 @@ document.addEventListener("click", (e) => { const t = e.target.closest("[data-in
 function desenharTribunais() { $("tribunais").innerHTML = listaTribunais(cobertura.tribunais, estado.t); mudouOnde(); }
 window.addEventListener("popstate", (e) => {
   estado = lerEndereco(); desenharTribunais(); pesquisar(false);
-  if (e.state?.minuta && minuta.tem()) { minuta.mostrar(true); $("inicio").hidden = true; document.body.classList.add("com-busca"); }
+  if (e.state?.minuta && minuta.tem()) { minuta.mostrar(true); $("inicio").hidden = $("acompanhados").hidden = true; document.body.classList.add("com-busca"); }
 });
 
 (async () => {
   estado = lerEndereco();
   const lendoTemas = fetch(CONFIG.dados + "entendimentos/indice.json", { cache: "no-cache" }).then((r) => r.json()).then((x) => x.temas).catch(() => []);
   try {
-    cobertura = await buscador.cobertura(); if (estado.q) buscador.abrir(estado.t).catch(() => {}); // o índice vem junto com os temas, sem esperar um pelo outro
+    cobertura = await buscador.cobertura();
   } catch { aviso("<p>Não foi possível carregar a base. Confira sua conexão e recarregue a página.</p>", true); return; }
   temas = await lendoTemas;
   fecharSugestoes = ligarSugestoes($("q"), $("sugestoes"), () => temas, irPara);
@@ -236,5 +269,5 @@ window.addEventListener("popstate", (e) => {
   desenharAreas();
   $("inicio").addEventListener("click", (e) => { const a = e.target.closest("button[data-area]")?.dataset.area; if (!a) return;
     area = area === a ? "" : a; desenharAreas(); $("inicio").querySelector(`button[data-area="${CSS.escape(a)}"]`).focus({ preventScroll: true }); if (area && $("daArea").getBoundingClientRect().bottom > innerHeight - 90) $("daArea").scrollIntoView({ behavior: "smooth", block: "center" }); });
-  if (estado.q) pesquisar(false); else buscador.abrir(estado.t).catch(() => {}); // adianta o índice
+  desenharAcompanhados(); if (estado.q) pesquisar(false); else conferirAcompanhados();
 })();
