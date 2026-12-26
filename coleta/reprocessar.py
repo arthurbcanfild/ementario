@@ -18,6 +18,7 @@ import tjba
 import tjdft
 import tjpr
 import tjsc
+import tjto
 import trf4
 
 LOTE = 20000
@@ -42,6 +43,9 @@ def refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado, proces
     if tribunal == "TJBA":
         e, decisao = tjba.esconder(e, decisao, materia)
         return e, decisao, *tjba.classificar(e, decisao, orgao, classe)
+    if tribunal in ("TJTO", "TJRR"):
+        e = tjba.esconder(e, None, materia)[0]
+        return e, decisao, *tjto.classificar(e, decisao, orgao, classe)
     if tribunal == "TJPR":
         return e, decisao, *tjpr.classificar(e, decisao, orgao, classe)
     if tribunal in ("STF", "TST"):
