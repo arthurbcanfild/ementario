@@ -142,6 +142,14 @@ function desenharOficial() {
     <p class="nota">Fontes: ${doTST() ? "pesquisa de jurisprudência do TST (súmulas e orientações) e Banco Nacional de Precedentes do CNJ (temas do STF e do TST)" : "Superior Tribunal de Justiça e Banco Nacional de Precedentes do CNJ (textos do STF)"}, listas de ${dataBr(T.precedentesEm)}.</p>` : `<p>Não encontramos súmula ou tema do STF ou do ${doTST() ? "TST" : "STJ"} sobre este assunto.</p>`);
 }
 
+// O que não é decisão de tribunal fica à parte e dobrado: ajuda a argumentar, mas não obriga o juiz.
+function desenharOrientacoes() {
+  const l = T.orientacoes ?? []; $("orientacoes").hidden = !l.length; if (!l.length) return;
+  $("orientacoes").innerHTML = `<h2>Outras orientações</h2><p class="nota"><b>Não são decisões de tribunal.</b> São enunciados aprovados por juristas nas Jornadas do Conselho da Justiça Federal. Ajudam a argumentar, mas o juiz não é obrigado a seguir. Alguns são antigos: confira se a lei citada mudou.</p>
+    <details class="dobra"><summary>${l.length === 1 ? "Ver o enunciado" : `Ver os ${l.length} enunciados`}</summary><ul class="oficiais">${l.map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a><div>${esc(x.texto)}</div></li>`).join("")}</ul></details>
+    <p class="nota">Fonte: Conselho da Justiça Federal, lista de ${dataBr(T.orientacoesEm)}.</p>`;
+}
+
 const refazer = () => { desenharNumeros(); desenharLista(); };
 const alternar = (e) => {
   const b = e.target.closest("button"); if (!b) return;
@@ -192,7 +200,7 @@ try {
   document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("assuntos").textContent = `Assuntos: ${assuntos(T.assuntos)}.`; $("compartilhar").hidden = false;
   $("tudo").hidden = $("partes").hidden = false; $("tudo").classList.remove("so-resumo"); $("carregando").hidden = true;
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${doTST() ? `<p class="nota">No TST, o mesmo acórdão costuma tratar de vários assuntos. Aqui o resultado é o deste assunto, tirado do trecho da ementa que fala dele; na pesquisa, aparece o do recurso inteiro. Boa parte é agravo contra a decisão que barrou o recurso: quando ele é negado, em geral o TST não chegou a examinar o assunto.</p>` : ""}${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
-  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); desenharLista(); marcarParte();
+  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); desenharOrientacoes(); desenharLista(); marcarParte();
   abrirParte(location.hash.slice(1)); if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 } catch (e) {
   if (!e.semTema) console.error(e);

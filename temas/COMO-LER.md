@@ -39,6 +39,7 @@ Não escrever número de processo; súmula e tema só se estiverem na ementa.
 - `favor` e `contra`: 4 a 6 uids cada, os casos mais claros (menos, se não houver).
 - Se houver acórdão lido de mais de um tribunal, dizer qual tribunal quando só um deles afirmou aquilo.
 - Ao dizer que o STF ou o STJ "ainda vai decidir" um tema, procurar o número dele nos acórdãos mais novos: os tribunais aplicam a decisão antes de a tese entrar na lista oficial (foi assim no ITBI, com o Tema 1348 do STF).
+- `enunciados` no tema são os números de cadastro na base do CJF, para o quadro "Outras orientações". Só entra o que trata mesmo do assunto e ainda vale: ficam de fora os que uma lei nova ou decisão do STF ou do STJ superou. Eles não entram no resumo, porque não são decisão de tribunal.
 - Não citar lei, súmula, tema ou julgado que não apareça nas ementas lidas ou na lista `sumulas`/`temas` do tema.
 
 **resumo.tribunais** (comparação entre tribunais; só quando houver pelo menos 5 acórdãos lidos de cada um)

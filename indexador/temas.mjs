@@ -112,6 +112,15 @@ export function precedentesDoTema(tema, prec) {
   const t = (tema.temas ?? []).map((n) => prec.temas.find((x) => x.tipo === "Tema" && x.numero === n)).filter(Boolean).map((x) => ({ nome: `Tema repetitivo ${x.numero} do STJ`, texto: x.tese || x.questao, semTese: !x.tese, falta: !!x.porPublicar, julgado: x.julgado, situacao: x.porPublicar ? "Já julgado; a tese ainda não foi publicada" : x.situacao, link: x.link }));
   return [...oficiais(tema, prec).map((x) => ({ nome: nomeOficial(x), texto: x.tese || x.questao, semTese: !x.tese, falta: jaJulgado(x), situacao: x.situacao && NOME_TST[x.tipo] && x.tipo !== "IRR" ? x.situacao : x.tese ? "" : jaJulgado(x) ? "A lista oficial diz “mérito julgado”, mas ainda não traz a tese" : "Ainda sem decisão final", link: x.link })), ...s, ...t];
 }
+// Quadro "Outras orientações": o que não é decisão de tribunal. `enunciados` no tema traz os números de cadastro da base do CJF.
+// O cancelado ou sem redação em vigor não entra: a montagem para, para alguém tirar do tema.
+export function orientacoesDoTema(tema, cjf) {
+  return (tema.enunciados ?? []).map((id) => {
+    const x = cjf.itens[id]; if (!x) throw new Error(`${tema.slug}: enunciado de cadastro ${id} não está na lista do CJF`);
+    if (!x.texto || /^\W*(?:cancelad|revogad|prejudicad)/i.test(x.texto)) throw new Error(`${tema.slug}: enunciado de cadastro ${id} não vale mais`);
+    return { nome: `Enunciado ${x.numero} da ${x.jornada} do CJF`, texto: x.texto, link: cjf.fonte + id };
+  });
+}
 // Só o que já vale: a pesquisa mostra a tese ou a súmula que fala de tudo o que a pessoa escreveu.
 export const tesesFixadas = (lista) => [...new Map(lista.flatMap(({ slug, precedentes }) => precedentes.filter((x) => !x.semTese && !x.falta && !/cancelad/i.test(x.situacao ?? "")).map((x) => [x.nome, { nome: x.nome, texto: x.texto.slice(0, 900), link: x.link, slug }]))).values()];
 // o STF julga e a tese demora a entrar na lista oficial; nesse meio-tempo os tribunais já aplicam a decisão
@@ -126,7 +135,7 @@ const oficiais = (tema, prec) => [...listados("STF", tema.stf, prec.stf), ...lis
 const estado = (x) => (x.cancelada ? "cancelada" : x.tese ? (/cancelad/i.test(x.situacao ?? "") && x.tipo !== "IRR" ? "com item cancelado" : "com tese") : jaJulgado(x) ? "julgado, tese fora da lista" : "sem tese");
 // "Aguardando a publicação do acórdão" ocupa o lugar da tese, mas não é tese: quando a verdadeira sair, o tema precisa ser relido
 export const semAguardando = (temas) => temas.map((x) => (/^\W*aguardando/i.test(x.tese ?? "") ? { ...x, tese: "", porPublicar: true } : x));
-export const lerPrecedentes = () => { const [p, f, t] = ["STJ", "STF", "TST"].map((x) => ler(`dados/precedentes/${x}.json`)); return { ...p, temas: semAguardando(p.temas), stf: f.itens, tst: t.itens, sumulasTST: t.sumulas, atualizado: [p.atualizado, f.atualizado].sort()[0] }; };
+export const lerPrecedentes = () => { const [p, f, t] = ["STJ", "STF", "TST"].map((x) => ler(`dados/precedentes/${x}.json`)); return { ...p, temas: semAguardando(p.temas), stf: f.itens, tst: t.itens, sumulasTST: t.sumulas, cjf: JSON.parse(fs.readFileSync(new URL("../coleta/enunciados_cjf.json", import.meta.url))), atualizado: [p.atualizado, f.atualizado].sort()[0] }; };
 // tudo o que é oficial e fala do assunto; serve para avisar quando surgir algo novo
 export function vigiados(tema, prec) {
   const v = re(tema.vigiar), r = {};
@@ -241,7 +250,7 @@ async function principal() {
     const texto = n ? textoDaPagina(n, J.dim.tribunal) : null, estados = Object.fromEntries(Object.entries(texto?.estados ?? {}).map(([s, e]) => [s, e.relacao]));
     const tam = gravar(tema.slug, { ...base, filtros: tema.filtros ?? {}, atualizado: cob.tribunais.map((t) => t.atualizado).sort().at(-1),
       avisos: cob.tribunais.filter((t) => t.aviso && J.dim.tribunal.includes(t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, semComparacao: tema.semComparacao ?? null, quemPoucos, recortes: tema.recortes.map((x) => x.nome), dim: J.dim, cubo: J.cubo,
-      precedentes: precedentesDoTema(tema, prec), precedentesEm: soTST(tema) ? prec.sumulasTST : prec.atualizado, consulta: consulta ?? partes[0]?.consulta, texto, mudou: novidades(n?.retrato, tema, prec), docs: J.docs });
+      precedentes: precedentesDoTema(tema, prec), precedentesEm: soTST(tema) ? prec.sumulasTST : prec.atualizado, orientacoes: orientacoesDoTema(tema, prec.cjf), orientacoesEm: prec.cjf.atualizado, consulta: consulta ?? partes[0]?.consulta, texto, mudou: novidades(n?.retrato, tema, prec), docs: J.docs });
     teses.push({ slug: tema.slug, precedentes: precedentesDoTema(tema, prec) });
     indice.push({ ...base, tribunais: J.dim.tribunal, estados, quem, busca: `${tema.apelidos ?? ""}, ${tema.recortes.map((x) => x.nome).join(", ")}` });
     console.log(`${tema.slug}: ${J.total} acórdãos | ${Object.entries(contas).map(([k, v]) => `${k} ${v.total}`).join(", ")} | recortes ${tema.recortes.map((_, i) => J.cubo.reduce((s, c) => s + (c[5] & (1 << i) ? c[6] : 0), 0))} | ${tam}`);

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { quemCriminal, quemCivel, donoDoRecurso } from "../site/nucleo/quem.js";
 import { doAssunto, secoes } from "../indexador/tst.mjs";
-import { mudancas, vigiados, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades } from "../indexador/temas.mjs";
+import { orientacoesDoTema, mudancas, vigiados, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades } from "../indexador/temas.mjs";
 
 const temas = JSON.parse(fs.readFileSync("temas/temas.json"));
 
@@ -158,4 +158,11 @@ test("temas do TST: súmulas e teses de lá existem na lista, canceladas por úl
   assert.deepEqual(precedentesDoTema(tema, prec).map((x) => [x.nome, !!x.situacao]), [["Súmula 338 do TST", false], ["Tema 55 do TST (recurso repetitivo)", false], ["Súmula 437 do TST", true]]);
   const v = vigiados(tema, prec); assert.equal(v["Súmula 437 do TST"], "cancelada"); assert.equal(v["Súmula 244 do TST"], "com tese"); assert.ok(!("Súmula 9" in v), "tema do TST não vigia a lista do STJ");
   assert.deepEqual(doTema(tema, ["STJ", "TJSC", "TST"]), ["TST"]);
+});
+
+test("outras orientações: nome, texto e link; o cancelado não entra calado", () => {
+  const cjf = { fonte: "https://x/", itens: { 5: { jornada: "I Jornada de Direito Civil", numero: "37", texto: "Texto." }, 6: { jornada: "J", numero: "1", texto: "Cancelado pelo En. 2." }, 7: { jornada: "J", numero: "2", texto: "", antiga: "Velho." } } };
+  assert.deepEqual(orientacoesDoTema({ slug: "a", enunciados: [5] }, cjf), [{ nome: "Enunciado 37 da I Jornada de Direito Civil do CJF", texto: "Texto.", link: "https://x/5" }]);
+  assert.deepEqual(orientacoesDoTema({ slug: "a" }, cjf), []);
+  for (const id of [6, 7, 8]) assert.throws(() => orientacoesDoTema({ slug: "a", enunciados: [id] }, cjf), /cadastro/);
 });
