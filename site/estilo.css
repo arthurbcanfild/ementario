@@ -315,7 +315,13 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 .linha-tribunal .faixa { grid-column: 1 / -1; margin-top: .45rem; } .linha-tribunal .relacao { grid-column: 1 / -1; margin-top: .5rem; line-height: 1.45; font-weight: 400; }
 .linha-tribunal > div { padding: 0 0 1rem; } .linha-tribunal > div > p { margin: .2rem 0 .7rem; } .linha-tribunal .ler { margin-top: .5rem; min-height: 2.75rem; text-align: left; font-size: .9375rem; }
 @media (min-width: 40rem) { .linha-tribunal summary { grid-template-columns: 7rem 1fr 9rem 6rem; padding-right: 2rem; } .linha-tribunal summary > small, .linha-tribunal .de { grid-row: auto; } }
-.so-diferem { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; margin-top: .4rem; font-size: 1rem; } .so-diferem input { width: 1.2rem; height: 1.2rem; accent-color: var(--caneta); flex: none; }
+/* marcar os tribunais que aparecem na página do tema: o ✓ diz quem está marcado sem depender da cor */
+.marcar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .5rem 0 1rem; } .marcar span { color: var(--suave); font-size: .9375rem; margin-right: .15rem; }
+.marcar button { min-height: 2.75rem; padding: .3rem .85rem; border: 1.5px solid var(--linha); border-radius: .3rem; background: var(--papel); font-weight: 600; }
+.marcar button[aria-pressed=true] { background: var(--capa); border-color: var(--capa); } .marcar button[aria-pressed=true]::before { content: "✓"; margin-right: .4rem; }
+.opcoes-temas { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.6rem; margin-top: .4rem; }
+.do-estado { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; min-height: 2.75rem; } .do-estado select { min-height: 2.75rem; max-width: 100%; border: 1.5px solid var(--tinta); border-radius: .3rem; background: var(--papel); padding: 0 .6rem; font-weight: 600; }
+.so-diferem { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; font-size: 1rem; } .so-diferem input { width: 1.2rem; height: 1.2rem; accent-color: var(--caneta); flex: none; }
 
 /* ---------- páginas de texto e rodapé */
 .texto > * { max-width: 44rem; }

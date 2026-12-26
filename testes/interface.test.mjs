@@ -2,10 +2,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs"; import path from "node:path";
-import { empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, aceitosEm, tarjaDe, teseDaEmenta, listaTribunais, nomeDaEscolha, ondeProcurou } from "../site/pecas.js";
+import { listaTemas, empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, aceitosEm, tarjaDe, teseDaEmenta, listaTribunais, nomeDaEscolha, ondeProcurou } from "../site/pecas.js";
 import { sugerir, temaDaPesquisa, tesesDaPesquisa, corrigir, assuntoDeTrabalho, filtrarTemas } from "../site/sugestoes.js";
 import { interpretar } from "../site/nucleo/busca.js";
-import { porTribunal, quemComparar, quadroTribunais } from "../site/comparar.js";
+import { porTribunal, quemComparar, quadroTribunais, padraoDe, botoesTribunais } from "../site/comparar.js";
 import { prepararAssuntos, assuntosDoTrecho, temasDoTrecho } from "../site/trecho.js";
 import { separarTopicos, ehTitulo, citacoesDoTexto, esconderDados } from "../site/peca.js";
 import { assuntos, perguntaMinuta, tribunalDoNumero } from "../site/formatar.js";
@@ -115,15 +115,16 @@ test("comparação entre tribunais: não aparece com um tribunal só e avisa qua
   assert.ok(p.includes("só 4 acórdãos do TJSC") && !p.includes("%"));
   assert.ok(semHtml(quadroTribunais({ ...CUBO, semComparacao: "É da Justiça Federal." }, String)).endsWith("É da Justiça Federal. Por isso não há comparação."));
 });
+const semBotoes = (h) => h.replace(/<div class="marcar".*?<\/div>/, "");
 test("comparação com três tribunais ou mais: uma linha para cada, STJ primeiro, sem percentual quando há poucos casos", () => {
   const T = { dim: { ...CUBO.dim, tribunal: ["TRF6", "STJ", "TRF2"] }, cubo: [[0, 0, 0, 0, 0, 0, 60], [0, 0, 0, 1, 0, 0, 40], [1, 0, 0, 0, 0, 0, 9], [2, 0, 0, 1, 0, 0, 50]], texto: { tribunais: { STJ: "Diz isto.", TRF6: "Diz aquilo.", relacao: "igual", comparacao: "Iguais." } } };
-  const bruto = quadroTribunais(T, String), h = semHtml(bruto); assert.equal(bruto.split('<details class="linha-tribunal">').length, 4);
+  const bruto = semBotoes(quadroTribunais(T, String)), h = semHtml(bruto); assert.equal(bruto.split('<details class="linha-tribunal">').length, 4);
   assert.ok(h.startsWith("O que cada tribunal decide") && h.includes("Aplicam a mesma regra") && h.indexOf("Diz isto.") < h.indexOf("TRF2") && h.indexOf("TRF2") < h.indexOf("Diz aquilo."));
   assert.ok(h.includes("poucos casos") && h.includes("40% aceitos") && h.includes("Ainda sem resumo deste tribunal") && h.includes("Ver os 9 acórdãos do STJ"));
 });
 test("outros estados: STJ e TJSC seguem lado a lado, e os demais ficam guardados, cada um com os seus números", () => {
   const linhas = [...CUBO.cubo, [2, 0, 0, 0, 0, 0, 30], [2, 0, 0, 1, 0, 0, 70]], dim = { ...CUBO.dim, tribunal: [...CUBO.dim.tribunal, "TJDFT"] };
-  const h = quadroTribunais({ dim, cubo: linhas }, String), t = semHtml(h), sem = semHtml(quadroTribunais(CUBO, String)), guardado = h.indexOf("outros-estados");
+  const h = semBotoes(quadroTribunais({ dim, cubo: linhas }, String)), t = semHtml(h), sem = semHtml(semBotoes(quadroTribunais(CUBO, String))), guardado = h.indexOf("outros-estados");
   assert.ok(t.startsWith("STJ e TJSC lado a lado") && t.includes("Ver outros estados: TJDFT") && t.includes("70% aceitos") && t.includes("Ainda sem resumo deste tribunal"));
   assert.ok(guardado > h.lastIndexOf('class="tribunal"') && h.indexOf("Tribunal de Justiça do Distrito Federal") > guardado); assert.ok(t.startsWith(sem.slice(0, sem.indexOf("O percentual mostra")).trimEnd()));
   assert.ok(semHtml(quadroTribunais({ dim, cubo: linhas, semComparacao: "É da Justiça Federal." }, String)).includes("Por isso não há comparação.Ver outros estados: TJDFT"));
@@ -137,13 +138,26 @@ test("outros estados com resumo: mostra se a regra é a do TJSC, o texto e quant
   const E = { texto: "Decide.", relacao: "parte", comparacao: "Exige prova.", lidos: 9 }, D = { ...dim, tribunal: [...dim.tribunal, "TJPR", "TJBA"] }, c3 = [...cubo, [3, 0, 0, 0, 0, 0, 100], [4, 0, 0, 0, 0, 0, 100]];
   const h = quadroTribunais({ dim: D, cubo: c3, texto: { estados: { TJDFT: E, TJPR: E, TJBA: E } } }, String); assert.ok(semHtml(h).includes("diferem do TJSC. Abra para ver em quê.")); assert.equal(h.match(/<span class="relacao"><b>Difere em um ponto do TJSC\.<\/b> Exige prova\.<\/span><\/summary>/g).length, 3);
 });
+test("tribunais à escolha: cada combinação mostra só o que foi escrito sobre ela", () => {
+  const dim = { ...CUBO.dim, tribunal: [...CUBO.dim.tribunal, "TJDFT", "TJPR"] }, cubo = [...CUBO.cubo, [2, 0, 0, 0, 0, 0, 100], [3, 0, 0, 1, 0, 0, 200]];
+  const texto = { tribunais: { STJ: "Diz isto.", TJSC: "Diz aquilo.", relacao: "parte", comparacao: "Diferem no prazo." }, estados: { TJDFT: { texto: "Decide assim.", relacao: "diferente", comparacao: "Exige mais prova.", lidos: 14 } } };
+  const ver = (...l) => semHtml(semBotoes(quadroTribunais({ dim, cubo, texto }, String, l))), antesDosOutros = (t) => t.split("Ver outros estados")[0];
+  const pr = ver("STJ", "TJPR"); assert.ok(pr.startsWith("STJ e TJPR lado a lado") && antesDosOutros(pr).includes("Ainda sem resumo deste tribunal") && !antesDosOutros(pr).includes("Diferem no prazo") && pr.includes("Ver outros estados: TJSC, TJDFT") && pr.includes("Diz aquilo."));
+  const df = ver("STJ", "TJDFT"); assert.ok(df.includes("Ainda não há texto comparando STJ e TJDFT") && antesDosOutros(df).includes("Decide assim.") && antesDosOutros(df).includes("Leitura de 14 acórdãos do TJDFT."));
+  const sc = ver("TJSC", "TJDFT"); assert.ok(sc.startsWith("TJSC e TJDFT lado a lado") && sc.includes("Decidem de forma diferente") && sc.includes("Exige mais prova.") && !sc.includes("o STJ recebe casos"));
+  const tres = ver("STJ", "TJSC", "TJPR"); assert.ok(tres.startsWith("O que cada tribunal decide") && tres.includes("STJ e TJSC: diferem em um ponto") && tres.includes("Diferem no prazo.") && tres.includes("Ver outros estados: TJDFT"));
+  const um = ver("TJPR"); assert.ok(um.startsWith("Comparar tribunais") && um.includes("Marque mais um tribunal") && um.includes("Defesa100%de 200"));
+  assert.deepEqual([padraoDe(dim.tribunal), padraoDe(dim.tribunal, "TJPR"), padraoDe(dim.tribunal, "TJBA"), padraoDe(["TRF6", "STJ", "TRF2"], "TJPR"), padraoDe(["TST"], "TJPR")], [["STJ", "TJSC"], ["STJ", "TJPR"], ["STJ", "TJSC"], ["STJ", "TRF2", "TRF6"], ["TST"]]);
+  assert.equal(botoesTribunais(["TST"], ["TST"]), ""); assert.deepEqual([...botoesTribunais(dim.tribunal, ["STJ"]).matchAll(/data-comparar="(\w+)" aria-pressed="(\w+)"/g)].map((m) => m[1] + m[2]), ["STJtrue", "TJSCfalse", "TJDFTfalse", "TJPRfalse"]);
+});
 test("assuntos do tema: uma frase curta, com sigla e nome próprio como são", () => {
   assert.equal(assuntos(["Dúvida leva ao júri?", "FGTS", "Justiça Federal ou Estadual"]), "dúvida leva ao júri, FGTS e Justiça Federal ou Estadual");
   assert.equal(assuntos(["Aaaa", "Bbbb", "Cccc", "Dddd"], 12), "aaaa, bbbb e mais 2"); assert.equal(assuntos(["Um"]), "um"); assert.equal(assuntos(["Imóvel, inclusive financiado", "Fazenda", "Cotas"]), "imóvel, inclusive financiado; Fazenda e cotas"); assert.equal(assuntos(), "");
 });
 test("filtro dos temas em que os tribunais diferem", () => {
   const T = [["a", "igual"], ["b", "parte"], ["c", "diferente"], ["d", null]].map(([slug, relacao]) => ({ slug, relacao, titulo: slug, pergunta: "", area: "x" }));
-  assert.deepEqual(filtrarTemas(T, { dif: true }).map((t) => t.slug), ["b", "c"]); assert.equal(filtrarTemas(T, {}).length, 4);
+  assert.deepEqual(filtrarTemas(T, { dif: true }).map((t) => t.slug), ["b", "c"]); assert.equal(filtrarTemas(T, {}).length, 4); const E = T.map((t, i) => ({ ...t, estados: i ? {} : { TJDFT: "diferente" } }));
+  assert.deepEqual(filtrarTemas(E, { dif: true, estado: "TJDFT" }).map((t) => t.slug), [T[0].slug]); assert.ok(listaTemas(E, true, "TJDFT").includes("TJDFT decide diferente do TJSC") && !listaTemas(E, true, "TJDFT").includes("STJ e TJSC"));
 });
 test("escolha de tribunais: sem escolha, valem os que abrem sozinhos", () => {
   const M = [{ sigla: "STF" }, { sigla: "STJ" }, { sigla: "TJSC" }, { sigla: "TST", padrao: false }, { sigla: "TRF6", padrao: false }], marcados = (h) => [...h.matchAll(/value="(\w+)" checked/g)].map((m) => m[1]);
