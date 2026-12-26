@@ -9,9 +9,9 @@ export const escRS = (s) => esc(s).replace(/R\$ (?=\d)/g, "R$\u00a0");
 export const principaisDe = (T) => T.dim.tribunal.filter((t) => !outroEstado(t));
 export function citasDe(T) {
   // no meio da frase, o número único (20 algarismos) atrapalha a leitura: fica só na ementa, que abre ao toque
-  // com vários tribunais, "Apelação Cível" não diz de onde veio: entra a sigla
-  const porId = new Map(T.docs.map((d) => [d.uid, d])), varios = principaisDe(T).length > 2;
-  const curto = (d) => (varios && / \d{7}-[\d.]+$/.test(d.processo) ? d.tribunal : d.processo.replace(/ \d{7}-[\d.]+$/, ""));
+  // no lugar dele entra a sigla: "TJSC, 24/10/2024" diz de onde veio e é mais curto que "Agravo de Execução Penal, 24/10/2024"
+  const porId = new Map(T.docs.map((d) => [d.uid, d]));
+  const curto = (d) => (/ \d{7}-[\d.]+$/.test(d.processo) ? d.tribunal : d.processo);
   const cita = (id, curta) => { const d = porId.get(id); return d ? `<a class="cita" data-uid="${esc(id)}" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(processoBr(curta ? curto(d) : d.processo))}, <span>${dataBr(d.julgado)}</span></a>` : ""; };
   const comCitas = (t) => escRS(t).replace(CITAS, (_, g) => { const l = [...g.matchAll(/\[([^\]]+)\]/g)].map((m) => cita(m[1], true)).filter(Boolean); return l.length ? ` (${l.join("; ")})` : ""; }).replace(/\)(?=[A-ZÀ-Úa-zà-ú])/g, ") ");
   return { cita, comCitas };
