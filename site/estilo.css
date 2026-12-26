@@ -49,6 +49,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; text-wrap: balance; }
 .capa p { margin: 0; max-width: 46ch; font-size: 1.125rem; }
 .capa h1 + p { margin-top: -.45rem; }
 .voltar { display: inline-block; color: var(--tinta); font-size: .9375rem; padding: .2rem 0; margin-bottom: .5rem; }
+.de-novo { margin: 1.5rem 0 1rem; }
 .caixa { position: relative; display: flex; max-width: 44rem; background: var(--papel); border: 2px solid var(--tinta); border-radius: .4rem; }
 .caixa input { flex: 1; min-width: 0; border: 0; background: none; padding: .8rem .85rem; font-size: 1.125rem; outline: 0; }
 .caixa:focus-within { outline: 3px solid var(--caneta); outline-offset: 2px; }
@@ -163,6 +164,7 @@ summary { cursor: pointer; padding: .7rem 0; font-weight: 600; }
 .botao:hover { background: var(--mesa); }
 .botao.cheio { background: var(--caneta); color: #fff; }
 .botao.cheio:hover { background: #142f80; }
+.capa .botao.compartilhar { margin-top: .9rem; border-color: var(--tinta); color: var(--tinta); background: none; }
 .botao.leve { border-color: var(--linha); font-weight: 500; font-size: .9375rem; padding: .35rem .75rem; }
 .acoes select, .dois select, .ordenar select, .periodo input { min-height: 2.75rem; border: 1.5px solid var(--linha); border-radius: .3rem; background: var(--papel); padding: 0 .6rem; }
 .ativos { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }

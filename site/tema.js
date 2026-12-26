@@ -6,7 +6,7 @@ import { quadroTribunais } from "./comparar.js";
 import { destaques } from "./nucleo/busca.js";
 
 const PAGINA = 5;
-const p0 = new URLSearchParams(location.search), slug = (p0.get("t") ?? "").replace(/[^a-z0-9-]/g, "");
+const p0 = new URLSearchParams(location.search), slug = (p0.get("t") ?? document.documentElement.dataset.tema ?? "").replace(/[^a-z0-9-]/g, "");
 let T, porId, visiveis = [], mostrados = 0;
 const est = { tribunal: "", orgao: "", quem: null, ano: "", resultado: "", recortes: new Set(), ordem: "relevancia" };
 
@@ -76,6 +76,13 @@ function desenharFiltros() {
   $("orgao").innerHTML = `<option value="">Todos</option>` + [...cont].sort((a, b) => b[1] - a[1]).map(([o, n]) => `<option value="${esc(T.dim.orgao[o])}">${esc(T.dim.orgao[o])} (${num(n)})</option>`).join("");
   $("tribunal").value = est.tribunal; $("orgao").value = est.orgao;
 }
+
+// ---------- compartilhar: o endereço próprio do tema mostra título e pergunta no cartão do link
+$("compartilhar").onclick = async () => {
+  const url = `${CONFIG.endereco}tema-${T.slug}.html`;
+  if (navigator.share) try { await navigator.share({ title: T.titulo, text: T.pergunta, url }); return; } catch (e) { if (e.name === "AbortError") return; }
+  copiar(url, "Link copiado.");
+};
 
 // ---------- acórdãos
 function marcasDe(d) {
@@ -149,7 +156,7 @@ try {
   const r = await fetch(`${CONFIG.dados}entendimentos/${slug}.json`, { cache: "no-cache" });
   if (!slug || r.status === 404) throw Object.assign(new Error("tema"), { semTema: true });
   T = await r.json(); porId = new Map(T.docs.map((d) => [d.uid, d]));
-  document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("pergunta").textContent = T.pergunta;
+  document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("pergunta").textContent = T.pergunta; $("compartilhar").hidden = false;
   $("tudo").hidden = $("partes").hidden = false; $("carregando").hidden = true;
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
   desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); desenharLista(); if (!matchMedia("(min-width: 60rem)").matches) marcarParte();
