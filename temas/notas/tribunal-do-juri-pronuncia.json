@@ -286,7 +286,13 @@
    "STJ-000855431",
    "TJSC-321741905211623759812005239038",
    "TJSC-321756487651089440381099798161"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Pede prova do crime e indícios de quem o cometeu, com um mínimo de prova feita diante do juiz [STJ-000874255]; em um caso, bastou o exame que ligou a arma apreendida ao homicídio [STJ-000837466]. Só testemunha que ouviu dizer não basta [STJ-1521678], salvo exceção como o medo causado pelo crime organizado [STJ-1528534]. A dúvida não serve para cobrir falta de prova [STJ-000870672].",
+   "TJSC": "Nos casos lidos, bastaram imagens de câmeras com testemunhas e reconhecimento por foto [TJSC-321741905211623759812005239038], ou confissão parcial com relatos das vítimas [TJSC-321748638637249183828055220660]. A Primeira Câmara diz que, nesta fase, a dúvida se resolve em favor da sociedade [TJSC-321730416590673210907457774133]. A Terceira deixou fora do júri um réu porque o inquérito não se confirmou diante do juiz [TJSC-321716913472875985292022828191].",
+   "relacao": "parte",
+   "comparacao": "Os dois pedem indícios de autoria, sem exigir certeza, mas a Primeira Câmara Criminal do TJSC, de 2023 a 2025, disse que a dúvida leva o réu a júri, em favor da sociedade. O STJ diz que essa ideia não cobre falta de prova, e a Terceira Câmara do TJSC seguiu o STJ em 2024."
+  }
  },
  "retrato": {
   "ate": "2026-11-26",

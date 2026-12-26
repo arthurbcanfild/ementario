@@ -286,7 +286,13 @@
    "TJSC-321731083455171333007301464714",
    "TJSC-321676635232021535511004990799",
    "TJSC-inf5032640982023824000820261126"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Exige tempo de posse, falta de oposição e intenção de ser dono [STJ-000882499]. O herdeiro pode pedir a usucapião de imóvel da herança, se provar que a posse é só dele [STJ-000877581] [STJ-1501898]. Quem ocupa bem público não consegue [STJ-955797]. Quem entrou por aluguel também perdeu, em caso que o STJ manteve sem reexaminar as provas [STJ-1527687].",
+   "TJSC": "Faz as mesmas exigências e examina as provas: contas de luz, cadastro do imóvel e testemunhas garantiram o imóvel a uma moradora [TJSC-321748371277809338610059230390]. Nega quando o imóvel foi emprestado e depois alugado [TJSC-321695913448856563729421945447] ou é público [TJSC-321676635232021535511004990799]. O herdeiro ganhou quando tinha a posse sozinho [TJSC-321675770133306975879999521088], mas perdeu quando só alegou isso de forma genérica [TJSC-321758548446086231227184746266].",
+   "relacao": "igual",
+   "comparacao": "A regra é a mesma nos dois. O TJSC examina as provas de cada caso, o que o STJ não faz. No imóvel de herança, os dois aceitam o pedido do herdeiro, mas uma câmara do TJSC foi mais rígida em 2025: encerrou o processo porque a posse exclusiva foi alegada de forma genérica."
+  }
  },
  "retrato": {
   "ate": "2026-11-26",

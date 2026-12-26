@@ -286,7 +286,13 @@
    "TJSC-321675965635570923109128122309",
    "TJSC-321746562724024421880380334072",
    "STJ-000829114"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Exige prova de abuso: empresa usada para fraudar, ou bens misturados com os dos sócios. Fechar de forma irregular ou não pagar os credores não basta [STJ-000917194], nem ter o mesmo endereço e os mesmos sócios de outra empresa [STJ-1521400]. Permitiu a cobrança quando os devedores passaram bens para uma empresa e continuaram mandando nela [STJ-1488377]. Para o consumidor, a regra é mais fácil e dispensa essa prova [STJ-931589].",
+   "TJSC": "Aplica a mesma exigência: empresa fechada de forma irregular e sem bens não basta [TJSC-321675965635570923109128122309] [TJSC-321746562724024421880380334072], e quem cobra precisa provar o abuso [TJSC-321717017680116031683352648263]. Permitiu a cobrança contra frigoríficos do mesmo grupo familiar que esvaziavam os bens de um para proteger o outro [TJSC-321716900403645575872522196116] e contra a empresa que escondia os bens do devedor [TJSC-321740082974618460350935509455].",
+   "relacao": "igual",
+   "comparacao": "Os dois seguem a mesma regra: sem prova de abuso, os bens dos sócios ficam fora, mesmo que a empresa tenha fechado sem pagar. Nos dois, a cobrança passa quando há sinais somados de bens misturados ou escondidos. A regra mais fácil do consumidor só aparece nos casos lidos do STJ."
+  }
  },
  "retrato": {
   "ate": "2026-11-24",

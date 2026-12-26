@@ -286,7 +286,13 @@
    "TJSC-321680716842376321577216518995",
    "STJ-958949",
    "STJ-956834"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Negativação errada gera indenização sem que a pessoa precise provar prejuízo [STJ-1527347]. Cobrança errada que não leva o nome ao cadastro, sozinha, não dá esse direito automático [STJ-958949]. A falta de aviso antes da inscrição também gera indenização, salvo se já havia outra anotação regular [STJ-1528547]. Mas, em caso do sistema do Banco Central (SCR), a Terceira Turma negou o pedido porque a dívida existia [STJ-956834].",
+   "TJSC": "Também dispensa a prova do prejuízo quando a dívida não existe ou já foi paga, e cabe à empresa mostrar de onde veio a dívida [TJSC-321753893076395411570665711638] [TJSC-321757618082809046799645706915]. Nega a indenização a quem já tinha outra anotação legítima [TJSC-321719930601067914078974418529], mas não quando ela já tinha sido retirada antes [TJSC-321706301459349397158695911927]. Quem diz que pagou e não prova perde [TJSC-321671122558344102400443499737].",
+   "relacao": "igual",
+   "comparacao": "Os dois aplicam a mesma regra: nome sujo por dívida que não existe dá indenização sem prova do prejuízo, e outra anotação legítima anterior costuma impedir o pagamento. O que muda é o assunto: nos casos lidos, o STJ discutiu mais o valor e o aviso antes da inscrição; o TJSC, se a dívida existia ou já estava paga."
+  }
  },
  "retrato": {
   "ate": "2026-11-24",

@@ -1,0 +1,37 @@
+# Modelo para um repositório de dados (um tribunal grande, ou um grupo que caiba em 1 GB).
+# 1. Criar o repositório público e, nele, .github/workflows/publicar.yml com este conteúdo.
+# 2. Trocar PARTES pelas bases que ele publica (nomes dos arquivos na release "base" do projeto).
+# 3. Ligar o GitHub Pages em Settings > Pages > Source: GitHub Actions, e rodar uma vez.
+# 4. No projeto principal, pôr o endereço em indexador/tribunais.json: "onde": ["https://USUARIO.github.io/REPOSITORIO/"]
+name: Publicar dados
+on:
+  schedule: [{ cron: "37 6 * * 1" }]   # segunda, 3h37 em Brasília, antes do site
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: publicar, cancel-in-progress: true }
+env:
+  PARTES: "TJSP-2026 TJSP-2025"
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: { name: github-pages }
+    env: { GH_TOKEN: "${{ github.token }}", NODE_OPTIONS: --max-old-space-size=12000 }
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: arthurbcanfild/projeto-jurisprudencia }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Baixar as bases
+        run: for p in $PARTES; do GITHUB_REPOSITORY=arthurbcanfild/projeto-jurisprudencia coleta/estado.sh baixar "$p"; test -f "dados/bases/$p.sqlite"; done
+      - name: Aplicar as regras atuais
+        run: for p in $PARTES; do python3 coleta/reprocessar.py "dados/bases/$p.sqlite"; done
+      # sem "onde": aqui o índice é montado de verdade
+      - run: node -e 'const f="indexador/tribunais.json",fs=require("fs"),t=JSON.parse(fs.readFileSync(f));for(const x of Object.values(t))delete x.onde;fs.writeFileSync(f,JSON.stringify(t))'
+      - run: node --no-warnings indexador/montar.mjs
+      - run: |
+          tam=$(du -sm dados/publicar | cut -f1); echo "índice: $tam MB" >> "$GITHUB_STEP_SUMMARY"
+          [ "$tam" -lt 1000 ] || { echo "::error::Passou de 1 GB. Divida em mais repositórios."; exit 1; }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dados/publicar }
+      - uses: actions/deploy-pages@v4

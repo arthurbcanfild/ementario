@@ -98,3 +98,34 @@ test("citação, placar e pergunta para IA", async () => {
   for (const x of ["A FAVOR", "CONTRA", "SOMENTE", "proibido citar", "[1]", "https://exemplo"]) assert.ok(p.includes(x), x);
   assert.equal(esc('<a b="1">'), "&#60;a b=&#34;1&#34;&#62;");
 });
+test("tribunal dividido por ano, com uma parte em outro endereço, responde igual ao inteiro", async () => {
+  const { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), dir = path.join(pasta, "partes"), sai = path.join(pasta, "ind4"), longe = path.join(pasta, "longe");
+  fs.mkdirSync(dir); fs.copyFileSync(arq, path.join(dir, "STJ.sqlite"));
+  const so = (nome, onde) => { const x = new DatabaseSync(path.join(dir, nome)); x.exec(`DELETE FROM acordaos WHERE NOT (${onde})`); x.close(); };
+  so("STJ.sqlite", "tribunal='STJ'");
+  fs.copyFileSync(arq, path.join(dir, "TJXX-2022.sqlite")); so("TJXX-2022.sqlite", "tribunal='TJXX' AND julgado<'2023'");
+  fs.copyFileSync(arq, path.join(dir, "TJXX-2023.sqlite")); so("TJXX-2023.sqlite", "tribunal='TJXX' AND julgado>='2023'");
+  execFileSync("node", ["--no-warnings", "indexador/montar.mjs", dir, sai]);
+  const cob = JSON.parse(fs.readFileSync(path.join(sai, "cobertura.json"))), t = cob.tribunais.find((x) => x.sigla === "TJXX");
+  assert.deepEqual(t.partes.map((p) => p.id), ["TJXX-2023", "TJXX-2022"]); assert.deepEqual([t.n, t.de, t.ate], [T.length, "2022-03-01", "2026-03-01"]);
+  // a parte mais antiga vai para outro servidor, que guarda uma versão mais nova que a conhecida aqui
+  fs.mkdirSync(longe); fs.renameSync(path.join(sai, "TJXX-2022"), path.join(longe, "TJXX-2022"));
+  const servir = (raiz) => new Promise((k) => { const s = http.createServer((q, r) => {
+    const a = path.join(raiz, q.url.split("?")[0]); if (!fs.existsSync(a)) { r.writeHead(404); return r.end(); }
+    const b = fs.readFileSync(a), m = /bytes=(\d+)-(\d+)/.exec(q.headers.range ?? ""); r.writeHead(m ? 206 : 200); r.end(m ? b.subarray(+m[1], +m[2] + 1) : b); }).listen(0, "127.0.0.1", () => k(s)); });
+  const [perto, fora] = await Promise.all([servir(sai), servir(longe)]), url = (s) => `http://127.0.0.1:${s.address().port}/`;
+  Object.assign(t.partes[1], { onde: url(fora), versao: "velha" }); fs.writeFileSync(path.join(sai, "cobertura.json"), JSON.stringify(cob));
+  try {
+    const d = new Buscador(fonteWeb(url(perto)));
+    for (const q of ["previdenciário", "guarda compartilhada", "remédio sem registro", '"auxílio-doença" OU guarda']) for (const tribunais of [["TJXX"], []]) {
+      const a = await b.buscar(q, { tribunais }), c = await d.buscar(q, { tribunais }), ids = async (r) => (await r.pagina(0, 50)).map((x) => x.uid).sort();
+      assert.equal(c.total, a.total, q); assert.deepEqual(c.placar, a.placar); assert.deepEqual(c.facetas.tribunal, a.facetas.tribunal); assert.deepEqual(c.anos, a.anos); assert.deepEqual(await ids(c), await ids(a));
+    }
+  } finally { perto.close(); fora.close(); }
+});
+test("tribunal que não abre sozinho só entra na pesquisa quando escolhido", async () => {
+  const f = fonteLocal(path.join(pasta, "ind")), c = structuredClone(await f.json("cobertura.json")); c.tribunais.find((t) => t.sigla === "TJXX").padrao = false;
+  const d = new Buscador({ ...f, json: async (n, ...r) => (n === "cobertura.json" ? c : f.json(n, ...r)) });
+  assert.deepEqual((await d.buscar("previdenciário")).facetas.tribunal, { STJ: 3 });
+  assert.deepEqual((await d.buscar("previdenciário", { tribunais: ["TJXX"] })).facetas.tribunal, { TJXX: 3 });
+});

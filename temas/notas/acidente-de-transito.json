@@ -286,7 +286,13 @@
    "TJSC-321731946846181028887793396315",
    "TJSC-321731404797273373313599219706",
    "STJ-940342"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "O dono do veículo paga junto com quem dirigia com culpa [STJ-927589], e quem bate atrás é tido como culpado, salvo prova em contrário [STJ-924669]. Há pensão mensal para quem perdeu parte da capacidade para sempre, mesmo que siga na profissão com mais esforço [STJ-941311]. O dano moral só muda se for baixo ou alto demais: ficaram R$ 120.000,00 por lesões graves [STJ-000847551] e R$ 10.000,00 em outro caso [STJ-924074].",
+   "TJSC": "Nos casos lidos, também condenou o dono do veículo [TJSC-321727895208380374542954275431] e quem bateu atrás sem provar o contrário [TJSC-321738877711348618544553021723]. Negou tudo quando a culpa foi só da vítima, como o motociclista de farol apagado à noite [TJSC-321728406785040778687819840865]. Deu pensão para a vida toda por invalidez permanente [TJSC-321689778262203708258881526822].",
+   "relacao": "igual",
+   "comparacao": "Os dois cobram do dono do veículo, presumem a culpa de quem bate atrás e dão pensão por perda permanente da capacidade de trabalho. Em 2024, o TJSC negou a pensão a uma pessoa com sequelas porque não se provou dificuldade no trabalho nem perda de renda; no caso do STJ, havia o esforço maior."
+  }
  },
  "retrato": {
   "ate": "2026-11-24",

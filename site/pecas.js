@@ -38,9 +38,10 @@ export function desfecho(t) {
 }
 export const cores = () => `<ul class="cores">${Object.values(RESULTADOS).map((r) => `<li><i style="background:${r.cor}"></i>${esc(r.nome)}</li>`).join("")}</ul>`;
 
+const RELACAO_CURTA = { igual: "aplicam a mesma regra", parte: "diferem em um ponto", diferente: "decidem de forma diferente" };
 // Uma pasta por área, com os temas dentro. `placar`: mostra também a faixa com os resultados.
 export function pasta(area, temas, { h = "h3", placar = false } = {}) {
-  const linha = (t) => (placar && t.placar ? faixa(t.placar) + desfecho(t) : `<small>${num(t.total)} acórdãos</small>`);
+  const linha = (t) => (placar && t.placar ? faixa(t.placar) + desfecho(t) + (RELACAO_CURTA[t.relacao] ? `<small class="pediu">STJ e TJSC: ${RELACAO_CURTA[t.relacao]}</small>` : "") : `<small>${num(t.total)} acórdãos</small>`);
   return `<section class="pasta" data-area="${esc(area)}"><${h}>${esc(area)}</${h}><ul class="temas">${temas.map((t) => `<li><a href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b><span>${esc(t.pergunta)}</span>${linha(t)}</a></li>`).join("")}</ul></section>`;
 }
 
@@ -158,4 +159,12 @@ export function itemAcordao(d, marcas, i, { nota = "", tam = 340 } = {}) {
       <div class="ementa">${a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${b < d.ementa.length ? " …" : ""}</div>
       ${cortada ? `<button class="ler" type="button" data-a="inteira" aria-expanded="false">Ler ementa inteira</button>` : ""}${d.decisao && !curta ? `<p class="decidiu">Decisão: ${esc(d.decisao)}.</p>` : ""}
       <div class="atos"><button type="button" data-a="citar">Copiar citação</button><button type="button" data-a="ementa">Copiar ementa</button><a href="${esc(d.link)}" target="_blank" rel="noopener">Abrir no ${esc(d.tribunal)}</a></div></li>`;
+}
+
+// Escolha de tribunais. Os que não abrem sozinhos ("padrao": false) ficam atrás de "Mais tribunais", a menos que já estejam no link.
+export function botoesTribunais(ts, marcados = []) {
+  if (ts.length < 2) return "";
+  const extra = ts.filter((t) => t.padrao === false), caixa = (v, n, some) => `<label${some ? " hidden" : ""}><input type="checkbox" value="${esc(v)}"><span>${esc(n)}</span></label>`;
+  const some = extra.filter((t) => !marcados.includes(t.sigla));
+  return caixa("", extra.length ? "Principais" : "Todos") + ts.map((t) => caixa(t.sigla, t.sigla, some.includes(t))).join("") + (some.length ? `<button type="button">Mais ${some.length} ${some.length === 1 ? "tribunal" : "tribunais"}</button>` : "");
 }

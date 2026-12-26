@@ -18,7 +18,7 @@ Para refazer um tema (só quando surgir súmula, repetitivo ou mudança clara no
 ```
 
 **quem**: quem entrou com o recurso ou a ação que ESTE acórdão julgou.
-- Tema criminal: `"defesa"` ou `"mp"`. Tema não criminal: `"autor"` ou `"reu"` (veja `nomes` do tema em `temas/temas.json`), pela posição no processo de origem.
+- Tema das áreas Criminal e Execução penal, ou com `"penal": true`: `"defesa"` ou `"mp"`. Tema não criminal: `"autor"` ou `"reu"` (veja `nomes` do tema em `temas/temas.json`), pela posição no processo de origem.
 - `null` quando a ementa não permite saber. Sem chute. Não basta o réu ser chamado de "agravante": confira se faz sentido com o que foi mantido.
 - Agravo negado contra decisão que já tinha beneficiado a defesa costuma ser do Ministério Público; só marque se o texto permitir.
 
@@ -37,6 +37,22 @@ Não escrever número de processo; súmula e tema só se estiverem na ementa.
 - `pontos`: 3 a 6, cada um com título curto e 2 a 4 frases. Toda afirmação com citação `[uid]` de acórdão lido. Sempre incluir as exceções e as divergências, com decisões dos dois lados.
 - Dizer "nos casos lidos" quando for o que se viu na amostra. Não falar em maioria, percentuais nem "pacífico" com base na amostra.
 - `favor` e `contra`: 4 a 6 uids cada, os casos mais claros (menos, se não houver).
+- Se houver acórdão lido de mais de um tribunal, dizer qual tribunal quando só um deles afirmou aquilo.
 - Não citar lei, súmula, tema ou julgado que não apareça nas ementas lidas ou na lista `sumulas`/`temas` do tema.
+
+**resumo.tribunais** (comparação entre tribunais; só quando houver pelo menos 5 acórdãos lidos de cada um)
+
+```json
+"tribunais":{"STJ":"... [STJ-000000000]","TJSC":"... [TJSC-000000000]","relacao":"parte","comparacao":"..."}
+```
+
+- Um texto por tribunal, de 1 a 3 frases (até 480 letras sem contar as citações), respondendo à `pergunta` do tema: o que ele decide e o que pesa. Cada texto cita só acórdãos lidos daquele tribunal (2 a 5).
+- `relacao`: `"igual"` (aplicam a mesma regra), `"parte"` (mesma regra geral, com diferença em um ponto concreto), `"diferente"` (respondem de forma diferente à mesma questão) ou `null` (as ementas não permitem comparar, por exemplo porque o STJ quase só não conheceu dos recursos).
+- `comparacao`: 1 ou 2 frases (até 340 letras), sem citação: onde combinam e onde diferem. Diferença precisa aparecer nas ementas; não inventar divergência porque os casos são diferentes.
+- O STJ não reexamina provas: recurso negado por isso não quer dizer que ele concorda com a tese. Decisão do TJSC anterior a uma mudança do STJ (tema, súmula, lei) não é divergência: dizer que é anterior, com a data.
+
+Se um dos tribunais não julga a mesma questão, não escreva `tribunais`: ponha o motivo em `semComparacao`, em `temas/temas.json`.
+
+Para completar um tema com acórdãos de um só tribunal: `node indexador/temas.mjs --ler <slug> 14 TJSC` separa os mais relevantes dele que ainda não foram lidos.
 
 Exemplo pronto: `temas/notas/furto-insignificancia.json`.

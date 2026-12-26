@@ -300,15 +300,99 @@
    "lado": "contra",
    "nota": "A vítima recorreu e perdeu. O tribunal local concluiu que o golpe foi ato de estelionatários, com a cooperação da própria vítima, sem falha na segurança do banco. O STJ manteve.",
    "trecho": "na conduta fraudulenta de terceiros estelionatários, aliada à cooperação indispensável da própria vítima"
+  },
+  "TJSC-321685107122058376316351790719": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. Ele dizia que a transferência da conta da empresa foi feita com token e senha, no celular do sócio, mas não provou como ela aconteceu. A falha no sistema foi atribuída a ele.",
+   "trecho": "INSTITUIÇÃO BANCÁRIA QUE NÃO COMPROVOU A FORMA PELA QUAL FOI REALIZADA A TRANSAÇÃO IMPUGNADA"
+  },
+  "TJSC-321702929490129887845102200186": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor recorreu e ganhou. A própria empresa ré reconheceu que houve fraude de terceiro. Fraude assim faz parte do risco do negócio, e ela deve pagar o prejuízo provado (Súmula 479 do STJ).",
+   "trecho": "FRAUDE PRATICADA POR TERCEIRO RECONHECIDA PELA RÉ"
+  },
+  "TJSC-321752102951992139461879078265": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. Os funcionários da agência ignoraram o alerta de segurança do próprio sistema, ajudaram o cliente a transferir dinheiro para golpistas e não avisaram do perigo.",
+   "trecho": "os funcionários da agência ignoraram o alerta de segurança emitido pelo próprio sistema e auxiliaram o consumidor a promover a transferência de valores para golpistas"
+  },
+  "TJSC-321680187795134932880466256045": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima recorreu e perdeu. Ela passou seus dados pessoais a um terceiro por conta própria, e o banco não teve nenhuma participação na fraude.",
+   "trecho": "APELANTE QUE LIVREMENTE FORNECE INFORMAÇÕES PESSOAIS A TERCEIRO"
+  },
+  "TJSC-321706818615562081822925776331": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A instituição recorreu e se livrou da condenação. O boleto falso veio por WhatsApp, de um contato que não era oficial, com beneficiário estranho e valor bem menor que a dívida. Faltou cuidado do consumidor.",
+   "trecho": "COM INFORMAÇÕES INCONSISTENTES A RESPEITO DO BENEFICIÁRIO E COM VALOR CONSIDERAVELMENTE INFERIOR ÀQUELE EFETIVAMENTE DEVIDO"
+  },
+  "TJSC-321732618214625939952516854237": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram e perderam. O cartão foi clonado e usado em 28 compras, no total de R$ 23.325,98. O banco não provou que tomou medidas de segurança: a dívida foi anulada e ele devolve R$ 1.810,00, mas sem dano moral.",
+   "trecho": "O banco não comprovou a regularidade das transações nem a adoção de medidas preventivas eficazes"
+  },
+  "TJSC-321708435272646234015233553699": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor recorreu e perdeu. No golpe do boleto por WhatsApp, ele não provou que achou o telefone no site do banco, mandou aos golpistas uma fatura verdadeira e pagou a outro beneficiário um valor menor que o combinado.",
+   "trecho": "BOLETO FALSO EMITIDO COM VALOR MENOR DO QUE O PACTUADO, COM INDICAÇÃO DE OUTRO BENEFICIÁRIO ESTRANHO À RELAÇÃO NEGOCIAL"
+  },
+  "TJSC-321728564670708189218538403367": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A instituição recorreu e só mudou os honorários. A cliente pagou um boleto falso, e mesmo assim o financiamento foi considerado quitado. A orientação que ela recebeu para se proteger da fraude foi insuficiente.",
+   "trecho": "A ré não forneceu orientações adequadas para prevenir a fraude"
+  },
+  "TJSC-321732650332265621451569560808": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A consumidora recorreu e ganhou. No golpe do motoboy, ela passou dados pessoais, mas o banco deixou passar operações fora do seu padrão. A dívida foi anulada, com dano moral porque o nome dela foi para o cadastro de devedores.",
+   "trecho": "a instituição financeira falhou ao não adotar medidas de segurança para evitar transações atípicas que fugiam ao padrão de consumo da cliente"
+  },
+  "TJSC-321753271413580450013837793589": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu e ganhou, com dano moral. Depois de um roubo, usaram seus cartões e o celular em Pix e em sete compras seguidas na mesma loja, no total de R$ 10.347,00. O banco não barrou o que fugia do seu perfil.",
+   "trecho": "sete compras consecutivas no mesmo estabelecimento totalizando R$ 10.347,00, concentração temporal incompatível com padrão natural de consumo"
+  },
+  "TJSC-321740157727538287579535914829": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O consumidor recorreu e recebe metade do prejuízo. Ele passou dados por telefone a um falso funcionário do banco, sem cuidado. O banco também falhou, porque não verificou operações fora do comum.",
+   "trecho": "DIVISÃO DE RESPONSABILIDADE, CADA QUAL ARCANDO COM A METADE DO PREJUÍZO"
+  },
+  "TJSC-321680700518102847074251276671": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A consumidora recorreu e ganhou. Houve fraude em um boleto emitido pela própria empresa ré. Isso faz parte do risco do negócio, e o prejuízo provado deve ser pago (Súmula 479 do STJ).",
+   "trecho": "FRAUDE DE BOLETO BANCÁRIO EMITIDO PELA RÉ"
+  },
+  "TJSC-inf5009300302026824003820261126": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e só diminuiu o valor. A empresa avisou do golpe e a conta foi bloqueada, mas a gerente atendeu os golpistas, que se passavam pelo cliente, e a fraude continuou. O banco paga o saldo perdido, sem dano moral.",
+   "trecho": "CONDUTA DA PREPOSTA QUE CONTRIBUIU PARA A CONTINUIDADE DA FRAUDE"
+  },
+  "TJSC-inf5014010652025824009120260728": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora recorreu e perdeu. O empréstimo consignado foi feito por uma pessoa da família, no celular dela e com validação do seu rosto. Não havia sinal de operação fora do perfil nem falha do banco.",
+   "trecho": "A inexistência de indícios de operação atípica ou incompatível com o perfil do consumidor afasta o dever do banco de acionar mecanismos extraordinários de segurança"
   }
  },
  "resumo": {
-  "frase": "Depende: se as operações fugiam do padrão do cliente e o banco não as barrou, o STJ costuma mandar o banco pagar, mesmo quando a vítima foi enganada. Se o golpe aconteceu fora do banco e não se provou falha dele, o prejuízo costuma ficar com a vítima.",
+  "frase": "Depende: se as operações fugiam do padrão do cliente e o banco não as barrou, o STJ e o TJSC costumam mandar o banco pagar, mesmo quando a vítima foi enganada. Se o golpe aconteceu fora do banco e não se provou falha dele, o prejuízo costuma ficar com a vítima.",
   "conclusivo": true,
   "pontos": [
    {
     "titulo": "Operações fora do padrão do cliente",
-    "texto": "Nos casos lidos, é o motivo que mais aparece para o banco pagar. Foi assim com uma cliente de 83 anos, em três operações no mesmo dia que somaram R$ 84.000,00 [STJ-1476911], e com outra, em operações de cerca de R$ 270.576,96 em dois dias [STJ-1437863]. O uso de senha e token não livra o banco automaticamente [STJ-1526927]."
+    "texto": "Nos casos lidos, é o motivo que mais aparece para o banco pagar. Foi assim com uma cliente de 83 anos, em três operações no mesmo dia que somaram R$ 84.000,00 [STJ-1476911], e com outra, em operações de cerca de R$ 270.576,96 em dois dias [STJ-1437863]. O uso de senha e token não livra o banco automaticamente [STJ-1526927]. No TJSC, também pesou o erro dos funcionários: eles ignoraram o alerta do próprio sistema [TJSC-321752102951992139461879078265] ou atenderam os golpistas depois que a fraude já tinha sido avisada [TJSC-inf5009300302026824003820261126]."
    },
    {
     "titulo": "Golpe do motoboy",
@@ -328,7 +412,7 @@
    },
    {
     "titulo": "Casos parecidos, respostas diferentes",
-    "texto": "O STJ não reexamina provas, então pesa muito o que o tribunal local concluiu [STJ-1496818]. Em 27/10/2026, a Terceira Turma manteve a condenação de uma instituição [STJ-1506561] e a decisão que livrou outra [STJ-1506582], as duas em golpe da falsa central (alguém liga fingindo ser do banco). A divisão do prejuízo com a vítima foi mantida em alguns casos [STJ-925676] [STJ-928094] e afastada em outros [STJ-1432756] [STJ-1494075]. Em um mesmo processo, a turma deixou o banco livre em setembro de 2025 [STJ-928472] e o condenou em março de 2026 [STJ-952774]."
+    "texto": "O STJ não reexamina provas, então pesa muito o que o tribunal local concluiu [STJ-1496818]. Em 27/10/2026, a Terceira Turma do STJ manteve a condenação de uma instituição [STJ-1506561] e a decisão que livrou outra [STJ-1506582], as duas em golpe da falsa central (alguém liga fingindo ser do banco). A divisão do prejuízo com a vítima foi mantida em alguns casos [STJ-925676] [STJ-928094] e afastada em outros [STJ-1432756] [STJ-1494075]. Em um mesmo processo, a turma deixou o banco livre em setembro de 2025 [STJ-928472] e o condenou em março de 2026 [STJ-952774]."
    }
   ],
   "favor": [
@@ -346,7 +430,13 @@
    "STJ-1478134",
    "STJ-1450117",
    "STJ-1520346"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "O banco paga quando deixa passar operações fora do padrão do cliente, mesmo que a vítima tenha sido enganada [STJ-1476911] [STJ-952774], e em 2026 o tribunal recusou dividir o prejuízo com ela em um caso assim [STJ-1432756]. Se o golpe aconteceu fora do banco, sem falha dele, não há devolução [STJ-1520346]. No boleto falso, manteve a decisão que culpou quem não conferiu o beneficiário [STJ-1486060].",
+   "TJSC": "O banco pagou quando não barrou gastos fora do padrão, no golpe do motoboy [TJSC-321732650332265621451569560808], e quando funcionários ignoraram o alerta do próprio sistema [TJSC-321752102951992139461879078265]. Não pagou quando a vítima deu seus dados por conta própria e ele não participou da fraude [TJSC-321680187795134932880466256045], nem no boleto falso recebido por WhatsApp, com outro beneficiário [TJSC-321706818615562081822925776331]. Em um caso, dividiu o prejuízo ao meio [TJSC-321740157727538287579535914829].",
+   "relacao": "igual",
+   "comparacao": "Os dois usam a mesma regra: o banco responde quando a segurança dele falha e fica livre quando não se prova falha. O que varia é dividir o prejuízo com a vítima: o TJSC dividiu ao meio em um caso de 2025; o STJ às vezes mantém a divisão, porque não reexamina provas, e às vezes a afasta, como em decisões de 2026."
+  }
  },
  "retrato": {
   "ate": "2026-11-26",

@@ -1,5 +1,7 @@
 // Monta o índice estático de cada tribunal a partir da base única.
 // Uso: node indexador/montar.mjs [pasta_das_bases] [pasta_saida] [TRIBUNAL...]
+// Base dividida por ano (TJSP-2024.sqlite) vira uma parte do tribunal. Tribunal publicado em outro repositório de dados
+// leva "onde" em tribunais.json, com o endereço de lá: a montagem só lê a cobertura dele, e a pesquisa busca o resto lá.
 import { DatabaseSync } from "node:sqlite";
 import { deflateRawSync } from "node:zlib";
 import fs from "node:fs";
@@ -113,7 +115,7 @@ function montar(db, tribunal, destino, maximo = 0) {
   const MB = (x) => (x / 1e6).toFixed(1) + " MB";
   console.log(`${tribunal}: ${N} acórdãos, ${ordem.length} termos | textos ${MB(txt.total)}, listas ${MB(post.total)}, posições ${MB(pos.total)}, termos ${MB(dic.total)}, colunas ${MB(off)}`);
   const anos = Object.fromEntries(db.prepare(`SELECT substr(julgado,1,4) a, count(*) n FROM acordaos ${ONDE} GROUP BY 1`).all(tribunal).map((r) => [r.a, r.n]));
-  return { sigla: tribunal, n: N, ...datas, versao, anos };
+  return { id: path.basename(destino), n: N, ...datas, versao, anos };
 }
 
 // Cada tribunal tem a própria base: dados/bases/STJ.sqlite
@@ -124,17 +126,30 @@ const bases = fs.statSync(origem).isDirectory() ? fs.readdirSync(origem).filter(
 fs.mkdirSync(saida, { recursive: true });
 const arqCob = path.join(saida, "cobertura.json");
 const cob = fs.existsSync(arqCob) ? JSON.parse(fs.readFileSync(arqCob)) : { tribunais: [] }, vistos = new Set();
+const partes = new Map(cob.tribunais.map((t) => [t.sigla, t.partes ?? [{ id: t.sigla, n: t.n, de: t.de, ate: t.ate, versao: t.versao, anos: t.anos, atualizado: t.atualizado }]]));
 for (const arq of bases) {
   const db = new DatabaseSync(arq, { readOnly: true });
   for (const { t } of db.prepare("SELECT DISTINCT tribunal t FROM acordaos").all()) {
     vistos.add(t);
     if (so.length && !so.includes(t)) continue;
-    const info = montar(db, t, path.join(saida, t), +(process.env.MAXIMO ?? fichas[t]?.maximo ?? 0));
+    const nome = path.basename(arq, ".sqlite"), id = nome.startsWith(`${t}-`) ? nome : t, info = montar(db, t, path.join(saida, id), +(process.env.MAXIMO ?? fichas[t]?.maximo ?? 0));
     info.atualizado = (db.prepare("SELECT max(em) e FROM arquivos").get()?.e ?? new Date().toISOString()).slice(0, 10);
-    cob.tribunais = [...cob.tribunais.filter((x) => x.sigla !== t), info];
+    partes.set(t, [...(partes.get(t) ?? []).filter((p) => p.id !== id && fs.existsSync(path.join(saida, p.id))), info]);
   }
   db.close();
 }
+for (const [t, f] of Object.entries(fichas)) if (f.onde && (!so.length || so.includes(t))) {
+  const l = [];
+  for (const onde of f.onde) {
+    const r = await fetch(`${onde}cobertura.json`, { cache: "no-store" }); if (!r.ok) throw new Error(`${t}: ${onde} respondeu ${r.status}`);
+    const x = (await r.json()).tribunais.find((y) => y.sigla === t); if (!x) throw new Error(`${t}: não está em ${onde}`);
+    l.push(...x.partes.map((p) => ({ ...p, onde })));
+  }
+  partes.set(t, l); vistos.add(t);
+}
+const juntar = (sigla, l) => ({ sigla, n: l.reduce((s, p) => s + p.n, 0), de: l.map((p) => p.de).sort()[0], ate: l.map((p) => p.ate).sort().at(-1), atualizado: l.map((p) => p.atualizado).sort().at(-1),
+  anos: l.reduce((o, p) => { for (const [a, n] of Object.entries(p.anos)) o[a] = (o[a] ?? 0) + n; return o; }, {}), partes: l.sort((a, b) => (a.id < b.id ? 1 : -1)) });
+cob.tribunais = [...partes].map(([t, l]) => juntar(t, l));
 const lugar = (s) => { const i = ordemFixa.indexOf(s); return i < 0 ? 999 : i; };
 cob.tribunais = cob.tribunais.filter((x) => vistos.has(x.sigla)).map((x) => ({ ...x, ...fichas[x.sigla] })).sort((a, b) => lugar(a.sigla) - lugar(b.sigla));
 cob.pendentes = local("pendentes.json");

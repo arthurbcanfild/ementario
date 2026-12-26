@@ -1,8 +1,9 @@
 // Peças da interface que decidem o que a pessoa lê. Textos inventados para teste.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, desfecho } from "../site/pecas.js";
+import { empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, desfecho, botoesTribunais } from "../site/pecas.js";
 import { sugerir, temaDaPesquisa, filtrarTemas } from "../site/sugestoes.js";
+import { porTribunal, quemComparar, quadroTribunais } from "../site/comparar.js";
 import { prepararAssuntos, assuntosDoTrecho, temasDoTrecho } from "../site/trecho.js";
 
 const semHtml = (h) => h.replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, x) => String.fromCharCode(x));
@@ -61,4 +62,31 @@ test("trecho colado: acha os assuntos escritos nele, sem repetir a mesma ideia, 
   assert.deepEqual(assuntosDoTrecho("violação " + "outra coisa qualquer aqui ".repeat(5) + "domicílio", por).map((a) => a.texto), []);
   const temas = [{ titulo: "Tráfico privilegiado", pesquisa: "tráfico privilegiado" }, { titulo: "Partilha de bens no divórcio", pesquisa: "partilha de bens divórcio" }];
   assert.deepEqual(temasDoTrecho(t, temas, por).map((x) => x.titulo), ["Tráfico privilegiado"]);
+});
+
+// cubo: [tribunal, órgão, ano, resultado, quem, recortes, quantidade]
+const CUBO = { dim: { tribunal: ["TJSC", "STJ"], orgao: ["x"], ano: ["2023", "2025"], resultado: ["negou", "aceitou"], quem: ["defesa", "mp", ""] },
+  cubo: [[0, 0, 0, 0, 0, 0, 60], [0, 0, 1, 1, 0, 1, 40], [0, 0, 1, 1, 1, 0, 50], [1, 0, 1, 0, 0, 0, 90], [1, 0, 1, 1, 0, 0, 10], [1, 0, 1, 1, 1, 0, 5]] };
+test("comparação entre tribunais: soma certo e só compara quem recorreu com casos que bastem", () => {
+  const c = porTribunal(CUBO); assert.deepEqual([c.TJSC.total, c.TJSC.de, c.TJSC.ate, c.STJ.total, c.STJ.de], [150, "2023", "2025", 105, "2025"]);
+  assert.deepEqual(c.TJSC.placar, { negou: 60, aceitou: 90 }); assert.deepEqual(quemComparar(c), ["defesa"]);
+  const h = semHtml(quadroTribunais({ ...CUBO, texto: { tribunais: { STJ: "Diz isto.", TJSC: "Diz <b>aquilo</b>.", relacao: "parte", comparacao: "Diferem no prazo." } } }, (t) => t.replaceAll("<", "&#60;")));
+  assert.ok(h.indexOf("STJ e TJSC lado a lado") === 0 && h.includes("Diferem em um ponto") && h.includes("60% dos recursos") && h.includes("Defesa40%de 100") && h.includes("Defesa10%de 100"));
+  assert.ok(h.includes("feitos por IA")); assert.ok(!h.includes("Ministério Público"));
+});
+test("comparação entre tribunais: não aparece com um tribunal só e avisa quando a base é pequena", () => {
+  assert.equal(quadroTribunais({ dim: { ...CUBO.dim, tribunal: ["STJ"] }, cubo: [[0, 0, 0, 0, 0, 0, 50]] }, String), "");
+  const p = semHtml(quadroTribunais({ dim: CUBO.dim, cubo: [[0, 0, 0, 0, 0, 0, 4], [1, 0, 0, 0, 0, 0, 500]] }, String));
+  assert.ok(p.includes("só 4 acórdãos do TJSC") && !p.includes("%"));
+  assert.ok(semHtml(quadroTribunais({ ...CUBO, semComparacao: "É da Justiça Federal." }, String)).endsWith("É da Justiça Federal. Por isso não há comparação."));
+});
+test("filtro dos temas em que os tribunais diferem", () => {
+  const T = [["a", "igual"], ["b", "parte"], ["c", "diferente"], ["d", null]].map(([slug, relacao]) => ({ slug, relacao, titulo: slug, pergunta: "", area: "x" }));
+  assert.deepEqual(filtrarTemas(T, { dif: true }).map((t) => t.slug), ["b", "c"]); assert.equal(filtrarTemas(T, {}).length, 4);
+});
+test("escolha de tribunais: os que não abrem sozinhos ficam guardados, menos os do link", () => {
+  const T = [{ sigla: "STJ" }, { sigla: "TJSC" }], M = [...T, { sigla: "TJSP", padrao: false }, { sigla: "TJRS", padrao: false }];
+  assert.equal(semHtml(botoesTribunais(T)), "TodosSTJTJSC"); assert.equal(botoesTribunais([T[0]]), "");
+  assert.ok(semHtml(botoesTribunais(M)).endsWith("Mais 2 tribunais")); assert.equal(botoesTribunais(M).split("<label hidden>").length, 3);
+  assert.ok(semHtml(botoesTribunais(M, ["TJSP"])).endsWith("Mais 1 tribunal")); assert.equal(botoesTribunais(M, ["TJSP"]).split("<label hidden>").length, 2);
 });

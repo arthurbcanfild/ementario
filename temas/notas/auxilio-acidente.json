@@ -286,7 +286,13 @@
    "TJSC-321733842497340172807589560493",
    "TJSC-321678900791720261565532508862",
    "STJ-000868553"
-  ]
+  ],
+  "tribunais": {
+   "STJ": "Basta lesão pequena, desde que venha do acidente e reduza a capacidade para o trabalho de sempre [STJ-1526307], mas o STJ não revê o que o tribunal local concluiu sobre essa perda com base na perícia [STJ-1527441]. Só deixa juntar com aposentadoria se a lesão e a aposentadoria forem anteriores a 11/11/1997 [STJ-000868553]. Sem auxílio-doença nem pedido ao INSS, o pagamento conta de quando o INSS foi chamado ao processo [STJ-955964].",
+   "TJSC": "Nos casos lidos, aceitou sequela pequena que exige mais esforço [TJSC-321697558098927672954304187745] e negou a que não atrapalha o trabalho [TJSC-321678900791720261565532508862] ou sem prova de que veio dele [TJSC-321759266981517565963526905021]. Na perda da ponta de um dedo, uma câmara negou em 2023, seguindo o laudo [TJSC-321687526395911634901882106719], e outra deu em 2024, contra a perícia [TJSC-321726583862989468736095650053].",
+   "relacao": "igual",
+   "comparacao": "Os dois seguem o Tema 416 (sequela pequena basta, se reduzir a capacidade para o trabalho) e não deixam somar o benefício com aposentadoria posterior a novembro de 1997. Como o STJ não revê a perícia, essa parte acaba decidida no tribunal local, e câmaras do TJSC divergiram sobre a perda da ponta de um dedo."
+  }
  },
  "retrato": {
   "ate": "2026-11-24",

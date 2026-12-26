@@ -2,6 +2,7 @@
 import { CONFIG, RESULTADOS } from "./config.js";
 import { num, dataBr, esc, processoBr, citacao, frasePlacar } from "./formatar.js";
 import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, alternarEmenta, porCento, NOMES_QUEM } from "./pecas.js";
+import { quadroTribunais } from "./comparar.js";
 import { destaques } from "./nucleo/busca.js";
 
 const PAGINA = 5;
@@ -27,8 +28,9 @@ function somar({ quem = est.quem, recortes = est.recortes, ano: soAno = est.ano,
 
 // ---------- resumo
 const CITAS = /\s*((?:\[[A-Z0-9]+-[\w-]+\]\s*)+)/g;
-const cita = (id) => { const d = porId.get(id); return d ? `<a class="cita" data-uid="${esc(id)}" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(processoBr(d.processo))}, ${dataBr(d.julgado)}</a>` : ""; };
-const comCitas = (t) => esc(t).replace(CITAS, (_, g) => ` (${[...g.matchAll(/\[([^\]]+)\]/g)].map((m) => cita(m[1])).filter(Boolean).join("; ")})`).replace(/\)(?=[A-ZÀ-Úa-zà-ú])/g, ") ");
+// no meio da frase, o número único (20 algarismos) atrapalha a leitura: fica só na ementa, que abre ao toque
+const cita = (id, curta) => { const d = porId.get(id); return d ? `<a class="cita" data-uid="${esc(id)}" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(processoBr(curta ? d.processo.replace(/ \d{7}-[\d.]+$/, "") : d.processo))}, <span>${dataBr(d.julgado)}</span></a>` : ""; };
+const comCitas = (t) => esc(t).replace(CITAS, (_, g) => ` (${[...g.matchAll(/\[([^\]]+)\]/g)].map((m) => cita(m[1], true)).filter(Boolean).join("; ")})`).replace(/\)(?=[A-ZÀ-Úa-zà-ú])/g, ") ");
 function desenharResumo() {
   const R = T.texto;
   if (!R) { $("resumo").innerHTML = `<h2>Resumo</h2><p>Este tema ainda não tem resumo. Os números e os acórdãos abaixo já estão prontos.</p>`; return; }
@@ -40,6 +42,16 @@ function desenharResumo() {
     ${R.pontos.map((p) => `<h3>${esc(p.titulo)}</h3><p>${comCitas(p.texto)}</p>`).join("")}
     <details class="dobra" open><summary>Decisões dos dois lados</summary>${lado("favor")}${lado("contra")}</details>`;
 }
+
+// ---------- comparação entre tribunais
+function desenharTribunais() {
+  const h = quadroTribunais(T, comCitas); $("tribunais").hidden = $("irTribunais").hidden = !h; $("tribunais").innerHTML = h;
+  $("irTribunais").textContent = T.dim.tribunal.length > 2 ? "Tribunais" : [...T.dim.tribunal].sort((a) => (a === "STJ" ? -1 : 1)).join(" e ");
+}
+$("tribunais").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-tribunal]"); if (!b) return;
+  est.tribunal = b.dataset.tribunal; est.orgao = ""; desenharFiltros(); refazer(); $("acordaos").scrollIntoView();
+});
 
 // ---------- números
 const linha = (attr, nome, r, ativo) => `<button type="button" ${attr} aria-pressed="${ativo}" ${r.total ? "" : "disabled"}><span>${esc(nome)}</span><b>${num(r.total)}</b><small>${r.total && !est.resultado ? porCento(aceitos(r.placar), r.total) : "–"}</small></button>`;
@@ -54,7 +66,7 @@ function desenharNumeros() {
   // com poucos identificados, uma tabela enganaria: fica só a frase
   const poucos = T.quemPoucos; $("notaQuem").textContent = poucos ? `Neste assunto, a ementa só deixa claro quem recorreu em ${num(soma - ni)} de ${num(soma)} acórdãos. É pouco para um placar por quem recorreu; quando dá para saber, está escrito em cada acórdão abaixo.` : `A ementa permitiu identificar em ${num(soma - ni)} de ${num(soma)} acórdãos. O percentual de cada lado vale só para esses.`;
   $("quem").innerHTML = poucos ? "" : `<div class="linhas">${cabeca("Quem recorreu ou pediu")}${todos.map(([q, x]) => linha(`data-q="${q}"`, nomeQuem(q), x, est.quem === q)).join("")}</div>`;
-  $("ativos").innerHTML = [...est.recortes].map((i) => [`data-r="${i}"`, T.recortes[i]]).concat(est.quem === null ? [] : [[`data-q="${est.quem}"`, nomeQuem(est.quem)]], est.ano ? [[`data-ano="${est.ano}"`, est.ano]] : [], est.resultado ? [[`data-resultado="${est.resultado}"`, RESULTADOS[est.resultado].nome]] : []).map(([a, n]) => `<button type="button" ${a} aria-label="Retirar filtro ${esc(n)}">${esc(n)} ✕</button>`).join("");
+  $("ativos").innerHTML = [...est.recortes].map((i) => [`data-r="${i}"`, T.recortes[i]]).concat(est.tribunal ? [[`data-t="${est.tribunal}"`, est.tribunal]] : [], est.quem === null ? [] : [[`data-q="${est.quem}"`, nomeQuem(est.quem)]], est.ano ? [[`data-ano="${est.ano}"`, est.ano]] : [], est.resultado ? [[`data-resultado="${est.resultado}"`, RESULTADOS[est.resultado].nome]] : []).map(([a, n]) => `<button type="button" ${a} aria-label="Retirar filtro ${esc(n)}">${esc(n)} ✕</button>`).join("");
 }
 function desenharFiltros() {
   $("tribunal").innerHTML = `<option value="">${T.dim.tribunal.length > 1 ? "Todos" : `${esc(T.dim.tribunal[0])} (único na base)`}</option>` + (T.dim.tribunal.length > 1 ? T.dim.tribunal.map((t) => `<option>${esc(t)}</option>`).join("") : "");
@@ -101,6 +113,7 @@ const alternar = (e) => {
   else if (b.dataset.q !== undefined) est.quem = est.quem === b.dataset.q ? null : b.dataset.q;
   else if (x.resultado) est.resultado = est.resultado === x.resultado ? "" : x.resultado;
   else if (x.ano) est.ano = "";
+  else if (x.t) { est.tribunal = est.orgao = ""; desenharFiltros(); }
   refazer(); if (e.currentTarget.id !== "ativos") document.querySelector(sel)?.focus({ preventScroll: true });
 };
 for (const x of ["recortes", "quem", "ativos", "placar"]) $(x).addEventListener("click", alternar);
@@ -126,7 +139,7 @@ try {
   document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("pergunta").textContent = T.pergunta;
   $("tudo").hidden = $("partes").hidden = false; $("carregando").hidden = true;
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
-  desenharResumo(); desenharFiltros(); desenharNumeros(); desenharOficial(); desenharLista();
+  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); desenharLista();
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 } catch (e) {
   if (!e.semTema) console.error(e);
