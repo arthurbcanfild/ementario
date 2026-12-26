@@ -122,20 +122,31 @@ export function retrato(docs, tema, prec, partes = []) {
   for (const p of partes) for (const [t, , , r, , , n] of p.linhas) soma(t, r, n);
   return { ate: docs.reduce((m, d) => (d.julgado > m ? d.julgado : m), ""), tribunais, internos, precedentes: vigiados(tema, prec) };
 }
+// O que saiu de oficial depois do resumo, em palavras: é o único aviso de mudança que aparece na página.
+export function novidades(antes, tema, prec) {
+  if (!antes) return [];
+  return Object.entries(vigiados(tema, prec)).filter(([k, v]) => antes.precedentes[k] !== v).flatMap(([k, v]) => {
+    const nome = /STF/.test(k) ? k : `${k} do STJ`, fem = /^(?:S[úu]mula|ADI)/.test(k), era = antes.precedentes[k], julgado = /^julgado/.test(v);
+    if (v === "cancelada") return era ? [`a ${nome} foi cancelada`] : [];
+    if (!era) return [`${fem ? "nova" : "novo"} ${nome}${v === "sem tese" ? ", ainda sem decisão" : julgado ? ", já julgado, com a tese por publicar" : ""}`];
+    if (julgado) return [`o ${nome} foi julgado, mas a tese ainda não foi publicada`];
+    return [`${fem ? "a" : "o"} ${nome} foi ${/^com tese/.test(v) && !/^com tese/.test(era) ? "decidid" : "atualizad"}${fem ? "a" : "o"}`];
+  });
+}
 // Um tema só é refeito se surgir súmula ou repetitivo, ou se o resultado mudar claramente. Cada tribunal é comparado com ele
 // mesmo, só no tipo de recurso que ele mais julga no tema (no STJ, em geral, agravos internos; no TJSC, apelações), e pela data
 // do julgamento: acórdão antigo que entra porque a coleta cresceu muda a média sem que o tribunal tenha mudado.
 // As partes guardadas nos repositórios de dados só trazem o ano e por isso não entram nesta conta.
+// Esta lista sai no registro da montagem, para quem cuida do site; a mudança de percentual não aparece na página.
 export function mudancas(antes, docs, tema, prec) {
   if (!antes) return [];
-  const m = [], p100 = (x) => Math.round(x * 100), aceitos = (l) => l.filter((d) => ["aceitou", "em_parte"].includes(d.resultado)).length / l.length;
-  for (const [k, v] of Object.entries(vigiados(tema, prec))) if (antes.precedentes[k] !== v) m.push(`${/STF/.test(k) ? k : k + " do STJ"}: ${antes.precedentes[k] ? "situação alterada" : "novo"}`);
+  const m = novidades(antes, tema, prec), p100 = (x) => Math.round(x * 100), aceitos = (l) => l.filter((d) => ["aceitou", "em_parte"].includes(d.resultado)).length / l.length;
   for (const [t, l] of Object.entries(Object.groupBy(docs, (d) => d.tribunal))) {
     if (outroEstado(t) || !(antes.tribunais[t] || antes.internos?.[t])) continue; // o resumo do alto da página não fala dele
     const { true: internos = [], false: outros = [] } = Object.groupBy(l, interno), maior = internos.length > outros.length ? internos : outros;
     const velhos = maior.filter((d) => d.julgado <= antes.ate), novos = maior.filter((d) => d.julgado > antes.ate); if (novos.length < 50 || velhos.length < 50) continue;
     const era = aceitos(velhos), agora = aceitos(novos);
-    if (Math.abs(agora - era) >= 0.1) m.push(`no ${t}, os ${maior === internos ? "agravos internos e embargos" : "recursos"} aceitos passaram de ${p100(era)}% para ${p100(agora)}% nos ${novos.length} acórdãos julgados depois de ${dataBr(antes.ate)}`);
+    if (Math.abs(agora - era) >= 0.1) m.push(`no ${t}, os ${maior === internos ? "agravos internos e embargos" : "recursos"} aceitos passaram de ${p100(era)}% para ${p100(agora)}% nos ${novos.length.toLocaleString("pt-BR")} acórdãos julgados depois de ${dataBr(antes.ate)}`);
   }
   return m;
 }
@@ -204,7 +215,7 @@ async function principal() {
     const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, pesquisa: tema.pesquisa, total: J.total, de: J.de, ate: J.ate, resumo: !!n, placar: J.placar, nomes: tema.nomes ?? null, leis: tema.leis ?? [], relacao: n?.resumo.tribunais?.relacao ?? null };
     const tam = gravar(tema.slug, { ...base, filtros: tema.filtros ?? {}, atualizado: cob.tribunais.map((t) => t.atualizado).sort().at(-1),
       avisos: cob.tribunais.filter((t) => t.aviso && J.dim.tribunal.includes(t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, semComparacao: tema.semComparacao ?? null, quemPoucos, recortes: tema.recortes.map((x) => x.nome), dim: J.dim, cubo: J.cubo,
-      precedentes: precedentesDoTema(tema, prec), precedentesEm: prec.atualizado, consulta: consulta ?? partes[0]?.consulta, texto: n ? textoDaPagina(n, J.dim.tribunal) : null, mudou, docs: J.docs });
+      precedentes: precedentesDoTema(tema, prec), precedentesEm: prec.atualizado, consulta: consulta ?? partes[0]?.consulta, texto: n ? textoDaPagina(n, J.dim.tribunal) : null, mudou: novidades(n?.retrato, tema, prec), docs: J.docs });
     indice.push({ ...base, tribunais: J.dim.tribunal, quem, busca: `${tema.apelidos ?? ""}, ${tema.recortes.map((x) => x.nome).join(", ")}` });
     console.log(`${tema.slug}: ${J.total} acórdãos | ${Object.entries(contas).map(([k, v]) => `${k} ${v.total}`).join(", ")} | recortes ${tema.recortes.map((_, i) => J.cubo.reduce((s, c) => s + (c[5] & (1 << i) ? c[6] : 0), 0))} | ${tam}`);
   }
