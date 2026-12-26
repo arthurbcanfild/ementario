@@ -59,7 +59,10 @@ def pedir(ini, fim, pagina):
     for espera in (15, 60, 240, None):
         try:
             with urllib.request.urlopen(ped, timeout=90) as r:
-                return json.load(r)
+                d = ((json.load(r).get("data") or {}).get("filter") or {})
+                if "itemCount" in d and d.get("decisoes") is not None:
+                    return d
+                erro = "resposta fora do formato"  # acontece de vez em quando; pedindo de novo, vem certa
         except urllib.error.HTTPError as e:
             if e.code in (400, 401, 403, 429):
                 raise Parar(f"o site recusou o pedido ({e.code})") from e
@@ -85,10 +88,8 @@ def ler_semana(ini, fim):
     """O site repete a mesma decisão (até metade dos itens de um dia) e conta as repetições no total."""
     itens, vieram, total, pagina = {}, 0, None, 0
     while total is None or pagina * POR_PAGINA < total:
-        d = ((pedir(ini, fim, pagina).get("data") or {}).get("filter") or {})
+        d = pedir(ini, fim, pagina)
         time.sleep(PAUSA)
-        if "itemCount" not in d:
-            raise Parar(f"resposta fora do formato em {ini}")
         total = d["itemCount"]
         for r in d["decisoes"]:
             i = identificar(r)
