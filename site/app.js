@@ -6,7 +6,7 @@ import { $, recado, barraPlacar, faixa, aceitosEm, graficoAnos, itemAcordao, ato
 import { ligarSugestoes, temaDaPesquisa, tesesDaPesquisa, corrigir, palavrasConhecidas, assuntoDeTrabalho } from "./sugestoes.js";
 import { ligarTrecho, ehTrecho } from "./colar.js";
 import { ligarMinuta } from "./minuta.js";
-import { lerAcompanhados, acompanhado, acompanhar, largar, conferir, atualizar, retratoDaBase, idDaPesquisa, desdeQuando } from "./acompanhar.js";
+import { lerAcompanhados, acompanhado, acompanhar, largar, conferir, incluirTribunais, atualizar, retratoDaBase, idDaPesquisa, desdeQuando } from "./acompanhar.js";
 
 const PAGINA = 10, NA_IA = 15;
 const CAMPOS = { resultado: "Resultado", materia: "Matéria", orgao: "Órgão julgador", relator: "Relator", classe: "Classe" };
@@ -206,10 +206,12 @@ $("acompanhados").addEventListener("click", (e) => {
 });
 async function conferirAcompanhados() {
   for (const { id } of lerAcompanhados()) {
-    const a = lerAcompanhados().find((x) => x.id === id), base = a && retratoDaBase(cobertura.tribunais, a.onde); if (!a || a.base === base) continue;
+    const a = lerAcompanhados().find((x) => x.id === id); if (!a) continue;
+    const mais = a.t.length ? [] : onde([]).filter((s) => !a.onde.includes(s)), todos = [...a.onde, ...mais], base = retratoDaBase(cobertura.tribunais, todos); if (a.base === base) continue;
     try { // sem todas as palavras, a pesquisa traz acórdãos parecidos: não contam como novos
-      const r = await buscador.buscar(a.q, { tribunais: a.onde, filtros: a.filtros }), certo = !r.ampliada && !r.semTermo.length;
-      atualizar(id, (x) => (certo ? conferir(x, r.marcas(x.desde), base) : { ...x, base })); desenharAcompanhados();
+      const r = await buscador.buscar(a.q, { tribunais: todos, filtros: a.filtros }), certo = !r.ampliada && !r.semTermo.length;
+      const deles = mais.length && certo ? (await buscador.buscar(a.q, { tribunais: mais, filtros: a.filtros })).marcas(a.desde) : [];
+      atualizar(id, (x) => (certo ? conferir(mais.length ? incluirTribunais(x, mais, deles) : x, r.marcas(x.desde), base) : { ...x, base })); desenharAcompanhados();
     } catch { /* sem conexão: confere na próxima visita */ }
   }
 }

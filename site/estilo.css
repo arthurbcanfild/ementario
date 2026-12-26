@@ -348,6 +348,7 @@ footer.pe a { display: inline-block; padding: .3rem 0; margin-right: 1.25rem; }
   .capa .largura { position: relative; } .abrir-trecho { position: absolute; right: var(--margem); bottom: 0; margin: 0; } #inicio > .secao:first-child { margin-top: 0; } }
 .so-cel { display: none; }
 @media (max-width: 40rem) { .so-largo { display: none; } .so-cel { display: inline; } .partes .largura { gap: .75rem; justify-content: space-between; } .partes a { font-size: .875rem; } .nome { font-size: 1.125rem; } .nome svg { width: 20px; margin-right: .35rem; } .cabeca { gap: .4rem; } .abas a { padding: 0 .55rem; position: relative; } .abas [data-pasta] { position: absolute; top: .1rem; right: .1rem; margin: 0; min-width: 1.05rem; padding: 0 .25rem; font-size: .6875rem; line-height: 1.05rem; } .linha-total { gap: .4rem .5rem; } .linha-total h2 { font-size: 1.3125rem; } .atalhos { gap: .4rem; } .atalhos .botao { padding: .4rem .6rem; font-size: .9375rem; } .atos .botao { padding: .4rem .7rem; } .atos .botao.texto { padding: .4rem .2rem; } #cheia > .linha-botoes .botao { font-size: .9375rem; padding: .4rem .7rem; } #cheia > .linha-botoes .texto { padding-left: 0; } }
+@media (max-width: 22rem) { .abrir-trecho { position: static; } } /* com quatro tribunais, o botão não cabe ao lado deles */
 @media (max-width: 23rem) { .nome { font-size: 1rem; } .nome svg { display: none; } .abas a { padding: 0 .45rem; font-size: .875rem; } }
 @media (min-width: 45rem) {
   :root { --margem: 1.5rem; }

@@ -162,7 +162,8 @@ test("filtro dos temas em que os tribunais diferem", () => {
 test("escolha de tribunais: sem escolha, valem os que abrem sozinhos", () => {
   const M = [{ sigla: "STF" }, { sigla: "STJ" }, { sigla: "TJSC" }, { sigla: "TST", padrao: false }, { sigla: "TRF6", padrao: false }], marcados = (h) => [...h.matchAll(/value="(\w+)" checked/g)].map((m) => m[1]);
   assert.deepEqual(marcados(listaTribunais(M)), ["STF", "STJ", "TJSC"]); assert.deepEqual(marcados(listaTribunais(M, ["TST"])), ["TST"]);
-  assert.equal(nomeDaEscolha(M), "STF, STJ e TJSC"); assert.equal(nomeDaEscolha(M, ["TST"]), "TST"); assert.equal(nomeDaEscolha(M, M.map((t) => t.sigla)), "Todos os tribunais"); assert.equal(nomeDaEscolha(M, ["STF", "STJ", "TJSC", "TST"]), "STF, STJ e mais 2");
+  assert.equal(nomeDaEscolha(M), "STF, STJ e TJSC"); assert.equal(nomeDaEscolha(M, ["TST"]), "TST"); assert.equal(nomeDaEscolha(M, M.map((t) => t.sigla)), "Todos os tribunais"); assert.equal(nomeDaEscolha(M, ["STF", "STJ", "TJSC", "TST"]), "STF, STJ, TJSC e TST"); assert.equal(nomeDaEscolha([...M, { sigla: "TRF2" }], M.map((t) => t.sigla)), "STF, STJ e mais 3");
+  const F = JSON.parse(fs.readFileSync("indexador/tribunais.json", "utf8")); assert.deepEqual(Object.keys(F).filter((s) => F[s].padrao !== false), ["STF", "STJ", "TJSC", "TRF4"]);
 });
 test("diz onde procurou quando há tribunal de fora e ninguém escolheu", () => {
   const T = [{ sigla: "STF" }, { sigla: "STJ" }, { sigla: "TJSC" }, { sigla: "TST", padrao: false }, { sigla: "TRF2", padrao: false }];
@@ -285,6 +286,8 @@ test("acompanhar assunto: só conta o que entrou depois, soma o que não foi vis
   passa(["3aax", "3aax", "3aax", "3abz"], "b3"); assert.deepEqual([um().novos, um().visto], [2, false]); // dois acórdãos iguais no mesmo dia contam um a um
   passa(["3aax", "3aax", "3aax", "3abz", "3acw"], "b4"); assert.equal(um().novos, 3); // não abriu: continua somando
   A.atualizar(id, (a) => ({ ...a, visto: true })); passa(["3aax", "3aax", "3aax", "3abz", "3acw", "3adk"], "b5"); assert.equal(um().novos, 1);
+  // o TRF4 passou a abrir sozinho: o que ele já tinha (3ae1) não é novidade; o que entrou depois (3ae2) é
+  A.atualizar(id, (a) => A.conferir(A.incluirTribunais({ ...a, visto: true }, ["TRF4"], ["3ae1"]), [...a.agora, "3ae1", "3ae2"], "b6", "3a0")); assert.deepEqual([um().novos, um().onde], [1, ["STJ", "TRF4"]]);
   A.largar(id); assert.equal(A.lerAcompanhados().length, 0);
   A.acompanhar(e, ["STJ"], Array.from({ length: 2500 }, (_, i) => `3${"abcdefghij"[i % 10]}0${i}`), "b", "3a0"); assert.ok(um().agora.length <= 2000 && um().agora.every((x) => x.slice(0, 3) >= um().desde)); assert.equal(A.quantosNovos(um().antes, um().agora), 0);
   for (let i = 0; i < 9; i++) A.acompanhar({ q: `x${i}` }, ["STJ"], [], "b"); assert.equal(A.acompanhar({ q: "outro" }, ["STJ"], [], "b"), "cheio");
