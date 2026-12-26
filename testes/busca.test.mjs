@@ -75,6 +75,13 @@ test("teto do tribunal guarda os dias mais recentes e acerta a cobertura", () =>
   const c = JSON.parse(fs.readFileSync(path.join(sai, "cobertura.json"))).tribunais.find((x) => x.sigla === "STJ");
   assert.deepEqual([c.n, c.de, c.ate, Object.keys(c.anos).length], [3, "2024-03-01", "2026-03-01", 3]);
 });
+test("processo em segredo só entra depois de liberado", () => {
+  const copia = path.join(pasta, "segredo.sqlite"), conta = (env) => { const sai = path.join(pasta, `seg-${env ?? "livre"}`); execFileSync("node", ["--no-warnings", "indexador/montar.mjs", copia, sai, "STJ"], { env: { ...process.env, ...(env && { SEGREDO: env }) } });
+    return JSON.parse(fs.readFileSync(path.join(sai, "cobertura.json"))).tribunais[0].n; };
+  fs.copyFileSync(arq, copia); const b = new DatabaseSync(copia); b.exec("UPDATE acordaos SET processo='Apelação Cível em segredo de justiça' WHERE uid='STJ-3'"); b.close();
+  assert.equal(conta() - conta("fora"), 1);
+  assert.deepEqual(["TJDFT", "TJPR", "TJBA"].map((t) => JSON.parse(fs.readFileSync("indexador/tribunais.json"))[t].segredo), [false, false, false]);
+});
 test("tribunais, exclusão, filtros e placar batem", async () => {
   assert.equal((await busca("previdenciário")).total, 6);
   assert.equal((await busca("previdenciário -revisão", { tribunais: ["TJXX"] })).total, 2);
@@ -144,6 +151,13 @@ test("pedido parado é largado e feito de novo", async () => {
   let n = 0; const s = http.createServer((q, r) => { if (n++ < 2) return; r.writeHead(206); r.end("abc"); }); // os dois primeiros ficam sem resposta
   await new Promise((k) => s.listen(0, "127.0.0.1", k));
   try { assert.equal(new TextDecoder().decode(await fonteWeb(`http://127.0.0.1:${s.address().port}/`, 60).ler("x.bin", 0, 3)), "abc"); assert.equal(n, 3); } finally { s.closeAllConnections(); s.close(); }
+});
+
+test("um pedaço parado não segura os outros do mesmo arquivo", async () => {
+  const { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), vistos = [];
+  const s = http.createServer((q, r) => { vistos.push(q.url); r.writeHead(206); r.end("abc"); }); await new Promise((k) => s.listen(0, "127.0.0.1", k));
+  try { const f = fonteWeb(`http://127.0.0.1:${s.address().port}/`); await Promise.all([f.ler("x.bin?v=1", 0, 3), f.ler("x.bin?v=1", 3, 3), f.ler("y.bin", 0, 3)]);
+    assert.deepEqual(vistos.sort(), ["/x.bin?v=1&p=0-3", "/x.bin?v=1&p=3-3", "/y.bin?p=0-3"]); } finally { s.closeAllConnections(); s.close(); }
 });
 
 test("tribunal que não abre sozinho só entra na pesquisa quando escolhido", async () => {

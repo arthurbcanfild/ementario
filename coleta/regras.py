@@ -260,7 +260,7 @@ _LIGA = {"da", "de", "do", "das", "dos", "e"}
 _ANTES_MANTER = re.compile(
     r"(?i)(?<![\w])(?:min(?:istr[oa])?s?\.?|rela?(?:tor)?(?:a)?\.?|relator\w*|relator\(a\):?|ac[óo]rd[ãa]o|desembargador\w*|des\.?|ju[ií]z\w*|vista|p/|lei|leis|munic[ií]pios?|cidades?|comarcas?|foro|rua|avenida|av\.|bairro|localidade|distrito|loteamento|praia|balne[áa]rio"
     r"|s[ãa]o|san|santo|santa|porto|hospital|funda[çc][ãa]o|universidade|instituto|escola|caso|penitenci[áa]ri[ao]|pres[ií]dio|opera[çc][ãa]o|projeto|aeroporto|rodovia|fazenda|usina|col[ée]gio"
-    r"|marca|dom|doutrina|professor\w*|prof\.|in|apud|editora|casa|banco|lojas?|grupo|construtora|empresa|sociedade|companhia)"
+    r"|marca|tecnol[óo]gica|portos|dom|doutrina|professor\w*|prof\.|in|apud|editora|casa|banco|lojas?|grupo|construtora|empresa|sociedade|companhia)"
     r"(?:,?\s+(?:o|a|d[aeo]s?|para|convocad\w+|fed(?:eral|\.:?)|tjsp|tjrs|trf\w*|\())*[\s,:(\"“'‘–-]*$")
 _JULGADORES = {sem_acento(n).lower() for n in (
     "Roberto Barroso", "Luís Roberto Barroso", "Gilmar Mendes", "Edson Fachin", "Luiz Edson Fachin", "Ricardo Lewandowski",
@@ -347,6 +347,13 @@ _SO_COLADO, _SO_VIRGULA = re.compile(_PAPEL_SO + " $"), re.compile(_PAPEL_SO + "
 _MARCO = re.compile(r"(?i)marcos? (?:tempora|inicia|fina|interrupt|suspensiv|modulat|estabelecid|fixad|definid|legal|civil|regulat|zero|prescri|para|d[aeo])")
 
 
+# "Rel. Minª. Maria Thereza", "Rel.ª Des.ª Fulana", "Rel. Des. Aiston Henrique", "lição de Fulano", "(NEVES, Daniel Amorim": julgador e autor de livro ficam
+_ANTES_JULGADOR = re.compile(r"(?:(?<![\wÀ-ÿ])(?i:min(?:a|i|is|istr[oa])?|rela?(?:tor)?a?|desa?(?:embargador|emb)?a?|ju[ií]za?|cons(?:elheir[oa])?)(?:\s?\(a\)|[ªº.])*(?i:\s*(?:fed(?:eral|\.)|conv(?:ocad[oa]|\.)|designad[oa]|p/ ?ac[óo]rd[ãa]o))*:?\s*)+(?:[A-ZÀ-Ü][A-Za-zÀ-ÿ]+ |(?:[A-Z]\. ?)+)?$")
+_ANTES_CITADO = re.compile(r"(?i:\b(?:li[çc][ãa]o|li[çc][õo]es|magist[ée]rio|esc[óo]lio|ensinamentos?|obra|palavras|doutrina) d[aeo]s? |\b(?:ensina|leciona|preleciona|esclarece o professor|adverte o professor)m? )$"
+                           r"|(?:[(;“\"]|\b[Ii]n:|\bCf\.) ?[A-ZÀ-Ü]{3,}(?: [A-ZÀ-Ü]{3,})?, $")
+_DEPOIS_EMPRESA = re.compile(r"\s*(?:&|(?i:ltda|eireli|epp|spe|com[ée]rcio|ind[úu]stria|engenharia|transportes|construtora|constru[çc][õo]es|empreendimentos|advogados|advocacia|incorpora[çc]|im[óo]veis|ve[íi]culos|alimentos|confec[çc][õo]es|servi[çc]os|holdings?|participa[çc][õo]es|securitizadora|ar condicionado|de seguridade)\b|-(?i:moldados|m[óo]veis)\b|S\.? ?/?A\b|ME\b)")
+
+
 def _esconder_por_prenome(t):
     saida, ult, pular = [], 0, 0
     for m in _INICIAL.finditer(t):
@@ -366,11 +373,11 @@ def _esconder_por_prenome(t):
                 ult = fim
             continue
         nome = sem_acento(t[m.start():fim]).lower()
-        if _ANTES_MANTER.search(antes) or nome.startswith("maria da penha") or nome.startswith("carolina dieckmann"):
+        if _ANTES_MANTER.search(antes) or _ANTES_JULGADOR.search(antes) or _ANTES_CITADO.search(antes) and not t[m.start():fim].isupper() or nome.startswith("maria da penha") or nome.startswith("carolina dieckmann"):
             continue
         if any(nome.startswith(j) or j.startswith(nome) or j.endswith(" " + nome) for j in _JULGADORES):
             continue
-        if re.match(r"\s*(?:&|LTDA|Ltda|S\.?/?A\b|EIRELI|Eireli|ME\b|EPP\b)", t[fim:]):
+        if _DEPOIS_EMPRESA.match(t, fim) or nome.endswith(" s") and re.match(r"\s?/?A\b", t[fim:]):
             continue
         saida += [t[ult:m.start()], "[nome omitido]"]
         ult = fim
@@ -408,13 +415,13 @@ def _raro(p):
 def _esconder_soltos(t):
     def troca(m):
         nome = sem_acento(m[2]).lower()
-        if m.start(2) < fim[0] or nome not in _PRENOMES or nome in _COMUNS or nome in _SOLTO_NAO or _SOLTO_LUGAR.search(t[max(0, m.start() - 60):m.start(2)]):
+        if m.start(2) < fim[0] or nome not in _PRENOMES or nome in _COMUNS or nome in _SOLTO_NAO or nome in _MARCAS or _SOLTO_LUGAR.search(t[max(0, m.start() - 60):m.start(2)]):
             return None
         f, _ = _estender_nome(t, m.start(2))
         inteiro = sem_acento(t[m.start(2):f]).lower()
         if f < m.end() or any(j == inteiro or j.startswith(inteiro + " ") and " " in inteiro or inteiro.startswith(j) or j.endswith(" " + inteiro) and " " in inteiro for j in _JULGADORES):
             return None
-        return None if _SOLTO_EMPRESA.match(t, f) else f
+        return None if _SOLTO_EMPRESA.match(t, f) or _DEPOIS_EMPRESA.match(t, f) else f
     for padrao in (_SOLTO, _SOLTO_MIN):
         saida, fim = [], [0]
         for m in padrao.finditer(t):
@@ -581,7 +588,7 @@ petros hapvida premiere samedil aerovias premium direcional crefisa samsung bras
 google itaucard fidc mercadolivre delta ibfc funger renault hyundai porsche americanas anhanguera ticketmaster agibank assefaz equatorial shineray pirelli sabemi mondelez globalbev ipanema eletrobras infraero
 anatel incra funasa cefet unirio petros sabesp cedae cemig telemar embrapa ebct ecovix economus comlurb emgea cimed tenda kobrasco xerox gerdau celesc casan deinfra portonave whatsapp instagram telegram
 telefonica claro vivo oi tim banrisul nubank olx ifood airbnb netflix tesla toyota honda fiat chevrolet volkswagen ford nissan peugeot citroen jeep bmw samarco vale braskem localiza movida unidas azul gol
-sebrae senai senac sesc sesi funai ibama icmbio antt anvisa cade crea coren crefito cremesc oab fies fnde capes cnpq ufsc udesc furb acafe epagri cidasc unipac interlagos""".split())
+adidas motors general sinttel wilmar sebrae senai senac sesc sesi funai ibama icmbio antt anvisa cade crea coren crefito cremesc oab fies fnde capes cnpq ufsc udesc furb acafe epagri cidasc unipac interlagos""".split())
 _LETRAS = "abcdefghijklmnopqrstuvwxyz"
 _TITULOS = {"repetitivo", "repetitivos", "civel", "civeis", "fazenda", "ministerio", "defensoria", "uniao", "distrito", "estado", "municipio", "superior", "inominado", "inominados"}
 
@@ -657,7 +664,7 @@ def esconder_pessoas(texto):
             return m.group(0)
         if m.re is _CITA_NOME and m.group(1).isupper():
             return m.group(0)  # título em maiúsculas: não dá para separar nome de assunto
-        if sem_acento(nome).lower() in _JULGADORES or re.search(r"\sS\.?$", nome) and re.match(r"\s?/?A\b", m.string[m.end():]):
+        if sem_acento(nome).lower() in _JULGADORES or re.search(r"\sS\.?$", nome) and re.match(r"\s?/?A\b", m.string[m.end():]) or _DEPOIS_EMPRESA.match(m.string, m.end()) or set(sem_acento(so).lower().split()) & _MARCAS or re.match(r"SI(?:N[DTP]|ND)[A-Z]+\b", so):
             return m.group(0)  # "Samarco Mineração S.A."
         return m.group(0)[:-len(nome)] + "[nome omitido]" + nome[len(so):]
     t = _CITA_NOME.sub(troca, t)

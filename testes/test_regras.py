@@ -89,6 +89,16 @@ class Nomes(unittest.TestCase):
             s = R.esconder_pessoas(t)
             self.assertNotIn(some, s); self.assertIn("[nome omitido]", s)
 
+    def test_julgadora_autor_e_empresa_ficam(self):
+        for t in ("REsp 1.234/SP, Rel. Minª Maria Thereza de Assis Moura, Primeira Seção", "relatora Min.ª Maria Isabel Gallotti, Quarta Turma", "Rel.ª Des.ª Ângela de Lourdes Rodrigues, Oitava Turma", "Rel. Des. Aiston Henrique de Souza, Quarta Turma",
+                  "Na lição de Sérgio Cavalieri Filho, o dano", "Como ensina José de Aguiar Dias, quem", "(NEVES, Daniel Amorim Assumpção. Manual de direito", "interposto por GOL Linhas Aéreas S/A contra", "interposta por MARINA MORENA COMÉRCIO LTDA",
+                  "Mina. MARIA ISABEL GALLOTTI, DJe", "Rel. WILDE MARIA SILVA JUSTINIANO RIBEIRO, 1ª Turma", "Relator Designado: FERNANDO ANTONIO TAVERNARD LIMA, TURMA", "Rel. Des. J.J. Costa Carvalho, 2ª Turma", "Magazine Luiza S/A, recorrida",
+                  "Rel. Des. Fed. Nelton Agnaldo Moraes dos Santos, 3ª Turma", "Juíza Federal Conv. Lilian Oliveira da Costa Tourinho, j. 3", "RECURSO DE REVISTA INTERPOSTO PELA GENERAL MOTORS. CORREÇÃO", "AGRAVO DE INSTRUMENTO INTERPOSTO PELO SINTTEL RIO. DISPENSA",
+                  "Relator (a): Ademir Modesto de Souza; Órgão Julgador", "CENTRO ESTADUAL DE EDUCACAO TECNOLOGICA PAULA SOUZA. ACÓRDÃO"):
+            self.assertEqual(R.esconder_pessoas(t), t)
+        for t in ("O réu João Carlos da Silva foi", "Relatora do caso, a vítima Maria Isabel Souza disse", "A TESTEMUNHA SILVA, JOÃO CARLOS PEREIRA. NEGOU"):
+            self.assertIn("[nome omitido]", R.esconder_pessoas(t))
+
     def test_prenome_raro_mantem(self):
         for t in ("Apelação interposta por Samarco Mineração S.A. contra sentença", "RECURSO DE PERSICO PIZZAMIGLIO S.A.", "RECURSO DA RÉ QUALILOG E DA LITISDENUNCIADA", "a ré Tiger não integra a rede de corretoras",
                   "SUBSTITUIÇÃO DA PENA POR RESTRITIVA DE DIREITOS", "PENA DE RECLUSÃO", "SOB PENA DE CONDESCENDER COM A POSTERGAÇÃO", "O ACUSADO GOLPEOU A VÍTIMA COM FACADAS", "DETERMINANDO QUE A RÉ INSTALASSE RELÓGIO",
