@@ -11,10 +11,10 @@ Atualizado em 26/12/2026.
 - **Remoção de acórdão a pedido:** `node indexador/remover.mjs BASE NUMERO` tira o acórdão na próxima montagem.
 
 ## Em andamento
-- **TJSC:** coleta das câmaras, do mais recente para o mais antigo, no portal antigo. Roda no GitHub Actions em três partes e retoma de onde parou.
+- **TJSC:** coleta das câmaras, do mais recente para o mais antigo, no portal antigo. Roda no GitHub Actions, com 6 páginas ao mesmo tempo, e retoma de onde parou. No teste, 11.046 acórdãos em 87 segundos; os 440 mil devem levar cerca de 1 hora. Um dia lido pelo jeito antigo e pelo novo deu os mesmos 160 acórdãos.
 
 ## Depende de uma pessoa
-1. **Tornar o repositório público.** O GitHub Pages grátis só funciona assim. A *release* `base` fica pública junto.
+1. ~~Tornar o repositório público~~: feito em 26/12/2026.
 2. **Publicar.** Está pronto e desligado. Em Settings > Pages, escolher Source "GitHub Actions"; em Settings > Secrets and variables > Actions > Variables, criar `PUBLICAR` com o valor `sim`; depois rodar a "Coleta semanal".
 3. **Juntar o pedido de alterações na `main`.** O agendamento semanal do GitHub só vale a partir da `main`.
 4. **Contato para pedidos de remoção,** em `site/config.js`. Não usar issues, que são públicas.
@@ -57,6 +57,7 @@ Busca por significado com modelo pequeno e gratuito: testada e descartada. Acert
 | Hospedagem | Preço | Limite |
 |---|---|---|
 | **GitHub Pages** (escolhida) | R$ 0 | 1 GB por site e 100 GB de tráfego por mês; exige repositório público |
+| Cloudflare Pages | US$ 0 | Exige criar conta. Até 25 MB por arquivo e [não entrega pedaços de arquivo](https://developers.cloudflare.com/pages/configuration/serving-pages/), de que a busca depende: seria preciso refazer o índice em arquivos pequenos |
 | Cloudflare R2 | US$ 0 até 10 GB; depois US$ 0,015 por GB ao mês (US$ 0,0185 para contas novas a partir de 01/01/2027) | Exige criar conta. 20 GB custariam cerca de US$ 0,19 ao mês, além das leituras acima de 10 milhões por mês |
 | Hugging Face | US$ 0, sem garantia de espaço público | Exige criar conta. Leitura em pedaços não testada |
 
@@ -89,7 +90,7 @@ Testes feitos em 26/12/2026.
 |---|---|
 | TRFs, TNU, juizados | O portal de dados abertos do CJF derruba a conexão, daqui e do GitHub Actions. Nova tentativa hoje, mesmo resultado. |
 | STF | O site recusa o acesso (403). As teses e súmulas vinculantes vêm do Banco Nacional de Precedentes, do CNJ; os links para o site do STF não puderam ser abertos daqui. |
-| TJSC depois de 08/10/2025 | A pesquisa nova mostra captcha até em navegador comum aberto na nuvem. Consulta manual, no computador de uma pessoa, funciona, mas não serve para baixar a base. |
+| TJSC depois de 08/10/2025 | A pesquisa nova mostra captcha até em navegador comum aberto na nuvem. Consulta manual, no computador de uma pessoa, funciona, mas não serve para baixar a base. Alternativa a testar: a API pública do Diário de Justiça Eletrônico Nacional (`comunicaapi.pje.jus.br`), que recusa acesso de fora do Brasil. A nuvem do GitHub e esta ficam fora; precisaria de um computador no Brasil. Ainda não vimos se ela traz a ementa inteira. |
 | TST | O `robots.txt` pede que robôs não acessem a pesquisa. São cerca de 743 mil acórdãos no período. |
 | TJDFT, TJBA, TJPR, TJSP | Respondem. Adiados para caber em 1 GB. Só o TJDFT tem cerca de 540 mil. |
 | TJMG, TJGO, TJSE, TJAP, TJMA | Captcha. |
