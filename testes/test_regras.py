@@ -394,6 +394,8 @@ class Superiores(unittest.TestCase):
     def test_segredo_prenome_solto_e_numero_com_digito_a_mais(self):
         for t, certo in (("em regime fechado. Lucas foi condenado", "em regime fechado. [nome omitido] foi condenado"), ("o recorrente/Fabiano suscita nulidade", "o recorrente/[nome omitido] suscita nulidade"),
                          ("pelo vulgo “Danilo” em seus", "pelo vulgo “[nome omitido]” em seus"), ("medidas dos autos n. 00000001-60.2026.8.07.0019 em vigor", "medidas dos autos n. [número omitido] em vigor"),
+                         ("nos autos nº 0006974-30.2023.8.16.00130, pela", "nos autos nº [número omitido], pela"), ("não provido.0035991-16.2023.8.16.0000 (", "não provido.[número omitido] ("),
+                         ("reprovabilidade das condutas de PATRICK, uma vez", "reprovabilidade das condutas de [nome omitido], uma vez"), ("morto por [nome omitido], Fernando, Datinho (vulgo)", "morto por [nome omitido], [nome omitido], Datinho (vulgo)"),
                          ("teme que LARISSA esteja sendo citada", "teme que [nome omitido] esteja sendo citada"), ("INDICATIVA DE QUE VANDERLEI FOI AUTOR", "INDICATIVA DE QUE [nome omitido] FOI AUTOR"),
                          ("(TARTUCE, Flávio. Manual de Direito Civil)", None), ("a mudança para João Pessoa/PB foi comunicada", None)):
             self.assertEqual(regras.esconder_em_segredo(t), certo or t)
