@@ -223,7 +223,7 @@ export const listaTribunais = (ts, marcados = []) => { const m = marcados.length
 const emFila = (l) => l.join(", ").replace(/, ([^,]+)$/, " e $1");
 export function nomeDaEscolha(ts, marcados = []) {
   const l = ts.map((t) => t.sigla).filter((s) => (marcados.length ? marcados : padroes(ts)).includes(s));
-  return l.length > 1 && l.length === ts.length ? "Todos os tribunais" : l.length > 3 ? `${l.slice(0, 2).join(", ")} e mais ${l.length - 2}` : emFila(l);
+  return l.length > 1 && l.length === ts.length ? "Todos os tribunais" : l.length > 4 ? `${l.slice(0, 2).join(", ")} e mais ${l.length - 2}` : emFila(l);
 }
 
 // Diz onde a pesquisa foi feita quando ninguém escolheu tribunal e há outros de fora: "horas extras" sem o TST engana.

@@ -124,8 +124,8 @@ function desenharLista(zerar = true) {
     if (est.ordem === "recentes") visiveis = [...visiveis].sort((a, b) => (a.julgado < b.julgado ? 1 : -1));
     mostrados = 0; $("lista").replaceChildren();
     const u = new URLSearchParams({ q: T.pesquisa }); for (const [k, v] of Object.entries(T.filtros)) for (const x of v) u.append(k, x);
-    // a pesquisa abre só com os tribunais principais: tema que tem outro precisa dizer quais
-    for (const t of est.tribunal ? [est.tribunal] : est.comparar.join() === `STJ,${CONFIG.estado}` ? [] : est.comparar) u.append("t", t); if (est.orgao) u.append("orgao", est.orgao); if (est.resultado && !doTST()) u.append("resultado", est.resultado); if (est.ano) { u.set("de", `${est.ano}-01-01`); u.set("ate", `${est.ano}-12-31`); } if (est.ordem === "recentes") u.set("ordem", "recentes");
+    // a pesquisa diz os tribunais do tema: sozinha, ela abriria também com o TRF4, que não entra nestes números
+    for (const t of est.tribunal ? [est.tribunal] : est.comparar.join() === `STJ,${CONFIG.estado}` ? ["STF", ...est.comparar] : est.comparar) u.append("t", t); if (est.orgao) u.append("orgao", est.orgao); if (est.resultado && !doTST()) u.append("resultado", est.resultado); if (est.ano) { u.set("de", `${est.ano}-01-01`); u.set("ate", `${est.ano}-12-31`); } if (est.ordem === "recentes") u.set("ordem", "recentes");
     $("naPesquisa").href = "./?" + u;
     const total = somar().total;
     $("notaLista").textContent = visiveis.length ? `Aqui estão ${num(visiveis.length)} dos ${num(total)} acórdãos com esses filtros: os lidos para o resumo, os mais novos e exemplos de cada recorte.` : `Nenhum dos acórdãos separados para esta página tem esses filtros. Veja todos na pesquisa.`;

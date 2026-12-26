@@ -17,7 +17,7 @@ function cortar(marcas, desde) {
   const dia = l[MARCAS].slice(0, 3), inteiros = l.filter((m) => m.slice(0, 3) > dia); // só dias inteiros
   return { marcas: inteiros, desde: (parseInt(dia, 36) + 1).toString(36).padStart(3, "0") };
 }
-// `onde`: os tribunais, um a um. Se um dia outro passar a abrir sozinho, ele não vira novidade
+// `onde`: os tribunais, um a um. Se outro passar a abrir sozinho, ele entra por `incluirTribunais`
 export function acompanhar({ q, t = [], filtros = {} }, onde, marcas, base, desde = desdeQuando()) {
   const l = lerAcompanhados(), id = idDaPesquisa({ q, t, filtros }); if (l.some((a) => a.id === id)) return "ok"; if (l.length >= MAXIMO) return "cheio";
   const c = cortar(marcas, desde);
@@ -30,6 +30,8 @@ export function conferir(a, marcas, base, desde = desdeQuando()) {
   const novos = quantosNovos(corta(antes), c.marcas);
   return { ...a, base, desde: c.desde, antes: corta(antes), agora: c.marcas, novos, visto: !novos };
 }
+// Um tribunal passou a abrir sozinho: ele entra no assunto de quem não escolheu tribunal, e o que já estava lá não conta como novo.
+export const incluirTribunais = (a, siglas, marcas) => ({ ...a, onde: [...a.onde, ...siglas], antes: [...a.antes, ...marcas], agora: [...a.agora, ...marcas] });
 // troca só aquele assunto: enquanto a conferência rodava, a pessoa pode ter mexido nos outros
 export const atualizar = (id, f) => { const l = lerAcompanhados(), i = l.findIndex((a) => a.id === id); if (i < 0) return false; l[i] = f(l[i]); return gravar(l); };
 // muda quando entra ou sai acórdão, e não a cada publicação do site
