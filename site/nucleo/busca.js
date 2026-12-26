@@ -99,12 +99,20 @@ function interpretarLado(consulta, comSinonimos) {
 class Tribunal {
   constructor(sigla, { id = sigla, versao, onde = "" }, fonte) { Object.assign(this, { sigla, id, versao, onde, fonte, dic: new Map(), listas: new Map(), textos: new Map() }); }
   arq(nome) { return `${this.onde}${this.id}/${nome}?v=${this.versao}`; }
-  abrir() {
-    return this.pronto ??= (async () => {
+  // o cabeçalho já permite procurar as palavras; as colunas (data, resultado, órgão) chegam ao mesmo tempo
+  comecar() {
+    return this.inicio ??= (async () => {
       // em outro endereço, a parte pode ter sido refeita depois deste site: vale a versão que está lá
       if (this.onde) this.versao = (await this.fonte.json(`${this.onde}${this.id}/indice.json`, true)).versao;
-      const [ind, bin] = await Promise.all([this.fonte.json(this.arq("indice.json")), this.fonte.ler(this.arq("colunas.bin"))]);
+      this.bin = this.fonte.ler(this.arq("colunas.bin")); this.bin.catch(() => {}); // o erro aparece em abrir()
+      const ind = await this.fonte.json(this.arq("indice.json"));
       Object.assign(this, { n: ind.n, media: ind.media, docsBloco: ind.docsBloco, termos: ind.termos, listasNomes: ind.listas, textosIdx: ind.textos });
+      return ind;
+    })().catch((e) => { this.inicio = null; throw e; });
+  }
+  abrir() {
+    return this.pronto ??= (async () => {
+      const ind = await this.comecar(), bin = await this.bin;
       this.col = {};
       await Promise.all(Object.entries(ind.colunas).map(async ([k, [o, n, w]]) => {
         const b = await inflar(bin.subarray(o, o + n));
@@ -112,7 +120,7 @@ class Tribunal {
       }));
       this.ano = Uint16Array.from(this.col.dia, (d) => new Date(DIA0 + d * 864e5).getUTCFullYear());
       return this;
-    })().catch((e) => { this.pronto = null; throw e; });
+    })().catch((e) => { this.pronto = this.inicio = null; throw e; });
   }
   async termo(t) { // [df, parte,pos,tam, parte,pos,tam] ou undefined
     let a = 0, b = this.termos.length - 1;
@@ -201,29 +209,32 @@ export class Buscador {
       return c;
     });
   }
-  async abrir(siglas) {
+  async abrir(siglas, soComeco = false) {
     const c = await this.cobertura();
     // sem escolha, só os tribunais que abrem por padrão: com todos os estaduais juntos, pesaria demais no celular
     const ts = (siglas?.length ? siglas : c.tribunais.filter((t) => t.padrao !== false).map((t) => t.sigla)).flatMap((s) => this.tribunais.get(s) ?? []);
-    await Promise.all(ts.map((t) => t.abrir()));
+    await Promise.all(ts.map((t) => { const tudo = t.abrir(); if (!soComeco) return tudo; tudo.catch(() => {}); return t.comecar(); }));
     return ts;
   }
 
   // filtros: {materia:[], resultado:[], orgao:[], relator:[], classe:[], de:"AAAA-MM-DD", ate}
   async buscar(consulta, { tribunais = [], filtros = {}, sinonimos = true, ordem = "relevancia" } = {}) {
-    const q = interpretar(consulta, sinonimos), ts = await this.abrir(tribunais);
+    const q = interpretar(consulta, sinonimos), ts = await this.abrir(tribunais, true);
     const N = ts.reduce((s, t) => s + t.n, 0);
     // 1. documentos de cada grupo, por tribunal
-    const dados = await Promise.all(ts.map(async (t) => ({
-      t,
-      grupos: await Promise.all(q.grupos.map(async (g) => ({
-        alts: await Promise.all(g.alts.map((a) => t.frase(a))),
-        soltas: g.soltas ? await Promise.all(g.soltas.map((x) => t.lista(x))) : null }))),
-      pares: await Promise.all(q.pares.map(async (p) => {
-        const e = await Promise.all(p.ts.map((x) => t.termo(x)));
-        return e.every((x) => x && x[0] < 60000) ? t.frase(p) : null; })),
-      negados: await Promise.all(q.negados.map((n) => Promise.all(n.map((a) => t.frase(a))))),
-      fora: await Promise.all(q.fora.map((g) => t.frase(g.alts[0]))) })));
+    const dados = await Promise.all(ts.map(async (t) => {
+      const [grupos, pares, negados, fora] = await Promise.all([
+        Promise.all(q.grupos.map(async (g) => ({
+          alts: await Promise.all(g.alts.map((a) => t.frase(a))),
+          soltas: g.soltas ? await Promise.all(g.soltas.map((x) => t.lista(x))) : null }))),
+        Promise.all(q.pares.map(async (p) => {
+          const e = await Promise.all(p.ts.map((x) => t.termo(x)));
+          return e.every((x) => x && x[0] < 60000) ? t.frase(p) : null; })),
+        Promise.all(q.negados.map((n) => Promise.all(n.map((a) => t.frase(a))))),
+        Promise.all(q.fora.map((g) => t.frase(g.alts[0]))),
+        t.abrir()]);
+      return { t, grupos, pares, negados, fora };
+    }));
     // 2. tf de cada grupo por documento: melhor alternativa; a escrita pela pessoa vale um pouco mais
     const df = q.grupos.map(() => 0);
     for (const x of dados) {

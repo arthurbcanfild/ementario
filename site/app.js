@@ -210,10 +210,11 @@ window.addEventListener("popstate", (e) => {
 (async () => {
   estado = lerEndereco();
   $("exemplos").innerHTML = EXEMPLOS.map((x) => `<a href="?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join(" ");
+  const lendoTemas = fetch(CONFIG.dados + "entendimentos/indice.json", { cache: "no-cache" }).then((r) => r.json()).then((x) => x.temas).catch(() => []);
   try {
-    cobertura = await buscador.cobertura();
+    cobertura = await buscador.cobertura(); if (estado.q) buscador.abrir(estado.t).catch(() => {}); // o índice vem junto com os temas, sem esperar um pelo outro
   } catch { aviso("<p>Não foi possível carregar a base. Confira sua conexão e recarregue a página.</p>", true); return; }
-  temas = await fetch(CONFIG.dados + "entendimentos/indice.json", { cache: "no-cache" }).then((r) => r.json()).then((x) => x.temas).catch(() => []);
+  temas = await lendoTemas;
   fecharSugestoes = ligarSugestoes($("q"), $("sugestoes"), () => temas, irPara);
   const ts = cobertura.tribunais, total = ts.reduce((s, t) => s + t.n, 0);
   $("tribunais").insertAdjacentHTML("beforeend", botoesTribunais(ts, estado.t));
