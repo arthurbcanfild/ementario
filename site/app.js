@@ -2,7 +2,7 @@ import { destaques, numeroDoProcesso } from "./nucleo/busca.js";
 import { buscador } from "./base.js";
 import { fonteWeb } from "./fonte_web.js";
 import { CONFIG, RESULTADOS } from "./config.js";
-import { num, dataBr, esc, paginaTema, perguntaIa, tribunalDoNumero } from "./formatar.js";
+import { num, dataBr, esc, paginaTema, perguntaIa, tribunalDoNumero, comJuizados } from "./formatar.js";
 import { $, recado, barraPlacar, faixa, aceitosEm, graficoAnos, itemAcordao, atosDoAcordao, abrirIa, gradeAreas, listaTemas, listaTribunais, nomeDaEscolha, padroes, ondeProcurou, quantosAcordaos, botoesOrdem, botoesCorte, NOTA_PLACAR } from "./pecas.js";
 import { ligarSugestoes, temaDaPesquisa, tesesDaPesquisa, corrigir, palavrasConhecidas, assuntoDeTrabalho } from "./sugestoes.js";
 import { ligarTrecho, ehTrecho } from "./colar.js";
@@ -74,7 +74,7 @@ function aviso(html, erro) { $("aviso").innerHTML = html; $("aviso").classList.t
 
 // O número do processo já diz o tribunal: procura lá, mesmo que ele não abra sozinho.
 const doNumero = () => { const n = numeroDoProcesso(estado.q); return n && !estado.t.length ? { n, sigla: tribunalDoNumero(n, cobertura.tribunais.map((t) => t.sigla)) } : null; };
-const ondeBuscar = () => { const s = doNumero()?.sigla; return s ? [s] : estado.t; };
+const ondeBuscar = () => { const s = doNumero()?.sigla; return s ? comJuizados(s, cobertura.tribunais) : estado.t; };
 
 function desenharAvisos(r, novos = 0) {
   const p = [], numero = numeroDoProcesso(estado.q), x = doNumero(), ts = cobertura.tribunais, tst = ts.find((t) => t.sigla === "TST" && t.padrao === false);

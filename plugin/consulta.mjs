@@ -3,7 +3,7 @@ import { Buscador, numeroDoProcesso } from "../site/nucleo/busca.js";
 import { semAcento } from "../site/nucleo/texto.js";
 import { fonteWeb } from "../site/fonte_web.js";
 import { CONFIG, RESULTADOS } from "../site/config.js";
-import { num, dataBr, citacao, paginaTema, processoBr, soEmenta, emSegredo, tribunalDoNumero } from "../site/formatar.js";
+import { num, dataBr, citacao, paginaTema, processoBr, soEmenta, emSegredo, tribunalDoNumero, comJuizados } from "../site/formatar.js";
 import { temaDaPesquisa, tesesDaPesquisa, filtrarTemas } from "../site/sugestoes.js";
 
 const POR_PAGINA = 8, MAX_TRIBUNAIS = 4, LETRAS = 1800, VALIDADE = 30 * 6e4, MEMORIA = 1.2e9;
@@ -76,7 +76,7 @@ export class Consulta {
     if (n.length < 4) throw new Engano("Escreva em `processo` o número completo, como 5014093-60.2026.8.24.0022 ou REsp 2160810.");
     const { tribunais } = await this.base().cobertura(), siglas = tribunais.map((t) => t.sigla), dele = tribunalDoNumero(n, siglas), pedido = lista(tribunal);
     if (!pedido.length && dele === "") throw new Engano("Esse número é de um tribunal que ainda não está na base. Use listar_tribunais para ver os que estão.");
-    const ts = await this.escolher(pedido.length ? pedido : dele ? [dele] : []), r = await this.base().buscar(n, { tribunais: ts });
+    const ts = await this.escolher(pedido.length ? pedido : dele ? comJuizados(dele, tribunais) : []), r = await this.base().buscar(n, { tribunais: ts });
     const docs = (await r.pagina(0, 20)).filter((d) => algarismos(/[\d.\-]+$/.exec(d.processo)?.[0] ?? "") === n).slice(0, 5);
     return { n, texto, ts, docs };
   }
