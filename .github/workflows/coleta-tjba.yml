@@ -13,8 +13,9 @@ jobs:
   tjba:
     runs-on: ubuntu-latest
     timeout-minutes: 355
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { ano: [4, 5, 0, 1, 2, 3] } }   # um ano de cada vez
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest -q testes/test_regras.py
-      - run: coleta/coletar.sh TJBA tjba.py por-ano
+      - run: coleta/coletar.sh TJBA tjba.py ano-${{ matrix.ano }}

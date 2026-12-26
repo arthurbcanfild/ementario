@@ -421,13 +421,22 @@ class Superiores(unittest.TestCase):
         self.assertEqual(self.tjba(cabeca % "ZULEIDE FICTONI PRADO" + "Zuleide Fictoni Prado pede.")[1], "sem ementa separada")
         self.assertEqual(self.tjba(cabeca % "X Y" + texto, None)[0]["link"], tjba.PESQUISA)
 
+    def test_tjba_resposta_ruim(self):
+        import io
+        from datetime import date
+        from unittest import mock
+        respostas = [io.BytesIO(b'{"errors": [1], "data": null}'), io.BytesIO(b'{"data": {"filter": {"itemCount": 0, "decisoes": []}}}')]
+        with mock.patch.object(tjba.urllib.request, "urlopen", side_effect=respostas), mock.patch.object(tjba.coletor, "esperar") as esperou:
+            self.assertEqual(tjba.pedir(date(2022, 12, 5), date(2022, 12, 11), 0), {"itemCount": 0, "decisoes": []})
+        esperou.assert_called_once()
+
     def test_tjba_repetidos(self):
         from datetime import date
         from unittest import mock
         def r(orgao, numero="1", codigo="a"):
             return {"hash": codigo, "numeroProcesso": numero, "ementa": "x", "orgaoJulgador": {"nome": orgao}}
         d = [r("TURMA RECURSAL DE ADMISSIBILIDADE"), r("PRIMEIRA TURMA RECURSAL"), r("PRIMEIRA TURMA RECURSAL", "2"), r("2ª VICE-PRESIDÊNCIA")]
-        with mock.patch.object(tjba.time, "sleep"), mock.patch.object(tjba, "pedir", return_value={"data": {"filter": {"itemCount": 4, "decisoes": d}}}):
+        with mock.patch.object(tjba.time, "sleep"), mock.patch.object(tjba, "pedir", return_value={"itemCount": 4, "decisoes": d}):
             total, itens = tjba.ler_semana(date(2025, 1, 6), date(2025, 1, 12))
         self.assertEqual((total, itens), (4, [d[1], d[2], None, None]))
         self.assertEqual(tjba.converter(None), (None, "repetido no site"))
