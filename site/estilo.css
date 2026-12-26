@@ -320,6 +320,15 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 .ordem { display: inline-flex; border: 1.5px solid var(--linha); border-radius: .4rem; overflow: hidden; } .ordem[hidden] { display: none; } #temaPronto + .ordem { margin: 0 0 1.1rem; }
 .ordem button { min-height: 2.75rem; padding: .3rem .9rem; border: 0; background: var(--papel); font-weight: 600; font-size: .9375rem; white-space: nowrap; } .ordem button + button { border-left: 1.5px solid var(--linha); }
 .ordem button[aria-pressed=true] { background: var(--tinta); color: var(--papel); } .ordem button:focus-visible { outline-offset: -4px; }
+/* um tribunal de cada vez: no celular a fila corre para o lado */
+.cortes { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; margin: .7rem calc(-1 * var(--margem)) .9rem; padding: 3px var(--margem); } .cortes[hidden] { display: none; } .cortes::-webkit-scrollbar { display: none; }
+.cortes button { flex: none; min-height: 2.75rem; padding: .3rem .8rem; border: 0; border-radius: .4rem .4rem 0 0; background: var(--mesa); font-weight: 600; font-size: .9375rem; white-space: nowrap; } .cortes small { font-size: .875rem; font-weight: 400; margin-left: .15rem; }
+.cortes button[aria-pressed=true] { background: var(--capa); box-shadow: inset 0 -3px var(--tinta); }
+.cortes:not([hidden]) ~ .placar { margin-top: 0; }
+/* no celular, o primeiro acórdão precisa caber na primeira tela */
+@media (max-width: 40rem) { .cortes { margin-top: .5rem; margin-bottom: .55rem; } details.placar { margin-bottom: .7rem; } .placar .diz { font-size: .9375rem; gap: .6rem; } .tema-pronto { padding: .55rem 1rem .6rem; margin: .4rem 0 .9rem; } .tema-pronto details + a { margin-top: -.45rem; } #temaPronto + .ordem { margin-bottom: .7rem; } }
+.recentes .secao { margin: 0 0 .5rem; } .recentes .ativos { margin: 0 0 1.6rem; align-items: center; } .ativos a { display: inline-flex; align-items: center; background: var(--mesa); border-radius: .3rem; min-height: 2.75rem; padding: .35rem .8rem; font-size: .9375rem; font-weight: 600; color: var(--tinta); overflow-wrap: anywhere; } .ativos .botao.texto { background: none; min-height: 2.75rem; color: var(--caneta); }
+.minha-nota { display: block; margin: .6rem 0 .8rem; } .minha-nota span { display: block; font-size: .9375rem; font-weight: 600; margin-bottom: .25rem; } .minha-nota .campo { border-width: 1.5px; min-height: 2.75rem; padding: .55rem .7rem; overflow: hidden; }
 .em-andamento { margin: 0 0 1.6rem; padding: .7rem .9rem; background: var(--mesa); border-left: .5rem solid var(--capa); font-size: .9375rem; line-height: 1.5; max-width: 72ch; }
 .ponto { border-top: 1px solid var(--linha); } .ponto:last-child { border-bottom: 1px solid var(--linha); } .ponto > summary { padding: .7rem 0; } .ponto > summary h3 { display: inline; margin: 0; } .ponto > p { padding-bottom: .9rem; margin-bottom: 0; } #abrirPontos { padding: 0; margin: 0 0 .3rem; }
 @media (max-width: 40rem) { #lista .anota ~ .ementa:not([data-curta]) { display: none; } } /* no celular a nota já conta o caso; a ementa abre no botão */
@@ -357,4 +366,4 @@ footer.pe a { display: inline-block; padding: .3rem 0; margin-right: 1.25rem; }
   #busca { display: flex; gap: 1.25rem; align-items: center; } .escolha { margin: 0; flex: none; } .escolha-caixa { left: auto; right: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .topico > summary::after { transition: none; } .brilho, .grafico.nova rect.folha-p { animation: none; } }
-@media print { .abas, .acoes, .atos, .ler, footer.pe, .barra-pasta, .linha-botoes, .partes { display: none; } }
+@media print { .cortes, .abas, .acoes, .atos, .ler, footer.pe, .barra-pasta, .linha-botoes, .partes { display: none; } }
