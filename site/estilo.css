@@ -262,7 +262,7 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 #tudo .lista h3 { font: 700 1.1875rem/1.3 var(--titulo); margin: 0 0 .1rem; }
 #tudo section > p, #tudo details > p { max-width: 68ch; }
 .leitura { background: var(--mesa); padding: .7rem .9rem; font-size: .9375rem; margin: 0 0 1.1rem; }
-.frase { font: 500 1.3125rem/1.45 var(--titulo); margin: 0 0 1.2rem; text-wrap: pretty; }
+#resumo .principal { margin-bottom: .35rem; } .frase { font: 500 1.3125rem/1.45 var(--titulo); margin: 0 0 1.2rem; text-wrap: pretty; }
 #resumo p { margin-top: 0; }
 .cita { font-size: .875em; overflow-wrap: anywhere; text-decoration-color: rgb(28 63 166 / .35); }
 .cita span { white-space: nowrap; }
@@ -271,7 +271,7 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 .dois-lados > div:first-child h3 { margin-top: .6rem; }
 .exemplos-lado { margin: .3rem 0 0; padding: 0; list-style: none; }
 .exemplos-lado li { padding: .65rem 0; border-top: 1px solid var(--linha); max-width: 68ch; }
-.outros-estados > summary small { display: block; padding-left: 1.15rem; color: var(--suave); font-size: .9375rem; font-weight: 400; }
+.outros-estados[open] > summary small { display: none; } .outros-estados > summary small { display: block; margin-top: .3rem; padding-left: 1.15rem; color: var(--suave); font-size: .9375rem; font-weight: 400; }
 .dobra { margin-top: 1rem; } .dobra > summary { border-top: 1px solid var(--linha); }
 .dois { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-bottom: 1.1rem; font-size: .9375rem; }
 .dois label { min-width: 0; }
@@ -312,7 +312,7 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 .linha-tribunal summary > b { font: 700 1.25rem/1.25 var(--titulo); } .linha-tribunal summary small, .linha-tribunal .de { color: var(--suave); font-size: .9375rem; font-weight: 400; }
 .titulo-quem { font-weight: 600; font-size: .9375rem; } #tribunais .titulo-quem { margin: 0; } .titulo-quem + .porquem { margin-top: .3rem; }
 .linha-tribunal summary > small { grid-row: 2; } .linha-tribunal .aceitou, .linha-tribunal .de { text-align: right; } .linha-tribunal .aceitou b { font-size: 1.125rem; } .linha-tribunal .de { grid-row: 2; }
-.linha-tribunal .faixa { grid-column: 1 / -1; margin-top: .45rem; }
+.linha-tribunal .faixa { grid-column: 1 / -1; margin-top: .45rem; } .linha-tribunal .relacao { grid-column: 1 / -1; margin-top: .5rem; line-height: 1.45; font-weight: 400; }
 .linha-tribunal > div { padding: 0 0 1rem; } .linha-tribunal > div > p { margin: .2rem 0 .7rem; } .linha-tribunal .ler { margin-top: .5rem; min-height: 2.75rem; text-align: left; font-size: .9375rem; }
 @media (min-width: 40rem) { .linha-tribunal summary { grid-template-columns: 7rem 1fr 9rem 6rem; padding-right: 2rem; } .linha-tribunal summary > small, .linha-tribunal .de { grid-row: auto; } }
 .so-diferem { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; margin-top: .4rem; font-size: 1rem; } .so-diferem input { width: 1.2rem; height: 1.2rem; accent-color: var(--caneta); flex: none; }

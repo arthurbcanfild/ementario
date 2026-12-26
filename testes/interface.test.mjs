@@ -8,7 +8,7 @@ import { interpretar } from "../site/nucleo/busca.js";
 import { porTribunal, quemComparar, quadroTribunais } from "../site/comparar.js";
 import { prepararAssuntos, assuntosDoTrecho, temasDoTrecho } from "../site/trecho.js";
 import { separarTopicos, ehTitulo, citacoesDoTexto, esconderDados } from "../site/peca.js";
-import { perguntaMinuta, tribunalDoNumero } from "../site/formatar.js";
+import { assuntos, perguntaMinuta, tribunalDoNumero } from "../site/formatar.js";
 
 const semHtml = (h) => h.replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, x) => String.fromCharCode(x));
 
@@ -131,8 +131,15 @@ test("outros estados: STJ e TJSC seguem lado a lado, e os demais ficam guardados
 test("outros estados com resumo: mostra se a regra é a do TJSC, o texto e quantos foram lidos", () => {
   const dim = { ...CUBO.dim, tribunal: [...CUBO.dim.tribunal, "TJDFT"] }, cubo = [...CUBO.cubo, [2, 0, 0, 0, 0, 0, 100]], ver = (e) => semHtml(quadroTribunais({ dim, cubo, texto: { estados: { TJDFT: e } } }, String));
   const p = ver({ texto: "Decide assim.", relacao: "parte", comparacao: "Exige mais prova.", lidos: 14 });
-  assert.ok(p.includes("Ver outros estados: TJDFT TJDFT difere do TJSC") && p.includes("Difere em um ponto do TJSC. Exige mais prova.") && p.includes("Decide assim.") && p.includes("Leitura de 14 acórdãos do TJDFT.") && !p.includes("IA"));
-  const i = ver({ texto: "Decide assim.", relacao: "igual", lidos: 14 }); assert.ok(i.includes("Mesma regra do TJSC.") && !i.includes("difere do TJSC") && !i.includes("Ainda sem resumo"));
+  assert.ok(p.includes("Ver outros estados: TJDFT TJDFT: difere em um ponto do TJSC. Exige mais prova.") && p.includes("Difere em um ponto do TJSC. Exige mais prova.") && p.includes("Decide assim.") && p.includes("Leitura de 14 acórdãos do TJDFT.") && !p.includes("IA"));
+  const i = ver({ texto: "Decide assim.", relacao: "igual", lidos: 14 }); assert.ok(i.includes("Mesma regra do TJSC.") && !i.includes("ifere") && !i.includes("Ainda sem resumo"));
+  // a diferença aparece sem abrir a linha do tribunal; com mais de dois estados diferentes, o aviso fechado só diz quais
+  const E = { texto: "Decide.", relacao: "parte", comparacao: "Exige prova.", lidos: 9 }, D = { ...dim, tribunal: [...dim.tribunal, "TJPR", "TJBA"] }, c3 = [...cubo, [3, 0, 0, 0, 0, 0, 100], [4, 0, 0, 0, 0, 0, 100]];
+  const h = quadroTribunais({ dim: D, cubo: c3, texto: { estados: { TJDFT: E, TJPR: E, TJBA: E } } }, String); assert.ok(semHtml(h).includes("diferem do TJSC. Abra para ver em quê.")); assert.equal(h.match(/<span class="relacao"><b>Difere em um ponto do TJSC\.<\/b> Exige prova\.<\/span><\/summary>/g).length, 3);
+});
+test("assuntos do tema: uma frase curta, com sigla e nome próprio como são", () => {
+  assert.equal(assuntos(["Dúvida leva ao júri?", "FGTS", "Justiça Federal ou Estadual"]), "dúvida leva ao júri, FGTS e Justiça Federal ou Estadual");
+  assert.equal(assuntos(["Aaaa", "Bbbb", "Cccc", "Dddd"], 12), "aaaa, bbbb e mais 2"); assert.equal(assuntos(["Um"]), "um"); assert.equal(assuntos(["Imóvel, inclusive financiado", "Fazenda", "Cotas"]), "imóvel, inclusive financiado; Fazenda e cotas"); assert.equal(assuntos(), "");
 });
 test("filtro dos temas em que os tribunais diferem", () => {
   const T = [["a", "igual"], ["b", "parte"], ["c", "diferente"], ["d", null]].map(([slug, relacao]) => ({ slug, relacao, titulo: slug, pergunta: "", area: "x" }));
@@ -210,20 +217,20 @@ test("minha pasta: guarda sem repetir, tira e não quebra com dado estragado", a
   globalThis.localStorage.setItem = () => { throw Error("cheio"); }; assert.equal(P.guardar(d("c")), false); delete globalThis.document;
 });
 
-test("cartão do link: cada tema tem endereço, título e pergunta próprios, sem deixar o HTML quebrar", async () => {
+test("cartão do link: cada tema tem endereço, título e assuntos próprios, sem deixar o HTML quebrar", async () => {
   const { comCartao, paginaDoTema } = await import("../indexador/paginas.mjs"), modelo = fs.readFileSync("site/tema.html", "utf8");
-  const h = comCartao(paginaDoTema(modelo, { slug: "guarda", titulo: 'Guarda & "visitas"', pergunta: "Vale $1 <ou> não?" }), "tema-guarda.html");
+  const h = comCartao(paginaDoTema(modelo, { slug: "guarda", titulo: 'Guarda & "visitas"', assuntos: ["Vale $1 <ou> não?", "Avós"] }), "tema-guarda.html");
   assert.match(h, /<html lang="pt-BR" data-tema="guarda">/); assert.match(h, /<title>Guarda &#38; &#34;visitas&#34; \| Ementário<\/title>/);
-  assert.match(h, /og:title" content="Guarda &#38; &#34;visitas&#34;"/); assert.match(h, /og:description" content="Vale \$1 &#60;ou&#62; não\?/); assert.match(h, /og:url" content="https:\/\/[^"]+\/tema-guarda\.html"/);
+  assert.match(h, /og:title" content="Guarda &#38; &#34;visitas&#34;"/); assert.match(h, /og:description" content="Como os tribunais decidem: vale \$1 &#60;ou&#62; não e avós\. Resumo/); assert.match(h, /og:url" content="https:\/\/[^"]+\/tema-guarda\.html"/);
   assert.equal(h.match(/<\/head>/g).length, 1); assert.match(comCartao(fs.readFileSync("site/index.html", "utf8"), "index.html"), /og:url" content="https:\/\/[^"]+\/projeto-jurisprudencia\/"/);
 });
 
-test("página do tema para os buscadores: título, pergunta e resumo já escritos, link de cada tema e mapa do site", async () => {
+test("página do tema para os buscadores: título, assuntos, pergunta e resumo já escritos, link de cada tema e mapa do site", async () => {
   const { comResumo, comTemas, mapaDoSite, paginaDoTema } = await import("../indexador/paginas.mjs"), { citasDe } = await import("../site/resumo.js");
-  const T = { slug: "a", titulo: "Voo & atraso", area: "Consumidor", pergunta: "Cabe $& indenização?", dim: { tribunal: ["STJ", "TJSC"] }, mudou: [], leis: [], docs: [{ uid: "STJ-1", processo: "REsp 1234567", tribunal: "STJ", julgado: "2025-02-01", link: "https://exemplo/?a=1&b=2" }],
+  const T = { slug: "a", titulo: "Voo & atraso", area: "Consumidor", pergunta: "Cabe $& indenização?", assuntos: ["Prova", "Dano $&"], dim: { tribunal: ["STJ", "TJSC"] }, mudou: [], leis: [], docs: [{ uid: "STJ-1", processo: "REsp 1234567", tribunal: "STJ", julgado: "2025-02-01", link: "https://exemplo/?a=1&b=2" }],
     texto: { frase: "Só com <prova>.", conclusivo: true, lidos: 3, de: ["STJ"], feito: "2026-12-01", pontos: [{ titulo: "Prova", texto: "Vale R$ 5.000,00 [STJ-1]. Outro [STJ-9]." }] } };
   const h = comResumo(paginaDoTema(fs.readFileSync("site/tema.html", "utf8"), T), T);
-  assert.ok(h.includes('id="titulo">Voo &#38; atraso</h1>') && h.includes('id="pergunta">Cabe $&#38; indenização?</p>') && h.includes("Só com &#60;prova&#62;.") && h.includes('class="so-resumo"') && h.includes('<body data-area="Consumidor">'));
+  assert.ok(h.includes('id="titulo">Voo &#38; atraso</h1>') && h.includes('id="assuntos">Assuntos: prova e dano $&#38;.</p>') && h.includes('<h3 class="principal">Cabe $&#38; indenização?</h3><p class="frase">') && h.includes("Só com &#60;prova&#62;.") && h.includes('class="so-resumo"') && h.includes('<body data-area="Consumidor">'));
   assert.match(h, /Vale R\$\u00a05\.000,00 \(<a class="cita"[^>]*>REsp 1\.234\.567, <span>01\/02\/2025<\/span><\/a>\)\. Outro\./); assert.ok(!/\[STJ-/.test(h)); assert.equal(citasDe(T).cita("STJ-9"), "");
   assert.throws(() => comResumo("<html></html>", T), /a página mudou/);
   const l = comTemas(fs.readFileSync("site/entendimentos.html", "utf8"), [T, { ...T, slug: "b", area: "Civil" }]); assert.deepEqual([...l.matchAll(/href="(tema-[^"]+)"/g)].map((m) => m[1]), ["tema-a.html", "tema-b.html"]); assert.equal(l.match(/<section class="area"[^>]* hidden>/g).length, 2);

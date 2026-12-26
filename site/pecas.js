@@ -1,6 +1,6 @@
 // Peças usadas na pesquisa e nas páginas de entendimento.
 import { RESULTADOS, LUGAR } from "./config.js";
-import { num, esc, paginaTema, processoBr, citacao, referenciaAbnt, quando, soEmenta, emSegredo } from "./formatar.js";
+import { num, esc, assuntos, paginaTema, processoBr, citacao, referenciaAbnt, quando, soEmenta, emSegredo } from "./formatar.js";
 import { donoDoRecurso } from "./nucleo/quem.js";
 import { lerPasta, naPasta, guardar, tirar } from "./guardados.js";
 export const $ = (id) => document.getElementById(id);
@@ -42,8 +42,8 @@ export function aceitosEm(placar) {
 const areasDe = (temas) => [...new Set(temas.map((t) => t.area))];
 export const gradeAreas = (temas, aberta = "") => `<div class="areas" role="group" aria-label="Áreas">${areasDe(temas).map((a) => `<button type="button" data-area="${esc(a)}" aria-pressed="${a === aberta}">${esc(a)}</button>`).join("")}</div>`;
 const DIFEREM = { parte: "STJ e TJSC diferem em um ponto", diferente: "STJ e TJSC decidem de forma diferente" };
-// `inteiro`: com a pergunta de cada tema e o aviso de diferença entre os tribunais
-export const listaTemas = (temas, inteiro = false) => `<ul class="temas">${temas.map((t) => `<li><a href="${paginaTema(esc(t.slug))}"><b>${esc(t.titulo)}</b>${inteiro ? `<span>${esc(t.pergunta)}</span>${DIFEREM[t.relacao] ? `<small>${DIFEREM[t.relacao]}</small>` : ""}` : ""}</a></li>`).join("")}</ul>`;
+// `inteiro`: com os assuntos de cada tema e o aviso de diferença entre os tribunais
+export const listaTemas = (temas, inteiro = false) => `<ul class="temas">${temas.map((t) => `<li><a href="${paginaTema(esc(t.slug))}"><b>${esc(t.titulo)}</b>${inteiro ? `<span>${esc(assuntos(t.assuntos, 90).replace(/^./, (c) => c.toUpperCase()))}</span>${DIFEREM[t.relacao] ? `<small>${DIFEREM[t.relacao]}</small>` : ""}` : ""}</a></li>`).join("")}</ul>`;
 
 // Página de temas: as áreas e, embaixo, a lista da que está aberta. As outras ficam escondidas no HTML, e não de fora, para o buscador achar o link de cada tema.
 export const areaComTemas = (a, l, escondida = false) => `<section class="area" data-area="${esc(a)}"${escondida ? " hidden" : ""}><h2 class="secao">${esc(a)}</h2>${listaTemas(l.filter((t) => t.area === a), true)}</section>`;

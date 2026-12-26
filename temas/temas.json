@@ -7718,6 +7718,12 @@
   ],
   "leis": [
    {
+    "nome": "Emenda Constitucional 141/2026",
+    "desde": "2026-12-16",
+    "texto": "O limite normal da semana caiu de 44 para 42 horas e será de 40 em 16/12/2027, sem reduzir o salário. O limite de oito horas por dia continua, mas, até 15/12/2027, o STF permite até 8h24 em cinco dias por semana, sem hora extra automática. A lei não mudou quem precisa provar a jornada.",
+    "link": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm"
+   },
+   {
     "nome": "Lei 13.874/2019",
     "desde": "2019-09-20",
     "texto": "O registro de ponto passou a ser obrigatório só para estabelecimento com mais de 20 trabalhadores. Antes, bastavam mais de 10, número que ainda aparece na Súmula 338.",
@@ -7814,6 +7820,131 @@
    "cargo de confiança",
    "cargo de gestão",
    "função de confiança bancário"
+  ],
+  "leis": [
+   {
+    "nome": "Emenda Constitucional 141/2026",
+    "desde": "2026-10-16",
+    "texto": "Quem tem diploma de curso superior e ganha pelo menos duas vezes e meia o teto do INSS deixou de ter limite e controle de jornada, em qualquer cargo, a não ser que a empresa ou o acordo coletivo garantam. A folga semanal continua devida. A exceção não vale para empregado público.",
+    "link": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm"
+   }
+  ]
+ },
+ {
+  "slug": "escala-de-trabalho",
+  "titulo": "Nova escala: 5x2 no lugar da 6x1",
+  "area": "Trabalhista",
+  "pergunta": "Quantas folgas por semana o trabalhador tem, e quando a folga é paga em dobro?",
+  "apelidos": "fim da escala 6x1, escala 6x2, 5x1, 4x2, folga semanal, descanso semanal remunerado, DSR, repouso, trabalho no domingo, 40 horas, 42 horas, Emenda Constitucional 141",
+  "tribunais": [
+   "TST"
+  ],
+  "pesquisa": "escala repouso semanal remunerado sétimo dia domingo pagamento em dobro",
+  "noTitulo": "(?:^|[^\\d/])[4-6] ?x ?[1-3](?![\\dx/])|(?:repouso|descanso|folga)s?[^.]{0,20} semana[^.]{0,120}(?:setimo|sete dias|domingo|consecutiv|em dobro|dobra)|(?:setimo|7\\S{0,2}) dia (?:consecutivo|de trabalho)|domingos?\\b",
+  "foraDoTitulo": "12 ?x ?36|comissionist|professor|insalubr|multa|embargos de declaracao protelat",
+  "lados": {
+   "favor": "Reconheceram folga ou pagamento ao trabalhador",
+   "contra": "Mantiveram a escala da empresa"
+  },
+  "partes": {
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+  },
+  "nomes": {
+   "autor": "Trabalhador",
+   "reu": "Empresa"
+  },
+  "recortes": [
+   {
+    "nome": "Escala 6x2",
+    "regra": "(?:^|[^\\d/])6 ?x ?2(?![\\dx/])"
+   },
+   {
+    "nome": "Escala 5x1",
+    "regra": "(?:^|[^\\d/])5 ?x ?1(?![\\dx/])"
+   },
+   {
+    "nome": "Escala 6x1",
+    "regra": "(?:^|[^\\d/])6 ?x ?1(?![\\dx/])"
+   },
+   {
+    "nome": "Escala 4x2",
+    "regra": "(?:^|[^\\d/])4 ?x ?2(?![\\dx/])"
+   },
+   {
+    "nome": "Folga depois de sete dias seguidos",
+    "regra": "setimo dia|7\\S{0,2} dia|sete dias"
+   },
+   {
+    "nome": "Domingo de folga no comércio",
+    "regra": "10\\.?101|comercio|comerciari|supermercad"
+   },
+   {
+    "nome": "Folga da mulher no domingo",
+    "regra": "\\b386\\b|quinzena"
+   },
+   {
+    "nome": "Escala prevista em norma coletiva",
+    "regra": "norma coletiva|negociacao coletiva|convencao coletiva|acordo coletivo|1\\.?046"
+   },
+   {
+    "nome": "Feriado trabalhado",
+    "regra": "feriado"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    1046
+   ]
+  },
+  "tst": {
+   "IRR": [
+    265,
+    49,
+    260,
+    316
+   ],
+   "SUM": [
+    146,
+    431
+   ],
+   "OJ1": [
+    410,
+    323
+   ]
+  },
+  "vigiar": "escala repouso semanal domingo",
+  "tambem": [
+   "escala 6x2",
+   "escala 5x1 folga domingo",
+   "escala 6x1",
+   "escala 4x2 validade norma coletiva",
+   "repouso semanal após o sétimo dia consecutivo",
+   "descanso semanal domingo mulher art. 386",
+   "trabalho aos domingos comércio Lei 10.101",
+   "folga aos domingos a cada três semanas"
+  ],
+  "leis": [
+   {
+    "nome": "Emenda Constitucional 141/2026",
+    "desde": "2026-12-16",
+    "texto": "São dois dias de folga paga por semana, um deles de preferência no domingo, e até 42 horas de trabalho, em vez de 44. Em 16/12/2027, o limite cai para 40 horas. O salário não pode diminuir, e vale também para contratos antigos. Cláusula de acordo coletivo contra a regra nova perdeu o efeito.",
+    "link": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm"
+   },
+   {
+    "nome": "ADIs 8.041, 8.042, 8.051 e 8.052 do STF",
+    "desde": "2026-12-16",
+    "texto": "O STF manteve o início nessa data. Até 15/12/2027, as 42 horas podem ser divididas em cinco dias de até 8h24, sem hora extra automática pelos 24 minutos. As duas folgas são, em regra, na mesma semana. Por exceção, acordo coletivo pode deixar folgas para depois, sem perder nenhuma.",
+    "link": "https://noticias.stf.jus.br/postsnoticias/stf-tem-maioria-para-manter-inicio-da-jornada-5x2-nesta-quarta-feira-16/"
+   },
+   {
+    "nome": "Decreto 13.173/2026",
+    "desde": "2026-12-16",
+    "texto": "Para achar o valor da hora, o salário do mês passa a ser dividido por 210, com 42 horas semanais, e por 200, com 40 horas. Se a lei, o contrato ou o acordo coletivo tiver conta melhor para o trabalhador, vale a melhor. Turnos de revezamento também têm duas folgas por semana.",
+    "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13173.htm"
+   }
   ]
  },
  {
@@ -8264,6 +8395,12 @@
    "negociação coletiva"
   ],
   "leis": [
+   {
+    "nome": "Emenda Constitucional 141/2026",
+    "desde": "2026-12-16",
+    "texto": "Perderam o efeito as cláusulas de acordo ou convenção coletiva sobre jornada e folga que sejam contrárias à regra nova: até 42 horas por semana (40 a partir de 16/12/2027) e dois dias de folga paga. O salário e o piso da categoria não podem diminuir por causa disso.",
+    "link": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm"
+   },
    {
     "nome": "Lei 13.467/2017",
     "desde": "2017-11-11",

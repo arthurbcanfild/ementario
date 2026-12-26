@@ -22,7 +22,7 @@ export function resumoDoTema(T) {
   return `<h2>Resumo</h2>
     <p class="leitura">Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map(esc).join(", do ").replace(/, (do [^,]+)$/, " e $1")}` : ""} em ${dataBr(R.feito)}. Toque em uma citação para ver a ementa e o link oficial.</p>
     ${T.mudou.length ? `<p class="aviso"><b>Novidade depois deste resumo:</b> ${esc(T.mudou.join("; "))}. O texto abaixo ainda não considera isso.</p>` : ""}
-    ${T.leis?.length ? `<div class="aviso atencao">${T.leis.map((l) => `<p><b>A ${/^Lei/.test(l.nome) ? "lei" : "regra"} mudou em ${dataBr(l.desde)}.</b> ${escRS(l.texto)} <a href="${esc(l.link)}" target="_blank" rel="noopener">${/^Lei/.test(l.nome) ? `Ler a ${esc(l.nome)}` : "Ler a notícia do STF"}</a></p>`).join("")}</div>` : ""}
-    <p class="frase">${escRS(R.frase)}</p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
+    ${T.leis?.length ? `<div class="aviso atencao">${T.leis.map((l, i) => `<p>${l.desde === T.leis[i - 1]?.desde ? "" : `<b>A ${/^Lei/.test(l.nome) ? "lei" : "regra"} mudou em ${dataBr(l.desde)}.</b> `}${escRS(l.texto)} <a href="${esc(l.link)}" target="_blank" rel="noopener">${/STF/.test(l.nome) ? "Ler a notícia do STF" : `Ler ${/^Decreto/.test(l.nome) ? "o" : "a"} ${esc(l.nome)}`}</a></p>`).join("")}</div>` : ""}
+    <h3 class="principal">${esc(T.pergunta)}</h3><p class="frase">${escRS(R.frase)}</p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
     ${R.pontos.map((p) => `<h3>${escRS(p.titulo)}</h3><p>${comCitas(p.texto)}</p>`).join("")}`;
 }
