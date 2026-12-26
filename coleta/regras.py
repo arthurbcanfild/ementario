@@ -7,7 +7,7 @@ import os
 import re
 import unicodedata
 
-VERSAO = 2  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
+VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -240,6 +240,10 @@ _NAO_NOME = re.compile(
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "prenomes.txt"), encoding="utf-8") as _f:
     _PRENOMES = frozenset(_f.read().split())
+# Palavras que aparecem em minúsculas nas ementas, tiradas da própria base. Em texto todo em
+# maiúsculas é o que mostra onde acaba o nome: "JOÃO E MARIA VENDIAM" para em "VENDIAM".
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "comuns.txt"), encoding="utf-8") as _f:
+    _COMUNS = frozenset(_f.read().split())
 _TOKEN = re.compile(r"[A-Za-zÀ-ÿ]+\.?|\S")
 _INICIAL = re.compile(r"\b[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ][A-Za-zÀ-ÿ]{2,}")
 _LIGA = {"da", "de", "do", "das", "dos", "e"}
@@ -259,6 +263,33 @@ _JULGADORES = {sem_acento(n).lower() for n in (
 def registrar_julgadores(nomes):
     """Relatores conhecidos nunca são escondidos."""
     _JULGADORES.update(sem_acento(juntar(n)).lower() for n in nomes if n)
+
+
+_EMPRESA = re.compile(r"\b(?:LTDA|S\.?/?A|EIRELI|EPP|CIA|COMPANHIA)\b")
+
+
+def _comum(palavra):
+    p = sem_acento(palavra).lower().strip(".'")
+    return p in _COMUNS and p not in _PRENOMES or p in ("a", "o", "as", "os", "ao", "aos") or palavra in ("É", "À", "E")
+
+
+def so_o_nome(nome):
+    """Em maiúsculas, a parte inicial que é nome; vazio se começa por palavra comum."""
+    if not nome.isupper():
+        return nome
+    fim = 0
+    for m in re.finditer(r"\S+", nome):
+        p = m.group(0)
+        if fim and p.lower() in _LIGA:
+            continue  # "DA", "E": só contam se vier outro nome depois
+        if _comum(p.strip(",;:()")):
+            break
+        fim = m.end()
+    so = nome[:fim]
+    # uma palavra só que não é prenome, ou começo de razão social: "CARBONO QUÍMICA LTDA."
+    if fim < len(nome) and (" " not in so and sem_acento(so).lower() not in _PRENOMES or _EMPRESA.search(nome[fim:])):
+        return ""
+    return so
 
 
 def _estender_nome(t, i):
@@ -281,6 +312,8 @@ def _estender_nome(t, i):
             maiusc = p.isupper()
         elif maiusc != p.isupper() and len(p) > 1:
             break
+        if maiusc and n and _comum(p) and t[m.end():m.end() + 1] != ".":
+            break
         fim, n = m.end(), n + 1
         if n == 7:
             break
@@ -294,7 +327,12 @@ def _estender_nome(t, i):
     return fim, n
 
 
-_MARCO = re.compile(r"(?i)marcos? (?:tempora|inicia|fina|interrupt|suspensiv|legal|civil|regulat|zero|prescri|para|d[aeo])")
+# nome sozinho só some quando o papel vem colado: "o adolescente Fulano", "RÉU FULANO", "a outra vítima, Fulano,"
+_PAPEL_SO = (r"(?i:\b(?:infantes?|menor(?:es)?|crian[çc]as?|filh[oa]s?|adolescentes?|genitor(?:a|es|as)?|m[ãa]e|pai|irm[ãa]os?|irm[ãa]s?|espos[oa]|companheir[oa]|v[íi]timas?|(?:cor)?r[ée]us?|autor(?:a|es|as)?|pacientes?"
+             r"|apelad[oa]s?|apelantes?|agravad[oa]s?|agravantes?|embargantes?|embargad[oa]s?|acusad[oa]s?|testemunhas?|denunciad[oa]s?|condenad[oa]s?|sentenciad[oa]s?|recorrentes?|recorrid[oa]s?"
+             r"|requerid[oa]s?|requerentes?|exequentes?|executad[oa]s?|inventariantes?|herdeir[oa]s?|segurad[oa]s?|demandad[oa]s?|demandantes?)|\[nome omitido\](?:,| e))")
+_SO_COLADO, _SO_VIRGULA = re.compile(_PAPEL_SO + " $"), re.compile(_PAPEL_SO + ", $")
+_MARCO = re.compile(r"(?i)marcos? (?:tempora|inicia|fina|interrupt|suspensiv|modulat|estabelecid|fixad|definid|legal|civil|regulat|zero|prescri|para|d[aeo])")
 
 
 def _esconder_por_prenome(t):
@@ -311,7 +349,7 @@ def _esconder_por_prenome(t):
         antes = t[max(0, m.start() - 45):m.start()]
         if n < 2:
             # prenome sozinho: só quando o contexto deixa claro que é parte
-            if n == 1 and re.search(r"(?:" + _PAPEL + r"|[Rr]ecursos?(?: especia(?:l|is))?(?: d[eo])|[Aa]gravos?(?: \w+)? de|RECURSO(?: ESPECIAL)? DE|\[nome omitido\](?:,| e)) $", antes):
+            if n == 1 and m.group(0).lower() != "abril" and (_SO_COLADO.search(antes) or not m.group(0).isupper() and _SO_VIRGULA.search(antes) or re.search(r"(?:" + _PAPEL + r"|[Rr]ecursos?(?: especia(?:l|is))?(?: d[eo])|[Aa]gravos?(?: \w+)? de|RECURSO(?: ESPECIAL)? DE|\[nome omitido\](?:,| e)) $", antes)):
                 saida += [t[ult:m.start()], "[nome omitido]"]
                 ult = fim
             continue
@@ -346,16 +384,21 @@ def esconder_pessoas(texto):
 
     def troca(m):
         nome = m.group(m.lastindex)
-        if _NAO_NOME.search(nome) or len(nome.replace(" ", "")) < 6:
+        so = so_o_nome(nome)
+        if not so or _NAO_NOME.search(so) or len(so.replace(" ", "")) < 6:
             return m.group(0)
         if m.re is _CITA_NOME and m.group(1).isupper():
             return m.group(0)  # título em maiúsculas: não dá para separar nome de assunto
         if sem_acento(nome).lower() in _JULGADORES:
             return m.group(0)
-        return m.group(0)[:-len(nome)] + "[nome omitido]"
+        return m.group(0)[:-len(nome)] + "[nome omitido]" + nome[len(so):]
     t = _CITA_NOME.sub(troca, t)
     t = _INTERPOSTO.sub(troca, t)
-    t = _esconder_por_prenome(t)
+    for _ in range(3):  # "RÉUS ANTÔNIO E MÁRIO": o segundo só aparece depois que o primeiro some
+        novo = _esconder_por_prenome(t)
+        if novo == t:
+            break
+        t = novo
     for _ in range(6):  # listas: "[nome omitido], Fulano e Beltrano"
         novo = _LISTA.sub(troca, t)
         if novo == t:

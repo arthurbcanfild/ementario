@@ -20,7 +20,7 @@ LOTE = 20000
 
 def versao():
     """Muda quando muda uma regra ou a lista de prenomes."""
-    nomes = hashlib.sha1(" ".join(sorted(regras._PRENOMES)).encode()).hexdigest()[:8]
+    nomes = hashlib.sha1(" ".join(sorted(regras._PRENOMES | regras._COMUNS)).encode()).hexdigest()[:8]
     return f"r{regras.VERSAO}t{regras_tj.VERSAO}n{nomes}"
 
 

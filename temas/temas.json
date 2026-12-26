@@ -4,6 +4,7 @@
   "titulo": "Furto e princípio da insignificância",
   "area": "Criminal",
   "pergunta": "Um furto de pequeno valor pode deixar de ser crime por insignificância?",
+  "apelidos": "bagatela, art. 155, valor pequeno",
   "pesquisa": "furto \"princípio da insignificância\"",
   "filtros": {
    "materia": [
@@ -15,10 +16,6 @@
   "lados": {
    "favor": "Aplicaram a insignificância",
    "contra": "Não aplicaram a insignificância"
-  },
-  "deduz": {
-   "defesa": "(?:insignificancia|bagatela|atipicidade material)[^a-z]{1,4}(?:[a-z ]{0,30}[^a-z]{1,3})?(?:inaplicabilidade|inaplicavel|impossibilidade|nao aplicacao|nao incidencia|nao reconhecimento|nao cabimento|inviabilidade|descabimento|afastamento|ausencia dos requisitos)|(?:inaplicabilidade|impossibilidade de (?:aplicacao|incidencia|reconhecimento)|nao aplicacao|nao incidencia|inviabilidade) d[oa] (?:aplicacao d[oa] )?(?:principio da )?(?:insignificancia|bagatela)",
-   "mp": "insignificancia\\. (?:aplicabilidade|possibilidade|incidencia|aplicacao)\\.|absolvicao mantida|atipicidade material reconhecida"
   },
   "recortes": [
    {
@@ -61,7 +58,8 @@
   "slug": "trafico-privilegiado",
   "titulo": "Tráfico privilegiado",
   "area": "Criminal",
-  "pergunta": "Quando a pena do tráfico pode ser reduzida pelo § 4º do art. 33?",
+  "pergunta": "Quando a pena do tráfico diminui para quem é primário e não vive do crime?",
+  "apelidos": "art. 33, § 4º, lei de drogas, minorante, redutor, causa de diminuição",
   "pesquisa": "tráfico privilegiado",
   "filtros": {
    "materia": [
@@ -73,10 +71,6 @@
   "lados": {
    "favor": "Aplicaram ou ampliaram a redução",
    "contra": "Negaram ou limitaram a redução"
-  },
-  "deduz": {
-   "defesa": "(?:privilegiad[oa]|minorante|33, ?§ ?4[^a-z]{0,6}(?:da lei n?[^a-z]{0,20})?)[^a-z]{1,4}(?:[a-z ]{0,30}[^a-z]{1,3})?(?:inaplicabilidade|inaplicavel|impossibilidade|nao aplicacao|nao incidencia|nao reconhecimento|nao cabimento|inviabilidade|descabimento|afastamento|afastad[oa])|dedicacao (?:do (?:agravante|reu|paciente) )?a(?:s)? atividades? criminosas?",
-   "mp": "minorante\\. (?:aplicabilidade|possibilidade|incidencia|aplicacao)\\."
   },
   "recortes": [
    {
@@ -127,6 +121,7 @@
   "titulo": "Prisão preventiva e garantia da ordem pública",
   "area": "Criminal",
   "pergunta": "O que justifica manter alguém preso antes da condenação?",
+  "apelidos": "art. 312, liberdade provisória, soltura, habeas corpus",
   "pesquisa": "prisão preventiva garantia da ordem pública",
   "filtros": {
    "materia": [
@@ -137,10 +132,6 @@
   "lados": {
    "favor": "Soltaram ou trocaram por medidas mais leves",
    "contra": "Mantiveram a prisão"
-  },
-  "deduz": {
-   "defesa": "constrangimento ilegal (?:nao |inexistente)|ausencia de constrangimento|prisao preventiva\\. fundamentacao idonea|custodia (?:devidamente )?fundamentada|segregacao (?:cautelar )?(?:devidamente )?fundamentada",
-   "mp": "fundamentacao inidonea|revogacao (?:da prisao )?mantida"
   },
   "recortes": [
    {
@@ -179,6 +170,7 @@
   "titulo": "Entrada da polícia em casa sem mandado",
   "area": "Criminal",
   "pergunta": "Quando a polícia pode entrar numa casa sem ordem do juiz?",
+  "apelidos": "invasão de domicílio, violação de domicílio, fundadas razões, flagrante, prova ilícita",
   "pesquisa": "busca domiciliar sem mandado fundadas razões",
   "filtros": {
    "materia": [
@@ -189,10 +181,6 @@
   "lados": {
    "favor": "Anularam a prova",
    "contra": "Validaram a entrada"
-  },
-  "deduz": {
-   "defesa": "(?:domicil|residencia)[^.]{0,60}\\. (?:nao ocorrencia|inocorrencia|inexistencia|legalidade|licitude|validade|fundadas razoes (?:demonstradas|configuradas|evidenciadas|presentes))|existencia de fundadas razoes|justa causa (?:configurada|demonstrada|evidenciada)",
-   "mp": "ausencia de (?:fundadas razoes|justa causa)|ilicitude das provas|nulidade (?:reconhecida|configurada)|ilegalidade (?:reconhecida|configurada)"
   },
   "recortes": [
    {
@@ -240,6 +228,7 @@
   "titulo": "Busca pessoal e abordagem policial",
   "area": "Criminal",
   "pergunta": "O que a polícia precisa ter para revistar alguém na rua?",
+  "apelidos": "revista, fundada suspeita, art. 244, prova ilícita, baculejo",
   "pesquisa": "busca pessoal fundada suspeita",
   "filtros": {
    "materia": [
@@ -250,10 +239,6 @@
   "lados": {
    "favor": "Anularam a busca",
    "contra": "Validaram a busca"
-  },
-  "deduz": {
-   "defesa": "fundada suspeita (?:configurada|demonstrada|evidenciada|presente|caracterizada)|(?:licitude|legalidade|validade) d[ao]|existencia de fundada suspeita|presenca de fundada suspeita|nulidade (?:nao|inexist|afastada)",
-   "mp": "ausencia de fundada suspeita|ilicitude das provas|absolvicao mantida"
   },
   "recortes": [
    {
@@ -307,6 +292,7 @@
   "titulo": "Reconhecimento de suspeito por foto ou pessoalmente",
   "area": "Criminal",
   "pergunta": "O reconhecimento feito sem as regras da lei serve para condenar?",
+  "apelidos": "reconhecimento fotográfico, art. 226, roubo",
   "pesquisa": "reconhecimento fotográfico art. 226 do CPP",
   "filtros": {
    "materia": [
@@ -317,10 +303,6 @@
   "lados": {
    "favor": "Invalidaram o reconhecimento",
    "contra": "Mantiveram a condenação ou a prisão"
-  },
-  "deduz": {
-   "defesa": "existencia de outr[ao]s (?:provas|elementos)|outras provas|provas? independentes?|nulidade (?:nao|inexist|afastada)",
-   "mp": "absolvicao mantida|insuficiencia (?:de provas|probatoria)"
   },
   "recortes": [
    {
@@ -368,6 +350,7 @@
   "titulo": "Prisão por dívida de pensão alimentícia",
   "area": "Família e sucessões",
   "pergunta": "Quem deve pensão pode ser preso em quais casos?",
+  "apelidos": "execução de alimentos, devedor, art. 528",
   "pesquisa": "prisão civil alimentos",
   "filtros": {
    "materia": [
@@ -430,6 +413,7 @@
   "titulo": "Partilha de bens no divórcio e na união estável",
   "area": "Família e sucessões",
   "pergunta": "O que entra na divisão dos bens do casal?",
+  "apelidos": "separação, meação, regime de bens, comunhão parcial",
   "pesquisa": "partilha de bens divórcio união estável",
   "filtros": {
    "materia": [
@@ -503,6 +487,7 @@
   "titulo": "Reconhecimento de união estável",
   "area": "Família e sucessões",
   "pergunta": "O que prova que o casal vivia em união estável?",
+  "apelidos": "companheiro, companheira, convivência, namoro",
   "pesquisa": "reconhecimento de união estável",
   "filtros": {
    "materia": [
@@ -572,6 +557,7 @@
   "titulo": "Reconhecimento e contestação de paternidade",
   "area": "Família e sucessões",
   "pergunta": "Quando a paternidade é reconhecida ou desfeita?",
+  "apelidos": "filiação, pai, negatória, exame de DNA, socioafetiva",
   "pesquisa": "investigação de paternidade",
   "filtros": {
    "materia": [
@@ -644,6 +630,7 @@
   "titulo": "Plano de saúde que nega tratamento",
   "area": "Consumidor",
   "pergunta": "O plano pode recusar o tratamento que o médico pediu?",
+  "apelidos": "convênio, ANS, negativa de cobertura, cirurgia, autismo, home care",
   "pesquisa": "plano de saúde negativa de cobertura tratamento",
   "filtros": {
    "materia": [
@@ -740,6 +727,7 @@
   "titulo": "Aumento da mensalidade do plano de saúde",
   "area": "Consumidor",
   "pergunta": "Quando o aumento do plano de saúde é abusivo?",
+  "apelidos": "convênio, ANS, faixa etária, sinistralidade, preço",
   "pesquisa": "plano de saúde reajuste mensalidade faixa etária",
   "noTitulo": "reajuste|faixa etaria|mensalidade|sinistralidade",
   "noTexto": "planos? (?:de|e|privado de assistencia a) saude|seguro.saude|saude suplementar",
@@ -811,6 +799,7 @@
   "titulo": "Golpes e fraudes bancárias",
   "area": "Consumidor",
   "pergunta": "O banco tem que devolver o dinheiro de quem caiu em golpe?",
+  "apelidos": "pix, boleto falso, falsa central, motoboy, estelionato, consignado, empréstimo",
   "pesquisa": "fraude bancária golpe responsabilidade da instituição financeira",
   "noTitulo": "fraude|golpe|fortuito|estelionato|fraudulent|transac(?:ao|oes)|operac(?:ao|oes) bancari|nao contratad|nao reconhecid",
   "noTexto": "banc|instituicao financeira|instituicoes financeiras",
@@ -883,6 +872,7 @@
   "titulo": "Atraso na entrega de imóvel na planta",
   "area": "Consumidor",
   "pergunta": "O que o comprador recebe quando a construtora atrasa?",
+  "apelidos": "construtora, incorporadora, apartamento, lucros cessantes, promessa de compra e venda",
   "pesquisa": "atraso na entrega de imóvel promessa de compra e venda",
   "noTitulo": "atraso|mora da (?:construtora|vendedora|promitente)|inadimplemento",
   "noTexto": "(?:entrega|conclusao)[^.;]{0,40}(?:imove|obra|unidade|chaves|empreendimento|lote|apartamento)",
@@ -951,6 +941,7 @@
   "titulo": "Aposentadoria especial e tempo especial",
   "area": "Previdenciário",
   "pergunta": "Que trabalho conta como especial para se aposentar antes?",
+  "apelidos": "INSS, insalubridade, periculosidade, ruído, PPP, EPI",
   "pesquisa": "aposentadoria especial tempo especial agentes nocivos",
   "filtros": {
    "materia": [
@@ -1035,6 +1026,7 @@
   "titulo": "Pensão por morte",
   "area": "Previdenciário",
   "pergunta": "Quem tem direito à pensão quando o segurado morre?",
+  "apelidos": "INSS, dependente, viúva, viúvo, companheira",
   "pesquisa": "pensão por morte dependente",
   "filtros": {
    "materia": [
@@ -1117,6 +1109,7 @@
   "titulo": "Aposentadoria do trabalhador rural",
   "area": "Previdenciário",
   "pergunta": "Como provar o trabalho no campo para se aposentar?",
+  "apelidos": "INSS, segurado especial, lavrador, boia-fria, agricultor",
   "pesquisa": "aposentadoria rural trabalho rural prova",
   "filtros": {
    "materia": [
@@ -1201,6 +1194,7 @@
   "titulo": "Improbidade administrativa e prova da intenção",
   "area": "Administrativo",
   "pergunta": "É preciso provar que o agente quis cometer a irregularidade?",
+  "apelidos": "dolo específico, prefeito, agente público, licitação, Lei 14.230",
   "pesquisa": "improbidade administrativa dolo Lei 14.230",
   "noTitulo": "improbidade|improb[oa]",
   "noTexto": "dolo|dolos|14\\.230",
@@ -1277,6 +1271,7 @@
   "titulo": "Concurso público e direito à nomeação",
   "area": "Administrativo",
   "pergunta": "Quem passou no concurso tem direito de ser chamado?",
+  "apelidos": "aprovado, cadastro de reserva, posse, vaga, edital",
   "pesquisa": "concurso público candidato aprovado nomeação",
   "filtros": {
    "materia": [
@@ -1357,6 +1352,7 @@
   "titulo": "Remédio e tratamento pelo SUS",
   "area": "Administrativo",
   "pergunta": "Quando o poder público é obrigado a fornecer o remédio?",
+  "apelidos": "fármaco, saúde, medicamento de alto custo, Tema 1234, Tema 6",
   "pesquisa": "fornecimento de medicamento SUS",
   "filtros": {
    "materia": [

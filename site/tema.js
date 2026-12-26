@@ -1,15 +1,15 @@
 // Página de um tema: lê um arquivo pronto (dados/entendimentos/<tema>.json), sem baixar o índice da pesquisa.
 import { CONFIG, RESULTADOS } from "./config.js";
 import { num, dataBr, esc, processoBr, citacao, frasePlacar } from "./formatar.js";
-import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, alternarEmenta, porCento } from "./pecas.js";
+import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, alternarEmenta, porCento, NOMES_QUEM } from "./pecas.js";
 import { destaques } from "./nucleo/busca.js";
 
-const PAGINA = 5, NOMES = { defesa: "Defesa", mp: "Ministério Público", autor: "Autor", reu: "Réu", "": "Não deu para identificar" };
+const PAGINA = 5;
 const p0 = new URLSearchParams(location.search), slug = (p0.get("t") ?? "").replace(/[^a-z0-9-]/g, "");
 let T, porId, visiveis = [], mostrados = 0;
 const est = { tribunal: "", orgao: "", quem: null, ano: "", resultado: "", recortes: new Set(), ordem: "relevancia" };
 
-const nomeQuem = (q) => T.nomes?.[q] ?? NOMES[q];
+const nomeQuem = (q) => T.nomes?.[q] ?? NOMES_QUEM[q];
 const aceitos = (p) => (p.aceitou ?? 0) + (p.em_parte ?? 0);
 
 // ---------- contas sobre o cubo: [tribunal, órgão, ano, resultado, quem, recortes, quantidade]
@@ -47,12 +47,12 @@ const cabeca = (a) => `<div class="linhas-cab" aria-hidden="true"><span>${a}</sp
 function desenharNumeros() {
   const r = somar(), f = frasePlacar(r.total, r.placar), geral = somar({ resultado: "" }), anos = somar({ ano: "" }).anos;
   $("total").textContent = r.total ? f.total : "";
-  $("placar").innerHTML = geral.total ? `${barraPlacar(geral.placar, geral.total, { filtrar: true, escolhidos: est.resultado ? [est.resultado] : [] })}<p class="nota">Toque em um resultado ou em um ano para ver só esses. O placar conta recursos, não teses. Negar o recurso de um lado pode ser vitória do outro.</p>` : `<p>Nenhum acórdão com esses filtros.</p>`;
+  $("placar").innerHTML = geral.total ? `<p class="nota">O que aconteceu com o recurso ou pedido:</p>${barraPlacar(geral.placar, geral.total, { filtrar: true, escolhidos: est.resultado ? [est.resultado] : [] })}<p class="nota">Toque em um resultado ou em um ano para ver só esses. O placar conta recursos, não teses. Negar o recurso de um lado pode ser vitória do outro.</p>` : `<p>Nenhum acórdão com esses filtros.</p>`;
   $("grafico").innerHTML = $("tabela").innerHTML = ""; if (Object.keys(anos).length) graficoAnos($("grafico"), $("tabela"), anos, { ano: est.ano, aoEscolher: (a) => { est.ano = a; refazer(); } });
   $("recortes").innerHTML = `<div class="linhas">${cabeca("A ementa fala de")}${T.recortes.map((n, i) => linha(`data-r="${i}"`, n, somar({ recortes: new Set([...est.recortes, i]) }), est.recortes.has(i))).join("")}</div>`;
   const todos = ["defesa", "mp", "autor", "reu", ""].filter((q) => T.dim.quem.includes(q)).map((q) => [q, somar({ quem: q })]), ni = todos.find(([q]) => q === "")?.[1].total ?? 0, soma = todos.reduce((s, [, x]) => s + x.total, 0);
   // com poucos identificados, uma tabela enganaria: fica só a frase
-  const poucos = T.quemPoucos; $("notaQuem").textContent = poucos ? `Neste assunto, a ementa só deixa claro quem recorreu em ${num(soma - ni)} de ${num(soma)} acórdãos. É pouco para um placar por quem recorreu; quando dá para saber, está escrito em cada acórdão abaixo.` : `A ementa permitiu identificar em ${num(soma - ni)} de ${num(soma)} acórdãos.`;
+  const poucos = T.quemPoucos; $("notaQuem").textContent = poucos ? `Neste assunto, a ementa só deixa claro quem recorreu em ${num(soma - ni)} de ${num(soma)} acórdãos. É pouco para um placar por quem recorreu; quando dá para saber, está escrito em cada acórdão abaixo.` : `A ementa permitiu identificar em ${num(soma - ni)} de ${num(soma)} acórdãos. O percentual de cada lado vale só para esses.`;
   $("quem").innerHTML = poucos ? "" : `<div class="linhas">${cabeca("Quem recorreu ou pediu")}${todos.map(([q, x]) => linha(`data-q="${q}"`, nomeQuem(q), x, est.quem === q)).join("")}</div>`;
   $("ativos").innerHTML = [...est.recortes].map((i) => [`data-r="${i}"`, T.recortes[i]]).concat(est.quem === null ? [] : [[`data-q="${est.quem}"`, nomeQuem(est.quem)]], est.ano ? [[`data-ano="${est.ano}"`, est.ano]] : [], est.resultado ? [[`data-resultado="${est.resultado}"`, RESULTADOS[est.resultado].nome]] : []).map(([a, n]) => `<button type="button" ${a} aria-label="Retirar filtro ${esc(n)}">${esc(n)} ✕</button>`).join("");
 }

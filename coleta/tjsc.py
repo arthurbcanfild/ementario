@@ -42,12 +42,12 @@ class Parar(Exception):
     """O site pediu para parar, ou mudou: não insistir."""
 
 
-def pedir(dia, pagina):
+def pedir(dia, pagina, trecho=""):
     br = dia.strftime("%d/%m/%Y")
     corpo = urllib.parse.urlencode({
-        "q": "", "only_ementa": "", "frase": "", "excluir": "", "qualquer": "", "prox1": "", "prox2": "", "proxc": "",
+        "q": f'"{trecho}"' if trecho else "", "only_ementa": "", "frase": "", "excluir": "", "qualquer": "", "prox1": "", "prox2": "", "proxc": "",
         "sort": "dtJulgamento desc", "ps": POR_PAGINA, "busca": "avancada", "pg": pagina, "flapto": 1,
-        "datainicial": br, "datafinal": br, "radio_campo": "ementa", "categoria[]": "acordaos", "faceta": "false"}).encode()
+        "datainicial": br, "datafinal": br, "radio_campo": "ementa", "categoria[]": "acordaos", "faceta": "false"}, encoding="cp1252", errors="ignore").encode()
     ped = urllib.request.Request(URL + "buscaajax.do?&categoria=acordaos", corpo, {"User-Agent": AGENTE})
     for espera in (30, 120, 300, None):
         try:
@@ -121,12 +121,12 @@ def converter(bloco):
                 link=f"{URL}html.do?q=&only_ementa=&frase=&id={ident[1]}&categoria={ident[2]}", fonte="TJSC pesquisa pública"), None
 
 
-def ler_pagina(dia, pagina, parar):
+def ler_pagina(dia, pagina, parar, trecho=""):
     """Baixa uma página. Devolve (total do dia, itens da página)."""
     if parar.is_set():
         raise Parar("interrompido porque outro pedido foi recusado")
     antes = time.time()
-    t = pedir(dia, pagina)
+    t = pedir(dia, pagina, trecho)
     demora = time.time() - antes
     time.sleep(PAUSA if demora < 4 else min(20, demora))  # site lento: espera mais
     m = re.search(r"<b>([\d.]+)</b>\s*resultados? encontrad", t)

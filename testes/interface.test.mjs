@@ -1,8 +1,8 @@
 // Peças da interface que decidem o que a pessoa lê. Textos inventados para teste.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar } from "../site/pecas.js";
-import { sugerir, temaDaPesquisa } from "../site/sugestoes.js";
+import { empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, desfecho } from "../site/pecas.js";
+import { sugerir, temaDaPesquisa, filtrarTemas } from "../site/sugestoes.js";
 
 const semHtml = (h) => h.replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, x) => String.fromCharCode(x));
 
@@ -39,4 +39,14 @@ test("sugestões: acham sem acento e pela metade da palavra", () => {
 test("tema pronto: prefere o título e não chuta com palavra solta", () => {
   assert.equal(temaDaPesquisa("união estável", TEMAS).slug, "b"); assert.equal(temaDaPesquisa("furto", TEMAS).slug, "c");
   assert.equal(temaDaPesquisa("estável", TEMAS), null); assert.equal(temaDaPesquisa("guarda compartilhada", TEMAS), null);
+});
+test("filtro de temas: por outro nome do assunto, plural, área e sem achar nada", () => {
+  const T = TEMAS.map((t) => ({ ...t, busca: t.slug === "c" ? "bagatela, art. 155, Repouso noturno" : "" })), f = (x) => filtrarTemas(T, x).map((t) => t.slug);
+  assert.deepEqual(f({}), ["a", "b", "c"]); assert.deepEqual(f({ texto: "Bagatelas" }), ["c"]); assert.deepEqual(f({ texto: "art. 155" }), ["c"]);
+  assert.deepEqual(f({ area: "Família" }), ["a", "b"]); assert.deepEqual(f({ texto: "furto", area: "Família" }), []); assert.deepEqual(f({ texto: "divorcio" }), ["a"]);
+});
+test("cartão do tema: diz o que foi negado e de quem era o pedido, sem percentual de amostra pequena", () => {
+  const t = { total: 1000, placar: { negou: 800, aceitou: 200 }, nomes: { reu: "Banco" }, quem: { autor: { total: 12, negou: 6 }, reu: { total: 300, negou: 150 } } };
+  assert.equal(semHtml(desfecho(t)), "1.000 acórdãos. 80% negaram o recurso ou pedido.Banco: 300 pedidos identificados, 50% negados");
+  assert.equal(semHtml(desfecho({ total: 2, placar: { aceitou: 2 } })), "2 acórdãos.");
 });

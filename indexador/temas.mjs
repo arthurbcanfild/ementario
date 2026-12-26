@@ -24,16 +24,15 @@ export async function acharTema(b, tema) {
   }
   const todos = [...achados.values()].sort((a, c) => a.pos - c.pos || (a.d.uid < c.d.uid ? -1 : 1)).map((x) => x.d);
   const noTitulo = re(tema.noTitulo), noTexto = re(tema.noTexto), fora = re(tema.foraDoTitulo), recortes = tema.recortes.map((x) => re(x.regra));
-  const ded = { defesa: re(tema.deduz?.defesa), mp: re(tema.deduz?.mp) }, vistos = new Set(), docs = [];
+  const vistos = new Set(), docs = [];
   for (const d of todos) {
     const t = limpo(d.ementa), cab = limpo(d.ementa.slice(0, fimDoTitulo(d.ementa)));
     if ((noTitulo && !noTitulo.test(cab)) || (noTexto && !noTexto.test(t)) || (fora && fora.test(cab))) continue;
     d.classeProc = d.processo.replace(/ [\d.\-/]+$/, "");
-    if (tema.area === "Criminal") {
-      d.quem = quemCriminal(d.classeProc, d.ementa);
-      // dedução certa: quem perdeu queria o contrário do que foi mantido
-      if (!d.quem && d.resultado === "negou") { const a = ded.defesa?.test(cab), m = ded.mp?.test(cab); if (a !== m && (a || m)) d.quem = a ? "defesa" : "mp"; }
-    } else d.quem = tema.habeas && /^(HC|RHC|Habeas Corpus.*)$/.test(d.classeProc) ? tema.habeas : quemCivel(d.classeProc, d.ementa, tema.partes);
+    // Só vale o que a ementa diz. Deduzir pelo resultado ("negou e manteve a prisão, logo foi a defesa") só funciona
+    // para quem perdeu e faz o percentual de negados de cada lado parecer maior do que é.
+    if (tema.area === "Criminal") d.quem = quemCriminal(d.classeProc, d.ementa);
+    else d.quem = tema.habeas && /^(HC|RHC|Habeas Corpus.*)$/.test(d.classeProc) ? tema.habeas : quemCivel(d.classeProc, d.ementa, tema.partes);
     d.mascara = recortes.reduce((m, x, i) => m | (x.test(t) ? 1 << i : 0), 0);
     d.repetido = vistos.has(d.processo); vistos.add(d.processo);
     docs.push(d);
@@ -98,7 +97,8 @@ async function principal() {
     const { docs, consulta } = await acharTema(b, tema), arq = `temas/notas/${tema.slug}.json`, n = fs.existsSync(arq) ? ler(arq) : null;
     for (const d of docs) if (n?.notas[d.uid]) d.nota = n.notas[d.uid];
     const dim = { tribunal: [], orgao: [], ano: [], resultado: [], quem: [] }, ix = (k, v) => { let i = dim[k].indexOf(v); if (i < 0) i = dim[k].push(v) - 1; return i; }, cubo = new Map();
-    for (const d of docs) { if (d.nota) d.quem = d.nota.quem ?? null; const c = [ix("tribunal", d.tribunal), ix("orgao", d.orgao), ix("ano", d.julgado.slice(0, 4)), ix("resultado", d.resultado), ix("quem", d.quem ?? ""), d.mascara].join(); cubo.set(c, (cubo.get(c) ?? 0) + 1); }
+    // A leitura corrige a regra nas contas, mas não acrescenta: a amostra lida tem reforço dos que aceitaram e mudaria o percentual.
+    for (const d of docs) { d.conta = d.quem && d.nota ? d.nota.quem ?? null : d.quem; if (d.nota) d.quem = d.nota.quem ?? null; const c = [ix("tribunal", d.tribunal), ix("orgao", d.orgao), ix("ano", d.julgado.slice(0, 4)), ix("resultado", d.resultado), ix("quem", d.conta ?? ""), d.mascara].join(); cubo.set(c, (cubo.get(c) ?? 0) + 1); }
     const sel = new Map(), por = (l) => l.forEach((d) => sel.set(d.uid, d)), unicos = docs.filter((d) => !d.repetido);
     por(docs.filter((d) => d.nota)); if (!n) por(unicos.slice(0, 40));
     const recentes = [...unicos].sort((a, c) => (a.julgado < c.julgado ? 1 : -1)); por(recentes.slice(0, RECENTES));
@@ -107,13 +107,15 @@ async function principal() {
     tema.recortes.forEach((_, i) => { const l = unicos.filter((d) => d.mascara & (1 << i)); por(l.slice(0, POR_RECORTE)); por([...l].sort((a, c) => (a.julgado < c.julgado ? 1 : -1)).slice(0, POR_RECORTE)); });
     const mudou = mudancas(n?.retrato, docs, tema, prec); if (mudou.length) avisos.push(`${tema.titulo}: ${mudou.join("; ")}`);
     const ordem = new Map(docs.map((d, i) => [d.uid, i])), datas = docs.map((d) => d.julgado).sort();
-    const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, pesquisa: tema.pesquisa, total: docs.length, de: datas[0], ate: datas.at(-1), resumo: !!n, placar: docs.reduce((p, d) => ((p[d.resultado] = (p[d.resultado] ?? 0) + 1), p), {}) };
+    const quemPoucos = docs.filter((d) => d.conta).length < docs.length / 3, quem = {};
+    if (!quemPoucos) for (const d of docs) if (d.conta) { const x = (quem[d.conta] ??= { total: 0, negou: 0 }); x.total++; if (d.resultado === "negou") x.negou++; }
+    const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, pesquisa: tema.pesquisa, total: docs.length, de: datas[0], ate: datas.at(-1), resumo: !!n, placar: docs.reduce((p, d) => ((p[d.resultado] = (p[d.resultado] ?? 0) + 1), p), {}), nomes: tema.nomes ?? null };
     fs.writeFileSync(path.join(SAIDA, `${tema.slug}.json`), JSON.stringify({ ...base, filtros: tema.filtros ?? {}, atualizado: cob.tribunais.map((t) => t.atualizado).sort().at(-1),
-      avisos: cob.tribunais.filter((t) => t.aviso && docs.some((d) => d.tribunal === t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, nomes: tema.nomes ?? null, quemPoucos: docs.filter((d) => d.quem).length < docs.length / 3, recortes: tema.recortes.map((x) => x.nome), dim, cubo: [...cubo].map(([k, v]) => [...k.split(",").map(Number), v]),
+      avisos: cob.tribunais.filter((t) => t.aviso && docs.some((d) => d.tribunal === t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, quemPoucos, recortes: tema.recortes.map((x) => x.nome), dim, cubo: [...cubo].map(([k, v]) => [...k.split(",").map(Number), v]),
       precedentes: precedentesDoTema(tema, prec), precedentesEm: prec.atualizado, consulta, texto: n ? { ...n.resumo, feito: n.feito, lidos: Object.keys(n.notas).length, de: [...new Set(Object.keys(n.notas).map((u) => u.split("-")[0]))] } : null, mudou,
       docs: [...sel.values()].sort((a, c) => ordem.get(a.uid) - ordem.get(c.uid)).map((d) => ({ uid: d.uid, tribunal: d.tribunal, processo: d.processo, orgao: d.orgao, relator: d.relator, julgado: d.julgado, publicado: d.publicado, materia: d.materia, resultado: d.resultado, decisao: d.decisao, ementa: d.ementa, link: d.link, quem: d.quem ?? "", m: d.mascara, nota: d.nota && { texto: d.nota.nota, lado: d.nota.lado, trecho: d.nota.trecho } })) }));
-    indice.push(base);
-    const q = Object.groupBy(docs, (d) => d.quem ?? "não identificado"); console.log(`${tema.slug}: ${docs.length} acórdãos | ${Object.entries(q).map(([k, v]) => `${k} ${v.length}`).join(", ")} | recortes ${tema.recortes.map((_, i) => docs.filter((d) => d.mascara & (1 << i)).length)} | ${(fs.statSync(path.join(SAIDA, `${tema.slug}.json`)).size / 1e3).toFixed(0)} KB`);
+    indice.push({ ...base, quem, busca: `${tema.apelidos ?? ""}, ${tema.recortes.map((x) => x.nome).join(", ")}` });
+    const q = Object.groupBy(docs, (d) => d.conta ?? "não identificado"); console.log(`${tema.slug}: ${docs.length} acórdãos | ${Object.entries(q).map(([k, v]) => `${k} ${v.length}`).join(", ")} | recortes ${tema.recortes.map((_, i) => docs.filter((d) => d.mascara & (1 << i)).length)} | ${(fs.statSync(path.join(SAIDA, `${tema.slug}.json`)).size / 1e3).toFixed(0)} KB`);
   }
   if (!args.length) fs.writeFileSync(path.join(SAIDA, "indice.json"), JSON.stringify({ temas: indice }));
   if (avisos.length) console.log("\nPRECISAM SER REFEITOS\n" + avisos.join("\n"));

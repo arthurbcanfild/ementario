@@ -5,8 +5,10 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "coleta"))
 import io
 
+import informativos_tjsc as I
 import regras as R
 import regras_tj as J
+import reler_tjsc
 import tjsc
 from leitor_json import objetos
 
@@ -34,6 +36,52 @@ class Nomes(unittest.TestCase):
                   "MARCO TEMPORAL DA PRESCRIÇÃO", "interposto pelo Estado de Santa Catarina",
                   "ajuizada por Construtora Tenda S.A."):
             self.assertEqual(R.esconder_pessoas(t), t)
+
+
+class NomesEmMaiusculas(unittest.TestCase):
+    """O nome some; a frase em volta fica inteira. Nomes inventados."""
+
+    def test_para_no_fim_do_nome(self):
+        for antes, depois in (
+            ("RÉU MAICON E APLICAÇÃO DA BENESSE NA FRAÇÃO", "RÉU [nome omitido] E APLICAÇÃO DA BENESSE NA FRAÇÃO"),
+            ("O RÉU JEAN CARLOS, PROVENIENTE DE VIA SECUNDÁRIA. DOCUMENTO", "O RÉU [nome omitido], PROVENIENTE DE VIA SECUNDÁRIA. DOCUMENTO"),
+            ("AUTOR RYAN QUE SOFREU FRATURA DA MANDÍBULA E PRECISOU", "AUTOR [nome omitido] QUE SOFREU FRATURA DA MANDÍBULA E PRECISOU"),
+            ("APELAÇÃO INTERPOSTA POR ERNESTINA GEREMIAS COSTA CONTRA SENTENÇA", "APELAÇÃO INTERPOSTA POR [nome omitido] CONTRA SENTENÇA"),
+            ("RÉUS ANTÔNIO E MÁRIO. TESES COMUNS", "RÉUS [nome omitido]. TESES COMUNS"),
+            ("INTERPOSTO POR CARBONO QUÍMICA LTDA. EM RECUPERAÇÃO", "INTERPOSTO POR CARBONO QUÍMICA LTDA. EM RECUPERAÇÃO"),
+            ("OBSERVÂNCIA AO MARCO MODULATÓRIO ESTABELECIDO", "OBSERVÂNCIA AO MARCO MODULATÓRIO ESTABELECIDO"),
+        ):
+            self.assertEqual(J.esconder(antes), depois)
+
+    def test_crianca(self):
+        self.assertNotIn("SOFIA", J.esconder("GUARDA PROVISÓRIA DA INFANTE SOFIA MENDES. PEDIDO"))
+        self.assertNotIn("Wanderson", J.esconder("o adolescente Wanderson, incumbidos da entrega"))
+
+
+class Informativo(unittest.TestCase):
+    """Formato do PDF mensal do TJSC, com decisões inventadas."""
+    SUMAS = "I – SUMAS\n1. Cabe a primeira tese do teste.\n2. Não cabe a segunda tese do teste.\nII – DECISÕES\nCâmaras de Direito Civil\n"
+    FIM = "(TJSC, ApCiv {}, 4ª Câmara de Direito Civil, Relator Des. Fulano de Teste, julgado em {})\n"
+
+    def paginas(self):
+        return [self.SUMAS + "1. DIREITO CIVIL. AÇÃO DE COBRANÇA. PROVA DO PAGAMENTO QUE CABE AO DEVE-\nDOR. SENTENÇA MANTIDA. RECURSO CONHECIDO E DESPROVIDO.\n" + self.FIM.format("5000001-\n11.2026.8.24.0000", "03/11/2026"),
+                "2. DIREITO CIVIL. ALIMENTOS. BINÔMIO NECESSIDADE E POSSIBILIDADE. REDUÇÃO NEGADA. " + "TEXTO QUE SÓ AUMENTA A EMENTA. " * 15 + "RECURSO DESPROVIDO.\n" + self.FIM.format("5000002-22.2026.8.24.0000", "04/11/2026")]
+
+    def test_separa_e_converte(self):
+        itens, anunciadas, perdidas = I.separar(self.paginas())
+        self.assertEqual((len(itens), anunciadas, perdidas, [i[1] for i in itens]), (2, 2, 0, [1, 2]))
+        reg, motivo = I.converter(170, "https://exemplo/170.pdf", itens[0], {})
+        self.assertIsNone(motivo)
+        self.assertEqual((reg["processo"], reg["julgado"], reg["orgao"], reg["relator"], reg["resultado"], reg["link"]),
+                         ("Apelação 5000001-11.2026.8.24.0000", "2026-11-03", "Quarta Câmara de Direito Civil", "Fulano de Teste", "negou", "https://exemplo/170.pdf#page=1"))
+        self.assertIn("CABE AO DEVEDOR", reg["ementa"])
+        self.assertEqual(I.converter(170, "u", itens[1], {}), (None, "segredo"))  # família corre em segredo: na dúvida, fica fora
+
+
+class Releitura(unittest.TestCase):
+    def test_trecho_sem_nome_nem_numero(self):
+        t = reler_tjsc.trechos("RÉU [nome omitido] que foi visto saindo da casa da vítima. Art. 155 do Código Penal")
+        self.assertEqual(t, ["que foi visto saindo da casa da"])
 
 
 class Estaduais(unittest.TestCase):
