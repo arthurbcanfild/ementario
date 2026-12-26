@@ -8023,7 +8023,10 @@
     43,
     100,
     198,
-    209
+    209,
+    8,
+    140,
+    212
    ],
    "OJ1": [
     173
@@ -8133,13 +8136,22 @@
     45,
     97,
     104,
-    154
+    154,
+    16
    ],
    "OJ1": [
     385,
     347
    ]
   },
+  "leis": [
+   {
+    "nome": "Lei 14.766/2023",
+    "desde": "2023-12-22",
+    "texto": "O combustível do tanque do próprio veículo, de fábrica ou suplementar, deixou de dar o adicional, desde que o tanque seja certificado. Vale para caminhão, ônibus, máquinas e equipamentos.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2023/lei-14766-22-dezembro-2023-795109-publicacaooriginal-170559-pl.html"
+   }
+  ],
   "vigiar": "periculos",
   "tambem": [
    "adicional de periculosidade motocicleta",

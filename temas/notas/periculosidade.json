@@ -306,6 +306,36 @@
    "lado": "favor",
    "nota": "A trabalhadora ficava no 5º e no 10º andar, e um tanque de 2.000 litros no subsolo abastecia os geradores do prédio. A Terceira Turma manteve o adicional: o que conta é o volume total, e o prédio inteiro é área de risco.",
    "trecho": "fazem jus ao recebimento do adicional de periculosidade todos aqueles empregados que trabalham no prédio, ainda que não executem tarefas no mesmo ambiente"
+  },
+  "TST-c965d95d7fca333853e71a28c9ccdc46": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O prédio tinha um tanque de óleo diesel no 34º andar e quatro no subsolo, de 250 litros cada, para alimentar geradores. A Sexta Turma manteve o adicional: as medidas de segurança da NR 20 não afastam o direito.",
+   "trecho": "tanques destinados ao armazenamento de óleo diesel, com capacidade total de 1.250 litros"
+  },
+  "TST-509bb57a91397c58b58827d482eeb656": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Na fase de cobrança, a empresa queria compensar o adicional de quem trabalha de moto com outro adicional. A Sexta Turma não deixou e registrou que o STF ainda vai julgar o assunto do Tema 101, sem ordem de parar os processos.",
+   "trecho": "está pendente de julgamento pelo STF na ADPF 1337 sem determinação de suspensão dos processos em curso"
+  },
+  "TST-1f73a7cddaa362626123b968ccd4aad1": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O veículo tinha tanques de fábrica de mais de 200 litros, sem registro de certificado. A Segunda Turma manteve o adicional, mas disse que, pela portaria de 2019, tanque certificado não dá direito, seja qual for o tamanho.",
+   "trecho": "independentemente da quantidade de combustível nos tanques originais de fábrica ou suplementares, desde que os tanques sejam certificados pelo órgão competente"
+  },
+  "TST-b6ca22c634a05514be47a0415a6167a9": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O motorista de ônibus dirigia veículo com dois tanques de fábrica, de 300 litros cada. A Sexta Turma deu o adicional só até a portaria de dezembro de 2019 e lembrou que uma lei de 2023 pôs regra parecida na CLT.",
+   "trecho": "o adicional de periculosidade é devido apenas até a data de entrada em vigor do item 16.6.1.1 da NR 16 (9/12/2019)"
+  },
+  "TST-16e683e3ee2518d920e63ac39d63359c": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre o cálculo. A Oitava Turma mudou a própria decisão e aceitou a norma coletiva que limitava a conta do eletricitário ao salário-base, para seguir o Tema 1.046 do STF.",
+   "trecho": "ao invalidar a norma coletiva que restringiu a base de cálculo do adicional de periculosidade dos eletricitários ao salário-base, decidiu-se em desconformidade com a decisão vinculante"
   }
  },
  "resumo": {
@@ -318,11 +348,11 @@
    },
    {
     "titulo": "Prédio com tanque de combustível",
-    "texto": "Se o prédio guarda inflamáveis acima do limite, toda a parte interna é área de risco, em qualquer andar (OJ 385) [TST-f732dbce9eeeafb03d2c56317d4a1dc2]. Para a SDI-1, que uniformiza as turmas, o limite é de 250 litros [TST-d0e5ebfa94dfb152b9f1f49f5a63c92c], e a Segunda Turma soma todos os tanques [TST-aff21d1a62ccbd65718787fb772b2fd4]. Quando o tanque só alimenta gerador, as turmas divergem. A Primeira e a Quarta negam se as regras da NR 20 foram seguidas [TST-a9406270ef40fb279f23751b7f5141ee] [TST-f55b2862f9d600d5bf58def6903c81e9]; a Terceira reconheceu em dezembro de 2026 [TST-ddc401d4e9d6e30a93e97b3fa38ee67d]. Na Quinta há decisões a favor [TST-a13eeb99070cecb8d58d24b53d83fa39] e contra [TST-c12b1c93c240e01ad66480eebd6e2321], e na Sexta também: a favor, com tanques não enterrados sem justificativa [TST-99ad7faa7f7357757c119732088e2306], e contra [TST-cb5ff4d5cbf959e6c3eca30930b79131]. Tanque em prédio vizinho com subsolo comum não bastou para a Segunda Turma [TST-8bfcd528b47d9ec6d06ee1c0b0267e31]. O Pleno ainda vai decidir sobre outro andar e prédio vizinho (Tema 154)."
+    "texto": "Se o prédio guarda inflamáveis acima do limite, toda a parte interna é área de risco, em qualquer andar (OJ 385) [TST-f732dbce9eeeafb03d2c56317d4a1dc2]. Para a SDI-1, que uniformiza as turmas, o limite é de 250 litros [TST-d0e5ebfa94dfb152b9f1f49f5a63c92c], e a Segunda Turma soma todos os tanques [TST-aff21d1a62ccbd65718787fb772b2fd4]. Quando o tanque só alimenta gerador, as turmas divergem. A Primeira e a Quarta negam se as regras da NR 20 foram seguidas [TST-a9406270ef40fb279f23751b7f5141ee] [TST-f55b2862f9d600d5bf58def6903c81e9]; a Terceira reconheceu em dezembro de 2026 [TST-ddc401d4e9d6e30a93e97b3fa38ee67d]. Na Quinta há decisões a favor [TST-a13eeb99070cecb8d58d24b53d83fa39] e contra [TST-c12b1c93c240e01ad66480eebd6e2321], e na Sexta também: a favor, com tanques que somavam 1.250 litros dentro do prédio [TST-c965d95d7fca333853e71a28c9ccdc46], e contra [TST-cb5ff4d5cbf959e6c3eca30930b79131]. Tanque em prédio vizinho com subsolo comum não bastou para a Segunda Turma [TST-8bfcd528b47d9ec6d06ee1c0b0267e31]. O Pleno ainda vai decidir sobre outro andar e prédio vizinho (Tema 154)."
    },
    {
     "titulo": "Moto e caminhão",
-    "texto": "Quem usa moto em via pública para trabalhar tem direito direto pela lei, sem depender de portaria: é a tese do Tema 101, de abril de 2026 [TST-5e6b28ccd7b5f9e00713de0eae8ad5b7], já aplicada pela SDI-1 [TST-af7b2912e37f5c2fe3b0c2c22119d008]. A empresa que alega uma das exceções da norma precisa provar com laudo, e a exceção não vale para o passado. As decisões da Sexta Turma que negavam por falta de portaria, de 2023 e de 2025, são anteriores a essa tese [TST-a73b8584a9bc0e5eb17af637da455455] [TST-7c6e7e9f219fed7734f9b02f89cf98d1]. Para caminhão com tanque de mais de 200 litros, a Segunda Turma reconheceu o adicional mesmo com tanque de fábrica [TST-39271c7aa00c5c0c8a78bf501a7e2624]; a Quinta entende que, desde a portaria de 10/12/2019, só há direito se os tanques não forem certificados [TST-b1715397383bcc69e77f56ee9164d529]. O Pleno ainda vai decidir essa questão (Tema 45)."
+    "texto": "Quem usa moto em via pública para trabalhar tem direito direto pela lei, sem depender de portaria: é a tese do Tema 101, de abril de 2026 [TST-5e6b28ccd7b5f9e00713de0eae8ad5b7], já aplicada pela SDI-1 [TST-af7b2912e37f5c2fe3b0c2c22119d008]. O STF ainda vai analisar o assunto (ADPF 1.337), mas não mandou parar os processos [TST-509bb57a91397c58b58827d482eeb656]. A empresa que alega uma das exceções da norma precisa provar com laudo, e a exceção não vale para o passado. As decisões da Sexta Turma que negavam por falta de portaria, de 2023 e de 2025, são anteriores a essa tese [TST-a73b8584a9bc0e5eb17af637da455455] [TST-7c6e7e9f219fed7734f9b02f89cf98d1]. Para caminhão com tanque de mais de 200 litros, a Segunda Turma reconheceu o adicional mesmo com tanque de fábrica [TST-39271c7aa00c5c0c8a78bf501a7e2624]; mas, desde a portaria de 10/12/2019, a Quinta e a própria Segunda entendem que só há direito se os tanques não forem certificados [TST-b1715397383bcc69e77f56ee9164d529] [TST-1f73a7cddaa362626123b968ccd4aad1]. Em dezembro de 2023, uma lei pôs regra parecida na CLT [TST-b6ca22c634a05514be47a0415a6167a9]. O Pleno ainda vai decidir essa questão (Tema 45)."
    },
    {
     "titulo": "Vigilante, vigia e porteiro",
@@ -334,7 +364,7 @@
    },
    {
     "titulo": "Quanto se paga",
-    "texto": "Em regra, a conta é feita sobre o salário básico; para o eletricitário contratado antes da Lei 12.740/2012, sobre todas as parcelas salariais (Súmula 191). Há divergência: a SDI-1, em 2024, e a Sexta Turma mantêm essa base maior também depois da lei [TST-ec973820f9fd8ec3c3f4731174d32e4] [TST-23c3eb5965f254fc56b6fafb9bfb858c]; a Quinta passa para o salário básico a partir dela [TST-32a6e6e9c3fcb38fbac7c411525c3626]. A norma coletiva não pode reduzir a base do eletricitário, decidiu a SDI-1 em março de 2026 [TST-6b5f18d7438339bf55899beeea46a03a]; a Oitava Turma tinha aceitado a redução em novembro de 2025 [TST-7a61824d08eabc5e2191c5b4d288cd3]. O adicional entra na conta das horas extras [TST-38d3569d6e9416c4ee8c38f9d679578b] e não se soma ao de insalubridade (Tema 17), mas o carteiro de moto pode receber junto o adicional de entrega externa dos Correios [TST-1c611ec978a41b57575cac5fcf697406]."
+    "texto": "Em regra, a conta é feita sobre o salário básico; para o eletricitário contratado antes da Lei 12.740/2012, sobre todas as parcelas salariais (Súmula 191). Há divergência: a SDI-1, em 2024, e a Sexta Turma mantêm essa base maior também depois da lei [TST-ec973820f9fd8ec3c3f4731174d32e4] [TST-23c3eb5965f254fc56b6fafb9bfb858c]; a Quinta passa para o salário básico a partir dela [TST-32a6e6e9c3fcb38fbac7c411525c3626]. A norma coletiva não pode reduzir a base do eletricitário, decidiu a SDI-1 em março de 2026 [TST-6b5f18d7438339bf55899beeea46a03a]; a Oitava Turma, porém, aceitou a redução em novembro de 2025 [TST-7a61824d08eabc5e2191c5b4d288cd3] e de novo em outubro de 2026, seguindo tese do STF [TST-16e683e3ee2518d920e63ac39d63359c]. O adicional entra na conta das horas extras [TST-38d3569d6e9416c4ee8c38f9d679578b] e não se soma ao de insalubridade (Tema 17), mas o carteiro de moto pode receber junto o adicional de entrega externa dos Correios [TST-1c611ec978a41b57575cac5fcf697406]."
    }
   ],
   "favor": [
@@ -402,6 +432,7 @@
    "Tema 97 do TST (recurso repetitivo)": "sem tese",
    "Tema 104 do TST (recurso repetitivo)": "sem tese",
    "Tema 154 do TST (recurso repetitivo)": "sem tese",
+   "Tema 16 do TST (recurso repetitivo)": "com tese",
    "OJ 385 da SDI-1 do TST": "com tese",
    "OJ 347 da SDI-1 do TST": "com tese",
    "OJ 5 da SDI-1 do TST": "cancelada",
@@ -422,7 +453,6 @@
    "Súmula 271 do TST": "cancelada",
    "Tema 13 do TST (recurso repetitivo)": "com tese",
    "Tema 15 do TST (recurso repetitivo)": "com tese",
-   "Tema 16 do TST (recurso repetitivo)": "com tese",
    "Tema 129 do TST (recurso repetitivo)": "com tese",
    "Tema 140 do TST (recurso repetitivo)": "com tese"
   }
