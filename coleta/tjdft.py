@@ -110,7 +110,7 @@ def converter(r):
     """Devolve (registro, motivo): sem registro, o motivo diz por que ficou de fora."""
     ementa, julgado, numero = regras.juntar(r.get("ementa") or ""), (r.get("dataJulgamento") or "")[:10], r.get("processo") or ""
     if r.get("segredoJustica") is not False or re.search(r"(?i)segredo de justi[çc]a", ementa[:200]):
-        return None, "segredo"
+        return None, "sigilo"
     if len(ementa) < 30 or not julgado or not numero:
         return None, "sem dados"
     classe, orgao = CLASSES.get(r.get("codigoClasseCnj"), ""), titulo(r.get("descricaoOrgaoJulgador"))

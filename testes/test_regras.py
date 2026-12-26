@@ -294,8 +294,8 @@ class Superiores(unittest.TestCase):
             self.assertEqual(self.tjdft(decisao=decisao)[0]["resultado"], r, decisao)
 
     def test_tjdft_segredo(self):
-        self.assertEqual(self.tjdft(segredoJustica=True), (None, "segredo"))
-        self.assertEqual(self.tjdft(segredoJustica=None), (None, "segredo"))
+        self.assertEqual(self.tjdft(segredoJustica=True), (None, "sigilo"))
+        self.assertEqual(self.tjdft(segredoJustica=None), (None, "sigilo"))
 
     def test_eproc_cada_tribunal(self):
         self.assertEqual(trf4.competencia("1ª Turma - CRIMINAL", "Apelação", "TRF6"), ("Criminal",))
