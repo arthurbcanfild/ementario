@@ -1,6 +1,8 @@
 // Monta as páginas "Entendimentos": cada tema é uma pesquisa pronta sobre a base.
 // Uso: node indexador/temas.mjs [slug...]          grava <publicar>/entendimentos/*.json
+//      node indexador/temas.mjs --partes           nos repositórios de dados: só as contas e os acórdãos dos tribunais de lá
 //      node indexador/temas.mjs --ler slug [n] [TRIBUNAL]   grava dados/leitura/<slug>.json, para ler e anotar
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { Buscador } from "../site/nucleo/busca.js";
@@ -10,17 +12,35 @@ import { emSegredo } from "../site/formatar.js";
 import { quemCriminal, quemCivel } from "./quem.mjs";
 
 const PUB = process.env.INDICE ?? "dados/publicar", SAIDA = path.join(PUB, "entendimentos");
-// Os resumos foram escritos com estes dois tribunais; os outros entram na pesquisa, mas não no placar do tema.
-const TRIBUNAIS = ["STJ", "TJSC"];
+// Tribunais do tema: estes dois, ou a lista "tribunais" dele em temas.json. "TRF" vale por todos os TRFs, os de hoje e os que entrarem.
+const PADRAO = ["STJ", "TJSC"];
+export const doTema = (tema, siglas) => siglas.filter((s) => (tema.tribunais ?? PADRAO).some((t) => t === s || (t === "TRF" && s.startsWith("TRF"))));
 const RECENTES = 20, POR_RECORTE = 5, PENAL = new Set(["Criminal", "Execução penal"]);
 const ler = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const limpo = (s) => semAcento(s).replace(/\s+/g, " ");
 const re = (s) => (s ? new RegExp(s) : null);
 
+// Endereços de outros repositórios onde o tribunal está guardado (vazio: está aqui mesmo).
+const deFora = (x) => [...new Set((x.partes ?? []).map((p) => p.onde).filter(Boolean))];
+// Muda quando muda o que o tema procura ou recorta: contas feitas com a regra antiga não se juntam às novas.
+export const regraDoTema = (x) => crypto.createHash("sha1").update(JSON.stringify([x.pesquisa, x.tambem, x.filtros, x.noTitulo, x.noTexto, x.foraDoTitulo, x.recortes, x.partes, x.habeas, x.penal])).digest("hex").slice(0, 12);
+// As partes do tema calculadas nos repositórios de dados. O que faltar é avisado e fica de fora até eles publicarem de novo.
+export async function partesDeFora(cob, tema, pegar = fetch) {
+  const partes = [], faltou = [], donos = cob.tribunais.filter((x) => doTema(tema, [x.sigla]).length);
+  for (const onde of new Set(donos.flatMap(deFora))) {
+    const siglas = donos.filter((x) => deFora(x).includes(onde)).map((x) => x.sigla), r = await pegar(`${onde}entendimentos/${tema.slug}.json`, { cache: "no-store" }).catch(() => null);
+    const p = r?.ok ? await r.json() : null;
+    if (p?.regra !== regraDoTema(tema)) { faltou.push(...siglas); console.log(`::warning::${tema.slug}: ${siglas.join(" e ")} de fora. ${onde} ${p ? "usa a regra antiga" : "ainda não tem este tema"}: publique de novo por lá.`); }
+    else partes.push(p);
+  }
+  return { partes, faltou: [...new Set(faltou)] };
+}
+
 export async function acharTema(b, tema) {
   // "tambem" traz outras formas de pedir o mesmo assunto; vale a melhor posição de cada acórdão
-  const achados = new Map(); let consulta; await b.cobertura();
-  const tribunais = TRIBUNAIS.filter((t) => b.tribunais.has(t));
+  const achados = new Map(), cob = await b.cobertura(); let consulta;
+  const tribunais = doTema(tema, cob.tribunais.filter((x) => !deFora(x).length).map((x) => x.sigla));
+  if (!tribunais.length) return { docs: [], consulta: null };
   for (const q of [tema.pesquisa, ...(tema.tambem ?? [])]) {
     const r = await b.buscar(q, { tribunais, filtros: tema.filtros ?? {} }); consulta ??= r.consulta;
     if (r.ampliada) { console.log(`  ${tema.slug}: "${q}" só achou por aproximação; não usada`); continue; }
@@ -90,42 +110,68 @@ export function mudancas(antes, docs, tema, prec) {
   return m;
 }
 
+// O que a página do tema precisa de um conjunto de acórdãos: as contas (uma linha por combinação) e os que aparecem na lista.
+export function contarParte(docs, tema, n, { recentes: novos = RECENTES, porRecorte = POR_RECORTE } = {}) {
+  const linhas = new Map(), tribunais = [...new Set(docs.map((d) => d.tribunal))];
+  for (const d of docs) if (n?.notas[d.uid]) d.nota = n.notas[d.uid];
+  // A leitura corrige a regra nas contas, mas não acrescenta: a amostra lida tem reforço dos que aceitaram e mudaria o percentual.
+  for (const d of docs) { d.conta = d.quem && d.nota ? d.nota.quem ?? null : d.quem; if (d.nota) d.quem = d.nota.quem ?? null; const c = JSON.stringify([d.tribunal, d.orgao, d.julgado.slice(0, 4), d.resultado, d.conta ?? "", d.mascara]); linhas.set(c, (linhas.get(c) ?? 0) + 1); }
+  const sel = new Map(), por = (l) => l.forEach((d) => sel.set(d.uid, d)), unicos = docs.filter((d) => !d.repetido);
+  por(docs.filter((d) => d.nota)); if (!n) por(unicos.slice(0, 40));
+  const recentes = [...unicos].sort((a, c) => (a.julgado < c.julgado ? 1 : -1)); por(recentes.slice(0, novos));
+  // cada tribunal aparece na lista, mesmo que seus acórdãos sejam mais antigos que os do STJ
+  if (tribunais.length > 1 || novos < RECENTES) for (const t of tribunais) { por(unicos.filter((d) => d.tribunal === t).slice(0, 12)); por(recentes.filter((d) => d.tribunal === t).slice(0, 6)); }
+  tema.recortes.forEach((_, i) => { const l = unicos.filter((d) => d.mascara & (1 << i)); por(l.slice(0, porRecorte)); por([...l].sort((a, c) => (a.julgado < c.julgado ? 1 : -1)).slice(0, porRecorte)); });
+  const ordem = new Map(docs.map((d, i) => [d.uid, i])), datas = docs.map((d) => d.julgado).sort();
+  return { total: docs.length, de: datas[0], ate: datas.at(-1), linhas: [...linhas].map(([k, v]) => [...JSON.parse(k), v]),
+    docs: [...sel.values()].sort((a, c) => ordem.get(a.uid) - ordem.get(c.uid)).map((d) => ({ uid: d.uid, tribunal: d.tribunal, processo: d.processo, orgao: d.orgao, relator: d.relator, julgado: d.julgado, publicado: d.publicado, materia: d.materia, resultado: d.resultado, decisao: d.decisao, ementa: d.ementa, link: d.link, quem: d.quem ?? "", m: d.mascara, nota: d.nota && { texto: d.nota.nota, lado: d.nota.lado, trecho: d.nota.trecho } })) };
+}
+// Junta o que foi contado aqui e nos repositórios de dados. Na lista, um acórdão de cada parte por vez, na ordem de cada uma.
+export function juntarPartes(partes) {
+  const cheias = partes.filter((p) => p.total), dim = { tribunal: [], orgao: [], ano: [], resultado: [], quem: [] }, cubo = [], placar = {}, contas = {}, docs = [];
+  const ix = (k, v) => { const i = dim[k].indexOf(v); return i < 0 ? dim[k].push(v) - 1 : i; };
+  for (const p of cheias) for (const [t, o, a, x, q, m, n] of p.linhas) {
+    cubo.push([ix("tribunal", t), ix("orgao", o), ix("ano", a), ix("resultado", x), ix("quem", q), m, n]);
+    placar[x] = (placar[x] ?? 0) + n; const c = (contas[q || "não identificado"] ??= { total: 0, negou: 0 }); c.total += n; if (x === "negou") c.negou += n;
+  }
+  for (let i = 0; cheias.some((p) => i < p.docs.length); i++) for (const p of cheias) if (p.docs[i]) docs.push(p.docs[i]);
+  return { total: cheias.reduce((s, p) => s + p.total, 0), de: cheias.map((p) => p.de).sort()[0], ate: cheias.map((p) => p.ate).sort().at(-1), dim, cubo, placar, contas, docs };
+}
+
 async function principal() {
-  const args = process.argv.slice(2), temas = ler("temas/temas.json"), prec = lerPrecedentes(), b = new Buscador(fonteLocal(PUB));
+  const args = process.argv.slice(2), temas = ler("temas/temas.json"), prec = args[0] === "--partes" ? null : lerPrecedentes(), b = new Buscador(fonteLocal(PUB));
+  const notasDe = (tema) => { const arq = `temas/notas/${tema.slug}.json`; return fs.existsSync(arq) ? ler(arq) : null; };
   if (args[0] === "--ler") {
     fs.mkdirSync("dados/leitura", { recursive: true });
-    const tema = temas.find((t) => t.slug === args[1]), { docs } = await acharTema(b, tema), arq = `temas/notas/${tema.slug}.json`;
+    const tema = temas.find((t) => t.slug === args[1]), { docs } = await acharTema(b, tema);
     // com um tribunal no fim, separa só os dele que ainda não foram lidos (para completar a comparação entre tribunais)
-    const lidos = args[3] && fs.existsSync(arq) ? ler(arq).notas : {}, l = escolherLeitura(docs.filter((d) => !args[3] || (d.tribunal === args[3] && !lidos[d.uid])), +(args[2] ?? 60));
+    const lidos = (args[3] && notasDe(tema)?.notas) || {}, l = escolherLeitura(docs.filter((d) => !args[3] || (d.tribunal === args[3] && !lidos[d.uid])), +(args[2] ?? 60));
     fs.writeFileSync(`dados/leitura/${tema.slug}.json`, "[\n" + l.map((d) => JSON.stringify({ uid: d.uid, processo: d.processo, orgao: d.orgao, julgado: d.julgado, decisao: d.decisao, ementa: d.ementa })).join(",\n") + "\n]\n");
     console.log(`${tema.slug}: ${docs.length} acórdãos no tema, ${l.length} para ler, ${l.reduce((s, d) => s + d.ementa.length, 0)} letras`); return;
   }
   fs.mkdirSync(SAIDA, { recursive: true });
-  const cob = await b.cobertura(), indice = [], avisos = [];
+  const cob = await b.cobertura(), indice = [], avisos = [], gravar = (slug, x) => { const f = path.join(SAIDA, `${slug}.json`); fs.writeFileSync(f, JSON.stringify(x)); return `${(fs.statSync(f).size / 1e3).toFixed(0)} KB`; };
+  if (args[0] === "--partes") {
+    for (const tema of temas) if (doTema(tema, cob.tribunais.map((x) => x.sigla)).length) {
+      const { docs, consulta } = await acharTema(b, tema), p = contarParte(docs, tema, notasDe(tema), { recentes: 6, porRecorte: 2 });
+      console.log(`${tema.slug}: ${p.total} acórdãos | ${gravar(tema.slug, { regra: regraDoTema(tema), consulta, ...p })}`);
+    }
+    return;
+  }
   for (const tema of temas) {
     if (args.length && !args.includes(tema.slug)) continue;
-    const { docs, consulta } = await acharTema(b, tema), arq = `temas/notas/${tema.slug}.json`, n = fs.existsSync(arq) ? ler(arq) : null;
-    for (const d of docs) if (n?.notas[d.uid]) d.nota = n.notas[d.uid];
-    const dim = { tribunal: [], orgao: [], ano: [], resultado: [], quem: [] }, ix = (k, v) => { let i = dim[k].indexOf(v); if (i < 0) i = dim[k].push(v) - 1; return i; }, cubo = new Map();
-    // A leitura corrige a regra nas contas, mas não acrescenta: a amostra lida tem reforço dos que aceitaram e mudaria o percentual.
-    for (const d of docs) { d.conta = d.quem && d.nota ? d.nota.quem ?? null : d.quem; if (d.nota) d.quem = d.nota.quem ?? null; const c = [ix("tribunal", d.tribunal), ix("orgao", d.orgao), ix("ano", d.julgado.slice(0, 4)), ix("resultado", d.resultado), ix("quem", d.conta ?? ""), d.mascara].join(); cubo.set(c, (cubo.get(c) ?? 0) + 1); }
-    const sel = new Map(), por = (l) => l.forEach((d) => sel.set(d.uid, d)), unicos = docs.filter((d) => !d.repetido);
-    por(docs.filter((d) => d.nota)); if (!n) por(unicos.slice(0, 40));
-    const recentes = [...unicos].sort((a, c) => (a.julgado < c.julgado ? 1 : -1)); por(recentes.slice(0, RECENTES));
-    // cada tribunal aparece na lista, mesmo que seus acórdãos sejam mais antigos que os do STJ
-    if (dim.tribunal.length > 1) for (const t of dim.tribunal) { por(unicos.filter((d) => d.tribunal === t).slice(0, 12)); por(recentes.filter((d) => d.tribunal === t).slice(0, 6)); }
-    tema.recortes.forEach((_, i) => { const l = unicos.filter((d) => d.mascara & (1 << i)); por(l.slice(0, POR_RECORTE)); por([...l].sort((a, c) => (a.julgado < c.julgado ? 1 : -1)).slice(0, POR_RECORTE)); });
-    const mudou = mudancas(n?.retrato, docs, tema, prec); if (mudou.length) avisos.push(`${tema.titulo}: ${mudou.join("; ")}`);
-    const ordem = new Map(docs.map((d, i) => [d.uid, i])), datas = docs.map((d) => d.julgado).sort();
-    const quemPoucos = docs.filter((d) => d.conta).length < docs.length / 3, quem = {};
-    if (!quemPoucos) for (const d of docs) if (d.conta) { const x = (quem[d.conta] ??= { total: 0, negou: 0 }); x.total++; if (d.resultado === "negou") x.negou++; }
-    const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, pesquisa: tema.pesquisa, total: docs.length, de: datas[0], ate: datas.at(-1), resumo: !!n, placar: docs.reduce((p, d) => ((p[d.resultado] = (p[d.resultado] ?? 0) + 1), p), {}), nomes: tema.nomes ?? null, relacao: n?.resumo.tribunais?.relacao ?? null };
-    fs.writeFileSync(path.join(SAIDA, `${tema.slug}.json`), JSON.stringify({ ...base, filtros: tema.filtros ?? {}, atualizado: cob.tribunais.map((t) => t.atualizado).sort().at(-1),
-      avisos: cob.tribunais.filter((t) => t.aviso && docs.some((d) => d.tribunal === t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, semComparacao: tema.semComparacao ?? null, quemPoucos, recortes: tema.recortes.map((x) => x.nome), dim, cubo: [...cubo].map(([k, v]) => [...k.split(",").map(Number), v]),
-      precedentes: precedentesDoTema(tema, prec), precedentesEm: prec.atualizado, consulta, texto: n ? { ...n.resumo, feito: n.feito, lidos: Object.keys(n.notas).length, de: [...new Set(Object.keys(n.notas).map((u) => u.split("-")[0]))] } : null, mudou,
-      docs: [...sel.values()].sort((a, c) => ordem.get(a.uid) - ordem.get(c.uid)).map((d) => ({ uid: d.uid, tribunal: d.tribunal, processo: d.processo, orgao: d.orgao, relator: d.relator, julgado: d.julgado, publicado: d.publicado, materia: d.materia, resultado: d.resultado, decisao: d.decisao, ementa: d.ementa, link: d.link, quem: d.quem ?? "", m: d.mascara, nota: d.nota && { texto: d.nota.nota, lado: d.nota.lado, trecho: d.nota.trecho } })) }));
-    indice.push({ ...base, quem, busca: `${tema.apelidos ?? ""}, ${tema.recortes.map((x) => x.nome).join(", ")}` });
-    const q = Object.groupBy(docs, (d) => d.conta ?? "não identificado"); console.log(`${tema.slug}: ${docs.length} acórdãos | ${Object.entries(q).map(([k, v]) => `${k} ${v.length}`).join(", ")} | recortes ${tema.recortes.map((_, i) => docs.filter((d) => d.mascara & (1 << i)).length)} | ${(fs.statSync(path.join(SAIDA, `${tema.slug}.json`)).size / 1e3).toFixed(0)} KB`);
+    const { docs, consulta } = await acharTema(b, tema), n = notasDe(tema), { partes, faltou } = await partesDeFora(cob, tema);
+    // tema que vive dos tribunais de fora: sem nenhum deles, a página enganaria
+    if (faltou.length && !partes.length) { console.log(`${tema.slug}: fora do site até ${faltou.join(" e ")} publicar a parte dele`); continue; }
+    const mudou = docs.length ? mudancas(n?.retrato, docs, tema, prec) : []; if (mudou.length) avisos.push(`${tema.titulo}: ${mudou.join("; ")}`);
+    const J = juntarPartes([contarParte(docs, tema, n), ...partes]), { contas } = J, sabe = J.total - (contas["não identificado"]?.total ?? 0), quemPoucos = sabe < J.total / 3, quem = {};
+    if (!quemPoucos) for (const [k, v] of Object.entries(contas)) if (k !== "não identificado") quem[k] = v;
+    const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, pesquisa: tema.pesquisa, total: J.total, de: J.de, ate: J.ate, resumo: !!n, placar: J.placar, nomes: tema.nomes ?? null, relacao: n?.resumo.tribunais?.relacao ?? null };
+    const tam = gravar(tema.slug, { ...base, filtros: tema.filtros ?? {}, atualizado: cob.tribunais.map((t) => t.atualizado).sort().at(-1),
+      avisos: cob.tribunais.filter((t) => t.aviso && J.dim.tribunal.includes(t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, semComparacao: tema.semComparacao ?? null, quemPoucos, recortes: tema.recortes.map((x) => x.nome), dim: J.dim, cubo: J.cubo,
+      precedentes: precedentesDoTema(tema, prec), precedentesEm: prec.atualizado, consulta: consulta ?? partes[0]?.consulta, texto: n ? { ...n.resumo, feito: n.feito, lidos: Object.keys(n.notas).length, de: [...new Set(Object.keys(n.notas).map((u) => u.split("-")[0]))] } : null, mudou, docs: J.docs });
+    indice.push({ ...base, tribunais: J.dim.tribunal, quem, busca: `${tema.apelidos ?? ""}, ${tema.recortes.map((x) => x.nome).join(", ")}` });
+    console.log(`${tema.slug}: ${J.total} acórdãos | ${Object.entries(contas).map(([k, v]) => `${k} ${v.total}`).join(", ")} | recortes ${tema.recortes.map((_, i) => J.cubo.reduce((s, c) => s + (c[5] & (1 << i) ? c[6] : 0), 0))} | ${tam}`);
   }
   if (!args.length) fs.writeFileSync(path.join(SAIDA, "indice.json"), JSON.stringify({ temas: indice }));
   if (avisos.length) console.log("\nPRECISAM SER REFEITOS\n" + avisos.join("\n"));

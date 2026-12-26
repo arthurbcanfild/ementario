@@ -308,6 +308,19 @@ dialog::backdrop { background: rgb(14 43 47 / .55); }
 .porquem li { display: grid; grid-template-columns: 1fr auto 4.6rem; gap: .5rem; align-items: baseline; padding: .35rem 0; border-top: 1px solid var(--linha); font-variant-numeric: tabular-nums; } .porquem small { color: var(--suave); text-align: right; font-size: .875rem; }
 .tribunal .ler { margin-top: .45rem; min-height: 2.75rem; text-align: left; font-size: .9375rem; }
 @media (min-width: 40rem) { .tribunais-lado { grid-template-columns: 1fr 1fr; gap: 1.75rem; } }
+/* três ou mais tribunais: uma linha para cada, que abre */
+.tribunais-linhas { margin: 1rem 0 .8rem; border-bottom: 1px solid var(--linha); }
+.linha-tribunal { border-top: 1px solid var(--linha); }
+.linha-tribunal summary { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; align-items: baseline; padding: .8rem 1.6rem .85rem 0; position: relative; cursor: pointer; list-style: none; font-variant-numeric: tabular-nums; }
+.linha-tribunal summary::-webkit-details-marker { display: none; }
+.linha-tribunal summary::after { content: ""; position: absolute; right: .3rem; top: 1.25rem; width: .5rem; height: .5rem; border: solid var(--caneta); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.linha-tribunal[open] summary::after { transform: translateY(.25rem) rotate(225deg); }
+.linha-tribunal summary > b { font: 700 1.25rem/1.25 var(--titulo); } .linha-tribunal summary small, .linha-tribunal .de { color: var(--suave); font-size: .9375rem; font-weight: 400; }
+.titulo-quem { font-weight: 600; font-size: .9375rem; } #tribunais .titulo-quem { margin: 0; } .titulo-quem + .porquem { margin-top: .3rem; }
+.linha-tribunal summary > small { grid-row: 2; } .linha-tribunal .aceitou, .linha-tribunal .de { text-align: right; } .linha-tribunal .aceitou b { font-size: 1.125rem; } .linha-tribunal .de { grid-row: 2; }
+.linha-tribunal .faixa { grid-column: 1 / -1; margin-top: .45rem; }
+.linha-tribunal > div { padding: 0 0 1rem; } .linha-tribunal > div > p { margin: .2rem 0 .7rem; } .linha-tribunal .ler { margin-top: .5rem; min-height: 2.75rem; text-align: left; font-size: .9375rem; }
+@media (min-width: 40rem) { .linha-tribunal summary { grid-template-columns: 7rem 1fr 9rem 6rem; padding-right: 2rem; } .linha-tribunal summary > small, .linha-tribunal .de { grid-row: auto; } }
 .so-diferem { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; margin-top: .4rem; font-size: 1rem; } .so-diferem input { width: 1.2rem; height: 1.2rem; accent-color: var(--caneta); flex: none; }
 
 /* ---------- páginas de texto e rodapé */
@@ -341,6 +354,7 @@ footer.pe a { display: inline-block; padding: .3rem 0; margin-right: 1.25rem; }
   .gaveta .temas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; } .gaveta .temas li:nth-child(2) { border-top: 0; }
   .pastas { columns: 2; column-gap: 1.5rem; margin-top: 1.5rem; } .pastas .pasta { margin: 0; padding-bottom: 1.5rem; }
   #tudo { display: grid; grid-template-columns: minmax(0, 40rem) minmax(20rem, 1fr); grid-template-areas: "resumo numeros" "lados numeros" "tribunais numeros" "oficial numeros" "acordaos acordaos"; grid-template-rows: auto auto auto 1fr auto; gap: 0 clamp(2rem, 5vw, 4rem); }
+  #tudo.varios { grid-template-areas: "resumo numeros" "lados numeros" "oficial numeros" "tribunais numeros" "acordaos acordaos"; }
   #resumo { grid-area: resumo; } #lados { grid-area: lados; } #tribunais { grid-area: tribunais; } #numeros { grid-area: numeros; } #oficial { grid-area: oficial; } #acordaos { grid-area: acordaos; }
   #numeros .legenda { grid-template-columns: 1fr; } #numeros .linhas button, #numeros .linhas-cab { grid-template-columns: 1fr 4.3rem 3.6rem; }
 }
