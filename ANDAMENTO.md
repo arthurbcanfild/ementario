@@ -3,6 +3,7 @@
 Atualizado em 26/12/2026.
 
 ## Pronto
+- **Site no ar desde 26/12/2026:** [arthurbcanfild.github.io/projeto-jurisprudencia](https://arthurbcanfild.github.io/projeto-jurisprudencia/). Testado no endereço real, no tamanho de um celular: início, uma pesquisa, os 20 temas listados, um tema, cobertura e "Como funciona", sem erros.
 - **STJ, últimos 5 anos:** 232.481 acórdãos na conferência de hoje, de 02/02/2022 a 26/11/2026. A coleta semanal já trouxe mais 1.571 (234.052).
 - **Pesquisa:** palavras, frase exata, exclusão, sinônimos jurídicos, filtros, placar, gráfico por ano, copiar citação e "Analisar com a minha IA". "Sem registro" e "não contratado" agora sobem na lista, em vez de serem ignorados.
 - **Entendimentos:** 20 temas com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
@@ -15,7 +16,7 @@ Atualizado em 26/12/2026.
 
 ## Depende de uma pessoa
 1. ~~Tornar o repositório público~~: feito em 26/12/2026.
-2. **Publicar.** O Pages já está ligado e o contato está preenchido. O site entra no ar quando o pedido de alterações 2 for juntado à `main`.
+2. ~~Publicar~~: feito em 26/12/2026.
 3. ~~Juntar o primeiro pedido de alterações na `main`~~: feito em 26/12/2026. O agendamento semanal já vale.
 4. ~~Contato para pedidos de remoção~~: preenchido em `site/config.js`.
 5. **Nome do site.** "Ementário" é provisório.

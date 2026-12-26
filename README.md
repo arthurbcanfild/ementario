@@ -1,5 +1,7 @@
 # Ementário: pesquisa gratuita de jurisprudência
 
+**Acesse: [arthurbcanfild.github.io/projeto-jurisprudencia](https://arthurbcanfild.github.io/projeto-jurisprudencia/)**
+
 Site público, sem login e sem anúncios, para pesquisar acórdãos dos últimos 5 anos. A busca roda no navegador e lê só os pedaços do índice de que precisa, então não há servidor nem IA paga: o resultado vem direto da base.
 
 - **Pesquisa** por palavras, frase exata, exclusão e sinônimos jurídicos, com filtros, placar do que aconteceu com os recursos e link oficial em cada acórdão.
