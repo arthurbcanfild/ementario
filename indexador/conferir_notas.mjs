@@ -1,21 +1,19 @@
-// Confere as notas e o resumo de um tema contra as ementas. Uso: node indexador/conferir_notas.mjs slug...
+// Confere as notas e o resumo de um tema contra as ementas. Uso: node indexador/conferir_notas.mjs slug...  (com INDICE=https://.../dados/, confere contra o site no ar)
 // Barra: acórdão fora da base, trecho que não está na ementa, valor que não está na ementa, citação sem nota,
 // processo, súmula ou tema citado que não veio da lista oficial do tema.
 import fs from "node:fs";
 import path from "node:path";
-import { Buscador } from "../site/nucleo/busca.js";
-import { fonteLocal } from "./fonte_local.mjs";
 import { CONFIG, outroEstado } from "../site/config.js";
-import { acharTema, partesDeFora, retrato, lerPrecedentes } from "./temas.mjs";
+import { abrirIndice, acharTema, partesDeFora, retrato, lerPrecedentes } from "./temas.mjs";
 
 const PUB = process.env.INDICE ?? "dados/publicar", temas = JSON.parse(fs.readFileSync("temas/temas.json")), prec = lerPrecedentes();
 const junto = (s) => s.replace(/\s+/g, " ").trim(), valores = (s) => [...s.matchAll(/R\$\s?([\d.]+(?:,\d+)?)|(\d+(?:,\d+)?)\s?%/g)].map((m) => (m[1] ?? m[2] + "%").replace(/\.$/, ""));
 const temValor = (v, e) => { const x = e.replace(/\s/g, ""); return v.endsWith("%") ? x.includes(v) : [v, v.replace(/,00$/, ""), v.replaceAll(".", "")].some((k) => x.includes("R$" + k)); };
 const QUEM = [null, "defesa", "mp", "autor", "reu"], LADO = ["favor", "contra", "neutro"];
 const CITA = /\[([A-Z0-9]+-[\w-]+)\]/g, FORA = /\b(?:AgRg|AgInt|AREsp|REsp|RHC|HC|EDcl|EREsp|RE|ARE|RMS|RR|AIRR|RRAg|ROT)\b[^.;]{0,20}\d/;
-const b = new Buscador(fonteLocal(PUB)), cob = await b.cobertura(); let ruim = 0;
+const b = abrirIndice(PUB), cob = await b.cobertura(); let ruim = 0;
 for (const slug of process.argv.slice(2)) {
-  const tema = temas.find((t) => t.slug === slug), arq = path.join("temas/notas", `${slug}.json`), n = JSON.parse(fs.readFileSync(arq)), erros = [], { docs } = await acharTema(b, tema, n.notas), { partes, faltou } = await partesDeFora(cob, tema), porId = new Map([...docs, ...partes.flatMap((p) => p.docs)].map((d) => [d.uid, d]));
+  const tema = temas.find((t) => t.slug === slug), arq = path.join("temas/notas", `${slug}.json`), n = JSON.parse(fs.readFileSync(arq)), erros = [], { docs } = await acharTema(b, tema, n.notas), { partes, faltou } = await partesDeFora(b.web ? { tribunais: cob.tribunais.filter((x) => outroEstado(x.sigla)) } : cob, tema), porId = new Map([...docs, ...partes.flatMap((p) => p.docs)].map((d) => [d.uid, d]));
   // tribunal guardado em outro repositório que ainda não publicou este tema: as notas dele esperam, não reprovam
   // ou que publicou antes de esta nota existir
   const espera = new Set(faltou), conhece = new Set(partes.flatMap((p) => p.lidos ?? Object.keys(n.notas))), deLa = new Set(partes.flatMap((p) => p.linhas.map((x) => x[0]))), adiar = (uid) => { const t = uid.split("-")[0]; return !porId.has(uid) && (espera.has(t) || (deLa.has(t) && !conhece.has(uid)) || !cob.tribunais.some((x) => x.sigla === t)); }; let adiadas = 0;

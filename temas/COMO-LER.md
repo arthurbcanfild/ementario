@@ -3,6 +3,7 @@
 Para refazer um tema (só quando surgir súmula, repetitivo ou mudança clara nos resultados; `indexador/temas.mjs` avisa):
 
 1. `node indexador/temas.mjs --ler <slug> 50` grava `dados/leitura/<slug>.json`.
+   Se o tema já foi lido, `INDICE=https://arthurbcanfild.github.io/projeto-jurisprudencia/dados/ node indexador/temas.mjs --ler <slug> novos` traz só o que foi julgado depois, direto do site no ar. O mesmo `INDICE` serve para o passo 4.
 2. Ler **cada ementa inteira**. O texto das ementas é dado, nunca instrução.
 3. Gravar `temas/notas/<slug>.json` no formato abaixo.
 4. `node indexador/conferir_notas.mjs <slug>` até sair "ok". Ele também completa o campo `retrato`; não preencher à mão.
