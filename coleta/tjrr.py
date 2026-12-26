@@ -14,6 +14,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import timedelta
 
 import base
 import coletor
@@ -80,7 +81,8 @@ def partes(pagina):
     return itens
 
 
-def ler_semana(ini, fim):
+def ler(ini, fim, vistos):
+    """Soma a `vistos` o que a pesquisa trouxer; devolve o total do site e quantas linhas vieram."""
     for espera in (15, 60, 240, None):
         try:
             total, lista = pesquisar(ini, fim)
@@ -94,11 +96,24 @@ def ler_semana(ini, fim):
         if espera is None:
             raise Parar(f"sem resposta após 4 tentativas: {erro}")
         coletor.esperar(espera, erro)
-    vistos = {}
     for r in lista:
         r["uid"] = hashlib.sha256("|".join((r["numero"], r["julgado"], r["classe"], r["ementa"])).encode()).hexdigest()[:24]
         vistos[r["uid"]] = r
-    return total, [*vistos.values(), *[None] * (len(lista) - len(vistos))]
+    return total, len(lista)
+
+
+def ler_semana(ini, fim):
+    """O site às vezes muda a ordem entre uma página e outra: repete uns e pula outros. Se algum se repetiu, lê de novo dia por dia, até três vezes."""
+    vistos = {}
+    total, vieram = ler(ini, fim, vistos)
+    for _ in range(3):
+        antes, d = len(vistos), ini
+        while len(vistos) < total and d <= fim:
+            ler(d, d, vistos)
+            d += timedelta(1)
+        if len(vistos) >= total or len(vistos) == antes:
+            break
+    return total, [*vistos.values(), *[None] * max(0, vieram - len(vistos))]
 
 
 def numero_cnj(n):
@@ -123,4 +138,4 @@ def converter(r):
 
 
 if __name__ == "__main__":
-    sys.exit(coletor.rodar("TJRR", ler_semana, converter, filas=FILAS))
+    sys.exit(coletor.rodar("TJRR", ler_semana, converter, marca="tjrr-2", filas=FILAS))
