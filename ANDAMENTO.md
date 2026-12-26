@@ -15,8 +15,8 @@ Atualizado em 26/12/2026.
 
 ## Depende de uma pessoa
 1. ~~Tornar o repositório público~~: feito em 26/12/2026.
-2. **Publicar.** Está pronto e desligado. Em Settings > Pages, escolher Source "GitHub Actions"; em Settings > Secrets and variables > Actions > Variables, criar `PUBLICAR` com o valor `sim`; depois rodar a "Coleta semanal".
-3. **Juntar o pedido de alterações na `main`.** O agendamento semanal do GitHub só vale a partir da `main`.
+2. **Publicar.** O Pages já está ligado. O site sai quando o contato do item 4 entrar na `main`; sem ele, a coleta semanal monta o site e não publica.
+3. ~~Juntar o primeiro pedido de alterações na `main`~~: feito em 26/12/2026. O agendamento semanal já vale.
 4. **Contato para pedidos de remoção,** em `site/config.js`. Não usar issues, que são públicas.
 5. **Nome do site.** "Ementário" é provisório.
 6. **Enviar o pedido ao TJSC** pelos acórdãos posteriores a 08/10/2025: texto em [docs/pedido-ao-tjsc.md](docs/pedido-ao-tjsc.md).
@@ -90,7 +90,7 @@ Testes feitos em 26/12/2026.
 |---|---|
 | TRFs, TNU, juizados | O portal de dados abertos do CJF derruba a conexão, daqui e do GitHub Actions. Nova tentativa hoje, mesmo resultado. |
 | STF | O site recusa o acesso (403). As teses e súmulas vinculantes vêm do Banco Nacional de Precedentes, do CNJ; os links para o site do STF não puderam ser abertos daqui. |
-| TJSC depois de 08/10/2025 | A pesquisa nova mostra captcha até em navegador comum aberto na nuvem. Consulta manual, no computador de uma pessoa, funciona, mas não serve para baixar a base. Alternativa a testar: a API pública do Diário de Justiça Eletrônico Nacional (`comunicaapi.pje.jus.br`), que recusa acesso de fora do Brasil. A nuvem do GitHub e esta ficam fora; precisaria de um computador no Brasil. Ainda não vimos se ela traz a ementa inteira. |
+| TJSC depois de 08/10/2025 | A pesquisa nova mostra captcha até em navegador comum aberto na nuvem. Consulta manual, no computador de uma pessoa, funciona, mas não serve para baixar a base. Alternativa a testar: a API pública do Diário de Justiça Eletrônico Nacional (`comunicaapi.pje.jus.br`), que recusa acesso de fora do Brasil. A nuvem do GitHub e esta ficam fora; precisaria de um computador no Brasil. Aberta no Brasil em 25/12/2026, trouxe o texto inteiro de uma decisão de 1º grau. Falta ver um acórdão das câmaras. |
 | TST | O `robots.txt` pede que robôs não acessem a pesquisa. São cerca de 743 mil acórdãos no período. |
 | TJDFT, TJBA, TJPR, TJSP | Respondem. Adiados para caber em 1 GB. Só o TJDFT tem cerca de 540 mil. |
 | TJMG, TJGO, TJSE, TJAP, TJMA | Captcha. |
