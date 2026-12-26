@@ -1,0 +1,21 @@
+name: Coleta do TJTO e do TJRR
+# TJTO: até cinco pedidos ao mesmo tempo; TJRR: até três. Cada execução continua de onde a anterior parou; depois de completa, só relê as semanas recentes.
+on:
+  schedule: [{ cron: "37 0 * * 1" }]   # domingo, 21h37 em Brasília, antes de o site ser montado
+  workflow_dispatch:
+  push:
+    branches: [claude/cool-goldberg-vafaz7]
+    paths: [.github/workflows/coleta-tjto-tjrr.yml]
+permissions:
+  contents: write
+jobs:
+  coleta:
+    strategy: { fail-fast: false, matrix: { tribunal: [TJTO, TJRR] } }
+    concurrency: { group: "coleta-${{ matrix.tribunal }}", cancel-in-progress: false }
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env: { GH_TOKEN: "${{ github.token }}", TRIBUNAL: "${{ matrix.tribunal }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q testes/test_regras.py
+      - run: coleta/coletar.sh "$TRIBUNAL" "${TRIBUNAL,,}.py"
