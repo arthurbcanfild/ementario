@@ -15,7 +15,7 @@ const CITA = /\[([A-Z0-9]+-[\w-]+)\]/g, FORA = /\b(?:AgRg|AgInt|AREsp|REsp|RHC|H
 const b = new Buscador(fonteLocal(PUB)); let ruim = 0;
 for (const slug of process.argv.slice(2)) {
   const tema = temas.find((t) => t.slug === slug), arq = path.join("temas/notas", `${slug}.json`), n = JSON.parse(fs.readFileSync(arq)), erros = [], { docs } = await acharTema(b, tema), porId = new Map(docs.map((d) => [d.uid, d]));
-  const oficial = (s, onde) => { for (const m of s.matchAll(/(Súmula|Tema)(?:\s+(?:repetitivo|n\.?º?))?\s+([\d.]+\d)/gi)) if (!(m[1].toLowerCase() === "tema" ? tema.temas : tema.sumulas)?.includes(+m[2].replace(".", ""))) erros.push(`${onde}: ${m[0]} não está na lista oficial do tema`); if (FORA.test(s.replace(CITA, ""))) erros.push(`${onde}: cita processo pelo número`); };
+  const oficial = (s, onde, ementas = []) => { for (const m of s.matchAll(/(Súmula|Tema)(?:\s+(?:repetitivo|n\.?º?))?\s+([\d.]+\d)/gi)) if (!(m[1].toLowerCase() === "tema" ? tema.temas : tema.sumulas)?.includes(+m[2].replace(".", "")) && !ementas.some((e) => e.replaceAll(".", "").includes(m[2].replace(".", "")))) erros.push(`${onde}: ${m[0]} não está na lista oficial do tema nem na ementa`); if (FORA.test(s.replace(CITA, ""))) erros.push(`${onde}: cita processo pelo número`); };
   let certo = 0, disse = 0, comparou = 0;
   for (const [uid, x] of Object.entries(n.notas)) {
     const d = porId.get(uid); if (!d) { erros.push(`${uid}: não está entre os acórdãos do tema`); continue; }
@@ -23,7 +23,7 @@ for (const slug of process.argv.slice(2)) {
     if (!x.trecho || x.trecho.length < 25 || !junto(d.ementa).includes(junto(x.trecho))) erros.push(`${uid}: trecho não é literal`);
     if (!x.nota || x.nota.length > 330) erros.push(`${uid}: nota vazia ou longa (${x.nota?.length})`);
     for (const v of valores(x.nota ?? "")) if (!temValor(v, d.ementa)) erros.push(`${uid}: valor ${v} não está na ementa`);
-    oficial(x.nota ?? "", uid);
+    oficial(x.nota ?? "", uid, [d.ementa]);
     if (x.quem) { comparou++; if (d.quem) { disse++; if (d.quem === x.quem) certo++; else console.log(`  regra x leitura ${uid}: ${d.quem} x ${x.quem}`); } } else if (d.quem) console.log(`  regra respondeu ${d.quem} onde a leitura não identificou: ${uid}`);
   }
   const R = n.resumo;
@@ -31,7 +31,7 @@ for (const slug of process.argv.slice(2)) {
     const ids = [...p.texto.matchAll(CITA)].map((m) => m[1]); if (!ids.length) erros.push(`${p.titulo}: sem citação`);
     for (const id of ids) if (!n.notas[id]) erros.push(`${p.titulo}: ${id} não foi lido`);
     for (const v of valores(p.texto)) if (!ids.some((id) => porId.get(id) && temValor(v, porId.get(id).ementa))) erros.push(`${p.titulo}: valor ${v} não está nos citados`);
-    oficial(p.texto, p.titulo);
+    oficial(p.texto, p.titulo, ids.map((id) => porId.get(id)?.ementa ?? ""));
   }
   oficial(R.frase, "frase"); for (const l of ["favor", "contra"]) for (const id of R[l]) if (n.notas[id]?.lado !== l) erros.push(`${id}: listado como ${l}, mas a nota diz ${n.notas[id]?.lado}`);
   if (erros.length) { ruim++; console.log(`${slug}: ${erros.length} problema(s)\n  ` + erros.join("\n  ")); }

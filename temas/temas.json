@@ -466,9 +466,9 @@
   "tambem": [
    "partilha de bens",
    "meação regime de bens casamento",
-   "partilha divórcio",
-   "sobrepartilha"
-  ]
+   "partilha divórcio"
+  ],
+  "foraDoTitulo": "heranca|inventario|arrolamento|sucessoes|espolio|execucao fiscal"
  },
  {
   "slug": "uniao-estavel",
@@ -1021,7 +1021,8 @@
   "vigiar": "pensao por morte",
   "tambem": [
    "pensão por morte"
-  ]
+  ],
+  "foraDoTitulo": "previdencia (?:privada|complementar)|suplementacao|complementacao de|entidade fechada|militar|servidor|administrativo\\. "
  },
  {
   "slug": "aposentadoria-rural",
@@ -1098,7 +1099,8 @@
    "segurado especial atividade rural",
    "tempo de serviço rural",
    "aposentadoria híbrida"
-  ]
+  ],
+  "foraDoTitulo": "servidor|execucao fiscal|contribuicao (?:previdenciaria )?(?:ao|do) (?:funrural|senar)"
  },
  {
   "slug": "improbidade-dolo",
