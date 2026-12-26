@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { quemCriminal, quemCivel } from "../indexador/quem.mjs";
+import { quemCriminal, quemCivel, donoDoRecurso } from "../site/nucleo/quem.js";
 import { doAssunto, secoes } from "../indexador/tst.mjs";
 import { mudancas, vigiados, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades } from "../indexador/temas.mjs";
 
@@ -118,6 +118,16 @@ test("acórdão já lido que caiu abaixo do corte da busca volta pelo trecho cit
   const tema = { pesquisa: "remição", noTitulo: "remic", recortes: [] }, x = { trecho: "trabalhou fora e provou a JORNADA." }, uids = async (n) => (await acharTema(b, tema, n)).docs.map((d) => d.uid);
   assert.deepEqual(await uids(), ["STJ-1"]); assert.deepEqual(await uids({ "STJ-1": x }), ["STJ-1"]);
   assert.deepEqual(await uids({ "STJ-1": x, "STJ-2": x, "STJ-3": x, "TRF2-9": x }), ["STJ-1", "STJ-2"]); assert.deepEqual(pedidos.at(-1), ["trabalhou fora e provou a jornada", ["STJ"]]);
+});
+test("dono do recurso: em agravo interno, vale quem entrou com ele, e não o recurso anterior", () => {
+  const f = (ementa, processo = "Apelação 1") => donoDoRecurso({ processo, materia: "Civil", ementa });
+  assert.equal(f("AGRAVO INTERNO EM APELAÇÃO. DECISÃO MONOCRÁTICA QUE DEU PROVIMENTO À APELAÇÃO DA COMPANHIA AÉREA."), "");
+  assert.equal(f("AGRAVO INTERNO EM APELAÇÃO. DECISÃO QUE NEGOU PROVIMENTO AO RECURSO DA RÉ. Agravo interno interposto pelo autor."), "do autor");
+  assert.equal(f("APELAÇÃO CÍVEL. RECURSO DA RÉ. RECURSO ADESIVO DO AUTOR."), "");
+});
+test("teses fixadas: ficam de fora as sem tese, as canceladas e as repetidas", async () => {
+  const { tesesFixadas } = await import("../indexador/temas.mjs"), x = (nome, m = {}) => ({ nome, texto: "Texto.", link: "https://x", ...m });
+  assert.deepEqual(tesesFixadas([{ slug: "a", precedentes: [x("S1"), x("S2", { semTese: true }), x("S3", { situacao: "Cancelada" })] }, { slug: "b", precedentes: [x("S1"), x("S4")] }]).map((t) => [t.nome, t.slug]), [["S1", "b"], ["S4", "b"]]);
 });
 // ---------- temas do TST: um acórdão, vários assuntos (textos de exemplo, no formato das ementas de lá)
 const DO_TST = "I - AGRAVO DE INSTRUMENTO EM RECURSO DE REVISTA DA RECLAMADA. INTERVALO INTRAJORNADA. SÚMULA Nº 437 DO TST. Mantida a decisão. Agravo de instrumento conhecido e não provido. II - RECURSO DE REVISTA DO RECLAMANTE. 1. DANO MORAL. JUSTA CAUSA. O empregador não provou a falta. Recurso de revista conhecido e provido. 2. HORAS EXTRAS. ÔNUS DA PROVA. Falta a transcrição do trecho. Recurso de revista não conhecido.";

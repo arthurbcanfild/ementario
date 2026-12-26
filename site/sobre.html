@@ -13,27 +13,29 @@
 </head>
 <body>
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-nc)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./">Pesquisa</a><a href="entendimentos.html">Entendimentos</a><a href="cobertura.html">Cobertura</a><a href="sobre.html" aria-current="page">Como funciona</a></nav></div>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio">Pesquisa</a><a href="entendimentos.html">Temas</a><a href="pasta.html">Minha pasta <span data-pasta hidden></span></a></nav></div>
   <div class="capa"><div class="largura">
     <h1>Como funciona</h1>
   </div></div>
 </header>
 <main class="largura texto">
 <p>O site procura o assunto nas ementas publicadas pelos tribunais e mostra primeiro as que tratam mais diretamente dele. Na pesquisa não há inteligência artificial escolhendo ou resumindo: o que aparece é o texto oficial.</p>
-<p>Só as páginas de <a href="entendimentos.html">Entendimentos</a> têm resumo e notas feitos por IA. <a href="#ia">Veja como são feitos</a>.</p>
+<p>Só as páginas de <a href="entendimentos.html">Temas</a> têm resumo e notas feitos por IA. <a href="#ia">Veja como são feitos</a>.</p>
 <h2>Como pesquisar</h2>
 <ul>
 <li>Escreva o assunto com suas palavras: <b>plano de saúde cirurgia bariátrica</b>.</li>
 <li>Use aspas para a expressão exata: <b>"golpe do pix"</b>. Acentos e plural não fazem diferença.</li>
 <li>Use o sinal de menos para excluir: <b class="junto">alimentos -avoengos</b>.</li>
 <li>Escreva OU, em maiúsculas, para somar duas pesquisas: <b>usucapião OU reintegração de posse</b>. Aparece o acórdão que servir a uma ou à outra.</li>
-<li>Se já tem a peça escrita, toque em <b>Colar minha minuta ou um trecho</b>. Com a peça inteira, o site separa os tópicos, acha os assuntos, artigos, súmulas e temas citados e mostra os acórdãos de cada tópico que você marcar. Com um parágrafo, mostra os assuntos dele. O texto não sai do seu aparelho. O site acha por palavras: não entende a tese nem sabe se a decisão ajuda o seu lado.</li>
+<li>Tem o <b>número do processo</b>? Cole no campo da pesquisa, com ou sem pontos.</li>
+<li>Se já tem a peça escrita, toque em <b>Colar minha minuta</b>. Com a peça inteira, o site separa os tópicos, acha os assuntos, artigos, súmulas e temas citados e mostra os acórdãos de cada tópico que você marcar. Com um parágrafo, mostra os assuntos dele. O texto não sai do seu aparelho. O site acha por palavras: não entende a tese nem sabe se a decisão ajuda o seu lado.</li>
 <li>Expressões equivalentes entram sozinhas: quem busca <b>auxílio-doença</b> também vê <b>auxílio por incapacidade temporária</b>.</li>
 <li>Com até três termos, todos precisam aparecer. Com mais, pode faltar um dos menos importantes.</li>
 </ul>
 <h2>O que o placar quer dizer</h2>
 <p>O placar conta o que aconteceu com o recurso ou pedido julgado naquele acórdão. Ele não diz quem ganhou a causa: negar o recurso do réu, por exemplo, pode ser vitória do autor.</p>
 <ul>
+<li><b>Negou o recurso da ré</b>: o nome de quem recorreu só aparece quando a ementa deixa claro.</li>
 <li><b>Negou</b>: o tribunal analisou e manteve a decisão anterior.</li>
 <li><b>Não conheceu</b>: o recurso nem chegou a ser analisado, por um problema processual.</li>
 <li><b>Aceitou</b> ou <b>aceitou em parte</b>: a decisão mudou, no todo ou em parte.</li>
@@ -41,7 +43,7 @@
 <li><b>Não identificado</b>: a regra não reconheceu o texto. Não chutamos.</li>
 </ul>
 <p>Matéria e resultado são definidos por regras automáticas e podem ter erro. Confira a decisão no link oficial.</p>
-<h2 id="ia">Entendimentos e uso de IA</h2>
+<h2 id="ia">Temas e uso de IA</h2>
 <p>Cada tema é uma pesquisa pronta sobre a mesma base, refeita quando a base é atualizada. O placar, o gráfico, os recortes e quem recorreu saem de regras automáticas, sem IA.</p>
 <p>Quando a ementa quase nunca diz quem recorreu, como em muitos temas cíveis, o placar por quem recorreu não aparece.</p>
 <p>O resumo e as notas são diferentes: uma IA leu de 40 a 100 ementas do tema, anotou cada uma e escreveu o resumo a partir dessas notas.</p>
@@ -63,7 +65,9 @@
 <p>As súmulas e orientações vêm da pesquisa pública do TST, e as teses repetitivas, do banco de precedentes do CNJ. As súmulas canceladas ficam no fim da lista, com o motivo.</p>
 <p>Antes de usar em um processo, abra o link oficial e leia a decisão.</p>
 <h2>Privacidade</h2>
-<p>O site não tem login, não usa cookies e não guarda o que você pesquisa. A busca acontece no seu aparelho.</p>
+<p>O site não tem login, não usa cookies e não guarda o que você pesquisa. A busca acontece no seu aparelho. O índice dos tribunais fica guardado no navegador, para abrir mais rápido da próxima vez.</p>
+<p>Se você tocar em <b>Acompanhar</b>, aquele assunto fica anotado só no navegador deste aparelho, e o início do site mostra quantos acórdãos novos entraram. Não há aviso por e-mail. Para apagar, toque em <b>Parar</b>.</p>
+<p>Os acórdãos que você põe em <a href="pasta.html">Minha pasta</a> ficam guardados só no navegador deste aparelho. Para apagar, toque em <b>Esvaziar</b> ou limpe os dados do site no navegador. Em computador de uso comum, esvazie a pasta antes de sair.</p>
 <p>Processos de família, infância e crimes sexuais aparecem só quando o próprio tribunal publica a ementa, sempre com os nomes ocultos. Quando o STF ou o TJDFT marcam o processo como segredo de justiça, o número e o link também não aparecem.</p>
 <p>Nomes de partes, documentos, telefones e e-mails são ocultados por regras automáticas. Ficam os nomes de julgadores. Alguma informação pode escapar: nesse caso, peça a remoção.</p>
 <h2 id="remocao">Pedir remoção</h2>
@@ -72,8 +76,8 @@
 <p>O documento original continua no site do tribunal. Para mudar lá, o pedido é feito ao próprio tribunal.</p>
 </main>
 <footer class="pe"><div class="largura">
-  <p>As ementas vêm de bases públicas dos tribunais. A base pode não ter todos os julgados: confira sempre no site oficial antes de citar.</p>
-  <p><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
+  <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>
+  <p><a href="sobre.html">Como funciona</a><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
 </div></footer>
 <script type="module">
 import { CONFIG } from "./config.js";
@@ -81,4 +85,5 @@ const p = document.getElementById("contato");
 if (CONFIG.contato) { const a = document.createElement("a"); a.className = "botao cheio"; a.href = CONFIG.contato.includes("@") ? `mailto:${CONFIG.contato}?subject=${encodeURIComponent("Pedido de remoção")}` : CONFIG.contato; a.textContent = "Enviar pedido de remoção"; p.append(a); if (CONFIG.contato.includes("@")) p.insertAdjacentText("afterend", `Ou escreva para ${CONFIG.contato}.`); }
 else p.textContent = "O canal de pedidos será aberto antes da publicação do site.";
 </script>
+<script type="module" src="guardados.js"></script>
 </body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha pasta | Ementário</title>
+<meta name="description" content="Os acórdãos que você guardou, com a citação pronta para copiar. Ficam só no seu aparelho.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<link rel="modulepreload" href="guardados.js">
+<link rel="modulepreload" href="pecas.js">
+<link rel="modulepreload" href="config.js">
+<link rel="modulepreload" href="formatar.js">
+<link rel="modulepreload" href="nucleo/quem.js">
+<link rel="modulepreload" href="nucleo/texto.js">
+</head>
+<body>
+<header class="topo">
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio">Pesquisa</a><a href="entendimentos.html">Temas</a><a href="pasta.html" aria-current="page">Minha pasta <span data-pasta hidden></span></a></nav></div>
+  <div class="capa"><div class="largura">
+    <h1>Minha pasta</h1>
+    <p>Só neste aparelho. Nada é enviado.</p>
+  </div></div>
+</header>
+<main class="largura">
+  <div id="vazia" hidden><p>Sua pasta está vazia. Na pesquisa, toque em <b>Guardar</b> no acórdão que quer levar.</p><p><a class="botao cheio" href="./">Pesquisar</a></p></div>
+  <div id="cheia" hidden>
+    <div class="linha-total"><h2 id="total"></h2><button class="botao texto" id="esvaziar" type="button">Esvaziar</button></div>
+    <div class="linha-botoes"><button class="botao cheio" id="citacoes" type="button">Copiar citações</button><button class="botao" id="ementas" type="button">Citações e ementas</button><button class="botao" id="abnt" type="button">Em ABNT</button><button class="botao texto" id="ia" type="button">Levar para a minha IA</button></div>
+    <ol class="lista" id="lista"></ol>
+  </div>
+</main>
+<dialog id="folhaIa" aria-label="Levar para a minha IA"><div class="folha">
+  <header><h2>Levar para a minha IA</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+  <div class="corpo" id="corpoIa"></div>
+</div></dialog>
+<div class="recado" id="recado" role="status" hidden></div>
+<footer class="pe"><div class="largura">
+  <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>
+  <p><a href="sobre.html">Como funciona</a><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
+</div></footer>
+<noscript><p class="largura">Esta página precisa de JavaScript ligado.</p></noscript>
+<script type="module" src="pasta.js"></script>
+</body>
+</html>

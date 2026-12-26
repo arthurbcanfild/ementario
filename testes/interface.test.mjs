@@ -2,12 +2,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs"; import path from "node:path";
-import { empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, desfecho, botoesTribunais, ondeProcurou } from "../site/pecas.js";
-import { sugerir, temaDaPesquisa, filtrarTemas } from "../site/sugestoes.js";
+import { empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, aceitosEm, tarjaDe, teseDaEmenta, listaTribunais, nomeDaEscolha, ondeProcurou } from "../site/pecas.js";
+import { sugerir, temaDaPesquisa, tesesDaPesquisa, corrigir, assuntoDeTrabalho, filtrarTemas } from "../site/sugestoes.js";
+import { interpretar } from "../site/nucleo/busca.js";
 import { porTribunal, quemComparar, quadroTribunais } from "../site/comparar.js";
 import { prepararAssuntos, assuntosDoTrecho, temasDoTrecho } from "../site/trecho.js";
 import { separarTopicos, ehTitulo, citacoesDoTexto, esconderDados } from "../site/peca.js";
-import { perguntaMinuta } from "../site/formatar.js";
+import { perguntaMinuta, tribunalDoNumero } from "../site/formatar.js";
 
 const semHtml = (h) => h.replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, x) => String.fromCharCode(x));
 
@@ -15,7 +16,7 @@ test("pilhas: a soma das folhas acompanha o ano, e nenhum ano com acórdão fica
   const { vale, pilhas } = empilhar({ 2023: { negou: 1 }, 2024: { negou: 900, aceitou: 100 }, 2025: { negou: 250, aceitou: 250 } });
   assert.ok(vale * 14 >= 1000); assert.ok(pilhas[2024].length <= 14); assert.equal(pilhas[2023].length, 1);
   assert.equal(pilhas[2025].filter((x) => x === "negou").length, Math.round(pilhas[2025].length / 2));
-  assert.deepEqual(empilhar({ 2024: { negou: 2, aceitou: 1 } }), { vale: 1, pilhas: { 2024: ["negou", "negou", "aceitou"] } });
+  assert.deepEqual(empilhar({ 2024: { negou: 2, aceitou: 1 } }), { vale: 1, pilhas: { 2024: ["aceitou", "negou", "negou"] } });
 });
 
 test("ementa inteira: só ganha quebras, sem perder nem trocar letra", () => {
@@ -50,10 +51,41 @@ test("filtro de temas: por outro nome do assunto, plural, área e sem achar nada
   assert.deepEqual(f({}), ["a", "b", "c"]); assert.deepEqual(f({ texto: "Bagatelas" }), ["c"]); assert.deepEqual(f({ texto: "art. 155" }), ["c"]);
   assert.deepEqual(f({ texto: "família" }), ["a", "b"]); assert.deepEqual(f({ texto: "divorcio" }), ["a"]);
 });
-test("cartão do tema: diz o que foi negado e de quem era o pedido, sem percentual de amostra pequena", () => {
-  const t = { total: 1000, placar: { negou: 800, aceitou: 200 }, nomes: { reu: "Banco" }, quem: { autor: { total: 12, negou: 6 }, reu: { total: 300, negou: 150 } } };
-  assert.equal(semHtml(desfecho(t)), "1.000 acórdãos, 80% negaram o recurso ou pedido.Pedidos negados: Banco 50% de 300.");
-  assert.equal(semHtml(desfecho({ total: 2, placar: { aceitou: 2 } })), "2 acórdãos.");
+test("quantos foram aceitos: com poucos casos, a conta no lugar do percentual", () => {
+  assert.equal(aceitosEm({ negou: 74, aceitou: 20, em_parte: 6 }), "26% dos recursos ou pedidos aceitos, no todo ou em parte");
+  assert.equal(aceitosEm({ negou: 9, aceitou: 3 }), "3 de 12 aceitos, no todo ou em parte"); assert.match(aceitosEm({ negou: 40 }), /^Nenhum dos recursos ou pedidos aceito,/); assert.equal(aceitosEm({}), "");
+});
+test("tarja: diz de quem é o recurso só quando a ementa deixa claro", () => {
+  const d = (resultado, processo, ementa, materia = "Civil") => ({ resultado, processo, ementa, materia });
+  assert.equal(tarjaDe(d("negou", "Apelação 1", "APELAÇÃO CÍVEL. RECURSO DA RÉ. DANO MORAL.")), "Negou o recurso da ré");
+  assert.equal(tarjaDe(d("nao_conheceu", "Apelação 1", "APELAÇÃO CÍVEL. RECURSO DA RÉ.")), "Não conheceu do recurso da ré");
+  assert.equal(tarjaDe(d("negou", "Apelação 1", "APELAÇÃO CÍVEL. DANO MORAL.")), "Negou");
+  assert.equal(tarjaDe({ resultado: "negou", processo: "HC 1" }, "da defesa"), "Negou o pedido da defesa"); assert.equal(tarjaDe({ resultado: "aceitou", processo: "RHC 1" }, "da defesa"), "Aceitou o recurso da defesa");
+  assert.equal(tarjaDe({ resultado: "outro", processo: "REsp 1" }, "da ré"), "Outro desfecho");
+});
+test("tese da ementa: mostra o item que fala do assunto, sem o número nem o que vem depois", () => {
+  const t = 'APELAÇÃO. Tese de julgamento: "1. A posse exige prova do tempo e da intenção de dono. 2. O usucapião não corre contra bem público, nem com posse longa." Dispositivos relevantes citados: CC, art. 1.238.';
+  const i = t.indexOf("usucapião"), [a, b] = teseDaEmenta(t, [[i, i + 9]]); assert.equal(t.slice(a, b), "O usucapião não corre contra bem público, nem com posse longa.");
+  const [c, d] = teseDaEmenta(t, []); assert.match(t.slice(c, d), /^A posse exige/);
+  assert.equal(teseDaEmenta(t, [[0, 8]]), null); assert.equal(teseDaEmenta("EMENTA SEM TESE.", []), null);
+});
+test("frase do dia a dia: aponta o tema quando cobre o que foi escrito, e se cala na dúvida", () => {
+  const T = [...TEMAS, { slug: "v", titulo: "Voo atrasado ou cancelado", pergunta: "Atraso dá indenização?", pesquisa: "atraso de voo", busca: "companhia aérea", area: "Consumidor" }, { slug: "e", titulo: "Falta de energia elétrica", pergunta: "Dá indenização?", pesquisa: "energia elétrica", area: "Consumidor" }, { slug: "i", titulo: "ICMS na conta", pergunta: "Paga?", pesquisa: "ICMS", area: "Tributário" }];
+  assert.equal(temaDaPesquisa("meu voo atrasou quero indenização", T)?.slug, "v");
+  assert.equal(temaDaPesquisa("ICMS energia elétrica", T), null); assert.equal(temaDaPesquisa("vizinho barulho", T), null);
+});
+test("tese fixada: só a que fala de tudo o que foi pesquisado, e não em pesquisa vaga", () => {
+  const L = ["É obrigatória a cobertura de cirurgia plástica após cirurgia bariátrica pelo plano de saúde.", "O plano de saúde pode cobrar coparticipação.", "O plano de saúde não pode limitar internação."].map((texto, i) => ({ nome: `Tese ${i}`, texto })), f = (q) => tesesDaPesquisa(interpretar(q).grupos, L).map((x) => x.nome);
+  assert.deepEqual(f("plano de saúde cirurgia bariátrica"), ["Tese 0"]); assert.deepEqual(f("plano de saúde"), []); assert.deepEqual(f("cirurgia"), []);
+});
+test("escrita errada: sugere a palavra parecida, e nada quando não há", () => {
+  const c = new Map([["compartilhada", 90], ["usucapião", 50], ["negativa", 10]]);
+  assert.equal(corrigir("compartilada", c), "compartilhada"); assert.equal(corrigir("usocapiao", c), "usucapião"); assert.equal(corrigir("xilofone", c), ""); assert.equal(corrigir("123456", c), "");
+});
+test("assunto de trabalho e tribunal pelo número do processo", () => {
+  assert.ok(assuntoDeTrabalho("horas extras") && assuntoDeTrabalho("demissão por justa causa")); assert.ok(!assuntoDeTrabalho("guarda compartilhada"));
+  const S = ["STF", "STJ", "TJSC", "TST", "TRF2"], n = (r) => "0000000002021" + r + "0001";
+  assert.deepEqual([n("824"), n("502"), n("402"), n("826")].map((x) => tribunalDoNumero(x, S)), ["TJSC", "TST", "TRF2", ""]); assert.equal(tribunalDoNumero("2160810", S), null);
 });
 
 test("trecho colado: acha os assuntos escritos nele, sem repetir a mesma ideia, e aponta o tema pronto", () => {
@@ -106,11 +138,10 @@ test("filtro dos temas em que os tribunais diferem", () => {
   const T = [["a", "igual"], ["b", "parte"], ["c", "diferente"], ["d", null]].map(([slug, relacao]) => ({ slug, relacao, titulo: slug, pergunta: "", area: "x" }));
   assert.deepEqual(filtrarTemas(T, { dif: true }).map((t) => t.slug), ["b", "c"]); assert.equal(filtrarTemas(T, {}).length, 4);
 });
-test("escolha de tribunais: os que não abrem sozinhos ficam guardados, menos os do link", () => {
-  const T = [{ sigla: "STJ" }, { sigla: "TJSC" }], M = [...T, { sigla: "TJSP", padrao: false }, { sigla: "TJRS", padrao: false }];
-  assert.equal(semHtml(botoesTribunais(T)), "TodosSTJTJSC"); assert.equal(botoesTribunais([T[0]]), "");
-  assert.ok(semHtml(botoesTribunais(M)).endsWith("Mais 2 tribunais")); assert.equal(botoesTribunais(M).split("<label hidden>").length, 3);
-  assert.ok(semHtml(botoesTribunais(M, ["TJSP"])).endsWith("Mais 1 tribunal")); assert.equal(botoesTribunais(M, ["TJSP"]).split("<label hidden>").length, 2);
+test("escolha de tribunais: sem escolha, valem os que abrem sozinhos", () => {
+  const M = [{ sigla: "STF" }, { sigla: "STJ" }, { sigla: "TJSC" }, { sigla: "TST", padrao: false }, { sigla: "TRF6", padrao: false }], marcados = (h) => [...h.matchAll(/value="(\w+)" checked/g)].map((m) => m[1]);
+  assert.deepEqual(marcados(listaTribunais(M)), ["STF", "STJ", "TJSC"]); assert.deepEqual(marcados(listaTribunais(M, ["TST"])), ["TST"]);
+  assert.equal(nomeDaEscolha(M), "STF, STJ e TJSC"); assert.equal(nomeDaEscolha(M, ["TST"]), "TST"); assert.equal(nomeDaEscolha(M, M.map((t) => t.sigla)), "Todos os tribunais"); assert.equal(nomeDaEscolha(M, ["STF", "STJ", "TJSC", "TST"]), "STF, STJ e mais 2");
 });
 test("diz onde procurou quando há tribunal de fora e ninguém escolheu", () => {
   const T = [{ sigla: "STF" }, { sigla: "STJ" }, { sigla: "TJSC" }, { sigla: "TST", padrao: false }, { sigla: "TRF2", padrao: false }];
@@ -165,10 +196,18 @@ test("minuta para a IA: numera os acórdãos de todos os tópicos e avisa sobre 
 
 test("cada página avisa o navegador de todos os módulos que usa, para carregar de uma vez", () => {
   const usados = (f, vistos = new Set()) => { for (const [, m] of fs.readFileSync(`site/${f}`, "utf8").matchAll(/from "(\.\/[^"]+)"/g)) { const g = path.posix.join(path.posix.dirname(f), m); if (!vistos.has(g)) { vistos.add(g); usados(g, vistos); } } return vistos; };
-  for (const p of ["index", "tema", "entendimentos"]) {
+  for (const p of ["index", "tema", "entendimentos", "pasta"]) {
     const html = fs.readFileSync(`site/${p}.html`, "utf8"), raiz = /<script type="module" src="([^"]+)"/.exec(html)[1];
     assert.deepEqual([...html.matchAll(/rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]).sort(), [...usados(raiz)].sort(), p);
   }
+});
+
+test("minha pasta: guarda sem repetir, tira e não quebra com dado estragado", async () => {
+  const m = new Map(); globalThis.localStorage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; globalThis.document ??= { querySelectorAll: () => [] }; globalThis.addEventListener ??= () => {};
+  const P = await import("../site/guardados.js"), d = (uid) => ({ uid, processo: "REsp 1", ementa: "EMENTA.", tribunal: "STJ", outro: "fica de fora" });
+  P.guardar(d("a")); P.guardar(d("b")); P.guardar(d("a")); assert.deepEqual(P.lerPasta().map((x) => x.uid), ["b", "a"]); assert.ok(!("outro" in P.lerPasta()[0]) && P.naPasta("a"));
+  P.tirar("b"); assert.equal(P.lerPasta().length, 1); m.set([...m.keys()][0], "{estragado"); assert.deepEqual(P.lerPasta(), []);
+  globalThis.localStorage.setItem = () => { throw Error("cheio"); }; assert.equal(P.guardar(d("c")), false); delete globalThis.document;
 });
 
 test("cartão do link: cada tema tem endereço, título e pergunta próprios, sem deixar o HTML quebrar", async () => {
@@ -185,4 +224,34 @@ test("acórdão sem página direta: o botão leva à pesquisa do tribunal e avis
   assert.equal(soEmenta({ link: "https://busca.tjsc.jus.br/jurisprudencia/html.do?q=&id=1&categoria=acordao" }), false);
   assert.equal(soEmenta({ link: "https://jurisprudencia.stf.jus.br/pages/search/sjur1/false" }), false);
   assert.equal(soEmenta({ link: "https://jurisdf.tjdft.jus.br/", processo: "Apelação Cível em segredo de justiça" }), true);
+});
+
+test("referência ABNT: ordem da norma, turma entre parênteses, câmara depois da ementa e corte com [...]", async () => {
+  const { referenciaAbnt, referenciasAbnt, orgaoAbnt } = await import("../site/formatar.js"), { CORTE } = await import("../site/config.js"), hoje = new Date(2026, 11, 1);
+  const d = { tribunal: "STJ", processo: "AgInt nos EDcl no AREsp 2017566", relator: "Francisco Falcão", orgao: "Segunda Turma", julgado: "2023-03-06", link: "https://exemplo", ementa: "PROCESSUAL CIVIL. AGRAVO INTERNO. PRAZO. 1. Texto da tese." };
+  assert.equal(referenciaAbnt(d, hoje), "BRASIL. Superior Tribunal de Justiça (2. Turma). Agravo Interno nos Embargos de Declaração no Agravo em Recurso Especial 2.017.566. PROCESSUAL CIVIL. AGRAVO INTERNO. PRAZO. [...] Relator: Min. Francisco Falcão, julgado em 6 mar. 2023. Disponível em: https://exemplo. Acesso em: 1 dez. 2026.");
+  const s = referenciaAbnt({ ...d, tribunal: "TJSC", processo: "Apelação 5000000-00.2024.8.24.0001", orgao: "3ª Câmara de Direito Civil", soPublicacao: true, ementa: "APELAÇÃO CÍVEL." }, hoje);
+  assert.ok(s.startsWith("SANTA CATARINA. Tribunal de Justiça de Santa Catarina. Apelação 5000000-00.2024.8.24.0001. APELAÇÃO CÍVEL. 3. Câmara de Direito Civil. Relator: Des. Francisco Falcão, publicado em 6 mar. 2023."), s);
+  assert.ok(referenciaAbnt({ ...d, tribunal: "TRF2", processo: "Apelação Cível 1", orgao: "5ª Turma Especializada" }, hoje).startsWith("BRASIL. Tribunal Regional Federal (2. Região, 5. Turma Especializada). Apelação Cível 1."));
+  assert.ok(referenciaAbnt({ ...d, tribunal: "STF", processo: "RE 1542482 RG", relator: "Ministro Presidente", orgao: "Tribunal Pleno" }, hoje).includes("(Tribunal Pleno). Recurso Extraordinário 1542482 RG. ")); assert.ok(referenciaAbnt({ ...d, relator: "Ministro Presidente" }, hoje).includes("Relator: Ministro Presidente,"));
+  const longa = referenciaAbnt({ ...d, ementa: "PALAVRA ".repeat(80) + ". 1. Tese." }, hoje); assert.ok(longa.length < 700 && longa.includes("PALAVRA [...] Relator"));
+  assert.deepEqual(["Décima Primeira Câmara", "Décima Câmara", "06º Núcleo Civil", "Órgão Julgador: Oitava Câmara", "Órgão Especial", "Corte Especial"].map(orgaoAbnt), ["11. Câmara", "10. Câmara", "6. Núcleo Civil", "8. Câmara", "Órgão Especial", "Corte Especial"]);
+  assert.deepEqual(referenciasAbnt([d, { ...d, processo: "AREsp 1" }], hoje).split("\n\n").map((x) => /Agravo Interno/.test(x)), [false, true]);
+  for (const t of Object.keys(JSON.parse(fs.readFileSync("indexador/tribunais.json")))) assert.ok(CORTE[t], `${t} sem nome para a ABNT em site/config.js`);
+});
+
+test("acompanhar assunto: só conta o que entrou depois, soma o que não foi visto e não mexe em dado estragado", async () => {
+  const m = new Map(); globalThis.localStorage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
+  const A = await import("../site/acompanhar.js"), e = { q: "Guarda ", t: [], filtros: { materia: ["Civil"] } }, um = () => A.lerAcompanhados()[0];
+  assert.equal(A.acompanhar(e, ["STJ"], ["3aax", "3aax", "2zzy"], "b1", "3a0"), "ok"); assert.deepEqual(um().agora, ["3aax", "3aax"]); // antes do período, fica de fora
+  assert.ok(A.acompanhado({ q: "guarda", t: [], filtros: { materia: ["Civil"] }, ordem: "recentes" })); assert.ok(!A.acompanhado({ ...e, filtros: {} }));
+  const id = um().id, passa = (l, b) => A.atualizar(id, (a) => A.conferir(a, l, b, "3a0"));
+  passa(["3aax", "3aax"], "b2"); assert.deepEqual([um().novos, um().visto, um().base], [0, true, "b2"]);
+  passa(["3aax", "3aax", "3aax", "3abz"], "b3"); assert.deepEqual([um().novos, um().visto], [2, false]); // dois acórdãos iguais no mesmo dia contam um a um
+  passa(["3aax", "3aax", "3aax", "3abz", "3acw"], "b4"); assert.equal(um().novos, 3); // não abriu: continua somando
+  A.atualizar(id, (a) => ({ ...a, visto: true })); passa(["3aax", "3aax", "3aax", "3abz", "3acw", "3adk"], "b5"); assert.equal(um().novos, 1);
+  A.largar(id); assert.equal(A.lerAcompanhados().length, 0);
+  A.acompanhar(e, ["STJ"], Array.from({ length: 2500 }, (_, i) => `3${"abcdefghij"[i % 10]}0${i}`), "b", "3a0"); assert.ok(um().agora.length <= 2000 && um().agora.every((x) => x.slice(0, 3) >= um().desde)); assert.equal(A.quantosNovos(um().antes, um().agora), 0);
+  for (let i = 0; i < 9; i++) A.acompanhar({ q: `x${i}` }, ["STJ"], [], "b"); assert.equal(A.acompanhar({ q: "outro" }, ["STJ"], [], "b"), "cheio");
+  m.set([...m.keys()][0], "{"); assert.deepEqual(A.lerAcompanhados(), []); delete globalThis.localStorage;
 });

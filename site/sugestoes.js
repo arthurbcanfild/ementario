@@ -1,5 +1,6 @@
 // Sugestões enquanto a pessoa digita: temas prontos e expressões jurídicas conhecidas. Tudo no navegador, nada é enviado.
-import { semAcento, VAZIAS } from "./nucleo/texto.js";
+import { semAcento, radical, tokens, VAZIAS } from "./nucleo/texto.js";
+import { FALA } from "./nucleo/busca.js";
 import { GRUPOS } from "./nucleo/sinonimos.js";
 import { esc, num } from "./formatar.js";
 
@@ -15,7 +16,7 @@ export function sugerir(texto, temas) {
     termos: TERMOS.filter(([, alvo]) => casa(ps, alvo)).map(([t]) => t).filter((t) => semAcento(t) !== semAcento(texto.trim())).sort((a, b) => a.length - b.length).slice(0, 4),
   };
 }
-// Filtro da página de Entendimentos: por área e pelo que a pessoa digita. Acha pelo título, pela pergunta, pelos recortes e por outros nomes do assunto.
+// Filtro da página de Temas: por área e pelo que a pessoa digita. Acha pelo título, pela pergunta, pelos recortes e por outros nomes do assunto.
 export function filtrarTemas(temas, { texto = "", dif = false } = {}) {
   const ps = palavras(texto).filter((x) => !VAZIAS.has(x)).map((x) => (x.length > 4 ? x.replace(/s$/, "") : x));
   return temas.filter((t) => (!dif || ["parte", "diferente"].includes(t.relacao)) && (!ps.length || casa(ps, palavras(`${t.titulo} ${t.pergunta} ${t.pesquisa ?? ""} ${t.area} ${t.busca ?? ""}`))));
@@ -25,8 +26,52 @@ export const temaDaPesquisa = (q, temas) => {
   const ps = palavras(q).filter((x) => !VAZIAS.has(x)).map((x) => x.slice(0, 7)); if (ps.join("").length < 5) return null;
   const l = temas.filter((t) => casa(ps, palavras(`${t.titulo} ${t.pesquisa ?? ""}`)));
   if (ps.length === 1) return l.length === 1 ? l[0] : null;
-  return l.find((t) => casa(ps, palavras(t.titulo))) ?? l[0] ?? null;
+  return l.find((t) => casa(ps, palavras(t.titulo))) ?? (l.length > 2 ? null : l[0] ?? temaDaFrase(q, temas)); // "dano moral" está em muitos temas: não aponta nenhum
 };
+// "meu voo atrasou, quero indenização": frase do dia a dia, com palavras a mais. A palavra rara no conjunto dos temas pesa mais
+// que a comum, e só vale o tema que cobre a maior parte da frase, com ao menos duas palavras e folga sobre o segundo.
+// Se a palavra que ficou de fora dá nome a outro tema ("ICMS energia elétrica"), não serve.
+const raiz = (x) => x.slice(0, 5);
+function temaDaFrase(q, temas) {
+  const ps = [...new Set(palavras(q).filter((x) => x.length > 2 && !VAZIAS.has(x) && !FALA.has(radical(x))).map(raiz))]; if (ps.length < 2) return null;
+  const alvos = temas.map((t) => [new Set(palavras(`${t.titulo} ${t.pesquisa ?? ""}`).map(raiz)), new Set(palavras(`${t.pergunta} ${t.busca ?? ""}`).map(raiz))]);
+  const peso = new Map(ps.map((p) => [p, Math.log(1 + temas.length / (1 + alvos.filter(([a, b]) => a.has(p) || b.has(p)).length))])), tudo = ps.reduce((s, p) => s + peso.get(p), 0);
+  const notas = temas.map((t, i) => { const [a, b] = alvos[i], achou = ps.filter((p) => a.has(p) || b.has(p)); return { t, n: achou.length, titulo: achou.some((p) => a.has(p)), fora: ps.some((p) => !achou.includes(p) && alvos.some(([x]) => x.has(p))), nota: achou.reduce((s, p) => s + peso.get(p) * (a.has(p) ? 1 : 0.8), 0) / tudo }; })
+    .filter((x) => x.n > 1 && x.titulo && !x.fora).sort((x, y) => y.nota - x.nota);
+  return notas[0]?.nota >= 0.6 && notas[0].nota - (notas[1]?.nota ?? 0) >= 0.08 ? notas[0].t : null;
+}
+
+// Súmula ou tese já fixada que fala de tudo o que foi pesquisado, contando os sinônimos. Pesquisa vaga serve a muitas: aí não mostra nenhuma.
+export function tesesDaPesquisa(grupos, teses) {
+  const gs = grupos.filter((g) => !g.citacao); if (gs.length !== grupos.length || !gs.length || new Set(gs.flatMap((g) => g.alts[0].ts)).size < 2) return [];
+  const l = teses.filter((x) => { const ts = new Set((x.ts ??= tokens(x.texto).map((k) => k.t))); return gs.every((g) => g.alts.some((a) => a.ts.every((t) => ts.has(t)))); });
+  return l.length <= 2 ? l : [];
+}
+
+// Palavra que não existe na base: procura uma parecida entre as dos assuntos conhecidos. Uma letra de diferença, ou duas nas palavras longas.
+export function corrigir(palavra, conhecidas) {
+  const p = semAcento(palavra), max = p.length > 7 ? 2 : 1; if (p.length < 4 || /\d/.test(p)) return "";
+  let melhor = "", nota = 99;
+  for (const [c, n] of conhecidas) { const s = semAcento(c); if (Math.abs(s.length - p.length) > max || s === p) continue; const d = distancia(p, s, max); if (d <= max && d - Math.min(n, 1e6) / 1e7 < nota) { nota = d - Math.min(n, 1e6) / 1e7; melhor = c; } }
+  return melhor;
+}
+function distancia(a, b, max) { // letras trocadas, a mais, a menos ou invertidas
+  let ante = [], linha = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const nova = [i]; for (let j = 1; j <= b.length; j++) { nova[j] = Math.min(linha[j] + 1, nova[j - 1] + 1, linha[j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) nova[j] = Math.min(nova[j], ante[j - 2] + 1); }
+    if (Math.min(...nova) > max) return 99; ante = linha; linha = nova;
+  }
+  return linha[b.length];
+}
+// lista de assuntos ([texto, vezes]) e termos jurídicos -> palavras com o número de vezes
+export function palavrasConhecidas(assuntos) {
+  const m = new Map(); for (const [t, n] of [...assuntos, ...TERMOS.map(([t]) => [t, 1])]) for (const p of t.toLowerCase().split(/[^\p{L}]+/u)) if (p.length > 3) m.set(p, (m.get(p) ?? 0) + n);
+  return m;
+}
+
+// Assunto da Justiça do Trabalho: quem julga é o TST, que não abre sozinho na pesquisa.
+const TRABALHO = /\b(?:horas? extras?|clt|demissao|demitid[oa]s?|reclama(?:nte|da|cao trabalhista)|verbas? rescisori\w*|vinculo (?:de emprego|empregaticio)|justa causa|aviso previo|adicional (?:de insalubridade|noturno|de periculosidade)|insalubridade|intervalo intrajornada|jornada de trabalho|equiparacao salarial|acumulo de funcao|terceirizacao|rescisao indireta|estabilidade (?:da )?gestante|banco de horas|13o? salario|assedio moral no trabalho|empregad[oa]s?|empregador\w*)\b/;
+export const assuntoDeTrabalho = (q) => TRABALHO.test(semAcento(q).replace(/\s+/g, " "));
 
 export function ligarSugestoes(campo, caixa, temas, pesquisar) {
   let opcoes = [], n = -1;

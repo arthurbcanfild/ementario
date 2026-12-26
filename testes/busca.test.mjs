@@ -106,7 +106,7 @@ test("destaque marca o trecho certo", () => {
 test("citação, placar e pergunta para IA", async () => {
   const { docs, total, placar } = await busca("guarda compartilhada", { tribunais: ["STJ"] });
   assert.equal(citacao(docs[0]), "(STJ, REsp 1.000.000, Rel. Min. Nancy Andrighi, Terceira Turma, julgado em 01/03/2026, publicado em 01/03/2026)");
-  assert.equal(frasePlacar(84, { negou: 61, aceitou: 19, em_parte: 4 }).partes.join(", "), "61 negaram o recurso ou pedido, 4 aceitaram em parte, 19 aceitaram");
+  assert.equal(frasePlacar(84, { negou: 61, aceitou: 19, em_parte: 4 }).partes.join(", "), "19 aceitaram, 4 aceitaram em parte, 61 negaram o recurso ou pedido");
   const p = perguntaIa("guarda", "", docs, total, placar);
   for (const x of ["A FAVOR", "CONTRA", "SOMENTE", "proibido citar", "[1]", "https://exemplo"]) assert.ok(p.includes(x), x);
   assert.equal(esc('<a b="1">'), "&#60;a b=&#34;1&#34;&#62;");
@@ -176,6 +176,27 @@ test("tribunal que não abre sozinho só entra na pesquisa quando escolhido", as
   assert.deepEqual((await d.buscar("previdenciário", { tribunais: ["TJXX"] })).facetas.tribunal, { TJXX: 3 });
 });
 
+test("assunto acompanhado: as marcas não mudam ao montar de novo, e o acórdão que entrou sobe para o começo", async () => {
+  const { marcaDoDia } = await import("../site/nucleo/busca.js"), mais = path.join(pasta, "mais.sqlite"), sai = path.join(pasta, "ind6"); fs.copyFileSync(arq, mais);
+  const antes = (await b.buscar("previdenciário", { tribunais: ["STJ"] })).marcas(marcaDoDia("2015-01-01")); assert.equal(antes.length, 3);
+  const x = new DatabaseSync(mais); x.prepare("INSERT INTO acordaos VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)").run("STJ-novo", "STJnovo", "STJ", "REsp 9", "REsp", "Terceira Turma", "Nancy Andrighi", "2022-02-01", "2022-02-01", "OUTRO. 1. Texto longo que fala uma vez só de tema previdenciário no meio.", "", "Civil", "negou", "https://exemplo", "teste"); x.close();
+  execFileSync("node", ["--no-warnings", "indexador/montar.mjs", mais, sai, "STJ"]);
+  const r = await new Buscador(fonteLocal(sai)).buscar("previdenciário", { tribunais: ["STJ"] }); assert.notEqual((await r.pagina(0, 1))[0].uid, "STJ-novo");
+  assert.equal(r.novosNaFrente(marcaDoDia("2022-02-02"), antes), 0); assert.equal(r.novosNaFrente(marcaDoDia("2015-01-01"), antes), 1);
+  assert.deepEqual((await r.pagina(0, 9)).map((d) => [d.uid === "STJ-novo", !!d.novo]), [[true, true], [false, false], [false, false], [false, false]]);
+});
+test("índice guardado no aparelho: a segunda visita não baixa de novo, e versão nova tira a antiga", async () => {
+  const { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), vistos = [], g = new Map(), abs = (k) => k.url ?? new URL(k, location.href).href;
+  globalThis.location = { href: "http://site/" };
+  globalThis.caches = { open: async () => ({ match: async (k) => g.get(abs(k))?.clone(), put: async (k, r) => { g.set(abs(k), r); }, keys: async () => [...g.keys()].map((url) => ({ url })), delete: async (k) => g.delete(abs(k)) }) };
+  const s = http.createServer((q, r) => { vistos.push(q.url); r.end('{"a":1}'); }); await new Promise((k) => s.listen(0, "127.0.0.1", k));
+  try { const url = `http://127.0.0.1:${s.address().port}/`, f = fonteWeb(url), espera = () => new Promise((k) => setTimeout(k, 20));
+    await f.json("STJ/indice.json?v=1"); await espera(); assert.deepEqual(await f.json("STJ/indice.json?v=1"), { a: 1 }); assert.equal(vistos.length, 1);
+    await f.ler("STJ/colunas.bin?v=1"); await f.json("STJ/indice.json?v=2"); await espera(); assert.deepEqual([...g.keys()].map((k) => k.replace(url, "")).sort(), ["STJ/colunas.bin?v=1", "STJ/indice.json?v=2"]);
+    await f.json("cobertura.json"); await espera(); assert.equal(g.size, 2); await f.esquecer("STJ/?v=2"); assert.equal(g.size, 0);
+  } finally { s.closeAllConnections(); s.close(); delete globalThis.caches; delete globalThis.location; }
+});
+
 test("juntar soma as partes de um tribunal, aqui e em outro repositório", async () => {
   const { juntar } = await import("../indexador/partes.mjs");
   const t = juntar("TJSC", [{ id: "TJSC", n: 3, de: "2021-01-05", ate: "2025-10-08", atualizado: "2026-12-26", anos: { 2021: 1, 2025: 2 } }, { id: "TJSC-novo", n: 2, de: "2025-10-09", ate: "2026-12-18", atualizado: "2026-12-20", anos: { 2025: 1, 2026: 1 }, onde: "https://x/" }]);
@@ -187,4 +208,11 @@ test("nome do órgão todo em maiúsculas fica legível", async () => {
   const { nomeDoOrgao } = await import("../indexador/partes.mjs");
   assert.deepEqual(["8ª TURMA ESPECIALIZADA", "1a. SEÇÃO ESPECIALIZADA", "CÂMARA DE DIREITO CIVIL", "2ª Turma - PREV/SERV"].map(nomeDoOrgao),
     ["8ª Turma Especializada", "1ª Seção Especializada", "Câmara de Direito Civil", "2ª Turma - PREV/SERV"]);
+});
+
+test("número do processo: acha com pontos, sem pontos, entre aspas, no meio da frase e com a UF no fim", async () => {
+  const { numeroDoProcesso, interpretar } = await import("../site/nucleo/busca.js"), n = "50159156120218240054";
+  for (const q of ["5015915-61.2021.8.24.0054", n, "processo nº 5015915-61.2021.8.24.0054 guarda"]) assert.equal(numeroDoProcesso(q), n, q);
+  assert.equal(numeroDoProcesso("art. 5º da Lei 11.343/2006"), "");
+  const g = (q) => JSON.stringify(interpretar(q).grupos.map((x) => x.alts)); assert.equal(g("5015915-61.2021.8.24.0054"), g(n)); assert.equal(g("REsp 2.160.810/SP"), g("REsp 2.160.810"));
 });

@@ -1,7 +1,7 @@
 // A ementa do TST julga vários assuntos em sequência, cada um com título em caixa alta e conclusão própria
 // ("INTERVALO INTRAJORNADA. ... Recurso de revista conhecido e provido."). Aqui se separa o que é do assunto do tema.
 import { semAcento } from "../site/nucleo/texto.js";
-import { quemCivel } from "./quem.mjs";
+import { quemCivel } from "../site/nucleo/quem.js";
 
 const TITULO = /(?:^|(?<=[.\s–\-—:;)]))[^a-zà-ú]{14,}/g, letras = (s) => (s.match(/\p{L}/gu) ?? []).length;
 // divisões do modelo de ementa do CNJ: não abrem outro assunto

@@ -10,9 +10,14 @@
 <link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
+<script type="module" async src="base.js"></script>
+<link rel="modulepreload" href="base.js">
 <link rel="modulepreload" href="nucleo/busca.js">
 <link rel="modulepreload" href="nucleo/texto.js">
 <link rel="modulepreload" href="nucleo/sinonimos.js">
+<link rel="modulepreload" href="nucleo/quem.js">
+<link rel="modulepreload" href="guardados.js">
+<link rel="modulepreload" href="acompanhar.js">
 <link rel="modulepreload" href="fonte_web.js">
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="formatar.js">
@@ -25,35 +30,29 @@
 </head>
 <body>
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-nc)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" aria-current="page">Pesquisa</a><a href="entendimentos.html">Entendimentos</a><a href="cobertura.html">Cobertura</a><a href="sobre.html">Como funciona</a></nav></div>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio" aria-current="page">Pesquisa</a><a href="entendimentos.html">Temas</a><a href="pasta.html">Minha pasta <span data-pasta hidden></span></a></nav></div>
   <div class="capa"><div class="largura">
     <h1>O que os tribunais decidiram sobre isso?</h1>
     <form id="busca" role="search" action="./">
-      <div class="caixa"><input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Assunto da pesquisa" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" placeholder="Ex.: guarda compartilhada"><button>Buscar</button><div id="sugestoes" class="sugestoes" role="listbox" aria-label="Sugestões" hidden></div></div>
-      <fieldset class="tribunais" id="tribunais" hidden><legend>Tribunais</legend></fieldset>
+      <div class="caixa"><input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Assunto ou número do processo" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" placeholder="Assunto ou processo"><button aria-label="Buscar"><span>Buscar</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.200"/></svg></button><div id="sugestoes" class="sugestoes" role="listbox" aria-label="Sugestões" hidden></div></div>
+      <details class="escolha" id="onde" hidden><summary><span class="so-leitor">Onde pesquisar: </span><span id="ondeTexto"></span></summary><div class="escolha-caixa"><b>Onde pesquisar</b><div id="tribunais" role="group" aria-label="Tribunais"></div><button class="botao cheio" type="button" id="ondePronto">Pronto</button></div></details>
     </form>
-    <p class="exemplos" id="exemplos"></p>
-    <button class="abrir-trecho" id="abrirTrecho" type="button">Colar minha minuta ou um trecho</button>
+    <button class="abrir-trecho" id="abrirTrecho" type="button">Colar minha minuta</button>
   </div></div>
 </header>
 <main class="largura">
   <div id="aviso" class="aviso" hidden></div>
   <div id="carregando" class="carregando" hidden role="status"><p>Procurando nos acórdãos…</p><div class="brilho"></div></div>
-  <div class="pesquisa">
-    <div class="lado"><section id="placar" class="placar" hidden aria-live="polite"></section><div id="filtrosLado"></div></div>
-    <div class="centro">
-      <div class="acoes" id="acoes" hidden>
-        <button class="botao cheio" id="ia" type="button">Analisar com a minha IA</button>
-        <button class="botao" id="abrirFiltros" type="button">Filtrar</button>
-        <select id="ordem" aria-label="Ordenar"><option value="relevancia">Mais relevantes</option><option value="recentes">Mais recentes</option></select>
-      </div>
-      <div class="ativos" id="ativos"></div>
-      <div id="temaPronto"></div>
-      <ol class="lista" id="lista"></ol>
-      <button class="botao" id="mais" type="button" hidden>Mostrar mais</button>
-    </div>
+  <div class="resultados">
+    <div class="linha-total" id="acoes" hidden><h2 id="total" aria-live="polite"></h2><div class="atalhos"><button class="botao" id="acompanhar" type="button" aria-pressed="false" hidden>Acompanhar</button><button class="botao" id="abrirFiltros" type="button">Filtrar<span class="so-largo">&nbsp;e ordenar</span></button></div></div>
+    <div class="ativos" id="ativos"></div>
+    <details id="placar" class="placar" hidden></details>
+    <div id="temaPronto"></div>
+    <ol class="lista" id="lista"></ol>
+    <div class="linha-botoes fim-lista"><button class="botao" id="mais" type="button" hidden>Mostrar mais</button><button class="botao texto" id="ia" type="button" hidden>Levar para a minha IA</button></div>
   </div>
   <section id="minuta" class="minuta" hidden></section>
+  <section id="acompanhados" class="acompanhados" hidden></section>
   <section id="inicio"></section>
 </main>
 <dialog id="filtros" aria-label="Filtros"><div class="folha">
@@ -61,8 +60,8 @@
   <div class="corpo" id="corpoFiltros"></div>
   <footer><button class="botao leve" type="button" id="limpar">Limpar filtros</button><button class="botao cheio" type="button" id="aplicar">Ver resultados</button></footer>
 </div></dialog>
-<dialog id="folhaIa" aria-label="Analisar com a minha IA"><div class="folha">
-  <header><h2>Analisar com a minha IA</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+<dialog id="folhaIa" aria-label="Levar para a minha IA"><div class="folha">
+  <header><h2>Levar para a minha IA</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
   <div class="corpo" id="corpoIa"></div>
 </div></dialog>
 <dialog id="folhaTrecho" aria-label="Pesquisar pela minuta ou por um trecho"><div class="folha">
@@ -77,8 +76,8 @@
 </div></dialog>
 <div class="recado" id="recado" role="status" hidden></div>
 <footer class="pe"><div class="largura">
-  <p>As ementas vêm de bases públicas dos tribunais. A base pode não ter todos os julgados: confira sempre no site oficial antes de citar.</p>
-  <p><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
+  <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>
+  <p><a href="sobre.html">Como funciona</a><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
 </div></footer>
 <noscript><p class="largura">A pesquisa roda no seu navegador e precisa de JavaScript ligado.</p></noscript>
 <script type="module" src="app.js"></script>

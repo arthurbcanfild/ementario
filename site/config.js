@@ -1,13 +1,22 @@
 // Ajustes do site. `contato` aparece na página de remoção: preencher antes de publicar. `endereco` é o do site no ar, usado nos links de compartilhar.
-// `estado`: o tribunal estadual que aparece ao lado do STJ nos Entendimentos.
+// `estado`: o tribunal estadual que aparece ao lado do STJ nos Temas.
 export const CONFIG = { nome: "Ementário", endereco: "https://arthurbcanfild.github.io/projeto-jurisprudencia/", dados: "dados/", estado: "TJSC", contato: "deckbox27@gmail.com" };
 // Os demais estaduais ficam em "Ver outros estados" e fora das somas: juntar vários daria uma média que não vale para nenhum.
 export const outroEstado = (sigla) => sigla.startsWith("TJ") && sigla !== CONFIG.estado;
+// Nome curto de cada tribunal, na escolha de onde pesquisar.
+export const LUGAR = { STF: "Supremo", STJ: "Superior", TST: "Trabalho", TJSC: "Santa Catarina", TJDFT: "Distrito Federal", TJPR: "Paraná", TJBA: "Bahia", TRF2: "Rio de Janeiro e Espírito Santo", TRF4: "Paraná, Santa Catarina e Rio Grande do Sul", TRF6: "Minas Gerais" };
+// Jurisdição e nome oficial, como a ABNT pede na referência. A região dos federais vai entre parênteses.
+const FEDERAL = (r) => ["BRASIL", "Tribunal Regional Federal", `${r}. Região`];
+export const CORTE = { STF: ["BRASIL", "Supremo Tribunal Federal"], STJ: ["BRASIL", "Superior Tribunal de Justiça"], TST: ["BRASIL", "Tribunal Superior do Trabalho"],
+  TJSC: ["SANTA CATARINA", "Tribunal de Justiça de Santa Catarina"], TJDFT: ["DISTRITO FEDERAL", "Tribunal de Justiça do Distrito Federal e dos Territórios"], TJPR: ["PARANÁ", "Tribunal de Justiça do Paraná"], TJBA: ["BAHIA", "Tribunal de Justiça da Bahia"],
+  TRF2: FEDERAL(2), TRF4: FEDERAL(4), TRF6: FEDERAL(6) };
+// Azul para o que foi aceito, escuro para o que foi negado, cinza para o resto. Sem vermelho nem verde: negar um recurso não é ruim nem bom.
+// `dono`: como a tarja fica quando a ementa diz de quem é o recurso ("Negou o recurso da ré").
 export const RESULTADOS = {
-  negou: { nome: "Negou", placar: ["negou o recurso ou pedido", "negaram o recurso ou pedido"], cor: "var(--r-negou)", texto: "#fff" },
-  nao_conheceu: { nome: "Não conheceu", placar: ["nem analisou o mérito (não conheceu)", "nem analisaram o mérito (não conheceram)"], cor: "var(--r-nc)", texto: "var(--tinta)" },
-  em_parte: { nome: "Aceitou em parte", placar: ["aceitou em parte", "aceitaram em parte"], cor: "var(--r-parte)", texto: "var(--tinta)" },
-  aceitou: { nome: "Aceitou", placar: ["aceitou", "aceitaram"], cor: "var(--r-aceitou)", texto: "#fff" },
+  aceitou: { nome: "Aceitou", dono: "Aceitou o", placar: ["aceitou", "aceitaram"], cor: "var(--r-aceitou)", texto: "#fff" },
+  em_parte: { nome: "Aceitou em parte", dono: "Aceitou em parte o", placar: ["aceitou em parte", "aceitaram em parte"], cor: "var(--r-parte)", texto: "var(--tinta)" },
+  negou: { nome: "Negou", dono: "Negou o", placar: ["negou o recurso ou pedido", "negaram o recurso ou pedido"], cor: "var(--r-negou)", texto: "#fff" },
+  nao_conheceu: { nome: "Não conheceu", dono: "Não conheceu do", placar: ["nem analisou o mérito (não conheceu)", "nem analisaram o mérito (não conheceram)"], cor: "var(--r-nc)", texto: "var(--tinta)" },
   outro: { nome: "Outro desfecho", placar: ["teve outro desfecho", "tiveram outro desfecho"], cor: "var(--r-outro)", texto: "var(--tinta)" },
   nao_identificado: { nome: "Não identificado", placar: ["não teve o resultado identificado", "não tiveram o resultado identificado"], cor: "var(--r-ni)", texto: "var(--tinta)" },
 };

@@ -1,5 +1,6 @@
 // Funções puras de texto (testadas em testes/).
-import { RESULTADOS } from "./config.js";
+import { RESULTADOS, CORTE } from "./config.js";
+import { fimDoTitulo } from "./nucleo/texto.js";
 export const num = (n) => n.toLocaleString("pt-BR");
 export const dataBr = (d) => (d ? d.split("-").reverse().join("/") : "");
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -14,17 +15,48 @@ export function citacao(d) {
   return `(${partes.join(", ")})`;
 }
 
+// Referência pela ABNT NBR 6023:2025 (7.11.3 e 7.11.4): JURISDIÇÃO. Tribunal (turma). Tipo e número. Ementa. Câmara. Relator, julgado em. Disponível em. Acesso em.
+const MES = "jan. fev. mar. abr. maio jun. jul. ago. set. out. nov. dez.".split(" "), dataAbnt = (d) => { const [a, m, dia] = d.split("-").map(Number); return `${dia} ${MES[m - 1]} ${a}`; };
+const ORDEM = "primeir segund terceir quart quint sext sétim oitav non".split(" ");
+// "Terceira Turma" e "3ª Turma" viram "3. Turma"
+export function orgaoAbnt(o) {
+  o = o.trim().replace(/^Órgão Julgador:\s*/i, "");
+  const n = /^0*(\d+)[ªº°.]?\s+(.+)$/.exec(o); if (n) return `${n[1]}. ${n[2]}`;
+  const m = /^(?:(Décim|Vigésim)[ao]\s+)?(?:(Primeir|Segund|Terceir|Quart|Quint|Sext|Sétim|Oitav|Non)[ao]\s+)?(.+)$/i.exec(o), dez = m?.[1] ? (/^d/i.test(m[1]) ? 10 : 20) : 0, x = dez + (m?.[2] ? ORDEM.indexOf(m[2].toLowerCase()) + 1 : 0);
+  return x ? `${x}. ${m[3]}` : o;
+}
+// Siglas do STF e do STJ por extenso. A que não está aqui fica como o tribunal escreve.
+const TIPOS = { AgInt: "Agravo Interno", AgRg: "Agravo Regimental", EDcl: "Embargos de Declaração", EDv: "Embargos de Divergência", EREsp: "Embargos de Divergência em Recurso Especial", EAREsp: "Embargos de Divergência em Agravo em Recurso Especial",
+  REsp: "Recurso Especial", AREsp: "Agravo em Recurso Especial", RHC: "Recurso em Habeas Corpus", HC: "Habeas Corpus", RMS: "Recurso em Mandado de Segurança", MS: "Mandado de Segurança", CC: "Conflito de Competência", Rcl: "Reclamação", AR: "Ação Rescisória",
+  RE: "Recurso Extraordinário", ARE: "Recurso Extraordinário com Agravo", ADI: "Ação Direta de Inconstitucionalidade", ADC: "Ação Declaratória de Constitucionalidade", ADPF: "Arguição de Descumprimento de Preceito Fundamental" };
+const tipoAbnt = (p) => { const m = /^([A-Za-z]+(?: n[oa]s? [A-Za-z]+)*)( \d.*)$/.exec(p); return m ? m[1].split(/( n[oa]s? )/).map((x) => (Object.hasOwn(TIPOS, x) ? TIPOS[x] : x)).join("") + m[2] : p; };
+export function referenciaAbnt(d, hoje = new Date()) {
+  const [lugar, corte, regiao] = CORTE[d.tribunal] ?? ["BRASIL", d.tribunal], orgao = orgaoAbnt(d.orgao ?? ""), turma = /\b(?:Turma|Seção|Pleno|Corte Especial)\b/.test(orgao);
+  const entre = [regiao, turma && orgao].filter(Boolean).join(", "), inteira = d.ementa.replace(/^\s*ementa\s*[:.–-]*\s*/i, "").trim();
+  // só a abertura da ementa; o corte aparece como a norma manda, com [...]
+  let ementa = inteira.slice(0, fimDoTitulo(inteira)).trim();
+  if (ementa.length > 350) { const ponto = ementa.lastIndexOf(". ", 350); ementa = ementa.slice(0, ponto > 80 ? ponto + 1 : ementa.lastIndexOf(" ", 350)).trim(); }
+  else if (ementa.length < inteira.length && !/[.!?]$/.test(ementa)) ementa = ementa.replace(/\s+\S*$/, "");
+  ementa = ementa.length < inteira.length ? `${ementa.replace(/[\s,;:–-]+$/, "")} [...]` : ementa;
+  const titulo = /^(?:Ministr|Desembargador)/i.test(d.relator ?? "") ? "" : (RELATOR[d.tribunal] ?? "").replace(/^Rel\.\s*/, ""), hojeIso = `${hoje.getFullYear()}-${hoje.getMonth() + 1}-${hoje.getDate()}`;
+  return [`${lugar}. ${corte}${entre ? ` (${entre})` : ""}`, tipoAbnt(processoBr(d.processo)), ementa, !turma && orgao, `Relator: ${titulo ? titulo + " " : ""}${d.relator}, ${d.soPublicacao ? "publicado" : "julgado"} em ${dataAbnt(d.julgado)}`, `Disponível em: ${d.link}`, `Acesso em: ${dataAbnt(hojeIso)}`]
+    .filter(Boolean).map((x) => (/[.\]]$/.test(x) ? x : x + ".")).join(" ");
+}
+// Lista de referências: em ordem alfabética, com uma linha em branco entre elas
+export const referenciasAbnt = (docs, hoje) => docs.map((d) => referenciaAbnt(d, hoje)).sort((a, b) => a.localeCompare(b, "pt-BR")).join("\n\n");
+
 export function frasePlacar(total, placar) {
   const p = Object.keys(RESULTADOS).filter((k) => placar[k]).map((k) => `${num(placar[k])} ${RESULTADOS[k].placar[placar[k] === 1 ? 0 : 1]}`);
   return { total: `${num(total)} ${total === 1 ? "acórdão" : "acórdãos"}`, partes: p };
 }
 
 export function perguntaIa(consulta, filtros, docs, total, placar) {
-  const f = frasePlacar(total, placar);
+  // sem placar: são os acórdãos da pasta da pessoa, que não vêm de uma pesquisa só
+  const f = placar && frasePlacar(total, placar);
   return `Você vai me ajudar a analisar jurisprudência brasileira.
 
-ASSUNTO PESQUISADO: ${consulta}${filtros ? `\nFILTROS USADOS: ${filtros}` : ""}
-PLACAR DA PESQUISA: ${f.total}: ${f.partes.join("; ")}. O placar conta o resultado do recurso, não quem ganhou a causa, e a base pode não ter todos os julgados.
+${f ? `ASSUNTO PESQUISADO: ${consulta}${filtros ? `\nFILTROS USADOS: ${filtros}` : ""}
+PLACAR DA PESQUISA: ${f.total}: ${f.partes.join("; ")}. O placar conta o resultado do recurso, não quem ganhou a causa, e a base pode não ter todos os julgados.` : `MATERIAL: ${docs.length} acórdãos que eu separei. Descubra pelas ementas qual é o assunto.`}
 
 REGRAS
 1. Use SOMENTE os ${docs.length} acórdãos listados abaixo. É proibido citar, mencionar ou inventar qualquer julgado, súmula ou tema que não apareça nesta lista.
@@ -90,3 +122,11 @@ Ementa: ${d.ementa}`).join("\n")}`; }).join("\n")}
 export const soEmenta = (d) => /\/jurisprudencia\/$/.test(d.link) || emSegredo(d);
 // O tribunal marca o processo como segredo de justiça: o coletor já deixa o número e o link de fora.
 export const emSegredo = (d) => (d.processo ?? "").endsWith(" em segredo de justiça");
+
+// O número único do processo traz o ramo e o tribunal: 5015915-61.2021.8.24.0054 é da Justiça estadual (8), em Santa Catarina (24).
+// Devolve a sigla, "" se o tribunal não está na base, ou null no número antigo, que não diz.
+export function tribunalDoNumero(n, siglas) {
+  if (n.length !== 20) return null;
+  const ramo = n[13], tr = n.slice(14, 16), sigla = ramo === "5" ? "TST" : ramo === "4" ? `TRF${+tr}` : { "05": "TJBA", "07": "TJDFT", 16: "TJPR", 24: "TJSC" }[ramo === "8" ? tr : ""];
+  return siglas.includes(sigla) ? sigla : "";
+}
