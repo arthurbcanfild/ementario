@@ -1,4 +1,5 @@
 // Temas prontos, por área. A área aberta e o filtro ficam no endereço, para o "voltar" do navegador não perder nada.
+import { fonteWeb } from "./fonte_web.js";
 import { $, areaComTemas, temasPorArea } from "./pecas.js";
 import { filtrarTemas, difere } from "./sugestoes.js";
 import { emOrdem } from "./comparar.js";
@@ -25,7 +26,7 @@ function desenhar() {
 }
 
 try {
-  ({ temas } = await (await fetch(CONFIG.dados + "entendimentos/indice.json", { cache: "no-cache" })).json());
+  ({ temas } = await fonteWeb(CONFIG.dados).json("entendimentos/indice.json", true));
   if (!temas.some((t) => t.area === est.area)) est.area = "";
   $("f").value = est.texto;
   $("filtro").hidden = $("quantos").hidden = false;

@@ -1,4 +1,5 @@
 // Página de um tema: lê um arquivo pronto (dados/entendimentos/<tema>.json), sem baixar o índice da pesquisa.
+import { fonteWeb } from "./fonte_web.js";
 import { CONFIG, RESULTADOS } from "./config.js";
 import { resumoDoTema, citasDe, escRS } from "./resumo.js";
 import { num, dataBr, esc, assuntos, processoBr, frasePlacar } from "./formatar.js";
@@ -183,9 +184,9 @@ function marcarParte() {
 }
 
 try {
-  const r = await fetch(`${CONFIG.dados}entendimentos/${slug}.json`, { cache: "no-cache" });
-  if (!slug || r.status === 404) throw Object.assign(new Error("tema"), { semTema: true });
-  T = await r.json(); porId = new Map(T.docs.map((d) => [d.uid, d]));
+  T = slug ? await fonteWeb(CONFIG.dados).json(`entendimentos/${slug}.json`, true).catch((e) => { throw e.status === 404 ? Object.assign(new Error("tema"), { semTema: true }) : e; }) : null;
+  if (!T) throw Object.assign(new Error("tema"), { semTema: true });
+  porId = new Map(T.docs.map((d) => [d.uid, d]));
   // o link pode trazer os tribunais; sem isso, vale o estado escolhido antes ou o padrão
   const doLink = emOrdem(T.dim.tribunal.filter((s) => (p0.get("comparar") ?? "").split("-").includes(s))); est.comparar = doLink.length ? doLink : padraoDe(T.dim.tribunal, lerEstado());
   document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("assuntos").textContent = `Assuntos: ${assuntos(T.assuntos)}.`; $("compartilhar").hidden = false;

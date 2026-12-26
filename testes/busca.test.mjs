@@ -159,10 +159,10 @@ test("pedido parado: pede de novo, e vale o primeiro que responder", async () =>
 });
 test("pedido só lento não é jogado fora, e erro repetido chega a quem pediu", async () => {
   const { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), vistos = [];
-  const s = http.createServer((q, r) => { vistos.push(q.url); if (q.url.startsWith("/falta")) { r.writeHead(500); r.end(); } else if (vistos.length === 1) setTimeout(() => { r.writeHead(206); r.end("abc"); }, 150); }); // só o primeiro responde
+  const s = http.createServer((q, r) => { vistos.push(q.url); if (decodeURIComponent(q.url).startsWith("/falta")) { r.writeHead(500); r.end(); } else if (vistos.length === 1) setTimeout(() => { r.writeHead(206); r.end("abc"); }, 150); }); // só o primeiro responde
   await new Promise((k) => s.listen(0, "127.0.0.1", k)); const f = fonteWeb(`http://127.0.0.1:${s.address().port}/`, 60);
   try {
-    assert.equal(new TextDecoder().decode(await f.ler("x.bin", 0, 3)), "abc"); assert.deepEqual(vistos, ["/x.bin?p=0-3", "/x.bin?p=0-3&r=1"]);
+    assert.equal(new TextDecoder().decode(await f.ler("x.bin", 0, 3)), "abc"); assert.deepEqual(vistos, ["/x.bin?p=0-3", "/x%2Ebin?p=0-3"]);
     vistos.length = 0; await assert.rejects(f.json("falta.json"), /HTTP 500/); assert.equal(vistos.length, 3);
   } finally { s.closeAllConnections(); s.close(); }
 });
@@ -171,13 +171,20 @@ test("resposta que para no meio: pede de novo; a que vem devagar é esperada; e 
   const { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), vistos = [];
   const s = http.createServer((q, r) => { vistos.push(q.url); r.writeHead(206); r.write("a");
     if (q.url.startsWith("/devagar")) { let i = 0; const t = setInterval(() => { r.write("b"); if (++i === 6) { clearInterval(t); r.end(); } }, 30); }
-    else if (q.url.startsWith("/meio") && q.url.includes("r=1")) r.end("bc"); }); // o resto começa e nunca termina
+    else if (q.url.startsWith("/meio%2E")) r.end("bc"); }); // o resto começa e nunca termina
   await new Promise((k) => s.listen(0, "127.0.0.1", k)); const f = fonteWeb(`http://127.0.0.1:${s.address().port}/`, 80), txt = async (n) => new TextDecoder().decode(await f.ler(n, 0, 9));
   try {
     assert.equal(await txt("meio.bin"), "abc"); assert.equal(vistos.length, 2);
     vistos.length = 0; assert.equal(await txt("devagar.bin"), "abbbbbb"); assert.equal(vistos.length, 1);
     vistos.length = 0; await assert.rejects(txt("nunca.bin"), /não respondeu/); assert.equal(vistos.length, 3);
   } finally { s.closeAllConnections(); s.close(); }
+});
+test("arquivo preso na hospedagem: pede com o endereço escrito de outro jeito, que leva ao mesmo arquivo; e o que não existe falha na hora", async () => {
+  const { fonteWeb, outraEscrita } = await import("../site/fonte_web.js"), http = await import("node:http"), vistos = [];
+  for (const u of ["https://a.b/c-1/texto-1.bin?v=1&p=2.5-3", "dados/cobertura.json", "x.bin", "/d/sem-ponto?q=a.b"]) { const l = [0, 1, 2].map((v) => outraEscrita(u, v)); assert.equal(l[0], u); for (const x of l) assert.equal(decodeURIComponent(x), u); assert.notEqual(l[2], u); if (/\.[a-z]+(\?|$)/.test(u.split("?")[0])) assert.equal(new Set(l).size, 3); assert.equal(new URL(l[2], "https://z.z/").href.includes("%"), true); }
+  const s = http.createServer((q, r) => { vistos.push(q.url); if (q.url.startsWith("/nada")) { r.writeHead(404); return r.end(); } if (q.url.split("?")[0] === "/dados/t-1.bin") return; r.writeHead(206); r.end("abc"); }); await new Promise((k) => s.listen(0, "127.0.0.1", k));
+  try { const f = fonteWeb(`http://127.0.0.1:${s.address().port}/dados/`, 40); assert.equal(new TextDecoder().decode(await f.ler("t-1.bin?v=1", 0, 3)), "abc"); assert.deepEqual(vistos, ["/dados/t-1.bin?v=1&p=0-3", "/dados/t-1%2Ebin?v=1&p=0-3"]);
+    vistos.length = 0; await assert.rejects(fonteWeb(`http://127.0.0.1:${s.address().port}/nada/`, 40).json("x.json"), (e) => e.status === 404); assert.equal(vistos.length, 1); } finally { s.closeAllConnections(); s.close(); }
 });
 test("um pedaço parado não segura os outros do mesmo arquivo", async () => {
   const { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), vistos = [];
