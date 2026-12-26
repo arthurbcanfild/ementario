@@ -5,12 +5,14 @@ julgamento: `julgado` fica vazio e as semanas são as da publicação.
 O campo "ementa" traz também o cabeçalho, com os nomes das partes. O cabeçalho sai, e os nomes de pessoas que
 estavam nele são apagados do resto do texto.
 
-Um pedido por vez, com pausa: o site corta a conexão quando recebe pedidos juntos. Cada semana é conferida com o total que ele informa.
+Poucos pedidos ao mesmo tempo, com pausa: em 26/12/2026 o site respondeu em 2 s com um ou com cinco, e cortou uma conexão em 90 pedidos
+com sete. `FILAS` escolhe quantos (padrão: 3). Cada semana é conferida com o total que ele informa.
 
 Uso: python3 coleta/tjba.py --ano 2026 [--horas 5] [--semana AAAA-MM-DD] [--base arquivo]
 """
 import hashlib
 import json
+import os
 import re
 import sys
 import time
@@ -250,4 +252,4 @@ def converter(r):
 
 
 if __name__ == "__main__":
-    sys.exit(coletor.rodar("TJBA", ler_semana, converter, marca="tjba-2", por_ano=True))
+    sys.exit(coletor.rodar("TJBA", ler_semana, converter, marca="tjba-2", por_ano=True, filas=int(os.environ.get("FILAS") or 3)))
