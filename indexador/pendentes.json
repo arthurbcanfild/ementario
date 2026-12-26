@@ -1,9 +1,9 @@
 [
  {"sigla": "STF", "motivo": "O site do tribunal recusa o nosso coletor. As teses e súmulas vinculantes já aparecem em Entendimentos, pelo Banco Nacional de Precedentes do CNJ; os acórdãos, não."},
- {"sigla": "TRF4 (Justiça Federal do Sul)", "motivo": "Coleta em andamento, só com os processos vindos de Santa Catarina."},
+ {"sigla": "TRF4 (Justiça Federal do Sul)", "motivo": "Coleta em andamento."},
  {"sigla": "Outros TRFs, TNU e juizados federais", "motivo": "O portal de dados abertos do CJF não respondeu ao nosso coletor em 26/12/2026. Novas tentativas serão feitas."},
  {"sigla": "TJSC depois de outubro de 2025", "motivo": "A nova pesquisa do tribunal usa captcha. Já entram as decisões que ele publica no Informativo da Jurisprudência Catarinense, todo mês; as demais, não."},
- {"sigla": "TST", "motivo": "O arquivo robots.txt do site pede que robôs não acessem a pesquisa. Respeitamos."},
+ {"sigla": "TST", "motivo": "Coleta em andamento."},
  {"sigla": "TJDFT, TJBA, TJPR, TJSP", "motivo": "A pesquisa pública respondeu nos testes. Ficaram para depois, para caber na hospedagem gratuita."},
  {"sigla": "TJMG, TJGO, TJSE, TJAP, TJMA", "motivo": "A pesquisa pública exige captcha."},
  {"sigla": "TJRS, TJPE, TJMS, TJAC, TJAL, TJAM, TJPI, TJES, TJPB, TJRN, TJRO, TJMT", "motivo": "O site recusou a conexão do nosso coletor."},

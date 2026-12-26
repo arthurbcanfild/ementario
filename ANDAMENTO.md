@@ -19,7 +19,7 @@ Atualizado em 26/12/2026.
 - **TJSC, portal antigo, completo:** 444.159 acórdãos das câmaras, de 22/11/2022 a 08/10/2025. Comparados 15 com a fonte oficial: 15 iguais.
 
 ## Em andamento
-- **Decisões novas do TJSC (`coleta/informativos_tjsc.py`):** o tribunal publica todo mês, em PDF aberto, o Informativo da Jurisprudência Catarinense, com cerca de 50 decisões e a ementa inteira. As edições 155 a 170 deram 477 acórdãos que a base não tinha, o mais recente de 27/11/2026. É a seleção do próprio tribunal, não tudo o que ele julga. Ficam de fora turmas recursais, decisões que não são acórdão e assuntos que correm em segredo (família, infância, crimes sexuais). Entra no site com a próxima aprovação e depois toda segunda, sozinho.
+- **Decisões novas do TJSC (`coleta/informativos_tjsc.py`):** o tribunal publica todo mês, em PDF aberto, o Informativo da Jurisprudência Catarinense, com cerca de 50 decisões e a ementa inteira. As edições 155 a 170 deram 477 acórdãos que a base não tinha, o mais recente de 27/11/2026. É a seleção do próprio tribunal, não tudo o que ele julga. Ficam de fora turmas recursais e decisões que não são acórdão; família, infância e crimes sexuais entram, com os nomes escondidos. Entra no site com a próxima aprovação e depois toda segunda, sozinho.
 - **Nomes de partes:** regra corrigida. A antiga às vezes escondia, junto com o nome, um pedaço da frase em ementas em maiúsculas; os acórdãos afetados são relidos no portal (`coleta/reler_tjsc.py`). Na amostra de 90, achou os 90 e corrigiu 16.
 - **"Quem recorreu" nos temas:** a conta deduzia quem recorreu só quando o recurso era negado, e isso aumentava o percentual de negados. No tráfico privilegiado a defesa aparecia com 87%; nos acórdãos em que a ementa diz quem recorreu, são 75%. A dedução saiu.
 - **Revisão visual de 26/12/2026:** a lista de Entendimentos virou a mesma gaveta de pastas do início (no celular, de cerca de 25 telas para menos de 3), com caixa de pesquisa e filtro dos temas em que STJ e TJSC diferem. Na página do tema, "Decisões dos dois lados" abre ao toque no celular e a barra marca a parte que está na tela. Cobertura mais enxuta.
@@ -131,15 +131,22 @@ Testes feitos em 26/12/2026.
 
 | Tribunal | Situação |
 |---|---|
-| TRF4, processos de Santa Catarina | Em coleta na nuvem desde 26/12/2026 (`coleta/trf4.py`). A pesquisa é aberta, sem captcha nem `robots.txt`, com ementa completa e link oficial. Estimativa: 115 mil acórdãos, de 5 a 14 horas. Paraná e Rio Grande do Sul ficam de fora: o tribunal inteiro passa de 1 GB. |
-| Outros TRFs, TNU, juizados | O portal de dados abertos do CJF derruba a conexão, daqui e do GitHub Actions. Nova tentativa hoje, mesmo resultado. |
-| STF | O site recusa o acesso (403). As teses e súmulas vinculantes vêm do Banco Nacional de Precedentes, do CNJ; os links para o site do STF não puderam ser abertos daqui. |
-| TJSC depois de 08/10/2025 | Entram só as decisões do informativo mensal. A pesquisa nova mostra captcha até em navegador comum aberto na nuvem. Consulta manual, no computador de uma pessoa, funciona, mas não serve para baixar a base. Alternativa a testar: a API pública do Diário de Justiça Eletrônico Nacional (`comunicaapi.pje.jus.br`), que recusa acesso de fora do Brasil. A nuvem do GitHub e esta ficam fora; precisaria de um computador no Brasil. Aberta no Brasil em 25/12/2026, para o dia 12/11/2025: a busca por "ementa" achou 159 publicações do TJSC, e a frase que fecha os acórdãos ("notas de julgamento") só 4. A primeira de cada busca era um despacho que citava acórdãos, não um acórdão. Pelo que vimos nesse dia, o Diário não parece servir para montar a base; não é prova definitiva. |
-| TST | O `robots.txt` pede que robôs não acessem a pesquisa. São cerca de 743 mil acórdãos no período. |
+| TRF4 | Em coleta desde 26/12/2026 (`coleta/trf4.py`), inteiro (Santa Catarina, Paraná e Rio Grande do Sul): cerca de 160 mil acórdãos por ano, uma base por ano (`TRF4-2026`). A pesquisa é aberta, sem captcha nem `robots.txt`, com ementa completa e link oficial. |
+| TJSC depois de 08/10/2025 | Em coleta desde 26/12/2026 (`coleta/tjsc_novo.py`). A pesquisa nova respondeu sem captcha: 210.999 acórdãos de 09/10/2025 em diante, com ementa, decisão e link oficial. Ela não marca processo em segredo; família e crimes sexuais entram, com os nomes escondidos, por decisão do dono do projeto. |
+| TST | Em coleta (`coleta/tst.py`), inteiro: 742.636 acórdãos em cinco anos, uma base por ano (`TST-2026`). O `robots.txt` do site pede que robôs não entrem; a coleta foi decidida pelo dono do projeto. |
+| TRF2 | Em coleta (`coleta/trf2.py`), inteiro: 338.210 acórdãos (Rio de Janeiro 296.615, Espírito Santo 41.595). Mesma pesquisa do TRF4. |
+| TRF6 (Minas Gerais) | Em coleta (`coleta/trf6.py`): 126.299, quase tudo de 2025 em diante. Mesma pesquisa do TRF4. |
+| TRF3 | A página abre pelo trawl, mas a pesquisa devolveu zero resultado para qualquer busca em 26/12/2026. Tentar de novo. |
+| TRF1, TRF5, TNU | O portal do CJF e o do TRF5 derrubam a conexão da nuvem antes de abrir a página. O trawl não resolve isso. |
+| TRTs | A pesquisa nacional (Falcão, do CSJT) abre e traz a ementa, mas só entrega 10 por página e não mostra mais de 10 mil por busca. Falta achar o filtro de data. |
+| TJTO | Abre, com ementa completa: 267.832 acórdãos no total, sem recorte de cinco anos. O filtro de data ainda não funcionou. |
+| TJPA | A página abre, mas a consulta de acórdãos devolveu erro do próprio site em todas as tentativas. |
+| TJRJ | A página abre e usa reCAPTCHA. Contagem não feita. |
+| TJCE | O endereço da pesquisa leva ao portal geral do e-SAJ. Falta achar o endereço novo. |
+| TJRR | A página abre. Contagem não feita. |
 | TJDFT, TJBA, TJPR, TJSP | Respondem. Adiados para caber em 1 GB. Só o TJDFT tem cerca de 540 mil. |
 | TJMG, TJGO, TJSE, TJAP, TJMA | Captcha. |
 | TJRS, TJPE, TJMS, TJAC, TJAL, TJAM, TJPI, TJES, TJPB, TJRN, TJRO, TJMT | Recusam a conexão a partir da nuvem. |
-| TJCE, TJPA, TJRJ, TJRR, TJTO, TRTs | Em avaliação. |
 
 ## Limites conhecidos
 - Até maio de 2026 o STJ publicava só uma seleção de acórdãos nos dados abertos; de junho em diante publica muito mais. O salto em 2026 não significa mais julgamentos.

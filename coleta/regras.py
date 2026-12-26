@@ -445,15 +445,15 @@ def _esconder_livres(t):
     achados = set()
 
     def troca(m):
-        nome, antes = so_o_nome(m[2]), t[max(0, m.start() - 90):m.end(1)]
+        nome, antes = so_o_nome(m[2]), m.string[max(0, m.start() - 90):m.end(1)]
         p = [x for x in sem_acento(nome).lower().split() if x not in ("da", "de", "do", "das", "dos")]
         if len(p) < 2 or p[0] in _LIVRE_COMECO or not (p[0] in _PRENOMES or p[-1] in _SOBRENOMES or p[0] not in _COMUNS and len(set(p[1:]) & _SOBRENOMES)):
             return m[0]
-        if p[:2] == ["marco", "legal"] or _NAO_NOME.search(nome) or _LUGAR.search(nome) or sem_acento(nome).lower() in _JULGADORES or _LIVRE_EMPRESA.match(t[m.start(2) + len(nome):]):
+        if p[:2] == ["marco", "legal"] or _NAO_NOME.search(nome) or _LUGAR.search(nome) or sem_acento(nome).lower() in _JULGADORES or _LIVRE_EMPRESA.match(m.string[m.start(2) + len(nome):]):
             return m[0]
         if m[1] in ("da ", "de ", "do ", "das ", "dos ") and _LIVRE_MEIO.search(antes):  # "Hélio do Valle Pereira": é o meio de um nome
             return m[0]
-        caso = m[1] == "caso " and _LIVRE_CASO.search(t[m.end():m.end() + 80])
+        caso = m[1] == "caso " and _LIVRE_CASO.search(m.string[m.end():m.end() + 80])
         if not caso and not antes.endswith("[nome omitido] e ") and _LIVRE_ANTES.search(antes):
             return m[0]
         achados.add(nome)
