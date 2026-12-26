@@ -40,6 +40,9 @@ def _um(linha):
 def main(arquivo):
     con = base.abrir(arquivo)
     con.execute("CREATE TABLE IF NOT EXISTS feito(nome TEXT PRIMARY KEY, versao TEXT)")
+    for r in [r for (r,) in con.execute("SELECT DISTINCT relator FROM acordaos WHERE tribunal='TJSC'") if r.isupper()]:
+        con.execute("UPDATE acordaos SET relator=? WHERE relator=?", (tjsc.nome_relator(r), r))
+    con.commit()
     marca = "{}#{}#{}".format(versao(), *con.execute("SELECT count(*), max(rowid) FROM acordaos").fetchone())
     if con.execute("SELECT versao FROM feito WHERE nome='regras'").fetchone() == (marca,):
         print("nada a fazer")

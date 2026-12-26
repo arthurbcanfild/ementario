@@ -79,6 +79,12 @@ def _titulo(s):
                     for i, x in enumerate(p))
 
 
+def nome_relator(s):
+    """"LUIZ DE BORBA" e "Luiz de Borba" são a mesma pessoa no filtro."""
+    s = regras.juntar(s)
+    return _titulo(s) if s.isupper() else s
+
+
 def competencia(orgao):
     o = regras.sem_acento(orgao).lower()
     if "criminal" in o:
@@ -105,7 +111,7 @@ def converter(bloco):
     if len(ementa) < 30 or not quando or not numero:
         return None, "sem dados"
     julgado = f"{quando[3]}-{MESES[quando[1]]:02d}-{quando[2]}"
-    classe, orgao, relator = _titulo(_campo(bloco, "Classe")), _campo(bloco, r"Org.o Julgador"), _campo(bloco, "Relator")
+    classe, orgao, relator = _titulo(_campo(bloco, "Classe")), _campo(bloco, r"Org.o Julgador"), nome_relator(_campo(bloco, "Relator"))
     regras.registrar_julgadores([relator])
     processo = f"{classe} {numero[0]}"
     return dict(uid="TJSC-" + ident[1], chave=base.chave("TJSC", processo, julgado, ementa), tribunal="TJSC", processo=processo,

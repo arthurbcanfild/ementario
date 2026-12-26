@@ -7,6 +7,7 @@ import io
 
 import regras as R
 import regras_tj as J
+import tjsc
 from leitor_json import objetos
 
 R.registrar_julgadores(["Marco Aurélio Bellizze"])
@@ -129,6 +130,12 @@ class Leitor(unittest.TestCase):
         b = '[ {"a": "ção }{"},\r\n{"a": 2}\r\n} ]'.encode()
         for bloco in (1, 7, 1000):
             self.assertEqual([o["a"] for o in objetos(io.BytesIO(b), bloco)], ["ção }{", 2])
+
+
+class Relator(unittest.TestCase):
+    def test_maiusculas(self):
+        self.assertEqual(tjsc.nome_relator("JORGE LUIZ  DE BORBA"), "Jorge Luiz de Borba")
+        self.assertEqual(tjsc.nome_relator("Silvio Franco"), "Silvio Franco")
 
 
 if __name__ == "__main__":
