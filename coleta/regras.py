@@ -10,7 +10,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 22  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
+ESCONDE = 23  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -875,7 +875,7 @@ _USUARIO = re.compile(r"(?<![\w.%+-])[\w.%+-]*[A-Za-z0-9]@[\w-]+(?:\.\w+)+|(?<![
 
 
 # a alcunha, com ou sem aspas, e o resto do sobrenome com apóstrofo: vulgo “Fulaninho da 12”, alcunha Fulano, "[nome omitido]’Anna"
-_ALCUNHA = re.compile(r"(?i:(?<![\wÀ-ÿ])((?:vulgo|alcunhas?|apelidos?|apelidad[oa]s?)(?: (?:de|por|como|era|é|seria))?,?:? ))(?:([\"“'‘])(?!\[)[^\"”'’\n]{2,40}([\"”'’])|(?!\[)[A-ZÀ-Ý][\wÀ-ÿ]+(?: (?:d[aeo]s? )?[A-ZÀ-Ý][\wÀ-ÿ]+)*)")
+_ALCUNHA = re.compile(r"(?i:(?<![\wÀ-ÿ])((?:vulgo|alcunhas?|apelidos?|apelidad[oa]s?)(?: (?:de|por|como|era|é|seria))?,?:? ))(?:([\"“'‘])(?!\[)[^\"”'’\n]{1,40}([\"”'’])|(?!\[|(?:D[AEO]S?|QUE|OU|E|N[AO]S?|COM|POR|AOS?|EM|PARA|SER|N[ÃA]O|É)\b)[A-ZÀ-Ý][\wÀ-ÿ]+(?: (?:d[aeo]s? )?[A-ZÀ-Ý][\wÀ-ÿ]+)*)")
 _APOSTROFO = re.compile(r"\[nome omitido\]['’´`][A-ZÀ-Ý][A-Za-zÀ-ÿ]+")
 
 
@@ -969,7 +969,7 @@ def esconder_em_segredo(t, marca="[nome omitido]"):
 
 _DEPOIS_DE_ALCUNHA = re.compile(r"(?i)(?<![\wÀ-ÿ])(?:vulgo|alcunhas?|apelidos?|apelidad[oa]s?)(?: (?:de|por|como|era|é|seria))?,?:? $")
 
-_P_FICA = re.compile(r"[/–-] ?[A-Z]{2}\b|^\W*(?:Santo|Santa|S[ãa]o|San|Avenida|Av\.|Rua|Travessa|Viaduto|Morro|Pra[çc]a|Borracharia|Fazenda|Povoado|Loteamento|Conjunto|Residencial|Edif[íi]cio|Est[áa]dio|Aeroporto|Terminal|Esta[çc][ãa]o|Monte|regi[ãa]o)\b|^\([A-ZÀ-Ý]{3,}, ")
+_P_FICA = re.compile(r"^\W*(?:MINA?|Mina?)[.ª]* |(?i:cannabis|sativa)|[/–-] ?[A-Z]{2}\b|^\W*(?:Santo|Santa|S[ãa]o|San|Avenida|Av\.|Rua|Travessa|Viaduto|Morro|Pra[çc]a|Borracharia|Fazenda|Povoado|Loteamento|Conjunto|Residencial|Edif[íi]cio|Est[áa]dio|Aeroporto|Terminal|Esta[çc][ãa]o|Monte|regi[ãa]o)\b|^\([A-ZÀ-Ý]{3,}, ")
 _P_FICA_ANTES = re.compile(r"(?i)(?<![\wÀ-ÿ])(?:(?:rel|min|des|conv|desa|mina)(?:\w*)[.ªa]*(?: (?:p/|para) ac[óo]rd[ãa]o)?:?|(?:relatora?|ju[íi]z[a]?|desembargadora?|ministr[oa]|procuradora?|promotora?)\.?:?(?: (?:substitut[oa]|convocad[oa]|federal|plantonista|de direito|titular|subst\.|conv\.|de justi[çc]a|:))*|(?:rel|min|des)\w*\.? (?:subst|conv|fed)\w*\.?|relator\(a\):|professora?|cidade:|(?:li[çc][õo]es|li[çc][ãa]o|magist[ée]rio|ensinamentos?|doutrina) d[aeo]s?|segundo leciona|viaduto|travessa|fazenda|povoado|conjunto|residencial|edif[íi]cio|est[áa]dio|largo d[aeo]|morro d[aeo]) $")
 
 
@@ -1005,7 +1005,7 @@ def esconder_no_criminal(t):
             continue
         antes = "".join(a[max(0, i - 12):i])
         palavras = [w for w in re.findall(r"[A-ZÀ-Ý][A-Za-zÀ-ÿ]{2,}", velho) if (x := sem_acento(w).lower()) in _PRENOMES and x not in _COMUNS and x not in _SOLTO_NAO]
-        lugar = _S_LUGAR_ANTES.search(antes) or _P_FICA.search(velho) or _P_FICA_ANTES.search(antes) or _fica_no_criminal(antes, velho, "".join(a[j:j + 12]))
+        lugar = re.match(r"(?i)rel(?:\.|atora?\b)|\d{4}\)", "".join(a[j:j + 1])) or _S_LUGAR_ANTES.search(antes) or _P_FICA.search(velho) or _P_FICA_ANTES.search(antes) or _fica_no_criminal(antes, velho, "".join(a[j:j + 12]))
         novo = "".join(b[k:q])
         if "[nome omitido]" in novo and (palavras and not lugar or _DEPOIS_DE_ALCUNHA.search(antes) and not re.match(r"(?i)d[aeo]s? (?:cor)?(?:r[ée]u|acusad|apelant|pacient)", velho)):
             saida.append(novo)

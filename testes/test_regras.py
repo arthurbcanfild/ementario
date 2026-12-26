@@ -478,6 +478,13 @@ class Superiores(unittest.TestCase):
             self.assertEqual(novo[2], "Criminal")
             self.assertEqual(reprocessar.refazer(t, "Apelação Criminal", "1ª Câmara Criminal", novo[0], *novo[1:], "Apelação Criminal 1"), novo)
 
+    def test_criminal_cidade_autor_e_apelido(self):
+        for fica in ("ROUBO. (TJSC, Apelação n. 1, de Otacílio Costa, rel. Des. Luiz Neri)", "PERÍCIA DOS APELIDOS DOS INTEGRANTES.", "a sua redução (FERNANDO CAPEZ, 2014)."):
+            self.assertEqual(regras.esconder_no_criminal(fica), fica)
+        self.assertEqual(regras.esconder_no_criminal('PELA ALCUNHA DE "B".'), 'PELA ALCUNHA DE "[nome omitido]".')
+        self.assertEqual(reprocessar.codigo("EDcl no AREsp 3000001"), reprocessar.codigo("AREsp 3000001"))
+        self.assertNotEqual(reprocessar.codigo("AREsp 3000001"), reprocessar.codigo("REsp 3000001"))
+
     def test_segredo_decretado(self):
         numero = "0000001-02.2025.4.04.7000"
         with tempfile.TemporaryDirectory() as d, mock.patch.object(reprocessar, "DECRETADO", {reprocessar.codigo("Apelação " + numero)}):
