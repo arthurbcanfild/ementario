@@ -26,14 +26,14 @@ export function ligarMinuta({ buscar, pesquisar, aoSair }) {
   async function encher(t, quantos = VEZ) {
     const novos = t.r?.total ? await t.r.pagina(t.docs.length, quantos) : []; t.docs.push(...novos); return novos;
   }
-  const itens = (t, docs, de) => docs.map((d, i) => itemAcordao(d, destaques(d.ementa, t.r.consulta), de + i, { tam: 260 })).join("");
+  const itens = (t, docs, de) => docs.map((d, i) => itemAcordao(d, destaques(d.ementa, t.r.consulta), de + i, { tam: 240 })).join("");
   const materia = (t) => Object.entries(t.r?.facetas.materia ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
   const resumo = (t) => { if (!t.r) return "Procurando…"; const { total, placar } = t.r; if (!total) return "Nenhum acórdão com tudo isso"; const [k] = chavesDe(placar).sort((a, b) => placar[b] - placar[a]);
     return `${num(total)} ${total === 1 ? "acórdão" : "acórdãos"}${total === 1 ? `, que ${RESULTADOS[k].placar[0]}` : `, ${porCento(placar[k], total)} ${RESULTADOS[k].placar[1]}`}`; };
   function dentro(t, i) {
     const q = consulta(t);
     return `<p class="rotulo" id="rot${i}">Assuntos usados na pesquisa</p><div class="assuntos" role="group" aria-labelledby="rot${i}">${opcoes(t).map((o) => `<button type="button" data-q="${esc(o.q)}" aria-pressed="${t.usa.has(o.q)}">${esc(o.rotulo)}</button>`).join("")}</div>` +
-      t.prontos.map((p) => `<a class="tema-pronto" data-area="${esc(p.area)}" target="_blank" href="tema.html?t=${esc(p.slug)}"><b>${esc(p.titulo)}</b><span>Já há uma pasta com resumo, súmulas e decisões dos dois lados. <u>Abrir a pasta</u></span></a>`).join("") +
+      t.prontos.map((p) => `<a class="tema-pronto" data-area="${esc(p.area)}" target="_blank" href="tema.html?t=${esc(p.slug)}"><b>${esc(p.titulo)}</b><span>Já há um tema pronto, com resumo e súmulas. <u>Ver o tema</u></span></a>`).join("") +
       (t.r?.total ? `${faixa(t.r.placar)}<ol class="lista">${itens(t, t.docs, 0)}</ol><div class="linha-botoes">${t.docs.length < t.r.total ? `<button class="botao" type="button" data-mais>Mostrar mais ${VEZ}</button>` : ""}<button class="botao leve" type="button" data-pesquisar>Filtrar na pesquisa</button></div>` :
         `<p>${q ? "Nenhum acórdão da base trata de tudo isso junto. Desmarque um dos assuntos." : "Marque ao menos um assunto."}</p>`);
   }
@@ -59,7 +59,7 @@ export function ligarMinuta({ buscar, pesquisar, aoSair }) {
     const caixa = e.target.closest("[data-topico]"); if (!caixa) return;
     const i = +caixa.dataset.topico, t = topicos[i], b = e.target.closest("button"); if (!b) return;
     if ("pesquisar" in b.dataset) return pesquisar(consulta(t)); // na mesma página: o botão Voltar traz a minuta de novo
-    if (b.dataset.a) return atosDoAcordao(b, t.docs, (d) => destaques(d.ementa, t.r.consulta));
+    if (b.dataset.a) return atosDoAcordao(b, (i) => t.docs[i], (d) => destaques(d.ementa, t.r.consulta));
     try {
       if ("mais" in b.dataset) { b.disabled = true; const de = t.docs.length, novos = await encher(t); caixa.querySelector(".lista").insertAdjacentHTML("beforeend", itens(t, novos, de)); b.disabled = false; if (t.docs.length >= t.r.total) b.remove(); return; }
       if (b.dataset.q) {

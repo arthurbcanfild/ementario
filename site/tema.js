@@ -1,11 +1,11 @@
 // Página de um tema: lê um arquivo pronto (dados/entendimentos/<tema>.json), sem baixar o índice da pesquisa.
 import { CONFIG, RESULTADOS, outroEstado } from "./config.js";
-import { num, dataBr, esc, processoBr, citacao, frasePlacar } from "./formatar.js";
-import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, alternarEmenta, porCento, NOMES_QUEM } from "./pecas.js";
+import { num, dataBr, esc, processoBr, frasePlacar } from "./formatar.js";
+import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao, porCento, NOMES_QUEM } from "./pecas.js";
 import { quadroTribunais } from "./comparar.js";
 import { destaques } from "./nucleo/busca.js";
 
-const PAGINA = 5;
+const PAGINA = 5, SUMULAS = 4; // o que aparece antes do "ver mais"
 const p0 = new URLSearchParams(location.search), slug = (p0.get("t") ?? document.documentElement.dataset.tema ?? "").replace(/[^a-z0-9-]/g, "");
 let T, porId, visiveis = [], mostrados = 0;
 const est = { tribunal: "", orgao: "", quem: null, ano: "", resultado: "", recortes: new Set(), ordem: "relevancia" };
@@ -48,15 +48,13 @@ function desenharResumo() {
     ${T.leis?.length ? `<div class="aviso atencao">${T.leis.map((l) => `<p><b>A lei mudou em ${dataBr(l.desde)}.</b> ${esc(l.texto)} <a href="${esc(l.link)}" target="_blank" rel="noopener">Ler a ${esc(l.nome)}</a></p>`).join("")}</div>` : ""}
     <p class="frase">${esc(R.frase)}</p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
     ${R.pontos.map((p) => `<h3>${esc(p.titulo)}</h3><p>${comCitas(p.texto)}</p>`).join("")}`;
-  // no celular, recolhido: são duas telas de exemplos entre o resumo e a comparação
-  $("lados").innerHTML = `<details ${matchMedia("(min-width: 60rem)").matches ? "open" : ""}><summary><h2>Decisões dos dois lados</h2></summary><div class="dois-lados">${lado("favor")}${lado("contra")}</div></details>`; $("lados").hidden = false;
+  $("lados").innerHTML = `<details><summary><h2>Decisões dos dois lados</h2></summary><div class="dois-lados">${lado("favor")}${lado("contra")}</div></details>`; $("lados").hidden = false;
 }
 
 // ---------- comparação entre tribunais
 function desenharTribunais() {
-  const h = quadroTribunais(T, comCitas); $("tribunais").hidden = $("irTribunais").hidden = !h; $("tribunais").innerHTML = h;
-  // primeiro o que o STF e o STJ já fixaram, depois como cada tribunal aplica
-  if (h && varios()) { $("tudo").classList.add("varios"); $("tribunais").before($("oficial")); $("irTribunais").before($("partes").querySelector('[href="#oficial"]')); }
+  const h = quadroTribunais(T, comCitas); $("tribunais").hidden = $("irTribunais").hidden = !h;
+  $("tribunais").innerHTML = h && h.replace(/^\s*(<h2[^>]*>.*?<\/h2>)/, "<details><summary>$1</summary>") + "</details>"; // recolhido: o que o STF e o STJ já fixaram vem antes
   $("irTribunais").textContent = varios() ? "Tribunais" : juntos();
 }
 $("tribunais").addEventListener("click", (e) => {
@@ -70,7 +68,8 @@ const cabeca = (a) => `<div class="linhas-cab" aria-hidden="true"><span>${a}</sp
 function desenharNumeros() {
   const r = somar(), f = frasePlacar(r.total, r.placar), geral = somar({ resultado: "" }), anos = somar({ ano: "" }).anos;
   $("total").textContent = r.total ? f.total : "";
-  $("placar").innerHTML = geral.total ? `<p class="nota">O que aconteceu com o recurso ou pedido:</p>${barraPlacar(geral.placar, geral.total, { filtrar: true, escolhidos: est.resultado ? [est.resultado] : [] })}<p class="nota">Toque em um resultado ou em um ano para ver só esses. O placar conta recursos, não teses. Negar o recurso de um lado pode ser vitória do outro.</p>` : `<p>Nenhum acórdão com esses filtros.</p>`;
+  $("placar").innerHTML = geral.total ? `${barraPlacar(geral.placar, geral.total, { filtrar: true, escolhidos: est.resultado ? [est.resultado] : [] })}` : `<p>Nenhum acórdão com esses filtros.</p>`;
+  $("notaPlacar").textContent = geral.total ? "Toque em um resultado ou ano para ver só esses. Negar o recurso de um lado pode ser vitória do outro." : "";
   $("grafico").innerHTML = $("tabela").innerHTML = ""; if (Object.keys(anos).length) graficoAnos($("grafico"), $("tabela"), anos, { ano: est.ano, aoEscolher: (a) => { est.ano = a; refazer(); } });
   $("recortes").innerHTML = `<div class="linhas">${cabeca("A ementa fala de")}${T.recortes.map((n, i) => linha(`data-r="${i}"`, n, somar({ recortes: new Set([...est.recortes, i]) }), est.recortes.has(i))).join("")}</div>`;
   const todos = ["defesa", "mp", "autor", "reu", ""].filter((q) => T.dim.quem.includes(q)).map((q) => [q, somar({ quem: q })]), ni = todos.find(([q]) => q === "")?.[1].total ?? 0, soma = todos.reduce((s, [, x]) => s + x.total, 0);
@@ -119,7 +118,8 @@ function desenharLista(zerar = true) {
 
 function desenharOficial() {
   const texto = (x) => { const v = x.texto.length > 700 ? x.texto.slice(0, 500).replace(/\s+\S*$/, "") : ""; return v ? `${esc(v)} … <details class="resto"><summary>Ler o texto inteiro</summary>${esc(x.texto)}</details>` : esc(x.texto); };
-  $("oficial").innerHTML = `<h2>Súmulas e temas do STF e do STJ</h2>` + (T.precedentes.length ? `<ul class="oficiais">${T.precedentes.map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<div>${x.falta ? "Questão: " : x.semTese ? "<b>Ainda sem tese fixada.</b> Questão em análise: " : ""}${texto(x)}</div></li>`).join("")}</ul>
+  const li = (x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<div>${x.falta ? "Questão: " : x.semTese ? "<b>Ainda sem tese fixada.</b> Questão em análise: " : ""}${texto(x)}</div></li>`;
+  $("oficial").innerHTML = `<h2>Súmulas e temas do STF e do STJ</h2>` + (T.precedentes.length ? `<ul class="oficiais">${T.precedentes.slice(0, SUMULAS).map(li).join("")}</ul>${T.precedentes.length > SUMULAS ? `<details class="dobra"><summary>Ver mais ${T.precedentes.length - SUMULAS}</summary><ul class="oficiais">${T.precedentes.slice(SUMULAS).map(li).join("")}</ul></details>` : ""}
     <p class="nota">Fontes: Superior Tribunal de Justiça e Banco Nacional de Precedentes do CNJ (textos do STF), listas de ${dataBr(T.precedentesEm)}.</p>` : `<p>Não encontramos súmula ou tema do STF ou do STJ sobre este assunto.</p>`);
 }
 
@@ -143,14 +143,15 @@ document.addEventListener("click", (e) => {
   const c = e.target.closest("a.cita");
   if (c && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); $("citado").innerHTML = item(porId.get(c.dataset.uid)); $("folha").showModal(); $("folha").querySelector(".corpo").scrollTop = 0; return; }
   const b = e.target.closest(".lista button[data-a]"); if (!b) return;
-  const li = b.closest("li"), d = porId.get(li.dataset.i);
-  if (b.dataset.a === "citar") copiar(citacao(d), "Citação copiada.");
-  if (b.dataset.a === "ementa") copiar(`${d.ementa}\n${citacao(d)}`, "Ementa e citação copiadas.");
-  if (b.dataset.a === "inteira") alternarEmenta(b, d, marcasDe(d));
+  atosDoAcordao(b, (uid) => porId.get(uid), marcasDe);
 });
 $("folha").addEventListener("click", (e) => { if (e.target === $("folha") || e.target.closest("[data-fechar]")) $("folha").close(); });
 
-// A barra marca a parte que está na tela. Só em uma coluna: na tela larga, duas partes aparecem ao mesmo tempo.
+// o atalho para uma parte recolhida já abre a parte
+const abrirParte = (id) => { const d = id && $(id)?.firstElementChild; if (d?.tagName === "DETAILS") d.open = true; };
+$("partes").addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) abrirParte(a.hash.slice(1)); });
+
+// A barra marca a parte que está na tela.
 function marcarParte() {
   const barra = $("partes").firstElementChild, links = [...barra.querySelectorAll("a:not([hidden])")], naTela = new Set();
   const vigia = new IntersectionObserver((es) => {
@@ -169,10 +170,10 @@ try {
   document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("pergunta").textContent = T.pergunta; $("compartilhar").hidden = false;
   $("tudo").hidden = $("partes").hidden = false; $("carregando").hidden = true;
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
-  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); desenharLista(); if (!matchMedia("(min-width: 60rem)").matches) marcarParte();
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); desenharLista(); marcarParte();
+  abrirParte(location.hash.slice(1)); if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 } catch (e) {
   if (!e.semTema) console.error(e);
-  $("carregando").hidden = true; $("titulo").textContent = "Entendimentos"; $("aviso").hidden = false; $("aviso").classList.add("erro");
+  $("carregando").hidden = true; $("titulo").textContent = "Temas"; $("aviso").hidden = false; $("aviso").classList.add("erro");
   $("aviso").innerHTML = e.semTema ? `<p>Esse tema não existe. <a href="entendimentos.html">Ver todos os temas</a></p>` : `<p>Não foi possível carregar o tema. Confira sua conexão e recarregue a página.</p>`;
 }

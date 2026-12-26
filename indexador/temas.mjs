@@ -10,7 +10,7 @@ import { semAcento, fimDoTitulo } from "../site/nucleo/texto.js";
 import { fonteLocal } from "./fonte_local.mjs";
 import { emSegredo, dataBr } from "../site/formatar.js";
 import { outroEstado } from "../site/config.js";
-import { quemCriminal, quemCivel } from "./quem.mjs";
+import { quemCriminal, quemCivel } from "../site/nucleo/quem.js";
 
 const PUB = process.env.INDICE ?? "dados/publicar", SAIDA = path.join(PUB, "entendimentos");
 // Tribunais do tema: estes, ou a lista "tribunais" dele em temas.json. "TJ" vale por todos os estaduais e "TRF", por todos os TRFs, os de hoje e os que entrarem.
@@ -96,6 +96,8 @@ export function precedentesDoTema(tema, prec) {
   const t = (tema.temas ?? []).map((n) => prec.temas.find((x) => x.tipo === "Tema" && x.numero === n)).filter(Boolean).map((x) => ({ nome: `Tema repetitivo ${x.numero} do STJ`, texto: x.tese || x.questao, semTese: !x.tese, falta: !!x.porPublicar, julgado: x.julgado, situacao: x.porPublicar ? "Já julgado; a tese ainda não foi publicada" : x.situacao, link: x.link }));
   return [...doSTF(tema, prec).map((x) => ({ nome: NOME_STF[x.tipo](x.numero), texto: x.tese || x.questao, semTese: !x.tese, falta: jaJulgado(x), situacao: x.tese ? "" : jaJulgado(x) ? "A lista do STF diz “mérito julgado”, mas ainda não traz a tese" : "Ainda sem decisão final", link: x.link })), ...s, ...t];
 }
+// Só o que já vale: a pesquisa mostra a tese ou a súmula que fala de tudo o que a pessoa escreveu.
+export const tesesFixadas = (lista) => [...new Map(lista.flatMap(({ slug, precedentes }) => precedentes.filter((x) => !x.semTese && !x.falta && !/cancelad/i.test(x.situacao ?? "")).map((x) => [x.nome, { nome: x.nome, texto: x.texto.slice(0, 900), link: x.link, slug }]))).values()];
 // o STF julga e a tese demora a entrar na lista oficial; nesse meio-tempo os tribunais já aplicam a decisão
 const jaJulgado = (x) => !x.tese && /m[ée]rito julgado|ac[óo]rd[ãa]o publicado/i.test(x.situacao ?? "");
 const NOME_STF = { RG: (n) => `Tema ${n} do STF (repercussão geral)`, SV: (n) => `Súmula Vinculante ${n} do STF`, ADI: (n) => `ADI ${n} do STF` };
@@ -197,7 +199,7 @@ async function principal() {
     console.log(`${tema.slug}: ${docs.length} acórdãos no tema, ${l.length} para ler, ${l.reduce((s, d) => s + d.ementa.length, 0)} letras`); return;
   }
   fs.mkdirSync(SAIDA, { recursive: true });
-  const cob = await b.cobertura(), indice = [], avisos = [], gravar = (slug, x) => { const f = path.join(SAIDA, `${slug}.json`); fs.writeFileSync(f, JSON.stringify(x)); return `${(fs.statSync(f).size / 1e3).toFixed(0)} KB`; };
+  const cob = await b.cobertura(), indice = [], teses = [], avisos = [], gravar = (slug, x) => { const f = path.join(SAIDA, `${slug}.json`); fs.writeFileSync(f, JSON.stringify(x)); return `${(fs.statSync(f).size / 1e3).toFixed(0)} KB`; };
   if (args[0] === "--partes") {
     for (const tema of temas) if (doTema(tema, cob.tribunais.map((x) => x.sigla)).length) {
       const n = notasDe(tema), { docs, consulta } = await acharTema(b, tema, n?.notas), p = contarParte(docs, tema, n, { recentes: 6, porRecorte: 2 });
@@ -216,10 +218,11 @@ async function principal() {
     const tam = gravar(tema.slug, { ...base, filtros: tema.filtros ?? {}, atualizado: cob.tribunais.map((t) => t.atualizado).sort().at(-1),
       avisos: cob.tribunais.filter((t) => t.aviso && J.dim.tribunal.includes(t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, semComparacao: tema.semComparacao ?? null, quemPoucos, recortes: tema.recortes.map((x) => x.nome), dim: J.dim, cubo: J.cubo,
       precedentes: precedentesDoTema(tema, prec), precedentesEm: prec.atualizado, consulta: consulta ?? partes[0]?.consulta, texto: n ? textoDaPagina(n, J.dim.tribunal) : null, mudou: novidades(n?.retrato, tema, prec), docs: J.docs });
+    teses.push({ slug: tema.slug, precedentes: precedentesDoTema(tema, prec) });
     indice.push({ ...base, tribunais: J.dim.tribunal, quem, busca: `${tema.apelidos ?? ""}, ${tema.recortes.map((x) => x.nome).join(", ")}` });
     console.log(`${tema.slug}: ${J.total} acórdãos | ${Object.entries(contas).map(([k, v]) => `${k} ${v.total}`).join(", ")} | recortes ${tema.recortes.map((_, i) => J.cubo.reduce((s, c) => s + (c[5] & (1 << i) ? c[6] : 0), 0))} | ${tam}`);
   }
-  if (!args.length) fs.writeFileSync(path.join(SAIDA, "indice.json"), JSON.stringify({ temas: indice }));
+  if (!args.length) fs.writeFileSync(path.join(SAIDA, "indice.json"), JSON.stringify({ temas: indice })), fs.writeFileSync(path.join(SAIDA, "teses.json"), JSON.stringify({ teses: tesesFixadas(teses) }));
   if (avisos.length) console.log("\nPRECISAM SER REFEITOS\n" + avisos.join("\n"));
 }
 if (process.argv[1]?.endsWith("temas.mjs")) await principal();

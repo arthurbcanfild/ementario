@@ -1,6 +1,8 @@
 // Peças usadas na pesquisa e nas páginas de entendimento.
-import { RESULTADOS } from "./config.js";
-import { num, dataBr, esc, processoBr, citacao, quando, soEmenta, emSegredo } from "./formatar.js";
+import { RESULTADOS, LUGAR } from "./config.js";
+import { num, esc, processoBr, citacao, quando, soEmenta, emSegredo } from "./formatar.js";
+import { donoDoRecurso } from "./nucleo/quem.js";
+import { lerPasta, naPasta, guardar, tirar } from "./guardados.js";
 export const $ = (id) => document.getElementById(id);
 
 let relogio;
@@ -30,28 +32,18 @@ export const NOTA_PLACAR = "Isto é o resultado do recurso, não quem ganhou a c
 
 // Quem recorreu ou pediu. Cada tema pode trocar "autor" e "réu" por nomes do assunto ("Consumidor", "Banco").
 export const NOMES_QUEM = { defesa: "Defesa", mp: "Ministério Público", autor: "Autor", reu: "Réu", "": "Não deu para identificar" };
-// O percentual precisa dizer o que foi negado e, quando a base permite saber, de quem era o pedido.
-export function desfecho(t) {
-  const quem = Object.entries(t.quem ?? {}).filter(([, x]) => x.total >= 30).sort((a, b) => b[1].total - a[1].total);
-  return `<small>${num(t.total)} acórdãos${t.placar.negou ? `, ${porCento(t.placar.negou, t.total)} negaram o recurso ou pedido` : ""}.</small>` +
-    (quem.length ? `<small class="pediu">Pedidos negados: ${quem.map(([q, x]) => `${esc(t.nomes?.[q] ?? NOMES_QUEM[q])} ${porCento(x.negou, x.total)} de ${num(x.total)}`).join(", ")}.</small>` : "");
+// Quantos recursos foram aceitos. Com poucos casos, percentual engana: diz a conta.
+export function aceitosEm(placar) {
+  const total = Object.values(placar).reduce((s, n) => s + n, 0), n = (placar.aceitou ?? 0) + (placar.em_parte ?? 0); if (!total) return "";
+  return total < 30 ? `${num(n)} de ${num(total)} aceitos, no todo ou em parte` : `${n ? porCento(n, total).replace(/^m/, "M") : "Nenhum"} dos recursos ou pedidos ${n ? "aceitos" : "aceito"}, no todo ou em parte`;
 }
-export const cores = () => `<ul class="cores">${Object.values(RESULTADOS).map((r) => `<li><i style="background:${r.cor}"></i>${esc(r.nome)}</li>`).join("")}</ul>`;
 
-// Um tema na lista. `placar`: mostra também a faixa com os resultados e avisa quando os tribunais diferem.
+// Áreas em botões, com a cor de cada uma. `aberta`: a área escolhida.
+const areasDe = (temas) => [...new Set(temas.map((t) => t.area))];
+export const gradeAreas = (temas, aberta = "") => `<div class="areas" role="group" aria-label="Áreas">${areasDe(temas).map((a) => `<button type="button" data-area="${esc(a)}" aria-pressed="${a === aberta}">${esc(a)}</button>`).join("")}</div>`;
 const DIFEREM = { parte: "STJ e TJSC diferem em um ponto", diferente: "STJ e TJSC decidem de forma diferente" };
-const umTema = (t, placar) => `<li><a href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b><span>${esc(t.pergunta)}</span>${placar && t.placar ? faixa(t.placar) + desfecho(t) + (DIFEREM[t.relacao] ? `<small class="diferem">${DIFEREM[t.relacao]}</small>` : "") : ""}</a></li>`;
-// Uma pasta por área, aberta, com os temas dentro.
-export const pasta = (area, temas) => `<section class="pasta" data-area="${esc(area)}"><h2>${esc(area)}</h2><ul class="temas">${temas.map((t) => umTema(t, true)).join("")}</ul></section>`;
-
-// Gaveta: as pastas ficam umas na frente das outras, só com a aba à mostra, e abrem ao toque (uma por vez).
-// `aberta`: área que já começa aberta; no celular nenhuma, para ver todas de uma vez.
-export const gaveta = (temas, { aberta = "", placar = false } = {}) => `<div class="gaveta" style="--ultima:${Math.max(1, new Set(temas.map((t) => t.area)).size - 1)}">${[...new Set(temas.map((t) => t.area))].map((a, i) => {
-  const l = temas.filter((t) => t.area === a);
-  return `<details class="pasta" name="gaveta" data-area="${esc(a)}" style="--i:${i}" ${a === aberta ? "open" : ""}><summary><span class="aba"><b>${esc(a)}</b> <small>${l.length} ${l.length === 1 ? "tema" : "temas"}</small></span></summary><ul class="temas">${l.map((t) => umTema(t, placar)).join("")}</ul></details>`;
-}).join("")}</div>`;
-// Ao trocar de pasta, a anterior fecha: a aba tocada não pode sumir para cima da tela.
-export const seguirAba = (caixa) => caixa.addEventListener("toggle", (e) => { if (e.target.open) setTimeout(() => { if (e.target.getBoundingClientRect().top < 0) e.target.scrollIntoView({ behavior: "smooth" }); }, 320); }, true);
+// `inteiro`: com a pergunta de cada tema e o aviso de diferença entre os tribunais
+export const listaTemas = (temas, inteiro = false) => `<ul class="temas">${temas.map((t) => `<li><a href="tema.html?t=${esc(t.slug)}"><b>${esc(t.titulo)}</b>${inteiro ? `<span>${esc(t.pergunta)}</span>${DIFEREM[t.relacao] ? `<small>${DIFEREM[t.relacao]}</small>` : ""}` : ""}</a></li>`).join("")}</ul>`;
 
 // Pilhas de processos: uma por ano, cada folha com a cor do resultado. Puro, para poder testar.
 // anos: { 2024: { negou: 10, ... } } -> { vale, pilhas: { 2024: ["negou", "negou", "aceitou"] } }
@@ -132,14 +124,27 @@ export function ementaInteira(texto, marcas) {
   const v = fimDoVerbete(texto), c = [...new Set([0, ...(v ? [v] : []), ...itensDaEmenta(texto)])].filter((x) => x < texto.length).sort((a, b) => a - b);
   return c.map((x, i) => `<p>${marcar(texto, marcas, x, c[i + 1] ?? texto.length)}</p>`).join("");
 }
+// "Tese de julgamento", que as ementas novas trazem no fim: é a frase que se cita. Fica o item que mais fala do que foi pesquisado; sem nada disso, null.
+export function teseDaEmenta(texto, marcas) {
+  const m = /teses? de julgamento\s*:?\s*["“”]?\s*/i.exec(texto); if (!m) return null;
+  const ini = m.index + m[0].length, resto = texto.slice(ini), fim = ini + (/["“”]?\s*(?:_{3,}|Dispositivos? relevantes?|Jurisprud[êe]ncia relevante|Legisla[çc][ãa]o relevante|Ac[óo]rd[ãa]o elaborado)/i.exec(resto)?.index ?? resto.length);
+  const cortes = [ini, ...[...texto.slice(ini, fim).matchAll(/\s["“”]?(?=\d{1,2}[.)]\s+["“”]?[A-ZÀ-Þ])/g)].map((x) => ini + x.index + x[0].length), fim];
+  let melhor = null, nota = marcas.length ? 0 : -1; // sem nada para destacar (número do processo, pasta), vale a primeira
+  for (let i = 0; i + 1 < cortes.length; i++) {
+    const [a, b] = [cortes[i], cortes[i + 1]], n = new Set(marcas.filter((x) => x[0] >= a && x[1] <= b).map((x) => texto.slice(...x).toLowerCase())).size;
+    if (n > nota && b - a > 25) { nota = n; melhor = [a + (/^\d{1,2}[.)]\s+["“”]?/.exec(texto.slice(a, b))?.[0].length ?? 0), a + texto.slice(a, b).replace(/["“”\s]+$/, "").length]; }
+  }
+  return melhor;
+}
 export function melhorTrecho(texto, marcas, tam = 340) {
   if (texto.length <= tam * 1.25) return [0, texto.length];
-  let melhor = 0, nota = -1;
+  let melhor = 0, nota = -1; const v = fimDoVerbete(texto); // com a mesma força, vale a frase corrida, e não o verbete em maiúsculas
   for (const [a] of marcas.length ? marcas : [[0]]) {
     const ini = Math.max(0, a - 70), dentro = marcas.filter((m) => m[0] >= ini && m[1] <= ini + tam);
-    const n = new Set(dentro.map((m) => texto.slice(...m).toLowerCase())).size * 3 + dentro.length + (ini === 0 ? 1.5 : 0);
+    const n = new Set(dentro.map((m) => texto.slice(...m).toLowerCase())).size * 3 + dentro.length + (ini === 0 ? 1.5 : 0) + (v && a >= v ? 2 : 0);
     if (n > nota) { nota = n; melhor = ini; }
   }
+  if (v > melhor && v - melhor < 60) melhor = v;
   while (melhor > 0 && !/\s/.test(texto[melhor - 1])) melhor--;
   let fim = Math.min(texto.length, melhor + tam);
   while (fim < texto.length && !/\s/.test(texto[fim])) fim++;
@@ -149,37 +154,71 @@ export function alternarEmenta(botao, d, marcas) {
   const li = botao.closest("li"), caixa = li.querySelector(".ementa"), aberta = caixa.dataset.curta !== undefined;
   if (aberta) { caixa.innerHTML = caixa.dataset.curta; delete caixa.dataset.curta; if (li.getBoundingClientRect().top < 0) li.scrollIntoView(); }
   else { caixa.dataset.curta = caixa.innerHTML; caixa.innerHTML = ementaInteira(d.ementa, marcas); }
-  botao.textContent = aberta ? "Ler ementa inteira" : "Recolher ementa"; botao.setAttribute("aria-expanded", !aberta);
+  li.querySelector(".detalhes").hidden = aberta;
+  botao.textContent = aberta ? "Ler ementa" : "Fechar ementa"; botao.setAttribute("aria-expanded", !aberta);
 }
-// Botões de cada acórdão da lista: `marcasDe(d)` diz o que destacar na ementa inteira
-export function atosDoAcordao(b, docs, marcasDe) {
-  const d = docs[b.closest("li").dataset.i];
-  if (b.dataset.a === "citar") copiar(citacao(d), "Citação copiada.");
-  if (b.dataset.a === "ementa") copiar(`${d.ementa}\n${citacao(d)}`, "Ementa e citação copiadas.");
-  if (b.dataset.a === "inteira") alternarEmenta(b, d, marcasDe(d));
+// Botões de cada acórdão da lista. `achar(i)`: o acórdão daquela linha; `marcasDe(d)`: o que destacar na ementa inteira
+export function atosDoAcordao(b, achar, marcasDe) {
+  const d = achar(b.closest("li").dataset.i), a = b.dataset.a;
+  if (a === "citar") copiar(citacao(d), "Citação copiada.");
+  if (a === "ementa") copiar(`${d.ementa}\n${citacao(d)}`, "Ementa e citação copiadas.");
+  if (a === "inteira") alternarEmenta(b, d, marcasDe(d));
+  if (a === "guardar") {
+    const tinha = naPasta(d.uid); if (!(tinha ? tirar(d.uid) : guardar(d))) return recado("Seu navegador não deixou guardar. Copie a citação.");
+    for (const x of document.querySelectorAll(`[data-a=guardar][data-uid="${CSS.escape(d.uid)}"]`)) marcarGuardado(x, !tinha);
+    barraDaPasta();
+  }
 }
-// `nota`: html já pronto que entra antes da ementa
-export function itemAcordao(d, marcas, i, { nota = "", tam = 340 } = {}) {
-  const [a, b] = melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado], cortada = a > 0 || b < d.ementa.length, curta = d.decisao && d.decisao.length <= 90;
-  return `<li data-i="${i}"><p class="desfecho"><span class="tarja" style="background:${R.cor};color:${R.texto}">${R.nome}</span>${curta ? `<span>${esc(d.decisao)}</span>` : ""}</p>
-      <h3>${esc(d.tribunal)}, ${esc(processoBr(d.processo))}</h3>
-      <p class="dados">${esc(d.orgao)}, relator(a) ${esc(d.relator)}. ${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc(d.materia)}.</p>${nota}
-      <div class="ementa">${a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${b < d.ementa.length ? " …" : ""}</div>
-      ${cortada ? `<button class="ler" type="button" data-a="inteira" aria-expanded="false">Ler ementa inteira</button>` : ""}${d.decisao && !curta ? `<p class="decidiu">Decisão: ${esc(d.decisao)}.</p>` : ""}
-      <div class="atos"><button type="button" data-a="citar">Copiar citação</button><button type="button" data-a="ementa">Copiar ementa</button><a href="${esc(d.link)}" target="_blank" rel="noopener">${soEmenta(d) ? "Pesquisar" : "Abrir"} no ${esc(d.tribunal)}</a></div>${soEmenta(d) ? `<p class="nota">${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}</li>`;
+const marcarGuardado = (b, sim) => { b.textContent = sim ? "Na pasta" : "Guardar"; b.setAttribute("aria-pressed", sim); };
+export const quantosAcordaos = (n) => `${num(n)} ${n === 1 ? "acórdão" : "acórdãos"}`;
+export const copiarCitacoes = (docs) => copiar(docs.map(citacao).join("\n"), docs.length === 1 ? "Citação copiada." : `${num(docs.length)} citações copiadas.`);
+// Aparece embaixo da tela depois que a pessoa guarda algo; some quando a pasta fica vazia.
+function barraDaPasta() {
+  let b = $("barraPasta"); const n = lerPasta().length;
+  if (!b) { b = Object.assign(document.createElement("div"), { id: "barraPasta", className: "barra-pasta" }); document.body.append(b); b.addEventListener("click", (e) => { if (e.target.closest("button")) copiarCitacoes(lerPasta()); }); }
+  b.hidden = !n; document.body.classList.toggle("com-barra", !!n);
+  b.innerHTML = `<div class="largura"><a href="pasta.html">${quantosAcordaos(n)} na pasta</a><button type="button">Copiar ${n === 1 ? "citação" : "citações"}</button></div>`;
+}
+// A tarja diz de quem é o recurso quando a ementa deixa claro: "Negou" sozinho faz parecer que a tese perdeu, e pode ser o contrário.
+export function tarjaDe(d, dono = donoDoRecurso(d)) {
+  const R = RESULTADOS[d.resultado]; if (!dono || !R.dono) return R.nome;
+  return `${R.dono} ${/^(?:HC|Habeas Corpus)\b/.test(d.processo) ? "pedido" : "recurso"} ${dono}`;
+}
+// `nota`: html já pronto que entra antes da ementa. `pasta`: na página Minha pasta, o botão é de tirar
+export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = false } = {}) {
+  const tese = teseDaEmenta(d.ementa, marcas), [a, b] = tese ? [tese[0], Math.min(tese[1], fimDaPalavra(d.ementa, tese[0] + tam * 1.4))] : melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado], tem = pasta || naPasta(d.uid), proc = processoBr(d.processo), m = /^(.*?) ?([\d.\-/]+)$/.exec(proc);
+  return `<li data-i="${esc(i)}"><p class="desfecho"><span class="tarja" style="background:${R.cor};color:${R.texto}">${esc(tarjaDe(d, dono))}</span></p>
+      <h3>${esc(d.tribunal)}, ${m ? `${esc(m[1])} <span class="junto">${esc(m[2])}</span>` : esc(proc)}</h3>
+      <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}</p>${nota}
+      <div class="detalhes" hidden><p>${esc(d.orgao)}, relator(a) ${esc(d.relator)}. ${esc(d.materia)}.${d.decisao ? ` Decisão: ${esc(d.decisao.replace(/\.$/, ""))}.` : ""}</p>${soEmenta(d) ? `<p>${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}
+        <p class="links"><a href="${esc(d.link)}" target="_blank" rel="noopener">${soEmenta(d) ? "Pesquisar" : "Abrir"} no ${esc(d.tribunal)}</a><button type="button" data-a="ementa">Copiar ementa</button></p></div>
+      <div class="ementa">${tese ? "<b>Tese:</b> " : a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${(tese ? b < tese[1] : b < d.ementa.length) ? " …" : ""}</div>
+      <div class="atos"><button class="botao cheio" type="button" data-a="citar">Copiar citação</button><button class="botao pasta" type="button" data-a="guardar" data-uid="${esc(d.uid)}" aria-pressed="${tem}">${pasta ? "Tirar" : tem ? "Na pasta" : "Guardar"}</button><button class="botao texto" type="button" data-a="inteira" aria-expanded="false">Ler ementa</button></div></li>`;
+}
+const fimDaPalavra = (t, i) => { let f = Math.min(t.length, Math.round(i)); while (f < t.length && !/\s/.test(t[f])) f++; return f; };
+
+// Janela para levar os acórdãos à IA da própria pessoa
+export function abrirIa(texto, explica) {
+  $("corpoIa").innerHTML = `<p>${explica}</p>
+    <p><button class="botao cheio" type="button" id="copiarIa">Copiar pergunta e acórdãos</button></p>
+    <p>Depois, cole na sua IA:</p><div class="linha-botoes"><a class="botao leve" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT</a><a class="botao leve" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude</a></div>
+    <p class="nota">Nada é enviado por este site. A IA pode errar: confira cada decisão no link oficial.</p>
+    <details><summary>Ver o texto (${num(texto.length)} letras)</summary><pre>${esc(texto)}</pre></details>`;
+  $("copiarIa").onclick = () => copiar(texto, "Copiado. Agora cole na sua IA."); $("folhaIa").showModal();
 }
 
-// Escolha de tribunais. Os que não abrem sozinhos ("padrao": false) ficam atrás de "Mais tribunais", a menos que já estejam no link.
-export function botoesTribunais(ts, marcados = []) {
-  if (ts.length < 2) return "";
-  const extra = ts.filter((t) => t.padrao === false), caixa = (v, n, some) => `<label${some ? " hidden" : ""}><input type="checkbox" value="${esc(v)}"><span>${esc(n)}</span></label>`;
-  const some = extra.filter((t) => !marcados.includes(t.sigla));
-  return caixa("", extra.length ? "Principais" : "Todos") + ts.map((t) => caixa(t.sigla, t.sigla, some.includes(t))).join("") + (some.length ? `<button type="button">Mais ${some.length} ${some.length === 1 ? "tribunal" : "tribunais"}</button>` : "");
+// Escolha de tribunais. Ninguém escolheu: valem os que abrem sozinhos (os outros têm "padrao": false).
+export const padroes = (ts) => ts.filter((t) => t.padrao !== false).map((t) => t.sigla);
+export const listaTribunais = (ts, marcados = []) => { const m = marcados.length ? marcados : padroes(ts); return ts.map((t) => `<label><input type="checkbox" value="${esc(t.sigla)}" ${m.includes(t.sigla) ? "checked" : ""}><b>${esc(t.sigla)}</b><span>${esc(LUGAR[t.sigla] ?? t.nome ?? "")}</span></label>`).join(""); };
+const emFila = (l) => l.join(", ").replace(/, ([^,]+)$/, " e $1");
+export function nomeDaEscolha(ts, marcados = []) {
+  const l = ts.map((t) => t.sigla).filter((s) => (marcados.length ? marcados : padroes(ts)).includes(s));
+  return l.length > 1 && l.length === ts.length ? "Todos os tribunais" : l.length > 3 ? `${l.slice(0, 2).join(", ")} e mais ${l.length - 2}` : emFila(l);
 }
 
 // Diz onde a pesquisa foi feita quando ninguém escolheu tribunal e há outros de fora: "horas extras" sem o TST engana.
 export function ondeProcurou(ts, marcados = []) {
   const fora = ts.filter((t) => t.padrao === false), dentro = ts.filter((t) => t.padrao !== false).map((t) => t.sigla);
   if (marcados.length || !fora.length || !dentro.length) return "";
-  return `<p class="onde">Procuramos no ${dentro.join(", ").replace(/, ([^,]+)$/, " e $1")}. <span>Incluir também: ${fora.map((t) => `<button type="button" data-incluir="${esc(t.sigla)}">${esc(t.sigla)}</button>`).join(" ")}</span></p>`;
+  return `<p class="onde">Procuramos no ${emFila(dentro)}. <span>Incluir também: ${fora.map((t) => `<button type="button" data-incluir="${esc(t.sigla)}">${esc(t.sigla)}</button>`).join(" ")}</span></p>`;
 }

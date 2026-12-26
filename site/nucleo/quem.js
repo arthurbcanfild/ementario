@@ -1,6 +1,6 @@
 // Descobre quem recorreu a partir da ementa. Só responde quando o texto diz;
 // se houver sinal dos dois lados, ou nenhum, devolve null (sem chute).
-import { semAcento } from "../site/nucleo/texto.js";
+import { semAcento } from "./texto.js";
 
 const MP = "(?:ministerio publico|parquet|mpf|mp[a-z]{2}|orgao (?:ministerial|acusatorio)|acusacao|assistente de acusacao)";
 const DEFESA = "(?:defesa|defensoria publica|reu|sentenciado|apenado|condenado|acusado|paciente|denunciado|executado|reeducando|investigado)";
@@ -61,4 +61,25 @@ export function quemCivel(classe, ementa, partes) {
   const [a, r] = partes?.invertido && new RegExp(partes.invertido).test(t) ? [REUS, AUTORES] : [AUTORES, REUS];
   const autor = lado(partes?.autor, a), reu = lado(partes?.reu, r);
   return autor === reu ? null : autor ? "autor" : "reu";
+}
+
+// De quem é o recurso, nas palavras da própria ementa ("da ré", "do banco"), para a tarja da lista. Não depende do tema.
+// Com mais de um recurso, mais de um nome ou nenhum, devolve "": a tarja fica só com o resultado.
+const NOMES = { reu: "réu", re: "ré", reus: "réus", res: "rés", uniao: "União", municipio: "Município", estado: "Estado", inss: "INSS", autarquia: "autarquia", "instituicao financeira": "instituição financeira", "casa bancaria": "casa bancária",
+  "companhia aerea": "companhia aérea", "empresa aerea": "empresa aérea", concessionaria: "concessionária", "fazenda publica": "Fazenda Pública", "fazenda nacional": "Fazenda Nacional", "ente publico": "ente público", mae: "mãe", condominio: "condomínio" };
+const OUTROS = "consumidor|consumidora|segurad[oa]|banco|instituicao financeira|casa bancaria|operadora|plano de saude|seguradora|companhia aerea|empresa aerea|construtora|concessionaria|inss|autarquia|uniao|fazenda (?:publica|nacional)|estado|municipio|ente publico|genitora?|pai|mae|alimentante|contribuinte|devedora?|credora?|condominio";
+const VARIOS = /recursos? adesiv|apelo adesiv|\bambos\b|ambas as partes|recursos? das partes|apelacoes|\bagravos\b|\bapelos\b|recursos (?:especia|conhecid|provid|desprovid|parcialmente|d[eoa]s?\b|interpost|simultane)|\b(?:primeir|segund)[oa] (?:apelo|recurso|apelante|recorrente)/;
+export function donoDoRecurso(d) {
+  const classe = d.processo.replace(/ (?:[\d.\-/]+|em segredo de justiça)$/, "");
+  if (/^(?:Criminal|Execução penal)$/.test(d.materia)) return { defesa: "da defesa", mp: "do Ministério Público" }[quemCriminal(classe, d.ementa)] ?? "";
+  const t = limpo(d.ementa).slice(0, 2500), c = t.slice(0, 700); let nome = nomesDoRecurso(classe, t); if (!nome || VARIOS.test(t)) return "";
+  // recurso dentro do recurso: "agravo interno contra a decisão que deu provimento à apelação da ré" não é da ré
+  if (/^(?:Apelação|Agravo|Recurso|Remessa)/.test(classe)) nome = /embargos de declaracao|aclaratorios/.test(c) ? "(?:embargos(?: de declaracao)?|aclaratorios)" : /agravo (?:interno|regimental)|\bmonocratica|\bunipessoal/.test(c) ? "agravo (?:interno|regimental)" : nome;
+  const P = `(parte )?(${AUTORES}|${REUS}|${OUTROS})\\b`, achados = new Map();
+  for (const r of [`\\b${nome}(?: [a-z]+){0,3} ${FEITO} (?:pel|d)([oa]s?) ${P}`, `\\b${nome} d([oa]s?) ${P}`, `(?:insurgencia|irresignacao|inconformismo)(?: recursal)? d([oa]s?) ${P}`])
+    for (const [, artigo, parte = "", quem] of t.matchAll(new RegExp(r, "g"))) {
+      const lado = new RegExp(`^(?:${AUTORES})$`).test(quem) ? "autor" : new RegExp(`^(?:${REUS})$`).test(quem) ? "reu" : quem;
+      if (!achados.has(lado)) achados.set(lado, `d${artigo} ${parte}${NOMES[quem] ?? quem}`);
+    }
+  return achados.size === 1 ? [...achados.values()][0] : "";
 }

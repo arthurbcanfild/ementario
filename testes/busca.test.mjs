@@ -106,7 +106,7 @@ test("destaque marca o trecho certo", () => {
 test("citação, placar e pergunta para IA", async () => {
   const { docs, total, placar } = await busca("guarda compartilhada", { tribunais: ["STJ"] });
   assert.equal(citacao(docs[0]), "(STJ, REsp 1.000.000, Rel. Min. Nancy Andrighi, Terceira Turma, julgado em 01/03/2026, publicado em 01/03/2026)");
-  assert.equal(frasePlacar(84, { negou: 61, aceitou: 19, em_parte: 4 }).partes.join(", "), "61 negaram o recurso ou pedido, 4 aceitaram em parte, 19 aceitaram");
+  assert.equal(frasePlacar(84, { negou: 61, aceitou: 19, em_parte: 4 }).partes.join(", "), "19 aceitaram, 4 aceitaram em parte, 61 negaram o recurso ou pedido");
   const p = perguntaIa("guarda", "", docs, total, placar);
   for (const x of ["A FAVOR", "CONTRA", "SOMENTE", "proibido citar", "[1]", "https://exemplo"]) assert.ok(p.includes(x), x);
   assert.equal(esc('<a b="1">'), "&#60;a b=&#34;1&#34;&#62;");
@@ -178,4 +178,11 @@ test("nome do órgão todo em maiúsculas fica legível", async () => {
   const { nomeDoOrgao } = await import("../indexador/partes.mjs");
   assert.deepEqual(["8ª TURMA ESPECIALIZADA", "1a. SEÇÃO ESPECIALIZADA", "CÂMARA DE DIREITO CIVIL", "2ª Turma - PREV/SERV"].map(nomeDoOrgao),
     ["8ª Turma Especializada", "1ª Seção Especializada", "Câmara de Direito Civil", "2ª Turma - PREV/SERV"]);
+});
+
+test("número do processo: acha com pontos, sem pontos, entre aspas, no meio da frase e com a UF no fim", async () => {
+  const { numeroDoProcesso, interpretar } = await import("../site/nucleo/busca.js"), n = "50159156120218240054";
+  for (const q of ["5015915-61.2021.8.24.0054", n, "processo nº 5015915-61.2021.8.24.0054 guarda"]) assert.equal(numeroDoProcesso(q), n, q);
+  assert.equal(numeroDoProcesso("art. 5º da Lei 11.343/2006"), "");
+  const g = (q) => JSON.stringify(interpretar(q).grupos.map((x) => x.alts)); assert.equal(g("5015915-61.2021.8.24.0054"), g(n)); assert.equal(g("REsp 2.160.810/SP"), g("REsp 2.160.810"));
 });

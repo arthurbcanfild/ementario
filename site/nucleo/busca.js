@@ -13,7 +13,7 @@ async function inflar(bytes) {
 const paraTexto = (b) => new TextDecoder().decode(b);
 const util = (texto) => tokens(texto).filter((k) => !k.vazia);
 // palavras comuns na fala, que não ajudam a achar o assunto
-const FALA = new Set("negou nega negaram quero preciso consegue conseguir quer saber fui fiz fez estou tenho tive queria gostaria caso assunto jurisprudencia acordao acordaos decisao decisoes julgado julgados".split(" ").map((p) => tokens(p)[0].t));
+export const FALA = new Set("negou nega negaram quero preciso consegue conseguir quer saber fui fiz fez estou tenho tive queria gostaria caso assunto jurisprudencia acordao acordaos decisao decisoes julgado julgados".split(" ").map((p) => tokens(p)[0].t));
 const chaveDe = (texto) => util(texto).map((k) => k.t).join(" ");
 
 const EXPRESSOES = new Map(); // "plano saud" -> [grupos]
@@ -44,10 +44,15 @@ export function citacaoEm(ts, i, texto) {
   return { rotulo: texto.slice(ts[i].i, n.f), alts, usado: j - i + 1 + (ano ? 1 : 0), n: n.t, i: ts[i].i, f: ano ? ts[j + 1].f : n.f };
 }
 
+// Número do processo escrito com pontos e traços: a base guarda só os algarismos. Com o número inteiro, o resto da frase não ajuda a achar.
+const CNJ = /(?<!\d)(\d{7})-?(\d{2})\.?(\d{4})\.?(\d)\.?(\d{2})\.?(\d{4})(?!\d)/, ANTIGO = /(?<!\d)(\d{4})\.(\d{6})-(\d)(?!\d)/; // o antigo é o dos tribunais estaduais até 2013
+const UF = /(\d)\/(?:AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)\b/g; // "REsp 2.160.810/SP": o estado não é outro termo
+export const numeroDoProcesso = (texto) => (CNJ.exec(texto) ?? ANTIGO.exec(texto))?.slice(1).join("") ?? "";
+
 // "dano moral OU dano material": cada lado é uma pesquisa, e vale o acórdão que servir a qualquer uma.
 // Só em maiúsculas e fora das aspas; o sinal de menos vale para a pesquisa inteira.
 export function interpretar(consulta, comSinonimos = true) {
-  const partes = consulta.split(/\s+OU\s+(?=(?:[^"“”]*["“”][^"“”]*["“”])*[^"“”]*$)/).map((c) => interpretarLado(c, comSinonimos));
+  const partes = consulta.split(/\s+OU\s+(?=(?:[^"“”]*["“”][^"“”]*["“”])*[^"“”]*$)/).map((c) => interpretarLado(numeroDoProcesso(c) || c.replace(UF, "$1"), comSinonimos));
   const lados = partes.filter((p) => p.grupos.length), junta = (k) => partes.flatMap((p) => p[k]);
   lados.forEach((p, i) => p.grupos.forEach((g) => { g.lado = i; }));
   return { grupos: junta("grupos"), fora: junta("fora"), pares: junta("pares"), negados: junta("negados"), lados: Math.max(1, lados.length) };

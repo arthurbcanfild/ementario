@@ -19,7 +19,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const pasta = process.argv[2] ?? "dados/pronto", ler = (f) => fs.readFileSync(path.join(pasta, f), "utf8"), gravar = (f, h) => fs.writeFileSync(path.join(pasta, f), h);
   const modelo = ler("tema.html"), { temas } = JSON.parse(ler("dados/entendimentos/indice.json"));
   for (const t of temas) gravar(`tema-${t.slug}.html`, comCartao(paginaDoTema(modelo, t), `tema-${t.slug}.html`));
-  for (const f of ["index.html", "entendimentos.html", "tema.html", "cobertura.html", "sobre.html"]) gravar(f, comCartao(ler(f), f));
+  for (const f of ["index.html", "entendimentos.html", "pasta.html", "tema.html", "cobertura.html", "sobre.html"]) gravar(f, comCartao(ler(f), f));
   // a hospedagem mostra esta página em qualquer endereço que não existe: os links precisam partir da raiz do site
   gravar("404.html", ler("404.html").replace("<head>", `<head>\n<base href="${new URL(CONFIG.endereco).pathname}">`));
   console.log(`páginas: ${temas.length} temas com endereço próprio`);

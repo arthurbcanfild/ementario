@@ -20,11 +20,12 @@ export function frasePlacar(total, placar) {
 }
 
 export function perguntaIa(consulta, filtros, docs, total, placar) {
-  const f = frasePlacar(total, placar);
+  // sem placar: são os acórdãos da pasta da pessoa, que não vêm de uma pesquisa só
+  const f = placar && frasePlacar(total, placar);
   return `Você vai me ajudar a analisar jurisprudência brasileira.
 
-ASSUNTO PESQUISADO: ${consulta}${filtros ? `\nFILTROS USADOS: ${filtros}` : ""}
-PLACAR DA PESQUISA: ${f.total}: ${f.partes.join("; ")}. O placar conta o resultado do recurso, não quem ganhou a causa, e a base pode não ter todos os julgados.
+${f ? `ASSUNTO PESQUISADO: ${consulta}${filtros ? `\nFILTROS USADOS: ${filtros}` : ""}
+PLACAR DA PESQUISA: ${f.total}: ${f.partes.join("; ")}. O placar conta o resultado do recurso, não quem ganhou a causa, e a base pode não ter todos os julgados.` : `MATERIAL: ${docs.length} acórdãos que eu separei. Descubra pelas ementas qual é o assunto.`}
 
 REGRAS
 1. Use SOMENTE os ${docs.length} acórdãos listados abaixo. É proibido citar, mencionar ou inventar qualquer julgado, súmula ou tema que não apareça nesta lista.
@@ -90,3 +91,11 @@ Ementa: ${d.ementa}`).join("\n")}`; }).join("\n")}
 export const soEmenta = (d) => /\/jurisprudencia\/$/.test(d.link) || emSegredo(d);
 // O tribunal marca o processo como segredo de justiça: o coletor já deixa o número e o link de fora.
 export const emSegredo = (d) => (d.processo ?? "").endsWith(" em segredo de justiça");
+
+// O número único do processo traz o ramo e o tribunal: 5015915-61.2021.8.24.0054 é da Justiça estadual (8), em Santa Catarina (24).
+// Devolve a sigla, "" se o tribunal não está na base, ou null no número antigo, que não diz.
+export function tribunalDoNumero(n, siglas) {
+  if (n.length !== 20) return null;
+  const ramo = n[13], tr = n.slice(14, 16), sigla = ramo === "5" ? "TST" : ramo === "4" ? `TRF${+tr}` : { "05": "TJBA", "07": "TJDFT", 16: "TJPR", 24: "TJSC" }[ramo === "8" ? tr : ""];
+  return siglas.includes(sigla) ? sigla : "";
+}
