@@ -4,7 +4,7 @@ São cerca de 1,5 milhão em cinco anos, com as turmas recursais. O site marca q
 justiça (quase um quarto) e publica só a ementa deles: entram sem número e sem link.
 A pesquisa junta aos acórdãos as sentenças da Corte Interamericana, que ficam de fora mas contam no total.
 
-Até cinco semanas ao mesmo tempo, cada uma com um pedido por vez e pausa. Cada semana é conferida com o total que o site informa.
+Até dez semanas ao mesmo tempo, cada uma com um pedido por vez e pausa. Cada semana é conferida com o total que o site informa.
 
 Uso: python3 coleta/tjpr.py --ano 2026 [--horas 5] [--semana AAAA-MM-DD] [--base arquivo]
 """
@@ -28,7 +28,8 @@ from trf4 import _FORA_CRIMINAL
 
 SITE = "https://portal.tjpr.jus.br/jurisprudencia/"
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
-PAUSA = 1
+FILAS = 10           # em 26/12/2026 o site respondeu em 2,5 s tanto com 5 quanto com 10 pedidos ao mesmo tempo
+PAUSA = 0.5
 POR_PAGINA = 50      # máximo aceito pelo site
 _TOTAL = re.compile(r"(\d[\d.]*) registro\(s\) encontrado\(s\), exibindo de")
 # Os acórdãos do tribunal não trazem a classe em separado: vale a primeira que a ementa diz.
@@ -63,13 +64,21 @@ def pedir(ini, fim, pagina):
         coletor.esperar(espera, erro)
 
 
+def enxugar(b):
+    """Guarda da íntegra só o começo, que tem a classe, e o fim, que tem o voto: com dez semanas na memória, faz diferença."""
+    if "Sentença da Corte IDH" in b[:20000]:
+        return "Sentença da Corte IDH"
+    m = re.search(r"Íntegra[^<]*</b>", b)
+    return b if not m or len(b) - m.end() < 40000 else b[:m.end() + 8000] + " " + b[-30000:]
+
+
 def blocos(pagina):
     """{identificador: trecho da página}. O da Corte Interamericana tem número curto."""
     r = {}
     for b in re.split(r"DOCUMENTO \d+</b>", pagina)[1:]:
         i = re.search(r'name="idsSelecionadosImp\w*" value="(\d+)"|id="ementa(\d+)"', b)
         if i:
-            r[i[1] or i[2]] = b
+            r[i[1] or i[2]] = enxugar(b)
     return r
 
 
@@ -183,4 +192,4 @@ def converter(bloco):
 
 
 if __name__ == "__main__":
-    sys.exit(coletor.rodar("TJPR", ler_semana, converter, por_ano=True, filas=coletor.FILAS))
+    sys.exit(coletor.rodar("TJPR", ler_semana, converter, por_ano=True, filas=FILAS))
