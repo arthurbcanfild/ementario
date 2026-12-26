@@ -1,0 +1,26 @@
+name: Coleta de um ano em outra máquina
+# Adianta anos antigos de tribunais com uma base por ano, ao lado da coleta normal. Só para site que aguenta: cada máquina faz
+# até cinco pedidos ao mesmo tempo (TJBA: dois por máquina; com sete no total o site cortou uma conexão). Não escolher um ano que a coleta normal esteja lendo: as duas gravam a mesma base.
+on:
+  workflow_dispatch:
+    inputs:
+      lista: { required: true, description: 'Ex.: [{"base":"TRF4","coletor":"trf4.py","ha":3}]  (ha: anos atrás)' }
+  push:
+    branches: [claude/cool-goldberg-vafaz7]
+    paths: [.github/workflows/coleta-anos.yml]
+permissions:
+  contents: write
+jobs:
+  ano:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix: { item: "${{ fromJSON(inputs.lista || '[{\"base\":\"TRF4\",\"coletor\":\"trf4.py\",\"ha\":3},{\"base\":\"TJBA\",\"coletor\":\"tjba.py\",\"ha\":4},{\"base\":\"TJBA\",\"coletor\":\"tjba.py\",\"ha\":0}]') }}" }
+    name: ${{ matrix.item.base }} há ${{ matrix.item.ha }} anos
+    concurrency: { group: "ano-${{ matrix.item.base }}-${{ matrix.item.ha }}", cancel-in-progress: false }
+    env: { GH_TOKEN: "${{ github.token }}", BASE: "${{ matrix.item.base }}", COLETOR: "${{ matrix.item.coletor }}", HA: "${{ matrix.item.ha }}", FILAS: "2" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q testes/test_regras.py
+      - run: coleta/coletar.sh "$BASE" "$COLETOR" "ano-$HA"
