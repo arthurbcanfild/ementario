@@ -461,6 +461,9 @@ class Superiores(unittest.TestCase):
             self.assertFalse(base.gravar(con, r))  # a coleta seguinte não traz de volta a cópia aberta
             linhas = con.execute("SELECT uid, processo, link, ementa FROM acordaos ORDER BY processo").fetchall()
             self.assertEqual((len(linhas), linhas[1][1]), (2, "Apelação em segredo de justiça"))
+            base.gravar(con, dict(r, uid="TRF4-3", chave="c", processo="Apelação 0000010-02.2025.4.04.7000", ementa=f"PENAL. Cita {numero} e 0000011-02.2025.4.04.7000, e {numero.replace('.', '').replace('-', '')}."))
+            self.assertEqual((reprocessar.tirar_citacoes(con), reprocessar.tirar_citacoes(con)), (1, 0))
+            self.assertEqual(con.execute("SELECT ementa FROM acordaos WHERE uid='TRF4-3'").fetchone()[0], "PENAL. Cita [número omitido] e 0000011-02.2025.4.04.7000, e [número omitido].")
             self.assertNotIn(numero, str(linhas)); self.assertNotIn("https://x/1", str(linhas[1])); self.assertEqual(linhas[0][2], "https://x/1")
             con.close()
 

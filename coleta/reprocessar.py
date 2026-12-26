@@ -51,6 +51,18 @@ def marcar_segredo(con):
     return len(achados)
 
 
+_CITADO = re.compile(r"(?<![\d.])\d{7}-?\d\d\.?\d{4}\.?\d\.?\d\d\.?\d{4}(?!\d)")
+
+
+def tirar_citacoes(con):
+    """O número desses processos também sai do texto de outras decisões que os citam."""
+    tirar = lambda t: t and _CITADO.sub(lambda m: "[número omitido]" if hashlib.sha256(re.sub(r"\D", "", m[0]).encode()).hexdigest() in DECRETADO else m[0], t)
+    novos = [(*depois, rid) for rid, *antes in con.execute("SELECT rowid, ementa, decisao FROM acordaos") if (depois := [tirar(t) for t in antes]) != antes]
+    con.executemany("UPDATE acordaos SET ementa=?, decisao=? WHERE rowid=?", novos)
+    con.commit()
+    return len(novos)
+
+
 def versao():
     """Muda quando muda uma regra ou a lista de prenomes."""
     nomes = hashlib.sha1(" ".join(sorted(regras._PRENOMES | regras._COMUNS)).encode()).hexdigest()[:8]
@@ -94,6 +106,8 @@ def main(arquivo):
     con.commit()
     if DECRETADO and (n := marcar_segredo(con)):
         print(f"{n} acórdãos com segredo decretado na própria decisão: sem número e sem link")
+    if DECRETADO and (n := tirar_citacoes(con)):
+        print(f"{n} acórdãos citavam um desses processos: número retirado do texto")
     marca = "{}e{}#{}#{}".format(versao(), regras.ESCONDE, *con.execute("SELECT count(*), max(rowid) FROM acordaos").fetchone())
     if con.execute("SELECT versao FROM feito WHERE nome='regras'").fetchone() == (marca,):
         print("nada a fazer")
