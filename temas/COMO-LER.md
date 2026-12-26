@@ -72,9 +72,10 @@ Exemplo pronto: `temas/notas/furto-insignificancia.json`.
 
 ## Lei nova
 
-Quando uma lei recente muda a resposta do tema, ponha o campo `lei` no tema, em `temas/temas.json`. Ele vira o aviso "A lei mudou em ..." no alto do resumo:
+Quando uma lei recente muda a resposta do tema, ponha a lei no campo `leis` do tema, em `temas/temas.json`. Ele vira o aviso "A lei mudou em ..." no alto do resumo:
 
-"lei":{"nome":"Lei 15.397/2026","desde":"2026-05-04","texto":"O que mudou, em até 420 letras.","link":"https://www2.camara.leg.br/..."}
+"leis":[{"nome":"Lei 15.397/2026","desde":"2026-05-04","texto":"O que mudou, em até 420 letras.","link":"https://www2.camara.leg.br/..."}]
 
 - Leia o texto oficial (Câmara ou Planalto), não notícia nem blog. `desde` é o dia em que a lei passou a valer.
+- Para achar o que mudou, abra o código atualizado no site da Câmara (`...-normaatualizada-pl.html`): cada artigo traz a lei que o alterou.
 - Diga o que mudou para o assunto da página e para quais fatos vale. Se a lei não mudou o ponto central do tema, diga isso.

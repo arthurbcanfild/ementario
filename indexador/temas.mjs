@@ -194,7 +194,7 @@ async function principal() {
     const mudou = mudancas(n?.retrato, docs, tema, prec, partes); if (mudou.length) avisos.push(`${tema.titulo}: ${mudou.join("; ")}`);
     const J = juntarPartes([contarParte(docs, tema, n), ...partes]), { contas } = J, sabe = J.total - (contas["não identificado"]?.total ?? 0), quemPoucos = sabe < J.total / 3, quem = {};
     if (!quemPoucos) for (const [k, v] of Object.entries(contas)) if (k !== "não identificado") quem[k] = v;
-    const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, pesquisa: tema.pesquisa, total: J.total, de: J.de, ate: J.ate, resumo: !!n, placar: J.placar, nomes: tema.nomes ?? null, lei: tema.lei ?? null, relacao: n?.resumo.tribunais?.relacao ?? null };
+    const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, pesquisa: tema.pesquisa, total: J.total, de: J.de, ate: J.ate, resumo: !!n, placar: J.placar, nomes: tema.nomes ?? null, leis: tema.leis ?? [], relacao: n?.resumo.tribunais?.relacao ?? null };
     const tam = gravar(tema.slug, { ...base, filtros: tema.filtros ?? {}, atualizado: cob.tribunais.map((t) => t.atualizado).sort().at(-1),
       avisos: cob.tribunais.filter((t) => t.aviso && J.dim.tribunal.includes(t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, semComparacao: tema.semComparacao ?? null, quemPoucos, recortes: tema.recortes.map((x) => x.nome), dim: J.dim, cubo: J.cubo,
       precedentes: precedentesDoTema(tema, prec), precedentesEm: prec.atualizado, consulta: consulta ?? partes[0]?.consulta, texto: n ? textoDaPagina(n, J.dim.tribunal) : null, mudou, docs: J.docs });
