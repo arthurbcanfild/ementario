@@ -169,6 +169,7 @@ export function atosDoAcordao(b, achar, marcasDe) {
   if (a === "citar") copiar(citacao(d), "Citação copiada.");
   if (a === "abnt") copiar(referenciaAbnt(d), "Referência ABNT copiada.");
   if (a === "ementa") copiar(`${d.ementa}\n${citacao(d)}`, "Ementa e citação copiadas.");
+  if (a === "enviar") navigator.share({ text: `${citacao(d)}${soEmenta(d) ? "" : `\n${d.link}`}` }).catch(() => {}); // fechou sem enviar
   if (a === "inteira") alternarEmenta(b, d, marcasDe(d));
   if (a === "guardar") {
     const tinha = naPasta(d.uid); if (!(tinha ? tirar(d.uid) : guardar(d))) return recado("Seu navegador não deixou guardar. Copie a citação.");
@@ -176,10 +177,17 @@ export function atosDoAcordao(b, achar, marcasDe) {
     barraDaPasta();
   }
 }
+const PODE_ENVIAR = typeof navigator !== "undefined" && !!navigator.share; // o "compartilhar" do próprio aparelho
 const marcarGuardado = (b, sim) => { b.textContent = sim ? "Na pasta" : "Guardar"; b.setAttribute("aria-pressed", sim); };
 // A ordem da lista, à mão: um toque troca, sem abrir os filtros.
 export const ORDENS = { relevancia: "Principais", recentes: "Mais recentes" };
 export const botoesOrdem = (atual) => Object.entries(ORDENS).map(([v, n]) => `<button type="button" data-ordem="${v}" aria-pressed="${v === atual}">${n}</button>`).join("");
+// Um toque mostra só um tribunal, com o placar dele. Aparece quando a pesquisa achou acórdãos em mais de um.
+export function botoesCorte(contas, escolhido = "") {
+  const l = Object.entries(contas).sort((a, b) => b[1] - a[1]); if (l.length < 2 && !escolhido) return "";
+  if (escolhido && !contas[escolhido]) l.push([escolhido, 0]);
+  return [["", "Todos"], ...l.map(([s, n]) => [s, `${esc(s)} <small>${num(n)}</small>`])].map(([s, t]) => `<button type="button" data-corte="${esc(s)}" aria-pressed="${s === escolhido}">${t}</button>`).join("");
+}
 export const quantosAcordaos = (n) => `${num(n)} ${n === 1 ? "acórdão" : "acórdãos"}`;
 export const copiarCitacoes = (docs) => copiar(docs.map(citacao).join("\n"), docs.length === 1 ? "Citação copiada." : `${num(docs.length)} citações copiadas.`);
 // Aparece embaixo da tela depois que a pessoa guarda algo; some quando a pasta fica vazia.
@@ -201,7 +209,7 @@ export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = 
       <h3>${esc(d.tribunal)}, ${m ? `${esc(m[1])} <span class="junto">${esc(m[2])}</span>` : esc(proc)}</h3>
       <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${d.relator}`].filter(Boolean).join(", "))}</p>${nota}
       <div class="detalhes" hidden><p>${esc(d.materia)}.${d.decisao ? ` Decisão: ${esc(d.decisao.replace(/\.$/, ""))}.` : ""}</p>${soEmenta(d) ? `<p>${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}
-        <p class="links"><a href="${esc(d.link)}" target="_blank" rel="noopener">${soEmenta(d) ? "Pesquisar" : "Abrir"} no ${esc(d.tribunal)}</a><button type="button" data-a="ementa">Copiar ementa</button><button type="button" data-a="abnt">Copiar em ABNT</button></p></div>
+        <p class="links"><a href="${esc(d.link)}" target="_blank" rel="noopener">${soEmenta(d) ? "Pesquisar" : "Abrir"} no ${esc(d.tribunal)}</a><button type="button" data-a="ementa">Copiar ementa</button><button type="button" data-a="abnt">Copiar em ABNT</button>${PODE_ENVIAR ? `<button type="button" data-a="enviar">Enviar</button>` : ""}</p></div>
       <div class="ementa">${tese ? "<b>Tese:</b> " : a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${(tese ? b < tese[1] : b < d.ementa.length) ? " …" : ""}</div>
       <div class="atos"><button class="botao cheio" type="button" data-a="citar">Copiar citação</button><button class="botao pasta" type="button" data-a="guardar" data-uid="${esc(d.uid)}" aria-pressed="${tem}">${pasta ? "Tirar" : tem ? "Na pasta" : "Guardar"}</button><button class="botao texto" type="button" data-a="inteira" aria-expanded="false">Ler ementa</button></div></li>`;
 }

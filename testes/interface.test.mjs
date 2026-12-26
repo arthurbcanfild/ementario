@@ -225,10 +225,14 @@ test("cada página avisa o navegador de todos os módulos que usa, para carregar
 });
 
 test("minha pasta: guarda sem repetir, tira e não quebra com dado estragado", async () => {
-  const m = new Map(); globalThis.localStorage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; globalThis.document ??= { querySelectorAll: () => [] }; globalThis.addEventListener ??= () => {};
+  const m = new Map(); globalThis.localStorage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) }; globalThis.document ??= { querySelectorAll: () => [] }; globalThis.addEventListener ??= () => {};
   const P = await import("../site/guardados.js"), d = (uid) => ({ uid, processo: "REsp 1", ementa: "EMENTA.", tribunal: "STJ", outro: "fica de fora" });
   P.guardar(d("a")); P.guardar(d("b")); P.guardar(d("a")); assert.deepEqual(P.lerPasta().map((x) => x.uid), ["b", "a"]); assert.ok(!("outro" in P.lerPasta()[0]) && P.naPasta("a"));
   P.tirar("b"); assert.equal(P.lerPasta().length, 1); m.set([...m.keys()][0], "{estragado"); assert.deepEqual(P.lerPasta(), []);
+  assert.ok(P.guardar(d("n")) && P.anotar("n", "usar na apelação")); assert.equal(P.lerPasta().at(-1).nota, "usar na apelação"); P.anotar("n", "  "); assert.equal(P.lerPasta().at(-1).nota, undefined); P.tirar("n");
+  for (const q of ["a", "b", "c", "d", "e", "f", "g", "B "]) P.lembrar(q); P.lembrar("x".repeat(200));
+  assert.deepEqual(P.lerRecentes(), ["B", "g", "f", "e", "d", "c"]); P.esquecerRecentes(); assert.deepEqual(P.lerRecentes(), []);
+  const { botoesCorte } = await import("../site/pecas.js"); assert.equal(botoesCorte({ STJ: 5 }), ""); assert.match(botoesCorte({ STJ: 5, TJSC: 1200 }, "STJ"), /data-corte="" aria-pressed="false">Todos.*TJSC <small>1\.200.*data-corte="STJ" aria-pressed="true"/); assert.match(botoesCorte({}, "STF"), /STF <small>0/);
   globalThis.localStorage.setItem = () => { throw Error("cheio"); }; assert.equal(P.guardar(d("c")), false); delete globalThis.document;
 });
 

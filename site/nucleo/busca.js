@@ -230,7 +230,7 @@ export class Buscador {
     return ts;
   }
 
-  // filtros: {materia:[], resultado:[], orgao:[], relator:[], classe:[], de:"AAAA-MM-DD", ate}
+  // filtros: {tribunal:[], materia:[], resultado:[], orgao:[], relator:[], classe:[], de:"AAAA-MM-DD", ate}
   async buscar(consulta, { tribunais = [], filtros = {}, sinonimos = true, ordem = "relevancia" } = {}) {
     const q = interpretar(consulta, sinonimos), ts = await this.abrir(tribunais, true);
     const N = ts.reduce((s, t) => s + t.n, 0);
@@ -315,7 +315,7 @@ export class Buscador {
       const c = t.col, L = t.listasNomes, veto = new Uint8Array(t.n);
       for (const l of fora) if (l) for (const d of l.docs) veto[d] = 1;
       const passa = campos.map((k) => filtros[k]?.length ? L[k].map((v) => filtros[k].includes(v)) : null);
-      const conta = campos.map((k) => new Uint32Array(L[k].length));
+      const conta = campos.map((k) => new Uint32Array(L[k].length)), outro = !!filtros.tribunal?.length && !filtros.tribunal.includes(t.sigla);
       for (let d = 0; d < t.n; d++) {
         if (veto[d]) continue;
         if (!ng) break; // nada do que foi escrito existe na base
@@ -331,12 +331,13 @@ export class Buscador {
         }
         if (!s) continue;
         // as contagens de um filtro ignoram o próprio filtro
-        let falhas = 0, qual = -1;
+        let falhas = outro ? 1 : 0, qual = -1;
         for (let k = 0; k < campos.length; k++) if (passa[k] && !passa[k][c[campos[k]][d]]) { falhas++; qual = k; }
         const a = t.ano[d], foraData = c.dia[d] < de || c.dia[d] > ate;
         if (!falhas) { const x = L.resultado[c.resultado[d]]; (todosAnos[a] ??= {})[x] = (todosAnos[a][x] ?? 0) + 1; }
         if (falhas || foraData) barrados++;
         if (falhas > 1 || foraData) continue;
+        if (outro) { facetas.tribunal[t.sigla] = (facetas.tribunal[t.sigla] ?? 0) + 1; continue; }
         if (falhas === 1) { conta[qual][c[campos[qual]][d]]++; continue; }
         for (let k = 0; k < campos.length; k++) conta[k][c[campos[k]][d]]++;
         hits.push({ t, d, s: s + junto[d] });

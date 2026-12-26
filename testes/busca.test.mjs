@@ -88,6 +88,11 @@ test("tribunais, exclusão, filtros e placar batem", async () => {
   const r = await busca("previdenciário", { tribunais: ["STJ"], filtros: { resultado: ["negou"] } });
   assert.deepEqual([r.total, r.placar, r.facetas.resultado], [2, { negou: 2 }, { negou: 2, em_parte: 1 }]);
   assert.equal(r.docs.every((d) => d.resultado === "negou"), true);
+  // um tribunal de cada vez: o placar é só dele, e a contagem dos outros continua para trocar
+  const so = await busca("previdenciário", { filtros: { tribunal: ["STJ"] } }), dele = await busca("previdenciário", { tribunais: ["STJ"] });
+  assert.deepEqual([so.total, so.placar, so.anos, so.facetas.tribunal], [3, dele.placar, dele.anos, { STJ: 3, TJXX: 3 }]); assert.ok(so.docs.every((d) => d.tribunal === "STJ"));
+  const dois = await busca("previdenciário", { filtros: { tribunal: ["TJXX"], resultado: ["negou"] } }), stj = await busca("previdenciário", { filtros: { resultado: ["negou"] } });
+  assert.deepEqual(dois.facetas.tribunal, stj.facetas.tribunal);
   assert.equal((await busca("previdenciário", { tribunais: ["STJ"], filtros: { de: "2023-01-01", ate: "2023-12-31" } })).total, 1);
 });
 test("número do processo e palavra inexistente", async () => {
