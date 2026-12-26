@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 16  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
+ESCONDE = 17  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -823,8 +823,13 @@ _S_SOLTO_QUE = re.compile(r"(?:(?<=(?<![\wÀ-ÿ])(?:que|QUE) )|(?<=(?:vulgo|sogr
 
 
 # o que vem antes de um prenome que pode ficar: quem julgou, quem escreveu, lugar
-_S_PRENOME_FICA = re.compile(r"(?i)(?<![\wÀ-ÿ])(?:rel(?:ator\w*|ª|a|atoria)?|red(?:ator\w*)?|des(?:embargador\w*|ª|a)?|min(?:istr\w+)?|ju[íi]z\w*|procurador\w*|promotor\w*|professor\w*|prof|doutrina\w*|autor(?:es)? cit\w*|li[çc][ãa]o|ensina\w*|leciona\w*|in|apud|coord|org|curso|manual|c[óo]digo|ed|editora|lei|s[úu]mula|hospital|cl[íi]nica|escola|col[ée]gio"
-                              r"|creche|rua|avenida|av|rodovia|pra[çc]a|bairro|vila|jardim|parque|comarca|cidade|munic[íi]pio|foro|regi[ãa]o|regional|distrito|vara|turma|c[âa]mara|santa|santo|s[ãa]o|nova|porto|dona|coronel|doutor|general|marechal|presidente|sistema|papai|visual anal[óo]gica|maria da penha)(?![\wÀ-ÿ])(?: ?\([ao]s?\))?(?:[^;()“”\[\]]| p/)*$")
+_S_PRENOME_FICA = re.compile(r"(?i)(?<![\wÀ-ÿ])(?:rel(?:ator\w*|ª|a|atoria)?|red(?:ator\w*)?|des(?:embargador\w*|ª|a)?|min(?:istr\w+)?|ju[íi]z\w*|procurador\w*|promotor\w*|professor\w*|prof|doutrina\w*|autor(?:es)? cit\w*|li[çc][ãa]o|ensina\w*|leciona\w*|in|apud|coord|org|curso|manual|c[óo]digo|ed|editora|presidente)"
+                              r"(?![\wÀ-ÿ])(?: ?\([ao]s?\))?(?:[^;()“”\[\]]| p/)*$")
+# lugar e instituição: só colado no nome, sem ponto nem vírgula no meio ("região do matagal. Segundo narrado por JONAS" não é lugar)
+_S_LUGAR_ANTES = re.compile(r"(?i)(?<![\wÀ-ÿ])(?:lei|s[úu]mula|hospital|cl[íi]nica|escola|col[ée]gio|creche|rua|avenida|av\.?|rodovia|pra[çc]a|bairro|vila|jardim|parque|condom[íi]nio|loteamento|comarca|cidade|munic[íi]pio|foro|regi[ãa]o|regional|distrito|vara|turma|c[âa]mara|santa|santo|s[ãa]o|nova|porto|dona|coronel|doutor|general|marechal|sistema|papai|visual anal[óo]gica|maria da penha)"
+                            r"(?: [^\s.,;()“”\[\]]+){0,4} $")
+_S_PAPEL_ANTES = ("declarante", "depoente", "vitima", "ofendida", "ofendido", "menor", "adolescente", "crianca", "acusado", "acusada", "reu", "re", "denunciado", "denunciada", "paciente", "apelante", "recorrente",
+                  "representado", "representada", "testemunha", "informante", "genitor", "genitora", "mae", "pai", "padrasto", "madrasta", "avo", "tio", "tia", "irmao", "irma", "filho", "filha", "companheiro", "companheira", "delegado", "delegada")
 _S_CITACAO_ANTES = re.compile(r"(?:[A-ZÀ-Ý]{3,}|[A-ZÀ-Ý][a-zà-ÿ]+|\[nome omitido\])(?: (?:JR|JÚNIOR|Júnior|FILHO|Filho|NETO|Neto)\.?)?[,.;] $")
 _S_CITACAO_DEPOIS = re.compile(r"(?: (?:[A-ZÀ-Ý]\.|[A-ZÀ-Ý][A-Za-zà-ÿ]+|d[aeo]s?|e))*(?:[.;:,)] ?(?:\(|[“\"]|[A-ZÀ-Ý][a-zà-ÿ]*|\[nome omitido\]|\[\.\.\.)|\[\.\.\.)")
 _S_AUTOR_ANTES = re.compile(r"[”\"’.] ?\($")  # ...se pretende impugnar” (Fulano, Beltrano. Novo código
@@ -837,7 +842,7 @@ def _esconder_todo_prenome(t):
         w, antes = sem_acento(m[0]).lower(), t[max(0, m.start() - 75):m.start()]
         if w not in _PRENOMES or w in _COMUNS or w in _SOLTO_NAO or _NAO_NOME.fullmatch(m[0]) or _S_FICA.fullmatch(m[0]) or _S_LUGAR.fullmatch(m[0]):
             return m[0]
-        if _S_PRENOME_FICA.search(antes) or _S_JULGADOR.search(antes[-40:]) or re.match(r"(?: [A-ZÀ-Ý][\wÀ-ÿ]+)? ?[/(–-] ?[A-Z]{2}\b|(?: d[aeo]s?| [A-ZÀ-Ý][\wÀ-ÿ]+)* - Rel\b", t[m.end():]):  # a última: "- Jussara - Rel.", a comarca
+        if _S_PRENOME_FICA.search(antes) or _S_LUGAR_ANTES.search(antes) or _S_JULGADOR.search(antes[-40:]) or re.match(r"(?: [A-ZÀ-Ý][\wÀ-ÿ]+)? ?[/(–-] ?[A-Z]{2}\b|(?: d[aeo]s?| [A-ZÀ-Ý][\wÀ-ÿ]+)* - Rel\b", t[m.end():]):  # a última: "- Jussara - Rel.", a comarca
             return m[0]
         autor = re.sub(r"(?<=, )(?:[A-ZÀ-Ý][a-zà-ÿ]+ ){1,2}$", "", antes)  # "FACHIN, Luiz Edson."
         if (_S_CITACAO_ANTES.search(autor) and autor[-2:] == ", " and not re.match(",", t[m.end():]) or _S_AUTOR_ANTES.search(antes)) and _S_CITACAO_DEPOIS.match(t, m.end()) and not m[0].isupper():
@@ -846,7 +851,7 @@ def _esconder_todo_prenome(t):
         if any(resto.startswith(j) or j.startswith(w + " ") and resto.startswith(j[:len(w) + 4]) for j in _JULGADORES):
             return m[0]
         # palavra em maiúscula colada antes ("Edson" em "Luiz Edson") ou depois: nome composto que as outras regras decidiram manter
-        vizinho = lambda v: v and (p := sem_acento(v[1]).lower()) not in _PRENOMES and p not in ("para", "quanto", "por", "com", "que", "segundo", "conforme", "contra", "entre")
+        vizinho = lambda v: v and (p := sem_acento(v[1]).lower()) not in _PRENOMES and p not in ("para", "quanto", "por", "com", "que", "segundo", "conforme", "contra", "entre", *_S_PAPEL_ANTES)
         if vizinho(re.search(r"(?<![.!?:] )(?<![\wÀ-ÿ])([A-ZÀ-Ý][a-zà-ÿ]+) $", antes)) and not m[0].isupper() or vizinho(re.match(r" ([A-ZÀ-Ý][a-zà-ÿ]+)", t[m.end():])):
             return m[0]
         return "[nome omitido]"
