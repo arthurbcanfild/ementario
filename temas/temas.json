@@ -112,7 +112,15 @@
    1241,
    1381
   ],
-  "vigiar": "33, ?§ ?4|trafico privilegiado"
+  "vigiar": "33, ?§ ?4|trafico privilegiado",
+  "stf": {
+   "RG": [
+    712
+   ],
+   "SV": [
+    59
+   ]
+  }
  },
  {
   "slug": "prisao-preventiva",
@@ -220,7 +228,12 @@
   "tambem": [
    "ingresso em domicílio sem mandado",
    "violação de domicílio fundadas razões"
-  ]
+  ],
+  "stf": {
+   "RG": [
+    280
+   ]
+  }
  },
  {
   "slug": "busca-pessoal",
@@ -282,7 +295,12 @@
   "tambem": [
    "busca pessoal",
    "busca veicular fundada suspeita"
-  ]
+  ],
+  "stf": {
+   "RG": [
+    656
+   ]
+  }
  },
  {
   "slug": "reconhecimento-de-pessoas",
@@ -338,7 +356,12 @@
   "tambem": [
    "reconhecimento fotográfico",
    "reconhecimento de pessoas art. 226"
-  ]
+  ],
+  "stf": {
+   "RG": [
+    1380
+   ]
+  }
  },
  {
   "slug": "prisao-civil-alimentos",
@@ -468,7 +491,12 @@
    "meação regime de bens casamento",
    "partilha divórcio"
   ],
-  "foraDoTitulo": "heranca|inventario|arrolamento|sucessoes|espolio|execucao fiscal"
+  "foraDoTitulo": "heranca|inventario|arrolamento|sucessoes|espolio|execucao fiscal",
+  "stf": {
+   "RG": [
+    1236
+   ]
+  }
  },
  {
   "slug": "uniao-estavel",
@@ -530,7 +558,14 @@
    "união estável requisitos",
    "união estável post mortem",
    "união estável concubinato"
-  ]
+  ],
+  "stf": {
+   "RG": [
+    529,
+    809,
+    1236
+   ]
+  }
  },
  {
   "slug": "investigacao-de-paternidade",
@@ -596,7 +631,13 @@
    "paternidade socioafetiva",
    "exame de DNA paternidade",
    "anulação de registro civil paternidade"
-  ]
+  ],
+  "stf": {
+   "RG": [
+    392,
+    622
+   ]
+  }
  },
  {
   "slug": "plano-de-saude-cobertura",
@@ -687,7 +728,12 @@
    "plano de saúde cobertura",
    "plano de saúde rol da ANS",
    "plano de saúde recusa tratamento"
-  ]
+  ],
+  "stf": {
+   "ADI": [
+    7265
+   ]
+  }
  },
  {
   "slug": "plano-de-saude-reajuste",
@@ -712,7 +758,7 @@
   "recortes": [
    {
     "nome": "Mudança de idade",
-    "regra": "faixa etaria|faixas etarias|idos[oa]"
+    "regra": "faixas? etarias?|\\bidos[oa]s?\\b"
    },
    {
     "nome": "Aumento pelo uso do plano (sinistralidade)",
@@ -720,19 +766,23 @@
    },
    {
     "nome": "Plano coletivo",
-    "regra": "coletiv"
+    "regra": "(?:planos?|contratos?|seguros?|contratacao|modalidade|reajustes?|regime)[^.]{0,60}coletiv|coletiv[oa]s? (?:empresaria|por adesao|atipic)|falsos? coletiv"
    },
    {
     "nome": "Coletivo com poucas pessoas",
-    "regra": "falso coletivo|menos de (?:30|trinta)|poucos (?:beneficiari|participant|usuari)|atipic"
+    "regra": "falsos? coletiv|coletiv[oa]s?(?: ou empresarial)? atipic|(?:menos de|inferior a|ate) (?:30|trinta)\\b[^.]{0,20}(?:beneficiari|vidas|usuari|participant)|(?:pequeno|reduzido|infimo) numero de (?:beneficiari|usuari|participant|vidas)|poucos (?:beneficiari|participant|usuari)"
    },
    {
-    "nome": "Cálculo ou perícia",
-    "regra": "atuaria|pericia|percentual"
+    "nome": "Índice da ANS",
+    "regra": "indices? (?:[\\w/-]+ ){0,6}?(?:da|pela) (?:ans\\b|agencia nacional de saude)"
+   },
+   {
+    "nome": "Novo cálculo ou perícia",
+    "regra": "calculos? atuaria|pericia|laudo pericial|prova atuarial|apuracao d[eo] percentual|(?:calculad|apura)[^.]{0,80}(?:liquidacao|cumprimento) de sentenca"
    },
    {
     "nome": "Devolução do que pagou a mais",
-    "regra": "devolucao|restituicao|repeticao|prescri"
+    "regra": "repeticao|restituicao|reembolso d[eo]s? valores|devolucao (?:simples |em dobro )?d[aeo]s? (?:valores|quantias|diferencas|montante|importancias)|devolver|prescri"
    }
   ],
   "sumulas": [
@@ -741,14 +791,20 @@
   "temas": [
    610,
    952,
-   1016
+   1016,
+   1034
   ],
   "vigiar": "reajuste.{0,120}plano|plano.{0,120}reajuste|faixa etaria",
   "tambem": [
    "plano de saúde reajuste",
    "plano de saúde sinistralidade",
    "plano de saúde faixa etária"
-  ]
+  ],
+  "stf": {
+   "RG": [
+    381
+   ]
+  }
  },
  {
   "slug": "golpe-e-fraude-bancaria",
@@ -773,40 +829,43 @@
   },
   "recortes": [
    {
+    "nome": "Movimentação fora do padrão",
+    "regra": "(?:operac|transac|movimentac)(?:ao|oes)[^.;]{0,60}atipic|atipic(?:a|as|idade)[^.;]{0,40}(?:operac|transac|movimentac)|(?:padrao|padroes|perfil|historico) de (?:consumo|uso|compras?|movimentac|gastos)|(?:perfil|padrao|historico|habitos?) d[aoe]s? (?:clientes?|consumidora?|correntistas?|conta)|fora do perfil"
+   },
+   {
+    "nome": "Falsa central ou falso funcionário",
+    "regra": "falsa central|golpe da central|fals[oa]s? (?:funcionari|atendente|gerente|prepost)"
+   },
+   {
+    "nome": "Motoboy, cartão e senha",
+    "regra": "motoboy|\\bcart(?:ao|oes)\\b|\\bsenhas?\\b"
+   },
+   {
     "nome": "Pix e transferências",
-    "regra": "\\bpix\\b|transferencias?|\\bted\\b"
-   },
-   {
-    "nome": "Cartão e senha",
-    "regra": "cartao|senha"
-   },
-   {
-    "nome": "Falso funcionário ou falsa central",
-    "regra": "falso funcionario|falsa central|central de atendimento|motoboy|engenharia social|preposto"
+    "regra": "\\bpix\\b|\\bteds?\\b|transferencias?(?! (?:integral )?d[aoe]s? (?:risco|onus|responsabilidade|recebiveis|veiculo|propriedade|titularidade))"
    },
    {
     "nome": "Boleto falso",
-    "regra": "boleto"
+    "regra": "golpe d[oe]s? (?:falso )?boleto|boletos? (?:bancarios? )?(?:fals|fraud|adulter)|(?:fraude|falsificacao|adulteracao)[^.;]{0,25} boleto|fals[oa]s? boleto"
    },
    {
     "nome": "Empréstimo não contratado",
-    "regra": "emprestimo|consignad|mutuo"
+    "regra": "emprestimo|credito consignado|cartao consignado"
    },
    {
     "nome": "Culpa da vítima",
-    "regra": "culpa (?:exclusiva|concorrente)|fato exclusivo|fortuito externo"
-   },
-   {
-    "nome": "Dano moral",
-    "regra": "danos? mora(?:l|is)"
+    "regra": "culpa (?:exclusiva|concorrente)(?! d[oa]s? (?:consumidora?|vitima|cliente|correntista)s? ou (?:de )?terceiro)(?! de terceiro)|fato exclusivo d[ao] (?:vitima|consumidora?)(?! ou (?:de )?terceiro)"
    }
   ],
   "sumulas": [
+   297,
    479
   ],
   "temas": [
    466,
-   1061
+   929,
+   1061,
+   1435
   ],
   "vigiar": "fraudes? e delitos praticados por terceiros|golpe|autenticidade da assinatura",
   "tambem": [
@@ -837,45 +896,48 @@
   },
   "nomes": {
    "autor": "Comprador",
-   "reu": "Construtora"
+   "reu": "Construtora ou outra empresa"
   },
   "recortes": [
    {
     "nome": "Aluguel ou lucros cessantes",
-    "regra": "lucros cessantes|alugue(?:l|is)|locativ"
+    "regra": "lucros cessantes|alugue(?:l|is)|locativ|locatici"
    },
    {
     "nome": "Dano moral",
-    "regra": "danos? mora(?:l|is)|extrapatrimonia"
+    "regra": "danos? mora(?:l|is)|abalo moral|extrapatrimonia"
+   },
+   {
+    "nome": "Desfazer o contrato e receber de volta",
+    "regra": "(?:rescisao|resolucao|rescindir|resolver|desfazimento) (?:contratual|(?:(?:d?[eo]s?|do referido) )?(?:contratos?|compromisso|promessa|negocio))|distrato|sumula (?:n[^0-9]{0,4})?543|(?:restituicao|devolucao) (?:imediata|integral|total|d[aeo]s? (?:parcelas|valores|quantias?|importancias?|montante)(?! pag[oa]s a titulo))"
    },
    {
     "nome": "Multa do contrato",
-    "regra": "clausula penal|multa (?:contratual|moratoria)|inversao da"
+    "regra": "clausula penal|multa (?:contratual|moratoria|compensatoria|convencional)|inversao da (?:clausula|multa)"
    },
    {
     "nome": "Prazo extra de 180 dias",
-    "regra": "tolerancia|180"
+    "regra": "tolerancia|180 ?(?:\\(|dias)"
    },
    {
-    "nome": "Devolução do que foi pago",
-    "regra": "rescisao|resolucao|restituicao|devolucao|distrato"
+    "nome": "Pandemia, chuva ou força maior",
+    "regra": "pandemia|covid|forca maior|fortuito|chuva|mao[- ]de[- ]obra"
    },
    {
-    "nome": "Juros durante a obra",
-    "regra": "juros de obra|taxa de evolucao|evolucao da obra"
-   },
-   {
-    "nome": "Pandemia, chuva ou falta de material",
-    "regra": "pandemia|covid|forca maior|caso fortuito|fortuito"
+    "nome": "Banco, corretora e outras empresas",
+    "regra": "solidari|cadeia de fornecimento|legitimidade passiva|agente financ|caixa economica"
    }
   ],
   "sumulas": [
    543
   ],
   "temas": [
+   577,
    970,
    971,
-   996
+   996,
+   1099,
+   1173
   ],
   "vigiar": "atraso.{0,60}(?:entrega|imovel)|entrega d[oa] (?:imovel|unidade|chaves)",
   "tambem": [
@@ -907,7 +969,7 @@
   },
   "nomes": {
    "autor": "Segurado",
-   "reu": "INSS"
+   "reu": "INSS ou outro órgão"
   },
   "recortes": [
    {
@@ -915,38 +977,42 @@
     "regra": "ruido"
    },
    {
-    "nome": "Uso de equipamento de proteção",
-    "regra": "\\bepi\\b|equipamento de protecao"
+    "nome": "Equipamento de proteção (EPI)",
+    "regra": "\\bepis?\\b|equipamentos? de protecao"
    },
    {
-    "nome": "Eletricidade ou perigo",
-    "regra": "eletric|periculos"
+    "nome": "Eletricidade",
+    "regra": "eletricidade|eletricist|eletricitari|tensao eletrica|alta tensao"
    },
    {
-    "nome": "Vigilante",
-    "regra": "vigilante|vigilancia armada|guarda"
+    "nome": "Produto químico, biológico ou poeira",
+    "regra": "quimic|biologic|benzeno|hidrocarbo|amianto|cancerig|poeira"
    },
    {
-    "nome": "Produtos químicos ou agentes biológicos",
-    "regra": "quimic|biologic|benzeno|hidrocarbonet|amianto|cancerig"
+    "nome": "Vigilante ou guarda",
+    "regra": "vigilante(?!, (?:materia que nao|ou seja, nao))|vigilancia armada|\\bvigias?\\b|\\bguardas? (?:civil|civis|municipa|patrimonia|portuari|noturn)"
    },
    {
-    "nome": "Laudo e PPP",
-    "regra": "\\bppp\\b|laudo|perfil profissiograf|pericia"
+    "nome": "Contagem pela profissão ou trabalho rural",
+    "regra": "categorias? (?:profissiona|funciona)|enquadramento (?:profissional|funcional|por)|presuncao legal|cana-de-acucar|empregado rural|agropecuari"
    },
    {
-    "nome": "Contribuinte individual",
-    "regra": "contribuinte individual|autonomo|cooperad"
+    "nome": "Laudo, perícia ou PPP",
+    "regra": "\\bppps?\\b|profissiografic|laudo|ltcat|pericia(?! medica)"
    }
   ],
   "sumulas": [],
   "temas": [
+   534,
+   546,
    694,
+   998,
    1031,
    1083,
    1090,
    1124,
-   1291
+   1291,
+   1366
   ],
   "vigiar": "atividade especial|tempo especial|aposentadoria especial|agente nocivo|condicoes especiais",
   "tambem": [
@@ -955,7 +1021,14 @@
    "atividade especial agentes nocivos",
    "ruído PPP EPI",
    "vigilante atividade especial"
-  ]
+  ],
+  "stf": {
+   "RG": [
+    555,
+    709,
+    1209
+   ]
+  }
  },
  {
   "slug": "pensao-por-morte",
@@ -978,41 +1051,42 @@
    "reu": "inss|instituto nacional d[oe] segur[oi](?:dade)? social|autarquia(?: previdenciaria| federal)?"
   },
   "nomes": {
-   "autor": "Segurado",
-   "reu": "INSS"
+   "autor": "Segurado ou dependente",
+   "reu": "INSS ou outro órgão"
   },
   "recortes": [
    {
     "nome": "Companheiro ou companheira",
-    "regra": "companheir|uniao estavel|concubin"
+    "regra": "companheir|uni(?:ao estavel|oes estaveis)|concubin"
    },
    {
-    "nome": "Ex-cônjuge",
-    "regra": "ex-?conjuge|ex-?espos|ex-?marido|ex-?mulher|divorciad|separad[oa]"
+    "nome": "Ex-marido ou ex-mulher",
+    "regra": "\\bex-? ?(?:conjuge|espos|marido|mulher|companheir)|divorciad|separad[oa]s? (?:judicial|de fato)|separacao (?:judicial|de fato)"
    },
    {
-    "nome": "Criança sob guarda",
-    "regra": "menor sob guarda|sob (?:a )?guarda"
+    "nome": "Filho maior ou inválido",
+    "regra": "filh[oa] (?:solteir[oa] )?(?:maior|invalid)|maior(?:es)? de (?:18|21|24|vinte)|24 (?:\\(?vinte e quatro\\)? )?anos|(?:filh|dependente|beneficiari|pensao)[^.;]{0,40}invalid|invalidez (?:ao tempo|anterior|posterior|do (?:filh|dependente|autor))|apos a maioridade|tema(?: repetitivo)?(?: n\\.?)? ?643"
    },
    {
-    "nome": "Filho com deficiência ou inválido",
-    "regra": "invalid|deficien"
+    "nome": "Pais, netos ou criança sob guarda",
+    "regra": "\\bos pais podem|pensao por morte\\. (?:mae|pais|genitor)|(?:\\bmae|genitora?|genitores|\\bpais) d[oa]s? (?:de cujus|falecid|segurad|instituidor|servidor)|falecid[oa] filh|filh[oa] falecid|(?:morte|obito) d[oe] (?:seu |sua )?filh|\\bnet[oa]s?\\b|sob (?:a |sua )?guarda|guarda (?:judicial|de fato|d[eoa] menor|provisoria)"
    },
    {
-    "nome": "Pais que dependiam do filho",
-    "regra": "genitor|mae|pais\\b|dependencia economica d[oa]s? (?:pais|mae|genitor)"
-   },
-   {
-    "nome": "Contribuição em dia",
-    "regra": "qualidade de segurado|carencia|contribuic"
+    "nome": "Se ainda era segurado",
+    "regra": "qualidade de segurad|condicao de segurad|periodo de graca|sentenca trabalhista"
    },
    {
     "nome": "Data de início e atrasados",
-    "regra": "termo inicial|data do obito|habilitacao tardia|prescri|decadencia|parcelas vencidas"
+    "regra": "habilitacao tardia|tardiamente habilitad|(?:parcelas|prestacoes|valores|diferencas) (?:vencidas|atrasad|retroativ|preterit)|pagamento retroativo|prescricao (?:quinquenal|d[ao]s? (?:parcela|prestac|fundo|direito))|termo inicial (?:da|do beneficio|para (?:a concessao|pagamento) d)"
+   },
+   {
+    "nome": "Revisão do valor",
+    "regra": "(?:pedido de|mediante|direito (?:a|de)|decadencia de|para fins de) (?:a )?revisao d[aeo]s? (?:renda|beneficio|seu|pensao|aposent)|revisao de beneficio\\. decadencia|renda mensal inicial d|reajust|revisao[^.;]{0,20}renda mensal"
    }
   ],
   "sumulas": [
    336,
+   340,
    416
   ],
   "temas": [
@@ -1020,13 +1094,23 @@
    643,
    732,
    1057,
+   1188,
+   1341,
+   1360,
    1421
   ],
   "vigiar": "pensao por morte",
   "tambem": [
    "pensão por morte"
   ],
-  "foraDoTitulo": "previdencia (?:privada|complementar)|suplementacao|complementacao de|entidade fechada|militar|servidor|administrativo\\. "
+  "foraDoTitulo": "previdencia (?:privada|complementar)|suplementacao|complementacao de|entidade fechada|militar|servidor|administrativo\\. ",
+  "stf": {
+   "RG": [
+    526,
+    529,
+    1271
+   ]
+  }
  },
  {
   "slug": "aposentadoria-rural",
@@ -1054,32 +1138,32 @@
   },
   "recortes": [
    {
-    "nome": "Só testemunhas",
-    "regra": "testemunh"
+    "nome": "Faltou documento",
+    "regra": "(?:ausencia|inexistencia|inexistia|falta|carencia) (?:de |do |da )?(?:um )?(?:inicio|prova material|documento)|inicio (?:razoavel )?de prova material insuficiente|insuficien[a-z]+ (?:do|o|de|dos) (?:inicio|documentos)|nao (?:ha|houve|constitui) inicio|(?:unicamente|exclusivamente) (?:em prova )?testemunhal"
    },
    {
-    "nome": "Documentos usados como prova",
-    "regra": "inicio de prova|prova material|documenta|certidao"
+    "nome": "Certidão, sindicato e outros papéis",
+    "regra": "certidao (?:de |eleitoral)|certidoes|sindicato|contrato de (?:parceria|arrendamento)|registro de empregado|notas? fisca|as notas referem"
    },
    {
     "nome": "Documento em nome de parente",
-    "regra": "(?:conjuge|marido|espos|genitor|pai|familiar|terceiro)"
+    "regra": "em nome d[eoa]s? (?:seu |sua |um |outro |falecido |ex-)?(?:conjuge|marido|espos|genitor|pais?\\b|mae|membro|integrante|terceiro|companheir|familiar|parente)|(?:condicao de (?:ruricola|lavrador|trabalhador rural)|qualificacao) do (?:marido|conjuge|esposo|companheiro|genitor|pai)\\b"
    },
    {
-    "nome": "Alguém da família trabalha na cidade",
-    "regra": "urban"
-   },
-   {
-    "nome": "Aposentadoria híbrida",
-    "regra": "hibrid|mista"
+    "nome": "Trabalho na cidade",
+    "regra": "(?:atividades?|trabalhos?|vinculos?|labor|empregos?|cunho|empresa|natureza)(?: [a-z]+)? urban"
    },
    {
     "nome": "Trabalho no campo perto da idade",
-    "regra": "imediatamente anterior|periodo (?:de )?carencia|idade minima|requisito etario"
+    "regra": "contemporane|tema (?:n\\.? )?642|quando completar a idade|(?:implemento|implementacao) da idade|periodo de carencia nao (?:comprovado|implementado)"
    },
    {
-    "nome": "Tamanho da terra",
-    "regra": "modulos? fiscais|tamanho da propriedade|extensao da propriedade|grande produtor"
+    "nome": "Tamanho da terra ou renda",
+    "regra": "modulos? fisca|(?:tamanho|extensao|dimensao) d[ao] (?:propriedade|imovel|area)|grande produtor|renda elevada|alta renda|volume de producao"
+   },
+   {
+    "nome": "Documento novo após perder",
+    "regra": "documentos? novos?|prova nova"
    }
   ],
   "sumulas": [
@@ -1091,12 +1175,13 @@
    532,
    533,
    554,
+   629,
    638,
    642,
    1007,
    1115
   ],
-  "vigiar": "ruricola|segurado especial|servico rural|trabalh[a-z]+ rural|economia familiar",
+  "vigiar": "ruricola|segurado especial|servico rural|trabalh[a-z]+ rural|economia familiar|prova material",
   "tambem": [
    "aposentadoria rural",
    "trabalhador rural prova testemunhal",
@@ -1104,7 +1189,12 @@
    "tempo de serviço rural",
    "aposentadoria híbrida"
   ],
-  "foraDoTitulo": "servidor|execucao fiscal|contribuicao (?:previdenciaria )?(?:ao|do) (?:funrural|senar)"
+  "foraDoTitulo": "servidor|execucao fiscal|contribuicao (?:previdenciaria )?(?:ao|do) (?:funrural|senar)",
+  "stf": {
+   "RG": [
+    350
+   ]
+  }
  },
  {
   "slug": "improbidade-dolo",
@@ -1128,32 +1218,32 @@
   },
   "recortes": [
    {
-    "nome": "Lei nova em processo antigo",
-    "regra": "14\\.230|retroa|tema n?\\.? ?1\\.?199"
+    "nome": "Intenção específica (dolo específico)",
+    "regra": "dolo (?:especifico|generico)|especial fim de agir"
    },
    {
-    "nome": "Prova do dolo",
-    "regra": "dolo|dolos"
+    "nome": "Prova do prejuízo",
+    "regra": "dano (?:presumido|in re ipsa|efetivo|patrimonial efetivo)|(?:prejuizo|lesao)(?: ao erario)? (?:presumid[oa]|efetiv[oa])|efetiv[oa] e comprovad[oa]|perda patrimonial efetiva|comprovacao (?:de|do) (?:dano|prejuizo)|(?:ausencia|inexistencia|prova) (?:de|do) (?:dano|prejuizo)"
+   },
+   {
+    "nome": "Conduta ainda está na lei?",
+    "regra": "continuidade tipico|abolitio|abolicao da improbidade|rol taxativo|taxatividade|atipicidade superveniente|superveniente atipicidade|reenquadra"
    },
    {
     "nome": "Licitação ou contratação direta",
-    "regra": "licita|dispensa|inexigibilidade|fracionamento"
+    "regra": "licitac|licitat|inexigibilidade de|contratacao direta|fracionamento"
    },
    {
     "nome": "Contratação sem concurso",
-    "regra": "sem concurso|temporari|nepotismo|contratacao (?:de )?(?:servidor|pessoal)"
-   },
-   {
-    "nome": "Bloqueio de bens",
-    "regra": "indisponibilidade|bloqueio"
+    "regra": "sem (?:a realizacao de |previo )?concurso|contratacao temporaria|servidores temporarios|nepotismo|contratacao (?:irregular )?de (?:servidor|pessoal)"
    },
    {
     "nome": "Prescrição",
-    "regra": "prescri"
+    "regra": "prescricao|prescrit[oa]s?\\b|imprescrit"
    },
    {
     "nome": "Tamanho da pena",
-    "regra": "dosimetria|proporcionalidade|sanc(?:ao|oes)|razoabilidade"
+    "regra": "dosimetria|suspensao (?:dos|de) direitos politicos|multa civil|(?:alteracao|desproporcionalidade|proporcionalidade|reducao|revisao|adequacao) das (?:sancoes|penas|penalidades)|sancoes impostas"
    }
   ],
   "sumulas": [
@@ -1173,7 +1263,14 @@
   "tambem": [
    "improbidade administrativa dolo específico",
    "improbidade administrativa Lei 14.230 retroatividade"
-  ]
+  ],
+  "stf": {
+   "RG": [
+    1199,
+    309,
+    897
+   ]
+  }
  },
  {
   "slug": "concurso-publico-nomeacao",
@@ -1203,36 +1300,37 @@
   "recortes": [
    {
     "nome": "Dentro das vagas do edital",
-    "regra": "dentro d[oa]s? (?:numero de )?vagas|numero de vagas (?:previst|ofertad|oferecid)"
+    "regra": "^.{0,450}\\baprova(?:d[oa]s?|cao) dentro d[oa]s? (?:numero de )?vagas"
    },
    {
-    "nome": "Cadastro de reserva",
-    "regra": "cadastro (?:de )?reserva|fora d[oa]s? (?:numero de )?vagas|excedente|alem d[oa]s? (?:numero de )?vagas"
+    "nome": "Fora das vagas ou cadastro de reserva",
+    "regra": "cadastro (?:de )?reserva|(?:fora|alem) d[oa]s? (?:numero de )?vagas|\\bexcedentes?\\b"
    },
    {
-    "nome": "Contratação de temporários no lugar",
-    "regra": "temporari|precari|terceiriz|preteri"
+    "nome": "Temporários ou terceirizados no lugar",
+    "regra": "temporari|terceiriz|(?<!ou )contratac(?:ao|oes) (?:de pessoal )?(?:de forma |a titulo )?precari"
    },
    {
-    "nome": "Desistência de quem estava na frente",
-    "regra": "desist|renuncia|exonerac"
+    "nome": "Quem estava na frente saiu ou desistiu",
+    "regra": "desistencia|desisti(?:u|do|ram)|exonera(?:cao|d)"
    },
    {
-    "nome": "Prazo do concurso",
-    "regra": "prazo de validade|validade do (?:concurso|certame)|expirad|decadencia"
+    "nome": "Falta de verba do governo",
+    "regra": "restric(?:ao|oes) (?:financeira|orcamentaria)|(?:impossibilidade|crise|dificuldades?|razoes|recuperacao) (?:financeira|orcamentaria|fiscal)|limites orcamentarios|(?:ausencia|falta|inexistencia) de (?:disponibilidade|dotacao) (?:financeira|orcamentaria)|limite prudencial|responsabilidade fiscal"
    },
    {
-    "nome": "Nomeação atrasada e indenização",
-    "regra": "nomeacao tardia|tardi|indeniza|remuneracao retroativa|efeitos (?:financeiros|funcionais)"
+    "nome": "Prazo para entrar na Justiça",
+    "regra": "prescricao(?! trazida)|prescricional|decadencia\\b|prazo decadencial"
    },
    {
     "nome": "Cotas ou pessoa com deficiência",
-    "regra": "cotas?\\b|deficien|autodeclara|heteroidentifica|negr[oa]s|pard[oa]s"
+    "regra": "(?:pessoas?|candidat[oa]s?) (?:com|portador(?:a|es)? de) (?:deficiencia|necessidades especiais)|portador(?:a|es)? de deficiencia|\\bcotas? racia|\\bcotistas?\\b|candidat[oa]s? negr|heteroidentifica|autodeclara"
    }
   ],
   "sumulas": [
    266,
-   377
+   377,
+   552
   ],
   "temas": [
    1094
@@ -1243,7 +1341,16 @@
    "concurso público cadastro de reserva",
    "concurso público preterição",
    "candidato aprovado direito subjetivo à nomeação"
-  ]
+  ],
+  "stf": {
+   "RG": [
+    161,
+    671,
+    683,
+    784,
+    1164
+   ]
+  }
  },
  {
   "slug": "fornecimento-de-medicamento",
@@ -1274,23 +1381,23 @@
   "recortes": [
    {
     "nome": "Remédio fora da lista do SUS",
-    "regra": "nao (?:incorporad|padronizad|constante|previst)|fora da lista|\\bconitec\\b|\\brename\\b|tema n?\\.? ?(?:106|1\\.?234|6)\\b"
+    "regra": "^(?!.*(?:medicamento (?:oncologico )?(?:foi |esta )?incorporado ao|procedimentos padronizados no) sus(?!,? (?:mas|porem))).*(?:nao (?:incorporad|incorporac|padronizad|constante|previst|incluid)|fora da lista)"
    },
    {
-    "nome": "Sem registro na Anvisa",
-    "regra": "anvisa|sem registro|registro sanitario"
+    "nome": "Remédio que já está no SUS",
+    "regra": "(?<!nao |nao foi |nao e |nao esta )(?:incorporad|padronizad)[oa]s? (?:ao|no|pelo|no ambito do) (?:sus|sistema unico)|medicamentos? (?:oncologico )?(?:incorporado|padronizado)"
    },
    {
-    "nome": "Quem responde: União, estado ou município",
-    "regra": "solidari|polo passivo|litisconsorc|competencia|legitimidade"
+    "nome": "Recusa da Conitec e regras novas do STF",
+    "regra": "\\bconitec\\b|sumulas? vinculantes? (?:n\\.? ?)?6[01]\\b|temas? (?:n\\.? ?)?(?:1\\.?234 e )?0?6(?:/| d[ao] | \\(| e )"
    },
    {
-    "nome": "Falta de dinheiro do paciente",
-    "regra": "hipossufici|incapacidade financeira|capacidade financeira|carenci"
+    "nome": "Laudo médico e parecer técnico",
+    "regra": "laudo|relatorio medico|prescric(?:ao|oes) medica|nat-?jus|parecer(?:es)? tecnic|nota tecnica|pericia"
    },
    {
-    "nome": "Laudo médico",
-    "regra": "laudo|relatorio medico|prescric(?:ao|oes) medica|nat-?jus|pericia"
+    "nome": "União, estado ou município",
+    "regra": "responsabilidade solidaria|obrigacao solidaria|solidariedade|polo passivo|litisconsorc|legitimidade passiva|legitimidade da uniao|conflito (?:negativo )?de competencia|competencia d[ao] (?:justica|juizo)"
    },
    {
     "nome": "Bloqueio de dinheiro público ou multa",
@@ -1307,14 +1414,29 @@
    98,
    106,
    686,
-   766
+   766,
+   1313
   ],
-  "vigiar": "fornec[a-z]+ (?:de |do )?(?:medicament|tratamento)|medicamentos nao incorporados|tratamento medico",
+  "vigiar": "fornec[a-z]+ (?:de |do )?(?:medicament|tratamento)|medicamentos nao incorporados|tratamento medico|direito a saude|acoes? .{0,30}saude",
   "tambem": [
    "fornecimento de medicamento",
    "medicamento não incorporado SUS",
    "medicamento União polo passivo",
    "tratamento médico SUS"
-  ]
+  ],
+  "stf": {
+   "RG": [
+    6,
+    500,
+    793,
+    1161,
+    1234,
+    1466
+   ],
+   "SV": [
+    60,
+    61
+   ]
+  }
  }
 ]

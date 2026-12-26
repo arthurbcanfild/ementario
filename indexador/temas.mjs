@@ -54,11 +54,16 @@ export function escolherLeitura(docs, n = 60) {
 export function precedentesDoTema(tema, prec) {
   const s = (tema.sumulas ?? []).map((n) => prec.sumulas.find((x) => x.numero === n)).filter(Boolean).map((x) => ({ nome: `Súmula ${x.numero} do STJ`, texto: x.texto, julgado: x.julgado, situacao: x.cancelada ? "Cancelada" : "", link: x.link }));
   const t = (tema.temas ?? []).map((n) => prec.temas.find((x) => x.tipo === "Tema" && x.numero === n)).filter(Boolean).map((x) => ({ nome: `Tema repetitivo ${x.numero} do STJ`, texto: x.tese || x.questao, semTese: !x.tese, julgado: x.julgado, situacao: x.situacao, link: x.link }));
-  return [...s, ...t];
+  return [...doSTF(tema, prec).map((x) => ({ nome: NOME_STF[x.tipo](x.numero), texto: x.tese || x.questao, semTese: !x.tese, situacao: x.tese ? "" : "Ainda sem decisão final", link: x.link })), ...s, ...t];
 }
+const NOME_STF = { RG: (n) => `Tema ${n} do STF (repercussão geral)`, SV: (n) => `Súmula Vinculante ${n} do STF`, ADI: (n) => `ADI ${n} do STF` };
+const doSTF = (tema, prec) => Object.entries(tema.stf ?? {}).flatMap(([tipo, l]) => l.map((n) => {
+  const x = prec.stf.find((y) => y.tipo === tipo && y.numero === n); if (!x) throw new Error(`${tema.slug}: ${tipo} ${n} do STF não está na lista oficial`); return x; }));
+export const lerPrecedentes = () => { const p = ler("dados/precedentes/STJ.json"), f = ler("dados/precedentes/STF.json"); return { ...p, stf: f.itens, atualizado: [p.atualizado, f.atualizado].sort()[0] }; };
 // tudo o que é oficial e fala do assunto; serve para avisar quando surgir algo novo
 export function vigiados(tema, prec) {
   const v = re(tema.vigiar), r = {};
+  for (const x of doSTF(tema, prec)) r[NOME_STF[x.tipo](x.numero)] = x.tese ? "com tese" : "sem tese";
   if (!v) return r;
   for (const x of prec.sumulas) if (v.test(limpo(x.texto)) || tema.sumulas?.includes(x.numero)) r[`Súmula ${x.numero}`] = x.cancelada ? "cancelada" : "vigente";
   for (const x of prec.temas) if (x.tipo === "Tema" && (v.test(limpo(`${x.questao} ${x.tese}`)) || tema.temas?.includes(x.numero))) r[`Tema ${x.numero}`] = x.tese ? `com tese (${x.julgado})` : "sem tese";
@@ -72,14 +77,14 @@ export function retrato(docs, tema, prec) {
 export function mudancas(antes, docs, tema, prec) {
   if (!antes) return [];
   const m = [], agora = vigiados(tema, prec);
-  for (const [k, v] of Object.entries(agora)) if (antes.precedentes[k] !== v) m.push(`${k} do STJ: ${antes.precedentes[k] ? "situação alterada" : "novo"}`);
+  for (const [k, v] of Object.entries(agora)) if (antes.precedentes[k] !== v) m.push(`${/STF/.test(k) ? k : k + " do STJ"}: ${antes.precedentes[k] ? "situação alterada" : "novo"}`);
   const novos = docs.filter((d) => d.julgado > antes.ate), taxa = (p, n) => ((p.aceitou ?? 0) + (p.em_parte ?? 0)) / n, pn = retrato(novos, tema, prec).placar;
   if (novos.length >= 50) { const a = taxa(antes.placar, antes.total), n = taxa(pn, novos.length); if (Math.abs(n - a) >= 0.1) m.push(`recursos aceitos passaram de ${Math.round(a * 100)}% para ${Math.round(n * 100)}% nos ${novos.length} acórdãos mais novos`); }
   return m;
 }
 
 async function principal() {
-  const args = process.argv.slice(2), temas = ler("temas/temas.json"), prec = ler("dados/precedentes/STJ.json"), b = new Buscador(fonteLocal(PUB));
+  const args = process.argv.slice(2), temas = ler("temas/temas.json"), prec = lerPrecedentes(), b = new Buscador(fonteLocal(PUB));
   if (args[0] === "--ler") {
     fs.mkdirSync("dados/leitura", { recursive: true });
     const tema = temas.find((t) => t.slug === args[1]), { docs } = await acharTema(b, tema), l = escolherLeitura(docs, +(args[2] ?? 60));
@@ -102,7 +107,7 @@ async function principal() {
     const ordem = new Map(docs.map((d, i) => [d.uid, i])), datas = docs.map((d) => d.julgado).sort();
     const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, total: docs.length, de: datas[0], ate: datas.at(-1), resumo: !!n };
     fs.writeFileSync(path.join(SAIDA, `${tema.slug}.json`), JSON.stringify({ ...base, pesquisa: tema.pesquisa, filtros: tema.filtros ?? {}, atualizado: cob.tribunais.map((t) => t.atualizado).sort().at(-1),
-      avisos: cob.tribunais.filter((t) => t.aviso && docs.some((d) => d.tribunal === t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, nomes: tema.nomes ?? null, recortes: tema.recortes.map((x) => x.nome), dim, cubo: [...cubo].map(([k, v]) => [...k.split(",").map(Number), v]),
+      avisos: cob.tribunais.filter((t) => t.aviso && docs.some((d) => d.tribunal === t.sigla)).map((t) => `${t.sigla}: ${t.aviso}`), lados: tema.lados, nomes: tema.nomes ?? null, quemPoucos: docs.filter((d) => d.quem).length < docs.length / 3, recortes: tema.recortes.map((x) => x.nome), dim, cubo: [...cubo].map(([k, v]) => [...k.split(",").map(Number), v]),
       precedentes: precedentesDoTema(tema, prec), precedentesEm: prec.atualizado, consulta, texto: n ? { ...n.resumo, feito: n.feito, lidos: Object.keys(n.notas).length } : null, mudou,
       docs: [...sel.values()].sort((a, c) => ordem.get(a.uid) - ordem.get(c.uid)).map((d) => ({ uid: d.uid, tribunal: d.tribunal, processo: d.processo, orgao: d.orgao, relator: d.relator, julgado: d.julgado, publicado: d.publicado, materia: d.materia, resultado: d.resultado, decisao: d.decisao, ementa: d.ementa, link: d.link, quem: d.quem ?? "", m: d.mascara, nota: d.nota && { texto: d.nota.nota, lado: d.nota.lado, trecho: d.nota.trecho } })) }));
     indice.push(base);

@@ -49,8 +49,9 @@ function desenharNumeros() {
   $("grafico").innerHTML = $("tabela").innerHTML = ""; if (r.total) graficoAnos($("grafico"), $("tabela"), r.anos);
   $("recortes").innerHTML = `<div class="linhas">${cabeca("A ementa fala de")}${T.recortes.map((n, i) => linha(`data-r="${i}"`, n, somar({ recortes: new Set([...est.recortes, i]) }), est.recortes.has(i))).join("")}</div>`;
   const todos = ["defesa", "mp", "autor", "reu", ""].filter((q) => T.dim.quem.includes(q)).map((q) => [q, somar({ quem: q })]), ni = todos.find(([q]) => q === "")?.[1].total ?? 0, soma = todos.reduce((s, [, x]) => s + x.total, 0);
-  $("notaQuem").textContent = `A ementa permitiu identificar em ${num(soma - ni)} de ${num(soma)} acórdãos.`;
-  $("quem").innerHTML = `<div class="linhas">${cabeca("Quem recorreu ou pediu")}${todos.map(([q, x]) => linha(`data-q="${q}"`, nomeQuem(q), x, est.quem === q)).join("")}</div>`;
+  // com poucos identificados, uma tabela enganaria: fica só a frase
+  const poucos = T.quemPoucos; $("notaQuem").textContent = poucos ? `Neste assunto, a ementa só deixa claro quem recorreu em ${num(soma - ni)} de ${num(soma)} acórdãos. É pouco para um placar por quem recorreu; quando dá para saber, está escrito em cada acórdão abaixo.` : `A ementa permitiu identificar em ${num(soma - ni)} de ${num(soma)} acórdãos.`;
+  $("quem").innerHTML = poucos ? "" : `<div class="linhas">${cabeca("Quem recorreu ou pediu")}${todos.map(([q, x]) => linha(`data-q="${q}"`, nomeQuem(q), x, est.quem === q)).join("")}</div>`;
   $("ativos").innerHTML = [...est.recortes].map((i) => [`data-r="${i}"`, T.recortes[i]]).concat(est.quem === null ? [] : [[`data-q="${est.quem}"`, nomeQuem(est.quem)]]).map(([a, n]) => `<button type="button" ${a} aria-label="Retirar filtro ${esc(n)}">${esc(n)} ✕</button>`).join("");
 }
 function desenharFiltros() {
@@ -85,8 +86,9 @@ function desenharLista(zerar = true) {
 }
 
 function desenharOficial() {
-  $("oficial").innerHTML = `<h2>Súmulas e temas repetitivos</h2>` + (T.precedentes.length ? `<ul class="oficiais">${T.precedentes.map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<p>${x.semTese ? "<b>Ainda sem tese fixada.</b> Questão em análise: " : ""}${esc(x.texto.length > 700 ? x.texto.slice(0, 700).replace(/\s+\S*$/, "") + " …" : x.texto)}</p></li>`).join("")}</ul>
-    <p class="nota">Fonte: Superior Tribunal de Justiça, lista de ${dataBr(T.precedentesEm)}. As súmulas e os temas do STF ainda não estão na base.</p>` : `<p>Não encontramos súmula ou tema repetitivo do STJ sobre este assunto.</p>`);
+  const texto = (x) => { const v = x.texto.length > 700 ? x.texto.slice(0, 500).replace(/\s+\S*$/, "") : ""; return v ? `${esc(v)} … <details class="resto"><summary>Ler o texto inteiro</summary>${esc(x.texto)}</details>` : esc(x.texto); };
+  $("oficial").innerHTML = `<h2>Súmulas e temas do STF e do STJ</h2>` + (T.precedentes.length ? `<ul class="oficiais">${T.precedentes.map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<div>${x.semTese ? "<b>Ainda sem tese fixada.</b> Questão em análise: " : ""}${texto(x)}</div></li>`).join("")}</ul>
+    <p class="nota">Fontes: Superior Tribunal de Justiça e Banco Nacional de Precedentes do CNJ (textos do STF), listas de ${dataBr(T.precedentesEm)}.</p>` : `<p>Não encontramos súmula ou tema do STF ou do STJ sobre este assunto.</p>`);
 }
 
 const refazer = () => { desenharNumeros(); desenharLista(); };

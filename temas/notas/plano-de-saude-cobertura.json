@@ -308,7 +308,7 @@
   "pontos": [
    {
     "titulo": "Tratamento fora da lista da ANS",
-    "texto": "Estar fora da lista não basta para recusar: pesam a prova científica de que o tratamento funciona, a opinião de órgãos técnicos e a falta de opção eficaz na lista [STJ-000907759] [STJ-936896]. Mas só a receita do médico também não basta: sem prova de eficácia, foi aceita a recusa do neurofeedback [STJ-940449]. Quando a decisão anterior não examinou esses pontos, o STJ mandou julgar de novo [STJ-940107] [STJ-939806]. Há divergência no modo de ver a lista: uns acórdãos a tratam como simples exemplo [STJ-928507] [STJ-939459], outros como regra que admite exceções [STJ-939812] [STJ-939809]."
+    "texto": "O STF decidiu, na ADI 7265, que o plano deve cobrir tratamento fora da lista se houver, ao mesmo tempo: receita de profissional habilitado, nenhuma recusa expressa da ANS, falta de opção adequada na lista, eficácia provada por ciência de alto nível e registro na Anvisa. Nos casos lidos do STJ, estar fora da lista não basta para recusar: pesam a prova científica de que o tratamento funciona, a opinião de órgãos técnicos e a falta de opção eficaz na lista [STJ-000907759] [STJ-936896]. Mas só a receita do médico também não basta: sem prova de eficácia, foi aceita a recusa do neurofeedback [STJ-940449]. Quando a decisão anterior não examinou esses pontos, o STJ mandou julgar de novo [STJ-940107] [STJ-939806]. Há divergência no modo de ver a lista: uns acórdãos a tratam como simples exemplo [STJ-928507] [STJ-939459], outros como regra que admite exceções [STJ-939812] [STJ-939809]."
    },
    {
     "titulo": "Câncer",
@@ -320,7 +320,7 @@
    },
    {
     "titulo": "Autismo e terapias especiais",
-    "texto": "No autismo, o plano deve cobrir o tratamento com vários profissionais e o método ABA, sem limite de sessões [STJ-000833861] [STJ-000867636]. TheraSuit e Pediasuit já foram vistos como experimentais [STJ-000847307] [STJ-000867636], mas a Segunda Seção mandou cobrir o TheraSuit em agosto de 2025 [STJ-000920370], e a Quarta Turma fez o mesmo depois com os dois métodos [STJ-938146] [STJ-952473]. Ainda assim, em setembro de 2025 a Terceira Turma negou o Pediasuit [STJ-928580]. Também ficaram sem cobertura obrigatória a equoterapia [STJ-938146] e o método Cuevas Medek [STJ-952473]."
+    "texto": "No autismo, o plano deve cobrir o tratamento com vários profissionais e o método ABA, sem limite de sessões [STJ-000833861] [STJ-000867636]. O Tema 1295 confirma: é abusivo limitar o número de sessões. TheraSuit e Pediasuit já foram vistos como experimentais [STJ-000847307] [STJ-000867636], mas a Segunda Seção mandou cobrir o TheraSuit em agosto de 2025 [STJ-000920370], e a Quarta Turma fez o mesmo depois com os dois métodos [STJ-938146] [STJ-952473]. Ainda assim, em setembro de 2025 a Terceira Turma negou o Pediasuit [STJ-928580]. Também ficaram sem cobertura obrigatória a equoterapia [STJ-938146] e o método Cuevas Medek [STJ-952473]."
    },
    {
     "titulo": "Internação em casa, materiais e urgência",
@@ -358,6 +358,7 @@
    "nao_identificado": 5
   },
   "precedentes": {
+   "ADI 7265 do STF": "com tese",
    "Súmula 302": "vigente",
    "Súmula 469": "cancelada",
    "Súmula 597": "vigente",

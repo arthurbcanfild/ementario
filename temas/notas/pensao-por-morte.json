@@ -1,0 +1,381 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-000896460": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O filho queria a pensão do pai desde a morte, em 2009, mas só fez o pedido em 2022. O tribunal negou: quando outros dependentes já recebem, vale a data do pedido, para o INSS não pagar duas vezes.",
+   "trecho": "o termo inicial para a concessão da pensão por morte é a data do requerimento administrativo do segurado tardiamente habilitado"
+  },
+  "STJ-000812000": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Um filho maior de 21 anos e inválido ficou com a pensão da mãe, mesmo já recebendo aposentadoria por invalidez. O recurso dizia que ele não dependia dela, mas o STJ não reexamina provas.",
+   "trecho": "O fato de o recorrido receber proventos de aposentadoria por invalidez não afasta, por si só, a existência de dependência econômica"
+  },
+  "STJ-1478427": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O INSS conseguiu que a pensão por morte presumida comece na decisão do juiz que declara a ausência, e não na data da morte presumida. Vale até para criança: a proteção dela é só contra a prescrição das parcelas.",
+   "trecho": "A condição de incapaz não desloca a DIB para a data do óbito presumido, mas apenas afasta a prescrição das parcelas devidas a partir da DIB"
+  },
+  "STJ-000829599": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A viúva pediu para rever a pensão corrigindo a aposentadoria do marido, de 1992. O INSS recorreu e ganhou: o prazo de dez anos se conta pela aposentadoria, e não pela pensão, e já tinha acabado quando ela entrou na Justiça, em 2010.",
+   "trecho": "o termo inicial do prazo decadencial do direito à revisão do benefício de pensão por morte é contado do ato de concessão da aposentadoria do instituidor da pensão"
+  },
+  "STJ-1435668": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A pensão foi cortada num caso de novo casamento, e a Justiça mandou voltar a pagar, desde o pedido de 2014. A beneficiária recorreu, mas o STJ não analisou o caso porque o recurso não indicou a lei violada.",
+   "trecho": "para determinar o restabelecimento desde a DER em 19/05/2014"
+  },
+  "STJ-000879526": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O tribunal anterior havia estendido a pensão até os 24 anos ou o fim da faculdade. A decisão ficou valendo por motivo de processo: faltou um recurso ao STF sobre a parte constitucional. O STJ não disse que esse direito existe.",
+   "trecho": "contém fundamento constitucional não impugnado mediante recurso extraordinário"
+  },
+  "STJ-1155321": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A viúva que tinha direito à pensão morreu depois do marido. Os valores que ela não recebeu vão para os sucessores dela, e não para os dele. O regime de separação de bens não tira da esposa o direito à pensão.",
+   "trecho": "não condiciona a qualidade de dependente cônjuge ao regime de bens adotado no casamento"
+  },
+  "STJ-1477757": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O INSS recorreu e ganhou: não se pode receber ao mesmo tempo mais de uma pensão deixada por cônjuge ou companheiro. A pessoa pode escolher a mais vantajosa.",
+   "trecho": "vedar a percepção simultânea das pensões por morte, com ressalva do direito de opção pelo benefício mais vantajoso"
+  },
+  "STJ-000806299": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A pensão era dividida em 90% para a companheira e 10% para a ex-mulher, e o INSS mudou por conta própria para metade cada uma. O tribunal mandou voltar à divisão original, com atrasados: vale a lei da época em que a pensão foi concedida.",
+   "trecho": "não é possível à autarquia previdenciária, sponte própria, alterar a distribuição do benefício"
+  },
+  "STJ-000906714": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "É previdência privada, não INSS. A fundação recorreu contra a inclusão da ex-mulher na pensão e perdeu: basta provar que ela dependia do falecido, mesmo sem ter sido inscrita antes no plano.",
+   "trecho": "a obrigação de pagamento da pensão decorre da demonstração da dependência econômica, não sendo necessária a prévia inscrição como beneficiária"
+  },
+  "STJ-953343": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "É previdência complementar, não INSS. A falta de inscrição no plano não impede a pensão de quem prova que era da família e dependia do falecido. O recurso contra a pensão, que pedia perícia, foi negado.",
+   "trecho": "não impede o reconhecimento do direito à suplementação de pensão por morte na previdência complementar, desde que comprovada a dependência econômica"
+  },
+  "STJ-000876009": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Só definiu onde o processo corre: pedido de pensão por morte ao INSS vai para a Justiça Federal, mesmo quando a morte foi em acidente de trabalho.",
+   "trecho": "compete à Justiça Federal processar e julgar as ações de concessão ou revisão do benefício previdenciário de pensão por morte"
+  },
+  "STJ-000881573": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Um dependente incapaz fez o pedido quando outros já tinham recebido a pensão. O tribunal manteve a regra: nesse caso, a parte dele conta da data do pedido, e não de antes.",
+   "trecho": "na hipótese em que esse benefício previdenciário já tiver sido pago pela autarquia aos demais dependentes do falecido, é a data do requerimento administrativo"
+  },
+  "STJ-000886009": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O aposentado morreu no meio do processo em que cobrava atrasados do INSS. A viúva recorreu e conseguiu afastar os filhos maiores: esses valores vão primeiro para quem tem direito à pensão por morte.",
+   "trecho": "são pagos, prioritariamente, aos dependentes habilitados à pensão por morte"
+  },
+  "STJ-928452": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "É previdência privada, não INSS. O ex-cônjuge pôde entrar na divisão da pensão mesmo sem inscrição anterior, porque ficou provado que dependia do falecido. O recurso contra a inclusão foi negado.",
+   "trecho": "ser possível a inclusão tardia de beneficiário no programa de previdência privada, visando à suplementação de pensão por morte"
+  },
+  "STJ-000863787": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Dependente incapaz que faz o pedido mais tarde só recebe o período anterior se a pensão não foi paga a outra pessoa: o INSS não paga a mesma pensão duas vezes. O recurso também tinha falhas. A ementa não diz quem recorreu.",
+   "trecho": "somente produzirá efeito financeiro se a pensão não tiver sido paga a outro beneficiário"
+  },
+  "STJ-000838191": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O tribunal anterior mandou voltar a pagar a pensão de uma jovem até os 24 anos ou o fim da faculdade, com atrasados. Isso ficou valendo só porque o recurso contra a decisão chegou fora do prazo; o STJ não discutiu a idade.",
+   "trecho": "até que ela complete 24 anos ou até a conclusão do curso universitário"
+  },
+  "STJ-000844550": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Um pai pediu a pensão do filho solteiro e perdeu, porque não provou que dependia dele. Os pais só podem receber quando não há dependente da primeira classe, e precisam provar a dependência.",
+   "trecho": "a pensão por morte não seria devida em virtude da ausência de demonstração da dependência econômica do autor em relação a seu falecido filho"
+  },
+  "STJ-1521461": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O INSS mudou o reajuste de uma pensão de ex-combatente com base numa lei de 1971 e perdeu. Como o direito à aposentadoria nasceu na lei de 1963, os reajustes seguem essa lei, e isso vale também para a pensão.",
+   "trecho": "Esse entendimento alcança a pensão por morte decorrente do benefício originário"
+  },
+  "STJ-1477636": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "De 2015 a 2021, a esposa dividiu a pensão com outra mulher por ordem provisória da Justiça, que depois caiu. Ela cobrou a diferença do INSS, mas ele recorreu e ganhou nesse ponto: só cumpriu a ordem e não paga a mesma parte duas vezes.",
+   "trecho": "a autarquia previdenciária não pode ser duplamente condenada ao pagamento da cota-parte de pensão por morte"
+  },
+  "STJ-000822881": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O INSS tentou derrubar uma decisão definitiva, dizendo que pagou a pensão em dobro a duas dependentes. Perdeu: podia ter avisado disso no processo original e não avisou.",
+   "trecho": "o título judicial transitado em julgado merece ser preservado"
+  },
+  "STJ-1447420": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma neta que dependia da avó ganhou a pensão, mas o benefício assistencial (BPC) que ela já recebia será descontado dos atrasados. O recurso contra o desconto foi negado: a lei não deixa somar os dois.",
+   "trecho": "o que impõe compensação entre parcelas, para evitar enriquecimento sem causa"
+  },
+  "STJ-000892489": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A pensionista queria rever a aposentadoria que deu origem à pensão e perdeu. Se já acabou o prazo da lei para corrigir a aposentadoria, também não dá mais para corrigir a pensão.",
+   "trecho": "Decaído o direito de revisar o benefício originário, o pedido de revisão da pensão por morte não mais poderá ser exercido pela parte beneficiária"
+  },
+  "STJ-000906576": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A companheira recebia a pensão, e a Justiça deu parte dela à mãe do falecido sem chamar a companheira ao processo. Essa decisão foi anulada: havendo companheira, a mãe não entra. O caso voltou ao início para novo julgamento.",
+   "trecho": "fica excluída a possibilidade de concessão à genitora do falecido, pertencente a classe subsequente"
+  },
+  "STJ-000800348": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O INSS recorreu e ganhou: o prazo para pedir a revisão da pensão conta da concessão do benefício que deu origem a ela, e não da concessão da própria pensão.",
+   "trecho": "no caso a pensão por morte, é contado do ato de concessão do benefício originário"
+  },
+  "STJ-924516": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma criança pediu a pensão fora do prazo e queria receber desde a morte. O tribunal negou: a pensão começa na data do pedido. A proteção do menor é outra: a prescrição não corre contra ele para cobrar as parcelas a partir daí.",
+   "trecho": "A aplicação dos marcos temporais do art. 74 não implica o afastamento da proteção conferida aos incapazes"
+  },
+  "STJ-000866168": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Só definiu onde o processo corre: em regra, pedidos de concessão ou revisão de pensão por morte vão para a Justiça Federal, não importa como o segurado morreu.",
+   "trecho": "independentemente da circunstância em que o segurado faleceu, devem ser processadas e julgadas na Justiça Federal"
+  },
+  "STJ-925733": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "É previdência privada, não INSS. A ex-esposa pôde ser incluída na pensão sem inscrição anterior, porque o tribunal local concluiu que isso não prejudica as contas do plano. O recurso contra a inclusão foi negado.",
+   "trecho": "a concessão do benefício à ex-esposa não acarretará prejuízo ao plano de custeio"
+  },
+  "STJ-000917799": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O pedido era rever a pensão corrigindo a aposentadoria de quem morreu. O INSS recorreu e ganhou: o prazo conta da concessão da aposentadoria e, se acabou para o aposentado, acabou também para quem recebe a pensão.",
+   "trecho": "o termo inicial do prazo decadencial do direito à revisão do benefício de pensão por morte é contado do ato de concessão do benefício originário"
+  },
+  "STJ-1510067": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Um menor pediu a pensão quando outra pessoa já recebia. Os atrasados dele só contam de quando ela deixou de receber o valor inteiro, para o INSS não pagar duas vezes. A ementa não diz quem recorreu.",
+   "trecho": "deve observar a data em que cessado o recebimento integral por parte do(s) pensionista(s) anteriormente habilitado(s)"
+  },
+  "STJ-000865880": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Não discute a pensão em si. Se o segurado morre durante o processo, o dependente pode assumir o lugar dele e cobrar o que ele não recebeu em vida, sem precisar de inventário. A ementa não diz quem recorreu.",
+   "trecho": "permite a habilitação do dependente previdenciário e, na falta dele, dos sucessores do falecido"
+  },
+  "STJ-000846655": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Pela lei dos servidores federais, na redação original, o filho maior inválido não precisa provar que dependia de quem morreu: a dependência é presumida, mas pode ser contestada com provas. O recurso contra a pensão foi negado.",
+   "trecho": "não exige a comprovação de dependência econômica para o reconhecimento da pensão por morte ao filho maior inválido, ante a presunção relativa de dependência"
+  },
+  "STJ-000905288": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Quem pediu a pensão depois, quando outra pessoa já a recebia inteira, não ganha os atrasados desse período, para o INSS não pagar duas vezes. A ementa não diz quem recorreu.",
+   "trecho": "o pagamento de valores atrasados não poderá coincidir com o período em que os beneficiários habilitados recebiam a integralidade da pensão"
+  },
+  "STJ-000877826": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Trata de auxílio-reclusão, não de pensão por morte. A filha de um preso desempregado recorreu e ganhou em parte: o valor não fica preso ao salário mínimo; segue a conta da pensão por morte, com o limite dos segurados de baixa renda.",
+   "trecho": "o limite a ser observado para o pagamento do auxílio-reclusão não poderá ser fixado de forma genérica e abstrata com base no salário mínimo"
+  },
+  "STJ-959018": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A discussão era só sobre honorários de advogado. Outras pessoas tentaram anular uma pensão, e o processo acabou sem exame do pedido. A pensionista recorreu e conseguiu que os honorários sigam o valor da pensão em disputa.",
+   "trecho": "Na ação anulatória de pensão por morte, o valor da causa deve refletir o valor do benefício previdenciário em discussão"
+  },
+  "STJ-959116": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Só definiu onde o processo corre. O pedido era de complemento de pensão por morte contra as antigas empregadoras. Como vem da relação de trabalho, vai para a Justiça do Trabalho.",
+   "trecho": "se vinculam a direitos oriundos da relação de trabalho e dirigidos às ex-empregadoras"
+  },
+  "STJ-951908": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O tribunal estadual havia reconhecido duas uniões estáveis ao mesmo tempo e dividido a pensão entre as duas companheiras. O STJ reformou: a lei não admite uniões estáveis simultâneas. A ementa não diz quem recorreu.",
+   "trecho": "O reconhecimento de uniões estáveis simultâneas contraria o art. 1.723, § 1º, do Código Civil"
+  },
+  "STJ-922272": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Não discute quem tem direito à pensão. Trata dos juros numa ação em que o órgão público é quem cobra a devolução de valores: valem os juros do Código Civil.",
+   "trecho": "não se aplica quando a Fazenda Pública atua como parte autora na demanda"
+  },
+  "STJ-1477770": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O prazo em que a pessoa continua segurada sem pagar conta do fim das contribuições, e não da última parcela do seguro-desemprego. O desemprego só acrescenta 12 meses. O recurso do INSS foi aceito, e a sentença voltou a valer.",
+   "trecho": "a comprovação do desemprego legitima o acréscimo de 12 (doze) meses ao período de graça, mas não altera o termo inicial deste"
+  },
+  "STJ-000818607": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Uma pensão foi suspensa pelo Estado, e quem a recebia diz que o prazo para isso já tinha passado, porque a união estável era conhecida desde 2004. O STJ não decidiu o ponto: mandou o tribunal estadual analisá-lo.",
+   "trecho": "determinando o retorno dos autos ao Tribunal de origem para que reaprecie os Aclaratórios"
+  },
+  "STJ-000829844": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A segurada perdeu o emprego, recebeu seguro-desemprego e ficou incapaz por câncer antes de acabar o prazo estendido, de 24 meses. Por isso ainda era segurada ao morrer, e a sentença que deu a pensão voltou a valer.",
+   "trecho": "ficando incapacitada a partir de 29/01/2001, ou seja, durante a extensão do período de graça"
+  },
+  "STJ-000833001": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O INSS recorreu e ganhou: um acordo na Justiça do Trabalho, sozinho, não prova que o falecido trabalhava; é preciso haver provas da época. A pensão que se apoiava nesse acordo será analisada de novo.",
+   "trecho": "A sentença trabalhista homologatória de acordo somente será considerada início válido de prova material"
+  },
+  "STJ-1519240": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "É a pensão de um filho maior inválido. O STJ não decidiu quanto ele recebe: mandou o tribunal anterior julgar de novo e responder se a prescrição de cinco anos corre contra pessoa com deficiência intelectual depois da lei de 2015.",
+   "trecho": "à incidência da prescrição quinquenal contra pessoa com deficiência intelectual após a Lei n. 13.146/2015"
+  },
+  "STJ-000815396": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O INSS negou a um menino de 10 anos a pensão da mãe, em 2003, e ele só foi à Justiça depois de adulto. Ganhou: pela lei da época, a prescrição só corria a partir dos 18 anos, e ele recebe os atrasados desde o pedido até a data em que fez 18.",
+   "trecho": "faz jus o agravante às prestações vencidas, desde a data do requerimento até a data em que completou dezoito anos de idade"
+  },
+  "STJ-1528119": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pedia a pensão perdeu: não ficou provado que já era inválido quando o segurado morreu, e o STJ não reexamina provas.",
+   "trecho": "INVALIDEZ AO TEMPO DO ÓBITO DO INSTITUIDOR DO BENEFÍCIO. AUSÊNCIA DE COMPROVAÇÃO"
+  },
+  "STJ-1528137": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Foi mantido o uso de uma lei estadual posterior, mais favorável. O recurso dizia que isso contrariava o Tema 643, que nega a pensão ao filho maior de 21 anos e não inválido, mas o STJ entendeu que o caso era diferente.",
+   "trecho": "em virtude da distinção entre o caso concreto e o Tema n. 643/STJ"
+  },
+  "STJ-1525656": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma filha maior pediu a pensão ao instituto dos servidores do Distrito Federal, dizendo ser inválida e dependente, e perdeu na sentença e no tribunal. O STJ não analisou o caso porque o recurso não indicou a lei violada.",
+   "trecho": "Na sentença, julgaram-se os pedidos improcedentes. O Tribunal a quo manteve a decisão"
+  },
+  "STJ-1525678": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A sentença aplicou uma lei posterior à morte do segurado. O STJ não corrigiu: não era simples erro de escrita, e era preciso ter usado o recurso certo na hora certa. A ementa não diz quem recorreu.",
+   "trecho": "Não configura erro material a aplicação de legislação superveniente ao óbito quando a sentença registra corretamente a data do falecimento"
+  },
+  "STJ-1523571": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A autora dizia que vivia em união estável com o falecido e perdeu. O tribunal anterior concluiu que não havia união estável nem dependência econômica na época da morte, e o STJ não reexamina provas.",
+   "trecho": "inexistência de união estável e de dependência econômica entre a autora e o falecido à época do óbito"
+  },
+  "STJ-1525321": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O recurso não foi analisado porque não respondeu ao motivo da decisão anterior. A ementa não conta o caso nem diz quem recorreu.",
+   "trecho": "inexistiu ataque efetivo ao motivo que fundamentou o juízo de prelibação"
+  }
+ },
+ "resumo": {
+  "frase": "Têm direito os dependentes de quem morreu segurado: primeiro o cônjuge, o companheiro e os filhos até 21 anos ou inválidos. Os pais só entram se não houver ninguém desse grupo e se provarem que dependiam do filho. Pedir tarde não tira o direito, mas pode fazer perder os atrasados.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Marido, mulher e companheiros",
+    "texto": "A esposa tem direito à pensão seja qual for o regime de bens do casamento [STJ-1155321]. Já quem não conseguiu provar a união estável na época da morte ficou sem ela [STJ-1523571]. Duas uniões estáveis ao mesmo tempo não foram aceitas, num caso em que a pensão tinha sido dividida entre as duas companheiras [STJ-951908]. Também não dá para somar duas pensões deixadas por cônjuge ou companheiro: a pessoa escolhe a melhor [STJ-1477757]."
+   },
+   {
+    "titulo": "Ex-marido e ex-mulher",
+    "texto": "Pela Súmula 336, a mulher que abriu mão dos alimentos na separação tem direito à pensão se provar que passou a precisar depois. Numa pensão antiga, voltou a valer a divisão de 90% para a companheira e 10% para a ex-mulher que recebia pensão alimentícia [STJ-000806299]. Na previdência privada, o ex-cônjuge que provou dependência entrou mesmo sem inscrição no plano [STJ-000906714] [STJ-928452], desde que isso não prejudique as contas do plano [STJ-925733]."
+   },
+   {
+    "titulo": "Filhos maiores de 21 anos",
+    "texto": "Pelo Tema 643, o filho maior de 21 anos e não inválido não tem direito a continuar recebendo. Duas decisões que estenderam a pensão até os 24 anos ou o fim da faculdade ficaram valendo só por falhas no recurso contra elas, sem o STJ aprovar a ideia [STJ-000879526] [STJ-000838191]. Um filho inválido recebeu mesmo já tendo aposentadoria por invalidez [STJ-000812000]; em outro caso, o pedido foi negado porque não ficou provado que a invalidez já existia na data da morte [STJ-1528119]."
+   },
+   {
+    "titulo": "Pais, netos e criança sob guarda",
+    "texto": "Os pais precisam provar que dependiam do filho; sem essa prova, um pai perdeu [STJ-000844550]. Se há companheira com direito à pensão, a mãe do segurado não entra [STJ-000906576]. Uma neta que dependia da avó ganhou a pensão, com desconto do benefício assistencial (BPC) que já tinha recebido [STJ-1447420]. Pelo Tema 732, a criança sob guarda também tem direito, se provar a dependência."
+   },
+   {
+    "titulo": "Quem tinha parado de contribuir",
+    "texto": "Pela Súmula 416, há pensão se a pessoa, antes de morrer, já tinha cumprido os requisitos para se aposentar. Fora disso, a lei a mantém segurada por um tempo depois de parar de contribuir, e quem ficou incapaz por doença dentro desse prazo deixou pensão [STJ-000829844]. Mas o prazo, que cresce 12 meses com o desemprego, conta do fim das contribuições, não da última parcela do seguro-desemprego [STJ-1477770]. E um acordo na Justiça do Trabalho, sem provas da época, não basta para mostrar que o falecido trabalhava [STJ-000833001]."
+   },
+   {
+    "titulo": "Atrasados e revisão",
+    "texto": "Se outra pessoa já recebia, quem pede depois não ganha o período já pago; umas decisões contam da data do pedido [STJ-000896460] [STJ-000881573], outras de quando o primeiro deixou de receber tudo [STJ-1510067]. Criança que pede fora do prazo recebe a partir do pedido [STJ-924516]; daí em diante, a demora em ir à Justiça não a prejudicou num caso de 2003, porque a prescrição só começou aos 18 anos [STJ-000815396]. Para corrigir o valor, o prazo de dez anos se conta pela aposentadoria de quem morreu, não pela pensão [STJ-000829599]."
+   }
+  ],
+  "favor": [
+   "STJ-000812000",
+   "STJ-000829844",
+   "STJ-000815396",
+   "STJ-000806299",
+   "STJ-000846655",
+   "STJ-1155321"
+  ],
+  "contra": [
+   "STJ-000844550",
+   "STJ-1523571",
+   "STJ-1477757",
+   "STJ-1477770",
+   "STJ-000896460",
+   "STJ-924516"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-11-26",
+  "total": 156,
+  "placar": {
+   "negou": 118,
+   "em_parte": 4,
+   "aceitou": 16,
+   "outro": 6,
+   "nao_conheceu": 12
+  },
+  "precedentes": {
+   "Tema 526 do STF (repercussão geral)": "com tese",
+   "Tema 529 do STF (repercussão geral)": "com tese",
+   "Tema 1271 do STF (repercussão geral)": "sem tese",
+   "Súmula 336": "vigente",
+   "Súmula 340": "vigente",
+   "Súmula 416": "vigente",
+   "Súmula 663": "vigente",
+   "Tema 21": "com tese (2009-05-27)",
+   "Tema 643": "com tese (2013-06-12)",
+   "Tema 732": "com tese (2017-10-11)",
+   "Tema 1057": "com tese (2021-06-23)",
+   "Tema 1080": "com tese (2025-02-06)",
+   "Tema 1188": "com tese (2024-09-11)",
+   "Tema 1341": "com tese (2026-12-09)",
+   "Tema 1360": "com tese (2026-03-11)",
+   "Tema 1386": "com tese (2026-10-14)",
+   "Tema 1421": "com tese (2026-06-10)"
+  }
+ }
+}

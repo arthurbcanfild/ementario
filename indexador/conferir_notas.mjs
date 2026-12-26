@@ -5,9 +5,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { Buscador } from "../site/nucleo/busca.js";
 import { fonteLocal } from "./fonte_local.mjs";
-import { acharTema, retrato } from "./temas.mjs";
+import { acharTema, retrato, lerPrecedentes } from "./temas.mjs";
 
-const PUB = process.env.INDICE ?? "dados/publicar", temas = JSON.parse(fs.readFileSync("temas/temas.json")), prec = JSON.parse(fs.readFileSync("dados/precedentes/STJ.json"));
+const PUB = process.env.INDICE ?? "dados/publicar", temas = JSON.parse(fs.readFileSync("temas/temas.json")), prec = lerPrecedentes();
 const junto = (s) => s.replace(/\s+/g, " ").trim(), valores = (s) => [...s.matchAll(/R\$\s?([\d.]+(?:,\d+)?)|(\d+(?:,\d+)?)\s?%/g)].map((m) => (m[1] ?? m[2] + "%").replace(/\.$/, ""));
 const temValor = (v, e) => { const x = e.replace(/\s/g, ""); return v.endsWith("%") ? x.includes(v) : [v, v.replace(/,00$/, ""), v.replaceAll(".", "")].some((k) => x.includes("R$" + k)); };
 const QUEM = [null, "defesa", "mp", "autor", "reu"], LADO = ["favor", "contra", "neutro"];
@@ -15,7 +15,7 @@ const CITA = /\[([A-Z0-9]+-[\w-]+)\]/g, FORA = /\b(?:AgRg|AgInt|AREsp|REsp|RHC|H
 const b = new Buscador(fonteLocal(PUB)); let ruim = 0;
 for (const slug of process.argv.slice(2)) {
   const tema = temas.find((t) => t.slug === slug), arq = path.join("temas/notas", `${slug}.json`), n = JSON.parse(fs.readFileSync(arq)), erros = [], { docs } = await acharTema(b, tema), porId = new Map(docs.map((d) => [d.uid, d]));
-  const oficial = (s, onde, ementas = []) => { for (const m of s.matchAll(/(Súmula|Tema)(?:\s+(?:repetitivo|n\.?º?))?\s+([\d.]+\d)/gi)) if (!(m[1].toLowerCase() === "tema" ? tema.temas : tema.sumulas)?.includes(+m[2].replace(".", "")) && !ementas.some((e) => e.replaceAll(".", "").includes(m[2].replace(".", "")))) erros.push(`${onde}: ${m[0]} não está na lista oficial do tema nem na ementa`); if (FORA.test(s.replace(CITA, ""))) erros.push(`${onde}: cita processo pelo número`); };
+  const oficial = (s, onde, ementas = []) => { for (const m of s.matchAll(/(Súmula|Tema)(?:\s+(?:repetitivo|vinculante|n\.?º?))?\s+([\d.]+\d)/gi)) if (!(m[1].toLowerCase() === "tema" ? [...(tema.temas ?? []), ...(tema.stf?.RG ?? [])] : [...(tema.sumulas ?? []), ...(tema.stf?.SV ?? [])]).includes(+m[2].replace(".", "")) && !ementas.some((e) => e.replaceAll(".", "").includes(m[2].replace(".", "")))) erros.push(`${onde}: ${m[0]} não está na lista oficial do tema nem na ementa`); if (FORA.test(s.replace(CITA, ""))) erros.push(`${onde}: cita processo pelo número`); };
   let certo = 0, disse = 0, comparou = 0;
   for (const [uid, x] of Object.entries(n.notas)) {
     const d = porId.get(uid); if (!d) { erros.push(`${uid}: não está entre os acórdãos do tema`); continue; }

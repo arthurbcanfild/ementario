@@ -145,7 +145,7 @@ footer.pe p { margin: 0 0 .5rem; }
 .linhas button:not(:disabled) span:first-child { color: var(--caneta); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 .linhas button[aria-pressed=true] { background: var(--marca-leve); font-weight: 600; }
 .linhas button:disabled { color: var(--suave); cursor: default; }
-.oficiais { list-style: none; margin: 0; padding: 0; } .oficiais li { padding: .8rem 0; border-top: 1px solid var(--linha); } .oficiais a { font-weight: 600; } .oficiais small { color: var(--suave); font-size: .9375rem; } .oficiais p { margin: .2rem 0 0; }
+.oficiais { list-style: none; margin: 0; padding: 0; } .oficiais li { padding: .8rem 0; border-top: 1px solid var(--linha); } .oficiais a { font-weight: 600; } .oficiais small { color: var(--suave); font-size: .9375rem; } .oficiais li > div { margin: .2rem 0 0; } .resto { margin-top: .4rem; } .resto summary { cursor: pointer; padding: .5rem 0; color: var(--caneta); font-weight: 600; }
 .anota { background: var(--mesa); border-radius: .4rem; padding: .6rem .8rem; margin: 0 0 .7rem; }
 .temas { list-style: none; margin: 0; padding: 0; }
 .temas a { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: .8rem 0; border-top: 1px solid var(--linha); text-decoration: none; color: var(--tinta); }

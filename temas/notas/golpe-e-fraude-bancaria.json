@@ -1,0 +1,370 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "STJ-000891242": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. Uma fraude levou o nome da pessoa ao cadastro de devedores. O tribunal aplicou a Súmula 479, que faz o banco responder por fraudes de terceiros em operações bancárias, e manteve o dano moral, por não achar o valor excessivo.",
+   "trecho": "No caso, o valor estabelecido não se mostra excessivo, a justificar sua reavaliação em recurso especial"
+  },
+  "STJ-1437863": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. No golpe da falsa central, a cliente fez empréstimos e Pix em dois dias, cerca de R$ 270.576,96. Mesmo com senha e token dela, o banco deve ressarcir, porque deixou passar operações muito fora do padrão da conta.",
+   "trecho": "as circunstâncias fáticas evidenciam operações flagrantemente incompatíveis com o padrão da conta, em valores elevados e em curto espaço de tempo"
+  },
+  "STJ-1486766": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O consumidor recorreu e perdeu. O acórdão tratou só do dano moral: empréstimo consignado feito por fraude não gera dano moral automático. É preciso mostrar circunstâncias mais graves. O texto não diz o que houve com o empréstimo.",
+   "trecho": "não gera dano moral in re ipsa, exigindo-se a demonstração de circunstâncias agravantes"
+  },
+  "STJ-924197": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor recorreu e perdeu. A perícia confirmou as assinaturas, uma conversa telefônica confirmou as contratações e o dinheiro caiu na conta dele. A fraude foi atribuída a outra empresa, sem falha do banco.",
+   "trecho": "as contratações foram voluntárias, com assinaturas confirmadas por laudo pericial e conversa telefônica"
+  },
+  "STJ-930362": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cliente recorreu e ganhou. No golpe do motoboy, ela passou seus dados e entregou o cartão a quem dizia ser do banco. As movimentações fugiam do seu padrão de consumo, e isso mostrou falha do banco. O valor será calculado depois.",
+   "trecho": "destoavam do padrão de consumo da correntista, caracterizando-se como manifestamente atípicas"
+  },
+  "STJ-931983": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "No golpe do motoboy, a vítima entregou cartão e senha a um desconhecido. O tribunal local dividiu a culpa e mandou devolver 50% do valor. O STJ não mexeu na divisão, porque isso exigiria rever provas. O texto não deixa claro quem recorreu.",
+   "trecho": "determinando a restituição de 50% dos valores subtraídos"
+  },
+  "STJ-000837408": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. A conta de uma empresa foi movimentada com procurações falsas, por quem já não a representava. Mesmo sem culpa do banco, a fraude faz parte do risco da atividade bancária, e ele responde.",
+   "trecho": "as movimentações bancárias foram realizadas por quem já não possuía poderes para representar a empresa autora mediante uso de procurações falsas"
+  },
+  "STJ-1448342": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora recorreu e perdeu. O empréstimo consignado foi tratado como fraude, mas ela admitiu que usou o dinheiro depositado para suas necessidades básicas. Por isso os descontos foram mantidos e não houve dano moral.",
+   "trecho": "reconhece o uso do valor creditado para manutenção das necessidades básicas da autora"
+  },
+  "STJ-1450117": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima do golpe do falso leilão de veículos recorreu e perdeu. Ela culpava o banco por abrir a conta digital usada pelo golpista. O banco tinha seguido as regras do Banco Central para abrir a conta, e não se provou falha dele.",
+   "trecho": "a instituição financeira observou as cautelas exigidas pela regulamentação do Banco Central para abertura de conta digital"
+  },
+  "STJ-1476911": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cliente, de 83 anos, recorreu e ganhou. No golpe da falsa central, foram três operações no mesmo dia, somando R$ 84.000,00, fora do seu perfil e sem bloqueio. O tribunal não viu culpa dela, nem para reduzir a indenização.",
+   "trecho": "três transações em sequência, no mesmo dia, totalizando R$ 84.000,00"
+  },
+  "STJ-925676": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A cliente queria a responsabilidade total do banco, mas a culpa dividida foi mantida: ela seguiu orientações estranhas que deram acesso à conta, e o banco não barrou operações fora do seu perfil. Mudar isso exigiria rever provas.",
+   "trecho": "tanto a conduta da autora quanto a falha da instituição financeira contribuíram para o êxito da fraude"
+  },
+  "STJ-950114": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor recorreu e ganhou. No golpe do motoboy, o tribunal disse que o banco tem o dever de conferir as operações e falha quando aceita movimentações totalmente fora do padrão do cliente.",
+   "trecho": "o sistema bancário que admite operações totalmente atípicas em relação ao padrão de consumo tem vulnerabilidades e viola o dever de segurança"
+  },
+  "STJ-1473633": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor recorreu e perdeu. Ele alegava fraude no empréstimo consignado, mas o tribunal local considerou o contrato válido e o banco sem responsabilidade. O STJ não reviu as provas.",
+   "trecho": "sobre a validade do contrato de empréstimo consignado e a ausência de responsabilidade da instituição financeira"
+  },
+  "STJ-1478134": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor teve o recurso analisado, mas perdeu. No golpe do boleto falso, ele passou seus dados por WhatsApp e pagou a um beneficiário que não era o credor. Sem prova de vazamento de dados pelo banco, a culpa ficou com a vítima.",
+   "trecho": "o consumidor forneceu seus dados pessoais em canal não oficial de comunicação (aplicativo WhatsApp) e efetuou o pagamento a beneficiário diverso"
+  },
+  "STJ-1506561": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A instituição de pagamento recorreu e perdeu. No golpe da falsa central, ela falhou ao conferir a identidade de quem abriu a conta usada na fraude e não barrou operações fora do padrão. Terá que indenizar o prejuízo.",
+   "trecho": "a responsabilidade da instituição de pagamento diante da falha na abertura da conta utilizada na fraude"
+  },
+  "STJ-928094": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A cliente queria que só o banco respondesse. A culpa dividida foi mantida: houve falha de segurança do banco e descuido dela ao fornecer dados sensíveis. Mudar isso exigiria rever provas.",
+   "trecho": "houve falha da instituição financeira na segurança do sistema, bem como conduta imprudente da consumidora no fornecimento de dados sensíveis"
+  },
+  "STJ-958602": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A consumidora recorreu e ganhou. O empréstimo consignado não foi feito por ela, e o dinheiro passou logo ao golpista. O banco não pode descontar esse valor da indenização, porque isso jogaria o risco do negócio na vítima.",
+   "trecho": "a compensação de valores mitigaria indevidamente a responsabilidade objetiva, transferindo o risco da atividade bancária à vítima"
+  },
+  "STJ-000916513": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima do golpe do motoboy recorreu e perdeu. Ela informou seus dados e entregou o cartão. Não se provou vazamento de dados pelo banco nem gasto fora do seu perfil, que já era de consumo elevado.",
+   "trecho": "inexistência de comprovação de vazamento de dados bancários ou de movimentação incompatível com o seu perfil de elevado consumo"
+  },
+  "STJ-1432756": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. No golpe da falsa central, a cliente instalou um aplicativo de acesso remoto. Mesmo assim, o banco deve devolver tudo, porque validou empréstimo e Pix muito fora do padrão, em sequência. A divisão da culpa foi afastada.",
+   "trecho": "o ressarcimento integral dos prejuízos sofridos pela consumidora"
+  },
+  "STJ-1509906": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor recorreu e perdeu. Ele falou por telefone com um suposto atendente de outra empresa e pagou um boleto falso, emitido fora do sistema da cooperativa de crédito, que só recebeu o dinheiro.",
+   "trecho": "A emissão do boleto por terceiro, fora dos sistemas da instituição financeira"
+  },
+  "STJ-924018": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora recorreu e perdeu. No golpe do boleto, ela pagou a um estranho depois de passar seus dados, mesmo alertada sobre fraudes. Não se provou que o contato falso tenha surgido pelo aplicativo do banco.",
+   "trecho": "a consumidora agiu com imprudência ao repassar espontaneamente seus dados, mesmo após alertas sobre a possibilidade de fraude"
+  },
+  "STJ-924128": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor recorreu e perdeu. O empréstimo consignado foi feito com biometria facial, localização e documento, e o dinheiro caiu na conta dele. O envio posterior a um terceiro sem ligação com o banco foi visto como fato fora da atividade bancária.",
+   "trecho": "formalizado eletronicamente com uso de biometria facial, geolocalização, ID da sessão, cópia do documento de identidade"
+  },
+  "STJ-1486060": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor recorreu e perdeu. O boleto falso chegou por e-mail, fora dos canais oficiais, e a tela de pagamento mostrava um beneficiário diferente do credor. Faltou o cuidado mínimo de conferir.",
+   "trecho": "o boleto foi recebido por e-mail, fora dos canais oficiais, e as telas de confirmação indicavam beneficiários diversos do real credor"
+  },
+  "STJ-1506582": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente recorreu e perdeu. No golpe da falsa central, ela abriu um link malicioso e digitou seus dados. O tribunal local não viu falha do banco, e o STJ não reviu as provas sobre o perfil das operações.",
+   "trecho": "colaboração involuntária da vítima, que inseriu seus dados após acessar link malicioso"
+  },
+  "STJ-928472": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente recorreu e perdeu nesta decisão. Ela mesma fez as transferências, enganada por golpistas, e não se provou vazamento de dados nem falha de segurança do banco. O tribunal atribuiu o prejuízo só à conduta dela.",
+   "trecho": "não houve prova de vazamento de dados ou falha de segurança atribuível ao banco"
+  },
+  "STJ-930575": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor recorreu e ganhou em parte. No golpe do motoboy, o tribunal local tinha dividido a culpa. O STJ disse que o banco responde quando aceita operações fora do padrão do cliente, inclusive pelo dano moral.",
+   "trecho": "por ter admitido transações que fogem do padrão de consumo do correntista"
+  },
+  "STJ-957175": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O acórdão tratou só do dano moral. A fraude no empréstimo consignado, sozinha, não basta para gerar dano moral: precisa vir junto de circunstâncias mais graves. O texto não deixa claro quem recorreu.",
+   "trecho": "por si só, não é suficiente para configurar o dano moral, havendo necessidade de estar aliada a circunstâncias agravantes"
+  },
+  "STJ-959718": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O recurso era contra o desconto dos valores que o banco tinha depositado na conta da consumidora. O tribunal afastou esse desconto: os contratos foram anulados por fraude e ela não teve proveito com o dinheiro.",
+   "trecho": "afastar a compensação dos valores creditados em conta quando a fraude de terceiro é reconhecida e não há proveito econômico do consumidor"
+  },
+  "STJ-000839790": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. O nome da pessoa foi incluído indevidamente no cadastro de devedores por fraude com dados bancários. O tribunal manteve a responsabilidade do banco e o valor do dano moral.",
+   "trecho": "respondendo objetivamente pelos danos gerados por fortuito interno relativo a fraudes e delitos praticados por terceiros"
+  },
+  "STJ-000903893": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente recorreu e perdeu, por maioria. No golpe do motoboy, houve uma única compra parcelada, em loja física, com cartão e senha dela e dentro do limite. O tratamento médico que ela fazia não bastou para mudar o resultado.",
+   "trecho": "uma única compra, de modo parcelado, realizada em loja física, com a utilização do cartão da recorrente, após a inserção de sua senha pessoal"
+  },
+  "STJ-1468640": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima de empréstimos consignados feitos com documentos falsos recorreu e perdeu. O banco apenas fazia o pagamento e não foi responsabilizado. Também não houve dano moral, porque não houve descontos nem inclusão do nome em cadastro de devedores.",
+   "trecho": "afastando a responsabilidade do banco que apenas atua como agente pagador e rejeitando o dano moral na contratação fraudulenta sem descontos ou negativação"
+  },
+  "STJ-1496818": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu. No golpe do motoboy, o tribunal local concluiu que os golpistas tiveram acesso ao cartão por imprudência dele. O STJ não pôde rever essas provas.",
+   "trecho": "as operações foram realizadas por terceiros que tiveram acesso ao cartão por imprudência do correntista"
+  },
+  "STJ-1520346": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima de uma fraude na negociação de um imóvel recorreu e perdeu. A decisão de transferir o dinheiro aconteceu fora do ambiente do banco. A conta aberta com documentos falsos, sozinha, não foi considerada a causa do prejuízo.",
+   "trecho": "A abertura de conta com documentos falsos, por si só, não se mostra causa adequada e determinante para o dano"
+  },
+  "STJ-000908510": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor recorreu e ganhou. No golpe do motoboy, a falta de verificação de operações fora do comum foi considerada defeito do serviço, e o banco responde.",
+   "trecho": "a ausência de procedimentos de verificação e aprovação para transações atípicas e que aparentam ilegalidade corresponde a defeito na prestação de serviço"
+  },
+  "STJ-952774": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cliente recorreu e ganhou. Ela foi enganada e fez as transações, mas o banco não bloqueou operações fora do padrão. A culpa só é toda da vítima quando nenhuma falha do banco contribuiu. A condenação foi restabelecida.",
+   "trecho": "caracterizando-se apenas quando o consumidor é o único responsável pelo evento danoso, sem qualquer contribuição causal da falha do serviço"
+  },
+  "STJ-954353": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor só conseguiu tirar uma multa do processo. Mesmo com a fraude de terceiro comprovada, o tribunal local entendeu que ela foi alheia à atividade do banco. O STJ não reviu as provas.",
+   "trecho": "ainda que comprovada a fraude praticada por terceiro, os fatos caracterizam fortuito externo"
+  },
+  "STJ-000855965": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor recorreu e ganhou. No golpe do boleto, os golpistas sabiam que ele era cliente e conheciam as parcelas e o saldo do financiamento. Como esses dados são sigilosos, o banco respondeu pelo vazamento.",
+   "trecho": "os criminosos têm conhecimento de informações e dados sigilosos a respeito das atividades bancárias do consumidor"
+  },
+  "STJ-941432": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente que pagou um boleto falso recorreu e só conseguiu tirar uma multa do processo. O banco não respondeu: ela seguiu orientações recebidas por e-mail sem conferir quem receberia o dinheiro.",
+   "trecho": "ao seguir as orientações enviadas por e-mail, sem confirmar o beneficiário do crédito"
+  },
+  "STJ-000847405": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor recorreu e ganhou, com dano moral. No golpe do motoboy, ele digitou a senha e entregou o cartão a quem dizia ser do banco. Para o tribunal, ele agiu assim porque confiava na segurança do banco, que aceitou gastos fora do padrão.",
+   "trecho": "agiu em razão da expectativa de confiança que detinha nos sistemas de segurança da instituição financeira"
+  },
+  "STJ-959868": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Caso de fraude imobiliária. O STJ não decidiu se o banco responde. Anulou a decisão porque o tribunal local deixou de analisar argumentos importantes, e mandou julgar de novo. O texto não deixa claro quem recorreu.",
+   "trecho": "anular o acórdão recorrido e determinar o retorno dos autos ao Tribunal de origem para julgamento completo dos embargos de declaração"
+  },
+  "STJ-940371": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O consumidor conseguiu anular a decisão. O tribunal local não tinha analisado quem deveria provar os fatos nem o risco do banco nas operações por Pix. O caso volta para novo julgamento, sem resposta final sobre a devolução.",
+   "trecho": "a análise da responsabilidade da instituição financeira sob a ótica do risco operacional nas transações realizadas via pix"
+  },
+  "STJ-1494075": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor recorreu e ganhou o valor integral. No golpe do motoboy, houve operações seguidas, de valor alto e fora do seu perfil. Sem prova concreta de que ele contribuiu, o tribunal não aceitou dividir a culpa.",
+   "trecho": "Ausente demonstração concreta de contribuição do consumidor para a realização das transações fraudulentas, não se legitima a redução por culpa concorrente"
+  },
+  "STJ-000821732": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor idoso recorreu e ganhou. No golpe do motoboy, o banco falhou por não barrar compras fora do perfil do cliente. A idade pesou: ele foi tratado como consumidor que merece proteção maior.",
+   "trecho": "não criar mecanismos que obstem transações bancárias com aparência de ilegalidade por destoarem do perfil de compra do consumidor"
+  },
+  "STJ-951888": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor só conseguiu tirar uma multa. O empréstimo consignado tinha assinatura falsa e já estava anulado, com devolução dos dois lados. Mas foi mantido que o banco não falhou e não deve indenização nem dano moral.",
+   "trecho": "sobre a inexistência de falha na prestação do serviço e a ausência de fortuito interno"
+  },
+  "STJ-1526927": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco pediu esclarecimentos sobre a condenação e perdeu. O tribunal repetiu que usar senha e token, ou a participação da cliente enganada, não livra o banco automaticamente quando a segurança falhou diante de operações fora do padrão.",
+   "trecho": "A utilização de senha e token, assim como a participação da consumidora na dinâmica da fraude, não afasta automaticamente a responsabilidade objetiva"
+  },
+  "STJ-1528041": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cliente recorreu e ganhou. Houve um empréstimo indevido e movimentações que fugiam do seu padrão de consumo. Para o tribunal, aceitar operações assim já mostra falha do banco.",
+   "trecho": "as operações destoavam do padrão de consumo da correntista, caracterizando-se como manifestamente atípicas"
+  },
+  "STJ-1527652": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. Uma conta foi aberta com documentos falsos em nome de uma empresa, e valores que ela tinha a receber foram desviados para lá. O banco deve devolver o dinheiro, mesmo sem a empresa ser cliente dele.",
+   "trecho": "Há nexo causal direto e imediato entre a abertura indevida de conta em nome da parte autora e o dano material"
+  },
+  "STJ-1527653": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Disputa entre empresas, não com o consumidor. No golpe do motoboy, o banco que emitiu o cartão quer cobrar o prejuízo da empresa que credenciou a maquininha usada. O tribunal disse que isso é possível e mandou julgar de novo.",
+   "trecho": "é juridicamente possível o direito de regresso do emissor contra a credenciadora que viabilizou o ponto de venda utilizado no ilícito"
+  },
+  "STJ-1526699": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. No golpe do falso funcionário, a cliente foi liberada de um empréstimo de R$ 27.000,00 e de boletos que somam R$ 51.000,00, com dano moral de R$ 8.000,00. As operações fugiam do perfil da cliente.",
+   "trecho": "operações fora do perfil da consumidora, ausência de culpa exclusiva da vítima"
+  },
+  "STJ-1527646": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima recorreu e perdeu. O tribunal local concluiu que o golpe foi ato de estelionatários, com a cooperação da própria vítima, sem falha na segurança do banco. O STJ manteve.",
+   "trecho": "na conduta fraudulenta de terceiros estelionatários, aliada à cooperação indispensável da própria vítima"
+  }
+ },
+ "resumo": {
+  "frase": "Depende: se as operações fugiam do padrão do cliente e o banco não as barrou, o STJ costuma mandar o banco pagar, mesmo quando a vítima foi enganada. Se o golpe aconteceu fora do banco e não se provou falha dele, o prejuízo costuma ficar com a vítima.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Operações fora do padrão do cliente",
+    "texto": "Nos casos lidos, é o motivo que mais aparece para o banco pagar. Foi assim com uma cliente de 83 anos, em três operações no mesmo dia que somaram R$ 84.000,00 [STJ-1476911], e com outra, em operações de cerca de R$ 270.576,96 em dois dias [STJ-1437863]. O uso de senha e token não livra o banco automaticamente [STJ-1526927]."
+   },
+   {
+    "titulo": "Golpe do motoboy",
+    "texto": "É o golpe em que a vítima entrega o cartão a um falso funcionário do banco. O banco respondeu quando deixou passar gastos fora do padrão [STJ-000847405] [STJ-930362]. Não respondeu quando houve uma única compra parcelada, em loja física e dentro do limite [STJ-000903893], nem quando não se provou vazamento de dados ou gasto fora do perfil [STJ-000916513]."
+   },
+   {
+    "titulo": "Golpe que acontece fora do banco",
+    "texto": "Sem falha provada no serviço, a resposta foi que o banco não paga, como em um falso leilão de veículos [STJ-1450117] e em uma fraude na negociação de um imóvel, mesmo com conta aberta com documentos falsos [STJ-1520346]. Mas uma instituição de pagamento foi condenada porque falhou ao conferir quem abria a conta usada no golpe e não barrou operações atípicas [STJ-1506561]."
+   },
+   {
+    "titulo": "Boleto falso",
+    "texto": "Pesou contra a vítima não conferir quem receberia o dinheiro, depois de um contato por e-mail [STJ-1486060] [STJ-941432], ou passar dados por WhatsApp e pagar a outro beneficiário [STJ-1478134]. O banco respondeu quando os golpistas conheciam dados sigilosos do financiamento do cliente [STJ-000855965]."
+   },
+   {
+    "titulo": "Empréstimo feito por golpista",
+    "texto": "Se a vítima não ficou com o dinheiro, o banco não pode descontar esse valor do que deve a ela [STJ-958602] [STJ-959718]. Se ela usou o dinheiro, os descontos podem ser mantidos [STJ-1448342]. A fraude no empréstimo, sozinha, não garante dano moral [STJ-1486766] [STJ-957175]. Em golpes com falha do banco, houve condenação por dano moral [STJ-000847405] [STJ-1526699]."
+   },
+   {
+    "titulo": "Casos parecidos, respostas diferentes",
+    "texto": "O STJ não reexamina provas, então pesa muito o que o tribunal local concluiu [STJ-1496818]. Em 27/10/2026, a Terceira Turma manteve a condenação de uma instituição [STJ-1506561] e a decisão que livrou outra [STJ-1506582], as duas em golpe da falsa central. A divisão do prejuízo com a vítima foi mantida em alguns casos [STJ-925676] [STJ-928094] e afastada em outros [STJ-1432756] [STJ-1494075]. Em um mesmo processo, a turma deixou o banco livre em setembro de 2025 [STJ-928472] e o condenou em março de 2026 [STJ-952774]."
+   }
+  ],
+  "favor": [
+   "STJ-1476911",
+   "STJ-1437863",
+   "STJ-1432756",
+   "STJ-930362",
+   "STJ-000847405",
+   "STJ-000855965"
+  ],
+  "contra": [
+   "STJ-000903893",
+   "STJ-000916513",
+   "STJ-1486060",
+   "STJ-1478134",
+   "STJ-1450117",
+   "STJ-1520346"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-11-24",
+  "total": 352,
+  "placar": {
+   "negou": 207,
+   "nao_conheceu": 94,
+   "aceitou": 35,
+   "outro": 2,
+   "em_parte": 14
+  },
+  "precedentes": {
+   "Súmula 297": "vigente",
+   "Súmula 479": "vigente",
+   "Tema 466": "com tese (2011-08-24)",
+   "Tema 929": "com tese (2026-09-15)",
+   "Tema 1061": "com tese (2021-11-24)",
+   "Tema 1435": "sem tese"
+  }
+ }
+}
