@@ -30,13 +30,13 @@ NO_CRIMINAL = {"TRF4", "TJPR", "TJDFT", "STF"}  # TJBA, TJTO e TJRR já aplicam 
 
 RAIZ = pathlib.Path(__file__).parent
 # processos em que a própria decisão decretou o segredo, mas o tribunal continua a mostrar sem marca. Um código por linha
-# (sha256 dos algarismos do número), para a lista não apontar os processos. Entram depois de lidos por alguém.
+# (sha256 dos algarismos do número; no STJ, de "AREsp 123456"), para a lista não apontar os processos. Entram depois de lidos por alguém.
 DECRETADO = {x for x in (RAIZ / "segredo_decretado.txt").read_text("utf-8").split() if len(x) == 64}
 
 
 def codigo(processo):
-    numero = re.search(r"\d{7}-\d\d\.\d{4}\.\d\.\d\d\.\d{4}", processo)
-    return hashlib.sha256(re.sub(r"\D", "", numero[0]).encode()).hexdigest() if numero else ""
+    numero = re.search(r"\d{7}-\d\d\.\d{4}\.\d\.\d\d\.\d{4}|\b(?:A?REsp|RMS|[RH]*C|MS|Pet|CC|AR|Rcl) \d{4,8}$", processo)
+    return hashlib.sha256((numero[0] if " " in numero[0] else re.sub(r"\D", "", numero[0])).encode()).hexdigest() if numero else ""
 
 
 def marcar_segredo(con):

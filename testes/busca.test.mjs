@@ -180,8 +180,15 @@ test("resposta que para no meio: pede de novo; a que vem devagar é esperada; e 
   try {
     assert.equal(await txt("meio.bin"), "abc"); assert.equal(vistos.length, 2);
     vistos.length = 0; assert.equal(await txt("devagar.bin"), "abbbbbb"); assert.equal(vistos.length, 1);
-    vistos.length = 0; await assert.rejects(txt("nunca.bin"), /não respondeu/); assert.equal(vistos.length, 3);
+    vistos.length = 0; await assert.rejects(txt("nunca.bin"), /não respondeu/); assert.equal(vistos.length, 5);
   } finally { s.closeAllConnections(); s.close(); }
+});
+test("arquivo preso junto com as duas primeiras escritas alternativas: a quarta ainda resolve", async () => {
+  const { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), vistos = [];
+  const s = http.createServer((q, r) => { vistos.push(q.url); if (vistos.length > 3) { r.writeHead(206); r.end("abc"); } });
+  await new Promise((k) => s.listen(0, "127.0.0.1", k));
+  try { assert.equal(new TextDecoder().decode(await fonteWeb(`http://127.0.0.1:${s.address().port}/`, 30).ler("texto-1.bin", 0, 3)), "abc"); assert.equal(new Set(vistos).size, 4); assert.ok(vistos.every((u) => decodeURIComponent(u) === "/texto-1.bin?p=0-3")); }
+  finally { s.closeAllConnections(); s.close(); }
 });
 test("arquivo preso na hospedagem: pede com o endereço escrito de outro jeito, que leva ao mesmo arquivo; e o que não existe falha na hora", async () => {
   const { fonteWeb, outraEscrita } = await import("../site/fonte_web.js"), http = await import("node:http"), vistos = [];
