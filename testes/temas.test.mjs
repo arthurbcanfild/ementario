@@ -30,6 +30,9 @@ test("tema só pede para refazer com súmula, repetitivo ou mudança clara", () 
   assert.deepEqual(mudancas(antes, [...antigos, ...d(20, "STJ", "aceitou")], tema, prec), [], "20 novos é pouco");
   assert.deepEqual(mudancas(antes, [...antigos, ...d(60, "STJ", "aceitou")], tema, prec), ["no STJ, os recursos aceitos passaram de 10% para 100% nos 60 acórdãos que entraram depois"]);
   assert.deepEqual(mudancas(antes, [...antigos, ...d(500, "TJSC", "negou"), ...d(500, "TJSC", "aceitou"), ...d(90, "TRF2", "aceitou")], tema, prec), [], "mais acórdãos de um tribunal, com a mesma média dele, não é mudança");
+  const internos = (n) => d(n, "TJSC", "negou").map((x) => ({ ...x, processo: "Apelação 1", ementa: "AGRAVO INTERNO EM APELAÇÃO. FURTO." }));
+  assert.deepEqual(mudancas(antes, [...antigos, ...internos(300)], tema, prec), [], "agravo interno não entra na média dos recursos");
+  assert.equal(mudancas(retrato([...antigos, ...internos(60)], tema, prec), [...antigos, ...internos(60), ...internos(60).map((x) => ({ ...x, resultado: "aceitou" }))], tema, prec)[0], "no TJSC, os agravos internos e embargos aceitos passaram de 0% para 100% nos 60 acórdãos que entraram depois");
   assert.equal(mudancas(antes, antigos, tema, prec, [contarParte(d(60, "STJ", "aceitou").map((x, i) => ({ ...x, uid: `STJ-${i}`, orgao: "o", mascara: 0 })), { recortes: [] }, null)]).length, 1, "conta também a parte guardada em outro repositório");
   assert.equal(mudancas(antes, antigos, tema, { ...prec, sumulas: [...prec.sumulas, { numero: 2, texto: "Furto noturno", cancelada: false }] }).length, 1);
 });

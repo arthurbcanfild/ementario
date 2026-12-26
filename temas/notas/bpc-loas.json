@@ -437,11 +437,11 @@
   "ate": "2026-11-19",
   "tribunais": {
    "STJ": {
-    "total": 35,
+    "total": 13,
     "placar": {
-     "negou": 26,
      "em_parte": 1,
      "aceitou": 3,
+     "negou": 4,
      "nao_conheceu": 5
     }
    },
@@ -465,6 +465,14 @@
      "outro": 367,
      "nao_identificado": 10,
      "nao_conheceu": 20
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 22,
+    "placar": {
+     "negou": 22
     }
    }
   },

@@ -56,7 +56,7 @@ for (const slug of process.argv.slice(2)) {
   if (erros.length) { ruim++; console.log(`${slug}: ${erros.length} problema(s)\n  ` + erros.join("\n  ")); }
   else {
     // sem a parte de algum tribunal, o retrato antigo dele continua valendo
-    const novo = retrato(docs, tema, prec, partes); for (const [t, v] of Object.entries(n.retrato?.tribunais ?? {})) novo.tribunais[t] ??= v;
+    const novo = retrato(docs, tema, prec, partes); for (const t of faltou) if (n.retrato?.tribunais?.[t]) novo.tribunais[t] = n.retrato.tribunais[t];
     n.retrato = novo; fs.writeFileSync(arq, JSON.stringify(n, null, 1));
     const c = Object.values(n.notas).reduce((o, x) => ((o[x.lado]++), o), { favor: 0, contra: 0, neutro: 0 });
     console.log(`${slug}: ok, ${Object.keys(n.notas).length} notas ${JSON.stringify(c)}; regra de quem recorreu: respondeu ${disse} de ${comparou}, acertou ${certo}${adiadas ? `; ${adiadas} notas ainda sem conferir, de ${faltou.join(" e ")}` : ""}`);

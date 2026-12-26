@@ -441,26 +441,49 @@
  "retrato": {
   "ate": "2026-11-24",
   "tribunais": {
-   "STJ": {
-    "total": 3187,
+   "TJSC": {
+    "total": 1615,
     "placar": {
-     "negou": 2204,
-     "nao_conheceu": 404,
-     "em_parte": 271,
-     "aceitou": 261,
-     "outro": 42,
-     "nao_identificado": 5
+     "outro": 94,
+     "negou": 978,
+     "aceitou": 225,
+     "nao_identificado": 63,
+     "em_parte": 245,
+     "nao_conheceu": 10
+    }
+   },
+   "STJ": {
+    "total": 1385,
+    "placar": {
+     "nao_conheceu": 387,
+     "negou": 551,
+     "em_parte": 228,
+     "aceitou": 198,
+     "nao_identificado": 4,
+     "outro": 17
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 1802,
+    "placar": {
+     "negou": 1653,
+     "aceitou": 63,
+     "outro": 25,
+     "em_parte": 43,
+     "nao_conheceu": 17,
+     "nao_identificado": 1
     }
    },
    "TJSC": {
-    "total": 1735,
+    "total": 120,
     "placar": {
-     "outro": 102,
-     "negou": 1073,
-     "aceitou": 237,
-     "nao_identificado": 63,
-     "em_parte": 246,
-     "nao_conheceu": 14
+     "negou": 95,
+     "em_parte": 1,
+     "outro": 8,
+     "nao_conheceu": 4,
+     "aceitou": 12
     }
    }
   },

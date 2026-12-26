@@ -188,6 +188,7 @@ Em `temas/temas.json`, `"tribunais": ["STJ", "TRF"]` diz quem entra; sem o campo
 
 ## Ideias para depois
 - **Skill para as principais IAs** (ideia de 26/12/2026): instruções prontas para a pessoa pesquisar no nosso site de dentro do Claude, do ChatGPT e do Gemini, sempre com o link oficial. Hoje a busca roda no navegador, então uma IA que só lê páginas não consegue usá-la: é o primeiro ponto a resolver.
+- Nos percentuais dos temas, separar o recurso principal dos agravos internos e embargos de declaração. No TJSC, o principal tem 32% de aceitos em 2025 e em 2026; os outros, menos de 10%, e a parte deles cresceu.
 - Levar os TRFs aos outros temas previdenciários e tributários; estados na comparação, com o tribunal da pessoa primeiro.
 
 ## Próximo passo

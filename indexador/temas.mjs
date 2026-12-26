@@ -106,22 +106,25 @@ export function vigiados(tema, prec) {
   for (const x of prec.temas) if (x.tipo === "Tema" && (v.test(limpo(`${x.questao} ${x.tese}`)) || tema.temas?.includes(x.numero))) r[`Tema ${x.numero}`] = x.tese ? `com tese (${x.julgado})` : "sem tese";
   return r;
 }
+// agravo interno e embargos de declaração são negados quase sempre; uma base que traz mais deles baixa a média
+const INTERNO = /^(?:AgRg|AgInt|EDcl)\b/, NO_TITULO = /embargos (?:de declara|declarat)|agravos? (?:interno|regimental)/;
+const interno = (d) => INTERNO.test(d.processo ?? "") || NO_TITULO.test(limpo((d.ementa ?? "").slice(0, 160)));
 export function retrato(docs, tema, prec, partes = []) {
-  const tribunais = {}, soma = (t, r, n) => { const x = (tribunais[t] ??= { total: 0, placar: {} }); x.total += n; x.placar[r] = (x.placar[r] ?? 0) + n; };
-  for (const d of docs) soma(d.tribunal, d.resultado, 1);
+  const tribunais = {}, internos = {}, soma = (t, r, n, onde = tribunais) => { const x = (onde[t] ??= { total: 0, placar: {} }); x.total += n; x.placar[r] = (x.placar[r] ?? 0) + n; };
+  for (const d of docs) soma(d.tribunal, d.resultado, 1, interno(d) ? internos : tribunais);
   for (const p of partes) for (const [t, , , r, , , n] of p.linhas) soma(t, r, n);
-  return { ate: docs.reduce((m, d) => (d.julgado > m ? d.julgado : m), ""), tribunais, precedentes: vigiados(tema, prec) };
+  return { ate: docs.reduce((m, d) => (d.julgado > m ? d.julgado : m), ""), tribunais, internos, precedentes: vigiados(tema, prec) };
 }
 // Um tema só é refeito se surgir súmula ou repetitivo, ou se o resultado mudar claramente. Cada tribunal é comparado com ele
-// mesmo: se entram muitos acórdãos do TJSC, que aceita mais recursos que o STJ, a média sobe sem que nada tenha mudado.
+// mesmo, e agravo interno e embargos à parte: se entram muitos acórdãos do TJSC, que aceita mais recursos que o STJ, a média sobe sem que nada tenha mudado.
 export function mudancas(antes, docs, tema, prec, partes = []) {
   if (!antes) return [];
   const agora = retrato(docs, tema, prec, partes), m = [], aceitos = (p) => (p.aceitou ?? 0) + (p.em_parte ?? 0);
   for (const [k, v] of Object.entries(agora.precedentes)) if (antes.precedentes[k] !== v) m.push(`${/STF/.test(k) ? k : k + " do STJ"}: ${antes.precedentes[k] ? "situação alterada" : "novo"}`);
-  for (const [t, a] of Object.entries(antes.tribunais ?? {})) {
-    const h = agora.tribunais[t]; if (!h || h.total - a.total < 50) continue;
+  for (const [grupo, nome] of [["tribunais", "recursos"], ["internos", "agravos internos e embargos"]]) for (const [t, a] of Object.entries(antes[grupo] ?? {})) {
+    const h = agora[grupo][t]; if (!h || h.total - a.total < 50) continue;
     const era = aceitos(a.placar) / a.total, novos = h.total - a.total, n = Math.min(1, Math.max(0, (aceitos(h.placar) - aceitos(a.placar)) / novos));
-    if (Math.abs(n - era) >= 0.1) m.push(`no ${t}, os recursos aceitos passaram de ${Math.round(era * 100)}% para ${Math.round(n * 100)}% nos ${novos} acórdãos que entraram depois`);
+    if (Math.abs(n - era) >= 0.1) m.push(`no ${t}, os ${nome} aceitos passaram de ${Math.round(era * 100)}% para ${Math.round(n * 100)}% nos ${novos} acórdãos que entraram depois`);
   }
   return m;
 }
