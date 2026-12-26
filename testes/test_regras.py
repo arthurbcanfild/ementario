@@ -24,6 +24,8 @@ import reler_tjsc
 import regras
 import regras_tj
 import tjba
+import tjrr
+import tjto
 import tjpr
 import tjsc
 import base
@@ -420,6 +422,30 @@ class Superiores(unittest.TestCase):
     def tjba(self, ementa, codigo="abc-1"):
         return tjba.converter({"hash": codigo, "dataPublicacao": "2025-11-12T03:00:00.000Z", "numeroProcesso": "8000001-02.2025.8.05.0001", "relator": {"nome": "MARIA RELATORA FICTA"},
                                "orgaoJulgador": {"nome": "SEGUNDA CAMARA CÍVEL"}, "classe": {"descricao": "Apelação"}, "ementa": ementa})
+
+    def test_tjto(self):
+        pagina = """<div class="panel-heading panel_doc"><button data-id="abc1"></button><button onclick="JusTo.jurisprudencia.setcopiarConteudo('0000001-02.2025.8.27.2700')"></button></div>
+            <table><tr> <td class="x">Classe</td> <td >%s</td> </tr><tr><td>Competência</td><td>TURMAS DAS CAMARAS CIVEIS</td></tr><tr><td> Relator </td><td>MARIA RELATORA FICTA</td></tr>
+            <tr><td>Data Julgamento</td><td>05/06/2025</td></tr></table><div readonly class="content_ementa" id="content_abc1"> EMENTA: DIREITO CIVIL. %s<br /> Recurso não provido.1 <b><br />
+            (TJTO , Apelação Cível, 0000001-02.2025.8.27.2700, Rel. MARIA RELATORA FICTA , julgado em 05/06/2025, juntado aos autos em 09/06/2025 18:10:30) </b> </div>"""
+        ler = lambda classe, texto: tjto.converter(tjto.partes(pagina % (classe, texto))[0])[0]
+        r = ler("Apelação Cível", "COBRANÇA. Contrato bancário.")
+        self.assertEqual((r["uid"], r["processo"], r["julgado"], r["publicado"], r["resultado"], r["orgao"]), ("TJTO-abc1", "Apelação Cível 0000001-02.2025.8.27.2700", "2025-06-05", "2025-06-09", "negou", "Turmas das Câmaras Civeis"))
+        self.assertTrue(r["ementa"].startswith("DIREITO CIVIL") and "TJTO" not in r["ementa"])
+        r = ler("Agravo de Instrumento (PROCESSO ORIGINÁRIO SIGILOSO)", "ALIMENTOS. Processo 0000001-02.2025.8.27.2700.")
+        self.assertEqual((r["processo"], r["link"]), ("Agravo de Instrumento em segredo de justiça", tjto.SITE))
+        self.assertNotIn("0000001", r["ementa"] + r["uid"])
+
+    def test_tjrr(self):
+        pagina = """<div class="tituloDocumento"></div><div class="docTitulo">PROCESSO </div> <div class="docTexto">AC - Apelação Cível <br /><br />08000015620228230047 <br />%s</div>
+            <div class="docTitulo">RELATORA </div><div class="docTexto">MARIA RELATORA FICTA </div><div class="docTitulo">ÓRGÃO JULGADOR: </div><div class="docTexto">Câmara Cível </div>
+            <div class="docTitulo">DATA DO JULGAMENTO: </div><div class="docTexto">06/06/2025 </div><div class="docTitulo">DATA DA PUBLICAÇÃO: </div><div class="docTexto">07/06/2025 </div>
+            <div class="docTitulo">EMENTA: </div><div class="docTexto" style="x">DIREITO CIVIL. APELAÇÃO CÍVEL. COBRANÇA. RECURSO DESPROVIDO. </div>"""
+        ler = lambda marca: tjrr.converter(dict(tjrr.partes(pagina % marca)[0], uid="x1"))[0]
+        r = ler("")
+        self.assertEqual((r["processo"], r["relator"], r["julgado"], r["publicado"], r["resultado"]), ("Apelação Cível 0800001-56.2022.8.23.0047", "Maria Relatora Ficta", "2025-06-06", "2025-06-07", "negou"))
+        r = ler('<span class="segredoJustica">Segredo de justiça</span>')
+        self.assertEqual((r["processo"], r["link"]), ("Apelação Cível em segredo de justiça", tjrr.SITE))
 
     def test_tjba(self):
         cabeca = "PODER JUDICIÁRIO TRIBUNAL DE JUSTIÇA DO ESTADO DA BAHIA Segunda Câmara Cível Processo: APELAÇÃO CÍVEL n. 8000001-02.2025.8.05.0001 Órgão Julgador: Segunda Câmara Cível APELANTE: %s Advogado(s): JOANA ADVOGADA FICTA APELADO: BANCO FICTO S/A e outros Advogado(s):JOSE OUTRO FICTO ACORDÃO "

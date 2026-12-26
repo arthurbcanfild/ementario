@@ -175,6 +175,10 @@ def esconder(ementa, decisao, materia=""):
     return ementa, decisao
 
 
+def diz_sigilo(ementa):
+    return re.search(r"(?i)(?:processo|feito|autos|tramita\w*|corre\w*) (?:que tramita )?(?:em|sob) (?:segredo de justi[çc]a|sigilo)", ementa)
+
+
 def decidir(resto):
     """O dispositivo do acórdão: "ACORDAM ..., à unanimidade, CONHECER E NEGAR PROVIMENTO ao recurso"."""
     m = re.search(r"(?i)\b(?:acordam|decid\w+|resolve\w*|proferiu a seguinte decis[ãa]o)\b.{0,400}?((?:(?:por |[àa] )?(?:unanimidade|maioria)\b.{0,60}?)?\b(?:conhecer|n[ãa]o conhecer|negar|dar (?:parcial |total )?provimento|julgar|rejeitar|acolher|conceder|denegar|n[ãa]o conhecimento|recursos? (?:conhecido|n[ãa]o (?:conhecid|provid)\w*))\b.{5,260}?)(?:\.(?=\s|$)|;|, nos termos|, pel[ao]s raz|, conforme|,? condenando|,? com condena[çc])", resto)
@@ -241,7 +245,7 @@ def converter(r):
                 decisao=decisao, materia=materia, resultado=resultado, link=INTEIRO_TEOR + r["hash"] if r.get("hash") else PESQUISA, fonte="TJBA pesquisa pública")
     # o site não marca o segredo; as partes só por iniciais (crianças, saúde, família) são o sinal dele
     reg["ementa"], reg["decisao"] = esconder(reg["ementa"], reg["decisao"], materia)
-    sigilo = any(_INICIAIS.match(c) for c in campos) or re.search(r"(?i)(?:processo|feito|autos|tramita\w*|corre\w*) (?:que tramita )?(?:em|sob) (?:segredo de justi[çc]a|sigilo)", ementa)
+    sigilo = any(_INICIAIS.match(c) for c in campos) or diz_sigilo(ementa)
     return regras.sob_segredo(reg, PESQUISA) if sigilo else reg, None
 
 
