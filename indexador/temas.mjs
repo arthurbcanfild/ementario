@@ -9,6 +9,8 @@ import { fonteLocal } from "./fonte_local.mjs";
 import { quemCriminal, quemCivel } from "./quem.mjs";
 
 const PUB = process.env.INDICE ?? "dados/publicar", SAIDA = path.join(PUB, "entendimentos");
+// Os resumos foram escritos com estes dois tribunais; os outros entram na pesquisa, mas não no placar do tema.
+const TRIBUNAIS = ["STJ", "TJSC"];
 const RECENTES = 20, POR_RECORTE = 5, PENAL = new Set(["Criminal", "Execução penal"]);
 const ler = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const limpo = (s) => semAcento(s).replace(/\s+/g, " ");
@@ -16,9 +18,10 @@ const re = (s) => (s ? new RegExp(s) : null);
 
 export async function acharTema(b, tema) {
   // "tambem" traz outras formas de pedir o mesmo assunto; vale a melhor posição de cada acórdão
-  const achados = new Map(); let consulta;
+  const achados = new Map(); let consulta; await b.cobertura();
+  const tribunais = TRIBUNAIS.filter((t) => b.tribunais.has(t));
   for (const q of [tema.pesquisa, ...(tema.tambem ?? [])]) {
-    const r = await b.buscar(q, { filtros: tema.filtros ?? {} }); consulta ??= r.consulta;
+    const r = await b.buscar(q, { tribunais, filtros: tema.filtros ?? {} }); consulta ??= r.consulta;
     if (r.ampliada) { console.log(`  ${tema.slug}: "${q}" só achou por aproximação; não usada`); continue; }
     for (let i = 0; i < r.total; i += 400) (await r.pagina(i, 400)).forEach((d, j) => { const a = achados.get(d.uid); if (!a) achados.set(d.uid, { d, pos: i + j }); else a.pos = Math.min(a.pos, i + j); });
   }

@@ -47,6 +47,12 @@ class Nomes(unittest.TestCase):
         self.esconde("pedido de extensão de Franco João Pedro da Silva", "Franco", "Silva")
         self.esconde("CPF 123.456.789-09 e fulano@exemplo.com, tel. (48) 99999-1234", "123.456", "fulano@", "99999")
 
+    def test_sobrenome_pessoa(self):
+        for t in ("Agravo interposto por Marcelo Pessoa Fictoni contra decisão.", "Denúncia oferecida contra Maria Pessoa de Fictoni em relação aos crimes."):
+            self.assertNotIn("Fictoni", R.esconder_pessoas(t))
+        for t in ("Comarca de João Pessoa, na Paraíba.", "Pedro, Pessoa Jurídica de direito privado.", "Rel. Des. Ricardo Pessoa de Mello Teste, j. 1.1.2020.", "RELATOR (A): RICARDO PESSOA DE MELLO TESTE; ÓRGÃO", "SANTA CATARINA EM FACE DE DUAS PESSOAS"):
+            self.assertEqual(R.esconder_pessoas(t), t)
+
     def test_prenome_solto(self):
         for t, nomes in (("PEDIDO DE CONDENAÇÃO DA RÉ DANIELA QUE NÃO PARTICIPOU DO ATO", ["DANIELA"]),
                          ("CONDENAÇÃO DE LUCAS POR TRÁFICO DE DROGAS QUE SE IMPÕE. DROGAS QUE BRUNO GUARDAVA.", ["LUCAS", "BRUNO"]),
@@ -278,6 +284,16 @@ class Superiores(unittest.TestCase):
         self.assertNotIn("Silva", r["ementa"])
         self.assertNotIn("Advogada", r["decisao"])
         self.assertEqual((r["relator"], r["materia"], r["resultado"], r["orgao"]), ("Edson Fachin", "Criminal", "negou", "Primeira Turma"))
+
+    def test_stf_segunda_leitura(self):
+        r = lambda d: superiores.classificar("Agravo regimental.", d, "", "ARE", "STF")[1]
+        self.assertEqual(r("A Turma, por unanimidade, negou provimento ao agravo regimental e, com amparo no § 11 do art. 85 do CPC, majorou em 10% a verba honorária."), "negou")
+        self.assertNotEqual(r("Após o voto do Ministro Fulano, que negava provimento ao agravo, pediu vista o Ministro Beltrano."), "negou")
+        self.assertNotEqual(r("A Turma, por maioria, deu provimento ao agravo para indeferir a ordem de habeas corpus."), "aceitou")
+
+    def test_rotulo_ementa(self):
+        self.assertEqual(R.sem_rotulo("Ementa: Direito penal."), "Direito penal.")
+        self.assertEqual(R.sem_rotulo("Ementário de decisões."), "Ementário de decisões.")
 
     def test_stf_sigilo(self):
         self.assertEqual(self.stf(partes_lista_texto="PACTE.(S) : SOB SIGILO"), (None, "sigilo"))

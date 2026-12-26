@@ -8,7 +8,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 4  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
+ESCONDE = 5  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -25,7 +25,7 @@ def juntar(s):
 
 def sem_rotulo(ementa):
     """Tira a palavra "EMENTA" colada no começo do texto."""
-    return re.sub(r"^\W*E\s?MENTA(?:[\s:.\-–]+|(?=[A-ZÁÂÃÉÊÍÓÔÕÚÇ]{3}))", "", ementa)
+    return re.sub(r"^\W*(?i:E\s?MENTA)(?:[\s:.\-–]+|(?=[A-ZÁÂÃÉÊÍÓÔÕÚÇ]{3}))", "", ementa)
 
 
 # ---------------------------------------------------------------- resultado
@@ -501,6 +501,25 @@ def _esconder_iniciais(t, sempre=False):
     return _INICIAIS_JUNTAS.sub(lambda m: m[1] + "[nome omitido]", t)
 
 
+# "Pessoa" também é sobrenome. Só vale com prenome na frente, três palavras ou mais e nenhuma palavra comum no meio.
+_P_NOME = r"[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÀ-ÿ]+"
+_SOBRENOME_PESSOA = re.compile(rf"\b{_P_NOME}(?:\s(?:d[aeo]s?\s|D[AEO]S?\s)?{_P_NOME}){{0,3}}?\s(?:de\s|DE\s)?(?:Pessoa|PESSOA)\b(?:\s(?:d[aeo]s?\s|D[AEO]S?\s)?{_P_NOME}){{0,3}}")
+
+
+_ANTES_RELATOR = re.compile(r"(?i)\brel(?:a|ator|atora)?\.?\s*(?:\(\s*a\s*\))?\s*:?\s*(?:desa?\.?)?\s*$")
+
+
+def _esconder_pessoa_sobrenome(t):
+    def troca(m):
+        antes = t[max(0, m.start() - 80):m.start()]
+        p = [sem_acento(x).lower() for x in m[0].split() if x.lower() not in _LIGA]
+        inteiro = " ".join(sem_acento(x).lower() for x in m[0].split())
+        fica = (len(p) < 3 or p[0] not in _PRENOMES or p[1] == "pessoa" and p[0] == "joao" or any(x in _COMUNS for x in p if x != "pessoa")
+                or any(j in inteiro or inteiro in j for j in _JULGADORES if "pessoa" in j) or _ANTES_MANTER.search(antes) or _ANTES_RELATOR.search(antes))
+        return m[0] if fica else "[nome omitido]"
+    return _SOBRENOME_PESSOA.sub(troca, t)
+
+
 def esconder_pessoas(texto):
     """Troca nomes de partes por [nome omitido] e apaga documentos e contatos."""
     if not texto:
@@ -509,6 +528,8 @@ def esconder_pessoas(texto):
     t = _RG.sub(r"\1\2[dado omitido]", t)
     t = _EMAIL.sub("[dado omitido]", t)
     t = _FONE.sub("[dado omitido]", t)
+    if "Pessoa" in t or "PESSOA" in t:
+        t = _esconder_pessoa_sobrenome(t)
 
     def troca(m):
         nome = m.group(m.lastindex)

@@ -40,7 +40,7 @@ jobs:
         with: { node-version: 24 }
       - if: needs.stj.result == 'failure'
         run: echo "::warning::A coleta do STJ falhou. O site foi montado com a base guardada."
-      - run: for t in STJ TJSC TJSC-novo; do coleta/estado.sh baixar $t; done   # TJSC-novo só existe depois da primeira coleta
+      - run: for t in STF STJ TJSC TJSC-novo; do coleta/estado.sh baixar $t; done   # TJSC-novo só existe depois da primeira coleta
       - name: Aplicar as regras atuais às bases
         run: ls dados/bases/*.sqlite | xargs -P3 -I{} python3 coleta/reprocessar.py {}
       - name: Súmulas, temas repetitivos e teses do STF
