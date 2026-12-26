@@ -8,7 +8,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 2  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
+ESCONDE = 3  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -424,6 +424,46 @@ def _esconder_soltos(t):
     return t
 
 
+_LUGAR = re.compile(r"(?i)\b(?:rua|avenida|bairro|loteamento|edif[ií]cio|residencial|comarca|vara|rio|serra|santa catarina|florian[óo]polis|joinville|blumenau|chapec[óo]|crici[úu]ma|itaja[ií]|lages|jaragu[áa]|balne[áa]rio|palho[çc]a|festival|programa|projeto|plano|registro|cart[óo]rio|emenda|decreto|resolu[çc][ãa]o|portaria|norma|teoria|princ[ií]pio|termo|medida|laudo|taxa|certid[ãa]o|poder|edital|curso|zona|[áa]rea|unidade|centro|grupo|marca|plataforma|sistema|cadastro|celesc|casan|detran|samae|marketplace|mercado|google|facebook|serasa|loja\w*|auto|motors|ve[ií]culos)\b")
+
+# Nome completo no meio da frase, sem o papel ao lado: "instituída por Fulana de Tal", "caso Fulano de Tal seja solto".
+# Precisa começar por um prenome ou ter um sobrenome comum, e não ser lugar, empresa, julgador nem autor de livro.
+_SOBRENOMES = set("""almeida alves amaral andrade antunes araujo azevedo barbosa barcelos barros becker bezerra bittencourt borges brandao camargo cardoso carvalho cavalcante cavalcanti coelho correa correia costa cunha dantas dias domingues duarte evangelista farias
+fernandes ferreira figueiredo fonseca furtado gomes goncalves guimaraes hoffmann lacerda lima lopes macedo machado magalhaes marques martins mattos medeiros melo mello mendes menezes mesquita monteiro moraes morais moreira moura muller nascimento nogueira novaes nunes
+oliveira pacheco peixoto pereira pinheiro pinto pires queiroz ramos rezende resende ribeiro rocha rodrigues sampaio santos schmidt schmitz schneider silva silveira siqueira soares souza sousa tavares teixeira vasconcelos vieira weber xavier""".split())
+_LIVRE = re.compile(r"(?<![\wÀ-ÿ])([a-zà-ÿ]{1,14},? )([A-ZÀ-Ü][a-zà-ÿ]+(?: (?:d[aeo]s? )?[A-ZÀ-Ü][a-zà-ÿ]+){1,6})(?![\wÀ-ÿ]|/[A-Z]{2}\b| ?[-–(] ?[A-Z]{2}\b)")
+_LIVRE_COMECO = {"sao", "san", "santa", "santo", "santana", "montes", "monte", "belo", "porto", "ribeirao", "campo", "campos", "rio", "vila", "serra", "barra", "lagoa", "usina", "subsecao", "jurisprudencia", "doutrina",
+    "casa", "bar", "mercearia", "mina", "corrego", "chacara", "granja", "comunidade", "certidao", "certidoes", "nova", "novo", "universidad", "chico", "edital", "termo", "nota", "supermercado", "mercado", "farmacia", "sindrome", "sitio", "capao", "fazenda", "rancho", "escola", "instituto", "projeto"}
+_LIVRE_ANTES = re.compile(r"(?i)(?:\b(?:in|apud|rel|relator\w*|min|ministr\w+|des|desembargador\w*|desa|ju[ií]z\w*|dra?|prof|professor\w*|procurador\w*|ac[óo]rd[ãa]o|voto|li[çc][ãa]o|li[çc][õo]es|leciona|ensina|doutrina\w*|autores|obra|livro|magist[ée]rio|escólio|segundo|conforme|dizeres|citad\w+ por)\b[^;]{0,60}"
+    r"|\b(?:munic[íi]pio\w*|comarca\w*|cidade|distrito|prefeit\w+|c[âa]mara|rua|avenida|pra[çc]a|rodovia|ponte|bairro|fazendas?|s[íi]tio|escola|col[ée]gio|usina|barragem|hospital|maternidade|santa casa|sindicato|associa[çc][ãa]o|par[óo]quia|subse[çc][ãa]o|se[çc][ãa]o|vara\w*|ssj|regi[ãa]o|campus|instituto|funda[çc][ãa]o|universidade|faculdade|centro|unidade|presídio|penitenci[áa]ria|parque|aeroporto|edif[íi]cio|residencial|loteamento|condom[íi]nio|terra ind[íi]gena|comunidade|quilomb\w+|empresa|banco|loja|caso|opera[çc][ãa]o|programa|projeto|pr[êe]mio|lei|teoria|s[íi]ndrome|doen[çc]a|teste|m[ée]todo|de [A-ZÀ-Ü][\wÀ-ÿ]+(?:,| e))\b[^.;]{0,30})$")
+_LIVRE_MEIO = re.compile(r"(?<![\wÀ-ÿ])(?!(?:Apela|Recurso|Agravo|Embargo|Esp[óo]lio|Defesa|Remessa|Pedido|Reclamo))[A-ZÀ-Ü][a-zà-ÿ]+ d[aeo]s? $")
+_LIVRE_CASO = re.compile(r" (?:seja|sejam|venha|venham|esteja|estejam|fique|fiquem|volte|voltem|permane[çc]am?)\b")
+_LIVRE_EMPRESA = re.compile(r"[^.;,]{0,60}?(?:&|(?i:\bltda|\beireli|\bcia\b)|S\.? ?/?A\b|\bME\b|\bEPP\b|\bSPE\b)")
+
+
+def _esconder_livres(t):
+    achados = set()
+
+    def troca(m):
+        nome, antes = so_o_nome(m[2]), m.string[max(0, m.start() - 90):m.end(1)]
+        p = [x for x in sem_acento(nome).lower().split() if x not in ("da", "de", "do", "das", "dos")]
+        if len(p) < 2 or p[0] in _LIVRE_COMECO or not (p[0] in _PRENOMES or p[-1] in _SOBRENOMES or p[0] not in _COMUNS and len(set(p[1:]) & _SOBRENOMES)):
+            return m[0]
+        if p[:2] == ["marco", "legal"] or _NAO_NOME.search(nome) or _LUGAR.search(nome) or sem_acento(nome).lower() in _JULGADORES or _LIVRE_EMPRESA.match(m.string[m.start(2) + len(nome):]):
+            return m[0]
+        if m[1] in ("da ", "de ", "do ", "das ", "dos ") and _LIVRE_MEIO.search(antes):  # "Hélio do Valle Pereira": é o meio de um nome
+            return m[0]
+        caso = m[1] == "caso " and _LIVRE_CASO.search(m.string[m.end():m.end() + 80])
+        if not caso and not antes.endswith("[nome omitido] e ") and _LIVRE_ANTES.search(antes):
+            return m[0]
+        achados.add(nome)
+        return m[1] + "[nome omitido]" + m[2][len(nome):]
+    t = _LIVRE.sub(troca, _LIVRE.sub(troca, t))  # na segunda vez, "[nome omitido] e Beltrano"
+    for nome in achados:
+        t = t.replace(nome, "[nome omitido]")
+    return t
+
+
 def esconder_pessoas(texto):
     """Troca nomes de partes por [nome omitido] e apaga documentos e contatos."""
     if not texto:
@@ -456,7 +496,7 @@ def esconder_pessoas(texto):
             break
         t = novo
     t = _SOBRA_ANTES.sub(lambda m: m.group(0) if _NAO_NOME.search(m.group(2)) else m.group(1) + "[nome omitido]", t)
-    t = _esconder_soltos(t)
+    t = _esconder_livres(_esconder_soltos(t))
     return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t)
 
 

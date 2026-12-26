@@ -25,6 +25,9 @@ const VAGAS = new Set(tokens(`insubsistência subsistência inexistência exist�
   pagamento meses valor condenação devolução benefício tratamento assinatura veículo devedor credor exequente executada executado beneficiários médico empresa
   imóvel bem bens conta cliente seguro pensão prisão pena defesa acusado cláusula restituição reparação compensação responsabilidade reclamação análise verificação
   quarenta dez salários mínimos por cento primeira segunda terceira fase exceções constitucionais segurança concedida via escolhida matéria moral morais configurado indevidos`).map((k) => k.t));
+// estas só não servem quando estão sozinhas: "família" não diz nada, "bem de família" diz
+const SOZINHAS = new Set(tokens(`quatro quinze trinta sessenta noventa vezes anos coisas motivo fração concessão conclusão índice natureza interesse elementos pressupostos documentos registro ementa discussão entendimento consequências limites modificação alteração inclusão exclusão suspensão indicação
+  equívoco superação análoga vedação correção exigência utilização realização apresentação precede ausente aventada pretendida defendida reconhecida prejudicado prejuízo desnecessidade impossibilidade família testemunhas magistrado advogado consonância constatação demora`).map((k) => k.t));
 
 export function assuntos(pasta) {
   const conta = new Map(); let n = 0;
@@ -32,9 +35,11 @@ export function assuntos(pasta) {
     const db = new DatabaseSync(arq, { readOnly: true });
     for (const { ementa } of db.prepare("SELECT ementa FROM acordaos").iterate()) {
       n++; const vistos = new Set();
-      for (const s of ementa.slice(0, fimDoTitulo(ementa)).replace(/\bc\/c\b/gi, ". ").split(/[.;:]\s+|\s[-–]\s|\s?\/\s?|[()"“”]/)) {
+      const corte = fimDoTitulo(ementa), pedacos = ementa.slice(0, corte).replace(/\bc\/c\b/gi, ". ").split(/[.;:]\s+|\s[-–]\s|\s?\/\s?|[()"“”]/);
+      if (corte === 300 && ementa.length > 300) pedacos.pop(); // título sem fim marcado: o corte pode cair no meio da palavra
+      for (const s of pedacos) {
         if (s.length < 6 || s.length > 70 || /\d/.test(s)) continue;
-        const ts = tokens(s), uteis = ts.filter((k) => !k.vazia); if (!uteis.length || uteis.length > 4 || uteis.every((k) => VAGAS.has(k.t)) || ts.at(-1).vazia) continue;
+        const ts = tokens(s), uteis = ts.filter((k) => !k.vazia); if (!uteis.length || uteis.length > 4 || uteis.every((k) => VAGAS.has(k.t)) || (uteis.length === 1 && (ts.length > 1 || SOZINHAS.has(uteis[0].t))) || ts.at(-1).vazia || !/^\s*\p{L}/u.test(s)) continue;
         const c = uteis.map((k) => k.t).join(" "); if (vistos.has(c)) continue; vistos.add(c);
         const x = conta.get(c) ?? { n: 0, f: new Map() }; x.n++; const t = s.trim().replace(/[.,;:\s]+$/, "").toLowerCase(); x.f.set(t, (x.f.get(t) ?? 0) + 1); conta.set(c, x);
       }

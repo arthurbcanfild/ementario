@@ -11,6 +11,7 @@ export function prepararAssuntos(lista) {
   // as expressões jurídicas conhecidas entram mesmo quando não aparecem como título
   for (const [texto, n] of [...lista, ...GRUPOS.flat().filter((x) => x.includes(" ")).map((x) => [x.trim(), 200])]) {
     const ts = [...new Set(tokens(texto).filter((k) => !k.vazia).map((k) => k.t))], c = [...ts].sort().join(" "); if (!ts.length || tem.has(c)) continue; tem.add(c);
+    if (!/^\p{L}/u.test(texto) || (ts.length === 1 && /\s/.test(texto.trim()))) continue; // "sem razão", "poder de polícia": uma palavra só não basta para achar
     const a = { texto, n, ts }; todos.push(a);
     for (const t of ts) { uso.set(t, (uso.get(t) ?? 0) + n); if (!por.has(t)) por.set(t, []); por.get(t).push(a); }
   }
@@ -42,8 +43,14 @@ export function assuntosDoTrecho(trecho, por, quantos = 8) {
 }
 
 // Temas prontos sobre o trecho: quase todas as palavras do título precisam estar nele
+const lidos = new WeakMap(); // as palavras de cada tema só precisam ser contadas uma vez
+function palavrasDosTemas(temas, por) {
+  if (lidos.has(temas)) return lidos.get(temas);
+  const peso = (t) => (por.has(t) ? 1 / (1 + Math.log(1 + por.get(t).reduce((s, a) => s + a.n, 0))) : 0.03); // "pessoa", "pediu": não dizem o assunto
+  const ler = (texto) => { const ts = [...new Set(tokens(texto).filter((k) => !k.vazia).map((k) => k.t))].map((t) => [t, peso(t)]); return ts.length < 2 ? null : { ts, soma: ts.reduce((s, [, p]) => s + p, 0) }; };
+  const l = temas.map((t) => [[ler(t.titulo), ler(t.pesquisa ?? "")].filter(Boolean), t]); lidos.set(temas, l); return l;
+}
 export function temasDoTrecho(trecho, temas, por, quantos = 2) {
-  const tem = new Set(tokens(trecho).filter((k) => !k.vazia).map((k) => k.t)), peso = (t) => 1 / (1 + Math.log(1 + (por.get(t) ?? []).reduce((s, a) => s + a.n, 0)));
-  const nota = (texto) => { const ts = [...new Set(tokens(texto).filter((k) => !k.vazia).map((k) => k.t))]; return ts.length < 2 ? 0 : ts.reduce((s, t) => s + (tem.has(t) ? peso(t) : 0), 0) / ts.reduce((s, t) => s + peso(t), 0); };
-  return temas.map((t) => [Math.max(nota(t.titulo), nota(t.pesquisa ?? "")), t]).filter(([n]) => n >= 0.75).sort((a, b) => b[0] - a[0]).slice(0, quantos).map(([, t]) => t);
+  const tem = new Set(tokens(trecho).filter((k) => !k.vazia).map((k) => k.t)), nota = ({ ts, soma }) => ts.reduce((s, [t, p]) => s + (tem.has(t) ? p : 0), 0) / soma;
+  return palavrasDosTemas(temas, por).map(([l, t]) => [Math.max(0, ...l.map(nota)), t]).filter(([n]) => n >= 0.75).sort((a, b) => b[0] - a[0]).slice(0, quantos).map(([, t]) => t);
 }

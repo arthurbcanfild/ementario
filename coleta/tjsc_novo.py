@@ -2,7 +2,7 @@
 
 Continua de onde o portal antigo parou (coleta/tjsc.py). A pesquisa é a mesma do TRF4, e o leitor
 é o de coleta/trf4.py. Casos de família e crimes sexuais que o tribunal publica entram, sempre com
-os nomes escondidos; fica de fora o que o texto diz correr em segredo de justiça.
+os nomes escondidos.
 
 Grava em base própria (TJSC-novo); o workflow tira dela o que o informativo já trouxe (coleta/repetidos_tjsc.py).
 

@@ -1,10 +1,11 @@
 import { Buscador, destaques } from "./nucleo/busca.js";
 import { fonteWeb } from "./fonte_web.js";
 import { CONFIG, RESULTADOS } from "./config.js";
-import { num, dataBr, esc, citacao, frasePlacar, perguntaIa } from "./formatar.js";
-import { $, recado, copiar, botoesTribunais, barraPlacar, graficoAnos, itemAcordao, alternarEmenta, gaveta, chavesDe, NOTA_PLACAR } from "./pecas.js";
+import { num, dataBr, esc, frasePlacar, perguntaIa } from "./formatar.js";
+import { $, recado, copiar, botoesTribunais, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao, gaveta, seguirAba, chavesDe, NOTA_PLACAR } from "./pecas.js";
 import { ligarSugestoes, temaDaPesquisa } from "./sugestoes.js";
 import { ligarTrecho, ehTrecho } from "./colar.js";
+import { ligarMinuta } from "./minuta.js";
 
 const buscador = new Buscador(fonteWeb(CONFIG.dados));
 const PAGINA = 10, NA_IA = 15;
@@ -34,7 +35,7 @@ function gravarEndereco() {
 
 // ---------- pesquisa
 async function pesquisar(gravar = true) {
-  const n = ++vez;
+  const n = ++vez; minuta.mostrar(false);
   if (gravar) gravarEndereco();
   $("q").value = estado.q; $("ordem").value = estado.ordem;
   document.title = estado.q ? `${estado.q} | ${CONFIG.nome}` : `${CONFIG.nome}: pesquisa gratuita de jurisprudência`;
@@ -79,7 +80,7 @@ function desenharPlacar(r) {
   const achado = r.total === 1 ? `O tribunal ${diz[0]}.` : n === r.total ? `Todos ${diz[1]}.` : n === 1 ? "" : `${num(n)} ${diz[1]}.`;
   const todos = r.facetas.resultado, ano = anoEscolhido(), chave = [estado.q, estado.filtros.resultado].join(), nova = chave !== ultima; ultima = chave; // a legenda conta todos os resultados, mesmo com um escolhido
   $("placar").innerHTML = `<h2>${f.total}. ${achado}</h2><div class="painel"><div class="grafico"></div>${barraPlacar(todos, Object.values(todos).reduce((s, x) => s + x, 0), { filtrar: Object.keys(todos).length > 1, escolhidos: estado.filtros.resultado })}</div>
-    <p class="nota">${Object.keys(todos).length > 1 ? "Toque em um resultado ou em um ano para ver só esses. " : ""}${NOTA_PLACAR}</p>
+    <p class="nota">${Object.keys(todos).length > 1 ? "Toque em um resultado ou ano para filtrar. " : ""}${NOTA_PLACAR}</p>
     <details><summary>Entenda estes números</summary><div class="rolagem"></div>
       <p class="nota">“Não conheceu” quer dizer que o recurso nem chegou a ser analisado.</p>
       ${nomes.length ? `<p class="nota">Também procuramos: ${nomes.map(esc).join(", ")}. Para buscar só o que você escreveu, use aspas.</p>` : ""}${avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}</details>`;
@@ -109,10 +110,7 @@ async function maisResultados(n = vez) {
 }
 $("lista").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-a]"); if (!b) return;
-  const li = b.closest("li"), d = mostrados[li.dataset.i];
-  if (b.dataset.a === "citar") copiar(citacao(d), "Citação copiada.");
-  if (b.dataset.a === "ementa") copiar(`${d.ementa}\n${citacao(d)}`, "Ementa e citação copiadas.");
-  if (b.dataset.a === "inteira") alternarEmenta(b, d, destaques(d.ementa, atual.consulta));
+  atosDoAcordao(b, mostrados, (d) => destaques(d.ementa, atual.consulta));
 });
 $("mais").onclick = async () => { $("mais").disabled = true; try { await maisResultados(); } catch { recado("Não carregou. Toque de novo."); } $("mais").disabled = false; };
 
@@ -179,15 +177,21 @@ $("ia").onclick = async () => {
 
 // ---------- início
 function irPara(q) { fecharSugestoes(); $("q").blur(); if (q !== estado.q) estado.filtros = {}; estado.q = q; pesquisar(); }
-const abrirTrecho = ligarTrecho({ temas: () => temas, pesquisar: (q) => irPara(q),
+// A minuta tem um lugar no histórico, sem nada escrito no endereço: o botão Voltar do celular funciona.
+const minuta = ligarMinuta({ buscar: (q) => buscador.buscar(q, { tribunais: estado.t }), pesquisar: (q) => { irPara(q); scrollTo(0, 0); }, aoSair: () => { minuta.esquecer(); estado = { q: "", t: estado.t, filtros: {}, ordem: "relevancia" }; pesquisar(); scrollTo(0, 0); } });
+function verMinuta(texto, topicos) {
+  estado = { q: "", t: estado.t, filtros: {}, ordem: "relevancia" }; vez++; naTela = "";
+  if (!history.state?.minuta) history.pushState({ minuta: true }, "", location.pathname);
+  pesquisar(false); $("inicio").hidden = true; document.body.classList.add("com-busca"); minuta.abrir(texto, topicos); scrollTo(0, 0);
+}
+const abrirTrecho = ligarTrecho({ temas: () => temas, verMinuta, pesquisar: (q) => irPara(q),
   carregar: () => fetch(CONFIG.dados + "assuntos.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }),
   contar: (q) => buscador.buscar(q, { tribunais: estado.t }).then((r) => r.total) });
 $("busca").addEventListener("submit", (e) => {
   e.preventDefault(); const q = $("q").value.trim();
   if (ehTrecho(q)) { $("q").value = estado.q; fecharSugestoes(); abrirTrecho(q); } else irPara(q);
 });
-// ao trocar de pasta, a anterior fecha: a aba tocada não pode sumir para cima da tela
-$("inicio").addEventListener("toggle", (e) => { if (e.target.open) setTimeout(() => { if (e.target.getBoundingClientRect().top < 0) e.target.scrollIntoView({ behavior: "smooth" }); }, 320); }, true);
+seguirAba($("inicio"));
 $("tribunais").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
   const l = [...$("tribunais").querySelectorAll("label[hidden]")]; for (const x of l) x.hidden = false; b.remove(); l[0]?.querySelector("input").focus(); });
 $("tribunais").addEventListener("change", (e) => {
@@ -195,23 +199,27 @@ $("tribunais").addEventListener("change", (e) => {
   if (e.target.value === "") cs.forEach((c) => (c.checked = c.value === ""));
   else { const m = cs.filter((c) => c.value && c.checked); cs[0].checked = !m.length; }
   estado.t = cs.filter((c) => c.value && c.checked).map((c) => c.value);
-  if (estado.q) pesquisar();
+  if (estado.q) pesquisar(); else if (minuta.aberta()) minuta.refazer();
 });
 function marcarTribunais() { for (const c of $("tribunais").querySelectorAll("input")) c.checked = c.value ? estado.t.includes(c.value) : !estado.t.length; }
-window.addEventListener("popstate", () => { estado = lerEndereco(); marcarTribunais(); pesquisar(false); });
+window.addEventListener("popstate", (e) => {
+  estado = lerEndereco(); marcarTribunais(); pesquisar(false);
+  if (e.state?.minuta && minuta.tem()) { minuta.mostrar(true); $("inicio").hidden = true; document.body.classList.add("com-busca"); }
+});
 
 (async () => {
   estado = lerEndereco();
   $("exemplos").innerHTML = EXEMPLOS.map((x) => `<a href="?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join(" ");
+  const lendoTemas = fetch(CONFIG.dados + "entendimentos/indice.json", { cache: "no-cache" }).then((r) => r.json()).then((x) => x.temas).catch(() => []);
   try {
-    cobertura = await buscador.cobertura();
+    cobertura = await buscador.cobertura(); if (estado.q) buscador.abrir(estado.t).catch(() => {}); // o índice vem junto com os temas, sem esperar um pelo outro
   } catch { aviso("<p>Não foi possível carregar a base. Confira sua conexão e recarregue a página.</p>", true); return; }
-  temas = await fetch(CONFIG.dados + "entendimentos/indice.json", { cache: "no-cache" }).then((r) => r.json()).then((x) => x.temas).catch(() => []);
+  temas = await lendoTemas;
   fecharSugestoes = ligarSugestoes($("q"), $("sugestoes"), () => temas, irPara);
   const ts = cobertura.tribunais, total = ts.reduce((s, t) => s + t.n, 0);
   $("tribunais").insertAdjacentHTML("beforeend", botoesTribunais(ts, estado.t));
   $("tribunais").hidden = ts.length < 2; marcarTribunais();
-  $("inicio").innerHTML = (temas.length ? `<h2 class="secao">Ou abra uma pasta</h2><p class="abre">${temas.length} assuntos já organizados, com resumo, números e decisões dos dois lados.</p>${gaveta(temas, LARGA.matches)}` : "") +
+  $("inicio").innerHTML = (temas.length ? `<h2 class="secao">Ou abra uma pasta</h2><p class="abre">${temas.length} assuntos já organizados, com resumo, números e decisões dos dois lados.</p>${gaveta(temas, { aberta: LARGA.matches ? temas[0].area : "" })}` : "") +
     `<h2 class="secao">O que tem aqui</h2><p class="abre">${num(total)} acórdãos do ${ts.map((t) => t.sigla).join(" e do ")}, julgados de ${dataBr(ts.map((t) => t.de).sort()[0])} a ${dataBr(ts.map((t) => t.ate).sort().at(-1))}. Atualizado em ${dataBr(ts.map((t) => t.atualizado).sort().at(-1))}. <a href="cobertura.html">Ver a cobertura</a></p><p class="abre">Na pesquisa, use aspas para uma expressão exata, o sinal de menos para excluir uma palavra (<b class="junto">alimentos -avoengos</b>) e OU, em maiúsculas, para somar duas pesquisas (<b>usucapião OU reintegração de posse</b>).</p>`;
   if (estado.q) pesquisar(false); else buscador.abrir(estado.t).catch(() => {}); // adianta o índice
 })();

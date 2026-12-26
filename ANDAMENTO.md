@@ -8,7 +8,9 @@ Atualizado em 26/12/2026.
 - **Pesquisa:** palavras, frase exata, exclusão, sinônimos jurídicos, filtros, placar, gráfico por ano, copiar citação e "Analisar com a minha IA". "Sem registro" e "não contratado" agora sobem na lista, em vez de serem ignorados.
 - **Entendimentos:** 60 temas em 14 áreas, com recortes, placar, quem recorreu, súmulas e temas do STF e do STJ, notas e resumo com aviso de IA.
 - **STJ e TJSC lado a lado:** cada tema mostra o que cada tribunal decide e se a regra é a mesma. Dos 60 temas, em 40 a regra é a mesma e em 14 há diferença em algum ponto; em 6 não há comparação, com o motivo na página ou por falta de casos lidos. Texto feito por IA, com citação conferida por programa.
-- **Pesquisa em várias bases:** um tribunal pode vir dividido por ano e morar em outro repositório de dados (`"onde"` em `indexador/tribunais.json`; modelo em `indexador/repositorio-de-dados.yml`). Testado com dados inventados: dividido e em outro servidor, dá o mesmo resultado do inteiro. Ainda sem uso real.
+- **Colar a minuta inteira, sem IA (`site/peca.js`, `site/minuta.js`):** o site separa a peça pelos títulos ou parágrafos, acha em cada tópico os assuntos, artigos, súmulas e temas citados, e a pessoa marca quais quer pesquisar. Cada tópico mostra os números, os acórdãos com link oficial e botão de citação, e o tema pronto quando há. A minuta fica só na memória da página: nem ela nem trecho dela vai para o endereço. Há um botão para levar tudo para a IA da própria pessoa, que esconde CPF, telefone e número de processo e só copia depois de ela conferir que tirou os nomes. Testado com três minutas inventadas (consumidor, criminal e previdenciário em texto corrido), no tamanho de celular e de computador, e com uma peça de 113 mil letras. Não testado com minuta de verdade nem no Safari.
+- **Busca por súmula, tema, artigo e lei:** "Súmula 7", "Tema 1.069", "art. 14" e "Lei 8.078/90" agora valem como uma coisa só, com ou sem "n." no meio. Antes, "Súmula 7" trazia qualquer ementa com a palavra "súmula" e um 7 em outro lugar. As siglas CDC, CPC, CPP, LEP, CLT, CTN, CTB e ECA também acham o nome por extenso.
+- **Pesquisa em várias bases:** um tribunal pode vir dividido por ano e morar em outro repositório de dados (`"onde"` em `indexador/tribunais.json`; modelo em `indexador/repositorio-de-dados.yml`, receita em `.github/workflows/publicar-dados.yml`). Testado com dados inventados: dividido e em outro servidor, dá o mesmo resultado do inteiro. Os repositórios `jurisprudencia-dados-2`, `-3` e `-4` já existem, com o Pages ligado; falta receber as bases.
 - **Coleta semanal na nuvem:** baixa o que há de novo, monta o site inteiro, confere os resumos e avisa se algum tema precisa ser refeito. Testada em 26/12/2026.
 - **Repositório pronto para receber contribuições:** licença MIT, [CONTRIBUTING.md](CONTRIBUTING.md), testes automáticos em cada proposta. Histórico conferido: sem senha, chave, e-mail pessoal ou dado bruto.
 - **Remoção de acórdão a pedido:** `node indexador/remover.mjs BASE NUMERO` tira o acórdão na próxima montagem.
@@ -17,10 +19,10 @@ Atualizado em 26/12/2026.
 - **TJSC, portal antigo, completo:** 444.159 acórdãos das câmaras, de 22/11/2022 a 08/10/2025. Comparados 15 com a fonte oficial: 15 iguais.
 
 ## Em andamento
-- **Decisões novas do TJSC (`coleta/informativos_tjsc.py`):** o tribunal publica todo mês, em PDF aberto, o Informativo da Jurisprudência Catarinense, com cerca de 50 decisões e a ementa inteira. As edições 155 a 170 deram 477 acórdãos que a base não tinha, o mais recente de 27/11/2026. É a seleção do próprio tribunal, não tudo o que ele julga. Ficam de fora turmas recursais, decisões que não são acórdão e assuntos que correm em segredo (família, infância, crimes sexuais). Entra no site com a próxima aprovação e depois toda segunda, sozinho.
+- **Decisões novas do TJSC (`coleta/informativos_tjsc.py`):** o tribunal publica todo mês, em PDF aberto, o Informativo da Jurisprudência Catarinense, com cerca de 50 decisões e a ementa inteira. As edições 155 a 170 deram 477 acórdãos que a base não tinha, o mais recente de 27/11/2026. É a seleção do próprio tribunal, não tudo o que ele julga. Ficam de fora turmas recursais e decisões que não são acórdão; família, infância e crimes sexuais entram, com os nomes escondidos. Entra no site com a próxima aprovação e depois toda segunda, sozinho.
 - **Nomes de partes:** regra corrigida. A antiga às vezes escondia, junto com o nome, um pedaço da frase em ementas em maiúsculas; os acórdãos afetados são relidos no portal (`coleta/reler_tjsc.py`). Na amostra de 90, achou os 90 e corrigiu 16.
 - **"Quem recorreu" nos temas:** a conta deduzia quem recorreu só quando o recurso era negado, e isso aumentava o percentual de negados. No tráfico privilegiado a defesa aparecia com 87%; nos acórdãos em que a ementa diz quem recorreu, são 75%. A dedução saiu.
-- **Entendimentos:** caixa de pesquisa e botões por área; cada tema diz o que foi negado e de quem era o pedido.
+- **Revisão visual de 26/12/2026:** a lista de Entendimentos virou a mesma gaveta de pastas do início (no celular, de cerca de 25 telas para menos de 3), com caixa de pesquisa e filtro dos temas em que STJ e TJSC diferem. Na página do tema, "Decisões dos dois lados" abre ao toque no celular e a barra marca a parte que está na tela. Cobertura mais enxuta.
 
 ## Depende de uma pessoa
 1. ~~Tornar o repositório público~~: feito em 26/12/2026.
@@ -150,7 +152,8 @@ Testes feitos em 26/12/2026.
 ## Limites conhecidos
 - Até maio de 2026 o STJ publicava só uma seleção de acórdãos nos dados abertos; de junho em diante publica muito mais. O salto em 2026 não significa mais julgamentos.
 - Os dados do STJ não dizem se o processo corre em segredo de justiça. O site mostra só o que o tribunal já publica, sem nomes de partes.
-- TJSC: sem segredo de justiça e sem turmas recursais (cerca de 109 mil acórdãos).
+- TJSC: sem turmas recursais (cerca de 109 mil acórdãos).
+- Família, infância e crimes sexuais: por decisão do dono do projeto, de 26/12/2026, entram quando o próprio tribunal publica a ementa, com os nomes escondidos. No portal antigo do TJSC eles eram pulados por engano; os dias em que isso aconteceu são lidos de novo (`coleta/tjsc.py`). O portal não abre o inteiro teor deles nem tem página direta: o link leva à pesquisa do tribunal.
 - Os resumos dos temas leram só a ementa, e de uma amostra: "igual" ou "diferente" vale para os casos lidos.
 - Regras automáticas erram. O link oficial está em todos os resultados.
 
@@ -159,7 +162,7 @@ Testes feitos em 26/12/2026.
 ## Decisões
 - O limite de 1 GB é de cada site do GitHub Pages. Tribunal que não couber aqui vai para outro repositório de dados, e a pesquisa junta tudo. Com muitos tribunais, só os principais abrem sozinhos ("padrao": false nos outros).
 - Índice estático, lido em pedaços pelo navegador: não há servidor para pagar nem para cair.
-- TJSC: teto de 440 mil acórdãos, os mais recentes, para o site ficar perto de 860 MB e sobrar espaço para o STJ crescer. O número está em `indexador/tribunais.json`.
+- TJSC: teto de 480 mil acórdãos, os mais recentes (`maximo` em `indexador/tribunais.json`). Hoje a base tem 453.040 e cabe inteira; o site fica com cerca de 700 MB dos 1.000. Baixar o teto tira os mais antigos e derruba os resumos que os citam.
 
 ## Próximo passo
-Receber as bases dos outros tribunais (PR 8), medir o tamanho de cada uma e decidir a divisão em repositórios de dados.
+Receber as bases dos outros tribunais (PR 8) e publicar: TRF4 no `jurisprudencia-dados-2`, TRF2 e TRF6 no `-3`, TST no `-4`. Se algum passar de 1 GB, criar mais um.

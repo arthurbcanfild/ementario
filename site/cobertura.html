@@ -6,7 +6,7 @@
 <title>Cobertura | Ementário</title>
 <meta name="description" content="Tribunais, período, quantidade de acórdãos e última atualização da base.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
@@ -34,10 +34,11 @@ import { num, dataBr, esc } from "./formatar.js";
 import { CONFIG } from "./config.js";
 try {
   const c = await (await fetch(CONFIG.dados + "cobertura.json", { cache: "no-cache" })).json();
+  const muitos = c.tribunais.length > 4; // com muitos tribunais, a tabela de cada um fica recolhida
   document.getElementById("dentro").innerHTML = c.tribunais.map((t) => {
     const anos = Object.entries(t.anos), max = Math.max(...anos.map((a) => a[1]));
-    return `<h2>${esc(t.sigla)}, ${esc(t.nome)}</h2><p><b>${num(t.n)} acórdãos</b> julgados de ${dataBr(t.de)} a ${dataBr(t.ate)}.<br>Última atualização: ${dataBr(t.atualizado)}.<br>Fonte: <a href="${esc(t.url)}">${esc(t.fonte)}</a>${t.licenca ? ` (licença ${esc(t.licenca)})` : ""}.</p>
-    <table><thead><tr><th>Ano</th><th style="width:60%"></th><th class="n">Acórdãos</th></tr></thead><tbody>${anos.map(([a, n]) => `<tr><td>${a}</td><td><span class="barra-ano" style="width:${(100 * n) / max}%"></span></td><td class="n">${num(n)}</td></tr>`).join("")}</tbody></table>${t.aviso ? `<p class="nota">Atenção: ${esc(t.aviso)}</p>` : ""}`;
+    const mais = `<table><thead><tr><th>Ano</th><th style="width:60%"><span class="so-leitor">Gráfico</span></th><th class="n">Acórdãos</th></tr></thead><tbody>${anos.map(([a, n]) => `<tr><td>${a}</td><td><span class="barra-ano" style="width:${(100 * n) / max}%"></span></td><td class="n">${num(n)}</td></tr>`).join("")}</tbody></table>${t.aviso ? `<p class="nota">Atenção: ${esc(t.aviso)}</p>` : ""}<p class="nota">Fonte: <a href="${esc(t.url)}">${esc(t.fonte)}</a>${t.licenca ? `, licença ${esc(t.licenca)}` : ""}. Atualizado em ${dataBr(t.atualizado)}.</p>`;
+    return `<section class="base"><h2>${esc(t.sigla)}<small>${esc(t.nome)}</small></h2><p><b>${num(t.n)} acórdãos</b>, julgados de ${dataBr(t.de)} a ${dataBr(t.ate)}.</p>${muitos ? `<details><summary>Ver por ano e a fonte</summary>${mais}</details>` : mais}</section>`;
   }).join("");
   document.getElementById("fora").innerHTML = `<table><tbody>${c.pendentes.map((p) => `<tr><th scope="row" style="width:38%">${esc(p.sigla)}</th><td>${esc(p.motivo)}</td></tr>`).join("")}</tbody></table>`;
 } catch { document.getElementById("dentro").innerHTML = "<p>Não foi possível carregar. Confira sua conexão e recarregue a página.</p>"; }

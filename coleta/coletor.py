@@ -5,7 +5,9 @@ e converter(item) -> (registro, motivo). Vai da semana mais recente para a mais 
 completa fica anotada, e uma nova execução continua de onde parou.
 """
 import argparse
+import threading
 import time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import date, timedelta
 
 import base
@@ -13,6 +15,21 @@ import regras
 from tjsc import Parar
 
 RELER = 60  # dias: semanas mais novas que isso são lidas de novo, porque os tribunais publicam com atraso
+
+
+_lento, _parou = threading.Event(), threading.Event()
+
+
+def esperar(segundos, erro=""):
+    """Os coletores chamam depois de um pedido que falhou, antes de tentar de novo.
+
+    A partir daí a coleta volta a uma semana por vez. Se outra fila já parou, esta também para.
+    """
+    if not _lento.is_set():
+        print(f"o site falhou ({erro}): volta a um pedido por vez", flush=True)
+    _lento.set()
+    if _parou.wait(segundos):
+        raise Parar("outra fila parou")
 
 
 def gravar_semana(con, marca, ini, total, itens, converter):
@@ -38,12 +55,13 @@ def gravar_semana(con, marca, ini, total, itens, converter):
     return gravados
 
 
-def rodar(sigla, ler_semana, converter, marca="", desde="", por_ano=False):
+def rodar(sigla, ler_semana, converter, marca="", desde="", por_ano=False, filas=1):
     """Lê da semana mais nova para a mais antiga.
 
     `marca`: nome com que as semanas prontas ficam anotadas. Mudou o que se lê do site, muda a marca;
     senão as semanas já lidas são puladas e o resto nunca vem.
     `por_ano`: uma base por ano (TST-2026), escolhido com --ano. `desde`: não lê antes deste dia.
+    `filas`: quantas semanas são lidas ao mesmo tempo, cada uma com um pedido por vez.
     Devolve 0: ainda falta; 3: o site parou de responder; 4: completo.
     """
     a = argparse.ArgumentParser()
@@ -59,23 +77,38 @@ def rodar(sigla, ler_semana, converter, marca="", desde="", por_ano=False):
     con = base.abrir(a.base or f"dados/bases/{sigla}.sqlite")
     con.execute("CREATE TABLE IF NOT EXISTS fora(chave TEXT, motivo TEXT, n INT, PRIMARY KEY(chave, motivo))")
     regras.registrar_julgadores(r[0] for r in con.execute("SELECT DISTINCT relator FROM acordaos"))
-    feitos = {r[0] for r in con.execute("SELECT chave FROM arquivos")}
+    # semanas em que algo foi pulado por sigilo são lidas de novo: o que o tribunal publica agora entra, com os nomes escondidos
+    feitos = {r[0] for r in con.execute("SELECT chave FROM arquivos WHERE chave NOT IN (SELECT chave FROM fora WHERE motivo='segredo')")}
     corte = date.fromisoformat(max(base.corte(), desde))
     dia = date.fromisoformat(a.semana) if a.semana else ate
     seg = dia - timedelta(dia.weekday())  # semanas de segunda a domingo
-    fim, aviso = time.time() + a.horas * 3600, None
-    try:
-        while seg + timedelta(6) >= corte and time.time() < fim:
-            if a.semana or f"{marca}/{seg}" not in feitos or (hoje - seg).days < RELER:
-                total, itens = ler_semana(max(seg, corte), min(seg + timedelta(6), ate))
-                gravar_semana(con, marca, seg, total, itens, converter)
-            if a.semana:
+    _lento.clear()
+    _parou.clear()
+    semanas = []
+    while seg + timedelta(6) >= corte:
+        if a.semana or f"{marca}/{seg}" not in feitos or (hoje - seg).days < RELER:
+            semanas.append(seg)
+        if a.semana:
+            break
+        seg -= timedelta(7)
+    fim, aviso, lendo = time.time() + a.horas * 3600, None, {}
+    with ThreadPoolExecutor(filas) as grupo:
+        while semanas or lendo:
+            while semanas and not aviso and time.time() < fim and len(lendo) < (1 if _lento.is_set() else filas):
+                seg = semanas.pop(0)
+                lendo[grupo.submit(ler_semana, max(seg, corte), min(seg + timedelta(6), ate))] = seg
+            if not lendo:
                 break
-            seg -= timedelta(7)
-    except Parar as e:
-        con.rollback()
-        aviso = str(e)
+            for f in wait(lendo, return_when=FIRST_COMPLETED).done:
+                seg = lendo.pop(f)
+                try:
+                    total, itens = f.result()
+                except Parar as e:
+                    aviso = aviso or str(e)
+                    _parou.set()
+                    continue
+                gravar_semana(con, marca, seg, total, itens, converter)
     n = con.execute("SELECT count(*) FROM acordaos").fetchone()[0]
     faltou = con.execute("SELECT 1 FROM fora WHERE motivo='não vieram' AND chave LIKE ?", (marca + "/%",)).fetchone()
-    print(f"{sigla}: {n} acórdãos na base, até {seg}." + (f" PAROU: {aviso}" if aviso else ""))
-    return 3 if aviso else 4 if seg + timedelta(6) < corte and not faltou else 0
+    print(f"{sigla}: {n} acórdãos na base, {len(semanas)} semanas por ler." + (f" PAROU: {aviso}" if aviso else ""))
+    return 3 if aviso else 4 if not semanas and not faltou and not a.semana else 0

@@ -8,7 +8,7 @@ import re
 import regras
 from regras import juntar, sem_acento
 
-VERSAO = 3  # aumentar quando estas regras mudarem: coleta/reprocessar.py refaz a base
+VERSAO = 4  # aumentar quando estas regras mudarem: coleta/reprocessar.py refaz a base
 
 # o que vem depois disto fala de outros processos
 _CAUDA = re.compile(r"(?:dispositivos?|legislacao|normas?)(?: \w+)? (?:relevantes? )?citad[oa]s?|jurisprudencias? (?:\w+ )?(?:relevantes? )?citadas?|(?:precedentes|doutrina)(?: \w+)? citad[oa]s?|ementa (?:elaborada|redigida|produzida)|_{4,}|\* ?\* ?\*")
@@ -214,6 +214,8 @@ _PUBLICO = re.compile(r"erro medico|acao indenizatoria|indenizacao por danos|aux
                       r"|precatori|fazenda publica|municip|acao civil publica|direito constitucional|direito urbanistic|poder publico|celesc|casan|detran|transito")
 _CREDITO = re.compile(r"titulo extrajudicial|monitoria|bancari|\bbanco\b|instituicao financeira|casa bancaria|revisional|direito autoral|imissao na posse|direitos? autora")
 
+_INFANCIA = re.compile(r"\bacao de (?:modificacao de |alteracao de |regulamentacao de )?guarda\b|guarda provisoria|medidas? de protecao|destituicao do poder|dever(?:es)? familiar|art(?:igo|s?\.)? ?249 do (?:eca|estatuto da crianca)|direito de convivencia|infancia e (?:da )?juventude|conselho tutelar|acolhimento institucional")
+
 
 def materia(ementa, orgao, classe, competencia):
     """Completa as regras gerais com o vocabulário dos tribunais estaduais."""
@@ -239,6 +241,8 @@ def materia(ementa, orgao, classe, competencia):
     if m in ("Civil", "Processo civil", "Não identificada", "Empresarial") and not processual:
         if (_BANCO.search(t) or re.search(r"superendividamento|repactuacao de dividas", t)) and not (m == "Empresarial" and re.search(r"falenc|recuperacao judicial|societ|duplicata", t)):
             return "Consumidor"
+        if m == "Não identificada" and _INFANCIA.search(t):
+            return "Família e sucessões"
         if m == "Não identificada" and _CREDITO.search(t):
             return "Civil"
     return m
@@ -251,7 +255,7 @@ _PAPEL_TJ = (r"(?:[Dd]emandantes?|[Dd]emandad[oa]s?|[Ee]sp[óo]lio d[eo]|ESP[ÓO
              r"|[Ss]índic[oa]|[Ff]ilh[oa]s?|[Mm]ãe|[Pp]ai|[Ee]spos[oa]|[Cc]ompanheir[oa]|[Dd]etent[oa]|[Aa]penad[oa]|[Rr]eeducand[oa]|[Cc]onhecid[oa] (?:como|por)|[Aa]lcunha|[Ii]nteressad[oa]s?|[Ii]mpugnantes?|[Pp]acientes?"
              r"|(?:[Aa]pela[çc][ãa]o|[Rr]ecurso|[Aa]gravo|[Ee]mbargos|[Aa][çc][ãa]o)(?: \w+){0,2} por|[Aa]juizad[oa] por|[Pp]ropost[oa] por|[Mm]ovid[oa] por|[Ii]nterpost[oa]s? por|[Oo]post[oa]s? por|em face de|contra|[Bb]enefici[áa]ri[oa]s?)")
 _CITA_TJ = re.compile(r"\b(" + _PAPEL_TJ + r")(,?\s+)(" + regras._NOME + r")")
-_LUGAR = re.compile(r"(?i)\b(?:rua|avenida|bairro|loteamento|edif[ií]cio|residencial|comarca|vara|rio|serra|santa catarina|florian[óo]polis|joinville|blumenau|chapec[óo]|crici[úu]ma|itaja[ií]|lages|jaragu[áa]|balne[áa]rio|palho[çc]a|festival|programa|projeto|plano|registro|cart[óo]rio|emenda|decreto|resolu[çc][ãa]o|portaria|norma|teoria|princ[ií]pio|termo|medida|laudo|taxa|certid[ãa]o|poder|edital|curso|zona|[áa]rea|unidade|centro|grupo|marca|plataforma|sistema|cadastro|celesc|casan|detran|samae|marketplace|mercado|google|facebook|serasa|loja\w*|auto|motors|ve[ií]culos)\b")
+_LUGAR = regras._LUGAR
 
 
 _M = r"[A-ZÀ-Ü][A-Za-zÀ-ÿ'.]*"

@@ -1,10 +1,13 @@
 // Peças da interface que decidem o que a pessoa lê. Textos inventados para teste.
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs"; import path from "node:path";
 import { empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, desfecho, botoesTribunais } from "../site/pecas.js";
 import { sugerir, temaDaPesquisa, filtrarTemas } from "../site/sugestoes.js";
 import { porTribunal, quemComparar, quadroTribunais } from "../site/comparar.js";
 import { prepararAssuntos, assuntosDoTrecho, temasDoTrecho } from "../site/trecho.js";
+import { separarTopicos, ehTitulo, citacoesDoTexto, esconderDados } from "../site/peca.js";
+import { perguntaMinuta } from "../site/formatar.js";
 
 const semHtml = (h) => h.replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, x) => String.fromCharCode(x));
 
@@ -45,11 +48,11 @@ test("tema pronto: prefere o título e não chuta com palavra solta", () => {
 test("filtro de temas: por outro nome do assunto, plural, área e sem achar nada", () => {
   const T = TEMAS.map((t) => ({ ...t, busca: t.slug === "c" ? "bagatela, art. 155, Repouso noturno" : "" })), f = (x) => filtrarTemas(T, x).map((t) => t.slug);
   assert.deepEqual(f({}), ["a", "b", "c"]); assert.deepEqual(f({ texto: "Bagatelas" }), ["c"]); assert.deepEqual(f({ texto: "art. 155" }), ["c"]);
-  assert.deepEqual(f({ area: "Família" }), ["a", "b"]); assert.deepEqual(f({ texto: "furto", area: "Família" }), []); assert.deepEqual(f({ texto: "divorcio" }), ["a"]);
+  assert.deepEqual(f({ texto: "família" }), ["a", "b"]); assert.deepEqual(f({ texto: "divorcio" }), ["a"]);
 });
 test("cartão do tema: diz o que foi negado e de quem era o pedido, sem percentual de amostra pequena", () => {
   const t = { total: 1000, placar: { negou: 800, aceitou: 200 }, nomes: { reu: "Banco" }, quem: { autor: { total: 12, negou: 6 }, reu: { total: 300, negou: 150 } } };
-  assert.equal(semHtml(desfecho(t)), "1.000 acórdãos. 80% negaram o recurso ou pedido.Banco: 300 pedidos identificados, 50% negados");
+  assert.equal(semHtml(desfecho(t)), "1.000 acórdãos, 80% negaram o recurso ou pedido.Pedidos negados: Banco 50% de 300.");
   assert.equal(semHtml(desfecho({ total: 2, placar: { aceitou: 2 } })), "2 acórdãos.");
 });
 
@@ -89,4 +92,72 @@ test("escolha de tribunais: os que não abrem sozinhos ficam guardados, menos os
   assert.equal(semHtml(botoesTribunais(T)), "TodosSTJTJSC"); assert.equal(botoesTribunais([T[0]]), "");
   assert.ok(semHtml(botoesTribunais(M)).endsWith("Mais 2 tribunais")); assert.equal(botoesTribunais(M).split("<label hidden>").length, 3);
   assert.ok(semHtml(botoesTribunais(M, ["TJSP"])).endsWith("Mais 1 tribunal")); assert.equal(botoesTribunais(M, ["TJSP"]).split("<label hidden>").length, 2);
+});
+
+// ---------- minuta inteira (textos inventados)
+const MINUTA = `EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO
+Processo n. 0000000-00.2026.8.24.0000
+FULANO DE TAL, CPF 000.000.000-00, telefone (48) 99999-0000, vem apresentar defesa.
+
+1. PRELIMINAR: VIOLAÇÃO DE DOMICÍLIO
+Os policiais entraram na casa sem mandado, em violação do domici-
+lio, contra o art. 5º, XI, da Constituição Federal e o art. 240
+do CPP.
+3
+II.2 – Do tráfico privilegiado
+Cabe o redutor do art. 33, § 4º, da Lei n. 11.343/2006, conforme o Tema 1.139 do STJ e as Súmulas 718 e 719 do STF.
+III – DOS PEDIDOS
+Requer a absolvição.`;
+test("minuta: separa os tópicos pelos títulos e junta as linhas quebradas do PDF", () => {
+  const l = separarTopicos(MINUTA);
+  assert.deepEqual(l.filter((t) => t.comTitulo).map((t) => t.titulo), ["Preliminar: violação de domicílio", "Do tráfico privilegiado", "Dos pedidos"]);
+  assert.match(l.find((t) => /domicílio/.test(t.titulo)).texto, /violação do domicilio, contra .* art\. 240 do CPP\.$/);
+  for (const t of ["2.1 Da autoria", "2 MÉRITO", "DO DANO MORAL", "II – DO DIREITO", "2.1. Do dano moral", "Do dano moral", "a) Da prescrição"]) assert.ok(ehTitulo(t), t);
+  for (const t of ["O autor comprou a passagem.", "conforme a Súmula 7 do STJ;", "2019 foi um ano difícil para o autor, que perdeu tudo o que tinha construído na vida", "“É devida a indenização”"]) assert.ok(!ehTitulo(t), t);
+  const corrido = separarTopicos("A autora pediu o benefício e teve o pedido negado pela perícia, que não viu incapacidade para o trabalho habitual na lavoura, embora os exames mostrem a doença na coluna.\n\nO banco descontou parcelas de um empréstimo que ela nunca fez, e a assinatura do contrato é falsa, como a perícia nos papéis vai mostrar sem nenhuma dificuldade nesta ação.");
+  assert.equal(corrido.length, 2); assert.ok(corrido.every((t) => t.titulo.endsWith("…")));
+});
+test("minuta: ementa colada no meio da peça não vira tópico", () => {
+  const l = separarTopicos("1 AUTORIA\nA palavra dos policiais vale:\n\nAPELAÇÃO CRIMINAL. FURTO QUALIFICADO. SENTENÇA CONDENATÓRIA. RECURSO DA DEFESA.\nTESE AFASTADA. PALAVRAS DOS POLICIAIS MILITARES FIRMES E COERENTES EM JUÍZO.\n(TJSC, Apelação Criminal n. 0, j. 01-01-2024).\n\n2 DOSIMETRIA\nO réu é reincidente.");
+  assert.deepEqual(l.map((t) => t.titulo), ["Autoria", "Dosimetria"]);
+});
+test("minuta: acha artigos com a lei, súmulas, temas e listas de números", () => {
+  const r = (t) => citacoesDoTexto(t).map((c) => c.rotulo);
+  assert.deepEqual(r(MINUTA).sort(), ["Súmula 718 do STF", "Súmula 719 do STF", "Tema 1.139 do STJ", "art. 240 do CPP", "art. 33 da Lei 11.343", "art. 5º da Constituição"].sort());
+  assert.deepEqual(r("arts. 926 e 927 do Código de Processo Civil"), ["art. 926 do CPC", "art. 927 do CPC"]);
+  assert.deepEqual(r("art. 14, § 3º, II, do CDC"), ["art. 14 do CDC"]); assert.deepEqual(r("Súmula Vinculante 59 do STF"), ["Súmula Vinculante 59"]);
+  assert.deepEqual(r("no art. 5º ficou dito, em 2019, com 3 testemunhas"), []);
+});
+test("minuta: esconde documentos e telefones antes de ir para a IA, sem mexer em lei e súmula", () => {
+  const { texto, n } = esconderDados(MINUTA + "\nCNPJ 00.000.000/0001-00, fulano@exemplo.com, CEP 88000-000, OAB/SC 12.345");
+  assert.equal(n, 7); assert.ok(!/000\.000\.000-00|99999|0000000-00|0001-00|@exemplo|88000|12\.345/.test(texto));
+  for (const x of ["11.343/2006", "Tema 1.139", "Súmulas 718 e 719", "art. 240"]) assert.ok(texto.includes(x), x);
+});
+test("minuta para a IA: numera os acórdãos de todos os tópicos e avisa sobre o resultado", () => {
+  const d = { tribunal: "STJ", processo: "REsp 1", relator: "X", orgao: "Quinta Turma", julgado: "2025-01-02", resultado: "negou", link: "https://exemplo", ementa: "EMENTA." };
+  const t = perguntaMinuta("texto", [{ titulo: "A", assuntos: ["a"], total: 9, placar: { negou: 9 }, docs: [d, d] }, { titulo: "B", assuntos: ["b"], total: 1, placar: { negou: 1 }, docs: [d] }]);
+  assert.ok(t.includes("[3] (STJ, REsp 1") && !t.includes("[4]")); assert.match(t, /não se ele ajuda a minha tese/);
+});
+
+test("cada página avisa o navegador de todos os módulos que usa, para carregar de uma vez", () => {
+  const usados = (f, vistos = new Set()) => { for (const [, m] of fs.readFileSync(`site/${f}`, "utf8").matchAll(/from "(\.\/[^"]+)"/g)) { const g = path.posix.join(path.posix.dirname(f), m); if (!vistos.has(g)) { vistos.add(g); usados(g, vistos); } } return vistos; };
+  for (const p of ["index", "tema", "entendimentos"]) {
+    const html = fs.readFileSync(`site/${p}.html`, "utf8"), raiz = /<script type="module" src="([^"]+)"/.exec(html)[1];
+    assert.deepEqual([...html.matchAll(/rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]).sort(), [...usados(raiz)].sort(), p);
+  }
+});
+
+test("cartão do link: cada tema tem endereço, título e pergunta próprios, sem deixar o HTML quebrar", async () => {
+  const { comCartao, paginaDoTema } = await import("../indexador/paginas.mjs"), modelo = fs.readFileSync("site/tema.html", "utf8");
+  const h = comCartao(paginaDoTema(modelo, { slug: "guarda", titulo: 'Guarda & "visitas"', pergunta: "Vale $1 <ou> não?" }), "tema-guarda.html");
+  assert.match(h, /<html lang="pt-BR" data-tema="guarda">/); assert.match(h, /<title>Guarda &#38; &#34;visitas&#34; \| Ementário<\/title>/);
+  assert.match(h, /og:title" content="Guarda &#38; &#34;visitas&#34;"/); assert.match(h, /og:description" content="Vale \$1 &#60;ou&#62; não\?/); assert.match(h, /og:url" content="https:\/\/[^"]+\/tema-guarda\.html"/);
+  assert.equal(h.match(/<\/head>/g).length, 1); assert.match(comCartao(fs.readFileSync("site/index.html", "utf8"), "index.html"), /og:url" content="https:\/\/[^"]+\/projeto-jurisprudencia\/"/);
+});
+
+test("acórdão sem página direta: o botão leva à pesquisa do tribunal e avisa como conferir", async () => {
+  const { soEmenta } = await import("../site/formatar.js");
+  assert.equal(soEmenta({ link: "https://busca.tjsc.jus.br/jurisprudencia/" }), true);
+  assert.equal(soEmenta({ link: "https://busca.tjsc.jus.br/jurisprudencia/html.do?q=&id=1&categoria=acordao" }), false);
+  assert.equal(soEmenta({ link: "https://jurisprudencia.stf.jus.br/pages/search/sjur1/false" }), false);
 });

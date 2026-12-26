@@ -1,7 +1,7 @@
 // Motor de busca. Não sabe de onde vêm os bytes: recebe um leitor
 // ler(caminho, inicio, tamanho) -> Uint8Array e json(caminho) -> objeto.
 import { tokens } from "./texto.js";
-import { GRUPOS } from "./sinonimos.js";
+import { GRUPOS, CODIGOS } from "./sinonimos.js";
 
 const DIA0 = Date.UTC(2015, 0, 1);
 const K1 = 1.2, B = 0.5, PESO_TITULO = 3;
@@ -18,7 +18,7 @@ const chaveDe = (texto) => util(texto).map((k) => k.t).join(" ");
 
 const EXPRESSOES = new Map(); // "plano saud" -> [grupos]
 let maiorExpressao = 1;
-for (const g of GRUPOS) for (const e of g) {
+for (const g of [...GRUPOS, ...CODIGOS]) for (const e of g) {
   const c = chaveDe(e);
   if (!c) continue;
   if (!EXPRESSOES.has(c)) EXPRESSOES.set(c, []);
@@ -29,6 +29,19 @@ for (const g of GRUPOS) for (const e of g) {
 function alternativa(texto) {
   const ts = util(texto), p0 = ts[0].p;
   return { ts: ts.map((k) => k.t), des: ts.map((k) => k.p - p0) };
+}
+
+// "Súmula 7", "Tema 1.069", "art. 14", "Lei 8.078/90": o número só vale junto da palavra, com ou sem "n." no meio.
+const MEIO = { sumul: "vinculant", tema: "repetitiv", lei: "complementar" };
+export function citacaoEm(ts, i, texto) {
+  const a = ts[i].t; if (!["sumul", "tema", "art", "artig", "lei"].includes(a)) return null;
+  const meio = MEIO[a] && ts[i + 1]?.t === MEIO[a] ? [MEIO[a]] : [], j = i + 1 + meio.length, n = ts[j]; if (!n || !/^\d+$/.test(n.t) || n.p - ts[i].p > 2 + meio.length) return null;
+  const inicio = [a, ...meio], k = inicio.length, forma = (ini, salto) => ({ ts: [...ini, n.t], des: [...ini.keys(), ini.length + salto] });
+  const alts = a === "art" || a === "artig" ? [forma([a], 0), forma([a === "art" ? "artig" : "art"], 0)] : [forma(inicio, 0), forma(inicio, 1)];
+  if (a === "tema") { const outra = k === 1 ? ["tema", "repetitiv"] : ["tema"]; alts.push(forma(outra, 0), forma(outra, 1)); }
+  if (a === "sumul" && k === 1) alts.push({ ts: ["enunciad", n.t, "sumul"], des: [0, 1, 3] }, { ts: ["enunciad", n.t, "sumul"], des: [0, 2, 4] });
+  const ano = a === "lei" && texto[n.f] === "/" && ts[j + 1]?.i === n.f + 1; // "8.078/90": o ano não é outro termo
+  return { rotulo: texto.slice(ts[i].i, n.f), alts, usado: j - i + 1 + (ano ? 1 : 0), n: n.t, i: ts[i].i, f: ano ? ts[j + 1].f : n.f };
 }
 
 // "dano moral OU dano material": cada lado é uma pesquisa, e vale o acórdão que servir a qualquer uma.
@@ -70,6 +83,7 @@ function interpretarLado(consulta, comSinonimos) {
         if (n === 2) g.soltas = ts.slice(i, i + n).map((k) => k.t);
         grupos.push(g); usado = n; break;
       }
+      const c = !usado && citacaoEm(ts, i, livre); if (c) { grupos.push({ rotulo: c.rotulo, alts: c.alts, citacao: true }); usado = c.usado; }
       if (!usado) { grupos.push({ rotulo: livre.slice(ts[i].i, ts[i].f), alts: [{ ts: [ts[i].t], des: [0] }] }); usado = 1; }
       i += usado;
     }
@@ -77,7 +91,7 @@ function interpretarLado(consulta, comSinonimos) {
   const vistos = new Set();
   const unicos = grupos.filter((g) => { const c = g.alts[0].ts.join(" "); if (vistos.has(c)) return false; vistos.add(c); return true; });
   // se a pessoa escreveu duas expressões, uma não vale como sinônimo da outra
-  for (const g of unicos) g.alts = g.alts.filter((a, i) => !i || !vistos.has(a.ts.join(" ")));
+  for (const g of unicos) if (!g.citacao) g.alts = g.alts.filter((a, i) => !i || !vistos.has(a.ts.join(" ")));
   return { grupos: unicos, fora, pares, negados };
 }
 
@@ -85,12 +99,20 @@ function interpretarLado(consulta, comSinonimos) {
 class Tribunal {
   constructor(sigla, { id = sigla, versao, onde = "" }, fonte) { Object.assign(this, { sigla, id, versao, onde, fonte, dic: new Map(), listas: new Map(), textos: new Map() }); }
   arq(nome) { return `${this.onde}${this.id}/${nome}?v=${this.versao}`; }
-  abrir() {
-    return this.pronto ??= (async () => {
+  // o cabeçalho já permite procurar as palavras; as colunas (data, resultado, órgão) chegam ao mesmo tempo
+  comecar() {
+    return this.inicio ??= (async () => {
       // em outro endereço, a parte pode ter sido refeita depois deste site: vale a versão que está lá
       if (this.onde) this.versao = (await this.fonte.json(`${this.onde}${this.id}/indice.json`, true)).versao;
-      const [ind, bin] = await Promise.all([this.fonte.json(this.arq("indice.json")), this.fonte.ler(this.arq("colunas.bin"))]);
+      this.bin = this.fonte.ler(this.arq("colunas.bin")); this.bin.catch(() => {}); // o erro aparece em abrir()
+      const ind = await this.fonte.json(this.arq("indice.json"));
       Object.assign(this, { n: ind.n, media: ind.media, docsBloco: ind.docsBloco, termos: ind.termos, listasNomes: ind.listas, textosIdx: ind.textos });
+      return ind;
+    })().catch((e) => { this.inicio = null; throw e; });
+  }
+  abrir() {
+    return this.pronto ??= (async () => {
+      const ind = await this.comecar(), bin = await this.bin;
       this.col = {};
       await Promise.all(Object.entries(ind.colunas).map(async ([k, [o, n, w]]) => {
         const b = await inflar(bin.subarray(o, o + n));
@@ -98,7 +120,7 @@ class Tribunal {
       }));
       this.ano = Uint16Array.from(this.col.dia, (d) => new Date(DIA0 + d * 864e5).getUTCFullYear());
       return this;
-    })().catch((e) => { this.pronto = null; throw e; });
+    })().catch((e) => { this.pronto = this.inicio = null; throw e; });
   }
   async termo(t) { // [df, parte,pos,tam, parte,pos,tam] ou undefined
     let a = 0, b = this.termos.length - 1;
@@ -187,29 +209,32 @@ export class Buscador {
       return c;
     });
   }
-  async abrir(siglas) {
+  async abrir(siglas, soComeco = false) {
     const c = await this.cobertura();
     // sem escolha, só os tribunais que abrem por padrão: com todos os estaduais juntos, pesaria demais no celular
     const ts = (siglas?.length ? siglas : c.tribunais.filter((t) => t.padrao !== false).map((t) => t.sigla)).flatMap((s) => this.tribunais.get(s) ?? []);
-    await Promise.all(ts.map((t) => t.abrir()));
+    await Promise.all(ts.map((t) => { const tudo = t.abrir(); if (!soComeco) return tudo; tudo.catch(() => {}); return t.comecar(); }));
     return ts;
   }
 
   // filtros: {materia:[], resultado:[], orgao:[], relator:[], classe:[], de:"AAAA-MM-DD", ate}
   async buscar(consulta, { tribunais = [], filtros = {}, sinonimos = true, ordem = "relevancia" } = {}) {
-    const q = interpretar(consulta, sinonimos), ts = await this.abrir(tribunais);
+    const q = interpretar(consulta, sinonimos), ts = await this.abrir(tribunais, true);
     const N = ts.reduce((s, t) => s + t.n, 0);
     // 1. documentos de cada grupo, por tribunal
-    const dados = await Promise.all(ts.map(async (t) => ({
-      t,
-      grupos: await Promise.all(q.grupos.map(async (g) => ({
-        alts: await Promise.all(g.alts.map((a) => t.frase(a))),
-        soltas: g.soltas ? await Promise.all(g.soltas.map((x) => t.lista(x))) : null }))),
-      pares: await Promise.all(q.pares.map(async (p) => {
-        const e = await Promise.all(p.ts.map((x) => t.termo(x)));
-        return e.every((x) => x && x[0] < 60000) ? t.frase(p) : null; })),
-      negados: await Promise.all(q.negados.map((n) => Promise.all(n.map((a) => t.frase(a))))),
-      fora: await Promise.all(q.fora.map((g) => t.frase(g.alts[0]))) })));
+    const dados = await Promise.all(ts.map(async (t) => {
+      const [grupos, pares, negados, fora] = await Promise.all([
+        Promise.all(q.grupos.map(async (g) => ({
+          alts: await Promise.all(g.alts.map((a) => t.frase(a))),
+          soltas: g.soltas ? await Promise.all(g.soltas.map((x) => t.lista(x))) : null }))),
+        Promise.all(q.pares.map(async (p) => {
+          const e = await Promise.all(p.ts.map((x) => t.termo(x)));
+          return e.every((x) => x && x[0] < 60000) ? t.frase(p) : null; })),
+        Promise.all(q.negados.map((n) => Promise.all(n.map((a) => t.frase(a))))),
+        Promise.all(q.fora.map((g) => t.frase(g.alts[0]))),
+        t.abrir()]);
+      return { t, grupos, pares, negados, fora };
+    }));
     // 2. tf de cada grupo por documento: melhor alternativa; a escrita pela pessoa vale um pouco mais
     const df = q.grupos.map(() => 0);
     for (const x of dados) {
