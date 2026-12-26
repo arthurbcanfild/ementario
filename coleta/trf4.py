@@ -6,7 +6,7 @@ O site responde ora de uma cópia do banco, ora de outra, e cada uma põe os ac�
 dia em ordem diferente: passar de página repete uns e pula outros. Por isso o pedido é dividido
 pelos filtros do próprio site (órgão, relator, classe, assunto) até caber em uma página só.
 
-Lê até três semanas ao mesmo tempo, cada uma com um pedido por vez e pausa. Se o site falha, volta a uma;
+Lê até cinco semanas ao mesmo tempo, cada uma com um pedido por vez e pausa. A cada falha do site, uma a menos;
 se recusa ou pede verificação, para tudo.
 O laço por semana está em coleta/coletor.py; trf2.py, trf6.py e tjsc_novo.py usam este leitor.
 
@@ -37,7 +37,7 @@ FONTES = {
     "TJSC": ("https://eprocwebcon.tjsc.jus.br/consulta2g/", None),
 }
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
-PAUSA = 2            # segundos entre uma resposta e o próximo pedido
+PAUSA = 1            # segundos entre uma resposta e o próximo pedido
 POR_PAGINA = 100     # máximo oferecido pelo site
 _FORA_CRIMINAL = ("Tributário", "Administrativo", "Previdenciário", "Ambiental", "Consumidor", "Civil", "Empresarial",
                   "Processo civil", "Trabalho", "Família e sucessões")
@@ -251,7 +251,7 @@ def main(sigla="TRF4", **opcoes):
             fila.acesso = novo_acesso()
         return ler_semana(fila.acesso, ini, fim)
 
-    opcoes.setdefault("filas", 3)
+    opcoes.setdefault("filas", coletor.FILAS)
     return coletor.rodar(opcoes.pop("arquivo", sigla), semana, converter, **opcoes)
 
 

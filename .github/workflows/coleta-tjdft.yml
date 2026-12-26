@@ -1,10 +1,10 @@
 name: Coleta do TJDFT
-# Um pedido por vez. Cada execução continua de onde a anterior parou; depois de completa, só relê as semanas recentes.
+# Até cinco pedidos ao mesmo tempo. Cada execução continua de onde a anterior parou; depois de completa, só relê as semanas recentes.
 on:
   schedule: [{ cron: "22 0 * * 1" }]   # domingo, 21h22 em Brasília, antes de o site ser montado
   workflow_dispatch:
   push:
-    branches: [claude/cool-goldberg-vafaz7-tjdft]
+    branches: [claude/cool-goldberg-vafaz7]
     paths: [.github/workflows/coleta-tjdft.yml]
 permissions:
   contents: write

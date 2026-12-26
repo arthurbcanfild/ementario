@@ -85,4 +85,6 @@ Ementa: ${d.ementa}`).join("\n")}`; }).join("\n")}
 }
 
 // Família, infância e crimes sexuais no TJSC: a ementa é pública, mas não há página direta, e o link é o da pesquisa do tribunal.
-export const soEmenta = (d) => /\/jurisprudencia\/$/.test(d.link);
+export const soEmenta = (d) => /\/jurisprudencia\/$/.test(d.link) || emSegredo(d);
+// O tribunal marca o processo como segredo de justiça: o coletor já deixa o número e o link de fora.
+export const emSegredo = (d) => (d.processo ?? "").endsWith(" em segredo de justiça");

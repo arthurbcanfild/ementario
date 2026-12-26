@@ -54,6 +54,8 @@ def gravar(con, reg):
     """Devolve False quando o acórdão já existe com outro id ou foi removido."""
     if con.execute("SELECT 1 FROM removidos WHERE uid=?", (reg["uid"],)).fetchone():
         return False
+    if reg.get("segredo"):  # o tribunal passou a marcar segredo: sai a cópia com número e link
+        con.execute("DELETE FROM acordaos WHERE chave=? AND uid<>?", (reg["chave"], reg["uid"]))
     try:
         con.execute(_SQL, reg)
         return True

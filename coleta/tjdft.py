@@ -1,9 +1,9 @@
 """Coleta os acórdãos do TJDFT na pesquisa pública (JurisDF), com retomada.
 
 São cerca de 540 mil em cinco anos, com as turmas recursais. O site marca quais correm em segredo
-de justiça (cerca de 10%): esses não são pedidos.
+de justiça (cerca de 10%) e publica só a ementa deles: são lidos depois, à parte, e entram sem número e sem link.
 
-Um pedido por vez, com pausa. Cada semana é conferida com o total que o site informa.
+Até cinco semanas ao mesmo tempo, cada uma com um pedido por vez e pausa. Cada semana é conferida com o total que o site informa.
 
 Uso: python3 coleta/tjdft.py [--horas 5] [--semana AAAA-MM-DD] [--base arquivo]
 """
@@ -25,7 +25,8 @@ from trf4 import _FORA_CRIMINAL
 
 API = "https://jurisdf.tjdft.jus.br/api/v1/pesquisa"
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
-PAUSA = 1.5
+PESQUISA = "https://jurisdf.tjdft.jus.br/"
+PAUSA = 1
 POR_PAGINA = 40      # máximo aceito pelo site
 # A pesquisa devolve só o código da classe (tabela do CNJ). Nomes conferidos no filtro do próprio site em 26/12/2026.
 CLASSES = {
@@ -45,9 +46,9 @@ CLASSES = {
     119: "Mandado de Segurança Coletivo", 46: "Restauração de Autos"}
 
 
-def pedir(ini, fim, pagina):
+def pedir(ini, fim, pagina, segredo=False):
     corpo = {"query": "", "pagina": pagina, "tamanho": POR_PAGINA, "termosAcessorios": [
-        {"campo": "base", "valor": "acordaos"}, {"campo": "segredoJustica", "valor": "false"},
+        {"campo": "base", "valor": "acordaos"}, {"campo": "segredoJustica", "valor": str(segredo).lower()},
         {"campo": "dataJulgamento", "valor": f"entre {ini} e {fim}"}]}
     ped = urllib.request.Request(API, json.dumps(corpo).encode(), {"Content-Type": "application/json", "User-Agent": AGENTE})
     for espera in (15, 60, 240, None):
@@ -62,13 +63,13 @@ def pedir(ini, fim, pagina):
             erro = e
         if espera is None:
             raise Parar(f"sem resposta após 4 tentativas: {erro}")
-        time.sleep(espera)
+        coletor.esperar(espera, erro)
 
 
-def ler(ini, fim, itens):
+def ler(ini, fim, itens, segredo=False):
     total, pagina = None, 0
     while total is None or pagina * POR_PAGINA < total:
-        d = pedir(ini, fim, pagina)
+        d = pedir(ini, fim, pagina, segredo)
         time.sleep(PAUSA)
         if "hits" not in d or "registros" not in d:
             raise Parar(f"resposta fora do formato em {ini}")
@@ -78,13 +79,13 @@ def ler(ini, fim, itens):
     return total
 
 
-def ler_semana(ini, fim):
+def ler_semana(ini, fim, segredo=False):
     """Se a ordem mudar entre uma página e outra e faltar algum, lê de novo dia por dia."""
     itens = {}
-    total = ler(ini, fim, itens)
+    total = ler(ini, fim, itens, segredo)
     dia = ini
     while len(itens) < total and dia <= fim:
-        ler(dia, dia, itens)
+        ler(dia, dia, itens, segredo)
         dia += timedelta(1)
     return total, list(itens.values())
 
@@ -109,8 +110,6 @@ def classificar(ementa, decisao, orgao, classe):
 def converter(r):
     """Devolve (registro, motivo): sem registro, o motivo diz por que ficou de fora."""
     ementa, julgado, numero = regras.juntar(r.get("ementa") or ""), (r.get("dataJulgamento") or "")[:10], r.get("processo") or ""
-    if r.get("segredoJustica") is not False or re.search(r"(?i)segredo de justi[çc]a", ementa[:200]):
-        return None, "sigilo"
     if len(ementa) < 30 or not julgado or not numero:
         return None, "sem dados"
     classe, orgao = CLASSES.get(r.get("codigoClasseCnj"), ""), titulo(r.get("descricaoOrgaoJulgador"))
@@ -119,11 +118,16 @@ def converter(r):
     processo = f"{classe} {numero}".strip()
     decisao = regras.esconder_na_decisao(regras.juntar(r["decisao"])) if r.get("decisao") else None
     materia, resultado = classificar(ementa, decisao, orgao, classe)
-    return dict(uid="TJDFT-" + r["uuid"], chave=base.chave("TJDFT", processo, julgado, ementa), tribunal="TJDFT", processo=processo,
-                classe=classe, orgao=orgao, relator=relator, julgado=julgado, publicado=(r.get("dataPublicacao") or "")[:10] or None,
-                ementa=regras_tj.esconder(regras.sem_rotulo(ementa)), decisao=decisao, materia=materia, resultado=resultado,
-                link=f"https://jurisdf.tjdft.jus.br/acordaos/{r['identificador']}/inteiro-teor/{r['uuid']}", fonte="TJDFT JurisDF"), None
+    reg = dict(uid="TJDFT-" + r["uuid"], chave=base.chave("TJDFT", processo, julgado, ementa), tribunal="TJDFT", processo=processo,
+               classe=classe, orgao=orgao, relator=relator, julgado=julgado, publicado=(r.get("dataPublicacao") or "")[:10] or None,
+               ementa=regras_tj.esconder(regras.sem_rotulo(ementa)), decisao=decisao, materia=materia, resultado=resultado,
+               link=f"https://jurisdf.tjdft.jus.br/acordaos/{r['identificador']}/inteiro-teor/{r['uuid']}", fonte="TJDFT JurisDF")
+    # sem a marca, na dúvida, vale como segredo
+    return reg if r.get("segredoJustica") is False else regras.sob_segredo(reg, PESQUISA), None
 
 
 if __name__ == "__main__":
-    sys.exit(coletor.rodar("TJDFT", ler_semana, converter))
+    fim = coletor.rodar("TJDFT", ler_semana, converter, filas=coletor.FILAS)
+    if fim == 4:
+        fim = coletor.rodar("TJDFT", lambda i, f: ler_semana(i, f, True), converter, marca="tjdft-segredo", filas=coletor.FILAS)
+    sys.exit(fim)

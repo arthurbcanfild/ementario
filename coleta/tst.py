@@ -2,7 +2,7 @@
 
 São cerca de 743 mil acórdãos em cinco anos; por isso, uma base por ano (TST-2026).
 
-Até três semanas ao mesmo tempo, cada uma com um pedido por vez e pausa. Cada semana é conferida com o total que o site informa.
+Até cinco semanas ao mesmo tempo, cada uma com um pedido por vez e pausa. Cada semana é conferida com o total que o site informa.
 
 Uso: python3 coleta/tst.py --ano 2026 [--horas 5] [--semana AAAA-MM-DD] [--base arquivo]
 """
@@ -24,7 +24,7 @@ from tjsc import Parar
 API = "https://jurisprudencia-backend.tst.jus.br/rest/pesquisa-textual"
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
 ORGAOS = [69, 74, 79, 84, 89, 516, 517, 518, 53, 58, 519, 47, 360, 41, 364, 405]  # todos os da lista do site
-PAUSA = 2
+PAUSA = 1
 POR_PAGINA = 500
 
 
@@ -104,4 +104,4 @@ def converter(r):
 
 
 if __name__ == "__main__":
-    sys.exit(coletor.rodar("TST", ler_semana, converter, marca="tst-todos", por_ano=True, filas=3))
+    sys.exit(coletor.rodar("TST", ler_semana, converter, marca="tst-todos", por_ano=True, filas=coletor.FILAS))

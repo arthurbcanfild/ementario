@@ -3,6 +3,7 @@
 Valem para todos os tribunais. O que não for reconhecido fica como
 "não identificado": nunca chutar.
 """
+import hashlib
 import os
 import re
 import unicodedata
@@ -567,6 +568,21 @@ _ADVOGADO = re.compile(r"[^,;]*\b(?:Dr[a]?\.|advogad[oa]|OAB)[^;]*")
 def esconder_na_decisao(decisao, ementa=""):
     """Para decisão já limpa: só procura de novo os nomes."""
     return _esconder_iniciais(esconder_pessoas(decisao), sensivel(ementa)).replace("[nome omitido]", "[parte]")
+
+
+_NUMERO = re.compile(r"(?<![\d.])(?:\d{7}-?\d{2}\.?\d{4}\.?\d\.?\d{2}\.?\d{4}|\d{4}\.\d{2}\.\d\.\d{6}-\d)(?!\d)")
+SEGREDO = "em segredo de justiça"
+
+
+def sob_segredo(reg, pagina):
+    """Processo que o tribunal marca como segredo, com a ementa publicada: entra sem número, sem link direto e sem iniciais.
+
+    `pagina`: a pesquisa do tribunal, no lugar do link. O uid vira um código, porque o da fonte leva ao processo.
+    A chave continua a do número verdadeiro: é por ela que a cópia antiga, com número, sai da base (base.gravar).
+    """
+    sem = lambda t: t and _esconder_iniciais(_NUMERO.sub("[número omitido]", t), True)
+    return dict(reg, uid=f"{reg['tribunal']}-{hashlib.sha256(('segredo:' + reg['uid']).encode()).hexdigest()[:32]}", processo=f"{reg['classe'] or 'Processo'} {SEGREDO}",
+                ementa=sem(reg["ementa"]), decisao=reg["decisao"] and sem(reg["decisao"]).replace("[nome omitido]", "[parte]"), link=pagina, segredo=True)
 
 
 def limpar_decisao(decisao, ementa=""):

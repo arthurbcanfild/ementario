@@ -6,6 +6,7 @@ import path from "node:path";
 import { Buscador } from "../site/nucleo/busca.js";
 import { semAcento, fimDoTitulo } from "../site/nucleo/texto.js";
 import { fonteLocal } from "./fonte_local.mjs";
+import { emSegredo } from "../site/formatar.js";
 import { quemCriminal, quemCivel } from "./quem.mjs";
 
 const PUB = process.env.INDICE ?? "dados/publicar", SAIDA = path.join(PUB, "entendimentos");
@@ -31,13 +32,14 @@ export async function acharTema(b, tema) {
   for (const d of todos) {
     const t = limpo(d.ementa), cab = limpo(d.ementa.slice(0, fimDoTitulo(d.ementa)));
     if ((noTitulo && !noTitulo.test(cab)) || (noTexto && !noTexto.test(t)) || (fora && fora.test(cab))) continue;
-    d.classeProc = d.processo.replace(/ [\d.\-/]+$/, "");
+    d.classeProc = d.processo.replace(/ (?:[\d.\-/]+|em segredo de justiça)$/, "");
     // Só vale o que a ementa diz. Deduzir pelo resultado ("negou e manteve a prisão, logo foi a defesa") só funciona
     // para quem perdeu e faz o percentual de negados de cada lado parecer maior do que é.
     if (tema.penal || PENAL.has(tema.area)) d.quem = quemCriminal(d.classeProc, d.ementa);
     else d.quem = tema.habeas && /^(HC|RHC|Habeas Corpus.*)$/.test(d.classeProc) ? tema.habeas : quemCivel(d.classeProc, d.ementa, tema.partes);
     d.mascara = recortes.reduce((m, x, i) => m | (x.test(t) ? 1 << i : 0), 0);
-    d.repetido = vistos.has(d.processo); vistos.add(d.processo);
+    const id = emSegredo(d) ? d.uid : d.processo;   // sem número, não dá para saber se é o mesmo processo
+    d.repetido = vistos.has(id); vistos.add(id);
     docs.push(d);
   }
   return { docs, consulta };

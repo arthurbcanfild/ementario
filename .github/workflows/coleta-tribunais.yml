@@ -1,5 +1,5 @@
 name: Coleta dos tribunais
-# Um trabalho por tribunal, com até três pedidos ao mesmo tempo em cada site. Se um falha, volta a um por vez.
+# Um trabalho por tribunal, com até cinco pedidos ao mesmo tempo em cada site. A cada falha, um a menos.
 # O TST fica de fora: o site não responde às máquinas do GitHub (tst.py roda em outra máquina). Cada execução continua de onde a
 # anterior parou; depois de completa, só relê as semanas recentes.
 on:
