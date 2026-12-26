@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pergunte pela sua IA | Ementário</title>
+<meta name="description" content="Ligue o Ementário ao Claude ou ao ChatGPT, conte o caso e receba o entendimento dos tribunais, com decisões reais e link oficial. Gratuito.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio">Pesquisa</a><a href="entendimentos.html">Temas</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="capa"><div class="largura">
+    <h1>Conte o caso para a sua IA</h1>
+    <p>Ela pesquisa no Ementário e responde com decisões reais, dos dois lados e com link oficial. É gratuito.</p>
+    <p class="atos"><a class="botao cheio" href="#ligar">Ligar na minha IA</a></p>
+  </div></div>
+</header>
+<main class="largura ia">
+<section class="conversas" aria-labelledby="exemplos">
+  <h2 id="exemplos">Veja o que dá para perguntar</h2>
+  <div class="guias" role="tablist" aria-label="Exemplos">
+    <button type="button" role="tab" id="g1" aria-controls="c1" aria-selected="true">Um caso</button><button type="button" role="tab" id="g2" aria-controls="c2" aria-selected="false" tabindex="-1">A câmara</button><button type="button" role="tab" id="g3" aria-controls="c3" aria-selected="false" tabindex="-1">Uma citação</button>
+  </div>
+  <div class="conversa" role="tabpanel" id="c1" aria-labelledby="g1">
+    <p class="pergunta">O plano de saúde negou a cirurgia reparadora depois da bariátrica. Qual o entendimento do TJSC?</p>
+    <p><b>O TJSC costuma obrigar o plano a pagar quando fica provado que a cirurgia é reparadora, e não só estética.</b> A pesquisa achou 423 acórdãos.</p>
+    <ul class="decisoes">
+      <li class="r-aceitou"><b>A favor do paciente</b><span>5ª Câmara de Direito Civil, rel. Marcos Fey Probst, 18/08/2026</span><p>A perícia confirmou que a cirurgia era reparadora, e o recurso do plano foi negado.</p><a href="https://eprocwebcon.tjsc.jus.br/consulta2g/externo_controlador.php?acao=jurisprudencia@jurisprudencia/download_inteiro_teor&amp;id_jurisprudencia=321787251305487685177244967902" target="_blank" rel="noopener">Apelação 5009644-79.2024.8.24.0038</a></li>
+      <li class="r-negou"><b>Contra o paciente</b><span>6ª Câmara de Direito Civil, rel. Dayse Herget de Oliveira Marinho, 14/12/2026</span><p>A junta médica concluiu que era estética, e faltou prova em sentido contrário.</p><a href="https://eprocwebcon.tjsc.jus.br/consulta2g/externo_controlador.php?acao=jurisprudencia@jurisprudencia/download_inteiro_teor&amp;id_jurisprudencia=321797273744024459797797537463" target="_blank" rel="noopener">Apelação 5010416-33.2023.8.24.0020</a></li>
+    </ul>
+  </div>
+  <div class="conversa" role="tabpanel" id="c2" aria-labelledby="g2">
+    <p class="pergunta">Meu recurso é sobre dano moral por inscrição indevida. As câmaras do TJSC decidem igual?</p>
+    <p><b>Não na mesma proporção.</b> Esta é a parte dos recursos que mudou a decisão anterior, no todo ou em parte:</p>
+    <ul class="barras">
+      <li><span>4ª Câmara Civil</span><i style="--p:36%"></i><b>36%</b><small>de 1.777</small></li><li><span>1ª Câmara Civil</span><i style="--p:33%"></i><b>33%</b><small>de 1.249</small></li><li><span>7ª Câmara Civil</span><i style="--p:27%"></i><b>27%</b><small>de 1.247</small></li><li><span>2ª Câmara Civil</span><i style="--p:25%"></i><b>25%</b><small>de 1.065</small></li>
+    </ul>
+    <p>O número é do recurso, não de quem ganhou. Dá para seguir com: “E o relator do meu caso, como costuma decidir?”</p>
+  </div>
+  <div class="conversa" role="tabpanel" id="c3" aria-labelledby="g3">
+    <p class="pergunta">Este julgado existe? TJSC, 5061501-16.2026.8.24.0000. O que ele decidiu?</p>
+    <p><b>Existe.</b> Se o número não estiver na base, a resposta diz isso, em vez de inventar uma decisão.</p>
+    <ul class="decisoes">
+      <li class="r-parte"><b>Aceitou em parte</b><span>1ª Câmara de Direito Civil, rel. Humberto Goulart da Silveira, 17/12/2026</span><p>Concedeu a liminar para três cirurgias reparadoras, mas não para as próteses de poliuretano.</p><a href="https://eprocwebcon.tjsc.jus.br/consulta2g/externo_controlador.php?acao=jurisprudencia@jurisprudencia/download_inteiro_teor&amp;id_jurisprudencia=321797536357533240823510981225" target="_blank" rel="noopener">Agravo de Instrumento 5061501-16.2026.8.24.0000</a></li>
+    </ul>
+  </div>
+  <p class="nota">Decisões e números reais da base em 26/12/2026. As respostas foram encurtadas; a sua pode vir com outras palavras.</p>
+</section>
+<section id="ligar">
+  <h2>Ligar na sua IA</h2>
+  <p>Você faz uma vez só, no navegador. O endereço que ela vai pedir é este:</p>
+  <p class="endereco"><code id="endereco">https://ementario-mu.vercel.app/mcp</code><button class="botao cheio" type="button" id="copiarEndereco">Copiar</button></p>
+  <details class="topico" open><summary><b>Claude</b><small>Funciona até no plano gratuito, e depois também no aplicativo do celular</small></summary>
+    <ol>
+      <li>Abra <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Conectores</a>, no site do Claude.</li>
+      <li>Toque em <b>Add</b> (Adicionar) e em <b>Add custom connector</b> (conector personalizado).</li>
+      <li>No nome, escreva Ementário. Cole o endereço e escolha <b>No sign-in</b> (sem login).</li>
+      <li>Em uma conversa nova, toque em <b>+</b>, depois em Conectores, e ligue o Ementário.</li>
+    </ol>
+    <p>No computador, dá para instalar o plugin completo, que também ensina o Claude a pesquisar melhor: em <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Plugins</a>, escolha <b>Add marketplace</b> e escreva <span class="junto">arthurbcanfild/projeto-jurisprudencia</span>.</p>
+  </details>
+  <details class="topico"><summary><b>ChatGPT</b><small>Só pelo site, e depende do seu plano</small></summary>
+    <ol>
+      <li>Abra <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Plugins</a>, no site do ChatGPT.</li>
+      <li>Toque em <b>+</b> e em <b>Add custom MCP server</b>.</li>
+      <li>Cole o endereço, escolha a opção sem login e confirme em <b>Create as a plugin</b>.</li>
+      <li>Em uma conversa nova, escreva @ e escolha o Ementário.</li>
+    </ol>
+    <p>A OpenAI só garante isso nos planos Business, Enterprise e Edu. Se a opção não aparecer, use o caminho do Gemini, logo abaixo.</p>
+  </details>
+  <details class="topico"><summary><b>Gemini e outras</b><small>Copiando e colando, sem ligar nada</small></summary>
+    <ol>
+      <li><a href="./">Pesquise o assunto</a> aqui no site.</li>
+      <li>No fim da lista, toque em <b>Levar para a minha IA</b>.</li>
+      <li>Copie o texto e cole na conversa.</li>
+    </ol>
+    <p>No Gemini, ligar um endereço próprio ainda não está liberado para o Brasil.</p>
+  </details>
+</section>
+<section class="texto">
+  <h2>Antes de usar</h2>
+  <details><summary>Posso contar o caso do meu cliente?</summary><p>Conte os fatos sem nome, CPF nem endereço. O que você escreve vai para a empresa da IA e segue as regras dela. Para nós chegam só os termos da pesquisa, que não guardamos.</p></details>
+  <details><summary>A IA pode inventar uma decisão?</summary><p>Pode. Pedimos a ela que cite só o que a pesquisa devolveu, mas toda IA erra. Abra o link oficial e leia o inteiro teor antes de citar.</p></details>
+  <details><summary>Quais tribunais ela pesquisa?</summary><p>Se você não disser, STF, STJ, TJSC e TRF4. Para outros, diga a sigla na pergunta. Veja <a href="cobertura.html">o que já está na base</a>.</p></details>
+  <details><summary>O percentual é a chance de ganhar?</summary><p>Não. Ele conta recursos aceitos ou negados, de qualquer lado e com provas diferentes. Serve para saber onde olhar, não para prever.</p></details>
+</section>
+</main>
+<footer class="pe"><div class="largura">
+  <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>
+  <p><a href="sobre.html">Como funciona</a><a href="ia.html">Perguntar pela sua IA</a><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
+</div></footer>
+<div class="recado" id="recado" role="status" hidden></div>
+<script type="module">
+import { copiar } from "./pecas.js";
+const guias = [...document.querySelectorAll("[role=tab]")], abrir = (g, foco) => { for (const x of guias) { const e = x === g; x.setAttribute("aria-selected", e); x.tabIndex = e ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !e; } if (foco) g.focus(); };
+abrir(guias[0]);
+guias.forEach((g, i) => { g.onclick = () => abrir(g); g.onkeydown = (e) => { const p = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (p) { e.preventDefault(); abrir(guias[(i + p + guias.length) % guias.length], true); } }; });
+document.getElementById("copiarEndereco").onclick = () => copiar(document.getElementById("endereco").textContent, "Endereço copiado.");
+</script>
+<script type="module" src="guardados.js"></script>
+</body></html>
