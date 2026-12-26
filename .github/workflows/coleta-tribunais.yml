@@ -1,0 +1,54 @@
+name: Coleta dos tribunais
+# Um trabalho por tribunal, cada um com um pedido por vez. Cada execução continua de onde a
+# anterior parou; depois de completa, só relê as semanas recentes.
+on:
+  schedule: [{ cron: "7 3 * * 1" }]   # segunda, 0h07 em Brasília, antes de o site ser montado
+  workflow_dispatch:
+  push:
+    branches: [claude/cool-goldberg-vafaz7]
+    paths: [.github/workflows/coleta-tribunais.yml]
+permissions:
+  contents: write
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { base: STF, coletor: stf.py }
+          - { base: TST, coletor: tst.py }
+          - { base: TJSC-novo, coletor: tjsc_novo.py }
+          - { base: TRF4, coletor: trf4.py }
+          - { base: TRF2, coletor: trf2.py }
+          - { base: TRF6, coletor: trf6.py }
+    name: ${{ matrix.base }}
+    # mesmo grupo de coleta-trf4.yml: nunca há duas coletas do mesmo tribunal ao mesmo tempo
+    concurrency: { group: "coleta-${{ matrix.base == 'TRF4' && 'trf4' || matrix.base }}", cancel-in-progress: false }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q testes/test_regras.py
+      - run: coleta/estado.sh baixar ${{ matrix.base }}
+      # O site do STF só responde a um navegador; o trawl abre um, só para esta máquina.
+      - if: matrix.base == 'STF'
+        name: Ligar o trawl
+        run: |
+          docker run -d --name trawl -p 127.0.0.1:8191:8191 --shm-size=1gb \
+            -e SESSION_CACHE_DRIVER=memory -e BROWSER_POOL_SIZE=1 -e BROWSER_LOCALE=pt-BR ghcr.io/germondai/trawl:2.0.1
+          for i in $(seq 60); do curl -sf http://127.0.0.1:8191/health >/dev/null && exit 0; sleep 2; done
+          docker logs --tail 30 trawl; exit 1
+      - name: Ler a pesquisa do tribunal
+        run: |
+          python3 coleta/${{ matrix.coletor }} --horas 5 || c=$?
+          case "${c:-0}" in
+            0) echo "::notice::${{ matrix.base }}: ainda faltam semanas antigas. Rode de novo para continuar." ;;
+            4) echo "::notice::${{ matrix.base }}: completo." ;;
+            3) echo "::warning::${{ matrix.base }}: o site pediu para parar ou não respondeu. O que já veio fica guardado." ;;
+            *) exit "$c" ;;
+          esac
+      - if: ${{ !cancelled() }}
+        run: python3 coleta/reprocessar.py dados/bases/${{ matrix.base }}.sqlite
+      - if: ${{ !cancelled() }}
+        run: coleta/estado.sh enviar ${{ matrix.base }}

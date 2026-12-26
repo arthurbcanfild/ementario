@@ -11,6 +11,9 @@ import regras_tj as J
 import reler_tjsc
 import tjsc
 import trf4
+import stf
+import superiores
+import tst
 from leitor_json import objetos
 
 R.registrar_julgadores(["Marco Aurélio Bellizze"])
@@ -211,6 +214,40 @@ class Trf4(unittest.TestCase):
     def test_classificar(self):
         m, r = trf4.classificar("PREVIDENCIÁRIO. APOSENTADORIA ESPECIAL. 1. Ruído.", "Por unanimidade, dar parcial provimento à apelação.", "9ª Turma", "Apelação Cível")
         self.assertEqual((m, r), ("Previdenciário", "em_parte"))
+
+
+class Superiores(unittest.TestCase):
+    PARTES = "PACTE.(S)  : JOÃO DA SILVA TESTE \nADV.(A/S)  : MARIA ADVOGADA (1/SC)\nCOATOR(A/S)(ES) : SUPERIOR TRIBUNAL DE JUSTIÇA"
+
+    def stf(self, **k):
+        return stf.converter({"id": "sjur1", "titulo": "HC 1 AgR", "processo_classe_processual_unificada_classe_sigla": "HC", "relator_processo_nome": "EDSON FACHIN (Presidente)",
+                              "julgamento_data": "2026-01-02", "orgao_julgador": "Primeira Turma", "ementa_texto": "Ementa: Direito penal. Habeas corpus de João da Silva Teste. Tráfico de drogas.",
+                              "acordao_ata": "A Turma, por unanimidade, negou provimento ao agravo regimental, nos termos do voto do Relator. Falou a Dra. Maria Advogada. Primeira Turma, Sessão Virtual.",
+                              "partes_lista_texto": self.PARTES, **k})
+
+    def test_stf(self):
+        r, _ = self.stf()
+        self.assertNotIn("Silva", r["ementa"])
+        self.assertNotIn("Advogada", r["decisao"])
+        self.assertEqual((r["relator"], r["materia"], r["resultado"], r["orgao"]), ("Edson Fachin", "Criminal", "negou", "Primeira Turma"))
+
+    def test_stf_sigilo(self):
+        self.assertEqual(self.stf(partes_lista_texto="PACTE.(S) : SOB SIGILO"), (None, "segredo"))
+
+    def test_stf_partes_publicas(self):
+        self.assertEqual(stf.pessoas("AGTE.(S) : ESTADO DE SANTA CATARINA\nAGDO.(A/S) : FULANO DE TAL E OUTRO(A/S)"), {"FULANO DE TAL"})
+
+    def test_tst(self):
+        r, _ = tst.converter({"id": "a", "numFormatado": "Ag-ROT - 0000001-02.2025.5.12.0000", "dtaJulgamento": "2026-01-02", "ementa": "RECURSO ORDINÁRIO. AÇÃO RESCISÓRIA. PROVA NOVA.",
+                              "nomRelatorSemTratamento": "MORGANA DE ALMEIDA", "orgaoJudicante": {"descricao": "SDI-2"}, "codCPFSignatario": "11122233344",
+                              "dispositivo": ", por unanimidade, negar provimento ao agravo. Brasília, 2 de janeiro de 2026. MORGANA DE ALMEIDA Ministra Relatora"})
+        self.assertEqual((r["processo"], r["resultado"], r["decisao"]), ("Ag-ROT 0000001-02.2025.5.12.0000", "negou", "por unanimidade, negar provimento ao agravo."))
+        self.assertNotIn("11122233344", str(r))
+
+    def test_eproc_cada_tribunal(self):
+        self.assertEqual(trf4.competencia("1ª Turma - CRIMINAL", "Apelação", "TRF6"), ("Criminal",))
+        self.assertNotEqual(trf4.competencia("7ª TURMA ESPECIALIZADA", "Apelação Cível", "TRF2"), ("Criminal",))
+        self.assertEqual(trf4.competencia("7ª Turma", "Apelação"), ("Criminal",))
 
 
 class Relator(unittest.TestCase):
