@@ -82,7 +82,14 @@ jobs:
     if: ${{ !cancelled() && needs.site.result == 'success' && needs.site.outputs.publicar == 'sim' }}
     runs-on: ubuntu-latest
     permissions: { pages: write, id-token: write }
-    environment: { name: github-pages, url: "${{ steps.p.outputs.page_url }}" }
+    environment: { name: github-pages, url: "${{ steps.p.outputs.page_url || steps.p2.outputs.page_url }}" }
     steps:
+      # o envio às vezes falha por instabilidade do GitHub, com tudo pronto: tenta mais uma vez
       - id: p
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.p.outcome == 'failure'
+        run: sleep 60
+      - id: p2
+        if: steps.p.outcome == 'failure'
         uses: actions/deploy-pages@v4
