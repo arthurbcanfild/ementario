@@ -3262,6 +3262,14 @@
    "justiça gratuita três salários mínimos defensoria",
    "gratuidade da justiça revogação",
    "justiça gratuita prova documentos insuficientes"
+  ],
+  "leis": [
+   {
+    "nome": "ADC 80 do STF",
+    "desde": "2026-09-16",
+    "texto": "O STF decidiu que só se presume sem dinheiro para o processo quem ganha até R$ 5.000,00 por mês ou é atendido pela Defensoria Pública. Quem ganha mais precisa provar que não pode pagar. Mesmo abaixo desse valor, o juiz pode negar se os bens ou a renda da família não combinarem com o pedido. Vale em toda a Justiça, para processos abertos a partir dessa data.",
+    "link": "https://noticias.stf.jus.br/postsnoticias/stf-define-criterios-para-concessao-da-justica-gratuita-em-todo-o-judiciario/"
+   }
   ]
  },
  {
@@ -7683,7 +7691,9 @@
    "IRR": [
     73,
     122,
-    151
+    151,
+    136,
+    300
    ]
   },
   "vigiar": "registro de (?:ponto|jornada)|cart(?:ao|oes) de ponto|controles? de (?:ponto|frequencia|jornada)|trabalho externo|teletrabalho",
@@ -7781,7 +7791,9 @@
     308,
     28,
     210,
-    276
+    276,
+    53,
+    293
    ]
   },
   "vigiar": "art(?:igo|\\.)? ?224|62, ?ii|cargos? de confianca|gerente",
@@ -8624,7 +8636,8 @@
     263,
     38,
     200,
-    204
+    204,
+    183
    ]
   },
   "vigiar": "acidente d[eo] trabalho|doenca ocupacional|art(?:igo|\\.)? ?950",
@@ -8732,6 +8745,12 @@
    "assistência judiciária gratuita"
   ],
   "leis": [
+   {
+    "nome": "ADC 80 do STF",
+    "desde": "2026-09-16",
+    "texto": "O STF decidiu que só se presume sem dinheiro para o processo quem ganha até R$ 5.000,00 por mês ou é atendido pela Defensoria Pública. Quem ganha mais precisa provar que não pode pagar. Mesmo abaixo desse valor, o juiz pode negar se os bens ou a renda da família não combinarem com o pedido. Vale em toda a Justiça, para processos abertos a partir dessa data.",
+    "link": "https://noticias.stf.jus.br/postsnoticias/stf-define-criterios-para-concessao-da-justica-gratuita-em-todo-o-judiciario/"
+   },
    {
     "nome": "Lei 13.467/2017",
     "desde": "2017-11-11",

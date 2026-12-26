@@ -1,0 +1,403 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "TST-edd1e2053b3b95be55c05dad5bcab389": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O Pleno fixou regra obrigatória (Tema 133): se a empresa principal não paga, a cobrança pode ir direto para quem responde em segundo lugar, sem esgotar antes os bens da principal e dos sócios dela. A exceção é quando se indicam bens da principal que bastem para pagar tudo.",
+   "trecho": "autoriza o redirecionamento da execução para o subsidiário independentemente do exaurimento da execução contra o obrigado principal e seus sócios"
+  },
+  "TST-360a5ea3bc42791f48e0d56e9eead918": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O Pleno fixou o Tema 26: a Justiça do Trabalho pode julgar o pedido de cobrar os sócios de empresa em recuperação judicial, mas eles só pagam se houver prova de abuso. Neste caso, o tribunal regional tinha dito que não podia julgar, e o recurso do trabalhador foi aceito.",
+   "trecho": "a competência para promover a desconsideração da personalidade jurídica de empresas em recuperação judicial permanece com a Justiça do Trabalho"
+  },
+  "TST-49334e90b4bb3be9664a28c75a4ead94": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "No julgamento do Tema 26, o Pleno derrubou a cobrança de sócios feita só porque não se acharam bens livres da empresa em recuperação judicial. É preciso provar abuso, como desvio de finalidade ou mistura de patrimônio. O recurso foi aceito em parte: a Justiça do Trabalho continua podendo julgar.",
+   "trecho": "pelo simples fato de não terem sido localizados bens desembaraçados da empresa em recuperação judicial"
+  },
+  "TST-2ba8c12e5a61e64129894326f77cc596": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A SDI-1 estendeu à empresa falida a regra da recuperação judicial: a Justiça do Trabalho pode julgar o pedido de cobrar os sócios. O caso voltou ao tribunal regional, que ainda vai decidir se eles pagam.",
+   "trecho": "a ratio decidendi é aplicável também aos casos de IDPJ em face de empresa falida"
+  },
+  "TST-b03ccae590369f8b9015f3ba448509fc": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A SDI-1 manteve decisão da Sexta Turma: mesmo com a empresa falida, a Justiça do Trabalho pode julgar o pedido de cobrar os sócios. O processo volta à vara para seguir. Ainda não se decidiu se eles vão pagar.",
+   "trecho": "a ratio decidendi do precedente vinculante se aplica aos casos de incidente de desconsideração da personalidade jurídica em face de empresa falida"
+  },
+  "TST-b2b4e20c3e49a74627ff1c352041a077": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O Pleno aceitou decidir, para todos os casos, se o juiz pode cobrar os sócios por conta própria, sem abrir antes o procedimento em que eles se defendem, e se vale o bloqueio de bens feito assim. Aqui só se admitiu a discussão, sem resposta.",
+   "trecho": "é possível o redirecionamento da execução aos sócios de ofício, para garantia da execução, sem a instauração do incidente de desconsideração da personalidade jurídica?"
+  },
+  "TST-7772d8321b3f64b85fe393aa77fc62b7": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O Pleno aceitou decidir, para todos os casos, se basta a empresa não pagar para cobrar os sócios ou se é preciso provar abuso. Um dos motivos foi que as turmas do TST não decidem igual. Aqui só se admitiu a discussão, sem resposta.",
+   "trecho": "A desconsideração da personalidade jurídica no direito do trabalho é regida pela teoria maior ou pela teoria menor?"
+  },
+  "TST-3ba8dd22cf681dfa27e1741d48d95b10": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os administradores de uma sociedade anônima foram cobrados só porque a devedora principal não pagou. Por maioria, a Terceira Turma os tirou do processo: em sociedade anônima, o administrador só responde se houver prova de culpa, abuso ou fraude.",
+   "trecho": "apenas no caso de comprovação de culpa ou prática de ato ilícito, seja responsabilizado o sócio ou o administrador"
+  },
+  "TST-4dd6d142842efb8c821aea06b95d6871": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Com a empresa falida, o tribunal regional disse que a Justiça do Trabalho não podia cobrar os sócios. A Terceira Turma disse que pode, porque os bens deles não se confundem com os da massa falida, e devolveu o caso para a cobrança seguir.",
+   "trecho": "na hipótese de decretação de falência, a Justiça do Trabalho é competente para processar e julgar o pedido de desconsideração da personalidade jurídica"
+  },
+  "TST-4dd938ebb2db25af3e283296228794be": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A Quarta Turma aceitou o recurso do trabalhador: a Justiça do Trabalho pode julgar o pedido de cobrar os sócios de empresa em recuperação judicial, porque os bens deles não se confundem com os da empresa. Não decidiu se os sócios pagam.",
+   "trecho": "os bens dos sócios não se confundem com os da pessoa jurídica recuperanda"
+  },
+  "TST-933403a4cceaf8ccb2f741ec7c2161e0": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os sócios tinham sido cobrados só porque a empresa não tinha bens para pagar. A Oitava Turma os livrou: sem prova de abuso, como desvio de finalidade ou mistura do patrimônio da empresa com o dos sócios, o Código Civil não permite a cobrança.",
+   "trecho": "indispensável o preenchimento dos requisitos estabelecidos pelo artigo 50 do Código Civil para a aplicação da desconsideração da personalidade jurídica"
+  },
+  "TST-dad4427c6b90f2fe6947efb34958884": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O ex-sócio tinha sido excluído porque o pedido para cobrá-lo veio tarde. A Segunda Turma o trouxe de volta: o que conta é a data em que a ação foi aberta, e os trabalhadores a abriram dentro de dois anos da saída, por serviço prestado quando ele ainda era sócio.",
+   "trecho": "no prazo de dois anos após a retirada do sócio da sociedade empresária, ocorreu o ajuizamento das reclamações trabalhistas"
+  },
+  "TST-c3cfa47840f3aa66f899100f24f1414e": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O tribunal regional tirou o sócio do processo só porque a empresa estava em recuperação judicial. A Quarta Turma afastou esse motivo e mandou examinar o pedido de novo: a cobrança pode seguir, desde que se prove abuso, como exige o Tema 26.",
+   "trecho": "A recuperação judicial não afasta, portanto, a possibilidade de prosseguimento da execução em face dos responsáveis subsidiários ou dos sócios"
+  },
+  "TST-7725469b40e69bead25132a773a5820b": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O tribunal regional achou desnecessário abrir o procedimento próprio antes de cobrar quem está por trás da empresa. A Sexta Turma anulou a cobrança: desde o Código de Processo Civil de 2015, esse procedimento é obrigatório. Não chegou a decidir se é preciso provar abuso.",
+   "trecho": "deve ser levada a efeito, necessariamente, com a instauração do incidente de que cuidam os arts. 133 a 137"
+  },
+  "TST-9e816611dbce73c9485e12435acf5224": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "As sócias foram cobradas porque a empresa não tinha bens. A Oitava Turma derrubou a cobrança: faltou prova de abuso, como desvio de finalidade ou mistura de patrimônio. O relator deixou registrado que, para empresa limitada, pensa que bastaria a falta de pagamento.",
+   "trecho": "Ressalva do relator, que entende aplicar-se a \"Teoria Menor\", no caso de sociedade de responsabilidade limitada"
+  },
+  "TST-c289c65fc0ef2e4e151ea360dc258cf": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Um sócio foi cobrado só porque a empresa não tinha bens suficientes. A Oitava Turma o livrou: a regra é que o patrimônio do sócio e o da empresa são separados, e a exceção do Código Civil só vale com prova de abuso.",
+   "trecho": "não tendo sido demonstrado o abuso de personalidade jurídica, caracterizado pelo desvio de finalidade ou confusão patrimonial"
+  },
+  "TST-411e993870cb888b6c57708a3141fe96": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O tribunal regional cobrou os sócios porque a empresa não tinha bens. A Oitava Turma rejeitou: cobrar o sócio é exceção, só vale com prova de abuso e só alcança quem fez parte do quadro de sócios.",
+   "trecho": "não pode atingir pessoas físicas que não participaram do quadro social da pessoa jurídica devedora"
+  },
+  "TST-63d9a29db8746b7345f044e9c4a426f8": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A cobrança tinha sido suspensa até acabar a recuperação judicial da empresa. A Oitava Turma aceitou o recurso do trabalhador: a Justiça do Trabalho pode julgar o pedido de cobrar os sócios, porque os bens deles não entram na recuperação.",
+   "trecho": "os bens destes não foram arrecadados no juízo universal da falência ou da recuperação judicial"
+  },
+  "TST-df898f03efc65da84241cadbcbd7a4ff": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O contrato de trabalho e a saída do sócio eram anteriores ao Código Civil de 2002. Por isso, a Segunda Turma não aplicou o limite de dois anos: o ex-sócio responde, mas só pelas dívidas até a data em que a saída foi registrada, e não por todo o período.",
+   "trecho": "a responsabilização deve ser definida até a data do registro da retirada do sócio, e não pela totalidade do período"
+  },
+  "TST-76fe0d8096477c7d8a4b425e7d19805e": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Uma sócia foi cobrada porque a empresa não tinha bens para pagar a dívida. A Oitava Turma a livrou: faltou prova de desvio de finalidade ou de mistura de patrimônio, exigida pelo Código Civil.",
+   "trecho": "basta a constatação de que a pessoa jurídica não possui bens suficientes para o pagamento da dívida para que se admita a desconsideração"
+  },
+  "TST-f4a2c23558f05e5ea1e2e27fa0dd7402": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A Segunda Turma decidiu dois pontos. A falência da empresa não impede cobrar os sócios na Justiça do Trabalho. Mas não dá para penhorar 30% da pensão que os filhos recebem pela morte do sócio: ela é direito deles, e não herança.",
+   "trecho": "a pensão previdenciária não se transmite com a herança"
+  },
+  "TST-9936f449c69ad3c33df9c7adb63bddb8": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Os sócios da devedora principal não entram na cobrança de forma automática. A Primeira Turma aceitou deixar para a fase de cobrança o procedimento em que eles se defendem e em que os requisitos precisam ser provados.",
+   "trecho": "exigindo a instauração regular do incidente de desconsideração da personalidade jurídica"
+  },
+  "TST-103663162b7f232b671f24f505f3b19d": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A empresa faliu, e a cobrança dos sócios tinha sido anulada porque caberia ao juiz da falência. A Segunda Turma devolveu o caso à vara para a cobrança seguir: os bens em jogo são dos sócios, e não da empresa falida.",
+   "trecho": "eventual constrição não recairá sobre bens da empresa, mas, sim, dos sócios"
+  },
+  "TST-b8ef5a18e432b70a46a44d4320b3620a": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Num caso de falência, a Oitava Turma reconheceu que a Justiça do Trabalho pode julgar o pedido de cobrar sócio ou ex-sócio. A mudança de 2020 na lei de falências não deu essa decisão só ao juiz da falência. O caso voltou à vara para seguir.",
+   "trecho": "em momento algum determina que a decretação da desconsideração da personalidade jurídica da sociedade falida deva ser feita exclusivamente pelo juízo falimentar"
+  },
+  "TST-91b5f37922fb312976c46df59a1e6ae0": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A cobrança passou do devedor para a empresa dele, a chamada desconsideração inversa. Como a empresa foi chamada ao procedimento, não podia depois reclamar como se fosse alguém de fora do processo. Por maioria, a Oitava Turma não aceitou o recurso dela.",
+   "trecho": "a parte citada no incidente de desconsideração da personalidade jurídica deixa de deter a condição de terceiro"
+  },
+  "TST-7d6fec91dcb4bf9c9f7eacfae525925f": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa em recuperação judicial recorreu para tirar da Justiça do Trabalho o pedido de cobrar os sócios. A Quarta Turma não aceitou: os bens dos sócios não se confundem com os da empresa. Não decidiu se eles pagam.",
+   "trecho": "a Justiça do Trabalho é competente para processar e julgar incidente de desconsideração da personalidade jurídica de empresa executada em recuperação judicial"
+  },
+  "TST-d51709b910d04c0c22062a55012aaaf2": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Em 2023, a Oitava Turma dizia que, nas falências pedidas depois de 23/01/2021, só o juiz da falência podia decidir se os sócios pagam. Como a empresa faliu em julho de 2021, o recurso do trabalhador não foi aceito.",
+   "trecho": "a competência para o julgamento do incidente de desconsideração da personalidade jurídica deve ser realizada pelo Juízo Falimentar"
+  },
+  "TST-b7c3fe9874ff4b2a7d4f29d24870bc47": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O pedido de cobrar o sócio de uma empresa falida foi negado porque caberia só ao juiz da falência. A Segunda Turma discordou e mandou a vara seguir: os bens atingidos são do sócio, e não da empresa.",
+   "trecho": "não conheceu do conflito de competência entre juízo falimentar e juízo do trabalho"
+  },
+  "TST-13856ab9037e182f585cadc1b9c23c3b": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A empresa faliu em fevereiro de 2021, já com a mudança na lei de falências valendo. Em 2024, a Oitava Turma entendia que só o juiz da falência podia decidir sobre cobrar os sócios e não aceitou o recurso do trabalhador.",
+   "trecho": "declarou a incompetência desta Justiça do Trabalho para apreciar pedido de desconsideração da personalidade jurídica da sociedade falida"
+  },
+  "TST-c7b6b499ad11aeae5db593bc6fd032ed": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discutia-se se ex-sócios pagam quando a ação foi aberta mais de dois anos depois do registro da saída deles. A Sexta Turma não chegou a decidir: nessa fase, o TST só examina violação direta da Constituição, e a questão é de lei comum.",
+   "trecho": "ação trabalhista ajuizada após dois anos da averbação de suas saídas do quadro societário"
+  },
+  "TST-17364c64eb0e960419c62a242b64843c": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A empresa faliu em 2010, e o pedido de cobrar os sócios foi negado porque caberia ao juiz da falência. A Sexta Turma aceitou o recurso do trabalhador: a Justiça do Trabalho pode julgar o pedido, ainda mais numa falência anterior à mudança da lei em 2020.",
+   "trecho": "a executada teve sua falência decretada em data anterior à alteração da Lei nº 11.101/2005 pela Lei nº 14.112/2020"
+  },
+  "TST-cf241fb53e940bef539182ffa2a511fb": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem tem firma individual responde pela dívida com os próprios bens, sem o procedimento usado para cobrar sócios, porque a pessoa e a firma têm um patrimônio só. A Terceira Turma manteve a decisão que permitiu a cobrança.",
+   "trecho": "o empresário individual responde pela dívida da firma, sem necessidade de instauração do procedimento de desconsideração da personalidade jurídica"
+  },
+  "TST-18ef3e2d6ddf62ece01771624c458b3a": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O trabalhador queria seguir com a cobrança contra os sócios de empresa em recuperação judicial. A Quarta Turma não aceitou o recurso e lembrou que, desde o Código de Processo Civil de 2015, é preciso abrir antes o procedimento em que os sócios se defendem.",
+   "trecho": "para que se promova o prosseguimento da execução contra os bens dos sócios da empresa devedora"
+  },
+  "TST-7dd44f477c4c9aca64f7d4c1e6614727": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador incluiu o sócio já no começo do processo. Isso é possível, mas o tribunal regional não viu prova dos requisitos para o sócio responder pela dívida. A Sexta Turma não aceitou o recurso, e essa decisão ficou valendo.",
+   "trecho": "concluiu não estarem demonstrados os requisitos necessários ao reconhecimento de sua responsabilidade subsidiária"
+  },
+  "TST-115ca7dd0d2347922a67931d0cc3759": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O tribunal regional disse que, com a falência da empresa, não podia decidir sobre cobrar os sócios. A Sexta Turma respondeu que pode: tanto a Justiça do Trabalho quanto o juiz da falência podem julgar esse pedido. O caso volta para ser analisado.",
+   "trecho": "O artigo 82-A da Lei 11.101/2005 não afastou a competência da Justiça do Trabalho"
+  },
+  "TST-3df435387a2dd44278ee9a62b1158c99": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A devedora principal faliu. A Sexta Turma aceitou o recurso do trabalhador: a Justiça do Trabalho pode julgar o pedido de cobrar os sócios, porque isso não atinge o patrimônio da empresa falida. Ainda falta decidir se eles pagam.",
+   "trecho": "os atos de constrição não serão praticados contra o patrimônio da empresa falida"
+  },
+  "TST-fd3b30ca3d0eb19725f43e8c0d166665": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A empresa faliu em 2025, e por isso o pedido de cobrar os sócios foi rejeitado. A Sexta Turma disse que a falência não tira esse caso da Justiça do Trabalho, pois os bens dos sócios não são os da massa falida. O tribunal regional vai analisar o pedido.",
+   "trecho": "a decretação da falência da empresa executada, ocorrida em 2025, retiraria da Justiça do Trabalho a competência"
+  },
+  "TST-7c140491d92e2b326d75892a149988d3": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Aqui não se cobrou sócio, e sim o segundo devedor, condenado a pagar se a empresa principal não pagasse. A Quinta Turma aplicou o Tema 133: ele não pode exigir que antes se esgotem os bens da principal nem os dos sócios dela.",
+   "trecho": "benefício de ordem em relação ao devedor principal, e não aos seus sócios"
+  },
+  "TST-88afd37fd4043c3626a7bd4ebe071e54": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os sócios de uma empresa em recuperação judicial foram cobrados só porque a dívida não foi paga. A Quinta Turma aplicou o Tema 26 e rejeitou o pedido contra eles: é preciso provar abuso, e a falta de pagamento não basta.",
+   "trecho": "exige a demonstração de abuso da personalidade jurídica, nos termos do art. 50 do Código Civil, não sendo suficiente o mero inadimplemento"
+  },
+  "TST-bffaef13567a0962d852b80da5799dba": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O tribunal regional achou cedo para cobrar os sócios e mandou esperar o fim da falência da empresa. A Oitava Turma aceitou o recurso do trabalhador: a Justiça do Trabalho pode julgar o pedido mesmo com a falência em andamento.",
+   "trecho": "considerar prematuro o pedido de desconsideração e condicioná-lo ao encerramento do processo falimentar"
+  },
+  "TST-efa0349c1de97422cc739debfceabc17": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O tribunal regional disse que não podia decidir sobre cobrar os sócios de empresa falida. A Oitava Turma aceitou o recurso do trabalhador: a lei não deu essa tarefa só ao juiz da falência, e os bens dos sócios não se confundem com os da empresa.",
+   "trecho": "não fixa competência de forma exclusiva ao juízo falimentar para processar os pedidos de desconsideração da personalidade jurídica"
+  },
+  "TST-43e31d897f1e25c5782cbe138acff95c": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O pedido de cobrar os sócios foi negado só porque a empresa entrou em recuperação judicial. A Quinta Turma mandou a vara analisar o pedido: não havia ordem do juiz da recuperação para parar a cobrança contra eles.",
+   "trecho": "Não consta no acórdão regional a existência de determinação de suspensão exarada pelo juízo universal"
+  },
+  "TST-270b666a1e976d6574b0e3893aac336e": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A Segunda Turma não examinou se os sócios deviam pagar. Nessa fase do processo, o TST só analisa violação direta da Constituição, e a cobrança de sócios é tratada em lei comum.",
+   "trecho": "a questão relativa ao redirecionamento da execução contra sócios da empresa"
+  },
+  "TST-3cbf4b4d940b3e476685655973f032d1": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O sócio saiu do contrato social, mas continuou administrando a empresa. A Terceira Turma manteve a cobrança sobre os bens dele: quando a mudança no contrato é fraude, o ex-sócio responde junto com os outros.",
+   "trecho": "Comprovado que o sócio retirante permaneceu exercendo a administração da primeira reclamada"
+  },
+  "TST-bf7b249c9cb1471e8686fc2adac1033e": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A Terceira Turma manteve a cobrança dos sócios depois que falharam as tentativas contra a empresa. Para ela, no processo do trabalho basta a empresa não pagar e não ter bens; não é preciso provar abuso. Os sócios puderam se defender antes.",
+   "trecho": "basta a inadimplência do devedor e a ausência de bens para satisfação do crédito exequendo"
+  },
+  "TST-b39e2714ea5e618e2daf420062cc4a59": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os sócios de uma empresa limitada recorreram e perderam. A Primeira Turma disse que os bens deles podem ser atingidos quando a empresa não tem bens suficientes para a dívida, sem precisar provar que cometeram ato ilícito.",
+   "trecho": "não se exigindo prova de ato ilícito praticado pelos sócios para sua responsabilização"
+  },
+  "TST-96498af337a502b1f2b5f5961062ac0f": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O tribunal regional cobrou o sócio sem exigir prova de abuso. A Oitava Turma derrubou a cobrança e disse que os motivos do Tema 26 levam a exigir essa prova. A ementa não diz se a empresa estava em recuperação judicial.",
+   "trecho": "exige-se a demonstração de abuso da personalidade, nos termos do art. 50 do Código Civil, conforme os fundamentos determinantes do tema 26"
+  },
+  "TST-e82116879d43f6e6df3dab05d8a1a1a6": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma entidade sem fins lucrativos fornecia mão de obra terceirizada, o que não estava no estatuto. A Sétima Turma manteve a cobrança dos administradores: esse desvio de finalidade é abuso. E exigiu essa prova mesmo sem notícia de recuperação judicial.",
+   "trecho": "Constatou-se o abuso da personalidade jurídica (por desvio de finalidade), registrando-se o desempenho de atividades não previstas no estatuto"
+  },
+  "TST-2ce17116366722099239618547937f52": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O trabalhador queria desfazer uma decisão definitiva para conseguir cobrar os sócios sem prova de abuso. A SDI-2 não aceitou: a questão é discutida dentro do próprio TST e ainda espera o julgamento do Tema 42.",
+   "trecho": "a matéria foi objeto de afetação à sistemática de recursos de revista repetitivos, no Tema 42, ainda pendente de julgamento"
+  },
+  "TST-1b7f87f1cc20afff6ac5003d7a21018c": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O sócio alegou que não podia ser cobrado porque não participou do processo desde o começo. A Sétima Turma manteve a cobrança: o Tema 1.232 do STF permite isso quando se usa o procedimento próprio, e os sócios foram chamados antes.",
+   "trecho": "A circunstância de o executado não ter participado da fase de conhecimento não impede, por si só, sua inclusão na execução"
+  },
+  "TST-77fd59b754f9babd2a48c4740e7cea7f": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os diretores de uma sociedade anônima fechada foram cobrados pela dívida da empresa. A Sétima Turma aceitou o recurso: a lei das sociedades anônimas exige prova de que o diretor agiu com dolo ou culpa, e ela não existia.",
+   "trecho": "seria imprescindível a comprovação da sua atuação com dolo ou culpa, o que não foi demonstrado"
+  },
+  "TST-21c2d7d0a91d820319aeed60ad8325f6": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A Terceira Turma manteve a cobrança de administrador de associação sem fins lucrativos. Nesse tipo de entidade, é preciso provar abuso, desvio, mistura de patrimônio ou fraude, e o tribunal regional concluiu que havia prova disso.",
+   "trecho": "a responsabilização dos administradores exige a demonstração de abuso de direito, desvio de finalidade, confusão patrimonial"
+  },
+  "TST-5a6644fdd1cd3498bd5e8907815b594c": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O sócio saiu em novembro de 2021, e a ação foi aberta em março de 2022, dentro dos dois anos. A Primeira Turma manteve a cobrança: não importa a data do pedido para incluí-lo, nem o fato de ele ter uma parte pequena da empresa.",
+   "trecho": "sendo irrelevante, para fins desse marco, a data do requerimento do incidente de desconsideração"
+  }
+ },
+ "resumo": {
+  "frase": "Em regra, o sócio só paga depois de um procedimento próprio, em que pode se defender. Se a empresa está em recuperação judicial, é preciso provar abuso, como misturar o patrimônio dela com o dos sócios; nos outros casos, as turmas do TST divergem sobre se basta a empresa não pagar, e a decisão que vai unificar isso ainda não saiu.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Primeiro, o sócio tem de ser ouvido",
+    "texto": "Para cobrar o sócio, é preciso abrir um procedimento em que ele possa se defender: a Sexta Turma anulou uma cobrança feita sem isso [TST-7725469b40e69bead25132a773a5820b] e a Quarta também o exige [TST-18ef3e2d6ddf62ece01771624c458b3a]. O STF, no Tema 1.232, só admite cobrar quem ficou fora do começo do processo em caso de sucessão de empresas ou de abuso da personalidade jurídica, e com esse procedimento [TST-49334e90b4bb3be9664a28c75a4ead94]; em novembro de 2026, a Sétima Turma manteve a cobrança de um sócio chamado só na fase de cobrança, porque o procedimento foi seguido [TST-1b7f87f1cc20afff6ac5003d7a21018c]. Quem tem firma individual é diferente: responde direto com os próprios bens [TST-cf241fb53e940bef539182ffa2a511fb]. E, se há outra empresa condenada a pagar em segundo lugar, o trabalhador pode cobrar dela sem passar antes pelos sócios da principal, como diz o Tema 133 [TST-edd1e2053b3b95be55c05dad5bcab389]."
+   },
+   {
+    "titulo": "Empresa em recuperação judicial",
+    "texto": "Em maio de 2026, o Pleno do TST fixou o Tema 26, que os outros julgadores têm de seguir: os sócios só pagam se houver prova de abuso, e não bastam a falta de pagamento, a falta de bens ou a cobrança que não deu certo [TST-49334e90b4bb3be9664a28c75a4ead94]. Em dezembro, a Quinta Turma aplicou essa regra e livrou sócios cobrados só pela dívida não paga [TST-88afd37fd4043c3626a7bd4ebe071e54]. A recuperação, sozinha, também não livra o sócio: a Justiça do Trabalho pode julgar o pedido, a não ser que o juiz da recuperação tenha mandado parar a cobrança contra ele [TST-360a5ea3bc42791f48e0d56e9eead918] [TST-43e31d897f1e25c5782cbe138acff95c]."
+   },
+   {
+    "titulo": "Nos outros casos, as turmas divergem",
+    "texto": "Em 2025, a Primeira e a Terceira Turmas decidiram que basta a empresa não pagar e não ter bens [TST-b39e2714ea5e618e2daf420062cc4a59] [TST-bf7b249c9cb1471e8686fc2adac1033e]. A Oitava exige prova de abuso, como desvio de finalidade ou mistura de patrimônio [TST-933403a4cceaf8ccb2f741ec7c2161e0] [TST-9e816611dbce73c9485e12435acf5224]. Em novembro de 2026, a Oitava e a Sétima usaram também os motivos do Tema 26 para exigir essa prova, em casos sem notícia de recuperação judicial [TST-96498af337a502b1f2b5f5961062ac0f] [TST-e82116879d43f6e6df3dab05d8a1a1a6]. O Pleno vai resolver a divergência [TST-7772d8321b3f64b85fe393aa77fc62b7] no Tema 42, que no fim de novembro de 2026 ainda esperava julgamento [TST-2ce17116366722099239618547937f52]."
+   },
+   {
+    "titulo": "Empresa que faliu",
+    "texto": "A falência também não tira da Justiça do Trabalho o pedido de cobrar os sócios. A Oitava Turma dizia o contrário para as falências pedidas depois de 23/01/2021 [TST-d51709b910d04c0c22062a55012aaaf2] [TST-13856ab9037e182f585cadc1b9c23c3b], mas a SDI-1, que unifica as turmas, resolveu a questão em outubro de 2026 [TST-2ba8c12e5a61e64129894326f77cc596], e a própria Oitava já não exige esperar o fim da falência [TST-bffaef13567a0962d852b80da5799dba]. Essas decisões dizem quem julga o pedido, e não que os sócios vão pagar. Ao fixar o Tema 26, o Pleno lembrou que a lei de falências também não aceita cobrar terceiros só porque a empresa falida não pagou [TST-49334e90b4bb3be9664a28c75a4ead94]."
+   },
+   {
+    "titulo": "Quem já saiu da empresa",
+    "texto": "O ex-sócio responde pelas dívidas do tempo em que era sócio, se a ação foi aberta até dois anos depois do registro da saída. Vale a data da ação, e não a do pedido para cobrá-lo, como disseram a Segunda Turma em 2023 [TST-dad4427c6b90f2fe6947efb34958884] e a Primeira em outubro de 2026; esta também não reduziu a conta por ele ter uma parte pequena da empresa [TST-5a6644fdd1cd3498bd5e8907815b594c]. O prazo não protege quem saiu do contrato social e continuou administrando [TST-3cbf4b4d940b3e476685655973f032d1]. Se o contrato de trabalho e a saída são anteriores ao Código Civil de 2002, a Segunda Turma não aplicou o limite de dois anos [TST-df898f03efc65da84241cadbcbd7a4ff]."
+   },
+   {
+    "titulo": "Sociedade anônima e entidade sem lucro",
+    "texto": "Em sociedade anônima, o administrador só paga se houver prova de que agiu com culpa, abuso ou fraude: assim decidiram a Terceira Turma, por maioria, em 2022 [TST-3ba8dd22cf681dfa27e1741d48d95b10] e a Sétima em 2025 [TST-77fd59b754f9babd2a48c4740e7cea7f]. Esse ponto também faz parte do Tema 42, ainda sem decisão. Em associação e outras entidades sem fins lucrativos também se exigiu prova de abuso, e os administradores pagaram quando ela apareceu, como no caso da entidade que fornecia mão de obra fora do que previa o estatuto [TST-e82116879d43f6e6df3dab05d8a1a1a6] [TST-21c2d7d0a91d820319aeed60ad8325f6]."
+   }
+  ],
+  "favor": [
+   "TST-bf7b249c9cb1471e8686fc2adac1033e",
+   "TST-b39e2714ea5e618e2daf420062cc4a59",
+   "TST-5a6644fdd1cd3498bd5e8907815b594c",
+   "TST-dad4427c6b90f2fe6947efb34958884",
+   "TST-e82116879d43f6e6df3dab05d8a1a1a6",
+   "TST-3cbf4b4d940b3e476685655973f032d1"
+  ],
+  "contra": [
+   "TST-49334e90b4bb3be9664a28c75a4ead94",
+   "TST-88afd37fd4043c3626a7bd4ebe071e54",
+   "TST-933403a4cceaf8ccb2f741ec7c2161e0",
+   "TST-96498af337a502b1f2b5f5961062ac0f",
+   "TST-3ba8dd22cf681dfa27e1741d48d95b10",
+   "TST-77fd59b754f9babd2a48c4740e7cea7f"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-12-15",
+  "tribunais": {
+   "TST": {
+    "total": 3380,
+    "placar": {
+     "aceitou": 595,
+     "negou": 2350,
+     "em_parte": 15,
+     "nao_conheceu": 412,
+     "outro": 7,
+     "nao_identificado": 1
+    }
+   }
+  },
+  "internos": {
+   "TST": {
+    "total": 5215,
+    "placar": {
+     "negou": 4477,
+     "nao_conheceu": 600,
+     "aceitou": 108,
+     "outro": 11,
+     "em_parte": 19
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 1232 do STF (repercussão geral)": "com tese",
+   "Tema 26 do TST (recurso repetitivo)": "com tese",
+   "Tema 42 do TST (recurso repetitivo)": "sem tese",
+   "Tema 133 do TST (recurso repetitivo)": "com tese"
+  }
+ }
+}

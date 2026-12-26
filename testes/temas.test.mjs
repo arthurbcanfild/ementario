@@ -29,8 +29,10 @@ test("aviso de lei nova: nome, data, texto curto e texto oficial", () => {
   for (const { slug, leis } of temas.filter((t) => t.leis)) {
     assert.ok(leis.length && new Set(leis.map((l) => l.nome)).size === leis.length, slug);
     for (const lei of leis) {
-      assert.match(lei.nome, /^Lei (Complementar )?[\d.]+\/20\d{2}$/, slug); assert.match(lei.desde, /^20\d{2}-\d{2}-\d{2}$/, slug); assert.ok(lei.desde <= new Date().toISOString().slice(0, 10), `${slug}: ainda não vale`);
-      assert.ok(lei.texto.length > 60 && lei.texto.length <= 420, `${slug}: ${lei.texto.length}`); assert.match(lei.link, /^https:\/\/(www2\.camara\.leg\.br|www\.planalto\.gov\.br)\//, slug);
+      const doSTF = /^ADC \d+ do STF$/.test(lei.nome);
+      if (!doSTF) assert.match(lei.nome, /^Lei (Complementar )?[\d.]+\/20\d{2}$/, slug); assert.match(lei.desde, /^20\d{2}-\d{2}-\d{2}$/, slug); assert.ok(lei.desde <= new Date().toISOString().slice(0, 10), `${slug}: ainda não vale`);
+      assert.ok(lei.texto.length > 60 && lei.texto.length <= 420, `${slug}: ${lei.texto.length}`); assert.match(lei.link, doSTF ? /^https:\/\/noticias\.stf\.jus\.br\// : /^https:\/\/(www2\.camara\.leg\.br|www\.planalto\.gov\.br)\//, slug);
+      if (doSTF) continue;
       const [, n] = lei.nome.match(/([\d.]+)\//); assert.ok(lei.link.includes(`-${n.replace(".", "")}-`), `${slug}: link de outra lei`);
     }
   }

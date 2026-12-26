@@ -55,11 +55,17 @@ def ficha(r):
             "link": SITE.format("SUM" if tipo == "SUM" else "OJ", urllib.parse.quote(" ".join(re.findall(r"[^\W\d_]{2,}", titulo)[:12])))}
 
 
+# O CNJ publicou a pergunta no lugar da tese; esta é a que o próprio TST copia nos acórdãos (como no TST-94998e3d614ad235567cc9f462f62137)
+TESE_CERTA = {88: "A conduta do empregador, ao impedir o retorno do empregado ao trabalho e inviabilizar o percebimento da sua remuneração após a alta previdenciária, mostra-se ilícita e configura dano moral in re ipsa, sendo devida a indenização respectiva."}
+
+
 def repetitivo(r):
     tese, questao = (cnj.juntar(html.unescape(html.unescape(r.get(k) or ""))) for k in ("tese", "questao"))
     # a do Tema 3 não coube no campo do CNJ: vem só um aviso com um link
     if tese.lower() == "não informado" or "limite de caracteres" in tese:
         tese = ""
+    if tese.startswith("Definir se "):
+        tese = TESE_CERTA.get(int(r["nr"]), "")
     return {"tipo": "IRR", "numero": int(r["nr"]), "titulo": "", "questao": questao, "tese": tese, "cancelada": False,
             "situacao": cnj.juntar(r.get("situacao")), "link": next((p["link"] for p in r.get("processosParadigma") or [] if p.get("link")), "https://www.tst.jus.br/nugep-sp/recursos-repetitivos/temas")}
 

@@ -1,0 +1,361 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "TST-6b6c75efded45e715c1c88b668705d5f": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O Pleno do TST fixou tese: também pode haver honorários quando o processo acaba sem julgamento do pedido. Aqui o trabalhador foi condenado em 5% do valor da causa, com a cobrança suspensa por dois anos.",
+   "trecho": "condenar a parte reclamante ao pagamento de honorários advocatícios sucumbenciais no percentual de 5% sobre o valor atualizado da causa"
+  },
+  "TST-4d56876ec8f01f8d93b3390e1c50be06": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A turma deixava descontar os honorários do que o trabalhador ganhasse em processos. A seção que unifica as turmas proibiu: a cobrança fica suspensa por dois anos, e quem cobra precisa provar que ele já pode pagar.",
+   "trecho": "afastar a possibilidade de dedução dos créditos recebidos nesta ou em outra ação, mantida a condenação sob condição suspensiva de exigibilidade"
+  },
+  "TST-e1b5a538e0fa7c86543ea0f6589b59e9": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa queria honorários porque o adicional de insalubridade foi dado por tempo menor do que o pedido. O Pleno do TST negou e fixou tese: o trabalhador só deve honorários sobre pedido negado por inteiro.",
+   "trecho": "Há sucumbência recíproca apenas quando julgado totalmente improcedente pelo menos um dos pedidos da inicial"
+  },
+  "TST-9536ccc6fb609754e6072029f081084d": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador com justiça gratuita quis se livrar dos honorários e perdeu. A condenação ficou, mas sem cobrança imediata e sem desconto do que ele ganhar na Justiça. Quem cobra tem dois anos para provar que ele já pode pagar.",
+   "trecho": "a possibilidade de condenação da parte beneficiária da justiça gratuita ao pagamento de honorários advocatícios, que ficarão, todavia, sob a condição suspensiva de exigibilidade"
+  },
+  "TST-86a8546748b81b716a6290c56022d45d": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Recurso aceito em parte: o trabalhador com justiça gratuita pode ser condenado, mas a cobrança fica suspensa por dois anos e não pode sair do que ele ganhou em processos. O texto não diz quem recorreu.",
+   "trecho": "cabendo ao credor demonstrar que deixou de existir a situação de insuficiência de recursos que justificou a concessão de gratuidade"
+  },
+  "TST-c417e24418f9a4598f92442c4f0e13a9": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Foi mantida a condenação do trabalhador com justiça gratuita, com cobrança suspensa por dois anos e sem desconto do que ele ganhar na Justiça. O STF derrubou só um trecho da lei, não a regra toda.",
+   "trecho": "o STF não declarou a inconstitucionalidade total do § 4º do art. 791-A da CLT, mas tão somente do excerto"
+  },
+  "TST-ca6556d6dfa8ba0ff27187e2774e2dca": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O trabalhador com justiça gratuita continuou condenado em honorários. Mas a cobrança ficou suspensa por dois anos, e ganhar dinheiro em processo não serve de prova de que ele pode pagar.",
+   "trecho": "A Eg. 5ª Turma manteve a condenação do Reclamante, beneficiário da justiça gratuita, ao pagamento de honorários sucumbenciais"
+  },
+  "TST-15fc5fd44ea49239f6eeeea87a7fcca8": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal regional mandou cobrar logo, porque a trabalhadora ganharia dinheiro no processo. A 1ª Turma mudou: essa parte da lei foi derrubada pelo STF, e a cobrança tem de ficar suspensa.",
+   "trecho": "o TRT aplicou justamente a fração do dispositivo legal cuja inconstitucionalidade foi declarada"
+  },
+  "TST-60972c2cf89d7db189bfcb703b85a840": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em ação de 2019, o tribunal regional deixou pagar os honorários com o dinheiro ganho pelo trabalhador no processo. A 5ª Turma manteve a condenação, mas suspendeu a cobrança e proibiu o desconto.",
+   "trecho": "é inviável a utilização dos valores relativos ao êxito na demanda para fins de pagamento dos honorários da parte adversa"
+  },
+  "TST-a497691d495d17102b9de4158d9c957d": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Cada lado perdeu uma parte, e o trabalhador tinha sido condenado a pagar R$ 1.000,00 fixos. Para a 8ª Turma, o valor tem de seguir a lei: de 5% a 15% sobre o pedido que ele perdeu. Só o cálculo foi discutido.",
+   "trecho": "a verba em questão deve ser fixada entre 5% (cinco por cento) e 15% (quinze por cento)"
+  },
+  "TST-30ce98cb98339b158251d2ff7e1d01f6": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em ação de 2020, o tribunal regional deixou usar o dinheiro ganho pelo trabalhador para pagar o advogado da outra parte. A 5ª Turma suspendeu a cobrança e proibiu o desconto, nesse e em outros processos.",
+   "trecho": "sendo vedada qualquer compensação com créditos trabalhistas obtidos na ação ou em outra demanda"
+  },
+  "TST-7bbe627777c0e321110569071b57ab61": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O tribunal regional tinha livrado o trabalhador dos honorários por ter justiça gratuita. A 7ª Turma mudou: ele é condenado, mas a cobrança fica suspensa e não pode sair do que ganhou em processos.",
+   "trecho": "o Tribunal Regional entendeu que o autor não deve arcar com honorários sucumbenciais ante a concessão do benefício da justiça gratuita"
+  },
+  "TST-97d7f83b5c2dc17c05f52239a2822881": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A 1ª Turma condenou o trabalhador com justiça gratuita sobre os pedidos que perdeu. O benefício suspende a cobrança por dois anos, mas não isenta, porque a situação de quem não pode pagar hoje pode mudar.",
+   "trecho": "A concessão dos benefícios da justiça gratuita não resulta na liberação definitiva da responsabilidade pelos honorários sucumbenciais"
+  },
+  "TST-d96cfab9659079de1a5071a8c0a013fc": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Aqui a discussão era sobre honorários devidos pela empresa. O trabalhador os recuperou: o tribunal regional não podia retirá-los por conta própria, sem recurso da empresa, e piorar a situação de quem recorreu.",
+   "trecho": "ao excluir, de ofício, os honorários sucumbenciais arbitrados em favor do reclamante"
+  },
+  "TST-34b67712427d7cd44cf23a9eedbd9339": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O caso trata de honorários devidos pela empresa. Em causa de R$ 1.000,00, o percentual de 5% daria um valor muito baixo, e a 3ª Turma admitiu fixar um valor justo para o caso.",
+   "trecho": "a condenação da verba honorária estabelecida pelo Tribunal Regional em 5% (cinco por cento) dessa quantia corresponderia a valor irrisório"
+  },
+  "TST-3e0a0852f274bec68be847fba89623a9": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal regional deixou descontar os honorários do que o trabalhador ganhou. A 4ª Turma mudou: vencer um processo não prova que ele já pode pagar, e a cobrança fica suspensa por 2 anos.",
+   "trecho": "o mero fato de alguém ser vencedor em pleito judicial não é prova suficiente de que passou a ter condições de arcar com as despesas respectivas"
+  },
+  "TST-55d6e4f6a94a5287a1391e403b28b5ce": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Em ação de 2022, o tribunal regional tinha isentado o trabalhador por ter justiça gratuita. A 5ª Turma mudou: ele pode ser condenado sobre o que perdeu, com a cobrança suspensa e sem desconto do que ganhou.",
+   "trecho": "ao isentar o Reclamante do pagamento de honoráriosadvocatícios, mesmo diante da sucumbência recíproca constatada no feito"
+  },
+  "TST-695024f8ec6f9f33cf52b844c58aeaf8": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou em parte na 1ª Turma. O STF proibiu cobrar só porque ele recebeu dinheiro em um processo; com justiça gratuita, a cobrança fica suspensa por dois anos. Mas ele não fica isento.",
+   "trecho": "a possibilidade de determinar-se o pagamento pelo simples fato de a parte ter obtido, ainda que em outro processo, créditos suficientes para suportar a despesa"
+  },
+  "TST-91f358721b5f8bc24224b3efc9d8fb41": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou em parte. A 1ª Turma manteve a condenação em honorários, mas com a cobrança suspensa por dois anos, porque ter ganhado dinheiro em processo não quer dizer que ele possa pagar.",
+   "trecho": "Concedidos, embora a parte seja condenada ao pagamento de honorários advocatícios, a exigibilidade fica suspensa pelo período de dois anos"
+  },
+  "TST-a77b9e7a0c6e873c990846b6168769f8": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Um sindicato perdeu uma ação coletiva e tinha sido condenado em honorários. A 5ª Turma retirou a condenação: em ação coletiva, o sindicato só paga se for provado que agiu de má-fé.",
+   "trecho": "em caso de sucumbência da entidade sindical, a condenação ao pagamento de honorários advocatícios está restrita à comprovação de má-fé"
+  },
+  "TST-2ef8ef945a5438b9a0461521c1743101": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O recurso não foi aceito porque a decisão anterior já seguia o STF: honorários com cobrança suspensa por dois anos. O texto não diz quem recorreu nem dá detalhes do caso.",
+   "trecho": "Estando a decisão recorrida em consonância com a tese vinculante do STF"
+  },
+  "TST-1595039362924e730a1bc3c39dea8f73": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa queria honorários também sobre a parte negada de pedidos aceitos só em parte. A 4ª Turma negou: o trabalhador só deve sobre os pedidos negados por inteiro.",
+   "trecho": "os honorários devidos pelo Reclamante incidem apenas sobre os pedidos julgados totalmente improcedentes"
+  },
+  "TST-fe84ca8f80077045dbab85ac724cd65c": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Ficou valendo a decisão que atendeu em parte o trabalhador: os honorários existem depois da reforma trabalhista, mas não podem ser cobrados por dois anos nem descontados ou penhorados do que ele tem a receber.",
+   "trecho": "ser declarada a inexigibilidade da dívida durante o período de dois anos, vedada a sua compensação ou penhora para o correspondente pagamento"
+  },
+  "TST-b0e6e16f97e3960c49949f7314ee56b8": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal regional condenou o trabalhador com justiça gratuita sem suspender a cobrança. A 6ª Turma mudou: ele deve honorários, mas não pode ser cobrado de imediato nem por ter ganhado dinheiro em processos.",
+   "trecho": "apesar de condenar o reclamante ao pagamento de honorários advocatícios em favor do patrono da ré, não suspendeu a exigibilidade do crédito"
+  },
+  "TST-48f1be44a73af2dc5252309b61a8c97d": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador foi condenado sem que a cobrança fosse suspensa. A 8ª Turma mudou: ganhar dinheiro na Justiça não prova que ele já pode pagar, e a cobrança depende dessa prova em dois anos.",
+   "trecho": "a mera existência de créditos obtidos em juízo pelo beneficiário não faz prova de que a situação de insuficiência de recursos que justificou a concessão de gratuidade deixou de existir"
+  },
+  "TST-afa1e8eb87e2d2e43f7b40a34965a256": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A 3ª Turma manteve a decisão que livrou a trabalhadora dos honorários: ela perdeu só uma parte mínima do que pediu, e nesse caso só a empresa paga.",
+   "trecho": "como houve sucumbência do reclamante em parte mínima do pedido, correta a decisão regional em que se condenou apenas a parte reclamada"
+  },
+  "TST-315208f16e4ad308ca3faf7569ed8a43": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Ficou valendo a decisão que atendeu a empresa: ter justiça gratuita não livra o trabalhador dos honorários, só suspende a cobrança por dois anos. Para a 6ª Turma, isso segue o STF.",
+   "trecho": "o beneficiário da justiça gratuita não se exime do pagamento dos honorários"
+  },
+  "TST-82fa495f060735b4f2c6979af961ec83": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e perdeu. A 8ª Turma aplicou o Tema 242: o trabalhador não deve honorários sobre pedido aceito em parte, só sobre pedido negado por inteiro.",
+   "trecho": "sendo indevidos honorários de sucumbência, pela parte reclamante, sobre pedidos julgados parcialmente procedentes"
+  },
+  "TST-bb3a23326960b00cd52d010e6ede48b": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Ficou valendo a decisão que suspendeu a cobrança dos honorários da trabalhadora e proibiu descontar do que ela ganhou em processos. A 7ª Turma disse que isso segue o que o STF decidiu.",
+   "trecho": "permaneçam sob condição suspensiva de exigibilidade, vedado seu abatimento de créditos obtidos em ações judiciais"
+  },
+  "TST-d53f364da284dbb7521aea184fab745": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Na fase de cobrança, a empresa disse que a decisão final não podia ser mudada. A 2ª Turma negou: o STF decidiu em 20/10/2021, antes de o processo terminar, em 9/11/2021, e por isso a decisão dele vale no caso.",
+   "trecho": "O julgamento da ADI 5.766 pelo STF, em 20/10/2021, antecedeu o trânsito em julgado do processo individual, ocorrido em 9/11/2021"
+  },
+  "TST-2749bf15ee25466c7e8bd7793db19caa": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Foi mantida a condenação do trabalhador em 5% do valor dos pedidos que perdeu por inteiro. A cobrança só pode ser feita se, em dois anos, ficar provado que ele deixou de precisar da justiça gratuita.",
+   "trecho": "correta a Corte Regional que manteve a condenação do autor aos honorários de sucumbência, mantida a condição suspensiva"
+  },
+  "TST-1767275beaaca88a2d3192f316cfbda1": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O município recorreu e perdeu. Mesmo que o trabalhador tenha ganhado dinheiro nesse ou em outro processo, os honorários não podem ser cobrados de imediato; é preciso um fato novo que mostre que ele já pode pagar.",
+   "trecho": "mesmo que tenha auferido créditos nesta ou em outra demanda, não deve suportar as despesas com os honorários sucumbenciais de imediato"
+  },
+  "TST-f77f14e1505ab9e1d8c161b5c3651111": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador recorreu e perdeu na 8ª Turma. O STF derrubou só parte da regra: quem tem justiça gratuita ainda pode ser condenado, com cobrança apenas se ficar provado, em dois anos, que já pode pagar.",
+   "trecho": "permanecendo vigente o teor do referido parágrafo quanto à possibilidade de condenação do beneficiário da justiça gratuita ao pagamento de honorários sucumbenciais"
+  },
+  "TST-199d1145543084c77b64177a5491b489": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Processo de 2015, sobre honorários que a empresa pagaria. A 6ª Turma os retirou: antes da reforma trabalhista, era preciso ter a assistência do sindicato, mesmo com a Súmula 219 já cancelada.",
+   "trecho": "O cancelamento das Súmulas 219 e 329 do TST não afasta a incidência da tese jurídica de observância obrigatória"
+  },
+  "TST-d64384cfbed662475e07dd08e89a6aab": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A trabalhadora queria aumentar os honorários do próprio advogado e perdeu. Os 10% foram mantidos, porque a lei permite de 5% a 15% e cabe ao tribunal regional escolher o percentual.",
+   "trecho": "o Regional manteve o percentual de 10% a título de honorários advocatícios em favor dos patronos da autora"
+  },
+  "TST-786d796aba16227a8cf4b5a1810ad283": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A trabalhadora pediu honorários em processo anterior à reforma trabalhista e perdeu. Nesses processos, eles dependem da assistência do sindicato e de baixa renda.",
+   "trecho": "a condenação ao pagamento de honorários advocatícios está condicionada à assistência por sindicato da categoria profissional"
+  },
+  "TST-13695e159e63652308690d1245128aa9": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O trabalhador queria que a empresa pagasse o advogado dele e perdeu. O processo é anterior à reforma trabalhista, não houve assistência do sindicato, e também não cabe pedir esse gasto como indenização.",
+   "trecho": "a ação foi ajuizada antes da eficácia da Lei 13.467/2017 e não há assistência pelo sindicato de classe"
+  },
+  "TST-98dd839150e3244af749f5f1785968af": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Processo de 2013, sobre honorários que a empresa pagaria. A 6ª Turma os retirou porque o trabalhador não tinha a assistência do sindicato, exigida nos processos anteriores à reforma trabalhista.",
+   "trecho": "ao concluir serem devidos honorários advocatícios, mesmo não estando o trabalhador assistido pelo sindicato da sua categoria profissional, contrariou a jurisprudência"
+  },
+  "TST-4a8ec8276f278f6f6b9791875c587c46": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Um banco perdeu uma ação civil pública movida por sindicato, mas ficou livre dos honorários. Como o sindicato só pagaria se agisse de má-fé, a 6ª Turma aplicou a mesma regra ao banco.",
+   "trecho": "incabível a condenação do réu em honorários advocatícios em sede de ação civil pública, pois não fora comprovada a má-fé"
+  },
+  "TST-a71a66b523751c69a3eaec02f4a5476c": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A trabalhadora com justiça gratuita recorreu contra os honorários e perdeu na 7ª Turma. A condenação é possível, desde que a cobrança fique suspensa.",
+   "trecho": "ainda é possível a condenação do beneficiário de justiça gratuita a pagamento de honorários sucumbenciais, desde que haja suspensão da exigibilidade do crédito"
+  },
+  "TST-eaf1bdfc13fafd3109bab2fb3fdc862f": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O poder público recorreu e perdeu na 6ª Turma. A cobrança fica suspensa por dois anos, depende de prova de que o trabalhador já pode pagar e não pode ser descontada do que ele ganhou em processos.",
+   "trecho": "não sendo possível a compensação dos honorários sucumbenciais com os créditos obtidos pelo reclamante em juízo"
+  },
+  "TST-c186e49ffb8ce3a77b53451d1c9ea5f4": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal regional admitia cobrar os honorários de indenizações por dano moral e de até 30% das verbas que passassem do teto do INSS. A 6ª Turma proibiu descontar do que o trabalhador ganhar em qualquer processo.",
+   "trecho": "o acórdão recorrido deixa de afastar expressamente a possibilidade de pagamento dos honorários com créditos obtidos em outros processos"
+  },
+  "TST-93b5f350d0117a90fb7345c7db7db27c": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa queria honorários dos trabalhadores na fase de cobrança e perdeu. Ficou valendo a decisão que negou: a ação era anterior à reforma trabalhista. O TST disse que não podia rever esse ponto.",
+   "trecho": "o Tribunal Regional entendeu pela impossibilidade de condenação dos exequentes ao pagamento de honorários advocatícios sucumbenciais"
+  },
+  "TST-2cf8562c05c31c393938f1d76e549a3d": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A 1ª Turma só esclareceu que os honorários são consequência de perder o processo e que a forma de cobrar será definida na fase de execução. O texto não fala de justiça gratuita nem diz quem deve.",
+   "trecho": "A condenação em honorários advocatícios é decorrência do princípio da sucumbência"
+  }
+ },
+ "resumo": {
+  "frase": "Nos processos abertos desde a reforma trabalhista (11/11/2017), o trabalhador pode ser condenado, mas não paga na hora: a cobrança fica suspensa por dois anos e não pode ser descontada do que ele ganhou em nenhum processo. Só pode ser cobrado se, nesse prazo, ficar provado que ele já tem como pagar; depois disso, a dívida acaba.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "A regra: condenação com cobrança suspensa",
+    "texto": "Quem tem justiça gratuita e perde pode ser condenado em honorários [TST-c417e24418f9a4598f92442c4f0e13a9] [TST-9536ccc6fb609754e6072029f081084d]. A cobrança fica suspensa por dois anos, contados da decisão final, e quem cobra é que precisa provar que o trabalhador já tem como pagar [TST-4d56876ec8f01f8d93b3390e1c50be06] [TST-eaf1bdfc13fafd3109bab2fb3fdc862f]. Sem essa prova no prazo, a dívida acaba [TST-4d56876ec8f01f8d93b3390e1c50be06]. Foi o que restou da lei depois que o STF derrubou um trecho dela, em 20/10/2021 (ADI 5.766) [TST-c186e49ffb8ce3a77b53451d1c9ea5f4]."
+   },
+   {
+    "titulo": "O dinheiro ganho no processo não paga essa conta",
+    "texto": "O trecho derrubado pelo STF era o que permitia cobrar logo quando o trabalhador ganhasse algum valor na Justiça [TST-4d56876ec8f01f8d93b3390e1c50be06]. Por isso, o TST proíbe descontar os honorários do que ele ganhou nesse ou em outro processo [TST-15fc5fd44ea49239f6eeeea87a7fcca8] [TST-3e0a0852f274bec68be847fba89623a9]. A 6ª Turma aplicou isso a um caso em que o tribunal regional admitia cobrar de indenização por dano moral [TST-c186e49ffb8ce3a77b53451d1c9ea5f4]. Vencer uma causa, sozinho, não prova que a pessoa pode pagar [TST-48f1be44a73af2dc5252309b61a8c97d]."
+   },
+   {
+    "titulo": "Ficar totalmente isento não foi aceito",
+    "texto": "Quando o tribunal regional livrou o trabalhador por ter justiça gratuita, a 5ª e a 7ª Turmas mudaram a decisão e o condenaram, com a cobrança suspensa [TST-55d6e4f6a94a5287a1391e403b28b5ce] [TST-7bbe627777c0e321110569071b57ab61]. A 1ª Turma também diz que o benefício suspende, mas não isenta [TST-97d7f83b5c2dc17c05f52239a2822881]. Há discordância: uma relatora da seção que unifica as turmas (SDI-1) escreveu que não deveria haver condenação nenhuma, mas seguiu o STF [TST-4d56876ec8f01f8d93b3390e1c50be06]. A 7ª Turma já disse que o parágrafo inteiro da lei caiu e que o prazo pode ser de dois ou de cinco anos, mas também condena com a cobrança suspensa [TST-7bbe627777c0e321110569071b57ab61] [TST-2749bf15ee25466c7e8bd7793db19caa]."
+   },
+   {
+    "titulo": "Só conta o pedido perdido por inteiro",
+    "texto": "O trabalhador não deve honorários sobre pedido aceito em parte, só sobre o que foi negado por completo (Tema 242) [TST-e1b5a538e0fa7c86543ea0f6589b59e9] [TST-82fa495f060735b4f2c6979af961ec83]. A 3ª Turma também livrou de pagar quem perdeu uma parte mínima do que pediu [TST-afa1e8eb87e2d2e43f7b40a34965a256]. O percentual previsto na lei vai de 5% a 15% [TST-a497691d495d17102b9de4158d9c957d]. Se o processo acaba sem julgamento do pedido, também pode haver condenação (Tema 304): no caso julgado, foram 5% do valor da causa, com a cobrança suspensa [TST-6b6c75efded45e715c1c88b668705d5f]."
+   },
+   {
+    "titulo": "Quem não tem justiça gratuita e o sindicato",
+    "texto": "Quem pede a justiça gratuita e não consegue pode ser cobrado de imediato, segundo a 1ª Turma [TST-695024f8ec6f9f33cf52b844c58aeaf8] [TST-97d7f83b5c2dc17c05f52239a2822881]. Já o sindicato que perde uma ação coletiva só paga honorários se for provado que agiu de má-fé [TST-a77b9e7a0c6e873c990846b6168769f8]. Pela mesma lógica, a 6ª Turma livrou dos honorários um banco que perdeu uma ação civil pública movida por sindicato [TST-4a8ec8276f278f6f6b9791875c587c46]."
+   },
+   {
+    "titulo": "Processos abertos antes de 11/11/2017",
+    "texto": "A regra de que quem perde paga só vale para processos abertos a partir de 11/11/2017 [TST-afa1e8eb87e2d2e43f7b40a34965a256]. Nos mais antigos ela não se aplica, nem quando a sentença saiu depois dessa data [TST-afa1e8eb87e2d2e43f7b40a34965a256]; neles, a 6ª Turma só manda a empresa pagar honorários quando o trabalhador teve a assistência do sindicato e não podia pagar o processo [TST-199d1145543084c77b64177a5491b489] [TST-786d796aba16227a8cf4b5a1810ad283]. A Súmula 219, que dizia isso, foi cancelada, mas a turma mantém a exigência para esses processos com base em uma tese obrigatória do Pleno do TST [TST-199d1145543084c77b64177a5491b489]."
+   }
+  ],
+  "favor": [
+   "TST-4d56876ec8f01f8d93b3390e1c50be06",
+   "TST-15fc5fd44ea49239f6eeeea87a7fcca8",
+   "TST-3e0a0852f274bec68be847fba89623a9",
+   "TST-48f1be44a73af2dc5252309b61a8c97d",
+   "TST-eaf1bdfc13fafd3109bab2fb3fdc862f",
+   "TST-e1b5a538e0fa7c86543ea0f6589b59e9"
+  ],
+  "contra": [
+   "TST-9536ccc6fb609754e6072029f081084d",
+   "TST-c417e24418f9a4598f92442c4f0e13a9",
+   "TST-55d6e4f6a94a5287a1391e403b28b5ce",
+   "TST-7bbe627777c0e321110569071b57ab61",
+   "TST-97d7f83b5c2dc17c05f52239a2822881",
+   "TST-6b6c75efded45e715c1c88b668705d5f"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-12-15",
+  "tribunais": {
+   "TST": {
+    "total": 15099,
+    "placar": {
+     "aceitou": 3900,
+     "nao_conheceu": 2724,
+     "em_parte": 3392,
+     "negou": 5045,
+     "outro": 36,
+     "nao_identificado": 2
+    }
+   }
+  },
+  "internos": {
+   "TST": {
+    "total": 10203,
+    "placar": {
+     "negou": 7401,
+     "em_parte": 395,
+     "aceitou": 858,
+     "nao_conheceu": 1435,
+     "outro": 110,
+     "nao_identificado": 4
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 242 do TST (recurso repetitivo)": "com tese",
+   "Tema 304 do TST (recurso repetitivo)": "com tese",
+   "Tema 182 do TST (recurso repetitivo)": "com tese",
+   "Tema 150 do TST (recurso repetitivo)": "sem tese",
+   "Súmula 219 do TST": "cancelada",
+   "OJ 304 da SDI-1 do TST": "cancelada",
+   "OJ 305 da SDI-1 do TST": "cancelada",
+   "OJ 348 da SDI-1 do TST": "com tese",
+   "OJ 421 da SDI-1 do TST": "com tese",
+   "OJ 27 da SDI-2 do TST": "cancelada",
+   "OJ 138 da SDI-2 do TST": "cancelada",
+   "Súmula 220 do TST": "cancelada",
+   "Súmula 310 do TST": "cancelada",
+   "Súmula 329 do TST": "cancelada",
+   "Tema 3 do TST (recurso repetitivo)": "sem tese"
+  }
+ }
+}

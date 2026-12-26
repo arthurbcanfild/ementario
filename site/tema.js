@@ -47,7 +47,7 @@ function desenharResumo() {
   $("resumo").innerHTML = `<h2>Resumo</h2>
     <p class="leitura">Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map(esc).join(", do ").replace(/, (do [^,]+)$/, " e $1")}` : ""} em ${dataBr(R.feito)}. Toque em uma citação para ver a ementa e o link oficial.</p>
     ${T.mudou.length ? `<p class="aviso"><b>Novidade depois deste resumo:</b> ${esc(T.mudou.join("; "))}. O texto abaixo ainda não considera isso.</p>` : ""}
-    ${T.leis?.length ? `<div class="aviso atencao">${T.leis.map((l) => `<p><b>A lei mudou em ${dataBr(l.desde)}.</b> ${esc(l.texto)} <a href="${esc(l.link)}" target="_blank" rel="noopener">Ler a ${esc(l.nome)}</a></p>`).join("")}</div>` : ""}
+    ${T.leis?.length ? `<div class="aviso atencao">${T.leis.map((l) => `<p><b>A ${/^Lei/.test(l.nome) ? "lei" : "regra"} mudou em ${dataBr(l.desde)}.</b> ${esc(l.texto)} <a href="${esc(l.link)}" target="_blank" rel="noopener">${/^Lei/.test(l.nome) ? `Ler a ${esc(l.nome)}` : "Ler a notícia do STF"}</a></p>`).join("")}</div>` : ""}
     <p class="frase">${esc(R.frase)}</p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
     ${R.pontos.map((p) => `<h3>${esc(p.titulo)}</h3><p>${comCitas(p.texto)}</p>`).join("")}`;
   // no celular, recolhido: são duas telas de exemplos entre o resumo e a comparação

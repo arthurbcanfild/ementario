@@ -1,0 +1,381 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "TST-e026e94ded3bbc41f9ecfad0888f4004": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco perdeu na SDI-1: o cargo da bancária era ligado à diretoria, mas não havia prova do que ela fazia de verdade. Cargo de confiança não se presume, e ela ficou com a sétima e a oitava horas como extras.",
+   "trecho": "inexiste nos autos prova das reais funções exercidas pela Reclamante, o indeferimento das horas extras excedentes da sexta diária"
+  },
+  "TST-d7811e3a8c1d8305807315a17c2b62de": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O auditor da Caixa ganhou na SDI-1: não tinha cargo de confiança, só recebia mais por um trabalho mais complexo. A gratificação não pode ser descontada das horas extras, porque não havia opção entre seis e oito horas para o cargo.",
+   "trecho": "não sendo possível verificar a existência de jornada de seis horas para o mesmo cargo"
+  },
+  "TST-e4aca73f191945902c0da45190790ac2": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A tesoureira executiva da Caixa ganhou na SDI-1, por maioria: sem cargo de confiança de verdade, recebe as horas extras sem desconto da gratificação. Não ficou provado um plano com jornadas de seis e de oito horas para o cargo.",
+   "trecho": "Não se extrai, do acórdão regional, a existência de Plano de Cargos e Salários com previsão de jornada de seis ou de oito horas para o referido cargo"
+  },
+  "TST-24d873e3a3d3d3fbc0d0eb314f932fbb": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A gerente de relacionamento ganhou na SDI-1, em março de 2026: o tribunal regional viu nas tarefas dela o trabalho comum de bancário, e a turma do TST não podia trocar essa conclusão pela sua. A condenação do banco voltou a valer.",
+   "trecho": "a Turma de origem não estava autorizada a reformar a condenação imposta na decisão regional, substituindo a Corte regional em sua função precípua de juízo soberano da prova"
+  },
+  "TST-80a6b23fc03c2d2e519e19e19e3a1683": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Tesoureiros e técnicos da Caixa ganharam na SDI-1: não tinham cargo de confiança, e a gratificação não pode ser descontada das horas extras. Não ficou provado um plano com jornadas de seis e de oito horas para esses cargos.",
+   "trecho": "exerciam as tarefas de Tesoureiro Executivo ou Técnico de Operações de Retaguarda, não estando enquadrados na exceção de que trata o § 2º do artigo 224 da CLT"
+  },
+  "TST-708992a089eb26a011c734bdd19b734": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco ganhou na SDI-1, por maioria: o gerente comercial era a autoridade máxima da agência, não batia ponto e tinha procuração do banco. A gestão era dividida e ele não podia contratar nem demitir, mas isso não mudou o resultado.",
+   "trecho": "eventuais limitações de poderes não afastam a condição do gerente-geral de agência como alto empregado do banco"
+  },
+  "TST-464f8e939297dd87ae4d17770c2ff199": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco ganhou na SDI-1, por maioria: a gerente administrativa era a autoridade máxima do seu setor na agência, tinha subordinados e respondia direto à diretoria. Dividir a agência com outro gerente não afastou o cargo de gestão.",
+   "trecho": "era autoridade máxima da agência no seu seguimento, investida de amplos poderes e com plena autonomia em relação ao gerente do setor comercial"
+  },
+  "TST-4db0d4338adc2a6a189c84bc92db4eb3": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O gerente do setor de seminovos ganhou: respondia ao gerente da loja e não era a maior autoridade do local. E cabia à empresa provar o salário 40% maior, não a ele. O caso voltou para o exame do pedido de horas extras.",
+   "trecho": "cabe à reclamada demonstrar que o empregado obedece aos requisitos objetivo e subjetivo para fins de enquadramento no art. 62, II, da CLT"
+  },
+  "TST-845a94ea7378b97f78f4b03c05a87b52": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco ganhou: a gerente de atendimento tinha subordinados, senhas, procuração e gratificação acima de um terço do salário. A turma viu confiança especial e tirou a sétima e a oitava horas como extras.",
+   "trecho": "detinha atribuições de maior relevância, tinha acesso a senhas, possuía subordinados e procuração em nome do Banco"
+  },
+  "TST-c59e9720758018a99c5492085ee570b2": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou: ele representava a empresa diante da fiscalização, mas a decisão anterior achou desnecessário o salário 40% maior. Sem essa diferença não há cargo de gestão, e a empresa paga o que passar de oito horas por dia.",
+   "trecho": "o salário do cargo de confiança, nos termos do art. 62, parágrafo único, da CLT, deve superar em, no mínimo, 40% o salário do cargo efetivo"
+  },
+  "TST-13f636ff08a128274b8f684f802fe45b": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco ganhou: o gerente de relacionamento votava no comitê de crédito, representava o banco e assinava contratos. Para a turma, isso mostra confiança especial, e a sétima e a oitava horas não são extras.",
+   "trecho": "participava da reunião do comitê de crédito e podia votar contra a concessão do crédito ou contra o gerente geral"
+  },
+  "TST-31e00883fc18c6cb6465dd84f976e45e": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa conseguiu que o tribunal regional complete a decisão. Ele não respondeu, entre outros pontos, sobre um aumento de cerca de 75% que o trabalhador teve ao ser promovido. O TST ainda não disse se o cargo era de gestão.",
+   "trecho": "sobre a existência de aumento salarial do Autor, após promoção, de aproximadamente 75%"
+  },
+  "TST-45d9c6dbda276937aa4d2cf604a57ac9": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os dois lados recorreram, e a Caixa perdeu: a função de tesoureiro executivo é técnica, não de confiança, como fixou o Tema 86. As horas extras passaram a valer também para o tempo nessa função.",
+   "trecho": "desempenham atribuições técnicas que não configuram fidúcia especial apta a enquadrá-los como ocupantes de cargo de confiança bancária"
+  },
+  "TST-d8b37b5b28639bec52a3cd9f4ad7eba3": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco ganhou: o gerente de relacionamento tinha assistentes, alguma autonomia e lugar no comitê de crédito. Trabalhar sob as ordens do gerente-geral não afastou o cargo de confiança, e as horas extras foram negadas.",
+   "trecho": "O fato de o Reclamante trabalhar sob fiscalização do Gerente-Geral por si só não tem o condão de afastar a fidúcia especial"
+  },
+  "TST-f158b5e2967d7ad9448ccd50ca459973": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco ganhou: o trabalhador era gerente-geral e a autoridade máxima da agência. Nessa função se presume o cargo de gestão, e nada no processo mostrou o contrário. As horas extras saíram da condenação.",
+   "trecho": "o reclamante exerceu o cargo de gerente-geral, sendo a autoridade máxima na agência em que laborava"
+  },
+  "TST-f8b99e6f3d76c5c3d7821898bff6bb02": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O sindicato ganhou para os tesoureiros da Caixa e também para os técnicos de operações de retaguarda: são funções técnicas, sem confiança especial. Voltou a valer a sentença que mandou pagar o que passa da sexta hora.",
+   "trecho": "o exercício das funções de Tesoureiro de Retaguarda e de Tesoureiro Executivo não caracteriza função de confiança bancária"
+  },
+  "TST-58890cc196f94ac71a819b25ff27a158": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O sindicato ganhou só o direito de mover a ação em nome dos bancários que tinham a mesma função. O TST não decidiu se a função era mesmo de confiança.",
+   "trecho": "pretende ver reconhecida a sua legitimidade para pleitear a condenação do reclamado ao pagamento das 7ª e 8ª horas como extraordinárias"
+  },
+  "TST-ac46a0ba5474ee6418537585bd103d05": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A coordenadora de riscos ganhou: via dados sigilosos dos clientes, mas não tinha subordinados e seu trabalho era conferido pelo gestor. O nome do cargo e a gratificação de um terço do salário não bastam.",
+   "trecho": "realizava tarefa rotineira na sistemática dos Bancos, que não a colocava em posição de destaque perante os demais colegas"
+  },
+  "TST-b6592a77605818e92d69194883101636": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco ganhou: os gerentes de relacionamento participavam do comitê de crédito e podiam representar o banco. A turma viu confiança especial, ao contrário do tribunal regional, e negou a sétima e a oitava horas como extras.",
+   "trecho": "participam da reunião do comitê de crédito e da concessão do crédito, além de deter poderes para representar o banco reclamado e outros poderes especiais"
+  },
+  "TST-f15fc19cf3c679376f552725fa4e7d1e": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O sindicato ganhou o direito de mover a ação em nome de gerentes de atendimento que diziam não ter cargo de confiança. O TST não decidiu se as horas extras eram devidas.",
+   "trecho": "entendo ser inafastável a legitimidade do sindicato-autor, como substituto processual, em defesa dos direitos dos empregados do recorrido"
+  },
+  "TST-7bc50f3c761072cd1a067167926c0157": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco perdeu, por maioria: a gerente era a autoridade máxima da agência, mas só repassava metas e não podia liberar crédito. Para a turma, o nome do cargo e a posição não bastam para haver cargo de gestão.",
+   "trecho": "ela apenas repassava as metas aos demais empregados da agência conforme a orientação do regional e não tinha alçada para a concessão de créditos"
+  },
+  "TST-be4ffb8e8d8ee7f95c1c87d0cebad165": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O bancário perdeu: o tribunal regional concluiu, pelas provas, que o cargo era de confiança, e o TST não reexamina essas provas (Súmula 102).",
+   "trecho": "Caracterizado o exercício de cargo de confiança, impossível renegar-se o quadro fático solidificado na instância encarregada da análise da prova"
+  },
+  "TST-6c8149d34c93096b15d3cb0812c1eccb": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Resultado dividido: o bancário tem as horas extras, porque o cargo não era de confiança, mas o banco pode descontar a gratificação que já pagou. A norma coletiva permite isso nas ações abertas a partir de 1º/12/2018.",
+   "trecho": "é válida, desde que observada a data de ajuizamento da ação, não havendo falar em afronta a direito absolutamente indisponível"
+  },
+  "TST-4bb6e49577145f2ea527a530ebddcc97": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco perdeu: o gerente-geral não tinha poder de verdade, e o aumento ao assumir o cargo foi menor que 40%. Para a turma, esse aumento mínimo também vale para o gerente-geral de agência.",
+   "trecho": "é necessário que o salário do cargo de confiança, em sua integralidade, supere o salário do cargo efetivo em ao menos 40% (quarenta por cento)"
+  },
+  "TST-4185f62aeb343f5a1542dadb226eb40": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco perdeu: o bancário tinha subordinados, mas não podia contratar nem demitir, e um superior controlava seu horário por audioconferência. Ele ficou na jornada de oito horas, e não no grupo sem direito a hora extra.",
+   "trecho": "o reclamante estava submetido ao controle de jornada pelo superintendente regional por meio das audioconferências"
+  },
+  "TST-bb567096a0c86fb5aa1bf997b4899af5": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O gerente-geral de agência da Caixa perdeu: ele pedia a jornada de seis horas do plano de cargos de 1989. Para a SDI-1, essa jornada não vale para quem tem poder de mando na agência.",
+   "trecho": "ocupante do cargo de gerente-geral de agência não faz jus à jornada de 6 horas prevista no PCS de 1989"
+  },
+  "TST-ea48d6c111092839c018b1d401d716f9": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A bancária perdeu: foi supervisora e depois gerente, com assinatura autorizada e gratificação acima de um terço do salário. As tarefas não eram só técnicas, e a jornada dela passou a ser de oito horas a partir de 2015.",
+   "trecho": "as atividades desempenhadas pela autora não se limitavam às de natureza técnica e rotineira"
+  },
+  "TST-8be644da5d15936d29e70235be581455": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O coordenador de produção ficou sem horas extras: ganhava R$ 10.000,00, 40% acima dos demais, chefiava 100 pessoas e podia contratar e demitir. A empresa também perdeu: domingos e feriados trabalhados são pagos em dobro.",
+   "trecho": "era o único coordenador da área, possuía cargo com alta responsabilidade"
+  },
+  "TST-5b2b29a23260105a5a78b8092da94bc1": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A gerente administrativa do banco perdeu: participava do comitê de crédito, assinava cheques administrativos e tinha caixas e supervisores sob seu comando. A sétima e a oitava horas não são extras.",
+   "trecho": "participava do comitê de crédito, tinha assinatura autorizada para cheques administrativos"
+  },
+  "TST-4bc269eca4ec4e754363685d7696063a": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Resultado dividido: o cargo na Caixa não era de confiança, e o bancário recebe as horas extras. Mas a turma deixou descontar delas a diferença da gratificação, porque a adesão dele ao plano de oito horas não valeu.",
+   "trecho": "é possível a compensação da diferença entre o valor pago a título de cargo comissionado com a quantia devida a título de horas extras"
+  },
+  "TST-fa5c24358e8c5579d87ab686fe9a8821": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco perdeu: a prova oral não mostrou confiança especial no cargo. O banco também não pode descontar das horas extras a gratificação que pagava (Súmula 109).",
+   "trecho": "não estar provada a existência de fidúcia especial capaz de enquadrar o Reclamante na previsão do artigo 224, § 2º, da CLT"
+  },
+  "TST-2240a524377f427cbfb6ce6d26ba626e": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco perdeu neste ponto: o analista de cobrança tinha autonomia limitada e não chefiava, e a gratificação acima de um terço não bastou. Em outra parte, o banco conseguiu descontar a gratificação, porque a norma coletiva permitia.",
+   "trecho": "não bastando a nomenclatura do cargo, tampouco a percepção de gratificação superior a um terço do salário"
+  },
+  "TST-7f15595bb1d3c6c2c02c826c2d2c6651": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O supervisor de filial perdeu: tinha subordinados e ganhava mais de 40% acima deles. Para a turma, vale a remuneração total, comparada com o salário dos subordinados. O Pleno ainda vai decidir como fazer essa conta (Tema 210).",
+   "trecho": "pode ser aferido com base na remuneração global do empregado, devendo ser considerado o salário percebido por seus subordinados"
+  },
+  "TST-e56193625e8d9accca5fa984145ac9c5": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Este caso não é de horas extras: trata de pensão por doença causada pelo trabalho. O cargo de gerente só aparece porque é provisório e não tira o direito à pensão de quem perdeu capacidade para a função de caixa.",
+   "trecho": "o exercício de função de confiança possui caráter precário, diante da possibilidade de reversão ao cargo efetivo"
+  },
+  "TST-573931864320bdd156cceefc856ea5ed": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A decisão é sobre domingos e feriados, não sobre hora extra comum. Quem trabalhava ganhou: mesmo com cargo de confiança, recebe em dobro os dias de descanso trabalhados e não compensados (Tema 308).",
+   "trecho": "tem direito ao pagamento em dobro dos dias destinados a repouso, quando trabalhados e não compensados"
+  },
+  "TST-321fea7eb9580e82961232d1a0f06f73": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A Caixa perdeu: a função não tinha confiança especial, e a gratificação não pode ser descontada das horas extras. O processo não falava em opção entre seis e oito horas, que permitiria o desconto.",
+   "trecho": "inexistindo debate acerca de eventual opção do empregado da Caixa Econômica Federal pela jornada de oito horas"
+  },
+  "TST-b9aee512d0ab0c333e321873b9d12fa1": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A bancária perdeu: o tribunal regional concluiu, pelas provas, que ela tinha função de confiança em nível intermediário e salário alto. O TST não reexamina essas provas.",
+   "trecho": "a autora atuou no escalão intermediário, em função com fidúcia diferenciada, além de se inserir em elevado patamar salarial"
+  },
+  "TST-5e20d452ded524e5b0535756535e44bb": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O TST não decidiu este ponto. O processo voltou à primeira instância por outro motivo, e o recurso do banco sobre cargo de confiança ficou sem análise por enquanto.",
+   "trecho": "Prejudicada a análise do agravo de instrumento do reclamado quanto aos temas remanescentes, tendo em vista a necessidade de retornos dos autos à Vara do Trabalho de origem"
+  },
+  "TST-47cc9d91ce792574b4a3775fc1a3daaa": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O gerente-geral de agência da Caixa perdeu: ninguém discutia que ele exercia essa função. Valeu a regra do Tema 53 do TST: sem jornada de seis horas pelo plano de 1989 e sem horas extras.",
+   "trecho": "é incontroverso o exercício da função de gerente geral do Reclamante"
+  },
+  "TST-c95106e4c1e1d73c18bc9e52be0ff10b": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa conseguiu que o tribunal regional examine se o trabalhador tinha cargo de confiança. Ele tinha deixado de olhar esse ponto por achar que o momento de discutir já havia passado. As horas extras seguem em aberto.",
+   "trecho": "caberia ao Tribunal a quo examinar o pleito das horas extras sob o prisma do enquadramento do reclamante no art. 62, II, da CLT"
+  },
+  "TST-36f8cadf3af65a0f0452041551044b25": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Resultado dividido: o bancário recebe as horas extras, porque o cargo não era de confiança, mas o banco pode descontar a gratificação que já pagou. A turma seguiu a convenção coletiva de 2018/2020 e o Tema 1046 do STF.",
+   "trecho": "o valor da gratificação de função percebido como contrapartida a sétima e a oitava horas trabalhadas, acrescido de reflexos, deve ser compensado"
+  },
+  "TST-698ec5942cde06e1a111b66ddff50691": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Resultado dividido: o avaliador da Caixa fazia trabalho técnico e tem direito à jornada de seis horas. Mas, como tinha optado por oito horas no plano de cargos, a Caixa pode descontar a diferença da gratificação.",
+   "trecho": "ficando autorizada, contudo, excepcionalmente, a compensação de valores dada a situação peculiar dos bancários da CEF"
+  },
+  "TST-27aee1e985cceebfe15ec5d31cd08b2e": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa perdeu: não provou que o cargo tinha poder de mando e autonomia. Além disso, o contrato que ela mesma escreveu previa o pagamento de horas extras.",
+   "trecho": "O contrato de trabalho firmado entre as partes contém cláusula expressa de que haveria pagamento de horas extras em caso de sobrejornada"
+  },
+  "TST-3d57ab3a26df15a6ef18642a16687f7d": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A bancária perdeu: ficou provado que ela tinha autonomia para decidir e recebia gratificação acima do mínimo da lei. O desconto da gratificação não foi analisado, por erro na forma do recurso.",
+   "trecho": "restou comprovado o exercício de atividades com autonomia decisória e grau de fidúcia especial"
+  }
+ },
+ "resumo": {
+  "frase": "Depende do que a pessoa faz de verdade e de quanto recebe, não do nome do cargo. O bancário com cargo de confiança e gratificação de pelo menos um terço do salário perde só a sétima e a oitava horas; quem tem poder real de gestão e salário pelo menos 40% maior fica sem horas extras, e isso se presume do gerente-geral de agência.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Bancário com cargo de confiança",
+    "texto": "A jornada comum do bancário é de seis horas. Com função de confiança e gratificação de pelo menos um terço do salário, ela passa a oito, e só o que passar disso é hora extra (Súmula 102) [TST-ea48d6c111092839c018b1d401d716f9] [TST-5b2b29a23260105a5a78b8092da94bc1]. O nome do cargo e a gratificação não bastam: quem faz tarefa comum, sem chefiar, tem direito à sétima e à oitava horas [TST-ac46a0ba5474ee6418537585bd103d05] [TST-2240a524377f427cbfb6ce6d26ba626e]. Na Caixa Econômica Federal, os tesoureiros de retaguarda e os executivos não têm cargo de confiança (Tema 86) [TST-45d9c6dbda276937aa4d2cf604a57ac9] [TST-f8b99e6f3d76c5c3d7821898bff6bb02]."
+   },
+   {
+    "titulo": "Gerente de relacionamento: decisões diferentes",
+    "texto": "Entre 2023 e 2025, a Quinta Turma viu cargo de confiança em gerentes que participavam do comitê de crédito, e derrubou horas extras já reconhecidas [TST-13f636ff08a128274b8f684f802fe45b] [TST-b6592a77605818e92d69194883101636] [TST-d8b37b5b28639bec52a3cd9f4ad7eba3]. Em março de 2026, a SDI-1, seção do TST que unifica as turmas, manteve as horas extras de uma gerente de relacionamento: o tribunal regional tinha visto tarefas comuns de bancário, e o TST só pode mudar essa conclusão se a lei for claramente desrespeitada [TST-24d873e3a3d3d3fbc0d0eb314f932fbb]. Por isso pesa muito a prova feita até o tribunal regional, para os dois lados [TST-b9aee512d0ab0c333e321873b9d12fa1] [TST-3d57ab3a26df15a6ef18642a16687f7d]. Sem prova das tarefas, o cargo de confiança não se presume [TST-e026e94ded3bbc41f9ecfad0888f4004]."
+   },
+   {
+    "titulo": "Gerente-geral de agência",
+    "texto": "O TST presume que ele tem cargo de gestão, sem horas extras (Súmula 287, confirmada no Tema 253) [TST-f158b5e2967d7ad9448ccd50ca459973]. Na Caixa vale o mesmo, até para quem invoca o plano de cargos de 1989 (Tema 53) [TST-47cc9d91ce792574b4a3775fc1a3daaa]. Em 2023 e 2024, a SDI-1 aplicou essa regra, por maioria, a gerentes que dividiam o comando da agência com outro [TST-464f8e939297dd87ae4d17770c2ff199] [TST-708992a089eb26a011c734bdd19b734]. Há exceções: a Segunda Turma afastou o cargo de gestão de uma gerente que era a maior autoridade da agência, mas só repassava metas [TST-7bc50f3c761072cd1a067167926c0157], e a Primeira, o de um gerente-geral com aumento menor que 40% [TST-4bb6e49577145f2ea527a530ebddcc97]."
+   },
+   {
+    "titulo": "Gerente ou chefe em outras empresas",
+    "texto": "O cargo de gestão exige duas coisas: poder real de mando e salário pelo menos 40% maior [TST-c59e9720758018a99c5492085ee570b2]. É a empresa que precisa provar as duas [TST-4db0d4338adc2a6a189c84bc92db4eb3]. Ficou sem horas extras um coordenador que chefiava 100 pessoas e podia contratar e demitir [TST-8be644da5d15936d29e70235be581455]; já um gerente de setor, que respondia ao gerente da loja, teve o cargo de gestão afastado [TST-4db0d4338adc2a6a189c84bc92db4eb3]. O Pleno ainda vai decidir como se calculam os 40% (Tema 210); enquanto isso, a Quinta Turma compara com o salário dos subordinados [TST-7f15595bb1d3c6c2c02c826c2d2c6651]."
+   },
+   {
+    "titulo": "Desconto da gratificação já paga",
+    "texto": "Se o cargo não era de confiança, o banco em regra não pode descontar das horas extras a gratificação que pagou (Súmula 109) [TST-fa5c24358e8c5579d87ab686fe9a8821]. Quando a norma coletiva permite o desconto, a Primeira, a Segunda e a Quinta Turmas aceitaram [TST-6c8149d34c93096b15d3cb0812c1eccb] [TST-2240a524377f427cbfb6ce6d26ba626e] [TST-36f8cadf3af65a0f0452041551044b25], mas o Pleno ainda vai dar a palavra final (Tema 28). Na Caixa, o desconto da diferença foi aceito quando a pessoa tinha optado pelas oito horas [TST-698ec5942cde06e1a111b66ddff50691] e negado pela SDI-1 quando não se provou que o cargo tinha essa opção [TST-d7811e3a8c1d8305807315a17c2b62de] [TST-e4aca73f191945902c0da45190790ac2]."
+   },
+   {
+    "titulo": "O que continua sendo devido",
+    "texto": "Mesmo quem tem cargo de gestão recebe em dobro pelos domingos e feriados trabalhados e não compensados (Tema 308) [TST-573931864320bdd156cceefc856ea5ed] [TST-8be644da5d15936d29e70235be581455]. E o gerente de banco que não tem poder de gestão fica na jornada de oito horas, com direito ao que passar dela [TST-4185f62aeb343f5a1542dadb226eb40]."
+   }
+  ],
+  "favor": [
+   "TST-24d873e3a3d3d3fbc0d0eb314f932fbb",
+   "TST-e026e94ded3bbc41f9ecfad0888f4004",
+   "TST-ac46a0ba5474ee6418537585bd103d05",
+   "TST-f8b99e6f3d76c5c3d7821898bff6bb02",
+   "TST-c59e9720758018a99c5492085ee570b2",
+   "TST-27aee1e985cceebfe15ec5d31cd08b2e"
+  ],
+  "contra": [
+   "TST-f158b5e2967d7ad9448ccd50ca459973",
+   "TST-708992a089eb26a011c734bdd19b734",
+   "TST-47cc9d91ce792574b4a3775fc1a3daaa",
+   "TST-8be644da5d15936d29e70235be581455",
+   "TST-5b2b29a23260105a5a78b8092da94bc1",
+   "TST-ea48d6c111092839c018b1d401d716f9"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-12-15",
+  "tribunais": {
+   "TST": {
+    "total": 3418,
+    "placar": {
+     "negou": 2157,
+     "aceitou": 752,
+     "nao_conheceu": 462,
+     "em_parte": 41,
+     "outro": 3,
+     "nao_identificado": 3
+    }
+   }
+  },
+  "internos": {
+   "TST": {
+    "total": 7353,
+    "placar": {
+     "negou": 6580,
+     "aceitou": 242,
+     "nao_conheceu": 482,
+     "em_parte": 29,
+     "outro": 20
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 1046 do STF (repercussão geral)": "com tese",
+   "Súmula 102 do TST": "com tese",
+   "Súmula 287 do TST": "com tese",
+   "Súmula 109 do TST": "com tese",
+   "Tema 253 do TST (recurso repetitivo)": "com tese",
+   "Tema 86 do TST (recurso repetitivo)": "com tese",
+   "Tema 261 do TST (recurso repetitivo)": "com tese",
+   "Tema 308 do TST (recurso repetitivo)": "com tese",
+   "Tema 28 do TST (recurso repetitivo)": "sem tese",
+   "Tema 210 do TST (recurso repetitivo)": "sem tese",
+   "Tema 276 do TST (recurso repetitivo)": "sem tese",
+   "OJ 17 da SDI-1 do TST": "com tese",
+   "OJ 22 da SDI-1 do TST": "cancelada",
+   "OJ 45 da SDI-1 do TST": "cancelada",
+   "OJ 113 da SDI-1 do TST": "com tese",
+   "OJ 222 da SDI-1 do TST": "cancelada",
+   "OJ 288 da SDI-1 do TST": "cancelada",
+   "OJ 379 da SDI-1 do TST": "com tese",
+   "OJ transitória 34 da SDI-1 do TST": "com tese",
+   "OJ transitória 70 da SDI-1 do TST": "com tese",
+   "Súmula 55 do TST": "com tese",
+   "Súmula 59 do TST": "cancelada",
+   "Súmula 124 do TST": "com tese",
+   "Súmula 166 do TST": "cancelada",
+   "Súmula 204 do TST": "cancelada",
+   "Súmula 232 do TST": "cancelada",
+   "Súmula 233 do TST": "cancelada",
+   "Súmula 234 do TST": "cancelada",
+   "Súmula 237 do TST": "cancelada",
+   "Súmula 238 do TST": "cancelada",
+   "Súmula 240 do TST": "com tese",
+   "Súmula 267 do TST": "cancelada",
+   "Súmula 343 do TST": "cancelada",
+   "Súmula 387 do TST": "com tese",
+   "Tema 53 do TST (recurso repetitivo)": "com tese",
+   "Tema 293 do TST (recurso repetitivo)": "sem tese"
+  }
+ }
+}
