@@ -80,7 +80,7 @@ export function ligarMinuta({ buscar, pesquisar, aoSair }) {
       <label class="confere"><input type="checkbox" id="confereIa"><span>Conferi: não há nomes nem dados do processo</span></label>
       <p><button class="botao cheio" type="button" id="copiarIa" disabled>Copiar minuta e acórdãos</button></p>
       <p class="nota">Este site não envia nada. Ao colar, o texto vai para a empresa da IA que você usa. A IA pode errar: confira cada decisão no link oficial.</p>
-      <div class="linha-botoes"><a class="botao leve" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT</a><a class="botao leve" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude</a></div>`;
+      <div class="linha-botoes"><a class="botao leve" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT</a><a class="botao leve" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude</a><a class="botao leve" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir Gemini</a></div>`;
     $("confereIa").onchange = () => ($("copiarIa").disabled = !$("confereIa").checked);
     $("minutaIa").oninput = () => { $("confereIa").checked = false; $("copiarIa").disabled = true; };
     $("copiarIa").onclick = () => copiar(perguntaMinuta($("minutaIa").value, lista.map((t) => ({ titulo: t.titulo, assuntos: opcoes(t).filter((o) => t.usa.has(o.q)).map((o) => o.rotulo), total: t.r.total, placar: t.r.placar, docs: t.docs.slice(0, NA_IA) }))), "Copiado. Agora cole na sua IA.");
