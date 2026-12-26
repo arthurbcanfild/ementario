@@ -136,7 +136,7 @@ def converter(bloco):
     relator = tjsc.nome_relator(_campo(bloco, "RELATORA? PARA AC[ÓO]RD[ÃA]O") or _campo(bloco, r"RELATORA?(?! PARA)"))
     regras.registrar_julgadores([relator])
     processo = f"{classe} {numero[0]}".strip()
-    decisao = regras.esconder_na_decisao(resumir(decisao)) if decisao else None
+    decisao = regras.esconder_na_decisao(resumir(decisao), ementa) if decisao else None
     materia, resultado = classificar(ementa, decisao, orgao, classe, SIGLA)
     return dict(uid=f"{SIGLA}-{ident[1]}", chave=base.chave(SIGLA, processo, julgado, ementa), tribunal=SIGLA, processo=processo,
                 classe=classe, orgao=orgao, relator=relator, julgado=julgado, publicado=_data(_campo(bloco, "DATA DA PUBLICAÇÃO")),

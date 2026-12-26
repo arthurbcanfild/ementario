@@ -28,8 +28,8 @@ def versao():
 
 def refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado):
     if tribunal == "STJ":
-        return regras.esconder_pessoas(ementa), regras.esconder_na_decisao(decisao) if decisao else decisao, materia, resultado
-    e = regras_tj.esconder(ementa)
+        return regras.esconder_pessoas(ementa), regras.esconder_na_decisao(decisao, ementa) if decisao else decisao, materia, resultado
+    e, decisao = regras_tj.esconder(ementa), regras.esconder_na_decisao(decisao, ementa) if decisao else decisao
     if tribunal in trf4.FONTES and (tribunal != "TJSC" or decisao):  # o portal antigo do TJSC não traz a decisão
         return e, decisao, *trf4.classificar(e, decisao, orgao, classe, tribunal)
     if tribunal in ("STF", "TST"):

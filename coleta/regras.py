@@ -8,7 +8,7 @@ import re
 import unicodedata
 
 VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 3  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
+ESCONDE = 4  # aumentar quando uma regra só passa a esconder mais nomes: basta reprocessar, sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -253,7 +253,7 @@ _ANTES_MANTER = re.compile(
     r"(?i)(?<![\w])(?:min(?:istr[oa])?s?\.?|rela?(?:tor)?(?:a)?\.?|relator\w*|relator\(a\):?|ac[óo]rd[ãa]o|desembargador\w*|des\.?|ju[ií]z\w*|vista|p/|lei|leis|munic[ií]pios?|cidades?|comarcas?|foro|rua|avenida|av\.|bairro|localidade|distrito|loteamento|praia|balne[áa]rio"
     r"|s[ãa]o|san|santo|santa|porto|hospital|funda[çc][ãa]o|universidade|instituto|escola|caso|penitenci[áa]ri[ao]|pres[ií]dio|opera[çc][ãa]o|projeto|aeroporto|rodovia|fazenda|usina|col[ée]gio"
     r"|marca|dom|doutrina|professor\w*|prof\.|in|apud|editora|casa|banco|lojas?|grupo|construtora|empresa|sociedade|companhia)"
-    r"(?:\s+(?:o|a|d[aeo]s?|para|convocad\w+|federal|tjsp|tjrs|trf\w*|\())*[\s,:(\"“'‘]*$")
+    r"(?:,?\s+(?:o|a|d[aeo]s?|para|convocad\w+|fed(?:eral|\.:?)|tjsp|tjrs|trf\w*|\())*[\s,:(\"“'‘–-]*$")
 _JULGADORES = {sem_acento(n).lower() for n in (
     "Roberto Barroso", "Luís Roberto Barroso", "Gilmar Mendes", "Edson Fachin", "Luiz Edson Fachin", "Ricardo Lewandowski",
     "André Mendonça", "Flávio Dino", "Alexandre de Moraes", "Cármen Lúcia", "Luiz Fux", "Joaquim Barbosa", "Celso de Mello",
@@ -464,6 +464,43 @@ def _esconder_livres(t):
     return t
 
 
+# Iniciais de pessoa ("M. H. DE A."). O tribunal as usa no lugar do nome, e em geral elas ficam. Saem em infância, família,
+# violência doméstica e crime sexual, e em qualquer texto quando são da criança ou da vítima: junto com a cidade ou a escola, apontam a pessoa.
+_SENSIVEL = re.compile(r"ato infracional|atos infracionais|socioeducativ|poder familiar|acolhimento institucional|\bguarda (?:compartilhada|unilateral|provisoria|d[oa]s? (?:menor|filh|crianca|infante|adolescente))|acao de guarda|alienacao parental|paternidade|acao de alimentos|estupro|vulneravel|dignidade sexual|(?:importunacao|assedio|abuso|exploracao|violencia) sexual|violencia domestica|maria da penha|pornograf")
+_L = "[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ]"
+_ENTRE = r"(?:(?:d[aeo]s?|e|D[AEO]S?|E) )?"
+_DE_QUEM = (r"(?<![\wÀ-ÿ])(?:(?i:pacientes?|menor(?:es)?|crian[çc]as?|adolescentes?|v[íi]timas?|infantes?|ofendid[oa]s?|(?:cor)?r[ée]us?|acusad[oa]s?|representad[oa]s?|apelantes?|agravantes?|recorrentes?|embargantes?|testemunhas?|genitora?|filh[oa]s?)|por|POR|favor de|FAVOR DE),? ")
+_INICIAIS = re.compile(rf"(?<![\wÀ-ÿ.])(?<![\dº°ª]-)(?:{_L}\. ?{_ENTRE})+(?:{_L}\.(?![\wÀ-ÿ])|(?![AEOÉÀÓ]){_L}(?=[,;:)]| [a-zà-ÿ]))")
+_INICIAIS_SOLTAS = re.compile(rf"({_DE_QUEM})((?:{_L}\.? {_ENTRE}){{2,}}{_L})(?![\wÀ-ÿ])\.?")
+_INICIAIS_JUNTAS = re.compile(rf"(\b(?:[Pp]acientes|[Mm]enores|[Cc]rianças|[Aa]dolescentes|[Vv]ítimas|[Ff]ilh[oa]s),? )((?:{_L}{{3,6}}, )*{_L}{{3,6}} e {_L}{{3,6}})(?![\wÀ-ÿ])")
+_SIGLA = set("SA CC CP CPC CPP CF CR CTN CDC ECA PU VG AM AA NN DE TJ TJSC STJ STF MP MPF RE HC DJ DJE DO DOU OAB INSS EUA USA US SMJ QO AC AR VU MM ID IP CI RI AI PRI PJ RG PM PF BO ME CV CE PCC TCP PGC".split())
+_TERMINA_EM_PAPEL = re.compile(_DE_QUEM + "$")
+_TERMINA_EM_CRIANCA = re.compile(r"(?i)(?:\bmenor(?:es)?|crian[çc]as?|adolescentes?|infantes?|v[íi]timas?|ofendid[oa]s?|\bfilh[oa]s?),? (?:d[aeo]s? iniciais )?$")
+_AUTOR_CITADO = re.compile(r"[A-ZÀ-Ü]{3,}, $")
+
+
+def sensivel(texto):
+    return bool(_SENSIVEL.search(sem_acento(texto or "").lower()))
+
+
+def _esconder_iniciais(t, sempre=False):
+    if not (_INICIAIS.search(t) or _INICIAIS_SOLTAS.search(t) or _INICIAIS_JUNTAS.search(t)):
+        return t
+    tudo = sempre or sensivel(t)
+
+    def troca(m):
+        antes = m.string[max(0, m.start() - 30):m.start()]
+        if not (tudo or _TERMINA_EM_CRIANCA.search(antes)) or _AUTOR_CITADO.search(antes):
+            return m[0]
+        letras = re.sub(r"\b(?:d[aeo]s?|e|D[AEO]S|D[AEO](?= )|E(?= ))\b|[^A-ZÀ-Ü]", "", m[0])
+        if sem_acento(re.sub(r"[^A-ZÀ-Ü]", "", m[0])) in _SIGLA | {"SAE", "CCE", "AME", "AAE"} and not (letras not in ("SA", "CC") and _TERMINA_EM_PAPEL.search(antes)):
+            return m[0]
+        return "[nome omitido]"
+    t = _INICIAIS.sub(troca, t)
+    t = _INICIAIS_SOLTAS.sub(lambda m: m[0] if not (tudo or _TERMINA_EM_CRIANCA.search(m[1])) or len(re.findall(rf"\b(?![AEO]\b){_L}\b", m[2])) < 2 else m[1] + "[nome omitido]", t)
+    return _INICIAIS_JUNTAS.sub(lambda m: m[1] + "[nome omitido]", t)
+
+
 def esconder_pessoas(texto):
     """Troca nomes de partes por [nome omitido] e apaga documentos e contatos."""
     if not texto:
@@ -496,7 +533,7 @@ def esconder_pessoas(texto):
             break
         t = novo
     t = _SOBRA_ANTES.sub(lambda m: m.group(0) if _NAO_NOME.search(m.group(2)) else m.group(1) + "[nome omitido]", t)
-    t = _esconder_livres(_esconder_soltos(t))
+    t = _esconder_iniciais(_esconder_livres(_esconder_soltos(t)))
     return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t)
 
 
@@ -506,12 +543,12 @@ _DISP_NOME = re.compile(r"\b((?:interposto|oposto|opostos|impetrado|agravo\w*|re
 _ADVOGADO = re.compile(r"[^,;]*\b(?:Dr[a]?\.|advogad[oa]|OAB)[^;]*")
 
 
-def esconder_na_decisao(decisao):
+def esconder_na_decisao(decisao, ementa=""):
     """Para decisão já limpa: só procura de novo os nomes."""
-    return esconder_pessoas(decisao).replace("[nome omitido]", "[parte]")
+    return _esconder_iniciais(esconder_pessoas(decisao), sensivel(ementa)).replace("[nome omitido]", "[parte]")
 
 
-def limpar_decisao(decisao):
+def limpar_decisao(decisao, ementa=""):
     """Só votação e resultado: advogados, votos e presença ficam de fora."""
     d = dispositivo(decisao)[0]
     d = re.sub(r",?\s*n?os termos do voto.*$", "", d)
@@ -519,5 +556,5 @@ def limpar_decisao(decisao):
     def troca(m):
         return m.group(0) if _NAO_NOME.search(m.group(2)) else m.group(1) + "[parte]"
     d = _ADVOGADO.sub("", d)
-    d = _DISP_NOME.sub(troca, esconder_pessoas(d)).replace("[nome omitido]", "[parte]")
+    d = _DISP_NOME.sub(troca, _esconder_iniciais(esconder_pessoas(d), sensivel(ementa))).replace("[nome omitido]", "[parte]")
     return d[:600].strip(" ,.;")

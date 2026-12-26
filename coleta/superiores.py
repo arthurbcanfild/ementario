@@ -17,10 +17,10 @@ def classificar(ementa, decisao, orgao, classe, tribunal):
     return regras_tj.materia(ementa, orgao, classe, ("Criminal",) if crime else None), r
 
 
-def so_a_decisao(texto):
+def so_a_decisao(texto, ementa=""):
     """Tira sustentação oral, ausências e data da sessão: ficam a votação e o resultado."""
     frases = re.split(r"(?<!\bDr\.)(?<!\bDra\.)(?<!\bDrs\.)(?<!\bMin\.)(?<=[.;])\s+(?=[A-ZÀ-Ü])", regras.juntar(texto or ""))
     boas = [f for f in frases if not _VOTACAO.search(f)] or frases[:1]
     d = regras.juntar(" ".join(boas)).lstrip(" ,.;")
     d = re.sub(r"\s+(?:[A-ZÀ-Ü][A-ZÀ-Ü.']*\s+(?:D[AEO]S?\s+)?){2,8}(?:Ministr|Desembargador|Ju[ií]z)\w*.*$", "", d)  # assinatura
-    return regras.esconder_na_decisao(re.sub(r",? nos termos do voto d[oa] [^.;]*", "", d))[:600] if d else None
+    return regras.esconder_na_decisao(re.sub(r",? nos termos do voto d[oa] [^.;]*", "", d), ementa)[:600] if d else None

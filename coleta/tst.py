@@ -95,7 +95,7 @@ def converter(r):
     processo = f"{classe} {numero}".strip()
     relator, orgao = tjsc.nome_relator((r.get("nomRelatorSemTratamento") or r.get("nomRelator") or "").upper()), (r.get("orgaoJudicante") or {}).get("descricao") or ""
     regras.registrar_julgadores([relator])
-    decisao = superiores.so_a_decisao(r.get("dispositivo"))
+    decisao = superiores.so_a_decisao(r.get("dispositivo"), ementa)
     materia, resultado = superiores.classificar(ementa, decisao, orgao, classe, "TST")
     return dict(uid="TST-" + r["id"], chave=base.chave("TST", processo, julgado, ementa), tribunal="TST", processo=processo,
                 classe=classe, orgao=orgao, relator=relator, julgado=julgado, publicado=r.get("dtaPublicacao"),

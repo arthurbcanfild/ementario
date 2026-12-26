@@ -41,8 +41,8 @@ jobs:
       - if: needs.stj.result == 'failure'
         run: echo "::warning::A coleta do STJ falhou. O site foi montado com a base guardada."
       - run: for t in STJ TJSC TJSC-novo; do coleta/estado.sh baixar $t; done   # TJSC-novo só existe depois da primeira coleta
-      - name: Aplicar as regras atuais à base do TJSC
-        run: for b in dados/bases/TJSC*.sqlite; do [ ! -f "$b" ] || python3 coleta/reprocessar.py "$b"; done
+      - name: Aplicar as regras atuais às bases
+        run: ls dados/bases/*.sqlite | xargs -P3 -I{} python3 coleta/reprocessar.py {}
       - name: Súmulas, temas repetitivos e teses do STF
         run: |
           sudo apt-get install -y -q poppler-utils >/dev/null
@@ -61,6 +61,8 @@ jobs:
           [ -z "$refazer" ] || echo "::warning::Há tema de Entendimentos para refazer. Veja o resumo desta execução."
           echo "resumos conferidos: $certos de $todos"
           [ "$certos" = "$todos" ] || { grep -v -h "^  regra" conf-*.txt | grep -v ": ok" | head -40; exit 1; }
+      # A parte nova do TJSC mora no jurisprudencia-dados-4 quando já estiver publicada lá; senão, fica aqui mesmo.
+      - run: "[ ! -d dados/pronto/dados/TJSC-novo ] || node indexador/mudar.mjs dados/pronto/dados TJSC-novo https://arthurbcanfild.github.io/jurisprudencia-dados-4/"
       - name: Conferir o tamanho
         run: |
           mb=$(du -sm dados/pronto | cut -f1); echo "site inteiro: $mb MB (limite da hospedagem gratuita: 1000)" | tee -a "$GITHUB_STEP_SUMMARY"
