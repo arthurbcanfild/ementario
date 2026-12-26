@@ -1,6 +1,7 @@
 // Peças da interface que decidem o que a pessoa lê. Textos inventados para teste.
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs"; import path from "node:path";
 import { empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, desfecho, botoesTribunais } from "../site/pecas.js";
 import { sugerir, temaDaPesquisa, filtrarTemas } from "../site/sugestoes.js";
 import { porTribunal, quemComparar, quadroTribunais } from "../site/comparar.js";
@@ -136,4 +137,12 @@ test("minuta para a IA: numera os acórdãos de todos os tópicos e avisa sobre 
   const d = { tribunal: "STJ", processo: "REsp 1", relator: "X", orgao: "Quinta Turma", julgado: "2025-01-02", resultado: "negou", link: "https://exemplo", ementa: "EMENTA." };
   const t = perguntaMinuta("texto", [{ titulo: "A", assuntos: ["a"], total: 9, placar: { negou: 9 }, docs: [d, d] }, { titulo: "B", assuntos: ["b"], total: 1, placar: { negou: 1 }, docs: [d] }]);
   assert.ok(t.includes("[3] (STJ, REsp 1") && !t.includes("[4]")); assert.match(t, /não se ele ajuda a minha tese/);
+});
+
+test("cada página avisa o navegador de todos os módulos que usa, para carregar de uma vez", () => {
+  const usados = (f, vistos = new Set()) => { for (const [, m] of fs.readFileSync(`site/${f}`, "utf8").matchAll(/from "(\.\/[^"]+)"/g)) { const g = path.posix.join(path.posix.dirname(f), m); if (!vistos.has(g)) { vistos.add(g); usados(g, vistos); } } return vistos; };
+  for (const p of ["index", "tema", "entendimentos"]) {
+    const html = fs.readFileSync(`site/${p}.html`, "utf8"), raiz = /<script type="module" src="([^"]+)"/.exec(html)[1];
+    assert.deepEqual([...html.matchAll(/rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]).sort(), [...usados(raiz)].sort(), p);
+  }
 });
