@@ -1,5 +1,6 @@
 import { destaques, numeroDoProcesso } from "./nucleo/busca.js";
 import { buscador } from "./base.js";
+import { fonteWeb } from "./fonte_web.js";
 import { CONFIG, RESULTADOS } from "./config.js";
 import { num, dataBr, esc, paginaTema, perguntaIa, tribunalDoNumero } from "./formatar.js";
 import { $, recado, barraPlacar, faixa, aceitosEm, graficoAnos, itemAcordao, atosDoAcordao, abrirIa, gradeAreas, listaTemas, listaTribunais, nomeDaEscolha, padroes, ondeProcurou, quantosAcordaos, botoesOrdem, botoesCorte, NOTA_PLACAR } from "./pecas.js";
@@ -14,7 +15,7 @@ const CAMPOS = { resultado: "Resultado", materia: "Matéria", orgao: "Órgão ju
 let estado = { q: "", t: [], filtros: {}, ordem: "relevancia" }, atual = null, mostrados = [], vez = 0, cobertura = null, temas = [], naTela = "", fecharSugestoes = () => {};
 
 const umaVez = (f) => { let p; return () => (p ??= f().catch((e) => { p = null; throw e; })); }; // baixa só quando precisa, e uma vez
-const lerJson = (n) => fetch(CONFIG.dados + n, { cache: "no-cache" }).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); });
+const lerJson = (n) => fonteWeb(CONFIG.dados).json(n, true);
 const assuntos = umaVez(() => lerJson("assuntos.json")), teses = umaVez(() => lerJson("entendimentos/teses.json").then((x) => x.teses));
 const nomeDe = (campo, v) => (campo === "resultado" ? RESULTADOS[v].nome : v);
 
@@ -276,7 +277,7 @@ window.addEventListener("popstate", (e) => {
 
 (async () => {
   estado = lerEndereco();
-  const lendoTemas = fetch(CONFIG.dados + "entendimentos/indice.json", { cache: "no-cache" }).then((r) => r.json()).then((x) => x.temas).catch(() => []);
+  const lendoTemas = lerJson("entendimentos/indice.json").then((x) => x.temas).catch(() => []);
   try {
     cobertura = await buscador.cobertura();
   } catch { aviso("<p>Não foi possível carregar a base. Confira sua conexão e recarregue a página.</p>", true); return; }
