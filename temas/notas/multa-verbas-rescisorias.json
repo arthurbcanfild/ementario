@@ -1,0 +1,390 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "TST-3b44bd1f42e35e8682f0852155fbf697": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa recorreu e ganhou. O Pleno do TST fixou uma tese que vale para todos os casos iguais: quando o contrato termina pela morte do empregado, não há a multa do art. 477 da CLT.",
+   "trecho": "É inaplicável a multa prevista no artigo 477, § 8º, da CLT no caso de extinção do contrato de trabalho em decorrência do falecimento do empregado"
+  },
+  "TST-4c79e74aa2227c800abf3f8b73872744": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou. O Pleno do TST fixou uma tese que vale para todos os casos iguais: em contrato encerrado já na vigência da reforma trabalhista, atrasar a entrega dos documentos da rescisão gera a multa, mesmo com o dinheiro pago no prazo de dez dias.",
+   "trecho": "em até dez dias do término do contrato, ainda que as verbas rescisórias sejam pagas no referido prazo"
+  },
+  "TST-ebbffcd34a357f1a634f12ac59cc5e17": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa recorreu e ganhou. O Pleno do TST fixou uma tese que vale para todos os casos iguais: se a empresa contestou na defesa que a pessoa era empregada e o vínculo só foi reconhecido na Justiça, não há a multa do art. 467 da CLT.",
+   "trecho": "É indevida a multa do art. 467 da CLT no caso de reconhecimento em juízo de vínculo de emprego, quando impugnada em defesa a natureza da relação jurídica"
+  },
+  "TST-24b4f055658367956af35843626d0584": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou. O Pleno do TST fixou uma tese que vale para todos os casos iguais: empresa em recuperação judicial paga as multas dos arts. 467 e 477 da CLT. A dispensa das multas vale só para a empresa falida.",
+   "trecho": "A recuperação judicial, diversamente do que ocorre na falência, não exime a empresa do pagamento das multas previstas nos artigos 467 e 477, § 8º, da CLT"
+  },
+  "TST-7cc43fb8b5ce11815509a458b8297665": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O caso veio de um recurso do Ministério Público do Trabalho. A SDI-1 mudou a posição do tribunal, por causa do Tema 1046 do STF: se um acordo coletivo parcelou o acerto da rescisão, não há a multa do art. 477. Prazo e forma de pagar podem ser negociados; o valor, não.",
+   "trecho": "Tendo as partes firmado acordo coletivo estabelecendo regras sobre a forma e prazo de quitação das verbas rescisórias , não há falar em incidência da multa"
+  },
+  "TST-af57bcdf48738c098ea934c93e0c7bf6": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou. O Pleno do TST fixou uma tese que vale para todos os casos iguais: a multa do art. 477 é calculada sobre todas as parcelas de natureza salarial, e não só sobre o salário-base.",
+   "trecho": "A multa prevista no art. 477, § 8º, da CLT incide sobre todas as parcelas de natureza salarial, não se limitando ao salário-base"
+  },
+  "TST-d304380c431c68234a77ad26e52a3175": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O Pleno do TST fixou uma tese que vale para todos os casos iguais: quando a Justiça reconhece a rescisão indireta (saída por falta grave da empresa), a multa do art. 477 é devida.",
+   "trecho": "Reconhecida em juízo a rescisão indireta do contrato de trabalho é devida a multa prevista no artigo 477, § 8º, da CLT"
+  },
+  "TST-584d87259c5014e3b194d06561299800": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O trabalhador ganhou uma multa e perdeu a outra. O vínculo de emprego só foi reconhecido na Justiça. Por isso a turma negou a multa do art. 467, porque havia discussão sobre as verbas, mas aplicou a do art. 477, com base na Súmula 462.",
+   "trecho": "a discussão em juízo sobre a existência do vínculo empregatício torna controvertidas as verbas rescisórias"
+  },
+  "TST-68d7ab4044f8bceee3922e997cec8343": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa recorreu e conseguiu tirar a multa. A Justiça tinha reconhecido depois diferenças de salário, que aumentaram o valor da rescisão. Para a turma, isso não gera a multa do art. 477.",
+   "trecho": "É indevida a multa do art. 477, § 8º, da CLT pelo reconhecimento, em juízo, de diferenças de parcelas salariais com reflexos que geram diferenças de verbas rescisórias"
+  },
+  "TST-7c494f98c0766c261043d65a9fc3b615": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A trabalhadora ganhou. O dinheiro foi pago no prazo, mas os documentos da saída atrasaram. Como o contrato terminou em 08/7/2022, depois da reforma trabalhista, a turma aplicou a multa do art. 477. Antes da reforma, só o atraso no pagamento gerava multa.",
+   "trecho": "Caso descumprido o prazo assinalado em lei para a entrega dos documentos a que aludem o mencionado dispositivo legal, deve ser aplicada a multa"
+  },
+  "TST-b0ea8551cec6d4fd76466fd04228617c": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Um banco recorreu e conseguiu tirar a multa. O acerto foi pago no prazo, mas com valor menor, porque a Justiça reconheceu depois diferenças de salário. Para a turma, a lei só prevê multa quando não há pagamento no prazo.",
+   "trecho": "não havendo previsão legal para a aplicação da penalidade no caso em que são constatadas diferenças no pagamento efetuado tempestivamente"
+  },
+  "TST-b187c147aa5d8c8a7fa0240173b5a03": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou. A justa causa foi derrubada na Justiça, e a turma aplicou a multa do art. 477. A única exceção é o atraso causado pelo próprio empregado, o que não havia no caso.",
+   "trecho": "sendo inaplicável somente quando comprovado que o atraso decorreu de culpa do empregado, única exceção contida no referido dispositivo"
+  },
+  "TST-bbd03763ac2304826e79ef5f13fd1fbe": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A trabalhadora ganhou. O tribunal regional tinha negado a multa, mas a turma decidiu que derrubar a justa causa na Justiça não impede a multa do art. 477.",
+   "trecho": "a reversão da justa causa judicialmente não impede a incidência da multa disposta no referido dispositivo consolidado"
+  },
+  "TST-7d876e49e39cf1a613b04328930521ff": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e perdeu. Ela combinou com o trabalhador pagar o acerto em parcelas, mas só pagou a primeira no prazo. A turma manteve as duas multas: a prevista no acordo e a do art. 477.",
+   "trecho": "a incidência da multa estipulada pelas partes no acordo extrajudicial, ou seja, por vontade própria, não exclui a incidência da multa decorrente dos §§ 6º e 8º do art. 477 da CLT"
+  },
+  "TST-9f77c9a1c7a8c7fcae1d6693c3bf76c0": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou as duas multas pelo atraso no acerto: a do art. 477 da CLT e a prevista na norma coletiva da categoria. Para a turma, cobrar as duas não é punir duas vezes pelo mesmo motivo.",
+   "trecho": "não configura bis in idem a aplicação cumulativa de multa convencional, imposta para o caso de atraso no pagamento das verbas rescisórias, com a multa prevista no artigo 477"
+  },
+  "TST-854fe52729be2d6472bb4dc4ec34b89c": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou. A multa do art. 467 também é calculada sobre a multa de 40% do FGTS, porque essa parcela é verba da rescisão. O FGTS mensal, em si, não é.",
+   "trecho": "o atraso no pagamento da multa de 40% do FGTS atrai a incidência do disposto no artigo 467 da CLT, em razão da natureza rescisória da aludida parcela"
+  },
+  "TST-d9033b361321a58c4f22388865b2bab4": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa recorreu e ganhou. O contrato terminou pela morte do empregado. Para a turma, a lei não prevê a multa do art. 477 nesse caso, que é de força maior.",
+   "trecho": "por não haver previsão de aplicação da multa do artigo 477, § 8º, da CLT em caso de falecimento do empregado"
+  },
+  "TST-833e1dc37974da6f23ecb8cc34444832": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou. A empresa atrasou o pagamento da multa de 40% do FGTS. Como essa parcela é verba da rescisão, o atraso gera a multa do art. 477.",
+   "trecho": "a indenização de 40% sobre o FGTS tem natureza de verba rescisória. Logo, o atraso de seu pagamento enseja o pagamento da multa prevista no art. 477, §8º, da CLT"
+  },
+  "TST-e7e2066aeed5ddddb3389e8ea66e68f0": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa recorreu e tirou a multa do art. 467. Essa multa só pune quem não paga, na data em que comparece à Justiça, a parte que ninguém discute. Como se discutia a rescisão indireta, as verbas também estavam em discussão.",
+   "trecho": "havendo discussão judicial sobre a modalidade de rescisão e, por consequência, das verbas rescisórias devidas, não há como ser aplicada essa multa"
+  },
+  "TST-c69f09ade8f4961e6dcabba00d202f01": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou. A justa causa foi derrubada na Justiça, e a turma decidiu que isso não livra a empresa da multa do art. 477. Só o atraso causado pelo empregado afasta a multa.",
+   "trecho": "a reversão da justa causa em juízo, não tem o condão de afastar a incidência da aludida multa"
+  },
+  "TST-b54965cad2fcfc52b0cbed41aca3ec90": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O recurso contra a multa não foi aceito. Para a turma, a multa do art. 477 é devida quando a Justiça derruba a justa causa.",
+   "trecho": "A multa prevista no artigo 477, § 8º, da CLT é devida na hipótese de reversão da justa causa em juízo"
+  },
+  "TST-d3cb21050f75fba73f792c9dd3d91e8": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. O acerto foi pago no prazo, e só a homologação no sindicato demorou. Para a turma, a multa do art. 477 pune o atraso no pagamento, não a demora na homologação.",
+   "trecho": "não incidindo, porém, quando da demora na homologação da rescisão pelo sindicato da categoria"
+  },
+  "TST-58e48560a2e850048fca53c505c8ab1f": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e perdeu com base no Tema 127. O pagamento foi feito no prazo, mas os documentos da saída atrasaram, e a multa do art. 477 foi mantida.",
+   "trecho": "A decisão recorrida está em sintonia com o precedente de observância obrigatória fixado nesta Corte e a parte não demonstra distinção capaz de afastá-lo"
+  },
+  "TST-4eb047481ca9e2e30c6fd05752a6cdc": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa, em recuperação judicial, recorreu e perdeu nas multas dos arts. 467 e 477. Ela parcelou o acerto da rescisão e nem cumpriu o combinado. Para a turma, o pagamento deve ser à vista e completo, e parcelar gera a multa.",
+   "trecho": "o pagamento das verbas rescisórias deve ser efetuado à vista, de forma integral, consoante o disposto no § 6º do artigo 477 da CLT, estando o pagamento parcelado sujeito à incidência da multa"
+  },
+  "TST-629c7a5e89fd64c1c0ec56a5c459279a": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e perdeu. Estar em recuperação judicial não livra das multas dos arts. 467 e 477, porque ela continua podendo dispor dos seus bens.",
+   "trecho": "as empresas em recuperação judicial devem arcar com a multa prevista no artigo 467 da CLT"
+  },
+  "TST-d565a91a28dbdbf59d471ff3eb2fffa4": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. O acerto foi pago no prazo, e a Justiça só depois reconheceu diferenças. Para a turma, a multa do art. 477 depende de atraso no pagamento, o que não houve.",
+   "trecho": "o reconhecimento em juízo de diferenças de verbas rescisórias não enseja a imposição da multa do art. 477, § 8.º, da CLT, mas tão somente o atraso no pagamento"
+  },
+  "TST-53cebf72a4dd7f5423438a77886a0935": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e perdeu. A dispensa foi em 21/01/2019, já com a reforma trabalhista em vigor. O dinheiro saiu no prazo, mas os documentos atrasaram, e por isso a multa do art. 477 foi mantida.",
+   "trecho": "também a inobservância do prazo de 10 (dez) dias para a entrega ao empregado de documentos que comprovem a comunicação da extinção contratual aos órgãos competentes"
+  },
+  "TST-2643c826a002ac3345bce6ccac626da": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O recurso contra a multa não foi aceito. Nas rescisões feitas depois da reforma trabalhista, entregar com atraso as guias do FGTS ou do seguro-desemprego gera a multa do art. 477.",
+   "trecho": "a entrega extemporânea das guias para recebimento do FGTS e/ou do seguro desemprego ensejam o pagamento da multa prevista no § 8º do mesmo artigo"
+  },
+  "TST-ab252451c7eed873b3d84231cb5fa38b": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e perdeu neste ponto. Ela pagou as outras verbas no prazo, mas atrasou a multa de 40% do FGTS. Para a turma, isso basta para a multa do art. 477.",
+   "trecho": "quando há atraso no pagamento da multa de 40% (quarenta por cento) do FGTS, ainda que as demais verbas rescisórias sejam pagas dentro do prazo legal"
+  },
+  "TST-d44d27c2f78e1d150fedb94e77dea29d": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e perdeu. O contrato acabou em 21/07/2022 e o pagamento saiu no prazo, mas o termo de rescisão só foi entregue em 02/08/2022. A turma manteve a multa do art. 477, pela regra que veio com a reforma trabalhista.",
+   "trecho": "a reforma trabalhista incluiu a entrega de documentos rescisórios como obrigação a ser cumprida no prazo estabelecido no referido dispositivo legal, sob pena de pagamento de multa"
+  },
+  "TST-fcb3eed7c49bda73992fdd6affe8e4e5": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. A rescisão foi antes da reforma trabalhista. Pela lei daquela época, atraso na homologação ou diferenças reconhecidas depois na Justiça não geravam a multa do art. 477.",
+   "trecho": "o mero atraso na homologação da rescisão contratual ou eventuais diferenças de verbas rescisórias reconhecidas em juízo não ensejam a incidência da multa prevista no artigo 477 da CLT"
+  },
+  "TST-3bb74b8b2f4604d6ae58d40c7ea91277": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A trabalhadora pediu a multa do art. 477, mas o recurso não foi analisado por uma regra dos processos de valor menor (rito sumaríssimo), que exige ofensa à Constituição ou a súmula. A turma não disse se a multa era devida.",
+   "trecho": "a indicação de ofensa ao artigo 477, §8º, da CLT e a existência de divergência jurisprudencial não impulsionam a análise do recurso"
+  },
+  "TST-9bdac360f9e0d0652aad7974b7ffd99c": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O recurso contra a multa não foi aceito. A decisão anterior seguia o que o TST já decide: derrubar a justa causa na Justiça não afasta a multa do art. 477.",
+   "trecho": "a reversão da demissão por justa causa em juízo não afasta a incidência da multa prevista no § 8º do artigo 477 consolidado"
+  },
+  "TST-5779a33f6b026d769ed8bf7879edcbdf": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa, já falida, recorreu e perdeu. O trabalhador foi dispensado antes de a falência ser decretada. Para a turma, nesse caso as multas dos arts. 467 e 477 são devidas, porque na data do acerto ainda não havia falência.",
+   "trecho": "no momento em que eram devidas as multas, ainda não havia decretação da falência da reclamada"
+  },
+  "TST-6744c6e3223358f54e2842d5376de8ef": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Um órgão público conseguiu tirar a multa do art. 467 da cobrança. O motivo foi só este: a sentença já definitiva tinha excluído essa multa, e isso não pode mudar na fase de cobrança.",
+   "trecho": "a teor do assentado no título executivo, não há cogitar condenação do agravante à multa prevista no artigo 467 da CLT"
+  },
+  "TST-894826fe4683636b51411a7a9d344753": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu neste ponto. O acerto foi pago no prazo, e só a homologação e as guias da rescisão atrasaram. A turma aplicou o Tema 186: o atraso na homologação, sozinho, não gera a multa do art. 477.",
+   "trecho": "O atraso na homologação da rescisão contratual, quando o pagamento das verbas rescisórias é efetuado dentro do prazo legal, não enseja, por si só, a incidência da multa"
+  },
+  "TST-36b298a7c931d68ddfd9eacc64fb6105": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa, em recuperação judicial, recorreu e perdeu. Não havia prova de pagamento no prazo nem discussão séria sobre as verbas. As multas dos arts. 467 e 477 foram mantidas com base no Tema 139.",
+   "trecho": "a isenção do pagamento das referidas multas é privilégio exclusivo da massa falida"
+  },
+  "TST-924cb84f6ba1bf7ae20e412f848b77e7": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O recurso sobre as multas dos arts. 467 e 477 não foi analisado, porque a parte usou o tipo errado de recurso. A decisão anterior se baseava no Tema 139, sobre empresa em recuperação judicial.",
+   "trecho": "DECISÃO FUNDAMENTADA EM PRECEDENTE VINCULANTE DO TST - AGRAVO DE INSTRUMENTO INCABÍVEL"
+  },
+  "TST-83894972696390effc4ad3d91cf28b75": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa, em recuperação judicial, recorreu e perdeu. Havia verbas da rescisão que ninguém discutia, e ela não as pagou até a primeira audiência. Por isso deve a multa do art. 467.",
+   "trecho": "Havendo parcelas rescisórias estritamente incontroversas, ausente o seu pagamento por ocasião da primeira audiência, resta plenamente configurado o suporte fático"
+  },
+  "TST-d69c025e1ba31807a7e9fbefbcd9b61c": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa recorreu e tirou as multas dos arts. 467 e 477. Um acordo aprovado pela Justiça em outro processo tinha parcelado o acerto da rescisão. A turma decidiu que ele vale até ser anulado pela via própria.",
+   "trecho": "No caso, soma-se haver acordo homologado em que se pactuou o pagamento parcelado das verbas rescisórias"
+  },
+  "TST-bff1d4e1d93f0148ba3f58cb24234da6": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e perdeu. A defesa dela era genérica e não provava o pagamento das verbas da rescisão. Isso não cria a discussão necessária para afastar a multa do art. 467.",
+   "trecho": "a contestação genérica apresentada pelo reclamado sem a devida comprovação de pagamento das verbas rescisórias não é apta há gerar controvérsia necessária para afastar a multa"
+  },
+  "TST-9e76379e3d322606e7ac8adc8686cd37": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu contra as multas dos arts. 467 e 477 e perdeu. A turma aplicou o Tema 139: estar em recuperação judicial não livra dessas multas.",
+   "trecho": "estando a decisão recorrida em consonância com o entendimento pacífico desta Corte Superior, incidem os óbices do artigo 896, § 7º, da CLT"
+  },
+  "TST-9d53bcae50088ea62f900b5bb08a6531": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa recorreu sobre vários assuntos, entre eles a multa por atraso no acerto, mas não rebateu os motivos da decisão anterior. O recurso não foi analisado, e ela ainda levou uma multa por isso.",
+   "trecho": "sem se insurgir contra os fundamentos específicos da decisão agravada"
+  },
+  "TST-6f985fde25611e96391151a069a04121": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e perdeu. Ela não provou a falta grave do empregado, e a justa causa foi derrubada na Justiça. Com isso, a multa do art. 477 é devida.",
+   "trecho": "Havendo a reversão da justa causa em Juízo, o reclamante faz jus ao pagamento da multa prevista no artigo 477, § 8º, da CLT"
+  },
+  "TST-932c568a216955cc6dc4fb8de78746ed": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O Pleno só abriu a discussão, sem decidir: se o patrão que não paga o acerto do empregado doméstico deve a multa do art. 477. Reconheceu que as turmas do TST ainda não têm posição consolidada.",
+   "trecho": "Na hipótese de inadimplemento das obrigações rescisórias pelo empregador doméstico, é devida a multa do artigo 477, §8º, da CLT"
+  },
+  "TST-f424afacd38b75979f8b90ca111180c8": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os patrões recorreram e perderam. O vínculo de um empregado doméstico foi reconhecido na Justiça e terminou em 18/07/2019. Para a turma, depois da Lei Complementar 150/2015, a multa do art. 477 também vale para o doméstico.",
+   "trecho": "as disposições do artigo 477, §§ 6º e 8º, da CLT passaram a ser aplicáveis aos empregados domésticos"
+  }
+ },
+ "resumo": {
+  "frase": "Quando não paga o acerto em até dez dias do fim do contrato ou, nos contratos encerrados desde 11/11/2017, atrasa a entrega dos documentos da rescisão. Não há multa, por exemplo, se o empregado morreu ou se o pagamento saiu no prazo e a Justiça só depois reconheceu diferenças.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Prazo para pagar e entregar documentos",
+    "texto": "A lei dá dez dias, contados do fim do contrato, para pagar o acerto e entregar os documentos que comprovam o aviso da saída aos órgãos públicos [TST-d44d27c2f78e1d150fedb94e77dea29d]. Nos contratos encerrados desde 11/11/2017, início da reforma trabalhista, atrasar só os documentos já gera a multa do art. 477 da CLT, mesmo com o dinheiro pago em dia (Tema 127); antes, só o atraso no pagamento contava [TST-4c79e74aa2227c800abf3f8b73872744] [TST-7c494f98c0766c261043d65a9fc3b615]. Isso inclui as guias do FGTS e do seguro-desemprego [TST-2643c826a002ac3345bce6ccac626da]. Já a demora só na homologação da rescisão não gera multa (Tema 186) [TST-894826fe4683636b51411a7a9d344753] [TST-d3cb21050f75fba73f792c9dd3d91e8]."
+   },
+   {
+    "titulo": "Pagou no prazo, mas pagou menos",
+    "texto": "Se a empresa pagou no prazo e a Justiça depois reconheceu diferenças, isso sozinho não gera a multa do art. 477 (Tema 164) [TST-68d7ab4044f8bceee3922e997cec8343] [TST-b0ea8551cec6d4fd76466fd04228617c]. É diferente quando uma verba da rescisão é paga com atraso: atrasar só a multa de 40% do FGTS já bastou [TST-ab252451c7eed873b3d84231cb5fa38b] [TST-833e1dc37974da6f23ecb8cc34444832]. A multa do art. 477 é calculada sobre todas as parcelas de natureza salarial, não só sobre o salário-base (Tema 142) [TST-af57bcdf48738c098ea934c93e0c7bf6]. E pode se somar à multa prevista na norma coletiva da categoria [TST-9f77c9a1c7a8c7fcae1d6693c3bf76c0]."
+   },
+   {
+    "titulo": "Quando a saída foi discutida na Justiça",
+    "texto": "A multa do art. 477 também é devida quando a Justiça derruba a justa causa (Tema 71) [TST-6f985fde25611e96391151a069a04121] ou reconhece a rescisão indireta, a saída por falta grave da empresa (Tema 52) [TST-d304380c431c68234a77ad26e52a3175]. Vale também quando o vínculo de emprego só é reconhecido na Justiça (Tema 168 e Súmula 462) [TST-584d87259c5014e3b194d06561299800]. A empresa se livra se ficar provado que o próprio empregado causou o atraso [TST-b187c147aa5d8c8a7fa0240173b5a03]."
+   },
+   {
+    "titulo": "A outra multa: art. 467",
+    "texto": "Essa pune a empresa que não paga, até a primeira audiência, a parte da rescisão que ninguém discute [TST-83894972696390effc4ad3d91cf28b75]. Por isso ela não cabe quando a defesa contesta o próprio vínculo de emprego (Tema 120) [TST-ebbffcd34a357f1a634f12ac59cc5e17]. A Sétima Turma também a afastou em um caso em que se discutia a rescisão indireta [TST-e7e2066aeed5ddddb3389e8ea66e68f0]. Mas defesa genérica, sem prova de pagamento, não afasta a multa [TST-bff1d4e1d93f0148ba3f58cb24234da6], e a multa de 40% do FGTS entra no cálculo [TST-854fe52729be2d6472bb4dc4ec34b89c]."
+   },
+   {
+    "titulo": "Empresa em crise, morte e doméstico",
+    "texto": "Empresa em recuperação judicial paga as duas multas (Tema 139) [TST-24b4f055658367956af35843626d0584] [TST-9e76379e3d322606e7ac8adc8686cd37]. Empresa falida não paga (Súmula 388), a não ser que a dispensa tenha ocorrido antes de a falência ser decretada [TST-5779a33f6b026d769ed8bf7879edcbdf]. Se o contrato acabou pela morte do empregado, não há a multa do art. 477 (Tema 238) [TST-3b44bd1f42e35e8682f0852155fbf697]. Para o empregado doméstico, a Sexta Turma já aplicou essa multa [TST-f424afacd38b75979f8b90ca111180c8], mas o Pleno ainda vai decidir a questão (Tema 297) [TST-932c568a216955cc6dc4fb8de78746ed]."
+   },
+   {
+    "titulo": "Acerto parcelado",
+    "texto": "Se um acordo coletivo com o sindicato previu o parcelamento, não há a multa do art. 477. A SDI-1, que uniformiza as turmas, mudou a posição anterior do TST nesse ponto, seguindo o Tema 1046 do STF [TST-7cc43fb8b5ce11815509a458b8297665]. A Oitava Turma também afastou as multas quando o parcelamento estava em acordo aprovado pela Justiça [TST-d69c025e1ba31807a7e9fbefbcd9b61c]. Mas parcelar e não cumprir não protege a empresa: a multa foi mantida pela Terceira Turma [TST-4eb047481ca9e2e30c6fd05752a6cdc] e pela Oitava, que ainda a somou à multa do acordo particular [TST-7d876e49e39cf1a613b04328930521ff]."
+   }
+  ],
+  "favor": [
+   "TST-4c79e74aa2227c800abf3f8b73872744",
+   "TST-24b4f055658367956af35843626d0584",
+   "TST-d304380c431c68234a77ad26e52a3175",
+   "TST-6f985fde25611e96391151a069a04121",
+   "TST-ab252451c7eed873b3d84231cb5fa38b",
+   "TST-bff1d4e1d93f0148ba3f58cb24234da6"
+  ],
+  "contra": [
+   "TST-3b44bd1f42e35e8682f0852155fbf697",
+   "TST-ebbffcd34a357f1a634f12ac59cc5e17",
+   "TST-7cc43fb8b5ce11815509a458b8297665",
+   "TST-b0ea8551cec6d4fd76466fd04228617c",
+   "TST-e7e2066aeed5ddddb3389e8ea66e68f0",
+   "TST-894826fe4683636b51411a7a9d344753"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-12-15",
+  "tribunais": {
+   "TST": {
+    "total": 1293,
+    "placar": {
+     "aceitou": 211,
+     "em_parte": 7,
+     "negou": 743,
+     "nao_conheceu": 327,
+     "nao_identificado": 2,
+     "outro": 3
+    }
+   }
+  },
+  "internos": {
+   "TST": {
+    "total": 1774,
+    "placar": {
+     "nao_conheceu": 375,
+     "negou": 1378,
+     "aceitou": 20,
+     "em_parte": 1
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 52 do TST (recurso repetitivo)": "com tese",
+   "Tema 71 do TST (recurso repetitivo)": "com tese",
+   "Tema 120 do TST (recurso repetitivo)": "com tese",
+   "Tema 127 do TST (recurso repetitivo)": "com tese",
+   "Tema 139 do TST (recurso repetitivo)": "com tese",
+   "Tema 142 do TST (recurso repetitivo)": "com tese",
+   "Tema 164 do TST (recurso repetitivo)": "com tese",
+   "Tema 168 do TST (recurso repetitivo)": "com tese",
+   "Tema 186 do TST (recurso repetitivo)": "com tese",
+   "Tema 238 do TST (recurso repetitivo)": "com tese",
+   "Tema 297 do TST (recurso repetitivo)": "sem tese",
+   "Súmula 462 do TST": "com tese",
+   "Súmula 388 do TST": "com tese",
+   "Súmula 69 do TST": "com tese",
+   "OJ 238 da SDI-1 do TST": "com tese",
+   "OJ 162 da SDI-1 do TST": "com tese",
+   "OJ 201 da SDI-1 do TST": "cancelada",
+   "OJ 314 da SDI-1 do TST": "cancelada",
+   "OJ 351 da SDI-1 do TST": "cancelada",
+   "OJ 16 da SDC do TST": "cancelada",
+   "Súmula 6 do TST": "com item cancelado",
+   "Súmula 41 do TST": "cancelada",
+   "Súmula 330 do TST": "com tese",
+   "Súmula 331 do TST": "com item cancelado",
+   "Súmula 372 do TST": "com item cancelado",
+   "Tema 23 do TST (recurso repetitivo)": "com tese",
+   "Tema 35 do TST (recurso repetitivo)": "sem tese",
+   "Tema 39 do TST (recurso repetitivo)": "com tese",
+   "Tema 63 do TST (recurso repetitivo)": "com tese",
+   "Tema 170 do TST (recurso repetitivo)": "com tese",
+   "Tema 172 do TST (recurso repetitivo)": "com tese",
+   "Tema 194 do TST (recurso repetitivo)": "com tese",
+   "Tema 214 do TST (recurso repetitivo)": "com tese",
+   "Tema 314 do TST (recurso repetitivo)": "sem tese"
+  }
+ }
+}

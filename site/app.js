@@ -78,7 +78,7 @@ function desenharAvisos(r) {
   else if (!r.total) p.push("Nenhum acórdão encontrado. Tente menos palavras ou outra forma de dizer o mesmo assunto.");
   if (r.semTermo.length && !numero) p.push(`${r.total ? "A pesquisa seguiu sem" : "Não está na base:"} ${r.semTermo.map((x) => `<b>${esc(x)}</b>`).join(", ")}${r.total ? ", que não está na base" : ""}.`);
   if (r.ampliada && r.total) p.push("Nenhum acórdão tinha todas as palavras. Estes têm a maior parte delas.");
-  const trabalho = tst && !estado.t.includes("TST") && !numero && assuntoDeTrabalho(estado.q);
+  const trabalho = tst && !estado.t.includes("TST") && !numero && (assuntoDeTrabalho(estado.q) || temaDaPesquisa(estado.q, temas)?.area === "Trabalhista");
   if (trabalho) p.push(`Assunto de trabalho? Quem mais julga é o TST. <button class="ler" type="button" data-incluir="TST">Incluir o TST</button>`);
   aviso(p.map((x) => `<p>${x}</p>`).join("") + (r.total || trabalho || numero || !r.consulta.grupos.length ? "" : ondeProcurou(ts, estado.t)));
   if (r.semTermo.length && !numero) sugerirEscrita(r.semTermo, vez);
@@ -172,10 +172,12 @@ for (const d of document.querySelectorAll("dialog")) d.addEventListener("click",
 
 // ---------- IA da própria pessoa
 $("ia").onclick = async () => {
+  const b = $("ia"), nome = b.textContent; b.disabled = true; b.textContent = "Preparando…";
   try {
     const docs = await atual.pagina(0, NA_IA), f = [estado.t.join(", "), ...Object.entries(estado.filtros).map(([k, v]) => (k === "de" ? `desde ${dataBr(v)}` : k === "ate" ? `até ${dataBr(v)}` : [v].flat().map((x) => nomeDe(k, x)).join(", ")))].filter(Boolean).join("; ");
     abrirIa(perguntaIa(estado.q, f, docs, atual.total, atual.placar), `O texto pronto leva os ${docs.length} acórdãos mais relevantes e uma pergunta que pede decisões a favor e contra e proíbe citar julgado fora da lista.`);
   } catch { recado("Não carregou os acórdãos. Tente de novo."); }
+  finally { b.disabled = false; b.textContent = nome; }
 };
 
 // ---------- início

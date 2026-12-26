@@ -1,0 +1,365 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "TST-5ba4680573fdb4f9ef5bbd2dd2ef75fb": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa de telefonia ganhou. O tribunal afastou o vínculo de emprego com ela no serviço de call center, porque qualquer atividade pode ser terceirizada. A ementa não diz como ficou a responsabilidade dela pela dívida neste caso.",
+   "trecho": "Esse entendimento diverge da jurisprudência atual, notória e de caráter vinculante do Supremo Tribunal Federal acerca da matéria"
+  },
+  "TST-17bfc0f6745ec052708cd70cc6c35607": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou. O serviço era contínuo e não ligado a uma obra certa, então a contratante não era simples dona da obra. É terceirização comum, e ela responde se a empregadora não pagar.",
+   "trecho": "afasta a possibilidade de se reconhecer contrato de empreitada, diante da finalidade de entregar obra certa ou serviço determinado"
+  },
+  "TST-1619bd3f2a35834b99450ab3fbec847c": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. A terceirização é legal e não cria emprego direto com a contratante. Em tese, ela ainda responde se a prestadora não pagar, mas aqui os pedidos dependiam do vínculo direto, e a ação foi julgada improcedente.",
+   "trecho": "a empresa tomadora figura apenas como responsável subsidiária"
+  },
+  "TST-353cbe4bbe94eb80d61823ea80d2fe93": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa ganhou em parte. Terceirizar a atividade principal é legal e não cria emprego direto com a contratante. A prestadora é a devedora principal, e a contratante responde se ela não pagar.",
+   "trecho": "responde pela condenação na qualidade de devedora principal, enquanto a empresa tomadora figura apenas como responsável subsidiária"
+  },
+  "TST-74936b52819d7a1699049252a4823c2": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa ganhou. A SDI-1 afastou o vínculo de emprego com o banco que contratou o serviço, porque qualquer atividade pode ser terceirizada. A ementa não diz como ficou a responsabilidade do banco pela dívida neste caso.",
+   "trecho": "É lícita a terceirização de toda e qualquer atividade, meio ou fim, não se configurando relação de emprego entre a contratante e o empregado da contratada"
+  },
+  "TST-d9679afacbb7d609e46e911b84f39708": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa ganhou em parte. A SDI-1 voltou atrás para seguir o STF: a terceirização é legal e quem emprega é a prestadora. Ela é a devedora principal, e a contratante responde se ela não pagar.",
+   "trecho": "A empresa prestadora é a real empregadora e, por isso, responde pela condenação na qualidade de devedora principal"
+  },
+  "TST-50b4709687d3e740346c6e2a23a218d3": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa ganhou em parte. A SDI-1 tirou da condenação o que vinha do emprego direto com a contratante. A prestadora responde como devedora principal, e a contratante fica como responsável se ela não pagar.",
+   "trecho": "A empresa prestadora é a real empregadora e, por isso, responde pela condenação na qualidade de devedora principal"
+  },
+  "TST-170479d740b8bc64c4c4569b4d42ddad": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa contratante ganhou e saiu da condenação. Ela contratou serviço de frete, que é negócio comercial entre empresas, e não terceirização.",
+   "trecho": "a contratação de serviços de frete, evidenciando a existência de relação comercial entre as reclamadas"
+  },
+  "TST-92b246798ddaa2b5ccadae98579d74ca": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa contratante ganhou. O contrato era de transporte de cargas, de natureza comercial, sem sinal de fraude. Por isso ela não responde pelas dívidas da transportadora com o trabalhador.",
+   "trecho": "Não se evidenciando nos autos indícios de fraude que viesse a macular a relação estabelecida entre as reclamadas, não há como reconhecer a responsabilidade subsidiária"
+  },
+  "TST-c5180e9b0e3ea6dbacf329bfcf5ed304": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa ganhou. O call center terceirizado é legal, então não há emprego direto com a contratante nem direito aos benefícios dos bancários. A ementa não diz como ficou a responsabilidade da contratante pela dívida neste caso.",
+   "trecho": "não há como reputar ilícita a terceirização, razão pela qual é inviável deferir os benefícios e demais parcelas afetas à categoria dos bancários"
+  },
+  "TST-2a48af974bf42aacc91af552435edbdb": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa ganhou. A terceirização do call center foi considerada legal, e o trabalhador ficou sem os benefícios da categoria dos bancários. A ementa não diz como ficou a responsabilidade da contratante pela dívida neste caso.",
+   "trecho": "não há como reputar ilícita a terceirização, razão pela qual é inviável deferir os benefícios e demais parcelas afetas à categoria dos bancários"
+  },
+  "TST-62ad6e7db64f9cb18ef622417f32079c": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa contratante ganhou. O TST já fixou, no Tema 59, que contratar transporte de mercadorias é negócio comercial, e não terceirização. Por isso ela não responde pelas dívidas da transportadora.",
+   "trecho": "não enseja a responsabilização subsidiária das empresas tomadoras de serviços"
+  },
+  "TST-7069fe9a49faa33c94e61d451a46416a": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa compradora ganhou. No contrato de facção, ela compra o produto pronto. Só responderia se mandasse na produção e tivesse exclusividade, e aqui a fabricante também vendia para outras empresas.",
+   "trecho": "não restou comprovada a exclusividade, visto que a 1.ª reclamada também fornecia produtos para outras empresas"
+  },
+  "TST-b4afbc567459f31a18601d864551ad0e": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa contratante ganhou. O contrato era de transporte de madeira, de natureza comercial. O tribunal regional via terceirização, porque o transporte fazia parte da cadeia de produção dela, mas a turma não aceitou.",
+   "trecho": "o contrato de transporte de cargas possui natureza eminentemente comercial , e não de prestação de serviços"
+  },
+  "TST-113a02e7c66a82bc293ae56e47c4571a": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A loja que comprava produtos prontos (contrato de facção) ganhou. Ela não mandava na produção nem tinha exclusividade, já que a fabricante também vendia para outra loja. Por isso, não responde pela dívida com a trabalhadora.",
+   "trecho": "configurado o contrato de facção, não há falar-se em responsabilidade subsidiária atribuída ao adquirente"
+  },
+  "TST-197b20b1ac359cb633ee08774ab49883": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa tinha sido multada pela fiscalização do trabalho por terceirizar a atividade principal. O tribunal anulou a autuação, porque essa terceirização é legal. O caso não trata de dívida com trabalhador.",
+   "trecho": "o fundamento para a lavratura do auto de infração não mais subsiste no ordenamento jurídico, o que suscita a invalidade do ato"
+  },
+  "TST-3aecba72429cecc12095b83643711259": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa ganhou em parte. A turma mudou sua decisão para seguir o STF: não há emprego direto com a contratante. A prestadora é a devedora principal, e a contratante responde se ela não pagar.",
+   "trecho": "responde pela condenação na qualidade de devedora principal, enquanto a empresa tomadora figura apenas como responsável subsidiária"
+  },
+  "TST-72da07212cfb07dfe3583805cf7a3eb4": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A loja contratante ganhou. O contrato era de transporte de mercadorias, que é comercial, e não havia sinal de fraude. Ela não responde pelas dívidas da transportadora com o trabalhador.",
+   "trecho": "a segunda reclamada firmou contrato comercial de transporte de mercadorias com a primeira reclamada"
+  },
+  "TST-9b3a99a1c545fe0045ce8701360fff3b": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O banco ganhou. Fazer tarefas da atividade principal dele não torna a terceirização ilegal, e não havia prova de fraude, com ordens diretas do banco à empregada. A ementa não diz como ficou a responsabilidade dele pela dívida.",
+   "trecho": "não há elementos fáticos no acórdão regional que permitam concluir configurada fraude na contratação, ante a existência de subordinação direta da empregada ao banco"
+  },
+  "TST-aae872004237acb63285e16257628fcf": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa ganhou. Mesmo quando a prestadora e a contratante são do mesmo grupo, a terceirização é legal e não dá ao terceirizado o salário e os benefícios dos empregados da contratante.",
+   "trecho": "a existência de grupo econômico entre as reclamadas não é óbice para aplicação do entendimento vinculante firmado pelo STF"
+  },
+  "TST-38729b0b69f1f8c3ab65c8a3d0dfb2a": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa contratante perdeu. O recurso dela não passou pelo filtro do TST, e ficou valendo a decisão que a fez responder pela dívida com base na Súmula 331, item IV.",
+   "trecho": "o Regional manteve a sentença pelos próprios fundamentos, reconhecendo a responsabilidade subsidiária da ora recorrente"
+  },
+  "TST-233540bc6012cf973a180fab1a1f5df2": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. A contratante era dona da obra e não era construtora nem incorporadora. Nesse caso, ela não responde pelas dívidas da empreiteira.",
+   "trecho": "salvo sendo o dono da obra construtora ou incorporadora, o que não é o caso dos autos"
+  },
+  "TST-a25f4f845e14a137e75420f631c62b62": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa contratante perdeu. Se a terceirizada não paga, quem contratou responde, mesmo que a terceirização seja legal. É preciso que tenha participado do processo e conste da decisão.",
+   "trecho": "o fato de haver terceirização, mesmo que lícita, por si só, já autoriza a responsabilização subsidiária do tomador de serviços"
+  },
+  "TST-1612d1234ed50e2c25b59b2213782d8c": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa contratante perdeu. O recurso dela não passou pelo filtro do TST, e ficou mantida a sua responsabilidade pelas verbas da condenação, com base na Súmula 331, item IV.",
+   "trecho": "O Regional manteve a responsabilidade subsidiária do tomador de serviços, empresa privada, pelo pagamento das verbas constantes na condenação"
+  },
+  "TST-8b7432980c50c9c3d3500f80e94a0886": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A trabalhadora perdeu. Ela queria emprego com o banco e os direitos dos bancários. A terceirização foi considerada legal, e o banco ficou livre da condenação solidária, em que pagaria como devedor principal.",
+   "trecho": "absolveu os reclamados da condenação solidária ao pagamento das parcelas previstas nas normas coletivas aplicáveis à categoria dos bancários"
+  },
+  "TST-a9a0e94bcbe43ccd84bb8378ab9ae54": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A trabalhadora perdeu o pedido de responsabilidade solidária. A turma mudou sua decisão para seguir o STF: a terceirização é legal, e a contratante responde de forma subsidiária, isto é, se a prestadora não pagar.",
+   "trecho": "não há falar em terceirização ilícita ou em responsabilidade solidária da tomadora de serviços, mas em responsabilidade subsidiária pela empresa contratante"
+  },
+  "TST-ac2edda3b9d9c62ae7ea51e9c5ecce23": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. A terceirização é legal, inclusive na atividade principal. Por isso não há emprego direto com a contratante, nem responsabilidade solidária, nem os benefícios da categoria dos empregados dela.",
+   "trecho": "impossível o reconhecimento do vínculo de emprego, a responsabilidade solidária ou mesmo a concessão de direitos e benefícios normativos inerentes à categoria da tomadora de serviços"
+  },
+  "TST-7cf881d06f458a2fb65fad0b8339fcb6": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. O contrato era de facção, para fornecer produto, e a compradora não mandava na produção nem tinha exclusividade. Por isso ela não responde pelas dívidas da fabricante.",
+   "trecho": "não tendo restado configurada a ingerência administrativa, ou mesmo a exclusividade na contratação, de modo que não há elementos que indiquem que o contrato de facção foi desvirtuado"
+  },
+  "TST-20bd1d47f30747879509af9e48e60d7": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O trabalhador perdeu. A turma voltou atrás para seguir o STF: terceirizar a atividade principal é legal e não cria emprego com a contratante. A ementa não diz como ficou a responsabilidade dela pela dívida neste caso.",
+   "trecho": "Necessário adequar a decisão outrora proferida por esta Turma à jurisprudência pacificada pelo Supremo Tribunal Federal"
+  },
+  "TST-3b8b777cd7dbaf41e783a05ce2d7e124": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O trabalhador não conseguiu emprego com a contratante: só haveria vínculo com prova dos requisitos do emprego, e ela não existia. A contratante é da administração pública, e a responsabilidade dela pela dívida voltou para novo julgamento.",
+   "trecho": "não traz nenhuma evidência concreta ou prova robusta da presença dos requisitos da relação de emprego"
+  },
+  "TST-bc23738aeaa500337c3e654af8aa55c3": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A trabalhadora perdeu. A turma refez sua decisão para seguir o STF: a terceirização da atividade principal é legal e não cria emprego com a contratante. A ementa não diz como ficou a responsabilidade dela pela dívida neste caso.",
+   "trecho": "Necessário adequar a decisão outrora proferida por esta Turma à jurisprudência pacificada pelo Supremo Tribunal Federal"
+  },
+  "TST-94e5be3c2dc7e2df9ad80dcab3977656": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa contratante perdeu neste ponto. O recurso não passou pelo filtro do TST, e ficou mantida a responsabilidade dela pela dívida, com base na Súmula 331, item IV.",
+   "trecho": "O Regional manteve a responsabilidade subsidiária da tomadora de serviços, empresa privada, aplicando o entendimento da Súmula 331, IV, do TST"
+  },
+  "TST-bc6465a08741e0999c660b18ac217585": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. A empresa tinha contratado transporte de mercadorias, sem sinal de fraude. Esse contrato é comercial e não faz a contratante responder pelas dívidas da transportadora.",
+   "trecho": "a segunda reclamada firmou contrato comercial de transporte de mercadorias com a primeira reclamada"
+  },
+  "TST-e9d12e25b3e42823cfd687bc71703111": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A trabalhadora perdeu. A turma tinha reconhecido emprego direto no telemarketing e voltou atrás: para o STF, qualquer atividade pode ser terceirizada, e o item I da Súmula 331 é inconstitucional. A ementa não trata da dívida neste caso.",
+   "trecho": "o STF declarou a inconstitucionalidade do item I da Súmula 331 do TST e reconheceu a legalidade da terceirização em todas as atividades, sejam elas meio ou fim"
+  },
+  "TST-a47d97e351d7efe1432c913526845697": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa contratante ganhou. O contrato era de distribuição, que é comercial. O tribunal regional via ali terceirização de vendas e de atendimento a clientes, mas a turma tirou a responsabilidade dela.",
+   "trecho": "o contrato de distribuição, de natureza comercial, não comporta aplicação da Súmula 331, IV/TST, para fins de se atribuir responsabilidade à contratante"
+  },
+  "TST-cbcdfc8b8f729c374ee97afb7b108990": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco ganhou só em parte. A turma afastou o emprego direto com a operadora de telemarketing, por falta de ordens diretas dele. Mas o banco continua respondendo se a prestadora não pagar, porque isso foi pedido na ação.",
+   "trecho": "Na inicial há pedido de responsabilidade subsidiária, o que autoriza a condenação na espécie"
+  },
+  "TST-845124c9e0d3ee3d6f59f30b353fea41": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os bancos ganharam. A terceirização é legal, e os pedidos aceitos antes vinham do vínculo direto com eles. Sem o vínculo, a ação foi julgada improcedente.",
+   "trecho": "excluir da condenação todos os pedidos deferidos nas instâncias ordinárias, pois decorrentes do reconhecimento de vínculo direto com os tomadores de serviço"
+  },
+  "TST-566b638d50e10d48cc8261e878ef73fa": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa contratante ganhou. Ela negou que a trabalhadora tivesse prestado serviço para ela. Haver contrato entre as empresas não basta: cabe a quem trabalhou provar que o serviço foi para aquela contratante.",
+   "trecho": "recai sobre o empregado o ônus de demonstrar o labor em benefício daquela, por se tratar de fato constitutivo do seu direito"
+  },
+  "TST-8ec1e8e4d4c9dd3fbe753356ab8b008a": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou. Prestar serviço a várias empresas ao mesmo tempo não livra nenhuma: basta que tenham se beneficiado. Conta o tempo trabalhado para cada uma ou, se não der para separar, o período dos contratos.",
+   "trecho": "sendo suficiente que as empresas tenham se beneficiado diretamente dos serviços prestados, devendo ser observado o tempo em que o empregado trabalhou para cada uma das tomadoras"
+  },
+  "TST-f4c30e7e7bbf7e9892ce6b63ef62e3b9": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A loja contratante ganhou. O motorista de caminhão fazia entregas só para ela, mas o contrato era de transporte. Pelo Tema 59 do TST, isso não é terceirização, e ela não responde pela dívida.",
+   "trecho": "ao concluir pela responsabilidade subsidiária da empresa que firmou contrato de transporte com a empregadora do Autor, proferiu decisão em desconformidade com a tese vinculante"
+  },
+  "TST-f9e0757ba7032caa2f26713406ea4882": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O banco ganhou. A turma voltou atrás para seguir o STF: a operadora de teleatendimento terceirizada não é empregada dele. A ementa lembra que a contratante segue responsável se a terceirizada não pagar, mas não diz como isso ficou no caso.",
+   "trecho": "remanescendo, contudo, a responsabilidade subsidiária do tomador dos serviços no caso de descumprimento das obrigações trabalhistas assumidas pela empresa contratada"
+  },
+  "TST-5d50c6f5eb840a13968bf1ab9ab34c35": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O banco ganhou. A turma voltou atrás para seguir o STF: a operadora de teleatendimento terceirizada não é empregada dele. A ementa lembra que a contratante segue responsável se a terceirizada não pagar, mas não diz como isso ficou no caso.",
+   "trecho": "remanescendo, contudo, a responsabilidade subsidiária do tomador dos serviços no caso de descumprimento das obrigações trabalhistas assumidas pela empresa contratada"
+  },
+  "TST-60fed9d48d7cd0e9bff56c8fdaad4cf8": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa contratante ganhou. Ela negou ter recebido o serviço, e o trabalhador não provou. O contrato entre as duas empresas, sozinho, não faz presumir que ele trabalhou para ela.",
+   "trecho": "o simples fato de existir contrato de prestação de serviços entre as demandadas não permite presumir o alegado labor em favor da tomadora dos serviços"
+  },
+  "TST-8d8574a12fba9d54dadcb7fda17d37b8": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa dona da obra perdeu. Em regra ela não responderia, mas o estatuto dela inclui a construção de ferrovias, e a obra era de ferrovia. Por isso responde pela dívida da empreiteira. O contrato era anterior a 11/5/2017.",
+   "trecho": "restou comprovado que a empresa tinha como um dos seus objetos a construção de ferrovias"
+  },
+  "TST-baec7b5e9fcf6fb1761fff0a4735fdee": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa que comprava as peças continuou responsável. O tribunal regional viu que ela mandava na produção e tinha exclusividade, e o TST não reexamina provas.",
+   "trecho": "O Tribunal Regional constatou o desvirtuamento do contrato de facção, ante a presença concomitante de exclusividade e ingerência da quarta reclamada no processo produtivo"
+  }
+ },
+ "resumo": {
+  "frase": "Em regra, sim: a empresa pode terceirizar qualquer atividade, mas paga a dívida com o trabalhador se a terceirizada não pagar. Ela não responde quando o contrato é de transporte de mercadorias nem, em geral, quando é dona da obra. E a terceirização, sozinha, não cria emprego direto com quem contratou.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Terceirizar é permitido, até na atividade principal",
+    "texto": "O STF decidiu, no Tema 725, que a empresa pode terceirizar qualquer atividade. Trabalhar na atividade principal da contratante, como no teleatendimento de um banco, não basta para virar empregado dela [TST-f9e0757ba7032caa2f26713406ea4882] [TST-353cbe4bbe94eb80d61823ea80d2fe93]. O terceirizado também não tem direito ao mesmo salário e aos mesmos benefícios dos empregados dela [TST-aae872004237acb63285e16257628fcf]. O item I da Súmula 331, usado antes para reconhecer esse emprego direto, foi declarado inconstitucional pelo STF [TST-e9d12e25b3e42823cfd687bc71703111] e não vale mais."
+   },
+   {
+    "titulo": "Mas quem contrata responde se a terceirizada não pagar",
+    "texto": "É a responsabilidade subsidiária: a terceirizada é a devedora principal, e a contratante paga se ela não pagar [TST-3aecba72429cecc12095b83643711259] [TST-d9679afacbb7d609e46e911b84f39708]. Vale mesmo com a terceirização legal, desde que a contratante tenha participado do processo e conste da decisão [TST-a25f4f845e14a137e75420f631c62b62]. Trabalhar para várias empresas ao mesmo tempo não livra nenhuma delas: basta que tenham se beneficiado do serviço (Tema 81), e conta o tempo trabalhado para cada uma [TST-8ec1e8e4d4c9dd3fbe753356ab8b008a]. Se quem contratou foi o poder público, a regra é outra: a falta de pagamento, sozinha, não basta [TST-3b8b777cd7dbaf41e783a05ce2d7e124]."
+   },
+   {
+    "titulo": "Contratos que não são terceirização",
+    "texto": "Contratar transporte de mercadorias é negócio comercial, e a contratante não responde pelas dívidas da transportadora (Tema 59) [TST-62ad6e7db64f9cb18ef622417f32079c]. Isso valeu até para um motorista que fazia entregas só para uma rede de lojas [TST-f4c30e7e7bbf7e9892ce6b63ef62e3b9]. A Sétima Turma decidiu do mesmo modo em contrato de distribuição [TST-a47d97e351d7efe1432c913526845697]. No contrato de facção, em que se compra o produto pronto, a Primeira e a Segunda Turma livraram a compradora que não mandava na produção nem tinha exclusividade [TST-7069fe9a49faa33c94e61d451a46416a] [TST-7cf881d06f458a2fb65fad0b8339fcb6]. Quando havia as duas coisas, a Sexta manteve a compradora responsável, sem reexaminar as provas [TST-baec7b5e9fcf6fb1761fff0a4735fdee]. O TST ainda vai fixar a regra geral (Tema 48)."
+   },
+   {
+    "titulo": "Dono da obra",
+    "texto": "Quem contrata uma empreitada de construção, em regra, não responde pelas dívidas da empreiteira [TST-233540bc6012cf973a180fab1a1f5df2]. Responde se for construtora ou incorporadora, e a Primeira Turma aplicou isso a uma empresa que tinha a construção de ferrovias entre seus objetivos [TST-8d8574a12fba9d54dadcb7fda17d37b8]. Também responde se o serviço é contínuo e não uma obra certa, porque aí é terceirização comum [TST-17bfc0f6745ec052708cd70cc6c35607]. O Tema 6 do TST traz mais uma exceção, para contratos feitos depois de 11 de maio de 2017: o dono da obra, se não for o poder público, responde quando contratou empreiteira sem condições financeiras."
+   },
+   {
+    "titulo": "É preciso provar para quem trabalhou",
+    "texto": "Se a contratante nega ter recebido o serviço, cabe ao trabalhador provar que trabalhou para ela. O contrato entre as duas empresas, sozinho, não basta, segundo a Sexta e a Sétima Turma [TST-60fed9d48d7cd0e9bff56c8fdaad4cf8] [TST-566b638d50e10d48cc8261e878ef73fa]. Nos dois casos lidos, a contratante ganhou o recurso por esse motivo."
+   },
+   {
+    "titulo": "Onde os resultados variam",
+    "texto": "Quando cai o emprego direto com a contratante, o que sobra depende do caso. A SDI-1 (seção que resolve divergências entre as turmas) e a Sexta Turma já julgaram a ação improcedente, porque os pedidos vinham desse vínculo [TST-1619bd3f2a35834b99450ab3fbec847c] [TST-845124c9e0d3ee3d6f59f30b353fea41], e já mantiveram a contratante como responsável subsidiária [TST-50b4709687d3e740346c6e2a23a218d3] [TST-cbcdfc8b8f729c374ee97afb7b108990]. Neste último caso, pesou que a responsabilidade subsidiária tinha sido pedida na ação. A Segunda, a Terceira e a Sexta Turma ainda admitem, em tese, o emprego direto se houver prova de fraude, como ordens dadas pela própria contratante [TST-3b8b777cd7dbaf41e783a05ce2d7e124] [TST-9b3a99a1c545fe0045ce8701360fff3b] [TST-cbcdfc8b8f729c374ee97afb7b108990]; o TST ainda vai dizer se e quando isso é possível (Tema 29)."
+   }
+  ],
+  "favor": [
+   "TST-a25f4f845e14a137e75420f631c62b62",
+   "TST-8ec1e8e4d4c9dd3fbe753356ab8b008a",
+   "TST-cbcdfc8b8f729c374ee97afb7b108990",
+   "TST-d9679afacbb7d609e46e911b84f39708",
+   "TST-17bfc0f6745ec052708cd70cc6c35607",
+   "TST-8d8574a12fba9d54dadcb7fda17d37b8"
+  ],
+  "contra": [
+   "TST-62ad6e7db64f9cb18ef622417f32079c",
+   "TST-f4c30e7e7bbf7e9892ce6b63ef62e3b9",
+   "TST-a47d97e351d7efe1432c913526845697",
+   "TST-7069fe9a49faa33c94e61d451a46416a",
+   "TST-233540bc6012cf973a180fab1a1f5df2",
+   "TST-60fed9d48d7cd0e9bff56c8fdaad4cf8"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-12-15",
+  "tribunais": {
+   "TST": {
+    "total": 9746,
+    "placar": {
+     "aceitou": 4660,
+     "negou": 3327,
+     "nao_conheceu": 1288,
+     "em_parte": 429,
+     "nao_identificado": 10,
+     "outro": 32
+    }
+   }
+  },
+  "internos": {
+   "TST": {
+    "total": 11980,
+    "placar": {
+     "negou": 10032,
+     "aceitou": 975,
+     "nao_conheceu": 775,
+     "em_parte": 128,
+     "outro": 66,
+     "nao_identificado": 4
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 725 do STF (repercussão geral)": "com tese",
+   "Tema 383 do STF (repercussão geral)": "com tese",
+   "Súmula 331 do TST": "com item cancelado",
+   "OJ 191 da SDI-1 do TST": "com tese",
+   "Tema 6 do TST (recurso repetitivo)": "com tese",
+   "Tema 59 do TST (recurso repetitivo)": "com tese",
+   "Tema 81 do TST (recurso repetitivo)": "com tese",
+   "Tema 29 do TST (recurso repetitivo)": "sem tese",
+   "Tema 48 do TST (recurso repetitivo)": "sem tese",
+   "OJ 383 da SDI-1 do TST": "cancelada",
+   "OJ transitória 66 da SDI-1 do TST": "com tese",
+   "Tema 18 do TST (recurso repetitivo)": "com tese",
+   "Tema 189 do TST (recurso repetitivo)": "com tese"
+  }
+ }
+}

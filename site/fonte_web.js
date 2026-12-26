@@ -1,15 +1,24 @@
 // Lê pedaços dos arquivos do índice pela internet (cabeçalho Range). Endereço completo é de tribunal guardado em outro site de dados.
 export function fonteWeb(raiz, espera = 5000) {
   const inteiros = new Map(), endereco = (n) => (/^https?:/.test(n) ? n : raiz + n);
-  const pegar = async (url, op) => {
-    // A hospedagem às vezes deixa um pedido parado por mais de 40 s. Sem resposta em 5 s (depois 10 s), larga e pede de novo.
-    for (let i = 0; ; i++) {
-      const corte = new AbortController(), relogio = i < 2 ? setTimeout(() => corte.abort(), espera * (i + 1)) : 0;
-      try { const r = await fetch(url, { ...op, signal: corte.signal }); if (r.ok) return r; throw new Error(`HTTP ${r.status}`); }
-      catch (e) { if (i === 2) throw e; if (!corte.signal.aborted) await new Promise((k) => setTimeout(k, 400 * 2 ** i)); }
-      finally { clearTimeout(relogio); }
-    }
-  };
+  // A hospedagem às vezes deixa um pedido parado por mais de 40 s. Sem resposta em 5 s (e de novo 10 s depois), pede outra vez
+  // sem largar o anterior: vale o primeiro que responder, e os outros são cortados. O "r" no endereço evita a fila do navegador.
+  const pegar = (url, op) => new Promise((certo, errado) => {
+    const vivos = new Set(); let pedidos = 0, fim = false, relogio;
+    const pedir = async () => {
+      if (fim) return;
+      const corte = new AbortController(), vez = pedidos++; vivos.add(corte); clearTimeout(relogio);
+      if (pedidos < 3) relogio = setTimeout(pedir, espera * pedidos);
+      try {
+        const r = await fetch(vez ? `${url}${url.includes("?") ? "&" : "?"}r=${vez}` : url, { ...op, signal: corte.signal }); if (!r.ok) throw new Error(`HTTP ${r.status}`); if (fim) return;
+        fim = true; clearTimeout(relogio); for (const c of vivos) if (c !== corte) c.abort(); certo(r);
+      } catch (e) {
+        vivos.delete(corte); if (fim || vivos.size) return; // ainda há outro pedido a caminho
+        clearTimeout(relogio); if (pedidos === 3) { fim = true; errado(e); } else relogio = setTimeout(pedir, 400 * 2 ** vez);
+      }
+    };
+    pedir();
+  });
   return {
     json: async (n, novo = n === "cobertura.json") => (await pegar(endereco(n), novo ? { cache: "no-cache" } : {})).json(),
     async ler(n, ini, tam) {

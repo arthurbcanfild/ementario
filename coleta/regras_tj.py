@@ -8,7 +8,7 @@ import re
 import regras
 from regras import juntar, sem_acento
 
-VERSAO = 4  # aumentar quando estas regras mudarem: coleta/reprocessar.py refaz a base
+VERSAO = 6  # aumentar quando estas regras mudarem: coleta/reprocessar.py refaz a base
 
 # o que vem depois disto fala de outros processos
 _CAUDA = re.compile(r"(?:dispositivos?|legislacao|normas?)(?: \w+)? (?:relevantes? )?citad[oa]s?|jurisprudencias? (?:\w+ )?(?:relevantes? )?citadas?|(?:precedentes|doutrina)(?: \w+)? citad[oa]s?|ementa (?:elaborada|redigida|produzida)|_{4,}|\* ?\* ?\*")
@@ -19,7 +19,7 @@ _CASO = re.compile(r"\b(?:i|1)\s?[.\-–)]+\s?(?:do )?caso em exame|\bcaso em ex
 _RECURSO = (r"(?:recursos?|apelos?|apelac\w+|agravos?|embargos|aclaratorios?|declaratorios|insurgencias?|inconformismos?|irresignac\w+|reclamos?|reclamac\w+|ordem|writ|habeas corpus"
             r"|remessas?|reexames?|seguranca|mandado|mandamus|pedidos?|impugnac\w+|incidentes?|correic\w+|revis(?:ao|ional)(?: criminal)?|pretens(?:ao|oes)|conflito|excecao|agr(?:avo)?s?|pleitos?|suspeicao|preliminar|rebeldia)")
 _RECURSAL = re.compile(r"\b(?:recursos?|apelos?|apelac\w+|agravos?|embargos|aclaratorios?|declaratorios|insurgencias?|inconformismos?|irresignac\w+|reclamos?|remessas?|reexames?)\b")
-_NEGA = r"desprovi\w+|improvi\w+|\bnao (?:provid|acolhid|concedid)\w*|\bnao (?:provimento|acolhimento)|rejei?ti?ad\w+|rejeicao|denegad\w+|denegacao|desacolhid\w+|desacolhimento|neg(?:ado|a-se|ar|ou|a)(?:-lhes?)? (?:seguimento e )?provimento|improceden\w+|indeferid\w+|inacolhid\w+|provimento negado"
+_NEGA = r"desprovi\w+|improvi\w+|\bnao (?:provid|acolhid|concedid)\w*|\bnao (?:provimento|acolhimento)|rejei?ti?ad\w+|rejeicao|denegad\w+|denegacao|\bdenego\b|\brejeito (?:os|ambos|estes)\b[^.;]{0,20} ?(?:embargos|aclaratorios)|desacolhid\w+|desacolhimento|neg(?:ado|a-se|ar|ou|o|a)(?:-lhes?)? (?:seguimento e )?provimento|improceden\w+|indeferid\w+|inacolhid\w+|provimento negado"
 _PARTE = (r"(?:parcialmente|em parte|parcial) (?:provid|acolhid|concedid|procedente|provimento|acolhimento|reformad)\w*|(?:provid|acolhid|concedid|procedente)\w*,? (?:parcialmente|em parte)\b|(?:provimento|acolhimento)(?:,? (?:parcial|em parte))|parcial(?:mente)? provimento"
           r"|(?:provid|acolhid|concedid)\w* (?:apenas |somente |tao somente )?(?:parcialmente|em parte)")
 _ACEITA = r"\bprovid\w+|\bacolhid\w+|\bacolhimento|\bconcedid\w+|\bconcessao da (?:ordem|seguranca)|(?:da-se|dar|deu|dado|da)(?:-lhes?)? (?:integral |total )?provimento|\bprovimento\b|\bprocedente"

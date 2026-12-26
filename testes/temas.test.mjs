@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { quemCriminal, quemCivel, donoDoRecurso } from "../site/nucleo/quem.js";
-import { mudancas, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades } from "../indexador/temas.mjs";
+import { doAssunto, secoes } from "../indexador/tst.mjs";
+import { mudancas, vigiados, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades } from "../indexador/temas.mjs";
 
 const temas = JSON.parse(fs.readFileSync("temas/temas.json"));
 
@@ -28,8 +29,10 @@ test("aviso de lei nova: nome, data, texto curto e texto oficial", () => {
   for (const { slug, leis } of temas.filter((t) => t.leis)) {
     assert.ok(leis.length && new Set(leis.map((l) => l.nome)).size === leis.length, slug);
     for (const lei of leis) {
-      assert.match(lei.nome, /^Lei (Complementar )?[\d.]+\/20\d{2}$/, slug); assert.match(lei.desde, /^20\d{2}-\d{2}-\d{2}$/, slug); assert.ok(lei.desde <= new Date().toISOString().slice(0, 10), `${slug}: ainda não vale`);
-      assert.ok(lei.texto.length > 60 && lei.texto.length <= 420, `${slug}: ${lei.texto.length}`); assert.match(lei.link, /^https:\/\/(www2\.camara\.leg\.br|www\.planalto\.gov\.br)\//, slug);
+      const doSTF = /^(ADC \d+|ADIs? [\d.]+( e [\d.]+)?) do STF$/.test(lei.nome);
+      if (!doSTF) assert.match(lei.nome, /^Lei (Complementar )?[\d.]+\/20\d{2}$/, slug); assert.match(lei.desde, /^20\d{2}-\d{2}-\d{2}$/, slug); assert.ok(lei.desde <= new Date().toISOString().slice(0, 10), `${slug}: ainda não vale`);
+      assert.ok(lei.texto.length > 60 && lei.texto.length <= 420, `${slug}: ${lei.texto.length}`); assert.match(lei.link, doSTF ? /^https:\/\/noticias\.stf\.jus\.br\// : /^https:\/\/(www2\.camara\.leg\.br|www\.planalto\.gov\.br)\//, slug);
+      if (doSTF) continue;
       const [, n] = lei.nome.match(/([\d.]+)\//); assert.ok(lei.link.includes(`-${n.replace(".", "")}-`), `${slug}: link de outra lei`);
     }
   }
@@ -116,7 +119,6 @@ test("acórdão já lido que caiu abaixo do corte da busca volta pelo trecho cit
   assert.deepEqual(await uids(), ["STJ-1"]); assert.deepEqual(await uids({ "STJ-1": x }), ["STJ-1"]);
   assert.deepEqual(await uids({ "STJ-1": x, "STJ-2": x, "STJ-3": x, "TRF2-9": x }), ["STJ-1", "STJ-2"]); assert.deepEqual(pedidos.at(-1), ["trabalhou fora e provou a jornada", ["STJ"]]);
 });
-
 test("dono do recurso: em agravo interno, vale quem entrou com ele, e não o recurso anterior", () => {
   const f = (ementa, processo = "Apelação 1") => donoDoRecurso({ processo, materia: "Civil", ementa });
   assert.equal(f("AGRAVO INTERNO EM APELAÇÃO. DECISÃO MONOCRÁTICA QUE DEU PROVIMENTO À APELAÇÃO DA COMPANHIA AÉREA."), "");
@@ -126,4 +128,34 @@ test("dono do recurso: em agravo interno, vale quem entrou com ele, e não o rec
 test("teses fixadas: ficam de fora as sem tese, as canceladas e as repetidas", async () => {
   const { tesesFixadas } = await import("../indexador/temas.mjs"), x = (nome, m = {}) => ({ nome, texto: "Texto.", link: "https://x", ...m });
   assert.deepEqual(tesesFixadas([{ slug: "a", precedentes: [x("S1"), x("S2", { semTese: true }), x("S3", { situacao: "Cancelada" })] }, { slug: "b", precedentes: [x("S1"), x("S4")] }]).map((t) => [t.nome, t.slug]), [["S1", "b"], ["S4", "b"]]);
+});
+// ---------- temas do TST: um acórdão, vários assuntos (textos de exemplo, no formato das ementas de lá)
+const DO_TST = "I - AGRAVO DE INSTRUMENTO EM RECURSO DE REVISTA DA RECLAMADA. INTERVALO INTRAJORNADA. SÚMULA Nº 437 DO TST. Mantida a decisão. Agravo de instrumento conhecido e não provido. II - RECURSO DE REVISTA DO RECLAMANTE. 1. DANO MORAL. JUSTA CAUSA. O empregador não provou a falta. Recurso de revista conhecido e provido. 2. HORAS EXTRAS. ÔNUS DA PROVA. Falta a transcrição do trecho. Recurso de revista não conhecido.";
+test("TST: cada assunto da ementa tem o seu resultado e o seu recurso", () => {
+  const partes = temas.find((t) => t.slug === "justa-causa").partes, ver = (regra, fora) => { const x = doAssunto("RRAg", DO_TST, new RegExp(regra), fora ? new RegExp(fora) : null, partes); return x && [x.resultado, x.quem]; };
+  assert.deepEqual(ver("intervalo"), ["negou", "reu"]); assert.deepEqual(ver("justa causa"), ["aceitou", "autor"]); assert.deepEqual(ver("horas extras"), ["nao_conheceu", "autor"]);
+  assert.equal(ver("gestante"), null, "assunto que não está em nenhum título"); assert.equal(ver("justa causa", "dano moral"), null, "título com assunto de fora do tema");
+  const { texto } = doAssunto("RRAg", DO_TST, /horas extras/, null, partes); assert.match(texto, /^II - RECURSO DE REVISTA DO RECLAMANTE.*\[\.\.\.\] 2\. HORAS EXTRAS/); assert.doesNotMatch(texto, /intervalo|falta\./i);
+  assert.equal(secoes(DO_TST).length, 3, "Nº e número de súmula não cortam o título");
+  assert.equal(secoes("RECURSO DE REVISTA. INTERVALO INTRAJORNADA. NORMA COLETIVA (1º.1.2020 a 31.12.2021). VALIDADE DA REDUÇÃO. A turma decidiu.").length, 1);
+});
+test("TST: aberto o caminho pelo agravo, vale o resultado do recurso de revista", () => {
+  const e = (fim) => `AGRAVO DE INSTRUMENTO. GRUPO ECONÔMICO. Agravo de instrumento provido. RECURSO DE REVISTA. GRUPO ECONÔMICO. EXECUÇÃO. A empresa não participou do processo. ${fim}`, r = (x) => doAssunto("RR", x, /grupo economico/).resultado;
+  assert.equal(r(e("Recurso de revista de que não se conhece.")), "nao_conheceu"); assert.equal(r(e("Recurso de revista a que se dá parcial provimento.")), "em_parte"); assert.equal(r(e("Juízo de retratação não exercido.")), "negou");
+  assert.equal(r("EMBARGOS DE DECLARAÇÃO. GRUPO ECONÔMICO. A turma deu provimento ao recurso da empresa e não há omissão. Embargos de declaração conhecidos e não acolhidos."), "negou");
+  assert.equal(r("RECURSO DE REVISTA. GRUPO ECONÔMICO. O STJ não conheceu do conflito de competência entre os juízos. Recurso de revista conhecido e provido."), "aceitou");
+  // modelo de ementa do CNJ: o que "negou provimento" no relato do caso não é a conclusão
+  assert.equal(r("DIREITO DO TRABALHO. GRUPO ECONÔMICO. I. CASO EM EXAME 1. Agravo contra decisão que negou provimento ao recurso. III. RAZÕES DE DECIDIR 2. Há prova. IV. DISPOSITIVO E TESE 3. Recurso de revista conhecido e provido. Tese de julgamento: não provido o pedido."), "aceitou");
+  assert.equal(r("RECURSO DE REVISTA. GRUPO ECONÔMICO. Prejudicado o exame. HORAS EXTRAS. ÔNUS DA PROVA. Recurso de revista conhecido e provido."), null, "não toma a conclusão do assunto seguinte");
+  assert.equal(r("AGRAVO DE INSTRUMENTO. GRUPO ECONÔMICO. Fica prejudicado o exame da transcendência. HORAS EXTRAS. ÔNUS DA PROVA. Agravo de instrumento não provido."), "negou");
+  assert.equal(r("RECURSO DE EMBARGOS. JUÍZO DE RETRATAÇÃO NÃO EXERCIDO. GRUPO ECONÔMICO. Mantém-se a decisão que deu provimento aos embargos do reclamante."), "negou");
+});
+test("temas do TST: súmulas e teses de lá existem na lista, canceladas por último e com o motivo", () => {
+  const lista = JSON.parse(fs.readFileSync("coleta/sumulas_tst.json")).itens, tem = new Set(lista.map((x) => `${x.tipo} ${x.numero}`)), doTST = temas.filter((t) => t.tribunais?.includes("TST"));
+  assert.ok(lista.length > 1100 && lista.every((x) => (x.tese || x.cancelada) && !/<|&#/.test(x.tese) && (!x.cancelada || x.situacao)));
+  for (const t of doTST) { assert.deepEqual([t.area, t.sumulas, t.temas], ["Trabalhista", [], []], t.slug); for (const [k, l] of Object.entries(t.tst)) if (k !== "IRR") for (const n of l) assert.ok(tem.has(`${k} ${n}`), `${t.slug}: ${k} ${n}`); }
+  const prec = { sumulas: [{ numero: 9, texto: "gestante" }], temas: [], stf: [], tst: [...lista, { tipo: "IRR", numero: 55, titulo: "", questao: "Gestante", tese: "T55", situacao: "Transitado em julgado" }] }, tema = { tribunais: ["TST"], tst: { SUM: [437, 338], IRR: [55] }, vigiar: "gestante" };
+  assert.deepEqual(precedentesDoTema(tema, prec).map((x) => [x.nome, !!x.situacao]), [["Súmula 338 do TST", false], ["Tema 55 do TST (recurso repetitivo)", false], ["Súmula 437 do TST", true]]);
+  const v = vigiados(tema, prec); assert.equal(v["Súmula 437 do TST"], "cancelada"); assert.equal(v["Súmula 244 do TST"], "com tese"); assert.ok(!("Súmula 9" in v), "tema do TST não vigia a lista do STJ");
+  assert.deepEqual(doTema(tema, ["STJ", "TJSC", "TST"]), ["TST"]);
 });

@@ -48,7 +48,8 @@ _COMECO = re.compile(r"(?<![\wÀ-ÿ])(?:RECURSOS? (?:INOMINADOS?|SIMULT[ÂA]NEOS
                      r"|HABEAS CORPUS|CONSUMIDOR\b|JUIZADOS? ESPECIA|A[ÇC][ÃA]O (?!:)[A-ZÀ-Ý]{4}|REMESSA NECESS|REEXAME NECESS|CONFLITO |PROCESS(?:O|UAL) (?:CIVIL|PENAL)|PENAL\b|CIVIL\b|ADMINISTRATIVO\b|TRIBUT[ÁA]RIO\b|DEMANDAS? REPETITIVA|RELA[ÇC][ÃA]O DE CONSUMO|S[ÚU]MULA DE JULGAMENTO|RELAT[ÓO]RIO\b|Trata-se |Vistos|Dispensado )")
 _FIM = re.compile(r"(?<![\wÀ-ÿ])(?:AC[ÓO]RD[ÃA]O|ACORD[ÃA]O|A C [ÓO] R D [ÃA] O|RELAT[ÓO]RIO|R E L A T [ÓO] R I O|V O T O|VOTO|Realizado (?:o )?julgamento|Vistos, relatados|Salas? d[ae]s? Sess[õo]es)(?![\wÀ-ÿ])")
 _INICIAIS = re.compile(r"(?:(?:[A-ZÀ-Ý]\. ?){2,}|(?:[A-ZÀ-Ý] ){1,}[A-ZÀ-Ý])(?:$|[,;(]| ?e outr| ?registrad| ?representad)")
-_NO_MEIO = re.compile(r"(?i)(?<![\wÀ-ÿ])(?:n?[oa]s?|d[aeo]s?|aos?|à|pel[ao]|em|seu|n?este|n?esse|e|ou|com|por|v\.|r\.|presente|referido|mesmo|próprio|embargado|qualidade de) $")  # "VÍCIOS NO ACÓRDÃO"
+_NO_MEIO = re.compile(r"(?i)(?<![\wÀ-ÿ])(?:n?[oa]s?|d[aeo]s?|aos?|à|pel[ao]|em|seu|n?este|n?esse|e|ou|com|por|v\.|r\.|presente|referido|mesmo|próprio|embargado|qualidade de|contra|conforme|entre|segundo|sobre|sob|que|como|reformou|anulou|cassou|manteve|proferiu|integra|integrar|sanar|respeitável|venerando|atacado|aludido|citado|novo|cujo|para|sem) $")  # "VÍCIOS NO ACÓRDÃO"
+_FRASE = re.compile(r"[^\d\s)], $")  # "Diante do exposto, VOTO no sentido de": o verbo, não o título
 _INSTITUICAO = re.compile(r"(?i)\b(?:banco|fundo|investimentos?|institui[çc][ãa]o|ensino|s\.? ?/? ?a\.?|ltda|eireli|epp|me|mei|cia|companhia|munic[ií]pio|estado|uni[ãa]o|instituto|funda[çc][ãa]o|associa[çc][ãa]o|sindicato|minist[ée]rio|defensoria|caixa|seguros?|seguradora|telef[ôo]nica|telecom\w*|empresa|condom[ií]nio|cooperativa|universidade"
                           r"|faculdade|hospital|igreja|secret[áa]ri[oa]|governador|prefeit\w+|presidente|diretor\w*|comandante|superintend\w+|departamento|servi[çc]os|com[ée]rcio|comercio|ind[úu]stria|industria|transportes?|tecnologia|participa[çc][õo]es|participacoes|brasil|bahia|holding|financeira|cr[ée]dito|credito|energia|eletricidade|juiz\w*|ju[ií]zo|vara|tribunal|pol[ií]cia|clube|col[ée]gio|escola|cart[ãa]o|pagamentos?|sociedade|cons[óo]rcio|consorcio|planos?|sa[úu]de|saude|viagens|linhas|a[ée]reas|loja\w*|digital|online|internet|solu[çc][õo]es)\b")
 
@@ -142,7 +143,7 @@ def separar(texto, relator=""):
     if ini is None:
         return nomes, "", ""
     corpo = _MARCA.sub("", t[ini:], count=1) if _MARCA.match(t[ini:]) else t[ini:]
-    f = next((m for m in _FIM.finditer(corpo, 150) if not _NO_MEIO.search(corpo[max(0, m.start() - 12):m.start()])), None)
+    f = next((m for m in _FIM.finditer(corpo, 150) if not (_NO_MEIO.search(corpo[max(0, m.start() - 14):m.start()]) or _FRASE.search(corpo[max(0, m.start() - 3):m.start()]) and m[0].upper().startswith(("VOTO", "AC")))), None)
     return nomes, (corpo[:f.start()] if f else corpo).strip(), corpo[f.start():].strip() if f else ""
 
 
@@ -176,11 +177,31 @@ def esconder(ementa, decisao, materia=""):
 
 def decidir(resto):
     """O dispositivo do acórdão: "ACORDAM ..., à unanimidade, CONHECER E NEGAR PROVIMENTO ao recurso"."""
-    m = re.search(r"(?i)\b(?:acordam|decid\w+|resolve\w*|proferiu a seguinte decis[ãa]o)\b.{0,400}?((?:(?:por |[àa] )?(?:unanimidade|maioria)\b.{0,60}?)?\b(?:conhecer|n[ãa]o conhecer|negar|dar (?:parcial |total )?provimento|julgar|rejeitar|acolher|conceder|denegar|n[ãa]o conhecimento|recursos? (?:conhecido|n[ãa]o (?:conhecid|provid)\w*))\b.{5,260}?)(?:\.(?=\s|$)|, nos termos|, pel[ao]s raz|, conforme)", resto)
+    m = re.search(r"(?i)\b(?:acordam|decid\w+|resolve\w*|proferiu a seguinte decis[ãa]o)\b.{0,400}?((?:(?:por |[àa] )?(?:unanimidade|maioria)\b.{0,60}?)?\b(?:conhecer|n[ãa]o conhecer|negar|dar (?:parcial |total )?provimento|julgar|rejeitar|acolher|conceder|denegar|n[ãa]o conhecimento|recursos? (?:conhecido|n[ãa]o (?:conhecid|provid)\w*))\b.{5,260}?)(?:\.(?=\s|$)|;|, nos termos|, pel[ao]s raz|, conforme|,? condenando|,? com condena[çc])", resto)
     return m[1].strip(" ,") if m else ""
 
 
+_FORMULA = re.compile(r"Vistos,? (?:relatados )?e discutidos[^.]{0,60}\.|Julgamento (?:em segunda inst[âa]ncia,? )?conforme[\s\S]{0,420}?(?:ac[óo]rd[ãa]o|verbis)\b|[“\"]O julgamento em segunda[\s\S]{0,330}?ac[óo]rd[ãa]o")
+_DECIDIRAM = re.compile(r"(?i)decidi(?:ram|u)[^.]{0,60}? (?:pel[oa] |conhecer e )?(?:(improvimento|desprovimento|n[ãa]o provimento|negar(?:-lhe)? provimento)|(provimento parcial|(?:dar )?parcial provimento)|(?<=pelo )provimento)\b(?! (?:do recurso )?em parte)")
+_EU_VOTO = re.compile(r"(?<![“\"])\b(?:(NEGO(?:-LHES?)? (?:SEGUIMENTO|PROVIMENTO)|nego(?:-lhes?)? provimento|(?:REJEITO|rejeito) (?i:os (?:presentes )?(?:embargos|aclarat[óo]rios)))|(DOU(?:-LHES?)? (?:PARCIAL PROVIMENTO|PROVIMENTO (?:EM PARTE|PARCIAL))|dou(?:-lhes?)? (?:parcial provimento|provimento (?:em parte|parcial)))|DOU(?:-LHES?)? PROVIMENTO|dou(?:-lhes?)? provimento)\b")
+_ACORDO = re.compile(r"(?i)homolog\w+ [^.]{0,60}(?:acordo|transa[çc][ãa]o|desist[êe]ncia)|(?:acordo|transa[çc][ãa]o|desist[êe]ncia)[^.]{0,60} homolog|art(?:igo)?\.? ?487, ?(?:inc(?:iso)?\.? ?)?III|extingo a via recursal")
+
+
+def so_formula(ementa, decisao):
+    """"Vistos, relatados e discutidos... servindo a presente súmula de julgamento como acórdão", e nada sobre o caso."""
+    return not decisao and ementa.startswith("SÚMULA DE JULGAMENTO") and len(ementa) < 1100 and len(_FORMULA.sub("", ementa[20:]).strip(" .:”\"")) < 110
+
+
 def classificar(ementa, decisao, orgao, classe):
+    materia, resultado = _classificar(ementa, decisao, orgao, classe)
+    if resultado == "nao_identificado":
+        # o voto do relator no meio do texto, antes das notas de rodapé: vale o último
+        votou = _DECIDIRAM.search(ementa) or next(reversed(list(_EU_VOTO.finditer(ementa))), None)
+        resultado = ("negou" if votou[1] else "em_parte" if votou[2] else "aceitou") if votou else "outro" if _ACORDO.search(ementa) else resultado
+    return materia, resultado
+
+
+def _classificar(ementa, decisao, orgao, classe):
     crime = re.search(r"(?i)criminal|penal|habeas corpus|sentido estrito", f"{orgao} {classe}")
     r = regras.resultado(decisao) if decisao else "nao_identificado"
     # "dar provimento para julgar improcedentes os pedidos" confunde a regra da decisão; a ementa diz só o resultado
@@ -212,6 +233,8 @@ def converter(r):
         orgao = m[1]  # o recurso passou pela vice-presidência, mas quem julgou foi a câmara
     processo = f"{classe} {numero}".strip()
     decisao = regras.esconder_na_decisao(apagar(decidir(resto or (ementa if ementa.startswith("SÚMULA DE") else "")), gente), ementa) or None
+    if so_formula(ementa, decisao):
+        return None, "só a fórmula, sem o assunto"
     materia, resultado = classificar(ementa, decisao, orgao, classe)
     reg = dict(uid="TJBA-" + identificar(r), chave=base.chave("TJBA", processo, publicado, ementa), tribunal="TJBA", processo=processo,
                 classe=classe, orgao=orgao, relator=relator, julgado="", publicado=publicado, ementa=regras_tj.esconder(regras.sem_rotulo(apagar(ementa, gente))),
@@ -223,4 +246,4 @@ def converter(r):
 
 
 if __name__ == "__main__":
-    sys.exit(coletor.rodar("TJBA", ler_semana, converter, por_ano=True))
+    sys.exit(coletor.rodar("TJBA", ler_semana, converter, marca="tjba-2", por_ano=True))

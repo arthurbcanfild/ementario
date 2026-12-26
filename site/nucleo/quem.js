@@ -16,6 +16,8 @@ function nomesDoRecurso(classe, t = "") {
     if (/^(?:recursos? de )?embargos de declaracao|^[^.]{0,60}\.? ?embargos de declaracao (?:em|no|na)\b/.test(c)) return "(?:embargos(?: de declaracao)?|aclaratorios|declaratorios|recurso)";
     return "(?:apelac(?:ao|oes)(?: (?:civel|criminal))?|apelos?|recursos?|reclamos?|agravo(?: (?:de instrumento|interno|em execucao))?)";
   }
+  // TST: um acórdão costuma julgar o agravo e, aberto o caminho, o recurso de revista
+  if (/(?:^|-)(?:E|Emb|RR|AIRR|ARR|RRAg|ROT?|IRR)(?:-|$)/.test(classe.split(" ")[0])) return "(?:agravos?(?: (?:de instrumento|internos?|regimenta(?:l|is)))?(?: em (?:agravo(?: de instrumento)?(?: em)? )*recurso de revista(?: com agravo)?)?|recursos? de (?:revista(?: com agravo)?|embargos|ordinario)|embargos(?: de declaracao)?|recursos? ordinarios?|recursos?)";
   if (/^(EDcl|EDv|EREsp|EAREsp|ED)\b/.test(classe)) return "(?:embargos(?: de (?:declaracao|divergencia))?|declaratorios|aclaratorios)";
   if (/^(AgRg|AgInt)\b/.test(classe)) return "(?:agravo (?:regimental|interno)|regimental|agravo)";
   if (/^AREsp\b/.test(classe)) return "(?:agravo em recurso especial|agravo|recurso especial|recurso)";
@@ -70,6 +72,7 @@ const NOMES = { reu: "réu", re: "ré", reus: "réus", res: "rés", uniao: "Uni�
 const OUTROS = "consumidor|consumidora|segurad[oa]|banco|instituicao financeira|casa bancaria|operadora|plano de saude|seguradora|companhia aerea|empresa aerea|construtora|concessionaria|inss|autarquia|uniao|fazenda (?:publica|nacional)|estado|municipio|ente publico|genitora?|pai|mae|alimentante|contribuinte|devedora?|credora?|condominio";
 const VARIOS = /recursos? adesiv|apelo adesiv|\bambos\b|ambas as partes|recursos? das partes|apelacoes|\bagravos\b|\bapelos\b|recursos (?:especia|conhecid|provid|desprovid|parcialmente|d[eoa]s?\b|interpost|simultane)|\b(?:primeir|segund)[oa] (?:apelo|recurso|apelante|recorrente)/;
 export function donoDoRecurso(d) {
+  if (d.tribunal === "TST") return ""; // lá o mesmo acórdão julga o recurso dos dois lados
   const classe = d.processo.replace(/ (?:[\d.\-/]+|em segredo de justiça)$/, "");
   if (/^(?:Criminal|Execução penal)$/.test(d.materia)) return { defesa: "da defesa", mp: "do Ministério Público" }[quemCriminal(classe, d.ementa)] ?? "";
   const t = limpo(d.ementa).slice(0, 2500), c = t.slice(0, 700); let nome = nomesDoRecurso(classe, t); if (!nome || VARIOS.test(t)) return "";

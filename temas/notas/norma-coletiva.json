@@ -1,0 +1,422 @@
+{
+ "feito": "2026-12-26",
+ "notas": {
+  "TST-cccb94d8eabc7910df1b52a501c193d4": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O tribunal não aceitou a cláusula que calculava o adicional de periculosidade só sobre o salário-base. O caso é de eletricitário com contrato encerrado antes da Lei 12.740/2012. O adicional protege a saúde e a segurança e é direito mínimo, que acordo não pode reduzir.",
+   "trecho": "não é possível validar o ajuste firmado em norma coletiva no sentido da limitação do pagamento do adicional de periculosidade, por meio da alteração de sua base de cálculo"
+  },
+  "TST-baf3a018dd5bca54ab2b42e9ea35727c": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. O acordo coletivo tirou o pagamento do tempo de trajeto (horas in itinere) e o tribunal aceitou: segundo o Tema 1.046 do STF, esse direito pode ser negociado.",
+   "trecho": "matéria que não se enquadra na vedação à negociação coletiva, nos termos da tese descrita no Tema 1.046"
+  },
+  "TST-bd7ac350bf529c9d546680cb3263a0c5": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. Vale a norma coletiva que fixou jornadas de 8h48 e 8h21 em turnos de revezamento. Passar de oito horas nesses turnos é ponto que pode ser negociado.",
+   "trecho": "a adoção de turnos ininterruptos de revezamento, com jornada de trabalho superior a oito horas é matéria que não se enquadra na vedação à negociação coletiva"
+  },
+  "TST-bef4391e48177cf7f00cb2bc224873df": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou. A norma coletiva pagava o adicional de periculosidade só em proporção ao tempo de exposição. O tribunal anulou a cláusula: um choque pode matar em segundos, e o adicional é direito mínimo, inclusive antes da reforma trabalhista de 2017.",
+   "trecho": "não é possível validar o ajuste firmado em norma coletiva no sentido de pagamento do adicional de periculosidade de forma proporcional ao tempo de exposição ao agente danoso"
+  },
+  "TST-9ba0ef7b28b458f2067faaa8556c3c9e": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. Continuou valendo a norma coletiva com jornadas de 8h48 e 8h21 em turnos de revezamento, porque esse ponto pode ser negociado.",
+   "trecho": "a regra geral é de validade das normas coletivas, ainda que pactuem limitações ou afastamentos de direitos trabalhistas, com exceção dos direitos absolutamente indisponíveis"
+  },
+  "TST-ea09d9cba92d8747a0e67f5dc8a0a58c": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. A norma coletiva mandava usar o divisor 220, um número que entra na conta da hora extra, para quem trabalha 40 horas por semana. O tribunal aceitou a regra e tirou as diferenças da condenação.",
+   "trecho": "trata-se da aplicação de divisor de horas extras, matéria que não se enquadra na vedação à negociação coletiva"
+  },
+  "TST-4abb55c90ea6264f9230f155fe83bed0": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. Uma turma tinha anulado a regra do divisor 220 para jornada de 40 horas por semana. A SDI-1 disse que ela vale, porque a conta da hora extra pode ser negociada.",
+   "trecho": "trata-se da aplicação de divisor de horas extras, matéria que não se enquadra na vedação à negociação coletiva"
+  },
+  "TST-ad486412c2922472f26244a7a28f32c1": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa conseguiu manter a cláusula de oito horas em turnos de revezamento, mesmo com horas extras frequentes. Descumprir o acordo não o anula, mas a empresa paga como extra o que passou do limite combinado.",
+   "trecho": "não há que se declarar a invalidade da norma coletiva, mas é devido o pagamento de horas extras quanto ao excesso de jornada trabalhado além do limite pactuado coletivamente"
+  },
+  "TST-5980a8b27651d6e84fc5d01267997737": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. A norma coletiva pagava adicional noturno de 65%, acima do mínimo da lei, só das 22h às 5h. O tribunal aceitou e tirou da condenação o adicional sobre as horas depois das 5h da manhã.",
+   "trecho": "a restrição do pagamento do adicional noturno ao período compreendido entre 22h e 5h, desconsiderando, portanto, a prorrogação, quando prevista em norma coletiva, é plenamente válida"
+  },
+  "TST-b3d9dbdc1d09220fef04b6df3800d8af": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. A norma coletiva dizia que o tempo de trajeto não é salário e não entra no cálculo de outras verbas. O tribunal aceitou e tirou esses reflexos da condenação.",
+   "trecho": "é plenamente válida e deve ser respeitada, por não se tratar de matéria albergada pela vedação imposta na tese firmada pela Suprema Corte"
+  },
+  "TST-c5f143d5482271721ea87e3a4650ace1": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. Valeu a jornada de 7h20 em turnos de revezamento, mesmo com horas extras frequentes. Só se paga o que passou do combinado e não foi quitado. A turma ressalva a jornada que já nasce prejudicial ou impossível de cumprir.",
+   "trecho": "a jornada de 7h20 não é extenuante nem inexequível desde a origem; por isso, deve prevalecer a negociação coletiva"
+  },
+  "TST-4893bf561501d4d1630d7520c652064c": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. A norma coletiva dizia que o adicional de risco de vida era indenização, não salário. O tribunal aceitou e tirou da condenação os reflexos em horas extras, férias, 13º e FGTS.",
+   "trecho": "deve ser prestigiada a norma coletiva que, não obstante traga a previsão de pagamento de adicional de risco de vida, confere à parcela natureza indenizatória"
+  },
+  "TST-897ad9fbff19e7c18fcc086d12fd0c60": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa disse que uma norma coletiva tirava dessa categoria o direito a horas extras. O tribunal regional não respondeu a isso, e o caso voltou para ele analisar. O TST não decidiu se a cláusula vale.",
+   "trecho": "a Corte a quo se absteve de dirimir aspectos fáticos e jurídicos essenciais ao desate da lide, concernentes à prevalência do negociado sobre o legislado"
+  },
+  "TST-cb8922ae36f0b9afa31ea12bdf4cc484": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. Vale a norma coletiva de oito horas em turnos de revezamento, mesmo com horas extras frequentes. Para o STF, descumprir uma cláusula não é motivo para anulá-la.",
+   "trecho": "o eventual descumprimento de cláusula de norma coletiva não é, de todo modo, fundamento para a sua invalidade"
+  },
+  "TST-e74c002e2c0884094e4ec6d556ff806f": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. A cláusula limitava o adicional noturno de 65% às horas entre 22h e 5h. O tribunal regional a tinha anulado para o período anterior a 01/11/2018. O TST aceitou a cláusula e negou o adicional depois das 5h.",
+   "trecho": "impondo-se o reconhecimento da validade da cláusula coletiva, por não se tratar de matéria albergada pela vedação imposta na tese firmada pela Suprema Corte"
+  },
+  "TST-10a47defa62ad66d42573c7308a1349b": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa conseguiu validar a jornada de 8h48 em turnos de revezamento, apesar das horas extras frequentes. A turma mudou de posição depois de decisão do STF: só é pago como extra o que passou do limite combinado.",
+   "trecho": "tal circunstância não tem o condão de invalidá-la, ensejando, contudo, a condenação do empregador ao pagamento das horas que excederam os limites ajustados"
+  },
+  "TST-b653e1e51d933929f1b3aef033d35e73": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A trabalhadora ganhou. A norma coletiva dava participação proporcional nos lucros só a quem fosse demitido entre 2/8 e 31/12/2025, e ela saiu em março. O limite fere a igualdade. A turma aceitava cláusula assim e mudou para seguir a SDI-1.",
+   "trecho": "concluiu pela invalidade da norma coletiva em que autorizada a exclusão de determinados empregados do direito ao recebimento da PLR"
+  },
+  "TST-b7f6f72cc7159b74751628d91e9d1cff": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. A norma coletiva já deixava fixado quanto tempo de trajeto seria pago. O tribunal aceitou e tirou da condenação as horas extras de trajeto.",
+   "trecho": "temáticas às quais a Constituição expressamente autoriza a negociação e elaboração de normas coletivas de trabalho"
+  },
+  "TST-c7e06404f4e4d670fffb902fcdb5fac8": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. A norma coletiva calculava a hora extra só sobre o salário-base e, em troca, pagava adicional maior que o da lei. O tribunal aceitou e tirou as diferenças da condenação.",
+   "trecho": "as horas extras serão calculadas somente sobre o valor da hora normal em relação ao salário base (sem qualquer outra vantagem salarial), fixando em contrapartida adicional superior o legal"
+  },
+  "TST-f7313acec3d5951a432973d4f4cd3c9e": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. Valeram as normas coletivas que tiraram o pagamento do trajeto até 30/04/2011 e, depois, limitaram o tempo pago a entre 40 e 120 minutos por dia. O STF não limitou no tempo o efeito das suas teses.",
+   "trecho": "Ausente modulação dos efeitos das decisões, impõe-se reconhecer a validade das normas coletivas"
+  },
+  "TST-62172c495ee8b8a9df688dd309a03bf5": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. Vale a norma coletiva com turnos de revezamento de 8 horas e 48 minutos, feita para compensar a folga no sábado. Ela respeitou a jornada da semana e não feriu o mínimo de proteção.",
+   "trecho": "a negociação coletiva recaiu sobre direito de indisponibilidade relativa, não cabendo ao Poder Judiciário interferir na autonomia da vontade coletiva"
+  },
+  "TST-ce24dee36cd0547264f0c338b4a276b8": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. O tribunal aceitou a norma coletiva com turnos de 12 horas, em escala de quatro dias de trabalho por quatro de folga, e não deu horas extras.",
+   "trecho": "a Corte a quo considerou válida a norma coletiva que estabeleceu a escala de revezamento 4X4 com 12 horas de labor diário, e julgou indevido o pagamento de horas extras"
+  },
+  "TST-c41aa2a78fd19ef7c1d881ee02567374": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu dois pontos. Valem a cláusula que pagava adicional noturno de 30% só das 22h às 5h e a que não contava como jornada o tempo na empresa para fins particulares, como lanche e banco.",
+   "trecho": "é válida a norma coletiva que amplia o percentual do adicional noturno para 30%, limitando-o ao período de 22:00 a 5:00"
+  },
+  "TST-8e03a3c0ead407e8123147958e4ec9fc": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. Vale a norma coletiva que usa o divisor 220 na conta da hora extra de quem trabalha 40 horas por semana, porque esse direito pode ser negociado.",
+   "trecho": "o Regional respeitou a norma coletiva que estabeleceu o divisor 220 para a jornada semanal de 40 horas"
+  },
+  "TST-2601f26ec36f243ffb4e9326375e4b4b": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os trabalhadores perderam. O anuênio (adicional por tempo de serviço) foi criado por norma coletiva, e outra norma coletiva podia mudar sua natureza e limitar seus reflexos. O direito não acabou, só ganhou novo contorno.",
+   "trecho": "É legítima a alteração da natureza jurídica dos anuênios instituídos originalmente por norma coletiva, por meio de nova negociação coletiva"
+  },
+  "TST-32aff56a6597cfbc9787eb8196de8d39": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa perdeu, mas a cláusula não foi anulada. A norma coletiva pode limitar o adicional noturno ao período das 22h às 5h se pagar mais que a lei. Esta não dizia isso de forma expressa, e o adicional é devido também depois das 5h.",
+   "trecho": "Não havendo na norma coletiva disposição expressa que estipule a limitação do adicional noturno apenas a esse horário, é devido o seu pagamento nas horas prorrogadas"
+  },
+  "TST-e586c471bcaa3c7715314fca46e4724a": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa perdeu. A norma coletiva permitia até oito horas em turnos de revezamento, mas havia jornadas de mais de dez. A turma mandou pagar como extra tudo o que passou da 6ª hora. A decisão é de agosto de 2022 e aplicou a Súmula 423, hoje cancelada.",
+   "trecho": "descumprido o limite de 8 horas diárias previsto na norma coletiva, devido o pagamento, como extra, das horas que ultrapassarem a 6ª diária"
+  },
+  "TST-f8a7e48537b953d2454c358d243eb6f4": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. Valem a cláusula que não conta como jornada até 35 minutos de café da manhã antes do turno, em 2014 e 2015, e a que reduziu o intervalo para 45 minutos.",
+   "trecho": "o Regional considerou válida a disposição em norma coletiva que reduziu o intervalo intrajornada para 45 (quarenta e cinco) minutos"
+  },
+  "TST-622273646c97ad55998946dd519bc0cc": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa perdeu. A convenção coletiva reduziu a base de cálculo da periculosidade de eletricitários contratados quando valia a Lei 7.369/1985. Essa verba é de saúde e segurança do trabalho, e norma coletiva não pode reduzi-la.",
+   "trecho": "Não é válida norma coletiva mediante a qual se determina a incidência do referido adicional sobre o salário básico"
+  },
+  "TST-a1ebc3e861179641f6d529961c8813c8": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa perdeu, mas a cláusula não foi anulada. Ela só tirava da jornada os minutos usados para fins particulares. Troca de uniforme e deslocamento interno interessam à empresa, e os 20 minutos por dia foram pagos como extra.",
+   "trecho": "O mesmo, no entanto, não é possível concluir quando as atividades são de interesse exclusivo patronal, como nos casos de deslocamento interno e de troca de uniforme"
+  },
+  "TST-cdf6dc8624edccd2f34a755fd3b830cc": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. Vale a norma coletiva que paga as horas de trajeto com base só no piso salarial, porque esse direito pode ser negociado.",
+   "trecho": "o direito ao pagamento das horas in itinere não se trata de direito indisponível"
+  },
+  "TST-d1bfd2d9f8e848b53af3a560d6294a7b": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A trabalhadora perdeu. Vale a norma coletiva que não paga os minutos antes e depois do turno. Para a turma, esse direito pode ser negociado.",
+   "trecho": "o Regional respeitou a norma coletiva que estabeleceu a não incidência do pagamento dos minutos residuais"
+  },
+  "TST-d4c2565317981694ffea27556a92ef5c": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. Vale a norma coletiva que autorizou mais de oito horas por dia em turnos de revezamento, como manda o Tema 1046 do STF.",
+   "trecho": "ao concluir pela validade das normas coletivas que preveem a adoção do turno ininterrupto de revezamento em jornada superior a 8 horas por dia, decidiu em consonância com a tese vinculante"
+  },
+  "TST-28a9891ad1378f7850be0c706b094604": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco perdeu. O anuênio nasceu de regra interna e já fazia parte do contrato. Ter passado depois para os acordos coletivos não permite cortar o direito. Para a turma, o caso não é do Tema 1.046 do STF.",
+   "trecho": "a vantagem instituída por norma interna adere ao contrato de trabalho, não podendo sua posterior previsão em instrumentos coletivos autorizar a supressão da condição incorporada"
+  },
+  "TST-fd48242ea247e91ad339eadf0aca3f98": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A trabalhadora dizia que a norma coletiva da escala 12x36 só valia para empresas associadas a certas entidades patronais. O tribunal regional não respondeu, e o caso voltou para ele. O TST não decidiu se a cláusula vale para essa empresa.",
+   "trecho": "sem esclarecer se a autorização estava condicionada à associação da empregadora às entidades sindicais mencionadas e se a reclamada preenchia essa condição"
+  },
+  "TST-7418869638cdf5f381f7e8600372ff62": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. Vale a norma coletiva que deixa o professor dar mais de seis aulas por dia na mesma escola, em contrato anterior à Lei 13.415/2017. O limite de aulas pode ser negociado, porque a cláusula não acaba com o limite da jornada.",
+   "trecho": "disciplina a distribuição da carga horária, sem suprimir o direito constitucional à limitação da jornada de trabalho"
+  },
+  "TST-e42d0f1a7b6d9d459bf77376d463ccbb": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O bancário perdeu. Vale a norma coletiva que calcula a hora extra só sobre as verbas fixas do salário. O relator pensava diferente, mas a turma entendeu que essa base de cálculo pode ser negociada.",
+   "trecho": "a definição da base de cálculo das horas extras envolve direito de indisponibilidade relativa, podendo ocorrer sua restrição"
+  },
+  "TST-eed3f3773204a7ba4b8af5548dcf4f31": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O trabalhador ganhou em parte. Valeu a cláusula que não pagava o trajeto interno de até cinco minutos. Não valeu a que deixava sem pagar até 40 minutos por dia na entrada e na saída: a SDI-1 aceita no máximo 15 em cada ponta, 30 no total.",
+   "trecho": "a norma coletiva ampliou o limite de tolerância para 40 (quarenta) minutos diários, o que está em dissonância do entendimento desta Corte"
+  },
+  "TST-dc7e0f55d88b7cd3b2d4a624511309de": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa, que não é filiada ao sindicato, perdeu: tem de pagar o benefício social familiar que a norma coletiva criou para os trabalhadores. O caso é de cobrança da empresa, não de corte de direito do trabalhador.",
+   "trecho": "a obrigação discutida decorre de norma coletiva instituidora de benefício assistencial em favor dos trabalhadores"
+  },
+  "TST-bb723099392c83db16cad15c04884ac8": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa, que não é filiada ao sindicato, perdeu: tem de pagar o benefício social familiar que a norma coletiva criou para os trabalhadores. O caso é de cobrança da empresa, não de corte de direito do trabalhador.",
+   "trecho": "a obrigação discutida decorre de norma coletiva instituidora de benefício assistencial em favor dos trabalhadores"
+  },
+  "TST-9ef93f59f4047104d75dd0f804c75fe7": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa, que não é filiada ao sindicato, perdeu: tem de pagar o benefício social familiar que a norma coletiva criou para os trabalhadores. O caso é de cobrança da empresa, não de corte de direito do trabalhador.",
+   "trecho": "a obrigação discutida decorre de norma coletiva instituidora de benefício assistencial em favor dos trabalhadores"
+  },
+  "TST-835ed464fee0214a4dc1e37ea4b9fd60": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa, que não é filiada ao sindicato, perdeu: tem de pagar o benefício social familiar que a norma coletiva criou para os trabalhadores. O caso é de cobrança da empresa, não de corte de direito do trabalhador.",
+   "trecho": "a obrigação discutida decorre de norma coletiva instituidora de benefício assistencial em favor dos trabalhadores"
+  },
+  "TST-47aa9448c384b245107404c6508d44dd": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discutia-se a cláusula que paga uma hora extra fixa por dia a vendedores externos. Em maio de 2022, o tribunal deixou o processo parado à espera do STF (Tema 1046). Não disse se a cláusula vale.",
+   "trecho": "por medida de segurança jurídica, mantém-se o sobrestamento do feito até deliberação final do e. STF (Tema 1046)"
+  },
+  "TST-6362a63e1294c5c0e81c82a3b227fc48": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa perdeu. A turma explicou que não anulou a norma coletiva: a discussão era se a mudança na natureza do auxílio-alimentação valia para quem já era empregado antes dela.",
+   "trecho": "Em nenhum momento se declarou a invalidade da norma coletiva em si"
+  },
+  "TST-77ec3d8ef5325f2afdbf39c47d64d506": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa perdeu. O acordo previa turnos de 7h20, mas ela passava desse limite com frequência e não dava o intervalo combinado. Para a turma, quem descumpre o próprio acordo não pode usá-lo. A validade do acordo em si não foi negada.",
+   "trecho": "não se trata da análise da validade da norma coletiva pactuada entre as partes, mas do desrespeito ao pactuado pela própria reclamada"
+  },
+  "TST-ecc69f3f83e3686866e05b9bb07d2f0b": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. Valeu o acordo que deixa sem pagamento extra os 40 minutos antes e depois do turno, porque a turma entende que esse direito pode ser negociado.",
+   "trecho": "é válida a norma coletiva que estabelece que os 40 (quarenta) minutos anteriores e posteriores à jornada não serão computados como horas extras"
+  }
+ },
+ "resumo": {
+  "frase": "Em regra, sim: o STF decidiu que acordo ou convenção coletiva pode reduzir e até retirar direitos, mesmo sem dizer o que o trabalhador ganhou em troca. O limite são os direitos mínimos, como o salário mínimo e as normas de saúde e segurança do trabalho, que não podem ser cortados.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "A regra do STF (Tema 1.046)",
+    "texto": "Vale o que o sindicato negociou, mesmo que reduza direito previsto em lei e mesmo que o texto não diga qual foi a vantagem dada em troca [TST-baf3a018dd5bca54ab2b42e9ea35727c]. A exceção são os direitos absolutamente indisponíveis, o mínimo de proteção de todo trabalhador [TST-bef4391e48177cf7f00cb2bc224873df]. A regra vale também para acordos antigos: já foi aplicada a cláusulas de 2011 [TST-f7313acec3d5951a432973d4f4cd3c9e] e de 2014 e 2015 [TST-f8a7e48537b953d2454c358d243eb6f4]. A reforma trabalhista (Lei 13.467/2017) pôs na CLT uma lista do que pode e outra do que não pode ser negociado [TST-e74c002e2c0884094e4ec6d556ff806f]."
+   },
+   {
+    "titulo": "O que já foi aceito",
+    "texto": "A SDI-1, seção do TST que resolve divergências entre as turmas, aceitou cortar o pagamento do tempo de trajeto [TST-baf3a018dd5bca54ab2b42e9ea35727c], mudar a conta da hora extra de quem trabalha 40 horas por semana (Tema 316) [TST-ea09d9cba92d8747a0e67f5dc8a0a58c] e ter jornada de 8h48 em turnos de revezamento [TST-bd7ac350bf529c9d546680cb3263a0c5]. A Primeira Turma aceitou turnos de 12 horas, com quatro dias de trabalho e quatro de folga [TST-ce24dee36cd0547264f0c338b4a276b8], e intervalo de 45 minutos [TST-f8a7e48537b953d2454c358d243eb6f4]. Outras turmas validaram hora extra calculada só sobre parte do salário [TST-e42d0f1a7b6d9d459bf77376d463ccbb] [TST-c7e06404f4e4d670fffb902fcdb5fac8] e mais de seis aulas por dia para professor [TST-7418869638cdf5f381f7e8600372ff62]. A Quinta Turma também validou adicional noturno maior que o da lei, mas só das 22h às 5h [TST-5980a8b27651d6e84fc5d01267997737], e a Oitava exige que esse limite esteja escrito [TST-32aff56a6597cfbc9787eb8196de8d39]; o TST ainda vai fixar a regra geral (Tema 92)."
+   },
+   {
+    "titulo": "O que não pode ser cortado",
+    "texto": "Os exemplos que o STF deu são salário mínimo, normas de saúde e segurança, regras contra discriminação e liberdade de trabalho [TST-cccb94d8eabc7910df1b52a501c193d4]. O adicional de periculosidade está nesse grupo: a SDI-1 não aceitou pagar só em proporção ao tempo de risco [TST-bef4391e48177cf7f00cb2bc224873df] nem reduzir a base de cálculo de eletricitário com contrato encerrado antes da Lei 12.740/2012 [TST-cccb94d8eabc7910df1b52a501c193d4]. A Terceira Turma decidiu do mesmo modo [TST-622273646c97ad55998946dd519bc0cc]. Seguindo a SDI-1, a Quinta Turma também não aceitou a cláusula que dava participação proporcional nos lucros só a quem fosse demitido em certos meses, porque fere a igualdade [TST-b653e1e51d933929f1b3aef033d35e73]."
+   },
+   {
+    "titulo": "Quando a empresa descumpre o acordo",
+    "texto": "Em turnos de revezamento, fazer horas extras com frequência, acima do combinado, não anula o acordo, segundo a Sétima e a Terceira Turma. A empresa paga como extra só o que passou do limite negociado, e não tudo o que passou da 6ª hora [TST-10a47defa62ad66d42573c7308a1349b] [TST-c5f143d5482271721ea87e3a4650ace1]. A Segunda Turma mudou de posição depois de uma decisão do STF de abril de 2024 [TST-ad486412c2922472f26244a7a28f32c1]: em 2022, ainda mandava pagar desde a 6ª hora, com base na Súmula 423, que foi cancelada [TST-e586c471bcaa3c7715314fca46e4724a]. A Terceira Turma ressalva a jornada que já era prejudicial ou impossível de cumprir desde o começo [TST-c5f143d5482271721ea87e3a4650ace1]. Já a Sexta Turma, em dezembro de 2026, não deixou a empresa usar o acordo que ela mesma descumpria com frequência [TST-77ec3d8ef5325f2afdbf39c47d64d506]. O Pleno ainda vai fixar a regra geral (Tema 213)."
+   },
+   {
+    "titulo": "Minutos antes e depois do turno: há divergência",
+    "texto": "Em dezembro de 2026, a Sexta Turma seguiu a SDI-1: a norma pode deixar sem pagamento até 15 minutos na entrada e 15 na saída, e por isso não valeu a que chegava a 40 por dia [TST-eed3f3773204a7ba4b8af5548dcf4f31]. No mês anterior, a Quarta Turma tinha aceitado 40 minutos antes e depois do turno [TST-ecc69f3f83e3686866e05b9bb07d2f0b]. E a Primeira já tinha aceitado cláusula sem falar em limite de tempo [TST-d1bfd2d9f8e848b53af3a560d6294a7b] e outra de até 35 minutos para o café da manhã [TST-f8a7e48537b953d2454c358d243eb6f4]. O texto da cláusula também pesa: a Quarta Turma aceitou não pagar o tempo gasto com assuntos particulares [TST-c41aa2a78fd19ef7c1d881ee02567374], mas manteve o pagamento de troca de uniforme e deslocamento interno, que interessam à empresa [TST-a1ebc3e861179641f6d529961c8813c8]."
+   },
+   {
+    "titulo": "O que o TST ainda vai decidir",
+    "texto": "Até dezembro de 2026, faltava o TST decidir se a norma coletiva pode definir o grau de insalubridade (Tema 43), aumentar a jornada em ambiente insalubre sem licença prévia (Tema 149), adotar o ponto por exceção, que só registra o que foge do horário normal (Tema 151), e descontar a gratificação do bancário das horas extras ganhas na Justiça (Tema 28). Também está em aberto se ela pode acabar com vantagem criada por regra interna da empresa (Tema 315). Por enquanto, a Sexta Turma não deixou um banco cortar anuênio que nasceu de regra interna [TST-28a9891ad1378f7850be0c706b094604]. Já o anuênio criado por norma coletiva pode ser alterado por outra, segundo a Segunda Turma [TST-2601f26ec36f243ffb4e9326375e4b4b]."
+   }
+  ],
+  "favor": [
+   "TST-bef4391e48177cf7f00cb2bc224873df",
+   "TST-cccb94d8eabc7910df1b52a501c193d4",
+   "TST-b653e1e51d933929f1b3aef033d35e73",
+   "TST-622273646c97ad55998946dd519bc0cc",
+   "TST-28a9891ad1378f7850be0c706b094604"
+  ],
+  "contra": [
+   "TST-baf3a018dd5bca54ab2b42e9ea35727c",
+   "TST-ea09d9cba92d8747a0e67f5dc8a0a58c",
+   "TST-bd7ac350bf529c9d546680cb3263a0c5",
+   "TST-10a47defa62ad66d42573c7308a1349b",
+   "TST-ce24dee36cd0547264f0c338b4a276b8",
+   "TST-7418869638cdf5f381f7e8600372ff62"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-12-15",
+  "tribunais": {
+   "TST": {
+    "total": 13525,
+    "placar": {
+     "nao_conheceu": 2280,
+     "negou": 2506,
+     "aceitou": 7950,
+     "em_parte": 775,
+     "outro": 8,
+     "nao_identificado": 6
+    }
+   }
+  },
+  "internos": {
+   "TST": {
+    "total": 11842,
+    "placar": {
+     "negou": 8758,
+     "aceitou": 2155,
+     "nao_conheceu": 527,
+     "em_parte": 356,
+     "outro": 40,
+     "nao_identificado": 6
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 1046 do STF (repercussão geral)": "com tese",
+   "Tema 28 do TST (recurso repetitivo)": "sem tese",
+   "Tema 43 do TST (recurso repetitivo)": "sem tese",
+   "Tema 92 do TST (recurso repetitivo)": "sem tese",
+   "Tema 149 do TST (recurso repetitivo)": "sem tese",
+   "Tema 151 do TST (recurso repetitivo)": "sem tese",
+   "Tema 213 do TST (recurso repetitivo)": "sem tese",
+   "Tema 315 do TST (recurso repetitivo)": "sem tese",
+   "Tema 316 do TST (recurso repetitivo)": "com tese",
+   "Súmula 423 do TST": "cancelada",
+   "Súmula 277 do TST": "cancelada",
+   "OJ 15 da SDI-1 do TST": "cancelada",
+   "OJ 55 da SDI-1 do TST": "cancelada",
+   "OJ 69 da SDI-1 do TST": "cancelada",
+   "OJ 123 da SDI-1 do TST": "com tese",
+   "OJ 147 da SDI-1 do TST": "com tese",
+   "OJ 169 da SDI-1 do TST": "cancelada",
+   "OJ 182 da SDI-1 do TST": "cancelada",
+   "OJ 212 da SDI-1 do TST": "cancelada",
+   "OJ 234 da SDI-1 do TST": "cancelada",
+   "OJ 309 da SDI-1 do TST": "cancelada",
+   "OJ 342 da SDI-1 do TST": "cancelada",
+   "OJ 346 da SDI-1 do TST": "com tese",
+   "OJ 367 da SDI-1 do TST": "com tese",
+   "OJ 372 da SDI-1 do TST": "cancelada",
+   "OJ 413 da SDI-1 do TST": "com tese",
+   "OJ 418 da SDI-1 do TST": "cancelada",
+   "OJ 420 da SDI-1 do TST": "com tese",
+   "OJ 40 da SDI-2 do TST": "cancelada",
+   "OJ 54 da SDI-2 do TST": "com tese",
+   "OJ 64 da SDI-2 do TST": "com tese",
+   "OJ 142 da SDI-2 do TST": "com tese",
+   "OJ 1 da SDC do TST": "cancelada",
+   "OJ transitória 49 da SDI-1 do TST": "com tese",
+   "OJ transitória 61 da SDI-1 do TST": "com tese",
+   "OJ transitória 62 da SDI-1 do TST": "com tese",
+   "OJ transitória 64 da SDI-1 do TST": "com tese",
+   "OJ transitória 72 da SDI-1 do TST": "com tese",
+   "OJ transitória 73 da SDI-1 do TST": "com tese",
+   "Súmula 85 do TST": "com tese",
+   "Súmula 102 do TST": "com tese",
+   "Súmula 191 do TST": "com item cancelado",
+   "Súmula 374 do TST": "com tese",
+   "Súmula 375 do TST": "cancelada",
+   "Súmula 384 do TST": "com tese",
+   "Súmula 437 do TST": "cancelada",
+   "Súmula 444 do TST": "cancelada",
+   "Súmula 449 do TST": "cancelada",
+   "Tema 2 do TST (recurso repetitivo)": "com tese",
+   "Tema 13 do TST (recurso repetitivo)": "com tese",
+   "Tema 51 do TST (recurso repetitivo)": "com tese",
+   "Tema 78 do TST (recurso repetitivo)": "com tese",
+   "Tema 102 do TST (recurso repetitivo)": "sem tese",
+   "Tema 112 do TST (recurso repetitivo)": "com tese",
+   "Tema 147 do TST (recurso repetitivo)": "sem tese",
+   "Tema 152 do TST (recurso repetitivo)": "sem tese",
+   "Tema 167 do TST (recurso repetitivo)": "com tese",
+   "Tema 178 do TST (recurso repetitivo)": "com tese",
+   "Tema 205 do TST (recurso repetitivo)": "sem tese",
+   "Tema 258 do TST (recurso repetitivo)": "com tese",
+   "Tema 269 do TST (recurso repetitivo)": "com tese",
+   "Tema 282 do TST (recurso repetitivo)": "com tese",
+   "Tema 299 do TST (recurso repetitivo)": "sem tese",
+   "Tema 300 do TST (recurso repetitivo)": "sem tese",
+   "Tema 309 do TST (recurso repetitivo)": "com tese"
+  }
+ }
+}
