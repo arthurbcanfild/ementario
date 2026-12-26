@@ -48,10 +48,7 @@ jobs:
       - name: Súmulas, temas repetitivos e teses do STF
         run: |
           sudo apt-get install -y -q poppler-utils >/dev/null
-          python3 coleta/precedentes_stj.py & a=$!
-          python3 coleta/precedentes_stf.py & b=$!
-          python3 coleta/precedentes_tst.py & c=$!
-          wait $a; wait $b; wait $c
+          coleta/precedentes.sh
       - run: npm run -s montar
       - run: npm run -s teste
       - name: Conferir resumos e avisar o que precisa ser refeito
