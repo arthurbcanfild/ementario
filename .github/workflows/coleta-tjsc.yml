@@ -1,6 +1,6 @@
 name: Coleta do TJSC (portal antigo)
-# Uma vez só: o portal parou em outubro de 2025. Roda em partes, porque cada
-# tarefa do GitHub dura no máximo 6 horas. Vai do mais recente para o mais antigo. O que foi lido é guardado a cada hora.
+# Uma vez só: o portal parou em outubro de 2025. Vai do mais recente para o mais antigo
+# e guarda o que leu a cada meia hora; se parar no meio, a próxima execução continua dali.
 on:
   workflow_dispatch:
   push:
@@ -10,61 +10,19 @@ permissions:
   contents: write
 concurrency: { group: coleta-tjsc, cancel-in-progress: false }
 jobs:
-  parte1:
+  coleta:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    outputs: { fim: "${{ steps.coleta.outputs.fim }}" }
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.ref_name }}" }
       - run: coleta/estado.sh baixar TJSC
-      - id: coleta
-        run: |
-          for hora in 1 2 3 4 5; do
-            codigo=0; python3 coleta/tjsc.py --horas 1 || codigo=$?
+      - run: |
+          for vez in $(seq 10); do
+            codigo=0; python3 coleta/tjsc.py --horas 0.5 || codigo=$?
             [ $codigo -eq 0 ] || [ $codigo -eq 3 ] || [ $codigo -eq 4 ] || exit $codigo
             coleta/estado.sh enviar TJSC
-            [ $codigo -ne 3 ] || { echo "::warning::O portal do TJSC pediu para parar. O que foi lido está guardado."; echo "fim=sim" >> "$GITHUB_OUTPUT"; exit 0; }
-            [ $codigo -ne 4 ] || { echo "Coleta do TJSC completa."; echo "fim=sim" >> "$GITHUB_OUTPUT"; exit 0; }
-          done
-  parte2:
-    needs: parte1
-    if: needs.parte1.outputs.fim != 'sim'
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    outputs: { fim: "${{ steps.coleta.outputs.fim }}" }
-    env: { GH_TOKEN: "${{ github.token }}" }
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: "${{ github.ref_name }}" }
-      - run: coleta/estado.sh baixar TJSC
-      - id: coleta
-        run: |
-          for hora in 1 2 3 4 5; do
-            codigo=0; python3 coleta/tjsc.py --horas 1 || codigo=$?
-            [ $codigo -eq 0 ] || [ $codigo -eq 3 ] || [ $codigo -eq 4 ] || exit $codigo
-            coleta/estado.sh enviar TJSC
-            [ $codigo -ne 3 ] || { echo "::warning::O portal do TJSC pediu para parar. O que foi lido está guardado."; echo "fim=sim" >> "$GITHUB_OUTPUT"; exit 0; }
-            [ $codigo -ne 4 ] || { echo "Coleta do TJSC completa."; echo "fim=sim" >> "$GITHUB_OUTPUT"; exit 0; }
-          done
-  parte3:
-    needs: parte2
-    if: needs.parte2.outputs.fim != 'sim'
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    outputs: { fim: "${{ steps.coleta.outputs.fim }}" }
-    env: { GH_TOKEN: "${{ github.token }}" }
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: "${{ github.ref_name }}" }
-      - run: coleta/estado.sh baixar TJSC
-      - id: coleta
-        run: |
-          for hora in 1 2 3 4 5; do
-            codigo=0; python3 coleta/tjsc.py --horas 1 || codigo=$?
-            [ $codigo -eq 0 ] || [ $codigo -eq 3 ] || [ $codigo -eq 4 ] || exit $codigo
-            coleta/estado.sh enviar TJSC
-            [ $codigo -ne 3 ] || { echo "::warning::O portal do TJSC pediu para parar. O que foi lido está guardado."; echo "fim=sim" >> "$GITHUB_OUTPUT"; exit 0; }
-            [ $codigo -ne 4 ] || { echo "Coleta do TJSC completa."; echo "fim=sim" >> "$GITHUB_OUTPUT"; exit 0; }
+            [ $codigo -ne 3 ] || { echo "::warning::O portal do TJSC pediu para parar. O que foi lido está guardado."; exit 0; }
+            [ $codigo -ne 4 ] || { echo "Coleta do TJSC completa."; exit 0; }
           done

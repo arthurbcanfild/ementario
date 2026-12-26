@@ -1,5 +1,5 @@
 // Ajustes do site. `contato` aparece na página de remoção: preencher antes de publicar.
-export const CONFIG = { nome: "Ementário", dados: "dados/", contato: "" };
+export const CONFIG = { nome: "Ementário", dados: "dados/", contato: "deckbox27@gmail.com" };
 export const RESULTADOS = {
   negou: { nome: "Negou", placar: ["negou o recurso ou pedido", "negaram o recurso ou pedido"], cor: "var(--r-negou)" },
   nao_conheceu: { nome: "Não conheceu", placar: ["nem analisou o mérito (não conheceu)", "nem analisaram o mérito (não conheceram)"], cor: "var(--r-nc)" },
