@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/coleta-semanal.yml, coleta/estado.sh, "site/**", "indexador/**", "temas/**"]
+    paths: [.github/workflows/coleta-semanal.yml, coleta/estado.sh, coleta/regras.py, coleta/reprocessar.py, "site/**", "indexador/**", "temas/**"]
 permissions:
   contents: write
 concurrency: { group: coleta, cancel-in-progress: false }
