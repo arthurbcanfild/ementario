@@ -1,0 +1,15 @@
+**
+!Dockerfile
+!deploy/
+!deploy/fly/
+!deploy/fly/**
+!site/
+!site/**
+!indexador/
+!indexador/paginas.mjs
+!coleta/
+!coleta/enunciados_cjf.json
+!coleta/orientacoes.json
+!package.json
+!LICENSE
+!LICENSE-RESUMOS
