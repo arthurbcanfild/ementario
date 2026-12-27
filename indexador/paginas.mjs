@@ -40,10 +40,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   }
   const ultimo = dias.filter(Boolean).sort().at(-1) ?? "";
   gravar("index.html", provaDoGoogle(comCartao(ler("index.html"), "index.html"))); gravar("entendimentos.html", comCartao(comTemas(ler("entendimentos.html"), temas), "entendimentos.html"));
-  for (const f of ["cobertura.html", "sobre.html", "ia.html"]) gravar(f, comCartao(ler(f), f));
+  for (const f of ["calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "a-decidir.html", "cobertura.html", "sobre.html", "ia.html"]) gravar(f, comCartao(ler(f), f));
   for (const f of ["pasta.html", "tema.html"]) gravar(f, semBuscador(comCartao(ler(f), f)));
-  gravar("sitemap.xml", mapaDoSite([["", ultimo], ["entendimentos.html", ultimo], ["cobertura.html", ultimo], ["sobre.html", ""], ["ia.html", ""], ...mapa]));
+  gravar("sitemap.xml", mapaDoSite([["", ultimo], ["entendimentos.html", ultimo], ["calculadora.html", ""], ["pensao.html", ""], ["juros.html", ""], ["dano-moral.html", ""], ["a-decidir.html", ultimo], ["cobertura.html", ultimo], ["sobre.html", ""], ["ia.html", ""], ...mapa]));
   // a hospedagem mostra esta página em qualquer endereço que não existe: os links precisam partir da raiz do site
   gravar("404.html", ler("404.html").replace("<head>", `<head>\n<base href="${new URL(CONFIG.endereco).pathname}">`));
-  console.log(`páginas: ${temas.length} temas com endereço próprio e ${mapa.length + 5} endereços no mapa do site`);
+  console.log(`páginas: ${temas.length} temas com endereço próprio e ${mapa.length + 10} endereços no mapa do site`);
 }

@@ -104,7 +104,9 @@
    1139,
    1154,
    1241,
-   1381
+   1381,
+   1502,
+   1508
   ],
   "vigiar": "33, ?§ ?4|trafico privilegiado",
   "stf": {
@@ -126,6 +128,7 @@
  },
  {
   "slug": "prisao-preventiva",
+  "enunciados": [1438, 1439, 1440],
   "titulo": "Prisão preventiva e garantia da ordem pública",
   "area": "Criminal",
   "pergunta": "O que justifica manter alguém preso antes da condenação?",
@@ -369,6 +372,7 @@
  },
  {
   "slug": "acordo-de-nao-persecucao-penal",
+  "enunciados": [1432, 1433, 1430],
   "titulo": "Acordo para não ser processado (ANPP)",
   "area": "Criminal",
   "pergunta": "Quem pode fazer acordo com o Ministério Público em vez de responder ao processo?",
@@ -413,7 +417,9 @@
   "sumulas": [],
   "temas": [
    1098,
-   1303
+   1303,
+   1497,
+   1500
   ],
   "vigiar": "nao persecucao",
   "tambem": [
@@ -558,7 +564,9 @@
    1262,
    1318,
    1351,
-   1394
+   1394,
+   1481,
+   1505
   ],
   "vigiar": "pena-base|maus antecedentes|circunstancias? judicia",
   "stf": {
@@ -726,6 +734,7 @@
  },
  {
   "slug": "prisao-domiciliar",
+  "enunciados": [1446],
   "titulo": "Prisão domiciliar",
   "area": "Criminal",
   "pergunta": "Quem consegue cumprir a prisão em casa?",
@@ -795,6 +804,7 @@
  },
  {
   "slug": "progressao-de-regime",
+  "enunciados": [1445, 1451],
   "titulo": "Progressão de regime e exame criminológico",
   "area": "Execução penal",
   "pergunta": "O que o juiz olha para passar o preso para um regime mais leve?",
@@ -865,6 +875,12 @@
   ],
   "leis": [
    {
+    "nome": "Lei 15.402/2026",
+    "desde": "2026-05-08",
+    "texto": "Nos crimes comuns, a regra geral passou a ser um sexto da pena; antes eram 16% para o primário sem violência. Continuam 20% para o reincidente sem violência, 25% para o primário e 30% para o reincidente em crime com violência ou grave ameaça. Os de 25% e 30% não valem para os crimes contra a democracia. O STF validou a lei em dezembro de 2026. Regra mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15402-8-maio-2026-799086-publicacaooriginal-179231-pl.html"
+   },
+   {
     "nome": "Lei 15.358/2026",
     "desde": "2026-03-25",
     "texto": "O tempo mínimo para progredir subiu nos crimes hediondos e equiparados, como o tráfico: 70% da pena para o primário e 80% para o reincidente nesse tipo de crime. São 75% no feminicídio e 85% para o reincidente em crime hediondo com morte. Regra mais dura só vale para crime cometido a partir dessa data.",
@@ -880,6 +896,7 @@
  },
  {
   "slug": "falta-grave",
+  "enunciados": [1448, 1450],
   "titulo": "Falta grave na prisão",
   "area": "Execução penal",
   "pergunta": "Quando o preso leva falta grave e o que ele perde com isso?",
@@ -941,7 +958,9 @@
    709,
    1126,
    1320,
-   1347
+   1347,
+   1440,
+   1506
   ],
   "vigiar": "falta (?:grave|disciplinar)",
   "stf": {
@@ -1028,7 +1047,8 @@
   "temas": [
    1195,
    1277,
-   1336
+   1336,
+   1499
   ],
   "vigiar": "indulto|comutacao de pena",
   "stf": {
@@ -1113,6 +1133,7 @@
    917,
    1120,
    1236,
+   1270,
    1278,
    1357
   ],
@@ -1216,6 +1237,7 @@
  },
  {
   "slug": "prisao-civil-alimentos",
+  "enunciados": [591, 857],
   "titulo": "Prisão por dívida de pensão alimentícia",
   "area": "Família e sucessões",
   "pergunta": "Quem deve pensão pode ser preso em quais casos?",
@@ -1279,6 +1301,7 @@
  },
  {
   "slug": "partilha-de-bens",
+  "enunciados": [399, 753, 1813],
   "titulo": "Partilha de bens no divórcio e na união estável",
   "area": "Família e sucessões",
   "pergunta": "O que entra na divisão dos bens do casal?",
@@ -1353,6 +1376,7 @@
  },
  {
   "slug": "uniao-estavel",
+  "enunciados": [753, 2080, 276, 593],
   "titulo": "Reconhecimento de união estável",
   "area": "Família e sucessões",
   "pergunta": "O que prova que o casal vivia em união estável?",
@@ -1423,6 +1447,7 @@
  },
  {
   "slug": "investigacao-de-paternidade",
+  "enunciados": [501, 588, 369, 589, 590],
   "titulo": "Reconhecimento e contestação de paternidade",
   "area": "Família e sucessões",
   "pergunta": "Quando a paternidade é reconhecida ou desfeita?",
@@ -1496,6 +1521,7 @@
  },
  {
   "slug": "nome-negativado",
+  "enunciados": [624, 401],
   "titulo": "Nome negativado por engano",
   "area": "Consumidor",
   "pergunta": "Quem teve o nome sujo sem dever recebe indenização?",
@@ -1553,7 +1579,9 @@
    41,
    59,
    735,
-   922
+   922,
+   1264,
+   1482
   ],
   "vigiar": "cadastros? de (?:inadimplentes|protecao ao credito)|orgaos? de protecao ao credito",
   "tambem": [
@@ -1566,6 +1594,7 @@
  },
  {
   "slug": "seguro-de-vida-invalidez",
+  "enunciados": [498],
   "titulo": "Seguro de vida e invalidez",
   "area": "Consumidor",
   "pergunta": "A seguradora pode negar ou pagar só parte do seguro por invalidez?",
@@ -1649,6 +1678,7 @@
  },
  {
   "slug": "atraso-de-voo",
+  "enunciados": [493],
   "titulo": "Voo atrasado, cancelado ou mala perdida",
   "area": "Consumidor",
   "pergunta": "Quando a companhia aérea precisa indenizar o passageiro?",
@@ -1788,6 +1818,7 @@
  },
  {
   "slug": "golpe-e-fraude-bancaria",
+  "enunciados": [356],
   "titulo": "Golpes e fraudes bancárias",
   "area": "Bancário",
   "pergunta": "O banco tem que devolver o dinheiro de quem caiu em golpe?",
@@ -1861,6 +1892,8 @@
  },
  {
   "slug": "juros-abusivos",
+  "enunciados": [427],
+  "orientacoes": {"procon-sp": [3]},
   "titulo": "Juros abusivos em empréstimo",
   "area": "Bancário",
   "pergunta": "Quando os juros de um empréstimo são altos demais e o juiz manda baixar?",
@@ -1922,7 +1955,8 @@
    27,
    28,
    234,
-   1378
+   1378,
+   1474
   ],
   "vigiar": "abusividade d[oa]s? (?:taxa|juros)|juros remuneratorios[^.]{0,80}(?:abusiv|taxa media)",
   "tambem": [
@@ -2081,6 +2115,7 @@
  },
  {
   "slug": "busca-e-apreensao-de-veiculo",
+  "enunciados": [1655, 427],
   "titulo": "Carro financiado tomado por falta de pagamento",
   "area": "Bancário",
   "pergunta": "O que o banco precisa fazer para tomar o carro financiado?",
@@ -2135,7 +2170,9 @@
    722,
    1040,
    1132,
-   1279
+   1279,
+   1488,
+   1511
   ],
   "vigiar": "busca e apreensao[^.]{0,120}(?:fiduci|911)|constituicao em mora|purga(?:cao)? da mora",
   "tambem": [
@@ -2149,6 +2186,8 @@
  },
  {
   "slug": "plano-de-saude-cobertura",
+  "enunciados": [2316, 2305, 2308, 2285],
+  "orientacoes": {"cnj-saude": [144, 24, 169, 36, 170, 20]},
   "titulo": "Plano de saúde que nega tratamento",
   "area": "Saúde",
   "pergunta": "O plano pode recusar o tratamento que o médico pediu?",
@@ -2227,10 +2266,13 @@
    1295,
    1314,
    1316,
+   1340,
    1365,
    1375,
    1463,
-   1467
+   1467,
+   1479,
+   1513
   ],
   "vigiar": "planos? de saude",
   "tambem": [
@@ -2246,6 +2288,8 @@
  },
  {
   "slug": "plano-de-saude-reajuste",
+  "enunciados": [2310, 2289, 2303],
+  "orientacoes": {"cnj-saude": [35]},
   "titulo": "Aumento da mensalidade do plano de saúde",
   "area": "Saúde",
   "pergunta": "Quando o aumento do plano de saúde é abusivo?",
@@ -2318,6 +2362,8 @@
  },
  {
   "slug": "erro-medico",
+  "enunciados": [416, 2299, 362],
+  "orientacoes": {"cnj-saude": [66]},
   "titulo": "Erro médico e de hospital",
   "area": "Saúde",
   "pergunta": "Quando o médico ou o hospital precisa indenizar o paciente?",
@@ -2388,6 +2434,8 @@
  },
  {
   "slug": "fornecimento-de-medicamento",
+  "enunciados": [2282, 2315, 2291, 2296, 2327],
+  "orientacoes": {"cnj-saude": [132, 131, 127, 161, 153, 134]},
   "titulo": "Remédio e tratamento pelo SUS",
   "area": "Saúde",
   "pergunta": "Quando o poder público é obrigado a fornecer o remédio?",
@@ -2476,6 +2524,7 @@
  },
  {
   "slug": "atraso-na-entrega-de-imovel",
+  "enunciados": [216, 434],
   "titulo": "Atraso na entrega de imóvel na planta",
   "area": "Imobiliário",
   "pergunta": "O que o comprador recebe quando a construtora atrasa?",
@@ -2545,6 +2594,7 @@
  },
  {
   "slug": "desistir-da-compra-de-imovel",
+  "enunciados": [434, 431],
   "titulo": "Desistir da compra de imóvel",
   "area": "Imobiliário",
   "pergunta": "Quem desiste da compra recebe quanto do que já pagou?",
@@ -2607,6 +2657,7 @@
    938,
    1002,
    1095,
+   1348,
    1420,
    1464,
    1465,
@@ -2625,6 +2676,7 @@
  },
  {
   "slug": "usucapiao",
+  "enunciados": [566, 324, 852, 854, 569, 853],
   "titulo": "Usucapião",
   "area": "Imobiliário",
   "pergunta": "Quando quem mora há anos em um imóvel vira dono dele?",
@@ -2696,6 +2748,7 @@
  },
  {
   "slug": "reintegracao-de-posse",
+  "enunciados": [706, 564, 293, 1722],
   "titulo": "Reintegração de posse",
   "area": "Imobiliário",
   "pergunta": "Quando a pessoa consegue de volta o imóvel que outra ocupou?",
@@ -2765,6 +2818,7 @@
  },
  {
   "slug": "vicios-de-construcao",
+  "enunciados": [337, 627],
   "titulo": "Imóvel com defeito de construção",
   "area": "Imobiliário",
   "pergunta": "Quem responde por rachaduras, infiltrações e outros defeitos da obra?",
@@ -2915,6 +2969,7 @@
  },
  {
   "slug": "acidente-de-transito",
+  "enunciados": [370, 413, 398],
   "titulo": "Acidente de trânsito e indenização",
   "area": "Civil",
   "pergunta": "Quem paga e quanto paga depois de um acidente de trânsito?",
@@ -2986,6 +3041,7 @@
  },
  {
   "slug": "ofensa-na-internet-e-na-imprensa",
+  "enunciados": [236, 841, 834, 2062, 1830],
   "titulo": "Ofensa na internet, na imprensa e uso de imagem",
   "area": "Civil",
   "pergunta": "Quando uma postagem, notícia ou foto gera indenização?",
@@ -3059,6 +3115,7 @@
  },
  {
   "slug": "penhora-de-salario",
+  "enunciados": [2100],
   "titulo": "Penhora de salário e de conta",
   "area": "Processo civil",
   "pergunta": "O salário ou o dinheiro da conta pode ser tomado para pagar dívida?",
@@ -3114,7 +3171,8 @@
    1153,
    1230,
    1235,
-   1285
+   1285,
+   1484
   ],
   "vigiar": "impenhora[^.]{0,60}(?:salari|remunera|quantia|verbas)|penhora[^.]{0,60}(?:salari|remunera)",
   "tambem": [
@@ -3127,6 +3185,7 @@
  },
  {
   "slug": "bem-de-familia",
+  "enunciados": [342],
   "titulo": "Bem de família: a casa pode ser penhorada?",
   "area": "Processo civil",
   "pergunta": "Quando a casa da família pode ser tomada para pagar dívida?",
@@ -3205,6 +3264,7 @@
  },
  {
   "slug": "justica-gratuita",
+  "enunciados": [2073, 1758],
   "titulo": "Justiça gratuita",
   "area": "Processo civil",
   "pergunta": "Quem pode entrar com processo sem pagar as custas?",
@@ -3252,7 +3312,9 @@
   ],
   "temas": [
    1178,
-   1424
+   1424,
+   1494,
+   1504
   ],
   "vigiar": "gratuidade (?:da|de) justica|gratuidade judiciaria|justica gratuita",
   "tambem": [
@@ -3274,6 +3336,7 @@
  },
  {
   "slug": "honorarios-por-equidade",
+  "enunciados": [1049, 1024],
   "titulo": "Valor dos honorários que o perdedor paga",
   "area": "Processo civil",
   "pergunta": "Quando o juiz pode fixar os honorários do advogado sem seguir o percentual?",
@@ -3317,7 +3380,8 @@
    1076,
    1265,
    1313,
-   1388
+   1388,
+   1453
   ],
   "vigiar": "apreciacao equitativa|equidade[^.]{0,60}honorari|honorari[^.]{0,100}equidade",
   "stf": {
@@ -3338,6 +3402,7 @@
  },
  {
   "slug": "desconsideracao-da-personalidade-juridica",
+  "enunciados": [239, 243, 249, 1341, 1242],
   "titulo": "Cobrar a dívida da empresa dos sócios",
   "area": "Empresarial",
   "pergunta": "Quando a dívida da empresa pode ser cobrada dos bens dos sócios?",
@@ -3400,6 +3465,7 @@
  },
  {
   "slug": "recuperacao-judicial-cobranca",
+  "enunciados": [1303, 124, 127, 1950],
   "titulo": "Cobrar empresa em recuperação judicial",
   "area": "Empresarial",
   "pergunta": "Quem tem dinheiro a receber de empresa em recuperação consegue cobrar?",
@@ -3458,7 +3524,8 @@
    885,
    1051,
    1145,
-   1391
+   1391,
+   1510
   ],
   "vigiar": "recuperacao judicial",
   "tambem": [
@@ -3632,6 +3699,7 @@
  },
  {
   "slug": "aposentadoria-especial",
+  "enunciados": [2006, 2007, 2013, 2012, 1992],
   "titulo": "Aposentadoria especial e tempo especial",
   "area": "Previdenciário",
   "pergunta": "Que trabalho conta como especial para se aposentar antes?",
@@ -3697,7 +3765,8 @@
    1090,
    1124,
    1291,
-   1366
+   1366,
+   1475
   ],
   "vigiar": "atividade especial|tempo especial|aposentadoria especial|agente nocivo|condicoes especiais",
   "tambem": [
@@ -3718,6 +3787,7 @@
  },
  {
   "slug": "pensao-por-morte",
+  "enunciados": [2002, 1986, 2014, 1984],
   "titulo": "Pensão por morte",
   "area": "Previdenciário",
   "pergunta": "Quem tem direito à pensão quando o segurado morre?",
@@ -3802,6 +3872,7 @@
  },
  {
   "slug": "aposentadoria-rural",
+  "enunciados": [2397, 1999],
   "titulo": "Aposentadoria do trabalhador rural",
   "area": "Previdenciário",
   "pergunta": "Como provar o trabalho no campo para se aposentar?",
@@ -3888,6 +3959,7 @@
  },
  {
   "slug": "auxilio-acidente",
+  "enunciados": [1991, 2009],
   "titulo": "Auxílio-acidente do INSS",
   "area": "Previdenciário",
   "pergunta": "Quem ficou com sequela de acidente recebe do INSS?",
@@ -3961,6 +4033,7 @@
  },
  {
   "slug": "beneficio-por-incapacidade",
+  "enunciados": [2016, 2010, 2018, 2015, 2004],
   "titulo": "Auxílio-doença e aposentadoria por invalidez",
   "area": "Previdenciário",
   "pergunta": "O que o INSS e a Justiça exigem de quem não consegue mais trabalhar?",
@@ -4043,6 +4116,7 @@
  },
  {
   "slug": "bpc-loas",
+  "enunciados": [2020, 2019, 2023, 2025, 2021],
   "titulo": "BPC/LOAS: idoso e pessoa com deficiência",
   "area": "Previdenciário",
   "pergunta": "Quem consegue o benefício de um salário mínimo do INSS sem ter contribuído?",
@@ -4213,7 +4287,8 @@
    1213,
    1257,
    1284,
-   1397
+   1397,
+   1501
   ],
   "vigiar": "improbidade|8\\.429",
   "tambem": [
@@ -4378,6 +4453,7 @@
  },
  {
   "slug": "construcao-em-area-de-preservacao",
+  "enunciados": [2204, 2222, 2175],
   "titulo": "Construção em área de preservação",
   "area": "Ambiental",
   "pergunta": "Quem construiu perto de rio, praia ou mangue precisa demolir?",
@@ -4455,6 +4531,7 @@
  },
  {
   "slug": "crime-ambiental",
+  "enunciados": [2237, 2238, 2192],
   "titulo": "Crime ambiental",
   "area": "Ambiental",
   "pergunta": "Quando desmatar, poluir ou pescar vira crime?",
@@ -4538,6 +4615,7 @@
  },
  {
   "slug": "alimentos-avoengos",
+  "enunciados": [387, 857],
   "titulo": "Pensão paga pelos avós",
   "area": "Família e sucessões",
   "pergunta": "Quando os avós têm de pagar pensão aos netos?",
@@ -4601,6 +4679,7 @@
  },
  {
   "slug": "guarda-e-convivencia",
+  "enunciados": [832, 836, 838, 843, 357, 2103],
   "titulo": "Guarda dos filhos e direito de visita",
   "area": "Família e sucessões",
   "pergunta": "Com quem ficam os filhos e quando a guarda muda?",
@@ -4671,6 +4750,7 @@
  },
  {
   "slug": "poder-familiar-e-adocao",
+  "enunciados": [507, 217, 1812],
   "titulo": "Perda do poder familiar e adoção",
   "area": "Família e sucessões",
   "pergunta": "Quando os pais perdem os filhos e a adoção é autorizada?",
@@ -4735,6 +4815,7 @@
  },
  {
   "slug": "valor-da-pensao",
+  "enunciados": [644, 843, 383],
   "titulo": "Valor da pensão: aumentar ou diminuir",
   "area": "Família e sucessões",
   "pergunta": "O que faz a pensão subir ou descer?",
@@ -4810,6 +4891,7 @@
  },
  {
   "slug": "fim-da-pensao",
+  "enunciados": [394, 519, 516],
   "titulo": "Fim da pensão: filho maior e ex-cônjuge",
   "area": "Família e sucessões",
   "pergunta": "Quando quem paga pensão pode parar de pagar?",
@@ -4878,6 +4960,7 @@
  },
  {
   "slug": "curatela",
+  "enunciados": [645, 1176, 1177, 1179, 1004, 2079],
   "titulo": "Curatela e interdição",
   "area": "Família e sucessões",
   "pergunta": "Quando alguém passa a precisar de curador, e para quais atos?",
@@ -5084,7 +5167,9 @@
    1186,
    1189,
    1197,
-   1333
+   1333,
+   1498,
+   1503
   ],
   "stf": {
    "RG": [
@@ -5304,7 +5389,8 @@
   "temas": [
    992,
    1269,
-   1361
+   1361,
+   1509
   ],
   "vigiar": "ato infracional|atos infracionais|socioeducativ|socio-educativ",
   "tambem": [
@@ -5578,6 +5664,7 @@
   ],
   "temas": [
    596,
+   1256,
    1259
   ],
   "stf": {
@@ -5605,6 +5692,7 @@
  },
  {
   "slug": "receptacao",
+  "enunciados": [1426],
   "titulo": "Receptação: comprar coisa roubada",
   "area": "Criminal",
   "pergunta": "Quem é pego com um bem roubado responde mesmo dizendo que não sabia?",
@@ -5924,7 +6012,9 @@
   "sumulas": [],
   "temas": [
    983,
-   1389
+   1337,
+   1389,
+   1480
   ],
   "vigiar": "387|reparacao[^.]{0,40}danos?[^.]{0,80}vitima",
   "tambem": [
@@ -5937,6 +6027,7 @@
  },
  {
   "slug": "excesso-de-prazo-na-prisao",
+  "enunciados": [1439],
   "titulo": "Preso há muito tempo sem julgamento",
   "area": "Criminal",
   "pergunta": "Quando a demora do processo faz soltar quem está preso?",
@@ -6126,6 +6217,7 @@
  },
  {
   "slug": "livramento-condicional",
+  "enunciados": [1422, 1444, 1452],
   "titulo": "Livramento condicional",
   "area": "Execução penal",
   "pergunta": "O que o preso precisa para sair em livramento condicional?",
@@ -6202,6 +6294,7 @@
  },
  {
   "slug": "pena-de-multa",
+  "enunciados": [1451, 1447],
   "titulo": "Condenado que não pode pagar a multa",
   "area": "Execução penal",
   "pergunta": "Quem cumpriu a prisão, mas não pagou a multa, fica livre da pena?",
@@ -6268,6 +6361,7 @@
  },
  {
   "slug": "dano-causado-pelo-estado",
+  "enunciados": [1419],
   "titulo": "Dano causado pelo Estado",
   "area": "Administrativo",
   "pergunta": "Quando o Estado ou a prefeitura precisa indenizar?",
@@ -6408,6 +6502,7 @@
  },
  {
   "slug": "divida-de-condominio",
+  "enunciados": [574, 1021],
   "titulo": "Dívida de condomínio",
   "area": "Imobiliário",
   "pergunta": "Quem responde pela dívida do condomínio, e o apartamento pode ser penhorado?",
@@ -6467,7 +6562,8 @@
    949,
    1266,
    1349,
-   1391
+   1391,
+   1478
   ],
   "vigiar": "(?:cotas?|despesas?|debitos?|taxas?|obrigacoes) condominia",
   "tambem": [
@@ -6481,6 +6577,7 @@
  },
  {
   "slug": "carro-usado-com-defeito",
+  "enunciados": [314],
   "titulo": "Carro usado com defeito",
   "area": "Consumidor",
   "pergunta": "Quem compra carro usado com defeito tem direito a devolver ou ser indenizado?",
@@ -6545,6 +6642,7 @@
  },
  {
   "slug": "cheque-e-nota-promissoria",
+  "enunciados": [65, 797, 805],
   "titulo": "Cheque e nota promissória antigos",
   "area": "Civil",
   "pergunta": "Cheque ou nota promissória vencidos há anos ainda podem ser cobrados?",
@@ -6617,6 +6715,8 @@
  },
  {
   "slug": "superendividamento",
+  "enunciados": [1786, 923],
+  "orientacoes": {"fonasuper": [1, 2, 3, 5, 7, 8, 16]},
   "titulo": "Superendividamento",
   "area": "Bancário",
   "pergunta": "Quem deve mais do que consegue pagar pode renegociar tudo na Justiça?",
@@ -6665,7 +6765,8 @@
   ],
   "sumulas": [],
   "temas": [
-   1085
+   1085,
+   1490
   ],
   "vigiar": "superendividamento",
   "tambem": [
@@ -6743,6 +6844,8 @@
  },
  {
   "slug": "tratamento-de-autismo",
+  "enunciados": [2290, 2300],
+  "orientacoes": {"cnj-saude": [99, 165, 139, 164, 142]},
   "titulo": "Plano de saúde e tratamento de autismo",
   "area": "Saúde",
   "pergunta": "O plano de saúde precisa pagar as terapias da criança com autismo?",
@@ -6820,6 +6923,7 @@
  },
  {
   "slug": "divida-parada-na-justica",
+  "enunciados": [830, 2116],
   "titulo": "Dívida parada na Justiça (prescrição intercorrente)",
   "area": "Processo civil",
   "pergunta": "A cobrança que ficou anos parada pode ser encerrada?",
@@ -6879,6 +6983,7 @@
  },
  {
   "slug": "tempo-para-progredir",
+  "enunciados": [1445],
   "titulo": "Tempo de pena para mudar de regime",
   "area": "Execução penal",
   "pergunta": "Quanto da pena é preciso cumprir para mudar de regime?",
@@ -6936,7 +7041,8 @@
    1196,
    1208,
    1354,
-   1374
+   1374,
+   1457
   ],
   "stf": {
    "RG": [
@@ -6945,6 +7051,12 @@
    ]
   },
   "leis": [
+   {
+    "nome": "Lei 15.402/2026",
+    "desde": "2026-05-08",
+    "texto": "Nos crimes comuns, a regra geral passou a ser um sexto da pena; antes eram 16% para o primário sem violência. Continuam 20% para o reincidente sem violência, 25% para o primário e 30% para o reincidente em crime com violência ou grave ameaça. Os de 25% e 30% não valem para os crimes contra a democracia. O STF validou a lei em dezembro de 2026. Regra mais dura só vale para crime cometido a partir dessa data.",
+    "link": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15402-8-maio-2026-799086-publicacaooriginal-179231-pl.html"
+   },
    {
     "nome": "Lei 15.358/2026",
     "desde": "2026-03-25",
@@ -7167,6 +7279,7 @@
  },
  {
   "slug": "citacao-por-edital",
+  "enunciados": [1029, 2116],
   "titulo": "Citação por edital",
   "area": "Processo civil",
   "pergunta": "Quando a citação por edital pode ser anulada?",
@@ -7301,6 +7414,7 @@
  },
  {
   "slug": "leilao-de-imovel-financiado",
+  "enunciados": [638, 849],
   "titulo": "Casa financiada: atraso e leilão",
   "area": "Imobiliário",
   "pergunta": "Quando o leilão da casa financiada pode ser barrado ou anulado?",
@@ -7373,6 +7487,7 @@
  },
  {
   "slug": "fiador",
+  "enunciados": [600, 480],
   "titulo": "Fiador: até quando responde",
   "area": "Civil",
   "pergunta": "Quando o fiador deixa de responder pela dívida?",

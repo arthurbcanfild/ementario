@@ -9,8 +9,8 @@ import os
 import re
 import unicodedata
 
-VERSAO = 3  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
-ESCONDE = 23  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
+VERSAO = 4  # aumentar quando as regras mudarem: faz a coleta reprocessar tudo
+ESCONDE = 24  # aumentar quando basta reprocessar a base (nomes, resultado), sem baixar nem reler
 RESULTADOS = ("negou", "aceitou", "em_parte", "nao_conheceu", "outro", "nao_identificado")
 MATERIAS = ("Criminal", "Família e sucessões", "Consumidor", "Previdenciário", "Tributário",
             "Administrativo", "Ambiental", "Empresarial", "Trabalho", "Civil",
@@ -77,7 +77,8 @@ def dispositivo(decisao):
         t = unicodedata.normalize("NFC", t)
         base = "".join(sem_acento(c).lower()[:1] or " " for c in t)
     ini = 0
-    m = re.search(r"\bacord(?:am|a|ao|aram)\b", base)
+    # "negar provimento, servindo a súmula do julgamento como acórdão": aqui a palavra vem depois do resultado, e não abre a decisão
+    m = next((m for m in re.finditer(r"\bacord(?:am|a|ao|aram)\b", base) if m[0] != "acordao" or not _RE_EVENTOS.search(base, 0, m.start())), None)
     if m:
         ini = m.end()
     m = re.search(r"por (?:unanimidade|maioria)|unanimemente|a unanimidade|decid(?:iu|e|em|iram)\b", base[ini:])

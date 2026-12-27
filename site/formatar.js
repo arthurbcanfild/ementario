@@ -13,8 +13,9 @@ const cargo = (d) => (/recursa/i.test(d.orgao ?? "") ? undefined : RELATOR[d.tri
 
 // quando o tribunal só informa a publicação, `julgado` traz essa data (para ordem e filtro) e `soPublicacao` avisa
 export const quando = (d) => `${d.soPublicacao ? "publicado" : "julgado"} em ${dataBr(d.julgado)}`;
+// TRSC é sigla nossa, para separar os juizados das câmaras: na citação vale a do tribunal, e o órgão diz a turma recursal
 export function citacao(d) {
-  const partes = [d.tribunal, processoBr(d.processo), `${cargo(d) ?? "Rel."} ${d.relator}`, d.orgao, quando(d)];
+  const partes = [d.tribunal === "TRSC" ? "TJSC" : d.tribunal, processoBr(d.processo), `${cargo(d) ?? "Rel."} ${d.relator}`, d.orgao, quando(d)];
   if (d.publicado && !d.soPublicacao) partes.push(`publicado em ${dataBr(d.publicado)}`);
   return `(${partes.join(", ")})`;
 }
@@ -141,3 +142,5 @@ export function tribunalDoNumero(n, siglas) {
   const ramo = n[13], tr = n.slice(14, 16), sigla = ramo === "5" ? "TST" : ramo === "4" ? `TRF${+tr}` : { "05": "TJBA", "07": "TJDFT", 16: "TJPR", 23: "TJRR", 24: "TJSC" }[ramo === "8" ? tr : ""];
   return siglas.includes(sigla) ? sigla : "";
 }
+// Em Santa Catarina, o número não diz se o processo está nas câmaras ou nas turmas recursais: procura nas duas.
+export const comJuizados = (sigla, tribunais) => [sigla, ...(sigla === "TJSC" && tribunais.some((t) => t.sigla === "TRSC") ? ["TRSC"] : [])];

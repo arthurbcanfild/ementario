@@ -14,7 +14,7 @@
 </head>
 <body>
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio">Pesquisa</a><a href="entendimentos.html">Temas</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculadora.html"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
   <div class="capa"><div class="largura">
     <h1>Como funciona</h1>
   </div></div>
@@ -22,7 +22,8 @@
 <main class="largura texto">
 <p>O site procura o assunto nas ementas publicadas pelos tribunais e mostra primeiro as que tratam mais diretamente dele. Na pesquisa não há inteligência artificial escolhendo ou resumindo: o que aparece é o texto oficial.</p>
 <p>Só as páginas de <a href="entendimentos.html">Temas</a> têm resumo e notas feitos por IA. <a href="#ia">Veja como são feitos</a>.</p>
-<h2>Como pesquisar</h2>
+<nav class="indice" aria-label="Nesta página"><a href="#pesquisar">Como pesquisar</a><a href="#placar">O placar</a><a href="#ia">Temas e uso de IA</a><a href="#a-decidir">O que falta decidir</a><a href="#calculadora">Conta da sentença</a><a href="#pensao">Pensão atrasada</a><a href="#juros">Juros do contrato</a><a href="#dano-moral">Dano moral</a><a href="#privacidade">Privacidade</a><a href="#licenca">Usar e copiar</a><a href="#remocao">Pedir remoção</a></nav>
+<h2 id="pesquisar">Como pesquisar</h2>
 <ul>
 <li>Escreva o assunto com suas palavras: <b>plano de saúde cirurgia bariátrica</b>.</li>
 <li>Use aspas para a expressão exata: <b>"golpe do pix"</b>. Acentos e plural não fazem diferença.</li>
@@ -33,7 +34,7 @@
 <li>Expressões equivalentes entram sozinhas: quem busca <b>auxílio-doença</b> também vê <b>auxílio por incapacidade temporária</b>.</li>
 <li>Com até três termos, todos precisam aparecer. Com mais, pode faltar um dos menos importantes.</li>
 </ul>
-<h2>O que o placar quer dizer</h2>
+<h2 id="placar">O que o placar quer dizer</h2>
 <p>O placar conta o que aconteceu com o recurso ou pedido julgado naquele acórdão. Ele não diz quem ganhou a causa: negar o recurso do réu, por exemplo, pode ser vitória do autor.</p>
 <ul>
 <li><b>Negou o recurso da ré</b>: o nome de quem recorreu só aparece quando a ementa deixa claro.</li>
@@ -65,7 +66,21 @@
 <p>Um acórdão do TST costuma julgar vários pedidos. O resultado e quem recorreu, nesses temas, são os do assunto da página. Na pesquisa, o resultado é o do recurso inteiro, e os dois podem ser diferentes.</p>
 <p>As súmulas e orientações vêm da pesquisa pública do TST, e as teses repetitivas, do banco de precedentes do CNJ. As súmulas canceladas ficam no fim da lista, com o motivo.</p>
 <p>Antes de usar em um processo, abra o link oficial e leia a decisão.</p>
-<h2>Privacidade</h2>
+<h2 id="a-decidir">O que ainda vai ser decidido</h2>
+<p><a href="a-decidir.html">Esta lista</a> reúne as questões que o STJ, o STF e o TST já escolheram e ainda não responderam. Sai das listas oficiais, sem IA. A etiqueta que diz quais processos param resume a ordem publicada pelo STJ; toque nela para ler a ordem inteira. Quando o texto não é claro ou a lista não informa, o site não afirma nada.</p>
+<h2 id="calculadora">Calculadora</h2>
+<p>A <a href="calculadora.html">calculadora</a> atualiza condenações cíveis para o cumprimento de sentença: correção, juros, honorários, custas, pagamentos e a multa do art. 523 do CPC. Os índices são do Banco Central. O método é o da planilha pública da contadoria do TJSC, e os resultados foram comparados com ela em milhares de contas sorteadas, com diferença máxima de um centavo em R$ 10 mil.</p>
+<p>Ela também lê print, foto ou PDF da sentença, por regras e sem IA, e sugere os campos. Você confere e marca o que está certo. O arquivo não sai do seu aparelho, e os dados preenchidos somem quando você fecha a aba. Não serve para Fazenda Pública, causas trabalhistas e previdenciárias. Vale o que está na decisão do seu processo.</p>
+<h2 id="pensao">Pensão atrasada</h2>
+<p>A <a href="pensao.html">conta da pensão</a> soma as parcelas em atraso, com correção e juros desde o vencimento de cada uma, pelo mesmo método da calculadora. Aceita valor em reais ou em porcentagem do salário mínimo, que muda sozinho em cada ano. O resultado vem separado: as três parcelas que venceram antes do pedido e as que vencerem depois cabem na cobrança com prisão; as mais antigas, na penhora.</p>
+<p>O que foi pago com atraso abate da parcela mais antiga para a mais nova, primeiro nos juros. A conta foi refeita por outro programa, dia a dia, com o mesmo resultado. As decisões do TJSC nem sempre usam o mesmo índice: vale o que está na sentença ou no acordo. O que você preenche não sai do seu aparelho.</p>
+<h2 id="juros">Juros do contrato e a média</h2>
+<p><a href="juros.html">Esta página</a> mostra a taxa média que o Banco Central publicou para o mês e o tipo de crédito do contrato e quantas vezes a taxa do contrato passa dela. Ela não diz se os juros são abusivos: isso depende do caso, e o STJ ainda vai decidir se comparar com a média basta.</p>
+<p>Ao lado, aparecem decisões do TJSC de 2025 e 2026 em que a ementa traz as duas taxas, uma por processo: 684. As taxas e o resultado foram tirados por regras; as decisões que fugiam do padrão foram lidas uma a uma, e as demais, conferidas por amostra. Muitas ementas não trazem as taxas e ficam de fora. O que você preenche não sai do seu aparelho.</p>
+<h2 id="dano-moral">Valores de dano moral</h2>
+<p><a href="dano-moral.html">Esta página</a> mostra quanto o TJSC fixou de dano moral desde 2024, por assunto e por câmara. Só entram decisões em que houve indenização e a ementa deixa claro o valor que ficou valendo. Na dúvida, a decisão fica de fora. Por isso ela não diz se há direito à indenização nem quantos pedidos foram negados.</p>
+<p>Um programa lê os valores. Em 200 decisões sorteadas e conferidas com a ementa, 5 estavam com o valor errado e foram corrigidas, junto com as outras do mesmo tipo.</p>
+<h2 id="privacidade">Privacidade</h2>
 <p>O site não tem login, não usa cookies e não guarda o que você pesquisa. A busca acontece no seu aparelho. O índice dos tribunais fica guardado no navegador, para abrir mais rápido da próxima vez.</p>
 <p>Se você tocar em <b>Acompanhar</b>, aquele assunto fica anotado só no navegador deste aparelho, e o início do site mostra quantos acórdãos novos entraram. Não há aviso por e-mail. Para apagar, toque em <b>Parar</b>.</p>
 <p>Os acórdãos que você põe em <a href="pasta.html">Minha pasta</a> ficam guardados só no navegador deste aparelho. Para apagar, toque em <b>Esvaziar</b> ou limpe os dados do site no navegador. As anotações da pasta, as suas últimas pesquisas e a escolha do modo claro ou escuro também ficam só ali: ninguém mais as recebe, e o botão <b>Apagar</b>, no início do site, limpa a lista de pesquisas. Em computador de uso comum, esvazie a pasta e apague as pesquisas antes de sair.</p>

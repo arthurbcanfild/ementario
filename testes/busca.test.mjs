@@ -79,6 +79,12 @@ test("em turma recursal quem relata não é desembargador", async () => {
   const { citacao } = await import("../site/formatar.js"), d = { tribunal: "TJPR", processo: "Recurso 1", relator: "Fulano Fictício", orgao: "Primeira Turma Recursal", julgado: "2025-01-02" };
   assert.ok(citacao(d).includes(", Rel. Fulano Fictício,")); assert.ok(citacao({ ...d, orgao: "1ª Câmara Cível" }).includes(", Rel. Des. Fulano Fictício,"));
 });
+test("juizados de SC: a citação sai com a sigla do tribunal e o número do processo é procurado nas câmaras e nas turmas", async () => {
+  const { citacao, comJuizados } = await import("../site/formatar.js");
+  assert.equal(citacao({ tribunal: "TRSC", processo: "Recurso 1", relator: "Fulano Fictício", orgao: "1ª Turma Recursal - Florianópolis", julgado: "2025-01-02" }), "(TJSC, Recurso 1, Rel. Fulano Fictício, 1ª Turma Recursal - Florianópolis, julgado em 02/01/2025)");
+  assert.deepEqual(comJuizados("TJSC", [{ sigla: "TJSC" }, { sigla: "TRSC" }]), ["TJSC", "TRSC"]);
+  assert.deepEqual(comJuizados("TJSC", [{ sigla: "TJSC" }]), ["TJSC"]); assert.deepEqual(comJuizados("STJ", [{ sigla: "TRSC" }]), ["STJ"]);
+});
 test("processo em segredo só entra depois de liberado", () => {
   const copia = path.join(pasta, "segredo.sqlite"), conta = (env) => { const sai = path.join(pasta, `seg-${env ?? "livre"}`); execFileSync("node", ["--no-warnings", "indexador/montar.mjs", copia, sai, "STJ"], { env: { ...process.env, ...(env && { SEGREDO: env }) } });
     return JSON.parse(fs.readFileSync(path.join(sai, "cobertura.json"))).tribunais[0].n; };
@@ -180,8 +186,15 @@ test("resposta que para no meio: pede de novo; a que vem devagar é esperada; e 
   try {
     assert.equal(await txt("meio.bin"), "abc"); assert.equal(vistos.length, 2);
     vistos.length = 0; assert.equal(await txt("devagar.bin"), "abbbbbb"); assert.equal(vistos.length, 1);
-    vistos.length = 0; await assert.rejects(txt("nunca.bin"), /não respondeu/); assert.equal(vistos.length, 3);
+    vistos.length = 0; await assert.rejects(txt("nunca.bin"), /não respondeu/); assert.equal(vistos.length, 5);
   } finally { s.closeAllConnections(); s.close(); }
+});
+test("arquivo preso junto com as duas primeiras escritas alternativas: a quarta ainda resolve", async () => {
+  const { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), vistos = [];
+  const s = http.createServer((q, r) => { vistos.push(q.url); if (vistos.length > 3) { r.writeHead(206); r.end("abc"); } });
+  await new Promise((k) => s.listen(0, "127.0.0.1", k));
+  try { assert.equal(new TextDecoder().decode(await fonteWeb(`http://127.0.0.1:${s.address().port}/`, 30).ler("texto-1.bin", 0, 3)), "abc"); assert.equal(new Set(vistos).size, 4); assert.ok(vistos.every((u) => decodeURIComponent(u) === "/texto-1.bin?p=0-3")); }
+  finally { s.closeAllConnections(); s.close(); }
 });
 test("arquivo preso na hospedagem: pede com o endereço escrito de outro jeito, que leva ao mesmo arquivo; e o que não existe falha na hora", async () => {
   const { fonteWeb, outraEscrita } = await import("../site/fonte_web.js"), http = await import("node:http"), vistos = [];

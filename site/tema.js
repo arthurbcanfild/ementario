@@ -3,12 +3,12 @@ import { fonteWeb } from "./fonte_web.js";
 import { CONFIG, RESULTADOS } from "./config.js";
 import { resumoDoTema, citasDe, escRS } from "./resumo.js";
 import { num, dataBr, esc, assuntos, processoBr, frasePlacar } from "./formatar.js";
-import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao, porCento, botoesOrdem, NOMES_QUEM } from "./pecas.js";
+import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao, porCento, botoesOrdem, aDecidir, cortar, NOMES_QUEM } from "./pecas.js";
 import { quadroTribunais, botoesTribunais, padraoDe, emOrdem } from "./comparar.js";
 import { lerEstado, guardarEstado } from "./guardados.js";
 import { destaques } from "./nucleo/busca.js";
 
-const PAGINA = 5, SUMULAS = 4; // o que aparece antes do "ver mais"
+const PAGINA = 5, SUMULAS = 4, PENDENTES = 2; // o que aparece antes do "ver mais"
 const p0 = new URLSearchParams(location.search), slug = (p0.get("t") ?? document.documentElement.dataset.tema ?? /\/tema-([a-z0-9-]+)\.html$/.exec(location.pathname)?.[1] ?? "").replace(/[^a-z0-9-]/g, "");
 let T, porId, visiveis = [], mostrados = 0;
 // `comparar`: os tribunais marcados, que valem para a página toda. `tribunal`: um só, pelo botão "Ver os acórdãos do…"
@@ -135,11 +135,30 @@ function desenharLista(zerar = true) {
   $("lista").insertAdjacentHTML("beforeend", l.map(item).join("")); $("mais").hidden = mostrados >= visiveis.length;
 }
 
+// Páginas de cálculo que servem a um tema
+// temas em que há lista de valores de dano moral: o assunto de site/dano-moral.js
+const DANO_MORAL = { "nome-negativado": "nome-negativado", "atraso-de-voo": "voo", "emprestimo-nao-contratado": "desconto", "acidente-de-transito": "acidente", "erro-medico": "erro-medico", "plano-de-saude-cobertura": "plano-de-saude", "vicios-de-construcao": "imovel", "atraso-na-entrega-de-imovel": "imovel", "ofensa-na-internet-e-na-imprensa": "ofensa", "carro-usado-com-defeito": "veiculo", "falta-de-energia": "luz-agua", "indenizacao-na-sentenca-criminal": "violencia-domestica" };
+const FERRAMENTAS = {
+  "prisao-civil-alimentos": ["pensao.html", "Calcule a pensão atrasada", "A conta sai com correção e juros, separada entre a cobrança com prisão e a penhora."],
+  "juros-abusivos": ["juros.html", "Compare os juros do contrato com a média", "Diga o mês e a taxa. O site traz a média do Banco Central e as decisões do TJSC com diferença parecida."],
+};
+const ferramentaDe = (slug) => FERRAMENTAS[slug] ?? (DANO_MORAL[slug] && [`dano-moral.html?a=${DANO_MORAL[slug]}`, "Veja quanto o TJSC fixa de dano moral", "Os valores desde 2024, por câmara, com o link de cada decisão."]);
+function ligarFerramenta() { const f = ferramentaDe(T.slug); if (f) $("resumo").insertAdjacentHTML("afterend", `<a class="chamada-ia" href="${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></a>`); }
+
 function desenharOficial() {
-  const texto = (x) => { const v = x.texto.length > 380 ? x.texto.slice(0, 260).replace(/\s+\S*$/, "") : ""; return v ? `${esc(v)} … <details class="resto"><summary>Ler o texto inteiro</summary>${esc(x.texto)}</details>` : esc(x.texto); };
-  const li = (x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<div>${x.falta ? "Questão: " : x.semTese ? "<b>Ainda sem tese fixada.</b> Questão em análise: " : ""}${texto(x)}</div></li>`;
-  $("oficial").innerHTML = `<h2>${doTST() ? "Súmulas, orientações e temas do STF e do TST" : "Súmulas e temas do STF e do STJ"}</h2>` + (T.precedentes.length ? `<ul class="oficiais">${T.precedentes.slice(0, SUMULAS).map(li).join("")}</ul>${T.precedentes.length > SUMULAS ? `<details class="dobra"><summary>Ver mais ${T.precedentes.length - SUMULAS}</summary><ul class="oficiais">${T.precedentes.slice(SUMULAS).map(li).join("")}</ul></details>` : ""}
-    <p class="nota">Fontes: ${doTST() ? "pesquisa de jurisprudência do TST (súmulas e orientações) e Banco Nacional de Precedentes do CNJ (temas do STF e do TST)" : "Superior Tribunal de Justiça e Banco Nacional de Precedentes do CNJ (textos do STF)"}, listas de ${dataBr(T.precedentesEm)}.</p>` : `<p>Não encontramos súmula ou tema do STF ou do ${doTST() ? "TST" : "STJ"} sobre este assunto.</p>`);
+  const li = (x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<div>${x.falta ? "Questão: " : ""}${cortar(x.texto)}</div></li>`;
+  const [pendentes, l] = [T.precedentes.filter((x) => x.semTese && !x.falta).sort((a, b) => ((a.desde ?? "") < (b.desde ?? "") ? 1 : -1)), T.precedentes.filter((x) => !x.semTese || x.falta)], casa = doTST() ? "TST" : "STJ";
+  $("oficial").innerHTML = (pendentes.length ? `<h2>O que ainda vai ser decidido</h2><p class="nota">${pendentes.length === 1 ? "Esta questão já foi escolhida e a resposta" : "Estas questões já foram escolhidas e a resposta de cada uma"} vai valer para os casos iguais em todo o país. <a href="a-decidir.html">Ver a lista completa</a></p><ul class="oficiais">${pendentes.slice(0, PENDENTES).map(aDecidir).join("")}</ul>${pendentes.length > PENDENTES ? `<details class="dobra"><summary>Ver mais ${pendentes.length - PENDENTES}</summary><ul class="oficiais">${pendentes.slice(PENDENTES).map(aDecidir).join("")}</ul></details>` : ""}` : "") +
+    `<h2>${doTST() ? "Súmulas, orientações e temas do STF e do TST" : "Súmulas e temas do STF e do STJ"}</h2>` + (l.length ? `<ul class="oficiais">${l.slice(0, SUMULAS).map(li).join("")}</ul>${l.length > SUMULAS ? `<details class="dobra"><summary>Ver mais ${l.length - SUMULAS}</summary><ul class="oficiais">${l.slice(SUMULAS).map(li).join("")}</ul></details>` : ""}` : `<p>Não encontramos súmula ou tema já decidido do STF ou do ${casa} sobre este assunto.</p>`) +
+    (T.precedentes.length ? `<p class="nota">Fontes: ${doTST() ? "pesquisa de jurisprudência do TST (súmulas e orientações) e Banco Nacional de Precedentes do CNJ (temas do STF e do TST)" : "Superior Tribunal de Justiça e Banco Nacional de Precedentes do CNJ (textos do STF)"}, listas de ${dataBr(T.precedentesEm)}.</p>` : "");
+}
+
+// O que não é decisão de tribunal fica à parte e dobrado: ajuda a argumentar, mas não obriga o juiz.
+function desenharOrientacoes() {
+  const l = T.orientacoes ?? []; $("orientacoes").hidden = !l.length; if (!l.length) return;
+  $("orientacoes").innerHTML = `<h2>Outras orientações</h2><p class="nota"><b>Não são decisões de tribunal.</b> São orientações de órgãos públicos e de encontros de juristas (${T.orientacoesDe.map(([n]) => esc(n)).join(", ").replace(/, ([^,]*)$/, " e $1")}). Ajudam a argumentar, mas o juiz não é obrigado a seguir. Alguns são antigos: confira se a lei citada mudou.</p>
+    <details class="dobra"><summary>${l.length === 1 ? "Ver a orientação" : `Ver as ${l.length} orientações`}</summary><ul class="oficiais">${l.map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a><div>${esc(x.texto)}</div></li>`).join("")}</ul></details>
+    <p class="nota">${T.orientacoesDe.length > 1 ? "Fontes" : "Fonte"}: ${T.orientacoesDe.map(([n, d]) => `${esc(n)}, lista de ${dataBr(d)}`).join("; ")}.</p>`;
 }
 
 const refazer = () => { desenharNumeros(); desenharLista(); };
@@ -192,7 +211,7 @@ try {
   document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("assuntos").textContent = `Assuntos: ${assuntos(T.assuntos)}.`; $("compartilhar").hidden = false;
   $("tudo").hidden = $("partes").hidden = false; $("tudo").classList.remove("so-resumo"); $("carregando").hidden = true;
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${doTST() ? `<p class="nota">No TST, o mesmo acórdão costuma tratar de vários assuntos. Aqui o resultado é o deste assunto, tirado do trecho da ementa que fala dele; na pesquisa, aparece o do recurso inteiro. Boa parte é agravo contra a decisão que barrou o recurso: quando ele é negado, em geral o TST não chegou a examinar o assunto.</p>` : ""}${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
-  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); desenharLista(); marcarParte();
+  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); ligarFerramenta(); desenharOrientacoes(); desenharLista(); marcarParte();
   abrirParte(location.hash.slice(1)); if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 } catch (e) {
   if (!e.semTema) console.error(e);

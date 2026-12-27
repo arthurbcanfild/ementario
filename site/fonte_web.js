@@ -15,21 +15,22 @@ async function corpo(r, andou) {
   for (;;) { const { done, value } = await leitor.read(); if (done) break; l.push(value); n += value.length; andou(); }
   const b = new Uint8Array(n); n = 0; for (const x of l) { b.set(x, n); n += x.length; } return b;
 }
-// O mesmo arquivo com o endereço escrito de outro jeito ("x.bin" vira "x%2Ebin" e depois "%78.bin").
+// O mesmo arquivo com o endereço escrito de outro jeito ("xy.bin" vira "xy%2Ebin", depois "%78y.bin", "x%79.bin"...).
 export function outraEscrita(url, vez) {
   const [, pasta, nome, resto] = /^([^?]*\/)?([^?/]*)(.*)$/.exec(url); if (!vez || !nome) return url;
-  const c = vez === 1 ? nome.lastIndexOf(".") : 0; return c < 0 ? url : `${pasta ?? ""}${nome.slice(0, c)}%${nome.charCodeAt(c).toString(16).toUpperCase()}${nome.slice(c + 1)}${resto}`;
+  const c = vez === 1 ? nome.lastIndexOf(".") : vez - 2; return c < 0 || c >= nome.length ? url : `${pasta ?? ""}${nome.slice(0, c)}%${nome.charCodeAt(c).toString(16).toUpperCase()}${nome.slice(c + 1)}${resto}`;
 }
+const ESCRITAS = 5;
 export function fonteWeb(raiz, espera = 3000) {
   const inteiros = new Map(), endereco = (n) => (/^https?:/.test(n) ? n : raiz + n);
   // A hospedagem às vezes prende um arquivo inteiro por mais de um minuto enquanto o busca na origem: nesse tempo, ninguém recebe nada dele,
   // nem por outra conexão, nem com outro "?". Escrito de outro jeito, o endereço conta como outro arquivo e responde na hora. Por isso, se nada
-  // chega em 3 s (e de novo 6 s depois), pede outra vez com outra escrita, sem largar o anterior: vale o primeiro que chegar inteiro, e os
-  // outros são cortados. Enquanto os dados vêm chegando, mesmo devagar, só espera.
+  // chega em 3 s (e de novo a cada 6 s, até cinco escritas), pede outra vez com outra escrita, sem largar o anterior: vale o primeiro que chegar
+  // inteiro, e os outros são cortados. Já aconteceu de três escritas ficarem presas juntas. Enquanto os dados vêm chegando, mesmo devagar, só espera.
   const pegar = (url, op) => new Promise((certo, errado) => {
     const vivos = new Set(); let pedidos = 0, fim = false, relogio;
     const acabar = (como, x) => { if (fim) return; fim = true; clearTimeout(relogio); for (const c of vivos) c.abort(); como(x); };
-    const andou = () => { if (fim) return; clearTimeout(relogio); relogio = pedidos < 3 ? setTimeout(pedir, espera * pedidos) : setTimeout(acabar, espera * 8, errado, new Error("a hospedagem não respondeu")); };
+    const andou = () => { if (fim) return; clearTimeout(relogio); relogio = pedidos < ESCRITAS ? setTimeout(pedir, espera * Math.min(pedidos, 2)) : setTimeout(acabar, espera * 4, errado, new Error("a hospedagem não respondeu")); };
     const pedir = async () => {
       if (fim) return;
       const corte = new AbortController(), vez = pedidos++; vivos.add(corte); andou();
@@ -38,7 +39,7 @@ export function fonteWeb(raiz, espera = 3000) {
         const b = await corpo(r, andou); vivos.delete(corte); acabar(certo, { status: r.status, b });
       } catch (e) {
         vivos.delete(corte); if (fim || vivos.size) return; // ainda há outro pedido a caminho
-        if (pedidos === 3 || e.status === 404) acabar(errado, e); else { clearTimeout(relogio); relogio = setTimeout(pedir, 400 * 2 ** vez); }
+        if (pedidos >= 3 || e.status === 404) acabar(errado, e); else { clearTimeout(relogio); relogio = setTimeout(pedir, 400 * 2 ** vez); }
       }
     };
     pedir();

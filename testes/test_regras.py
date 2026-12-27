@@ -482,6 +482,8 @@ class Superiores(unittest.TestCase):
         for fica in ("ROUBO. (TJSC, Apelação n. 1, de Otacílio Costa, rel. Des. Luiz Neri)", "PERÍCIA DOS APELIDOS DOS INTEGRANTES.", "a sua redução (FERNANDO CAPEZ, 2014)."):
             self.assertEqual(regras.esconder_no_criminal(fica), fica)
         self.assertEqual(regras.esconder_no_criminal('PELA ALCUNHA DE "B".'), 'PELA ALCUNHA DE "[nome omitido]".')
+
+    def test_codigo_do_stj(self):
         self.assertEqual(reprocessar.codigo("EDcl no AREsp 3000001"), reprocessar.codigo("AREsp 3000001"))
         self.assertNotEqual(reprocessar.codigo("AREsp 3000001"), reprocessar.codigo("REsp 3000001"))
 
@@ -905,6 +907,15 @@ class NomeSemPapel(unittest.TestCase):
                      ("Por unanimidade, conceder a ordem de habeas corpus", "aceitou")):
             self.assertEqual(trf4.resultado(d), r, d)
 
+    def test_como_acordao_no_fim_nao_abre_a_decisao(self):
+        # "acórdão" depois do resultado: antes, a leitura começava ali e pegava a justiça gratuita deferida
+        fim = ", servindo a súmula do julgamento como acórdão (art. 46 da Lei n. 9.099/95). Suspensa a exigibilidade, pois defiro a justiça gratuita."
+        for d, r in (("Por unanimidade, conhecer do recurso e negar-lhe provimento, para confirmar a sentença por seus próprios fundamentos" + fim, "negou"),
+                     ("Por unanimidade, conhecer do recurso e dar-lhe parcial provimento" + fim, "em_parte"),
+                     ("Por unanimidade, negar provimento à apelação do INSS e determinar o cumprimento imediato do acórdão via CEAB.", "negou"),
+                     ("ACÓRDÃO Vistos e relatados, a Turma decidiu, por unanimidade, dar provimento ao recurso.", "aceitou")):
+            self.assertEqual(trf4.resultado(d), r, d)
+
     def test_relator_citado_fica(self):
         for t in ("(TRF2, AC 1, Rel. do Acórdão - Marcelo Pereira da Silva, DJe 1/2/2020)", "TRF2, AC 2, Rel. Des, Fed. MARCELO PEREIRA DA SILVA, DJE 3/4/2021"):
             self.assertEqual(R.esconder_pessoas(t), t)
@@ -914,6 +925,41 @@ class NomeSemPapel(unittest.TestCase):
                   "AÇÃO DE ALIMENTOS. JUROS DE 1% A.M. E MULTA", "estupro. (MARQUES, I. L.; ROSSATO, L. A.; GOMES, L. F.)",
                   "ESTUPRO. FACÇÃO C.V. NO LOCAL", "estupro. '§ 4º-A. É absoluta a presunção'", "guarda, art. 1.583, I, A. É caso de", "estupro, REsp n. 1/DF, C.E., DJe 20/5/2022"):
             self.assertEqual(R.esconder_pessoas(t), t)
+
+
+class IndicesDaCalculadora(unittest.TestCase):
+    def test_arrumar(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "indexador"))
+        from indices import arrumar
+        linha = lambda mes, v: {"data": "01/" + mes, "valor": v}
+        self.assertEqual(arrumar("LEGAL", [linha("07/2024", "1"), linha("08/2024", "0.5"), linha("09/2024", "0.6")]), {"de": "2024-08", "taxas": [0.5, 0.6]})
+        for ruim in ([], [linha("09/2024", "1")], [linha("08/2024", "1"), linha("10/2024", "1")], [linha("08/2024", "1"), linha("08/2024", "1")], [linha("08/2024", "80")]):
+            with self.assertRaises(ValueError):
+                arrumar("LEGAL", ruim)
+
+
+class TemasPendentesDoSTJ(unittest.TestCase):
+    def test_quem_fica_parado(self):
+        from precedentes_stj import suspende
+        casos = {
+            "Há determinação de suspensão nacional de todos os processos pendentes, individuais ou coletivos. Ressalvando que não se aplica o sobrestamento às transações.": "todos",
+            "Há determinação de suspensão do processamento de todos os processos que versem sobre a mesma matéria, nos quais tenha havido a interposição de recurso especial.": "recurso",
+            "Há determinação de suspensão dos recursos especiais e agravos em recurso especial em segunda instância e/ou no STJ.": "recurso",
+            "Há determinação de suspensão da tramitação de todos os processos pendentes (art. 1.037, II, do CPC) e que estejam em curso já na segunda instância.": "segunda",
+            "Não aplicação do disposto na parte final do § 1º do art. 1.036 do CPC (suspensão do trâmite dos processos pendentes).": "nenhum",
+            "Há determinação de não suspensão do trâmite dos processos pendentes.": "nenhum",
+            "Após a determinação de suspensão do processamento dos recursos especiais, o Ministro Relator proferiu nova decisão.": "", "": "", None: ""}
+        for t, v in casos.items():
+            self.assertEqual(suspende(t), v, t)
+
+    def test_tema_da_relevancia_vem_sem_tipo(self):
+        from precedentes_stj import ler_temas
+        campos = ["tipoPrecedente", "numeroPrecedente", "situacao", "questaoSubmetidaAJulgamento", "teseFirmada", "dataPrimeiraAfetacao", "dataJulgamento", "Assuntos", "orgaoJulgador", "informacoesComplementares"]
+        linhas = [["", "1475", "Relevância reconhecida", "Questão nova", "", "2026-10-15", "", "", "S1", ""]] * 2 + [["Controvérsia", "7", "Pendente", "x", "", "", "", "", "S1", ""], ["Tema", "5", "Trânsito em Julgado", "y", "Tese", "", "2012-01-01", "", "S2", "Ordem antiga"]]
+        l = ler_temas(";".join(campos).replace(";", ",") + "\n" + "\n".join(",".join(x) for x in linhas))
+        self.assertEqual([(t["numero"], t["tipo"]) for t in l], [(5, "Tema"), (1475, "Tema")])  # repetido entra uma vez; controvérsia, não
+        self.assertTrue(l[1]["relevancia"])
+        self.assertNotIn("ordem", l[0])
 
 
 if __name__ == "__main__":

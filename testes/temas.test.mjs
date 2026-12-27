@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { quemCriminal, quemCivel, donoDoRecurso } from "../site/nucleo/quem.js";
+import { classeBr } from "../indexador/classes.mjs";
 import { doAssunto, secoes } from "../indexador/tst.mjs";
-import { mudancas, vigiados, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades } from "../indexador/temas.mjs";
+import { orientacoesDoTema, fontesDoQuadro, mudancas, vigiados, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades } from "../indexador/temas.mjs";
 
 const temas = JSON.parse(fs.readFileSync("temas/temas.json"));
 
@@ -158,4 +159,23 @@ test("temas do TST: súmulas e teses de lá existem na lista, canceladas por úl
   assert.deepEqual(precedentesDoTema(tema, prec).map((x) => [x.nome, !!x.situacao]), [["Súmula 338 do TST", false], ["Tema 55 do TST (recurso repetitivo)", false], ["Súmula 437 do TST", true]]);
   const v = vigiados(tema, prec); assert.equal(v["Súmula 437 do TST"], "cancelada"); assert.equal(v["Súmula 244 do TST"], "com tese"); assert.ok(!("Súmula 9" in v), "tema do TST não vigia a lista do STJ");
   assert.deepEqual(doTema(tema, ["STJ", "TJSC", "TST"]), ["TST"]);
+});
+
+test("outras orientações: nome, texto e link; o cancelado não entra calado", () => {
+  const cjf = { fonte: "https://x/", itens: { 5: { jornada: "I Jornada de Direito Civil", numero: "37", texto: "Texto." }, 6: { jornada: "J", numero: "1", texto: "Cancelado pelo En. 2." }, 7: { jornada: "J", numero: "2", texto: "", antiga: "Velho." } } };
+  assert.deepEqual(orientacoesDoTema({ slug: "a", enunciados: [5] }, cjf), [{ nome: "Enunciado 37 da I Jornada de Direito Civil do CJF", texto: "Texto.", link: "https://x/5" }]);
+  assert.deepEqual(orientacoesDoTema({ slug: "a" }, cjf), []);
+  const outras = { p: { nome: "Súmula {} do Procon", de: "Procon", link: "https://p/", atualizado: "2026-12-26", itens: { 3: { texto: "Juros." }, 4: { texto: "" } } } };
+  assert.deepEqual(orientacoesDoTema({ slug: "a", orientacoes: { p: [3] } }, cjf, outras), [{ nome: "Súmula 3 do Procon", texto: "Juros.", link: "https://p/" }]);
+  assert.deepEqual(fontesDoQuadro({ enunciados: [5], orientacoes: { p: [3] } }, { ...cjf, atualizado: "2026-12-25" }, outras), [["Conselho da Justiça Federal", "2026-12-25"], ["Procon", "2026-12-26"]]);
+  for (const o of [{ p: [4] }, { p: [9] }, { z: [1] }]) assert.throws(() => orientacoesDoTema({ slug: "a", orientacoes: o }, cjf, outras), /não vale mais/);
+  for (const id of [6, 7, 8]) assert.throws(() => orientacoesDoTema({ slug: "a", enunciados: [id] }, cjf), /cadastro/);
+});
+
+test("classe em maiúsculas fica numa forma só, e o site reconhece de quem é o recurso", () => {
+  for (const [de, para] of [["PROCEDIMENTO DO JUIZADO ESPECIAL CÍVEL", "Procedimento do Juizado Especial Cível"], ["APELAÇÃO CRIMINAL", "Apelação Criminal"], ["MANDADO DE SEGURANÇA TR", "Mandado de Segurança TR"],
+    ["HC TR - Habeas Corpus Criminal TR", "HC TR - Habeas Corpus Criminal TR"], ["AREsp", "AREsp"], ["ADPF", "ADPF"]]) assert.equal(classeBr(de), para);
+  const f = (ementa) => donoDoRecurso({ tribunal: "TRSC", processo: "Procedimento do Juizado Especial Cível 5000000-00.2025.8.24.0000", materia: "Consumidor", ementa });
+  assert.equal(f("RECURSO INOMINADO. SENTENÇA DE PROCEDÊNCIA. RECURSO DA RÉ. RECURSO DESPROVIDO."), "da ré");
+  assert.equal(f("RECURSO INOMINADO. VALOR MANTIDO SEM RECURSO DA AUTORA. 1. Recurso inominado da operadora contra a sentença."), "da operadora");
 });
