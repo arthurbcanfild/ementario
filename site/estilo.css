@@ -991,3 +991,50 @@ body:has(#leitorAcordao[open]) { overflow: hidden; }
   .comparacao-barra .comparacao-acoes { margin-left: auto; }
 }
 @media print { .comparacao-barra, .comparar-decisao, .painel-colecoes, .pasta-organizar { display: none !important; } }
+
+/* Preferências de leitura: só a ementa integral ou a amostra, sem ampliar controles e resultados. */
+:root { --leitura-tamanho: 1.125rem; --leitura-espaco: 1.7; --leitura-largura: 72ch; }
+:root[data-leitura-tamanho=menor] { --leitura-tamanho: 1rem; }
+:root[data-leitura-tamanho=grande] { --leitura-tamanho: 1.25rem; }
+:root[data-leitura-tamanho=extra] { --leitura-tamanho: 1.45rem; }
+:root[data-leitura-espaco=compacto] { --leitura-espaco: 1.45; }
+:root[data-leitura-espaco=amplo] { --leitura-espaco: 1.95; }
+:root[data-leitura-largura=estreita] { --leitura-largura: 52ch; }
+:root[data-leitura-largura=ampla] { --leitura-largura: 100%; }
+.lista .detalhes:not([hidden]) ~ .ementa, .comparacao-ementa .ementa, .amostra-leitura {
+  font-size: var(--leitura-tamanho); line-height: var(--leitura-espaco); max-width: var(--leitura-largura); overflow-wrap: anywhere;
+}
+.leitura-acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--espaco-2); }
+.leitura-acoes .botao { white-space: nowrap; }
+.leitura-config { padding: var(--espaco-4); }
+.leitura-config fieldset { border: 0; border-bottom: 1px solid var(--linha); padding: 0 0 var(--espaco-4); margin: 0 0 var(--espaco-4); min-width: 0; }
+.leitura-config legend { font-weight: 650; font-size: var(--texto-ui); margin-bottom: var(--espaco-2); }
+.leitura-opcoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+.leitura-opcoes label { flex: 1 1 auto; position: relative; min-width: 0; cursor: pointer; }
+.leitura-opcoes label input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.leitura-opcoes label span { display: flex; align-items: center; justify-content: center; min-height: var(--altura-controle); border: 1px solid var(--linha); border-radius: var(--raio-controle); color: var(--caneta); padding: var(--espaco-2); font-size: var(--texto-ui); }
+.leitura-opcoes input:checked + span { color: var(--papel); background: var(--caneta); border-color: var(--caneta); font-weight: var(--peso-controle); }
+.leitura-opcoes input:focus-visible + span { outline: var(--foco); outline-offset: 2px; }
+.leitura-amostra { background: var(--mesa); border-radius: var(--raio-painel); padding: var(--espaco-4); }
+.leitura-amostra h3 { margin: 0 0 var(--espaco-2); font-size: 1rem; }
+.amostra-leitura { margin: 0; }
+.amostra-leitura p:last-child { margin-bottom: 0; }
+#preferenciasLeitura footer { flex-wrap: wrap; }
+#preferenciasLeitura footer .botao { font-size: var(--texto-ui); }
+body:has(dialog[open]) { overflow: hidden; }
+#abrirFiltros { display: inline-flex; align-items: center; gap: var(--espaco-2); }
+#abrirFiltros::before { content: ""; background: currentColor; flex: none; width: 1.1rem; height: 1.1rem; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M3 5h18M6 12h12M10 19h4'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (min-width: 65rem) { .grade-resultados:has(#filtrosLaterais:not([hidden])) #abrirFiltros { display: none; } }
+.pular-conteudo { position: fixed; z-index: 20; top: var(--espaco-2); left: var(--espaco-2); transform: translateY(-160%); padding: var(--espaco-3); border: 2px solid var(--caneta); background: var(--papel); color: var(--caneta); }
+.pular-conteudo:focus { transform: none; }
+@media (min-width: 50rem) and (max-width: 64.99rem) { .comparacao-colunas[data-quantidade="3"] { grid-template-columns: 1fr; } }
+@media (max-width: 40rem) {
+  .leitor-folha header, .comparacao-folha > header { flex-wrap: wrap; gap: var(--espaco-2); }
+  .leitura-acoes .botao { padding-inline: var(--espaco-2); }
+  .comparacao-barra { gap: var(--espaco-1); }
+  .comparacao-barra .comparacao-acoes { gap: var(--espaco-1); }
+  .comparacao-barra .botao { min-height: var(--altura-controle); }
+  #preferenciasLeitura .folha { max-height: 94dvh; }
+}
+@media (prefers-reduced-motion: reduce) { .comparacao-barra, .leitura-opcoes span, .comparar-decisao { transition: none; animation: none; } }
+@media print { .pular-conteudo, [data-preferencias-leitura] { display: none !important; } }

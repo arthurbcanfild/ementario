@@ -71,3 +71,22 @@ test("coleções: criação, nomes duplicados, renomear e excluir sem apagar dec
   assert.equal(salvarColecao("Cliente A",c.id).colecao.id,c.id);
   assert.equal(excluirColecao(c.id),true); assert.equal(filtrarColecao(lerPasta(),lerColecoes(),"").length,1); assert.equal(lerPasta()[0].nota,"minha anotação");
 });
+
+test("preferências de leitura: valores válidos, padrões e persistência", async () => {
+  const { CHAVE_LEITURA, PADRAO_LEITURA, normalizarLeitura, lerPreferencias, salvarPreferencias, aplicarLeitura } = await import("../site/preferencias-leitura.js");
+  assert.deepEqual(normalizarLeitura(null), PADRAO_LEITURA);
+  assert.deepEqual(normalizarLeitura({tamanho:"grande",espaco:"invalido",largura:"estreita"}), {tamanho:"grande",espaco:"normal",largura:"estreita"});
+  assert.deepEqual(normalizarLeitura({tamanho:"constructor",espaco:[],largura:"__proto__"}), PADRAO_LEITURA);
+  const m = new Map(), storage = {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};
+  assert.deepEqual(lerPreferencias(storage), PADRAO_LEITURA);
+  const preferencia = {tamanho:"extra",espaco:"amplo",largura:"ampla"};
+  assert.equal(salvarPreferencias(storage,preferencia),true);
+  assert.deepEqual(lerPreferencias(storage),preferencia);
+  const attrs = {};
+  aplicarLeitura({setAttribute:(k,v)=>attrs[k]=v},preferencia);
+  assert.deepEqual(attrs,{"data-leitura-tamanho":"extra","data-leitura-espaco":"amplo","data-leitura-largura":"ampla"});
+  m.set(CHAVE_LEITURA,"["); assert.deepEqual(lerPreferencias(storage),PADRAO_LEITURA);
+  const negado = {getItem(){throw Error()},setItem(){throw Error()}};
+  assert.deepEqual(lerPreferencias(negado),PADRAO_LEITURA);
+  assert.equal(salvarPreferencias(negado,preferencia),false);
+});

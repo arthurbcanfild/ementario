@@ -63,5 +63,5 @@ $("abnt").onclick = () => copiar(referenciasAbnt(docs), docs.length === 1 ? "Ref
 $("ia").onclick = () => abrirIa(perguntaIa("", "", docs), `O texto leva ${docs.length === 1 ? "o acórdão" : `os ${docs.length} acórdãos`} desta seleção e uma pergunta que proíbe citar julgado fora da lista.`);
 $("esvaziar").onclick = () => { if (confirm(`Tirar ${quantosAcordaos(todos.length)} da pasta?`)) { if (esvaziar()) desenhar(); else recado("Seu navegador não deixou esvaziar a pasta."); } };
 for (const d of [$("folhaIa"), $("editarColecao")]) d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-fechar]")) d.close(); });
-addEventListener("storage", desenhar);
+addEventListener("storage", e => { if (e.key === "ementario.pasta" || e.key === "ementario.colecoes-v1" || e.key === null) desenhar(); });
 desenhar();
