@@ -309,3 +309,9 @@ test("modo escuro: toda página escolhe a cor antes de carregar o estilo, e nenh
   const css = fs.readFileSync("site/estilo.css", "utf8"), semVariaveis = css.replace(/--[\w-]+:[^;}]*/g, "").replace("color: #0e2b2f", ""); assert.doesNotMatch(semVariaveis, /#[0-9a-f]{3,6}\b(?=[^{}]*\})|rgb\(/i);
   const nomes = (b) => [...b.matchAll(/data-area="([^"]+)"\] \{/g)].map((m) => m[1]).sort(), [claro, escuro] = css.split("@media screen {"); assert.deepEqual(nomes(escuro.split("\n}\n")[0]), nomes(claro));
 });
+
+test("a lista de tribunais e as sugestões ficam por cima do que vem abaixo do topo", () => {
+  // view-transition-name isola a camada do topo; sem z-index nela, um cartão posicionado mais abaixo cobria a lista
+  const css = fs.readFileSync("site/estilo.css", "utf8"), regra = /\.topo \.capa \{([^}]*view-transition-name[^}]*)\}/.exec(css);
+  assert.ok(regra); assert.match(regra[1], /position: relative/); assert.match(regra[1], /z-index: [1-9]/);
+});
