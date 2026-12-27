@@ -3,7 +3,7 @@ import { buscador } from "./base.js";
 import { fonteWeb } from "./fonte_web.js";
 import { CONFIG } from "./config.js";
 import { num, dataBr, esc, paginaTema, perguntaIa, tribunalDoNumero, comJuizados } from "./formatar.js";
-import { $, recado, barraPlacar, faixa, aceitosEm, graficoAnos, itemAcordao, atosDoAcordao, abrirIa, listaTribunais, nomeDaEscolha, padroes, ondeProcurou, quantosAcordaos, botoesOrdem, botoesCorte, NOTA_PLACAR } from "./pecas.js";
+import { $, recado, barraPlacar, faixa, legendaResumo, aceitosEm, graficoAnos, itemAcordao, atosDoAcordao, abrirIa, listaTribunais, nomeDaEscolha, padroes, ondeProcurou, quantosAcordaos, botoesOrdem, botoesCorte, NOTA_PLACAR } from "./pecas.js";
 import { ligarSugestoes, temaDaPesquisa, tesesDaPesquisa, corrigir, palavrasConhecidas, assuntoDeTrabalho } from "./sugestoes.js";
 import { ligarTrecho, ehTrecho } from "./colar.js";
 import { ligarMinuta } from "./minuta.js";
@@ -114,7 +114,8 @@ function desenharPlacar(r) {
   const avisos = cobertura.tribunais.filter((t) => t.aviso && r.facetas.tribunal[t.sigla]).map((t) => `${t.sigla}: ${t.aviso}`);
   const nomes = r.consulta.grupos.filter((g) => g.sinonimos?.length > 1).flatMap((g) => g.sinonimos.filter((s) => s.toLowerCase() !== g.rotulo.toLowerCase()).slice(0, 4)).slice(0, 7);
   const todos = r.facetas.resultado, soma = Object.values(todos).reduce((s, x) => s + x, 0), ano = anoEscolhido(); // a legenda conta todos os resultados, mesmo com um escolhido
-  $("placar").innerHTML = `<summary>${faixa(todos)}<span class="diz"><span>${estado.filtros.resultado?.length ? "Sem o filtro de resultado: " : ""}${aceitosEm(todos)}</span><span class="ver">Ver os números</span></span></summary>
+  $("placar").innerHTML = `<summary>${faixa(todos)}${estado.filtros.resultado?.length ? '<span class="escopo-placar">Sem o filtro de resultado</span>' : ""}<span class="diz">${legendaResumo(todos)}<span class="ver">Ver os números</span></span></summary>
+    <p class="nota">${aceitosEm(todos)}</p>
     <div class="painel"><div class="grafico"></div>${barraPlacar(todos, soma, { filtrar: Object.keys(todos).length > 1, escolhidos: estado.filtros.resultado })}</div>
     <p class="nota">${Object.keys(todos).length > 1 ? "Toque em um resultado ou ano para filtrar. " : ""}${NOTA_PLACAR}</p>
     <details><summary>Entenda estes números</summary><div class="rolagem"></div>

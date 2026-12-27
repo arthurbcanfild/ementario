@@ -33,6 +33,11 @@ export function barraPlacar(placar, total, { filtrar = false, escolhidos = [] } 
   }).join("")}</ul>`;
 }
 export const faixa = (placar) => `<div class="faixa" aria-hidden="true">${chavesDe(placar).map((k) => `<i style="flex:${placar[k]};background:${RESULTADOS[k].cor}"></i>`).join("")}</div>`;
+// Rótulos na faixa recolhida: a compreensão não depende só da cor.
+export function legendaResumo(placar) {
+  const total = Object.values(placar).reduce((s, n) => s + n, 0);
+  return `<span class="legenda-resumo">${chavesDe(placar).map(k => `<span><i aria-hidden="true" style="background:${RESULTADOS[k].cor}"></i>${esc(RESULTADOS[k].nome)} <b>${total < 30 ? num(placar[k]) : porCento(placar[k], total).replace("menos de ", "&lt;")}</b></span>`).join("")}</span>`;
+}
 export const NOTA_PLACAR = "Isto é o resultado do recurso, não quem ganhou a causa. A base pode não ter todos os julgados.";
 
 // Quem recorreu ou pediu. Cada tema pode trocar "autor" e "réu" por nomes do assunto ("Consumidor", "Banco").
@@ -211,7 +216,7 @@ export function tarjaDe(d, dono = donoDoRecurso(d)) {
 // `nota`: html já pronto que entra antes da ementa. `pasta`: na página Minha pasta, o botão é de tirar
 export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = false, completa = false, painel = false } = {}) {
   const tese = teseDaEmenta(d.ementa, marcas), [a, b] = tese ? [tese[0], Math.min(tese[1], fimDaPalavra(d.ementa, tese[0] + tam * 1.4))] : melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado], tem = pasta || naPasta(d.uid), proc = processoBr(d.processo), m = /^(.*?) ?([\d.\-/]+)$/.exec(proc);
-  return `<li data-i="${esc(i)}"><p class="desfecho"><span class="sigla">${esc(d.tribunal)}</span><span class="tarja" style="background:${R.cor};color:${R.texto}">${esc(tarjaDe(d, dono))}</span>${d.novo ? `<span class="novo">Novo</span>` : ""}</p>
+  return `<li data-i="${esc(i)}"><p class="desfecho"><span class="sigla">${esc(d.tribunal)}</span><span class="tarja" style="background:${R.cor};color:var(--r-texto-${["aceitou", "negou", "nao_conheceu"].includes(d.resultado) ? "forte" : "suave"})">${esc(tarjaDe(d, dono))}</span>${d.novo ? `<span class="novo">Novo</span>` : ""}</p>
       <h3>${m ? `${esc(m[1])} <span class="junto">${esc(m[2])}</span>` : esc(proc)}</h3>
       <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${d.relator}`].filter(Boolean).join(", "))}</p>${nota}
       <div class="detalhes"${completa ? "" : " hidden"}><p>${esc(d.materia)}.${d.decisao ? ` Decisão: ${esc(d.decisao.replace(/\.$/, ""))}.` : ""}</p>${soEmenta(d) ? `<p>${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}

@@ -33,3 +33,13 @@ test("leitor mostra todo o texto e preserva ações; lista mantém trecho", () =
   assert.match(curta, /aria-controls="leitorAcordao"/); assert.doesNotMatch(curta, /Final da ementa/);
   assert.match(inteira, /Final da ementa/); assert.doesNotMatch(inteira, /data-a="inteira"/); assert.match(inteira, /data-a="guardar"/); assert.match(inteira, /data-a="abnt"/);
 });
+
+test("legenda compacta: identifica resultados e valores sem depender da cor", async () => {
+  const { legendaResumo } = await import("../site/pecas.js");
+  const h = legendaResumo({ aceitou: 20, em_parte: 10, negou: 70 });
+  assert.match(h, /Aceitou <b>20%/);
+  assert.match(h, /Aceitou em parte <b>10%/);
+  assert.match(h, /Negou <b>70%/);
+  assert.doesNotMatch(h, /Não identificado/);
+  assert.match(legendaResumo({ aceitou: 2, negou: 1 }), /Aceitou <b>2<\/b>/);
+});

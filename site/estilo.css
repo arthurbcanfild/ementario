@@ -1,5 +1,5 @@
 /* Ementário: tipografia de leitura e pastas por área. Os resultados mantêm
-   a paleta própria dos gráficos, sem associar vitória ou derrota às cores. */
+   a paleta dos desfechos do recurso, com rótulos e valores além das cores. */
 @font-face { font-family: Newsreader; src: url(fontes/newsreader-medio.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: Newsreader; src: url(fontes/newsreader-italico.woff2) format("woff2"); font-style: italic; font-weight: 400; font-display: swap; }
 @font-face { font-family: Besley; src: url(fontes/besley.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
@@ -8,7 +8,8 @@
   color-scheme: light;
   --tinta: #162f29; --suave: #4b6059; --caneta: #195c46; --linha: #d5dbd1; --papel: #fcfbf7; --mesa: #edf1ea; --marca: #f6e6a3; --caneta-forte: #103c31; --erro: #fde8e0; --atencao: #fff3bf; --fundo-janela: rgb(14 43 47 / .55); --risco: rgb(28 63 166 / .35); --exemplo: #64736d;
   --capa: #e2ece3; --dobra: rgb(14 43 47 / .18);
-  --r-aceitou: #1c3fa6; --r-parte: #8fb0ea; --r-negou: #0e2b2f; --r-nc: #879a9c; --r-outro: #b9c6c6; --r-ni: #dde5e5;
+  --r-aceitou: #23745b; --r-parte: #d8ae50; --r-negou: #a54243; --r-nc: #546d9a; --r-outro: #a2abb4; --r-ni: #d4d9de;
+  --r-texto-forte: #fff; --r-texto-suave: #172622;
   --editorial: Newsreader, Georgia, serif; --largura-inicio: 77rem; --botao: #175540; --campo: #fff; --sombra: rgb(24 51 40 / .09);
   --titulo: Besley, Rockwell, Georgia, serif; --margem: 1rem;
   /* Escala comum de interface: 4, 8, 12, 16, 24 e 32 px. */
@@ -38,7 +39,8 @@
     --campo: #152626; --botao: #a3d9bf; --sombra: rgb(0 0 0 / .2);
     --tinta: #e4eeec; --suave: #a8babb; --caneta: #a3d9bf; --caneta-forte: #cceedd; --linha: #34494c; --papel: #0f1b1d; --mesa: #1a2a2c;
     --capa: #294f46; --dobra: rgb(228 238 236 / .2); --erro: #4d2a20; --atencao: #453b12; --fundo-janela: rgb(0 0 0 / .65); --risco: rgb(169 190 255 / .45); --exemplo: #8fa3a5;
-    --r-aceitou: #3f68dd; --r-parte: #a3bff2; --r-negou: #597276; --r-nc: #92a5a7; --r-outro: #bccaca; --r-ni: #7f9294;
+    --r-aceitou: #78c4a3; --r-parte: #e1b45c; --r-negou: #e59897; --r-nc: #91b0d4; --r-outro: #a6adb1; --r-ni: #d7dce0;
+    --r-texto-forte: #172622;
   }
   [data-cor=escuro] [data-area="Criminal"] { --capa: #61393f; }
   [data-cor=escuro] [data-area="Família e sucessões"] { --capa: #4a405d; }
@@ -833,7 +835,7 @@ main.calculo { padding-top: 2rem; }
 .ajuda-data[open] { padding: 0 .8rem .5rem; background: var(--mesa); }
 .restaurar { margin-top: .5rem; }
 .aviso, .sintese { position: relative; border-radius: .35rem; }
-.aviso { padding-left: 2.9rem; background: color-mix(in srgb, var(--r-aceitou) 8%, var(--papel)); }
+.aviso { padding-left: 2.9rem; background: color-mix(in srgb, var(--caneta) 8%, var(--papel)); }
 .aviso.erro { background: var(--erro); }
 .aviso::before { position: absolute; left: .9rem; top: .95rem; }
 #resumo .aviso, .sintese.divergencia { background: color-mix(in srgb, var(--atencao) 65%, var(--papel)); }
@@ -933,3 +935,12 @@ body:has(#leitorAcordao[open]) { overflow: hidden; }
   .primeira-visita .linha-botoes { width: 100%; }
 }
 @media print { .filtros-laterais, .primeira-visita, .navegacao-leitor { display: none !important; } .grade-resultados { display: block !important; } }
+
+/* A legenda da faixa é legível mesmo com o gráfico recolhido. */
+.placar .diz { align-items: flex-start; }
+.legenda-resumo { display: flex; flex-wrap: wrap; gap: var(--espaco-2) var(--espaco-4); min-width: 0; font-size: var(--texto-ui); line-height: 1.35; }
+.legenda-resumo > span { display: inline-flex; align-items: center; gap: var(--espaco-1); }
+.legenda-resumo i { flex: none; width: .72rem; height: .72rem; border-radius: 2px; }
+.legenda-resumo b { font-variant-numeric: tabular-nums; font-weight: var(--peso-controle); }
+.placar .escopo-placar { display: block; margin: var(--espaco-2) 0 0; font-size: var(--texto-ui); color: var(--suave); }
+@media (max-width: 40rem) { .placar .diz { flex-wrap: wrap; gap: var(--espaco-2); } .legenda-resumo { gap: var(--espaco-2) var(--espaco-3); } }

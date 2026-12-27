@@ -6,7 +6,7 @@ A implementação em `site/estilo.css` é a fonte de verdade do site.
 ## Fundamentos
 
 - Cores semânticas: `--papel` (fundo), `--mesa` (superfície secundária), `--tinta` (texto), `--suave` (texto secundário), `--caneta` (ação), `--linha` (divisória).
-- A paleta dos desfechos e das áreas jurídicas permanece independente; não sinalizar sucesso ou erro com cores de desfecho. Usar `--erro` e `--atencao` para mensagens.
+- A paleta dos desfechos tem verde (aceito), âmbar (parcial), terracota (negado), azul (não conhecido) e cinzas (demais). É independente das áreas jurídicas e não determina quem ganhou a causa. A faixa de pesquisa inclui rótulos e proporções; não usar cor como único sinal. Usar `--erro` e `--atencao` para mensagens.
 - Tipografia: Newsreader editorial; Besley para títulos; Franklin para leitura e controles. Controles em geral a partir de 1rem.
 - Espaçamento: tokens `--espaco-1/2/3/4/6/8` (4, 8, 12, 16, 24 e 32 px em tamanho padrão).
 - Controles: `--altura-controle` (44 px), `--raio-controle` (4,8 px), `--raio-painel` (6,4 px), `--foco`. Manter foco visível e contraste nos dois modos de cor.
