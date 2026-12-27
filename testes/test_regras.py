@@ -902,6 +902,15 @@ class NomeSemPapel(unittest.TestCase):
                      ("Por unanimidade, conceder a ordem de habeas corpus", "aceitou")):
             self.assertEqual(trf4.resultado(d), r, d)
 
+    def test_como_acordao_no_fim_nao_abre_a_decisao(self):
+        # "acórdão" depois do resultado: antes, a leitura começava ali e pegava a justiça gratuita deferida
+        fim = ", servindo a súmula do julgamento como acórdão (art. 46 da Lei n. 9.099/95). Suspensa a exigibilidade, pois defiro a justiça gratuita."
+        for d, r in (("Por unanimidade, conhecer do recurso e negar-lhe provimento, para confirmar a sentença por seus próprios fundamentos" + fim, "negou"),
+                     ("Por unanimidade, conhecer do recurso e dar-lhe parcial provimento" + fim, "em_parte"),
+                     ("Por unanimidade, negar provimento à apelação do INSS e determinar o cumprimento imediato do acórdão via CEAB.", "negou"),
+                     ("ACÓRDÃO Vistos e relatados, a Turma decidiu, por unanimidade, dar provimento ao recurso.", "aceitou")):
+            self.assertEqual(trf4.resultado(d), r, d)
+
     def test_relator_citado_fica(self):
         for t in ("(TRF2, AC 1, Rel. do Acórdão - Marcelo Pereira da Silva, DJe 1/2/2020)", "TRF2, AC 2, Rel. Des, Fed. MARCELO PEREIRA DA SILVA, DJE 3/4/2021"):
             self.assertEqual(R.esconder_pessoas(t), t)

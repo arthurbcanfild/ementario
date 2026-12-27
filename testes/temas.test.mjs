@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { quemCriminal, quemCivel, donoDoRecurso } from "../site/nucleo/quem.js";
+import { classeBr } from "../indexador/classes.mjs";
 import { doAssunto, secoes } from "../indexador/tst.mjs";
 import { orientacoesDoTema, fontesDoQuadro, mudancas, vigiados, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades } from "../indexador/temas.mjs";
 
@@ -169,4 +170,12 @@ test("outras orientações: nome, texto e link; o cancelado não entra calado", 
   assert.deepEqual(fontesDoQuadro({ enunciados: [5], orientacoes: { p: [3] } }, { ...cjf, atualizado: "2026-12-25" }, outras), [["Conselho da Justiça Federal", "2026-12-25"], ["Procon", "2026-12-26"]]);
   for (const o of [{ p: [4] }, { p: [9] }, { z: [1] }]) assert.throws(() => orientacoesDoTema({ slug: "a", orientacoes: o }, cjf, outras), /não vale mais/);
   for (const id of [6, 7, 8]) assert.throws(() => orientacoesDoTema({ slug: "a", enunciados: [id] }, cjf), /cadastro/);
+});
+
+test("classe em maiúsculas fica numa forma só, e o site reconhece de quem é o recurso", () => {
+  for (const [de, para] of [["PROCEDIMENTO DO JUIZADO ESPECIAL CÍVEL", "Procedimento do Juizado Especial Cível"], ["APELAÇÃO CRIMINAL", "Apelação Criminal"], ["MANDADO DE SEGURANÇA TR", "Mandado de Segurança TR"],
+    ["HC TR - Habeas Corpus Criminal TR", "HC TR - Habeas Corpus Criminal TR"], ["AREsp", "AREsp"], ["ADPF", "ADPF"]]) assert.equal(classeBr(de), para);
+  const f = (ementa) => donoDoRecurso({ tribunal: "TRSC", processo: "Procedimento do Juizado Especial Cível 5000000-00.2025.8.24.0000", materia: "Consumidor", ementa });
+  assert.equal(f("RECURSO INOMINADO. SENTENÇA DE PROCEDÊNCIA. RECURSO DA RÉ. RECURSO DESPROVIDO."), "da ré");
+  assert.equal(f("RECURSO INOMINADO. VALOR MANTIDO SEM RECURSO DA AUTORA. 1. Recurso inominado da operadora contra a sentença."), "da operadora");
 });
