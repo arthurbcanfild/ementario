@@ -301,6 +301,6 @@ Ficou fora da escolha: conferir as citações de uma peça.
 **Em standby desde 27/12/2026, por decisão do dono do projeto, até chegarem os dados que faltam.** As turmas recursais de SC e o TRF4 de 2024 estão na pesquisa e foram conferidos no endereço real. Continua sozinha só a atualização semanal, que volta em 10/1/2027, depois do recesso. Falta: TRF4 de 2022, e os tribunais de `indexador/pendentes.json`. Ficou para depois: resumos do TJPR nos temas e mais temas.
 
 1. **TJBA** (766.568 acórdãos, até 27/10/2026, porque a pesquisa do tribunal responde zero dali em diante; segredo e nomes conferidos em 26/12/2026): 2022 no `jurisprudencia-dados-8`, 2023 no `-9`, 2024 e 2025 no `-11` e 2026 no `-4`. Ligado na pesquisa em 26/12/2026; testado no endereço real com a ficha simulada. Conferido no endereço real em 27/12/2026.
-2. **TRF4**: falta 2022, para depois. O `jurisprudencia-dados-5` tem 2023, 2025 e 2026 (cerca de 720 MB); 2024 está no `-10`.
+2. **TRF4**: falta 2022, para depois (a coleta semanal começa em 2023: `coleta-tribunais.yml`). **Em janeiro de 2027**, quando nascer a base `TRF4-2027`, acrescentá-la em `publicar.yml` do `jurisprudencia-dados-5`; conferir o mesmo nos outros tribunais divididos por ano (TJPR, TJBA e TST). O `jurisprudencia-dados-5` tem 2023, 2025 e 2026 (cerca de 720 MB); 2024 está no `-10`.
 3. **Turmas recursais (TRSC)**: ligadas em 27/12/2026. A atualização semanal começa depois do recesso, em 10/1/2027.
 4. Mudou regra em `coleta/regras.py`: publicar de novo os repositórios de dados, além do site.
