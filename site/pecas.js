@@ -2,7 +2,7 @@
 import { CONFIG, RESULTADOS, LUGAR } from "./config.js";
 import { num, esc, dataBr, assuntos, paginaTema, processoBr, citacao, referenciaAbnt, quando, soEmenta, emSegredo } from "./formatar.js";
 import { donoDoRecurso } from "./nucleo/quem.js";
-import { lerPasta, naPasta, guardar, tirar, guardarTrecho, destaquesPessoais, CORES_TRECHO, atribuirColecao } from "./guardados.js";
+import { lerPasta, naPasta, guardar, tirar, guardarTrecho, destaquesPessoais, CORES_TRECHO, atribuirColecao, confirmarRetirada } from "./guardados.js";
 import { lerColecoes, salvarColecao, colecaoDe } from "./colecoes.js";
 import { iniciarPreferencias } from "./preferencias-leitura.js";
 if (typeof document !== "undefined" && document.body && typeof document.addEventListener === "function") iniciarPreferencias();
@@ -197,7 +197,8 @@ export function atosDoAcordao(b, achar, marcasDe) {
   if (a === "destacar") abrirDestaque(b,d,marcasDe(d));
   if (a === "caderno") abrirCaderno(b,d);
   if (a === "guardar") {
-    const tinha = naPasta(d.uid); if (!(tinha ? tirar(d.uid) : guardar(d))) return recado("Seu navegador não deixou guardar. Copie a citação.");
+    const tinha = naPasta(d.uid); if (tinha && !confirmarRetirada(d.uid)) return;
+    if (!(tinha ? tirar(d.uid) : guardar(d))) return recado("Seu navegador não deixou guardar. Copie a citação.");
     for (const x of document.querySelectorAll(`[data-a=guardar][data-uid="${CSS.escape(d.uid)}"]`)) marcarGuardado(x, !tinha);
     barraDaPasta();
     recado(tinha ? "Decisão retirada da pasta." : "Decisão salva em Minha pasta.");
@@ -284,12 +285,12 @@ function barraDaPasta() {
 }
 // A tarja diz de quem é o recurso quando a ementa deixa claro: "Negou" sozinho faz parecer que a tese perdeu, e pode ser o contrário.
 export function tarjaDe(d, dono = donoDoRecurso(d)) {
-  const R = RESULTADOS[d.resultado]; if (!dono || !R.dono) return R.nome;
+  const R = RESULTADOS[d.resultado] ?? RESULTADOS.nao_identificado; if (!dono || !R.dono) return R.nome;
   return `${R.dono} ${/^(?:HC|Habeas Corpus)\b/.test(d.processo) ? "pedido" : "recurso"} ${dono}`;
 }
 // `nota`: html já pronto que entra antes da ementa. `pasta`: na página Minha pasta, o botão é de tirar
 export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = false, completa = false, painel = false, comparar = "" } = {}) {
-  const tese = teseDaEmenta(d.ementa, marcas), [a, b] = tese ? [tese[0], Math.min(tese[1], fimDaPalavra(d.ementa, tese[0] + tam * 1.4))] : melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado], tem = pasta || naPasta(d.uid), proc = processoBr(d.processo), m = /^(.*?) ?([\d.\-/]+)$/.exec(proc);
+  const tese = teseDaEmenta(d.ementa, marcas), [a, b] = tese ? [tese[0], Math.min(tese[1], fimDaPalavra(d.ementa, tese[0] + tam * 1.4))] : melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado] ?? RESULTADOS.nao_identificado, tem = pasta || naPasta(d.uid), proc = processoBr(d.processo), m = /^(.*?) ?([\d.\-/]+)$/.exec(proc);
   return `<li data-i="${esc(i)}"><p class="desfecho"><span class="sigla">${esc(d.tribunal)}</span><span class="tarja" style="background:${R.cor};color:var(--r-texto-${["aceitou", "negou", "nao_conheceu"].includes(d.resultado) ? "forte" : "suave"})">${esc(tarjaDe(d, dono))}</span>${d.novo ? `<span class="novo">Novo</span>` : ""}${comparar}</p>
       <h3>${m ? `${esc(m[1])} <span class="junto">${esc(m[2])}</span>` : esc(proc)}</h3>
       <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${d.relator}`].filter(Boolean).join(", "))}</p>${nota}

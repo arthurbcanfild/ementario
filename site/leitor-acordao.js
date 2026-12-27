@@ -13,9 +13,17 @@ export function ligarLeitor(documentos, marcasDe) {
     const d = documentos()[indice]; if (!d) return;
     corpo.innerHTML = `<ol class="lista">${itemAcordao(d, marcasDe(d), indice, { completa: true })}</ol>`;
     corpo.querySelector(".detalhes").before(corpo.querySelector(".atos"));
-    $("posicaoLeitor").textContent = `Acórdão ${indice + 1} de ${documentos().length} carregados`;
-    anterior.disabled = vizinho(-1) < 0; proximo.disabled = vizinho(1) < 0;
+    atualizarNavegacao();
     corpo.scrollTop = 0;
+  }
+  // A lista pode receber mais decisões enquanto a ementa está aberta.
+  // Atualiza apenas a navegação para preservar a seleção e a posição de leitura.
+  function atualizarNavegacao() {
+    if (indice < 0) return;
+    const docs = documentos(), carregados = docs.filter(Boolean).length;
+    $("posicaoLeitor").textContent = `Acórdão ${indice + 1} de ${docs.length}` +
+      (carregados < docs.length ? ` · ${carregados} disponíveis` : "");
+    anterior.disabled = vizinho(-1) < 0; proximo.disabled = vizinho(1) < 0;
   }
   function navegar(passo) {
     const i = vizinho(passo); if (i < 0) return;
@@ -30,6 +38,7 @@ export function ligarLeitor(documentos, marcasDe) {
     origem = null; indice = -1; corpo.replaceChildren(); $("recadoLeitor").hidden = true;
   });
   return {
+    atualizarNavegacao,
     abrir(botao) {
       const i = Number(botao.closest("li").dataset.i); if (!documentos()[i]) return;
       origem = botao; indice = i; desenhar(); origem.setAttribute("aria-expanded", "true"); janela.showModal(); corpo.focus({ preventScroll: true });

@@ -12,12 +12,12 @@ import { ligarLeitor } from "./leitor-acordao.js";
 import { ligarGuia } from "./guia.js";
 import { htmlInicio } from "./inicio.js";
 import { pesquisasRelacionadas } from "./pesquisa-inteligente.js";
-import { lerColecoes, salvarColecao, salvarPesquisa, retratoPesquisa } from "./colecoes.js";
+import { lerColecoes, salvarColecao, salvarPesquisa, retratoPesquisa, enderecoPesquisa } from "./colecoes.js";
 import { lerRecentes, lembrar, esquecerRecentes } from "./guardados.js";
 import { lerAcompanhados, acompanhado, acompanhar, largar, conferir, incluirTribunais, atualizar, retratoDaBase, idDaPesquisa, desdeQuando } from "./acompanhar.js";
 
 const PAGINA = 10, NA_IA = 15;
-let pesquisaAtual = null;
+let pesquisaAtual = null, falhouCobertura = false;
 let estado = { q: "", t: [], filtros: {}, ordem: "relevancia" }, atual = null, mostrados = [], vez = 0, cobertura = null, temas = [], naTela = "", fecharSugestoes = () => {};
 
 const umaVez = (f) => { let p; return () => (p ??= f().catch((e) => { p = null; throw e; })); }; // baixa só quando precisa, e uma vez
@@ -56,7 +56,9 @@ async function pesquisar(gravar = true) {
   const limparTela = () => { $("filtrosLaterais").hidden = true; for (const x of ["aviso", "placar", "acoes", "cortes", "ordem", "mais", "ia", "acompanhar"]) $(x).hidden = true; for (const x of ["lista", "ativos", "temaPronto", "pesquisasRelacionadas"]) $(x).replaceChildren(); mostrados = []; };
   // ao só mexer em filtro, a tela antiga fica até a nova chegar: nada pula
   const mesma = estado.q && estado.q === naTela; if (!mesma) limparTela();
-  if (!estado.q) { $("carregando").hidden = true; naTela = ""; return; }
+  if (!estado.q) { document.body.classList.remove("atualizando"); $("carregando").hidden = true; naTela = ""; return; }
+  // A busca enviada antes da chegada da cobertura será executada pela inicialização.
+  if (!cobertura) { $("carregando").hidden = falhouCobertura; if (falhouCobertura) aviso("<p>Recarregue a página para tentar carregar a base novamente.</p>",true); return; }
   $("carregando").hidden = mesma; document.body.classList.toggle("atualizando", mesma);
   try {
     const r = await buscador.buscar(estado.q, { tribunais: ondeBuscar(), filtros: estado.filtros, ordem: estado.ordem });
@@ -74,7 +76,7 @@ async function pesquisar(gravar = true) {
     $("cortes").innerHTML = botoesCorte(r.facetas.tribunal, estado.filtros.tribunal?.[0]); $("cortes").hidden = !$("cortes").innerHTML;
     if (r.total > 1 || (r.total && filtrou)) desenharPlacar(r);
     $("ordem").innerHTML = botoesOrdem(estado.ordem); $("ordem").hidden = r.total < 2;
-    if (r.total) await maisResultados(n); fixado(); // a lista vem antes da súmula, que é um arquivo à parte
+    if (r.total) await maisResultados(n); if (n === vez) fixado(); // a lista vem antes da súmula, que é um arquivo à parte
     if (n !== vez) return;
     $("ia").hidden = !r.total;
   } catch (e) {
@@ -198,7 +200,7 @@ async function maisResultados(n = vez) {
   await Promise.race([Promise.any(pedidos).catch(() => {}), new Promise(ok=>setTimeout(ok,350))]);
   if (n !== vez) return;
   const item = (d, i) => itemAcordao(d, destaques(d.ementa, r.consulta), i, { painel: true, comparar: comparacao.botao(d) }), trocar = (i, html) => { if (n !== vez) return; const vaga = $("lista").querySelector(`[data-vaga="${i}"]`); if (vaga) vaga.outerHTML = html; };
-  docs.forEach((d, i) => { mostrados.push(d); if (!d) pedidos[i].then((x) => { if (n !== vez || !x) return; mostrados[base + i] = x; trocar(base + i, item(x, base + i)); }, () => trocar(base + i, `<li class="vaga">Uma decisão não carregou. Atualize a página para tentar de novo.</li>`)); });
+  docs.forEach((d, i) => { mostrados.push(d); if (!d) pedidos[i].then((x) => { if (n !== vez || !x) return; mostrados[base + i] = x; trocar(base + i, item(x, base + i)); leitor.atualizarNavegacao(); }, () => trocar(base + i, `<li class="vaga">Uma decisão não carregou. Atualize a página para tentar de novo.</li>`)); });
   $("lista").insertAdjacentHTML("beforeend", docs.map((d, i) => (d ? item(d, base + i) : `<li class="vaga" data-vaga="${base + i}">Uma decisão está demorando para chegar. Ela aparece aqui em instantes.</li>`)).join(""));
   $("mais").hidden = mostrados.length >= atual.total;
 }
@@ -254,11 +256,13 @@ for (const d of document.querySelectorAll("dialog")) d.addEventListener("click",
 
 // ---------- IA da própria pessoa
 $("ia").onclick = async () => {
-  const b = $("ia"), nome = b.textContent; b.disabled = true; b.textContent = "Preparando…";
+  const n = vez, b = $("ia"), nome = b.textContent; b.disabled = true; b.textContent = "Preparando…";
   try {
-    const docs = await atual.pagina(0, NA_IA), f = [estado.t.join(", "), ...Object.entries(estado.filtros).map(([k, v]) => (k === "de" ? `desde ${dataBr(v)}` : k === "ate" ? `até ${dataBr(v)}` : [v].flat().map((x) => nomeDe(k, x)).join(", ")))].filter(Boolean).join("; ");
-    abrirIa(perguntaIa(estado.q, f, docs, atual.total, atual.placar), `O texto pronto leva os ${docs.length} acórdãos mais relevantes e uma pergunta que pede decisões a favor e contra e proíbe citar julgado fora da lista.`);
-  } catch { recado("Não carregou os acórdãos. Tente de novo."); }
+    const docs = await atual.pagina(0, NA_IA);
+    if (n !== vez) return;
+    const f = [estado.t.join(", "), ...Object.entries(estado.filtros).map(([k, v]) => (k === "de" ? `desde ${dataBr(v)}` : k === "ate" ? `até ${dataBr(v)}` : [v].flat().map((x) => nomeDe(k, x)).join(", ")))].filter(Boolean).join("; ");
+    abrirIa(perguntaIa(estado.q, f, docs, atual.total, atual.placar), `O texto pronto leva os primeiros ${docs.length} acórdãos da lista e uma pergunta que pede decisões a favor e contra e proíbe citar julgado fora da lista.`);
+  } catch { if (n === vez) recado("Não carregou os acórdãos. Tente de novo."); }
   finally { b.disabled = false; b.textContent = nome; }
 };
 
@@ -266,7 +270,7 @@ $("ia").onclick = async () => {
 const onde = (t) => (t.length ? t : padroes(cobertura.tribunais));
 const marcarAcompanhado = (sim) => { $("acompanhar").textContent = sim ? "Acompanhando" : "Acompanhar"; $("acompanhar").setAttribute("aria-pressed", sim); };
 $("acompanhar").onclick = () => {
-  if (acompanhado(estado)) { largar(idDaPesquisa(estado)); marcarAcompanhado(false); return recado("Você não acompanha mais este assunto."); }
+  if (acompanhado(estado)) { if (!largar(idDaPesquisa(estado))) return recado("Não foi possível salvar a alteração."); marcarAcompanhado(false); return recado("Você não acompanha mais este assunto."); }
   const t = onde(estado.t), desde = desdeQuando(), foi = acompanhar(estado, t, atual.marcas(desde), retratoDaBase(cobertura.tribunais, t), desde);
   if (foi === "ok") marcarAcompanhado(true);
   recado({ ok: "Pronto. Quando houver acórdão novo, ele aparece no início do site.", cheio: "Você já acompanha 10 assuntos. Pare um deles no início do site.", nao: "Seu navegador não deixou guardar." }[foi]);
@@ -274,11 +278,11 @@ $("acompanhar").onclick = () => {
 function desenharAcompanhados() {
   const l = lerAcompanhados(); $("acompanhados").hidden = !!estado.q || !l.length;
   const detalhe = (a) => [a.t.join(", "), Object.keys(a.filtros).length ? "com filtros" : ""].filter(Boolean).join(", ");
-  $("acompanhados").innerHTML = `<h2 class="secao">Você acompanha</h2><ul>${l.map((a, i) => `<li><a href="./?q=${encodeURIComponent(a.q)}" data-ver="${i}">${esc(a.q)}</a>${detalhe(a) ? `<small>${esc(detalhe(a))}</small>` : ""}${a.novos && !a.visto ? `<span class="novo">${num(a.novos)} ${a.novos === 1 ? "novo" : "novos"}</span>` : `<small>Nada novo</small>`}<button class="ler" type="button" data-largar="${i}" aria-label="Parar de acompanhar ${esc(a.q)}">Parar</button></li>`).join("")}</ul>`;
+  $("acompanhados").innerHTML = `<h2 class="secao">Você acompanha</h2><ul>${l.map((a, i) => `<li><a href="${esc(enderecoPesquisa(a))}" data-ver="${i}">${esc(a.q)}</a>${detalhe(a) ? `<small>${esc(detalhe(a))}</small>` : ""}${a.novos && !a.visto ? `<span class="novo">${num(a.novos)} ${a.novos === 1 ? "novo" : "novos"}</span>` : `<small>Nada novo</small>`}<button class="ler" type="button" data-largar="${i}" aria-label="Parar de acompanhar ${esc(a.q)}">Parar</button></li>`).join("")}</ul>`;
 }
 $("acompanhados").addEventListener("click", (e) => {
   const v = e.target.closest("[data-ver]"), p = e.target.closest("[data-largar]"), a = lerAcompanhados()[(v ?? p)?.dataset.ver ?? p?.dataset.largar]; if (!a) return;
-  if (p) { largar(a.id); desenharAcompanhados(); return recado("Você não acompanha mais este assunto."); }
+  if (p) { if (!largar(a.id)) return recado("Não foi possível salvar a alteração."); desenharAcompanhados(); return recado("Você não acompanha mais este assunto."); }
   if (e.ctrlKey || e.metaKey) return; e.preventDefault();
   estado = { q: a.q, t: a.t, filtros: a.filtros, ordem: "relevancia" }; desenharTribunais(); pesquisar(); scrollTo(0, 0);
 });
@@ -338,20 +342,28 @@ document.addEventListener("click", (e) => { const t = e.target.closest("[data-in
   estado.t = [...(estado.t.length ? estado.t : padroes(cobertura.tribunais)), t]; desenharTribunais(); pesquisar(); });
 function desenharTribunais() { $("tribunais").innerHTML = listaTribunais(cobertura.tribunais, estado.t); mudouOnde(); }
 window.addEventListener("popstate", (e) => {
-  estado = lerEndereco(); desenharTribunais(); pesquisar(false);
+  estado = lerEndereco(); if (cobertura) desenharTribunais(); pesquisar(false);
   if (e.state?.minuta && minuta.tem()) { minuta.mostrar(true); $("inicio").hidden = $("acompanhados").hidden = $("recentes").hidden = true; document.body.classList.add("com-busca"); atualizarGuia(false); }
 });
 
 (async () => {
   estado = lerEndereco(); $("inicio").hidden = !!estado.q;
-  const lendoTemas = lerJson("entendimentos/indice.json").then((x) => x.temas).catch(() => []);
+  const lendoTemas = lerJson("entendimentos/indice.json").then((x) => Array.isArray(x.temas) ? x.temas : []).catch(() => []);
   try {
     cobertura = await buscador.cobertura();
-  } catch { aviso("<p>Não foi possível carregar a base. Confira sua conexão e recarregue a página.</p>", true); return; }
+  } catch { falhouCobertura = true; $("carregando").hidden = true; aviso("<p>Não foi possível carregar a base. Confira sua conexão e recarregue a página.</p>", true); return; }
+  desenharTribunais(); $("onde").hidden = cobertura.tribunais.length < 2;
+  if (!minuta.aberta()) {
+    if (estado.q) pesquisar(false);
+    else conferirAcompanhados();
+  }
+  // Falhas ou lentidão no catálogo não devem bloquear as consultas.
   temas = await lendoTemas;
   fecharSugestoes = ligarSugestoes($("q"), $("sugestoes"), () => temas, irPara);
   const ts = cobertura.tribunais;
-  desenharTribunais(); $("onde").hidden = ts.length < 2;
-  $("inicio").innerHTML = htmlInicio(temas, ts);
-  desenharAcompanhados(); desenharRecentes(); atualizarGuia(!estado.q); if (estado.q) pesquisar(false); else conferirAcompanhados();
+  if (temas.length || !$("inicio").childElementCount) $("inicio").innerHTML = htmlInicio(temas, ts);
+  if (!minuta.aberta()) {
+    desenharAcompanhados(); desenharRecentes(); atualizarGuia(!estado.q);
+    if (temas.length && pesquisaAtual && atual) { desenharRelacionadas(); desenharTema(atual, vez)(); }
+  }
 })();

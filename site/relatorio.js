@@ -13,13 +13,13 @@ const seguro = u => {try{const x=new URL(u);return ["https:","http:"].includes(x
 export function blocosRelatorio({nome="Todas as decisões",caderno=null,docs=[],ementas=false,agora=new Date()}={}) {
   const B=[], add=(tipo,texto,url)=>B.push({tipo,texto:String(texto ?? ""),...(url?{url}: {})});
   add("h1","Relatório de jurisprudência"); add("p",nome); add("p",`Gerado em ${dataLocal(agora)} · ${docs.length} ${docs.length===1?"decisão selecionada":"decisões selecionadas"}`);
-  if(caderno?.objetivo?.trim()) {add("h2","Objetivo da pesquisa");add("p",caderno.objetivo);}
+  if(typeof caderno?.objetivo === "string" && caderno.objetivo.trim()) {add("h2","Objetivo da pesquisa");add("p",caderno.objetivo);}
   const pesquisas=pesquisasDe(caderno);
   if(pesquisas.length){
     add("h2","Consultas registradas");
     for(const p of pesquisas){
       add("h3",p.q); const dia=new Date(p.quando);
-      add("p",`${Number.isNaN(+dia)?"Data não informada":dataLocal(dia)} · ${p.total==null?"Quantidade não registrada":p.total.toLocaleString("pt-BR")+" acórdãos encontrados naquele momento"}`);
+      add("p",`${Number.isNaN(+dia)?"Data não informada":dataLocal(dia)} · ${p.total==null?"Quantidade não registrada":p.total.toLocaleString("pt-BR")+(p.total===1?" acórdão encontrado":" acórdãos encontrados")+" naquele momento"}`);
       add("p","Tribunais: "+(p.escopo?.join(", ") || p.t?.join(", ") || "seleção padrão"));
       add("p","Filtros: "+(filtrosRelatorio(p.filtros)||"sem filtros específicos"));
       add("p","Ordenação: "+(p.ordem==="recentes"?"mais recentes":"relevância"));
@@ -29,17 +29,20 @@ export function blocosRelatorio({nome="Todas as decisões",caderno=null,docs=[],
   if(docs.length){
     add("h2","Decisões selecionadas");
     docs.forEach((d,i)=>{
-      add("h3",`${i+1}. ${d.tribunal} · ${d.processo}`);
-      const dados=[d.soPublicacao?"Publicado em "+dataBr(d.julgado):"Julgado em "+dataBr(d.julgado),d.orgao,d.relator?"Rel. "+d.relator:null,RESULTADOS[d.resultado]?.nome].filter(Boolean).join(" · ");
+      add("h3",`${i+1}. ${d.tribunal==="TRSC"?"TJSC":d.tribunal} · ${d.processo}`);
+      const dados=[!d.julgado?"Data não informada":d.soPublicacao?"Publicado em "+dataBr(d.julgado):"Julgado em "+dataBr(d.julgado),d.orgao,d.relator?"Rel. "+d.relator:null,RESULTADOS[d.resultado]?.nome].filter(Boolean).join(" · ");
       add("p",dados);
       const url=seguro(d.link); if(url)add("link",(soEmenta(d)?"Pesquisar no tribunal: ":"Fonte oficial: ")+url,url);
       if(soEmenta(d))add("p","A base disponibiliza somente a ementa desta decisão.");
-      if(d.nota?.trim()) {add("h4","Anotação");add("p",d.nota);}
+      if(typeof d.nota === "string" && d.nota.trim()) {add("h4","Anotação");add("p",d.nota);}
       for(const t of trechosDe(d)){add("h4","Trecho destacado");add("quote",t.texto);if(t.nota)add("p","Observação: "+t.nota);}
       if(ementas){add("h4","Ementa integral");add("p",d.ementa);}
     });
     add("h2","Referências em ABNT");
-    const refs=docs.map(d=>{try{return referenciaAbnt(d,agora);}catch{return [d.tribunal,d.processo,d.orgao,seguro(d.link)].filter(Boolean).join(". ");}}).sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    const refs=docs.map(d=>{
+      if(seguro(d.link) && typeof d.julgado==="string" && d.julgado && d.relator) return referenciaAbnt(d,agora);
+      return [d.tribunal,d.processo,d.orgao,d.relator,dataBr(d.julgado),seguro(d.link)].filter(Boolean).join(". ");
+    }).sort((a,b)=>a.localeCompare(b,"pt-BR"));
     for(const r of refs)add("p",r);
   }
   add("h2","Limites");add("p","Este relatório reúne decisões escolhidas pelo usuário no Ementário. Não constitui parecer jurídico, não certifica a íntegra de decisões e não representa toda a jurisprudência. O resultado do recurso não indica, sozinho, quem ganhou a causa. Confira a fonte oficial antes de citar.");

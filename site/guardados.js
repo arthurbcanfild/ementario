@@ -1,10 +1,26 @@
 // Minha pasta: acórdãos que a pessoa guardou. Ficam só neste navegador (localStorage), nada é enviado, e saem quando ela tirar ou limpar os dados do site.
 const CHAVE = "ementario.pasta", CAMPOS = ["uid", "tribunal", "processo", "orgao", "relator", "julgado", "publicado", "soPublicacao", "materia", "resultado", "decisao", "ementa", "link", "nota", "colecao", "trechos"];
-export function lerPasta() { try { const l = JSON.parse(localStorage.getItem(CHAVE)); return Array.isArray(l) ? l.filter((d) => d?.uid && d.ementa && d.processo) : []; } catch { return []; } }
+// Nos temas, nota é um objeto editorial. Só texto pessoal entra no caderno.
+// Também normaliza registros guardados antes desta distinção.
+function pessoal(d) {
+  if (d.nota === undefined || typeof d.nota === "string") return d;
+  const { nota, ...semNota } = d;
+  return semNota;
+}
+export function lerPasta() {
+  try {
+    const l = JSON.parse(localStorage.getItem(CHAVE));
+    return Array.isArray(l) ? l.filter(d => d?.uid && typeof d.ementa === "string" && d.ementa && typeof d.processo === "string" && d.processo).map(pessoal) : [];
+  } catch { return []; }
+}
+export function confirmarRetirada(uid) {
+  const d = lerPasta().find(x => x.uid === uid);
+  return !(d?.nota || trechosDe(d).length) || confirm("Retirar a decisão da pasta? As anotações e os destaques desta decisão também serão apagados.");
+}
 // devolve se deu para gravar: navegador sem espaço ou em modo que não guarda diz não
 function gravar(l) { try { localStorage.setItem(CHAVE, JSON.stringify(l)); } catch { return false; } contar(); return true; }
 export const naPasta = (uid) => lerPasta().some((d) => d.uid === uid);
-export function guardar(d) { const anterior = lerPasta(), antigo = anterior.find(x => x.uid === d.uid); const l = anterior.filter(x => x.uid !== d.uid), novo = { ...antigo, ...d }; return gravar([...l, Object.fromEntries(CAMPOS.filter(k => novo[k] !== undefined && novo[k] !== null).map(k => [k, novo[k]]))]); }
+export function guardar(d) { const anterior = lerPasta(), antigo = anterior.find(x => x.uid === d.uid); const l = anterior.filter(x => x.uid !== d.uid), novo = { ...antigo, ...pessoal(d) }; return gravar([...l, Object.fromEntries(CAMPOS.filter(k => novo[k] !== undefined && novo[k] !== null).map(k => [k, novo[k]]))]); }
 export const tirar = (uid) => gravar(lerPasta().filter((d) => d.uid !== uid));
 export const anotar = (uid, nota) => gravar(lerPasta().map((d) => (d.uid === uid ? { ...d, nota: nota.trim() ? nota : undefined } : d)));
 export const esvaziar = () => gravar([]);
@@ -30,7 +46,10 @@ export function localizarTrecho(ementa, selecao, inicio) {
   const q=String(selecao ?? "").trim(); if(q.length<3 || q.length>2000)return {erro:"Selecione um trecho de 3 a 2.000 caracteres."};
   if(Number.isInteger(inicio) && inicio>=0 && ementa.slice(inicio,inicio+q.length)===q) return {inicio,fim:inicio+q.length,texto:q};
   const partes=q.split(/\s+/).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
-  const hits=ementa.matchAll(new RegExp(partes.join("\\s+"),"gu")), a=hits.next().value, b=hits.next().value;
+  // A segunda ocorrência pode começar dentro da primeira ("ana" em "banana").
+  const padrao=new RegExp(partes.join("\\s+"),"gu"), a=padrao.exec(ementa);
+  if(a)padrao.lastIndex=a.index+(ementa.codePointAt(a.index)>0xffff?2:1);
+  const b=a && padrao.exec(ementa);
   if(!a)return {erro:"O trecho precisa corresponder ao texto original da ementa."};
   if(b)return {erro:"Este trecho aparece mais de uma vez. Inclua mais palavras para identificar a passagem."};
   return {inicio:a.index,fim:a.index+a[0].length,texto:a[0]};
@@ -42,7 +61,7 @@ export function guardarTrecho(d, selecao, cor="amarelo", nota="", inicio) {
   const igual=existentes.find(t=>t.texto===a.texto && t.inicio===a.inicio);
   if(existentes.length>=50 && !igual)return {erro:"Esta decisão já tem 50 destaques."};
   const trecho={...a,cor,nota:String(nota ?? "").trim().slice(0,300),id:igual?.id ?? crypto.randomUUID()};
-  const novo={...anterior,...d,nota:anterior?.nota ?? d.nota,colecao:anterior?.colecao ?? d.colecao,trechos:[...existentes.filter(t=>t.id!==trecho.id),trecho]};
+  const novo={...anterior,...d,nota:anterior ? anterior.nota : pessoal(d).nota,colecao:anterior ? anterior.colecao : d.colecao,trechos:[...existentes.filter(t=>t.id!==trecho.id),trecho]};
   const registro=Object.fromEntries(CAMPOS.filter(k=>novo[k]!==undefined && novo[k]!==null).map(k=>[k,novo[k]]));
   const proxima=anterior?lista.map(x=>x.uid===d.uid?registro:x):[...lista,registro];
   return gravar(proxima)?{trecho}:{erro:"Seu navegador não deixou guardar o destaque."};

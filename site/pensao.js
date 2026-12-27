@@ -4,7 +4,7 @@ import { lerValor } from "./leitura.js";
 import { reais, numero, solto, br, hoje, explicar, passo, mesPor, notaIndices } from "./textos_calculo.js";
 import { esc } from "./formatar.js";
 import "./guardados.js";
-import { resumirAjustes, permitirRestaurarRegra } from "./ajustes.js";
+import { resumirAjustes, permitirRestaurarRegra, excedeParcelas } from "./ajustes.js";
 
 const $ = (id) => document.getElementById(id), conta = $("conta"), campo = (n) => conta.elements[n], MAX = 300;
 let relogio; const recado = (t) => { $("recado").textContent = t; $("recado").hidden = false; clearTimeout(relogio); relogio = setTimeout(() => ($("recado").hidden = true), 3500); };
@@ -19,7 +19,11 @@ function valorDe(mes) { // o mês corrigido à mão vale também para os seguint
   let v = lerValor(campo("valor").value); for (const [m, x] of Object.entries(estado.mudou).sort()) if (m <= mes) v = x;
   return porSalario() ? Math.round(v * salarioDe(indices.SALARIO, mes)) / 100 : v;
 }
-const listaMeses = () => { const de = lerMes("de"), ate = lerMes("ate"), dia = Math.min(31, Math.max(1, +campo("dia").value.replace(/\D/g, "") || 10)); return de && ate && de <= ate ? meses(de, ate, dia).slice(0, MAX) : []; };
+const excedeuPeriodo = () => {
+  const de = lerMes("de"), ate = lerMes("ate");
+  return excedeParcelas(de, ate, MAX, somarMeses);
+};
+const listaMeses = () => { const de = lerMes("de"), ate = lerMes("ate"), dia = Math.min(31, Math.max(1, +campo("dia").value.replace(/\D/g, "") || 10)); return de && ate && de <= ate && !excedeuPeriodo() ? meses(de, ate, dia) : []; };
 
 /* ---------- mês a mês, um ano por dobra */
 function desenharMeses() {
@@ -41,11 +45,15 @@ function refazer() {
   guardarRascunho(); if (!indices) return; const caixa = $("resultado"), data = campo("data").value, pedido = campo("pedido").value; ultima = null;
   const falta = [!lerValor(campo("valor").value) && (porSalario() ? "a porcentagem do salário mínimo" : "o valor da pensão"), !lerMes("de") && "o primeiro mês atrasado", !lerMes("ate") && "o último mês", lerMes("de") && lerMes("ate") && lerMes("de") > lerMes("ate") && "um último mês depois do primeiro", !dataValida(data) && "a data do cálculo"].filter(Boolean);
   if (falta.length) { caixa.innerHTML = `<div class="vazio"><h2>Resultado</h2><p>Falta informar ${falta.join(", ").replace(/, ([^,]*)$/, " e $1")}.</p></div>`; return barra(); }
+  if (excedeuPeriodo()) {
+    caixa.innerHTML = `<div class="aviso"><h2>Período muito longo</h2><p>Escolha até ${MAX} meses para calcular todas as parcelas do período.</p></div>`;
+    return barra();
+  }
   const l = listaMeses().map((x) => ({ ...x, valor: valorDe(x.mes), pago: estado.pago[x.mes] ?? 0 })), pagamentos = estado.pagamentos.filter((x) => x.valor && dataValida(x.data)), incompletos = estado.pagamentos.length - pagamentos.length;
   const p = { data, pedido: dataValida(pedido) ? pedido : "", regra: { tipo: campo("tipo").value, indice: campo("indice").value, taxa: lerValor(campo("taxa").value) }, parcelas: l, pagamentos, multa: campo("multa").checked }, r = pensao(p, indices); ultima = { p, r };
   const parte = (g) => r.linhas.filter((x) => x.grupo === g && x.saldo > 0), periodo = (x) => (x.length > 3 ? `${x.length} parcelas, de ${mesCurto(x[0].mes)} a ${mesCurto(x.at(-1).mes)}` : x.map((y) => mesCurto(y.mes)).join(", ").replace(/, ([^,]*)$/, " e $1")), [pr, pe] = [parte("prisao"), parte("penhora")];
   const vencer = l.filter((x) => x.vencimento > data).length, velhas = r.linhas.some((x) => x.saldo > 0 && x.vencimento < somarMeses(p.pedido || data, -24)), semSM = porSalario() && l.some((x) => x.vencimento <= data && faltaSalario(indices.SALARIO, x.mes));
-  const avisos = [...notaIndices(r, p), incompletos && "Há pagamento sem valor ou sem data: ele não entrou.", ...pagamentos.filter((x) => estado.pago[x.data.slice(0, 7)] === x.valor).map((x) => `O pagamento de ${reais(x.valor)} em ${mesCurto(x.data.slice(0, 7))} está na tabela e também como atrasado. Se for o mesmo, tire um dos dois.`), pagamentos.some((x) => x.data > data) && "Há pagamento depois do dia do cálculo: ele não entrou.", r.avisos.includes("sobra") && `Os pagamentos passaram do que havia para abater em ${reais(r.sobra)}.`, r.avisos.includes("mais no mês") && "Em algum mês, o que foi pago passa do valor devido. A diferença não foi descontada dos outros meses.", vencer && `${vencer === 1 ? "Uma parcela ainda não venceu" : `${vencer} parcelas ainda não venceram`} no dia do cálculo e ${vencer === 1 ? "ficou" : "ficaram"} de fora.`, semSM && `O salário mínimo novo ainda não está no site: usei o de ${reais(indices.SALARIO.taxas.at(-1))}.`, listaMeses().length === MAX && `A conta vai até ${MAX} meses.`].filter(Boolean);
+  const avisos = [...notaIndices(r, p), incompletos && "Há pagamento sem valor ou sem data: ele não entrou.", ...pagamentos.filter((x) => estado.pago[x.data.slice(0, 7)] === x.valor).map((x) => `O pagamento de ${reais(x.valor)} em ${mesCurto(x.data.slice(0, 7))} está na tabela e também como atrasado. Se for o mesmo, tire um dos dois.`), pagamentos.some((x) => x.data > data) && "Há pagamento depois do dia do cálculo: ele não entrou.", r.avisos.includes("sobra") && `Os pagamentos passaram do que havia para abater em ${reais(r.sobra)}.`, r.avisos.includes("mais no mês") && "Em algum mês, o que foi pago passa do valor devido. A diferença não foi descontada dos outros meses.", vencer && `${vencer === 1 ? "Uma parcela ainda não venceu" : `${vencer} parcelas ainda não venceram`} no dia do cálculo e ${vencer === 1 ? "ficou" : "ficaram"} de fora.`, semSM && `O salário mínimo novo ainda não está no site: usei o de ${reais(indices.SALARIO.taxas.at(-1))}.`].filter(Boolean);
   caixa.innerHTML = `<div class="total-geral"><h2>Total em ${br(data)}</h2><p class="valor-total">${reais(r.total)}</p></div>
     <div class="duas-cobrancas"><section><h3>Cobrança com prisão</h3><p class="valor-parte">${reais(r.prisao)}</p><p>${pr.length ? periodo(pr) : "Nada em aberto"}</p></section><section><h3>Cobrança com penhora</h3><p class="valor-parte">${reais(r.penhora + r.multa + r.honorarios523)}</p><p>${pe.length ? `${periodo(pe)}${r.multa ? `, com ${reais(r.multa + r.honorarios523)} de multa e honorários` : ""}` : "Nada em aberto"}</p></section></div>
     <details class="dobra-calc"><summary>Como as parcelas são divididas?</summary><p class="nota">A prisão alcança as três parcelas que venceram antes do pedido e as que vencerem depois (Súmula 309 do STJ e art. 528, § 7º, do CPC). ${p.pedido ? "" : "Como o pedido ainda não foi feito, a conta usa o dia do cálculo. "}As mais antigas são cobradas com penhora. Quem cobra pode escolher a penhora para tudo.</p></details>
