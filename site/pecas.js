@@ -6,7 +6,12 @@ import { lerPasta, naPasta, guardar, tirar } from "./guardados.js";
 export const $ = (id) => document.getElementById(id);
 
 let relogio;
-export function recado(t) { $("recado").textContent = t; $("recado").hidden = false; clearTimeout(relogio); relogio = setTimeout(() => ($("recado").hidden = true), 3500); }
+export function recado(t) {
+  const caixa = document.querySelector("dialog[open] .leitor-recado") ?? $("recado");
+  for (const outra of document.querySelectorAll(".recado")) if (outra !== caixa) outra.hidden = true;
+  caixa.textContent = t; caixa.hidden = false; clearTimeout(relogio);
+  relogio = setTimeout(() => (caixa.hidden = true), 3500);
+}
 export async function copiar(texto, ok) {
   try { await navigator.clipboard.writeText(texto); }
   catch {
@@ -28,6 +33,11 @@ export function barraPlacar(placar, total, { filtrar = false, escolhidos = [] } 
   }).join("")}</ul>`;
 }
 export const faixa = (placar) => `<div class="faixa" aria-hidden="true">${chavesDe(placar).map((k) => `<i style="flex:${placar[k]};background:${RESULTADOS[k].cor}"></i>`).join("")}</div>`;
+// Rótulos na faixa recolhida: a compreensão não depende só da cor.
+export function legendaResumo(placar) {
+  const total = Object.values(placar).reduce((s, n) => s + n, 0);
+  return `<span class="legenda-resumo">${chavesDe(placar).map(k => `<span><i aria-hidden="true" style="background:${RESULTADOS[k].cor}"></i>${esc(RESULTADOS[k].nome)} <b>${total < 30 ? num(placar[k]) : porCento(placar[k], total).replace("menos de ", "&lt;")}</b></span>`).join("")}</span>`;
+}
 export const NOTA_PLACAR = "Isto é o resultado do recurso, não quem ganhou a causa. A base pode não ter todos os julgados.";
 
 // Quem recorreu ou pediu. Cada tema pode trocar "autor" e "réu" por nomes do assunto ("Consumidor", "Banco").
@@ -204,15 +214,15 @@ export function tarjaDe(d, dono = donoDoRecurso(d)) {
   return `${R.dono} ${/^(?:HC|Habeas Corpus)\b/.test(d.processo) ? "pedido" : "recurso"} ${dono}`;
 }
 // `nota`: html já pronto que entra antes da ementa. `pasta`: na página Minha pasta, o botão é de tirar
-export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = false } = {}) {
+export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = false, completa = false, painel = false } = {}) {
   const tese = teseDaEmenta(d.ementa, marcas), [a, b] = tese ? [tese[0], Math.min(tese[1], fimDaPalavra(d.ementa, tese[0] + tam * 1.4))] : melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado], tem = pasta || naPasta(d.uid), proc = processoBr(d.processo), m = /^(.*?) ?([\d.\-/]+)$/.exec(proc);
-  return `<li data-i="${esc(i)}"><p class="desfecho"><span class="sigla">${esc(d.tribunal)}</span><span class="tarja" style="background:${R.cor};color:${R.texto}">${esc(tarjaDe(d, dono))}</span>${d.novo ? `<span class="novo">Novo</span>` : ""}</p>
+  return `<li data-i="${esc(i)}"><p class="desfecho"><span class="sigla">${esc(d.tribunal)}</span><span class="tarja" style="background:${R.cor};color:var(--r-texto-${["aceitou", "negou", "nao_conheceu"].includes(d.resultado) ? "forte" : "suave"})">${esc(tarjaDe(d, dono))}</span>${d.novo ? `<span class="novo">Novo</span>` : ""}</p>
       <h3>${m ? `${esc(m[1])} <span class="junto">${esc(m[2])}</span>` : esc(proc)}</h3>
       <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${d.relator}`].filter(Boolean).join(", "))}</p>${nota}
-      <div class="detalhes" hidden><p>${esc(d.materia)}.${d.decisao ? ` Decisão: ${esc(d.decisao.replace(/\.$/, ""))}.` : ""}</p>${soEmenta(d) ? `<p>${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}
+      <div class="detalhes"${completa ? "" : " hidden"}><p>${esc(d.materia)}.${d.decisao ? ` Decisão: ${esc(d.decisao.replace(/\.$/, ""))}.` : ""}</p>${soEmenta(d) ? `<p>${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}
         <p class="links"><button type="button" data-a="ementa">Copiar ementa</button><button type="button" data-a="abnt">Copiar em ABNT</button>${PODE_ENVIAR ? `<button type="button" data-a="enviar">Enviar</button>` : ""}</p></div>
-      <div class="ementa">${tese ? "<b>Tese:</b> " : a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${(tese ? b < tese[1] : b < d.ementa.length) ? " …" : ""}</div>
-      <div class="atos"><button class="botao cheio" type="button" data-a="citar">Copiar citação</button><button class="botao pasta" type="button" data-a="guardar" data-uid="${esc(d.uid)}" aria-pressed="${tem}">${pasta ? "Tirar" : tem ? "Na pasta" : "Guardar"}</button><button class="botao texto" type="button" data-a="inteira" aria-expanded="false">Ler ementa</button><a href="${esc(d.link)}" target="_blank" rel="noopener">${soEmenta(d) ? "Pesquisar" : "Abrir"} no ${esc(d.tribunal)}</a></div></li>`;
+      <div class="ementa">${completa ? ementaInteira(d.ementa, marcas) : `${tese ? "<b>Tese:</b> " : a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${(tese ? b < tese[1] : b < d.ementa.length) ? " …" : ""}`}</div>
+      <div class="atos"><button class="botao cheio" type="button" data-a="citar">Copiar citação</button><button class="botao pasta" type="button" data-a="guardar" data-uid="${esc(d.uid)}" aria-pressed="${tem}">${pasta ? "Tirar" : tem ? "Na pasta" : "Guardar"}</button>${completa ? "" : `<button class="botao texto" type="button" data-a="inteira" aria-expanded="false"${painel ? ' aria-haspopup="dialog" aria-controls="leitorAcordao"' : ""}>Ler ementa</button>`}<a href="${esc(d.link)}" target="_blank" rel="noopener">${soEmenta(d) ? "Pesquisar" : "Abrir"} no ${esc(d.tribunal)}</a></div></li>`;
 }
 const fimDaPalavra = (t, i) => { let f = Math.min(t.length, Math.round(i)); while (f < t.length && !/\s/.test(t[f])) f++; return f; };
 

@@ -28,6 +28,9 @@
 <link rel="modulepreload" href="trecho.js">
 <link rel="modulepreload" href="peca.js">
 <link rel="modulepreload" href="minuta.js">
+<link rel="modulepreload" href="filtros.js">
+<link rel="modulepreload" href="guia.js">
+<link rel="modulepreload" href="leitor-acordao.js">
 </head>
 <body class="pesquisa">
 <header class="topo">
@@ -53,8 +56,21 @@
 <main class="largura">
   <div id="aviso" class="aviso" hidden></div>
   <div id="carregando" class="carregando" hidden role="status"><p>Procurando nos acórdãos…</p><div class="brilho"></div></div>
-  <div class="resultados">
-    <div class="linha-total" id="acoes" hidden><h2 id="total" aria-live="polite"></h2><div class="atalhos"><button class="botao" id="acompanhar" type="button" aria-pressed="false" hidden>Acompanhar</button><button class="botao" id="abrirFiltros" type="button">Filtrar</button></div></div>
+  <section id="primeiraVisita" class="primeira-visita painel-ui" aria-labelledby="tituloPrimeiraVisita" hidden>
+    <div><h2 id="tituloPrimeiraVisita">Primeira vez no Ementário?</h2><p>Pesquise por assunto ou número do processo. O guia rápido mostra como filtrar, ler e guardar decisões.</p></div>
+    <div class="linha-botoes"><button type="button" class="botao cheio" data-guia>Ver guia rápido</button><button type="button" class="botao texto" id="dispensarGuia">Agora não</button></div>
+  </section>
+  <div class="grade-resultados">
+    <aside id="filtrosLaterais" class="filtros-laterais painel-ui" aria-labelledby="tituloFiltrosLaterais" hidden>
+      <h2 id="tituloFiltrosLaterais">Refinar busca</h2>
+      <form id="formFiltrosLaterais">
+        <div id="corpoFiltrosLaterais"></div>
+        <div class="acoes-filtros"><button class="botao cheio" type="submit">Ver resultados</button><button class="botao texto" id="limparLaterais" type="button">Limpar filtros</button></div>
+        <p class="nota erro-filtros" id="erroFiltrosLaterais" role="alert" hidden></p>
+      </form>
+    </aside>
+    <div class="resultados">
+    <div class="linha-total" id="acoes" hidden><h2 id="total" tabindex="-1" aria-live="polite"></h2><div class="atalhos"><button class="botao" id="acompanhar" type="button" aria-pressed="false" hidden>Acompanhar</button><button class="botao" id="abrirFiltros" type="button">Filtrar</button></div></div>
     <div class="cortes" id="cortes" role="group" aria-label="Ver só um tribunal" hidden></div>
     <div class="ativos" id="ativos"></div>
     <details id="placar" class="placar" hidden></details>
@@ -63,6 +79,7 @@
     <ol class="lista" id="lista"></ol>
     <div class="linha-botoes fim-lista"><button class="botao" id="mais" type="button" hidden>Mostrar mais</button><button class="botao texto" id="ia" type="button" hidden>Levar para a minha IA</button></div>
   </div>
+  </div>
   <section id="minuta" class="minuta" hidden></section>
   <section id="acompanhados" class="acompanhados" hidden></section>
   <section id="recentes" class="recentes" hidden></section>
@@ -70,9 +87,34 @@
 </main>
 <dialog id="filtros" aria-label="Filtros"><div class="folha">
   <header><h2>Filtrar</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
-  <div class="corpo" id="corpoFiltros"></div>
+  <div class="corpo"><div id="corpoFiltros"></div><p id="erroFiltros" class="nota erro-filtros" role="alert" hidden></p></div>
   <footer><button class="botao leve" type="button" id="limpar">Limpar filtros</button><button class="botao cheio" type="button" id="aplicar">Ver resultados</button></footer>
 </div></dialog>
+<dialog id="leitorAcordao" aria-labelledby="tituloLeitor">
+  <div class="folha leitor-folha">
+    <header><h2 id="tituloLeitor">Ementa</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+    <div class="navegacao-leitor">
+      <button type="button" class="botao leve" id="anteriorLeitor">← Anterior</button>
+      <p id="posicaoLeitor" aria-live="polite"></p>
+      <button type="button" class="botao leve" id="proximoLeitor">Próximo →</button>
+    </div>
+    <div class="corpo" id="corpoLeitor" tabindex="0" aria-label="Leitura da ementa"></div>
+    <div class="recado leitor-recado" id="recadoLeitor" role="status" hidden></div>
+  </div>
+</dialog>
+<dialog id="guiaRapido" aria-labelledby="tituloGuia">
+  <div class="folha">
+    <header><h2 id="tituloGuia">Como usar o Ementário</h2><button type="button" class="botao leve" data-fechar>Fechar</button></header>
+    <div class="corpo guia-corpo">
+      <ol>
+        <li><b>Encontre um assunto</b><p>Escreva algumas palavras, como guarda compartilhada, ou o número de um processo. Em Temas, você pode explorar assuntos por área do direito.</p></li>
+        <li><b>Refine os resultados</b><p>Escolha os tribunais, o período do julgamento ou o resultado do recurso. Os filtros ativos podem ser retirados a qualquer momento.</p></li>
+        <li><b>Leia e organize</b><p>Abra a ementa, copie a citação ou guarde a decisão em Minha pasta. Confira sempre a fonte oficial antes de citar.</p></li>
+      </ol>
+    </div>
+    <footer><button type="button" class="botao leve" data-fechar>Entendi</button><button type="button" class="botao cheio" id="exemploGuia">Pesquisar guarda compartilhada</button></footer>
+  </div>
+</dialog>
 <dialog id="folhaIa" aria-label="Levar para a minha IA"><div class="folha">
   <header><h2>Levar para a minha IA</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
   <div class="corpo" id="corpoIa"></div>
@@ -90,7 +132,7 @@
 <div class="recado" id="recado" role="status" hidden></div>
 <footer class="pe"><div class="largura">
   <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>
-  <p><a href="sobre.html">Como funciona</a><a href="ia.html">Perguntar pela sua IA</a><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
+  <p><button class="ler" type="button" data-guia>Guia rápido</button> <a href="sobre.html">Como funciona</a><a href="ia.html">Perguntar pela sua IA</a><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
 </div></footer>
 <noscript><p class="largura">A pesquisa roda no seu navegador e precisa de JavaScript ligado.</p></noscript>
 <script type="module" src="app.js"></script>
