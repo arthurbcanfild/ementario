@@ -77,3 +77,10 @@ test("dano moral: faixas, metade do meio, comparação e dados sem ementa", asyn
   assert.deepEqual(valor("5005901-45.2021.8.24.0045"), [8000, "reduziu", false]); assert.deepEqual(valor("5038187-74.2023.8.24.0023"), [1000, "fixou", true]); assert.deepEqual(valor("5057303-89.2021.8.24.0038"), [8000, "aumentou", false]);
   for (const [, t] of tela.matchAll(/", "([a-z-]+)"\],/g)) assert.ok(temas.has(t), t);
 });
+
+test("páginas: todo atalho para uma parte da página leva a uma parte que existe", () => {
+  const paginas = fs.readdirSync("site").filter((f) => f.endsWith(".html")), texto = Object.fromEntries(paginas.map((f) => [f, fs.readFileSync("site/" + f, "utf8")]));
+  let n = 0; for (const f of paginas) for (const [, alvo, parte] of texto[f].matchAll(/href="([a-z0-9-]+\.html)?#([a-z0-9-]+)"/g)) { n++; assert.match(texto[alvo ?? f], new RegExp(`id="${parte}"`), `${f} → ${alvo ?? f}#${parte}`); }
+  assert.ok(n > 20); for (const f of paginas) assert.match(texto[f], /<footer class="pe">/, f);
+  const inicio = fs.readFileSync("site/app.js", "utf8"); for (const f of ["calculadora", "pensao", "juros", "dano-moral"]) assert.ok(inicio.includes(`["${f}.html"`) && fs.existsSync(`site/${f}.html`), f);
+});
