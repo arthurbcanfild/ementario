@@ -15,5 +15,36 @@
     const b = document.createElement("button"); b.type = "button"; b.className = "cor-topo";
     b.onclick = () => { const c = raiz.dataset.cor === "escuro" ? "claro" : "escuro"; try { localStorage.setItem(CHAVE, c); } catch { /* vale só até fechar a página */ } pintar(c); };
     document.querySelector(".abas")?.prepend(b); pintar();
+
+    const inicio = document.querySelector('.abas a[href="./"]');
+    if (!inicio) return;
+    const pesquisar = () => {
+      const campo = document.querySelector("#busca #q");
+      if (!campo) return location.assign(inicio.href + "#q");
+      campo.focus();
+      campo.select();
+    };
+    inicio.title = "Pesquisar (Ctrl ou ⌘ + K)";
+    document.addEventListener("keydown", e => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== "k" ||
+          e.defaultPrevented || document.querySelector("dialog[open]")) return;
+      e.preventDefault();
+      pesquisar();
+    });
+    if (location.hash === "#q" && document.querySelector("#busca #q")) pesquisar();
+
+    const voltar = document.createElement("button");
+    voltar.className = "ao-topo";
+    voltar.type = "button";
+    voltar.textContent = "Voltar ao topo";
+    const atualizar = () => { voltar.hidden = scrollY < innerHeight; };
+    voltar.onclick = () => {
+      document.querySelector(".nome")?.focus({ preventScroll: true });
+      scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    };
+    atualizar();
+    const rodape = document.querySelector("footer");
+    document.body.insertBefore(voltar, rodape?.parentElement === document.body ? rodape : null);
+    addEventListener("scroll", atualizar, { passive: true });
   });
 })();

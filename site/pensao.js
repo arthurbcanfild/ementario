@@ -4,7 +4,7 @@ import { lerValor } from "./leitura.js";
 import { reais, numero, solto, br, hoje, explicar, passo, mesPor, notaIndices } from "./textos_calculo.js";
 import { esc } from "./formatar.js";
 import "./guardados.js";
-import { resumirAjustes } from "./ajustes.js";
+import { resumirAjustes, permitirRestaurarRegra } from "./ajustes.js";
 
 const $ = (id) => document.getElementById(id), conta = $("conta"), campo = (n) => conta.elements[n], MAX = 300;
 let relogio; const recado = (t) => { $("recado").textContent = t; $("recado").hidden = false; clearTimeout(relogio); relogio = setTimeout(() => ($("recado").hidden = true), 3500); };
@@ -85,6 +85,7 @@ function mudou(e) {
   if (e.type === "change" && (mes || x.name === "valor" || k === "valor") && x.isConnected) x.value = solto(lerValor(x.value));
   mostrarPartes(); clearTimeout(mudou.espera); mudou.espera = setTimeout(refazer, 120);
 }
+permitirRestaurarRegra(conta);
 conta.addEventListener("input", mudou); conta.addEventListener("change", mudou); conta.addEventListener("submit", (e) => e.preventDefault());
 conta.addEventListener("click", (e) => { const b = e.target.closest("[data-tirar]"); if (!b) return; estado.pagamentos.splice(b.closest("[data-i]").dataset.i, 1); desenharPagamentos(); refazer(); });
 $("maisPagamento").onclick = () => { estado.pagamentos.push({ valor: 0, data: "", onde: "" }); desenharPagamentos(); $("pagamentos").lastElementChild.querySelector("input").focus(); };
