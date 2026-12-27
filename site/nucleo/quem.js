@@ -11,10 +11,11 @@ const FEITO = "(?:interpost[oa]s?|opost[oa]s?|manejad[oa]s?|apresentad[oa]s?|for
 // interposto pelo Ministério Público" fala do recurso anterior e não serve.
 function nomesDoRecurso(classe, t = "") {
   // tribunais estaduais: a classe é a do processo; o recurso julgado está no começo da ementa
-  if (/^(Apelação|Agravo|Recurso|Remessa|Embargos|Correição)/.test(classe)) {
+  // nas turmas recursais de SC, a classe é muitas vezes a da ação no juizado, e o recurso é o inominado
+  if (/^(Apelação|Agravo|Recurso|Remessa|Embargos|Correição|Procedimento (?:do Juizado|Comum))/.test(classe)) {
     const c = t.slice(0, 160);
     if (/^(?:recursos? de )?embargos de declaracao|^[^.]{0,60}\.? ?embargos de declaracao (?:em|no|na)\b/.test(c)) return "(?:embargos(?: de declaracao)?|aclaratorios|declaratorios|recurso)";
-    return "(?:apelac(?:ao|oes)(?: (?:civel|criminal))?|apelos?|recursos?|reclamos?|agravo(?: (?:de instrumento|interno|em execucao))?)";
+    return "(?:apelac(?:ao|oes)(?: (?:civel|criminal))?|apelos?|recursos?(?: inominados?)?|reclamos?|agravo(?: (?:de instrumento|interno|em execucao))?)";
   }
   // TST: um acórdão costuma julgar o agravo e, aberto o caminho, o recurso de revista
   if (/(?:^|-)(?:E|Emb|RR|AIRR|ARR|RRAg|ROT?|IRR)(?:-|$)/.test(classe.split(" ")[0])) return "(?:agravos?(?: (?:de instrumento|internos?|regimenta(?:l|is)))?(?: em (?:agravo(?: de instrumento)?(?: em)? )*recurso de revista(?: com agravo)?)?|recursos? de (?:revista(?: com agravo)?|embargos|ordinario)|embargos(?: de declaracao)?|recursos? ordinarios?|recursos?)";
@@ -75,9 +76,9 @@ export function donoDoRecurso(d) {
   if (d.tribunal === "TST") return ""; // lá o mesmo acórdão julga o recurso dos dois lados
   const classe = d.processo.replace(/ (?:[\d.\-/]+|em segredo de justiça)$/, "");
   if (/^(?:Criminal|Execução penal)$/.test(d.materia)) return { defesa: "da defesa", mp: "do Ministério Público" }[quemCriminal(classe, d.ementa)] ?? "";
-  const t = limpo(d.ementa).slice(0, 2500), c = t.slice(0, 700); let nome = nomesDoRecurso(classe, t); if (!nome || VARIOS.test(t)) return "";
+  const t = limpo(d.ementa).slice(0, 2500).replace(/\b(?:sem|(?:ausencia|falta|a mingua) de) (?:recurso|insurgencia|irresignacao|apelo)\b/g, "sem"), c = t.slice(0, 700); let nome = nomesDoRecurso(classe, t); if (!nome || VARIOS.test(t)) return "";
   // recurso dentro do recurso: "agravo interno contra a decisão que deu provimento à apelação da ré" não é da ré
-  if (/^(?:Apelação|Agravo|Recurso|Remessa)/.test(classe)) nome = /embargos de declaracao|aclaratorios/.test(c) ? "(?:embargos(?: de declaracao)?|aclaratorios)" : /agravo (?:interno|regimental)|\bmonocratica|\bunipessoal/.test(c) ? "agravo (?:interno|regimental)" : nome;
+  if (/^(?:Apelação|Agravo|Recurso|Remessa|Procedimento)/.test(classe)) nome = /embargos de declaracao|aclaratorios/.test(c) ? "(?:embargos(?: de declaracao)?|aclaratorios)" : /agravo (?:interno|regimental)|\bmonocratica|\bunipessoal/.test(c) ? "agravo (?:interno|regimental)" : nome;
   const P = `(parte )?(${AUTORES}|${REUS}|${OUTROS})\\b`, achados = new Map();
   for (const r of [`\\b${nome}(?: [a-z]+){0,3} ${FEITO} (?:pel|d)([oa]s?) ${P}`, `\\b${nome} d([oa]s?) ${P}`, `(?:insurgencia|irresignacao|inconformismo)(?: recursal)? d([oa]s?) ${P}`])
     for (const [, artigo, parte = "", quem] of t.matchAll(new RegExp(r, "g"))) {

@@ -7,7 +7,7 @@ import { deflateRawSync } from "node:zlib";
 import fs from "node:fs";
 import path from "node:path";
 import { tokens, fimDoTitulo } from "../site/nucleo/texto.js";
-import { grupoClasse } from "./classes.mjs";
+import { grupoClasse, classeBr } from "./classes.mjs";
 import { retirados } from "./remover.mjs";
 import { juntar, nomeDoOrgao } from "./partes.mjs";
 
@@ -64,9 +64,10 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
   let lote = [], d = 0, soma = 0;
   const descarregar = () => { if (lote.length) { blocosTxt.push(txt.por(deflateRawSync(JSON.stringify(lote), { level: 9 }))); lote = []; } };
   for (const r of db.prepare(`SELECT * FROM acordaos ${ONDE} ORDER BY ${DATA} DESC, uid`).iterate(tribunal)) {
+    const classe = classeBr(r.classe); if (classe !== r.classe && r.processo.startsWith(r.classe)) r.processo = classe + r.processo.slice(r.classe.length);
     col.materia[d] = cod("materia", r.materia); col.resultado[d] = cod("resultado", r.resultado);
     col.orgao[d] = cod("orgao", nomeDoOrgao(r.orgao)); col.relator[d] = cod("relator", r.relator);
-    col.classe[d] = Math.min(255, cod("classe", grupoClasse(tribunal, r.classe)));
+    col.classe[d] = Math.min(255, cod("classe", grupoClasse(tribunal, classe)));
     col.dia[d] = Math.max(0, (Date.parse(r.julgado || r.publicado) - DIA0) / 864e5);
     const num = r.processo.match(/[\d.\-]+$/)?.[0].replace(/\D/g, "") ?? "";
     const corte = fimDoTitulo(r.ementa), ocor = new Map();
