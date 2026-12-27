@@ -43,3 +43,31 @@ test("legenda compacta: identifica resultados e valores sem depender da cor", as
   assert.doesNotMatch(h, /Não identificado/);
   assert.match(legendaResumo({ aceitou: 2, negou: 1 }), /Aceitou <b>2<\/b>/);
 });
+
+test("comparação: no máximo três decisões, sem duplicação, sem dados extras", async () => {
+  const { alternarComparacao, cartaoComparacao, botaoComparar } = await import("../site/comparacao-acordaos.js");
+  const d = uid => ({ uid, processo: "Apelação 123", ementa: "EMENTA. Texto original <protegido>.", resultado: "negou", tribunal: "TJSC", julgado: "2026-01-01", link: "https://example.com", nota: "privada" });
+  let l = [];
+  for (const uid of ["a","b","c"]) l = alternarComparacao(l,d(uid)).lista;
+  assert.equal(l.length,3); assert.ok(!("nota" in l[0])); assert.match(alternarComparacao(l,d("d")).erro,/até 3/);
+  assert.deepEqual(alternarComparacao(l,d("b")).lista.map(x => x.uid),["a","c"]);
+  assert.match(botaoComparar(d("a"),true),/aria-pressed="true"/);
+  const h = cartaoComparacao(l[0],0,true);
+  assert.match(h,/Ementa integral/); assert.match(h,/Texto original &#60;protegido&#62;/);
+  assert.doesNotMatch(cartaoComparacao({...l[0],link:"javascript:alert(1)"},0),/javascript:/);
+});
+
+test("coleções: criação, nomes duplicados, renomear e excluir sem apagar decisões ou notas", async () => {
+  const { lerColecoes, salvarColecao, excluirColecao, colecaoDe, filtrarColecao } = await import("../site/colecoes.js");
+  const { guardar, lerPasta, atribuirColecao, anotar } = await import("../site/guardados.js");
+  const m = new Map(); globalThis.localStorage = {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}; globalThis.document ??= {querySelectorAll:()=>[]};
+  const d = {uid:"a",processo:"REsp 1",ementa:"Ementa",tribunal:"STJ"};
+  assert.equal(guardar(d),true); assert.equal(anotar("a","minha anotação"),true);
+  const {colecao:c} = salvarColecao("  Família  ");
+  assert.equal(c.nome,"Família"); assert.match(salvarColecao("família").erro,/Já existe/);
+  assert.equal(atribuirColecao("a",c.id),true); assert.equal(guardar(d),true);
+  assert.equal(lerPasta()[0].nota,"minha anotação"); assert.equal(colecaoDe(lerPasta()[0],lerColecoes()),c.id);
+  assert.equal(filtrarColecao(lerPasta(),lerColecoes(),c.id).length,1);
+  assert.equal(salvarColecao("Cliente A",c.id).colecao.id,c.id);
+  assert.equal(excluirColecao(c.id),true); assert.equal(filtrarColecao(lerPasta(),lerColecoes(),"").length,1); assert.equal(lerPasta()[0].nota,"minha anotação");
+});
