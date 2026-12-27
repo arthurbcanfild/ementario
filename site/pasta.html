@@ -20,33 +20,44 @@
 <link rel="modulepreload" href="formatar.js">
 <link rel="modulepreload" href="nucleo/quem.js">
 <link rel="modulepreload" href="nucleo/texto.js">
+<link rel="modulepreload" href="relatorio.js">
 </head>
 <body>
 <header class="topo">
   <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculos.html">Cálculos</a><a href="pasta.html" aria-current="page"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
   <div class="capa"><div class="largura">
     <h1>Minha pasta</h1>
-    <p>Só neste aparelho. Nada é enviado.</p>
+    <p>Seu caderno de pesquisa, só neste aparelho.</p>
   </div></div>
 </header>
 <main class="largura">
   <div id="vazia" hidden><p>Sua pasta está vazia. Na pesquisa, toque em <b>Guardar</b> no acórdão que quer levar.</p><p><a class="botao cheio" href="./">Pesquisar</a></p></div>
-  <section class="painel-ui painel-colecoes" aria-label="Coleções">
-    <div class="colecao-cabeca"><label for="colecaoFiltro">Coleções</label><button class="botao" id="novaColecao" type="button">+ Nova coleção</button></div>
-    <div class="colecao-filtro"><select id="colecaoFiltro" aria-label="Mostrar coleção"></select><div class="comparacao-acoes" id="gerirColecao" hidden><button class="botao texto" id="renomearColecao" type="button">Renomear</button><button class="botao texto" id="excluirColecao" type="button">Excluir coleção</button></div></div>
+  <section class="painel-ui painel-colecoes" aria-label="Cadernos de pesquisa">
+    <div class="colecao-cabeca"><label for="colecaoFiltro">Cadernos de pesquisa</label><button class="botao" id="novaColecao" type="button">+ Novo caderno</button></div>
+    <div class="colecao-filtro"><select id="colecaoFiltro" aria-label="Mostrar caderno"></select><div class="comparacao-acoes" id="gerirColecao" hidden><button class="botao texto" id="renomearColecao" type="button">Renomear</button><button class="botao texto" id="excluirColecao" type="button">Excluir caderno</button></div></div>
+  </section>
+  <section id="painelCaderno" class="painel-ui painel-caderno" hidden>
+    <div class="linha-total"><h2 id="nomeCaderno"></h2><button class="botao cheio" type="button" id="relatorioCaderno" aria-haspopup="dialog">Gerar relatório</button></div>
+    <details><summary>Objetivo e observações gerais</summary><label for="objetivoCaderno" class="so-leitor">Objetivo e observações gerais</label><textarea id="objetivoCaderno" class="campo" rows="3" maxlength="2000" placeholder="O que você precisa demonstrar ou investigar?"></textarea></details>
+    <details id="detPesquisas"><summary id="totalPesquisas">Consultas registradas</summary><div id="consultasCaderno"></div></details>
   </section>
   <div id="comparacaoBarra" class="comparacao-barra painel-ui" hidden></div>
   <div id="cheia" hidden>
     <div class="linha-total"><h2 id="total"></h2><button class="botao texto" id="esvaziar" type="button">Esvaziar pasta</button></div>
-    <div class="linha-botoes" id="exportarPasta"><button class="botao cheio" id="citacoes" type="button">Copiar citações</button><button class="botao" id="ementas" type="button">Citações e ementas</button><button class="botao" id="abnt" type="button">Em ABNT</button><button class="botao texto" id="ia" type="button">Levar para a minha IA</button></div>
-    <p id="vaziaColecao" class="aviso" hidden>Não há decisões nesta coleção. Escolha uma decisão em Todas as decisões e use o campo Coleção para organizá-la.</p>
+    <div class="linha-botoes" id="exportarPasta"><button class="botao cheio" id="relatorioPasta" type="button" aria-haspopup="dialog">Gerar relatório</button><button class="botao" id="citacoes" type="button">Copiar citações</button><button class="botao" id="ementas" type="button">Citações e ementas</button><button class="botao" id="abnt" type="button">Em ABNT</button><button class="botao texto" id="ia" type="button">Levar para a minha IA</button></div>
+    <p id="vaziaColecao" class="aviso" hidden>Nenhuma decisão neste caderno. Adicione pelo leitor ou em Todas as decisões.</p>
     <ol class="lista" id="lista"></ol>
   </div>
 </main>
+<dialog id="dialogRelatorio" aria-labelledby="tituloRelatorio"><div class="folha">
+  <header><h2 id="tituloRelatorio">Relatório de jurisprudência</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+  <div class="corpo"><label class="relatorio-opcao"><input type="checkbox" id="relatorioEmentas"> Incluir ementas integrais</label><p class="nota">O relatório inclui as decisões, destaques, observações, consultas registradas e referências em ABNT da seleção exibida.</p><article id="previaRelatorio" class="previa-relatorio"></article></div>
+  <footer class="relatorio-acoes"><a class="botao" id="imprimirRelatorio" target="_blank" rel="noopener">Imprimir / Salvar PDF</a><button class="botao cheio" type="button" id="baixarRelatorio">Baixar Word (.docx)</button></footer>
+</div></dialog>
 <dialog id="editarColecao" aria-labelledby="tituloColecao"><form class="folha" id="formColecao">
-  <header><h2 id="tituloColecao">Nova coleção</h2><button type="button" class="botao leve" data-fechar>Fechar</button></header>
-  <div class="corpo colecao-form"><label for="nomeColecao">Nome da coleção</label><input class="campo" id="nomeColecao" maxlength="60" placeholder="Ex.: Direito de família" required><p class="erro-filtros" id="erroColecao" role="alert" hidden></p></div>
-  <footer><button type="button" class="botao leve" data-fechar>Cancelar</button><button type="submit" class="botao cheio">Salvar coleção</button></footer>
+  <header><h2 id="tituloColecao">Novo caderno</h2><button type="button" class="botao leve" data-fechar>Fechar</button></header>
+  <div class="corpo colecao-form"><label for="nomeColecao">Nome do caderno</label><input class="campo" id="nomeColecao" maxlength="60" placeholder="Ex.: Direito de família" required><p class="erro-filtros" id="erroColecao" role="alert" hidden></p></div>
+  <footer><button type="button" class="botao leve" data-fechar>Cancelar</button><button type="submit" class="botao cheio">Salvar caderno</button></footer>
 </form></dialog>
 <dialog id="folhaIa" aria-label="Levar para a minha IA"><div class="folha">
   <header><h2>Levar para a minha IA</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>

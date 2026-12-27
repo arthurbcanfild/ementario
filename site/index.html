@@ -20,6 +20,7 @@
 <link rel="modulepreload" href="guardados.js">
 <link rel="modulepreload" href="acompanhar.js">
 <link rel="modulepreload" href="fonte_web.js">
+<link rel="modulepreload" href="fonte-navegador.js">
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="formatar.js">
 <link rel="modulepreload" href="pecas.js">
@@ -34,6 +35,8 @@
 <link rel="modulepreload" href="inicio.js">
 <link rel="modulepreload" href="leitor-acordao.js">
 <link rel="modulepreload" href="comparacao-acordaos.js">
+<link rel="modulepreload" href="pesquisa-inteligente.js">
+<link rel="modulepreload" href="colecoes.js">
 </head>
 <body class="pesquisa">
 <header class="topo">
@@ -73,11 +76,12 @@
       </form>
     </aside>
     <div class="resultados">
-    <div class="linha-total" id="acoes" hidden><h2 id="total" tabindex="-1" aria-live="polite"></h2><div class="atalhos"><button class="botao" id="acompanhar" type="button" aria-pressed="false" hidden>Acompanhar</button><button class="botao" id="abrirFiltros" type="button" aria-haspopup="dialog" aria-controls="filtros">Filtrar</button></div></div>
+    <div class="linha-total" id="acoes" hidden><h2 id="total" tabindex="-1" aria-live="polite"></h2><div class="atalhos"><button class="botao" id="acompanhar" type="button" aria-pressed="false" hidden>Acompanhar</button><button class="botao leve" id="guardarPesquisa" type="button" hidden aria-haspopup="dialog" aria-controls="dialogPesquisa">Salvar pesquisa</button><button class="botao" id="abrirFiltros" type="button" aria-haspopup="dialog" aria-controls="filtros">Filtrar</button></div></div>
     <div class="cortes" id="cortes" role="group" aria-label="Ver só um tribunal" hidden></div>
     <div class="ativos" id="ativos"></div>
     <details id="placar" class="placar" hidden></details>
     <div id="temaPronto"></div>
+    <div id="pesquisasRelacionadas" class="pesquisas-relacionadas"></div>
     <div class="ordem" id="ordem" role="group" aria-label="Ordem da lista" hidden></div>
     <div id="comparacaoBarra" class="comparacao-barra painel-ui" hidden></div>
     <ol class="lista" id="lista"></ol>
@@ -89,6 +93,13 @@
   <section id="recentes" class="recentes" hidden></section>
   <section id="inicio"></section>
 </main>
+<dialog id="dialogPesquisa" aria-labelledby="tituloDialogPesquisa"><form class="folha" id="formPesquisa">
+  <header><h2 id="tituloDialogPesquisa">Salvar pesquisa</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+  <div class="corpo colecao-form"><p id="pesquisaResumo"></p><label for="pesquisaCaderno">Caderno de pesquisa</label><select id="pesquisaCaderno"></select>
+    <label id="pesquisaNovo" for="pesquisaNome" hidden>Nome do novo caderno<input id="pesquisaNome" maxlength="60" class="campo" placeholder="Ex.: Guarda compartilhada"></label>
+    <p class="nota">Guarda termos, tribunais, filtros e a quantidade encontrada. Os resultados podem mudar quando a base for atualizada.</p><p id="pesquisaErro" class="erro-filtros" role="alert" hidden></p></div>
+  <footer><button class="botao leve" type="button" data-fechar>Cancelar</button><button class="botao cheio" type="submit">Salvar</button></footer>
+</form></dialog>
 <dialog id="filtros" aria-label="Filtros"><div class="folha">
   <header><h2>Filtrar</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
   <div class="corpo"><div id="corpoFiltros"></div><p id="erroFiltros" class="nota erro-filtros" role="alert" hidden></p></div>
