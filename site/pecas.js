@@ -49,7 +49,8 @@ export const listaTemas = (temas, inteiro = false, estado = "") => `<ul class="t
 
 // Página de temas: as áreas e, embaixo, a lista da que está aberta. As outras ficam escondidas no HTML, e não de fora, para o buscador achar o link de cada tema.
 export const areaComTemas = (a, l, escondida = false, estado = "") => `<section class="area" data-area="${esc(a)}"${escondida ? " hidden" : ""}><h2 class="secao">${esc(a)}</h2>${listaTemas(l.filter((t) => t.area === a), true, estado)}</section>`;
-export const temasPorArea = (temas, aberta = "", estado = "") => gradeAreas(temas, aberta) + areasDe(temas).map((a) => areaComTemas(a, temas, a !== aberta, estado)).join("");
+const porTitulo = (temas) => [...temas].sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR")); // com dezenas de temas na área, a ordem alfabética acha mais rápido
+export const temasPorArea = (temas, aberta = "", estado = "") => gradeAreas(temas, aberta) + areasDe(temas).map((a) => areaComTemas(a, porTitulo(temas), a !== aberta, estado)).join("");
 
 // Pilhas de processos: uma por ano, cada folha com a cor do resultado. Puro, para poder testar.
 // anos: { 2024: { negou: 10, ... } } -> { vale, pilhas: { 2024: ["negou", "negou", "aceitou"] } }
