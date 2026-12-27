@@ -238,9 +238,9 @@ test("minha pasta: guarda sem repetir, tira e não quebra com dado estragado", a
 
 test("cartão do link: cada tema tem endereço, título e assuntos próprios, sem deixar o HTML quebrar", async () => {
   const { comCartao, paginaDoTema } = await import("../indexador/paginas.mjs"), modelo = fs.readFileSync("site/tema.html", "utf8");
-  const h = comCartao(paginaDoTema(modelo, { slug: "guarda", titulo: 'Guarda & "visitas"', assuntos: ["Vale $1 <ou> não?", "Avós"] }), "tema-guarda.html");
-  assert.match(h, /<html lang="pt-BR" data-tema="guarda">/); assert.match(h, /<title>Guarda &#38; &#34;visitas&#34; \| Ementário<\/title>/);
-  assert.match(h, /og:title" content="Guarda &#38; &#34;visitas&#34;"/); assert.match(h, /og:description" content="Como os tribunais decidem: vale \$1 &#60;ou&#62; não e avós\. Resumo/); assert.match(h, /og:url" content="https:\/\/[^"]+\/tema-guarda\.html"/);
+  const h = comCartao(paginaDoTema(modelo, { slug: "guarda", titulo: 'Guarda & "visitas"', pergunta: "Vale $1 <ou> não?", assuntos: ["Vale $1 <ou> não?", "Avós"] }), "tema-guarda.html");
+  assert.match(h, /<html lang="pt-BR" data-tema="guarda">/); assert.match(h, /<title>Guarda &#38; &#34;visitas&#34;: jurisprudência \| Ementário<\/title>/);
+  assert.match(h, /og:title" content="Guarda &#38; &#34;visitas&#34;: jurisprudência"/); assert.match(h, /og:description" content="Vale \$1 &#60;ou&#62; não\? Consulte julgados/); assert.match(h, /og:url" content="https:\/\/[^"]+\/tema-guarda\.html"/);
   assert.equal(h.match(/<\/head>/g).length, 1); assert.match(comCartao(fs.readFileSync("site/index.html", "utf8"), "index.html"), /og:url" content="https:\/\/[^"]+\/projeto-jurisprudencia\/"/);
 });
 
@@ -254,7 +254,7 @@ test("página do tema para os buscadores: título, assuntos, pergunta e resumo j
   // cada tópico vem fechado, mas com o texto inteiro no HTML, para o buscador ler
   assert.match(h, /<details class="ponto"><summary><h3>Prova<\/h3><\/summary><p>Vale/); assert.ok(!h.includes('id="abrirPontos"'));
   assert.throws(() => comResumo("<html></html>", T), /a página mudou/);
-  const l = comTemas(fs.readFileSync("site/entendimentos.html", "utf8"), [T, { ...T, slug: "b", area: "Civil" }]); assert.deepEqual([...l.matchAll(/href="(tema-[^"]+)"/g)].map((m) => m[1]), ["tema-a.html", "tema-b.html"]); assert.equal(l.match(/<section class="area"[^>]* hidden>/g).length, 2);
+  const l = comTemas(fs.readFileSync("site/entendimentos.html", "utf8"), [T, { ...T, slug: "b", area: "Civil" }]); assert.deepEqual([...l.matchAll(/href="(tema-[^"]+)"/g)].map((m) => m[1]), ["tema-b.html", "tema-a.html"]); assert.equal(l.match(/<details class="dobra" data-catalogo-estatico>/g).length, 2);
   const m = mapaDoSite([["", "2026-12-26"], ["sobre.html", ""]]); assert.match(m, /^<\?xml/); assert.match(m, /<url><loc>https:\/\/[^<]+\/projeto-jurisprudencia\/<\/loc><lastmod>2026-12-26<\/lastmod><\/url>\n<url><loc>[^<]+sobre\.html<\/loc><\/url>/);
 });
 

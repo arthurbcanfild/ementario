@@ -82,5 +82,5 @@ test("páginas: todo atalho para uma parte da página leva a uma parte que exist
   const paginas = fs.readdirSync("site").filter((f) => f.endsWith(".html")), texto = Object.fromEntries(paginas.map((f) => [f, fs.readFileSync("site/" + f, "utf8")]));
   let n = 0; for (const f of paginas) for (const [, alvo, parte] of texto[f].matchAll(/href="([a-z0-9-]+\.html)?#([a-z0-9-]+)"/g)) { n++; assert.match(texto[alvo ?? f], new RegExp(`id="${parte}"`), `${f} → ${alvo ?? f}#${parte}`); }
   assert.ok(n > 20); for (const f of paginas) assert.match(texto[f], /<footer class="pe">/, f);
-  const inicio = fs.readFileSync("site/app.js", "utf8"); for (const f of ["calculadora", "pensao", "juros", "dano-moral"]) assert.ok(inicio.includes(`["${f}.html"`) && fs.existsSync(`site/${f}.html`), f);
+  const inicio = fs.readFileSync("site/inicio.js", "utf8"); for (const f of ["calculadora", "pensao", "juros", "dano-moral"]) assert.ok(inicio.includes(`["${f}.html"`) && fs.existsSync(`site/${f}.html`), f);
 });
