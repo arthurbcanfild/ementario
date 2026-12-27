@@ -1,7 +1,7 @@
 // Pensão atrasada: liga o formulário à conta (nucleo/pensao.js). O rascunho fica só nesta aba e some quando ela fecha.
 import { pensao, meses, salarioDe, faltaSalario, dataValida, somarMeses } from "./nucleo/pensao.js";
 import { lerValor } from "./leitura.js";
-import { reais, numero, solto, br, hoje, explicar, passo, mesPor, notaIndices } from "./textos_calculo.js";
+import { reais, numero, solto, br, hoje, explicar, passo, mesPor, notaIndices, baixarMemoriaDocx } from "./textos_calculo.js";
 import { esc } from "./formatar.js";
 import "./guardados.js";
 import { resumirAjustes, permitirRestaurarRegra, excedeParcelas } from "./ajustes.js";
@@ -58,13 +58,13 @@ function refazer() {
     <div class="duas-cobrancas"><section><h3>Cobrança com prisão</h3><p class="valor-parte">${reais(r.prisao)}</p><p>${pr.length ? periodo(pr) : "Nada em aberto"}</p></section><section><h3>Cobrança com penhora</h3><p class="valor-parte">${reais(r.penhora + r.multa + r.honorarios523)}</p><p>${pe.length ? `${periodo(pe)}${r.multa ? `, com ${reais(r.multa + r.honorarios523)} de multa e honorários` : ""}` : "Nada em aberto"}</p></section></div>
     <details class="dobra-calc"><summary>Como as parcelas são divididas?</summary><p class="nota">A prisão alcança as três parcelas que venceram antes do pedido e as que vencerem depois (Súmula 309 do STJ e art. 528, § 7º, do CPC). ${p.pedido ? "" : "Como o pedido ainda não foi feito, a conta usa o dia do cálculo. "}As mais antigas são cobradas com penhora. Quem cobra pode escolher a penhora para tudo.</p></details>
     ${avisos.map((a) => `<p class="nota">${a}</p>`).join("")}
-    <div class="acoes"><button class="botao cheio" type="button" id="copiar">Copiar memória de cálculo</button><button class="botao" type="button" id="imprimir">Imprimir ou salvar em PDF</button></div>
+    <div class="acoes"><button class="botao cheio" type="button" id="copiar">Copiar memória de cálculo</button><button class="botao" type="button" id="baixarDocx">Baixar Word (.docx)</button><button class="botao" type="button" id="imprimir">Imprimir ou salvar em PDF</button></div>
     <details class="dobra-calc memoria"><summary>Parcela por parcela</summary><p>${explicar(p.regra)}</p>${tabela("Cobrança com prisão", pr)}${tabela("Cobrança com penhora", pe)}
       <p>Correção e juros correm desde o vencimento de cada parcela. Os juros são simples, sobre o valor corrigido.${pagamentos.length ? " Os pagamentos feitos depois abatem da parcela mais antiga para a mais nova e, em cada uma, primeiro os juros (arts. 354 e 355 do Código Civil)." : ""}</p></details>
     ${velhas ? '<details class="dobra-calc"><summary>Há parcelas com mais de dois anos</summary><p>A cobrança de cada parcela prescreve em dois anos (art. 206, § 2º, do Código Civil). O prazo não corre entre pais e filhos durante o poder familiar, em regra até os 18 anos (art. 197, II).</p><p><a href="./?q=prescri%C3%A7%C3%A3o+alimentos+poder+familiar+cumprimento+de+senten%C3%A7a&t=TJSC">Ver o que o TJSC decide sobre isso</a></p></details>' : ""}
     <p class="nota">Pagar só uma parte não afasta a prisão, segundo o TJSC. <a href="tema-prisao-civil-alimentos.html">Ver o tema Prisão por dívida de alimentos</a></p>
     <p class="nota">É uma sugestão de cálculo. Vale o que está na decisão e o que o juízo definir. Índices do Banco Central, atualizados em ${br(indices.atualizado)}.</p>`;
-  $("copiar").onclick = copiar; $("imprimir").onclick = () => { caixa.querySelector(".memoria").open = true; print(); }; barra();
+  $("copiar").onclick = copiar; $("baixarDocx").onclick = () => baixarMemoriaDocx(memoria(ultima), "Memória de cálculo — Pensão alimentícia em atraso", "memoria-pensao-atrasada.docx"); $("imprimir").onclick = () => { caixa.querySelector(".memoria").open = true; print(); }; barra();
 }
 const tabela = (nome, l) => (l.length ? `<h3>${nome}</h3><div class="rolagem"><table><thead><tr><th scope="col">Mês</th><th scope="col" class="n">Faltou</th><th scope="col" class="n">Correção e juros</th><th scope="col" class="n">Hoje (R$)</th></tr></thead><tbody>${l.map((x) => `<tr><th scope="row">${mesCurto(x.mes)}${x.abatido ? `<small>menos ${numero(x.abatido)} pagos depois</small>` : ""}</th><td class="n">${numero(x.saldo)}</td><td class="n">${numero(x.corrigido + x.juros - x.saldo)}</td><td class="n"><b>${numero(x.total)}</b></td></tr>`).join("")}</tbody></table></div>` : "");
 function barra() { const b = $("barraTotal"); b.hidden = !ultima; document.body.classList.toggle("com-total", !!ultima); if (ultima) { $("barraRotulo").textContent = `Total em ${br(ultima.p.data)}`; $("barraValor").textContent = reais(ultima.r.total); } }

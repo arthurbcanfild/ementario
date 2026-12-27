@@ -1075,3 +1075,36 @@ mark.marca-pessoal { border-bottom:2px solid currentColor; }
 #dialogRelatorio { width:min(54rem,100%); }
 .relatorio-acoes { flex-wrap:wrap; gap:var(--espaco-2); }
 @media (max-width:40rem) { .consultas-salvas li { flex-wrap:wrap; } .relatorio-acoes .botao { flex:1 1 auto; } .atalhos { flex-wrap:wrap; } }
+
+/* Comparação de câmaras/relatores no placar, busca nos filtros, backup, conferência de citações e novas calculadoras */
+.placar-camaras { margin-top: var(--espaco-3); border-top: 1px solid var(--linha); padding-top: var(--espaco-3); }
+.camaras-controle { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin: var(--espaco-2) 0 var(--espaco-3); }
+.camaras-controle button[aria-pressed="true"] { background: var(--caneta); color: var(--papel); border-color: var(--caneta); }
+.lista-camaras { list-style: none; padding: 0; margin: 0 0 var(--espaco-2); display: grid; gap: var(--espaco-2); }
+.linha-camara { width: 100%; text-align: left; background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio-controle); padding: var(--espaco-2) var(--espaco-3); display: grid; gap: var(--espaco-1); }
+.linha-camara:hover { border-color: var(--caneta); }
+.linha-camara[aria-pressed="true"] { border-color: var(--caneta); box-shadow: inset 3px 0 0 var(--caneta); }
+.camara-topo { display: flex; justify-content: space-between; align-items: baseline; gap: var(--espaco-2); flex-wrap: wrap; }
+.camara-topo small, .camara-detalhe { color: var(--suave); font-size: .875rem; }
+.barra-camara { display: flex; height: .5rem; border-radius: 99px; overflow: hidden; background: var(--mesa); }
+.barra-camara .seg-aceitou { background: var(--r-aceitou); }
+.barra-camara .seg-parte { background: var(--r-parte); }
+.barra-camara .seg-negou { background: var(--r-negou); }
+.barra-camara .seg-outro { background: var(--r-outro); }
+.filtro-busca { width: 100%; margin: var(--espaco-2) 0; padding: var(--espaco-1) var(--espaco-2); font-size: .95rem; }
+.backup-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2); margin-top: var(--espaco-3); padding-top: var(--espaco-3); border-top: 1px solid var(--linha); }
+.backup-acoes .nota { margin: 0; }
+.importar-backup, .escolher-arquivo { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.minuta-arquivo { display: grid; gap: var(--espaco-2); margin-bottom: var(--espaco-3); }
+.lista-citacoes { display: grid; gap: var(--espaco-3); margin-top: var(--espaco-3); }
+.citacao-verificada { border: 1px solid var(--linha); border-radius: var(--raio-painel); padding: var(--espaco-3); background: var(--papel); }
+.citacao-ok { border-left: 4px solid var(--r-aceitou); }
+.citacao-alerta { border-left: 4px solid var(--r-parte); }
+.citacao-fora { border-left: 4px solid var(--r-outro); }
+.citacao-topo { display: flex; justify-content: space-between; align-items: baseline; gap: var(--espaco-2); flex-wrap: wrap; }
+.citacao-topo h3 { margin: 0; font-size: 1.05rem; }
+.selo-citacao { font-size: .85rem; font-weight: 600; padding: .15rem .5rem; border-radius: var(--raio-controle); background: var(--mesa); color: var(--tinta); }
+.citacao-trecho { margin: var(--espaco-2) 0; font-style: italic; }
+.atalhos-prazo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin: var(--espaco-2) 0 var(--espaco-3); }
+.dia-pulado { color: var(--suave); }
+

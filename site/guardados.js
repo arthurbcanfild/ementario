@@ -36,7 +36,13 @@ export function lembrar(q) { q = q.trim(); if (!q || q.length > 120) return; try
 export function esquecerRecentes() { try { localStorage.removeItem(RECENTES); } catch { /* idem */ } }
 // número ao lado de "Minha pasta", em todas as páginas
 function contar() { const n = lerPasta().length; for (const x of document.querySelectorAll("[data-pasta]")) { x.textContent = n || ""; x.hidden = !n; } }
-if (typeof document !== "undefined") { contar(); addEventListener("storage", (e) => { if (e.key === CHAVE) contar(); }); }
+if (typeof document !== "undefined") {
+  contar();
+  addEventListener("storage", (e) => { if (e.key === CHAVE) contar(); });
+  if (typeof navigator !== "undefined" && "serviceWorker" in navigator && /^https?:$/.test(globalThis.location?.protocol ?? "")) {
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}), { once: true });
+  }
+}
 
 // Destaques ficam ao lado da decisão original, sem editar uma letra da ementa.
 export const CORES_TRECHO = Object.freeze({ amarelo:"Amarelo", verde:"Verde", azul:"Azul" });

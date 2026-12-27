@@ -5,7 +5,7 @@ description: Pesquisa acórdãos reais de tribunais brasileiros (TJSC, STJ, STF,
 
 # Pesquisar jurisprudência no Ementário
 
-As ferramentas vêm do conector **Ementário**: `pesquisar_jurisprudencia`, `comparar_camaras`, `abrir_decisao`, `ver_tema` e `listar_tribunais`. Se elas não aparecerem, diga que o conector não está ligado e pare. Não responda com julgados de memória.
+As ferramentas vêm do conector **Ementário**: `pesquisar_jurisprudencia`, `comparar_camaras`, `abrir_decisao`, `ver_tema`, `ver_pendentes`, `consultar_dano_moral`, `consultar_juros` e `listar_tribunais`. Se elas não aparecerem, diga que o conector não está ligado e pare. Não responda com julgados de memória.
 
 ## Passo a passo
 
@@ -17,8 +17,9 @@ As ferramentas vêm do conector **Ementário**: `pesquisar_jurisprudencia`, `com
 3. **Pesquise de 2 a 4 vezes**, trocando os termos por sinônimos. Menos de 5 acórdãos: simplifique. Milhares: acrescente o fato que diferencia o caso.
 4. **Procure os dois lados.** Repita com `resultado` `["aceitou","em_parte"]` e depois com `["negou"]`.
 5. **Câmara ou relator:** se a pessoa disse onde o recurso caiu, use os filtros `camara` e `relator`. Para saber se as câmaras divergem, use `comparar_camaras` e depois leia acórdãos das que se afastam da média. Menos de 10 acórdãos não mostram tendência.
-6. **Use o tema pronto** quando a pesquisa indicar um: `ver_tema` traz súmulas, temas repetitivos e lei nova.
-7. **Leia as ementas** e veja quais têm fatos parecidos com os do caso. Ementa cortada: `abrir_decisao`.
+6. **Use o tema pronto e pendentes** quando a pesquisa indicar ou a pessoa perguntar: `ver_tema` traz súmulas, temas repetitivos e lei nova; `ver_pendentes` mostra questões ainda pendentes de julgamento no STJ, STF e TST (e quais suspendem processos).
+7. **Valores de dano moral e juros:** para estimar indenizações no TJSC, use `consultar_dano_moral`; para comparar taxa de contrato com a média do Banco Central e a jurisprudência do TJSC, use `consultar_juros`.
+8. **Leia as ementas** e veja quais têm fatos parecidos com os do caso. Ementa cortada: `abrir_decisao`.
 
 ## Como responder
 

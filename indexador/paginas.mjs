@@ -3,9 +3,9 @@ import fs from "node:fs"; import path from "node:path"; import { pathToFileURL }
 import { CONFIG } from "../site/config.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { listaTemas } from "../site/pecas.js"; import { htmlInicio } from "../site/inicio.js";
 
 // Mesma lista de páginas públicas para a montagem e o sitemap. Pasta e modelo de tema não são indexáveis.
-export const PAGINAS_PUBLICAS = Object.freeze(["index.html", "entendimentos.html", "calculos.html", "calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "a-decidir.html", "cobertura.html", "sobre.html", "ia.html"]);
+export const PAGINAS_PUBLICAS = Object.freeze(["index.html", "entendimentos.html", "calculos.html", "calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "prazos.html", "execucao-penal.html", "a-decidir.html", "cobertura.html", "sobre.html", "ia.html"]);
 const COLECOES = new Set(["index.html", "entendimentos.html", "calculos.html"]);
-const CALCULOS = new Set(["calculadora.html", "pensao.html", "juros.html", "dano-moral.html"]);
+const CALCULOS = new Set(["calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "prazos.html", "execucao-penal.html"]);
 const endereco = (f) => CONFIG.endereco + (f === "index.html" ? "" : f);
 const decodificar = (s) => s.replace(/&#(\d+);|&(amp|quot|apos|lt|gt);/g, (m, n, nome) => n ? String.fromCodePoint(Number(n)) : ({amp:"&",quot:'"',apos:"'",lt:"<",gt:">"})[nome] ?? m);
 const titulo = (h) => decodificar(/<title>([^<]*)<\/title>/.exec(h)[1]);

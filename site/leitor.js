@@ -1,4 +1,5 @@
-// Tira o texto de um print, foto ou PDF sem mandar nada para fora: os programas vêm do próprio site e rodam no aparelho.
+// Tira o texto de um print, foto, PDF, Word (.docx) ou texto sem mandar nada para fora: tudo roda no aparelho.
+import { extrairTextoDocx } from "./nucleo/docx.js";
 const AQUI = new URL("leitor/", document.baseURI).href;
 const PAGINAS = 80, FOTOS = 8; // PDF com texto: até 80 páginas; PDF só com imagem: as 8 últimas, onde fica a condenação
 
@@ -30,11 +31,21 @@ async function lerPdf(arquivo, avisar) {
     return fotos.join("\n");
   } finally { doc.loadingTask?.destroy?.(); }
 }
-export async function lerArquivos(arquivos, avisar) {
+export async function lerArquivos(arquivos, avisar = () => {}) {
   const partes = [];
   for (const [i, a] of [...arquivos].entries()) {
     const passo = (p) => avisar((i + p) / arquivos.length); passo(0);
-    partes.push(a.type === "application/pdf" || /\.pdf$/i.test(a.name) ? await lerPdf(a, passo) : await lerImagem(await preparar(a), passo));
+    if (/\.docx$/i.test(a.name) || a.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
+      partes.push(await extrairTextoDocx(await a.arrayBuffer()));
+      passo(1);
+    } else if (/\.txt$/i.test(a.name) || a.type === "text/plain") {
+      partes.push(await a.text());
+      passo(1);
+    } else if (a.type === "application/pdf" || /\.pdf$/i.test(a.name)) {
+      partes.push(await lerPdf(a, passo));
+    } else {
+      partes.push(await lerImagem(await preparar(a), passo));
+    }
   }
   return partes.join("\n");
 }

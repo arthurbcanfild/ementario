@@ -1,7 +1,7 @@
 // Calculadora de cumprimento de sentença: liga o formulário à conta. O rascunho fica só nesta aba e some quando ela fecha.
 import { calcular, dataValida, somarMeses } from "./nucleo/calculo.js";
 import { lerSentenca, lerValor } from "./leitura.js";
-import { reais, numero, solto, br, hoje, NOMES, explicar, passo, notaIndices } from "./textos_calculo.js";
+import { reais, numero, solto, br, hoje, NOMES, explicar, passo, notaIndices, baixarMemoriaDocx } from "./textos_calculo.js";
 import "./guardados.js";
 import { resumirAjustes, permitirRestaurarRegra, excedeParcelas } from "./ajustes.js";
 
@@ -87,14 +87,14 @@ function refazer() {
     <div class="rolagem"><table><thead><tr><th scope="col">Parte</th><th scope="col" class="n">Corrigido</th><th scope="col" class="n">Juros</th><th scope="col" class="n">Total (R$)</th></tr></thead><tbody>${linhas}
     ${p.pagamentos.length ? extra(`Pagamentos (${reais(r.pago)}, abatidos na data de cada um)`, r.abatido, "− ") : ""}${p.multa ? extra("Multa de 10% (art. 523 do CPC)", r.multa) : ""}${p.multa?.honorarios ? extra("Honorários de 10% (art. 523 do CPC)", r.honorarios523) : ""}</tbody></table></div>
     ${avisos.map((a) => `<p class="nota">${a}</p>`).join("")}
-    <div class="acoes"><button class="botao cheio" type="button" id="copiar">Copiar memória de cálculo</button><button class="botao" type="button" id="imprimir">Imprimir ou salvar em PDF</button></div>
+    <div class="acoes"><button class="botao cheio" type="button" id="copiar">Copiar memória de cálculo</button><button class="botao" type="button" id="baixarDocx">Baixar Word (.docx)</button><button class="botao" type="button" id="imprimir">Imprimir ou salvar em PDF</button></div>
     <details class="dobra-calc memoria"><summary>Como chegou nesse valor</summary>
       <p>${explicar(p.regra)}</p>
       ${r.linhas.map((l) => `<h3>${esc(nomeDaLinha(l, p))}</h3>${l.parcelas.map((x) => `<div class="parcela"><p><b>${reais(x.valor)}</b> ${[x.correcao && `corrigido desde ${br(x.correcao)}`, x.juros && `juros desde ${br(x.juros)}`].filter(Boolean).join(", ")}. Total: <b>${reais(x.total)}</b></p><ul>${x.passos.map((s) => `<li>${esc(passo(s))}</li>`).join("")}</ul></div>`).join("")}`).join("")}
       <p>Os juros são simples e correm sobre o valor corrigido. A correção é distribuída pelos dias de cada mês. O dia de partida não conta; o último conta.${p.pagamentos.length ? " Cada pagamento abate primeiro os juros e depois o principal (art. 354 do Código Civil)." : ""}</p></details>
     <p class="nota">É uma sugestão de cálculo. Vale o que está na decisão e o que o juízo definir. Não serve para Fazenda Pública, causas trabalhistas e previdenciárias. Pensão alimentícia tem <a href="pensao.html">conta própria</a>.</p>
     <p class="nota">Índices do Banco Central, atualizados em ${br(indices.atualizado)}. O método é o da <a href="https://www.tjsc.jus.br/atualizacao-monetaria">planilha da contadoria do TJSC</a>.</p>`;
-  $("copiar").onclick = copiar; $("imprimir").onclick = () => { caixa.querySelector(".memoria").open = true; print(); }; barra();
+  $("copiar").onclick = copiar; $("baixarDocx").onclick = () => baixarMemoriaDocx(memoria(ultima), "Memória de cálculo — Saldo da sentença", "memoria-saldo-sentenca.docx"); $("imprimir").onclick = () => { caixa.querySelector(".memoria").open = true; print(); }; barra();
 }
 function barra() { const b = $("barraTotal"); b.hidden = !ultima; document.body.classList.toggle("com-total", !!ultima); if (ultima) { $("barraRotulo").textContent = ultima.incompleta ? "Total por enquanto: falta data ou valor" : `Total em ${br(ultima.p.data)}`; $("barraValor").textContent = reais(ultima.r.total); } }
 
