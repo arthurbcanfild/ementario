@@ -5,16 +5,16 @@
 // Juros legais: 0,5% ao mês até 10/01/2003; Selic, que já traz a correção, até 29/08/2024 (Tema 1.368 do STJ);
 // taxa legal, com correção pelo IPCA, desde 30/08/2024 (Lei 14.905/2024 e Resolução CMN 5.171/2024).
 export const VIRADA = "2024-08-30"; // começo da Lei 14.905/2024
-const CC2002 = "2003-01-11"; // começo do Código Civil de 2002
+export const CC2002 = "2003-01-11"; // começo do Código Civil de 2002
 const DIA = 864e5, num = (d) => Date.UTC(+d.slice(0, 4), d.slice(5, 7) - 1, +d.slice(8, 10));
 const iso = (t) => new Date(t).toISOString().slice(0, 10), mesDe = (d) => +d.slice(0, 4) * 12 + (d.slice(5, 7) - 1);
 const nomeMes = (m) => `${Math.floor(m / 12)}-${String(m % 12 + 1).padStart(2, "0")}`, diasNoMes = (m) => new Date(Date.UTC(Math.floor(m / 12), m % 12 + 1, 0)).getUTCDate();
 export const dataValida = (d) => /^\d{4}-\d\d-\d\d$/.test(d ?? "") && iso(num(d)) === d;
 export const somarMeses = (d, n) => { const m = mesDe(d) + n; return `${nomeMes(m)}-${String(Math.min(+d.slice(8), diasNoMes(m))).padStart(2, "0")}`; };
-const diaSeguinte = (d) => d && iso(num(d) + DIA);
+export const diaSeguinte = (d) => d && iso(num(d) + DIA);
 
 // indices = { INPC: { de: "1995-07", taxas: [2.46, …] }, … }: uma taxa por mês, em %.
-function leitor(indices, faltas) {
+export function leitor(indices, faltas) {
   const taxa = (serie, m) => {
     const s = indices[serie], v = s && s.taxas[m - mesDe(s.de)];
     if (v == null) { faltas.add(`${serie} ${nomeMes(m)}`); return 0; }
@@ -35,7 +35,7 @@ function leitor(indices, faltas) {
 }
 
 // Leva uma parcela de a até b (b não conta). p.B é o valor corrigido; p.J, os juros.
-function andar(p, a, b, regra, ler) {
+export function andar(p, a, b, regra, ler) {
   if (a >= b) return;
   const corrige = p.correcao && a >= p.correcao, rende = p.juros && a >= p.juros, legal = regra.tipo !== "titulo", nova = legal && a >= VIRADA;
   const anotar = (oque, valor, modo) => {
@@ -86,7 +86,7 @@ export function abrirVerba(v) {
   return saida;
 }
 
-const centavos = (x) => Math.round(x * 100) / 100, somar = (l, f) => l.reduce((s, x) => centavos(s + f(x)), 0);
+export const centavos = (x) => Math.round(x * 100) / 100, somar = (l, f) => l.reduce((s, x) => centavos(s + f(x)), 0);
 export function calcular(pedido, indices) {
   const { regra, verbas, honorarios: h, custas = [] } = pedido, faltas = new Set(), ler = leitor(indices, faltas), avisos = [];
   // o dia de partida não conta e o último conta, como na planilha do tribunal: por dentro, tudo anda um dia

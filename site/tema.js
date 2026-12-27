@@ -136,7 +136,10 @@ function desenharLista(zerar = true) {
 }
 
 // Páginas de cálculo que servem a um tema
-const FERRAMENTAS = { "juros-abusivos": ["juros.html", "Compare os juros do contrato com a média", "Diga o mês e a taxa. O site traz a média do Banco Central e as decisões do TJSC com diferença parecida."] };
+const FERRAMENTAS = {
+  "prisao-civil-alimentos": ["pensao.html", "Calcule a pensão atrasada", "A conta sai com correção e juros, separada entre a cobrança com prisão e a penhora."],
+  "juros-abusivos": ["juros.html", "Compare os juros do contrato com a média", "Diga o mês e a taxa. O site traz a média do Banco Central e as decisões do TJSC com diferença parecida."],
+};
 function ligarFerramenta() { const f = FERRAMENTAS[T.slug]; if (f) $("resumo").insertAdjacentHTML("afterend", `<a class="chamada-ia" href="${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></a>`); }
 
 function desenharOficial() {
