@@ -2,7 +2,8 @@
 import { CONFIG, RESULTADOS, LUGAR } from "./config.js";
 import { num, esc, dataBr, assuntos, paginaTema, processoBr, citacao, referenciaAbnt, quando, soEmenta, emSegredo } from "./formatar.js";
 import { donoDoRecurso } from "./nucleo/quem.js";
-import { lerPasta, naPasta, guardar, tirar } from "./guardados.js";
+import { lerPasta, naPasta, guardar, tirar, guardarTrecho, destaquesPessoais, CORES_TRECHO, atribuirColecao } from "./guardados.js";
+import { lerColecoes, salvarColecao, colecaoDe } from "./colecoes.js";
 import { iniciarPreferencias } from "./preferencias-leitura.js";
 if (typeof document !== "undefined" && document.body && typeof document.addEventListener === "function") iniciarPreferencias();
 export const $ = (id) => document.getElementById(id);
@@ -133,14 +134,24 @@ function comMarcas(texto, marcas, de, ate) {
   for (const [a, b] of marcas) { if (b <= de || a >= ate) continue; s += esc(texto.slice(p, Math.max(p, a))) + `<mark>${esc(texto.slice(Math.max(a, de), Math.min(b, ate)))}</mark>`; p = Math.min(b, ate); }
   return s + esc(texto.slice(p, ate));
 }
-export function marcar(texto, marcas, de = 0, ate = texto.length) {
+function comDestaques(texto, marcas, pessoais, de, ate) {
+  if(!pessoais.length)return comMarcas(texto,marcas,de,ate);
+  const busca=marcas.filter(([a,b])=>a<ate&&b>de), trechos=pessoais.filter(t=>t.inicio<ate&&t.fim>de);
+  if(!trechos.length)return comMarcas(texto,busca,de,ate);
+  const cortes=[...new Set([de,ate,...busca.flat(),...trechos.flatMap(t=>[t.inicio,t.fim])].filter(x=>x>=de&&x<=ate))].sort((a,b)=>a-b);
+  return cortes.slice(0,-1).map((a,i)=>{
+    const b=cortes[i+1], t=trechos.findLast(x=>x.inicio<=a&&x.fim>=b), trecho=esc(texto.slice(a,b));
+    return t?`<mark class="marca-pessoal" data-cor="${esc(t.cor)}" title="Destaque do caderno">${trecho}</mark>`:busca.some(([x,y])=>x<=a&&y>=b)?`<mark>${trecho}</mark>`:trecho;
+  }).join("");
+}
+export function marcar(texto, marcas, de = 0, ate = texto.length, pessoais=[]) {
   const v = Math.min(ate, fimDoVerbete(texto));
-  return (v > de ? `<span class="verbete">${comMarcas(texto, marcas, de, v)}</span>` : "") + comMarcas(texto, marcas, Math.max(de, v), ate);
+  return (v > de ? `<span class="verbete">${comDestaques(texto, marcas, pessoais, de, v)}</span>` : "") + comDestaques(texto, marcas, pessoais, Math.max(de, v), ate);
 }
 // Ementa inteira, com um parágrafo por item. O texto não muda, só a quebra de linha.
-export function ementaInteira(texto, marcas) {
+export function ementaInteira(texto, marcas, pessoais = []) {
   const v = fimDoVerbete(texto), c = [...new Set([0, ...(v ? [v] : []), ...itensDaEmenta(texto)])].filter((x) => x < texto.length).sort((a, b) => a - b);
-  return c.map((x, i) => `<p>${marcar(texto, marcas, x, c[i + 1] ?? texto.length)}</p>`).join("");
+  return c.map((x, i) => `<p>${marcar(texto, marcas, x, c[i + 1] ?? texto.length, pessoais)}</p>`).join("");
 }
 // "Tese de julgamento", que as ementas novas trazem no fim: é a frase que se cita. Fica o item que mais fala do que foi pesquisado; sem nada disso, null.
 export function teseDaEmenta(texto, marcas) {
@@ -171,7 +182,7 @@ export function melhorTrecho(texto, marcas, tam = 340) {
 export function alternarEmenta(botao, d, marcas) {
   const li = botao.closest("li"), caixa = li.querySelector(".ementa"), aberta = caixa.dataset.curta !== undefined;
   if (aberta) { caixa.innerHTML = caixa.dataset.curta; delete caixa.dataset.curta; if (li.getBoundingClientRect().top < 0) li.scrollIntoView(); }
-  else { caixa.dataset.curta = caixa.innerHTML; caixa.innerHTML = ementaInteira(d.ementa, marcas); }
+  else { caixa.dataset.curta = caixa.innerHTML; caixa.innerHTML = ementaInteira(d.ementa, marcas, destaquesPessoais(d)); }
   li.querySelector(".detalhes").hidden = aberta;
   botao.textContent = aberta ? "Ler ementa" : "Fechar ementa"; botao.setAttribute("aria-expanded", !aberta);
 }
@@ -183,12 +194,73 @@ export function atosDoAcordao(b, achar, marcasDe) {
   if (a === "ementa") copiar(`${d.ementa}\n${citacao(d)}`, "Ementa e citação copiadas.");
   if (a === "enviar") navigator.share({ text: `${citacao(d)}${soEmenta(d) ? "" : `\n${d.link}`}` }).catch(() => {}); // fechou sem enviar
   if (a === "inteira") alternarEmenta(b, d, marcasDe(d));
+  if (a === "destacar") abrirDestaque(b,d,marcasDe(d));
+  if (a === "caderno") abrirCaderno(b,d);
   if (a === "guardar") {
     const tinha = naPasta(d.uid); if (!(tinha ? tirar(d.uid) : guardar(d))) return recado("Seu navegador não deixou guardar. Copie a citação.");
     for (const x of document.querySelectorAll(`[data-a=guardar][data-uid="${CSS.escape(d.uid)}"]`)) marcarGuardado(x, !tinha);
     barraDaPasta();
     recado(tinha ? "Decisão retirada da pasta." : "Decisão salva em Minha pasta.");
   }
+}
+// Captura a seleção antes de o botão receber o foco, inclusive dentro do leitor.
+function selecaoNaEmenta(b) {
+  const caixa=b.closest("li")?.querySelector(".ementa"), sel=window.getSelection?.();
+  if(!caixa || !sel?.rangeCount || sel.isCollapsed)return null;
+  const r=sel.getRangeAt(0);
+  if(!caixa.contains(r.startContainer)||!caixa.contains(r.endContainer))return null;
+  const antes=r.cloneRange(); antes.selectNodeContents(caixa); antes.setEnd(r.startContainer,r.startOffset);
+  const bruto=r.cloneContents().textContent ?? "", texto=bruto.trim();
+  return texto?{texto,inicio:antes.cloneContents().textContent.length+bruto.length-bruto.trimStart().length}:null;
+}
+if(typeof document!=="undefined" && document.addEventListener && document.body) document.addEventListener("pointerdown",e=>{
+  const b=e.target.closest("[data-a=destacar]"); if(b)b.selecaoDestaque=selecaoNaEmenta(b);
+},true);
+function abrirDestaque(botao,d,marcas) {
+  const s=selecaoNaEmenta(botao) ?? botao.selecaoDestaque; delete botao.selecaoDestaque;
+  const janela=document.createElement("dialog"); janela.id="dialogDestaque"; janela.setAttribute("aria-labelledby","tituloDestaque");
+  janela.innerHTML=`<form class="folha" id="formDestaque"><header><h2 id="tituloDestaque">Destacar trecho</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+    <div class="corpo colecao-form"><label for="trechoTexto">Trecho da ementa</label><textarea id="trechoTexto" class="campo" rows="5" maxlength="2000" required placeholder="Selecione ou cole um trecho exato da ementa."></textarea>
+    <label for="trechoCor">Cor</label><select id="trechoCor">${Object.entries(CORES_TRECHO).map(([v,n])=>`<option value="${v}">${n}</option>`).join("")}</select>
+    <label for="trechoNota">Observação (opcional)</label><textarea id="trechoNota" class="campo" rows="2" maxlength="300"></textarea>
+    <p class="nota">A decisão e o trecho serão guardados em Minha pasta, apenas neste navegador.</p><p class="erro-filtros" role="alert" id="trechoErro" hidden></p></div>
+    <footer><button class="botao leve" type="button" data-fechar>Cancelar</button><button class="botao cheio" type="submit">Guardar destaque</button></footer></form>`;
+  document.body.append(janela); janela.querySelector("#trechoTexto").value=s?.texto ?? "";
+  janela.querySelector("form").onsubmit=e=>{
+    e.preventDefault(); const texto=janela.querySelector("#trechoTexto").value;
+    const r=guardarTrecho(d,texto,janela.querySelector("#trechoCor").value,janela.querySelector("#trechoNota").value,texto===s?.texto?s.inicio:undefined);
+    if(r.erro){const erro=janela.querySelector("#trechoErro"); erro.textContent=r.erro; erro.hidden=false; return;}
+    const li=botao.closest("li"), caixa=li?.querySelector(".ementa");
+    if(caixa)caixa.innerHTML=ementaInteira(d.ementa,marcas,destaquesPessoais(d));
+    for(const b of document.querySelectorAll("[data-a=guardar]")) if(b.dataset.uid===d.uid && b.textContent!=="Tirar") marcarGuardado(b,true);
+    janela.close(); document.dispatchEvent(new CustomEvent("ementario:destaque",{detail:{uid:d.uid}})); recado("Destaque guardado em Minha pasta.");
+  };
+  janela.addEventListener("click",e=>{if(e.target===janela||e.target.closest("[data-fechar]"))janela.close();});
+  janela.addEventListener("close",()=>{janela.remove();if(botao.isConnected)botao.focus({preventScroll:true});});
+  janela.showModal();
+}
+function abrirCaderno(botao,d) {
+  const janela=document.createElement("dialog"), lista=lerColecoes(), anterior=lerPasta().find(x=>x.uid===d.uid), atual=colecaoDe(anterior??{},lista);
+  janela.setAttribute("aria-labelledby","tituloAtribuirCaderno");
+  janela.innerHTML=`<form class="folha"><header><h2 id="tituloAtribuirCaderno">${atual?"Mover decisão entre cadernos":"Adicionar ao caderno"}</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+  <div class="corpo colecao-form"><label for="destinoCaderno">Caderno de pesquisa</label><select id="destinoCaderno">${lista.map(c=>`<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join("")}<option value="">Criar novo caderno</option></select><label for="novoCaderno">Nome do novo caderno</label><input class="campo" id="novoCaderno" maxlength="60"><p class="nota">Cada decisão pode ficar em um caderno e permanece em Minha pasta. As anotações e os destaques são preservados.</p><p class="erro-filtros" role="alert" hidden></p></div>
+  <footer><button class="botao leve" type="button" data-fechar>Cancelar</button><button class="botao cheio" type="submit">Guardar no caderno</button></footer></form>`;
+  document.body.append(janela);
+  const select=janela.querySelector("select"), nome=janela.querySelector("input"), erro=janela.querySelector("[role=alert]");
+  if(atual)select.value=atual;
+  const mostrar=()=>{nome.hidden=!!select.value;nome.previousElementSibling.hidden=!!select.value;nome.required=!select.value;erro.hidden=true;};
+  select.onchange=mostrar;mostrar();
+  janela.querySelector("form").onsubmit=e=>{
+    e.preventDefault();let id=select.value;
+    if(!id){const r=salvarColecao(nome.value);if(r.erro){erro.textContent=r.erro;erro.hidden=false;return;}id=r.colecao.id;select.add(new Option(r.colecao.nome,id));select.value=id;mostrar();}
+    const ok=naPasta(d.uid)?atribuirColecao(d.uid,id):guardar({...d,colecao:id});
+    if(!ok){erro.textContent="Seu navegador não deixou guardar a decisão.";erro.hidden=false;return;}
+    for(const b of document.querySelectorAll("[data-a=guardar]"))if(b.dataset.uid===d.uid && b.textContent!=="Tirar")marcarGuardado(b,true);
+    janela.close();barraDaPasta();recado("Decisão guardada no caderno.");
+  };
+  janela.addEventListener("click",e=>{if(e.target===janela||e.target.closest("[data-fechar]"))janela.close();});
+  janela.addEventListener("close",()=>{janela.remove();if(botao.isConnected)botao.focus({preventScroll:true});});
+  janela.showModal();
 }
 const PODE_ENVIAR = typeof navigator !== "undefined" && !!navigator.share; // o "compartilhar" do próprio aparelho
 const marcarGuardado = (b, sim) => { b.textContent = sim ? "Na pasta" : "Guardar"; b.setAttribute("aria-pressed", sim); };
@@ -222,8 +294,8 @@ export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = 
       <h3>${m ? `${esc(m[1])} <span class="junto">${esc(m[2])}</span>` : esc(proc)}</h3>
       <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${d.relator}`].filter(Boolean).join(", "))}</p>${nota}
       <div class="detalhes"${completa ? "" : " hidden"}><p>${esc(d.materia)}.${d.decisao ? ` Decisão: ${esc(d.decisao.replace(/\.$/, ""))}.` : ""}</p>${soEmenta(d) ? `<p>${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}
-        <p class="links"><button type="button" data-a="ementa">Copiar ementa</button><button type="button" data-a="abnt">Copiar em ABNT</button>${PODE_ENVIAR ? `<button type="button" data-a="enviar">Enviar</button>` : ""}${completa ? "" : `<button type="button" data-preferencias-leitura aria-haspopup="dialog">Aa Leitura</button>`}</p></div>
-      <div class="ementa">${completa ? ementaInteira(d.ementa, marcas) : `${tese ? "<b>Tese:</b> " : a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${(tese ? b < tese[1] : b < d.ementa.length) ? " …" : ""}`}</div>
+        <p class="links"><button type="button" data-a="ementa">Copiar ementa</button><button type="button" data-a="abnt">Copiar em ABNT</button><button type="button" data-a="destacar" aria-haspopup="dialog">Destacar trecho</button>${pasta?"":'<button type="button" data-a="caderno" aria-haspopup="dialog">Adicionar ao caderno</button>'}${PODE_ENVIAR ? `<button type="button" data-a="enviar">Enviar</button>` : ""}${completa ? "" : `<button type="button" data-preferencias-leitura aria-haspopup="dialog">Aa Leitura</button>`}</p></div>
+      <div class="ementa">${completa ? ementaInteira(d.ementa, marcas, destaquesPessoais(d)) : `${tese ? "<b>Tese:</b> " : a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${(tese ? b < tese[1] : b < d.ementa.length) ? " …" : ""}`}</div>
       <div class="atos"><button class="botao cheio" type="button" data-a="citar">Copiar citação</button><button class="botao pasta" type="button" data-a="guardar" data-uid="${esc(d.uid)}" aria-pressed="${tem}">${pasta ? "Tirar" : tem ? "Na pasta" : "Guardar"}</button>${completa ? "" : `<button class="botao texto" type="button" data-a="inteira" aria-expanded="false"${painel ? ' aria-haspopup="dialog" aria-controls="leitorAcordao"' : ""}>Ler ementa</button>`}<a href="${esc(d.link)}" target="_blank" rel="noopener">${soEmenta(d) ? "Pesquisar" : "Abrir"} no ${esc(d.tribunal)}</a></div></li>`;
 }
 const fimDaPalavra = (t, i) => { let f = Math.min(t.length, Math.round(i)); while (f < t.length && !/\s/.test(t[f])) f++; return f; };

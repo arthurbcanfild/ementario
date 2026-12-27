@@ -1,5 +1,5 @@
 // Minha pasta: acórdãos que a pessoa guardou. Ficam só neste navegador (localStorage), nada é enviado, e saem quando ela tirar ou limpar os dados do site.
-const CHAVE = "ementario.pasta", CAMPOS = ["uid", "tribunal", "processo", "orgao", "relator", "julgado", "publicado", "soPublicacao", "materia", "resultado", "decisao", "ementa", "link", "nota", "colecao"];
+const CHAVE = "ementario.pasta", CAMPOS = ["uid", "tribunal", "processo", "orgao", "relator", "julgado", "publicado", "soPublicacao", "materia", "resultado", "decisao", "ementa", "link", "nota", "colecao", "trechos"];
 export function lerPasta() { try { const l = JSON.parse(localStorage.getItem(CHAVE)); return Array.isArray(l) ? l.filter((d) => d?.uid && d.ementa && d.processo) : []; } catch { return []; } }
 // devolve se deu para gravar: navegador sem espaço ou em modo que não guarda diz não
 function gravar(l) { try { localStorage.setItem(CHAVE, JSON.stringify(l)); } catch { return false; } contar(); return true; }
@@ -21,3 +21,39 @@ export function esquecerRecentes() { try { localStorage.removeItem(RECENTES); } 
 // número ao lado de "Minha pasta", em todas as páginas
 function contar() { const n = lerPasta().length; for (const x of document.querySelectorAll("[data-pasta]")) { x.textContent = n || ""; x.hidden = !n; } }
 if (typeof document !== "undefined") { contar(); addEventListener("storage", (e) => { if (e.key === CHAVE) contar(); }); }
+
+// Destaques ficam ao lado da decisão original, sem editar uma letra da ementa.
+export const CORES_TRECHO = Object.freeze({ amarelo:"Amarelo", verde:"Verde", azul:"Azul" });
+export const trechosDe = d => Array.isArray(d?.trechos) ? d.trechos.filter(t=>typeof t?.id==="string" && typeof t.texto==="string" && t.texto && Object.hasOwn(CORES_TRECHO,t.cor)) : [];
+// Aceita whitespace introduzido pela seleção de parágrafos. Nunca inventa nem escolhe entre ocorrências ambíguas.
+export function localizarTrecho(ementa, selecao, inicio) {
+  const q=String(selecao ?? "").trim(); if(q.length<3 || q.length>2000)return {erro:"Selecione um trecho de 3 a 2.000 caracteres."};
+  if(Number.isInteger(inicio) && inicio>=0 && ementa.slice(inicio,inicio+q.length)===q) return {inicio,fim:inicio+q.length,texto:q};
+  const partes=q.split(/\s+/).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  const hits=ementa.matchAll(new RegExp(partes.join("\\s+"),"gu")), a=hits.next().value, b=hits.next().value;
+  if(!a)return {erro:"O trecho precisa corresponder ao texto original da ementa."};
+  if(b)return {erro:"Este trecho aparece mais de uma vez. Inclua mais palavras para identificar a passagem."};
+  return {inicio:a.index,fim:a.index+a[0].length,texto:a[0]};
+}
+export function guardarTrecho(d, selecao, cor="amarelo", nota="", inicio) {
+  if(!d?.uid || typeof d.ementa!=="string" || !Object.hasOwn(CORES_TRECHO,cor))return {erro:"Não foi possível identificar a decisão ou a cor."};
+  const a=localizarTrecho(d.ementa,selecao,inicio); if(a.erro)return a;
+  const lista=lerPasta(), anterior=lista.find(x=>x.uid===d.uid), existentes=trechosDe(anterior);
+  const igual=existentes.find(t=>t.texto===a.texto && t.inicio===a.inicio);
+  if(existentes.length>=50 && !igual)return {erro:"Esta decisão já tem 50 destaques."};
+  const trecho={...a,cor,nota:String(nota ?? "").trim().slice(0,300),id:igual?.id ?? crypto.randomUUID()};
+  const novo={...anterior,...d,nota:anterior?.nota ?? d.nota,colecao:anterior?.colecao ?? d.colecao,trechos:[...existentes.filter(t=>t.id!==trecho.id),trecho]};
+  const registro=Object.fromEntries(CAMPOS.filter(k=>novo[k]!==undefined && novo[k]!==null).map(k=>[k,novo[k]]));
+  const proxima=anterior?lista.map(x=>x.uid===d.uid?registro:x):[...lista,registro];
+  return gravar(proxima)?{trecho}:{erro:"Seu navegador não deixou guardar o destaque."};
+}
+export function excluirTrecho(uid,id) {
+  return gravar(lerPasta().map(d=>d.uid===uid?{...d,trechos:trechosDe(d).filter(t=>t.id!==id)}:d));
+}
+// Só pinta a passagem se a ementa continuar igual no intervalo, ou se o texto ainda for único.
+export function destaquesPessoais(d, salvos=trechosDe(lerPasta().find(x=>x.uid===d.uid))) {
+  return salvos.flatMap(t=>{
+    const a=localizarTrecho(d.ementa,t.texto,t.inicio);
+    return a.erro?[]:[{...a,cor:t.cor}];
+  });
+}

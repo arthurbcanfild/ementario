@@ -1,5 +1,7 @@
 # Andamento
 
+- **Pesquisa e cadernos (27/12/2026):** sugestões de consultas relacionadas a temas reais, sem mudar a consulta do usuário; busca sob demanda e pedidos simultâneos iguais compartilhados. Minha pasta passa a reunir cadernos com consultas (filtros, ordem, tribunais e total na data), objetivo, decisões e destaques fiéis à ementa. Relatório local com prévia, Word editável e impressão/PDF pelo navegador. Os dados pessoais do caderno permanecem no navegador.
+
 Atualizado em 27/12/2026.
 
 ## Pronto

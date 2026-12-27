@@ -3,6 +3,7 @@ import { semAcento, radical, tokens, VAZIAS } from "./nucleo/texto.js";
 import { FALA } from "./nucleo/busca.js";
 import { GRUPOS } from "./nucleo/sinonimos.js";
 import { esc, num, paginaTema } from "./formatar.js";
+import { ranquearTemas } from "./pesquisa-inteligente.js";
 
 const palavras = (t) => semAcento(t).split(/[^a-z0-9]+/).filter(Boolean);
 const TERMOS = [...new Set(GRUPOS.flat().map((x) => x.trim()).filter((x) => x.includes(" ") || x.length > 8))].map((t) => [t, palavras(t)]);
@@ -11,8 +12,10 @@ const casa = (escritas, alvo) => escritas.length > 0 && escritas.every((x) => al
 
 export function sugerir(texto, temas) {
   const ps = palavras(texto).filter((x) => !VAZIAS.has(x)); if (ps.join("").length < 3) return { temas: [], termos: [] };
+  const ranqueados=ranquearTemas(texto, temas, true).map(x=>x.tema);
+  const outros=temas.filter(t=>!ranqueados.includes(t) && casa(ps,palavras(`${t.titulo} ${t.pergunta} ${t.pesquisa ?? ""} ${t.area} ${t.busca ?? ""}`)));
   return {
-    temas: temas.filter((t) => casa(ps, palavras(`${t.titulo} ${t.pergunta} ${t.pesquisa ?? ""} ${t.area}`))).slice(0, 3),
+    temas: [...ranqueados,...outros].slice(0,3),
     termos: TERMOS.filter(([, alvo]) => casa(ps, alvo)).map(([t]) => t).filter((t) => semAcento(t) !== semAcento(texto.trim())).sort((a, b) => a.length - b.length).slice(0, 4),
   };
 }
