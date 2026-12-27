@@ -140,11 +140,16 @@ class Tribunal {
     const bl = await umaVez(this.dic, a, () => this.fonte.ler(this.arq(`termos-${p}.bin`), o, n).then(inflar).then((x) => JSON.parse(paraTexto(x))));
     return Object.hasOwn(bl, t) ? bl[t] : undefined;
   }
+  async lerBloco(nome, parte, pos, tamanho) {
+    // No pacote do Fly o tamanho negativo sinaliza um bloco em DEFLATE bruto.
+    const bytes = await this.fonte.ler(this.arq(`${nome}-${parte}.bin`), pos, Math.abs(tamanho));
+    return tamanho < 0 ? inflar(bytes) : bytes;
+  }
   lista(t) { // {docs, tf} do termo
     return umaVez(this.listas, t, async () => {
       const e = await this.termo(t);
       if (!e) return null;
-      const b = await this.fonte.ler(this.arq(`listas-${e[1]}.bin`), e[2], e[3]);
+      const b = await this.lerBloco("listas", e[1], e[2], e[3]);
       const docs = new Uint32Array(e[0]), tf = new Uint8Array(e[0]);
       for (let i = 0, j = 0, d = -1; i < e[0]; i++) {
         let x = 0, s = 0, c; do { c = b[j++]; x |= (c & 127) << s; s += 7; } while (c > 127);
@@ -157,7 +162,7 @@ class Tribunal {
     return umaVez(this.lugares, t, async () => {
       const e = await this.termo(t);
       if (!e) return null;
-      const b = await this.fonte.ler(this.arq(`posicoes-${e[4]}.bin`), e[5], e[6]);
+      const b = await this.lerBloco("posicoes", e[4], e[5], e[6]);
       const ini = new Uint32Array(e[0]);
       let j = 0;
       const num = () => { let x = 0, s = 0, c; do { c = b[j++]; x |= (c & 127) << s; s += 7; } while (c > 127); return x; };
