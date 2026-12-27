@@ -42,4 +42,7 @@ try {
     const h = $("temas").querySelector(".area:not([hidden]) h2"); if (h && h.getBoundingClientRect().bottom > innerHeight - 90) h.scrollIntoView({ behavior: "smooth", block: "center" }); });
   $("filtro").addEventListener("submit", (e) => { e.preventDefault(); $("f").blur(); }); // o filtro já é ao digitar: Enter só recolhe o teclado
   desenhar();
+  if (est.area && !est.texto && !est.dif && !location.hash) {
+    $("temas").querySelector(".area:not([hidden])")?.scrollIntoView({ block: "start" });
+  }
 } catch { $("temas").innerHTML = "<p>Não foi possível carregar os temas. Confira sua conexão e recarregue a página.</p>"; }
