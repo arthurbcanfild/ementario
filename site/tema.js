@@ -136,11 +136,14 @@ function desenharLista(zerar = true) {
 }
 
 // Páginas de cálculo que servem a um tema
+// temas em que há lista de valores de dano moral: o assunto de site/dano-moral.js
+const DANO_MORAL = { "nome-negativado": "nome-negativado", "atraso-de-voo": "voo", "emprestimo-nao-contratado": "desconto", "acidente-de-transito": "acidente", "erro-medico": "erro-medico", "plano-de-saude-cobertura": "plano-de-saude", "vicios-de-construcao": "imovel", "atraso-na-entrega-de-imovel": "imovel", "ofensa-na-internet-e-na-imprensa": "ofensa", "carro-usado-com-defeito": "veiculo", "falta-de-energia": "luz-agua", "indenizacao-na-sentenca-criminal": "violencia-domestica" };
 const FERRAMENTAS = {
   "prisao-civil-alimentos": ["pensao.html", "Calcule a pensão atrasada", "A conta sai com correção e juros, separada entre a cobrança com prisão e a penhora."],
   "juros-abusivos": ["juros.html", "Compare os juros do contrato com a média", "Diga o mês e a taxa. O site traz a média do Banco Central e as decisões do TJSC com diferença parecida."],
 };
-function ligarFerramenta() { const f = FERRAMENTAS[T.slug]; if (f) $("resumo").insertAdjacentHTML("afterend", `<a class="chamada-ia" href="${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></a>`); }
+const ferramentaDe = (slug) => FERRAMENTAS[slug] ?? (DANO_MORAL[slug] && [`dano-moral.html?a=${DANO_MORAL[slug]}`, "Veja quanto o TJSC fixa de dano moral", "Os valores desde 2024, por câmara, com o link de cada decisão."]);
+function ligarFerramenta() { const f = ferramentaDe(T.slug); if (f) $("resumo").insertAdjacentHTML("afterend", `<a class="chamada-ia" href="${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></a>`); }
 
 function desenharOficial() {
   const li = (x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<div>${x.falta ? "Questão: " : ""}${cortar(x.texto)}</div></li>`;
