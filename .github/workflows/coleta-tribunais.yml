@@ -22,7 +22,8 @@ jobs:
       matrix:
         include:
           - { base: TJSC-novo, coletor: tjsc_novo.py }
-          - { base: TRF4, coletor: trf4.py, anos: por-ano }
+          # 2022 fica para depois, por decisão do dono do projeto; para ler, trocar 2023 por 2022
+          - { base: TRF4, coletor: trf4.py, anos: por-ano 2023 }
           - { base: TRF2, coletor: trf2.py }
           - { base: TRF6, coletor: trf6.py }
     name: ${{ matrix.base }}
