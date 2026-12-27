@@ -13,3 +13,24 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: npm run -s teste
+  imagem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Criar um site mínimo para testar o servidor
+        run: |
+          mkdir -p dados/pronto/dados/STJ
+          printf '<!doctype html><title>Teste</title>\n' > dados/pronto/index.html
+          printf 'abcdefghij' > dados/pronto/dados/STJ/texto-0.bin
+      - run: docker build -f Dockerfile.site -t ementario-site-teste .
+      - name: Conferir página, HTTP Range e CORS
+        run: |
+          docker run -d --name ementario-site-teste -p 127.0.0.1:8080:8080 ementario-site-teste
+          trap 'docker rm -f ementario-site-teste' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/ | grep '<title>Teste</title>'
+          status=$(curl -sS -D headers.txt -o trecho.bin -w '%{http_code}' -H 'Range: bytes=2-5' http://127.0.0.1:8080/dados/STJ/texto-0.bin)
+          test "$status" = 206
+          grep -qi '^Content-Range: bytes 2-5/10' headers.txt
+          grep -qi '^Access-Control-Allow-Origin: \*' headers.txt
+          test "$(cat trecho.bin)" = cdef

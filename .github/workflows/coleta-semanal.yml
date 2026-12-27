@@ -152,3 +152,32 @@ jobs:
       - id: p2
         if: steps.p.outcome == 'failure'
         uses: actions/deploy-pages@v4
+  imagem:
+    needs: publicar
+    if: ${{ needs.publicar.result == 'success' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions: { contents: read, actions: read, packages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: github-pages, path: dados/artefato }
+      - name: Usar o mesmo site publicado no Pages
+        run: |
+          mkdir -p dados/pronto
+          tar -xf dados/artefato/artifact.tar -C dados/pronto
+          test -f dados/pronto/index.html
+          test -f dados/pronto/dados/STJ/indice.json
+          test -f dados/pronto/dados/STJ/texto-0.bin
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.site
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:run-${{ github.run_id }}
