@@ -46,6 +46,19 @@ npm run teste
 
 `npm run montar` deixa o site completo em `dados/pronto`, que pode ser servido por qualquer hospedagem de arquivos que aceite leitura parcial (HTTP Range).
 
+## Imagem Docker do site
+
+Depois que o Pages é publicado na `main`, o workflow usa **o mesmo artefato** para publicar `ghcr.io/arthurbcanfild/projeto-jurisprudencia:latest` e uma tag `run-NUMERO` no GHCR. A imagem contém apenas o site pronto (`dados/pronto`) e Nginx: não leva as bases SQLite, não refaz a coleta e não executa o servidor MCP. Tribunais guardados nos outros repositórios de dados continuam sendo lidos dos respectivos GitHub Pages.
+
+Para montar e conferir localmente, depois de `npm run montar`:
+
+```fish
+docker build -f Dockerfile.site -t ementario-site .
+docker run --rm -p 8080:8080 ementario-site
+```
+
+O site abre em `http://localhost:8080/`. O Nginx entrega os `.bin` com HTTP Range; em outra janela, `curl -i -H 'Range: bytes=0-31' http://localhost:8080/dados/STJ/texto-0.bin` deve responder `206 Partial Content`. Para usar a imagem no Fly.io, configure a porta interna como `8080`; ela não precisa de volume. A URL canônica e os links de compartilhamento continuam apontando para o Pages enquanto `site/config.js` mantiver o endereço atual. A visibilidade de um pacote novo no GHCR pode precisar ser marcada como pública nas configurações do GitHub.
+
 ## Licença e fontes
 
 O projeto é aberto para ler, usar sem fins comerciais e contribuir. **Não pode ser vendido nem entrar em um serviço pago.**
