@@ -15,6 +15,15 @@
     const b = document.createElement("button"); b.type = "button"; b.className = "cor-topo";
     b.onclick = () => { const c = raiz.dataset.cor === "escuro" ? "claro" : "escuro"; try { localStorage.setItem(CHAVE, c); } catch { /* vale só até fechar a página */ } pintar(c); };
     document.querySelector(".abas")?.prepend(b); pintar();
+    // A navegação principal pode ser pulada pelo teclado, sem poluir a tela.
+    const principal = document.querySelector("main");
+    if (principal) {
+      if (!principal.id) principal.id = "conteudo-principal";
+      principal.tabIndex = -1;
+      const pular = document.createElement("a"); pular.className = "pular-conteudo"; pular.href = "#" + principal.id; pular.textContent = "Pular para o conteúdo";
+      pular.addEventListener("click", e => { e.preventDefault(); principal.focus({preventScroll:true}); principal.scrollIntoView({block:"start"}); });
+      document.body.prepend(pular);
+    }
 
     const inicio = document.querySelector('.abas a[href="./"]');
     if (!inicio) return;

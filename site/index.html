@@ -23,6 +23,7 @@
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="formatar.js">
 <link rel="modulepreload" href="pecas.js">
+<link rel="modulepreload" href="preferencias-leitura.js">
 <link rel="modulepreload" href="sugestoes.js">
 <link rel="modulepreload" href="colar.js">
 <link rel="modulepreload" href="trecho.js">
@@ -31,6 +32,7 @@
 <link rel="modulepreload" href="filtros.js">
 <link rel="modulepreload" href="guia.js">
 <link rel="modulepreload" href="leitor-acordao.js">
+<link rel="modulepreload" href="comparacao-acordaos.js">
 </head>
 <body class="pesquisa">
 <header class="topo">
@@ -70,12 +72,13 @@
       </form>
     </aside>
     <div class="resultados">
-    <div class="linha-total" id="acoes" hidden><h2 id="total" tabindex="-1" aria-live="polite"></h2><div class="atalhos"><button class="botao" id="acompanhar" type="button" aria-pressed="false" hidden>Acompanhar</button><button class="botao" id="abrirFiltros" type="button">Filtrar</button></div></div>
+    <div class="linha-total" id="acoes" hidden><h2 id="total" tabindex="-1" aria-live="polite"></h2><div class="atalhos"><button class="botao" id="acompanhar" type="button" aria-pressed="false" hidden>Acompanhar</button><button class="botao" id="abrirFiltros" type="button" aria-haspopup="dialog" aria-controls="filtros">Filtrar</button></div></div>
     <div class="cortes" id="cortes" role="group" aria-label="Ver só um tribunal" hidden></div>
     <div class="ativos" id="ativos"></div>
     <details id="placar" class="placar" hidden></details>
     <div id="temaPronto"></div>
     <div class="ordem" id="ordem" role="group" aria-label="Ordem da lista" hidden></div>
+    <div id="comparacaoBarra" class="comparacao-barra painel-ui" hidden></div>
     <ol class="lista" id="lista"></ol>
     <div class="linha-botoes fim-lista"><button class="botao" id="mais" type="button" hidden>Mostrar mais</button><button class="botao texto" id="ia" type="button" hidden>Levar para a minha IA</button></div>
   </div>
@@ -92,7 +95,7 @@
 </div></dialog>
 <dialog id="leitorAcordao" aria-labelledby="tituloLeitor">
   <div class="folha leitor-folha">
-    <header><h2 id="tituloLeitor">Ementa</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+    <header><h2 id="tituloLeitor">Ementa</h2><div class="leitura-acoes"><button class="botao leve" type="button" data-preferencias-leitura aria-haspopup="dialog">Aa Leitura</button><button class="botao leve" type="button" data-fechar>Fechar</button></div></header>
     <div class="navegacao-leitor">
       <button type="button" class="botao leve" id="anteriorLeitor">← Anterior</button>
       <p id="posicaoLeitor" aria-live="polite"></p>

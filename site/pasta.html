@@ -12,7 +12,10 @@
 <script src="cor.js"></script>
 <link rel="stylesheet" href="estilo.css">
 <link rel="modulepreload" href="guardados.js">
+<link rel="modulepreload" href="colecoes.js">
+<link rel="modulepreload" href="comparacao-acordaos.js">
 <link rel="modulepreload" href="pecas.js">
+<link rel="modulepreload" href="preferencias-leitura.js">
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="formatar.js">
 <link rel="modulepreload" href="nucleo/quem.js">
@@ -28,12 +31,23 @@
 </header>
 <main class="largura">
   <div id="vazia" hidden><p>Sua pasta está vazia. Na pesquisa, toque em <b>Guardar</b> no acórdão que quer levar.</p><p><a class="botao cheio" href="./">Pesquisar</a></p></div>
+  <section class="painel-ui painel-colecoes" aria-label="Coleções">
+    <div class="colecao-cabeca"><label for="colecaoFiltro">Coleções</label><button class="botao" id="novaColecao" type="button">+ Nova coleção</button></div>
+    <div class="colecao-filtro"><select id="colecaoFiltro" aria-label="Mostrar coleção"></select><div class="comparacao-acoes" id="gerirColecao" hidden><button class="botao texto" id="renomearColecao" type="button">Renomear</button><button class="botao texto" id="excluirColecao" type="button">Excluir coleção</button></div></div>
+  </section>
+  <div id="comparacaoBarra" class="comparacao-barra painel-ui" hidden></div>
   <div id="cheia" hidden>
-    <div class="linha-total"><h2 id="total"></h2><button class="botao texto" id="esvaziar" type="button">Esvaziar</button></div>
-    <div class="linha-botoes"><button class="botao cheio" id="citacoes" type="button">Copiar citações</button><button class="botao" id="ementas" type="button">Citações e ementas</button><button class="botao" id="abnt" type="button">Em ABNT</button><button class="botao texto" id="ia" type="button">Levar para a minha IA</button></div>
+    <div class="linha-total"><h2 id="total"></h2><button class="botao texto" id="esvaziar" type="button">Esvaziar pasta</button></div>
+    <div class="linha-botoes" id="exportarPasta"><button class="botao cheio" id="citacoes" type="button">Copiar citações</button><button class="botao" id="ementas" type="button">Citações e ementas</button><button class="botao" id="abnt" type="button">Em ABNT</button><button class="botao texto" id="ia" type="button">Levar para a minha IA</button></div>
+    <p id="vaziaColecao" class="aviso" hidden>Não há decisões nesta coleção. Escolha uma decisão em Todas as decisões e use o campo Coleção para organizá-la.</p>
     <ol class="lista" id="lista"></ol>
   </div>
 </main>
+<dialog id="editarColecao" aria-labelledby="tituloColecao"><form class="folha" id="formColecao">
+  <header><h2 id="tituloColecao">Nova coleção</h2><button type="button" class="botao leve" data-fechar>Fechar</button></header>
+  <div class="corpo colecao-form"><label for="nomeColecao">Nome da coleção</label><input class="campo" id="nomeColecao" maxlength="60" placeholder="Ex.: Direito de família" required><p class="erro-filtros" id="erroColecao" role="alert" hidden></p></div>
+  <footer><button type="button" class="botao leve" data-fechar>Cancelar</button><button type="submit" class="botao cheio">Salvar coleção</button></footer>
+</form></dialog>
 <dialog id="folhaIa" aria-label="Levar para a minha IA"><div class="folha">
   <header><h2>Levar para a minha IA</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
   <div class="corpo" id="corpoIa"></div>

@@ -8,6 +8,7 @@ import { ligarSugestoes, temaDaPesquisa, tesesDaPesquisa, corrigir, palavrasConh
 import { ligarTrecho, ehTrecho } from "./colar.js";
 import { ligarMinuta } from "./minuta.js";
 import { CAMPOS, nomeDe, htmlFiltros, lerFiltros } from "./filtros.js";
+import { ligarComparacao } from "./comparacao-acordaos.js";
 import { ligarLeitor } from "./leitor-acordao.js";
 import { ligarGuia } from "./guia.js";
 import { lerRecentes, lembrar, esquecerRecentes } from "./guardados.js";
@@ -19,6 +20,7 @@ let estado = { q: "", t: [], filtros: {}, ordem: "relevancia" }, atual = null, m
 const umaVez = (f) => { let p; return () => (p ??= f().catch((e) => { p = null; throw e; })); }; // baixa só quando precisa, e uma vez
 const lerJson = (n) => fonteWeb(CONFIG.dados).json(n, true);
 const assuntos = umaVez(() => lerJson("assuntos.json")), teses = umaVez(() => lerJson("entendimentos/teses.json").then((x) => x.teses));
+const comparacao = ligarComparacao(() => mostrados);
 const leitor = ligarLeitor(() => mostrados, d => destaques(d.ementa, atual.consulta));
 const atualizarGuia = ligarGuia(irPara);
 atualizarGuia(!new URLSearchParams(location.search).get("q"));
@@ -156,8 +158,8 @@ async function maisResultados(n = vez) {
   const pedidos = docs.map((_, i) => r.pagina(base + i, 1).then(([d]) => (docs[i] = d)));
   await Promise.race([Promise.all(pedidos), Promise.all([Promise.any(pedidos), new Promise((ok) => setTimeout(ok, 4000))])]);
   if (n !== vez) return;
-  const item = (d, i) => itemAcordao(d, destaques(d.ementa, r.consulta), i, { painel: true }), trocar = (i, html) => { if (n === vez) $("lista").querySelector(`[data-vaga="${i}"]`).outerHTML = html; };
-  docs.forEach((d, i) => { mostrados.push(d); if (!d) pedidos[i].then((x) => { mostrados[base + i] = x; trocar(base + i, item(x, base + i)); }, () => trocar(base + i, `<li class="vaga">Uma decisão não carregou. Atualize a página para tentar de novo.</li>`)); });
+  const item = (d, i) => itemAcordao(d, destaques(d.ementa, r.consulta), i, { painel: true, comparar: comparacao.botao(d) }), trocar = (i, html) => { if (n !== vez) return; const vaga = $("lista").querySelector(`[data-vaga="${i}"]`); if (vaga) vaga.outerHTML = html; };
+  docs.forEach((d, i) => { mostrados.push(d); if (!d) pedidos[i].then((x) => { if (n !== vez || !x) return; mostrados[base + i] = x; trocar(base + i, item(x, base + i)); }, () => trocar(base + i, `<li class="vaga">Uma decisão não carregou. Atualize a página para tentar de novo.</li>`)); });
   $("lista").insertAdjacentHTML("beforeend", docs.map((d, i) => (d ? item(d, base + i) : `<li class="vaga" data-vaga="${base + i}">Uma decisão está demorando para chegar. Ela aparece aqui em instantes.</li>`)).join(""));
   $("mais").hidden = mostrados.length >= atual.total;
 }
