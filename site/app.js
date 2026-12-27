@@ -3,7 +3,7 @@ import { buscador } from "./base.js";
 import { fonteWeb } from "./fonte_web.js";
 import { CONFIG, RESULTADOS } from "./config.js";
 import { num, dataBr, esc, paginaTema, perguntaIa, tribunalDoNumero, comJuizados } from "./formatar.js";
-import { $, recado, barraPlacar, faixa, aceitosEm, graficoAnos, itemAcordao, atosDoAcordao, abrirIa, gradeAreas, listaTemas, listaTribunais, nomeDaEscolha, padroes, ondeProcurou, quantosAcordaos, botoesOrdem, botoesCorte, NOTA_PLACAR } from "./pecas.js";
+import { $, recado, barraPlacar, faixa, aceitosEm, graficoAnos, itemAcordao, atosDoAcordao, abrirIa, listaTribunais, nomeDaEscolha, padroes, ondeProcurou, quantosAcordaos, botoesOrdem, botoesCorte, NOTA_PLACAR } from "./pecas.js";
 import { ligarSugestoes, temaDaPesquisa, tesesDaPesquisa, corrigir, palavrasConhecidas, assuntoDeTrabalho } from "./sugestoes.js";
 import { ligarTrecho, ehTrecho } from "./colar.js";
 import { ligarMinuta } from "./minuta.js";
@@ -122,7 +122,14 @@ function escolherAno(a) { const { de, ate, ...f } = estado.filtros; estado.filtr
 function desenharTema(r, n) {
   const t = temaDaPesquisa(estado.q, temas), resumo = (x) => (x.length > 260 ? x.slice(0, 240).replace(/\s+\S*$/, "") + "\u00a0…" : x);
   const caixa = (l) => { const slug = t?.slug ?? l[0]?.slug, tema = t ?? temas.find((x) => x.slug === slug);
-    $("temaPronto").innerHTML = !tema ? "" : `<section class="tema-pronto" data-area="${esc(tema.area)}">${l.length ? `<details><summary><b>Súmulas e teses sobre isso</b><span>${esc(l.map((x) => x.nome).join(" e "))}</span></summary>${l.map((x) => `<h2>${esc(x.nome)}</h2><p>${esc(resumo(x.texto))}</p>`).join("")}</details>` : `<h2>${esc(tema.titulo)}</h2>`}<a href="${paginaTema(esc(slug))}">${l.length ? "Ver o tema completo" : "Ver o tema pronto"}</a></section>`; };
+    if (!tema) return $("temaPronto").replaceChildren();
+    const url = paginaTema(esc(slug));
+    if (!l.length) {
+      $("temaPronto").innerHTML = `<a class="relacionado" href="${url}">Tema relacionado · ${esc(tema.titulo)}</a>`;
+      return;
+    }
+    $("temaPronto").innerHTML = `<section class="tema-pronto" data-area="${esc(tema.area)}"><details><summary><b>Súmulas e teses sobre isso</b><span>${esc(l.map((x) => x.nome).join(" e "))}</span></summary>${l.map((x) => `<h2>${esc(x.nome)}</h2><p>${esc(resumo(x.texto))}</p>`).join("")}</details><a href="${url}">Ver o tema completo</a></section>`;
+  };
   caixa([]); return () => r.total && teses().then((l) => { const achou = tesesDaPesquisa(r.consulta.grupos, l); if (n === vez && achou.length) caixa(achou); }).catch(() => {}); // sem a lista de teses, fica só o tema
 }
 $("placar").addEventListener("click", (e) => { const b = e.target.closest("[data-resultado]"); if (!b) return;
@@ -229,7 +236,7 @@ async function conferirAcompanhados() {
 // Últimas pesquisas: só na página inicial, sem as que já estão em "Você acompanha"
 function desenharRecentes() {
   const tem = new Set(lerAcompanhados().map((a) => a.q.toLowerCase())), l = lerRecentes().filter((q) => !tem.has(q.toLowerCase())); $("recentes").hidden = !!estado.q || !l.length;
-  $("recentes").innerHTML = `<h2 class="secao">Suas últimas pesquisas</h2><div class="ativos">${l.map((q) => `<a href="./?q=${encodeURIComponent(q)}" data-pesquisar="${esc(q)}">${esc(q)}</a>`).join("")}<button class="botao texto" type="button">Apagar</button></div>`;
+  $("recentes").innerHTML = `<details><summary>Pesquisas recentes</summary><div class="ativos">${l.map((q) => `<a href="./?q=${encodeURIComponent(q)}" data-pesquisar="${esc(q)}">${esc(q)}</a>`).join("")}<button class="botao texto" type="button">Apagar</button></div></details>`;
 }
 $("recentes").addEventListener("click", (e) => { if (e.target.closest("button")) { esquecerRecentes(); desenharRecentes(); return recado("Últimas pesquisas apagadas."); }
   const a = e.target.closest("[data-pesquisar]"); if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); irPara(a.dataset.pesquisar); scrollTo(0, 0); } });
@@ -285,14 +292,40 @@ window.addEventListener("popstate", (e) => {
   fecharSugestoes = ligarSugestoes($("q"), $("sugestoes"), () => temas, irPara);
   const ts = cobertura.tribunais, total = ts.reduce((s, t) => s + t.n, 0);
   desenharTribunais(); $("onde").hidden = ts.length < 2;
-  let area = ""; const NO_INICIO = 8;
-  const CONTAS = [["calculadora.html", "Processo civil", "Quanto falta pagar da sentença"], ["pensao.html", "Família e sucessões", "Pensão atrasada"], ["juros.html", "Bancário", "Juros do contrato e a média"], ["dano-moral.html", "Civil", "Quanto o TJSC fixa de dano moral"]];
-  const desenharAreas = () => { const l = temas.filter((t) => t.area === area);
-    $("inicio").innerHTML = `<a class="chamada-ia" href="ia.html"><b>Pergunte pela sua IA</b><span>Conte o caso ao Claude ou ao ChatGPT e receba decisões reais.</span></a><p class="em-andamento"><b>Projeto em andamento.</b> O foco hoje é o TJSC, o TRF4 (por enquanto, de 2023 a 2026) e os tribunais superiores, STJ e STF. Os outros tribunais serão adicionados com o tempo. <a href="cobertura.html">Ver o que já está na base</a></p>` + (temas.length ? `<h2 class="secao">Temas prontos</h2><p class="abre">Escolha a área.</p>${gradeAreas(temas, area)}${area ? `<h3 class="secao" id="daArea">${esc(area)}</h3>${listaTemas(l.slice(0, NO_INICIO))}${l.length > NO_INICIO ? `<p><a class="ver-area" href="entendimentos.html?area=${encodeURIComponent(area)}">Ver os ${l.length} temas</a></p>` : ""}` : ""}<p><a class="ver-area" href="a-decidir.html">O que o STJ e o STF ainda vão decidir</a></p>` : "") +
-      `<h2 class="secao">Contas e valores</h2><div class="areas contas-inicio">${CONTAS.map(([u, a, n]) => `<a href="${u}" data-area="${a}">${n}</a>`).join("")}</div>` +
-      `<p class="nota da-base">${num(total)} acórdãos, atualizados em ${dataBr(ts.map((t) => t.atualizado).sort().at(-1))}. <a href="sobre.html">Dicas de pesquisa</a></p>`; };
-  desenharAreas();
-  $("inicio").addEventListener("click", (e) => { const a = e.target.closest("button[data-area]")?.dataset.area; if (!a) return;
-    area = area === a ? "" : a; desenharAreas(); $("inicio").querySelector(`button[data-area="${CSS.escape(a)}"]`).focus({ preventScroll: true }); if (area && $("daArea").getBoundingClientRect().bottom > innerHeight - 90) $("daArea").scrollIntoView({ behavior: "smooth", block: "center" }); });
+  const contas = [
+    ["calculadora.html", "Saldo da sentença"],
+    ["pensao.html", "Pensão atrasada"],
+    ["juros.html", "Juros do contrato e a média"],
+    ["dano-moral.html", "Dano moral no TJSC"]
+  ];
+  const areas = [
+    ["Civil", '<path d="M4 8h24M16 4v22M9 28h14M7 8 2 20h10L7 8Zm18 0-5 12h10L25 8ZM2 20q5 7 10 0m8 0q5 7 10 0"/>'],
+    ["Criminal", '<g transform="rotate(40 16 16)"><rect x="6" y="4" width="14" height="13" rx="1"/><path d="M8 2h10M8 19h10M20 9h10v3H20M10 5v11"/></g><path d="M3 29h15M5 26h11"/>'],
+    ["Trabalhista", '<rect x="2.5" y="9" width="27" height="19" rx="3"/><path d="M10 9V6q0-2 2-2h8q2 0 2 2v3M3 15q13 6 26 0M16 17v4"/>'],
+    ["Consumidor", '<path d="M6 10h20l2 17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2L6 10ZM11 14V8a5 5 0 0 1 10 0v6"/>']
+  ];
+  const pastas = areas.map(([area, desenho]) => {
+    const n = temas.filter((t) => t.area === area).length;
+    return n ? `<a class="pasta-area" href="entendimentos.html?area=${encodeURIComponent(area)}" data-area="${esc(area)}">
+      <svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${desenho}</svg>
+      <b>${esc(area)}</b><span>${n} ${n === 1 ? "tema" : "temas"}</span>
+    </a>` : "";
+  }).join("");
+  $("inicio").innerHTML = (pastas ? `<section aria-labelledby="porArea">
+    <div class="linha-areas"><h2 id="porArea" class="secao">Temas por área</h2>
+      <a href="entendimentos.html">Ver todas as áreas</a></div>
+    <div class="pastas-area">${pastas}</div>
+  </section>` : "") + `
+  <section class="ferramentas">
+    <h2 class="secao">Ferramentas</h2>
+    <div>
+      <details><summary>Calculadoras</summary>
+        ${contas.map(([url, nome]) => `<a href="${url}">${nome}</a>`).join("")}
+      </details>
+      <a href="a-decidir.html">Julgamentos pendentes</a>
+      <a href="ia.html">Pesquisar com Claude ou ChatGPT</a>
+    </div>
+  </section>
+  <p class="nota da-base"><a href="cobertura.html">${num(total)} acórdãos</a> · Base atualizada em ${dataBr(ts.map((t) => t.atualizado).sort().at(-1))}</p>`;
   desenharAcompanhados(); desenharRecentes(); if (estado.q) pesquisar(false); else conferirAcompanhados();
 })();

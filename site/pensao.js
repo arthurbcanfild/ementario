@@ -4,6 +4,7 @@ import { lerValor } from "./leitura.js";
 import { reais, numero, solto, br, hoje, explicar, passo, mesPor, notaIndices } from "./textos_calculo.js";
 import { esc } from "./formatar.js";
 import "./guardados.js";
+import { resumirAjustes } from "./ajustes.js";
 
 const $ = (id) => document.getElementById(id), conta = $("conta"), campo = (n) => conta.elements[n], MAX = 300;
 let relogio; const recado = (t) => { $("recado").textContent = t; $("recado").hidden = false; clearTimeout(relogio); relogio = setTimeout(() => ($("recado").hidden = true), 3500); };
@@ -36,6 +37,7 @@ function mostrarPartes() { for (const x of conta.querySelectorAll("[data-so]")) 
 
 /* ---------- conta */
 function refazer() {
+  resumirAjustes(conta, estado);
   guardarRascunho(); if (!indices) return; const caixa = $("resultado"), data = campo("data").value, pedido = campo("pedido").value; ultima = null;
   const falta = [!lerValor(campo("valor").value) && (porSalario() ? "a porcentagem do salário mínimo" : "o valor da pensão"), !lerMes("de") && "o primeiro mês atrasado", !lerMes("ate") && "o último mês", lerMes("de") && lerMes("ate") && lerMes("de") > lerMes("ate") && "um último mês depois do primeiro", !dataValida(data) && "a data do cálculo"].filter(Boolean);
   if (falta.length) { caixa.innerHTML = `<div class="vazio"><h2>Resultado</h2><p>Falta informar ${falta.join(", ").replace(/, ([^,]*)$/, " e $1")}.</p></div>`; return barra(); }
@@ -46,7 +48,7 @@ function refazer() {
   const avisos = [...notaIndices(r, p), incompletos && "Há pagamento sem valor ou sem data: ele não entrou.", ...pagamentos.filter((x) => estado.pago[x.data.slice(0, 7)] === x.valor).map((x) => `O pagamento de ${reais(x.valor)} em ${mesCurto(x.data.slice(0, 7))} está na tabela e também como atrasado. Se for o mesmo, tire um dos dois.`), pagamentos.some((x) => x.data > data) && "Há pagamento depois do dia do cálculo: ele não entrou.", r.avisos.includes("sobra") && `Os pagamentos passaram do que havia para abater em ${reais(r.sobra)}.`, r.avisos.includes("mais no mês") && "Em algum mês, o que foi pago passa do valor devido. A diferença não foi descontada dos outros meses.", vencer && `${vencer === 1 ? "Uma parcela ainda não venceu" : `${vencer} parcelas ainda não venceram`} no dia do cálculo e ${vencer === 1 ? "ficou" : "ficaram"} de fora.`, semSM && `O salário mínimo novo ainda não está no site: usei o de ${reais(indices.SALARIO.taxas.at(-1))}.`, listaMeses().length === MAX && `A conta vai até ${MAX} meses.`].filter(Boolean);
   caixa.innerHTML = `<div class="total-geral"><h2>Total em ${br(data)}</h2><p class="valor-total">${reais(r.total)}</p></div>
     <div class="duas-cobrancas"><section><h3>Cobrança com prisão</h3><p class="valor-parte">${reais(r.prisao)}</p><p>${pr.length ? periodo(pr) : "Nada em aberto"}</p></section><section><h3>Cobrança com penhora</h3><p class="valor-parte">${reais(r.penhora + r.multa + r.honorarios523)}</p><p>${pe.length ? `${periodo(pe)}${r.multa ? `, com ${reais(r.multa + r.honorarios523)} de multa e honorários` : ""}` : "Nada em aberto"}</p></section></div>
-    <p class="nota">A prisão alcança as três parcelas que venceram antes do pedido e as que vencerem depois (Súmula 309 do STJ e art. 528, § 7º, do CPC). ${p.pedido ? "" : "Como o pedido ainda não foi feito, a conta usa o dia do cálculo. "}As mais antigas são cobradas com penhora. Quem cobra pode escolher a penhora para tudo.</p>
+    <details class="dobra-calc"><summary>Como as parcelas são divididas?</summary><p class="nota">A prisão alcança as três parcelas que venceram antes do pedido e as que vencerem depois (Súmula 309 do STJ e art. 528, § 7º, do CPC). ${p.pedido ? "" : "Como o pedido ainda não foi feito, a conta usa o dia do cálculo. "}As mais antigas são cobradas com penhora. Quem cobra pode escolher a penhora para tudo.</p></details>
     ${avisos.map((a) => `<p class="nota">${a}</p>`).join("")}
     <div class="acoes"><button class="botao cheio" type="button" id="copiar">Copiar memória de cálculo</button><button class="botao" type="button" id="imprimir">Imprimir ou salvar em PDF</button></div>
     <details class="dobra-calc memoria"><summary>Parcela por parcela</summary><p>${explicar(p.regra)}</p>${tabela("Cobrança com prisão", pr)}${tabela("Cobrança com penhora", pe)}
@@ -88,7 +90,7 @@ conta.addEventListener("click", (e) => { const b = e.target.closest("[data-tirar
 $("maisPagamento").onclick = () => { estado.pagamentos.push({ valor: 0, data: "", onde: "" }); desenharPagamentos(); $("pagamentos").lastElementChild.querySelector("input").focus(); };
 function comecar() { conta.reset(); estado = vazio(); campo("data").value = hoje(); campo("ate").value = hoje().slice(0, 7); }
 const desenharTudo = () => { mostrarPartes(); desenharMeses(); desenharPagamentos(); refazer(); };
-$("limpar").onclick = () => { if (!confirm("Apagar tudo o que foi preenchido?")) return; comecar(); desenharTudo(); scrollTo({ top: 0 }); };
+$("limpar").onclick = () => { if (!confirm("Apagar tudo o que foi preenchido?")) return; comecar(); desenharTudo(); for (const d of conta.querySelectorAll(".ajuste")) d.open = false; scrollTo({ top: 0 }); };
 $("verConta").onclick = () => $("resultado").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 new IntersectionObserver(([x]) => $("barraTotal").classList.toggle("escondida", x.isIntersecting), { rootMargin: "0px 0px -80px" }).observe($("resultado"));
 

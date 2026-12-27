@@ -40,14 +40,14 @@ function anos() {
 function quadroCasos(x) {
   const lista = camara ? casos.filter((c) => c.orgao === camara) : casos, f = porFaixa(lista), k = faixaDe(x), eu = f[k], n = eu.baixou + eu.manteve, perto = parecidos(lista, x);
   const orgaos = [...new Set(casos.map((c) => c.orgao))].filter((o) => casos.filter((c) => c.orgao === o).length >= 15);
-  return `<section class="bloco-casos"><h2>O que o TJSC decidiu com diferença parecida</h2>
+  return `<section class="bloco-casos">
     <p>${n ? `Com a taxa <b>${NA_FRASE[k]}</b>, o tribunal ${eu.baixou === n ? `baixou os juros ${n === 1 ? "na única decisão" : `nas ${num(n)} decisões`}` : eu.baixou ? `baixou os juros em <b>${num(eu.baixou)} de ${num(n)}</b> decisões` : `manteve os juros ${n === 1 ? "na única decisão" : `nas ${num(n)} decisões`}`}${camara ? " desta câmara" : ""}.` : `Nenhuma decisão desta câmara com a taxa ${NA_FRASE[k]}.`}</p>
     <label class="escolhe-camara">Câmara <select id="camara"><option value="">Todas</option>${orgaos.map((o) => `<option${o === camara ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>
     <table class="faixas"><caption>Em quantas o tribunal baixou os juros</caption><tbody>${f.map((y, i) => { const t = y.baixou + y.manteve; return `<tr${i === k ? ' class="aqui"' : ""}><th scope="row">${ROTULOS[i]}${i === k ? '<span class="so-leitor"> (o seu contrato)</span>' : ""}</th><td><i aria-hidden="true"><b style="width:${t ? (100 * y.baixou) / t : 0}%"></b></i></td><td class="n">${t ? `${num(y.baixou)} de ${num(t)}` : "nenhuma"}</td></tr>`; }).join("")}</tbody></table>
     ${perto.length ? `<h3>As mais parecidas</h3><ul class="decisoes">${perto.slice(0, mostrar).map((c) => `<li><b>${c.baixou ? "Baixou os juros" : "Manteve os juros"}</b><p>Contrato de ${pct(c.contrato)} ao mês, média de ${pct(c.media)}: ${vez(c.vezes)} a média.</p><span>${esc(c.orgao)}, ${dataBr(c.data)}</span><a href="${TJSC}${c.id}" target="_blank" rel="noopener" aria-label="Abrir no TJSC o processo ${c.processo}">${c.processo}</a></li>`).join("")}</ul>${perto.length > mostrar ? `<button class="botao" type="button" id="maisCasos">Ver mais ${Math.min(5, perto.length - mostrar)}</button>` : ""}` : ""}
     <p class="nota">São ${num(casos.length)} decisões de 2025 e 2026, uma por processo, em que a ementa traz as duas taxas. Misturam empréstimo pessoal, veículo e outros créditos. Há muitas outras em que a ementa não traz as taxas.</p></section>`;
 }
-const quadroRegra = (serie, x) => `<section class="bloco-casos"><h2>A média sozinha não decide</h2><ul class="simples">
+const quadroRegra = (serie, x) => `<section class="bloco-casos"><ul class="simples">
   <li>Para o STJ, passar da média não basta. É preciso mostrar, no caso, que o cliente ficou em desvantagem exagerada (Tema 27).</li>
   <li>Os juros caíram quando o banco não explicou o custo, o risco ou as garantias daquele empréstimo. Quando o risco foi provado, ficaram como estavam, até com ${`<a href="${TJSC}${casos.find((c) => !c.baixou && c.vezes > 2.4)?.id ?? ""}" target="_blank" rel="noopener">quase duas vezes e meia a média</a>`}.</li>
   ${daEmpresa(serie) ? "<li>Empresa que usa o crédito no próprio negócio pode não ter a proteção do Código de Defesa do Consumidor.</li>" : ""}
@@ -69,17 +69,22 @@ const quadroInss = () => `<section class="bloco-casos"><h2>Aqui a média não é
 /* ---------- resultado */
 function refazer() {
   if (!taxas) return; const caixa = $("resultado"), serie = campo("serie").value, mes = campo("mes").value, ano = campo("ano").value, bruta = lerTaxa(campo("taxa").value), p = periodo(taxas, serie);
-  const avisar = (t) => { caixa.innerHTML = `<div class="vazio"><p>${t}</p></div>`; barra(""); };
+  const avisar = (t) => { caixa.innerHTML = `<div class="vazio"><h2>Comparação</h2><p>${t}</p></div>`; barra(""); };
   if (!mes || !ano) return avisar("Escolha o mês e o ano do contrato para ver a média do Banco Central.");
   const quando = `${ano}-${mes}`, media = mediaDoMes(taxas, serie, quando);
   if (media === null || !media) return avisar(quando > p.ate ? `O Banco Central ainda não publicou a média de ${mesPor(quando)}. A mais recente é a de ${mesPor(p.ate)}.` : quando < p.de ? `Para este tipo de crédito, a média começa em ${mesPor(p.de)}.${/^2997/.test(serie) ? " Antes disso, use “Empréstimo pessoal”." : ""}` : "O Banco Central não tem a média deste mês.");
   const fonte = `<p class="nota">Taxa média do Banco Central, série ${serie}. Atualizada em ${dataBr(taxas.atualizado)}. O que você preenche não sai do seu aparelho.</p>`, emAno = `${pct(aoAno(media))} ao ano`;
   if (!bruta) { caixa.innerHTML = `<div class="total-geral"><h2>Média em ${mesPor(quando)}</h2><p class="valor-total">${pct(media)} ao mês</p><p>São ${emAno}. Escreva a taxa do contrato para comparar.</p></div>${fonte}`; return barra(`${pct(media)} ao mês`, "Média do mês"); }
   const contrato = campo("por").value === "ano" ? aoMes(bruta) : bruta, x = contrato / media, maior = Math.max(contrato, media), grande = x <= 0.995 ? "Abaixo da média" : x < 1.005 ? "Igual à média" : `${vez(x)} a média`;
+  const casosAbertos = $("casosJuros")?.open, regraAberta = $("regraJuros")?.open;
   caixa.innerHTML = `<div class="total-geral"><h2>Os juros do contrato${x < 1.005 ? " estão" : " são"}</h2><p class="valor-total">${x < 1.005 ? grande.toLowerCase() : grande}</p>
     <ul class="compara">${[["Contrato", contrato], [`Média em ${mesPor(quando)}`, media]].map(([n, v]) => `<li><span>${n}</span><b>${pct(v)} ao mês</b><i aria-hidden="true" style="width:${(100 * v) / maior}%"></i></li>`).join("")}</ul>
     <p class="nota">Por ano, ${pct(aoAno(contrato))} no contrato e ${pct(aoAno(media))} na média.</p></div>
-    ${bruta > 40 && campo("por").value === "mes" ? '<p class="aviso">Essa taxa ao mês é muito alta. Confira se não é a taxa ao ano.</p>' : ""}${serie === INSS ? quadroInss() : quadroCasos(x) + quadroRegra(serie, x)}${quadroReais(contrato, media)}${fonte}`;
+    ${bruta > 40 && campo("por").value === "mes" ? '<p class="aviso">Essa taxa ao mês é muito alta. Confira se não é a taxa ao ano.</p>' : ""}${quadroReais(contrato, media)}
+    ${serie === INSS ? quadroInss() : `
+      <details class="ajuste" id="casosJuros"${casosAbertos ? " open" : ""}><summary>Decisões semelhantes no TJSC</summary>${quadroCasos(x)}</details>
+      <details class="ajuste" id="regraJuros"${regraAberta ? " open" : ""}><summary>Por que a média sozinha não decide?</summary>${quadroRegra(serie, x)}</details>`}
+    ${fonte}`;
   if ($("camara")) $("camara").onchange = (e) => { camara = e.target.value; refazer(); $("camara").focus(); }; if ($("maisCasos")) $("maisCasos").onclick = () => { mostrar += 5; refazer(); };
   barra(grande, "Juros do contrato");
 }

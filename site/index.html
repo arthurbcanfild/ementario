@@ -7,7 +7,7 @@
 <meta name="description" content="Pesquise acórdãos dos últimos 5 anos, veja quantos negaram ou aceitaram o recurso e abra a decisão no site oficial do tribunal. Grátis e sem login.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/newsreader-medio.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="cor.js"></script>
 <link rel="stylesheet" href="estilo.css">
@@ -29,16 +29,25 @@
 <link rel="modulepreload" href="peca.js">
 <link rel="modulepreload" href="minuta.js">
 </head>
-<body>
+<body class="pesquisa">
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio" aria-current="page"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculadora.html"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
-  <div class="capa"><div class="largura">
-    <h1>O que os tribunais decidiram sobre isso?</h1>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio" aria-current="page"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculos.html">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="capa"><div class="largura abertura">
+    <h1>Pesquisa de<br> <em>jurisprudência</em></h1>
     <form id="busca" role="search" action="./">
-      <div class="caixa"><input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Assunto ou número do processo" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" placeholder="Assunto ou processo"><button aria-label="Buscar"><span>Buscar</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.200"/></svg></button><div id="sugestoes" class="sugestoes" role="listbox" aria-label="Sugestões" hidden></div></div>
-      <details class="escolha" id="onde" hidden><summary><span class="so-leitor">Onde pesquisar: </span><span id="ondeTexto"></span></summary><div class="escolha-caixa"><b>Onde pesquisar</b><div id="tribunais" role="group" aria-label="Tribunais"></div><button class="botao cheio" type="button" id="ondePronto">Pronto</button></div></details>
+      <div class="caixa">
+        <svg class="lupa" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Assunto ou número do processo" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" placeholder="Assunto ou processo"><button aria-label="Buscar"><span>Buscar</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.200"/></svg></button><div id="sugestoes" class="sugestoes" role="listbox" aria-label="Sugestões" hidden></div></div>
+      <div class="opcoes-busca">
+        <details class="escolha" id="onde" hidden><summary>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5H2Zm3 3v6m4.7-6v6m4.6-6v6m4.7-6v6M3 20h18"/></svg>
+          <span class="so-leitor">Onde pesquisar: </span><span id="ondeTexto"></span></summary><div class="escolha-caixa"><b>Onde pesquisar</b><div id="tribunais" role="group" aria-label="Tribunais"></div><button class="botao cheio" type="button" id="ondePronto">Pronto</button></div></details>
+        <button class="abrir-trecho" id="abrirTrecho" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="1.5"/><path d="M8 4.5H5.5A1.5 1.5 0 0 0 4 6v14a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 20V6a1.5 1.5 0 0 0-1.5-1.5H16M8 12h8m-8 4h5"/></svg>
+          Colar minuta
+        </button>
+      </div>
     </form>
-    <button class="abrir-trecho" id="abrirTrecho" type="button">Colar minha minuta</button>
   </div></div>
 </header>
 <main class="largura">

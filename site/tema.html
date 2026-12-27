@@ -25,10 +25,10 @@
 </head>
 <body>
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html" aria-current="page">Temas</a><a href="calculadora.html"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
-  <div class="capa"><div class="largura">
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html" aria-current="page">Temas</a><a href="calculos.html">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="capa cabeca-tema"><div class="largura">
     <a class="voltar" href="entendimentos.html" id="area" hidden>Voltar aos temas</a>
-    <h1 class="tema" id="titulo"></h1><p id="assuntos"></p>
+    <h1 class="tema" id="titulo"></h1><details class="assuntos-tema"><summary>Assuntos deste tema</summary><p id="assuntos"></p></details>
     <button class="botao leve compartilhar" type="button" id="compartilhar" hidden>Compartilhar</button>
   </div></div>
 </header>
@@ -55,6 +55,7 @@
     <section id="tribunais" hidden></section>
     <section id="lados" hidden></section>
     <section id="acordaos"><h2>Acórdãos</h2>
+      <a class="filtros-ativos" href="#numeros" id="reverFiltros" hidden>Revisar filtros nos números</a>
       <div class="acoes"><div class="ordem" id="ordem" role="group" aria-label="Ordem da lista"></div><a class="botao" id="naPesquisa" href="./">Ver na pesquisa</a></div>
       <p class="nota" id="notaLista"></p>
       <ol class="lista" id="lista"></ol><button class="botao" id="mais" type="button" hidden>Mostrar mais</button>
