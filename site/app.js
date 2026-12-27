@@ -286,8 +286,10 @@ window.addEventListener("popstate", (e) => {
   const ts = cobertura.tribunais, total = ts.reduce((s, t) => s + t.n, 0);
   desenharTribunais(); $("onde").hidden = ts.length < 2;
   let area = ""; const NO_INICIO = 8;
+  const CONTAS = [["calculadora.html", "Processo civil", "Quanto falta pagar da sentença"], ["pensao.html", "Família e sucessões", "Pensão atrasada"], ["juros.html", "Bancário", "Juros do contrato e a média"], ["dano-moral.html", "Civil", "Quanto o TJSC fixa de dano moral"]];
   const desenharAreas = () => { const l = temas.filter((t) => t.area === area);
     $("inicio").innerHTML = `<a class="chamada-ia" href="ia.html"><b>Pergunte pela sua IA</b><span>Conte o caso ao Claude ou ao ChatGPT e receba decisões reais.</span></a><p class="em-andamento"><b>Projeto em andamento.</b> O foco hoje é o TJSC, o TRF4 (por enquanto, 2023, 2025 e 2026) e os tribunais superiores, STJ e STF. Os outros tribunais serão adicionados com o tempo. <a href="cobertura.html">Ver o que já está na base</a></p>` + (temas.length ? `<h2 class="secao">Temas prontos</h2><p class="abre">Escolha a área.</p>${gradeAreas(temas, area)}${area ? `<h3 class="secao" id="daArea">${esc(area)}</h3>${listaTemas(l.slice(0, NO_INICIO))}${l.length > NO_INICIO ? `<p><a class="ver-area" href="entendimentos.html?area=${encodeURIComponent(area)}">Ver os ${l.length} temas</a></p>` : ""}` : ""}<p><a class="ver-area" href="a-decidir.html">O que o STJ e o STF ainda vão decidir</a></p>` : "") +
+      `<h2 class="secao">Contas e valores</h2><div class="areas contas-inicio">${CONTAS.map(([u, a, n]) => `<a href="${u}" data-area="${a}">${n}</a>`).join("")}</div>` +
       `<p class="nota da-base">${num(total)} acórdãos, atualizados em ${dataBr(ts.map((t) => t.atualizado).sort().at(-1))}. <a href="sobre.html">Dicas de pesquisa</a></p>`; };
   desenharAreas();
   $("inicio").addEventListener("click", (e) => { const a = e.target.closest("button[data-area]")?.dataset.area; if (!a) return;

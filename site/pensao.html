@@ -24,7 +24,7 @@
 <header class="topo">
   <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculadora.html" aria-current="page"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
   <div class="capa"><div class="largura">
-    <nav class="contas" aria-label="Calculadoras"><a href="calculadora.html">Sentença</a><a href="pensao.html" aria-current="page">Pensão</a><a href="juros.html">Juros do contrato</a><a href="dano-moral.html">Dano moral</a></nav>
+    <nav class="contas" aria-label="Calculadoras"><a href="calculadora.html">Sentença</a><a href="pensao.html" aria-current="page">Pensão</a><a href="juros.html">Juros</a><a href="dano-moral.html">Dano moral</a></nav>
     <h1>Quanto há de pensão atrasada?</h1>
     <p>A conta sai com correção e juros, separada entre a cobrança com prisão e a penhora. Nada é enviado.</p>
   </div></div>
@@ -40,8 +40,8 @@
     <div id="lista"></div></section>
   <section><h2>Pagou alguma parte depois?</h2><p class="nota">Pagamento feito com atraso, desconto em folha ou depósito no processo.</p><div id="pagamentos"></div><button class="botao texto" type="button" id="maisPagamento">Descontar um pagamento</button></section>
   <section><h2>A cobrança</h2>
-    <div class="campos"><label><span>Pedido feito na Justiça em</span><input type="date" name="pedido"><small>Se ainda não foi feito, deixe em branco.</small></label><label><span>Calcular até</span><input type="date" name="data"></label></div>
-    <label class="confere"><input type="checkbox" name="multa"><span>Na penhora, passou o prazo de 15 dias: somar a multa de 10% e os honorários de 10% (art. 523 do CPC)</span></label>
+    <div class="campos"><label><span>Data do pedido</span><input type="date" name="pedido"><small>Na Justiça. Se ainda não foi feito, deixe em branco.</small></label><label><span>Calcular até</span><input type="date" name="data"></label></div>
+    <label class="confere no-alto"><input type="checkbox" name="multa"><span>Na penhora, passou o prazo de 15 dias: somar a multa de 10% e os honorários de 10% (art. 523 do CPC)</span></label>
   </section>
   <section id="regra"><h2>Correção e juros</h2>
     <div class="regras" role="radiogroup" aria-label="Regra de correção e juros">
