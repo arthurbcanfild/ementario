@@ -1,9 +1,9 @@
 // Calculadora de cumprimento de sentença: liga o formulário à conta. O rascunho fica só nesta aba e some quando ela fecha.
-import { calcular, dataValida } from "./nucleo/calculo.js";
+import { calcular, dataValida, somarMeses } from "./nucleo/calculo.js";
 import { lerSentenca, lerValor } from "./leitura.js";
 import { reais, numero, solto, br, hoje, NOMES, explicar, passo, notaIndices } from "./textos_calculo.js";
 import "./guardados.js";
-import { resumirAjustes, permitirRestaurarRegra } from "./ajustes.js";
+import { resumirAjustes, permitirRestaurarRegra, excedeParcelas } from "./ajustes.js";
 
 const $ = (id) => document.getElementById(id), conta = $("conta"), campo = (n) => conta.elements[n];
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -74,6 +74,10 @@ function refazer() {
   const { faltam, pedido: p } = pedidoAtual(), caixa = $("resultado"); ultima = null;
   const lista = faltam.length ? `<div class="aviso"><p>Falta informar ${faltam.join("; ")}.</p></div>` : "";
   if (!p.verbas.length || !dataValida(p.data)) { caixa.innerHTML = lista || `<div class="vazio"><h2>Resultado</h2><p>Preencha o valor e as datas. O total será atualizado automaticamente.</p></div>`; return barra(); }
+  if (p.verbas.some(v => excedeParcelas(v.correcao, v.ate, 600, somarMeses))) {
+    caixa.innerHTML = '<div class="aviso"><h2>Período muito longo</h2><p>Escolha até 600 parcelas por verba para incluir todo o período no cálculo.</p></div>';
+    return barra();
+  }
   const r = calcular(p, indices); ultima = { p, r };
   const linhas = r.linhas.map((l) => `<tr><th scope="row">${esc(nomeDaLinha(l, p))}${l.parcelas.length > 1 ? `<small>${l.parcelas.length} parcelas</small>` : ""}</th><td class="n">${numero(l.corrigido)}</td><td class="n">${numero(l.acrescimo)}</td><td class="n"><b>${numero(l.total)}</b></td></tr>`).join("");
   const extra = (nome, v, sinal = "") => `<tr class="extra"><th scope="row" colspan="3">${nome}</th><td class="n"><b>${sinal}${numero(v)}</b></td></tr>`;

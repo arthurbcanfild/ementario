@@ -4,11 +4,22 @@ import { numeroDoProcesso } from "./nucleo/busca.js";
 const termos = s => [...new Set(semAcento(String(s ?? "")).split(/[^a-z0-9]+/).filter(p=>p.length>2 && !VAZIAS.has(p)).map(radical))];
 const normal = s => semAcento(String(s ?? "")).replace(/[^a-z0-9]+/g," ").trim();
 const algum = (p, a, prefixo) => a.some(x => x===p || (prefixo && p.length>=3 && x.startsWith(p)));
+// Os temas de um catálogo são imutáveis. Evita tokenizar tudo a cada tecla.
+const cache = new WeakMap();
+function preparar(t) {
+  if (!cache.has(t)) {
+    const titulo=termos(t.titulo), base=termos(t.pesquisa);
+    const extras=termos([t.pergunta,t.busca,...(t.assuntos ?? [])].join(" "));
+    cache.set(t,{t,titulo,base,extras,todos:[...titulo,...base,...extras]});
+  }
+  return cache.get(t);
+}
 export function ranquearTemas(texto, temas, prefixo = false) {
+  if (texto.length > 500) return [];
   const q=termos(texto);
   if (!q.length || numeroDoProcesso(texto) || /["|]/.test(texto) || /(?:^|\s)-\S/.test(texto) || /\b(?:OU|E|NÃO)\b/.test(texto)) return [];
-  const dados=temas.map(t=>({t,titulo:termos(t.titulo),base:termos(t.pesquisa),extras:termos([t.pergunta,t.busca,...(t.assuntos ?? [])].join(" "))}));
-  const pesos=q.map(p=>Math.log(1+dados.length/(1+dados.filter(x=>algum(p,[...x.titulo,...x.base,...x.extras],prefixo)).length)));
+  const dados=temas.map(preparar);
+  const pesos=q.map(p=>Math.log(1+dados.length/(1+dados.filter(x=>algum(p,x.todos,prefixo)).length)));
   const soma=pesos.reduce((s,x)=>s+x,0);
   return dados.map(x=>{
     let n=0, fortes=0, pontos=0;

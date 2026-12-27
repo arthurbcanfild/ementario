@@ -40,7 +40,7 @@ export function retratoPesquisa(e, total, escopo = [], data = new Date()) {
 }
 export function enderecoPesquisa(p) {
   const u = new URLSearchParams(); u.set("q",p.q);
-  for (const t of p.t ?? []) u.append("t",t);
+  for (const t of p.t?.length ? p.t : p.escopo ?? []) u.append("t",t);
   for (const k of CAMPOS_FILTRO) for (const v of [p.filtros?.[k]].flat()) if (v) u.append(k,v);
   if (p.ordem === "recentes") u.set("ordem","recentes");
   return "./?" + u;

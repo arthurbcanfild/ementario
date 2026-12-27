@@ -11,6 +11,8 @@ const TERMOS = [...new Set(GRUPOS.flat().map((x) => x.trim()).filter((x) => x.in
 const casa = (escritas, alvo) => escritas.length > 0 && escritas.every((x) => alvo.some((y) => y.startsWith(x)));
 
 export function sugerir(texto, temas) {
+  // O formulário encaminha textos longos ao leitor de minutas.
+  if (texto.length > 160) return { temas: [], termos: [] };
   const ps = palavras(texto).filter((x) => !VAZIAS.has(x)); if (ps.join("").length < 3) return { temas: [], termos: [] };
   const ranqueados=ranquearTemas(texto, temas, true).map(x=>x.tema);
   const outros=temas.filter(t=>!ranqueados.includes(t) && casa(ps,palavras(`${t.titulo} ${t.pergunta} ${t.pesquisa ?? ""} ${t.area} ${t.busca ?? ""}`)));

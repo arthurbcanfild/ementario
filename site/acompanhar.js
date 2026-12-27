@@ -2,7 +2,9 @@
 // Cada um guarda as marcas dos acórdãos recentes que já estavam na base (`antes`) e as da última conferência (`agora`): novo é o que só está na segunda.
 import { marcaDoDia } from "./nucleo/busca.js";
 const CHAVE = "ementario.acompanho", MAXIMO = 10, MARCAS = 2000, DIAS = 180;
-export function lerAcompanhados() { try { const l = JSON.parse(localStorage.getItem(CHAVE)); return Array.isArray(l) ? l.filter((a) => a?.q && a.id && Array.isArray(a.antes) && Array.isArray(a.agora)) : []; } catch { return []; } }
+export function lerAcompanhados() { try { const l = JSON.parse(localStorage.getItem(CHAVE)); return Array.isArray(l) ? l.filter(a => typeof a?.q === "string" && a.q && a.id &&
+    Array.isArray(a.t) && Array.isArray(a.onde) && a.filtros && typeof a.filtros === "object" &&
+    Array.isArray(a.antes) && Array.isArray(a.agora)) : []; } catch { return []; } }
 function gravar(l) { try { localStorage.setItem(CHAVE, JSON.stringify(l)); return true; } catch { return false; } }
 // a mesma pesquisa: texto, tribunais e filtros. A ordem da lista não conta
 export const idDaPesquisa = ({ q, t = [], filtros = {} }) => JSON.stringify([q.trim().toLowerCase(), [...t].sort(), Object.keys(filtros).sort().map((k) => [k, [filtros[k]].flat().sort()])]);

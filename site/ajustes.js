@@ -1,3 +1,11 @@
+// A primeira parcela está no próprio mês inicial. A próxima além do limite
+// não pode desaparecer silenciosamente do total ou da memória de cálculo.
+export function excedeParcelas(de, ate, limite, somarMeses) {
+  if (!de || !ate) return false;
+  if (de.length === 7) return ate >= somarMeses(de + "-01", limite).slice(0, 7);
+  return ate >= somarMeses(de, limite);
+}
+
 // Mostra no título de cada grupo o que continua selecionado com os campos recolhidos.
 export function resumirAjustes(form, estado) {
   const campos = form.elements;
@@ -6,8 +14,8 @@ export function resumirAjustes(form, estado) {
     if (legenda) legenda.textContent = texto;
   };
   const tipo = campos.tipo.value;
-  const indice = campos.indice.selectedOptions[0].textContent;
-  const regra = form.querySelector('input[name="tipo"]:checked + span b').textContent;
+  const indice = campos.indice.selectedOptions[0]?.textContent ?? "";
+  const regra = form.querySelector('input[name="tipo"]:checked + span b')?.textContent ?? "";
   const taxa = campos.taxa.value.trim() || "0";
   const detalhe = tipo === "stj" ? "" : ` · ${indice}, ${taxa}% ao mês`;
   mostrar("regra", regra + detalhe);
