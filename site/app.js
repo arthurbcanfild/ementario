@@ -6,7 +6,8 @@ import { $, recado, barraPlacar, faixa, legendaResumo, aceitosEm, graficoAnos, i
 import { ligarSugestoes, temaDaPesquisa, tesesDaPesquisa, corrigir, palavrasConhecidas, assuntoDeTrabalho } from "./sugestoes.js";
 import { ligarTrecho, ehTrecho } from "./colar.js";
 import { ligarMinuta } from "./minuta.js";
-import { CAMPOS, nomeDe, htmlFiltros, lerFiltros } from "./filtros.js";
+import { CAMPOS, nomeDe, htmlFiltros, lerFiltros, ligarBuscaFiltros } from "./filtros.js";
+import { calcularComparacaoCamaras, htmlComparacaoCamaras } from "./camaras.js";
 import { ligarComparacao } from "./comparacao-acordaos.js";
 import { ligarLeitor } from "./leitor-acordao.js";
 import { ligarGuia } from "./guia.js";
@@ -119,14 +120,30 @@ $("aviso").addEventListener("click", (e) => {
 });
 
 // Uma faixa e uma frase; o gráfico, a legenda que filtra e as explicações abrem ao toque.
+function tribunalUnico(r) {
+  if (estado.filtros.tribunal?.length === 1) return estado.filtros.tribunal[0];
+  const comDados = Object.entries(r.facetas.tribunal ?? {}).filter(([, n]) => n > 0).map(([s]) => s);
+  return comDados.length === 1 ? comDados[0] : "";
+}
+let camarasModo = "orgao", camarasCache = new Map();
 function desenharPlacar(r) {
   const avisos = cobertura.tribunais.filter((t) => t.aviso && r.facetas.tribunal[t.sigla]).map((t) => `${t.sigla}: ${t.aviso}`);
   const nomes = r.consulta.grupos.filter((g) => g.sinonimos?.length > 1).flatMap((g) => g.sinonimos.filter((s) => s.toLowerCase() !== g.rotulo.toLowerCase()).slice(0, 4)).slice(0, 7);
   const todos = r.facetas.resultado, soma = Object.values(todos).reduce((s, x) => s + x, 0), ano = anoEscolhido(); // a legenda conta todos os resultados, mesmo com um escolhido
+  const unico = tribunalUnico(r);
+  camarasCache = new Map();
+  const blocoCamaras = unico ? `<details class="placar-camaras" data-camaras data-tribunal="${esc(unico)}"><summary>Comparar câmaras e relatores (${esc(unico)})</summary>
+    <div class="camaras-controle" role="group" aria-label="Agrupar comparação">
+      <button type="button" class="botao leve" data-camara-por="orgao" aria-pressed="${camarasModo === "orgao"}">Por câmara ou turma</button>
+      <button type="button" class="botao leve" data-camara-por="relator" aria-pressed="${camarasModo === "relator"}">Por relator</button>
+    </div>
+    <div data-camaras-corpo><p class="nota">Abra para calcular a comparação…</p></div>
+  </details>` : "";
   $("placar").innerHTML = `<summary>${faixa(todos)}${estado.filtros.resultado?.length ? '<span class="escopo-placar">Sem o filtro de resultado</span>' : ""}<span class="diz">${legendaResumo(todos)}<span class="ver">Ver os números</span></span></summary>
     <p class="nota">${aceitosEm(todos)}</p>
     <div class="painel"><div class="grafico"></div>${barraPlacar(todos, soma, { filtrar: Object.keys(todos).length > 1, escolhidos: estado.filtros.resultado })}</div>
     <p class="nota">${Object.keys(todos).length > 1 ? "Toque em um resultado ou ano para filtrar. " : ""}${NOTA_PLACAR}</p>
+    ${blocoCamaras}
     <details><summary>Entenda estes números</summary><div class="rolagem"></div>
       <p class="nota">“Não conheceu” quer dizer que o recurso nem chegou a ser analisado.</p>
       ${nomes.length ? `<p class="nota">Também procuramos: ${nomes.map(esc).join(", ")}. Para buscar só o que você escreveu, use aspas.</p>` : ""}${avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}</details>`;
@@ -134,7 +151,25 @@ function desenharPlacar(r) {
   pintarGrafico = () => graficoAnos($("placar").querySelector(".grafico"), $("placar").querySelector(".rolagem"), ano ? r.todosAnos : r.anos, { ano, aoEscolher: Object.keys(r.todosAnos).length > 1 && escolherAno });
   if ($("placar").open) pintarGrafico();
 }
-let pintarGrafico = () => {}; $("placar").addEventListener("toggle", (e) => { if (e.target === $("placar") && e.target.open) pintarGrafico(); }); // fechado, o gráfico não tem largura para medir
+async function carregarCamaras(box, por = camarasModo) {
+  const tribunal = box.dataset.tribunal, corpo = box.querySelector("[data-camaras-corpo]");
+  if (!tribunal || !corpo) return;
+  camarasModo = por;
+  for (const b of box.querySelectorAll("[data-camara-por]")) b.setAttribute("aria-pressed", b.dataset.camaraPor === por);
+  const chave = `${tribunal}:${por}`, n = vez;
+  if (!camarasCache.has(chave)) {
+    corpo.innerHTML = '<p class="nota">Calculando comparação…</p>';
+    try { camarasCache.set(chave, await calcularComparacaoCamaras(buscador, estado, tribunal, por)); }
+    catch { if (n === vez) corpo.innerHTML = '<p class="nota">Não foi possível calcular agora. Tente novamente.</p>'; return; }
+  }
+  if (n !== vez || !box.isConnected) return;
+  const dados = camarasCache.get(chave);
+  corpo.innerHTML = htmlComparacaoCamaras(dados.linhas, { por, tribunal, ativos: estado.filtros[por] ?? [] });
+}
+let pintarGrafico = () => {}; $("placar").addEventListener("toggle", (e) => {
+  if (e.target === $("placar") && e.target.open) pintarGrafico();
+  if (e.target.matches?.("[data-camaras]") && e.target.open) carregarCamaras(e.target);
+}, true); // fechado, o gráfico não tem largura para medir
 // Um ano inteiro escolhido no gráfico vira o filtro de data de 1º de janeiro a 31 de dezembro.
 function anoEscolhido() { const { de, ate } = estado.filtros, a = de?.slice(0, 4); return de === `${a}-01-01` && ate === `${a}-12-31` ? a : ""; }
 function escolherAno(a) { const { de, ate, ...f } = estado.filtros; estado.filtros = a ? { ...f, de: `${a}-01-01`, ate: `${a}-12-31` } : f; pesquisar(); }
@@ -153,7 +188,21 @@ function desenharTema(r, n) {
   };
   caixa([]); return () => r.total && teses().then((l) => { const achou = tesesDaPesquisa(r.consulta.grupos, l); if (n === vez && achou.length) caixa(achou); }).catch(() => {}); // sem a lista de teses, fica só o tema
 }
-$("placar").addEventListener("click", (e) => { const b = e.target.closest("[data-resultado]"); if (!b) return;
+$("placar").addEventListener("click", (e) => {
+  const modo = e.target.closest("[data-camara-por]");
+  if (modo) { const box = modo.closest("[data-camaras]"); if (box) carregarCamaras(box, modo.dataset.camaraPor); return; }
+  const item = e.target.closest("[data-camara-campo]");
+  if (item) {
+    const campo = item.dataset.camaraCampo;
+    let nomes = []; try { nomes = JSON.parse(item.dataset.camaraNomes); } catch {}
+    if (!nomes.length) return;
+    const atuais = estado.filtros[campo] ?? [], ja = nomes.some((x) => atuais.includes(x));
+    const { [campo]: _, ...resto } = estado.filtros;
+    estado.filtros = ja ? resto : { ...resto, [campo]: nomes };
+    pesquisar().then(() => $("total").focus({ preventScroll: true }));
+    return;
+  }
+  const b = e.target.closest("[data-resultado]"); if (!b) return;
   const { resultado = [], ...f } = estado.filtros, k = b.dataset.resultado, novo = resultado.includes(k) ? resultado.filter((x) => x !== k) : [...resultado, k];
   estado.filtros = novo.length ? { ...f, resultado: novo } : f; pesquisar().then(() => $("placar").querySelector(`[data-resultado="${k}"]`)?.focus({ preventScroll: true }));
 });
@@ -252,6 +301,16 @@ function limparFiltros(modal = false) {
 }
 $("limpar").onclick = () => limparFiltros(true);
 $("limparLaterais").onclick = () => limparFiltros();
+ligarBuscaFiltros($("corpoFiltrosLaterais"));
+ligarBuscaFiltros($("corpoFiltros"));
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (document.querySelector("dialog[open]")) return;
+  if (e.target?.closest?.("input, textarea, select, [contenteditable]")) return;
+  e.preventDefault();
+  $("q").focus();
+  $("q").select();
+});
 for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-fechar]")) d.close(); });
 
 // ---------- IA da própria pessoa
@@ -309,13 +368,18 @@ window.addEventListener("storage", desenharAcompanhados); // mudou em outra aba
 // ---------- início
 function irPara(q) { fecharSugestoes(); $("q").blur(); if (q !== estado.q) estado.filtros = {}; estado.q = q; pesquisar(); }
 // A minuta tem um lugar no histórico, sem nada escrito no endereço: o botão Voltar do celular funciona.
-const minuta = ligarMinuta({ buscar: (q) => buscador.buscar(q, { tribunais: estado.t }), pesquisar: (q) => { irPara(q); scrollTo(0, 0); }, aoSair: () => { minuta.esquecer(); estado = { q: "", t: estado.t, filtros: {}, ordem: "relevancia" }; pesquisar(); scrollTo(0, 0); } });
+const minuta = ligarMinuta({ buscar: (q) => buscador.buscar(q, { tribunais: estado.t }), buscador, cobertura: () => cobertura, tribunaisSelecionados: () => estado.t, pesquisar: (q) => { irPara(q); scrollTo(0, 0); }, aoSair: () => { minuta.esquecer(); estado = { q: "", t: estado.t, filtros: {}, ordem: "relevancia" }; pesquisar(); scrollTo(0, 0); } });
 function verMinuta(texto, topicos) {
   estado = { q: "", t: estado.t, filtros: {}, ordem: "relevancia" }; vez++; naTela = "";
   if (!history.state?.minuta) history.pushState({ minuta: true }, "", location.pathname);
   pesquisar(false); $("inicio").hidden = $("acompanhados").hidden = $("recentes").hidden = true; document.body.classList.add("com-busca"); minuta.abrir(texto, topicos); atualizarGuia(false); scrollTo(0, 0);
 }
-const abrirTrecho = ligarTrecho({ temas: () => temas, verMinuta, pesquisar: (q) => irPara(q),
+function verCitacoes(texto, citados) {
+  estado = { q: "", t: estado.t, filtros: {}, ordem: "relevancia" }; vez++; naTela = "";
+  if (!history.state?.minuta) history.pushState({ minuta: true }, "", location.pathname);
+  pesquisar(false); $("inicio").hidden = $("acompanhados").hidden = $("recentes").hidden = true; document.body.classList.add("com-busca"); minuta.abrirCitacoes(texto, citados); atualizarGuia(false); scrollTo(0, 0);
+}
+const abrirTrecho = ligarTrecho({ temas: () => temas, verMinuta, verCitacoes, siglas: () => (cobertura?.tribunais ?? []).map((t) => t.sigla), pesquisar: (q) => irPara(q),
   carregar: assuntos,
   contar: (q) => buscador.buscar(q, { tribunais: estado.t }).then((r) => r.total) });
 $("busca").addEventListener("submit", (e) => {

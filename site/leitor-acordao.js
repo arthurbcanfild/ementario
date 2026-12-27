@@ -33,6 +33,21 @@ export function ligarLeitor(documentos, marcasDe) {
   corpo.addEventListener("click", e => {
     const b = e.target.closest("button[data-a]"); if (b) atosDoAcordao(b, i => documentos()[i], marcasDe);
   });
+  janela.addEventListener("keydown", (e) => {
+    if (!janela.open || e.ctrlKey || e.metaKey || e.altKey) return;
+    const alvo = e.target;
+    if (alvo?.closest?.("input, textarea, select, [contenteditable]")) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); navegar(-1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); navegar(1); }
+    else if (e.key === "g" || e.key === "G") {
+      const b = corpo.querySelector('button[data-a="guardar"]');
+      if (b) { e.preventDefault(); b.click(); }
+    } else if (e.key === "c" || e.key === "C") {
+      if (globalThis.getSelection?.()?.toString()) return;
+      const b = corpo.querySelector('button[data-a="citar"]');
+      if (b) { e.preventDefault(); b.click(); }
+    }
+  });
   janela.addEventListener("close", () => {
     if (origem?.isConnected) { origem.setAttribute("aria-expanded", "false"); origem.focus({ preventScroll: true }); }
     origem = null; indice = -1; corpo.replaceChildren(); $("recadoLeitor").hidden = true;

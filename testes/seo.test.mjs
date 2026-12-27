@@ -31,7 +31,7 @@ test("SEO: metadados próprios, dados estruturados seguros e trilha da página",
 test("SEO: página inicial já contém as mesmas ferramentas, links e números que o JS", () => {
   const h = htmlInicio([tema],[{n:7,atualizado:"2026-12-26"}]);
   assert.match(h,/Temas por área/); assert.match(h,/7 acórdãos/); assert.match(h,/26\/12\/2026/);
-  for (const f of ["entendimentos.html","calculadora.html","pensao.html","juros.html","dano-moral.html","a-decidir.html","ia.html","cobertura.html"]) assert.ok(h.includes('href="'+f+'"'),f);
+  for (const f of ["entendimentos.html","calculadora.html","pensao.html","juros.html","dano-moral.html","prazos.html","execucao-penal.html","a-decidir.html","ia.html","cobertura.html"]) assert.ok(h.includes('href="'+f+'"'),f);
 });
 test("SEO: publicação rápida gera todas as páginas, sitemap e canônicas coerentes", () => {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(),"seo-"));

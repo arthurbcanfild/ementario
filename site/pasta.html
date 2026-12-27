@@ -21,6 +21,7 @@
 <link rel="modulepreload" href="nucleo/quem.js">
 <link rel="modulepreload" href="nucleo/texto.js">
 <link rel="modulepreload" href="relatorio.js">
+<link rel="modulepreload" href="backup.js">
 </head>
 <body>
 <header class="topo">
@@ -35,6 +36,7 @@
   <section class="painel-ui painel-colecoes" aria-label="Cadernos de pesquisa">
     <div class="colecao-cabeca"><label for="colecaoFiltro">Cadernos de pesquisa</label><button class="botao" id="novaColecao" type="button">+ Novo caderno</button></div>
     <div class="colecao-filtro"><select id="colecaoFiltro" aria-label="Mostrar caderno"></select><div class="comparacao-acoes" id="gerirColecao" hidden><button class="botao texto" id="renomearColecao" type="button">Renomear</button><button class="botao texto" id="excluirColecao" type="button">Excluir caderno</button></div></div>
+    <div class="backup-acoes"><button class="botao leve" id="exportarBackup" type="button">Exportar cópia (.json)</button><label class="botao leve importar-backup"><input type="file" id="importarBackup" accept="application/json,.json" class="so-leitor">Importar cópia</label><span class="nota">Leve seus cadernos para outro aparelho sem perder nada.</span></div>
   </section>
   <section id="painelCaderno" class="painel-ui painel-caderno" hidden>
     <div class="linha-total"><h2 id="nomeCaderno"></h2><button class="botao cheio" type="button" id="relatorioCaderno" aria-haspopup="dialog">Gerar relatório</button></div>

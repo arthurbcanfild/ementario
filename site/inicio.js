@@ -7,7 +7,9 @@ export function htmlInicio(temas, ts) {
     ["calculadora.html", "Saldo da sentença"],
     ["pensao.html", "Pensão atrasada"],
     ["juros.html", "Juros do contrato e a média"],
-    ["dano-moral.html", "Dano moral no TJSC"]
+    ["dano-moral.html", "Dano moral no TJSC"],
+    ["prazos.html", "Prazos processuais"],
+    ["execucao-penal.html", "Execução penal e prescrição"]
   ];
   const areas = [
     ["Civil", '<path d="M4 8h24M16 4v22M9 28h14M7 8 2 20h10L7 8Zm18 0-5 12h10L25 8ZM2 20q5 7 10 0m8 0q5 7 10 0"/>'],
@@ -34,7 +36,7 @@ export function htmlInicio(temas, ts) {
         ${contas.map(([url, nome]) => `<a href="${url}">${nome}</a>`).join("")}
       </details>
       <a href="a-decidir.html">Julgamentos pendentes</a>
-      <a href="ia.html">Pesquisar com Claude ou ChatGPT</a>
+      <a href="ia.html">Pesquisar com Claude, ChatGPT ou Antigravity</a>
     </div>
   </section>
   <p class="nota da-base"><a href="cobertura.html">${num(total)} acórdãos</a> · Base atualizada em ${dataBr(ts.map((t) => t.atualizado).sort().at(-1))}</p>`;

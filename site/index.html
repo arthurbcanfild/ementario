@@ -37,6 +37,8 @@
 <link rel="modulepreload" href="comparacao-acordaos.js">
 <link rel="modulepreload" href="pesquisa-inteligente.js">
 <link rel="modulepreload" href="colecoes.js">
+<link rel="modulepreload" href="camaras.js">
+<link rel="modulepreload" href="conferir-citacoes.js">
 </head>
 <body class="pesquisa">
 <header class="topo">
@@ -137,12 +139,16 @@
 <dialog id="folhaTrecho" aria-label="Pesquisar pela minuta ou por um trecho"><div class="folha">
   <header><h2>Pesquisar pela minuta</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
   <div class="corpo">
-    <label class="rotulo" for="trecho">Cole a minuta inteira ou só um parágrafo</label>
+    <div class="minuta-arquivo">
+      <label class="botao leve escolher-arquivo"><input type="file" id="arquivoTrecho" accept=".pdf,.docx,.txt,image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="so-leitor">Importar PDF, Word (.docx) ou imagem</label>
+      <div id="lendoTrecho" role="status" hidden><p id="lendoTrechoTexto"></p><progress id="lendoTrechoQuanto" max="1" value="0"></progress></div>
+    </div>
+    <label class="rotulo" for="trecho">Ou cole a minuta inteira ou só um parágrafo</label>
     <textarea id="trecho" class="campo" rows="6" autocomplete="off" spellcheck="false" aria-describedby="privado"></textarea>
-    <p class="nota" id="privado">O texto não sai do seu aparelho: nada é enviado nem guardado.</p>
+    <p class="nota" id="privado">O texto e o arquivo não saem do seu aparelho: nada é enviado nem guardado.</p>
     <div id="achadosTrecho" aria-live="polite"></div>
   </div>
-  <footer><button class="botao cheio" type="button" id="verTrecho" disabled>Escolha um assunto</button></footer>
+  <footer><button class="botao leve" type="button" id="conferirTrecho" hidden>Conferir julgados citados</button><button class="botao cheio" type="button" id="verTrecho" disabled>Escolha um assunto</button></footer>
 </div></dialog>
 <div class="recado" id="recado" role="status" hidden></div>
 <footer class="pe"><div class="largura">

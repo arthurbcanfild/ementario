@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pergunte pela sua IA | Ementário</title>
-<meta name="description" content="Ligue o Ementário ao Claude ou ao ChatGPT, conte o caso e receba o entendimento dos tribunais, com decisões reais e link oficial. Gratuito.">
+<meta name="description" content="Ligue o Ementário ao Claude, ChatGPT, Antigravity ou Gemini CLI, conte o caso e receba o entendimento dos tribunais, com decisões reais e link oficial. Gratuito.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
@@ -74,13 +74,20 @@
     </ol>
     <p>A OpenAI só garante isso nos planos Business, Enterprise e Edu. Se a opção não aparecer, use o caminho do Gemini, logo abaixo.</p>
   </details>
-  <details class="topico"><summary><b>Gemini e outras</b><small>Copiando e colando, sem ligar nada</small></summary>
+  <details class="topico"><summary><b>Antigravity e Gemini CLI</b><small>Skill pronta no repositório e servidor MCP com modelos Gemini</small></summary>
+    <ol>
+      <li>Adicione o servidor MCP HTTP <code>https://ementario-mu.vercel.app/mcp</code> na configuração de servidores MCP (<code>mcp_config.json</code> no Antigravity ou <code>settings.json</code> no Gemini CLI), sem login.</li>
+      <li>No repositório, a skill fica descoberta em <code>.agents/skills/pesquisar-jurisprudencia/SKILL.md</code> (padrão aberto Agent Skills), com todas as ferramentas de pesquisa, comparação de câmaras, pendentes, dano moral e juros.</li>
+    </ol>
+    <p>Se preferir usar o Gemini sem configurar MCP, a skill traz também um script local que consulta o endereço acima direto pelo terminal.</p>
+  </details>
+  <details class="topico"><summary><b>Gemini (site e aplicativo) e outras</b><small>Copiando e colando, sem ligar nada</small></summary>
     <ol>
       <li><a href="./">Pesquise o assunto</a> aqui no site.</li>
       <li>No fim da lista, toque em <b>Levar para a minha IA</b>.</li>
       <li>Copie o texto e cole na conversa.</li>
     </ol>
-    <p>No Gemini, ligar um endereço próprio ainda não está liberado para o Brasil.</p>
+    <p>No site e no aplicativo do Gemini, ligar um endereço MCP próprio ainda não está liberado no Brasil. Para usar os modelos Gemini com acesso direto ao Ementário, use o <b>Antigravity</b> ou o <b>Gemini CLI</b>, acima.</p>
   </details>
 </section>
 <section class="texto">

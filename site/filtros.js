@@ -2,6 +2,7 @@
 import { RESULTADOS } from "./config.js";
 import { esc, num } from "./formatar.js";
 import { listaTribunais, nomeDaEscolha, padroes } from "./pecas.js";
+import { combinarFiltro } from "./camaras.js";
 
 export const CAMPOS = { resultado: "Resultado do recurso", materia: "Matéria", orgao: "Órgão julgador", relator: "Relator", classe: "Classe" };
 export const nomeDe = (campo, v) => campo === "resultado" ? RESULTADOS[v]?.nome ?? v : v;
@@ -10,13 +11,35 @@ export function htmlFiltros(estado, facetas, tribunais) {
   const grupo = k => {
     const cont = { ...Object.fromEntries((f[k] ?? []).map(x => [x, 0])), ...facetas[k] };
     const itens = Object.entries(cont).sort((a, b) => b[1] - a[1]);
-    return `<div class="filtro"><details ${abre(!!f[k]?.length)}><summary>${CAMPOS[k]}</summary>${itens.length ? `<ul>${itens.map(([v, n]) => `<li><label><input type="checkbox" name="${k}" value="${esc(v)}" ${f[k]?.includes(v) ? "checked" : ""}><span>${esc(nomeDe(k, v))}</span><small>${num(n)}</small></label></li>`).join("")}</ul>` : '<p class="nota">Sem opções para esta pesquisa.</p>'}</details></div>`;
+    const busca = itens.length > 6 ? `<input type="search" class="campo filtro-busca" data-filtro-busca="${k}" placeholder="Filtrar ${esc(CAMPOS[k].toLowerCase())}…" aria-label="Filtrar ${esc(CAMPOS[k].toLowerCase())}">` : "";
+    return `<div class="filtro"><details ${abre(!!f[k]?.length)}><summary>${CAMPOS[k]}</summary>${itens.length ? `${busca}<ul>${itens.map(([v, n]) => `<li data-rotulo="${esc(nomeDe(k, v))}"><label><input type="checkbox" name="${k}" value="${esc(v)}" ${f[k]?.includes(v) ? "checked" : ""}><span>${esc(nomeDe(k, v))}</span><small>${num(n)}</small></label></li>`).join("")}</ul><p class="nota filtro-vazio" hidden>Nenhuma opção corresponde ao filtro.</p>` : '<p class="nota">Sem opções para esta pesquisa.</p>'}</details></div>`;
   };
   return `<div class="filtro"><details><summary>Tribunais <span class="escopo-resumo">${esc(nomeDaEscolha(tribunais, estado.t))}</span></summary>
     <div class="escopo-filtros" data-escopo role="group" aria-label="Tribunais pesquisados">${listaTribunais(tribunais, estado.t)}</div>
   </details></div>
   <div class="filtro"><details open><summary>Data do julgamento</summary><div class="periodo"><label>De<input type="date" name="de" value="${esc(f.de ?? "")}"></label><label>Até<input type="date" name="ate" value="${esc(f.ate ?? "")}"></label></div></details></div>
   ${Object.keys(CAMPOS).map(grupo).join("")}`;
+}
+
+export function filtrarListaOpcoes(detalhe, termo) {
+  let visiveis = 0;
+  for (const li of detalhe.querySelectorAll("li[data-rotulo]")) {
+    const bate = combinarFiltro(li.dataset.rotulo, termo);
+    li.hidden = !bate;
+    if (bate) visiveis++;
+  }
+  const vazio = detalhe.querySelector(".filtro-vazio");
+  if (vazio) vazio.hidden = visiveis > 0;
+  return visiveis;
+}
+
+export function ligarBuscaFiltros(caixa) {
+  caixa.addEventListener("input", (e) => {
+    const campo = e.target.closest("[data-filtro-busca]");
+    if (!campo) return;
+    const detalhe = campo.closest("details");
+    if (detalhe) filtrarListaOpcoes(detalhe, campo.value);
+  });
 }
 
 export function lerFiltros(caixa, estado, tribunais) {

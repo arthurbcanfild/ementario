@@ -4,6 +4,7 @@ import { lerPasta, tirar, esvaziar, anotar, atribuirColecao, trechosDe, excluirT
 import { esc, citacao, referenciasAbnt, perguntaIa } from "./formatar.js";
 import { lerColecoes, salvarColecao, excluirColecao, colecaoDe, filtrarColecao, pesquisasDe, excluirPesquisa, anotarColecao, enderecoPesquisa } from "./colecoes.js";
 import { blocosRelatorio, htmlRelatorio, htmlBlocos, docxRelatorio, filtrosRelatorio } from "./relatorio.js";
+import { exportarBackup, importarBackupLocal, resumoImportacao, nomeArquivoBackup } from "./backup.js";
 import { ligarComparacao } from "./comparacao-acordaos.js";
 
 const selecaoCaderno=()=>colecoes.find(c=>c.id===filtro);
@@ -34,6 +35,7 @@ function desenhar() {
   $("total").textContent = quantosAcordaos(docs.length); desenharCaderno(); $("relatorioPasta").hidden=!!selecaoCaderno();
   $("esvaziar").hidden = filtro !== "*" || !docs.length;
   $("exportarPasta").hidden = !docs.length;
+  $("exportarBackup").disabled = filtro === "*" ? (!todos.length && !colecoes.length) : (!docs.length && !selecaoCaderno());
   $("lista").innerHTML = docs.map((d, i) => itemAcordao(d, [], i, { pasta: true, comparar: comparacao.botao(d), nota: `<div class="pasta-organizar"><label class="pasta-colecao"><span>Caderno</span><select class="campo" data-colecao="${esc(d.uid)}" aria-label="Caderno de ${esc(d.processo)}">${opcoes(colecaoDe(d,colecoes))}</select></label><label class="minha-nota"><span>Minha anotação</span><textarea class="campo" rows="1" maxlength="600" data-nota="${esc(d.uid)}" placeholder="Ex.: usar no pedido de danos morais">${esc(d.nota)}</textarea></label></div><div data-trechos-doc="${esc(d.uid)}">${htmlTrechos(d)}</div>` })).join("");
   for (const c of $("lista").querySelectorAll("[data-nota]")) if (c.value) crescer(c);
 }
@@ -115,6 +117,28 @@ $("ementas").onclick = () => copiar(docs.map(d => `${d.ementa}\n${citacao(d)}`).
 $("abnt").onclick = () => copiar(referenciasAbnt(docs), docs.length === 1 ? "Referência ABNT copiada." : `${docs.length} referências ABNT copiadas, em ordem alfabética.`);
 $("ia").onclick = () => abrirIa(perguntaIa("", "", docs), `O texto leva ${docs.length === 1 ? "o acórdão" : `os ${docs.length} acórdãos`} desta seleção e uma pergunta que proíbe citar julgado fora da lista.`);
 $("esvaziar").onclick = () => { if (confirm(`Tirar ${quantosAcordaos(todos.length)} da pasta? As anotações e os destaques dessas decisões também serão apagados.`)) { if (esvaziar()) desenhar(); else recado("Seu navegador não deixou esvaziar a pasta."); } };
+$("exportarBackup").onclick = () => {
+  const c = selecaoCaderno(), dados = exportarBackup({ filtro, colecoes, docs: todos });
+  const blob = new Blob([JSON.stringify(dados, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement("a"), { href: url, download: nomeArquivoBackup(c?.nome ?? (filtro === "" ? "sem-caderno" : "")) });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+  recado(c ? `Cópia do caderno “${c.nome}” salva.` : "Cópia da pasta salva.");
+};
+$("importarBackup").onchange = async (e) => {
+  const arquivo = e.target.files?.[0];
+  e.target.value = "";
+  if (!arquivo) return;
+  try {
+    const r = importarBackupLocal(await arquivo.text());
+    if (r.erro) return recado(r.erro);
+    desenhar();
+    window.dispatchEvent(new StorageEvent("storage", { key: "ementario.pasta" }));
+    recado(resumoImportacao(r.resumo));
+  } catch {
+    recado("Não foi possível ler o arquivo selecionado.");
+  }
+};
 for (const d of [$("folhaIa"), $("editarColecao")]) d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-fechar]")) d.close(); });
 addEventListener("storage", e => { if (e.key === "ementario.pasta" || e.key === "ementario.colecoes-v1" || e.key === null) desenhar(); });
 desenhar();
