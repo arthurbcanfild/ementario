@@ -135,6 +135,10 @@ function desenharLista(zerar = true) {
   $("lista").insertAdjacentHTML("beforeend", l.map(item).join("")); $("mais").hidden = mostrados >= visiveis.length;
 }
 
+// Páginas de cálculo que servem a um tema
+const FERRAMENTAS = { "juros-abusivos": ["juros.html", "Compare os juros do contrato com a média", "Diga o mês e a taxa. O site traz a média do Banco Central e as decisões do TJSC com diferença parecida."] };
+function ligarFerramenta() { const f = FERRAMENTAS[T.slug]; if (f) $("resumo").insertAdjacentHTML("afterend", `<a class="chamada-ia" href="${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></a>`); }
+
 function desenharOficial() {
   const li = (x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<div>${x.falta ? "Questão: " : ""}${cortar(x.texto)}</div></li>`;
   const [pendentes, l] = [T.precedentes.filter((x) => x.semTese && !x.falta).sort((a, b) => ((a.desde ?? "") < (b.desde ?? "") ? 1 : -1)), T.precedentes.filter((x) => !x.semTese || x.falta)], casa = doTST() ? "TST" : "STJ";
@@ -201,7 +205,7 @@ try {
   document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("assuntos").textContent = `Assuntos: ${assuntos(T.assuntos)}.`; $("compartilhar").hidden = false;
   $("tudo").hidden = $("partes").hidden = false; $("tudo").classList.remove("so-resumo"); $("carregando").hidden = true;
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${doTST() ? `<p class="nota">No TST, o mesmo acórdão costuma tratar de vários assuntos. Aqui o resultado é o deste assunto, tirado do trecho da ementa que fala dele; na pesquisa, aparece o do recurso inteiro. Boa parte é agravo contra a decisão que barrou o recurso: quando ele é negado, em geral o TST não chegou a examinar o assunto.</p>` : ""}${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
-  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); desenharOrientacoes(); desenharLista(); marcarParte();
+  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); ligarFerramenta(); desenharOrientacoes(); desenharLista(); marcarParte();
   abrirParte(location.hash.slice(1)); if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 } catch (e) {
   if (!e.semTema) console.error(e);

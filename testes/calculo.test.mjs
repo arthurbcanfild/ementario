@@ -37,6 +37,16 @@ test("leitura da sentença acha valores, datas, regra e honorários", () => {
   assert.equal(lerSentenca("Condeno ao pagamento de R$ 500,00, com juros pela taxa Selic desde a citação.").regra.tipo, "stj"); assert.equal(lerSentenca("Nego provimento ao recurso."), null); assert.equal(lerSentenca(""), null);
 });
 test("calculadora não manda nada para fora", () => { // os programas de leitura moram no próprio site
-  for (const f of ["calculadora.js", "leitura.js", "leitor.js", "nucleo/calculo.js"]) assert.doesNotMatch(fs.readFileSync(`site/${f}`, "utf8").replace(/href="https?:[^"]*"/g, ""), /https?:\/\/|sendBeacon|XMLHttpRequest|localStorage/, f);
+  for (const f of ["calculadora.js", "leitura.js", "leitor.js", "nucleo/calculo.js", "nucleo/juros.js"]) assert.doesNotMatch(fs.readFileSync(`site/${f}`, "utf8").replace(/href="https?:[^"]*"/g, ""), /https?:\/\/|sendBeacon|XMLHttpRequest|localStorage/, f);
   assert.match(fs.readFileSync("site/leitor.js", "utf8"), /workerPath.*corePath.*langPath/);
+});
+test("juros do contrato: média do mês, faixas e parcela", async () => {
+  const J = await import("../site/nucleo/juros.js"), taxas = JSON.parse(fs.readFileSync("site/taxas.json", "utf8")), dados = JSON.parse(fs.readFileSync("site/juros-tjsc.json", "utf8")), casos = J.abrirCasos(dados);
+  // médias que o próprio TJSC citou, com o mês, em decisões de 2026
+  assert.deepEqual([J.mediaDoMes(taxas, "25464", "2023-03"), J.mediaDoMes(taxas, "25464", "2023-01"), J.mediaDoMes(taxas, "25464", "2024-07"), J.mediaDoMes(taxas, "25464", "2011-02"), J.mediaDoMes(taxas, "25464", "2090-01")], [5.4, 5.22, 5.91, null, null]);
+  perto(J.aoAno(5.4), 87.97, 0.01); perto(J.aoMes(J.aoAno(2.5)), 2.5, 1e-9); perto(J.parcela(1000, 2, 12), 94.56, 0.01); perto(J.parcela(1200, 0, 12), 100, 1e-9);
+  assert.deepEqual([0.8, 1, 1.1, 1.5, 1.51, 2, 3.01].map(J.faixaDe), [0, 0, 1, 2, 3, 4, 6]);
+  assert.equal(J.porFaixa(casos).reduce((s, f) => s + f.manteve + f.baixou, 0), casos.length); assert.equal(new Set(casos.map((c) => c.processo)).size, casos.length);
+  for (const c of casos) { assert.match(c.id, /^\d{20,}$/); assert.match(c.processo, /^\d{7}-\d\d\.\d{4}\.8\.24\.\d{4}$/); assert.match(c.data, /^202[56]-\d\d-\d\d$/); assert.ok(c.orgao && c.contrato > 0 && c.media > 0 && c.vezes < 12); }
+  const p = J.parecidos(casos, 1.6); assert.ok(p[0].vezes > 1.58 && p[0].vezes < 1.62);
 });
