@@ -117,11 +117,12 @@ jobs:
           [ -z "$refazer" ] || echo "::warning::Há tema de Entendimentos para refazer. Veja o resumo desta execução."
           echo "resumos conferidos: $certos de $todos"
           [ "$certos" = "$todos" ] || { grep -v -h "^  regra" conf-*.txt | grep -v ": ok" | head -40; exit 1; }
-      # A parte nova do TJSC mora no jurisprudencia-dados-4 e o começo dos cinco anos, no -6, quando já estiverem publicados lá; senão, ficam aqui mesmo.
+      # A parte nova do TJSC mora no jurisprudencia-dados-4; o começo dos cinco anos e o STF, no -6, quando já estiverem publicados lá; senão, ficam aqui mesmo.
       - if: steps.modo.outputs.rapido != 'sim'
         run: |
           [ ! -d dados/pronto/dados/TJSC-novo ] || node indexador/mudar.mjs dados/pronto/dados TJSC-novo https://arthurbcanfild.github.io/jurisprudencia-dados-4/
           [ ! -d dados/pronto/dados/TJSC-inicio ] || node indexador/mudar.mjs dados/pronto/dados TJSC-inicio https://arthurbcanfild.github.io/jurisprudencia-dados-6/
+          [ ! -d dados/pronto/dados/STF ] || node indexador/mudar.mjs dados/pronto/dados STF https://arthurbcanfild.github.io/jurisprudencia-dados-6/
       - name: Conferir o tamanho
         run: |
           mb=$(du -sm dados/pronto | cut -f1); echo "site inteiro: $mb MB (a hospedagem gratuita já recusou 983)" | tee -a "$GITHUB_STEP_SUMMARY"

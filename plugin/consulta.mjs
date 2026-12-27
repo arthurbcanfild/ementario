@@ -85,7 +85,7 @@ export class Consulta {
     const temas = await this.lerTemas(), q = String(tema ?? "").trim().slice(0, 200); if (!q) return { temas, q };
     const igual = temas.find((t) => t.slug === q || semAcento(t.titulo) === semAcento(q)), achados = filtrarTemas(temas, { texto: q }), um = igual ?? temaDaPesquisa(q, temas) ?? (achados.length === 1 ? achados[0] : null);
     if (!um) return { temas: achados, q };
-    return { T: await this.fonte.json(`entendimentos/${um.slug}.json`, true) };
+    return { T: await this.fonte.tema(um.slug) };
   }
   async tribunais() { return (await this.base().cobertura()).tribunais; }
 }

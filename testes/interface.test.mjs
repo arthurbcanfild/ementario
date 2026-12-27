@@ -315,3 +315,16 @@ test("a lista de tribunais e as sugestões ficam por cima do que vem abaixo do t
   const css = fs.readFileSync("site/estilo.css", "utf8"), regra = /\.topo \.capa \{([^}]*view-transition-name[^}]*)\}/.exec(css);
   assert.ok(regra); assert.match(regra[1], /position: relative/); assert.match(regra[1], /z-index: [1-9]/);
 });
+
+test("página pronta do tema: vai comprimida, abre igual, e a versão aberta ainda serve", async () => {
+  const { temaPronto } = await import("../indexador/paginas.mjs"), { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), os = await import("node:os"), path = await import("node:path");
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "tema-")), T = { slug: "avos", docs: [{ ementa: "Pensão dos avós. ".repeat(400) }] }, arq = (f) => path.join(pasta, f), vistos = [];
+  fs.writeFileSync(arq("avos.json"), JSON.stringify(T)); fs.writeFileSync(arq("aberto.json"), JSON.stringify({ slug: "aberto" }));
+  assert.deepEqual(temaPronto(pasta, "avos"), T); assert.ok(!fs.existsSync(arq("avos.json"))); assert.ok(fs.statSync(arq("avos.bin")).size < 300);
+  assert.deepEqual(temaPronto(pasta, "avos"), T); // publicação rápida: já estava comprimida
+  const s = http.createServer((q, r) => { const f = arq(q.url.split("/").at(-1)); vistos.push(q.url); r.statusCode = fs.existsSync(f) ? 200 : 404; r.end(r.statusCode === 200 ? fs.readFileSync(f) : ""); }); await new Promise((k) => s.listen(0, "127.0.0.1", k));
+  try {
+    const f = fonteWeb(`http://127.0.0.1:${s.address().port}/`); assert.deepEqual(await f.tema("avos"), T); assert.deepEqual(await f.tema("aberto"), { slug: "aberto" });
+    await assert.rejects(f.tema("nenhum"), (e) => e.status === 404); assert.equal(vistos[0], "/entendimentos/avos.bin");
+  } finally { s.closeAllConnections(); s.close(); fs.rmSync(pasta, { recursive: true }); }
+});

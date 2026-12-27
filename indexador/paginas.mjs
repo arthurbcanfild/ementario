@@ -1,5 +1,5 @@
 // Prepara as páginas para publicar: cartão do link (WhatsApp, redes, buscadores), um endereço próprio para cada tema, com o resumo já escrito, e o mapa do site.
-import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url";
+import fs from "node:fs"; import path from "node:path"; import { deflateRawSync, inflateRawSync } from "node:zlib"; import { pathToFileURL } from "node:url";
 import { CONFIG } from "../site/config.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { temasPorArea } from "../site/pecas.js";
 
 const titulo = (h) => /<title>([^<]*)<\/title>/.exec(h)[1], descricao = (h) => /<meta name="description" content="([^"]*)">/.exec(h)?.[1] ?? "";
@@ -30,12 +30,18 @@ export const mapaDoSite = (paginas) => `<?xml version="1.0" encoding="UTF-8"?>\n
 const semBuscador = (html) => html.replace("</head>", '<meta name="robots" content="noindex">\n</head>'); // pasta da pessoa e molde dos temas: vazios para quem chega pelo Google
 const provaDoGoogle = (html) => (CONFIG.google ? html.replace("</head>", `<meta name="google-site-verification" content="${esc(CONFIG.google)}">\n</head>`) : html);
 
+// A página pronta de cada tema vai comprimida para o site: aberta, passa de 1 MB, e com mais de 200 temas não caberia. Na publicação rápida, já vem assim.
+export function temaPronto(pasta, slug) {
+  const aberto = path.join(pasta, `${slug}.json`), z = path.join(pasta, `${slug}.bin`);
+  if (!fs.existsSync(aberto)) return JSON.parse(inflateRawSync(fs.readFileSync(z)));
+  const b = fs.readFileSync(aberto); fs.writeFileSync(z, deflateRawSync(b, { level: 9 })); fs.rmSync(aberto); return JSON.parse(b);
+}
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const pasta = process.argv[2] ?? "dados/pronto", ler = (f) => fs.readFileSync(path.join(pasta, f), "utf8"), gravar = (f, h) => fs.writeFileSync(path.join(pasta, f), h);
   const modelo = ler("tema.html"), { temas } = JSON.parse(ler("dados/entendimentos/indice.json"));
   const mapa = [], dias = [];
   for (const t of temas) {
-    const f = paginaTema(t.slug), T = JSON.parse(ler(`dados/entendimentos/${t.slug}.json`)); gravar(f, comCartao(comResumo(paginaDoTema(modelo, t), T), f));
+    const f = paginaTema(t.slug), T = temaPronto(path.join(pasta, "dados/entendimentos"), t.slug); gravar(f, comCartao(comResumo(paginaDoTema(modelo, t), T), f));
     mapa.push([f, T.atualizado]); dias.push(T.atualizado);
   }
   const ultimo = dias.filter(Boolean).sort().at(-1) ?? "";
