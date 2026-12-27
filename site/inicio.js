@@ -35,6 +35,7 @@ export function htmlInicio(temas, ts) {
       <details><summary>Calculadoras</summary>
         ${contas.map(([url, nome]) => `<a href="${url}">${nome}</a>`).join("")}
       </details>
+      <a href="sumulas.html">Súmulas, teses e enunciados</a>
       <a href="a-decidir.html">Julgamentos pendentes</a>
       <a href="ia.html">Pesquisar com Claude, ChatGPT ou Antigravity</a>
     </div>

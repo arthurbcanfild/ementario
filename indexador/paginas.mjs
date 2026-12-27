@@ -3,8 +3,8 @@ import fs from "node:fs"; import path from "node:path"; import { pathToFileURL }
 import { CONFIG } from "../site/config.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { listaTemas } from "../site/pecas.js"; import { htmlInicio } from "../site/inicio.js";
 
 // Mesma lista de páginas públicas para a montagem e o sitemap. Pasta e modelo de tema não são indexáveis.
-export const PAGINAS_PUBLICAS = Object.freeze(["index.html", "entendimentos.html", "calculos.html", "calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "prazos.html", "execucao-penal.html", "a-decidir.html", "cobertura.html", "sobre.html", "ia.html"]);
-const COLECOES = new Set(["index.html", "entendimentos.html", "calculos.html"]);
+export const PAGINAS_PUBLICAS = Object.freeze(["index.html", "entendimentos.html", "sumulas.html", "calculos.html", "calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "prazos.html", "execucao-penal.html", "a-decidir.html", "cobertura.html", "sobre.html", "ia.html"]);
+const COLECOES = new Set(["index.html", "entendimentos.html", "sumulas.html", "calculos.html"]);
 const CALCULOS = new Set(["calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "prazos.html", "execucao-penal.html"]);
 const endereco = (f) => CONFIG.endereco + (f === "index.html" ? "" : f);
 const decodificar = (s) => s.replace(/&#(\d+);|&(amp|quot|apos|lt|gt);/g, (m, n, nome) => n ? String.fromCodePoint(Number(n)) : ({amp:"&",quot:'"',apos:"'",lt:"<",gt:">"})[nome] ?? m);
@@ -18,7 +18,7 @@ export function dadosEstruturados(arquivo, nome, resumo, tema = null) {
     { "@type": COLECOES.has(arquivo) ? "CollectionPage" : "WebPage", "@id": url + "#pagina", url, name: nome, description: resumo, inLanguage: "pt-BR", isPartOf: { "@id": siteId }, isAccessibleForFree: true }];
   if (arquivo !== "index.html") {
     const caminho = [[CONFIG.nome, "index.html"]];
-    if (tema || arquivo === "a-decidir.html") caminho.push(["Temas", "entendimentos.html"]);
+    if (tema || arquivo === "a-decidir.html" || arquivo === "sumulas.html") caminho.push(["Temas", "entendimentos.html"]);
     else if (CALCULOS.has(arquivo)) caminho.push(["Cálculos", "calculos.html"]);
     caminho.push([tema?.titulo ?? nome, arquivo]);
     const id = url + "#caminho";
@@ -61,6 +61,39 @@ export const comInicio = (html, temas, cobertura) => trocar(html, '<section id="
 export const mapaDoSite = (paginas) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map(([f, dia]) => `<url><loc>${esc(endereco(f))}</loc>${/^\d{4}-\d{2}-\d{2}$/.test(dia ?? "") ? `<lastmod>${dia}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
 const provaDoGoogle = (html) => (CONFIG.google ? html.replace("</head>", () => `<meta name="google-site-verification" content="${esc(CONFIG.google)}">\n</head>`) : html);
 
+export function montarEnunciados(cjf, outras) {
+  const itens = [];
+  for (const [id, x] of Object.entries(cjf?.itens ?? {})) {
+    if (!x?.texto) continue;
+    itens.push({
+      id: `CJF-${id}`,
+      origem: "CJF",
+      numero: String(x.numero ?? id),
+      jornada: x.jornada ?? "",
+      titulo: `Enunciado ${x.numero} da ${x.jornada} do CJF`,
+      texto: x.texto,
+      leis: x.leis ?? "",
+      link: (cjf.fonte ?? "") + id,
+    });
+  }
+  for (const [codigo, d] of Object.entries(outras ?? {})) {
+    for (const [n, x] of Object.entries(d?.itens ?? {})) {
+      if (!x?.texto) continue;
+      itens.push({
+        id: `${codigo}-${n}`,
+        origem: "Outras",
+        numero: String(n),
+        jornada: d.de ?? "",
+        titulo: (d.nome ?? "Enunciado {}").replace("{}", n),
+        texto: x.texto,
+        leis: "",
+        link: d.link ?? "",
+      });
+    }
+  }
+  return { atualizado: [cjf?.atualizado, ...Object.values(outras ?? {}).map((o) => o?.atualizado)].filter(Boolean).sort().at(-1) ?? "", itens };
+}
+
 export function publicarPaginas(pasta = "dados/pronto") {
   const ler = (f) => fs.readFileSync(path.join(pasta, f), "utf8"), gravar = (f, h) => fs.writeFileSync(path.join(pasta, f), h);
   const modelo = ler("tema.html"), { temas } = JSON.parse(ler("dados/entendimentos/indice.json")), cobertura = JSON.parse(ler("dados/cobertura.json"));
@@ -77,6 +110,9 @@ export function publicarPaginas(pasta = "dados/pronto") {
     gravar(f, comCartao(html, f));
   }
   for (const f of ["pasta.html", "tema.html"]) gravar(f, comCartao(ler(f), f, { indexavel: false }));
+  const cjf = JSON.parse(fs.readFileSync(new URL("../coleta/enunciados_cjf.json", import.meta.url), "utf8"));
+  const outras = JSON.parse(fs.readFileSync(new URL("../coleta/orientacoes.json", import.meta.url), "utf8"));
+  gravar("enunciados.json", JSON.stringify(montarEnunciados(cjf, outras)));
   gravar("sitemap.xml", mapaDoSite([...PAGINAS_PUBLICAS.map(f => [f]), ...mapa]));
   // a hospedagem mostra esta página em qualquer endereço que não existe: os links precisam partir da raiz do site
   gravar("404.html", ler("404.html").replace("<head>", `<head>\n<base href="${new URL(CONFIG.endereco).pathname}">`));

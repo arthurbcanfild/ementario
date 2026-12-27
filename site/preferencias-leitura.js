@@ -20,10 +20,14 @@ export function salvarPreferencias(armazenamento, valor) {
 export function aplicarLeitura(raiz, valor) {
   for (const [k,v] of Object.entries(normalizarLeitura(valor))) raiz.setAttribute("data-leitura-"+k,v);
 }
+let abrirAtual = null;
+export function abrirPreferencias(origem) { abrirAtual?.(origem); }
 export function iniciarPreferencias() {
+  const raiz = document.documentElement;
+  if (raiz.dataset.leituraPronta === "1") return;
+  raiz.dataset.leituraPronta = "1";
   let armazenamento; try { armazenamento = localStorage; } catch {}
   let preferencias = lerPreferencias(armazenamento);
-  const raiz = document.documentElement;
   aplicarLeitura(raiz,preferencias);
   let janela = null, origem = null;
   function sincronizar() {
@@ -38,11 +42,11 @@ export function iniciarPreferencias() {
   function criar() {
     janela = document.createElement("dialog"); janela.id = "preferenciasLeitura";
     janela.setAttribute("aria-labelledby","tituloPreferenciasLeitura");
-    const grupos = { tamanho:"Tamanho da fonte", espaco:"Espaçamento entre linhas", largura:"Largura da coluna" };
-    janela.innerHTML = `<div class="folha"><header><h2 id="tituloPreferenciasLeitura">Preferências de leitura</h2><button type="button" class="botao leve" data-fechar-leitura>Fechar</button></header>
+    const grupos = { tamanho:"Tamanho do texto (site todo)", espaco:"Espaçamento em textos longos", largura:"Largura da coluna de leitura" };
+    janela.innerHTML = `<div class="folha"><header><h2 id="tituloPreferenciasLeitura">Tamanho do texto e leitura</h2><button type="button" class="botao leve" data-fechar-leitura>Fechar</button></header>
       <div class="corpo leitura-config">${Object.entries(grupos).map(([k,nome]) => `<fieldset><legend>${nome}</legend><div class="leitura-opcoes">${Object.entries(OPCOES[k]).map(([v,n]) => `<label><input type="radio" name="${k}" value="${v}"><span>${n}</span></label>`).join("")}</div></fieldset>`).join("")}
       <div class="leitura-amostra"><h3>Prévia</h3><div class="ementa amostra-leitura"><p>A leitura de uma decisão judicial exige atenção ao contexto, aos fundamentos e ao resultado do recurso.</p><p>Consulte a fonte oficial para conferir a íntegra do julgamento.</p></div></div>
-      <p class="nota" data-leitura-status role="status">As preferências afetam as ementas integrais neste aparelho.</p></div>
+      <p class="nota" data-leitura-status role="status">O tamanho do texto vale para o site inteiro neste aparelho; espaçamento e largura ajustam ementas e textos longos.</p></div>
       <footer><button type="button" class="botao texto" data-restaurar-leitura>Restaurar padrão</button><button type="button" class="botao cheio" data-fechar-leitura>Concluir</button></footer></div>`;
     document.body.append(janela);
     janela.addEventListener("change",e => {
@@ -55,10 +59,14 @@ export function iniciarPreferencias() {
     });
     janela.addEventListener("close",() => { if (origem?.isConnected) origem.focus({preventScroll:true}); origem = null; });
   }
+  abrirAtual = (b) => {
+    if (!janela) criar();
+    if (janela.open) return;
+    origem = b; sincronizar(); janela.showModal();
+  };
   document.addEventListener("click",e => {
     const b = e.target.closest("[data-preferencias-leitura]"); if (!b) return;
-    if (!janela) criar(); if (janela.open) return;
-    origem = b; sincronizar(); janela.showModal();
+    abrirAtual(b);
   });
   addEventListener("storage",e => { if (e.key === CHAVE_LEITURA || e.key === null) { preferencias = lerPreferencias(armazenamento); sincronizar(); } });
 }
