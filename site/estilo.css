@@ -488,4 +488,4 @@ footer.pe a { display: inline-block; padding: .3rem 0; margin-right: 1.25rem; }
 .capa .botao.cheio:not(.escolha *) { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
 
 /* trocar de pasta: a capa muda de cor e de altura em vez de piscar */
-@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } .topo .capa { view-transition-name: capa; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .22s; } }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } .topo .capa { view-transition-name: capa; position: relative; z-index: 5; /* o nome isola a camada: sem isto, o que vem depois cobre a lista de tribunais e as sugestões */ } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .22s; } }
