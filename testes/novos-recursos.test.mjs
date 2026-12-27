@@ -275,3 +275,64 @@ test("skill do Antigravity e Service Worker estão completos e coerentes", () =>
   assert.ok(lista.length > 20);
   for (const f of lista) assert.ok(fs.existsSync(`site/${f}`), `sw.js referencia arquivo inexistente: ${f}`);
 });
+
+test("tamanho do texto global: cor.js aplica preferência cedo e oferece botão Aa no site todo", () => {
+  const cor = fs.readFileSync("site/cor.js", "utf8");
+  assert.match(cor, /ementario\.leitura-v1/);
+  assert.match(cor, /leitura-topo/);
+  assert.match(cor, /data-preferencias-leitura/);
+  const css = fs.readFileSync("site/estilo.css", "utf8");
+  assert.match(css, /:root\[data-leitura-tamanho=grande\]\s*\{\s*font-size:\s*112\.5%/);
+  assert.match(css, /:root\[data-leitura-tamanho=extra\]\s*\{\s*font-size:\s*125%/);
+  assert.match(css, /\.leitura-topo\s*\{/);
+});
+
+test("súmulas, teses e enunciados: monta catálogo unificado, busca por número e texto, oculta canceladas e gera links", async () => {
+  const { montarCatalogo, filtrarCatalogo, destacarTexto, consultaParaAcordaos } = await import("../site/nucleo/sumulas.js");
+  const { montarEnunciados } = await import("../indexador/paginas.mjs");
+  const cjf = JSON.parse(fs.readFileSync("coleta/enunciados_cjf.json", "utf8"));
+  const outras = JSON.parse(fs.readFileSync("coleta/orientacoes.json", "utf8"));
+  const enunciados = montarEnunciados(cjf, outras);
+  assert.ok(enunciados.itens.some((x) => x.origem === "CJF"));
+  assert.ok(enunciados.itens.some((x) => x.origem === "Outras"));
+
+  const itens = montarCatalogo({
+    stj: {
+      sumulas: [
+        { numero: 385, texto: "Da anotação irregular em cadastro de proteção ao crédito, não cabe indenização por dano moral, quando preexistente legítima inscrição.", julgado: "2009-04-27", cancelada: false, link: "https://stj/385" },
+        { numero: 120, texto: "Cancelada.", julgado: "1994-12-01", cancelada: true, link: "https://stj/120" },
+      ],
+      temas: [
+        { tipo: "Tema", numero: 1069, questao: "Cirurgia reparadora pós-bariátrica", tese: "É de cobertura obrigatória pelos planos de saúde a cirurgia plástica de caráter reparador.", julgado: "2023-09-13", link: "https://stj/1069" },
+      ],
+    },
+    stf: {
+      itens: [
+        { tipo: "SV", numero: 14, questao: "", tese: "É direito do defensor acesso amplo aos elementos de prova.", link: "https://stf/sv14" },
+      ],
+    },
+    tst: {
+      itens: [
+        { tipo: "SUM", numero: 244, titulo: "GESTANTE", tese: "O desconhecimento do estado gravídico não afasta o direito.", cancelada: false, link: "https://tst/244" },
+        { tipo: "OJ1", numero: 394, titulo: "RSR", tese: "A majoração do repouso semanal remunerado.", cancelada: false, link: "https://tst/oj394" },
+      ],
+    },
+    enunciados,
+  });
+
+  // Cancelada fica oculta por padrão, mas aparece quando buscada exatamente pelo número ou com incluirCanceladas
+  assert.ok(!filtrarCatalogo(itens, {}).some((x) => x.id === "STJ-SUM-120"));
+  assert.ok(filtrarCatalogo(itens, { incluirCanceladas: true }).some((x) => x.id === "STJ-SUM-120"));
+  assert.equal(filtrarCatalogo(itens, { texto: "Súmula 120 STJ" })[0].id, "STJ-SUM-120");
+
+  // Busca exata por número sobe o verbete certo para primeiro
+  assert.equal(filtrarCatalogo(itens, { texto: "súmula 385" })[0].id, "STJ-SUM-385");
+  assert.equal(filtrarCatalogo(itens, { texto: "sv 14" })[0].id, "STF-SV-14");
+  assert.equal(filtrarCatalogo(itens, { texto: "tema 1069" })[0].id, "STJ-Tema-1069");
+  assert.equal(filtrarCatalogo(itens, { texto: "oj 394" })[0].id, "TST-OJ1-394");
+
+  // Busca por palavras sem acento e filtro por origem/tipo
+  assert.equal(filtrarCatalogo(itens, { texto: "cirurgia bariatrica", origem: "STJ", tipo: "tema" })[0].id, "STJ-Tema-1069");
+  assert.equal(destacarTexto("Dano moral <teste>", "moral"), "Dano <mark>moral</mark> &lt;teste&gt;");
+  assert.match(consultaParaAcordaos(itens.find((x) => x.id === "TST-SUM-244")), /q=S%C3%BAmula\+244\+TST&t=TST/);
+});
