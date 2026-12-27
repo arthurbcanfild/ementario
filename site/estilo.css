@@ -645,3 +645,151 @@ footer.pe p { max-width: none; }
   .opcoes-busca { column-gap: .3rem; }
   .escolha > summary, .abrir-trecho { font-size: .9rem; }
 }
+
+/* Índices de temas e cálculos */
+.catalogo .capa, .topo-conta.capa, .cabeca-tema.capa { background: var(--papel); }
+.catalogo .capa { padding-bottom: 1rem; }
+.catalogo h1, .escolher-conta h1 { font: 500 clamp(2.55rem, 5.5vw, 4.25rem)/1.05 var(--editorial); letter-spacing: -.04em; margin: 0 0 1.5rem; max-width: none; }
+.catalogo em, .escolher-conta em { color: var(--caneta); font-weight: 400; }
+.catalogo #filtro .caixa { margin-bottom: .2rem; border-color: color-mix(in srgb, var(--suave) 55%, var(--papel)); }
+.catalogo #filtro input { padding-block: .95rem; }
+.preferencias summary, .assuntos-tema summary, .ajuda-data summary { width: fit-content; font-size: 1rem; font-weight: 500; color: var(--caneta); }
+.preferencias .opcoes-temas { padding-bottom: .8rem; }
+.estado-temas { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; }
+.estado-temas #quantos { color: var(--suave); font-weight: 450; }
+.indice-areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; margin: 1rem 0 2.5rem; }
+.indice-areas a { display: flex; align-items: center; justify-content: space-between; gap: .6rem; border-bottom: 1px solid var(--linha); min-height: 4.2rem; color: var(--tinta); text-decoration: none; font-weight: 550; line-height: 1.3; }
+.indice-areas small { flex: none; white-space: nowrap; color: var(--suave); font-size: 1rem; font-variant-numeric: tabular-nums; font-weight: 400; }
+.indice-areas a:hover, .indice-areas a:focus-visible { color: var(--caneta); border-color: currentColor; background: var(--mesa); }
+.catalogo .area .secao { font-size: 1.95rem; border: 0; padding: 0; }
+.catalogo .temas a { padding-block: 1.1rem; }
+.catalogo .temas span { font-size: 1.06rem; max-width: 64ch; }
+.catalogo .temas small { font-size: .96rem; color: var(--caneta); }
+.catalogo .area { margin-block: 1.4rem 2rem; }
+.escolher-conta main.largura { padding-top: clamp(2.3rem, 5vw, 4.4rem); }
+.opcoes-conta { margin: 2rem 0 1.25rem; border-top: 1px solid var(--linha); }
+.opcoes-conta a { display: flex; align-items: center; gap: 1.5rem; padding: 1.55rem .5rem; color: var(--suave); line-height: 1.4; border-bottom: 1px solid var(--linha); text-decoration: none; }
+.opcoes-conta a:hover, .opcoes-conta a:focus-visible { background: var(--mesa); }
+.opcoes-conta b { display: block; color: var(--tinta); font: 500 1.85rem/1.1 var(--editorial); letter-spacing: -.03em; margin-bottom: .25rem; }
+.opcoes-conta svg { flex: none; color: var(--caneta); }
+.opcoes-conta a:hover b { color: var(--caneta); }
+
+/* Leitura de um tema */
+@media screen { .fora-da-leitura { display: none; } }
+.cabeca-tema.capa { padding-block: 1.6rem 1rem; }
+.cabeca-tema .largura { display: grid; grid-template-columns: 1fr auto; gap: .7rem; align-items: center; }
+.cabeca-tema #titulo, .cabeca-tema .assuntos-tema { grid-column: 1 / -1; margin: 0; max-width: 26ch; }
+.cabeca-tema .assuntos-tema { max-width: none; }
+.cabeca-tema #compartilhar { grid-column: 2; grid-row: 1; margin: 0; border: none; color: var(--caneta); padding-inline: 0; }
+.cabeca-tema #area { color: var(--caneta); margin: 0; }
+.cabeca-tema #assuntos { font-size: 1.0625rem; max-width: 68ch; }
+.partes .largura { gap: clamp(1rem, 4vw, 2.8rem); }
+#tudo #resumo > h2:first-child { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+#tudo #resumo .principal { font: 500 clamp(1.6rem, 4vw, 2.1rem)/1.2 var(--editorial); letter-spacing: -.02em; margin: .7rem 0; }
+#tudo #resumo .frase { font: 400 1.25rem/1.6 Franklin, system-ui, sans-serif; }
+#tudo #resumo .leitura { padding: 0 !important; color: var(--suave); background: none; font-size: 1rem; }
+#resumo .ponto > summary { padding: 1rem 0; }
+#resumo .ponto > summary h3 { font-weight: 550; }
+#tudo .ponto p { line-height: 1.7; }
+#tudo .cita { font-size: .96em; }
+#tudo .filtros-ativos { display: inline-block; padding: .55rem 0; }
+#tudo .chamada-ia { margin-bottom: 1.75rem; background: var(--mesa); border-left: 0; }
+#tudo .chamada-ia::after { display: none; }
+#tudo .chamada-ia b { font: 600 1.125rem Franklin, sans-serif; color: var(--caneta); }
+#tudo #resumo { margin-bottom: 1.75rem; }
+
+/* Contas: o que já está preenchido continua visível no título da opção. */
+.topo-conta.capa { padding-block: 1.25rem 1.75rem; }
+.topo-conta .voltar { margin-bottom: .45rem; font-size: 1rem; color: var(--caneta); }
+.topo-conta h1 { max-width: none; }
+.topo-conta p { max-width: 60ch; color: var(--suave); }
+.topo-conta .ler-sentenca { background: transparent; color: var(--caneta); border-color: currentColor; font-size: 1rem; }
+.topo-conta .ler-sentenca:hover { background: var(--mesa); }
+main.calculo { padding-top: 2rem; }
+.calculo #conta, .calculo #resultado, .calculo #outros { min-width: 0; }
+.calculo #conta > section { margin: 0; padding-bottom: 1rem; border: 0; }
+.calculo #conta h2, #resultado .vazio h2 { font: 500 1.8rem/1.18 var(--editorial); letter-spacing: -.02em; }
+.calculo .verba { padding: .25rem 0 .75rem; border: none; margin: 0; background: transparent; }
+.calculo .verba + .verba { padding-top: 1rem; border-top: 1px solid var(--linha); }
+.calculo input:not([type=checkbox], [type=radio]), .calculo select { padding-inline: .65rem; border: 1px solid color-mix(in srgb, var(--suave) 62%, var(--papel)); background: var(--campo); min-height: 3.1rem; }
+.calculo .campos { gap: 1rem; }
+.calculo .campos small { font-size: .96rem; color: var(--suave); }
+.calculo .marcas { font-size: 1rem; }
+#conta #maisVerba { padding: .45rem 0; color: var(--caneta); border: none; margin-bottom: .85rem; }
+#conta #maisVerba::before { content: "+"; padding-right: .45rem; }
+#conta #maisVerba:hover { text-decoration: underline; }
+#valores > .campos { max-width: 18rem; }
+.ajuda-data summary { padding: .5rem 0; }
+#conta > .ajuste, #conta > #mesAmes, #resultado > .ajuste, #outros > .ajuste { padding: 0; border-top: 1px solid var(--linha); }
+.ajuste > summary { padding: 1.15rem 2rem 1.15rem 0; position: relative; list-style: none; line-height: 1.3; font-weight: 550; }
+.ajuste > summary::-webkit-details-marker { display: none; }
+.ajuste > summary::after { position: absolute; right: .3rem; top: 1rem; content: "+"; font-size: 1.35rem; color: var(--caneta); }
+.ajuste[open] > summary::after { content: "−"; }
+.ajuste > summary:hover { color: var(--caneta); }
+.ajuste > summary small:not(:empty) { display: block; margin-top: .35rem; color: var(--caneta); font-weight: 450; font-size: 1rem; }
+.ajuste .opcao, .ajuste > .simples, .ajuste > .bloco-casos { margin-top: 0; padding: 0 0 1rem; }
+.ajuste .opcao > .nota { margin: 0 0 .75rem; }
+.ajuste .regras label { font-size: 1rem; padding: .85rem; }
+.ajuste .regras label:has(:checked) { background: var(--mesa); border-color: var(--caneta); }
+#conta #limpar { font-size: 1rem; margin-top: 1.25rem; }
+#resultado .vazio, .total-geral { padding: 1.6rem; border-radius: .45rem; background: var(--mesa); }
+#resultado .vazio p { color: var(--suave); }
+.total-geral .valor-total { font: 500 clamp(2rem, 4vw, 2.9rem)/1.15 var(--editorial); color: var(--caneta); margin-top: .55rem; overflow-wrap: anywhere; }
+#resultado > .nota { margin-block: .7rem; }
+#resultado .acoes .botao { font-size: 1rem; }
+#resultado .bloco-casos { margin-bottom: 1.5rem; }
+@media (max-width: 60rem) {
+  #resultado { scroll-margin-top: 1rem; margin-top: 1.5rem; }
+  .calculo:has(.ajuste) #resultado { border-top: 1px solid var(--linha); padding-top: 1.5rem; }
+  .barra-total b { overflow-wrap: anywhere; }
+  .barra-total button { flex: none; }
+}
+@media (max-width: 44rem) {
+  .indice-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.3rem; }
+  .indice-areas a { font-size: 1rem; min-height: 3.75rem; }
+  .catalogo .lupa { display: block; }
+  .catalogo .capa { padding-bottom: .25rem; }
+  .catalogo #filtro input { font-size: 1.05rem; }
+  .opcoes-conta a { padding: 1.3rem 0; gap: 1rem; font-size: 1.05rem; }
+  .opcoes-conta b { font-size: 1.5rem; }
+  .opcoes-conta svg { width: 1.65rem; height: 1.65rem; }
+  .cabeca-tema #titulo, .topo-conta h1 { font-size: clamp(2.05rem, 8vw, 2.65rem); }
+  .cabeca-tema .largura { gap: .3rem; }
+  .partes .largura { gap: .55rem; justify-content: space-between; }
+  .partes a { font-size: 1rem; }
+  #tudo #resumo .frase { font-size: 1.125rem; }
+  .calculo .campos { gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.6rem), 1fr)); }
+  .calculo .campos.inteira { grid-template-columns: 1fr; }
+  .calculo .linha-valor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .calculo .linha-valor button { justify-self: start; }
+  .calculo .campos:has([name="de"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .calculo .campos:has([name="de"]) label:last-child { grid-column: 1 / -1; }
+  .calculo .campos span { line-height: 1.35; }
+  .calculo .campos label { display: flex; flex-direction: column; align-self: stretch; }
+  .calculo .campos label span { flex: 1; }
+  .calculo .campos label:has(small) span { flex: none; }
+  .topo-conta.capa { padding-block: 1rem 1.35rem; }
+  main.calculo { padding-top: 1.35rem; }
+  #resultado .vazio, .total-geral { padding: 1.15rem; }
+}
+@media (max-width: 27rem) {
+  .partes .largura { flex-wrap: wrap; justify-content: center; gap: 0; }
+  .partes a { text-align: center; flex: 1 0 33%; padding: .6rem .25rem; }
+  .partes a[aria-current] { background: var(--mesa); }
+  .partes .largura:has(#irTribunais[hidden]) a { flex-basis: 50%; }
+  #tudo section { scroll-margin-top: 6.5rem; }
+  .calculo .campos:has([name="pedido"]) { grid-template-columns: 1fr; }
+}
+@media (max-width: 25rem) {
+  .indice-areas { column-gap: .9rem; }
+  .indice-areas a { gap: .25rem; }
+  .indice-areas small { font-size: .91rem; }
+  .calculo .campos:has([name="de"]) { grid-template-columns: 1fr; }
+  .barra-total .largura { gap: .5rem; }
+  .barra-total b { font-size: 1.1rem; }
+  .barra-total button { padding: .5rem; font-size: 1rem; }
+}
+@media (max-width: 22rem) {
+  .indice-areas { grid-template-columns: 1fr; }
+  .partes a { font-size: .94rem; }
+}

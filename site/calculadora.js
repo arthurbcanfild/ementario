@@ -3,6 +3,7 @@ import { calcular, dataValida } from "./nucleo/calculo.js";
 import { lerSentenca, lerValor } from "./leitura.js";
 import { reais, numero, solto, br, hoje, NOMES, explicar, passo, notaIndices } from "./textos_calculo.js";
 import "./guardados.js";
+import { resumirAjustes } from "./ajustes.js";
 
 const $ = (id) => document.getElementById(id), conta = $("conta"), campo = (n) => conta.elements[n];
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -26,9 +27,9 @@ const dinheiro = (rotulo, v) => `<label><span>${rotulo}</span><input data-k="val
 const marca = (k, v, t) => `<label class="confere"><input type="checkbox" data-k="${k}" ${v ? "checked" : ""}><span>${t}</span></label>`;
 function desenharVerbas() {
   $("verbas").innerHTML = estado.verbas.map((v, i) => `<fieldset class="verba" data-lista="verbas" data-i="${i}"><legend class="so-leitor">Valor ${i + 1}</legend>
-    <div class="campos"><label><span>O que é</span><select data-k="nome">${[...new Set([...TIPOS, v.nome])].map((t) => `<option ${t === v.nome ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>${dinheiro(v.repete ? "Valor de cada mês (R$)" : "Valor (R$)", v.valor)}</div>
+    <div class="campos"><label><span>Tipo de verba</span><select data-k="nome">${[...new Set([...TIPOS, v.nome])].map((t) => `<option ${t === v.nome ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>${dinheiro(v.repete ? "Valor de cada mês (R$)" : "Valor (R$)", v.valor)}</div>
     <div class="campos">${data(v.repete ? "Primeiro mês" : "Corrigir desde", "correcao", v.correcao, v.avisoC && !v.correcao ? `A decisão diz: ${v.avisoC}` : "")}${v.repete ? data("Último mês", "ate", v.ate) : ""}${data("Juros desde", "juros", v.juros, v.avisoJ && !v.juros ? `A decisão diz: ${v.avisoJ}` : "")}</div>
-    ${AJUDA[v.nome] ? `<p class="nota">${AJUDA[v.nome]}</p>` : ""}
+    ${AJUDA[v.nome] ? `<details class="ajuda-data"><summary>Como escolher as datas?</summary><p class="nota">${AJUDA[v.nome]}</p></details>` : ""}
     <div class="marcas">${marca("repete", v.repete, "Repete todo mês")}${marca("dobro", v.dobro, "Em dobro")}${estado.verbas.length > 1 ? `<button class="botao texto" type="button" data-tirar>Tirar</button>` : ""}</div></fieldset>`).join("");
 }
 const desenharLista = (lista, rotulo) => { $(lista).innerHTML = estado[lista].map((x, i) => `<fieldset class="linha-valor" data-lista="${lista}" data-i="${i}"><legend class="so-leitor">${rotulo} ${i + 1}</legend>${dinheiro(`${rotulo} (R$)`, x.valor)}${data(lista === "custas" ? "Paga em" : "Pago em", "data", x.data)}<button class="botao texto" type="button" data-tirar>Tirar</button></fieldset>`).join(""); };
@@ -68,10 +69,11 @@ function pedidoAtual() {
 const nomeDaLinha = (l, p) => l.grupo === "honorarios" ? `Honorários${p.honorarios.pct ? ` (${String(p.honorarios.pct).replace(".", ",")}%${p.honorarios.sobre ? " do valor da causa" : ""})` : ""}` : l.grupo === "custas" ? "Custas" : `${p.verbas[l.verba].nome}${p.verbas[l.verba].dobro ? ", em dobro" : ""}`;
 
 function refazer() {
+  resumirAjustes(conta, estado);
   guardarRascunho(); if (!indices) return;
   const { faltam, pedido: p } = pedidoAtual(), caixa = $("resultado"); ultima = null;
   const lista = faltam.length ? `<div class="aviso"><p>Falta informar ${faltam.join("; ")}.</p></div>` : "";
-  if (!p.verbas.length || !dataValida(p.data)) { caixa.innerHTML = lista || `<div class="vazio"><h2>Resultado</h2><p>Preencha o valor e as datas. A conta aparece aqui na hora.</p></div>`; return barra(); }
+  if (!p.verbas.length || !dataValida(p.data)) { caixa.innerHTML = lista || `<div class="vazio"><h2>Resultado</h2><p>Preencha o valor e as datas. O total será atualizado automaticamente.</p></div>`; return barra(); }
   const r = calcular(p, indices); ultima = { p, r };
   const linhas = r.linhas.map((l) => `<tr><th scope="row">${esc(nomeDaLinha(l, p))}${l.parcelas.length > 1 ? `<small>${l.parcelas.length} parcelas</small>` : ""}</th><td class="n">${numero(l.corrigido)}</td><td class="n">${numero(l.acrescimo)}</td><td class="n"><b>${numero(l.total)}</b></td></tr>`).join("");
   const extra = (nome, v, sinal = "") => `<tr class="extra"><th scope="row" colspan="3">${nome}</th><td class="n"><b>${sinal}${numero(v)}</b></td></tr>`;
@@ -116,7 +118,7 @@ conta.addEventListener("click", (e) => { const b = e.target.closest("[data-tirar
 const somar = (lista, item) => { estado[lista].push(item); desenharTudo(); [...$(lista).querySelectorAll("[data-lista]")].at(-1).querySelector("input,select").focus(); };
 $("maisVerba").onclick = () => { const u = estado.verbas.at(-1); somar("verbas", nova({ nome: TIPOS.find((t) => !estado.verbas.some((v) => v.nome === t)) ?? "Cobrança", juros: u?.juros ?? "" })); };
 $("maisCusta").onclick = () => somar("custas", { valor: 0, data: "" }); $("maisPagamento").onclick = () => somar("pagamentos", { valor: 0, data: "" });
-$("limpar").onclick = () => { if (!confirm("Apagar tudo o que foi preenchido?")) return; conta.reset(); estado = vazio(); campo("data").value = hoje(); desenharTudo(); scrollTo({ top: 0 }); };
+$("limpar").onclick = () => { if (!confirm("Apagar tudo o que foi preenchido?")) return; conta.reset(); estado = vazio(); campo("data").value = hoje(); desenharTudo(); for (const d of conta.querySelectorAll(".ajuste")) d.open = false; scrollTo({ top: 0 }); };
 $("verConta").onclick = () => $("resultado").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 new IntersectionObserver(([x]) => $("barraTotal").classList.toggle("escondida", x.isIntersecting), { rootMargin: "0px 0px -80px" }).observe($("resultado"));
 
@@ -156,6 +158,8 @@ usar.onclick = () => {
   if (m.has("regra")) { porCampo("tipo", a.regra.tipo); porCampo("indice", a.regra.indice); porCampo("taxa", String(a.regra.taxa).replace(".", ",")); }
   if (m.has("honorarios")) { const h = a.honorarios; porCampo("hSobre", h.pct ? h.sobre : "fixo"); if (h.pct) porCampo("hPct", String(h.pct).replace(".", ",")); else porCampo("hValor", solto(h.valor)); }
   if (a.juizado) porCampo("juizado", true);
+  if (m.has("regra")) $("regra").open = true;
+  if (m.has("honorarios")) $("extras").open = true;
   janela.close(); desenharTudo(); $("valores").scrollIntoView(); recado("Preenchido. Confira os valores e as datas.");
 };
 

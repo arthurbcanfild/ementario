@@ -22,29 +22,34 @@
 </head>
 <body data-area="Família e sucessões">
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculadora.html" aria-current="page"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
-  <div class="capa"><div class="largura">
-    <nav class="contas" aria-label="Calculadoras"><a href="calculadora.html">Sentença</a><a href="pensao.html" aria-current="page">Pensão</a><a href="juros.html">Juros</a><a href="dano-moral.html">Dano moral</a></nav>
-    <h1>Quanto há de pensão atrasada?</h1>
-    <p>A conta sai com correção e juros, separada entre a cobrança com prisão e a penhora. Nada é enviado.</p>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculos.html" aria-current="page">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="capa topo-conta"><div class="largura">
+    <a href="calculos.html" class="voltar">Todos os cálculos</a>
+    <h1>Pensão atrasada</h1>
+    <p>Informe o valor mensal e o período em atraso.</p>
   </div></div>
 </header>
 <main class="largura calculo">
 <form id="conta" autocomplete="off" novalidate>
-  <section><h2>A pensão</h2>
+  <section><h2>Valor e período</h2>
     <div class="campos"><label><span>Valor fixado em</span><select name="tipoValor"><option value="reais">Reais</option><option value="salario">% do salário mínimo</option></select></label><label><span id="rotuloValor">Valor por mês (R$)</span><input name="valor" inputmode="decimal" placeholder="0,00"></label></div>
     <div class="campos"><label><span>Primeiro mês atrasado</span><input type="month" name="de" min="2000-01" placeholder="mm/aaaa"></label><label><span>Último mês</span><input type="month" name="ate" min="2000-01" placeholder="mm/aaaa"></label><label><span>Dia do vencimento</span><input name="dia" inputmode="numeric" value="10"></label></div>
   </section>
-  <section id="mesAmes" hidden><h2>Mês a mês</h2>
-    <p class="nota">Em “Pagou no mês”, escreva só o que foi pago naquele mesmo mês. Essa parte não gera juros. Se o valor devido mudou, corrija o mês em que mudou.</p>
-    <div id="lista"></div></section>
-  <section><h2>Pagou com atraso?</h2><p class="nota">Use só para dinheiro que entrou depois e não está na tabela do mês a mês, como um depósito no processo ou um acerto de vários meses. A dívida cresce até o dia do pagamento, e ele abate primeiro o mês mais antigo.</p><div id="pagamentos"></div><button class="botao texto" type="button" id="maisPagamento">Incluir pagamento atrasado</button></section>
-  <section><h2>A cobrança</h2>
-    <div class="campos"><label><span>Data do pedido</span><input type="date" name="pedido"><small>Na Justiça. Se ainda não foi feito, deixe em branco.</small></label><label><span>Calcular até</span><input type="date" name="data"></label></div>
-    <label class="confere no-alto"><input type="checkbox" name="multa"><span>Na penhora, passou o prazo de 15 dias: somar a multa de 10% e os honorários de 10% (art. 523 do CPC)</span></label>
+  <section><h2>Datas da cobrança</h2>
+    <div class="campos"><label><span>Data do pedido judicial</span><input type="date" name="pedido"><small>Deixe em branco se ainda não fez o pedido.</small></label><label><span>Calcular até</span><input type="date" name="data"></label></div>
   </section>
-  <section id="regra"><h2>Correção e juros</h2>
-    <div class="regras" role="radiogroup" aria-label="Regra de correção e juros">
+  <details class="ajuste" id="mesAmes" hidden>
+    <summary>Valores e pagamentos mês a mês<small></small></summary>
+    <div class="opcao"><p class="nota">Em “Pagou no mês”, escreva só o que foi pago naquele mesmo mês. Essa parte não gera juros. Se o valor devido mudou, corrija o mês em que mudou.</p>
+    <div id="lista"></div></div>
+  </details>
+  <details class="ajuste" id="pagos">
+    <summary>Pagamentos feitos com atraso<small></small></summary>
+    <div class="opcao"><p class="nota">Use só para dinheiro que entrou depois e não está na tabela do mês a mês, como um depósito no processo ou um acerto de vários meses. A dívida cresce até o dia do pagamento, e ele abate primeiro o mês mais antigo.</p><div id="pagamentos"></div><button class="botao texto" type="button" id="maisPagamento">Incluir pagamento atrasado</button></div>
+  </details>
+  <details class="ajuste" id="regra">
+    <summary>Correção e juros<small></small></summary>
+    <div class="opcao"><div class="regras" role="radiogroup" aria-label="Regra de correção e juros">
       <label><input type="radio" name="tipo" value="mista" checked><span><b>Índice e taxa até 29/08/2024, lei nova depois</b> INPC e 1% ao mês; desde 30/08/2024, IPCA mais taxa legal, que juntos equivalem à Selic.</span></label>
       <label><input type="radio" name="tipo" value="titulo"><span><b>Só o que está na sentença ou no acordo, até o fim</b> O mesmo índice e a mesma taxa em todo o período.</span></label>
       <label><input type="radio" name="tipo" value="stj"><span><b>Selic até 29/08/2024, lei nova depois</b> Para quando o juiz aplica o Tema 1.368 do STJ também ao período antigo.</span></label>
@@ -52,9 +57,13 @@
     <div class="campos" data-so="mista titulo"><label><span>Índice de correção</span><select name="indice"><option value="INPC">INPC</option><option value="IPCA">IPCA</option><option value="IPCAE">IPCA-E</option><option value="IGPM">IGP-M</option></select></label><label><span>Juros ao mês (%)</span><input name="taxa" inputmode="decimal" value="1"></label></div>
     <details class="dobra-calc"><summary>Qual regra usar?</summary>
       <p>Primeiro, a que estiver escrita na sentença ou no acordo. Correção e juros entram mesmo quando o documento não fala deles, a partir do vencimento de cada mês.</p>
-      <p>Em 2026, a 10ª Câmara de Direito Civil do TJSC decidiu dos dois jeitos: <a href="https://eprocwebcon.tjsc.jus.br/consulta2g/externo_controlador.php?acao=jurisprudencia@jurisprudencia/download_inteiro_teor&amp;id_jurisprudencia=321785864890251663282964045835" target="_blank" rel="noopener">INPC e 1% até 29/08/2024 e Selic depois</a>, e <a href="https://eprocwebcon.tjsc.jus.br/consulta2g/externo_controlador.php?acao=jurisprudencia@jurisprudencia/download_inteiro_teor&amp;id_jurisprudencia=321784300707743581318190057068" target="_blank" rel="noopener">INPC e 1% até o fim</a>, porque era o que estava na decisão cobrada.</p></details>
-  </section>
-  <button class="botao texto" type="button" id="limpar">Apagar tudo e recomeçar</button>
+      <p>Em 2026, a 10ª Câmara de Direito Civil do TJSC decidiu dos dois jeitos: <a href="https://eprocwebcon.tjsc.jus.br/consulta2g/externo_controlador.php?acao=jurisprudencia@jurisprudencia/download_inteiro_teor&amp;id_jurisprudencia=321785864890251663282964045835" target="_blank" rel="noopener">INPC e 1% até 29/08/2024 e Selic depois</a>, e <a href="https://eprocwebcon.tjsc.jus.br/consulta2g/externo_controlador.php?acao=jurisprudencia@jurisprudencia/download_inteiro_teor&amp;id_jurisprudencia=321784300707743581318190057068" target="_blank" rel="noopener">INPC e 1% até o fim</a>, porque era o que estava na decisão cobrada.</p></details></div>
+  </details>
+  <details class="ajuste" id="prazo">
+    <summary>Multa e honorários por atraso<small></small></summary>
+    <div class="opcao"><label class="confere no-alto"><input type="checkbox" name="multa"><span>Na penhora, passou o prazo de 15 dias: somar a multa de 10% e os honorários de 10% (art. 523 do CPC)</span></label></div>
+  </details>
+  <button class="botao texto" type="button" id="limpar">Limpar cálculo</button>
 </form>
 <section id="resultado" aria-live="polite"></section>
 </main>

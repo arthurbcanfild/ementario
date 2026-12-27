@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Temas prontos | Ementário</title>
+<title>Temas | Ementário</title>
 <meta name="description" content="Como os tribunais vêm decidindo assuntos comuns: resumo, números por ano e decisões dos dois lados, com link oficial.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
@@ -23,23 +23,31 @@
 <link rel="modulepreload" href="guardados.js">
 <link rel="modulepreload" href="nucleo/sinonimos.js">
 </head>
-<body>
+<body class="catalogo">
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html" aria-current="page">Temas</a><a href="calculadora.html"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html" aria-current="page">Temas</a><a href="calculos.html">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
   <div class="capa"><div class="largura">
-    <h1>Temas por área</h1>
+    <h1>Temas por <em>área</em></h1>
     <form id="filtro" role="search" hidden>
-      <div class="caixa"><input id="f" type="search" enterkeyhint="done" autocomplete="off" aria-label="Procurar um tema" aria-controls="temas" placeholder="Procurar tema: pensão, pix…"></div>
-      <div class="opcoes-temas"><label class="do-estado" id="caixaEstado" hidden>Estado para comparar <select id="estado"></select></label>
+      <div class="caixa">
+        <svg class="lupa" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input id="f" type="search" enterkeyhint="done" autocomplete="off" aria-label="Procurar um tema" aria-controls="temas" placeholder="Buscar em todos os temas"></div>
+      <details class="preferencias" id="preferencias">
+        <summary>Comparar tribunais<span id="filtrosTemas"></span></summary>
+        <div class="opcoes-temas"><label class="do-estado" id="caixaEstado" hidden>Estado para comparar <select id="estado"></select></label>
       <label class="so-diferem" id="caixaDif" hidden><input type="checkbox" id="dif"> <span id="nomeDif">Só onde STJ e TJSC diferem</span></label></div>
+      </details>
     </form>
   </div></div>
 </header>
 <main class="largura">
-<p id="quantos" role="status" hidden></p>
+<div class="estado-temas">
+  <button type="button" id="todasAreas" class="ler" hidden>Todas as áreas</button>
+  <p id="quantos" role="status" hidden></p>
+</div>
 <div id="temas"><p class="carregando">Carregando…</p></div>
 <div id="naBase"></div>
-<p><a href="a-decidir.html">O que o STJ e o STF ainda vão decidir</a></p>
+<p><a href="a-decidir.html">Julgamentos pendentes no STJ e no STF</a></p>
 <noscript><p>Esta página precisa de JavaScript ligado.</p></noscript>
 </main>
 <footer class="pe"><div class="largura">

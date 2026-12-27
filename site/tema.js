@@ -43,16 +43,16 @@ $("resumo").addEventListener("toggle", nomearAbrir, true); // "toggle" não sobe
 addEventListener("beforeprint", () => { for (const d of pontos()) d.open = true; }); // fechado, o tópico não sai no papel
 function desenharResumo() {
   const abertos = pontos().map((d) => d.open); // o que a pessoa abriu antes de os dados chegarem continua aberto
-  ({ cita, comCitas } = citasDe(T)); $("resumo").innerHTML = resumoDoTema(T); pontos().forEach((d, i) => { d.open = abertos[i] || matchMedia("(min-width: 45rem)").matches; }); nomearAbrir(); const R = T.texto; if (!R) return;
+  ({ cita, comCitas } = citasDe(T)); $("resumo").innerHTML = resumoDoTema(T); pontos().forEach((d, i) => { d.open = !!abertos[i]; }); nomearAbrir(); const R = T.texto; if (!R) return;
   const lado = (k) => (R[k].length ? `<div><h3>${esc(T.lados[k])}</h3><ul class="exemplos-lado">${R[k].map((id) => { const d = porId.get(id); return d ? `<li>${escRS(d.nota.texto)} <span class="junto">${cita(id)}</span></li>` : ""; }).join("")}</ul></div>` : `<div><h3>${esc(T.lados[k])}</h3><p>Nenhum entre os acórdãos lidos.</p></div>`);
   $("lados").innerHTML = `<details><summary><h2>Decisões dos dois lados</h2></summary><div class="dois-lados">${lado("favor")}${lado("contra")}</div></details>`; $("lados").hidden = false;
 }
 
 // ---------- comparação entre tribunais
 function desenharTribunais() {
-  const h = quadroTribunais(T, comCitas, est.comparar), aberto = $("tribunais").firstElementChild?.open; $("tribunais").hidden = $("irTribunais").hidden = !h;
-  $("tribunais").innerHTML = h && h.replace(/^\s*(<h2[^>]*>.*?<\/h2>)/, "<details><summary>$1</summary>") + "</details>"; // recolhido: o que o STF e o STJ já fixaram vem antes
-  if (aberto) $("tribunais").firstElementChild.open = true;
+  const h = quadroTribunais(T, comCitas, est.comparar);
+  $("tribunais").hidden = $("irTribunais").hidden = !h;
+  $("tribunais").innerHTML = h;
   $("marcar").innerHTML = botoesTribunais(T.dim.tribunal, est.comparar);
 }
 // Os mesmos botões aparecem nos números e na comparação. Marcar um muda os dois, a lista e o endereço, para o link abrir igual.
@@ -70,7 +70,7 @@ function marcar(e) {
 for (const x of ["marcar", "tribunais"]) $(x).addEventListener("click", marcar);
 $("tribunais").addEventListener("click", (e) => {
   const b = e.target.closest("[data-tribunal]"); if (!b) return;
-  est.tribunal = b.dataset.tribunal; est.orgao = ""; desenharFiltros(); refazer(); $("acordaos").scrollIntoView();
+  est.tribunal = b.dataset.tribunal; est.orgao = ""; desenharFiltros(); refazer(); location.hash = "acordaos";
 });
 
 // ---------- números
@@ -128,6 +128,7 @@ function desenharLista(zerar = true) {
     // a pesquisa diz os tribunais do tema: sozinha, ela abriria também com o TRF4, que não entra nestes números
     for (const t of est.tribunal ? [est.tribunal] : est.comparar.join() === `STJ,${CONFIG.estado}` ? ["STF", ...est.comparar] : est.comparar) u.append("t", t); if (est.orgao) u.append("orgao", est.orgao); if (est.resultado && !doTST()) u.append("resultado", est.resultado); if (est.ano) { u.set("de", `${est.ano}-01-01`); u.set("ate", `${est.ano}-12-31`); } if (est.ordem === "recentes") u.set("ordem", "recentes");
     $("naPesquisa").href = "./?" + u;
+    $("reverFiltros").hidden = !(est.tribunal || est.orgao || est.ano || est.resultado || est.recortes.size || est.quem !== null || est.comparar.join() !== padrao().join());
     const total = somar().total;
     $("notaLista").textContent = visiveis.length ? `Aqui estão ${num(visiveis.length)} dos ${num(total)} acórdãos com esses filtros: os lidos para o resumo, os mais novos e exemplos de cada recorte.` : `Nenhum dos acórdãos separados para esta página tem esses filtros. Veja todos na pesquisa.`;
   }
@@ -186,20 +187,32 @@ document.addEventListener("click", (e) => {
 });
 $("folha").addEventListener("click", (e) => { if (e.target === $("folha") || e.target.closest("[data-fechar]")) $("folha").close(); });
 
-// o atalho para uma parte recolhida já abre a parte
-const abrirParte = (id) => { const d = id && $(id)?.firstElementChild; if (d?.tagName === "DETAILS") d.open = true; };
-$("partes").addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) abrirParte(a.hash.slice(1)); });
-
-// A barra marca a parte que está na tela.
-function marcarParte() {
-  const barra = $("partes").firstElementChild, links = [...barra.querySelectorAll("a:not([hidden])")], naTela = new Set();
-  const vigia = new IntersectionObserver((es) => {
-    for (const e of es) naTela[e.isIntersecting ? "add" : "delete"]("#" + e.target.id);
-    const aqui = links.find((a) => naTela.has(a.hash)); if (!aqui) return;
-    for (const a of links) a === aqui ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current");
-    barra.scrollLeft = aqui.offsetLeft - barra.offsetLeft - 60;
-  }, { rootMargin: "-15% 0px -70%" });
-  for (const a of links) vigia.observe($(a.hash.slice(1)));
+// Uma seção de cada vez. Mantém os endereços antigos e a navegação pelo histórico.
+// As orientações acompanham as súmulas e os exemplos acompanham o resumo.
+function mostrarParte(rolar = false) {
+  const id = location.hash.slice(1), alvo = id && $(id);
+  const grupo = alvo?.closest?.("#tudo > section")?.id;
+  const pedido = ({ orientacoes: "oficial", lados: "resumo" })[grupo] || grupo;
+  const links = [...$("partes").querySelectorAll("a:not([hidden])")];
+  const atual = links.find(a => a.hash === "#" + pedido) ?? links[0];
+  const chave = atual.hash.slice(1);
+  for (const link of links) {
+    if (link === atual) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+  for (const bloco of $("tudo").children) {
+    const parte = bloco.id === "orientacoes" ? "oficial" : !bloco.id || bloco.id === "lados" ? "resumo" : bloco.id;
+    bloco.classList.toggle("fora-da-leitura", parte !== chave);
+  }
+  if (chave === "numeros") desenharNumeros(); // o gráfico precisa da largura do painel visível
+  if (id === "lados") {
+    const caixa = $(id)?.querySelector("details");
+    if (caixa) caixa.open = true;
+  }
+  if (rolar) {
+    const destino = grupo && !alvo.closest("[hidden], .fora-da-leitura") ? alvo : $(chave);
+    destino.scrollIntoView({ block: "start" });
+  }
 }
 
 try {
@@ -209,10 +222,13 @@ try {
   // o link pode trazer os tribunais; sem isso, vale o estado escolhido antes ou o padrão
   const doLink = emOrdem(T.dim.tribunal.filter((s) => (p0.get("comparar") ?? "").split("-").includes(s))); est.comparar = doLink.length ? doLink : padraoDe(T.dim.tribunal, lerEstado());
   document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("assuntos").textContent = `Assuntos: ${assuntos(T.assuntos)}.`; $("compartilhar").hidden = false;
+  $("area").href = `entendimentos.html?area=${encodeURIComponent(T.area)}`;
+  $("area").textContent = `Temas · ${T.area}`;
   $("tudo").hidden = $("partes").hidden = false; $("tudo").classList.remove("so-resumo"); $("carregando").hidden = true;
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${doTST() ? `<p class="nota">No TST, o mesmo acórdão costuma tratar de vários assuntos. Aqui o resultado é o deste assunto, tirado do trecho da ementa que fala dele; na pesquisa, aparece o do recurso inteiro. Boa parte é agravo contra a decisão que barrou o recurso: quando ele é negado, em geral o TST não chegou a examinar o assunto.</p>` : ""}${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
-  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); ligarFerramenta(); desenharOrientacoes(); desenharLista(); marcarParte();
-  abrirParte(location.hash.slice(1)); if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); ligarFerramenta(); desenharOrientacoes(); desenharLista();
+  mostrarParte(!!location.hash);
+  window.addEventListener("hashchange", () => mostrarParte(true));
 } catch (e) {
   if (!e.semTema) console.error(e);
   $("carregando").hidden = true; $("titulo").textContent = "Temas"; $("aviso").hidden = false; $("aviso").classList.add("erro");
