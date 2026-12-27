@@ -1,4 +1,5 @@
-primary_region = "gru"
+app = "projeto-jurisprudencia"
+primary_region = "iad"
 
 [build]
   dockerfile = "Dockerfile"
