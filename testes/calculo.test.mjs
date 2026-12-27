@@ -37,7 +37,7 @@ test("leitura da sentença acha valores, datas, regra e honorários", () => {
   assert.equal(lerSentenca("Condeno ao pagamento de R$ 500,00, com juros pela taxa Selic desde a citação.").regra.tipo, "stj"); assert.equal(lerSentenca("Nego provimento ao recurso."), null); assert.equal(lerSentenca(""), null);
 });
 test("calculadora não manda nada para fora", () => { // os programas de leitura moram no próprio site
-  for (const f of ["calculadora.js", "leitura.js", "leitor.js", "nucleo/calculo.js", "nucleo/juros.js", "pensao.js", "nucleo/pensao.js", "textos_calculo.js"]) assert.doesNotMatch(fs.readFileSync(`site/${f}`, "utf8").replace(/href="https?:[^"]*"/g, ""), /https?:\/\/|sendBeacon|XMLHttpRequest|localStorage/, f);
+  for (const f of ["calculadora.js", "leitura.js", "leitor.js", "nucleo/calculo.js", "nucleo/juros.js", "pensao.js", "nucleo/pensao.js", "juros.js", "dano-moral.js", "nucleo/danomoral.js", "textos_calculo.js"]) assert.doesNotMatch(fs.readFileSync(`site/${f}`, "utf8").replace(/href="https?:[^"]*"|^const TJSC = .*$/gm, ""), /https?:\/\/|sendBeacon|XMLHttpRequest|localStorage/, f);
   assert.match(fs.readFileSync("site/leitor.js", "utf8"), /workerPath.*corePath.*langPath/);
 });
 test("juros do contrato: média do mês, faixas e parcela", async () => {
@@ -63,4 +63,17 @@ test("pensão atrasada: ritos, pagamentos e salário mínimo", async () => {
   perto(p.prisao, 1519.26); perto(p.penhora, 6827.5); perto(p.multa, 682.75); perto(p.total, 1519.26 + 6827.5 * 1.2); assert.equal(p.linhas[0].total, 0); assert.ok(p.linhas[1].abatido > 130);
   const so = P.pensao({ data: "2026-12-26", pedido: "", regra, parcelas: sem, pagamentos: [{ data: "2026-12-20", valor: 9000, onde: "prisao" }] }, indices); assert.equal(so.prisao, 0); assert.ok(so.sobra > 7000 && so.avisos.includes("sobra"));
   assert.deepEqual(["2023-04", "2023-05", "2024-12", "2026-01"].map((m) => P.salarioDe(I.SALARIO, m)), [1302, 1320, 1412, 1621]); assert.ok(P.faltaSalario(I.SALARIO, "2090-01"));
+});
+test("dano moral: faixas, metade do meio, comparação e dados sem ementa", async () => {
+  const D = await import("../site/nucleo/danomoral.js"), dados = JSON.parse(fs.readFileSync("site/dano-moral-tjsc.json", "utf8")), casos = D.abrirCasos(dados), tela = fs.readFileSync("site/dano-moral.js", "utf8");
+  assert.deepEqual([1000, 2000, 2000.01, 5000, 10000, 100000, 100001].map(D.faixaDe), [0, 0, 1, 2, 4, 9, 10]);
+  const c = [1, 2, 3, 3, 3, 8, 9, 50].map((v) => ({ valor: v * 1000 })), r = D.resumo(c); assert.deepEqual([r.n, r.de, r.ate, r.dentro, r.comum, r.repete, r.menor, r.maior], [8, 2000, 9000, 6, 3000, 3, 1000, 50000]); assert.equal(D.resumo([]), null);
+  assert.deepEqual(D.comparar(c, 3000), { menos: 2, igual: 3, mais: 3 }); const f = D.porFaixa(c); assert.deepEqual([f[0].i, f.at(-1).i, f.reduce((s, x) => s + x.n, 0)], [0, 8, 8]);
+  assert.equal(new Set(casos.map((x) => x.processo)).size, casos.length); assert.deepEqual(Object.keys(dados).sort(), ["assuntos", "ate", "casos", "de", "orgaos"]);
+  for (const x of casos) { assert.match(x.id, /^\d{20,}$/); assert.match(x.processo, /^\d{7}-\d\d\.\d{4}\.8\.24\.\d{4}$/); assert.match(x.data, /^202[4-9]-\d\d-\d\d$/); assert.ok(x.orgao && x.feito && x.valor >= 300 && x.valor <= 1e6); }
+  for (const a of dados.assuntos) { assert.match(tela, new RegExp(`["\\s]${a}"?: \\["`), a); const n = casos.filter((x) => x.assunto === a), m = D.resumo(n); assert.ok(m.n >= 20 && m.dentro >= m.n / 2, a); }
+  // decisões lidas uma a uma na ementa
+  const valor = (p) => { const x = casos.find((y) => y.processo === p); return x && [x.valor, x.feito, x.cada]; }, temas = new Set(JSON.parse(fs.readFileSync("temas/temas.json", "utf8")).map((x) => x.slug));
+  assert.deepEqual(valor("5005901-45.2021.8.24.0045"), [8000, "reduziu", false]); assert.deepEqual(valor("5038187-74.2023.8.24.0023"), [1000, "fixou", true]); assert.deepEqual(valor("5057303-89.2021.8.24.0038"), [8000, "aumentou", false]);
+  for (const [, t] of tela.matchAll(/", "([a-z-]+)"\],/g)) assert.ok(temas.has(t), t);
 });
