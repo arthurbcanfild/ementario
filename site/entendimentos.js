@@ -65,4 +65,9 @@ try {
   };
   $("filtro").addEventListener("submit", e => { e.preventDefault(); $("f").blur(); });
   desenhar();
-} catch { $("temas").innerHTML = "<p>Não foi possível carregar os temas. Confira sua conexão e recarregue a página.</p>"; }
+} catch {
+  const caixa = $("temas");
+  const aviso = "<p>Não foi possível carregar os filtros dos temas. Confira sua conexão e recarregue a página.</p>";
+  if (caixa.querySelector("[data-catalogo-estatico]")) caixa.insertAdjacentHTML("afterbegin", aviso);
+  else caixa.innerHTML = aviso;
+}

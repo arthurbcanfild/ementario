@@ -81,6 +81,13 @@ Atualizado em 27/12/2026.
 - **Minha pasta (`site/guardados.js`):** os acórdãos guardados ficam no `localStorage` do navegador. Nada é enviado.
 - **Revisão visual de 26/12/2026:** a lista de Entendimentos virou a mesma gaveta de pastas do início (no celular, de cerca de 25 telas para menos de 3), com caixa de pesquisa e filtro dos temas em que STJ e TJSC diferem. Na página do tema, "Decisões dos dois lados" abre ao toque no celular e a barra marca a parte que está na tela. Cobertura mais enxuta.
 
+### SEO técnico — 27/12/2026
+- A montagem inclui a página de Cálculos no sitemap, gera canônicas e metadados únicos para todas as páginas públicas e mantém Minha pasta, o molde de tema e a página 404 fora da indexação. A data global da base não é usada como `lastmod` de cada URL.
+- A mesma função monta o início no HTML de publicação e no navegador. O catálogo de temas tem links nativos em áreas expansíveis se os filtros ainda não estiverem disponíveis. Nenhuma fórmula ou dado jurídico mudou.
+- Cartões de compartilhamento usam a imagem existente (1200 × 630), títulos, descrições e texto alternativo. JSON-LD descreve o site, as páginas e caminhos de navegação; o Google não aceita nome de site próprio em subdiretório, como este GitHub Pages, e não há garantia de resultado destacado.
+- O sitemap público será `https://arthurbcanfild.github.io/projeto-jurisprudencia/sitemap.xml`. Não usamos `robots.txt` dentro do subdiretório: buscadores leem esse arquivo no início do host. A exclusão é feita por `noindex` no HTML.
+- Search Console: a tag de verificação já está configurada e a montagem a preserva. O dono deve conferir a propriedade com prefixo de URL, confirmar se aparece como verificada e enviar `sitemap.xml` em Sitemaps. Inspecionar o início, Temas e Cálculos e solicitar indexação se necessário. Consultar os relatórios de Páginas e Desempenho para acompanhar cobertura e termos pesquisados; não há prazo garantido para aparecer.
+
 ## Depende de uma pessoa
 1. ~~Tornar o repositório público~~: feito em 26/12/2026.
 2. ~~Publicar~~: feito em 26/12/2026.
