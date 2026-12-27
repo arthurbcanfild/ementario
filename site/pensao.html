@@ -36,9 +36,9 @@
     <div class="campos"><label><span>Primeiro mês atrasado</span><input type="month" name="de" min="2000-01" placeholder="mm/aaaa"></label><label><span>Último mês</span><input type="month" name="ate" min="2000-01" placeholder="mm/aaaa"></label><label><span>Dia do vencimento</span><input name="dia" inputmode="numeric" value="10"></label></div>
   </section>
   <section id="mesAmes" hidden><h2>Mês a mês</h2>
-    <p class="nota">Escreva o que foi pago no próprio mês. Se o valor devido mudou, corrija o mês em que mudou.</p>
+    <p class="nota">Em “Pagou no mês”, escreva só o que foi pago naquele mesmo mês. Essa parte não gera juros. Se o valor devido mudou, corrija o mês em que mudou.</p>
     <div id="lista"></div></section>
-  <section><h2>Pagou alguma parte depois?</h2><p class="nota">Pagamento feito com atraso, desconto em folha ou depósito no processo.</p><div id="pagamentos"></div><button class="botao texto" type="button" id="maisPagamento">Descontar um pagamento</button></section>
+  <section><h2>Pagou com atraso?</h2><p class="nota">Use só para dinheiro que entrou depois e não está na tabela do mês a mês, como um depósito no processo ou um acerto de vários meses. A dívida cresce até o dia do pagamento, e ele abate primeiro o mês mais antigo.</p><div id="pagamentos"></div><button class="botao texto" type="button" id="maisPagamento">Incluir pagamento atrasado</button></section>
   <section><h2>A cobrança</h2>
     <div class="campos"><label><span>Data do pedido</span><input type="date" name="pedido"><small>Na Justiça. Se ainda não foi feito, deixe em branco.</small></label><label><span>Calcular até</span><input type="date" name="data"></label></div>
     <label class="confere no-alto"><input type="checkbox" name="multa"><span>Na penhora, passou o prazo de 15 dias: somar a multa de 10% e os honorários de 10% (art. 523 do CPC)</span></label>
