@@ -1,14 +1,11 @@
 // Calculadora de cumprimento de sentença: liga o formulário à conta. O rascunho fica só nesta aba e some quando ela fecha.
 import { calcular, dataValida } from "./nucleo/calculo.js";
 import { lerSentenca, lerValor } from "./leitura.js";
+import { reais, numero, solto, br, hoje, NOMES, explicar, passo, notaIndices } from "./textos_calculo.js";
 import "./guardados.js";
 
 const $ = (id) => document.getElementById(id), conta = $("conta"), campo = (n) => conta.elements[n];
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const reais = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }).replace(/\u00a0/g, " "), numero = (v) => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), solto = (v) => v ? numero(v) : "";
-const br = (d) => d ? d.split("-").reverse().join("/") : "", hoje = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
-const porcento = (v, casas = 4) => `${(v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: casas })}%`;
-const NOMES = { INPC: "INPC", IPCA: "IPCA", IPCAE: "IPCA-E", IGPM: "IGP-M", SELIC: "Selic", LEGAL: "taxa legal" };
 let relogio; const recado = (t) => { $("recado").textContent = t; $("recado").hidden = false; clearTimeout(relogio); relogio = setTimeout(() => ($("recado").hidden = true), 3500); };
 
 const TIPOS = ["Dano moral", "Dano material", "Dano estético", "Restituição", "Cobrança", "Aluguéis", "Lucros cessantes", "Multa"];
@@ -68,19 +65,7 @@ function pedidoAtual() {
   return { faltam, pedido: { data: d, verbas, honorarios, custas: listas.custas.map((c) => ({ valor: c.valor, correcao: c.data })), pagamentos: listas.pagamentos, multa: multa && campo("multaFim").value ? { fim: campo("multaFim").value, honorarios: !campo("juizado").checked } : null,
     regra: { tipo: campo("tipo").value, indice: campo("indice").value, taxa: taxaDe("taxa"), antes: campo("antes").checked ? "menos" : "" } } };
 }
-const explicar = (r) => {
-  const i = r.indice ? NOMES[r.indice] : "", t = `${String(r.taxa).replace(".", ",")}% ao mês`;
-  if (r.tipo === "titulo") return `${i ? `Correção pelo ${i}` : "Sem correção"} e juros simples de ${t} em todo o período, como está na decisão.`;
-  if (r.tipo === "mista") return `Até 29/08/2024: ${i ? `correção pelo ${i}` : "sem correção"} e juros simples de ${t}. Desde 30/08/2024: correção pelo IPCA e juros pela taxa legal (Lei 14.905/2024).`;
-  return `Correção pelo ${i || "índice nenhum"} enquanto não há juros. Com juros, até 29/08/2024: só a Selic, em soma simples, que já inclui a correção (Tema 1.368 do STJ). Desde 30/08/2024: correção pelo IPCA e juros pela taxa legal (Lei 14.905/2024).${r.antes ? " Antes de a correção começar, a Selic entrou com o IPCA descontado." : ""}`;
-};
 const nomeDaLinha = (l, p) => l.grupo === "honorarios" ? `Honorários${p.honorarios.pct ? ` (${String(p.honorarios.pct).replace(".", ",")}%${p.honorarios.sobre ? " do valor da causa" : ""})` : ""}` : l.grupo === "custas" ? "Custas" : `${p.verbas[l.verba].nome}${p.verbas[l.verba].dobro ? ", em dobro" : ""}`;
-const passo = (x) => `${br(x.de)} a ${br(x.ate)}: ${NOMES[x.oque] ?? x.oque} ${x.modo === "x" ? porcento(x.valor - 1) : porcento(x.valor)}`;
-const mesPor = (s) => { const [a, m] = s.split("-"); return `${m}/${a}`; };
-function notaIndices(r, p) {
-  const falta = {}; for (const f of r.faltas) { const [s, m] = f.split(" "); (falta[s] ??= []).push(m); }
-  return Object.entries(falta).map(([s, m]) => { m.sort(); return s === "LEGAL" || s === "SELIC" ? `A ${NOMES[s]} de ${mesPor(m[0])}${m.length > 1 ? ` a ${mesPor(m.at(-1))}` : ""} ainda não está no site: esses juros não entraram.` : `O ${NOMES[s]} de ${mesPor(m[0])}${m.length > 1 ? " em diante" : ""} ainda não entrou no site: a correção para no mês anterior.`; });
-}
 
 function refazer() {
   guardarRascunho(); if (!indices) return;
@@ -101,7 +86,7 @@ function refazer() {
       <p>${explicar(p.regra)}</p>
       ${r.linhas.map((l) => `<h3>${esc(nomeDaLinha(l, p))}</h3>${l.parcelas.map((x) => `<div class="parcela"><p><b>${reais(x.valor)}</b> ${[x.correcao && `corrigido desde ${br(x.correcao)}`, x.juros && `juros desde ${br(x.juros)}`].filter(Boolean).join(", ")}. Total: <b>${reais(x.total)}</b></p><ul>${x.passos.map((s) => `<li>${esc(passo(s))}</li>`).join("")}</ul></div>`).join("")}`).join("")}
       <p>Os juros são simples e correm sobre o valor corrigido. A correção é distribuída pelos dias de cada mês. O dia de partida não conta; o último conta.${p.pagamentos.length ? " Cada pagamento abate primeiro os juros e depois o principal (art. 354 do Código Civil)." : ""}</p></details>
-    <p class="nota">É uma sugestão de cálculo. Vale o que está na decisão e o que o juízo definir. Não serve para Fazenda Pública, pensão alimentícia, causas trabalhistas e previdenciárias.</p>
+    <p class="nota">É uma sugestão de cálculo. Vale o que está na decisão e o que o juízo definir. Não serve para Fazenda Pública, causas trabalhistas e previdenciárias. Pensão alimentícia tem <a href="pensao.html">conta própria</a>.</p>
     <p class="nota">Índices do Banco Central, atualizados em ${br(indices.atualizado)}. O método é o da <a href="https://www.tjsc.jus.br/atualizacao-monetaria">planilha da contadoria do TJSC</a>.</p>`;
   $("copiar").onclick = copiar; $("imprimir").onclick = () => { caixa.querySelector(".memoria").open = true; print(); }; barra();
 }

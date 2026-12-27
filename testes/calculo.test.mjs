@@ -37,7 +37,7 @@ test("leitura da sentença acha valores, datas, regra e honorários", () => {
   assert.equal(lerSentenca("Condeno ao pagamento de R$ 500,00, com juros pela taxa Selic desde a citação.").regra.tipo, "stj"); assert.equal(lerSentenca("Nego provimento ao recurso."), null); assert.equal(lerSentenca(""), null);
 });
 test("calculadora não manda nada para fora", () => { // os programas de leitura moram no próprio site
-  for (const f of ["calculadora.js", "leitura.js", "leitor.js", "nucleo/calculo.js", "nucleo/juros.js"]) assert.doesNotMatch(fs.readFileSync(`site/${f}`, "utf8").replace(/href="https?:[^"]*"/g, ""), /https?:\/\/|sendBeacon|XMLHttpRequest|localStorage/, f);
+  for (const f of ["calculadora.js", "leitura.js", "leitor.js", "nucleo/calculo.js", "nucleo/juros.js", "pensao.js", "nucleo/pensao.js", "textos_calculo.js"]) assert.doesNotMatch(fs.readFileSync(`site/${f}`, "utf8").replace(/href="https?:[^"]*"/g, ""), /https?:\/\/|sendBeacon|XMLHttpRequest|localStorage/, f);
   assert.match(fs.readFileSync("site/leitor.js", "utf8"), /workerPath.*corePath.*langPath/);
 });
 test("juros do contrato: média do mês, faixas e parcela", async () => {
@@ -49,4 +49,18 @@ test("juros do contrato: média do mês, faixas e parcela", async () => {
   assert.equal(J.porFaixa(casos).reduce((s, f) => s + f.manteve + f.baixou, 0), casos.length); assert.equal(new Set(casos.map((c) => c.processo)).size, casos.length);
   for (const c of casos) { assert.match(c.id, /^\d{20,}$/); assert.match(c.processo, /^\d{7}-\d\d\.\d{4}\.8\.24\.\d{4}$/); assert.match(c.data, /^202[56]-\d\d-\d\d$/); assert.ok(c.orgao && c.contrato > 0 && c.media > 0 && c.vezes < 12); }
   const p = J.parecidos(casos, 1.6); assert.ok(p[0].vezes > 1.58 && p[0].vezes < 1.62);
+});
+test("pensão atrasada: ritos, pagamentos e salário mínimo", async () => {
+  const P = await import("../site/nucleo/pensao.js"), regra = { tipo: "mista", indice: "INPC", taxa: 1 }, sem = P.meses("2025-08", "2026-12", 10).map((x) => ({ ...x, valor: 500 }));
+  assert.deepEqual(P.meses("2024-01", "2024-03", 31).map((x) => x.vencimento), ["2024-01-31", "2024-02-29", "2024-03-31"]);
+  // as três que venceram antes do pedido e as de depois; no dia do pedido já é depois
+  assert.deepEqual(P.separar(P.meses("2024-01", "2024-07", 10), "2024-06-10").join(), "penhora,penhora,prisao,prisao,prisao,prisao,prisao"); assert.deepEqual(P.separar(P.meses("2024-05", "2024-06", 10), "2024-08-01"), ["prisao", "prisao"]);
+  // sem pagamento, é a mesma conta da calculadora de sentença
+  for (const tipo of ["stj", "mista", "titulo"]) { const r = { ...regra, tipo }, l = P.meses("2022-03", "2025-02", 5); perto(P.pensao({ data: "2026-11-20", pedido: "2024-01-15", regra: r, parcelas: l.map((x) => ({ ...x, valor: 730 })) }, I).total, conta({ data: "2026-11-20", regra: r, verbas: l.map((x) => ({ valor: 730, correcao: x.vencimento, juros: x.vencimento })) }).total); }
+  // esperado de uma conta feita à parte, dia a dia: R$ 200 pagos em 05/2026 e R$ 700 em 20/06/2026 (IPCA até 11/2026)
+  const indices = structuredClone(I); indices.IPCA.taxas.length = 377; indices.SELIC.taxas.length = 378; indices.LEGAL.taxas.length = 29;
+  const p = P.pensao({ data: "2026-12-26", pedido: "", regra, parcelas: sem.map((x) => ({ ...x, pago: x.mes === "2026-05" ? 200 : 0 })), pagamentos: [{ data: "2026-06-20", valor: 700, onde: "" }], multa: true }, indices);
+  perto(p.prisao, 1519.26); perto(p.penhora, 6827.5); perto(p.multa, 682.75); perto(p.total, 1519.26 + 6827.5 * 1.2); assert.equal(p.linhas[0].total, 0); assert.ok(p.linhas[1].abatido > 130);
+  const so = P.pensao({ data: "2026-12-26", pedido: "", regra, parcelas: sem, pagamentos: [{ data: "2026-12-20", valor: 9000, onde: "prisao" }] }, indices); assert.equal(so.prisao, 0); assert.ok(so.sobra > 7000 && so.avisos.includes("sobra"));
+  assert.deepEqual(["2023-04", "2023-05", "2024-12", "2026-01"].map((m) => P.salarioDe(I.SALARIO, m)), [1302, 1320, 1412, 1621]); assert.ok(P.faltaSalario(I.SALARIO, "2090-01"));
 });

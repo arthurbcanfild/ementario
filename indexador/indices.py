@@ -5,8 +5,8 @@ from datetime import date
 from pathlib import Path
 
 ARQUIVO = Path(__file__).resolve().parent.parent / "site" / "indices.json"
-SERIES = {"INPC": 188, "IPCA": 433, "IPCAE": 10764, "IGPM": 189, "SELIC": 4390, "LEGAL": 29543}
-INICIO = {"LEGAL": "2024-08"}
+SERIES = {"INPC": 188, "IPCA": 433, "IPCAE": 10764, "IGPM": 189, "SELIC": 4390, "LEGAL": 29543, "SALARIO": 1619}
+INICIO = {"LEGAL": "2024-08", "SALARIO": "2000-01"}  # salário mínimo: em reais, não em %
 
 
 def arrumar(sigla, linhas, casas=6, de=None, teto=15):
@@ -55,7 +55,7 @@ def atualizar(arquivo, series, trazer):
 
 
 def main():
-    a = atualizar(ARQUIVO, SERIES, lambda sigla, codigo, hoje: arrumar(sigla, baixar(codigo, hoje)))
+    a = atualizar(ARQUIVO, SERIES, lambda sigla, codigo, hoje: arrumar(sigla, baixar(codigo, hoje), teto=1e5 if sigla == "SALARIO" else 15))
     b = atualizar(TAXAS, {str(n): de for n, de in CREDITO.items()}, lambda n, de, hoje: arrumar(n, baixar(n, hoje, f"01/{de[5:]}/{de[:4]}"), 4, de, 40))
     return a or b
 
