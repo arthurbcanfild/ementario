@@ -1,0 +1,39 @@
+import { itemAcordao, atosDoAcordao, $ } from "./pecas.js";
+
+// O painel usa os mesmos documentos e ações da lista; não faz outra busca.
+export function ligarLeitor(documentos, marcasDe) {
+  const janela = $("leitorAcordao"), corpo = $("corpoLeitor"), anterior = $("anteriorLeitor"), proximo = $("proximoLeitor");
+  let indice = -1, origem = null;
+  const vizinho = passo => {
+    const docs = documentos();
+    for (let i = indice + passo; i >= 0 && i < docs.length; i += passo) if (docs[i]) return i;
+    return -1;
+  };
+  function desenhar() {
+    const d = documentos()[indice]; if (!d) return;
+    corpo.innerHTML = `<ol class="lista">${itemAcordao(d, marcasDe(d), indice, { completa: true })}</ol>`;
+    corpo.querySelector(".detalhes").before(corpo.querySelector(".atos"));
+    $("posicaoLeitor").textContent = `Acórdão ${indice + 1} de ${documentos().length} carregados`;
+    anterior.disabled = vizinho(-1) < 0; proximo.disabled = vizinho(1) < 0;
+    corpo.scrollTop = 0;
+  }
+  function navegar(passo) {
+    const i = vizinho(passo); if (i < 0) return;
+    indice = i; desenhar(); corpo.focus({ preventScroll: true });
+  }
+  anterior.onclick = () => navegar(-1); proximo.onclick = () => navegar(1);
+  corpo.addEventListener("click", e => {
+    const b = e.target.closest("button[data-a]"); if (b) atosDoAcordao(b, i => documentos()[i], marcasDe);
+  });
+  janela.addEventListener("close", () => {
+    if (origem?.isConnected) { origem.setAttribute("aria-expanded", "false"); origem.focus({ preventScroll: true }); }
+    origem = null; indice = -1; corpo.replaceChildren(); $("recadoLeitor").hidden = true;
+  });
+  return {
+    abrir(botao) {
+      const i = Number(botao.closest("li").dataset.i); if (!documentos()[i]) return;
+      origem = botao; indice = i; desenhar(); origem.setAttribute("aria-expanded", "true"); janela.showModal(); corpo.focus({ preventScroll: true });
+    },
+    fechar() { if (janela.open) janela.close(); }
+  };
+}
