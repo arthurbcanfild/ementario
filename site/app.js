@@ -88,6 +88,7 @@ function desenharAvisos(r, novos = 0) {
   const trabalho = tst && !estado.t.includes("TST") && !numero && (assuntoDeTrabalho(estado.q) || temaDaPesquisa(estado.q, temas)?.area === "Trabalhista");
   if (trabalho) p.push(`Assunto de trabalho? Quem mais julga é o TST. <button class="ler" type="button" data-incluir="TST">Incluir o TST</button>`);
   aviso(p.map((x) => `<p>${x}</p>`).join("") + (r.total || trabalho || numero || !r.consulta.grupos.length ? "" : ondeProcurou(ts, estado.t)));
+  if (!r.total) $("aviso").insertAdjacentHTML("beforeend", '<button type="button" class="ler" data-revisar>Editar pesquisa</button>');
   if (r.semTermo.length && !numero) sugerirEscrita(r.semTermo, vez);
 }
 // "compartilada": oferece a palavra certa quando a escrita não existe na base
@@ -96,7 +97,11 @@ async function sugerirEscrita(erradas, n) {
   let q = estado.q; for (const e of erradas) { const certa = corrigir(e, conhecidas); if (certa) q = q.replace(e, () => certa); }
   if (q !== estado.q) $("aviso").insertAdjacentHTML("afterbegin", `<p class="quis-dizer">Você quis dizer <a href="?q=${encodeURIComponent(q)}" data-pesquisar="${esc(q)}">${esc(q)}</a>?</p>`);
 }
-$("aviso").addEventListener("click", (e) => { const a = e.target.closest("[data-pesquisar]"); if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); irPara(a.dataset.pesquisar); } });
+$("aviso").addEventListener("click", (e) => {
+  if (e.target.closest("[data-revisar]")) { $("q").focus(); $("q").select(); return; }
+  const a = e.target.closest("[data-pesquisar]");
+  if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); irPara(a.dataset.pesquisar); }
+});
 
 // Uma faixa e uma frase; o gráfico, a legenda que filtra e as explicações abrem ao toque.
 function desenharPlacar(r) {

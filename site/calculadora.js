@@ -3,7 +3,7 @@ import { calcular, dataValida } from "./nucleo/calculo.js";
 import { lerSentenca, lerValor } from "./leitura.js";
 import { reais, numero, solto, br, hoje, NOMES, explicar, passo, notaIndices } from "./textos_calculo.js";
 import "./guardados.js";
-import { resumirAjustes } from "./ajustes.js";
+import { resumirAjustes, permitirRestaurarRegra } from "./ajustes.js";
 
 const $ = (id) => document.getElementById(id), conta = $("conta"), campo = (n) => conta.elements[n];
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -113,6 +113,7 @@ function mudou(e) {
   if (e.type === "change" && "dinheiro" in x.dataset) x.value = solto(lerValor(x.value));
   mostrarPartes(); clearTimeout(mudou.espera); mudou.espera = setTimeout(refazer, 120);
 }
+permitirRestaurarRegra(conta);
 conta.addEventListener("input", mudou); conta.addEventListener("change", mudou); conta.addEventListener("submit", (e) => e.preventDefault());
 conta.addEventListener("click", (e) => { const b = e.target.closest("[data-tirar]"); if (!b) return; const cx = b.closest("[data-lista]"); estado[cx.dataset.lista].splice(cx.dataset.i, 1); desenharTudo(); });
 const somar = (lista, item) => { estado[lista].push(item); desenharTudo(); [...$(lista).querySelectorAll("[data-lista]")].at(-1).querySelector("input,select").focus(); };

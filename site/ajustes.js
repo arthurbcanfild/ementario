@@ -23,3 +23,24 @@ export function resumirAjustes(form, estado) {
     mostrar("mesAmes", alterados.size ? "Há valores personalizados" : "");
   }
 }
+
+// Só altera o grupo de correção. Mantém os valores, as datas e os pagamentos.
+export function permitirRestaurarRegra(form) {
+  const grupo = form.querySelector("#regra");
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "ler restaurar";
+  botao.textContent = "Restaurar correção e juros padrão";
+  botao.onclick = () => {
+    for (const campo of grupo.querySelectorAll("input")) {
+      if (["radio", "checkbox"].includes(campo.type)) campo.checked = campo.defaultChecked;
+      else campo.value = campo.defaultValue;
+    }
+    const indice = form.elements.indice;
+    indice.selectedIndex = Math.max(0, [...indice.options].findIndex(o => o.defaultSelected));
+    const padrao = grupo.querySelector('input[name="tipo"]:checked');
+    padrao.dispatchEvent(new Event("change", { bubbles: true }));
+    padrao.focus();
+  };
+  grupo.querySelector(".opcao").append(botao);
+}
