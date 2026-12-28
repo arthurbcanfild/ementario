@@ -3,6 +3,7 @@
 import { tokens } from "./texto.js";
 import { GRUPOS, CODIGOS } from "./sinonimos.js";
 import { interpretarConsultaLegislacao, tokenLegislacao, decomporIdLegislacao, diplomaPorId } from "./legislacao.js";
+import { identidadeDoProcesso } from "./citacoes.js";
 
 const DIA0 = Date.UTC(2015, 0, 1);
 const K1 = 1.2, B = 0.5, PESO_TITULO = 3;
@@ -259,10 +260,20 @@ function marcaDe({ t, d }) {
 }
 
 export class Buscador {
-  constructor(fonte) { this.fonte = fonte; this.tribunais = new Map(); }
+  constructor(fonte) {
+    this.fonte = fonte;
+    this.tribunais = new Map();
+    this.partesPorId = new Map();
+    this.citContagens = new Map();
+    this.citBlocos = new Map();
+  }
   async cobertura() {
     return this.cob ??= this.fonte.json("cobertura.json").then((c) => {
-      for (const t of c.tribunais) this.tribunais.set(t.sigla, (t.partes ?? [t]).map((p) => new Tribunal(t.sigla, p, this.fonte)));
+      for (const t of c.tribunais) {
+        const lista = (t.partes ?? [t]).map((p) => new Tribunal(t.sigla, p, this.fonte));
+        this.tribunais.set(t.sigla, lista);
+        for (const p of lista) this.partesPorId.set(p.id, p);
+      }
       return c;
     });
   }
@@ -272,6 +283,80 @@ export class Buscador {
     const ts = (siglas?.length ? siglas : c.tribunais.filter((t) => t.padrao !== false).map((t) => t.sigla)).flatMap((s) => this.tribunais.get(s) ?? []);
     await Promise.all(ts.map((t) => { const tudo = t.abrir(); if (!soComeco) return tudo; tudo.catch(() => {}); return t.comecar(); }));
     return ts;
+  }
+
+  // Metadados globais de citações (carregados sob demanda; retorna null se a base ainda não foi processada).
+  metaCitacoes() {
+    return this._metaCit ??= this.fonte.json("citacoes/meta.json", true).catch(() => null);
+  }
+  // Coluna comprimida de contagens de citações de uma parte: { contagens: Uint32Array, decisoes: Uint8Array } ou null.
+  async contagemParte(parteId) {
+    const meta = await this.metaCitacoes();
+    if (!meta?.partes?.[parteId]) return null;
+    return umaVez(this.citContagens, parteId, async () => {
+      const comp = await this.fonte.ler(`citacoes/contagem-${parteId}.bin?v=${meta.versao}`);
+      const bruto = await inflar(comp);
+      const n = meta.partes[parteId].n;
+      const bytesU32 = n * 4;
+      if (bruto.byteLength < bytesU32 + n) return null;
+      const contagens = new Uint32Array(bruto.buffer, bruto.byteOffset, n);
+      const decisoes = new Uint8Array(bruto.buffer, bruto.byteOffset + bytesU32, n);
+      return { contagens, decisoes };
+    }).catch(() => null);
+  }
+  // Consulta um processoId no grafo global de citações com apenas 1 requisição HTTP Range.
+  async grafoCitacoes(processoId) {
+    const chave = String(processoId ?? "").trim();
+    if (!chave) return null;
+    const meta = await this.metaCitacoes();
+    if (!meta) return null;
+    const idx = await (this._grafoIdx ??= this.fonte.json(`citacoes/grafo-idx.json?v=${meta.versao}`).catch(() => null));
+    if (!idx?.blocos?.length) return null;
+    let a = 0, b = idx.blocos.length - 1;
+    if (chave < idx.blocos[0][0]) return null;
+    while (a < b) {
+      const m = (a + b + 1) >> 1;
+      if (idx.blocos[m][0] <= chave) a = m; else b = m - 1;
+    }
+    const [, parte, off, tam] = idx.blocos[a];
+    const bloco = await umaVez(this.citBlocos, a, () =>
+      this.fonte.ler(`citacoes/grafo-${parte}.bin?v=${meta.versao}`, off, tam).then(inflar).then((x) => JSON.parse(paraTexto(x)))
+    ).catch(() => null);
+    return bloco && Object.hasOwn(bloco, chave) ? bloco[chave] : null;
+  }
+  // Retorna citações recebidas para um acórdão, diferenciando ausência de citações de tribunal não processado.
+  async citacoesRecebidas(doc) {
+    const processoId = typeof doc === "string" ? doc : identidadeDoProcesso(doc);
+    const meta = await this.metaCitacoes();
+    const tribunal = typeof doc === "string" ? "" : doc?.tribunal ?? "";
+    const processado = Boolean(meta && (!tribunal || meta.tribunaisProcessados?.includes(tribunal)));
+    if (!processado) return { processado: false, processoId, n: null, escopo: null, decisoes: 0, alvos: [], citantes: [] };
+    if (!processoId) return { processado: true, processoId: null, n: 0, escopo: null, decisoes: 0, alvos: [], citantes: [] };
+    const entry = await this.grafoCitacoes(processoId);
+    if (!entry) return { processado: true, processoId, n: 0, escopo: "acordao", decisoes: 1, alvos: [], citantes: [] };
+    return { processado: true, processoId, ...entry };
+  }
+  // Abre diretamente um acórdão conhecido por (parteId, d) sem precisar fazer uma busca textual.
+  async abrirDecisao(parteId, d) {
+    await this.cobertura();
+    const t = this.partesPorId.get(parteId);
+    if (!t) return null;
+    await t.abrir();
+    if (d < 0 || d >= t.n) return null;
+    const doc = await t.texto(d);
+    const meta = await this.metaCitacoes();
+    if (meta?.tribunaisProcessados?.includes(t.sigla)) {
+      const col = await this.contagemParte(t.id);
+      if (col) {
+        doc.citacoes = {
+          processado: true,
+          n: col.contagens[d] ?? 0,
+          escopo: (col.decisoes[d] ?? 1) > 1 ? "processo" : "acordao",
+          decisoes: col.decisoes[d] ?? 1,
+        };
+      }
+    }
+    return doc;
   }
 
   // filtros: {tribunal:[], materia:[], resultado:[], orgao:[], relator:[], classe:[], legislacao:[], de:"AAAA-MM-DD", ate}
@@ -349,9 +434,31 @@ export class Buscador {
       r.ampliada = tentativa !== 0;
       if (r.hits.length >= (ng > 2 ? 3 : 1) || (!ng && !soLegislacao) || r.barrados) break;
     }
-    if (ordem === "recentes") r.hits.sort((a, b) => b.t.col.dia[b.d] - a.t.col.dia[a.d]);
-    else r.hits.sort((a, b) => b.s - a.s || b.t.col.dia[b.d] - a.t.col.dia[a.d]);
+    const contPorParte = new Map();
+    const metaCit = ordem === "citacoes" ? await this.metaCitacoes() : null;
+    if (ordem === "citacoes" && metaCit) {
+      await Promise.all(ts.map(async (t) => { const c = await this.contagemParte(t.id); if (c) contPorParte.set(t.id, c); }));
+      r.hits.sort((a, b) => {
+        const ca = contPorParte.get(a.t.id)?.contagens[a.d] ?? -1;
+        const cb = contPorParte.get(b.t.id)?.contagens[b.d] ?? -1;
+        return cb - ca || b.s - a.s || b.t.col.dia[b.d] - a.t.col.dia[a.d];
+      });
+    } else if (ordem === "recentes") {
+      r.hits.sort((a, b) => b.t.col.dia[b.d] - a.t.col.dia[a.d]);
+    } else {
+      r.hits.sort((a, b) => b.s - a.s || b.t.col.dia[b.d] - a.t.col.dia[a.d]);
+    }
     const semTermo = q.grupos.filter((g, i) => !achados[i]).map((g) => g.rotulo);
+    const lerCitDoc = async (t, d) => {
+      const m = metaCit ?? await this.metaCitacoes();
+      if (!m || !m.tribunaisProcessados?.includes(t.sigla)) return { processado: false };
+      let col = contPorParte.get(t.id);
+      if (!col) { col = await this.contagemParte(t.id); if (col) contPorParte.set(t.id, col); }
+      if (!col) return { processado: false };
+      const n = col.contagens[d] ?? 0;
+      const decisoes = col.decisoes[d] ?? 1;
+      return { processado: true, n, escopo: decisoes > 1 ? "processo" : "acordao", decisoes };
+    };
     return { consulta: q, semTermo, total: r.hits.length, placar: r.placar, anos: r.anos, todosAnos: r.todosAnos, facetas: r.facetas, ampliada: r.ampliada,
       // assunto acompanhado: as marcas do que há desde aquele dia, e o que não estava na lista antiga sobe para o começo
       marcas: (desde) => r.hits.map(marcaDe).filter((m) => m.slice(0, 3) >= desde),
@@ -359,7 +466,10 @@ export class Buscador {
         const tinha = new Map(), novos = [], resto = []; for (const m of antigas) tinha.set(m, (tinha.get(m) ?? 0) + 1);
         for (const h of r.hits) { const m = marcaDe(h), n = tinha.get(m) ?? 0; if (n) tinha.set(m, n - 1); (h.novo = !n && m.slice(0, 3) >= desde) ? novos.push(h) : resto.push(h); }
         r.hits = [...novos, ...resto]; return novos.length; },
-      pagina: (de, n) => Promise.all(r.hits.slice(de, de + n).map(async (h) => ({ ...(await h.t.texto(h.d)), pontos: h.s, ...(h.novo && { novo: true }) }))) };
+      pagina: (de, n) => Promise.all(r.hits.slice(de, de + n).map(async (h) => {
+        const [doc, citacoes] = await Promise.all([h.t.texto(h.d), lerCitDoc(h.t, h.d)]);
+        return { ...doc, pontos: h.s, ...(h.novo && { novo: true }), ...(citacoes?.processado && { citacoes }) };
+      })) };
   }
 
   #pontuar(dados, idf, lados, obrig, filtros, ng, legObrigatorias = [], soLegislacao = false) {

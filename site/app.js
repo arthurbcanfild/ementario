@@ -26,7 +26,11 @@ const lerJson = (n) => fonte.json(n, true);
 const assuntos = umaVez(() => lerJson("assuntos.json")), teses = umaVez(() => lerJson("entendimentos/teses.json").then((x) => x.teses));
 const carregarCatalogoLeg = umaVez(() => lerJson("legislacao.json").then((x) => (catalogoLeg = x)).catch(() => null));
 const comparacao = ligarComparacao(() => mostrados);
-const leitor = ligarLeitor(() => mostrados, d => destaques(d.ementa, atual.consulta));
+const leitor = ligarLeitor(() => mostrados, d => destaques(d.ementa, atual.consulta), {
+  buscador,
+  tribunais: () => (cobertura ? ondeBuscar() : []),
+  compararDe: (d) => comparacao.botao(d),
+});
 const atualizarGuia = ligarGuia(irPara);
 const temBuscaAtiva = (e = estado) => Boolean(e.q || e.filtros.legislacao?.length);
 atualizarGuia(!new URLSearchParams(location.search).get("q") && !new URLSearchParams(location.search).get("leg"));

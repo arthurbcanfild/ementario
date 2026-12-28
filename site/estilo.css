@@ -1176,4 +1176,27 @@ mark.marca-pessoal { border-bottom:2px solid currentColor; }
   .leg-controles label { flex: 1 1 8.5rem; }
 }
 
+/* Citações internas e seção expansível Jurisprudência relacionada no leitor */
+.citacoes-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--espaco-2); margin: var(--espaco-1) 0 var(--espaco-2); font-size: .92rem; color: var(--suave); }
+.citacoes-selo { font-weight: 500; }
+.citacoes-meta .ajuda-contextual summary { display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; border: 1px solid var(--linha); border-radius: 99px; font-size: .8rem; font-weight: 700; color: var(--suave); }
+.citacoes-meta .ajuda-contextual summary:hover { border-color: var(--caneta); color: var(--caneta); }
+.leitor-voltar { margin: 0 0 var(--espaco-3); }
+.jur-relacionada { margin-top: var(--espaco-6); padding-top: var(--espaco-4); border-top: 1px solid var(--linha); }
+.jur-relacionada > summary { cursor: pointer; font-family: var(--titulo); font-size: 1.1rem; font-weight: 700; color: var(--caneta); }
+.jur-rel-corpo { display: grid; gap: var(--espaco-4); margin-top: var(--espaco-3); }
+.jur-rel-bloco h3 { margin: 0 0 var(--espaco-2); font-size: 1rem; color: var(--tinta); }
+.jur-rel-grupo { margin-bottom: var(--espaco-3); }
+.jur-rel-grupo h4 { margin: 0 0 var(--espaco-2); font-size: .92rem; font-weight: 600; color: var(--suave); }
+.jur-rel-lista { list-style: none; padding: 0; margin: var(--espaco-2) 0 0; display: grid; gap: var(--espaco-2); }
+.jur-rel-lista li { display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-3); padding: var(--espaco-2) 0; border-bottom: 1px solid var(--linha); }
+.jur-rel-lista li:last-child { border-bottom: 0; }
+.jur-rel-lista li > div { display: grid; gap: 2px; min-width: 0; }
+.jur-rel-lista li b { font-size: .98rem; overflow-wrap: anywhere; }
+.jur-rel-lista li small { color: var(--suave); font-size: .88rem; }
+.jur-rel-motivos { color: var(--caneta); font-size: .9rem; font-weight: 500; }
+@media (max-width: 40rem) {
+  .jur-rel-lista li { flex-direction: column; align-items: flex-start; gap: var(--espaco-2); }
+}
+
 

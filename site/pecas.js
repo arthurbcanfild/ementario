@@ -266,8 +266,20 @@ function abrirCaderno(botao,d) {
 const PODE_ENVIAR = typeof navigator !== "undefined" && !!navigator.share; // o "compartilhar" do próprio aparelho
 const marcarGuardado = (b, sim) => { b.textContent = sim ? "Na pasta" : "Guardar"; b.setAttribute("aria-pressed", sim); };
 // A ordem da lista, à mão: um toque troca, sem abrir os filtros.
-export const ORDENS = { relevancia: "Principais", recentes: "Mais recentes" };
+export const ORDENS = { relevancia: "Principais", recentes: "Mais recentes", citacoes: "Mais citados" };
 export const botoesOrdem = (atual) => Object.entries(ORDENS).map(([v, n]) => `<button type="button" data-ordem="${v}" aria-pressed="${v === atual}">${n}</button>`).join("");
+// Indicador discreto de citações recebidas na base (só aparece quando processado e > 0; nunca exibe "0" para tribunal não processado).
+export function seloCitacoes(d) {
+  const c = d?.citacoes;
+  if (!c?.processado || !c.n) return "";
+  const texto = c.escopo === "processo"
+    ? `Processo citado em ${num(c.n)} ${c.n === 1 ? "decisão" : "decisões"} da base`
+    : `Citado em ${num(c.n)} ${c.n === 1 ? "decisão" : "decisões"} da base`;
+  const detalhe = c.escopo === "processo"
+    ? `Este processo possui ${num(c.decisoes)} acórdãos na base; a contagem refere-se ao processo, não necessariamente a esta decisão específica. A quantidade de citações não indica força vinculante, vigência ou superação do entendimento.`
+    : "Contagem baseada apenas nas ementas desta base. A quantidade de citações não representa força vinculante, atualidade ou superação do precedente.";
+  return `<div class="citacoes-meta"><span class="citacoes-selo">${esc(texto)}</span><details class="ajuda-contextual"><summary aria-label="Sobre a contagem de citações">?</summary><p class="nota">${esc(detalhe)}</p></details></div>`;
+}
 // Um toque mostra só um tribunal, com o placar dele. Aparece quando a pesquisa achou acórdãos em mais de um.
 export function botoesCorte(contas, escolhido = "") {
   const l = Object.entries(contas).sort((a, b) => b[1] - a[1]); if (l.length < 2 && !escolhido) return "";
@@ -293,7 +305,7 @@ export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = 
   const tese = teseDaEmenta(d.ementa, marcas), [a, b] = tese ? [tese[0], Math.min(tese[1], fimDaPalavra(d.ementa, tese[0] + tam * 1.4))] : melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado] ?? RESULTADOS.nao_identificado, tem = pasta || naPasta(d.uid), proc = processoBr(d.processo), m = /^(.*?) ?([\d.\-/]+)$/.exec(proc);
   return `<li data-i="${esc(i)}"><p class="desfecho"><span class="sigla">${esc(d.tribunal)}</span><span class="tarja" style="background:${R.cor};color:var(--r-texto-${["aceitou", "negou", "nao_conheceu"].includes(d.resultado) ? "forte" : "suave"})">${esc(tarjaDe(d, dono))}</span>${d.novo ? `<span class="novo">Novo</span>` : ""}${comparar}</p>
       <h3>${m ? `${esc(m[1])} <span class="junto">${esc(m[2])}</span>` : esc(proc)}</h3>
-      <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${d.relator}`].filter(Boolean).join(", "))}</p>${nota}
+      <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${d.relator}`].filter(Boolean).join(", "))}</p>${seloCitacoes(d)}${nota}
       <div class="detalhes"${completa ? "" : " hidden"}><p>${esc(d.materia)}.${d.decisao ? ` Decisão: ${esc(d.decisao.replace(/\.$/, ""))}.` : ""}</p>${soEmenta(d) ? `<p>${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}
         <p class="links"><button type="button" data-a="ementa">Copiar ementa</button><button type="button" data-a="abnt">Copiar em ABNT</button><button type="button" data-a="destacar" aria-haspopup="dialog">Destacar trecho</button>${pasta?"":'<button type="button" data-a="caderno" aria-haspopup="dialog">Adicionar ao caderno</button>'}${PODE_ENVIAR ? `<button type="button" data-a="enviar">Enviar</button>` : ""}${completa ? "" : `<button type="button" data-preferencias-leitura aria-haspopup="dialog">Aa Leitura</button>`}</p></div>
       <div class="ementa">${completa ? ementaInteira(d.ementa, marcas, destaquesPessoais(d)) : `${tese ? "<b>Tese:</b> " : a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${(tese ? b < tese[1] : b < d.ementa.length) ? " …" : ""}`}</div>
