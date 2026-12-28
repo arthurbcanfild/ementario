@@ -12,7 +12,7 @@ import { identidadeDoProcesso, extrairCitacoes } from "../site/nucleo/citacoes.j
 import { grupoClasse, classeBr } from "./classes.mjs";
 import { retirados } from "./remover.mjs";
 import { juntar, nomeDoOrgao } from "./partes.mjs";
-import { gravarIntermediariosParte } from "./intermediarios.mjs";
+import { gravarIntermediariosParte, sha256Hex } from "./intermediarios.mjs";
 
 const PARTE = 40e6;      // tamanho máximo de cada arquivo
 const DOCS_BLOCO = 16;   // ementas por bloco comprimido
@@ -172,7 +172,8 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
     colunas[k] = [off, z.length, v.BYTES_PER_ELEMENT]; off += z.length; partes.push(z);
   }
   fs.writeFileSync(path.join(pasta, "colunas.bin"), Buffer.concat(partes));
-  const versao = Date.now().toString(36);
+  const indiceCorpo = { tribunal, leg: 1, n: N, media: soma / N, docsBloco: DOCS_BLOCO, listas, colunas, termos: blocosDic, textos: blocosTxt };
+  const versao = sha256Hex(Buffer.from(JSON.stringify(indiceCorpo))).slice(0, 12);
   // Resumo legislativo compacto por parte (para agregação no catálogo global de legislação)
   const porDiplomaArt = new Map();
   for (const [id, e] of legArtigos) {
@@ -222,7 +223,7 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
     citBuf,
   });
   const datas = db.prepare(`SELECT min(${DATA}) de, max(${DATA}) ate FROM acordaos ${ONDE}`).get(tribunal);
-  fs.writeFileSync(path.join(pasta, "indice.json"), JSON.stringify({ tribunal, versao, leg: 1, n: N, media: soma / N, docsBloco: DOCS_BLOCO, listas, colunas, termos: blocosDic, textos: blocosTxt }));
+  fs.writeFileSync(path.join(pasta, "indice.json"), JSON.stringify({ ...indiceCorpo, versao }));
   fs.rmSync(destino, { recursive: true, force: true });
   fs.renameSync(pasta, destino);
   const MB = (x) => (x / 1e6).toFixed(1) + " MB";

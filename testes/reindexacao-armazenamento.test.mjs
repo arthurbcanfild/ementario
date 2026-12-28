@@ -57,8 +57,15 @@ test("armazenamento: ~l: não grava posições, blocos >= 64B usam DEFLATE bruto
       assert.equal(fs.existsSync(path.join(interm, id, "citacoes-extracao.bin")), true);
     }
 
-    // 2) Verifica no dicionário de termos do STJ que todos os ~l: têm posições [0,0,0] e termos comuns têm blocos negativos (< 0)
+    // 2) Verifica no dicionário de termos do STJ que todos os ~l: têm posições [0,0,0], termos comuns têm blocos negativos (< 0) e a versão é determinística
     const ind = JSON.parse(fs.readFileSync(path.join(pub, "STJ", "indice.json"), "utf8"));
+    assert.match(ind.versao, /^[0-9a-f]{12}$/);
+    const pub2 = path.join(pasta, "pub2");
+    execFileSync("node", ["--no-warnings", "indexador/montar.mjs", arq, pub2, "STJ"], {
+      env: { ...process.env, INTERMEDIARIOS: path.join(pasta, "interm2") },
+    });
+    const ind2 = JSON.parse(fs.readFileSync(path.join(pub2, "STJ", "indice.json"), "utf8"));
+    assert.equal(ind2.versao, ind.versao, "versão deve ser determinística para a mesma base");
     let viuLeg = 0, viuCompactado = 0;
     const dics = {};
     for (const [, p, o, n] of ind.termos) {

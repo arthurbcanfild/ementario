@@ -2,6 +2,11 @@ name: Coleta semanal
 on:
   schedule: [{ cron: "17 7 * * 1" }]   # segunda, 4h17 em Brasília
   workflow_dispatch:
+    inputs:
+      sem_coleta:
+        description: "Reindexa/consolida apenas com a base guardada, sem consultar tribunais"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: [.github/workflows/coleta-semanal.yml, coleta/estado.sh, coleta/regras.py, coleta/reprocessar.py, "site/**", "indexador/**", "temas/**"]
@@ -11,10 +16,10 @@ permissions:
 concurrency: { group: coleta, cancel-in-progress: false }
 jobs:
   recesso: { uses: ./.github/workflows/recesso.yml }
-  # Só na coleta da semana: mudança no site usa a base guardada, sem pedir nada ao STJ.
+  # Só na coleta da semana: mudança no site ou sem_coleta usa a base guardada, sem pedir nada ao STJ.
   stj:
     needs: recesso
-    if: github.event_name != 'push' && needs.recesso.outputs.parado != 'sim'
+    if: github.event_name != 'push' && !inputs.sem_coleta && needs.recesso.outputs.parado != 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -88,20 +93,22 @@ jobs:
         if: steps.modo.outputs.rapido != 'sim'
         run: ls dados/bases/*.sqlite | xargs -P3 -I{} python3 coleta/reprocessar.py {}
       # a base guardada é pública: troca a cópia pela que já tem os nomes escondidos pela regra atual
-      - if: steps.modo.outputs.rapido != 'sim' && steps.guardadas.outputs.cache-hit != 'true'
+      - if: steps.modo.outputs.rapido != 'sim' && steps.guardadas.outputs.cache-hit != 'true' && !inputs.sem_coleta
         run: coleta/estado.sh enviar STF
       # a chave é refeita: a cópia do STF acabou de ser trocada
       - id: chave2
-        if: steps.modo.outputs.rapido != 'sim' && steps.guardadas.outputs.cache-hit != 'true'
+        if: steps.modo.outputs.rapido != 'sim' && steps.guardadas.outputs.cache-hit != 'true' && !inputs.sem_coleta
         run: bash -e "$RUNNER_TEMP/chave.sh" >> "$GITHUB_OUTPUT"
-      - if: steps.modo.outputs.rapido != 'sim' && steps.guardadas.outputs.cache-hit != 'true'
+      - if: steps.modo.outputs.rapido != 'sim' && steps.guardadas.outputs.cache-hit != 'true' && !inputs.sem_coleta
         continue-on-error: true
         uses: actions/cache/save@v4
         with: { path: dados/bases, key: "${{ steps.chave2.outputs.chave }}" }
       - name: Súmulas, temas repetitivos e teses do STF
         if: steps.modo.outputs.rapido != 'sim'
+        env:
+          SO_COPIA: ${{ inputs.sem_coleta && '1' || '' }}
         run: |
-          sudo apt-get install -y -q poppler-utils >/dev/null
+          [ "${SO_COPIA:-}" = "1" ] || sudo apt-get install -y -q poppler-utils >/dev/null
           coleta/precedentes.sh
       - if: steps.modo.outputs.rapido != 'sim'
         env: { CONSOLIDAR_DEPOIS: "1", INTERMEDIARIOS: dados/intermediarios }
