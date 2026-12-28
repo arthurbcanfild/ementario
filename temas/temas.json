@@ -11536,5 +11536,996 @@
    449
   ],
   "vigiar": "prestacao de contas.*banco|exigir contas.*banco"
+ },
+ {
+  "slug": "cirurgia-reparadora-bariatrica",
+  "titulo": "Cirurgia reparadora após bariátrica pelo plano de saúde",
+  "area": "Saúde",
+  "pergunta": "O plano de saúde é obrigado a cobrir cirurgias plásticas reparadoras após cirurgia bariátrica?",
+  "apelidos": "excesso de pele, abdominoplastia, mamoplastia, dermolipectomia, Tema 1069 do STJ, pós-bariátrica, cirurgia reparadora",
+  "pesquisa": "\"cirurgia reparadora\" bariátrica \"plano de saúde\"",
+  "tambem": [
+   "\"Tema 1069\" bariátrica \"plano de saúde\"",
+   "\"excesso de pele\" bariátrica \"plano de saúde\"",
+   "abdominoplastia mamoplastia bariátrica \"plano de saúde\""
+  ],
+  "noTitulo": "bariatric|reparador|dermolipectomia|abdominoplastia|mamoplastia|plastica",
+  "noTexto": "bariatric|tema 1069|excesso de pele|reparador|dermolipectomia|abdominoplastia|mamoplastia",
+  "foraDoTitulo": "erro medico|penal|crime|trabalh|tributari|previdenci",
+  "lados": {
+   "favor": "Obrigaram o plano a custear a cirurgia",
+   "contra": "Mantiveram a negativa do plano"
+  },
+  "partes": {
+   "autor": "beneficiari[oa]|paciente|segurad[oa]|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "operadora|plano de saude|unimed|bradesco|amil|sulamerica|cassi"
+  },
+  "nomes": {
+   "autor": "Paciente",
+   "reu": "Plano de saúde"
+  },
+  "recortes": [
+   {
+    "nome": "Tema 1069 do STJ (cobertura obrigatória reparadora)",
+    "regra": "tema 1069|carater reparador|funcional|desdobramento"
+   },
+   {
+    "nome": "Prótese mamária / mamoplastia",
+    "regra": "protese|mamoplastia|mastopexia|silicone|estetic"
+   },
+   {
+    "nome": "Abdominoplastia, braços e coxas (dermolipectomia)",
+    "regra": "abdominoplastia|dermolipectomia|braquioplastia|cruroplastia|excesso de pele"
+   },
+   {
+    "nome": "Junta médica ou perícia sobre caráter estético",
+    "regra": "junta medica|pericia|carater estetic|meramente estetic"
+   },
+   {
+    "nome": "Dano moral pela recusa indevida",
+    "regra": "dano moral|danos morais"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1069
+  ],
+  "vigiar": "bariatrica.*reparador|cirurgia plastica.*bariatrica"
+ },
+ {
+  "slug": "home-care",
+  "titulo": "Home care (internação domiciliar) pelo plano de saúde",
+  "area": "Saúde",
+  "pergunta": "Quando o plano de saúde é obrigado a fornecer internação domiciliar (home care)?",
+  "apelidos": "internação domiciliar, atendimento domiciliar, cuidador, enfermagem 24 horas, Tema 1340 do STJ, cláusula excludente",
+  "pesquisa": "\"home care\" \"plano de saúde\"",
+  "tambem": [
+   "\"internação domiciliar\" \"plano de saúde\"",
+   "\"home care\" \"enfermagem\" \"cuidador\"",
+   "\"home care\" \"cláusula\" abusiva"
+  ],
+  "noTitulo": "home care|internacao domiciliar|atendimento domiciliar",
+  "noTexto": "home care|internacao domiciliar|atendimento domiciliar",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci|sus|estado|municipio",
+  "lados": {
+   "favor": "Obrigaram o plano a fornecer home care",
+   "contra": "Negaram ou limitaram o home care"
+  },
+  "partes": {
+   "autor": "beneficiari[oa]|paciente|segurad[oa]|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "operadora|plano de saude|unimed|bradesco|amil|sulamerica|cassi"
+  },
+  "nomes": {
+   "autor": "Paciente",
+   "reu": "Plano de saúde"
+  },
+  "recortes": [
+   {
+    "nome": "Cláusula contratual que veda home care (abusividade)",
+    "regra": "clausula|abusiv|vedacao|exclusao|desdobramento.*internacao|tema 1340"
+   },
+   {
+    "nome": "Limite ao custo da internação hospitalar",
+    "regra": "custo.*internacao|equivalente|hospitalar|orcamento"
+   },
+   {
+    "nome": "Enfermagem 24h vs. cuidador de idoso",
+    "regra": "cuidador|enfermagem|24 horas|tecnico de enfermagem|escore|nead|abemid"
+   },
+   {
+    "nome": "Indicação do médico assistente e perícia",
+    "regra": "medico assistente|prescricao medica|pericia|laudo"
+   },
+   {
+    "nome": "Dano moral pela recusa",
+    "regra": "dano moral|danos morais"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1340
+  ],
+  "vigiar": "home care|internacao domiciliar"
+ },
+ {
+  "slug": "cancelamento-plano-de-saude",
+  "titulo": "Cancelamento unilateral de plano de saúde (coletivo ou por inadimplência)",
+  "area": "Saúde",
+  "pergunta": "Quando a operadora pode cancelar o plano de saúde e quando é obrigada a manter o paciente em tratamento?",
+  "apelidos": "rescisão unilateral, plano coletivo empresarial, plano por adesão, inadimplência 60 dias, notificação prévia, Tema 1047, Tema 1082",
+  "pesquisa": "\"rescisão unilateral\" \"plano de saúde\"",
+  "tambem": [
+   "\"cancelamento\" \"plano de saúde\" \"Tema 1082\"",
+   "\"cancelamento\" \"plano de saúde\" inadimplência \"notificação\"",
+   "\"Tema 1047\" \"plano de saúde\" coletivo"
+  ],
+  "noTitulo": "plano de saude|rescisao unilateral|cancelamento.*plano|resilicao",
+  "noTexto": "plano de saude|operadora|rescisao|resilicao|cancelamento",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci|reajuste",
+  "lados": {
+   "favor": "Impediram o cancelamento ou mantiveram o tratamento",
+   "contra": "Consideraram válido o cancelamento do plano"
+  },
+  "partes": {
+   "autor": "beneficiari[oa]|usuario|paciente|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "operadora|plano de saude|unimed|bradesco|amil|sulamerica|qualicorp"
+  },
+  "nomes": {
+   "autor": "Beneficiário",
+   "reu": "Plano de saúde"
+  },
+  "recortes": [
+   {
+    "nome": "Paciente em tratamento grave (Tema 1082)",
+    "regra": "tema 1082|tratamento|internado|continuidade|alta medica|doenca grave|autismo|cancer"
+   },
+   {
+    "nome": "Plano coletivo com menos de 30 vidas (Tema 1047)",
+    "regra": "tema 1047|falso coletivo|menos de 30|trinta beneficiarios|motivacao idonea"
+   },
+   {
+    "nome": "Inadimplência (60 dias e notificação até o 50º dia)",
+    "regra": "inadimpl|60 dias|sessenta dias|notificacao|art\\.? ?13"
+   },
+   {
+    "nome": "Portabilidade ou migração para plano individual",
+    "regra": "portabilidade|migracao|plano individual|equivalente"
+   },
+   {
+    "nome": "Dano moral pelo cancelamento indevido",
+    "regra": "dano moral|danos morais"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1047,
+   1082
+  ],
+  "vigiar": "rescisao unilateral.*plano de saude|cancelamento.*plano de saude"
+ },
+ {
+  "slug": "rol-da-ans",
+  "titulo": "Tratamento fora do rol da ANS pelo plano de saúde",
+  "area": "Saúde",
+  "pergunta": "Quando o plano de saúde é obrigado a cobrir procedimento, exame ou terapia fora do rol da ANS?",
+  "apelidos": "rol taxativo mitigado, rol exemplificativo, Lei 14.454/2022, ADI 7265 do STF, diretriz de utilização, DUT, evidência científica",
+  "pesquisa": "\"rol da ANS\" \"plano de saúde\"",
+  "tambem": [
+   "\"rol da ANS\" \"Lei 14.454\" cobertura",
+   "\"rol da ANS\" \"taxativo\" cobertura tratamento",
+   "\"diretriz de utilização\" \"rol da ANS\" \"plano de saúde\""
+  ],
+  "noTitulo": "rol da ans|plano de saude|cobertura|tratamento|procedimento",
+  "noTexto": "rol da ans|14\\.?454|adi 7\\.?265|taxativo|exemplificativo|diretriz de utilizacao|\\bdut\\b",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci|reajuste|sus",
+  "lados": {
+   "favor": "Obrigaram o plano a cobrir o tratamento",
+   "contra": "Mantiveram a negativa com base no rol da ANS"
+  },
+  "partes": {
+   "autor": "beneficiari[oa]|paciente|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "operadora|plano de saude|unimed|bradesco|amil|sulamerica|cassi"
+  },
+  "nomes": {
+   "autor": "Paciente",
+   "reu": "Plano de saúde"
+  },
+  "recortes": [
+   {
+    "nome": "Lei 14.454/2022 e evidência científica",
+    "regra": "14\\.?454|evidencia cientifica|conitec|natjus|anvisa"
+   },
+   {
+    "nome": "ADI 7265 do STF / parâmetros do rol",
+    "regra": "7\\.?265|taxativo mitigado|substituto terapeutico"
+   },
+   {
+    "nome": "Diretrizes de utilização (DUT)",
+    "regra": "diretriz de utilizacao|\\bdut\\b"
+   },
+   {
+    "nome": "Terapias multidisciplinares / TEA / cirurgia robótica",
+    "regra": "autismo|\\btea\\b|aba|robotica|radioterapia|imrt|exoma"
+   },
+   {
+    "nome": "Tratamento experimental ou off-label",
+    "regra": "experimental|off.?label|anvisa"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "ADI": [
+    7265
+   ]
+  },
+  "vigiar": "rol da ans|cobertura.*fora do rol"
+ },
+ {
+  "slug": "carencia-plano-de-saude",
+  "titulo": "Carência em plano de saúde nos casos de urgência e emergência",
+  "area": "Saúde",
+  "pergunta": "O plano de saúde pode negar atendimento por prazo de carência em casos de urgência, emergência ou parto prematuro?",
+  "apelidos": "prazo de carência, 24 horas, urgência e emergência, parto prematuro, doença preexistente, Súmula 597, Tema 1314",
+  "pesquisa": "carência \"plano de saúde\" urgência emergência",
+  "tambem": [
+   "\"prazo de carência\" \"24 horas\" \"plano de saúde\"",
+   "carência \"parto\" prematuro \"plano de saúde\"",
+   "carência \"doença preexistente\" \"plano de saúde\""
+  ],
+  "noTitulo": "carencia|urgencia|emergencia|plano de saude",
+  "noTexto": "carencia|24 horas|vinte e quatro horas|art\\.? ?35-?c|tema 1314",
+  "foraDoTitulo": "previdenci|inss|aposentadoria|auxilio|trabalh|tributari|penal|crime",
+  "lados": {
+   "favor": "Afastaram a carência e obrigaram à cobertura",
+   "contra": "Mantiveram a recusa por prazo de carência"
+  },
+  "partes": {
+   "autor": "beneficiari[oa]|paciente|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "operadora|plano de saude|unimed|bradesco|amil|sulamerica|hapvida"
+  },
+  "nomes": {
+   "autor": "Paciente",
+   "reu": "Plano de saúde"
+  },
+  "recortes": [
+   {
+    "nome": "Urgência ou emergência após 24 horas (Tema 1314)",
+    "regra": "urgencia|emergencia|24 horas|vinte e quatro horas|tema 1314|art\\.? ?35-?c"
+   },
+   {
+    "nome": "Limite de 12 horas em atendimento ambulatorial",
+    "regra": "12 horas|doze horas|internacao|segmentacao"
+   },
+   {
+    "nome": "Parto prematuro ou complicação gestacional",
+    "regra": "parto|gestacao|prematur|gravidez|300 dias"
+   },
+   {
+    "nome": "Doença preexistente e cobertura parcial temporária (CPT)",
+    "regra": "preexistente|cpt|cobertura parcial temporaria|sumula 609"
+   },
+   {
+    "nome": "Dano moral pela negativa em emergência",
+    "regra": "dano moral|danos morais"
+   }
+  ],
+  "sumulas": [
+   609
+  ],
+  "temas": [
+   1314
+  ],
+  "vigiar": "carencia.*plano de saude|urgencia.*carencia"
+ },
+ {
+  "slug": "inventario-e-heranca",
+  "titulo": "Inventário e partilha de herança: colação, exclusão e petição de herança",
+  "area": "Família e sucessões",
+  "pergunta": "Como os tribunais decidem conflitos sobre inventário, partilha de bens, colação de doações e petição de herança?",
+  "apelidos": "inventário judicial, inventariante, sobrepartilha, colação, herdeiro necessário, petição de herança, Tema 1200, remoção de inventariante",
+  "pesquisa": "inventário partilha herança colação",
+  "tambem": [
+   "\"petição de herança\" prescrição \"Tema 1200\"",
+   "\"remoção de inventariante\" inventário",
+   "inventário \"sobrepartilha\" bens herdeiros"
+  ],
+  "noTitulo": "inventario|heranca|partilha|colacao|sobrepartilha|inventariante",
+  "noTexto": "inventario|heranca|herdeir|partilha|colacao|sobrepartilha|espolio",
+  "foraDoTitulo": "divorcio|uniao estavel|itcmd|tributari|trabalh|penal|crime|previdenci",
+  "lados": {
+   "favor": "Acolheram o pedido no inventário ou petição de herança",
+   "contra": "Negaram o pedido ou reconheceram prescrição"
+  },
+  "partes": {
+   "autor": "herdeir[oa]|meeir[oa]|inventariante|autor(?:a|es)?",
+   "reu": "espolio|inventariante|herdeir[oa]|reu|re"
+  },
+  "nomes": {
+   "autor": "Herdeiro ou requerente",
+   "reu": "Espólio ou inventariante"
+  },
+  "recortes": [
+   {
+    "nome": "Petição de herança e prescrição (Tema 1200)",
+    "regra": "peticao de heranca|tema 1200|prescric|abertura da sucessao"
+   },
+   {
+    "nome": "Colação de bens doados em vida",
+    "regra": "colacao|adiantamento da legitima|doacao|sonegados"
+   },
+   {
+    "nome": "Remoção ou nomeação de inventariante",
+    "regra": "inventariante|remocao|prestacao de contas"
+   },
+   {
+    "nome": "Alta indagação (remessa às vias ordinárias)",
+    "regra": "alta indagacao|vias ordinarias|art\\.? ?612"
+   },
+   {
+    "nome": "Sobrepartilha ou anulação de partilha",
+    "regra": "sobrepartilha|anulacao de partilha|rescisoria"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1200
+  ],
+  "vigiar": "inventario.*heranca|peticao de heranca|colacao.*heranca"
+ },
+ {
+  "slug": "testamento-validade",
+  "titulo": "Validade e anulação de testamento",
+  "area": "Família e sucessões",
+  "pergunta": "Quando um testamento pode ser anulado ou validado mesmo com falhas formais?",
+  "apelidos": "testamento particular, testamento público, testamento cerrado, capacidade do testador, legítima dos herdeiros, testemunhas, vício formal",
+  "pesquisa": "testamento nulidade",
+  "tambem": [
+   "\"testamento particular\" validade",
+   "\"anulação de testamento\"",
+   "testamento \"legítima\" herdeiro"
+  ],
+  "noTitulo": "testamento|testamentari",
+  "noTexto": "testamento|testador|legitima|testemunha",
+  "foraDoTitulo": "tributari|itcmd|penal|crime|trabalh|previdenci",
+  "lados": {
+   "favor": "Validaram ou mantiveram o testamento",
+   "contra": "Anularam ou restringiram o testamento"
+  },
+  "partes": {
+   "autor": "herdeir[oa]|legatari|beneficiari|autor(?:a|es)?",
+   "reu": "espolio|herdeir[oa]|testamenteiro|reu|re"
+  },
+  "nomes": {
+   "autor": "Quem defendeu ou impugnou",
+   "reu": "Parte contrária"
+  },
+  "recortes": [
+   {
+    "nome": "Flexibilização de formalidades (vontade do testador)",
+    "regra": "formalidade|vontade do testador|flexibiliz|vicio formal|assinatura|testemunha"
+   },
+   {
+    "nome": "Incapacidade mental ou vício de consentimento do testador",
+    "regra": "incapacidade|discernimento|alzheimer|demencia|coacao|captacao|laudo"
+   },
+   {
+    "nome": "Respeito à legítima (50% dos herdeiros necessários)",
+    "regra": "legitima|parte disponivel|herdeiro necessario|reducao.*disposic"
+   },
+   {
+    "nome": "Testamento particular ou público",
+    "regra": "testamento particular|testamento publico|tabeliao|cartorio"
+   },
+   {
+    "nome": "Prazo decadencial para anular testamento",
+    "regra": "decadencia|cinco anos|5 anos|art\\.? ?1\\.?859"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "testamento.*validade|anulacao de testamento"
+ },
+ {
+  "slug": "divorcio-liminar",
+  "titulo": "Divórcio liminar (direito potestativo) antes da partilha",
+  "area": "Família e sucessões",
+  "pergunta": "O juiz pode decretar o divórcio logo no início do processo, antes da citação ou da partilha de bens?",
+  "apelidos": "divórcio impositivo, direito potestativo, tutela de evidência, EC 66/2010, Súmula 197 do STJ, julgamento parcial do mérito",
+  "pesquisa": "divórcio \"direito potestativo\"",
+  "tambem": [
+   "divórcio \"tutela de evidência\"",
+   "\"decretação do divórcio\" liminar",
+   "divórcio \"julgamento antecipado parcial\""
+  ],
+  "noTitulo": "divorcio",
+  "noTexto": "divorcio|potestativo|sumula 197|liminar|tutela de evidencia|julgamento antecipado parcial|ec 66",
+  "foraDoTitulo": "tributari|previdenci|penal|crime|trabalh",
+  "lados": {
+   "favor": "Decretaram ou mantiveram o divórcio imediato",
+   "contra": "Negaram a decretação liminar do divórcio"
+  },
+  "partes": {
+   "autor": "conjuge|autor(?:a|es)?|requerente",
+   "reu": "conjuge|reu|re|requerid[oa]"
+  },
+  "nomes": {
+   "autor": "Quem pediu o divórcio",
+   "reu": "Outro cônjuge"
+  },
+  "recortes": [
+   {
+    "nome": "Direito potestativo (EC 66/2010)",
+    "regra": "potestativo|ec 66|emenda constitucional 66|incondicionad"
+   },
+   {
+    "nome": "Concessão antes de ouvir o outro cônjuge (liminar)",
+    "regra": "liminar|inaudita altera|antes da citacao|tutela de evidencia|art\\.? ?311"
+   },
+   {
+    "nome": "Divórcio sem partilha prévia (Súmula 197)",
+    "regra": "sumula 197|partilha|julgamento antecipado parcial|art\\.? ?356"
+   },
+   {
+    "nome": "Uso do nome de casado",
+    "regra": "nome de solteir|nome de casad|sobrenome"
+   },
+   {
+    "nome": "Divórcio post mortem (morte durante o processo)",
+    "regra": "post mortem|falecimento|obito"
+   }
+  ],
+  "sumulas": [
+   197
+  ],
+  "temas": [],
+  "vigiar": "divorcio.*liminar|divorcio.*potestativo"
+ },
+ {
+  "slug": "alienacao-parental",
+  "titulo": "Alienação parental: prova, guarda e medidas judiciais",
+  "area": "Família e sucessões",
+  "pergunta": "Quando os tribunais reconhecem alienação parental e quais medidas podem aplicar?",
+  "apelidos": "Lei 12.318/2010, inversão de guarda, convivência assistida, estudo psicossocial, falsa acusação, multa",
+  "pesquisa": "\"alienação parental\"",
+  "tambem": [
+   "\"alienação parental\" guarda \"estudo psicossocial\"",
+   "\"alienação parental\" \"Lei 12.318\"",
+   "\"alienação parental\" \"dano moral\" indenização"
+  ],
+  "noTitulo": "alienacao parental|guarda|convivencia",
+  "noTexto": "alienacao parental|12\\.?318",
+  "foraDoTitulo": "penal|crime|trabalh|tributari|previdenci",
+  "lados": {
+   "favor": "Reconheceram alienação parental ou aplicaram medida",
+   "contra": "Afastaram a alienação parental ou a medida"
+  },
+  "partes": {
+   "autor": "genitor(?:a)?|pai|mae|autor(?:a|es)?",
+   "reu": "genitor(?:a)?|pai|mae|reu|re"
+  },
+  "nomes": {
+   "autor": "Quem alegou alienação",
+   "reu": "Outro genitor"
+  },
+  "recortes": [
+   {
+    "nome": "Exigência de perícia ou estudo psicossocial",
+    "regra": "pericia|estudo psicossocial|avaliacao psicologica|laudo|estudo social"
+   },
+   {
+    "nome": "Inversão ou alteração da guarda",
+    "regra": "inversao da guarda|alteracao da guarda|guarda compartilhada|guarda unilateral"
+   },
+   {
+    "nome": "Falsa denúncia de abuso ou impedimento de visitas",
+    "regra": "falsa|impedimento|dificult|visitas|convivencia|obstacul"
+   },
+   {
+    "nome": "Advertência, multa ou acompanhamento psicológico",
+    "regra": "advertencia|multa|acompanhamento psicologico|terapia|convivencia assistida"
+   },
+   {
+    "nome": "Pedido de indenização por dano moral",
+    "regra": "dano moral|danos morais|indenizacao"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "alienacao parental"
+ },
+ {
+  "slug": "separacao-obrigatoria-bens",
+  "titulo": "Regime de separação obrigatória de bens (maiores de 70 anos e esforço comum)",
+  "area": "Família e sucessões",
+  "pergunta": "Na separação obrigatória de bens, os bens adquiridos na união se dividem e os maiores de 70 anos podem escolher outro regime?",
+  "apelidos": "art. 1.641 do Código Civil, maiores de 70 anos, septuagenário, Súmula 377 do STF, Súmula 655 do STJ, Tema 1236 do STF, esforço comum",
+  "pesquisa": "\"separação obrigatória de bens\"",
+  "tambem": [
+   "\"separação obrigatória\" \"esforço comum\"",
+   "\"separação obrigatória\" \"70 anos\"",
+   "\"Súmula 655\" separação obrigatória"
+  ],
+  "noTitulo": "separacao obrigatoria|separacao legal|regime de bens|septuagenari",
+  "noTexto": "separacao obrigatoria|separacao legal|1\\.?641|sumula 377|sumula 655|tema 1236|septuagenari",
+  "foraDoTitulo": "tributari|penal|crime|trabalh|previdenci",
+  "lados": {
+   "favor": "Reconheceram a partilha ou afastaram a obrigatoriedade",
+   "contra": "Negaram a partilha por falta de prova de esforço comum"
+  },
+  "partes": {
+   "autor": "conjuge|companheir[oa]|autor(?:a|es)?|meeir[oa]",
+   "reu": "espolio|herdeir[oa]|conjuge|companheir[oa]|reu|re"
+  },
+  "nomes": {
+   "autor": "Cônjuge ou companheiro",
+   "reu": "Herdeiros ou outro cônjuge"
+  },
+  "recortes": [
+   {
+    "nome": "Escolha de outro regime por escritura (Tema 1236 do STF)",
+    "regra": "tema 1236|escritura publica|autonomia|70 anos|setenta anos"
+   },
+   {
+    "nome": "Prova do esforço comum (Súmula 377 STF / Súmula 655 STJ)",
+    "regra": "esforco comum|sumula 377|sumula 655|nao se presume|comprovacao"
+   },
+   {
+    "nome": "União estável com maior de 70 anos",
+    "regra": "uniao estavel|companheir|septuagenari"
+   },
+   {
+    "nome": "Direito sucessório / concorrência na herança",
+    "regra": "sucessao|heranca|herdeir|art\\.? ?1\\.?829|concorrencia"
+   },
+   {
+    "nome": "Mudança de regime ou efeitos prospectivos",
+    "regra": "alteracao de regime|prospectiv|retroativ"
+   }
+  ],
+  "sumulas": [
+   655
+  ],
+  "temas": [],
+  "stf": {
+   "RG": [
+    1236
+   ]
+  },
+  "vigiar": "separacao obrigatoria|separacao legal de bens|septuagenario"
+ },
+ {
+  "slug": "abandono-afetivo",
+  "titulo": "Indenização por dano moral por abandono afetivo",
+  "area": "Família e sucessões",
+  "pergunta": "Quando o abandono afetivo de pai ou mãe gera dever de pagar indenização por dano moral ao filho?",
+  "apelidos": "dever de cuidado, paternidade responsável, ato ilícito, omissão paterna, prescrição abandono afetivo, dano moral familiar",
+  "pesquisa": "\"abandono afetivo\"",
+  "tambem": [
+   "\"abandono afetivo\" \"dano moral\" indenização",
+   "\"abandono afetivo\" \"dever de cuidado\"",
+   "\"abandono afetivo\" prescrição"
+  ],
+  "noTitulo": "abandono afetivo",
+  "noTexto": "abandono afetivo",
+  "foraDoTitulo": "penal|crime|trabalh|tributari|previdenci",
+  "lados": {
+   "favor": "Condenaram por abandono afetivo",
+   "contra": "Negaram a indenização por abandono afetivo"
+  },
+  "partes": {
+   "autor": "filh[oa]|autor(?:a|es)?|menor",
+   "reu": "pai|mae|genitor(?:a)?|reu|re"
+  },
+  "nomes": {
+   "autor": "Filho",
+   "reu": "Pai ou mãe"
+  },
+  "recortes": [
+   {
+    "nome": "Dever de cuidado vs. amar é faculdade",
+    "regra": "dever de cuidado|amar e faculdade|cuidar e dever|ato ilicito|convivencia"
+   },
+   {
+    "nome": "Prova de dano psicológico grave / excepcionalidade",
+    "regra": "excepcional|psicolog|pericia|trauma|nao comprov|abalo"
+   },
+   {
+    "nome": "Prescrição após a maioridade (18 anos)",
+    "regra": "prescric|maioridade|18 anos|dezoito anos|trienal|tres anos"
+   },
+   {
+    "nome": "Abandono material / pensão alimentícia paga ou não",
+    "regra": "alimentos|pensao|abandono material|sustento"
+   },
+   {
+    "nome": "Abandono inverso (filhos em relação a pais idosos)",
+    "regra": "idoso|inverso|abandono.*pais"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "abandono afetivo"
+ },
+ {
+  "slug": "comissao-de-corretagem",
+  "titulo": "Comissão de corretagem imobiliária: quando é devida ou abusiva",
+  "area": "Imobiliário",
+  "pergunta": "Quando o comprador ou vendedor deve pagar comissão de corretagem e quando ela deve ser devolvida?",
+  "apelidos": "corretor de imóveis, taxa SATI, aproximação útil, desistência do negócio, Tema 938, Tema 939, Tema 960, Tema 1099",
+  "pesquisa": "\"comissão de corretagem\"",
+  "tambem": [
+   "\"comissão de corretagem\" \"Tema 938\"",
+   "\"comissão de corretagem\" \"resultado útil\"",
+   "\"comissão de corretagem\" \"taxa SATI\""
+  ],
+  "noTitulo": "corretagem|corretor|sati",
+  "noTexto": "corretagem|corretor|sati|art\\.? ?725",
+  "foraDoTitulo": "trabalh|tributari|iss|penal|crime|previdenci",
+  "lados": {
+   "favor": "Reconheceram o direito à corretagem ou validaram a cobrança",
+   "contra": "Afastaram a corretagem ou mandaram devolver"
+  },
+  "partes": {
+   "autor": "corretor|imobiliaria|comprador(?:a|es)?|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "vendedor|comprador|incorporadora|construtora|imobiliaria|corretor"
+  },
+  "nomes": {
+   "autor": "Autor da ação",
+   "reu": "Réu"
+  },
+  "recortes": [
+   {
+    "nome": "Transferência ao comprador na planta (Tema 938 / informação prévia)",
+    "regra": "tema 938|informacao previa|clara|destaque|incorporadora|na planta"
+   },
+   {
+    "nome": "Taxa SATI abusiva (Tema 938 / 939)",
+    "regra": "sati|assessoria tecnico|tema 939"
+   },
+   {
+    "nome": "Resultado útil / desistência posterior (art. 725 CC)",
+    "regra": "resultado util|aproximacao|art\\.? ?725|desistencia|arrependimento|exclusividade"
+   },
+   {
+    "nome": "Prescrição de 3 anos vs. 10 anos (Temas 938 e 1099)",
+    "regra": "prescric|trienal|decenal|tema 1099|resolucao.*contrato"
+   },
+   {
+    "nome": "Programa Minha Casa Minha Vida (Tema 960)",
+    "regra": "tema 960|minha casa|faixa 1"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   938,
+   939,
+   960,
+   1099
+  ],
+  "vigiar": "comissao de corretagem|taxa sati"
+ },
+ {
+  "slug": "extincao-de-condominio",
+  "titulo": "Extinção de condomínio (venda de imóvel comum e aluguel entre coproprietários)",
+  "area": "Imobiliário",
+  "pergunta": "Quando um coproprietário ou ex-cônjuge pode exigir a venda judicial do imóvel em comum e cobrar aluguel de quem mora nele?",
+  "apelidos": "alienação de coisa comum, arbitramento de aluguel, uso exclusivo, ex-cônjuge, herdeiros, imóvel indivisível, copropriedade",
+  "pesquisa": "\"extinção de condomínio\" imóvel",
+  "tambem": [
+   "\"extinção de condomínio\" \"arbitramento de aluguel\"",
+   "\"alienação de coisa comum\" condomínio imóvel",
+   "\"uso exclusivo\" imóvel \"aluguel\" coproprietário"
+  ],
+  "noTitulo": "extincao de condominio|coisa comum|arbitramento de aluguel|uso exclusivo",
+  "noTexto": "extincao de condominio|coisa comum|copropriet|uso exclusivo|aluguel|alienacao judicial|art\\.? ?1\\.?320|art\\.? ?1\\.?322",
+  "foraDoTitulo": "taxa condominial|cota condominial|trabalh|tributari|penal|crime|previdenci",
+  "lados": {
+   "favor": "Determinaram a extinção do condomínio ou o aluguel",
+   "contra": "Negaram a venda ou o aluguel entre coproprietários"
+  },
+  "partes": {
+   "autor": "coproprietari|condomino|ex.?conjuge|herdeir[oa]|autor(?:a|es)?",
+   "reu": "coproprietari|condomino|ex.?conjuge|herdeir[oa]|reu|re"
+  },
+  "nomes": {
+   "autor": "Coproprietário fora do imóvel",
+   "reu": "Quem ocupa o imóvel"
+  },
+  "recortes": [
+   {
+    "nome": "Direito potestativo de extinguir o condomínio",
+    "regra": "direito potestativo|art\\.? ?1\\.?320|art\\.? ?1\\.?322|indivisivel|alienacao judicial"
+   },
+   {
+    "nome": "Aluguel por uso exclusivo (a partir da notificação/citação)",
+    "regra": "uso exclusivo|arbitramento de aluguel|notificacao|citacao|fruicao"
+   },
+   {
+    "nome": "Imóvel partilhado entre ex-cônjuges ou herdeiros",
+    "regra": "ex.?conjuge|divorcio|partilha|herdeir|meacao"
+   },
+   {
+    "nome": "Direito real de habitação ou filho menor no imóvel",
+    "regra": "direito real de habitacao|filho menor|prole|alimentos in natura"
+   },
+   {
+    "nome": "Direito de preferência na aquisição",
+    "regra": "preferencia|avaliacao|leilao"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "extincao de condominio|alienacao de coisa comum|uso exclusivo.*aluguel"
+ },
+ {
+  "slug": "locacao-comercial-renovatoria",
+  "titulo": "Locação comercial e ação renovatória (ponto comercial)",
+  "area": "Imobiliário",
+  "pergunta": "Quais são os requisitos para o comerciante renovar judicialmente o aluguel comercial e proteger o ponto?",
+  "apelidos": "ação renovatória, ponto comercial, art. 51 da Lei do Inquilinato, prazo de 5 anos, decadência 6 meses, retomada, fundo de comércio",
+  "pesquisa": "\"ação renovatória\" locação comercial",
+  "tambem": [
+   "\"locação comercial\" \"ponto comercial\" renovatória",
+   "\"ação renovatória\" \"art. 51\" \"Lei 8.245\"",
+   "\"locação não residencial\" \"ação renovatória\""
+  ],
+  "noTitulo": "renovatoria|locacao comercial|locacao nao residencial|ponto comercial",
+  "noTexto": "renovatoria|art\\.? ?51|ponto comercial|fundo de comercio|locacao.*comercial|nao residencial",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci",
+  "lados": {
+   "favor": "Deferiram a renovação ou protegeram o locatário",
+   "contra": "Negaram a renovação ou acolheram a retomada"
+  },
+  "partes": {
+   "autor": "locatari[oa]|inquilin[oa]|comerciante|empresa autora|autor(?:a|es)?",
+   "reu": "locador(?:a)?|proprietari[oa]|shopping|reu|re"
+  },
+  "nomes": {
+   "autor": "Locatário (comerciante)",
+   "reu": "Locador"
+  },
+  "recortes": [
+   {
+    "nome": "Prazo decadencial (1 ano a 6 meses antes do fim)",
+    "regra": "decadencia|seis meses|6 meses|um ano|art\\.? ?51,? ?§ ?5"
+   },
+   {
+    "nome": "Requisitos: 5 anos ininterruptos e mesmo ramo há 3 anos",
+    "regra": "cinco anos|5 anos|tres anos|3 anos|mesmo ramo|soma de prazos|accessio temporis"
+   },
+   {
+    "nome": "Revisão do valor do aluguel e perícia",
+    "regra": "valor do aluguel|pericia|aluguel provisorio|valor de mercado"
+   },
+   {
+    "nome": "Exceção de retomada pelo locador / proposta melhor de terceiro",
+    "regra": "retomada|uso proprio|reforma|proposta de terceiro|indenizacao.*ponto"
+   },
+   {
+    "nome": "Comprovação de quitação e fiador",
+    "regra": "fiador|garantia|idoneidade|quitacao|adimplemento"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "acao renovatoria|locacao comercial.*renovatoria"
+ },
+ {
+  "slug": "indenizacao-benfeitorias",
+  "titulo": "Indenização e direito de retenção por benfeitorias e acessões",
+  "area": "Imobiliário",
+  "pergunta": "Quem constrói ou reforma imóvel alheio tem direito a indenização ou retenção pelas benfeitorias?",
+  "apelidos": "benfeitorias necessárias, úteis, voluptuárias, acessões, posse de boa-fé, direito de retenção, Súmula 335, Súmula 619",
+  "pesquisa": "indenização benfeitorias \"direito de retenção\"",
+  "tambem": [
+   "benfeitorias \"Súmula 335\" locação renúncia",
+   "benfeitorias \"posse de boa-fé\" \"má-fé\"",
+   "benfeitorias \"bem público\" \"Súmula 619\""
+  ],
+  "noTitulo": "benfeitoria|acesso|retencao",
+  "noTexto": "benfeitoria|acesso|direito de retencao|sumula 335|sumula 619",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci|desapropriacao",
+  "lados": {
+   "favor": "Reconheceram a indenização ou retenção por benfeitorias",
+   "contra": "Negaram a indenização ou retenção"
+  },
+  "partes": {
+   "autor": "possuidor|locatari|ocupante|autor(?:a|es)?",
+   "reu": "proprietari|locador|municipio|estado|reu|re"
+  },
+  "nomes": {
+   "autor": "Possuidor ou inquilino",
+   "reu": "Proprietário ou ente público"
+  },
+  "recortes": [
+   {
+    "nome": "Cláusula de renúncia na locação (Súmula 335)",
+    "regra": "sumula 335|renuncia|locacao|contrato de locacao|clausula"
+   },
+   {
+    "nome": "Imóvel público (Súmula 619 — mera detenção)",
+    "regra": "sumula 619|bem publico|imovel publico|mera detencao"
+   },
+   {
+    "nome": "Posse de boa-fé vs. má-fé (necessárias vs. úteis)",
+    "regra": "boa.?fe|ma.?fe|necessarias|uteis|voluptuarias|art\\.? ?1\\.?219|art\\.? ?1\\.?220"
+   },
+   {
+    "nome": "Prova das benfeitorias e perícia",
+    "regra": "nao comprov|prova|pericia|recibos|notas fiscais"
+   },
+   {
+    "nome": "Construção em terreno de terceiros / familiares (acessão)",
+    "regra": "acessao|construcao|terreno de terceiros|sogro|familia|uniao estavel"
+   }
+  ],
+  "sumulas": [
+   335,
+   619
+  ],
+  "temas": [],
+  "vigiar": "indenizacao.*benfeitorias|direito de retencao.*benfeitorias"
+ },
+ {
+  "slug": "adjudicacao-compulsoria",
+  "titulo": "Adjudicação compulsória de imóvel quitado sem escritura",
+  "area": "Imobiliário",
+  "pergunta": "Quais requisitos são exigidos para obter a escritura definitiva do imóvel por adjudicação compulsória?",
+  "apelidos": "contrato de gaveta, promessa de compra e venda, escritura definitiva, Súmula 239 do STJ, quitação do preço, registro em cartório",
+  "pesquisa": "\"adjudicação compulsória\"",
+  "tambem": [
+   "\"adjudicação compulsória\" \"Súmula 239\"",
+   "\"adjudicação compulsória\" \"quitação\" escritura",
+   "\"adjudicação compulsória\" \"registro\" imóvel"
+  ],
+  "noTitulo": "adjudicacao compulsoria",
+  "noTexto": "adjudicacao compulsoria",
+  "foraDoTitulo": "tributari|penal|crime|trabalh|previdenci",
+  "lados": {
+   "favor": "Deferiram a adjudicação compulsória",
+   "contra": "Negaram ou extinguiram a adjudicação compulsória"
+  },
+  "partes": {
+   "autor": "comprador(?:a|es)?|promitente comprador|cessionari|autor(?:a|es)?",
+   "reu": "vendedor|promitente vendedor|construtora|espolio|proprietari|reu|re"
+  },
+  "nomes": {
+   "autor": "Comprador",
+   "reu": "Vendedor ou proprietário"
+  },
+  "recortes": [
+   {
+    "nome": "Dispensa de registro prévio da promessa (Súmula 239)",
+    "regra": "sumula 239|dispensa.*registro|nao registrado|sem registro"
+   },
+   {
+    "nome": "Prova da quitação integral do preço",
+    "regra": "quitacao|pagamento integral|nao comprov.*pagamento|recibo"
+   },
+   {
+    "nome": "Imóvel irregular ou sem matrícula individualizada",
+    "regra": "matricula|loteamento irregular|desmembramento|registro imobiliario|cadeia dominial"
+   },
+   {
+    "nome": "Cessão de direitos / contrato de gaveta",
+    "regra": "cessao|contrato de gaveta|cadeia de contratos|terceiro"
+   },
+   {
+    "nome": "Recusa injustificada ou falecimento do vendedor",
+    "regra": "recusa|espolio|falecid|outorga de escritura|inercia"
+   }
+  ],
+  "sumulas": [
+   239
+  ],
+  "temas": [],
+  "vigiar": "adjudicacao compulsoria"
+ },
+ {
+  "slug": "direito-de-preferencia",
+  "titulo": "Direito de preferência na venda de imóvel (locação e condomínio)",
+  "area": "Imobiliário",
+  "pergunta": "O que acontece quando o imóvel alugado ou em condomínio é vendido sem oferecer preferência ao inquilino ou coproprietário?",
+  "apelidos": "preempção, art. 27 da Lei do Inquilinato, art. 33, averbação na matrícula, perdas e danos, adjudicação pelo locatário, art. 504 do CC",
+  "pesquisa": "\"direito de preferência\" locação",
+  "tambem": [
+   "\"direito de preferência\" imóvel \"art. 33\"",
+   "\"direito de preferência\" \"condômino\" imóvel",
+   "\"direito de preferência\" \"art. 504\""
+  ],
+  "noTitulo": "direito de preferencia|preempcao",
+  "noTexto": "direito de preferencia|preempcao|art\\.? ?27|art\\.? ?33|art\\.? ?504",
+  "foraDoTitulo": "licitacao|concurso|trabalh|tributari|penal|crime|previdenci|recuperacao|falencia|acoes",
+  "lados": {
+   "favor": "Reconheceram a violação do direito de preferência",
+   "contra": "Afastaram a anulação da venda ou a indenização"
+  },
+  "partes": {
+   "autor": "locatari[oa]|inquilin[oa]|condomino|coproprietari|autor(?:a|es)?",
+   "reu": "locador|proprietari|vendedor|comprador|adquirente|reu|re"
+  },
+  "nomes": {
+   "autor": "Inquilino ou coproprietário",
+   "reu": "Vendedor ou comprador"
+  },
+  "recortes": [
+   {
+    "nome": "Averbação do contrato na matrícula para adjudicar (art. 33)",
+    "regra": "averbacao|art\\.? ?33|matricula|30 dias|adjudicar"
+   },
+   {
+    "nome": "Perdas e danos mesmo sem averbação",
+    "regra": "perdas e danos|indenizacao|nao comprov.*prejuizo|comprovacao.*dano"
+   },
+   {
+    "nome": "Condômino / coproprietário (art. 504 do CC)",
+    "regra": "art\\.? ?504|condomino|coproprietari|coisa indivisivel|180 dias"
+   },
+   {
+    "nome": "Notificação válida e prazo de 30 dias",
+    "regra": "notificacao|trinta dias|30 dias|art\\.? ?27|art\\.? ?28|mesmas condicoes"
+   },
+   {
+    "nome": "Arrendamento rural (Estatuto da Terra)",
+    "regra": "arrendamento rural|estatuto da terra|imovel rural"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "direito de preferencia.*locacao|direito de preferencia.*imovel"
+ },
+ {
+  "slug": "retificacao-registro-imovel",
+  "titulo": "Retificação de registro público e área de imóvel",
+  "area": "Imobiliário",
+  "pergunta": "Quando é possível corrigir a área, confrontações ou dados da matrícula de um imóvel na Justiça?",
+  "apelidos": "retificação de matrícula, retificação de área, art. 213 da Lei de Registros Públicos, confrontantes, anuência de vizinhos, sobreposição de área",
+  "pesquisa": "\"retificação de registro\" imóvel",
+  "tambem": [
+   "\"retificação de área\" matrícula imóvel",
+   "\"retificação de registro imobiliário\" confrontantes",
+   "\"art. 213\" \"Lei 6.015\" retificação imóvel"
+  ],
+  "noTitulo": "retificacao.*registro|retificacao.*area|retificacao.*matricula",
+  "noTexto": "retificacao|matricula|registro imobiliario|6\\.?015|art\\.? ?213|confrontante",
+  "foraDoTitulo": "registro civil|nome|nascimento|obito|casamento|trabalh|tributari|penal|crime|previdenci",
+  "lados": {
+   "favor": "Deferiram a retificação do registro",
+   "contra": "Indeferiram ou mantiveram o bloqueio da retificação"
+  },
+  "partes": {
+   "autor": "proprietari[oa]|requerente|autor(?:a|es)?",
+   "reu": "confrontante|vizinho|municipio|estado|uniao|oficial|impugnante"
+  },
+  "nomes": {
+   "autor": "Proprietário",
+   "reu": "Confrontante ou impugnante"
+  },
+  "recortes": [
+   {
+    "nome": "Anuência ou impugnação de confrontantes",
+    "regra": "confrontante|anuencia|impugnacao|vizinho|citacao"
+   },
+   {
+    "nome": "Aumento de área / vedação de substituir usucapião",
+    "regra": "acrescimo|aumento de area|usucapiao|aquisicao de propriedade|intramuros"
+   },
+   {
+    "nome": "Sobreposição de matrículas ou dúvida fundada",
+    "regra": "sobreposicao|duvida|litigio|vias ordinarias|pericia|levantamento"
+   },
+   {
+    "nome": "Via administrativa (cartório) vs. judicial",
+    "regra": "via administrativa|cartorio|oficial|interesse de agir|art\\.? ?213"
+   },
+   {
+    "nome": "Imóvel rural / georreferenciamento / INCRA",
+    "regra": "georreferenciamento|imovel rural|incra|sigef"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "retificacao de registro imobiliario|retificacao de area"
  }
 ]
