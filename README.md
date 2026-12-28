@@ -50,7 +50,7 @@ npm run teste
 
 ## Imagem Docker do site
 
-O Fly.io serve a imagem completa, com todos os índices públicos, por meio do Nginx. A pesquisa consulta os dados na mesma origem. Veja [a configuração e as instruções de atualização](deploy/fly/README.md).
+O Fly.io serve a imagem completa, com todos os índices públicos, por meio do Nginx. A pesquisa consulta os dados na mesma origem. Para alterações de interface, o Dockerfile padrão reaproveita uma imagem de dados versionada no próprio registro Fly; a montagem integral é feita separadamente com `Dockerfile.completo`. Veja [a configuração e as instruções de atualização](deploy/fly/README.md).
 
 ### Imagem complementar do GitHub Container Registry
 
