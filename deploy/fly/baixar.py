@@ -141,6 +141,9 @@ def montar():
     if not partes or len({p['id'] for p in partes}) != len(partes):
         raise ValueError('Cobertura vazia ou com pastas duplicadas')
     indice = auxiliar('entendimentos/indice.json')
+    esperado = os.environ.get('FONTES_TEMAS')
+    if esperado and indice.get('fontesSHA256') != esperado:
+        raise ValueError('O catálogo no Pages não corresponde ao checkout; aguarde a publicação dos temas')
     extras = ['assuntos.json', 'entendimentos/a-decidir.json', 'entendimentos/teses.json',
               'precedentes/STF.json', 'precedentes/STJ.json', 'precedentes/TST.json']
     for tema in indice['temas']:

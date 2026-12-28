@@ -1,5 +1,6 @@
 // Monta as páginas "Entendimentos": cada tema é uma pesquisa pronta sobre a base.
 // Uso: node indexador/temas.mjs [slug...]          grava <publicar>/entendimentos/*.json
+//      node indexador/temas.mjs --atualizar [slug...]  atualiza temas selecionados sobre um catálogo copiado
 //      node indexador/temas.mjs --partes           nos repositórios de dados: só as contas e os acórdãos dos tribunais de lá
 //      node indexador/temas.mjs --ler slug [n] [TRIBUNAL]   grava dados/leitura/<slug>.json, para ler e anotar
 //      INDICE=https://.../dados/ node indexador/temas.mjs --ler slug novos   só os julgados depois da última leitura, direto do site
@@ -22,6 +23,14 @@ const PADRAO = ["STJ", "TJ"], GRUPOS = ["TJ", "TRF"];
 export const doTema = (tema, siglas) => siglas.filter((s) => (tema.tribunais ?? PADRAO).some((t) => t === s || (GRUPOS.includes(t) && s.startsWith(t))));
 const RECENTES = 20, POR_RECORTE = 5, PENAL = new Set(["Criminal", "Execução penal"]);
 const ler = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+// Assinatura dos arquivos do catálogo, antes de conferir_notas ajustar o
+// retrato local. Permite ao deploy recusar um Pages atrasado em relação ao Git.
+export function assinaturaTemas(pasta = "temas") {
+  const h = crypto.createHash("sha256");
+  const arquivos = ["temas.json", ...fs.readdirSync(path.join(pasta, "notas")).filter(f => /^[a-z0-9-]+\.json$/.test(f)).sort().map(f => "notas/" + f)];
+  for (const f of arquivos) h.update(f + "\0").update(fs.readFileSync(path.join(pasta, f))).update("\0");
+  return h.digest("hex");
+}
 const limpo = (s) => semAcento(s).replace(/\s+/g, " ");
 const re = (s) => (s ? new RegExp(s) : null);
 
@@ -33,13 +42,20 @@ export const regraDoTema = (x) => crypto.createHash("sha1").update(JSON.stringif
 // Tema que vive dos tribunais de fora (o BPC, dos TRFs): sem nenhum deles, a página enganaria. Outro estado que falte só fica de fora do quadro.
 export const incompleto = (faltou, partes) => !partes.length && faltou.some((t) => !outroEstado(t));
 // As partes do tema calculadas nos repositórios de dados. O que faltar é avisado e fica de fora até eles publicarem de novo.
-export async function partesDeFora(cob, tema, pegar = fetch) {
+export async function partesDeFora(cob, tema, pegar = fetch, { soDonos = false } = {}) {
   const partes = [], faltou = [], donos = cob.tribunais.filter((x) => doTema(tema, [x.sigla]).length);
   for (const onde of new Set(donos.flatMap(deFora))) {
     const siglas = donos.filter((x) => deFora(x).includes(onde)).map((x) => x.sigla), r = await pegar(`${onde}entendimentos/${tema.slug}.json`, { cache: "no-store" }).catch(() => null);
     const p = r?.ok ? await r.json() : null;
     if (p?.regra !== regraDoTema(tema)) { faltou.push(...siglas); console.log(`::warning::${tema.slug}: ${siglas.join(" e ")} de fora. ${onde} ${p ? "usa a regra antiga" : "ainda não tem este tema"}: publique de novo por lá.`); }
-    else partes.push(p);
+    else if (soDonos) {
+      // Um repositório remoto pode agrupar TJSC e outros tribunais. Não conte de novo
+      // uma parte do TJSC que já foi hidratada localmente para esta montagem.
+      const linhas = p.linhas.filter(([t]) => siglas.includes(t));
+      partes.push({ ...p, linhas, total: linhas.reduce((n, l) => n + l[6], 0),
+        docs: p.docs.filter((d) => siglas.includes(d.tribunal)),
+        lidos: p.lidos?.filter((u) => siglas.includes(u.split("-")[0])) });
+    } else partes.push(p);
   }
   return { partes, faltou: [...new Set(faltou)] };
 }
@@ -148,7 +164,7 @@ const oficiais = (tema, prec) => [...listados("STF", tema.stf, prec.stf), ...lis
 const estado = (x) => (x.cancelada ? "cancelada" : x.tese ? (/cancelad/i.test(x.situacao ?? "") && x.tipo !== "IRR" ? "com item cancelado" : "com tese") : jaJulgado(x) ? "julgado, tese fora da lista" : "sem tese");
 // "Aguardando a publicação do acórdão" ocupa o lugar da tese, mas não é tese: quando a verdadeira sair, o tema precisa ser relido
 export const semAguardando = (temas) => temas.map((x) => (/^\W*aguardando/i.test(x.tese ?? "") ? { ...x, tese: "", porPublicar: true } : x));
-export const lerPrecedentes = () => { const [p, f, t] = ["STJ", "STF", "TST"].map((x) => ler(`dados/precedentes/${x}.json`)); return { ...p, temas: semAguardando(p.temas), stf: f.itens, tst: t.itens, sumulasTST: t.sumulas, cjf: JSON.parse(fs.readFileSync(new URL("../coleta/enunciados_cjf.json", import.meta.url))), outras: JSON.parse(fs.readFileSync(new URL("../coleta/orientacoes.json", import.meta.url))), atualizado: [p.atualizado, f.atualizado].sort()[0], listas: { STJ: p.atualizado, STF: f.atualizado, TST: t.atualizado } }; };
+export const lerPrecedentes = () => { const [p, f, t] = ["STJ", "STF", "TST"].map((x) => ler(path.join(process.env.PRECEDENTES_LOCAL ?? "dados/precedentes", x + ".json"))); return { ...p, temas: semAguardando(p.temas), stf: f.itens, tst: t.itens, sumulasTST: t.sumulas, cjf: JSON.parse(fs.readFileSync(new URL("../coleta/enunciados_cjf.json", import.meta.url))), outras: JSON.parse(fs.readFileSync(new URL("../coleta/orientacoes.json", import.meta.url))), atualizado: [p.atualizado, f.atualizado].sort()[0], listas: { STJ: p.atualizado, STF: f.atualizado, TST: t.atualizado } }; };
 // tudo o que é oficial e fala do assunto; serve para avisar quando surgir algo novo
 export function vigiados(tema, prec) {
   const v = re(tema.vigiar), r = {};
@@ -254,9 +270,22 @@ async function principal() {
     }
     return;
   }
+  const incremental = args[0] === "--atualizar", selecionados = incremental ? new Set(args.slice(1)) : null;
+  const antigos = incremental ? new Map(ler(path.join(SAIDA, "indice.json")).temas.map((t) => [t.slug, t])) : null;
+  if (incremental) for (const slug of selecionados) if (!temas.some((t) => t.slug === slug)) throw new Error("Tema inexistente: " + slug);
   for (const tema of temas) {
-    if (args.length && !args.includes(tema.slug)) continue;
-    const n = notasDe(tema), { docs, consulta } = await acharTema(b, tema, n?.notas), { partes, faltou } = await partesDeFora(cob, tema);
+    if (incremental && !selecionados.has(tema.slug)) {
+      const antigo = antigos.get(tema.slug);
+      if (antigo) {
+        const detalhe = ler(path.join(SAIDA, tema.slug + ".json"));
+        if (detalhe.slug !== tema.slug || detalhe.total !== antigo.total) throw new Error("Catálogo anterior inconsistente: " + tema.slug);
+        indice.push(antigo); teses.push({ slug: tema.slug, precedentes: detalhe.precedentes });
+      }
+      continue;
+    }
+    if (!incremental && args.length && !args.includes(tema.slug)) continue;
+    const n = notasDe(tema), { docs, consulta } = await acharTema(b, tema, n?.notas), { partes, faltou } = await partesDeFora(cob, tema, fetch, { soDonos: incremental });
+    if (incremental && faltou.some((t) => !outroEstado(t))) throw new Error(tema.slug + ": faltam partes essenciais (" + faltou.join(", ") + ")");
     if (incompleto(faltou, partes)) { console.log(`${tema.slug}: fora do site até ${faltou.join(" e ")} publicar a parte dele`); continue; }
     const mudou = mudancas(n?.retrato, docs, tema, prec); if (mudou.length) avisos.push(`${tema.titulo}: ${mudou.join("; ")}`);
     const J = juntarPartes([contarParte(docs, tema, n), ...partes]), { contas } = J, sabe = J.total - (contas["não identificado"]?.total ?? 0), quemPoucos = sabe < J.total / 3, quem = {};
@@ -270,7 +299,11 @@ async function principal() {
     indice.push({ ...base, tribunais: J.dim.tribunal, estados, quem, busca: `${tema.apelidos ?? ""}, ${tema.recortes.map((x) => x.nome).join(", ")}` });
     console.log(`${tema.slug}: ${J.total} acórdãos | ${Object.entries(contas).map(([k, v]) => `${k} ${v.total}`).join(", ")} | recortes ${tema.recortes.map((_, i) => J.cubo.reduce((s, c) => s + (c[5] & (1 << i) ? c[6] : 0), 0))} | ${tam}`);
   }
-  if (!args.length) fs.writeFileSync(path.join(SAIDA, "indice.json"), JSON.stringify({ temas: indice })), fs.writeFileSync(path.join(SAIDA, "teses.json"), JSON.stringify({ teses: tesesFixadas(teses) })), gravar("a-decidir", { em: prec.listas, itens: aDecidir(temas, prec) });
+  if (incremental) {
+    const publicados = new Set(indice.map((t) => t.slug));
+    for (const slug of antigos.keys()) if (!publicados.has(slug)) fs.rmSync(path.join(SAIDA, slug + ".json"), { force: true });
+  }
+  if (!args.length || incremental) fs.writeFileSync(path.join(SAIDA, "indice.json"), JSON.stringify({ temas: indice, fontesSHA256: assinaturaTemas() })), fs.writeFileSync(path.join(SAIDA, "teses.json"), JSON.stringify({ teses: tesesFixadas(teses) })), gravar("a-decidir", { em: prec.listas, itens: aDecidir(temas, prec) });
   if (avisos.length) console.log("\nPRECISAM SER REFEITOS\n" + avisos.join("\n"));
 }
 if (process.argv[1]?.endsWith("temas.mjs")) await principal();

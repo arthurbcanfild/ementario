@@ -30,6 +30,30 @@ for (const arq of ["", "sitemap.xml", "config.js"]) {
   assert.doesNotMatch(await r.text(), /ementario\.invalid/);
 }
 
+// Conferência explícita do catálogo (os testes mínimos podem usar catálogo vazio).
+if (process.env.VALIDAR_TEMAS === "1") {
+  const r = await ler("dados/entendimentos/indice.json");
+  assert.equal(r.status, 200);
+  const { temas } = await r.json();
+  assert.ok(temas?.length, "Catálogo de temas vazio");
+  assert.equal(new Set(temas.map(t => t.slug)).size, temas.length);
+  const { paginaTema } = await import("../../site/formatar.js");
+  const sitemap = await (await ler("sitemap.xml")).text();
+  for (const tema of temas) {
+    assert.match(tema.slug, /^[a-z0-9-]+$/);
+    assert.ok(sitemap.includes(new URL(paginaTema(tema.slug), raiz).href), "Tema fora do sitemap: " + tema.slug);
+  }
+  // Primeira e última página do catálogo, mais uma do meio.
+  for (const t of new Set([temas[0], temas.at(-1), temas[Math.floor(temas.length / 2)]])) {
+    const detalhe = await ler("dados/entendimentos/" + t.slug + ".json");
+    assert.equal(detalhe.status, 200);
+    const dados = await detalhe.json();
+    assert.equal(dados.slug, t.slug); assert.equal(dados.total, t.total);
+    assert.equal((await ler(paginaTema(t.slug))).status, 200);
+  }
+  console.log("temas:", temas.length, "páginas no sitemap");
+}
+
 async function pesquisar(url, tribunais, consulta) {
   const motor = new Buscador(fonteWeb(new URL("dados/", url).href, 15000));
   const r = await motor.buscar(consulta, { tribunais });

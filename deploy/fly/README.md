@@ -2,45 +2,73 @@
 
 O Fly serve o site e todos os índices de jurisprudência da mesma imagem, na porta 8080, com Nginx sem privilégios de administrador. Não há volumes, banco ou servidor de pesquisa adicional.
 
-## Dois modos de montagem
+## Três modos de publicação
 
-| Arquivo | Quando usar | O que faz |
+Use o workflow manual **Deploy Fly.io** no GitHub Actions, na branch main. Não use
+o botão de deploy direto do painel do Fly: o Dockerfile leve exige o digest
+da imagem em produção, que o workflow obtém automaticamente.
+
+| Modo | Quando usar | O que faz |
 | --- | --- | --- |
-| `Dockerfile` (padrão do painel Fly) | Alteração de frontend, CSS, JavaScript, Nginx ou páginas | Herda uma imagem já publicada no próprio registro do Fly, referenciada por digest. Só gera as páginas e substitui o frontend. |
-| `Dockerfile.completo` | Nova publicação da base ou recuperação de um snapshot indisponível | Baixa os índices públicos, valida suas versões e tamanhos, compacta as listas e posições, gera as páginas e publica a imagem completa. |
+| `rapido` | Alteração visual, CSS, JavaScript, Nginx ou páginas | Herda a imagem da única máquina ativa pelo seu digest imutável. Só gera as páginas e substitui o frontend. |
+| `temas` | Inclusão, correção ou remoção de temas/notas, sem alterar a base | Herda a mesma imagem; baixa somente `entendimentos/` já conferidos no Pages e gera o frontend e o sitemap. |
+| `completo` | Nova publicação dos acórdãos/índices, mudança nas listas oficiais ou recuperação de snapshot incompatível | Baixa os índices públicos, confere suas versões e tamanhos, compacta, gera páginas e publica a imagem integral. |
 
-O snapshot inicial é a imagem completa da release 3, com 5.903.911 acórdãos. O Dockerfile padrão não acessa o Pages para baixar os índices. As páginas são geradas a partir da mesma cobertura e dos mesmos temas que estarão disponíveis no site. O nome do app e o digest não são credenciais.
+O workflow não dispara deploy no Fly por push ou agendamento; o operador continua
+escolhendo o momento da publicação. Assim o plano, a região, a RAM e o número
+de máquinas permanecem como estão. O digest da imagem é público como identificador
+e não é uma credencial.
 
-### Alterar apenas o site
+### Atualização de temas sem remontar a base
 
-Após aprovar e mesclar o PR, use **Deploy app** no painel do Fly. Ele usa o Dockerfile padrão configurado em `fly.toml`. Pela CLI (Fly autenticado na organização do projeto):
+1. Edite `temas/temas.json` e os respectivos arquivos em `temas/notas/`.
+2. Após o merge, a **Coleta semanal** identifica alterações limitadas a temas
+   (podem vir junto a mudanças leves de frontend). Recupera o último artefato
+   publicado do Pages, reutiliza os índices de acórdãos e as listas oficiais
+   armazenadas, recalcula só os temas alterados e confere as respectivas notas.
+   Temas removidos deixam de aparecer; o índice geral, teses, a decidir, páginas
+   estáticas e sitemap são regenerados. Dados do TJSC repartidos SÓ são baixados
+   quando indispensáveis à consulta; não se reindexa nem se coletam acórdãos.
+3. Aguarde o job `publicar` terminar com sucesso. Execute **Deploy Fly.io**,
+   modo `temas`. O build compara a cobertura (versões e quantidades de todas
+   as partes), listas oficiais e metadados globais com a imagem ativa. Só
+   substitui o catálogo se forem compatíveis e se a assinatura dos arquivos
+   de temas publicados corresponder ao checkout.
+4. Se um índice remoto mudou, a cópia do Pages venceu, ou houver incompatibilidade
+   de base, a atualização de temas é bloqueada. Nesse caso execute explicitamente
+   **Coleta semanal** com `sem_coleta`, aguarde a publicação e faça um deploy
+   `completo`. Não há fallback silencioso para um deploy integral quando o modo
+   de temas no Fly falha.
+
+Mudanças no motor de busca, regras de coleta, indexação ou demais dependências
+da base continuam exigindo montagem completa. Na primeira publicação que
+introduz este pipeline, o Pages roda a montagem completa para gerar a assinatura
+`fontesSHA256`; os próximos catálogos reaproveitam a base. Em `rapido` o workflow
+confere que cobertura e catálogo permanecem idênticos. Em `temas`, que a
+cobertura não mudou e que o catálogo contém a assinatura esperada. Os três modos
+verificam pesquisa, legislação, citações, HTTP Range, páginas e sitemap dos temas.
+
+### CLI e recuperação
+
+Para publicar pela CLI, consulte a máquina existente com
+`flyctl machine list -a projeto-jurisprudencia --json` e obtenha o digest em
+`image_ref.digest`. Nunca use uma tag mutável ou o digest de uma release antiga
+como padrão do frontend. Exemplo, depois de validar o digest:
 
 ```sh
-fly deploy -a projeto-jurisprudencia --remote-only --ha=false --wait-timeout 15m
-node deploy/fly/testar.mjs https://projeto-jurisprudencia.fly.dev/
+fly deploy -a projeto-jurisprudencia --remote-only --ha=false \
+  --build-arg IMAGEM_DADOS="registry.fly.io/projeto-jurisprudencia@$DIGEST" --wait-timeout 15m
+VALIDAR_TEMAS=1 node deploy/fly/testar.mjs https://projeto-jurisprudencia.fly.dev/
 ```
 
-A imagem ainda contém os índices completos, mas os blobs grandes são compartilhados com a imagem base. O tempo total depende também de leitura das camadas e atualização da máquina, mesmo sem baixar e compactar os índices novamente.
-
-### Atualizar jurisprudência (somente após aprovação e conclusão das coletas)
-
-A coleta e o Pages continuam independentes. Uma atualização do Pages **não** altera o snapshot servido pelo Fly. Para atualizar:
-
-1. Confirme que todas as publicações de dados terminaram e a cobertura está consistente. Respeite a pausa de coleta e publicação durante o recesso.
-2. Faça uma montagem completa **explicitamente**, usando a mesma máquina existente e sem criar outra:
-
-```sh
-fly deploy -a projeto-jurisprudencia --remote-only --ha=false --dockerfile Dockerfile.completo --build-arg VERSAO_DADOS="$(date +%s)" --wait-timeout 15m
-node deploy/fly/testar.mjs https://projeto-jurisprudencia.fly.dev/
-```
-
-3. Depois de confirmar a nova release e a pesquisa, obtenha o digest da imagem completa em **Registry → versão publicada → Digest** no painel do Fly.
-4. Abra um PR atualizando o valor padrão de `IMAGEM_DADOS` no `Dockerfile` para `registry.fly.io/projeto-jurisprudencia@sha256:<novo-digest>`. Mantenha o Dockerfile padrão em `fly.toml`. Não volte a usar um digest antigo: um deploy de interface posterior deve continuar servindo a base recém-publicada.
-5. Após o merge desse PR, os próximos deploys da interface usarão o novo snapshot.
-
-A imagem base não é um segundo app. Não crie uma máquina parada apenas para preservar imagens. O registro do Fly garante a retenção das imagens associadas a máquinas; um digest de uma release antiga pode ficar indisponível. Se isso acontecer, o próximo build falhará sem substituir o site no ar. Atualize o digest para uma release válida verificada da mesma cobertura ou faça a montagem completa quando autorizada. Nunca aponte para uma tag mutável como `latest` sem verificar a versão dos dados.
-
-A montagem integral confere versões e tamanhos, recompacta listas e posições e gera as páginas. Se uma parte mudar durante a montagem, aguarde o fim da coleta. Um tamanho negativo no dicionário de termos indica DEFLATE bruto e a versão distingue os índices compactados dos originais.
+Uma montagem completa cria uma nova imagem de dados; um deploy leve herda as
+camadas grandes e não precisa recompactá-las. O tempo depende do cache e do
+registro remoto. Montagens completas periódicas também renovam as camadas.
+Não crie máquinas extras para preservar imagens. Se o digest atual não estiver
+acessível, o build leve falha sem trocar o site; investigue e faça o completo
+quando autorizado. Em caso de incidente, utilize a versão validada anterior no
+painel do Fly, verificando novamente a cobertura e o catálogo. Respeite o
+recesso para novas coletas.
 
 ## Validar localmente
 
