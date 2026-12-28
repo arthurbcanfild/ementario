@@ -1,13 +1,14 @@
 // Relatório local: a mesma lista de blocos serve à prévia, impressão e ao DOCX editável.
+import { formatarLegislacao } from "./nucleo/legislacao.js";
 import { CONFIG, RESULTADOS } from "./config.js";
 import { esc, referenciaAbnt, dataBr, soEmenta } from "./formatar.js";
 import { pesquisasDe } from "./colecoes.js";
 import { trechosDe } from "./guardados.js";
 const dataLocal = d => new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short"}).format(d);
 const texto = v => String(v ?? "");
-const filtroNome = {tribunal:"Tribunal",materia:"Matéria",resultado:"Resultado",orgao:"Órgão julgador",relator:"Relator",classe:"Classe",de:"De",ate:"Até"};
+const filtroNome = {legislacao:"Legislação",tribunal:"Tribunal",materia:"Matéria",resultado:"Resultado",orgao:"Órgão julgador",relator:"Relator",classe:"Classe",de:"De",ate:"Até"};
 export function filtrosRelatorio(f) {
-  return Object.entries(f ?? {}).filter(([k])=>Object.hasOwn(filtroNome,k)).map(([k,v])=>`${filtroNome[k]}: ${[v].flat().map(x=>k==="resultado"?(RESULTADOS[x]?.nome??x):["de","ate"].includes(k)?dataBr(x):x).join(", ")}`).join(" · ");
+  return Object.entries(f ?? {}).filter(([k])=>Object.hasOwn(filtroNome,k)).map(([k,v])=>`${filtroNome[k]}: ${[v].flat().map(x=>k==="legislacao"?formatarLegislacao(x, { curto: true }):k==="resultado"?(RESULTADOS[x]?.nome??x):["de","ate"].includes(k)?dataBr(x):x).join(", ")}`).join(" · ");
 }
 const seguro = u => {try{const x=new URL(u);return ["https:","http:"].includes(x.protocol)?x.href:"";}catch{return "";}};
 export function blocosRelatorio({nome="Todas as decisões",caderno=null,docs=[],ementas=false,agora=new Date()}={}) {
@@ -18,7 +19,7 @@ export function blocosRelatorio({nome="Todas as decisões",caderno=null,docs=[],
   if(pesquisas.length){
     add("h2","Consultas registradas");
     for(const p of pesquisas){
-      add("h3",p.q); const dia=new Date(p.quando);
+      add("h3",p.q || p.filtros.legislacao.map(id => formatarLegislacao(id, { curto: true })).join(" + ")); const dia=new Date(p.quando);
       add("p",`${Number.isNaN(+dia)?"Data não informada":dataLocal(dia)} · ${p.total==null?"Quantidade não registrada":p.total.toLocaleString("pt-BR")+(p.total===1?" acórdão encontrado":" acórdãos encontrados")+" naquele momento"}`);
       add("p","Tribunais: "+(p.escopo?.join(", ") || p.t?.join(", ") || "seleção padrão"));
       add("p","Filtros: "+(filtrosRelatorio(p.filtros)||"sem filtros específicos"));

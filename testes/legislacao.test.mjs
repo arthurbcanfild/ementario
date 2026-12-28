@@ -230,3 +230,55 @@ test("autocomplete de artigo sem diploma ('Art. 155') e atalhos de celular ('p4'
 });
 
 
+
+test("atalhos preservam o sufixo do artigo e as sugestões respeitam o diploma", async () => {
+  const { sugerir, destinoLegislativo } = await import("../site/sugestoes.js");
+  for (const q of ["Lei Maria da Penha 24-A", "Maria da Penha 24-A"]) {
+    assert.deepEqual(sugerirLegislacao(q).map(x => x.id), ["L11340:24-A"]);
+  }
+  assert.deepEqual(sugerirLegislacao("CP 155 §4 IV").map(x => x.id), ["CP:155:P4:IV"]);
+  assert.equal(sugerir("CP", []).legislacao[0].id, "CP");
+  for (const q of ["dano moral + CDC 14", "CDC 14 CPP 226"]) {
+    assert.deepEqual(destinoLegislativo(q, "CDC:14"), { q });
+  }
+  assert.deepEqual(destinoLegislativo("art. 155", "CPP:155"), { leg: "CPP:155" });
+});
+
+test("pesquisa completa mantém o escopo, as datas e a ordenação do catálogo", async () => {
+  const { enderecoArtigo } = await import("../site/legislacao-catalogo.js");
+  const get = args => new URL(enderecoArtigo("CPP:226", args, ["STJ", "TJBA"]), "https://exemplo.test").searchParams;
+  assert.deepEqual(get({}).getAll("t"), ["STJ", "TJBA"]);
+  const u = get({ tribunal: "TJBA", de: "2024-01-01", ate: "2025-02-01", ordem: "citacoes" });
+  assert.deepEqual(u.getAll("t"), ["TJBA"]);
+  assert.equal(u.get("ordem"), "citacoes");
+  assert.equal(u.get("leg"), "CPP:226");
+  assert.equal(u.get("de"), "2024-01-01");
+  assert.equal(u.get("ate"), "2025-02-01");
+});
+
+test("caderno mantém artigos, assunto e ordem por citações ao abrir a consulta", async () => {
+  const { retratoPesquisa, enderecoPesquisa } = await import("../site/colecoes.js");
+  for (const q of ["", "dano moral"]) {
+    const p = retratoPesquisa({ q, filtros: { legislacao: ["CDC:14", "CC:186"] }, ordem: "citacoes" }, 5);
+    const u = new URL(enderecoPesquisa(p), "https://exemplo.test").searchParams;
+    assert.deepEqual(u.getAll("leg"), ["CDC:14", "CC:186"]);
+    assert.equal(u.get("q") ?? "", q);
+    assert.equal(u.get("ordem"), "citacoes");
+  }
+});
+
+test("busca guiada aceita inciso em algarismos comuns sem adivinhar a lei", async () => {
+  const { artigoSemDiploma, incisoDaConsulta, interpretarConsultaLegislacao } = await import("../site/nucleo/legislacao.js");
+  const q = "art 155 parágrafo 4 inciso 2";
+  assert.deepEqual(artigoSemDiploma(q), { artigo: "155", paragrafo: "P4", inciso: "II", alinea: "" });
+  assert.equal(artigoSemDiploma("furto"), null);
+  assert.equal(incisoDaConsulta("0"), "");
+  assert.equal(incisoDaConsulta("IIII"), "");
+  assert.equal(incisoDaConsulta("XL"), "XL");
+  assert.equal(incisoDaConsulta("49"), "XLIX");
+  for (const texto of [q + " do CP", "CP 155 parágrafo 4 inciso 2", "CP 155 §4 II"]) {
+    const r = interpretarConsultaLegislacao(texto);
+    assert.deepEqual(r.refs.map(x => x.id), ["CP:155:P4:II"]);
+    assert.equal(r.textoRestante, "");
+  }
+});

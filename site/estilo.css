@@ -1315,3 +1315,26 @@ mark.marca-pessoal { border-bottom:2px solid currentColor; }
   .minha-pasta .lista .atos > a { margin-left: 0; }
 }
 @media print { .pasta-acoes-secundarias { display: none !important; } }
+
+
+/* A pesquisa por dispositivo abre só quando solicitada. */
+.com-busca .opcoes-busca > .com-ajuda:has(#abrirTrecho) { display: none; }
+#porLei { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--tinta); font-size: 1rem; }
+#porLei::before { content: "§"; font: 600 1.25rem/1 var(--editorial); color: var(--caneta); }
+#porLei:hover { text-decoration: underline; text-underline-offset: .2em; }
+#dialogLei { width: min(34rem,100%); }
+#formLei .campos-lei { padding: 1.25rem; display: grid; gap: 1.1rem; overflow-y: auto; }
+#formLei label { display: block; min-width: 0; font-weight: 600; }
+#formLei label span { font-weight: 400; color: var(--suave); }
+#formLei .campo { display: block; width: 100%; min-width: 0; margin: .35rem 0 0; padding: .65rem; font: 400 1rem/1.4 Franklin,sans-serif; background: var(--campo); color: var(--tinta); }
+.recorte-lei { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: .75rem; }
+#leiPrevia { color: var(--caneta); border-left: 3px solid currentColor; padding: .25rem .7rem; font-weight: 550; }
+#sugestoes { max-height: min(55dvh,26rem); overflow-y: auto; overscroll-behavior: contain; }
+details.leg-secao > summary { cursor: pointer; color: var(--caneta); font-weight: 600; padding-block: .6rem; }
+@media (max-width: 40rem) {
+  #porLei { font-size: .9375rem; }
+  #formLei .campos-lei { padding: 1rem; }
+  .recorte-lei { gap: .45rem; }
+  #formLei .campo { padding-inline: .45rem; }
+  #formLei label { font-size: .95rem; }
+}

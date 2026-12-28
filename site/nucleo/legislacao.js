@@ -708,14 +708,29 @@ export function chavesLegislacaoDoTexto(texto) {
 // Retorna { refs: [{ id, rotulo, ... }], textoRestante: string }
 const ID_CANONICO_RE = /\b([A-Z]{2,7}(?:\d{4})?|L\d{1,6}|LC\d{1,5}|DL\d{1,5}|EC\d{1,3}):(\d{1,4}(?:-[A-Z])?)(?::(P(?:\d{1,3}(?:-[A-Z])?|U)))?(?::([IVXLC]{1,7}))?(?::([A-Z]))?\b/g;
 const COMPACTO_RE = new RegExp(
-  `\\b(CF(?:\\/(?:88|1988))?|CC(?:\\/(?:1916|16|2002|02))?|CP|CPC(?:\\/(?:1973|73|2015|15))?|NCPC|CPP|CDC|CTN|CTB|CLT|ECA|LEP|LOAS|LGPD|LINDB|LEF|LACP|LMS)\\s+(\\d{1,4}(?:\\.\\d{3})?(?:\\s*[-–]\\s*[a-z])?[ºo°]?${SUBDIV_SEG}{0,8})`,
+  `\\b(CF(?:\\/(?:88|1988))?|CC(?:\\/(?:1916|16|2002|02))?|CP|CPC(?:\\/(?:1973|73|2015|15))?|NCPC|CPP|CDC|CTN|CTB|CLT|ECA|LEP|LOAS|LGPD|LINDB|LEF|LACP|LMS|(?:lei\\s+)?maria\\s+da\\s+penha|lei\\s+de\\s+drogas|LMP)\\s+(\\d{1,4}(?:\\.\\d{3})?(?:\\s*[-–]\\s*[a-z])?[ºo°]?${SUBDIV_SEG}{0,8})`,
   "gi"
 );
 
 // Normaliza atalhos práticos de teclado (especialmente no celular) apenas na consulta do usuário:
 // "CP 155 p4 IV" -> "CP 155 §4 IV", "CP 155 par 1" -> "CP 155 §1", "CP 155 par unico" -> "CP 155 §unico".
+export function incisoDaConsulta(valor) {
+  const entrada = String(valor ?? "").trim().replace(/[º°]$/, "");
+  if (!/^\d{1,3}$/.test(entrada)) return normalizarInciso(entrada);
+  let n = Number(entrada), romano = "";
+  if (!n || n > 399) return "";
+  for (const [valor, simbolo] of [[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]]) {
+    while (n >= valor) { romano += simbolo; n -= valor; }
+  }
+  return normalizarInciso(romano);
+}
+
 function expandirAtalhosConsulta(texto) {
   return String(texto ?? "")
+    .replace(/\b(inciso|inc\.?)\s+(\d{1,3})(?:º|°)?(?![\w.-])/gi, (s, _, n) => {
+      const romano = incisoDaConsulta(n);
+      return romano ? "inciso " + romano : s;
+    })
     .replace(/(\b\d{1,4}(?:\.\d{3})?(?:-[a-z])?[ºo°]?(?:\s*,)?\s+)p\.?\s*(\d{1,2}|unico|único)\b/gi, "$1§ $2")
     .replace(/(\b\d{1,4}(?:\.\d{3})?(?:-[a-z])?[ºo°]?(?:\s*,)?\s+)par\.?\s*(\d{1,2}|unico|único)\b/gi, "$1§ $2");
 }
@@ -789,6 +804,11 @@ export function interpretarConsultaLegislacao(consulta) {
 
 const ART_SOZINHO_RE = /^(?:artigos?|arts?\.?)\s*(\d{1,4}(?:\.\d{3})?(?:\s*[-–]\s*[a-z])?)(?:[ºo°])?(?:[\s,]+(.+))?$/i;
 const SO_SUBDIVISAO_RE = /^(?:§{1,2}\s*\d{1,2}[ºo°]?|§\s*unico|paragrafos?\s*(?:\d{1,2}[ºo°]?|unico|primeiro|segundo|terceiro|quarto|quinto|sexto|setimo|oitavo|nono|decimo)|incisos?\s*[ivxlc]+|incs?\.?\s*[ivxlc]+|alineas?\s*["']?[a-z]["']?|als?\.?\s*["']?[a-z]["']?|caput|[ivxlc]{1,7}|[,;\s]+)+$/i;
+export function artigoSemDiploma(texto) {
+  const m = ART_SOZINHO_RE.exec(semAcento(expandirAtalhosConsulta(texto)).trim());
+  if (!m || (m[2] && !SO_SUBDIVISAO_RE.test(m[2].trim()))) return null;
+  return analisarListaDispositivos(m[1] + (m[2] ? " " + m[2] : ""))[0] ?? null;
+}
 const DIPLOMAS_FALLBACK_ART = ["CP", "CPP", "CF", "CPC", "CC", "CDC"];
 
 // Sugestões de autocomplete para diplomas e artigos ("Art. 155", "CPP 226", "maria da penha", "11343", "cdc 14").
@@ -827,6 +847,8 @@ export function sugerirLegislacao(texto, catalogo = null, limite = 6) {
       tipo: "artigo",
     });
   }
+
+  if (refs.length) return saida.slice(0, limite);
 
   // 1b) Usuário digitou apenas "Art. 155" (ou "Art. 155 §4 IV") ainda sem a lei:
   // sugere os diplomas em que esse artigo mais aparece na base, sem adivinhar silenciosamente na busca.

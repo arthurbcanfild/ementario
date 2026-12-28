@@ -26,9 +26,9 @@ export const colecaoDe = (d, lista) => lista.some(x => x.id === d.colecao) ? d.c
 export const filtrarColecao = (docs, lista, filtro) => filtro === "*" ? docs : docs.filter(d => colecaoDe(d, lista) === filtro);
 
 // Cada pesquisa é um retrato da consulta no momento de salvar; reabrir consulta a base atual.
-const CAMPOS_FILTRO = ["tribunal","materia","resultado","orgao","relator","classe","de","ate"];
+const CAMPOS_FILTRO = ["legislacao","tribunal","materia","resultado","orgao","relator","classe","de","ate"];
 export function retratoPesquisa(e, total, escopo = [], data = new Date()) {
-  if (typeof e?.q !== "string" || !e.q.trim() || e.q.length > 500) return null;
+  if (typeof e?.q !== "string" || e.q.length > 500) return null;
   const t = Array.isArray(e.t) ? e.t.filter(x => typeof x === "string" && /^[A-Z0-9]{2,8}$/.test(x)) : [];
   const filtros = {};
   for (const k of CAMPOS_FILTRO) {
@@ -36,13 +36,14 @@ export function retratoPesquisa(e, total, escopo = [], data = new Date()) {
     if (k === "de" || k === "ate") { if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) filtros[k] = v; }
     else if (Array.isArray(v)) { const l=v.filter(x => typeof x === "string" && x.length <= 200).slice(0,50); if (l.length) filtros[k] = l; }
   }
-  return { q:e.q.trim(), t, filtros, ordem:e.ordem === "recentes" ? "recentes" : "relevancia", total:Number.isInteger(total) && total >= 0 ? total : null, escopo:Array.isArray(escopo) ? escopo.filter(x=>typeof x==="string").slice(0,50) : [], quando:data.toISOString() };
+  if (!e.q.trim() && !filtros.legislacao?.some(x => x.trim())) return null;
+  return { q:e.q.trim(), t, filtros, ordem:["recentes", "citacoes"].includes(e.ordem) ? e.ordem : "relevancia", total:Number.isInteger(total) && total >= 0 ? total : null, escopo:Array.isArray(escopo) ? escopo.filter(x=>typeof x==="string").slice(0,50) : [], quando:data.toISOString() };
 }
 export function enderecoPesquisa(p) {
-  const u = new URLSearchParams(); u.set("q",p.q);
+  const u = new URLSearchParams(); if (p.q) u.set("q",p.q);
   for (const t of p.t?.length ? p.t : p.escopo ?? []) u.append("t",t);
-  for (const k of CAMPOS_FILTRO) for (const v of [p.filtros?.[k]].flat()) if (v) u.append(k,v);
-  if (p.ordem === "recentes") u.set("ordem","recentes");
+  for (const k of CAMPOS_FILTRO) for (const v of [p.filtros?.[k]].flat()) if (v) u.append(k === "legislacao" ? "leg" : k,v);
+  if (["recentes", "citacoes"].includes(p.ordem)) u.set("ordem",p.ordem);
   return "./?" + u;
 }
 export const pesquisasDe = c => Array.isArray(c?.pesquisas) ? c.pesquisas.flatMap(p => {
@@ -51,7 +52,7 @@ export const pesquisasDe = c => Array.isArray(c?.pesquisas) ? c.pesquisas.flatMa
   return r ? [{...r,id:p.id,quando:Number.isNaN(+data)?"":r.quando}] : [];
 }) : [];
 export function salvarPesquisa(id, p) {
-  if (!p?.q) return { erro:"Não há pesquisa para guardar." };
+  if (!p?.q && !p?.filtros?.legislacao?.length) return { erro:"Não há pesquisa para guardar." };
   const lista=lerColecoes(), c=lista.find(x=>x.id===id);
   if(!c) return {erro:"Este caderno não existe mais."};
   const anteriores=pesquisasDe(c), url=enderecoPesquisa(p), igual=anteriores.find(x=>enderecoPesquisa(x)===url);

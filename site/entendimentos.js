@@ -7,7 +7,7 @@ import { emOrdem } from "./comparar.js";
 import { lerEstado, guardarEstado } from "./guardados.js";
 import { CONFIG, LUGAR } from "./config.js";
 import { esc, num } from "./formatar.js";
-import { filtrarCatalogoLegislacao, htmlListaDiplomas, htmlDetalheArtigo } from "./legislacao-catalogo.js";
+import { enderecoArtigo, filtrarCatalogoLegislacao, htmlListaDiplomas, htmlDetalheArtigo } from "./legislacao-catalogo.js";
 
 const p = new URLSearchParams(location.search);
 const est = {
@@ -72,7 +72,14 @@ async function carregarDecisoesArtigo(ref) {
     const filtros = { legislacao: [ref] };
     if (est.de) filtros.de = est.de;
     if (est.ate) filtros.ate = est.ate;
-    const tribunais = est.tribunal ? [est.tribunal] : (await buscadorLeg.cobertura()).tribunais.map(t => t.sigla);
+    const siglas = (await buscadorLeg.cobertura()).tribunais.map(t => t.sigla);
+    if (vez !== consultaLegVez || !box.isConnected) return;
+    $("legPesquisaCompleta").href = enderecoArtigo(ref, est, siglas);
+    if (est.de && est.ate && est.de > est.ate) {
+      box.textContent = "A data inicial deve ser anterior ou igual à final.";
+      return;
+    }
+    const tribunais = est.tribunal ? [est.tribunal] : siglas;
     const r = await buscadorLeg.buscar("", { tribunais, filtros, ordem: est.ordem });
     if (vez !== consultaLegVez || !box.isConnected) return;
     if (!r.total) {
@@ -120,7 +127,7 @@ async function desenharLegislacao() {
   if (est.ref) {
     const dipCod = est.ref.split(":")[0];
     const dip = catalogoLeg.diplomas.find((d) => d.codigo === dipCod);
-    const art = dip?.artigos?.find((a) => a.id === est.ref) ?? { id: est.ref, n: 0, tribunais: dip?.tribunais ?? {}, anos: dip?.anos ?? {}, co: [] };
+    const art = dip?.artigos?.find((a) => a.id === est.ref) ?? { id: est.ref, n: null, tribunais: {}, anos: {}, co: [] };
     $("todasAreas").hidden = false;
     $("todasAreas").textContent = "← Todos os diplomas";
     $("quantos").textContent = dip ? `${dip.nome}` : est.ref;
@@ -182,6 +189,7 @@ $("modoTemas").addEventListener("click", (e) => {
   const b = e.target.closest("[data-modo]");
   if (!b || b.dataset.modo === est.modo) return;
   est.modo = b.dataset.modo;
+  est.texto = $("f").value = "";
   est.ref = "";
   desenhar();
 });
