@@ -10,14 +10,24 @@ import { ranquearTemas } from "./pesquisa-inteligente.js";
 // (CP x CPP) nem as versões históricas dos códigos.
 const normalLei = (s) => semAcento(String(s ?? "")).replace(/(\d)\.(?=\d)/g, "$1").replace(/[^a-z0-9]+/g, " ").trim();
 export const rotuloDiploma = d => d.nome === d.sigla ? d.nome : d.sigla + " — " + d.nome;
-export function buscarDiplomas(texto, diplomas = DIPLOMAS) {
-  const q = normalLei(texto), termos = q.split(" ").filter(Boolean);
-  return diplomas.flatMap(d => {
+function nomesDiploma(d) {
     const numero = d.numeroLei ?? d.numeroLC ?? d.numeroDL;
     const ano = d.ano ? String(d.ano) : "";
     const nomes = [d.codigo, d.sigla, d.nome, d.lei, rotuloDiploma(d), ...(d.aliases ?? []), numero,
       numero && ano ? numero + "/" + ano : "", numero && ano ? numero + "/" + ano.slice(-2) : "",
       numero && ano ? "lei " + numero + "/" + ano.slice(-2) : ""].map(normalLei).filter(Boolean);
+    return nomes;
+}
+export function diplomaExato(texto, diplomas = DIPLOMAS) {
+  const q = normalLei(texto);
+  if (!q) return null;
+  const exatos = diplomas.filter(d => nomesDiploma(d).includes(q));
+  return exatos.length === 1 ? exatos[0] : null;
+}
+export function buscarDiplomas(texto, diplomas = DIPLOMAS) {
+  const q = normalLei(texto), termos = q.split(" ").filter(Boolean);
+  return diplomas.flatMap(d => {
+    const nomes = nomesDiploma(d);
     const conjunto = nomes.join(" ");
     const pontos = !q ? 1 : nomes.includes(q) ? 4 : nomes.some(n => n.startsWith(q)) ? 3 :
       termos.every(t => conjunto.includes(t)) ? 2 : 0;
