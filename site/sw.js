@@ -1,7 +1,7 @@
 // Service Worker leve: mantém calculadoras, índices/taxas e Minha pasta funcionando offline.
 // Nunca intercepta os índices pesados de jurisprudência (/dados/) nem pedidos com Range.
 const PREFIXO_CACHE = "ementario-offline-";
-const CACHE = PREFIXO_CACHE + "v3";
+const CACHE = PREFIXO_CACHE + "v4";
 const ESSENCIAIS = [
   "./",
   "calculos.html",
