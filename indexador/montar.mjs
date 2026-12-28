@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { tokens, fimDoTitulo } from "../site/nucleo/texto.js";
 import { chavesLegislacaoDoTexto, tokenLegislacao } from "../site/nucleo/legislacao.js";
+import { identidadeDoProcesso, extrairCitacoes } from "../site/nucleo/citacoes.js";
 import { grupoClasse, classeBr } from "./classes.mjs";
 import { retirados } from "./remover.mjs";
 import { juntar, nomeDoOrgao } from "./partes.mjs";
@@ -65,6 +66,8 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
   const termos = new Map(); // raiz -> {df, ult, post, pos}
   const legDiplomas = new Map(); // codigo -> { n, anos: Map }
   const legArtigos = new Map(); // "DIP:ART" -> { n, anos: Map, co: Map }
+  const citAlvos = new Map(); // processoId -> [[d, uid, processo, julgado, resultado], ...]
+  const citArestas = []; // [d, uid, processoId, processo, julgado, resultado, [alvoId, ...]]
   const txt = new Pacote(pasta, "texto"), blocosTxt = [];
   let lote = [], d = 0, soma = 0;
   const descarregar = () => { if (lote.length) { blocosTxt.push(txt.por(deflateRawSync(JSON.stringify(lote), { level: 9 }))); lote = []; } };
@@ -111,6 +114,19 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
         const co = legArtigos.get(artsDoc[i]).co;
         for (let j = 0; j < lim; j++) if (i !== j) co.set(artsDoc[j], (co.get(artsDoc[j]) ?? 0) + 1);
       }
+    }
+    // Identidade processual e citações internas (já respeitando remoções e segredo de justiça)
+    const proprioId = identidadeDoProcesso({ tribunal, processo: r.processo });
+    if (proprioId) {
+      let listaAlvo = citAlvos.get(proprioId);
+      if (!listaAlvo) citAlvos.set(proprioId, listaAlvo = []);
+      listaAlvo.push([d, r.uid, r.processo, dataDoc || "", r.resultado || "nao_identificado"]);
+    }
+    const citacoesDoc = extrairCitacoes(r.ementa, { proprioProcessoId: proprioId || "", proprioNumero: num, proprioTribunal: tribunal })
+      .filter((c) => c.tipo === "processo" && c.confianca === "alta")
+      .map((c) => c.id);
+    if (citacoesDoc.length) {
+      citArestas.push([d, r.uid, proprioId || "", r.processo, dataDoc || "", r.resultado || "nao_identificado", citacoesDoc]);
     }
     col.tam[d] = Math.min(255, Math.round(Math.sqrt(q) * 5)); soma += q;
     for (const [t, o] of ocor) {
@@ -171,6 +187,15 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
       })),
   };
   fs.writeFileSync(path.join(pasta, "legislacao.json"), JSON.stringify(legResumo));
+  // Extração compacta de citações por parte (lida apenas no passo global em batch; não enviada ao navegador)
+  const parteId = path.basename(destino);
+  fs.writeFileSync(path.join(pasta, "citacoes-extracao.bin"), deflateRawSync(JSON.stringify({
+    tribunal,
+    parte: parteId,
+    n: N,
+    alvos: Object.fromEntries(citAlvos),
+    arestas: citArestas,
+  }), { level: 9 }));
   const datas = db.prepare(`SELECT min(${DATA}) de, max(${DATA}) ate FROM acordaos ${ONDE}`).get(tribunal);
   const versao = Date.now().toString(36);
   fs.writeFileSync(path.join(pasta, "indice.json"), JSON.stringify({ tribunal, versao, leg: 1, n: N, media: soma / N, docsBloco: DOCS_BLOCO, listas, colunas, termos: blocosDic, textos: blocosTxt }));
@@ -179,7 +204,7 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
   const MB = (x) => (x / 1e6).toFixed(1) + " MB";
   console.log(`${tribunal}: ${N} acórdãos, ${ordem.length} termos | textos ${MB(txt.total)}, listas ${MB(post.total)}, posições ${MB(pos.total)}, termos ${MB(dic.total)}, colunas ${MB(off)}`);
   const anos = Object.fromEntries(db.prepare(`SELECT substr(${DATA},1,4) a, count(*) n FROM acordaos ${ONDE} GROUP BY 1`).all(tribunal).map((r) => [r.a, r.n]));
-  return { id: path.basename(destino), n: N, ...datas, versao, anos, ...(semData && { soPublicacao: true }) };
+  return { id: parteId, n: N, ...datas, versao, anos, ...(semData && { soPublicacao: true }) };
 }
 
 // Cada tribunal tem a própria base: dados/bases/STJ.sqlite
