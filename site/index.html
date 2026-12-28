@@ -106,7 +106,11 @@
     <div class="campos-lei">
       <div id="leisEscolhidas" class="ativos" hidden></div>
       <label id="leiCombinar" hidden>Combinar artigos<select class="campo" id="leiModo"><option value="todos">Todos os artigos</option><option value="qualquer">Qualquer artigo</option></select></label>
-      <label>Lei ou código<select class="campo" id="leiCodigo"><option value="">Escolha a legislação</option></select></label>
+      <div class="lei-autocomplete">
+        <label for="leiCodigo">Lei ou código</label>
+        <input type="text" class="campo" id="leiCodigo" placeholder="Ex. CP, Maria da Penha, 8.078" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="leiSugestoes">
+        <div class="lei-lista" id="leiLista" hidden><div role="listbox" id="leiSugestoes" aria-label="Leis disponíveis"></div><p id="leiSemSugestoes" class="nota" hidden>Nenhuma lei encontrada. Tente outra sigla, nome ou número.</p></div>
+      </div>
       <div class="recorte-lei">
         <label>Artigo<input id="leiArtigo" class="campo" placeholder="155" autocomplete="off" maxlength="10"></label>
         <label>Parágrafo<input id="leiParagrafo" class="campo" placeholder="4 ou único" autocomplete="off" maxlength="14"></label>

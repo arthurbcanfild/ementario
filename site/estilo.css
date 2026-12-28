@@ -1355,3 +1355,13 @@ details.leg-secao > summary { cursor: pointer; color: var(--caneta); font-weight
 .historico-lista small { display: block; color: var(--suave); font-size: .9rem; margin-top: .15rem; }
 .historico-lista small:empty { display: none; }
 .historico-lista button { justify-self: end; margin-top: .4rem; }
+
+/* Seleção pesquisável de legislação dentro do diálogo. */
+.lei-autocomplete { min-width: 0; }
+.lei-lista { margin-top: .35rem; border: 1px solid var(--linha); border-radius: var(--raio-controle); background: var(--campo); overflow: hidden; }
+#leiSugestoes { max-height: min(13rem, 32dvh); overflow-y: auto; overscroll-behavior: contain; }
+#leiSugestoes [role="option"] { display: grid; gap: .15rem; padding: .65rem .75rem; cursor: pointer; border-bottom: 1px solid var(--linha); }
+#leiSugestoes [role="option"]:last-child { border-bottom: 0; }
+#leiSugestoes [role="option"]:hover, #leiSugestoes [aria-selected="true"] { background: var(--mesa); color: var(--caneta); }
+#leiSugestoes small { color: var(--suave); font-size: .875rem; }
+#leiSemSugestoes { padding: .65rem .75rem; margin: 0; }

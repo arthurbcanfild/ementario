@@ -4,7 +4,7 @@ import { buscador, fonte } from "./base.js";
 import { CONFIG } from "./config.js";
 import { num, dataBr, esc, paginaTema, perguntaIa, tribunalDoNumero, comJuizados } from "./formatar.js";
 import { $, recado, barraPlacar, faixa, legendaResumo, aceitosEm, graficoAnos, itemAcordao, atosDoAcordao, abrirIa, listaTribunais, nomeDaEscolha, padroes, ondeProcurou, quantosAcordaos, botoesOrdem, botoesCorte, NOTA_PLACAR } from "./pecas.js";
-import { ligarSugestoes, temaDaPesquisa, tesesDaPesquisa, corrigir, palavrasConhecidas, assuntoDeTrabalho } from "./sugestoes.js";
+import { ligarSugestoes, temaDaPesquisa, tesesDaPesquisa, corrigir, palavrasConhecidas, assuntoDeTrabalho, buscarDiplomas, rotuloDiploma } from "./sugestoes.js";
 import { ligarTrecho, ehTrecho } from "./colar.js";
 import { ligarMinuta } from "./minuta.js";
 import { CAMPOS, nomeDe, htmlFiltros, lerFiltros, ligarBuscaFiltros } from "./filtros.js";
@@ -412,21 +412,78 @@ $("busca").addEventListener("submit", (e) => {
 });
 const dialogLei = $("dialogLei"), formLei = $("formLei");
 const codigo = $("leiCodigo"), artigo = $("leiArtigo"), paragrafo = $("leiParagrafo"), inciso = $("leiInciso"), assunto = $("leiAssunto");
-for (const d of [...DIPLOMAS].sort((a,b) => a.nome.localeCompare(b.nome, "pt-BR"))) {
-  const nome = d.nome === d.sigla ? d.nome : d.sigla + " — " + d.nome;
-  codigo.add(new Option(nome, d.codigo));
+const leiLista = $("leiLista"), leiSugestoes = $("leiSugestoes");
+let codigoEscolhido = "", opcoesLei = [], ativaLei = -1;
+function fecharListaLei() {
+  leiLista.hidden = true;
+  codigo.setAttribute("aria-expanded", "false");
+  codigo.removeAttribute("aria-activedescendant");
+  ativaLei = -1;
 }
+function marcarLei(i) {
+  ativaLei = i;
+  for (const [n, el] of [...leiSugestoes.children].entries()) el.setAttribute("aria-selected", String(n === i));
+  const el = leiSugestoes.children[i];
+  if (el) {
+    codigo.setAttribute("aria-activedescendant", el.id);
+    el.scrollIntoView({ block: "nearest" });
+  } else codigo.removeAttribute("aria-activedescendant");
+}
+function abrirListaLei() {
+  opcoesLei = buscarDiplomas(codigoEscolhido ? "" : codigo.value);
+  leiSugestoes.innerHTML = opcoesLei.map((d,i) => `<div role="option" id="leiOpcao${i}" data-lei-opcao="${i}" aria-selected="false"><b>${esc(rotuloDiploma(d))}</b>${d.lei && d.lei !== d.nome ? `<small>${esc(d.lei)}</small>` : ""}</div>`).join("");
+  $("leiSemSugestoes").hidden = !!opcoesLei.length;
+  leiLista.hidden = false;
+  codigo.setAttribute("aria-expanded", "true");
+  ativaLei = -1;
+  codigo.removeAttribute("aria-activedescendant");
+  leiSugestoes.scrollTop = 0;
+}
+function selecionarLei(d, avancar = false) {
+  codigoEscolhido = d?.codigo ?? "";
+  codigo.value = d ? rotuloDiploma(d) : "";
+  fecharListaLei();
+  atualizarLei();
+  if (avancar) artigo.focus();
+}
+codigo.addEventListener("input", () => { codigoEscolhido = ""; abrirListaLei(); });
+codigo.addEventListener("click", () => {
+  if (codigoEscolhido) codigo.select();
+  if (leiLista.hidden) abrirListaLei();
+});
+codigo.addEventListener("focus", () => { if (codigoEscolhido) codigo.select(); });
+codigo.addEventListener("blur", fecharListaLei);
+codigo.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !leiLista.hidden) { e.preventDefault(); e.stopPropagation(); fecharListaLei(); return; }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    if (leiLista.hidden) abrirListaLei();
+    if (!opcoesLei.length) return;
+    marcarLei(ativaLei < 0 ? (e.key === "ArrowDown" ? 0 : opcoesLei.length - 1) :
+      (ativaLei + (e.key === "ArrowDown" ? 1 : opcoesLei.length - 1)) % opcoesLei.length);
+  } else if (e.key === "Enter" && !leiLista.hidden) {
+    e.preventDefault();
+    const d = opcoesLei[ativaLei < 0 ? 0 : ativaLei];
+    if (d) selecionarLei(d, true);
+  }
+});
+leiSugestoes.addEventListener("mousedown", e => { if (e.target.closest("[data-lei-opcao]")) e.preventDefault(); });
+leiSugestoes.addEventListener("click", e => {
+  const el = e.target.closest("[data-lei-opcao]");
+  if (el) selecionarLei(opcoesLei[Number(el.dataset.leiOpcao)], true);
+});
+dialogLei.addEventListener("close", fecharListaLei);
 let escolhidasLei = [];
 const modoLei = $("leiModo");
 function atualizarLei() {
   const a = normalizarArtigo(artigo.value), p = normalizarParagrafo(paragrafo.value), i = incisoDaConsulta(inciso.value);
   const preenchido = Boolean(artigo.value.trim() || paragrafo.value.trim() || inciso.value.trim());
-  codigo.setCustomValidity(preenchido && !codigo.value ? "Escolha a legislação." : "");
+  codigo.setCustomValidity((preenchido || codigo.value.trim()) && !codigoEscolhido ? "Selecione uma legislação nas sugestões." : "");
   artigo.setCustomValidity(preenchido && !a ? "Informe um artigo, como 155 ou 24-A." : "");
   paragrafo.setCustomValidity(paragrafo.value.trim() && !p ? "Use o número do parágrafo ou a palavra único." : "");
   inciso.setCustomValidity(inciso.value.trim() && !i ? "Use um número, como 2, ou um algarismo romano, como II." : "");
   const erro = [codigo, artigo, paragrafo, inciso].find(c => c.validity.customError);
-  const id = !erro && codigo.value && a ? montarIdLegislacao({ diploma: codigo.value, artigo: a, paragrafo: p, inciso: i }) : "";
+  const id = !erro && codigoEscolhido && a ? montarIdLegislacao({ diploma: codigoEscolhido, artigo: a, paragrafo: p, inciso: i }) : "";
   $("leiPrevia").textContent = erro ? erro.validationMessage : id ? nomeDe("legislacao", id) : escolhidasLei.length ? "Adicione outro artigo, se quiser." : "Escolha a lei e informe o artigo.";
   $("leiAdicionar").disabled = !id || escolhidasLei.includes(id);
   $("leiCombinar").hidden = new Set([...escolhidasLei, ...(id ? [id] : [])]).size < 2;
@@ -439,7 +496,7 @@ function abrirLei() {
   const texto = $("q").value.trim(), { refs, textoRestante } = interpretarConsultaLegislacao(texto);
   const avulso = texto.length <= 120 && artigoSemDiploma(texto) || null;
   escolhidasLei = [...new Set([...(estado.filtros.legislacao ?? []), ...refs.map(r => r.id)])];
-  codigo.value = avulso?.diploma ?? "";
+  selecionarLei(DIPLOMAS.find(d => d.codigo === avulso?.diploma));
   artigo.value = avulso?.artigo ?? "";
   paragrafo.value = avulso?.paragrafo === "PU" ? "único" : (avulso?.paragrafo ?? "").slice(1);
   inciso.value = avulso?.inciso ?? "";
@@ -447,7 +504,7 @@ function abrirLei() {
   modoLei.value = estado.filtros.legModo === "qualquer" ? "qualquer" : "todos";
   atualizarLei();
   dialogLei.showModal();
-  (codigo.value ? artigo : codigo).focus();
+  (codigoEscolhido ? artigo : codigo).focus();
 }
 $("porLei").onclick = abrirLei;
 formLei.oninput = atualizarLei;

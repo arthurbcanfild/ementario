@@ -318,3 +318,19 @@ test("histórico recupera consultas antigas e preserva o modo qualquer e escopo"
   assert.equal(conferir(a,["3aax","3aby"],"b2","3a0").novos,1);
   esquecerRecentes(); assert.deepEqual(lerHistorico(),[]);
 });
+
+test("autocomplete de diplomas reconhece sigla, apelidos, números e acentos", async () => {
+  const { buscarDiplomas } = await import("../site/sugestoes.js");
+  const primeiro = q => buscarDiplomas(q)[0]?.codigo;
+  assert.equal(primeiro("cp"), "CP");
+  assert.equal(primeiro("CPP"), "CPP");
+  assert.equal(primeiro("CPC/73"), "CPC1973");
+  assert.equal(primeiro("codigo civil"), "CC");
+  assert.equal(primeiro("maria da penha"), "L11340");
+  assert.equal(primeiro("11.340/06"), "L11340");
+  assert.equal(primeiro("8.078"), "CDC");
+  assert.equal(primeiro("lei 8.078/90"), "CDC");
+  assert.equal(primeiro("2.848"), "CP");
+  assert.equal(primeiro("constituição"), "CF");
+  assert.equal(buscarDiplomas("xyz sem lei").length, 0);
+});
