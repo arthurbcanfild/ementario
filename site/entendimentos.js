@@ -72,7 +72,7 @@ async function carregarDecisoesArtigo(ref) {
     const filtros = { legislacao: [ref] };
     if (est.de) filtros.de = est.de;
     if (est.ate) filtros.ate = est.ate;
-    const tribunais = est.tribunal ? [est.tribunal] : [];
+    const tribunais = est.tribunal ? [est.tribunal] : (await buscadorLeg.cobertura()).tribunais.map(t => t.sigla);
     const r = await buscadorLeg.buscar("", { tribunais, filtros, ordem: est.ordem });
     if (vez !== consultaLegVez || !box.isConnected) return;
     if (!r.total) {
@@ -80,9 +80,11 @@ async function carregarDecisoesArtigo(ref) {
       box.innerHTML = '<p class="nota">Nenhuma decisão encontrada para este recorte nos tribunais selecionados.</p>';
       return;
     }
-    docsLeg = await r.pagina(0, 10);
+    const pagina = await r.pagina(0, 10);
     if (vez !== consultaLegVez || !box.isConnected) return;
-    box.innerHTML = `<p class="nota">${num(r.total)} ${r.total === 1 ? "decisão encontrada" : "decisões encontradas"}${r.total > docsLeg.length ? ` (mostrando as primeiras ${docsLeg.length})` : ""}.</p>` +
+    docsLeg = pagina;
+    const aviso = r.legislacaoAproximada ? '<p class="nota">Parte dos resultados usa uma busca aproximada por texto.</p>' : "";
+    box.innerHTML = aviso + `<p class="nota">${num(r.total)} ${r.total === 1 ? "decisão encontrada" : "decisões encontradas"}${r.total > docsLeg.length ? ` (mostrando as primeiras ${docsLeg.length})` : ""}.</p>` +
       `<ol class="lista" id="listaLeg">${docsLeg.map((d, i) => itemAcordao(d, [], i)).join("")}</ol>`;
     $("listaLeg")?.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-a]");
@@ -103,6 +105,7 @@ async function desenharLegislacao() {
   if (!catalogoLeg && !falhouLeg) {
     $("temas").innerHTML = '<p class="carregando">Carregando catálogo legislativo…</p>';
     await garantirCatalogoLeg();
+    if (est.modo !== "legislacao") return;
   }
   if (!catalogoLeg?.diplomas?.length) {
     $("todasAreas").hidden = true;
@@ -113,6 +116,7 @@ async function desenharLegislacao() {
     return;
   }
 
+  const avisoParcial = catalogoLeg.parcial !== false ? '<p class="nota">Catálogo parcial ou ainda sem confirmação de cobertura completa. As contagens abrangem apenas as partes indexadas.</p>' : "";
   if (est.ref) {
     const dipCod = est.ref.split(":")[0];
     const dip = catalogoLeg.diplomas.find((d) => d.codigo === dipCod);
@@ -120,7 +124,7 @@ async function desenharLegislacao() {
     $("todasAreas").hidden = false;
     $("todasAreas").textContent = "← Todos os diplomas";
     $("quantos").textContent = dip ? `${dip.nome}` : est.ref;
-    $("temas").innerHTML = htmlDetalheArtigo(art, dip, est);
+    $("temas").innerHTML = avisoParcial + htmlDetalheArtigo(art, dip, est);
     $("naBase").replaceChildren();
     gravar();
     $("legTribunal")?.addEventListener("change", () => { est.tribunal = $("legTribunal").value; gravar(); carregarDecisoesArtigo(est.ref); });
@@ -136,7 +140,7 @@ async function desenharLegislacao() {
   $("todasAreas").hidden = !est.texto.trim();
   $("todasAreas").textContent = "Limpar filtro";
   $("quantos").textContent = `${num(filtrados.length)} ${filtrados.length === 1 ? "diploma" : "diplomas"} · ${num(totalArts)} artigos catalogados`;
-  $("temas").innerHTML = htmlListaDiplomas(filtrados, { aberto: est.diploma, filtro: est.texto.trim() });
+  $("temas").innerHTML = avisoParcial + htmlListaDiplomas(filtrados, { aberto: est.diploma, filtro: est.texto.trim() });
   $("naBase").innerHTML = est.texto.trim() ? `<p class="procurar"><a class="botao" href="./?q=${encodeURIComponent(est.texto.trim())}">Pesquisar “${esc(est.texto.trim())}” em todos os acórdãos</a></p>` : "";
   gravar();
 }

@@ -103,6 +103,8 @@ test("catálogo consolidado de legislação: agrega partes, anos, tribunais e co
   const cat = await consolidarLegislacao(saida);
   assert.ok(fs.existsSync(path.join(saida, "legislacao.json")));
   assert.deepEqual(cat.tribunaisProcessados, ["STJ", "TJSC"]);
+  assert.equal(cat.parcial, false);
+  assert.equal(cat.partesProcessadas.length, cat.partesTotal);
   const drogas = cat.diplomas.find((d) => d.codigo === "L11343");
   assert.ok(drogas);
   assert.equal(drogas.n, 2);

@@ -97,6 +97,7 @@ export async function consolidarLegislacao(pasta = "dados/publicar") {
   if (!fs.existsSync(arqCob)) throw new Error(`cobertura.json não encontrado em ${pasta}`);
   const cob = JSON.parse(fs.readFileSync(arqCob, "utf8"));
   const partesDados = [];
+  const partesProcessadas = new Set();
 
   for (const t of cob.tribunais ?? []) {
     for (const p of t.partes ?? [t]) {
@@ -104,18 +105,24 @@ export async function consolidarLegislacao(pasta = "dados/publicar") {
       if (p.onde) {
         try {
           const r = await fetch(`${p.onde}${id}/legislacao.json`, { cache: "no-store" });
-          if (r.ok) { const x = await r.json(); if (x.versao === p.versao && x.n === p.n && x.tribunal === t.sigla) partesDados.push(x); }
+          if (r.ok) { const x = await r.json(); if (x.versao === p.versao && x.n === p.n && x.tribunal === t.sigla) { partesDados.push(x); partesProcessadas.add(id); } }
         } catch {
           // Parte remota ainda sem legislacao.json: segue sem falhar durante a migração
         }
       } else {
         const arq = path.join(pasta, id, "legislacao.json");
-        if (fs.existsSync(arq)) { const x = JSON.parse(fs.readFileSync(arq, "utf8")); if (x.versao === p.versao && x.n === p.n && x.tribunal === t.sigla) partesDados.push(x); }
+        if (fs.existsSync(arq)) { const x = JSON.parse(fs.readFileSync(arq, "utf8")); if (x.versao === p.versao && x.n === p.n && x.tribunal === t.sigla) { partesDados.push(x); partesProcessadas.add(id); } }
       }
     }
   }
 
   const catalogo = mesclarPartesLegislacao(partesDados);
+  const tribunais = cob.tribunais ?? [];
+  const ids = t => (t.partes ?? [t]).map(p => p.id ?? t.sigla);
+  catalogo.partesProcessadas = [...partesProcessadas].sort();
+  catalogo.partesTotal = tribunais.flatMap(ids).length;
+  catalogo.parcial = catalogo.partesProcessadas.length < catalogo.partesTotal;
+  catalogo.tribunaisProcessados = tribunais.filter(t => ids(t).every(id => partesProcessadas.has(id))).map(t => t.sigla).sort();
   const destino = path.join(pasta, "legislacao.json");
   fs.writeFileSync(destino, JSON.stringify(catalogo));
   console.log(`legislação: ${catalogo.diplomas.length} diplomas, ${catalogo.tribunaisProcessados.length} tribunais, ${(fs.statSync(destino).size / 1e3).toFixed(1)} KB`);
