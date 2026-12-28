@@ -10689,5 +10689,852 @@
   "sumulas": [],
   "temas": [],
   "vigiar": "perda de uma chance"
+ },
+ {
+  "slug": "devolucao-em-dobro",
+  "titulo": "Devolução em dobro de cobrança indevida (art. 42 do CDC)",
+  "area": "Consumidor",
+  "pergunta": "Quando o consumidor tem direito à devolução em dobro do que pagou indevidamente?",
+  "apelidos": "repetição de indébito em dobro, parágrafo único do art. 42 do CDC, má-fé, boa-fé objetiva, Tema 929, engano justificável",
+  "pesquisa": "\"repetição de indébito\" dobro consumidor",
+  "tambem": [
+   "\"devolução em dobro\" \"art. 42\" CDC",
+   "\"restituição em dobro\" \"boa-fé objetiva\"",
+   "\"repetição do indébito\" \"em dobro\" \"engano justificável\""
+  ],
+  "noTitulo": "indebit|dobro|cobranca indevida|restituicao",
+  "noTexto": "dobro|art\\.? ?42|tema 929|engano justificavel",
+  "foraDoTitulo": "tributari|fiscal|trabalh|previdenci|penal|crime",
+  "lados": {
+   "favor": "Determinaram a devolução em dobro",
+   "contra": "Afastaram a devolução em dobro (simples ou negada)"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|autor(?:a|es)?|cliente",
+   "reu": "banco|instituicao financeira|fornecedor|empresa|operadora|concessionaria|seguradora"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Fornecedor ou banco"
+  },
+  "recortes": [
+   {
+    "nome": "Dispensa de prova de má-fé (Tema 929)",
+    "regra": "tema 929|boa.?fe objetiva|dispensa.*ma.?fe|independe.*ma.?fe|earesp"
+   },
+   {
+    "nome": "Engano justificável afastando o dobro",
+    "regra": "engano justificavel|erro escusavel|forma simples|restituicao simples"
+   },
+   {
+    "nome": "Modulação a partir de 30/03/2021",
+    "regra": "modulacao|30/03/2021|30\\.03\\.2021|anterior a"
+   },
+   {
+    "nome": "Cobrança bancária ou empréstimo",
+    "regra": "banco|emprestimo|consignado|tarifa|conta corrente|cartao"
+   },
+   {
+    "nome": "Serviço público (água, luz, telefonia)",
+    "regra": "agua|esgoto|energia|telefonia|concessionaria"
+   }
+  ],
+  "sumulas": [
+   322
+  ],
+  "temas": [
+   929
+  ],
+  "vigiar": "repeticao.*indebito.*dobro|restituicao em dobro|art\\.? ?42.*cdc"
+ },
+ {
+  "slug": "compra-pela-internet",
+  "titulo": "Compra pela internet: atraso, cancelamento e direito de arrependimento",
+  "area": "Consumidor",
+  "pergunta": "Quais os direitos do consumidor em compras online com atraso, cancelamento, fraude ou arrependimento em 7 dias?",
+  "apelidos": "e-commerce, marketplace, direito de arrependimento, art. 49 do CDC, pedido cancelado, produto não entregue, golpe na loja virtual",
+  "pesquisa": "\"compra pela internet\" consumidor",
+  "tambem": [
+   "\"direito de arrependimento\" \"art. 49\" CDC",
+   "marketplace responsabilidade solidária entrega",
+   "\"comércio eletrônico\" consumidor entrega"
+  ],
+  "noTitulo": "internet|eletronic|online|marketplace|arrependimento|nao entrega|compra virtual",
+  "noTexto": "internet|eletronic|online|marketplace|art\\.? ?49|arrependimento|site",
+  "foraDoTitulo": "penal|crime|estelionato|tributari|trabalh|previdenci",
+  "lados": {
+   "favor": "Condenaram a loja ou marketplace",
+   "contra": "Afastaram a condenação ou o dano moral"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|comprador(?:a|es)?|autor(?:a|es)?",
+   "reu": "loja|empresa|fornecedor|marketplace|intermediador|vendedor|site"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Loja ou marketplace"
+  },
+  "recortes": [
+   {
+    "nome": "Direito de arrependimento em 7 dias (art. 49)",
+    "regra": "arrependimento|art\\.? ?49|sete dias|7 dias"
+   },
+   {
+    "nome": "Responsabilidade do marketplace",
+    "regra": "marketplace|intermediacao|cadeia de fornecimento|solidaria"
+   },
+   {
+    "nome": "Produto não entregue ou atraso na entrega",
+    "regra": "nao entreg|atraso na entrega|inadimplemento|extravio"
+   },
+   {
+    "nome": "Cancelamento unilateral ou erro de preço",
+    "regra": "cancelamento unilateral|erro grosseiro|preco vil|oferta"
+   },
+   {
+    "nome": "Dano moral vs. mero aborrecimento",
+    "regra": "dano moral|danos morais|mero aborrecimento|dissabor"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "compra.*internet|comercio eletronico|marketplace|direito de arrependimento"
+ },
+ {
+  "slug": "vicio-do-produto",
+  "titulo": "Produto com defeito (vício do produto e prazo de 30 dias)",
+  "area": "Consumidor",
+  "pergunta": "Quando o consumidor pode exigir troca, devolução do dinheiro ou indenização por produto com defeito?",
+  "apelidos": "art. 18 do CDC, prazo de 30 dias, assistência técnica, garantia legal, produto essencial, decadência art. 26",
+  "pesquisa": "\"vício do produto\" consumidor",
+  "tambem": [
+   "\"vício do produto\" \"art. 18\" \"30 dias\"",
+   "\"vício oculto\" garantia decadência consumidor",
+   "\"vício do produto\" veículo defeito"
+  ],
+  "noTitulo": "vicio d[eo] produto|defeito d[eo] produto|vicio oculto|garantia",
+  "noTexto": "vicio|art\\.? ?18|art\\.? ?26|30 dias|trinta dias|assistencia tecnica",
+  "foraDoTitulo": "imovel|construcao|obra|penal|crime|trabalh|tributari|previdenci",
+  "lados": {
+   "favor": "Reconheceram o vício ou condenaram o fornecedor",
+   "contra": "Afastaram a condenação ou reconheceram decadência"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|comprador(?:a|es)?|autor(?:a|es)?",
+   "reu": "fabricante|fornecedor|concessionaria|loja|empresa|vendedor"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Fabricante ou loja"
+  },
+  "recortes": [
+   {
+    "nome": "Prazo de 30 dias para conserto (art. 18)",
+    "regra": "30 dias|trinta dias|art\\.? ?18|assistencia tecnica"
+   },
+   {
+    "nome": "Vício oculto e critério da vida útil",
+    "regra": "vicio oculto|vida util|decadencia|art\\.? ?26"
+   },
+   {
+    "nome": "Veículo novo ou usado com defeito",
+    "regra": "veiculo|automovel|carro|concessionaria|montadora"
+   },
+   {
+    "nome": "Produto essencial (troca imediata)",
+    "regra": "produto essencial|essencialidade|geladeira|celular|fogao"
+   },
+   {
+    "nome": "Responsabilidade solidária fabricante e loja",
+    "regra": "solidari|cadeia de fornecimento|fabricante|comerciante"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "vicio do produto|vicio oculto.*cdc|art\\.? ?18.*cdc"
+ },
+ {
+  "slug": "telefonia-cobranca",
+  "titulo": "Telefonia e internet: cobrança indevida, cancelamento e suspensão",
+  "area": "Consumidor",
+  "pergunta": "Quando operadoras de telefonia ou internet são condenadas por cobrança indevida, corte de linha ou falha na prestação?",
+  "apelidos": "operadora de celular, plano de internet, corte indevido, portabilidade, fidelidade, cancelamento, Súmula 356",
+  "pesquisa": "telefonia \"cobrança indevida\" consumidor",
+  "tambem": [
+   "telefonia \"suspensão indevida\" serviço",
+   "telefonia cancelamento contrato \"dano moral\"",
+   "operadora telefonia \"fidelidade\" multa"
+  ],
+  "noTitulo": "telefoni|operadora|internet|linha telefonica|telecomunicac",
+  "noTexto": "telefoni|telecomunicac|operadora|linha|assinatura|fatura|portabilidade",
+  "foraDoTitulo": "tributari|icms|penal|crime|trabalh|previdenci|interceptacao",
+  "lados": {
+   "favor": "Condenaram a operadora",
+   "contra": "Afastaram a condenação ou o dano moral"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|assinante|usuario|autor(?:a|es)?",
+   "reu": "operadora|telefonia|empresa|concessionaria|fornecedor"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Operadora"
+  },
+  "recortes": [
+   {
+    "nome": "Cobrança de serviço não contratado ou pós-cancelamento",
+    "regra": "nao contratad|apos.*cancelamento|cobranca indevida|fatura"
+   },
+   {
+    "nome": "Suspensão ou bloqueio indevido da linha",
+    "regra": "suspensao|bloqueio|corte|interrupcao"
+   },
+   {
+    "nome": "Negativação indevida por conta de telefone",
+    "regra": "negativac|cadastro de inadimplentes|spc|serasa|restricao"
+   },
+   {
+    "nome": "Multa de fidelidade",
+    "regra": "fidelidade|permanencia minima|multa rescisoria"
+   },
+   {
+    "nome": "Falha de portabilidade ou call center",
+    "regra": "portabilidade|call center|atendimento|protocolo"
+   }
+  ],
+  "sumulas": [
+   356
+  ],
+  "temas": [],
+  "vigiar": "telefonia.*cobranca|operadora.*telefonia"
+ },
+ {
+  "slug": "divida-prescrita-serasa",
+  "titulo": "Dívida prescrita: cobrança extrajudicial e Serasa Limpa Nome",
+  "area": "Consumidor",
+  "pergunta": "O credor pode cobrar extrajudicialmente ou exibir dívida prescrita em plataformas como Serasa Limpa Nome?",
+  "apelidos": "Serasa Limpa Nome, conta atrasada, dívida caducada, prescrição 5 anos, Tema 1264, score de crédito",
+  "pesquisa": "\"dívida prescrita\" \"cobrança extrajudicial\"",
+  "tambem": [
+   "\"dívida prescrita\" \"Serasa\" plataforma",
+   "\"dívida prescrita\" \"dano moral\" cobrança",
+   "\"dívida prescrita\" \"Limpa Nome\""
+  ],
+  "noTitulo": "prescrit|serasa|limpa nome|cobranca extrajudicial|inexigibilidade",
+  "noTexto": "divida prescrita|debito prescrito|limpa nome|plataforma|extrajudicial|tema 1264",
+  "foraDoTitulo": "tributari|fiscal|penal|crime|trabalh|previdenci",
+  "lados": {
+   "favor": "Proibiram a cobrança ou condenaram o credor",
+   "contra": "Permitiram a oferta ou afastaram o dano moral"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|devedor(?:a|es)?|autor(?:a|es)?",
+   "reu": "credor|banco|empresa|serasa|recuperadora|cessionaria"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Credor ou plataforma"
+  },
+  "recortes": [
+   {
+    "nome": "Plataforma Serasa Limpa Nome / negociação",
+    "regra": "limpa nome|plataforma|acordo|renegociacao|feirao"
+   },
+   {
+    "nome": "Inexigibilidade da dívida prescrita (REsp / Tema 1264)",
+    "regra": "inexigibil|nao pode ser cobrad|tema 1264|impossibilidade de cobranca"
+   },
+   {
+    "nome": "Impacto no score de crédito",
+    "regra": "score|pontuacao|credito|restricao|negativacao"
+   },
+   {
+    "nome": "Dano moral vs. mero aborrecimento",
+    "regra": "dano moral|danos morais|nao gera dano moral|in re ipsa|mero aborrecimento"
+   },
+   {
+    "nome": "Cessão de crédito (empresa recuperadora)",
+    "regra": "cessao de credito|cessionari|fundo de investimento|fidc"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1264
+  ],
+  "vigiar": "divida prescrita|serasa limpa nome|cobranca extrajudicial.*prescrit"
+ },
+ {
+  "slug": "agua-esgoto-cobranca",
+  "titulo": "Água e esgoto: tarifa, corte, hidrômetro e cobrança indevida",
+  "area": "Consumidor",
+  "pergunta": "Quando a cobrança de água e esgoto é ilegal e quando cabe corte do fornecimento ou indenização?",
+  "apelidos": "tarifa de esgoto, tarifa mínima, hidrômetro, corte de água, Súmula 407, Súmula 412, Tema 414, condomínio",
+  "pesquisa": "tarifa água esgoto cobrança",
+  "tambem": [
+   "\"fornecimento de água\" corte suspensão",
+   "tarifa esgoto \"coleta\" tratamento",
+   "\"tarifa mínima\" água condomínio hidrômetro"
+  ],
+  "noTitulo": "agua|esgoto|saneamento|hidrometro",
+  "noTexto": "agua|esgoto|saneamento|hidrometro|tarifa",
+  "foraDoTitulo": "ambiental|tributari|penal|crime|trabalh|previdenci",
+  "lados": {
+   "favor": "Acolheram o pedido do consumidor",
+   "contra": "Mantiveram a cobrança ou o corte"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|usuario|condominio|autor(?:a|es)?",
+   "reu": "concessionaria|companhia|casan|samae|empresa|municipio|autarquia"
+  },
+  "nomes": {
+   "autor": "Consumidor ou condomínio",
+   "reu": "Concessionária"
+  },
+  "recortes": [
+   {
+    "nome": "Condomínio com hidrômetro único (Tema 414)",
+    "regra": "tema 414|hidrometro unico|economias|condominio|tarifa minima"
+   },
+   {
+    "nome": "Cobrança de esgoto sem tratamento completo",
+    "regra": "esgoto|coleta|tratamento|rede coletora"
+   },
+   {
+    "nome": "Suspensão ou corte do fornecimento",
+    "regra": "corte|suspensao|interrupcao|debito preterito|aviso previo"
+   },
+   {
+    "nome": "Fraude ou irregularidade no hidrômetro",
+    "regra": "hidrometro|fraude|irregularidade|pericia|recuperacao de consumo"
+   },
+   {
+    "nome": "Prescrição e repetição de indébito",
+    "regra": "prescric|sumula 412|decenal|repeticao|dobro"
+   }
+  ],
+  "sumulas": [
+   407,
+   412
+  ],
+  "temas": [
+   154,
+   155,
+   414
+  ],
+  "vigiar": "tarifa.*agua|agua e esgoto|fornecimento de agua"
+ },
+ {
+  "slug": "ensino-superior-mensalidade",
+  "titulo": "Faculdade e ensino superior: mensalidade, FIES, matrícula e diploma",
+  "area": "Consumidor",
+  "pergunta": "Como os tribunais julgam conflitos sobre mensalidades, FIES, transferência, curso não reconhecido e demora no diploma?",
+  "apelidos": "faculdade, universidade, instituição de ensino, Súmula 595, FIES, atraso na entrega do diploma, mensalidade escolar, rematrícula",
+  "pesquisa": "\"instituição de ensino\" mensalidade consumidor",
+  "tambem": [
+   "\"ensino superior\" diploma atraso indenização",
+   "\"instituição de ensino\" \"Súmula 595\"",
+   "\"ensino superior\" mensalidade matrícula"
+  ],
+  "noTitulo": "ensino|faculdade|universidade|mensalidade|diploma|fies|educacional",
+  "noTexto": "ensino|faculdade|universidade|mensalidade|diploma|matricula|aluno|estudante",
+  "foraDoTitulo": "tributari|trabalh|professor|concurso|penal|crime|previdenci",
+  "lados": {
+   "favor": "Decidiram a favor do estudante",
+   "contra": "Decidiram a favor da instituição de ensino"
+  },
+  "partes": {
+   "autor": "alun[oa]|estudante|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "instituicao de ensino|faculdade|universidade|centro universitario|mantenedora|empresa"
+  },
+  "nomes": {
+   "autor": "Estudante",
+   "reu": "Instituição de ensino"
+  },
+  "recortes": [
+   {
+    "nome": "Demora ou recusa na entrega de diploma",
+    "regra": "diploma|certificado|colacao de grau|atraso"
+   },
+   {
+    "nome": "Curso não reconhecido pelo MEC (Súmula 595)",
+    "regra": "sumula 595|mec|reconhecid|autorizacao"
+   },
+   {
+    "nome": "Cobrança de mensalidades ou cancelamento de matrícula",
+    "regra": "mensalidade|matricula|trancamento|desistencia|inadimpl"
+   },
+   {
+    "nome": "FIES, PROUNI ou bolsa de estudos",
+    "regra": "fies|prouni|bolsa|financiamento estudantil"
+   },
+   {
+    "nome": "Dano moral ao estudante",
+    "regra": "dano moral|danos morais|negativacao"
+   }
+  ],
+  "sumulas": [
+   595
+  ],
+  "temas": [],
+  "vigiar": "ensino superior|instituicao de ensino.*consumidor|mensalidade escolar"
+ },
+ {
+  "slug": "inversao-onus-da-prova",
+  "titulo": "Inversão do ônus da prova no Código de Defesa do Consumidor",
+  "area": "Consumidor",
+  "pergunta": "Quando o juiz deve inverter o ônus da prova a favor do consumidor e em qual momento do processo?",
+  "apelidos": "art. 6º, VIII, do CDC, verossimilhança, hipossuficiência técnica, distribuição dinâmica do ônus da prova, saneamento",
+  "pesquisa": "\"inversão do ônus da prova\" consumidor",
+  "tambem": [
+   "\"inversão do ônus da prova\" \"art. 6\" hipossuficiência",
+   "\"inversão do ônus da prova\" \"verossimilhança\"",
+   "\"inversão do ônus da prova\" \"regra de instrução\""
+  ],
+  "noTitulo": "inversao do onus da prova|onus da prova",
+  "noTexto": "inversao do onus da prova|art\\.? ?6|hipossuficien|verossimilhanca",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|ambiental|previdenci",
+  "lados": {
+   "favor": "Deferiram ou mantiveram a inversão do ônus",
+   "contra": "Indeferiram ou afastaram a inversão do ônus"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|autor(?:a|es)?|paciente|cliente",
+   "reu": "fornecedor|banco|empresa|hospital|operadora|seguradora|concessionaria"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Fornecedor"
+  },
+  "recortes": [
+   {
+    "nome": "Requisitos: verossimilhança ou hipossuficiência",
+    "regra": "verossimilhanca|hipossuficiencia|art\\.? ?6"
+   },
+   {
+    "nome": "Momento processual (regra de instrução)",
+    "regra": "regra de instrucao|saneamento|sentenca|cerceamento"
+   },
+   {
+    "nome": "Custeio de perícia pelo fornecedor",
+    "regra": "custeio|honorarios periciais|pericia|adiantamento"
+   },
+   {
+    "nome": "Não dispensa prova mínima pelo consumidor",
+    "regra": "prova minima|fato constitutivo|art\\.? ?373|nao desonera"
+   },
+   {
+    "nome": "Relação não consumerista ou entre empresas",
+    "regra": "nao.*relacao de consumo|destinatario final|teoria finalista|empresa"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "inversao do onus da prova"
+ },
+ {
+  "slug": "desvio-produtivo",
+  "titulo": "Teoria do desvio produtivo do consumidor (perda de tempo útil)",
+  "area": "Consumidor",
+  "pergunta": "Quando a perda de tempo útil para resolver um problema de consumo gera dano moral indenizável?",
+  "apelidos": "tempo útil, via crucis, call center, desgaste excessivo, dano moral por desvio produtivo, mero aborrecimento",
+  "pesquisa": "\"desvio produtivo\" consumidor",
+  "tambem": [
+   "\"desvio produtivo\" \"dano moral\"",
+   "\"tempo útil\" consumidor \"dano moral\"",
+   "\"desvio produtivo do consumidor\""
+  ],
+  "noTitulo": "desvio produtivo|tempo util|dano moral",
+  "noTexto": "desvio produtivo|tempo util",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci",
+  "lados": {
+   "favor": "Reconheceram o desvio produtivo com dano moral",
+   "contra": "Afastaram o desvio produtivo ou o dano moral"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|cliente|autor(?:a|es)?",
+   "reu": "banco|empresa|fornecedor|operadora|seguradora|companhia|concessionaria"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Fornecedor"
+  },
+  "recortes": [
+   {
+    "nome": "Via crucis administrativa / inúmeras tentativas",
+    "regra": "via crucis|inumeras tentativas|protocolos|call center|procon|administrativ"
+   },
+   {
+    "nome": "Aplicação em serviços bancários ou fraude",
+    "regra": "banco|instituicao financeira|cartao|fraude|emprestimo"
+   },
+   {
+    "nome": "Produto com defeito ou vício sem solução",
+    "regra": "vicio|defeito|assistencia tecnica|veiculo|produto"
+   },
+   {
+    "nome": "Afastado como mero aborrecimento",
+    "regra": "mero aborrecimento|mero dissabor|nao configur|inaplicab"
+   },
+   {
+    "nome": "Indenização majorada ou reduzida",
+    "regra": "majorac|reducao|quantum|proporcional|razoabil"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "desvio produtivo"
+ },
+ {
+  "slug": "publicidade-enganosa",
+  "titulo": "Publicidade enganosa e cumprimento forçado da oferta",
+  "area": "Consumidor",
+  "pergunta": "Quando a empresa é obrigada a cumprir o preço ou oferta anunciada e quando cabe indenização por propaganda enganosa?",
+  "apelidos": "art. 30 do CDC, art. 35, art. 37, vinculação à oferta, erro grosseiro de preço, propaganda enganosa, omissão de informação",
+  "pesquisa": "\"publicidade enganosa\" consumidor",
+  "tambem": [
+   "\"cumprimento forçado da oferta\" \"art. 35\"",
+   "oferta \"erro grosseiro\" preço consumidor",
+   "\"propaganda enganosa\" \"art. 37\" CDC"
+  ],
+  "noTitulo": "publicidade enganosa|propaganda enganosa|oferta|vinculacao",
+  "noTexto": "publicidade enganosa|propaganda enganosa|art\\.? ?30|art\\.? ?35|art\\.? ?37|erro grosseiro",
+  "foraDoTitulo": "eleitoral|penal|crime|tributari|trabalh|previdenci",
+  "lados": {
+   "favor": "Condenaram o fornecedor ou obrigaram a cumprir a oferta",
+   "contra": "Afastaram a propaganda enganosa ou a vinculação"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|comprador(?:a|es)?|autor(?:a|es)?",
+   "reu": "fornecedor|empresa|loja|site|construtora|banco|operadora"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Fornecedor"
+  },
+  "recortes": [
+   {
+    "nome": "Erro grosseiro no preço anunciado",
+    "regra": "erro grosseiro|preco vil|boa.?fe|desproporc|equivoco"
+   },
+   {
+    "nome": "Vinculação à oferta (arts. 30 e 35 do CDC)",
+    "regra": "art\\.? ?30|art\\.? ?35|vinculac|cumprimento forcado"
+   },
+   {
+    "nome": "Omissão de informação essencial (art. 37)",
+    "regra": "art\\.? ?37|omissao|informacao clara|dever de informacao"
+   },
+   {
+    "nome": "Publicidade em imóvel ou veículo",
+    "regra": "imovel|empreendimento|construtora|veiculo|concessionaria"
+   },
+   {
+    "nome": "Dano moral por propaganda enganosa",
+    "regra": "dano moral|danos morais|mero aborrecimento"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "publicidade enganosa|propaganda enganosa|cumprimento forcado da oferta"
+ },
+ {
+  "slug": "tarifa-bancaria-venda-casada",
+  "titulo": "Tarifas bancárias e venda casada (seguro prestamista, TAC, cadastro)",
+  "area": "Bancário",
+  "pergunta": "Quais tarifas bancárias e seguros embutidos em financiamento são considerados abusivos ou venda casada?",
+  "apelidos": "seguro prestamista, TAC, TEC, tarifa de cadastro, avaliação do bem, registro de contrato, Tema 958, Tema 972, Súmula 565, Súmula 566",
+  "pesquisa": "\"venda casada\" \"seguro prestamista\"",
+  "tambem": [
+   "\"tarifa de cadastro\" \"tarifa de avaliação\" \"Tema 958\"",
+   "\"Tema 972\" seguro prestamista tarifa",
+   "\"TAC\" \"TEC\" \"Súmula 565\" bancário"
+  ],
+  "noTitulo": "tarifa|venda casada|seguro prestamista|revisional|bancari",
+  "noTexto": "seguro prestamista|tarifa de cadastro|tarifa de avaliacao|registro d[eo] contrato|tac|tec|tema 958|tema 972|venda casada",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci",
+  "lados": {
+   "favor": "Reconheceram abusividade ou venda casada",
+   "contra": "Mantiveram a validade da tarifa ou seguro"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|mutuari|financiado|autor(?:a|es)?",
+   "reu": "banco|instituicao financeira|financeira|seguradora|cooperativa"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Banco ou financeira"
+  },
+  "recortes": [
+   {
+    "nome": "Seguro prestamista / venda casada (Tema 972)",
+    "regra": "prestamista|venda casada|tema 972|liberdade de escolha"
+   },
+   {
+    "nome": "Tarifa de avaliação do bem e serviços de terceiros (Tema 958)",
+    "regra": "avaliacao do bem|servicos de terceiros|tema 958|efetiva prestacao"
+   },
+   {
+    "nome": "Registro de contrato / gravame",
+    "regra": "registro d[eo] contrato|gravame|pre.?gravame"
+   },
+   {
+    "nome": "Tarifa de cadastro (Súmula 566 / Tema 620)",
+    "regra": "tarifa de cadastro|sumula 566|tema 620|inicio do relacionamento"
+   },
+   {
+    "nome": "TAC e TEC (Súmula 565 / Tema 618)",
+    "regra": "sumula 565|tema 618|\\btac\\b|\\btec\\b|abertura de credito|emissao de carne"
+   }
+  ],
+  "sumulas": [
+   565,
+   566
+  ],
+  "temas": [
+   618,
+   619,
+   620,
+   621,
+   958,
+   972
+  ],
+  "vigiar": "tarifa.*bancari|seguro prestamista|tarifa de avaliacao|tarifa de cadastro"
+ },
+ {
+  "slug": "capitalizacao-de-juros",
+  "titulo": "Capitalização de juros (anatocismo) em contratos bancários",
+  "area": "Bancário",
+  "pergunta": "Quando o banco pode cobrar capitalização mensal ou diária de juros?",
+  "apelidos": "anatocismo, Súmula 539, Súmula 541, duodécuplo, taxa efetiva anual, tabela Price, capitalização diária, Tema 246, Tema 247",
+  "pesquisa": "\"capitalização de juros\" bancário",
+  "tambem": [
+   "\"capitalização mensal\" \"Súmula 539\" \"Súmula 541\"",
+   "\"capitalização diária\" juros pactuação",
+   "\"capitalização de juros\" \"Tabela Price\""
+  ],
+  "noTitulo": "capitalizacao|anatocismo|revisional|bancari|juros",
+  "noTexto": "capitalizacao|anatocismo|sumula 539|sumula 541|duodecuplo|tabela price",
+  "foraDoTitulo": "tributari|fiscal|trabalh|previdenci|penal|crime|sfh|habitacao",
+  "lados": {
+   "favor": "Afastaram a capitalização ou a limitaram",
+   "contra": "Mantiveram a capitalização de juros"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|mutuari|devedor(?:a|es)?|autor(?:a|es)?",
+   "reu": "banco|instituicao financeira|financeira|cooperativa"
+  },
+  "nomes": {
+   "autor": "Cliente ou devedor",
+   "reu": "Banco ou financeira"
+  },
+  "recortes": [
+   {
+    "nome": "Taxa anual superior ao duodécuplo da mensal (Súmula 541)",
+    "regra": "duodecuplo|sumula 541|tema 247|taxa efetiva anual"
+   },
+   {
+    "nome": "Pactuação expressa (Súmula 539 / Tema 246)",
+    "regra": "sumula 539|tema 246|expressamente pactuada|mp 2\\.?170"
+   },
+   {
+    "nome": "Capitalização diária (exigência de taxa diária clara)",
+    "regra": "capitalizacao diaria|taxa diaria|periodicidade diaria"
+   },
+   {
+    "nome": "Tabela Price ou sistema de amortização",
+    "regra": "tabela price|price|amortizacao|sac"
+   },
+   {
+    "nome": "Cédula de crédito rural, comercial ou industrial (Súmula 93)",
+    "regra": "sumula 93|cedula de credito rural|credito rural"
+   }
+  ],
+  "sumulas": [
+   93,
+   539,
+   541
+  ],
+  "temas": [
+   28,
+   246,
+   247
+  ],
+  "stf": {
+   "RG": [
+    33
+   ]
+  },
+  "vigiar": "capitalizacao de juros|anatocismo"
+ },
+ {
+  "slug": "comissao-de-permanencia",
+  "titulo": "Comissão de permanência e cumulação com outros encargos",
+  "area": "Bancário",
+  "pergunta": "Quando a comissão de permanência é válida e com quais encargos ela não pode ser cumulada?",
+  "apelidos": "Súmula 30, Súmula 294, Súmula 296, Súmula 472, Tema 52, encargos de inadimplência, correção monetária, juros moratórios, multa",
+  "pesquisa": "\"comissão de permanência\"",
+  "tambem": [
+   "\"comissão de permanência\" \"Súmula 472\"",
+   "\"comissão de permanência\" cumulação juros multa",
+   "\"comissão de permanência\" \"Súmula 30\""
+  ],
+  "noTitulo": "comissao de permanencia|revisional|bancari|encargos",
+  "noTexto": "comissao de permanencia",
+  "foraDoTitulo": "tributari|trabalh|penal|crime|previdenci",
+  "lados": {
+   "favor": "Afastaram a cumulação ou limitaram a comissão",
+   "contra": "Mantiveram a cobrança ou negaram a revisão"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|devedor(?:a|es)?|mutuari|autor(?:a|es)?",
+   "reu": "banco|instituicao financeira|financeira|cooperativa"
+  },
+  "nomes": {
+   "autor": "Cliente ou devedor",
+   "reu": "Banco ou financeira"
+  },
+  "recortes": [
+   {
+    "nome": "Vedação de cumulação (Súmulas 30 e 472 / Tema 52)",
+    "regra": "sumula 472|sumula 30|tema 52|inacumulav|vedada a cumulacao|exclui"
+   },
+   {
+    "nome": "Limite na soma dos encargos do contrato",
+    "regra": "limite|soma dos encargos|taxa media|sumula 294|sumula 296"
+   },
+   {
+    "nome": "Não descaracteriza a mora (período de anormalidade)",
+    "regra": "descaracteriz|mora|periodo de anormalidade|normalidade"
+   },
+   {
+    "nome": "Contrato bancário / cédula de crédito",
+    "regra": "cedula de credito|financiamento|conta corrente|cartao"
+   },
+   {
+    "nome": "Revisão de ofício vedada (Súmula 381)",
+    "regra": "sumula 381|de oficio"
+   }
+  ],
+  "sumulas": [
+   30,
+   294,
+   296,
+   381,
+   472
+  ],
+  "temas": [
+   52
+  ],
+  "vigiar": "comissao de permanencia"
+ },
+ {
+  "slug": "bloqueio-conta-bancaria",
+  "titulo": "Bloqueio indevido de conta bancária ou retenção de saldo pelo banco",
+  "area": "Bancário",
+  "pergunta": "Quando o banco responde por bloquear conta bancária, encerrar conta ou reter salário e valores do cliente?",
+  "apelidos": "conta bloqueada, retenção de salário, encerramento unilateral de conta, suspeita de fraude, conta-salário, dano moral bancário",
+  "pesquisa": "bloqueio \"conta corrente\" banco",
+  "tambem": [
+   "\"encerramento\" \"conta corrente\" banco",
+   "\"retenção de salário\" banco",
+   "\"bloqueio\" \"conta bancária\" instituição financeira"
+  ],
+  "noTitulo": "bloqueio|encerramento|retencao|conta bancaria|conta corrente|conta.?salario|bancari",
+  "noTexto": "bloqueio|retencao|encerramento|conta bancaria|conta corrente|conta.?salario",
+  "foraDoTitulo": "sisbajud|bacenjud|penhora|execucao fiscal|tributari|penal|crime|trabalh|previdenci",
+  "lados": {
+   "favor": "Condenaram o banco pelo bloqueio ou retenção",
+   "contra": "Mantiveram o ato do banco ou afastaram o dano moral"
+  },
+  "partes": {
+   "autor": "cliente|correntista|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "banco|instituicao financeira|fintech|pagamento|cooperativa"
+  },
+  "nomes": {
+   "autor": "Correntista",
+   "reu": "Banco ou fintech"
+  },
+  "recortes": [
+   {
+    "nome": "Bloqueio por suspeita de fraude ou segurança",
+    "regra": "suspeita de fraude|seguranca|movimentacao atipica|prevencao|medida cautelar"
+   },
+   {
+    "nome": "Encerramento unilateral de conta sem aviso prévio",
+    "regra": "encerramento unilateral|notificacao previa|aviso previo|desinteresse comercial"
+   },
+   {
+    "nome": "Retenção de salário ou proventos para cobrir dívida",
+    "regra": "retencao de salario|conta.?salario|proventos|verba alimentar|limite de 30"
+   },
+   {
+    "nome": "Dano moral pelo bloqueio prolongado ou indevido",
+    "regra": "dano moral|danos morais|indevid|bloqueio prolongado|verba alimentar"
+   },
+   {
+    "nome": "Ordem judicial vs. ato próprio do banco",
+    "regra": "ordem judicial|determinacao judicial|exercicio regular"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "bloqueio.*conta bancaria|encerramento unilateral.*conta|retencao.*salario.*banco"
+ },
+ {
+  "slug": "prestacao-de-contas-banco",
+  "titulo": "Ação de exigir contas (prestação de contas) contra banco",
+  "area": "Bancário",
+  "pergunta": "Quando o correntista pode exigir prestação de contas do banco e o que precisa demonstrar na petição inicial?",
+  "apelidos": "Súmula 259, Tema 449, ação de exigir contas, art. 550 do CPC, pedido genérico, interesse de agir, conta-corrente",
+  "pesquisa": "\"prestação de contas\" banco",
+  "tambem": [
+   "\"exigir contas\" banco",
+   "\"prestação de contas\" \"Súmula 259\"",
+   "\"prestação de contas\" \"conta-corrente\""
+  ],
+  "noTitulo": "prestacao de contas|exigir contas",
+  "noTexto": "prestacao de contas|exigir contas|sumula 259|conta.?corrente|banco|instituicao financeira",
+  "foraDoTitulo": "alimentos|curatela|inventario|condominio|eleitoral|trabalh|penal|crime|tributari",
+  "lados": {
+   "favor": "Reconheceram o interesse ou obrigaram o banco a prestar contas",
+   "contra": "Extinguiram ou julgaram improcedente a ação de exigir contas"
+  },
+  "partes": {
+   "autor": "correntista|cliente|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "banco|instituicao financeira|cooperativa"
+  },
+  "nomes": {
+   "autor": "Correntista",
+   "reu": "Banco"
+  },
+  "recortes": [
+   {
+    "nome": "Pedido genérico vs. indicação de lançamentos duvidosos",
+    "regra": "pedido generico|especific|duvid|periodo|art\\.? ?550|interesse de agir"
+   },
+   {
+    "nome": "Cabimento em conta-corrente (Súmula 259)",
+    "regra": "sumula 259|conta.?corrente"
+   },
+   {
+    "nome": "Descabimento para revisar cláusulas contratuais",
+    "regra": "revisao contratual|nao serve|inadequac|via eleita|clausulas"
+   },
+   {
+    "nome": "Contratos de mútuo ou financiamento (parcelas fixas)",
+    "regra": "mutuo|financiamento|parcelas fixas|cartao de credito"
+   },
+   {
+    "nome": "Prescrição e decadência (Tema 449)",
+    "regra": "prescric|decenal|decadencia|tema 449"
+   }
+  ],
+  "sumulas": [
+   259
+  ],
+  "temas": [
+   449
+  ],
+  "vigiar": "prestacao de contas.*banco|exigir contas.*banco"
  }
 ]
