@@ -5,33 +5,41 @@ import { recado, atosDoAcordao } from "../site/pecas.js";
 import { lerPasta, iniciarAjuda } from "../site/guardados.js";
 const html = n => fs.readFileSync(new URL("../site/" + n, import.meta.url), "utf8");
 
-test("fechar aviso e barra de decisões guardadas não apaga a pasta", () => {
-  const map = new Map(), classes = new Set(), aviso = { hidden: true, replaceChildren(...x) { this.children = x; } };
-  const el = () => ({ hidden: false, setAttribute(k,v) { this[k] = v; }, addEventListener(k,v) { this[k] = v; } });
+test("guardar e retirar confirma no botão e contador, sem aviso ou barra fixa", () => {
+  const map = new Map(), aviso = { hidden: true, replaceChildren(...x) { this.children = x; } };
+  const el = () => ({ hidden: false, setAttribute(k,v) { this[k] = v; } });
+  const contador = { hidden: true, textContent: "" };
+  const salvar = { ...el(), dataset: { a:"guardar" }, closest: () => ({dataset:{i:"0"}}) };
   map.set("recado", aviso);
   const storage = new Map();
   globalThis.localStorage = {getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v)};
   globalThis.CSS = { escape: s => s };
   globalThis.document = {
-    body: { append: b => map.set(b.id,b), classList: { toggle: (c, sim) => sim ? classes.add(c) : classes.delete(c), remove: c => classes.delete(c) } },
-    createElement: el, getElementById: id => map.get(id), querySelector: () => null, querySelectorAll: s => s === ".recado" ? [aviso] : []
+    body: { append: b => map.set(b.id,b) },
+    createElement: el, getElementById: id => map.get(id), querySelector: () => null,
+    querySelectorAll: s => s === ".recado" ? [aviso] : s === "[data-pasta]" ? [contador] : s.startsWith("[data-a=guardar]") ? [salvar] : []
   };
   try {
     const d = { uid: "a", processo: "REsp 1", tribunal: "STJ", ementa: "Decisão de teste." };
-    const salvar = { dataset: { a:"guardar" }, closest: () => ({dataset:{i:"0"}}) };
     atosDoAcordao(salvar, () => d, () => []);
     assert.equal(lerPasta().length,1);
-    assert.equal(aviso.hidden,false);
-    assert.equal(aviso.children[1]["aria-label"],"Fechar aviso");
-    aviso.children[1].onclick();
+    assert.equal(salvar.textContent,"Salvo");
+    assert.equal(salvar["aria-pressed"],true);
+    assert.equal(contador.textContent,1);
     assert.equal(aviso.hidden,true);
-    const barra = map.get("barraPasta");
-    assert.match(barra.innerHTML,/data-fechar-barra/);
-    barra.click({target:{closest:s=>s==="[data-fechar-barra]"}});
-    assert.equal(barra.hidden,true);
-    assert.equal(classes.has("com-barra"),false);
-    assert.equal(lerPasta().length,1);
-    recado("Tudo certo."); aviso.children[1].onclick();
+    assert.equal(map.has("barraPasta"),false);
+    atosDoAcordao(salvar, () => d, () => []);
+    assert.equal(lerPasta().length,0);
+    assert.equal(salvar.textContent,"Guardar");
+    assert.equal(contador.hidden,true);
+    assert.equal(aviso.hidden,true);
+    recado("Tudo certo."); assert.equal(aviso.hidden,false); aviso.children[1].onclick();
+    assert.equal(aviso.hidden,true);
+    // Falhas ainda mostram aviso acionável.
+    localStorage.setItem=()=>{throw Error("sem espaço");};
+    atosDoAcordao(salvar, () => d, () => []);
+    assert.equal(lerPasta().length,0);
+    assert.equal(aviso.hidden,false); aviso.children[1].onclick();
   } finally { delete globalThis.document; delete globalThis.localStorage; delete globalThis.CSS; }
 });
 
@@ -58,7 +66,10 @@ test("ajuda contextual abre no mouse e no toque e fecha por Escape", () => {
 test("pasta preserva todas as ações, agrupadas; guias têm etapas visuais", () => {
   const pagina = html("pasta.html"), js = html("pasta.js");
   for (const id of ["colecaoFiltro","novaColecao","renomearColecao","excluirColecao","exportarBackup","importarBackup","relatorioPasta","citacoes","ementas","abnt","ia","esvaziar","objetivoCaderno","totalPesquisas","baixarRelatorio"]) assert.equal((pagina.match(new RegExp('id="'+id+'"','g'))??[]).length,1,id);
-  assert.match(js,/<details class="pasta-detalhe"/);
+  assert.match(html("pecas.js"),/<details class="pasta-detalhe"/);
+  assert.match(pagina,/id="selecaoCaderno"[^>]*hidden/);
+  assert.equal((pagina.match(/class="pasta-menu"/g)??[]).length,1);
+  assert.match(js,/\$\("selecaoCaderno"\)\.hidden = !colecoes\.length/);
   assert.match(pagina,/class="pasta-menu"/);
   assert.match(html("index.html"),/class="guia-visual"/);
   assert.match(html("ia.html"),/id="sem-conexao"/);
