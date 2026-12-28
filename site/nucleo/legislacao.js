@@ -712,8 +712,16 @@ const COMPACTO_RE = new RegExp(
   "gi"
 );
 
+// Normaliza atalhos práticos de teclado (especialmente no celular) apenas na consulta do usuário:
+// "CP 155 p4 IV" -> "CP 155 §4 IV", "CP 155 par 1" -> "CP 155 §1", "CP 155 par unico" -> "CP 155 §unico".
+function expandirAtalhosConsulta(texto) {
+  return String(texto ?? "")
+    .replace(/(\b\d{1,4}(?:\.\d{3})?(?:-[a-z])?[ºo°]?(?:\s*,)?\s+)p\.?\s*(\d{1,2}|unico|único)\b/gi, "$1§ $2")
+    .replace(/(\b\d{1,4}(?:\.\d{3})?(?:-[a-z])?[ºo°]?(?:\s*,)?\s+)par\.?\s*(\d{1,2}|unico|único)\b/gi, "$1§ $2");
+}
+
 export function interpretarConsultaLegislacao(consulta) {
-  let texto = String(consulta ?? "");
+  let texto = expandirAtalhosConsulta(consulta);
   if (!texto.trim()) return { refs: [], textoRestante: "" };
 
   const refs = [];
@@ -779,10 +787,14 @@ export function interpretarConsultaLegislacao(consulta) {
   return { refs, textoRestante: restante };
 }
 
-// Sugestões de autocomplete para diplomas e artigos ("CPP 226", "maria da penha", "11343", "cdc 14").
+const ART_SOZINHO_RE = /^(?:artigos?|arts?\.?)\s*(\d{1,4}(?:\.\d{3})?(?:\s*[-–]\s*[a-z])?)(?:[ºo°])?(?:[\s,]+(.+))?$/i;
+const SO_SUBDIVISAO_RE = /^(?:§{1,2}\s*\d{1,2}[ºo°]?|§\s*unico|paragrafos?\s*(?:\d{1,2}[ºo°]?|unico|primeiro|segundo|terceiro|quarto|quinto|sexto|setimo|oitavo|nono|decimo)|incisos?\s*[ivxlc]+|incs?\.?\s*[ivxlc]+|alineas?\s*["']?[a-z]["']?|als?\.?\s*["']?[a-z]["']?|caput|[ivxlc]{1,7}|[,;\s]+)+$/i;
+const DIPLOMAS_FALLBACK_ART = ["CP", "CPP", "CF", "CPC", "CC", "CDC"];
+
+// Sugestões de autocomplete para diplomas e artigos ("Art. 155", "CPP 226", "maria da penha", "11343", "cdc 14").
 // `catalogo` (opcional): dados agregados de `legislacao.json` para incluir contagens reais e artigos frequentes.
 export function sugerirLegislacao(texto, catalogo = null, limite = 6) {
-  const bruto = String(texto ?? "").trim();
+  const bruto = expandirAtalhosConsulta(String(texto ?? "").trim());
   if (bruto.length < 2 || bruto.length > 120) return [];
   const norm = semAcento(bruto).replace(/\s+/g, " ").trim();
   const saida = [];
@@ -816,13 +828,57 @@ export function sugerirLegislacao(texto, catalogo = null, limite = 6) {
     });
   }
 
+  // 1b) Usuário digitou apenas "Art. 155" (ou "Art. 155 §4 IV") ainda sem a lei:
+  // sugere os diplomas em que esse artigo mais aparece na base, sem adivinhar silenciosamente na busca.
+  if (!refs.length) {
+    const mArt = ART_SOZINHO_RE.exec(norm);
+    if (mArt && (!mArt[2] || SO_SUBDIVISAO_RE.test(mArt[2].trim()))) {
+      const parsed = analisarListaDispositivos(mArt[1] + (mArt[2] ? " " + mArt[2] : ""))[0];
+      const artNorm = parsed?.artigo ?? normalizarArtigo(mArt[1]);
+      if (artNorm) {
+        const temSub = Boolean(parsed?.paragrafo || parsed?.inciso || parsed?.alinea);
+        const candidatos = [];
+        for (const dep of catalogo?.diplomas ?? []) {
+          const art = dep.artigos?.find((a) => a.id === `${dep.codigo}:${artNorm}`);
+          if (art) candidatos.push({ codigo: dep.codigo, n: art.n });
+        }
+        candidatos.sort((a, b) => b.n - a.n);
+        if (!candidatos.length) {
+          for (const codigo of DIPLOMAS_FALLBACK_ART) candidatos.push({ codigo, n: null });
+        }
+        for (const c of candidatos) {
+          if (saida.length >= limite) break;
+          const dip = diplomaPorId(c.codigo);
+          const id = montarIdLegislacao({
+            diploma: c.codigo,
+            artigo: artNorm,
+            paragrafo: parsed?.paragrafo ?? "",
+            inciso: parsed?.inciso ?? "",
+            alinea: parsed?.alinea ?? "",
+          });
+          if (!id) continue;
+          push({
+            id,
+            diploma: c.codigo,
+            rotulo: formatarLegislacao(id, { curto: true }),
+            subtitulo: dip?.nome ?? c.codigo,
+            n: temSub ? null : c.n,
+            tipo: "artigo",
+          });
+        }
+        return saida.slice(0, limite);
+      }
+    }
+  }
+
   // 2) Diploma + prefixo de artigo ou busca por nome/sigla/número da lei
   const palavras = norm.split(/[^a-z0-9]+/).filter(Boolean);
   const numDigitado = palavras.find((p) => /^\d{1,5}$/.test(p));
   const palavrasTexto = palavras.filter((p) => !/^\d+$/.test(p) && p !== "art" && p !== "artigo" && p !== "lei" && p !== "do" && p !== "da" && p !== "de");
 
+  const candidatosArt = [];
   for (const d of DIPLOMAS) {
-    if (saida.length >= limite) break;
+    if (saida.length >= limite && !numDigitado) break;
     const alvo = semAcento([d.codigo, d.sigla, d.nome, d.lei, ...(d.aliases ?? [])].join(" "));
     const bateTexto = palavrasTexto.length > 0 && palavrasTexto.every((p) => alvo.includes(p));
     const bateNumLei = numDigitado && (d.numeroLei === numDigitado || d.numeroLC === numDigitado || d.numeroDL === numDigitado ||
@@ -832,7 +888,7 @@ export function sugerirLegislacao(texto, catalogo = null, limite = 6) {
       const art = normalizarArtigo(numDigitado);
       if (art) {
         const id = `${d.codigo}:${art}`;
-        push({ id, diploma: d.codigo, rotulo: formatarLegislacao(id, { curto: true }), subtitulo: d.nome, n: totalDe(id), tipo: "artigo" });
+        candidatosArt.push({ id, diploma: d.codigo, rotulo: formatarLegislacao(id, { curto: true }), subtitulo: d.nome, n: totalDe(id), tipo: "artigo" });
       }
     } else if (bateTexto || bateNumLei) {
       push({ id: d.codigo, diploma: d.codigo, rotulo: d.nome, subtitulo: d.lei, n: totalDe(d.codigo), tipo: "diploma" });
@@ -844,6 +900,13 @@ export function sugerirLegislacao(texto, catalogo = null, limite = 6) {
           push({ id: a.id, diploma: d.codigo, rotulo: formatarLegislacao(a.id, { curto: true }), subtitulo: d.nome, n: a.n, tipo: "artigo" });
         }
       }
+    }
+  }
+  if (candidatosArt.length) {
+    candidatosArt.sort((a, b) => (b.n ?? -1) - (a.n ?? -1));
+    for (const c of candidatosArt) {
+      if (saida.length >= limite) break;
+      push(c);
     }
   }
 

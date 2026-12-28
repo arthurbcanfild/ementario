@@ -23,9 +23,9 @@ function htmlFiltroLegislacao(estado, facetas, catalogoLeg) {
         `<li data-rotulo="${esc(a.rotulo)}"><label><input type="checkbox" name="legislacao" value="${esc(a.id)}"><span>${esc(a.rotulo)}</span><small>${num(a.n)}</small></label></li>`
       ).join("")
     : "";
-  return `<div class="filtro filtro-legislacao"><details ${selecionadas.length ? "open" : ""}><summary>Legislação e artigos${selecionadas.length ? ` <span class="escopo-resumo">${selecionadas.length}</span>` : ""}</summary>
+  return `<div class="filtro filtro-legislacao"><details ${selecionadas.length ? "open" : ""}><summary>Legislação e artigos ${ajuda("Legislação e artigos", "Informe a lei junto do artigo (ex.: CP 155, CPP 226, CDC 14). Para parágrafo, inciso ou alínea, use ex.: CP 155 §4 IV, CP 155 p4 IV ou CP 155 paragrafo 4 inciso IV.")}${selecionadas.length ? ` <span class="escopo-resumo">${selecionadas.length}</span>` : ""}</summary>
     <div class="leg-filtro-caixa">
-      <input type="search" class="campo filtro-busca" data-leg-busca autocomplete="off" placeholder="Ex.: CPP 226, CDC 14, Lei 11.343" aria-label="Adicionar filtro por lei ou artigo">
+      <input type="search" class="campo filtro-busca" data-leg-busca autocomplete="off" placeholder="Ex.: CP 155 §4 IV, CPP 226, CDC 14" aria-label="Adicionar filtro por lei ou artigo">
       <div class="leg-sugestoes" data-leg-sugestoes hidden></div>
     </div>
     <ul data-leg-lista>${itensAtivos}${sugestoesIniciais}</ul>

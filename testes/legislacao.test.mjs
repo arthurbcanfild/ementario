@@ -200,3 +200,33 @@ test("interface legislativa: filtro com contagem, autocomplete e catálogo por l
   assert.match(htmlEvolucaoAnual({ "2024": 18, "2025": 24 }), /2025/);
 });
 
+test("autocomplete de artigo sem diploma ('Art. 155') e atalhos de celular ('p4', 'par 1')", () => {
+  const cat = {
+    diplomas: [
+      { codigo: "CF", n: 50000, artigos: [{ id: "CF:155", n: 3200 }] },
+      { codigo: "CP", n: 40000, artigos: [{ id: "CP:155", n: 18500 }] },
+      { codigo: "CPP", n: 30000, artigos: [{ id: "CPP:155", n: 9400 }] },
+    ],
+  };
+  const sArt = sugerirLegislacao("Art. 155", cat, 3);
+  assert.deepEqual(sArt.map((x) => x.id), ["CP:155", "CPP:155", "CF:155"]);
+  assert.equal(sArt[0].n, 18500);
+
+  // Com subdivisão sem diploma: preserva § 4º, IV em cada diploma sugerido
+  const sSub = sugerirLegislacao("Art. 155 §4 IV", cat, 2);
+  assert.deepEqual(sSub.map((x) => x.id), ["CP:155:P4:IV", "CPP:155:P4:IV"]);
+
+  // Sem catálogo carregado ainda: oferece fallback dos códigos principais
+  const sFallback = sugerirLegislacao("Art. 155", null, 3);
+  assert.equal(sFallback.length, 3);
+  assert.equal(sFallback[0].id, "CP:155");
+
+  // Atalhos rápidos de teclado no celular
+  assert.deepEqual(interpretarConsultaLegislacao("CP 155 p4 IV").refs.map((r) => r.id), ["CP:155:P4:IV"]);
+  assert.deepEqual(interpretarConsultaLegislacao("CP 155 par 1").refs.map((r) => r.id), ["CP:155:P1"]);
+  assert.deepEqual(interpretarConsultaLegislacao("CDC 14 par unico").refs.map((r) => r.id), ["CDC:14:PU"]);
+  // Não interfere em busca ambígua sem diploma (interpretarConsultaLegislacao continua rigoroso)
+  assert.deepEqual(interpretarConsultaLegislacao("Art. 155").refs, []);
+});
+
+
