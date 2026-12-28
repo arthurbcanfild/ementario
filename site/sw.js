@@ -1,6 +1,7 @@
 // Service Worker leve: mantém calculadoras, índices/taxas e Minha pasta funcionando offline.
 // Nunca intercepta os índices pesados de jurisprudência (/dados/) nem pedidos com Range.
-const CACHE = "ementario-offline-v1";
+const PREFIXO_CACHE = "ementario-offline-";
+const CACHE = PREFIXO_CACHE + "v2";
 const ESSENCIAIS = [
   "./",
   "calculos.html",
@@ -49,15 +50,23 @@ const ESSENCIAIS = [
   "site.webmanifest",
 ];
 
+// Evita que a primeira visita dispute dezenas de conexões com a pesquisa.
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE).then((c) => Promise.allSettled(ESSENCIAIS.map((u) => c.add(u)))).then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const c = await caches.open(CACHE), fila = [...ESSENCIAIS];
+    await Promise.all(Array.from({ length: 3 }, async () => {
+      while (fila.length) {
+        const u = fila.shift();
+        try { await c.add(u); } catch { /* um arquivo ausente não impede o modo offline */ }
+      }
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((chaves) => Promise.all(chaves.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+    caches.keys().then((chaves) => Promise.all(chaves.filter((k) => k.startsWith(PREFIXO_CACHE) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
   );
 });
 
