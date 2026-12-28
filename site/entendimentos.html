@@ -26,12 +26,17 @@
 <link rel="modulepreload" href="nucleo/sinonimos.js">
 <link rel="modulepreload" href="pesquisa-inteligente.js">
 <link rel="modulepreload" href="colecoes.js">
+<link rel="modulepreload" href="legislacao-catalogo.js">
 </head>
 <body class="catalogo">
 <header class="topo">
   <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html" aria-current="page">Temas</a><a href="calculos.html">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
   <div class="capa"><div class="largura">
-    <h1>Temas por <em>área</em></h1>
+    <h1 id="tituloTemas">Temas por <em>área</em></h1>
+    <div class="ordem modo-temas" id="modoTemas" role="group" aria-label="Modo de navegação">
+      <button type="button" data-modo="assunto" aria-pressed="true">Por assunto</button>
+      <button type="button" data-modo="legislacao" aria-pressed="false">Por legislação</button>
+    </div>
     <form id="filtro" role="search" hidden>
       <div class="caixa">
         <svg class="lupa" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>

@@ -3,10 +3,35 @@ import { RESULTADOS } from "./config.js";
 import { esc, num } from "./formatar.js";
 import { listaTribunais, nomeDaEscolha, padroes } from "./pecas.js";
 import { combinarFiltro } from "./camaras.js";
+import { formatarLegislacao, sugerirLegislacao, interpretarConsultaLegislacao } from "./nucleo/legislacao.js";
 
 export const CAMPOS = { resultado: "Resultado do recurso", materia: "Matéria", orgao: "Órgão julgador", relator: "Relator", classe: "Classe" };
-export const nomeDe = (campo, v) => campo === "resultado" ? RESULTADOS[v]?.nome ?? v : v;
-export function htmlFiltros(estado, facetas, tribunais) {
+export const nomeDe = (campo, v) => campo === "resultado" ? RESULTADOS[v]?.nome ?? v : campo === "legislacao" ? formatarLegislacao(v, { curto: true }) : v;
+
+function htmlFiltroLegislacao(estado, facetas, catalogoLeg) {
+  const selecionadas = estado.filtros.legislacao ?? [];
+  const contFac = facetas?.legislacao ?? {};
+  const itensAtivos = selecionadas.map((id) => {
+    const n = contFac[id];
+    const rot = formatarLegislacao(id, { curto: true });
+    return `<li data-rotulo="${esc(rot)}"><label><input type="checkbox" name="legislacao" value="${esc(id)}" checked><span>${esc(rot)}</span>${n !== undefined ? `<small>${num(n)}</small>` : ""}</label></li>`;
+  }).join("");
+  const sugestoesIniciais = !selecionadas.length && catalogoLeg?.diplomas?.length
+    ? catalogoLeg.diplomas.slice(0, 4).flatMap((d) => (d.artigos ?? []).slice(0, 1)).map((a) =>
+        `<li data-rotulo="${esc(a.rotulo)}"><label><input type="checkbox" name="legislacao" value="${esc(a.id)}"><span>${esc(a.rotulo)}</span><small>${num(a.n)}</small></label></li>`
+      ).join("")
+    : "";
+  return `<div class="filtro filtro-legislacao"><details ${selecionadas.length ? "open" : ""}><summary>Legislação e artigos${selecionadas.length ? ` <span class="escopo-resumo">${selecionadas.length}</span>` : ""}</summary>
+    <div class="leg-filtro-caixa">
+      <input type="search" class="campo filtro-busca" data-leg-busca autocomplete="off" placeholder="Ex.: CPP 226, CDC 14, Lei 11.343" aria-label="Adicionar filtro por lei ou artigo">
+      <div class="leg-sugestoes" data-leg-sugestoes hidden></div>
+    </div>
+    <ul data-leg-lista>${itensAtivos}${sugestoesIniciais}</ul>
+    <p class="nota">O filtro legislativo é exato: só entram decisões que citam o dispositivo escolhido.</p>
+  </details></div>`;
+}
+
+export function htmlFiltros(estado, facetas, tribunais, catalogoLeg = null) {
   const f = estado.filtros, abre = sim => sim ? "open" : "";
   const grupo = k => {
     const cont = { ...Object.fromEntries((f[k] ?? []).map(x => [x, 0])), ...facetas[k] };
@@ -18,6 +43,7 @@ export function htmlFiltros(estado, facetas, tribunais) {
     <div class="escopo-filtros" data-escopo role="group" aria-label="Tribunais pesquisados">${listaTribunais(tribunais, estado.t)}</div>
   </details></div>
   <div class="filtro"><details open><summary>Data do julgamento</summary><div class="periodo"><label>De<input type="date" name="de" value="${esc(f.de ?? "")}"></label><label>Até<input type="date" name="ate" value="${esc(f.ate ?? "")}"></label></div></details></div>
+  ${htmlFiltroLegislacao(estado, facetas, catalogoLeg)}
   ${Object.keys(CAMPOS).map(grupo).join("")}`;
 }
 
@@ -33,12 +59,52 @@ export function filtrarListaOpcoes(detalhe, termo) {
   return visiveis;
 }
 
-export function ligarBuscaFiltros(caixa) {
+export function ligarBuscaFiltros(caixa, obterCatalogoLeg = () => null) {
+  const adicionarLeg = (detalhe, id, rotulo) => {
+    const lista = detalhe.querySelector("[data-leg-lista]");
+    if (!lista) return;
+    const existente = lista.querySelector(`input[name="legislacao"][value="${CSS.escape(id)}"]`);
+    if (existente) { existente.checked = true; return; }
+    lista.insertAdjacentHTML("afterbegin", `<li data-rotulo="${esc(rotulo)}"><label><input type="checkbox" name="legislacao" value="${esc(id)}" checked><span>${esc(rotulo)}</span></label></li>`);
+  };
   caixa.addEventListener("input", (e) => {
+    const legInput = e.target.closest("[data-leg-busca]");
+    if (legInput) {
+      const box = legInput.closest(".leg-filtro-caixa")?.querySelector("[data-leg-sugestoes]");
+      if (!box) return;
+      const sugs = sugerirLegislacao(legInput.value, obterCatalogoLeg(), 6);
+      if (!sugs.length) { box.hidden = true; box.replaceChildren(); return; }
+      box.innerHTML = sugs.map((s) => `<button type="button" class="leg-sug-item" data-leg-escolher="${esc(s.id)}" data-leg-rotulo="${esc(s.rotulo)}"><span>${esc(s.rotulo)}</span>${s.n != null ? `<small>${num(s.n)}</small>` : ""}</button>`).join("");
+      box.hidden = false;
+      return;
+    }
     const campo = e.target.closest("[data-filtro-busca]");
     if (!campo) return;
     const detalhe = campo.closest("details");
     if (detalhe) filtrarListaOpcoes(detalhe, campo.value);
+  });
+  caixa.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-leg-escolher]");
+    if (!b) return;
+    const detalhe = b.closest("details");
+    adicionarLeg(detalhe, b.dataset.legEscolher, b.dataset.legRotulo);
+    const input = detalhe.querySelector("[data-leg-busca]");
+    const box = detalhe.querySelector("[data-leg-sugestoes]");
+    if (input) input.value = "";
+    if (box) { box.hidden = true; box.replaceChildren(); }
+  });
+  caixa.addEventListener("keydown", (e) => {
+    const legInput = e.target.closest("[data-leg-busca]");
+    if (!legInput || e.key !== "Enter") return;
+    const { refs } = interpretarConsultaLegislacao(legInput.value);
+    const primeiro = refs[0] ?? sugerirLegislacao(legInput.value, obterCatalogoLeg(), 1)[0];
+    if (!primeiro) return;
+    e.preventDefault();
+    const detalhe = legInput.closest("details");
+    adicionarLeg(detalhe, primeiro.id, primeiro.rotulo);
+    legInput.value = "";
+    const box = detalhe.querySelector("[data-leg-sugestoes]");
+    if (box) { box.hidden = true; box.replaceChildren(); }
   });
 }
 

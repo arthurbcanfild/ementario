@@ -155,3 +155,48 @@ test("dicionário legislativo: cobre principais diplomas com links oficiais e au
   assert.ok(s2.some((x) => x.id === "L14133") && s2.some((x) => x.id === "L8666"));
   assert.ok(DIPLOMAS.length >= 40);
 });
+
+test("interface legislativa: filtro com contagem, autocomplete e catálogo por legislação", async () => {
+  const { htmlFiltros, nomeDe } = await import("../site/filtros.js");
+  const { sugerir } = await import("../site/sugestoes.js");
+  const { filtrarCatalogoLegislacao, htmlListaDiplomas, htmlDetalheArtigo, htmlEvolucaoAnual } = await import("../site/legislacao-catalogo.js");
+
+  assert.equal(nomeDe("legislacao", "CPP:226"), "Art. 226 do CPP");
+  const hFiltro = htmlFiltros(
+    { t: [], filtros: { legislacao: ["CPP:226"] } },
+    { legislacao: { "CPP:226": 42 }, resultado: {}, materia: {}, orgao: {}, relator: {}, classe: {} },
+    [{ sigla: "STJ" }]
+  );
+  assert.match(hFiltro, /name="legislacao" value="CPP:226" checked/);
+  assert.match(hFiltro, /Art\. 226 do CPP/);
+  assert.match(hFiltro, /<small>42<\/small>/);
+
+  const sug = sugerir("CPP 226", [], { diplomas: [{ codigo: "CPP", n: 100, artigos: [{ id: "CPP:226", n: 42 }] }] });
+  assert.equal(sug.legislacao?.[0]?.id, "CPP:226");
+  assert.equal(sug.legislacao?.[0]?.n, 42);
+
+  const cat = {
+    diplomas: [
+      {
+        codigo: "CPP", sigla: "CPP", nome: "Código de Processo Penal", lei: "Decreto-Lei nº 3.689/1941",
+        url: "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm",
+        redacao: "Redação compilada vigente.",
+        n: 100, tribunais: { STJ: 60, TJSC: 40 }, anos: { "2024": 40, "2025": 60 },
+        artigos: [
+          { id: "CPP:226", rotulo: "Art. 226 do CPP", n: 42, tribunais: { STJ: 22, TJSC: 20 }, anos: { "2024": 18, "2025": 24 }, co: [{ id: "CPP:386", rotulo: "Art. 386 do CPP", n: 12 }] },
+        ],
+      },
+    ],
+  };
+  assert.equal(filtrarCatalogoLegislacao(cat, "226").length, 1);
+  assert.equal(filtrarCatalogoLegislacao(cat, "inexistente").length, 0);
+  const arvore = htmlListaDiplomas(cat.diplomas);
+  assert.match(arvore, /Código de Processo Penal/);
+  assert.match(arvore, /data-leg-ref="CPP:226"/);
+  const det = htmlDetalheArtigo(cat.diplomas[0].artigos[0], cat.diplomas[0], { tribunal: "STJ" });
+  assert.match(det, /Texto oficial \(Planalto\)/);
+  assert.match(det, /Art\. 386 do CPP/);
+  assert.match(det, /leg=CPP%3A226&leg=CPP%3A386/);
+  assert.match(htmlEvolucaoAnual({ "2024": 18, "2025": 24 }), /2025/);
+});
+
