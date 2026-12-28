@@ -61,7 +61,38 @@ export const comInicio = (html, temas, cobertura) => trocar(html, '<section id="
 export const mapaDoSite = (paginas) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map(([f, dia]) => `<url><loc>${esc(endereco(f))}</loc>${/^\d{4}-\d{2}-\d{2}$/.test(dia ?? "") ? `<lastmod>${dia}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
 const provaDoGoogle = (html) => (CONFIG.google ? html.replace("</head>", () => `<meta name="google-site-verification" content="${esc(CONFIG.google)}">\n</head>`) : html);
 
-export function montarEnunciados(cjf, outras) {
+// O índice de fóruns é editorial: assuntos e referências, não reprodução da redação nem precedente.
+export function montarForuns(foruns) {
+  const itens = [], fontes = [], ids = new Set();
+  for (const c of foruns?.colecoes ?? []) {
+    fontes.push({ codigo: c.codigo, origem: c.origem, serie: c.serie, fonte: c.fonte, edicao: c.edicao, consultado: c.consultado });
+    for (const x of c.itens ?? []) {
+      const id = `${c.codigo}-${x.numero}`;
+      if (ids.has(id) || !Number.isInteger(x.numero) || x.numero < 1 || !Array.isArray(x.assuntos) || (!x.assuntos.length && !x.situacao)) throw Error(`Enunciado inválido: ${id}`);
+      ids.add(id);
+      itens.push({ id, origem: c.origem, colecao: c.codigo, serie: c.serie, numero: String(x.numero),
+        titulo: `Enunciado ${x.numero} do ${c.origem}${c.origem === "FONAJE" ? " · " + c.serie : ""}`,
+        assuntos: x.assuntos, texto: x.resumo ?? "", editorial: true,
+        situacao: x.situacao ?? "", cancelada: Boolean(x.situacao), nota: x.nota ?? "", conferir: x.conferir ?? "",
+        link: x.link ?? c.fonte, edicao: c.edicao, consultado: c.consultado, temas: x.temas ?? [] });
+    }
+  }
+  return { itens, fontes };
+}
+
+export function montarOrientacoesForuns(foruns) {
+  const porTema = Object.create(null);
+  for (const x of montarForuns(foruns).itens) {
+    if (x.cancelada || !x.texto || !x.temas.length) continue;
+    for (const slug of new Set(x.temas)) {
+      (porTema[slug] ??= []).push({ nome: x.titulo, texto: x.texto, link: x.link, editorial: true, origem: x.origem,
+        consultado: x.consultado, colecao: x.colecao, numero: x.numero, edicao: x.edicao });
+    }
+  }
+  return porTema;
+}
+
+export function montarEnunciados(cjf, outras, foruns = null) {
   const itens = [];
   for (const [id, x] of Object.entries(cjf?.itens ?? {})) {
     if (!x?.texto) continue;
@@ -91,7 +122,8 @@ export function montarEnunciados(cjf, outras) {
       });
     }
   }
-  return { atualizado: [cjf?.atualizado, ...Object.values(outras ?? {}).map((o) => o?.atualizado)].filter(Boolean).sort().at(-1) ?? "", itens };
+  const novos = montarForuns(foruns);
+  return { atualizado: [cjf?.atualizado, ...Object.values(outras ?? {}).map((o) => o?.atualizado)].filter(Boolean).sort().at(-1) ?? "", fontesForuns: novos.fontes, itens: itens.concat(novos.itens) };
 }
 
 export function publicarPaginas(pasta = "dados/pronto") {
@@ -112,7 +144,9 @@ export function publicarPaginas(pasta = "dados/pronto") {
   for (const f of ["pasta.html", "tema.html"]) gravar(f, comCartao(ler(f), f, { indexavel: false }));
   const cjf = JSON.parse(fs.readFileSync(new URL("../coleta/enunciados_cjf.json", import.meta.url), "utf8"));
   const outras = JSON.parse(fs.readFileSync(new URL("../coleta/orientacoes.json", import.meta.url), "utf8"));
-  gravar("enunciados.json", JSON.stringify(montarEnunciados(cjf, outras)));
+  const foruns = JSON.parse(fs.readFileSync(new URL("../coleta/enunciados_foruns.json", import.meta.url), "utf8"));
+  gravar("enunciados.json", JSON.stringify(montarEnunciados(cjf, outras, foruns)));
+  gravar("orientacoes-foruns.json", JSON.stringify(montarOrientacoesForuns(foruns)));
   gravar("sitemap.xml", mapaDoSite([...PAGINAS_PUBLICAS.map(f => [f]), ...mapa]));
   // a hospedagem mostra esta página em qualquer endereço que não existe: os links precisam partir da raiz do site
   gravar("404.html", ler("404.html").replace("<head>", `<head>\n<base href="${new URL(CONFIG.endereco).pathname}">`));
