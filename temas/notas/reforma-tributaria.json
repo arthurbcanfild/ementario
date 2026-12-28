@@ -1,0 +1,37 @@
+{
+ "feito": "2026-12-28",
+ "notas": {
+  "STF-sjur582289": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STF afastou a exclusão automática de pessoas com deficiência leve ou autismo nível 1 da redução de IBS e CBS na compra de automóvel. Manteve outros critérios legais e a diferença nos intervalos de renovação do benefício. O direito depende dos requisitos legítimos aplicáveis ao caso.",
+   "trecho": "A declaração de inconstitucionalidade das expressões restritivas não implica o reconhecimento automático do direito à fruição do benefício tributário"
+  },
+  "TJSC-321765909120362596989727689394": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O TJSC negou a liminar de creditamento de ICMS sobre insumos de laticínios: faltou prova suficiente da essencialidade, que exigia perícia, e a futura extinção do imposto em 2033 não demonstrou urgência por si só.",
+   "trecho": "RISCO DECORRENTE DA FUTURA EXTINÇÃO DO ICMS SOMENTE EM 2033"
+  }
+ },
+ "resumo": {
+  "frase": "A nova tributação do consumo está em transição. Os julgados encontrados resolvem questões pontuais sobre benefícios e tributos anteriores; ainda não permitem uma conclusão geral sobre a aplicação de todas as novas regras.",
+  "conclusivo": false,
+  "pontos": [
+   {
+    "titulo": "Benefício na compra de automóvel",
+    "texto": "O STF considerou inválida a exclusão prévia de pessoas com deficiência leve e de pessoas autistas de nível 1 baseada apenas nessa classificação. A redução das alíquotas não é automática: os demais requisitos legítimos continuam sujeitos à análise do caso. [STF-sjur582289]"
+   },
+   {
+    "titulo": "Condições e renovação do benefício",
+    "texto": "No mesmo julgamento, foram preservados os critérios objetivos que o STF considerou constitucionais. O tribunal também admitiu intervalos distintos para renovar o benefício de taxistas e de pessoas com deficiência ou autistas, devido às características do uso profissional do veículo. [STF-sjur582289]"
+   },
+   {
+    "titulo": "Créditos de ICMS durante a transição",
+    "texto": "O TJSC não concedeu tutela provisória sobre créditos de ICMS relativos a insumos de uma indústria de laticínios. A essencialidade dos produtos precisava ser esclarecida por prova técnica, e a extinção do ICMS somente em 2033 não bastou para demonstrar urgência. A decisão não resolveu definitivamente o direito aos créditos. [TJSC-321765909120362596989727689394]"
+   }
+  ],
+  "favor": [],
+  "contra": []
+ }
+}
