@@ -1,7 +1,7 @@
 // Normalização e busca instantânea de súmulas, temas repetitivos, OJs e enunciados.
 import { semAcento } from "./texto.js";
 
-export const ORIGENS = Object.freeze(["STF", "STJ", "TST", "CJF", "Outras"]);
+export const ORIGENS = Object.freeze(["STF", "STJ", "TST", "CJF", "FONAJE", "FONAJEF", "FONAVID", "Outras"]);
 export const TIPOS = Object.freeze({
   sumula: "Súmulas",
   tema: "Temas e repetitivos",
@@ -38,6 +38,14 @@ function itemBase(x) {
     origem: x.origem,
     tipo: x.tipo,
     subtipo: x.subtipo ?? "",
+    colecao: x.colecao ?? "",
+    serie: x.serie ?? "",
+    assuntos: Array.isArray(x.assuntos) ? x.assuntos : [],
+    editorial: Boolean(x.editorial),
+    nota: x.nota ?? "",
+    conferir: x.conferir ?? "",
+    edicao: x.edicao ?? "",
+    consultado: x.consultado ?? "",
     numero: x.numero != null ? String(x.numero) : "",
     titulo,
     texto: texto || questao,
@@ -48,7 +56,7 @@ function itemBase(x) {
     julgado: String(x.julgado ?? "").trim(),
     leis,
     link: String(x.link ?? "").trim(),
-    busca: norm(`${x.origem} ${titulo} ${texto} ${questao} ${leis} ${x.subtipo ?? ""}`),
+    busca: norm(`${x.origem} ${titulo} ${texto} ${questao} ${leis} ${x.subtipo ?? ""} ${x.serie ?? ""} ${(x.assuntos ?? []).join(" ")}`),
     tituloNorm: norm(`${titulo} ${x.origem}`),
   };
 }
@@ -152,6 +160,14 @@ export function montarCatalogo({ stj = null, stf = null, tst = null, enunciados 
         origem: x.origem,
         tipo: "enunciado",
         subtipo: x.jornada ?? "",
+        colecao: x.colecao,
+        serie: x.serie,
+        assuntos: x.assuntos,
+        editorial: x.editorial,
+        nota: x.nota,
+        conferir: x.conferir,
+        edicao: x.edicao,
+        consultado: x.consultado,
         numero: x.numero,
         titulo: x.titulo,
         texto: x.texto,
@@ -167,11 +183,21 @@ export function montarCatalogo({ stj = null, stf = null, tst = null, enunciados 
 }
 
 const ORDEM_TIPO = { sumula: 0, tema: 1, oj: 2, enunciado: 3 };
-const ORDEM_ORIGEM = { STF: 0, STJ: 1, TST: 2, CJF: 3, Outras: 4 };
+const ORDEM_ORIGEM = { STF: 0, STJ: 1, TST: 2, CJF: 3, FONAJE: 4, FONAJEF: 5, FONAVID: 6, Outras: 7 };
 
 export function interpretarConsultaSumula(texto) {
   const q = norm(texto);
   if (!q) return { q: "", palavras: [], numero: "", tipoHint: "", origemHint: "" };
+  const forum = /\b(fonaje|fonajef|fonavid)\b/.exec(q);
+  if (forum) {
+    const categoria = /\b(civ(?:el|eis|il)|criminal|criminais|fazenda(?: publica)?)\b/.exec(q);
+    const apenasNumero = q.replace(forum[0], "").replace(categoria?.[0] ?? "", "")
+      .replace(/\b(?:enunciado|do|da|numero)\b/g, "").replace(/\bn[ºo.]\s*/g, "").trim();
+    if (/^\d{1,5}$/.test(apenasNumero)) {
+      const colecaoHint = categoria?.[0].startsWith("civ") ? "fonaje-civel" : categoria?.[0].startsWith("crim") ? "fonaje-criminal" : categoria?.[0].startsWith("fazenda") ? "fonaje-fazenda" : "";
+      return { q, palavras: [], numero: String(Number(apenasNumero)), tipoHint: "enunciado", origemHint: forum[0].toUpperCase(), colecaoHint };
+    }
+  }
   const mNum = /^(?:(sumula vinculante|sv|sumula|tema repetitivo|tema|oj|orientacao jurisprudencial|enunciado|iac|adi)\s*(?:n\.?\s*)?)?(\d{1,5})(?:\s*(?:d[oa]\s*)?(stf|stj|tst|cjf))?$/i.exec(q);
   const palavras = q.split(/\s+/).filter((p) => p.length > 1 || /^\d+$/.test(p));
   if (!mNum) return { q, palavras, numero: "", tipoHint: "", origemHint: "" };
@@ -181,7 +207,7 @@ export function interpretarConsultaSumula(texto) {
   return { q, palavras, numero: mNum[2], tipoHint, origemHint };
 }
 
-export function filtrarCatalogo(itens, { texto = "", origem = "", tipo = "", incluirCanceladas = false } = {}) {
+export function filtrarCatalogo(itens, { texto = "", origem = "", tipo = "", colecao = "", incluirCanceladas = false } = {}) {
   const info = interpretarConsultaSumula(texto);
   const buscaExataNumero = Boolean(info.numero);
 
@@ -189,6 +215,9 @@ export function filtrarCatalogo(itens, { texto = "", origem = "", tipo = "", inc
   for (const item of itens) {
     if (origem && item.origem !== origem) continue;
     if (tipo && item.tipo !== tipo) continue;
+    if (colecao && item.colecao !== colecao) continue;
+    if (buscaExataNumero && info.origemHint && ["FONAJE", "FONAJEF", "FONAVID"].includes(info.origemHint) &&
+      (item.origem !== info.origemHint || item.numero !== info.numero || (info.colecaoHint && item.colecao !== info.colecaoHint))) continue;
     if (item.cancelada && !incluirCanceladas && !(buscaExataNumero && item.numero === info.numero)) continue;
 
     let pontos = 0;
@@ -261,7 +290,7 @@ export function consultaParaAcordaos(item) {
   else if (item.tipo === "sumula") q = `Súmula ${item.numero} ${item.origem}`;
   else if (item.tipo === "tema") q = item.subtipo === "IAC" ? `IAC ${item.numero} ${item.origem}` : item.subtipo === "ADI" ? `ADI ${item.numero} STF` : `Tema ${item.numero} ${item.origem}`;
   else if (item.tipo === "oj") q = `OJ ${item.numero} TST`;
-  else q = `Enunciado ${item.numero} ${item.origem === "CJF" ? "CJF" : ""}`.trim();
+  else q = `Enunciado ${item.numero} ${["CJF", "FONAJE", "FONAJEF", "FONAVID"].includes(item.origem) ? item.origem : ""}`.trim();
   p.set("q", q);
   if (item.origem === "TST") p.append("t", "TST");
   return `./?${p}`;

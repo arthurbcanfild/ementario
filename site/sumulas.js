@@ -7,40 +7,45 @@ import "./guardados.js";
 
 const $ = (id) => document.getElementById(id);
 const PAGINA = 25;
-const ROTULO_ORIGEM = { "": "Todas", STF: "STF", STJ: "STJ", TST: "TST", CJF: "CJF", Outras: "CNJ / Outras" };
+const ROTULO_ORIGEM = { "": "Todas", STF: "STF", STJ: "STJ", TST: "TST", CJF: "CJF", FONAJE: "FONAJE", FONAJEF: "FONAJEF", FONAVID: "FONAVID", Outras: "CNJ / Outras" };
 
 const params = new URLSearchParams(globalThis.location?.search);
 const est = {
   texto: params.get("q") ?? "",
   origem: ORIGENS.includes(params.get("origem")) ? params.get("origem") : "",
   tipo: Object.hasOwn(TIPOS, params.get("tipo") ?? "") ? params.get("tipo") : "",
+  colecao: params.get("colecao") ?? "",
   incluirCanceladas: params.get("canceladas") === "1",
 };
 
-let itens = [], mostrados = PAGINA, visiveis = [], datas = {}, faltaram = [], relogio;
+let itens = [], mostrados = PAGINA, visiveis = [], datas = {}, fontesForuns = [], faltaram = [], relogio;
 const recado = (t) => { $("recado").textContent = t; $("recado").hidden = false; clearTimeout(relogio); relogio = setTimeout(() => ($("recado").hidden = true), 3500); };
 
 function cartao(x, idx) {
   const linkSeguro = /^https?:\/\//i.test(x.link) ? x.link : "";
   const badges = [
     `<span class="sigla">${esc(x.origem === "Outras" ? "CNJ / Outras" : x.origem)}</span>`,
-    x.cancelada ? `<span class="selo-sumula selo-cancelada">Cancelada</span>` : "",
+    x.cancelada ? `<span class="selo-sumula selo-cancelada">${esc(x.situacao || "Cancelada")}</span>` : "",
+    x.tipo === "enunciado" ? `<span class="selo-sumula">Não vinculante</span>` : "",
     !x.cancelada && x.semTese ? `<span class="selo-sumula selo-pendente">Ainda sem tese</span>` : "",
     x.julgado ? `<small>${esc(dataBr(x.julgado))}</small>` : "",
   ].filter(Boolean).join("");
   const textoHtml = destacarTexto(x.texto, est.texto);
   const questaoHtml = x.questao ? `<details class="sumula-questao"><summary>Questão submetida a julgamento</summary><p>${destacarTexto(x.questao, est.texto)}</p></details>` : "";
-  const notaSituacao = x.situacao && !/^cancelad/i.test(x.situacao) ? `<p class="nota">Situação: ${esc(x.situacao)}</p>` : "";
+  const notaSituacao = x.situacao && !x.cancelada ? `<p class="nota">Situação: ${esc(x.situacao)}</p>` : "";
   const notaLeis = x.leis ? `<p class="nota">${esc(x.leis)}</p>` : "";
+  const assuntosHtml = x.editorial && x.assuntos.length ? `<p class="nota">Assuntos: ${destacarTexto(x.assuntos.join(" · "), est.texto)}</p>` : "";
+  const notaEditorial = x.editorial && x.texto ? `<p><b>Síntese editorial:</b> ${textoHtml}</p>` : "";
+  const aviso = x.nota ? `<p class="nota">${esc(x.nota)}${/^https:\/\//i.test(x.conferir) ? ` <a href="${esc(x.conferir)}" target="_blank" rel="noopener">Conferir referência</a>` : ""}</p>` : "";
   return `<li class="sumula-item${x.cancelada ? " sumula-cancelada" : ""}">
     <div class="sumula-cabeca">${badges}</div>
     <h2>${destacarTexto(x.titulo, est.texto)}</h2>
-    <p class="sumula-texto">${textoHtml}</p>
+    ${x.editorial ? assuntosHtml + notaEditorial + aviso : `<p class="sumula-texto">${textoHtml}</p>`}
     ${questaoHtml}${notaSituacao}${notaLeis}
     <div class="sumula-acoes">
-      <button type="button" class="botao leve" data-copiar="${idx}">Copiar texto</button>
-      <a class="botao leve" href="${esc(consultaParaAcordaos(x))}">Pesquisar acórdãos</a>
-      ${linkSeguro ? `<a class="botao texto" href="${esc(linkSeguro)}" target="_blank" rel="noopener">Fonte oficial</a>` : ""}
+      <button type="button" class="botao leve" data-copiar="${idx}">${x.editorial ? "Copiar referência" : "Copiar texto"}</button>
+      <a class="botao leve" href="${esc(consultaParaAcordaos(x))}">${x.editorial ? "Pesquisar menções" : "Pesquisar acórdãos"}</a>
+      ${linkSeguro ? `<a class="botao texto" href="${esc(linkSeguro)}" target="_blank" rel="noopener">${x.editorial ? "Ler na fonte" : "Fonte oficial"}</a>` : ""}
     </div>
   </li>`;
 }
@@ -50,17 +55,23 @@ function desenhar() {
   if (est.texto.trim()) u.set("q", est.texto.trim());
   if (est.origem) u.set("origem", est.origem);
   if (est.tipo) u.set("tipo", est.tipo);
+  if (est.colecao) u.set("colecao", est.colecao);
   if (est.incluirCanceladas) u.set("canceladas", "1");
   history.replaceState(null, "", u.size ? `?${u}` : location.pathname);
 
-  const semOrigem = filtrarCatalogo(itens, { ...est, origem: "" });
-  visiveis = est.origem ? semOrigem.filter((x) => x.origem === est.origem) : semOrigem;
+  const semOrigem = filtrarCatalogo(itens, { ...est, origem: "", colecao: "" });
   const conta = (o) => (o ? semOrigem.filter((x) => x.origem === o).length : semOrigem.length);
-
   $("origem").innerHTML = ["", ...ORIGENS]
-    .filter((o) => !o || itens.some((x) => x.origem === o))
-    .map((o) => `<button type="button" data-origem="${esc(o)}" aria-pressed="${o === est.origem}">${esc(ROTULO_ORIGEM[o])} <small>${num(conta(o))}</small></button>`)
+    .filter((o) => !o || o === est.origem || itens.some((x) => x.origem === o))
+    .map((o) => `<option value="${esc(o)}">${esc(o ? ROTULO_ORIGEM[o] : "Todas as origens")} (${num(conta(o))})</option>`)
     .join("");
+  $("origem").value = est.origem;
+  const series = fontesForuns.filter(c => c.origem === est.origem);
+  $("caixaColecao").hidden = series.length <= 1;
+  $("colecao").innerHTML = '<option value="">Todas as áreas</option>' + series.map(c => `<option value="${esc(c.codigo)}">${esc(c.serie)}</option>`).join("");
+  $("colecao").value = est.colecao;
+  visiveis = filtrarCatalogo(itens, est);
+  $("avisoForuns").hidden = !(est.tipo === "enunciado" || fontesForuns.some(c => c.origem === est.origem) || visiveis.slice(0, mostrados).some(x => x.editorial));
 
   $("quantos").textContent = visiveis.length
     ? `${num(visiveis.length)} ${visiveis.length === 1 ? "verbete encontrado" : "verbetes encontrados"}${est.texto.trim() ? ` para “${est.texto.trim()}”` : ""}.`
@@ -68,7 +79,7 @@ function desenhar() {
 
   $("lista").innerHTML = visiveis.length
     ? visiveis.slice(0, mostrados).map(cartao).join("")
-    : `<li class="vazio"><p>Tente menos palavras, busque pelo número (ex.: <b>385</b>) ou marque <b>Incluir canceladas</b>.</p></li>`;
+    : `<li class="vazio"><p>Tente menos palavras, busque pelo número (ex.: <b>385</b>) ou marque <b>Incluir históricos</b>.</p></li>`;
   $("mais").hidden = visiveis.length <= mostrados;
 }
 
@@ -84,9 +95,11 @@ if (typeof document !== "undefined") {
   const stj = rStj.status === "fulfilled" ? rStj.value : (faltaram.push("STJ"), null);
   const stf = rStf.status === "fulfilled" ? rStf.value : (faltaram.push("STF"), null);
   const tst = rTst.status === "fulfilled" ? rTst.value : (faltaram.push("TST"), null);
-  const enunciados = rEnu.status === "fulfilled" ? rEnu.value : (faltaram.push("CJF/CNJ"), null);
+  const enunciados = rEnu.status === "fulfilled" ? rEnu.value : (faltaram.push("Enunciados"), null);
 
   itens = montarCatalogo({ stj, stf, tst, enunciados });
+  fontesForuns = enunciados?.fontesForuns ?? [];
+  if (!fontesForuns.some(c => c.codigo === est.colecao && c.origem === est.origem)) est.colecao = "";
   datas = { STJ: stj?.atualizado, STF: stf?.atualizado, TST: tst?.atualizado, Enunciados: enunciados?.atualizado };
 
   if (!itens.length) {
@@ -96,25 +109,22 @@ if (typeof document !== "undefined") {
     $("f").value = est.texto;
     $("tipo").value = est.tipo;
     $("canceladas").checked = est.incluirCanceladas;
-    $("filtro").hidden = $("origem").hidden = $("quantos").hidden = false;
+    $("filtro").hidden = $("quantos").hidden = false;
 
     const mudou = () => { mostrados = PAGINA; desenhar(); };
     let espera;
     $("f").addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(() => { est.texto = $("f").value; mudou(); }, 100); });
     $("tipo").addEventListener("change", () => { est.tipo = $("tipo").value; mudou(); });
     $("canceladas").addEventListener("change", () => { est.incluirCanceladas = $("canceladas").checked; mudou(); });
-    $("origem").addEventListener("click", (e) => {
-      const b = e.target.closest("button[data-origem]"); if (!b) return;
-      est.origem = b.dataset.origem; mudou();
-      $("origem").querySelector(`[data-origem="${est.origem}"]`)?.focus({ preventScroll: true });
-    });
+    $("origem").addEventListener("change", () => { est.origem = $("origem").value; est.colecao = ""; mudou(); });
+    $("colecao").addEventListener("change", () => { est.colecao = $("colecao").value; mudou(); });
     $("mais").addEventListener("click", () => { mostrados += PAGINA; desenhar(); });
     $("filtro").addEventListener("submit", (e) => { e.preventDefault(); est.texto = $("f").value; mudou(); $("f").blur(); });
     $("lista").addEventListener("click", async (e) => {
       const b = e.target.closest("button[data-copiar]"); if (!b) return;
       const item = visiveis[Number(b.dataset.copiar)]; if (!item) return;
-      const textoCopia = `${item.titulo}${item.cancelada ? " (Cancelada)" : ""}: ${item.texto}${item.link ? `\nFonte: ${item.link}` : ""}`;
-      try { await navigator.clipboard.writeText(textoCopia); recado("Texto copiado."); }
+      const textoCopia = `${item.titulo}${item.cancelada ? ` (${item.situacao || "Cancelada"})` : ""}${item.editorial ? "" : ": " + item.texto}${item.link ? `\nFonte: ${item.link}` : ""}`;
+      try { await navigator.clipboard.writeText(textoCopia); recado(item.editorial ? "Referência copiada." : "Texto copiado."); }
       catch { recado("Seu navegador não deixou copiar."); }
     });
     document.addEventListener("keydown", (e) => {
@@ -125,6 +135,9 @@ if (typeof document !== "undefined") {
     const fontesOk = Object.entries(datas).filter(([, d]) => d).map(([k, d]) => `${k} (${dataBr(d)})`).join(", ");
     $("avisos").hidden = false;
     $("avisos").innerHTML = `${faltaram.length ? `<div class="aviso"><p>Não foi possível carregar agora: ${esc(faltaram.join(", "))}.</p></div>` : ""}<p class="nota">Fontes oficiais carregadas: ${esc(fontesOk)}. Confira sempre a redação vigente no site oficial antes de citar em peça.</p>`;
+    if (fontesForuns.length) {
+      $("avisos").insertAdjacentHTML("beforeend", `<details class="dobra"><summary>Fontes e edições dos fóruns</summary><p class="nota">As novas coleções indexam assuntos e referências e, quando disponíveis, sínteses editoriais. Não são transcrições; a busca não abrange a redação integral.</p><ul class="oficiais">${fontesForuns.map(c => `<li><a href="${esc(c.fonte)}" target="_blank" rel="noopener">${esc(c.origem)} · ${esc(c.serie)}</a><div>${esc(c.edicao)} · consulta em ${esc(dataBr(c.consultado))}</div></li>`).join("")}</ul></details>`);
+    }
     desenhar();
   }
 }

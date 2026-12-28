@@ -49,7 +49,11 @@ test("SEO: publicação rápida gera todas as páginas, sitemap e canônicas coe
     assert.ok(urls.includes(CONFIG.endereco+"calculos.html"));
     assert.ok(urls.includes(CONFIG.endereco+"sumulas.html"));
     const enu = JSON.parse(ler("enunciados.json"));
-    assert.ok(Array.isArray(enu.itens) && enu.itens.length > 150);
+    assert.ok(Array.isArray(enu.itens) && enu.itens.length > 780);
+    assert.equal(enu.fontesForuns.length,5);
+    const orientacoes = JSON.parse(ler("orientacoes-foruns.json"));
+    assert.ok(orientacoes["medidas-protetivas"].some(x=>x.numero==="79" && x.origem==="FONAVID"));
+    assert.deepEqual(JSON.parse(ler("dados/entendimentos/guarda-exemplo.json")),tema);
     const titulos=new Set(), descricoes=new Set();
     for (const url of urls) {
       const f=url.slice(CONFIG.endereco.length)||"index.html", h=ler(f);

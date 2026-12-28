@@ -1365,3 +1365,15 @@ details.leg-secao > summary { cursor: pointer; color: var(--caneta); font-weight
 #leiSugestoes [role="option"]:hover, #leiSugestoes [aria-selected="true"] { background: var(--mesa); color: var(--caneta); }
 #leiSugestoes small { color: var(--suave); font-size: .875rem; }
 #leiSemSugestoes { padding: .65rem .75rem; margin: 0; }
+
+/* Catálogo de entendimentos: filtros compactos, sem uma faixa de chips por origem. */
+.catalogo-enunciados .lista-sumulas > .sumula-item { padding: var(--espaco-4); }
+.catalogo-enunciados .opcoes-temas { gap: .4rem 1.2rem; }
+.catalogo-enunciados #avisoForuns { margin: 0 0 .65rem; }
+@media (max-width: 620px) {
+  .catalogo-enunciados .opcoes-temas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .65rem; align-items: end; }
+  .catalogo-enunciados .do-estado { display: grid; gap: .2rem; min-width: 0; }
+  .catalogo-enunciados .do-estado[hidden] { display: none; }
+  .catalogo-enunciados .do-estado select { width: 100%; min-width: 0; }
+  .catalogo-enunciados .so-diferem { min-height: 2.75rem; align-items: center; }
+}

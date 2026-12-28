@@ -155,11 +155,29 @@ function desenharOficial() {
 }
 
 // O que não é decisão de tribunal fica à parte e dobrado: ajuda a argumentar, mas não obriga o juiz.
+async function carregarOrientacoesForuns() {
+  try {
+    const r = await fetch("orientacoes-foruns.json");
+    if (!r.ok) return;
+    const indice = await r.json();
+    const extras = Object.hasOwn(indice, T.slug) ? indice[T.slug] : [];
+    if (!extras?.length) return;
+    const existentes = T.orientacoes ?? [];
+    const nomes = new Set(existentes.map(x => x.nome));
+    T.orientacoes = existentes.concat(extras.filter(x => !nomes.has(x.nome)));
+    T.fontesForuns = [...new Map(extras.map(x => [x.origem, x.consultado]))];
+    desenharOrientacoes();
+  } catch { /* uma lista complementar indisponível não interrompe a página */ }
+}
 function desenharOrientacoes() {
   const l = T.orientacoes ?? []; $("orientacoes").hidden = !l.length; if (!l.length) return;
-  $("orientacoes").innerHTML = `<h2>Outras orientações</h2><p class="nota"><b>Não são decisões de tribunal.</b> São orientações de órgãos públicos e de encontros de juristas (${T.orientacoesDe.map(([n]) => esc(n)).join(", ").replace(/, ([^,]*)$/, " e $1")}). Ajudam a argumentar, mas o juiz não é obrigado a seguir. Alguns são antigos: confira se a lei citada mudou.</p>
-    <details class="dobra"><summary>${l.length === 1 ? "Ver a orientação" : `Ver as ${l.length} orientações`}</summary><ul class="oficiais">${l.map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a><div>${esc(x.texto)}</div></li>`).join("")}</ul></details>
-    <p class="nota">${T.orientacoesDe.length > 1 ? "Fontes" : "Fonte"}: ${T.orientacoesDe.map(([n, d]) => `${esc(n)}, lista de ${dataBr(d)}`).join("; ")}.</p>`;
+  const aberto = $("orientacoes").querySelector("details")?.open ?? false;
+  const listas = T.orientacoesDe ?? [], foruns = T.fontesForuns ?? [];
+  const nomes = [...new Set([...listas, ...foruns].map(([n]) => n))];
+  $("orientacoes").innerHTML = `<h2>Outras orientações</h2><p class="nota"><b>Não são decisões de tribunal.</b> São orientações de órgãos públicos e de encontros de juristas (${nomes.map(n => esc(n)).join(", ").replace(/, ([^,]*)$/, " e $1")}). Ajudam a argumentar, mas o juiz não é obrigado a seguir. Alguns são antigos: confira se a lei citada mudou.</p>
+    <details class="dobra"${aberto ? " open" : ""}><summary>${l.length === 1 ? "Ver a orientação" : `Ver as ${l.length} orientações`}</summary><ul class="oficiais">${l.map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a><div>${x.editorial ? "<b>Síntese editorial:</b> " : ""}${esc(x.texto)}</div></li>`).join("")}</ul></details>
+    <p><a href="sumulas.html?tipo=enunciado">Pesquisar outros enunciados</a></p>
+    <p class="nota">${nomes.length > 1 ? "Fontes" : "Fonte"}: ${[...listas.map(([n, d]) => `${esc(n)}, lista de ${dataBr(d)}`), ...foruns.map(([n,d]) => `${esc(n)}, consulta em ${dataBr(d)}`)].join("; ")}.</p>`;
 }
 
 const refazer = () => { desenharNumeros(); desenharLista(); };
@@ -228,6 +246,7 @@ try {
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${doTST() ? `<p class="nota">No TST, o mesmo acórdão costuma tratar de vários assuntos. Aqui o resultado é o deste assunto, tirado do trecho da ementa que fala dele; na pesquisa, aparece o do recurso inteiro. Boa parte é agravo contra a decisão que barrou o recurso: quando ele é negado, em geral o TST não chegou a examinar o assunto.</p>` : ""}${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
   desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); ligarFerramenta(); desenharOrientacoes(); desenharLista();
   mostrarParte(!!location.hash);
+  carregarOrientacoesForuns();
   window.addEventListener("hashchange", () => mostrarParte(true));
 } catch (e) {
   if (!e.semTema) console.error(e);
