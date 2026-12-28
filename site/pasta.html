@@ -28,18 +28,24 @@
   <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculos.html">Cálculos</a><a href="pasta.html" aria-current="page"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
   <div class="capa"><div class="largura">
     <h1>Minha pasta</h1>
-    <p>Seu caderno de pesquisa, só neste aparelho.</p>
+    <p>Seus julgados salvos neste navegador.</p>
   </div></div>
 </header>
 <main class="largura">
-  <section class="painel-colecoes pasta-cabecalho" aria-label="Cadernos de pesquisa">
-    <div class="pasta-selecao"><label for="colecaoFiltro">Caderno</label><button class="ajuda-icone" type="button" data-ajuda="Organize decisões, consultas e anotações por assunto ou processo. Todas as decisões continuam disponíveis nesta pasta." aria-label="Ajuda: Cadernos">?</button><select id="colecaoFiltro" aria-label="Mostrar caderno"></select></div>
-    <div class="pasta-controles"><button class="botao" id="novaColecao" type="button">+ Novo caderno</button>
-      <details class="pasta-menu"><summary class="botao leve">Gerenciar</summary><div class="pasta-menu-opcoes">
-        <div id="gerirColecao" hidden><button id="renomearColecao" type="button">Renomear caderno</button><button id="excluirColecao" type="button">Excluir caderno</button></div>
-        <button id="exportarBackup" type="button">Exportar cópia (.json)</button>
-        <label class="importar-backup"><input type="file" id="importarBackup" accept="application/json,.json" class="so-leitor">Importar cópia</label>
-        <button id="esvaziar" type="button" class="pasta-perigo">Esvaziar pasta</button>
+  <section class="painel-colecoes pasta-cabecalho" aria-label="Opções da pasta">
+    <div class="pasta-titulo"><h2 id="total"></h2>
+      <div id="selecaoCaderno" class="pasta-selecao" hidden><label for="colecaoFiltro" class="so-leitor">Filtrar por caderno</label><select id="colecaoFiltro" aria-label="Mostrar caderno"></select><button class="ajuda-icone" type="button" data-ajuda="Cadernos agrupam decisões, consultas e anotações por assunto ou processo." aria-label="Ajuda: Cadernos">?</button></div>
+    </div>
+    <div class="pasta-controles"><button class="botao cheio" id="citacoes" type="button">Copiar citações</button>
+      <details class="pasta-menu"><summary class="botao leve" id="opcoesPasta">Mais opções</summary><div class="pasta-menu-opcoes">
+        <button id="relatorioPasta" type="button" aria-haspopup="dialog">Gerar relatório</button>
+        <div id="exportarPasta"><button id="ementas" type="button">Citações e ementas</button><button id="abnt" type="button">Copiar em ABNT</button><button id="ia" type="button">Levar para a minha IA</button></div>
+        <div class="pasta-menu-grupo"><button id="novaColecao" type="button">+ Novo caderno</button>
+          <div id="gerirColecao" hidden><button id="renomearColecao" type="button">Renomear caderno</button><button id="excluirColecao" type="button">Excluir caderno</button></div>
+        </div>
+        <div class="pasta-menu-grupo"><button id="exportarBackup" type="button">Exportar cópia (.json)</button><label class="importar-backup"><input type="file" id="importarBackup" accept="application/json,.json" class="so-leitor">Importar cópia</label>
+          <button id="esvaziar" type="button" class="pasta-perigo">Esvaziar pasta</button>
+        </div>
       </div></details>
     </div>
   </section>
@@ -47,14 +53,9 @@
     <details><summary>Objetivo e observações <button class="ajuda-icone" type="button" data-ajuda="Registre o que deseja investigar. Suas observações ficam salvas neste aparelho e entram no relatório." aria-label="Ajuda: Objetivo e observações">?</button></summary><label for="objetivoCaderno" class="so-leitor">Objetivo e observações gerais</label><textarea id="objetivoCaderno" class="campo" rows="3" maxlength="2000" placeholder="O que você precisa demonstrar ou investigar?"></textarea></details>
     <details id="detPesquisas"><summary id="totalPesquisas">Consultas registradas</summary><div id="consultasCaderno"></div></details>
   </section>
-  <div id="vazia" class="pasta-vazia" hidden><h2>Nenhuma decisão guardada</h2><p>Na pesquisa, use Guardar para montar sua pasta.</p><a class="botao cheio" href="./">Pesquisar jurisprudência</a></div>
+  <div id="vazia" class="pasta-vazia" hidden><h2>Sua pasta está vazia</h2><p>Ao encontrar uma decisão útil, clique em Guardar.</p><a class="botao cheio" href="./">Pesquisar jurisprudência</a></div>
   <div id="comparacaoBarra" class="comparacao-barra painel-ui" hidden></div>
   <div id="cheia" hidden>
-    <div class="linha-total pasta-lista-cabeca"><h2 id="total"></h2><div class="pasta-controles">
-      <span class="com-ajuda"><button class="botao cheio" id="relatorioPasta" type="button" aria-haspopup="dialog">Gerar relatório</button><button class="ajuda-icone" type="button" data-ajuda="Gere um documento com decisões, destaques, consultas e referências. Baixe em Word ou imprima como PDF." aria-label="Ajuda: Relatório">?</button></span>
-      <div class="pasta-controles" id="exportarPasta"><button class="botao" id="citacoes" type="button">Copiar citações</button>
-      <details class="pasta-menu"><summary class="botao leve">Mais opções</summary><div class="pasta-menu-opcoes"><button id="ementas" type="button">Citações e ementas</button><button id="abnt" type="button">Copiar em ABNT</button><button id="ia" type="button">Levar para a minha IA</button></div></details></div>
-    </div></div>
     <p id="vaziaColecao" class="pasta-vazia" hidden>Nenhuma decisão neste caderno. Adicione decisões pela pesquisa ou em Todas as decisões.</p>
     <ol class="lista" id="lista"></ol>
   </div>
