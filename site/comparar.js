@@ -45,11 +45,12 @@ export function quadroTribunais(T, comCitas, escolhidos = padraoDe(T.dim.tribuna
   const X = T.texto?.tribunais, inteiro = daBase.length > 1 && daBase.every((s) => siglas.includes(s)), textoDe = (s) => estados[s]?.texto ?? X?.[s];
   const diferem = outros.filter((s) => ["parte", "diferente"].includes(estados[s]?.relacao)), marcar = botoesTribunais(ordem, siglas);
   const nome = (q) => T.nomes?.[q] ?? NOMES_QUEM[q];
-  if (siglas.length < 2) return `<h2>Comparar tribunais</h2>${marcar}<p class="nota">Marque mais um tribunal para comparar.</p><div class="tribunais-lado">${siglas.map((s) => folha(s, quemComparar({ [s]: contas[s], _: contas[s] }))).join("")}</div>${dosOutros()}`;
+  const escopo = `<p class="nota escopo-comparacao">Comparação limitada aos julgados disponíveis e aos entendimentos já analisados neste tema. <a href="cobertura.html">Ver cobertura</a></p>`;
+  if (siglas.length < 2) return `<h2>Comparar tribunais</h2>${escopo}${marcar}<p class="nota">Marque mais um tribunal para comparar.</p><div class="tribunais-lado">${siglas.map((s) => folha(s, quemComparar({ [s]: contas[s], _: contas[s] }))).join("")}</div>${dosOutros()}`;
   const poucos = siglas.filter((s) => contas[s].total < MINIMO), quem = poucos.length ? [] : quemComparar(contas);
-  if (T.semComparacao && !X && siglas.join() === daBase.join()) return `<h2>${siglas.join(" e ")} lado a lado</h2>${marcar}<p>${esc(T.semComparacao)} Por isso não há comparação.</p>${dosOutros()}`;
+  if (T.semComparacao && !X && siglas.join() === daBase.join()) return `<h2>${siglas.join(" e ")} lado a lado</h2>${escopo}${marcar}<p>${esc(T.semComparacao)} Por isso não há comparação.</p>${dosOutros()}`;
   const varios = siglas.length > 2;
-  if (poucos.length && !siglas.some(textoDe) && !varios) return `<h2>${siglas.join(" e ")} lado a lado</h2>${marcar}<p>A base tem só ${poucos.map((s) => `${num(contas[s].total)} ${contas[s].total === 1 ? "acórdão" : "acórdãos"} do ${s}`).join(" e ")} neste assunto. É pouco para comparar.</p>${dosOutros()}`;
+  if (poucos.length && !siglas.some(textoDe) && !varios) return `<h2>${siglas.join(" e ")} lado a lado</h2>${escopo}${marcar}<p>A base tem só ${poucos.map((s) => `${num(contas[s].total)} ${contas[s].total === 1 ? "acórdão" : "acórdãos"} do ${s}`).join(" e ")} neste assunto. É pouco para comparar.</p>${dosOutros()}`;
   function botao(s, c) { return `<button class="ler" type="button" data-tribunal="${esc(s)}">Ver os ${num(c.total)} acórdãos do ${esc(s)}, de ${c.de} a ${c.ate}</button>`; }
   function dosOutros() { return outros.length ? `<details class="dobra outros-estados"><summary>Ver outros estados: ${outros.map(esc).join(", ")}${emQue()}</summary><div class="tribunais-linhas">${outros.map(linha).join("")}</div></details>` : ""; }
   // fechado, já diz em que o estado difere; com muitos, manda abrir, e cada linha diz o seu
@@ -78,7 +79,7 @@ export function quadroTribunais(T, comCitas, escolhidos = padraoDe(T.dim.tribuna
     return siglas.every(textoDe) ? `<p class="nota">Ainda não há texto comparando ${siglas.join(" e ")}. Abaixo, o que cada um decide.</p>` : "";
   }
   return `<h2>${varios ? "O que cada tribunal decide" : `${siglas.join(" e ")} lado a lado`}</h2>
-    ${marcar}${veredito()}
+    ${escopo}${marcar}${veredito()}
     ${varios ? `<div class="tribunais-linhas">${siglas.map(linha).join("")}</div>` : `<div class="tribunais-lado">${siglas.map((s) => folha(s, quem)).join("")}</div>`}${dosOutros()}
     <p class="nota">O percentual mostra o que aconteceu com os recursos, não qual tribunal é mais favorável${siglas.includes("STJ") ? ": o STJ recebe casos do país inteiro e, em regra, não reexamina provas" : ""}.${quem.length || varios ? " Por quem recorreu, valem só os casos em que a ementa deixa claro." : ""}</p>`;
 }
