@@ -29,11 +29,12 @@
     <form id="filtro" role="search" hidden>
       <div class="caixa">
         <svg class="lupa" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-        <input id="f" type="search" enterkeyhint="search" autocomplete="off" aria-label="Pesquisar súmula, tema, enunciado ou assunto" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" placeholder="Ex.: Súmula 385, FONAJE 60, dano moral…">
+        <input id="f" type="search" enterkeyhint="search" autocomplete="off" aria-label="Pesquisar súmula, tema, enunciado ou assunto" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" placeholder="Número, assunto ou órgão"><button type="submit" class="botao cheio">Buscar</button>
         <div id="sugestoes" class="sugestoes" role="listbox" aria-label="Sugestões" hidden></div>
       </div>
+      <div id="tiposRapidos" class="tipos-rapidos" role="group" aria-label="Tipo de verbete"></div>
+      <div id="origensRapidas" class="origens-rapidas" role="group" aria-label="Explorar por origem" hidden></div>
       <div class="opcoes-temas">
-        <label class="do-estado">Tipo <select id="tipo"></select></label>
         <label class="do-estado">Origem <select id="origem"></select></label>
         <label class="do-estado" id="caixaColecao" hidden>Área <select id="colecao"></select></label>
         <label class="so-diferem"><input type="checkbox" id="canceladas"> <span>Incluir históricos</span></label>
