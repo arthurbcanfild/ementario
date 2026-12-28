@@ -4,7 +4,7 @@ import { FALA } from "./nucleo/busca.js";
 import { GRUPOS } from "./nucleo/sinonimos.js";
 import { DIPLOMAS, sugerirLegislacao, interpretarConsultaLegislacao } from "./nucleo/legislacao.js";
 import { esc, num, paginaTema } from "./formatar.js";
-import { ranquearTemas } from "./pesquisa-inteligente.js";
+import { ranquearTemas, temasPorNome, consultaTematica, siglaGenerica } from "./pesquisa-inteligente.js";
 
 // Busca apenas os diplomas que o índice já reconhece. Não confunde siglas exatas
 // (CP x CPP) nem as versões históricas dos códigos.
@@ -47,7 +47,7 @@ export function sugerir(texto, temas, catalogoLeg = null) {
   const legislacao = sugerirLegislacao(texto, catalogoLeg, 3);
   if (ps.join("").length < 3) return { temas: [], termos: [], ...(legislacao.length ? { legislacao } : {}) };
   const ranqueados=ranquearTemas(texto, temas, true).map(x=>x.tema);
-  const outros=temas.filter(t=>!ranqueados.includes(t) && casa(ps,palavras(`${t.titulo} ${t.pergunta} ${t.pesquisa ?? ""} ${t.area} ${t.busca ?? ""}`)));
+  const outros=temas.filter(t=>!ranqueados.includes(t) && (siglaGenerica(texto) ? palavras(`${t.titulo} ${t.pergunta} ${t.pesquisa ?? ""} ${t.busca ?? ""}`).includes(ps[0]) : casa(ps,palavras(`${t.titulo} ${t.pergunta} ${t.pesquisa ?? ""} ${t.area} ${t.busca ?? ""}`))));
   return {
     temas: [...ranqueados,...outros].slice(0,3),
     termos: TERMOS.filter(([, alvo]) => casa(ps, alvo)).map(([t]) => t).filter((t) => semAcento(t) !== semAcento(texto.trim())).sort((a, b) => a.length - b.length).slice(0, 4),
@@ -59,14 +59,21 @@ export function sugerir(texto, temas, catalogoLeg = null) {
 export const difere = (t, estado = "") => ["parte", "diferente"].includes(estado ? t.estados?.[estado] : t.relacao);
 export function filtrarTemas(temas, { texto = "", dif = false, estado = "" } = {}) {
   const ps = palavras(texto).filter((x) => !VAZIAS.has(x)).map((x) => (x.length > 4 ? x.replace(/s$/, "") : x));
-  return temas.filter((t) => (!dif || difere(t, estado)) && (!ps.length || casa(ps, palavras(`${t.titulo} ${t.pergunta} ${t.pesquisa ?? ""} ${t.area} ${t.busca ?? ""}`))));
+  const exatos = temasPorNome(texto, temas);
+  return temas.filter((t) => (!dif || difere(t, estado)) && (!ps.length || exatos.includes(t) || casa(ps, palavras(`${t.titulo} ${t.pergunta} ${t.pesquisa ?? ""} ${t.area} ${t.busca ?? ""}`))));
 }
 // Tema pronto sobre o que foi pesquisado, se houver. Todas as palavras precisam estar no tema; uma palavra só serve se apontar para um tema único.
 export const temaDaPesquisa = (q, temas) => {
+  if (!consultaTematica(q) || siglaGenerica(q)) return null;
+  const exatos = temasPorNome(q, temas);
+  if (exatos.length) return exatos.length === 1 ? exatos[0] : null;
   const ps = palavras(q).filter((x) => !VAZIAS.has(x)).map((x) => x.slice(0, 7)); if (ps.join("").length < 5) return null;
   const l = temas.filter((t) => casa(ps, palavras(`${t.titulo} ${t.pesquisa ?? ""}`)));
   if (ps.length === 1) return l.length === 1 ? l[0] : null;
-  return l.find((t) => casa(ps, palavras(t.titulo))) ?? (l.length > 2 ? null : l[0] ?? temaDaFrase(q, temas)); // "dano moral" está em muitos temas: não aponta nenhum
+  if (l.length > 2) return null; // não aponta um tema para uma expressão vaga.
+  const titulos = l.filter(t => casa(ps, palavras(t.titulo)));
+  if (titulos.length === 1) return titulos[0];
+  return l.length === 1 ? l[0] : l.length ? null : temaDaFrase(q, temas);
 };
 // "meu voo atrasou, quero indenização": frase do dia a dia, com palavras a mais. A palavra rara no conjunto dos temas pesa mais
 // que a comum, e só vale o tema que cobre a maior parte da frase, com ao menos duas palavras e folga sobre o segundo.

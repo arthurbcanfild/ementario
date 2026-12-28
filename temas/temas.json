@@ -4,7 +4,7 @@
   "titulo": "Furto e princípio da insignificância",
   "area": "Criminal",
   "pergunta": "Um furto de pequeno valor pode deixar de ser crime por insignificância?",
-  "apelidos": "bagatela, art. 155, valor pequeno",
+  "apelidos": "bagatela, art. 155, valor pequeno, princípio da bagatela",
   "pesquisa": "furto \"princípio da insignificância\"",
   "filtros": {
    "materia": [
@@ -59,7 +59,7 @@
   "titulo": "Tráfico privilegiado",
   "area": "Criminal",
   "pergunta": "Quando a pena do tráfico diminui para quem é primário e não vive do crime?",
-  "apelidos": "art. 33, § 4º, lei de drogas, minorante, redutor, causa de diminuição",
+  "apelidos": "art. 33, § 4º, lei de drogas, minorante, redutor, causa de diminuição, tráfico de drogas",
   "pesquisa": "tráfico privilegiado",
   "filtros": {
    "materia": [
@@ -381,10 +381,10 @@
    1433,
    1430
   ],
-  "titulo": "Acordo para não ser processado (ANPP)",
+  "titulo": "Acordo de não persecução penal (ANPP)",
   "area": "Criminal",
   "pergunta": "Quem pode fazer acordo com o Ministério Público em vez de responder ao processo?",
-  "apelidos": "ANPP, art. 28-A, confissão, recusa do promotor, processo antigo, retroatividade, direito ao acordo",
+  "apelidos": "ANPP, art. 28-A, confissão, recusa do promotor, processo antigo, retroatividade, direito ao acordo, acordo de não persecução penal, acordo para não ser processado",
   "pesquisa": "acordo de não persecução penal",
   "filtros": {
    "materia": [
@@ -2096,7 +2096,7 @@
   "titulo": "Cartão de crédito consignado (RMC)",
   "area": "Bancário",
   "pergunta": "Quem pediu empréstimo e recebeu um cartão consignado consegue mudar o contrato?",
-  "apelidos": "reserva de margem consignável, RMC, RCC, BMG, dívida que não acaba, aposentado, saque",
+  "apelidos": "reserva de margem consignável, RMC, RCC, BMG, dívida que não acaba, aposentado, saque, reserva de cartão consignado, cartão benefício consignado",
   "pesquisa": "cartão de crédito consignado reserva de margem consignável",
   "noTitulo": "reserva de margem|margem consignavel|\\brmc\\b|\\brcc\\b|cartao (?:de credito )?consignad|cartao de credito (?:com|em|via) ",
   "noTexto": "consigna|margem",
@@ -3478,7 +3478,7 @@
   "titulo": "Valor dos honorários que o perdedor paga",
   "area": "Processo civil",
   "pergunta": "Quando o juiz pode fixar os honorários do advogado sem seguir o percentual?",
-  "apelidos": "sucumbência, equidade, 10% a 20%, valor da causa, Tema 1076, tabela da OAB, honorários irrisórios, Fazenda Pública",
+  "apelidos": "sucumbência, equidade, 10% a 20%, valor da causa, Tema 1076, tabela da OAB, honorários irrisórios, Fazenda Pública, honorários de sucumbência",
   "pesquisa": "honorários advocatícios equidade valor da causa",
   "noTitulo": "honorarios|sucumb",
   "noTexto": "equidade|equitativ",
@@ -3550,7 +3550,7 @@
   "titulo": "Cobrar a dívida da empresa dos sócios",
   "area": "Empresarial",
   "pergunta": "Quando a dívida da empresa pode ser cobrada dos bens dos sócios?",
-  "apelidos": "desconsideração da personalidade jurídica, IDPJ, confusão patrimonial, desvio de finalidade, grupo econômico, empresa fechada",
+  "apelidos": "desconsideração da personalidade jurídica, IDPJ, confusão patrimonial, desvio de finalidade, grupo econômico, empresa fechada, incidente de desconsideração da personalidade jurídica",
   "pesquisa": "desconsideração da personalidade jurídica",
   "noTitulo": "desconsidera|\\bidpj\\b|personalidade juridica",
   "noTexto": "desconsidera",
@@ -4298,7 +4298,7 @@
   "titulo": "BPC/LOAS: idoso e pessoa com deficiência",
   "area": "Previdenciário",
   "pergunta": "Quem consegue o benefício de um salário mínimo do INSS sem ter contribuído?",
-  "apelidos": "INSS, LOAS, benefício assistencial, prestação continuada, amparo social, autismo, miserabilidade",
+  "apelidos": "INSS, LOAS, benefício assistencial, prestação continuada, amparo social, autismo, miserabilidade, BPC, benefício de prestação continuada, benefício assistencial ao idoso, benefício assistencial à pessoa com deficiência",
   "tribunais": [
    "STJ",
    "TRF"
@@ -4639,7 +4639,7 @@
   "titulo": "Construção em área de preservação",
   "area": "Ambiental",
   "pergunta": "Quem construiu perto de rio, praia ou mangue precisa demolir?",
-  "apelidos": "APP, demolição, mata ciliar, 30 metros, Código Florestal, faixa de rio, área urbana consolidada, licença, alvará",
+  "apelidos": "APP, demolição, mata ciliar, 30 metros, Código Florestal, faixa de rio, área urbana consolidada, licença, alvará, área de preservação permanente",
   "pesquisa": "área de preservação permanente construção demolição",
   "noTitulo": "preservacao permanente|ambienta|demoli|curso d.agua|codigo florestal|faixa|marginal|manguezal|restinga|dun",
   "noTexto": "preservacao permanente|non aedificandi|nao edificavel|\\bapps?\\b",
@@ -4954,7 +4954,7 @@
   "titulo": "Perda do poder familiar e adoção",
   "area": "Família e sucessões",
   "pergunta": "Quando os pais perdem os filhos e a adoção é autorizada?",
-  "apelidos": "destituição, acolhimento institucional, abrigo, cadastro de adoção, adoção à brasileira, intuitu personae, adoção unilateral, ECA",
+  "apelidos": "destituição, acolhimento institucional, abrigo, cadastro de adoção, adoção à brasileira, intuitu personae, adoção unilateral, ECA, destituição do poder familiar",
   "pesquisa": "destituição do poder familiar",
   "noTitulo": "poder familiar|\\badocao\\b|adotant|adotand|acolhimento (?:institucional|familiar)",
   "noTexto": "poder familiar|\\badocao (?:d[aeo]|unilateral|conjunta|intuitu|a brasileira|avoenga|tardia|postuma|post)|adotant|adotand|cadastro (?:nacional )?de (?:adocao|adotantes)|acolhimento institucional",
@@ -5622,7 +5622,7 @@
   "titulo": "Associação para o tráfico",
   "area": "Criminal",
   "pergunta": "O que precisa ser provado para condenar alguém por associação para o tráfico?",
-  "apelidos": "art. 35, facção, estabilidade, permanência, lei de drogas, grupo",
+  "apelidos": "art. 35, facção, estabilidade, permanência, lei de drogas, grupo, tráfico de drogas",
   "pesquisa": "associação para o tráfico estabilidade permanência",
   "filtros": {
    "materia": [
@@ -5688,7 +5688,7 @@
   "titulo": "Droga para uso próprio ou tráfico",
   "area": "Criminal",
   "pergunta": "Como os tribunais separam quem usa de quem vende droga?",
-  "apelidos": "usuário, maconha, 40 gramas, art. 28, desclassificação, porte para consumo",
+  "apelidos": "usuário, maconha, 40 gramas, art. 28, desclassificação, porte para consumo, posse de drogas, posse de droga, posse de entorpecentes para uso próprio, porte de drogas, porte de droga, uso de drogas, uso de droga, consumo pessoal de drogas, uso pessoal de drogas, porte para uso próprio, porte de entorpecentes para consumo pessoal",
   "pesquisa": "desclassificação tráfico para uso próprio",
   "filtros": {
    "materia": [
@@ -7110,7 +7110,7 @@
   "titulo": "Plano de saúde e tratamento de autismo",
   "area": "Saúde",
   "pergunta": "O plano de saúde precisa pagar as terapias da criança com autismo?",
-  "apelidos": "TEA, ABA, terapia ocupacional, fonoaudiologia, psicopedagogia, número de sessões, rol da ANS, clínica fora da rede, coparticipação",
+  "apelidos": "TEA, ABA, terapia ocupacional, fonoaudiologia, psicopedagogia, número de sessões, rol da ANS, clínica fora da rede, coparticipação, transtorno do espectro autista, terapia ABA",
   "pesquisa": "transtorno do espectro autista plano de saúde terapia",
   "noTitulo": "autis|espectro|\\btea\\b|multidisciplinar|plano de saude|\\baba\\b",
   "noTexto": "autis|\\btea\\b",
@@ -8804,7 +8804,7 @@
   "titulo": "Dívida trabalhista cobrada dos sócios",
   "area": "Trabalhista",
   "pergunta": "Quando os sócios pagam a dívida trabalhista da empresa?",
-  "apelidos": "desconsideração da personalidade jurídica, IDPJ, teoria menor, sócio retirante, execução, penhora",
+  "apelidos": "desconsideração da personalidade jurídica, IDPJ, teoria menor, sócio retirante, execução, penhora, incidente de desconsideração da personalidade jurídica",
   "tribunais": [
    "TST"
   ],
