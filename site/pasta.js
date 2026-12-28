@@ -1,4 +1,5 @@
 // Minha pasta: os acórdãos guardados, com a citação pronta. Lê só o que está neste navegador.
+import { formatarLegislacao } from "./nucleo/legislacao.js";
 import { $, copiar, recado, itemAcordao, atosDoAcordao, abrirIa, copiarCitacoes, quantosAcordaos } from "./pecas.js";
 import { lerPasta, tirar, esvaziar, anotar, atribuirColecao, trechosDe, excluirTrecho, confirmarRetirada } from "./guardados.js";
 import { esc, citacao, referenciasAbnt, perguntaIa } from "./formatar.js";
@@ -22,7 +23,7 @@ function desenharCaderno() {
   if(!c){ $("relatorioPasta").disabled=!docs.length; return; }
   $("objetivoCaderno").value=c.objetivo??"";
   const l=pesquisasDe(c); $("totalPesquisas").textContent=`Consultas registradas (${l.length})`;
-  $("consultasCaderno").innerHTML=l.length?`<ul class="consultas-salvas">${l.map(p=>`<li><div><a href="${esc(enderecoPesquisa(p))}">${esc(p.q)}</a><p class="nota">${Number.isInteger(p.total)?quantosAcordaos(p.total)+" na data da consulta · ":""}${esc(p.escopo?.join(", ")||"Tribunais da consulta")}${filtrosRelatorio(p.filtros)?` · ${esc(filtrosRelatorio(p.filtros))}`:""}</p></div><button type="button" class="botao texto" data-retirar-pesquisa="${esc(p.id)}">Retirar</button></li>`).join("")}</ul>`:'<p class="nota">Use Salvar pesquisa na página de resultados para registrar uma consulta neste caderno.</p>';
+  $("consultasCaderno").innerHTML=l.length?`<ul class="consultas-salvas">${l.map(p=>`<li><div><a href="${esc(enderecoPesquisa(p))}">${esc(p.q || p.filtros.legislacao.map(id => formatarLegislacao(id, { curto: true })).join(" + "))}</a><p class="nota">${Number.isInteger(p.total)?quantosAcordaos(p.total)+" na data da consulta · ":""}${esc(p.escopo?.join(", ")||"Tribunais da consulta")}${filtrosRelatorio(p.filtros)?` · ${esc(filtrosRelatorio(p.filtros))}`:""}</p></div><button type="button" class="botao texto" data-retirar-pesquisa="${esc(p.id)}">Retirar</button></li>`).join("")}</ul>`:'<p class="nota">Use Salvar pesquisa na página de resultados para registrar uma consulta neste caderno.</p>';
   $("relatorioPasta").disabled=!docs.length&&!l.length&&!(typeof c.objetivo==="string" && c.objetivo.trim());
 }
 function desenhar() {
