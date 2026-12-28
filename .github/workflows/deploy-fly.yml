@@ -1,0 +1,49 @@
+# Deploy manual no Fly.io (nunca roda em push nem em schedule).
+# Mantém sempre a configuração de 1 máquina em iad com 256 MB RAM (--ha=false).
+name: Deploy Fly.io (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "rapido (Dockerfile padrão, só frontend) ou completo (Dockerfile.completo, nova base do Pages)"
+        type: choice
+        default: rapido
+        options: [rapido, completo]
+permissions:
+  contents: read
+concurrency:
+  group: deploy-fly
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      APP: projeto-jurisprudencia
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Conferir máquina atual antes do deploy
+        run: flyctl machine list -a "$APP"
+      - name: Deploy completo no Fly.io (Dockerfile.completo)
+        if: inputs.modo == 'completo'
+        run: |
+          flyctl deploy -a "$APP" --remote-only --ha=false --dockerfile Dockerfile.completo \
+            --build-arg "VERSAO_DADOS=$(date +%s)" --wait-timeout 25m
+      - name: Deploy rápido no Fly.io (Dockerfile padrão)
+        if: inputs.modo == 'rapido'
+        run: |
+          flyctl deploy -a "$APP" --remote-only --ha=false --wait-timeout 15m
+      - name: Conferir máquina e registrar digest da imagem publicada
+        run: |
+          flyctl machine list -a "$APP" | tee -a "$GITHUB_STEP_SUMMARY"
+          rel=$(flyctl releases list -a "$APP" --image --json | jq -r '.[0] | "v\(.Version) | \(.Status) | \(.ImageRef)"')
+          echo "Release publicada: $rel" | tee -a "$GITHUB_STEP_SUMMARY"
+          digest=$(flyctl machine list -a "$APP" --json | jq -r '.[0].config.image // empty')
+          echo "Imagem da máquina: $digest" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Validar site publicado no Fly.io (Range 206/416, buscas, legislação e citações)
+        run: node deploy/fly/testar.mjs https://projeto-jurisprudencia.fly.dev/
