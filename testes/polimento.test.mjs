@@ -78,3 +78,11 @@ test("pasta preserva todas as ações, agrupadas; guias têm etapas visuais", ()
   assert.match(html("ia.html"),/id="sem-conexao"/);
   assert.equal((html("calculos.html").match(/data-ajuda=/g)??[]).length,6);
 });
+
+test("impressão das calculadoras oculta disclaimers, formulários e controles de tela", () => {
+  const css = html("estilo.css");
+  assert.match(css, /@media print \{[^}]*\.calculo form[^}]*\.calculo \.guias[^}]*\.topo-conta[^}]*\.sem-impressao[^}]*display:\s*none !important/);
+  for (const arq of ["calculadora.js", "pensao.js", "prazos.js", "execucao-penal.js", "juros.js", "dano-moral.js"]) {
+    assert.match(html(arq), /sem-impressao/, arq);
+  }
+});

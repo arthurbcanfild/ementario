@@ -77,7 +77,7 @@ function refazer() {
     <details class="dobra-calc memoria"><summary>Ver contagem dia a dia (${r.linhaTempo.length} dias)</summary>
       <div class="rolagem"><table><thead><tr><th scope="col">Data</th><th scope="col">Contagem</th><th scope="col">Situação</th></tr></thead><tbody>${linhas}</tbody></table></div>
     </details>
-    <p class="nota">Atenção: feriados estaduais, municipais e suspensões por portaria do tribunal (ou indisponibilidade do PJe/eproc) devem ser adicionados manualmente em “Recesso, pontos facultativos e feriados locais”. Confira sempre no sistema oficial.</p>`;
+    <p class="nota sem-impressao">Atenção: feriados estaduais, municipais e suspensões por portaria do tribunal (ou indisponibilidade do PJe/eproc) devem ser adicionados manualmente em “Recesso, pontos facultativos e feriados locais”. Confira sempre no sistema oficial.</p>`;
   $("copiar").onclick = async () => {
     try { await navigator.clipboard.writeText(memoria(ultima)); recado("Memória de prazo copiada."); }
     catch { recado("Seu navegador não deixou copiar. Use Imprimir."); }

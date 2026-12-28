@@ -84,7 +84,7 @@ function refazerProg() {
       <button class="botao" type="button" id="docxProg">Baixar Word (.docx)</button>
       <button class="botao" type="button" id="imprimirProg">Imprimir ou salvar em PDF</button>
     </div>
-    <p class="nota">A remição conta como pena cumprida (art. 128 da LEP). Para fatos anteriores a 23/01/2020, confira se a fração antiga (1/6, 2/5 ou 3/5) é mais favorável. Veja os temas <a href="tema-tempo-para-progredir.html">Tempo para progredir</a>, <a href="tema-progressao-de-regime.html">Progressão de regime</a> e <a href="tema-remicao-de-pena.html">Remição de pena</a>.</p>`;
+    <p class="nota sem-impressao">A remição conta como pena cumprida (art. 128 da LEP). Para fatos anteriores a 23/01/2020, confira se a fração antiga (1/6, 2/5 ou 3/5) é mais favorável. Veja os temas <a href="tema-tempo-para-progredir.html">Tempo para progredir</a>, <a href="tema-progressao-de-regime.html">Progressão de regime</a> e <a href="tema-remicao-de-pena.html">Remição de pena</a>.</p>`;
   $("copiarProg").onclick = async () => { try { await navigator.clipboard.writeText(memoriaProg(ultProg)); recado("Memória copiada."); } catch { recado("Não foi possível copiar."); } };
   $("docxProg").onclick = () => baixarMemoriaDocx(memoriaProg(ultProg), "Memória de cálculo — Progressão de regime", "memoria-progressao-regime.docx");
   $("imprimirProg").onclick = () => print();
@@ -128,14 +128,14 @@ function refazerPresc() {
     <div class="total-geral">
       <h2>${r.dataLimite ? "Data-limite da prescrição" : "Prazo prescricional"}</h2>
       <p class="valor-total">${r.dataLimite ? br(r.dataLimite) : esc(r.prazoTexto)}</p>
-      <p class="nota">Prazo: <b>${esc(r.prazoTexto)}</b>${r.dataLimite ? ` · Marco inicial: ${br(r.dataMarco)}${r.prescrito ? " · Prazo ultrapassado em relação a hoje (verifique interrupções)" : ""}` : ""}</p>
+      <p class="nota">Prazo: <b>${esc(r.prazoTexto)}</b>${r.dataLimite ? ` · Marco inicial: ${br(r.dataMarco)}${r.prescrito ? ' · Prazo ultrapassado em relação a hoje<span class="sem-impressao"> (verifique interrupções)</span>' : ""}` : ""}</p>
     </div>
     <div class="acoes">
       <button class="botao cheio" type="button" id="copiarPresc">Copiar memória</button>
       <button class="botao" type="button" id="docxPresc">Baixar Word (.docx)</button>
       <button class="botao" type="button" id="imprimirPresc">Imprimir ou salvar em PDF</button>
     </div>
-    <p class="nota">No Direito Penal (art. 10 do CP), inclui-se o dia do começo e exclui-se o do vencimento. Confira sempre causas interruptivas (art. 117) e suspensivas (art. 116). Veja o tema <a href="tema-prescricao-penal.html">Prescrição penal</a>.</p>`;
+    <p class="nota sem-impressao">No Direito Penal (art. 10 do CP), inclui-se o dia do começo e exclui-se o do vencimento. Confira sempre causas interruptivas (art. 117) e suspensivas (art. 116). Veja o tema <a href="tema-prescricao-penal.html">Prescrição penal</a>.</p>`;
   $("copiarPresc").onclick = async () => { try { await navigator.clipboard.writeText(memoriaPresc(ultPresc)); recado("Memória copiada."); } catch { recado("Não foi possível copiar."); } };
   $("docxPresc").onclick = () => baixarMemoriaDocx(memoriaPresc(ultPresc), "Memória de cálculo — Prescrição penal", "memoria-prescricao-penal.docx");
   $("imprimirPresc").onclick = () => print();

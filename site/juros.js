@@ -73,7 +73,7 @@ function refazer() {
   if (!mes || !ano) return avisar("Escolha o mês e o ano do contrato para ver a média do Banco Central.");
   const quando = `${ano}-${mes}`, media = mediaDoMes(taxas, serie, quando);
   if (media === null || !media) return avisar(quando > p.ate ? `O Banco Central ainda não publicou a média de ${mesPor(quando)}. A mais recente é a de ${mesPor(p.ate)}.` : quando < p.de ? `Para este tipo de crédito, a média começa em ${mesPor(p.de)}.${/^2997/.test(serie) ? " Antes disso, use “Empréstimo pessoal”." : ""}` : "O Banco Central não tem a média deste mês.");
-  const fonte = `<p class="nota">Taxa média do Banco Central, série ${serie}. Atualizada em ${dataBr(taxas.atualizado)}. O que você preenche não sai do seu aparelho.</p>`, emAno = `${pct(aoAno(media))} ao ano`;
+  const fonte = `<p class="nota">Taxa média do Banco Central, série ${serie}. Atualizada em ${dataBr(taxas.atualizado)}.<span class="sem-impressao"> O que você preenche não sai do seu aparelho.</span></p>`, emAno = `${pct(aoAno(media))} ao ano`;
   if (!bruta) { caixa.innerHTML = `<div class="total-geral"><h2>Média em ${mesPor(quando)}</h2><p class="valor-total">${pct(media)} ao mês</p><p>São ${emAno}. Escreva a taxa do contrato para comparar.</p></div>${fonte}`; return barra(`${pct(media)} ao mês`, "Média do mês"); }
   const contrato = campo("por").value === "ano" ? aoMes(bruta) : bruta, x = contrato / media, maior = Math.max(contrato, media), grande = x <= 0.995 ? "Abaixo da média" : x < 1.005 ? "Igual à média" : `${vez(x)} a média`;
   const casosAbertos = $("casosJuros")?.open, regraAberta = $("regraJuros")?.open;
