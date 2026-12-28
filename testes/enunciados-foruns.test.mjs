@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { montarEnunciados, montarForuns, montarOrientacoesForuns } from "../indexador/paginas.mjs";
-import { montarCatalogo, filtrarCatalogo, consultaParaAcordaos } from "../site/nucleo/sumulas.js";
+import { montarCatalogo, filtrarCatalogo, sugerirSumulas, previaSumula, consultaParaAcordaos } from "../site/nucleo/sumulas.js";
 import { motivoParaRefazer } from "../indexador/rapido.mjs";
 
 const base = JSON.parse(fs.readFileSync("coleta/enunciados_foruns.json", "utf8"));
@@ -33,6 +33,7 @@ test("busca exata respeita a origem, o número e a série do FONAJE", () => {
   assert.deepEqual(buscar("FONAJE 60 civil").map(id), ["fonaje-civel-60"]);
   assert.deepEqual(buscar("Enunciado nº 060 do FONAJE criminal").map(id), ["fonaje-criminal-60"]);
   assert.deepEqual(buscar("Enunciado 60 do FONAJE criminal").map(id), ["fonaje-criminal-60"]);
+  assert.deepEqual(buscar("Enunciado 60 do FONAJE · Cíveis").map(id), ["fonaje-civel-60"]);
   assert.deepEqual(buscar("FONAJEF n. 222").map(id), ["fonajef-222"]);
   assert.deepEqual(buscar("FONAVID 078").map(id), ["fonavid-78"]);
   assert.deepEqual(buscar("FONAJE 999"), []);
@@ -68,4 +69,29 @@ test("associações temáticas: apenas sínteses revisadas não históricas, sem
   assert.ok(porTema["juros-abusivos"].some(x=>x.origem==="FONAJE"&&x.numero==="70"));
   assert.ok(porTema["aposentadoria-rural"].some(x=>x.origem==="FONAJEF"&&x.numero==="222"));
   assert.equal(motivoParaRefazer(["coleta/enunciados_foruns.json","site/tema.js","indexador/paginas.mjs",".dockerignore"]),"");
+});
+test("sugestões com preview em súmulas e enunciados: abreviações e fallback quando o filtro de tipo conflita", () => {
+  const misto = montarCatalogo({
+    stj: { sumulas: [{ numero: 350, texto: "O imposto de renda não incide sobre o valor da indenização.", link: "https://scon.stj.jus.br/" }] },
+    enunciados: montarEnunciados(null, null, base),
+  });
+  // Abreviações e variações comuns no celular ("súm. 350", "STJ sumula 350", "súmula nº 350")
+  for (const q of ["súm. 350", "sum 350", "súmula nº 350", "STJ sumula 350"]) {
+    assert.equal(filtrarCatalogo(misto, { texto: q })[0]?.id, "STJ-SUM-350", q);
+  }
+  // Quando a pessoa chegou pelo atalho "Consultar enunciados" (tipo=enunciado) e digita "Sumula 350"
+  const sugFora = sugerirSumulas(misto, { texto: "Sumula 350", tipo: "enunciado" });
+  assert.equal(sugFora.foraDoFiltro, true);
+  assert.equal(sugFora.itens[0].item.id, "STJ-SUM-350");
+  assert.equal(sugFora.itens[0].foraDoFiltro, true);
+  assert.match(previaSumula(sugFora.itens[0].item, 80, { foraDoFiltro: true }), /STJ · em Súmulas · O imposto de renda/);
+  // Dentro do próprio filtro de enunciados, mostra o preview normalmente sem marcar foraDoFiltro
+  const sugDentro = sugerirSumulas(misto, { texto: "FONAJE 60", tipo: "enunciado" });
+  assert.equal(sugDentro.foraDoFiltro, false);
+  assert.equal(sugDentro.total, 2);
+  assert.match(previaSumula(sugDentro.itens[0].item), /^FONAJE · /);
+  // Página sumulas.html tem combobox + listbox #sugestoes
+  const pagina = fs.readFileSync("site/sumulas.html", "utf8");
+  assert.match(pagina, /role="combobox"[^>]*aria-controls="sugestoes"/);
+  assert.match(pagina, /id="sugestoes" class="sugestoes" role="listbox"/);
 });

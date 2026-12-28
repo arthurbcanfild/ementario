@@ -192,19 +192,21 @@ export function interpretarConsultaSumula(texto) {
   if (forum) {
     const categoria = /\b(civ(?:el|eis|il)|criminal|criminais|fazenda(?: publica)?)\b/.exec(q);
     const apenasNumero = q.replace(forum[0], "").replace(categoria?.[0] ?? "", "")
-      .replace(/\b(?:enunciado|do|da|numero)\b/g, "").replace(/\bn[ºo.]\s*/g, "").trim();
+      .replace(/[·\-–—/:,]+/g, " ")
+      .replace(/\b(?:enunciado|enunc\.?|do|da|numero)\b/g, "").replace(/\bn[ºo°.]+\s*/g, "").trim();
     if (/^\d{1,5}$/.test(apenasNumero)) {
       const colecaoHint = categoria?.[0].startsWith("civ") ? "fonaje-civel" : categoria?.[0].startsWith("crim") ? "fonaje-criminal" : categoria?.[0].startsWith("fazenda") ? "fonaje-fazenda" : "";
       return { q, palavras: [], numero: String(Number(apenasNumero)), tipoHint: "enunciado", origemHint: forum[0].toUpperCase(), colecaoHint };
     }
   }
-  const mNum = /^(?:(sumula vinculante|sv|sumula|tema repetitivo|tema|oj|orientacao jurisprudencial|enunciado|iac|adi)\s*(?:n\.?\s*)?)?(\d{1,5})(?:\s*(?:d[oa]\s*)?(stf|stj|tst|cjf))?$/i.exec(q);
+  const mNum = /^(?:(stf|stj|tst|cjf)\s+)?(?:(sumula vinculante|sv|sumula|sum\.?|tema repetitivo|tema|oj|orientacao jurisprudencial|enunciado|enunc\.?|iac|adi)\s*(?:n(?:[ºo°.]|\.?[ºo°]|umero)?\s*)?)?(\d{1,5})(?:\s*(?:d[oa]\s*)?(stf|stj|tst|cjf))?$/i.exec(q);
   const palavras = q.split(/\s+/).filter((p) => p.length > 1 || /^\d+$/.test(p));
   if (!mNum) return { q, palavras, numero: "", tipoHint: "", origemHint: "" };
-  const pTipo = (mNum[1] ?? "").toLowerCase();
-  const tipoHint = /^(sumula|sv)/.test(pTipo) ? "sumula" : /^(tema|iac|adi)/.test(pTipo) ? "tema" : /^(oj|orientacao)/.test(pTipo) ? "oj" : pTipo === "enunciado" ? "enunciado" : "";
-  const origemHint = mNum[3] ? mNum[3].toUpperCase() : pTipo === "sv" || pTipo === "sumula vinculante" || pTipo === "adi" ? "STF" : pTipo === "oj" || pTipo === "orientacao jurisprudencial" ? "TST" : "";
-  return { q, palavras, numero: mNum[2], tipoHint, origemHint };
+  const pTipo = (mNum[2] ?? "").toLowerCase();
+  const origemCapturada = mNum[4] || mNum[1] || "";
+  const tipoHint = /^(sum|sv)/.test(pTipo) ? "sumula" : /^(tema|iac|adi)/.test(pTipo) ? "tema" : /^(oj|orientacao)/.test(pTipo) ? "oj" : /^enunc/.test(pTipo) ? "enunciado" : "";
+  const origemHint = origemCapturada ? origemCapturada.toUpperCase() : pTipo === "sv" || pTipo === "sumula vinculante" || pTipo === "adi" ? "STF" : pTipo === "oj" || pTipo === "orientacao jurisprudencial" ? "TST" : "";
+  return { q, palavras, numero: String(Number(mNum[3])), tipoHint, origemHint };
 }
 
 export function filtrarCatalogo(itens, { texto = "", origem = "", tipo = "", colecao = "", incluirCanceladas = false } = {}) {
@@ -252,6 +254,57 @@ export function filtrarCatalogo(itens, { texto = "", origem = "", tipo = "", col
     (Number(b.item.numero) || 0) - (Number(a.item.numero) || 0)
   );
   return candidatos.map((c) => c.item);
+}
+
+const cortarPrevia = (s, max = 96) => {
+  const limpo = String(s ?? "").replace(/\s+/g, " ").trim();
+  if (limpo.length <= max) return limpo;
+  const corte = limpo.slice(0, max);
+  const ultimoEspaco = corte.lastIndexOf(" ");
+  return (ultimoEspaco > max * 0.6 ? corte.slice(0, ultimoEspaco) : corte).replace(/[.,;:–—-]+$/, "") + "…";
+};
+
+export function previaSumula(item, max = 96, { foraDoFiltro = false } = {}) {
+  const partes = [item.origem === "Outras" ? "CNJ / Outras" : item.origem];
+  if (foraDoFiltro && TIPOS[item.tipo]) partes.push(`em ${TIPOS[item.tipo]}`);
+  if (item.cancelada) partes.push(item.situacao || "Cancelada");
+  else if (item.semTese) partes.push("Ainda sem tese");
+  const corpo = item.texto || (item.assuntos?.length ? item.assuntos.join(" · ") : "");
+  if (corpo) partes.push(cortarPrevia(corpo, max));
+  return partes.join(" · ");
+}
+
+export function sugerirSumulas(itens, { texto = "", origem = "", tipo = "", colecao = "", incluirCanceladas = false } = {}, limite = 6) {
+  const bruto = String(texto ?? "").trim();
+  if (!bruto || (!/\d/.test(bruto) && bruto.length < 2)) {
+    return { itens: [], total: 0, foraDoFiltro: false };
+  }
+  const info = interpretarConsultaSumula(bruto);
+  const conflitoTipo = Boolean(tipo && info.tipoHint && info.tipoHint !== tipo);
+  const conflitoOrigem = Boolean(origem && info.origemHint && info.origemHint !== origem);
+  const conflitoColecao = Boolean(colecao && ((info.origemHint && info.origemHint !== origem) || (info.colecaoHint && info.colecaoHint !== colecao)));
+  const dentro = filtrarCatalogo(itens, { texto: bruto, origem, tipo, colecao, incluirCanceladas });
+  if (dentro.length && !conflitoTipo && !conflitoOrigem && !conflitoColecao) {
+    return { itens: dentro.slice(0, limite).map((item) => ({ item, foraDoFiltro: false })), total: dentro.length, foraDoFiltro: false };
+  }
+  if (!origem && !tipo && !colecao) {
+    return { itens: [], total: 0, foraDoFiltro: false };
+  }
+  const filtroAmplo = {
+    texto: bruto,
+    incluirCanceladas,
+    tipo: conflitoTipo ? info.tipoHint : (dentro.length ? tipo : ""),
+    origem: conflitoOrigem ? info.origemHint : (dentro.length ? origem : ""),
+    colecao: (conflitoOrigem || conflitoColecao || !dentro.length) ? (info.colecaoHint ?? "") : colecao,
+  };
+  let fora = filtrarCatalogo(itens, filtroAmplo);
+  if (!fora.length && (filtroAmplo.tipo || filtroAmplo.origem || filtroAmplo.colecao)) {
+    fora = filtrarCatalogo(itens, { texto: bruto, incluirCanceladas });
+  }
+  if (fora.length) {
+    return { itens: fora.slice(0, limite).map((item) => ({ item, foraDoFiltro: true })), total: fora.length, foraDoFiltro: true };
+  }
+  return { itens: dentro.slice(0, limite).map((item) => ({ item, foraDoFiltro: false })), total: dentro.length, foraDoFiltro: false };
 }
 
 const escHtml = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
