@@ -2,7 +2,7 @@ import { itemAcordao, atosDoAcordao, recado, $ } from "./pecas.js";
 import { htmlSecaoRelacionadaVazia, carregarJurisprudenciaRelacionada } from "./relacionados.js";
 
 // O painel usa os mesmos documentos e ações da lista; carrega jurisprudência relacionada sob demanda.
-export function ligarLeitor(documentos, marcasDe, { buscador = null, tribunais = () => [], compararDe = () => "", aoComparar = () => {} } = {}) {
+export function ligarLeitor(documentos, marcasDe, { buscador = null, tribunais = () => [], compararDe = () => "", aoComparar = () => {}, consultaDe = () => ({}) } = {}) {
   const janela = $("leitorAcordao"), corpo = $("corpoLeitor"), anterior = $("anteriorLeitor"), proximo = $("proximoLeitor");
   let indice = -1, origem = null, pilha = [], docExtra = null, recAtuais = [], cargaVez = 0;
 
@@ -18,7 +18,7 @@ export function ligarLeitor(documentos, marcasDe, { buscador = null, tribunais =
     const voltar = pilha.length ? `<div class="leitor-voltar"><button type="button" class="botao leve" data-voltar-leitor>← Voltar ao acórdão anterior</button></div>` : "";
     const marcas = docExtra ? [] : marcasDe(d);
     const idItem = docExtra ? "extra" : indice;
-    corpo.innerHTML = `${voltar}<ol class="lista">${itemAcordao(d, marcas, idItem, { completa: true, comparar: compararDe(d) })}</ol>${htmlSecaoRelacionadaVazia()}`;
+    corpo.innerHTML = `${voltar}<ol class="lista">${itemAcordao(d, marcas, idItem, { completa: true, comparar: compararDe(d), ...(docExtra ? {} : consultaDe()) })}</ol>${htmlSecaoRelacionadaVazia()}`;
     corpo.querySelector(".detalhes").before(corpo.querySelector(".atos"));
     atualizarNavegacao();
     corpo.scrollTop = 0;

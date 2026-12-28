@@ -29,6 +29,7 @@ const assuntos = umaVez(() => lerJson("assuntos.json")), teses = umaVez(() => le
 const carregarCatalogoLeg = umaVez(() => lerJson("legislacao.json").then((x) => (catalogoLeg = x)).catch(() => null));
 const comparacao = ligarComparacao(() => mostrados);
 const leitor = ligarLeitor(() => mostrados, d => destaques(d.ementa, atual.consulta), {
+  consultaDe: () => ({ consulta: atual?.consulta, filtrosLeg: estado.filtros }),
   buscador,
   tribunais: () => (cobertura ? ondeBuscar() : []),
   compararDe: (d) => comparacao.botao(d),
@@ -190,7 +191,7 @@ function desenharPlacar(r) {
     </div>
     <div data-camaras-corpo><p class="nota">Abra para calcular a comparação…</p></div>
   </details>` : "";
-  const blocoDesfecho = r.total ? `<details class="placar-desfecho" data-desfecho><summary>Quem venceu e principais motivos</summary>
+  const blocoDesfecho = r.total ? `<details class="placar-desfecho" data-desfecho><summary>Efeitos do julgamento e fundamentos</summary>
     <div data-desfecho-corpo><p class="nota">Abra para analisar os principais resultados desta busca…</p></div>
   </details>` : "";
   $("placar").innerHTML = `<summary class="resumo-pesquisa"><span>Panorama dos resultados</span><span class="seta-resumo" aria-hidden="true">⌄</span></summary>
@@ -216,7 +217,7 @@ async function carregarResumoDesfechos(box) {
     corpo.innerHTML = '<p class="nota">Analisando ementas desta busca…</p>';
     try {
       const alvo = Math.min(40, atual.total);
-      const amostra = mostrados.length >= alvo ? mostrados.slice(0, alvo) : await atual.pagina(0, alvo);
+      const amostra = mostrados.length >= alvo && mostrados.slice(0, alvo).every(Boolean) ? mostrados.slice(0, alvo) : await atual.pagina(0, alvo);
       if (n !== vez || !box.isConnected) return;
       desfechoCache = resumirDesfechos(amostra);
     } catch {
@@ -225,18 +226,19 @@ async function carregarResumoDesfechos(box) {
     }
   }
   if (n !== vez || !box.isConnected) return;
-  const { analisados, comVencedor, lados, motivos } = desfechoCache;
-  if (!lados.length && !motivos.length) {
-    corpo.innerHTML = `<p class="nota">Nas primeiras ${num(analisados)} ementas desta busca não houve sinais explícitos suficientes de lado vencedor ou óbices recorrentes.</p>`;
+  const { analisados, comVencedor, lados, motivos, efeitos } = desfechoCache;
+  if (!lados.length && !motivos.length && !efeitos.length) {
+    corpo.innerHTML = `<p class="nota">Nas primeiras ${num(analisados)} ementas desta busca não houve sinais suficientes de efeitos ou fundamentos recorrentes.</p>`;
     return;
   }
   const blocoLados = lados.length
-    ? `<h3>Desfecho do recurso por lado</h3><p class="nota">Identificado com segurança em ${num(comVencedor)} de ${num(analisados)} acórdãos da amostra.</p><ul class="desfecho-lista">${lados.map((l) => `<li><span>${esc(l.rotulo)}</span><b>${num(l.n)} (${Math.round((100 * l.n) / comVencedor)}%)</b></li>`).join("")}</ul>`
+    ? `<h3>Lado favorecido no recurso (estimativa)</h3><p class="nota">Identificado automaticamente em ${num(comVencedor)} de ${num(analisados)} acórdãos da amostra.</p><ul class="desfecho-lista">${lados.map((l) => `<li><span>${esc(l.rotulo)}</span><b>${num(l.n)} (${Math.round((100 * l.n) / comVencedor)}%)</b></li>`).join("")}</ul>`
     : "";
   const blocoMotivos = motivos.length
-    ? `<h3>Principais óbices e fundamentos identificados</h3><ul class="desfecho-lista">${motivos.map((m) => `<li><span>${esc(m.nome)}</span><b>${num(m.n)}</b></li>`).join("")}</ul>`
+    ? `<h3>Fundamentos mencionados nas ementas</h3><ul class="desfecho-lista">${motivos.map((m) => `<li><span>${esc(m.nome)}</span><b>${num(m.n)}</b></li>`).join("")}</ul>`
     : "";
-  corpo.innerHTML = `${blocoLados}${blocoMotivos}<p class="nota">Leitura automática dos sinais explícitos na ementa nos primeiros ${num(analisados)} acórdãos desta busca; refere-se ao recurso julgado e não substitui a leitura das decisões.</p>`;
+  const blocoEfeitos = efeitos.length ? `<h3>Efeitos expressos</h3><ul class="desfecho-lista">${efeitos.map(e => `<li><span>${esc(e.nome)}</span><b>${num(e.n)}</b></li>`).join("")}</ul>` : "";
+  corpo.innerHTML = `${blocoEfeitos}${blocoLados}${blocoMotivos}<p class="nota">Leitura automática dos sinais explícitos na ementa nos primeiros ${num(analisados)} acórdãos desta busca; não mede a procedência dos pedidos nem substitui a leitura das decisões.</p>`;
 }
 async function carregarCamaras(box, por = camarasModo) {
   const tribunal = box.dataset.tribunal, corpo = box.querySelector("[data-camaras-corpo]");
@@ -336,7 +338,7 @@ async function maisResultados(n = vez) {
   // Não deixar um bloco lento ou com erro segurar os demais. Mantém a ordem das vagas.
   await Promise.race([Promise.any(pedidos).catch(() => {}), new Promise(ok=>setTimeout(ok,350))]);
   if (n !== vez) return;
-  const item = (d, i) => itemAcordao(d, destaques(d.ementa, r.consulta), i, { painel: true, comparar: comparacao.botao(d) }), trocar = (i, html) => { if (n !== vez) return; const vaga = $("lista").querySelector(`[data-vaga="${i}"]`); if (vaga) vaga.outerHTML = html; };
+  const item = (d, i) => itemAcordao(d, destaques(d.ementa, r.consulta), i, { painel: true, comparar: comparacao.botao(d), consulta: r.consulta, filtrosLeg: estado.filtros }), trocar = (i, html) => { if (n !== vez) return; const vaga = $("lista").querySelector(`[data-vaga="${i}"]`); if (vaga) vaga.outerHTML = html; };
   docs.forEach((d, i) => { mostrados.push(d); if (!d) pedidos[i].then((x) => { if (n !== vez || !x) return; mostrados[base + i] = x; trocar(base + i, item(x, base + i)); leitor.atualizarNavegacao(); }, () => trocar(base + i, `<li class="vaga">Uma decisão não carregou. Atualize a página para tentar de novo.</li>`)); });
   $("lista").insertAdjacentHTML("beforeend", docs.map((d, i) => (d ? item(d, base + i) : `<li class="vaga" data-vaga="${base + i}">Uma decisão está demorando para chegar. Ela aparece aqui em instantes.</li>`)).join(""));
   $("mais").hidden = mostrados.length >= atual.total;

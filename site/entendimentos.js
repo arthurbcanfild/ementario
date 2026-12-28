@@ -93,7 +93,7 @@ async function carregarDecisoesArtigo(ref) {
     docsLeg = pagina;
     const aviso = r.legislacaoAproximada ? '<p class="nota">Parte dos resultados usa uma busca aproximada por texto.</p>' : "";
     box.innerHTML = aviso + `<p class="nota">${num(r.total)} ${r.total === 1 ? "decisão encontrada" : "decisões encontradas"}${r.total > docsLeg.length ? ` (mostrando as primeiras ${docsLeg.length})` : ""}.</p>` +
-      `<ol class="lista" id="listaLeg">${docsLeg.map((d, i) => itemAcordao(d, destaques(d.ementa, r.consulta), i)).join("")}</ol>`;
+      `<ol class="lista" id="listaLeg">${docsLeg.map((d, i) => itemAcordao(d, destaques(d.ementa, r.consulta), i, { consulta: r.consulta, filtrosLeg: filtros })).join("")}</ol>`;
     $("listaLeg")?.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-a]");
       if (b) atosDoAcordao(b, (i) => docsLeg[i], d => destaques(d.ementa, r.consulta));

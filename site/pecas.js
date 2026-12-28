@@ -3,6 +3,7 @@ import { CONFIG, RESULTADOS, LUGAR } from "./config.js";
 import { num, esc, dataBr, assuntos, paginaTema, processoBr, citacao, referenciaAbnt, quando, soEmenta, emSegredo } from "./formatar.js";
 import { donoDoRecurso } from "./nucleo/quem.js";
 import { analisarDesfecho } from "./nucleo/desfecho.js";
+import { chavesLegislacaoDoTexto, formatarLegislacao } from "./nucleo/legislacao.js";
 import { lerPasta, naPasta, guardar, tirar, guardarTrecho, destaquesPessoais, CORES_TRECHO, atribuirColecao, confirmarRetirada } from "./guardados.js";
 import { lerColecoes, salvarColecao, colecaoDe } from "./colecoes.js";
 import { iniciarPreferencias } from "./preferencias-leitura.js";
@@ -301,26 +302,42 @@ export function tarjaDe(d, dono = donoDoRecurso(d)) {
   return `${R.dono} ${/^(?:HC|Habeas Corpus)\b/.test(d.processo) ? "pedido" : "recurso"} ${dono}`;
 }
 export function seloDesfecho(d, dono) {
-  const { vencedor, motivos } = analisarDesfecho(d, dono);
-  if (!vencedor && !motivos.length) return "";
+  const { vencedor, motivos, efeitos } = analisarDesfecho(d, dono);
+  if (!vencedor && !motivos.length && !efeitos.length) return "";
   const partes = [];
-  if (vencedor) partes.push(`<span class="desfecho-lado">${esc(vencedor.rotulo)}</span>`);
+  if (efeitos.length) partes.push(`<span class="desfecho-lado">${esc(efeitos.map(e => e.nome).join(" · "))}</span>`);
+  if (vencedor) partes.push(`<span class="desfecho-lado">No recurso: ${esc(vencedor.rotulo.replace(/^./, c => c.toLowerCase()))}</span>`);
   if (motivos.length) {
     const rotuloMotivo = motivos.map((m) => m.nome).join(" · ");
-    partes.push(`<span class="desfecho-motivos">${vencedor ? "· " : "<b>Motivo:</b> "}${esc(rotuloMotivo)}</span>`);
+    partes.push(`<span class="desfecho-motivos">${vencedor || efeitos.length ? "· " : ""}<b>Menções na ementa:</b> ${esc(rotuloMotivo)}</span>`);
   }
-  const ajuda = vencedor
-    ? "Leitura automática de sinais explícitos na ementa sobre o desfecho do recurso (não necessariamente de todos os pedidos da ação) e os principais óbices ou fundamentos. Confira sempre o acórdão."
-    : "Leitura automática de óbices processuais ou fundamentos explícitos na ementa. Pode haver outros fundamentos no acórdão.";
+  const ajuda = efeitos.length
+    ? "Efeito identificado por uma expressão no dispositivo ou no final da ementa. Não equivale ao resultado de todos os pedidos; confira a decisão."
+    : "Sinais automáticos da ementa e do recurso. Não indicam quem ganhou a causa; os fundamentos citados podem não ser a razão decisiva do julgamento.";
   return `<div class="desfecho-meta">${partes.join(" ")}<button class="ajuda-icone" type="button" data-ajuda="${esc(ajuda)}" aria-label="Sobre a leitura automática do desfecho">?</button></div>`;
 }
+// O índice antigo pode devolver apenas proximidade textual do artigo e da lei.
+// Não escondemos acórdãos nem alteramos o total: avisamos quando a exata
+// referência exigida não pôde ser reconhecida novamente no texto integral.
+export function seloLegislacao(d, consulta, filtros = {}) {
+  const obrigatorias = [...new Set(consulta?.referenciasLegislativas ?? consulta?.legislacao?.map(r => r.id) ?? [])];
+  if (!obrigatorias.length) return "";
+  const chaves = chavesLegislacaoDoTexto(d.ementa ?? "");
+  const exatas = new Set(consulta?.legislacao?.map(r => r.id) ?? []);
+  const alternativas = filtros.legModo === "qualquer" && (filtros.legislacao?.length ?? 0) > 1 ? filtros.legislacao : [];
+  const faltam = obrigatorias.filter(id => (!alternativas.includes(id) || exatas.has(id)) && !chaves.has(id));
+  if (alternativas.length && !alternativas.some(id => chaves.has(id))) faltam.push(alternativas.join(" ou "));
+  if (!faltam.length) return "";
+  const detalhe = "O reconhecimento automático não localizou na ementa: " + faltam.map(id => id.split(" ou ").map(x => formatarLegislacao(x, { curto: true })).join(" ou ")).join("; ") + ". A busca pode ter retornado uma aproximação. Confira o texto e o acórdão oficial.";
+  return `<div class="desfecho-meta"><span>Referência legal não confirmada na ementa</span><button class="ajuda-icone" type="button" data-ajuda="${esc(detalhe)}" aria-label="Sobre a referência legislativa não confirmada">?</button></div>`;
+}
 // `nota`: html já pronto que entra antes da ementa. `pasta`: na página Minha pasta, o botão é de tirar
-export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = false, completa = false, painel = false, comparar = "" } = {}) {
+export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = false, completa = false, painel = false, comparar = "", consulta = null, filtrosLeg = {} } = {}) {
   const quem = dono ?? donoDoRecurso(d);
   const tese = teseDaEmenta(d.ementa, marcas), [a, b] = tese ? [tese[0], Math.min(tese[1], fimDaPalavra(d.ementa, tese[0] + tam * 1.4))] : melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado] ?? RESULTADOS.nao_identificado, tem = pasta || naPasta(d.uid), proc = processoBr(d.processo), m = /^(.*?) ?([\d.\-/]+)$/.exec(proc);
   return `<li data-i="${esc(i)}"><p class="desfecho"><span class="sigla">${esc(d.tribunal)}</span><span class="tarja" style="background:${R.cor};color:var(--r-texto-${["aceitou", "negou", "nao_conheceu"].includes(d.resultado) ? "forte" : "suave"})">${esc(tarjaDe(d, quem))}</span>${d.novo ? `<span class="novo">Novo</span>` : ""}${pasta ? "" : comparar}</p>
       <h3>${m ? `${esc(m[1])} <span class="junto">${esc(m[2])}</span>` : esc(proc)}</h3>
-      <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${d.relator}`].filter(Boolean).join(", "))}</p>${pasta ? "" : seloDesfecho(d, quem)}${pasta ? "" : seloCitacoes(d)}${pasta ? "" : nota}
+      <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${d.relator}`].filter(Boolean).join(", "))}</p>${pasta ? "" : seloDesfecho(d, quem)}${pasta ? "" : seloLegislacao(d, consulta, filtrosLeg)}${pasta ? "" : seloCitacoes(d)}${pasta ? "" : nota}
       <div class="detalhes"${completa ? "" : " hidden"}><p>${esc(d.materia)}.${d.decisao ? ` Decisão: ${esc(d.decisao.replace(/\.$/, ""))}.` : ""}</p>${soEmenta(d) ? `<p>${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}
         <p class="links"><button type="button" data-a="citar">Copiar citação</button><button type="button" data-a="abnt">Copiar em ABNT</button><button type="button" data-a="destacar" aria-haspopup="dialog">Destacar trecho</button>${pasta?"":'<button type="button" data-a="caderno" aria-haspopup="dialog">Adicionar ao caderno</button>'}${PODE_ENVIAR ? `<button type="button" data-a="enviar">Enviar</button>` : ""}${completa ? "" : `<button type="button" data-preferencias-leitura aria-haspopup="dialog">Aa Leitura</button>`}</p></div>
       <div class="ementa">${completa ? ementaInteira(d.ementa, marcas, destaquesPessoais(d)) : `${tese ? "<b>Tese:</b> " : a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${(tese ? b < tese[1] : b < d.ementa.length) ? " …" : ""}`}</div>
