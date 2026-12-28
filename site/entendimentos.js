@@ -33,6 +33,7 @@ function gravar() {
     if (q) u.set("f", q);
     if (est.ref) {
       u.set("ref", est.ref);
+      if (est.diploma) u.set("diploma", est.diploma);
       if (est.tribunal) u.set("tribunal", est.tribunal);
       if (est.de) u.set("de", est.de);
       if (est.ate) u.set("ate", est.ate);
@@ -43,7 +44,7 @@ function gravar() {
     if (est.dif) u.set("dif", "1");
     if (est.area && !q && !est.dif) u.set("area", est.area);
   }
-  history.replaceState(null, "", u.size ? `?${u}` : location.pathname);
+  history.replaceState(history.state, "", u.size ? `?${u}` : location.pathname);
 }
 // O catálogo tem duas vistas. Os links das áreas aceitam voltar, recarregar e abrir em outra guia.
 function catalogo() {
@@ -129,7 +130,7 @@ async function desenharLegislacao() {
     const dip = catalogoLeg.diplomas.find((d) => d.codigo === dipCod);
     const art = dip?.artigos?.find((a) => a.id === est.ref) ?? { id: est.ref, n: null, tribunais: {}, anos: {}, co: [] };
     $("todasAreas").hidden = false;
-    $("todasAreas").textContent = "← Todos os diplomas";
+    $("todasAreas").textContent = "← Voltar ao catálogo";
     $("quantos").textContent = dip ? `${dip.nome}` : est.ref;
     $("temas").innerHTML = avisoParcial + htmlDetalheArtigo(art, dip, est);
     $("naBase").replaceChildren();
@@ -150,7 +151,27 @@ async function desenharLegislacao() {
   $("temas").innerHTML = avisoParcial + htmlListaDiplomas(filtrados, { aberto: est.diploma, filtro: est.texto.trim() });
   $("naBase").innerHTML = est.texto.trim() ? `<p class="procurar"><a class="botao" href="./?q=${encodeURIComponent(est.texto.trim())}">Pesquisar “${esc(est.texto.trim())}” em todos os acórdãos</a></p>` : "";
   gravar();
+  restaurarCatalogo();
 }
+
+function guardarCatalogo() {
+  if (est.modo !== "legislacao" || est.ref) return;
+  const abertos = [...$("temas").querySelectorAll("[data-diploma][open]")].map(d => d.dataset.diploma);
+  const extras = [...$("temas").querySelectorAll("[data-ver-artigos][aria-expanded=true]")].map(b => b.closest("[data-diploma]").dataset.diploma);
+  history.replaceState({ ...history.state, catalogo: { abertos, extras, y: scrollY, texto: est.texto } }, "");
+}
+let restauracaoCatalogo = history.state?.catalogo;
+function restaurarCatalogo() {
+  const salvo = restauracaoCatalogo;
+  restauracaoCatalogo = null;
+  if (!salvo || salvo.texto !== est.texto) return;
+  for (const d of $("temas").querySelectorAll("[data-diploma]")) {
+    d.open = salvo.abertos.includes(d.dataset.diploma);
+    if (salvo.extras.includes(d.dataset.diploma)) d.querySelector("[data-ver-artigos]")?.click();
+  }
+  requestAnimationFrame(() => scrollTo(0, salvo.y));
+}
+addEventListener("pagehide", guardarCatalogo);
 
 function atualizarModoBotoes() {
   for (const b of $("modoTemas").querySelectorAll("[data-modo]")) {
@@ -188,10 +209,8 @@ function desenhar() {
 $("modoTemas").addEventListener("click", (e) => {
   const b = e.target.closest("[data-modo]");
   if (!b || b.dataset.modo === est.modo) return;
-  est.modo = b.dataset.modo;
-  est.texto = $("f").value = "";
-  est.ref = "";
-  desenhar();
+  guardarCatalogo();
+  location.assign(b.dataset.modo === "legislacao" ? "?modo=legislacao" : location.pathname);
 });
 
 $("temas").addEventListener("click", (e) => {
@@ -211,13 +230,16 @@ $("temas").addEventListener("click", (e) => {
     return;
   }
   const a = e.target.closest("[data-leg-ref]");
-  if (!a || e.ctrlKey || e.metaKey) return;
-  e.preventDefault();
-  est.modo = "legislacao";
-  est.ref = a.dataset.legRef;
-  est.tribunal = "";
-  desenhar();
-  scrollTo(0, 0);
+  if (!a || e.defaultPrevented) return;
+  guardarCatalogo();
+  // A navegação nativa cria uma entrada no histórico e preserva o link em novas guias.
+  if (!est.ref) {
+    const u = new URL(a.href);
+    const p = new URLSearchParams(location.search);
+    if (p.has("f")) u.searchParams.set("f", p.get("f"));
+    u.searchParams.set("diploma", a.dataset.legRef.split(":")[0]);
+    a.href = u.href;
+  }
 });
 
 try {
@@ -235,7 +257,17 @@ try {
   $("preferencias").open = est.dif;
   $("todasAreas").onclick = () => {
     if (est.modo === "legislacao") {
-      if (est.ref) { est.ref = ""; }
+      if (est.ref) {
+        // Se viemos do catálogo desta página, voltar restaura a árvore e a rolagem.
+        const anterior = document.referrer ? new URL(document.referrer) : null;
+        if (anterior && anterior.origin === location.origin && anterior.pathname === location.pathname && anterior.searchParams.get("modo") === "legislacao" && !anterior.searchParams.has("ref") && history.length > 1) {
+          history.back(); return;
+        }
+        const u = new URLSearchParams({ modo: "legislacao" });
+        if (est.texto) u.set("f", est.texto);
+        u.set("diploma", est.ref.split(":")[0]);
+        location.assign("?" + u); return;
+      }
       else { est.texto = $("f").value = ""; }
     } else {
       est.area = est.texto = $("f").value = "";
