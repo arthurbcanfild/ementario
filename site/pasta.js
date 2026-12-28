@@ -18,11 +18,11 @@ function htmlTrechos(d) {
 }
 function desenharCaderno() {
   const c=selecaoCaderno(), painel=$("painelCaderno"); painel.hidden=!c;
-  if(!c)return;
-  $("nomeCaderno").textContent=c.nome; $("objetivoCaderno").value=c.objetivo??"";
+  if(!c){ $("relatorioPasta").disabled=!docs.length; return; }
+  $("objetivoCaderno").value=c.objetivo??"";
   const l=pesquisasDe(c); $("totalPesquisas").textContent=`Consultas registradas (${l.length})`;
   $("consultasCaderno").innerHTML=l.length?`<ul class="consultas-salvas">${l.map(p=>`<li><div><a href="${esc(enderecoPesquisa(p))}">${esc(p.q)}</a><p class="nota">${Number.isInteger(p.total)?quantosAcordaos(p.total)+" na data da consulta · ":""}${esc(p.escopo?.join(", ")||"Tribunais da consulta")}${filtrosRelatorio(p.filtros)?` · ${esc(filtrosRelatorio(p.filtros))}`:""}</p></div><button type="button" class="botao texto" data-retirar-pesquisa="${esc(p.id)}">Retirar</button></li>`).join("")}</ul>`:'<p class="nota">Use Salvar pesquisa na página de resultados para registrar uma consulta neste caderno.</p>';
-  $("relatorioCaderno").disabled=!docs.length&&!l.length&&!(typeof c.objetivo==="string" && c.objetivo.trim());
+  $("relatorioPasta").disabled=!docs.length&&!l.length&&!(typeof c.objetivo==="string" && c.objetivo.trim());
 }
 function desenhar() {
   todos = lerPasta(); colecoes = lerColecoes();
@@ -32,12 +32,12 @@ function desenhar() {
   $("gerirColecao").hidden = filtro === "*" || !filtro;
   $("vazia").hidden = !!todos.length || filtro !== "*"; $("cheia").hidden = !todos.length && filtro === "*";
   $("vaziaColecao").hidden = !!docs.length;
-  $("total").textContent = quantosAcordaos(docs.length); desenharCaderno(); $("relatorioPasta").hidden=!!selecaoCaderno();
+  $("total").textContent = quantosAcordaos(docs.length); desenharCaderno();
   $("esvaziar").hidden = filtro !== "*" || !docs.length;
   $("exportarPasta").hidden = !docs.length;
   $("exportarBackup").disabled = filtro === "*" ? (!todos.length && !colecoes.length) : (!docs.length && !selecaoCaderno());
-  $("lista").innerHTML = docs.map((d, i) => itemAcordao(d, [], i, { pasta: true, comparar: comparacao.botao(d), nota: `<div class="pasta-organizar"><label class="pasta-colecao"><span>Caderno</span><select class="campo" data-colecao="${esc(d.uid)}" aria-label="Caderno de ${esc(d.processo)}">${opcoes(colecaoDe(d,colecoes))}</select></label><label class="minha-nota"><span>Minha anotação</span><textarea class="campo" rows="1" maxlength="600" data-nota="${esc(d.uid)}" placeholder="Ex.: usar no pedido de danos morais">${esc(d.nota)}</textarea></label></div><div data-trechos-doc="${esc(d.uid)}">${htmlTrechos(d)}</div>` })).join("");
-  for (const c of $("lista").querySelectorAll("[data-nota]")) if (c.value) crescer(c);
+  $("lista").innerHTML = docs.map((d, i) => itemAcordao(d, [], i, { pasta: true, comparar: comparacao.botao(d), nota: `<details class="pasta-detalhe" data-organizar="${esc(d.uid)}"><summary>Organizar e anotar <span>${d.nota?" · Com anotação":""}</span></summary><div class="pasta-organizar"><label class="pasta-colecao"><span>Caderno</span><select class="campo" data-colecao="${esc(d.uid)}" aria-label="Caderno de ${esc(d.processo)}">${opcoes(colecaoDe(d,colecoes))}</select></label><label class="minha-nota"><span>Minha anotação</span><textarea class="campo" rows="1" maxlength="600" data-nota="${esc(d.uid)}" placeholder="Ex.: usar no pedido de danos morais">${esc(d.nota)}</textarea></label></div></details><div data-trechos-doc="${esc(d.uid)}">${htmlTrechos(d)}</div>` })).join("");
+
 }
 $("lista").addEventListener("click", e => {
   const retirar=e.target.closest("[data-retirar-trecho]");
@@ -51,6 +51,7 @@ $("lista").addEventListener("click", e => {
   if (!tirar(b.dataset.uid)) return recado("Seu navegador não deixou retirar a decisão.");
   desenhar(); recado("Tirado da pasta."); ($("lista").querySelector("button") ?? $("colecaoFiltro")).focus({ preventScroll: true });
 });
+$("lista").addEventListener("toggle", e => { if (e.target.matches("details[data-organizar]") && e.target.open) crescer(e.target.querySelector("[data-nota]")); }, true);
 const crescer = c => { c.style.height = "auto"; c.style.height = `${c.scrollHeight + 4}px`; };
 document.addEventListener("ementario:destaque",e=>{
   const d=lerPasta().find(x=>x.uid===e.detail.uid); if(!d)return;
@@ -60,7 +61,7 @@ document.addEventListener("ementario:destaque",e=>{
 });
 $("objetivoCaderno").addEventListener("input",e=>{
   if(!anotarColecao(filtro,e.target.value))return recado("Seu navegador não deixou guardar a observação.");
-  colecoes=lerColecoes(); const c=selecaoCaderno(); $("relatorioCaderno").disabled=!docs.length&&!pesquisasDe(c).length&&!e.target.value.trim();
+  colecoes=lerColecoes(); const c=selecaoCaderno(); $("relatorioPasta").disabled=!docs.length&&!pesquisasDe(c).length&&!e.target.value.trim();
 });
 $("consultasCaderno").addEventListener("click",e=>{
   const b=e.target.closest("[data-retirar-pesquisa]"); if(!b)return;
@@ -73,6 +74,7 @@ $("lista").addEventListener("change", e => {
   const uid = c.dataset.colecao, id = c.value, nome = colecoes.find(x => x.id === id)?.nome;
   if (!atribuirColecao(uid,id)) { c.value = colecaoDe(docs.find(x => x.uid === uid),colecoes); return recado("Seu navegador não deixou mover a decisão."); }
   desenhar(); const foco = [...$("lista").querySelectorAll("[data-colecao]")].find(x => x.dataset.colecao === uid) ?? $("colecaoFiltro");
+  if (foco.matches("[data-colecao]")) foco.closest("details").open = true;
   foco.focus({preventScroll:true}); recado(nome ? `Decisão movida para ${nome}.` : "Decisão removida do caderno.");
 });
 $("colecaoFiltro").onchange = e => { filtro = e.target.value; desenhar(); };
@@ -104,7 +106,7 @@ function montarRelatorio() {
   $("imprimirRelatorio").href=urlPdf;
 }
 function abrirRelatorio(){ $("relatorioEmentas").checked=false;montarRelatorio();dlgRel.showModal(); }
-$("relatorioPasta").onclick=$("relatorioCaderno").onclick=abrirRelatorio;
+$("relatorioPasta").onclick=abrirRelatorio;
 $("relatorioEmentas").onchange=montarRelatorio;
 $("baixarRelatorio").onclick=()=>{
   const url=URL.createObjectURL(new Blob([docxRelatorio(blocos)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}));
@@ -128,6 +130,7 @@ $("exportarBackup").onclick = () => {
 $("importarBackup").onchange = async (e) => {
   const arquivo = e.target.files?.[0];
   e.target.value = "";
+  e.target.closest("details").open = false;
   if (!arquivo) return;
   try {
     const r = importarBackupLocal(await arquivo.text());
@@ -140,5 +143,20 @@ $("importarBackup").onchange = async (e) => {
   }
 };
 for (const d of [$("folhaIa"), $("editarColecao")]) d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-fechar]")) d.close(); });
+for (const menu of document.querySelectorAll(".pasta-menu")) {
+  menu.addEventListener("click", e => {
+    if (e.target.closest("button") && !e.target.closest("summary")) {
+      const resumo = menu.querySelector("summary");
+      if (!document.querySelector("dialog[open]")) resumo.focus({preventScroll:true});
+      menu.open = false;
+    }
+  });
+  menu.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+  });
+}
+document.addEventListener("click", e => {
+  for (const menu of document.querySelectorAll(".pasta-menu[open]")) if (!menu.contains(e.target)) menu.open = false;
+});
 addEventListener("storage", e => { if (e.key === "ementario.pasta" || e.key === "ementario.colecoes-v1" || e.key === null) desenhar(); });
 desenhar();
