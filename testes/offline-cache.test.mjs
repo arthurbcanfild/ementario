@@ -21,7 +21,7 @@ test("cache offline limita downloads e preserva os índices entre atualizações
   vm.runInNewContext(fs.readFileSync("site/sw.js", "utf8"), {
     self, URL, caches: {
       open: async () => cache,
-      keys: async () => ["ementario-offline-v1", "ementario-offline-v2", "ementario-offline-v3", "ementario-offline-v4", "ementario-offline-v5", "ementario-offline-v6", "ementario-offline-v7", "ementario-offline-v8", "ementario-offline-v9", "ementario-offline-v10", "ementario-offline-v11", "ementario-offline-v12", "ementario.indice", "outro"],
+      keys: async () => ["ementario-offline-v1", "ementario-offline-v2", "ementario-offline-v3", "ementario-offline-v4", "ementario-offline-v5", "ementario-offline-v6", "ementario-offline-v7", "ementario-offline-v8", "ementario-offline-v9", "ementario-offline-v10", "ementario-offline-v11", "ementario-offline-v12", "ementario-offline-v13", "ementario.indice", "outro"],
       delete: async k => { removidos.push(k); }
     }
   });
@@ -36,7 +36,7 @@ test("cache offline limita downloads e preserva os índices entre atualizações
   assert.ok(baixados.length > 20);
   assert.ok(ativou);
   await executar("activate");
-  assert.deepEqual(removidos, ["ementario-offline-v1", "ementario-offline-v2", "ementario-offline-v3", "ementario-offline-v4", "ementario-offline-v5", "ementario-offline-v6", "ementario-offline-v7", "ementario-offline-v8", "ementario-offline-v9", "ementario-offline-v10", "ementario-offline-v11", "ementario-offline-v12"]);
+  assert.deepEqual(removidos, ["ementario-offline-v1", "ementario-offline-v2", "ementario-offline-v3", "ementario-offline-v4", "ementario-offline-v5", "ementario-offline-v6", "ementario-offline-v7", "ementario-offline-v8", "ementario-offline-v9", "ementario-offline-v10", "ementario-offline-v11", "ementario-offline-v12", "ementario-offline-v13"]);
   assert.ok(assumiu);
   for (const req of [
     { method: "GET", url: "https://exemplo.test/dados/STJ/indice.json?v=1", headers: new Headers() },
