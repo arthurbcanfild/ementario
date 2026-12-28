@@ -3847,6 +3847,97 @@
   ]
  },
  {
+  "slug": "reforma-tributaria",
+  "titulo": "Reforma tributária do consumo (IBS e CBS)",
+  "area": "Tributário",
+  "tribunais": [
+   "STF",
+   "STJ",
+   "TJSC"
+  ],
+  "pergunta": "O que muda com a reforma tributária do consumo e o que os tribunais já decidiram sobre as novas regras?",
+  "apelidos": "reforma tributária, nova reforma tributária, reforma tributária do consumo, IBS, CBS, IVA dual, imposto sobre bens e serviços, contribuição sobre bens e serviços, imposto seletivo, novo sistema tributário, transição tributária, EC 132/2023, LC 214/2025, LC 227/2026, Comitê Gestor do IBS",
+  "pesquisa": "\"reforma tributária\"",
+  "filtros": {
+   "de": "2023-12-20"
+  },
+  "noTitulo": "reforma tributari[ao]|\\b(?:ibs|cbs)\\b|imposto sobre bens e servicos|contribuicao (?:social )?sobre bens e servicos|imposto seletivo|(?:lei complementar|\\blc)\\s*(?:n[.oº]*\\s*)?214\\s*/\\s*2025\\b|extincao (?:do|de) icms.{0,60}2033",
+  "noTexto": "reforma tributari[ao]|imposto sobre bens e servicos|contribuicao (?:social )?sobre bens e servicos|imposto seletivo|(?:\\bec|emenda constitucional)\\s*(?:n[.oº]*\\s*)?132\\s*/\\s*2023|(?:lei complementar|\\blc)\\s*(?:n[.oº]*\\s*)?214\\s*/\\s*2025\\b|extincao (?:do|de) icms.{0,60}2033",
+  "foraDoTitulo": "imposto sobre grandes fortunas|reforma (?:previdenciari[ao]|trabalhista)",
+  "lados": {
+   "favor": "Acolheram a pretensão sobre a regra impugnada",
+   "contra": "Rejeitaram a pretensão sobre a regra impugnada"
+  },
+  "recortes": [
+   {
+    "nome": "IBS, CBS e tributação no destino",
+    "regra": "\\b(?:ibs|cbs)\\b|imposto sobre bens e servicos|contribuicao (?:social )?sobre bens e servicos|tributacao no destino"
+   },
+   {
+    "nome": "Transição e tributos antigos",
+    "regra": "transicao|\\b(?:icms|iss|pis|cofins|ipi)\\b|\\b2033\\b|anterioridade"
+   },
+   {
+    "nome": "Créditos, não cumulatividade e restituição",
+    "regra": "creditamento|creditos?|nao cumulativ|ressarcimento|restituicao|split payment"
+   },
+   {
+    "nome": "Imposto Seletivo",
+    "regra": "imposto seletivo"
+   },
+   {
+    "nome": "Regimes diferenciados e benefícios",
+    "regra": "aliquotas? (?:zero|reduzid)|reducao (?:a zero|de aliquota)|beneficio tributario|cashback|cesta basica|regime (?:especifico|diferenciado)|simples nacional"
+   },
+   {
+    "nome": "Pessoas com deficiência e autismo",
+    "regra": "pessoas? com deficiencia|transtorno do espectro autista|\\bpcd\\b|\\btea\\b"
+   },
+   {
+    "nome": "Comitê Gestor e contencioso administrativo",
+    "regra": "comite gestor|\\bcgibs\\b|processo administrativo tributario|contencioso|reparticao de receitas"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "reforma tributari[ao]|imposto sobre bens e servicos|contribuicao (?:social )?sobre bens e servicos|imposto seletivo|\\bec 132\\b|lei complementar (?:214|227)\\b",
+  "semComparacao": "A reforma ainda está em implantação. Os casos encontrados tratam de questões distintas e não permitem afirmar que os tribunais adotam entendimentos coincidentes ou divergentes.",
+  "tambem": [
+   "\"imposto sobre bens e serviços\"",
+   "\"contribuição sobre bens e serviços\"",
+   "\"imposto seletivo\"",
+   "\"lei complementar 214\"",
+   "\"lei complementar 227\"",
+   "\"emenda constitucional 132\""
+  ],
+  "leis": [
+   {
+    "nome": "ADIs 8.053 e 8.071 do STF",
+    "desde": "2026-12-21",
+    "texto": "O relator homologou acordo com eficácia imediata: a cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo foi adiada para 1º/03/2027. Janeiro e fevereiro seguem em adaptação, com o regime de 2026. Em 22/12 houve destaque no julgamento virtual; o referendo do Plenário ainda não foi concluído. As obrigações fiscais aplicáveis continuam exigíveis.",
+    "link": "https://noticias.stf.jus.br/postsnoticias/reforma-tributaria-stf-convoca-sessao-extraordinaria-para-analisar-acordo-que-adia-cobranca-de-novos-tributos/"
+   },
+   {
+    "nome": "Emenda Constitucional 132/2023",
+    "desde": "2023-12-21",
+    "texto": "Cria o modelo de IVA dual: IBS de competência compartilhada entre estados, DF e municípios e CBS federal. Institui também o Imposto Seletivo. O desenho constitucional prevê substituição progressiva de ICMS e ISS entre 2029 e 2032 e implantação integral do novo modelo em 2033.",
+    "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+   },
+   {
+    "nome": "Lei Complementar 214/2025",
+    "desde": "2025-01-16",
+    "texto": "Regulamenta IBS, CBS e Imposto Seletivo, incluindo hipóteses de incidência, creditamento, devolução de tributos (cashback), regimes diferenciados e regras de transição. Cada dispositivo tem seu próprio início de produção de efeitos. Consulte a redação atualizada, com as alterações posteriores.",
+    "link": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+   },
+   {
+    "nome": "Lei Complementar 227/2026",
+    "desde": "2026-01-14",
+    "texto": "Institui o Comitê Gestor do IBS e disciplina o processo administrativo tributário e a distribuição da arrecadação. Também altera a LC 214/2025 e estabelece normas gerais sobre o ITCMD. Esses pontos têm regras próprias de vigência e não significam que a transição terminou.",
+    "link": "https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-227-13-janeiro-2026-798657-publicacaooriginal-177770-pl.html"
+   }
+  ]
+ },
+ {
   "slug": "aposentadoria-especial",
   "enunciados": [
    2006,
