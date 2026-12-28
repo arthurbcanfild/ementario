@@ -7,7 +7,7 @@ O [endereço anterior no GitHub Pages](https://arthurbcanfild.github.io/projeto-
 Site público, sem login e sem anúncios, para pesquisar acórdãos dos últimos 5 anos. A busca roda no navegador e lê só os pedaços do índice de que precisa, então não há servidor de busca nem IA paga: o resultado vem direto da base.
 
 - **Pesquisa** por palavras, número do processo, frase exata, exclusão e sinônimos jurídicos, com filtros, placar do que aconteceu com os recursos e link oficial em cada acórdão.
-- **Temas:** 126 temas, 23 deles trabalhistas, só com o TST. Nos demais, STJ e TJSC lado a lado, recortes, placar por ano, súmulas e temas do STF e do STJ, e um resumo feito por IA a partir das ementas.
+- **Temas:** 183 temas, 23 deles trabalhistas, só com o TST. Nos demais, STJ e TJSC lado a lado, recortes, placar por ano, súmulas e temas do STF e do STJ, e um resumo feito por IA a partir das ementas.
 - **Minha pasta:** organiza acórdãos, pesquisas, anotações e destaques em cadernos locais. Permite copiar citações e gerar relatórios em Word ou imprimir pelo navegador.
 - **Cobertura:** o que há na base, até quando, e quais tribunais faltam e por quê.
 
