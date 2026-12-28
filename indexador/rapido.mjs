@@ -4,7 +4,7 @@
 import { execFileSync } from "node:child_process"; import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url";
 
 // Arquivos do site que também entram na conta da base e dos temas (busca, regras de texto…): acha sozinho, seguindo os "import" da montagem.
-export function daConta(inicio = ["montar", "temas", "assuntos", "mudar", "conferir_notas"].map((x) => `indexador/${x}.mjs`)) {
+export function daConta(inicio = ["montar", "legislacao", "citacoes", "temas", "assuntos", "mudar", "conferir_notas"].map((x) => `indexador/${x}.mjs`)) {
   const vistos = new Set(), fila = [...inicio];
   for (let f; (f = fila.pop());) {
     if (vistos.has(f)) continue; vistos.add(f);

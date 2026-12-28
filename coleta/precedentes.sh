@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."; no_ar=${PRECEDENTES_NO_AR:-https://arthurbcanfild.github.io/projeto-jurisprudencia/dados/precedentes}; mkdir -p dados/precedentes
 uma() {
   local t=$1 arq=dados/precedentes/$1.json dia
-  if python3 "coleta/precedentes_${t,,}.py" "$arq"; then return 0; fi
+  if [ "${SO_COPIA:-}" != "1" ] && python3 "coleta/precedentes_${t,,}.py" "$arq"; then return 0; fi
   data() { python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["atualizado"])' "$arq.tmp"; }
   if curl -sSf -m 60 --retry 3 -o "$arq.tmp" "$no_ar/$t.json" && dia=$(data); then :
   elif [ -f "coleta/reserva/$t.json.gz" ] && gunzip -c "coleta/reserva/$t.json.gz" > "$arq.tmp" && dia=$(data); then :

@@ -298,9 +298,10 @@ test("acompanhar assunto: só conta o que entrou depois, soma o que não foi vis
   m.set([...m.keys()][0], "{"); assert.deepEqual(A.lerAcompanhados(), []); delete globalThis.localStorage;
 });
 
-test("ordem da lista à mão: dois botões, um marcado", async () => {
-  const { botoesOrdem } = await import("../site/pecas.js"), h = botoesOrdem("recentes");
-  assert.deepEqual([...h.matchAll(/data-ordem="(\w+)" aria-pressed="(\w+)">([^<]+)/g)].map((m) => m.slice(1)), [["relevancia", "false", "Principais"], ["recentes", "true", "Mais recentes"]]);
+test("ordem da lista à mão: três botões, um marcado", async () => {
+  const { botoesOrdem } = await import("../site/pecas.js"), h = botoesOrdem("recentes", { citacoes: true });
+  assert.doesNotMatch(botoesOrdem("recentes"), /Mais citados/);
+  assert.deepEqual([...h.matchAll(/data-ordem="(\w+)" aria-pressed="(\w+)">([^<]+)/g)].map((m) => m.slice(1)), [["relevancia", "false", "Principais"], ["recentes", "true", "Mais recentes"], ["citacoes", "false", "Mais citados"]]);
 });
 
 test("modo escuro: toda página escolhe a cor antes de carregar o estilo, e nenhuma cor fixa escapa da troca", () => {

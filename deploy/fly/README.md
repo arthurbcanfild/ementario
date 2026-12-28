@@ -54,7 +54,9 @@ node deploy/fly/testar.mjs http://127.0.0.1:8080/
 docker stop ementario-local
 ```
 
-O teste aceita uma segunda URL com os índices originais da mesma coleta para comparar as contagens e os dez primeiros julgados de cada pesquisa.
+O teste aceita uma segunda URL com os índices originais da mesma coleta para comparar as contagens e os dez primeiros julgados de cada pesquisa. Quando a base já inclui a expansão legislativa (`leg: 1`, `legislacao.json`) e o grafo de citações (`citacoes/`), `deploy/fly/testar.mjs` também valida automaticamente consultas legislativas, HTTP Range `206` em `citacoes/grafo-0.bin` e a conferência de UID ao abrir decisões citadas.
+
+Para montar `Dockerfile.completo` a partir de um espelho/staging de reindexação (com `checksums.json` opcional validado em SHA-256), passe `--build-arg ORIGEM_DADOS=<url-ou-caminho>`. Os blocos de `listas` e `posicoes` que já vêm compactados em DEFLATE bruto pelo indexador são preservados sem recompactação pelo `compactar.py`.
 
 A inicialização usa o endereço público do app nas páginas, no mapa do site e nos links de compartilhamento. Para domínio próprio, configure DOMINIO_PUBLICO somente com o nome do host, após configurar DNS e certificado no Fly.
 

@@ -58,11 +58,14 @@ export function ligarComparacao(documentos) {
     $("colunasComparacao").innerHTML = selecionados.map((d,i) => cartaoComparacao(d,i,matchMedia(selecionados.length === 3 ? "(min-width: 65rem)" : "(min-width: 50rem)").matches)).join("");
     $("copiarComparacao").disabled = !selecionados.length;
   }
-  $("lista").addEventListener("click", e => {
-    const b = e.target.closest("[data-comparar]"); if (!b) return;
-    const d = documentos().find(x => x?.uid === b.dataset.uid), r = alternarComparacao(selecionados,d);
+  function alternar(d) {
+    const r = alternarComparacao(selecionados,d);
     if (r.erro) return recado(r.erro);
     selecionados = r.lista; atualizar();
+  }
+  $("lista").addEventListener("click", e => {
+    const b = e.target.closest("[data-comparar]"); if (!b) return;
+    alternar(documentos().find(x => x?.uid === b.dataset.uid));
   });
   $("abrirComparacao").onclick = () => { desenhar(); modal.showModal(); };
   const focarComparacao = () => { const b = document.querySelector("[data-comparar]"); (b?.closest("details:not([open])")?.querySelector("summary") ?? b)?.focus({preventScroll:true}); };
@@ -77,5 +80,5 @@ export function ligarComparacao(documentos) {
     const c = e.target.closest("[data-citar]"); if (c && selecionados[Number(c.dataset.citar)]) copiarCitacoes([selecionados[Number(c.dataset.citar)]]);
   });
   atualizar();
-  return { botao: d => botaoComparar(d,tem(d)), atualizar };
+  return { botao: d => botaoComparar(d,tem(d)), atualizar, alternar };
 }

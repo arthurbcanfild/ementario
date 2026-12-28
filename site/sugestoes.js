@@ -2,6 +2,7 @@
 import { semAcento, radical, tokens, VAZIAS } from "./nucleo/texto.js";
 import { FALA } from "./nucleo/busca.js";
 import { GRUPOS } from "./nucleo/sinonimos.js";
+import { sugerirLegislacao } from "./nucleo/legislacao.js";
 import { esc, num, paginaTema } from "./formatar.js";
 import { ranquearTemas } from "./pesquisa-inteligente.js";
 
@@ -10,15 +11,17 @@ const TERMOS = [...new Set(GRUPOS.flat().map((x) => x.trim()).filter((x) => x.in
 // cada palavra escrita precisa abrir alguma palavra do alvo
 const casa = (escritas, alvo) => escritas.length > 0 && escritas.every((x) => alvo.some((y) => y.startsWith(x)));
 
-export function sugerir(texto, temas) {
+export function sugerir(texto, temas, catalogoLeg = null) {
   // O formulário encaminha textos longos ao leitor de minutas.
   if (texto.length > 160) return { temas: [], termos: [] };
   const ps = palavras(texto).filter((x) => !VAZIAS.has(x)); if (ps.join("").length < 3) return { temas: [], termos: [] };
   const ranqueados=ranquearTemas(texto, temas, true).map(x=>x.tema);
   const outros=temas.filter(t=>!ranqueados.includes(t) && casa(ps,palavras(`${t.titulo} ${t.pergunta} ${t.pesquisa ?? ""} ${t.area} ${t.busca ?? ""}`)));
+  const legislacao = sugerirLegislacao(texto, catalogoLeg, 3);
   return {
     temas: [...ranqueados,...outros].slice(0,3),
     termos: TERMOS.filter(([, alvo]) => casa(ps, alvo)).map(([t]) => t).filter((t) => semAcento(t) !== semAcento(texto.trim())).sort((a, b) => a.length - b.length).slice(0, 4),
+    ...(legislacao.length ? { legislacao } : {}),
   };
 }
 // Filtro da página de Temas: por área e pelo que a pessoa digita. Acha pelo título, pela pergunta, pelos recortes e por outros nomes do assunto.
@@ -80,7 +83,7 @@ export function palavrasConhecidas(assuntos) {
 const TRABALHO = /\b(?:horas? extras?|clt|demissao|demitid[oa]s?|reclama(?:nte|da|cao trabalhista)|verbas? rescisori\w*|vinculo (?:de emprego|empregaticio)|justa causa|aviso previo|adicional (?:de insalubridade|noturno|de periculosidade)|insalubridade|intervalo intrajornada|jornada de trabalho|equiparacao salarial|acumulo de funcao|terceirizacao|rescisao indireta|estabilidade (?:da )?gestante|banco de horas|13o? salario|assedio moral no trabalho|empregad[oa]s?|empregador\w*)\b/;
 export const assuntoDeTrabalho = (q) => TRABALHO.test(semAcento(q).replace(/\s+/g, " "));
 
-export function ligarSugestoes(campo, caixa, temas, pesquisar) {
+export function ligarSugestoes(campo, caixa, temas, pesquisar, { catalogoLeg = () => null, aoEscolherLeg = null } = {}) {
   let opcoes = [], n = -1;
   const fechar = () => { caixa.hidden = true; n = -1; campo.setAttribute("aria-expanded", "false"); campo.removeAttribute("aria-activedescendant"); };
   const marcar = (i) => {
@@ -88,9 +91,13 @@ export function ligarSugestoes(campo, caixa, temas, pesquisar) {
     if (n >= 0) { campo.setAttribute("aria-activedescendant", opcoes[n].id); opcoes[n].scrollIntoView({ block: "nearest" }); } else campo.removeAttribute("aria-activedescendant");
   };
   const abrir = () => {
-    const s = sugerir(campo.value, temas()); if (!s.temas.length && !s.termos.length) return fechar();
+    const s = sugerir(campo.value, temas(), catalogoLeg());
+    const legs = s.legislacao ?? [];
+    if (!s.temas.length && !s.termos.length && !legs.length) return fechar();
     let i = 0;
-    caixa.innerHTML = s.termos.map((t) => `<a role="option" id="sug${i++}" href="?q=${encodeURIComponent(t)}" data-q="${esc(t)}">${esc(t)}</a>`).join("") +
+    caixa.innerHTML =
+      legs.map((l) => `<a role="option" id="sug${i++}" class="sug-leg" href="?leg=${encodeURIComponent(l.id)}" data-leg="${esc(l.id)}"><b>${esc(l.rotulo)}</b><small>Legislação${l.n != null ? ` · ${num(l.n)} decisões` : l.subtitulo ? ` · ${esc(l.subtitulo)}` : ""}</small></a>`).join("") +
+      s.termos.map((t) => `<a role="option" id="sug${i++}" href="?q=${encodeURIComponent(t)}" data-q="${esc(t)}">${esc(t)}</a>`).join("") +
       s.temas.map((t) => `<a role="option" id="sug${i++}" class="tema" data-area="${esc(t.area)}" href="${paginaTema(esc(t.slug))}"><b>${esc(t.titulo)}</b><small>Tema pronto, ${num(t.total)} acórdãos</small></a>`).join("");
     opcoes = [...caixa.children]; caixa.hidden = false; campo.setAttribute("aria-expanded", "true"); marcar(-1);
   };
@@ -101,7 +108,17 @@ export function ligarSugestoes(campo, caixa, temas, pesquisar) {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); const t = opcoes.length + 1; marcar(((n + 1 + (e.key === "ArrowDown" ? 1 : t - 1)) % t) - 1); }
     if (e.key === "Enter" && n >= 0) { e.preventDefault(); opcoes[n].click(); }
   });
-  caixa.addEventListener("click", (e) => { const o = e.target.closest("[data-q]"); if (o && !e.ctrlKey && !e.metaKey) { e.preventDefault(); fechar(); pesquisar(o.dataset.q); } });
+  caixa.addEventListener("click", (e) => {
+    const leg = e.target.closest("[data-leg]");
+    if (leg && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault(); fechar();
+      if (aoEscolherLeg) aoEscolherLeg(leg.dataset.leg);
+      else pesquisar(leg.dataset.leg);
+      return;
+    }
+    const o = e.target.closest("[data-q]");
+    if (o && !e.ctrlKey && !e.metaKey) { e.preventDefault(); fechar(); pesquisar(o.dataset.q); }
+  });
   document.addEventListener("click", (e) => { if (!caixa.contains(e.target) && e.target !== campo) fechar(); });
   return fechar;
 }

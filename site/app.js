@@ -19,29 +19,39 @@ import { lerAcompanhados, acompanhado, acompanhar, largar, conferir, incluirTrib
 
 const PAGINA = 10, NA_IA = 15;
 let pesquisaAtual = null, falhouCobertura = false;
-let estado = { q: "", t: [], filtros: {}, ordem: "relevancia" }, atual = null, mostrados = [], vez = 0, cobertura = null, temas = [], naTela = "", fecharSugestoes = () => {};
+let estado = { q: "", t: [], filtros: {}, ordem: "relevancia" }, atual = null, mostrados = [], vez = 0, cobertura = null, temas = [], catalogoLeg = null, naTela = "", fecharSugestoes = () => {};
 
 const umaVez = (f) => { let p; return () => (p ??= f().catch((e) => { p = null; throw e; })); }; // baixa só quando precisa, e uma vez
 const lerJson = (n) => fonte.json(n, true);
 const assuntos = umaVez(() => lerJson("assuntos.json")), teses = umaVez(() => lerJson("entendimentos/teses.json").then((x) => x.teses));
+const carregarCatalogoLeg = umaVez(() => lerJson("legislacao.json").then((x) => (catalogoLeg = x)).catch(() => null));
 const comparacao = ligarComparacao(() => mostrados);
-const leitor = ligarLeitor(() => mostrados, d => destaques(d.ementa, atual.consulta));
+const leitor = ligarLeitor(() => mostrados, d => destaques(d.ementa, atual.consulta), {
+  buscador,
+  tribunais: () => (cobertura ? ondeBuscar() : []),
+  compararDe: (d) => comparacao.botao(d),
+  aoComparar: (d) => comparacao.alternar(d),
+});
 const atualizarGuia = ligarGuia(irPara);
-atualizarGuia(!new URLSearchParams(location.search).get("q"));
+const temBuscaAtiva = (e = estado) => Boolean(e.q || e.filtros.legislacao?.length);
+atualizarGuia(!new URLSearchParams(location.search).get("q") && !new URLSearchParams(location.search).get("leg"));
 
 // ---------- endereço: a pesquisa inteira cabe no link
 function lerEndereco() {
   const p = new URLSearchParams(location.search), f = {};
   for (const k of Object.keys(CAMPOS)) if (p.has(k)) f[k] = p.getAll(k);
+  const legs = [...p.getAll("leg"), ...p.getAll("legislacao")].map((x) => x.trim().toUpperCase()).filter(Boolean);
+  if (legs.length) f.legislacao = [...new Set(legs)];
   if (/^[A-Z]{2,4}\d?$/.test(p.get("tribunal") ?? "")) f.tribunal = [p.get("tribunal")];
   for (const k of ["de", "ate"]) if (/^\d{4}-\d\d-\d\d$/.test(p.get(k) ?? "")) f[k] = p.get(k);
-  return { q: p.get("q") ?? "", t: p.getAll("t"), filtros: f, ordem: p.get("ordem") === "recentes" ? "recentes" : "relevancia" };
+  const ord = p.get("ordem");
+  return { q: p.get("q") ?? "", t: p.getAll("t"), filtros: f, ordem: ord === "recentes" || ord === "citacoes" ? ord : "relevancia" };
 }
 function gravarEndereco() {
   const p = new URLSearchParams();
   if (estado.q) p.set("q", estado.q);
   for (const t of estado.t) p.append("t", t);
-  for (const [k, v] of Object.entries(estado.filtros)) for (const x of [v].flat()) if (x) p.append(k, x);
+  for (const [k, v] of Object.entries(estado.filtros)) for (const x of [v].flat()) if (x) p.append(k === "legislacao" ? "leg" : k, x);
   if (estado.ordem !== "relevancia") p.set("ordem", estado.ordem);
   const url = p.size ? "?" + p : location.pathname;
   if (url !== location.search) history.pushState(null, "", url);
@@ -49,34 +59,38 @@ function gravarEndereco() {
 
 // ---------- pesquisa
 async function pesquisar(gravar = true) {
-  const n = ++vez; pesquisaAtual = null; $("guardarPesquisa").hidden = true; leitor.fechar(); minuta.mostrar(false); atualizarGuia(!estado.q && !minuta.aberta());
+  const n = ++vez; pesquisaAtual = null; $("guardarPesquisa").hidden = true; leitor.fechar(); minuta.mostrar(false);
+  const ativa = temBuscaAtiva();
+  atualizarGuia(!ativa && !minuta.aberta());
   if (gravar) gravarEndereco();
   $("q").value = estado.q;
-  document.title = estado.q ? `${estado.q} | ${CONFIG.nome}` : `${CONFIG.nome}: pesquisa gratuita de jurisprudência`;
-  document.body.classList.toggle("com-busca", !!estado.q); $("inicio").hidden = !!estado.q; desenharAcompanhados(); desenharRecentes();
+  const tituloBusca = estado.q || (estado.filtros.legislacao ?? []).map((x) => nomeDe("legislacao", x)).join(" + ");
+  document.title = tituloBusca ? `${tituloBusca} | ${CONFIG.nome}` : `${CONFIG.nome}: pesquisa gratuita de jurisprudência`;
+  document.body.classList.toggle("com-busca", ativa); $("inicio").hidden = ativa; desenharAcompanhados(); desenharRecentes();
   const limparTela = () => { $("filtrosLaterais").hidden = true; for (const x of ["aviso", "placar", "acoes", "cortes", "ordem", "mais", "ia", "acompanhar"]) $(x).hidden = true; for (const x of ["lista", "ativos", "temaPronto", "pesquisasRelacionadas"]) $(x).replaceChildren(); mostrados = []; };
   // ao só mexer em filtro, a tela antiga fica até a nova chegar: nada pula
-  const mesma = estado.q && estado.q === naTela; if (!mesma) limparTela();
-  if (!estado.q) { document.body.classList.remove("atualizando"); $("carregando").hidden = true; naTela = ""; return; }
+  const chaveTela = `${estado.q}|${(estado.filtros.legislacao ?? []).join(",")}`;
+  const mesma = ativa && chaveTela === naTela; if (!mesma) limparTela();
+  if (!ativa) { document.body.classList.remove("atualizando"); $("carregando").hidden = true; naTela = ""; return; }
   // A busca enviada antes da chegada da cobertura será executada pela inicialização.
   if (!cobertura) { $("carregando").hidden = falhouCobertura; if (falhouCobertura) aviso("<p>Recarregue a página para tentar carregar a base novamente.</p>",true); return; }
   $("carregando").hidden = mesma; document.body.classList.toggle("atualizando", mesma);
   try {
     const r = await buscador.buscar(estado.q, { tribunais: ondeBuscar(), filtros: estado.filtros, ordem: estado.ordem });
     if (n !== vez) return;
-    atual = r; naTela = estado.q; if (mesma) limparTela();
-    pesquisaAtual = retratoPesquisa(estado,r.total,ondeBuscar().length ? ondeBuscar() : cobertura.tribunais.filter(t=>t.padrao!==false).map(t=>t.sigla));
+    atual = r; naTela = chaveTela; if (mesma) limparTela();
+    pesquisaAtual = estado.q ? retratoPesquisa(estado,r.total,ondeBuscar().length ? ondeBuscar() : cobertura.tribunais.filter(t=>t.padrao!==false).map(t=>t.sigla)) : null;
     $("guardarPesquisa").hidden = !pesquisaAtual; desenharRelacionadas();
-    const a = acompanhado(estado), novos = a?.novos ? r.novosNaFrente(a.desde, a.antes) : 0; if (a?.novos && !a.visto) atualizar(a.id, (x) => ({ ...x, visto: true }));
-    desenharAvisos(r, novos); desenharAtivos(); $("acompanhar").hidden = !a && !(r.total && !r.ampliada && !r.semTermo.length && !numeroDoProcesso(estado.q)); marcarAcompanhado(!!a); const fixado = desenharTema(r, n);
+    const a = estado.q ? acompanhado(estado) : null, novos = a?.novos ? r.novosNaFrente(a.desde, a.antes) : 0; if (a?.novos && !a.visto) atualizar(a.id, (x) => ({ ...x, visto: true }));
+    desenharAvisos(r, novos); desenharAtivos(); $("acompanhar").hidden = !a && !(estado.q && r.total && !r.ampliada && !r.semTermo.length && !numeroDoProcesso(estado.q)); marcarAcompanhado(!!a); const fixado = desenharTema(r, n);
     const filtrou = Object.keys(estado.filtros).length; $("total").textContent = quantosAcordaos(r.total);
     $("acoes").hidden = false; $("abrirFiltros").hidden = false;
     $("abrirFiltros").textContent = filtrou ? `Filtros (${Object.keys(estado.filtros).length})` : "Filtros";
     desenharFiltrosLaterais();
-    if (r.total && gravar) lembrar(estado.q);
+    if (r.total && gravar && estado.q) lembrar(estado.q);
     $("cortes").innerHTML = botoesCorte(r.facetas.tribunal, estado.filtros.tribunal?.[0]); $("cortes").hidden = !$("cortes").innerHTML;
     if (r.total > 1 || (r.total && filtrou)) desenharPlacar(r);
-    $("ordem").innerHTML = botoesOrdem(estado.ordem); $("ordem").hidden = r.total < 2;
+    $("ordem").innerHTML = botoesOrdem(estado.ordem === "citacoes" && !r.citacoesDisponiveis ? "relevancia" : estado.ordem, { citacoes: r.citacoesDisponiveis }); $("ordem").hidden = r.total < 2;
     if (r.total) await maisResultados(n); if (n === vez) fixado(); // a lista vem antes da súmula, que é um arquivo à parte
     if (n !== vez) return;
     $("ia").hidden = !r.total;
@@ -94,10 +108,14 @@ const ondeBuscar = () => { const s = doNumero()?.sigla; return s ? comJuizados(s
 
 function desenharAvisos(r, novos = 0) {
   const p = [], numero = numeroDoProcesso(estado.q), x = doNumero(), ts = cobertura.tribunais, tst = ts.find((t) => t.sigla === "TST" && t.padrao === false);
-  if (!r.consulta.grupos.length) p.push("Escreva o assunto com palavras mais específicas, por exemplo: guarda compartilhada.");
+  const temLeg = Boolean(r.consulta.legislacao?.length || estado.filtros.legislacao?.length);
+  if (!r.consulta.grupos.length && !temLeg) p.push("Escreva o assunto com palavras mais específicas, por exemplo: guarda compartilhada.");
   else if (!r.total && Object.keys(estado.filtros).length) p.push("Nenhum acórdão com esses filtros. Retire algum filtro.");
   else if (!r.total && numero) p.push(x?.sigla === "" ? "Este número é de um tribunal que ainda não está na base." : `Nenhum acórdão com este número${x?.sigla ? ` no ${esc(x.sigla)}` : ""}. A base tem só acórdãos, de ${ts.map((t) => t.de).sort()[0].slice(0, 4)} em diante: sentença e decisão de um juiz só não aparecem.`);
   else if (!r.total) p.push("Nenhum acórdão encontrado. Tente menos palavras ou outra forma de dizer o mesmo assunto.");
+  if (r.legislacaoAproximada) p.push("Parte dos índices ainda não foi reprocessada; as referências legislativas nesses resultados são aproximadas.");
+  if (estado.ordem === "citacoes" && !r.citacoesDisponiveis) p.push("A ordenação por citações ainda não está disponível para todos os tribunais selecionados. Exibindo por relevância.");
+  else if (estado.ordem === "citacoes" && r.citacoesParciais) p.push("A contagem considera apenas as partes da base já processadas.");
   if (r.semTermo.length && !numero) p.push(`${r.total ? "A pesquisa seguiu sem" : "Não está na base:"} ${r.semTermo.map((x) => `<b>${esc(x)}</b>`).join(", ")}${r.total ? `, que não ${r.semTermo.length > 1 ? "estão" : "está"} na base` : ""}.`);
   if (novos) p.push(novos === 1 ? "1 acórdão novo neste assunto. Ele vem primeiro." : `${num(novos)} acórdãos novos neste assunto. Eles vêm primeiro.`);
   if (r.ampliada && r.total) p.push("Nenhum acórdão tinha todas as palavras. Estes têm a maior parte delas.");
@@ -279,7 +297,7 @@ $("ativos").onclick = (e) => {
   if (Array.isArray(f[k])) { f[k] = f[k].filter((x) => x !== v); if (!f[k].length) delete f[k]; } else delete f[k];
   estado.filtros = f; pesquisar();
 };
-const renderFiltros = () => htmlFiltros(estado, atual.facetas, cobertura.tribunais);
+const renderFiltros = () => htmlFiltros(estado, atual.facetas, cobertura.tribunais, catalogoLeg);
 function desenharFiltrosLaterais() {
   $("corpoFiltrosLaterais").innerHTML = renderFiltros();
   $("erroFiltrosLaterais").hidden = true;
@@ -292,6 +310,7 @@ function aplicarFiltros(caixa, erro, modal = false) {
   desenharTribunais(); if (modal) $("filtros").close(); pesquisar().then(() => $("total").focus({ preventScroll: true }));
 }
 $("abrirFiltros").onclick = () => {
+  carregarCatalogoLeg();
   $("corpoFiltros").innerHTML = renderFiltros(); $("erroFiltros").hidden = true; $("filtros").showModal();
 };
 $("aplicar").onclick = () => aplicarFiltros("corpoFiltros", "erroFiltros", true);
@@ -301,8 +320,8 @@ function limparFiltros(modal = false) {
 }
 $("limpar").onclick = () => limparFiltros(true);
 $("limparLaterais").onclick = () => limparFiltros();
-ligarBuscaFiltros($("corpoFiltrosLaterais"));
-ligarBuscaFiltros($("corpoFiltros"));
+ligarBuscaFiltros($("corpoFiltrosLaterais"), () => catalogoLeg);
+ligarBuscaFiltros($("corpoFiltros"), () => catalogoLeg);
 document.addEventListener("keydown", (e) => {
   if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
   if (document.querySelector("dialog[open]")) return;
@@ -411,23 +430,32 @@ window.addEventListener("popstate", (e) => {
 });
 
 (async () => {
-  estado = lerEndereco(); $("inicio").hidden = !!estado.q;
+  estado = lerEndereco(); $("inicio").hidden = temBuscaAtiva();
   const lendoTemas = lerJson("entendimentos/indice.json").then((x) => Array.isArray(x.temas) ? x.temas : []).catch(() => []);
+  carregarCatalogoLeg();
   try {
     cobertura = await buscador.cobertura();
   } catch { falhouCobertura = true; $("carregando").hidden = true; aviso("<p>Não foi possível carregar a base. Confira sua conexão e recarregue a página.</p>", true); return; }
   desenharTribunais(); $("onde").hidden = cobertura.tribunais.length < 2;
   if (!minuta.aberta()) {
-    if (estado.q) pesquisar(false);
+    if (temBuscaAtiva()) pesquisar(false);
     else conferirAcompanhados();
   }
   // Falhas ou lentidão no catálogo não devem bloquear as consultas.
   temas = await lendoTemas;
-  fecharSugestoes = ligarSugestoes($("q"), $("sugestoes"), () => temas, irPara);
+  fecharSugestoes = ligarSugestoes($("q"), $("sugestoes"), () => temas, irPara, {
+    catalogoLeg: () => catalogoLeg,
+    aoEscolherLeg: (id) => {
+      const atualLeg = estado.filtros.legislacao ?? [];
+      estado.filtros = { ...estado.filtros, legislacao: [...new Set([...atualLeg, id])] };
+      estado.q = "";
+      pesquisar();
+    },
+  });
   const ts = cobertura.tribunais;
   if (temas.length || !$("inicio").childElementCount) $("inicio").innerHTML = htmlInicio(temas, ts);
   if (!minuta.aberta()) {
-    desenharAcompanhados(); desenharRecentes(); atualizarGuia(!estado.q);
+    desenharAcompanhados(); desenharRecentes(); atualizarGuia(!temBuscaAtiva());
     if (temas.length && pesquisaAtual && atual) { desenharRelacionadas(); desenharTema(atual, vez)(); }
   }
 })();
