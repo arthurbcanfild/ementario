@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analisarDesfecho, extrairMotivos, resumirDesfechos } from "../site/nucleo/desfecho.js";
+import fs from "node:fs";
+import { analisarDesfecho, extrairMotivos, resumirDesfechos, desfechoDoCubo } from "../site/nucleo/desfecho.js";
 import { seloDesfecho } from "../site/pecas.js";
 import { destacarTexto } from "../site/nucleo/sumulas.js";
 
@@ -107,4 +108,34 @@ test("destacarTexto em súmulas não destaca preposições curtas dentro de pala
   const h = destacarTexto("medidas cautelares · juizado especial", "Enunciado 133 do FONAJE · Criminais");
   assert.doesNotMatch(h, /<mark>do<\/mark>/);
   assert.equal(h, "medidas cautelares · juizado especial");
+});
+
+test("desfechoDoCubo: calcula desfecho por lado sobre 100% do cubo do tema com nomes do assunto", () => {
+  const crim = desfechoDoCubo({
+    defesa: { placar: { aceitou: 200, negou: 700, nao_conheceu: 100, em_parte: 50 } },
+    mp: { placar: { aceitou: 80, negou: 120, em_parte: 10 } },
+  }, (q) => ({ defesa: "Defesa", mp: "Ministério Público" })[q]);
+  // Favorável ao MP = 80 (mp aceitou) + 700 + 100 (defesa negou/nao_conheceu) = 880
+  // Favorável à Defesa = 200 (defesa aceitou) + 120 (mp negou) = 320
+  // Parcial = 50 + 10 = 60
+  assert.equal(crim.favorA, 320);
+  assert.equal(crim.favorB, 880);
+  assert.equal(crim.parcial, 60);
+  assert.equal(crim.total, 1260);
+  assert.equal(crim.linhas[0].rotulo, "Favorável ao Ministério Público");
+  assert.equal(crim.linhas[1].rotulo, "Favorável à Defesa");
+  assert.equal(crim.linhas[2].rotulo, "Provimento parcial");
+
+  const cons = desfechoDoCubo({
+    autor: { placar: { aceitou: 40, negou: 10 } },
+    reu: { placar: { aceitou: 20, negou: 180, nao_conheceu: 10 } },
+  }, (q) => ({ autor: "Consumidor", reu: "Banco" })[q]);
+  assert.equal(cons.favorA, 230); // 40 + 180 + 10
+  assert.equal(cons.favorB, 30);  // 20 + 10
+  assert.equal(cons.linhas[0].rotulo, "Favorável ao Consumidor");
+  assert.equal(cons.linhas[1].rotulo, "Favorável ao Banco");
+
+  const temaHtml = fs.readFileSync("site/tema.html", "utf8");
+  assert.match(temaHtml, /id="desfechoTema"/);
+  assert.match(temaHtml, /id="obicesTema"/);
 });

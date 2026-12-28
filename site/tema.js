@@ -7,6 +7,7 @@ import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao
 import { quadroTribunais, botoesTribunais, padraoDe, emOrdem } from "./comparar.js";
 import { lerEstado, guardarEstado } from "./guardados.js";
 import { destaques } from "./nucleo/busca.js";
+import { desfechoDoCubo, resumirDesfechos } from "./nucleo/desfecho.js";
 
 const PAGINA = 5, SUMULAS = 4, PENDENTES = 2; // o que aparece antes do "ver mais"
 const p0 = new URLSearchParams(location.search), slug = (p0.get("t") ?? document.documentElement.dataset.tema ?? /\/tema-([a-z0-9-]+)\.html$/.exec(location.pathname)?.[1] ?? "").replace(/[^a-z0-9-]/g, "");
@@ -88,6 +89,34 @@ function desenharNumeros() {
   // com poucos identificados, uma tabela enganaria: fica só a frase
   const poucos = T.quemPoucos; $("notaQuem").textContent = poucos ? `Neste assunto, a ementa só deixa claro quem recorreu em ${num(soma - ni)} de ${num(soma)} acórdãos. É pouco para um placar por quem recorreu; quando dá para saber, está escrito em cada acórdão abaixo.` : `A ementa permitiu identificar em ${num(soma - ni)} de ${num(soma)} acórdãos. O percentual de cada lado vale só para esses.`;
   $("quem").innerHTML = poucos ? "" : `<div class="linhas">${cabeca("Quem recorreu ou pediu")}${todos.map(([q, x]) => linha(`data-q="${q}"`, nomeQuem(q), x, est.quem === q)).join("")}</div>`;
+  const boxDesfecho = $("desfechoTema");
+  if (boxDesfecho) {
+    const porQuemGeral = Object.fromEntries(["defesa", "mp", "autor", "reu"].filter((q) => T.dim.quem.includes(q)).map((q) => [q, somar({ quem: q, resultado: "" })]));
+    const desf = !poucos ? desfechoDoCubo(porQuemGeral, nomeQuem) : null;
+    if (desf) {
+      const ajuda = "Cruzamento automático entre quem recorreu e o resultado nos acórdãos onde a ementa identifica o recorrente (ex.: recurso do réu negado conta como desfecho favorável ao autor). Não substitui a leitura das decisões.";
+      boxDesfecho.innerHTML = `<h3>Desfecho no recurso por lado <button class="ajuda-icone" type="button" data-ajuda="${esc(ajuda)}" aria-label="Sobre o desfecho no recurso por lado">?</button></h3>
+        <ul class="desfecho-lista">${desf.linhas.map((l) => `<li><span>${esc(l.rotulo)}</span><b>${num(l.n)} (${porCento(l.n, desf.total)})</b></li>`).join("")}</ul>
+        <p class="nota">Calculado em ${num(desf.total)} de ${num(geral.total)} acórdãos deste recorte em que a ementa identifica quem recorreu.</p>`;
+      boxDesfecho.hidden = false;
+    } else {
+      boxDesfecho.hidden = true;
+      boxDesfecho.replaceChildren();
+    }
+  }
+  const boxObices = $("obicesTema");
+  if (boxObices) {
+    const masc = [...est.recortes].reduce((m, i) => m | (1 << i), 0);
+    const amostra = T.docs.filter((d) => vale(d.tribunal) && (!est.orgao || d.orgao === est.orgao) && (est.quem === null || d.quem === est.quem) && (!est.ano || d.julgado.startsWith(est.ano)) && (!est.resultado || d.resultado === est.resultado) && (d.m & masc) === masc);
+    const obices = resumirDesfechos(amostra).motivos.filter((m) => m.cat === "processual");
+    if (obices.length) {
+      boxObices.innerHTML = `<h3>Óbices processuais frequentes (na amostra)</h3><ul class="desfecho-lista">${obices.map((m) => `<li><span>${esc(m.nome)}</span><b>${num(m.n)}</b></li>`).join("")}</ul><p class="nota">Contagem automática nos ${num(amostra.length)} acórdãos selecionados desta página.</p>`;
+      boxObices.hidden = false;
+    } else {
+      boxObices.hidden = true;
+      boxObices.replaceChildren();
+    }
+  }
   $("ativos").innerHTML = [...est.recortes].map((i) => [`data-r="${i}"`, T.recortes[i]]).concat(est.tribunal ? [[`data-t="${est.tribunal}"`, est.tribunal]] : [], doTST() && est.orgao ? [[`data-orgao="${esc(est.orgao)}"`, est.orgao]] : [], est.quem === null ? [] : [[`data-q="${est.quem}"`, nomeQuem(est.quem)]], est.ano ? [[`data-ano="${est.ano}"`, est.ano]] : [], est.resultado ? [[`data-resultado="${est.resultado}"`, RESULTADOS[est.resultado].nome]] : []).map(([a, n]) => `<button type="button" ${a} aria-label="Retirar filtro ${esc(n)}">${esc(n)} ✕</button>`).join("");
 }
 function desenharTurmas() {

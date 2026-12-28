@@ -334,3 +334,36 @@ export function resumirDesfechos(docs = []) {
 
   return { analisados, comVencedor, lados, motivos };
 }
+
+function favoravelComArtigo(nome) {
+  const n = String(nome ?? "").trim();
+  if (!n) return "Favorável";
+  const s = norm(n);
+  if (/^(?:defesa|fazenda|parte|uniao|autarquia|operadora|seguradora|companhia|empresa|concessionaria|construtora|mae|re|res|autora|autoras|vitima|familia)\b/.test(s)) {
+    return `Favorável à ${n}`;
+  }
+  if (/^(?:os |as )/.test(s)) return `Favorável a ${n}`;
+  return `Favorável ao ${n}`;
+}
+
+// Calcula o desfecho consolidado no recurso sobre 100% do cubo de um tema (sem amostra):
+// recurso do lado A aceito + recurso do lado B negado/não conhecido = desfecho favorável ao lado A.
+export function desfechoDoCubo(porQuem = {}, nomeQuem = (q) => q) {
+  const par = (porQuem.defesa || porQuem.mp) ? ["defesa", "mp"]
+    : (porQuem.autor || porQuem.reu) ? ["autor", "reu"]
+    : null;
+  if (!par) return null;
+  const [a, b] = par;
+  const pA = porQuem[a]?.placar ?? {}, pB = porQuem[b]?.placar ?? {};
+  const favorA = (pA.aceitou ?? 0) + (pB.negou ?? 0) + (pB.nao_conheceu ?? 0);
+  const favorB = (pB.aceitou ?? 0) + (pA.negou ?? 0) + (pA.nao_conheceu ?? 0);
+  const parcial = (pA.em_parte ?? 0) + (pB.em_parte ?? 0);
+  const total = favorA + favorB + parcial;
+  if (!total) return null;
+  const linhas = [
+    { chave: a, rotulo: favoravelComArtigo(nomeQuem(a)), n: favorA },
+    { chave: b, rotulo: favoravelComArtigo(nomeQuem(b)), n: favorB },
+  ].sort((x, y) => y.n - x.n);
+  if (parcial > 0) linhas.push({ chave: "parcial", rotulo: "Provimento parcial", n: parcial });
+  return { total, favorA, favorB, parcial, linhas };
+}
