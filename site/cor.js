@@ -54,12 +54,89 @@
       campo.focus();
       campo.select();
     };
-    inicio.title = "Pesquisar (Ctrl ou ⌘ + K)";
+    // A mesma paleta em todas as páginas; nenhuma consulta é enviada para fora do navegador.
+    const normalizar = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const atalhos = [
+      ["Pesquisar jurisprudência", "assunto acórdãos processo", pesquisar],
+      ["Buscar por lei e artigo", "legislação código parágrafo inciso", () => document.querySelector("#porLei")?.click(), "lei"],
+      ["Súmulas, teses e enunciados", "fonaje fonajef cjf stf stj", "sumulas.html"],
+      ["Explorar temas", "entendimentos áreas", "entendimentos.html"],
+      ["Explorar por legislação", "catálogo diplomas artigos", "entendimentos.html?modo=legislacao"],
+      ["Cálculos", "calculadoras juros pensão", "calculos.html"],
+      ["Calcular prazos processuais", "dias úteis calendário", "prazos.html"],
+      ["Minha pasta", "salvos caderno pesquisa acórdãos", "pasta.html"],
+      ["Pesquisar por minuta", "colar documento conferir citações", () => { document.querySelector("#abrirTrecho")?.click(); }, "minuta"],
+      ["Preferências de leitura", "fonte tamanho texto cores", () => aa.click()],
+    ];
+    const paleta = document.createElement("dialog");
+    paleta.id = "paletaComandos";
+    paleta.className = "paleta-comandos";
+    paleta.setAttribute("aria-labelledby", "tituloPaleta");
+    paleta.innerHTML = `<div class="folha"><header><h2 id="tituloPaleta">Acesso rápido</h2><button type="button" class="botao leve" data-fechar>Fechar</button></header><div class="paleta-corpo"><input type="search" class="campo" id="buscarComando" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="listaComandos" aria-label="Pesquisar atalhos" placeholder="O que você procura?" autocomplete="off"><div class="paleta-lista" id="listaComandos" role="listbox" aria-label="Atalhos"></div><p class="nota paleta-vazio" hidden>Nenhum atalho encontrado.</p></div><footer><small>↑ ↓ Navegar · Enter Abrir · Esc Fechar</small></footer></div>`;
+    document.body.append(paleta);
+    const campo = paleta.querySelector("input"), lista = paleta.querySelector(".paleta-lista");
+    let visiveis = [], ativo = 0, origemFoco;
+    function marcar(n) {
+      ativo = n;
+      for (const [i, btn] of [...lista.children].entries()) { btn.classList.toggle("comando-ativo", i === n); btn.setAttribute("aria-selected", String(i === n)); }
+      if (n >= 0) campo.setAttribute("aria-activedescendant", "comando" + n);
+      else campo.removeAttribute("aria-activedescendant");
+      lista.children[n]?.scrollIntoView({ block: "nearest" });
+    }
+    function desenhar() {
+      const termos = normalizar(campo.value).trim().split(/\s+/).filter(Boolean);
+      visiveis = atalhos.filter(([nome, palavras]) => termos.every(t => normalizar(nome + " " + palavras).includes(t)));
+      lista.replaceChildren(...visiveis.map(([nome], i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = nome; btn.id = "comando" + i; btn.setAttribute("role", "option");
+        btn.onclick = () => executar(i);
+        btn.addEventListener("focus", () => marcar(i));
+        return btn;
+      }));
+      paleta.querySelector(".paleta-vazio").hidden = !!visiveis.length;
+      marcar(visiveis.length ? 0 : -1);
+    }
+    function executar(i) {
+      const cmd = visiveis[i]; if (!cmd) return;
+      const [, , acao, hash] = cmd;
+      paleta.close();
+      if (typeof acao === "string") return location.assign(new URL(acao, inicio.href));
+      if (hash && !document.querySelector("#busca #q")) return location.assign(new URL("#" + hash, inicio.href));
+      requestAnimationFrame(acao);
+    }
+    function abrirPaleta() {
+      if (document.querySelector("dialog[open]")) return;
+      origemFoco = document.activeElement;
+      campo.value = "";
+      paleta.showModal(); desenhar(); campo.focus();
+    }
+    const abrir = document.createElement("button");
+    abrir.type = "button"; abrir.className = "comandos-topo";
+    abrir.setAttribute("aria-label", "Acesso rápido (Ctrl ou Command + K)");
+    abrir.setAttribute("aria-haspopup", "dialog");
+    abrir.setAttribute("aria-keyshortcuts", "Control+k Meta+k");
+    abrir.title = "Acesso rápido (Ctrl ou ⌘ + K)";
+    abrir.innerHTML = icone('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>');
+    aa.after(abrir);
+    abrir.onclick = abrirPaleta;
+    campo.addEventListener("input", desenhar);
+    paleta.addEventListener("click", e => { if (e.target === paleta || e.target.closest("[data-fechar]")) paleta.close(); });
+    paleta.addEventListener("close", () => { if (!document.querySelector("dialog[open]")) origemFoco?.focus({ preventScroll: true }); });
+    paleta.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); paleta.close(); return; }
+      if (!visiveis.length) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        marcar((ativo + (e.key === "ArrowDown" ? 1 : -1) + visiveis.length) % visiveis.length);
+        if (e.target !== campo) lista.children[ativo]?.focus();
+      } else if (e.key === "Enter" && e.target === campo) { e.preventDefault(); executar(ativo); }
+    });
+    inicio.title = "Pesquisar jurisprudência";
     document.addEventListener("keydown", e => {
       if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== "k" ||
           e.defaultPrevented || document.querySelector("dialog[open]")) return;
-      e.preventDefault();
-      pesquisar();
+      e.preventDefault(); abrirPaleta();
     });
     if (location.hash === "#q" && document.querySelector("#busca #q")) pesquisar();
 

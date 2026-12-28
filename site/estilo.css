@@ -1393,3 +1393,78 @@ details.leg-secao > summary { cursor: pointer; color: var(--caneta); font-weight
   .catalogo-enunciados #sugestoes, .catalogo-pendentes #sugestoes { max-height: min(44dvh, 21rem); }
   .catalogo-enunciados #sugestoes a, .catalogo-pendentes #sugestoes a { padding: .55rem .75rem; }
 }
+
+/* Polimento da pesquisa e dos atalhos: os controles principais ficam junto ao total. */
+#leiPrevia.previa-valida { border: 0; border-radius: var(--raio-controle); background: var(--capa); padding: .75rem; color: var(--tinta); }
+#leiPrevia.previa-valida::before { content: "✓ "; color: var(--caneta); }
+.pesquisa-mais-acoes { position: relative; }
+.pesquisa-mais-acoes > summary { list-style: none; display: flex; align-items: center; gap: .4rem; cursor: pointer; }
+.pesquisa-mais-acoes > summary::-webkit-details-marker { display: none; }
+.pesquisa-menu { position: absolute; inset: calc(100% + .35rem) 0 auto auto; width: min(17rem, calc(100vw - 2rem)); z-index: 12; border: 1px solid var(--linha); border-radius: var(--raio-controle); background: var(--papel); padding: .4rem; box-shadow: 0 8px 24px var(--sombra); }
+.pesquisa-menu .com-ajuda { display: flex; gap: .35rem; }
+.pesquisa-menu .com-ajuda:has(>button[hidden]:not(.ajuda-icone)) { display: none; }
+.pesquisa-menu .botao { flex: 1; width: 100%; text-align: left; justify-content: start; border-color: transparent; }
+.pesquisa-menu .botao:hover { background: var(--mesa); color: var(--tinta); }
+.ordem-seletor { display: flex; justify-content: flex-end; margin-block: .2rem; }
+.ordem-seletor select { font: inherit; max-width: 100%; min-height: 2.75rem; padding: .35rem .55rem; color: var(--tinta); background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio-controle); }
+details.placar > summary.resumo-pesquisa, .resumo-pesquisa { display: flex; gap: .5rem; min-height: 2.75rem; align-items: center; justify-content: space-between; list-style: none; border-top: 1px solid var(--linha); color: var(--caneta); font-weight: 600; cursor: pointer; padding-block: .35rem; }
+.resumo-pesquisa::-webkit-details-marker { display: none; }
+details[open] > .resumo-pesquisa .seta-resumo { transform: rotate(180deg); }
+.pesquisa-relacionados { margin: 0 0 .75rem; }
+.pesquisa-relacionados[open] { padding-bottom: .65rem; border-bottom: 1px solid var(--linha); }
+.pesquisa-relacionados .cortes { margin-inline: 0; padding-inline: 0; }
+.resultados .placar:not([open]) { margin: 0; }
+.tipos-rapidos, .origens-rapidas { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .85rem; }
+.tipos-rapidos button, .origens-rapidas button { font: inherit; font-weight: 600; padding: .4rem .7rem; min-height: 2.75rem; border: 1px solid var(--linha); color: var(--tinta); background: var(--papel); border-radius: var(--raio-controle); cursor: pointer; }
+.tipos-rapidos button[aria-pressed=true], .origens-rapidas button[aria-pressed=true] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.origens-rapidas { margin-top: .55rem; }
+.origens-rapidas button { font-weight: 500; }
+.catalogo-enunciados:has(#sugestoes:not([hidden])) :is(#quantos,#lista,#mais) { visibility: hidden; }
+.catalogo-enunciados #filtro .caixa > button { min-height: 2.75rem; margin: .25rem; flex: none; }
+.comandos-topo { order: 1; display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border: 0; background: none; color: var(--tinta); padding: 0; cursor: pointer; }
+.comandos-topo:hover { color: var(--caneta); }
+.paleta-comandos { width: min(35rem, calc(100% - 1.25rem)); }
+.paleta-corpo { padding: 1rem; min-width: 0; overflow: auto; }
+.paleta-corpo input { width: 100%; margin: 0 0 .6rem; font: inherit; padding: .7rem; background: var(--campo); color: var(--tinta); }
+.paleta-lista { display: grid; max-height: 45dvh; overflow-y: auto; overscroll-behavior: contain; }
+.paleta-lista button { min-height: 2.75rem; padding: .6rem .75rem; border: 0; border-bottom: 1px solid var(--linha); background: var(--papel); color: var(--tinta); text-align: left; font: inherit; cursor: pointer; }
+.paleta-lista button:is(:hover,.comando-ativo) { background: var(--capa); color: var(--tinta); }
+.paleta-lista button:focus-visible { outline-offset: -3px; }
+.paleta-comandos footer { color: var(--suave); }
+@media (max-width:48rem) {
+  .comandos-topo { position: absolute; top: .5rem; right: calc(var(--margem) + 5.7rem); }
+}
+@media (max-width:40rem) {
+  .pesquisa.com-busca .capa { padding-block: .55rem .25rem; }
+  .pesquisa.com-busca main.largura { padding-top: .6rem; }
+  .resultados .linha-total h2 { font-size: clamp(1.3rem, 5vw, 1.65rem); }
+  .resultados .linha-total { gap: .45rem; }
+  .resultados .atalhos { margin-left: auto; }
+  .pesquisa-menu .ajuda-icone { flex: none; }
+  .resultados .ativos { margin-block: .35rem; }
+  .resultados .ativos button { min-height: 2.75rem; }
+  .ordem-seletor { margin: .25rem 0; }
+  .pesquisa-relacionados { margin-bottom: .35rem; }
+  .paleta-comandos footer { display: none; }
+  /* A borda do ícone mantém a aparência discreta, com alvo de toque maior. */
+  .ajuda-icone { min-width: 2.75rem; width: 2.75rem; height: 2.75rem; border: 0; background: transparent; border-radius: 0; }
+  .ajuda-icone::before { content: ""; position: absolute; inset: .65rem; border: 1px solid var(--linha); border-radius: 50%; pointer-events: none; }
+  .leg-chip-comb { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; }
+  .barra-pasta button[data-fechar-barra] { min-width: 2.75rem; min-height: 2.75rem; }
+  .catalogo-enunciados #filtro .caixa input { min-width: 0; }
+}
+@media (max-width: 23rem) {
+  .nome { font-size: 1.15rem; }
+  .nome svg { width: 1.15rem; }
+  .comandos-topo { right: calc(var(--margem) + 5.5rem); }
+}
+@media print { .comandos-topo, .pesquisa-mais-acoes, .ordem-seletor { display: none !important; } }
+@media (max-width:40rem) {
+  .catalogo-enunciados .capa { padding-block: 1rem .8rem; }
+  .catalogo-enunciados .capa h1 { font-size: clamp(1.8rem, 6.5vw, 2.5rem); margin-bottom: .4rem; }
+  .catalogo-enunciados .capa p { font-size: 1rem; }
+  .tipos-rapidos, .origens-rapidas { flex-wrap: nowrap; overflow-x: auto; padding: .15rem .1rem .35rem; overscroll-behavior-inline: contain; }
+  .tipos-rapidos button, .origens-rapidas button { flex: none; white-space: nowrap; padding-inline: .55rem; font-size: .95rem; }
+  .catalogo-enunciados .opcoes-temas { margin-top: .45rem; }
+  .catalogo-enunciados .opcoes-temas .so-diferem { min-height: 2.75rem; }
+}
