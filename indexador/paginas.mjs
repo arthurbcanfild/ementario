@@ -61,18 +61,19 @@ export const comInicio = (html, temas, cobertura) => trocar(html, '<section id="
 export const mapaDoSite = (paginas) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map(([f, dia]) => `<url><loc>${esc(endereco(f))}</loc>${/^\d{4}-\d{2}-\d{2}$/.test(dia ?? "") ? `<lastmod>${dia}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
 const provaDoGoogle = (html) => (CONFIG.google ? html.replace("</head>", () => `<meta name="google-site-verification" content="${esc(CONFIG.google)}">\n</head>`) : html);
 
-// O índice de fóruns é editorial: assuntos e referências, não reprodução da redação nem precedente.
+// Enunciados de fóruns (FONAJE/CNJ, FONAJEF/AJUFE, FONAVID/TJSE): texto oficial público, não vinculante.
 export function montarForuns(foruns) {
   const itens = [], fontes = [], ids = new Set();
   for (const c of foruns?.colecoes ?? []) {
     fontes.push({ codigo: c.codigo, origem: c.origem, serie: c.serie, fonte: c.fonte, edicao: c.edicao, consultado: c.consultado });
     for (const x of c.itens ?? []) {
       const id = `${c.codigo}-${x.numero}`;
-      if (ids.has(id) || !Number.isInteger(x.numero) || x.numero < 1 || !Array.isArray(x.assuntos) || (!x.assuntos.length && !x.situacao)) throw Error(`Enunciado inválido: ${id}`);
+      if (ids.has(id) || !Number.isInteger(x.numero) || x.numero < 1 || !Array.isArray(x.assuntos) || (!x.texto && !x.assuntos.length && !x.situacao)) throw Error(`Enunciado inválido: ${id}`);
       ids.add(id);
+      const texto = x.texto || x.resumo || "";
       itens.push({ id, origem: c.origem, colecao: c.codigo, serie: c.serie, numero: String(x.numero),
         titulo: `Enunciado ${x.numero} do ${c.origem}${c.origem === "FONAJE" ? " · " + c.serie : ""}`,
-        assuntos: x.assuntos, texto: x.resumo ?? "", editorial: true,
+        assuntos: x.assuntos, texto, editorial: !x.texto,
         situacao: x.situacao ?? "", cancelada: Boolean(x.situacao), nota: x.nota ?? "", conferir: x.conferir ?? "",
         link: x.link ?? c.fonte, edicao: c.edicao, consultado: c.consultado, temas: x.temas ?? [] });
     }
@@ -85,7 +86,7 @@ export function montarOrientacoesForuns(foruns) {
   for (const x of montarForuns(foruns).itens) {
     if (x.cancelada || !x.texto || !x.temas.length) continue;
     for (const slug of new Set(x.temas)) {
-      (porTema[slug] ??= []).push({ nome: x.titulo, texto: x.texto, link: x.link, editorial: true, origem: x.origem,
+      (porTema[slug] ??= []).push({ nome: x.titulo, texto: x.texto, link: x.link, editorial: x.editorial, origem: x.origem,
         consultado: x.consultado, colecao: x.colecao, numero: x.numero, edicao: x.edicao });
     }
   }

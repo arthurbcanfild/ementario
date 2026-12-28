@@ -1181,6 +1181,15 @@ mark.marca-pessoal { border-bottom:2px solid currentColor; }
 .citacoes-selo { font-weight: 500; }
 .citacoes-meta .ajuda-contextual summary { display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; border: 1px solid var(--linha); border-radius: 99px; font-size: .8rem; font-weight: 700; color: var(--suave); }
 .citacoes-meta .ajuda-contextual summary:hover { border-color: var(--caneta); color: var(--caneta); }
+.desfecho-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .45rem; margin: var(--espaco-1) 0 var(--espaco-2); font-size: .92rem; color: var(--suave); line-height: 1.4; }
+.desfecho-lado { color: var(--tinta); font-weight: 600; }
+.desfecho-motivos b { font-weight: 600; color: var(--tinta); }
+.placar-desfecho { margin-top: var(--espaco-3); border-top: 1px solid var(--linha); padding-top: var(--espaco-3); }
+.placar-desfecho h3 { margin: .75rem 0 .35rem; font-size: .95rem; font-weight: 650; }
+.desfecho-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+.desfecho-lista li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .25rem 0; border-bottom: 1px solid var(--linha); font-size: .95rem; }
+.desfecho-lista li:last-child { border-bottom: 0; }
+.desfecho-lista b { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .leitor-voltar { margin: 0 0 var(--espaco-3); }
 .jur-relacionada { margin-top: var(--espaco-6); padding-top: var(--espaco-4); border-top: 1px solid var(--linha); }
 .jur-relacionada > summary { cursor: pointer; font-family: var(--titulo); font-size: 1.1rem; font-weight: 700; color: var(--caneta); }

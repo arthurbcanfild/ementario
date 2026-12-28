@@ -1,7 +1,7 @@
 // Service Worker leve: mantém calculadoras, índices/taxas e Minha pasta funcionando offline.
 // Nunca intercepta os índices pesados de jurisprudência (/dados/) nem pedidos com Range.
 const PREFIXO_CACHE = "ementario-offline-";
-const CACHE = PREFIXO_CACHE + "v11";
+const CACHE = PREFIXO_CACHE + "v12";
 const ESSENCIAIS = [
   "./",
   "calculos.html",
@@ -49,6 +49,7 @@ const ESSENCIAIS = [
   "legislacao-catalogo.js",
   "relacionados.js",
   "nucleo/quem.js",
+  "nucleo/desfecho.js",
   "indices.json",
   "taxas.json",
   "dano-moral-tjsc.json",

@@ -309,14 +309,19 @@ export function sugerirSumulas(itens, { texto = "", origem = "", tipo = "", cole
 
 const escHtml = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
+const VAZIAS_DESTAQUE = new Set(["de", "da", "do", "das", "dos", "em", "no", "na", "nos", "nas", "ao", "aos", "ou", "por", "para", "com", "sem"]);
+
 export function destacarTexto(texto, consulta) {
   const s = String(texto ?? "");
-  const termos = norm(consulta).split(/\s+/).filter((w) => w.length >= 2);
+  const termos = [...new Set(norm(consulta).replace(/[·.,;:()\/\-–—]+/g, " ").split(/\s+/).filter((w) => (w.length >= 2 && !VAZIAS_DESTAQUE.has(w)) || /^\d+$/.test(w)))];
   if (!termos.length) return escHtml(s);
   const sNorm = semAcento(s).toLowerCase();
+  const ehLetra = (ch) => /[a-z0-9]/.test(ch ?? "");
   const faixas = [];
   for (const w of termos) {
+    const palavraInteira = /^\d+$/.test(w) || w.length <= 3;
     for (let pos = 0; (pos = sNorm.indexOf(w, pos)) >= 0; pos += w.length) {
+      if (palavraInteira && (ehLetra(sNorm[pos - 1]) || ehLetra(sNorm[pos + w.length]))) continue;
       faixas.push([pos, pos + w.length]);
     }
   }

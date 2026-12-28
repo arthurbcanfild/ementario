@@ -24,8 +24,9 @@ test("catálogos dos fóruns: números únicos por série, fontes e edição, as
     assert.match(c.consultado, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(c.edicao);
   }
-  assert.ok(itens.every(x => x.editorial && /^https:\/\//.test(x.link) && (x.assuntos.length || x.cancelada)));
-  assert.ok(catalogo.every(x => x.tipo === "enunciado" && x.editorial));
+  assert.ok(itens.every(x => !x.editorial && x.texto.length > 0 && /^https:\/\//.test(x.link) && (x.assuntos.length || x.cancelada)));
+  assert.ok(catalogo.every(x => x.tipo === "enunciado" && !x.editorial && x.texto.length > 0));
+  assert.match(buscar("FONAJE criminal 133")[0].texto, /artigo 319 do CPP/);
 });
 test("busca exata respeita a origem, o número e a série do FONAJE", () => {
   assert.deepEqual(buscar("FONAJE 60").map(id).sort(), ["fonaje-civel-60", "fonaje-criminal-60"]);
@@ -55,14 +56,14 @@ test("históricos: cancelados, revogados, substituídos e renumerados não apare
   assert.match(buscar("FONAJE fazenda 13")[0].nota,/13.728/);
   assert.ok(!buscar("FONAJE civel 112")[0].cancelada);
 });
-test("associações temáticas: apenas sínteses revisadas não históricas, sem acoplar ao índice de acórdãos", () => {
+test("associações temáticas: apenas textos oficiais vigentes, sem acoplar ao índice de acórdãos", () => {
   const porTema = montarOrientacoesForuns(base);
   const slugs = new Set(JSON.parse(fs.readFileSync("temas/temas.json","utf8")).map(t=>t.slug));
   assert.ok(Object.keys(porTema).length >= 15);
   for (const [slug, refs] of Object.entries(porTema)) {
     assert.ok(slugs.has(slug), slug);
     assert.equal(refs.length, new Set(refs.map(x=>x.nome)).size);
-    assert.ok(refs.every(x=>x.editorial && x.texto && /^https:\/\//.test(x.link)));
+    assert.ok(refs.every(x=>!x.editorial && x.texto && /^https:\/\//.test(x.link)));
     for (const r of refs) assert.ok(!itens.find(x=>x.colecao===r.colecao && x.numero===r.numero).cancelada);
   }
   assert.ok(porTema["medidas-protetivas"].some(x=>x.origem==="FONAVID"&&x.numero==="79"));

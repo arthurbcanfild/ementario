@@ -4,20 +4,19 @@ O catálogo complementa as súmulas, teses e os enunciados do CJF/CNJ já existe
 
 ## Fontes e cobertura inicial (consulta em 28/12/2026)
 
-| Coleção | Referências numeradas | Fonte |
+| Coleção | Referências numeradas | Fonte oficial |
 |---|---:|---|
-| FONAJE – Cíveis | 178 | [Portal do FONAJE](https://fonaje.amb.com.br/enunciados/) |
-| FONAJE – Criminais | 133 | [Portal do FONAJE](https://fonaje.amb.com.br/enunciados-criminais/) |
-| FONAJE – Fazenda Pública | 17 | [Portal do FONAJE](https://fonaje.amb.com.br/enunciados-da-fazenda-publica/) |
+| FONAJE – Cíveis | 178 | [Portal do CNJ](https://www.cnj.jus.br/programas-e-acoes/juizados-especiais/enunciados-fonaje/enunciados-civeis/) |
+| FONAJE – Criminais | 133 | [Portal do CNJ](https://www.cnj.jus.br/programas-e-acoes/juizados-especiais/enunciados-fonaje/enunciados-criminais/) |
+| FONAJE – Fazenda Pública | 17 | [Portal do CNJ](https://www.cnj.jus.br/programas-e-acoes/juizados-especiais/enunciados-fonaje/enunciados-da-fazenda-publica/) |
 | FONAJEF | 226 | [AJUFE](https://www.ajufe.org.br/foruns/fonajef/enunciados-fonajef) |
 | FONAVID | 81 | [Consolidação do XVII FONAVID no TJSE, de 14/11/2025](https://www.tjse.jus.br/portaldamulher/arquivos/enunciados_atualizados_fonavid_2025.pdf) |
 
-São 635 referências, das quais 111 têm situação histórica na fonte, e 31 sínteses editoriais relacionadas a 18 temas. As datas/edições descrevem as listas localizadas; não certificam que não houve encontro posterior nem a validade jurídica de todo item. O acesso automatizado direto ao CNJ/FONAJE retornou 403; a listagem pública indexada do portal do FONAJE permitiu conferir a numeração e situações, e as outras duas fontes foram consultadas diretamente.
+São 635 enunciados com texto integral obtido das listagens públicas oficiais (111 com situação histórica na fonte) e 41 associações a 18 temas existentes. As datas/edições descrevem as listas localizadas; não certificam que não houve encontro posterior nem a validade jurídica de todo item.
 
 ## Política editorial
 
-- Guardar número, série, fonte, edição, data de consulta, situação publicada e assuntos para localização. Os assuntos são termos de indexação, extraídos de vocabulário jurídico e revistos pontualmente; a busca não é uma pesquisa integral da redação oficial.
-- Não republicar integralmente as listas dos fóruns sem verificar a autorização aplicável. A síntese editorial, quando presente, não é a redação oficial: o botão copia a referência, e a fonte é acessível pelo link.
+- Guardar número, série, fonte, edição, data de consulta, situação publicada, texto integral e assuntos para localização e busca.
 - Cancelados, revogados, substituídos e renumerados ficam fora da lista geral, mas são recuperáveis pelo número explícito ou pela opção de históricos. A categoria se refere à situação indicada pela fonte, não à vigência de uma lei.
 - Redação antiga, alteração legislativa ou precedente posterior exigem cautela. Notas pontuais vinculam a Lei 13.728/2018, o Tema 506 do STF e a Súmula 438 do STJ. As notas não constituem revisão exaustiva do estado do Direito.
 - As relações com os temas são manuais e limitadas a pertinência temática; não se confunde um enunciado com entendimento de um tribunal, nem se altera a comparação de julgados ou o resumo jurisprudencial por inferência.

@@ -54,12 +54,12 @@ function cartao(x, idx) {
   return `<li class="sumula-item${x.cancelada ? " sumula-cancelada" : ""}">
     <div class="sumula-cabeca">${badges}</div>
     <h2>${destacarTexto(x.titulo, est.texto)}</h2>
-    ${x.editorial ? assuntosHtml + notaEditorial + aviso : `<p class="sumula-texto">${textoHtml}</p>`}
-    ${questaoHtml}${notaSituacao}${notaLeis}
+    ${x.editorial ? assuntosHtml + notaEditorial : `<p class="sumula-texto">${textoHtml}</p>`}
+    ${aviso}${questaoHtml}${notaSituacao}${notaLeis}
     <div class="sumula-acoes">
       <button type="button" class="botao leve" data-copiar="${idx}">${x.editorial ? "Copiar referência" : "Copiar texto"}</button>
-      <a class="botao leve" href="${esc(consultaParaAcordaos(x))}">${x.editorial ? "Pesquisar menções" : "Pesquisar acórdãos"}</a>
-      ${linkSeguro ? `<a class="botao texto" href="${esc(linkSeguro)}" target="_blank" rel="noopener">${x.editorial ? "Ler na fonte" : "Fonte oficial"}</a>` : ""}
+      <a class="botao leve" href="${esc(consultaParaAcordaos(x))}">${x.tipo === "enunciado" ? "Pesquisar menções" : "Pesquisar acórdãos"}</a>
+      ${linkSeguro ? `<a class="botao texto" href="${esc(linkSeguro)}" target="_blank" rel="noopener">Fonte oficial</a>` : ""}
     </div>
   </li>`;
 }
@@ -272,7 +272,7 @@ if (typeof document !== "undefined") {
     $("avisos").hidden = false;
     $("avisos").innerHTML = `${faltaram.length ? `<div class="aviso"><p>Não foi possível carregar agora: ${esc(faltaram.join(", "))}.</p></div>` : ""}<p class="nota">Fontes oficiais carregadas: ${esc(fontesOk)}. Confira sempre a redação vigente no site oficial antes de citar em peça.</p>`;
     if (fontesForuns.length) {
-      $("avisos").insertAdjacentHTML("beforeend", `<details class="dobra"><summary>Fontes e edições dos fóruns</summary><p class="nota">As novas coleções indexam assuntos e referências e, quando disponíveis, sínteses editoriais. Não são transcrições; a busca não abrange a redação integral.</p><ul class="oficiais">${fontesForuns.map(c => `<li><a href="${esc(c.fonte)}" target="_blank" rel="noopener">${esc(c.origem)} · ${esc(c.serie)}</a><div>${esc(c.edicao)} · consulta em ${esc(dataBr(c.consultado))}</div></li>`).join("")}</ul></details>`);
+      $("avisos").insertAdjacentHTML("beforeend", `<details class="dobra"><summary>Fontes e edições dos fóruns</summary><p class="nota">Textos obtidos das listagens públicas oficiais (CNJ/FONAJE, AJUFE/FONAJEF e TJSE/FONAVID). Enunciados são orientações não vinculantes; confira sempre a redação vigente na fonte oficial.</p><ul class="oficiais">${fontesForuns.map(c => `<li><a href="${esc(c.fonte)}" target="_blank" rel="noopener">${esc(c.origem)} · ${esc(c.serie)}</a><div>${esc(c.edicao)} · consulta em ${esc(dataBr(c.consultado))}</div></li>`).join("")}</ul></details>`);
     }
     desenhar();
   }

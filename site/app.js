@@ -1,4 +1,5 @@
 import { destaques, numeroDoProcesso } from "./nucleo/busca.js";
+import { resumirDesfechos } from "./nucleo/desfecho.js";
 import { DIPLOMAS, interpretarConsultaLegislacao, montarIdLegislacao, normalizarArtigo, normalizarParagrafo, incisoDaConsulta, artigoSemDiploma } from "./nucleo/legislacao.js";
 import { buscador, fonte } from "./base.js";
 import { CONFIG } from "./config.js";
@@ -145,13 +146,14 @@ function tribunalUnico(r) {
   const comDados = Object.entries(r.facetas.tribunal ?? {}).filter(([, n]) => n > 0).map(([s]) => s);
   return comDados.length === 1 ? comDados[0] : "";
 }
-let camarasModo = "orgao", camarasCache = new Map();
+let camarasModo = "orgao", camarasCache = new Map(), desfechoCache = null;
 function desenharPlacar(r) {
   const avisos = cobertura.tribunais.filter((t) => t.aviso && r.facetas.tribunal[t.sigla]).map((t) => `${t.sigla}: ${t.aviso}`);
   const nomes = r.consulta.grupos.filter((g) => g.sinonimos?.length > 1).flatMap((g) => g.sinonimos.filter((s) => s.toLowerCase() !== g.rotulo.toLowerCase()).slice(0, 4)).slice(0, 7);
   const todos = r.facetas.resultado, soma = Object.values(todos).reduce((s, x) => s + x, 0), ano = anoEscolhido(); // a legenda conta todos os resultados, mesmo com um escolhido
   const unico = tribunalUnico(r);
   camarasCache = new Map();
+  desfechoCache = null;
   const blocoCamaras = unico ? `<details class="placar-camaras" data-camaras data-tribunal="${esc(unico)}"><summary>Comparar câmaras e relatores (${esc(unico)})</summary>
     <div class="camaras-controle" role="group" aria-label="Agrupar comparação">
       <button type="button" class="botao leve" data-camara-por="orgao" aria-pressed="${camarasModo === "orgao"}">Por câmara ou turma</button>
@@ -159,10 +161,14 @@ function desenharPlacar(r) {
     </div>
     <div data-camaras-corpo><p class="nota">Abra para calcular a comparação…</p></div>
   </details>` : "";
+  const blocoDesfecho = r.total ? `<details class="placar-desfecho" data-desfecho><summary>Quem venceu e principais motivos</summary>
+    <div data-desfecho-corpo><p class="nota">Abra para analisar os principais resultados desta busca…</p></div>
+  </details>` : "";
   $("placar").innerHTML = `<summary>${faixa(todos)}${estado.filtros.resultado?.length ? '<span class="escopo-placar">Sem o filtro de resultado</span>' : ""}<span class="diz">${legendaResumo(todos)}<span class="ver">Ver os números</span></span></summary>
     <p class="nota">${aceitosEm(todos)}</p>
     <div class="painel"><div class="grafico"></div>${barraPlacar(todos, soma, { filtrar: Object.keys(todos).length > 1, escolhidos: estado.filtros.resultado })}</div>
     <p class="nota">${Object.keys(todos).length > 1 ? "Toque em um resultado ou ano para filtrar. " : ""}${NOTA_PLACAR}</p>
+    ${blocoDesfecho}
     ${blocoCamaras}
     <details><summary>Entenda estes números</summary><div class="rolagem"></div>
       <p class="nota">“Não conheceu” quer dizer que o recurso nem chegou a ser analisado.</p>
@@ -170,6 +176,36 @@ function desenharPlacar(r) {
   $("placar").hidden = false;
   pintarGrafico = () => graficoAnos($("placar").querySelector(".grafico"), $("placar").querySelector(".rolagem"), ano ? r.todosAnos : r.anos, { ano, aoEscolher: Object.keys(r.todosAnos).length > 1 && escolherAno });
   if ($("placar").open) pintarGrafico();
+}
+async function carregarResumoDesfechos(box) {
+  const corpo = box.querySelector("[data-desfecho-corpo]");
+  if (!corpo || !atual) return;
+  const n = vez;
+  if (!desfechoCache) {
+    corpo.innerHTML = '<p class="nota">Analisando ementas desta busca…</p>';
+    try {
+      const alvo = Math.min(40, atual.total);
+      const amostra = mostrados.length >= alvo ? mostrados.slice(0, alvo) : await atual.pagina(0, alvo);
+      if (n !== vez || !box.isConnected) return;
+      desfechoCache = resumirDesfechos(amostra);
+    } catch {
+      if (n === vez && box.isConnected) corpo.innerHTML = '<p class="nota">Não foi possível analisar agora. Tente novamente.</p>';
+      return;
+    }
+  }
+  if (n !== vez || !box.isConnected) return;
+  const { analisados, comVencedor, lados, motivos } = desfechoCache;
+  if (!lados.length && !motivos.length) {
+    corpo.innerHTML = `<p class="nota">Nas primeiras ${num(analisados)} ementas desta busca não houve sinais explícitos suficientes de lado vencedor ou óbices recorrentes.</p>`;
+    return;
+  }
+  const blocoLados = lados.length
+    ? `<h3>Desfecho do recurso por lado</h3><p class="nota">Identificado com segurança em ${num(comVencedor)} de ${num(analisados)} acórdãos da amostra.</p><ul class="desfecho-lista">${lados.map((l) => `<li><span>${esc(l.rotulo)}</span><b>${num(l.n)} (${Math.round((100 * l.n) / comVencedor)}%)</b></li>`).join("")}</ul>`
+    : "";
+  const blocoMotivos = motivos.length
+    ? `<h3>Principais óbices e fundamentos identificados</h3><ul class="desfecho-lista">${motivos.map((m) => `<li><span>${esc(m.nome)}</span><b>${num(m.n)}</b></li>`).join("")}</ul>`
+    : "";
+  corpo.innerHTML = `${blocoLados}${blocoMotivos}<p class="nota">Leitura automática dos sinais explícitos na ementa nos primeiros ${num(analisados)} acórdãos desta busca; refere-se ao recurso julgado e não substitui a leitura das decisões.</p>`;
 }
 async function carregarCamaras(box, por = camarasModo) {
   const tribunal = box.dataset.tribunal, corpo = box.querySelector("[data-camaras-corpo]");
@@ -188,6 +224,7 @@ async function carregarCamaras(box, por = camarasModo) {
 }
 let pintarGrafico = () => {}; $("placar").addEventListener("toggle", (e) => {
   if (e.target === $("placar") && e.target.open) pintarGrafico();
+  if (e.target.matches?.("[data-desfecho]") && e.target.open) carregarResumoDesfechos(e.target);
   if (e.target.matches?.("[data-camaras]") && e.target.open) carregarCamaras(e.target);
 }, true); // fechado, o gráfico não tem largura para medir
 // Um ano inteiro escolhido no gráfico vira o filtro de data de 1º de janeiro a 31 de dezembro.
