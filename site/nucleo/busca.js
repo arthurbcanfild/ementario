@@ -2,6 +2,7 @@
 // ler(caminho, inicio, tamanho) -> Uint8Array e json(caminho) -> objeto.
 import { tokens } from "./texto.js";
 import { GRUPOS, CODIGOS } from "./sinonimos.js";
+import { interpretarConsultaLegislacao, tokenLegislacao, decomporIdLegislacao, diplomaPorId } from "./legislacao.js";
 
 const DIA0 = Date.UTC(2015, 0, 1);
 const K1 = 1.2, B = 0.5, PESO_TITULO = 3;
@@ -52,10 +53,14 @@ export const numeroDoProcesso = (texto) => (CNJ.exec(texto) ?? ANTIGO.exec(texto
 // "dano moral OU dano material": cada lado é uma pesquisa, e vale o acórdão que servir a qualquer uma.
 // Só em maiúsculas e fora das aspas; o sinal de menos vale para a pesquisa inteira.
 export function interpretar(consulta, comSinonimos = true) {
-  const partes = consulta.split(/\s+OU\s+(?=(?:[^"“”]*["“”][^"“”]*["“”])*[^"“”]*$)/).map((c) => interpretarLado(numeroDoProcesso(c) || c.replace(UF, "$1"), comSinonimos));
+  const bruto = String(consulta ?? "");
+  const partes = bruto.split(/\s+OU\s+(?=(?:[^"“”]*["“”][^"“”]*["“”])*[^"“”]*$)/).map((c) => interpretarLado(numeroDoProcesso(c) || c.replace(UF, "$1"), comSinonimos));
   const lados = partes.filter((p) => p.grupos.length), junta = (k) => partes.flatMap((p) => p[k]);
   lados.forEach((p, i) => p.grupos.forEach((g) => { g.lado = i; }));
-  return { grupos: junta("grupos"), fora: junta("fora"), pares: junta("pares"), negados: junta("negados"), lados: Math.max(1, lados.length) };
+  const leg = lados.length <= 1 && !numeroDoProcesso(bruto) && !/["“”]/.test(bruto)
+    ? interpretarConsultaLegislacao(bruto)
+    : { refs: [], textoRestante: bruto };
+  return { grupos: junta("grupos"), fora: junta("fora"), pares: junta("pares"), negados: junta("negados"), lados: Math.max(1, lados.length), legislacao: leg.refs, textoSemLeg: leg.textoRestante };
 }
 
 // "guarda compartilhada" -mãe  =>  { grupos:[{rotulo, alts, exata}], fora:[...] }
@@ -115,7 +120,7 @@ class Tribunal {
       if (ind.versao) this.versao = ind.versao;
       // As colunas pesam mais que o resto e só entram no fim da conta: vêm depois do índice, para não disputar a rede com ele e com as palavras.
       this.bin = this.fonte.ler(this.arq("colunas.bin")); this.bin.catch(() => {}); // o erro aparece em abrir()
-      Object.assign(this, { n: ind.n, media: ind.media, docsBloco: ind.docsBloco, termos: ind.termos, listasNomes: ind.listas, textosIdx: ind.textos });
+      Object.assign(this, { n: ind.n, media: ind.media, docsBloco: ind.docsBloco, termos: ind.termos, listasNomes: ind.listas, textosIdx: ind.textos, temLeg: ind.leg === 1 });
       return ind;
     })().catch((e) => { this.inicio = null; throw e; });
   }
@@ -157,6 +162,40 @@ class Tribunal {
       }
       return { docs, tf };
     });
+  }
+  // Lista de documentos que citam uma referência legislativa canônica ("CPP:226", "L11343:33:P4", "CDC").
+  // Em índices antigos (sem `leg: 1`), faz fallback aproximado pelas listas textuais existentes.
+  async listaLegislacao(id) {
+    const canon = String(id ?? "").toUpperCase().trim();
+    if (!canon) return null;
+    if (this.temLeg) return this.lista(tokenLegislacao(canon));
+    const info = decomporIdLegislacao(canon);
+    if (!info) return null;
+    const dip = diplomaPorId(info.diploma);
+    const altsDip = [];
+    if (dip?.numeroLei) altsDip.push(alternativa(`lei ${dip.numeroLei}`));
+    if (dip?.numeroLC) altsDip.push(alternativa(`lei complementar ${dip.numeroLC}`));
+    if (dip?.numeroDL) altsDip.push(alternativa(`decreto lei ${dip.numeroDL}`));
+    if (dip?.sigla && !/^Lei\b/i.test(dip.sigla)) altsDip.push(alternativa(dip.sigla));
+    if (dip?.nome) altsDip.push(alternativa(dip.nome));
+    const listasDip = (await Promise.all(altsDip.filter((a) => a.ts.length).map((a) => this.frase(a)))).filter(Boolean);
+    if (!listasDip.length) return null;
+    const setDip = new Set();
+    for (const l of listasDip) for (const d of l.docs) setDip.add(d);
+    if (!info.artigo) {
+      const docs = Uint32Array.from([...setDip].sort((a, b) => a - b));
+      return { docs, tf: new Uint8Array(docs.length).fill(16), aproximado: true };
+    }
+    const artNum = info.artigo.split("-")[0];
+    const [l1, l2] = await Promise.all([
+      this.frase({ ts: ["art", artNum], des: [0, 1] }),
+      this.frase({ ts: ["artig", artNum], des: [0, 1] }),
+    ]);
+    const setArt = new Set();
+    for (const l of [l1, l2]) if (l) for (const d of l.docs) if (setDip.has(d)) setArt.add(d);
+    if (!setArt.size) return null;
+    const docs = Uint32Array.from([...setArt].sort((a, b) => a - b));
+    return { docs, tf: new Uint8Array(docs.length).fill(16), aproximado: true };
   }
   posicoes(t) { // índice -> início em b
     return umaVez(this.lugares, t, async () => {
@@ -235,13 +274,21 @@ export class Buscador {
     return ts;
   }
 
-  // filtros: {tribunal:[], materia:[], resultado:[], orgao:[], relator:[], classe:[], de:"AAAA-MM-DD", ate}
+  // filtros: {tribunal:[], materia:[], resultado:[], orgao:[], relator:[], classe:[], legislacao:[], de:"AAAA-MM-DD", ate}
   async buscar(consulta, { tribunais = [], filtros = {}, sinonimos = true, ordem = "relevancia" } = {}) {
-    const q = interpretar(consulta, sinonimos), ts = await this.abrir(tribunais, true);
+    const qBruta = interpretar(consulta, sinonimos), ts = await this.abrir(tribunais, true);
+    const filtrosLeg = [...new Set((filtros.legislacao ?? []).map((x) => String(x).toUpperCase().trim()).filter(Boolean))];
+    // Referências legislativas explícitas na consulta (ex.: "CPP 226", "Dano moral + CDC 14"):
+    // quando a consulta traz referência legislativa reconhecida, usa o índice legislativo preciso + texto restante.
+    const usaLegConsulta = qBruta.legislacao.length > 0;
+    const q = usaLegConsulta
+      ? { ...(qBruta.textoSemLeg ? interpretar(qBruta.textoSemLeg, sinonimos) : { grupos: [], fora: qBruta.fora, pares: [], negados: [], lados: 1 }), legislacao: qBruta.legislacao, textoSemLeg: qBruta.textoSemLeg }
+      : qBruta;
+    const legObrigatorias = [...new Set([...filtrosLeg, ...(usaLegConsulta ? qBruta.legislacao.map((r) => r.id) : [])])];
     const N = ts.reduce((s, t) => s + t.n, 0);
-    // 1. documentos de cada grupo, por tribunal
+    // 1. documentos de cada grupo e referências legislativas obrigatórias, por tribunal
     const dados = await Promise.all(ts.map(async (t) => {
-      const [grupos, pares, negados, fora] = await Promise.all([
+      const [grupos, pares, negados, fora, legListas] = await Promise.all([
         Promise.all(q.grupos.map(async (g) => ({
           alts: await Promise.all(g.alts.map((a) => t.frase(a))),
           soltas: g.soltas ? await Promise.all(g.soltas.map((x) => t.lista(x))) : null }))),
@@ -250,8 +297,9 @@ export class Buscador {
           return e.every((x) => x && x[0] < 60000) ? t.frase(p) : null; })),
         Promise.all(q.negados.map((n) => Promise.all(n.map((a) => t.frase(a))))),
         Promise.all(q.fora.map((g) => t.frase(g.alts[0]))),
+        Promise.all(legObrigatorias.map((id) => t.listaLegislacao(id))),
         t.abrir()]);
-      return { t, grupos, pares, negados, fora };
+      return { t, grupos, pares, negados, fora, legListas };
     }));
     // 2. tf de cada grupo por documento: melhor alternativa; a escrita pela pessoa vale um pouco mais
     const df = q.grupos.map(() => 0);
@@ -285,6 +333,7 @@ export class Buscador {
     const idf = df.map((n) => Math.log(1 + (N - n + 0.5) / (n + 0.5)));
     const achados = q.grupos.map((g, i) => df[i] > 0);
     const ng = achados.filter(Boolean).length;
+    const soLegislacao = legObrigatorias.length > 0 && q.grupos.length === 0;
     // 3. exigência, em cada lado do OU: até 3 termos, todos; acima disso tolera faltar os menos importantes
     const lados = Array.from({ length: q.lados }, (_, l) => {
       const gs = q.grupos.flatMap((g, i) => (g.lado === l ? [i] : [])), bons = gs.filter((i) => achados[i]);
@@ -292,11 +341,13 @@ export class Buscador {
     }).filter((l) => l.n);
     let r = null;
     const obrig = q.grupos.map((g) => !!g.exata);
-    for (const tentativa of [0, 0.6, 0.35]) {
+    // Quando há filtro legislativo, nunca afrouxa a exigência legislativa; na pesquisa apenas legislativa não há ampliação.
+    const tentativas = soLegislacao ? [0] : [0, 0.6, 0.35];
+    for (const tentativa of tentativas) {
       for (const l of lados) l.minimo = l.total * (tentativa || (l.n <= 3 ? 0.999 : 0.8));
-      r = this.#pontuar(dados, idf, lados, obrig, filtros, ng);
+      r = this.#pontuar(dados, idf, lados, obrig, filtros, ng, legObrigatorias, soLegislacao);
       r.ampliada = tentativa !== 0;
-      if (r.hits.length >= (ng > 2 ? 3 : 1) || !ng || r.barrados) break;
+      if (r.hits.length >= (ng > 2 ? 3 : 1) || (!ng && !soLegislacao) || r.barrados) break;
     }
     if (ordem === "recentes") r.hits.sort((a, b) => b.t.col.dia[b.d] - a.t.col.dia[a.d]);
     else r.hits.sort((a, b) => b.s - a.s || b.t.col.dia[b.d] - a.t.col.dia[a.d]);
@@ -311,28 +362,45 @@ export class Buscador {
       pagina: (de, n) => Promise.all(r.hits.slice(de, de + n).map(async (h) => ({ ...(await h.t.texto(h.d)), pontos: h.s, ...(h.novo && { novo: true }) }))) };
   }
 
-  #pontuar(dados, idf, lados, obrig, filtros, ng) {
+  #pontuar(dados, idf, lados, obrig, filtros, ng, legObrigatorias = [], soLegislacao = false) {
     let barrados = 0;
-    const hits = [], placar = {}, anos = {}, todosAnos = {}, facetas = { tribunal: {}, materia: {}, resultado: {}, orgao: {}, relator: {}, classe: {} };
+    const hits = [], placar = {}, anos = {}, todosAnos = {}, facetas = { tribunal: {}, materia: {}, resultado: {}, orgao: {}, relator: {}, classe: {}, legislacao: {} };
     const dia = (s, padrao) => (s ? (Date.parse(s) - DIA0) / 864e5 : padrao);
     const de = dia(filtros.de, 0), ate = dia(filtros.ate, 65535), campos = ["materia", "resultado", "orgao", "relator", "classe"];
-    for (const { t, tfs, fora, junto } of dados) {
+    for (const { t, tfs, fora, junto, legListas } of dados) {
       const c = t.col, L = t.listasNomes, veto = new Uint8Array(t.n);
       for (const l of fora) if (l) for (const d of l.docs) veto[d] = 1;
+      // Filtro legislativo é sempre estrito e obrigatório: nenhum documento sem todas as referências exigidas passa.
+      let legMask = null;
+      if (legObrigatorias.length) {
+        const contLeg = new Uint16Array(t.n);
+        for (const l of legListas) if (l) for (const d of l.docs) contLeg[d]++;
+        legMask = contLeg;
+        for (let i = 0; i < legObrigatorias.length; i++) {
+          const id = legObrigatorias[i], l = legListas[i];
+          if (l) facetas.legislacao[id] = (facetas.legislacao[id] ?? 0) + l.docs.length;
+          else facetas.legislacao[id] = facetas.legislacao[id] ?? 0;
+        }
+      }
       const passa = campos.map((k) => filtros[k]?.length ? L[k].map((v) => filtros[k].includes(v)) : null);
       const conta = campos.map((k) => new Uint32Array(L[k].length)), outro = !!filtros.tribunal?.length && !filtros.tribunal.includes(t.sigla);
       for (let d = 0; d < t.n; d++) {
         if (veto[d]) continue;
-        if (!ng) break; // nada do que foi escrito existe na base
+        if (legMask && legMask[d] !== legObrigatorias.length) continue;
+        if (!ng && !soLegislacao) break; // nada do que foi escrito existe na base
         let s = 0;
-        const q = c.tam[d] / 5, norma = K1 * (1 - B + B * (q * q) / t.media);
-        for (const lado of lados) { // vale o lado que mais combina
-          let massa = 0, x = 0;
-          for (const g of lado.gs) {
-            const f = tfs[g][d];
-            if (f) { massa += idf[g]; x += idf[g] * f * (K1 + 1) / (f + norma); } else if (obrig[g]) { massa = -1; break; }
+        if (soLegislacao) {
+          s = 1;
+        } else {
+          const q = c.tam[d] / 5, norma = K1 * (1 - B + B * (q * q) / t.media);
+          for (const lado of lados) { // vale o lado que mais combina
+            let massa = 0, x = 0;
+            for (const g of lado.gs) {
+              const f = tfs[g][d];
+              if (f) { massa += idf[g]; x += idf[g] * f * (K1 + 1) / (f + norma); } else if (obrig[g]) { massa = -1; break; }
+            }
+            if (massa >= lado.minimo && x > s) s = x;
           }
-          if (massa >= lado.minimo && x > s) s = x;
         }
         if (!s) continue;
         // as contagens de um filtro ignoram o próprio filtro

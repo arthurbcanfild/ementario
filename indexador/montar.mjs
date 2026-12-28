@@ -7,6 +7,7 @@ import { deflateRawSync } from "node:zlib";
 import fs from "node:fs";
 import path from "node:path";
 import { tokens, fimDoTitulo } from "../site/nucleo/texto.js";
+import { chavesLegislacaoDoTexto, tokenLegislacao } from "../site/nucleo/legislacao.js";
 import { grupoClasse, classeBr } from "./classes.mjs";
 import { retirados } from "./remover.mjs";
 import { juntar, nomeDoOrgao } from "./partes.mjs";
@@ -14,6 +15,8 @@ import { juntar, nomeDoOrgao } from "./partes.mjs";
 const PARTE = 40e6;      // tamanho máximo de cada arquivo
 const DOCS_BLOCO = 16;   // ementas por bloco comprimido
 const TERMOS_BLOCO = 128;
+const MAX_ARTS_CATALOGO = 400;
+const MAX_CO_CATALOGO = 12;
 export const DIA0 = Date.UTC(2015, 0, 1);
 
 class Vetor { // bytes que crescem
@@ -60,6 +63,8 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
   const cod = (k, v) => { v ||= "Não informado"; let i = mapas[k].get(v); if (i === undefined) { i = listas[k].length; listas[k].push(v); mapas[k].set(v, i); } return i; };
   const col = { materia: new Uint8Array(N), resultado: new Uint8Array(N), orgao: new Uint16Array(N), relator: new Uint16Array(N), classe: new Uint8Array(N), dia: new Uint16Array(N), tam: new Uint8Array(N) };
   const termos = new Map(); // raiz -> {df, ult, post, pos}
+  const legDiplomas = new Map(); // codigo -> { n, anos: Map }
+  const legArtigos = new Map(); // "DIP:ART" -> { n, anos: Map, co: Map }
   const txt = new Pacote(pasta, "texto"), blocosTxt = [];
   let lote = [], d = 0, soma = 0;
   const descarregar = () => { if (lote.length) { blocosTxt.push(txt.por(deflateRawSync(JSON.stringify(lote), { level: 9 }))); lote = []; } };
@@ -68,7 +73,9 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
     col.materia[d] = cod("materia", r.materia); col.resultado[d] = cod("resultado", r.resultado);
     col.orgao[d] = cod("orgao", nomeDoOrgao(r.orgao)); col.relator[d] = cod("relator", r.relator);
     col.classe[d] = Math.min(255, cod("classe", grupoClasse(tribunal, classe)));
-    col.dia[d] = Math.max(0, (Date.parse(r.julgado || r.publicado) - DIA0) / 864e5);
+    const dataDoc = r.julgado || r.publicado;
+    col.dia[d] = Math.max(0, (Date.parse(dataDoc) - DIA0) / 864e5);
+    const anoDoc = String(dataDoc || "").slice(0, 4);
     const num = r.processo.match(/[\d.\-]+$/)?.[0].replace(/\D/g, "") ?? "";
     const corte = fimDoTitulo(r.ementa), ocor = new Map();
     let q = 0;
@@ -82,6 +89,29 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
       }
     }
     if (num && !ocor.has(num)) ocor.set(num, { ti: 1, co: 0, ps: [] });
+    // Referências legislativas normalizadas e hierárquicas (~l:l11343, ~l:l11343:33, ~l:l11343:33:p4)
+    const chavesLeg = chavesLegislacaoDoTexto(r.ementa);
+    const artsDoc = [];
+    for (const chave of chavesLeg) {
+      const tk = tokenLegislacao(chave);
+      if (!ocor.has(tk)) ocor.set(tk, { ti: 1, co: 0, ps: [] });
+      const segs = chave.split(":");
+      if (segs.length === 1) {
+        let e = legDiplomas.get(chave); if (!e) legDiplomas.set(chave, e = { n: 0, anos: new Map() });
+        e.n++; if (anoDoc) e.anos.set(anoDoc, (e.anos.get(anoDoc) ?? 0) + 1);
+      } else if (segs.length === 2) {
+        artsDoc.push(chave);
+        let e = legArtigos.get(chave); if (!e) legArtigos.set(chave, e = { n: 0, anos: new Map(), co: new Map() });
+        e.n++; if (anoDoc) e.anos.set(anoDoc, (e.anos.get(anoDoc) ?? 0) + 1);
+      }
+    }
+    if (artsDoc.length > 1) {
+      const lim = Math.min(artsDoc.length, 16);
+      for (let i = 0; i < lim; i++) {
+        const co = legArtigos.get(artsDoc[i]).co;
+        for (let j = 0; j < lim; j++) if (i !== j) co.set(artsDoc[j], (co.get(artsDoc[j]) ?? 0) + 1);
+      }
+    }
     col.tam[d] = Math.min(255, Math.round(Math.sqrt(q) * 5)); soma += q;
     for (const [t, o] of ocor) {
       let e = termos.get(t); if (!e) termos.set(t, e = { df: 0, ult: -1, post: new Vetor(), pos: new Vetor() });
@@ -112,9 +142,38 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
     colunas[k] = [off, z.length, v.BYTES_PER_ELEMENT]; off += z.length; partes.push(z);
   }
   fs.writeFileSync(path.join(pasta, "colunas.bin"), Buffer.concat(partes));
+  // Resumo legislativo compacto por parte (para agregação no catálogo global de legislação)
+  const porDiplomaArt = new Map();
+  for (const [id, e] of legArtigos) {
+    const dip = id.split(":")[0];
+    if (!porDiplomaArt.has(dip)) porDiplomaArt.set(dip, []);
+    porDiplomaArt.get(dip).push([id, e]);
+  }
+  const legResumo = {
+    tribunal,
+    n: N,
+    diplomas: [...legDiplomas.entries()]
+      .sort((a, b) => b[1].n - a[1].n)
+      .slice(0, 120)
+      .map(([codigo, e]) => ({
+        codigo,
+        n: e.n,
+        anos: Object.fromEntries(e.anos),
+        artigos: (porDiplomaArt.get(codigo) ?? [])
+          .sort((a, b) => b[1].n - a[1].n)
+          .slice(0, MAX_ARTS_CATALOGO)
+          .map(([id, a]) => ({
+            id,
+            n: a.n,
+            anos: Object.fromEntries(a.anos),
+            co: Object.fromEntries([...a.co.entries()].sort((x, y) => y[1] - x[1]).slice(0, MAX_CO_CATALOGO)),
+          })),
+      })),
+  };
+  fs.writeFileSync(path.join(pasta, "legislacao.json"), JSON.stringify(legResumo));
   const datas = db.prepare(`SELECT min(${DATA}) de, max(${DATA}) ate FROM acordaos ${ONDE}`).get(tribunal);
   const versao = Date.now().toString(36);
-  fs.writeFileSync(path.join(pasta, "indice.json"), JSON.stringify({ tribunal, versao, n: N, media: soma / N, docsBloco: DOCS_BLOCO, listas, colunas, termos: blocosDic, textos: blocosTxt }));
+  fs.writeFileSync(path.join(pasta, "indice.json"), JSON.stringify({ tribunal, versao, leg: 1, n: N, media: soma / N, docsBloco: DOCS_BLOCO, listas, colunas, termos: blocosDic, textos: blocosTxt }));
   fs.rmSync(destino, { recursive: true, force: true });
   fs.renameSync(pasta, destino);
   const MB = (x) => (x / 1e6).toFixed(1) + " MB";
