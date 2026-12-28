@@ -32,9 +32,10 @@ jobs:
       - name: Deploy completo no Fly.io (Dockerfile.completo)
         if: inputs.modo == 'completo'
         run: |
-          sed 's|dockerfile = "Dockerfile"|dockerfile = "Dockerfile.completo"|' fly.toml > /tmp/fly.completo.toml
-          flyctl deploy -a "$APP" -c /tmp/fly.completo.toml --remote-only --ha=false \
-            --dockerfile Dockerfile.completo --build-arg "VERSAO_DADOS=$(date +%s)" --wait-timeout 25m
+          sed 's|dockerfile = "Dockerfile"|dockerfile = "Dockerfile.completo"|' fly.toml > fly.completo.toml
+          flyctl deploy -a "$APP" -c fly.completo.toml --remote-only --ha=false \
+            --build-arg "VERSAO_DADOS=$(date +%s)" --wait-timeout 25m
+          rm -f fly.completo.toml
       - name: Deploy rápido no Fly.io (Dockerfile padrão)
         if: inputs.modo == 'rapido'
         run: |
