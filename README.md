@@ -67,14 +67,14 @@ O site abre em `http://localhost:8080/`. O Nginx entrega os `.bin` com HTTP Rang
 
 ## Licença e fontes
 
-O projeto é aberto para ler, usar sem fins comerciais e contribuir. **Não pode ser vendido nem entrar em um serviço pago.**
+O site é gratuito para usar e o código fica aberto para leitura e contribuições, mas **todos os direitos são reservados a Arthur Bortoluzzi Canfild**. **Não é permitido copiar, redistribuir, hospedar cópia própria nem vender o projeto.**
 
-- **Código:** [PolyForm Noncommercial 1.0.0](LICENSE).
-- **Resumos e temas** (pasta `temas/`): [CC BY-NC-SA 4.0](LICENSE-RESUMOS).
-- **Usar o site no trabalho é livre**, mesmo para quem cobra por ele: pesquisar, copiar ementas e citar os resumos em peças, pareceres e aulas.
-- **Quer usar em um produto ou serviço pago?** Peça antes, por uma *issue*.
+- **Código:** [Todos os direitos reservados — código disponível](LICENSE) (leitura e *forks* no GitHub apenas para enviar *Pull Requests* a este repositório).
+- **Resumos e temas** (pasta `temas/`): [Todos os direitos reservados](LICENSE-RESUMOS).
+- **Usar o site no trabalho é livre**, mesmo para quem cobra por ele: pesquisar, copiar ementas e citar os resumos em peças, pareceres, votos e aulas.
+- **Quer licenciar comercialmente ou tratar de parceria/aquisição?** Entre em contato pelo repositório oficial ou abra uma *issue*.
 
-As versões publicadas até 26/12/2026 saíram com a licença MIT, que continua valendo para quem copiou aquelas versões.
+As versões publicadas até 26/12/2026 saíram sob MIT e as versões até 28/12/2026 sob PolyForm Noncommercial 1.0.0 / CC BY-NC-SA 4.0, que continuam valendo apenas para quem obteve aquelas versões específicas. A partir desta versão, vigoram os termos de [LICENSE](LICENSE) e [LICENSE-RESUMOS](LICENSE-RESUMOS).
 
 Os textos das decisões são públicos, não estão sob essas licenças e pertencem às fontes:
 
