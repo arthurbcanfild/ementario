@@ -54,7 +54,7 @@ $("lista").addEventListener("click", e => {
   if (b.dataset.a !== "guardar") return atosDoAcordao(b, i => docs[i], () => []);
   if (!confirmarRetirada(b.dataset.uid)) return;
   if (!tirar(b.dataset.uid)) return recado("Seu navegador não deixou retirar a decisão.");
-  desenhar(); ($("lista").querySelector(".atos [data-a=citar]") ?? focoPasta()).focus({ preventScroll: true });
+  desenhar(); ($("lista").querySelector(".atos [data-a=ementa]") ?? focoPasta()).focus({ preventScroll: true });
 });
 $("lista").addEventListener("toggle", e => { if (e.target.matches("details[data-organizar]") && e.target.open) crescer(e.target.querySelector("[data-nota]")); }, true);
 const crescer = c => { c.style.height = "auto"; c.style.height = `${c.scrollHeight + 4}px`; };

@@ -67,6 +67,9 @@ test("pasta preserva todas as ações, agrupadas; guias têm etapas visuais", ()
   const pagina = html("pasta.html"), js = html("pasta.js");
   for (const id of ["colecaoFiltro","novaColecao","renomearColecao","excluirColecao","exportarBackup","importarBackup","relatorioPasta","citacoes","ementas","abnt","ia","esvaziar","objetivoCaderno","totalPesquisas","baixarRelatorio"]) assert.equal((pagina.match(new RegExp('id="'+id+'"','g'))??[]).length,1,id);
   assert.match(html("pecas.js"),/<details class="pasta-detalhe"/);
+  assert.match(html("pecas.js"),/<p class="links"><button type="button" data-a="citar">Copiar citação<\/button>/);
+  assert.match(html("pecas.js"),/<div class="atos"><button class="botao \$\{pasta \? "leve" : "cheio"\}" type="button" data-a="ementa">Copiar ementa<\/button>/);
+  assert.match(html("estilo.css"),/\.lista \[data-a="ementa"\] \{ --icone:/);
   assert.match(pagina,/id="selecaoCaderno"[^>]*hidden/);
   assert.equal((pagina.match(/class="pasta-menu"/g)??[]).length,1);
   assert.match(js,/\$\("selecaoCaderno"\)\.hidden = !colecoes\.length/);
