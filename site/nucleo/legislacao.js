@@ -598,10 +598,14 @@ const ARTIGO_ANTES_RE = new RegExp(
   "gi"
 );
 
-// Padrão B: "<diploma>, art(s). <dispositivos>"
-const DIPLOMA_ANTES_CORPO = new RegExp(
-  `(?:${ALIAS_ENTRIES.map(([k]) => ESC_RE(k).replace(/ /g, "\\s+")).join("|")}|(?:lei(?:\\s+(?:complementar|federal|ordinaria|nacional))?|decreto\\s*[-–]?\\s*lei|lc|lcp|dl)\\s*(?:n\\.?\\s*[ºo°.]?\\s*|no\\.?\\s*)?(?:\\d{1,2}(?:\\.\\d{3})+|\\d{1,6})(?:\\s*\\/\\s*\\d{2,4})?)(?:(?:\\s*\\/\\s*|\\s+de\\s+|\\s+)(?:1916|1973|1988|2002|2015|73|88|02|15|16))?\\s*(?:,|[-–:]|\\s)\\s*(?:artigos?|arts?\\.?)\\s*(\\d{1,4}(?:\\.\\d{3})?(?:\\s*[-–]\\s*[a-z])?[ºo°]?${SUBDIV_SEG}{0,20})`,
+// Padrão B (rápido): localiza "art(s). <dispositivos>" e confere se há um diploma imediatamente ANTES (nos 80 chars anteriores).
+const ARTIGO_SOLTO_RE = new RegExp(
+  `\\b(?:artigos?|arts?\\.?)\\s*(\\d{1,4}(?:\\.\\d{3})?(?:\\s*[-–]\\s*[a-z])?[ºo°]?${SUBDIV_SEG}{0,20})`,
   "gi"
+);
+const DIPLOMA_NO_FIM_RE = new RegExp(
+  `(?:^|[^a-z0-9])((?:${ALIAS_ENTRIES.map(([k]) => ESC_RE(k).replace(/ /g, "\\s+")).join("|")}|(?:lei(?:\\s+(?:complementar|federal|ordinaria|nacional))?|decreto\\s*[-–]?\\s*lei|lc|lcp|dl)\\s*(?:n\\.?\\s*[ºo°.]?\\s*|no\\.?\\s*)?(?:\\d{1,2}(?:\\.\\d{3})+|\\d{1,6})(?:\\s*\\/\\s*\\d{2,4})?)(?:(?:\\s*\\/\\s*|\\s+de\\s+|\\s+)(?:1916|1973|1988|2002|2015|73|88|02|15|16))?)\\s*(?:,|[-–:])?\\s*$`,
+  "i"
 );
 
 // Menção isolada de diploma explícito em texto (sem artigo): "Lei nº 11.343/06", "Código de Defesa do Consumidor", "Lei Maria da Penha".
@@ -610,11 +614,15 @@ const DIPLOMA_EXPLICITO_RE = new RegExp(
   "gi"
 );
 
+const TEM_ARTIGO_RE = /\bart(?:s?\.|igo|\s+\d)/i;
+
 // Extrai todas as referências legislativas de um texto (ementa, consulta ou peça).
 // Devolve lista deduplicada [{ id, diploma, artigo, paragrafo, inciso, alinea, rotulo, inicio, fim }].
 export function extrairLegislacao(texto, { incluirDiplomasSoltos = false } = {}) {
   const bruto = String(texto ?? "");
   if (!bruto.trim()) return [];
+  const temArt = TEM_ARTIGO_RE.test(bruto);
+  if (!temArt && !incluirDiplomasSoltos) return [];
   // Mantém o mesmo comprimento de caracteres de `bruto` ao remover acentos
   let base = semAcento(bruto);
   if (base.length !== bruto.length) {
@@ -642,26 +650,31 @@ export function extrairLegislacao(texto, { incluirDiplomasSoltos = false } = {})
     intervalos.push([inicio, fim]);
   };
 
-  // 1) Padrão A: artigo(s) antes do diploma
-  for (const m of base.matchAll(ARTIGO_ANTES_RE)) {
-    const apos = base.slice(m.index + m[0].length, m.index + m[0].length + 90);
-    const dip = resolverDiplomaNoInicio(apos);
-    if (!dip) continue;
-    const itens = analisarListaDispositivos(m[1]);
-    const fim = m.index + m[0].length + dip.fim;
-    for (const it of itens) registrar(dip.codigo, it, m.index, fim);
-  }
+  if (temArt) {
+    // 1) Padrão A: artigo(s) antes do diploma ("art. 33, § 4º, da Lei 11.343/06")
+    for (const m of base.matchAll(ARTIGO_ANTES_RE)) {
+      const apos = base.slice(m.index + m[0].length, m.index + m[0].length + 90);
+      const dip = resolverDiplomaNoInicio(apos);
+      if (!dip) continue;
+      const itens = analisarListaDispositivos(m[1]);
+      const fim = m.index + m[0].length + dip.fim;
+      for (const it of itens) registrar(dip.codigo, it, m.index, fim);
+    }
 
-  // 2) Padrão B: diploma antes do(s) artigo(s)
-  for (const m of base.matchAll(DIPLOMA_ANTES_CORPO)) {
-    // Evita sobrepor o que o Padrão A já capturou exatamente neste trecho
-    const inicio = m.index;
-    const trecho = base.slice(inicio, inicio + m[0].length);
-    const dip = resolverDiplomaNoInicio(trecho);
-    if (!dip) continue;
-    const itens = analisarListaDispositivos(m[1]);
-    const fim = inicio + m[0].length;
-    for (const it of itens) registrar(dip.codigo, it, inicio, fim);
+    // 2) Padrão B: diploma antes do(s) artigo(s) ("CPP, art. 226", "Lei Maria da Penha, art. 24-A")
+    for (const m of base.matchAll(ARTIGO_SOLTO_RE)) {
+      if (intervalos.some(([a, b]) => m.index >= a && m.index < b)) continue;
+      const iniPref = Math.max(0, m.index - 80);
+      const pref = base.slice(iniPref, m.index);
+      const md = DIPLOMA_NO_FIM_RE.exec(pref);
+      if (!md) continue;
+      const dip = resolverDiplomaNoInicio(md[1]);
+      if (!dip) continue;
+      const itens = analisarListaDispositivos(m[1]);
+      const inicio = iniPref + md.index + (md[0].length - md[0].trimStart().length);
+      const fim = m.index + m[0].length;
+      for (const it of itens) registrar(dip.codigo, it, inicio, fim);
+    }
   }
 
   // 3) Diplomas explícitos soltos (opcional, útil para indexação de menções à lei sem artigo)

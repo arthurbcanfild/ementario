@@ -122,8 +122,7 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
       if (!listaAlvo) citAlvos.set(proprioId, listaAlvo = []);
       listaAlvo.push([d, r.uid, r.processo, dataDoc || "", r.resultado || "nao_identificado"]);
     }
-    const citacoesDoc = extrairCitacoes(r.ementa, { proprioProcessoId: proprioId || "", proprioNumero: num, proprioTribunal: tribunal })
-      .filter((c) => c.tipo === "processo" && c.confianca === "alta")
+    const citacoesDoc = extrairCitacoes(r.ementa, { proprioProcessoId: proprioId || "", proprioNumero: num, proprioTribunal: tribunal, soProcessos: true })
       .map((c) => c.id);
     if (citacoesDoc.length) {
       citArestas.push([d, r.uid, proprioId || "", r.processo, dataDoc || "", r.resultado || "nao_identificado", citacoesDoc]);

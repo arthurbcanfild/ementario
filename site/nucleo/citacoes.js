@@ -122,10 +122,11 @@ export function extrairCitacoes(texto, {
   proprioTribunal = "",
   siglasConhecidas = [],
   incluirBaixaConfianca = false,
+  soProcessos = false,
   limite = 60,
 } = {}) {
   const s = String(texto ?? "");
-  if (!s.trim()) return [];
+  if (!s.trim() || !/\d/.test(s)) return [];
   const tribProprio = normalizarTribunalTexto(proprioTribunal);
   const numProprio = algarismos(proprioNumero);
   const vistos = new Set();
@@ -148,7 +149,7 @@ export function extrairCitacoes(texto, {
   };
 
   // 1) Processos CNJ (20 dígitos)
-  for (const m of s.matchAll(CNJ_RE)) {
+  if (/\d{7}/.test(s)) for (const m of s.matchAll(CNJ_RE)) {
     const numero = m.slice(1, 7).join("");
     spansCnj.push([m.index, m.index + m[0].length]);
     const tribInf = tribunalDoNumero(numero, siglasConhecidas.length ? siglasConhecidas : TRIBUNAIS_SIGLAS);
@@ -165,7 +166,7 @@ export function extrairCitacoes(texto, {
   }
 
   // 2) Processos no padrão estadual antigo (AAAA.NNNNNN-D): exige tribunal inequívoco no entorno
-  for (const m of s.matchAll(ANTIGO_RE)) {
+  if (/\d{4}\.\d{6}/.test(s)) for (const m of s.matchAll(ANTIGO_RE)) {
     const numero = m.slice(1, 4).join("");
     const trib = tribunalMaisProximo(s, m.index, m.index + m[0].length, 35);
     adicionar({
@@ -181,7 +182,7 @@ export function extrairCitacoes(texto, {
   }
 
   // 3) Processos de tribunais superiores e classes recursais (REsp, AREsp, EREsp, RE, ARE, HC, RHC, RMS, ADI, ADC, ADPF, AgInt/AgRg/EDcl...)
-  for (const m of s.matchAll(PROCESSO_SUPERIOR_RE)) {
+  if (/\d{3}/.test(s)) for (const m of s.matchAll(PROCESSO_SUPERIOR_RE)) {
     // Não captura trecho interno de número CNJ
     if (spansCnj.some(([a, b]) => m.index >= a && m.index < b)) continue;
     const classeTexto = m[1].replace(/\s+/g, " ").trim();
@@ -212,8 +213,10 @@ export function extrairCitacoes(texto, {
     });
   }
 
+  if (soProcessos) return saida;
+
   // 4) Súmulas Vinculantes (SV:N)
-  for (const m of s.matchAll(SV_RE)) {
+  if (/vinculante|\bsv\b/i.test(s)) for (const m of s.matchAll(SV_RE)) {
     const nums = [...m[0].matchAll(/\d{1,3}/g)].map((x) => String(Number(x[0]))).filter((n) => Number(n) > 0 && Number(n) <= 200);
     for (const n of nums) {
       adicionar({
@@ -229,7 +232,7 @@ export function extrairCitacoes(texto, {
   }
 
   // 5) Súmulas (SUM:<TRIB>:<N>)
-  for (const m of s.matchAll(SUMULA_RE)) {
+  if (/s[úu]mula/i.test(s)) for (const m of s.matchAll(SUMULA_RE)) {
     // Pula "Súmula Vinculante", já tratada acima
     if (/vinculante/i.test(s.slice(m.index, m.index + 24))) continue;
     const nums = [...m[1].matchAll(/\d{1,4}(?:\.\d{3})?/g)].map((x) => algarismos(x[0])).filter((n) => Number(n) > 0 && Number(n) <= 1500);
@@ -248,7 +251,7 @@ export function extrairCitacoes(texto, {
   }
 
   // 6) Temas Repetitivos / Repercussão Geral (TEMA:<TRIB>:<N>)
-  for (const m of s.matchAll(TEMA_RE)) {
+  if (/tema/i.test(s)) for (const m of s.matchAll(TEMA_RE)) {
     const qual = `${m[1] ?? ""} ${m[4] ?? ""}`.toLowerCase();
     const nums = [...m[2].matchAll(/\d{1,4}(?:\.\d{3})?/g)].map((x) => algarismos(x[0])).filter((n) => Number(n) > 0 && Number(n) <= 3000);
     let trib = normalizarTribunalTexto(m[3]);

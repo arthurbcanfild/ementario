@@ -70,6 +70,28 @@ def auxiliar(arq):
     return obter(RAIZ + arq, SAIDA / arq)
 
 
+def auxiliar_opcional(arq):
+    try:
+        return obter(RAIZ + arq, SAIDA / arq)
+    except Exception:
+        return None
+
+
+def baixar_citacoes():
+    meta = auxiliar_opcional('citacoes/meta.json')
+    if not meta:
+        return
+    idx = auxiliar_opcional('citacoes/grafo-idx.json')
+    arqs = [f'citacoes/contagem-{pid}.bin' for pid in (meta.get('partes') or {})
+            if re.fullmatch(r'[A-Za-z0-9_-]+', pid)]
+    if idx and idx.get('blocos'):
+        shards = sorted({int(b[1]) for b in idx['blocos']})
+        arqs.extend(f'citacoes/grafo-{s}.bin' for s in shards)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for _ in pool.map(auxiliar_opcional, arqs):
+            pass
+
+
 def montar():
     cobertura = auxiliar('cobertura.json')
     partes = [p for t in cobertura['tribunais'] for p in t['partes']]
@@ -87,6 +109,8 @@ def montar():
             pass
         for _ in pool.map(auxiliar, extras):
             pass
+    auxiliar_opcional('legislacao.json')
+    baixar_citacoes()
     if auxiliar('entendimentos/indice.json') != indice:
         raise ValueError('Catálogo alterado durante a montagem')
     (SAIDA / 'cobertura.json').write_text(json.dumps(cobertura, ensure_ascii=False))
