@@ -10,6 +10,8 @@ ADD https://arthurbcanfild.github.io/projeto-jurisprudencia/dados/cobertura.json
 ADD https://arthurbcanfild.github.io/projeto-jurisprudencia/dados/entendimentos/indice.json /build/temas.json
 ARG VERSAO_DADOS=primeira
 ARG ORIGEM_DADOS=""
+ARG FONTES_TEMAS=""
+ENV FONTES_TEMAS=${FONTES_TEMAS}
 ENV ORIGEM_DADOS=${ORIGEM_DADOS}
 RUN echo "$VERSAO_DADOS" && python baixar.py && python compactar.py
 

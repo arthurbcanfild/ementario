@@ -5,10 +5,10 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "rapido (Dockerfile padrão, só frontend) ou completo (Dockerfile.completo, nova base do Pages)"
+        description: "rapido (só frontend), temas (catálogo e frontend, mesma base) ou completo (nova base)"
         type: choice
         default: rapido
-        options: [rapido, completo]
+        options: [rapido, temas, completo]
 permissions:
   contents: read
 concurrency:
@@ -27,19 +27,58 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - uses: superfly/flyctl-actions/setup-flyctl@master
-      - name: Conferir máquina atual antes do deploy
-        run: flyctl machine list -a "$APP"
+      - name: Identificar snapshot em produção (imutável)
+        id: snapshot
+        run: |
+          set -o pipefail
+          flyctl machine list -a "$APP"
+          maquinas=$(flyctl machine list -a "$APP" --json)
+          digest=$(jq -er '[.[] | select(.state != "destroyed")] | if length == 1 then .[0].image_ref.digest else error("Esperava exatamente uma máquina") end' <<< "$maquinas")
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::Digest da máquina inválido; deploy cancelado."; exit 1; }
+          echo "imagem=registry.fly.io/$APP@$digest" >> "$GITHUB_OUTPUT"
+          # Confere que um deploy rápido não retrocede nem altera o catálogo ou a cobertura.
+          if [ "${{ inputs.modo }}" != completo ]; then
+            for arquivo in cobertura entendimentos/indice; do
+              curl -fsS --retry 3 --max-time 60 "https://projeto-jurisprudencia.fly.dev/dados/$arquivo.json" | sha256sum | cut -d' ' -f1 >> "$RUNNER_TEMP/snapshot-antes"
+            done
+          fi
+      - name: Conferir catálogo publicado no Pages
+        id: catalogo
+        if: inputs.modo != 'rapido'
+        run: |
+          set -o pipefail
+          fontes=$(node --input-type=module -e 'import { assinaturaTemas } from "./indexador/temas.mjs"; console.log(assinaturaTemas())')
+          [[ "$fontes" =~ ^[0-9a-f]{64}$ ]] || exit 1
+          publicado=$(curl -fsS --retry 3 --max-time 60 https://arthurbcanfild.github.io/projeto-jurisprudencia/dados/entendimentos/indice.json | jq -er '.fontesSHA256')
+          [ "$publicado" = "$fontes" ] || { echo "::error::O catálogo do Pages ainda não corresponde ao Git. Aguarde a publicação dos temas."; exit 1; }
+          echo "fontes=$fontes" >> "$GITHUB_OUTPUT"
       - name: Deploy completo no Fly.io (Dockerfile.completo)
         if: inputs.modo == 'completo'
+        env:
+          FONTES_TEMAS: ${{ steps.catalogo.outputs.fontes }}
         run: |
           sed 's|dockerfile = "Dockerfile"|dockerfile = "Dockerfile.completo"|' fly.toml > fly.completo.toml
           flyctl deploy -a "$APP" -c fly.completo.toml --remote-only --ha=false \
-            --build-arg "VERSAO_DADOS=$(date +%s)" --wait-timeout 25m
+            --build-arg "VERSAO_DADOS=$(date +%s)" --build-arg "FONTES_TEMAS=$FONTES_TEMAS" --wait-timeout 25m
           rm -f fly.completo.toml
+      - name: Deploy somente dos temas no Fly.io (Dockerfile.temas)
+        if: inputs.modo == 'temas'
+        env:
+          IMAGEM_DADOS: ${{ steps.snapshot.outputs.imagem }}
+          FONTES_TEMAS: ${{ steps.catalogo.outputs.fontes }}
+        run: |
+          sed 's|dockerfile = "Dockerfile"|dockerfile = "Dockerfile.temas"|' fly.toml > fly.temas.toml
+          flyctl deploy -a "$APP" -c fly.temas.toml --remote-only --ha=false \
+            --build-arg "IMAGEM_DADOS=$IMAGEM_DADOS" --build-arg "FONTES_TEMAS=$FONTES_TEMAS" \
+            --build-arg "VERSAO_DADOS=$(date +%s)" --wait-timeout 15m
+          rm -f fly.temas.toml
       - name: Deploy rápido no Fly.io (Dockerfile padrão)
         if: inputs.modo == 'rapido'
+        env:
+          IMAGEM_DADOS: ${{ steps.snapshot.outputs.imagem }}
         run: |
-          flyctl deploy -a "$APP" --remote-only --ha=false --wait-timeout 15m
+          flyctl deploy -a "$APP" --remote-only --ha=false \
+            --build-arg "IMAGEM_DADOS=$IMAGEM_DADOS" --wait-timeout 15m
       - name: Conferir máquina e registrar digest da imagem publicada
         run: |
           flyctl machine list -a "$APP" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -48,9 +87,25 @@ jobs:
           digest=$(flyctl machine list -a "$APP" --json | jq -r '.[0].image_ref.digest // .[0].config.image // empty')
           echo "Digest da máquina: $digest" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Validar site publicado no Fly.io (Range 206/416, buscas, legislação e citações)
+        env:
+          MODO: ${{ inputs.modo }}
+          FONTES_TEMAS: ${{ steps.catalogo.outputs.fontes }}
         run: |
-          node deploy/fly/testar.mjs https://projeto-jurisprudencia.fly.dev/
-          if [ "${{ inputs.modo }}" = "completo" ]; then
+          set -o pipefail
+          if [ "$MODO" != completo ]; then
+            curl -fsS --retry 3 --max-time 60 https://projeto-jurisprudencia.fly.dev/dados/cobertura.json | sha256sum | cut -d' ' -f1 > "$RUNNER_TEMP/snapshot-depois"
+          fi
+          if [ "$MODO" = rapido ]; then
+            curl -fsS --retry 3 --max-time 60 https://projeto-jurisprudencia.fly.dev/dados/entendimentos/indice.json | sha256sum | cut -d' ' -f1 >> "$RUNNER_TEMP/snapshot-depois"
+            diff -u "$RUNNER_TEMP/snapshot-antes" "$RUNNER_TEMP/snapshot-depois"
+          else
+            if [ "$MODO" = temas ]; then
+              head -n 1 "$RUNNER_TEMP/snapshot-antes" | diff - "$RUNNER_TEMP/snapshot-depois"
+            fi
+            curl -fsS --retry 3 --max-time 60 https://projeto-jurisprudencia.fly.dev/dados/entendimentos/indice.json | jq -e --arg fontes "$FONTES_TEMAS" '.fontesSHA256 == $fontes and (.temas | length > 0)' >/dev/null
+          fi
+          VALIDAR_TEMAS=1 node deploy/fly/testar.mjs https://projeto-jurisprudencia.fly.dev/
+          if [ "$MODO" = "completo" ]; then
             leg=$(curl -fsS https://projeto-jurisprudencia.fly.dev/dados/STF/indice.json | jq -r '.leg // 0')
             [ "$leg" = "1" ] || { echo "::error::Índice STF no Fly sem leg=1 (leg=$leg)."; exit 1; }
             curl -fsS https://projeto-jurisprudencia.fly.dev/dados/legislacao.json | jq -e '.parcial == false and (.partesProcessadas | length) == 31' >/dev/null
