@@ -27,7 +27,7 @@ export function ligarMinuta({ buscar, buscador, cobertura, tribunaisSelecionados
   async function encher(t, quantos = VEZ) {
     const novos = t.r?.total ? await t.r.pagina(t.docs.length, quantos) : []; t.docs.push(...novos); return novos;
   }
-  const itens = (t, docs, de) => docs.map((d, i) => itemAcordao(d, destaques(d.ementa, t.r.consulta), de + i, { tam: 240 })).join("");
+  const itens = (t, docs, de) => docs.map((d, i) => itemAcordao(d, destaques(d.ementa, t.r.consulta), de + i, { tam: 240, consulta: t.r.consulta })).join("");
   const materia = (t) => Object.entries(t.r?.facetas.materia ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
   const resumo = (t) => { if (!t.r) return "Procurando…"; const { total, placar } = t.r; if (!total) return "Nenhum acórdão com tudo isso"; const [k] = chavesDe(placar).sort((a, b) => placar[b] - placar[a]);
     return `${num(total)} ${total === 1 ? "acórdão" : "acórdãos"}${total === 1 ? `, que ${RESULTADOS[k].placar[0]}` : `, ${porCento(placar[k], total)} ${RESULTADOS[k].placar[1]}`}`; };

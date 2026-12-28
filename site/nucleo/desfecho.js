@@ -1,4 +1,4 @@
-// Leitura conservadora do desfecho do recurso (quem venceu) e dos principais óbices ou fundamentos explícitos na ementa.
+// Leitura conservadora do resultado do recurso (lado favorecido no recurso) e dos principais óbices ou fundamentos explícitos na ementa.
 // Nunca chuta: quando há ambiguidade, recurso das duas partes ou ausência de sinal claro, devolve null / [].
 import { semAcento } from "./texto.js";
 import { donoDoRecurso } from "./quem.js";
@@ -251,66 +251,88 @@ export function extrairMotivos(d, max = 2) {
   return achados;
 }
 
-export function analisarDesfecho(d, dono = donoDoRecurso(d)) {
-  if (!d) return { vencedor: null, motivos: [] };
-  const t = norm(d.ementa);
+// Preferir o dispositivo; na ementa estruturada não interpretar tese abstrata
+// ou lista de precedentes como se fosse a decisão deste processo.
+function conclusoes(d) {
+  const e = norm(d?.ementa);
+  const titulo = /\b(?:(?:iv|v)\s*[.\-–)]\s*dispositivo(?:\s+e\s+tese)?\b\s*[:.]?|dispositivo(?:\s+e\s+tese)?\s*:)\s*/.exec(e);
+  const semAnexos = (t) => t.split(/\b(?:tese(?:s)? de julgamento|dispositivos relevantes citados|jurisprudencia relevante citada|legislacao(?: relevante)? citada)\s*:/)[0];
+  const trecho = titulo ? semAnexos(e.slice(titulo.index + titulo[0].length)) : semAnexos(e).slice(-650);
+  return [norm(d?.decisao), trecho].filter(Boolean);
+}
+
+// Só em formulações afirmativas e explícitas. Não interpretar pedidos, citação
+// de decisão anterior ou negação como efeito efetivamente determinado.
+const EFEITOS = [
+  { id: "ordem_de_oficio", nome: "Ordem concedida de ofício",
+    re: /\b(?:ordem|habeas corpus) concedid[ao]\s*,?\s*(?:de|ex) oficio\b|\bconced(?:er|eu|e-se|ida|ido)\s+[\s"'“”]*(?:a\s+ordem|habeas corpus|o\s+habeas corpus)[\s"'“”]*,?\s*(?:de|ex) oficio\b|\bconced(?:er|eu|e-se)\s*,?\s*(?:de|ex) oficio\s*,?\s*(?:a ordem|o habeas corpus|habeas corpus)\b/ },
+  { id: "sentenca_anulada", nome: "Sentença anulada ou cassada",
+    re: /\b(?:sentenca (?:anulada|cassada|desconstituida)|(?:anular|cassar|desconstituir)\s+(?:(?:de oficio|integralmente)\s+)?a sentenca|(?:anula|cassa|desconstitui)-se a sentenca|(?:anulada|cassada|desconstituida) a sentenca)\b/ },
+];
+const HISTORICO = /\b(?:anteriormente|na origem|pelo juizo de origem|em julgamento anterior|em outro processo|no julgamento anterior|em precedente)\b/;
+const NAO_AFIRMA = /\b(?:nao|sem|impossibilidade de|inviabilidade de|descabimento de|pedido de|pretensao de|pretende|requer|requerimento|pleiteia|busca|postula|possibilidade de|necessidade de|hipotese|precedente|alega|sustenta)\b/;
+function temEfeito(texto, re) {
+  for (const frase of texto.split(/[.;](?:\s|$)/)) {
+    const m = re.exec(frase);
+    if (!m || HISTORICO.test(frase.slice(m.index, m.index + m[0].length + 55))) continue;
+    const antes = frase.slice(Math.max(0, m.index - 65), m.index);
+    // "não conhecer ... e conceder de ofício": o não se refere ao conhecimento.
+    const contexto = antes.split(/\b(?:mas|porem|contudo|entretanto)\b/).at(-1);
+    // Só remove a negativa se houver um comando autônomo posterior ("e conceder").
+    const contextoSeguro = /\bnao conhecer\b[^.;]{0,55}\be\s*$/.test(antes) ? "" : contexto;
+    if (NAO_AFIRMA.test(contextoSeguro) || HISTORICO.test(antes)) continue;
+    if (/\b(?:pedido|pretensao|requerimento)\s+(?:de|para)\s*$/.test(antes)) continue;
+    if (/^\s*(?:e?\s*indeferid[ao]|afastad[ao]|rejeitad[ao]|nao acolhid[ao])\b/.test(frase.slice(m.index + m[0].length))) continue;
+    // Infinitivo de anulação só quando houver comando decisório explícito.
+    if (/^(?:anular|cassar|desconstituir)\b/.test(m[0]) && !/\b(?:dar|deu|da-se|dando)\b[^.;]{0,100}\bprovimento\b[^.;]{0,100}\bpara\s*$/.test(antes) &&
+        !/\b(?:anular|cassar|desconstituir) de oficio\b/.test(m[0]) &&
+        !/\b(?:decidem|decidiram|por unanimidade|por maioria|acordam)\b[\s,:]*$/.test(antes)) continue;
+    return true;
+  }
+  return false;
+}
+export function efeitosDoJulgamento(d) {
+  const textos = conclusoes(d);
+  return EFEITOS.filter(x => textos.some(t => temEfeito(t, x.re))).map(({id, nome}) => ({id, nome}));
+}
+
+export function analisarDesfecho(d, dono = d ? donoDoRecurso(d) : null) {
+  if (!d) return { vencedor: null, motivos: [], efeitos: [] };
+  const t = norm(d.ementa), motivos = extrairMotivos(d, 2), efeitos = efeitosDoJulgamento(d);
+  const finais = conclusoes(d);
+  const multiplos = MULTI_RECURSO.test(t) || finais.some(f => /\b(?:ambos os recursos|ambas as partes|conhecer dos recursos|negar-lhes provimento|dar-lhes provimento|recursos de ambas)\b/.test(f));
+  // Não conhecer não é julgar o mérito. Anulação, concessão de ofício,
+  // recurso de ambas as partes e óbices processuais também tornam insegura
+  // a inferência entre o resultado formal e um lado favorecido.
+  if (multiplos || efeitos.length || !["aceitou", "negou"].includes(d.resultado) ||
+      motivos.some(m => m.cat === "processual")) return { vencedor: null, motivos, efeitos };
+
   const poloRecorrente = poloDeDono(dono, d.materia);
-  let viaRecorrente = null;
-
-  if (poloRecorrente) {
-    if (d.resultado === "aceitou") {
-      viaRecorrente = { polo: poloRecorrente, confianca: "alta", origem: `recurso ${dono} provido` };
-    } else if (d.resultado === "negou" || d.resultado === "nao_conheceu") {
-      const opp = PARES[poloRecorrente]?.oposto;
-      if (opp) {
-        viaRecorrente = {
-          polo: opp,
-          confianca: "alta",
-          origem: `recurso ${dono} ${d.resultado === "negou" ? "negado" : "não conhecido"}`,
-        };
-      }
-    }
-  }
-
-  const merito = vencedorPorMeritoFechado(d, t);
-  let vencedor = null;
-
-  if (viaRecorrente) {
-    // Se houver sinal fechado de mérito que contradiz o cruzamento recorrente × resultado, não chuta.
-    if (merito && familiaPolo(merito) !== familiaPolo(viaRecorrente.polo)) {
-      vencedor = null;
-    } else {
-      const info = PARES[viaRecorrente.polo];
-      vencedor = {
-        polo: viaRecorrente.polo,
-        rotulo: info.favoravel,
-        curto: info.curto,
-        confianca: viaRecorrente.confianca,
-        origem: viaRecorrente.origem,
-      };
-    }
-  } else if (merito && !["em_parte", "outro", "nao_identificado"].includes(d.resultado)) {
-    const info = PARES[merito];
-    vencedor = {
-      polo: merito,
-      rotulo: info.favoravel,
-      curto: info.curto,
-      confianca: "media",
-      origem: "desfecho explícito na ementa",
-    };
-  }
-
-  return { vencedor, motivos: extrairMotivos(d, 2) };
+  const poloFormal = d.resultado === "aceitou" ? poloRecorrente : PARES[poloRecorrente]?.oposto;
+  const meritos = new Set(finais.map(f => vencedorPorMeritoFechado(d, f)).filter(Boolean));
+  const merito = meritos.size === 1 ? [...meritos][0] : null;
+  const conflito = meritos.size > 1 || (merito && poloFormal && familiaPolo(merito) !== familiaPolo(poloFormal));
+  const polo = !conflito && (poloFormal || merito);
+  const vencedor = polo ? {
+    polo, rotulo: PARES[polo].favoravel, curto: PARES[polo].curto,
+    confianca: poloFormal ? "alta" : "media",
+    origem: poloFormal ? "resultado formal do recurso e recorrente identificado" : "desfecho explícito no final da ementa",
+  } : null;
+  return { vencedor, motivos, efeitos };
 }
 
 export function resumirDesfechos(docs = []) {
+  docs = docs.filter(Boolean);
   const analisados = docs.length;
   const ladosMap = new Map();
-  const motivosMap = new Map();
+  const motivosMap = new Map(), efeitosMap = new Map();
   let comVencedor = 0;
 
   for (const d of docs) {
-    const { vencedor, motivos } = analisarDesfecho(d);
+    const { vencedor, motivos, efeitos } = analisarDesfecho(d);
+    for (const e of efeitos) {
+      const cur = efeitosMap.get(e.id) ?? { ...e, n: 0 }; cur.n++; efeitosMap.set(e.id, cur);
+    }
     if (vencedor) {
       comVencedor++;
       const cur = ladosMap.get(vencedor.polo) ?? { polo: vencedor.polo, rotulo: vencedor.curto, n: 0 };
@@ -332,7 +354,7 @@ export function resumirDesfechos(docs = []) {
     .sort((a, b) => b.n - a.n)
     .slice(0, 6);
 
-  return { analisados, comVencedor, lados, motivos };
+  return { analisados, comVencedor, lados, motivos, efeitos: [...efeitosMap.values()] };
 }
 
 function favoravelComArtigo(nome) {
@@ -347,7 +369,8 @@ function favoravelComArtigo(nome) {
 }
 
 // Calcula o desfecho consolidado no recurso sobre 100% do cubo de um tema (sem amostra):
-// recurso do lado A aceito + recurso do lado B negado/não conhecido = desfecho favorável ao lado A.
+// recurso do lado A aceito + recurso do lado B negado = resultado formal favorável ao lado A.
+// O cubo não contém os efeitos individuais: não inclui não conhecimento.
 export function desfechoDoCubo(porQuem = {}, nomeQuem = (q) => q) {
   const par = (porQuem.defesa || porQuem.mp) ? ["defesa", "mp"]
     : (porQuem.autor || porQuem.reu) ? ["autor", "reu"]
@@ -355,8 +378,8 @@ export function desfechoDoCubo(porQuem = {}, nomeQuem = (q) => q) {
   if (!par) return null;
   const [a, b] = par;
   const pA = porQuem[a]?.placar ?? {}, pB = porQuem[b]?.placar ?? {};
-  const favorA = (pA.aceitou ?? 0) + (pB.negou ?? 0) + (pB.nao_conheceu ?? 0);
-  const favorB = (pB.aceitou ?? 0) + (pA.negou ?? 0) + (pA.nao_conheceu ?? 0);
+  const favorA = (pA.aceitou ?? 0) + (pB.negou ?? 0);
+  const favorB = (pB.aceitou ?? 0) + (pA.negou ?? 0);
   const parcial = (pA.em_parte ?? 0) + (pB.em_parte ?? 0);
   const total = favorA + favorB + parcial;
   if (!total) return null;
