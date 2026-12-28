@@ -35,10 +35,10 @@ export function cartaoComparacao(d, i, abrir = false) {
 export function ligarComparacao(documentos) {
   let selecionados = lerSelecao();
   const barra = $("comparacaoBarra");
-  barra.innerHTML = '<span id="quantosComparar" role="status"></span><div class="comparacao-acoes"><button type="button" id="abrirComparacao" class="botao cheio" aria-haspopup="dialog" aria-controls="comparacaoAcordaos">Comparar decisões</button><button type="button" id="limparComparacao" class="botao texto">Limpar</button></div>';
+  barra.innerHTML = '<span id="quantosComparar" role="status"></span><div class="comparacao-acoes"><button type="button" id="abrirComparacao" class="botao cheio" aria-haspopup="dialog" aria-controls="comparacaoAcordaos">Comparar acórdãos</button><button type="button" id="limparComparacao" class="botao texto">Limpar</button></div>';
   const modal = document.createElement("dialog");
   modal.id = "comparacaoAcordaos"; modal.setAttribute("aria-labelledby", "tituloComparacao");
-  modal.innerHTML = '<div class="folha comparacao-folha"><header><h2 id="tituloComparacao">Comparar decisões</h2><div class="leitura-acoes"><button class="botao leve" type="button" data-preferencias-leitura aria-haspopup="dialog">Aa Leitura</button><button class="botao leve" type="button" data-fechar>Fechar</button></div></header><div class="corpo"><p class="nota comparacao-nota">Compare os dados e as ementas originais. O resultado do recurso não indica, sozinho, quem ganhou a causa.</p><div id="colunasComparacao" class="comparacao-colunas"></div></div><footer><button type="button" class="botao cheio" id="copiarComparacao">Copiar citações</button></footer><div class="recado leitor-recado" role="status" hidden></div></div>';
+  modal.innerHTML = '<div class="folha comparacao-folha"><header><h2 id="tituloComparacao">Comparar acórdãos</h2><div class="leitura-acoes"><button class="botao leve" type="button" data-preferencias-leitura aria-haspopup="dialog">Aa Leitura</button><button class="botao leve" type="button" data-fechar>Fechar</button></div></header><div class="corpo"><p class="nota comparacao-nota">Compare os acórdãos selecionados, não o entendimento geral dos tribunais. Para isso, consulte <a href="entendimentos.html">Temas</a>. O resultado do recurso não indica, sozinho, quem ganhou a causa.</p><div id="colunasComparacao" class="comparacao-colunas"></div></div><footer><button type="button" class="botao cheio" id="copiarComparacao">Copiar citações</button></footer><div class="recado leitor-recado" role="status" hidden></div></div>';
   document.body.append(modal);
   const tem = d => selecionados.some(x => x.uid === d.uid);
   function atualizar() {
@@ -65,13 +65,14 @@ export function ligarComparacao(documentos) {
     selecionados = r.lista; atualizar();
   });
   $("abrirComparacao").onclick = () => { desenhar(); modal.showModal(); };
-  $("limparComparacao").onclick = () => { selecionados = []; atualizar(); document.querySelector("[data-comparar]")?.focus({preventScroll:true}); };
+  const focarComparacao = () => { const b = document.querySelector("[data-comparar]"); (b?.closest("details:not([open])")?.querySelector("summary") ?? b)?.focus({preventScroll:true}); };
+  $("limparComparacao").onclick = () => { selecionados = []; atualizar(); focarComparacao(); };
   $("copiarComparacao").onclick = () => copiarCitacoes(selecionados);
   modal.addEventListener("click", e => {
     if (e.target === modal || e.target.closest("[data-fechar]")) return modal.close();
     const b = e.target.closest("[data-retirar]"); if (b) {
       selecionados = selecionados.filter(d => d.uid !== b.dataset.retirar); atualizar();
-      if (selecionados.length < 2) { modal.close(); document.querySelector("[data-comparar]")?.focus({preventScroll:true}); } else { desenhar(); modal.querySelector("[data-fechar]").focus(); }
+      if (selecionados.length < 2) { modal.close(); focarComparacao(); } else { desenhar(); modal.querySelector("[data-fechar]").focus(); }
     }
     const c = e.target.closest("[data-citar]"); if (c && selecionados[Number(c.dataset.citar)]) copiarCitacoes([selecionados[Number(c.dataset.citar)]]);
   });
