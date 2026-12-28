@@ -104,7 +104,7 @@ jobs:
           sudo apt-get install -y -q poppler-utils >/dev/null
           coleta/precedentes.sh
       - if: steps.modo.outputs.rapido != 'sim'
-        env: { CONSOLIDAR_DEPOIS: "1" }
+        env: { CONSOLIDAR_DEPOIS: "1", INTERMEDIARIOS: dados/intermediarios }
         run: npm run -s montar
       - run: npm run -s teste
       - name: Conferir resumos e avisar o que precisa ser refeito
@@ -125,11 +125,14 @@ jobs:
           [ ! -d dados/pronto/dados/TJSC-inicio ] || node indexador/mudar.mjs dados/pronto/dados TJSC-inicio https://arthurbcanfild.github.io/jurisprudencia-dados-6/
       - name: Consolidar os índices legislativos e de citações com a cobertura final
         if: steps.modo.outputs.rapido != 'sim'
+        env:
+          INTERMEDIARIOS: dados/intermediarios
+          URL_INTERMEDIARIOS: "https://github.com/${{ github.repository }}/releases/download/intermediarios/"
         run: |
           node indexador/legislacao.mjs dados/pronto/dados
           node indexador/citacoes.mjs dados/pronto/dados
-          # Arquivos intermediários locais servem apenas à consolidação, não ao navegador.
-          find dados/pronto/dados -mindepth 2 -name citacoes-extracao.bin -delete
+          # Garante que nenhum arquivo intermediário local vá para o GitHub Pages.
+          find dados/pronto/dados -mindepth 2 \( -name citacoes-extracao.bin -o -name legislacao.json \) -delete
       - name: Conferir o tamanho
         run: |
           mb=$(du -sm dados/pronto | cut -f1); echo "site inteiro: $mb MB (a hospedagem gratuita já recusou 983)" | tee -a "$GITHUB_STEP_SUMMARY"

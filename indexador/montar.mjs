@@ -12,6 +12,7 @@ import { identidadeDoProcesso, extrairCitacoes } from "../site/nucleo/citacoes.j
 import { grupoClasse, classeBr } from "./classes.mjs";
 import { retirados } from "./remover.mjs";
 import { juntar, nomeDoOrgao } from "./partes.mjs";
+import { gravarIntermediariosParte } from "./intermediarios.mjs";
 
 const PARTE = 40e6;      // tamanho máximo de cada arquivo
 const DOCS_BLOCO = 16;   // ementas por bloco comprimido
@@ -129,10 +130,11 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
     }
     col.tam[d] = Math.min(255, Math.round(Math.sqrt(q) * 5)); soma += q;
     for (const [t, o] of ocor) {
-      let e = termos.get(t); if (!e) termos.set(t, e = { df: 0, ult: -1, post: new Vetor(), pos: new Vetor() });
+      const semPos = t.startsWith("~l:");
+      let e = termos.get(t); if (!e) termos.set(t, e = { df: 0, ult: -1, post: new Vetor(), pos: semPos ? null : new Vetor() });
       e.df++; e.post.num(d - e.ult - 1); e.ult = d;
       e.post.byte((Math.min(15, o.ti) << 4) | Math.min(15, o.co));
-      e.pos.num(o.ps.length); let a = 0; for (const p of o.ps) { e.pos.num(p - a); a = p; }
+      if (e.pos) { e.pos.num(o.ps.length); let a = 0; for (const p of o.ps) { e.pos.num(p - a); a = p; } }
     }
     lote.push([r.uid, r.processo, r.publicado, r.ementa, r.decisao, r.link, ...(r.julgado ? [] : [1])]);
     if (lote.length === DOCS_BLOCO) descarregar();
@@ -140,13 +142,26 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
   }
   descarregar(); txt.fechar();
 
+  const compactarBlocos = process.env.SEM_COMPACTAR_LISTAS !== "1";
+  const gravarBloco = (pacote, dados) => {
+    if (!dados || !dados.length) return [0, 0, 0];
+    if (compactarBlocos && dados.length >= 64) {
+      const z = deflateRawSync(dados, { level: 6 });
+      if (z.length < dados.length) {
+        const [p, o, n] = pacote.por(z);
+        return [p, o, -n]; // sinal negativo indica DEFLATE bruto, lido nativamente por site/nucleo/busca.js
+      }
+    }
+    return pacote.por(dados);
+  };
+
   const post = new Pacote(pasta, "listas"), pos = new Pacote(pasta, "posicoes"), dic = new Pacote(pasta, "termos");
   const ordem = [...termos.keys()].sort((a, b) => (a < b ? -1 : 1)), blocosDic = [];
   for (let i = 0; i < ordem.length; i += TERMOS_BLOCO) {
     const linhas = {};
     for (const t of ordem.slice(i, i + TERMOS_BLOCO)) {
       const e = termos.get(t);
-      linhas[t] = [e.df, ...post.por(e.post.fim()), ...pos.por(e.pos.fim())];
+      linhas[t] = [e.df, ...gravarBloco(post, e.post.fim()), ...(e.pos ? gravarBloco(pos, e.pos.fim()) : [0, 0, 0])];
     }
     blocosDic.push([ordem[i], ...dic.por(deflateRawSync(JSON.stringify(linhas), { level: 9 }))]);
   }
@@ -186,16 +201,26 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
           })),
       })),
   };
-  fs.writeFileSync(path.join(pasta, "legislacao.json"), JSON.stringify(legResumo));
-  // Extração compacta de citações por parte (lida apenas no passo global em batch; não enviada ao navegador)
+  const legBuf = Buffer.from(JSON.stringify(legResumo));
+  // Extração compacta de citações por parte (lida apenas no passo global em batch; nunca enviada ao navegador)
   const parteId = path.basename(destino);
-  fs.writeFileSync(path.join(pasta, "citacoes-extracao.bin"), deflateRawSync(JSON.stringify({
+  const citBuf = deflateRawSync(JSON.stringify({
     tribunal,
     parte: parteId, versao,
     n: N,
     alvos: Object.fromEntries(citAlvos),
     arestas: citArestas,
-  }), { level: 9 }));
+  }), { level: 9 });
+  gravarIntermediariosParte({
+    pastaPublicarParte: pasta,
+    pastaIntermediarios: process.env.INTERMEDIARIOS || "",
+    parteId,
+    tribunal,
+    versao,
+    n: N,
+    legBuf,
+    citBuf,
+  });
   const datas = db.prepare(`SELECT min(${DATA}) de, max(${DATA}) ate FROM acordaos ${ONDE}`).get(tribunal);
   fs.writeFileSync(path.join(pasta, "indice.json"), JSON.stringify({ tribunal, versao, leg: 1, n: N, media: soma / N, docsBloco: DOCS_BLOCO, listas, colunas, termos: blocosDic, textos: blocosTxt }));
   fs.rmSync(destino, { recursive: true, force: true });

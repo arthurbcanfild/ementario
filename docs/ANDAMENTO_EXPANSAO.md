@@ -136,4 +136,83 @@ A tarefa restante não é refazer a interface, e sim migrar os dados. Antes de m
 2. Separar extratos intermediários dos arquivos publicados, usando o armazenamento de CI/release já existente com versão/hash e retenção explicitamente definidos. Se os índices de pesquisa não couberem, gerar o Dockerfile.completo diretamente de artefatos de reindexação (com checksum), sem depender de um novo deploy Pages. Não contratar serviço externo.
 3. Avaliar consolidação global por lotes ou SQLite em disco (chaves canônicas, deduplicação e cruzamento), preservando o formato de saída e testes; o pico do piloto inclui overhead fixo do Node e não garante que o algoritmo atual de Maps cabe nos 12 GB. Validar com conjunto maior antes da execução global.
 4. Garantir um snapshot consistente de 31/31 partes, publicar somente depois de testes e comparação com os 5.903.911 registros existentes. Ativar funções completas somente quando o snapshot estiver pronto. Não iniciar coleta nova antes de 07/01/2027. Não misturar reindexação com coleta semanal.
-5. Manter o único Fly VM IAD 256 MB ligada, sem aumentar a máquina e sem novas cobranças autorizadas. Em caso de dúvida, parar e documentar aqui. 
+5. Manter o único Fly VM IAD 256 MB ligada, sem aumentar a máquina e sem novas cobranças autorizadas. Em caso de dúvida, parar e documentar aqui.
+
+---
+
+## Otimização de armazenamento, SQLite em disco e pipeline de reindexação (28/12/2026)
+
+Continuidade do PR #116 após o piloto de 6.000 ementas, preservando integralmente todas as funcionalidades e o polimento de UX/UI do PR #115. Nenhuma coleta externa foi executada e a produção no Fly (`5.903.911` acórdãos / `31` partes, SHA-256 `05e79b16ee957cc7`) permanece intacta.
+
+### 1. Auditoria real dos 11 repositórios GitHub Pages (31 partes / 5.903.911 acórdãos)
+
+Medição exata dos bytes publicados em todos os repositórios Pages atuais (índices sem compactação de `listas`/`posicoes`), confrontada com o limite operacional de **930 MiB**:
+
+| Repositório Pages | Partes | Tamanho atual | Folga até 930 MiB | Projeção após otimização (-18% a -20%) |
+|---|---|---|---|---|
+| `jurisprudencia-dados-9` | `TJBA-2023`, `TJPR-2024`, `TJPR-2023` | **889,6 MiB** | **40,4 MiB (+4,5%)** | **~715–730 MiB** (~200 MiB de folga) |
+| `jurisprudencia-dados-3` | `TRF2`, `TRF6` | **868,7 MiB** | **61,3 MiB (+7,1%)** | **~695–710 MiB** (~220 MiB de folga) |
+| `jurisprudencia-dados-8` | `TJPR-2026`, `TJBA-2022` | **866,4 MiB** | **63,6 MiB (+7,3%)** | **~695–710 MiB** (~220 MiB de folga) |
+| `jurisprudencia-dados-2` | `TST-2026`..`TST-2023` | **860,3 MiB** | **69,7 MiB (+8,1%)** | **~690–705 MiB** (~225 MiB de folga) |
+| `jurisprudencia-dados-4` | `TJSC-novo`, `TJDFT-2022a2023`, `TJBA-2026` | **835,0 MiB** | **95,0 MiB (+11,4%)** | **~670–685 MiB** (~245 MiB de folga) |
+| `jurisprudencia-dados-11` | `TJBA-2024`, `TJBA-2025` | **830,3 MiB** | **99,7 MiB (+12,0%)** | **~665–680 MiB** (~250 MiB de folga) |
+| `projeto-jurisprudencia` (main) | `TJSC`, `STJ`, `STF` | **731,6 MiB** | **198,4 MiB (+27,1%)** | **~585–600 MiB** (~330 MiB de folga) |
+| `jurisprudencia-dados-7` | `TJDFT-2024ahoje` | **689,5 MiB** | **240,5 MiB (+34,9%)** | **~555–570 MiB** (~360 MiB de folga) |
+| `jurisprudencia-dados-10` | `TJPR-2025`, `TJPR-2022`, `TRF4-2024`, `TJPR-2021` | **688,3 MiB** | **241,7 MiB (+35,1%)** | **~555–570 MiB** (~360 MiB de folga) |
+| `jurisprudencia-dados-5` | `TRF4-2026`, `TRF4-2025`, `TRF4-2023` | **599,1 MiB** | **330,9 MiB (+55,2%)** | **~480–495 MiB** (~435 MiB de folga) |
+| `jurisprudencia-dados-6` | `TST-2022`, `TRSC`, `TJSC-inicio`, `TJRR` | **474,0 MiB** | **456,0 MiB (+96,2%)** | **~380–395 MiB** (~535 MiB de folga) |
+
+### 2. Otimizações implementadas e medição real nas bases oficiais guardadas (`STF` e `TJBA-2023`)
+
+1. **Eliminação de posições vazias de `~l:` (`indexador/montar.mjs`, `site/nucleo/busca.js`):**
+   - Tokens legislativos `~l:` não possuem posições em texto e nunca chamam `posicoes()`; agora gravam `[0, 0, 0]` em vez de 1 byte `0x00` por documento em `posicoes-*.bin`. `busca.js` protege `posicoes()` e `frase()` contra blocos de tamanho `0`.
+2. **Compactação DEFLATE bruto (`>= 64 B`, tamanho negativo) direto em `indexador/montar.mjs`:**
+   - Reaproveita exatamente o formato de tamanho negativo já lido nativamente por `site/nucleo/busca.js` em produção (`lerBloco`), reduzindo em ~18% a ~20% o tamanho publicado em cada Pages — eliminando o risco de estourar 930 MiB em **todos os 11 repositórios** sem precisar criar novos repositórios nem contratar serviço externo.
+3. **Separação e verificação SHA-256 dos intermediários (`indexador/intermediarios.mjs`):**
+   - Com `INTERMEDIARIOS=dados/intermediarios`, `montar.mjs` grava `legislacao.json`, `citacoes-extracao.bin` e `manifesto.json` (com `parte`, `tribunal`, `versao`, `n`, `sha256` e `geradoEm`) fora da pasta publicada no Pages/Fly.
+   - `publicar-dados.yml` arquiva os intermediários em artifact de 30 dias (fora do Pages); `coleta-semanal.yml` e `reindexar.yml` leem intermediários locais e/ou da release `intermediarios` (retenção: apenas 1 versão vigente por parte, substituição atômica) com checagem estrita de `versao`, `n`, `tribunal` e `SHA-256`.
+   - `indexador/intermediarios.mjs conferir` valida cobertura completa, paridade contra referência, consistência de versões, SHA-256 e ausência de intermediários vazados.
+4. **Consolidação global de citações escalável em SQLite em disco (`indexador/citacoes.mjs`):**
+   - Substituída a carga simultânea das 31 partes em `Map`s de memória por um banco SQLite temporário em disco (`node:sqlite` `DatabaseSync`, zero novas dependências) em duas passadas (alvos -> arestas filtradas contra a PK de `alvos` -> colunas por parte e blocos `grafo-*.bin` em streaming).
+   - `tribunaisProcessados` agora exige 100% das partes do tribunal processadas, alinhando-se a `legislacao.mjs` e `busca.js`. A função pura `cruzarCitacoesPartes()` foi preservada para testes unitários e validada em paridade byte-a-byte com o motor SQLite.
+5. **Pipeline manual seguro de reindexação e validação do Fly.io (`.github/workflows/reindexar.yml`, `deploy/fly/baixar.py`, `deploy/fly/compactar.py`, `deploy/fly/testar.mjs`, `Dockerfile.completo`):**
+   - `.github/workflows/reindexar.yml` roda **somente via `workflow_dispatch`** (nunca `schedule`, nunca `push`), baixa exclusivamente bases já guardadas na release `base` (zero coleta de tribunais), processa os 11 lotes (31 partes) em matriz paralela, confere limite de 930 MiB por lote, consolida legislação + citações em SQLite e valida paridade contra `cobertura.json` de referência.
+   - `deploy/fly/baixar.py` e `deploy/fly/compactar.py` agora suportam blocos vazios (`0`), blocos pré-compactados (`< 0`, preservados sem recompactar), idempotência de `-z1` e `ORIGEM_DADOS` opcional com validação SHA-256 via `checksums.json` (sem jamais engolir `ValueError` de corrupção em `auxiliar_opcional`).
+   - `deploy/fly/testar.mjs` valida condicionalmente `legislacao.json`, `citacoes/meta.json`, HTTP Range `206` em `citacoes/grafo-0.bin`, conferência de UID em `abrirDecisao()` e consultas legislativas (`CPP 226`, `CDC 14`, `Lei Maria da Penha art. 24-A`).
+
+#### Medições reais obtidas (sem coleta externa)
+
+| Medição | Base / Escala | Antes (Pages atual) | Expansão s/ otimização | Expansão otimizada | Tempo | Pico RSS |
+|---|---|---|---|---|---|---|
+| **Indexação `STF` (real)** | 50.248 acórdãos | 48,40 MiB | 50,08 MiB (c/ interm.) / 49,02 MiB (s/ interm.) | **39,70 MiB (-18,0%)** + 1,06 MiB interm. separado | 18,7 s | 289,1 MiB |
+| **Indexação `TJBA-2023` (real, maior parte do repo mais apertado)** | 169.588 acórdãos | 465,60 MiB | 480,53 MiB (c/ interm.) / 468,73 MiB (s/ interm.) | **371,24 MiB (-20,3%)** + 11,79 MiB interm. separado | 184,0 s | 1.167,8 MiB |
+| **Consolidação legislação (real)** | 219.836 acórdãos (`STF` + `TJBA-2023`) | — | — | 878,6 KB (80 diplomas, 2/2 partes) | 0,35 s | 67,3 MiB |
+| **Consolidação citações SQLite (real)** | 219.836 acórdãos (`STF` + `TJBA-2023`) | — | — | 12.927 processos citados / 73.002 ligações (colunas 67,9 KB, grafo 2,81 MB) | 5,13 s | 607,2 MiB |
+| **Estresse citações SQLite (escala)** | **1.000.000 acórdãos** (5 partes, 1.000.000 ligações) | — | — | 100.000 processos citados / 1.000.000 ligações (grafo 10,97 MB) | **31,7 s** | **746,2 MiB** (<6,5% dos 12 GB) |
+| **Fly `baixar.py` + `compactar.py` (real)** | 219.836 acórdãos (`STF` + `TJBA-2023`) | — | — | 100% compatível com `-z1`, blocos `< 0` e `[0,0,0]` | 1,22 s + 12,77 s | 23,0 / 14,1 MiB |
+
+Consultas reais validadas no snapshot final do Fly (`STF` + `TJBA-2023`, 219.836 acórdãos):
+- `"dano moral"`: 103.354 acórdãos (382,8 ms); ordenação `citacoes` destacou precedentes com 1.180 e 1.175 citações (`escopo: "processo"`).
+- `"CPP 226"`: 138 acórdãos (21,2 ms); `"CDC 14"`: 23.436 acórdãos (35,6 ms); `"Lei Maria da Penha art. 24-A"`: 18 acórdãos (15,7 ms).
+- Grafo validado com conferência de UID (`CNJ:00000014720238050039`, `uidMatch=true`).
+
+### 3. Testes executados
+
+- **Suíte completa (`npm run teste`):** **188 testes JS + 88 testes Python = 276 testes passando** (0 falhas), incluindo 5 novos testes em `testes/reindexacao-armazenamento.test.mjs` (armazenamento otimizado, rejeição de SHA-256 adulterado, paridade SQLite vs memória, `baixar.py` + `compactar.py` + `Buscador`, invariantes do `reindexar.yml` e validação HTTP Range `206`/`416` executando `deploy/fly/testar.mjs`).
+- `python3 -m py_compile deploy/fly/baixar.py deploy/fly/compactar.py` sem erros.
+- `indexador/rapido.mjs` confirmado rastreando `indexador/intermediarios.mjs` automaticamente em `daConta()`.
+
+### 4. Roteiro seguro de execução após autorização (e após o recesso de 07/01/2027)
+
+1. **Revisão e aprovação humana do PR #116** (ainda aberto; não mesclar antes da autorização).
+2. **Validação em dry-run das 31 partes (opcional antes ou logo após o merge):** acionar manualmente `Reindexar base guardada (sem coleta)` (`.github/workflows/reindexar.yml`) com `modo=validar` e `lotes=all` para confirmar 31/31 partes, paridade de `5.903.911` acórdãos e folga real abaixo de 930 MiB em todos os 11 lotes.
+3. **Publicação dos dados (pós-recesso, com autorização expressa):**
+   - Acionar `.github/workflows/reindexar.yml` com `modo=publicar_intermediarios` (salva os 31 intermediários verificados por SHA-256 na release `intermediarios`, sem tocar nos tribunais).
+   - Acionar a republicação dos repositórios `jurisprudencia-dados-2`..`jurisprudencia-dados-11` (agora cada um ~18–20% menor e sem intermediários no Pages).
+   - Executar `Coleta semanal` no repositório principal para consolidar `cobertura.json`, `legislacao.json` (31/31) e `citacoes/` (31/31) no Pages principal.
+4. **Atualização do Fly.io (1 máquina `iad`, 256 MB RAM, sem mudar recursos):**
+   - Rodar `fly deploy -a projeto-jurisprudencia --remote-only --ha=false --dockerfile Dockerfile.completo --build-arg VERSAO_DADOS="$(date +%s)" --wait-timeout 15m`.
+   - Executar `node deploy/fly/testar.mjs https://projeto-jurisprudencia.fly.dev/` (valida Range 206/416, buscas comuns, legislação, catálogo, grafo e conferência de UID) e checar UI (pasta, dark mode, mobile).
+   - Fixar o novo digest da imagem completa em `ARG IMAGEM_DADOS` do `Dockerfile` em um PR subsequente.
+   - **Rollback:** em caso de anomalia, restaurar imediatamente a imagem anterior via digest fixado no `Dockerfile` atual (`sha256:ce3fd1d762bb4533ec7097e4e28443b3371da3a588a61e677a41d695e69f26cf`).
+

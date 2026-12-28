@@ -9,6 +9,8 @@ COPY deploy/fly/compactar.py .
 ADD https://arthurbcanfild.github.io/projeto-jurisprudencia/dados/cobertura.json /build/versao.json
 ADD https://arthurbcanfild.github.io/projeto-jurisprudencia/dados/entendimentos/indice.json /build/temas.json
 ARG VERSAO_DADOS=primeira
+ARG ORIGEM_DADOS=""
+ENV ORIGEM_DADOS=${ORIGEM_DADOS}
 RUN echo "$VERSAO_DADOS" && python baixar.py && python compactar.py
 
 FROM node:24-alpine AS paginas

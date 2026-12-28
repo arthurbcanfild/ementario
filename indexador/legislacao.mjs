@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { diplomaPorId, formatarLegislacao } from "../site/nucleo/legislacao.js";
+import { lerIntermediarioParte, normalizarVersao } from "./intermediarios.mjs";
 
 const MAX_DIPLOMAS = 80;
 const MAX_ARTIGOS = 150;
@@ -92,26 +93,32 @@ export function mesclarPartesLegislacao(partesDados, { atualizado = new Date().t
   };
 }
 
-export async function consolidarLegislacao(pasta = "dados/publicar") {
+export async function consolidarLegislacao(pasta = "dados/publicar", opts = {}) {
   const arqCob = path.join(pasta, "cobertura.json");
   if (!fs.existsSync(arqCob)) throw new Error(`cobertura.json não encontrado em ${pasta}`);
   const cob = JSON.parse(fs.readFileSync(arqCob, "utf8"));
   const partesDados = [];
   const partesProcessadas = new Set();
+  const pastaIntermediarios = opts.pastaIntermediarios ?? process.env.INTERMEDIARIOS ?? "";
+  const urlIntermediarios = opts.urlIntermediarios ?? process.env.URL_INTERMEDIARIOS ?? "";
 
   for (const t of cob.tribunais ?? []) {
     for (const p of t.partes ?? [t]) {
       const id = p.id ?? t.sigla;
-      if (p.onde) {
-        try {
-          const r = await fetch(`${p.onde}${id}/legislacao.json`, { cache: "no-store" });
-          if (r.ok) { const x = await r.json(); if (x.versao === p.versao && x.n === p.n && x.tribunal === t.sigla) { partesDados.push(x); partesProcessadas.add(id); } }
-        } catch {
-          // Parte remota ainda sem legislacao.json: segue sem falhar durante a migração
+      try {
+        const enc = await lerIntermediarioParte(
+          "legislacao.json",
+          { id, tribunal: t.sigla, n: p.n, versao: p.versao, onde: p.onde },
+          { pastaPublicar: pasta, pastaIntermediarios, urlIntermediarios },
+        );
+        if (!enc) continue;
+        const x = JSON.parse(enc.buf.toString("utf8"));
+        if (normalizarVersao(x.versao) === normalizarVersao(p.versao) && Number(x.n) === Number(p.n) && x.tribunal === t.sigla) {
+          partesDados.push(x);
+          partesProcessadas.add(id);
         }
-      } else {
-        const arq = path.join(pasta, id, "legislacao.json");
-        if (fs.existsSync(arq)) { const x = JSON.parse(fs.readFileSync(arq, "utf8")); if (x.versao === p.versao && x.n === p.n && x.tribunal === t.sigla) { partesDados.push(x); partesProcessadas.add(id); } }
+      } catch {
+        // Parte ainda sem legislacao.json válido: segue sem falhar durante a migração
       }
     }
   }
@@ -125,7 +132,7 @@ export async function consolidarLegislacao(pasta = "dados/publicar") {
   catalogo.tribunaisProcessados = tribunais.filter(t => ids(t).every(id => partesProcessadas.has(id))).map(t => t.sigla).sort();
   const destino = path.join(pasta, "legislacao.json");
   fs.writeFileSync(destino, JSON.stringify(catalogo));
-  console.log(`legislação: ${catalogo.diplomas.length} diplomas, ${catalogo.tribunaisProcessados.length} tribunais, ${(fs.statSync(destino).size / 1e3).toFixed(1)} KB`);
+  console.log(`legislação: ${catalogo.diplomas.length} diplomas, ${catalogo.tribunaisProcessados.length} tribunais (${catalogo.partesProcessadas.length}/${catalogo.partesTotal} partes), ${(fs.statSync(destino).size / 1e3).toFixed(1)} KB`);
   return catalogo;
 }
 

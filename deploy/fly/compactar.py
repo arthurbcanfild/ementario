@@ -40,6 +40,15 @@ def empacotar(pasta):
         for linha in dados.values():
             for nome, k in [('listas', 1), ('posicoes', 4)]:
                 parte, pos, n = linha[k:k+3]
+                if n == 0:
+                    linha[k:k+3] = [0, 0, 0]
+                    continue
+                if n < 0:
+                    # Bloco já compactado em DEFLATE bruto pelo indexador: preserva sem recompactar.
+                    b = ler(nome, parte, pos, -n)
+                    inicio, tam = gravar(nome, parte, b)
+                    linha[k+1:k+3] = [inicio, -tam]
+                    continue
                 b = ler(nome, parte, pos, n)
                 z = zlib.compress(b, 6, -15) if n >= 64 else b
                 # O sinal distingue blocos compactados dos pequenos, mantidos como estão.
@@ -56,20 +65,23 @@ def empacotar(pasta):
     for arq, f in saida.items():
         f.close()
         arq.with_suffix('.novo').replace(arq)
-    indice['versao'] += '-z1'
+    if not indice['versao'].endswith('-z1'):
+        indice['versao'] += '-z1'
     caminho.with_suffix('.novo').write_bytes(codificar(indice))
     caminho.with_suffix('.novo').replace(caminho)
     print(pasta.name, flush=True)
 
 
 if __name__ == '__main__':
-    raiz = Path('dados/pronto/dados')
+    import os
+    raiz = Path(os.environ.get('SAIDA_DADOS') or 'dados/pronto/dados')
     caminho = raiz / 'cobertura.json'
     cobertura = json.loads(caminho.read_bytes())
     partes = [p for t in cobertura['tribunais'] for p in t['partes']]
     with ProcessPoolExecutor(max_workers=3) as pool:
         list(pool.map(empacotar, [raiz / p['id'] for p in partes]))
     for p in partes:
-        p['versao'] += '-z1'
+        if not p['versao'].endswith('-z1'):
+            p['versao'] += '-z1'
     caminho.with_suffix('.novo').write_bytes(codificar(cobertura))
     caminho.with_suffix('.novo').replace(caminho)

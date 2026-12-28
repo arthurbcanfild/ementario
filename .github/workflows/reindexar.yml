@@ -1,0 +1,208 @@
+# Pipeline manual de reindexação segura (SEM coleta de tribunais).
+# Reindexa exclusivamente a partir das bases já guardadas na release `base`,
+# separa os intermediários (legislacao.json e citacoes-extracao.bin) do Pages,
+# valida integridade (versão, n, SHA-256, limite de 930 MiB por repositório)
+# e consolida os índices globais em SQLite em disco.
+#
+# Nunca roda em push nem em schedule; exige acionamento manual explícito.
+name: Reindexar base guardada (sem coleta)
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "validar (apenas gera e confere sem alterar releases) ou publicar_intermediarios (salva intermediários validados na release intermediarios)"
+        type: choice
+        default: validar
+        options: [validar, publicar_intermediarios]
+      lotes:
+        description: "all (todos os 11 lotes / 31 partes) ou nome de um lote específico (ex.: principal, dados-9)"
+        type: string
+        default: "all"
+      referencia_cobertura:
+        description: "URL da cobertura de referência para conferência de paridade"
+        type: string
+        default: "https://projeto-jurisprudencia.fly.dev/dados/cobertura.json"
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: reindexar-base
+  cancel-in-progress: false
+
+jobs:
+  planejar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matriz: ${{ steps.mat.outputs.matriz }}
+      completo: ${{ steps.mat.outputs.completo }}
+    steps:
+      - id: mat
+        env:
+          LOTES_FILTRO: ${{ inputs.lotes }}
+        run: |
+          node -e '
+            const todos = [
+              { nome: "principal", tribunais: "STF STJ TJSC", destino: "main" },
+              { nome: "dados-2",   tribunais: "TST-2023 TST-2024 TST-2025 TST-2026", destino: "jurisprudencia-dados-2" },
+              { nome: "dados-3",   tribunais: "TRF2 TRF6", destino: "jurisprudencia-dados-3" },
+              { nome: "dados-4",   tribunais: "TJSC-novo TJDFT@2022-2023 TJBA-2026", destino: "jurisprudencia-dados-4" },
+              { nome: "dados-5",   tribunais: "TRF4-2023 TRF4-2025 TRF4-2026", destino: "jurisprudencia-dados-5" },
+              { nome: "dados-6",   tribunais: "TST-2022 TRSC TJSC-inicio TJRR", destino: "jurisprudencia-dados-6" },
+              { nome: "dados-7",   tribunais: "TJDFT@2024-", destino: "jurisprudencia-dados-7" },
+              { nome: "dados-8",   tribunais: "TJPR-2026 TJBA-2022", destino: "jurisprudencia-dados-8" },
+              { nome: "dados-9",   tribunais: "TJBA-2023 TJPR-2024 TJPR-2023", destino: "jurisprudencia-dados-9" },
+              { nome: "dados-10",  tribunais: "TJPR-2025 TJPR-2022 TRF4-2024 TJPR-2021", destino: "jurisprudencia-dados-10" },
+              { nome: "dados-11",  tribunais: "TJBA-2024 TJBA-2025", destino: "jurisprudencia-dados-11" },
+            ];
+            const filtro = (process.env.LOTES_FILTRO || "all").trim();
+            const sel = filtro === "all" ? todos : todos.filter((x) => filtro.split(/[\s,]+/).includes(x.nome));
+            if (!sel.length) { console.error("Nenhum lote corresponde a:", filtro); process.exit(1); }
+            const fs = require("fs");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `matriz=${JSON.stringify({ include: sel })}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `completo=${sel.length === todos.length ? "sim" : "nao"}\n`);
+          '
+
+  reindexar:
+    needs: planejar
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.planejar.outputs.matriz) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      NODE_OPTIONS: --max-old-space-size=12000
+      INTERMEDIARIOS: dados/intermediarios
+      TRIBUNAIS: ${{ matrix.tribunais }}
+      LOTE: ${{ matrix.nome }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Baixar bases guardadas da release base (sem coleta)
+        run: |
+          for item in $TRIBUNAIS; do
+            anos=""
+            base_nome="$item"
+            case "$item" in *@*) anos=${item#*@}; base_nome=${item%@*};; esac
+            coleta/estado.sh baixar "$base_nome"
+            [ -f "dados/bases/$base_nome.sqlite" ] || { echo "::error::Base $base_nome ausente na release base."; exit 1; }
+            if [ -n "$anos" ]; then
+              python3 coleta/recortar.py "dados/bases/$base_nome.sqlite" "$anos"
+            fi
+          done
+      - name: Aplicar regras atuais às bases locais
+        run: ls dados/bases/*.sqlite | xargs -P4 -I{} python3 coleta/reprocessar.py {}
+      - name: Desativar "onde" para indexar todas as partes do lote localmente
+        run: node -e 'const f="indexador/tribunais.json",fs=require("fs"),t=JSON.parse(fs.readFileSync(f));for(const x of Object.values(t))delete x.onde;fs.writeFileSync(f,JSON.stringify(t))'
+      - name: Indexar lote (intermediários separados do Pages)
+        run: node --no-warnings indexador/montar.mjs
+      - name: Validar tamanho do lote vs limite de 930 MiB do GitHub Pages
+        run: |
+          tam=$(du -sm dados/publicar | cut -f1)
+          interm_tam=$(du -sm dados/intermediarios | cut -f1)
+          echo "Lote $LOTE (${{ matrix.destino }}): publicar=${tam} MB (limite 930), intermediarios=${interm_tam} MB" | tee -a "$GITHUB_STEP_SUMMARY"
+          # Nenhum intermediário pode vazar para dados/publicar
+          vazou=$(find dados/publicar -mindepth 2 \( -name citacoes-extracao.bin -o -name legislacao.json \) | wc -l)
+          [ "$vazou" -eq 0 ] || { echo "::error::Intermediário vazou para dados/publicar ($vazou arquivos)."; exit 1; }
+          [ "$tam" -lt 930 ] || { echo "::error::Lote $LOTE ultrapassou 930 MB ($tam MB)."; exit 1; }
+          mkdir -p dados/meta-lote
+          cp dados/publicar/cobertura.json "dados/meta-lote/cobertura-${LOTE}.json"
+          echo "{\"lote\":\"$LOTE\",\"destino\":\"${{ matrix.destino }}\",\"publicarMB\":$tam,\"intermediariosMB\":$interm_tam}" > "dados/meta-lote/tamanho-${LOTE}.json"
+      - name: Enviar intermediários e cobertura do lote para consolidação
+        uses: actions/upload-artifact@v4
+        with:
+          name: reindex-lote-${{ matrix.nome }}
+          path: |
+            dados/intermediarios
+            dados/meta-lote
+          retention-days: 7
+
+  consolidar:
+    needs: [planejar, reindexar]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      NODE_OPTIONS: --max-old-space-size=12000
+      INTERMEDIARIOS: dados/intermediarios
+      COMPLETO: ${{ needs.planejar.outputs.completo }}
+      REF_COB: ${{ inputs.referencia_cobertura }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Baixar intermediários de todos os lotes
+        uses: actions/download-artifact@v4
+        with:
+          pattern: reindex-lote-*
+          path: dados/lotes
+      - name: Reunir intermediários e montar cobertura consolidada
+        run: |
+          mkdir -p dados/intermediarios dados/consolidado
+          for d in dados/lotes/reindex-lote-*; do
+            [ -d "$d/intermediarios" ] && cp -r "$d/intermediarios/"* dados/intermediarios/
+          done
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import path from "node:path";
+            import { juntar } from "./indexador/partes.mjs";
+            const fichas = JSON.parse(fs.readFileSync("indexador/tribunais.json", "utf8"));
+            const ordem = Object.keys(fichas);
+            const porTrib = new Map();
+            const tamanhos = [];
+            for (const d of fs.readdirSync("dados/lotes").sort()) {
+              const metaDir = path.join("dados/lotes", d, "meta-lote");
+              if (!fs.existsSync(metaDir)) continue;
+              for (const f of fs.readdirSync(metaDir)) {
+                const j = JSON.parse(fs.readFileSync(path.join(metaDir, f), "utf8"));
+                if (f.startsWith("tamanho-")) { tamanhos.push(j); continue; }
+                for (const t of j.tribunais ?? []) {
+                  const arr = porTrib.get(t.sigla) ?? [];
+                  arr.push(...(t.partes ?? [t]));
+                  porTrib.set(t.sigla, arr);
+                }
+              }
+            }
+            const tribunais = [...porTrib.entries()]
+              .map(([s, ps]) => ({ ...juntar(s, ps), ...fichas[s] }))
+              .sort((a, b) => (ordem.indexOf(a.sigla) + 1 || 999) - (ordem.indexOf(b.sigla) + 1 || 999));
+            fs.writeFileSync("dados/consolidado/cobertura.json", JSON.stringify({ tribunais }));
+            fs.writeFileSync("dados/consolidado/tamanhos.json", JSON.stringify(tamanhos, null, 2));
+            console.log(`Reunidos ${tribunais.length} tribunais, ${tribunais.reduce((s, t) => s + t.partes.length, 0)} partes, ${tribunais.reduce((s, t) => s + t.n, 0)} acórdãos`);
+          '
+      - name: Consolidar catálogo legislativo e grafo global de citações (SQLite em disco)
+        run: |
+          node --no-warnings indexador/legislacao.mjs dados/consolidado
+          node --no-warnings indexador/citacoes.mjs dados/consolidado
+      - name: Conferir integridade, versões, SHA-256 e paridade com produção
+        run: |
+          args=(conferir dados/consolidado dados/intermediarios)
+          [ "$COMPLETO" != "sim" ] || args+=(--completo)
+          [ -z "$REF_COB" ] || args+=(--referencia "$REF_COB")
+          node --no-warnings indexador/intermediarios.mjs "${args[@]}" | tee dados/consolidado/relatorio.json
+          {
+            echo "## Relatório da reindexação"
+            echo ""
+            cat dados/consolidado/tamanhos.json
+            echo ""
+            echo "### Integridade"
+            cat dados/consolidado/relatorio.json
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publicar intermediários validados na release intermediarios (apenas se solicitado)
+        if: inputs.modo == 'publicar_intermediarios'
+        run: node --no-warnings indexador/intermediarios.mjs enviar dados/intermediarios
+      - name: Arquivar resultado consolidado para inspeção
+        uses: actions/upload-artifact@v4
+        with:
+          name: consolidado-reindexacao
+          path: |
+            dados/consolidado/cobertura.json
+            dados/consolidado/legislacao.json
+            dados/consolidado/citacoes
+            dados/consolidado/tamanhos.json
+            dados/consolidado/relatorio.json
+          retention-days: 14

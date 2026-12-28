@@ -41,3 +41,50 @@ for (const [siglas, texto] of [[["TJSC"], '"guarda compartilhada"'], [["STJ", "S
   if (process.argv[3]) assert.deepEqual(atual, await pesquisar(process.argv[3], siglas, texto));
   console.log(siglas.join(", "), texto, atual.total);
 }
+
+// Verificações adicionais quando a base já possui os novos índices (expansão legislativa e citações).
+const todasPartes = tribunais.flatMap((t) => t.partes.map((p) => ({ sigla: t.sigla, ...p })));
+const siglasComLeg = [];
+for (const t of tribunais) {
+  const ind0 = await (await ler(`dados/${t.partes[0].id}/indice.json`)).json();
+  if (ind0.leg === 1) siglasComLeg.push(t.sigla);
+}
+if (siglasComLeg.length) {
+  const motor = new Buscador(fonteWeb(new URL("dados/", raiz).href, 15000));
+  for (const consulta of ["CPP 226", "CDC 14", "Lei Maria da Penha art. 24-A"]) {
+    const r = await motor.buscar(consulta, { tribunais: siglasComLeg });
+    console.log("legislação:", consulta, r.total);
+  }
+}
+
+const rLeg = await ler("dados/legislacao.json");
+if (rLeg.status === 200) {
+  const leg = await rLeg.json();
+  assert.ok(Array.isArray(leg.diplomas));
+  if (leg.parcial === false) assert.equal(leg.partesProcessadas?.length, todasPartes.length);
+  console.log("catálogo legislação:", leg.diplomas.length, "diplomas, parcial=", Boolean(leg.parcial));
+}
+
+const rMeta = await ler("dados/citacoes/meta.json");
+if (rMeta.status === 200) {
+  const meta = await rMeta.json();
+  const rIdx = await ler(`dados/citacoes/grafo-idx.json?v=${meta.versao}`);
+  assert.equal(rIdx.status, 200);
+  const idx = await rIdx.json();
+  assert.equal(idx.versao, meta.versao);
+  if (idx.blocos?.length) {
+    const [chave0, shard0, off0, tam0] = idx.blocos[0];
+    const fim = Math.min(off0 + tam0 - 1, off0 + 31);
+    const trecho = await ler(`dados/citacoes/grafo-${shard0}.bin?v=${meta.versao}`, { Range: `bytes=${off0}-${fim}` });
+    assert.equal(trecho.status, 206);
+    assert.equal((await trecho.arrayBuffer()).byteLength, fim - off0 + 1);
+    const motor = new Buscador(fonteWeb(new URL("dados/", raiz).href, 15000));
+    const entry = await motor.grafoCitacoes(chave0);
+    assert.ok(entry && entry.alvos?.length);
+    const [parteId, d, uid] = entry.alvos[0];
+    const aberto = await motor.abrirDecisao(parteId, d, uid);
+    assert.equal(aberto?.uid, uid);
+    assert.equal(await motor.abrirDecisao(parteId, d, "uid-invalido-teste"), null);
+  }
+  console.log("citações:", meta.totalAlvosCitados, "processos citados,", meta.totalLigacoes, "ligações");
+}

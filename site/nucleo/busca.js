@@ -201,7 +201,7 @@ class Tribunal {
   posicoes(t) { // índice -> início em b
     return umaVez(this.lugares, t, async () => {
       const e = await this.termo(t);
-      if (!e) return null;
+      if (!e || !e[6]) return { b: new Uint8Array(0), ini: new Uint32Array(0) };
       const b = await this.lerBloco("posicoes", e[4], e[5], e[6]);
       const ini = new Uint32Array(e[0]);
       let j = 0;
@@ -215,6 +215,7 @@ class Tribunal {
     if ((await Promise.all(ts.map((t) => this.termo(t)))).some((e) => !e)) return null;
     // as posições vêm junto com as listas: uma ida e volta a menos
     const [ls, ps] = await Promise.all([Promise.all(ts.map((t) => this.lista(t))), Promise.all(ts.map((t) => this.posicoes(t)))]);
+    if (ps.some((p) => !p || !p.ini.length)) return null;
     const ponteiros = ts.map(() => 0), docs = [], tf = [];
     const base = ls.reduce((m, l, i) => (l.docs.length < ls[m].docs.length ? i : m), 0);
     const lerPos = (k, i) => {
