@@ -1,6 +1,6 @@
-// Catálogo de jurisprudência por legislação (modo "Por legislação" em Temas).
+// Catálogo de jurisprudência por legislação (modo "Catálogo de leis" em Temas).
 // Carrega `dados/legislacao.json` sob demanda e usa a base real para listar diplomas,
-// artigos mais citados, evolução temporal, artigos frequentemente citados juntos e decisões.
+// artigos mais citados, evolução temporal e artigos frequentemente citados juntos.
 import { esc, num } from "./formatar.js";
 import { semAcento } from "./nucleo/texto.js";
 import { diplomaPorId, formatarLegislacao } from "./nucleo/legislacao.js";
@@ -77,29 +77,20 @@ export function htmlDetalheArtigo(artigo, diploma, { tribunal = "", de = "", ate
     <div class="leg-detalhe-topo">
       <div>
         <h2>${esc(titulo)}</h2>
-        <p class="nota">${artigo.n == null ? "Contagem fora do catálogo" : num(artigo.n) + (artigo.n === 1 ? " decisão indexada na base" : " decisões indexadas na base")}${info.lei ? ` · ${esc(info.lei)}` : ""}${info.url ? ` · <a href="${esc(info.url)}" target="_blank" rel="noopener">Texto oficial (Planalto)</a>` : ""}</p>
+        <p class="nota">${artigo.n == null ? "Sem contagem no catálogo" : num(artigo.n) + (artigo.n === 1 ? " decisão indexada na base" : " decisões indexadas na base")}${info.lei ? ` · ${esc(info.lei)}` : ""}${info.url ? ` · <a href="${esc(info.url)}" target="_blank" rel="noopener">Texto oficial (Planalto)</a>` : ""}</p>
       </div>
-      <a id="legPesquisaCompleta" class="botao cheio" href="${esc(urlBusca)}">Abrir na pesquisa completa</a>
+      <a id="legPesquisaCompleta" class="botao cheio" href="${esc(urlBusca)}">Ver acórdãos deste artigo</a>
     </div>
+    ${tribunal || de || ate || ordem !== "relevancia" ? `<p class="nota">A pesquisa abrirá com os filtros do link: ${[tribunal, de && "desde " + de, ate && "até " + ate, ordem === "citacoes" ? "mais citados" : ordem === "recentes" ? "mais recentes" : ""].filter(Boolean).map(esc).join(" · ")}.</p>` : ""}
     ${info.redacao ? `<details class="ajuda-contextual"><summary aria-label="Sobre a redação vigente deste dispositivo">? Redação e vigência</summary><p class="nota">${esc(info.redacao)}</p></details>` : ""}
-    <div class="leg-controles">
-      ${tribunais.length ? `<label>Tribunal<select id="legTribunal"><option value="">Todos${artigo.n == null ? "" : " (" + num(artigo.n) + ")"}</option>${tribunais.map(([s, n]) => `<option value="${esc(s)}"${tribunal === s ? " selected" : ""}>${esc(s)} (${num(n)})</option>`).join("")}</select></label>` : ""}
-      <label>De<input type="date" id="legDe" value="${esc(de)}"></label>
-      <label>Até<input type="date" id="legAte" value="${esc(ate)}"></label>
-      <label>Ordem<select id="legOrdem">
-        <option value="relevancia"${ordem === "relevancia" ? " selected" : ""}>Principais</option>
-        <option value="recentes"${ordem === "recentes" ? " selected" : ""}>Mais recentes</option>
-        <option value="citacoes"${ordem === "citacoes" ? " selected" : ""}>Mais citados</option>
-      </select></label>
-    </div>
+    ${tribunais.length ? `<section class="leg-secao leg-distribuicao">
+      <h3>Decisões por tribunal</h3>
+      <ul>${tribunais.map(([s, n]) => `<li><span>${esc(s)}</span><strong>${num(n)}</strong></li>`).join("")}</ul>
+    </section>` : ""}
     ${artigo.n != null ? `<details class="leg-secao"><summary>Evolução anual na base</summary>${htmlEvolucaoAnual(artigo.anos)}</details>` : ""}
     ${artigo.co?.length ? `<details class="leg-secao">
       <summary>Artigos citados em conjunto</summary>
-      <div class="leg-co">${artigo.co.map((c) => `<a class="leg-chip" href="?modo=legislacao&ref=${encodeURIComponent(c.id)}" data-leg-ref="${esc(c.id)}">${esc(c.rotulo)} <small>${num(c.n)}</small></a><a class="leg-chip-comb" href="./?leg=${encodeURIComponent(artigo.id)}&leg=${encodeURIComponent(c.id)}" title="Pesquisar os dois dispositivos juntos">+</a>`).join("")}</div>
+      <div class="leg-co">${artigo.co.map((c) => `<a class="leg-chip" href="?modo=legislacao&ref=${encodeURIComponent(c.id)}" data-leg-ref="${esc(c.id)}">${esc(c.rotulo)} <small>${num(c.n)}</small></a><a class="leg-chip-comb" href="./?leg=${encodeURIComponent(artigo.id)}&leg=${encodeURIComponent(c.id)}" aria-label="Pesquisar ${esc(titulo)} e ${esc(c.rotulo)} juntos" title="Pesquisar os dois dispositivos juntos">+</a>`).join("")}</div>
     </details>` : ""}
-    <section class="leg-secao">
-      <h3>Decisões correspondentes</h3>
-      <div id="legDecisoes"><p class="nota">Carregando decisões…</p></div>
-    </section>
   </article>`;
 }

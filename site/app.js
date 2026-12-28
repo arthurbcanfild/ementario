@@ -82,7 +82,7 @@ async function pesquisar(gravar = true, restaurar = null) {
   atualizarGuia(!ativa && !minuta.aberta());
   if (gravar) gravarEndereco();
   $("q").value = estado.q;
-  $("q").placeholder = estado.filtros.legislacao?.length ? "Adicionar assunto (opcional)" : "Assunto, lei ou processo";
+  desenharEscopoLegislativo();
   const tituloBusca = tituloPesquisa(estado);
   document.title = tituloBusca ? `${tituloBusca} | ${CONFIG.nome}` : `${CONFIG.nome}: pesquisa gratuita de jurisprudência`;
   document.body.classList.toggle("com-busca", ativa); $("inicio").hidden = ativa; desenharAcompanhados(); desenharRecentes();
@@ -364,20 +364,37 @@ obsRelacionados.observe($("pesquisasRelacionadas"), { childList: true });
 obsRelacionados.observe($("cortes"), { attributes: true, attributeFilter: ["hidden"] });
 
 // ---------- filtros
+function desenharEscopoLegislativo() {
+  const ids = estado.filtros.legislacao ?? [], temLei = ids.length > 0;
+  $("escopoLegislativo").hidden = !temLei;
+  $("rotuloEscopoLeg").textContent = ids.length > 1 ? (estado.filtros.legModo === "qualquer" ? "Qualquer dos dispositivos" : "Todos os dispositivos") : "Legislação selecionada";
+  $("artigosAtivos").innerHTML = ids.map(id => botaoFiltro("legislacao", id, nomeDe("legislacao", id))).join("");
+  $("q").placeholder = temLei ? "Refinar por assunto" : "Assunto, lei ou processo";
+  $("q").setAttribute("aria-label", temLei ? "Refinar por assunto dentro da legislação selecionada" : "Assunto, lei, artigo ou número do processo");
+  $("enviarBusca").querySelector("span").textContent = temLei ? "Filtrar" : "Buscar";
+  $("enviarBusca").setAttribute("aria-label", temLei ? "Filtrar acórdãos por assunto" : "Buscar");
+  $("porLei").textContent = temLei ? "Editar lei e artigo" : "Lei e artigo";
+}
+function botaoFiltro(k, x, t) {
+  return `<button type="button" data-k="${esc(k)}" data-v="${esc(x)}" aria-label="Retirar filtro ${esc(t)}">${esc(t)} <span aria-hidden="true">✕</span></button>`;
+}
 function desenharAtivos() {
   const itens = [];
   const ano = anoEscolhido(); if (ano) itens.push(["ano", ano, ano]);
-  for (const [k, v] of Object.entries(estado.filtros)) if (k !== "legModo" && (!ano || (k !== "de" && k !== "ate"))) for (const x of [v].flat()) itens.push([k, x, k === "de" ? `desde ${dataBr(x)}` : k === "ate" ? `até ${dataBr(x)}` : k === "tribunal" ? `Só ${x}` : nomeDe(k, x)]);
-  $("ativos").innerHTML = (estado.filtros.legModo === "qualquer" ? '<span class="leg-modo-nota">Qualquer dos artigos</span>' : "") + itens.map(([k, x, t]) => `<button data-k="${k}" data-v="${esc(x)}" aria-label="Retirar filtro ${esc(t)}">${esc(t)} ✕</button>`).join("");
+  for (const [k, v] of Object.entries(estado.filtros)) if (k !== "legModo" && k !== "legislacao" && (!ano || (k !== "de" && k !== "ate"))) for (const x of [v].flat()) itens.push([k, x, k === "de" ? `desde ${dataBr(x)}` : k === "ate" ? `até ${dataBr(x)}` : k === "tribunal" ? `Só ${x}` : nomeDe(k, x)]);
+  $("ativos").innerHTML = itens.map(([k, x, t]) => botaoFiltro(k, x, t)).join("");
 }
-$("ativos").onclick = (e) => {
-  const b = e.target.closest("button"); if (!b) return;
+function retirarFiltroAtivo(e) {
+  const b = e.target.closest("button[data-k]"); if (!b) return;
   if (b.dataset.k === "ano") return escolherAno("");
   const { k, v } = b.dataset, f = structuredClone(estado.filtros);
   if (Array.isArray(f[k])) { f[k] = f[k].filter((x) => x !== v); if (!f[k].length) delete f[k]; } else delete f[k];
   if ((f.legislacao?.length ?? 0) < 2) delete f.legModo;
   estado.filtros = f; pesquisar();
-};
+  if (k === "legislacao") $("q").focus({ preventScroll: true });
+}
+$("ativos").onclick = retirarFiltroAtivo;
+$("artigosAtivos").onclick = retirarFiltroAtivo;
 const renderFiltros = () => htmlFiltros(estado, atual.facetas, cobertura.tribunais, catalogoLeg);
 function desenharFiltrosLaterais() {
   $("corpoFiltrosLaterais").innerHTML = renderFiltros();
@@ -486,7 +503,7 @@ const abrirTrecho = ligarTrecho({ temas: () => temas, verMinuta, verCitacoes, si
 $("busca").addEventListener("submit", (e) => {
   e.preventDefault(); const q = $("q").value.trim();
   if (q.length <= 120 && artigoSemDiploma(q)) return abrirLei();
-  if (!q && estado.filtros.legislacao?.length) return pesquisar();
+  if (!q && estado.filtros.legislacao?.length) { fecharSugestoes(); $("q").blur(); estado.q = ""; return pesquisar(); }
   if (ehTrecho(q)) { $("q").value = estado.q; fecharSugestoes(); abrirTrecho(q); } else irPara(q);
 });
 const dialogLei = $("dialogLei"), formLei = $("formLei");

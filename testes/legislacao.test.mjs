@@ -195,6 +195,11 @@ test("interface legislativa: filtro com contagem, autocomplete e catálogo por l
   assert.match(arvore, /data-leg-ref="CPP:226"/);
   const det = htmlDetalheArtigo(cat.diplomas[0].artigos[0], cat.diplomas[0], { tribunal: "STJ" });
   assert.match(det, /Texto oficial \(Planalto\)/);
+  assert.match(det, /Ver acórdãos deste artigo/);
+  assert.match(det, /Decisões por tribunal/);
+  assert.doesNotMatch(det, /legDecisoes|legTribunal|legDe"|legAte"|legOrdem|pesquisa completa/i);
+  assert.match(det, /A pesquisa abrirá com os filtros do link: STJ/);
+
   assert.match(det, /Art\. 386 do CPP/);
   assert.match(det, /leg=CPP%3A226&leg=CPP%3A386/);
   assert.match(htmlEvolucaoAnual({ "2024": 18, "2025": 24 }), /2025/);
