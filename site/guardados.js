@@ -82,3 +82,42 @@ export function destaquesPessoais(d, salvos=trechosDe(lerPasta().find(x=>x.uid==
     return a.erro?[]:[{...a,cor:t.cor}];
   });
 }
+
+// Ajuda sob demanda (mouse, teclado e toque).
+export function iniciarAjuda(doc = document, win = window) {
+  let alvo, dica, fixada = false;
+  const botao = el => el?.closest?.("button[data-ajuda]");
+  const fechar = () => {
+    alvo?.removeAttribute("aria-describedby");
+    dica?.remove(); alvo = dica = null; fixada = false;
+  };
+  const posicionar = () => {
+    if (!alvo?.isConnected) return fechar();
+    const r = alvo.getBoundingClientRect(), w = doc.documentElement.clientWidth, h = doc.documentElement.clientHeight;
+    const d = dica.getBoundingClientRect();
+    dica.style.left = `${Math.max(8, Math.min(r.left + r.width / 2 - d.width / 2, w - d.width - 8))}px`;
+    dica.style.top = `${r.bottom + d.height + 12 <= h ? r.bottom + 6 : Math.max(8, r.top - d.height - 6)}px`;
+  };
+  const mostrar = b => {
+    if (alvo === b) return;
+    fechar(); alvo = b;
+    dica = doc.createElement("span"); dica.className = "ajuda-dica"; dica.id = "dicaContextual";
+    dica.setAttribute("role", "tooltip"); dica.textContent = b.dataset.ajuda;
+    (b.closest("dialog[open]") ?? doc.body).append(dica);
+    b.setAttribute("aria-describedby", dica.id); posicionar();
+  };
+  doc.addEventListener("pointerover", e => { const b = botao(e.target); if (b && e.pointerType === "mouse" && !fixada) mostrar(b); });
+  doc.addEventListener("pointerout", e => { if (botao(e.target) === alvo && alvo && !fixada && !alvo.contains(e.relatedTarget) && doc.activeElement !== alvo) fechar(); });
+  doc.addEventListener("focusin", e => { const b = botao(e.target); if (b) mostrar(b); else if (alvo) fechar(); });
+  doc.addEventListener("focusout", e => { if (botao(e.target) === alvo && alvo && !fixada) fechar(); });
+  doc.addEventListener("click", e => {
+    const b = botao(e.target);
+    if (!b) { if (alvo) fechar(); return; }
+    e.preventDefault(); e.stopPropagation();
+    if (alvo === b && fixada) fechar(); else { mostrar(b); fixada = true; }
+  }, true);
+  doc.addEventListener("keydown", e => { if (e.key === "Escape" && alvo) { fechar(); e.preventDefault(); e.stopPropagation(); } }, true);
+  win.addEventListener("resize", () => { if (alvo) posicionar(); });
+  win.addEventListener("scroll", () => { if (alvo) fechar(); }, true);
+}
+if (typeof document !== "undefined" && document.body && typeof document.addEventListener === "function" && typeof window !== "undefined") iniciarAjuda();

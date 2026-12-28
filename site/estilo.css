@@ -1128,3 +1128,94 @@ mark.marca-pessoal { border-bottom:2px solid currentColor; }
 .links-temas { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
 
 
+
+/* Ajuda sob demanda: não ocupa espaço com explicações permanentes. */
+.com-ajuda { display: inline-flex; align-items: center; gap: .25rem; min-width: 0; }
+.com-ajuda:has(> button[hidden]:not(.ajuda-icone)) { display: none; }
+.ajuda-icone { display: inline-grid; place-items: center; flex: none; position: relative; width: 1.65rem; height: 1.65rem; min-width: 1.65rem; padding: 0; margin: 0; border: 1px solid var(--linha); border-radius: 50%; background: var(--papel); color: var(--suave); font: 650 .95rem/1 var(--titulo); vertical-align: middle; cursor: help; }
+.ajuda-icone:is(:hover,:focus-visible,[aria-describedby]) { color: var(--caneta); border-color: var(--caneta); }
+.ajuda-dica { position: fixed; z-index: 100; width: max-content; max-width: min(18rem, calc(100vw - 16px)); padding: .7rem .9rem; border-radius: var(--raio-controle); background: var(--tinta); color: var(--papel); box-shadow: 0 4px 20px var(--sombra); font: 400 .95rem/1.45 var(--titulo); overflow-wrap: anywhere; pointer-events: none; }
+.opcao-conta-linha { display: flex; align-items: center; gap: .85rem; border-bottom: 1px solid var(--linha); }
+.opcoes-conta .opcao-conta-linha a { flex: 1; min-width: 0; border-bottom: 0; }
+.opcao-conta-linha > .ajuda-icone { margin-inline-end: .5rem; }
+.atalhos { align-items: center; flex-wrap: wrap; }
+/* Avisos transitórios e barra de guardados podem ser dispensados sem alterar a pasta. */
+.recado:not([hidden]) { display: flex; align-items: center; gap: .75rem; }
+.fechar-recado { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid currentColor; border-radius: 50%; padding: 0; background: transparent; color: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.barra-pasta-acoes { display: flex; gap: .5rem; align-items: center; }
+.barra-pasta button[data-fechar-barra] { width: 2.5rem; padding: 0; background: transparent; color: var(--papel); font-size: 1.5rem; }
+.barra-pasta button[data-fechar-barra]:hover { outline: 1px solid currentColor; }
+/* Minha pasta: uma seleção, uma linha de ações; organização aparece quando solicitada. */
+.minha-pasta .pasta-cabecalho { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-end; flex-wrap: wrap; margin: 1.5rem 0 1.25rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--linha); }
+.pasta-selecao { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; flex: 1 1 16rem; min-width: 0; }
+.pasta-selecao > label { font-weight: 650; }
+.pasta-selecao > select { flex: 1 1 100%; width: 100%; min-width: 0; max-width: 27rem; min-height: var(--altura-controle); background: var(--papel); color: var(--tinta); border: 1px solid var(--linha); border-radius: var(--raio-controle); padding: .5rem .75rem; font: inherit; }
+.pasta-controles { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.pasta-menu { position: relative; }
+.pasta-menu > summary { display: flex; align-items: center; gap: .5rem; list-style: none; white-space: nowrap; cursor: pointer; }
+.pasta-menu > summary::-webkit-details-marker { display: none; }
+.pasta-menu > summary::after { content: "▾"; font-size: .85rem; }
+.pasta-menu[open] > summary::after { content: "▴"; }
+.pasta-menu-opcoes { position: absolute; top: calc(100% + .4rem); right: 0; min-width: 13rem; max-width: calc(100vw - 2rem); z-index: 6; background: var(--papel); color: var(--tinta); border: 1px solid var(--linha); border-radius: var(--raio-controle); box-shadow: 0 8px 24px var(--sombra); padding: .35rem; }
+.pasta-menu-opcoes :is(button,label) { display: block; width: 100%; text-align: left; box-sizing: border-box; min-height: 2.75rem; border: 0; background: transparent; color: var(--tinta); border-radius: .25rem; padding: .65rem .75rem; font: inherit; cursor: pointer; }
+.pasta-menu-opcoes :is(button,label):hover, .pasta-menu-opcoes label:focus-within { background: var(--mesa); }
+.pasta-menu-opcoes button:disabled { opacity: .5; cursor: default; }
+.pasta-menu-opcoes .pasta-perigo { border-top: 1px solid var(--linha); }
+.minha-pasta .painel-caderno { padding: 0; margin: 0 0 1.25rem; border-bottom: 1px solid var(--linha); }
+.minha-pasta .painel-caderno details { border-top: 0; }
+.pasta-lista-cabeca { margin: 1.5rem 0 1.25rem; gap: .75rem 1rem; }
+.pasta-vazia { padding: 1.75rem 0; max-width: 48ch; }
+.pasta-vazia h2 { margin: 0 0 .5rem; }
+.pasta-vazia p { margin: 0 0 1rem; color: var(--suave); }
+.pasta-detalhe { margin: .8rem 0 .9rem; }
+.pasta-detalhe summary { width: fit-content; color: var(--caneta); font-size: 1rem; font-weight: 600; cursor: pointer; }
+.pasta-detalhe summary span { color: var(--suave); font-weight: 400; }
+.pasta-detalhe:not([open]) + div:empty { display: none; }
+.minha-pasta .pasta-organizar { padding: .9rem 0; margin: 0; }
+@media (max-width: 40rem) {
+  .ajuda-icone { width: 1.85rem; height: 1.85rem; }
+  .minha-pasta .pasta-cabecalho { align-items: stretch; }
+  .pasta-selecao > select { max-width: none; }
+  .pasta-controles { gap: .5rem; }
+  .pasta-lista-cabeca > .pasta-controles { width: 100%; }
+  .pasta-menu-opcoes { right: 0; }
+  .barra-pasta .largura { gap: .5rem; }
+  .barra-pasta-acoes { gap: .2rem; }
+  .barra-pasta button { padding: .35rem .5rem; }
+  .barra-pasta button[data-fechar-barra] { width: 2rem; }
+}
+@media print { .ajuda-icone, .ajuda-dica, .pasta-controles, .pasta-detalhe { display: none !important; } }
+
+/* Exemplos visuais com HTML, legíveis nos dois temas e leves no celular. */
+.guia-corpo .guia-visual { list-style: none; counter-reset: etapa; padding: 0; margin: 0; }
+.guia-corpo .guia-visual > li { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); align-items: center; gap: 1rem; padding: 1rem 0; margin: 0; border-bottom: 1px solid var(--linha); counter-increment: etapa; }
+.guia-corpo .guia-visual > li:last-child { border-bottom: 0; }
+.guia-explica > b { display: flex; align-items: center; gap: .5rem; font-size: 1.1rem; }
+.guia-explica > b::before { content: counter(etapa); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; flex: none; border-radius: 50%; background: var(--caneta); color: var(--papel); font-size: .9rem; }
+.guia-mini { padding: .85rem; border: 1px solid var(--linha); background: var(--mesa); border-radius: var(--raio-painel); font-size: .92rem; min-width: 0; }
+.guia-mini-rotulo { font-weight: 650; color: var(--caneta); display: block; margin-bottom: .55rem; }
+.guia-mini-busca { display: flex; align-items: center; gap: .5rem; justify-content: space-between; background: var(--papel); border: 1px solid var(--linha); border-radius: .3rem; padding: .4rem; overflow-wrap: anywhere; }
+.guia-mini-busca b, .guia-mini-botao { background: var(--caneta); color: var(--papel); padding: .35rem .6rem; border-radius: .25rem; text-align: center; }
+.guia-mini-pills { display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .5rem; }
+.guia-mini-pills span { border: 1px solid var(--linha); background: var(--papel); border-radius: .25rem; padding: .3rem .5rem; }
+.guia-mini-pills .guia-mini-destaque { color: var(--caneta); border-color: var(--caneta); }
+.guia-mini-filtro { margin: .5rem 0; display: flex; justify-content: space-between; gap: .4rem; }
+.guia-mini-linha { height: .4rem; background: var(--linha); border-radius: .2rem; margin: .55rem 0; }
+.guia-mini-linha.curta { width: 72%; }
+.guia-ia .ia > section { margin-block: 2rem; }
+.guia-ia .guia-fluxo { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; margin: 1rem 0 1.5rem; }
+.guia-fluxo > div { background: var(--mesa); border-top: 3px solid var(--caneta); padding: .9rem; min-width: 0; }
+.guia-fluxo b, .guia-fluxo span { display: block; }
+.guia-fluxo b { color: var(--caneta); font-size: 1rem; }
+.guia-fluxo span { margin-top: .35rem; color: var(--suave); line-height: 1.4; }
+.guia-sem-conexao { margin-block: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--linha); }
+@media(max-width: 35rem) {
+  .guia-corpo .guia-visual > li, .guia-ia .guia-fluxo { grid-template-columns: 1fr; }
+  .guia-corpo .guia-visual > li { gap: .6rem; }
+  .guia-mini { padding: .65rem; }
+}
+.ajuda-dica { font: inherit; font-size: .95rem; font-weight: 400; line-height: 1.45; }
+@media (max-width: 40rem) {
+  .pasta-menu[open] { flex: 1 1 100%; }
+  .pasta-menu-opcoes { position: static; margin-top: .35rem; width: min(100%, 22rem); box-shadow: none; }
+}

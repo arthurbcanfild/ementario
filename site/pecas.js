@@ -11,9 +11,16 @@ export const $ = (id) => document.getElementById(id);
 let relogio;
 export function recado(t) {
   const caixa = document.querySelector("dialog[open] .leitor-recado") ?? $("recado");
+  clearTimeout(relogio);
   for (const outra of document.querySelectorAll(".recado")) if (outra !== caixa) outra.hidden = true;
-  caixa.textContent = t; caixa.hidden = false; clearTimeout(relogio);
-  relogio = setTimeout(() => (caixa.hidden = true), 3500);
+  if (!caixa) return;
+  const mensagem = document.createElement("span"); mensagem.textContent = t;
+  const fechar = Object.assign(document.createElement("button"), { type: "button", className: "fechar-recado", textContent: "×" });
+  fechar.setAttribute("aria-label", "Fechar aviso");
+  const ocultar = () => { caixa.hidden = true; clearTimeout(relogio); };
+  fechar.onclick = ocultar;
+  caixa.replaceChildren(mensagem, fechar); caixa.hidden = false;
+  relogio = setTimeout(ocultar, 3500);
 }
 export async function copiar(texto, ok) {
   try { await navigator.clipboard.writeText(texto); }
@@ -279,9 +286,16 @@ export const copiarCitacoes = (docs) => copiar(docs.map(citacao).join("\n"), doc
 // Aparece embaixo da tela depois que a pessoa guarda algo; some quando a pasta fica vazia.
 function barraDaPasta() {
   let b = $("barraPasta"); const n = lerPasta().length;
-  if (!b) { b = Object.assign(document.createElement("div"), { id: "barraPasta", className: "barra-pasta" }); document.body.append(b); b.addEventListener("click", (e) => { if (e.target.closest("button")) copiarCitacoes(lerPasta()); }); }
+  if (!b) {
+    b = Object.assign(document.createElement("div"), { id: "barraPasta", className: "barra-pasta" }); document.body.append(b);
+    b.addEventListener("click", e => {
+      if (e.target.closest("[data-fechar-barra]")) {
+        b.hidden = true; document.body.classList.remove("com-barra");
+      } else if (e.target.closest("[data-copiar-pasta]")) copiarCitacoes(lerPasta());
+    });
+  }
   b.hidden = !n; document.body.classList.toggle("com-barra", !!n);
-  b.innerHTML = `<div class="largura"><a href="pasta.html">${quantosAcordaos(n)} na pasta</a><button type="button">Copiar ${n === 1 ? "citação" : "citações"}</button></div>`;
+  b.innerHTML = `<div class="largura"><a href="pasta.html">${quantosAcordaos(n)} na pasta</a><div class="barra-pasta-acoes"><button type="button" data-copiar-pasta>Copiar ${n === 1 ? "citação" : "citações"}</button><button type="button" data-fechar-barra aria-label="Fechar barra da pasta" title="Fechar barra da pasta">×</button></div></div>`;
 }
 // A tarja diz de quem é o recurso quando a ementa deixa claro: "Negou" sozinho faz parecer que a tese perdeu, e pode ser o contrário.
 export function tarjaDe(d, dono = donoDoRecurso(d)) {
