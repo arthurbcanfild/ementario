@@ -18,13 +18,13 @@ const est = {
   incluirCanceladas: params.get("canceladas") === "1",
 };
 
-let itens = [], mostrados = PAGINA, visiveis = [], datas = {}, fontesForuns = [], faltaram = [], relogio, selecionadoId = "";
+let itens = [], mostrados = PAGINA, visiveis = [], datas = {}, fontesForuns = [], faltaram = [], relogio, selecionadoId = params.get("verbete") ?? "";
 const recado = (t) => { $("recado").textContent = t; $("recado").hidden = false; clearTimeout(relogio); relogio = setTimeout(() => ($("recado").hidden = true), 3500); };
 const ehCelular = () => globalThis.matchMedia?.("(max-width: 620px)")?.matches ?? false;
-const rolarParaResultados = () => { $("quantos")?.scrollIntoView?.({ behavior: "smooth", block: "start" }); };
+const rolarParaResultados = () => { $("quantos")?.scrollIntoView?.({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" }); };
 
 function urlDaEscolha(item, foraDoFiltro) {
-  const u = new URLSearchParams({ q: item.titulo });
+  const u = new URLSearchParams({ q: item.titulo, verbete: item.id });
   const tipo = foraDoFiltro ? (est.tipo && est.tipo !== item.tipo ? item.tipo : est.tipo) : est.tipo;
   const origem = foraDoFiltro ? (est.origem && est.origem !== item.origem ? item.origem : est.origem) : est.origem;
   const colecao = foraDoFiltro ? (est.colecao && est.colecao !== item.colecao ? item.colecao : est.colecao) : est.colecao;
@@ -66,6 +66,7 @@ function cartao(x, idx) {
 
 function desenhar() {
   const u = new URLSearchParams();
+  if (selecionadoId) u.set("verbete", selecionadoId);
   if (est.texto.trim()) u.set("q", est.texto.trim());
   if (est.origem) u.set("origem", est.origem);
   if (est.tipo) u.set("tipo", est.tipo);
@@ -80,6 +81,11 @@ function desenhar() {
     .map((o) => `<option value="${esc(o)}">${esc(o ? ROTULO_ORIGEM[o] : "Todas as origens")} (${num(conta(o))})</option>`)
     .join("");
   $("origem").value = est.origem;
+  for (const b of $("tiposRapidos").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.tipo === est.tipo));
+  const origensDisponiveis = ORIGENS.filter(o => o === est.origem || semOrigem.some(x => x.origem === o));
+  $("origensRapidas").hidden = Boolean(est.texto.trim()) || !origensDisponiveis.length;
+  $("origem").closest("label").hidden = !$("origensRapidas").hidden;
+  $("origensRapidas").innerHTML = ["", ...origensDisponiveis].map(o => `<button type="button" data-origem="${esc(o)}" aria-pressed="${o === est.origem}">${esc(o ? ROTULO_ORIGEM[o] : "Todas as origens")}</button>`).join("");
   const series = fontesForuns.filter(c => c.origem === est.origem);
   $("caixaColecao").hidden = series.length <= 1;
   $("colecao").innerHTML = '<option value="">Todas as áreas</option>' + series.map(c => `<option value="${esc(c.codigo)}">${esc(c.serie)}</option>`).join("");
@@ -141,6 +147,8 @@ function ligarSugestoesSumulas(campo, caixa, aoEscolherItem, aoVerTodos) {
     marcar(-1);
   };
   campo.addEventListener("input", abrir);
+  caixa.addEventListener("mousedown", e => { if (e.target.closest("[role=option]")) e.preventDefault(); });
+  campo.addEventListener("blur", () => { setTimeout(() => { if (document.activeElement !== campo && !caixa.contains(document.activeElement)) fechar(); }, 100); });
   campo.addEventListener("focus", () => {
     if (ehCelular()) $("filtro").scrollIntoView?.({ block: "start", behavior: "smooth" });
     if (campo.value.trim()) abrir();
@@ -194,9 +202,8 @@ if (typeof document !== "undefined") {
   if (!itens.length) {
     $("lista").innerHTML = "<li>Não foi possível carregar as listas oficiais agora. Confira sua conexão e recarregue a página.</li>";
   } else {
-    $("tipo").innerHTML = `<option value="">Todos os tipos</option>${Object.entries(TIPOS).map(([k, nome]) => `<option value="${k}">${esc(nome)}</option>`).join("")}`;
+    $("tiposRapidos").innerHTML = [["", "Todos"], ["sumula", "Súmulas"], ["tema", "Teses"], ["enunciado", "Enunciados"], ["oj", "OJs"]].map(([k,nome]) => `<button type="button" data-tipo="${k}" aria-pressed="false">${nome}</button>`).join("");
     $("f").value = est.texto;
-    $("tipo").value = est.tipo;
     $("canceladas").checked = est.incluirCanceladas;
     $("filtro").hidden = $("quantos").hidden = false;
 
@@ -210,9 +217,9 @@ if (typeof document !== "undefined") {
         const item = itens.find((x) => x.id === id);
         if (!item) return;
         if (foraDoFiltro) {
-          if (est.tipo && est.tipo !== item.tipo) { est.tipo = item.tipo; $("tipo").value = est.tipo; }
-          if (est.origem && est.origem !== item.origem) { est.origem = ""; }
-          if (est.colecao && est.colecao !== item.colecao) { est.colecao = ""; }
+          if (est.tipo && est.tipo !== item.tipo) { est.tipo = item.tipo; }
+          if (est.origem && est.origem !== item.origem) { est.origem = item.origem; }
+          if (est.colecao && est.colecao !== item.colecao) { est.colecao = item.colecao || ""; }
         }
         if (item.cancelada && !est.incluirCanceladas) {
           est.incluirCanceladas = true;
@@ -230,7 +237,6 @@ if (typeof document !== "undefined") {
         est.texto = $("f").value;
         if (ajustarFiltros) {
           est.tipo = est.origem = est.colecao = "";
-          $("tipo").value = "";
         }
         mudou();
         $("f").blur();
@@ -238,7 +244,20 @@ if (typeof document !== "undefined") {
       }
     );
     $("f").addEventListener("input", () => { selecionadoId = ""; clearTimeout(espera); espera = setTimeout(() => { est.texto = $("f").value; mudou(); }, 100); });
-    $("tipo").addEventListener("change", () => { selecionadoId = ""; est.tipo = $("tipo").value; mudou(); fecharSugestoes(); });
+    $("tiposRapidos").addEventListener("click", e => {
+      const b = e.target.closest("[data-tipo]"); if (!b) return;
+      clearTimeout(espera); selecionadoId = ""; est.texto = $("f").value;
+      est.tipo = b.dataset.tipo;
+      if (est.origem && !itens.some(x => x.origem === est.origem && (!est.tipo || x.tipo === est.tipo))) est.origem = est.colecao = "";
+      mudou(); fecharSugestoes();
+    });
+    $("origensRapidas").addEventListener("click", e => {
+      const b = e.target.closest("[data-origem]"); if (!b) return;
+      const origem = b.dataset.origem;
+      clearTimeout(espera); selecionadoId = ""; est.origem = origem; est.colecao = "";
+      mudou(); fecharSugestoes();
+      $("origensRapidas").querySelectorAll("button").forEach(n => { if (n.dataset.origem === origem) n.focus(); });
+    });
     $("canceladas").addEventListener("change", () => { selecionadoId = ""; est.incluirCanceladas = $("canceladas").checked; mudou(); fecharSugestoes(); });
     $("origem").addEventListener("change", () => { selecionadoId = ""; est.origem = $("origem").value; est.colecao = ""; mudou(); fecharSugestoes(); });
     $("colecao").addEventListener("change", () => { selecionadoId = ""; est.colecao = $("colecao").value; mudou(); fecharSugestoes(); });
@@ -253,7 +272,6 @@ if (typeof document !== "undefined") {
       const limpar = e.target.closest("[data-limpar-filtros]");
       if (limpar) {
         est.tipo = est.origem = est.colecao = "";
-        $("tipo").value = "";
         mudou();
         return;
       }
