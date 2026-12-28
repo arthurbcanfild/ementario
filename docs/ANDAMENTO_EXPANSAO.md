@@ -216,3 +216,20 @@ Consultas reais validadas no snapshot final do Fly (`STF` + `TJBA-2023`, 219.836
    - Fixar o novo digest da imagem completa em `ARG IMAGEM_DADOS` do `Dockerfile` em um PR subsequente.
    - **Rollback:** em caso de anomalia, restaurar imediatamente a imagem anterior via digest fixado no `Dockerfile` atual (`sha256:ce3fd1d762bb4533ec7097e4e28443b3371da3a588a61e677a41d695e69f26cf`).
 
+---
+
+## Conclusão e publicação em produção (28/12/2026)
+
+Autorizado expressamente pelo mantenedor (sem nenhuma coleta externa nos tribunais — apenas reindexação das bases já guardadas na release `base`):
+
+- **PR #116 mesclado na `main`** com versão determinística de 12 caracteres hex (`SHA-256` do corpo de `indice.json`) em `indexador/montar.mjs` e opção `sem_coleta` em `.github/workflows/coleta-semanal.yml` / `SO_COPIA` em `coleta/precedentes.sh`.
+- **Reindexação completa das 31 partes (`reindexar.yml`, run `52209061044`):** 11/11 lotes concluídos com sucesso abaixo de 930 MB (maior repositório `jurisprudencia-dados-9` caiu de 889,6 MB para **732 MB**; principal em **~695 MB**), paridade exata de **5.903.911 acórdãos**, e **93 assets (223 MB)** publicados na release `intermediarios`.
+- **Republicação dos 10 repositórios de dados (`jurisprudencia-dados-2`..`-11`):** 10/10 concluídos com sucesso; alinhamento remoto validado em **28/28 partes com 0 divergências** contra a release `intermediarios`.
+- **Consolidação do GitHub Pages principal (`coleta-semanal.yml` com `sem_coleta=true`, run `52215473223`):** `stj` pulado, **31/31 partes**, `leg=1` em 31/31, `legislacao.json` (**80 diplomas**, 3,3 MB, `parcial: false`), `citacoes/` (**511.455 processos citados**, **2.156.279 ligações**, 72 MB, `parcial: false`).
+- **Deploy completo no Fly.io (`deploy-fly.yml`, run `52218080543`):**
+  - Mantida **1 única máquina** (`8ed57d5a755458`) em `iad`, `shared-cpu-1x:256MB`, `started`, check `1/1`.
+  - Release **`v7`**, imagem **7,3 GB** (antes 7,2 GB; apenas +0,1 GB para toda a expansão), digest fixado no `Dockerfile` padrão: `sha256:4d74295914a6b0b349974a916e67c80105b3f9da9a1ae9a287b496ac619bd5c5`.
+  - Validação em `https://projeto-jurisprudencia.fly.dev/` (`deploy/fly/testar.mjs`): `TJSC "guarda compartilhada"` (287), `STJ/STF dano moral` (15.755), `CPP 226` (10.567), `CDC 14` (140.630), `Lei Maria da Penha art. 24-A` (7.687), catálogo 80 diplomas (`parcial=false`), grafo HTTP Range `206` e conferência de UID aprovados.
+- **Licença e ideias futuras:** licença atualizada para **Todos os Direitos Reservados (código disponível)** em nome de **Arthur Bortoluzzi Canfild** (`LICENSE`, `LICENSE-RESUMOS`, `README.md`, `CONTRIBUTING.md`, `site/sobre.html`) e futuras evoluções registradas em `docs/IDEIAS_FUTURAS.md`.
+
+

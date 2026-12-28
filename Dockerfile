@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
-# Snapshot da cobertura publicada, a mesma imagem completa da release 3 do Fly.
+# Snapshot da cobertura publicada, a mesma imagem completa da release 7 do Fly (31/31 partes, 5.903.911 acórdãos, expansão legislativa e citações).
 # A troca deliberada deste digest após uma atualização de jurisprudência é o que atualiza os dados.
-ARG IMAGEM_DADOS=registry.fly.io/projeto-jurisprudencia@sha256:ce3fd1d762bb4533ec7097e4e28443b3371da3a588a61e677a41d695e69f26cf
+ARG IMAGEM_DADOS=registry.fly.io/projeto-jurisprudencia@sha256:4d74295914a6b0b349974a916e67c80105b3f9da9a1ae9a287b496ac619bd5c5
 FROM ${IMAGEM_DADOS} AS dados
 
 FROM node:24-alpine AS paginas
