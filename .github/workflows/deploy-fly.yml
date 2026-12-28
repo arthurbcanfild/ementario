@@ -32,8 +32,9 @@ jobs:
       - name: Deploy completo no Fly.io (Dockerfile.completo)
         if: inputs.modo == 'completo'
         run: |
-          flyctl deploy -a "$APP" --remote-only --ha=false --dockerfile Dockerfile.completo \
-            --build-arg "VERSAO_DADOS=$(date +%s)" --wait-timeout 25m
+          sed 's|dockerfile = "Dockerfile"|dockerfile = "Dockerfile.completo"|' fly.toml > /tmp/fly.completo.toml
+          flyctl deploy -a "$APP" -c /tmp/fly.completo.toml --remote-only --ha=false \
+            --dockerfile Dockerfile.completo --build-arg "VERSAO_DADOS=$(date +%s)" --wait-timeout 25m
       - name: Deploy rápido no Fly.io (Dockerfile padrão)
         if: inputs.modo == 'rapido'
         run: |
@@ -41,9 +42,17 @@ jobs:
       - name: Conferir máquina e registrar digest da imagem publicada
         run: |
           flyctl machine list -a "$APP" | tee -a "$GITHUB_STEP_SUMMARY"
-          rel=$(flyctl releases list -a "$APP" --image --json | jq -r '.[0] | "v\(.Version) | \(.Status) | \(.ImageRef)"')
+          rel=$(flyctl releases -a "$APP" --image --json | jq -r '.[0] | "v\(.Version) | \(.Status) | \(.ImageRef)"')
           echo "Release publicada: $rel" | tee -a "$GITHUB_STEP_SUMMARY"
-          digest=$(flyctl machine list -a "$APP" --json | jq -r '.[0].config.image // empty')
-          echo "Imagem da máquina: $digest" | tee -a "$GITHUB_STEP_SUMMARY"
+          digest=$(flyctl machine list -a "$APP" --json | jq -r '.[0].image_ref.digest // .[0].config.image // empty')
+          echo "Digest da máquina: $digest" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Validar site publicado no Fly.io (Range 206/416, buscas, legislação e citações)
-        run: node deploy/fly/testar.mjs https://projeto-jurisprudencia.fly.dev/
+        run: |
+          node deploy/fly/testar.mjs https://projeto-jurisprudencia.fly.dev/
+          if [ "${{ inputs.modo }}" = "completo" ]; then
+            leg=$(curl -fsS https://projeto-jurisprudencia.fly.dev/dados/STF/indice.json | jq -r '.leg // 0')
+            [ "$leg" = "1" ] || { echo "::error::Índice STF no Fly sem leg=1 (leg=$leg)."; exit 1; }
+            curl -fsS https://projeto-jurisprudencia.fly.dev/dados/legislacao.json | jq -e '.parcial == false and (.partesProcessadas | length) == 31' >/dev/null
+            curl -fsS https://projeto-jurisprudencia.fly.dev/dados/citacoes/meta.json | jq -e '.parcial == false and (.partesProcessadas | length) == 31' >/dev/null
+            echo "Fly.io confirmado com 31/31 partes, leg=1, legislacao.json e citacoes/ completos!" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
