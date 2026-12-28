@@ -99,3 +99,23 @@ Medição executada em corpus sintético realista de **10.000 acórdãos** distr
    - Republicar os repositórios de dados (`jurisprudencia-dados-*`) para que gerem `leg: 1`, `legislacao.json` por parte e `citacoes-extracao.bin`.
    - Na montagem semanal do site principal (`npm run montar`), `indexador/legislacao.mjs` e `indexador/citacoes.mjs` consolidarão automaticamente o catálogo global de legislação (`dados/legislacao.json`) e o índice global de citações (`dados/citacoes/`).
    - Durante a transição gradual entre repositórios antigos e novos, todos os recursos funcionam com degradação graciosa e sem erros.
+
+## Integração com a main e handoff (27/12/2026, horário de Brasília)
+
+### Realizado na revisão ChatGPT
+
+- PR #115 aprovado/adicionado à main em `9bef373b1c0644bec81a45be7247b259b2775ead`: salvar sem balão/rodapé e Minha Pasta simplificada. A comparação editorial nos Temas permaneceu como estava; a expansão por legislação do PR #116 continua sendo uma funcionalidade nova separada.
+- Fly deploy #2559169 iniciado exclusivamente para o commit #115, usando o Dockerfile rápido e a base atual. Não misturar esse deploy com a futura migração de dados.
+- Integração do PR #116 com a main acima: resolução dos conflitos em `filtros.js` e `pecas.js`, preservando ajuda contextual, estilo e ações da pasta. O botão de ordenação por citações aparece apenas quando os tribunais selecionados têm a cobertura necessária; o modo de comparação dos Temas não ganhou uma ordenação sem implementação.
+- Proteções: os índices auxiliares devem corresponder à identificação, número de documentos e **versão** de cada parte da cobertura. No Fly, o sufixo de compactação `-z1` não muda o número de ordem dos documentos. A navegação pelo grafo confere o UID para não abrir um acórdão errado se os offsets ficarem antigos. Busca legislativa em índices antigos é explicitamente aproximada; uma base parcial não é tratada como cobertura completa.
+- A consolidação global foi movida, no workflow semanal, para depois de `mudar.mjs`, quando a cobertura final já aponta as partes remotas corretas. A extração local intermediária não deve ficar no Pages principal. A montagem completa do Fly exige a consistência e integridade dos arquivos de citações caso exista o manifesto.
+- Testes sintéticos não equivalem a validação de 5,9 milhões de acórdãos reais. Não colecione dados novos durante o recesso, nem faça merge/deploy de uma versão que dependa de dados que ainda não existem.
+
+### Pendências para a migração de produção
+
+1. Atualizar esta branch com qualquer commit novo da main, verificar CI e repetir `npm run teste`. Não recriar as funcionalidades nem reverter UX do #115.
+2. Antes do merge, executar um piloto de reindexação dos **acórdãos já coletados** de uma parte pequena (não executar coletores). Medir tamanho dos índices, resumos, `citacoes-extracao.bin`, pico de memória e duração. O benchmark de 10 mil exemplos não prova que a consolidação global, que usa estruturas em memória, cabe no runner de 12 GB para 5,9 M.
+3. Planejar como disponibilizar o resumo legislativo/extratos de cada parte remota de forma versionada **sem estourar os 930 MB dos repositórios Pages**. O workflow `publicar-dados.yml` publica os extratos por parte hoje; se necessário, armazenar os intermediários em artefatos ou GitHub Releases, e adaptar a consolidação, sem publicá-los na imagem final. Confirmar que atualizações parciais não contam como cobertura completa. Confirmar a cobertura final de todas as 31 partes, tamanho, checagem de versão e total de registros. Não baixar fontes externas novas antes de 07/01 sem autorização específica.
+4. O merge de código de indexação na main dispara `Coleta semanal` por push e pode forçar reconstrução do Pages. Portanto, não fazer o merge enquanto o piloto e o plano de armazenamento não estiverem validados. Se precisar separar código de dados, planejar staging e ativação explícita (não habilitar interfaces indisponíveis em produção).
+5. Ao terminar reindexação e publicar índices, seguir `deploy/fly/README.md` para o Dockerfile.completo e fixar o novo digest na imagem rápida. Não criar outra máquina, trocar região, dimensionar VM, nem contratar serviço; continuar em IAD, 256 MB, uma máquina. Revalidar cobertura, busca comum, legislação (CPP 226, CDC 14, Lei Maria da Penha 24-A), citação confirmada com UID e contagem, navegação, pasta, dark mode e mobile. Testar produção contra índice antigo antes de trocar; planejar rollback.
+6. Atualizar este documento depois de cada etapa, registrando commit, resultado de testes/CI, medições e próximos passos; manter PR aberto até os bloqueios estarem solucionados.

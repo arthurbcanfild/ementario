@@ -81,15 +81,22 @@ def baixar_citacoes():
     meta = auxiliar_opcional('citacoes/meta.json')
     if not meta:
         return
-    idx = auxiliar_opcional('citacoes/grafo-idx.json')
-    arqs = [f'citacoes/contagem-{pid}.bin' for pid in (meta.get('partes') or {})
-            if re.fullmatch(r'[A-Za-z0-9_-]+', pid)]
-    if idx and idx.get('blocos'):
-        shards = sorted({int(b[1]) for b in idx['blocos']})
-        arqs.extend(f'citacoes/grafo-{s}.bin' for s in shards)
+    idx = auxiliar('citacoes/grafo-idx.json')
+    if idx.get('versao') != meta.get('versao'):
+        raise ValueError('Versão do grafo de citações não corresponde aos metadados')
+    arqs = {}
+    for pid in meta.get('partes') or {}:
+        if not re.fullmatch(r'[A-Za-z0-9_-]+', pid):
+            raise ValueError('Identificador de parte inválido no grafo')
+        arqs[f'citacoes/contagem-{pid}.bin'] = None
+    for _, shard, offset, n in idx.get('blocos') or []:
+        chave = f'citacoes/grafo-{int(shard)}.bin'
+        arqs[chave] = max(arqs.get(chave, 0), offset + n)
     with ThreadPoolExecutor(max_workers=6) as pool:
-        for _ in pool.map(auxiliar_opcional, arqs):
+        for _ in pool.map(lambda par: obter(RAIZ + par[0], SAIDA / par[0], par[1]), arqs.items()):
             pass
+    if auxiliar('citacoes/meta.json') != meta or auxiliar('citacoes/grafo-idx.json') != idx:
+        raise ValueError('Grafo de citações mudou durante a montagem')
 
 
 def montar():

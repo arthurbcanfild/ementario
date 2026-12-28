@@ -157,6 +157,7 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
     colunas[k] = [off, z.length, v.BYTES_PER_ELEMENT]; off += z.length; partes.push(z);
   }
   fs.writeFileSync(path.join(pasta, "colunas.bin"), Buffer.concat(partes));
+  const versao = Date.now().toString(36);
   // Resumo legislativo compacto por parte (para agregação no catálogo global de legislação)
   const porDiplomaArt = new Map();
   for (const [id, e] of legArtigos) {
@@ -165,7 +166,7 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
     porDiplomaArt.get(dip).push([id, e]);
   }
   const legResumo = {
-    tribunal,
+    tribunal, versao,
     n: N,
     diplomas: [...legDiplomas.entries()]
       .sort((a, b) => b[1].n - a[1].n)
@@ -190,13 +191,12 @@ function montar(db, tribunal, destino, maximo = 0, semSegredo = false) {
   const parteId = path.basename(destino);
   fs.writeFileSync(path.join(pasta, "citacoes-extracao.bin"), deflateRawSync(JSON.stringify({
     tribunal,
-    parte: parteId,
+    parte: parteId, versao,
     n: N,
     alvos: Object.fromEntries(citAlvos),
     arestas: citArestas,
   }), { level: 9 }));
   const datas = db.prepare(`SELECT min(${DATA}) de, max(${DATA}) ate FROM acordaos ${ONDE}`).get(tribunal);
-  const versao = Date.now().toString(36);
   fs.writeFileSync(path.join(pasta, "indice.json"), JSON.stringify({ tribunal, versao, leg: 1, n: N, media: soma / N, docsBloco: DOCS_BLOCO, listas, colunas, termos: blocosDic, textos: blocosTxt }));
   fs.rmSync(destino, { recursive: true, force: true });
   fs.renameSync(pasta, destino);

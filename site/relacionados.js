@@ -30,8 +30,8 @@ export function htmlReferenciasCitadas(dispositivos, sumulasTemas, precedentesRe
   if (precedentesResolvidos.length) {
     blocos.push(`<div class="jur-rel-grupo"><h4>Precedentes citados na ementa</h4><ul class="jur-rel-lista">${precedentesResolvidos.map((p) => {
       if (p.confirmado) {
-        const [parte, d, , trib, proc, julgado] = p.alvo;
-        return `<li><div><b>${esc(p.rotulo)}</b><small>${esc(trib)} · ${esc(processoBr(proc))}${julgado ? ` · ${dataBr(julgado)}` : ""} · Ligação confirmada na base</small></div><button type="button" class="botao leve" data-abrir-rel="${esc(parte)}:${d}">Abrir no leitor</button></li>`;
+        const [parte, d, uid, trib, proc, julgado] = p.alvo;
+        return `<li><div><b>${esc(p.rotulo)}</b><small>${esc(trib)} · ${esc(processoBr(proc))}${julgado ? ` · ${dataBr(julgado)}` : ""} · Ligação confirmada na base</small></div><button type="button" class="botao leve" data-abrir-rel="${esc(parte)}:${d}" data-uid-rel="${esc(uid)}">Abrir no leitor</button></li>`;
       }
       return `<li><div><b>${esc(p.rotulo)}</b><small>Busca aproximada pelo número (ligação não confirmada no grafo)</small></div><a class="botao texto" href="./?q=${encodeURIComponent(p.numero)}">Buscar número</a></li>`;
     }).join("")}</ul></div>`);
@@ -45,16 +45,16 @@ export function htmlCitacoesRecebidas(rec) {
     return '<p class="nota">Os dados de citações internas ainda não foram processados para este tribunal.</p>';
   }
   if (!rec.n) {
-    return '<p class="nota">Nenhuma decisão desta base menciona este julgado ou processo até o momento.</p>';
+    return `<p class="nota">Nenhuma decisão ${rec.parcial ? "da parte processada da base" : "desta base"} menciona este julgado ou processo até o momento.</p>`;
   }
   const avisoEscopo = rec.escopo === "processo"
     ? `Este processo possui ${num(rec.decisoes)} acórdãos na base. As ${num(rec.n)} ${rec.n === 1 ? "referência encontrada diz respeito" : "referências encontradas dizem respeito"} ao processo, e não necessariamente a esta decisão específica.`
     : `Citado em ${num(rec.n)} ${rec.n === 1 ? "decisão" : "decisões"} desta base.`;
-  const lista = (rec.citantes ?? []).map(([parte, d, , trib, proc, julgado, resultado]) => {
+  const lista = (rec.citantes ?? []).map(([parte, d, uid, trib, proc, julgado, resultado]) => {
     const resNome = RESULTADOS[resultado]?.nome ?? "";
-    return `<li><div><b>${esc(trib)} · ${esc(processoBr(proc))}</b><small>${[julgado && dataBr(julgado), resNome].filter(Boolean).join(" · ")}</small></div><button type="button" class="botao leve" data-abrir-rel="${esc(parte)}:${d}">Abrir no leitor</button></li>`;
+    return `<li><div><b>${esc(trib)} · ${esc(processoBr(proc))}</b><small>${[julgado && dataBr(julgado), resNome].filter(Boolean).join(" · ")}</small></div><button type="button" class="botao leve" data-abrir-rel="${esc(parte)}:${d}" data-uid-rel="${esc(uid)}">Abrir no leitor</button></li>`;
   }).join("");
-  return `<p class="nota">${esc(avisoEscopo)}${rec.citantes?.length < rec.n ? ` Mostrando as ${rec.citantes.length} mais recentes.` : ""}</p>
+  return `<p class="nota">${esc(avisoEscopo)}${rec.parcial ? " A contagem cobre apenas as partes já processadas." : ""}${rec.citantes?.length < rec.n ? ` Mostrando as ${rec.citantes.length} mais recentes.` : ""}</p>
     <details class="ajuda-contextual"><summary aria-label="Sobre a contagem de citações">? Sobre esta contagem</summary><p class="nota">A quantidade de citações reflete apenas as menções identificadas nas ementas desta base e não indica força vinculante, vigência ou superação do entendimento.</p></details>
     ${lista ? `<ul class="jur-rel-lista">${lista}</ul>` : ""}`;
 }

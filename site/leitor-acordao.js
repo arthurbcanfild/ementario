@@ -2,7 +2,7 @@ import { itemAcordao, atosDoAcordao, recado, $ } from "./pecas.js";
 import { htmlSecaoRelacionadaVazia, carregarJurisprudenciaRelacionada } from "./relacionados.js";
 
 // O painel usa os mesmos documentos e ações da lista; carrega jurisprudência relacionada sob demanda.
-export function ligarLeitor(documentos, marcasDe, { buscador = null, tribunais = () => [], compararDe = () => "" } = {}) {
+export function ligarLeitor(documentos, marcasDe, { buscador = null, tribunais = () => [], compararDe = () => "", aoComparar = () => {} } = {}) {
   const janela = $("leitorAcordao"), corpo = $("corpoLeitor"), anterior = $("anteriorLeitor"), proximo = $("proximoLeitor");
   let indice = -1, origem = null, pilha = [], docExtra = null, recAtuais = [], cargaVez = 0;
 
@@ -92,7 +92,8 @@ export function ligarLeitor(documentos, marcasDe, { buscador = null, tribunais =
       const [parte, dStr] = btnRel.dataset.abrirRel.split(":");
       btnRel.disabled = true;
       try {
-        const novo = await buscador.abrirDecisao(parte, Number(dStr));
+        const novo = await buscador.abrirDecisao(parte, Number(dStr), btnRel.dataset.uidRel);
+        if (!btnRel.isConnected || !janela.open) return;
         if (novo) abrirRelacionado(novo);
         else recado("Não foi possível abrir esta decisão.");
       } catch {
@@ -102,6 +103,8 @@ export function ligarLeitor(documentos, marcasDe, { buscador = null, tribunais =
       }
       return;
     }
+    const bComparar = e.target.closest("[data-comparar]");
+    if (bComparar) { aoComparar(docAtual()); return; }
     const b = e.target.closest("button[data-a]");
     if (b) atosDoAcordao(b, (i) => (i === "extra" ? docExtra : documentos()[i]), (d) => (docExtra ? [] : marcasDe(d)));
   });

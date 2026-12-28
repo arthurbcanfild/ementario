@@ -104,13 +104,13 @@ export async function consolidarLegislacao(pasta = "dados/publicar") {
       if (p.onde) {
         try {
           const r = await fetch(`${p.onde}${id}/legislacao.json`, { cache: "no-store" });
-          if (r.ok) partesDados.push(await r.json());
+          if (r.ok) { const x = await r.json(); if (x.versao === p.versao && x.n === p.n && x.tribunal === t.sigla) partesDados.push(x); }
         } catch {
           // Parte remota ainda sem legislacao.json: segue sem falhar durante a migração
         }
       } else {
         const arq = path.join(pasta, id, "legislacao.json");
-        if (fs.existsSync(arq)) partesDados.push(JSON.parse(fs.readFileSync(arq, "utf8")));
+        if (fs.existsSync(arq)) { const x = JSON.parse(fs.readFileSync(arq, "utf8")); if (x.versao === p.versao && x.n === p.n && x.tribunal === t.sigla) partesDados.push(x); }
       }
     }
   }

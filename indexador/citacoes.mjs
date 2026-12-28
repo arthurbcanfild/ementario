@@ -151,8 +151,7 @@ export async function consolidarCitacoes(pasta = "dados/publicar") {
         }
         if (raw) {
           const ext = JSON.parse(inflateRawSync(raw).toString("utf8"));
-          ext.versao = p.versao ?? "";
-          extracoes.push(ext);
+          if (ext.parte === id && ext.tribunal === t.sigla && ext.n === p.n && ext.versao === p.versao) extracoes.push(ext);
         }
       } catch {
         // Parte ainda não gerou citacoes-extracao.bin: fica fora de tribunaisProcessados

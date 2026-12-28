@@ -30,6 +30,7 @@ const leitor = ligarLeitor(() => mostrados, d => destaques(d.ementa, atual.consu
   buscador,
   tribunais: () => (cobertura ? ondeBuscar() : []),
   compararDe: (d) => comparacao.botao(d),
+  aoComparar: (d) => comparacao.alternar(d),
 });
 const atualizarGuia = ligarGuia(irPara);
 const temBuscaAtiva = (e = estado) => Boolean(e.q || e.filtros.legislacao?.length);
@@ -89,7 +90,7 @@ async function pesquisar(gravar = true) {
     if (r.total && gravar && estado.q) lembrar(estado.q);
     $("cortes").innerHTML = botoesCorte(r.facetas.tribunal, estado.filtros.tribunal?.[0]); $("cortes").hidden = !$("cortes").innerHTML;
     if (r.total > 1 || (r.total && filtrou)) desenharPlacar(r);
-    $("ordem").innerHTML = botoesOrdem(estado.ordem); $("ordem").hidden = r.total < 2;
+    $("ordem").innerHTML = botoesOrdem(estado.ordem === "citacoes" && !r.citacoesDisponiveis ? "relevancia" : estado.ordem, { citacoes: r.citacoesDisponiveis }); $("ordem").hidden = r.total < 2;
     if (r.total) await maisResultados(n); if (n === vez) fixado(); // a lista vem antes da súmula, que é um arquivo à parte
     if (n !== vez) return;
     $("ia").hidden = !r.total;
@@ -112,6 +113,9 @@ function desenharAvisos(r, novos = 0) {
   else if (!r.total && Object.keys(estado.filtros).length) p.push("Nenhum acórdão com esses filtros. Retire algum filtro.");
   else if (!r.total && numero) p.push(x?.sigla === "" ? "Este número é de um tribunal que ainda não está na base." : `Nenhum acórdão com este número${x?.sigla ? ` no ${esc(x.sigla)}` : ""}. A base tem só acórdãos, de ${ts.map((t) => t.de).sort()[0].slice(0, 4)} em diante: sentença e decisão de um juiz só não aparecem.`);
   else if (!r.total) p.push("Nenhum acórdão encontrado. Tente menos palavras ou outra forma de dizer o mesmo assunto.");
+  if (r.legislacaoAproximada) p.push("Parte dos índices ainda não foi reprocessada; as referências legislativas nesses resultados são aproximadas.");
+  if (estado.ordem === "citacoes" && !r.citacoesDisponiveis) p.push("A ordenação por citações ainda não está disponível para todos os tribunais selecionados. Exibindo por relevância.");
+  else if (estado.ordem === "citacoes" && r.citacoesParciais) p.push("A contagem considera apenas as partes da base já processadas.");
   if (r.semTermo.length && !numero) p.push(`${r.total ? "A pesquisa seguiu sem" : "Não está na base:"} ${r.semTermo.map((x) => `<b>${esc(x)}</b>`).join(", ")}${r.total ? `, que não ${r.semTermo.length > 1 ? "estão" : "está"} na base` : ""}.`);
   if (novos) p.push(novos === 1 ? "1 acórdão novo neste assunto. Ele vem primeiro." : `${num(novos)} acórdãos novos neste assunto. Eles vêm primeiro.`);
   if (r.ampliada && r.total) p.push("Nenhum acórdão tinha todas as palavras. Estes têm a maior parte delas.");

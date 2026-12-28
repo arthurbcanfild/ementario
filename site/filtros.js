@@ -6,6 +6,8 @@ import { combinarFiltro } from "./camaras.js";
 import { formatarLegislacao, sugerirLegislacao, interpretarConsultaLegislacao } from "./nucleo/legislacao.js";
 
 export const CAMPOS = { resultado: "Resultado do recurso", materia: "Matéria", orgao: "Órgão julgador", relator: "Relator", classe: "Classe" };
+const ajuda = (nome, texto) => `<button type="button" class="ajuda-icone" data-ajuda="${esc(texto)}" aria-label="Ajuda: ${esc(nome)}">?</button>`;
+const AJUDA = { resultado: "Resultado do recurso, não necessariamente quem venceu a causa.", materia: "Área ou assunto classificado pelo tribunal.", orgao: "Câmara, turma ou outro colegiado que julgou o processo.", relator: "Magistrado responsável pela relatoria do julgamento.", classe: "Tipo de processo ou recurso." };
 export const nomeDe = (campo, v) => campo === "resultado" ? RESULTADOS[v]?.nome ?? v : campo === "legislacao" ? formatarLegislacao(v, { curto: true }) : v;
 
 function htmlFiltroLegislacao(estado, facetas, catalogoLeg) {
@@ -27,7 +29,7 @@ function htmlFiltroLegislacao(estado, facetas, catalogoLeg) {
       <div class="leg-sugestoes" data-leg-sugestoes hidden></div>
     </div>
     <ul data-leg-lista>${itensAtivos}${sugestoesIniciais}</ul>
-    <p class="nota">O filtro legislativo é exato: só entram decisões que citam o dispositivo escolhido.</p>
+    <p class="nota">A precisão depende da versão do índice. Nas bases antigas, a busca usa uma aproximação textual.</p>
   </details></div>`;
 }
 
@@ -37,7 +39,7 @@ export function htmlFiltros(estado, facetas, tribunais, catalogoLeg = null) {
     const cont = { ...Object.fromEntries((f[k] ?? []).map(x => [x, 0])), ...facetas[k] };
     const itens = Object.entries(cont).sort((a, b) => b[1] - a[1]);
     const busca = itens.length > 6 ? `<input type="search" class="campo filtro-busca" data-filtro-busca="${k}" placeholder="Filtrar ${esc(CAMPOS[k].toLowerCase())}…" aria-label="Filtrar ${esc(CAMPOS[k].toLowerCase())}">` : "";
-    return `<div class="filtro"><details ${abre(!!f[k]?.length)}><summary>${CAMPOS[k]}</summary>${itens.length ? `${busca}<ul>${itens.map(([v, n]) => `<li data-rotulo="${esc(nomeDe(k, v))}"><label><input type="checkbox" name="${k}" value="${esc(v)}" ${f[k]?.includes(v) ? "checked" : ""}><span>${esc(nomeDe(k, v))}</span><small>${num(n)}</small></label></li>`).join("")}</ul><p class="nota filtro-vazio" hidden>Nenhuma opção corresponde ao filtro.</p>` : '<p class="nota">Sem opções para esta pesquisa.</p>'}</details></div>`;
+    return `<div class="filtro"><details ${abre(!!f[k]?.length)}><summary>${CAMPOS[k]} ${ajuda(CAMPOS[k], AJUDA[k])}</summary>${itens.length ? `${busca}<ul>${itens.map(([v, n]) => `<li data-rotulo="${esc(nomeDe(k, v))}"><label><input type="checkbox" name="${k}" value="${esc(v)}" ${f[k]?.includes(v) ? "checked" : ""}><span>${esc(nomeDe(k, v))}</span><small>${num(n)}</small></label></li>`).join("")}</ul><p class="nota filtro-vazio" hidden>Nenhuma opção corresponde ao filtro.</p>` : '<p class="nota">Sem opções para esta pesquisa.</p>'}</details></div>`;
   };
   return `<div class="filtro"><details><summary>Tribunais <span class="escopo-resumo">${esc(nomeDaEscolha(tribunais, estado.t))}</span></summary>
     <div class="escopo-filtros" data-escopo role="group" aria-label="Tribunais pesquisados">${listaTribunais(tribunais, estado.t)}</div>

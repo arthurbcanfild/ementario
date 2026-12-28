@@ -156,3 +156,24 @@ test("compatibilidade sem pasta citacoes/: busca e leitor degradam graciosamente
   const rec = await bSem.citacoesRecebidas(docs[0]);
   assert.equal(rec.processado, false);
 });
+
+test("grafo não confunde versões e navegação exige o UID quando informado", async () => {
+  const base = fonteLocal(saida);
+  const anterior = new Buscador({
+    ...base,
+    json: async (arq, ...args) => {
+      const j = await base.json(arq, ...args);
+      if (arq === "citacoes/meta.json") {
+        const partes = { ...j.partes }, id = Object.keys(partes)[0];
+        partes[id] = { ...partes[id], versao: "indice-antigo" };
+        return { ...j, partes };
+      }
+      return j;
+    },
+  });
+  assert.equal(await anterior.metaCitacoes(), null);
+  const grafo = await buscador.grafoCitacoes("STJ:RESP:1900100");
+  const [parte, d, uid] = grafo.alvos[0];
+  assert.equal((await buscador.abrirDecisao(parte,d,uid)).uid, uid);
+  assert.equal(await buscador.abrirDecisao(parte,d,"uid-diferente"), null);
+});

@@ -287,7 +287,21 @@ export class Buscador {
 
   // Metadados globais de citações (carregados sob demanda; retorna null se a base ainda não foi processada).
   metaCitacoes() {
-    return this._metaCit ??= this.fonte.json("citacoes/meta.json", true).catch(() => null);
+    return this._metaCit ??= (async () => {
+      const [cob, meta] = await Promise.all([this.cobertura(), this.fonte.json("citacoes/meta.json", true)]);
+      if (!meta?.partes) return null;
+      // Os offsets do grafo e das contagens pertencem a uma versão exata de cada parte.
+      // O Fly só compacta listas: o sufixo -z1 não muda a posição dos documentos.
+      const normalVersao = v => String(v ?? "").replace(/-z1$/, "");
+      const partes = new Map(cob.tribunais.flatMap(t => (t.partes ?? [t]).map(p => [p.id ?? t.sigla, p])));
+      for (const [id, m] of Object.entries(meta.partes)) {
+        const p = partes.get(id);
+        if (!p || !m.versao || normalVersao(p.versao) !== normalVersao(m.versao) || p.n !== m.n) return null;
+      }
+      // Um tribunal com só uma de suas partes migrada não tem cobertura integral.
+      const tribunaisProcessados = cob.tribunais.filter(t => (t.partes ?? [t]).every(p => meta.partes[p.id ?? t.sigla])).map(t => t.sigla);
+      return { ...meta, tribunaisProcessados, parcial: Object.keys(meta.partes).length < partes.size };
+    })().catch(() => null);
   }
   // Coluna comprimida de contagens de citações de uma parte: { contagens: Uint32Array, decisoes: Uint8Array } ou null.
   async contagemParte(parteId) {
@@ -331,25 +345,26 @@ export class Buscador {
     const tribunal = typeof doc === "string" ? "" : doc?.tribunal ?? "";
     const processado = Boolean(meta && (!tribunal || meta.tribunaisProcessados?.includes(tribunal)));
     if (!processado) return { processado: false, processoId, n: null, escopo: null, decisoes: 0, alvos: [], citantes: [] };
-    if (!processoId) return { processado: true, processoId: null, n: 0, escopo: null, decisoes: 0, alvos: [], citantes: [] };
+    if (!processoId) return { processado: false, processoId: null, n: null, escopo: null, decisoes: 0, alvos: [], citantes: [] };
     const entry = await this.grafoCitacoes(processoId);
-    if (!entry) return { processado: true, processoId, n: 0, escopo: "acordao", decisoes: 1, alvos: [], citantes: [] };
-    return { processado: true, processoId, ...entry };
+    if (!entry) return { processado: true, parcial: meta.parcial, processoId, n: 0, escopo: "acordao", decisoes: 1, alvos: [], citantes: [] };
+    return { processado: true, parcial: meta.parcial, processoId, ...entry };
   }
   // Abre diretamente um acórdão conhecido por (parteId, d) sem precisar fazer uma busca textual.
-  async abrirDecisao(parteId, d) {
+  async abrirDecisao(parteId, d, uidEsperado = "") {
     await this.cobertura();
     const t = this.partesPorId.get(parteId);
     if (!t) return null;
     await t.abrir();
     if (d < 0 || d >= t.n) return null;
     const doc = await t.texto(d);
+    if (uidEsperado && uidEsperado !== doc.uid) return null;
     const meta = await this.metaCitacoes();
     if (meta?.tribunaisProcessados?.includes(t.sigla)) {
       const col = await this.contagemParte(t.id);
       if (col) {
         doc.citacoes = {
-          processado: true,
+          processado: true, parcial: meta.parcial,
           n: col.contagens[d] ?? 0,
           escopo: (col.decisoes[d] ?? 1) > 1 ? "processo" : "acordao",
           decisoes: col.decisoes[d] ?? 1,
@@ -362,6 +377,7 @@ export class Buscador {
   // filtros: {tribunal:[], materia:[], resultado:[], orgao:[], relator:[], classe:[], legislacao:[], de:"AAAA-MM-DD", ate}
   async buscar(consulta, { tribunais = [], filtros = {}, sinonimos = true, ordem = "relevancia" } = {}) {
     const qBruta = interpretar(consulta, sinonimos), ts = await this.abrir(tribunais, true);
+    const metaPendente = this.metaCitacoes();
     const filtrosLeg = [...new Set((filtros.legislacao ?? []).map((x) => String(x).toUpperCase().trim()).filter(Boolean))];
     // Referências legislativas explícitas na consulta (ex.: "CPP 226", "Dano moral + CDC 14"):
     // quando a consulta traz referência legislativa reconhecida, usa o índice legislativo preciso + texto restante.
@@ -435,8 +451,9 @@ export class Buscador {
       if (r.hits.length >= (ng > 2 ? 3 : 1) || (!ng && !soLegislacao) || r.barrados) break;
     }
     const contPorParte = new Map();
-    const metaCit = ordem === "citacoes" ? await this.metaCitacoes() : null;
-    if (ordem === "citacoes" && metaCit) {
+    const metaCit = await metaPendente;
+    const citacoesDisponiveis = !!metaCit && ts.length > 0 && ts.every(t => metaCit.tribunaisProcessados.includes(t.sigla));
+    if (ordem === "citacoes" && citacoesDisponiveis) {
       await Promise.all(ts.map(async (t) => { const c = await this.contagemParte(t.id); if (c) contPorParte.set(t.id, c); }));
       r.hits.sort((a, b) => {
         const ca = contPorParte.get(a.t.id)?.contagens[a.d] ?? -1;
@@ -457,9 +474,9 @@ export class Buscador {
       if (!col) return { processado: false };
       const n = col.contagens[d] ?? 0;
       const decisoes = col.decisoes[d] ?? 1;
-      return { processado: true, n, escopo: decisoes > 1 ? "processo" : "acordao", decisoes };
+      return { processado: true, parcial: m.parcial, n, escopo: decisoes > 1 ? "processo" : "acordao", decisoes };
     };
-    return { consulta: q, semTermo, total: r.hits.length, placar: r.placar, anos: r.anos, todosAnos: r.todosAnos, facetas: r.facetas, ampliada: r.ampliada,
+    return { consulta: q, semTermo, citacoesDisponiveis, citacoesParciais: !!metaCit?.parcial, legislacaoAproximada: !!legObrigatorias.length && ts.some(t => !t.temLeg), total: r.hits.length, placar: r.placar, anos: r.anos, todosAnos: r.todosAnos, facetas: r.facetas, ampliada: r.ampliada,
       // assunto acompanhado: as marcas do que há desde aquele dia, e o que não estava na lista antiga sobe para o começo
       marcas: (desde) => r.hits.map(marcaDe).filter((m) => m.slice(0, 3) >= desde),
       novosNaFrente: (desde, antigas) => {

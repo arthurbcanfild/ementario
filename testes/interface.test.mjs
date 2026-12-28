@@ -299,7 +299,8 @@ test("acompanhar assunto: só conta o que entrou depois, soma o que não foi vis
 });
 
 test("ordem da lista à mão: três botões, um marcado", async () => {
-  const { botoesOrdem } = await import("../site/pecas.js"), h = botoesOrdem("recentes");
+  const { botoesOrdem } = await import("../site/pecas.js"), h = botoesOrdem("recentes", { citacoes: true });
+  assert.doesNotMatch(botoesOrdem("recentes"), /Mais citados/);
   assert.deepEqual([...h.matchAll(/data-ordem="(\w+)" aria-pressed="(\w+)">([^<]+)/g)].map((m) => m.slice(1)), [["relevancia", "false", "Principais"], ["recentes", "true", "Mais recentes"], ["citacoes", "false", "Mais citados"]]);
 });
 
