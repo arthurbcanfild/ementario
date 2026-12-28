@@ -51,9 +51,13 @@
   <div class="capa"><div class="largura abertura">
     <h1>Pesquisa de<br> <em>jurisprudência</em></h1>
     <form id="busca" role="search" action="./">
+      <div id="escopoLegislativo" class="escopo-legislativo" hidden>
+        <span class="escopo-legislativo-rotulo" id="rotuloEscopoLeg">Legislação selecionada</span>
+        <div class="ativos" id="artigosAtivos" role="group" aria-labelledby="rotuloEscopoLeg"></div>
+      </div>
       <div class="caixa">
         <svg class="lupa" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-        <input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Assunto, lei, artigo ou número do processo" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" placeholder="Assunto, lei ou processo"><button aria-label="Buscar"><span>Buscar</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.200"/></svg></button><div id="sugestoes" class="sugestoes" role="listbox" aria-label="Sugestões" hidden></div></div>
+        <input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Assunto, lei, artigo ou número do processo" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" placeholder="Assunto, lei ou processo"><button id="enviarBusca" aria-label="Buscar"><span>Buscar</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.200"/></svg></button><div id="sugestoes" class="sugestoes" role="listbox" aria-label="Sugestões" hidden></div></div>
       <div class="opcoes-busca">
         <details class="escolha" id="onde" hidden><summary>
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5H2Zm3 3v6m4.7-6v6m4.6-6v6m4.7-6v6M3 20h18"/></svg>

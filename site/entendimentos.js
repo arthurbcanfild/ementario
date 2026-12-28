@@ -1,7 +1,6 @@
 // Temas prontos, por área e por legislação. O estado fica no endereço, para o "voltar" do navegador não perder nada.
 import { fonteWeb } from "./fonte_web.js";
-import { Buscador, destaques } from "./nucleo/busca.js";
-import { $, areaComTemas, itemAcordao, atosDoAcordao } from "./pecas.js";
+import { $, areaComTemas } from "./pecas.js";
 import { filtrarTemas, difere } from "./sugestoes.js";
 import { emOrdem } from "./comparar.js";
 import { lerEstado, guardarEstado } from "./guardados.js";
@@ -24,7 +23,7 @@ const est = {
   ordem: ["recentes", "citacoes"].includes(p.get("ordem")) ? p.get("ordem") : "relevancia",
 };
 const fonte = fonteWeb(CONFIG.dados);
-let temas = [], catalogoLeg = null, falhouLeg = false, buscadorLeg = null, docsLeg = [], consultaLegVez = 0;
+let temas = [], catalogoLeg = null, falhouLeg = false;
 
 function gravar() {
   const u = new URLSearchParams(), q = est.texto.trim();
@@ -63,53 +62,14 @@ async function garantirCatalogoLeg() {
   return catalogoLeg;
 }
 
-async function carregarDecisoesArtigo(ref) {
-  const vez = ++consultaLegVez;
-  const box = $("legDecisoes");
-  if (!box) return;
-  box.innerHTML = '<p class="nota">Carregando decisões da base…</p>';
-  try {
-    buscadorLeg ??= new Buscador(fonte);
-    const filtros = { legislacao: [ref] };
-    if (est.de) filtros.de = est.de;
-    if (est.ate) filtros.ate = est.ate;
-    const siglas = (await buscadorLeg.cobertura()).tribunais.map(t => t.sigla);
-    if (vez !== consultaLegVez || !box.isConnected) return;
-    $("legPesquisaCompleta").href = enderecoArtigo(ref, est, siglas);
-    if (est.de && est.ate && est.de > est.ate) {
-      box.textContent = "A data inicial deve ser anterior ou igual à final.";
-      return;
-    }
-    const tribunais = est.tribunal ? [est.tribunal] : siglas;
-    const r = await buscadorLeg.buscar("", { tribunais, filtros, ordem: est.ordem });
-    if (vez !== consultaLegVez || !box.isConnected) return;
-    if (!r.total) {
-      docsLeg = [];
-      box.innerHTML = '<p class="nota">Nenhuma decisão encontrada para este recorte nos tribunais selecionados.</p>';
-      return;
-    }
-    const pagina = await r.pagina(0, 10);
-    if (vez !== consultaLegVez || !box.isConnected) return;
-    docsLeg = pagina;
-    const aviso = r.legislacaoAproximada ? '<p class="nota">Parte dos resultados usa uma busca aproximada por texto.</p>' : "";
-    box.innerHTML = aviso + `<p class="nota">${num(r.total)} ${r.total === 1 ? "decisão encontrada" : "decisões encontradas"}${r.total > docsLeg.length ? ` (mostrando as primeiras ${docsLeg.length})` : ""}.</p>` +
-      `<ol class="lista" id="listaLeg">${docsLeg.map((d, i) => itemAcordao(d, destaques(d.ementa, r.consulta), i, { consulta: r.consulta, filtrosLeg: filtros })).join("")}</ol>`;
-    $("listaLeg")?.addEventListener("click", (e) => {
-      const b = e.target.closest("button[data-a]");
-      if (b) atosDoAcordao(b, (i) => docsLeg[i], d => destaques(d.ementa, r.consulta));
-    });
-  } catch {
-    if (vez === consultaLegVez && box.isConnected) {
-      box.innerHTML = `<p class="nota">Não foi possível carregar a lista agora. <a href="./?leg=${encodeURIComponent(ref)}">Abrir na pesquisa completa</a></p>`;
-    }
-  }
-}
-
 async function desenharLegislacao() {
   $("preferencias").hidden = true;
-  $("tituloTemas").innerHTML = "Jurisprudência por <em>legislação</em>";
-  $("f").placeholder = "Buscar diploma ou artigo (ex.: CPP 226, CDC 14, Maria da Penha)";
-  $("f").setAttribute("aria-label", "Procurar diploma ou artigo");
+  $("tituloTemas").innerHTML = "Catálogo de <em>leis</em>";
+  $("descricaoCatalogoLeg").hidden = Boolean(est.ref);
+  $("quantos").hidden = Boolean(est.ref);
+  $("filtro").hidden = Boolean(est.ref);
+  $("f").placeholder = "Filtrar leis e artigos (ex.: CPP 226)";
+  $("f").setAttribute("aria-label", "Filtrar o catálogo de leis e artigos");
   if (!catalogoLeg && !falhouLeg) {
     $("temas").innerHTML = '<p class="carregando">Carregando catálogo legislativo…</p>';
     await garantirCatalogoLeg();
@@ -117,8 +77,9 @@ async function desenharLegislacao() {
   }
   if (!catalogoLeg?.diplomas?.length) {
     $("todasAreas").hidden = true;
+    $("quantos").hidden = false;
     $("quantos").textContent = "Catálogo legislativo ainda não publicado nesta base.";
-    $("temas").innerHTML = '<p class="nota">Você já pode pesquisar por artigos diretamente na <a href="./">Pesquisa</a> (ex.: <code>CPP 226</code>, <code>CDC 14</code> ou <code>art. 33, § 4º, da Lei 11.343/06</code>).</p>';
+    $("temas").innerHTML = '<p class="nota">Você já pode <a href="./#lei">buscar por lei e artigo</a> na Pesquisa (ex.: <code>CPP 226</code>, <code>CDC 14</code> ou <code>art. 33, § 4º, da Lei 11.343/06</code>).</p>';
     $("naBase").replaceChildren();
     gravar();
     return;
@@ -131,15 +92,15 @@ async function desenharLegislacao() {
     const art = dip?.artigos?.find((a) => a.id === est.ref) ?? { id: est.ref, n: null, tribunais: {}, anos: {}, co: [] };
     $("todasAreas").hidden = false;
     $("todasAreas").textContent = "← Voltar ao catálogo";
-    $("quantos").textContent = dip ? `${dip.nome}` : est.ref;
     $("temas").innerHTML = avisoParcial + htmlDetalheArtigo(art, dip, est);
     $("naBase").replaceChildren();
     gravar();
-    $("legTribunal")?.addEventListener("change", () => { est.tribunal = $("legTribunal").value; gravar(); carregarDecisoesArtigo(est.ref); });
-    $("legDe")?.addEventListener("change", () => { est.de = $("legDe").value; gravar(); carregarDecisoesArtigo(est.ref); });
-    $("legAte")?.addEventListener("change", () => { est.ate = $("legAte").value; gravar(); carregarDecisoesArtigo(est.ref); });
-    $("legOrdem")?.addEventListener("change", () => { est.ordem = $("legOrdem").value; gravar(); carregarDecisoesArtigo(est.ref); });
-    carregarDecisoesArtigo(est.ref);
+    // Só carrega os metadados de cobertura para manter o escopo do catálogo.
+    // As consultas aos acórdãos acontecem exclusivamente na página Pesquisa.
+    fonte.json("cobertura.json").then(c => {
+      const link = $("legPesquisaCompleta");
+      if (link) link.href = enderecoArtigo(art.id, est, c.tribunais.map(t => t.sigla));
+    }).catch(() => {});
     return;
   }
 
@@ -149,7 +110,7 @@ async function desenharLegislacao() {
   $("todasAreas").textContent = "Limpar filtro";
   $("quantos").textContent = `${num(filtrados.length)} ${filtrados.length === 1 ? "diploma" : "diplomas"} · ${num(totalArts)} artigos catalogados`;
   $("temas").innerHTML = avisoParcial + htmlListaDiplomas(filtrados, { aberto: est.diploma, filtro: est.texto.trim() });
-  $("naBase").innerHTML = est.texto.trim() ? `<p class="procurar"><a class="botao" href="./?q=${encodeURIComponent(est.texto.trim())}">Pesquisar “${esc(est.texto.trim())}” em todos os acórdãos</a></p>` : "";
+  $("naBase").replaceChildren();
   gravar();
   restaurarCatalogo();
 }
@@ -183,6 +144,9 @@ function desenhar() {
   atualizarModoBotoes();
   if (est.modo === "legislacao") { desenharLegislacao(); return; }
   $("preferencias").hidden = false;
+  $("filtro").hidden = false;
+  $("descricaoCatalogoLeg").hidden = true;
+  $("quantos").hidden = false;
   $("tituloTemas").innerHTML = "Temas por <em>área</em>";
   $("f").placeholder = "Buscar em todos os temas";
   $("f").setAttribute("aria-label", "Procurar um tema");

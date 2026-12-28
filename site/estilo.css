@@ -1151,9 +1151,18 @@ mark.marca-pessoal { border-bottom:2px solid currentColor; }
 .leg-detalhe { display: grid; gap: var(--espaco-4); }
 .leg-detalhe-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--espaco-3); flex-wrap: wrap; border-bottom: 1px solid var(--linha); padding-bottom: var(--espaco-3); }
 .leg-detalhe-topo h2 { margin: 0 0 var(--espaco-1); }
-.leg-controles { display: flex; flex-wrap: wrap; gap: var(--espaco-3); align-items: end; }
-.leg-controles label { display: grid; gap: var(--espaco-1); font-size: .95rem; font-weight: 600; color: var(--suave); }
-.leg-controles select, .leg-controles input { min-height: var(--altura-controle); padding: var(--espaco-1) var(--espaco-2); border: 1px solid var(--linha); border-radius: var(--raio-controle); background: var(--campo); color: var(--tinta); font-weight: 400; }
+/* Contagens (não filtros): a busca por acórdãos fica na página Pesquisa. */
+.descricao-catalogo-leg { color: var(--suave); margin: 0 0 1rem; max-width: 48ch; }
+.leg-distribuicao ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .4rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+.leg-distribuicao li { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; padding: .6rem 0; border-bottom: 1px solid var(--linha); }
+.leg-distribuicao strong { font-variant-numeric: tabular-nums; color: var(--caneta); }
+.leg-detalhe-topo > .botao { white-space: normal; text-align: center; }
+.escopo-legislativo { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .75rem; margin-bottom: .55rem; }
+.escopo-legislativo-rotulo { font-size: .9rem; font-weight: 600; color: var(--suave); }
+.escopo-legislativo .ativos { margin: 0; min-width: 0; }
+.escopo-legislativo .ativos button { background: var(--campo); border: 1px solid var(--linha); text-align: start; min-height: 2.5rem; overflow-wrap: anywhere; }
+.escopo-legislativo .ativos button:hover { border-color: var(--caneta); color: var(--caneta); }
+.escopo-legislativo .ativos button > span { margin-left: .2rem; }
 .leg-secao h3 { margin: 0 0 var(--espaco-2); font-size: 1.05rem; }
 .leg-evolucao { display: grid; gap: var(--espaco-1); max-width: 34rem; }
 .leg-ano { display: grid; grid-template-columns: 3.5rem 1fr auto; align-items: center; gap: var(--espaco-2); font-size: .95rem; }
@@ -1173,7 +1182,12 @@ mark.marca-pessoal { border-bottom:2px solid currentColor; }
 @media (max-width: 40rem) {
   .leg-diploma summary { flex-direction: column; gap: var(--espaco-1); }
   .leg-artigos { padding-left: var(--espaco-2); }
-  .leg-controles label { flex: 1 1 8.5rem; }
+  .leg-detalhe-topo > .botao { width: 100%; }
+  .escopo-legislativo { gap: .35rem; }
+  .escopo-legislativo-rotulo { flex-basis: 100%; }
+  #busca:has(#escopoLegislativo:not([hidden])) .caixa button span { display: inline; }
+  #busca:has(#escopoLegislativo:not([hidden])) .caixa button svg { display: none; }
+  #busca:has(#escopoLegislativo:not([hidden])) .caixa button { padding-inline: .8rem; }
 }
 
 /* Citações internas e seção expansível Jurisprudência relacionada no leitor */
