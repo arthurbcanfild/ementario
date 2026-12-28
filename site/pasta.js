@@ -8,6 +8,7 @@ import { exportarBackup, importarBackupLocal, resumoImportacao, nomeArquivoBacku
 import { ligarComparacao } from "./comparacao-acordaos.js";
 
 const selecaoCaderno=()=>colecoes.find(c=>c.id===filtro);
+const focoPasta=()=>colecoes.length ? $("colecaoFiltro") : $("opcoesPasta");
 let docs = [], todos = [], colecoes = [], filtro = "*", editando = "";
 const comparacao = ligarComparacao(() => todos);
 const opcao = (id,nome,atual) => `<option value="${esc(id)}" ${id === atual ? "selected" : ""}>${esc(nome)}</option>`;
@@ -29,27 +30,30 @@ function desenhar() {
   if (filtro !== "*" && filtro !== "" && !colecoes.some(c => c.id === filtro)) filtro = "*";
   docs = filtrarColecao(todos,colecoes,filtro);
   $("colecaoFiltro").innerHTML = opcoes(filtro,true);
+  $("selecaoCaderno").hidden = !colecoes.length;
   $("gerirColecao").hidden = filtro === "*" || !filtro;
   $("vazia").hidden = !!todos.length || filtro !== "*"; $("cheia").hidden = !todos.length && filtro === "*";
-  $("vaziaColecao").hidden = !!docs.length;
-  $("total").textContent = quantosAcordaos(docs.length); desenharCaderno();
+  $("vaziaColecao").hidden = !!docs.length || filtro === "*";
+  $("total").textContent = quantosAcordaos(docs.length) + (docs.length === 1 ? " salvo" : " salvos"); desenharCaderno();
+  $("total").hidden = !todos.length && filtro === "*";
+  $("citacoes").hidden = !docs.length;
   $("esvaziar").hidden = filtro !== "*" || !docs.length;
   $("exportarPasta").hidden = !docs.length;
   $("exportarBackup").disabled = filtro === "*" ? (!todos.length && !colecoes.length) : (!docs.length && !selecaoCaderno());
-  $("lista").innerHTML = docs.map((d, i) => itemAcordao(d, [], i, { pasta: true, comparar: comparacao.botao(d), nota: `<details class="pasta-detalhe" data-organizar="${esc(d.uid)}"><summary>Organizar e anotar <span>${d.nota?" · Com anotação":""}</span></summary><div class="pasta-organizar"><label class="pasta-colecao"><span>Caderno</span><select class="campo" data-colecao="${esc(d.uid)}" aria-label="Caderno de ${esc(d.processo)}">${opcoes(colecaoDe(d,colecoes))}</select></label><label class="minha-nota"><span>Minha anotação</span><textarea class="campo" rows="1" maxlength="600" data-nota="${esc(d.uid)}" placeholder="Ex.: usar no pedido de danos morais">${esc(d.nota)}</textarea></label></div></details><div data-trechos-doc="${esc(d.uid)}">${htmlTrechos(d)}</div>` })).join("");
+  $("lista").innerHTML = docs.map((d, i) => itemAcordao(d, [], i, { pasta: true, comparar: comparacao.botao(d), nota: `<div class="pasta-organizar"><label class="pasta-colecao"><span>Caderno</span><select class="campo" data-colecao="${esc(d.uid)}" aria-label="Caderno de ${esc(d.processo)}">${opcoes(colecaoDe(d,colecoes))}</select></label><label class="minha-nota"><span>Minha anotação</span><textarea class="campo" rows="1" maxlength="600" data-nota="${esc(d.uid)}" placeholder="Ex.: usar no pedido de danos morais">${esc(d.nota)}</textarea></label></div><div data-trechos-doc="${esc(d.uid)}">${htmlTrechos(d)}</div>` })).join("");
 
 }
 $("lista").addEventListener("click", e => {
   const retirar=e.target.closest("[data-retirar-trecho]");
   if(retirar){
     if(!excluirTrecho(retirar.dataset.doc,retirar.dataset.retirarTrecho))return recado("Não foi possível retirar o destaque.");
-    desenhar(); recado("Destaque retirado."); $("colecaoFiltro").focus({preventScroll:true}); return;
+    desenhar(); recado("Destaque retirado."); focoPasta().focus({preventScroll:true}); return;
   }
   const b = e.target.closest("button[data-a]"); if (!b) return;
   if (b.dataset.a !== "guardar") return atosDoAcordao(b, i => docs[i], () => []);
   if (!confirmarRetirada(b.dataset.uid)) return;
   if (!tirar(b.dataset.uid)) return recado("Seu navegador não deixou retirar a decisão.");
-  desenhar(); recado("Tirado da pasta."); ($("lista").querySelector("button") ?? $("colecaoFiltro")).focus({ preventScroll: true });
+  desenhar(); ($("lista").querySelector(".atos [data-a=citar]") ?? focoPasta()).focus({ preventScroll: true });
 });
 $("lista").addEventListener("toggle", e => { if (e.target.matches("details[data-organizar]") && e.target.open) crescer(e.target.querySelector("[data-nota]")); }, true);
 const crescer = c => { c.style.height = "auto"; c.style.height = `${c.scrollHeight + 4}px`; };
@@ -73,7 +77,7 @@ $("lista").addEventListener("change", e => {
   const c = e.target.closest("[data-colecao]"); if (!c) return;
   const uid = c.dataset.colecao, id = c.value, nome = colecoes.find(x => x.id === id)?.nome;
   if (!atribuirColecao(uid,id)) { c.value = colecaoDe(docs.find(x => x.uid === uid),colecoes); return recado("Seu navegador não deixou mover a decisão."); }
-  desenhar(); const foco = [...$("lista").querySelectorAll("[data-colecao]")].find(x => x.dataset.colecao === uid) ?? $("colecaoFiltro");
+  desenhar(); const foco = [...$("lista").querySelectorAll("[data-colecao]")].find(x => x.dataset.colecao === uid) ?? focoPasta();
   if (foco.matches("[data-colecao]")) foco.closest("details").open = true;
   foco.focus({preventScroll:true}); recado(nome ? `Decisão movida para ${nome}.` : "Decisão removida do caderno.");
 });
@@ -94,7 +98,7 @@ $("formColecao").onsubmit = e => {
 $("excluirColecao").onclick = () => {
   const c = colecoes.find(c => c.id === filtro); if (!c || !confirm(`Excluir o caderno “${c.nome}”? As consultas e observações gerais serão apagadas. As decisões, anotações e destaques de cada decisão continuarão em Minha pasta.`)) return;
   if (!excluirColecao(c.id)) return recado("Seu navegador não deixou excluir o caderno.");
-  filtro = "*"; desenhar(); $("colecaoFiltro").focus(); recado("Caderno excluído. As decisões foram preservadas.");
+  filtro = "*"; desenhar(); focoPasta().focus(); recado("Caderno excluído. As decisões foram preservadas.");
 };
 const dlgRel=$("dialogRelatorio"); let blocos=[],urlPdf="";
 function montarRelatorio() {
