@@ -183,12 +183,12 @@
   }
  },
  "resumo": {
-  "frase": "O rol da ANS é a referência básica, mas o plano deve cobrir tratamentos fora dele quando preenchidos requisitos técnicos — como eficácia baseada em evidências científicas ou recomendação de órgão técnico, inexistência de alternativa eficaz no rol e, segundo o STF na ADI 7.265, registro na Anvisa e consulta ao NATJUS. Em tratamentos de câncer, o STJ tem obrigado o custeio independentemente da discussão sobre o rol.",
+  "frase": "A cobertura fora do rol da ANS é excepcional e depende dos cinco requisitos cumulativos da ADI 7.265 do STF, como prova científica de eficácia e segurança. Há decisões do STJ favoráveis a tratamentos oncológicos, mas é preciso verificar as normas aplicáveis e as circunstâncias de cada caso.",
   "conclusivo": true,
   "pontos": [
    {
     "titulo": "Critérios técnicos da Lei 14.454/2022 e da ADI 7.265",
-    "texto": "Depois da Lei 14.454/2022, o rol da ANS funciona como referência básica, mas a cobertura fora da lista exige exame técnico: comprovação de eficácia por evidências científicas ou recomendação da CONITEC ou de órgão técnico internacional [STJ-940107] [TJSC-321763551934832685461867882267]. Nas decisões mais novas de 2026, o TJSC também aplica os parâmetros da ADI 7.265 do STF, conferindo registro na Anvisa, inexistência de alternativa adequada no rol, consulta ao NATJUS e ofício à ANS [TJSC-321795801726790947896183933322] [TJSC-321797511866938199445374771484]. Para pedidos feitos antes da lei de 2022, vale a tese da taxatividade mitigada do STJ [STJ-929618] [TJSC-321699980239359761767435716597]."
+    "texto": "A Lei 14.454/2022 ampliou as hipóteses de cobertura fora do rol, antes tratadas pela taxatividade mitigada do STJ. [STJ-940107] [TJSC-321763551934832685461867882267] [STJ-929618] [TJSC-321699980239359761767435716597] Na interpretação do STF na ADI 7.265, os cinco requisitos cumulativos são: prescrição por médico ou dentista habilitado; ausência de negativa expressa da ANS ou de proposta de atualização ainda em análise; inexistência de opção adequada no rol; evidência científica de alto nível de eficácia e segurança; registro na Anvisa. Na via judicial, exige-se também análise do pedido prévio à operadora e consulta técnica ao NATJUS, se disponível, ou a especialistas. Decisões do TJSC de 2026 já aplicam a ADI. [TJSC-321795801726790947896183933322] [TJSC-321797511866938199445374771484]"
    },
    {
     "titulo": "Quando a prescrição médica não basta",
@@ -196,7 +196,7 @@
    },
    {
     "titulo": "Tratamento de câncer e uso off-label",
-    "texto": "Nos casos lidos do STJ sobre câncer, o tribunal considerou irrelevante debater se o rol da ANS é taxativo ou exemplificativo e obrigou o plano a cobrir medicamentos (inclusive de uso domiciliar ou off-label) e cirurgia robótica de próstata [STJ-1520655] [STJ-000904455] [STJ-925523] [STJ-925516]. No TJSC, a cobertura de medicamento off-label ou fora de diretriz também foi mantida em quadros graves e urgentes com risco de sequelas ou morte e sem alternativa eficaz [TJSC-321769003535380539656020176789] [TJSC-321772823226883585524027397946] [TJSC-321795801726790947896183933322]."
+    "texto": "Nos casos lidos do STJ sobre câncer, o tribunal considerou irrelevante discutir a natureza do rol para a cobertura dos medicamentos e da cirurgia robótica analisados [STJ-1520655] [STJ-000904455] [STJ-925523] [STJ-925516]. Isso não estabelece uma dispensa geral dos critérios aplicáveis a qualquer tratamento oncológico extrarrol. No TJSC, a cobertura de medicamento off-label ou fora de diretriz foi mantida em casos graves e urgentes, sem alternativa eficaz [TJSC-321769003535380539656020176789] [TJSC-321772823226883585524027397946] [TJSC-321795801726790947896183933322]."
    },
    {
     "titulo": "Diretrizes de utilização (DUT) e medicamentos domiciliares",
@@ -219,10 +219,10 @@
    "STJ-940449"
   ],
   "tribunais": {
-   "STJ": "Nos casos de câncer, obriga a cobertura de medicamentos e cirurgia robótica independentemente da natureza do rol da ANS [STJ-1520655] [STJ-925516]. Nos demais pedidos fora do rol, exige análise dos requisitos técnicos da Lei 14.454/2022: negou Neurofeedback diante de prova de falta de evidência científica [STJ-940449] e cassou acórdãos estaduais que se apoiaram só na prescrição médica [STJ-948884] [STJ-1527647].",
+   "STJ": "Nos casos oncológicos lidos, concedeu cobertura de medicamentos e cirurgia robótica sem discutir a natureza do rol [STJ-1520655] [STJ-925516]. Em outros pedidos extrarrol, exigiu análise dos requisitos técnicos: negou Neurofeedback por falta de evidência científica [STJ-940449] e cassou acórdãos baseados apenas na prescrição médica [STJ-948884] [STJ-1527647].",
    "TJSC": "Nos casos lidos, obrigou a cobertura fora do rol ou de diretrizes diante de urgência, falha de terapias anteriores ou omissão do plano em rebater a eficácia [TJSC-321764071535092763668018003853] [TJSC-321769003535380539656020176789] [TJSC-321772823226883585524027397946]. Nas decisões de fim de 2026, já aplica os parâmetros da ADI 7.265 do STF com consulta ao NATJUS, excluindo item sem registro sanitário comprovado [TJSC-321795801726790947896183933322] [TJSC-321797536357533240823510981225].",
    "relacao": "parte",
-   "comparacao": "Os dois tribunais admitem cobertura excepcional fora do rol mediante critérios técnicos. Nos casos lidos, porém, o STJ tem sido mais rígido ao cassar decisões baseadas apenas na prescrição médica, enquanto no TJSC parte das câmaras já adota os filtros da ADI 7.265 e outras priorizam a urgência e a prescrição em quadros graves."
+   "comparacao": "Os dois tribunais têm decisões que admitem cobertura excepcional fora do rol mediante critérios técnicos. Há julgados com diferentes fundamentos e datas. A comparação deve considerar a ADI 7.265 do STF, que fixou requisitos cumulativos, e não tomar a urgência ou a prescrição isolada como suficientes."
   }
  },
  "retrato": {
