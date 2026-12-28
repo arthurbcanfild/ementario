@@ -104,14 +104,16 @@
   <form class="folha" id="formLei">
     <header><h2 id="tituloLei">Buscar por lei e artigo</h2><button type="button" class="botao leve" data-fechar>Fechar</button></header>
     <div class="campos-lei">
-      <label>Lei ou código<select class="campo" id="leiCodigo" required><option value="">Escolha a legislação</option></select></label>
+      <div id="leisEscolhidas" class="ativos" hidden></div>
+      <label id="leiCombinar" hidden>Combinar artigos<select class="campo" id="leiModo"><option value="todos">Todos os artigos</option><option value="qualquer">Qualquer artigo</option></select></label>
+      <label>Lei ou código<select class="campo" id="leiCodigo"><option value="">Escolha a legislação</option></select></label>
       <div class="recorte-lei">
-        <label>Artigo<input id="leiArtigo" class="campo" placeholder="155" required autocomplete="off" maxlength="10"></label>
+        <label>Artigo<input id="leiArtigo" class="campo" placeholder="155" autocomplete="off" maxlength="10"></label>
         <label>Parágrafo<input id="leiParagrafo" class="campo" placeholder="4 ou único" autocomplete="off" maxlength="14"></label>
         <label>Inciso<input id="leiInciso" class="campo" placeholder="2 ou II" autocomplete="off" maxlength="8"></label>
       </div>
+      <div class="lei-adicao"><output id="leiPrevia" aria-live="polite">Escolha a lei e informe o artigo.</output><button type="button" class="botao leve" id="leiAdicionar">+ Adicionar artigo</button></div>
       <label>Assunto <span>(opcional)</span><input id="leiAssunto" class="campo" placeholder="Ex. furto qualificado" autocomplete="off"></label>
-      <output id="leiPrevia" aria-live="polite">Só a lei e o artigo são obrigatórios.</output>
     </div>
     <footer><a href="entendimentos.html?modo=legislacao">Catálogo de leis</a><button type="submit" class="botao cheio">Buscar</button></footer>
   </form>

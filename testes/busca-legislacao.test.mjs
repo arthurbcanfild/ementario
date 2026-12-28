@@ -117,3 +117,23 @@ test("catálogo consolidado de legislação: agrega partes, anos, tribunais e co
   assert.deepEqual(parcial.tribunaisProcessados, ["STJ"]);
   assert.equal(parcial.diplomas[0].codigo, "CPP");
 });
+
+test("combinação qualquer: união dos filtros, texto e dispositivos explícitos continuam obrigatórios", async () => {
+  const filtros = { legislacao: ["L11343:33:P4", "CPP:226"] };
+  assert.deepEqual((await buscarIds("", { tribunais: ["STJ"], filtros })).ids, []);
+  filtros.legModo = "qualquer";
+  assert.deepEqual((await buscarIds("", { tribunais: ["STJ"], filtros })).ids, ["STJ-0", "STJ-2"]);
+  assert.deepEqual((await buscarIds("reconhecimento fotográfico", { tribunais: ["STJ"], filtros })).ids, ["STJ-2"]);
+  assert.deepEqual((await buscarIds("CPP 226", { tribunais: ["STJ"], filtros })).ids, ["STJ-2"]);
+  assert.deepEqual((await buscarIds("CDC 14", { tribunais: ["STJ", "TJSC"], filtros })).ids, []);
+  assert.deepEqual((await buscarIds("", { tribunais: ["STJ"], filtros: { ...filtros, de: "2026-01-01" } })).ids, ["STJ-0"]);
+});
+test("destaques legislativos usam as referências efetivas da busca por filtro", async () => {
+  const { destaques } = await import("../site/nucleo/busca.js");
+  const { r } = await buscarIds("", { tribunais: ["STJ"], filtros: { legislacao: ["L11343:33:P4"] } });
+  const texto = "O art. 33, § 4º, da Lei 11.343/06 é citado. Aplica-se o art. 33, § 4º, da Lei de Drogas. O art. 33 do CP não é a mesma referência.";
+  const marcados = destaques(texto,r.consulta).map(([a,b]) => texto.slice(a,b));
+  assert.equal(marcados.length, 2);
+  assert.match(marcados[0], /11\.343/);
+  assert.match(marcados[1], /Lei de Drogas/);
+});

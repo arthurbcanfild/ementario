@@ -1,5 +1,5 @@
 import { destaques, numeroDoProcesso } from "./nucleo/busca.js";
-import { DIPLOMAS, interpretarConsultaLegislacao, montarIdLegislacao, normalizarArtigo, normalizarParagrafo, incisoDaConsulta, artigoSemDiploma, decomporIdLegislacao } from "./nucleo/legislacao.js";
+import { DIPLOMAS, interpretarConsultaLegislacao, montarIdLegislacao, normalizarArtigo, normalizarParagrafo, incisoDaConsulta, artigoSemDiploma } from "./nucleo/legislacao.js";
 import { buscador, fonte } from "./base.js";
 import { CONFIG } from "./config.js";
 import { num, dataBr, esc, paginaTema, perguntaIa, tribunalDoNumero, comJuizados } from "./formatar.js";
@@ -14,8 +14,8 @@ import { ligarLeitor } from "./leitor-acordao.js";
 import { ligarGuia } from "./guia.js";
 import { htmlInicio } from "./inicio.js";
 import { pesquisasRelacionadas } from "./pesquisa-inteligente.js";
-import { lerColecoes, salvarColecao, salvarPesquisa, retratoPesquisa, enderecoPesquisa } from "./colecoes.js";
-import { lerRecentes, lembrar, esquecerRecentes } from "./guardados.js";
+import { lerColecoes, salvarColecao, salvarPesquisa, retratoPesquisa, enderecoPesquisa, tituloPesquisa } from "./colecoes.js";
+import { lerHistorico, lembrarPesquisa, esquecerRecentes } from "./guardados.js";
 import { lerAcompanhados, acompanhado, acompanhar, largar, conferir, incluirTribunais, atualizar, retratoDaBase, idDaPesquisa, desdeQuando } from "./acompanhar.js";
 
 const PAGINA = 10, NA_IA = 15;
@@ -43,6 +43,7 @@ function lerEndereco() {
   for (const k of Object.keys(CAMPOS)) if (p.has(k)) f[k] = p.getAll(k);
   const legs = [...p.getAll("leg"), ...p.getAll("legislacao")].map((x) => x.trim().toUpperCase()).filter(Boolean);
   if (legs.length) f.legislacao = [...new Set(legs)];
+  if (f.legislacao?.length > 1 && p.get("legModo") === "qualquer") f.legModo = "qualquer";
   if (/^[A-Z]{2,4}\d?$/.test(p.get("tribunal") ?? "")) f.tribunal = [p.get("tribunal")];
   for (const k of ["de", "ate"]) if (/^\d{4}-\d\d-\d\d$/.test(p.get(k) ?? "")) f[k] = p.get(k);
   const ord = p.get("ordem");
@@ -65,7 +66,7 @@ async function pesquisar(gravar = true) {
   atualizarGuia(!ativa && !minuta.aberta());
   if (gravar) gravarEndereco();
   $("q").value = estado.q;
-  const tituloBusca = estado.q || (estado.filtros.legislacao ?? []).map((x) => nomeDe("legislacao", x)).join(" + ");
+  const tituloBusca = tituloPesquisa(estado);
   document.title = tituloBusca ? `${tituloBusca} | ${CONFIG.nome}` : `${CONFIG.nome}: pesquisa gratuita de jurisprudência`;
   document.body.classList.toggle("com-busca", ativa); $("inicio").hidden = ativa; desenharAcompanhados(); desenharRecentes();
   const limparTela = () => { $("filtrosLaterais").hidden = true; for (const x of ["aviso", "placar", "acoes", "cortes", "ordem", "mais", "ia", "acompanhar"]) $(x).hidden = true; for (const x of ["lista", "ativos", "temaPronto", "pesquisasRelacionadas"]) $(x).replaceChildren(); mostrados = []; };
@@ -82,13 +83,13 @@ async function pesquisar(gravar = true) {
     atual = r; naTela = chaveTela; if (mesma) limparTela();
     pesquisaAtual = temBuscaAtiva() ? retratoPesquisa(estado,r.total,ondeBuscar().length ? ondeBuscar() : cobertura.tribunais.filter(t=>t.padrao!==false).map(t=>t.sigla)) : null;
     $("guardarPesquisa").hidden = !pesquisaAtual; desenharRelacionadas();
-    const a = estado.q ? acompanhado(estado) : null, novos = a?.novos ? r.novosNaFrente(a.desde, a.antes) : 0; if (a?.novos && !a.visto) atualizar(a.id, (x) => ({ ...x, visto: true }));
-    desenharAvisos(r, novos); desenharAtivos(); $("acompanhar").hidden = !a && !(estado.q && r.total && !r.ampliada && !r.semTermo.length && !numeroDoProcesso(estado.q)); marcarAcompanhado(!!a); const fixado = desenharTema(r, n);
-    const filtrou = Object.keys(estado.filtros).length; $("total").textContent = quantosAcordaos(r.total);
+    const a = temBuscaAtiva() ? acompanhado(estado) : null, novos = a?.novos ? r.novosNaFrente(a.desde, a.antes) : 0; if (a?.novos && !a.visto) atualizar(a.id, (x) => ({ ...x, visto: true }));
+    desenharAvisos(r, novos); desenharAtivos(); $("acompanhar").hidden = !a && !(temBuscaAtiva() && (r.total || (!estado.q && estado.filtros.legislacao?.length)) && !r.ampliada && !r.legislacaoAproximada && !r.semTermo.length && !numeroDoProcesso(estado.q)); marcarAcompanhado(!!a); const fixado = desenharTema(r, n);
+    const filtrou = Object.keys(estado.filtros).filter(k => k !== "legModo").length; $("total").textContent = quantosAcordaos(r.total);
     $("acoes").hidden = false; $("abrirFiltros").hidden = false;
-    $("abrirFiltros").textContent = filtrou ? `Filtros (${Object.keys(estado.filtros).length})` : "Filtros";
+    $("abrirFiltros").textContent = filtrou ? `Filtros (${filtrou})` : "Filtros";
     desenharFiltrosLaterais();
-    if (r.total && gravar && estado.q) lembrar(estado.q);
+    if (gravar && pesquisaAtual) lembrarPesquisa(pesquisaAtual);
     $("cortes").innerHTML = botoesCorte(r.facetas.tribunal, estado.filtros.tribunal?.[0]); $("cortes").hidden = !$("cortes").innerHTML;
     if (r.total > 1 || (r.total && filtrou)) desenharPlacar(r);
     $("ordem").innerHTML = botoesOrdem(estado.ordem === "citacoes" && !r.citacoesDisponiveis ? "relevancia" : estado.ordem, { citacoes: r.citacoesDisponiveis }); $("ordem").hidden = r.total < 2;
@@ -133,7 +134,7 @@ async function sugerirEscrita(erradas, n) {
   if (q !== estado.q) $("aviso").insertAdjacentHTML("afterbegin", `<p class="quis-dizer">Você quis dizer <a href="?q=${encodeURIComponent(q)}" data-pesquisar="${esc(q)}">${esc(q)}</a>?</p>`);
 }
 $("aviso").addEventListener("click", (e) => {
-  if (e.target.closest("[data-revisar]")) { if (estado.filtros.legislacao?.length === 1) return abrirLei(); $("q").focus(); $("q").select(); return; }
+  if (e.target.closest("[data-revisar]")) { if (estado.filtros.legislacao?.length) return abrirLei(); $("q").focus(); $("q").select(); return; }
   const a = e.target.closest("[data-pesquisar]");
   if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); irPara(a.dataset.pesquisar); }
 });
@@ -245,7 +246,7 @@ function mostrarNomeCaderno(){ $("pesquisaNovo").hidden=!!seletorCaderno.value; 
 seletorCaderno.onchange=mostrarNomeCaderno;
 $("guardarPesquisa").onclick=()=>{
   if(!pesquisaAtual)return;
-  $("pesquisaResumo").textContent=`${pesquisaAtual.q || pesquisaAtual.filtros.legislacao.map(x => nomeDe("legislacao", x)).join(" + ")} · ${quantosAcordaos(pesquisaAtual.total)}`;
+  $("pesquisaResumo").textContent=`${tituloPesquisa(pesquisaAtual)} · ${quantosAcordaos(pesquisaAtual.total)}`;
   $("pesquisaErro").hidden=true; nomeCaderno.value=""; opcoesCaderno(); dialogPesquisa.showModal();
 };
 $("formPesquisa").onsubmit=e=>{
@@ -288,14 +289,15 @@ $("ordem").onclick = (e) => { const o = e.target.closest("[data-ordem]")?.datase
 function desenharAtivos() {
   const itens = [];
   const ano = anoEscolhido(); if (ano) itens.push(["ano", ano, ano]);
-  for (const [k, v] of Object.entries(estado.filtros)) if (!ano || (k !== "de" && k !== "ate")) for (const x of [v].flat()) itens.push([k, x, k === "de" ? `desde ${dataBr(x)}` : k === "ate" ? `até ${dataBr(x)}` : k === "tribunal" ? `Só ${x}` : nomeDe(k, x)]);
-  $("ativos").innerHTML = itens.map(([k, x, t]) => `<button data-k="${k}" data-v="${esc(x)}" aria-label="Retirar filtro ${esc(t)}">${esc(t)} ✕</button>`).join("");
+  for (const [k, v] of Object.entries(estado.filtros)) if (k !== "legModo" && (!ano || (k !== "de" && k !== "ate"))) for (const x of [v].flat()) itens.push([k, x, k === "de" ? `desde ${dataBr(x)}` : k === "ate" ? `até ${dataBr(x)}` : k === "tribunal" ? `Só ${x}` : nomeDe(k, x)]);
+  $("ativos").innerHTML = (estado.filtros.legModo === "qualquer" ? '<span class="leg-modo-nota">Qualquer dos artigos</span>' : "") + itens.map(([k, x, t]) => `<button data-k="${k}" data-v="${esc(x)}" aria-label="Retirar filtro ${esc(t)}">${esc(t)} ✕</button>`).join("");
 }
 $("ativos").onclick = (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.k === "ano") return escolherAno("");
   const { k, v } = b.dataset, f = structuredClone(estado.filtros);
   if (Array.isArray(f[k])) { f[k] = f[k].filter((x) => x !== v); if (!f[k].length) delete f[k]; } else delete f[k];
+  if ((f.legislacao?.length ?? 0) < 2) delete f.legModo;
   estado.filtros = f; pesquisar();
 };
 const renderFiltros = () => htmlFiltros(estado, atual.facetas, cobertura.tribunais, catalogoLeg);
@@ -339,8 +341,8 @@ $("ia").onclick = async () => {
   try {
     const docs = await atual.pagina(0, NA_IA);
     if (n !== vez) return;
-    const f = [estado.t.join(", "), ...Object.entries(estado.filtros).map(([k, v]) => (k === "de" ? `desde ${dataBr(v)}` : k === "ate" ? `até ${dataBr(v)}` : [v].flat().map((x) => nomeDe(k, x)).join(", ")))].filter(Boolean).join("; ");
-    abrirIa(perguntaIa(estado.q, f, docs, atual.total, atual.placar), `O texto pronto leva os primeiros ${docs.length} acórdãos da lista e uma pergunta que pede decisões a favor e contra e proíbe citar julgado fora da lista.`);
+    const f = [estado.t.join(", "), ...Object.entries(estado.filtros).map(([k, v]) => (k === "legModo" ? "qualquer dos artigos selecionados" : k === "de" ? `desde ${dataBr(v)}` : k === "ate" ? `até ${dataBr(v)}` : [v].flat().map((x) => nomeDe(k, x)).join(", ")))].filter(Boolean).join("; ");
+    abrirIa(perguntaIa(tituloPesquisa(estado), f, docs, atual.total, atual.placar), `O texto pronto leva os primeiros ${docs.length} acórdãos da lista e uma pergunta que pede decisões a favor e contra e proíbe citar julgado fora da lista.`);
   } catch { if (n === vez) recado("Não carregou os acórdãos. Tente de novo."); }
   finally { b.disabled = false; b.textContent = nome; }
 };
@@ -350,14 +352,14 @@ const onde = (t) => (t.length ? t : padroes(cobertura.tribunais));
 const marcarAcompanhado = (sim) => { $("acompanhar").textContent = sim ? "Acompanhando" : "Acompanhar"; $("acompanhar").setAttribute("aria-pressed", sim); };
 $("acompanhar").onclick = () => {
   if (acompanhado(estado)) { if (!largar(idDaPesquisa(estado))) return recado("Não foi possível salvar a alteração."); marcarAcompanhado(false); return recado("Você não acompanha mais este assunto."); }
-  const t = onde(estado.t), desde = desdeQuando(), foi = acompanhar(estado, t, atual.marcas(desde), retratoDaBase(cobertura.tribunais, t), desde);
+  const t = onde(ondeBuscar()), desde = desdeQuando(), foi = acompanhar(estado, t, atual.marcas(desde), retratoDaBase(cobertura.tribunais, t), desde);
   if (foi === "ok") marcarAcompanhado(true);
   recado({ ok: "Pronto. Quando houver acórdão novo, ele aparece no início do site.", cheio: "Você já acompanha 10 assuntos. Pare um deles no início do site.", nao: "Seu navegador não deixou guardar." }[foi]);
 };
 function desenharAcompanhados() {
   const l = lerAcompanhados(); $("acompanhados").hidden = temBuscaAtiva() || !l.length;
   const detalhe = (a) => [a.t.join(", "), Object.keys(a.filtros).length ? "com filtros" : ""].filter(Boolean).join(", ");
-  $("acompanhados").innerHTML = `<h2 class="secao">Você acompanha</h2><ul>${l.map((a, i) => `<li><a href="${esc(enderecoPesquisa(a))}" data-ver="${i}">${esc(a.q)}</a>${detalhe(a) ? `<small>${esc(detalhe(a))}</small>` : ""}${a.novos && !a.visto ? `<span class="novo">${num(a.novos)} ${a.novos === 1 ? "novo" : "novos"}</span>` : `<small>Nada novo</small>`}<button class="ler" type="button" data-largar="${i}" aria-label="Parar de acompanhar ${esc(a.q)}">Parar</button></li>`).join("")}</ul>`;
+  $("acompanhados").innerHTML = `<h2 class="secao">Você acompanha</h2><ul>${l.map((a, i) => `<li><a href="${esc(enderecoPesquisa(a))}" data-ver="${i}">${esc(tituloPesquisa(a))}</a>${detalhe(a) ? `<small>${esc(detalhe(a))}</small>` : ""}${a.novos && !a.visto ? `<span class="novo">${num(a.novos)} ${a.novos === 1 ? "novo" : "novos"}</span>` : `<small>Nada novo</small>`}<button class="ler" type="button" data-largar="${i}" aria-label="Parar de acompanhar ${esc(tituloPesquisa(a))}">Parar</button></li>`).join("")}</ul>`;
 }
 $("acompanhados").addEventListener("click", (e) => {
   const v = e.target.closest("[data-ver]"), p = e.target.closest("[data-largar]"), a = lerAcompanhados()[(v ?? p)?.dataset.ver ?? p?.dataset.largar]; if (!a) return;
@@ -370,7 +372,7 @@ async function conferirAcompanhados() {
     const a = lerAcompanhados().find((x) => x.id === id); if (!a) continue;
     const mais = a.t.length ? [] : onde([]).filter((s) => !a.onde.includes(s)), todos = [...a.onde, ...mais], base = retratoDaBase(cobertura.tribunais, todos); if (a.base === base) continue;
     try { // sem todas as palavras, a pesquisa traz acórdãos parecidos: não contam como novos
-      const r = await buscador.buscar(a.q, { tribunais: todos, filtros: a.filtros }), certo = !r.ampliada && !r.semTermo.length;
+      const r = await buscador.buscar(a.q, { tribunais: todos, filtros: a.filtros }), certo = !r.ampliada && !r.semTermo.length && !r.legislacaoAproximada;
       const deles = mais.length && certo ? (await buscador.buscar(a.q, { tribunais: mais, filtros: a.filtros })).marcas(a.desde) : [];
       atualizar(id, (x) => (certo ? conferir(mais.length ? incluirTribunais(x, mais, deles) : x, r.marcas(x.desde), base) : { ...x, base })); desenharAcompanhados();
     } catch { /* sem conexão: confere na próxima visita */ }
@@ -378,15 +380,15 @@ async function conferirAcompanhados() {
 }
 // Últimas pesquisas: só na página inicial, sem as que já estão em "Você acompanha"
 function desenharRecentes() {
-  const tem = new Set(lerAcompanhados().map((a) => a.q.toLowerCase())), l = lerRecentes().filter((q) => !tem.has(q.toLowerCase())); $("recentes").hidden = temBuscaAtiva() || !l.length;
-  $("recentes").innerHTML = `<details><summary>Pesquisas recentes</summary><div class="ativos">${l.map((q) => `<a href="./?q=${encodeURIComponent(q)}" data-pesquisar="${esc(q)}">${esc(q)}</a>`).join("")}<button class="botao texto" type="button">Apagar</button></div></details>`;
+  const tem = new Set(lerAcompanhados().map(idDaPesquisa)), l = lerHistorico().filter(p => !tem.has(idDaPesquisa(p)));
+  $("recentes").hidden = temBuscaAtiva() || !l.length;
+  $("recentes").innerHTML = `<details><summary>Pesquisas recentes</summary><div class="historico-lista">${l.map(p => `<a href="${esc(enderecoPesquisa(p))}"><b>${esc(tituloPesquisa(p))}</b><small>${esc([p.t.length ? p.t.join(", ") : p.escopo?.join(", "), p.filtros.de ? "desde " + dataBr(p.filtros.de) : "", p.filtros.ate ? "até " + dataBr(p.filtros.ate) : "", p.ordem === "citacoes" ? "Mais citados" : p.ordem === "recentes" ? "Mais recentes" : ""].filter(Boolean).join(" · "))}</small></a>`).join("")}<button class="botao texto" type="button">Apagar</button></div></details>`;
 }
-$("recentes").addEventListener("click", (e) => { if (e.target.closest("button")) { esquecerRecentes(); desenharRecentes(); return recado("Últimas pesquisas apagadas."); }
-  const a = e.target.closest("[data-pesquisar]"); if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); irPara(a.dataset.pesquisar); scrollTo(0, 0); } });
+$("recentes").addEventListener("click", (e) => { if (e.target.closest("button")) { esquecerRecentes(); desenharRecentes(); recado("Últimas pesquisas apagadas."); } });
 window.addEventListener("storage", desenharAcompanhados); // mudou em outra aba
 
 // ---------- início
-function irPara(q) { fecharSugestoes(); $("q").blur(); if (q !== estado.q) estado.filtros = {}; estado.q = q; pesquisar(); }
+function irPara(q) { fecharSugestoes(); $("q").blur(); if (!q) { estado.filtros = {}; estado.ordem = "relevancia"; } estado.q = q; pesquisar(); }
 // A minuta tem um lugar no histórico, sem nada escrito no endereço: o botão Voltar do celular funciona.
 const minuta = ligarMinuta({ buscar: (q) => buscador.buscar(q, { tribunais: estado.t }), buscador, cobertura: () => cobertura, tribunaisSelecionados: () => estado.t, pesquisar: (q) => { irPara(q); scrollTo(0, 0); }, aoSair: () => { minuta.esquecer(); estado = { q: "", t: estado.t, filtros: {}, ordem: "relevancia" }; pesquisar(); scrollTo(0, 0); } });
 function verMinuta(texto, topicos) {
@@ -405,6 +407,7 @@ const abrirTrecho = ligarTrecho({ temas: () => temas, verMinuta, verCitacoes, si
 $("busca").addEventListener("submit", (e) => {
   e.preventDefault(); const q = $("q").value.trim();
   if (q.length <= 120 && artigoSemDiploma(q)) return abrirLei();
+  if (!q && estado.filtros.legislacao?.length) return pesquisar();
   if (ehTrecho(q)) { $("q").value = estado.q; fecharSugestoes(); abrirTrecho(q); } else irPara(q);
 });
 const dialogLei = $("dialogLei"), formLei = $("formLei");
@@ -413,40 +416,65 @@ for (const d of [...DIPLOMAS].sort((a,b) => a.nome.localeCompare(b.nome, "pt-BR"
   const nome = d.nome === d.sigla ? d.nome : d.sigla + " — " + d.nome;
   codigo.add(new Option(nome, d.codigo));
 }
+let escolhidasLei = [];
+const modoLei = $("leiModo");
 function atualizarLei() {
   const a = normalizarArtigo(artigo.value), p = normalizarParagrafo(paragrafo.value), i = incisoDaConsulta(inciso.value);
-  artigo.setCustomValidity(artigo.value && !a ? "Informe um artigo, como 155 ou 24-A." : "");
+  const preenchido = Boolean(artigo.value.trim() || paragrafo.value.trim() || inciso.value.trim());
+  codigo.setCustomValidity(preenchido && !codigo.value ? "Escolha a legislação." : "");
+  artigo.setCustomValidity(preenchido && !a ? "Informe um artigo, como 155 ou 24-A." : "");
   paragrafo.setCustomValidity(paragrafo.value.trim() && !p ? "Use o número do parágrafo ou a palavra único." : "");
   inciso.setCustomValidity(inciso.value.trim() && !i ? "Use um número, como 2, ou um algarismo romano, como II." : "");
-  const erro = [artigo, paragrafo, inciso].find(c => c.validity.customError);
+  const erro = [codigo, artigo, paragrafo, inciso].find(c => c.validity.customError);
   const id = !erro && codigo.value && a ? montarIdLegislacao({ diploma: codigo.value, artigo: a, paragrafo: p, inciso: i }) : "";
-  $("leiPrevia").textContent = erro ? erro.validationMessage : id ? nomeDe("legislacao", id) : a ? "Escolha a lei para identificar o artigo." : "Só a lei e o artigo são obrigatórios.";
-  return id;
+  $("leiPrevia").textContent = erro ? erro.validationMessage : id ? nomeDe("legislacao", id) : escolhidasLei.length ? "Adicione outro artigo, se quiser." : "Escolha a lei e informe o artigo.";
+  $("leiAdicionar").disabled = !id || escolhidasLei.includes(id);
+  $("leiCombinar").hidden = new Set([...escolhidasLei, ...(id ? [id] : [])]).size < 2;
+  $("leisEscolhidas").hidden = !escolhidasLei.length;
+  $("leisEscolhidas").innerHTML = escolhidasLei.map(id => `<button type="button" data-retirar-lei="${esc(id)}" aria-label="Retirar ${esc(nomeDe("legislacao", id))}">${esc(nomeDe("legislacao", id))} ✕</button>`).join("");
+  return { id, erro };
 }
 function abrirLei() {
   fecharSugestoes();
   const texto = $("q").value.trim(), { refs, textoRestante } = interpretarConsultaLegislacao(texto);
   const avulso = texto.length <= 120 && artigoSemDiploma(texto) || null;
-  const anterior = estado.filtros.legislacao?.length === 1 && texto === estado.q ? decomporIdLegislacao(estado.filtros.legislacao[0]) : null;
-  const ref = avulso ?? (refs.length === 1 && !refs[0].alinea ? refs[0] : null) ?? anterior;
-  codigo.value = ref?.diploma ?? "";
-  artigo.value = ref?.artigo ?? "";
-  paragrafo.value = ref?.paragrafo === "PU" ? "único" : (ref?.paragrafo ?? "").slice(1);
-  inciso.value = ref?.inciso ?? "";
-  assunto.value = avulso ? "" : ref && ref === refs[0] ? textoRestante : texto;
+  escolhidasLei = [...new Set([...(estado.filtros.legislacao ?? []), ...refs.map(r => r.id)])];
+  codigo.value = avulso?.diploma ?? "";
+  artigo.value = avulso?.artigo ?? "";
+  paragrafo.value = avulso?.paragrafo === "PU" ? "único" : (avulso?.paragrafo ?? "").slice(1);
+  inciso.value = avulso?.inciso ?? "";
+  assunto.value = avulso ? "" : refs.length ? textoRestante : texto;
+  modoLei.value = estado.filtros.legModo === "qualquer" ? "qualquer" : "todos";
   atualizarLei();
   dialogLei.showModal();
   (codigo.value ? artigo : codigo).focus();
 }
 $("porLei").onclick = abrirLei;
 formLei.oninput = atualizarLei;
+$("leiAdicionar").onclick = () => {
+  const { id } = atualizarLei();
+  if (!id) return;
+  escolhidasLei = [...new Set([...escolhidasLei, id])];
+  artigo.value = paragrafo.value = inciso.value = "";
+  atualizarLei();
+  artigo.focus();
+};
+$("leisEscolhidas").onclick = e => {
+  const b = e.target.closest("[data-retirar-lei]");
+  if (!b) return;
+  escolhidasLei = escolhidasLei.filter(id => id !== b.dataset.retirarLei);
+  atualizarLei(); codigo.focus();
+};
 formLei.onsubmit = e => {
   e.preventDefault();
-  const id = atualizarLei();
-  if (!id || !formLei.reportValidity()) return;
+  const { id, erro } = atualizarLei();
+  if (erro || !formLei.reportValidity()) return;
+  const ids = [...new Set([...escolhidasLei, ...(id ? [id] : [])])];
+  if (!ids.length) return artigo.focus();
   estado.q = assunto.value.trim();
-  const anteriores = estado.filtros.legislacao ?? [];
-  estado.filtros = { ...estado.filtros, legislacao: anteriores.length > 1 ? [...new Set([...anteriores, id])] : [id] };
+  estado.filtros = { ...estado.filtros, legislacao: ids };
+  if (ids.length > 1 && modoLei.value === "qualquer") estado.filtros.legModo = "qualquer";
+  else delete estado.filtros.legModo;
   dialogLei.close();
   pesquisar();
 };
@@ -498,7 +526,7 @@ window.addEventListener("popstate", (e) => {
     catalogoLeg: () => catalogoLeg,
     aoEscolherLeg: (id) => {
       $("q").blur();
-      estado.filtros = { legislacao: [id] };
+      estado.filtros = { ...estado.filtros, legislacao: [...new Set([...(estado.filtros.legislacao ?? []), id])] };
       estado.q = "";
       pesquisar();
     },

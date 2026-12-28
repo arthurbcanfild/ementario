@@ -1,6 +1,6 @@
 // Temas prontos, por área e por legislação. O estado fica no endereço, para o "voltar" do navegador não perder nada.
 import { fonteWeb } from "./fonte_web.js";
-import { Buscador } from "./nucleo/busca.js";
+import { Buscador, destaques } from "./nucleo/busca.js";
 import { $, areaComTemas, itemAcordao, atosDoAcordao } from "./pecas.js";
 import { filtrarTemas, difere } from "./sugestoes.js";
 import { emOrdem } from "./comparar.js";
@@ -92,10 +92,10 @@ async function carregarDecisoesArtigo(ref) {
     docsLeg = pagina;
     const aviso = r.legislacaoAproximada ? '<p class="nota">Parte dos resultados usa uma busca aproximada por texto.</p>' : "";
     box.innerHTML = aviso + `<p class="nota">${num(r.total)} ${r.total === 1 ? "decisão encontrada" : "decisões encontradas"}${r.total > docsLeg.length ? ` (mostrando as primeiras ${docsLeg.length})` : ""}.</p>` +
-      `<ol class="lista" id="listaLeg">${docsLeg.map((d, i) => itemAcordao(d, [], i)).join("")}</ol>`;
+      `<ol class="lista" id="listaLeg">${docsLeg.map((d, i) => itemAcordao(d, destaques(d.ementa, r.consulta), i)).join("")}</ol>`;
     $("listaLeg")?.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-a]");
-      if (b) atosDoAcordao(b, (i) => docsLeg[i], () => []);
+      if (b) atosDoAcordao(b, (i) => docsLeg[i], d => destaques(d.ementa, r.consulta));
     });
   } catch {
     if (vez === consultaLegVez && box.isConnected) {
@@ -195,6 +195,21 @@ $("modoTemas").addEventListener("click", (e) => {
 });
 
 $("temas").addEventListener("click", (e) => {
+  const mais = e.target.closest("[data-ver-artigos]");
+  if (mais) {
+    const abertos = mais.getAttribute("aria-expanded") !== "true";
+    const detalhe = mais.closest("details"), lista = detalhe.querySelector(".leg-artigos");
+    if (abertos) {
+      const extras = detalhe.querySelector("template[data-artigos-extras]").content.cloneNode(true);
+      for (const item of extras.children) item.dataset.artigoExtra = "";
+      lista.append(extras);
+    } else {
+      for (const item of lista.querySelectorAll("[data-artigo-extra]")) item.remove();
+    }
+    mais.setAttribute("aria-expanded", String(abertos));
+    mais.textContent = abertos ? "Mostrar menos" : "Ver todos os " + num(Number(mais.dataset.total)) + " artigos";
+    return;
+  }
   const a = e.target.closest("[data-leg-ref]");
   if (!a || e.ctrlKey || e.metaKey) return;
   e.preventDefault();

@@ -6,9 +6,9 @@ import { pesquisasDe } from "./colecoes.js";
 import { trechosDe } from "./guardados.js";
 const dataLocal = d => new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short"}).format(d);
 const texto = v => String(v ?? "");
-const filtroNome = {legislacao:"Legislação",tribunal:"Tribunal",materia:"Matéria",resultado:"Resultado",orgao:"Órgão julgador",relator:"Relator",classe:"Classe",de:"De",ate:"Até"};
+const filtroNome = {legModo:"Combinação",legislacao:"Legislação",tribunal:"Tribunal",materia:"Matéria",resultado:"Resultado",orgao:"Órgão julgador",relator:"Relator",classe:"Classe",de:"De",ate:"Até"};
 export function filtrosRelatorio(f) {
-  return Object.entries(f ?? {}).filter(([k])=>Object.hasOwn(filtroNome,k)).map(([k,v])=>`${filtroNome[k]}: ${[v].flat().map(x=>k==="legislacao"?formatarLegislacao(x, { curto: true }):k==="resultado"?(RESULTADOS[x]?.nome??x):["de","ate"].includes(k)?dataBr(x):x).join(", ")}`).join(" · ");
+  return Object.entries(f ?? {}).filter(([k])=>Object.hasOwn(filtroNome,k)).map(([k,v])=>`${filtroNome[k]}: ${[v].flat().map(x=>k==="legModo"?"Qualquer artigo":k==="legislacao"?formatarLegislacao(x, { curto: true }):k==="resultado"?(RESULTADOS[x]?.nome??x):["de","ate"].includes(k)?dataBr(x):x).join(", ")}`).join(" · ");
 }
 const seguro = u => {try{const x=new URL(u);return ["https:","http:"].includes(x.protocol)?x.href:"";}catch{return "";}};
 export function blocosRelatorio({nome="Todas as decisões",caderno=null,docs=[],ementas=false,agora=new Date()}={}) {

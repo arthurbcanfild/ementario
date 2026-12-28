@@ -2,7 +2,7 @@
 // ler(caminho, inicio, tamanho) -> Uint8Array e json(caminho) -> objeto.
 import { tokens } from "./texto.js";
 import { GRUPOS, CODIGOS } from "./sinonimos.js";
-import { interpretarConsultaLegislacao, tokenLegislacao, decomporIdLegislacao, diplomaPorId } from "./legislacao.js";
+import { interpretarConsultaLegislacao, tokenLegislacao, decomporIdLegislacao, diplomaPorId, extrairLegislacao, expandirHierarquia } from "./legislacao.js";
 import { identidadeDoProcesso } from "./citacoes.js";
 
 const DIA0 = Date.UTC(2015, 0, 1);
@@ -387,6 +387,9 @@ export class Buscador {
       ? { ...(qBruta.textoSemLeg ? interpretar(qBruta.textoSemLeg, sinonimos) : { grupos: [], fora: qBruta.fora, pares: [], negados: [], lados: 1 }), legislacao: qBruta.legislacao, textoSemLeg: qBruta.textoSemLeg }
       : qBruta;
     const legObrigatorias = [...new Set([...filtrosLeg, ...(usaLegConsulta ? qBruta.legislacao.map((r) => r.id) : [])])];
+    const alternativas = filtros.legModo === "qualquer" && filtrosLeg.length > 1 ? new Set(filtrosLeg) : null;
+    const exigidas = new Set(legObrigatorias.filter(id => !alternativas?.has(id) || qBruta.legislacao.some(r => r.id === id)));
+    q.referenciasLegislativas = legObrigatorias;
     const N = ts.reduce((s, t) => s + t.n, 0);
     // 1. documentos de cada grupo e referências legislativas obrigatórias, por tribunal
     const dados = await Promise.all(ts.map(async (t) => {
@@ -447,7 +450,7 @@ export class Buscador {
     const tentativas = soLegislacao ? [0] : [0, 0.6, 0.35];
     for (const tentativa of tentativas) {
       for (const l of lados) l.minimo = l.total * (tentativa || (l.n <= 3 ? 0.999 : 0.8));
-      r = this.#pontuar(dados, idf, lados, obrig, filtros, ng, legObrigatorias, soLegislacao);
+      r = this.#pontuar(dados, idf, lados, obrig, filtros, ng, legObrigatorias, soLegislacao, exigidas, alternativas);
       r.ampliada = tentativa !== 0;
       if (r.hits.length >= (ng > 2 ? 3 : 1) || (!ng && !soLegislacao) || r.barrados) break;
     }
@@ -490,7 +493,7 @@ export class Buscador {
       })) };
   }
 
-  #pontuar(dados, idf, lados, obrig, filtros, ng, legObrigatorias = [], soLegislacao = false) {
+  #pontuar(dados, idf, lados, obrig, filtros, ng, legObrigatorias = [], soLegislacao = false, exigidas = new Set(legObrigatorias), alternativas = null) {
     let barrados = 0;
     const hits = [], placar = {}, anos = {}, todosAnos = {}, facetas = { tribunal: {}, materia: {}, resultado: {}, orgao: {}, relator: {}, classe: {}, legislacao: {} };
     const dia = (s, padrao) => (s ? (Date.parse(s) - DIA0) / 864e5 : padrao);
@@ -498,11 +501,19 @@ export class Buscador {
     for (const { t, tfs, fora, junto, legListas } of dados) {
       const c = t.col, L = t.listasNomes, veto = new Uint8Array(t.n);
       for (const l of fora) if (l) for (const d of l.docs) veto[d] = 1;
-      // Filtro legislativo é sempre estrito e obrigatório: nenhum documento sem todas as referências exigidas passa.
-      let legMask = null;
+      // Referências da consulta são obrigatórias; os filtros escolhidos podem formar uma união.
+      let legMask = null, legAny = null;
       if (legObrigatorias.length) {
         const contLeg = new Uint16Array(t.n);
-        for (const l of legListas) if (l) for (const d of l.docs) contLeg[d]++;
+        if (alternativas) legAny = new Uint8Array(t.n);
+        for (let i = 0; i < legListas.length; i++) {
+          const id = legObrigatorias[i], l = legListas[i];
+          if (!l) continue;
+          for (const d of l.docs) {
+            if (exigidas.has(id)) contLeg[d]++;
+            if (alternativas?.has(id)) legAny[d] = 1;
+          }
+        }
         legMask = contLeg;
         for (let i = 0; i < legObrigatorias.length; i++) {
           const id = legObrigatorias[i], l = legListas[i];
@@ -514,7 +525,7 @@ export class Buscador {
       const conta = campos.map((k) => new Uint32Array(L[k].length)), outro = !!filtros.tribunal?.length && !filtros.tribunal.includes(t.sigla);
       for (let d = 0; d < t.n; d++) {
         if (veto[d]) continue;
-        if (legMask && legMask[d] !== legObrigatorias.length) continue;
+        if (legMask && legMask[d] !== exigidas.size || legAny && !legAny[d]) continue;
         if (!ng && !soLegislacao) break; // nada do que foi escrito existe na base
         let s = 0;
         if (soLegislacao) {
@@ -562,6 +573,13 @@ export function destaques(texto, consulta) {
     if (soltas.has(k.t)) marcas.push([k.i, k.f]);
     for (const g of consulta.grupos) for (const a of g.alts) if (a.ts[0] === k.t && (a.ts.length > 1 || !soltas.has(k.t))) {
       let u = k; if (a.ts.every((t, i) => (u = porPos.get(k.p + a.des[i]))?.t === t)) marcas.push([k.i, u.f]);
+    }
+  }
+  const referencias = new Set(consulta.referenciasLegislativas ?? consulta.legislacao?.map(r => r.id) ?? []);
+  if (referencias.size) {
+    const diplomas = [...referencias].some(id => !id.includes(":"));
+    for (const r of extrairLegislacao(texto, { incluirDiplomasSoltos: diplomas, todasOcorrencias: true })) {
+      if (expandirHierarquia(r.id).some(id => referencias.has(id))) marcas.push([r.inicio, r.fim]);
     }
   }
   marcas.sort((a, b) => a[0] - b[0] || b[1] - a[1]);

@@ -618,7 +618,7 @@ const TEM_ARTIGO_RE = /\bart(?:s?\.|igo|\s+\d)/i;
 
 // Extrai todas as referências legislativas de um texto (ementa, consulta ou peça).
 // Devolve lista deduplicada [{ id, diploma, artigo, paragrafo, inciso, alinea, rotulo, inicio, fim }].
-export function extrairLegislacao(texto, { incluirDiplomasSoltos = false } = {}) {
+export function extrairLegislacao(texto, { incluirDiplomasSoltos = false, todasOcorrencias = false } = {}) {
   const bruto = String(texto ?? "");
   if (!bruto.trim()) return [];
   const temArt = TEM_ARTIGO_RE.test(bruto);
@@ -634,8 +634,9 @@ export function extrairLegislacao(texto, { incluirDiplomasSoltos = false } = {})
   const registrar = (diploma, item, inicio, fim) => {
     const id = montarIdLegislacao({ diploma, ...item });
     if (!id) return;
-    if (!porId.has(id)) {
-      porId.set(id, {
+    const chave = todasOcorrencias ? id + "@" + inicio + ":" + fim : id;
+    if (!porId.has(chave)) {
+      porId.set(chave, {
         id,
         diploma,
         artigo: item.artigo || "",
@@ -682,7 +683,7 @@ export function extrairLegislacao(texto, { incluirDiplomasSoltos = false } = {})
     for (const m of base.matchAll(DIPLOMA_EXPLICITO_RE)) {
       const dip = resolverDiplomaNoInicio(m[0]);
       if (!dip) continue;
-      if (!porId.has(dip.codigo)) {
+      if (todasOcorrencias || !porId.has(dip.codigo)) {
         registrar(dip.codigo, { artigo: "", paragrafo: "", inciso: "", alinea: "" }, m.index, m.index + dip.fim);
       }
     }
