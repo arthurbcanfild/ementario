@@ -30,10 +30,30 @@ const ESTADO = "ementario.estado";
 export function lerEstado() { try { return /^TJ[A-Z]{2,3}$/.exec(localStorage.getItem(ESTADO) ?? "")?.[0] ?? ""; } catch { return ""; } }
 export function guardarEstado(s) { try { s ? localStorage.setItem(ESTADO, s) : localStorage.removeItem(ESTADO); } catch { /* sem espaço ou sem permissão: vale só nesta página */ } }
 // Últimas pesquisas, só as palavras e só neste navegador. A mais nova vem primeiro.
+import { retratoPesquisa, enderecoPesquisa } from "./colecoes.js";
 const RECENTES = "ementario.recentes", QUANTAS = 6;
 export function lerRecentes() { try { const l = JSON.parse(localStorage.getItem(RECENTES)); return Array.isArray(l) ? l.filter((q) => typeof q === "string" && q) : []; } catch { return []; } }
 export function lembrar(q) { q = q.trim(); if (!q || q.length > 120) return; try { localStorage.setItem(RECENTES, JSON.stringify([q, ...lerRecentes().filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, QUANTAS))); } catch { /* sem espaço ou sem permissão: não lembra */ } }
-export function esquecerRecentes() { try { localStorage.removeItem(RECENTES); } catch { /* idem */ } }
+const HISTORICO = "ementario.historico-v2";
+export function lerHistorico() {
+  try {
+    const l = JSON.parse(localStorage.getItem(HISTORICO));
+    if (Array.isArray(l)) return l.flatMap(p => {
+      const quando = new Date(p?.quando ?? 0);
+      const r = retratoPesquisa(p, p?.total, p?.escopo, Number.isNaN(+quando) ? new Date(0) : quando);
+      return r ? [r] : [];
+    }).slice(0, QUANTAS);
+  } catch {}
+  return lerRecentes().flatMap(q => { const p = retratoPesquisa({ q }, null); return p ? [p] : []; });
+}
+export function lembrarPesquisa(p) {
+  if (!p) return;
+  try {
+    const url = enderecoPesquisa(p);
+    localStorage.setItem(HISTORICO, JSON.stringify([p, ...lerHistorico().filter(x => enderecoPesquisa(x) !== url)].slice(0, QUANTAS)));
+  } catch {}
+}
+export function esquecerRecentes() { try { localStorage.removeItem(HISTORICO); localStorage.removeItem(RECENTES); } catch { /* idem */ } }
 // número ao lado de "Minha pasta", em todas as páginas
 function contar() { const n = lerPasta().length; for (const x of document.querySelectorAll("[data-pasta]")) { x.textContent = n || ""; x.hidden = !n; } }
 if (typeof document !== "undefined") {

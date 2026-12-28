@@ -2,9 +2,28 @@
 import { semAcento, radical, tokens, VAZIAS } from "./nucleo/texto.js";
 import { FALA } from "./nucleo/busca.js";
 import { GRUPOS } from "./nucleo/sinonimos.js";
-import { sugerirLegislacao, interpretarConsultaLegislacao } from "./nucleo/legislacao.js";
+import { DIPLOMAS, sugerirLegislacao, interpretarConsultaLegislacao } from "./nucleo/legislacao.js";
 import { esc, num, paginaTema } from "./formatar.js";
 import { ranquearTemas } from "./pesquisa-inteligente.js";
+
+// Busca apenas os diplomas que o índice já reconhece. Não confunde siglas exatas
+// (CP x CPP) nem as versões históricas dos códigos.
+const normalLei = (s) => semAcento(String(s ?? "")).replace(/(\d)\.(?=\d)/g, "$1").replace(/[^a-z0-9]+/g, " ").trim();
+export const rotuloDiploma = d => d.nome === d.sigla ? d.nome : d.sigla + " — " + d.nome;
+export function buscarDiplomas(texto, diplomas = DIPLOMAS) {
+  const q = normalLei(texto), termos = q.split(" ").filter(Boolean);
+  return diplomas.flatMap(d => {
+    const numero = d.numeroLei ?? d.numeroLC ?? d.numeroDL;
+    const ano = d.ano ? String(d.ano) : "";
+    const nomes = [d.codigo, d.sigla, d.nome, d.lei, rotuloDiploma(d), ...(d.aliases ?? []), numero,
+      numero && ano ? numero + "/" + ano : "", numero && ano ? numero + "/" + ano.slice(-2) : "",
+      numero && ano ? "lei " + numero + "/" + ano.slice(-2) : ""].map(normalLei).filter(Boolean);
+    const conjunto = nomes.join(" ");
+    const pontos = !q ? 1 : nomes.includes(q) ? 4 : nomes.some(n => n.startsWith(q)) ? 3 :
+      termos.every(t => conjunto.includes(t)) ? 2 : 0;
+    return pontos ? [{ d, pontos }] : [];
+  }).sort((a,b) => b.pontos - a.pontos || Number(!!a.d.revogada) - Number(!!b.d.revogada) || a.d.nome.localeCompare(b.d.nome, "pt-BR")).map(x => x.d);
+}
 
 const palavras = (t) => semAcento(t).split(/[^a-z0-9]+/).filter(Boolean);
 const TERMOS = [...new Set(GRUPOS.flat().map((x) => x.trim()).filter((x) => x.includes(" ") || x.length > 8))].map((t) => [t, palavras(t)]);

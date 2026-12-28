@@ -43,7 +43,8 @@ export function htmlListaDiplomas(diplomas, { aberto = "", filtro = "" } = {}) {
   return `<div class="leg-arvore">${diplomas.map((d) => {
     const info = diplomaPorId(d.codigo) ?? d;
     const expandido = Boolean(filtro || aberto === d.codigo);
-    const artigos = (d.artigos ?? []).slice(0, expandido ? 40 : 12);
+    const artigos = d.artigos ?? [], limite = filtro ? 40 : 12;
+    const item = a => `<li><a href="?modo=legislacao&ref=${encodeURIComponent(a.id)}" data-leg-ref="${esc(a.id)}"><span>${esc(a.rotulo || formatarLegislacao(a.id, { curto: true }))}</span><small>${num(a.n)} ${a.n === 1 ? "decisão" : "decisões"}</small></a></li>`;
     return `<details class="leg-diploma" data-diploma="${esc(d.codigo)}"${expandido ? " open" : ""}>
       <summary>
         <span class="leg-dip-nome"><b>${esc(d.nome || info.nome)}</b>${d.revogada ? ' <span class="selo-leg">Revogada</span>' : ""}${d.lei && d.lei !== d.nome ? ` <small>${esc(d.lei)}</small>` : ""}</span>
@@ -51,7 +52,7 @@ export function htmlListaDiplomas(diplomas, { aberto = "", filtro = "" } = {}) {
       </summary>
       ${d.redacao ? `<p class="nota leg-redacao">${esc(d.redacao)}${d.url ? ` <a href="${esc(d.url)}" target="_blank" rel="noopener">Texto oficial (Planalto)</a>` : ""}</p>` : ""}
       ${artigos.length
-        ? `<ul class="leg-artigos">${artigos.map((a) => `<li><a href="?modo=legislacao&ref=${encodeURIComponent(a.id)}" data-leg-ref="${esc(a.id)}"><span>${esc(a.rotulo || formatarLegislacao(a.id, { curto: true }))}</span><small>${num(a.n)} ${a.n === 1 ? "decisão" : "decisões"}</small></a></li>`).join("")}</ul>`
+        ? `<ul class="leg-artigos">${artigos.slice(0, limite).map(item).join("")}</ul>${artigos.length > limite ? `<template data-artigos-extras>${artigos.slice(limite).map(item).join("")}</template><button class="botao texto leg-ver-todos" type="button" data-ver-artigos data-total="${artigos.length}" aria-expanded="false">Ver todos os ${num(artigos.length)} artigos</button>` : ""}`
         : `<p class="nota">Sem artigos detalhados neste recorte. <a href="./?leg=${encodeURIComponent(d.codigo)}">Ver todas as decisões</a></p>`}
     </details>`;
   }).join("")}</div>`;

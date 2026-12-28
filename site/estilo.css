@@ -1338,3 +1338,30 @@ details.leg-secao > summary { cursor: pointer; color: var(--caneta); font-weight
   #formLei .campo { padding-inline: .45rem; }
   #formLei label { font-size: .95rem; }
 }
+
+/* Dispositivos selecionados e combinação de filtros. */
+#leisEscolhidas { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; }
+#leisEscolhidas button { text-align: left; white-space: normal; }
+.lei-adicao { display: grid; gap: .5rem; align-items: start; }
+#leiAdicionar { justify-self: start; }
+#leiPrevia { font-size: .95rem; }
+.leg-combinar { display: grid; gap: .25rem; margin-top: .75rem; font-weight: 600; }
+.leg-combinar select { max-width: 100%; background: var(--campo); color: var(--tinta); border: 1px solid var(--linha); border-radius: var(--raio-controle); min-height: 2.5rem; padding: .35rem; font: inherit; }
+.leg-modo-nota { align-self: center; color: var(--suave); font-weight: 600; font-size: .9rem; }
+.leg-ver-todos { margin: .35rem 0 .7rem 1rem; }
+.historico-lista { display: grid; margin-block: .5rem; }
+.historico-lista a { padding: .65rem 0; border-bottom: 1px solid var(--linha); text-decoration: none; color: var(--tinta); }
+.historico-lista a:hover b { color: var(--caneta); text-decoration: underline; }
+.historico-lista small { display: block; color: var(--suave); font-size: .9rem; margin-top: .15rem; }
+.historico-lista small:empty { display: none; }
+.historico-lista button { justify-self: end; margin-top: .4rem; }
+
+/* Seleção pesquisável de legislação dentro do diálogo. */
+.lei-autocomplete { min-width: 0; }
+.lei-lista { margin-top: .35rem; border: 1px solid var(--linha); border-radius: var(--raio-controle); background: var(--campo); overflow: hidden; }
+#leiSugestoes { max-height: min(13rem, 32dvh); overflow-y: auto; overscroll-behavior: contain; }
+#leiSugestoes [role="option"] { display: grid; gap: .15rem; padding: .65rem .75rem; cursor: pointer; border-bottom: 1px solid var(--linha); }
+#leiSugestoes [role="option"]:last-child { border-bottom: 0; }
+#leiSugestoes [role="option"]:hover, #leiSugestoes [aria-selected="true"] { background: var(--mesa); color: var(--caneta); }
+#leiSugestoes small { color: var(--suave); font-size: .875rem; }
+#leiSemSugestoes { padding: .65rem .75rem; margin: 0; }

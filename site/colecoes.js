@@ -1,3 +1,4 @@
+import { formatarLegislacao } from "./nucleo/legislacao.js";
 // Coleções locais: o acórdão continua em Minha pasta, mesmo se a coleção for excluída.
 export const CHAVE_COLECOES = "ementario.colecoes-v1";
 export function lerColecoes() {
@@ -36,6 +37,7 @@ export function retratoPesquisa(e, total, escopo = [], data = new Date()) {
     if (k === "de" || k === "ate") { if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) filtros[k] = v; }
     else if (Array.isArray(v)) { const l=v.filter(x => typeof x === "string" && x.length <= 200).slice(0,50); if (l.length) filtros[k] = l; }
   }
+  if (filtros.legislacao?.length > 1 && e.filtros?.legModo === "qualquer") filtros.legModo = "qualquer";
   if (!e.q.trim() && !filtros.legislacao?.some(x => x.trim())) return null;
   return { q:e.q.trim(), t, filtros, ordem:["recentes", "citacoes"].includes(e.ordem) ? e.ordem : "relevancia", total:Number.isInteger(total) && total >= 0 ? total : null, escopo:Array.isArray(escopo) ? escopo.filter(x=>typeof x==="string").slice(0,50) : [], quando:data.toISOString() };
 }
@@ -43,8 +45,13 @@ export function enderecoPesquisa(p) {
   const u = new URLSearchParams(); if (p.q) u.set("q",p.q);
   for (const t of p.t?.length ? p.t : p.escopo ?? []) u.append("t",t);
   for (const k of CAMPOS_FILTRO) for (const v of [p.filtros?.[k]].flat()) if (v) u.append(k === "legislacao" ? "leg" : k,v);
+  if (p.filtros?.legislacao?.length > 1 && p.filtros.legModo === "qualquer") u.set("legModo", "qualquer");
   if (["recentes", "citacoes"].includes(p.ordem)) u.set("ordem",p.ordem);
   return "./?" + u;
+}
+export function tituloPesquisa(p) {
+  const leis = (p.filtros?.legislacao ?? []).map(id => formatarLegislacao(id, { curto: true })).join(p.filtros?.legModo === "qualquer" ? " ou " : " + ");
+  return [p.q, leis].filter(Boolean).join(" · ");
 }
 export const pesquisasDe = c => Array.isArray(c?.pesquisas) ? c.pesquisas.flatMap(p => {
   if(typeof p?.id !== "string") return [];

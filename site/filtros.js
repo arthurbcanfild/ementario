@@ -29,7 +29,7 @@ function htmlFiltroLegislacao(estado, facetas, catalogoLeg) {
       <div class="leg-sugestoes" data-leg-sugestoes hidden></div>
     </div>
     <ul data-leg-lista>${itensAtivos}${sugestoesIniciais}</ul>
-    <p class="nota">A precisão depende da versão do índice. Nas bases antigas, a busca usa uma aproximação textual.</p>
+    <label class="leg-combinar" ${selecionadas.length < 2 ? "hidden" : ""}>Combinar artigos<select data-leg-modo><option value="todos">Todos os artigos</option><option value="qualquer"${estado.filtros.legModo === "qualquer" ? " selected" : ""}>Qualquer artigo</option></select></label>
   </details></div>`;
 }
 
@@ -69,6 +69,11 @@ export function ligarBuscaFiltros(caixa, obterCatalogoLeg = () => null) {
     if (existente) { existente.checked = true; return; }
     lista.insertAdjacentHTML("afterbegin", `<li data-rotulo="${esc(rotulo)}"><label><input type="checkbox" name="legislacao" value="${esc(id)}" checked><span>${esc(rotulo)}</span></label></li>`);
   };
+  const atualizarModo = () => {
+    const label = caixa.querySelector(".leg-combinar");
+    if (label) label.hidden = caixa.querySelectorAll('input[name="legislacao"]:checked').length < 2;
+  };
+  caixa.addEventListener("change", atualizarModo);
   caixa.addEventListener("input", (e) => {
     const legInput = e.target.closest("[data-leg-busca]");
     if (legInput) {
@@ -89,7 +94,7 @@ export function ligarBuscaFiltros(caixa, obterCatalogoLeg = () => null) {
     const b = e.target.closest("[data-leg-escolher]");
     if (!b) return;
     const detalhe = b.closest("details");
-    adicionarLeg(detalhe, b.dataset.legEscolher, b.dataset.legRotulo);
+    adicionarLeg(detalhe, b.dataset.legEscolher, b.dataset.legRotulo); atualizarModo();
     const input = detalhe.querySelector("[data-leg-busca]");
     const box = detalhe.querySelector("[data-leg-sugestoes]");
     if (input) input.value = "";
@@ -99,11 +104,14 @@ export function ligarBuscaFiltros(caixa, obterCatalogoLeg = () => null) {
     const legInput = e.target.closest("[data-leg-busca]");
     if (!legInput || e.key !== "Enter") return;
     const { refs } = interpretarConsultaLegislacao(legInput.value);
-    const primeiro = refs[0] ?? sugerirLegislacao(legInput.value, obterCatalogoLeg(), 1)[0];
-    if (!primeiro) return;
     e.preventDefault();
+    const sugestoes = refs.length ? refs : sugerirLegislacao(legInput.value, obterCatalogoLeg(), 6);
+    if (!refs.length && sugestoes.length !== 1) {
+      legInput.dispatchEvent(new Event("input", { bubbles: true }));
+      return;
+    }
     const detalhe = legInput.closest("details");
-    adicionarLeg(detalhe, primeiro.id, primeiro.rotulo);
+    for (const ref of sugestoes) adicionarLeg(detalhe, ref.id, ref.rotulo); atualizarModo();
     legInput.value = "";
     const box = detalhe.querySelector("[data-leg-sugestoes]");
     if (box) { box.hidden = true; box.replaceChildren(); }
@@ -116,6 +124,7 @@ export function lerFiltros(caixa, estado, tribunais) {
     if (i.type === "date") { if (i.value) f[i.name] = i.value; }
     else if (i.checked) (f[i.name] ??= []).push(i.value);
   }
+  if (f.legislacao?.length > 1 && caixa.querySelector("[data-leg-modo]")?.value === "qualquer") f.legModo = "qualquer";
   if (f.de && f.ate && f.de > f.ate) return { erro: "A data inicial deve ser anterior ou igual à final." };
   const marcados = [...caixa.querySelectorAll("[data-escopo] input:checked")].map(i => i.value);
   if (!marcados.length) return { erro: "Escolha pelo menos um tribunal." };

@@ -282,3 +282,55 @@ test("busca guiada aceita inciso em algarismos comuns sem adivinhar a lei", asyn
     assert.equal(r.textoRestante, "");
   }
 });
+
+test("catálogo permite revelar todos os artigos sem preencher a árvore inicialmente", async () => {
+  const { htmlListaDiplomas } = await import("../site/legislacao-catalogo.js");
+  const artigos = Array.from({ length: 150 }, (_, i) => ({ id: "CP:" + (i+1), n: 1 }));
+  const h = htmlListaDiplomas([{ codigo: "CP", nome: "Código Penal", n:150, artigos }]);
+  assert.equal((h.split("<template")[0].match(/data-leg-ref=/g) ?? []).length, 12);
+  assert.match(h, /data-total="150"/);
+  assert.match(h, /data-leg-ref="CP:150"/);
+});
+test("histórico recupera consultas antigas e preserva o modo qualquer e escopo", async () => {
+  const { lerHistorico, lembrarPesquisa, esquecerRecentes, lembrar } = await import("../site/guardados.js");
+  const { retratoPesquisa, enderecoPesquisa, tituloPesquisa } = await import("../site/colecoes.js");
+  const { acompanhar, lerAcompanhados, conferir, idDaPesquisa } = await import("../site/acompanhar.js");
+  const armazenamento = new Map();
+  globalThis.localStorage = { getItem: k => armazenamento.get(k) ?? null, setItem: (k,v) => armazenamento.set(k,v), removeItem: k => armazenamento.delete(k) };
+  lembrar("dano moral");
+  assert.equal(lerHistorico()[0].q, "dano moral");
+  const e = { q:"", t:["STJ"], filtros:{ legislacao:["CP:155:P4:II","CPP:226"], legModo:"qualquer", de:"2024-01-01" }, ordem:"citacoes" };
+  const p = retratoPesquisa(e, 100, ["STJ"]);
+  lembrarPesquisa(p); lembrarPesquisa(p);
+  const h = lerHistorico();
+  assert.equal(h.length, 2);
+  assert.deepEqual(h[0].filtros,e.filtros);
+  assert.match(tituloPesquisa(h[0]), / ou /);
+  const params = new URL(enderecoPesquisa(h[0]), "https://exemplo.test").searchParams;
+  assert.deepEqual(params.getAll("leg"),e.filtros.legislacao);
+  assert.deepEqual(params.getAll("t"), e.t);
+  assert.equal(params.get("de"),"2024-01-01");
+  assert.equal(params.get("ordem"),"citacoes");
+  assert.equal(params.get("legModo"),"qualquer");
+  assert.equal(acompanhar(e,["STJ"],["3aax"],"b1","3a0"),"ok");
+  const a=lerAcompanhados()[0];
+  assert.equal(a.id,idDaPesquisa(e));
+  assert.equal(conferir(a,["3aax","3aby"],"b2","3a0").novos,1);
+  esquecerRecentes(); assert.deepEqual(lerHistorico(),[]);
+});
+
+test("autocomplete de diplomas reconhece sigla, apelidos, números e acentos", async () => {
+  const { buscarDiplomas } = await import("../site/sugestoes.js");
+  const primeiro = q => buscarDiplomas(q)[0]?.codigo;
+  assert.equal(primeiro("cp"), "CP");
+  assert.equal(primeiro("CPP"), "CPP");
+  assert.equal(primeiro("CPC/73"), "CPC1973");
+  assert.equal(primeiro("codigo civil"), "CC");
+  assert.equal(primeiro("maria da penha"), "L11340");
+  assert.equal(primeiro("11.340/06"), "L11340");
+  assert.equal(primeiro("8.078"), "CDC");
+  assert.equal(primeiro("lei 8.078/90"), "CDC");
+  assert.equal(primeiro("2.848"), "CP");
+  assert.equal(primeiro("constituição"), "CF");
+  assert.equal(buscarDiplomas("xyz sem lei").length, 0);
+});
