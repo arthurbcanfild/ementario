@@ -13395,5 +13395,1319 @@
   "sumulas": [],
   "temas": [],
   "vigiar": "representacao comercial|representante comercial.*4\\.?886"
+ },
+ {
+  "slug": "homicidio-qualificado",
+  "titulo": "Homicídio qualificado e feminicídio",
+  "area": "Criminal",
+  "pergunta": "O juiz pode tirar uma qualificadora do homicídio antes de o caso ir ao júri?",
+  "apelidos": "motivo fútil, motivo torpe, meio cruel, surpresa, emboscada, recurso que dificultou a defesa da vítima, feminicídio, art. 121, pronúncia, crime hediondo, matar mulher",
+  "pesquisa": "homicídio qualificado pronúncia exclusão qualificadoras",
+  "tambem": [
+   "qualificadora manifestamente improcedente pronúncia",
+   "decote de qualificadora homicídio",
+   "homicídio motivo fútil qualificadora",
+   "homicídio motivo torpe qualificadora",
+   "homicídio qualificadora meio cruel",
+   "qualificadora recurso que dificultou a defesa da vítima",
+   "feminicídio qualificadora",
+   "feminicídio crime autônomo Lei 14.994",
+   "homicídio ciúmes motivo fútil"
+  ],
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "qualificadora|feminicid",
+  "noTexto": "\\bpronuncia|feminicid",
+  "foraDoTitulo": "furto|roubo|latrocinio|prisao preventiva|excesso de (?:prazo|linguagem)|estelionato|lesao corporal|revisao criminal|embargos de declaracao|embargos declaratorios|indeferimento liminar|\\b182\\b|^(?!.*14\\.994).*(?:dosimetria|pena-base|execucao|contrari[ao]s? a(?:s)? prova)",
+  "lados": {
+   "favor": "Tiraram ao menos uma qualificadora",
+   "contra": "Mantiveram as qualificadoras para o júri"
+  },
+  "recortes": [
+   {
+    "nome": "Motivo fútil ou torpe",
+    "regra": "\\bfutil|\\btorpe"
+   },
+   {
+    "nome": "Surpresa ou emboscada",
+    "regra": "dificult(?:ou|e|asse|ado|ar|a|ava)(?: ou (?:tornou|torne|torna) impossivel)? a defesa|impossibilit[a-z]+ a defesa|surpresa|emboscada|a traicao|dissimulac"
+   },
+   {
+    "nome": "Meio cruel ou perigo comum",
+    "regra": "meio cruel|perigo comum|asfixia|crueldade"
+   },
+   {
+    "nome": "Feminicídio",
+    "regra": "feminicid|condicao (?:de|do sexo) (?:mulher|feminino)|sexo feminino"
+   },
+   {
+    "nome": "Ciúme e fim de relacionamento",
+    "regra": "ciume|(?:termino|fim|rompimento) d[eo] (?:relacionamento|namoro|casamento)|inconformad[oa] com"
+   },
+   {
+    "nome": "Discussão ou briga antes",
+    "regra": "discuss(?:ao|oes)|desavenca|briga|desentendimento|animosidade|luta corporal"
+   },
+   {
+    "nome": "Dolo eventual e trânsito",
+    "regra": "dolo eventual|transito|velocidade|embriag"
+   },
+   {
+    "nome": "Lei do feminicídio de 2024",
+    "regra": "14\\.994|121-a"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [],
+  "stf": {},
+  "vigiar": "homicidio[^.]{0,120}qualificad|feminicid"
+ },
+ {
+  "slug": "decisao-do-juri",
+  "titulo": "Júri que decide contra as provas",
+  "area": "Criminal",
+  "pergunta": "Quando o tribunal manda fazer outro júri porque os jurados decidiram contra as provas?",
+  "apelidos": "anular júri, novo júri, soberania dos veredictos, art. 593, clemência, absolvição pelos jurados, recorrer do júri, prisão logo depois do júri",
+  "pesquisa": "júri decisão manifestamente contrária à prova dos autos",
+  "tambem": [
+   "soberania dos veredictos anulação novo julgamento",
+   "júri absolvição quesito genérico clemência",
+   "tribunal do júri versão amparada no conjunto probatório",
+   "art. 593 III d Código de Processo Penal júri",
+   "tema 1087 júri",
+   "tema 1068 execução imediata júri",
+   "júri condenação contrária à prova dos autos cassação do veredicto"
+  ],
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "contrari[ao]s?(?: ou nao)? a(?:s)? provas?|contrariedade a(?:s)? provas?|clemencia|quesito (?:absolutorio )?generico|593|1\\.?087",
+  "noTexto": "\\bjuri\\b|jurados|conselho de sentenca",
+  "foraDoTitulo": "embargos de declaracao|indeferimento liminar",
+  "lados": {
+   "favor": "Anularam a decisão dos jurados",
+   "contra": "Mantiveram a decisão dos jurados"
+  },
+  "recortes": [
+   {
+    "nome": "Absolvição por clemência",
+    "regra": "clemencia|quesito (?:absolutorio )?generico|1\\.?087"
+   },
+   {
+    "nome": "Júri absolveu e a acusação recorreu",
+    "regra": "(?:sentenca absolutoria|absolvic|absolveu|absolvid)[^.]{0,160}(?:ministerio publico|acusacao)|(?:ministerio publico|acusacao)[^.]{0,160}(?:absolvic|absolveu|absolvid)"
+   },
+   {
+    "nome": "Duas versões para o fato",
+    "regra": "(?:duas|mais de uma|uma das) (?:versoes|teses)|versao (?:apresentada|sustentada|acolhida|amparada|plausivel|que)|versoes"
+   },
+   {
+    "nome": "Legítima defesa",
+    "regra": "legitima defesa"
+   },
+   {
+    "nome": "Só qualificadora ou pena",
+    "regra": "qualificadora|dosimetria|pena-base"
+   },
+   {
+    "nome": "Prova só do inquérito ou de ouvir dizer",
+    "regra": "inquerito|inquisitori|155 do|ouvir dizer|hearsay|testemunh[a-z]* indiret"
+   },
+   {
+    "nome": "Prisão logo depois do júri",
+    "regra": "execucao (?:imediata|provisoria)|1\\.?068|492"
+   },
+   {
+    "nome": "Segundo recurso pelo mesmo motivo",
+    "regra": "segunda apelacao|segundo (?:julgamento|juri)|593, ?§ ?3|novo julgamento pelo mesmo|mesmo fundamento"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    1068,
+    1087
+   ]
+  },
+  "vigiar": "soberania dos veredictos|manifestamente contrari[ao] a(?:s)? provas?|quesito (?:absolutorio )?generico"
+ },
+ {
+  "slug": "legitima-defesa",
+  "titulo": "Legítima defesa",
+  "area": "Criminal",
+  "pergunta": "Quando a legítima defesa é aceita?",
+  "apelidos": "defesa própria, defender a família, briga, revidar agressão, excludente de ilicitude, art. 25, excesso, matar para se defender",
+  "pesquisa": "legítima defesa agressão injusta meios moderados",
+  "tambem": [
+   "legítima defesa absolvição sumária",
+   "legítima defesa excesso",
+   "legítima defesa agressões mútuas",
+   "legítima defesa lesão corporal violência doméstica",
+   "legítima defesa homicídio pronúncia",
+   "legítima defesa putativa",
+   "legítima defesa não comprovada ônus da prova",
+   "legítima defesa de terceiro",
+   "excludente de ilicitude legítima defesa absolvição"
+  ],
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "legitima defesa",
+  "noTexto": "legitima defesa",
+  "foraDoTitulo": "prisao preventiva|excesso de prazo|trafico|embargos de declaracao|embargos declaratorios|indeferimento liminar|execucao penal|falso testemunho|arma de fogo de uso",
+  "lados": {
+   "favor": "Aceitaram a legítima defesa",
+   "contra": "Não aceitaram a legítima defesa"
+  },
+  "recortes": [
+   {
+    "nome": "Excesso na defesa",
+    "regra": "excesso (?!de prazo|de linguagem)|excessiv|imoderad|desproporc|moderad"
+   },
+   {
+    "nome": "Briga com agressões dos dois",
+    "regra": "agress(?:ao|oes) (?:mutua|reciproca)|mutuas|reciproc|vias de fato|briga|luta corporal|revide|revidou"
+   },
+   {
+    "nome": "Violência doméstica",
+    "regra": "violencia domestica|maria da penha|11\\.340|ambito domestico"
+   },
+   {
+    "nome": "Antes do júri",
+    "regra": "absolvicao sumaria|\\bpronuncia|413|415"
+   },
+   {
+    "nome": "Decisão dos jurados",
+    "regra": "jurados|conselho de sentenca|593|veredict"
+   },
+   {
+    "nome": "Quem tem de provar",
+    "regra": "onus da prova|onus (?:que|probatorio)|\\b156\\b|nao comprovad|ausencia de prova"
+   },
+   {
+    "nome": "Achou que ia ser atacado",
+    "regra": "putativ|erro de tipo|descriminante"
+   },
+   {
+    "nome": "Defender outra pessoa ou a casa",
+    "regra": "defesa de terceiro|direito de outrem|terceir[oa]s?|propriedade|patrimonio"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [],
+  "stf": {},
+  "vigiar": "legitima defesa"
+ },
+ {
+  "slug": "escuta-telefonica",
+  "titulo": "Escuta telefônica como prova",
+  "area": "Criminal",
+  "pergunta": "Quando a escuta telefônica vale como prova?",
+  "apelidos": "grampo, interceptação telefônica, telefone grampeado, Lei 9.296, prorrogação da escuta, transcrição das conversas, degravação, encontro fortuito, serendipidade",
+  "pesquisa": "interceptação telefônica nulidade fundamentação",
+  "tambem": [
+   "interceptação telefônica prorrogações sucessivas",
+   "interceptação telefônica transcrição integral",
+   "interceptação telefônica denúncia anônima diligências",
+   "interceptação telefônica encontro fortuito de provas",
+   "interceptação telefônica ausência de fundamentação ilicitude",
+   "interceptação telefônica imprescindibilidade da medida",
+   "interceptação telefônica acesso à íntegra dos áudios",
+   "interceptação telefônica fundamentação per relationem",
+   "interceptação telefônica perícia de voz"
+  ],
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "interceptac|escutas? telef|9\\.?296",
+  "noTexto": "(?:nulidade|nul[ao]s?\\b|invalid|ilicit|licitude|ilegal|legalidade|validade|\\bvalid[ao]s?\\b|fundamentac|prorrogac|transcri|degravac|imprescindib|fortuit|serendip|cerceamento|excepcional).{0,140}(?:interceptac(?:ao|oes)[^.;]{0,40}telef|escutas? telef|9\\.?296)|(?:interceptac(?:ao|oes)[^.;]{0,40}telef|escutas? telef|9\\.?296).{0,140}(?:nulidade|nul[ao]s?\\b|invalid|ilicit|licitude|ilegal|legalidade|validade|\\bvalid[ao]s?\\b|fundamentac|prorrogac|transcri|degravac|imprescindib|fortuit|serendip|cerceamento|excepcional)",
+  "foraDoTitulo": "improbidade|disciplinar|crime de (?:realizar )?interceptac",
+  "lados": {
+   "favor": "Anularam a escuta",
+   "contra": "Validaram a escuta"
+  },
+  "recortes": [
+   {
+    "nome": "Prorrogações da escuta",
+    "regra": "prorrogac|renovac(?:ao|oes)"
+   },
+   {
+    "nome": "Ordem do juiz sem motivação",
+    "regra": "fundamentac(?:ao|oes) (?:inidone|generic|insuficien|concret|idone|per relationem|sucinta)|(?:ausencia|falta|carencia|deficiencia) de (?:fundamentac|motivac)|per relationem|motivac"
+   },
+   {
+    "nome": "Denúncia anônima",
+    "regra": "denuncias? anonimas?|delacao anonima|apocrif|noticia anonima"
+   },
+   {
+    "nome": "Transcrição e acesso aos áudios",
+    "regra": "transcric|degravac|integra(?:lidade)? (?:d[aoe]s? )?(?:audio|midia|grava|conversa|interceptac)|acesso (?:a integra|aos audios|as midias)"
+   },
+   {
+    "nome": "Descoberta de outro crime por acaso",
+    "regra": "fortuit|serendipidade"
+   },
+   {
+    "nome": "Outros meios de investigação",
+    "regra": "outros meios|imprescindib|indispensab|subsidiari|ultima ratio|excepcionalidade"
+   },
+   {
+    "nome": "Provas que vieram da escuta",
+    "regra": "derivad|frutos? da arvore|arvore envenenada|fontes? independente|contamina"
+   },
+   {
+    "nome": "Perícia de voz",
+    "regra": "pericia (?:de voz|fonograf|fonetic)|(?:exame|pericia|comparac)[^.;]{0,30}\\bvoz|identificac[^.;]{0,30}(?:vozes|interlocutor)"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    661
+   ]
+  },
+  "vigiar": "interceptac(?:ao|oes) telef|escuta telef"
+ },
+ {
+  "slug": "provas-no-celular",
+  "titulo": "Celular e mensagens como prova",
+  "area": "Criminal",
+  "pergunta": "A polícia pode olhar o celular sem ordem do juiz?",
+  "apelidos": "mexer no celular, conversas de WhatsApp, print, senha do celular, celular apreendido, quebra de sigilo, dados telemáticos, espelhamento, WhatsApp Web, art. 5º, Tema 977",
+  "pesquisa": "acesso ao celular sem autorização judicial",
+  "tambem": [
+   "acesso a dados do celular consentimento",
+   "celular apreendido flagrante acesso conversas whatsapp",
+   "mensagens de whatsapp prova ilícita autorização judicial",
+   "devassa aparelho celular ilicitude",
+   "aparelho celular autorização do proprietário acesso",
+   "espelhamento whatsapp web",
+   "Tema 977 celular",
+   "quebra de sigilo de dados telefônicos celular apreendido",
+   "prints de whatsapp prova licitude"
+  ],
+  "filtros": {
+   "materia": [
+    "Criminal"
+   ]
+  },
+  "noTitulo": "celular|whatsapp|aparelhos? (?:telefon|eletron|apreendid)|smartphone|mensagens|sigilo de dados|dados (?:telefonic|digita|armazenad|contidos)|tema (?:n\\.? ?)?977",
+  "noTexto": "(?:acess|devassa|extra(?:c|i)|visualiz|manuse|vasculh|quebra d[eo] sigilo|desbloque|espelhament|licitude|ilicit|nulidade|prints?\\b)[^.]{0,160}(?:celular|whatsapp|aparelhos? telefon|smartphone|mensagens)|(?:celular|whatsapp|aparelhos? telefon|smartphone)[^.]{0,160}(?:acess|devassa|extra(?:c|i)|visualiz|manuse|vasculh|ilicit|licitude|nulidade|desbloque|espelhament)",
+  "foraDoTitulo": "falta (?:disciplinar )?grave|execucao penal|restituicao de coisas? apreendid|improbidade",
+  "lados": {
+   "favor": "Anularam a prova do celular",
+   "contra": "Aceitaram a prova do celular"
+  },
+  "recortes": [
+   {
+    "nome": "Autorização do dono",
+    "regra": "consent|autorizac[^.;]{0,40}(?:do|da|pelo|pela)s? (?:proprietari|titular|reu|acusad|paciente|dono|moradora|vitima|usuari)|voluntari"
+   },
+   {
+    "nome": "Celular apreendido em flagrante",
+    "regra": "flagrante"
+   },
+   {
+    "nome": "Conversas de WhatsApp",
+    "regra": "whatsapp"
+   },
+   {
+    "nome": "Quebra de sigilo pelo juiz",
+    "regra": "quebra d[eo] sigilo|(?:autorizad|deferid|determinad|precedid|amparad)[oa]s? (?:por |de |pela |em )?(?:previa )?(?:autorizacao |decisao |ordem )?judicial|mandado de busca"
+   },
+   {
+    "nome": "Print entregue por outra pessoa",
+    "regra": "prints?\\b|capturas? de tela|entreg[^.;]{0,40}(?:conversas|mensagens|celular)|interlocutor"
+   },
+   {
+    "nome": "Espelhamento e WhatsApp Web",
+    "regra": "espelhament|whatsapp web"
+   },
+   {
+    "nome": "Outras provas mantêm a condenação",
+    "regra": "fontes? independentes?|provas? (?:autonom|independent)|descoberta inevitavel|outr[ao]s (?:provas|elementos)|demais (?:provas|elementos)"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    977,
+    1148
+   ]
+  },
+  "vigiar": "(?:aparelhos?|telefones?) (?:de telefone )?celular[^.]{0,120}(?:acesso|sigilo|dados|prova)|acesso[^.]{0,80}celular|sigilo de dados telematic|whatsapp"
+ },
+ {
+  "slug": "nome-e-registro-civil",
+  "titulo": "Mudança de nome e correção de registro civil",
+  "area": "Família e sucessões",
+  "pergunta": "Quando a pessoa pode mudar o nome ou corrigir o registro?",
+  "apelidos": "trocar de nome, tirar o sobrenome do pai, sobrenome do ex, sobrenome do padrasto, nome social, mudança de gênero, erro na certidão, certidão de nascimento, dupla cidadania, Lei 14.382/2022, Lei 6.015",
+  "pesquisa": "retificação de registro civil",
+  "tambem": [
+   "alteração do prenome registro civil",
+   "exclusão de sobrenome patronímico",
+   "inclusão de sobrenome registro civil",
+   "supressão patronímico paterno",
+   "manutenção nome de casada divórcio",
+   "sobrenome cônjuge casamento registro",
+   "transgênero alteração prenome gênero",
+   "Lei 14.382/2022 prenome",
+   "retificação assento cidadania italiana"
+  ],
+  "filtros": {},
+  "noTitulo": "prenome|sobrenome|patronimic|apelido|agnome|nome (?:civil|de (?:solteir|casad)|de familia|social)|(?:alteracao|modificacao|mudanca|retificacao|exclusao|supressao|inclusao|acrescimo) (?:d[eo] )?nome|(?:retificacao|alteracao|suprimento|registro)[^.]{0,30}(?:registro civil|nascimento|casamento|obito|assento)|transgener|transexual|genero neutro",
+  "noTexto": "registro civil|registro(?:s)? (?:de nascimento|publico)|\\bassento|certidao de (?:nasc|cas|obit)|6\\.?015|sobrenome|patronimic|nome de casad",
+  "foraDoTitulo": "\\bpenal|criminal|tempo de (?:servico|contribuicao)|matricula|imove|imobiliari|inadimplen|\\bmarca|empresari|pensao|(?:investigacao|negatoria|reconhecimento)[a-z ]{0,15} de (?:paternidade|maternidade|filiacao)|filiacao socioafetiva|conflito (?:negativo |positivo )?de competencia|gratuidade|justica gratuita|abandono da causa|\\barea\\b|quinhao|reintegracao|adocao|danos morais",
+  "lados": {
+   "favor": "Autorizaram a mudança ou a correção",
+   "contra": "Negaram a mudança ou a correção"
+  },
+  "partes": {
+   "autor": "requerentes?|interessad[oa]s?|postulantes?",
+   "reu": "ministerio publico|parquet|registrador"
+  },
+  "nomes": {
+   "autor": "Quem pede a mudança",
+   "reu": "Ministério Público ou quem é contra"
+  },
+  "recortes": [
+   {
+    "nome": "Primeiro nome",
+    "regra": "prenome|primeiro nome"
+   },
+   {
+    "nome": "Tirar ou incluir sobrenome",
+    "regra": "sobrenome|patronimic|apelido de familia|apelidos de familia"
+   },
+   {
+    "nome": "Casamento e divórcio",
+    "regra": "nome de (?:solteir|casad)|divorc|conjuge|casamento|ex-(?:marido|esposa|mulher)"
+   },
+   {
+    "nome": "Padrasto, madrasta e afeto",
+    "regra": "padrasto|madrasta|entead|socioafetiv|abandono"
+   },
+   {
+    "nome": "Gênero e nome social",
+    "regra": "transgener|transexual|genero|nome social|nao[- ]binari|intersex"
+   },
+   {
+    "nome": "Erro no registro e cidadania",
+    "regra": "cidadania|erro (?:de grafia|material|evidente|no registro)|grafia|antepassad|ancestra|ascendente"
+   },
+   {
+    "nome": "Lei nova do nome (14.382/2022)",
+    "regra": "14\\.?382"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    761
+   ]
+  },
+  "vigiar": "prenome|sobrenome|patronimic|registro civil|transgener"
+ },
+ {
+  "slug": "honorarios-do-advogado",
+  "titulo": "Honorários combinados com o advogado",
+  "area": "Civil",
+  "pergunta": "O advogado pode cobrar honorários do cliente sem contrato escrito ou depois de ser dispensado?",
+  "apelidos": "advogado cobrando cliente, contrato de honorários, troca de advogado, revogação da procuração, cláusula de êxito, ad exitum, quota litis, percentual abusivo, advogado ficou com o dinheiro, arbitramento",
+  "pesquisa": "arbitramento de honorários contratuais advogado",
+  "tambem": [
+   "honorários contratuais revogação do mandato",
+   "contrato verbal honorários advocatícios arbitramento",
+   "cláusula de êxito honorários rescisão unilateral",
+   "honorários contratuais percentual abusivo redução",
+   "ação de cobrança honorários advocatícios contratuais",
+   "advogado prestação de contas retenção honorários contratuais",
+   "honorários contratuais prescrição quinquenal advogado",
+   "honorários advocatícios contratuais execução título cliente",
+   "serviços advocatícios percentual abusivo ad exitum",
+   "advogado reteve valores cliente indenização"
+  ],
+  "filtros": {},
+  "noTitulo": "honorarios advocaticios\\. contrato verbal|responsabilidade civil (?:de|do|decorrente (?:de|do)) (?:advogado|mandato)|(?:arbitramento|cobranca|arbitramento (?:judicial )?e cobranca|fixacao judicial|execucao|reserva|destaque|retencao|restituicao|contratos?)(?: direta)? (?:de|dos) (?:verba )?honorari|honorarios?(?: advocaticios?| profissionais| de advogad[oa]s?)*,? (?:contratua|convenciona|ad exitum|de exito)|servicos? (?:de )?(?:advoca|juridic)|contratos? advocatici|quota litis|ad exitum|mandato judicial|(?:contra|em face d[eo]s?) (?:ex-)?advogad|valores? (?:retid|levantad)[oa]s? (?:indevidamente )?pel[oa] advogad|(?:ex-)?advogad[oa]s? (?:que|destituid|constituid)",
+  "noTexto": "honorarios (?:advocaticios )?(?:contratua|convenciona)|contratos? (?:verbal |escrito )?de (?:prestacao de servicos? (?:advocatici|juridic)|honorarios)|arbitramento (?:judicial )?de honorarios|quota litis|clausula (?:de exito|ad exitum)|servicos? (?:de )?advoca|honorarios de exito",
+  "foraDoTitulo": "penal|crime|criminal|execucao fiscal|licitac|improbidade|desapropria|condomin|negativac|emprestimo|revisional|revisao contratual|confissao de divida|dativ|juiz leigo|predatoria|acao rescisoria|recuperacao judicial|inventario|previdenciari|usucapiao|mandado de seguranca|acidente|despejo|locacao|locaticio|educaciona|mutuo|fundeb|fundef|compra e venda|previdencia complementar|mensalidade|seguradora",
+  "lados": {
+   "favor": "Reconheceram honorários ao advogado",
+   "contra": "Negaram a cobrança ou mandaram devolver"
+  },
+  "partes": {
+   "autor": "advogad[oa]s?|causidic[oa]s?|escritorio|sociedade de advogados|patron[oa]s?|procurador(?:a|es)?",
+   "reu": "clientes?|contratantes?|mandantes?|constituintes?|outorgantes?",
+   "invertido": "prestacao de contas|exigir contas|embargos (?:a|do) (?:execucao|devedor)|declaratoria|revisional|anulatoria|indenizac"
+  },
+  "nomes": {
+   "autor": "Advogado",
+   "reu": "Cliente"
+  },
+  "recortes": [
+   {
+    "nome": "Sem contrato escrito",
+    "regra": "verba(?:l|lmente)|(?:ausencia|falta|inexistencia) de (?:contrato|estipulac|pactuac|ajuste)|tacit|sem contrato"
+   },
+   {
+    "nome": "Advogado dispensado antes do fim",
+    "regra": "revogac|destitui|rescisao (?:unilateral|antecipada|imotivada|do contrato)|rompimento|renuncia"
+   },
+   {
+    "nome": "Cláusula de êxito",
+    "regra": "exito|quota litis"
+   },
+   {
+    "nome": "Percentual alto ou abusivo",
+    "regra": "abusiv|lesao|excessiv|moderac|30 ?%|onerosidade"
+   },
+   {
+    "nome": "Prazo para cobrar",
+    "regra": "prescri"
+   },
+   {
+    "nome": "Advogado que reteve valores",
+    "regra": "reten[cg]|reteve|repasse|repassar|prestacao de contas|apropriac|levantamento de valores"
+   },
+   {
+    "nome": "Desconto direto no processo",
+    "regra": "destaque|reserva de honorarios|art\\. 22, ?§ ?4"
+   }
+  ],
+  "sumulas": [
+   363
+  ],
+  "temas": [
+   1175
+  ],
+  "stf": {},
+  "enunciados": [],
+  "vigiar": "honorarios (?:advocaticios )?contratua|quota litis|profissional liberal contra cliente"
+ },
+ {
+  "slug": "bloqueio-de-conta",
+  "titulo": "Bloqueio de conta e busca de bens do devedor",
+  "area": "Processo civil",
+  "pergunta": "O juiz pode repetir o bloqueio da conta e procurar outros bens do devedor?",
+  "apelidos": "teimosinha, Sisbajud, Bacenjud, Sniper, Infojud, Renajud, CNIB, Serasajud, penhora online, nome sujo, quebra de sigilo",
+  "pesquisa": "Sisbajud teimosinha reiteração de bloqueio",
+  "tambem": [
+   "Sisbajud nova tentativa de penhora",
+   "pesquisa de bens Infojud",
+   "Sniper pesquisa patrimonial",
+   "Serasajud inclusão do executado",
+   "CNIB indisponibilidade execução",
+   "Renajud pesquisa de veículos",
+   "consulta de bens sistemas esgotamento de diligências",
+   "penhora on line ordem legal dinheiro",
+   "expedição de ofícios localização de bens"
+  ],
+  "filtros": {},
+  "noTitulo": "sisbajud|bacenjud|bacen-jud|teimosinha|sniper|infojud|renajud|serasajud|cnib|central nacional de indisponibilidade|(?:pesquisa|busca|localizacao|consulta)[^.;]{0,40}(?:bens|patrimoni|ativos)|ativos financeiros|on.?line",
+  "noTexto": "sisbajud|bacenjud|bacen-jud|teimosinha|sniper|infojud|renajud|serasajud|cnib|central nacional de indisponibilidade|on.?line|localiza[a-z]* (?:de )?bens|oficios?",
+  "foraDoTitulo": "impenhorab|penal|crime|improbidade|prescric|citac|salari|poupanca|proventos|execuc(?:ao|oes) de alimentos",
+  "lados": {
+   "favor": "Autorizaram a busca ou o bloqueio",
+   "contra": "Negaram ou limitaram a medida"
+  },
+  "partes": {
+   "autor": "exequentes?|credor(?:a|es)?|bancos?|instituicao financeira|cooperativa|condominio|fazenda|uniao|estado|municipio",
+   "reu": "executad[oa]s?|devedor(?:a|es)?"
+  },
+  "nomes": {
+   "autor": "Quem cobra",
+   "reu": "Quem deve"
+  },
+  "recortes": [
+   {
+    "nome": "Bloqueio repetido (teimosinha)",
+    "regra": "teimosinha|reiterac(?:ao|oes)|repeticao (?:programada|automatica)"
+   },
+   {
+    "nome": "Bloqueio de dinheiro na conta",
+    "regra": "sisbajud|bacen-?jud|ativos financeiros"
+   },
+   {
+    "nome": "Sniper e outras buscas de patrimônio",
+    "regra": "sniper|ccs-?bacen|\\bccs\\b|censec|susep|prevjud|dimob|\\bdoi\\b"
+   },
+   {
+    "nome": "Declaração de renda (Infojud)",
+    "regra": "infojud|receita federal|imposto de renda|declarac(?:ao|oes) de (?:renda|bens)"
+   },
+   {
+    "nome": "Nome do devedor na Serasa",
+    "regra": "serasajud|cadastros? de inadimplentes|782"
+   },
+   {
+    "nome": "Bens indisponíveis (CNIB)",
+    "regra": "cnib|central nacional de indisponibilidade"
+   },
+   {
+    "nome": "Tentar outros meios antes",
+    "regra": "esgota|exauri"
+   },
+   {
+    "nome": "Dívida com o governo (execução fiscal)",
+    "regra": "execuc(?:ao|oes) fisca|divida ativa|185-a"
+   }
+  ],
+  "enunciados": [
+   2100
+  ],
+  "sumulas": [
+   323,
+   417,
+   560
+  ],
+  "temas": [
+   219,
+   425,
+   714,
+   1026,
+   1137,
+   1325,
+   1512
+  ],
+  "stf": {},
+  "vigiar": "sisbajud|bacen-?jud|teimosinha|infojud|renajud|serasajud|\\bcnib\\b|indisponibilidade de bens[^.]{0,60}execuc"
+ },
+ {
+  "slug": "cnh-e-passaporte-do-devedor",
+  "titulo": "CNH e passaporte de quem deve",
+  "area": "Processo civil",
+  "pergunta": "O juiz pode suspender a CNH ou o passaporte de quem deve?",
+  "apelidos": "medidas atípicas, art. 139 IV, carteira de motorista, bloqueio de cartão de crédito, apreensão de passaporte, devedor que esconde bens, luxo",
+  "pesquisa": "suspensão CNH apreensão passaporte devedor",
+  "tambem": [
+   "medidas executivas atípicas",
+   "medidas atípicas art. 139 IV CPC",
+   "suspensão da CNH execução",
+   "apreensão de passaporte execução",
+   "bloqueio cartão de crédito medida atípica",
+   "medidas coercitivas atípicas proporcionalidade",
+   "meios executivos atípicos Tema 1137",
+   "carteira nacional de habilitação medida coercitiva devedor"
+  ],
+  "filtros": {},
+  "noTitulo": "atipic|139, ?(?:inciso )?iv|passaporte|(?:cnh|habilitacao)",
+  "noTexto": "passaporte|\\bcnh\\b|carteira (?:nacional )?de (?:habilitacao|motorista)|cartao de credito|cartoes de credito|5\\.?941",
+  "foraDoTitulo": "penal|crime|transito|embriaguez|detran|homicidio|habilitacao de credito|cassacao|movimentac(?:ao|oes) (?:bancarias? )?atipic|golpe|fraude bancaria|cnib|indisponibilidade de bens",
+  "lados": {
+   "favor": "Autorizaram a medida",
+   "contra": "Negaram a medida"
+  },
+  "partes": {
+   "autor": "exequentes?|credor(?:a|es)?|bancos?|instituicao financeira|cooperativa|condominio|fazenda|uniao|estado|municipio",
+   "reu": "executad[oa]s?|devedor(?:a|es)?|paciente|impetrante"
+  },
+  "nomes": {
+   "autor": "Quem cobra",
+   "reu": "Quem deve"
+  },
+  "recortes": [
+   {
+    "nome": "Suspender a CNH",
+    "regra": "\\bcnh\\b|carteira (?:nacional )?de (?:habilitacao|motorista)|direito de dirigir"
+   },
+   {
+    "nome": "Apreender o passaporte",
+    "regra": "passaporte|saida do pais|deixar o (?:pais|brasil)"
+   },
+   {
+    "nome": "Bloquear cartão de crédito",
+    "regra": "cart(?:ao|oes) de credito"
+   },
+   {
+    "nome": "Tentar outros meios antes",
+    "regra": "esgota|exauri|subsidiari"
+   },
+   {
+    "nome": "Sinais de que esconde bens",
+    "regra": "oculta|padrao de vida|ostent|indicios de (?:que|patrimonio)|sinais (?:exteriores|de riqueza)|luxo|blindagem"
+   },
+   {
+    "nome": "Trabalho e direito de ir e vir",
+    "regra": "profiss|labor|motorista|ir e vir|locomocao"
+   },
+   {
+    "nome": "Dívida de pensão alimentícia",
+    "regra": "aliment"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [
+   1137
+  ],
+  "stf": {},
+  "vigiar": "(?:meios|medidas) (?:executiv[oa]s|coercitiv[oa]s) atipic|passaporte[^.]{0,60}(?:devedor|executad)|139, ?iv"
+ },
+ {
+  "slug": "prova-negada",
+  "titulo": "Juiz que nega a prova pedida",
+  "area": "Processo civil",
+  "pergunta": "Negar a perícia ou a testemunha anula a sentença?",
+  "apelidos": "cerceamento de defesa, julgamento antecipado, destinatário da prova, perícia negada, testemunha não ouvida, nova perícia, assinatura falsa, sentença anulada",
+  "pesquisa": "cerceamento de defesa julgamento antecipado",
+  "tambem": [
+   "cerceamento de defesa indeferimento prova testemunhal",
+   "cerceamento de defesa indeferimento prova pericial",
+   "cerceamento de defesa sentença anulada perícia grafotécnica",
+   "juiz destinatário da prova cerceamento inocorrência",
+   "cerceamento de defesa improcedência por falta de provas",
+   "cerceamento de defesa segunda perícia laudo",
+   "cerceamento de defesa preclusão especificação de provas",
+   "retorno dos autos à origem instrução probatória cerceamento",
+   "cerceamento de defesa depoimento pessoal"
+  ],
+  "filtros": {},
+  "noTitulo": "cerceamento[^]{0,350}(?:prova|pericia|testemunh|julgamento antecipado|instrucao|probatori)|(?:prova|pericia|testemunh|julgamento antecipado|instrucao|probatori)[^]{0,120}cerceamento",
+  "noTexto": "cerceamento",
+  "foraDoTitulo": "\\bpenal\\b(?! por)|criminal|crime|habeas corpus|\\bjuri\\b|trafico|disciplinar|(?<!nos |em )embargos de declaracao",
+  "lados": {
+   "favor": "Anularam a sentença",
+   "contra": "Não anularam a sentença"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|segurad[oa]|embargad[oa] exequente",
+   "reu": "banco|instituicao financeira|casa bancaria|seguradora|operadora"
+  },
+  "nomes": {
+   "autor": "Quem processa ou cobra",
+   "reu": "Quem é processado ou cobrado"
+  },
+  "recortes": [
+   {
+    "nome": "Perícia de assinatura",
+    "regra": "grafotecnic|grafologic|autenticidade d[ae]s? assinatura|assinatura (?:falsa|impugnada)|biometri"
+   },
+   {
+    "nome": "Testemunha ou depoimento",
+    "regra": "testemunh|prova oral|depoimento pessoal|audiencia de instrucao"
+   },
+   {
+    "nome": "Perícia médica ou técnica",
+    "regra": "pericia (?:medica|tecnica|contabil|judicial|de engenharia|indireta)|prova (?:pericial|tecnica)|laudo"
+   },
+   {
+    "nome": "Segunda perícia",
+    "regra": "(?:nova|segunda|renovacao d[ae]|complementacao d[aeo]|novo) (?:pericia|prova pericial|laudo)|novo laudo"
+   },
+   {
+    "nome": "Perdeu por falta de prova",
+    "regra": "(?:falta|ausencia|insuficiencia|carencia|escassez) de (?:provas?\\b|comprovacao|elementos probatorios|lastro probatorio|substrato probatorio)"
+   },
+   {
+    "nome": "Prova pedida tarde ou não especificada",
+    "regra": "preclus|especificacao d[ae]s? prov|especificar (?:as )?prov|pedido generico|generic[oa]"
+   },
+   {
+    "nome": "Contrato bancário",
+    "regra": "\\bbanc(?:os?|ari[oa]s?)\\b|instituicao financeira|cedula de credito|emprestimo"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [
+   437
+  ],
+  "stf": {
+   "RG": [
+    424
+   ]
+  },
+  "vigiar": "cerceamento de defesa|julgamento antecipado d[ao]|indeferimento d[ae] (?:producao de )?provas?"
+ },
+ {
+  "slug": "iptu",
+  "titulo": "IPTU: quem paga e quando é indevido",
+  "area": "Tributário",
+  "pergunta": "Quando a cobrança do IPTU é indevida?",
+  "apelidos": "imposto da casa, imposto predial, carnê da prefeitura, terreno vendido, dono antigo, posse, loteamento, chácara, sítio, igreja, isenção, valor venal, progressivo",
+  "pesquisa": "IPTU cobrança legitimidade do proprietário",
+  "tambem": [
+   "IPTU promitente vendedor compromisso de compra e venda",
+   "IPTU imóvel rural ITR destinação",
+   "IPTU imunidade tributária",
+   "IPTU valor venal planta genérica",
+   "IPTU alíquota progressiva",
+   "IPTU prescrição vencimento do carnê",
+   "IPTU credor fiduciário alienação fiduciária",
+   "IPTU loteamento área urbanizável melhoramentos",
+   "IPTU isenção"
+  ],
+  "filtros": {},
+  "noTitulo": "\\biptu\\b|predial e territorial|imposto predial|(?:\\barts?\\.?|\\b489(?: e|,)|tema|\\bn[.o]*)$",
+  "noTexto": "^.{0,500}(?:\\biptu\\b|predial e territorial)",
+  "foraDoTitulo": "penal|acao de despejo|cobranca de alugue|improbidade|usucapiao|direito privado|rescisao (?:contratual|de contrato)|condominiais",
+  "lados": {
+   "favor": "Afastaram ou reduziram o IPTU",
+   "contra": "Mantiveram a cobrança do IPTU"
+  },
+  "partes": {
+   "autor": "contribuintes?|impetrantes?|executad[oa]s?|excipientes?|embargantes?|proprietari[oa]s?|possuidor(?:a|es)?|empresa|sociedade empresaria|sociedade|banco|instituicao financeira|cartorio|tabeliao|loteadora|construtora",
+   "reu": "municipio|municipalidade|fazenda(?: publica)?(?: municipal)?|fisco|ente publico|ente municipal|exequentes?|impetrad[oa]|estado(?: de santa catarina)?|distrito federal",
+   "invertido": "execuc(?:ao|oes) fisca"
+  },
+  "nomes": {
+   "autor": "Contribuinte",
+   "reu": "Prefeitura"
+  },
+  "recortes": [
+   {
+    "nome": "Imóvel vendido sem registro",
+    "regra": "promitente|promessa de compra|compromisso de compra|compra e venda|\\b122\\b|registro (?:imobiliario|de imoveis)"
+   },
+   {
+    "nome": "Banco com alienação fiduciária",
+    "regra": "fiduciari|1\\.?158"
+   },
+   {
+    "nome": "Sítio ou área rural",
+    "regra": "\\bitr\\b|rural|agricol|agropecuari"
+   },
+   {
+    "nome": "Igreja, escola e poder público",
+    "regra": "imunidade|imune"
+   },
+   {
+    "nome": "Valor e alíquota",
+    "regra": "valor venal|planta generica|aliquota|progressiv|base de calculo"
+   },
+   {
+    "nome": "Loteamento e falta de estrutura",
+    "regra": "loteamento|loteador|melhoramentos|urbanizavel|expansao urbana|\\b626\\b"
+   },
+   {
+    "nome": "Terreno que não pode ser usado",
+    "regra": "preservacao permanente|ambiental|restric[^.;]{0,30}(?:uso|construir)|esvaziament"
+   },
+   {
+    "nome": "Prazo para cobrar",
+    "regra": "prescri|decaden"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [
+   160,
+   392,
+   397,
+   399,
+   614,
+   626
+  ],
+  "temas": [
+   116,
+   122,
+   174,
+   387,
+   980,
+   1158
+  ],
+  "stf": {
+   "RG": [
+    94,
+    211,
+    226,
+    385,
+    437,
+    523,
+    693,
+    1084,
+    1140,
+    1297,
+    1398,
+    1455
+   ],
+   "SV": [
+    52
+   ]
+  },
+  "vigiar": "\\biptu\\b|predial e territorial"
+ },
+ {
+  "slug": "iss",
+  "titulo": "ISS: imposto sobre serviços",
+  "area": "Tributário",
+  "pergunta": "Quando o ISS cobrado pela prefeitura é indevido ou pode ser menor?",
+  "apelidos": "ISSQN, imposto da prefeitura, nota fiscal de serviço, município competente, sociedade de médicos, advogados, contadores, alíquota fixa, obra, materiais, cartório, leasing",
+  "pesquisa": "ISS município competente local da prestação",
+  "tambem": [
+   "ISS construção civil dedução materiais base de cálculo",
+   "ISS sociedade uniprofissional alíquota fixa",
+   "ISS sociedade limitada caráter empresarial",
+   "ISS arrendamento mercantil leasing",
+   "ISS serviços notariais e registrais",
+   "ISS lista de serviços interpretação extensiva",
+   "ISS locação de bens móveis",
+   "ISS exportação de serviços",
+   "ISS serviços bancários"
+  ],
+  "filtros": {},
+  "noTitulo": "\\biss\\b|\\bissqn\\b|imposto sobre servicos|(?:\\barts?\\.?|\\b489(?: e|,)|tema|\\bn[.o]*)$",
+  "noTexto": "^.{0,500}(?:\\biss\\b|\\bissqn\\b|imposto sobre servicos)",
+  "foraDoTitulo": "penal|\\bcofins\\b|\\bcprb\\b|\\birpj\\b|improbidade|servidor",
+  "lados": {
+   "favor": "Afastaram ou reduziram o ISS",
+   "contra": "Mantiveram a cobrança do ISS"
+  },
+  "partes": {
+   "autor": "contribuintes?|impetrantes?|executad[oa]s?|excipientes?|embargantes?|proprietari[oa]s?|possuidor(?:a|es)?|empresa|sociedade empresaria|sociedade|banco|instituicao financeira|cartorio|tabeliao|loteadora|construtora",
+   "reu": "municipio|municipalidade|fazenda(?: publica)?(?: municipal)?|fisco|ente publico|ente municipal|exequentes?|impetrad[oa]|estado(?: de santa catarina)?|distrito federal",
+   "invertido": "execuc(?:ao|oes) fisca"
+  },
+  "nomes": {
+   "autor": "Contribuinte",
+   "reu": "Prefeitura"
+  },
+  "recortes": [
+   {
+    "nome": "Qual cidade pode cobrar",
+    "regra": "local d[ao] (?:prestacao|estabelecimento|servico|sede|obra)|municipio competente|competencia (?:tributaria|do municipio|para)|sujeito ativo|sujeicao ativa|estabelecimento prestador"
+   },
+   {
+    "nome": "Obra e materiais",
+    "regra": "construcao civil|materia(?:l|is) (?:empregad|utilizad|fornecid)|concreto|empreitada|incorporac"
+   },
+   {
+    "nome": "Médicos, advogados e contadores",
+    "regra": "uniprofissiona|aliquota fixa|tributacao fixa|valor fixo|sociedades? (?:de profissionais|simples|de advogados|profissiona(?:l|is))"
+   },
+   {
+    "nome": "Leasing e bancos",
+    "regra": "leasing|arrendamento mercantil|bancari|instituic(?:ao|oes) financeira"
+   },
+   {
+    "nome": "Cartórios",
+    "regra": "notaria|cartora?ri|registra(?:l|is|dor)|tabeli"
+   },
+   {
+    "nome": "Lista de serviços",
+    "regra": "lista (?:anexa|de servicos)|interpretacao extensiva|taxativ"
+   },
+   {
+    "nome": "Aluguel de máquinas e bens",
+    "regra": "locacao de bens|bens moveis"
+   },
+   {
+    "nome": "Prazo e lançamento",
+    "regra": "prescri|decaden|lancamento"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [
+   138,
+   156,
+   167,
+   274,
+   424,
+   524
+  ],
+  "temas": [
+   91,
+   132,
+   198,
+   354,
+   355,
+   398,
+   403,
+   1323
+  ],
+  "stf": {
+   "RG": [
+    125,
+    212,
+    247,
+    287,
+    296,
+    300,
+    581,
+    590,
+    688,
+    816,
+    881,
+    885,
+    918,
+    1020,
+    1210
+   ],
+   "SV": [
+    31
+   ]
+  },
+  "vigiar": "\\biss\\b|\\bissqn\\b|imposto sobre servicos"
+ },
+ {
+  "slug": "icms-na-venda-para-outro-estado",
+  "titulo": "ICMS na venda para outro estado (Difal)",
+  "area": "Tributário",
+  "pergunta": "A empresa pode deixar de pagar a diferença de ICMS (Difal)?",
+  "apelidos": "diferencial de alíquota, DIFAL, venda interestadual, loja virtual, e-commerce, consumidor final, Simples Nacional, anterioridade, compra em outro estado",
+  "pesquisa": "ICMS DIFAL Lei Complementar 190/2022",
+  "tambem": [
+   "ICMS diferencial de alíquota consumidor final não contribuinte",
+   "ICMS diferencial de alíquota Simples Nacional",
+   "DIFAL anterioridade anual nonagesimal",
+   "DIFAL Tema 1093 modulação",
+   "DIFAL Tema 1266",
+   "DIFAL consumidor final contribuinte Lei Kandir",
+   "ICMS diferencial de alíquota ativo imobilizado uso e consumo",
+   "DIFAL fundo de combate à pobreza"
+  ],
+  "filtros": {},
+  "noTitulo": "difal|diferencia(?:l|is) de aliquota|diferenca de aliquota|(?:\\barts?\\.?|\\b489(?: e|,)|tema|\\bn[.o]*)$",
+  "noTexto": "^.{0,700}(?:difal|diferencia(?:l|is) de aliquota|diferenca de aliquota)",
+  "foraDoTitulo": "penal|crime|\\bcofins\\b",
+  "lados": {
+   "favor": "Livraram a empresa do Difal",
+   "contra": "Mantiveram a cobrança do Difal"
+  },
+  "partes": {
+   "autor": "contribuintes?|impetrantes?|executad[oa]s?|excipientes?|embargantes?|proprietari[oa]s?|possuidor(?:a|es)?|empresa|sociedade empresaria|sociedade|banco|instituicao financeira|cartorio|tabeliao|loteadora|construtora",
+   "reu": "municipio|municipalidade|fazenda(?: publica)?(?: municipal)?|fisco|ente publico|ente municipal|exequentes?|impetrad[oa]|estado(?: de santa catarina)?|distrito federal",
+   "invertido": "execuc(?:ao|oes) fisca"
+  },
+  "nomes": {
+   "autor": "Empresa",
+   "reu": "Estado"
+  },
+  "recortes": [
+   {
+    "nome": "Cobrança em 2022",
+    "regra": "anterioridade|nonagesimal|\\b7\\.?066\\b|1\\.?266|exercicio(?: financeiro)? de 2022"
+   },
+   {
+    "nome": "Antes de 2022, sem lei complementar",
+    "regra": "1\\.?093|5\\.?469|modula"
+   },
+   {
+    "nome": "Empresa do Simples",
+    "regra": "simples nacional|\\b517\\b|1\\.?284"
+   },
+   {
+    "nome": "Compra para uso próprio",
+    "regra": "consumidor(?:es)? fina(?:l|is),? contribuinte|uso e consumo|uso ou consumo|ativo (?:imobilizado|fixo|permanente)|1\\.?369|1\\.?331"
+   },
+   {
+    "nome": "Venda a quem não é contribuinte",
+    "regra": "nao[- ]contribuinte"
+   },
+   {
+    "nome": "Devolução do que foi pago",
+    "regra": "restitui|compensac|repeticao|\\b166\\b|deposito"
+   },
+   {
+    "nome": "Fundo de combate à pobreza",
+    "regra": "pobreza|fecp|fecop"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [
+   261,
+   1363,
+   1369
+  ],
+  "stf": {
+   "RG": [
+    517,
+    615,
+    1093,
+    1266,
+    1284,
+    1331
+   ]
+  },
+  "vigiar": "\\bdifal\\b|diferencia(?:l|is) de aliquota"
+ },
+ {
+  "slug": "demissao-de-servidor",
+  "titulo": "Demissão e processo disciplinar do servidor",
+  "area": "Administrativo",
+  "pergunta": "Quando a punição do servidor público é anulada?",
+  "apelidos": "PAD, processo administrativo disciplinar, sindicância, funcionário público demitido, suspensão, advertência, abandono de cargo, faltas, cassação de aposentadoria, policial expulso, reintegração",
+  "pesquisa": "servidor processo administrativo disciplinar demissão",
+  "tambem": [
+   "processo administrativo disciplinar nulidade cerceamento de defesa",
+   "processo disciplinar prescrição da pretensão punitiva servidor",
+   "demissão servidor proporcionalidade da pena",
+   "abandono de cargo servidor demissão",
+   "processo administrativo disciplinar prova emprestada",
+   "processo disciplinar comissão processante imparcialidade",
+   "demissão servidor reintegração ao cargo",
+   "cassação de aposentadoria processo disciplinar",
+   "policial militar exclusão processo administrativo disciplinar"
+  ],
+  "filtros": {},
+  "noTitulo": "disciplinar|demissao|sindicancia|abandono de cargo|reintegracao|cassacao de aposentadoria|\\bpad\\b",
+  "noTexto": "disciplinar|sindicancia|\\bpad\\b",
+  "foraDoTitulo": "(?:direito|processo|processual|execucao|materia) penal\\b|agravo (?:em|de) execucao|apenad|reeducand|trabalhista|estagio probatorio|conselho (?:regional|federal)|\\boab\\b|conselheir[oa] tutelar|acao (?:civil publica )?(?:de|por) (?:ato de )?improbidade|direito tributari|notari|empregad[oa] public|detento|remocao|licitac|contrato administrativo|habeas corpus|aluno|magistrad|juiz de direito|(?<!\\bnos )embargos (?:de declaracao|declaratorios)",
+  "lados": {
+   "favor": "Deram razão ao servidor",
+   "contra": "Mantiveram a punição"
+  },
+  "partes": {
+   "autor": "servidor(?:a|es|as)?|ex-servidor(?:a)?|policia(?:l|is)|professor(?:a)?|impetrantes?|militar",
+   "reu": "estado(?: d[eo] [a-z ]{3,20})?|uniao|municipio|distrito federal|ente publico|fazenda publica|autarquia|administracao|universidade|instituto|inss|iprev"
+  },
+  "nomes": {
+   "autor": "Servidor",
+   "reu": "Poder público"
+  },
+  "recortes": [
+   {
+    "nome": "Falta de defesa ou prejuízo",
+    "regra": "cerceamento|ampla defesa|prejuizo|pas de nullite"
+   },
+   {
+    "nome": "Tamanho da pena",
+    "regra": "proporcional|razoabilidade|desproporcion|dosimetria|665|650"
+   },
+   {
+    "nome": "Prazo para punir",
+    "regra": "prescri|635|140 dias"
+   },
+   {
+    "nome": "Prova emprestada e gravações",
+    "regra": "prova emprestada|591|interceptac|compartilhamento"
+   },
+   {
+    "nome": "Abandono de cargo e faltas",
+    "regra": "abandono de cargo|inassiduidade|animus abandonandi|faltas injustificadas|ausencia injustificada"
+   },
+   {
+    "nome": "Comissão que conduz o processo",
+    "regra": "comissao (?:processante|disciplinar|de sindicancia|de inquerito)|membros? da comissao|suspeicao|impediment|imparcialidade"
+   },
+   {
+    "nome": "Absolvição na Justiça criminal",
+    "regra": "absolvi|independencia (?:das|entre as) (?:instancias|esferas)|esfera (?:penal|criminal)|sentenca penal"
+   },
+   {
+    "nome": "Policial e militar",
+    "regra": "policia(?:l|is)|militar"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [
+   591,
+   592,
+   611,
+   635,
+   641,
+   650,
+   651,
+   665,
+   672,
+   674
+  ],
+  "temas": [],
+  "stf": {
+   "RG": [
+    565
+   ],
+   "SV": [
+    5
+   ]
+  },
+  "vigiar": "processo administrativo disciplinar|sindicancia|demissao de servidor|pena de demissao|abandono de cargo|infracao disciplinar"
+ },
+ {
+  "slug": "devolver-dinheiro-ao-poder-publico",
+  "titulo": "Devolver dinheiro ao poder público",
+  "area": "Administrativo",
+  "pergunta": "Quem recebeu do poder público por engano fica livre de devolver?",
+  "apelidos": "reposição ao erário, pagamento a mais, erro da administração, desconto em folha, boa-fé, verba alimentar, servidor, pensionista, ressarcimento, tribunal de contas, liminar cassada",
+  "pesquisa": "servidor valores recebidos boa-fé devolução",
+  "tambem": [
+   "servidor reposição ao erário erro da administração",
+   "servidor pagamento indevido Tema 1009",
+   "servidor verba alimentar irrepetibilidade boa-fé",
+   "servidor desconto em folha valores pagos a maior",
+   "servidor tutela revogada devolução de valores",
+   "ressarcimento ao erário prescrição tribunal de contas",
+   "ressarcimento ao erário valores recebidos indevidamente servidor",
+   "pensão valores recebidos após falecimento do servidor restituição",
+   "interpretação errônea da lei pagamento indevido servidor"
+  ],
+  "filtros": {},
+  "noTitulo": "boa-?fe|erario|devoluc|restituic|irrepetib|repetib|valores (?:recebidos|pagos)|pagamentos? (?:indevid|a maior)|recebimento indevido|1\\.?009|531",
+  "noTexto": "^(?=.*(?:servidor|pensionista|pensao|aposentad|militar|bolsista))(?=.*(?:devoluc|devolver|restitu|reposic|ressarc|repetic|repetib|descont))",
+  "foraDoTitulo": "(?<!policial )\\bpenal\\b|tributari|imposto|consumidor|bancari|cartao|emprestimo|improbidade|licitac|consignad|previdencia (?:privada|complementar)|plano de saude|acidente|contribuicao previdenciaria|desapropria|regime geral|seguro|habitac|compra e venda|acao popular|acao civil publica|(?<!\\bnos )embargos (?:de declaracao|declaratorios)",
+  "lados": {
+   "favor": "Livraram de devolver",
+   "contra": "Mandaram devolver"
+  },
+  "partes": {
+   "autor": "servidor(?:a|es|as)?|pensionistas?|aposentad[oa]s?|militar(?:es)?|professor(?:a|es|as)?|particular|impetrantes?",
+   "reu": "estado(?: d[eo] [a-z ]{3,20})?|uniao|municipio|distrito federal|ente publico|fazenda publica|autarquia|administracao|universidade|instituto|inss|iprev",
+   "invertido": "acao de ressarcimento|ressarcimento ao erario|acao de cobranca|execucao"
+  },
+  "nomes": {
+   "autor": "Quem recebeu",
+   "reu": "Poder público"
+  },
+  "recortes": [
+   {
+    "nome": "Erro ao interpretar a lei",
+    "regra": "interpretac(?:ao|oes) (?:erronea|equivocada)|ma interpretacao|\\b531\\b"
+   },
+   {
+    "nome": "Erro de conta ou de sistema",
+    "regra": "erro (?:operacional|administrativo|material|de calculo)|1\\.?009"
+   },
+   {
+    "nome": "Liminar que caiu",
+    "regra": "(?:liminar|tutela|decisao judicial|sentenca)[^.;]{0,120}(?:revog|cassa|reform|rescind|precari)|precari|rescisoria"
+   },
+   {
+    "nome": "Prazo para cobrar",
+    "regra": "prescri|decaden|imprescrit|\\b897\\b|\\b899\\b"
+   },
+   {
+    "nome": "Tribunal de contas",
+    "regra": "tribunal de contas|\\btcu\\b|\\btce\\b|tomada de contas"
+   },
+   {
+    "nome": "Desconto em folha",
+    "regra": "descont"
+   },
+   {
+    "nome": "Pensionistas",
+    "regra": "pensionista|pensao por morte"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [
+   531,
+   1009,
+   692
+  ],
+  "stf": {
+   "RG": [
+    897,
+    899
+   ]
+  },
+  "vigiar": "pagamentos? indevid[^.]{0,60}servidor|ressarcimento ao erario|valores recebidos[^.]{0,60}(?:servidor|boa-fe)|reposicao ao erario"
+ },
+ {
+  "slug": "acumular-cargos",
+  "titulo": "Acumular cargos públicos",
+  "area": "Administrativo",
+  "pergunta": "O servidor pode ter dois cargos públicos?",
+  "apelidos": "dois empregos públicos, duas matrículas, professor, enfermeiro, médico, horário, 60 horas, acúmulo de cargos, teto, duas aposentadorias, opção por um cargo",
+  "pesquisa": "servidor acumulação de cargos públicos",
+  "tambem": [
+   "acumulação de cargos compatibilidade de horários",
+   "acumulação de cargos jornada 60 horas semanais",
+   "acumulação de cargos professor",
+   "acumulação de cargos profissional da saúde",
+   "acumulação de cargos teto remuneratório",
+   "acumulação de proventos de aposentadoria cargos",
+   "acumulação ilegal de cargos má-fé",
+   "acumulação de cargos militar",
+   "acumulação de cargo técnico ou científico professor"
+  ],
+  "filtros": {},
+  "noTitulo": "(?:acumula|cumula)[^.;]{0,60}(?:cargo|empreg|provent|aposentad|remunera|venciment|func|publicos)|dois cargos|teto",
+  "noTexto": "(?:acumula|cumula)\\w*[^.;]{0,80}(?:cargo|empreg|provent|func|aposentad)",
+  "foraDoTitulo": "\\bpenal\\b|direito tributari|processual civil e tributari|consumidor|trabalhista|auxilio-?acidente|quintos|adiciona(?:l|is)|gratificac|organismos internacionais|conflito (?:negativo|de competencia)|(?<!\\bnos )embargos (?:de declaracao|declaratorios)",
+  "lados": {
+   "favor": "Permitiram os dois cargos",
+   "contra": "Proibiram os dois cargos"
+  },
+  "partes": {
+   "autor": "servidor(?:a|es|as)?|professor(?:a|es|as)?|medic[oa]s?|enfermeir[oa]s?|impetrantes?|candidat[oa]s?|militar(?:es)?|aposentad[oa]s?|pensionistas?",
+   "reu": "estado(?: d[eo] [a-z ]{3,20})?|uniao|municipio|distrito federal|ente publico|fazenda publica|autarquia|administracao|universidade|instituto|inss|iprev"
+  },
+  "nomes": {
+   "autor": "Servidor",
+   "reu": "Poder público"
+  },
+  "recortes": [
+   {
+    "nome": "Horários e 60 horas",
+    "regra": "compatibilidade de horario|60 ?(?:\\(sessenta\\) )?horas|sessenta horas|jornada|1\\.?081"
+   },
+   {
+    "nome": "Professor",
+    "regra": "professor|magisterio|docente"
+   },
+   {
+    "nome": "Saúde",
+    "regra": "saude|medic[oa]|enfermeir|enfermagem"
+   },
+   {
+    "nome": "Cargo técnico ou científico",
+    "regra": "tecnic[oa] ou cientific|natureza tecnica|carater tecnico|cargo tecnico"
+   },
+   {
+    "nome": "Prazo para a administração agir",
+    "regra": "decaden|prescri"
+   },
+   {
+    "nome": "Três vínculos",
+    "regra": "triplic|tres (?:cargos|vinculos|aposentadorias|proventos|beneficios)"
+   },
+   {
+    "nome": "Aposentadoria e pensão",
+    "regra": "aposentad|provento|pensao"
+   },
+   {
+    "nome": "Boa-fé e punição",
+    "regra": "ma-?fe|boa-?fe|opcao|disciplinar"
+   },
+   {
+    "nome": "Militar e policial",
+    "regra": "militar|policia"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    359,
+    377,
+    384,
+    606,
+    627,
+    921,
+    1081,
+    1150
+   ]
+  },
+  "vigiar": "acumulac[^.]{0,60}(?:cargo|provento)|acumular[^.]{0,30}cargos",
+  "leis": [
+   {
+    "nome": "Emenda Constitucional 138/2025",
+    "desde": "2025-12-22",
+    "texto": "O professor pode ter outro cargo público de qualquer natureza. Antes, o segundo cargo precisava ser técnico ou científico. Os horários continuam tendo de combinar.",
+    "link": "https://www2.camara.leg.br/legin/fed/emecon/2025/emendaconstitucional-138-19-dezembro-2025-798508-publicacaooriginal-177473-pl.html"
+   }
+  ]
  }
 ]
