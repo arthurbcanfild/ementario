@@ -1577,3 +1577,4 @@ details.placar > summary.resumo-pesquisa, .resumo-pesquisa { display: flex; gap:
 #argumentos h3 { font: 700 1.1rem/1.3 Franklin, sans-serif; margin: 1.6rem 0 0; }
 .conversa .decisoes li, .bloco-casos .decisoes li, #links .decisoes li { padding: .75rem .9rem; } #links .decisoes li { display: grid; gap: .2rem; } #links .decisoes + .botao { margin-top: 1rem; }
 #links .escolhe-camara { margin-bottom: .8rem; }
+#resultado .estado-todo { margin-top: 1.1rem; }
