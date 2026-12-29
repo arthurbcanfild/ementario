@@ -91,11 +91,9 @@ export async function lerIntermediarioParte(
     if (fs.existsSync(arq)) {
       const buf = fs.readFileSync(arq);
       const arqMan = path.join(dir, "manifesto.json");
-      if (fs.existsSync(arqMan)) {
-        const man = JSON.parse(fs.readFileSync(arqMan, "utf8"));
-        if (!validarManifestoParte(man, { id, tribunal, n, versao }, tipo, buf)) return null;
-      }
-      return { buf, origem: arq };
+      // A parte que mora em outro repositório pode ter, aqui, uma versão mais nova que a publicada por lá.
+      // Nesse caso o arquivo local não serve, e a busca segue para o que foi guardado com a versão de lá.
+      if (!fs.existsSync(arqMan) || validarManifestoParte(JSON.parse(fs.readFileSync(arqMan, "utf8")), { id, tribunal, n, versao }, tipo, buf)) return { buf, origem: arq };
     }
   }
 

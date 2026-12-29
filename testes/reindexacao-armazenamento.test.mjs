@@ -10,7 +10,7 @@ import { Buscador } from "../site/nucleo/busca.js";
 import { fonteLocal } from "../indexador/fonte_local.mjs";
 import { consolidarLegislacao } from "../indexador/legislacao.mjs";
 import { consolidarCitacoes, cruzarCitacoesPartes } from "../indexador/citacoes.mjs";
-import { conferirSnapshot, sha256Hex } from "../indexador/intermediarios.mjs";
+import { conferirSnapshot, gravarIntermediariosParte, lerIntermediarioParte, sha256Hex } from "../indexador/intermediarios.mjs";
 
 function criarBaseTeste(arq) {
   execFileSync("python3", ["-c", "import sys;sys.path.insert(0,'coleta');import base;base.abrir(sys.argv[1]).close()", arq]);
@@ -348,4 +348,14 @@ test("validação HTTP do Fly: deploy/fly/testar.mjs aprova snapshot com Range 2
     await new Promise((ok) => (server ? server.close(ok) : ok()));
     fs.rmSync(pasta, { recursive: true, force: true });
   }
+});
+
+test("parte que mora em outro repositório: se a versão daqui é mais nova, usa o arquivo guardado com a versão de lá", async (t) => {
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "partes-")), fetchReal = globalThis.fetch;
+  t.after(() => { globalThis.fetch = fetchReal; fs.rmSync(pasta, { recursive: true, force: true }); });
+  const grava = (sub, versao, texto) => gravarIntermediariosParte({ pastaIntermediarios: path.join(pasta, sub), pastaPublicarParte: pasta, parteId: "TJSC-novo", tribunal: "TJSC", versao, n: 7, legBuf: Buffer.from(texto), citBuf: Buffer.from("c") });
+  grava("aqui", "nova", "daqui"); const guardado = path.join(grava("guardado", "antiga", "de lá").dir, "/");
+  globalThis.fetch = async (u) => { const f = path.join(guardado, String(u).replace(/^.*TJSC-novo-/, "")); return fs.existsSync(f) ? new Response(fs.readFileSync(f)) : new Response("", { status: 404 }); };
+  const ler = async (versao) => (await lerIntermediarioParte("legislacao.json", { id: "TJSC-novo", tribunal: "TJSC", n: 7, versao, onde: "https://exemplo/" }, { pastaPublicar: pasta, pastaIntermediarios: path.join(pasta, "aqui"), urlIntermediarios: "https://guardado/" }))?.buf.toString();
+  assert.equal(await ler("nova"), "daqui"); assert.equal(await ler("antiga-z1"), "de lá"); assert.equal(await ler("outra"), undefined);
 });
