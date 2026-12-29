@@ -47,7 +47,7 @@ jobs:
               { nome: "dados-2",   tribunais: "TST-2023 TST-2024 TST-2025 TST-2026", destino: "jurisprudencia-dados-2" },
               { nome: "dados-3",   tribunais: "TRF2 TRF6", destino: "jurisprudencia-dados-3" },
               { nome: "dados-4",   tribunais: "TJSC-novo TJDFT@2022-2023 TJBA-2026", destino: "jurisprudencia-dados-4" },
-              { nome: "dados-5",   tribunais: "TRF4-2023 TRF4-2025 TRF4-2026", destino: "jurisprudencia-dados-5" },
+              { nome: "dados-5",   tribunais: "TRF4-2023 TRF4-2025 TRF4-2026 TJMS", destino: "jurisprudencia-dados-5" },
               { nome: "dados-6",   tribunais: "TST-2022 TRSC TJSC-inicio TJRR STJ-integras-2025 STJ-integras-2026", destino: "jurisprudencia-dados-6" },
               { nome: "dados-7",   tribunais: "TJDFT@2024-", destino: "jurisprudencia-dados-7" },
               { nome: "dados-8",   tribunais: "TJPR-2026 TJBA-2022", destino: "jurisprudencia-dados-8" },

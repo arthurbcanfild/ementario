@@ -40,7 +40,7 @@ const CLASSE_MAP = {
   "agravo de instrumento em recurso de revista": "AIRR",
 };
 
-const TRIBUNAIS_SIGLAS = ["STF", "STJ", "TST", "TSE", "STM", "TJSC", "TRSC", "TJPR", "TJDFT", "TJBA", "TJRR", "TJSP", "TJRJ", "TJMG", "TJRS", "TRF1", "TRF2", "TRF3", "TRF4", "TRF5", "TRF6", "TNU"];
+const TRIBUNAIS_SIGLAS = ["STF", "STJ", "TST", "TSE", "STM", "TJSC", "TRSC", "TJPR", "TJDFT", "TJBA", "TJRR", "TJMS", "TJSP", "TJRJ", "TJMG", "TJRS", "TRF1", "TRF2", "TRF3", "TRF4", "TRF5", "TRF6", "TNU"];
 const TRIBUNAL_PROXIMO_G = new RegExp(`\\b(${TRIBUNAIS_SIGLAS.join("|")}|Superior Tribunal de Justi[çc]a|Supremo Tribunal Federal|Tribunal Superior do Trabalho)\\b`, "gi");
 
 function normalizarTribunalTexto(s) {

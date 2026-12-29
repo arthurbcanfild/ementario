@@ -24,6 +24,7 @@ import reler_tjsc
 import regras
 import regras_tj
 import tjba
+import tjms_repojus
 import tjrr
 import tjto
 import tjpr
@@ -532,6 +533,38 @@ class Superiores(unittest.TestCase):
         self.assertEqual((r["processo"], r["relator"], r["julgado"], r["publicado"], r["resultado"]), ("Apelação Cível 0800001-56.2022.8.23.0047", "Maria Relatora Ficta", "2025-06-06", "2025-06-07", "negou"))
         r = ler('<span class="segredoJustica">Segredo de justiça</span>')
         self.assertEqual((r["processo"], r["link"]), ("Apelação Cível em segredo de justiça", tjrr.SITE))
+
+    def test_tjms_da_repojus(self):
+        texto = """Tribunal de Justiça do Estado de Mato Grosso do Sul
+1ª Câmara Criminal
+Apelação Criminal - Nº 0800001-02.2024.8.12.0001 - Campo Grande
+Relator(a) – Exmo(a). Sr(a). Des. Relator Ficto
+Apelante
+: Zuleide Fictoni de Prado.
+Advogado
+: Joana Advogada Ficta (OAB: 1/MS).
+Apelado
+: Ministério Público Estadual.
+Prom. Justiça : Pedro Promotor Ficto.
+Vítima : Osvaldo Vitimoni Teste.
+%sAPELAÇÃO CRIMINAL – FURTO – RECURSO DE ZULEIDE FICTONI PRADO CONTRA
+Tribunal de Justiça do Estado de Mato Grosso do Sul
+OSVALDO VITIMONI TESTE – PENA MANTIDA.
+A C Ó R D Ã O
+Vistos, relatados e discutidos estes autos, ACORDAM, a seguinte decisão: Por
+unanimidade, negaram provimento ao recurso, nos termos do voto do Relator.
+Campo Grande, 5 de março de 2024
+"""
+        url = "https://esaj.tjms.jus.br/cjsg/getArquivo.do?cdAcordao=77&cdForo=0"
+        linha = lambda t, orgao="1ª Câmara Criminal", dia="2024-03-05": ("x", "0800001-02.2024.8.12.0001", "Apelação Criminal / Furto", "Des. Relator Ficto", orgao, dia, "2024-03-07", t, url)
+        for titulo in ("EMENTA – ", ""):  # metade das câmaras não escreve "EMENTA"
+            r, _ = tjms_repojus.converter(linha(texto % titulo))
+            self.assertTrue(r["ementa"].startswith("APELAÇÃO CRIMINAL – FURTO"), r["ementa"])
+            self.assertNotRegex(r["ementa"], "(?i)fictoni|vitimoni|promotor|Tribunal de Justiça")
+            self.assertEqual((r["uid"], r["processo"], r["relator"], r["resultado"], r["materia"], r["link"]), ("TJMS-77", "Apelação Criminal 0800001-02.2024.8.12.0001", "Relator Ficto", "negou", "Criminal", url))
+        r, _ = tjms_repojus.converter(linha(texto % "", "não tem o dever de se manifestar sobre todos os pontos levantados pela parte", "texto"))  # campos trocados na fonte
+        self.assertEqual((r["orgao"], r["julgado"]), ("1ª Câmara Criminal", "2024-03-05"))
+        self.assertIsNone(tjms_repojus.converter(linha("sem nada"))[0])
 
     def test_tjba(self):
         cabeca = "PODER JUDICIÁRIO TRIBUNAL DE JUSTIÇA DO ESTADO DA BAHIA Segunda Câmara Cível Processo: APELAÇÃO CÍVEL n. 8000001-02.2025.8.05.0001 Órgão Julgador: Segunda Câmara Cível APELANTE: %s Advogado(s): JOANA ADVOGADA FICTA APELADO: BANCO FICTO S/A e outros Advogado(s):JOSE OUTRO FICTO ACORDÃO "
