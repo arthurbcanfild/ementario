@@ -5,6 +5,7 @@
 Atualizado em 27/12/2026.
 
 ## Pronto
+- **Revisão do visual (29/12/2026):** cada área de Temas abre como uma pasta, na mesma cor do início, e o Criminal vem separado em 11 grupos (`site/divisorias.js`; um teste avisa se um tema ficar sem grupo). Um sinal só para "abre aqui" em todo o site, títulos em uma letra só, barra de resultados em uma linha, "Comparar" junto dos outros botões com a barra embaixo da tela, abas do tema em uma linha no celular. Conferido em 412, 360 e 1366 px, claro e escuro, em celular emulado; não conferido em aparelho físico nem no Safari.
 - **Site no ar desde 26/12/2026:** [arthurbcanfild.github.io/projeto-jurisprudencia](https://arthurbcanfild.github.io/projeto-jurisprudencia/). Testado no endereço real, no tamanho de um celular: início, uma pesquisa, os 20 temas listados, um tema, cobertura e "Como funciona", sem erros.
 - **STJ, últimos 5 anos:** 232.481 acórdãos na conferência de hoje, de 02/02/2022 a 26/11/2026. A coleta semanal já trouxe mais 1.571 (234.052).
 - **Pesquisa:** palavras, frase exata, exclusão, sinônimos jurídicos, filtros, placar, gráfico por ano, copiar citação e "Analisar com a minha IA". "Sem registro" e "não contratado" agora sobem na lista, em vez de serem ignorados.

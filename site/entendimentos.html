@@ -16,6 +16,7 @@
 <link rel="modulepreload" href="preferencias-leitura.js">
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="formatar.js">
+<link rel="modulepreload" href="divisorias.js">
 <link rel="modulepreload" href="sugestoes.js">
 <link rel="modulepreload" href="comparar.js">
 <link rel="modulepreload" href="nucleo/texto.js">
@@ -34,12 +35,12 @@
 <header class="topo">
   <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html" aria-current="page">Temas</a><a href="calculos.html">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
   <div class="capa"><div class="largura">
-    <h1 id="tituloTemas">Temas por <em>área</em></h1>
+    <a class="voltar" id="voltarAreas" href="entendimentos.html" hidden>Todas as áreas</a>
+    <div class="pasta-aberta"><h1 id="tituloTemas">Temas por <em>área</em></h1><p id="quantosArea" hidden></p></div>
     <div class="ordem modo-temas" id="modoTemas" role="group" aria-label="Modo de navegação">
       <button type="button" data-modo="assunto" aria-pressed="true">Por assunto</button>
       <button type="button" data-modo="legislacao" aria-pressed="false">Catálogo de leis</button>
     </div>
-    <p class="links-temas"><a href="sumulas.html?tipo=enunciado">Consultar enunciados</a></p>
     <p id="descricaoCatalogoLeg" class="descricao-catalogo-leg" hidden>Explore os artigos mais citados e abra a pesquisa de acórdãos.</p>
     <form id="filtro" role="search" hidden>
       <div class="caixa">
@@ -60,7 +61,7 @@
 </div>
 <div id="temas"><p class="carregando">Carregando…</p></div>
 <div id="naBase"></div>
-<p class="links-temas"><a href="sumulas.html">Súmulas, teses e enunciados</a> · <a href="a-decidir.html">Julgamentos pendentes no STJ, STF e TST</a></p>
+<p class="links-temas"><a href="sumulas.html">Súmulas, teses e enunciados</a> <a href="a-decidir.html">Julgamentos pendentes no STJ, STF e TST</a></p>
 <noscript><p>Para usar a pesquisa e os filtros, ative o JavaScript.</p></noscript>
 </main>
 <footer class="pe"><div class="largura">

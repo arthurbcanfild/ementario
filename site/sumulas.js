@@ -46,7 +46,8 @@ function cartao(x, idx) {
   ].filter(Boolean).join("");
   const textoHtml = destacarTexto(x.texto, est.texto);
   const questaoHtml = x.questao ? `<details class="sumula-questao"><summary>Questão submetida a julgamento</summary><p>${destacarTexto(x.questao, est.texto)}</p></details>` : "";
-  const notaSituacao = x.situacao && !x.cancelada ? `<p class="nota">Situação: ${esc(x.situacao)}</p>` : "";
+  // "Aprovado" é o normal de uma súmula: só avisa quando há algo diferente.
+  const notaSituacao = x.situacao && !x.cancelada && !/^aprovad[ao]\.?$/i.test(x.situacao) ? `<p class="nota">Situação: ${esc(x.situacao)}</p>` : "";
   const notaLeis = x.leis ? `<p class="nota">${esc(x.leis)}</p>` : "";
   const assuntosHtml = x.editorial && x.assuntos.length ? `<p class="nota">Assuntos: ${destacarTexto(x.assuntos.join(" · "), est.texto)}</p>` : "";
   const notaEditorial = x.editorial && x.texto ? `<p><b>Síntese editorial:</b> ${textoHtml}</p>` : "";

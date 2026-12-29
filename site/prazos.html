@@ -29,7 +29,7 @@
 <form id="conta" autocomplete="off" novalidate>
   <section>
     <h2>Dados do prazo</h2>
-    <div class="campos">
+    <div class="campos inteira">
       <label><span>Regra de contagem</span>
         <select name="rito">
           <option value="cpc">CPC / Cível (dias úteis)</option>
@@ -38,6 +38,8 @@
           <option value="cpp">Penal — CPP (dias corridos)</option>
         </select>
       </label>
+    </div>
+    <div class="campos">
       <label><span>Data da intimação ou publicação</span><input type="date" name="dataBase"></label>
       <label><span>Prazo (dias)</span><input type="number" name="dias" min="1" max="365" value="15" inputmode="numeric"></label>
     </div>
