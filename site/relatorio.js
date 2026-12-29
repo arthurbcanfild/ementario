@@ -105,12 +105,12 @@ function pacoteDocx(corpo,rels=[],tamanhos=[36,28,24,22]){
 const PECA={
   enderecamento:['<w:spacing w:after="600"/>',"<w:b/><w:caps/>"], acao:['<w:spacing w:before="240" w:after="240"/><w:jc w:val="center"/>',"<w:b/>"], centro:['<w:spacing w:before="360" w:after="120"/><w:jc w:val="center"/>',""],
   p:['<w:spacing w:after="160" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="851"/><w:jc w:val="both"/>',""], item:['<w:spacing w:after="100" w:line="360" w:lineRule="auto"/><w:ind w:left="567"/><w:jc w:val="both"/>',""],
-  cita:['<w:spacing w:after="160" w:line="240" w:lineRule="auto"/><w:ind w:left="2268"/><w:jc w:val="both"/>','<w:sz w:val="22"/>'],
+  cita:['<w:spacing w:after="240" w:line="240" w:lineRule="auto"/><w:ind w:left="2268"/><w:jc w:val="both"/>','<w:sz w:val="22"/>'],
 };
 export function docxPeca(blocos){
-  const corpo=blocos.map(b=>{
+  const corpo=blocos.map((b,i)=>{
     const [par0,letra]=PECA[b.tipo==="julgado"?"cita":b.tipo]??["",""], par=b.tipo==="julgado"?par0.replace(/<w:(?:jc|ind) [^>]*>/g,""):par0, solto=b.solto?par.replace(/<w:ind [^>]*>/,""):par, forte=b.forte?"<w:b/>":"";
-    const pPr=/^h[23]$/.test(b.tipo)?`<w:pStyle w:val="Heading${b.tipo[1]}"/>${b.quebra?"<w:pageBreakBefore/>":""}<w:jc w:val="both"/>`:solto;
+    const pPr=/^h[23]$/.test(b.tipo)?`<w:pStyle w:val="Heading${b.tipo[1]}"/>${b.quebra?"<w:pageBreakBefore/>":""}<w:jc w:val="both"/>`:(b.tipo==="p"&&blocos[i+1]?.tipo==="cita"?"<w:keepNext/>":"")+solto; // a frase que apresenta a citação não fica sozinha no pé da página
     return `<w:p><w:pPr>${pPr}</w:pPr>${b.pedacos.map(x=>run(x.t,`${x.italico?"<w:i/>":""}${letra||forte}${x.vazio?'<w:highlight w:val="yellow"/>':""}`)).join("")}</w:p>`;
   }).join("");
   return pacoteDocx(corpo,[],[28,26,24,24]);

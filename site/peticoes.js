@@ -96,7 +96,7 @@ function pedaco(x) {
 }
 function desenharPeca() {
   blocos = montarPeca({ modelo: M, lado, valores: est.v, marcados: est.marcados, citar: est.citar, semResposta: est.semResposta, docs, fontes, op: est.op });
-  folha.innerHTML = blocos.map((b) => { const t = TAG[b.tipo] ?? "p"; return `<${t} class="b-${b.tipo}${b.solto ? " solto" : ""}${b.forte ? " forte" : ""}">${b.pedacos.map(pedaco).join("")}</${t}>`; }).join("");
+  folha.innerHTML = blocos.map((b) => { const t = TAG[b.tipo] ?? "p"; return `<${t} class="b-${b.tipo}${b.solto ? " solto" : ""}${b.forte ? " forte" : ""}${b.quebra ? " quebra" : ""}">${b.pedacos.map(pedaco).join("")}</${t}>`; }).join("");
   const faltam = lacunas(blocos), n = faltam.size, partes = [...faltam].filter((x) => !M[lado].campos.some((c) => c.id === x)).length;
   $("faltam").textContent = n ? `${n === 1 ? "Falta 1 espaço" : `Faltam ${n} espaços`}. Toque no trecho amarelo para preencher.` : "Todos os espaços preenchidos. Leia inteira antes de usar.";
   $("barraTexto").textContent = n ? (n === 1 ? "Falta 1 espaço" : `Faltam ${n} espaços`) : "Tudo preenchido";

@@ -878,6 +878,7 @@ main.calculo { padding-top: 2rem; }
 }
 @media (max-width: 48rem) {
   .abas a, .abas a[href="pasta.html"] { flex-direction: column; justify-content: center; gap: .2rem; padding-block: .45rem; }
+  .abas a { font-size: min(1rem, 4.7vw); } /* com a letra do aparelho aumentada, os cinco itens ainda cabem lado a lado */
   .abas a[href="pasta.html"]::before { display: block; }
   .abas a [data-pasta] { top: 0; right: -.6rem; }
   .ao-topo { position: static; width: fit-content; margin: 1.5rem auto; padding: .7rem 1rem; gap: .4rem; }
@@ -1555,8 +1556,8 @@ details.placar > summary.resumo-pesquisa, .resumo-pesquisa { display: flex; gap:
 .folha-peca { margin-top: 1rem; padding: clamp(1.4rem, 6vw, 3.4rem) clamp(1.1rem, 6vw, 3.2rem); background: var(--campo); color: var(--tinta); font: 400 1.0625rem/1.65 Georgia, "Times New Roman", serif; box-shadow: 0 .15rem .9rem var(--sombra); overflow-wrap: anywhere; }
 .folha-peca p { margin: 0 0 .9rem; text-indent: 2.2rem; } .folha-peca .solto { text-indent: 0; } .folha-peca .forte { font-weight: 700; }
 .folha-peca .b-enderecamento { text-indent: 0; font-weight: 700; text-transform: uppercase; margin-bottom: 2.2rem; } .folha-peca .b-acao { text-indent: 0; font-weight: 700; text-align: center; margin-block: 1.4rem; }
-.folha-peca h3 { font: 700 1.125rem/1.35 Georgia, "Times New Roman", serif; margin: 1.9rem 0 .8rem; } .folha-peca h4 { font: 700 1.0625rem/1.4 Georgia, "Times New Roman", serif; margin: 1.4rem 0 .6rem; }
-.folha-peca .b-cita, .folha-peca .b-julgado { text-indent: 0; margin-left: clamp(1rem, 14%, 5rem); font-size: .9375rem; line-height: 1.5; } .folha-peca .b-item { text-indent: 0; padding-left: 1.2rem; } .folha-peca .b-centro { text-indent: 0; text-align: center; margin-top: 1.8rem; }
+.folha-peca h3 { font: 700 1.125rem/1.35 Georgia, "Times New Roman", serif; margin: 1.9rem 0 .8rem; } .folha-peca .quebra { margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid var(--linha); break-before: page; } .folha-peca h4 { font: 700 1.0625rem/1.4 Georgia, "Times New Roman", serif; margin: 1.4rem 0 .6rem; }
+.folha-peca .b-cita { text-indent: 0; margin-left: clamp(1rem, 14%, 5rem); font-size: .9375rem; line-height: 1.5; } .folha-peca .b-julgado { text-indent: 0; font-size: .9375rem; line-height: 1.5; } .folha-peca .b-item { text-indent: 0; padding-left: 1.2rem; } .folha-peca .b-centro { text-indent: 0; text-align: center; margin-top: 1.8rem; }
 .lacuna:any-link { padding: .05rem .15rem; border-radius: .15rem; background: var(--marca); color: var(--sobre-marca); text-decoration: none; text-transform: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; } .lacuna:hover { text-decoration: underline; }
 .feito { color: var(--caneta); cursor: pointer; }
 .montar-peticao { display: inline-flex; align-items: center; margin-top: .3rem; }
