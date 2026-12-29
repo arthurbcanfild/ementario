@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-000861321": {
    "quem": null,
@@ -147,7 +147,7 @@
   },
   "STJ-937494": {
    "quem": "autor",
-   "lado": "favor",
+   "lado": "neutro",
    "nota": "O credor recorreu e ganhou. O STJ decidiu que a penhora ou depósito judicial em liquidação não encerra os juros de mora, que seguem até a entrega efetiva do dinheiro, descontado o rendimento da conta judicial. A regra evita enriquecimento sem causa (art. 884 do Código Civil) e aplica o Tema 677 do STJ.",
    "trecho": "a penhora para garantia do juízo, ainda que realizada enquanto se apura o quantum na liquidação, não extingue os consectários da mora"
   },
@@ -157,122 +157,322 @@
    "nota": "A ré recorreu na rescisão de acordo por falta de pagamento e só mudou a forma de devolução do veículo dado como entrada. Para evitar enriquecimento sem causa, o TJSC definiu que a restituição deve ocorrer pelo valor atribuído ao veículo no acordo, mantendo a rescisão e a multa contratual de 30%.",
    "trecho": "A restituição do veículo, dado como parte do preço, deve ocorrer mediante devolução do valor atribuído no acordo, evitando enriquecimento sem causa."
   },
-  "TJSC-321797526790468910671740994190": {
-   "quem": "autor",
-   "lado": "favor",
-   "nota": "O comprador de máquina empresarial com defeitos recorrentes recorreu e ganhou em parte. O TJSC desfez a compra e mandou a vendedora devolver o valor pago pelo equipamento e pelo frete, condicionado à disponibilização da máquina à vendedora para evitar enriquecimento sem causa. O dano moral foi negado.",
-   "trecho": "restituição do valor pago pela máquina e do frete correspondente, mediante disponibilização do equipamento à vendedora, vedado o enriquecimento sem causa."
-  },
-  "TJSC-321797528754460349952289536427": {
-   "quem": null,
-   "lado": "favor",
-   "nota": "Os dois lados recorreram: o cliente idoso ganhou R$ 10.000,00 de dano moral, e o prestador da obra perdeu. Como houve pagamento antecipado de mais de 80% sem prova de serviço útil, o TJSC manteve a devolução integral de R$ 20.001,02 e disse que deixar os materiais restantes para retirada afasta enriquecimento sem causa.",
-   "trecho": "A disponibilização dos materiais remanescentes para retirada pelo réu, às suas expensas, afasta a alegação de enriquecimento sem causa."
-  },
-  "TJSC-321797549065245429357499982815": {
-   "quem": "reu",
-   "lado": "favor",
-   "nota": "O banco recorreu e perdeu. Ele resgatou valores de aplicação do cliente para pagar dívida suspensa em plano de superendividamento. O TJSC manteve a devolução do dinheiro e a multa diária de R$ 500,00, limitada a R$ 15.000,00, explicando que multa coercitiva para cumprir ordem judicial não é enriquecimento sem causa.",
-   "trecho": "A alegação de enriquecimento sem causa não merece acolhimento, porquanto a multa cominatória possui natureza coercitiva e sua incidência está condicionada ao efetivo descumprimento da ordem judicial"
-  },
   "TJSC-321797533638667371742581427723": {
    "quem": "reu",
    "lado": "favor",
    "nota": "O corretor de imóveis recorreu e perdeu. Ele intermediou a venda de um veículo entregue como entrada na compra de imóvel e recebeu o dinheiro sem repassar nem devolver. O TJSC manteve a condenação à devolução de R$ 28.000,00 com base na vedação ao enriquecimento sem causa (art. 884 do Código Civil).",
    "trecho": "Aplica-se o dever de transferir ao interessado as vantagens recebidas por conta de sua gestão (CC, art. 668) e a vedação ao enriquecimento sem causa (CC, art. 884)"
+  },
+  "STJ-000804290": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O STJ manteve o prazo de 10 anos para pedir de volta contribuições pagas a mais a fundo de previdência privada. Já existia relação entre as partes, e a ação de cobrar o pago a mais é específica. O prazo de 3 anos fica para o enriquecimento sem causa, que só serve quando não há outra ação.",
+   "trecho": "não retrata ação de enriquecimento sem causa ou ação in rem verso (artigos 884 e 886 do CC), de natureza subsidiária"
+  },
+  "STJ-1504599": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cobrança de diferenças de um convênio para pagar benefícios previdenciários. O recurso foi negado: os pagamentos foram recebidos várias vezes sem ressalva. O enriquecimento sem causa não serviu, porque é um pedido de reserva e o caso tratava de obrigação de contrato.",
+   "trecho": "A invocação do enriquecimento sem causa (art. 884 do CC) é inviável, por se tratar de pretensão subsidiária."
+  },
+  "STJ-940666": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pagou valores depois da morte da beneficiária pediu o dinheiro de volta e perdeu. O STJ aplicou o prazo de 3 anos do enriquecimento sem causa, que já tinha passado.",
+   "trecho": "O prazo prescricional aplicável à pretensão de ressarcimento de valores pagos indevidamente após o óbito da beneficiária é o trienal"
+  },
+  "STJ-941066": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Compra de terreno desfeita. O STJ tirou a taxa cobrada pelo uso do lote. Sem construção no terreno, o comprador não teve ganho indevido, e cobrar a taxa daria ganho sem causa à vendedora.",
+   "trecho": "é indevida a cobrança de taxa de fruição em terreno não edificado"
+  },
+  "STJ-950429": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma pessoa pagou, em nome próprio, dívida de outros e não foi reembolsada. O STJ negou o recurso do garantidor e manteve a devolução, limitada ao valor gasto. Não reexaminou as provas sobre compensação ou reembolso.",
+   "trecho": "incide quando comprovado pagamento por terceiro em proveito dos devedores sem reembolso, impondo restituição limitada ao valor despendido"
+  },
+  "STJ-940787": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem comprou imóvel pediu de volta a taxa paga para cancelar a hipoteca e perdeu. O STJ aplicou 3 anos, contados do pagamento, pela mesma razão do Tema 938. A taxa caberia em princípio à construtora, mas a ação chegou tarde.",
+   "trecho": "tendo a demanda sido ajuizada após o transcurso do prazo de três anos do pagamento"
+  },
+  "STJ-954720": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem teve de devolver o dinheiro recorreu e perdeu. O prazo de 3 anos não contou do pagamento da indenização, e sim do fim da ação que definiu quem era o titular. O STJ não reexaminou as provas sobre a existência de outra ação cabível.",
+   "trecho": "fixando-se o marco no trânsito em julgado da ação declaratória que confirmou a titularidade"
+  },
+  "STJ-953673": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A parte cobrada dizia que o prazo tinha acabado e perdeu. Os 3 anos contaram de 23/11/2012, quando ficou definitiva a decisão que mandou apurar o valor em ação própria. A ação de 28/05/2014 foi aceita no prazo.",
+   "trecho": "a pretensão somente se tornou exercitável após o trânsito em julgado que estabeleceu a via adequada"
+  },
+  "STJ-955393": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A seguradora depositou valores a mais por erro só dela e quis cobrá-los da associação que movia o processo. O STJ negou: só devolve quem recebeu o dinheiro. A cobrança deve ser feita em outra ação, contra quem ficou com os depósitos.",
+   "trecho": "recai exclusivamente sobre quem se enriqueceu sem justa causa"
+  },
+  "STJ-931145": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem retirou valores que não eram seus recorreu e perdeu. O STJ manteve a devolução proporcional e o prazo de 10 anos. Pedir de volta o que foi pago sem dever não é o mesmo que a ação de enriquecimento sem causa, que tem 3 anos.",
+   "trecho": "A ação de repetição de indébito não se confunde com a ação subsidiária de enriquecimento sem causa"
+  },
+  "STJ-951619": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano de saúde cobrou mensalidades depois da morte do beneficiário, mesmo sabendo dela. O STJ não aceitou o recurso, e ficou mantida a devolução. Como a cobrança vinha do contrato, o prazo é de 10 anos, e não de 3.",
+   "trecho": "Nas cobranças indevidas decorrentes de contrato de plano de saúde, a controvérsia é de responsabilidade contratual, atraindo o prazo decenal"
+  },
+  "STJ-952649": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem cobrava recorreu e perdeu por causa do prazo. Os 3 anos do enriquecimento sem causa não esperam o fim do prazo da cobrança do título. O STJ lembrou que esse pedido só vale quando não há outra ação prevista em lei ou contrato.",
+   "trecho": "sendo aplicável apenas quando não houver outras ações legais ou contratuais"
+  },
+  "STJ-000915134": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A ex-esposa, vítima de violência doméstica, mora com a filha no imóvel do casal e tinha sido condenada a pagar aluguel ao ex-marido. O STJ tirou a condenação: a moradia da filha aproveita aos dois pais, e a medida protetiva não gera ganho indevido.",
+   "trecho": "O uso do bem imóvel comum por ex-cônjuge que reside com os filhos deixa de ser exclusivo, mas compartilhado com a prole."
+  },
+  "STJ-000847541": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Empresa prestou serviços a um município com contrato só verbal e sem licitação. O STJ mandou pagar também os serviços feitos por subcontratada, pelo custo básico e sem lucro, desde que provados e úteis ao município.",
+   "trecho": "é devido o pagamento pelos serviços prestados, desde que comprovados"
+  },
+  "TJSC-321761137190972125848625181127": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem recebeu R$ 13.600,00 por Pix feito por engano recorreu e perdeu. Gastar o dinheiro em despesas pessoais não livra de devolver. Juros contam da data da transferência. O pedido de parcelar não foi examinado, porque só apareceu no recurso.",
+   "trecho": "A utilização dos valores transferidos por engano, ainda que para despesas pessoais, configura enriquecimento sem causa"
+  },
+  "TJSC-321789125904465890983451936363": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O município pagou duas vezes a mesma nota e a empresa foi condenada a devolver. Bloqueio judicial na conta e diferença de CNPJ não afastaram a obrigação. O pedido do município de receber em dobro não foi examinado por erro de forma.",
+   "trecho": "Comprovado o pagamento em duplicidade e o crédito dos valores na conta indicada na documentação fiscal, subsiste o dever de restituição"
+  },
+  "TJSC-321796146953473557726684788382": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A autora fez uma transferência por engano. O banco usou o dinheiro para quitar dívida da cliente que recebeu, mesmo avisado do erro. A autora recorreu e ganhou: o banco deve devolver tudo, com juros desde o aviso.",
+   "trecho": "A retenção, pelo banco, de valor transferido por engano e destinado à quitação de débito de terceira correntista configura ato ilícito"
+  },
+  "TJSC-321780518552948549530977000710": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O comprador de um imóvel de herança pagou duas vezes a parte de um herdeiro. Quem recebeu e não provou o repasse recorreu e perdeu: devolve junto com o outro réu. Os 3 anos contaram do saque do segundo pagamento, em 19/12/2016.",
+   "trecho": "tem termo inicial no evento que consolida o dano patrimonial (segundo desembolso/levantamento do depósito)"
+  },
+  "TJSC-321787243411225248157845781437": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A ré dizia que o dinheiro transferido por engano caiu na conta da empresa dela, e não na sua. Perdeu: empresário individual e pessoa são o mesmo dono. Cabia a ela provar um motivo para ficar com o valor, e não provou.",
+   "trecho": "AUSÊNCIA DE DEMONSTRAÇÃO DE CAUSA A JUSTIFICAR O RECEBIMENTO OU A RETENÇÃO DO NUMERÁRIO."
+  },
+  "TJSC-321794943152557506334146463764": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O instituto de previdência municipal pediu a devolução de valores que teria pago depois da morte da beneficiária e perdeu. Fichas e cálculos internos não provam que o dinheiro saiu: faltaram comprovantes de depósito, extratos ou recibos.",
+   "trecho": "A ausência de prova do pagamento impede a condenação à restituição com fundamento no enriquecimento sem causa."
+  },
+  "TJSC-321763763825961283184109329280": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A seguradora dizia ter pago duas vezes o seguro de vida e pediu o dinheiro de volta. Perdeu: não provou que o segurado sabia do erro ou agiu de má-fé, e a falha foi dela. O TJSC presumiu a boa-fé do segurado.",
+   "trecho": "INEXISTÊNCIA DE PROVA DE CONDUTA DOLOSA OU DE CIÊNCIA DO EQUÍVOCO PELO SEGURADO."
+  },
+  "TJSC-321792096455159510044943676068": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A autora mandou um Pix para a pessoa errada e a ação foi aceita em parte. Ela recorreu para receber também dano moral e perdeu: não provou os atrasos em contas e os prejuízos que alegava.",
+   "trecho": "AUSÊNCIA DE COMPROVAÇÃO DE EFETIVO ABALO ANÍMICO."
+  },
+  "TJSC-321753906241713934050411947557": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A autora fez um Pix por engano. Quem recebeu quis devolver, mas o banco reteve o dinheiro para quitar dívida dessa pessoa. O TJSC manteve a devolução pelo banco e acrescentou dano moral, por causa do valor alto da operação.",
+   "trecho": "INCONTROVERSA RETENÇÃO DO VALOR, PELO BANCO RÉU, PARA QUITAÇÃO DE DÍVIDA DA TERCEIRA BENEFICIÁRIA."
+  },
+  "TJSC-321772723256300205775891247577": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Um depósito caiu por engano na conta de outra pessoa e o banco o usou para cobrir o saldo negativo dela. O banco recorreu e perdeu: o dinheiro não era do cliente, que tinha concordado em devolver.",
+   "trecho": "VALOR QUE NÃO SE INCORPORA AO PATRIMÔNIO DO TITULAR DA CONTA."
+  },
+  "TJSC-321778610676674527571741804924": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A previdência complementar pagou o benefício depois da morte da segurada. Os herdeiros recorreram e perderam: boa-fé e uso do dinheiro para pagar dívidas da herança não afastam a devolução. Eles respondem só até o valor da herança.",
+   "trecho": "A responsabilidade dos herdeiros pela restituição limita-se às forças da herança."
+  },
+  "TJSC-321797261875064262826178345717": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Pensão complementar paga depois da morte da beneficiária. O espólio ganhou só em parte: pagamentos anteriores a 17/04/2022 prescreveram, pois os 3 anos contam de cada depósito. O resto deve ser devolvido, sem precisar provar má-fé.",
+   "trecho": "TERMO INICIAL CORRESPONDENTE A CADA PAGAMENTO INDEVIDO."
+  },
+  "TJSC-321755170625257439156391447497": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A seguradora pagou indenização acima do contratado por erro só dela. O segurado deve devolver o que passou, mas não em dobro, porque não agiu de má-fé.",
+   "trecho": "A restituição simples é cabível quando o pagamento indevido decorre de erro da própria parte autora, sem má-fé do beneficiário."
+  },
+  "TJSC-321749566322743042466680178012": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O autor dizia ter pago por um elevador que não foi entregue e usou a ação de enriquecimento sem causa. Perdeu: havia contrato válido, e o descumprimento devia ser discutido em ação própria do contrato.",
+   "trecho": "A ação fundada em enriquecimento sem causa é inadmissível quando há negócio jurídico válido e eficaz e outro meio processual específico"
+  },
+  "TJSC-321764957898359226969511610135": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco creditou R$ 26.765,47 na conta do cliente por falha do sistema. O cliente recorreu e perdeu: foi avisado, não devolveu, e nada justificava ficar com o valor. O erro do banco não afasta a devolução.",
+   "trecho": "FALHA SISTÊMICA QUE NÃO AFASTA O DIREITO À RESTITUIÇÃO"
+  },
+  "TJSC-321724358169566029092064239296": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os autores de uma ação de DPVAT receberam a mais por erro nos cálculos e recorreram para não devolver. Perderam. A devolução pode ser pedida no mesmo processo, sem abrir outra ação.",
+   "trecho": "POSSIBILIDADE DE DEVOLUÇÃO DOS VALORES NOS PRÓPRIOS AUTOS DO CUMPRIMENTO DE SENTENÇA."
+  },
+  "TJSC-321792092753728391655130401818": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A família de quem construiu um galpão em terreno de outros recorreu e ganhou. Os donos sabiam da obra e concordaram, e o galpão ficou para eles. Devem indenizar, em valor a calcular depois.",
+   "trecho": "PROPRIETÁRIOS QUE FIGURARAM COMO AVALISTAS E RECONHECERAM A CIÊNCIA E A ANUÊNCIA COM A OBRA."
+  },
+  "TJSC-321782405888508620540528274807": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A pessoa que ficou no imóvel por medida protetiva da Lei Maria da Penha tinha sido condenada a pagar aluguel. Recorreu e ganhou nesse ponto: a permanência não foi ganho indevido, mesmo com a medida revogada depois.",
+   "trecho": "requisitos não verificados quando a ocupação do imóvel decorre de medida protetiva de urgência"
+  },
+  "TJSC-321755181468474840704190270561": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma empresa depositou dinheiro por erro na conta de um ex-empregado, mais de quatro anos depois do fim do emprego. Ele recorreu e perdeu: deve devolver, mesmo sem ter culpa. A Justiça comum pode julgar o caso.",
+   "trecho": "Comprovado o crédito indevido e a ausência de causa jurídica para sua manutenção, impõe-se a restituição"
+  },
+  "TJSC-321791480659631160960366737711": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Clínica veterinária cobrou serviços feitos ao município sem autorização formal e no intervalo entre contratos. Recorreu e ganhou em parte: o município paga as três notas com serviço provado, e não a que estava sem assinatura.",
+   "trecho": "A ausência de autorização de fornecimento não afasta o dever da Administração Pública de pagar por serviços efetivamente prestados de boa-fé."
+  },
+  "TJSC-321791493286098146501697938023": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O abatedouro vendeu a carne de animais recebidos para abate sanitário e ficou com todo o dinheiro. Recorreu e perdeu: não provou acordo verbal para isso. Pode descontar os custos do serviço, mas deve devolver o resto.",
+   "trecho": "não legitimam a retenção de todo o resultado da comercialização sem prova segura de que essa forma de pagamento foi convencionada"
   }
  },
  "resumo": {
-  "frase": "É possível cobrar de volta um valor com base no enriquecimento sem causa quando alguém obtém ganho patrimonial às custas de outra pessoa sem motivo jurídico válido, independentemente de culpa ou boa-fé. Porém, o pedido tem caráter subsidiário (não se aplica quando há contrato ou outra base jurídica própria) e, quando enquadrado nessa regra, prescreve em 3 anos.",
+  "frase": "Quando alguém ficou com dinheiro ou vantagem à sua custa, sem contrato nem outro motivo válido. Vale para Pix por engano e conta paga duas vezes e, em regra, mesmo que a pessoa esteja de boa-fé. O pedido só serve se não houver outra ação própria para o caso. O prazo é de 3 anos.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Devolução objetiva quando falta causa jurídica",
-    "texto": "Nos casos lidos do TJSC, a obrigação de restituir pelo art. 884 do Código Civil é objetiva: não exige provar culpa nem má-fé, bastando o ganho de um, o prejuízo do outro e a falta de base jurídica [TJSC-321770976794581321423975995349] [TJSC-321779396763889653943293399386]. Com esse fundamento, o tribunal mandou devolver R$ 20.000,00 de venda de imóvel não concluída [TJSC-321770976794581321423975995349], dinheiro de cheque devolvido liberado por falha do banco [TJSC-321779396763889653943293399386], créditos de cartão redirecionados indevidamente mesmo sem relação direta entre as partes [TJSC-321778766081053889341555902481] e R$ 28.000,00 retidos por corretor [TJSC-321797533638667371742581427723]. Também manteve cobrança fundada em cheque não prescrito [TJSC-321724336107488370209755172534]."
+    "titulo": "Quando mandaram devolver",
+    "texto": "No TJSC, devolver não depende de culpa nem de má-fé: basta que um tenha ganhado, outro perdido e falte motivo válido [TJSC-321770976794581321423975995349] [TJSC-321779396763889653943293399386]. Foi assim com R$ 20.000,00 de uma venda de imóvel que não se concluiu [TJSC-321770976794581321423975995349], com R$ 28.000,00 que um corretor não repassou [TJSC-321797533638667371742581427723] e com nota paga duas vezes [TJSC-321789125904465890983451936363]. No STJ, quem pagou dívida de outros pôde cobrar o que gastou [STJ-950429]. Em outro caso, porém, o segurado de boa-fé não teve de devolver à seguradora um pagamento repetido [TJSC-321763763825961283184109329280]."
    },
    {
-    "titulo": "Quando o pedido é negado por haver causa válida",
-    "texto": "A cobrança não prospera quando existe causa jurídica lícita que explica a vantagem. O STJ afastou o enriquecimento sem causa quando o ganho vinha da interpretação do contrato conforme a boa-fé e a prática negocial consolidada [STJ-1511015] e manteve a recusa diante de quitação contratual e boa-fé [STJ-1486874]. Também negou aluguel contra ex-cônjuge que permaneceu no imóvel particular do outro com os filhos comuns, por se tratar de dever de moradia da prole [STJ-1476452]. No TJSC, multas previstas em lei ou fixadas para forçar o cumprimento de ordem judicial não configuram enriquecimento sem causa [TJSC-321790781860092494707095900592] [TJSC-321797549065245429357499982815]."
+    "titulo": "Pix, depósito ou transferência por engano",
+    "texto": "Nos casos lidos do TJSC, quem recebeu por engano teve de devolver, mesmo já tendo gastado o dinheiro [TJSC-321761137190972125848625181127]. O banco que usou o valor para cobrir dívida de quem recebeu foi condenado a devolver [TJSC-321796146953473557726684788382] [TJSC-321753906241713934050411947557] [TJSC-321772723256300205775891247577]. Se o banco creditou a mais por falha dele, o cliente devolve [TJSC-321764957898359226969511610135]. Dano moral foi negado sem prova de prejuízo maior [TJSC-321792096455159510044943676068] e aceito quando o banco reteve um valor alto [TJSC-321753906241713934050411947557]."
    },
    {
-    "titulo": "Prazo de 3 anos e caráter subsidiário",
-    "texto": "Quando o pedido se apoia no enriquecimento sem causa, vale a prescrição de 3 anos do art. 206, § 3º, IV, do Código Civil [STJ-000861321] [STJ-000844716]. Por esse prazo, foram negados pedidos de devolução de comissão de corretagem no TJSC [TJSC-321756720201621369855803342961] e de valores pagos por cláusulas abusivas em financiamento imobiliário no STJ, contados da quitação total do contrato [STJ-930663]. Mas o instituto é subsidiário (art. 886): havendo relação obrigacional continuada [STJ-1469352], acordo de acionistas [TJSC-321772138971729273152279529730] ou condomínio rural de fato sem contrato escrito [STJ-955022], afasta-se o prazo de 3 anos em favor do prazo próprio daquela relação."
+    "titulo": "Só serve se não houver outra ação",
+    "texto": "É um pedido de reserva: só cabe quando a lei ou o contrato não oferece outro caminho [STJ-952649] [STJ-1504599]. Quem dizia ter pago por um elevador não entregue perdeu ao usar essa ação, porque havia contrato válido e era ele que devia ser discutido [TJSC-321749566322743042466680178012]. Também não serve para ganhar tempo: os 3 anos não começam só depois de acabar o prazo para cobrar o título [STJ-952649]. Se a dúvida é sobre os fatos que mostrariam outra ação possível, o STJ não reexaminou as provas [STJ-954720]."
    },
    {
-    "titulo": "Uso de imóvel alheio e juros até a entrega do dinheiro",
-    "texto": "A regra também evita ganho sem causa fora da devolução simples de dinheiro. No TJSC, quem ocupou imóvel após a propriedade passar ao credor fiduciário [TJSC-321756655402135818388811827060] ou reteve bem alheio por benfeitorias [TJSC-321773325241459701199049391666] teve de pagar indenização equivalente a aluguel, ressalvada a exceção do STJ quando o imóvel abriga filhos comuns [STJ-1476452]. Já o STJ usou o art. 884 e o Tema 677 para manter juros de mora até a efetiva entrega do dinheiro ao credor, mesmo havendo depósito ou penhora na liquidação [STJ-937494]."
+    "titulo": "Prazo: 3 anos, e 10 em alguns casos",
+    "texto": "São 3 anos para enriquecimento sem causa [STJ-000861321], como na comissão de corretagem [TJSC-321756720201621369855803342961] e no benefício pago depois da morte [STJ-940666]. Contam do pagamento [STJ-940787] [TJSC-321797261875064262826178345717] ou, se o direito dependia de outro processo, do fim dele [STJ-953673] [STJ-954720]. São 10 anos para reaver cobrança indevida numa relação que já existia, como previdência privada [STJ-000804290] e plano de saúde [STJ-951619]. Mas uma turma do STJ usou 3 anos para cláusula abusiva em financiamento de imóvel já quitado [STJ-930663]."
    },
    {
-    "titulo": "Devolução condicionada e compensação em contratos desfeitos",
-    "texto": "Nos casos lidos do TJSC sobre contratos anulados ou desfeitos, a proibição do enriquecimento sem causa protege os dois lados. O consumidor ou comprador recebe de volta o valor pago, mas precisa devolver o produto defeituoso [TJSC-321769538349611360189555960374] [TJSC-321797526790468910671740994190] ou disponibilizar materiais de obra não usados [TJSC-321797528754460349952289536427]; em veículo dado como entrada, devolve-se o valor fixado no acordo [TJSC-321770407557803666750694181684]. Em empréstimos consignados anulados, o tribunal determinou devolver os descontos, mas autorizou compensar quantias eventualmente depositadas na conta do cliente [TJSC-321776201434434020698228020870] [TJSC-321776201434434020698228135958]."
+    "titulo": "Quando o pedido foi negado",
+    "texto": "Perdeu quem não provou que o dinheiro saiu [TJSC-321794943152557506334146463764] e quem cobrou de alguém que não recebeu os valores [STJ-955393]. Também não há ganho indevido quando existe motivo válido para ele: o que o contrato e a prática entre as partes permitiam [STJ-1511015], a quitação já dada [STJ-1486874] ou uma multa prevista em lei [TJSC-321790781860092494707095900592]."
+   },
+   {
+    "titulo": "Uso de imóvel e obra em terreno de outro",
+    "texto": "Quem perdeu o imóvel financiado e continuou nele pagou valor equivalente a aluguel [TJSC-321756655402135818388811827060]. O mesmo vale para quem fica no imóvel até receber pelas melhorias que fez [TJSC-321773325241459701199049391666]. Quem construiu em terreno de outro, com a concordância dos donos, foi indenizado [TJSC-321792092753728391655130401818]. Não se cobrou aluguel de quem mora com os filhos do casal [STJ-1476452] ou ficou por medida protetiva [STJ-000915134] [TJSC-321782405888508620540528274807], nem taxa de uso de lote sem construção [STJ-941066]."
+   },
+   {
+    "titulo": "Contrato desfeito e serviço ao poder público",
+    "texto": "Desfeito o negócio, os dois lados devolvem. O comprador recebe o dinheiro, mas entrega o produto com defeito [TJSC-321769538349611360189555960374]. No empréstimo não contratado, o consumidor recupera os descontos, menos o que caiu na conta dele [TJSC-321776201434434020698228020870]. O poder público paga serviço provado, mesmo com contrato irregular [STJ-000847541] [TJSC-321791480659631160960366737711]. No STJ, serviço de subcontratada foi pago só pelo custo, sem lucro [STJ-000847541]."
    }
   ],
   "favor": [
+   "TJSC-321761137190972125848625181127",
+   "TJSC-321796146953473557726684788382",
+   "TJSC-321789125904465890983451936363",
    "TJSC-321770976794581321423975995349",
-   "TJSC-321779396763889653943293399386",
-   "TJSC-321778766081053889341555902481",
-   "TJSC-321773325241459701199049391666",
-   "TJSC-321797533638667371742581427723",
-   "STJ-937494"
+   "STJ-950429",
+   "STJ-000804290"
   ],
   "contra": [
-   "STJ-000844716",
-   "STJ-930663",
-   "TJSC-321756720201621369855803342961",
+   "STJ-955393",
+   "STJ-940666",
+   "TJSC-321794943152557506334146463764",
+   "TJSC-321749566322743042466680178012",
    "STJ-1511015",
-   "STJ-1476452",
-   "STJ-1486874"
+   "STJ-1476452"
   ],
   "tribunais": {
-   "STJ": "Aplica a prescrição de 3 anos quando a cobrança se funda em enriquecimento sem causa, inclusive na devolução de cláusulas abusivas de financiamento imobiliário [STJ-930663]. Afasta o instituto quando há causa jurídica própria, como prática contratual de boa-fé, relação continuada ou moradia de filhos comuns [STJ-1511015] [STJ-1469352] [STJ-1476452]. Também usa o art. 884 para manter juros de mora até a entrega do dinheiro ao credor [STJ-937494].",
-   "TJSC": "Determina a restituição de forma objetiva, sem exigir prova de culpa ou má-fé, quando falta base jurídica para reter o valor, como em negócio imobiliário frustrado, falha bancária em cheque devolvido ou crédito de cartão redirecionado [TJSC-321770976794581321423975995349] [TJSC-321779396763889653943293399386] [TJSC-321778766081053889341555902481]. Aplica a prescrição de 3 anos à corretagem [TJSC-321756720201621369855803342961], mas a afasta havendo acordo escrito [TJSC-321772138971729273152279529730].",
+   "STJ": "Trata o enriquecimento sem causa como pedido de reserva, que só cabe sem outra ação prevista em lei ou contrato [STJ-952649] [STJ-000804290]. Aplica 3 anos a esse pedido [STJ-000861321] e 10 à devolução de cobrança indevida numa relação que já existia [STJ-000804290]. Só deve devolver quem recebeu o dinheiro [STJ-955393]. Morar com os filhos do casal no imóvel não é ganho indevido [STJ-1476452].",
+   "TJSC": "Manda devolver Pix feito por engano [TJSC-321761137190972125848625181127] e pagamento repetido [TJSC-321789125904465890983451936363], sem exigir má-fé [TJSC-321779396763889653943293399386]. Recusa o pedido quando há contrato válido a discutir [TJSC-321749566322743042466680178012]. Aplica 3 anos, contados de cada pagamento [TJSC-321797261875064262826178345717]. Quando a seguradora pagou a mais, uma câmara mandou o segurado devolver [TJSC-321755170625257439156391447497] e outra não [TJSC-321763763825961283184109329280].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais seguem a mesma regra: exigem ausência de causa jurídica, aplicam prescrição de 3 anos ao enriquecimento sem causa e afastam esse prazo quando há vínculo jurídico próprio. Nos casos lidos, o TJSC concentra mais disputas concretas de devolução e compensação, enquanto vários recursos no STJ barram em filtros processuais."
+   "comparacao": "Os dois seguem a mesma regra: sem motivo válido, devolve; havendo outra ação, ela vem primeiro; e o prazo é de 3 anos. Nos casos lidos, o TJSC julgou mais enganos de Pix e de banco. O STJ tratou mais de prazo e de quando existe outra ação, e negou recursos que pediam novo exame das provas."
   }
  },
  "retrato": {
   "ate": "2026-12-17",
   "tribunais": {
    "TJSC": {
-    "total": 1300,
+    "total": 448,
     "placar": {
-     "em_parte": 510,
-     "negou": 540,
-     "aceitou": 98,
-     "nao_identificado": 5,
-     "outro": 145,
+     "em_parte": 109,
+     "negou": 250,
+     "aceitou": 51,
+     "outro": 34,
+     "nao_identificado": 2,
      "nao_conheceu": 2
     }
    },
    "STJ": {
-    "total": 198,
+    "total": 167,
     "placar": {
-     "aceitou": 26,
-     "negou": 106,
-     "nao_conheceu": 36,
-     "em_parte": 27,
+     "aceitou": 24,
+     "negou": 91,
+     "nao_conheceu": 31,
+     "em_parte": 18,
      "outro": 3
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 152,
+    "total": 136,
     "placar": {
-     "negou": 139,
-     "em_parte": 3,
+     "negou": 125,
+     "em_parte": 2,
      "nao_conheceu": 4,
-     "aceitou": 4,
+     "aceitou": 3,
      "outro": 2
     }
    },
    "TJSC": {
-    "total": 156,
+    "total": 117,
     "placar": {
-     "negou": 122,
-     "outro": 8,
-     "aceitou": 7,
-     "em_parte": 18,
+     "negou": 94,
+     "outro": 5,
+     "em_parte": 13,
+     "aceitou": 4,
      "nao_identificado": 1
     }
    }
@@ -281,6 +481,8 @@
    "Tema 560": "com tese (2013-04-10)",
    "Tema 574": "com tese (2013-04-24)",
    "Tema 707": "com tese (2014-08-27)",
+   "Tema 932": "com tese (2017-05-10)",
+   "Tema 938": "com tese (2016-08-24)",
    "Tema 955": "com tese (2018-08-08)"
   }
  }
