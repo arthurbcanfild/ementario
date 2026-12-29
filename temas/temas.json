@@ -10584,19 +10584,37 @@
  },
  {
   "slug": "furto-estacionamento",
-  "titulo": "Furto ou dano em estacionamento",
+  "titulo": "Furto, roubo ou dano em estacionamento",
   "area": "Civil",
-  "pergunta": "Shopping, supermercado, empresa ou condomínio responde por furto ou dano em estacionamento?",
-  "apelidos": "Súmula 130 do STJ, carro furtado no estacionamento, shopping, supermercado, condomínio, guarda do veículo",
+  "pergunta": "Shopping, mercado, hotel ou condomínio paga por furto, roubo ou dano no estacionamento?",
+  "apelidos": "Furto ou dano em estacionamento, Súmula 130 do STJ, carro furtado no estacionamento, shopping, supermercado, condomínio, guarda do veículo, garagem de condomínio, moto furtada, roubo em estacionamento, sequestro relâmpago, objetos furtados de dentro do carro",
   "pesquisa": "furto estacionamento",
   "tambem": [
    "dano veículo estacionamento \"Súmula 130\"",
    "furto veículo estacionamento supermercado",
-   "furto estacionamento condomínio"
+   "roubo estacionamento",
+   "assalto estacionamento",
+   "estacionamento dever de guarda",
+   "\"Súmula 130\" furto",
+   "furto garagem condomínio",
+   "furto condomínio responsabilidade",
+   "furto interior veículo estacionado",
+   "furto pátio estabelecimento comercial",
+   "estacionamento shopping indenização",
+   "manobrista veículo",
+   "furto bicicleta estabelecimento",
+   "subtração estacionamento indenização",
+   "estacionamento gratuito responsabilidade",
+   "estacionamento fortuito externo",
+   "estacionamento universidade indenização",
+   "furto motocicleta condomínio",
+   "estacionamento rotativo furto veículo",
+   "furto veículo condomínio convenção",
+   "furto área comum condomínio"
   ],
-  "noTitulo": "estacionamento|sumula 130",
-  "noTexto": "estacionamento",
-  "foraDoTitulo": "(?<!clausula )\\bpenal\\b|crime|trabalhist|direito do trabalho|tributari|transito",
+  "noTitulo": "furto\\. area comum do condominio|(?:ofensa|violacao) (?:ao|do|aos|dos) arts?\\.?$|estacionamento|estacionad|sumula 130|manobrista|bicicletario|(?:furto|roubo|subtracao|arrombamento|assalto)[^.]{0,90}(?:garagem|condominio|areas? comu|patio|dependencias|estabelecimento comercial|posto de combust|posto de gasolina)",
+  "noTexto": "estacionamento|estacionad|garag|bicicletario|furtos? em areas? comu|\\bpatio\\b|condominio.*(?:veiculo|motocicleta|bicicleta)|(?:veiculo|motocicleta|bicicleta).*condominio",
+  "foraDoTitulo": "(?<!clausula )\\bpenal\\b|criminal|crimes?\\b|habeas|trabalhist|direito do trabalho|acidente de trabalho|tributari|transito|licitac|pregao|concessao|servidora?\\b|desvio de funcao|acao popular|acao civil publica|inconstitucionalidade|transporte rodoviario|\\bcargas?\\b|\\bqueda (?:em|no|na) |acao de cobranca|cobranca securitaria|assembleia|protecao veicular\\. (?:ausencia|indenizacao)|vagas? de garagem|acidente em porta|roubo majorado|consumacao|abordagem|colisao de veiculos|constrangimento|mandado de seguranca|tarifa|(?:implantacao|operador|servico|sistema)[^.]{0,30} rotativo",
   "lados": {
    "favor": "Condenaram o estabelecimento ou condomínio",
    "contra": "Afastaram a responsabilidade"
@@ -10611,47 +10629,65 @@
   },
   "recortes": [
    {
-    "nome": "Estacionamento gratuito de loja ou shopping",
-    "regra": "gratuito|supermercado|shopping|hipermercado|loja|estabelecimento comercial"
+    "nome": "Supermercado, shopping e loja",
+    "regra": "supermercado|shopping|hipermercado|loja|farmacia|estabelecimento comercial"
    },
    {
-    "nome": "Condomínio residencial ou comercial",
-    "regra": "condominio|convencao condominial|garagem"
+    "nome": "Condomínio",
+    "regra": "condominio|condominial"
    },
    {
-    "nome": "Estacionamento aberto ou via pública",
-    "regra": "via publica|aberto|sem controle|cancelas?|vigilancia"
+    "nome": "Estacionamento aberto ou gratuito",
+    "regra": "gratuit|\\babert[oa]\\b|sem controle|livre acesso|cancelas?"
    },
    {
-    "nome": "Falta de prova de que o carro estava lá",
-    "regra": "nao comprov|ausencia de prova|ticket|comprovante|cameras?|boletim de ocorrencia"
+    "nome": "Roubo com arma ou sequestro",
+    "regra": "roubo|assalto|mao armada|arma de fogo|sequestro"
    },
    {
     "nome": "Objetos deixados dentro do carro",
-    "regra": "pertences|objetos|estepe|arrombamento|interior do veiculo"
+    "regra": "pertences|objetos|estepe|arrombamento|interior d[eo] veiculo"
+   },
+   {
+    "nome": "Prova de que o carro estava lá",
+    "regra": "nao comprov|ausencia de prova|ticket|comprovante|cupom|filmagens|cameras?|boletim de ocorrencia"
+   },
+   {
+    "nome": "Seguradora que cobra de volta",
+    "regra": "regressiv|sub-?rog|seguradora|protecao veicular"
    }
   ],
   "sumulas": [
    130
   ],
   "temas": [],
-  "vigiar": "furto.*estacionamento|dano.*estacionamento"
+  "vigiar": "(?:furto|roubo|dano|assalto).*(?:estacionamento|garagem)|sumula 130"
  },
  {
   "slug": "direito-de-vizinhanca",
-  "titulo": "Direito de vizinhança: barulho, obra e uso nocivo",
+  "titulo": "Problema com vizinho: barulho, obra, janela e árvore",
   "area": "Civil",
   "pergunta": "Quando o vizinho pode ser obrigado a parar barulho, obra ou incômodo e pagar indenização?",
-  "apelidos": "perturbação do sossego, barulho, infiltração, muro, árvore, janela, uso nocivo da propriedade, art. 1.277",
+  "apelidos": "direito de vizinhança, direito de vizinhança: barulho, obra e uso nocivo, perturbação do sossego, som alto, latido de cachorro, infiltração, vazamento, muro, cerca, árvore, galho, janela a menos de metro e meio, câmera do vizinho, água da chuva, esgoto, nunciação de obra nova, dano infecto, uso nocivo da propriedade, art. 1.277",
   "pesquisa": "\"direito de vizinhança\"",
   "tambem": [
    "\"uso nocivo\" propriedade vizinho",
    "\"direito de vizinhança\" barulho sossego",
-   "\"direito de vizinhança\" infiltração obra"
+   "\"direito de vizinhança\" infiltração obra",
+   "\"nunciação de obra nova\" vizinho",
+   "\"dano infecto\"",
+   "\"muro divisório\" vizinho",
+   "\"metro e meio\" janela vizinho",
+   "\"poluição sonora\" vizinho",
+   "\"águas pluviais\" imóvel vizinho",
+   "\"imóvel vizinho\" danos obra",
+   "\"imóvel lindeiro\" danos obra",
+   "árvores imóvel vizinho",
+   "direito de tapagem muro"
   ],
-  "noTitulo": "vizinhanc|uso nocivo|sossego|infiltracao",
-  "noTexto": "vizinhanc|1\\.?277|uso nocivo|sossego",
-  "foraDoTitulo": "(?<!clausula )\\bpenal\\b|crime|contravencao|trabalhist|direito do trabalho|tributari",
+  "noTitulo": "vizinhanc|uso nocivo|sossego|infiltracao|dano infecto|(?:imove(?:l|is)|terrenos?|predios?|lotes?|residencias?|proprietari[oa]s?|obras?|condominio) (?:vizinh|lindeir|contigu|confinant)|\\bvizinh[oa]s?\\b|metro e meio|muro divisorio|tapagem|poluicao sonora|nunciacao de obra nova",
+  "noTexto": "vizinh|1\\.?277|uso nocivo|sossego|lindeir|confinant|confrontant",
+  "foraDoTitulo": "(?<!clausula )\\bpenal\\b|crime|contravencao|trabalhist|direito do trabalho|tributari|servidao de passagem|passagem forcada|instituicao de passagem|riscos? de engenharia|conflito de competencia|usucapiao",
   "lados": {
    "favor": "Acolheram o pedido contra o vizinho",
    "contra": "Negaram o pedido contra o vizinho"
@@ -10667,28 +10703,40 @@
   "recortes": [
    {
     "nome": "Barulho ou poluição sonora",
-    "regra": "barulho|ruido|sonor|sossego|decibeis|musica|latido|animal"
+    "regra": "barulho|ruido|sonor|sossego|decibeis|musica|latido"
    },
    {
-    "nome": "Infiltração, umidade ou obra vizinha",
-    "regra": "infiltrac|umidade|rachadura|trinca|obra|construcao|muro|esgoto|agua pluvial"
+    "nome": "Infiltração ou vazamento",
+    "regra": "infiltrac|umidade|vazamento"
    },
    {
-    "nome": "Janela, vista ou distância mínima",
-    "regra": "janela|devassamento|metro e meio|1,5|privacidade"
+    "nome": "Estrago causado por obra ao lado",
+    "regra": "rachadura|trinca|fissura|recalque|escavac|terraplan|desabamento|desmoronamento|nunciacao de obra"
    },
    {
-    "nome": "Prova pericial ou medição técnica",
+    "nome": "Água da chuva e esgoto",
+    "regra": "pluvia(?:l|is)|agua da chuva|drenagem|esgoto|escoamento|alagamento"
+   },
+   {
+    "nome": "Muro, cerca ou árvore",
+    "regra": "\\bmuros?\\b|\\bcercas?\\b|tapagem|\\barvores?\\b|galhos|raizes"
+   },
+   {
+    "nome": "Janela, varanda e distância mínima",
+    "regra": "janela|devassamento|metro e meio|1\\.?301|1\\.?302"
+   },
+   {
+    "nome": "Perícia e outras provas",
     "regra": "pericia|laudo|vistoria|decibelimetro|boletim"
    },
    {
-    "nome": "Dano moral por abalo ao sossego",
+    "nome": "Dano moral",
     "regra": "dano moral|danos morais|mero aborrecimento"
    }
   ],
   "sumulas": [],
   "temas": [],
-  "vigiar": "direito de vizinhanca|uso nocivo da propriedade"
+  "vigiar": "direito de vizinhanca|uso (?:nocivo|anormal) da propriedade|nunciacao de obra nova"
  },
  {
   "slug": "protesto-indevido",
@@ -11340,24 +11388,52 @@
   "slug": "ensino-superior-mensalidade",
   "titulo": "Faculdade: mensalidade, FIES e diploma",
   "area": "Consumidor",
-  "pergunta": "Como os tribunais julgam conflitos sobre mensalidades, FIES, transferência, curso não reconhecido e demora no diploma?",
-  "apelidos": "faculdade, universidade, instituição de ensino, Súmula 595, FIES, atraso na entrega do diploma, mensalidade escolar, rematrícula, faculdade e ensino superior mensalidade fies matrícula e diploma",
+  "pergunta": "A faculdade pode cobrar, negar a rematrícula ou atrasar o diploma? O que os tribunais decidem sobre mensalidade, desistência, FIES e curso irregular?",
+  "apelidos": "faculdade, universidade, instituição de ensino, Súmula 595, FIES, ProUni, bolsa de estudos, atraso na entrega do diploma, retenção de diploma, mensalidade escolar, rematrícula, trancamento de matrícula, desistência do curso, calouro e veterano, desconto na pandemia, faculdade e ensino superior mensalidade fies matrícula e diploma",
   "pesquisa": "\"instituição de ensino\" mensalidade consumidor",
   "tambem": [
    "\"ensino superior\" diploma atraso indenização",
    "\"instituição de ensino\" \"Súmula 595\"",
-   "\"ensino superior\" mensalidade matrícula"
+   "\"ensino superior\" mensalidade matrícula",
+   "mensalidade pandemia curso",
+   "mensalidades \"ensino superior\"",
+   "mensalidade faculdade",
+   "\"serviços educacionais\" prescrição",
+   "\"serviços educacionais\" \"ensino superior\"",
+   "\"serviços educacionais\" faculdade",
+   "\"serviços educacionais\" medicina",
+   "rematrícula inadimplência",
+   "diploma faculdade danos",
+   "diploma universidade danos morais",
+   "curso superior reconhecimento MEC dano moral",
+   "curso superior publicidade enganosa",
+   "\"extinção de curso\" superior",
+   "encerramento curso superior",
+   "\"colação de grau\" mensalidades",
+   "\"colação de grau\" dano moral",
+   "FIES instituição de ensino mensalidade",
+   "bolsa de estudo ensino superior",
+   "trancamento matrícula cobrança",
+   "\"diluição\" mensalidades curso",
+   "\"Tema 1.154\" diploma",
+   "mensalidade curso",
+   "\"curso superior\" consumidor",
+   "\"serviços educacionais\" danos morais",
+   "\"serviços educacionais\" curso",
+   "mensalidade medicina",
+   "FIES danos morais instituição"
   ],
-  "noTitulo": "ensino|faculdade|universidade|mensalidade|diploma|fies|educacional",
-  "noTexto": "ensino|faculdade|universidade|mensalidade|diploma|matricula|aluno|estudante",
-  "foraDoTitulo": "tributari|trabalhist|direito do trabalho|professor|concurso|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
+  "noTitulo": "ensino|faculdade|universi|mensalidade|diploma|fies\\b|educaciona|\\bcursos? (?:superior|de)|colacao de grau|rematricula|estudantil|serie medica|graduacao|academic|(?:ofensa|violacao) (?:ao|do|aos|dos) arts?\\.?$",
+  "noTexto": "ensino superior|faculdade|universi|\\bcursos?\\b|gradua|\\bfies\\b|prouni|diploma|academic|instituicao de ensino|veteran|calour|disciplinas",
+  "foraDoTitulo": "tributari|trabalhist|direito do trabalho|professor|docente|magisterio|concurso|servidor|(?<!clausula )\\bpenal\\b|criminal|crimes?\\b|habeas|direito previdenciario|previdencia (?:privada|complementar)|acidentari|acidente|alimentos|\\bcotas\\b|adimplemento contratual em fase|vestibular|plano de saude|improbidade|\\blicitac|locacao|militar|estagio|promocao|progressao|residencia medica|remicao|brasil telecom|direito comercial|imposto|\\biss\\b|vicio redibitorio|execucao fiscal|conselho regional|creche|bullying|protesto genitor|energia|\\bseguros?\\b|divorcio|uniao estavel|penhora|tribunal de contas|sniper|adicional|gratificacao|servico militar|educacao infantil|ensino infantil|ensino fundamental|colegio|vizivali|vizinhanca do vale|altas habilidades|homicidio",
   "lados": {
    "favor": "Decidiram a favor do estudante",
    "contra": "Decidiram a favor da instituição de ensino"
   },
   "partes": {
-   "autor": "alun[oa]|estudante|consumidor(?:a|es)?|autor(?:a|es)?",
-   "reu": "instituicao de ensino|faculdade|universidade|centro universitario|mantenedora|empresa"
+   "autor": "alun[oa]s?|estudantes?|academic[oa]|consumidor(?:a|es)?",
+   "reu": "instituicao de ensino|faculdade|universidade|centro universitario|mantenedora|fundacao",
+   "invertido": "^(?![^]{0,400}(?:querela|declara(?:toria|cao) de (?:inexist|inexig|nulidade)|rescisoria))[^]*(?:acao monitoria|acao de cobranca|embargos (?:a|na) (?:acao )?monitoria|execucao de titulo|embargos a execucao|acao de execucao)"
   },
   "nomes": {
    "autor": "Estudante",
@@ -11366,27 +11442,41 @@
   "recortes": [
    {
     "nome": "Demora ou recusa na entrega de diploma",
-    "regra": "diploma|certificado|colacao de grau|atraso"
+    "regra": "diploma|colacao de grau"
    },
    {
-    "nome": "Curso não reconhecido pelo MEC (Súmula 595)",
-    "regra": "sumula 595|mec|reconhecid|autorizacao"
+    "nome": "Curso não reconhecido, fechado ou alterado",
+    "regra": "sumula 595|credenciament|nao reconhecid|encerramento (?:de|do|irregular)|extincao de curso|ensino a distancia"
    },
    {
-    "nome": "Cobrança de mensalidades ou cancelamento de matrícula",
-    "regra": "mensalidade|matricula|trancamento|desistencia|inadimpl"
+    "nome": "Preço diferente entre calouros e veteranos",
+    "regra": "calour|veteran|diferenciad|alunos do mesmo curso"
    },
    {
-    "nome": "FIES, PROUNI ou bolsa de estudos",
-    "regra": "fies|prouni|bolsa|financiamento estudantil"
+    "nome": "Trancamento, desistência ou cancelamento de matrícula",
+    "regra": "trancamento|desistencia|cancelamento d[ea] matricula"
    },
    {
-    "nome": "Dano moral ao estudante",
-    "regra": "dano moral|danos morais|negativacao"
+    "nome": "Rematrícula, provas e documentos de quem deve",
+    "regra": "rematricula|renovacao d[ea] matricula|penalidades pedagogicas|retencao d"
+   },
+   {
+    "nome": "FIES, ProUni ou bolsa de estudos",
+    "regra": "\\bfies\\b|prouni|bolsa|financiamento estudantil|fumdes|uniedu"
+   },
+   {
+    "nome": "Desconto na pandemia",
+    "regra": "pandemia|covid"
+   },
+   {
+    "nome": "Prazo para cobrar mensalidade",
+    "regra": "prescri"
    }
   ],
   "sumulas": [
-   595
+   595,
+   34,
+   570
   ],
   "temas": [],
   "vigiar": "ensino superior|instituicao de ensino.*consumidor|mensalidade escolar"

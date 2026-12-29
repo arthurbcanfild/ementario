@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-27",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-927875": {
    "quem": "reu",
@@ -36,12 +36,6 @@
    "lado": "favor",
    "nota": "A cliente recorreu após dano ao veículo dentro do estacionamento de um estabelecimento comercial. O TJSC aplicou a Súmula 130 do STJ e fixou o conserto pelo menor orçamento idôneo, mas negou o dano moral porque o episódio não causou sofrimento além de mero aborrecimento.",
    "trecho": "A empresa responde, perante o cliente, pela reparação de dano ou furto de veículo ocorridos em seu estacionamento (Súmula 130 do Superior Tribunal Justiça)."
-  },
-  "STJ-000877798": {
-   "quem": null,
-   "lado": "neutro",
-   "nota": "Processo criminal sobre furto de mercadorias em que a acusada foi detida ainda no estacionamento da loja. O STJ negou o recurso e manteve o crime como consumado, mesmo com sistema de vigilância. O acórdão não julga indenização civil por veículo furtado.",
-   "trecho": "Para caracterizar consumação do furto, é irrelevante eventual monitoramento da conduta por sistema de vigilância do estabelecimento vítima"
   },
   "TJSC-321758204179963035071377900831": {
    "quem": "autor",
@@ -163,12 +157,6 @@
    "nota": "Após o furto de bicicleta no estacionamento, a loja foi condenada a R$ 980,00 de dano material e o cliente recorreu pedindo dano moral e ajuste de honorários. O TJSC manteve a negativa de dano moral por não haver prova de abalo à personalidade e ajustou os honorários para R$ 800,00.",
    "trecho": "O prejuízo patrimonial decorrente do furto de bem em estacionamento de estabelecimento comercial, por si só, não configura dano moral"
   },
-  "TJSC-321794604005640981687887009365": {
-   "quem": "autor",
-   "lado": "neutro",
-   "nota": "A autora pediu dano moral por abordagem de funcionária de prevenção de perdas no estacionamento de supermercado ligada a mercadorias de programa interno. O TJSC manteve a improcedência por não haver acusação de furto nem exposição vexatória. O caso não trata de furto ou dano a veículo.",
-   "trecho": "revela apenas breve interlocução entre a parte Autora e funcionária do setor de prevenção de perdas, sem revista pessoal, retenção, acusação de furto"
-  },
   "TJSC-321793980151670540432463519629": {
    "quem": "autor",
    "lado": "contra",
@@ -180,90 +168,326 @@
    "lado": "favor",
    "nota": "Autor e empresa recorreram após condenação por dano material e negativa de dano moral no furto de bicicleta em estacionamento comercial. O TJSC manteve a responsabilidade objetiva pela Súmula 130 do STJ (provada por boletim, cupom e testemunha) e a negativa de dano moral, ajustando só juros e correção.",
    "trecho": "A disponibilização de estacionamento pelo fornecedor atrai o dever de segurança, incidindo a responsabilidade objetiva prevista no art. 14 do CDC e a Súmula 130 do STJ"
+  },
+  "STJ-1478494": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Vítima de roubo com arma no estacionamento de um supermercado perdeu a ação. O STJ manteve o resultado: o roubo com arma foi visto como fato alheio à loja, e mudar isso exigiria reexaminar as provas. A apelação também tinha falhas.",
+   "trecho": "ao reconhecer o fortuito externo em roubo mediante arma de fogo e afastar a responsabilidade do estabelecimento, está alinhado à orientação consolidada desta Corte"
+  },
+  "STJ-1469067": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem foi assaltado no estacionamento de um clube, com perda de R$ 28.000,00, ficou sem indenização. A origem viu perseguição anterior e fato inevitável. O STJ não reexaminou as provas e disse que roubo com arma dirigido à pessoa rompe a ligação com o serviço.",
+   "trecho": "roubo com emprego de arma de fogo, direcionado à vítima em estacionamento, configura fortuito externo e rompe o nexo causal"
+  },
+  "STJ-1460382": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A Segunda Seção do STJ manteve a rejeição de um recurso que comparava casos diferentes. Ficou de pé a decisão que livrou a universidade por homicídio em estacionamento sem controle de acesso e sem segurança ostensiva.",
+   "trecho": "homicídio praticado por terceiro em estacionamento universitário sem controle de acesso e sem segurança ostensiva"
+  },
+  "STJ-1450789": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Roubo com arma em estacionamento gratuito e fechado. O STJ manteve a condenação: shopping e mercado grande que oferecem vaga, mesmo de graça, ganham com isso e criam no cliente a expectativa de segurança.",
+   "trecho": "ao oferecerem estacionamento, ainda que gratuito, respondem pelos assaltos à mão armada praticados contra os clientes"
+  },
+  "STJ-957673": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Roubo em estacionamento gratuito, na parte externa e de livre acesso. O STJ manteve a decisão que livrou o estabelecimento: quando a vaga é só uma comodidade em área aberta a todos, a loja não responde por roubo com arma.",
+   "trecho": "nos casos em que o estacionamento representa mera comodidade, sendo área aberta, gratuita e de livre acesso por todos, o estabelecimento comercial não pode ser responsabilizado por roubo à mão armada"
+  },
+  "STJ-938120": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Homicídio no estacionamento de uma universidade, sem controle de acesso nem segurança ostensiva. Por maioria, o STJ livrou a universidade: crime contra a vida, em regra, não é risco do negócio, e o local não criava expectativa de segurança.",
+   "trecho": "não houve a criação de expectativa legítima de segurança, razão pela qual o ato exclusivo de terceiro afasta a responsabilidade da instituição de ensino"
+  },
+  "STJ-000862955": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Assalto com arma na área interna do estacionamento de um shopping. O STJ manteve a condenação por danos morais: a origem viu falha na segurança e no controle de acesso ao pátio, risco que é do próprio shopping.",
+   "trecho": "a prática do roubo ocorreu por falha na segurança e no controle de acesso ao pátio do centro comercial"
+  },
+  "STJ-000858304": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Carro roubado em estacionamento particular. O STJ manteve a condenação: guardar o veículo é o risco desse negócio. Já a segurança da pessoa e de outros bens, em regra, fica fora do que o estacionamento assume.",
+   "trecho": "Segurança pessoal privada e responsabilização por bens pessoais, a exceção do veículo sob guarda e vigilância, são aspectos que ordinariamente escapam aos riscos assumidos"
+  },
+  "STJ-000837580": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Cliente roubado com arma ao parar na cancela de entrada do estacionamento de um shopping. O STJ manteve R$ 33.750,00 de dano material e R$ 10.000,00 de dano moral, a cargo do shopping e da empresa do estacionamento: a cancela cria expectativa de segurança.",
+   "trecho": "deve o estabelecimento ser responsabilizado por roubo à mão armada ocorrido na cancela, ainda que esta não tenha sido efetivamente ultrapassada no momento do ato criminoso"
+  },
+  "STJ-000840447": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Moto levada do estacionamento de um estabelecimento comercial. O STJ manteve a condenação e aplicou a Súmula 130: a empresa responde ao cliente por dano ou furto de veículo em seu estacionamento.",
+   "trecho": "a empresa responde, perante o cliente, pela reparação de dano ou furto de veículo ocorridos em seu estacionamento"
+  },
+  "STJ-000800680": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cliente roubado com arma dentro de estacionamento particular, que não era do banco, perdeu o dinheiro que tinha acabado de sacar. O STJ negou a indenização: o crime mirava o dinheiro, não o carro, que é o que o estacionamento guarda.",
+   "trecho": "a ação criminosa não se voltou contra o veículo do agravante - bem cuja proteção é diretamente ligada ao serviço prestado"
+  },
+  "STJ-000820294": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Roubo com arma no estacionamento ligado a um banco. O STJ manteve a negativa: o estacionamento era de outra empresa, o crime começou antes de as vítimas entrarem ali, e rever isso exigiria reexaminar as provas.",
+   "trecho": "o roubo em estacionamento externo com emprego de arma de fogo, em virtude da imprevisibilidade do evento, é causa excludente da responsabilidade objetiva"
+  },
+  "STJ-000833763": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cliente baleada em assalto no estacionamento de uma farmácia ficou sem indenização. O STJ disse que cada caso deve ser olhado em separado e não reexaminou a conclusão de que aquele espaço não fazia o cliente esperar segurança.",
+   "trecho": "a estrutura física do estacionamento não se mostrava apta a incutir no consumidor médio a justa expectativa de segurança"
+  },
+  "STJ-000808505": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Briga entre clientes por uma vaga no estacionamento de um shopping terminou em agressão. O STJ livrou o shopping: a culpa foi de outra pessoa, em fato imprevisível e sem relação com a atividade dele.",
+   "trecho": "agressão física decorre de disputa de vaga em estacionamento de Shopping Center"
+  },
+  "STJ-1514794": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Furto em área comum de condomínio que tinha seguro de garagem. O STJ livrou o condomínio: ele só responde se a convenção disser isso de forma expressa, e o seguro, sozinho, não cria o dever de guardar os veículos.",
+   "trecho": "A contratação de apólice de seguro por terceiros não cria obrigação autônoma de custódia nem dever de indenizar em favor dos condôminos"
+  },
+  "STJ-954998": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Bicicleta furtada do bicicletário de um condomínio. O STJ manteve a negativa: o condomínio só responde por furto em área comum quando a convenção prevê isso de forma expressa.",
+   "trecho": "o condomínio só responde por furtos ocorridos nas suas áreas comuns se isso estiver expressamente previsto na respectiva convenção"
+  },
+  "STJ-000846779": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Furto em área comum de condomínio, sem que a convenção ou o regimento fossem apresentados no processo. O STJ manteve a negativa: sem previsão expressa na convenção, o condomínio não responde.",
+   "trecho": "não ser possível a responsabilização de condomínio pela prática de furto em área comum quando ausente previsão expressa de responsabilidade"
+  },
+  "TJSC-321778094117981342876692798039": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Moto furtada na garagem do prédio. O TJSC negou a indenização: a convenção afastava a responsabilidade por furtos, não se provou culpa da administração, e o seguro do condomínio não garante os bens dos moradores.",
+   "trecho": "INEXISTÊNCIA, EM REGRA, SALVO PREVISÃO EXPRESSA NA CONVENÇÃO CONDOMINIAL OU COMPROVAÇÃO DE CULPA DIRETA DA ADMINISTRAÇÃO"
+  },
+  "TJSC-321773341128733110369117419567": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Moto furtada na garagem do condomínio. O TJSC manteve a condenação porque o condomínio tinha seguro de garagem e, com isso, teria assumido a guarda dos veículos. A seguradora não pagou: não houve arrombamento, e o furto simples estava fora da cobertura.",
+   "trecho": "contratação de seguro com cobertura de responsabilidade civil garagista, que implica assunção da vigilância e guarda dos veículos"
+  },
+  "TJSC-321706789476737873622334521464": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Ação para recuperar do condomínio o valor de um carro furtado lá dentro. O TJSC negou: a convenção não falava do assunto e o regimento interno excluía a responsabilidade.",
+   "trecho": "RESPONSABILIDADE QUE DEPENDE DE PREVISÃO EXPRESSA NA CONVENÇÃO."
+  },
+  "TJSC-321683120709090543759862224164": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Furto no estacionamento de condomínio residencial cuja convenção não previa responsabilidade. O TJSC manteve a condenação porque havia seguro para roubo e furto e prova de arrombamento. A seguradora paga junto, até o limite do contrato.",
+   "trecho": "INEXISTÊNCIA DE PREVISÃO EXPRESSA QUE NÃO ELIDE A RESPONSABILIDADE DO CONDOMÍNIO. CONTRATAÇÃO DE SEGURO."
+  },
+  "TJSC-321741282312018729996709429629": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A seguradora cobrou de um hotel o carro furtado de madrugada em vaga na frente do prédio. O TJSC livrou o hotel: a vaga era gratuita, extensão da calçada, usada por qualquer pessoa, sem cerca, cancela ou vigia.",
+   "trecho": "ESTACIONAMENTO GRATUITO E DESPROVIDO DE CERCA OU CANCELA PARA CONTROLE DE ACESSO, CONSISTINDO EM SIMPLES EXTENSÃO DA CALÇADA"
+  },
+  "TJSC-321776961204452826557901144216": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Carro de hóspede furtado no estacionamento do hotel, e a seguradora cobrou o que pagou. O TJSC manteve a condenação: o hotel não mostrou as gravações pedidas pelo juiz, e o hóspede ter ficado com a chave não muda nada. O prazo para cobrar é de cinco anos.",
+   "trecho": "O furto de veículo em estacionamento do hotel configura violação ao dever de guarda e não se descaracteriza pelo fato de o hóspede ter permanecido com a chave do automóvel"
+  },
+  "TJSC-321756662601829583209670495478": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Pedido contra hospital público por fato ocorrido no estacionamento. O TJSC negou: não havia vigilância nem controle, e o poder público só responde quando mantém serviço próprio para guardar os veículos.",
+   "trecho": "desde que haja serviço especializado com esse fim"
+  },
+  "TJSC-321716989199378663149574566039": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O município tinha sido condenado por fato no estacionamento de um centro de saúde. O TJSC reformou: não havia controle de entrada e saída nem recibo, e a vaga era só uma comodidade para quem buscava atendimento.",
+   "trecho": "ESTACIONAMENTO OFERTADO COMO MERA COMODIDADE AOS MUNÍCIPES QUE BUSCAM ATENDIMENTO MÉDICO NA UNIDADE DE SAÚDE."
+  },
+  "TJSC-321730388639164123374420028321": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Carro furtado em estacionamento rotativo. A sentença já tinha mandado pagar o carro e negado o ganho que a autora diz ter perdido, por falta de prova. O recurso discutiu só a divisão das custas, e o TJSC manteve tudo.",
+   "trecho": "SENTENÇA QUE ACOLHEU O PEDIDO DE DANOS EMERGENTES, INDEFERINDO, POR AUSÊNCIA DE PROVA SEGURA DE DECRÉSCIMO DE RECEITAS, O PLEITO DE LUCROS CESSANTES."
+  },
+  "TJSC-321747139668603612303189113209": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Caminhão furtado no pátio de um posto, onde tinha ficado para lavagem. O TJSC negou: o local era aberto ao público, não havia contrato de guarda e a permanência era cortesia. A empresa de rastreamento também não responde, pois não prometia evitar furto.",
+   "trecho": "O ESTACIONAMENTO ERA ABERTO AO PÚBLICO E NÃO HAVIA CONTRATO QUE FORMALIZASSE A RELAÇÃO DE DEPÓSITO"
+  },
+  "TJSC-321790017958274256457053454002": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cliente atingido por tiros no estacionamento de uma casa noturna. O TJSC negou a indenização: a área era externa, gratuita e de livre acesso, e o ataque foi repentino e imprevisível. A Súmula 130 não vale para esse tipo de crime.",
+   "trecho": "A Súmula n. 130 do STJ não se aplica a crime violento praticado por terceiro em estacionamento aberto e sem controle de acesso."
+  },
+  "TJSC-321751542989599354295626455045": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Aluna roubada e ferida no estacionamento de uma universidade particular. O TJSC manteve a condenação por danos materiais e morais: houve falha na segurança interna, e não vale a cláusula do contrato que livrava a universidade.",
+   "trecho": "sendo inaplicável a exclusão por culpa de terceiro quando demonstrada falha na segurança interna"
+  },
+  "TJSC-321756672927126521090652564295": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Aluno rendido por homem armado no estacionamento da faculdade, obrigado a dirigir até outra cidade e roubado. O TJSC manteve a condenação: o local era só para alunos e funcionários, não aberto ao público.",
+   "trecho": "CONTEXTO DOS AUTOS QUE NÃO DENOTA SER O ESTACIONAMENTO ABERTO AO PÚBLICO EXTERNO OU DESVIGIADO."
+  },
+  "TJSC-321756666202149546709946624563": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Clientes rendidos por assaltante armado no estacionamento do shopping, na saída do cinema, sofreram sequestro relâmpago e perderam o carro. O TJSC manteve a condenação e o valor da indenização.",
+   "trecho": "SEQUESTRO RELAMPAGO OCORRIDO NO ESTACIONAMENTO DO ESTABELECIMENTO COMERCIAL DA REQUERIDA"
+  },
+  "TJSC-321756716601992396255385850876": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Carro roubado no estacionamento de um banco, à noite. O TJSC condenou o banco a pagar o carro e também dano moral: ele oferece caixa eletrônico à noite, e não ter seguro não é culpa do cliente.",
+   "trecho": "SERVIÇO DE CAIXA ELETRÔNICO DISPONIBILIZADO PELA PRÓPRIA REQUERIDA NO PERÍODO NOTURNO."
+  },
+  "TJSC-321761949615727532474132910248": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Carro arrombado no estacionamento de uma associação atlética, e a seguradora cobrou o prejuízo. O TJSC manteve a condenação: vaga gratuita e falta de fim lucrativo não livram, e cabia à associação provar que a dona não era sócia nem usava seus serviços.",
+   "trecho": "DISPONIBILIZAÇÃO DE SERVIÇO DE ESTACIONAMENTO QUE IMPLICA NO DEVER DE GUARDA E VIGILÂNCIA DOS BENS DEPOSITADOS."
+  },
+  "TJSC-321746472902254770731030629733": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Dólares furtados de dentro do carro no estacionamento de um shopping. O TJSC manteve a condenação: testemunhas e filmagem confirmaram o fato, o valor foi provado, e o shopping não demonstrou que o carro ficou destrancado.",
+   "trecho": "SUPOSTA AUSÊNCIA DE TRANCAMENTO PELO AUTOR NÃO COMPROVADA."
+  },
+  "TJSC-321734545002353938140245236238": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Cartões furtados de dentro do carro no estacionamento de um supermercado e usados logo depois. O TJSC manteve o pagamento do prejuízo e negou o dano moral, por não haver situação excepcional.",
+   "trecho": "PREJUÍZO MATERIAL COMPROVADO. UTILIZAÇÃO DO CARTÃO DE DÉBITO PELOS CRIMINOSOS."
+  },
+  "TJSC-321784723554165746373346088302": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Carro perdido em alagamento no estacionamento pago de um shopping. O TJSC manteve a condenação: o shopping não provou que tomou as providências possíveis e não avisou quem estava no cinema. Objetos dentro do carro sem prova não foram pagos.",
+   "trecho": "SISTEMA DE COMUNICAÇÃO INSUFICIENTE PARA ALCANÇAR CONSUMIDORES PRESENTES NAS SALAS DE CINEMA."
+  },
+  "TJSC-321756472961328967260604772838": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Árvore caiu, com chuva e vento forte, sobre carro alugado deixado em estacionamento. O TJSC negou: a árvore ficava fora do terreno, em área de preservação, e não se provou falha no serviço.",
+   "trecho": "ESPÉCIE PLANTADA EM ÁREA DE PRESERVAÇÃO PERMANENTE FORA DO PERÍMETRO DO IMÓVEL DO DEMANDADO."
+  },
+  "TJSC-321691619232555342579139078384": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Vítimas de sequestro relâmpago que começou no estacionamento de uma farmácia ficaram sem indenização. O TJSC disse que o espaço era aberto, sem controle de acesso, e que a violência tornava o fato inevitável para a loja.",
+   "trecho": "EMPREGO DE VIOLÊNCIA QUE EVIDENCIA A INEVITABILIDADE DO EVENTO."
   }
  },
  "resumo": {
-  "frase": "Pela Súmula 130 do STJ, empresas como supermercados, shoppings e estacionamentos respondem, mesmo sem culpa, por furto ou dano a veículos em estacionamento oferecido a clientes, pago ou gratuito. A responsabilidade costuma ser afastada quando falta prova de que o fato ocorreu ali, há força maior ou não existe finalidade comercial nem dever de guarda.",
+  "frase": "Em geral, sim: loja, shopping ou estacionamento responde por furto ou dano ao carro, mesmo com vaga gratuita. Vaga aberta, sem controle de acesso, e roubo com arma podem livrar a empresa. Condomínio só responde se a convenção previr. E é preciso provar que o fato aconteceu ali.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Regra geral para estabelecimentos comerciais",
-    "texto": "Nos casos lidos, STJ e TJSC aplicam a Súmula 130 do STJ para condenar supermercados, shoppings, postos e estacionamentos privados por furto ou dano a carros, motos, bicicletas e objetos deixados no veículo [STJ-000884140] [STJ-1439167] [TJSC-321725496696476016621448924764] [TJSC-321793902791300044204361505008]. O dever de guarda vale mesmo quando o espaço é gratuito, por servir de atrativo à clientela, e não exige prova de compra [STJ-000884140] [TJSC-321782400585120002669523045689]. Quem cede o próprio pátio para um estacionamento pago também responde pela aparência se não provar que o serviço é autônomo [TJSC-321756723802161983025936153518]. Não apareceram casos de condomínio entre os acórdãos lidos."
+    "titulo": "Regra: quem oferece a vaga responde",
+    "texto": "Pela Súmula 130 do STJ, a empresa responde ao cliente por furto ou dano de veículo em seu estacionamento. Os casos lidos incluem supermercado, shopping, hotel, posto de gasolina e estacionamento particular [STJ-1488298] [TJSC-321776961204452826557901144216] [STJ-000884140]. A vaga gratuita não livra a loja, que ganha com ela [STJ-1450789]. O TJSC dispensou a prova de compra [TJSC-321782400585120002669523045689] e disse que ficar com a chave não muda nada [TJSC-321776961204452826557901144216]."
    },
    {
-    "titulo": "Estacionamento aberto, sem controle ou sem fim lucrativo",
-    "texto": "O STJ afastou a Súmula 130 em estacionamento gratuito de templo religioso sem fins lucrativos e sem controle de acesso, por se tratar de mera cortesia sem relação de consumo [STJ-1480196]. No TJSC, houve divergência nos casos lidos sobre vagas abertas e sem cancela: algumas câmaras afastaram a responsabilidade em área externa aberta, gratuita e compartilhada, em instituição de ensino, em farmácia e em cooperativa usada por quem trabalhava em outra empresa [TJSC-321783097884603085341370885745] [TJSC-321701350479634229429604540775] [TJSC-321712334538497905931774371752] [TJSC-321758204179963035071377900831]. Outras câmaras do TJSC condenaram supermercados mesmo sem controle de entrada e saída, apontando serviço acessório ou câmeras que geram expectativa de segurança [TJSC-321782400585120002669523045689] [TJSC-321717963076408582752430790811]."
+    "titulo": "Vaga aberta, sem controle de acesso",
+    "texto": "As decisões se dividem. O STJ negou em templo religioso, sem fim lucrativo [STJ-1480196]. O TJSC negou em vaga na calçada do hotel, em pátio aberto de posto e em centro de saúde municipal [TJSC-321741282312018729996709429629] [TJSC-321747139668603612303189113209] [TJSC-321716989199378663149574566039]. Mas condenou supermercados sem cancela, por causa das câmeras ou porque a vaga atrai clientes [TJSC-321717963076408582752430790811] [TJSC-321782400585120002669523045689]. Pesam cobrança, cancela, tíquete, muro, câmera e vigia [STJ-000837580]."
    },
    {
-    "titulo": "Prova de que o veículo estava no local e força maior",
-    "texto": "A responsabilidade objetiva não dispensa prova mínima de que o furto ou dano ocorreu no estacionamento. Nos casos lidos do TJSC, o boletim de ocorrência unilateral sozinho, ou somado apenas ao relato do segurado ou a cupom fiscal sem nexo, levou à rejeição do pedido [TJSC-321681736327516300312986482525] [TJSC-321762877024426906333258642609]. Já o boletim imediato reforçado por testemunha coerente ou cupom fiscal bastou para condenar [TJSC-321782400585120002669523045689] [TJSC-321793902791300044204361505008]. O TJSC também afastou a indenização por força maior quando chuva excepcional acima de 200 milímetros alagou estacionamento subterrâneo [TJSC-321793980151670540432463519629]."
+    "titulo": "Roubo com arma e sequestro relâmpago",
+    "texto": "Em área aberta, gratuita e de livre acesso, a loja não responde por roubo com arma [STJ-957673] [TJSC-321691619232555342579139078384]. Em shopping ou mercado grande, com controle de acesso, responde, até na cancela de entrada [STJ-000837580] [STJ-1450789]. O TJSC condenou shopping e supermercado quando clientes foram levados por assaltantes [TJSC-321756666202149546709946624563] [TJSC-321706819301225658472995293520]. Estacionamento particular responde pelo carro, mas em regra não pelo dinheiro que a pessoa levava [STJ-000858304] [STJ-000800680]."
    },
    {
-    "titulo": "Roubo à mão armada e cálculo do dano material",
-    "texto": "No STJ, crime cometido no interior do estacionamento não serviu de caso fortuito para livrar a empresa [STJ-1477501]; no TJSC, houve condenação de supermercado em assalto à mão armada [TJSC-321706819301225658472995293520], mas isenção de farmácia cujo espaço era aberto, externo e gratuito [TJSC-321712334538497905931774371752]. Para calcular o furto de carro, STJ e TJSC adotam a Tabela FIPE na data do fato, e não o preço pago na compra, salvo prova de desvalorização específica [STJ-1516922] [TJSC-321756763418023965190068726423]. Em danos de conserto, o TJSC usou o orçamento idôneo de menor valor [TJSC-321747068608510010893441147330]."
+    "titulo": "Garagem de condomínio",
+    "texto": "O condomínio só responde por furto em área comum se a convenção, que é o documento com as regras do prédio, disser isso de forma expressa [STJ-1514794] [STJ-954998] [TJSC-321706789476737873622334521464]. O TJSC admite também a culpa provada da administração [TJSC-321778094117981342876692798039]. Ter seguro de garagem gera conflito: o TJSC já condenou por causa dele [TJSC-321773341128733110369117419567] [TJSC-321683120709090543759862224164], mas em novembro de 2026 o STJ decidiu que o seguro, sozinho, não cria esse dever [STJ-1514794]."
    },
    {
-    "titulo": "Quando cabe dano moral",
-    "texto": "Nos casos lidos do TJSC, o furto ou dano ao veículo não gera dano moral automático: o pedido foi negado quando não se provou sofrimento ou humilhação além do prejuízo material [TJSC-321717963076408582752430790811] [TJSC-321756763418023965190068726423] [TJSC-321796335245853628684148150325]. O TJSC manteve R$ 15.000,00 quando a cliente foi levada e amarrada em assalto e precisou de tratamento psicológico [TJSC-321706819301225658472995293520]. No STJ, ficaram mantidas condenações vindas da origem — como R$ 5.000,00 em furto de carro e indenização que considerou o tempo perdido pelo consumidor — sem reexame de provas [STJ-956491] [STJ-1439167] [STJ-1477501]."
+    "titulo": "Faculdade, banco e hospital",
+    "texto": "O TJSC condenou faculdade por roubo em pátio só de alunos e funcionários [TJSC-321756672927126521090652564295] e negou em pátio aberto ao público, sem prova de que o carro estava ali [TJSC-321701350479634229429604540775]. O STJ livrou universidade por homicídio em local sem controle nem segurança [STJ-938120]. Banco pagou por carro roubado em seu estacionamento à noite [TJSC-321756716601992396255385850876], mas não quando o espaço era de outra empresa [STJ-000820294]. Hospital público sem serviço de guarda não respondeu [TJSC-321756662601829583209670495478]."
+   },
+   {
+    "titulo": "Provas e objetos deixados no carro",
+    "texto": "O boletim de ocorrência sozinho não bastou [TJSC-321681736327516300312986482525] [TJSC-321762877024426906333258642609]. Com testemunha, filmagem ou cupom de compra, o pedido foi aceito [TJSC-321746472902254770731030629733] [TJSC-321793902791300044204361505008]. Hotel que não mostrou as gravações pedidas pelo juiz perdeu [TJSC-321776961204452826557901144216]. Dólares e cartões furtados de dentro do carro foram pagos porque havia prova [TJSC-321746472902254770731030629733] [TJSC-321734545002353938140245236238]; objetos sem prova, não [TJSC-321784723554165746373346088302]."
+   },
+   {
+    "titulo": "Valor, alagamento e seguradora",
+    "texto": "O carro furtado é pago, em regra, pela Tabela FIPE da data do fato [STJ-1516922]. Dano moral não é automático [TJSC-321796335245853628684148150325]; cliente levada e amarrada recebeu R$ 15.000,00 [TJSC-321706819301225658472995293520]. Em alagamento, o TJSC negou por chuva extrema [TJSC-321793980151670540432463519629] e condenou shopping que avisou mal os clientes [TJSC-321784723554165746373346088302]. A seguradora que pagou pode cobrar da empresa, em cinco anos nesse tipo de caso [TJSC-321776961204452826557901144216]."
    }
   ],
   "favor": [
-   "STJ-000884140",
+   "STJ-000837580",
+   "STJ-1450789",
    "STJ-1516922",
-   "STJ-1439167",
-   "TJSC-321725496696476016621448924764",
    "TJSC-321782400585120002669523045689",
-   "TJSC-321706819301225658472995293520"
+   "TJSC-321776961204452826557901144216",
+   "TJSC-321756666202149546709946624563"
   ],
   "contra": [
+   "STJ-957673",
+   "STJ-1514794",
    "STJ-1480196",
-   "TJSC-321783097884603085341370885745",
-   "TJSC-321758204179963035071377900831",
-   "TJSC-321762877024426906333258642609",
-   "TJSC-321712334538497905931774371752",
-   "TJSC-321793980151670540432463519629"
+   "TJSC-321741282312018729996709429629",
+   "TJSC-321681736327516300312986482525",
+   "TJSC-321778094117981342876692798039"
   ],
   "tribunais": {
-   "STJ": "Aplica a Súmula 130 para responsabilizar empresas por furto ou dano em estacionamento de clientes, inclusive de bens dentro do carro, sem aceitar crime no local como caso fortuito [STJ-000884140] [STJ-1439167] [STJ-1477501]. A indenização por carro furtado segue a Tabela FIPE na data do fato [STJ-1516922]. Afastou a súmula em templo religioso sem fins lucrativos que cede vagas gratuitas por cortesia [STJ-1480196].",
-   "TJSC": "Também aplica a Súmula 130 a supermercados, shoppings e estacionamentos, inclusive sem controle de acesso quando o espaço integra a loja ou tem câmeras [TJSC-321725496696476016621448924764] [TJSC-321782400585120002669523045689]. Mas afastou a responsabilidade em áreas abertas sem estrutura de guarda [TJSC-321783097884603085341370885745], quando faltou prova além do boletim unilateral [TJSC-321681736327516300312986482525] e em alagamento por chuva extrema [TJSC-321793980151670540432463519629].",
-   "relacao": "igual",
-   "comparacao": "Os dois aplicam a Súmula 130 do STJ a estabelecimentos comerciais, usam a Tabela FIPE para o carro furtado e afastam a obrigação quando não há dever de guarda nem relação comercial. No TJSC, as decisões lidas detalham mais as exigências de prova do local do fato e costumam negar dano moral sem abalo grave comprovado."
+   "STJ": "Aplica a Súmula 130 a loja, shopping e estacionamento particular, mesmo com vaga gratuita [STJ-1450789] [STJ-000837580]. No roubo com arma, olha se o cliente podia esperar segurança: condena em área controlada e livra a loja em área aberta e de livre acesso [STJ-000862955] [STJ-957673]. Condomínio só responde se a convenção previr, e o seguro de garagem não muda isso [STJ-1514794]. Em muitos casos lidos, não reexaminou as provas.",
+   "TJSC": "Aplica a mesma súmula e discute mais as provas do caso [TJSC-321782400585120002669523045689] [TJSC-321762877024426906333258642609]. Está dividido na vaga aberta: condenou supermercado com câmeras e livrou hotel com vaga na calçada [TJSC-321717963076408582752430790811] [TJSC-321741282312018729996709429629]. Exige previsão na convenção do condomínio, mas em alguns casos condenou por haver seguro de garagem [TJSC-321706789476737873622334521464] [TJSC-321773341128733110369117419567].",
+   "relacao": "parte",
+   "comparacao": "Os dois aplicam a Súmula 130, aceitam a Tabela FIPE e livram a loja por roubo com arma em área aberta. A diferença lida está no condomínio que tem seguro de garagem: o TJSC já condenou por causa do seguro, e o STJ diz que só a convenção cria o dever de pagar."
   }
  },
  "retrato": {
-  "ate": "2026-12-04",
+  "ate": "2026-12-01",
   "tribunais": {
    "STJ": {
-    "total": 9,
+    "total": 14,
     "placar": {
-     "nao_conheceu": 1,
-     "negou": 7,
-     "aceitou": 1
+     "nao_conheceu": 2,
+     "negou": 10,
+     "aceitou": 2
     }
    },
    "TJSC": {
-    "total": 103,
+    "total": 132,
     "placar": {
-     "negou": 71,
-     "em_parte": 15,
+     "negou": 88,
+     "em_parte": 20,
+     "outro": 9,
      "nao_identificado": 2,
-     "aceitou": 10,
-     "outro": 5
+     "aceitou": 13
     }
    }
   },
   "internos": {
-   "TJSC": {
-    "total": 8,
+   "STJ": {
+    "total": 20,
     "placar": {
-     "negou": 8
+     "negou": 19,
+     "aceitou": 1
     }
    },
-   "STJ": {
-    "total": 8,
+   "TJSC": {
+    "total": 10,
     "placar": {
-     "negou": 7,
-     "aceitou": 1
+     "negou": 10
     }
    }
   },

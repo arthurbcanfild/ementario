@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-27",
+ "feito": "2026-12-29",
  "notas": {
   "TJSC-321717592492263935232634781923": {
    "quem": null,
@@ -180,94 +180,294 @@
    "lado": "favor",
    "nota": "Os responsáveis por obra vizinha recorreram após condenação por afundamento de pisos, rachaduras, infiltrações e risco de colapso que interditaram o imóvel ao lado. O TJSC manteve a indenização pela responsabilidade objetiva do art. 1.277 do Código Civil, baseada em relatório da Defesa Civil e laudo de engenharia.",
    "trecho": "RELATÓRIO DA DEFESA CIVIL E LAUDO TÉCNICO CONVERGENTES QUANTO À EXISTÊNCIA DOS DANOS E À SUA ORIGEM. IDENTIFICAÇÃO DE RECALQUE DIFERENCIAL, AFUNDAMENTO DE PISOS"
+  },
+  "STJ-930852": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A vizinha pediu a demolição de escadas feitas junto ao muro ou, se não, o aumento do muro. O STJ manteve só o aumento do muro: abertura a menos de metro e meio faz presumir a invasão da privacidade, mas o problema se resolve com um muro mais alto, sem derrubar as escadas.",
+   "trecho": "O artigo 1.301 do CC estabelece, de modo objetivo, uma presunção de devassamento pela construção de aberturas a menos de metro e meio do terreno contíguo."
+  },
+  "STJ-1439123": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Em briga por obra na divisa, a segunda instância mandou o réu pagar danos morais e materiais, mas não exigiu distância de 1,5 m, porque a sacada e a escada de quem reclamou invadiam o espaço aéreo do vizinho. O STJ não reexaminou as provas nem os arts. 1.301 e 1.302.",
+   "trecho": "a sacada e escada invadiam o espaço aéreo do imóvel da parte demandada, inviabilizando a reconstrução pretendida"
+  },
+  "STJ-000843163": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Discussão sobre quem paga o muro da divisa. O STJ decidiu que os vizinhos dividem o gasto do muro comum (art. 1.297 do Código Civil) e que não é preciso acordo antes da obra para cobrar a metade.",
+   "trecho": "O acordo prévio de vontades não é requisito à meação das despesas de construção do muro pretendidas."
+  },
+  "STJ-1486303": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Ação para demolir obra já pronta, em que as instâncias anteriores afastaram a perda do prazo. O STJ não conheceu do recurso: rever isso exigiria reexaminar provas, e a tese de suspensão do prazo não tinha sido discutida antes.",
+   "trecho": "É inviável rever o entendimento firmado pelas instâncias ordinárias sem a análise dos fatos e das provas da causa"
+  },
+  "STJ-1459891": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O STJ manteve a decisão que afastou a prescrição em conflito de vizinhos: quando o dano é contínuo, o prazo não corre enquanto a lesão persistir e só começa quando o ato lesivo cessa de fato.",
+   "trecho": "os danos de natureza contínua e permanente decorrentes de conflito de vizinhança obstam o decurso do prazo prescricional enquanto a lesão persistir"
+  },
+  "STJ-1513683": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Quem foi processado dizia que o prazo de três anos corria da entrega do imóvel reformado. O STJ manteve a contagem a partir do dia em que a vítima soube com certeza do dano e não reexaminou as provas sobre essa data.",
+   "trecho": "O acórdão recorrido, ao contar o prazo prescricional trienal a partir da ciência inequívoca da lesão, está em consonância com o entendimento desta Corte."
+  },
+  "STJ-950759": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O dono do imóvel atingido por obra vizinha vendeu o bem durante o processo e teve pedidos extintos. O STJ deu razão a ele: o direito de cobrar pelos danos ao imóvel continua depois da venda, e a instância de origem deve julgar o pedido.",
+   "trecho": "O direito à indenização por danos ao imóvel subsiste após a transmissão do domínio, conforme a orientação do STJ"
+  },
+  "STJ-941396": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O dono do terreno de baixo fez barragem para segurar a água da chuva. O STJ manteve a decisão contra ele: o terreno inferior deve receber a água que corre naturalmente, e não se provou que o de cima piorou a situação. As provas não foram reexaminadas.",
+   "trecho": "a construção de barragem pela parte ré obstou o fluxo hídrico natural, caracterizando conduta ilícita"
+  },
+  "STJ-954253": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Condomínio processou morador por segundo andar fora do projeto. Ficou mantida a demolição só desse andar, mas o condomínio também foi condenado a R$ 30.000,00 de dano moral, por perseguir uma casa e ignorar irregularidades iguais em outras.",
+   "trecho": "agiu de forma abusiva ao contestar apenas a construção da casa 9, ignorando outras irregularidades semelhantes em outras unidades condominiais"
+  },
+  "STJ-1508301": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O dono da câmera recorreu dizendo que não havia prova de filmagem íntima. O STJ manteve o dano moral: a origem concluiu que o aparelho estava virado para a casa das vizinhas e tirava delas a privacidade e a segurança. As provas não foram reexaminadas.",
+   "trecho": "a câmera estava direcionada para a casa das autoras, comprometendo sua privacidade e segurança"
+  },
+  "STJ-1022362": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O vizinho mandado consertar um muro que cedia recorreu. O STJ aceitou a condenação sem perícia, com base em fotos e na Defesa Civil, mas mandou o tribunal de origem responder se o custo do conserto do muro da divisa deve ser dividido.",
+   "trecho": "deixou de enfrentar expressamente, nos embargos de declaração, a tese de rateio das despesas de reparação do muro divisório"
+  },
+  "STJ-000864697": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Em caso de som alto, o réu questionou o laudo acústico feito só a pedido do vizinho e o valor do dano moral. O STJ manteve a condenação: não reexaminou se o laudo bastava e não achou o valor exagerado.",
+   "trecho": "rever as premissas adotadas pelo tribunal de origem acerca da suficiência do laudo acústico produzido unilateralmente encontra o óbice da Súmula nº 7/STJ"
+  },
+  "STJ-1480885": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A moradora reclamava de ruídos vindos de uma parede usada pelos dois imóveis. Perdeu porque aceitou a situação por muito tempo, sem reclamar, e o STJ manteve a decisão sem reexaminar as provas.",
+   "trecho": "diante do uso consolidado da parede e da ausência de insurgência por longo período"
+  },
+  "STJ-000909551": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O STJ afastou a demolição de um prédio já consolidado em loteamento irregular e trocou a ordem de derrubar por indenização (perdas e danos).",
+   "trecho": "impede a determinação de demolição do prédio construído pelo réu, situação que autoriza a conversão da obrigação de fazer em perdas e danos"
+  },
+  "TJSC-321690550705580520001012208731": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O vizinho reclamou das folhas de um bambuzal que caíam no seu terreno. O TJSC reformou a sentença e mandou os donos podarem a parte que passa da divisa.",
+   "trecho": "DEVER DE REALIZAR A PODA NA PORÇÃO QUE ULTRAPASSE A DIVISA DOS TERRENOS."
+  },
+  "TJSC-321751569374287456745388188309": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "As copas das árvores do vizinho cobriram o telhado, as folhas entupiram as calhas e houve infiltração. O TJSC manteve o pagamento dos reparos e o dano moral de R$ 3.000,00: poder cortar os galhos que passam da divisa não tira a culpa de quem causou o dano.",
+   "trecho": "ALÉM DE INEFICAZ, EM RAZÃO DA ALTURA DAS ÁRVORES, SERIA INCAPAZ DE ISENTAR O CAUSADOR DO DANO DA OBRIGAÇÃO DO SEU RESSARCIMENTO"
+  },
+  "TJSC-321708452225668830844239843946": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A autora queria que o vizinho cortasse árvores com galhos sobre o imóvel dela. O TJSC negou: ela mesma pode podar o que passa da divisa, sem pedir licença ao vizinho e respeitando a lei ambiental, e a perícia não viu risco.",
+   "trecho": "POSSIBILIDADE DA PRÓPRIA DEMANDANTE EM PROVIDENCIAR AS PODAS NECESSÁRIAS (ART. 1.283 DO CC), DESDE QUE ATENDIDA A LEGISLAÇÃO AMBIENTAL"
+  },
+  "TJSC-321690486543921702230381473897": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma árvore caiu sobre o imóvel do vizinho e o morador culpou o vendaval. O TJSC manteve a indenização: ele não provou vento de força excepcional, e a queda com vento comum é previsível.",
+   "trecho": "O morador do imóvel é responsável por danos causados ao vizinho em decorrência de queda de árvore localizada em seu terreno"
+  },
+  "TJSC-321770837069166282305732873774": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O réu abriu janelas a menos de 1,5 metro da divisa. O TJSC manteve a demolição: a perícia confirmou a irregularidade, a ação veio dentro de um ano e um dia e não é preciso provar prejuízo concreto.",
+   "trecho": "sendo a violação ao art. 1.301 do Código Civil suficiente para ensejar a demolição"
+  },
+  "TJSC-321720212771693378547669667256": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O vizinho dizia que uma laje virou sacada a menos de metro e meio. O TJSC negou: as fotos não provaram a distância, e o réu só trocou uma janela já existente por uma porta, com autorização do condomínio.",
+   "trecho": "FOTOGRAFIAS QUE SÃO INSUFICIENTES A COMPROVAR O ALEGADO"
+  },
+  "TJSC-321780403658828201270284256602": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Em condomínio de casas, a vizinha levantou parede que tapou as janelas laterais do autor. O TJSC manteve a ordem de desfazer a obra: as janelas estavam no projeto aprovado e não podem ser eliminadas por um só dos lados.",
+   "trecho": "não autoriza a eliminação unilateral das aberturas regulares e preexistentes, especialmente em condomínio horizontal com padrão construtivo consolidado"
+  },
+  "TJSC-321714659340893095537350664339": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O TJSC derrubou a liminar que mandava fechar janelas perto da divisa: o pedido tem de ser feito em um ano e um dia depois da obra pronta, e ainda não havia prova segura da data em que ela terminou.",
+   "trecho": "MEDIDA A SER POSTULADA NO LAPSO DE ANO E DIA APÓS A CONCLUSÃO DA OBRA. EXEGESE DO ART. 1.302 DO CÓDIGO CIVIL."
+  },
+  "TJSC-321779396763889653943294233258": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A autora pedia para refazer um muro que invadia o terreno, fechar janela e receber dano moral. O TJSC manteve a negativa: a invasão era visível havia mais de dez anos e as brigas eram dissabores do dia a dia. A poda dos galhos já tinha sido concedida.",
+   "trecho": "autoriza o reconhecimento da prescrição decenal em razão da inércia superior a dez anos"
+  },
+  "TJSC-321759426603042292059256767088": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A autora dizia que as câmeras do vizinho filmavam dentro da casa dela. O TJSC negou: os aparelhos protegiam a fachada do réu e a rua, e ela não provou que estavam virados para o interior da casa.",
+   "trecho": "sem prova de direcionamento invasivo ao interior da propriedade vizinha, não configura ato ilícito"
+  },
+  "TJSC-321790280875126310235705101638": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Aquecedor a lenha soltava fumaça no vizinho. O TJSC manteve o dano moral pelo que já tinha ocorrido, mas não proibiu o uso: depois dos reparos, as medições ficaram dentro dos limites, e fotos e vídeos não substituem a prova técnica.",
+   "trecho": "As avaliações posteriores, entretanto, indicaram adequação da estrutura, emissões dentro dos parâmetros técnicos examinados"
+  },
+  "TJSC-321764159990901222055597234716": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Latidos de cães mantidos em área residencial passavam do limite da norma técnica. O TJSC manteve a ordem de encerrar a atividade e o dano moral contra os vizinhos, mas não condenou o Município, por falta de prova de omissão.",
+   "trecho": "DANO MORAL IN RE IPSA CARACTERIZADO PELA PRIVAÇÃO PROLONGADA DO SOSSEGO"
+  },
+  "TJSC-321738356134905724399917582132": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Condenados por latidos de cães, os donos recorreram e ganharam. O TJSC negou o pedido do vizinho porque a prova era só de gravações antigas, com menos de dois minutos.",
+   "trecho": "PROVA DOCUMENTAL QUE SE LIMITA A GRAVAÇÕES QUE RETROAGEM AO ANO DE 2017, DE DURAÇÃO INFERIOR A DOIS MINUTOS"
+  },
+  "TJSC-321787259425598974598122225420": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Esgoto e água da chuva escorriam para o imóvel vizinho. O TJSC manteve a ordem de obra para acabar com o vazamento e o dano moral, com base em fotos, vídeos e fiscalizações, e só baixou o teto da multa de R$ 500.000,00 para R$ 50.000,00.",
+   "trecho": "O comprometimento da salubridade e do uso regular da propriedade autoriza a manutenção da condenação por danos morais."
+  },
+  "TJSC-321795078620452316506742695837": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O réu fez muro em cima da valeta que levava a água da chuva, e ela passou a descer para o imóvel do autor. O TJSC mudou a divisão pela metade: o réu tem de fazer a drenagem toda por sua conta, mesmo havendo outras causas.",
+   "trecho": "deve recompor, às suas expensas, a drenagem suprimida, ainda que o acúmulo de águas decorra também de fatores naturais preexistentes"
+  },
+  "TJSC-321726246843423218540104897657": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A ré fechou a vala que escoava a água do imóvel dos autores. O TJSC afastou a prescrição: são dez anos para exigir a obra e três para a indenização, e como o dano se repete a cada chuva não há data fixa para o prazo começar.",
+   "trecho": "PRETENSÃO OBRIGACIONAL CUJO PRAZO É DECENAL (CC, ART. 205)"
+  },
+  "TJSC-321773755334781491791860107877": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O TJSC manteve afastada a prescrição em ação por danos de obra ao lado: para exigir o conserto, o prazo é de dez anos, e o dano que avança com o tempo não tem começo certo. O vizinho atingido também pode usar o Código de Defesa do Consumidor.",
+   "trecho": "A pretensão de obrigação de fazer, em demanda fundada em direito de vizinhança, sujeita-se ao prazo prescricional decenal do art. 205 do Código Civil"
+  },
+  "TJSC-321795446890906612832577609899": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O autor já tinha ganhado R$ 6.305,00 e o conserto dos estragos da obra ao lado. O TJSC negou o resto: faltou recibo do laudo e prova de aluguel, não houve dano moral sem risco ou casa inabitável, e a perícia é dividida conforme a derrota de cada um.",
+   "trecho": "A distribuição definitiva dos honorários periciais deve observar a sucumbência, não sendo determinada exclusivamente por quem requereu a prova."
   }
  },
  "resumo": {
-  "frase": "Pelo art. 1.277 do Código Civil, o vizinho responde mesmo sem culpa quando barulho reiterado, obra, infiltração ou uso nocivo do imóvel causa prejuízo comprovado à segurança, à saúde ou ao sossego, ainda que tenha alvará da prefeitura. O pedido é negado quando falta prova técnica ou de prejuízo intolerável, quando passa o prazo de ano e dia para janelas e varandas, ou quando se cobra de quem não deu causa nem foi omisso.",
+  "frase": "Quando barulho repetido, infiltração, obra, água ou árvore passa do tolerável e isso fica provado. O vizinho responde mesmo sem culpa e mesmo com alvará da prefeitura. Sem prova do incômodo ou da origem do dano, o pedido cai. Contra janela ou varanda irregular, o prazo é de um ano e um dia.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Responsabilidade objetiva e valor do alvará",
-    "texto": "Nos casos lidos, STJ e TJSC aplicam a responsabilidade objetiva do art. 1.277 do Código Civil: basta provar a origem do problema no imóvel vizinho, o dano e a ligação entre eles, sem precisar demonstrar culpa [STJ-000868800] [TJSC-321786123767324669798695886307] [TJSC-321797457889725703631327464643]. Ter licença ou alvará da prefeitura não dá imunidade civil nem autoriza alagamento ou poluição sonora [STJ-1446888] [TJSC-321732804837498575810649266978] [TJSC-321797526790468910671761194471]. O STJ decidiu ainda que a dívida judicial para reparar muro divisório acompanha o imóvel e permite penhorar até bem de família [STJ-958947]."
+    "titulo": "A regra: não é preciso provar culpa",
+    "texto": "Quem causa o incômodo responde mesmo sem culpa: basta provar o que o vizinho fez, o dano e a ligação entre os dois [STJ-000868800] [TJSC-321786123767324669798695886307]. A base é o art. 1.277 do Código Civil, que permite fazer parar o que prejudica a segurança, o sossego e a saúde. Alvará ou licença da prefeitura não livra ninguém [STJ-1446888] [TJSC-321797526790468910671761194471]. Quem não prova prejuízo fora do tolerável perde [TJSC-321700773829117420659125205290]. Ter aceitado por muito tempo uma parede barulhenta também pesou contra quem reclamou [STJ-1480885]."
    },
    {
-    "titulo": "Obras, infiltrações e peso da perícia",
-    "texto": "Infiltrações, rachaduras, afundamento de pisos, bloqueio de água da chuva e risco de incêndio em plantação vizinha geraram ordens de reparo (inclusive liminares) e indenizações quando confirmados por perícia ou laudo da Defesa Civil [STJ-1446888] [STJ-942616] [TJSC-321744198763322966072565961993] [TJSC-321797457889725703631327464643]. Quando o imóvel prejudicado também tinha falhas próprias, o TJSC dividiu a conta — como 70% e 30% ou 50% para cada lado — e restringiu os reparos ao que a perícia ligou à obra [TJSC-321786123767324669798695886307] [TJSC-321796406816616701379111290856] [TJSC-321797544452174086305459448957]. Já sem prova de prejuízo intolerável ou com perícia inconclusiva, o pedido foi negado [TJSC-321700773829117420659125205290] [TJSC-321762536230710341215336916435]."
+    "titulo": "Barulho, latido, fumaça e câmera",
+    "texto": "O TJSC deu dano moral por pesos e música de academia por mais de cinco anos (R$ 10.000,00 e R$ 8.000,00), quadra usada após as 22 horas (R$ 10.000,00) e latidos acima da norma técnica [TJSC-321764012705670385600168129186] [TJSC-321797526790468910671761194471] [TJSC-321764159990901222055597234716]. Um estabelecimento teve a música suspensa até fazer isolamento acústico, sob multa de R$ 20.000,00 por evento [TJSC-321732804837498575810649266978]. Já gravações antigas e curtas de latidos não bastaram [TJSC-321738356134905724399917582132]. Câmera virada para a casa ao lado gerou dano moral [STJ-1508301]; voltada para a própria fachada, não [TJSC-321759426603042292059256767088]."
    },
    {
-    "titulo": "Barulho, sossego e dano moral",
-    "texto": "Nos casos lidos do TJSC, ruídos repetidos além do tolerável — como música e pesos de academia por cinco anos, quadra esportiva após as 22 horas ou algazarra com condenação criminal — levaram à suspensão de atividades musicais (sob multa de R$ 20.000,00 por evento) e a danos morais, como R$ 10.000,00 e R$ 8.000,00 [TJSC-321732804837498575810649266978] [TJSC-321764012705670385600168129186] [TJSC-321797526790468910671761194471] [TJSC-321772799255011553821522965154]. O tribunal afirmou que boletins e testemunhas podem superar laudo acústico pontual [TJSC-321797526790468910671761194471], mas negou o pedido quando a perícia mostrou ruído de piscina dentro da norma técnica [TJSC-321789390583815324333204560234]. Condomínio prejudicado por obra vizinha não recebeu dano moral por não ter honra objetiva [TJSC-321796406816616701379111290856]."
+    "titulo": "Obra ao lado, rachadura e infiltração",
+    "texto": "Nos casos lidos, o laudo pesou muito. Quando ele ligou o estrago à obra, o TJSC mandou consertar ou indenizar [TJSC-321797457889725703631327464643] [TJSC-321744198763322966072565961993]; com perícia inconclusiva, negou [TJSC-321762536230710341215336916435]. Se o imóvel atingido já tinha falhas, dividiu a conta: 70% e 30%, ou metade para cada [TJSC-321786123767324669798695886307] [TJSC-321796406816616701379111290856]. Dano moral não é automático: foi negado sem prova de risco ou de casa inabitável [TJSC-321795446890906612832577609899]. Vítima de obra ou poluição de empresa vizinha pôde usar o Código de Defesa do Consumidor [TJSC-321773755334781491791860107877] [STJ-000827789]."
    },
    {
-    "titulo": "Quem responde: dono atual, inquilino, construtora e condomínio",
-    "texto": "Como a obrigação acompanha o imóvel, o dono atual responde por infiltração que continua [TJSC-321784230675556249630458058424], e o antigo proprietário que vendeu antes da ação fica livre da obra [TJSC-321702996109165471983229181418]. Construtora e dono da obra respondem juntos por vícios construtivos [TJSC-321786123767324669798695886307], mas novos ocupantes de ponto comercial não herdam multas passadas sem prova de sucessão [TJSC-321797526790468910671802668430]. No STJ, o proprietário responde com o arrendatário por falta de drenagem e por multa condominial de inquilino [STJ-000894034] [STJ-000920746], mas por barulho do inquilino a responsabilidade do locador exigiu culpa [STJ-937759]. O condomínio não responde pelo barulho de um morador se notificou, multou e agiu [TJSC-321774545132048437334555449269]."
+    "titulo": "Água da chuva, esgoto e árvore",
+    "texto": "O terreno de baixo tem de receber a água que corre naturalmente [STJ-941396]. Mas quem muda o caminho dela paga: o dono que fez muro sobre a valeta teve de bancar sozinho a drenagem [TJSC-321795078620452316506742695837]. Esgoto vazando gerou ordem de obra e dano moral [TJSC-321787259425598974598122225420]. O vizinho pode podar o galho que passa da divisa, respeitada a lei ambiental [TJSC-321708452225668830844239843946]; o dono da árvore paga o estrago das folhas nas calhas e da queda [TJSC-321751569374287456745388188309] [TJSC-321690486543921702230381473897]. Plantação de eucalipto teve de manter faixa limpa de 3 metros [STJ-942616]."
    },
    {
-    "titulo": "Prazos e limites em janelas, varandas e área comum",
-    "texto": "Para exigir fechamento de janela ou demolição de varanda construída fora da distância mínima, o TJSC aplicou a decadência de ano e dia do art. 1.302 do Código Civil: quando a construção já existe há anos, perde-se o direito de pedir o desfazimento ou contramuro [TJSC-321770674101490002889386398797] [TJSC-321787946666365709949802142309]. Já em infiltrações contínuas que vão piorando, o TJSC afastou a prescrição [TJSC-321796406816616701379111290856]. O STJ manteve a improcedência quando uma porta aberta em corredor de uso comum não atrapalhava a passagem [STJ-1457379]."
+    "titulo": "Janela, varanda e muro na divisa",
+    "texto": "Abertura a menos de um metro e meio do vizinho faz presumir invasão da privacidade (art. 1.301 do Código Civil). Mesmo assim, o STJ aceitou aumentar o muro em vez de derrubar escadas [STJ-930852] e trocou por indenização a demolição de prédio já consolidado em loteamento irregular [STJ-000909551]. O TJSC manteve a demolição de janelas quando a ação veio no prazo [TJSC-321770837069166282305732873774] e mandou desfazer parede que tapava janelas previstas no projeto do condomínio [TJSC-321780403658828201270284256602]. O custo do muro comum se divide, mesmo sem acordo antes [STJ-000843163]."
+   },
+   {
+    "titulo": "Quem responde: dono, inquilino e condomínio",
+    "texto": "O dono atual responde pela infiltração que continua, ainda que tenha comprado depois da obra [TJSC-321784230675556249630458058424]; quem já tinha vendido, não [TJSC-321702996109165471983229181418]. Dono e arrendatário respondem juntos por falta de drenagem [STJ-000894034], assim como dono da obra e construtora [TJSC-321786123767324669798695886307], mas por barulho do inquilino o STJ manteve decisão que exigiu culpa do locador [STJ-937759]. O condomínio não paga pelo barulho de morador se notificou e multou [TJSC-321774545132048437334555449269]. Dívida de conserto de muro permite penhorar até a casa da família [STJ-958947]."
+   },
+   {
+    "titulo": "Prazo para reclamar e quem paga a perícia",
+    "texto": "Para fechar ou desfazer janela ou varanda irregular, é um ano e um dia depois da obra pronta (art. 1.302) [TJSC-321714659340893095537350664339] [TJSC-321787946666365709949802142309]. Para indenização, três anos desde que se soube do dano [STJ-1513683]; se ele continua, o prazo só corre quando parar [STJ-1459891]. Para exigir conserto ou obra, o TJSC aplicou dez anos [TJSC-321726246843423218540104897657] [TJSC-321773755334781491791860107877]. A perícia é paga, no fim, conforme a derrota de cada um [TJSC-321795446890906612832577609899]. Quem vende a casa atingida ainda pode cobrar o prejuízo que teve [STJ-950759]."
    }
   ],
   "favor": [
    "STJ-000868800",
    "STJ-1446888",
-   "STJ-958947",
+   "STJ-1508301",
    "TJSC-321764012705670385600168129186",
-   "TJSC-321797526790468910671761194471",
-   "TJSC-321797457889725703631327464643"
+   "TJSC-321797457889725703631327464643",
+   "TJSC-321795078620452316506742695837"
   ],
   "contra": [
-   "STJ-937759",
-   "STJ-1457379",
+   "STJ-1480885",
    "TJSC-321774545132048437334555449269",
    "TJSC-321700773829117420659125205290",
-   "TJSC-321702996109165471983229181418",
-   "TJSC-321762536230710341215336916435"
+   "TJSC-321762536230710341215336916435",
+   "TJSC-321738356134905724399917582132",
+   "TJSC-321787946666365709949802142309"
   ],
   "tribunais": {
-   "STJ": "Afirma que a responsabilidade por uso nocivo da propriedade é objetiva (art. 1.277 do Código Civil) e não é afastada por alvará de construção [STJ-000868800] [STJ-1446888]. Trata o dever de vizinhança como ligado ao imóvel, alcançando o proprietário por drenagem ou multa de inquilino e permitindo penhora do bem de família por muro divisório [STJ-000894034] [STJ-958947], mas exigiu culpa do locador por barulho do inquilino [STJ-937759].",
-   "TJSC": "Também aplica a responsabilidade objetiva e o dever ligado ao imóvel para mandar conter infiltrações, reparar danos de obras e cessar barulho noturno, sem livrar quem tem alvará [TJSC-321786123767324669798695886307] [TJSC-321797526790468910671761194471]. Negou pedidos quando a perícia foi inconclusiva [TJSC-321762536230710341215336916435], quando o condomínio agiu contra o morador barulhento [TJSC-321774545132048437334555449269] ou quando passou ano e dia para reclamar de janela ou varanda [TJSC-321787946666365709949802142309].",
+   "STJ": "Afirma que o vizinho responde sem culpa (art. 1.277 do Código Civil) e que alvará não o protege [STJ-000868800] [STJ-1446888]. Liga o dever ao imóvel: cobra o dono pela falta de drenagem do arrendatário e admite penhorar a casa da família por conserto de muro [STJ-000894034] [STJ-958947]. Enquanto o dano continua, o prazo não corre [STJ-1459891]. Em vários casos lidos, não reexaminou as provas.",
+   "TJSC": "Aplica a mesma regra, sem culpa e sem proteção do alvará [TJSC-321786123767324669798695886307] [TJSC-321797526790468910671761194471]. Nos casos lidos, a prova decidiu: negou com perícia inconclusiva ou gravações fracas [TJSC-321762536230710341215336916435] [TJSC-321738356134905724399917582132]. Conta um ano e um dia para reclamar de janela ou varanda [TJSC-321787946666365709949802142309] e afasta a prescrição quando o dano avança com o tempo [TJSC-321796406816616701379111290856].",
    "relacao": "igual",
-   "comparacao": "Os dois aplicam a responsabilidade objetiva do art. 1.277 do Código Civil, tratam o dever como ligado ao imóvel e afirmam que alvará não autoriza dano ao vizinho. Nos casos lidos, o STJ tratou da penhora de bem de família por muro e da culpa do locador no barulho, e o TJSC detalhou perícias, ruído e prazo de ano e dia."
+   "comparacao": "Os dois aplicam a mesma regra: o vizinho responde sem culpa, o dever acompanha o imóvel, alvará não livra ninguém e o prazo não corre enquanto o dano continua. O TJSC examina as provas de cada caso; o STJ, em regra, não as reexamina."
   }
  },
  "retrato": {
   "ate": "2026-12-17",
   "tribunais": {
-   "TJSC": {
-    "total": 393,
+   "STJ": {
+    "total": 30,
     "placar": {
-     "negou": 251,
-     "outro": 25,
-     "em_parte": 78,
-     "nao_conheceu": 9,
-     "aceitou": 29,
-     "nao_identificado": 1
+     "em_parte": 3,
+     "negou": 17,
+     "nao_conheceu": 7,
+     "aceitou": 3
     }
    },
-   "STJ": {
-    "total": 26,
+   "TJSC": {
+    "total": 544,
     "placar": {
-     "negou": 15,
-     "nao_conheceu": 7,
-     "aceitou": 3,
-     "em_parte": 1
+     "negou": 355,
+     "aceitou": 41,
+     "outro": 34,
+     "em_parte": 100,
+     "nao_conheceu": 9,
+     "nao_identificado": 5
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 28,
+    "total": 32,
     "placar": {
-     "negou": 28
+     "negou": 32
     }
    },
    "TJSC": {
-    "total": 38,
+    "total": 46,
     "placar": {
-     "negou": 30,
+     "negou": 36,
+     "em_parte": 4,
      "aceitou": 1,
      "nao_conheceu": 1,
-     "em_parte": 2,
      "outro": 4
     }
    }
