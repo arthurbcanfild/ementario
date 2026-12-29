@@ -1,0 +1,1028 @@
+{
+ "slug": "golpe-e-fraude-bancaria",
+ "titulo": "Golpes e fraudes bancárias",
+ "area": "Bancário",
+ "frase": "Dinheiro perdido em falsa central, motoboy, Pix, boleto falso ou empréstimo que você não contratou.",
+ "modelo": {
+  "nome": "modelos 3.5, 3.6, 3.10, 3.13 e 3.14 do TJDFT (golpes e fraudes bancárias)",
+  "link": "https://www.tjdft.jus.br/servicos/distribuicao-e-atendimento/modelos-de-peticao"
+ },
+ "empresa": {
+  "autor": false,
+  "reu": true
+ },
+ "juizo": "jec",
+ "avisos": [
+  "O resultado muda conforme o golpe. Em falsa central, motoboy e Pix, pesa mais a prova de que as operações fugiam do seu padrão. No boleto falso, a maioria das decisões lidas foi contra quem pagou. No empréstimo não contratado, pesa saber quem ficou com o dinheiro.",
+  "Conteste no banco assim que perceber o golpe. No Pix, peça o Mecanismo Especial de Devolução. Guarde o protocolo.",
+  "O prazo para pedir indenização por falha do serviço é de cinco anos, contados do dia em que soube do dano e de quem o causou (art. 27 do Código de Defesa do Consumidor).",
+  "O STJ ainda vai decidir se o desconto indevido em benefício do INSS gera dano moral sem prova do prejuízo (Tema 1.435). Até lá, descreva e prove as consequências.",
+  "O juizado pode recusar o caso se for preciso fazer perícia no contrato ou no aparelho. Nessa hipótese, a ação vai para a vara cível, com advogado."
+ ],
+ "autor": {
+  "quem": "Vítima do golpe ou da fraude",
+  "outro": "Banco ou instituição de pagamento",
+  "acao": "AÇÃO DE INDENIZAÇÃO POR DANOS MATERIAIS E MORAIS POR FRAUDE BANCÁRIA",
+  "campos": [
+   {
+    "id": "data",
+    "nome": "Data do golpe",
+    "tipo": "data"
+   },
+   {
+    "id": "golpe",
+    "nome": "Tipo de golpe",
+    "tipo": "texto",
+    "ex": "golpe da falsa central de atendimento",
+    "ajuda": "Complete “foi vítima de…”: “golpe do motoboy”, “golpe do boleto falso”, “fraude em empréstimo consignado”."
+   },
+   {
+    "id": "contato",
+    "nome": "Como aconteceu",
+    "tipo": "longo",
+    "ex": "recebeu ligação de pessoa que se identificou como funcionário do banco e seguiu as orientações para cancelar uma compra",
+    "ajuda": "Complete a frase “a parte autora…”."
+   },
+   {
+    "id": "registro",
+    "nome": "Número do boletim de ocorrência",
+    "tipo": "texto",
+    "ex": "nº 123/2026"
+   },
+   {
+    "id": "resposta",
+    "nome": "O que o banco fez quando foi procurado",
+    "tipo": "longo",
+    "ex": "negou a devolução em 20/03/2026 (protocolo nº 2026001234)"
+   },
+   {
+    "id": "perfil",
+    "nome": "Como a conta era usada antes",
+    "tipo": "longo",
+    "ex": "a conta era usada para receber salário e fazer pagamentos de até R$ 500,00"
+   },
+   {
+    "id": "operacoes",
+    "nome": "Operações que você contesta",
+    "tipo": "longo",
+    "ex": "três transferências por Pix de R$ 4.000,00, feitas em 15 minutos para pessoas desconhecidas"
+   },
+   {
+    "id": "boleto",
+    "nome": "Boleto que você pagou",
+    "tipo": "longo",
+    "ex": "boleto de R$ 8.000,00 para quitar o financiamento do carro"
+   },
+   {
+    "id": "dados",
+    "nome": "Dados que o golpista já conhecia",
+    "tipo": "longo",
+    "ex": "o número do contrato, as parcelas em aberto e o saldo devedor"
+   },
+   {
+    "id": "emprestimo",
+    "nome": "Empréstimo feito em seu nome",
+    "tipo": "longo",
+    "ex": "empréstimo de R$ 15.000,00, em 48 parcelas de R$ 520,00, contratado pelo aplicativo"
+   },
+   {
+    "id": "destino",
+    "nome": "O que houve com o dinheiro do empréstimo",
+    "tipo": "longo",
+    "ex": "foi transferido no mesmo dia para a conta de uma pessoa desconhecida"
+   },
+   {
+    "id": "abalo",
+    "nome": "Consequências do golpe",
+    "tipo": "longo",
+    "ex": "ficou sem dinheiro para o aluguel e para os remédios do mês",
+    "ajuda": "Complete a frase “a parte autora…”."
+   },
+   {
+    "id": "valor_prejuizo",
+    "nome": "Prejuízo a devolver",
+    "tipo": "valor",
+    "ajuda": "Some o que saiu da conta e as parcelas já descontadas. Não inclua o empréstimo que ainda não pagou.",
+    "soma": true
+   },
+   {
+    "id": "valor_emprestimo",
+    "nome": "Valor do empréstimo que você não reconhece",
+    "tipo": "valor",
+    "soma": true
+   },
+   {
+    "id": "valor_moral",
+    "nome": "Dano moral pedido",
+    "tipo": "valor",
+    "soma": true
+   }
+  ],
+  "fatos": [
+   "No dia {data}, a parte autora, que mantém relação com a parte ré, foi vítima de {golpe}.",
+   "Na ocasião, a parte autora {contato}. A ocorrência foi registrada no boletim {registro}.",
+   {
+    "se": "emprestimo",
+    "texto": "Em nome da parte autora, foi feito {emprestimo}. Não houve contratação válida, e o valor {destino}."
+   },
+   "O prejuízo foi de {valor_prejuizo}. Procurada para resolver a questão sem processo, a parte ré {resposta}. Diante disso, foi necessária a presente ação."
+  ],
+  "argumentos": [
+   {
+    "id": "risco",
+    "titulo": "O banco responde pela fraude ligada ao seu serviço",
+    "topico": "Da responsabilidade objetiva da instituição financeira",
+    "marcado": true,
+    "quando": "Serve para quase todo golpe que passou pela conta, pelo cartão ou pelo aplicativo do banco.",
+    "fontes": [
+     "STJ S297",
+     "CDC 14",
+     "STJ S479"
+    ],
+    "transcreva": [
+     "STJ S479"
+    ],
+    "texto": [
+     "O Código de Defesa do Consumidor aplica-se às instituições financeiras, conforme a Súmula 297 do Superior Tribunal de Justiça. Nos termos do art. 14 desse Código, o fornecedor responde, independentemente da existência de culpa, pelos danos causados por defeito na prestação do serviço.",
+     "A fraude praticada por terceiro em operação bancária integra o risco da atividade, conforme a Súmula 479 do Superior Tribunal de Justiça:"
+    ],
+    "caso": [
+     "No caso concreto, a fraude ocorreu por meio de serviço oferecido pela parte ré e causou prejuízo de {valor_prejuizo}. Estão presentes o defeito do serviço, o dano e o nexo causal. Logo, impõe-se o dever de indenizar."
+    ],
+    "aceitou": [
+     "STJ-000891242",
+     "STJ-000837408",
+     "STJ-000839790",
+     "STJ-1437863",
+     "STJ-1476911",
+     "STJ-1432756",
+     "STJ-1506561",
+     "STJ-958602",
+     "STJ-959718",
+     "STJ-000855965",
+     "STJ-952774",
+     "STJ-1527652",
+     "STJ-1526699",
+     "TJSC-321702929490129887845102200186",
+     "TJSC-321752102951992139461879078265",
+     "TJSC-321728564670708189218538403367",
+     "TJSC-321753271413580450013837793589",
+     "TJSC-321680700518102847074251276671",
+     "TJSC-321685107122058376316351790719",
+     "TJSC-inf5009300302026824003820261126",
+     "TJDFT-716a8567-c67a-41ed-9de0-d28ba91fb2ba",
+     "TJDFT-93fd1d12-7625-44f3-873b-935235cb4b7d",
+     "TJDFT-fac8affa-2f1a-487c-b41c-f68f987c7872",
+     "TJDFT-0a783b9e-f9b2-4aca-974a-6a98c6d36b7d",
+     "TJDFT-27be2bf0-eb02-45d0-afb7-dc9829964432",
+     "TJDFT-e5e2cddf-9945-458a-9e2b-6f1e1dde0e01",
+     "TJDFT-65cfe002-6561-47c8-bf04-571a195d0a32",
+     "TJDFT-886dad3f-6a5e-4372-89ca-034054c95ce8"
+    ],
+    "recusou": [
+     "STJ-924197",
+     "STJ-1450117",
+     "STJ-1478134",
+     "STJ-1509906",
+     "STJ-924018",
+     "STJ-924128",
+     "STJ-1486060",
+     "STJ-1506582",
+     "STJ-1496818",
+     "STJ-1520346",
+     "STJ-954353",
+     "STJ-941432",
+     "STJ-951888",
+     "STJ-1527646",
+     "STJ-1473633",
+     "STJ-1468640",
+     "STJ-000916513",
+     "STJ-000903893",
+     "TJSC-321680187795134932880466256045",
+     "TJSC-321706818615562081822925776331",
+     "TJSC-321708435272646234015233553699",
+     "TJSC-inf5014010652025824009120260728",
+     "TJDFT-6529f8e3-f1c1-4217-a0d1-56b9f9fe1268",
+     "TJDFT-bb193043-11e6-4f0b-a684-991a68d580da",
+     "TJDFT-7c5cd2fa-7d28-4687-93e8-38c2a9e36f91"
+    ],
+    "cite": [
+     "STJ-952774",
+     "TJSC-321753271413580450013837793589"
+    ],
+    "trechos": {
+     "STJ-952774": "8. A fraude praticada por terceiros, mesmo que por meio de engenharia social, insere-se no risco do empreendimento, sendo dever da instituição financeira fornecer mecanismos de segurança capazes de detectar e bloquear transações atípicas.",
+     "TJSC-321753271413580450013837793589": "3. A responsabilidade da instituição bancária é objetiva nas relações de consumo, conforme art. 14 do CDC, necessitando apenas a prova do dano e do nexo de causalidade entre os serviços prestados e o prejuízo suportado pelo consumidor. 4. As instituições financeiras respondem objetivamente pelos danos gerados por fortuito interno relativo a fraudes e delitos praticados por terceiros no âmbito de operações bancárias, conforme Súmula n. 479 do STJ."
+    },
+    "contra": "As decisões se dividem quase ao meio. O banco costuma vencer quando a fraude começou fora dos seus canais e não há prova de falha dele. Combine este argumento com o que descreve a falha no seu caso.",
+    "rebate": [
+     "Embora existam decisões que afastam a responsabilidade do banco, elas tratam de fraude ocorrida fora do ambiente bancário e sem falha do serviço, hipótese diversa da descrita nesta ação."
+    ]
+   },
+   {
+    "id": "padrao",
+    "titulo": "O banco deixou passar operações fora do seu padrão",
+    "topico": "Da falha no dever de segurança",
+    "marcado": true,
+    "quando": "Use em falsa central, motoboy, Pix, cartão roubado e empréstimo seguido de transferências. No boleto falso, em geral não serve.",
+    "fontes": [
+     "CDC 14 §1"
+    ],
+    "texto": [
+     "Conforme o art. 14, § 1º, do Código de Defesa do Consumidor, é defeituoso o serviço que não fornece a segurança que o consumidor dele pode esperar. Na atividade bancária, esse dever inclui identificar e bloquear operações incompatíveis com o perfil do cliente, em razão do valor, da sequência, do horário ou do destinatário."
+    ],
+    "caso": [
+     "No caso concreto, {perfil}. As operações contestadas consistem em {operacoes}. A diferença entre esse histórico e as operações contestadas exigia o bloqueio preventivo ou a confirmação por outro meio.",
+     "Assim, a validação das operações pela parte ré caracteriza defeito na prestação do serviço."
+    ],
+    "aceitou": [
+     "STJ-1437863",
+     "STJ-930362",
+     "STJ-1476911",
+     "STJ-950114",
+     "STJ-1506561",
+     "STJ-1432756",
+     "STJ-930575",
+     "STJ-000908510",
+     "STJ-952774",
+     "STJ-000847405",
+     "STJ-1494075",
+     "STJ-000821732",
+     "STJ-1528041",
+     "STJ-1526699",
+     "STJ-925676",
+     "TJSC-321732650332265621451569560808",
+     "TJSC-321753271413580450013837793589",
+     "TJSC-321740157727538287579535914829",
+     "TJSC-321752102951992139461879078265",
+     "TJDFT-886dad3f-6a5e-4372-89ca-034054c95ce8",
+     "TJDFT-716a8567-c67a-41ed-9de0-d28ba91fb2ba",
+     "TJDFT-fac8affa-2f1a-487c-b41c-f68f987c7872",
+     "TJDFT-27be2bf0-eb02-45d0-afb7-dc9829964432",
+     "TJDFT-e5e2cddf-9945-458a-9e2b-6f1e1dde0e01",
+     "TJDFT-65cfe002-6561-47c8-bf04-571a195d0a32"
+    ],
+    "recusou": [
+     "STJ-000916513",
+     "STJ-000903893",
+     "STJ-1506582",
+     "TJDFT-7c5cd2fa-7d28-4687-93e8-38c2a9e36f91",
+     "TJSC-inf5014010652025824009120260728",
+     "TJDFT-6529f8e3-f1c1-4217-a0d1-56b9f9fe1268",
+     "TJDFT-bb193043-11e6-4f0b-a684-991a68d580da"
+    ],
+    "cite": [
+     "STJ-1437863",
+     "STJ-1494075"
+    ],
+    "trechos": {
+     "STJ-1437863": "5. A validação de operações atípicas - contratação de crédito seguida de transferências via PIX, em valores elevados e concentradas em dois dias - evidencia deficiência nos mecanismos de segurança da instituição financeira, caracterizando defeito na prestação do serviço. 6. A jurisprudência do Superior Tribunal de Justiça firmou entendimento de que as instituições financeiras respondem objetivamente pelos danos decorrentes de fraudes praticadas por terceiros (Súmula 479/STJ), competindo-lhes desenvolver sistemas aptos a identificar e impedir movimentações incompatíveis com o perfil do cliente.",
+     "STJ-1494075": "2. Em fraude bancária com operações sequenciais, valores elevados e descompasso com o perfil do consumidor, configura-se falha do serviço e violação do dever de segurança do fornecedor (art. 14, § 1º, do CDC), impondo responsabilidade objetiva."
+    },
+    "contra": "O banco venceu quando houve uma única compra dentro do limite, quando as operações eram parecidas com outras recentes ou quando saíram de aparelho já autorizado. Junte os extratos dos meses anteriores para mostrar a diferença.",
+    "rebate": [
+     "Embora haja decisões favoráveis às instituições financeiras, elas se referem a operações compatíveis com o histórico da conta, o que não corresponde aos extratos juntados."
+    ]
+   },
+   {
+    "id": "engano",
+    "titulo": "Ter sido enganado não tira o direito à devolução",
+    "topico": "Da inexistência de culpa exclusiva ou concorrente da vítima",
+    "marcado": false,
+    "quando": "Use se você passou dados, digitou a senha, instalou aplicativo ou entregou o cartão a quem fingia ser do banco. Não use no boleto falso.",
+    "fontes": [
+     "CDC 14 §3 II",
+     "CC 945"
+    ],
+    "texto": [
+     "Nos termos do art. 14, § 3º, II, do Código de Defesa do Consumidor, a responsabilidade do fornecedor só é afastada pela culpa exclusiva do consumidor ou de terceiro. A participação da vítima induzida em erro não configura culpa exclusiva quando a falha de segurança do banco contribuiu para o dano.",
+     "A mesma razão afasta a redução prevista no art. 945 do Código Civil, pois a indução por fraude não equivale à assunção consciente do risco."
+    ],
+    "caso": [
+     "No caso concreto, a parte autora agiu por acreditar que tratava com representante da parte ré. O prejuízo só se consumou porque as operações contestadas foram aprovadas sem bloqueio. Logo, a devolução deve ser integral."
+    ],
+    "aceitou": [
+     "STJ-1437863",
+     "STJ-1476911",
+     "STJ-1432756",
+     "STJ-1494075",
+     "STJ-952774",
+     "STJ-930362",
+     "STJ-930575",
+     "STJ-000847405",
+     "STJ-000821732",
+     "STJ-950114",
+     "STJ-1526699",
+     "TJSC-321732650332265621451569560808",
+     "TJSC-inf5009300302026824003820261126",
+     "TJDFT-fac8affa-2f1a-487c-b41c-f68f987c7872",
+     "TJDFT-0a783b9e-f9b2-4aca-974a-6a98c6d36b7d",
+     "TJDFT-65cfe002-6561-47c8-bf04-571a195d0a32",
+     "TJDFT-e5e2cddf-9945-458a-9e2b-6f1e1dde0e01",
+     "TJDFT-b6a12044-b228-459e-97aa-f50d7add98d3"
+    ],
+    "recusou": [
+     "STJ-000916513",
+     "STJ-000903893",
+     "STJ-1506582",
+     "STJ-1496818",
+     "STJ-1527646",
+     "TJSC-321680187795134932880466256045",
+     "TJDFT-6529f8e3-f1c1-4217-a0d1-56b9f9fe1268",
+     "TJDFT-bb193043-11e6-4f0b-a684-991a68d580da",
+     "STJ-931983",
+     "STJ-925676",
+     "STJ-928094",
+     "TJSC-321740157727538287579535914829",
+     "TJDFT-2e740d06-47a5-41bd-9d68-cbd5b34e1dab"
+    ],
+    "cite": [
+     "STJ-1476911",
+     "STJ-1432756"
+    ],
+    "trechos": {
+     "STJ-1476911": "9. A indução por engenharia social não afasta o dever de segurança; inexistindo mecanismos eficazes de detecção e bloqueio de operações suspeitas, não se reconhece culpa exclusiva nem concorrente do consumidor, sendo inaplicável o art. 945 do Código Civil para redução da indenização.",
+     "STJ-1432756": "10. A indução da vítima por engenharia social, ainda que tenha contribuído para a dinâmica da fraude, não elimina o defeito do serviço quando demonstrado que o banco não identificou nem impediu operações manifestamente incompatíveis com o histórico da conta, circunstância que atrai a responsabilidade objetiva integral da instituição financeira, nos termos do art. 14 do CDC e da Súmula 479/STJ, sendo incabível a aplicação do art. 945 do Código Civil para reduzir a indenização com fundamento em culpa concorrente."
+    },
+    "contra": "Este é o ponto mais disputado. Oito decisões viram culpa só da vítima, e cinco dividiram o prejuízo com o banco. A entrega do cartão e da senha pesa contra você quando as operações não fugiam do seu padrão.",
+    "rebate": [
+     "Embora parte da jurisprudência reconheça culpa da vítima ou divida o prejuízo, o Superior Tribunal de Justiça tem afastado essa conclusão quando o banco aprova operações incompatíveis com o perfil do cliente."
+    ]
+   },
+   {
+    "id": "boleto",
+    "titulo": "O golpista tinha dados que só a empresa conhecia",
+    "topico": "Do vazamento de dados e da falha de informação",
+    "marcado": false,
+    "quando": "Use no boleto falso, se quem enviou o boleto conhecia dados do seu contrato ou se a empresa não orientou você direito.",
+    "fontes": [
+     "LGPD 44",
+     "CDC 14"
+    ],
+    "texto": [
+     "O art. 44 da Lei Geral de Proteção de Dados considera irregular o tratamento de dados que não fornece a segurança esperada pelo titular e atribui ao controlador a responsabilidade pelos danos decorrentes dessa violação.",
+     "O uso de informações sigilosas do contrato por fraudador indica falha na guarda desses dados. Trata-se de defeito do serviço, assim como a informação insuficiente sobre os riscos, nos termos do art. 14 do Código de Defesa do Consumidor."
+    ],
+    "caso": [
+     "No caso concreto, a parte autora pagou {boleto}. Quem enviou a cobrança conhecia {dados}, informações ligadas à relação com a parte ré.",
+     "Assim, o conhecimento prévio desses dados demonstra o nexo entre a falha de segurança e o prejuízo."
+    ],
+    "aceitou": [
+     "STJ-000855965",
+     "TJSC-321728564670708189218538403367",
+     "TJSC-321680700518102847074251276671"
+    ],
+    "recusou": [
+     "STJ-1478134",
+     "STJ-1509906",
+     "STJ-924018",
+     "STJ-1486060",
+     "STJ-941432",
+     "TJSC-321706818615562081822925776331",
+     "TJSC-321708435272646234015233553699"
+    ],
+    "cite": [
+     "STJ-000855965",
+     "TJSC-321728564670708189218538403367"
+    ],
+    "trechos": {
+     "STJ-000855965": "6. No particular, não há como se afastar a responsabilidade da instituição financeira pela reparação dos danos decorrentes do famigerado \"golpe do boleto\", uma vez que os criminosos têm conhecimento de informações e dados sigilosos a respeito das atividades bancárias do consumidor. [...] 7. O tratamento indevido de dados pessoais bancários configura defeito na prestação de serviço, notadamente quando tais informações são utilizadas por estelionatário para facilitar a aplicação de golpe em desfavor do consumidor.",
+     "TJSC-321728564670708189218538403367": "4. A ré não forneceu orientações adequadas para prevenir a fraude, limitando-se a instruir a autora sobre a verificação do número de identificação do boleto, o que se mostrou insuficiente para evitar o evento danoso."
+    },
+    "contra": "A maioria das decisões lidas foi contra quem pagou o boleto falso. Pesaram o contato por canal não oficial, o beneficiário com outro nome e o valor muito menor que a dívida. Sem prova de que o golpista tinha dados sigilosos, a chance diminui.",
+    "rebate": [
+     "Embora haja decisões que atribuem o prejuízo a quem pagou, elas se referem a casos sem prova de vazamento de dados. Nesta ação, o conhecimento de informações sigilosas pelo fraudador está demonstrado."
+    ]
+   },
+   {
+    "id": "emprestimo",
+    "titulo": "O empréstimo do golpe não pode ser cobrado",
+    "topico": "Da inexistência do empréstimo e da impossibilidade de compensação",
+    "marcado": false,
+    "quando": "Use se fizeram empréstimo em seu nome e o dinheiro não ficou com você. Se você gastou o valor, este argumento costuma falhar.",
+    "fontes": [
+     "STJ T1061",
+     "CPC 429 II",
+     "CC 884",
+     "CPC 300"
+    ],
+    "texto": [
+     "Impugnada a assinatura do contrato bancário, cabe à instituição financeira provar a autenticidade, conforme o Tema 1.061 do Superior Tribunal de Justiça e o art. 429, II, do Código de Processo Civil. Sem prova da contratação válida, a dívida não pode ser exigida.",
+     "O art. 884 do Código Civil veda o enriquecimento sem causa, que só existe quando há proveito. Se o valor foi desviado pelo fraudador, não cabe descontá-lo da indenização devida à vítima."
+    ],
+    "caso": [
+     "No caso concreto, foi registrado em nome da parte autora {emprestimo}, sem contratação válida. O valor {destino}, de modo que não houve proveito econômico.",
+     "Logo, impõe-se a declaração de inexistência da dívida de {valor_emprestimo}. Os descontos devem cessar desde já, na forma do art. 300 do Código de Processo Civil, pois reduzem a renda mensal da parte autora enquanto durar o processo."
+    ],
+    "aceitou": [
+     "STJ-958602",
+     "STJ-959718",
+     "STJ-1528041",
+     "STJ-1526699",
+     "TJSC-inf5009300302026824003820261126",
+     "TJDFT-65cfe002-6561-47c8-bf04-571a195d0a32",
+     "STJ-1437863",
+     "STJ-1432756"
+    ],
+    "recusou": [
+     "STJ-924197",
+     "STJ-1448342",
+     "STJ-1473633",
+     "STJ-924128",
+     "TJSC-inf5014010652025824009120260728",
+     "STJ-954353"
+    ],
+    "cite": [
+     "STJ-958602",
+     "STJ-959718"
+    ],
+    "trechos": {
+     "STJ-958602": "1. Fraude em empréstimo não contratado configura fortuito interno e não afasta a responsabilidade objetiva da instituição financeira (Súmula 479/STJ). [...] 4. No caso, todavia, a compensação de valores mitigaria indevidamente a responsabilidade objetiva, transferindo o risco da atividade bancária à vítima, sendo, portanto, descabida.",
+     "STJ-959718": "7. Aplica-se a Súmula n. 479 do STJ e o art. 14 do CDC para afastar a compensação dos valores creditados em conta quando a fraude de terceiro é reconhecida e não há proveito econômico do consumidor."
+    },
+    "contra": "O pedido foi negado quando o contrato tinha biometria facial, assinatura conferida em perícia ou quando a pessoa usou o dinheiro. Se o valor ainda está na sua conta, não gaste e ofereça a devolução. Uma decisão mandou devolver em dobro o que foi debitado. Outra, sobre Pix, negou a devolução imediata no começo do processo.",
+    "rebate": [
+     "Embora haja decisões que mantêm o contrato, elas se referem a contratação comprovada ou a valor usado pelo próprio consumidor, situações que não ocorreram neste caso."
+    ]
+   },
+   {
+    "id": "prova",
+    "titulo": "O banco deve mostrar como as operações foram feitas",
+    "topico": "Do ônus da prova",
+    "marcado": false,
+    "quando": "Use se você não fez as operações ou se o banco negou a devolução sem explicar o que apurou.",
+    "fontes": [
+     "CDC 6 VIII",
+     "CPC 373 II",
+     "CPC 400"
+    ],
+    "texto": [
+     "Cabe à instituição financeira provar a regularidade das operações, nos termos do art. 373, II, do Código de Processo Civil. O art. 6º, VIII, do Código de Defesa do Consumidor autoriza a inversão do ônus da prova em favor do consumidor.",
+     "Os registros de acesso, o aparelho usado, os alertas emitidos e a apuração interna estão em poder da parte ré. Se ela deixar de apresentá-los depois de determinação judicial, os fatos podem ser admitidos como verdadeiros, na forma do art. 400 do Código de Processo Civil."
+    ],
+    "caso": [
+     "No caso concreto, a parte ré {resposta}, sem demonstrar como as operações foram autenticadas nem quais mecanismos de segurança foram acionados. Assim, a falta desses registros deve ser resolvida em favor da parte autora."
+    ],
+    "aceitou": [
+     "TJSC-321685107122058376316351790719",
+     "TJSC-321732618214625939952516854237",
+     "TJDFT-fac8affa-2f1a-487c-b41c-f68f987c7872",
+     "TJSC-321753271413580450013837793589",
+     "TJDFT-93fd1d12-7625-44f3-873b-935235cb4b7d"
+    ],
+    "recusou": [
+     "TJDFT-7c5cd2fa-7d28-4687-93e8-38c2a9e36f91",
+     "STJ-000847405",
+     "STJ-000821732",
+     "TJSC-321708435272646234015233553699"
+    ],
+    "cite": [
+     "TJSC-321685107122058376316351790719",
+     "TJDFT-fac8affa-2f1a-487c-b41c-f68f987c7872"
+    ],
+    "trechos": {
+     "TJSC-321685107122058376316351790719": "INVERSÃO DO ÔNUS DA PROVA. INSTITUIÇÃO BANCÁRIA QUE NÃO COMPROVOU A FORMA PELA QUAL FOI REALIZADA A TRANSAÇÃO IMPUGNADA, TAMPOUCO TROUXE AOS AUTOS QUALQUER ELEMENTO COMPROBATÓRIO DE SUAS ALEGAÇÕES.",
+     "TJDFT-fac8affa-2f1a-487c-b41c-f68f987c7872": "8. A instituição financeira não demonstrou a adoção de medidas de segurança suficientes nem comprovou a inexistência de falha em seus sistemas de prevenção, limitando-se a atribuir a fraude a terceiros e às operadoras de telefonia."
+    },
+    "contra": "Quando a operação foi feita com o cartão original e a senha, o STJ diz que a vítima é quem deve provar a falha do banco. Nesses casos, apoie-se nas operações fora do padrão. Os registros do aplicativo já deram a vitória ao banco."
+   },
+   {
+    "id": "moral",
+    "titulo": "O golpe causou dano moral",
+    "topico": "Do dano moral",
+    "marcado": false,
+    "quando": "Use se houve consequência séria: nome negativado, falta de dinheiro para o básico, descaso no atendimento.",
+    "fontes": [
+     "CC 186",
+     "CC 927",
+     "CDC 6 VI"
+    ],
+    "texto": [
+     "A reparação do dano moral tem amparo nos arts. 186 e 927 do Código Civil e no art. 6º, VI, do Código de Defesa do Consumidor. Em caso de fraude bancária, ela é devida quando a falha do serviço produz consequência que ultrapassa a perda financeira."
+    ],
+    "caso": [
+     "No caso concreto, a parte autora {abalo}. Essas circunstâncias superam o mero aborrecimento e justificam a compensação por dano moral, que se requer seja fixada em {valor_moral}."
+    ],
+    "aceitou": [
+     "STJ-000891242",
+     "STJ-930575",
+     "STJ-930362",
+     "STJ-000839790",
+     "STJ-000847405",
+     "STJ-1526699",
+     "TJSC-321732650332265621451569560808",
+     "TJSC-321753271413580450013837793589",
+     "TJDFT-e5e2cddf-9945-458a-9e2b-6f1e1dde0e01",
+     "TJDFT-65cfe002-6561-47c8-bf04-571a195d0a32"
+    ],
+    "recusou": [
+     "STJ-1486766",
+     "STJ-957175",
+     "STJ-1448342",
+     "STJ-1468640",
+     "STJ-951888",
+     "STJ-924197",
+     "TJSC-321732618214625939952516854237",
+     "TJSC-inf5009300302026824003820261126",
+     "TJDFT-886dad3f-6a5e-4372-89ca-034054c95ce8",
+     "TJDFT-27be2bf0-eb02-45d0-afb7-dc9829964432",
+     "TJDFT-2e740d06-47a5-41bd-9d68-cbd5b34e1dab",
+     "TJDFT-b6a12044-b228-459e-97aa-f50d7add98d3"
+    ],
+    "cite": [
+     "STJ-930575",
+     "TJSC-321753271413580450013837793589"
+    ],
+    "trechos": {
+     "STJ-930575": "2. Esta Terceira Turma firmou entendimento de que a instituição financeira deve responder objetivamente pelo dano sofrido pelas vítimas do golpe do motoboy quando restar demonstrada a falha de sua prestação de serviço, por ter admitido transações que fogem do padrão de consumo do correntista. 3. Os bancos respondem objetivamente pelos danos causados aos consumidores, independentemente de culpa, ou seja, se o banco não ofereceu segurança adequada, ele é responsável pelos prejuízos, incluindo os de ordem moral.",
+     "TJSC-321753271413580450013837793589": "9. A situação vivenciada pela parte autora, vítima de roubo que teve quantia elevada subtraída de suas contas por falha do banco e necessitou ajuizar demanda para defender seus direitos, é capaz de gerar abalo anímico passível de indenização por danos morais."
+    },
+    "contra": "O STJ entende que a fraude em empréstimo não gera dano moral automático. Sem descrever e provar as consequências, o pedido costuma ser negado. Se o nome foi negativado, junte o extrato do cadastro.",
+    "rebate": [
+     "Embora a fraude, isoladamente, não gere dano moral presumido, o pedido se apoia nas consequências concretas descritas acima."
+    ]
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "emprestimo",
+    "texto": "em caráter urgente, a suspensão dos descontos e da cobrança do empréstimo, com multa em caso de descumprimento, e a confirmação dessa ordem na sentença",
+    "antes": true
+   },
+   {
+    "se": "prova",
+    "texto": "a inversão do ônus da prova e a determinação para que a parte ré apresente os registros das operações, os alertas emitidos e a apuração interna da fraude"
+   },
+   {
+    "se": "emprestimo",
+    "texto": "a declaração de que a parte autora não deve o empréstimo de {valor_emprestimo}, sem compensação com a indenização"
+   },
+   {
+    "texto": "a condenação da parte ré ao pagamento de {valor_prejuizo}, a título de dano material, com correção monetária e juros legais"
+   },
+   {
+    "se": "moral",
+    "texto": "a condenação da parte ré ao pagamento de {valor_moral}, a título de compensação por dano moral, com correção monetária e juros legais"
+   }
+  ],
+  "provas": [
+   "Extratos do dia do golpe e dos meses anteriores",
+   "Comprovantes das transferências, compras ou boleto",
+   "Boletim de ocorrência",
+   "Contestação feita no banco e a resposta, com protocolo",
+   "Conversas, números de telefone e e-mails do golpista",
+   "Contrato do empréstimo e extrato dos descontos",
+   "Prova das consequências: contas atrasadas, cartas de cobrança"
+  ]
+ },
+ "reu": {
+  "quem": "Banco ou instituição de pagamento",
+  "outro": "Vítima do golpe ou da fraude",
+  "acao": "CONTESTAÇÃO",
+  "campos": [
+   {
+    "id": "pedido",
+    "nome": "O que a outra parte pede",
+    "tipo": "longo",
+    "ex": "a devolução de R$ 12.000,00 e indenização por dano moral"
+   },
+   {
+    "id": "versao",
+    "nome": "O que o banco apurou",
+    "tipo": "longo",
+    "ex": "as operações foram feitas no aparelho habitual, com senha pessoal e confirmação por biometria"
+   },
+   {
+    "id": "registros",
+    "nome": "O que mostram os registros",
+    "tipo": "longo",
+    "ex": "acesso pelo aparelho cadastrado há dois anos, uso de senha e biometria e valores dentro do limite contratado"
+   },
+   {
+    "id": "historico",
+    "nome": "Operações parecidas feitas antes",
+    "tipo": "longo",
+    "ex": "outras transferências de valor semelhante nos três meses anteriores"
+   },
+   {
+    "id": "conduta",
+    "nome": "O que a outra parte fez",
+    "tipo": "longo",
+    "ex": "entregou o cartão e informou a senha a pessoa desconhecida"
+   },
+   {
+    "id": "aviso",
+    "nome": "Alertas que o banco deu",
+    "tipo": "longo",
+    "ex": "exibiu aviso de golpe na tela e pediu nova confirmação antes de concluir a transferência",
+    "ajuda": "Complete a frase “a parte ré…”."
+   },
+   {
+    "id": "boleto",
+    "nome": "O que havia de estranho no boleto",
+    "tipo": "longo",
+    "ex": "o boleto veio por aplicativo de mensagem, de número não oficial, e indicava beneficiário diverso do credor"
+   },
+   {
+    "id": "participacao",
+    "nome": "Qual foi o papel do banco",
+    "tipo": "longo",
+    "ex": "apenas manteve a conta que recebeu o valor, aberta com documento, foto e conferência de dados",
+    "ajuda": "Complete a frase “a parte ré…”."
+   },
+   {
+    "id": "contrato",
+    "nome": "Prova do empréstimo",
+    "tipo": "longo",
+    "ex": "contrato eletrônico com biometria facial, documento de identidade e depósito na conta da parte autora"
+   }
+  ],
+  "fatos": [
+   "A parte autora pede {pedido}, sob a alegação de fraude em operações bancárias.",
+   "Os fatos, contudo, não autorizam a condenação. Segundo apurou a parte ré, {versao}."
+  ],
+  "argumentos": [
+   {
+    "id": "regular",
+    "titulo": "As operações foram autenticadas e dentro do padrão",
+    "topico": "Da inexistência de defeito do serviço",
+    "marcado": true,
+    "quando": "Use se os registros mostram senha, biometria e aparelho habitual, com valores próximos do que o cliente costuma movimentar.",
+    "fontes": [
+     "CDC 14 §3 I"
+    ],
+    "texto": [
+     "Nos termos do art. 14, § 3º, I, do Código de Defesa do Consumidor, o fornecedor não responde quando prova que o defeito do serviço não existiu. A operação autenticada por credenciais pessoais e compatível com o histórico da conta não revela falha de segurança."
+    ],
+    "caso": [
+     "No caso concreto, os registros demonstram {registros}. O histórico da conta apresenta {historico}, o que afasta a alegação de operação atípica.",
+     "Logo, não houve defeito do serviço, e o pedido deve ser julgado improcedente."
+    ],
+    "aceitou": [
+     "STJ-000916513",
+     "STJ-000903893",
+     "STJ-1506582",
+     "TJDFT-7c5cd2fa-7d28-4687-93e8-38c2a9e36f91",
+     "TJSC-inf5014010652025824009120260728",
+     "TJDFT-6529f8e3-f1c1-4217-a0d1-56b9f9fe1268",
+     "TJDFT-bb193043-11e6-4f0b-a684-991a68d580da"
+    ],
+    "recusou": [
+     "STJ-1437863",
+     "STJ-930362",
+     "STJ-1476911",
+     "STJ-950114",
+     "STJ-1506561",
+     "STJ-1432756",
+     "STJ-930575",
+     "STJ-000908510",
+     "STJ-952774",
+     "STJ-000847405",
+     "STJ-1494075",
+     "STJ-000821732",
+     "STJ-1528041",
+     "STJ-1526699",
+     "STJ-925676",
+     "TJSC-321732650332265621451569560808",
+     "TJSC-321753271413580450013837793589",
+     "TJSC-321740157727538287579535914829",
+     "TJSC-321752102951992139461879078265",
+     "TJDFT-886dad3f-6a5e-4372-89ca-034054c95ce8",
+     "TJDFT-716a8567-c67a-41ed-9de0-d28ba91fb2ba",
+     "TJDFT-fac8affa-2f1a-487c-b41c-f68f987c7872",
+     "TJDFT-27be2bf0-eb02-45d0-afb7-dc9829964432",
+     "TJDFT-e5e2cddf-9945-458a-9e2b-6f1e1dde0e01",
+     "TJDFT-65cfe002-6561-47c8-bf04-571a195d0a32"
+    ],
+    "cite": [
+     "TJDFT-7c5cd2fa-7d28-4687-93e8-38c2a9e36f91",
+     "STJ-000903893"
+    ],
+    "trechos": {
+     "TJDFT-7c5cd2fa-7d28-4687-93e8-38c2a9e36f91": "7. Os registros juntados demonstram que as operações foram realizadas em dispositivo previamente autorizado. Não há elemento técnico indicativo de invasão da conta, quebra dos protocolos de autenticação, clonagem do aplicativo ou alteração do aparelho no período das transferências questionadas. [...] A sequência afasta a alegação de evento isolado e atípico que exigisse bloqueio automático pela instituição.",
+     "STJ-000903893": "A operação fraudulenta consistiu em uma única compra, de modo parcelado, realizada em loja física, com a utilização do cartão da recorrente, após a inserção de sua senha pessoal, dentro dos limites pré-aprovados. Tal contexto afasta a deficiência na prestação do serviço por parte do banco e aponta para a culpa exclusiva da consumidora."
+    },
+    "contra": "Senha e biometria não bastam se as operações fugiam do padrão: na maioria das decisões lidas, o banco perdeu por isso. Junte a comparação com os meses anteriores e os registros técnicos completos.",
+    "rebate": [
+     "Embora haja condenações por falha na detecção de fraude, elas se referem a operações incompatíveis com o perfil do cliente, o que os extratos afastam neste caso."
+    ]
+   },
+   {
+    "id": "culpa",
+    "titulo": "O prejuízo veio só da conduta da vítima e do golpista",
+    "topico": "Da culpa exclusiva do consumidor e de terceiro",
+    "marcado": true,
+    "quando": "Use se a pessoa entregou cartão, senha ou dados, e o banco não falhou em nada.",
+    "fontes": [
+     "CDC 14 §3 II"
+    ],
+    "texto": [
+     "O art. 14, § 3º, II, do Código de Defesa do Consumidor afasta a responsabilidade do fornecedor em caso de culpa exclusiva do consumidor ou de terceiro. A entrega voluntária de cartão, senha ou código de acesso a pessoa estranha ao banco rompe o nexo causal quando não há falha do serviço."
+    ],
+    "caso": [
+     "No caso concreto, a parte autora {conduta}. Não há prova de vazamento de dados nem de falha nos sistemas da parte ré. Logo, o dano decorreu exclusivamente da conduta da parte autora e do fraudador."
+    ],
+    "aceitou": [
+     "STJ-000916513",
+     "STJ-000903893",
+     "STJ-1506582",
+     "STJ-1496818",
+     "STJ-1527646",
+     "TJSC-321680187795134932880466256045",
+     "TJDFT-6529f8e3-f1c1-4217-a0d1-56b9f9fe1268",
+     "TJDFT-bb193043-11e6-4f0b-a684-991a68d580da"
+    ],
+    "recusou": [
+     "STJ-1437863",
+     "STJ-1476911",
+     "STJ-1432756",
+     "STJ-1494075",
+     "STJ-952774",
+     "STJ-930362",
+     "STJ-930575",
+     "STJ-000847405",
+     "STJ-000821732",
+     "STJ-950114",
+     "STJ-1526699",
+     "TJSC-321732650332265621451569560808",
+     "TJSC-inf5009300302026824003820261126",
+     "TJDFT-fac8affa-2f1a-487c-b41c-f68f987c7872",
+     "TJDFT-0a783b9e-f9b2-4aca-974a-6a98c6d36b7d",
+     "TJDFT-65cfe002-6561-47c8-bf04-571a195d0a32",
+     "TJDFT-e5e2cddf-9945-458a-9e2b-6f1e1dde0e01",
+     "TJDFT-b6a12044-b228-459e-97aa-f50d7add98d3",
+     "STJ-931983",
+     "STJ-925676",
+     "STJ-928094",
+     "TJSC-321740157727538287579535914829",
+     "TJDFT-2e740d06-47a5-41bd-9d68-cbd5b34e1dab"
+    ],
+    "cite": [
+     "STJ-000916513",
+     "TJDFT-6529f8e3-f1c1-4217-a0d1-56b9f9fe1268"
+    ],
+    "trechos": {
+     "STJ-000916513": "2. O Tribunal de origem concluiu pela culpa exclusiva da parte agravante, pelos prejuízos experimentados a partir da fraude do \"golpe do motoboy\", diante da sua atuação em informar os seus dados bancários e em entregar o cartão de crédito, ao lado da inexistência de comprovação de vazamento de dados bancários ou de movimentação incompatível com o seu perfil de elevado consumo.",
+     "TJDFT-6529f8e3-f1c1-4217-a0d1-56b9f9fe1268": "8. A fraude foi viabilizada por atuação de terceiros que induziram a consumidora a fornecer informações e praticar atos voluntários, sem prova de falha nos sistemas de segurança da instituição financeira. 9. Essa dinâmica caracteriza fortuito externo, apto a romper o nexo causal e afastar a responsabilidade objetiva prevista no art. 14 do CDC."
+    },
+    "contra": "É a defesa mais comum e a que mais falha: o STJ costuma afastá-la quando as operações fugiam do padrão. Use junto com o argumento das operações regulares e peça, como alternativa, a divisão do prejuízo.",
+    "rebate": [
+     "Embora o Superior Tribunal de Justiça afaste a culpa exclusiva em alguns casos, ele o faz quando há operações atípicas não bloqueadas, circunstância ausente neste processo."
+    ]
+   },
+   {
+    "id": "concorrente",
+    "titulo": "Se houver condenação, o prejuízo deve ser dividido",
+    "topico": "Da culpa concorrente",
+    "marcado": false,
+    "quando": "Use como pedido alternativo, se a pessoa contribuiu de forma clara para o golpe.",
+    "fontes": [
+     "CC 945"
+    ],
+    "texto": [
+     "Conforme o art. 945 do Código Civil, a indenização deve levar em conta a gravidade da culpa da vítima que concorreu para o dano. A regra aplica-se às fraudes bancárias em que o descuido do correntista e a falha do serviço contribuíram para o resultado."
+    ],
+    "caso": [
+     "No caso concreto, a parte autora {conduta}, embora a parte ré {aviso}. Assim, em caso de condenação, a indenização deve ser reduzida na proporção dessa contribuição."
+    ],
+    "aceitou": [
+     "STJ-931983",
+     "STJ-925676",
+     "STJ-928094",
+     "TJSC-321740157727538287579535914829",
+     "TJDFT-2e740d06-47a5-41bd-9d68-cbd5b34e1dab"
+    ],
+    "recusou": [
+     "STJ-1476911",
+     "STJ-1432756",
+     "STJ-1494075",
+     "STJ-930575",
+     "STJ-000847405",
+     "TJDFT-fac8affa-2f1a-487c-b41c-f68f987c7872",
+     "TJDFT-0a783b9e-f9b2-4aca-974a-6a98c6d36b7d",
+     "TJDFT-b6a12044-b228-459e-97aa-f50d7add98d3",
+     "TJSC-321685107122058376316351790719"
+    ],
+    "cite": [
+     "STJ-925676",
+     "TJSC-321740157727538287579535914829"
+    ],
+    "trechos": {
+     "STJ-925676": "4. A responsabilidade civil das instituições financeiras é objetiva, nos termos do art. 14 do CDC, podendo ser atenuada ou afastada se comprovada a culpa exclusiva ou concorrente do consumidor. 5. O Tribunal de origem, com base na análise das provas dos autos, concluiu pela culpa concorrente, assentando que tanto a conduta da autora quanto a falha da instituição financeira contribuíram para o êxito da fraude.",
+     "TJSC-321740157727538287579535914829": "DESCUIDO E FALTA DE CAUTELA DO AUTOR. OPERAÇÕES BANCÁRIAS INCOMUNS. AUSÊNCIA DE VERIFICAÇÃO DO BANCO. FALTA DE DILIGÊNCIA. FRAGILIDADE DO SISTEMA GERENCIADO PELO RÉU. CONCORRÊNCIA DE CULPAS. PARTES QUE CONTRIBUÍRAM IGUALMENTE PARA A PERPETRAÇÃO DA FRAUDE. DIVISÃO DE RESPONSABILIDADE, CADA QUAL ARCANDO COM A METADE DO PREJUÍZO."
+    },
+    "contra": "Decisões recentes do STJ recusam a divisão quando o banco deixou passar operações fora do padrão. Mostre os alertas que o cliente recebeu e ignorou.",
+    "rebate": [
+     "Embora existam decisões que afastam a divisão do prejuízo, elas se referem a vítima que não recebeu alerta nem contribuiu de forma relevante para a fraude."
+    ]
+   },
+   {
+    "id": "boleto",
+    "titulo": "O boleto falso foi pago fora dos canais do banco",
+    "topico": "Do fortuito externo no pagamento de boleto falso",
+    "marcado": false,
+    "quando": "Use se o boleto veio por mensagem ou e-mail não oficial e tinha outro beneficiário.",
+    "fontes": [
+     "CDC 14 §3 II"
+    ],
+    "texto": [
+     "A emissão de boleto falso por terceiro, fora dos sistemas da instituição financeira e sem prova de vazamento de dados, caracteriza fortuito externo. Nessa hipótese, incide a excludente do art. 14, § 3º, II, do Código de Defesa do Consumidor."
+    ],
+    "caso": [
+     "No caso concreto, {boleto}. A conferência desses dados antes do pagamento teria revelado a fraude. Logo, não há nexo causal entre o serviço da parte ré e o prejuízo."
+    ],
+    "aceitou": [
+     "STJ-1478134",
+     "STJ-1509906",
+     "STJ-924018",
+     "STJ-1486060",
+     "STJ-941432",
+     "TJSC-321706818615562081822925776331",
+     "TJSC-321708435272646234015233553699"
+    ],
+    "recusou": [
+     "STJ-000855965",
+     "TJSC-321728564670708189218538403367",
+     "TJSC-321680700518102847074251276671"
+    ],
+    "cite": [
+     "STJ-1478134",
+     "STJ-1509906"
+    ],
+    "trechos": {
+     "STJ-1478134": "3. No caso, o Tribunal de origem reconheceu, à vista das provas dos autos, que o consumidor forneceu seus dados pessoais em canal não oficial de comunicação (aplicativo WhatsApp) e efetuou o pagamento a beneficiário diverso da instituição credora, vinculado a outro banco, premissas que afastam a presunção de vazamento de dados ou de fortuito interno e configuram a culpa exclusiva da vítima (art. 14, § 3º, II, do CDC).",
+     "STJ-1509906": "fora dos sistemas da instituição financeira e a partir de contato telefônico do consumidor com suposto atendente de empresa diversa, qualifica fato exclusivo de terceiro, caracterizado como fortuito externo, que afasta o nexo causal e a responsabilidade objetiva do fornecedor prevista no art. 14 do CDC."
+    },
+    "contra": "O banco perdeu quando o golpista conhecia dados sigilosos do contrato, quando a orientação dada ao cliente foi insuficiente ou quando a fraude estava em boleto da própria empresa.",
+    "rebate": [
+     "Embora haja condenações em caso de boleto falso, elas se referem a vazamento de dados comprovado ou a falha de orientação, o que não foi demonstrado pela parte autora."
+    ]
+   },
+   {
+    "id": "recebedor",
+    "titulo": "O banco só recebeu ou repassou o dinheiro",
+    "topico": "Da ausência de nexo causal",
+    "marcado": false,
+    "quando": "Use se o banco só tem a conta que recebeu o valor, ou se o golpe foi em compra e venda, leilão ou aluguel.",
+    "fontes": [
+     "CDC 14 §3 II"
+    ],
+    "texto": [
+     "A responsabilidade objetiva exige nexo causal entre o serviço e o dano. O fornecedor não responde pela culpa exclusiva de terceiro, conforme o art. 14, § 3º, II, do Código de Defesa do Consumidor. É o que ocorre quando a negociação fraudulenta se desenvolve fora do ambiente bancário e não há falha na abertura ou na manutenção da conta."
+    ],
+    "caso": [
+     "No caso concreto, a parte ré {participacao}. A decisão de transferir o valor resultou de negociação com terceiro, da qual a parte ré não participou. Assim, está ausente o nexo causal."
+    ],
+    "aceitou": [
+     "STJ-1450117",
+     "STJ-1520346",
+     "STJ-1468640",
+     "TJDFT-e5e2cddf-9945-458a-9e2b-6f1e1dde0e01"
+    ],
+    "recusou": [
+     "STJ-1506561",
+     "STJ-1527652"
+    ],
+    "cite": [
+     "STJ-1450117",
+     "STJ-1520346"
+    ],
+    "trechos": {
+     "STJ-1450117": "5. A jurisprudência do STJ firmou entendimento de que, em hipóteses de golpe do falso leilão, sem demonstração de invasão sistêmica, vazamento de dados ou descumprimento das cautelas regulatórias pela instituição financeira, configura-se culpa exclusiva da vítima ou fato de terceiro, afastando a responsabilidade objetiva do banco.",
+     "STJ-1520346": "1. Fraudes praticadas por terceiros fora do ambiente bancário, sem concorrência de defeito do serviço da instituição recebedora, configuram fortuito externo e afastam a responsabilidade objetiva prevista na Súmula 479/STJ, por falta de liame causal entre o dano e a atividade bancária."
+    },
+    "contra": "Junte a prova de como conferiu a identidade de quem abriu a conta. A instituição que abriu conta com documento falso ou sem conferência foi condenada em dois casos lidos.",
+    "rebate": [
+     "Embora haja condenações de instituição que recebeu os valores, elas se referem a falha comprovada na abertura da conta, e os documentos juntados demonstram a conferência de identidade."
+    ]
+   },
+   {
+    "id": "emprestimo",
+    "titulo": "O empréstimo foi contratado e usado",
+    "topico": "Da validade da contratação",
+    "marcado": false,
+    "quando": "Use se há prova da contratação ou se o cliente ficou com o dinheiro.",
+    "fontes": [
+     "CPC 373 II",
+     "CC 884"
+    ],
+    "texto": [
+     "A apresentação do contrato, dos registros de autenticação e do comprovante de depósito atende ao art. 373, II, do Código de Processo Civil. Além disso, a manutenção do valor creditado sem a obrigação de pagar as parcelas contraria o art. 884 do Código Civil, que veda o enriquecimento sem causa."
+    ],
+    "caso": [
+     "No caso concreto, a contratação está demonstrada por {contrato}. Logo, os descontos são legítimos. Se o contrato for desfeito, o valor recebido pela parte autora deve ser devolvido."
+    ],
+    "aceitou": [
+     "STJ-924197",
+     "STJ-1448342",
+     "STJ-1473633",
+     "STJ-924128",
+     "TJSC-inf5014010652025824009120260728",
+     "STJ-954353"
+    ],
+    "recusou": [
+     "STJ-958602",
+     "STJ-959718",
+     "STJ-1528041",
+     "STJ-1526699",
+     "TJSC-inf5009300302026824003820261126",
+     "TJDFT-65cfe002-6561-47c8-bf04-571a195d0a32",
+     "STJ-1437863",
+     "STJ-1432756"
+    ],
+    "cite": [
+     "STJ-924197",
+     "STJ-1448342"
+    ],
+    "trechos": {
+     "STJ-924197": "7. A análise do conjunto probatório demonstrou que as contratações foram voluntárias e que não houve falha na prestação do serviço bancário, afastando o nexo de causalidade necessário à responsabilização da instituição financeira",
+     "STJ-1448342": "2. Acórdão recorrido que, com base nas provas dos autos e na admissão da própria parte, reconhece o uso do valor creditado para manutenção das necessidades básicas da autora."
+    },
+    "contra": "Se o dinheiro foi logo transferido ao golpista, o STJ não aceita descontar o valor da indenização. A prova da assinatura impugnada cabe ao banco (Tema 1.061 do STJ).",
+    "rebate": [
+     "Embora haja decisões que anulam o empréstimo, elas se referem a contratação não comprovada ou a valor desviado por terceiro, sem proveito do consumidor."
+    ]
+   },
+   {
+    "id": "moral",
+    "titulo": "Fraude não gera dano moral automático",
+    "topico": "Da inexistência de dano moral",
+    "marcado": false,
+    "quando": "Use se não houve nome negativado nem outra consequência provada.",
+    "fontes": [
+     "CPC 373 I"
+    ],
+    "texto": [
+     "A fraude bancária não gera, por si só, dano moral. É necessária a demonstração de circunstância que agrave a situação, ônus que compete à parte autora, nos termos do art. 373, I, do Código de Processo Civil."
+    ],
+    "caso": [
+     "No caso concreto, a parte autora não demonstra consequência que ultrapasse a perda financeira alegada. O pedido de compensação por dano moral, por conseguinte, não comporta acolhimento."
+    ],
+    "aceitou": [
+     "STJ-1486766",
+     "STJ-957175",
+     "STJ-1448342",
+     "STJ-1468640",
+     "STJ-951888",
+     "STJ-924197",
+     "TJSC-321732618214625939952516854237",
+     "TJSC-inf5009300302026824003820261126",
+     "TJDFT-886dad3f-6a5e-4372-89ca-034054c95ce8",
+     "TJDFT-27be2bf0-eb02-45d0-afb7-dc9829964432",
+     "TJDFT-2e740d06-47a5-41bd-9d68-cbd5b34e1dab",
+     "TJDFT-b6a12044-b228-459e-97aa-f50d7add98d3"
+    ],
+    "recusou": [
+     "STJ-000891242",
+     "STJ-930575",
+     "STJ-930362",
+     "STJ-000839790",
+     "STJ-000847405",
+     "STJ-1526699",
+     "TJSC-321732650332265621451569560808",
+     "TJSC-321753271413580450013837793589",
+     "TJDFT-e5e2cddf-9945-458a-9e2b-6f1e1dde0e01",
+     "TJDFT-65cfe002-6561-47c8-bf04-571a195d0a32"
+    ],
+    "cite": [
+     "STJ-1486766",
+     "STJ-957175"
+    ],
+    "trechos": {
+     "STJ-1486766": "3. Entendimento pacífico desta Corte no sentido de que a fraude bancária caracterizada por contratação indevida de empréstimo consignado não gera dano moral in re ipsa, exigindo-se a demonstração de circunstâncias agravantes",
+     "STJ-957175": "3. A fraude bancária, ensejadora da contratação de empréstimo, por si só, não é suficiente para configurar o dano moral, havendo necessidade de estar aliada a circunstâncias agravantes."
+    },
+    "contra": "Não serve se o nome foi negativado, se a pessoa ficou sem o dinheiro do sustento ou se houve descaso no atendimento.",
+    "rebate": [
+     "Embora haja condenações por dano moral em fraude bancária, elas se apoiam em consequência concreta, não comprovada neste processo."
+    ]
+   }
+  ],
+  "pedidos": [
+   {
+    "texto": "a improcedência dos pedidos"
+   },
+   {
+    "se": "concorrente",
+    "texto": "subsidiariamente, a redução da indenização na proporção da contribuição da parte autora"
+   },
+   {
+    "se": "emprestimo",
+    "texto": "subsidiariamente, se o contrato for desfeito, a devolução ou a compensação do valor depositado na conta da parte autora"
+   },
+   {
+    "se": "moral",
+    "texto": "a rejeição do pedido de compensação por dano moral"
+   }
+  ],
+  "provas": [
+   "Registros de acesso, com data, hora, aparelho e forma de autenticação",
+   "Extratos que mostrem o padrão de uso da conta",
+   "Alertas exibidos ou enviados ao cliente",
+   "Contrato do empréstimo, com biometria e comprovante de depósito",
+   "Cadastro e conferência de identidade da conta que recebeu o valor",
+   "Resposta à contestação do cliente e ao pedido de devolução do Pix",
+   "Contrato social e procuração ou carta de preposição"
+  ]
+ }
+}
