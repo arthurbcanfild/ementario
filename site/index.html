@@ -71,6 +71,7 @@
         </button><button class="ajuda-icone" type="button" data-ajuda="Cole um trecho ou importe um arquivo para identificar assuntos e conferir julgados citados." aria-label="Ajuda: Colar minuta">?</button></span>
         <button type="button" id="porLei" aria-haspopup="dialog" aria-controls="dialogLei">Lei e artigo</button>
       </div>
+      <p id="numerosBase" class="numeros-base"></p>
     </form>
   </div></div>
 </header>
@@ -103,12 +104,14 @@
       </div>
     </div>
     <div class="ativos" id="ativos"></div>
+    <div class="paineis-pesquisa">
     <details id="placar" class="placar" hidden></details>
-    <details id="relacionadosPainel" class="pesquisa-relacionados" hidden><summary class="resumo-pesquisa"><span>Tribunais e pesquisas relacionadas</span></summary>
+    <details id="relacionadosPainel" class="pesquisa-relacionados" hidden><summary class="resumo-pesquisa"><span class="so-largo">Tribunais e pesquisas relacionadas</span><span class="so-cel">Relacionadas</span></summary>
       <div class="cortes" id="cortes" role="group" aria-label="Ver só um tribunal" hidden></div>
       <div id="temaPronto"></div>
       <div id="pesquisasRelacionadas" class="pesquisas-relacionadas"></div>
     </details>
+    </div>
     <ol class="lista" id="lista"></ol>
     <div id="comparacaoBarra" class="comparacao-barra painel-ui" hidden></div>
     <div class="linha-botoes fim-lista"><button class="botao" id="mais" type="button" hidden>Mostrar mais</button></div>

@@ -1595,3 +1595,41 @@ details.placar > summary.resumo-pesquisa, .resumo-pesquisa { display: flex; gap:
 /* as petições tiraram a margem das decisões; aqui ela volta para quem usa a barra de cor */
 .conversa .decisoes li, .bloco-casos .decisoes li { padding: .75rem .9rem; }
 .saidas { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.5rem; }
+
+/* A dica do filtro fica fora do <summary>, sobre a linha dele. */
+.filtro.com-dica { position: relative; }
+.filtro.com-dica > .ajuda-icone { position: absolute; z-index: 1; right: 1.7rem; top: .7rem; }
+:is(.filtros-laterais, #filtros) .com-dica details > summary { padding-right: 3.6rem; }
+@media (max-width: 40rem) { .filtro.com-dica > .ajuda-icone { top: .3rem; right: 1.4rem; } :is(.filtros-laterais, #filtros) .com-dica details > summary { padding-right: 4.4rem; } }
+
+/* Números da base, junto da busca, e o caminho para a IA. */
+.numeros-base { margin: .8rem 0 0; font-size: 1rem; line-height: 1.5; color: var(--suave); }
+.numeros-base:empty, .com-busca .numeros-base { display: none; }
+.convite-ia { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4) var(--espaco-8); margin-top: 3rem; background: var(--mesa); }
+.convite-ia h2 { font: 500 1.55rem/1.25 var(--editorial); margin: 0 0 var(--espaco-1); }
+.convite-ia p { margin: 0; font-size: var(--texto-ui); line-height: 1.45; color: var(--suave); }
+.convite-ia .botao { flex: none; }
+
+/* Lista da pesquisa no celular: cabem mais decisões na tela. O que sai daqui está em "Mais" ou na ementa aberta. */
+.atos-mais { display: none !important; }
+@media (max-width: 40rem) {
+  .convite-ia { display: block; margin-top: 2rem; } .convite-ia .botao { margin-top: var(--espaco-3); }
+  .paineis-pesquisa { display: flex; flex-wrap: wrap; column-gap: 1.5rem; border-block: 1px solid var(--linha); margin-bottom: 1rem; }
+  .paineis-pesquisa > details { margin: 0; border: 0; } .paineis-pesquisa > details[open] { flex: 1 0 100%; min-width: 0; }
+  .paineis-pesquisa > details > summary.resumo-pesquisa { border: 0; }
+  /* some para os olhos; o leitor de tela continua dizendo o nome inteiro */
+  .resultados .resto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .resultados .lista > li { padding-bottom: 1.1rem; margin-bottom: 1.1rem; }
+  .resultados .lista .desfecho { margin-bottom: .3rem; }
+  .resultados .lista h3 { font-size: 1.1875rem; line-height: 1.3; margin-bottom: .15rem; }
+  /* "No recurso" e os efeitos ficam: sem eles, "Negou" pode ser lido ao contrário. */
+  .resultados .lista .desfecho-motivos, .resultados .lista .desfecho-meta:has(.desfecho-motivos):not(:has(.desfecho-lado)) { display: none; }
+  .resultados .lista .ementa { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin: .4rem 0 .7rem; line-height: 1.55; }
+  .resultados .lista .atos { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 0; }
+  .resultados .lista .atos > .botao { display: inline-flex !important; grid-column: span 1; justify-content: center; position: relative; }
+  .resultados .lista .atos > .botao::before { display: none; }
+  .resultados .lista .atos > [data-a="inteira"] { order: -1; border: 1px solid var(--botao); background: var(--botao); color: var(--papel); text-decoration: none; font-size: 1rem; }
+  .resultados .lista .atos > [data-a="ementa"] { background: none; color: var(--caneta); border-color: var(--linha); }
+  .resultados .lista .atos > :is(.comparar-decisao, a) { grid-column: span 2; justify-content: center; }
+  .resultados .lista .atos:not(.com-mais) > :is(.comparar-decisao:not([aria-pressed=true]), a) { display: none; }
+}

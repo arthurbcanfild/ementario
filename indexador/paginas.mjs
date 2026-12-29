@@ -1,6 +1,6 @@
 // Prepara as páginas para publicar: cartão do link (WhatsApp, redes, buscadores), um endereço próprio para cada tema, com o resumo já escrito, e o mapa do site.
 import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url";
-import { CONFIG } from "../site/config.js"; import { OFICIAL, GOOGLE } from "../site/oficial.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { listaTemas } from "../site/pecas.js"; import { htmlModelos } from "../site/modelos.js"; import { htmlInicio } from "../site/inicio.js";
+import { CONFIG } from "../site/config.js"; import { OFICIAL, GOOGLE } from "../site/oficial.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { listaTemas } from "../site/pecas.js"; import { htmlModelos } from "../site/modelos.js"; import { htmlInicio, htmlNumeros } from "../site/inicio.js";
 
 // Mesma lista de páginas públicas para a montagem e o sitemap. Pasta e modelo de tema não são indexáveis.
 export const PAGINAS_PUBLICAS = Object.freeze(["index.html", "entendimentos.html", "peticoes.html", "sumulas.html", "calculos.html", "calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "prazos.html", "execucao-penal.html", "varas.html", "a-decidir.html", "cobertura.html", "sobre.html", "ia.html"]);
@@ -57,7 +57,8 @@ export function comResumo(html, T) {
 export const comTemas = (html, temas) => trocar(html, '<div id="temas"><p class="carregando">Carregando…</p></div>', `<div id="temas">${[...new Set(temas.map(t => t.area))].sort((a,b) => a.localeCompare(b,"pt-BR")).map(area =>
   `<details class="dobra" data-catalogo-estatico><summary>${esc(area)}</summary>${listaTemas(temas.filter(t => t.area === area), true)}</details>`).join("")}</div>`);
 export const comModelos = (html, modelos) => trocar(html, '<div id="modelos"><p class="carregando">Carregando…</p></div>', `<div id="modelos">${htmlModelos(modelos)}</div>`);
-export const comInicio = (html, temas, cobertura) => trocar(html, '<section id="inicio"></section>', `<section id="inicio">${htmlInicio(temas, cobertura.tribunais)}</section>`);
+export const comInicio = (html, temas, cobertura) => trocar(trocar(html, '<section id="inicio"></section>', `<section id="inicio">${htmlInicio(temas)}</section>`),
+  '<p id="numerosBase" class="numeros-base"></p>', `<p id="numerosBase" class="numeros-base">${htmlNumeros(cobertura.tribunais)}</p>`);
 // Sitemap: datas opcionais, somente quando representam a mudança da página; a data global da base não é lastmod de todos os temas.
 export const mapaDoSite = (paginas) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map(([f, dia]) => `<url><loc>${esc(endereco(f))}</loc>${/^\d{4}-\d{2}-\d{2}$/.test(dia ?? "") ? `<lastmod>${dia}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
 const provaDoGoogle = (html) => html.replace("</head>", () => `${[GOOGLE, CONFIG.google].filter(Boolean).map((c) => `<meta name="google-site-verification" content="${esc(c)}">\n`).join("")}</head>`);
