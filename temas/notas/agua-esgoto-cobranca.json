@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-000810562": {
    "quem": "reu",
@@ -180,94 +180,263 @@
    "lado": "neutro",
    "nota": "A concessionária recorreu em ação de cobrança de faturas. O TJSC manteve a redução de uma conta de agosto de 2023 para a média anterior, por faltar prova técnica do aumento, mas deu razão à empresa para restabelecer os juros e a correção do regulamento em vez da Selic e cobrar os ônus do consumidor.",
    "trecho": "INEXISTENTE PROVA SEGURA DA EXATA FORMAÇÃO DO DÉBITO, MANTÉM-SE A SOLUÇÃO EQUITATIVA ADOTADA NA ORIGEM, COM REDUÇÃO DO VALOR COBRADO À MÉDIA DOS VALORES DAS FATURAS ANTERIORES."
+  },
+  "TJSC-321706615764102345266311360995": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora recorreu e perdeu. A água foi cortada por falta de pagamento, e a ligação de esgoto continuou. Havia prova de que ela religou a água por conta própria várias vezes. As cobranças depois do corte foram mantidas, sem dano moral.",
+   "trecho": "PROVAS SUFICIENTES NOS AUTOS DE QUE A PARTE AUTORA RESTABELECEU O FORNECIMENTO DE ÁGUA DE MANEIRA IRREGULAR EM DIVERSAS OCASIÕES"
+  },
+  "STJ-000916974": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem contestava a tarifa única de esgoto recorreu e perdeu. O valor pode ser o mesmo com ou sem tratamento, porque basta uma etapa do serviço para haver cobrança. O STJ não examinou a norma local, o contrato nem as provas.",
+   "trecho": "firmou posição acerca da legalidade da cobrança da tarifa de esgoto, mesmo ausente o tratamento final dos dejetos"
+  },
+  "TJSC-321784542660657267295949547783": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor contestou uma conta fora da sua média, ganhou parte dos pedidos e recorreu para receber dano moral. Perdeu: a água não chegou a ser cortada, nem o nome dele foi negativado. A ameaça de corte e o incômodo não bastaram.",
+   "trecho": "AUSÊNCIA DE EFETIVA INTERRUPÇÃO DO FORNECIMENTO DE ÁGUA, INSCRIÇÃO EM CADASTRO RESTRITIVO OU OUTRA CIRCUNSTÂNCIA CONCRETA"
+  },
+  "STJ-1509109": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Discutia a cobrança por unidade em imóvel com um só medidor. O STJ não entrou no assunto: o tribunal de origem decidiu com base em decretos locais, que o STJ não reexamina. A ementa não diz qual foi a solução mantida.",
+   "trecho": "A revisão do entendimento adotado na origem demanda a interpretação de normas de direito local"
+  },
+  "TJSC-321787157203799775297025903289": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A companhia cobrou contas atrasadas, e a consumidora recorreu e só mudou juros e correção. Ela disse que havia vazamento escondido, mas não provou quando ocorreu, quanto gastou nem que consertou. O desconto por vazamento não vem só porque a conta subiu.",
+   "trecho": "NECESSIDADE DE COMPROVAÇÃO IDÔNEA DO VAZAMENTO OCULTO, DA ELIMINAÇÃO DA IRREGULARIDADE E DO NEXO ENTRE O EVENTO E O PERÍODO FATURADO"
+  },
+  "STJ-806184": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Pedido de dano moral por corte de água. O STJ não reexaminou as provas, e a ementa não diz quem tinha ganho antes nem quem recorreu.",
+   "trecho": "a verificação da ocorrência do alegado dano moral indenizável demandaria, necessariamente, o reexame de matéria fático-probatória"
+  },
+  "TJSC-321790109211187510516561321711": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A companhia ganhou depois de o caso ser julgado de novo. O TJSC tinha derrubado a tarifa mínima por apartamento em condomínio com um só medidor. Com a revisão do Tema 414 do STJ, a cobrança passou a ser válida, e a devolução foi cancelada.",
+   "trecho": "impondo-se a adequação do julgamento ao precedente obrigatório atualmente vigente"
+  },
+  "STJ-000836427": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O pedido para mudar o valor do dano moral pelo corte de água foi negado. O STJ só mexe nisso quando o valor é muito baixo ou exagerado, o que não viu no caso. A indenização ficou como estava. A ementa não diz quem recorreu.",
+   "trecho": "caso se mostre irrisório ou exorbitante, em clara afronta aos princípios da razoabilidade e da proporcionalidade, o que não se verifica na espécie"
+  },
+  "TJSC-321696974876040042681312982899": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O serviço de água recorreu e perdeu. No fim do ano, a água que chegava não dava para os moradores, e o condomínio contratou caminhões-pipa. O serviço falhou e tem de pagar esse gasto.",
+   "trecho": "CONTRATAÇÃO DE CAMINHÕES \"PIPA\" PELO CONDOMÍNIO PARA RESGUARDAR O ABASTECIMENTO DE ÁGUA"
+  },
+  "STJ-000865894": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem contestava a tarifa de esgoto recorreu e perdeu. Pelo Tema 565 do STJ, ela pode ser cobrada mesmo que nem todas as etapas do serviço sejam feitas. O valor também não é reduzido na proporção do que foi feito.",
+   "trecho": "a inviabilidade de redução proporcional da tarifa de acordo com as etapas do serviço efetivamente prestado"
+  },
+  "TJSC-321714519932650405180557866434": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A companhia recorreu e perdeu. A conta registrou cerca de 400 mil litros. O medidor estava em ordem, mas tanta água vazando seria notada, e a empresa se recusou a fazer visita técnica. Ela não provou o vazamento dentro do imóvel.",
+   "trecho": "mesmo tendo requerido visitação técnica para que se realizasse a conferência, a concessionária indeferiu o pedido"
+  },
+  "STJ-1452506": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O Ministério Público Federal pediu para mudar o Tema 565, sem sucesso. Continua valendo a tarifa inteira quando há ao menos uma etapa do serviço. O STJ explicou que ela não se aplica ao esgoto jogado sem tratamento na rede de água da chuva: aí não há serviço a cobrar.",
+   "trecho": "nesses casos, não há nenhum serviço prestado ao consumidor"
+  },
+  "TJSC-321745429680453355821582726204": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram, e só a consumidora ganhou. A conta não batia com o consumo médio. A companhia falou em vazamento escondido, sem prova. A dívida foi anulada, e o corte indevido da água gerou dano moral.",
+   "trecho": "CONCESSIONÁRIA QUE ALEGA A EXISTÊNCIA DE VAZAMENTO OCULTO. MERA SUPOSIÇÃO"
+  },
+  "STJ-000830992": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A companhia recorreu e perdeu. O tribunal de origem viu demora injustificada para religar a água e para dar assistência à população, e por isso reconheceu o dano moral. O STJ não reexaminou as provas e manteve o valor.",
+   "trecho": "concluiu que houve demora injustificada na regularização do fornecimento de água e na assistência à população afetada"
+  },
+  "TJSC-321784652914636974806164720440": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A companhia cobrava como se fossem duas unidades, mesmo depois de cada uma ter seu próprio medidor. O TJSC manteve a devolução simples do que foi pago a mais. A nova regra do Tema 414 do STJ só vale para prédio com um medidor único.",
+   "trecho": "persistiu cobrando duas economias em unidade consumidora correspondente a apenas uma economia após a individualização"
+  },
+  "STJ-000870662": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Pedido de devolução em dobro da tarifa de esgoto. O STJ não analisou o assunto, porque o recurso só apontou regras da Constituição, que são da competência do STF.",
+   "trecho": "trazendo apenas dispositivos constitucionais"
+  },
+  "STJ-000876595": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Decisão que mudou o Tema 414, em 2024. Em condomínio com um só medidor, cada unidade pode pagar uma tarifa mínima, e o excesso é cobrado à parte. Não vale tratar o prédio como um só usuário. Valores antigos não podem ser cobrados de quem pagava pelo modelo misto.",
+   "trecho": "é lícita a adoção de metodologia de cálculo da tarifa devida pela prestação dos serviços de saneamento por meio da exigência de uma parcela fixa (\"tarifa mínima\")"
+  },
+  "TJSC-321793730637040177066304779003": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Um consultório que gastava menos de 5 m³ por mês recebeu conta de 856 m³, recorreu e ganhou em parte. O medidor passou no teste, mas isso não explica de onde veio o consumo. As contas serão refeitas pela média dos 12 meses anteriores.",
+   "trecho": "A regularidade técnica do hidrômetro, demonstrada por ensaio de verificação, não resolve a controvérsia"
+  },
+  "STJ-000876596": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Segundo caso da mudança do Tema 414, julgado no mesmo dia. A companhia ganhou: unidades de condomínio com um só medidor não ficam livres da tarifa mínima. A parte variável só é cobrada se o consumo do prédio passar da soma das franquias.",
+   "trecho": "exigida apenas se o consumo real aferido pelo medidor único do condomínio exceder a franquia de consumo de todas as unidades conjuntamente consideradas"
+  },
+  "TJSC-321796059690808321106845123997": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A companhia recorreu e perdeu. Ela juntou em uma só conta o consumo de vários meses e culpou uma obra no imóvel. Não provou isso: havia problema no medidor e pedido de troca atendido só depois. A conta será refeita pela média.",
+   "trecho": "A concessionária não comprovou que a impossibilidade das leituras anteriores decorreu de conduta imputável exclusivamente à consumidora"
+  },
+  "TJSC-321699984901895054466767283470": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A companhia recorreu e ganhou. O medidor passou no teste de laboratório, e o consumo alto continuou por um tempo mesmo com outro medidor no lugar. O TJSC viu provável vazamento interno ou consumo real. A dívida vale, sem dano moral.",
+   "trecho": "PERMANÊNCIA DE VAZÃO EXCESSIVA E CONSEQUENTE NORMALIZAÇÃO DO CONSUMO DURANTE O PERÍODO EM QUE INSTALADO MEDIDOR SUBSTITUTO"
+  },
+  "TJSC-321738073198439293652302134631": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A companhia recorreu e ganhou contra um condomínio com um só medidor. O TJSC aplicou a nova regra do STJ, de junho de 2024: é válida a tarifa mínima multiplicada pelo número de unidades. O pedido de devolução foi negado.",
+   "trecho": "MODELO DE COBRANÇA, POR MEIO DO SISTEMA DE ECONOMIAS, CONSIDERADO LÍCITO"
+  },
+  "TJSC-321797558546490442510308840584": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A consumidora recorreu e ganhou em parte. O vazamento no cavalete era problema da companhia, e essas contas serão refeitas. No vazamento escondido dentro do imóvel, já consertado, cabe desconto de 50% no excesso. Não pode haver corte por dívida antiga.",
+   "trecho": "VAZAMENTOS NO CAVALETE, CUJA MANUTENÇÃO INCUMBE À CONCESSIONÁRIA"
+  },
+  "TJSC-321719313078407159236870916739": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A companhia recorreu e se livrou do dano moral. O corte foi irregular, porque a dívida era antiga. Mas a água voltou no mesmo dia, e o consumidor não mostrou nenhum prejuízo fora do comum.",
+   "trecho": "INTERRUPÇÃO DO SERVIÇO REALIZADA EM RAZÃO DE DÉBITO PRETÉRITO E, PORTANTO, IRREGULAR"
+  },
+  "TJSC-321789500060187894292862717249": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Resultado dividido. O vazamento era na parte interna do imóvel, que é responsabilidade da usuária, e a cobrança é válida. Mesmo assim, as contas serão revistas para aplicar o desconto que a agência reguladora prevê sobre o excesso. O dano moral foi negado.",
+   "trecho": "REVISÃO DAS FATURAS PARA APLICAÇÃO DO DESCONTO REGULATÓRIO INCIDENTE SOBRE O CONSUMO EXCEDENTE"
+  },
+  "TJSC-321709654097698516371832036870": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor recorreu e ganhou. O medidor ficava do outro lado da rodovia, e ele não tinha como consertar canos embaixo do asfalto. A companhia não provou de onde veio o aumento. A dívida foi anulada, com dano moral porque o nome dele foi negativado.",
+   "trecho": "INVIABILIDADE DE O CONSUMIDOR REALIZAR A MANUTENÇÃO DAS INSTALAÇÕES EXISTENTES EMBAIXO DO ASFALTO"
+  },
+  "TJSC-321721051742973613295611113942": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor recorreu e ganhou. A conta veio muito acima da média, e a companhia não provou o vazamento que alegou. Ela emitirá outra pela média do histórico. O corte da água foi indevido, também por ser dívida antiga, e gerou dano moral.",
+   "trecho": "EMISSÃO DE NOVA FATURA, SEGUNDO O CONSUMO MÉDIO HISTÓRICO DO CONSUMIDOR"
   }
  },
  "resumo": {
-  "frase": "Após a revisão do Tema 414 do STJ em 2024, passou a ser lícito cobrar tarifa mínima por unidade em condomínio com um só hidrômetro, mas a regra não vale quando há medidores individuais. O corte de água só é válido por dívida atual e com aviso prévio de 30 dias; fora disso, gera dano moral presumido.",
+  "frase": "A conta é indevida quando foge muito do histórico e a companhia não prova de onde veio o consumo. O corte só cabe por dívida atual e com aviso de 30 dias; fora disso, pode dar indenização. Já a tarifa mínima por unidade, em prédio com um só medidor, é válida desde 2024.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Condomínio com hidrômetro único (revisão do Tema 414)",
-    "texto": "Em decisões de 2022 e 2023, o STJ e o TJSC proibiam multiplicar a tarifa mínima pelo número de unidades quando havia um só hidrômetro, seguindo a tese original do Tema 414 [STJ-000810562] [TJSC-321756672927126521090608426899] [TJSC-321686074643177137138711500124]. Após a revisão do Tema 414 em 2024, o TJSC reviu julgados anteriores em 2026 para validar a cobrança de tarifa mínima por unidade mais o consumo excedente [TJSC-321785274644196070459625472380] [TJSC-321785947787736249840269910674]. Porém, o STJ barrou essa cobrança quando o condomínio possui hidrômetros individuais funcionais [STJ-1487409]. O TJSC também validou a tarifa fixa de infraestrutura por unidade [TJSC-321707306728384565146359367966]."
+    "titulo": "Conta muito acima da média",
+    "texto": "Cabe à companhia explicar de onde veio o consumo fora do padrão. Medidor aprovado no teste, sozinho, não prova que a água foi usada, e a conta é refeita pela média dos 12 meses anteriores [TJSC-321797444854646354528720863555] [TJSC-321793730637040177066304779003]. Também pesou contra a empresa a recusa de fazer visita técnica [TJSC-321714519932650405180557866434]. A conta foi mantida em um caso de 2023 em que o medidor estava em ordem e o consumo alto continuou, por um tempo, mesmo com outro medidor no lugar [TJSC-321699984901895054466767283470]."
    },
    {
-    "titulo": "Tarifa de esgoto sem tratamento completo",
-    "texto": "No STJ, pelo Tema 565, a concessionária pode cobrar a tarifa integral de esgoto quando faz coleta e transporte dos dejetos, mesmo sem tratamento sanitário final [STJ-1434946] [STJ-1502425] [STJ-000822090]. A exceção ocorre quando o esgoto é despejado sem nenhum tratamento em galerias de água de chuva: o STJ proíbe a cobrança por se tratar de poluição [STJ-000920609] [STJ-1505003]. No TJSC, foi validada a tarifa de esgoto de até 100% da de água sem medidor próprio [TJSC-321707480704520787322332704042], mas uma liminar suspendeu a cobrança onde já existia estação de tratamento privada eficaz [TJSC-321755690629960655487508581348]."
+    "titulo": "Corte de água e dano moral",
+    "texto": "Cortar a água por dívida antiga é irregular [TJSC-321719858892034941290290992443] [TJSC-321670363924089591110427557329]. Mesmo quem está devendo tem direito a aviso com 30 dias de antecedência: sem ele, cinco horas sem água geraram R$ 2.000,00 [TJSC-321793307664630247002276315215]. Nos casos de dois dias e de uma semana sem água, foram R$ 5.000,00 [TJSC-321782916414824303852343294956] [TJSC-321697564290110119162526412030]. As câmaras não decidem igual: em 2024, a indenização foi negada porque a água voltou no mesmo dia [TJSC-321719313078407159236870916739]. Só a ameaça de corte também não bastou [TJSC-321784542660657267295949547783]."
    },
    {
-    "titulo": "Corte de água e dano moral presumido",
-    "texto": "Nos casos lidos no TJSC, o corte de água é ilegal quando baseado em débito antigo [TJSC-321719858892034941290290992443] [TJSC-321670363924089591110427557329], em fatura viciada por erro no hidrômetro [TJSC-321782916414824303852343294956] ou sem prova de notificação prévia com 30 dias de antecedência, mesmo com dívida pendente [TJSC-321793307664630247002276315215]. A interrupção indevida gera dano moral presumido, fixado em R$ 2.000,00 por corte de cerca de cinco horas [TJSC-321793307664630247002276315215] e em R$ 5.000,00 por 48 horas ou uma semana sem água [TJSC-321782916414824303852343294956] [TJSC-321697564290110119162526412030]."
+    "titulo": "Prédio com um só medidor",
+    "texto": "Em 20 de junho de 2024, o STJ mudou o Tema 414 e passou a aceitar a tarifa mínima por unidade, com cobrança a mais só quando o consumo do prédio passa da soma das franquias [STJ-000876595]. Antes disso, a cobrança era proibida, e por isso há decisões de 2022 e 2023 no outro sentido [STJ-000810562] [TJSC-321686074643177137138711500124]. O TJSC refez decisões antigas para seguir a nova regra [TJSC-321790109211187510516561321711] [TJSC-321785274644196070459625472380]. Ela não vale quando cada unidade já tem o seu medidor [STJ-1487409] [TJSC-321784652914636974806164720440]. O TJSC aceitou também uma tarifa fixa de infraestrutura cobrada por unidade [TJSC-321707306728384565146359367966]."
    },
    {
-    "titulo": "Hidrômetro com defeito e faturas fora do padrão",
-    "texto": "No TJSC, quando o hidrômetro é reprovado em aferição, o consumidor tem direito à devolução integral pela média dos 12 meses anteriores, sem ficar preso ao limite administrativo de três meses de norma da agência reguladora (prazo de dez anos, Tema 932/STJ) [TJSC-321797528754460349952293648782]. Mesmo com hidrômetro regular, picos isolados sem prova técnica de vazamento interno ou da origem do excesso levaram ao refaturamento pela média histórica [TJSC-321797444854646354528720863555] [TJSC-321797346970289310109907710893]."
+    "titulo": "Esgoto sem tratamento",
+    "texto": "A tarifa de esgoto pode ser cobrada inteira quando há ao menos uma etapa do serviço, como a coleta, mesmo sem tratamento final: é o Tema 565 do STJ [STJ-1434946] [STJ-000822090]. A exceção é o esgoto jogado sem nenhum tratamento na rede de água da chuva: aí não há serviço a cobrar [STJ-1505003] [STJ-1452506]. No TJSC, a tarifa de esgoto de até 100% da tarifa de água foi aceita [TJSC-321707480704520787322332704042], mas uma liminar (decisão provisória) suspendeu a cobrança de quem já tinha estação de tratamento própria e eficaz [TJSC-321755690629960655487508581348]."
    },
    {
-    "titulo": "Dívida pessoal do usuário e prazo de cobrança",
-    "texto": "No TJSC, a tarifa de água é obrigação pessoal de quem usou o serviço e não pode ser transferida ao novo ocupante do imóvel, embora descontos como a tarifa especial exijam os documentos da norma [TJSC-321797439472928760118488432718]. Já o prazo para a concessionária cobrar tarifas em atraso é de dez anos (Tema 252/STJ), cabendo ao usuário provar se alegar que usava apenas poço artesanal [TJSC-321692714545035912323999947560]."
+    "titulo": "Vazamento",
+    "texto": "O vazamento dentro do imóvel é responsabilidade do usuário, mas a conta pode ter o desconto previsto pela agência reguladora [TJSC-321789500060187894292862717249]. Em um caso, foram 50% sobre o consumo a mais; e o vazamento no cavalete, a entrada de água onde fica o medidor, ficou por conta da companhia [TJSC-321797558546490442510308840584]. Quem pede o desconto precisa provar o vazamento, o período e o conserto [TJSC-321787157203799775297025903289]."
+   },
+   {
+    "titulo": "Devolução, prazo e dívida de outra pessoa",
+    "texto": "Um condomínio com medidor que marcava a mais recebeu de volta o excesso de todo o período provado, desde setembro de 2021: a regra da agência que fala em três meses não limitou o pedido, e o prazo para pedir a devolução é de dez anos [TJSC-321797528754460349952293648782]. A companhia também tem dez anos para cobrar conta atrasada [TJSC-321692714545035912323999947560]. A dívida é de quem usou a água na época e não passa para o ocupante seguinte do imóvel [TJSC-321797439472928760118488432718]."
    }
   ],
   "favor": [
-   "STJ-1505003",
-   "STJ-1487409",
-   "TJSC-321782916414824303852343294956",
-   "TJSC-321793307664630247002276315215",
+   "TJSC-321797444854646354528720863555",
+   "TJSC-321793730637040177066304779003",
    "TJSC-321797528754460349952293648782",
-   "TJSC-321797444854646354528720863555"
+   "TJSC-321793307664630247002276315215",
+   "STJ-1487409",
+   "STJ-1505003"
   ],
   "contra": [
+   "STJ-000876595",
    "STJ-1434946",
-   "STJ-1502425",
-   "STJ-000822090",
-   "TJSC-321785274644196070459625472380",
-   "TJSC-321785947787736249840269910674",
-   "TJSC-321707480704520787322332704042"
+   "TJSC-321790109211187510516561321711",
+   "TJSC-321699984901895054466767283470",
+   "TJSC-321787157203799775297025903289",
+   "TJSC-321719313078407159236870916739"
   ],
   "tribunais": {
-   "STJ": "Autoriza cobrar a tarifa integral de esgoto quando há coleta e transporte, mesmo sem tratamento final (Tema 565) [STJ-1434946] [STJ-1502425], mas proíbe a cobrança se o esgoto bruto vai direto para galerias pluviais [STJ-000920609] [STJ-1505003]. Após revisar o Tema 414, impediu estender o sistema de economias a condomínio com hidrômetros individuais [STJ-1487409].",
-   "TJSC": "Aplicou em 2022 e 2023 o Tema 414 antigo contra o sistema de economias [TJSC-321756672927126521090608426899], mas em 2026 retratou decisões para seguir a revisão que valida a tarifa mínima por unidade com hidrômetro único [TJSC-321785274644196070459625472380]. Condena por dano moral em corte por débito antigo ou sem aviso de 30 dias [TJSC-321793307664630247002276315215] e manda refaturar picos sem prova técnica [TJSC-321797444854646354528720863555].",
+   "STJ": "A tarifa de esgoto pode ser cobrada inteira quando há ao menos uma etapa do serviço, mas não quando o esgoto é jogado sem tratamento na rede de água da chuva [STJ-1434946] [STJ-1505003]. Em prédio com um só medidor, a tarifa mínima por unidade é válida desde junho de 2024 [STJ-000876595], mas não se cada unidade tem o seu [STJ-1487409]. Sobre corte de água, manteve indenizações sem reexaminar as provas [STJ-000830992].",
+   "TJSC": "Na conta fora do padrão, exige que a companhia prove de onde veio o consumo e manda refazer pela média [TJSC-321797444854646354528720863555]. Aplica a nova regra do STJ para prédio com um só medidor e refez decisões antigas por causa dela [TJSC-321738073198439293652302134631] [TJSC-321790109211187510516561321711]. Reconhece dano moral no corte por dívida antiga ou sem aviso de 30 dias [TJSC-321670363924089591110427557329] [TJSC-321793307664630247002276315215].",
    "relacao": "igual",
-   "comparacao": "Os dois aplicam as mesmas regras. As decisões lidas do TJSC de 2022 e 2023 contra o sistema de economias eram anteriores à revisão do Tema 414 pelo STJ em junho de 2024; nos acórdãos de 2026, o TJSC já se adequou à nova tese. Nos demais pontos, cada tribunal tratou de recortes complementares."
+   "comparacao": "Na questão que os dois decidiram, a tarifa mínima em prédio com um só medidor, o TJSC aplica a regra que o STJ fixou em junho de 2024. A conta muito acima da média só aparece nos casos lidos do TJSC, e o esgoto jogado na rede de água da chuva, nos do STJ."
   }
  },
  "retrato": {
   "ate": "2026-12-17",
   "tribunais": {
    "STJ": {
-    "total": 8,
+    "total": 17,
     "placar": {
      "aceitou": 1,
-     "nao_conheceu": 3,
-     "negou": 2,
-     "em_parte": 2
+     "em_parte": 2,
+     "nao_conheceu": 7,
+     "negou": 7
     }
    },
    "TJSC": {
-    "total": 271,
+    "total": 562,
     "placar": {
-     "outro": 15,
-     "aceitou": 40,
-     "negou": 161,
-     "em_parte": 42,
-     "nao_conheceu": 9,
-     "nao_identificado": 4
+     "negou": 328,
+     "em_parte": 90,
+     "outro": 41,
+     "aceitou": 86,
+     "nao_identificado": 7,
+     "nao_conheceu": 10
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 51,
+    "total": 122,
     "placar": {
-     "negou": 49,
+     "negou": 120,
      "aceitou": 1,
      "em_parte": 1
     }
    },
    "TJSC": {
-    "total": 38,
+    "total": 83,
     "placar": {
-     "negou": 35,
-     "aceitou": 3
+     "negou": 72,
+     "aceitou": 6,
+     "outro": 2,
+     "nao_conheceu": 2,
+     "em_parte": 1
     }
    }
   },
@@ -282,6 +451,7 @@
    "Tema 253": "com tese (2009-12-09)",
    "Tema 254": "com tese (2009-12-09)",
    "Tema 414": "com tese (2010-08-25)",
+   "Tema 565": "com tese (2013-06-12)",
    "Tema 932": "com tese (2017-05-10)"
   }
  }

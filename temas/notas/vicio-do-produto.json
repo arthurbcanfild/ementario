@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-000876601": {
    "quem": "autor",
@@ -180,96 +180,280 @@
    "lado": "favor",
    "nota": "A consumidora recorreu e venceu contra a loja após uma lavadora com defeito não sanado ter o preço devolvido pela fabricante, mas com cobrança contínua do financiamento vinculado e negativação indevida. O tribunal declarou inexigíveis as parcelas perante a loja e elevou o dano moral de R$ 3.000,00 para R$ 10.000,00.",
    "trecho": "A restituição do preço do produto defeituoso e o reconhecimento, pela própria comerciante, da suspensão das parcelas remanescentes do financiamento autorizam a declaração de inexigibilidade"
+  },
+  "STJ-000916354": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A compradora recorreu e ganhou a troca do carro zero, que teve problemas repetidos no câmbio automático. Os 30 dias para consertar correm sem parar e somam todas as tentativas, de todas as empresas envolvidas. Passado o prazo, quem escolhe a solução é o consumidor.",
+   "trecho": "o prazo de trinta dias previsto no art. 18, § 1º, inciso I, do CDC deve ser computado de forma ininterrupta"
+  },
+  "TJSC-321681420297006422109710727970": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram. O celular deu defeito menos de três meses depois da compra e a assistência autorizada não resolveu. Loja e fabricante têm de devolver o dinheiro. Não houve dano moral. As empresas só conseguiram baixar os honorários do advogado, para R$ 1.000,00.",
+   "trecho": "ENCAMINHAMENTO A ASSISTÊNCIA TÉCNICA AUTORIZADA QUE NÃO SOLUCIONOU OS PROBLEMAS"
+  },
+  "STJ-000917925": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O fornecedor de um caminhão zero recorreu e perdeu. A perícia não conseguiu dizer se o dano veio de mau uso ou de defeito de fábrica. Por isso ficou de pé a responsabilidade conjunta do fabricante e da loja. O STJ não reexaminou as provas.",
+   "trecho": "A responsabilidade solidária do fabricante e do comerciante por vício do produto persiste, mesmo diante de alegações de mau uso, quando a perícia é inconclusiva"
+  },
+  "TJSC-321684271767405004758940351822": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa de móveis planejados recorreu e perdeu. A perícia achou problemas de fabricação e de instalação, e a qualidade era pior que a contratada. A empresa não provou culpa do comprador. O contrato foi desfeito, com devolução do que foi pago.",
+   "trecho": "LAUDO PERICIAL QUE INDICA PROBLEMAS DE INSTALAÇÃO E DE FABRICAÇÃO"
+  },
+  "STJ-1443365": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Pedido de esclarecimento rejeitado, em ação coletiva. Continua valendo a decisão que obriga os fornecedores a receber o produto com defeito, mandar para a assistência técnica e, se não houver conserto, trocar ou devolver o dinheiro.",
+   "trecho": "receber o produto viciado, encaminhar à assistência técnica e, não sanado o vício, substituir ou restituir a quantia paga"
+  },
+  "TJSC-321728059143137172542257504868": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador de uma televisão recorreu e perdeu. Ele tinha 90 dias para reclamar do defeito escondido, somados à garantia de 270 dias dada no contrato, e só pediu o conserto depois disso. O dano moral também foi negado, por falta de prova.",
+   "trecho": "PLEITO PARA SANEAMENTO DO VÍCIO QUANDO JÁ TRANSCORRIDO O PRAZO TOTAL. DECADÊNCIA OPERADA"
+  },
+  "STJ-938196": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Revendedora e fabricante tentaram recorrer e não conseguiram. Os defeitos graves de um carro zero não foram resolvidos em 30 dias. Ficaram mantidas a troca do carro por outro em perfeitas condições e R$ 5.000,00 de dano moral. O STJ não reexaminou as provas.",
+   "trecho": "Os vícios graves no veículo, não sanados no prazo legal de 30 dias, justificam a aplicação do art. 18, § 1º, do CDC"
+  },
+  "TJSC-321795557911495920329000111579": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Fabricante e vendedora recorreram e perderam. O conserto do motor ficou pronto dentro dos 30 dias, mas fez o carro perder valor. Por isso o consumidor pôde pedir o dinheiro de volta. A concessionária que só fez o conserto em garantia saiu do processo.",
+   "trecho": "A conclusão do reparo dentro do prazo de 30 dias não impede a restituição do preço quando a intervenção realizada ocasionar diminuição do valor do produto"
+  },
+  "STJ-000863189": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A fabricante recorreu e perdeu. O dono tentou por sete meses consertar o carro zero e escolheu o dinheiro de volta. Os 30 dias contam desde a primeira queixa, sem interrupção. Ter usado o carro durante o processo não afasta os juros.",
+   "trecho": "o qual é contado, sem interrupção ou suspensão, desde a primeira manifestação do vício até o seu efetivo reparo"
+  },
+  "TJSC-321795779168354699061384417197": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Fora do tema: tratou do serviço de uma oficina, e não de produto comprado. O câmbio de um carro com mais de 17 anos voltou a falhar cerca de 20 meses depois do reparo. A devolução do valor foi negada, porque não ficou provada falha no serviço.",
+   "trecho": "NOVO DEFEITO NOTICIADO CERCA DE 20 MESES APÓS A SEGUNDA INTERVENÇÃO"
+  },
+  "TJSC-321711485965803855232350195517": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa tentou anular uma multa do Procon e perdeu. Ela se recusou a consertar um eletrodoméstico e culpou o consumidor, mas não provou: as fotos que juntou não valem como laudo técnico. A recusa foi considerada injustificada.",
+   "trecho": "RECUSA INJUSTIFICADA NO CONSERTO DO PRODUTO. VALIDADE DO ATO SANCIONATÓRIO"
+  },
+  "STJ-921585": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O comerciante recorreu e perdeu, em ação coletiva do Ministério Público sobre celulares. A loja também tem de receber o aparelho com defeito e mandar para a assistência. Se não houver conserto no prazo, ela troca ou devolve o dinheiro.",
+   "trecho": "Quem comercializa fica responsável, perante o consumidor, por receber o item que apresentar defeito e encaminha-lo à assistência técnica"
+  },
+  "TJSC-321783097884603085341374601742": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O comprador recorreu e ganhou em parte. A perícia mostrou que o defeito na pintura do carro zero continuou depois do conserto. O contrato foi desfeito: ele devolve o carro e recebe o que pagou. O dano moral foi negado, porque o defeito não impedia o uso.",
+   "trecho": "é assegurado ao consumidor optar pela restituição do valor pago, com resolução do contrato, condicionada à devolução do bem"
+  },
+  "STJ-000874565": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O vendedor recorreu e perdeu. O carro novo não foi consertado em 30 dias, e a devolução tem de ser do valor inteiro, corrigido. Não se desconta a desvalorização, que é problema de quem não devolveu o dinheiro na hora.",
+   "trecho": "esta deverá ser integral e acrescida da atualização monetária, não se cogitando de abatimento decorrente de eventual depreciação do bem"
+  },
+  "TJSC-321785346732889604857179876437": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa alegou que o prazo para reclamar tinha acabado e perdeu, por enquanto. No defeito escondido, os 90 dias começam quando ele aparece, e a reclamação do consumidor segura o prazo até a empresa dizer não de forma clara. O processo continua.",
+   "trecho": "A reclamação comprovadamente formulada pelo consumidor obsta a decadência até resposta negativa inequívoca do fornecedor"
+  },
+  "STJ-000807790": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor recorreu e perdeu. O tribunal de origem entendeu que o conserto passou dos 30 dias, mas com justificativa razoável, e que não houve ato ilícito. O STJ não reexaminou as provas.",
+   "trecho": "EXTRAPOLAÇÃO DO PRAZO LEGAL. PROPORCIONALIDADE E JUSTIFICATIVA RAZOÁVEL. AUSÊNCIA DE ILÍCITO"
+  },
+  "TJSC-321785496698811678175818261887": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Fora do tema: tratou do serviço de uma oficina, e não de produto comprado. O dono do carro já tinha ganho de volta R$ 1.000,00 pagos por um conserto coberto pela garantia. O pedido de dano moral foi negado.",
+   "trecho": "a indevida cobrança de reparo coberto pela garantia"
+  },
+  "STJ-1517470": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O airbag do carro zero não foi consertado. Vendedora e montadora perderam: a devolução é do valor inteiro corrigido, sem o limite da tabela FIPE. Já a financeira ganhou: por ser banco comum, sem ligação com a montadora, não responde pelo defeito nem devolve as parcelas.",
+   "trecho": "Mantida a restituição integral da quantia paga, monetariamente atualizada, sem limitação ao valor da tabela FIPE"
+  },
+  "TJSC-321779398559761519463678879082": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Concessionária e fabricantes recorreram e só conseguiram reduzir o valor do dano moral. A perícia confirmou falhas repetidas no câmbio do carro zero. Ficou mantida a devolução do valor inteiro pago, corrigido, em vez do preço da tabela FIPE.",
+   "trecho": "autoriza o consumidor a rescindir o contrato e exigir a restituição integral do valor pago"
+  },
+  "TJSC-321782830210839366783315524602": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "As empresas recorreram e só mudaram juros e correção. O laudo confirmou defeitos no carro zero, não resolvidos no prazo. O comprador devolve o carro e recebe o preço, mesmo tendo usado o veículo depois e sofrido um acidente. O dano moral foi mantido.",
+   "trecho": "A utilização posterior do veículo e a existência de sinistro não afastam o vício originário"
+  },
+  "TJSC-321783541047306771217924510381": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e ganhou em parte. O celular voltou da assistência sem funcionar, e o consumidor pagou outra pessoa para consertar. A empresa tem de devolver esse gasto. O dano moral foi retirado: faltou prova de dano além do aborrecimento.",
+   "trecho": "APARELHO QUE PERMANECEU SEM FUNCIONAMENTO APÓS O RETORNO DA ASSISTÊNCIA TÉCNICA"
+  },
+  "TJSC-321780072328926438295138119610": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "As empresas recorreram e ganharam em parte. A geladeira tinha defeito escondido, provado por laudo. Por ser produto essencial, o consumidor podia pedir a troca ou o dinheiro sem passar antes pela assistência técnica. Só o dano moral foi retirado.",
+   "trecho": "Tratando-se de produto essencial, é desnecessário o prévio encaminhamento à assistência técnica"
+  },
+  "TJSC-321784301537117662368882929825": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A fabricante recorreu e ganhou em parte. O celular deu defeito antes de dois anos de uso, já fora da garantia. Ela responde mesmo assim, porque o aparelho deveria durar mais, e não provou mau uso. O dano moral foi retirado.",
+   "trecho": "sendo irrelevante, por si só, o término da garantia contratual quando o defeito se manifesta dentro da vida útil esperada do produto"
+  },
+  "TJSC-321780664437440411188283911680": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa de móveis planejados recorreu e só se livrou de uma multa do processo. A perícia achou falhas no material e na montagem. Ela devolve todo o valor pago, inclusive o dos móveis soltos, e o consumidor devolve os bens.",
+   "trecho": "verificado o vício não sanado, o consumidor tem direito à restituição integral da quantia paga"
+  },
+  "TJSC-321784847335561272814811390312": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A fornecedora de uma câmara frigorífica recorreu e ganhou em parte. Ela não deu assistência na garantia nem provou mau uso, e paga os consertos feitos por terceiro. Foram retirados a perda de mercadorias, sem prova, e o dano moral da empresa compradora.",
+   "trecho": "a adquirente precisou buscar solução alternativa para problema que deveria ter sido resolvido pela fornecedora durante o período de garantia"
+  },
+  "STJ-954027": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor pediu a revisão da decisão e ganhou a devolução do valor pago pelo carro. Ele pediu várias vezes o conserto do airbag, e a perícia mostrou que o defeito continuava. Passados 30 dias, a escolha é dele e não precisa de justificativa.",
+   "trecho": "o consumidor poderá, independentemente de justificativa, optar entre as alternativas indicadas nos incisos do mesmo dispositivo legal"
+  },
+  "TJSC-321797365045923641563896907295": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "As fornecedoras de uma moto nova recorreram e perderam: não provaram que os defeitos vieram de acidente ou de mau cuidado. A compra e o financiamento foram desfeitos. O banco ganhou em parte: só responde pelos valores do financiamento.",
+   "trecho": "A resolução da compra e venda repercute sobre o financiamento especificamente vinculado à aquisição do bem"
+  },
+  "TJSC-321797445974500048578837325860": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A família que comprou um piso cerâmico recorreu e perdeu. A perícia concluiu que as manchas vieram do assentamento, por água demais na argamassa ou rejunte feito cedo, e não de defeito de fábrica. O prazo para pedir a troca do piso já tinha acabado.",
+   "trecho": "as manchas decorreram de água em excesso na argamassa ou de rejuntamento precoce, e não de vício de fabricação"
+  },
+  "TJSC-321797273744024459797781907635": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A fornecedora de uma lavadora industrial recorreu e perdeu. Foram vários chamados à assistência sem solução, e ela não provou mau uso. Terá de trocar a máquina por outra nova, mesmo que ela estivesse funcionando no dia da perícia.",
+   "trecho": "O funcionamento posterior do equipamento não afasta a obrigação de substituição quando já extrapolado o prazo do art. 18, § 1º, do CDC"
+  },
+  "TJSC-321796933977471152975223728754": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A fabricante recorreu e derrubou a ordem provisória de entregar um carro reserva. O defeito no câmbio parecia provável, mas o dono pediu o dinheiro de volta, e não a troca ou o conserto. Quem escolhe a devolução não pode exigir também o carro reserva.",
+   "trecho": "A opção pela redibição do negócio jurídico, com restituição do preço, não autoriza o fornecimento de veículo reserva em tutela antecipada"
   }
  },
  "resumo": {
-  "frase": "O consumidor pode exigir troca por produto novo, devolução do dinheiro ou abatimento do preço quando o defeito não é resolvido em até 30 dias, respondendo fabricante e loja juntos. Mas o pedido costuma falhar quando passa o prazo de 90 dias para reclamar de bens duráveis, quando o defeito é consertado a tempo ou quando não há prova contra mau uso ou desgaste natural.",
+  "frase": "Se o defeito não for resolvido em 30 dias, o consumidor escolhe entre a troca, o dinheiro de volta e um desconto no preço. Loja e fabricante respondem juntos. O pedido é negado quando a reclamação vem fora do prazo, que é de 90 dias para produto durável, ou quando não há prova do defeito.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Prazo de 30 dias para conserto e o que o consumidor pode pedir",
-    "texto": "O fornecedor tem até 30 dias para consertar o produto; se o defeito reaparece, esse prazo corre de forma contínua, sem reiniciar a cada ida à oficina [TJSC-321797688685344174843375831937]. A falta de peça de reposição em carro ainda vendido no mercado também caracteriza vício e permite desfazer a compra [STJ-000896585]. Se o conserto funciona no prazo e o bem continua sendo usado, o pedido de devolução ou indenização costuma ser negado [STJ-000876601] [TJSC-321676047388706349857507503351]; em caso de carro já usado por quase quatro anos e 56.793 km, o STJ manteve a recusa da troca mesmo após 30 dias [STJ-941181]."
+    "titulo": "Passados 30 dias, a escolha é do consumidor",
+    "texto": "Se o defeito não for resolvido em 30 dias, o consumidor escolhe, sem dar justificativa, entre a troca por outro igual, o dinheiro de volta e um desconto no preço [STJ-954027]. O prazo corre sem parar desde a primeira queixa [STJ-000863189], não recomeça a cada ida à oficina [TJSC-321797688685344174843375831937] e soma as tentativas de todas as empresas envolvidas [STJ-000916354]. Não é preciso esperar os 30 dias se o produto é essencial, como uma geladeira [TJSC-321780072328926438295138119610], ou se o conserto faz o bem perder valor, como em um reparo no motor do carro [TJSC-321795557911495920329000111579]. A falta de peça para consertar um modelo ainda à venda também conta como defeito [STJ-000896585]."
    },
    {
-    "titulo": "Valor da devolução e danos materiais durante o conserto",
-    "texto": "No STJ, a devolução do dinheiro deve ser pelo valor pago corrigido desde a compra, sem desconto pelo tempo de uso e com juros de mora [STJ-000836974]; se o consumidor vendeu o bem a terceiro, recebe a diferença para o preço de um novo na data da venda [STJ-808428]. Também no STJ, um carro zero parado por 54 dias gerou ressarcimento integral por todo o período, sem limitar os danos materiais ao que passou de 30 dias [STJ-000908307]. Já em decisões anteriores do TJSC, negaram-se lucros cessantes quando um caminhão ficou 26 dias na oficina [TJSC-321700924333430647727732249768] e usou-se a Tabela Fipe da devolução, sem juros nem correção, para devolver um carro usado durante o processo [TJSC-321756659011298550109110712318]."
+    "titulo": "Quando o conserto resolve",
+    "texto": "O pedido foi negado quando o conserto ficou pronto dentro dos 30 dias e o consumidor continuou usando o carro por anos [STJ-000876601]. Também foi negado o ganho perdido com um caminhão que ficou 26 dias na oficina [TJSC-321700924333430647727732249768]. Em dois casos em que o conserto passou dos 30 dias, a decisão contra o consumidor ficou de pé, porque o STJ não reexaminou as provas: em um havia justificativa razoável para o atraso [STJ-000807790]; no outro, o carro já tinha quase quatro anos de uso e foi consertado [STJ-941181]."
    },
    {
-    "titulo": "Prazo de 90 dias, garantia contratual e vida útil",
-    "texto": "Para bens duráveis, o prazo para reclamar é de 90 dias, contado do fim da garantia contratual ou da descoberta do vício oculto, suspendendo-se com reclamação comprovada até a resposta negativa clara da empresa [TJSC-321764970871747863650618718089] [TJSC-321675356303022856434268149787] [TJSC-321790864973335734008542798536]. Mesmo após a garantia acabar, o TJSC reconheceu vício oculto em notebook pelo critério da vida útil [TJSC-321741283716885136156841608954]. Porém, deixar passar os 90 dias após a ciência do problema ou a recusa da loja extingue o pedido de troca ou devolução [TJSC-321756714260714467464888297973] [TJSC-321762272369195481180010833664] [TJSC-321781637615094670848251076817]."
+    "titulo": "Volta o valor inteiro, e o produto é devolvido",
+    "texto": "A devolução é do valor pago, corrigido, sem desconto pelo uso ou pela desvalorização [STJ-000874565] [STJ-000836974] e sem o limite da tabela FIPE [STJ-1517470] [TJSC-321779398559761519463678879082]. Em 2022, uma câmara do TJSC ainda usava essa tabela [TJSC-321756659011298550109110712318]. O consumidor devolve o produto [TJSC-321783097884603085341374601742], mas ter continuado a usar o carro não tira o direito [TJSC-321782830210839366783315524602]. Os prejuízos com o carro parado são pagos por todo o período, e não só pelo que passou de 30 dias [STJ-000908307]. Quem pede o dinheiro de volta não consegue exigir também um carro reserva [TJSC-321796933977471152975223728754]."
    },
    {
-    "titulo": "Responsabilidade solidária e prova do defeito",
-    "texto": "Fabricante, loja e concessionária respondem juntos pelo vício do produto, inclusive com reversão pelo STJ de decisão do TJSC que havia excluído a concessionária do processo [STJ-929319] [STJ-000815573] [STJ-000896585]. A responsabilidade, porém, exige indícios mínimos de defeito de fabricação: sem perícia ou diante de sinais de mau uso, oxidação ou desgaste natural em carro usado de alta quilometragem, o consumidor perde a ação [STJ-000916199] [TJSC-321701883390588380755553271778] [TJSC-321797611979333978977837534535]."
+    "titulo": "Quem responde",
+    "texto": "Loja e fabricante respondem juntos. A loja também tem de receber o aparelho com defeito e mandar para o conserto [STJ-921585], e a concessionária responde ao lado da fabricante [STJ-929319] [STJ-000815573]. A oficina que só fez o reparo em garantia, sem erro próprio, não responde [TJSC-321795557911495920329000111579]. No financiamento, há diferença: para o STJ, o banco sem ligação com a montadora não responde pelo defeito nem devolve as parcelas [STJ-1517470]. O TJSC, em dezembro de 2026, desfez o financiamento de uma moto junto com a compra, com o banco respondendo só por esse contrato [TJSC-321797365045923641563896907295]."
    },
    {
-    "titulo": "Indenização por danos morais e prazo diferente",
-    "texto": "O STJ definiu que o pedido de perdas e danos por vício do produto não sofre decadência de 90 dias, mas prescrição de dez anos [STJ-000851797]. No TJSC, houve divergência nos casos lidos: duas câmaras separaram o dano moral da decadência (aplicando prazo prescricional) [TJSC-321766176634433934037069427393] [TJSC-321797630292295406863985986285], enquanto outra estendeu a decadência ao pedido indenizatório acessório [TJSC-321778783365226691539966496496]. No mérito, o dano moral saiu em casos graves como carro zero defeituoso ou negativação indevida (R$ 10.000,00) [STJ-000908307] [TJSC-321797361977931065662567888384], mas foi negado como mero aborrecimento em defeitos sem prejuízo concreto provado [TJSC-321766176634433934037069427393] [TJSC-321741283716885136156841608954]."
+    "titulo": "O prazo para reclamar",
+    "texto": "Em produto durável, o prazo é de 90 dias. Se o defeito é escondido, ele conta de quando o problema aparece, e a reclamação segura o prazo até a empresa dizer não de forma clara [TJSC-321785346732889604857179876437]. Na garantia dada em contrato, os 90 dias só começam quando ela termina [TJSC-321764970871747863650618718089]. O fim da garantia não acaba com o direito se o produto deveria durar mais, como um celular que falhou antes de dois anos [TJSC-321784301537117662368882929825]. Passado o prazo, o pedido é negado [TJSC-321762272369195481180010833664] [TJSC-321728059143137172542257504868]. Já a indenização tem prazo próprio: dez anos para o STJ [STJ-000851797]. No TJSC, há decisão com cinco anos [TJSC-321766176634433934037069427393], e uma câmara que usava os 90 dias [TJSC-321778783365226691539966496496] separou os prazos em dezembro de 2026 [TJSC-321797630292295406863985986285]."
+   },
+   {
+    "titulo": "Prova do defeito e dano moral",
+    "texto": "Quem vendeu precisa provar o mau uso que alega [TJSC-321784847335561272814811390312]. Mas o consumidor perde se não há sinal mínimo de defeito de fábrica [TJSC-321701883390588380755553271778], se desiste da perícia [TJSC-321797611979333978977837534535] ou se ela mostra que o problema não veio do produto, como em um piso manchado por erro na colocação [TJSC-321797445974500048578837325860]. O dano moral depende do caso. Foi reconhecido em carro zero com falhas repetidas no câmbio [TJSC-321779398559761519463678879082] e quando a loja seguiu cobrando e negativou a cliente [TJSC-321797361977931065662567888384]. Foi negado em casos de celular [TJSC-321783541047306771217924510381] e de geladeira [TJSC-321780072328926438295138119610]."
    }
   ],
   "favor": [
-   "STJ-000908307",
-   "STJ-000896585",
-   "STJ-000836974",
-   "TJSC-321741283716885136156841608954",
+   "STJ-954027",
+   "STJ-000916354",
+   "STJ-000874565",
    "TJSC-321797688685344174843375831937",
-   "TJSC-321797361977931065662567888384"
+   "TJSC-321780072328926438295138119610",
+   "TJSC-321779398559761519463678879082"
   ],
   "contra": [
    "STJ-000876601",
    "STJ-000916199",
-   "TJSC-321700924333430647727732249768",
    "TJSC-321762272369195481180010833664",
+   "TJSC-321728059143137172542257504868",
    "TJSC-321797611979333978977837534535",
-   "TJSC-321701883390588380755553271778"
+   "TJSC-321797445974500048578837325860"
   ],
   "tribunais": {
-   "STJ": "Reconhece responsabilidade solidária entre fabricante e loja [STJ-929319], devolução integral corrigida sem desconto pelo uso [STJ-000836974] e ressarcimento de todo o período sem o veículo, sem travar em 30 dias [STJ-000908307]. Aplica prescrição de dez anos para perdas e danos [STJ-000851797], mas nega o pedido quando falta perícia e há indícios de mau uso [STJ-000916199].",
-   "TJSC": "Aplica o prazo corrido de 30 dias para defeitos repetidos [TJSC-321797688685344174843375831937] e o critério da vida útil em vício oculto [TJSC-321741283716885136156841608954], mas extingue muitos pedidos por decadência de 90 dias ou falta de prova técnica [TJSC-321762272369195481180010833664] [TJSC-321797611979333978977837534535]. Em 2022, usou a Tabela Fipe na devolução de carro usado no processo [TJSC-321756659011298550109110712318].",
+   "STJ": "Passados 30 dias, contados sem interrupção, o consumidor escolhe entre a troca, o dinheiro de volta e o desconto [STJ-000863189] [STJ-954027]. A devolução é integral, sem abater a desvalorização [STJ-000874565]. O pedido de indenização tem prazo de dez anos [STJ-000851797]. O banco sem ligação com a montadora não responde, e o financiamento não é desfeito [STJ-1517470].",
+   "TJSC": "Também conta os 30 dias de forma corrida [TJSC-321797688685344174843375831937] e manda devolver o valor inteiro pago pelo carro zero com defeito repetido [TJSC-321779398559761519463678879082]. Dispensa a ida à assistência técnica quando o produto é essencial [TJSC-321780072328926438295138119610]. Nega o pedido feito fora do prazo de 90 dias [TJSC-321762272369195481180010833664]. Em uma moto financiada, desfez a compra e o financiamento [TJSC-321797365045923641563896907295].",
    "relacao": "parte",
-   "comparacao": "Os dois aplicam a solidariedade do CDC, o prazo de 30 dias para conserto e a prova do defeito. Nos casos lidos, diferem no prazo para indenização e na devolução de veículo (valor pago corrigido no STJ em 2023; Tabela Fipe em decisão anterior do TJSC, de 2022), além de o STJ ter revertido exclusão de concessionária pelo TJSC."
+   "comparacao": "Os dois aplicam a mesma regra dos 30 dias e da devolução integral. A diferença aparece em dois pontos. No financiamento, o STJ livrou o banco sem ligação com a montadora, e o TJSC desfez o contrato junto com a compra. No prazo para pedir indenização, o STJ fala em dez anos, e há decisões do TJSC com prazo menor."
   }
  },
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
    "STJ": {
-    "total": 33,
+    "total": 58,
     "placar": {
-     "negou": 20,
-     "em_parte": 3,
-     "nao_conheceu": 8,
-     "aceitou": 2
+     "negou": 30,
+     "em_parte": 8,
+     "nao_conheceu": 13,
+     "aceitou": 7
     }
    },
    "TJSC": {
-    "total": 522,
+    "total": 889,
     "placar": {
-     "outro": 53,
-     "negou": 281,
-     "aceitou": 63,
-     "em_parte": 116,
-     "nao_identificado": 6,
-     "nao_conheceu": 3
+     "outro": 91,
+     "negou": 522,
+     "em_parte": 174,
+     "aceitou": 86,
+     "nao_identificado": 11,
+     "nao_conheceu": 5
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 31,
+    "total": 50,
     "placar": {
-     "negou": 28,
-     "aceitou": 1,
+     "aceitou": 2,
+     "negou": 46,
      "outro": 2
     }
    },
    "TJSC": {
-    "total": 43,
+    "total": 64,
     "placar": {
-     "negou": 34,
-     "outro": 4,
-     "em_parte": 3,
-     "aceitou": 2
+     "em_parte": 2,
+     "negou": 53,
+     "aceitou": 2,
+     "outro": 7
     }
    }
   },

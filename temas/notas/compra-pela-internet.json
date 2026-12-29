@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-1513792": {
    "quem": "autor",
@@ -180,93 +180,226 @@
    "lado": "contra",
    "nota": "A consumidora recorreu para anular financiamento contratado eletronicamente, alegando vício de vontade e direito de arrependimento. O TJSC negou: biometria, registros eletrônicos e vídeo provaram ciência do negócio, e ela não demonstrou ter comunicado a desistência dentro do prazo legal.",
    "trecho": "O exercício do direito de arrependimento exige prova da comunicação inequívoca ao fornecedor dentro do prazo legal, o que não foi demonstrado nos autos."
+  },
+  "STJ-000818586": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os compradores recorreram e perderam. Eles acharam um carro zero em um site de anúncios e depositaram parte do valor na conta de uma pessoa desconhecida, sem conferir com a concessionária. O site funcionou como página de classificados e não participou da venda, por isso não responde pelo golpe.",
+   "trecho": "atuou como mera página eletrônica de \"classificados\", não podendo, portanto, ser responsabilizada pelo descumprimento do contrato eletrônico firmado entre seus usuários"
+  },
+  "TJSC-321748514077357275285319871251": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador de um carro anunciado na internet caiu em golpe, recorreu e perdeu. As empresas processadas só fizeram o pagamento e mantinham a conta que recebeu o dinheiro. A negociação foi direta com o anunciante, e o comprador deveria ter conferido se ele era de confiança.",
+   "trecho": "RÉS QUE ATUARAM COM MERAS INTERMEDIÁRIAS DO PAGAMENTO DA COMPRA DO BEM"
+  },
+  "TJSC-321773664585795702434365713893": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A compradora de um veículo, em negócio fechado fora da loja, recorreu e perdeu. O prazo de 7 dias para desistir conta da assinatura do contrato quando a entrega depende só de quem comprou. Ela desistiu depois disso. Também não houve dano moral.",
+   "trecho": "Quando a entrega do produto depende de ato exclusivo do consumidor, o termo inicial do prazo decadencial é a data da assinatura do contrato"
+  },
+  "STJ-000899490": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. A compradora caiu no golpe do leilão falso e depositou o valor na conta dos golpistas. O banco não apresentou os extratos dessa conta, mesmo intimado pelo juiz. O STJ disse que cabe aos bancos prevenir esse tipo de golpe.",
+   "trecho": "as instituições bancárias devem responder objetivamente pelos danos sofridos em decorrência de golpes bancários"
+  },
+  "TJSC-321730399608299639005587757137": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O site de vendas recorreu e ganhou. O produto não chegou, mas o comprador, levado pela vendedora, confirmou o recebimento, deu nota e não usou a garantia do site. Para a câmara, o intermediário só responde quando falha a segurança ou a proteção ao comprador.",
+   "trecho": "AUTOR QUE NÃO SE VALEU DO MECANISMO INTERNO DO PROGRAMA \"COMPRA GARANTIDA\""
+  },
+  "STJ-1510395": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Pedido de esclarecimento rejeitado, em caso de fraude de terceiro na compra de um veículo pela internet. O STJ não tinha reexaminado as provas, e a ementa não diz quem ganhou nem quem recorreu.",
+   "trecho": "ação indenizatória por fraude praticada por terceiro na negociação de veículo"
+  },
+  "TJSC-321732303445450005945211575652": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador de um veículo achado em site de anúncios recorreu e perdeu. Ele pagou direto a um intermediário e não recebeu o bem. O vendedor era empregado de uma concessionária, mas agiu por conta própria. O site não participou da venda, e não houve falha no serviço dele.",
+   "trecho": "PLATAFORMA \"OLX\" QUE NÃO AGIU COMO INTERMEDIÁRIA DA VENDA. PAGAMENTO QUE FOI REALIZADO DIRETAMENTE AO NEGOCIANTE"
+  },
+  "TJSC-321772545726555276867211106600": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador de uma moto em leilão falso na internet recorreu e perdeu. Os golpistas usaram um site com o nome de uma empresa que nem fazia leilões virtuais. Ele pagou a um particular, por um contato que não dava para conferir. A empresa e a dona da conta não participaram do golpe.",
+   "trecho": "CONTRIBUIÇÃO DO CONSUMIDOR AO RESULTADO DANOSO AO EFETUAR PAGAMENTO A PARTICULAR E OPERAR POR MEIO DE CONTATO INVERIFICÁVEL"
+  },
+  "STJ-930907": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O site de anúncios recorreu e ganhou. O comprador achou o veículo nele, mas fechou o negócio fora, sem usar as ferramentas da plataforma. O site funcionou só como página de classificados, e a fraude foi culpa exclusiva de outra pessoa.",
+   "trecho": "sendo a negociação concluída fora do ambiente virtual, sem utilização de ferramentas disponibilizadas pela plataforma"
+  },
+  "STJ-000908629": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Ação coletiva contra um site de vendas por anúncios de diplomas falsos. O pedido de dano moral coletivo foi negado: o site não tem dever de vigiar tudo antes. Para fatos anteriores ao Marco Civil da Internet, só respondia se não retirasse o anúncio depois de avisado.",
+   "trecho": "não inovou no sentido da atribuição de um dever de vigilância prévia, pelo provedor de internet"
+  },
+  "STJ-1450389": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador de um veículo em leilão falso recorreu e perdeu. O site do golpe usava a marca de uma empresa de leilões que não participou de nada, e o pagamento foi para uma pessoa física. O STJ não reexaminou as provas e citou decisões iguais para golpes fora dos canais oficiais.",
+   "trecho": "afasta a responsabilidade do fornecedor em casos de fraude perpetrada em ambiente virtual fora de seus canais oficiais"
+  },
+  "TJSC-321791381680376479221005738454": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram e nenhum ganhou. O celular comprado pela internet não chegou, e a loja ficou com o dinheiro, alegando falta de conferência de identidade. Ela devolve o preço, de forma simples, e paga R$ 2.000,00 de dano moral.",
+   "trecho": "AUSÊNCIA DE COMPROVANTE DE POSTAGEM, RASTREAMENTO VÁLIDO OU RECIBO DE ENTREGA"
+  },
+  "TJSC-321795204061056500407965240364": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora recorreu e perdeu. Depois de comprar em loja virtual, ela recebeu mensagem de golpistas e pagou uma falsa taxa de alfândega. A empresa que processou o pagamento não falou com ela nem participou da venda, e não ficou provada falha no serviço.",
+   "trecho": "a transferência foi realizada após o recebimento de mensagem encaminhada por terceiros, que informava a retenção da encomenda"
+  },
+  "STJ-1496748": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O site de vendas tentou derrubar uma multa do Procon pela venda de linha cortante proibida e perdeu. O STJ não reexaminou as provas. Lembrou que, no Tema 987, o STF disse que marketplaces respondem de acordo com o Código de Defesa do Consumidor.",
+   "trecho": "os provedores de aplicações de internet que funcionarem como marketplaces respondem civilmente de acordo com o Código de Defesa do Consumidor"
+  },
+  "TJSC-321720114914132035577128767661": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A compradora recorreu e perdeu contra a empresa do cartão. O produto não chegou, e ela pediu o cancelamento direto à operadora, que abriu a contestação. A loja não aceitou. Para a câmara, a operadora fez o que devia e não faz parte da venda.",
+   "trecho": "IMPOSSIBILIDADE DE O CONSUMIDOR EXIGIR, DE FORMA UNILATERAL, O IMEDIATO ESTORNO DA TRANSAÇÃO POR SI AUTORIZADA"
+  },
+  "TJSC-321739290421960379870478100134": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador perdeu R$ 117.657,00 em leilão falso de veículos, recorreu contra o banco e não ganhou. Para a câmara, ele transferiu o dinheiro sem conferir se o leilão era verdadeiro. O banco só mantinha a conta usada pelos golpistas, sem falha no serviço.",
+   "trecho": "limitando-se a disponibilizar a conta utilizada pelos fraudadores, o que não configura nexo de causalidade suficiente para sua responsabilização"
+  },
+  "TJSC-321748021670834341163378753063": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A compradora recorreu e só conseguiu de volta a justiça gratuita. A loja virtual não cumpriu o contrato, mas a empresa processada apenas fez o pagamento, sem falha. A câmara também disse que faltou cuidado dela antes de comprar.",
+   "trecho": "ATUAÇÃO DA INSTITUIÇÃO REQUERIDA LIMITADA À OPERAÇÃO DE PAGAMENTO ENTRE PARTICULARES"
+  },
+  "TJSC-321795810322610883664613891077": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O site de vendas recorreu e ganhou. O golpista procurou o comprador por telefone e WhatsApp, e o próprio comprador ativou um cartão virtual, o que nada tinha a ver com a troca do produto. Não ficou provada falha de segurança nem vazamento de dados.",
+   "trecho": "ATIVAÇÃO DE CARTÃO VIRTUAL PELO PRÓPRIO AUTOR - PROVIDÊNCIA ESTRANHA À TROCA DO PRODUTO"
+  },
+  "TJSC-321682007531945102342402193434": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Fora do tema: tratou de um cartão de crédito que o consumidor nem tinha desbloqueado, usado por outra pessoa em compra virtual. O banco foi condenado porque o nome dele foi negativado, com dano moral reduzido para R$ 10.000,00.",
+   "trecho": "CONSUMIDOR QUE ALUDE NÃO TER DESBLOQUEADO O PLÁSTICO"
+  },
+  "TJSC-321680725037479899016801596935": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Aqui quem processou era a pessoa que vendia. Ela mandou o produto a um falso comprador em um site de vendas e não recebeu. O site recorreu e ganhou: ela não seguiu as orientações de segurança nem os termos de uso.",
+   "trecho": "USUÁRIA QUE NÃO OBSERVOU AS ORIENTAÇÕES DE SEGURANÇA E TERMOS DE USO DO SITE"
+  },
+  "TJSC-321795109549154813379085747542": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem anunciou um produto em um site fez transferências por Pix a um golpista que fingia ser comprador. Processou a empresa de pagamento, recorreu e perdeu: ele mesmo fez as transferências, e a empresa pediu a devolução assim que foi avisada, mas o dinheiro já tinha saído.",
+   "trecho": "FRAUDADOR SUPOSTAMENTE INTERESSADO NA COMPRA DO PRODUTO ANUNCIADO PELO AUTOR"
   }
  },
  "resumo": {
-  "frase": "Nos casos lidos, marketplaces que intermedeiam vendas e pagamentos respondem solidariamente por produto não entregue ou diferente do anunciado, mas o dano moral não é automático e exige prova de prejuízo além do aborrecimento. O direito de arrependimento em sete dias vale só para contratações fora do estabelecimento e exige desistência clara e comprovada dentro do prazo.",
+  "frase": "A loja que não entrega devolve o dinheiro. O site que intermedeia a venda, recebe o pagamento e lucra com ela responde junto com o vendedor; o que só publica anúncios não respondeu pelo golpe em compra fechada fora dele. Quem compra fora da loja pode desistir em 7 dias, se avisar com clareza.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Responsabilidade do marketplace",
-    "texto": "A plataforma que oferece o ambiente de venda, processa pagamentos e lucra com a operação integra a cadeia de consumo e responde solidariamente por produto não entregue, diverso do anunciado ou falsificado [STJ-958395] [TJSC-321783541047306771217919754699] [TJSC-321787226214134695697334825664] [TJSC-321759443248188463521357150857]. Regras ou prazos internos de programas de proteção ao comprador não reduzem direitos do Código de Defesa do Consumidor [TJSC-321783541047306771217919754699] [TJSC-321787226214134695697334825664]. Contudo, o STJ afastou a responsabilidade de uma plataforma de reservas de hotel por incêndio ocorrido no quarto, por não haver defeito na intermediação [STJ-1474530]."
+    "titulo": "Marketplace responde junto com o vendedor",
+    "texto": "Marketplace é o site que vende produtos de outras lojas. Em maio de 2026, o STJ disse que ele responde junto com o vendedor quando organiza os anúncios e o pagamento e ganha com as vendas, e que a promessa de \"dinheiro de volta\" faz parte do contrato [STJ-958395]. No TJSC isso valeu para produto não entregue [TJSC-321783541047306771217919754699], trocado [TJSC-321793727486591006165963563841], diferente do anúncio [TJSC-321787226214134695697334825664] e suplemento falsificado [TJSC-321759443248188463521357150857]. Perder o prazo da garantia do próprio site não tirou o direito ao dinheiro [TJSC-321783541047306771217919754699]. Em 2024, porém, outra câmara livrou o site, porque o comprador tinha confirmado o recebimento e não usou a garantia [TJSC-321730399608299639005587757137]. E o site de reservas não respondeu pelo incêndio no quarto do hotel, porque a falha não foi na intermediação [STJ-1474530]."
    },
    {
-    "titulo": "Meios de pagamento e fraudes",
-    "texto": "No STJ, a emissora de cartão de crédito usada em compra feita em site de terceiro não responde pela falta de entrega se o pagamento ocorreu sem falhas [STJ-949481]. Ela responde, porém, quando falha no dever de segurança — como manter cobranças na fatura após o aviso da fraude [STJ-949113] — ou quando recebe diretamente o preço da mercadoria [STJ-000859122]. Já no TJSC, em junho de 2025, uma intermediadora de pagamentos respondeu pelo valor pago [TJSC-321750274219958176789562313100]. Em caso de golpe de boleto falso ou uso do cartão dentro da família, a culpa exclusiva do consumidor afastou a indenização [STJ-1513792] [TJSC-321796313149439751091075542822]."
+    "titulo": "Site de anúncios e golpe fora do canal",
+    "texto": "Quando o site funciona como página de classificados, sem participar da venda nem do pagamento, ele não respondeu pelo golpe [STJ-000818586] [STJ-930907] [TJSC-321732303445450005945211575652]. Pesou contra um dos compradores ter depositado o dinheiro na conta de uma pessoa desconhecida, sem conferir com a concessionária [STJ-000818586]. Em leilões falsos, a empresa que teve o nome copiado não respondeu, e o comprador que pagou a um particular ficou com o prejuízo [TJSC-321772545726555276867211106600] [STJ-1450389]. Também perdeu contra o site quem seguiu as orientações de um golpista por telefone e WhatsApp [TJSC-321795810322610883664613891077]."
    },
    {
-    "titulo": "Direito de arrependimento em 7 dias",
-    "texto": "Nas compras fora do estabelecimento comercial, o consumidor pode desistir em 7 dias sem precisar justificar, mesmo que a instalação seja presencial depois ou que demore a entrar na Justiça [TJSC-321762272765290145477735992144] [TJSC-321765474752232351993506657638]. Porém, é preciso provar pedido claro de cancelamento dentro do prazo: dizer apenas que vai repensar não basta [TJSC-321782400379507835209969580974] [TJSC-321796069923891031556153754014]. O direito não se estende a contratos assinados em loja física, ainda que a abordagem inicial ocorra na rua [STJ-939486] [TJSC-321797611979333978977843994673]."
+    "titulo": "Loja que não entrega ou cancela",
+    "texto": "A loja que não prova a entrega devolve o preço [TJSC-321793992399891432184100850554]. A devolução foi simples, e não em dobro, porque o problema é a falta de entrega, e não uma cobrança indevida [TJSC-321793727486591006165963563841] [TJSC-321779583113387509843542280336]. Quando a loja cancelou por falta de estoque e devolveu o dinheiro na hora, ficou negado o pedido de forçar a entrega e de indenizar; o STJ não reexaminou as provas [STJ-1473421]."
    },
    {
-    "titulo": "Dano moral não é automático",
-    "texto": "Nos casos lidos no TJSC, a simples falta de entrega, a devolução tardia do dinheiro ou o cancelamento sem entrega, por si sós, deram direito apenas à restituição simples do preço, sem dano moral nem devolução em dobro [TJSC-321782652165983733104632773419] [TJSC-321793992399891432184100850554] [TJSC-321779583113387509843542280336] [TJSC-321775839781772524680303546626]. No STJ, também ficou mantida a improcedência quando a loja cancelou por falta de estoque e estornou o valor de imediato [STJ-1473421]."
+    "titulo": "Dano moral depende do caso",
+    "texto": "Só a falta de entrega não bastou para indenizar [TJSC-321793992399891432184100850554] [TJSC-321782652165983733104632773419]. O dano moral foi mantido quando houve mais do que isso: R$ 2.000,00 para quem ficou sem o celular e sem o dinheiro e não conseguiu resolver com a loja [TJSC-321791381680376479221005738454]; indenização para quem recebeu crédito para uma nova compra, que também não chegou [TJSC-321796381690480139832931550425]; e R$ 1.500,00 para quem tomou o suplemento falsificado [TJSC-321759443248188463521357150857]. No STJ, ficaram mantidos R$ 10.000,00 pelo nome negativado depois de uma compra cancelada, sem reexame das provas [STJ-1468477]."
    },
    {
-    "titulo": "Quando cabe indenização por dano moral",
-    "texto": "O dano moral foi reconhecido quando a falha passou do aborrecimento comum: negativação indevida após compra cancelada (R$ 10.000,00 mantidos no STJ) [STJ-1468477], ingestão de suplemento falsificado com risco à saúde (R$ 1.500,00) [TJSC-321759443248188463521357150857], cobranças e avisos de dívida após arrependimento válido [TJSC-321762272765290145477735992144], dupla frustração de entrega sem estorno [TJSC-321796381690480139832931550425] ou entrega de produto diverso seguida de várias tentativas frustradas e ida a centro de distribuição [TJSC-321793727486591006165963563841]."
+    "titulo": "Desistir em 7 dias",
+    "texto": "Na compra feita fora da loja, o consumidor pode desistir em 7 dias, sem explicar o motivo [TJSC-321765474752232351993506657638]. Isso valeu para contrato fechado por aplicativo de mensagens, mesmo com instalação presencial depois [TJSC-321762272765290145477735992144]. O prazo conta da assinatura do contrato ou do recebimento do produto [TJSC-321773664585795702434365713893]. A desistência precisa ser clara: dizer que vai repensar não basta [TJSC-321782400379507835209969580974]. Sem prova do aviso dentro do prazo, o pedido foi negado [TJSC-321796069923891031556153754014]. A regra não vale para contrato assinado dentro da loja [STJ-939486], mesmo que a abordagem tenha começado na rua [TJSC-321797611979333978977843994673]."
+   },
+   {
+    "titulo": "Banco, cartão e empresa de pagamento",
+    "texto": "Quem só processou o pagamento não respondeu pela falta de entrega, no STJ [STJ-949481] e em decisões do TJSC [TJSC-321748021670834341163378753063] [TJSC-321720114914132035577128767661]; em junho de 2025, uma câmara do TJSC tinha decidido o contrário [TJSC-321750274219958176789562313100]. Respondeu quem era o próprio credor do valor [STJ-000859122] e o banco que manteve a cobrança na fatura depois de avisado da fraude [STJ-949113]. No leilão falso, o STJ responsabilizou o banco da conta dos golpistas, que não mostrou os extratos pedidos pelo juiz [STJ-000899490]; o TJSC livrou outro banco, por não ver falha no serviço [TJSC-321739290421960379870478100134]. O consumidor perdeu quando o cartão foi usado dentro da própria família [TJSC-321796313149439751091075542822]."
    }
   ],
   "favor": [
    "STJ-958395",
-   "STJ-949113",
-   "STJ-1468477",
    "TJSC-321783541047306771217919754699",
    "TJSC-321793727486591006165963563841",
-   "TJSC-321762272765290145477735992144"
+   "TJSC-321765474752232351993506657638",
+   "STJ-949113",
+   "TJSC-321759443248188463521357150857"
   ],
   "contra": [
+   "STJ-000818586",
+   "STJ-930907",
    "STJ-949481",
-   "STJ-1474530",
    "STJ-939486",
-   "TJSC-321782400379507835209969580974",
-   "TJSC-321782652165983733104632773419",
-   "TJSC-321793992399891432184100850554"
+   "TJSC-321730399608299639005587757137",
+   "TJSC-321782400379507835209969580974"
   ],
   "tribunais": {
-   "STJ": "Reconhece a responsabilidade solidária do marketplace que estrutura vendas, pagamentos e promessas de proteção [STJ-958395] [STJ-1468477], mas limita o alcance quando não há falha na intermediação, como em incêndio em hotel [STJ-1474530] ou cartão usado em site de terceiro sem erro no pagamento [STJ-949481]. Condena o banco se ele mantém cobranças após aviso de fraude [STJ-949113].",
-   "TJSC": "Condena marketplaces solidariamente por falta de entrega, produto diverso ou falsificado, afastando prazos internos que limitem o CDC [TJSC-321783541047306771217919754699] [TJSC-321787226214134695697334825664]. Em junho de 2025, também responsabilizou uma intermediadora de pagamentos pelo valor pago [TJSC-321750274219958176789562313100]. Em regra, nega dano moral por simples não entrega [TJSC-321782652165983733104632773419], exigindo agravante concreto [TJSC-321793727486591006165963563841].",
+   "STJ": "O marketplace que organiza a venda e o pagamento responde junto com o vendedor [STJ-958395]. O site que só publica anúncios não responde pelo golpe quando a compra é fechada fora dele [STJ-000818586] [STJ-930907]. Quem só processa o pagamento também não responde pela entrega [STJ-949481]. No leilão falso, responsabilizou o banco da conta dos golpistas, que não mostrou os extratos pedidos pelo juiz [STJ-000899490].",
+   "TJSC": "O site que recebe o pagamento e lucra com a venda responde junto com o vendedor [TJSC-321783541047306771217919754699] [TJSC-321793727486591006165963563841]. O que só publica o anúncio não responde [TJSC-321732303445450005945211575652]. A falta de entrega, sozinha, não gera dano moral [TJSC-321793992399891432184100850554]. No leilão falso, livrou o banco da conta usada pelos golpistas, por entender que a culpa foi do comprador, que não conferiu se o leilão era verdadeiro [TJSC-321739290421960379870478100134].",
    "relacao": "parte",
-   "comparacao": "Ambos responsabilizam o marketplace que participa da venda e do pagamento e restringem o arrependimento a compras à distância. Nos casos lidos, diferiram sobre quem processa o pagamento: o TJSC condenou intermediadora em junho de 2025, e o STJ livrou emissora de cartão em compra fora do seu ecossistema em fevereiro de 2026."
+   "comparacao": "Os dois separam o site que intermedeia a venda do que só publica anúncios. A diferença aparece no leilão falso, em decisões de fevereiro de 2025: o STJ responsabilizou o banco da conta dos golpistas, que não mostrou os extratos pedidos, e o TJSC livrou outro banco, por não ver falha no serviço."
   }
  },
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
    "STJ": {
-    "total": 13,
+    "total": 21,
     "placar": {
-     "nao_conheceu": 5,
-     "negou": 4,
-     "aceitou": 3,
+     "negou": 8,
+     "nao_conheceu": 6,
+     "aceitou": 6,
      "em_parte": 1
     }
    },
    "TJSC": {
-    "total": 62,
+    "total": 147,
     "placar": {
-     "negou": 38,
-     "em_parte": 18,
-     "aceitou": 2,
-     "outro": 4
+     "negou": 101,
+     "aceitou": 16,
+     "em_parte": 21,
+     "nao_identificado": 2,
+     "outro": 7
     }
    }
   },
   "internos": {
-   "TJSC": {
-    "total": 7,
+   "STJ": {
+    "total": 5,
     "placar": {
-     "negou": 6,
-     "aceitou": 1
+     "negou": 5
     }
    },
-   "STJ": {
-    "total": 1,
+   "TJSC": {
+    "total": 12,
     "placar": {
-     "negou": 1
+     "negou": 11,
+     "em_parte": 1
     }
    }
   },
-  "precedentes": {}
+  "precedentes": {
+   "Tema 987 do STF (repercussão geral)": "com tese"
+  }
  }
 }

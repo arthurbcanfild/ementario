@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-1494212": {
    "quem": "autor",
@@ -180,92 +180,281 @@
    "lado": "contra",
    "nota": "O autor recorreu contra a improcedência de ação em que alegava que uma revendedora assumira financiamento de veículo. Mesmo com a ré revel, o tribunal negou: faltaram contratos e prova mínima do negócio, exigida pela Súmula 55 do TJSC.",
    "trecho": "PRESUNÇÃO RELATIVA DE VERACIDADE (ART. 344 DO CPC) QUE NÃO DISPENSA A PROVA MÍNIMA DO FATO CONSTITUTIVO (ART. 373, I, DO CPC E SUMULA 55 DO TJSC)."
+  },
+  "STJ-000847335": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O réu não se defendeu, e só parte dos pedidos foi aceita. O STJ manteve: a falta de defesa faz presumir que os fatos contados são verdadeiros, mas não alcança as questões de direito nem garante a vitória de quem processou.",
+   "trecho": "tampouco implicam renúncia a direito ou a automática procedência do pedido da parte adversa"
+  },
+  "TJSC-321694545325469860845964233948": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma empresa de limpeza urbana cobrava valores do poder público, que não se defendeu. O TJSC, em 2023, não presumiu verdadeiro o que ela disse, por causa do interesse público. Um ofício do prefeito também não servia para cobrar.",
+   "trecho": "INAPLICABILIDADE DOS EFEITOS MATERIAIS DA REVELIA. FAZENDA PÚBLICA."
+  },
+  "STJ-000914109": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A audiência foi remarcada porque outro réu não tinha sido citado (avisado do processo), e o autor depois desistiu dele. O STJ afastou a revelia: o prazo de defesa só começou quando o juiz aprovou essa desistência.",
+   "trecho": "reconhecer a tempestividade da contestação oferecida pelo recorrente, afastando-se a revelia decretada"
+  },
+  "TJSC-321776964218244330098417608760": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O réu apareceu tarde, com defesa fora do prazo e pedido genérico de provas. O TJSC manteve a sentença: ele pega o processo no ponto em que está e, nessa fase, tinha de dizer exatamente qual prova queria.",
+   "trecho": "O réu revel pode intervir no processo em qualquer fase, recebendo-o no estado em que se encontra."
+  },
+  "STJ-950875": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Em despejo com cobrança, o réu não se defendeu e perdeu. O STJ manteve: a decisão não se baseou só na falta de defesa, pois as provas confirmaram o pedido. E fatos que deviam ter sido discutidos antes não podem aparecer no recurso.",
+   "trecho": "a presunção relativa de veracidade dos fatos foi corroborada pelo conjunto probatório"
+  },
+  "TJSC-321777567531856055052818354210": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Após um acidente de trânsito, um réu não contestou, e o outro não explicou como a batida aconteceu. O recurso trouxe uma versão nova. O TJSC não julgou o recurso: fatos novos não podem começar ali. A condenação ficou.",
+   "trecho": "VEDADA A REDISCUSSÃO DE MATÉRIAS FÁTICAS NÃO OPORTUNAMENTE DEDUZIDAS"
+  },
+  "STJ-000871720": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Em pedido para o banco mostrar documentos, não houve defesa. O STJ disse que isso não torna os fatos verdadeiros de forma absoluta: o juiz ainda compara o relato com as provas. Também citou a necessidade de pedir os documentos antes ao banco.",
+   "trecho": "A caraterização da revelia não induz a uma presunção absoluta de veracidade dos fatos narrados pelo autor"
+  },
+  "TJSC-321781629120387207757632651612": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma empresa perdeu o prazo de defesa e disse que o aviso eletrônico foi para um advogado que não era mais dela. O TJSC manteve a revelia: cabe à empresa atualizar o cadastro. A defesa atrasada continuou no processo.",
+   "trecho": "A desatualização interna de procuradores não invalida a citação nem afasta a revelia decorrente da contestação intempestiva."
+  },
+  "TJSC-321786467542236744135358394832": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O pai não se defendeu no pedido de pensão. O TJSC disse que isso não decide tudo sozinho, mas fixou o valor pedido, um salário mínimo: ele não se opôs, e a quantia era razoável para uma criança pequena.",
+   "trecho": "não sendo juridicamente tolerável que o devedor se beneficie de sua própria inércia processual"
+  },
+  "STJ-000920327": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A defesa do réu foi entregue sem procuração, e o advogado não corrigiu a falha. O STJ manteve a revelia: a defesa dos outros réus só ajudaria se servisse também para ele, o que não aconteceu.",
+   "trecho": "considerando que os fatos e provas trazidos aos autos pelos corréus não aproveitam ao recorrente, os efeitos da revelia são aplicáveis à hipótese"
+  },
+  "TJSC-321789752440879326949156739574": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dona de um imóvel ganhou os aluguéis de quem não se defendeu, mas queria também luz, água e IPTU. O TJSC negou essa parte: nada provava que ele assumiu essas contas, e a falta de defesa não supre isso.",
+   "trecho": "A revelia não dispensa a demonstração dos fatos constitutivos do direito quando os elementos dos autos não corroboram suficientemente a extensão da obrigação alegada."
+  },
+  "STJ-1515485": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Um servidor municipal punido queria usar contra o município a falta de defesa. O STJ não analisou esse ponto, porque ele não tinha sido discutido na decisão anterior.",
+   "trecho": "AUSÊNCIA DE PREQUESTIONAMENTO DOS ARTS. 344, 345, 346 E 349 DO CPC"
+  },
+  "TJSC-321790716594342939830389966805": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Na cobrança de tarifa de lixo, a ré não se defendeu, mas quem cobrava perdeu: não provou que ela era dona ou ocupante de imóvel naquela área. O TJSC manteve.",
+   "trecho": "A revelia não dispensa o autor do ônus de provar o fato constitutivo de seu direito, nem implica procedência automática do pedido."
+  },
+  "TJSC-321792688299689058147966341489": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A ré entrou no processo por conta própria, com advogado, antes de ser avisada oficialmente. O TJSC manteve a revelia: o prazo de 15 dias úteis começou nesse momento, sem novo aviso, e ela não se defendeu.",
+   "trecho": "caracterizou comparecimento espontâneo e supriu a ausência de citação, iniciando automaticamente o prazo de 15 dias úteis para contestar"
+  },
+  "STJ-000870788": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem processou queria que seu cálculo dos juros valesse porque não houve defesa. O STJ manteve a decisão contrária: a presunção cede diante de outras provas, e o contrato previa a cobrança de juros sobre juros.",
+   "trecho": "podendo ser infirmada pelas demais provas dos autos, motivo pelo qual não determina a imediata procedência do pedido"
+  },
+  "TJSC-321722958698864851395437380586": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma faculdade que cancelou a matrícula de um aluno não se defendeu e só apareceu depois da sentença. O TJSC não julgou o recurso dela, porque o prazo já tinha acabado. A indenização de R$ 8.000 ficou.",
+   "trecho": "PRAZO RECURSAL JÁ DECORRIDO. MANIFESTA INTEMPESTIVIDADE."
+  },
+  "STJ-000812922": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma empresa cobrava por serviço, sem defesa do outro lado, e perdeu: a medição não batia com o que foi feito, e a culpa pelo fim do contrato foi dela. O STJ manteve, sem reexaminar as provas.",
+   "trecho": "A revelia não importa em procedência automática dos pedidos, porquanto a presunção de veracidade dos fatos alegados pelo autor é relativa"
+  },
+  "TJSC-321756999410033699486393374669": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A citação (aviso do processo) foi para o endereço antigo da empresa, já trocado na Junta Comercial. O TJSC anulou a sentença: a revelia não valia nem para os outros réus, porque o prazo só começa depois da última citação válida.",
+   "trecho": "CITAÇÃO REALIZADA EM ENDEREÇO ANTIGO DA EMPRESA"
+  },
+  "STJ-1469679": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Um réu que não se defendeu a tempo pediu perícia e teve o pedido negado, ao menos até a audiência. O STJ não julgou o recurso a fundo, porque teria de reexaminar provas (Súmula 7).",
+   "trecho": "indeferindo a produção da prova pericial requerida por considerá-las dispensáveis ao processo, ao menos até a audiência de instrução"
+  },
+  "TJSC-321772198620025558318980254611": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Uma financeira não se defendeu e perdeu, mas ganhou no recurso. O TJSC encerrou o processo: o cliente não provou que pediu os documentos antes, pois a carta foi para outra empresa. Isso o juiz pode examinar mesmo sem defesa.",
+   "trecho": "MATÉRIA DE ORDEM PÚBLICA QUE DEVE SER CONHECIDA A DESPEITO DA REVELIA"
+  },
+  "TJSC-321786467542236744135217961091": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O filho pedia R$ 3.000,00 de pensão, e o pai não se defendeu. O TJSC manteve 40% do salário mínimo: a falta de defesa não prova que o pai ganha bem, e havia documento de que a empresa dele tinha fechado.",
+   "trecho": "não induz a presunção absoluta de veracidade da capacidade financeira alegada na exordial"
+  },
+  "TJSC-321685387228902948565708284971": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Os réus perderam o prazo de defesa, e o TJSC manteve a revelia, porque o prazo não dependia da audiência de conciliação. Mas permitiu ouvir as testemunhas deles, negadas por falta de endereço, já que esse erro podia ser corrigido.",
+   "trecho": "POSSIBILIDADE, OUTROSSIM, DE ABERTURA DE PRAZO PARA SANAR O VÍCIO"
+  },
+  "TJSC-321794848849524009524640210176": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Um réu foi condenado por revelia antes de o prazo de defesa começar, porque o outro réu nem tinha sido citado. O TJSC desfez a condenação, já definitiva, e mandou abrir o prazo para ele se defender.",
+   "trecho": "A decretação da revelia foi prematura, pois não havia ocorrido a intimação da decisão homologatória da desistência"
+  },
+  "TJSC-321786638521982773164438680809": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A defesa foi entregue fora do prazo, e o TJSC manteve a revelia. Os argumentos novos sobre fatos não foram examinados no recurso. Ficou valendo que a dívida não existia, com dano moral; só mudou a data da correção.",
+   "trecho": "A contestação apresentada após o prazo legal, independentemente da data que constou na petição, justifica a decretação da revelia."
+  },
+  "TJSC-321702868241851755229262638221": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O réu entregou a defesa fora do prazo e foi condenado por negativar o nome de quem já tinha pago. No recurso, o TJSC só examinou o que o juiz pode ver mesmo sem defesa. Ainda assim, reduziu o valor da indenização.",
+   "trecho": "ANÁLISE DAS TESES RECURSAIS QUE SE LIMITA ÀS MATÉRIAS DE ORDEM PÚBLICA OU DIREITO SUPERVENIENTE"
+  },
+  "TJSC-321742854703824118931569339823": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Após acidente de trânsito, o réu que não se defendeu juntou um documento só no recurso. O TJSC não aceitou: não era documento novo, e a hora certa já tinha passado. A condenação ficou, com ajuste nos juros.",
+   "trecho": "A revelia não impede a produção de provas, mas estas devem ser apresentadas no momento oportuno"
+  },
+  "TJSC-321781282905961409731060986626": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O comprador pedia para retirar uma restrição do registro do imóvel e tinha perdido. O TJSC virou o resultado: a ré, avisada, não se defendeu, nunca cobrou nada, e nenhuma prova desmentia que o contrato estava quitado.",
+   "trecho": "Diante da plena incidência dos efeitos da revelia e da ausência de prova em sentido contrário, deve ser reconhecida a veracidade das alegações iniciais"
+  },
+  "TJSC-321797630292295406863993142004": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Um prêmio de sorteio, uma moto, tinha defeito. A concessionária não se defendeu, mas outro réu sim, sobre os mesmos fatos. O TJSC afastou o efeito da revelia e a livrou da condenação: o sorteio foi organizado por outra pessoa.",
+   "trecho": "A revelia não produz presunção de veracidade quando a defesa apresentada por corréu alcança o fato comum controvertido."
+  },
+  "TJSC-321797533638667371742571201434": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma empresa usou um galpão sem contrato escrito, não se defendeu e foi condenada a pagar R$ 640.000,00. O TJSC manteve: um documento em que ela mesma reconhecia o uso confirmava o pedido, e era tarde para pedir provas.",
+   "trecho": "A revelia, corroborada pela contranotificação em que a ré reconheceu a ocupação e o valor de referência das tratativas"
+  },
+  "TJSC-321797614051409526978055530688": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Os dois lados recorreram. O TJSC não examinou fatos que a vendedora de um imóvel, sem defesa na origem, só trouxe no recurso, e manteve R$ 5.000,00 de dano moral para cada comprador. Mas negou o dano material, porque as provas desmentiam o prejuízo.",
+   "trecho": "PRESUNÇÃO DECORRENTE DA REVELIA AFASTADA POR PROVA EM CONTRÁRIO"
   }
  },
  "resumo": {
-  "frase": "A revelia não garante automaticamente a vitória do autor: a presunção de veracidade dos fatos (art. 344 do CPC) é relativa e o juiz ainda exige prova mínima e verossimilhança para julgar o pedido procedente.",
+  "frase": "Não, mas o risco é grande. O juiz pode tomar como verdade os fatos que o outro lado contou, e o que não foi discutido no começo não entra no recurso. Ainda assim, quem processou precisa de um mínimo de prova, e o pedido pode ser negado.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Presunção relativa e prova mínima",
-    "texto": "Mesmo quando o réu não se defende, o autor precisa apresentar provas mínimas do direito alegado e suas afirmações não podem contrariar os documentos do processo [STJ-1494212] [STJ-924699] [TJSC-321710279784248622115840450863]. Isso vale também em relações de consumo com inversão do ônus da prova [STJ-1459501] [TJSC-321797629401173649051925384569], em ação monitória sem comprovante de entrega [STJ-938291] e em revisional bancária com o contrato juntado [TJSC-321781904089513668916228938266]."
+    "titulo": "A derrota não é automática",
+    "texto": "Quem é avisado do processo e não se defende no prazo fica revel. Os fatos contados pelo outro lado são tidos como verdadeiros, mas só até prova em contrário [STJ-000847335]. Quem processou ainda precisa de um mínimo de prova [STJ-1494212]. O pedido foi negado a quem cobrava sem provar a entrega da mercadoria [STJ-938291], a quem pedia o seguro do carro quando as provas mostraram embriaguez [STJ-924699], a quem não provou o negócio com a revendedora [TJSC-321797629401173649051925384569] e a quem cobrava tarifa de lixo sem provar que a ré tinha imóvel ali [TJSC-321790716594342939830389966805]. Isso vale até quando o consumidor teve a prova invertida a seu favor [STJ-1459501]."
    },
    {
-    "titulo": "Quando a revelia pesa a favor do autor",
-    "texto": "Nos casos lidos do TJSC, os efeitos da revelia foram aplicados quando a citação foi válida, o réu perdeu o prazo de defesa e a versão do autor veio acompanhada de documentos mínimos de apoio [TJSC-321772561013976969576499595398] [TJSC-321778534073209297042820117417] [TJSC-321791317451334023373283535798]. O comparecimento posterior para questionar citação regular não reabre o prazo já vencido [TJSC-321781904089513668916238442567] [TJSC-321797549065245429357577336725]."
+    "titulo": "Quando quem não se defendeu perde",
+    "texto": "O peso maior aparece quando há prova que confirma o pedido ou quando nada o desmente. O STJ manteve um despejo com cobrança porque as provas confirmaram o relato [STJ-950875]. O TJSC manteve a cobrança de R$ 640.000,00 pelo uso de um galpão, confirmado em documento da própria ré [TJSC-321797533638667371742571201434], e reconheceu os defeitos de uma reforma, com dano moral, porque a falta de defesa se somou aos documentos do cliente [TJSC-321791317451334023373283535798]. Também declarou quitado um contrato porque nenhuma prova dizia o contrário [TJSC-321781282905961409731060986626]."
    },
    {
-    "titulo": "Produção de provas pelo réu revel",
-    "texto": "No TJSC, câmaras cíveis anularam sentenças proferidas só com base na revelia quando o réu compareceu antes do fim da instrução e pediu provas, aplicando o art. 349 do CPC e a Súmula 231 do STF [TJSC-321761919147062880772432237812] [TJSC-321790081633433507944013081288] [TJSC-321783431271412290797146668077]. Por outro lado, o tribunal manteve o julgamento antecipado quando a ré quis provar fatos deduzidos apenas em contestação intempestiva ou sem controvérsia fática válida [TJSC-321689115843363482296677165722] [TJSC-321778534073209297042820117417]."
+    "titulo": "Quem chega atrasado ainda pode participar",
+    "texto": "A pessoa pode entrar no processo a qualquer momento, mas o pega no ponto em que está [TJSC-321776964218244330098417608760]. Câmaras do TJSC anularam condenações baseadas só na revelia quando o réu apareceu antes da sentença e pediu provas [TJSC-321761919147062880772432237812] [TJSC-321783431271412290797146668077] [TJSC-321790081633433507944013081288]. A condenação foi mantida quando o pedido de provas foi genérico [TJSC-321776964218244330098417608760], quando se queria provar algo dito só na defesa atrasada [TJSC-321689115843363482296677165722] e quando já havia documentos suficientes [TJSC-321778534073209297042820117417]."
    },
    {
-    "titulo": "Citação, procuração e curador especial",
-    "texto": "O TJSC afastou a revelia quando não houve citação pessoal válida e o advogado apenas juntou procuração sem poderes específicos para receber citação, que não vale como comparecimento espontâneo [TJSC-321696346740967231405475919847] [TJSC-321779583113387509843542487588]. Também reconheceu que a contestação por negativa geral feita por curador especial de um corréu afasta os efeitos materiais da revelia [TJSC-321780664437440411188281705365], mas manteve a revelia quando a citação por edital cumpriu o esgotamento de buscas exigido pelo Tema 1338 do STJ [TJSC-321797549065245429357577336725]."
+    "titulo": "No recurso, já é tarde para fatos novos",
+    "texto": "O que devia ter sido discutido antes não pode aparecer só no recurso [STJ-950875] [TJSC-321786638521982773164438680809]. O TJSC não examinou versão nova sobre um acidente [TJSC-321777567531856055052818354210] nem documento que podia ter sido mostrado antes [TJSC-321742854703824118931569339823]. Sobram os pontos que o juiz pode examinar mesmo sem pedido. Foi assim que uma financeira ganhou no recurso: o cliente não provou que tinha pedido os documentos antes de processar [TJSC-321772198620025558318980254611]."
    },
    {
-    "titulo": "Fatos versus consequências jurídicas",
-    "texto": "A revelia alcança apenas as alegações de fato verossímeis, não as consequências jurídicas pretendidas pelo autor [TJSC-321797632656120554354485644622]. Por isso, não gera automaticamente indenização por dano moral sem repercussão concreta [TJSC-321797632656120554354485644622] nem autoriza desconsiderar a personalidade jurídica sem prova dos requisitos do art. 50 do CC [TJSC-321787687035845548492583101803]."
+    "titulo": "Quando a revelia cai",
+    "texto": "Ela cai se a citação (o aviso oficial do processo) foi para endereço antigo da empresa [TJSC-321756999410033699486393374669], se o prazo de defesa ainda não tinha começado [STJ-000914109] [TJSC-321794848849524009524640210176] ou se o advogado só juntou procuração sem poder para receber a citação [TJSC-321779583113387509843542487588] [TJSC-321696346740967231405475919847]. Perde o efeito se outro réu contesta o mesmo fato [TJSC-321797630292295406863993142004], mas não se a defesa dele não serve para os dois [STJ-000920327]. Não serviram de desculpa o cadastro desatualizado no sistema eletrônico da Justiça [TJSC-321781629120387207757632651612] nem a citação por edital feita depois de várias buscas [TJSC-321797549065245429357577336725]."
+   },
+   {
+    "titulo": "O que a revelia não resolve",
+    "texto": "Ela vale para os fatos, não para a conclusão jurídica. Por isso não garante dano moral a quem não provou o prejuízo [TJSC-321797632656120554354485644622], nem permite cobrar dos sócios a dívida da empresa sem prova dos requisitos da lei [TJSC-321787687035845548492583101803]. Contra o poder público, o TJSC não presumiu verdadeiros os fatos, em decisão de 2023 [TJSC-321694545325469860845964233948]. Na pensão alimentícia, a falta de defesa não prova a renda alegada: um filho pedia R$ 3.000,00 e ficou com 40% do salário mínimo [TJSC-321786467542236744135217961091]. Mas, em outro caso, o valor pedido foi aceito, porque o pai não se opôs e a quantia era razoável [TJSC-321786467542236744135358394832]."
    }
   ],
   "favor": [
-   "TJSC-321772561013976969576499595398",
+   "STJ-950875",
+   "STJ-000920327",
+   "TJSC-321797533638667371742571201434",
    "TJSC-321791317451334023373283535798",
-   "TJSC-321778534073209297042820117417",
-   "TJSC-321689115843363482296677165722",
-   "TJSC-321781904089513668916238442567",
-   "TJSC-321797549065245429357577336725"
+   "TJSC-321786638521982773164438680809",
+   "TJSC-321776964218244330098417608760"
   ],
   "contra": [
+   "STJ-000847335",
    "STJ-1494212",
-   "STJ-1459501",
-   "STJ-924699",
    "STJ-938291",
-   "TJSC-321761919147062880772432237812",
-   "TJSC-321797629401173649051925384569"
+   "TJSC-321797629401173649051925384569",
+   "TJSC-321783431271412290797146668077",
+   "TJSC-321756999410033699486393374669"
   ],
   "tribunais": {
-   "STJ": "Reafirma que a revelia produz presunção relativa de veracidade e não leva à procedência automática sem prova mínima do direito, inclusive em ações de consumo, monitória, seguro e indenização [STJ-1494212] [STJ-1459501] [STJ-924699] [STJ-938291]. Quando o tribunal de origem considera as provas insuficientes, o STJ também aplica a Súmula 7 para barrar o reexame fático [STJ-949846].",
-   "TJSC": "Aplica a mesma regra de presunção relativa e exige prova mínima e verossimilhança, inclusive quanto a danos morais e desconsideração da personalidade jurídica [TJSC-321797629401173649051925384569] [TJSC-321797632656120554354485644622]. Aplica a revelia quando há apoio documental [TJSC-321772561013976969576499595398], mas anula sentenças que negam prova pedida a tempo pelo revel [TJSC-321761919147062880772432237812] ou afasta a revelia por vício de citação [TJSC-321779583113387509843542487588].",
+   "STJ": "A falta de defesa faz presumir verdadeiros os fatos, mas só até prova em contrário, e não garante a vitória do outro lado [STJ-000847335]. É preciso um mínimo de prova [STJ-1494212]. A condenação ficou quando as provas confirmavam o pedido [STJ-950875], e a defesa de outro réu só ajuda se servir para os dois [STJ-000920327].",
+   "TJSC": "Segue a mesma regra e exige um mínimo de prova de quem processou [TJSC-321797629401173649051925384569]. Mantém a condenação quando há prova que confirma o pedido [TJSC-321797533638667371742571201434] e não examina fatos novos no recurso [TJSC-321786638521982773164438680809]. Anula a sentença quando o réu pediu provas a tempo e não foi ouvido [TJSC-321783431271412290797146668077] ou quando a citação falhou [TJSC-321756999410033699486393374669].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais adotam a mesma regra: a revelia gera presunção relativa e exige prova mínima dos fatos alegados. Nos casos lidos do STJ, porém, o debate se concentra na insuficiência probatória e na vedação ao reexame de provas, enquanto o TJSC também analisa nulidade de citação e produção de provas pelo réu revel."
+   "comparacao": "Os dois dizem o mesmo: a falta de defesa pesa contra o réu, mas não basta sozinha para dar razão a quem processou, e fatos novos não entram no recurso. Também concordam que o prazo de defesa não começa enquanto não se resolve a situação de outro réu que ainda não foi citado."
   }
  },
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
-   "TJSC": {
-    "total": 250,
+   "STJ": {
+    "total": 50,
     "placar": {
-     "negou": 147,
-     "aceitou": 44,
-     "em_parte": 40,
-     "nao_conheceu": 4,
-     "outro": 12,
-     "nao_identificado": 3
+     "em_parte": 2,
+     "negou": 39,
+     "nao_conheceu": 5,
+     "aceitou": 4
     }
    },
-   "STJ": {
-    "total": 11,
+   "TJSC": {
+    "total": 1029,
     "placar": {
-     "negou": 9,
-     "aceitou": 2
+     "negou": 577,
+     "aceitou": 154,
+     "nao_conheceu": 42,
+     "em_parte": 185,
+     "outro": 55,
+     "nao_identificado": 16
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 13,
+    "total": 54,
     "placar": {
-     "negou": 13
+     "negou": 52,
+     "outro": 1,
+     "em_parte": 1
     }
    },
    "TJSC": {
-    "total": 20,
+    "total": 70,
     "placar": {
-     "outro": 2,
-     "negou": 15,
-     "aceitou": 1,
-     "em_parte": 2
+     "negou": 54,
+     "em_parte": 5,
+     "outro": 3,
+     "aceitou": 6,
+     "nao_conheceu": 2
     }
    }
   },

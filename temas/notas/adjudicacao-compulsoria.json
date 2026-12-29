@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-000868498": {
    "quem": "autor",
@@ -180,104 +180,404 @@
    "lado": "favor",
    "nota": "O vendedor recorreu alegando perda de objeto após regularizar o imóvel no cartório e pedindo a exclusão da multa de 10%. O TJSC manteve a adjudicação e a multa: regularizar o registro não equivale a passar a escritura, e o contrato fixava prazo de um ano sob responsabilidade dos vendedores.",
    "trecho": "A regularização registral superveniente torna possível o cumprimento da obrigação, mas não se confunde com a sua satisfação. Não houve outorga da escritura nem transferência do imóvel aos compradores."
+  },
+  "STJ-1489407": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador não provou que pagou todo o preço. Sem essa prova, o juiz não pode transferir o imóvel no lugar do vendedor. O STJ não reexaminou as provas.",
+   "trecho": "inexistindo prova de quitação integral, não se autoriza a outorga compulsória"
+  },
+  "TJSC-321676988185432951175004665795": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O lote vendido fazia parte de uma área maior e não tinha matrícula própria. Quem vendeu também não era o dono. O contrato foi considerado nulo e os compradores não conseguiram a escritura.",
+   "trecho": "INEXISTÊNCIA DE INDIVIDUALIZAÇÃO DA MATRÍCULA DO LOTE VENDIDO AOS AUTORES"
+  },
+  "STJ-1515224": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Demora para tirar a hipoteca do imóvel. A regra citada é que o atraso sozinho não gera dano moral: é preciso algo fora do comum. Ali a indenização foi mantida, porque o STJ não reexaminou as provas.",
+   "trecho": "o simples inadimplemento contratual em razão do atraso na baixa de hipoteca de imóvel não é suficiente, por si só, para acarretar dano moral indenizável"
+  },
+  "TJSC-321777036595782158898938563417": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Durante o processo, o imóvel foi vendido a um parente do vendedor, que sabia da ação. As compradoras ficaram com o imóvel. O contrato não precisava de registro nem da assinatura de duas testemunhas.",
+   "trecho": "A transferência posterior e o registro em nome do apelante não prevalecem contra o direito de adjudicação"
+  },
+  "TJSC-321779983468888327866794511775": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador ainda devia parte do preço. Por isso não pôde usar a Súmula 308 do STJ, que protege quem quitou, e a hipoteca continuou no imóvel.",
+   "trecho": "A existência de saldo devedor remanescente afasta a incidência da Súmula 308 do Superior Tribunal de Justiça"
+  },
+  "STJ-923989": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O vendedor recorreu. O prazo para cobrar a dívida tinha acabado, mas o STJ disse que isso não é o mesmo que ter pago. Sem o preço quitado, não cabe transferir o imóvel.",
+   "trecho": "A prescrição da pretensão de cobrança não implica quitação do preço do imóvel"
+  },
+  "TJSC-321786719916350125352009547798": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O marido da vendedora só assinou o contrato como cônjuge. Casado com separação obrigatória e sem ser dono do imóvel, ele não pode ser obrigado a dar a escritura. O recurso da vendedora nem foi analisado.",
+   "trecho": "O recorrente assinou o instrumento apenas na condição de cônjuge, sem assumir obrigação contratual de transferir a propriedade"
+  },
+  "STJ-943031": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A pessoa recebeu os direitos do imóvel por procuração, sem preço definido nem prova de pagamento. O STJ negou a transferência: a loteadora ter quitado o financiamento não supre essa falta.",
+   "trecho": "A mera quitação do financiamento original do imóvel pela loteadora não supre a ausência de estipulação do preço no instrumento de cessão de direitos"
+  },
+  "TJSC-321794418434360624648478885569": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O lote foi quitado em 2004, mas a vendedora só assinava se recebesse uma multa. O TJSC mandou dar a escritura, com multa diária de R$ 1.000,00, até o limite de R$ 20.000,00.",
+   "trecho": "O promitente vendedor não pode condicionar a outorga da escritura de imóvel quitado ao pagamento de multa contratual"
+  },
+  "TJSC-321669919218286408783730010042": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O tribunal tratou de quem deve responder ao processo. Banco e construtora respondem juntos por tirar a hipoteca de um imóvel já quitado, por isso a construtora pode ser chamada.",
+   "trecho": "Havendo responsabilidade solidária da construtora e da instituição financeira para o cancelamento da hipoteca de imóvel quitado"
+  },
+  "STJ-1480459": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A discussão era se o preço tinha sido pago por inteiro. O STJ não reexaminou as provas e deixou valer a conclusão do tribunal de origem.",
+   "trecho": "A pretensão de afastar a conclusão das instâncias ordinárias quanto à quitação do preço para adjudicação compulsória demanda reexame"
+  },
+  "TJSC-321702476119338687137565677292": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem comprou os direitos do primeiro comprador pode pedir a escritura. O vendedor não precisa ter concordado com essa passagem do contrato.",
+   "trecho": "ANUÊNCIA DO CEDIDO QUE NÃO CONFIGURA CONDIÇÃO DE VALIDADE PARA A CESSÃO"
+  },
+  "STJ-928299": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O terreno ainda não tinha sido separado da área maior nem tinha matrícula própria. O STJ negou o pedido, porque só dá para transferir um imóvel que possa ser registrado.",
+   "trecho": "A adjudicação compulsória requer a existência de imóvel registrável"
+  },
+  "TJSC-321771959076890488713384923679": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A hipoteca e a penhora feitas por causa da dívida da incorporadora não valem contra a compradora de boa-fé, mesmo fora do financiamento habitacional oficial.",
+   "trecho": "MANUTENÇÃO DA INEFICÁCIA DA HIPOTECA PERANTE A ADQUIRENTE DE BOA-FÉ"
+  },
+  "STJ-950543": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal de origem tinha dito que o prazo era de dez anos. O STJ corrigiu: não há prazo para pedir a transferência. O direito só pode ser perdido se outra pessoa adquirir o imóvel por usucapião.",
+   "trecho": "O acórdão recorrido incorreu em equívoco ao aplicar o prazo prescricional decenal ao direito de adjudicação compulsória"
+  },
+  "STJ-940340": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Parcelas antigas já não podiam ser cobradas, mas o STJ disse que isso não prova o pagamento. Também não basta ter pago quase tudo. A transferência foi negada.",
+   "trecho": "A prescrição das parcelas não equivale à quitação, pois atinge apenas a pretensão de cobrança"
+  },
+  "TJSC-321773530933903687548282589597": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O vendedor disse que não conseguia cumprir porque o imóvel não estava no nome dele no registro. O TJSC manteve a obrigação e a multa: dificuldade no cartório não torna o cumprimento impossível.",
+   "trecho": "A mera alegação de dificuldade registral não configura impossibilidade jurídica do cumprimento"
+  },
+  "TJSC-321784835894459392583610927096": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os vendedores queriam desfazer o negócio. O TJSC mandou que eles dividissem o terreno e transferissem a parte vendida. Se isso não for possível, devem indenizar.",
+   "trecho": "A procedência da reconvenção impõe a determinação para que os autores promovam o desmembramento e a transferência da fração ideal indicada como tecnicamente viável"
+  },
+  "STJ-1435883": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O STJ repetiu que não há prazo para pedir a transferência. Mesmo assim negou, porque o imóvel não tinha matrícula própria no registro.",
+   "trecho": "A adjudicação compulsória pressupõe a existência de matrícula individualizada do imóvel objeto da promessa de compra e venda"
+  },
+  "STJ-955411": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O comprador quitou o imóvel, mas a construtora tinha dado o bem em garantia ao banco. O STJ decidiu que essa hipoteca não vale contra ele, mesmo fora do financiamento habitacional oficial.",
+   "trecho": "tornando ineficaz, em relação a ele, a garantia hipotecária constituída pela construtora em favor do agente financeiro"
+  },
+  "TJSC-321784034508165255861455354776": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A hipoteca dada pela construtora não vale contra o comprador, mesmo que ele soubesse dela. Banco e construtora respondem pela retirada.",
+   "trecho": "CIÊNCIA PRÉVIA DO GRAVAME QUE NÃO AFASTA A PROTEÇÃO JURISPRUDENCIAL CONSOLIDADA"
+  },
+  "TJSC-321688667675766713121106700650": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A decisão foi sobre o lugar do processo: a ação corre na comarca onde fica o imóvel. O tribunal lembrou que a falta de registro do contrato não tira o direito à transferência.",
+   "trecho": "AUSÊNCIA DE REGISTRO DO CONTRATO QUE NÃO MACULA O DIREITO À ADJUDICAÇÃO COMPULSÓRIA"
+  },
+  "TJSC-321783696199292273184112421310": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Havia na matrícula uma promessa de venda antiga, sem origem conhecida, que travava o registro. Além de transferir o imóvel, o TJSC mandou cancelar essa anotação.",
+   "trecho": "Recurso conhecido e provido para determinar a averbação da baixa da promessa de compra e venda anterior"
+  },
+  "TJSC-321788523383628906920323415496": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O comprador não incluiu no processo a pessoa que consta como dona no registro. O TJSC disse que o juiz deve dar prazo para corrigir, em vez de encerrar o caso.",
+   "trecho": "A ausência da titular do domínio no polo passivo da ação de adjudicação compulsória constitui vício de legitimidade potencialmente sanável"
+  },
+  "STJ-936966": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O imóvel foi vendido por quem não era o dono. O STJ considerou a venda nula, mesmo que o comprador tenha agido de boa-fé.",
+   "trecho": "A venda realizada a non domino é considerada nula, não produzindo efeitos jurídicos, independentemente da boa-fé do adquirente"
+  },
+  "TJSC-321791553060987266707971921069": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A parte comprada não tinha matrícula própria, então não dava para transferir o imóvel naquele momento. Mas o processo deve continuar para decidir se o vendedor tem de regularizar.",
+   "trecho": "a ausência de matrícula individualizada da fração negociada inviabiliza, neste momento, o acolhimento direto dessa pretensão"
+  },
+  "TJSC-321797549065245429357507587706": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A incorporadora deu o imóvel em garantia ao credor, por alienação fiduciária. O TJSC manteve a decisão de que essa garantia não vale contra quem comprou de boa-fé.",
+   "trecho": "Também deve ser mantido o reconhecimento da ineficácia da alienação fiduciária perante a parte adquirente"
+  },
+  "TJSC-321797544452174086305488845661": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Uma declaração de quitação assinada pela vendedora bastou para provar o pagamento. O recurso que apontava falhas na decisão foi rejeitado.",
+   "trecho": "ÔNUS DO ESPÓLIO DE COMPROVAR A QUITAÇÃO SATISFEITO"
+  },
+  "TJSC-321797544452174086305474966605": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O TJSC anulou a sentença porque quem vendeu o imóvel também precisava participar do processo. O caso volta para a primeira instância.",
+   "trecho": "CASSAÇÃO DA SENTENÇA E RETORNO DOS AUTOS À ORIGEM PARA INTEGRAÇÃO DA LIDE"
+  },
+  "STJ-000915133": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador tinha pago quase tudo. O STJ negou, porque essa ação exige o preço pago por inteiro.",
+   "trecho": "Essa teoria é inaplicável à adjudicação compulsória, diante da exigência de quitação integral do preço"
+  },
+  "STJ-927824": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Imóvel rural com parte do preço ainda em discussão. O STJ negou a transferência: ter pago quase tudo não basta.",
+   "trecho": "A adjudicação compulsória de imóvel exige a quitação integral do preço, sendo inaplicável a teoria do adimplemento substancial"
+  },
+  "STJ-948957": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O imóvel era comercial. O STJ decidiu que a Súmula 308, que protege o comprador contra a hipoteca da construtora, não vale nesse caso.",
+   "trecho": "Inaplicável a Súmula n. 308 do STJ a hipoteca sobre imóvel comercial"
+  },
+  "STJ-1447645": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Compra de sala comercial. O STJ manteve a hipoteca do banco, porque a Súmula 308 não alcança imóvel comercial.",
+   "trecho": "Não se aplica a Súmula n. 308 do STJ à aquisição de imóveis comerciais"
+  },
+  "STJ-000912013": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Por maioria, a Quarta Turma decidiu que a Súmula 308 só vale para hipoteca. Se a construtora usou a alienação fiduciária como garantia, o banco continua protegido.",
+   "trecho": "Não deve ser aplicado, por analogia, o entendimento firmado na Súmula n. 308 do STJ aos casos envolvendo garantia real por alienação fiduciária"
+  },
+  "STJ-958962": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A compradora tinha quitado o imóvel, mas a construtora o deu ao banco em alienação fiduciária. A Quarta Turma manteve a garantia do banco.",
+   "trecho": "A Súmula n. 308 do STJ não se aplica, por analogia, aos casos de alienação fiduciária de imóvel"
+  },
+  "STJ-958405": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A Terceira Turma decidiu que a proteção da Súmula 308 também vale quando a construtora usou a alienação fiduciária para financiar a obra. A garantia não atinge o comprador.",
+   "trecho": "aplica-se por analogia aos casos de alienação fiduciária destinada ao financiamento de empreendimento imobiliário"
+  },
+  "STJ-949295": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador só tinha pago uma parte do preço. A proteção contra a hipoteca da construtora não vale para quem não quitou.",
+   "trecho": "A proteção não se estende ao promitente-comprador inadimplente ou que apenas pagou o sinal"
+  },
+  "TJSC-321788963953754259636470179770": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Só faltava uma parcela, que já não podia mais ser cobrada. A 8ª Câmara entendeu que quase todo o contrato estava cumprido e mandou dar a escritura.",
+   "trecho": "Reconhecida a prescrição da única parcela remanescente e o adimplemento substancial do contrato, é devida a outorga da escritura definitiva"
+  },
+  "TJSC-321777375014194259055316728935": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "As parcelas em atraso já não podiam ser cobradas. Para a 8ª Câmara, nesse caso não é preciso provar o pagamento total. A escritura foi garantida, mas o dano moral foi negado.",
+   "trecho": "sendo dispensável a comprovação de quitação integral quando reconhecida a prescrição das parcelas inadimplidas"
+  },
+  "TJSC-321796381690480139832914245971": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador só provou o pagamento do sinal. O prazo para cobrar o resto acabou, mas a 4ª Câmara disse que isso não transforma a dívida em paga.",
+   "trecho": "não converte a prestação inadimplida em obrigação cumprida nem produz quitação fictícia"
+  },
+  "TJSC-321792166528271461062305916682": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O preço não foi todo pago. A 1ª Câmara disse que o fim do prazo de cobrança não é pagamento e desfez o contrato, com multa.",
+   "trecho": "PRESCRIÇÃO QUE NÃO SE CONFUNDE COM PAGAMENTO"
+  },
+  "TJSC-321777060087214853678264568394": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O vendedor morreu e não havia inventário. O TJSC decidiu que o comprador pode processar os herdeiros mesmo assim, e o caso volta para seguir.",
+   "trecho": "A pretensão adjudicatória não se condiciona à prévia abertura de inventário"
+  },
+  "TJSC-321776879684936840129352591925": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O vendedor morreu. Os herdeiros devem passar a escritura e não podem exigir que o comprador pague antes o imposto de herança.",
+   "trecho": "sendo indevida a exigência de pagamento do ITCMD pelo promitente comprador como condição para a outorga da escritura"
+  },
+  "TJSC-321774100820764407508452271260": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O vendedor morreu antes de dividir o terreno. Sem a parte comprada separada no registro de imóveis, o pedido foi negado.",
+   "trecho": "AUSÊNCIA DE INDIVIDUALIZAÇÃO DO TERRENO PROMETIDO AO DEMANDANTE NO OFÍCIO DE REGISTRO DE IMÓVEIS"
+  },
+  "STJ-928702": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O comprador ficou muito tempo sem poder vender o imóvel já quitado. A indenização por dano moral foi mantida por causa dessas circunstâncias. O STJ não reexaminou as provas.",
+   "trecho": "O Tribunal de origem concluiu pela configuração do dano moral não de forma presumida, mas em razão de circunstâncias concretas"
+  },
+  "TJSC-321796381690480139832903481871": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O contrato não estava registrado. A garantia dada depois a uma cooperativa, por alienação fiduciária, continua valendo: o comprador fica com o imóvel, mas com a dívida presa a ele.",
+   "trecho": "não se aplica por analogia à alienação fiduciária disciplinada pela Lei n. 9.514/1997"
+  },
+  "TJSC-321737649496290630215765296002": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O contrato não foi registrado e o imóvel foi vendido a outra pessoa, de boa-fé. O primeiro comprador não consegue mais a escritura. Resta pedir indenização.",
+   "trecho": "A ausência de registro do contrato no Cartório de Imóveis impede a adjudicação compulsória se o imóvel foi alienado a terceiro de boa-fé"
+  },
+  "STJ-1513720": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O mesmo imóvel foi vendido duas vezes. O STJ disse que o prazo para pedir indenização nesse caso é de três anos e não reexaminou as provas.",
+   "trecho": "incide o prazo prescricional trienal previsto no art. 206, § 3º, V, do Código Civil"
+  },
+  "TJSC-321790787376459199658767059333": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O imóvel ainda não tinha matrícula própria porque a vendedora não fez a parte dela. Para a 4ª Câmara, essa falha não tira o direito do comprador.",
+   "trecho": "não obsta o reconhecimento judicial do direito à adjudicação compulsória"
   }
  },
  "resumo": {
-  "frase": "A adjudicação compulsória exige promessa de compra e venda válida sem arrependimento, quitação integral do preço, recusa ou inércia na outorga da escritura e imóvel com matrícula individualizada e cadeia dominial regular. A Súmula 239 do STJ dispensa o registro prévio do contrato em cartório, mas sem ele o comprador perde a transferência se o bem for registrado em nome de terceiro de boa-fé.",
+  "frase": "Sim. Quem prova que pagou tudo consegue que o juiz transfira o imóvel no lugar do vendedor, mesmo com contrato sem registro em cartório. Nos casos lidos, o pedido caiu quando faltava parte do preço, quando o imóvel não tinha matrícula própria ou quando já tinha passado a outra pessoa.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Registro prévio dispensado, mas com risco perante terceiros",
-    "texto": "Tanto o STJ quanto o TJSC aplicam a Súmula 239 para dispensar o registro prévio do compromisso de compra e venda no cartório quando a disputa fica entre os contratantes ou seus sucessores [STJ-000868498] [STJ-000861709] [TJSC-321797508962191120762923849681]. Porém, sem registro na matrícula, o comprador não consegue adjudicar se o vendedor depois transferir ou der o bem em alienação fiduciária registrada a terceiro de boa-fé [STJ-000860592] [STJ-942756]. Nesse caso, o STJ ressalvou ao primeiro comprador a conversão do pedido em perdas e danos [STJ-000860592]. Por outro lado, ordem de indisponibilidade sobre bens do vendedor decretada após a aquisição não barra a adjudicação [STJ-923680]."
+    "titulo": "O que é preciso provar",
+    "texto": "Se o vendedor não dá a escritura, o comprador pode pedir que o juiz faça a transferência: é a adjudicação compulsória. Ele precisa mostrar o contrato, a prova de que pagou todo o preço [STJ-1489407] e a recusa do vendedor. Uma declaração de quitação assinada pela vendedora bastou [TJSC-321797544452174086305488845661]; em outro caso, valeram o recibo de R$ 32.500,00, a posse longa e a falta de defesa dos réus [TJSC-321781196112377076502071373219]. A recusa não precisa ser por escrito: servem a demora longa e a resistência no processo [TJSC-321797508962191120762923849681]. Mas o pedido foi negado quando a escritura só não saiu por falta de um documento do próprio comprador [TJSC-321785499364998517185388738166]. A ordem do juiz já vale no cartório, sem escritura pública nem certidões negativas da vendedora [TJSC-321771523225388112777685416977]."
    },
    {
-    "titulo": "Quitação integral é indispensável",
-    "texto": "Os tribunais exigem a prova do pagamento total do preço para conceder a escritura judicial [STJ-000875265] [TJSC-321772643292317799325271121794]. O STJ barrou a adjudicação quando a perícia apurou quitação de 57,81% [STJ-942756] e decidiu que parcelas prescritas não equivalem a dívida quitada [STJ-000875265]. No TJSC, a prescrição tampouco supre o pagamento e foi afastada a teoria do adimplemento substancial [TJSC-321765129190762233957229399617]. Já quando há recibo compatível com o saldo, como o de R$ 32.500,00 somado à posse prolongada e à revelia dos réus, ou prova documental não impugnada, o pedido é acolhido [TJSC-321781196112377076502071373219] [TJSC-321772643292317799325271121794]."
+    "titulo": "Quando falta uma parcela",
+    "texto": "Às vezes sobra uma parcela que já não pode ser cobrada, porque o prazo acabou (prescrição). O STJ diz que isso não é pagamento e nega a transferência [STJ-923989] [STJ-000875265] [STJ-940340]. Também não aceita o argumento de que quase tudo foi pago [STJ-000915133]. No TJSC há decisões dos dois lados em 2026: a 8ª Câmara de Direito Civil garantiu a escritura [TJSC-321788963953754259636470179770] [TJSC-321777375014194259055316728935], e a 1ª e a 4ª negaram [TJSC-321792166528271461062305916682] [TJSC-321796381690480139832914245971]."
    },
    {
-    "titulo": "Imóvel precisa de matrícula própria e cadeia regular",
-    "texto": "A ação não serve para regularizar loteamentos, desmembrar áreas ou abrir matrícula nova [STJ-942624] [TJSC-321785518483433191266699717640]. Nos casos lidos, STJ e TJSC extinguiram ou negaram pedidos sobre frações de imóveis sem desmembramento registrado [STJ-942624] [TJSC-321782502489723037939871020148], sobre imóvel apenas com transcrição antiga [TJSC-321784294974892099387015255583], ou sem cadeia dominial contínua [TJSC-321781808275792200926150848453] e na venda feita por empresa que não era dona registral [TJSC-321797544439029631872045489940]. O TJSC também vetou sentença condicional atrelada a desmembramento futuro, permitindo apenas o trâmite prévio de obrigações de fazer para desmembrar [TJSC-321770399563969424009949926510]."
+    "titulo": "Contrato sem registro e prazo para pedir",
+    "texto": "O contrato não precisa estar registrado no cartório de imóveis (Súmula 239 do STJ) [STJ-000868498] [TJSC-321797508962191120762923849681], e não há prazo para pedir a transferência [STJ-950543]. Mas esperar tem risco: alguém pode adquirir o imóvel por usucapião [STJ-950543], ou comprá-lo ou recebê-lo em garantia de boa-fé e registrar primeiro. Nesse segundo caso, resta ao comprador pedir indenização [STJ-000860592] [TJSC-321737649496290630215765296002]. O resultado foi outro quando o novo dono era parente do vendedor e sabia da ação [TJSC-321777036595782158898938563417]. E o bloqueio de bens do vendedor, ordenado depois da compra, não impediu a transferência [STJ-923680]."
    },
    {
-    "titulo": "Recusa do vendedor, efeitos da sentença e indenização",
-    "texto": "No TJSC, a recusa não precisa de notificação extrajudicial prévia e fica caracterizada pela omissão prolongada ou pela resistência no processo [TJSC-321797508962191120762923849681]. Mas o pedido foi negado quando o entrave era documento pessoal do próprio comprador, sem oposição do vendedor [TJSC-321785499364998517185388738166]. Quando deferida, a carta ou mandado de adjudicação substitui a escritura pública e dispensa certidões negativas do vendedor [TJSC-321771523225388112777685416977]. A recusa injustificada e prolongada gerou dano moral [TJSC-321772643292317799325271121794], e o atraso no prazo contratual manteve multa de 10% mesmo com regularização tardia do registro [TJSC-321797528754460349952387774835]."
+    "titulo": "Imóvel sem matrícula ou vendido por quem não é dono",
+    "texto": "A matrícula é o registro individual do imóvel. Quando o lote ainda faz parte de uma área maior, o STJ exige a divisão no cartório antes e nega o pedido [STJ-942624] [STJ-928299] [STJ-1435883]. No TJSC a resposta variou: há pedidos negados [TJSC-321774100820764407508452271260] [TJSC-321785518483433191266699717640], um processo que continua para decidir se o vendedor tem de regularizar o terreno [TJSC-321791553060987266707971921069] e um caso em que a 4ª Câmara de Direito Civil deu razão à compradora, porque a falha era da vendedora [TJSC-321790787376459199658767059333]. O TJSC também negou a transferência de imóvel que só tinha o registro antigo, sem matrícula [TJSC-321784294974892099387015255583]. Se quem vendeu não era o dono, a venda não vale, mesmo com comprador de boa-fé [STJ-936966] [TJSC-321797544439029631872045489940]."
    },
    {
-    "titulo": "Cessão de direitos, contratos sucessivos e herdeiros",
-    "texto": "O TJSC admitiu a adjudicação direta contra a construtora ou o proprietário originário quando o comprador final prova a cadeia regular de cessões e a quitação [TJSC-321682420836844634366953293772] [TJSC-321790693634297998759307037881]. Também deferiu a transferência diretamente contra herdeiros de vendedor falecido que já havia vendido e recebido em vida, sem exigir passagem pelo inventário [TJSC-321765299735927914116665518885] [TJSC-321774615390388604104493773431]. Porém, negou o pedido quando o negócio partiu de cessão de direitos hereditários sobre imóvel ainda indiviso dentro de herança sem partilha [TJSC-321792101312036179757623908320]."
+    "titulo": "Contrato de gaveta ou vendedor que morreu",
+    "texto": "Quem comprou de outro comprador (contrato de gaveta) pode pedir a escritura direto a quem consta como dono, se provar a sequência das vendas e o pagamento [TJSC-321682420836844634366953293772], e sem precisar da concordância do primeiro vendedor com a passagem do contrato [TJSC-321702476119338687137565677292]. Se o vendedor morreu, o pedido pode ser feito contra os herdeiros, mesmo sem inventário aberto [TJSC-321777060087214853678264568394] [TJSC-321765299735927914116665518885]. Eles não podem exigir que o comprador pague antes o imposto de herança [TJSC-321776879684936840129352591925]. Mas o TJSC negou a transferência a quem comprou só direitos de herança, porque o imóvel ainda não tinha sido partilhado entre os herdeiros [TJSC-321792101312036179757623908320]."
+   },
+   {
+    "titulo": "Hipoteca da construtora e indenização",
+    "texto": "Quem quitou imóvel residencial não responde pela hipoteca (garantia) que a construtora deu ao banco, segundo a Súmula 308 do STJ [STJ-955411] [TJSC-321784034508165255861455354776]. Ela não protege quem ainda deve [STJ-949295] nem quem comprou sala comercial [STJ-1447645]. Na alienação fiduciária, em que o imóvel fica em nome do credor até a dívida ser paga, as turmas do STJ divergem: em maio de 2026, a Quarta não aplicou a súmula [STJ-958962] e a Terceira aplicou [STJ-958405]. O TJSC também tem decisões dos dois lados [TJSC-321797549065245429357507587706] [TJSC-321796381690480139832903481871]. A recusa longa e sem motivo gerou dano moral em um caso [TJSC-321772643292317799325271121794], mas o atraso sozinho não basta [STJ-1515224]. A multa de 10% prevista em contrato pelo atraso foi mantida [TJSC-321797528754460349952387774835]."
    }
   ],
   "favor": [
    "STJ-000868498",
-   "STJ-923680",
-   "STJ-954071",
+   "STJ-950543",
+   "STJ-955411",
    "TJSC-321797508962191120762923849681",
-   "TJSC-321682420836844634366953293772",
-   "TJSC-321765299735927914116665518885"
+   "TJSC-321765299735927914116665518885",
+   "TJSC-321682420836844634366953293772"
   ],
   "contra": [
-   "STJ-942624",
-   "STJ-000875265",
-   "STJ-942756",
+   "STJ-940340",
+   "STJ-1435883",
    "STJ-000860592",
-   "TJSC-321785499364998517185388738166",
-   "TJSC-321784294974892099387015255583"
+   "STJ-1489407",
+   "TJSC-321796381690480139832914245971",
+   "TJSC-321785499364998517185388738166"
   ],
   "tribunais": {
-   "STJ": "Aplica a Súmula 239 para dispensar o registro do compromisso entre contratantes [STJ-000868498] e afasta indisponibilidade posterior sobre bens do vendedor [STJ-923680]. Exige quitação integral — negando o pedido com pagamento de 57,81% [STJ-942756] — e matrícula individualizada [STJ-942624]. Se o imóvel sem registro foi dado em garantia registrada a terceiro, barra a adjudicação e converte em perdas e danos [STJ-000860592].",
-   "TJSC": "Segue as mesmas balizas: exige matrícula própria, negando o pedido para frações sem desmembramento ou só com transcrição antiga [TJSC-321784294974892099387015255583], e rejeita prescrição ou adimplemento substancial como quitação [TJSC-321765129190762233957229399617]. Aceita adjudicação direta em cadeias regulares de cessão [TJSC-321682420836844634366953293772] e contra herdeiros sem inventário [TJSC-321765299735927914116665518885], exigindo recusa ou inércia do vendedor [TJSC-321785499364998517185388738166].",
-   "relacao": "igual",
-   "comparacao": "Os dois tribunais aplicam as mesmas regras: dispensam o registro prévio do contrato pela Súmula 239, mas exigem quitação integral, matrícula individualizada e cadeia dominial regular. Nos casos lidos, o TJSC detalhou mais situações práticas de cessão de direitos, herdeiros, recusa e expedição do mandado."
+   "STJ": "Garante a transferência a quem prova que pagou tudo, sem exigir contrato registrado [STJ-000868498] nem prazo para pedir [STJ-950543]. Nega quando há parcela sem pagar, mesmo que ela não possa mais ser cobrada [STJ-940340], e quando o imóvel não tem matrícula própria [STJ-1435883]. Se outra pessoa registrou antes, de boa-fé, resta a indenização [STJ-000860592].",
+   "TJSC": "Também garante a transferência a quem prova a quitação, mesmo sem registro [TJSC-321797508962191120762923849681]. Nos casos incompletos, há decisões dos dois lados. Com parcela que não pode mais ser cobrada, a 8ª Câmara de Direito Civil garantiu a escritura [TJSC-321788963953754259636470179770], e a 4ª negou [TJSC-321796381690480139832914245971]. Sem matrícula própria, a 7ª negou [TJSC-321774100820764407508452271260], e a 4ª concedeu porque a falha era da vendedora [TJSC-321790787376459199658767059333].",
+   "relacao": "parte",
+   "comparacao": "A regra geral é a mesma: contrato e pagamento total, sem exigir registro. A diferença está nos casos incompletos. O STJ nega quando há parcela prescrita sem pagar ou falta a matrícula do lote. No TJSC, há câmaras que já concederam nessas duas situações."
   }
  },
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
    "STJ": {
-    "total": 115,
+    "total": 141,
     "placar": {
-     "nao_conheceu": 24,
-     "negou": 57,
-     "em_parte": 12,
-     "aceitou": 22
+     "nao_conheceu": 28,
+     "aceitou": 30,
+     "negou": 67,
+     "em_parte": 15,
+     "outro": 1
     }
    },
    "TJSC": {
-    "total": 1230,
+    "total": 1483,
     "placar": {
-     "negou": 672,
-     "aceitou": 279,
-     "outro": 82,
-     "em_parte": 163,
-     "nao_conheceu": 20,
-     "nao_identificado": 14
+     "negou": 867,
+     "outro": 104,
+     "aceitou": 263,
+     "em_parte": 211,
+     "nao_identificado": 17,
+     "nao_conheceu": 21
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 99,
+    "total": 129,
     "placar": {
-     "aceitou": 6,
-     "negou": 82,
+     "aceitou": 7,
+     "negou": 111,
+     "outro": 6,
      "em_parte": 3,
-     "nao_conheceu": 2,
-     "outro": 6
+     "nao_conheceu": 2
     }
    },
    "TJSC": {
-    "total": 167,
+    "total": 192,
     "placar": {
-     "negou": 132,
-     "outro": 18,
-     "em_parte": 2,
-     "aceitou": 11,
-     "nao_conheceu": 4
+     "outro": 22,
+     "negou": 148,
+     "em_parte": 3,
+     "aceitou": 14,
+     "nao_conheceu": 5
     }
    }
   },
   "precedentes": {
-   "Súmula 239": "vigente"
+   "Súmula 239": "vigente",
+   "Súmula 308": "vigente"
   }
  }
 }

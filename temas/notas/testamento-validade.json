@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-000847237": {
    "quem": null,
@@ -180,75 +180,163 @@
    "lado": "favor",
    "nota": "Negou o recurso da autora e manteve a doação e o testamento válidos. Eventual erro no registro de filiação da beneficiária não invalida o ato quando a intenção da testadora de favorecê-la é clara, pois não se exige vínculo de parentesco para receber liberalidade.",
    "trecho": "A eventual inexatidão da filiação atribuída à beneficiária não acarreta, por si só, a nulidade da doação ou do testamento."
+  },
+  "TJSC-321673631636359448074466563092": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Dono de imóvel queria pôr na matrícula, por conta própria, cláusulas que impedem vender ou penhorar o bem. O tribunal negou: elas só podem vir em testamento ou doação.",
+   "trecho": "PRETENSÃO DE AVERBAÇÃO NO ASSENTO DE FORMA AUTÔNOMA E DESVINCULADA DE ATO DE LIBERALIDADE QUE NÃO ENCONTRA RESPALDO"
+  },
+  "STJ-937559": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O testamento em cartório foi mantido. O tribunal de origem não viu prova de incapacidade nem falha que comprometesse o ato. O STJ disse que há certa flexibilidade nas formalidades e não reexaminou as provas.",
+   "trecho": "A jurisprudência do STJ admite certa flexibilidade na análise das formalidades do testamento público"
+  },
+  "TJSC-321777913193811559277714919686": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Sobrinho tentou anular o testamento da tia. O tribunal manteve: não havia prova forte de incapacidade, e ser parente da beneficiária não impede alguém de ser testemunha. O valor de R$ 50.000,00 servia só para calcular custas.",
+   "trecho": "A capacidade para testar presume-se, sendo necessária prova robusta em sentido contrário"
+  },
+  "TJSC-321779199065177746163641810154": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O testamento deixava tudo para a companheira, mas havia herdeiros com parte garantida por lei. O tribunal não anulou o testamento: reduziu o efeito à metade de que a pessoa podia dispor.",
+   "trecho": "PRESERVAÇÃO DO TESTAMENTO QUANTO À SUA FORMA E CONTEÚDO, COM RESTRIÇÃO DOS EFEITOS À METADE DISPONÍVEL"
+  },
+  "STJ-940780": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Banco queria penhorar a herança de um devedor, deixada em testamento com cláusula que proíbe a penhora. O STJ manteve a cláusula: sem herdeiros necessários, quem faz o testamento pode criá-la sem dar motivo.",
+   "trecho": "pode ser instituída livremente pelo testador quando não há herdeiros necessários, sendo dispensada a indicação de justa causa"
+  },
+  "STJ-000900120": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Sobrinhos e irmãs pediram a anulação por falta de lucidez da testadora e falha no cartório. O STJ manteve o testamento: a capacidade se presume, indícios não bastam e, na dúvida, vale a última vontade.",
+   "trecho": "em caso de dúvida, deve prevalecer o testamento"
+  },
+  "TJSC-321781282382813554471687602952": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Testamento particular feito por pessoa em estado terminal, com assinaturas digitais colhidas em momentos diferentes e funcionários pressionados a assinar. O tribunal manteve a nulidade, porque a vontade não ficou clara.",
+   "trecho": "coação sobre subscritores configuram vícios que comprometem a autenticidade do ato testamentário"
+  },
+  "STJ-1474613": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O STJ afastou a prescrição. O prazo para anular doação excessiva conta do registro do ato, e não da escritura. O prazo para reduzir testamento não corre com a pessoa viva, porque ela ainda pode mudar de ideia.",
+   "trecho": "o prazo prescricional para ações anulatórias de doação inoficiosa conta-se a partir do registro do ato jurídico que se pretende anular"
+  },
+  "STJ-960190": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O herdeiro conseguiu tirar a penhora sobre a parte dele na herança. A cláusula do testamento que proíbe a penhora já tinha sido validada no inventário e vale também contra credores.",
+   "trecho": "A cláusula testamentária reconhecida pelo juízo competente possui eficácia objetiva e oponível erga omnes, inclusive perante credores do herdeiro"
+  },
+  "TJSC-321691007773144745425086824550": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Credor queria cancelar as cláusulas que travam o imóvel recebido em doação. O tribunal negou: só quem recebeu o bem pode pedir isso, e a justa causa seria exigida no testamento, mas não na doação.",
+   "trecho": "JUSTA CAUSA DISPENSADA NAS HIPÓTESES DE DOAÇÃO"
+  },
+  "TJSC-321775663274568435583631859071": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O testamento em cartório foi mantido. Doença anterior ou perda progressiva da memória não basta: é preciso provar a falta de lucidez na hora do ato. Profissionais de saúde relataram períodos de lucidez.",
+   "trecho": "exige prova robusta da incapacidade no momento exato do ato, não bastando a demonstração de enfermidades prévias"
+  },
+  "TJSC-321780087833528479885897686254": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O tribunal reformou a sentença e manteve o testamento em favor do sobrinho e afilhado. A perícia só falava em possibilidade de falha de memória, e o médico atestou lucidez. A falta de rubrica em folha única não anula o ato.",
+   "trecho": "DECLARAÇÃO DE NULIDADE QUE EXIGE COMPROVAÇÃO CABAL A RESPEITO DA INCAPACIDADE NO MOMENTO DO ATO DE TESTAR"
+  },
+  "STJ-937560": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Testamento de pessoa com diagnóstico de Alzheimer foi mantido, porque o tribunal de origem não viu prova firme de falta de lucidez na hora do ato. O STJ não reexaminou as provas e só retirou uma multa.",
+   "trecho": "não há elementos firmes que indiquem a ausência de discernimento da testadora no momento da lavratura do testamento"
+  },
+  "TJSC-321797610586927683622274531933": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "No processo que só registra e manda cumprir o testamento, não dá para discutir se ele passou do limite. O tribunal disse que o pedido de redução precisa de ação própria e dividiu as custas entre os lados.",
+   "trecho": "devendo a discussão sobre redução de disposições testamentárias ser deduzida em ação própria"
   }
  },
  "resumo": {
-  "frase": "Nos casos lidos, o STJ e o TJSC tendem a preservar o testamento quando há certeza da lucidez e da última vontade do falecido, superando falhas puramente formais. O ato é anulado ou limitado quando falta discernimento comprovado, quando o defeito formal contamina a própria autenticidade da vontade ou quando há violação à legítima ou superveniência de herdeiro necessário desconhecido.",
+  "frase": "O testamento vale mesmo com falhas pequenas de forma, se a vontade da pessoa está clara. Ele é anulado quando se prova que ela não estava lúcida ou quando a falha põe a vontade em dúvida. Se invade a parte que a lei garante a certos herdeiros, em regra é só reduzido.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Falhas formais superáveis vs. vícios que anulam o ato",
-    "texto": "Tanto o STJ quanto o TJSC flexibilizam exigências externas do testamento — inclusive o particular — quando as provas confirmam que o documento expressa a última vontade livre e consciente do testador, como na assinatura em momentos distintos [STJ-000882508], na falta de leitura em voz alta ou simultânea [TJSC-321775778974687903533928512673] [TJSC-321765129190762233957230480733], na imprecisão das testemunhas sobre data ou local [STJ-000858043] ou em questionamentos sobre testemunhas [STJ-000827468]. Porém, o STJ anula o testamento particular quando o defeito é grave a ponto de gerar dúvida sobre o próprio conteúdo e a autoria, como na ausência total de testemunhas sem motivo excepcional nem perícia da assinatura [STJ-000824104]. O TJSC aplicou a mesma lógica flexível para validar revogação particular com duas testemunhas autenticadas e registrada em cartório [TJSC-321717009542897661641509120861]."
+    "titulo": "A lucidez se presume",
+    "texto": "Quem pede a anulação precisa provar que a pessoa não estava lúcida na hora do ato. Na dúvida, vale o testamento [STJ-000900120]. Não bastaram perda progressiva da memória [TJSC-321775663274568435583631859071], diagnóstico inicial de Alzheimer [TJSC-321756734810454493017220788092] nem incapacidade que só veio depois [TJSC-321742302159140662223630544537]. Já o testamento de quem estava sob curatela provisória (alguém nomeado pelo juiz para cuidar dos atos da pessoa) é nulo [STJ-000912136]. Em novembro de 2026, o STJ manteve a anulação de um testamento de cartório porque as provas mostraram falta de discernimento. Ele não reexaminou essas provas [STJ-1527065]."
    },
    {
-    "titulo": "Capacidade mental, doença e curatela provisória",
-    "texto": "A capacidade do testador é presumida na data do ato e a incapacidade posterior não o invalida [TJSC-321742302159140662223630544537]; diagnóstico inicial de Alzheimer ou esquecimentos isolados, sem prova de perda de discernimento, não bastaram no TJSC para anular o testamento [TJSC-321756734810454493017220788092]. Em sentido contrário, o testamento é anulado quando laudos e testemunhos comprovam falta de pleno discernimento à época da lavratura, superando inclusive a fé pública do cartório [STJ-1527065], ou quando o testador já estava sob curatela provisória decretada judicialmente, hipótese em que o STJ dispensou até ação anulatória autônoma [STJ-000912136]. Quando há pedido de prova oral para apurar a lucidez do falecido, o TJSC cassou sentença antecipada por cerceamento de defesa [TJSC-321719919243689738768362118105]."
+    "titulo": "Nem toda falha de forma anula",
+    "texto": "O testamento particular, feito sem cartório, deve ser lido diante de três testemunhas. Mesmo assim, foram aceitas assinaturas em momentos diferentes [STJ-000882508], falta de leitura para todos ao mesmo tempo [TJSC-321775778974687903533928512673] e testemunhas que não lembravam a data [STJ-000858043], porque a vontade estava clara. No de cartório, amizade ou parentesco de testemunha com o beneficiado não bastou para anular [STJ-000827468] [TJSC-321777913193811559277714919686]. Quando a falha põe a vontade em dúvida, o testamento cai: um não tinha nenhuma testemunha [STJ-000824104], e outro foi feito em estado terminal, com testemunhas pressionadas [TJSC-321781282382813554471687602952]."
    },
    {
-    "titulo": "Excesso na parte disponível gera redução, não nulidade",
-    "texto": "Invadir a parte reservada aos herdeiros necessários (a legítima) não anula automaticamente o testamento: a regra aplicada pelos tribunais é reduzir apenas o excesso nos autos do inventário, apurado sobre o valor global do patrimônio e não sobre um bem isolado [TJSC-321780073119972246254198770633] [TJSC-321753982997532009379998991692] [TJSC-321789735143506943927364906281]. O STJ também validou testamento que mencionou todo o patrimônio respeitando a legítima [STJ-000847237] e o que deixou a parte disponível à viúva meeira em comunhão universal [STJ-000906889], mas restringiu cláusula testamentária que tentava prorrogar indefinidamente um condomínio além do limite legal de cinco anos [STJ-000863883]. No TJSC, a concordância prévia da companheira sobrevivente não convalidou eventual invasão da legítima [TJSC-321789735143506943927364906281]."
+    "titulo": "A parte garantida aos herdeiros",
+    "texto": "Quem tem herdeiros necessários, como os filhos, só pode deixar metade dos bens a quem quiser [STJ-000847237]. Se passa disso, o testamento não cai: é reduzido a essa metade [TJSC-321779199065177746163641810154]. A conta é feita sobre todos os bens, não sobre um imóvel só [TJSC-321753982997532009379998991692], e quem alega o excesso precisa provar [TJSC-321780073119972246254198770633]. Para a 10ª Câmara do TJSC, quem vivia em união estável também tem parte garantida, mesmo que antes tenha concordado com o testamento [TJSC-321789735143506943927364906281]. A metade livre pode ir para a viúva [STJ-000906889]."
    },
    {
-    "titulo": "Rompimento integral pelo surgimento de filho ou herdeiro",
-    "texto": "O STJ diferenciou duas situações quando surge herdeiro necessário após o testamento. Se o testador não tinha conhecimento de descendente ao dispor de todo o acervo e depois adota uma filha, ocorre o rompimento integral do testamento, sem possibilidade de simples redução [STJ-1477464]. Mas se o testador já sabia da existência da filha e das ações de investigação de paternidade em curso, mantendo sua disposição até morrer, o testamento não se rompe e permanece válido dentro da parte disponível [STJ-953496]."
+    "titulo": "Filho que aparece depois e revogação",
+    "texto": "Em setembro de 2026, o STJ derrubou por inteiro um testamento que deixava tudo à afilhada, porque depois dele a pessoa adotou uma filha [STJ-1477464]. Mas, se ela já sabia da filha e do processo de paternidade e manteve o testamento, ele vale dentro da metade livre [STJ-953496]. A própria pessoa também pode voltar atrás: o TJSC aceitou, em caráter excepcional, uma revogação particular com duas testemunhas, registrada em cartório [TJSC-321717009542897661641509120861]."
    },
    {
-    "titulo": "Limites do pedido de abertura e registro do testamento",
-    "texto": "No TJSC, o procedimento de jurisdição voluntária para abertura, registro e cumprimento do testamento serve apenas para verificar a regularidade formal do documento [TJSC-321751477919835476775775757970] [TJSC-321765129190762233957230480733]. Discussões sobre ofensa à legítima, meação ou falta de discernimento devem ser levadas a ação contenciosa própria ou ao inventário, sem impedir a confirmação formal do ato [TJSC-321742302159140662223630544537] [TJSC-321751477919835476775775757970]."
+    "titulo": "Cláusulas que travam o bem",
+    "texto": "O testamento pode proibir que o bem seja vendido ou penhorado. Quem não tem herdeiros necessários não precisa dar motivo [STJ-940780], e a proibição vale também contra os credores do herdeiro [STJ-960190]. Mas a vontade tem limite na lei: a cláusula que mantinha ações e cotas em comum entre os herdeiros, renovada sem fim, ficou limitada a cinco anos [STJ-000863883]."
+   },
+   {
+    "titulo": "Onde e quando discutir",
+    "texto": "O processo que abre e registra o testamento só confere a forma do documento [TJSC-321751477919835476775775757970]. O pedido para reduzir o testamento precisa de ação própria [TJSC-321797610586927683622274531933], e a conta do excesso é feita no inventário [TJSC-321789735143506943927364906281]. O prazo para pedir a redução não corre enquanto a pessoa está viva, porque ela ainda pode mudar o testamento [STJ-1474613]. Em 2024, o TJSC anulou uma sentença dada sem ouvir as testemunhas que falariam da lucidez, pedidas a tempo [TJSC-321719919243689738768362118105]."
    }
   ],
   "favor": [
+   "STJ-000900120",
    "STJ-000882508",
-   "STJ-000858043",
-   "STJ-000847237",
    "STJ-953496",
+   "TJSC-321775663274568435583631859071",
    "TJSC-321775778974687903533928512673",
-   "TJSC-321756734810454493017220788092"
+   "TJSC-321780087833528479885897686254"
   ],
   "contra": [
-   "STJ-000824104",
+   "STJ-1527065",
    "STJ-000912136",
    "STJ-1477464",
-   "STJ-1527065",
-   "TJSC-321717009542897661641509120861",
-   "TJSC-321789735143506943927364906281"
+   "STJ-000824104",
+   "TJSC-321781282382813554471687602952",
+   "TJSC-321779199065177746163641810154"
   ],
   "tribunais": {
-   "STJ": "Nos casos lidos, o STJ supera vícios puramente formais quando a vontade do testador está comprovada [STJ-000882508] [STJ-000858043], mas anula o ato quando a falha contamina a própria autenticidade, como na falta total de testemunhas sem prova técnica [STJ-000824104]. Também declara a nulidade em caso de curatela provisória vigente [STJ-000912136] e decreta o rompimento integral diante de herdeiro necessário superveniente desconhecido [STJ-1477464].",
-   "TJSC": "Nos acórdãos lidos, o TJSC segue a flexibilização de formalidades para preservar a última vontade, validando testamentos sem leitura simultânea ou em voz alta quando provada a lucidez [TJSC-321775778974687903533928512673] [TJSC-321765129190762233957230480733]. Mantém a presunção de capacidade diante de doença inicial sem prova de incapacidade [TJSC-321756734810454493017220788092] e encaminha eventual excesso sobre a legítima para redução no inventário [TJSC-321789735143506943927364906281].",
+   "STJ": "Presume que a pessoa estava lúcida e, na dúvida, mantém o testamento [STJ-000900120]. Aceita falha de forma quando a vontade está clara [STJ-000882508] e anula quando a falha põe essa vontade em dúvida [STJ-000824104]. Também anulou o testamento de quem já estava sob curatela provisória [STJ-000912136]. Quando o recurso pede nova análise das provas, não as reexamina e deixa valer o que o tribunal local decidiu [STJ-1505916].",
+   "TJSC": "Também exige prova forte da falta de lucidez na hora do ato [TJSC-321775663274568435583631859071] e aceita falhas de forma quando há prova da vontade [TJSC-321775778974687903533928512673]. Anulou o testamento de pessoa em estado terminal, com testemunhas pressionadas [TJSC-321781282382813554471687602952]. Se o testamento invade a parte garantida aos herdeiros, reduz o excesso em vez de anular tudo [TJSC-321779199065177746163641810154].",
    "relacao": "igual",
-   "comparacao": "Ambos os tribunais preservam a última vontade do testador diante de falhas puramente formais e reduzem eventual excesso sobre a legítima em vez de anular todo o ato. O TJSC adota os precedentes do STJ, que nos casos lidos avançou ainda em hipóteses específicas como curatela provisória e rompimento."
+   "comparacao": "Os dois presumem a lucidez e procuram salvar a última vontade da pessoa. Falha pequena de forma não anula; falha que põe a vontade em dúvida, sim. A queda do testamento inteiro porque surgiu um herdeiro que a pessoa não conhecia só apareceu nos casos lidos do STJ."
   }
  },
  "retrato": {
-  "ate": "2026-12-03",
+  "ate": "2026-12-17",
   "tribunais": {
    "STJ": {
-    "total": 28,
+    "total": 32,
     "placar": {
      "em_parte": 4,
-     "nao_conheceu": 3,
-     "negou": 9,
-     "aceitou": 11,
+     "aceitou": 13,
+     "nao_conheceu": 4,
+     "negou": 10,
      "outro": 1
     }
    },
    "TJSC": {
-    "total": 83,
+    "total": 95,
     "placar": {
-     "em_parte": 6,
-     "aceitou": 14,
-     "negou": 53,
+     "negou": 61,
+     "em_parte": 8,
+     "aceitou": 16,
      "nao_identificado": 3,
      "nao_conheceu": 3,
      "outro": 4
@@ -257,22 +345,22 @@
   },
   "internos": {
    "STJ": {
-    "total": 31,
+    "total": 40,
     "placar": {
-     "negou": 24,
-     "outro": 3,
-     "em_parte": 2,
-     "nao_conheceu": 1,
-     "aceitou": 1
+     "negou": 31,
+     "em_parte": 3,
+     "outro": 4,
+     "aceitou": 1,
+     "nao_conheceu": 1
     }
    },
    "TJSC": {
-    "total": 18,
+    "total": 22,
     "placar": {
-     "negou": 14,
+     "negou": 18,
+     "outro": 1,
      "nao_conheceu": 2,
-     "aceitou": 1,
-     "outro": 1
+     "aceitou": 1
     }
    }
   },
