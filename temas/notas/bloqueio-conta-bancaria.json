@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-000864469": {
    "quem": null,
@@ -13,23 +13,11 @@
    "nota": "O banco recorreu contra condenação por dano moral pelo encerramento unilateral de conta corrente. O tribunal reformou a sentença e afastou a indenização: o banco pode encerrar a conta se avisar previamente o correntista, o que ficou provado.",
    "trecho": "POSSIBILIDADE DE ENCERRAMENTO UNILATERAL DA CONTA, PELO BANCO, DESDE QUE PRECEDIDA DE NOTIFICAÇÃO"
   },
-  "STJ-958105": {
-   "quem": "autor",
-   "lado": "neutro",
-   "nota": "Em ação de contrato bancário sobre transações não reconhecidas, o cliente recorreu contra prorrogação de prazo dada ao banco para excluir negativação. O STJ restabeleceu a multa diária porque o prazo só pode ser ampliado antes de vencer; o caso não trata de bloqueio ou encerramento de conta.",
-   "trecho": "Reconhecida a impossibilidade de dilação de prazo após o encerramento do prazo regular, impõe-se restabelecer a incidência da multa cominatória"
-  },
   "TJSC-321714083128708550074647092445": {
    "quem": "reu",
    "lado": "favor",
    "nota": "O banco recorreu alegando que os descontos para quitar empréstimos eram débitos automáticos válidos. O tribunal negou o recurso porque a instituição reteve toda a remuneração depositada em conta salário, atingindo diretamente verba necessária à subsistência da correntista.",
    "trecho": "CASA BANCÁRIA QUE RETEVE A TOTALIDADE DA REMUNERAÇÃO DEPOSITADA EM CONTA SALÁRIO, O QUE PREJUDICA A SUBSISTÊNCIA DA CORRENTISTA"
-  },
-  "STJ-1487654": {
-   "quem": "autor",
-   "lado": "neutro",
-   "nota": "O cliente recorreu buscando responsabilizar o banco por transações não reconhecidas após furto do celular. O STJ manteve a improcedência por Súmula 7, pois faltou prova de aviso ao banco ou pedido de bloqueio e de extratos; o caso não trata de bloqueio indevido pelo banco.",
-   "trecho": "A conclusão do Tribunal de origem quanto à ausência de comprovação da falha na prestação do serviço bancário decorreu da análise do acervo probatório"
   },
   "TJSC-321716577769352764776348087642": {
    "quem": null,
@@ -37,23 +25,11 @@
    "nota": "As duas partes recorreram em ação por cobrança em duplicidade de débito ligado a conta corrente já encerrada. O recurso do banco não foi conhecido por falta de preparo, e o tribunal negou dano moral ao correntista porque não houve negativação nem prova de prejuízo efetivo.",
    "trecho": "AUSÊNCIA DE INSCRIÇÃO DO CORRENTISTA NOS CADASTROS RESTRITIVOS DE CRÉDITO, APESAR DA COBRANÇA INDEVIDA DE SERVIÇOS JÁ CANCELADOS"
   },
-  "STJ-000856484": {
-   "quem": null,
-   "lado": "neutro",
-   "nota": "O STJ manteve bloqueio judicial em execução sobre ativos em conta bancária, aplicando a regra de que a impenhorabilidade do salário pode ser relativizada quando preservada a dignidade do devedor (Súmulas 7 e 83). Trata-se de ordem judicial em execução, não de ato próprio do banco.",
-   "trecho": "A regra geral da impenhorabilidade de salários, vencimentos, proventos etc. (art. 649, IV, do CPC/73; art. 833, IV, do CPC/2015), pode ser excepcionada quando for preservado percentual"
-  },
   "TJSC-321792695095298160617710124962": {
    "quem": "autor",
    "lado": "contra",
    "nota": "O cliente recorreu pedindo indenização após cair no golpe do boleto falso e ter a conta corrente e o salário bloqueados temporariamente por alerta de Pix suspeito. O tribunal negou: o bloqueio cautelar seguiu regras de segurança do Banco Central e os valores foram liberados integralmente.",
    "trecho": "O bloqueio temporário de conta corrente pelo Banco do Brasil ante a recepção de notificação de transação suspeita via Pix ampara-se nas diretrizes normativas de segurança do Banco Central"
-  },
-  "STJ-1155348": {
-   "quem": null,
-   "lado": "neutro",
-   "nota": "Em processo de recuperação judicial, discutiu-se bloqueio judicial de dinheiro em conta da empresa para garantir indenização por desapropriação, contestado por credor com cessão fiduciária. O STJ não conheceu do recurso por óbices formais e Súmula 7; não é bloqueio feito pelo banco.",
-   "trecho": "A controvérsia na origem decorre de decisão que indeferiu o desbloqueio de numerário existente em conta bancária de titularidade da recuperanda"
   },
   "TJSC-321684425855175152346903848746": {
    "quem": "reu",
@@ -61,23 +37,11 @@
    "nota": "O banco recorreu contra condenação por bloquear todo o salário do cliente por 5 dias após pedido de portabilidade, sem juntar os contratos de empréstimo nem autorização de desconto. O tribunal manteve a ilicitude e o dano moral, reduzindo a indenização para R$ 8.000,00.",
    "trecho": "APELADO QUE TEVE SEU SALÁRIO INTEGRALMENTE BLOQUEADO POR 5 DIAS. LIBERAÇÃO DE PARTE DOS VALORES QUE OCORREU SOMENTE APÓS ENCAMINHAMENTO DE NOTIFICAÇÃO EXTRAJUDICIAL"
   },
-  "STJ-1512834": {
-   "quem": null,
-   "lado": "neutro",
-   "nota": "O investigado recorreu para liberar contas bancárias e aplicações bloqueadas por ordem judicial em inquérito policial. O STJ negou provimento porque rever a licitude da origem dos bens e o interesse da investigação exigiria reexame de provas (Súmula 7); não envolve ato do banco.",
-   "trecho": "No âmbito de inquérito policial, foram determinadas medidas de bloqueio de contas bancárias e aplicações financeiras do agravante"
-  },
   "TJSC-321689881246746321606901848590": {
    "quem": "autor",
    "lado": "favor",
    "nota": "O correntista recorreu contra decisão que negou liminar em ação sobre encerramento unilateral de conta corrente. O tribunal concedeu a tutela de urgência porque o banco não comprovou ter enviado notificação prévia, exigida por norma do Banco Central.",
    "trecho": "ENCERRAMENTO UNILATERAL DE CONTA CORRENTE. AUSÊNCIA DE COMPROVAÇÃO DE ENVIO DA NOTIFICAÇÃO AO DEMANDANTE."
-  },
-  "STJ-000830287": {
-   "quem": null,
-   "lado": "neutro",
-   "nota": "Em execução de multa ambiental, a origem negou o bloqueio judicial de saldo inferior a 40 salários mínimos em conta corrente. O STJ negou o recurso por Súmula 7, citando a impenhorabilidade de até 40 salários mínimos salvo abuso ou fraude; trata-se de penhora judicial, não ato do banco.",
-   "trecho": "é impenhorável a quantia de até quarenta salários-mínimos poupada, ainda que mantida em conta corrente, salvo se demonstrado abuso, má-fé ou fraude"
   },
   "TJSC-321787243411225248157844329827": {
    "quem": "autor",
@@ -85,16 +49,10 @@
    "nota": "O cliente recorreu pedindo dano moral por bloqueio indevido de quantia em sua conta bancária. O tribunal manteve a negativa: o bloqueio atingiu só valores específicos e inexpressivos, a conta continuou sendo movimentada normalmente e não houve prova de prejuízo à subsistência.",
    "trecho": "BLOQUEIO QUE INCIDIU APENAS SOBRE VALORES ESPECÍFICOS. CONTINUIDADE DAS MOVIMENTAÇÕES BANCÁRIAS MESMO APÓS A RESTRIÇÃO. INEXPRESSIVIDADE DO MONTANTE CONSTRITO."
   },
-  "TJSC-321709813042185940689177678355": {
-   "quem": null,
-   "lado": "neutro",
-   "nota": "Em embargos de terceiro contra penhora judicial em conta corrente conjunta de devedor e esposa, o tribunal manteve o desbloqueio da metade pertencente à esposa (a solidariedade vale só perante o banco). Trata-se de bloqueio judicial em execução, não ato do banco.",
-   "trecho": "AFASTAR O BLOQUEIO DE METADE DO VALOR DEPOSITADO EM CONTA-CORRENTE DE TITULARIDADE CONJUNTA DO DEVEDOR E DE SUA ESPOSA/EMBARGANTE"
-  },
   "TJSC-321721324768411404883990955919": {
    "quem": null,
    "lado": "favor",
-   "nota": "As duas partes recorreram contra sentença que condenou o banco por reter quase todo o salário na conta corrente para cobrar parcelas de empréstimo atrasado. O tribunal manteve o abuso de direito e o dano moral, mas permitiu que o banco retenha até 30% da remuneração.",
+   "nota": "As duas partes recorreram. O banco ficou com quase todo o salário para cobrar parcelas de empréstimo atrasado. O TJSC manteve o abuso e o dano moral, sem mudar o valor, e reconheceu que o banco pode reter até 30% da remuneração.",
    "trecho": "ABUSO DE DIREITO DO BANCO, CARACTERIZADO PELA RETENÇÃO DE QUASE A TOTALIDADE DA REMUNERAÇÃO PERCEBIDA PELO CORRENTISTA"
   },
   "TJSC-321775756394566012323006396837": {
@@ -106,7 +64,7 @@
   "TJSC-321783120314878130363782941595": {
    "quem": "reu",
    "lado": "favor",
-   "nota": "O banco recorreu contra condenação por encerrar conta corrente sem motivo e bloquear de imediato o saldo, depois enviado ao sistema do Banco Central. O tribunal manteve o dano moral porque faltou notificação prévia por escrito com antecedência de até 30 dias, privando o cliente do próprio dinheiro.",
+   "nota": "O banco encerrou a conta sem motivo, bloqueou o saldo na hora e depois o mandou ao sistema do Banco Central. O TJSC manteve o dano moral: faltou provar o aviso prévio por escrito, que permitiria ao cliente indicar outra conta para receber o dinheiro.",
    "trecho": "O encerramento de conta de depósitos por iniciativa unilateral da instituição financeira exige notificação prévia, por escrito e com prazo razoável"
   },
   "TJSC-321695157822411884090250002139": {
@@ -114,12 +72,6 @@
    "lado": "favor",
    "nota": "O banco recorreu contra condenação de R$ 8.000,00 por reter todo o salário por dois meses seguidos para cobrar dívida de consignado. O tribunal negou o recurso: mesmo após o cancelamento da Súmula 603 para conta corrente, reter integralmente verba em conta salário gera dano moral presumido.",
    "trecho": "CASA BANCÁRIA QUE RETEVE, POR DOIS MESES CONSECUTIVOS, A TOTALIDADE DA REMUNERAÇÃO DEPOSITADA EM CONTA SALÁRIO PARA FINS DE COBRANÇA DE DÍVIDA"
-  },
-  "TJSC-321769788852602696025866641361": {
-   "quem": "reu",
-   "lado": "neutro",
-   "nota": "Em cumprimento de sentença de ação revisional, o banco recorreu sobre cálculos de R$ 287.879,97 após não apresentar extratos da abertura ao encerramento da conta. O tribunal mandou conferir as contas na contadoria judicial; o caso não trata de bloqueio ou retenção de saldo.",
-   "trecho": "BANCO QUE, REPITA-SE, NÃO APRESENTOU A DOCUMENTAÇÃO QUE LHE COMPETIA. PREMISSAS FÁTICAS APRESENTADAS PELO EXEQUENTE QUE DEVEM SER ADMITIDAS COMO VERDADEIRAS."
   },
   "TJSC-321784828925725528502908200024": {
    "quem": "reu",
@@ -180,93 +132,434 @@
    "lado": "favor",
    "nota": "O banco recorreu contra condenação de R$ 10.000,00 por cobranças e negativação após o cliente pedir ao gerente o encerramento completo da relação bancária. O tribunal manteve o dano moral porque o banco não informou de forma clara que seria preciso cancelar separadamente o cartão de crédito.",
    "trecho": "CONSUMIDOR QUE MANIFESTOU EXPRESSAMENTE AO GERENTE A INTENÇÃO DE ENCERRAR A RELAÇÃO BANCÁRIA PARA EVITAR A CONTINUIDADE DA COBRANÇA DE TAXAS DE MANUTENÇÃO E DO CARTÃO."
+  },
+  "STJ-1477363": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Julgamento que fixou o Tema 1.119, em 03/09/2026. O banco pode encerrar a conta por vontade própria: a regra do Código do Consumidor que proíbe recusar venda a quem quer pagar não vale para esse caso. Continua obrigatório avisar antes e cumprir o contrato e as normas do setor.",
+   "trecho": "validade da resilição unilateral do contrato de conta-corrente, respeitada a prévia notificação e demais obrigações contratuais"
+  },
+  "STJ-942311": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Decisão de novembro de 2025. O STJ anulou o que já tinha decidido no caso e mandou o processo de volta ao tribunal de origem, para esperar o julgamento do Tema 1.119, sobre o encerramento de conta por iniciativa do banco. Não resolveu quem tinha razão.",
+   "trecho": "determina-se o retorno dos autos à Corte de origem, para que lá, aguarde a solução dessa questão"
+  },
+  "STJ-000820215": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Em decisão curta de junho de 2022, a Terceira Turma do STJ considerou lícito o encerramento da conta-corrente feito depois de aviso prévio.",
+   "trecho": "ENCERRAMENTO DE CONTA-CORRENTE APÓS NOTIFICAÇÃO PRÉVIA. LICITUDE"
+  },
+  "STJ-1474648": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco encerrou a conta e bloqueou o saldo. O aviso falhou: só um e-mail, e a carta foi enviada ao endereço da própria agência. O STJ manteve a reativação da conta e o dano moral. A liberdade de contratar não dispensa o banco de seguir o procedimento.",
+   "trecho": "A autonomia privada não dispensa o cumprimento do procedimento normativo específico para encerramento de conta"
+  },
+  "STJ-958782": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente queria parar descontos de empréstimo na conta em que recebia salário com portabilidade. O STJ manteve a derrota: os descontos tinham sido autorizados antes, e o limite do empréstimo consignado não se aplica a eles. Também não reexaminou contrato nem provas.",
+   "trecho": "descontos contratuais autorizados para quitação de mútuos anteriores, realizados antes da transferência por portabilidade"
+  },
+  "STJ-954506": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O banco encerrou a conta por desinteresse comercial. O STJ manteve a decisão de que o ato foi lícito e não houve dano moral, porque o aviso prévio e a devolução do saldo ficaram provados. Não reexaminou as provas.",
+   "trecho": "é legítimo o encerramento unilateral de conta corrente por desinteresse comercial, desde que haja comunicação prévia"
+  },
+  "STJ-1469337": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente pedia dano moral por bloqueio temporário da conta por suspeita de fraude. O STJ não examinou o pedido: mudar a conclusão de que o bloqueio preventivo foi legítimo exigiria rever provas.",
+   "trecho": "Revisar a conclusão sobre a legitimidade do bloqueio preventivo por suspeita de fraude demanda reexame do conjunto fático-probatório"
+  },
+  "STJ-953473": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Para encerrar a conta, basta o banco provar que enviou o aviso ao endereço que está no contrato. Não precisa provar que a carta foi entregue. Foi o que decidiu a Quarta Turma do STJ em março de 2026.",
+   "trecho": "é suficiente a comprovação da remessa da comunicação prévia ao endereço informado no instrumento contratual"
+  },
+  "STJ-959863": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O tribunal paulista proibiu descontos no salário para pagar dívida, mandou desbloquear o dinheiro e fixou dano moral. O recurso do banco não foi examinado no STJ, porque exigiria rever contrato e provas. A condenação ficou mantida.",
+   "trecho": "proibiu descontos sobre o salário para satisfação de dívida, ordenou o desbloqueio e condenou ao pagamento de danos morais"
+  },
+  "STJ-956915": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A condenação do banco por bloquear e encerrar a conta já estava mantida. No STJ só se discutiu como corrigir o valor: Selic até a Lei 14.905/2024; depois dela, IPCA mais a taxa legal de juros.",
+   "trecho": "acórdão que manteve a condenação por bloqueio e encerramento unilateral de conta corrente, apenas reduzindo o valor dos danos"
+  },
+  "STJ-957518": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Cliente superendividada. O STJ manteve o limite de 30% do salário líquido para a soma dos descontos em folha e em conta, e a devolução do que passou disso. Só reduziu a multa diária do banco para R$ 200,00, até R$ 30.000,00. O dano moral já tinha sido negado na sentença.",
+   "trecho": "ao patamar máximo de 30% da remuneração líquida, de modo a preservar o mínimo existencial do consumidor superendividado"
+  },
+  "STJ-942774": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O banco encerrou uma conta parada depois de avisar por e-mail. O tribunal de origem negou dano moral por falta de prova de prejuízo, e o STJ não reexaminou as provas.",
+   "trecho": "por ausência de comprovação de prejuízo concreto, inatividade da conta e suficiência da comunicação via e-mail"
+  },
+  "STJ-927821": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Aqui foi o cliente quem disse ter pedido o encerramento da conta. O STJ manteve a derrota dele: passar ao banco o dever de provar não é automático, e o consumidor precisa provar o mínimo do que alega.",
+   "trecho": "o consumidor tem o ônus de provar minimamente o fato constitutivo do direito"
+  },
+  "STJ-000871745": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Decisão de abril de 2024. O STJ manteve negado um pedido urgente em caso de encerramento de conta. Repetiu que banco e cliente podem encerrar o contrato, desde que avisem antes de forma regular.",
+   "trecho": "consiste em um direito subjetivo exercitável por qualquer das partes contratantes, desde que observada a prévia e regular notificação"
+  },
+  "STJ-000866684": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Conta encerrada de repente, sem aviso, com retenção de R$ 2.100,00. A discussão no STJ era só o valor da indenização por dano moral. O tribunal não mexeu nele, porque teria de rever as provas.",
+   "trecho": "encerramento de sua conta corrente de forma abrupta e sem notificação prévia, e na retenção do valor de R$ 2.100,00"
+  },
+  "TJSC-321676403109171431983748078867": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco avisou de forma irregular, bloqueou a conta no mesmo dia e resgatou de forma indevida os investimentos da cliente. O TJSC manteve a condenação por dano moral e o valor.",
+   "trecho": "APELANTE QUE PROMOVEU O BLOQUEIO INDEVIDO DA CONTA BANCÁRIA NO MESMO DIA E RESGATOU INDEVIDAMENTE OS INVESTIMENTOS DA APELADA"
+  },
+  "TJSC-321745518407897425580882873558": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente reclamava do salário e do vale-alimentação usados para pagar empréstimos. O TJSC negou: o banco mostrou contratos com autorização expressa para o desconto. Só afastou a multa por má-fé aplicada ao cliente.",
+   "trecho": "OS CONTRATOS FIRMADOS ENTRE AS PARTES PREVIAM EXPRESSAMENTE A AUTORIZAÇÃO PARA TAIS DESCONTOS"
+  },
+  "TJSC-321748440190112271907253879291": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa de pagamentos suspendeu a conta por suspeita de fraude. O começo do bloqueio foi lícito, mas virou abuso depois que o cliente mostrou a origem do dinheiro e reclamou em vários canais sem resposta. Dano moral mantido.",
+   "trecho": "LICITUDE INICIAL DO BLOQUEIO DE VALORES QUE SE REVELOU ABUSIVA APÓS A DEMONSTRAÇÃO DA REGULARIDADE DAS QUANTIAS RECEBIDAS"
+  },
+  "TJSC-321764870247815854010390792516": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Conta digital bloqueada sem aviso, com alegação de suspeita de fraude que a empresa não provou. O TJSC manteve o dano moral, o valor e a multa diária. Documentos juntados tarde não foram aceitos.",
+   "trecho": "BLOQUEIO DE ACESSO À CONTA DIGITAL SEM PRÉVIA COMUNICAÇÃO. ALEGAÇÃO DE SUSPEITA DE FRAUDE. AUSÊNCIA DE PROVA DA REFERIDA SUSPEITA"
+  },
+  "TJSC-321771001659628118743111145672": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco encerrou as contas sem avisar antes os consumidores. O TJSC manteve a indenização por dano moral e o valor fixado na sentença.",
+   "trecho": "AUSÊNCIA DE PRÉVIA NOTIFICAÇÃO AOS CONSUMIDORES DANDO CIÊNCIA ACERCA DA INTENÇÃO DA INSTITUIÇÃO FINANCEIRA DE RESCINDIR O CONTRATO"
+  },
+  "TJSC-321771587380584956487047901768": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente apontou falhas na decisão que validou o encerramento da conta por desinteresse comercial. O TJSC manteve tudo: houve aviso prévio regular, e o banco não precisa justificar por que quer encerrar.",
+   "trecho": "o ordenamento não impõe ao fornecedor o dever de apresentar justificativa para o encerramento quando observada a notificação"
+  },
+  "TJSC-321781282483520935481014899621": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Conta em plataforma digital bloqueada por suspeita de fraude. O TJSC negou o pedido: o contrato permitia o bloqueio, e o cliente não provou que enviou os documentos pedidos para confirmar as operações.",
+   "trecho": "A parte autora não comprovou o envio da documentação solicitada para validação das operações impugnadas"
+  },
+  "TJSC-321783097884603085341372793999": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O banco reteve salário antes de vencer a fatura do cartão, sem autorização no contrato. O TJSC manteve a devolução do dinheiro, mas tirou o dano moral: a irregularidade sozinha não basta, e não houve prova de lesão à pessoa.",
+   "trecho": "A retenção indevida de valores em conta-salário antes do vencimento da obrigação, sem respaldo contratual, caracteriza ato ilícito"
+  },
+  "TJSC-321783541047306771217924093304": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram. O TJSC manteve a condenação: o bloqueio preventivo é permitido, mas precisa de sinais concretos. A empresa de pagamento só alegou segurança de forma genérica, não avisou e reteve o dinheiro.",
+   "trecho": "BLOQUEIO PREVENTIVO DE CONTA QUE, EMBORA ADMITIDO, EXIGE LASTRO EM ELEMENTOS CONCRETOS"
+  },
+  "TJSC-321789663039827292740840997081": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Havia autorização no contrato, mas o banco levou o salário inteiro num mês e boa parte no outro. O TJSC considerou abusivo o que passou de 30% e fixou R$ 5.000,00 de dano moral. A ementa fala em devolução simples; o resultado registrado, em dobro.",
+   "trecho": "a autorização contratual não legitima retenção que absorva integralmente, ou em parcela substancial, a remuneração do consumidor"
+  },
+  "TJSC-321792092753728391655138044200": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O bloqueio da conta foi considerado legítimo, mas isso não autoriza ficar com o saldo sem prazo. A empresa tentou evitar a devolução e perdeu: a simples chance de estornos futuros não justifica reter o dinheiro.",
+   "trecho": "LEGITIMIDADE DA CONDUTA DA RÉ QUE NÃO SE CONFUNDE COM AUTORIZAÇÃO PARA RETENÇÃO INDEFINIDA DO NUMERÁRIO"
+  },
+  "TJSC-321689361754686199552447765827": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Conta encerrada pelo banco sem aviso prévio. O TJSC manteve o dano moral e o valor da indenização. O banco só conseguiu mudar o índice de correção.",
+   "trecho": "COMPROVAÇÃO DOS DANOS MORAIS DECORRENTES DO ENCERRAMENTO UNILATERAL DA CONTA-CORRENTE DO AUTOR, SEM PRÉVIA NOTIFICAÇÃO"
+  },
+  "TJSC-321715285149648552110691734970": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente dizia que o banco retinha o salário. O TJSC negou: o empréstimo foi contratado com débito das parcelas em conta, o que o Tema 1.085 do STJ permite quando está combinado de forma expressa.",
+   "trecho": "EMPRÉSTIMO CONTRATADO NA MODALIDADE DE DÉBITO DAS PARCELAS EM CONTA CORRENTE E/OU SALÁRIO"
+  },
+  "TJSC-321732733575707484961652120234": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O bloqueio da conta digital foi indevido e a Justiça mandou desbloquear. Mesmo assim o TJSC manteve negado o dano moral, porque o cliente não provou como o bloqueio o prejudicou.",
+   "trecho": "não há prova nos autos de violação ao direito de personalidade devido ao bloqueio da conta digital do autor"
+  },
+  "TJSC-321738685389860530055162213463": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Vendedor de comércio eletrônico ficou cerca de 8 meses sem o saldo da conta de pagamento. A empresa não provou fraude nem resolveu as reclamações. O TJSC manteve R$ 10.000,00 de dano moral.",
+   "trecho": "CONJUNTO PROBATÓRIO QUE NÃO COMPROVOU FRAUDE OU ANORMALIDADE NA UTILIZAÇÃO DOS SERVIÇOS DE PAGAMENTO"
+  },
+  "TJSC-321756508145637478983238893841": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O banco cancelou a conta sem provar o aviso e ficou com o saldo. O TJSC manteve a devolução do dinheiro, mas afastou o dano moral: não ficou provado que a cliente precisava dele com urgência.",
+   "trecho": "RESCISÃO UNILATERAL IRREGULAR, DADA A FALTA DE PROVA DA PRÉVIA CIENTIFICAÇÃO DA AUTORA. RETENÇÃO INDEVIDA DO SALDO"
+  },
+  "TJSC-321769719834846081749115822411": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Decisão no começo do processo sobre quem deve provar. O TJSC manteve com o banco o dever de mostrar que encerrou a conta de forma regular e avisou o cliente antes. Isso não significa que o cliente já ganhou.",
+   "trecho": "QUE RECAI SOBRE A INSTITUIÇÃO FINANCEIRA (RESOLUÇÃO BACEN Nº 4.753/2019)"
+  },
+  "TJSC-321776201434434020698224286629": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O TJSC já tinha reconhecido dano moral por bloqueio indevido de conta em empresa de pagamento. Nesta decisão só acertou as despesas do processo, que ficaram todas com a empresa.",
+   "trecho": "ACÓRDÃO QUE DEU PARCIAL PROVIMENTO À APELAÇÃO DO AUTOR PARA RECONHECER O DANO MORAL"
+  },
+  "TJSC-321791996194406773975148155263": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Aplicando o Tema 1.119 do STJ, o TJSC afastou o dano moral: o banco avisou antes e a cliente sabia do encerramento e de como receber o saldo.",
+   "trecho": "CIÊNCIA INEQUÍVOCA DA RESILIÇÃO CONTRATUAL E DO PROCEDIMENTO DE DEVOLUÇÃO DO SALDO"
+  },
+  "TJSC-321794595646721337597328292686": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Havia R$ 6.175,00 sob suspeita, mas a empresa bloqueou a conta inteira. O TJSC considerou o bloqueio excessivo e manteve a liberação do resto. Tirou o dano moral de R$ 10.000,00 porque o autor não provou prejuízo concreto.",
+   "trecho": "não indicou irregularidade concreta imputável ao autor que justificasse estender o bloqueio a todo o saldo disponível"
+  },
+  "TJSC-321738175965900459781261681158": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A conta digital tinha sido bloqueada a pedido do próprio cliente, e ele não provou que pediu o desbloqueio. O TJSC afastou a condenação por dano moral.",
+   "trecho": "CONTA DIGITAL BLOQUEADA A PEDIDO DO AUTOR. PEDIDO DE DESBLOQUEIO NÃO COMPROVADO"
+  },
+  "TJSC-321749849325865685305007944460": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente pedia dano moral pelo encerramento da conta sem motivo. O TJSC negou, porque o banco avisou antes e o contrato pode ser encerrado por um lado só.",
+   "trecho": "INSTITUIÇÃO FINANCEIRA QUE COMUNICOU PREVIAMENTE O CORRENTISTA ACERCA DO ENCERRAMENTO DA CONTA"
+  },
+  "TJSC-321793916019417395056398255168": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Conta de vendas suspensa com motivo vago, e a conta de pagamento, que recebia salário, também travada: R$ 113.542,00 parados por 60 dias. O TJSC manteve o dano moral e reduziu o valor de R$ 15.000,00 para R$ 10.000,00.",
+   "trecho": "RESTRIÇÃO ESTENDIDA À CONTA DE PAGAMENTO UTILIZADA PARA PORTABILIDADE SALARIAL"
+  },
+  "TJSC-321797535002718033884752424133": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente pediu, logo no início do processo, a liberação do saldo bloqueado. O TJSC negou por ora: a empresa apontou sinais de fraude com base no contrato, e a questão depende de provas e de ouvir o outro lado.",
+   "trecho": "INSUFICIENTES PARA EVIDENCIAR, DE PLANO, A ILICITUDE DA CONDUTA IMPUTADA À AGRAVADA"
+  },
+  "TJSC-321797282914058292559717160001": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram. Bloquear por suspeita de fraude é legítimo, mas o saldo ficou retido por mais de dois anos sem justificativa. O TJSC manteve R$ 5.000,00 de dano moral e aplicou multa de R$ 500,00 por dia de atraso no desbloqueio.",
+   "trecho": "O bloqueio preventivo de conta de pagamento por suspeita de fraude não autoriza a retenção prolongada de valores sem justificativa concreta"
+  },
+  "TJSC-321795708108308010233638397315": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Caso diferente: a própria cliente pedia o bloqueio de uma conta que dizia ter sido aberta por fraudador. O TJSC suspendeu a cobrança do empréstimo contestado, mas achou excessivo bloquear a conta inteira.",
+   "trecho": "O bloqueio integral de conta bancária exige demonstração de necessidade e adequação"
+  },
+  "TJSC-321778193219032268757093688984": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O bloqueio por suspeita de fraude começou certo, mas continuou depois que o cliente provou a origem do dinheiro. O TJSC viu abuso e reconheceu o dano moral, que a sentença tinha negado.",
+   "trecho": "a manutenção prolongada do bloqueio, sem motivação concreta e após a comprovação da origem lícita dos valores, configura exercício abusivo de direito"
+  },
+  "TJSC-321779822297724002389180546816": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Plataforma de pagamento bloqueou a conta em definitivo e reteve o saldo por 180 dias, com base em análise automática e sem apontar fato concreto. O TJSC reformou a sentença e reconheceu dano moral a um trabalhador autônomo.",
+   "trecho": "ENCERRAMENTO DE CONTA FUNDADO EM ANÁLISE AUTOMATIZADA, SEM INDICAÇÃO DE FATO CONCRETO OU IRREGULARIDADE ESPECÍFICA"
+  },
+  "TJSC-321772729922693599855409607629": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O banco levou o salário inteiro de um mês para quitar dívidas. O TJSC limitou os descontos a 30%, mesmo com autorização no contrato, e mandou devolver o resto de forma simples. Negou o dano moral por falta de prova de abalo.",
+   "trecho": "É ABUSIVA A RETENÇÃO INTEGRAL DE VERBA SALARIAL DEPOSITADA EM CONTA UTILIZADA PARA RECEBIMENTO DE VENCIMENTOS"
+  },
+  "TJSC-321749729954255192155005451495": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O banco descontou o salário inteiro para pagar empréstimo pessoal. O TJSC deu razão a ele, porque a cliente tinha autorizado de forma expressa no contrato. Aplicou o Tema 1.085 do STJ e afastou o limite de 30% e o dano moral.",
+   "trecho": "A CONTRATANTE AUTORIZOU EXPRESSAMENTE A RETENÇÃO DOS VALORES, O QUE TORNA A PRÁTICA DO BANCO RÉU LEGAL"
+  },
+  "TJSC-321795120043144282359907628428": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Pedido urgente. O banco usou o salário inteiro da cliente para pagar empréstimos. O TJSC limitou por ora a soma dos descontos a 30% do salário líquido: o Tema 1.085 não impede o juiz de barrar abuso.",
+   "trecho": "não afasta o controle judicial da abusividade decorrente da retenção integral de verbas alimentares"
+  },
+  "TJSC-321786133010598545949632378600": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Novo julgamento depois que o STJ anulou o primeiro por ir além do pedido. O TJSC manteve o dano moral pela retenção do salário inteiro e pela demora em cumprir a ordem urgente. A devolução ficou simples, não em dobro.",
+   "trecho": "lesão à esfera extrapatrimonial decorrente da retenção integral de verba alimentar e da resistência ao cumprimento da tutela de urgência"
+  },
+  "TJSC-321680196004385026871461062597": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Decisão de março de 2023, anterior ao Tema 1.119. O banco avisou por escrito, mas não disse o motivo. O TJSC mandou reabrir a conta por falta de motivo e negou o dano moral.",
+   "trecho": "IMPERIOSO O RESTABELECIMENTO DA CONTA BANCÁRIA COM OS BENEFÍCIOS E SERVIÇOS EXISTENTES ANTES DA SUA CONCLUSÃO"
+  },
+  "TJSC-321775787095577267664842359168": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Conta de pagamento encerrada de repente, sem aviso eficaz que permitisse ao cliente se organizar. O TJSC manteve a condenação da empresa e aumentou o dano moral. O valor maior aparece no resultado do julgamento.",
+   "trecho": "Não restou demonstrada comunicação prévia eficaz e idônea capaz de permitir ao consumidor mínima reorganização financeira"
+  },
+  "TJSC-321747935524274291394364404963": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A conta foi encerrada e o saldo retido por suspeita de fraude. A cliente apresentou documentos das transações, e o banco não provou irregularidade. O dinheiro só saiu depois do processo. O TJSC reformou a sentença e fixou R$ 5.000,00 de dano moral.",
+   "trecho": "AUTORA QUE APRESENTOU A DOCUMENTAÇÃO COMPROBATÓRIA DA AUTENTICIDADE DAS TRANSAÇÕES"
+  },
+  "TJSC-321741803504921858721341526533": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma decisão individual negava dano moral por entender que o bloqueio durou um dia. O colegiado mudou o resultado: foram nove dias, e o dinheiro servia para o sustento da cliente.",
+   "trecho": "BLOQUEIO INDEVIDO DE VALORES. QUANTIA BLOQUEADA POR NOVE DIAS"
+  },
+  "TJSC-321793377959293218279324513603": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Conta de empresa bloqueada depois que um valor recebido foi contestado, e em seguida encerrada. O saldo foi devolvido. O TJSC afastou o dano moral: empresa precisa provar que sua reputação foi atingida.",
+   "trecho": "O bloqueio temporário de conta, adotado como medida cautelar diante de suspeita de fraude, não configura, por si só, falha na prestação do serviço"
+  },
+  "TJSC-321763118728316324766410798201": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O TJSC reformou a condenação: os documentos mostravam que o banco avisou antes, por escrito, que encerraria a conta. Sem ato ilícito, não há indenização.",
+   "trecho": "A documentação constante dos autos comprova que houve notificação prévia da parte autora quanto ao encerramento da conta"
+  },
+  "TJSC-321793715492676212394788158731": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Depois de pedir a portabilidade, a cliente ficou sem conseguir sacar o benefício assistencial pago pelo INSS. O banco não explicou o motivo. O TJSC manteve R$ 10.000,00 de dano moral.",
+   "trecho": "Compete ao banco demonstrar a existência de causa legítima para bloqueio ou indisponibilidade de valores depositados em conta sob sua gestão"
   }
  },
  "resumo": {
-  "frase": "Nos casos lidos no TJSC, o banco responde e costuma pagar dano moral quando encerra conta sem aviso prévio, bloqueia conta sem provar fraude ou retém integralmente o salário do cliente sem contrato ou em conta-salário. Já bloqueios preventivos justificados por suspeita de fraude, encerramentos com notificação prévia ou bloqueios pontuais sem prejuízo à movimentação afastam a condenação.",
+  "frase": "O banco pode fechar a conta, mas precisa avisar antes. Pode bloquear por suspeita de fraude, com motivo concreto e sem prender o dinheiro por tempo demais. Descontar parcela autorizada é permitido; levar o salário inteiro foi barrado em vários casos. Nem todo erro do banco gera indenização.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Encerramento unilateral exige notificação prévia",
-    "texto": "O banco pode encerrar uma conta por desinteresse comercial, mas precisa avisar o cliente antes por escrito com prazo razoável. Quando o banco provou a comunicação prévia, o TJSC afastou a indenização [TJSC-321756698139330433983410838730]. Sem prova de aviso prévio ou de justa causa, o tribunal concedeu liminar [TJSC-321689881246746321606901848590] e manteve condenações por dano moral pelo bloqueio abrupto do saldo, inclusive em conta de empresa [TJSC-321783120314878130363782941595] [TJSC-321784828925725528502908200024], reduzindo um caso de R$ 15.000,00 para R$ 7.000,00 [TJSC-321729788921616285041948411056]."
+    "titulo": "O banco pode fechar a conta, se avisar antes",
+    "texto": "Em 03/09/2026, o STJ fixou o Tema 1.119: a regra do Código do Consumidor que proíbe recusar venda não impede o banco de encerrar a conta. Ele continua obrigado a avisar antes e a cumprir o contrato [STJ-1477363]. Falta de interesse comercial é motivo aceito [STJ-954506], e o TJSC já disse que nem é preciso justificar [TJSC-321771587380584956487047901768]. Em 2023, antes do Tema, o TJSC tinha mandado reabrir uma conta porque o banco não explicou o motivo [TJSC-321680196004385026871461062597]. Com aviso provado, a indenização foi negada [TJSC-321791996194406773975148155263] [TJSC-321763118728316324766410798201] [TJSC-321756698139330433983410838730]."
    },
    {
-    "titulo": "Retenção integral de salário gera condenação",
-    "texto": "Nos casos lidos no TJSC, reter toda ou quase toda a remuneração em conta-salário para pagar empréstimo, sem apresentar contrato ou após pedido de portabilidade, foi considerado ilícito e gerou dano moral, com valores de R$ 8.000,00 [TJSC-321714083128708550074647092445] [TJSC-321684425855175152346903848746] [TJSC-321695157822411884090250002139] [TJSC-321726766658482516085830080408]. Também houve condenação quando o banco reteve o salário inteiro por empréstimo não contratado [TJSC-321748548653777439559162087946], e o STJ manteve por óbices processuais condenação por retenção de salários de servidores [STJ-000864469]."
+    "titulo": "Sem aviso, ou com aviso malfeito, o banco responde",
+    "texto": "O TJSC manteve dano moral em contas fechadas sem aviso prévio [TJSC-321771001659628118743111145672] [TJSC-321783120314878130363782941595] [TJSC-321689361754686199552447765827]. Quem precisa provar que avisou é o banco [TJSC-321769719834846081749115822411]. Para o STJ, basta provar que mandou a carta ao endereço do contrato, mesmo sem prova de entrega [STJ-953473]. Mas só um e-mail, com a carta enviada ao endereço da própria agência, não serviu: a conta teve de ser reativada, com dano moral [STJ-1474648]. Em conta parada, o aviso por e-mail foi aceito [STJ-942774]."
    },
    {
-    "titulo": "Desconto autorizado em conta-corrente tem regras próprias",
-    "texto": "O TJSC diferenciou a retenção ilícita em conta-salário dos descontos previamente pactuados em conta-corrente [TJSC-321695157822411884090250002139]. Ainda assim, mesmo admitindo descontos acordados (Tema 1.085), o tribunal mandou cessar retenções após o cliente pedir portabilidade e pagamento por boleto [TJSC-321733424685654115542762532878] e, em outro caso de retenção de quase todo o salário em conta-corrente, manteve o dano moral mas permitiu desconto limitado a 30% [TJSC-321721324768411404883990955919]."
+    "titulo": "Bloqueio por suspeita de fraude: pode, com motivo e prazo",
+    "texto": "Bloquear por segurança é permitido, mas exige sinais concretos; falar em segurança de forma genérica não basta [TJSC-321783541047306771217924093304] [TJSC-321764870247815854010390792516]. O bloqueio que começa certo vira abuso se continua depois que o cliente prova a origem do dinheiro [TJSC-321778193219032268757093688984] ou dura mais de dois anos sem justificativa [TJSC-321797282914058292559717160001]. Mesmo com bloqueio legítimo, o saldo não pode ficar preso sem prazo [TJSC-321792092753728391655138044200]. O banco ou a plataforma ganhou quando liberou o dinheiro depois do alerta [TJSC-321792695095298160617710124962] ou quando o cliente não provou que mandou os documentos pedidos [TJSC-321781282483520935481014899621]."
    },
    {
-    "titulo": "Bloqueio preventivo por segurança ou sem prejuízo afasta dano moral",
-    "texto": "O bloqueio cautelar motivado por alerta de fraude em Pix, seguido de liberação dos valores conforme normas do Banco Central, foi considerado exercício regular de direito [TJSC-321792695095298160617710124962], e o TJSC negou liminar de desbloqueio antes de ouvir o banco quando não havia prova de verba alimentar [TJSC-321775756394566012323006396837]. Mesmo em bloqueio indevido de valor pequeno, não houve dano moral quando o cliente seguiu movimentando a conta [TJSC-321787243411225248157844329827] ou não provou impedimento real de acesso [TJSC-321796990496845088113377465744]."
+    "titulo": "Parcela de empréstimo descontada na conta do salário",
+    "texto": "Pelo Tema 1.085 do STJ, o banco pode descontar em conta a parcela de empréstimo comum que o cliente autorizou, mesmo que ali caia o salário. O limite do consignado, que é o empréstimo descontado na folha, não vale para esse caso [STJ-958782] [TJSC-321715285149648552110691734970]. Houve ordem para parar os descontos depois que o cliente pediu portabilidade e boleto [TJSC-321733424685654115542762532878]. Se o cliente pode cancelar sozinho a autorização, o STJ ainda vai decidir (Tema 1490)."
    },
    {
-    "titulo": "Cobranças após pedido de encerramento dependem de falha e negativação",
-    "texto": "Quando o cliente pediu o encerramento completo da conta ao gerente, não foi avisado sobre cancelar o cartão à parte e acabou negativado, o TJSC manteve dano moral de R$ 10.000,00 [TJSC-321796390550605197672173530853]. Por outro lado, afastou a indenização quando não houve negativação apesar da cobrança indevida pós-encerramento [TJSC-321716577769352764776348087642], quando o encerramento nunca foi pedido após o óbito do titular [TJSC-321700166189960139885427245131] ou quando a dívida já existia antes do encerramento [TJSC-321797007069465900088671147630]."
+    "titulo": "Quando o banco leva o salário inteiro",
+    "texto": "Câmaras do TJSC limitaram o desconto a 30%, mesmo com autorização no contrato [TJSC-321789663039827292740840997081] [TJSC-321772729922693599855409607629], e também em ordem urgente [TJSC-321795120043144282359907628428]. Outra câmara aceitou o desconto integral, porque estava no contrato [TJSC-321749729954255192155005451495]. Sem contrato ou autorização provada, a retenção foi considerada ilegal [TJSC-321684425855175152346903848746] [TJSC-321726766658482516085830080408] [TJSC-321783097884603085341372793999]."
+   },
+   {
+    "titulo": "Dano moral: depende do que aconteceu",
+    "texto": "Houve indenização de R$ 10.000,00 por cerca de 8 meses sem o saldo das vendas [TJSC-321738685389860530055162213463] e por benefício assistencial que a cliente não conseguia sacar [TJSC-321793715492676212394788158731]. Foram R$ 8.000,00 por dois meses de salário retido por inteiro [TJSC-321695157822411884090250002139] e R$ 7.000,00 por mais de uma semana sem acesso à conta [TJSC-321729788921616285041948411056]. O pedido foi negado, mesmo com erro do banco, quando faltou prova de prejuízo [TJSC-321732733575707484961652120234] [TJSC-321756508145637478983238893841] [TJSC-321783097884603085341372793999] ou o valor bloqueado era pequeno e a conta continuou em uso [TJSC-321787243411225248157844329827]. Empresa precisa mostrar que sua reputação foi atingida: uma conseguiu [TJSC-321784828925725528502908200024], outra não [TJSC-321793377959293218279324513603]."
+   },
+   {
+    "titulo": "Cobrança depois de fechar a conta e pedido urgente",
+    "texto": "O banco pagou R$ 10.000,00 a quem pediu ao gerente para encerrar tudo, não foi avisado de que o cartão exigia cancelamento à parte e acabou com o nome sujo [TJSC-321796390550605197672173530853]. Cobrança indevida sem nome negativado não gerou dano moral [TJSC-321716577769352764776348087642]. Pedir o encerramento não apaga dívida que já existia [TJSC-321797007069465900088671147630]. O TJSC deu ordem urgente quando o banco não provou o aviso de encerramento [TJSC-321689881246746321606901848590] e a negou quando o bloqueio por suspeita de fraude ainda dependia de provas [TJSC-321797535002718033884752424133] [TJSC-321775756394566012323006396837]."
    }
   ],
   "favor": [
+   "STJ-1474648",
    "TJSC-321783120314878130363782941595",
-   "TJSC-321784828925725528502908200024",
-   "TJSC-321729788921616285041948411056",
-   "TJSC-321695157822411884090250002139",
-   "TJSC-321684425855175152346903848746",
-   "TJSC-321733424685654115542762532878"
+   "TJSC-321797282914058292559717160001",
+   "TJSC-321778193219032268757093688984",
+   "TJSC-321789663039827292740840997081",
+   "TJSC-321784828925725528502908200024"
   ],
   "contra": [
-   "TJSC-321756698139330433983410838730",
+   "STJ-1477363",
+   "STJ-958782",
+   "TJSC-321791996194406773975148155263",
    "TJSC-321792695095298160617710124962",
-   "TJSC-321787243411225248157844329827",
-   "TJSC-321775756394566012323006396837",
-   "TJSC-321716577769352764776348087642",
-   "TJSC-321796990496845088113377465744"
+   "TJSC-321781282483520935481014899621",
+   "TJSC-321749729954255192155005451495"
   ],
   "tribunais": {
-   "STJ": "Nos casos lidos, o STJ quase não examinou o mérito de bloqueio ou encerramento de conta feito pelo banco: manteve por óbices processuais uma condenação por retenção de salários de servidores [STJ-000864469], e os demais julgados trataram de bloqueios judiciais em execuções, recuperação judicial ou inquérito criminal [STJ-000856484] [STJ-000830287] [STJ-1512834], além de furto de celular [STJ-1487654].",
-   "TJSC": "Condena o banco por dano moral quando encerra conta sem aviso prévio por escrito, bloqueia conta sem provar fraude ou retém integralmente o salário sem contrato ou em conta-salário [TJSC-321783120314878130363782941595] [TJSC-321784828925725528502908200024] [TJSC-321695157822411884090250002139]. Afasta a indenização quando houve aviso prévio [TJSC-321756698139330433983410838730], bloqueio cautelar legítimo por alerta de Pix [TJSC-321792695095298160617710124962] ou restrição pequena sem afetar a conta [TJSC-321787243411225248157844329827].",
-   "relacao": null,
-   "comparacao": "Os acórdãos lidos não permitem comparar diretamente os dois tribunais sobre atos próprios do banco: no TJSC há decisões de mérito sobre encerramento sem aviso, bloqueio cautelar e retenção de salário, enquanto no STJ a amostra trouxe sobretudo bloqueios judiciais e recursos barrados por óbices processuais."
+   "STJ": "Admite que o banco feche a conta, desde que avise antes [STJ-1477363] [STJ-954506]. Basta provar o envio da carta ao endereço do contrato [STJ-953473]; aviso irregular levou à reativação da conta e a dano moral [STJ-1474648]. Considera lícito o desconto autorizado na conta do salário [STJ-958782], mas manteve o limite de 30% para uma cliente superendividada [STJ-957518]. No bloqueio por suspeita de fraude, não reexaminou as provas [STJ-1469337].",
+   "TJSC": "Também aceita o encerramento com aviso prévio [TJSC-321791996194406773975148155263] e condena quando ele falta [TJSC-321771001659628118743111145672]. No bloqueio por suspeita de fraude, exige motivo concreto e prazo razoável [TJSC-321783541047306771217924093304] [TJSC-321797282914058292559717160001]. Quando o banco leva o salário inteiro, há decisões que limitam a 30% [TJSC-321789663039827292740840997081] e decisão que aceita o desconto autorizado [TJSC-321749729954255192155005451495].",
+   "relacao": "parte",
+   "comparacao": "Concordam no encerramento: o banco pode fechar a conta, com aviso prévio. No salário, o STJ considera lícito o desconto autorizado, sem o limite do consignado. Câmaras do TJSC limitam a 30% quando o salário inteiro é levado, e uma turma do STJ manteve esse mesmo limite em caso de superendividamento."
   }
  },
  "retrato": {
-  "ate": "2026-12-10",
+  "ate": "2026-12-17",
   "tribunais": {
-   "TJSC": {
-    "total": 189,
+   "STJ": {
+    "total": 11,
     "placar": {
-     "aceitou": 31,
-     "negou": 98,
-     "em_parte": 32,
-     "outro": 23,
-     "nao_identificado": 2,
-     "nao_conheceu": 3
+     "nao_conheceu": 4,
+     "negou": 5,
+     "aceitou": 1,
+     "em_parte": 1
     }
    },
-   "STJ": {
-    "total": 1,
+   "TJSC": {
+    "total": 267,
     "placar": {
-     "em_parte": 1
+     "negou": 146,
+     "em_parte": 55,
+     "aceitou": 31,
+     "outro": 29,
+     "nao_conheceu": 4,
+     "nao_identificado": 2
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 6,
+    "total": 9,
     "placar": {
-     "negou": 6
+     "negou": 8,
+     "aceitou": 1
     }
    },
    "TJSC": {
-    "total": 16,
+    "total": 30,
     "placar": {
-     "negou": 11,
-     "outro": 3,
-     "aceitou": 2
+     "negou": 21,
+     "aceitou": 2,
+     "outro": 6,
+     "em_parte": 1
     }
    }
   },
-  "precedentes": {}
+  "precedentes": {
+   "Tema 1085": "com tese (2022-03-09)",
+   "Tema 1119": "com tese (2026-09-03)",
+   "Tema 1490": "sem tese"
+  }
  }
 }

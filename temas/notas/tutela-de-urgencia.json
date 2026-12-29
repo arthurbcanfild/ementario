@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "TJSC-321716495669961935517630508869": {
    "quem": "reu",
@@ -180,98 +180,377 @@
    "lado": "contra",
    "nota": "Os autores recorreram contra a sentença que negou arresto cautelar de honorários advocatícios e anulou execução inexistente. O tribunal afastou a nulidade da execução nunca aberta, mas manteve a recusa do arresto por falta de prova concreta de ocultação de bens ou insolvência.",
    "trecho": "O arresto cautelar exige demonstração concreta de perigo de dano ou risco ao resultado útil do processo, não bastando a existência de documentos relativos ao crédito quando ausentes indícios de dilapidação patrimonial"
+  },
+  "STJ-000811447": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O STJ manteve a decisão estadual que concluiu faltarem os requisitos da liminar em ação contra cobrança. Contra liminar, em regra, não cabe recurso ao STJ para discutir o mérito da causa (Súmula 735 do STF), e rever os requisitos exigiria reexame de provas (Súmula 7).",
+   "trecho": "conclui pela ausência dos requisitos autorizadores da tutela de urgência"
+  },
+  "STJ-1485962": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A parte contrária recorreu contra a liminar dada em caso de defeitos de construção em imóvel. O STJ manteve: a liminar é decisão provisória, e discutir os requisitos, a irreversibilidade ou a necessidade de perícia exigiria reexame de provas.",
+   "trecho": "bem como a análise de teses relativas à prevenção de juízos, à irreversibilidade da medida e à necessidade de dilação probatória prévia, exigem o revolvimento do contexto fático-probatório"
+  },
+  "STJ-1488669": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pediu a liminar em ação de inventário recorreu e perdeu. O tribunal estadual tinha negado por falta de prova do direito e do perigo e por risco de a medida não poder ser desfeita. O STJ não reexaminou as provas (Súmula 7) e aplicou a Súmula 735 do STF.",
+   "trecho": "a tutela provisória de natureza satisfativa não poderia ser deferida sem demonstração inequívoca da probabilidade do direito e do perigo de dano"
+  },
+  "STJ-956342": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem queria suspender os efeitos de uma patente recorreu contra a revogação da liminar e perdeu. O tribunal de origem não viu direito provável e apontou risco de a medida ser irreversível. O STJ disse que rever isso exigiria reexame de provas.",
+   "trecho": "o Tribunal apreciou probabilidade do direito, perigo de dano e reversibilidade e concluiu pela ausência de fumus boni iuris e pelo óbice do § 3º"
+  },
+  "STJ-000859492": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem perdeu no STJ pediu reconsideração e a suspensão dos efeitos da decisão. O pedido não foi conhecido: não cabe reconsideração contra decisão do colegiado, e não ficou mostrada a probabilidade do direito.",
+   "trecho": "não foi demonstrada a teratologia ou a manifesta ilegalidade da decisão que não conheceu do agravo em recurso especial, não caracterizando probabilidade do direito alegado"
+  },
+  "STJ-1457302": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pediu ao STJ para suspender os efeitos da decisão recorrida perdeu. É preciso mostrar, ao mesmo tempo, a probabilidade do direito e o perigo de dano; a falta de um deles já basta para negar.",
+   "trecho": "A ausência de um dos requisitos é suficiente para o indeferimento do pedido."
+  },
+  "STJ-000875003": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pediu a suspensão de decisão sobre simulação de compra e venda perdeu no STJ. Os documentos que faltavam puderam ser juntados no recurso, mas não ficou mostrada a probabilidade de vitória no recurso especial.",
+   "trecho": "A não demonstração da probabilidade de direito constante das razões de recurso especial inviabiliza a concessão do pedido de efeito suspensivo."
+  },
+  "STJ-000908330": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A parte contrária recorreu e derrubou a liminar que dava efeito suspensivo a um recurso. Suspender os efeitos de decisão por recurso ao STJ é medida excepcional, e não estavam presentes ao mesmo tempo os dois requisitos.",
+   "trecho": "Agravo interno provido para, em nova análise, indeferir o pedido de tutela antecipada antecedente."
+  },
+  "STJ-951883": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A liminar mandou recolher um equipamento médico e deixá-lo com a empresa. O STJ não decidiu se ela vale: mandou o tribunal estadual julgar de novo os embargos, porque não respondeu se a ordem combinava com o pedido final da ação.",
+   "trecho": "o Tribunal de origem não enfrentou questão relevante e potencialmente decisiva ao deslinde da controvérsia, notadamente a congruência da tutela de urgência com o pedido final"
+  },
+  "STJ-1526976": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Em execução de cheque sem fundos de R$ 195.800,00, o tribunal estadual manteve valores bloqueados como garantia (arresto). O STJ negou o recurso de quem sofreu o bloqueio, porque rever a probabilidade do direito e o perigo de dano exigiria reexame de provas.",
+   "trecho": "A Corte de origem deu provimento ao agravo de instrumento para manter o arresto on-line e a permanência dos valores constritos em conta judicial."
+  },
+  "STJ-1501914": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O réu recorreu contra a estabilização de liminar em caso de plano de saúde e ganhou. Para a Terceira Turma, qualquer impugnação à liminar, inclusive a contestação, impede que ela se estabilize, sem precisar de recurso.",
+   "trecho": "qualquer impugnação à decisão concessiva, inclusive a apresentação de contestação, tem o condão de afastar a estabilização prevista no art. 304 do CPC"
+  },
+  "STJ-000881973": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O réu recorreu e ganhou. Ele não tinha recorrido da liminar, mas contestou, e isso impediu a estabilização. Como o autor foi intimado e não completou a petição inicial em quinze dias, o processo foi extinto e a liminar não se manteve.",
+   "trecho": "a conclusão que se impõe é a extinção do processo sem resolução do mérito, e sem a estabilização dos efeitos da tutela"
+  },
+  "STJ-000882187": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A Quarta Turma decidiu que a contestação impede a estabilização da liminar pedida antes da ação completa. Decidiu também que o autor precisa ser intimado de forma específica para completar a petição inicial.",
+   "trecho": "exige intimação específica para o autor a propósito da necessidade de aditar a inicial"
+  },
+  "STJ-902433922": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A Primeira Turma manteve a estabilização da liminar pedida antes da ação completa: para esse colegiado, ela se estabiliza quando a parte contrária não apresenta o recurso próprio.",
+   "trecho": "a tutela antecipada deferida em caráter antecedente se estabilizará quando não for interposto o respectivo recurso"
+  },
+  "STJ-1438941": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ manteve a decisão estadual que viu erro no andamento de liminar pedida antes da ação completa: é preciso intimar o autor para completar a inicial e depois dar ao réu a chance de contestar, sob pena de nulidade.",
+   "trecho": "exige intimação para aditamento da inicial e a subsequente possibilidade de contestação, sob pena de nulidade por decisão surpresa"
+  },
+  "STJ-1519987": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A parte contrária recorreu contra a liminar que impediu o saque de valores depositados em juízo, discutidos em ação de nulidade ligada a herança. O STJ manteve a medida: havia probabilidade do direito e risco ao resultado do processo.",
+   "trecho": "a tutela de urgência foi deferida para suspender o levantamento dos valores na ação de consignção que estejam discutidos na ação declaratória de nulidade"
+  },
+  "STJ-921610": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A parte contrária recorreu contra a liminar que suspendeu os efeitos da decisão discutida em recurso. O STJ manteve, porque estavam presentes a probabilidade do direito e o perigo de dano pela demora.",
+   "trecho": "A tutela provisória de urgência pode ser concedida para conferir efeito suspensivo a agravo em recurso especial quando presente a probabilidade do direito e o perigo de dano irreparável."
+  },
+  "STJ-000893101": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A parte contrária recorreu contra a liminar que suspendeu uma cobrança em fase de cumprimento de sentença. O STJ manteve: havia probabilidade do direito, na discussão sobre responsabilidade solidária, e perigo, com a intimação para pagar.",
+   "trecho": "A tutela de urgência será concedida quando houver elementos que evidenciem a probabilidade do direito e o perigo de dano ou o risco ao resultado útil do processo, como é a hipótese dos autos."
+  },
+  "STJ-000834546": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O STJ manteve a liminar dada a quem queria se candidatar nas eleições de 2022 e estava impedido pela decisão contra a qual recorria. A situação era de emergência: esperar o fim do processo tornaria a vitória inútil.",
+   "trecho": "ficou caracterizada situação emergencial que justifica a concessão de liminar"
+  },
+  "STJ-000830438": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem teve imóveis bloqueados (arresto) recorreu e perdeu. O pedido se apoiava em condenação estrangeira definitiva, com tradução oficial, e havia indícios de que o devedor esvaziava o patrimônio por meio de empresas para não pagar.",
+   "trecho": "há indícios no sentido de que a parte requerida procura evitar o pagamento de suas obrigações se fazendo insolvente através do esvaziamento de patrimônio pessoal por meio de pessoas jurídicas"
+  },
+  "STJ-1500250": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A parte contrária recorreu contra a liminar que mandou desbloquear dinheiro de uma empresa cobrada por dívida de outra. O STJ manteve: a tese era plausível e o risco de deixar bloqueada verba pública vinculada era maior e mais imediato.",
+   "trecho": "As alegações de irreversibilidade da medida e de periculum in mora inverso não prevalecem diante da ponderação dos interesses"
+  },
+  "TJSC-321796329191105254147701621849": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem queria desfazer de imediato um contrato de permuta de imóvel perdeu. Pagar encargos e não poder usar o imóvel de outra forma não mostra dano atual, e liberar o bem para venda poderia ser impossível de desfazer depois.",
+   "trecho": "A alegação de possível transferência a terceiros de direitos relacionados ao empreendimento não evidencia perigo de dano quando desacompanhada da demonstração de ato concreto"
+  },
+  "TJSC-321677193574552052306643496706": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem não era parte na execução, mas teve o bem atingido (embargos de terceiro), recorreu e conseguiu a liminar, porque os requisitos legais estavam preenchidos.",
+   "trecho": "TUTELA DE URGÊNCIA. CABIMENTO. REQUISITOS DO ART. 300 C/C ART 674 DO CPC SATISFEITOS. DECISÃO A QUO QUE SE IMPÕE REFORMADA."
+  },
+  "TJSC-321761068791190394132320078876": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pediu a liminar em ação de revisão de contrato perdeu. Os juros não passavam de uma vez e meia a média de mercado, o que afastou a abusividade, e não havia perigo de dano.",
+   "trecho": "TAXA DE JUROS PACTUADA QUE NÃO EXCEDE EM UMA VEZ E MEIA AQUELA PRATICADA PELA MÉDIA DO MERCADO NO PERÍODO DA CONTRATAÇÃO."
+  },
+  "TJSC-321790093024280095276093892290": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A pessoa queria suspender descontos em folha de cartão consignado e perdeu. Sem o contrato no processo, não dava para conferir as cláusulas nem os encargos, e só dizer que há abuso não mostra a probabilidade do direito.",
+   "trecho": "A ausência do instrumento contratual impede, em cognição sumária, o reconhecimento da probabilidade do direito em ação revisional de contrato de cartão de crédito consignado."
+  },
+  "TJSC-321769539694865482780706663392": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A parte contrária recorreu contra a liminar dada em caso de juros capitalizados por dia e perdeu. O contrato não informava a taxa diária, e isso bastou para reconhecer a probabilidade do direito; o exame definitivo fica para o fim do processo.",
+   "trecho": "INCONTROVERSA FALTA E INDICAÇÃO EXPRESSA DA TAXA DE CAPITALIZAÇÃO DIÁRIA NO CONTRATO."
+  },
+  "TJSC-321797541630673598349128544359": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A pessoa alegou fraude bancária e pediu o fim dos descontos no salário, mas perdeu. Os comprovantes de pagamento e de pix estavam no nome dela, e a falha do banco dependia de mais provas.",
+   "trecho": "A alegação de dano irreparável não se mostra comprovada, pois os comprovantes de pagamento e transferências via pix estão em nome da agravante."
+  },
+  "TJSC-321781182488131702280526496313": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pediu a liminar em ação de revisão de contrato perdeu: os juros não passavam de forma relevante da média de mercado e, sem abusividade, também não havia perigo de dano.",
+   "trecho": "PERIGO DE DANO QUE IGUALMENTE NÃO SE ENCONTRA CARACTERIZADO ANTE A AUSÊNCIA DE ABUSIVIDADES."
+  },
+  "TJSC-321760638469234773076547294114": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A pessoa contestava o preço de uma limpeza de fossa e queria barrar o protesto, mas perdeu. Os orçamentos apresentados eram genéricos e ela não reclamou durante o serviço.",
+   "trecho": "os orçamentos apresentados pela parte agravante não foram acompanhados de elementos técnicos que permitissem comparação precisa com o serviço efetivamente prestado"
+  },
+  "TJSC-321773852685032328151948194795": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pediu a liminar em ação de revisão de contrato perdeu: os juros cobrados eram menores que a média de mercado divulgada pelo Banco Central.",
+   "trecho": "JUROS PACTUADOS INFERIORES À TAXA MÉDIA DE MERCADO DIVULGADA PELO BACEN. AUSÊNCIA DE ABUSIVIDADES."
+  },
+  "TJSC-321756741872166880927817707653": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A autora disse não ter contratado dois empréstimos consignados e conseguiu a liminar para parar os descontos no benefício, com multa de R$ 1.000,00 por descumprimento. A suspeita de fraude pede cautela e os descontos ameaçavam o sustento dela.",
+   "trecho": "DESCONTOS REALIZADOS EM BENEFÍCIO PREVIDENCIÁRIO. RISCO DE COMPROMETIMENTO DO SUSTENTO DA RECORRENTE."
+  },
+  "TJSC-321783694506892531863935767398": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu e derrubou a liminar que suspendia cobranças por suposta fraude. A petição inicial era genérica: não dizia quais operações eram contestadas nem o que o banco teria feito de errado.",
+   "trecho": "ALEGAÇÕES GENÉRICAS DE FRAUDE, DESACOMPANHADAS DE INDICAÇÃO ESPECÍFICA DA CONDUTA DA INSTITUIÇÃO FINANCEIRA, NÃO AUTORIZAM A CONCESSÃO DA TUTELA."
+  },
+  "TJSC-321788486822066453816459301648": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O produtor rural recorreu e conseguiu a liminar para prorrogar a dívida, porque cumpriu os requisitos do Manual de Crédito Rural do Banco Central.",
+   "trecho": "ALONGAMENTO DE DÍVIDA. CUMPRIMENTO DOS REQUISITOS EXIGIDOS PELO MANUAL DE CRÉDITO RURAL DO BANCO CENTRAL DO BRASIL. TUTELA DEFERIDA."
+  },
+  "TJSC-321756698139330433983433738589": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O réu recorreu contra a liminar que parou descontos no benefício do autor, e ela foi mantida: havia possível fraude no contrato e risco ao sustento. Só a multa mudou, para R$ 1.000,00 por ato, até R$ 15.000,00.",
+   "trecho": "POSSÍVEL FRAUDE NA CELEBRAÇÃO DO CONTRATO QUE RECOMENDA PRUDÊNCIA. PROBABILIDADE DO DIREITO DEMONSTRADA."
+  },
+  "TJSC-321797535002718033884714495510": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu e derrubou a liminar que suspendia a cobrança de uma cédula rural. O produtor só pediu a prorrogação depois do vencimento e da execução, e não mostrou que esse tipo de título dá direito a prorrogar.",
+   "trecho": "REQUERIMENTOS ADMINISTRATIVOS FORMULADOS APÓS O VENCIMENTO DA OBRIGAÇÃO E O AJUIZAMENTO DA EXECUÇÃO."
+  },
+  "TJSC-321797518431077732812836575760": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa recorreu e derrubou a liminar que a obrigava a pagar aluguel por atraso na entrega do imóvel. O direito era plausível, mas faltou mostrar urgência: não havia prova da situação financeira ou de moradia do comprador.",
+   "trecho": "A possibilidade de posterior ressarcimento dos valores antecipados não supre a ausência de demonstração da urgência."
+  },
+  "TJSC-321739888439679391090544762352": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A sentença tinha encerrado o processo porque ninguém recorreu da liminar pedida antes da ação completa. O tribunal anulou: a contestação do réu impede a estabilização, e o processo deve continuar.",
+   "trecho": "o STJ admite a contestação como meio processual hábil a obstar a estabilização"
+  },
+  "TJSC-321783097884603085341372292600": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O autor foi intimado para completar a petição inicial da liminar antecedente e não completou; em vez disso, abriu outra ação. O tribunal manteve a extinção: a ação separada não substitui o aditamento.",
+   "trecho": "O ajuizamento de ação autônoma por dependência não supre o aditamento da petição inicial exigido no procedimento de tutela de urgência antecedente."
+  },
+  "TJSC-321715275494538808159684021440": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O réu recorreu contra a estabilização da liminar e perdeu. A contestação evitaria a estabilização, mas a petição que ele apresentou não pedia a revogação da liminar.",
+   "trecho": "A PARTE APELANTE DEIXOU DE POSTULAR ESPECIFICAMENTE SOBRE A REVOGAÇÃO DA LIMINAR CONCEDIDA"
+  },
+  "TJSC-321756638601436342246940652535": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O réu não recorreu da liminar, mas contestou pedindo que ela fosse revogada. O tribunal lhe deu razão e afastou a estabilização, porque ficou claro que ele não aceitava a medida.",
+   "trecho": "OFERECEU CONTESTAÇÃO, POSTULANDO A REVOGAÇÃO DA MEDIDA LIMINAR. INCONFORMISMO MANIFESTO DO APELANTE."
+  },
+  "TJSC-321797205088689214911614101303": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A instituição de ensino recorreu contra a ordem de recolocar a aluna no estágio obrigatório e perdeu. O estágio estava contratado e pago, a turma já tinha começado e o prejuízo da escola, se houver, é só em dinheiro.",
+   "trecho": "Não há irreversibilidade da medida, pois o estágio corresponde a serviço contratado e remunerado, e eventual prejuízo da instituição de ensino tem natureza patrimonial"
+  },
+  "TJSC-321728559175741532375599279738": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A ré recorreu contra a ordem de pagar a cirurgia da vítima de acidente de trânsito e perdeu. Havia indício seguro de culpa e receita médica apontando piora. Se a vítima perder a ação, terá de arcar com o custo.",
+   "trecho": "A reversibilidade está presente, pois, se improcedente a demanda, o agravado deverá arcar com os custos da tutela."
+  },
+  "TJSC-321787251305487685177242061665": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A ré recorreu contra a ordem de tirar o nome do consumidor do cadastro de devedores e perdeu. Ele nega ter contratado e não dá para exigir prova de que algo não aconteceu; a restrição limita o crédito e pode ser refeita depois.",
+   "trecho": "pela impossibilidade de exigir da parte autora prova de fato negativo"
+  },
+  "TJSC-321754427109234928055340785206": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa em recuperação judicial recorreu e conseguiu a devolução de cilindro emprestado. Havia contrato assinado prevendo a devolução, e a retenção trazia prejuízo. Se a ordem causar dano à outra parte, ela pode cobrar depois.",
+   "trecho": "há contrato assinado que obriga a devolução do cilindro em caso de rescisão"
+  },
+  "TJSC-321747233906727190410772522561": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem pede a anulação da venda de um imóvel recorreu e conseguiu impedir obras no local, com multa de R$ 2.000,00 por dia. Os documentos apoiavam a tese de nulidade, e construir no terreno poderia prejudicar o direito dele.",
+   "trecho": "A probabilidade do direito do demandante está evidenciada pela documentação apresentada, e o perigo na demora se configura pela possibilidade de construção no imóvel"
   }
  },
  "resumo": {
-  "frase": "O juiz só concede liminar quando ficam provados ao mesmo tempo a probabilidade do direito, o perigo real de dano e a possibilidade de reverter a medida ao final. Na tutela antecedente, o TJSC afasta a estabilização se a parte contrária contestar ou impugnar a medida, mesmo sem entrar com agravo.",
+  "frase": "O juiz dá a liminar quando os documentos já mostram que a pessoa provavelmente tem razão e que esperar o fim do processo causaria um dano concreto. Se faltar uma dessas duas coisas, o pedido é negado. Também pesa se a ordem pode ser desfeita depois.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Requisitos cumulativos e risco concreto",
-    "texto": "Os tribunais exigem a presença conjunta da probabilidade do direito e do perigo de dano real, não bastando suposições ou a simples existência de um título [STJ-000831785] [STJ-000854165]. O impacto financeiro ou o risco de perder um bem penhorado não autorizam a liminar quando falta prova inicial do direito [TJSC-321797351119924560003602295251] [TJSC-321797611979333978977869984538]. Da mesma forma, ter documentos do crédito não libera arresto cautelar sem prova concreta de dilapidação de bens ou insolvência [TJSC-321797526790468910671775524936], e esperar anos para agir enfraquece a urgência [STJ-000914645]."
+    "titulo": "O que é preciso mostrar",
+    "texto": "A lei pede duas coisas ao mesmo tempo (art. 300 do CPC): sinais de que o direito existe e perigo de dano. A falta de uma já basta para negar [STJ-1457302] [TJSC-321797351119924560003602295251]. O risco precisa ser real e concreto: boatos sobre venda de imóveis não serviram [STJ-000831785]. Demorar para agir também enfraquece a urgência, como em um pedido feito mais de 17 anos depois da sentença [STJ-000914645]."
    },
    {
-    "titulo": "Quando a liminar é concedida ou mantida",
-    "texto": "Nos casos lidos do TJSC, a tutela foi dada ou mantida quando havia documentos claros ou indícios fortes de irregularidade, somados a risco imediato ao consumidor ou à empresa. Isso ocorreu em suspeita de fraude bancária com risco de negativação [TJSC-321795345173389925475942222130], bloqueio de recebíveis após serviço comprovadamente entregue [TJSC-321793292583510679982147252835], prorrogação de crédito rural com requisitos cumpridos [TJSC-321775566949181402523816477143] e depósito judicial de parcelas incontroversas diante de indício de capitalização irregular [TJSC-321797630292295406863953195366]."
+    "titulo": "Quando a liminar é dada",
+    "texto": "Nos casos lidos, ela foi dada ou mantida quando havia documentos ou indícios fortes e um prejuízo próximo. Serviu para parar descontos em benefício por suspeita de fraude [TJSC-321756741872166880927817707653] [TJSC-321756698139330433983433738589], tirar o nome do cadastro de devedores [TJSC-321787251305487685177242061665], pagar a cirurgia da vítima de um acidente [TJSC-321728559175741532375599279738] e recolocar uma aluna no estágio obrigatório [TJSC-321797205088689214911614101303]. Também permitiu depositar em juízo só a parte da parcela que o devedor reconhecia [TJSC-321797630292295406863953195366] e prorrogar dívida rural de quem cumpriu os requisitos [TJSC-321775566949181402523816477143]."
    },
    {
-    "titulo": "Necessidade de provas e risco de irreversibilidade",
-    "texto": "Quando o caso depende de perícia técnica ou produção de provas, o TJSC nega ou revoga a liminar [TJSC-321793292583510679982147783391] [TJSC-321759343965139044470607186464]. Medidas satisfativas que podem ser difíceis de desfazer depois — como ordenar reparo definitivo em fachada sem perícia — esbarram na proibição de irreversibilidade do art. 300, § 3º, do CPC [TJSC-321797273744024459797783162685]. Por outro lado, o TJSC aceitou impor veículo reserva quando houve depósito mensal e o prejuízo podia ser calculado e ressarcido depois [TJSC-321773749766551875024200030671]."
+    "titulo": "Quando é negada ou derrubada",
+    "texto": "O motivo mais claro é a falta de prova já no começo: ação sem o contrato discutido [TJSC-321790093024280095276093892290], extratos de outro banco [TJSC-321793292583510679982147783391] ou queixa genérica de fraude, sem dizer quais operações [TJSC-321783694506892531863935767398]. Em revisão de juros, o TJSC negou a liminar quando a taxa não passava de uma vez e meia a média de mercado [TJSC-321761068791190394132320078876]. Mesmo com direito plausível, o pedido cai se não houver urgência: foi assim com o aluguel por atraso na entrega de um imóvel [TJSC-321797518431077732812836575760]. Para bloquear bens antes da cobrança, é preciso mostrar sinais de que o devedor esconde ou gasta o patrimônio, ou está sem condições de pagar [TJSC-321797526790468910671775524936]; com indícios disso, o STJ manteve o bloqueio [STJ-000830438]."
    },
    {
-    "titulo": "Estabilização da tutela antecedente (art. 304)",
-    "texto": "Nos acórdãos lidos do TJSC, a contestação ou a impugnação pedindo a revogação da liminar impedem a estabilização, mesmo sem agravo de instrumento [TJSC-321726770818611034165226556463] [TJSC-321716495669961935517630508869]. Também foi anulada a estabilização quando o réu não chegou a ser citado, mas apenas intimado da liminar [TJSC-321719331793665819817009859614]. Se o autor deixa passar o prazo para aditar a inicial quando necessário, o processo pode ser extinto sem estabilizar a tutela [STJ-957697]."
+    "titulo": "A ordem precisa poder ser desfeita",
+    "texto": "O TJSC derrubou a ordem de reparo definitivo em uma fachada, porque a causa do defeito dependia de perícia e a obra seria difícil de desfazer [TJSC-321797273744024459797783162685]. Também negou liberar para venda um imóvel de contrato ainda em discussão [TJSC-321796329191105254147701621849]. Quando o prejuízo pode ser pago depois em dinheiro, esse obstáculo foi afastado [TJSC-321797205088689214911614101303] [TJSC-321773749766551875024200030671]. Atenção: quem ganha a liminar e perde a ação pode ter de pagar o prejuízo que ela causou (art. 302 do CPC) [TJSC-321728559175741532375599279738] [TJSC-321787251305487685177242061665]."
    },
    {
-    "titulo": "Revisão difícil no STJ",
-    "texto": "Nos casos lidos que vieram de tribunais estaduais, o STJ barrou a revisão das liminares. O tribunal aplica a Súmula 735 do STF quando o recurso tenta discutir o mérito da ação na fase liminar [STJ-1480217] e a Súmula 7 do STJ quando alterar a decisão sobre os requisitos do art. 300 ou sobre o aditamento da inicial exige reexaminar fatos e provas [STJ-000877739] [STJ-1424031] [STJ-1488278]."
+    "titulo": "Liminar pedida antes da ação completa",
+    "texto": "Em caso urgente, dá para pedir primeiro só a liminar (tutela antecedente). Depois de intimado, o autor precisa completar a petição, ou o processo é extinto [STJ-000882187] [TJSC-321783097884603085341372292600]. Se a outra parte não reagir, a liminar se estabiliza, isto é, continua valendo sem o processo seguir. Quando o réu nem foi citado, só avisado da liminar, a estabilização foi anulada [TJSC-321719331793665819817009859614]."
+   },
+   {
+    "titulo": "Contestar impede que a liminar se estabilize?",
+    "texto": "Em outubro de 2026, a Terceira Turma do STJ decidiu que sim, sem precisar de recurso [STJ-1501914], como a Quarta Turma em 2024 [STJ-000881973]. A Primeira Turma, em maio de 2024, exigiu o recurso próprio [STJ-902433922]. O TJSC aceita a contestação [TJSC-321739888439679391090544762352], mas manteve a estabilização quando o réu não pediu a revogação da liminar [TJSC-321715275494538808159684021440]."
+   },
+   {
+    "titulo": "Recurso ao STJ contra liminar",
+    "texto": "Em regra, não cabe recurso ao STJ para discutir, na fase da liminar, quem tem razão na causa (Súmula 735 do STF) [STJ-1480217] [STJ-956342]. O STJ também não reexamina as provas sobre a probabilidade do direito e o perigo de dano (Súmula 7), tanto quando a liminar foi dada [STJ-1485962] como quando foi negada [STJ-1488669]."
    }
   ],
   "favor": [
+   "TJSC-321756741872166880927817707653",
+   "TJSC-321728559175741532375599279738",
+   "TJSC-321787251305487685177242061665",
+   "TJSC-321797205088689214911614101303",
    "TJSC-321795345173389925475942222130",
-   "TJSC-321773749766551875024200030671",
-   "TJSC-321775566949181402523816477143",
-   "TJSC-321793292583510679982147252835",
-   "TJSC-321797630292295406863953195366",
-   "STJ-1480217"
+   "STJ-000830438"
   ],
   "contra": [
-   "TJSC-321797273744024459797783162685",
-   "TJSC-321797351119924560003602295251",
-   "TJSC-321759343965139044470607186464",
-   "TJSC-321797526790468910671775524936",
    "STJ-000831785",
-   "STJ-000914645"
+   "STJ-000914645",
+   "TJSC-321790093024280095276093892290",
+   "TJSC-321783694506892531863935767398",
+   "TJSC-321797518431077732812836575760",
+   "TJSC-321797273744024459797783162685"
   ],
   "tribunais": {
-   "STJ": "Nos pedidos feitos direto no tribunal, exige prova real de probabilidade do direito e perigo de dano, negando liminar baseada em boatos, sem documentos completos ou após anos de demora [STJ-000831785] [STJ-000912851] [STJ-000914645]. Nos recursos vindos de tribunais estaduais, barra a revisão do mérito pela Súmula 735 do STF e não reexamina provas sobre os requisitos da tutela pela Súmula 7 do STJ [STJ-1480217] [STJ-000877739].",
-   "TJSC": "Exige prova conjunta de probabilidade do direito, urgência concreta e reversibilidade, negando ou revogando liminares quando falta abusividade clara ou é preciso fazer perícia e instrução [TJSC-321797273744024459797783162685] [TJSC-321797351119924560003602295251]. Concede ou mantém a medida quando há prova documental ou fortes indícios de fraude com risco imediato [TJSC-321795345173389925475942222130] [TJSC-321793292583510679982147252835]. Na tutela antecedente, admite que a contestação impede a estabilização [TJSC-321726770818611034165226556463].",
+   "STJ": "Exige probabilidade do direito e perigo de dano ao mesmo tempo; a falta de um basta para negar [STJ-1457302]. Nos pedidos feitos ao próprio tribunal, negou os apoiados em suposições [STJ-000831785] e manteve os que tinham indícios concretos, como o esvaziamento do patrimônio do devedor [STJ-000830438]. Contra liminar dada ou negada nos estados, não reexamina provas [STJ-1485962] [STJ-1488669].",
+   "TJSC": "Exige os mesmos requisitos e olha os documentos do caso. Manteve ou deu a liminar em suspeita de fraude com desconto em benefício [TJSC-321756741872166880927817707653] ou nome negativado [TJSC-321787251305487685177242061665]. Negou ou derrubou quando faltava documento básico [TJSC-321790093024280095276093892290], quando era preciso perícia [TJSC-321797273744024459797783162685] ou quando não havia urgência [TJSC-321797518431077732812836575760].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais exigem prova concreta dos requisitos do art. 300 do CPC e recusam liminares apoiadas em suposições ou sem urgência demonstrada. A diferença prática está no papel de cada corte: o TJSC analisa fatos e provas diretamente nos agravos, enquanto o STJ costuma barrar a revisão de liminares estaduais por não reexaminar provas."
+   "comparacao": "Os dois exigem direito provável e perigo de dano, ao mesmo tempo. A diferença é de papel: o TJSC examina os documentos e pode dar ou derrubar a liminar, e o STJ, em regra, não revê as provas. Sobre a liminar pedida antes da ação completa, o TJSC aceita a contestação como reação, como a Terceira e a Quarta Turmas do STJ."
   }
  },
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
    "TJSC": {
-    "total": 6159,
+    "total": 6574,
     "placar": {
-     "negou": 3847,
-     "nao_identificado": 157,
-     "aceitou": 1348,
-     "em_parte": 745,
-     "nao_conheceu": 10,
-     "outro": 52
+     "negou": 4123,
+     "nao_identificado": 160,
+     "aceitou": 1426,
+     "em_parte": 800,
+     "nao_conheceu": 11,
+     "outro": 54
     }
    },
    "STJ": {
-    "total": 33,
+    "total": 45,
     "placar": {
-     "nao_conheceu": 21,
-     "negou": 10,
-     "aceitou": 2
+     "aceitou": 4,
+     "nao_conheceu": 24,
+     "negou": 16,
+     "em_parte": 1
     }
    }
   },
   "internos": {
    "TJSC": {
-    "total": 526,
+    "total": 574,
     "placar": {
-     "negou": 447,
-     "aceitou": 34,
-     "outro": 24,
-     "em_parte": 16,
+     "negou": 487,
+     "em_parte": 18,
+     "aceitou": 38,
+     "outro": 26,
      "nao_conheceu": 5
     }
    },
    "STJ": {
-    "total": 92,
+    "total": 143,
     "placar": {
-     "negou": 85,
+     "negou": 135,
      "nao_conheceu": 3,
      "aceitou": 1,
-     "em_parte": 2,
-     "outro": 1
+     "outro": 2,
+     "em_parte": 2
     }
    }
   },
