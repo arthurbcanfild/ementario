@@ -54,8 +54,8 @@ As pesquisas prontas ficam em `temas/temas.json`; as notas e o resumo, em `temas
 node indexador/conferir_notas.mjs furto-insignificancia
 ```
 
-## Licença
+## Licença e termo de contribuição
 
-O projeto é aberto, mas não pode ser vendido: o código usa a [PolyForm Noncommercial 1.0.0](LICENSE) e os resumos, a [CC BY-NC-SA 4.0](LICENSE-RESUMOS).
+O código e os resumos são de titularidade de **Arthur Bortoluzzi Canfild**, com **todos os direitos reservados** ([LICENSE](LICENSE) e [LICENSE-RESUMOS](LICENSE-RESUMOS)). Você pode ler o código e fazer *fork* no GitHub exclusivamente para enviar contribuições a este repositório, mas não pode copiar, redistribuir, hospedar cópia própria nem vender o projeto.
 
-Ao contribuir, você concorda que a sua contribuição saia com essas licenças e que quem mantém o projeto possa mudá-las ou autorizar outros usos no futuro. A autoria do que você fez continua sua.
+Ao enviar uma contribuição, você concede a Arthur Bortoluzzi Canfild licença mundial, perpétua, irrevogável, gratuita e transferível sobre a contribuição (inclusive para uso comercial, mudança de licença e eventual venda do projeto). A autoria do que você fez continua creditada a você no histórico do repositório.

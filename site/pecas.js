@@ -2,11 +2,28 @@
 import { CONFIG, RESULTADOS, LUGAR } from "./config.js";
 import { num, esc, dataBr, assuntos, paginaTema, processoBr, citacao, referenciaAbnt, quando, soEmenta, emSegredo } from "./formatar.js";
 import { donoDoRecurso } from "./nucleo/quem.js";
-import { lerPasta, naPasta, guardar, tirar } from "./guardados.js";
+import { analisarDesfecho } from "./nucleo/desfecho.js";
+import { chavesLegislacaoDoTexto, formatarLegislacao } from "./nucleo/legislacao.js";
+import { lerPasta, naPasta, guardar, tirar, guardarTrecho, destaquesPessoais, CORES_TRECHO, atribuirColecao, confirmarRetirada } from "./guardados.js";
+import { lerColecoes, salvarColecao, colecaoDe } from "./colecoes.js";
+import { iniciarPreferencias } from "./preferencias-leitura.js";
+if (typeof document !== "undefined" && document.body && typeof document.addEventListener === "function") iniciarPreferencias();
 export const $ = (id) => document.getElementById(id);
 
 let relogio;
-export function recado(t) { $("recado").textContent = t; $("recado").hidden = false; clearTimeout(relogio); relogio = setTimeout(() => ($("recado").hidden = true), 3500); }
+export function recado(t) {
+  const caixa = document.querySelector("dialog[open] .leitor-recado") ?? $("recado");
+  clearTimeout(relogio);
+  for (const outra of document.querySelectorAll(".recado")) if (outra !== caixa) outra.hidden = true;
+  if (!caixa) return;
+  const mensagem = document.createElement("span"); mensagem.textContent = t;
+  const fechar = Object.assign(document.createElement("button"), { type: "button", className: "fechar-recado", textContent: "×" });
+  fechar.setAttribute("aria-label", "Fechar aviso");
+  const ocultar = () => { caixa.hidden = true; clearTimeout(relogio); };
+  fechar.onclick = ocultar;
+  caixa.replaceChildren(mensagem, fechar); caixa.hidden = false;
+  relogio = setTimeout(ocultar, 3500);
+}
 export async function copiar(texto, ok) {
   try { await navigator.clipboard.writeText(texto); }
   catch {
@@ -28,6 +45,11 @@ export function barraPlacar(placar, total, { filtrar = false, escolhidos = [] } 
   }).join("")}</ul>`;
 }
 export const faixa = (placar) => `<div class="faixa" aria-hidden="true">${chavesDe(placar).map((k) => `<i style="flex:${placar[k]};background:${RESULTADOS[k].cor}"></i>`).join("")}</div>`;
+// Rótulos na faixa recolhida: a compreensão não depende só da cor.
+export function legendaResumo(placar) {
+  const total = Object.values(placar).reduce((s, n) => s + n, 0);
+  return `<span class="legenda-resumo">${chavesDe(placar).map(k => `<span><i aria-hidden="true" style="background:${RESULTADOS[k].cor}"></i>${esc(RESULTADOS[k].nome)} <b>${total < 30 ? num(placar[k]) : porCento(placar[k], total).replace("menos de ", "&lt;")}</b></span>`).join("")}</span>`;
+}
 export const NOTA_PLACAR = "Isto é o resultado do recurso, não quem ganhou a causa. A base pode não ter todos os julgados.";
 
 // Quem recorreu ou pediu. Cada tema pode trocar "autor" e "réu" por nomes do assunto ("Consumidor", "Banco").
@@ -49,8 +71,7 @@ export const listaTemas = (temas, inteiro = false, estado = "") => `<ul class="t
 
 // Página de temas: as áreas e, embaixo, a lista da que está aberta. As outras ficam escondidas no HTML, e não de fora, para o buscador achar o link de cada tema.
 export const areaComTemas = (a, l, escondida = false, estado = "") => `<section class="area" data-area="${esc(a)}"${escondida ? " hidden" : ""}><h2 class="secao">${esc(a)}</h2>${listaTemas(l.filter((t) => t.area === a), true, estado)}</section>`;
-const porTitulo = (temas) => [...temas].sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR")); // com dezenas de temas na área, a ordem alfabética acha mais rápido
-export const temasPorArea = (temas, aberta = "", estado = "") => gradeAreas(temas, aberta) + areasDe(temas).map((a) => areaComTemas(a, porTitulo(temas), a !== aberta, estado)).join("");
+export const temasPorArea = (temas, aberta = "", estado = "") => gradeAreas(temas, aberta) + areasDe(temas).map((a) => areaComTemas(a, temas, a !== aberta, estado)).join("");
 
 // Pilhas de processos: uma por ano, cada folha com a cor do resultado. Puro, para poder testar.
 // anos: { 2024: { negou: 10, ... } } -> { vale, pilhas: { 2024: ["negou", "negou", "aceitou"] } }
@@ -122,14 +143,24 @@ function comMarcas(texto, marcas, de, ate) {
   for (const [a, b] of marcas) { if (b <= de || a >= ate) continue; s += esc(texto.slice(p, Math.max(p, a))) + `<mark>${esc(texto.slice(Math.max(a, de), Math.min(b, ate)))}</mark>`; p = Math.min(b, ate); }
   return s + esc(texto.slice(p, ate));
 }
-export function marcar(texto, marcas, de = 0, ate = texto.length) {
+function comDestaques(texto, marcas, pessoais, de, ate) {
+  if(!pessoais.length)return comMarcas(texto,marcas,de,ate);
+  const busca=marcas.filter(([a,b])=>a<ate&&b>de), trechos=pessoais.filter(t=>t.inicio<ate&&t.fim>de);
+  if(!trechos.length)return comMarcas(texto,busca,de,ate);
+  const cortes=[...new Set([de,ate,...busca.flat(),...trechos.flatMap(t=>[t.inicio,t.fim])].filter(x=>x>=de&&x<=ate))].sort((a,b)=>a-b);
+  return cortes.slice(0,-1).map((a,i)=>{
+    const b=cortes[i+1], t=trechos.findLast(x=>x.inicio<=a&&x.fim>=b), trecho=esc(texto.slice(a,b));
+    return t?`<mark class="marca-pessoal" data-cor="${esc(t.cor)}" title="Destaque do caderno">${trecho}</mark>`:busca.some(([x,y])=>x<=a&&y>=b)?`<mark>${trecho}</mark>`:trecho;
+  }).join("");
+}
+export function marcar(texto, marcas, de = 0, ate = texto.length, pessoais=[]) {
   const v = Math.min(ate, fimDoVerbete(texto));
-  return (v > de ? `<span class="verbete">${comMarcas(texto, marcas, de, v)}</span>` : "") + comMarcas(texto, marcas, Math.max(de, v), ate);
+  return (v > de ? `<span class="verbete">${comDestaques(texto, marcas, pessoais, de, v)}</span>` : "") + comDestaques(texto, marcas, pessoais, Math.max(de, v), ate);
 }
 // Ementa inteira, com um parágrafo por item. O texto não muda, só a quebra de linha.
-export function ementaInteira(texto, marcas) {
+export function ementaInteira(texto, marcas, pessoais = []) {
   const v = fimDoVerbete(texto), c = [...new Set([0, ...(v ? [v] : []), ...itensDaEmenta(texto)])].filter((x) => x < texto.length).sort((a, b) => a - b);
-  return c.map((x, i) => `<p>${marcar(texto, marcas, x, c[i + 1] ?? texto.length)}</p>`).join("");
+  return c.map((x, i) => `<p>${marcar(texto, marcas, x, c[i + 1] ?? texto.length, pessoais)}</p>`).join("");
 }
 // "Tese de julgamento", que as ementas novas trazem no fim: é a frase que se cita. Fica o item que mais fala do que foi pesquisado; sem nada disso, null.
 export function teseDaEmenta(texto, marcas) {
@@ -160,7 +191,7 @@ export function melhorTrecho(texto, marcas, tam = 340) {
 export function alternarEmenta(botao, d, marcas) {
   const li = botao.closest("li"), caixa = li.querySelector(".ementa"), aberta = caixa.dataset.curta !== undefined;
   if (aberta) { caixa.innerHTML = caixa.dataset.curta; delete caixa.dataset.curta; if (li.getBoundingClientRect().top < 0) li.scrollIntoView(); }
-  else { caixa.dataset.curta = caixa.innerHTML; caixa.innerHTML = ementaInteira(d.ementa, marcas); }
+  else { caixa.dataset.curta = caixa.innerHTML; caixa.innerHTML = ementaInteira(d.ementa, marcas, destaquesPessoais(d)); }
   li.querySelector(".detalhes").hidden = aberta;
   botao.textContent = aberta ? "Ler ementa" : "Fechar ementa"; botao.setAttribute("aria-expanded", !aberta);
 }
@@ -172,17 +203,91 @@ export function atosDoAcordao(b, achar, marcasDe) {
   if (a === "ementa") copiar(`${d.ementa}\n${citacao(d)}`, "Ementa e citação copiadas.");
   if (a === "enviar") navigator.share({ text: `${citacao(d)}${soEmenta(d) ? "" : `\n${d.link}`}` }).catch(() => {}); // fechou sem enviar
   if (a === "inteira") alternarEmenta(b, d, marcasDe(d));
+  if (a === "destacar") abrirDestaque(b,d,marcasDe(d));
+  if (a === "caderno") abrirCaderno(b,d);
   if (a === "guardar") {
-    const tinha = naPasta(d.uid); if (!(tinha ? tirar(d.uid) : guardar(d))) return recado("Seu navegador não deixou guardar. Copie a citação.");
+    const tinha = naPasta(d.uid); if (tinha && !confirmarRetirada(d.uid)) return;
+    if (!(tinha ? tirar(d.uid) : guardar(d))) return recado("Seu navegador não deixou guardar. Copie a citação.");
     for (const x of document.querySelectorAll(`[data-a=guardar][data-uid="${CSS.escape(d.uid)}"]`)) marcarGuardado(x, !tinha);
-    barraDaPasta();
+    // O botão e o contador da navegação são a confirmação; não interrompem a leitura.
   }
 }
+// Captura a seleção antes de o botão receber o foco, inclusive dentro do leitor.
+function selecaoNaEmenta(b) {
+  const caixa=b.closest("li")?.querySelector(".ementa"), sel=window.getSelection?.();
+  if(!caixa || !sel?.rangeCount || sel.isCollapsed)return null;
+  const r=sel.getRangeAt(0);
+  if(!caixa.contains(r.startContainer)||!caixa.contains(r.endContainer))return null;
+  const antes=r.cloneRange(); antes.selectNodeContents(caixa); antes.setEnd(r.startContainer,r.startOffset);
+  const bruto=r.cloneContents().textContent ?? "", texto=bruto.trim();
+  return texto?{texto,inicio:antes.cloneContents().textContent.length+bruto.length-bruto.trimStart().length}:null;
+}
+if(typeof document!=="undefined" && document.addEventListener && document.body) document.addEventListener("pointerdown",e=>{
+  const b=e.target.closest("[data-a=destacar]"); if(b)b.selecaoDestaque=selecaoNaEmenta(b);
+},true);
+function abrirDestaque(botao,d,marcas) {
+  const s=selecaoNaEmenta(botao) ?? botao.selecaoDestaque; delete botao.selecaoDestaque;
+  const janela=document.createElement("dialog"); janela.id="dialogDestaque"; janela.setAttribute("aria-labelledby","tituloDestaque");
+  janela.innerHTML=`<form class="folha" id="formDestaque"><header><h2 id="tituloDestaque">Destacar trecho</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+    <div class="corpo colecao-form"><label for="trechoTexto">Trecho da ementa</label><textarea id="trechoTexto" class="campo" rows="5" maxlength="2000" required placeholder="Selecione ou cole um trecho exato da ementa."></textarea>
+    <label for="trechoCor">Cor</label><select id="trechoCor">${Object.entries(CORES_TRECHO).map(([v,n])=>`<option value="${v}">${n}</option>`).join("")}</select>
+    <label for="trechoNota">Observação (opcional)</label><textarea id="trechoNota" class="campo" rows="2" maxlength="300"></textarea>
+    <p class="nota">A decisão e o trecho serão guardados em Minha pasta, apenas neste navegador.</p><p class="erro-filtros" role="alert" id="trechoErro" hidden></p></div>
+    <footer><button class="botao leve" type="button" data-fechar>Cancelar</button><button class="botao cheio" type="submit">Guardar destaque</button></footer></form>`;
+  document.body.append(janela); janela.querySelector("#trechoTexto").value=s?.texto ?? "";
+  janela.querySelector("form").onsubmit=e=>{
+    e.preventDefault(); const texto=janela.querySelector("#trechoTexto").value;
+    const r=guardarTrecho(d,texto,janela.querySelector("#trechoCor").value,janela.querySelector("#trechoNota").value,texto===s?.texto?s.inicio:undefined);
+    if(r.erro){const erro=janela.querySelector("#trechoErro"); erro.textContent=r.erro; erro.hidden=false; return;}
+    const li=botao.closest("li"), caixa=li?.querySelector(".ementa");
+    if(caixa)caixa.innerHTML=ementaInteira(d.ementa,marcas,destaquesPessoais(d));
+    for(const b of document.querySelectorAll("[data-a=guardar]")) if(b.dataset.uid===d.uid && !b.hasAttribute("data-remover-pasta")) marcarGuardado(b,true);
+    janela.close(); document.dispatchEvent(new CustomEvent("ementario:destaque",{detail:{uid:d.uid}})); recado("Destaque guardado em Minha pasta.");
+  };
+  janela.addEventListener("click",e=>{if(e.target===janela||e.target.closest("[data-fechar]"))janela.close();});
+  janela.addEventListener("close",()=>{janela.remove();if(botao.isConnected)botao.focus({preventScroll:true});});
+  janela.showModal();
+}
+function abrirCaderno(botao,d) {
+  const janela=document.createElement("dialog"), lista=lerColecoes(), anterior=lerPasta().find(x=>x.uid===d.uid), atual=colecaoDe(anterior??{},lista);
+  janela.setAttribute("aria-labelledby","tituloAtribuirCaderno");
+  janela.innerHTML=`<form class="folha"><header><h2 id="tituloAtribuirCaderno">${atual?"Mover decisão entre cadernos":"Adicionar ao caderno"}</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+  <div class="corpo colecao-form"><label for="destinoCaderno">Caderno de pesquisa</label><select id="destinoCaderno">${lista.map(c=>`<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join("")}<option value="">Criar novo caderno</option></select><label for="novoCaderno">Nome do novo caderno</label><input class="campo" id="novoCaderno" maxlength="60"><p class="nota">Cada decisão pode ficar em um caderno e permanece em Minha pasta. As anotações e os destaques são preservados.</p><p class="erro-filtros" role="alert" hidden></p></div>
+  <footer><button class="botao leve" type="button" data-fechar>Cancelar</button><button class="botao cheio" type="submit">Guardar no caderno</button></footer></form>`;
+  document.body.append(janela);
+  const select=janela.querySelector("select"), nome=janela.querySelector("input"), erro=janela.querySelector("[role=alert]");
+  if(atual)select.value=atual;
+  const mostrar=()=>{nome.hidden=!!select.value;nome.previousElementSibling.hidden=!!select.value;nome.required=!select.value;erro.hidden=true;};
+  select.onchange=mostrar;mostrar();
+  janela.querySelector("form").onsubmit=e=>{
+    e.preventDefault();let id=select.value;
+    if(!id){const r=salvarColecao(nome.value);if(r.erro){erro.textContent=r.erro;erro.hidden=false;return;}id=r.colecao.id;select.add(new Option(r.colecao.nome,id));select.value=id;mostrar();}
+    const ok=naPasta(d.uid)?atribuirColecao(d.uid,id):guardar({...d,colecao:id});
+    if(!ok){erro.textContent="Seu navegador não deixou guardar a decisão.";erro.hidden=false;return;}
+    for(const b of document.querySelectorAll("[data-a=guardar]"))if(b.dataset.uid===d.uid && !b.hasAttribute("data-remover-pasta"))marcarGuardado(b,true);
+    janela.close();recado("Decisão guardada no caderno.");
+  };
+  janela.addEventListener("click",e=>{if(e.target===janela||e.target.closest("[data-fechar]"))janela.close();});
+  janela.addEventListener("close",()=>{janela.remove();if(botao.isConnected)botao.focus({preventScroll:true});});
+  janela.showModal();
+}
 const PODE_ENVIAR = typeof navigator !== "undefined" && !!navigator.share; // o "compartilhar" do próprio aparelho
-const marcarGuardado = (b, sim) => { b.textContent = sim ? "Na pasta" : "Guardar"; b.setAttribute("aria-pressed", sim); };
+const marcarGuardado = (b, sim) => { b.textContent = sim ? "Salvo" : "Guardar"; b.setAttribute("aria-pressed", sim); b.title = sim ? "Retirar da Minha pasta" : "Guardar em Minha pasta"; };
 // A ordem da lista, à mão: um toque troca, sem abrir os filtros.
-export const ORDENS = { relevancia: "Principais", recentes: "Mais recentes" };
-export const botoesOrdem = (atual) => Object.entries(ORDENS).map(([v, n]) => `<button type="button" data-ordem="${v}" aria-pressed="${v === atual}">${n}</button>`).join("");
+export const ORDENS = { relevancia: "Principais", recentes: "Mais recentes", citacoes: "Mais citados" };
+export const botoesOrdem = (atual, { citacoes = false } = {}) => Object.entries(ORDENS).filter(([v]) => citacoes || v !== "citacoes").map(([v, n]) => `<button type="button" data-ordem="${v}" aria-pressed="${v === atual}">${n}</button>`).join("");
+// Indicador discreto de citações recebidas na base (só aparece quando processado e > 0; nunca exibe "0" para tribunal não processado).
+export function seloCitacoes(d) {
+  const c = d?.citacoes;
+  if (!c?.processado || !c.n) return "";
+  const texto = c.escopo === "processo"
+    ? `Processo citado em ${num(c.n)} ${c.n === 1 ? "decisão" : "decisões"} da base`
+    : `Citado em ${num(c.n)} ${c.n === 1 ? "decisão" : "decisões"} da base`;
+  const detalhe = c.escopo === "processo"
+    ? `Este processo possui ${num(c.decisoes)} acórdãos na base; a contagem refere-se ao processo, não necessariamente a esta decisão específica. A quantidade de citações não indica força vinculante, vigência ou superação do entendimento.`
+    : "Contagem baseada apenas nas ementas já processadas desta base. A quantidade de citações não representa força vinculante, atualidade ou superação do precedente.";
+  return `<div class="citacoes-meta"><span class="citacoes-selo">${esc(texto)}</span><details class="ajuda-contextual"><summary aria-label="Sobre a contagem de citações">?</summary><p class="nota">${esc(detalhe)}</p></details></div>`;
+}
 // Um toque mostra só um tribunal, com o placar dele. Aparece quando a pesquisa achou acórdãos em mais de um.
 export function botoesCorte(contas, escolhido = "") {
   const l = Object.entries(contas).sort((a, b) => b[1] - a[1]); if (l.length < 2 && !escolhido) return "";
@@ -191,28 +296,52 @@ export function botoesCorte(contas, escolhido = "") {
 }
 export const quantosAcordaos = (n) => `${num(n)} ${n === 1 ? "acórdão" : "acórdãos"}`;
 export const copiarCitacoes = (docs) => copiar(docs.map(citacao).join("\n"), docs.length === 1 ? "Citação copiada." : `${num(docs.length)} citações copiadas.`);
-// Aparece embaixo da tela depois que a pessoa guarda algo; some quando a pasta fica vazia.
-function barraDaPasta() {
-  let b = $("barraPasta"); const n = lerPasta().length;
-  if (!b) { b = Object.assign(document.createElement("div"), { id: "barraPasta", className: "barra-pasta" }); document.body.append(b); b.addEventListener("click", (e) => { if (e.target.closest("button")) copiarCitacoes(lerPasta()); }); }
-  b.hidden = !n; document.body.classList.toggle("com-barra", !!n);
-  b.innerHTML = `<div class="largura"><a href="pasta.html">${quantosAcordaos(n)} na pasta</a><button type="button">Copiar ${n === 1 ? "citação" : "citações"}</button></div>`;
-}
 // A tarja diz de quem é o recurso quando a ementa deixa claro: "Negou" sozinho faz parecer que a tese perdeu, e pode ser o contrário.
 export function tarjaDe(d, dono = donoDoRecurso(d)) {
-  const R = RESULTADOS[d.resultado]; if (!dono || !R.dono) return R.nome;
+  const R = RESULTADOS[d.resultado] ?? RESULTADOS.nao_identificado; if (!dono || !R.dono) return R.nome;
   return `${R.dono} ${/^(?:HC|Habeas Corpus)\b/.test(d.processo) ? "pedido" : "recurso"} ${dono}`;
 }
+export function seloDesfecho(d, dono) {
+  const { vencedor, motivos, efeitos } = analisarDesfecho(d, dono);
+  if (!vencedor && !motivos.length && !efeitos.length) return "";
+  const partes = [];
+  if (efeitos.length) partes.push(`<span class="desfecho-lado">${esc(efeitos.map(e => e.nome).join(" · "))}</span>`);
+  if (vencedor) partes.push(`<span class="desfecho-lado">No recurso: ${esc(vencedor.rotulo.replace(/^./, c => c.toLowerCase()))}</span>`);
+  if (motivos.length) {
+    const rotuloMotivo = motivos.map((m) => m.nome).join(" · ");
+    partes.push(`<span class="desfecho-motivos">${vencedor || efeitos.length ? "· " : ""}<b>Menções na ementa:</b> ${esc(rotuloMotivo)}</span>`);
+  }
+  const ajuda = efeitos.length
+    ? "Efeito identificado por uma expressão no dispositivo ou no final da ementa. Não equivale ao resultado de todos os pedidos; confira a decisão."
+    : "Sinais automáticos da ementa e do recurso. Não indicam quem ganhou a causa; os fundamentos citados podem não ser a razão decisiva do julgamento.";
+  return `<div class="desfecho-meta">${partes.join(" ")}<button class="ajuda-icone" type="button" data-ajuda="${esc(ajuda)}" aria-label="Sobre a leitura automática do desfecho">?</button></div>`;
+}
+// O índice antigo pode devolver apenas proximidade textual do artigo e da lei.
+// Não escondemos acórdãos nem alteramos o total: avisamos quando a exata
+// referência exigida não pôde ser reconhecida novamente no texto integral.
+export function seloLegislacao(d, consulta, filtros = {}) {
+  const obrigatorias = [...new Set(consulta?.referenciasLegislativas ?? consulta?.legislacao?.map(r => r.id) ?? [])];
+  if (!obrigatorias.length) return "";
+  const chaves = chavesLegislacaoDoTexto(d.ementa ?? "");
+  const exatas = new Set(consulta?.legislacao?.map(r => r.id) ?? []);
+  const alternativas = filtros.legModo === "qualquer" && (filtros.legislacao?.length ?? 0) > 1 ? filtros.legislacao : [];
+  const faltam = obrigatorias.filter(id => (!alternativas.includes(id) || exatas.has(id)) && !chaves.has(id));
+  if (alternativas.length && !alternativas.some(id => chaves.has(id))) faltam.push(alternativas.join(" ou "));
+  if (!faltam.length) return "";
+  const detalhe = "O reconhecimento automático não localizou na ementa: " + faltam.map(id => id.split(" ou ").map(x => formatarLegislacao(x, { curto: true })).join(" ou ")).join("; ") + ". A busca pode ter retornado uma aproximação. Confira o texto e o acórdão oficial.";
+  return `<div class="desfecho-meta"><span>Referência legal não confirmada na ementa</span><button class="ajuda-icone" type="button" data-ajuda="${esc(detalhe)}" aria-label="Sobre a referência legislativa não confirmada">?</button></div>`;
+}
 // `nota`: html já pronto que entra antes da ementa. `pasta`: na página Minha pasta, o botão é de tirar
-export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = false } = {}) {
-  const tese = teseDaEmenta(d.ementa, marcas), [a, b] = tese ? [tese[0], Math.min(tese[1], fimDaPalavra(d.ementa, tese[0] + tam * 1.4))] : melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado], tem = pasta || naPasta(d.uid), proc = processoBr(d.processo), m = /^(.*?) ?([\d.\-/]+)$/.exec(proc);
-  return `<li data-i="${esc(i)}"><p class="desfecho"><span class="tarja" style="background:${R.cor};color:${R.texto}">${esc(tarjaDe(d, dono))}</span>${d.novo ? `<span class="novo">Novo</span>` : ""}</p>
-      <h3>${esc(d.tribunal)}, ${m ? `${esc(m[1])} <span class="junto">${esc(m[2])}</span>` : esc(proc)}</h3>
-      <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${d.relator}`].filter(Boolean).join(", "))}</p>${nota}
-      <div class="detalhes" hidden><p>${esc(d.materia)}.${d.decisao ? ` Decisão: ${esc(d.decisao.replace(/\.$/, ""))}.` : ""}</p>${soEmenta(d) ? `<p>${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}
-        <p class="links"><a href="${esc(d.link)}" target="_blank" rel="noopener">${soEmenta(d) ? "Pesquisar" : "Abrir"} no ${esc(d.tribunal)}</a><button type="button" data-a="ementa">Copiar ementa</button><button type="button" data-a="abnt">Copiar em ABNT</button>${PODE_ENVIAR ? `<button type="button" data-a="enviar">Enviar</button>` : ""}</p></div>
-      <div class="ementa">${tese ? "<b>Tese:</b> " : a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${(tese ? b < tese[1] : b < d.ementa.length) ? " …" : ""}</div>
-      <div class="atos"><button class="botao cheio" type="button" data-a="citar">Copiar citação</button><button class="botao pasta" type="button" data-a="guardar" data-uid="${esc(d.uid)}" aria-pressed="${tem}">${pasta ? "Tirar" : tem ? "Na pasta" : "Guardar"}</button><button class="botao texto" type="button" data-a="inteira" aria-expanded="false">Ler ementa</button></div></li>`;
+export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = false, completa = false, painel = false, comparar = "", consulta = null, filtrosLeg = {} } = {}) {
+  const quem = dono ?? donoDoRecurso(d);
+  const tese = teseDaEmenta(d.ementa, marcas), [a, b] = tese ? [tese[0], Math.min(tese[1], fimDaPalavra(d.ementa, tese[0] + tam * 1.4))] : melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado] ?? RESULTADOS.nao_identificado, tem = pasta || naPasta(d.uid), proc = processoBr(d.processo), m = /^(.*?) ?([\d.\-/]+)$/.exec(proc);
+  return `<li data-i="${esc(i)}"><p class="desfecho"><span class="sigla">${esc(d.tribunal)}</span><span class="tarja" style="background:${R.cor};color:var(--r-texto-${["aceitou", "negou", "nao_conheceu"].includes(d.resultado) ? "forte" : "suave"})">${esc(tarjaDe(d, quem))}</span>${d.novo ? `<span class="novo">Novo</span>` : ""}${pasta ? "" : comparar}</p>
+      <h3>${m ? `${esc(m[1])} <span class="junto">${esc(m[2])}</span>` : esc(proc)}</h3>
+      <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${d.relator}`].filter(Boolean).join(", "))}</p>${pasta ? "" : seloDesfecho(d, quem)}${pasta ? "" : seloLegislacao(d, consulta, filtrosLeg)}${pasta ? "" : seloCitacoes(d)}${pasta ? "" : nota}
+      <div class="detalhes"${completa ? "" : " hidden"}><p>${esc(d.materia)}.${d.decisao ? ` Decisão: ${esc(d.decisao.replace(/\.$/, ""))}.` : ""}</p>${soEmenta(d) ? `<p>${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}
+        <p class="links"><button type="button" data-a="citar">Copiar citação</button><button type="button" data-a="abnt">Copiar em ABNT</button><button type="button" data-a="destacar" aria-haspopup="dialog">Destacar trecho</button>${pasta?"":'<button type="button" data-a="caderno" aria-haspopup="dialog">Adicionar ao caderno</button>'}${PODE_ENVIAR ? `<button type="button" data-a="enviar">Enviar</button>` : ""}${completa ? "" : `<button type="button" data-preferencias-leitura aria-haspopup="dialog">Aa Leitura</button>`}</p></div>
+      <div class="ementa">${completa ? ementaInteira(d.ementa, marcas, destaquesPessoais(d)) : `${tese ? "<b>Tese:</b> " : a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${(tese ? b < tese[1] : b < d.ementa.length) ? " …" : ""}`}</div>
+      <div class="atos"><button class="botao ${pasta ? "leve" : "cheio"}" type="button" data-a="ementa">Copiar ementa</button>${pasta ? "" : `<button class="botao pasta" type="button" data-a="guardar" data-uid="${esc(d.uid)}" aria-pressed="${tem}" title="${tem ? "Retirar da Minha pasta" : "Guardar em Minha pasta"}">${tem ? "Salvo" : "Guardar"}</button>`}${completa ? "" : `<button class="botao texto" type="button" data-a="inteira" aria-expanded="false"${painel ? ' aria-haspopup="dialog" aria-controls="leitorAcordao"' : ""}>Ler ementa</button>`}<a href="${esc(d.link)}" target="_blank" rel="noopener">${soEmenta(d) ? "Pesquisar" : "Abrir"} no ${esc(d.tribunal)}</a></div>${pasta ? `<details class="pasta-detalhe" data-organizar="${esc(d.uid)}"><summary>Organizar e mais ações${d.nota || d.trechos?.length ? ' <span>· Com notas ou destaques</span>' : ""}</summary>${nota}<div class="pasta-acoes-secundarias">${comparar}<button class="botao texto" type="button" data-a="guardar" data-remover-pasta data-uid="${esc(d.uid)}">Retirar da pasta</button></div></details>` : ""}</li>`;
 }
 const fimDaPalavra = (t, i) => { let f = Math.min(t.length, Math.round(i)); while (f < t.length && !/\s/.test(t[f])) f++; return f; };
 

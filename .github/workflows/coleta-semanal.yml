@@ -2,6 +2,11 @@ name: Coleta semanal
 on:
   schedule: [{ cron: "17 7 * * 1" }]   # segunda, 4h17 em Brasília
   workflow_dispatch:
+    inputs:
+      sem_coleta:
+        description: "Reindexa/consolida apenas com a base guardada, sem consultar tribunais"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: [.github/workflows/coleta-semanal.yml, coleta/estado.sh, coleta/regras.py, coleta/reprocessar.py, "site/**", "indexador/**", "temas/**"]
@@ -11,10 +16,10 @@ permissions:
 concurrency: { group: coleta, cancel-in-progress: false }
 jobs:
   recesso: { uses: ./.github/workflows/recesso.yml }
-  # Só na coleta da semana: mudança no site usa a base guardada, sem pedir nada ao STJ.
+  # Só na coleta da semana: mudança no site ou sem_coleta usa a base guardada, sem pedir nada ao STJ.
   stj:
     needs: recesso
-    if: github.event_name != 'push' && needs.recesso.outputs.parado != 'sim'
+    if: github.event_name != 'push' && !inputs.sem_coleta && needs.recesso.outputs.parado != 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -43,7 +48,8 @@ jobs:
         with: { node-version: 24 }
       - name: Índices da calculadora (Banco Central)
         run: timeout 300 python3 indexador/indices.py || echo "::warning::Os índices não foram atualizados. A calculadora fica com os que já tinha."
-      # Só mudou página, estilo ou texto? Pega o último site publicado e troca essa parte: 3 minutos em vez de 30. Na dúvida ou se algo falhar, refaz tudo.
+      # Reaproveita a última publicação para frontend ou temas, sem coletar nem reindexar.
+      # Mudanças no motor ou nas regras da base continuam exigindo montagem completa.
       - name: Ver se dá para publicar sem refazer a base
         id: modo
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -55,18 +61,35 @@ jobs:
               gh api "$R/runs/$id/jobs" -q ".jobs[]|select(.name==\"publicar\" and .conclusion==\"success\")|\"\(.completed_at) $id \(.head_sha)\"" || return 1
             done | sort | tail -1
           }
-          rapido() {
-            read -r _ id sha <<<"$(ultimo)"; [ -n "${sha:-}" ] || { echo "nenhum site publicado encontrado"; return 1; }
-            git fetch -q --depth=1 origin "$sha" || return 1
-            pode=$(node indexador/rapido.mjs pode "$sha"); echo "publicado: $sha; $pode"; [ "$pode" = sim ] || return 1
+          copiar() {
             art=$(gh api "$R/runs/$id/artifacts" -q '.artifacts[]|select(.name=="github-pages" and (.expired|not))|.id' | tail -1); [ -n "$art" ] || { echo "a cópia do site venceu"; return 1; }
             gh api "$R/artifacts/$art/zip" > "$RUNNER_TEMP/site.zip" || return 1
-            mkdir -p dados/pronto; unzip -p "$RUNNER_TEMP/site.zip" artifact.tar | tar xf - -C dados/pronto || return 1; rm "$RUNNER_TEMP/site.zip"
-            node indexador/rapido.mjs trocar dados/pronto || return 1
+            mkdir -p dados/pronto; unzip -p "$RUNNER_TEMP/site.zip" artifact.tar | tar xf - -C dados/pronto || return 1
+            rm "$RUNNER_TEMP/site.zip"
           }
-          set +e; set -o pipefail
-          if rapido; then echo "rapido=sim" >> "$GITHUB_OUTPUT"; echo "Publicação rápida: a base não mudou." | tee -a "$GITHUB_STEP_SUMMARY"
-          else rm -rf dados/pronto "$RUNNER_TEMP/site.zip"; echo "Refazendo o site inteiro."; fi
+          set -o pipefail
+          linha=$(ultimo) || linha=""
+          read -r _ id sha <<<"$linha"
+          modo=completo
+          if [ -n "${sha:-}" ] && git fetch -q --depth=1 origin "$sha"; then
+            modo=$(node indexador/rapido.mjs modo "$sha")
+          fi
+          echo "publicado: ${sha:-nenhum}; modo: $modo"
+          if [ "$modo" = temas ]; then
+            # Se a cópia estiver vencida ou mudou uma parte remota, para sem
+            # publicar. A montagem integral (sem_coleta) fica explícita.
+            copiar || { echo "::error::Não foi possível recuperar o snapshot publicado. Execute sem_coleta para remontar a base."; exit 1; }
+            node indexador/temas_reuso.mjs "$sha" dados/pronto
+            node indexador/rapido.mjs trocar dados/pronto
+            echo "rapido=sim" >> "$GITHUB_OUTPUT"
+            echo "Publicação de temas: base anterior reaproveitada, sem reindexar." | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$modo" = rapido ] && copiar && node indexador/rapido.mjs trocar dados/pronto; then
+            echo "rapido=sim" >> "$GITHUB_OUTPUT"
+            echo "Publicação rápida: a base não mudou." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            rm -rf dados/pronto "$RUNNER_TEMP/site.zip"
+            echo "Refazendo o site inteiro."
+          fi
       - if: needs.stj.result == 'failure'
         run: echo "::warning::A coleta do STJ falhou. O site foi montado com a base guardada."
       # Bases já tratadas pelas regras de agora: ficam guardadas, e só mudam quando muda a base ou o código da coleta.
@@ -88,22 +111,25 @@ jobs:
         if: steps.modo.outputs.rapido != 'sim'
         run: ls dados/bases/*.sqlite | xargs -P3 -I{} python3 coleta/reprocessar.py {}
       # a base guardada é pública: troca a cópia pela que já tem os nomes escondidos pela regra atual
-      - if: steps.modo.outputs.rapido != 'sim' && steps.guardadas.outputs.cache-hit != 'true'
+      - if: steps.modo.outputs.rapido != 'sim' && steps.guardadas.outputs.cache-hit != 'true' && !inputs.sem_coleta
         run: coleta/estado.sh enviar STF
       # a chave é refeita: a cópia do STF acabou de ser trocada
       - id: chave2
-        if: steps.modo.outputs.rapido != 'sim' && steps.guardadas.outputs.cache-hit != 'true'
+        if: steps.modo.outputs.rapido != 'sim' && steps.guardadas.outputs.cache-hit != 'true' && !inputs.sem_coleta
         run: bash -e "$RUNNER_TEMP/chave.sh" >> "$GITHUB_OUTPUT"
-      - if: steps.modo.outputs.rapido != 'sim' && steps.guardadas.outputs.cache-hit != 'true'
+      - if: steps.modo.outputs.rapido != 'sim' && steps.guardadas.outputs.cache-hit != 'true' && !inputs.sem_coleta
         continue-on-error: true
         uses: actions/cache/save@v4
         with: { path: dados/bases, key: "${{ steps.chave2.outputs.chave }}" }
       - name: Súmulas, temas repetitivos e teses do STF
         if: steps.modo.outputs.rapido != 'sim'
+        env:
+          SO_COPIA: ${{ inputs.sem_coleta && '1' || '' }}
         run: |
-          sudo apt-get install -y -q poppler-utils >/dev/null
+          [ "${SO_COPIA:-}" = "1" ] || sudo apt-get install -y -q poppler-utils >/dev/null
           coleta/precedentes.sh
       - if: steps.modo.outputs.rapido != 'sim'
+        env: { CONSOLIDAR_DEPOIS: "1", INTERMEDIARIOS: dados/intermediarios }
         run: npm run -s montar
       - run: npm run -s teste
       - name: Conferir resumos e avisar o que precisa ser refeito
@@ -117,12 +143,21 @@ jobs:
           [ -z "$refazer" ] || echo "::warning::Há tema de Entendimentos para refazer. Veja o resumo desta execução."
           echo "resumos conferidos: $certos de $todos"
           [ "$certos" = "$todos" ] || { grep -v -h "^  regra" conf-*.txt | grep -v ": ok" | head -40; exit 1; }
-      # A parte nova do TJSC mora no jurisprudencia-dados-4; o começo dos cinco anos e o STF, no -6, quando já estiverem publicados lá; senão, ficam aqui mesmo.
+      # A parte nova do TJSC mora no jurisprudencia-dados-4 e o começo dos cinco anos, no -6, quando já estiverem publicados lá; senão, ficam aqui mesmo.
       - if: steps.modo.outputs.rapido != 'sim'
         run: |
           [ ! -d dados/pronto/dados/TJSC-novo ] || node indexador/mudar.mjs dados/pronto/dados TJSC-novo https://arthurbcanfild.github.io/jurisprudencia-dados-4/
           [ ! -d dados/pronto/dados/TJSC-inicio ] || node indexador/mudar.mjs dados/pronto/dados TJSC-inicio https://arthurbcanfild.github.io/jurisprudencia-dados-6/
-          [ ! -d dados/pronto/dados/STF ] || node indexador/mudar.mjs dados/pronto/dados STF https://arthurbcanfild.github.io/jurisprudencia-dados-6/
+      - name: Consolidar os índices legislativos e de citações com a cobertura final
+        if: steps.modo.outputs.rapido != 'sim'
+        env:
+          INTERMEDIARIOS: dados/intermediarios
+          URL_INTERMEDIARIOS: "https://github.com/${{ github.repository }}/releases/download/intermediarios/"
+        run: |
+          node indexador/legislacao.mjs dados/pronto/dados
+          node indexador/citacoes.mjs dados/pronto/dados
+          # Garante que nenhum arquivo intermediário local vá para o GitHub Pages.
+          find dados/pronto/dados -mindepth 2 \( -name citacoes-extracao.bin -o -name legislacao.json \) -delete
       - name: Conferir o tamanho
         run: |
           mb=$(du -sm dados/pronto | cut -f1); echo "site inteiro: $mb MB (a hospedagem gratuita já recusou 983)" | tee -a "$GITHUB_STEP_SUMMARY"

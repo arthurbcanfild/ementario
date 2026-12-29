@@ -1,8 +1,9 @@
 // Calculadora de cumprimento de sentença: liga o formulário à conta. O rascunho fica só nesta aba e some quando ela fecha.
-import { calcular, dataValida } from "./nucleo/calculo.js";
+import { calcular, dataValida, somarMeses } from "./nucleo/calculo.js";
 import { lerSentenca, lerValor } from "./leitura.js";
-import { reais, numero, solto, br, hoje, NOMES, explicar, passo, notaIndices } from "./textos_calculo.js";
+import { reais, numero, solto, br, hoje, NOMES, explicar, passo, notaIndices, baixarMemoriaDocx } from "./textos_calculo.js";
 import "./guardados.js";
+import { resumirAjustes, permitirRestaurarRegra, excedeParcelas } from "./ajustes.js";
 
 const $ = (id) => document.getElementById(id), conta = $("conta"), campo = (n) => conta.elements[n];
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -26,9 +27,9 @@ const dinheiro = (rotulo, v) => `<label><span>${rotulo}</span><input data-k="val
 const marca = (k, v, t) => `<label class="confere"><input type="checkbox" data-k="${k}" ${v ? "checked" : ""}><span>${t}</span></label>`;
 function desenharVerbas() {
   $("verbas").innerHTML = estado.verbas.map((v, i) => `<fieldset class="verba" data-lista="verbas" data-i="${i}"><legend class="so-leitor">Valor ${i + 1}</legend>
-    <div class="campos"><label><span>O que é</span><select data-k="nome">${[...new Set([...TIPOS, v.nome])].map((t) => `<option ${t === v.nome ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>${dinheiro(v.repete ? "Valor de cada mês (R$)" : "Valor (R$)", v.valor)}</div>
+    <div class="campos"><label><span>Tipo de verba</span><select data-k="nome">${[...new Set([...TIPOS, v.nome])].map((t) => `<option ${t === v.nome ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>${dinheiro(v.repete ? "Valor de cada mês (R$)" : "Valor (R$)", v.valor)}</div>
     <div class="campos">${data(v.repete ? "Primeiro mês" : "Corrigir desde", "correcao", v.correcao, v.avisoC && !v.correcao ? `A decisão diz: ${v.avisoC}` : "")}${v.repete ? data("Último mês", "ate", v.ate) : ""}${data("Juros desde", "juros", v.juros, v.avisoJ && !v.juros ? `A decisão diz: ${v.avisoJ}` : "")}</div>
-    ${AJUDA[v.nome] ? `<p class="nota">${AJUDA[v.nome]}</p>` : ""}
+    ${AJUDA[v.nome] ? `<details class="ajuda-data"><summary>Como escolher as datas?</summary><p class="nota">${AJUDA[v.nome]}</p></details>` : ""}
     <div class="marcas">${marca("repete", v.repete, "Repete todo mês")}${marca("dobro", v.dobro, "Em dobro")}${estado.verbas.length > 1 ? `<button class="botao texto" type="button" data-tirar>Tirar</button>` : ""}</div></fieldset>`).join("");
 }
 const desenharLista = (lista, rotulo) => { $(lista).innerHTML = estado[lista].map((x, i) => `<fieldset class="linha-valor" data-lista="${lista}" data-i="${i}"><legend class="so-leitor">${rotulo} ${i + 1}</legend>${dinheiro(`${rotulo} (R$)`, x.valor)}${data(lista === "custas" ? "Paga em" : "Pago em", "data", x.data)}<button class="botao texto" type="button" data-tirar>Tirar</button></fieldset>`).join(""); };
@@ -68,10 +69,15 @@ function pedidoAtual() {
 const nomeDaLinha = (l, p) => l.grupo === "honorarios" ? `Honorários${p.honorarios.pct ? ` (${String(p.honorarios.pct).replace(".", ",")}%${p.honorarios.sobre ? " do valor da causa" : ""})` : ""}` : l.grupo === "custas" ? "Custas" : `${p.verbas[l.verba].nome}${p.verbas[l.verba].dobro ? ", em dobro" : ""}`;
 
 function refazer() {
+  resumirAjustes(conta, estado);
   guardarRascunho(); if (!indices) return;
   const { faltam, pedido: p } = pedidoAtual(), caixa = $("resultado"); ultima = null;
   const lista = faltam.length ? `<div class="aviso"><p>Falta informar ${faltam.join("; ")}.</p></div>` : "";
-  if (!p.verbas.length || !dataValida(p.data)) { caixa.innerHTML = lista || `<div class="vazio"><h2>Resultado</h2><p>Preencha o valor e as datas. A conta aparece aqui na hora.</p></div>`; return barra(); }
+  if (!p.verbas.length || !dataValida(p.data)) { caixa.innerHTML = lista || `<div class="vazio"><h2>Resultado</h2><p>Preencha o valor e as datas. O total será atualizado automaticamente.</p></div>`; return barra(); }
+  if (p.verbas.some(v => excedeParcelas(v.correcao, v.ate, 600, somarMeses))) {
+    caixa.innerHTML = '<div class="aviso"><h2>Período muito longo</h2><p>Escolha até 600 parcelas por verba para incluir todo o período no cálculo.</p></div>';
+    return barra();
+  }
   const r = calcular(p, indices); ultima = { p, r };
   const linhas = r.linhas.map((l) => `<tr><th scope="row">${esc(nomeDaLinha(l, p))}${l.parcelas.length > 1 ? `<small>${l.parcelas.length} parcelas</small>` : ""}</th><td class="n">${numero(l.corrigido)}</td><td class="n">${numero(l.acrescimo)}</td><td class="n"><b>${numero(l.total)}</b></td></tr>`).join("");
   const extra = (nome, v, sinal = "") => `<tr class="extra"><th scope="row" colspan="3">${nome}</th><td class="n"><b>${sinal}${numero(v)}</b></td></tr>`;
@@ -81,14 +87,14 @@ function refazer() {
     <div class="rolagem"><table><thead><tr><th scope="col">Parte</th><th scope="col" class="n">Corrigido</th><th scope="col" class="n">Juros</th><th scope="col" class="n">Total (R$)</th></tr></thead><tbody>${linhas}
     ${p.pagamentos.length ? extra(`Pagamentos (${reais(r.pago)}, abatidos na data de cada um)`, r.abatido, "− ") : ""}${p.multa ? extra("Multa de 10% (art. 523 do CPC)", r.multa) : ""}${p.multa?.honorarios ? extra("Honorários de 10% (art. 523 do CPC)", r.honorarios523) : ""}</tbody></table></div>
     ${avisos.map((a) => `<p class="nota">${a}</p>`).join("")}
-    <div class="acoes"><button class="botao cheio" type="button" id="copiar">Copiar memória de cálculo</button><button class="botao" type="button" id="imprimir">Imprimir ou salvar em PDF</button></div>
+    <div class="acoes"><button class="botao cheio" type="button" id="copiar">Copiar memória de cálculo</button><button class="botao" type="button" id="baixarDocx">Baixar Word (.docx)</button><button class="botao" type="button" id="imprimir">Imprimir ou salvar em PDF</button></div>
     <details class="dobra-calc memoria"><summary>Como chegou nesse valor</summary>
       <p>${explicar(p.regra)}</p>
       ${r.linhas.map((l) => `<h3>${esc(nomeDaLinha(l, p))}</h3>${l.parcelas.map((x) => `<div class="parcela"><p><b>${reais(x.valor)}</b> ${[x.correcao && `corrigido desde ${br(x.correcao)}`, x.juros && `juros desde ${br(x.juros)}`].filter(Boolean).join(", ")}. Total: <b>${reais(x.total)}</b></p><ul>${x.passos.map((s) => `<li>${esc(passo(s))}</li>`).join("")}</ul></div>`).join("")}`).join("")}
       <p>Os juros são simples e correm sobre o valor corrigido. A correção é distribuída pelos dias de cada mês. O dia de partida não conta; o último conta.${p.pagamentos.length ? " Cada pagamento abate primeiro os juros e depois o principal (art. 354 do Código Civil)." : ""}</p></details>
-    <p class="nota">É uma sugestão de cálculo. Vale o que está na decisão e o que o juízo definir. Não serve para Fazenda Pública, causas trabalhistas e previdenciárias. Pensão alimentícia tem <a href="pensao.html">conta própria</a>.</p>
-    <p class="nota">Índices do Banco Central, atualizados em ${br(indices.atualizado)}. O método é o da <a href="https://www.tjsc.jus.br/atualizacao-monetaria">planilha da contadoria do TJSC</a>.</p>`;
-  $("copiar").onclick = copiar; $("imprimir").onclick = () => { caixa.querySelector(".memoria").open = true; print(); }; barra();
+    <p class="nota sem-impressao">É uma sugestão de cálculo. Vale o que está na decisão e o que o juízo definir. Não serve para Fazenda Pública, causas trabalhistas e previdenciárias. Pensão alimentícia tem <a href="pensao.html">conta própria</a>.</p>
+    <p class="nota">Índices do Banco Central, atualizados em ${br(indices.atualizado)}.<span class="sem-impressao"> O método é o da <a href="https://www.tjsc.jus.br/atualizacao-monetaria">planilha da contadoria do TJSC</a>.</span></p>`;
+  $("copiar").onclick = copiar; $("baixarDocx").onclick = () => baixarMemoriaDocx(memoria(ultima), "Memória de cálculo — Saldo da sentença", "memoria-saldo-sentenca.docx"); $("imprimir").onclick = () => { caixa.querySelector(".memoria").open = true; print(); }; barra();
 }
 function barra() { const b = $("barraTotal"); b.hidden = !ultima; document.body.classList.toggle("com-total", !!ultima); if (ultima) { $("barraRotulo").textContent = ultima.incompleta ? "Total por enquanto: falta data ou valor" : `Total em ${br(ultima.p.data)}`; $("barraValor").textContent = reais(ultima.r.total); } }
 
@@ -111,12 +117,13 @@ function mudou(e) {
   if (e.type === "change" && "dinheiro" in x.dataset) x.value = solto(lerValor(x.value));
   mostrarPartes(); clearTimeout(mudou.espera); mudou.espera = setTimeout(refazer, 120);
 }
+permitirRestaurarRegra(conta);
 conta.addEventListener("input", mudou); conta.addEventListener("change", mudou); conta.addEventListener("submit", (e) => e.preventDefault());
 conta.addEventListener("click", (e) => { const b = e.target.closest("[data-tirar]"); if (!b) return; const cx = b.closest("[data-lista]"); estado[cx.dataset.lista].splice(cx.dataset.i, 1); desenharTudo(); });
 const somar = (lista, item) => { estado[lista].push(item); desenharTudo(); [...$(lista).querySelectorAll("[data-lista]")].at(-1).querySelector("input,select").focus(); };
 $("maisVerba").onclick = () => { const u = estado.verbas.at(-1); somar("verbas", nova({ nome: TIPOS.find((t) => !estado.verbas.some((v) => v.nome === t)) ?? "Cobrança", juros: u?.juros ?? "" })); };
 $("maisCusta").onclick = () => somar("custas", { valor: 0, data: "" }); $("maisPagamento").onclick = () => somar("pagamentos", { valor: 0, data: "" });
-$("limpar").onclick = () => { if (!confirm("Apagar tudo o que foi preenchido?")) return; conta.reset(); estado = vazio(); campo("data").value = hoje(); desenharTudo(); scrollTo({ top: 0 }); };
+$("limpar").onclick = () => { if (!confirm("Apagar tudo o que foi preenchido?")) return; conta.reset(); estado = vazio(); campo("data").value = hoje(); desenharTudo(); for (const d of conta.querySelectorAll(".ajuste")) d.open = false; scrollTo({ top: 0 }); };
 $("verConta").onclick = () => $("resultado").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 new IntersectionObserver(([x]) => $("barraTotal").classList.toggle("escondida", x.isIntersecting), { rootMargin: "0px 0px -80px" }).observe($("resultado"));
 
@@ -156,6 +163,8 @@ usar.onclick = () => {
   if (m.has("regra")) { porCampo("tipo", a.regra.tipo); porCampo("indice", a.regra.indice); porCampo("taxa", String(a.regra.taxa).replace(".", ",")); }
   if (m.has("honorarios")) { const h = a.honorarios; porCampo("hSobre", h.pct ? h.sobre : "fixo"); if (h.pct) porCampo("hPct", String(h.pct).replace(".", ",")); else porCampo("hValor", solto(h.valor)); }
   if (a.juizado) porCampo("juizado", true);
+  if (m.has("regra")) $("regra").open = true;
+  if (m.has("honorarios")) $("extras").open = true;
   janela.close(); desenharTudo(); $("valores").scrollIntoView(); recado("Preenchido. Confira os valores e as datas.");
 };
 

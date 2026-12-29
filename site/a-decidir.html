@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>O que ainda vai ser decidido | Ementário</title>
+<title>Temas pendentes de julgamento no STF, STJ e TST | Ementário</title>
 <meta name="description" content="Questões que o STJ, o STF e o TST já escolheram e ainda vão decidir, por área, e quais param os processos até lá.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
@@ -13,23 +13,32 @@
 <link rel="stylesheet" href="estilo.css">
 <link rel="modulepreload" href="fonte_web.js">
 <link rel="modulepreload" href="pecas.js">
+<link rel="modulepreload" href="preferencias-leitura.js">
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="formatar.js">
 <link rel="modulepreload" href="nucleo/texto.js">
 <link rel="modulepreload" href="nucleo/busca.js">
+<link rel="modulepreload" href="nucleo/legislacao.js">
+<link rel="modulepreload" href="nucleo/citacoes.js">
 <link rel="modulepreload" href="nucleo/quem.js">
+<link rel="modulepreload" href="nucleo/desfecho.js">
 <link rel="modulepreload" href="guardados.js">
 <link rel="modulepreload" href="nucleo/sinonimos.js">
+<link rel="modulepreload" href="colecoes.js">
 </head>
-<body>
+<body class="catalogo-pendentes">
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html" aria-current="page">Temas</a><a href="calculadora.html"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html" aria-current="page">Temas</a><a href="calculos.html">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
   <div class="capa"><div class="largura">
     <a class="voltar" href="entendimentos.html">Voltar aos temas</a>
     <h1>O que ainda vai ser decidido</h1>
     <p>Questões que o STJ, o STF e o TST já escolheram para dar uma resposta que vale para todo o país.</p>
     <form id="filtro" role="search" hidden>
-      <div class="caixa"><input id="f" type="search" enterkeyhint="done" autocomplete="off" aria-label="Procurar uma questão" aria-controls="lista" placeholder="Procurar: imóvel, pensão…"></div>
+      <div class="caixa">
+        <svg class="lupa" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input id="f" type="search" enterkeyhint="search" autocomplete="off" aria-label="Procurar uma questão" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" placeholder="Ex.: Tema 1378, imóvel, pensão…">
+        <div id="sugestoes" class="sugestoes" role="listbox" aria-label="Sugestões" hidden></div>
+      </div>
       <div class="opcoes-temas"><label class="do-estado">Área <select id="area"></select></label>
       <label class="so-diferem"><input type="checkbox" id="para"> <span>Só as que param processos</span></label></div>
     </form>

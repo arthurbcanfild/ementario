@@ -238,9 +238,9 @@ test("minha pasta: guarda sem repetir, tira e não quebra com dado estragado", a
 
 test("cartão do link: cada tema tem endereço, título e assuntos próprios, sem deixar o HTML quebrar", async () => {
   const { comCartao, paginaDoTema } = await import("../indexador/paginas.mjs"), modelo = fs.readFileSync("site/tema.html", "utf8");
-  const h = comCartao(paginaDoTema(modelo, { slug: "guarda", titulo: 'Guarda & "visitas"', assuntos: ["Vale $1 <ou> não?", "Avós"] }), "tema-guarda.html");
-  assert.match(h, /<html lang="pt-BR" data-tema="guarda">/); assert.match(h, /<title>Guarda &#38; &#34;visitas&#34; \| Ementário<\/title>/);
-  assert.match(h, /og:title" content="Guarda &#38; &#34;visitas&#34;"/); assert.match(h, /og:description" content="Como os tribunais decidem: vale \$1 &#60;ou&#62; não e avós\. Resumo/); assert.match(h, /og:url" content="https:\/\/[^"]+\/tema-guarda\.html"/);
+  const h = comCartao(paginaDoTema(modelo, { slug: "guarda", titulo: 'Guarda & "visitas"', pergunta: "Vale $1 <ou> não?", assuntos: ["Vale $1 <ou> não?", "Avós"] }), "tema-guarda.html");
+  assert.match(h, /<html lang="pt-BR" data-tema="guarda">/); assert.match(h, /<title>Guarda &#38; &#34;visitas&#34;: jurisprudência \| Ementário<\/title>/);
+  assert.match(h, /og:title" content="Guarda &#38; &#34;visitas&#34;: jurisprudência"/); assert.match(h, /og:description" content="Vale \$1 &#60;ou&#62; não\? Consulte julgados/); assert.match(h, /og:url" content="https:\/\/[^"]+\/tema-guarda\.html"/);
   assert.equal(h.match(/<\/head>/g).length, 1); assert.match(comCartao(fs.readFileSync("site/index.html", "utf8"), "index.html"), /og:url" content="https:\/\/[^"]+\/projeto-jurisprudencia\/"/);
 });
 
@@ -254,7 +254,7 @@ test("página do tema para os buscadores: título, assuntos, pergunta e resumo j
   // cada tópico vem fechado, mas com o texto inteiro no HTML, para o buscador ler
   assert.match(h, /<details class="ponto"><summary><h3>Prova<\/h3><\/summary><p>Vale/); assert.ok(!h.includes('id="abrirPontos"'));
   assert.throws(() => comResumo("<html></html>", T), /a página mudou/);
-  const l = comTemas(fs.readFileSync("site/entendimentos.html", "utf8"), [T, { ...T, slug: "b", area: "Civil" }]); assert.deepEqual([...l.matchAll(/href="(tema-[^"]+)"/g)].map((m) => m[1]), ["tema-a.html", "tema-b.html"]); assert.equal(l.match(/<section class="area"[^>]* hidden>/g).length, 2);
+  const l = comTemas(fs.readFileSync("site/entendimentos.html", "utf8"), [T, { ...T, slug: "b", area: "Civil" }]); assert.deepEqual([...l.matchAll(/href="(tema-[^"]+)"/g)].map((m) => m[1]), ["tema-b.html", "tema-a.html"]); assert.equal(l.match(/<details class="dobra" data-catalogo-estatico>/g).length, 2);
   const m = mapaDoSite([["", "2026-12-26"], ["sobre.html", ""]]); assert.match(m, /^<\?xml/); assert.match(m, /<url><loc>https:\/\/[^<]+\/projeto-jurisprudencia\/<\/loc><lastmod>2026-12-26<\/lastmod><\/url>\n<url><loc>[^<]+sobre\.html<\/loc><\/url>/);
 });
 
@@ -298,9 +298,10 @@ test("acompanhar assunto: só conta o que entrou depois, soma o que não foi vis
   m.set([...m.keys()][0], "{"); assert.deepEqual(A.lerAcompanhados(), []); delete globalThis.localStorage;
 });
 
-test("ordem da lista à mão: dois botões, um marcado", async () => {
-  const { botoesOrdem } = await import("../site/pecas.js"), h = botoesOrdem("recentes");
-  assert.deepEqual([...h.matchAll(/data-ordem="(\w+)" aria-pressed="(\w+)">([^<]+)/g)].map((m) => m.slice(1)), [["relevancia", "false", "Principais"], ["recentes", "true", "Mais recentes"]]);
+test("ordem da lista à mão: três botões, um marcado", async () => {
+  const { botoesOrdem } = await import("../site/pecas.js"), h = botoesOrdem("recentes", { citacoes: true });
+  assert.doesNotMatch(botoesOrdem("recentes"), /Mais citados/);
+  assert.deepEqual([...h.matchAll(/data-ordem="(\w+)" aria-pressed="(\w+)">([^<]+)/g)].map((m) => m.slice(1)), [["relevancia", "false", "Principais"], ["recentes", "true", "Mais recentes"], ["citacoes", "false", "Mais citados"]]);
 });
 
 test("modo escuro: toda página escolhe a cor antes de carregar o estilo, e nenhuma cor fixa escapa da troca", () => {
@@ -314,17 +315,4 @@ test("a lista de tribunais e as sugestões ficam por cima do que vem abaixo do t
   // view-transition-name isola a camada do topo; sem z-index nela, um cartão posicionado mais abaixo cobria a lista
   const css = fs.readFileSync("site/estilo.css", "utf8"), regra = /\.topo \.capa \{([^}]*view-transition-name[^}]*)\}/.exec(css);
   assert.ok(regra); assert.match(regra[1], /position: relative/); assert.match(regra[1], /z-index: [1-9]/);
-});
-
-test("página pronta do tema: vai comprimida, abre igual, e a versão aberta ainda serve", async () => {
-  const { temaPronto } = await import("../indexador/paginas.mjs"), { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), os = await import("node:os"), path = await import("node:path");
-  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "tema-")), T = { slug: "avos", docs: [{ ementa: "Pensão dos avós. ".repeat(400) }] }, arq = (f) => path.join(pasta, f), vistos = [];
-  fs.writeFileSync(arq("avos.json"), JSON.stringify(T)); fs.writeFileSync(arq("aberto.json"), JSON.stringify({ slug: "aberto" }));
-  assert.deepEqual(temaPronto(pasta, "avos"), T); assert.ok(!fs.existsSync(arq("avos.json"))); assert.ok(fs.statSync(arq("avos.bin")).size < 300);
-  assert.deepEqual(temaPronto(pasta, "avos"), T); // publicação rápida: já estava comprimida
-  const s = http.createServer((q, r) => { const f = arq(q.url.split("/").at(-1)); vistos.push(q.url); r.statusCode = fs.existsSync(f) ? 200 : 404; r.end(r.statusCode === 200 ? fs.readFileSync(f) : ""); }); await new Promise((k) => s.listen(0, "127.0.0.1", k));
-  try {
-    const f = fonteWeb(`http://127.0.0.1:${s.address().port}/`); assert.deepEqual(await f.tema("avos"), T); assert.deepEqual(await f.tema("aberto"), { slug: "aberto" });
-    await assert.rejects(f.tema("nenhum"), (e) => e.status === 404); assert.equal(vistos[0], "/entendimentos/avos.bin");
-  } finally { s.closeAllConnections(); s.close(); fs.rmSync(pasta, { recursive: true }); }
 });

@@ -4,7 +4,7 @@
   "titulo": "Furto e princípio da insignificância",
   "area": "Criminal",
   "pergunta": "Um furto de pequeno valor pode deixar de ser crime por insignificância?",
-  "apelidos": "bagatela, art. 155, valor pequeno",
+  "apelidos": "bagatela, art. 155, valor pequeno, princípio da bagatela",
   "pesquisa": "furto \"princípio da insignificância\"",
   "filtros": {
    "materia": [
@@ -59,7 +59,7 @@
   "titulo": "Tráfico privilegiado",
   "area": "Criminal",
   "pergunta": "Quando a pena do tráfico diminui para quem é primário e não vive do crime?",
-  "apelidos": "art. 33, § 4º, lei de drogas, minorante, redutor, causa de diminuição",
+  "apelidos": "art. 33, § 4º, lei de drogas, minorante, redutor, causa de diminuição, tráfico de drogas",
   "pesquisa": "tráfico privilegiado",
   "filtros": {
    "materia": [
@@ -128,7 +128,11 @@
  },
  {
   "slug": "prisao-preventiva",
-  "enunciados": [1438, 1439, 1440],
+  "enunciados": [
+   1438,
+   1439,
+   1440
+  ],
   "titulo": "Prisão preventiva e garantia da ordem pública",
   "area": "Criminal",
   "pergunta": "O que justifica manter alguém preso antes da condenação?",
@@ -372,11 +376,15 @@
  },
  {
   "slug": "acordo-de-nao-persecucao-penal",
-  "enunciados": [1432, 1433, 1430],
-  "titulo": "Acordo para não ser processado (ANPP)",
+  "enunciados": [
+   1432,
+   1433,
+   1430
+  ],
+  "titulo": "Acordo de não persecução penal (ANPP)",
   "area": "Criminal",
   "pergunta": "Quem pode fazer acordo com o Ministério Público em vez de responder ao processo?",
-  "apelidos": "ANPP, art. 28-A, confissão, recusa do promotor, processo antigo, retroatividade, direito ao acordo",
+  "apelidos": "ANPP, art. 28-A, confissão, recusa do promotor, processo antigo, retroatividade, direito ao acordo, acordo de não persecução penal, acordo para não ser processado",
   "pesquisa": "acordo de não persecução penal",
   "filtros": {
    "materia": [
@@ -734,7 +742,9 @@
  },
  {
   "slug": "prisao-domiciliar",
-  "enunciados": [1446],
+  "enunciados": [
+   1446
+  ],
   "titulo": "Prisão domiciliar",
   "area": "Criminal",
   "pergunta": "Quem consegue cumprir a prisão em casa?",
@@ -804,7 +814,10 @@
  },
  {
   "slug": "progressao-de-regime",
-  "enunciados": [1445, 1451],
+  "enunciados": [
+   1445,
+   1451
+  ],
   "titulo": "Progressão de regime e exame criminológico",
   "area": "Execução penal",
   "pergunta": "O que o juiz olha para passar o preso para um regime mais leve?",
@@ -896,7 +909,10 @@
  },
  {
   "slug": "falta-grave",
-  "enunciados": [1448, 1450],
+  "enunciados": [
+   1448,
+   1450
+  ],
   "titulo": "Falta grave na prisão",
   "area": "Execução penal",
   "pergunta": "Quando o preso leva falta grave e o que ele perde com isso?",
@@ -1237,7 +1253,10 @@
  },
  {
   "slug": "prisao-civil-alimentos",
-  "enunciados": [591, 857],
+  "enunciados": [
+   591,
+   857
+  ],
   "titulo": "Prisão por dívida de pensão alimentícia",
   "area": "Família e sucessões",
   "pergunta": "Quem deve pensão pode ser preso em quais casos?",
@@ -1301,7 +1320,11 @@
  },
  {
   "slug": "partilha-de-bens",
-  "enunciados": [399, 753, 1813],
+  "enunciados": [
+   399,
+   753,
+   1813
+  ],
   "titulo": "Partilha de bens no divórcio e na união estável",
   "area": "Família e sucessões",
   "pergunta": "O que entra na divisão dos bens do casal?",
@@ -1376,7 +1399,12 @@
  },
  {
   "slug": "uniao-estavel",
-  "enunciados": [753, 2080, 276, 593],
+  "enunciados": [
+   753,
+   2080,
+   276,
+   593
+  ],
   "titulo": "Reconhecimento de união estável",
   "area": "Família e sucessões",
   "pergunta": "O que prova que o casal vivia em união estável?",
@@ -1447,7 +1475,13 @@
  },
  {
   "slug": "investigacao-de-paternidade",
-  "enunciados": [501, 588, 369, 589, 590],
+  "enunciados": [
+   501,
+   588,
+   369,
+   589,
+   590
+  ],
   "titulo": "Reconhecimento e contestação de paternidade",
   "area": "Família e sucessões",
   "pergunta": "Quando a paternidade é reconhecida ou desfeita?",
@@ -1521,7 +1555,10 @@
  },
  {
   "slug": "nome-negativado",
-  "enunciados": [624, 401],
+  "enunciados": [
+   624,
+   401
+  ],
   "titulo": "Nome negativado por engano",
   "area": "Consumidor",
   "pergunta": "Quem teve o nome sujo sem dever recebe indenização?",
@@ -1594,7 +1631,9 @@
  },
  {
   "slug": "seguro-de-vida-invalidez",
-  "enunciados": [498],
+  "enunciados": [
+   498
+  ],
   "titulo": "Seguro de vida e invalidez",
   "area": "Consumidor",
   "pergunta": "A seguradora pode negar ou pagar só parte do seguro por invalidez?",
@@ -1678,7 +1717,9 @@
  },
  {
   "slug": "atraso-de-voo",
-  "enunciados": [493],
+  "enunciados": [
+   493
+  ],
   "titulo": "Voo atrasado, cancelado ou mala perdida",
   "area": "Consumidor",
   "pergunta": "Quando a companhia aérea precisa indenizar o passageiro?",
@@ -1818,7 +1859,9 @@
  },
  {
   "slug": "golpe-e-fraude-bancaria",
-  "enunciados": [356],
+  "enunciados": [
+   356
+  ],
   "titulo": "Golpes e fraudes bancárias",
   "area": "Bancário",
   "pergunta": "O banco tem que devolver o dinheiro de quem caiu em golpe?",
@@ -1892,8 +1935,14 @@
  },
  {
   "slug": "juros-abusivos",
-  "enunciados": [427],
-  "orientacoes": {"procon-sp": [3]},
+  "enunciados": [
+   427
+  ],
+  "orientacoes": {
+   "procon-sp": [
+    3
+   ]
+  },
   "titulo": "Juros abusivos em empréstimo",
   "area": "Bancário",
   "pergunta": "Quando os juros de um empréstimo são altos demais e o juiz manda baixar?",
@@ -2047,7 +2096,7 @@
   "titulo": "Cartão de crédito consignado (RMC)",
   "area": "Bancário",
   "pergunta": "Quem pediu empréstimo e recebeu um cartão consignado consegue mudar o contrato?",
-  "apelidos": "reserva de margem consignável, RMC, RCC, BMG, dívida que não acaba, aposentado, saque",
+  "apelidos": "reserva de margem consignável, RMC, RCC, BMG, dívida que não acaba, aposentado, saque, reserva de cartão consignado, cartão benefício consignado",
   "pesquisa": "cartão de crédito consignado reserva de margem consignável",
   "noTitulo": "reserva de margem|margem consignavel|\\brmc\\b|\\brcc\\b|cartao (?:de credito )?consignad|cartao de credito (?:com|em|via) ",
   "noTexto": "consigna|margem",
@@ -2115,7 +2164,10 @@
  },
  {
   "slug": "busca-e-apreensao-de-veiculo",
-  "enunciados": [1655, 427],
+  "enunciados": [
+   1655,
+   427
+  ],
   "titulo": "Carro financiado tomado por falta de pagamento",
   "area": "Bancário",
   "pergunta": "O que o banco precisa fazer para tomar o carro financiado?",
@@ -2186,8 +2238,22 @@
  },
  {
   "slug": "plano-de-saude-cobertura",
-  "enunciados": [2316, 2305, 2308, 2285],
-  "orientacoes": {"cnj-saude": [144, 24, 169, 36, 170, 20]},
+  "enunciados": [
+   2316,
+   2305,
+   2308,
+   2285
+  ],
+  "orientacoes": {
+   "cnj-saude": [
+    144,
+    24,
+    169,
+    36,
+    170,
+    20
+   ]
+  },
   "titulo": "Plano de saúde que nega tratamento",
   "area": "Saúde",
   "pergunta": "O plano pode recusar o tratamento que o médico pediu?",
@@ -2288,8 +2354,16 @@
  },
  {
   "slug": "plano-de-saude-reajuste",
-  "enunciados": [2310, 2289, 2303],
-  "orientacoes": {"cnj-saude": [35]},
+  "enunciados": [
+   2310,
+   2289,
+   2303
+  ],
+  "orientacoes": {
+   "cnj-saude": [
+    35
+   ]
+  },
   "titulo": "Aumento da mensalidade do plano de saúde",
   "area": "Saúde",
   "pergunta": "Quando o aumento do plano de saúde é abusivo?",
@@ -2362,8 +2436,16 @@
  },
  {
   "slug": "erro-medico",
-  "enunciados": [416, 2299, 362],
-  "orientacoes": {"cnj-saude": [66]},
+  "enunciados": [
+   416,
+   2299,
+   362
+  ],
+  "orientacoes": {
+   "cnj-saude": [
+    66
+   ]
+  },
   "titulo": "Erro médico e de hospital",
   "area": "Saúde",
   "pergunta": "Quando o médico ou o hospital precisa indenizar o paciente?",
@@ -2434,8 +2516,23 @@
  },
  {
   "slug": "fornecimento-de-medicamento",
-  "enunciados": [2282, 2315, 2291, 2296, 2327],
-  "orientacoes": {"cnj-saude": [132, 131, 127, 161, 153, 134]},
+  "enunciados": [
+   2282,
+   2315,
+   2291,
+   2296,
+   2327
+  ],
+  "orientacoes": {
+   "cnj-saude": [
+    132,
+    131,
+    127,
+    161,
+    153,
+    134
+   ]
+  },
   "titulo": "Remédio e tratamento pelo SUS",
   "area": "Saúde",
   "pergunta": "Quando o poder público é obrigado a fornecer o remédio?",
@@ -2524,7 +2621,10 @@
  },
  {
   "slug": "atraso-na-entrega-de-imovel",
-  "enunciados": [216, 434],
+  "enunciados": [
+   216,
+   434
+  ],
   "titulo": "Atraso na entrega de imóvel na planta",
   "area": "Imobiliário",
   "pergunta": "O que o comprador recebe quando a construtora atrasa?",
@@ -2594,7 +2694,10 @@
  },
  {
   "slug": "desistir-da-compra-de-imovel",
-  "enunciados": [434, 431],
+  "enunciados": [
+   434,
+   431
+  ],
   "titulo": "Desistir da compra de imóvel",
   "area": "Imobiliário",
   "pergunta": "Quem desiste da compra recebe quanto do que já pagou?",
@@ -2676,7 +2779,14 @@
  },
  {
   "slug": "usucapiao",
-  "enunciados": [566, 324, 852, 854, 569, 853],
+  "enunciados": [
+   566,
+   324,
+   852,
+   854,
+   569,
+   853
+  ],
   "titulo": "Usucapião",
   "area": "Imobiliário",
   "pergunta": "Quando quem mora há anos em um imóvel vira dono dele?",
@@ -2748,7 +2858,12 @@
  },
  {
   "slug": "reintegracao-de-posse",
-  "enunciados": [706, 564, 293, 1722],
+  "enunciados": [
+   706,
+   564,
+   293,
+   1722
+  ],
   "titulo": "Reintegração de posse",
   "area": "Imobiliário",
   "pergunta": "Quando a pessoa consegue de volta o imóvel que outra ocupou?",
@@ -2818,7 +2933,10 @@
  },
  {
   "slug": "vicios-de-construcao",
-  "enunciados": [337, 627],
+  "enunciados": [
+   337,
+   627
+  ],
   "titulo": "Imóvel com defeito de construção",
   "area": "Imobiliário",
   "pergunta": "Quem responde por rachaduras, infiltrações e outros defeitos da obra?",
@@ -2969,7 +3087,11 @@
  },
  {
   "slug": "acidente-de-transito",
-  "enunciados": [370, 413, 398],
+  "enunciados": [
+   370,
+   413,
+   398
+  ],
   "titulo": "Acidente de trânsito e indenização",
   "area": "Civil",
   "pergunta": "Quem paga e quanto paga depois de um acidente de trânsito?",
@@ -3041,7 +3163,13 @@
  },
  {
   "slug": "ofensa-na-internet-e-na-imprensa",
-  "enunciados": [236, 841, 834, 2062, 1830],
+  "enunciados": [
+   236,
+   841,
+   834,
+   2062,
+   1830
+  ],
   "titulo": "Ofensa na internet, na imprensa e uso de imagem",
   "area": "Civil",
   "pergunta": "Quando uma postagem, notícia ou foto gera indenização?",
@@ -3115,7 +3243,9 @@
  },
  {
   "slug": "penhora-de-salario",
-  "enunciados": [2100],
+  "enunciados": [
+   2100
+  ],
   "titulo": "Penhora de salário e de conta",
   "area": "Processo civil",
   "pergunta": "O salário ou o dinheiro da conta pode ser tomado para pagar dívida?",
@@ -3185,7 +3315,9 @@
  },
  {
   "slug": "bem-de-familia",
-  "enunciados": [342],
+  "enunciados": [
+   342
+  ],
   "titulo": "Bem de família: a casa pode ser penhorada?",
   "area": "Processo civil",
   "pergunta": "Quando a casa da família pode ser tomada para pagar dívida?",
@@ -3264,7 +3396,10 @@
  },
  {
   "slug": "justica-gratuita",
-  "enunciados": [2073, 1758],
+  "enunciados": [
+   2073,
+   1758
+  ],
   "titulo": "Justiça gratuita",
   "area": "Processo civil",
   "pergunta": "Quem pode entrar com processo sem pagar as custas?",
@@ -3336,11 +3471,14 @@
  },
  {
   "slug": "honorarios-por-equidade",
-  "enunciados": [1049, 1024],
+  "enunciados": [
+   1049,
+   1024
+  ],
   "titulo": "Valor dos honorários que o perdedor paga",
   "area": "Processo civil",
   "pergunta": "Quando o juiz pode fixar os honorários do advogado sem seguir o percentual?",
-  "apelidos": "sucumbência, equidade, 10% a 20%, valor da causa, Tema 1076, tabela da OAB, honorários irrisórios, Fazenda Pública",
+  "apelidos": "sucumbência, equidade, 10% a 20%, valor da causa, Tema 1076, tabela da OAB, honorários irrisórios, Fazenda Pública, honorários de sucumbência",
   "pesquisa": "honorários advocatícios equidade valor da causa",
   "noTitulo": "honorarios|sucumb",
   "noTexto": "equidade|equitativ",
@@ -3402,11 +3540,17 @@
  },
  {
   "slug": "desconsideracao-da-personalidade-juridica",
-  "enunciados": [239, 243, 249, 1341, 1242],
+  "enunciados": [
+   239,
+   243,
+   249,
+   1341,
+   1242
+  ],
   "titulo": "Cobrar a dívida da empresa dos sócios",
   "area": "Empresarial",
   "pergunta": "Quando a dívida da empresa pode ser cobrada dos bens dos sócios?",
-  "apelidos": "desconsideração da personalidade jurídica, IDPJ, confusão patrimonial, desvio de finalidade, grupo econômico, empresa fechada",
+  "apelidos": "desconsideração da personalidade jurídica, IDPJ, confusão patrimonial, desvio de finalidade, grupo econômico, empresa fechada, incidente de desconsideração da personalidade jurídica",
   "pesquisa": "desconsideração da personalidade jurídica",
   "noTitulo": "desconsidera|\\bidpj\\b|personalidade juridica",
   "noTexto": "desconsidera",
@@ -3465,7 +3609,12 @@
  },
  {
   "slug": "recuperacao-judicial-cobranca",
-  "enunciados": [1303, 124, 127, 1950],
+  "enunciados": [
+   1303,
+   124,
+   127,
+   1950
+  ],
   "titulo": "Cobrar empresa em recuperação judicial",
   "area": "Empresarial",
   "pergunta": "Quem tem dinheiro a receber de empresa em recuperação consegue cobrar?",
@@ -3698,8 +3847,105 @@
   ]
  },
  {
+  "slug": "reforma-tributaria",
+  "titulo": "Reforma tributária do consumo (IBS e CBS)",
+  "area": "Tributário",
+  "tribunais": [
+   "STF",
+   "STJ",
+   "TJSC"
+  ],
+  "pergunta": "O que muda com a reforma tributária do consumo e o que os tribunais já decidiram sobre as novas regras?",
+  "apelidos": "reforma tributária, nova reforma tributária, reforma tributária do consumo, IBS, CBS, IVA dual, imposto sobre bens e serviços, contribuição sobre bens e serviços, imposto seletivo, novo sistema tributário, transição tributária, EC 132/2023, LC 214/2025, LC 227/2026, Comitê Gestor do IBS",
+  "pesquisa": "\"reforma tributária\"",
+  "filtros": {
+   "de": "2023-12-20"
+  },
+  "noTitulo": "reforma tributari[ao]|\\b(?:ibs|cbs)\\b|imposto sobre bens e servicos|contribuicao (?:social )?sobre bens e servicos|imposto seletivo|(?:lei complementar|\\blc)\\s*(?:n[.oº]*\\s*)?214\\s*/\\s*2025\\b|extincao (?:do|de) icms.{0,60}2033",
+  "noTexto": "reforma tributari[ao]|imposto sobre bens e servicos|contribuicao (?:social )?sobre bens e servicos|imposto seletivo|(?:\\bec|emenda constitucional)\\s*(?:n[.oº]*\\s*)?132\\s*/\\s*2023|(?:lei complementar|\\blc)\\s*(?:n[.oº]*\\s*)?214\\s*/\\s*2025\\b|extincao (?:do|de) icms.{0,60}2033",
+  "foraDoTitulo": "imposto sobre grandes fortunas|reforma (?:previdenciari[ao]|trabalhista)",
+  "lados": {
+   "favor": "Acolheram a pretensão sobre a regra impugnada",
+   "contra": "Rejeitaram a pretensão sobre a regra impugnada"
+  },
+  "recortes": [
+   {
+    "nome": "IBS, CBS e tributação no destino",
+    "regra": "\\b(?:ibs|cbs)\\b|imposto sobre bens e servicos|contribuicao (?:social )?sobre bens e servicos|tributacao no destino"
+   },
+   {
+    "nome": "Transição e tributos antigos",
+    "regra": "transicao|\\b(?:icms|iss|pis|cofins|ipi)\\b|\\b2033\\b|anterioridade"
+   },
+   {
+    "nome": "Créditos, não cumulatividade e restituição",
+    "regra": "creditamento|creditos?|nao cumulativ|ressarcimento|restituicao|split payment"
+   },
+   {
+    "nome": "Imposto Seletivo",
+    "regra": "imposto seletivo"
+   },
+   {
+    "nome": "Regimes diferenciados e benefícios",
+    "regra": "aliquotas? (?:zero|reduzid)|reducao (?:a zero|de aliquota)|beneficio tributario|cashback|cesta basica|regime (?:especifico|diferenciado)|simples nacional"
+   },
+   {
+    "nome": "Pessoas com deficiência e autismo",
+    "regra": "pessoas? com deficiencia|transtorno do espectro autista|\\bpcd\\b|\\btea\\b"
+   },
+   {
+    "nome": "Comitê Gestor e contencioso administrativo",
+    "regra": "comite gestor|\\bcgibs\\b|processo administrativo tributario|contencioso|reparticao de receitas"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "reforma tributari[ao]|imposto sobre bens e servicos|contribuicao (?:social )?sobre bens e servicos|imposto seletivo|\\bec 132\\b|lei complementar (?:214|227)\\b",
+  "semComparacao": "A reforma ainda está em implantação. Os casos encontrados tratam de questões distintas e não permitem afirmar que os tribunais adotam entendimentos coincidentes ou divergentes.",
+  "tambem": [
+   "\"imposto sobre bens e serviços\"",
+   "\"contribuição sobre bens e serviços\"",
+   "\"imposto seletivo\"",
+   "\"lei complementar 214\"",
+   "\"lei complementar 227\"",
+   "\"emenda constitucional 132\""
+  ],
+  "leis": [
+   {
+    "nome": "ADIs 8.053 e 8.071 do STF",
+    "desde": "2026-12-21",
+    "texto": "O relator homologou acordo com eficácia imediata: a cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo foi adiada para 1º/03/2027. Janeiro e fevereiro seguem em adaptação, com o regime de 2026. Em 22/12 houve destaque no julgamento virtual; o referendo do Plenário ainda não foi concluído. As obrigações fiscais aplicáveis continuam exigíveis.",
+    "link": "https://noticias.stf.jus.br/postsnoticias/reforma-tributaria-stf-convoca-sessao-extraordinaria-para-analisar-acordo-que-adia-cobranca-de-novos-tributos/"
+   },
+   {
+    "nome": "Emenda Constitucional 132/2023",
+    "desde": "2023-12-21",
+    "texto": "Cria o modelo de IVA dual: IBS de competência compartilhada entre estados, DF e municípios e CBS federal. Institui também o Imposto Seletivo. O desenho constitucional prevê substituição progressiva de ICMS e ISS entre 2029 e 2032 e implantação integral do novo modelo em 2033.",
+    "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+   },
+   {
+    "nome": "Lei Complementar 214/2025",
+    "desde": "2025-01-16",
+    "texto": "Regulamenta IBS, CBS e Imposto Seletivo, incluindo hipóteses de incidência, creditamento, devolução de tributos (cashback), regimes diferenciados e regras de transição. Cada dispositivo tem seu próprio início de produção de efeitos. Consulte a redação atualizada, com as alterações posteriores.",
+    "link": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+   },
+   {
+    "nome": "Lei Complementar 227/2026",
+    "desde": "2026-01-14",
+    "texto": "Institui o Comitê Gestor do IBS e disciplina o processo administrativo tributário e a distribuição da arrecadação. Também altera a LC 214/2025 e estabelece normas gerais sobre o ITCMD. Esses pontos têm regras próprias de vigência e não significam que a transição terminou.",
+    "link": "https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-227-13-janeiro-2026-798657-publicacaooriginal-177770-pl.html"
+   }
+  ]
+ },
+ {
   "slug": "aposentadoria-especial",
-  "enunciados": [2006, 2007, 2013, 2012, 1992],
+  "enunciados": [
+   2006,
+   2007,
+   2013,
+   2012,
+   1992
+  ],
   "titulo": "Aposentadoria especial e tempo especial",
   "area": "Previdenciário",
   "pergunta": "Que trabalho conta como especial para se aposentar antes?",
@@ -3787,7 +4033,12 @@
  },
  {
   "slug": "pensao-por-morte",
-  "enunciados": [2002, 1986, 2014, 1984],
+  "enunciados": [
+   2002,
+   1986,
+   2014,
+   1984
+  ],
   "titulo": "Pensão por morte",
   "area": "Previdenciário",
   "pergunta": "Quem tem direito à pensão quando o segurado morre?",
@@ -3872,7 +4123,10 @@
  },
  {
   "slug": "aposentadoria-rural",
-  "enunciados": [2397, 1999],
+  "enunciados": [
+   2397,
+   1999
+  ],
   "titulo": "Aposentadoria do trabalhador rural",
   "area": "Previdenciário",
   "pergunta": "Como provar o trabalho no campo para se aposentar?",
@@ -3959,7 +4213,10 @@
  },
  {
   "slug": "auxilio-acidente",
-  "enunciados": [1991, 2009],
+  "enunciados": [
+   1991,
+   2009
+  ],
   "titulo": "Auxílio-acidente do INSS",
   "area": "Previdenciário",
   "pergunta": "Quem ficou com sequela de acidente recebe do INSS?",
@@ -4033,7 +4290,13 @@
  },
  {
   "slug": "beneficio-por-incapacidade",
-  "enunciados": [2016, 2010, 2018, 2015, 2004],
+  "enunciados": [
+   2016,
+   2010,
+   2018,
+   2015,
+   2004
+  ],
   "titulo": "Auxílio-doença e aposentadoria por invalidez",
   "area": "Previdenciário",
   "pergunta": "O que o INSS e a Justiça exigem de quem não consegue mais trabalhar?",
@@ -4116,11 +4379,17 @@
  },
  {
   "slug": "bpc-loas",
-  "enunciados": [2020, 2019, 2023, 2025, 2021],
+  "enunciados": [
+   2020,
+   2019,
+   2023,
+   2025,
+   2021
+  ],
   "titulo": "BPC/LOAS: idoso e pessoa com deficiência",
   "area": "Previdenciário",
   "pergunta": "Quem consegue o benefício de um salário mínimo do INSS sem ter contribuído?",
-  "apelidos": "INSS, LOAS, benefício assistencial, prestação continuada, amparo social, autismo, miserabilidade",
+  "apelidos": "INSS, LOAS, benefício assistencial, prestação continuada, amparo social, autismo, miserabilidade, BPC, benefício de prestação continuada, benefício assistencial ao idoso, benefício assistencial à pessoa com deficiência",
   "tribunais": [
    "STJ",
    "TRF"
@@ -4453,11 +4722,15 @@
  },
  {
   "slug": "construcao-em-area-de-preservacao",
-  "enunciados": [2204, 2222, 2175],
+  "enunciados": [
+   2204,
+   2222,
+   2175
+  ],
   "titulo": "Construção em área de preservação",
   "area": "Ambiental",
   "pergunta": "Quem construiu perto de rio, praia ou mangue precisa demolir?",
-  "apelidos": "APP, demolição, mata ciliar, 30 metros, Código Florestal, faixa de rio, área urbana consolidada, licença, alvará",
+  "apelidos": "APP, demolição, mata ciliar, 30 metros, Código Florestal, faixa de rio, área urbana consolidada, licença, alvará, área de preservação permanente",
   "pesquisa": "área de preservação permanente construção demolição",
   "noTitulo": "preservacao permanente|ambienta|demoli|curso d.agua|codigo florestal|faixa|marginal|manguezal|restinga|dun",
   "noTexto": "preservacao permanente|non aedificandi|nao edificavel|\\bapps?\\b",
@@ -4531,7 +4804,11 @@
  },
  {
   "slug": "crime-ambiental",
-  "enunciados": [2237, 2238, 2192],
+  "enunciados": [
+   2237,
+   2238,
+   2192
+  ],
   "titulo": "Crime ambiental",
   "area": "Ambiental",
   "pergunta": "Quando desmatar, poluir ou pescar vira crime?",
@@ -4615,7 +4892,10 @@
  },
  {
   "slug": "alimentos-avoengos",
-  "enunciados": [387, 857],
+  "enunciados": [
+   387,
+   857
+  ],
   "titulo": "Pensão paga pelos avós",
   "area": "Família e sucessões",
   "pergunta": "Quando os avós têm de pagar pensão aos netos?",
@@ -4679,7 +4959,14 @@
  },
  {
   "slug": "guarda-e-convivencia",
-  "enunciados": [832, 836, 838, 843, 357, 2103],
+  "enunciados": [
+   832,
+   836,
+   838,
+   843,
+   357,
+   2103
+  ],
   "titulo": "Guarda dos filhos e direito de visita",
   "area": "Família e sucessões",
   "pergunta": "Com quem ficam os filhos e quando a guarda muda?",
@@ -4750,11 +5037,15 @@
  },
  {
   "slug": "poder-familiar-e-adocao",
-  "enunciados": [507, 217, 1812],
+  "enunciados": [
+   507,
+   217,
+   1812
+  ],
   "titulo": "Perda do poder familiar e adoção",
   "area": "Família e sucessões",
   "pergunta": "Quando os pais perdem os filhos e a adoção é autorizada?",
-  "apelidos": "destituição, acolhimento institucional, abrigo, cadastro de adoção, adoção à brasileira, intuitu personae, adoção unilateral, ECA",
+  "apelidos": "destituição, acolhimento institucional, abrigo, cadastro de adoção, adoção à brasileira, intuitu personae, adoção unilateral, ECA, destituição do poder familiar",
   "pesquisa": "destituição do poder familiar",
   "noTitulo": "poder familiar|\\badocao\\b|adotant|adotand|acolhimento (?:institucional|familiar)",
   "noTexto": "poder familiar|\\badocao (?:d[aeo]|unilateral|conjunta|intuitu|a brasileira|avoenga|tardia|postuma|post)|adotant|adotand|cadastro (?:nacional )?de (?:adocao|adotantes)|acolhimento institucional",
@@ -4815,7 +5106,11 @@
  },
  {
   "slug": "valor-da-pensao",
-  "enunciados": [644, 843, 383],
+  "enunciados": [
+   644,
+   843,
+   383
+  ],
   "titulo": "Valor da pensão: aumentar ou diminuir",
   "area": "Família e sucessões",
   "pergunta": "O que faz a pensão subir ou descer?",
@@ -4891,7 +5186,11 @@
  },
  {
   "slug": "fim-da-pensao",
-  "enunciados": [394, 519, 516],
+  "enunciados": [
+   394,
+   519,
+   516
+  ],
   "titulo": "Fim da pensão: filho maior e ex-cônjuge",
   "area": "Família e sucessões",
   "pergunta": "Quando quem paga pensão pode parar de pagar?",
@@ -4960,7 +5259,14 @@
  },
  {
   "slug": "curatela",
-  "enunciados": [645, 1176, 1177, 1179, 1004, 2079],
+  "enunciados": [
+   645,
+   1176,
+   1177,
+   1179,
+   1004,
+   2079
+  ],
   "titulo": "Curatela e interdição",
   "area": "Família e sucessões",
   "pergunta": "Quando alguém passa a precisar de curador, e para quais atos?",
@@ -5407,7 +5713,7 @@
   "titulo": "Associação para o tráfico",
   "area": "Criminal",
   "pergunta": "O que precisa ser provado para condenar alguém por associação para o tráfico?",
-  "apelidos": "art. 35, facção, estabilidade, permanência, lei de drogas, grupo",
+  "apelidos": "art. 35, facção, estabilidade, permanência, lei de drogas, grupo, tráfico de drogas",
   "pesquisa": "associação para o tráfico estabilidade permanência",
   "filtros": {
    "materia": [
@@ -5473,7 +5779,7 @@
   "titulo": "Droga para uso próprio ou tráfico",
   "area": "Criminal",
   "pergunta": "Como os tribunais separam quem usa de quem vende droga?",
-  "apelidos": "usuário, maconha, 40 gramas, art. 28, desclassificação, porte para consumo",
+  "apelidos": "usuário, maconha, 40 gramas, art. 28, desclassificação, porte para consumo, posse de drogas, posse de droga, posse de entorpecentes para uso próprio, porte de drogas, porte de droga, uso de drogas, uso de droga, consumo pessoal de drogas, uso pessoal de drogas, porte para uso próprio, porte de entorpecentes para consumo pessoal",
   "pesquisa": "desclassificação tráfico para uso próprio",
   "filtros": {
    "materia": [
@@ -5692,7 +5998,9 @@
  },
  {
   "slug": "receptacao",
-  "enunciados": [1426],
+  "enunciados": [
+   1426
+  ],
   "titulo": "Receptação: comprar coisa roubada",
   "area": "Criminal",
   "pergunta": "Quem é pego com um bem roubado responde mesmo dizendo que não sabia?",
@@ -6027,7 +6335,9 @@
  },
  {
   "slug": "excesso-de-prazo-na-prisao",
-  "enunciados": [1439],
+  "enunciados": [
+   1439
+  ],
   "titulo": "Preso há muito tempo sem julgamento",
   "area": "Criminal",
   "pergunta": "Quando a demora do processo faz soltar quem está preso?",
@@ -6217,7 +6527,11 @@
  },
  {
   "slug": "livramento-condicional",
-  "enunciados": [1422, 1444, 1452],
+  "enunciados": [
+   1422,
+   1444,
+   1452
+  ],
   "titulo": "Livramento condicional",
   "area": "Execução penal",
   "pergunta": "O que o preso precisa para sair em livramento condicional?",
@@ -6294,7 +6608,10 @@
  },
  {
   "slug": "pena-de-multa",
-  "enunciados": [1451, 1447],
+  "enunciados": [
+   1451,
+   1447
+  ],
   "titulo": "Condenado que não pode pagar a multa",
   "area": "Execução penal",
   "pergunta": "Quem cumpriu a prisão, mas não pagou a multa, fica livre da pena?",
@@ -6361,7 +6678,9 @@
  },
  {
   "slug": "dano-causado-pelo-estado",
-  "enunciados": [1419],
+  "enunciados": [
+   1419
+  ],
   "titulo": "Dano causado pelo Estado",
   "area": "Administrativo",
   "pergunta": "Quando o Estado ou a prefeitura precisa indenizar?",
@@ -6502,7 +6821,10 @@
  },
  {
   "slug": "divida-de-condominio",
-  "enunciados": [574, 1021],
+  "enunciados": [
+   574,
+   1021
+  ],
   "titulo": "Dívida de condomínio",
   "area": "Imobiliário",
   "pergunta": "Quem responde pela dívida do condomínio, e o apartamento pode ser penhorado?",
@@ -6577,7 +6899,9 @@
  },
  {
   "slug": "carro-usado-com-defeito",
-  "enunciados": [314],
+  "enunciados": [
+   314
+  ],
   "titulo": "Carro usado com defeito",
   "area": "Consumidor",
   "pergunta": "Quem compra carro usado com defeito tem direito a devolver ou ser indenizado?",
@@ -6642,7 +6966,11 @@
  },
  {
   "slug": "cheque-e-nota-promissoria",
-  "enunciados": [65, 797, 805],
+  "enunciados": [
+   65,
+   797,
+   805
+  ],
   "titulo": "Cheque e nota promissória antigos",
   "area": "Civil",
   "pergunta": "Cheque ou nota promissória vencidos há anos ainda podem ser cobrados?",
@@ -6715,8 +7043,21 @@
  },
  {
   "slug": "superendividamento",
-  "enunciados": [1786, 923],
-  "orientacoes": {"fonasuper": [1, 2, 3, 5, 7, 8, 16]},
+  "enunciados": [
+   1786,
+   923
+  ],
+  "orientacoes": {
+   "fonasuper": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    16
+   ]
+  },
   "titulo": "Superendividamento",
   "area": "Bancário",
   "pergunta": "Quem deve mais do que consegue pagar pode renegociar tudo na Justiça?",
@@ -6844,12 +7185,23 @@
  },
  {
   "slug": "tratamento-de-autismo",
-  "enunciados": [2290, 2300],
-  "orientacoes": {"cnj-saude": [99, 165, 139, 164, 142]},
+  "enunciados": [
+   2290,
+   2300
+  ],
+  "orientacoes": {
+   "cnj-saude": [
+    99,
+    165,
+    139,
+    164,
+    142
+   ]
+  },
   "titulo": "Plano de saúde e tratamento de autismo",
   "area": "Saúde",
   "pergunta": "O plano de saúde precisa pagar as terapias da criança com autismo?",
-  "apelidos": "TEA, ABA, terapia ocupacional, fonoaudiologia, psicopedagogia, número de sessões, rol da ANS, clínica fora da rede, coparticipação",
+  "apelidos": "TEA, ABA, terapia ocupacional, fonoaudiologia, psicopedagogia, número de sessões, rol da ANS, clínica fora da rede, coparticipação, transtorno do espectro autista, terapia ABA",
   "pesquisa": "transtorno do espectro autista plano de saúde terapia",
   "noTitulo": "autis|espectro|\\btea\\b|multidisciplinar|plano de saude|\\baba\\b",
   "noTexto": "autis|\\btea\\b",
@@ -6923,7 +7275,10 @@
  },
  {
   "slug": "divida-parada-na-justica",
-  "enunciados": [830, 2116],
+  "enunciados": [
+   830,
+   2116
+  ],
   "titulo": "Dívida parada na Justiça (prescrição intercorrente)",
   "area": "Processo civil",
   "pergunta": "A cobrança que ficou anos parada pode ser encerrada?",
@@ -6983,7 +7338,9 @@
  },
  {
   "slug": "tempo-para-progredir",
-  "enunciados": [1445],
+  "enunciados": [
+   1445
+  ],
   "titulo": "Tempo de pena para mudar de regime",
   "area": "Execução penal",
   "pergunta": "Quanto da pena é preciso cumprir para mudar de regime?",
@@ -7279,7 +7636,10 @@
  },
  {
   "slug": "citacao-por-edital",
-  "enunciados": [1029, 2116],
+  "enunciados": [
+   1029,
+   2116
+  ],
   "titulo": "Citação por edital",
   "area": "Processo civil",
   "pergunta": "Quando a citação por edital pode ser anulada?",
@@ -7414,7 +7774,10 @@
  },
  {
   "slug": "leilao-de-imovel-financiado",
-  "enunciados": [638, 849],
+  "enunciados": [
+   638,
+   849
+  ],
   "titulo": "Casa financiada: atraso e leilão",
   "area": "Imobiliário",
   "pergunta": "Quando o leilão da casa financiada pode ser barrado ou anulado?",
@@ -7487,7 +7850,10 @@
  },
  {
   "slug": "fiador",
-  "enunciados": [600, 480],
+  "enunciados": [
+   600,
+   480
+  ],
   "titulo": "Fiador: até quando responde",
   "area": "Civil",
   "pergunta": "Quando o fiador deixa de responder pela dívida?",
@@ -8529,7 +8895,7 @@
   "titulo": "Dívida trabalhista cobrada dos sócios",
   "area": "Trabalhista",
   "pergunta": "Quando os sócios pagam a dívida trabalhista da empresa?",
-  "apelidos": "desconsideração da personalidade jurídica, IDPJ, teoria menor, sócio retirante, execução, penhora",
+  "apelidos": "desconsideração da personalidade jurídica, IDPJ, teoria menor, sócio retirante, execução, penhora, incidente de desconsideração da personalidade jurídica",
   "tribunais": [
    "TST"
   ],
@@ -9861,5 +10227,3173 @@
     "link": "https://www2.camara.leg.br/legin/fed/lei/2017/lei-13467-13-julho-2017-785204-publicacaooriginal-153369-pl.html"
    }
   ]
+ },
+ {
+  "slug": "prescricao-civil",
+  "titulo": "Prescrição de dívidas e indenizações civis",
+  "area": "Civil",
+  "pergunta": "Qual é o prazo de prescrição para cobrar uma dívida ou indenização cível e quando ele começa a contar?",
+  "apelidos": "art. 205, art. 206, prazo trienal, prazo decenal, actio nata, responsabilidade contratual, extracontratual",
+  "pesquisa": "prescrição \"reparação civil\"",
+  "tambem": [
+   "prescrição \"prazo decenal\" contratual",
+   "prescrição \"prazo trienal\" indenização",
+   "prescrição \"actio nata\" ciência inequívoca"
+  ],
+  "noTitulo": "prescric",
+  "noTexto": "prescric|trienal|decenal|quinquenal|206|205",
+  "foraDoTitulo": "penal|crime|fiscal|tributari|previdenci|trabalh",
+  "lados": {
+   "favor": "Afastaram a prescrição",
+   "contra": "Reconheceram a prescrição"
+  },
+  "partes": {
+   "autor": "autor(?:a|es)?|credor(?:a|es)?|consumidor(?:a|es)?",
+   "reu": "reu|re|reus|devedor(?:a|es)?|banco|empresa|segurador"
+  },
+  "nomes": {
+   "autor": "Quem cobra",
+   "reu": "Quem alega prescrição"
+  },
+  "recortes": [
+   {
+    "nome": "Prazo de 3 anos (extracontratual)",
+    "regra": "trienal|tres anos|206,? ?§ ?3"
+   },
+   {
+    "nome": "Prazo de 10 anos (contratual)",
+    "regra": "decenal|dez anos|art\\.? ?205"
+   },
+   {
+    "nome": "Prazo de 5 anos",
+    "regra": "quinquenal|cinco anos|206,? ?§ ?5"
+   },
+   {
+    "nome": "Início pela ciência do dano (actio nata)",
+    "regra": "actio nata|ciencia inequivoca|conhecimento d[ao] (?:dano|lesao)"
+   },
+   {
+    "nome": "Interrupção ou suspensão",
+    "regra": "interrupcao|suspensao|citacao valida|protesto"
+   }
+  ],
+  "sumulas": [
+   278
+  ],
+  "temas": [],
+  "vigiar": "prescric.*reparacao civil|prazo prescricional.*contratual"
+ },
+ {
+  "slug": "dano-estetico",
+  "titulo": "Dano estético e cumulação com dano moral",
+  "area": "Civil",
+  "pergunta": "Quando cabe indenização por dano estético além do dano moral?",
+  "apelidos": "cicatriz, deformidade, sequela estética, Súmula 387, aleijão, marca permanente",
+  "pesquisa": "\"dano estético\"",
+  "tambem": [
+   "\"danos estéticos\" indenização",
+   "\"dano estético\" \"Súmula 387\"",
+   "\"dano estético\" cicatriz"
+  ],
+  "noTitulo": "estetic",
+  "noTexto": "estetic",
+  "foraDoTitulo": "trabalh|previdenci|penal|crime",
+  "lados": {
+   "favor": "Reconheceram ou mantiveram o dano estético",
+   "contra": "Negaram ou reduziram o dano estético"
+  },
+  "partes": {
+   "autor": "vitima|paciente|autor(?:a|es)?",
+   "reu": "medic[oa]|hospital|clinica|segurador|empresa|condutor|municipio|estado"
+  },
+  "nomes": {
+   "autor": "Vítima",
+   "reu": "Quem causou o dano"
+  },
+  "recortes": [
+   {
+    "nome": "Cumulação com dano moral",
+    "regra": "cumulac|sumula 387|autonomo"
+   },
+   {
+    "nome": "Cicatriz ou marca permanente",
+    "regra": "cicatriz|permanente|definitiv|irreversivel|deformidade"
+   },
+   {
+    "nome": "Perícia médica",
+    "regra": "pericia|laudo pericial|perito"
+   },
+   {
+    "nome": "Acidente de trânsito",
+    "regra": "acidente de transito|colisao|atropelamento"
+   },
+   {
+    "nome": "Procedimento médico ou estético",
+    "regra": "cirurgia|erro medico|procedimento estetico|hospital|dentista|odontolog"
+   }
+  ],
+  "sumulas": [
+   387
+  ],
+  "temas": [],
+  "vigiar": "dano estetico|danos esteticos"
+ },
+ {
+  "slug": "lucros-cessantes",
+  "titulo": "Lucros cessantes: prova do prejuízo",
+  "area": "Civil",
+  "pergunta": "O que é preciso provar para receber indenização por lucros cessantes?",
+  "apelidos": "o que deixou de ganhar, dano material, faturamento, lucro hipotético, prova efetiva",
+  "pesquisa": "\"lucros cessantes\"",
+  "tambem": [
+   "\"lucros cessantes\" comprovação prova",
+   "\"lucros cessantes\" \"dano hipotético\"",
+   "\"lucros cessantes\" veículo trabalho"
+  ],
+  "noTitulo": "lucros? cessantes?",
+  "noTexto": "lucros? cessantes?",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|imovel na planta",
+  "lados": {
+   "favor": "Reconheceram ou mantiveram os lucros cessantes",
+   "contra": "Negaram os lucros cessantes"
+  },
+  "partes": {
+   "autor": "autor(?:a|es)?|vitima|empresa autora|motorista",
+   "reu": "reu|re|segurador|empresa|concessionaria|construtora|municipio|estado"
+  },
+  "nomes": {
+   "autor": "Quem pediu indenização",
+   "reu": "Quem contestou"
+  },
+  "recortes": [
+   {
+    "nome": "Falta de prova efetiva (lucro hipotético)",
+    "regra": "hipotetic|presumid|nao comprov|ausencia de prova|sem prova|prova efetiva"
+   },
+   {
+    "nome": "Veículo de trabalho parado",
+    "regra": "caminhao|taxi|uber|aplicativo|veiculo de trabalho|motorista profissional|frete"
+   },
+   {
+    "nome": "Atraso ou defeito em imóvel",
+    "regra": "imovel|aluguel|atraso na entrega|locacao"
+   },
+   {
+    "nome": "Apuração em liquidação de sentença",
+    "regra": "liquidacao de sentenca|arbitramento"
+   },
+   {
+    "nome": "Empresa ou atividade comercial",
+    "regra": "faturamento|atividade comercial|estabelecimento|balanco|contabil"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   834
+  ],
+  "vigiar": "lucros cessantes"
+ },
+ {
+  "slug": "seguro-automovel",
+  "titulo": "Seguro de carro: recusa por embriaguez ou risco",
+  "area": "Civil",
+  "pergunta": "Quando a seguradora pode recusar a indenização do seguro de veículo?",
+  "apelidos": "seguro auto, embriaguez ao volante, agravamento do risco, motorista não declarado, atraso no prêmio, sinistro",
+  "pesquisa": "seguro veículo embriaguez",
+  "tambem": [
+   "seguro veículo \"agravamento do risco\"",
+   "seguro automóvel recusa indenização",
+   "seguro veículo atraso prêmio"
+  ],
+  "noTitulo": "segur|securitari|sinistro",
+  "noTexto": "segurador|securitari|veiculo|automovel",
+  "foraDoTitulo": "dpvat|seguro de vida|invalidez|previdenci|penal|crime|prestamista",
+  "lados": {
+   "favor": "Obrigaram a seguradora a indenizar",
+   "contra": "Mantiveram a recusa da seguradora"
+  },
+  "partes": {
+   "autor": "segurad[oa]|autor(?:a|es)?|proprietari",
+   "reu": "segurador[ae]s?|associacao|protecao veicular"
+  },
+  "nomes": {
+   "autor": "Segurado",
+   "reu": "Seguradora"
+  },
+  "recortes": [
+   {
+    "nome": "Embriaguez do condutor",
+    "regra": "embriag|alcool|etilometro|bafometro"
+   },
+   {
+    "nome": "Agravamento intencional do risco",
+    "regra": "agravamento (?:intencional )?d[eo] risco|art\\.? ?768"
+   },
+   {
+    "nome": "Condutor diferente ou perfil",
+    "regra": "condutor principal|terceiro condutor|perfil|habilitacao|cnh"
+   },
+   {
+    "nome": "Atraso no pagamento do prêmio",
+    "regra": "atraso|inadimpl|premio|interpelacao|sumula 616|notificacao previa"
+   },
+   {
+    "nome": "Transferência do veículo sem aviso",
+    "regra": "transferencia|alienacao|sumula 465"
+   }
+  ],
+  "sumulas": [
+   465,
+   616
+  ],
+  "temas": [],
+  "vigiar": "seguro.*veiculo|seguradora.*embriaguez|agravamento.*risco"
+ },
+ {
+  "slug": "clausula-penal-multa",
+  "titulo": "Multa contratual (cláusula penal) e redução",
+  "area": "Civil",
+  "pergunta": "Quando o juiz pode reduzir a multa prevista em contrato por ser excessiva?",
+  "apelidos": "art. 413 do Código Civil, multa rescisória, cláusula penal moratória, compensatória, desproporcional",
+  "pesquisa": "\"cláusula penal\" redução",
+  "tambem": [
+   "\"cláusula penal\" \"art. 413\"",
+   "\"multa contratual\" abusiva redução",
+   "\"cláusula penal\" compensatória moratória"
+  ],
+  "noTitulo": "clausula penal|multa (?:contratual|rescisoria|moratoria|compensatoria)",
+  "noTexto": "clausula penal|art\\.? ?413|multa contratual|multa rescisoria",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|transito|astreintes|523",
+  "lados": {
+   "favor": "Reduziram ou afastaram a multa",
+   "contra": "Mantiveram a multa contratual"
+  },
+  "partes": {
+   "autor": "devedor|contratante|comprador|locatario|autor(?:a|es)?",
+   "reu": "credor|vendedor|locador|construtora|empresa"
+  },
+  "nomes": {
+   "autor": "Quem pediu redução",
+   "reu": "Quem cobrou a multa"
+  },
+  "recortes": [
+   {
+    "nome": "Cumprimento parcial do contrato",
+    "regra": "cumprimento parcial|adimplemento parcial|parcialmente cumprida|art\\.? ?413"
+   },
+   {
+    "nome": "Valor excessivo ou desproporcional",
+    "regra": "excessiv|desproporcional|abusiv|exorbitante|equidade"
+   },
+   {
+    "nome": "Cumulação com lucros cessantes ou perdas e danos",
+    "regra": "cumulac|perdas e danos|lucros cessantes|tema 970"
+   },
+   {
+    "nome": "Contrato de locação",
+    "regra": "locacao|aluguel|locatario|desocupacao"
+   },
+   {
+    "nome": "Inversão da multa contra a empresa",
+    "regra": "inversao|simetria|tema 971"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   970,
+   971
+  ],
+  "vigiar": "clausula penal"
+ },
+ {
+  "slug": "furto-estacionamento",
+  "titulo": "Furto ou dano em estacionamento",
+  "area": "Civil",
+  "pergunta": "Shopping, supermercado, empresa ou condomínio responde por furto ou dano em estacionamento?",
+  "apelidos": "Súmula 130 do STJ, carro furtado no estacionamento, shopping, supermercado, condomínio, guarda do veículo",
+  "pesquisa": "furto estacionamento",
+  "tambem": [
+   "dano veículo estacionamento \"Súmula 130\"",
+   "furto veículo estacionamento supermercado",
+   "furto estacionamento condomínio"
+  ],
+  "noTitulo": "estacionamento|sumula 130",
+  "noTexto": "estacionamento",
+  "foraDoTitulo": "penal|crime|trabalh|tributari|transito",
+  "lados": {
+   "favor": "Condenaram o estabelecimento ou condomínio",
+   "contra": "Afastaram a responsabilidade"
+  },
+  "partes": {
+   "autor": "cliente|consumidor|proprietario|seguradora|autor(?:a|es)?",
+   "reu": "supermercado|shopping|condominio|empresa|estacionamento|banco|hospital|universidade"
+  },
+  "nomes": {
+   "autor": "Cliente ou proprietário",
+   "reu": "Estabelecimento ou condomínio"
+  },
+  "recortes": [
+   {
+    "nome": "Estacionamento gratuito de loja ou shopping",
+    "regra": "gratuito|supermercado|shopping|hipermercado|loja|estabelecimento comercial"
+   },
+   {
+    "nome": "Condomínio residencial ou comercial",
+    "regra": "condominio|convencao condominial|garagem"
+   },
+   {
+    "nome": "Estacionamento aberto ou via pública",
+    "regra": "via publica|aberto|sem controle|cancelas?|vigilancia"
+   },
+   {
+    "nome": "Falta de prova de que o carro estava lá",
+    "regra": "nao comprov|ausencia de prova|ticket|comprovante|cameras?|boletim de ocorrencia"
+   },
+   {
+    "nome": "Objetos deixados dentro do carro",
+    "regra": "pertences|objetos|estepe|arrombamento|interior do veiculo"
+   }
+  ],
+  "sumulas": [
+   130
+  ],
+  "temas": [],
+  "vigiar": "furto.*estacionamento|dano.*estacionamento"
+ },
+ {
+  "slug": "direito-de-vizinhanca",
+  "titulo": "Direito de vizinhança: barulho, obra e uso nocivo",
+  "area": "Civil",
+  "pergunta": "Quando o vizinho pode ser obrigado a parar barulho, obra ou incômodo e pagar indenização?",
+  "apelidos": "perturbação do sossego, barulho, infiltração, muro, árvore, janela, uso nocivo da propriedade, art. 1.277",
+  "pesquisa": "\"direito de vizinhança\"",
+  "tambem": [
+   "\"uso nocivo\" propriedade vizinho",
+   "\"direito de vizinhança\" barulho sossego",
+   "\"direito de vizinhança\" infiltração obra"
+  ],
+  "noTitulo": "vizinhanc|uso nocivo|sossego|infiltracao",
+  "noTexto": "vizinhanc|1\\.?277|uso nocivo|sossego",
+  "foraDoTitulo": "penal|crime|contravencao|trabalh|tributari",
+  "lados": {
+   "favor": "Acolheram o pedido contra o vizinho",
+   "contra": "Negaram o pedido contra o vizinho"
+  },
+  "partes": {
+   "autor": "vizinho|morador|proprietario|autor(?:a|es)?",
+   "reu": "vizinho|condominio|empresa|estabelecimento|bar|igreja|construtora"
+  },
+  "nomes": {
+   "autor": "Quem reclamou",
+   "reu": "Vizinho ou estabelecimento"
+  },
+  "recortes": [
+   {
+    "nome": "Barulho ou poluição sonora",
+    "regra": "barulho|ruido|sonor|sossego|decibeis|musica|latido|animal"
+   },
+   {
+    "nome": "Infiltração, umidade ou obra vizinha",
+    "regra": "infiltrac|umidade|rachadura|trinca|obra|construcao|muro|esgoto|agua pluvial"
+   },
+   {
+    "nome": "Janela, vista ou distância mínima",
+    "regra": "janela|devassamento|metro e meio|1,5|privacidade"
+   },
+   {
+    "nome": "Prova pericial ou medição técnica",
+    "regra": "pericia|laudo|vistoria|decibelimetro|boletim"
+   },
+   {
+    "nome": "Dano moral por abalo ao sossego",
+    "regra": "dano moral|danos morais|mero aborrecimento"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "direito de vizinhanca|uso nocivo da propriedade"
+ },
+ {
+  "slug": "protesto-indevido",
+  "titulo": "Protesto indevido de título e dano moral",
+  "area": "Civil",
+  "pergunta": "Protesto indevido em cartório gera dano moral automático e quem responde por ele?",
+  "apelidos": "cartório de protesto, sustação de protesto, título pago, Súmula 475, Súmula 476, endosso-mandato, dano moral in re ipsa",
+  "pesquisa": "\"protesto indevido\"",
+  "tambem": [
+   "\"protesto indevido\" \"dano moral\"",
+   "\"protesto indevido\" \"endosso-mandato\"",
+   "\"protesto indevido\" \"Súmula 385\""
+  ],
+  "noTitulo": "protesto",
+  "noTexto": "protesto",
+  "foraDoTitulo": "falencia|tributari|cda|execucao fiscal|penal|trabalh",
+  "lados": {
+   "favor": "Condenaram por protesto indevido",
+   "contra": "Afastaram a condenação ou o dano moral"
+  },
+  "partes": {
+   "autor": "autor(?:a|es)?|protestad[oa]|consumidor|empresa autora",
+   "reu": "credor|banco|endossatari|empresa|factoring|cartorio|tabeliao"
+  },
+  "nomes": {
+   "autor": "Quem foi protestado",
+   "reu": "Quem protestou ou banco"
+  },
+  "recortes": [
+   {
+    "nome": "Dano moral presumido (in re ipsa)",
+    "regra": "in re ipsa|presumid|dispensa prova"
+   },
+   {
+    "nome": "Pessoa jurídica protestada",
+    "regra": "pessoa juridica|honra objetiva|sumula 227"
+   },
+   {
+    "nome": "Inscrição anterior legítima (Súmula 385)",
+    "regra": "sumula 385|preexistente|anotacao anterior"
+   },
+   {
+    "nome": "Banco com endosso-mandato ou translativo",
+    "regra": "endosso.?mandato|endosso translativo|sumula 475|sumula 476"
+   },
+   {
+    "nome": "Dívida já paga ou falta de baixa",
+    "regra": "quitad|paga|pagamento|cancelamento do protesto|baixa|tema 725"
+   }
+  ],
+  "sumulas": [
+   385,
+   475,
+   476
+  ],
+  "temas": [
+   463,
+   464,
+   465,
+   725
+  ],
+  "vigiar": "protesto indevido"
+ },
+ {
+  "slug": "enriquecimento-sem-causa",
+  "titulo": "Enriquecimento sem causa e restituição de valores",
+  "area": "Civil",
+  "pergunta": "Quando alguém pode cobrar de volta um valor com base no enriquecimento sem causa?",
+  "apelidos": "art. 884 do Código Civil, enriquecimento ilícito, pagamento indevido, devolução de dinheiro, ação subsidiária",
+  "pesquisa": "\"enriquecimento sem causa\"",
+  "tambem": [
+   "\"enriquecimento sem causa\" restituição devolução",
+   "\"enriquecimento sem causa\" \"art. 884\"",
+   "\"enriquecimento sem causa\" prescrição"
+  ],
+  "noTitulo": "enriquecimento sem causa|enriquecimento ilicito|restituicao de valores",
+  "noTexto": "enriquecimento sem causa|art\\.? ?884|885|886",
+  "foraDoTitulo": "improbidade|penal|crime|trabalh|tributari|previdenci",
+  "lados": {
+   "favor": "Reconheceram o direito à restituição",
+   "contra": "Negaram a restituição"
+  },
+  "partes": {
+   "autor": "autor(?:a|es)?|credor|pagador",
+   "reu": "reu|re|reus|empresa|banco|beneficiario"
+  },
+  "nomes": {
+   "autor": "Quem pediu devolução",
+   "reu": "Quem recebeu o valor"
+  },
+  "recortes": [
+   {
+    "nome": "Caráter subsidiário (art. 886 do CC)",
+    "regra": "subsidiari|art\\.? ?886|outro meio|acao propria"
+   },
+   {
+    "nome": "Prescrição de 3 anos",
+    "regra": "prescric|trienal|tres anos|206,? ?§ ?3"
+   },
+   {
+    "nome": "Existência de contrato ou causa jurídica",
+    "regra": "causa juridica|contrato valido|previsao contratual|justa causa"
+   },
+   {
+    "nome": "Transferência ou pagamento por engano",
+    "regra": "erro|engano|pix|transferencia|pagamento indevido|indebito"
+   },
+   {
+    "nome": "Serviço prestado sem contrato escrito",
+    "regra": "prestacao de servico|servico prestado|sem contrato|contraprestacao"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "enriquecimento sem causa"
+ },
+ {
+  "slug": "perda-de-uma-chance",
+  "titulo": "Responsabilidade civil pela perda de uma chance",
+  "area": "Civil",
+  "pergunta": "Quando cabe indenização pela perda de uma chance séria e real?",
+  "apelidos": "chance séria e real, erro de advogado, perda de prazo, erro médico chance de cura, probabilidade",
+  "pesquisa": "\"perda de uma chance\"",
+  "tambem": [
+   "\"perda de uma chance\" advogado prazo",
+   "\"perda de uma chance\" médico",
+   "\"perda de uma chance\" \"séria e real\""
+  ],
+  "noTitulo": "perda de uma chance|perda da chance",
+  "noTexto": "perda d[ea] uma? chance",
+  "foraDoTitulo": "trabalh|penal|crime|tributari",
+  "lados": {
+   "favor": "Reconheceram a perda de uma chance",
+   "contra": "Afastaram a perda de uma chance"
+  },
+  "partes": {
+   "autor": "autor(?:a|es)?|cliente|paciente|candidato|vitima",
+   "reu": "advogad[oa]|escritorio|medic[oa]|hospital|empresa|estado|municipio|banco"
+  },
+  "nomes": {
+   "autor": "Quem alegou a perda",
+   "reu": "Quem contestou"
+  },
+  "recortes": [
+   {
+    "nome": "Chance séria e real vs. mera expectativa",
+    "regra": "seria e real|probabilidade|mera expectativa|hipotetic|remota"
+   },
+   {
+    "nome": "Erro de advogado ou perda de prazo",
+    "regra": "advogad|perda de prazo|recurso nao interposto|mandato|procuracao"
+   },
+   {
+    "nome": "Atendimento médico ou diagnóstico tardio",
+    "regra": "medic|hospital|diagnostico|cura|sobrevida|tratamento|clinica"
+   },
+   {
+    "nome": "Concurso, licitação ou emprego",
+    "regra": "concurso|licitacao|emprego|vaga|selecao"
+   },
+   {
+    "nome": "Valor proporcional à chance",
+    "regra": "proporcional|percentual|nao equivale ao resultado|valor integral"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "perda de uma chance"
+ },
+ {
+  "slug": "devolucao-em-dobro",
+  "titulo": "Devolução em dobro de cobrança indevida (art. 42 do CDC)",
+  "area": "Consumidor",
+  "pergunta": "Quando o consumidor tem direito à devolução em dobro do que pagou indevidamente?",
+  "apelidos": "repetição de indébito em dobro, parágrafo único do art. 42 do CDC, má-fé, boa-fé objetiva, Tema 929, engano justificável",
+  "pesquisa": "\"repetição de indébito\" dobro consumidor",
+  "tambem": [
+   "\"devolução em dobro\" \"art. 42\" CDC",
+   "\"restituição em dobro\" \"boa-fé objetiva\"",
+   "\"repetição do indébito\" \"em dobro\" \"engano justificável\""
+  ],
+  "noTitulo": "indebit|dobro|cobranca indevida|restituicao",
+  "noTexto": "dobro|art\\.? ?42|tema 929|engano justificavel",
+  "foraDoTitulo": "tributari|fiscal|trabalh|previdenci|penal|crime",
+  "lados": {
+   "favor": "Determinaram a devolução em dobro",
+   "contra": "Afastaram a devolução em dobro (simples ou negada)"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|autor(?:a|es)?|cliente",
+   "reu": "banco|instituicao financeira|fornecedor|empresa|operadora|concessionaria|seguradora"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Fornecedor ou banco"
+  },
+  "recortes": [
+   {
+    "nome": "Dispensa de prova de má-fé (Tema 929)",
+    "regra": "tema 929|boa.?fe objetiva|dispensa.*ma.?fe|independe.*ma.?fe|earesp"
+   },
+   {
+    "nome": "Engano justificável afastando o dobro",
+    "regra": "engano justificavel|erro escusavel|forma simples|restituicao simples"
+   },
+   {
+    "nome": "Modulação a partir de 30/03/2021",
+    "regra": "modulacao|30/03/2021|30\\.03\\.2021|anterior a"
+   },
+   {
+    "nome": "Cobrança bancária ou empréstimo",
+    "regra": "banco|emprestimo|consignado|tarifa|conta corrente|cartao"
+   },
+   {
+    "nome": "Serviço público (água, luz, telefonia)",
+    "regra": "agua|esgoto|energia|telefonia|concessionaria"
+   }
+  ],
+  "sumulas": [
+   322
+  ],
+  "temas": [
+   929
+  ],
+  "vigiar": "repeticao.*indebito.*dobro|restituicao em dobro|art\\.? ?42.*cdc"
+ },
+ {
+  "slug": "compra-pela-internet",
+  "titulo": "Compra pela internet: atraso, cancelamento e direito de arrependimento",
+  "area": "Consumidor",
+  "pergunta": "Quais os direitos do consumidor em compras online com atraso, cancelamento, fraude ou arrependimento em 7 dias?",
+  "apelidos": "e-commerce, marketplace, direito de arrependimento, art. 49 do CDC, pedido cancelado, produto não entregue, golpe na loja virtual",
+  "pesquisa": "\"compra pela internet\" consumidor",
+  "tambem": [
+   "\"direito de arrependimento\" \"art. 49\" CDC",
+   "marketplace responsabilidade solidária entrega",
+   "\"comércio eletrônico\" consumidor entrega"
+  ],
+  "noTitulo": "internet|eletronic|online|marketplace|arrependimento|nao entrega|compra virtual",
+  "noTexto": "internet|eletronic|online|marketplace|art\\.? ?49|arrependimento|site",
+  "foraDoTitulo": "penal|crime|estelionato|tributari|trabalh|previdenci",
+  "lados": {
+   "favor": "Condenaram a loja ou marketplace",
+   "contra": "Afastaram a condenação ou o dano moral"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|comprador(?:a|es)?|autor(?:a|es)?",
+   "reu": "loja|empresa|fornecedor|marketplace|intermediador|vendedor|site"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Loja ou marketplace"
+  },
+  "recortes": [
+   {
+    "nome": "Direito de arrependimento em 7 dias (art. 49)",
+    "regra": "arrependimento|art\\.? ?49|sete dias|7 dias"
+   },
+   {
+    "nome": "Responsabilidade do marketplace",
+    "regra": "marketplace|intermediacao|cadeia de fornecimento|solidaria"
+   },
+   {
+    "nome": "Produto não entregue ou atraso na entrega",
+    "regra": "nao entreg|atraso na entrega|inadimplemento|extravio"
+   },
+   {
+    "nome": "Cancelamento unilateral ou erro de preço",
+    "regra": "cancelamento unilateral|erro grosseiro|preco vil|oferta"
+   },
+   {
+    "nome": "Dano moral vs. mero aborrecimento",
+    "regra": "dano moral|danos morais|mero aborrecimento|dissabor"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "compra.*internet|comercio eletronico|marketplace|direito de arrependimento"
+ },
+ {
+  "slug": "vicio-do-produto",
+  "titulo": "Produto com defeito (vício do produto e prazo de 30 dias)",
+  "area": "Consumidor",
+  "pergunta": "Quando o consumidor pode exigir troca, devolução do dinheiro ou indenização por produto com defeito?",
+  "apelidos": "art. 18 do CDC, prazo de 30 dias, assistência técnica, garantia legal, produto essencial, decadência art. 26",
+  "pesquisa": "\"vício do produto\" consumidor",
+  "tambem": [
+   "\"vício do produto\" \"art. 18\" \"30 dias\"",
+   "\"vício oculto\" garantia decadência consumidor",
+   "\"vício do produto\" veículo defeito"
+  ],
+  "noTitulo": "vicio d[eo] produto|defeito d[eo] produto|vicio oculto|garantia",
+  "noTexto": "vicio|art\\.? ?18|art\\.? ?26|30 dias|trinta dias|assistencia tecnica",
+  "foraDoTitulo": "imovel|construcao|obra|penal|crime|trabalh|tributari|previdenci",
+  "lados": {
+   "favor": "Reconheceram o vício ou condenaram o fornecedor",
+   "contra": "Afastaram a condenação ou reconheceram decadência"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|comprador(?:a|es)?|autor(?:a|es)?",
+   "reu": "fabricante|fornecedor|concessionaria|loja|empresa|vendedor"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Fabricante ou loja"
+  },
+  "recortes": [
+   {
+    "nome": "Prazo de 30 dias para conserto (art. 18)",
+    "regra": "30 dias|trinta dias|art\\.? ?18|assistencia tecnica"
+   },
+   {
+    "nome": "Vício oculto e critério da vida útil",
+    "regra": "vicio oculto|vida util|decadencia|art\\.? ?26"
+   },
+   {
+    "nome": "Veículo novo ou usado com defeito",
+    "regra": "veiculo|automovel|carro|concessionaria|montadora"
+   },
+   {
+    "nome": "Produto essencial (troca imediata)",
+    "regra": "produto essencial|essencialidade|geladeira|celular|fogao"
+   },
+   {
+    "nome": "Responsabilidade solidária fabricante e loja",
+    "regra": "solidari|cadeia de fornecimento|fabricante|comerciante"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "vicio do produto|vicio oculto.*cdc|art\\.? ?18.*cdc"
+ },
+ {
+  "slug": "telefonia-cobranca",
+  "titulo": "Telefonia e internet: cobrança indevida, cancelamento e suspensão",
+  "area": "Consumidor",
+  "pergunta": "Quando operadoras de telefonia ou internet são condenadas por cobrança indevida, corte de linha ou falha na prestação?",
+  "apelidos": "operadora de celular, plano de internet, corte indevido, portabilidade, fidelidade, cancelamento, Súmula 356",
+  "pesquisa": "telefonia \"cobrança indevida\" consumidor",
+  "tambem": [
+   "telefonia \"suspensão indevida\" serviço",
+   "telefonia cancelamento contrato \"dano moral\"",
+   "operadora telefonia \"fidelidade\" multa"
+  ],
+  "noTitulo": "telefoni|operadora|internet|linha telefonica|telecomunicac",
+  "noTexto": "telefoni|telecomunicac|operadora|linha|assinatura|fatura|portabilidade",
+  "foraDoTitulo": "tributari|icms|penal|crime|trabalh|previdenci|interceptacao",
+  "lados": {
+   "favor": "Condenaram a operadora",
+   "contra": "Afastaram a condenação ou o dano moral"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|assinante|usuario|autor(?:a|es)?",
+   "reu": "operadora|telefonia|empresa|concessionaria|fornecedor"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Operadora"
+  },
+  "recortes": [
+   {
+    "nome": "Cobrança de serviço não contratado ou pós-cancelamento",
+    "regra": "nao contratad|apos.*cancelamento|cobranca indevida|fatura"
+   },
+   {
+    "nome": "Suspensão ou bloqueio indevido da linha",
+    "regra": "suspensao|bloqueio|corte|interrupcao"
+   },
+   {
+    "nome": "Negativação indevida por conta de telefone",
+    "regra": "negativac|cadastro de inadimplentes|spc|serasa|restricao"
+   },
+   {
+    "nome": "Multa de fidelidade",
+    "regra": "fidelidade|permanencia minima|multa rescisoria"
+   },
+   {
+    "nome": "Falha de portabilidade ou call center",
+    "regra": "portabilidade|call center|atendimento|protocolo"
+   }
+  ],
+  "sumulas": [
+   356
+  ],
+  "temas": [],
+  "vigiar": "telefonia.*cobranca|operadora.*telefonia"
+ },
+ {
+  "slug": "divida-prescrita-serasa",
+  "titulo": "Dívida prescrita: cobrança extrajudicial e Serasa Limpa Nome",
+  "area": "Consumidor",
+  "pergunta": "O credor pode cobrar extrajudicialmente ou exibir dívida prescrita em plataformas como Serasa Limpa Nome?",
+  "apelidos": "Serasa Limpa Nome, conta atrasada, dívida caducada, prescrição 5 anos, Tema 1264, score de crédito",
+  "pesquisa": "\"dívida prescrita\" \"cobrança extrajudicial\"",
+  "tambem": [
+   "\"dívida prescrita\" \"Serasa\" plataforma",
+   "\"dívida prescrita\" \"dano moral\" cobrança",
+   "\"dívida prescrita\" \"Limpa Nome\""
+  ],
+  "noTitulo": "prescrit|serasa|limpa nome|cobranca extrajudicial|inexigibilidade",
+  "noTexto": "divida prescrita|debito prescrito|limpa nome|plataforma|extrajudicial|tema 1264",
+  "foraDoTitulo": "tributari|fiscal|penal|crime|trabalh|previdenci",
+  "lados": {
+   "favor": "Proibiram a cobrança ou condenaram o credor",
+   "contra": "Permitiram a oferta ou afastaram o dano moral"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|devedor(?:a|es)?|autor(?:a|es)?",
+   "reu": "credor|banco|empresa|serasa|recuperadora|cessionaria"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Credor ou plataforma"
+  },
+  "recortes": [
+   {
+    "nome": "Plataforma Serasa Limpa Nome / negociação",
+    "regra": "limpa nome|plataforma|acordo|renegociacao|feirao"
+   },
+   {
+    "nome": "Inexigibilidade da dívida prescrita (REsp / Tema 1264)",
+    "regra": "inexigibil|nao pode ser cobrad|tema 1264|impossibilidade de cobranca"
+   },
+   {
+    "nome": "Impacto no score de crédito",
+    "regra": "score|pontuacao|credito|restricao|negativacao"
+   },
+   {
+    "nome": "Dano moral vs. mero aborrecimento",
+    "regra": "dano moral|danos morais|nao gera dano moral|in re ipsa|mero aborrecimento"
+   },
+   {
+    "nome": "Cessão de crédito (empresa recuperadora)",
+    "regra": "cessao de credito|cessionari|fundo de investimento|fidc"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1264
+  ],
+  "vigiar": "divida prescrita|serasa limpa nome|cobranca extrajudicial.*prescrit"
+ },
+ {
+  "slug": "agua-esgoto-cobranca",
+  "titulo": "Água e esgoto: tarifa, corte, hidrômetro e cobrança indevida",
+  "area": "Consumidor",
+  "pergunta": "Quando a cobrança de água e esgoto é ilegal e quando cabe corte do fornecimento ou indenização?",
+  "apelidos": "tarifa de esgoto, tarifa mínima, hidrômetro, corte de água, Súmula 407, Súmula 412, Tema 414, condomínio",
+  "pesquisa": "tarifa água esgoto cobrança",
+  "tambem": [
+   "\"fornecimento de água\" corte suspensão",
+   "tarifa esgoto \"coleta\" tratamento",
+   "\"tarifa mínima\" água condomínio hidrômetro"
+  ],
+  "noTitulo": "agua|esgoto|saneamento|hidrometro",
+  "noTexto": "agua|esgoto|saneamento|hidrometro|tarifa",
+  "foraDoTitulo": "ambiental|tributari|penal|crime|trabalh|previdenci",
+  "lados": {
+   "favor": "Acolheram o pedido do consumidor",
+   "contra": "Mantiveram a cobrança ou o corte"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|usuario|condominio|autor(?:a|es)?",
+   "reu": "concessionaria|companhia|casan|samae|empresa|municipio|autarquia"
+  },
+  "nomes": {
+   "autor": "Consumidor ou condomínio",
+   "reu": "Concessionária"
+  },
+  "recortes": [
+   {
+    "nome": "Condomínio com hidrômetro único (Tema 414)",
+    "regra": "tema 414|hidrometro unico|economias|condominio|tarifa minima"
+   },
+   {
+    "nome": "Cobrança de esgoto sem tratamento completo",
+    "regra": "esgoto|coleta|tratamento|rede coletora"
+   },
+   {
+    "nome": "Suspensão ou corte do fornecimento",
+    "regra": "corte|suspensao|interrupcao|debito preterito|aviso previo"
+   },
+   {
+    "nome": "Fraude ou irregularidade no hidrômetro",
+    "regra": "hidrometro|fraude|irregularidade|pericia|recuperacao de consumo"
+   },
+   {
+    "nome": "Prescrição e repetição de indébito",
+    "regra": "prescric|sumula 412|decenal|repeticao|dobro"
+   }
+  ],
+  "sumulas": [
+   407,
+   412
+  ],
+  "temas": [
+   154,
+   155,
+   414
+  ],
+  "vigiar": "tarifa.*agua|agua e esgoto|fornecimento de agua"
+ },
+ {
+  "slug": "ensino-superior-mensalidade",
+  "titulo": "Faculdade e ensino superior: mensalidade, FIES, matrícula e diploma",
+  "area": "Consumidor",
+  "pergunta": "Como os tribunais julgam conflitos sobre mensalidades, FIES, transferência, curso não reconhecido e demora no diploma?",
+  "apelidos": "faculdade, universidade, instituição de ensino, Súmula 595, FIES, atraso na entrega do diploma, mensalidade escolar, rematrícula",
+  "pesquisa": "\"instituição de ensino\" mensalidade consumidor",
+  "tambem": [
+   "\"ensino superior\" diploma atraso indenização",
+   "\"instituição de ensino\" \"Súmula 595\"",
+   "\"ensino superior\" mensalidade matrícula"
+  ],
+  "noTitulo": "ensino|faculdade|universidade|mensalidade|diploma|fies|educacional",
+  "noTexto": "ensino|faculdade|universidade|mensalidade|diploma|matricula|aluno|estudante",
+  "foraDoTitulo": "tributari|trabalh|professor|concurso|penal|crime|previdenci",
+  "lados": {
+   "favor": "Decidiram a favor do estudante",
+   "contra": "Decidiram a favor da instituição de ensino"
+  },
+  "partes": {
+   "autor": "alun[oa]|estudante|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "instituicao de ensino|faculdade|universidade|centro universitario|mantenedora|empresa"
+  },
+  "nomes": {
+   "autor": "Estudante",
+   "reu": "Instituição de ensino"
+  },
+  "recortes": [
+   {
+    "nome": "Demora ou recusa na entrega de diploma",
+    "regra": "diploma|certificado|colacao de grau|atraso"
+   },
+   {
+    "nome": "Curso não reconhecido pelo MEC (Súmula 595)",
+    "regra": "sumula 595|mec|reconhecid|autorizacao"
+   },
+   {
+    "nome": "Cobrança de mensalidades ou cancelamento de matrícula",
+    "regra": "mensalidade|matricula|trancamento|desistencia|inadimpl"
+   },
+   {
+    "nome": "FIES, PROUNI ou bolsa de estudos",
+    "regra": "fies|prouni|bolsa|financiamento estudantil"
+   },
+   {
+    "nome": "Dano moral ao estudante",
+    "regra": "dano moral|danos morais|negativacao"
+   }
+  ],
+  "sumulas": [
+   595
+  ],
+  "temas": [],
+  "vigiar": "ensino superior|instituicao de ensino.*consumidor|mensalidade escolar"
+ },
+ {
+  "slug": "inversao-onus-da-prova",
+  "titulo": "Inversão do ônus da prova no Código de Defesa do Consumidor",
+  "area": "Consumidor",
+  "pergunta": "Quando o juiz deve inverter o ônus da prova a favor do consumidor e em qual momento do processo?",
+  "apelidos": "art. 6º, VIII, do CDC, verossimilhança, hipossuficiência técnica, distribuição dinâmica do ônus da prova, saneamento",
+  "pesquisa": "\"inversão do ônus da prova\" consumidor",
+  "tambem": [
+   "\"inversão do ônus da prova\" \"art. 6\" hipossuficiência",
+   "\"inversão do ônus da prova\" \"verossimilhança\"",
+   "\"inversão do ônus da prova\" \"regra de instrução\""
+  ],
+  "noTitulo": "inversao do onus da prova|onus da prova",
+  "noTexto": "inversao do onus da prova|art\\.? ?6|hipossuficien|verossimilhanca",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|ambiental|previdenci",
+  "lados": {
+   "favor": "Deferiram ou mantiveram a inversão do ônus",
+   "contra": "Indeferiram ou afastaram a inversão do ônus"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|autor(?:a|es)?|paciente|cliente",
+   "reu": "fornecedor|banco|empresa|hospital|operadora|seguradora|concessionaria"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Fornecedor"
+  },
+  "recortes": [
+   {
+    "nome": "Requisitos: verossimilhança ou hipossuficiência",
+    "regra": "verossimilhanca|hipossuficiencia|art\\.? ?6"
+   },
+   {
+    "nome": "Momento processual (regra de instrução)",
+    "regra": "regra de instrucao|saneamento|sentenca|cerceamento"
+   },
+   {
+    "nome": "Custeio de perícia pelo fornecedor",
+    "regra": "custeio|honorarios periciais|pericia|adiantamento"
+   },
+   {
+    "nome": "Não dispensa prova mínima pelo consumidor",
+    "regra": "prova minima|fato constitutivo|art\\.? ?373|nao desonera"
+   },
+   {
+    "nome": "Relação não consumerista ou entre empresas",
+    "regra": "nao.*relacao de consumo|destinatario final|teoria finalista|empresa"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "inversao do onus da prova"
+ },
+ {
+  "slug": "desvio-produtivo",
+  "titulo": "Teoria do desvio produtivo do consumidor (perda de tempo útil)",
+  "area": "Consumidor",
+  "pergunta": "Quando a perda de tempo útil para resolver um problema de consumo gera dano moral indenizável?",
+  "apelidos": "tempo útil, via crucis, call center, desgaste excessivo, dano moral por desvio produtivo, mero aborrecimento",
+  "pesquisa": "\"desvio produtivo\" consumidor",
+  "tambem": [
+   "\"desvio produtivo\" \"dano moral\"",
+   "\"tempo útil\" consumidor \"dano moral\"",
+   "\"desvio produtivo do consumidor\""
+  ],
+  "noTitulo": "desvio produtivo|tempo util|dano moral",
+  "noTexto": "desvio produtivo|tempo util",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci",
+  "lados": {
+   "favor": "Reconheceram o desvio produtivo com dano moral",
+   "contra": "Afastaram o desvio produtivo ou o dano moral"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|cliente|autor(?:a|es)?",
+   "reu": "banco|empresa|fornecedor|operadora|seguradora|companhia|concessionaria"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Fornecedor"
+  },
+  "recortes": [
+   {
+    "nome": "Via crucis administrativa / inúmeras tentativas",
+    "regra": "via crucis|inumeras tentativas|protocolos|call center|procon|administrativ"
+   },
+   {
+    "nome": "Aplicação em serviços bancários ou fraude",
+    "regra": "banco|instituicao financeira|cartao|fraude|emprestimo"
+   },
+   {
+    "nome": "Produto com defeito ou vício sem solução",
+    "regra": "vicio|defeito|assistencia tecnica|veiculo|produto"
+   },
+   {
+    "nome": "Afastado como mero aborrecimento",
+    "regra": "mero aborrecimento|mero dissabor|nao configur|inaplicab"
+   },
+   {
+    "nome": "Indenização majorada ou reduzida",
+    "regra": "majorac|reducao|quantum|proporcional|razoabil"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "desvio produtivo"
+ },
+ {
+  "slug": "publicidade-enganosa",
+  "titulo": "Publicidade enganosa e cumprimento forçado da oferta",
+  "area": "Consumidor",
+  "pergunta": "Quando a empresa é obrigada a cumprir o preço ou oferta anunciada e quando cabe indenização por propaganda enganosa?",
+  "apelidos": "art. 30 do CDC, art. 35, art. 37, vinculação à oferta, erro grosseiro de preço, propaganda enganosa, omissão de informação",
+  "pesquisa": "\"publicidade enganosa\" consumidor",
+  "tambem": [
+   "\"cumprimento forçado da oferta\" \"art. 35\"",
+   "oferta \"erro grosseiro\" preço consumidor",
+   "\"propaganda enganosa\" \"art. 37\" CDC"
+  ],
+  "noTitulo": "publicidade enganosa|propaganda enganosa|oferta|vinculacao",
+  "noTexto": "publicidade enganosa|propaganda enganosa|art\\.? ?30|art\\.? ?35|art\\.? ?37|erro grosseiro",
+  "foraDoTitulo": "eleitoral|penal|crime|tributari|trabalh|previdenci",
+  "lados": {
+   "favor": "Condenaram o fornecedor ou obrigaram a cumprir a oferta",
+   "contra": "Afastaram a propaganda enganosa ou a vinculação"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|comprador(?:a|es)?|autor(?:a|es)?",
+   "reu": "fornecedor|empresa|loja|site|construtora|banco|operadora"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Fornecedor"
+  },
+  "recortes": [
+   {
+    "nome": "Erro grosseiro no preço anunciado",
+    "regra": "erro grosseiro|preco vil|boa.?fe|desproporc|equivoco"
+   },
+   {
+    "nome": "Vinculação à oferta (arts. 30 e 35 do CDC)",
+    "regra": "art\\.? ?30|art\\.? ?35|vinculac|cumprimento forcado"
+   },
+   {
+    "nome": "Omissão de informação essencial (art. 37)",
+    "regra": "art\\.? ?37|omissao|informacao clara|dever de informacao"
+   },
+   {
+    "nome": "Publicidade em imóvel ou veículo",
+    "regra": "imovel|empreendimento|construtora|veiculo|concessionaria"
+   },
+   {
+    "nome": "Dano moral por propaganda enganosa",
+    "regra": "dano moral|danos morais|mero aborrecimento"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "publicidade enganosa|propaganda enganosa|cumprimento forcado da oferta"
+ },
+ {
+  "slug": "tarifa-bancaria-venda-casada",
+  "titulo": "Tarifas bancárias e venda casada (seguro prestamista, TAC, cadastro)",
+  "area": "Bancário",
+  "pergunta": "Quais tarifas bancárias e seguros embutidos em financiamento são considerados abusivos ou venda casada?",
+  "apelidos": "seguro prestamista, TAC, TEC, tarifa de cadastro, avaliação do bem, registro de contrato, Tema 958, Tema 972, Súmula 565, Súmula 566",
+  "pesquisa": "\"venda casada\" \"seguro prestamista\"",
+  "tambem": [
+   "\"tarifa de cadastro\" \"tarifa de avaliação\" \"Tema 958\"",
+   "\"Tema 972\" seguro prestamista tarifa",
+   "\"TAC\" \"TEC\" \"Súmula 565\" bancário"
+  ],
+  "noTitulo": "tarifa|venda casada|seguro prestamista|revisional|bancari",
+  "noTexto": "seguro prestamista|tarifa de cadastro|tarifa de avaliacao|registro d[eo] contrato|tac|tec|tema 958|tema 972|venda casada",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci",
+  "lados": {
+   "favor": "Reconheceram abusividade ou venda casada",
+   "contra": "Mantiveram a validade da tarifa ou seguro"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|mutuari|financiado|autor(?:a|es)?",
+   "reu": "banco|instituicao financeira|financeira|seguradora|cooperativa"
+  },
+  "nomes": {
+   "autor": "Consumidor",
+   "reu": "Banco ou financeira"
+  },
+  "recortes": [
+   {
+    "nome": "Seguro prestamista / venda casada (Tema 972)",
+    "regra": "prestamista|venda casada|tema 972|liberdade de escolha"
+   },
+   {
+    "nome": "Tarifa de avaliação do bem e serviços de terceiros (Tema 958)",
+    "regra": "avaliacao do bem|servicos de terceiros|tema 958|efetiva prestacao"
+   },
+   {
+    "nome": "Registro de contrato / gravame",
+    "regra": "registro d[eo] contrato|gravame|pre.?gravame"
+   },
+   {
+    "nome": "Tarifa de cadastro (Súmula 566 / Tema 620)",
+    "regra": "tarifa de cadastro|sumula 566|tema 620|inicio do relacionamento"
+   },
+   {
+    "nome": "TAC e TEC (Súmula 565 / Tema 618)",
+    "regra": "sumula 565|tema 618|\\btac\\b|\\btec\\b|abertura de credito|emissao de carne"
+   }
+  ],
+  "sumulas": [
+   565,
+   566
+  ],
+  "temas": [
+   618,
+   619,
+   620,
+   621,
+   958,
+   972
+  ],
+  "vigiar": "tarifa.*bancari|seguro prestamista|tarifa de avaliacao|tarifa de cadastro"
+ },
+ {
+  "slug": "capitalizacao-de-juros",
+  "titulo": "Capitalização de juros (anatocismo) em contratos bancários",
+  "area": "Bancário",
+  "pergunta": "Quando o banco pode cobrar capitalização mensal ou diária de juros?",
+  "apelidos": "anatocismo, Súmula 539, Súmula 541, duodécuplo, taxa efetiva anual, tabela Price, capitalização diária, Tema 246, Tema 247",
+  "pesquisa": "\"capitalização de juros\" bancário",
+  "tambem": [
+   "\"capitalização mensal\" \"Súmula 539\" \"Súmula 541\"",
+   "\"capitalização diária\" juros pactuação",
+   "\"capitalização de juros\" \"Tabela Price\""
+  ],
+  "noTitulo": "capitalizacao|anatocismo|revisional|bancari|juros",
+  "noTexto": "capitalizacao|anatocismo|sumula 539|sumula 541|duodecuplo|tabela price",
+  "foraDoTitulo": "tributari|fiscal|trabalh|previdenci|penal|crime|sfh|habitacao",
+  "lados": {
+   "favor": "Afastaram a capitalização ou a limitaram",
+   "contra": "Mantiveram a capitalização de juros"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|mutuari|devedor(?:a|es)?|autor(?:a|es)?",
+   "reu": "banco|instituicao financeira|financeira|cooperativa"
+  },
+  "nomes": {
+   "autor": "Cliente ou devedor",
+   "reu": "Banco ou financeira"
+  },
+  "recortes": [
+   {
+    "nome": "Taxa anual superior ao duodécuplo da mensal (Súmula 541)",
+    "regra": "duodecuplo|sumula 541|tema 247|taxa efetiva anual"
+   },
+   {
+    "nome": "Pactuação expressa (Súmula 539 / Tema 246)",
+    "regra": "sumula 539|tema 246|expressamente pactuada|mp 2\\.?170"
+   },
+   {
+    "nome": "Capitalização diária (exigência de taxa diária clara)",
+    "regra": "capitalizacao diaria|taxa diaria|periodicidade diaria"
+   },
+   {
+    "nome": "Tabela Price ou sistema de amortização",
+    "regra": "tabela price|price|amortizacao|sac"
+   },
+   {
+    "nome": "Cédula de crédito rural, comercial ou industrial (Súmula 93)",
+    "regra": "sumula 93|cedula de credito rural|credito rural"
+   }
+  ],
+  "sumulas": [
+   93,
+   539,
+   541
+  ],
+  "temas": [
+   28,
+   246,
+   247
+  ],
+  "stf": {
+   "RG": [
+    33
+   ]
+  },
+  "vigiar": "capitalizacao de juros|anatocismo"
+ },
+ {
+  "slug": "comissao-de-permanencia",
+  "titulo": "Comissão de permanência e cumulação com outros encargos",
+  "area": "Bancário",
+  "pergunta": "Quando a comissão de permanência é válida e com quais encargos ela não pode ser cumulada?",
+  "apelidos": "Súmula 30, Súmula 294, Súmula 296, Súmula 472, Tema 52, encargos de inadimplência, correção monetária, juros moratórios, multa",
+  "pesquisa": "\"comissão de permanência\"",
+  "tambem": [
+   "\"comissão de permanência\" \"Súmula 472\"",
+   "\"comissão de permanência\" cumulação juros multa",
+   "\"comissão de permanência\" \"Súmula 30\""
+  ],
+  "noTitulo": "comissao de permanencia|revisional|bancari|encargos",
+  "noTexto": "comissao de permanencia",
+  "foraDoTitulo": "tributari|trabalh|penal|crime|previdenci",
+  "lados": {
+   "favor": "Afastaram a cumulação ou limitaram a comissão",
+   "contra": "Mantiveram a cobrança ou negaram a revisão"
+  },
+  "partes": {
+   "autor": "consumidor(?:a|es)?|devedor(?:a|es)?|mutuari|autor(?:a|es)?",
+   "reu": "banco|instituicao financeira|financeira|cooperativa"
+  },
+  "nomes": {
+   "autor": "Cliente ou devedor",
+   "reu": "Banco ou financeira"
+  },
+  "recortes": [
+   {
+    "nome": "Vedação de cumulação (Súmulas 30 e 472 / Tema 52)",
+    "regra": "sumula 472|sumula 30|tema 52|inacumulav|vedada a cumulacao|exclui"
+   },
+   {
+    "nome": "Limite na soma dos encargos do contrato",
+    "regra": "limite|soma dos encargos|taxa media|sumula 294|sumula 296"
+   },
+   {
+    "nome": "Não descaracteriza a mora (período de anormalidade)",
+    "regra": "descaracteriz|mora|periodo de anormalidade|normalidade"
+   },
+   {
+    "nome": "Contrato bancário / cédula de crédito",
+    "regra": "cedula de credito|financiamento|conta corrente|cartao"
+   },
+   {
+    "nome": "Revisão de ofício vedada (Súmula 381)",
+    "regra": "sumula 381|de oficio"
+   }
+  ],
+  "sumulas": [
+   30,
+   294,
+   296,
+   381,
+   472
+  ],
+  "temas": [
+   52
+  ],
+  "vigiar": "comissao de permanencia"
+ },
+ {
+  "slug": "bloqueio-conta-bancaria",
+  "titulo": "Bloqueio indevido de conta bancária ou retenção de saldo pelo banco",
+  "area": "Bancário",
+  "pergunta": "Quando o banco responde por bloquear conta bancária, encerrar conta ou reter salário e valores do cliente?",
+  "apelidos": "conta bloqueada, retenção de salário, encerramento unilateral de conta, suspeita de fraude, conta-salário, dano moral bancário",
+  "pesquisa": "bloqueio \"conta corrente\" banco",
+  "tambem": [
+   "\"encerramento\" \"conta corrente\" banco",
+   "\"retenção de salário\" banco",
+   "\"bloqueio\" \"conta bancária\" instituição financeira"
+  ],
+  "noTitulo": "bloqueio|encerramento|retencao|conta bancaria|conta corrente|conta.?salario|bancari",
+  "noTexto": "bloqueio|retencao|encerramento|conta bancaria|conta corrente|conta.?salario",
+  "foraDoTitulo": "sisbajud|bacenjud|penhora|execucao fiscal|tributari|penal|crime|trabalh|previdenci",
+  "lados": {
+   "favor": "Condenaram o banco pelo bloqueio ou retenção",
+   "contra": "Mantiveram o ato do banco ou afastaram o dano moral"
+  },
+  "partes": {
+   "autor": "cliente|correntista|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "banco|instituicao financeira|fintech|pagamento|cooperativa"
+  },
+  "nomes": {
+   "autor": "Correntista",
+   "reu": "Banco ou fintech"
+  },
+  "recortes": [
+   {
+    "nome": "Bloqueio por suspeita de fraude ou segurança",
+    "regra": "suspeita de fraude|seguranca|movimentacao atipica|prevencao|medida cautelar"
+   },
+   {
+    "nome": "Encerramento unilateral de conta sem aviso prévio",
+    "regra": "encerramento unilateral|notificacao previa|aviso previo|desinteresse comercial"
+   },
+   {
+    "nome": "Retenção de salário ou proventos para cobrir dívida",
+    "regra": "retencao de salario|conta.?salario|proventos|verba alimentar|limite de 30"
+   },
+   {
+    "nome": "Dano moral pelo bloqueio prolongado ou indevido",
+    "regra": "dano moral|danos morais|indevid|bloqueio prolongado|verba alimentar"
+   },
+   {
+    "nome": "Ordem judicial vs. ato próprio do banco",
+    "regra": "ordem judicial|determinacao judicial|exercicio regular"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "bloqueio.*conta bancaria|encerramento unilateral.*conta|retencao.*salario.*banco"
+ },
+ {
+  "slug": "prestacao-de-contas-banco",
+  "titulo": "Ação de exigir contas (prestação de contas) contra banco",
+  "area": "Bancário",
+  "pergunta": "Quando o correntista pode exigir prestação de contas do banco e o que precisa demonstrar na petição inicial?",
+  "apelidos": "Súmula 259, Tema 449, ação de exigir contas, art. 550 do CPC, pedido genérico, interesse de agir, conta-corrente",
+  "pesquisa": "\"prestação de contas\" banco",
+  "tambem": [
+   "\"exigir contas\" banco",
+   "\"prestação de contas\" \"Súmula 259\"",
+   "\"prestação de contas\" \"conta-corrente\""
+  ],
+  "noTitulo": "prestacao de contas|exigir contas",
+  "noTexto": "prestacao de contas|exigir contas|sumula 259|conta.?corrente|banco|instituicao financeira",
+  "foraDoTitulo": "alimentos|curatela|inventario|condominio|eleitoral|trabalh|penal|crime|tributari",
+  "lados": {
+   "favor": "Reconheceram o interesse ou obrigaram o banco a prestar contas",
+   "contra": "Extinguiram ou julgaram improcedente a ação de exigir contas"
+  },
+  "partes": {
+   "autor": "correntista|cliente|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "banco|instituicao financeira|cooperativa"
+  },
+  "nomes": {
+   "autor": "Correntista",
+   "reu": "Banco"
+  },
+  "recortes": [
+   {
+    "nome": "Pedido genérico vs. indicação de lançamentos duvidosos",
+    "regra": "pedido generico|especific|duvid|periodo|art\\.? ?550|interesse de agir"
+   },
+   {
+    "nome": "Cabimento em conta-corrente (Súmula 259)",
+    "regra": "sumula 259|conta.?corrente"
+   },
+   {
+    "nome": "Descabimento para revisar cláusulas contratuais",
+    "regra": "revisao contratual|nao serve|inadequac|via eleita|clausulas"
+   },
+   {
+    "nome": "Contratos de mútuo ou financiamento (parcelas fixas)",
+    "regra": "mutuo|financiamento|parcelas fixas|cartao de credito"
+   },
+   {
+    "nome": "Prescrição e decadência (Tema 449)",
+    "regra": "prescric|decenal|decadencia|tema 449"
+   }
+  ],
+  "sumulas": [
+   259
+  ],
+  "temas": [
+   449
+  ],
+  "vigiar": "prestacao de contas.*banco|exigir contas.*banco"
+ },
+ {
+  "slug": "cirurgia-reparadora-bariatrica",
+  "titulo": "Cirurgia reparadora após bariátrica pelo plano de saúde",
+  "area": "Saúde",
+  "pergunta": "O plano de saúde é obrigado a cobrir cirurgias plásticas reparadoras após cirurgia bariátrica?",
+  "apelidos": "excesso de pele, abdominoplastia, mamoplastia, dermolipectomia, Tema 1069 do STJ, pós-bariátrica, cirurgia reparadora",
+  "pesquisa": "\"cirurgia reparadora\" bariátrica \"plano de saúde\"",
+  "tambem": [
+   "\"Tema 1069\" bariátrica \"plano de saúde\"",
+   "\"excesso de pele\" bariátrica \"plano de saúde\"",
+   "abdominoplastia mamoplastia bariátrica \"plano de saúde\""
+  ],
+  "noTitulo": "bariatric|reparador|dermolipectomia|abdominoplastia|mamoplastia|plastica",
+  "noTexto": "bariatric|tema 1069|excesso de pele|reparador|dermolipectomia|abdominoplastia|mamoplastia",
+  "foraDoTitulo": "erro medico|penal|crime|trabalh|tributari|previdenci",
+  "lados": {
+   "favor": "Obrigaram o plano a custear a cirurgia",
+   "contra": "Mantiveram a negativa do plano"
+  },
+  "partes": {
+   "autor": "beneficiari[oa]|paciente|segurad[oa]|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "operadora|plano de saude|unimed|bradesco|amil|sulamerica|cassi"
+  },
+  "nomes": {
+   "autor": "Paciente",
+   "reu": "Plano de saúde"
+  },
+  "recortes": [
+   {
+    "nome": "Tema 1069 do STJ (cobertura obrigatória reparadora)",
+    "regra": "tema 1069|carater reparador|funcional|desdobramento"
+   },
+   {
+    "nome": "Prótese mamária / mamoplastia",
+    "regra": "protese|mamoplastia|mastopexia|silicone|estetic"
+   },
+   {
+    "nome": "Abdominoplastia, braços e coxas (dermolipectomia)",
+    "regra": "abdominoplastia|dermolipectomia|braquioplastia|cruroplastia|excesso de pele"
+   },
+   {
+    "nome": "Junta médica ou perícia sobre caráter estético",
+    "regra": "junta medica|pericia|carater estetic|meramente estetic"
+   },
+   {
+    "nome": "Dano moral pela recusa indevida",
+    "regra": "dano moral|danos morais"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1069
+  ],
+  "vigiar": "bariatrica.*reparador|cirurgia plastica.*bariatrica"
+ },
+ {
+  "slug": "home-care",
+  "titulo": "Home care (internação domiciliar) pelo plano de saúde",
+  "area": "Saúde",
+  "pergunta": "Quando o plano de saúde é obrigado a fornecer internação domiciliar (home care)?",
+  "apelidos": "internação domiciliar, atendimento domiciliar, cuidador, enfermagem 24 horas, Tema 1340 do STJ, cláusula excludente",
+  "pesquisa": "\"home care\" \"plano de saúde\"",
+  "tambem": [
+   "\"internação domiciliar\" \"plano de saúde\"",
+   "\"home care\" \"enfermagem\" \"cuidador\"",
+   "\"home care\" \"cláusula\" abusiva"
+  ],
+  "noTitulo": "home care|internacao domiciliar|atendimento domiciliar",
+  "noTexto": "home care|internacao domiciliar|atendimento domiciliar",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci|sus|estado|municipio",
+  "lados": {
+   "favor": "Obrigaram o plano a fornecer home care",
+   "contra": "Negaram ou limitaram o home care"
+  },
+  "partes": {
+   "autor": "beneficiari[oa]|paciente|segurad[oa]|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "operadora|plano de saude|unimed|bradesco|amil|sulamerica|cassi"
+  },
+  "nomes": {
+   "autor": "Paciente",
+   "reu": "Plano de saúde"
+  },
+  "recortes": [
+   {
+    "nome": "Cláusula contratual que veda home care (abusividade)",
+    "regra": "clausula|abusiv|vedacao|exclusao|desdobramento.*internacao|tema 1340"
+   },
+   {
+    "nome": "Limite ao custo da internação hospitalar",
+    "regra": "custo.*internacao|equivalente|hospitalar|orcamento"
+   },
+   {
+    "nome": "Enfermagem 24h vs. cuidador de idoso",
+    "regra": "cuidador|enfermagem|24 horas|tecnico de enfermagem|escore|nead|abemid"
+   },
+   {
+    "nome": "Indicação do médico assistente e perícia",
+    "regra": "medico assistente|prescricao medica|pericia|laudo"
+   },
+   {
+    "nome": "Dano moral pela recusa",
+    "regra": "dano moral|danos morais"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1340
+  ],
+  "vigiar": "home care|internacao domiciliar"
+ },
+ {
+  "slug": "cancelamento-plano-de-saude",
+  "titulo": "Cancelamento unilateral de plano de saúde (coletivo ou por inadimplência)",
+  "area": "Saúde",
+  "pergunta": "Quando a operadora pode cancelar o plano de saúde e quando é obrigada a manter o paciente em tratamento?",
+  "apelidos": "rescisão unilateral, plano coletivo empresarial, plano por adesão, inadimplência 60 dias, notificação prévia, Tema 1047, Tema 1082",
+  "pesquisa": "\"rescisão unilateral\" \"plano de saúde\"",
+  "tambem": [
+   "\"cancelamento\" \"plano de saúde\" \"Tema 1082\"",
+   "\"cancelamento\" \"plano de saúde\" inadimplência \"notificação\"",
+   "\"Tema 1047\" \"plano de saúde\" coletivo"
+  ],
+  "noTitulo": "plano de saude|rescisao unilateral|cancelamento.*plano|resilicao",
+  "noTexto": "plano de saude|operadora|rescisao|resilicao|cancelamento",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci|reajuste",
+  "lados": {
+   "favor": "Impediram o cancelamento ou mantiveram o tratamento",
+   "contra": "Consideraram válido o cancelamento do plano"
+  },
+  "partes": {
+   "autor": "beneficiari[oa]|usuario|paciente|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "operadora|plano de saude|unimed|bradesco|amil|sulamerica|qualicorp"
+  },
+  "nomes": {
+   "autor": "Beneficiário",
+   "reu": "Plano de saúde"
+  },
+  "recortes": [
+   {
+    "nome": "Paciente em tratamento grave (Tema 1082)",
+    "regra": "tema 1082|tratamento|internado|continuidade|alta medica|doenca grave|autismo|cancer"
+   },
+   {
+    "nome": "Plano coletivo com menos de 30 vidas (Tema 1047)",
+    "regra": "tema 1047|falso coletivo|menos de 30|trinta beneficiarios|motivacao idonea"
+   },
+   {
+    "nome": "Inadimplência (60 dias e notificação até o 50º dia)",
+    "regra": "inadimpl|60 dias|sessenta dias|notificacao|art\\.? ?13"
+   },
+   {
+    "nome": "Portabilidade ou migração para plano individual",
+    "regra": "portabilidade|migracao|plano individual|equivalente"
+   },
+   {
+    "nome": "Dano moral pelo cancelamento indevido",
+    "regra": "dano moral|danos morais"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1047,
+   1082
+  ],
+  "vigiar": "rescisao unilateral.*plano de saude|cancelamento.*plano de saude"
+ },
+ {
+  "slug": "rol-da-ans",
+  "titulo": "Tratamento fora do rol da ANS pelo plano de saúde",
+  "area": "Saúde",
+  "pergunta": "Quando o plano de saúde é obrigado a cobrir procedimento, exame ou terapia fora do rol da ANS?",
+  "apelidos": "rol taxativo mitigado, rol exemplificativo, Lei 14.454/2022, ADI 7265 do STF, diretriz de utilização, DUT, evidência científica",
+  "pesquisa": "\"rol da ANS\" \"plano de saúde\"",
+  "tambem": [
+   "\"rol da ANS\" \"Lei 14.454\" cobertura",
+   "\"rol da ANS\" \"taxativo\" cobertura tratamento",
+   "\"diretriz de utilização\" \"rol da ANS\" \"plano de saúde\""
+  ],
+  "noTitulo": "rol da ans|plano de saude|cobertura|tratamento|procedimento",
+  "noTexto": "rol da ans|14\\.?454|adi 7\\.?265|taxativo|exemplificativo|diretriz de utilizacao|\\bdut\\b",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci|reajuste|sus",
+  "lados": {
+   "favor": "Obrigaram o plano a cobrir o tratamento",
+   "contra": "Mantiveram a negativa com base no rol da ANS"
+  },
+  "partes": {
+   "autor": "beneficiari[oa]|paciente|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "operadora|plano de saude|unimed|bradesco|amil|sulamerica|cassi"
+  },
+  "nomes": {
+   "autor": "Paciente",
+   "reu": "Plano de saúde"
+  },
+  "recortes": [
+   {
+    "nome": "Lei 14.454/2022 e evidência científica",
+    "regra": "14\\.?454|evidencia cientifica|conitec|natjus|anvisa"
+   },
+   {
+    "nome": "ADI 7265 do STF / parâmetros do rol",
+    "regra": "7\\.?265|taxativo mitigado|substituto terapeutico"
+   },
+   {
+    "nome": "Diretrizes de utilização (DUT)",
+    "regra": "diretriz de utilizacao|\\bdut\\b"
+   },
+   {
+    "nome": "Terapias multidisciplinares / TEA / cirurgia robótica",
+    "regra": "autismo|\\btea\\b|aba|robotica|radioterapia|imrt|exoma"
+   },
+   {
+    "nome": "Tratamento experimental ou off-label",
+    "regra": "experimental|off.?label|anvisa"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "ADI": [
+    7265
+   ]
+  },
+  "vigiar": "rol da ans|cobertura.*fora do rol"
+ },
+ {
+  "slug": "carencia-plano-de-saude",
+  "titulo": "Carência em plano de saúde nos casos de urgência e emergência",
+  "area": "Saúde",
+  "pergunta": "O plano de saúde pode negar atendimento por prazo de carência em casos de urgência, emergência ou parto prematuro?",
+  "apelidos": "prazo de carência, 24 horas, urgência e emergência, parto prematuro, doença preexistente, Súmula 597, Tema 1314",
+  "pesquisa": "carência \"plano de saúde\" urgência emergência",
+  "tambem": [
+   "\"prazo de carência\" \"24 horas\" \"plano de saúde\"",
+   "carência \"parto\" prematuro \"plano de saúde\"",
+   "carência \"doença preexistente\" \"plano de saúde\""
+  ],
+  "noTitulo": "carencia|urgencia|emergencia|plano de saude",
+  "noTexto": "carencia|24 horas|vinte e quatro horas|art\\.? ?35-?c|tema 1314",
+  "foraDoTitulo": "previdenci|inss|aposentadoria|auxilio|trabalh|tributari|penal|crime",
+  "lados": {
+   "favor": "Afastaram a carência e obrigaram à cobertura",
+   "contra": "Mantiveram a recusa por prazo de carência"
+  },
+  "partes": {
+   "autor": "beneficiari[oa]|paciente|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "operadora|plano de saude|unimed|bradesco|amil|sulamerica|hapvida"
+  },
+  "nomes": {
+   "autor": "Paciente",
+   "reu": "Plano de saúde"
+  },
+  "recortes": [
+   {
+    "nome": "Urgência ou emergência após 24 horas (Tema 1314)",
+    "regra": "urgencia|emergencia|24 horas|vinte e quatro horas|tema 1314|art\\.? ?35-?c"
+   },
+   {
+    "nome": "Limite de 12 horas em atendimento ambulatorial",
+    "regra": "12 horas|doze horas|internacao|segmentacao"
+   },
+   {
+    "nome": "Parto prematuro ou complicação gestacional",
+    "regra": "parto|gestacao|prematur|gravidez|300 dias"
+   },
+   {
+    "nome": "Doença preexistente e cobertura parcial temporária (CPT)",
+    "regra": "preexistente|cpt|cobertura parcial temporaria|sumula 609"
+   },
+   {
+    "nome": "Dano moral pela negativa em emergência",
+    "regra": "dano moral|danos morais"
+   }
+  ],
+  "sumulas": [
+   609
+  ],
+  "temas": [
+   1314
+  ],
+  "vigiar": "carencia.*plano de saude|urgencia.*carencia"
+ },
+ {
+  "slug": "inventario-e-heranca",
+  "titulo": "Inventário e partilha de herança: colação, exclusão e petição de herança",
+  "area": "Família e sucessões",
+  "pergunta": "Como os tribunais decidem conflitos sobre inventário, partilha de bens, colação de doações e petição de herança?",
+  "apelidos": "inventário judicial, inventariante, sobrepartilha, colação, herdeiro necessário, petição de herança, Tema 1200, remoção de inventariante",
+  "pesquisa": "inventário partilha herança colação",
+  "tambem": [
+   "\"petição de herança\" prescrição \"Tema 1200\"",
+   "\"remoção de inventariante\" inventário",
+   "inventário \"sobrepartilha\" bens herdeiros"
+  ],
+  "noTitulo": "inventario|heranca|partilha|colacao|sobrepartilha|inventariante",
+  "noTexto": "inventario|heranca|herdeir|partilha|colacao|sobrepartilha|espolio",
+  "foraDoTitulo": "divorcio|uniao estavel|itcmd|tributari|trabalh|penal|crime|previdenci",
+  "lados": {
+   "favor": "Acolheram o pedido no inventário ou petição de herança",
+   "contra": "Negaram o pedido ou reconheceram prescrição"
+  },
+  "partes": {
+   "autor": "herdeir[oa]|meeir[oa]|inventariante|autor(?:a|es)?",
+   "reu": "espolio|inventariante|herdeir[oa]|reu|re"
+  },
+  "nomes": {
+   "autor": "Herdeiro ou requerente",
+   "reu": "Espólio ou inventariante"
+  },
+  "recortes": [
+   {
+    "nome": "Petição de herança e prescrição (Tema 1200)",
+    "regra": "peticao de heranca|tema 1200|prescric|abertura da sucessao"
+   },
+   {
+    "nome": "Colação de bens doados em vida",
+    "regra": "colacao|adiantamento da legitima|doacao|sonegados"
+   },
+   {
+    "nome": "Remoção ou nomeação de inventariante",
+    "regra": "inventariante|remocao|prestacao de contas"
+   },
+   {
+    "nome": "Alta indagação (remessa às vias ordinárias)",
+    "regra": "alta indagacao|vias ordinarias|art\\.? ?612"
+   },
+   {
+    "nome": "Sobrepartilha ou anulação de partilha",
+    "regra": "sobrepartilha|anulacao de partilha|rescisoria"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1200
+  ],
+  "vigiar": "inventario.*heranca|peticao de heranca|colacao.*heranca"
+ },
+ {
+  "slug": "testamento-validade",
+  "titulo": "Validade e anulação de testamento",
+  "area": "Família e sucessões",
+  "pergunta": "Quando um testamento pode ser anulado ou validado mesmo com falhas formais?",
+  "apelidos": "testamento particular, testamento público, testamento cerrado, capacidade do testador, legítima dos herdeiros, testemunhas, vício formal",
+  "pesquisa": "testamento nulidade",
+  "tambem": [
+   "\"testamento particular\" validade",
+   "\"anulação de testamento\"",
+   "testamento \"legítima\" herdeiro"
+  ],
+  "noTitulo": "testamento|testamentari",
+  "noTexto": "testamento|testador|legitima|testemunha",
+  "foraDoTitulo": "tributari|itcmd|penal|crime|trabalh|previdenci",
+  "lados": {
+   "favor": "Validaram ou mantiveram o testamento",
+   "contra": "Anularam ou restringiram o testamento"
+  },
+  "partes": {
+   "autor": "herdeir[oa]|legatari|beneficiari|autor(?:a|es)?",
+   "reu": "espolio|herdeir[oa]|testamenteiro|reu|re"
+  },
+  "nomes": {
+   "autor": "Quem defendeu ou impugnou",
+   "reu": "Parte contrária"
+  },
+  "recortes": [
+   {
+    "nome": "Flexibilização de formalidades (vontade do testador)",
+    "regra": "formalidade|vontade do testador|flexibiliz|vicio formal|assinatura|testemunha"
+   },
+   {
+    "nome": "Incapacidade mental ou vício de consentimento do testador",
+    "regra": "incapacidade|discernimento|alzheimer|demencia|coacao|captacao|laudo"
+   },
+   {
+    "nome": "Respeito à legítima (50% dos herdeiros necessários)",
+    "regra": "legitima|parte disponivel|herdeiro necessario|reducao.*disposic"
+   },
+   {
+    "nome": "Testamento particular ou público",
+    "regra": "testamento particular|testamento publico|tabeliao|cartorio"
+   },
+   {
+    "nome": "Prazo decadencial para anular testamento",
+    "regra": "decadencia|cinco anos|5 anos|art\\.? ?1\\.?859"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "testamento.*validade|anulacao de testamento"
+ },
+ {
+  "slug": "divorcio-liminar",
+  "titulo": "Divórcio liminar (direito potestativo) antes da partilha",
+  "area": "Família e sucessões",
+  "pergunta": "O juiz pode decretar o divórcio logo no início do processo, antes da citação ou da partilha de bens?",
+  "apelidos": "divórcio impositivo, direito potestativo, tutela de evidência, EC 66/2010, Súmula 197 do STJ, julgamento parcial do mérito",
+  "pesquisa": "divórcio \"direito potestativo\"",
+  "tambem": [
+   "divórcio \"tutela de evidência\"",
+   "\"decretação do divórcio\" liminar",
+   "divórcio \"julgamento antecipado parcial\""
+  ],
+  "noTitulo": "divorcio",
+  "noTexto": "divorcio|potestativo|sumula 197|liminar|tutela de evidencia|julgamento antecipado parcial|ec 66",
+  "foraDoTitulo": "tributari|previdenci|penal|crime|trabalh",
+  "lados": {
+   "favor": "Decretaram ou mantiveram o divórcio imediato",
+   "contra": "Negaram a decretação liminar do divórcio"
+  },
+  "partes": {
+   "autor": "conjuge|autor(?:a|es)?|requerente",
+   "reu": "conjuge|reu|re|requerid[oa]"
+  },
+  "nomes": {
+   "autor": "Quem pediu o divórcio",
+   "reu": "Outro cônjuge"
+  },
+  "recortes": [
+   {
+    "nome": "Direito potestativo (EC 66/2010)",
+    "regra": "potestativo|ec 66|emenda constitucional 66|incondicionad"
+   },
+   {
+    "nome": "Concessão antes de ouvir o outro cônjuge (liminar)",
+    "regra": "liminar|inaudita altera|antes da citacao|tutela de evidencia|art\\.? ?311"
+   },
+   {
+    "nome": "Divórcio sem partilha prévia (Súmula 197)",
+    "regra": "sumula 197|partilha|julgamento antecipado parcial|art\\.? ?356"
+   },
+   {
+    "nome": "Uso do nome de casado",
+    "regra": "nome de solteir|nome de casad|sobrenome"
+   },
+   {
+    "nome": "Divórcio post mortem (morte durante o processo)",
+    "regra": "post mortem|falecimento|obito"
+   }
+  ],
+  "sumulas": [
+   197
+  ],
+  "temas": [],
+  "vigiar": "divorcio.*liminar|divorcio.*potestativo"
+ },
+ {
+  "slug": "alienacao-parental",
+  "titulo": "Alienação parental: prova, guarda e medidas judiciais",
+  "area": "Família e sucessões",
+  "pergunta": "Quando os tribunais reconhecem alienação parental e quais medidas podem aplicar?",
+  "apelidos": "Lei 12.318/2010, inversão de guarda, convivência assistida, estudo psicossocial, falsa acusação, multa",
+  "pesquisa": "\"alienação parental\"",
+  "tambem": [
+   "\"alienação parental\" guarda \"estudo psicossocial\"",
+   "\"alienação parental\" \"Lei 12.318\"",
+   "\"alienação parental\" \"dano moral\" indenização"
+  ],
+  "noTitulo": "alienacao parental|guarda|convivencia",
+  "noTexto": "alienacao parental|12\\.?318",
+  "foraDoTitulo": "penal|crime|trabalh|tributari|previdenci",
+  "lados": {
+   "favor": "Reconheceram alienação parental ou aplicaram medida",
+   "contra": "Afastaram a alienação parental ou a medida"
+  },
+  "partes": {
+   "autor": "genitor(?:a)?|pai|mae|autor(?:a|es)?",
+   "reu": "genitor(?:a)?|pai|mae|reu|re"
+  },
+  "nomes": {
+   "autor": "Quem alegou alienação",
+   "reu": "Outro genitor"
+  },
+  "recortes": [
+   {
+    "nome": "Exigência de perícia ou estudo psicossocial",
+    "regra": "pericia|estudo psicossocial|avaliacao psicologica|laudo|estudo social"
+   },
+   {
+    "nome": "Inversão ou alteração da guarda",
+    "regra": "inversao da guarda|alteracao da guarda|guarda compartilhada|guarda unilateral"
+   },
+   {
+    "nome": "Falsa denúncia de abuso ou impedimento de visitas",
+    "regra": "falsa|impedimento|dificult|visitas|convivencia|obstacul"
+   },
+   {
+    "nome": "Advertência, multa ou acompanhamento psicológico",
+    "regra": "advertencia|multa|acompanhamento psicologico|terapia|convivencia assistida"
+   },
+   {
+    "nome": "Pedido de indenização por dano moral",
+    "regra": "dano moral|danos morais|indenizacao"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "alienacao parental"
+ },
+ {
+  "slug": "separacao-obrigatoria-bens",
+  "titulo": "Regime de separação obrigatória de bens (maiores de 70 anos e esforço comum)",
+  "area": "Família e sucessões",
+  "pergunta": "Na separação obrigatória de bens, os bens adquiridos na união se dividem e os maiores de 70 anos podem escolher outro regime?",
+  "apelidos": "art. 1.641 do Código Civil, maiores de 70 anos, septuagenário, Súmula 377 do STF, Súmula 655 do STJ, Tema 1236 do STF, esforço comum",
+  "pesquisa": "\"separação obrigatória de bens\"",
+  "tambem": [
+   "\"separação obrigatória\" \"esforço comum\"",
+   "\"separação obrigatória\" \"70 anos\"",
+   "\"Súmula 655\" separação obrigatória"
+  ],
+  "noTitulo": "separacao obrigatoria|separacao legal|regime de bens|septuagenari",
+  "noTexto": "separacao obrigatoria|separacao legal|1\\.?641|sumula 377|sumula 655|tema 1236|septuagenari",
+  "foraDoTitulo": "tributari|penal|crime|trabalh|previdenci",
+  "lados": {
+   "favor": "Reconheceram a partilha ou afastaram a obrigatoriedade",
+   "contra": "Negaram a partilha por falta de prova de esforço comum"
+  },
+  "partes": {
+   "autor": "conjuge|companheir[oa]|autor(?:a|es)?|meeir[oa]",
+   "reu": "espolio|herdeir[oa]|conjuge|companheir[oa]|reu|re"
+  },
+  "nomes": {
+   "autor": "Cônjuge ou companheiro",
+   "reu": "Herdeiros ou outro cônjuge"
+  },
+  "recortes": [
+   {
+    "nome": "Escolha de outro regime por escritura (Tema 1236 do STF)",
+    "regra": "tema 1236|escritura publica|autonomia|70 anos|setenta anos"
+   },
+   {
+    "nome": "Prova do esforço comum (Súmula 377 STF / Súmula 655 STJ)",
+    "regra": "esforco comum|sumula 377|sumula 655|nao se presume|comprovacao"
+   },
+   {
+    "nome": "União estável com maior de 70 anos",
+    "regra": "uniao estavel|companheir|septuagenari"
+   },
+   {
+    "nome": "Direito sucessório / concorrência na herança",
+    "regra": "sucessao|heranca|herdeir|art\\.? ?1\\.?829|concorrencia"
+   },
+   {
+    "nome": "Mudança de regime ou efeitos prospectivos",
+    "regra": "alteracao de regime|prospectiv|retroativ"
+   }
+  ],
+  "sumulas": [
+   655
+  ],
+  "temas": [],
+  "stf": {
+   "RG": [
+    1236
+   ]
+  },
+  "vigiar": "separacao obrigatoria|separacao legal de bens|septuagenario"
+ },
+ {
+  "slug": "abandono-afetivo",
+  "titulo": "Indenização por dano moral por abandono afetivo",
+  "area": "Família e sucessões",
+  "pergunta": "Quando o abandono afetivo de pai ou mãe gera dever de pagar indenização por dano moral ao filho?",
+  "apelidos": "dever de cuidado, paternidade responsável, ato ilícito, omissão paterna, prescrição abandono afetivo, dano moral familiar",
+  "pesquisa": "\"abandono afetivo\"",
+  "tambem": [
+   "\"abandono afetivo\" \"dano moral\" indenização",
+   "\"abandono afetivo\" \"dever de cuidado\"",
+   "\"abandono afetivo\" prescrição"
+  ],
+  "noTitulo": "abandono afetivo",
+  "noTexto": "abandono afetivo",
+  "foraDoTitulo": "penal|crime|trabalh|tributari|previdenci",
+  "lados": {
+   "favor": "Condenaram por abandono afetivo",
+   "contra": "Negaram a indenização por abandono afetivo"
+  },
+  "partes": {
+   "autor": "filh[oa]|autor(?:a|es)?|menor",
+   "reu": "pai|mae|genitor(?:a)?|reu|re"
+  },
+  "nomes": {
+   "autor": "Filho",
+   "reu": "Pai ou mãe"
+  },
+  "recortes": [
+   {
+    "nome": "Dever de cuidado vs. amar é faculdade",
+    "regra": "dever de cuidado|amar e faculdade|cuidar e dever|ato ilicito|convivencia"
+   },
+   {
+    "nome": "Prova de dano psicológico grave / excepcionalidade",
+    "regra": "excepcional|psicolog|pericia|trauma|nao comprov|abalo"
+   },
+   {
+    "nome": "Prescrição após a maioridade (18 anos)",
+    "regra": "prescric|maioridade|18 anos|dezoito anos|trienal|tres anos"
+   },
+   {
+    "nome": "Abandono material / pensão alimentícia paga ou não",
+    "regra": "alimentos|pensao|abandono material|sustento"
+   },
+   {
+    "nome": "Abandono inverso (filhos em relação a pais idosos)",
+    "regra": "idoso|inverso|abandono.*pais"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "abandono afetivo"
+ },
+ {
+  "slug": "comissao-de-corretagem",
+  "titulo": "Comissão de corretagem imobiliária: quando é devida ou abusiva",
+  "area": "Imobiliário",
+  "pergunta": "Quando o comprador ou vendedor deve pagar comissão de corretagem e quando ela deve ser devolvida?",
+  "apelidos": "corretor de imóveis, taxa SATI, aproximação útil, desistência do negócio, Tema 938, Tema 939, Tema 960, Tema 1099",
+  "pesquisa": "\"comissão de corretagem\"",
+  "tambem": [
+   "\"comissão de corretagem\" \"Tema 938\"",
+   "\"comissão de corretagem\" \"resultado útil\"",
+   "\"comissão de corretagem\" \"taxa SATI\""
+  ],
+  "noTitulo": "corretagem|corretor|sati",
+  "noTexto": "corretagem|corretor|sati|art\\.? ?725",
+  "foraDoTitulo": "trabalh|tributari|iss|penal|crime|previdenci",
+  "lados": {
+   "favor": "Reconheceram o direito à corretagem ou validaram a cobrança",
+   "contra": "Afastaram a corretagem ou mandaram devolver"
+  },
+  "partes": {
+   "autor": "corretor|imobiliaria|comprador(?:a|es)?|consumidor(?:a|es)?|autor(?:a|es)?",
+   "reu": "vendedor|comprador|incorporadora|construtora|imobiliaria|corretor"
+  },
+  "nomes": {
+   "autor": "Autor da ação",
+   "reu": "Réu"
+  },
+  "recortes": [
+   {
+    "nome": "Transferência ao comprador na planta (Tema 938 / informação prévia)",
+    "regra": "tema 938|informacao previa|clara|destaque|incorporadora|na planta"
+   },
+   {
+    "nome": "Taxa SATI abusiva (Tema 938 / 939)",
+    "regra": "sati|assessoria tecnico|tema 939"
+   },
+   {
+    "nome": "Resultado útil / desistência posterior (art. 725 CC)",
+    "regra": "resultado util|aproximacao|art\\.? ?725|desistencia|arrependimento|exclusividade"
+   },
+   {
+    "nome": "Prescrição de 3 anos vs. 10 anos (Temas 938 e 1099)",
+    "regra": "prescric|trienal|decenal|tema 1099|resolucao.*contrato"
+   },
+   {
+    "nome": "Programa Minha Casa Minha Vida (Tema 960)",
+    "regra": "tema 960|minha casa|faixa 1"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   938,
+   939,
+   960,
+   1099
+  ],
+  "vigiar": "comissao de corretagem|taxa sati"
+ },
+ {
+  "slug": "extincao-de-condominio",
+  "titulo": "Extinção de condomínio (venda de imóvel comum e aluguel entre coproprietários)",
+  "area": "Imobiliário",
+  "pergunta": "Quando um coproprietário ou ex-cônjuge pode exigir a venda judicial do imóvel em comum e cobrar aluguel de quem mora nele?",
+  "apelidos": "alienação de coisa comum, arbitramento de aluguel, uso exclusivo, ex-cônjuge, herdeiros, imóvel indivisível, copropriedade",
+  "pesquisa": "\"extinção de condomínio\" imóvel",
+  "tambem": [
+   "\"extinção de condomínio\" \"arbitramento de aluguel\"",
+   "\"alienação de coisa comum\" condomínio imóvel",
+   "\"uso exclusivo\" imóvel \"aluguel\" coproprietário"
+  ],
+  "noTitulo": "extincao de condominio|coisa comum|arbitramento de aluguel|uso exclusivo",
+  "noTexto": "extincao de condominio|coisa comum|copropriet|uso exclusivo|aluguel|alienacao judicial|art\\.? ?1\\.?320|art\\.? ?1\\.?322",
+  "foraDoTitulo": "taxa condominial|cota condominial|trabalh|tributari|penal|crime|previdenci",
+  "lados": {
+   "favor": "Determinaram a extinção do condomínio ou o aluguel",
+   "contra": "Negaram a venda ou o aluguel entre coproprietários"
+  },
+  "partes": {
+   "autor": "coproprietari|condomino|ex.?conjuge|herdeir[oa]|autor(?:a|es)?",
+   "reu": "coproprietari|condomino|ex.?conjuge|herdeir[oa]|reu|re"
+  },
+  "nomes": {
+   "autor": "Coproprietário fora do imóvel",
+   "reu": "Quem ocupa o imóvel"
+  },
+  "recortes": [
+   {
+    "nome": "Direito potestativo de extinguir o condomínio",
+    "regra": "direito potestativo|art\\.? ?1\\.?320|art\\.? ?1\\.?322|indivisivel|alienacao judicial"
+   },
+   {
+    "nome": "Aluguel por uso exclusivo (a partir da notificação/citação)",
+    "regra": "uso exclusivo|arbitramento de aluguel|notificacao|citacao|fruicao"
+   },
+   {
+    "nome": "Imóvel partilhado entre ex-cônjuges ou herdeiros",
+    "regra": "ex.?conjuge|divorcio|partilha|herdeir|meacao"
+   },
+   {
+    "nome": "Direito real de habitação ou filho menor no imóvel",
+    "regra": "direito real de habitacao|filho menor|prole|alimentos in natura"
+   },
+   {
+    "nome": "Direito de preferência na aquisição",
+    "regra": "preferencia|avaliacao|leilao"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "extincao de condominio|alienacao de coisa comum|uso exclusivo.*aluguel"
+ },
+ {
+  "slug": "locacao-comercial-renovatoria",
+  "titulo": "Locação comercial e ação renovatória (ponto comercial)",
+  "area": "Imobiliário",
+  "pergunta": "Quais são os requisitos para o comerciante renovar judicialmente o aluguel comercial e proteger o ponto?",
+  "apelidos": "ação renovatória, ponto comercial, art. 51 da Lei do Inquilinato, prazo de 5 anos, decadência 6 meses, retomada, fundo de comércio",
+  "pesquisa": "\"ação renovatória\" locação comercial",
+  "tambem": [
+   "\"locação comercial\" \"ponto comercial\" renovatória",
+   "\"ação renovatória\" \"art. 51\" \"Lei 8.245\"",
+   "\"locação não residencial\" \"ação renovatória\""
+  ],
+  "noTitulo": "renovatoria|locacao comercial|locacao nao residencial|ponto comercial",
+  "noTexto": "renovatoria|art\\.? ?51|ponto comercial|fundo de comercio|locacao.*comercial|nao residencial",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci",
+  "lados": {
+   "favor": "Deferiram a renovação ou protegeram o locatário",
+   "contra": "Negaram a renovação ou acolheram a retomada"
+  },
+  "partes": {
+   "autor": "locatari[oa]|inquilin[oa]|comerciante|empresa autora|autor(?:a|es)?",
+   "reu": "locador(?:a)?|proprietari[oa]|shopping|reu|re"
+  },
+  "nomes": {
+   "autor": "Locatário (comerciante)",
+   "reu": "Locador"
+  },
+  "recortes": [
+   {
+    "nome": "Prazo decadencial (1 ano a 6 meses antes do fim)",
+    "regra": "decadencia|seis meses|6 meses|um ano|art\\.? ?51,? ?§ ?5"
+   },
+   {
+    "nome": "Requisitos: 5 anos ininterruptos e mesmo ramo há 3 anos",
+    "regra": "cinco anos|5 anos|tres anos|3 anos|mesmo ramo|soma de prazos|accessio temporis"
+   },
+   {
+    "nome": "Revisão do valor do aluguel e perícia",
+    "regra": "valor do aluguel|pericia|aluguel provisorio|valor de mercado"
+   },
+   {
+    "nome": "Exceção de retomada pelo locador / proposta melhor de terceiro",
+    "regra": "retomada|uso proprio|reforma|proposta de terceiro|indenizacao.*ponto"
+   },
+   {
+    "nome": "Comprovação de quitação e fiador",
+    "regra": "fiador|garantia|idoneidade|quitacao|adimplemento"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "acao renovatoria|locacao comercial.*renovatoria"
+ },
+ {
+  "slug": "indenizacao-benfeitorias",
+  "titulo": "Indenização e direito de retenção por benfeitorias e acessões",
+  "area": "Imobiliário",
+  "pergunta": "Quem constrói ou reforma imóvel alheio tem direito a indenização ou retenção pelas benfeitorias?",
+  "apelidos": "benfeitorias necessárias, úteis, voluptuárias, acessões, posse de boa-fé, direito de retenção, Súmula 335, Súmula 619",
+  "pesquisa": "indenização benfeitorias \"direito de retenção\"",
+  "tambem": [
+   "benfeitorias \"Súmula 335\" locação renúncia",
+   "benfeitorias \"posse de boa-fé\" \"má-fé\"",
+   "benfeitorias \"bem público\" \"Súmula 619\""
+  ],
+  "noTitulo": "benfeitoria|acesso|retencao",
+  "noTexto": "benfeitoria|acesso|direito de retencao|sumula 335|sumula 619",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci|desapropriacao",
+  "lados": {
+   "favor": "Reconheceram a indenização ou retenção por benfeitorias",
+   "contra": "Negaram a indenização ou retenção"
+  },
+  "partes": {
+   "autor": "possuidor|locatari|ocupante|autor(?:a|es)?",
+   "reu": "proprietari|locador|municipio|estado|reu|re"
+  },
+  "nomes": {
+   "autor": "Possuidor ou inquilino",
+   "reu": "Proprietário ou ente público"
+  },
+  "recortes": [
+   {
+    "nome": "Cláusula de renúncia na locação (Súmula 335)",
+    "regra": "sumula 335|renuncia|locacao|contrato de locacao|clausula"
+   },
+   {
+    "nome": "Imóvel público (Súmula 619 — mera detenção)",
+    "regra": "sumula 619|bem publico|imovel publico|mera detencao"
+   },
+   {
+    "nome": "Posse de boa-fé vs. má-fé (necessárias vs. úteis)",
+    "regra": "boa.?fe|ma.?fe|necessarias|uteis|voluptuarias|art\\.? ?1\\.?219|art\\.? ?1\\.?220"
+   },
+   {
+    "nome": "Prova das benfeitorias e perícia",
+    "regra": "nao comprov|prova|pericia|recibos|notas fiscais"
+   },
+   {
+    "nome": "Construção em terreno de terceiros / familiares (acessão)",
+    "regra": "acessao|construcao|terreno de terceiros|sogro|familia|uniao estavel"
+   }
+  ],
+  "sumulas": [
+   335,
+   619
+  ],
+  "temas": [],
+  "vigiar": "indenizacao.*benfeitorias|direito de retencao.*benfeitorias"
+ },
+ {
+  "slug": "adjudicacao-compulsoria",
+  "titulo": "Adjudicação compulsória de imóvel quitado sem escritura",
+  "area": "Imobiliário",
+  "pergunta": "Quais requisitos são exigidos para obter a escritura definitiva do imóvel por adjudicação compulsória?",
+  "apelidos": "contrato de gaveta, promessa de compra e venda, escritura definitiva, Súmula 239 do STJ, quitação do preço, registro em cartório",
+  "pesquisa": "\"adjudicação compulsória\"",
+  "tambem": [
+   "\"adjudicação compulsória\" \"Súmula 239\"",
+   "\"adjudicação compulsória\" \"quitação\" escritura",
+   "\"adjudicação compulsória\" \"registro\" imóvel"
+  ],
+  "noTitulo": "adjudicacao compulsoria",
+  "noTexto": "adjudicacao compulsoria",
+  "foraDoTitulo": "tributari|penal|crime|trabalh|previdenci",
+  "lados": {
+   "favor": "Deferiram a adjudicação compulsória",
+   "contra": "Negaram ou extinguiram a adjudicação compulsória"
+  },
+  "partes": {
+   "autor": "comprador(?:a|es)?|promitente comprador|cessionari|autor(?:a|es)?",
+   "reu": "vendedor|promitente vendedor|construtora|espolio|proprietari|reu|re"
+  },
+  "nomes": {
+   "autor": "Comprador",
+   "reu": "Vendedor ou proprietário"
+  },
+  "recortes": [
+   {
+    "nome": "Dispensa de registro prévio da promessa (Súmula 239)",
+    "regra": "sumula 239|dispensa.*registro|nao registrado|sem registro"
+   },
+   {
+    "nome": "Prova da quitação integral do preço",
+    "regra": "quitacao|pagamento integral|nao comprov.*pagamento|recibo"
+   },
+   {
+    "nome": "Imóvel irregular ou sem matrícula individualizada",
+    "regra": "matricula|loteamento irregular|desmembramento|registro imobiliario|cadeia dominial"
+   },
+   {
+    "nome": "Cessão de direitos / contrato de gaveta",
+    "regra": "cessao|contrato de gaveta|cadeia de contratos|terceiro"
+   },
+   {
+    "nome": "Recusa injustificada ou falecimento do vendedor",
+    "regra": "recusa|espolio|falecid|outorga de escritura|inercia"
+   }
+  ],
+  "sumulas": [
+   239
+  ],
+  "temas": [],
+  "vigiar": "adjudicacao compulsoria"
+ },
+ {
+  "slug": "direito-de-preferencia",
+  "titulo": "Direito de preferência na venda de imóvel (locação e condomínio)",
+  "area": "Imobiliário",
+  "pergunta": "O que acontece quando o imóvel alugado ou em condomínio é vendido sem oferecer preferência ao inquilino ou coproprietário?",
+  "apelidos": "preempção, art. 27 da Lei do Inquilinato, art. 33, averbação na matrícula, perdas e danos, adjudicação pelo locatário, art. 504 do CC",
+  "pesquisa": "\"direito de preferência\" locação",
+  "tambem": [
+   "\"direito de preferência\" imóvel \"art. 33\"",
+   "\"direito de preferência\" \"condômino\" imóvel",
+   "\"direito de preferência\" \"art. 504\""
+  ],
+  "noTitulo": "direito de preferencia|preempcao",
+  "noTexto": "direito de preferencia|preempcao|art\\.? ?27|art\\.? ?33|art\\.? ?504",
+  "foraDoTitulo": "licitacao|concurso|trabalh|tributari|penal|crime|previdenci|recuperacao|falencia|acoes",
+  "lados": {
+   "favor": "Reconheceram a violação do direito de preferência",
+   "contra": "Afastaram a anulação da venda ou a indenização"
+  },
+  "partes": {
+   "autor": "locatari[oa]|inquilin[oa]|condomino|coproprietari|autor(?:a|es)?",
+   "reu": "locador|proprietari|vendedor|comprador|adquirente|reu|re"
+  },
+  "nomes": {
+   "autor": "Inquilino ou coproprietário",
+   "reu": "Vendedor ou comprador"
+  },
+  "recortes": [
+   {
+    "nome": "Averbação do contrato na matrícula para adjudicar (art. 33)",
+    "regra": "averbacao|art\\.? ?33|matricula|30 dias|adjudicar"
+   },
+   {
+    "nome": "Perdas e danos mesmo sem averbação",
+    "regra": "perdas e danos|indenizacao|nao comprov.*prejuizo|comprovacao.*dano"
+   },
+   {
+    "nome": "Condômino / coproprietário (art. 504 do CC)",
+    "regra": "art\\.? ?504|condomino|coproprietari|coisa indivisivel|180 dias"
+   },
+   {
+    "nome": "Notificação válida e prazo de 30 dias",
+    "regra": "notificacao|trinta dias|30 dias|art\\.? ?27|art\\.? ?28|mesmas condicoes"
+   },
+   {
+    "nome": "Arrendamento rural (Estatuto da Terra)",
+    "regra": "arrendamento rural|estatuto da terra|imovel rural"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "direito de preferencia.*locacao|direito de preferencia.*imovel"
+ },
+ {
+  "slug": "retificacao-registro-imovel",
+  "titulo": "Retificação de registro público e área de imóvel",
+  "area": "Imobiliário",
+  "pergunta": "Quando é possível corrigir a área, confrontações ou dados da matrícula de um imóvel na Justiça?",
+  "apelidos": "retificação de matrícula, retificação de área, art. 213 da Lei de Registros Públicos, confrontantes, anuência de vizinhos, sobreposição de área",
+  "pesquisa": "\"retificação de registro\" imóvel",
+  "tambem": [
+   "\"retificação de área\" matrícula imóvel",
+   "\"retificação de registro imobiliário\" confrontantes",
+   "\"art. 213\" \"Lei 6.015\" retificação imóvel"
+  ],
+  "noTitulo": "retificacao.*registro|retificacao.*area|retificacao.*matricula",
+  "noTexto": "retificacao|matricula|registro imobiliario|6\\.?015|art\\.? ?213|confrontante",
+  "foraDoTitulo": "registro civil|nome|nascimento|obito|casamento|trabalh|tributari|penal|crime|previdenci",
+  "lados": {
+   "favor": "Deferiram a retificação do registro",
+   "contra": "Indeferiram ou mantiveram o bloqueio da retificação"
+  },
+  "partes": {
+   "autor": "proprietari[oa]|requerente|autor(?:a|es)?",
+   "reu": "confrontante|vizinho|municipio|estado|uniao|oficial|impugnante"
+  },
+  "nomes": {
+   "autor": "Proprietário",
+   "reu": "Confrontante ou impugnante"
+  },
+  "recortes": [
+   {
+    "nome": "Anuência ou impugnação de confrontantes",
+    "regra": "confrontante|anuencia|impugnacao|vizinho|citacao"
+   },
+   {
+    "nome": "Aumento de área / vedação de substituir usucapião",
+    "regra": "acrescimo|aumento de area|usucapiao|aquisicao de propriedade|intramuros"
+   },
+   {
+    "nome": "Sobreposição de matrículas ou dúvida fundada",
+    "regra": "sobreposicao|duvida|litigio|vias ordinarias|pericia|levantamento"
+   },
+   {
+    "nome": "Via administrativa (cartório) vs. judicial",
+    "regra": "via administrativa|cartorio|oficial|interesse de agir|art\\.? ?213"
+   },
+   {
+    "nome": "Imóvel rural / georreferenciamento / INCRA",
+    "regra": "georreferenciamento|imovel rural|incra|sigef"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "retificacao de registro imobiliario|retificacao de area"
+ },
+ {
+  "slug": "tutela-de-urgencia",
+  "titulo": "Tutela de urgência (liminar): requisitos e estabilização",
+  "area": "Processo civil",
+  "pergunta": "Quando o juiz deve conceder liminar (tutela de urgência) e quando a tutela antecedente se estabiliza?",
+  "apelidos": "liminar, art. 300 do CPC, probabilidade do direito, perigo de dano, irreversibilidade, estabilização da tutela, art. 304",
+  "pesquisa": "\"tutela de urgência\" \"probabilidade do direito\"",
+  "tambem": [
+   "\"estabilização da tutela\" \"art. 304\" CPC",
+   "\"tutela de urgência\" \"perigo de dano\" \"irreversibilidade\"",
+   "\"tutela antecipada\" \"art. 300\" requisitos"
+  ],
+  "noTitulo": "tutela de urgencia|tutela antecipada|liminar|estabilizacao da tutela",
+  "noTexto": "tutela de urgencia|tutela antecipada|art\\.? ?300|art\\.? ?304|probabilidade do direito|perigo de dano",
+  "foraDoTitulo": "penal|crime|trabalh|previdenci|tributari|saude|plano de saude|medicamento",
+  "lados": {
+   "favor": "Concederam ou mantiveram a tutela de urgência",
+   "contra": "Indeferiram ou revogaram a tutela de urgência"
+  },
+  "partes": {
+   "autor": "autor(?:a|es)?|requerente|consumidor(?:a|es)?",
+   "reu": "reu|re|requerid[oa]|banco|empresa|estado|municipio"
+  },
+  "nomes": {
+   "autor": "Quem pediu a liminar",
+   "reu": "Parte contrária"
+  },
+  "recortes": [
+   {
+    "nome": "Probabilidade do direito e perigo de dano (art. 300)",
+    "regra": "probabilidade do direito|perigo de dano|fumus boni|periculum in mora|art\\.? ?300"
+   },
+   {
+    "nome": "Perigo de irreversibilidade da medida",
+    "regra": "irreversibil|reversibil|art\\.? ?300,? ?§ ?3"
+   },
+   {
+    "nome": "Estabilização da tutela antecedente (art. 304)",
+    "regra": "estabilizacao|art\\.? ?304|antecedente|impugnacao|contestacao"
+   },
+   {
+    "nome": "Necessidade de dilação probatória (cognição sumária)",
+    "regra": "dilacao probatoria|cognicao sumaria|contraditorio|prova inequivoca"
+   },
+   {
+    "nome": "Revisão no STJ (Súmula 735 STF / Súmula 7 STJ)",
+    "regra": "sumula 735|sumula 7|precari|liminar"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "tutela de urgencia|estabilizacao da tutela"
+ },
+ {
+  "slug": "multa-diaria-astreintes",
+  "titulo": "Multa diária (astreintes): redução, teto e cobrança",
+  "area": "Processo civil",
+  "pergunta": "Quando o juiz pode reduzir, limitar ou afastar a multa diária (astreintes) acumulada por descumprimento de ordem judicial?",
+  "apelidos": "astreintes, multa cominatória, art. 537 do CPC, enriquecimento sem causa, coisa julgada, Tema 706, Tema 98, intimação pessoal",
+  "pesquisa": "astreintes redução \"multa diária\"",
+  "tambem": [
+   "astreintes \"coisa julgada\" \"Tema 706\"",
+   "astreintes \"enriquecimento sem causa\" desproporcional",
+   "\"multa cominatória\" \"art. 537\" redução"
+  ],
+  "noTitulo": "astreinte|multa cominatoria|multa diaria",
+  "noTexto": "astreinte|multa cominatoria|multa diaria|art\\.? ?537|tema 706",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci",
+  "lados": {
+   "favor": "Mantiveram ou permitiram a cobrança da multa",
+   "contra": "Reduziram, limitaram ou afastaram a multa"
+  },
+  "partes": {
+   "autor": "exequente|credor|autor(?:a|es)?|consumidor(?:a|es)?",
+   "reu": "executad[oa]|devedor|banco|operadora|plano de saude|empresa|estado|municipio"
+  },
+  "nomes": {
+   "autor": "Beneficiário da multa",
+   "reu": "Obrigada a cumprir"
+  },
+  "recortes": [
+   {
+    "nome": "Redução por excesso ou enriquecimento sem causa",
+    "regra": "reducao|exorbitan|desproporcional|enriquecimento sem causa|art\\.? ?537,? ?§ ?1"
+   },
+   {
+    "nome": "Não faz coisa julgada nem preclui (Tema 706)",
+    "regra": "tema 706|coisa julgada|preclusao|modificavel"
+   },
+   {
+    "nome": "Astreintes contra a Fazenda Pública (Tema 98)",
+    "regra": "tema 98|fazenda publica|ente publico|estado|municipio"
+   },
+   {
+    "nome": "Exigência de intimação prévia (Súmula 410)",
+    "regra": "sumula 410|intimacao pessoal|termo inicial"
+   },
+   {
+    "nome": "Exibição de documentos (Súmula 372 / Tema 705 / 1000)",
+    "regra": "sumula 372|tema 705|tema 1000|exibicao de documento"
+   }
+  ],
+  "sumulas": [
+   372,
+   410
+  ],
+  "temas": [
+   98,
+   705,
+   706,
+   1000
+  ],
+  "vigiar": "astreintes|multa cominatoria|multa diaria.*537"
+ },
+ {
+  "slug": "fraude-a-execucao",
+  "titulo": "Fraude à execução e terceiro adquirente de boa-fé",
+  "area": "Processo civil",
+  "pergunta": "Quando a venda de bem pelo devedor configura fraude à execução e quando o comprador de boa-fé é protegido?",
+  "apelidos": "Súmula 375 do STJ, art. 792 do CPC, registro da penhora, má-fé do adquirente, certidões negativas, insolvência, venda de imóvel ou carro",
+  "pesquisa": "\"fraude à execução\" \"Súmula 375\"",
+  "tambem": [
+   "\"fraude à execução\" \"terceiro de boa-fé\" imóvel",
+   "\"fraude à execução\" \"art. 792\" penhora",
+   "\"fraude à execução\" veículo \"boa-fé\""
+  ],
+  "noTitulo": "fraude a execucao",
+  "noTexto": "fraude a execucao|sumula 375|art\\.? ?792",
+  "foraDoTitulo": "tributari|execucao fiscal|trabalh|penal|crime|previdenci",
+  "lados": {
+   "favor": "Reconheceram a fraude à execução",
+   "contra": "Afastaram a fraude ou protegeram o comprador de boa-fé"
+  },
+  "partes": {
+   "autor": "exequente|credor(?:a|es)?|banco|autor(?:a|es)?",
+   "reu": "executad[oa]|devedor|terceiro|adquirente|comprador|embargante"
+  },
+  "nomes": {
+   "autor": "Credor (exequente)",
+   "reu": "Devedor ou comprador"
+  },
+  "recortes": [
+   {
+    "nome": "Registro da penhora ou prova de má-fé (Súmula 375)",
+    "regra": "sumula 375|registro da penhora|averbacao|ma.?fe|boa.?fe"
+   },
+   {
+    "nome": "Cautela do comprador / certidões negativas",
+    "regra": "certid|diligen|cautela|cartorio|distribuidor"
+   },
+   {
+    "nome": "Venda de veículo sem restrição no RENAJUD/DETRAN",
+    "regra": "veiculo|automovel|detran|renajud|restricao"
+   },
+   {
+    "nome": "Alienações sucessivas / cadeia de vendas",
+    "regra": "sucessiv|cadeia|subadquirente"
+   },
+   {
+    "nome": "Redução do devedor à insolvência",
+    "regra": "insolvencia|patrimonio|art\\.? ?792"
+   }
+  ],
+  "sumulas": [
+   375
+  ],
+  "temas": [],
+  "vigiar": "fraude a execucao"
+ },
+ {
+  "slug": "penhora-poupanca",
+  "titulo": "Impenhorabilidade de poupança e valores até 40 salários mínimos",
+  "area": "Processo civil",
+  "pergunta": "Quando valores de até 40 salários mínimos em poupança, conta corrente ou aplicações são impenhoráveis?",
+  "apelidos": "art. 833, X, do CPC, 40 salários mínimos, SISBAJUD, conta corrente, conta poupança, Tema 1235, Tema 1285, reserva financeira",
+  "pesquisa": "\"40 salários mínimos\" impenhorabilidade",
+  "tambem": [
+   "\"quarenta salários mínimos\" penhora \"conta corrente\"",
+   "\"Tema 1235\" penhora \"40 salários mínimos\"",
+   "\"Tema 1285\" poupança impenhorabilidade"
+  ],
+  "noTitulo": "impenhorab|penhora|40 salarios|quarenta salarios|poupanca|sisbajud",
+  "noTexto": "40 salarios|quarenta salarios|art\\.? ?833,? ?x|tema 1235|tema 1285|poupanca",
+  "foraDoTitulo": "trabalh|penal|crime|previdenci|bem de familia",
+  "lados": {
+   "favor": "Reconheceram a impenhorabilidade e desbloquearam o valor",
+   "contra": "Mantiveram a penhora do valor"
+  },
+  "partes": {
+   "autor": "executad[oa]|devedor(?:a|es)?|agravante",
+   "reu": "exequente|credor(?:a|es)?|banco|fazenda|agravad[oa]"
+  },
+  "nomes": {
+   "autor": "Devedor (executado)",
+   "reu": "Credor (exequente)"
+  },
+  "recortes": [
+   {
+    "nome": "Extensão a conta corrente, CDB e aplicações (Tema 1285)",
+    "regra": "tema 1285|conta.?corrente|aplicac|cdb|papel.?moeda|reserva"
+   },
+   {
+    "nome": "Não reconhecida de ofício / preclusão (Tema 1235)",
+    "regra": "tema 1235|de oficio|preclusao|primeiro momento|nao e materia de ordem publica"
+   },
+   {
+    "nome": "Abuso, má-fé ou fraude (afastamento da proteção)",
+    "regra": "abuso|ma.?fe|fraude|ocultacao|desvio"
+   },
+   {
+    "nome": "Pessoa jurídica / empresário individual",
+    "regra": "pessoa juridica|empresa|tema 1484|mei|empresario"
+   },
+   {
+    "nome": "Exceção de prestação alimentícia",
+    "regra": "aliment|pensao|prestacao alimenticia|art\\.? ?833,? ?§ ?2"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   1235,
+   1285,
+   1484
+  ],
+  "vigiar": "40 salarios minimos.*penhora|impenhorabilidade.*poupanca"
+ },
+ {
+  "slug": "litigancia-de-ma-fe",
+  "titulo": "Litigância de má-fé e multa processual",
+  "area": "Processo civil",
+  "pergunta": "Quando o juiz pode condenar uma parte por litigância de má-fé e qual o limite da multa?",
+  "apelidos": "art. 80 do CPC, art. 81, alteração da verdade dos fatos, recurso protelatório, advocacia predatória, dolo, multa de 1% a 10%",
+  "pesquisa": "\"litigância de má-fé\" \"art. 80\" CPC",
+  "tambem": [
+   "\"litigância de má-fé\" \"alteração da verdade dos fatos\"",
+   "\"litigância de má-fé\" \"dolo\" \"art. 81\"",
+   "\"litigância de má-fé\" \"gratuidade da justiça\""
+  ],
+  "noTitulo": "litigancia de ma.?fe|ma.?fe processual",
+  "noTexto": "litigancia de ma.?fe|art\\.? ?80|art\\.? ?81",
+  "foraDoTitulo": "trabalh|penal|crime|tributari|previdenci",
+  "lados": {
+   "favor": "Aplicaram ou mantiveram a multa por má-fé",
+   "contra": "Afastaram ou reduziram a condenação por má-fé"
+  },
+  "partes": {
+   "autor": "autor(?:a|es)?|consumidor(?:a|es)?|exequente",
+   "reu": "reu|re|banco|empresa|seguradora|executad[oa]"
+  },
+  "nomes": {
+   "autor": "Autor da ação",
+   "reu": "Réu"
+  },
+  "recortes": [
+   {
+    "nome": "Alteração da verdade dos fatos (art. 80, II)",
+    "regra": "alterar a verdade|alteracao da verdade|art\\.? ?80,? ?ii|mentira|negou.*contrato"
+   },
+   {
+    "nome": "Exigência de dolo comprovado (exercício regular de defesa)",
+    "regra": "dolo|nao se presume|direito de acao|ampla defesa|exercicio regular"
+   },
+   {
+    "nome": "Justiça gratuita não isenta da multa (art. 98, § 4º)",
+    "regra": "gratuidade|justica gratuita|art\\.? ?98"
+   },
+   {
+    "nome": "Demandas repetitivas ou ajuizamento em duplicidade",
+    "regra": "predatori|litispendencia|coisa julgada|duplicidade|repetitiv|abuso do direito"
+   },
+   {
+    "nome": "Patamar da multa (1% a 10%) ou valor da causa irrisório",
+    "regra": "1%|10%|valor da causa|art\\.? ?81|salarios minimos"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "litigancia de ma.?fe"
+ },
+ {
+  "slug": "acao-rescisoria",
+  "titulo": "Ação rescisória: cabimento, prazo de 2 anos e violação manifesta de norma",
+  "area": "Processo civil",
+  "pergunta": "Quando cabe ação rescisória para desconstituir uma decisão transitada em julgado e como se conta o prazo de 2 anos?",
+  "apelidos": "art. 966 do CPC, coisa julgada, prazo decadencial 2 anos, Súmula 401 do STJ, Súmula 343 do STF, violação manifesta, prova nova, erro de fato",
+  "pesquisa": "\"ação rescisória\" \"art. 966\" CPC",
+  "tambem": [
+   "\"ação rescisória\" \"violação manifesta\" \"Súmula 343\"",
+   "\"ação rescisória\" \"prazo decadencial\" \"Súmula 401\"",
+   "\"ação rescisória\" \"prova nova\" \"erro de fato\""
+  ],
+  "noTitulo": "acao rescisoria|rescisoria",
+  "noTexto": "acao rescisoria|art\\.? ?966|art\\.? ?975|sumula 401|sumula 343",
+  "foraDoTitulo": "trabalh|previdenci|penal|crime|tributari",
+  "lados": {
+   "favor": "Julgaram procedente ou admitiram a rescisória",
+   "contra": "Julgaram improcedente ou extinguiram a rescisória"
+  },
+  "partes": {
+   "autor": "autor(?:a|es)?|requerente|empresa|banco|estado|municipio",
+   "reu": "reu|re|requerid[oa]"
+  },
+  "nomes": {
+   "autor": "Autor da rescisória",
+   "reu": "Réu"
+  },
+  "recortes": [
+   {
+    "nome": "Violação manifesta de norma / Súmula 343 do STF",
+    "regra": "violacao manifesta|art\\.? ?966,? ?v|sumula 343|texto controvertido|sucedaneo recursal"
+   },
+   {
+    "nome": "Prazo decadencial de 2 anos (Súmula 401 / art. 975)",
+    "regra": "decadencia|dois anos|2 anos|sumula 401|art\\.? ?975|transito em julgado"
+   },
+   {
+    "nome": "Prova nova (art. 966, VII)",
+    "regra": "prova nova|art\\.? ?966,? ?vii|documento novo"
+   },
+   {
+    "nome": "Erro de fato verificável nos autos (art. 966, VIII)",
+    "regra": "erro de fato|art\\.? ?966,? ?viii"
+   },
+   {
+    "nome": "Depósito prévio de 5% e gratuidade",
+    "regra": "deposito previo|5%|art\\.? ?968|gratuidade"
+   }
+  ],
+  "sumulas": [
+   401
+  ],
+  "temas": [],
+  "vigiar": "acao rescisoria"
+ },
+ {
+  "slug": "embargos-de-terceiro",
+  "titulo": "Embargos de terceiro: posse, imóvel não registrado, meação e honorários",
+  "area": "Processo civil",
+  "pergunta": "Quando um terceiro pode levantar a penhora de imóvel ou veículo por embargos de terceiro e quem paga os honorários?",
+  "apelidos": "art. 674 do CPC, Súmula 84, Súmula 134, Súmula 195, Súmula 303, Tema 872, contrato de gaveta, meação do cônjuge, princípio da causalidade",
+  "pesquisa": "\"embargos de terceiro\" penhora",
+  "tambem": [
+   "\"embargos de terceiro\" \"Súmula 84\" posse",
+   "\"embargos de terceiro\" \"Súmula 303\" honorários",
+   "\"embargos de terceiro\" meação cônjuge"
+  ],
+  "noTitulo": "embargos de terceiro",
+  "noTexto": "embargos de terceiro|art\\.? ?674|sumula 84|sumula 303|tema 872",
+  "foraDoTitulo": "trabalh|penal|crime|previdenci",
+  "lados": {
+   "favor": "Acolheram os embargos e levantaram a penhora",
+   "contra": "Rejeitaram os embargos ou mantiveram a constrição"
+  },
+  "partes": {
+   "autor": "embargante|terceiro|possuidor|conjuge|comprador",
+   "reu": "embargad[oa]|exequente|credor|banco|fazenda"
+  },
+  "nomes": {
+   "autor": "Terceiro embargante",
+   "reu": "Credor (embargado)"
+  },
+  "recortes": [
+   {
+    "nome": "Compromisso sem registro e posse (Súmula 84)",
+    "regra": "sumula 84|sem registro|desprovido de registro|posse|contrato de gaveta"
+   },
+   {
+    "nome": "Honorários e princípio da causalidade (Súmula 303 / Tema 872)",
+    "regra": "sumula 303|tema 872|causalidade|honorarios|inercia.*registro"
+   },
+   {
+    "nome": "Defesa da meação do cônjuge (Súmula 134)",
+    "regra": "sumula 134|meacao|conjuge|companheir"
+   },
+   {
+    "nome": "Veículo vendido sem transferência no DETRAN",
+    "regra": "veiculo|detran|transferencia|tradicao|renajud"
+   },
+   {
+    "nome": "Fraude contra credores incabível (Súmula 195)",
+    "regra": "sumula 195|fraude contra credores|acao pauliana"
+   }
+  ],
+  "sumulas": [
+   84,
+   134,
+   195,
+   303
+  ],
+  "temas": [
+   872
+  ],
+  "vigiar": "embargos de terceiro"
+ },
+ {
+  "slug": "principio-da-causalidade",
+  "titulo": "Princípio da causalidade na condenação em honorários advocatícios",
+  "area": "Processo civil",
+  "pergunta": "Quando quem deu causa ao processo paga os honorários advocatícios mesmo com a extinção sem julgamento do mérito?",
+  "apelidos": "art. 85 do CPC, perda superveniente do objeto, desistência da ação, pagamento administrativo, sucumbência, causalidade",
+  "pesquisa": "\"princípio da causalidade\" honorários advocatícios",
+  "tambem": [
+   "\"princípio da causalidade\" \"perda superveniente do objeto\" honorários",
+   "\"princípio da causalidade\" \"extinção sem resolução\" honorários",
+   "\"princípio da causalidade\" \"execução\" honorários"
+  ],
+  "noTitulo": "causalidade|honorarios advocaticios|sucumbencia",
+  "noTexto": "principio da causalidade|deu causa",
+  "foraDoTitulo": "trabalh|penal|crime|previdenci",
+  "lados": {
+   "favor": "Condenaram o réu/parte contrária nos honorários pela causalidade",
+   "contra": "Afastaram a condenação ou imputaram honorários ao autor"
+  },
+  "partes": {
+   "autor": "autor(?:a|es)?|exequente|embargante|consumidor",
+   "reu": "reu|re|executad[oa]|fazenda|banco|empresa|estado|municipio"
+  },
+  "nomes": {
+   "autor": "Autor ou embargante",
+   "reu": "Réu ou exequente"
+  },
+  "recortes": [
+   {
+    "nome": "Perda superveniente do objeto",
+    "regra": "perda superveniente|perda do objeto|satisfacao|cumprimento voluntario"
+   },
+   {
+    "nome": "Prescrição intercorrente / exceção de pré-executividade",
+    "regra": "prescricao intercorrente|tema 1229|tema 961|execucao fiscal"
+   },
+   {
+    "nome": "Ajuizamento sem requerimento administrativo prévio",
+    "regra": "requerimento administrativo|pretensao resistida|nao resistiu|reconhecimento do pedido"
+   },
+   {
+    "nome": "Desistência da ação ou cancelamento da dívida",
+    "regra": "desistencia|cancelamento|baixa|art\\.? ?90"
+   },
+   {
+    "nome": "Ilegitimidade passiva ou falta de atualização cadastral",
+    "regra": "ilegitimidade|cadastro|registro|inercia"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   961,
+   1229
+  ],
+  "vigiar": "principio da causalidade.*honorarios"
+ },
+ {
+  "slug": "multa-art-523-cpc",
+  "titulo": "Multa de 10% e honorários no cumprimento de sentença (art. 523 do CPC)",
+  "area": "Processo civil",
+  "pergunta": "Quando incide a multa de 10% e os honorários de 10% no cumprimento de sentença e quando o depósito em juízo evita a multa?",
+  "apelidos": "art. 523, § 1º, do CPC, prazo de 15 dias, depósito para garantia do juízo, cumprimento provisório, impugnação, pagamento voluntário",
+  "pesquisa": "\"art. 523\" multa \"cumprimento de sentença\"",
+  "tambem": [
+   "\"art. 523\" \"10%\" \"depósito\" \"garantia do juízo\"",
+   "\"art. 523\" \"cumprimento provisório\" multa honorários",
+   "\"art. 523\" \"intimação\" \"15 dias\" multa"
+  ],
+  "noTitulo": "523|cumprimento de sentenca|multa.*10%",
+  "noTexto": "art\\.? ?523|523,? ?§ ?1|multa de 10%|quinze dias|15 dias",
+  "foraDoTitulo": "trabalh|penal|crime|previdenci|tributari|alimentos",
+  "lados": {
+   "favor": "Mantiveram ou aplicaram a multa e honorários de 10%",
+   "contra": "Afastaram a multa ou os honorários do art. 523"
+  },
+  "partes": {
+   "autor": "exequente|credor(?:a|es)?|autor(?:a|es)?",
+   "reu": "executad[oa]|devedor(?:a|es)?|banco|empresa|seguradora"
+  },
+  "nomes": {
+   "autor": "Credor (exequente)",
+   "reu": "Devedor (executado)"
+  },
+  "recortes": [
+   {
+    "nome": "Depósito apenas para garantia (não elide a multa)",
+    "regra": "garantia do juizo|nao elide|condicionad|levantamento|pagamento voluntario"
+   },
+   {
+    "nome": "Cumprimento provisório de sentença (art. 520)",
+    "regra": "cumprimento provisorio|art\\.? ?520|provisoria"
+   },
+   {
+    "nome": "Pagamento parcial (incidência sobre o saldo)",
+    "regra": "parcial|remanescente|art\\.? ?523,? ?§ ?2|excesso de execucao"
+   },
+   {
+    "nome": "Intimação do devedor e termo inicial dos 15 dias",
+    "regra": "intimacao|diario da justica|advogado|15 dias|quinze dias|termo inicial"
+   },
+   {
+    "nome": "Fazenda Pública (não incidência / art. 534)",
+    "regra": "fazenda publica|art\\.? ?534|precatorio|rpv"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "art\\.? ?523.*multa|cumprimento de sentenca.*523"
+ },
+ {
+  "slug": "revelia-processo-civil",
+  "titulo": "Revelia no processo civil: efeitos e presunção relativa de veracidade",
+  "area": "Processo civil",
+  "pergunta": "A revelia do réu garante automaticamente a vitória do autor ou o juiz ainda exige provas mínimas?",
+  "apelidos": "art. 344 do CPC, art. 345, presunção relativa, contestação intempestiva, litisconsórcio, direitos indisponíveis, produção de provas pelo revel",
+  "pesquisa": "revelia \"presunção relativa\" \"art. 344\"",
+  "tambem": [
+   "revelia \"art. 345\" \"verossimilhança\" provas",
+   "revelia \"citação\" nulidade contestação",
+   "revelia \"produção de provas\" revel"
+  ],
+  "noTitulo": "revelia",
+  "noTexto": "revelia|art\\.? ?344|art\\.? ?345",
+  "foraDoTitulo": "trabalh|penal|crime|tributari|previdenci",
+  "lados": {
+   "favor": "Aplicaram os efeitos da revelia a favor do autor",
+   "contra": "Afastaram a revelia ou julgaram improcedente apesar da revelia"
+  },
+  "partes": {
+   "autor": "autor(?:a|es)?|consumidor(?:a|es)?|credor",
+   "reu": "reu|re|revel|empresa|banco|municipio|estado"
+  },
+  "nomes": {
+   "autor": "Autor",
+   "reu": "Réu revel"
+  },
+  "recortes": [
+   {
+    "nome": "Presunção relativa (não leva à procedência automática)",
+    "regra": "presuncao relativa|nao induz|procedencia automatica|prova minima|art\\.? ?345,? ?iv|verossimilhanca"
+   },
+   {
+    "nome": "Pluralidade de réus (contestação de um aproveita — art. 345, I)",
+    "regra": "litisconsorc|art\\.? ?345,? ?i|pluralidade de reus|contestou"
+   },
+   {
+    "nome": "Direitos indisponíveis / Fazenda Pública (art. 345, II)",
+    "regra": "indisponivel|indisponiveis|fazenda publica|art\\.? ?345,? ?ii|familia"
+   },
+   {
+    "nome": "Nulidade ou vício na citação afastando a revelia",
+    "regra": "citacao|nulidade|ar|aviso de recebimento|edital|endereco"
+   },
+   {
+    "nome": "Intervenção posterior do revel e produção de provas",
+    "regra": "intervencao|estado em que se encontra|art\\.? ?346|art\\.? ?349|producao de provas"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "revelia.*344|revelia.*345"
+ },
+ {
+  "slug": "excecao-de-pre-executividade",
+  "titulo": "Exceção de pré-executividade: matérias admitidas e honorários",
+  "area": "Processo civil",
+  "pergunta": "Quais defesas podem ser apresentadas em exceção de pré-executividade sem garantir o juízo e quando há condenação em honorários?",
+  "apelidos": "Súmula 393 do STJ, matérias de ordem pública, dilação probatória, prescrição, ilegitimidade, Tema 104, Tema 108, Tema 961, Tema 1229",
+  "pesquisa": "\"exceção de pré-executividade\" \"dilação probatória\"",
+  "tambem": [
+   "\"exceção de pré-executividade\" \"Súmula 393\" ordem pública",
+   "\"exceção de pré-executividade\" honorários \"princípio da causalidade\"",
+   "\"exceção de pré-executividade\" prescrição ilegitimidade"
+  ],
+  "noTitulo": "excecao de pre.?executividade|pre.?executividade",
+  "noTexto": "excecao de pre.?executividade|sumula 393",
+  "foraDoTitulo": "trabalh|penal|crime|previdenci",
+  "lados": {
+   "favor": "Admitiram ou acolheram a exceção de pré-executividade",
+   "contra": "Rejeitaram ou não admitiram a exceção de pré-executividade"
+  },
+  "partes": {
+   "autor": "executad[oa]|excipiente|devedor|socio|contribuinte",
+   "reu": "exequente|except[oa]|fazenda|municipio|estado|uniao|banco|credor"
+  },
+  "nomes": {
+   "autor": "Executado (excipiente)",
+   "reu": "Credor ou Fazenda"
+  },
+  "recortes": [
+   {
+    "nome": "Matéria de ordem pública sem dilação probatória (Súmula 393 / Tema 104)",
+    "regra": "sumula 393|tema 104|dilacao probatoria|ordem publica|prova pre.?constituida"
+   },
+   {
+    "nome": "Sócio incluído na CDA (Tema 108)",
+    "regra": "tema 108|socio|cda|certidao de divida ativa|ilegitimidade"
+   },
+   {
+    "nome": "Honorários advocatícios (Temas 961 e 1229)",
+    "regra": "honorarios|tema 961|tema 1229|causalidade|extincao"
+   },
+   {
+    "nome": "Prescrição ou decadência alegada na exceção",
+    "regra": "prescric|decadencia|intercorrente"
+   },
+   {
+    "nome": "Recurso cabível (agravo de instrumento vs. apelação)",
+    "regra": "agravo de instrumento|apelacao|rejeicao|extincao|fungibilidade"
+   }
+  ],
+  "sumulas": [
+   393
+  ],
+  "temas": [
+   104,
+   108,
+   961,
+   1229
+  ],
+  "vigiar": "excecao de pre.?executividade"
+ },
+ {
+  "slug": "dissolucao-parcial-sociedade",
+  "titulo": "Dissolução parcial de sociedade e apuração de haveres",
+  "area": "Empresarial",
+  "pergunta": "Como funciona a saída ou exclusão de sócio e como se calcula o valor das suas quotas na apuração de haveres?",
+  "apelidos": "quebra da affectio societatis, apuração de haveres, balanço de determinação, art. 606 do CPC, fluxo de caixa descontado, exclusão de sócio, data-base",
+  "pesquisa": "\"dissolução parcial de sociedade\" \"apuração de haveres\"",
+  "tambem": [
+   "\"apuração de haveres\" \"balanço de determinação\" \"fluxo de caixa\"",
+   "\"dissolução parcial\" \"affectio societatis\" retirada sócio",
+   "\"exclusão de sócio\" \"falta grave\" sociedade"
+  ],
+  "noTitulo": "dissolucao parcial|apuracao de haveres|exclusao de socio|retirada de socio",
+  "noTexto": "dissolucao parcial|apuracao de haveres|affectio societatis|balanco de determinacao|art\\.? ?606|haveres",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci",
+  "lados": {
+   "favor": "Decretaram a dissolução ou acolheram o pedido de haveres",
+   "contra": "Negaram a exclusão, o critério de cálculo ou a dissolução"
+  },
+  "partes": {
+   "autor": "socio|retirante|espolio|autor(?:a|es)?",
+   "reu": "sociedade|empresa|socio|remanescente|reu|re"
+  },
+  "nomes": {
+   "autor": "Sócio requerente",
+   "reu": "Sociedade ou demais sócios"
+  },
+  "recortes": [
+   {
+    "nome": "Critério de cálculo: balanço de determinação vs. fluxo de caixa",
+    "regra": "balanco de determinacao|fluxo de caixa|art\\.? ?606|contrato social|patrimonial|fundo de comercio|intangiveis"
+   },
+   {
+    "nome": "Data-base da resolução da sociedade",
+    "regra": "data.?base|data da resolucao|art\\.? ?605|notificacao|sessenta dias|60 dias"
+   },
+   {
+    "nome": "Quebra da affectio societatis e retirada imotivada",
+    "regra": "affectio societatis|retirada|prazo indeterminado|direito potestativo"
+   },
+   {
+    "nome": "Exclusão de sócio por falta grave",
+    "regra": "exclusao de socio|falta grave|justa causa|art\\.? ?1\\.?030|art\\.? ?1\\.?085"
+   },
+   {
+    "nome": "Juros, correção monetária e forma de pagamento dos haveres",
+    "regra": "juros|correcao|art\\.? ?1\\.?031|90 dias|parcelamento|lucros"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "dissolucao parcial de sociedade|apuracao de haveres"
+ },
+ {
+  "slug": "marca-concorrencia-desleal",
+  "titulo": "Uso indevido de marca, nome empresarial e concorrência desleal",
+  "area": "Empresarial",
+  "pergunta": "Quando o uso de marca semelhante, domínio ou conjunto-imagem (trade dress) gera proibição de uso e indenização?",
+  "apelidos": "INPI, propriedade industrial, Lei 9.279/96, trade dress, conjunto-imagem, concorrência desleal, desvio de clientela, Tema 950, dano moral pessoa jurídica",
+  "pesquisa": "\"concorrência desleal\" marca INPI",
+  "tambem": [
+   "\"uso indevido de marca\" indenização \"dano moral\"",
+   "\"trade dress\" \"concorrência desleal\" \"Tema 950\"",
+   "\"nome empresarial\" colidência marca \"concorrência desleal\""
+  ],
+  "noTitulo": "marca|concorrencia desleal|trade dress|propriedade industrial|nome empresarial",
+  "noTexto": "marca|inpi|concorrencia desleal|trade dress|9\\.?279|desvio de clientela|conjunto.?imagem",
+  "foraDoTitulo": "trabalh|tributari|penal|crime|previdenci|consumidor",
+  "lados": {
+   "favor": "Proibiram o uso ou condenaram por violação de marca",
+   "contra": "Afastaram a violação de marca ou a concorrência desleal"
+  },
+  "partes": {
+   "autor": "titular|empresa autora|autora|franqueadora",
+   "reu": "empresa|re|reu|concorrente"
+  },
+  "nomes": {
+   "autor": "Titular da marca",
+   "reu": "Empresa acusada"
+  },
+  "recortes": [
+   {
+    "nome": "Registro no INPI e princípio da especialidade (ramo de atuação)",
+    "regra": "inpi|especialidade|ramo de atividade|mesmo segmento|confusao|associacao"
+   },
+   {
+    "nome": "Trade dress / conjunto-imagem (Tema 950)",
+    "regra": "trade dress|conjunto.?imagem|tema 950|pericia|embalagem"
+   },
+   {
+    "nome": "Expressões genéricas ou descritivas (marca fraca)",
+    "regra": "generic|descritiv|marca fraca|uso comum|distintividade"
+   },
+   {
+    "nome": "Dano moral presumido (in re ipsa) e lucros cessantes",
+    "regra": "in re ipsa|dano moral|lucros cessantes|art\\.? ?210|perdas e danos"
+   },
+   {
+    "nome": "Links patrocinados / Google Ads / nome de domínio",
+    "regra": "google|link patrocinado|palavra.?chave|dominio|internet"
+   }
+  ],
+  "sumulas": [],
+  "temas": [
+   950
+  ],
+  "vigiar": "uso indevido de marca|concorrencia desleal|trade dress"
+ },
+ {
+  "slug": "representacao-comercial",
+  "titulo": "Representação comercial: indenização de 1/12, aviso prévio e rescisão",
+  "area": "Empresarial",
+  "pergunta": "Quando o representante comercial tem direito à indenização de 1/12, aviso prévio e comissões após a rescisão do contrato?",
+  "apelidos": "Lei 4.886/1965, art. 27, indenização 1/12, aviso prévio 1/3, justa causa, zona de exclusividade, CORE, prescrição 5 anos",
+  "pesquisa": "\"representação comercial\" indenização \"1/12\"",
+  "tambem": [
+   "\"representação comercial\" \"Lei 4.886\" rescisão",
+   "\"representante comercial\" \"aviso prévio\" \"justa causa\"",
+   "\"representação comercial\" prescrição comissões"
+  ],
+  "noTitulo": "representacao comercial|representante comercial",
+  "noTexto": "representacao comercial|representante comercial|4\\.?886|1/12|um doze avos",
+  "foraDoTitulo": "trabalh|vinculo empregaticio|tributari|imposto de renda|penal|crime|previdenci",
+  "lados": {
+   "favor": "Reconheceram a indenização ou comissões ao representante",
+   "contra": "Afastaram a indenização ou reconheceram justa causa/prescrição"
+  },
+  "partes": {
+   "autor": "representante|autora|autor",
+   "reu": "representada|empresa|industria|re|reu"
+  },
+  "nomes": {
+   "autor": "Representante comercial",
+   "reu": "Empresa representada"
+  },
+  "recortes": [
+   {
+    "nome": "Indenização de 1/12 (art. 27, j, da Lei 4.886/65)",
+    "regra": "1/12|um doze avos|art\\.? ?27|rescisao imotivada|sem justa causa"
+   },
+   {
+    "nome": "Justa causa para rescisão (arts. 35 e 36)",
+    "regra": "justa causa|art\\.? ?35|art\\.? ?36|desidia|quebra de exclusividade"
+   },
+   {
+    "nome": "Aviso prévio (art. 34)",
+    "regra": "aviso previo|art\\.? ?34|1/3|um terco"
+   },
+   {
+    "nome": "Falta de registro no CORE ou pagamento antecipado de 1/12",
+    "regra": "core|conselho regional|antecipad|clausula nula|mensal"
+   },
+   {
+    "nome": "Prescrição quinquenal (art. 44, parágrafo único)",
+    "regra": "prescric|quinquenal|cinco anos|5 anos|art\\.? ?44"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "vigiar": "representacao comercial|representante comercial.*4\\.?886"
  }
 ]

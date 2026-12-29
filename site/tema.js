@@ -1,4 +1,4 @@
-// Página de um tema: lê um arquivo pronto (dados/entendimentos/<tema>.bin), sem baixar o índice da pesquisa.
+// Página de um tema: lê um arquivo pronto (dados/entendimentos/<tema>.json), sem baixar o índice da pesquisa.
 import { fonteWeb } from "./fonte_web.js";
 import { CONFIG, RESULTADOS } from "./config.js";
 import { resumoDoTema, citasDe, escRS } from "./resumo.js";
@@ -7,6 +7,7 @@ import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao
 import { quadroTribunais, botoesTribunais, padraoDe, emOrdem } from "./comparar.js";
 import { lerEstado, guardarEstado } from "./guardados.js";
 import { destaques } from "./nucleo/busca.js";
+import { desfechoDoCubo, resumirDesfechos } from "./nucleo/desfecho.js";
 
 const PAGINA = 5, SUMULAS = 4, PENDENTES = 2; // o que aparece antes do "ver mais"
 const p0 = new URLSearchParams(location.search), slug = (p0.get("t") ?? document.documentElement.dataset.tema ?? /\/tema-([a-z0-9-]+)\.html$/.exec(location.pathname)?.[1] ?? "").replace(/[^a-z0-9-]/g, "");
@@ -43,16 +44,16 @@ $("resumo").addEventListener("toggle", nomearAbrir, true); // "toggle" não sobe
 addEventListener("beforeprint", () => { for (const d of pontos()) d.open = true; }); // fechado, o tópico não sai no papel
 function desenharResumo() {
   const abertos = pontos().map((d) => d.open); // o que a pessoa abriu antes de os dados chegarem continua aberto
-  ({ cita, comCitas } = citasDe(T)); $("resumo").innerHTML = resumoDoTema(T); pontos().forEach((d, i) => { d.open = abertos[i] || matchMedia("(min-width: 45rem)").matches; }); nomearAbrir(); const R = T.texto; if (!R) return;
+  ({ cita, comCitas } = citasDe(T)); $("resumo").innerHTML = resumoDoTema(T); pontos().forEach((d, i) => { d.open = !!abertos[i]; }); nomearAbrir(); const R = T.texto; if (!R) return;
   const lado = (k) => (R[k].length ? `<div><h3>${esc(T.lados[k])}</h3><ul class="exemplos-lado">${R[k].map((id) => { const d = porId.get(id); return d ? `<li>${escRS(d.nota.texto)} <span class="junto">${cita(id)}</span></li>` : ""; }).join("")}</ul></div>` : `<div><h3>${esc(T.lados[k])}</h3><p>Nenhum entre os acórdãos lidos.</p></div>`);
   $("lados").innerHTML = `<details><summary><h2>Decisões dos dois lados</h2></summary><div class="dois-lados">${lado("favor")}${lado("contra")}</div></details>`; $("lados").hidden = false;
 }
 
 // ---------- comparação entre tribunais
 function desenharTribunais() {
-  const h = quadroTribunais(T, comCitas, est.comparar), aberto = $("tribunais").firstElementChild?.open; $("tribunais").hidden = $("irTribunais").hidden = !h;
-  $("tribunais").innerHTML = h && h.replace(/^\s*(<h2[^>]*>.*?<\/h2>)/, "<details><summary>$1</summary>") + "</details>"; // recolhido: o que o STF e o STJ já fixaram vem antes
-  if (aberto) $("tribunais").firstElementChild.open = true;
+  const h = quadroTribunais(T, comCitas, est.comparar);
+  $("tribunais").hidden = $("irTribunais").hidden = !h;
+  $("tribunais").innerHTML = h;
   $("marcar").innerHTML = botoesTribunais(T.dim.tribunal, est.comparar);
 }
 // Os mesmos botões aparecem nos números e na comparação. Marcar um muda os dois, a lista e o endereço, para o link abrir igual.
@@ -70,7 +71,7 @@ function marcar(e) {
 for (const x of ["marcar", "tribunais"]) $(x).addEventListener("click", marcar);
 $("tribunais").addEventListener("click", (e) => {
   const b = e.target.closest("[data-tribunal]"); if (!b) return;
-  est.tribunal = b.dataset.tribunal; est.orgao = ""; desenharFiltros(); refazer(); $("acordaos").scrollIntoView();
+  est.tribunal = b.dataset.tribunal; est.orgao = ""; desenharFiltros(); refazer(); location.hash = "acordaos";
 });
 
 // ---------- números
@@ -88,6 +89,34 @@ function desenharNumeros() {
   // com poucos identificados, uma tabela enganaria: fica só a frase
   const poucos = T.quemPoucos; $("notaQuem").textContent = poucos ? `Neste assunto, a ementa só deixa claro quem recorreu em ${num(soma - ni)} de ${num(soma)} acórdãos. É pouco para um placar por quem recorreu; quando dá para saber, está escrito em cada acórdão abaixo.` : `A ementa permitiu identificar em ${num(soma - ni)} de ${num(soma)} acórdãos. O percentual de cada lado vale só para esses.`;
   $("quem").innerHTML = poucos ? "" : `<div class="linhas">${cabeca("Quem recorreu ou pediu")}${todos.map(([q, x]) => linha(`data-q="${q}"`, nomeQuem(q), x, est.quem === q)).join("")}</div>`;
+  const boxDesfecho = $("desfechoTema");
+  if (boxDesfecho) {
+    const porQuemGeral = Object.fromEntries(["defesa", "mp", "autor", "reu"].filter((q) => T.dim.quem.includes(q)).map((q) => [q, somar({ quem: q, resultado: "" })]));
+    const desf = !poucos ? desfechoDoCubo(porQuemGeral, nomeQuem) : null;
+    if (desf) {
+      const ajuda = "Cruzamento automático entre quem recorreu e o resultado nos acórdãos onde a ementa identifica o recorrente (ex.: recurso do réu negado conta como desfecho favorável ao autor). Não substitui a leitura das decisões.";
+      boxDesfecho.innerHTML = `<h3>Desfecho no recurso por lado <button class="ajuda-icone" type="button" data-ajuda="${esc(ajuda)}" aria-label="Sobre o desfecho no recurso por lado">?</button></h3>
+        <ul class="desfecho-lista">${desf.linhas.map((l) => `<li><span>${esc(l.rotulo)}</span><b>${num(l.n)} (${porCento(l.n, desf.total)})</b></li>`).join("")}</ul>
+        <p class="nota">Calculado em ${num(desf.total)} de ${num(geral.total)} acórdãos deste recorte em que a ementa identifica quem recorreu.</p>`;
+      boxDesfecho.hidden = false;
+    } else {
+      boxDesfecho.hidden = true;
+      boxDesfecho.replaceChildren();
+    }
+  }
+  const boxObices = $("obicesTema");
+  if (boxObices) {
+    const masc = [...est.recortes].reduce((m, i) => m | (1 << i), 0);
+    const amostra = T.docs.filter((d) => vale(d.tribunal) && (!est.orgao || d.orgao === est.orgao) && (est.quem === null || d.quem === est.quem) && (!est.ano || d.julgado.startsWith(est.ano)) && (!est.resultado || d.resultado === est.resultado) && (d.m & masc) === masc);
+    const obices = resumirDesfechos(amostra).motivos.filter((m) => m.cat === "processual");
+    if (obices.length) {
+      boxObices.innerHTML = `<h3>Óbices processuais frequentes (na amostra)</h3><ul class="desfecho-lista">${obices.map((m) => `<li><span>${esc(m.nome)}</span><b>${num(m.n)}</b></li>`).join("")}</ul><p class="nota">Contagem automática nos ${num(amostra.length)} acórdãos selecionados desta página.</p>`;
+      boxObices.hidden = false;
+    } else {
+      boxObices.hidden = true;
+      boxObices.replaceChildren();
+    }
+  }
   $("ativos").innerHTML = [...est.recortes].map((i) => [`data-r="${i}"`, T.recortes[i]]).concat(est.tribunal ? [[`data-t="${est.tribunal}"`, est.tribunal]] : [], doTST() && est.orgao ? [[`data-orgao="${esc(est.orgao)}"`, est.orgao]] : [], est.quem === null ? [] : [[`data-q="${est.quem}"`, nomeQuem(est.quem)]], est.ano ? [[`data-ano="${est.ano}"`, est.ano]] : [], est.resultado ? [[`data-resultado="${est.resultado}"`, RESULTADOS[est.resultado].nome]] : []).map(([a, n]) => `<button type="button" ${a} aria-label="Retirar filtro ${esc(n)}">${esc(n)} ✕</button>`).join("");
 }
 function desenharTurmas() {
@@ -128,6 +157,7 @@ function desenharLista(zerar = true) {
     // a pesquisa diz os tribunais do tema: sozinha, ela abriria também com o TRF4, que não entra nestes números
     for (const t of est.tribunal ? [est.tribunal] : est.comparar.join() === `STJ,${CONFIG.estado}` ? ["STF", ...est.comparar] : est.comparar) u.append("t", t); if (est.orgao) u.append("orgao", est.orgao); if (est.resultado && !doTST()) u.append("resultado", est.resultado); if (est.ano) { u.set("de", `${est.ano}-01-01`); u.set("ate", `${est.ano}-12-31`); } if (est.ordem === "recentes") u.set("ordem", "recentes");
     $("naPesquisa").href = "./?" + u;
+    $("reverFiltros").hidden = !(est.tribunal || est.orgao || est.ano || est.resultado || est.recortes.size || est.quem !== null || est.comparar.join() !== padrao().join());
     const total = somar().total;
     $("notaLista").textContent = visiveis.length ? `Aqui estão ${num(visiveis.length)} dos ${num(total)} acórdãos com esses filtros: os lidos para o resumo, os mais novos e exemplos de cada recorte.` : `Nenhum dos acórdãos separados para esta página tem esses filtros. Veja todos na pesquisa.`;
   }
@@ -154,11 +184,29 @@ function desenharOficial() {
 }
 
 // O que não é decisão de tribunal fica à parte e dobrado: ajuda a argumentar, mas não obriga o juiz.
+async function carregarOrientacoesForuns() {
+  try {
+    const r = await fetch("orientacoes-foruns.json");
+    if (!r.ok) return;
+    const indice = await r.json();
+    const extras = Object.hasOwn(indice, T.slug) ? indice[T.slug] : [];
+    if (!extras?.length) return;
+    const existentes = T.orientacoes ?? [];
+    const nomes = new Set(existentes.map(x => x.nome));
+    T.orientacoes = existentes.concat(extras.filter(x => !nomes.has(x.nome)));
+    T.fontesForuns = [...new Map(extras.map(x => [x.origem, x.consultado]))];
+    desenharOrientacoes();
+  } catch { /* uma lista complementar indisponível não interrompe a página */ }
+}
 function desenharOrientacoes() {
   const l = T.orientacoes ?? []; $("orientacoes").hidden = !l.length; if (!l.length) return;
-  $("orientacoes").innerHTML = `<h2>Outras orientações</h2><p class="nota"><b>Não são decisões de tribunal.</b> São orientações de órgãos públicos e de encontros de juristas (${T.orientacoesDe.map(([n]) => esc(n)).join(", ").replace(/, ([^,]*)$/, " e $1")}). Ajudam a argumentar, mas o juiz não é obrigado a seguir. Alguns são antigos: confira se a lei citada mudou.</p>
-    <details class="dobra"><summary>${l.length === 1 ? "Ver a orientação" : `Ver as ${l.length} orientações`}</summary><ul class="oficiais">${l.map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a><div>${esc(x.texto)}</div></li>`).join("")}</ul></details>
-    <p class="nota">${T.orientacoesDe.length > 1 ? "Fontes" : "Fonte"}: ${T.orientacoesDe.map(([n, d]) => `${esc(n)}, lista de ${dataBr(d)}`).join("; ")}.</p>`;
+  const aberto = $("orientacoes").querySelector("details")?.open ?? false;
+  const listas = T.orientacoesDe ?? [], foruns = T.fontesForuns ?? [];
+  const nomes = [...new Set([...listas, ...foruns].map(([n]) => n))];
+  $("orientacoes").innerHTML = `<h2>Outras orientações</h2><p class="nota"><b>Não são decisões de tribunal.</b> São orientações de órgãos públicos e de encontros de juristas (${nomes.map(n => esc(n)).join(", ").replace(/, ([^,]*)$/, " e $1")}). Ajudam a argumentar, mas o juiz não é obrigado a seguir. Alguns são antigos: confira se a lei citada mudou.</p>
+    <details class="dobra"${aberto ? " open" : ""}><summary>${l.length === 1 ? "Ver a orientação" : `Ver as ${l.length} orientações`}</summary><ul class="oficiais">${l.map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a><div>${x.editorial ? "<b>Síntese editorial:</b> " : ""}${esc(x.texto)}</div></li>`).join("")}</ul></details>
+    <p><a href="sumulas.html?tipo=enunciado">Pesquisar outros enunciados</a></p>
+    <p class="nota">${nomes.length > 1 ? "Fontes" : "Fonte"}: ${[...listas.map(([n, d]) => `${esc(n)}, lista de ${dataBr(d)}`), ...foruns.map(([n,d]) => `${esc(n)}, consulta em ${dataBr(d)}`)].join("; ")}.</p>`;
 }
 
 const refazer = () => { desenharNumeros(); desenharLista(); };
@@ -186,33 +234,49 @@ document.addEventListener("click", (e) => {
 });
 $("folha").addEventListener("click", (e) => { if (e.target === $("folha") || e.target.closest("[data-fechar]")) $("folha").close(); });
 
-// o atalho para uma parte recolhida já abre a parte
-const abrirParte = (id) => { const d = id && $(id)?.firstElementChild; if (d?.tagName === "DETAILS") d.open = true; };
-$("partes").addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) abrirParte(a.hash.slice(1)); });
-
-// A barra marca a parte que está na tela.
-function marcarParte() {
-  const barra = $("partes").firstElementChild, links = [...barra.querySelectorAll("a:not([hidden])")], naTela = new Set();
-  const vigia = new IntersectionObserver((es) => {
-    for (const e of es) naTela[e.isIntersecting ? "add" : "delete"]("#" + e.target.id);
-    const aqui = links.find((a) => naTela.has(a.hash)); if (!aqui) return;
-    for (const a of links) a === aqui ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current");
-    barra.scrollLeft = aqui.offsetLeft - barra.offsetLeft - 60;
-  }, { rootMargin: "-15% 0px -70%" });
-  for (const a of links) vigia.observe($(a.hash.slice(1)));
+// Uma seção de cada vez. Mantém os endereços antigos e a navegação pelo histórico.
+// As orientações acompanham as súmulas e os exemplos acompanham o resumo.
+function mostrarParte(rolar = false) {
+  const id = location.hash.slice(1), alvo = id && $(id);
+  const grupo = alvo?.closest?.("#tudo > section")?.id;
+  const pedido = ({ orientacoes: "oficial", lados: "resumo" })[grupo] || grupo;
+  const links = [...$("partes").querySelectorAll("a:not([hidden])")];
+  const atual = links.find(a => a.hash === "#" + pedido) ?? links[0];
+  const chave = atual.hash.slice(1);
+  for (const link of links) {
+    if (link === atual) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+  for (const bloco of $("tudo").children) {
+    const parte = bloco.id === "orientacoes" ? "oficial" : !bloco.id || bloco.id === "lados" ? "resumo" : bloco.id;
+    bloco.classList.toggle("fora-da-leitura", parte !== chave);
+  }
+  if (chave === "numeros") desenharNumeros(); // o gráfico precisa da largura do painel visível
+  if (id === "lados") {
+    const caixa = $(id)?.querySelector("details");
+    if (caixa) caixa.open = true;
+  }
+  if (rolar) {
+    const destino = grupo && !alvo.closest("[hidden], .fora-da-leitura") ? alvo : $(chave);
+    destino.scrollIntoView({ block: "start" });
+  }
 }
 
 try {
-  T = slug ? await fonteWeb(CONFIG.dados).tema(slug).catch((e) => { throw e.status === 404 ? Object.assign(new Error("tema"), { semTema: true }) : e; }) : null;
+  T = slug ? await fonteWeb(CONFIG.dados).json(`entendimentos/${slug}.json`, true).catch((e) => { throw e.status === 404 ? Object.assign(new Error("tema"), { semTema: true }) : e; }) : null;
   if (!T) throw Object.assign(new Error("tema"), { semTema: true });
   porId = new Map(T.docs.map((d) => [d.uid, d]));
   // o link pode trazer os tribunais; sem isso, vale o estado escolhido antes ou o padrão
   const doLink = emOrdem(T.dim.tribunal.filter((s) => (p0.get("comparar") ?? "").split("-").includes(s))); est.comparar = doLink.length ? doLink : padraoDe(T.dim.tribunal, lerEstado());
-  document.title = `${T.titulo} | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("assuntos").textContent = `Assuntos: ${assuntos(T.assuntos)}.`; $("compartilhar").hidden = false;
+  document.title = `${T.titulo}: jurisprudência | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("assuntos").textContent = `Assuntos: ${assuntos(T.assuntos)}.`; $("compartilhar").hidden = false;
+  $("area").href = `entendimentos.html?area=${encodeURIComponent(T.area)}`;
+  $("area").textContent = `Temas · ${T.area}`;
   $("tudo").hidden = $("partes").hidden = false; $("tudo").classList.remove("so-resumo"); $("carregando").hidden = true;
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${doTST() ? `<p class="nota">No TST, o mesmo acórdão costuma tratar de vários assuntos. Aqui o resultado é o deste assunto, tirado do trecho da ementa que fala dele; na pesquisa, aparece o do recurso inteiro. Boa parte é agravo contra a decisão que barrou o recurso: quando ele é negado, em geral o TST não chegou a examinar o assunto.</p>` : ""}${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
-  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); ligarFerramenta(); desenharOrientacoes(); desenharLista(); marcarParte();
-  abrirParte(location.hash.slice(1)); if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); ligarFerramenta(); desenharOrientacoes(); desenharLista();
+  mostrarParte(!!location.hash);
+  carregarOrientacoesForuns();
+  window.addEventListener("hashchange", () => mostrarParte(true));
 } catch (e) {
   if (!e.semTema) console.error(e);
   $("carregando").hidden = true; $("titulo").textContent = "Temas"; $("aviso").hidden = false; $("aviso").classList.add("erro");

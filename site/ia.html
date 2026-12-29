@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pergunte pela sua IA | Ementário</title>
-<meta name="description" content="Ligue o Ementário ao Claude ou ao ChatGPT, conte o caso e receba o entendimento dos tribunais, com decisões reais e link oficial. Gratuito.">
+<meta name="description" content="Ligue o Ementário ao Claude, ChatGPT, Antigravity ou Gemini CLI, conte o caso e receba o entendimento dos tribunais, com decisões reais e link oficial. Gratuito.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,16 +12,56 @@
 <script src="cor.js"></script>
 <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
+<body class="guia-ia">
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculadora.html"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculos.html">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
   <div class="capa"><div class="largura">
     <h1>Conte o caso para a sua IA</h1>
-    <p>Ela pesquisa no Ementário e responde com decisões reais, dos dois lados e com link oficial. É gratuito.</p>
-    <p class="atos"><a class="botao cheio" href="#ligar">Ligar na minha IA</a></p>
+    <p>Use sua IA para pesquisar decisões, comparar entendimentos e conferir citações.</p>
+    <p class="atos"><a class="botao cheio" href="#ligar">Configurar minha IA</a><a class="botao leve" href="#sem-conexao">Usar sem configurar</a></p>
   </div></div>
 </header>
 <main class="largura ia">
+<section id="ligar">
+  <h2>Ligar na sua IA</h2>
+  <p>Copie o endereço do conector e siga o guia da sua IA.</p>
+  <p class="endereco"><code id="endereco">https://ementario-mu.vercel.app/mcp</code><button class="botao cheio" type="button" id="copiarEndereco">Copiar</button></p>
+  <div class="guia-fluxo" aria-label="Passos para conectar"><div><b>1. Conector</b><span>Adicionar servidor personalizado</span></div><div><b>2. Endereço</b><span>Colar o link do Ementário</span></div><div><b>3. Conversa</b><span>Ativar e perguntar</span></div></div>
+  <details class="topico"><summary><b>Claude</b><small>Funciona até no plano gratuito, e depois também no aplicativo do celular</small></summary>
+    <ol>
+      <li>Abra <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Conectores</a>, no site do Claude.</li>
+      <li>Toque em <b>Add</b> (Adicionar) e em <b>Add custom connector</b> (conector personalizado).</li>
+      <li>No nome, escreva Ementário. Cole o endereço e escolha <b>No sign-in</b> (sem login).</li>
+      <li>Em uma conversa nova, toque em <b>+</b>, depois em Conectores, e ligue o Ementário.</li>
+    </ol>
+    <p>No computador, dá para instalar o plugin completo, que também ensina o Claude a pesquisar melhor: em <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Plugins</a>, escolha <b>Add marketplace</b> e escreva <span class="junto">arthurbcanfild/projeto-jurisprudencia</span>.</p>
+  </details>
+  <details class="topico"><summary><b>ChatGPT</b><small>Só pelo site, e depende do seu plano</small></summary>
+    <ol>
+      <li>Abra <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Plugins</a>, no site do ChatGPT.</li>
+      <li>Toque em <b>+</b> e em <b>Add custom MCP server</b>.</li>
+      <li>Cole o endereço, escolha a opção sem login e confirme em <b>Create as a plugin</b>.</li>
+      <li>Em uma conversa nova, escreva @ e escolha o Ementário.</li>
+    </ol>
+    <p>A OpenAI só garante isso nos planos Business, Enterprise e Edu. Se a opção não aparecer, use o caminho do Gemini, logo abaixo.</p>
+  </details>
+  <details class="topico"><summary><b>Antigravity e Gemini CLI</b><small>Skill pronta no repositório e servidor MCP com modelos Gemini</small></summary>
+    <ol>
+      <li>Adicione o servidor MCP HTTP <code>https://ementario-mu.vercel.app/mcp</code> na configuração de servidores MCP (<code>mcp_config.json</code> no Antigravity ou <code>settings.json</code> no Gemini CLI), sem login.</li>
+      <li>No repositório, a skill fica descoberta em <code>.agents/skills/pesquisar-jurisprudencia/SKILL.md</code> (padrão aberto Agent Skills), com todas as ferramentas de pesquisa, comparação de câmaras, pendentes, dano moral e juros.</li>
+    </ol>
+    <p>Se preferir usar o Gemini sem configurar MCP, a skill traz também um script local que consulta o endereço acima direto pelo terminal.</p>
+  </details>
+  <section id="sem-conexao" class="guia-sem-conexao"><h2>Sem configurar nada</h2><p>Para Gemini, ChatGPT, Claude ou qualquer outra IA.</p><div class="guia-fluxo" aria-label="Passos para usar sem configurar"><div><b>1. Pesquisa</b><span>Busque um assunto no Ementário</span></div><div><b>2. Copiar</b><span>Levar para a minha IA</span></div><div><b>3. Colar</b><span>Envie na sua conversa</span></div></div><details class="topico"><summary><b>Como fazer</b></summary>
+    <ol>
+      <li><a href="./">Pesquise o assunto</a> aqui no site.</li>
+      <li>No fim da lista, toque em <b>Levar para a minha IA</b>.</li>
+      <li>Copie o texto e cole na conversa.</li>
+    </ol>
+    <p>No site e no aplicativo do Gemini, ligar um endereço MCP próprio ainda não está liberado no Brasil. Para usar os modelos Gemini com acesso direto ao Ementário, use o <b>Antigravity</b> ou o <b>Gemini CLI</b>, acima.</p>
+  </details>
+<p><a class="botao" href="./">Começar uma pesquisa</a></p></section>
+</section>
 <section class="conversas" aria-labelledby="exemplos">
   <h2 id="exemplos">Veja o que dá para perguntar</h2>
   <div class="guias" role="tablist" aria-label="Exemplos">
@@ -52,37 +92,6 @@
   </div>
   <p class="nota">Decisões e números reais da base em 26/12/2026. As respostas foram encurtadas; a sua pode vir com outras palavras.</p>
 </section>
-<section id="ligar">
-  <h2>Ligar na sua IA</h2>
-  <p>Você faz uma vez só, no navegador. O endereço que ela vai pedir é este:</p>
-  <p class="endereco"><code id="endereco">https://ementario-mu.vercel.app/mcp</code><button class="botao cheio" type="button" id="copiarEndereco">Copiar</button></p>
-  <details class="topico" open><summary><b>Claude</b><small>Funciona até no plano gratuito, e depois também no aplicativo do celular</small></summary>
-    <ol>
-      <li>Abra <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Conectores</a>, no site do Claude.</li>
-      <li>Toque em <b>Add</b> (Adicionar) e em <b>Add custom connector</b> (conector personalizado).</li>
-      <li>No nome, escreva Ementário. Cole o endereço e escolha <b>No sign-in</b> (sem login).</li>
-      <li>Em uma conversa nova, toque em <b>+</b>, depois em Conectores, e ligue o Ementário.</li>
-    </ol>
-    <p>No computador, dá para instalar o plugin completo, que também ensina o Claude a pesquisar melhor: em <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Plugins</a>, escolha <b>Add marketplace</b> e escreva <span class="junto">arthurbcanfild/projeto-jurisprudencia</span>.</p>
-  </details>
-  <details class="topico"><summary><b>ChatGPT</b><small>Só pelo site, e depende do seu plano</small></summary>
-    <ol>
-      <li>Abra <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Plugins</a>, no site do ChatGPT.</li>
-      <li>Toque em <b>+</b> e em <b>Add custom MCP server</b>.</li>
-      <li>Cole o endereço, escolha a opção sem login e confirme em <b>Create as a plugin</b>.</li>
-      <li>Em uma conversa nova, escreva @ e escolha o Ementário.</li>
-    </ol>
-    <p>A OpenAI só garante isso nos planos Business, Enterprise e Edu. Se a opção não aparecer, use o caminho do Gemini, logo abaixo.</p>
-  </details>
-  <details class="topico"><summary><b>Gemini e outras</b><small>Copiando e colando, sem ligar nada</small></summary>
-    <ol>
-      <li><a href="./">Pesquise o assunto</a> aqui no site.</li>
-      <li>No fim da lista, toque em <b>Levar para a minha IA</b>.</li>
-      <li>Copie o texto e cole na conversa.</li>
-    </ol>
-    <p>No Gemini, ligar um endereço próprio ainda não está liberado para o Brasil.</p>
-  </details>
-</section>
 <section class="texto">
   <h2>Antes de usar</h2>
   <details><summary>Posso contar o caso do meu cliente?</summary><p>Conte os fatos sem nome, CPF nem endereço. O que você escreve vai para a empresa da IA e segue as regras dela. Para nós chegam só os termos da pesquisa, que não guardamos.</p></details>
@@ -99,23 +108,14 @@
 <script type="module">
 import { copiar } from "./pecas.js";
 const guias = [...document.querySelectorAll("[role=tab]")], abrir = (g, foco) => { for (const x of guias) { const e = x === g; x.setAttribute("aria-selected", e); x.tabIndex = e ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !e; } if (foco) g.focus(); };
-// A conversa acontece: a pergunta se escreve, a pesquisa roda e a resposta entra. Só enfeite: sem isto, ou para quem pede menos movimento, tudo já está na tela
-const parado = matchMedia("(prefers-reduced-motion: reduce)"), espera = (ms) => new Promise((f) => setTimeout(f, ms)); let vez = 0;
-async function encenar(c) {
-  const eu = ++vez, p = c.querySelector(".pergunta"), texto = (p.dataset.texto ??= p.textContent), partes = [...c.children].filter((x) => x !== p).flatMap((x) => (x.matches("ul") ? [...x.children] : [x]));
-  const pronto = () => { p.textContent = texto; c.classList.remove("escrevendo", "pesquisando"); for (const x of partes) x.classList.remove("falta"); };
-  for (const x of document.querySelectorAll(".conversa")) x.pronto?.(); if (parado.matches) return; c.pronto = pronto;
-  for (const x of partes) x.classList.add("falta"); c.classList.add("escrevendo");
-  const visto = document.createElement("span"), resto = document.createElement("span"); resto.className = "resto-pergunta"; p.replaceChildren(visto, resto);
-  for (let i = 0; i <= texto.length; i += 2) { visto.textContent = texto.slice(0, i); resto.textContent = texto.slice(i); await espera(24); if (eu !== vez) return; }
-  p.textContent = texto; c.classList.replace("escrevendo", "pesquisando"); await espera(1000); if (eu !== vez) return;
-  c.classList.remove("pesquisando"); for (const x of partes) { x.classList.remove("falta"); await espera(260); if (eu !== vez) return; }
-}
 abrir(guias[0]);
-const primeira = document.getElementById("c1"), olho = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { olho.disconnect(); encenar(primeira); } }, { threshold: .25 }); olho.observe(primeira);
-document.querySelector(".conversas").addEventListener("click", (e) => { const c = e.target.closest(".conversa"); if (c) { vez++; c.pronto?.(); } }); // um toque mostra tudo
-const mostrar = (g, foco) => { olho.disconnect(); abrir(g, foco); encenar(document.getElementById(g.getAttribute("aria-controls"))); };
-guias.forEach((g, i) => { g.onclick = () => mostrar(g); g.onkeydown = (e) => { const p = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (p) { e.preventDefault(); mostrar(guias[(i + p + guias.length) % guias.length], true); } }; });
+guias.forEach((g, i) => {
+  g.onclick = () => abrir(g);
+  g.onkeydown = e => {
+    const p = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (p) { e.preventDefault(); abrir(guias[(i + p + guias.length) % guias.length], true); }
+  };
+});
 document.getElementById("copiarEndereco").onclick = () => copiar(document.getElementById("endereco").textContent, "Endereço copiado.");
 </script>
 <script type="module" src="guardados.js"></script>

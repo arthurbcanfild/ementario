@@ -1,12 +1,14 @@
 # Ementário: pesquisa gratuita de jurisprudência
 
-**Acesse: [arthurbcanfild.github.io/projeto-jurisprudencia](https://arthurbcanfild.github.io/projeto-jurisprudencia/)**
+**Acesse o Ementário em [projeto-jurisprudencia.fly.dev](https://projeto-jurisprudencia.fly.dev/).**
 
-Site público, sem login e sem anúncios, para pesquisar acórdãos dos últimos 5 anos. A busca roda no navegador e lê só os pedaços do índice de que precisa, então não há servidor nem IA paga: o resultado vem direto da base.
+O [endereço anterior no GitHub Pages](https://arthurbcanfild.github.io/projeto-jurisprudencia/) continua disponível.
+
+Site público, sem login e sem anúncios, para pesquisar acórdãos dos últimos 5 anos. A busca roda no navegador e lê só os pedaços do índice de que precisa, então não há servidor de busca nem IA paga: o resultado vem direto da base.
 
 - **Pesquisa** por palavras, número do processo, frase exata, exclusão e sinônimos jurídicos, com filtros, placar do que aconteceu com os recursos e link oficial em cada acórdão.
-- **Temas:** 125 temas, 22 deles trabalhistas, só com o TST. Nos demais, STJ e TJSC lado a lado, recortes, placar por ano, súmulas e temas do STF e do STJ, e um resumo feito por IA a partir das ementas.
-- **Minha pasta:** guarda acórdãos só no seu aparelho e copia todas as citações de uma vez.
+- **Temas:** 183 temas, 23 deles trabalhistas, só com o TST. Nos demais, STJ e TJSC lado a lado, recortes, placar por ano, súmulas e temas do STF e do STJ, e um resumo feito por IA a partir das ementas.
+- **Minha pasta:** organiza acórdãos, pesquisas, anotações e destaques em cadernos locais. Permite copiar citações e gerar relatórios em Word ou imprimir pelo navegador.
 - **Cobertura:** o que há na base, até quando, e quais tribunais faltam e por quê.
 
 Números, limites e próximos passos: [ANDAMENTO.md](ANDAMENTO.md). Quer ajudar? Veja [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -46,16 +48,33 @@ npm run teste
 
 `npm run montar` deixa o site completo em `dados/pronto`, que pode ser servido por qualquer hospedagem de arquivos que aceite leitura parcial (HTTP Range).
 
+## Imagem Docker do site
+
+O Fly.io serve a imagem completa, com todos os índices públicos, por meio do Nginx. A pesquisa consulta os dados na mesma origem. Para alterações de interface, o Dockerfile padrão reaproveita uma imagem de dados versionada no próprio registro Fly; a montagem integral é feita separadamente com `Dockerfile.completo`. Veja [a configuração e as instruções de atualização](deploy/fly/README.md).
+
+### Imagem complementar do GitHub Container Registry
+
+Depois que o Pages é publicado na `main`, o workflow usa **o mesmo artefato** para publicar `ghcr.io/arthurbcanfild/projeto-jurisprudencia:latest` e uma tag `run-NUMERO` no GHCR. A imagem contém apenas o site pronto (`dados/pronto`) e Nginx: não leva as bases SQLite, não refaz a coleta e não executa o servidor MCP. Tribunais guardados nos outros repositórios de dados continuam sendo lidos dos respectivos GitHub Pages.
+
+Para montar e conferir localmente, depois de `npm run montar`:
+
+```fish
+docker build -f Dockerfile.site -t ementario-site .
+docker run --rm -p 8080:8080 ementario-site
+```
+
+O site abre em `http://localhost:8080/`. O Nginx entrega os `.bin` com HTTP Range; em outra janela, `curl -i -H 'Range: bytes=0-31' http://localhost:8080/dados/STJ/texto-0.bin` deve responder `206 Partial Content`. Para usar a imagem no Fly.io, configure a porta interna como `8080`; ela não precisa de volume. A URL canônica e os links de compartilhamento continuam apontando para o Pages enquanto `site/config.js` mantiver o endereço atual. A visibilidade de um pacote novo no GHCR pode precisar ser marcada como pública nas configurações do GitHub.
+
 ## Licença e fontes
 
-O projeto é aberto para ler, usar sem fins comerciais e contribuir. **Não pode ser vendido nem entrar em um serviço pago.**
+O site é gratuito para usar e o código fica aberto para leitura e contribuições, mas **todos os direitos são reservados a Arthur Bortoluzzi Canfild**. **Não é permitido copiar, redistribuir, hospedar cópia própria nem vender o projeto.**
 
-- **Código:** [PolyForm Noncommercial 1.0.0](LICENSE).
-- **Resumos e temas** (pasta `temas/`): [CC BY-NC-SA 4.0](LICENSE-RESUMOS).
-- **Usar o site no trabalho é livre**, mesmo para quem cobra por ele: pesquisar, copiar ementas e citar os resumos em peças, pareceres e aulas.
-- **Quer usar em um produto ou serviço pago?** Peça antes, por uma *issue*.
+- **Código:** [Todos os direitos reservados — código disponível](LICENSE) (leitura e *forks* no GitHub apenas para enviar *Pull Requests* a este repositório).
+- **Resumos e temas** (pasta `temas/`): [Todos os direitos reservados](LICENSE-RESUMOS).
+- **Usar o site no trabalho é livre**, mesmo para quem cobra por ele: pesquisar, copiar ementas e citar os resumos em peças, pareceres, votos e aulas.
+- **Quer licenciar comercialmente ou tratar de parceria/aquisição?** Entre em contato pelo repositório oficial ou abra uma *issue*.
 
-As versões publicadas até 26/12/2026 saíram com a licença MIT, que continua valendo para quem copiou aquelas versões.
+As versões publicadas até 26/12/2026 saíram sob MIT e as versões até 28/12/2026 sob PolyForm Noncommercial 1.0.0 / CC BY-NC-SA 4.0, que continuam valendo apenas para quem obteve aquelas versões específicas. A partir desta versão, vigoram os termos de [LICENSE](LICENSE) e [LICENSE-RESUMOS](LICENSE-RESUMOS).
 
 Os textos das decisões são públicos, não estão sob essas licenças e pertencem às fontes:
 

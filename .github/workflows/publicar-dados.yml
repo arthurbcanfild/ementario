@@ -35,7 +35,9 @@ jobs:
         run: ls dados/bases/*.sqlite | xargs -P4 -I{} python3 coleta/reprocessar.py {}
       # sem "onde": aqui o índice é montado de verdade
       - run: node -e 'const f="indexador/tribunais.json",fs=require("fs"),t=JSON.parse(fs.readFileSync(f));for(const x of Object.values(t))delete x.onde;fs.writeFileSync(f,JSON.stringify(t))'
-      - run: node --no-warnings indexador/montar.mjs
+      - name: Montar índices (intermediários separados do Pages)
+        env: { INTERMEDIARIOS: dados/intermediarios }
+        run: node --no-warnings indexador/montar.mjs
       # a parte destes tribunais nos Entendimentos: o site principal busca e junta com a dos outros
       - run: node --no-warnings indexador/temas.mjs --partes
       - name: Conferir o tamanho
@@ -44,6 +46,12 @@ jobs:
           node -e 'for (const t of JSON.parse(require("fs").readFileSync("dados/publicar/cobertura.json")).tribunais) console.log(`- ${t.sigla}: ${t.n} acórdãos, de ${t.de} a ${t.ate}`)' | tee -a "$GITHUB_STEP_SUMMARY"
           [ "$tam" -lt 930 ] || { echo "::error::$tam MB: a hospedagem já recusou 983. Divida em mais repositórios."; exit 1; }
           echo '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Dados do Ementário</title><p>Aqui ficam só os arquivos de dados. <a href="https://arthurbcanfild.github.io/projeto-jurisprudencia/">Abrir a pesquisa</a></p>' > dados/publicar/index.html
+      - name: Guardar intermediários versionados (fora do Pages)
+        uses: actions/upload-artifact@v4
+        with:
+          name: intermediarios
+          path: dados/intermediarios
+          retention-days: 30
       - uses: actions/upload-pages-artifact@v3
         with: { path: dados/publicar }
       # o envio às vezes falha por instabilidade do GitHub, com tudo pronto: tenta mais uma vez

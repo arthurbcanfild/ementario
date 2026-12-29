@@ -1,0 +1,22 @@
+# fly.toml app configuration file generated for projeto-jurisprudencia on 2026-12-28T00:34:04Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = "projeto-jurisprudencia"
+primary_region = 'iad'
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_start_machines = true
+  auto_stop_machines = 'stop'
+  min_machines_running = 1
+  checks = [{ grace_period = '30s', interval = '30s', method = 'GET', path = '/dados/cobertura.json', timeout = '5s' }]
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '256mb'

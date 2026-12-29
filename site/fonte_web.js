@@ -51,11 +51,6 @@ export function fonteWeb(raiz, espera = 3000) {
   };
   return {
     json: async (n, novo = n === "cobertura.json") => JSON.parse(new TextDecoder().decode(novo ? (await pegar(endereco(n), { cache: "no-cache" })).b : await comGaveta(endereco(n)))),
-    // a página pronta de um tema vai comprimida, para caberem todos no site; montado no computador, pode estar aberta
-    async tema(slug) {
-      try { return await new Response(new Blob([(await pegar(endereco(`entendimentos/${slug}.bin`), { cache: "no-cache" })).b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).json(); }
-      catch (e) { if (e.status !== 404) throw e; return this.json(`entendimentos/${slug}.json`, true); }
-    },
     // tira do aparelho o índice daquela pasta
     async esquecer(n) { try { const g = await caches.open(GAVETA), c = caminho(endereco(n)); for (const k of await g.keys()) if (k.url.startsWith(c)) await g.delete(k); } catch { /* não havia nada guardado */ } },
     async ler(n, ini, tam) {
