@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-000845027": {
    "quem": "autor",
@@ -76,7 +76,7 @@
   "STJ-000812228": {
    "quem": "autor",
    "lado": "contra",
-   "nota": "O segurado recorreu da decisão que aceitou a exclusão da cobertura por embriaguez do condutor. O STJ manteve a recusa: o acórdão de origem seguiu o entendimento pacífico da Corte (Súmula 83), e rever se houve agravamento do risco exigiria reexaminar provas (Súmula 7).",
+   "nota": "O segurado recorreu da decisão que aceitou a exclusão da cobertura por embriaguez do motorista. O STJ manteve a recusa: a decisão seguia o entendimento da Corte, e rever se o risco aumentou exigiria reexaminar provas (Súmula 7).",
    "trecho": "SEGURO DE VEÍCULO. EMBRIAGUEZ DO CONDUTOR. AGRAVAMENTO DO RISCO. VERIFICAÇÃO. IMPOSSIBILIDADE. NECESSIDADE DE REEXAME FÁTICO. SÚMULA 7/STJ. EXCLUSÃO DE COBERTURA. CABIMENTO."
   },
   "TJSC-321698759609869722139648093019": {
@@ -169,110 +169,318 @@
    "nota": "A seguradora recorreu da condenação por roubo de veículo, alegando que ele foi recuperado dentro do prazo contratual. O TJSC manteve a obrigação de indenizar (retirando só o dano moral): a ré não trouxe boletim de localização nem documento oficial que provasse a recuperação no prazo.",
    "trecho": "A ausência de boletim de localização, auto de entrega, comunicação da autoridade policial ou outro documento oficial impede concluir que o automóvel foi recuperado dentro do período alegado."
   },
-  "TJSC-321796813727460306665865551487": {
+  "STJ-951534": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A seguradora recorreu da ordem de pagar a perda total. O STJ deu razão a ela: provado que o motorista estava alcoolizado, presume-se que o risco aumentou, e é o segurado quem deve mostrar que o acidente ocorreria do mesmo jeito.",
+   "trecho": "há presunção relativa de agravamento do risco, cabendo ao segurado demonstrar que o acidente ocorreria independentemente do estado de embriaguez"
+  },
+  "STJ-000906964": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O filho da segurada dirigia embriagado, o que foi constatado por exame clínico. A Segunda Seção do STJ manteve a recusa, porque a embriaguez contribuiu de forma decisiva para o acidente, mesmo sendo outra pessoa ao volante.",
+   "trecho": "o estado de embriaguez do condutor e/ou de seus prepostos, caso seja determinante para a ocorrência do sinistro, é circunstância legítima e apta a excluir a cobertura do seguro contratado"
+  },
+  "STJ-1493224": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A seguradora negou a perda total por erro no perfil do motorista. O STJ mandou julgar de novo: a perda do seguro não é automática. A informação errada precisa ser de propósito e capaz de influir na aceitação do seguro ou no preço.",
+   "trecho": "a declaração inexata e intencional só acarreta perda da garantia se for material para a aceitação da proposta ou a estipulação do prêmio"
+  },
+  "STJ-1449701": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O motorista segurado estava embriagado e causou acidente com vítima. O STJ manteve o dever de indenizar: a cláusula que tira a cobertura por embriaguez não vale contra a vítima, que não contribuiu para o risco.",
+   "trecho": "A cláusula de exclusão de cobertura pelo agravamento do risco em seguro de responsabilidade civil é ineficaz perante o terceiro inocente, vítima do sinistro."
+  },
+  "STJ-000911695": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O associado cobrou o conserto de uma associação de proteção veicular. O STJ aplicou o Código do Consumidor, mas manteve a indenização no orçamento da associação, porque o limite de oficinas e peças estava no contrato e não era abusivo.",
+   "trecho": "Inexiste abusividade na cláusula que limita as coberturas no contrato de associação para proteção veicular."
+  },
+  "STJ-1460654": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A associação negou cobertura por atraso no pagamento. O STJ aplicou o Código do Consumidor e mandou julgar de novo, para ver se houve aviso antes de suspender a proteção, como pede a Súmula 616, usada por semelhança.",
+   "trecho": "é pertinente por analogia quanto à necessidade de comunicação prévia do atraso como requisito para suspensão ou resolução da cobertura"
+  },
+  "STJ-1460307": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A associação negou cobertura no roubo de carro usado em transporte por aplicativo. O STJ aplicou o Código do Consumidor, disse que não vale limite escrito em regimento que não foi entregue antes ao cliente e mandou julgar de novo.",
+   "trecho": "as cláusulas limitativas de direito inseridas em regimento interno não disponibilizado previamente ao consumidor no ato da contratação"
+  },
+  "STJ-957991": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A associação de proteção veicular negou cobertura em incêndio criminoso. O STJ disse que a relação é de consumo, mesmo sem fins lucrativos, e mandou o tribunal de origem julgar de novo a cláusula que limitava a cobertura.",
+   "trecho": "A relação jurídica entre associação de proteção veicular e seus associados configura relação de consumo"
+  },
+  "STJ-953546": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A proteção veicular foi negada porque o motorista foi autuado por dirigir sob efeito de álcool. O STJ manteve a indenização: a embriaguez, sozinha, não tira a cobertura sem prova de que causou o acidente.",
+   "trecho": "a embriaguez, por si só, não exclui a cobertura securitária sem prova do nexo causal com o sinistro"
+  },
+  "STJ-959878": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A associação negou cobertura porque o motorista recusou o bafômetro. O STJ manteve a condenação: sem sinais de embriaguez e sem ligação com o acidente, a recusa ao teste não é aumento intencional do risco.",
+   "trecho": "A recusa ao teste de alcoolemia, desacompanhada de sinais de embriaguez e sem nexo causal com o acidente, não configura agravamento intencional do risco"
+  },
+  "STJ-957000": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A segurada atrasou uma parcela e teve o seguro cancelado. O STJ manteve a recusa: o aviso prévio é obrigatório, mas ela foi avisada do atraso e do prazo final e não pagou.",
+   "trecho": "a autora foi devidamente notificada acerca do atraso e do prazo limite para o cancelamento, permanecendo inerte"
+  },
+  "STJ-000892539": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A primeira parcela foi estornada e nada mais foi pago em dois anos, até o acidente. O STJ, por exceção, dispensou o aviso da Súmula 616 e afastou a cobertura. Avisou que o tempo de atraso não pode ser o único critério.",
+   "trecho": "a duração do período de inadimplência não pode ser o único critério a ser considerado"
+  },
+  "STJ-937337": {
    "quem": "autor",
    "lado": "favor",
-   "nota": "A segurada recorreu da negativa em tombamento de caminhão com carga própria, em que o motorista empregado estava a cerca de 75 km/h em curva de 50 km/h, com bafômetro negativo. O TJSC mandou indenizar: a imprudência do empregado não prova agravamento intencional pelo segurado, e a cláusula não excluía velocidade.",
-   "trecho": "O art. 768 do Código Civil exige agravamento intencional imputável ao próprio segurado, não bastando a conduta culposa do preposto"
+   "nota": "O empregado usou o veículo da empresa para fugir da polícia depois de um crime e bateu em alta velocidade. O STJ mandou pagar o seguro: a empresa não tinha como prever nem controlar esse ato.",
+   "trecho": "Tratando-se de fator alheio à atividade profissional do empregado, fora da esfera de previsibilidade, controle e vigilância do empregador, descabe afastar-se o direito à indenização securitária."
   },
-  "TJSC-321797013093788529424924455479": {
+  "STJ-000883008": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma escavadeira segurada foi passada a outra pessoa. O STJ manteve a recusa: era máquina de risco elevado, usada em atividade empresarial, e o contrato excluía a cobertura nesse caso de forma clara. Não aplicou a Súmula 465.",
+   "trecho": "Cláusula contratual suficientemente clara quanto à isenção de responsabilidade da seguradora na hipótese de alienação do interesse segurado"
+  },
+  "STJ-000827192": {
    "quem": "reu",
+   "lado": "favor",
+   "nota": "Houve perda total de carro financiado. Para o STJ, a seguradora não pode exigir a quitação do financiamento antes de pagar, pode pagar direto ao banco e deve usar a tabela FIPE da data do acidente.",
+   "trecho": "deve observar a tabela vigente na data do sinistro, não a data do efetivo pagamento (liquidação do sinistro)"
+  },
+  "STJ-1475013": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O regimento da associação cobria furto e incêndio, mas excluía furto seguido de incêndio. O STJ reformou decisão do TJSC: cláusulas que se contradizem são lidas a favor de quem aderiu ao contrato.",
+   "trecho": "impondo-se a interpretação mais favorável ao aderente"
+  },
+  "STJ-959274": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O dono de um caminhão roubado cobrou prejuízos pela demora no pagamento da proteção mutualista. O STJ negou: aplicou o Código do Consumidor, mas aceitou o prazo claro de 90 dias úteis e a exclusão dos lucros cessantes.",
+   "trecho": "não se considera abusiva a cláusula que estipulou em 90 (noventa) dias úteis o prazo para pagamento da indenização"
+  },
+  "TJSC-321794416845236217418251295123": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O segurado embriagado causou acidente. O TJSC manteve o dever da seguradora de indenizar a vítima, até o limite da apólice. Se quiser cobrar do segurado, a seguradora deve abrir outro processo.",
+   "trecho": "é ineficaz perante terceiro inocente prejudicado pelo acidente, que não contribuiu para o agravamento do risco"
+  },
+  "TJSC-321773161220072499459507947305": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O veículo ficou 183 dias parado em oficina credenciada. O TJSC mandou a seguradora pagar o que a dona deixou de ganhar em 153 dias, descontados os 30 dias do contrato, mesmo havendo cláusula que excluía esse pagamento.",
+   "trecho": "A demora imputável à seguradora configura falha na prestação do serviço, violando a boa-fé objetiva e a finalidade econômica do contrato de seguro."
+  },
+  "TJSC-321770404854650450790409292732": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima de um acidente reclamou da demora no conserto da moto. O TJSC negou a indenização: ela escolheu uma oficina não credenciada, e a seguradora não responde pelo atraso nesse caso.",
+   "trecho": "A escolha livre de oficina não credenciada pela seguradora afasta a responsabilidade desta por eventual demora ou deficiência no reparo"
+  },
+  "TJSC-321787929058812847837952444873": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O carro mudou de dono sem aviso à seguradora e teve perda total. O TJSC mandou pagar, porque não houve prova de que o risco aumentou, e fixou o valor pela tabela FIPE da data do acidente.",
+   "trecho": "A transferência da propriedade do veículo segurado sem prévia comunicação à seguradora não afasta, por si só, o dever de indenizar"
+  },
+  "TJSC-321721936930010946938177438379": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A seguradora negou a indenização por falta de pagamento. O TJSC manteve a recusa, porque ficou provado que o segurado foi avisado do atraso, como exige a Súmula 616 do STJ.",
+   "trecho": "EXISTÊNCIA DE PROVAS DA CONSTITUIÇÃO EM MORA DO SEGURADO. EXIGÊNCIA DA SÚMULA 616, DO STJ, CUMPRIDA. NEGATIVA LEGÍTIMA."
+  },
+  "TJSC-321794255272685394921304838191": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A seguradora negou a perda total porque outra pessoa seria o motorista principal. O TJSC mandou pagar a tabela FIPE da data do acidente: não houve prova de má-fé, só anotação interna de um telefonema.",
+   "trecho": "A divergência quanto ao condutor principal do veículo não afasta, por si só, o dever de indenizar."
+  },
+  "TJSC-321763902434842107638791020576": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A seguradora pagou a perda total e quis que a cliente transferisse o carro batido. O TJSC negou: paga a indenização e entregue o carro, cabe à seguradora fazer a transferência e dar baixa no financiamento.",
+   "trecho": "a obrigação de proceder a baixa do gravame e a transferência do salvado é de incumbência da própria seguradora"
+  },
+  "TJSC-321797611979333978977854594482": {
+   "quem": "autor",
    "lado": "neutro",
-   "nota": "A seguradora recorreu para cobrar R$ 64.542,60 de prêmios de seguro de acidentes pessoais coletivo. O TJSC manteve a improcedência porque documentos emitidos só pela seguradora, sem proposta nem pagamento, não provam a contratação. O caso não trata de recusa de indenização de seguro de veículo.",
-   "trecho": "Na ação de cobrança de prêmio, negada a contratação, a apólice e os demais documentos emitidos pela seguradora, desacompanhados de proposta, comunicação ou pagamento, não comprovam a adesão"
+   "nota": "O associado discutia a recusa de uma proteção veicular. O TJSC aplicou o Código do Consumidor e passou à associação o dever de provar, porque é ela quem tem os documentos da investigação que levou à recusa.",
+   "trecho": "A prestação remunerada de proteção veicular configura relação de consumo, independentemente da natureza associativa da entidade"
+  },
+  "TJSC-321728073964192876311724980309": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A associação só pagaria a perda total depois da baixa do veículo e da quitação do financiamento. O TJSC aceitou a exigência, porque estava clara no regulamento, e não aplicou o Código do Consumidor.",
+   "trecho": "TERMOS CLAROS E PRECISOS PREVISTOS NO REGULAMENTO ASSOCIATIVO. RÉ QUE PROCEDEU CONFORME PREVISTO NO DOCUMENTO."
+  },
+  "TJSC-321758831419195154637684488445": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A associação negou cobertura de furto antes de um ano de contrato. O TJSC manteve a recusa: a carência estava no contrato, o associado declarou que a conhecia, e o Código do Consumidor não se aplicaria.",
+   "trecho": "É VÁLIDA A CLÁUSULA CONTRATUAL QUE CONDICIONA A COBERTURA POR FURTO AO PRAZO MÍNIMO DE CARÊNCIA DE UM ANO"
+  },
+  "TJSC-321733257772543555125285715051": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A associação negou cobertura dizendo que o acidente ocorreu em um racha. O TJSC manteve a indenização, porque a associação não provou o racha, mas aceitou o desconto da franquia prevista no contrato.",
+   "trecho": "A associação não comprovou que o acidente decorreu da participação dos beneficiários em disputa automobilística"
+  },
+  "TJSC-321779377638640399113303427407": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O motorista recusou o bafômetro e admitiu ter bebido. O TJSC aplicou o Código do Consumidor, mas manteve a recusa da associação: a cláusula era clara, o associado a recebeu, e o acidente tinha relação com a bebida.",
+   "trecho": "RECUSA INJUSTIFICADA AO TESTE DE ALCOOLEMIA. CLÁUSULA VÁLIDA, LÍCITA E OPONÍVEL AO ASSOCIADO. NEGATIVA DE COBERTURA LEGÍTIMA."
+  },
+  "TJSC-321787255149472159747305450286": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A seguradora pagou a perda total usando na tabela FIPE uma versão inferior do carro. O TJSC mandou pagar a diferença de R$ 10.791,24, porque ela aceitou o seguro sem verificar direito o veículo.",
+   "trecho": "A seguradora não pode transferir à consumidora a consequência da imprecisão quanto à versão do bem"
+  },
+  "TJSC-321784312527379187239093917886": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O motorista estava com a carteira vencida havia mais de um ano. O TJSC aceitou a recusa da associação: a exclusão estava no regimento e não era preciso provar que a carteira vencida causou o acidente.",
+   "trecho": "A incidência da cláusula excludente prescinde da demonstração de nexo causal entre a irregularidade da habilitação e a ocorrência do acidente"
+  },
+  "TJSC-321781027811909389684817330083": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A associação negou cobertura porque a carteira do motorista estava vencida. O TJSC manteve a indenização: isso é infração administrativa e só tira a cobertura se tiver ligação com o acidente.",
+   "trecho": "A condução de veículo com CNH vencida, por si só, não configura agravamento do risco nem autoriza a negativa de cobertura em contratos associativos de proteção veicular"
+  },
+  "TJSC-321774900462236166142666091441": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A segurada soube da recusa em agosto de 2021 e só cobrou a indenização na Justiça em julho de 2024. O TJSC manteve a perda do prazo, que é de um ano, contado de quando ela soube da recusa.",
+   "trecho": "COBRANÇA DE COBERTURA SECURITÁRIA QUE PRESCREVE EM UM ANO, CONTADO DA CIÊNCIA DO FATO GERADOR"
+  },
+  "TJSC-321788216045440000648047829673": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Um familiar sem carteira e sob efeito de drogas bateu o carro, com perda total. O TJSC manteve a recusa: a situação estava na apólice e causou o acidente. Dizer que não autorizou o uso não bastou.",
+   "trecho": "não sendo suficiente, por si só, a alegação de ausência de autorização para afastar a incidência das cláusulas contratuais de exclusão da cobertura"
   }
  },
  "resumo": {
-  "frase": "A seguradora pode recusar a indenização quando prova agravamento intencional do risco com influência no sinistro — como embriaguez ao volante ou fraude no perfil do condutor —, ou atraso no prêmio após notificação prévia do segurado (Súmula 616). Sem prova de má-fé ou de nexo com o sinistro, a recusa é afastada.",
+  "frase": "Pode recusar quando o motorista bebeu e isso pesou no acidente, quando o segurado mentiu de propósito sobre quem usa o carro ou quando foi avisado do atraso e não pagou. Se o motorista bebeu, a vítima do acidente recebe mesmo assim. Na associação de proteção veicular, conta também o regulamento dela.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Embriaguez ao volante e recusa ao bafômetro",
-    "texto": "No STJ e no TJSC, a embriaguez comprovada que influi no acidente exclui a cobertura, inclusive quando o motorista é terceiro autorizado ou preposto [STJ-000845466] [STJ-926920] [TJSC-321718815164958834070856898824]. Em outubro de 2026, o STJ frisou que dirigir alcoolizado gera presunção relativa de agravamento do risco, cabendo ao segurado provar que a batida ocorreria sem o álcool [STJ-1504778]; no TJSC, essa prova permitiu até cobrar de volta a indenização já paga quando o motorista fugiu do local [TJSC-321796839478760979808252699781]. Quando não se prova que o álcool foi determinante, a cobertura fica [STJ-000852509], mas em associações mútuas o TJSC aceitou cláusula do regulamento que exclui a indenização pela simples recusa ao bafômetro [TJSC-321695922050335852521356163655]."
+    "titulo": "Motorista que bebeu",
+    "texto": "Se o motorista bebeu e isso pesou no acidente, a recusa vale, mesmo que ao volante estivesse o filho ou um empregado do segurado [STJ-000906964] [STJ-000845466]. Em março e em outubro de 2026, o STJ disse que, provada a bebida, cabe ao segurado mostrar que o acidente ocorreria de qualquer jeito [STJ-951534] [STJ-1504778]. Outra decisão de 2026 exigiu prova de que o álcool causou o acidente [STJ-953546]. A vítima que não teve culpa recebe assim mesmo, até o limite da apólice [STJ-1449701] [TJSC-321794416845236217418251295123]. Se a seguradora pagou e depois provou que a bebida causou o acidente, pode pedir o dinheiro de volta [TJSC-321796839478760979808252699781]."
    },
    {
-    "titulo": "Furto com chave no carro e outros agravamentos do risco",
-    "texto": "O agravamento do risco depende das circunstâncias concretas. No STJ, ficou mantida a recusa em caso de participação em racha [STJ-1425046], mas, em setembro de 2026, a Corte obrigou a indenizar o furto de carro deixado ligado por brevíssimo tempo só para a segurada abrir o portão de casa, distinguindo isso de abandonar o veículo aberto na rua sem motivo [STJ-1478243]. No TJSC, a recusa valeu quando o carro foi estacionado aberto com a chave na ignição [TJSC-321698759609869722139648093019], mas não quando estava fechado com as chaves escondidas em um suporte [TJSC-321726767133805994304698203750]."
+    "titulo": "Motorista ou uso do carro informado errado",
+    "texto": "O TJSC manteve a recusa quando o pai foi declarado motorista principal no lugar do filho [TJSC-321791572363857168600069637224] [TJSC-321779391557668970782760499561] e quando o carro era usado para trabalho, ao contrário do que foi dito [TJSC-321756745823684711188477642641]. Mas a perda não é automática. Em setembro de 2026, o STJ exigiu que o erro seja de propósito e capaz de mudar a aceitação ou o preço do seguro [STJ-1493224]. Sem prova de má-fé, a seguradora teve de pagar [TJSC-321794255272685394921304838191], até em carro com chassi clonado [TJSC-321779817598195230217504708233]."
    },
    {
-    "titulo": "Mentira no perfil do condutor ou no uso do carro",
-    "texto": "Nos casos lidos do TJSC, omitir quem realmente dirige o carro ou para que ele é usado levou à perda do seguro quando distorceu o cálculo do prêmio. A recusa foi mantida quando o pai foi declarado como condutor principal no lugar do filho jovem que usava o carro no dia a dia — em um caso, reduzindo o prêmio em cerca de 73% [TJSC-321791572363857168600069637224] [TJSC-321779391557668970782760499561] — e quando o segurado declarou não usar o automóvel para trabalho, mas o empregava na extração e entrega de lenha [TJSC-321756745823684711188477642641]."
+    "titulo": "Parcela atrasada: precisa de aviso",
+    "texto": "O atraso não cancela o seguro sozinho. Se a seguradora não avisou antes, tem de pagar (Súmula 616 do STJ) [STJ-000861172] [TJSC-321756655402135818388893258512]. Se avisou e a pessoa não pagou, a recusa vale [STJ-957000] [TJSC-321721936930010946938177438379]; o aviso por e-mail da corretora já foi aceito [STJ-000878561]. Por exceção, o STJ dispensou o aviso quando a primeira parcela foi devolvida e nada mais foi pago em dois anos [STJ-000892539]. A proposta com vistoria já deu cobertura provisória, antes da apólice [TJSC-321756655402135818388893258512]."
    },
    {
-    "titulo": "Atraso no pagamento do prêmio exige aviso prévio",
-    "texto": "O atraso em parcela do prêmio não cancela o seguro automaticamente: pela Súmula 616, a seguradora precisa notificar antes o segurado sobre a mora [STJ-000861172] [TJSC-321756655402135818388893258512]. Sem essa notificação, o STJ e o TJSC mantiveram a cobertura, inclusive quando a mora foi quitada depois [STJ-000861172] [TJSC-321674755669507418010876846855]. Já quando ficou provado que a corretora avisou antes por e-mail sobre a parcela em atraso e o cancelamento, o STJ manteve a recusa da indenização [STJ-000878561]."
+    "titulo": "Chave no carro, racha e venda sem aviso",
+    "texto": "Deixar o carro aberto com a chave na ignição tirou o direito [TJSC-321698759609869722139648093019], mas não quando foi só para abrir o portão de casa [STJ-1478243] nem quando a chave estava escondida no carro fechado [TJSC-321726767133805994304698203750]. A recusa valeu quando um parente sem carteira e sob efeito de drogas bateu o carro [TJSC-321788216045440000648047829673]. No racha, tudo depende da prova [STJ-1425046] [TJSC-321733257772543555125285715051]. Vender o carro sem avisar não tira o seguro, salvo se o risco aumentou (Súmula 465) [TJSC-321787929058812847837952444873]. Para uma escavadeira, valeu a cláusula que tirava a cobertura [STJ-000883008]."
    },
    {
-    "titulo": "Quando a seguradora não prova má-fé nem causa do sinistro",
-    "texto": "Nos casos lidos do TJSC, a recusa foi afastada quando a seguradora ou associação não comprovou má-fé, dolo ou fato impeditivo do direito. Foi mantido o dever de indenizar diante de plotagem sem agravamento do risco [TJSC-321739569477615186647084413429], alegação de chassi clonado em carro licenciado sem vistoria prévia eficaz [TJSC-321779817598195230217504708233], suposta recuperação de veículo roubado sem documento oficial [TJSC-321796820959847092273295198624], violação isolada de regra de guarda de chaves [TJSC-321783010517873762872335321568] e imprudência de motorista empregado em tombamento de carga própria [TJSC-321796813727460306665865551487]."
+    "titulo": "Perda total e tabela FIPE",
+    "texto": "Na perda total, se o contrato usa o valor de mercado, vale a tabela FIPE da data do acidente, e não a do dia do pagamento [STJ-000827192] [TJSC-321787929058812847837952444873] [TJSC-321794255272685394921304838191]. A seguradora que usou uma versão inferior do carro teve de pagar a diferença [TJSC-321787255149472159747305450286]. Se o carro é financiado, ela não pode exigir a quitação antes de pagar [STJ-000827192]; em uma associação, o TJSC aceitou essa exigência [TJSC-321728073964192876311724980309]. Depois do pagamento, cabe à seguradora transferir para si o carro batido, chamado de salvado [TJSC-321763902434842107638791020576]."
+   },
+   {
+    "titulo": "Demora no conserto, prazo e lei nova",
+    "texto": "O TJSC mandou a seguradora pagar o que a dona deixou de ganhar com o veículo parado 183 dias em oficina credenciada, descontados 30 dias [TJSC-321773161220072499459507947305]. Se a pessoa escolheu oficina não credenciada, a seguradora não respondeu pela demora [TJSC-321770404854650450790409292732]. Para o TJSC, a recusa errada, sozinha, não gera dano moral [TJSC-321796820959847092273295198624]. O prazo para cobrar o seguro na Justiça é de um ano, contado de quando a pessoa soube da recusa [TJSC-321774900462236166142666091441]. A nova lei do seguro (Lei 15.040/2024) não foi aplicada a acidentes anteriores a ela [TJSC-321794255272685394921304838191] [TJSC-321794241280011873589848756727]."
+   },
+   {
+    "titulo": "Associação de proteção veicular não é seguradora",
+    "texto": "Na associação, os próprios associados dividem os prejuízos [STJ-959274]. Desde a Lei Complementar 213/2025, ela também segue regras da Superintendência de Seguros Privados (Susep) [STJ-959274]. O STJ aplica a ela o Código do Consumidor [STJ-000911695] [STJ-1460307] [STJ-1460654]. Cláusulas que se contradizem são lidas a favor do associado [STJ-1475013], mas limites claros são aceitos, como 90 dias úteis para pagar [STJ-959274] ou carência de um ano para furto [TJSC-321758831419195154637684488445]. Com carteira de motorista vencida, o TJSC já aceitou a recusa [TJSC-321784312527379187239093917886] e já a afastou [TJSC-321781027811909389684817330083]."
    }
   ],
   "favor": [
    "STJ-1478243",
    "STJ-000861172",
-   "STJ-000852509",
-   "TJSC-321726767133805994304698203750",
-   "TJSC-321779817598195230217504708233",
-   "TJSC-321796813727460306665865551487"
+   "STJ-1449701",
+   "TJSC-321794255272685394921304838191",
+   "TJSC-321787929058812847837952444873",
+   "TJSC-321781027811909389684817330083"
   ],
   "contra": [
    "STJ-1504778",
-   "STJ-926920",
-   "STJ-000878561",
-   "TJSC-321698759609869722139648093019",
+   "STJ-000906964",
+   "STJ-957000",
    "TJSC-321791572363857168600069637224",
-   "TJSC-321796839478760979808252699781"
+   "TJSC-321698759609869722139648093019",
+   "TJSC-321784312527379187239093917886"
   ],
   "tribunais": {
-   "STJ": "Aceita a recusa quando a embriaguez influiu no acidente, gerando presunção relativa de agravamento que alcança terceiros autorizados [STJ-1504778] [STJ-926920], e no atraso de prêmio com notificação prévia por e-mail [STJ-000878561]. Exige indenização sem notificação prévia da mora [STJ-000861172] e quando não há agravamento intencional, como deixar o carro ligado por instantes só para abrir o portão de casa [STJ-1478243].",
-   "TJSC": "Nos casos lidos, também mantém a recusa em embriaguez com nexo causal [TJSC-321718815164958834070856898824], omissão dolosa do perfil do condutor [TJSC-321791572363857168600069637224] e carro deixado aberto com chave na ignição [TJSC-321698759609869722139648093019]. Afasta a negativa sem notificação prévia da mora [TJSC-321756655402135818388893258512] ou sem prova de má-fé, e em associações mútuas valida a recusa prevista por negar o bafômetro [TJSC-321695922050335852521356163655].",
-   "relacao": "igual",
-   "comparacao": "Os dois tribunais exigem prova de agravamento intencional do risco ou de notificação prévia no atraso do prêmio para validar a recusa. Nos casos lidos, ambos se alinham em embriaguez e furto com chave no carro, enquanto o TJSC tratou ainda de fraude no perfil do condutor e de cláusulas próprias de associações mútuas."
+   "STJ": "Aceita a recusa quando o álcool pesou no acidente [STJ-000906964] [STJ-1504778] e exige aviso antes do cancelamento por atraso [STJ-957000]. Aplica o Código do Consumidor às associações [STJ-1460307]. Recusar o bafômetro, sem sinais de bebida, não bastou para perder a proteção [STJ-959878].",
+   "TJSC": "Também mantém a recusa quando o álcool pesou no acidente [TJSC-321794241280011873589848756727] e exige aviso no atraso [TJSC-321756655402135818388893258512]. Nas associações, há decisão que aplica o Código do Consumidor [TJSC-321797611979333978977854594482] e decisão que não aplica [TJSC-321784312527379187239093917886]. Já aceitou cláusula que tira a proteção de quem recusa o bafômetro [TJSC-321695922050335852521356163655].",
+   "relacao": "parte",
+   "comparacao": "Os dois decidem do mesmo modo sobre embriaguez, atraso e tabela FIPE. A diferença está nas associações de proteção veicular: o STJ aplica o Código do Consumidor, e o TJSC se divide. Recusar o bafômetro já bastou no TJSC para perder a proteção; no STJ, sem sinais de bebida, não bastou."
   }
  },
  "retrato": {
-  "ate": "2026-12-17",
+  "ate": "2026-12-18",
   "tribunais": {
-   "TJSC": {
-    "total": 299,
+   "STJ": {
+    "total": 34,
     "placar": {
-     "negou": 193,
-     "aceitou": 25,
-     "em_parte": 48,
-     "outro": 25,
-     "nao_identificado": 8
+     "negou": 15,
+     "nao_conheceu": 6,
+     "aceitou": 8,
+     "em_parte": 5
     }
    },
-   "STJ": {
-    "total": 19,
+   "TJSC": {
+    "total": 1027,
     "placar": {
-     "nao_conheceu": 2,
-     "aceitou": 7,
-     "negou": 10
+     "negou": 606,
+     "em_parte": 205,
+     "aceitou": 116,
+     "outro": 77,
+     "nao_identificado": 15,
+     "nao_conheceu": 8
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 25,
+    "total": 36,
     "placar": {
-     "negou": 24,
-     "outro": 1
+     "negou": 32,
+     "aceitou": 1,
+     "outro": 2,
+     "em_parte": 1
     }
    },
    "TJSC": {
-    "total": 17,
+    "total": 89,
     "placar": {
-     "negou": 12,
-     "em_parte": 2,
-     "outro": 2,
+     "aceitou": 3,
+     "negou": 70,
+     "em_parte": 9,
+     "outro": 6,
      "nao_identificado": 1
     }
    }
   },
   "precedentes": {
+   "Súmula 229": "vigente",
    "Súmula 257": "vigente",
    "Súmula 465": "vigente",
+   "Súmula 529": "vigente",
+   "Súmula 537": "vigente",
    "Súmula 616": "vigente",
    "Tema 606": "com tese (2013-09-11)",
    "Tema 883": "com tese (2015-04-08)",

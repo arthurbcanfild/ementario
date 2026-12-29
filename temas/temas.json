@@ -10425,25 +10425,36 @@
  },
  {
   "slug": "seguro-automovel",
-  "titulo": "Seguro de carro: recusa por embriaguez ou risco",
+  "titulo": "Seguro de carro: quando a seguradora pode recusar",
   "area": "Civil",
   "pergunta": "Quando a seguradora pode recusar a indenização do seguro de veículo?",
-  "apelidos": "seguro auto, embriaguez ao volante, agravamento do risco, motorista não declarado, atraso no prêmio, sinistro",
+  "apelidos": "Seguro de carro: recusa por embriaguez ou risco, seguro auto, embriaguez ao volante, agravamento do risco, motorista não declarado, atraso no prêmio, sinistro, proteção veicular, associação de proteção veicular, tabela FIPE, perda total, demora no conserto, CNH vencida, racha, Súmula 616, Súmula 465",
   "pesquisa": "seguro veículo embriaguez",
   "tambem": [
    "seguro veículo \"agravamento do risco\"",
    "seguro automóvel recusa indenização",
-   "seguro veículo atraso prêmio"
+   "seguro veículo atraso prêmio",
+   "\"proteção veicular\" associação negativa",
+   "\"proteção veicular\" indenização",
+   "seguro veículo \"perda total\" \"tabela FIPE\"",
+   "seguro veículo demora conserto oficina",
+   "seguro veículo \"condutor principal\"",
+   "seguro veículo perfil omissão",
+   "\"Súmula 616\" seguro veículo",
+   "seguro automóvel roubo furto negativa cobertura",
+   "seguro veículo salvado",
+   "seguro veículo transferência \"Súmula 465\"",
+   "seguro automóvel embriaguez terceiro"
   ],
-  "noTitulo": "segur|securitari|sinistro",
-  "noTexto": "segurador|securitari|veiculo|automovel",
-  "foraDoTitulo": "dpvat|seguro de vida|invalidez|direito previdenciario|previdencia (?:privada|complementar)|acidentari|(?<!clausula )\\bpenal\\b|crime|prestamista",
+  "noTitulo": "seguros? (?:facultativo )?(?:de |do |d[eo] seu )?(?:veiculo|automove|automotor|auto\\b|automotiv|veicular|caminh|motocicl)|protecao (?:veicular|automotiva|patrimonial)|securitari|contratos? de seguro|apolice|agravamento (?:intencional |voluntario )?d[eo] risco|(?:negativa|recusa) (?:d[eao] )?(?:cobertura|indenizacao|pagamento)|(?:acao|cobranca|indenizacao) d[eo] seguro|segurad|direito securitario|sinistro",
+  "noTexto": "veiculo|veicular|automove[li]|automotiv|caminh|motocicl|parcelas? do premio",
+  "foraDoTitulo": "dpvat|seguro de vida|acidentes pessoais|direito previdenciario|previdencia (?:privada|complementar)|acidentari|direito (?:processual )?penal|criminal|prestamista|(?:transporte|transportador)(?: rodoviario)?(?: de| da| por desaparecimento de)? (?:carga|mercador|valores)|rctr|contratos? (?:de financiamento )?bancari|revisional|revisao d[eo] contrato|juros remuneratorios|seguro (?:garantia|habitacional|residencial|empresarial|agricola|rural|saude|fianca)|arrendamento mercantil|busca e apreensao|execucao fiscal|tributari|^(?!.*(?:embriag|agravamento|(?:negativa|recusa|exclusao) (?:d[eao] )?(?:cobertura|indenizacao|ressarcimento)|premio)).*(?:regressiv|regresso|sub-?roga|denunciacao (?:da|a) lide|responsabilidade civil (?:em|por) acidente|acao de (?:indenizacao|reparacao)[^.]*acidente de (?:transito|veiculo))",
   "lados": {
    "favor": "Obrigaram a seguradora a indenizar",
    "contra": "Mantiveram a recusa da seguradora"
   },
   "partes": {
-   "autor": "segurad[oa]|autor(?:a|es)?|proprietari",
+   "autor": "segurad[oa]|autor(?:a|es)?|proprietari|associad[oa]",
    "reu": "segurador[ae]s?|associacao|protecao veicular"
   },
   "nomes": {
@@ -10470,11 +10481,26 @@
    {
     "nome": "Transferência do veículo sem aviso",
     "regra": "transferencia|alienacao|sumula 465"
+   },
+   {
+    "nome": "Associação de proteção veicular",
+    "regra": "protecao veicular|associacao|mutualis"
+   },
+   {
+    "nome": "Perda total e tabela FIPE",
+    "regra": "perda total|\\bfipe\\b|salvado"
+   },
+   {
+    "nome": "Demora no conserto",
+    "regra": "demora|conserto|oficina|lucros cessantes"
    }
   ],
   "sumulas": [
+   616,
    465,
-   616
+   529,
+   537,
+   229
   ],
   "temas": [],
   "vigiar": "seguro.*veiculo|seguradora.*embriaguez|agravamento.*risco"
@@ -12159,19 +12185,23 @@
  },
  {
   "slug": "rol-da-ans",
-  "titulo": "Tratamento fora do rol da ANS pelo plano de saúde",
+  "titulo": "Tratamento fora da lista (rol) da ANS pelo plano de saúde",
   "area": "Saúde",
   "pergunta": "Quando o plano de saúde é obrigado a cobrir procedimento, exame ou terapia fora do rol da ANS?",
-  "apelidos": "rol taxativo mitigado, rol exemplificativo, Lei 14.454/2022, ADI 7265 do STF, diretriz de utilização, DUT, evidência científica",
+  "apelidos": "Tratamento fora do rol da ANS pelo plano de saúde, rol taxativo mitigado, rol exemplificativo, Lei 14.454/2022, ADI 7265 do STF, diretriz de utilização, DUT, evidência científica, canabidiol, bomba de insulina, equoterapia, musicoterapia, NATJUS",
   "pesquisa": "\"rol da ANS\" \"plano de saúde\"",
   "tambem": [
    "\"rol da ANS\" \"Lei 14.454\" cobertura",
    "\"rol da ANS\" \"taxativo\" cobertura tratamento",
-   "\"diretriz de utilização\" \"rol da ANS\" \"plano de saúde\""
+   "\"diretriz de utilização\" \"rol da ANS\" \"plano de saúde\"",
+   "canabidiol \"plano de saúde\"",
+   "\"uso domiciliar\" medicamento \"plano de saúde\"",
+   "\"7.265\" \"plano de saúde\"",
+   "\"não previsto no rol\" \"plano de saúde\""
   ],
-  "noTitulo": "rol da ans|plano de saude|cobertura|tratamento|procedimento",
-  "noTexto": "rol da ans|14\\.?454|adi 7\\.?265|taxativo|exemplificativo|diretriz de utilizacao|\\bdut\\b",
-  "foraDoTitulo": "trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari|reajuste|sus",
+  "noTitulo": "rol da ans|plano de saude|cobertura|tratamento|procedimento|recurso especial repetitivo",
+  "noTexto": "rol da ans|14\\.?454|adi 7\\.?265|taxativo|exemplificativo|diretriz de utilizacao|\\bdut\\b|canabidiol|uso domiciliar",
+  "foraDoTitulo": "trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari|reajuste|\\bsus\\b",
   "lados": {
    "favor": "Obrigaram o plano a cobrir o tratamento",
    "contra": "Mantiveram a negativa com base no rol da ANS"
@@ -12186,20 +12216,28 @@
   },
   "recortes": [
    {
-    "nome": "Lei 14.454/2022 e evidência científica",
-    "regra": "14\\.?454|evidencia cientifica|conitec|natjus|anvisa"
+    "nome": "Câncer",
+    "regra": "cancer|oncolog|neoplasia|carcinoma|antineoplas|leucemia|linfoma"
    },
    {
-    "nome": "ADI 7265 do STF / parâmetros do rol",
-    "regra": "7\\.?265|taxativo mitigado|substituto terapeutico"
+    "nome": "Remédio de uso em casa",
+    "regra": "uso domiciliar|tratamento domiciliar|medicamentos? domiciliar"
+   },
+   {
+    "nome": "Canabidiol e remédio sem registro na Anvisa",
+    "regra": "canabidiol|sem registro na anvisa|ausencia de registro|nao registrado"
+   },
+   {
+    "nome": "Terapias para autismo",
+    "regra": "autis|\\btea\\b|equoterapia|musicoterapia"
+   },
+   {
+    "nome": "Exigências do STF (ADI 7265) e NATJUS",
+    "regra": "7\\.?265|natjus|nat-jus"
    },
    {
     "nome": "Diretrizes de utilização (DUT)",
     "regra": "diretriz de utilizacao|\\bdut\\b"
-   },
-   {
-    "nome": "Terapias multidisciplinares / TEA / cirurgia robótica",
-    "regra": "autismo|\\btea\\b|aba|robotica|radioterapia|imrt|exoma"
    },
    {
     "nome": "Tratamento experimental ou off-label",
@@ -12207,7 +12245,14 @@
    }
   ],
   "sumulas": [],
-  "temas": [],
+  "temas": [
+   1316,
+   1479,
+   1295,
+   990,
+   1463,
+   1513
+  ],
   "stf": {
    "ADI": [
     7265
@@ -12217,19 +12262,24 @@
  },
  {
   "slug": "carencia-plano-de-saude",
-  "titulo": "Carência do plano em urgência e emergência",
+  "titulo": "Carência do plano de saúde: quando a recusa vale",
   "area": "Saúde",
-  "pergunta": "O plano de saúde pode negar atendimento por prazo de carência em casos de urgência, emergência ou parto prematuro?",
-  "apelidos": "prazo de carência, 24 horas, urgência e emergência, parto prematuro, doença preexistente, Súmula 597, Tema 1314, carência em plano de saúde nos casos de urgência e emergência",
+  "pergunta": "O plano de saúde pode negar atendimento por causa da carência?",
+  "apelidos": "Carência do plano em urgência e emergência, prazo de carência, 24 horas, urgência e emergência, parto prematuro, doença preexistente, Súmula 597, Tema 1314, carência em plano de saúde nos casos de urgência e emergência, Súmula 302, Súmula 609, cobertura parcial temporária, CPT, portabilidade de carências, 300 dias, 180 dias",
   "pesquisa": "carência \"plano de saúde\" urgência emergência",
   "tambem": [
    "\"prazo de carência\" \"24 horas\" \"plano de saúde\"",
    "carência \"parto\" prematuro \"plano de saúde\"",
-   "carência \"doença preexistente\" \"plano de saúde\""
+   "carência \"doença preexistente\" \"plano de saúde\"",
+   "\"cobertura parcial temporária\" \"plano de saúde\"",
+   "\"período de carência\" \"plano de saúde\"",
+   "\"prazo de carência\" \"plano de saúde\"",
+   "\"Súmula 609\" \"plano de saúde\"",
+   "\"portabilidade de carências\" recusa \"plano de saúde\""
   ],
   "noTitulo": "carencia|urgencia|emergencia|plano de saude",
-  "noTexto": "carencia|24 horas|vinte e quatro horas|art\\.? ?35-?c|tema 1314",
-  "foraDoTitulo": "direito previdenciario|previdencia (?:privada|complementar)|acidentari|inss|aposentadoria|auxilio|trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|crime",
+  "noTexto": "carencia|24 horas|vinte e quatro horas|art\\.? ?35-?c|tema 1314|cobertura parcial temporaria|preexistente",
+  "foraDoTitulo": "direito previdenciario|previdencia (?:privada|complementar)|acidentari|inss|aposentadoria|auxilio|trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|crime|seguro de vida|^(?!.*(?:carencia|portabilidade|preexist|cobertura parcial)).*(?:rescisao|cancelamento|ex-empregad|inadimplen|reajuste|desligamento|resilicao|extincao do contrato|manutencao do (?:plano|contrato|beneficiari)|migracao)",
   "lados": {
    "favor": "Afastaram a carência e obrigaram à cobertura",
    "contra": "Mantiveram a recusa por prazo de carência"
@@ -12260,15 +12310,22 @@
     "regra": "preexistente|cpt|cobertura parcial temporaria|sumula 609"
    },
    {
+    "nome": "Portabilidade e troca de plano",
+    "regra": "portabilidade|migracao"
+   },
+   {
     "nome": "Dano moral pela negativa em emergência",
     "regra": "dano moral|danos morais"
    }
   ],
   "sumulas": [
+   597,
+   302,
    609
   ],
   "temas": [
-   1314
+   1314,
+   1365
   ],
   "vigiar": "carencia.*plano de saude|urgencia.*carencia"
  },
