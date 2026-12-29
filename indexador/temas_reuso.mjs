@@ -39,7 +39,7 @@ function principal(sha, site = "dados/pronto") {
     if (!anteriores.has(t.slug)) throw new Error("O catálogo não pertence ao commit de referência");
   const siglas = [...new Set(atuais.filter(t => slugs.includes(t.slug)).flatMap(t => doTema(t, cob.tribunais.map(x => x.sigla))))];
   const tmp = fs.mkdtempSync(path.resolve(site, "..", "temas-reuso-")), env = {
-    ...process.env, INDICE: tmp, PRECEDENTES_LOCAL: path.join(dados, "precedentes"), TEMAS_REUSO: "1",
+    ...process.env, INDICE: tmp, PRECEDENTES_LOCAL: path.join(dados, "precedentes"),
   };
   const preparar = (modo) => execFileSync("python3", ["deploy/fly/preparar_temas.py", modo, dados, tmp, CONFIG.estado, ...siglas], { stdio: "inherit" });
   try {
