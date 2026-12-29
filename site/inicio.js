@@ -10,8 +10,7 @@ export function htmlInicio(temas, ts) {
     ["juros.html", "Juros do contrato e a média"],
     ["dano-moral.html", "Dano moral no TJSC"],
     ["prazos.html", "Prazos processuais"],
-    ["execucao-penal.html", "Execução penal e prescrição"],
-    ["varas.html", "Como decide cada vara"]
+    ["execucao-penal.html", "Execução penal e prescrição"]
   ];
   const areas = ["Civil", "Criminal", "Trabalhista", "Consumidor"];
   const pastas = areas.map((area) => {
@@ -32,6 +31,7 @@ export function htmlInicio(temas, ts) {
       <details><summary>Calculadoras</summary>
         ${contas.map(([url, nome]) => `<a href="${url}">${nome}</a>`).join("")}
       </details>
+      <a href="varas.html">Como decide cada vara</a>
       <a href="peticoes.html">Modelos de petição</a>
       <a href="sumulas.html">Súmulas, teses e enunciados</a>
       <a href="a-decidir.html">Julgamentos pendentes</a>
