@@ -7,15 +7,16 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.char
 // Cada tema tem a própria página, feita na montagem
 export const paginaTema = (slug) => `tema-${slug}.html`;
 export const processoBr = (p) => p.replace(/ (\d{4,8})$/, (_, n) => " " + Number(n).toLocaleString("pt-BR"));
-const RELATOR = { STJ: "Rel. Min.", STF: "Rel. Min.", TST: "Rel. Min.", TJSC: "Rel. Des.", TJDFT: "Rel. Des.", TJPR: "Rel. Des.", TJBA: "Rel. Des.", TJRR: "Rel. Des.", TJMS: "Rel. Des.", TRF2: "Rel. Des. Fed.", TRF4: "Rel. Des. Fed.", TRF6: "Rel. Des. Fed." };
+const RELATOR = { STJ: "Rel. Min.", STF: "Rel. Min.", TST: "Rel. Min.", TSE: "Rel. Min.", TRESC: "Rel.", TJSC: "Rel. Des.", TJDFT: "Rel. Des.", TJPR: "Rel. Des.", TJBA: "Rel. Des.", TJRR: "Rel. Des.", TJMS: "Rel. Des.", TRF2: "Rel. Des. Fed.", TRF4: "Rel. Des. Fed.", TRF6: "Rel. Des. Fed." };
 // Nas turmas recursais dos juizados quem relata é juiz ou juíza, não desembargador: fica só "Rel.".
 const cargo = (d) => (/recursa/i.test(d.orgao ?? "") ? undefined : RELATOR[d.tribunal]);
 
 // quando o tribunal só informa a publicação, `julgado` traz essa data (para ordem e filtro) e `soPublicacao` avisa
 export const quando = (d) => `${d.soPublicacao ? "publicado" : "julgado"} em ${dataBr(d.julgado)}`;
 // TRSC é sigla nossa, para separar os juizados das câmaras: na citação vale a do tribunal, e o órgão diz a turma recursal
+const NA_CITACAO = { TRSC: "TJSC", TRESC: "TRE-SC" };
 export function citacao(d) {
-  const partes = [d.tribunal === "TRSC" ? "TJSC" : d.tribunal, processoBr(d.processo), `${cargo(d) ?? "Rel."} ${d.relator}`, d.orgao, quando(d)];
+  const partes = [NA_CITACAO[d.tribunal] ?? d.tribunal, processoBr(d.processo), `${cargo(d) ?? "Rel."} ${d.relator}`, d.orgao, quando(d)];
   if (d.publicado && !d.soPublicacao) partes.push(`publicado em ${dataBr(d.publicado)}`);
   return `(${partes.join(", ")})`;
 }
@@ -33,7 +34,13 @@ export function orgaoAbnt(o) {
 // Siglas do STF e do STJ por extenso. A que não está aqui fica como o tribunal escreve.
 const TIPOS = { AgInt: "Agravo Interno", AgRg: "Agravo Regimental", EDcl: "Embargos de Declaração", EDv: "Embargos de Divergência", EREsp: "Embargos de Divergência em Recurso Especial", EAREsp: "Embargos de Divergência em Agravo em Recurso Especial",
   REsp: "Recurso Especial", AREsp: "Agravo em Recurso Especial", RHC: "Recurso em Habeas Corpus", HC: "Habeas Corpus", RMS: "Recurso em Mandado de Segurança", MS: "Mandado de Segurança", CC: "Conflito de Competência", Rcl: "Reclamação", AR: "Ação Rescisória",
+  AgR: "Agravo Regimental", ED: "Embargos de Declaração", REspEl: "Recurso Especial Eleitoral", AREspEl: "Agravo em Recurso Especial Eleitoral", AREspE: "Agravo em Recurso Especial Eleitoral", Ref: "Referendo", Rp: "Representação", RP: "Representação", LT: "Lista Tríplice",
+  PA: "Processo Administrativo", RCand: "Registro de Candidatura", TutCautAnt: "Tutela Cautelar Antecedente", TutAntAnt: "Tutela Antecipada Antecedente", Rec: "Recurso", PC: "Prestação de Contas", PCE: "Prestação de Contas Eleitorais", DR: "Direito de Resposta",
+  RPP: "Registro de Partido Político", CtaEl: "Consulta", MSCiv: "Mandado de Segurança Cível", HCCrim: "Habeas Corpus Criminal", PetCiv: "Petição Cível", RvE: "Revisão de Eleitorado", CZER: "Criação de Zona Eleitoral ou Remanejamento", AIJE: "Ação de Investigação Judicial Eleitoral", AI: "Agravo de Instrumento",
+  CumSen: "Cumprimento de Sentença", AE: "Apuração de Eleição", RCED: "Recurso contra Expedição de Diploma", RFP: "Registro de Federação Partidária",
   RE: "Recurso Extraordinário", ARE: "Recurso Extraordinário com Agravo", ADI: "Ação Direta de Inconstitucionalidade", ADC: "Ação Declaratória de Constitucionalidade", ADPF: "Arguição de Descumprimento de Preceito Fundamental" };
+// no TSE as siglas vêm presas por hífen ("AgR-REspEl"): só troca quando conhece todas; "RO-El" e "PC-PP" são uma sigla só
+const tipoTse = (p) => { const m = /^([A-Za-z]+(?:-[A-Za-z]+)*)( \d.*)$/.exec(p), l = m?.[1].replace(/RO-El$/, "ROEl").replace(/PC-PP$/, "PCPP").split("-").map((x) => (x === "ROEl" ? "Recurso Ordinário Eleitoral" : x === "PCPP" ? "Prestação de Contas Anual" : Object.hasOwn(TIPOS, x) ? TIPOS[x] : null)); return l?.every(Boolean) ? l.map((x, i) => (i ? (/^(?:Representação|Tutela|Lista|Prestação|Consulta|Petição|Revisão|Criação|Ação|Apuração)/.test(x) ? " na " : " no ") : "") + x).join("") + m[2] : p; };
 const tipoAbnt = (p) => { const m = /^([A-Za-z]+(?: n[oa]s? [A-Za-z]+)*)( \d.*)$/.exec(p); return m ? m[1].split(/( n[oa]s? )/).map((x) => (Object.hasOwn(TIPOS, x) ? TIPOS[x] : x)).join("") + m[2] : p; };
 const ITEM = /^\s*(?:1\s?(?:[-–)º]|\.(?!\d{3}))|I\s?[.–)-]|CASO EM EXAME)/i, ABREVIADA = /(?:^|[\s(])(?:arts?|artigos?|ns?|inc|des|rel|min|dra?|a?resp|fls?|p|v|c|cf|ed|proc|sra?)$/i,
   PENDURADA = /(?:\s+(?:[aeo]s?|d[aeo]s?|n[ao]s?|uma?s?|pel[ao]s?|que|com|para|por|em|sem|arts?\.?|n\.?))+$/i;
@@ -49,7 +56,7 @@ export function referenciaAbnt(d, hoje = new Date()) {
   }
   ementa = ementa.length < inteira.length ? `${ementa.replace(/[\s,;:–-]+$/, "")} [...]` : ementa;
   const titulo = /^(?:Ministr|Desembargador)/i.test(d.relator ?? "") ? "" : (cargo(d) ?? "").replace(/^Rel\.\s*/, ""), hojeIso = `${hoje.getFullYear()}-${hoje.getMonth() + 1}-${hoje.getDate()}`;
-  return [`${lugar}. ${corte}${entre ? ` (${entre})` : ""}`, tipoAbnt(processoBr(d.processo)), ementa, !turma && orgao, `Relator: ${titulo ? titulo + " " : ""}${d.relator}, ${d.soPublicacao ? "publicado" : "julgado"} em ${dataAbnt(d.julgado)}`, `Disponível em: ${d.link}`, `Acesso em: ${dataAbnt(hojeIso)}`]
+  return [`${lugar}. ${corte}${entre ? ` (${entre})` : ""}`, (d.tribunal === "TSE" ? tipoTse : tipoAbnt)(processoBr(d.processo)), ementa, !turma && orgao, `Relator: ${titulo ? titulo + " " : ""}${d.relator}, ${d.soPublicacao ? "publicado" : "julgado"} em ${dataAbnt(d.julgado)}`, `Disponível em: ${d.link}`, `Acesso em: ${dataAbnt(hojeIso)}`]
     .filter(Boolean).map((x) => (/[.\]]$/.test(x) ? x : x + ".")).join(" ");
 }
 // Lista de referências: em ordem alfabética, com uma linha em branco entre elas
@@ -144,8 +151,9 @@ export const emSegredo = (d) => (d.processo ?? "").endsWith(" em segredo de just
 // Devolve a sigla, "" se o tribunal não está na base, ou null no número antigo, que não diz.
 export function tribunalDoNumero(n, siglas) {
   if (n.length !== 20) return null;
-  const ramo = n[13], tr = n.slice(14, 16), sigla = ramo === "5" ? "TST" : ramo === "4" ? `TRF${+tr}` : { "05": "TJBA", "07": "TJDFT", 12: "TJMS", 16: "TJPR", 23: "TJRR", 24: "TJSC" }[ramo === "8" ? tr : ""];
+  const ramo = n[13], tr = n.slice(14, 16), sigla = ramo === "5" ? "TST" : ramo === "4" ? `TRF${+tr}` : ramo === "6" ? (tr === "24" ? "TRESC" : "TSE") : { "05": "TJBA", "07": "TJDFT", 12: "TJMS", 16: "TJPR", 23: "TJRR", 24: "TJSC" }[ramo === "8" ? tr : ""];
   return siglas.includes(sigla) ? sigla : "";
 }
-// Em Santa Catarina, o número não diz se o processo está nas câmaras ou nas turmas recursais: procura nas duas.
-export const comJuizados = (sigla, tribunais) => [sigla, ...(sigla === "TJSC" && tribunais.some((t) => t.sigla === "TRSC") ? ["TRSC"] : [])];
+// Em Santa Catarina, o número não diz se o processo está nas câmaras ou nas turmas recursais: procura nas duas. E o eleitoral que sobe ao TSE leva o mesmo número.
+const JUNTO = { TJSC: "TRSC", TRESC: "TSE" };
+export const comJuizados = (sigla, tribunais) => [sigla, ...(tribunais.some((t) => t.sigla === JUNTO[sigla]) ? [JUNTO[sigla]] : [])];

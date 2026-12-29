@@ -3,7 +3,7 @@
 O site não responde às máquinas do GitHub e pede uma confirmação de que há uma pessoa: a exportação é feita no navegador, em
 CSV, uma página de cada vez. Os arquivos trazem o nome das partes, usado aqui só para escondê-lo do texto: nunca vão para o repositório.
 
-Uso: python3 -I coleta/eleitoral.py BASE.sqlite PASTA_COM_CSV      (uma base para cada tribunal: TRESC.sqlite e TSE.sqlite)
+Uso: python3 -I coleta/eleitoral.py BASE.sqlite PASTA_COM_CSV [PASTA_DO_OUTRO_TRIBUNAL]      (uma base para cada tribunal: TRESC.sqlite e TSE.sqlite)
 """
 import collections
 import csv
@@ -67,11 +67,19 @@ _TIPO = {"RPREST": "Recurso em Prestação de Contas", "RREP": "Recurso em Repre
          "RADM": "Recurso Administrativo", "PROCED": "Embargos de Declaração"}
 
 
+_GRAFIA = {x.lower(): x for x in "AgR ED Ref Rec REspEl AREspE AREspEl TutCautAnt RE ARE".split()} | {"tutcauant": "TutCautAnt", "respe": "REspEl"}
+
+
+def _sigla_tse(s):
+    """A mesma classe aparece escrita de vários jeitos: "AgR no(a) AREspE", "AgR-ARESPE" e "AgR-AREspE" viram a última."""
+    return "-".join(_GRAFIA.get(p.lower(), p) for p in re.split(r"-| no\(a\) ", s))
+
+
 def classe(r, tribunal):
     """No TSE, a sigla que o próprio tribunal cita ("AgR-REspEl"). No TRE-SC, a classe por extenso, com o recurso na frente."""
     sigla, tipo = r["siglaClasse"].strip(), r["siglaTipoProcesso"].strip()
     if tribunal == "TSE":
-        return tipo or sigla
+        return _sigla_tse(tipo or sigla)
     nome = _CLASSE.get(sigla) or titulo(r["descricaoClasse"])
     m = re.match(r"(ED|AgR|REC) no\(a\) (\S+)$", tipo)
     if m:
@@ -141,10 +149,10 @@ _JULGADOR = re.compile(r"(?i:\bmin(?:istr[oa]s?)?\b\.?|\brel(?:ator[a]?)?\b\.?(?
 _PAPEL = re.compile(r" (?:(?:PRIMEIR|SEGUND)[OA] )?(?:AGRAV|RECORR|EMBARG|REPRESENT|REQUER|IMPETR|ADVOGAD|INTERESSAD|PACIENTE|Agrav|Recorr|Embarg|Represent|Requer|Impetr|Advogad|Interessad|Paciente)")
 
 
-def apagar(texto, nomes, protegidos=()):
+def apagar(texto, nomes, palavras=frozenset(), julgadores=()):
     """Tira o nome da parte mesmo quando vem encurtado ("Jair Bolsonaro") ou só pelo sobrenome incomum.
 
-    `protegidos`: cidades e julgadores, que têm nome igual ao de muita gente.
+    `palavras`: as dos nomes de cidades e julgadores, que sozinhas não dizem de quem se fala. `julgadores`: os nomes inteiros, que ficam.
     """
     if not nomes or not texto:
         return texto
@@ -168,9 +176,9 @@ def apagar(texto, nomes, protegidos=()):
         achadas = {ps[k][2] for k in range(i, ultimo + 1)} - _LIGACAO
         inteiro = regras.sem_acento(texto[ini:ps[ultimo][1]]).lower()
         dono = max(len(achadas & set(k)) for k in chaves)
-        if any(a <= ini < b for a, b in juizes) or any(inteiro in j2 for j2 in protegidos if len(achadas) > 1):
+        if any(a <= ini < b for a, b in juizes) or len(achadas) > 1 and any(inteiro in j for j in julgadores):
             pass
-        elif dono >= 2 or len(achadas) == 1 and len(c) > 3 and c not in protegidos and not any(c in p.split() for p in protegidos) and regras._raro(texto[ini:fim]) and not regras._comum(texto[ini:fim]):
+        elif dono >= 2 or len(achadas) == 1 and len(c) > 3 and c not in palavras and regras._raro(texto[ini:fim]) and not regras._comum(texto[ini:fim]):
             cortes.append((ini, ps[ultimo][1]))
         i = ultimo + 1
     for ini, fim in reversed(cortes):
@@ -178,7 +186,7 @@ def apagar(texto, nomes, protegidos=()):
     return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", OMITIDO, texto)
 
 
-_FICA = r"\b(?:[Pp]artido|PARTIDO)(?: (?:d[aeo]s?|D[AEO]S?|[A-ZÀ-Ý][A-Za-zÀ-ÿ]+))*(?= \()|\bPartido Liberal\b|\bDIRETÓRIOS?\b|\bPresidência da República\b|\bNossa Senhora Aparecida\b"
+_FICA = r"\b(?:[Pp]artido|PARTIDO)(?: (?:d[aeo]s?|[A-ZÀ-Ý][A-Za-zÀ-ÿ]*)){1,7}(?= \([A-Z][A-Za-z]{1,14}\))|\bPartido Liberal\b|\bDIRETÓRIOS?\b|\b[Dd]iretório (?:Municipal|Estadual|Regional|Nacional)\b|\bPresidência da República\b|\bNossa Senhora Aparecida\b"
 
 
 def guardar(texto, cidades):
@@ -186,17 +194,47 @@ def guardar(texto, cidades):
     achados = []
 
     def troca(m):
-        if m.lastgroup == "cidade" and regras.sem_acento(m["cidade"]).lower() not in cidades:
+        if m.lastgroup == "cidade" and cidades is not None and regras.sem_acento(m["cidade"]).lower() not in cidades:
             return m[0]
         achados.append(m[0])
-        return f"\ue000{chr(0xe100 + len(achados) - 1)}\ue001" if len(achados) < 4000 else m[0]
-    t = re.sub(r"(?P<cidade>[A-ZÀ-Ý][A-Za-zÀ-ÿ'’]+(?: (?:d[aeo]s? |D[AEO]S? )?[A-ZÀ-Ý][A-Za-zÀ-ÿ'’]+){0,4})(?=/[A-Z]{2}\b)|" + _FICA, troca, texto)
-    return t, lambda x: re.sub("\ue000(.)\ue001", lambda m: achados[ord(m[1]) - 0xe100], x)
+        return f"\ue010{chr(0xe100 + len(achados) - 1)}\ue011" if len(achados) < 4000 else m[0]
+    t = re.sub(r"(?P<cidade>[A-ZÀ-Ý][A-Za-zÀ-ÿ'’]+(?: (?:d[aeo]s? )?[A-ZÀ-Ý][A-Za-zÀ-ÿ'’]+){0,5})(?=/[A-Z]{2}\b)|" + _FICA, troca, texto)
+    return t, lambda x: re.sub("\ue010(.)\ue011", lambda m: achados[ord(m[1]) - 0xe100], x)
 
 
-def esconder(texto, gente, cidades, julgadores, regra):
+def por_inicio(nomes):
+    """Índice dos nomes de três palavras ou mais, pelas três primeiras."""
+    indice = collections.defaultdict(set)
+    for n in nomes:
+        k = tuple(regras.sem_acento(n).lower().split())
+        if len(k) >= 3 and not re.match(r"ministr|juiz|desembargador|presidente|corregedor|procurador|promotor", k[0]):
+            indice[k[:3]].add(k)
+    return indice
+
+
+def de_outros(texto, indice):
+    """Partes de outro processo citadas por inteiro neste texto."""
+    ps = [regras.sem_acento(x).lower() for x in _PALAVRA.findall(texto)]
+    return {" ".join(k) for i in range(len(ps) - 2) for k in indice.get(tuple(ps[i:i + 3]), ()) if tuple(ps[i:i + len(k)]) == k}
+
+
+_ROTULO = re.compile(r"(?P<rotulo>\b(?i:recorrentes?|recorrid[oa]s?|agravantes?|agravad[oa]s?|embargantes?|embargad[oa]s?|requerentes?|requerid[oa]s?|impetrantes?|impetrad[oa]s?|pacientes?|respons[áa]ve(?:l|is)|representantes?|representad[oa]s?|interessad[oa]s?|advogad[oa]s?(?: indicad[oa]s?)?)(?:\((?i:[oae]?s)\))? ?: ?)"
+                     r"(?P<nome>[A-ZÀ-Ý][A-Za-zÀ-ÿ'’]+(?: (?:d[aeo]s?|D[AEO]S?|e|E|[A-ZÀ-Ý][A-Za-zÀ-ÿ'’]+)\b(?! ?:)){1,7})")
+
+
+def _na_capa(m):
+    """ "Recorrente: Fulana de Tal", num pedaço de capa que ficou no texto."""
+    ps = m["nome"].split()
+    if re.search(r"(?i) (?:silva|santos|sou[zs]a|oliveira|pereira|s[áa]|lima|costa|ferreira|alves|rodrigues)$", m["nome"]) and not _ENTIDADE.search(m["nome"]):
+        return m["rotulo"] + OMITIDO
+    if _ENTIDADE.search(m["nome"]) or regras.sem_acento(ps[0]).lower() not in regras._PRENOMES and any(regras._comum(w) for w in ps if len(w) > 3):
+        return m[0]
+    return m["rotulo"] + OMITIDO
+
+
+def esconder(texto, gente, regra, cidades=frozenset(), palavras=frozenset(), julgadores=()):
     t, volta = guardar(texto, cidades)
-    return volta(regra(apagar(t, gente, cidades | julgadores)))
+    return volta(regra(_ROTULO.sub(_na_capa, apagar(t, gente, palavras, julgadores))))
 
 
 # ----------------------------------------------------------------- decisão e resultado
@@ -236,8 +274,18 @@ def classificar(ementa, decisao, orgao="", classe=""):
     return "Eleitoral", resultado(decisao, ementa)
 
 
+def refazer(ementa, decisao):
+    """Regras novas sobre a base já tratada: a lista de partes não é guardada, então aqui só valem as regras gerais. O que sobrou antes de "/SC" é cidade."""
+    t, volta = guardar(ementa, None)
+    e = volta(regras_tj.esconder(t))
+    if decisao:
+        t, volta = guardar(decisao, None)
+        decisao = volta(regras.esconder_na_decisao(t, ementa))
+    return e, decisao, *classificar(e, decisao)
+
+
 # ----------------------------------------------------------------- registro
-def converter(r, relatores, cidades):
+def converter(r, relatores, todas={}, **conhecidos):
     """Devolve (registro, motivo): sem registro, o motivo diz por que ficou de fora."""
     tribunal = SIGLA[r["siglaTribunalJE"]]
     ementa, d = sem_cabecalho(arrumar(r["textoEmenta"])), r["dataDecisao"]
@@ -251,9 +299,9 @@ def converter(r, relatores, cidades):
     gente = pessoas(r["partes"])
     decisao = limpar_decisao(r["textoDecisao"])
     _, result = classificar(ementa, decisao)
-    julgadores = {regras.sem_acento(n).lower() for n in relatores.values()}
-    ementa = esconder(regras.sem_rotulo(ementa), gente, cidades, julgadores, regras_tj.esconder)
-    decisao = esconder(decisao, gente, cidades, julgadores, lambda t: regras.esconder_na_decisao(t, ementa))[:600]
+    gente |= de_outros(f"{ementa} . {decisao}", todas)
+    ementa = esconder(regras.sem_rotulo(ementa), gente, regras_tj.esconder, **conhecidos)
+    decisao = esconder(decisao, gente, lambda t: regras.esconder_na_decisao(t, ementa), **conhecidos)[:600]
     n, c = numero(r), classe(r, tribunal)
     processo = f"{c} {n}".strip()
     # o portal não dá um código por decisão, e o mesmo processo pode ter duas no mesmo dia: o código vem do que não muda
@@ -271,18 +319,22 @@ def ler(pasta):
             yield from csv.DictReader(h)
 
 
-def main(destino, pasta):
+def main(destino, pasta, *outras):
+    """`outras`: pastas de onde vêm só os nomes das partes. O TSE cita gente de processo do TRE-SC."""
     linhas = list(ler(pasta))
     relatores = nomes_unicos([relator(r["relatores"]) for r in linhas if r["relatores"]])
     regras.registrar_julgadores(relatores.values())
     cidades = {regras.sem_acento(r["nomeMunicipio"]).lower() for r in linhas if r["nomeMunicipio"]}
+    julgadores = {regras.sem_acento(n).lower() for n in relatores.values()}
+    todas = por_inicio(set().union(*(pessoas(r["partes"]) for p in (pasta, *outras) for r in ler(p))) - set(relatores.values()))
+    um = functools.partial(converter, relatores=relatores, todas=todas, cidades=cidades, julgadores=julgadores, palavras={p for n in cidades | julgadores for p in n.split()})
     con, conta = base.abrir(destino), collections.Counter()
     with multiprocessing.get_context("fork").Pool() as fila:  # esconder nomes é a parte demorada
-        for reg, motivo in fila.imap(functools.partial(converter, relatores=relatores, cidades=cidades), linhas, 100):
+        for reg, motivo in fila.imap(um, linhas, 100):
             conta[motivo or ("gravado" if base.gravar(con, reg) else "repetido")] += 1
     con.commit()
     print(dict(conta))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:])

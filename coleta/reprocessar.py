@@ -14,6 +14,7 @@ import sys
 import time
 
 import base
+import eleitoral
 import regras
 import regras_tj
 import superiores
@@ -99,6 +100,8 @@ def _refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado, proce
         return e, decisao, *tjms_repojus.classificar(e, decisao, orgao, classe)
     if tribunal == "TJPR":
         return e, decisao, *tjpr.classificar(e, decisao, orgao, classe)
+    if tribunal in ("TSE", "TRESC"):
+        return eleitoral.refazer(regras.sem_rotulo(ementa), decisao)
     if tribunal in ("STF", "TST"):
         return e, decisao, *superiores.classificar(e, decisao, orgao, classe, tribunal)
     return e, decisao, regras_tj.materia(e, orgao, classe, tjsc.competencia(orgao)), regras_tj.resultado(e)

@@ -4,6 +4,7 @@ import pathlib
 import sqlite3
 import sys
 import tempfile
+import time
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "coleta"))
@@ -55,9 +56,37 @@ class Nomes(unittest.TestCase):
         t = "Rel. Min. Tarcísio Vieira de Zuzuarte Neto, DJe de 1º.2.2026"
         self.assertEqual(e.apagar(t, {"JOAO ZUZUARTE NETO"}), t)
 
+    def test_ementa_longa_em_maiusculas_nao_trava(self):
+        ini = time.time()
+        e.esconder("RECURSO DO PARTIDO DA LISTA DE EXEMPLOS DO ESTADO " * 200, {"JOAO ZUZUARTE"}, e.regras_tj.esconder)
+        self.assertIn("PARTIDO LIBERAL (PL)", e.esconder("CONTAS DO PARTIDO LIBERAL (PL) NACIONAL", set(), e.regras_tj.esconder))
+        self.assertLess(time.time() - ini, 2)
+
+    def test_parte_de_outro_processo_tambem_sai(self):
+        todas = e.por_inicio({"JOANA ZUZUARTE PEREIRA", "MARIO QUINDIM LOPES", "MINISTRA FULANA DE TAL"})
+        t = "A candidata Joana Zuzuarte Pereira não obteve voto. TRE/PR, Rel. Des. Mário Quindim Lopes, j. 10.2.2024. A Ministra Fulana de Tal votou."
+        g = e.de_outros(t, todas)
+        self.assertEqual(g, {"joana zuzuarte pereira", "mario quindim lopes"})
+        r = e.apagar(t, g)
+        self.assertNotIn("Zuzuarte", r)
+        self.assertIn("Rel. Des. Mário Quindim Lopes", r)
+        self.assertIn("Ministra Fulana de Tal", r)
+
+    def test_nome_na_capa_que_ficou_no_texto(self):
+        f = lambda t: e.esconder(t, set(), lambda x: x)
+        self.assertEqual(f("Recorrente: Lara Zuzuarte Vieira da Silva Advogados: Fulano"), "Recorrente: [nome omitido] Advogados: Fulano")
+        for t in ("Recorrente: Ministério Público Eleitoral", "Agravada: Coligação Unidos Por Todos", "Interessado: Diretório Estadual do Partido"):
+            self.assertEqual(f(t), t)
+
+    def test_sigla_do_tse_tem_uma_grafia_so(self):
+        for x in ("AgR no(a) AREspE", "AgR-ARESPE", "AgR-AREspE"):
+            self.assertEqual(e.classe({"siglaClasse": "", "siglaTipoProcesso": x}, "TSE"), "AgR-AREspE")
+        self.assertEqual(e.classe({"siglaClasse": "RO-El", "siglaTipoProcesso": ""}, "TSE"), "RO-El")
+        self.assertEqual(e.classe({"siglaClasse": "", "siglaTipoProcesso": "REF-TutCauAnt"}, "TSE"), "Ref-TutCautAnt")
+
     def test_cidade_e_partido_ficam(self):
         t = "Recurso interposto pelo Partido Liberal contra o prefeito de Rosário do Catete/SE, Rosário Zuzuarte."
-        s = e.esconder(t, {"ROSARIO ZUZUARTE"}, {"rosario do catete"}, set(), lambda x: x)
+        s = e.esconder(t, {"ROSARIO ZUZUARTE"}, lambda x: x, cidades={"rosario do catete"}, palavras={"rosario", "do", "catete"})
         self.assertEqual(s, "Recurso interposto pelo Partido Liberal contra o prefeito de Rosário do Catete/SE, [nome omitido].")
 
 

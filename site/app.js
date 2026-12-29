@@ -46,7 +46,7 @@ function lerEndereco() {
   const legs = [...p.getAll("leg"), ...p.getAll("legislacao")].map((x) => x.trim().toUpperCase()).filter(Boolean);
   if (legs.length) f.legislacao = [...new Set(legs)];
   if (f.legislacao?.length > 1 && p.get("legModo") === "qualquer") f.legModo = "qualquer";
-  if (/^[A-Z]{2,4}\d?$/.test(p.get("tribunal") ?? "")) f.tribunal = [p.get("tribunal")];
+  if (/^[A-Z]{2,5}\d?$/.test(p.get("tribunal") ?? "")) f.tribunal = [p.get("tribunal")];
   for (const k of ["de", "ate"]) if (/^\d{4}-\d\d-\d\d$/.test(p.get(k) ?? "")) f[k] = p.get(k);
   const ord = p.get("ordem");
   return { q: p.get("q") ?? "", t: p.getAll("t"), filtros: f, ordem: ord === "recentes" || ord === "citacoes" ? ord : "relevancia" };
@@ -154,7 +154,9 @@ function desenharAvisos(r, novos = 0) {
   if (r.ampliada && r.total) p.push("Nenhum acórdão tinha todas as palavras. Estes têm a maior parte delas.");
   const trabalho = tst && !estado.t.includes("TST") && !numero && (assuntoDeTrabalho(estado.q) || temaDaPesquisa(estado.q, temas)?.area === "Trabalhista");
   if (trabalho) p.push(`Assunto de trabalho? Quem mais julga é o TST. <button class="ler" type="button" data-incluir="TST">Incluir o TST</button>`);
-  aviso(p.map((x) => `<p>${x}</p>`).join("") + (r.total || trabalho || numero || !r.consulta.grupos.length ? "" : ondeProcurou(ts, estado.t)));
+  const faltam = ["TSE", "TRESC"].filter((s) => ts.some((t) => t.sigla === s) && !estado.t.includes(s)), eleitoral = faltam.length && !numero && (assuntoEleitoral(estado.q) || temaDaPesquisa(estado.q, temas)?.area === "Eleitoral");
+  if (eleitoral) p.push(`Assunto de eleição? Quem mais julga é a Justiça Eleitoral. <button class="ler" type="button" data-incluir="${faltam.join(" ")}">Incluir ${faltam.length > 1 ? "o TSE e o TRE-SC" : `o ${faltam[0] === "TSE" ? "TSE" : "TRE-SC"}`}</button>`);
+  aviso(p.map((x) => `<p>${x}</p>`).join("") + (r.total || trabalho || eleitoral || numero || !r.consulta.grupos.length ? "" : ondeProcurou(ts, estado.t)));
   if (!r.total) $("aviso").insertAdjacentHTML("beforeend", '<button type="button" class="ler" data-revisar>Editar pesquisa</button>');
   if (r.semTermo.length && !numero) sugerirEscrita(r.semTermo, vez);
 }
@@ -663,7 +665,7 @@ $("ondePronto").onclick = () => { $("onde").open = false; $("onde").firstElement
 document.addEventListener("click", (e) => { if ($("onde").open && !$("onde").contains(e.target)) $("onde").open = false; });
 $("onde").addEventListener("keydown", (e) => { if (e.key === "Escape" && $("onde").open) { e.preventDefault(); $("ondePronto").click(); } });
 document.addEventListener("click", (e) => { const t = e.target.closest("[data-incluir]")?.dataset.incluir; if (!t) return;
-  estado.t = [...(estado.t.length ? estado.t : padroes(cobertura.tribunais)), t]; desenharTribunais(); pesquisar(); });
+  estado.t = [...(estado.t.length ? estado.t : padroes(cobertura.tribunais)), ...t.split(" ")]; desenharTribunais(); pesquisar(); });
 function desenharTribunais() { $("tribunais").innerHTML = listaTribunais(cobertura.tribunais, estado.t); mudouOnde(); }
 window.addEventListener("popstate", (e) => {
   estado = lerEndereco(); if (cobertura) desenharTribunais(); pesquisar(false, e.state?.posPesquisa);
