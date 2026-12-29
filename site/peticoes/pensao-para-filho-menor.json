@@ -5,8 +5,8 @@
  "area": "Família e sucessões",
  "frase": "Pedir a primeira pensão para criança ou adolescente, ou responder a esse pedido.",
  "modelo": {
-  "nome": "modelos de ação de alimentos do TJDFT",
-  "link": "https://www.tjdft.jus.br/servicos/distribuicao-e-atendimento/modelos-de-peticao"
+  "nome": "modelo de ação de alimentos, da Escola da Defensoria Pública do Distrito Federal",
+  "link": "https://escola.defensoria.df.gov.br/wp-content/uploads/2022/08/Modelo-Peticao-Inicial-So-Pedido-de-Alimentos-fixacao.doc"
  },
  "empresa": {
   "autor": false,
@@ -14,9 +14,13 @@
  },
  "juizo": "familia",
  "representado": "autor",
+ "partes": {
+  "autor": "Criança ou adolescente que pede",
+  "reu": "Quem deve pagar a pensão"
+ },
  "avisos": [
   "Precisa de advogado(a) ou da Defensoria Pública, que atende de graça quem não pode pagar.",
-  "Só para a primeira pensão de quem tem menos de 18 anos. Aumentar, diminuir, encerrar ou cobrar pensão atrasada são outros pedidos.",
+  "Só para a primeira pensão de quem tem menos de 18 anos. Aumentar, diminuir, encerrar ou cobrar pensão atrasada são outros pedidos, com modelo próprio nesta página.",
   "Se o nome do pai ou da mãe não está na certidão de nascimento, antes é preciso pedir o reconhecimento da paternidade ou da maternidade.",
   "Se há violência em casa, procure a delegacia ou a Defensoria. A pensão provisória também pode ser pedida junto com a medida protetiva."
  ],

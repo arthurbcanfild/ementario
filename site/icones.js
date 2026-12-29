@@ -19,9 +19,14 @@ const AREAS = {
 // Casos das petições. Sem desenho próprio, vale o da área.
 const CASOS = {
   "acidente-de-transito": '<path d="M4 23v-7l3-7.500A2.300 2.300 0 0 1 9.200 7h13.600A2.300 2.300 0 0 1 25 8.500l3 7.500v7H4Zm0-7h24M8.500 19.500h2m11 0h2M6 23v3.500h4V23m12 0v3.500h4V23"/>',
+  "aumentar-pensao": '<circle cx="10" cy="19" r="7"/><path d="M10 15.500v7M12 17q-2-1.500-3.500-.3t1.500 2.300 1.500 2.300-3.500-.3M24 27V6m-5 5 5-5 5 5"/>',
   "atraso-de-voo": '<path transform="rotate(45 16 16)" d="M16 2.500c1.600 0 2.300 1.900 2.300 4V12L29 18.500v3l-10.700-3V25l3.200 2.400v2.300L16 28.200l-5.500 1.500v-2.300l3.200-2.400v-6.500L3 21.500v-3L13.700 12V6.500c0-2.100.7-4 2.300-4Z"/>',
+  "cobrar-pensao-atrasada": '<rect x="4" y="6" width="24" height="22" rx="2.500"/><path d="M4 12.500h24M10.500 3v6m11-6v6M16 16.500v5m0 3v.1"/>',
   "compra-pela-internet": '<path d="M4 10 16 4l12 6v13l-12 6-12-6V10Zm0 0 12 6 12-6M16 16v13M10 7l12 6"/>',
+  "diminuir-pensao": '<circle cx="10" cy="13" r="7"/><path d="M10 9.500v7M12 11q-2-1.500-3.500-.3t1.500 2.300 1.500 2.300-3.500-.3M24 5v21m-5-5 5 5 5-5"/>',
   "despejo-e-aluguel": '<circle cx="10.500" cy="21.500" r="6.500"/><path d="M15 17 27 5m-5 5 4 4m-8.500-.5 3 3"/>',
+  "encerrar-pensao-de-ex-conjuge": '<circle cx="9.500" cy="18" r="6.500"/><circle cx="22.500" cy="18" r="6.500"/><path d="M16 3v4m0 22v-3M12.500 5l1.500 3m5.500-3L18 8"/>',
+  "encerrar-pensao-de-filho-maior": '<path d="M2.500 12 16 5.500 29.500 12 16 18.500 2.500 12Zm5.500 3v7.500q8 5.500 16 0V15m5.500-3v9"/>',
   "furto-estacionamento": '<rect x="4" y="4" width="24" height="24" rx="4"/><path d="M12 24V9h5a4.500 4.500 0 0 1 0 9h-5"/>',
   "golpe-e-fraude-bancaria": '<rect x="8" y="3" width="16" height="26" rx="2.800"/><path d="M16 9.500v8m0 4.500v.1"/>',
   "nome-negativado": '<rect x="3" y="6" width="26" height="20" rx="2.500"/><circle cx="11" cy="13.500" r="2.800"/><path d="M6.500 21.500a4.500 4.500 0 0 1 9 0M20 13.500l5 5m0-5-5 5"/>',
