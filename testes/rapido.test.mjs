@@ -3,7 +3,7 @@ import { daConta, motivoParaRefazer, modoPublicacao, trocar } from "../indexador
 
 test("publicação rápida: só com página, estilo ou texto; o que mexe na base refaz tudo", () => {
   const conta = daConta(); for (const f of ["site/nucleo/busca.js", "site/nucleo/texto.js", "site/nucleo/sinonimos.js", "site/nucleo/quem.js", "site/config.js", "indexador/partes.mjs"]) assert.ok(conta.has(f), f);
-  assert.equal(motivoParaRefazer(["site/estilo.css", "site/app.js", "site/index.html", "indexador/paginas.mjs", "coleta/enunciados_foruns.json", "indexador/indices.py", "site/juros.js", "site/nucleo/juros.js", "ANDAMENTO.md", "testes/busca.test.mjs", "plugin/api.mjs"]), "");
+  assert.equal(motivoParaRefazer(["site/estilo.css", "site/app.js", "site/index.html", "indexador/paginas.mjs", "coleta/enunciados_foruns.json", "indexador/indices.py", "site/juros.js", "site/nucleo/juros.js", "ANDAMENTO.md", "deploy/fly/README.md", "testes/busca.test.mjs", "plugin/api.mjs"]), "");
   for (const f of ["site/nucleo/busca.js", "temas/temas.json", "temas/notas/guarda.json", "coleta/regras.py", "indexador/tribunais.json", "indexador/remover.mjs", ".github/workflows/coleta-semanal.yml", "package.json"]) assert.equal(motivoParaRefazer(["site/estilo.css", f]), f);
 });
 test("publicação rápida: não troca nada se a cópia do site não estiver inteira", () => {
