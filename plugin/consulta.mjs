@@ -34,7 +34,7 @@ export class Consulta {
   async lerTemas() { return (await (this.temas ??= this.fonte.json("entendimentos/indice.json", true).catch((e) => { this.temas = null; throw e; }))).temas; }
   async lerTeses() { return (await (this.teses ??= this.fonte.json("entendimentos/teses.json", true).catch((e) => { this.teses = null; throw e; }))).teses; }
   async escolher(pedidos) {
-    const { tribunais } = await this.base().cobertura(), ts = [...new Set(lista(pedidos).map((t) => t.toUpperCase()))], tem = tribunais.map((t) => t.sigla), fora = ts.filter((t) => !tem.includes(t));
+    const { tribunais } = await this.base().cobertura(), ts = [...new Set(lista(pedidos).map((t) => t.toUpperCase().replace(/^TRE[-/ ]SC$/, "TRESC")))], tem = tribunais.map((t) => t.sigla), fora = ts.filter((t) => !tem.includes(t));
     if (fora.length) throw new Engano(`Não temos ${fora.join(", ")} na base. Tribunais disponíveis: ${tem.join(", ")}.`);
     if (ts.length > MAX_TRIBUNAIS) throw new Engano(`Escolha até ${MAX_TRIBUNAIS} tribunais por pesquisa. Para mais, faça outra.`);
     return ts.length ? ts : tribunais.filter((t) => t.padrao !== false).map((t) => t.sigla);

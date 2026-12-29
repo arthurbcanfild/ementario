@@ -5,11 +5,12 @@ export const CONFIG = { nome: "Ementário", endereco: "https://arthurbcanfild.gi
 // Os demais estaduais ficam em "Ver outros estados" e fora das somas: juntar vários daria uma média que não vale para nenhum.
 export const outroEstado = (sigla) => sigla.startsWith("TJ") && sigla !== CONFIG.estado;
 // Nome curto de cada tribunal, na escolha de onde pesquisar.
-export const LUGAR = { STF: "Supremo", STJ: "Superior", TST: "Trabalho", TJSC: "Santa Catarina", TRSC: "Juizados de Santa Catarina", TJDFT: "Distrito Federal", TJPR: "Paraná", TJBA: "Bahia", TJRR: "Roraima", TRF2: "Rio de Janeiro e Espírito Santo", TRF4: "Paraná, Santa Catarina e Rio Grande do Sul", TRF6: "Minas Gerais" };
+export const LUGAR = { STF: "Supremo", STJ: "Superior", TST: "Trabalho", TSE: "Eleitoral", TRESC: "Eleitoral de Santa Catarina", TJSC: "Santa Catarina", TRSC: "Juizados de Santa Catarina", TJDFT: "Distrito Federal", TJPR: "Paraná", TJBA: "Bahia", TJRR: "Roraima", TJMS: "Mato Grosso do Sul", TRF2: "Rio de Janeiro e Espírito Santo", TRF4: "Paraná, Santa Catarina e Rio Grande do Sul", TRF6: "Minas Gerais" };
 // Jurisdição e nome oficial, como a ABNT pede na referência. A região dos federais vai entre parênteses.
 const FEDERAL = (r) => ["BRASIL", "Tribunal Regional Federal", `${r}. Região`];
 export const CORTE = { STF: ["BRASIL", "Supremo Tribunal Federal"], STJ: ["BRASIL", "Superior Tribunal de Justiça"], TST: ["BRASIL", "Tribunal Superior do Trabalho"],
-  TJSC: ["SANTA CATARINA", "Tribunal de Justiça de Santa Catarina"], TRSC: ["SANTA CATARINA", "Tribunal de Justiça de Santa Catarina"], TJDFT: ["DISTRITO FEDERAL", "Tribunal de Justiça do Distrito Federal e dos Territórios"], TJPR: ["PARANÁ", "Tribunal de Justiça do Paraná"], TJBA: ["BAHIA", "Tribunal de Justiça da Bahia"], TJRR: ["RORAIMA", "Tribunal de Justiça de Roraima"],
+  TSE: ["BRASIL", "Tribunal Superior Eleitoral"], TRESC: ["SANTA CATARINA", "Tribunal Regional Eleitoral de Santa Catarina"],
+  TJSC: ["SANTA CATARINA", "Tribunal de Justiça de Santa Catarina"], TRSC: ["SANTA CATARINA", "Tribunal de Justiça de Santa Catarina"], TJDFT: ["DISTRITO FEDERAL", "Tribunal de Justiça do Distrito Federal e dos Territórios"], TJPR: ["PARANÁ", "Tribunal de Justiça do Paraná"], TJBA: ["BAHIA", "Tribunal de Justiça da Bahia"], TJRR: ["RORAIMA", "Tribunal de Justiça de Roraima"], TJMS: ["MATO GROSSO DO SUL", "Tribunal de Justiça de Mato Grosso do Sul"],
   TRF2: FEDERAL(2), TRF4: FEDERAL(4), TRF6: FEDERAL(6) };
 // Azul para o que foi aceito, escuro para o que foi negado, cinza para o resto. Sem vermelho nem verde: negar um recurso não é ruim nem bom.
 // `dono`: como a tarja fica quando a ementa diz de quem é o recurso ("Negou o recurso da ré").

@@ -3,12 +3,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs"; import path from "node:path";
 import { listaTemas, empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, aceitosEm, tarjaDe, teseDaEmenta, listaTribunais, nomeDaEscolha, ondeProcurou } from "../site/pecas.js";
-import { sugerir, temaDaPesquisa, tesesDaPesquisa, corrigir, assuntoDeTrabalho, filtrarTemas } from "../site/sugestoes.js";
+import { sugerir, temaDaPesquisa, tesesDaPesquisa, corrigir, assuntoDeTrabalho, assuntoEleitoral, filtrarTemas } from "../site/sugestoes.js";
 import { interpretar } from "../site/nucleo/busca.js";
 import { porTribunal, quemComparar, quadroTribunais, padraoDe, botoesTribunais } from "../site/comparar.js";
 import { prepararAssuntos, assuntosDoTrecho, temasDoTrecho } from "../site/trecho.js";
 import { separarTopicos, ehTitulo, citacoesDoTexto, esconderDados } from "../site/peca.js";
-import { assuntos, perguntaMinuta, tribunalDoNumero } from "../site/formatar.js";
+import { assuntos, perguntaMinuta, tribunalDoNumero, comJuizados, citacao, referenciaAbnt } from "../site/formatar.js";
 
 const semHtml = (h) => h.replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, x) => String.fromCharCode(x));
 
@@ -86,6 +86,17 @@ test("assunto de trabalho e tribunal pelo número do processo", () => {
   assert.ok(assuntoDeTrabalho("horas extras") && assuntoDeTrabalho("demissão por justa causa")); assert.ok(!assuntoDeTrabalho("guarda compartilhada"));
   const S = ["STF", "STJ", "TJSC", "TST", "TRF2"], n = (r) => "0000000002021" + r + "0001";
   assert.deepEqual([n("824"), n("502"), n("402"), n("826")].map((x) => tribunalDoNumero(x, S)), ["TJSC", "TST", "TRF2", ""]); assert.equal(tribunalDoNumero("2160810", S), null);
+  for (const q of ["propaganda eleitoral antecipada", "fraude à cota de gênero", "prestação de contas de campanha", "registro de candidatura", "compra de votos"]) assert.ok(assuntoEleitoral(q), q);
+  for (const q of ["prestação de contas do curador", "abuso de poder familiar", "concurso público candidato", "propaganda enganosa"]) assert.ok(!assuntoEleitoral(q), q);
+  const E = [...S, "TSE", "TRESC"]; assert.deepEqual([n("624"), n("600"), n("626")].map((x) => tribunalDoNumero(x, E)), ["TRESC", "TSE", "TSE"]);
+  assert.deepEqual(comJuizados("TRESC", E.map((sigla) => ({ sigla }))), ["TRESC", "TSE"]); assert.deepEqual(comJuizados("TJSC", [{ sigla: "TJSC" }, { sigla: "TRSC" }]), ["TJSC", "TRSC"]);
+});
+test("Justiça Eleitoral: citação e referência com a sigla e a classe por extenso", () => {
+  const d = (tribunal, processo) => ({ tribunal, processo, relator: "Fulano de Tal", orgao: "Plenário", julgado: "2026-12-10", ementa: "Eleições 2024. Propaganda antecipada. Multa.", link: "https://x" });
+  assert.match(citacao(d("TRESC", "Recurso Eleitoral 0600001-02.2024.6.24.0001")), /TRE-SC, /); assert.match(citacao(d("TSE", "AgR-REspEl 0600001-02.2024.6.26.0001")), /TSE, AgR-REspEl .*Rel\. Min\. Fulano/);
+  assert.match(referenciaAbnt(d("TSE", "ED-AgR-AREspE 0600001-02.2024.6.26.0001")), /^BRASIL\. Tribunal Superior Eleitoral.*Embargos de Declaração no Agravo Regimental no Agravo em Recurso Especial Eleitoral 0600001/);
+  assert.match(referenciaAbnt(d("TSE", "Ref-Rp 0600001-02.2024.6.00.0000")), /Referendo na Representação/); assert.match(referenciaAbnt(d("TSE", "ED-PC-PP 0600001-02.2024.6.00.0000")), /Embargos de Declaração na Prestação de Contas Anual 0600001/); assert.match(referenciaAbnt(d("TSE", "AgR-RO-El 0600001-02.2024.6.26.0001")), /Agravo Regimental no Recurso Ordinário Eleitoral/);
+  assert.match(referenciaAbnt(d("TRESC", "Recurso Eleitoral 0600001-02.2024.6.24.0001")), /^SANTA CATARINA\. Tribunal Regional Eleitoral de Santa Catarina/);
 });
 
 test("trecho colado: acha os assuntos escritos nele, sem repetir a mesma ideia, e aponta o tema pronto", () => {

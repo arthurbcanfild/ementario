@@ -1,6 +1,6 @@
 // Resumo de um tema em HTML. Puro: a página usa ao abrir, e a montagem deixa o mesmo texto já escrito em cada página, para os buscadores lerem.
 import { outroEstado } from "./config.js";
-import { num, dataBr, esc, processoBr } from "./formatar.js";
+import { num, dataBr, esc, processoBr, siglaBr } from "./formatar.js";
 
 const CITAS = /\s*((?:\[[A-Z0-9]+-[\w-]+\]\s*)+)/g;
 // "R$ 5.000,00" não pode quebrar entre o cifrão e o número
@@ -11,7 +11,7 @@ export function citasDe(T) {
   // no meio da frase, o número único (20 algarismos) atrapalha a leitura: fica só na ementa, que abre ao toque
   // no lugar dele entra a sigla: "TJSC, 24/10/2024" diz de onde veio e é mais curto que "Agravo de Execução Penal, 24/10/2024"
   const porId = new Map(T.docs.map((d) => [d.uid, d]));
-  const curto = (d) => (/ \d{7}-[\d.]+$/.test(d.processo) ? d.tribunal : d.processo);
+  const curto = (d) => (/ \d{7}-[\d.]+$/.test(d.processo) ? siglaBr(d.tribunal) : d.processo);
   const cita = (id, curta) => { const d = porId.get(id); return d ? `<a class="cita" data-uid="${esc(id)}" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(processoBr(curta ? curto(d) : d.processo))}, <span>${dataBr(d.julgado)}</span></a>` : ""; };
   const comCitas = (t) => escRS(t).replace(CITAS, (_, g) => { const l = [...g.matchAll(/\[([^\]]+)\]/g)].map((m) => cita(m[1], true)).filter(Boolean); return l.length ? ` (${l.join("; ")})` : ""; }).replace(/\)(?=[A-ZÀ-Úa-zà-ú])/g, ") ");
   return { cita, comCitas };

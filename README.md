@@ -80,9 +80,11 @@ Os textos das decisões são públicos, não estão sob essas licenças e perten
 
 - STJ: [Portal de Dados Abertos](https://dadosabertos.web.stj.jus.br/), licença CC-BY.
 - TJSC: [pesquisa pública de jurisprudência](https://busca.tjsc.jus.br/jurisprudencia/).
+- TJMS: [RepoJus](https://huggingface.co/datasets/andrebadini/repojus), de André Badini, licença CC BY 4.0, adaptada (só a ementa e a decisão, com os nomes das partes escondidos).
 - STF: [pesquisa pública de jurisprudência](https://jurisprudencia.stf.jus.br/pages/search).
 - TJDFT: [pesquisa pública de jurisprudência](https://jurisdf.tjdft.jus.br/).
 - TJPR: [pesquisa pública de jurisprudência](https://portal.tjpr.jus.br/jurisprudencia/).
+- TSE e TRE-SC: [pesquisa de jurisprudência da Justiça Eleitoral](https://jurisprudencia.tse.jus.br/), exportada no navegador.
 - TST: [pesquisa pública de jurisprudência](https://jurisprudencia.tst.jus.br/).
 - TRF2, TRF4 e TRF6: pesquisas públicas de jurisprudência do eproc de cada tribunal.
 - Teses e súmulas vinculantes do STF: [Banco Nacional de Precedentes](https://pangeabnp.pdpj.jus.br/), do CNJ.

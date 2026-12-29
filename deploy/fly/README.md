@@ -1,9 +1,10 @@
 # Ementário no Fly.io
 
-O Fly serve o site e todos os índices de jurisprudência da mesma imagem, na porta 8080, com Nginx sem privilégios de administrador. Não há volumes, banco ou servidor de pesquisa adicional.
+O Fly serve o site e os índices de SC, dos tribunais superiores e da Justiça Federal da mesma imagem, na porta 8080, com Nginx sem privilégios de administrador. Não há volumes, banco ou servidor de pesquisa adicional.
 
-A máquina aceita uma imagem de uns 8 GB. Para caber, os anos listados em `SO_NO_GITHUB` (`deploy/fly/baixar.py`), de tribunal que não vem
-marcado na pesquisa, não entram na imagem: a página os lê direto do repositório de dados, como a cópia do GitHub Pages já faz com todos.
+A máquina aceita uma imagem de uns 8 GB. Para caber, os tribunais estaduais de fora de SC não entram nela (`fica_no_github`, em
+`deploy/fly/baixar.py`): a página os lê direto do repositório de dados, como a cópia do GitHub Pages já faz com todos. Estado novo não
+pesa na imagem. Se um dia faltar espaço de novo, a variável `SO_NO_GITHUB` tira outras pastas, pelo nome.
 
 ## Três modos de publicação
 

@@ -120,6 +120,10 @@ export function palavrasConhecidas(assuntos) {
 const TRABALHO = /\b(?:horas? extras?|clt|demissao|demitid[oa]s?|reclama(?:nte|da|cao trabalhista)|verbas? rescisori\w*|vinculo (?:de emprego|empregaticio)|justa causa|aviso previo|adicional (?:de insalubridade|noturno|de periculosidade)|insalubridade|intervalo intrajornada|jornada de trabalho|equiparacao salarial|acumulo de funcao|terceirizacao|rescisao indireta|estabilidade (?:da )?gestante|banco de horas|13o? salario|assedio moral no trabalho|empregad[oa]s?|empregador\w*)\b/;
 export const assuntoDeTrabalho = (q) => TRABALHO.test(semAcento(q).replace(/\s+/g, " "));
 
+// O mesmo para a Justiça Eleitoral.
+const ELEITORAL = /\b(?:eleitora(?:l|is)|propaganda (?:eleitoral|antecipada)|(?:registro|registros) de candidatura|inelegib\w+|cota de genero|captacao ilicita de sufragio|compra de votos?|conduta vedada|abuso de poder (?:politico|economico)|contas de campanha|prestacao de contas (?:de campanha|eleitora\w+|partidaria)|filiacao partidaria|fundo partidario|desincompatibilizacao|domicilio eleitoral|ficha limpa|aije|aime|quitacao eleitoral|candidat[oa]s? a (?:vereador|prefeit|deputad|governador|senador)\w*)/;
+export const assuntoEleitoral = (q) => ELEITORAL.test(semAcento(q).replace(/\s+/g, " "));
+
 export function destinoLegislativo(texto, id) {
   const { refs } = interpretarConsultaLegislacao(texto);
   // Uma referência já interpretada mantém também o assunto, os operadores e os demais artigos.

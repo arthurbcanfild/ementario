@@ -14,18 +14,20 @@ import sys
 import time
 
 import base
+import eleitoral
 import regras
 import regras_tj
 import superiores
 import tjba
 import tjdft
+import tjms_repojus
 import tjpr
 import tjsc
 import tjto
 import trf4
 
 LOTE = 20000
-NO_CRIMINAL = {"TRF4", "TJPR", "TJDFT", "STF"}  # TJBA, TJTO e TJRR já aplicam a mesma regra dentro de tjba.esconder
+NO_CRIMINAL = {"TRF4", "TJPR", "TJDFT", "STF"}  # TJBA, TJTO, TJRR e TJMS já aplicam a mesma regra dentro de tjba.esconder
 
 
 RAIZ = pathlib.Path(__file__).parent
@@ -93,8 +95,13 @@ def _refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado, proce
     if tribunal in ("TJTO", "TJRR"):
         e = tjba.esconder(e, None, materia)[0]
         return e, decisao, *tjto.classificar(e, decisao, orgao, classe)
+    if tribunal == "TJMS":
+        e, decisao = tjba.esconder(e, decisao, materia)
+        return e, decisao, *tjms_repojus.classificar(e, decisao, orgao, classe)
     if tribunal == "TJPR":
         return e, decisao, *tjpr.classificar(e, decisao, orgao, classe)
+    if tribunal in ("TSE", "TRESC"):
+        return eleitoral.refazer(regras.sem_rotulo(ementa), decisao)
     if tribunal in ("STF", "TST"):
         return e, decisao, *superiores.classificar(e, decisao, orgao, classe, tribunal)
     return e, decisao, regras_tj.materia(e, orgao, classe, tjsc.competencia(orgao)), regras_tj.resultado(e)
@@ -116,7 +123,7 @@ def main(arquivo):
         print(f"{n} acórdãos com segredo decretado na própria decisão: sem número e sem link")
     if DECRETADO and (n := tirar_citacoes(con)):
         print(f"{n} acórdãos citavam um desses processos: número retirado do texto")
-    regra = f"e{regras.ESCONDE}" + (f"b{tjba.VERSAO}" if con.execute("SELECT 1 FROM acordaos WHERE tribunal IN ('TJBA','TJTO','TJRR') LIMIT 1").fetchone() else "")
+    regra = f"e{regras.ESCONDE}" + (f"b{tjba.VERSAO}" if con.execute("SELECT 1 FROM acordaos WHERE tribunal IN ('TJBA','TJTO','TJRR','TJMS') LIMIT 1").fetchone() else "")
     marca = "{}{}#{}#{}".format(versao(), regra, *con.execute("SELECT count(*), max(rowid) FROM acordaos").fetchone())
     if con.execute("SELECT versao FROM feito WHERE nome='regras'").fetchone() == (marca,):
         print("nada a fazer")

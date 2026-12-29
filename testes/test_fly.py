@@ -1,4 +1,4 @@
-"""Montagem do Fly: ano antigo que não cabe na imagem fica no repositório de dados. Dados inventados."""
+"""Montagem do Fly: os outros estados ficam no repositório de dados, para a imagem não estourar. Dados inventados."""
 import json
 import os
 import sys
@@ -25,7 +25,7 @@ class SoNoGithub(unittest.TestCase):
             return {"n": 3, "versao": "a"}
 
         self.trocas = [mock.patch.object(baixar, "SAIDA", Path(self.pasta.name)), mock.patch.object(baixar, "obter", obter),
-                       mock.patch.object(baixar, "SO_NO_GITHUB", {"TJBA-2022"})]
+                       mock.patch.object(baixar, "SO_NO_GITHUB", {"TST-2022"})]
         for t in self.trocas:
             t.start()
 
@@ -40,6 +40,11 @@ class SoNoGithub(unittest.TestCase):
         self.assertEqual(p["onde"], LONGE)
         self.assertEqual(self.pedidos, [LONGE + "TJBA-2022/indice.json"])
         self.assertFalse((Path(self.pasta.name) / "TJBA-2022").exists())
+
+    def test_so_os_outros_estados_e_os_da_lista_ficam_fora(self):
+        fora = [n for n in ("TJBA-2022", "TJPR-2026", "TJRR", "TJMS", "TJDFT-2024ahoje", "TST-2022", "TJSC", "TJSC-novo", "TRSC", "STJ",
+                            "STJ-integras-2025", "TST-2026", "TRF4-2024", "TRESC", "TSE") if baixar.fica_no_github(n)]
+        self.assertEqual(fora, ["TJBA-2022", "TJPR-2026", "TJRR", "TJMS", "TJDFT-2024ahoje", "TST-2022"])
 
     def test_versao_diferente_ainda_reprova(self):
         with self.assertRaises(ValueError):
