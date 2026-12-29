@@ -1,0 +1,696 @@
+{
+ "slug": "diminuir-pensao",
+ "tema": "valor-da-pensao",
+ "titulo": "Diminuir a pensão de filho menor",
+ "area": "Família e sucessões",
+ "frase": "A renda de quem paga caiu ou as despesas mudaram, ou pediram para baixar a pensão da criança.",
+ "modelo": {
+  "nome": "modelo de ação de alimentos, da Escola da Defensoria Pública do Distrito Federal",
+  "link": "https://escola.defensoria.df.gov.br/wp-content/uploads/2022/08/Modelo-Peticao-Inicial-So-Pedido-de-Alimentos-fixacao.doc"
+ },
+ "empresa": {
+  "autor": false,
+  "reu": false
+ },
+ "juizo": "familia",
+ "representado": "reu",
+ "partes": {
+  "autor": "Quem paga a pensão",
+  "reu": "Criança ou adolescente que recebe"
+ },
+ "ajudaCausa": "Em branco, o site usa 12 vezes a diferença entre a pensão de hoje e a pedida.",
+ "avisos": [
+  "Precisa de advogado(a) ou da Defensoria Pública, que atende de graça quem não pode pagar.",
+  "Para filho que já fez 18 anos, use o modelo de encerrar a pensão. Ele também pede a redução, se o juiz não encerrar."
+ ],
+ "autor": {
+  "quem": "Quem paga a pensão",
+  "outro": "Quem cuida da criança",
+  "acao": "AÇÃO REVISIONAL DE ALIMENTOS PARA REDUÇÃO DA PENSÃO",
+  "citacao": "a citação da parte ré para comparecer à audiência e apresentar contestação, nos termos do art. 5º da Lei 5.478/1968, sob pena de revelia e confissão quanto à matéria de fato, conforme o art. 7º da mesma Lei",
+  "avisos": [
+   "Até o juiz decidir, vale a pensão de hoje. Parar ou diminuir por conta própria gera dívida, que pode levar à prisão.",
+   "A redução vale desde a citação e não apaga dívida anterior. O que já foi pago não é devolvido."
+  ],
+  "campos": [
+   {
+    "id": "pensao_atual",
+    "nome": "Pensão de hoje",
+    "tipo": "texto",
+    "ex": "30% do salário mínimo",
+    "ajuda": "Como está escrito na decisão ou no acordo."
+   },
+   {
+    "id": "origem",
+    "nome": "Quando e onde ela foi fixada",
+    "tipo": "longo",
+    "ex": "por acordo homologado em maio de 2022, no processo nº 0000000-00.2022.8.24.0000"
+   },
+   {
+    "id": "renda_antes",
+    "nome": "Seu trabalho e renda quando a pensão foi fixada",
+    "tipo": "longo",
+    "ex": "trabalhava como motorista com carteira assinada e recebia R$ 3.500,00 por mês",
+    "ajuda": "Sem essa comparação, os pedidos costumam ser negados."
+   },
+   {
+    "id": "renda_hoje",
+    "nome": "Seu trabalho e renda hoje",
+    "tipo": "longo",
+    "ex": "trabalha como ajudante de carga desde março de 2026 e recebe R$ 1.900,00 por mês"
+   },
+   {
+    "id": "gastos",
+    "nome": "Seus gastos por mês",
+    "tipo": "gastos",
+    "itens": [
+     "Aluguel ou prestação",
+     "Água, luz e gás",
+     "Alimentação",
+     "Transporte",
+     "Saúde",
+     "Outras pensões",
+     "Outros"
+    ],
+    "ajuda": "Só entra na petição o que você preencher."
+   },
+   {
+    "id": "valor_atual",
+    "nome": "Quanto a pensão de hoje dá por mês",
+    "tipo": "valor",
+    "soma": 12
+   },
+   {
+    "id": "oferta",
+    "nome": "Pensão que você consegue pagar",
+    "tipo": "longo",
+    "ex": "20% dos rendimentos líquidos, ou 30% do salário mínimo se ficar sem emprego formal"
+   },
+   {
+    "id": "valor_novo",
+    "nome": "Quanto isso dá por mês",
+    "tipo": "valor",
+    "soma": -12
+   },
+   {
+    "id": "dependentes",
+    "nome": "Outros filhos ou dependentes",
+    "tipo": "longo",
+    "ex": "dois filhos, de 3 e 7 anos, que moram na mesma casa"
+   },
+   {
+    "id": "nec_menor",
+    "nome": "O que mudou nos gastos da criança",
+    "tipo": "longo",
+    "ex": "a criança passou a estudar em escola pública e o plano de saúde é pago pela parte autora"
+   },
+   {
+    "id": "trabalho",
+    "nome": "Seu trabalho hoje",
+    "tipo": "texto",
+    "ex": "auxiliar de produção com carteira assinada"
+   }
+  ],
+  "fatos": [
+   "A parte autora paga à parte ré pensão alimentícia de {pensao_atual}, fixada {origem}.",
+   "Quando o valor foi definido, a parte autora {renda_antes}. Hoje, {renda_hoje}. As despesas próprias e da casa são de {gastos}.",
+   "A pensão atual equivale a {valor_atual} por mês. A parte autora não deixa de reconhecer o dever de sustento e propõe {oferta}, o que equivale a cerca de {valor_novo}.",
+   {
+    "se": "outros_filhos",
+    "texto": "Além da parte ré, sustenta {dependentes}."
+   }
+  ],
+  "argumentos": [
+   {
+    "id": "renda_caiu",
+    "titulo": "Minha renda caiu desde que a pensão foi fixada",
+    "topico": "Da redução da capacidade financeira",
+    "marcado": true,
+    "quando": "Quando você tem como provar quanto ganhava antes e quanto ganha agora.",
+    "texto": [
+     "A pensão pode ser revista quando muda a situação financeira de quem paga ou de quem recebe, nos termos do art. 1.699 do Código Civil. O art. 505, I, do Código de Processo Civil também admite a revisão do que foi decidido quando a obrigação continua no tempo e os fatos se alteram.",
+     "A redução exige a comparação entre a renda da época da fixação e a renda atual, pois é a mudança entre as duas que autoriza rever o valor."
+    ],
+    "fontes": [
+     "CC 1699",
+     "CPC 505 I"
+    ],
+    "cite": [
+     "TJSC-321743102518585804017558581315",
+     "TJSC-321675189695163196706376445163"
+    ],
+    "trechos": {
+     "TJSC-321743102518585804017558581315": "3. Existência, neste momento, de prova robusta que demonstre a incapacidade financeira do agravante em manter o adimplemento da verba alimentar no importe de 40% dos rendimentos do genitor, além de 50% das despesas extraordionárias dos menores, em detrimento do seu próprio sustento.",
+     "TJSC-321675189695163196706376445163": "SITUAÇÃO FÁTICA APTA À ALTERAÇÃO DO QUANTUM. NÚCLEO FAMILIAR COM TRÊS NOVOS FILHOS SEM ACRÉSCIMO DA CAPACIDADE FINANCEIRA DO ALIMENTANTE. ESCORREITA APLICAÇÃO DO BINÔMIO POSSIBILIDADE E NECESSIDADE."
+    },
+    "caso": [
+     "No caso concreto, a parte autora {renda_antes} quando a pensão foi fixada. Hoje, {renda_hoje}, conforme os documentos anexos dos dois períodos. Está demonstrada, portanto, a mudança que justifica a redução."
+    ],
+    "rebate": [
+     "Embora haja decisões que negam a redução a quem apenas perdeu o emprego ou tem dívidas, aqui a renda dos dois períodos está documentada e permite medir a queda."
+    ],
+    "contra": "É o ponto mais difícil: a maioria das decisões lidas negou. Dívidas, perda do emprego com carteira ou declaração escrita pela própria pessoa não bastaram sozinhas. O que funciona é documento da renda antiga e da atual.",
+    "aceitou": [
+     "TJSC-321743102518585804017558581315",
+     "TJSC-321721906204386641257727331657",
+     "TJSC-321675189695163196706376445163",
+     "TJSC-321718113829168306708483960058",
+     "STJ-952545"
+    ],
+    "recusou": [
+     "TJSC-321689348880374577451093384152",
+     "TJSC-321686936741790847898162750702",
+     "TJSC-321700161073872352064829658955",
+     "TJSC-321686172881583749988064776018",
+     "TJSC-321699130625032333716769387569",
+     "TJSC-inf5069110502026824000020261126",
+     "TJSC-321697209740276779815352208913",
+     "TJSC-321691671465984043084986001872",
+     "TJSC-321687530756396562260454500032",
+     "TJSC-321677239544439927333095605622",
+     "STJ-1522855"
+    ]
+   },
+   {
+    "id": "desproporcao",
+    "titulo": "O valor de hoje compromete o meu próprio sustento",
+    "topico": "Da desproporção do valor atual",
+    "marcado": true,
+    "quando": "Quando, depois de pagar a pensão, não sobra o necessário para viver.",
+    "fontes": [
+     "CC 1694 §1",
+     "CC 1695",
+     "CC 1703"
+    ],
+    "texto": [
+     "Os alimentos devem respeitar a proporção entre as necessidades de quem recebe e os recursos de quem paga, nos termos do art. 1.694, § 1º, do Código Civil. O art. 1.695 do mesmo Código exige que a prestação possa ser cumprida sem prejuízo do necessário ao sustento de quem paga.",
+     "O sustento dos filhos cabe aos dois pais, na proporção dos recursos de cada um, critério previsto no art. 1.703 do Código Civil."
+    ],
+    "cite": [
+     "STJ-1460324",
+     "TJSC-321743102518585804017558581315"
+    ],
+    "trechos": {
+     "STJ-1460324": "A jurisprudência desta Corte Superior orienta que o magistrado detém a prerrogativa de ajustar a verba alimentar, visando ao equilíbrio entre o sustento do menor e a viabilidade do pagamento, não ficando vinculado ao percentual indicado pelo autor.",
+     "TJSC-321743102518585804017558581315": "3. Existência, neste momento, de prova robusta que demonstre a incapacidade financeira do agravante em manter o adimplemento da verba alimentar no importe de 40% dos rendimentos do genitor, além de 50% das despesas extraordionárias dos menores, em detrimento do seu próprio sustento."
+    },
+    "caso": [
+     "No caso concreto, a parte autora {renda_hoje}, e as despesas mensais são de {gastos}. A pensão de {pensao_atual}, equivalente a {valor_atual} por mês, compromete o próprio sustento. Assim, o valor deve passar a {oferta}, que atende a parte ré e pode ser pago todos os meses."
+    ],
+    "contra": "Boa parte destas decisões trata da primeira pensão, e não de redução, mas a conta é a mesma: renda, despesas e valor. Pedir um valor muito baixo pesou contra, porque a criança também precisa do mínimo.",
+    "aceitou": [
+     "STJ-1460324",
+     "TJSC-321743102518585804017558581315",
+     "TJSC-321721906204386641257727331657",
+     "TJSC-321724327667402203601362133609",
+     "TJSC-321692022656143505082787130691",
+     "TJSC-321678447734574987380108373457",
+     "TJSC-321686156060201525017647146821",
+     "TJSC-321702328672354946622185522623",
+     "TJSC-321698402645753568052814654006",
+     "TJSC-321716473250710553176610792545",
+     "TJSC-321718113829168306708483960058",
+     "TJSC-321726770893429142535057331086",
+     "TJSC-321738856814717813322379654198"
+    ],
+    "recusou": [
+     "STJ-000864280",
+     "TJSC-321697209740276779815352208913",
+     "TJSC-321701956412280804485506432851",
+     "TJSC-321699970837143344166482219484",
+     "TJSC-321696021074464545180742626902",
+     "TJSC-321747931617637224463930746377",
+     "TJSC-321687530756396562260454500032",
+     "TJSC-321691671465984043084986001872",
+     "TJSC-321732823673595989499743136208",
+     "TJSC-321677239544439927333095605622",
+     "TJSC-inf5069110502026824000020261126"
+    ]
+   },
+   {
+    "id": "outros_filhos",
+    "titulo": "Também sustento outros filhos",
+    "topico": "Do sustento de outros filhos",
+    "marcado": false,
+    "quando": "Use se você paga pensão ou sustenta outros filhos e consegue provar.",
+    "fontes": [
+     "CC 1694 §1"
+    ],
+    "texto": [
+     "O dever de sustento alcança todos os filhos. Por isso, os recursos de que trata o art. 1.694, § 1º, do Código Civil são os que restam depois de considerada a parcela necessária a cada um deles."
+    ],
+    "cite": [
+     "TJSC-321718113829168306708483960058",
+     "TJSC-321721906204386641257727331657"
+    ],
+    "trechos": {
+     "TJSC-321718113829168306708483960058": "NECESSIDADE DE PONDERAR O QUANTUM VISANDO O ADIMPLEMENTO DA OBRIGAÇÃO EM RELAÇÃO A TODA PROLE. IMPORTE QUE TAMBÉM NÃO PODE REPRESENTAR QUANTIA IRRISÓRIA, INSUFICIENTE ÀS DESPESAS VITAIS DOS MENORES.",
+     "TJSC-321721906204386641257727331657": "GENITOR QUE COMPROVA PAGAMENTO DE PENSÃO ALIMENTÍCIA A OUTROS 02 (DOIS) FILHOS, BEM COMO DESPESA COM ALUGUEL. MINORAÇÃO DOS ALIMENTOS PROVISÓRIOS PARA 20% (VINTE POR CENTO) DOS GANHOS DO ALIMENTANTE."
+    },
+    "caso": [
+     "No caso concreto, a parte autora também sustenta {dependentes}, conforme as certidões e os comprovantes anexos. A renda atual precisa atender a todos, o que justifica a redução pedida."
+    ],
+    "rebate": [
+     "Embora o Superior Tribunal de Justiça entenda que a existência de outro filho, sozinha, não reduz a pensão, aqui ela vem acompanhada da prova da renda e das despesas da parte autora."
+    ],
+    "contra": "O STJ não aceita esse argumento sozinho. É preciso provar que a renda não dá para todos.",
+    "aceitou": [
+     "TJSC-321718113829168306708483960058",
+     "TJSC-321675189695163196706376445163",
+     "TJSC-321721906204386641257727331657",
+     "TJSC-321686156060201525017647146821",
+     "TJSC-321738856814717813322379654198"
+    ],
+    "recusou": [
+     "STJ-1392463",
+     "STJ-931993",
+     "STJ-1527665",
+     "TJSC-321677239544439927333095605622"
+    ]
+   },
+   {
+    "id": "nec_menor",
+    "titulo": "A criança precisa de menos do que antes, ou já pago outras despesas dela",
+    "topico": "Da mudança nas despesas da parte ré",
+    "marcado": false,
+    "quando": "Quando um gasto acabou, como escola particular ou tratamento, ou quando você paga algo direto.",
+    "texto": [
+     "O art. 1.699 do Código Civil permite a revisão também quando muda a situação de quem recebe. As despesas pagas diretamente por quem presta os alimentos integram a contribuição e devem ser consideradas na proporção do art. 1.694, § 1º, do mesmo Código."
+    ],
+    "fontes": [
+     "CC 1699",
+     "CC 1694 §1"
+    ],
+    "cite": [
+     "TJSC-321698402645753568052814654006",
+     "TJSC-321686156060201525017647146821"
+    ],
+    "trechos": {
+     "TJSC-321698402645753568052814654006": "ADOLESCENTE QUE LABORA COMO MENOR APRENDIZ E ESTUDA EM ESCOLA PÚBLICA. PARTICULARIDADES DO CASO QUE AUTORIZAM A READEQUAÇÃO DA VERBA INSTITUÍDA EM RELAÇÃO AO FILHO ADOLESCENTE PARA 50% DO SALÁRIO MÍNIMO.",
+     "TJSC-321686156060201525017647146821": "PARTICULARIDADES DO CASO QUE AUTORIZAM A READEQUAÇÃO DA VERBA INSTITUÍDA PARA 25% (VINTE E CINCO POR CENTO) DO SALÁRIO MÍNIMO. GENITOR QUE ALÉM DOS ALIMENTOS ARCA COM TRATAMENTO ODONTOLÓGICO DA MENOR E POSSUI OUTROS TRÊS FILHOS."
+    },
+    "caso": [
+     "No caso concreto, {nec_menor}. O valor fixado para a situação anterior deixou de corresponder às despesas atuais. Logo, cabe a adequação para {oferta}."
+    ],
+    "contra": "A necessidade da criança é presumida. Sem documento de que um gasto acabou ou de que você o paga direto, este ponto pesa pouco.",
+    "aceitou": [
+     "TJSC-321698402645753568052814654006",
+     "TJSC-321686156060201525017647146821",
+     "TJSC-321724327667402203601362133609",
+     "TJSC-321669735442720513496328807768"
+    ],
+    "recusou": [
+     "TJSC-321699130625032333716769387569",
+     "TJSC-321677239544439927333095605622",
+     "TJSC-321699970837143344166482219484",
+     "TJSC-321696021074464545180742626902",
+     "TJSC-321689348880374577451093384152"
+    ]
+   },
+   {
+    "id": "salario",
+    "titulo": "Tenho emprego registrado: a pensão deve virar porcentagem do salário",
+    "topico": "Da fixação sobre os rendimentos",
+    "marcado": false,
+    "quando": "Use se pedem a pensão em salários mínimos e você tem emprego formal estável.",
+    "fontes": [
+     "CC 1694 §1"
+    ],
+    "texto": [
+     "Quando quem paga tem emprego formal, a remuneração é a medida mais segura dos recursos a que se refere o art. 1.694, § 1º, do Código Civil. A porcentagem acompanha a renda real e evita que a pensão se torne maior do que a pessoa consegue pagar."
+    ],
+    "cite": [
+     "TJSC-321692022656143505082787130691",
+     "TJSC-321724327667402203601362133609"
+    ],
+    "trechos": {
+     "TJSC-321692022656143505082787130691": "GENITOR EMPREGADO. SALÁRIO FORMAL QUE DEVE SERVIR DE PARADIGMA NO CASO CONCRETO.",
+     "TJSC-321724327667402203601362133609": "GENITOR COM VÍNCULO EMPREGATÍCIO. ALTERAÇÃO DA BASE DE CÁLCULO. PARTICULARIDADES DO CASO QUE AUTORIZAM A READEQUAÇÃO DA VERBA INSTITUÍDA PARA 20% DOS SEUS RENDIMENTOS, DEDUZIDOS OS DESCONTOS OBRIGATÓRIOS."
+    },
+    "caso": [
+     "No caso concreto, a parte autora trabalha como {trabalho}, com renda comprovada nos contracheques anexos. Logo, a pensão deve ser calculada sobre os rendimentos líquidos."
+    ],
+    "contra": "Quem troca muito de emprego ou recebe seguro-desemprego teve a pensão mantida em salário mínimo.",
+    "aceitou": [
+     "TJSC-321692022656143505082787130691",
+     "TJSC-321724327667402203601362133609"
+    ],
+    "recusou": [
+     "TJSC-321718113829168306708483960058",
+     "TJSC-321691671465984043084986001872"
+    ]
+   },
+   {
+    "id": "urgencia",
+    "titulo": "A redução pode valer já, antes do fim do processo",
+    "topico": "Da redução provisória",
+    "marcado": false,
+    "quando": "Quando a queda de renda já está provada nos documentos que você vai juntar.",
+    "texto": [
+     "Os alimentos podem ser revistos a qualquer tempo quando muda a situação das partes, conforme o art. 13, § 1º, da Lei 5.478/1968. O art. 300 do Código de Processo Civil permite antecipar a medida quando há probabilidade do direito e risco na demora."
+    ],
+    "fontes": [
+     "ALIM 13 §1",
+     "CPC 300"
+    ],
+    "cite": [
+     "TJSC-321721906204386641257727331657",
+     "TJSC-321678447734574987380108373457"
+    ],
+    "trechos": {
+     "TJSC-321721906204386641257727331657": "GENITOR QUE COMPROVA PAGAMENTO DE PENSÃO ALIMENTÍCIA A OUTROS 02 (DOIS) FILHOS, BEM COMO DESPESA COM ALUGUEL. MINORAÇÃO DOS ALIMENTOS PROVISÓRIOS PARA 20% (VINTE POR CENTO) DOS GANHOS DO ALIMENTANTE.",
+     "TJSC-321678447734574987380108373457": "DEFENDIDA A INSUFICIÊNCIA FINANCEIRA DE ARCAR COM O MONTANTE INSTITUÍDO. PARCIAL ACOLHIMENTO. REDUÇÃO PARA UM SALÁRIO MÍNIMO. MONTANTE QUE MELHOR SE ADEQUA À CAPACIDADE CONTRIBUTIVA DAS PARTES RELATADA NOS AUTOS."
+    },
+    "caso": [
+     "No caso concreto, a renda atual está comprovada e não alcança a pensão de hoje sem prejuízo do sustento. A espera pela sentença levaria à formação de dívida que a parte autora não consegue pagar. Assim, cabe a redução provisória para {oferta}."
+    ],
+    "contra": "Quase todas tratam de pensão provisória que acabou de ser fixada, situação em que é mais fácil mudar o valor. Em pensão antiga, o juiz costuma ouvir a outra parte antes.",
+    "aceitou": [
+     "TJSC-321743102518585804017558581315",
+     "TJSC-321721906204386641257727331657",
+     "TJSC-321724327667402203601362133609",
+     "TJSC-321678447734574987380108373457",
+     "TJSC-321692022656143505082787130691",
+     "TJSC-321698402645753568052814654006",
+     "TJSC-321686156060201525017647146821",
+     "TJSC-321726770893429142535057331086"
+    ],
+    "recusou": [
+     "TJSC-321699130625032333716769387569",
+     "TJSC-321677239544439927333095605622",
+     "TJSC-321691671465984043084986001872",
+     "TJSC-321696021074464545180742626902",
+     "TJSC-inf5069110502026824000020261126"
+    ]
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "urgencia",
+    "antes": true,
+    "texto": "a redução imediata da pensão, em caráter provisório, para {oferta}"
+   },
+   "a revisão da pensão alimentícia, de {pensao_atual} para {oferta}, com efeito desde a citação",
+   {
+    "se": "salario",
+    "texto": "o cálculo da pensão sobre os rendimentos líquidos, descontados a contribuição previdenciária e o imposto de renda"
+   }
+  ],
+  "provas": [
+   "Decisão ou acordo que fixou a pensão de hoje",
+   "Prova da renda da época: contracheques, carteira de trabalho, declaração de imposto de renda",
+   "Prova da renda de hoje: contracheques, extratos, rescisão, seguro-desemprego",
+   "Comprovantes da pensão já paga",
+   "Aluguel, contas da casa e transporte",
+   "Certidão de nascimento dos outros filhos e comprovante das outras pensões",
+   "Laudos e receitas, se tiver doença que limite o trabalho"
+  ]
+ },
+ "reu": {
+  "quem": "Quem cuida da criança",
+  "outro": "Quem paga a pensão",
+  "acao": "CONTESTAÇÃO",
+  "avisos": [
+   "Olhe o prazo no papel que você recebeu. Faltar à audiência ou perder o prazo pode levar o juiz a aceitar os fatos como contados.",
+   "Se a criança precisa de mais do que recebe hoje, a defesa também pode pedir aumento, em reconvenção. Fale disso com quem vai assinar."
+  ],
+  "campos": [
+   {
+    "id": "pensao_atual",
+    "nome": "Pensão de hoje",
+    "tipo": "texto",
+    "ex": "30% do salário mínimo",
+    "ajuda": "Como está escrito na decisão ou no acordo."
+   },
+   {
+    "id": "pedido_autor",
+    "nome": "Para quanto pedem que baixe",
+    "tipo": "texto",
+    "ex": "15% do salário mínimo",
+    "ajuda": "Está no fim da petição que você recebeu, na parte dos pedidos."
+   },
+   {
+    "id": "gastos",
+    "nome": "Gastos da criança por mês",
+    "tipo": "gastos",
+    "itens": [
+     "Alimentação",
+     "Moradia",
+     "Escola e material",
+     "Saúde",
+     "Roupas e calçados",
+     "Transporte",
+     "Lazer",
+     "Outros"
+    ],
+    "ajuda": "Em moradia, divida aluguel, água e luz pelo número de pessoas da casa e ponha só a parte da criança. Se são irmãos, some os gastos deles."
+   },
+   {
+    "id": "alegacao",
+    "nome": "O que a outra parte diz para pagar menos",
+    "tipo": "longo",
+    "ex": "perdeu o emprego e teve outro filho"
+   },
+   {
+    "id": "falhas",
+    "nome": "O que falta nos documentos dela",
+    "tipo": "longo",
+    "ex": "não mostrou quanto recebia quando a pensão foi fixada nem os extratos bancários"
+   },
+   {
+    "id": "sinais",
+    "nome": "Sinais de que a renda é maior do que a pessoa diz",
+    "tipo": "longo",
+    "ex": "carro comprado em 2026, viagens publicadas em rede social e empresa aberta em seu nome"
+   }
+  ],
+  "fatos": [
+   "A parte ré vive sob os cuidados de {reu_rep_quem} e recebe pensão de {pensao_atual}. A parte autora pede a redução para {pedido_autor}, com o argumento de que {alegacao}.",
+   "As despesas mensais da parte ré são de {gastos}. A pensão atual ajuda a cobri-las, e o restante fica com quem exerce os cuidados diários."
+  ],
+  "argumentos": [
+   {
+    "id": "sem_prova",
+    "titulo": "Quem quer pagar menos não provou que a renda caiu",
+    "topico": "Da falta de prova da redução da renda",
+    "marcado": true,
+    "quando": "Em quase toda defesa: quem pede a redução tem de mostrar a renda de antes e a de hoje.",
+    "texto": [
+     "O art. 1.699 do Código Civil só autoriza a redução se houver mudança na situação financeira das partes. Essa prova cabe a quem pede, conforme o art. 373, I, do Código de Processo Civil, e exige comparar a renda atual com a da época em que o valor foi fixado."
+    ],
+    "fontes": [
+     "CC 1699",
+     "CPC 373 I"
+    ],
+    "cite": [
+     "TJSC-321699130625032333716769387569",
+     "TJSC-321689348880374577451093384152"
+    ],
+    "trechos": {
+     "TJSC-321699130625032333716769387569": "AUSÊNCIA DE PROVAS A RESPEITO DO DECRÉSCIMO DA CAPACIDADE FINANCEIRA E DOS EFETIVOS RENDIMENTOS DO ALIMENTANTE. ALTERAÇÃO NAS NECESSIDADES DAS ALIMENTANDAS E SITUAÇÃO FINANCEIRA DA GENITORA NÃO COMPROVADAS. REQUISITOS DO ART. 1.699 DO CC DESATENDIDOS.",
+     "TJSC-321689348880374577451093384152": "DÍVIDAS QUE, POR SI SÓ, NÃO CONDUZEM À IDEIA DE REDUÇÃO NA CAPACIDADE CONTRIBUTIVA DO ALIMENTANTE APTA À MINORAÇÃO DO PENSIONAMENTO."
+    },
+    "caso": [
+     "No caso concreto, a parte autora alega que {alegacao}, mas {falhas}. Sem a comparação entre a renda da época e a de hoje, não há como reconhecer a mudança. Logo, a pensão deve ser mantida."
+    ],
+    "contra": "A redução foi aceita quando a pessoa provou, com documentos, que a renda não dava para o valor fixado ou que sustentava vários filhos ganhando pouco.",
+    "aceitou": [
+     "TJSC-321689348880374577451093384152",
+     "TJSC-321686936741790847898162750702",
+     "TJSC-321700161073872352064829658955",
+     "TJSC-321686172881583749988064776018",
+     "TJSC-321699130625032333716769387569",
+     "TJSC-inf5069110502026824000020261126",
+     "TJSC-321697209740276779815352208913",
+     "TJSC-321691671465984043084986001872",
+     "TJSC-321687530756396562260454500032",
+     "TJSC-321677239544439927333095605622",
+     "STJ-1522855"
+    ],
+    "recusou": [
+     "TJSC-321743102518585804017558581315",
+     "TJSC-321721906204386641257727331657",
+     "TJSC-321675189695163196706376445163",
+     "TJSC-321718113829168306708483960058",
+     "STJ-952545"
+    ]
+   },
+   {
+    "id": "necessidade",
+    "titulo": "A criança continua precisando do valor",
+    "topico": "Das necessidades da parte ré",
+    "marcado": true,
+    "quando": "Em quase toda defesa. Junte os recibos dos gastos, mesmo com a necessidade presumida.",
+    "texto": [
+     "As necessidades de quem ainda não completou 18 anos são presumidas e aumentam com a idade. O valor da pensão deve atendê-las na proporção dos recursos de quem paga, nos termos do art. 1.694, § 1º, do Código Civil."
+    ],
+    "fontes": [
+     "CC 1694 §1"
+    ],
+    "cite": [
+     "TJSC-321691671465984043084986001872",
+     "TJSC-321696021074464545180742626902"
+    ],
+    "trechos": {
+     "TJSC-321691671465984043084986001872": "NECESSIDADE ALIMENTAR DA CRIANÇA PRESUMIDA EM RAZÃO DA TENRA IDADE. MINORAÇÃO DOS ALIMENTOS INVIÁVEL À LUZ DA PROPRORCIONALIDADE ENTRE A CAPACIDADE DE QUEM PRESTA O AUXÍLIO E A NECESSIDADE ALIMENTAR DE QUEM O RECEBE.",
+     "TJSC-321696021074464545180742626902": "NECESSIDADE PRESUMIDA DOS FILHOS MENORES. MINORAÇÃO QUE IMPLICARIA EM QUANTIA ÍNFIMA AO SUSTENTO DOS FILHOS."
+    },
+    "caso": [
+     "No caso concreto, as despesas mensais da parte ré são de {gastos}. A redução para {pedido_autor} deixaria sem cobertura gastos básicos. Assim, a manutenção de {pensao_atual} é o que preserva a proporção exigida pela lei."
+    ],
+    "contra": "O valor baixou quando o adolescente já trabalhava, quando não havia gasto extra ou quando quem paga sustentava outros filhos com renda baixa.",
+    "aceitou": [
+     "TJSC-321691671465984043084986001872",
+     "TJSC-321696021074464545180742626902",
+     "TJSC-321677239544439927333095605622",
+     "TJSC-321687530756396562260454500032",
+     "TJSC-321689348880374577451093384152",
+     "TJSC-321699970837143344166482219484"
+    ],
+    "recusou": [
+     "TJSC-321698402645753568052814654006",
+     "TJSC-321724327667402203601362133609",
+     "TJSC-321686156060201525017647146821",
+     "TJSC-321718113829168306708483960058",
+     "TJSC-321669735442720513496328807768"
+    ]
+   },
+   {
+    "id": "emprego",
+    "titulo": "Perder o emprego ou trabalhar por conta não basta",
+    "topico": "Do desemprego e do trabalho sem registro",
+    "marcado": false,
+    "quando": "Quando o pedido se apoia na perda da carteira assinada ou em renda de autônomo.",
+    "texto": [
+     "O fim do vínculo formal de emprego não significa, por si só, falta de renda. Para o art. 1.699 do Código Civil, importa a situação financeira real, que inclui o ganho como autônomo e deve ser demonstrada por quem pede a redução."
+    ],
+    "fontes": [
+     "CC 1699"
+    ],
+    "cite": [
+     "TJSC-321700161073872352064829658955",
+     "TJSC-321686936741790847898162750702"
+    ],
+    "trechos": {
+     "TJSC-321700161073872352064829658955": "PERDA DE VÍNCULO FORMAL DE EMPREGO QUE, POR SI SÓ, NÃO ENSEJA PRESUNÇÃO DE ALTERAÇÃO NA SITUAÇÃO FINANCEIRA DO ALIMENTANTE. RENDA PROVENIENTE DE EXERCÍCIO LABORAL NA CONDIÇÃO DE AUTÔNOMO. RENDIMENTOS MENSAIS AO TEMPO DA TRANSAÇÃO NÃO COMPROVADOS.",
+     "TJSC-321686936741790847898162750702": "MERA JUNTADA DE DECLARAÇÃO UNILATERAL DE RENDIMENTOS COMO AUTÔNOMO, SEM PROVA DA RENDA AUFERIDA QUANDO DO ESTABELECIMENTO DOS ALIMENTOS QUE PRETENDE REVISADOS."
+    },
+    "caso": [
+     "No caso concreto, a parte autora sustenta que {alegacao}. A mudança na forma de trabalho não vem acompanhada da prova de quanto recebia e de quanto recebe. Portanto, não autoriza a redução."
+    ],
+    "aceitou": [
+     "TJSC-321700161073872352064829658955",
+     "TJSC-321686172881583749988064776018",
+     "TJSC-321686936741790847898162750702",
+     "TJSC-321691671465984043084986001872",
+     "TJSC-321687530756396562260454500032"
+    ],
+    "recusou": []
+   },
+   {
+    "id": "outro_filho",
+    "titulo": "Ter outro filho ou dívidas não livra de pagar",
+    "topico": "Da nova família e das dívidas da parte autora",
+    "marcado": false,
+    "quando": "Use se a outra parte já disse que não paga porque tem outro filho, nova família ou dívidas.",
+    "fontes": [
+     "CC 1694 §1"
+    ],
+    "texto": [
+     "A proporção do art. 1.694, § 1º, do Código Civil exige prova concreta da falta de recursos. O nascimento de outro filho, a formação de nova família e a existência de dívidas, por si sós, não demonstram que a parte autora deixou de poder pagar o valor fixado."
+    ],
+    "cite": [
+     "STJ-1392463",
+     "TJSC-321689348880374577451093384152"
+    ],
+    "trechos": {
+     "STJ-1392463": "5. Segundo a jurisprudência consolidada do STJ, a constituição de nova família ou o advento de nova prole não autorizam, por si sós, a redução automática dos alimentos devidos aos filhos da união anterior. 6. O nascimento de novo descendente é circunstância que, embora possa incrementar as despesas do genitor, não gera a presunção absoluta de incapacidade financeira para manter o encargo outrora assumido",
+     "TJSC-321689348880374577451093384152": "DÍVIDAS QUE, POR SI SÓ, NÃO CONDUZEM À IDEIA DE REDUÇÃO NA CAPACIDADE CONTRIBUTIVA DO ALIMENTANTE APTA À MINORAÇÃO DO PENSIONAMENTO."
+    },
+    "caso": [
+     "No caso concreto, a parte autora alega que {alegacao}. Sem documentos que mostrem a renda atual e o peso real dessas despesas, a alegação não reduz o dever de sustento já reconhecido."
+    ],
+    "rebate": [
+     "Embora haja decisões que reduzem a pensão de quem sustenta vários filhos, elas se apoiam em prova da renda e das despesas, que cabe à parte autora apresentar."
+    ],
+    "contra": "Quando a pessoa provou que sustenta vários filhos com renda baixa, a pensão foi reduzida.",
+    "aceitou": [
+     "STJ-1392463",
+     "STJ-931993",
+     "STJ-1527665",
+     "TJSC-321677239544439927333095605622",
+     "TJSC-321689348880374577451093384152",
+     "TJSC-321686936741790847898162750702"
+    ],
+    "recusou": [
+     "TJSC-321718113829168306708483960058",
+     "TJSC-321675189695163196706376445163",
+     "TJSC-321721906204386641257727331657",
+     "TJSC-321686156060201525017647146821",
+     "TJSC-321738856814717813322379654198"
+    ]
+   },
+   {
+    "id": "renda_real",
+    "titulo": "A renda real é maior do que a declarada",
+    "topico": "Da renda real da parte autora",
+    "marcado": false,
+    "quando": "Use se a outra parte é autônoma, tem empresa, trabalha sem registro ou vive melhor do que diz ganhar.",
+    "fontes": [
+     "CPC 375",
+     "CPC 373 I",
+     "ALIM 20"
+    ],
+    "texto": [
+     "A capacidade de quem paga não se mede só pelo salário registrado. O art. 375 do Código de Processo Civil permite que o juiz aplique as regras da experiência comum, o que inclui considerar o patrimônio, a movimentação bancária e o padrão de vida.",
+     "Como é a parte autora quem afirma ganhar menos, cabe a ela explicar os sinais em sentido contrário, conforme o art. 373, I, do Código de Processo Civil."
+    ],
+    "cite": [
+     "STJ-937967",
+     "STJ-953400",
+     "TJSC-inf5069110502026824000020261126"
+    ],
+    "trechos": {
+     "STJ-937967": "4. A constatação de indícios de padrão de vida superior, evidenciados por sinais exteriores de riqueza, inclusive aqueles divulgados em redes sociais, pode ser considerada elemento indiciário para a aferição da real capacidade financeira do alimentante, nos termos do art. 375 do CPC, desde que em conjunto com demais elementos probatórios.",
+     "STJ-953400": "3. O patrimônio do alimentante pode ser considerado como elemento de aferição da sua capacidade contributiva, não se confundindo com a base de cálculo direta da pensão.",
+     "TJSC-inf5069110502026824000020261126": "4. Movimentações bancárias. Entradas financeiras registradas em contas bancárias não equivalem necessariamente a renda, porém constituem elemento indiciário relevante quando revelam movimentação incompatível com a remuneração formal informada e não há esclarecimento documental suficiente sobre sua origem e natureza."
+    },
+    "caso": [
+     "No caso concreto, há indicação de renda superior à declarada, como {sinais}. Esses dados justificam a consulta aos sistemas de informação disponíveis ao juízo, com apoio no art. 20 da Lei 5.478/1968, e afastam o pedido de redução."
+    ],
+    "contra": "Foto de rede social sozinha não basta: precisa vir com outras provas. Quando a renda ficou desconhecida, houve juiz que usou a média salarial da cidade e fixou menos do que o pedido.",
+    "aceitou": [
+     "STJ-937967",
+     "STJ-953400",
+     "STJ-000864280",
+     "TJSC-inf5069110502026824000020261126",
+     "TJSC-321732823673595989499743136208",
+     "TJSC-321687530756396562260454500032",
+     "TJSC-321691671465984043084986001872"
+    ],
+    "recusou": [
+     "STJ-1460324",
+     "TJSC-321702328672354946622185522623",
+     "TJSC-321716473250710553176610792545"
+    ]
+   }
+  ],
+  "pedidos": [
+   "a rejeição do pedido de redução imediata, se houver",
+   "a improcedência do pedido, com a manutenção da pensão em {pensao_atual}",
+   "de forma subsidiária, se for admitida alguma redução, a fixação de valor que cubra as despesas comprovadas da parte ré",
+   {
+    "se": "renda_real",
+    "texto": "a consulta aos sistemas de informação disponíveis ao juízo para apurar a renda, as contas e os bens da parte autora"
+   }
+  ],
+  "provas": [
+   "Certidão de nascimento da criança ou do adolescente",
+   "Decisão ou acordo que fixou a pensão",
+   "Documento e CPF de quem representa",
+   "Recibos e notas dos gastos: escola, saúde, mercado, roupas, aluguel",
+   "O que mostrar a renda da outra parte: anúncio de serviço, redes sociais, veículo",
+   "Laudos e receitas, se houver tratamento"
+  ]
+ }
+}

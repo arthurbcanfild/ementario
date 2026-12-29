@@ -12,15 +12,16 @@ for (const m of modelos.filter((x) => !so || x.slug === so)) test(`petição ${m
   if (!nomes.includes(m.slug + ".json")) erro("o arquivo tem outro nome");
   for (const k of ["titulo", "area", "frase", "juizo"]) if (!m[k]) erro(`falta ${k}`);
   if (!["jec", "vara", "familia"].includes(m.juizo)) erro("juizo precisa ser jec, vara ou familia");
+  if (m.juizo === "familia" && !(m.partes?.autor && m.partes.reu)) erro("falta partes: como chamar cada lado na tela");
   if (!/^https:\/\//.test(m.modelo?.link ?? "")) erro("falta o link do modelo de base");
   for (const lado of LADOS) {
     const L = m[lado], onde = `${lado}: `, ids = new Set(L.argumentos.map((a) => a.id)), campos = new Set(L.campos.map((c) => c.id));
     if (L.argumentos.length < 3) erro(onde + "menos de 3 argumentos");
     if (ids.size !== L.argumentos.length || campos.size !== L.campos.length) erro(onde + "id repetido");
     if (!L.argumentos.some((a) => a.marcado)) erro(onde + "nenhum argumento já vem marcado");
-    for (const c of L.campos) { if (!["texto", "longo", "data", "valor", "gastos"].includes(c.tipo)) erro(`${onde}campo ${c.id} com tipo ${c.tipo}`); if (["texto", "longo"].includes(c.tipo) && !c.ex) erro(`${onde}campo ${c.id} sem exemplo`); if (c.tipo === "gastos" && !(c.itens?.length > 1)) erro(`${onde}campo ${c.id} sem itens`); if (/^(autor|reu)\d?_|^(comarca|vara|processo|advogado|valor_causa)$/.test(c.id)) erro(`${onde}campo ${c.id} usa nome reservado`); }
-    const textos = [...L.fatos.map(textoDe), ...L.pedidos.map(textoDe), ...L.argumentos.flatMap((a) => [...a.texto, ...(a.caso ?? []), ...(a.rebate ?? [])])], u = usados(textos);
-    for (const x of u) if (!campos.has(x) && !(m.representado && x === "autor_rep_quem")) erro(`${onde}{${x}} não está em campos`);
+    for (const c of L.campos) { if (!["texto", "longo", "data", "valor", "gastos", "escolha"].includes(c.tipo)) erro(`${onde}campo ${c.id} com tipo ${c.tipo}`); if (["texto", "longo"].includes(c.tipo) && !c.ex) erro(`${onde}campo ${c.id} sem exemplo`); if (c.tipo === "gastos" && !(c.itens?.length > 1)) erro(`${onde}campo ${c.id} sem itens`); if (/^(autor|reu)\d?_|^(comarca|vara|processo|advogado|valor_causa)$/.test(c.id)) erro(`${onde}campo ${c.id} usa nome reservado`); }
+    const textos = [L.acao, ...L.fatos.map(textoDe), ...L.pedidos.map(textoDe), ...L.argumentos.flatMap((a) => [...a.texto, ...(a.caso ?? []), ...(a.rebate ?? [])])], u = usados(textos);
+    for (const x of u) if (!campos.has(x) && !(m.representado && x === `${m.representado}_rep_quem`)) erro(`${onde}{${x}} não está em campos`);
     for (const x of campos) if (!u.has(x)) erro(`${onde}o campo ${x} não é usado em nenhum texto`);
     for (const x of [...L.fatos, ...L.pedidos]) if (x.se && !ids.has(x.se)) erro(`${onde}"se": ${x.se} não é um argumento`);
     for (const x of L.pedidos) if (/[.;]$/.test(textoDe(x))) erro(`${onde}pedido termina com pontuação: ${textoDe(x).slice(0, 50)}`);
@@ -153,4 +154,27 @@ test("petições: a lista separa por assunto, com um atalho para cada um, e nenh
   const { porAssunto, htmlModelos } = await import("../site/modelos.js"), l = JSON.parse(fs.readFileSync("site/peticoes/indice.json", "utf8")), g = porAssunto([...l, { slug: "x", titulo: "X", frase: "y", area: "Área nova" }]);
   assert.equal(g.flatMap(([, c]) => c).length, l.length + 1); assert.equal(g[0][0], "Família"); assert.equal(g.at(-1)[0], "Área nova");
   const h = htmlModelos(l); for (const [, a] of h.matchAll(/href="#([^"]+)"/g)) assert.equal(h.split(`id="${a}"`).length, 2, a);
+});
+
+// ---------- mudar, encerrar e cobrar a pensão
+const modelo = (s) => JSON.parse(fs.readFileSync(new URL(`../site/peticoes/${s}.json`, import.meta.url)));
+const peca = (s, lado, { valores = {}, op = {} } = {}) => { const m = modelo(s); return corrido(montarPeca({ modelo: m, lado, valores, marcados: new Set(m[lado].argumentos.map((a) => a.id)), op: { juizo: "familia", empresa: {}, advogado: true, ...op }, hoje: new Date(2026, 11, 29) })); };
+test("família: a criança também pode estar do lado de quem responde", () => {
+  const inicial = peca("diminuir-pensao", "autor", { valores: { reu_nasc: "2018-05-10" }, op: { filhos: 2 } });
+  assert.match(inicial, /contra \[[^\]]+\], pessoa menor de idade nascida em 10 de maio de 2018/); assert.match(inicial, /representadas por/);
+  const defesa = peca("diminuir-pensao", "reu", { op: { filhos: 2 } });
+  assert.match(defesa, /vêm, na ação proposta por/); assert.match(defesa, /intimação do Ministério Público/);
+});
+test("família: para mudar a pensão, a causa vale doze vezes a diferença", () => {
+  const conta = (s, v) => valorDaCausa(modelo(s).autor, new Set(), v);
+  assert.equal(conta("aumentar-pensao", { valor_atual: "400,00", valor_novo: "700,00" }), 3600);
+  assert.equal(conta("diminuir-pensao", { valor_atual: "700,00", valor_novo: "400,00" }), 3600);
+  assert.equal(conta("aumentar-pensao", { valor_novo: "700,00" }), null); assert.equal(conta("aumentar-pensao", { valor_atual: "700,00", valor_novo: "400,00" }), null);
+});
+test("família: cobrar pensão atrasada segue a forma do cumprimento de sentença", () => {
+  const menor = peca("cobrar-pensao-atrasada", "autor"), maior = peca("cobrar-pensao-atrasada", "autor", { op: { maior: true } });
+  assert.match(menor, /Processo de origem nº/); assert.match(menor, /vem requerer o/); assert.match(menor, /a parte exequente requer:/); assert.match(menor, /em 3 dias/);
+  assert.doesNotMatch(menor, /citação da parte|art\. 85 do|parte autora|parte ré/); assert.match(menor, /pessoa menor de idade/); assert.match(menor, /Ministério Público/);
+  assert.doesNotMatch(maior, /pessoa menor de idade|Ministério Público/);
+  for (const nome of ["JUSTIFICATIVA", "IMPUGNAÇÃO AO CUMPRIMENTO DE SENTENÇA"]) assert.match(peca("cobrar-pensao-atrasada", "reu", { valores: { peca: nome } }), new RegExp(`apresentar sua\\s+${nome}`));
 });

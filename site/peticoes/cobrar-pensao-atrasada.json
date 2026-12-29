@@ -1,0 +1,822 @@
+{
+ "slug": "cobrar-pensao-atrasada",
+ "tema": "prisao-civil-alimentos",
+ "titulo": "Cobrar pensão atrasada",
+ "area": "Família e sucessões",
+ "frase": "Cobrar na Justiça a pensão que não foi paga, ou responder a essa cobrança.",
+ "modelo": {
+  "nome": "modelo de cumprimento de sentença de alimentos, da Defensoria Pública de Pernambuco",
+  "link": "https://www.defensoria.pe.def.br/wp-content/uploads/pecas/familia/Cumprimento_de_Sentena_-_Alimentos_-_Penhora_-_Art._528_%C2%A78%C2%BA_CPC.doc"
+ },
+ "empresa": {
+  "autor": false,
+  "reu": false
+ },
+ "juizo": "familia",
+ "representado": "autor",
+ "tambemMaior": true,
+ "nomes": {
+  "autor": "exequente",
+  "reu": "executada"
+ },
+ "partes": {
+  "autor": "Quem recebe a pensão",
+  "reu": "Quem deve a pensão"
+ },
+ "ajudaCausa": "Em branco, o site soma as parcelas cobradas.",
+ "avisos": [
+  "Precisa de advogado(a) ou da Defensoria Pública, que atende de graça quem não pode pagar."
+ ],
+ "autor": {
+  "quem": "Quem recebe a pensão",
+  "outro": "Quem deve a pensão",
+  "acao": "CUMPRIMENTO DE SENTENÇA DE ALIMENTOS",
+  "abre": "requerer o",
+  "processo": "Processo em que a pensão foi fixada",
+  "citacao": false,
+  "custas": false,
+  "avisos": [
+   "Só dá para cobrar pensão fixada por juiz ou em acordo homologado. Combinado de boca não serve, e escritura pública tem outro tipo de pedido.",
+   "O risco de prisão vale para até três parcelas vencidas antes do pedido e para as que vencerem depois. As mais antigas são cobradas pela penhora de bens.",
+   "Cada parcela prescreve em dois anos, mas esse prazo não corre entre pais e filhos menores."
+  ],
+  "campos": [
+   {
+    "id": "pensao_atual",
+    "nome": "Pensão de hoje",
+    "tipo": "texto",
+    "ex": "30% do salário mínimo",
+    "ajuda": "Como está escrito na decisão ou no acordo."
+   },
+   {
+    "id": "vencimento",
+    "nome": "Dia do pagamento",
+    "tipo": "texto",
+    "ex": "todo dia 10"
+   },
+   {
+    "id": "origem",
+    "nome": "Que decisão ou acordo fixou a pensão",
+    "tipo": "longo",
+    "ex": "acordo homologado em 10 de maio de 2022"
+   },
+   {
+    "id": "meses_prisao",
+    "nome": "Parcelas mais recentes sem pagamento",
+    "tipo": "longo",
+    "ex": "outubro, novembro e dezembro de 2026",
+    "ajuda": "No máximo as três últimas vencidas antes do pedido."
+   },
+   {
+    "id": "valor_prisao",
+    "nome": "Total dessas parcelas",
+    "tipo": "valor",
+    "soma": true,
+    "ajuda": "Com correção e juros.",
+    "link": [
+     "pensao.html",
+     "Fazer a conta da dívida, com correção e juros"
+    ]
+   },
+   {
+    "id": "meses_penhora",
+    "nome": "Parcelas mais antigas sem pagamento",
+    "tipo": "longo",
+    "ex": "março a setembro de 2026"
+   },
+   {
+    "id": "valor_penhora",
+    "nome": "Total das parcelas antigas",
+    "tipo": "valor",
+    "soma": true,
+    "ajuda": "Com correção e juros.",
+    "link": [
+     "pensao.html",
+     "Fazer a conta da dívida, com correção e juros"
+    ]
+   },
+   {
+    "id": "bens",
+    "nome": "Bens, contas ou renda de quem deve",
+    "tipo": "longo",
+    "ex": "conta em banco digital, uma motocicleta e créditos de aplicativo de entrega",
+    "ajuda": "Se não souber, escreva “os que forem localizados”."
+   },
+   {
+    "id": "pagou",
+    "nome": "O que foi pago em parte",
+    "tipo": "longo",
+    "ex": "depositou R$ 200,00 em novembro e R$ 150,00 em dezembro de 2026"
+   },
+   {
+    "id": "alegacao",
+    "nome": "O que a outra parte diz para não pagar",
+    "tipo": "longo",
+    "ex": "está sem emprego e tem outro filho"
+   },
+   {
+    "id": "precisa",
+    "nome": "Por que quem recebe ainda precisa da pensão",
+    "tipo": "longo",
+    "ex": "cursa o segundo ano da faculdade e não tem renda própria"
+   }
+  ],
+  "fatos": [
+   "A parte executada deve à parte exequente pensão alimentícia de {pensao_atual}, com vencimento {vencimento}. A obrigação foi fixada em {origem}, cuja cópia segue anexa.",
+   {
+    "se": "prisao",
+    "texto": "Não foram pagas as prestações de {meses_prisao}, que somam {valor_prisao}, conforme o cálculo anexo. A cobrança inclui as que vencerem durante o processo."
+   },
+   {
+    "se": "penhora",
+    "texto": "Também não foram pagas, e são cobradas por penhora, as prestações de {meses_penhora}, no total de {valor_penhora}, conforme o cálculo anexo."
+   },
+   {
+    "se": "parcial",
+    "texto": "Houve pagamento apenas de parte do valor: a parte executada {pagou}. Essas quantias já foram descontadas do cálculo."
+   }
+  ],
+  "argumentos": [
+   {
+    "id": "prisao",
+    "titulo": "As últimas parcelas podem levar à prisão de quem não paga",
+    "topico": "Da cobrança das prestações recentes",
+    "marcado": true,
+    "quando": "Para até três parcelas vencidas antes do pedido e todas as que vencerem depois.",
+    "texto": [
+     "Nos termos do art. 528 do Código de Processo Civil, a parte executada é intimada pessoalmente para, em 3 dias, pagar, provar que pagou ou justificar a impossibilidade de pagar. Sem pagamento nem justificativa aceita, o § 3º do art. 528 prevê o protesto e a prisão de 1 a 3 meses.",
+     "Sobre as parcelas alcançadas por essa medida, a Súmula 309 do Superior Tribunal de Justiça estabelece:"
+    ],
+    "fontes": [
+     "CPC 528",
+     "CPC 528 §3",
+     "STJ S309"
+    ],
+    "transcreva": [
+     "STJ S309"
+    ],
+    "cite": [
+     "STJ-1449189",
+     "STJ-951064"
+    ],
+    "trechos": {
+     "STJ-1449189": "5. Configurado inadimplemento das três prestações anteriores ao ajuizamento e das vincendas, a prisão civil encontra suporte no art. 5º, LXVII, da CF e no art. 528 do CPC, em consonância com a Súmula 309/STJ.",
+     "STJ-951064": "2. Escolhido o procedimento que admite a prisão civil do executado, não é possível sua conversão, de ofício, para o rito da execução por quantia certa. Tal conversão não se justifica sob o argumento de pagamento parcial do débito ou de transcurso de tempo razoável desde o ajuizamento da ação, circunstâncias que não afastam o caráter emergencial dos alimentos."
+    },
+    "caso": [
+     "No caso concreto, estão em aberto as prestações de {meses_prisao}, no total de {valor_prisao}. São parcelas recentes, ligadas ao sustento atual da parte exequente. Cabe, portanto, a intimação para pagamento em 3 dias, sob pena de prisão."
+    ],
+    "contra": "A prisão foi afastada quando quem recebe já era adulto e se sustentava, ou quando o devedor vinha pagando as parcelas novas e provou dificuldade real.",
+    "aceitou": [
+     "STJ-000908830",
+     "STJ-1449189",
+     "STJ-000851135",
+     "STJ-000919971",
+     "STJ-921432",
+     "STJ-000904314",
+     "STJ-951064",
+     "TJSC-321692900434954441494722506633",
+     "STJ-000864585",
+     "STJ-000910635",
+     "STJ-1521532",
+     "STJ-1520771",
+     "TJSC-321752712297593422325223592051",
+     "TJSC-321727976180886623171510323022",
+     "STJ-000904416",
+     "STJ-942317",
+     "STJ-000851340"
+    ],
+    "recusou": [
+     "STJ-000845582",
+     "STJ-1435909",
+     "STJ-000862957",
+     "STJ-000908942",
+     "STJ-000825597",
+     "STJ-812218",
+     "STJ-000907496",
+     "STJ-000838186",
+     "STJ-1520522",
+     "TJSC-321697741273234730681120549008",
+     "TJSC-321742515875723679196171169565",
+     "STJ-000874874",
+     "STJ-942972",
+     "STJ-000855186",
+     "TJSC-321740672691707709374318412340"
+    ]
+   },
+   {
+    "id": "penhora",
+    "titulo": "As parcelas antigas são cobradas por penhora, no mesmo processo",
+    "topico": "Da cobrança das prestações antigas",
+    "marcado": false,
+    "quando": "Quando há mais de três parcelas atrasadas, ou se você prefere ir direto aos bens.",
+    "texto": [
+     "O art. 528, § 8º, do Código de Processo Civil permite cobrar a pensão pela penhora de bens, sem prisão. A parte executada é intimada para pagar em 15 dias e, se não pagar, a dívida recebe multa de 10% e honorários de 10%, conforme o art. 523, § 1º, do mesmo Código.",
+     "A proteção do salário não vale contra a pensão, segundo o art. 833, § 2º, do Código de Processo Civil. O art. 529, § 3º, permite descontar a dívida em folha, desde que a soma com a parcela mensal não passe de metade dos ganhos líquidos."
+    ],
+    "fontes": [
+     "CPC 528 §8",
+     "CPC 523 §1",
+     "CPC 833 §2",
+     "CPC 529 §3"
+    ],
+    "cite": [
+     "STJ-951659"
+    ],
+    "trechos": {
+     "STJ-951659": "4. A jurisprudência do STJ admite a cumulação dos ritos de prisão e expropriação no mesmo processo executivo de alimentos, desde que não demonstrados, de forma concreta, prejuízo ao devedor ou risco de tumulto processual."
+    },
+    "caso": [
+     "No caso concreto, as prestações de {meses_penhora} somam {valor_penhora}. Para o pagamento, indicam-se à penhora {bens}. Assim, essa parte da dívida deve seguir pela penhora, sem prejuízo da cobrança das prestações recentes."
+    ],
+    "contra": "Alguns juízes pedem dois processos separados, um para cada tipo de cobrança. O STJ admite os dois juntos quando isso não atrapalha a defesa nem o andamento.",
+    "aceitou": [
+     "STJ-951659",
+     "STJ-1520522",
+     "STJ-000838186",
+     "STJ-000845582",
+     "STJ-1435909",
+     "STJ-000874874",
+     "STJ-000871570",
+     "STJ-000862957"
+    ],
+    "recusou": []
+   },
+   {
+    "id": "parcial",
+    "titulo": "Pagar só uma parte não resolve",
+    "topico": "Do pagamento parcial",
+    "marcado": false,
+    "quando": "Quando a outra parte deposita menos do que deve.",
+    "texto": [
+     "O art. 528, § 7º, do Código de Processo Civil autoriza a medida para as parcelas não pagas, sem exceção para quem depositou apenas parte do valor. O pagamento menor é descontado da conta, mas a dívida restante continua exigível."
+    ],
+    "fontes": [
+     "CPC 528 §7"
+    ],
+    "cite": [
+     "STJ-1521532",
+     "STJ-000904416"
+    ],
+    "trechos": {
+     "STJ-1521532": "3. Pagamentos parciais, em quantias muito inferiores ao patamar fixado, não caracterizam adimplemento integral das prestações nem elidem a legalidade da prisão civil quanto às parcelas recentes e vincendas, aplicando-se a Súmula 309/STJ.",
+     "STJ-000904416": "4. É firme a jurisprudência do STJ no sentido de que depósitos parciais são insuficientes para afastar a obrigação civil de pagamento da dívida alimentar."
+    },
+    "caso": [
+     "No caso concreto, a parte executada {pagou}, valor inferior ao devido. O que foi pago já está descontado do cálculo. Logo, a cobrança do restante deve prosseguir."
+    ],
+    "contra": "Quando a pessoa vinha pagando todas as parcelas novas e só devia as antigas, a prisão foi afastada em alguns casos.",
+    "aceitou": [
+     "STJ-000904416",
+     "STJ-921432",
+     "STJ-1521532",
+     "STJ-000910635",
+     "STJ-951064",
+     "STJ-000851340",
+     "STJ-942317"
+    ],
+    "recusou": [
+     "STJ-000874874",
+     "STJ-942972",
+     "STJ-000855186",
+     "TJSC-321740672691707709374318412340"
+    ]
+   },
+   {
+    "id": "sem_justificativa",
+    "titulo": "Falta de dinheiro precisa ser provada",
+    "topico": "Da falta de justificativa para o atraso",
+    "marcado": false,
+    "quando": "Quando a outra parte alega desemprego, nova família ou dívidas.",
+    "texto": [
+     "O art. 528, § 2º, do Código de Processo Civil só aceita como justificativa a prova de fato que torne absolutamente impossível o pagamento. Dificuldade financeira, desemprego ou despesas com nova família não atendem, sozinhos, a essa exigência.",
+     "O pedido para diminuir ou encerrar a pensão também não suspende a cobrança das parcelas já vencidas."
+    ],
+    "fontes": [
+     "CPC 528 §2"
+    ],
+    "cite": [
+     "TJSC-321727976180886623171510323022",
+     "STJ-942317"
+    ],
+    "trechos": {
+     "TJSC-321727976180886623171510323022": "HIPOSSUFICIÊNCIA FINANCEIRA QUE NÃO É SUFICIENTE PARA JUSTIFICAR O INADIMPLEMENTO DOS ALIMENTOS. INTELIGÊNCIA DO ART. 528, §3º, DO CPC. MINORAÇÃO DO MONTANTE QUE DEVE SER BUSCADA POR INTERMÉDIO DO INSTRUMENTO PROCESSUAL CABÍVEL.",
+     "STJ-942317": "CONSTITUIÇÃO DE NOVA FAMÍLIA E EXISTÊNCIA DE OUTRO FILHO NÃO É SUFICIENTE PARA JUSTIFICAR O INADIMPLEMENTO DA OBRIGAÇÃO ALIMENTAR."
+    },
+    "caso": [
+     "No caso concreto, a parte executada afirma que {alegacao}. A alegação não demonstra a impossibilidade absoluta de pagar exigida pela lei. Assim, não afasta a cobrança nem as medidas pedidas."
+    ],
+    "contra": "Foi aceita a justificativa de quem provou renda muito baixa e esforço para pagar, doença ou falta total de trabalho no período.",
+    "aceitou": [
+     "STJ-000904416",
+     "STJ-1521532",
+     "STJ-942317",
+     "TJSC-321727976180886623171510323022",
+     "TJSC-321752712297593422325223592051",
+     "STJ-000851340"
+    ],
+    "recusou": [
+     "STJ-000874874",
+     "STJ-942972",
+     "STJ-000871570",
+     "STJ-812218"
+    ]
+   },
+   {
+    "id": "maior",
+    "titulo": "Fazer 18 anos não apaga a dívida",
+    "topico": "Da maioridade de quem recebe",
+    "marcado": false,
+    "quando": "Quando quem recebe já é maior de idade e nenhum juiz encerrou a pensão.",
+    "texto": [
+     "A maioridade não encerra a pensão sozinha. Enquanto não houver decisão que a cancele, as parcelas vencidas continuam devidas. Sobre o ponto, a Súmula 358 do Superior Tribunal de Justiça estabelece:"
+    ],
+    "fontes": [
+     "STJ S358"
+    ],
+    "transcreva": [
+     "STJ S358"
+    ],
+    "cite": [
+     "STJ-000864585",
+     "STJ-000878244"
+    ],
+    "trechos": {
+     "STJ-000864585": "3. A maioridade, por si só, não é capaz de desconstituir a obrigação alimentar, o que somente se efetiva por meio de decisão judicial sob o crivo do contraditório e da ampla defesa, a teor da Súmula n.º 358 do STJ",
+     "STJ-000878244": "2. O advento da maioridade, por si só, não é causa de exoneração automática de alimentos, sendo possível perdurar a obrigação desde que o alimentando demonstre a persistência da necessidade."
+    },
+    "caso": [
+     "No caso concreto, não há decisão que tenha encerrado a pensão, e a parte exequente {precisa}. Portanto, as prestações vencidas são exigíveis."
+    ],
+    "contra": "A dívida continua, mas a prisão costuma ser afastada quando quem recebe já se formou ou trabalha. Nesse caso, a penhora é o caminho mais seguro.",
+    "aceitou": [
+     "STJ-000864585",
+     "STJ-000910635",
+     "STJ-000878244"
+    ],
+    "recusou": [
+     "STJ-000845582",
+     "STJ-1435909",
+     "STJ-000862957",
+     "STJ-000908942",
+     "STJ-000825597",
+     "STJ-812218",
+     "STJ-000907496",
+     "STJ-000838186",
+     "STJ-1520522",
+     "TJSC-321697741273234730681120549008",
+     "TJSC-321742515875723679196171169565"
+    ]
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "prisao",
+    "antes": true,
+    "texto": "a intimação pessoal da parte executada, por oficial de justiça, para, em 3 dias, pagar {valor_prisao} e as prestações que vencerem até o pagamento, provar que pagou ou justificar a impossibilidade de pagar, nos termos do art. 528 do Código de Processo Civil"
+   },
+   {
+    "se": "prisao",
+    "antes": true,
+    "texto": "sem pagamento nem justificativa aceita, o protesto da decisão e a prisão civil da parte executada, nos termos do art. 528, §§ 1º e 3º, do Código de Processo Civil"
+   },
+   {
+    "se": "penhora",
+    "antes": true,
+    "texto": "a intimação da parte executada para pagar {valor_penhora} em 15 dias, sob pena de multa de 10% e honorários de 10%, nos termos do art. 523, § 1º, do Código de Processo Civil"
+   },
+   {
+    "se": "penhora",
+    "texto": "sem o pagamento, a penhora de dinheiro em contas e aplicações e de outros bens, indicando-se desde já {bens}"
+   },
+   {
+    "se": "penhora",
+    "texto": "o desconto da dívida em folha de pagamento, se houver emprego formal, dentro do limite do art. 529, § 3º, do Código de Processo Civil"
+   },
+   "a inclusão do nome da parte executada em cadastro de inadimplentes, nos termos do art. 782, § 3º, do Código de Processo Civil",
+   "a condenação da parte executada ao pagamento das custas processuais"
+  ],
+  "provas": [
+   "Decisão ou acordo que fixou a pensão",
+   "Cálculo da dívida, mês a mês, com correção e juros",
+   "Extrato da conta em que a pensão deveria cair",
+   "Comprovantes do que foi pago em parte",
+   "Certidão de nascimento e documento de quem representa, se for menor de idade",
+   "Endereço atual e local de trabalho de quem deve",
+   "O que mostrar bens ou renda: veículo, empresa, anúncio de serviço"
+  ]
+ },
+ "reu": {
+  "quem": "Quem está sendo cobrado",
+  "outro": "Quem recebe a pensão",
+  "peca": "defesa",
+  "acao": "{peca}",
+  "abre": "no cumprimento de sentença requerido por {autor_nome},",
+  "custas": false,
+  "avisos": [
+   "Na cobrança com risco de prisão, são só 3 dias para pagar, provar que pagou ou se justificar. Procure advogado(a) ou a Defensoria no mesmo dia.",
+   "Se já existe mandado de prisão, procure ajuda hoje: pode caber habeas corpus. Pagar o valor do mandado suspende a prisão.",
+   "Se o valor ficou pesado, peça a redução em outro processo. Enquanto ela não sai, a dívida continua crescendo."
+  ],
+  "campos": [
+   {
+    "id": "peca",
+    "nome": "Que cobrança você recebeu",
+    "tipo": "escolha",
+    "opcoes": [
+     [
+      "JUSTIFICATIVA",
+      "Prazo de 3 dias, com risco de prisão"
+     ],
+     [
+      "IMPUGNAÇÃO AO CUMPRIMENTO DE SENTENÇA",
+      "Prazo de 15 dias, com penhora de bens"
+     ]
+    ],
+    "falta": "justificativa ou impugnação"
+   },
+   {
+    "id": "cobrado",
+    "nome": "Quanto estão cobrando",
+    "tipo": "valor"
+   },
+   {
+    "id": "situacao",
+    "nome": "O que aconteceu",
+    "tipo": "longo",
+    "ex": "perdeu o emprego em agosto de 2026 e passou a viver de trabalhos eventuais",
+    "ajuda": "A frase começa com “A parte executada”."
+   },
+   {
+    "id": "proposta",
+    "nome": "Proposta de pagamento",
+    "tipo": "longo",
+    "ex": "o depósito de R$ 500,00 agora e o restante em seis parcelas mensais, junto com a pensão do mês",
+    "ajuda": "Proposta que cabe no bolso, com um primeiro depósito, mostra boa-fé."
+   },
+   {
+    "id": "pagos",
+    "nome": "O que você já pagou",
+    "tipo": "longo",
+    "ex": "as prestações de outubro e novembro de 2026, por Pix"
+   },
+   {
+    "id": "valor_correto",
+    "nome": "Quanto ainda deve, pela sua conta",
+    "tipo": "valor",
+    "link": [
+     "pensao.html",
+     "Fazer a conta da dívida, com correção e juros"
+    ]
+   },
+   {
+    "id": "motivo",
+    "nome": "Por que não conseguiu pagar",
+    "tipo": "longo",
+    "ex": "ficou internada de setembro a novembro de 2026, sem renda nem benefício",
+    "ajuda": "A frase continua “a parte executada”. Conte só o que tiver documento."
+   },
+   {
+    "id": "esforco",
+    "nome": "O que fez para pagar mesmo assim",
+    "tipo": "longo",
+    "ex": "depositou R$ 200,00 por mês e vendeu a motocicleta"
+   },
+   {
+    "id": "atuais",
+    "nome": "Como vêm sendo pagas as parcelas novas",
+    "tipo": "longo",
+    "ex": "são descontadas em folha desde outubro de 2026"
+   },
+   {
+    "id": "credor",
+    "nome": "Idade, estudo e trabalho de quem recebe",
+    "tipo": "longo",
+    "ex": "tem 26 anos, é formada em Direito e trabalha"
+   },
+   {
+    "id": "como_intimado",
+    "nome": "Como você soube da cobrança",
+    "tipo": "longo",
+    "ex": "por mensagem de WhatsApp, em 3 de dezembro de 2026"
+   },
+   {
+    "id": "origem_divida",
+    "nome": "De onde vem a dívida",
+    "tipo": "longo",
+    "ex": "de indenização por acidente de trânsito"
+   }
+  ],
+  "fatos": [
+   "A parte exequente cobra {cobrado} a título de pensão alimentícia. A parte executada {situacao}.",
+   "Para quitar o que for devido, propõe {proposta}."
+  ],
+  "argumentos": [
+   {
+    "id": "intimacao",
+    "titulo": "Não fui avisado pessoalmente",
+    "topico": "Da nulidade da intimação",
+    "marcado": false,
+    "quando": "Quando o aviso chegou por WhatsApp, por e-mail ou só para o advogado.",
+    "texto": [
+     "O art. 528 do Código de Processo Civil exige que a parte executada seja intimada pessoalmente para pagar, provar que pagou ou se justificar. As intimações feitas sem obediência à lei são nulas, conforme o art. 280 do mesmo Código."
+    ],
+    "fontes": [
+     "CPC 528",
+     "CPC 280"
+    ],
+    "cite": [
+     "STJ-942971",
+     "STJ-000857752"
+    ],
+    "trechos": {
+     "STJ-942971": "2. A intimação, via aplicativo whatsapp ou outro meio eletrônico assemelhado, portanto, não tem base legal e, por isso, falta-lhe aptidão para ensejar subsequente decreto de prisão.",
+     "STJ-000857752": "2. Na hipótese, é nula a intimação para o pagamento do débito atualizado realizada na pessoa do advogado do executado, uma vez que a prisão foi decretada sem oportunizar a apresentação de justificativa para eventual impossibilidade de efetuar o pagamento do valor acumulado"
+    },
+    "caso": [
+     "No caso concreto, a parte executada soube da cobrança {como_intimado}, sem intimação pessoal por oficial de justiça. Assim, o ato não serve de base para a prisão e deve ser refeito."
+    ],
+    "contra": "A certidão do oficial de justiça vale, e só cai com prova forte em contrário. A nulidade afasta a prisão, mas não a dívida. Use a petição também para se justificar.",
+    "aceitou": [
+     "STJ-942971",
+     "STJ-954527",
+     "STJ-000836809",
+     "STJ-000857752"
+    ],
+    "recusou": [
+     "STJ-1449189",
+     "STJ-000871570"
+    ],
+    "preliminar": true
+   },
+   {
+    "id": "pagou",
+    "titulo": "Já paguei, no todo ou em parte",
+    "topico": "Do pagamento",
+    "marcado": false,
+    "quando": "Quando você tem recibo, comprovante de Pix, depósito ou acordo de quitação.",
+    "texto": [
+     "O art. 528 do Código de Processo Civil permite que a parte executada prove que pagou. A quitação pode ser demonstrada por qualquer documento que mostre o pagamento da dívida, conforme o art. 320 do Código Civil. Paga a prestação, o § 6º do art. 528 manda suspender a ordem de prisão."
+    ],
+    "fontes": [
+     "CPC 528",
+     "CC 320",
+     "CPC 528 §6"
+    ],
+    "cite": [
+     "TJSC-321694537352936531765124719975",
+     "TJSC-321682009485787277951680753247"
+    ],
+    "trechos": {
+     "TJSC-321694537352936531765124719975": "DOCUMENTO QUE EXPRESSAMENTE SERVE DE RECIBO DE QUITAÇÃO. RECONHECIMENTO DE ASSINATURA EM CARTÓRIO. VALORES QUE DEVEM SER CONSIDERADOS PARA FINS DE ABATIMENTO DO SALDO DEVEDOR, SENDO IMPERATIVO NOVO CÁLCULO DO DÉBITO.",
+     "TJSC-321682009485787277951680753247": "AUTUAÇÃO DE DOCUMENTOS COM POTENCIAL PARA INDICAR A SATISFAÇÃO DA DÍVIDA. CPC, ART. 528, § 6º. SUSPENSÃO DO CUMPRIMENTO DA PRISÃO."
+    },
+    "caso": [
+     "No caso concreto, a parte executada comprova que já pagou {pagos}. Descontadas essas quantias, a dívida é de {valor_correto}, conforme o cálculo anexo. Logo, a cobrança deve ser corrigida para esse valor."
+    ],
+    "contra": "Pagamento bem abaixo do valor não afasta a prisão. Presentes, compras e contas pagas por fora, em regra, não descontam da pensão.",
+    "aceitou": [
+     "STJ-1527955",
+     "TJSC-321682009485787277951680753247",
+     "TJSC-321694537352936531765124719975",
+     "TJSC-321682534160893522882727281998"
+    ],
+    "recusou": [
+     "STJ-1521532",
+     "STJ-000904416",
+     "STJ-921432"
+    ]
+   },
+   {
+    "id": "impossibilidade",
+    "titulo": "Não consegui pagar, e tenho como provar",
+    "topico": "Da impossibilidade de pagar",
+    "marcado": true,
+    "quando": "Quando houve doença, internação, falta total de trabalho ou outra causa documentada.",
+    "texto": [
+     "O art. 528, § 2º, do Código de Processo Civil admite a justificativa quando se comprova fato que torne impossível o pagamento. A prisão se destina a quem pode pagar e não quer, e perde a finalidade quando retira da pessoa a única fonte de renda."
+    ],
+    "fontes": [
+     "CPC 528 §2"
+    ],
+    "cite": [
+     "STJ-000874874"
+    ],
+    "trechos": {
+     "STJ-000874874": "2. O encarceramento, na espécie, pode ocasionar a perda da fonte de renda do alimentante e, por isso mesmo: a) não se mostra indispensável à consecução dos alimentos inadimplidos; b) não atingirá seu escopo, ou seja, garantir as necessidades do alimentado; e c) não é a melhor forma para promover máxima efetividade com mínima restrição aos direitos do devedor."
+    },
+    "caso": [
+     "No caso concreto, a parte executada {motivo}, conforme os documentos anexos. Mesmo assim, {esforco}. Está justificado, portanto, o atraso, o que afasta a prisão e permite o pagamento na forma proposta."
+    ],
+    "contra": "É difícil: a lei exige impossibilidade absoluta. Dizer que está sem emprego ou que tem outro filho não bastou. Junte laudos, extratos, rescisão e comprovantes do que conseguiu pagar.",
+    "aceitou": [
+     "STJ-000874874",
+     "STJ-942972",
+     "STJ-000871570",
+     "STJ-812218"
+    ],
+    "recusou": [
+     "STJ-000904416",
+     "STJ-1521532",
+     "STJ-942317",
+     "TJSC-321727976180886623171510323022",
+     "TJSC-321752712297593422325223592051",
+     "STJ-000851340"
+    ]
+   },
+   {
+    "id": "atuais",
+    "titulo": "Estou pagando as parcelas novas",
+    "topico": "Do pagamento das prestações atuais",
+    "marcado": false,
+    "quando": "Quando a pensão do mês está em dia e só resta dívida anterior.",
+    "texto": [
+     "A execução deve seguir pelo modo menos gravoso quando há mais de um caminho, conforme o art. 805 do Código de Processo Civil. Com as prestações atuais em dia, a prisão deixa de garantir o sustento e pode interromper os pagamentos."
+    ],
+    "fontes": [
+     "CPC 805"
+    ],
+    "cite": [
+     "TJSC-321740672691707709374318412340",
+     "STJ-000855186"
+    ],
+    "trechos": {
+     "TJSC-321740672691707709374318412340": "ALIMENTANTE QUE ESTÁ TRABALHANDO E PAGANDO OS ALIMENTOS ATUAIS POR MEIO DE DESCONTO EM FOLHA.",
+     "STJ-000855186": "PENSÃO DESCONTADA EM FOLHA DE PAGAMENTO. DÍVIDA PRETÉRITA ACUMULADA EM RAZÃO DE MODIFICAÇÃO DA FONTE PAGADORA. PAGAMENTO POSTERIORMENTE REGULARIZADO. ATUAL ADIMPLEMENTO DOS ALIMENTOS."
+    },
+    "caso": [
+     "No caso concreto, as prestações atuais {atuais}. A dívida restante pode ser cobrada sobre os bens ou paga de forma parcelada. Assim, a prisão não se mostra necessária."
+    ],
+    "contra": "As parcelas que vencem durante o processo contam como recentes, mesmo que ele demore. Voltar a pagar não afastou a prisão de quem ficou anos sem pagar filho incapaz.",
+    "aceitou": [
+     "STJ-000874874",
+     "STJ-942972",
+     "STJ-000855186",
+     "TJSC-321740672691707709374318412340"
+    ],
+    "recusou": [
+     "STJ-000851340",
+     "STJ-951064",
+     "STJ-000904416",
+     "STJ-1521532"
+    ]
+   },
+   {
+    "id": "sem_urgencia",
+    "titulo": "Quem recebe já é adulto e se sustenta",
+    "topico": "Da falta de urgência",
+    "marcado": false,
+    "quando": "Quando quem recebe é maior de idade e trabalha ou já se formou.",
+    "texto": [
+     "A prisão prevista no art. 528, § 3º, do Código de Processo Civil serve para garantir o sustento imediato. Quando quem recebe é maior, capaz e tem renda própria, falta a urgência que a justifica, e a dívida pode ser cobrada sobre os bens."
+    ],
+    "fontes": [
+     "CPC 528 §3"
+    ],
+    "cite": [
+     "STJ-1435909",
+     "STJ-000908942"
+    ],
+    "trechos": {
+     "STJ-1435909": "2. O Superior Tribunal de Justiça perfilha do entendimento de que é admissível, sempre em caráter excepcional, a suspensão da ordem de prisão do devedor de alimentos quando verificada a inadequação da medida coativa extrema, em razão da notória ausência de atualidade e urgência dos alimentos, como na hipótese em que o credor é maior, capaz e desenvolve atividade profissional remunerada.",
+     "STJ-000908942": "Embora incontroversa a inadimplência, mostra-se configurada a prescindibilidade dos alimentos à subsistência do exequente, afastando-se, assim, a urgente necessidade e a proporcionalidade justificadoras da adoção da medida coercitiva extrema e excepcional de prisão civil do devedor"
+    },
+    "caso": [
+     "No caso concreto, a parte exequente {credor}. Não há risco para o sustento que justifique a prisão. Logo, a cobrança deve seguir apenas sobre os bens."
+    ],
+    "contra": "Ter mais de 18 anos não basta. É preciso mostrar que a pessoa trabalha, se formou ou não depende da pensão. A dívida continua até um juiz encerrar a obrigação.",
+    "aceitou": [
+     "STJ-000845582",
+     "STJ-1435909",
+     "STJ-000862957",
+     "STJ-000908942",
+     "STJ-000825597",
+     "STJ-812218",
+     "STJ-000907496",
+     "STJ-000838186",
+     "STJ-1520522",
+     "TJSC-321697741273234730681120549008",
+     "TJSC-321742515875723679196171169565"
+    ],
+    "recusou": [
+     "STJ-000864585",
+     "STJ-000910635",
+     "STJ-000878244",
+     "STJ-1520771",
+     "STJ-000851340"
+    ]
+   },
+   {
+    "id": "natureza",
+    "titulo": "A dívida é indenização, e não pensão de família",
+    "topico": "Da natureza da dívida",
+    "marcado": false,
+    "quando": "Quando a cobrança vem de acidente, de compra de bens ou de compensação em divórcio.",
+    "texto": [
+     "A prisão do art. 528, § 3º, do Código de Processo Civil é restrita à pensão que decorre das relações de família. As prestações com caráter de indenização têm garantia própria no art. 533 do mesmo Código, sem prisão."
+    ],
+    "fontes": [
+     "CPC 528 §3",
+     "CPC 533"
+    ],
+    "cite": [
+     "STJ-000814441",
+     "TJSC-321740071533819657460387186571"
+    ],
+    "trechos": {
+     "STJ-000814441": "1. A prisão civil, autorizada de forma excepcional pelo inciso LXV do art. 5º da CF e pelo art. 7º da Convenção Americana de Direitos Humanos, é restrita tão somente ao inadimplemento voluntário e inescusável da obrigação alimentar decorrente de relação familiar.",
+     "TJSC-321740071533819657460387186571": "PRISÃO CIVIL RESTRITA AO INADIMPLEMENTO DOS ALIMENTOS QUE DECORREM DA RELAÇÃO DE PARENTESCO. INTELIGÊNCIA DO ART. 528 DO CÓDIGO DE PROCESSO CIVIL."
+    },
+    "caso": [
+     "No caso concreto, o valor cobrado decorre {origem_divida}. Não se trata de prestação destinada ao sustento em razão do parentesco ou do casamento. Portanto, não cabe a prisão."
+    ],
+    "contra": "Pensão entre ex-cônjuges que serve para o sustento permite prisão. O que conta é a finalidade do pagamento, e não o nome usado no acordo.",
+    "aceitou": [
+     "STJ-000814441",
+     "STJ-1527954",
+     "TJSC-321740071533819657460387186571"
+    ],
+    "recusou": [
+     "STJ-000904314",
+     "STJ-1520648"
+    ]
+   },
+   {
+    "id": "prazo",
+    "titulo": "Se houver prisão, que seja pelo prazo mínimo",
+    "topico": "Do prazo da prisão",
+    "marcado": true,
+    "quando": "Vale incluir quase sempre, como segunda opção.",
+    "texto": [
+     "O art. 528, § 3º, do Código de Processo Civil prevê prisão de 1 a 3 meses. A escolha de prazo acima do mínimo depende de justificativa ligada ao caso, por exigência do dever de fundamentação do art. 489, § 1º, do mesmo Código."
+    ],
+    "fontes": [
+     "CPC 528 §3",
+     "CPC 489 §1"
+    ],
+    "cite": [
+     "STJ-1491608",
+     "STJ-000873227"
+    ],
+    "trechos": {
+     "STJ-1491608": "1. Prevalece o dever de fundamentação adequada de toda decisão que determinar a prisão civil do devedor de alimentos, quanto ao preenchimento dos requisitos e quanto à definição do tempo de constrição de liberdade entre o mínimo e o máximo estabelecidos pela legislação",
+     "STJ-000873227": "2. Em razão da ausência de fundamentação suficiente e adequada, a fixação do prazo máximo da prisão civil, no caso, mostra-se ilegal."
+    },
+    "caso": [
+     "No caso concreto, a parte executada apresenta proposta de pagamento e não há motivo que justifique prazo maior. Assim, se a prisão for decretada, deve ficar em 1 mês, em local separado dos presos comuns."
+    ],
+    "contra": "O prazo pode chegar a 90 dias quando a pessoa insiste em não pagar. Cumprir a prisão não apaga a dívida.",
+    "aceitou": [
+     "STJ-000867982",
+     "STJ-000873227",
+     "STJ-1491608",
+     "STJ-000878244",
+     "STJ-942972"
+    ],
+    "recusou": [
+     "STJ-1144385"
+    ]
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "intimacao",
+    "texto": "o reconhecimento da nulidade da intimação, com a realização de outra, pessoal, e a devolução do prazo"
+   },
+   {
+    "se": "pagou",
+    "texto": "o reconhecimento dos pagamentos comprovados e a redução da cobrança para {valor_correto}"
+   },
+   {
+    "se": "impossibilidade",
+    "texto": "o acolhimento da justificativa, com o afastamento da prisão civil"
+   },
+   {
+    "se": "atuais",
+    "texto": "a cobrança da dívida anterior por meio menos gravoso, sem prisão"
+   },
+   {
+    "se": "sem_urgencia",
+    "texto": "o afastamento da prisão civil, com o prosseguimento da cobrança apenas sobre os bens"
+   },
+   {
+    "se": "natureza",
+    "texto": "o reconhecimento de que a dívida não autoriza prisão civil"
+   },
+   "a intimação da parte exequente para se manifestar sobre a proposta de pagamento",
+   {
+    "se": "prazo",
+    "texto": "de forma subsidiária, se for decretada a prisão, a fixação do prazo de 1 mês, em separado dos presos comuns, nos termos do art. 528, §§ 3º e 4º, do Código de Processo Civil"
+   }
+  ],
+  "provas": [
+   "Comprovantes de Pix, depósitos e recibos, mês a mês",
+   "Seu próprio cálculo da dívida",
+   "Rescisão, carteira de trabalho, extratos dos últimos meses",
+   "Laudos, atestados e comprovante de internação, se houver",
+   "Comprovante de depósito do que conseguir pagar agora",
+   "O que mostrar o trabalho ou a formação de quem recebe, se for maior",
+   "Cópia da intimação ou da mensagem recebida"
+  ]
+ }
+}

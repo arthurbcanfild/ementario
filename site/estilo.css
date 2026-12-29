@@ -1513,7 +1513,7 @@ details.placar > summary.resumo-pesquisa, .resumo-pesquisa { display: flex; gap:
 .gastos { border: 0; margin: 0; padding: 0; min-width: 0; } .gastos legend { padding: 0; font-weight: 600; } .gastos > p { margin: .25rem 0 .4rem; font-size: .9375rem; line-height: 1.4; color: var(--suave); }
 #ficha .gastos label { display: grid; grid-template-columns: 1fr 8.5rem; align-items: center; gap: .8rem; padding: .3rem 0; border-bottom: 1px solid var(--linha); } #ficha .gastos label span { margin: 0; font-weight: 400; } #ficha .gastos input { text-align: right; font-variant-numeric: tabular-nums; }
 #ficha .gastos .soma { display: flex; justify-content: space-between; margin: 0; padding: .7rem .8rem .5rem 0; color: var(--tinta); font-size: 1.0625rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-#ficha .mais-filho { margin-top: 1rem; } #camposPartes > .ordem + .nota { margin-top: -.5rem; }
+#ficha .mais-filho { margin-top: 1rem; } #ficha .fazer-conta { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: -.2rem; } .rotulo-grupo { margin: .6rem 0 .3rem; font-weight: 600; } #camposPartes > .ordem + .nota { margin-top: -.5rem; }
 .oficina { display: grid; gap: 2.5rem; margin-top: 0; scroll-margin-top: 4.2rem; }
 .oficina > * { min-width: 0; }
 #ficha > section { scroll-margin-top: 4.2rem; } #ficha > section > h2:not(:first-child) { margin-top: 2.2rem; } #ficha h2 { margin: 0 0 .3rem; } #ficha .nota { margin-top: 0; }

@@ -12,11 +12,15 @@ Cada modelo fica em `site/peticoes/<slug do tema>.json` e aproveita um tema que 
 
 ```
 { "slug", "titulo", "area", "frase" (uma frase: para que casos serve),
-  "modelo": { "nome", "link" },            // de onde veio a ideia dos campos (TJDFT)
+  "modelo": { "nome", "link" },            // de onde veio a ideia dos campos: abra o link e confira que é mesmo esse modelo
   "empresa": { "autor": false, "reu": true }, // quem costuma ser empresa
   "juizo": "jec", "vara" ou "familia",
   "tema": "slug",                         // só quando o modelo não tem o mesmo nome do tema de onde vêm as decisões
-  "representado": "autor",                 // só quando quem pede é criança ou adolescente
+  "representado": "autor" ou "reu",        // só quando há criança ou adolescente, e de que lado
+  "tambemMaior": true,                     // o mesmo pedido serve a quem já fez 18 anos: a tela pergunta a idade
+  "partes": { "autor", "reu" },            // em família: como chamar cada lado na tela
+  "nomes": { "autor": "exequente", "reu": "executada" }, // quando a peça não diz "parte autora" e "parte ré"
+  "ajudaCausa": "como o site chega ao valor da causa",
   "avisos": [ "prazo, exceção ou caso em que o modelo não serve; o primeiro fica sempre à vista, os outros abrem com um toque" ],
   "autor": { … }, "reu": { … } }
 ```
@@ -24,10 +28,11 @@ Cada modelo fica em `site/peticoes/<slug do tema>.json` e aproveita um tema que 
 Cada lado (`autor` = quem entra com a ação; `reu` = quem se defende, peça `CONTESTAÇÃO`):
 
 - `quem` e `outro`: como chamar cada parte na tela ("Passageiro", "Companhia aérea").
-- `acao`: nome da ação em maiúsculas.
+- `acao`: nome da ação em maiúsculas. Pode ser um campo de `escolha`: `"{peca}"`.
+- Só quando a peça foge do comum: `abre` (no lugar de "propor a presente" ou de "na ação proposta por…,"), `processo` (pede o número também na inicial, com esse rótulo), `citacao: false` e `custas: false` (o site não escreve esses pedidos), `peca` (nome da peça na tela). Exemplo: `cobrar-pensao-atrasada.json`.
 - `avisos`: os que só servem a este lado (prazo da defesa, por exemplo). Saem antes dos avisos do modelo.
 - `citacao`: pedido de citação próprio, quando a lei do assunto manda diferente do Código de Processo Civil.
-- `campos`: `{ id, nome, tipo, ex, ajuda, soma }`. `tipo` é `texto`, `longo`, `data`, `valor`, `escolha` (com `opcoes`: `[[valor, rótulo]]`) ou `gastos` (com `itens`: a pessoa preenche o valor de cada um e a peça traz a soma e a lista). `ex` é obrigatório em texto e longo e **mostra a gramática que a frase pede**. `soma: true` nos valores que entram no valor da causa; `soma: 12` multiplica (doze prestações da pensão). Não use os ids reservados (`autor_…`, `reu_…`, `comarca`, `vara`, `processo`, `advogado`, `valor_causa`).
+- `campos`: `{ id, nome, tipo, ex, ajuda, soma }`. `tipo` é `texto`, `longo`, `data`, `valor`, `escolha` (com `opcoes`: `[[valor, rótulo]]`) ou `gastos` (com `itens`: a pessoa preenche o valor de cada um e a peça traz a soma e a lista). `ex` é obrigatório em texto e longo e **mostra a gramática que a frase pede**. `soma: true` nos valores que entram no valor da causa; `soma: 12` multiplica (doze prestações da pensão); com um campo em `12` e outro em `-12`, vale a diferença, e só se os dois estiverem preenchidos. `link: [página, texto]` põe um link para uma página do site abaixo do campo. Não use os ids reservados (`autor_…`, `reu_…`, `comarca`, `vara`, `processo`, `advogado`, `valor_causa`).
 - `fatos`: parágrafos com `{campo}` no lugar do que muda. `{ "se": "id do argumento", "texto": "…" }` só entra se o argumento estiver marcado.
 - `argumentos`: de 4 a 7 por lado.
 - `pedidos`: frases que completam "a parte autora requer:", em minúscula e sem ponto no fim. Aceitam `se`. Pedido urgente leva `"antes": true`.
@@ -54,7 +59,7 @@ Na peça, a ordem de cada tópico é: norma e tese, súmula, julgados em recuo c
 
 ## Família
 
-**Modelo de referência: `site/peticoes/pensao-para-filho-menor.json`.** Com `"juizo": "familia"`, o site já escreve a vara da família, o segredo de justiça (art. 189, II, do Código de Processo Civil), a assinatura por advogado(a) ou Defensoria e, na inicial, a intimação do Ministério Público. Com `"representado": "autor"`, escreve a qualificação de até seis irmãos e de quem os representa ou assiste, conforme a idade; `{autor_rep_quem}` traz "sua mãe", "seu pai" etc. As siglas de lei são `ALIM` (Lei 5.478/1968) e `ECA`.
+**Modelo de referência: `site/peticoes/pensao-para-filho-menor.json`.** Com `"juizo": "familia"`, o site já escreve a vara da família, o segredo de justiça (art. 189, II, do Código de Processo Civil), a assinatura por advogado(a) ou Defensoria e, na inicial, a intimação do Ministério Público. Com `"representado"`, escreve a qualificação de até seis irmãos e de quem os representa ou assiste, conforme a idade; `{autor_rep_quem}` (ou `{reu_rep_quem}`) traz "sua mãe", "seu pai" etc. As siglas de lei são `ALIM` (Lei 5.478/1968) e `ECA`.
 
 - Diga nos avisos quando o modelo não serve e o que procurar no lugar.
 - Lembre a Defensoria Pública e, se couber, a violência em casa.
@@ -72,7 +77,7 @@ Na peça (`topico`, `texto`, `caso`, `rebate`, `fatos`, `pedidos`): linguagem fo
 - "A parte autora", "a parte ré": nunca suponha o gênero de ninguém. A concordância precisa servir a pessoa ou empresa.
 - **Nada de promessa.** Não diga que o pedido será aceito. Não afirme como regra o que as notas mostram dividido: escreva a tese como argumento e avise em `contra`.
 - Direito em vigor na data de hoje: confira a lei no texto oficial e os temas em `dados/precedentes`. Se o resumo do tema diz que algo mudou ou está suspenso, avise em `avisos` ou `contra`.
-- O texto é nosso. Os modelos do TJDFT servem para saber que dados pedir; não copie frases deles.
+- O texto é nosso. Os modelos de fora (TJDFT no consumidor e no civil, Defensorias do Distrito Federal e de Pernambuco em família) servem para saber que dados pedir; não copie frases deles.
 - Não invente fato, número, prazo ou valor. Valor de dano moral não se sugere: é campo da pessoa.
 - Correção e juros: use só "com correção monetária e juros legais".
 

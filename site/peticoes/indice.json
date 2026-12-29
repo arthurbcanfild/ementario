@@ -64,12 +64,57 @@
   "reu": "Companhia aérea ou agência de viagem"
  },
  {
+  "slug": "aumentar-pensao",
+  "titulo": "Aumentar a pensão de filho menor",
+  "area": "Família e sucessões",
+  "frase": "A pensão ficou pequena para o que a criança precisa hoje, ou pediram aumento e você não pode pagar.",
+  "autor": "Quem cuida da criança",
+  "reu": "Quem paga a pensão",
+  "tema": "valor-da-pensao"
+ },
+ {
+  "slug": "cobrar-pensao-atrasada",
+  "titulo": "Cobrar pensão atrasada",
+  "area": "Família e sucessões",
+  "frase": "Cobrar na Justiça a pensão que não foi paga, ou responder a essa cobrança.",
+  "autor": "Quem recebe a pensão",
+  "reu": "Quem está sendo cobrado",
+  "tema": "prisao-civil-alimentos"
+ },
+ {
+  "slug": "diminuir-pensao",
+  "titulo": "Diminuir a pensão de filho menor",
+  "area": "Família e sucessões",
+  "frase": "A renda de quem paga caiu ou as despesas mudaram, ou pediram para baixar a pensão da criança.",
+  "autor": "Quem paga a pensão",
+  "reu": "Quem cuida da criança",
+  "tema": "valor-da-pensao"
+ },
+ {
+  "slug": "encerrar-pensao-de-ex-conjuge",
+  "titulo": "Encerrar a pensão de ex-marido ou ex-mulher",
+  "area": "Família e sucessões",
+  "frase": "Parar de pagar pensão depois do divórcio ou da união estável, ou manter a que você recebe.",
+  "autor": "Quem paga a pensão",
+  "reu": "Quem recebe a pensão",
+  "tema": "fim-da-pensao"
+ },
+ {
+  "slug": "encerrar-pensao-de-filho-maior",
+  "titulo": "Encerrar a pensão de filho maior",
+  "area": "Família e sucessões",
+  "frase": "O filho fez 18 anos e quem paga quer parar, ou o filho ainda precisa e quer manter a pensão.",
+  "autor": "Quem paga a pensão",
+  "reu": "Filho ou filha maior de idade",
+  "tema": "fim-da-pensao"
+ },
+ {
   "slug": "pensao-para-filho-menor",
   "titulo": "Pensão para filho menor de 18 anos",
   "area": "Família e sucessões",
   "frase": "Pedir a primeira pensão para criança ou adolescente, ou responder a esse pedido.",
-  "autor": "Criança ou adolescente, por quem cuida",
-  "reu": "Pai ou mãe de quem se pede a pensão",
+  "autor": "Quem cuida da criança",
+  "reu": "De quem se pede a pensão",
   "tema": "valor-da-pensao"
  },
  {

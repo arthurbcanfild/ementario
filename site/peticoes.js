@@ -4,7 +4,7 @@ import { CONFIG } from "./config.js";
 import { esc, dataBr, processoBr, paginaTema, num } from "./formatar.js";
 import { $, recado, copiar } from "./pecas.js";
 import { docxPeca } from "./relatorio.js";
-import { montarPeca, textoDaPeca, lacunas, camposAtivos, camposDasPartes, camposDoJuizo, marcadosDeInicio, contagem, fraseDaContagem, valorDaCausa, emReais, lerValor, PRIORIDADES, lerGastos, idDoGasto, idDoFilho, numFilhos, anosCompletos, MAX_FILHOS } from "./nucleo/peticao.js";
+import { montarPeca, textoDaPeca, lacunas, camposAtivos, camposDasPartes, camposDoJuizo, marcadosDeInicio, contagem, fraseDaContagem, valorDaCausa, emReais, lerValor, PRIORIDADES, lerGastos, idDoGasto, idDoFilho, numFilhos, anosCompletos, MAX_FILHOS, ladoDaCrianca } from "./nucleo/peticao.js";
 import { htmlModelos, abasDoLado } from "./modelos.js";
 import "./guardados.js";
 
@@ -22,8 +22,9 @@ function abrirEstado() {
   est = {
     v: { ...(g.v ?? {}), ...ler(sessionStorage, PESSOAIS) }, marcados: new Set((g.marcados ?? [...marcadosDeInicio(L)]).filter((x) => ids.has(x))), semResposta: new Set(g.semResposta ?? []),
     citar: new Map(Object.entries(g.citar ?? {}).filter(([k]) => ids.has(k))),
-    op: { filhos: 1, juizo: M.juizo, empresa: { ...M.empresa }, gratuidade: false, prioridade: "", advogado: M.juizo !== "jec", conciliacao: true, citacao: "trecho", lista: true, ...(g.op ?? {}), representado: M.representado === "autor" },
+    op: { filhos: 1, juizo: M.juizo, empresa: { ...M.empresa }, gratuidade: false, prioridade: "", advogado: M.juizo !== "jec", conciliacao: true, citacao: "trecho", lista: true, ...(g.op ?? {}), representado: "" },
   };
+  est.op.representado = ladoDaCrianca(M, est.op);
 }
 function guardarEstado() {
   const partes = Object.entries(est.v).filter(([, x]) => x);
@@ -42,19 +43,19 @@ function campo(c) {
   const v = est.v[c.id] ?? "", comum = `name="${c.id}" ${c.ex ? `placeholder="Ex.: ${esc(c.ex)}"` : ""}`;
   const entrada = c.tipo === "longo" ? `<textarea ${comum} rows="2" maxlength="3000">${esc(v)}</textarea>` : c.tipo === "data" ? `<input type="date" name="${c.id}" value="${esc(v)}">`
     : c.tipo === "valor" ? `<input type="text" name="${c.id}" data-valor inputmode="decimal" placeholder="0,00" value="${esc(v)}">` : `<input type="text" ${comum} maxlength="400" ${c.teclado ? `inputmode="${c.teclado}"` : ""} value="${esc(v)}">`;
-  return `<label class="campo-${c.tipo}"><span>${esc(c.nome)}${c.tipo === "valor" ? " (R$)" : ""}</span>${entrada}${c.ajuda ? `<small>${esc(c.ajuda)}</small>` : ""}</label>`;
+  return `<label class="campo-${c.tipo}"><span>${esc(c.nome)}${c.tipo === "valor" ? " (R$)" : ""}</span>${entrada}${c.ajuda ? `<small>${esc(c.ajuda)}</small>` : ""}</label>${c.link ? `<a class="fazer-conta" href="${esc(c.link[0])}">${esc(c.link[1])}</a>` : ""}`;
 }
 const VALOR_CAUSA = { id: "valor_causa", nome: "Valor da causa", tipo: "valor", ajuda: "Em branco, o site soma os valores pedidos." };
 function desenharFatos() { $("camposFatos").innerHTML = camposAtivos(M[lado], est.marcados, est.semResposta).map(campo).join(""); }
 function desenharPartes() {
   const { op } = est, familia = op.juizo === "familia", vara = op.juizo === "vara" || familia; if (vara) op.advogado = true;
   const caixa = (n, texto, on, mais = "") => `<label class="confere"><input type="checkbox" data-op="${n}" ${on ? "checked" : ""} ${mais}><span>${texto}</span></label>`, partes = camposDasPartes(op, lado);
-  const criancas = () => { const n = numFilhos(op), por = 3, l = partes.autor; return Array.from({ length: n }, (_, i) => `<fieldset class="parte"><legend>${n > 1 ? `${i + 1}ª criança ou adolescente` : "Criança ou adolescente"}</legend>${l.slice(i * por, (i + 1) * por).map(campo).join("")}${i && i === n - 1 ? '<button type="button" class="botao texto" data-filhos="-1">Tirar este nome</button>' : ""}</fieldset>`).join("") + (n < MAX_FILHOS ? '<button type="button" class="botao leve mais-filho" data-filhos="1">+ Irmão ou irmã no mesmo pedido</button>' : "") + `<fieldset class="parte"><legend>Quem cuida e assina pela criança</legend>${l.slice(n * por).map(campo).join("")}</fieldset>`; };
-  const parte = (l) => l === "autor" && lado === "autor" && op.representado ? criancas() : familia ? `<fieldset class="parte"><legend>${l === "reu" ? (lado === "autor" ? "De quem se pede a pensão" : "Você, que vai responder") : "Criança ou adolescente que pede"}</legend>${partes[l].map(campo).join("")}</fieldset>` : (partes[l].length > 1 ? `<fieldset class="parte"><legend>${l === "autor" ? "Parte autora" : "Parte ré"}</legend><div class="ordem" role="group" aria-label="Pessoa ou empresa"><button type="button" data-empresa="${l}" data-valor="" aria-pressed="${!op.empresa[l]}">Pessoa</button><button type="button" data-empresa="${l}" data-valor="1" aria-pressed="${!!op.empresa[l]}">Empresa</button></div>${partes[l].map(campo).join("")}</fieldset>` : `<fieldset class="parte"><legend>${l === "autor" ? "Parte autora" : "Parte ré"}</legend>${partes[l].map(campo).join("")}</fieldset>`);
-  $("camposPartes").innerHTML = `${familia ? "" : `<div class="ordem" role="group" aria-label="Onde o processo corre"><button type="button" data-juizo="jec" aria-pressed="${!vara}">Juizado Especial</button><button type="button" data-juizo="vara" aria-pressed="${vara}">Vara cível</button></div>`}
+  const criancas = (lc) => { const n = numFilhos(op), por = 3, l = partes[lc]; return Array.from({ length: n }, (_, i) => `<fieldset class="parte"><legend>${n > 1 ? `${i + 1}ª criança ou adolescente` : "Criança ou adolescente"}</legend>${l.slice(i * por, (i + 1) * por).map(campo).join("")}${i && i === n - 1 ? '<button type="button" class="botao texto" data-filhos="-1">Tirar este nome</button>' : ""}</fieldset>`).join("") + (n < MAX_FILHOS ? '<button type="button" class="botao leve mais-filho" data-filhos="1">+ Irmão ou irmã no mesmo pedido</button>' : "") + `<fieldset class="parte"><legend>${lc === lado ? "Quem cuida e assina pela criança" : "Quem cuida da criança"}</legend>${l.slice(n * por).map(campo).join("")}</fieldset>`; };
+  const parte = (l) => op.representado === l && partes[l].length > 1 ? criancas(l) : familia ? `<fieldset class="parte"><legend>${esc(M.partes[l])}${l === lado ? ": você" : ""}</legend>${partes[l].map(campo).join("")}</fieldset>` : (partes[l].length > 1 ? `<fieldset class="parte"><legend>${l === "autor" ? "Parte autora" : "Parte ré"}</legend><div class="ordem" role="group" aria-label="Pessoa ou empresa"><button type="button" data-empresa="${l}" data-valor="" aria-pressed="${!op.empresa[l]}">Pessoa</button><button type="button" data-empresa="${l}" data-valor="1" aria-pressed="${!!op.empresa[l]}">Empresa</button></div>${partes[l].map(campo).join("")}</fieldset>` : `<fieldset class="parte"><legend>${l === "autor" ? "Parte autora" : "Parte ré"}</legend>${partes[l].map(campo).join("")}</fieldset>`);
+  $("camposPartes").innerHTML = `${M.tambemMaior && lado === M.representado ? `<p class="rotulo-grupo" id="idadeDe">Quem recebe a pensão tem</p><div class="ordem" role="group" aria-labelledby="idadeDe"><button type="button" data-maior="" aria-pressed="${!op.maior}">Menos de 18 anos</button><button type="button" data-maior="1" aria-pressed="${!!op.maior}">18 anos ou mais</button></div>` : ""}${familia ? "" : `<div class="ordem" role="group" aria-label="Onde o processo corre"><button type="button" data-juizo="jec" aria-pressed="${!vara}">Juizado Especial</button><button type="button" data-juizo="vara" aria-pressed="${vara}">Vara cível</button></div>`}
     ${M.avisoJuizo && !vara ? `<p class="nota">${esc(M.avisoJuizo)}</p>` : ""}
     ${vara ? `<div class="ordem" role="group" aria-label="Quem assina a petição"><button type="button" data-assina="" aria-pressed="${!op.defensoria}">Advogado(a)</button><button type="button" data-assina="1" aria-pressed="${!!op.defensoria}">Defensoria Pública</button></div><p class="nota">Na ${familia ? "vara da família" : "vara cível"}, a petição precisa da assinatura de um dos dois.</p>` : caixa("advogado", "Tenho advogado(a)", op.advogado)}
-    <div class="campos inteira">${camposDoJuizo(op, lado).map(campo).join("")}${lado === "autor" ? campo(familia ? { ...VALOR_CAUSA, ajuda: "Em branco, o site calcula 12 meses do valor pedido." } : VALOR_CAUSA) : ""}</div>
+    <div class="campos inteira">${camposDoJuizo(op, lado, M[lado]).map(campo).join("")}${lado === "autor" ? campo(familia ? { ...VALOR_CAUSA, ajuda: M.ajudaCausa ?? "Em branco, o site calcula 12 meses do valor pedido." } : VALOR_CAUSA) : ""}</div>
     ${caixa("gratuidade", "Pedir justiça gratuita", op.gratuidade)}
     ${lado === "autor" && vara && !familia ? caixa("conciliacao", "Tenho interesse em audiência de conciliação", op.conciliacao) : ""}
     <div class="campos inteira"><label><span>Prioridade na tramitação</span><select data-op="prioridade"><option value="">Não pedir</option>${Object.entries(PRIORIDADES).map(([k, [n]]) => `<option value="${k}" ${op.prioridade === k ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
@@ -96,7 +97,8 @@ function desenharFicha() {
 
 // ---------- quatro passos, um de cada vez; o passo fica no endereço, para o "voltar" do celular funcionar
 const PASSOS = ["argumentos", "fatos", "partes", "peticao"], passoAtual = () => (PASSOS.includes(location.hash.slice(1)) ? location.hash.slice(1) : PASSOS[0]);
-const irPara = { argumentos: () => "Ir para os fatos", fatos: () => "Ir para as partes", partes: () => (lado === "autor" ? "Ver a petição" : "Ver a contestação") };
+const nomeDaPeca = () => (lado === "autor" ? "petição" : M.reu.peca ?? "contestação");
+const irPara = { argumentos: () => "Ir para os fatos", fatos: () => "Ir para as partes", partes: () => `Ver a ${nomeDaPeca()}` };
 function seguinte(p) { return `<button type="button" class="botao cheio seguinte" data-ir-para="${PASSOS[PASSOS.indexOf(p) + 1]}">${irPara[p]()}</button>`; }
 function mostrarPasso(rolar = false) {
   const p = passoAtual(); document.body.dataset.passo = p;
@@ -164,7 +166,7 @@ const comPontos = (n) => (n.length === 11 ? n.replace(/(\d{3})(\d{3})(\d{3})(\d\
 ficha.addEventListener("focusout", (e) => {
   const c = e.target; if (!c.name || !c.value) return;
   const n = "valor" in c.dataset ? lerValor(c.value) : null, novo = n !== null ? emReais(n).replace("R$ ", "") : /_doc$/.test(c.name) ? comPontos(c.value.replace(/\D/g, "")) : "";
-  if (/_nasc$/.test(c.name)) { const adulto = anosCompletos(c.value, new Date()) >= 18, l = c.closest("label"); l.querySelector(".fora")?.remove(); if (adulto) l.insertAdjacentHTML("beforeend", '<small class="fora" role="alert">Já fez 18 anos. Este modelo é só para menor de idade.</small>'); }
+  if (/_nasc$/.test(c.name)) { const adulto = anosCompletos(c.value, new Date()) >= 18, l = c.closest("label"); l.querySelector(".fora")?.remove(); if (adulto) l.insertAdjacentHTML("beforeend", `<small class="fora" role="alert">Já fez 18 anos. ${M.tambemMaior ? "Escolha “18 anos ou mais”, no começo desta tela." : "Este modelo é só para menor de idade."}</small>`); }
   if (novo && novo !== c.value) { c.value = est.v[c.name] = novo; mudou(); }
 });
 ficha.addEventListener("toggle", (e) => { const d = e.target.closest(".argumento > details"); if (d?.open && e.target === d) { const cx = d.querySelector(".detalhe"); if (!cx.innerHTML) cx.innerHTML = detalhe(M[lado].argumentos.find((x) => x.id === d.closest(".argumento").dataset.arg)); } }, true);
@@ -173,9 +175,10 @@ ficha.addEventListener("click", (e) => {
   if (b.dataset.juizo) { est.op.juizo = b.dataset.juizo; if (b.dataset.juizo === "jec") est.op.advogado = false; desenharPartes(); ficha.querySelector(`[data-juizo="${b.dataset.juizo}"]`).focus(); return mudou(true); }
   if ("assina" in b.dataset) { est.op.defensoria = !!b.dataset.assina; if (est.op.defensoria) est.op.gratuidade = true; desenharPartes(); ficha.querySelector(`[data-assina="${b.dataset.assina}"]`).focus(); return mudou(true); }
   if (b.dataset.filhos) {
-    const n = numFilhos(est.op), novo = n + Number(b.dataset.filhos); if (novo < n) for (const k of ["nome", "nasc", "doc"]) est.v[`${idDoFilho(n - 1)}_${k}`] = "";
-    est.op.filhos = novo; desenharPartes(); const c = ficha.elements[`${idDoFilho(novo - 1)}_nome`]; c.scrollIntoView({ block: "center" }); c.focus({ preventScroll: true }); return mudou(true);
+    const n = numFilhos(est.op), novo = n + Number(b.dataset.filhos); if (novo < n) for (const k of ["nome", "nasc", "doc"]) est.v[`${idDoFilho(n - 1, est.op.representado)}_${k}`] = "";
+    est.op.filhos = novo; desenharPartes(); const c = ficha.elements[`${idDoFilho(novo - 1, est.op.representado)}_nome`]; c.scrollIntoView({ block: "center" }); c.focus({ preventScroll: true }); return mudou(true);
   }
+  if ("maior" in b.dataset) { est.op.maior = !!b.dataset.maior; est.op.representado = ladoDaCrianca(M, est.op); desenharPartes(); ficha.querySelector(`[data-maior="${b.dataset.maior}"]`).focus(); return mudou(true); }
   if (b.dataset.empresa) { est.op.empresa[b.dataset.empresa] = !!b.dataset.valor; desenharPartes(); ficha.querySelector(`[data-empresa="${b.dataset.empresa}"][data-valor="${b.dataset.valor}"]`).focus(); return mudou(true); }
   if (b.id === "apagar") {
     if (!confirm("Apagar tudo o que você escreveu nesta petição?")) return;
@@ -196,13 +199,13 @@ ficha.addEventListener("focusin", (e) => { if (!e.target.name) return; if (!larg
 $("copiar").onclick = () => copiar(textoDaPeca(blocos), "Texto copiado.");
 $("imprimir").onclick = () => print();
 $("baixar").onclick = () => {
-  const u = URL.createObjectURL(new Blob([docxPeca(blocos)], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" })), a = Object.assign(document.createElement("a"), { href: u, download: `${lado === "autor" ? "peticao" : "contestacao"}-${slug}.docx` });
+  const u = URL.createObjectURL(new Blob([docxPeca(blocos)], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" })), a = Object.assign(document.createElement("a"), { href: u, download: `${nomeDaPeca().normalize("NFD").replace(/[\u0300-\u036f]/g, "")}-${slug}.docx` });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); recado("Baixado. O que falta está marcado em amarelo.");
 };
 
 function abrirLado() {
   $("lados").innerHTML = abasDoLado(lado, (k) => M[k].quem);
-  $("tituloPeca").textContent = lado === "autor" ? "Sua petição" : "Sua contestação";
+  $("tituloPeca").textContent = `Sua ${nomeDaPeca()}`;
   abrirEstado(); desenharFicha(); desenharPeca();
 }
 const guardarLado = () => { url.searchParams.set("lado", lado); url.hash = location.hash; history.replaceState(null, "", url); $("voltar").href = `peticoes.html?lado=${lado}`; };
