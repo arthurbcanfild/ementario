@@ -120,6 +120,10 @@ test("comparação entre tribunais: soma certo e só compara quem recorreu com c
   assert.ok(h.indexOf("STJ e TJSC lado a lado") === 0 && h.includes("Diferem em um ponto") && h.includes("60% dos recursos") && h.includes("Defesa40%de 100") && h.includes("Defesa10%de 100"));
   assert.ok(!/feitos? por IA/.test(h)); assert.ok(!h.includes("Ministério Público"));
 });
+test("comparação na Justiça Eleitoral: TSE primeiro, com o nome TRE-SC e o aviso de que o TSE não reexamina provas", () => {
+  const h = semHtml(quadroTribunais({ ...CUBO, dim: { ...CUBO.dim, tribunal: ["TRESC", "TSE"] }, texto: { tribunais: { TSE: "Diz isto.", TRESC: "Diz aquilo.", relacao: "igual", comparacao: "Seguem a mesma regra." } } }, String));
+  assert.equal(h.indexOf("TSE e TRE-SC lado a lado"), 0); assert.ok(!h.includes("TRESC") && h.includes("o TSE recebe casos do país inteiro") && !h.includes("STJ"));
+});
 test("comparação entre tribunais: não aparece com um tribunal só e avisa quando a base é pequena", () => {
   assert.equal(quadroTribunais({ dim: { ...CUBO.dim, tribunal: ["STJ"] }, cubo: [[0, 0, 0, 0, 0, 0, 50]] }, String), "");
   const p = semHtml(quadroTribunais({ dim: CUBO.dim, cubo: [[0, 0, 0, 0, 0, 0, 4], [1, 0, 0, 0, 0, 0, 500]] }, String));

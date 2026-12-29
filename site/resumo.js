@@ -24,7 +24,7 @@ export function resumoDoTema(T) {
     ${T.mudou.length ? `<p class="aviso"><b>Novidade depois deste resumo:</b> ${esc(T.mudou.join("; "))}. O texto abaixo ainda não considera isso.</p>` : ""}
     ${T.leis?.length ? `<div class="aviso atencao">${T.leis.map((l, i) => `<p>${l.desde === T.leis[i - 1]?.desde ? "" : `<b>A ${/^Lei/.test(l.nome) ? "lei" : "regra"} mudou em ${dataBr(l.desde)}.</b> `}${escRS(l.texto)} <a href="${esc(l.link)}" target="_blank" rel="noopener">${/STF/.test(l.nome) ? "Ler a notícia do STF" : `Ler ${/^Decreto/.test(l.nome) ? "o" : "a"} ${esc(l.nome)}`}</a></p>`).join("")}</div>` : ""}
     <h3 class="principal">${esc(T.pergunta)}</h3><p class="frase">${escRS(R.frase)}</p>${R.conclusivo ? "" : `<p>Os acórdãos lidos não permitem uma conclusão única.</p>`}
-    <p class="leitura">Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map(esc).join(", do ").replace(/, (do [^,]+)$/, " e $1")}` : ""} em ${dataBr(R.feito)}. Abra uma citação para conferir a ementa e a fonte oficial.</p>
+    <p class="leitura">Leitura de ${num(R.lidos)} acórdãos${R.de?.length ? ` do ${R.de.map((s) => esc(siglaBr(s))).join(", do ").replace(/, (do [^,]+)$/, " e $1")}` : ""} em ${dataBr(R.feito)}. Abra uma citação para conferir a ementa e a fonte oficial.</p>
     ${R.pontos.length > 1 ? `<button class="botao texto" type="button" id="abrirPontos">Abrir todos os tópicos</button>` : ""}
     ${R.pontos.map((p) => `<details class="ponto"><summary><h3>${escRS(p.titulo)}</h3></summary><p>${comCitas(p.texto)}</p></details>`).join("")}`;
 }

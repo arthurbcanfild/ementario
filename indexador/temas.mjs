@@ -114,6 +114,8 @@ export async function acharTema(b, tema, notas) {
 }
 
 const BARRADO = /896, ?§ ?1[.ºo°]*-?a|sumulas? (?:n[.º°o]* ?)?(?:126|422|297|296|337|23)\b|transcricao (?:do|integral|insuficiente|de trecho)|desfundamentad|prequestionament/;
+// No TSE, metade dos recursos cai numa súmula sobre reexame de provas ou falta de impugnação: a ementa quase não fala do assunto.
+const BARRADO_TSE = /^(?=.*(?:reexame|ausencia de impugnacao|(?:nao|falta de) impugna|nao infirmad|dialeticidade|intempestiv|prequestionament|reiteracao de argumentos|omissao\W+(?:inexist|nao)|sumulas?[^.]{0,30}\b2[4678]\b))/;
 // 40 a 100 acórdãos para ler: os mais relevantes, reforço dos que aceitaram e os mais novos
 export function escolherLeitura(docs, n = 60) {
   const unicos = docs.filter((d) => !d.repetido), sel = new Map(), por = (l, k) => { for (const d of l) { if (sel.size >= k) break; sel.set(d.uid, d); } };
@@ -127,11 +129,13 @@ export function escolherLeitura(docs, n = 60) {
     return [...sel.values()];
   }
   // os mais relevantes de cada tribunal, um de cada por vez: o que um tribunal julga não representa o outro
+  const barrado = (d) => ["TSE", "TRESC"].includes(d.tribunal) && BARRADO_TSE.test(limpo(d.ementa.slice(0, 500)));
+  unicos.sort((a, b) => barrado(a) - barrado(b));
   const filas = Object.values(Object.groupBy(unicos, (d) => d.tribunal)), vez = [];
   for (let i = 0; i < n; i++) for (const f of filas) if (f[i]) vez.push(f[i]);
   por(vez, Math.round(n * 0.65));
   por(unicos.filter((d) => ["aceitou", "em_parte"].includes(d.resultado)), Math.round(n * 0.87));
-  por([...unicos].sort((a, b) => (a.julgado < b.julgado ? 1 : -1)), n);
+  por([...unicos].sort((a, b) => barrado(a) - barrado(b) || (a.julgado < b.julgado ? 1 : -1)), n);
   por(unicos, n);
   return [...sel.values()];
 }
@@ -182,7 +186,7 @@ export function vigiados(tema, prec) {
   return r;
 }
 // agravo interno e embargos de declaração são negados quase sempre; uma base que traz mais deles baixa a média
-const INTERNO = /^(?:(?:AgRg|AgInt|EDcl)\b|(?:Ag|ED|EDCiv)-)/, NO_TITULO = /embargos (?:de declara|declarat)|agravos? (?:interno|regimental)/;
+const INTERNO = /^(?:(?:AgRg|AgInt|EDcl)\b|(?:Ag|AgR|ED|EDCiv)-)/, NO_TITULO = /embargos (?:de declara|declarat)|agravos? (?:interno|regimental)/;
 const interno = (d) => INTERNO.test(d.processo ?? "") || NO_TITULO.test(limpo((d.ementa ?? "").slice(0, 160)));
 export function retrato(docs, tema, prec, partes = []) {
   const tribunais = {}, internos = {}, soma = (t, r, n, onde = tribunais) => { const x = (onde[t] ??= { total: 0, placar: {} }); x.total += n; x.placar[r] = (x.placar[r] ?? 0) + n; };

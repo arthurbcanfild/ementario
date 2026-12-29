@@ -28,6 +28,15 @@ _PEQUENAS = _LIGACAO | {"em", "no", "na", "com", "contra", "ou", "por"}
 
 
 # ----------------------------------------------------------------- texto
+VERSAO = 2  # aumentar quando refazer() mudar: é o que faz a base já pronta ser revista
+# O portal apaga a palavra "EMENTA" até de dentro de outra: "LEI COMPLR", "SUPLÇÃO". Só há um jeito de completar cada uma.
+_SEM_MIOLO = re.compile(r"\b(COMPL|SUPL|IMPL)(R|RES|ÇÃO|ÇÕES|D[AO]S?|NDO)\b")
+
+
+def com_miolo(t):
+    return _SEM_MIOLO.sub(r"\1EMENTA\2", t)
+
+
 def arrumar(t):
     """O portal troca o travessão e o hífen: "vice¿prefeito", "negou–se", "Res.–TSE". E cola uma frase na outra: "PROVIDO.1. O agravo"."""
     t = re.sub(r"(?i)\b(sant|d)¿(?=[A-ZÀ-Ý])", r"\1'", regras.juntar(t))  # "Sant'Ana"
@@ -276,6 +285,7 @@ def classificar(ementa, decisao, orgao="", classe=""):
 
 def refazer(ementa, decisao):
     """Regras novas sobre a base já tratada: a lista de partes não é guardada, então aqui só valem as regras gerais. O que sobrou antes de "/SC" é cidade."""
+    ementa = com_miolo(ementa)
     t, volta = guardar(ementa, None)
     e = volta(regras_tj.esconder(t))
     if decisao:
@@ -288,7 +298,7 @@ def refazer(ementa, decisao):
 def converter(r, relatores, todas={}, **conhecidos):
     """Devolve (registro, motivo): sem registro, o motivo diz por que ficou de fora."""
     tribunal = SIGLA[r["siglaTribunalJE"]]
-    ementa, d = sem_cabecalho(arrumar(r["textoEmenta"])), r["dataDecisao"]
+    ementa, d = sem_cabecalho(com_miolo(arrumar(r["textoEmenta"]))), r["dataDecisao"]
     if len(ementa) < 30:
         return None, "sem ementa"
     if r["descricaoTipoDecisao"] != "Acórdão" or not re.fullmatch(r"\d\d/\d\d/20\d\d", d):

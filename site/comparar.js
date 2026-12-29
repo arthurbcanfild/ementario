@@ -29,7 +29,7 @@ const DESENHO = { igual: [0, 0], parte: [0, 5], diferente: [0, 11] };
 const desenho = (r) => (DESENHO[r] ? `<svg viewBox="0 0 34 16" width="34" height="16" aria-hidden="true"><rect x="0" y="0" width="22" height="6.500" fill="var(--r-aceitou)"/><rect x="${DESENHO[r][1]}" y="9" width="22" height="6.500" fill="var(--r-nc)"/></svg>` : "");
 
 // STJ, o estado de base e os demais em ordem alfabética
-const POSICAO = { STJ: 0, [CONFIG.estado]: 1 };
+const POSICAO = { STJ: 0, TSE: 0, [CONFIG.estado]: 1, TRESC: 1 };
 export const emOrdem = (siglas) => [...siglas].sort((a, b) => (POSICAO[a] ?? 2) - (POSICAO[b] ?? 2) || (a < b ? -1 : 1));
 // Sem escolha da pessoa, o STJ e o estado de base. Com um estado escolhido (`meu`), ele entra no lugar do de base, se o tema tiver.
 export const padraoDe = (siglas, meu = "") => emOrdem(meu && siglas.includes(meu) ? siglas.filter((s) => s === meu || !s.startsWith("TJ")) : siglas.filter((s) => !outroEstado(s)));
@@ -80,5 +80,5 @@ export function quadroTribunais(T, comCitas, escolhidos = padraoDe(T.dim.tribuna
   return `<h2>${varios ? "O que cada tribunal decide" : `${siglas.map(siglaBr).join(" e ")} lado a lado`}</h2>
     ${marcar}${veredito()}
     ${varios ? `<div class="tribunais-linhas">${siglas.map(linha).join("")}</div>` : `<div class="tribunais-lado">${siglas.map((s) => folha(s, quem)).join("")}</div>`}${dosOutros()}
-    <p class="nota">O percentual mostra o que aconteceu com os recursos, não qual tribunal é mais favorável${siglas.includes("STJ") ? ": o STJ recebe casos do país inteiro e, em regra, não reexamina provas" : ""}.${quem.length || varios ? " Por quem recorreu, valem só os casos em que a ementa deixa claro." : ""}</p>`;
+    <p class="nota">O percentual mostra o que aconteceu com os recursos, não qual tribunal é mais favorável${siglas.includes("STJ") ? ": o STJ recebe casos do país inteiro e, em regra, não reexamina provas" : siglas.includes("TSE") ? ": o TSE recebe casos do país inteiro e, em regra, não reexamina provas" : ""}.${quem.length || varios ? " Por quem recorreu, valem só os casos em que a ementa deixa claro." : ""}</p>`;
 }

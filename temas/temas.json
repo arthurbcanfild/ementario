@@ -19047,5 +19047,1406 @@
    ]
   },
   "vigiar": "medida de seguranca|insanidade mental|inimputabilidade|semi-?imputab"
+ },
+ {
+  "slug": "contas-de-campanha",
+  "titulo": "Contas de campanha: o que leva à desaprovação",
+  "area": "Eleitoral",
+  "pergunta": "O que faz a Justiça Eleitoral desaprovar as contas de um candidato?",
+  "apelidos": "prestação de contas de candidato, contas eleitorais, aprovação com ressalvas, desaprovação, FEFC, fundo eleitoral, SPCE",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "prestação de contas candidato campanha",
+  "filtros": {},
+  "noTitulo": "^(?=.*(?:prestac(?:ao|oes) de contas|contas (?:de campanha|eleitorais)))(?!.*(?:diretorio|orgao (?:partidario|municipal|estadual|nacional|provisorio)|comissao provisoria|exercicio financeiro|contas anua|contas partidarias|partidos? politicos?|direcao (?:nacional|estadual|municipal)))",
+  "foraDoTitulo": "nao prestadas|nao prestacao|regularizacao|quitacao eleitoral",
+  "lados": {
+   "favor": "Aprovaram as contas, com ou sem ressalvas",
+   "contra": "Desaprovaram as contas"
+  },
+  "partes": {
+   "autor": "candidat[oa]s?|prestador(?:a|es)?(?: de contas)?|prestadora?|partido|diretorio|agremiacao",
+   "reu": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)"
+  },
+  "nomes": {
+   "autor": "Quem prestou as contas",
+   "reu": "Ministério Público ou adversário"
+  },
+  "recortes": [
+   {
+    "nome": "Dinheiro de origem não identificada",
+    "regra": "origem nao identificada|\\broni\\b|origem dos recursos"
+   },
+   {
+    "nome": "Fundo eleitoral mal comprovado",
+    "regra": "\\bfefc\\b|fundo especial de financiamento|recursos publicos"
+   },
+   {
+    "nome": "Nota fiscal ou gasto que não foi declarado",
+    "regra": "omissao de (?:despesa|gasto|receita)|notas? fisca(?:l|is)[^.;]{0,80}(?:omiss|nao (?:declarad|informad|registrad|cancelad))|gastos? nao (?:declarad|informad|registrad)|circularizacao"
+   },
+   {
+    "nome": "Falha pequena: até 10% ou valor baixo",
+    "regra": "proporcionalidade|razoabilidade|\\b10 ?%|dez por cento|valor (?:modico|infimo|irrisorio|diminuto)|baixo valor"
+   },
+   {
+    "nome": "Conta bancária e extratos",
+    "regra": "contas? bancaria|extratos? bancario"
+   },
+   {
+    "nome": "Doação proibida ou em dinheiro",
+    "regra": "fonte vedada|deposito em especie|depositos? (?:em dinheiro|identificad)|transferencia eletronica|pessoa juridica|permissionari"
+   },
+   {
+    "nome": "Dinheiro do próprio candidato e limite de gastos",
+    "regra": "autofinanciamento|recursos proprios|limite de gastos"
+   },
+   {
+    "nome": "Combustível e aluguel de carro",
+    "regra": "combustive|locacao de veiculo|aluguel de veiculo"
+   },
+   {
+    "nome": "Contratação de pessoal e militância",
+    "regra": "militancia|cabos? eleitora|contratacao de pessoal|servicos? prestados? por terceiros|pessoal"
+   },
+   {
+    "nome": "Documento entregue fora do prazo",
+    "regra": "preclus|juntada (?:tardia|extemporanea|de documentos)|documentos? (?:novos?|extemporane)|apos o parecer"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tambem": [
+   "prestação de contas eleições aprovação com ressalvas",
+   "prestação de contas eleições desaprovação",
+   "contas de campanha recursos origem não identificada",
+   "contas de campanha candidato FEFC"
+  ]
+ },
+ {
+  "slug": "propaganda-antecipada",
+  "titulo": "Propaganda antes da hora",
+  "area": "Eleitoral",
+  "pergunta": "O que já é propaganda eleitoral proibida antes do começo da campanha?",
+  "apelidos": "propaganda antecipada, extemporânea, pré-campanha, pré-candidato, pedido explícito de voto, palavras mágicas, art. 36-A",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "propaganda eleitoral antecipada",
+  "filtros": {},
+  "noTitulo": "(?:propaganda|publicidade)[^.]{0,60}(?:antecipad|extemporane)|pre-?campanha|pre-?candidat",
+  "lados": {
+   "favor": "Reconheceram a propaganda irregular",
+   "contra": "Não viram irregularidade"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|representante|investigante|impugnante",
+   "reu": "candidat[oa]s?|investigad[oa]s?|representad[oa]s?|recorrid[oa]s? candidat[oa]s?|prefeit[oa]s?|vereador(?:es|as?)?"
+  },
+  "nomes": {
+   "autor": "Quem acusou",
+   "reu": "Quem foi acusado"
+  },
+  "recortes": [
+   {
+    "nome": "Pedido de voto e “palavras mágicas”",
+    "regra": "pedido (?:explicito|expresso|direto) (?:de|do) voto|palavras magicas|expressoes semanticamente|semantic"
+   },
+   {
+    "nome": "Outdoor, faixa ou painel",
+    "regra": "outdoor|\\bfaixas?\\b|paine(?:l|is)|banner|adesiv|\\bplacas?\\b"
+   },
+   {
+    "nome": "Redes sociais e internet",
+    "regra": "redes? socia|internet|instagram|facebook|whatsapp|youtube|tiktok|videos?\\b"
+   },
+   {
+    "nome": "Impulsionamento pago",
+    "regra": "impulsiona"
+   },
+   {
+    "nome": "Evento, carreata ou show",
+    "regra": "evento|carreata|comicio|showmicio|passeata|convencao|festa"
+   },
+   {
+    "nome": "Ataque a adversário (propaganda negativa)",
+    "regra": "negativ"
+   },
+   {
+    "nome": "Uso de meio proibido na campanha",
+    "regra": "meio (?:proscrito|vedado|proibido)|forma (?:proscrita|vedada|proibida)|meios? proscrito"
+   },
+   {
+    "nome": "Quem se beneficia também responde",
+    "regra": "previo conhecimento|beneficiari[oa]"
+   },
+   {
+    "nome": "Valor da multa",
+    "regra": "multa[^.;]{0,80}(?:minimo|valor|patamar|r\\$)|dosimetria"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tambem": [
+   "propaganda extemporânea",
+   "propaganda antecipada pedido explícito de voto",
+   "pré-campanha propaganda",
+   "pré-candidato propaganda"
+  ]
+ },
+ {
+  "slug": "noticia-falsa-na-campanha",
+  "titulo": "Notícia falsa na campanha",
+  "area": "Eleitoral",
+  "pergunta": "Quando a Justiça Eleitoral manda tirar do ar ou pune uma informação falsa?",
+  "apelidos": "fake news, desinformação, fato sabidamente inverídico, descontextualização, art. 9º-A, art. 9º-C, art. 57-D",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "fato sabidamente inverídico propaganda eleitoral",
+  "filtros": {},
+  "noTitulo": "inveridic|desinforma|noticias? falsas?|fake ?news|descontextualiz|informac(?:ao|oes) falsas?|fatos? falsos?",
+  "lados": {
+   "favor": "Mandaram retirar ou puniram",
+   "contra": "Deixaram no ar ou não puniram"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|representante|investigante|impugnante",
+   "reu": "candidat[oa]s?|investigad[oa]s?|representad[oa]s?|recorrid[oa]s? candidat[oa]s?|prefeit[oa]s?|vereador(?:es|as?)?"
+  },
+  "nomes": {
+   "autor": "Quem acusou",
+   "reu": "Quem foi acusado"
+  },
+  "recortes": [
+   {
+    "nome": "Crítica permitida ou mentira",
+    "regra": "critica|liberdade de expressao|debate (?:politico|publico|democratico)"
+   },
+   {
+    "nome": "Fala tirada de contexto",
+    "regra": "descontextualiz|fora de contexto|tirad[oa] de contexto|recorte"
+   },
+   {
+    "nome": "Urna eletrônica e sistema de votação",
+    "regra": "urnas?\\b|sistema (?:eletronico|eleitoral|de votacao)"
+   },
+   {
+    "nome": "Multa do art. 57-D",
+    "regra": "57-d|anonimato"
+   },
+   {
+    "nome": "Retirada do conteúdo",
+    "regra": "remocao|retirada|suspensao da (?:propaganda|veiculacao|divulgacao)|exclusao"
+   },
+   {
+    "nome": "Propaganda de rádio e TV",
+    "regra": "televis|radio|horario (?:eleitoral )?gratuito|insercao|insercoes"
+   },
+   {
+    "nome": "Redes sociais e mensageiros",
+    "regra": "redes? socia|internet|instagram|facebook|whatsapp|twitter|youtube|tiktok|telegram"
+   },
+   {
+    "nome": "Depois da eleição",
+    "regra": "perda (?:superveniente )?(?:do|de) (?:objeto|interesse)|encerra(?:mento|do) (?:do|o) (?:pleito|processo eleitoral|periodo)|prejudicad"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tambem": [
+   "desinformação propaganda eleitoral",
+   "divulgação de notícia falsa eleições",
+   "descontextualização propaganda eleitoral",
+   "fake news eleições"
+  ]
+ },
+ {
+  "slug": "conduta-vedada",
+  "titulo": "Conduta vedada a agente público",
+  "area": "Eleitoral",
+  "pergunta": "O que um prefeito, governador ou servidor não pode fazer em ano de eleição?",
+  "apelidos": "conduta vedada, art. 73, publicidade institucional, período vedado, uso da máquina pública, distribuição de bens, nomeação de servidor",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "conduta vedada agente público",
+  "filtros": {},
+  "noTitulo": "condutas? vedadas?",
+  "lados": {
+   "favor": "Reconheceram a conduta vedada",
+   "contra": "Não reconheceram"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|representante|investigante|impugnante",
+   "reu": "candidat[oa]s?|investigad[oa]s?|representad[oa]s?|recorrid[oa]s? candidat[oa]s?|prefeit[oa]s?|vereador(?:es|as?)?"
+  },
+  "nomes": {
+   "autor": "Quem acusou",
+   "reu": "Quem foi acusado"
+  },
+  "recortes": [
+   {
+    "nome": "Publicidade do governo no período proibido",
+    "regra": "publicidade institucional"
+   },
+   {
+    "nome": "Distribuição de bens e benefícios",
+    "regra": "distribuicao (?:gratuita )?de|programas? socia|beneficios? (?:socia|gratuit|fisca)|§ ?10"
+   },
+   {
+    "nome": "Contratar, demitir ou transferir servidor",
+    "regra": "contratac(?:ao|oes)|nomeac(?:ao|oes)|exonerac|demiss|remocao de servidor|temporari"
+   },
+   {
+    "nome": "Uso de prédio, carro ou servidor público",
+    "regra": "uso de (?:bens?|servidor|imovel|veiculo)|cessao de servidor|bem publico|predio publico|bens publicos|servidor(?:es)? public"
+   },
+   {
+    "nome": "Presença em inauguração",
+    "regra": "inauguracao|obra publica|obras publicas"
+   },
+   {
+    "nome": "Redes sociais do órgão ou do político",
+    "regra": "redes? socia|instagram|facebook|perfil|site oficial|sitio"
+   },
+   {
+    "nome": "Só multa ou também cassação",
+    "regra": "cassacao|proporcionalidade|gravidade"
+   },
+   {
+    "nome": "Reajuste de salário e gastos com publicidade",
+    "regra": "revisao geral|remuneracao|gastos com publicidade|despesas? com publicidade"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tambem": [
+   "condutas vedadas publicidade institucional",
+   "conduta vedada art. 73 Lei 9.504",
+   "conduta vedada distribuição gratuita de bens",
+   "conduta vedada contratação de servidores"
+  ]
+ },
+ {
+  "slug": "abuso-de-poder-economico",
+  "titulo": "Abuso de poder econômico",
+  "area": "Eleitoral",
+  "pergunta": "Quando o dinheiro na campanha leva à cassação e à inelegibilidade?",
+  "apelidos": "AIJE, AIME, investigação judicial eleitoral, impugnação de mandato, cassação, caixa dois, gravidade, art. 22 da LC 64/90",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "abuso de poder econômico",
+  "filtros": {},
+  "noTitulo": "abuso d[eo]s? poder(?:es)?[^.]{0,40}economico",
+  "lados": {
+   "favor": "Reconheceram o abuso",
+   "contra": "Não reconheceram o abuso"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|representante|investigante|impugnante",
+   "reu": "candidat[oa]s?|investigad[oa]s?|representad[oa]s?|recorrid[oa]s? candidat[oa]s?|prefeit[oa]s?|vereador(?:es|as?)?"
+  },
+  "nomes": {
+   "autor": "Quem acusou",
+   "reu": "Quem foi acusado"
+  },
+  "recortes": [
+   {
+    "nome": "Gravidade e força para mexer no resultado",
+    "regra": "gravidade|normalidade|legitimidade (?:do|das) (?:pleito|eleic)|quebra da isonomia"
+   },
+   {
+    "nome": "Falta de prova firme",
+    "regra": "prova (?:robusta|segura|inconteste|cabal|solida)|provas? robustas?|fragilidade|insuficien|acervo probatorio"
+   },
+   {
+    "nome": "Dinheiro por fora e contas de campanha",
+    "regra": "caixa (?:dois|2)|contabilidade paralela|gastos? ilicit|nao declarad|30-a"
+   },
+   {
+    "nome": "Distribuição de comida, combustível ou brindes",
+    "regra": "distribuicao|combustive|cestas? basica|churrasco|alimentos|bebida"
+   },
+   {
+    "nome": "Uso de empresa e pressão sobre empregados",
+    "regra": "empresa|empregad|funcionari|coacao|assedio eleitoral"
+   },
+   {
+    "nome": "Igreja e autoridade religiosa",
+    "regra": "igreja|religios|templo|culto"
+   },
+   {
+    "nome": "Meios de comunicação e internet",
+    "regra": "meios de comunicacao|radio|televis|redes? socia|internet|influenciador"
+   },
+   {
+    "nome": "Quem fica inelegível",
+    "regra": "inelegibilidade[^.;]{0,120}(?:pessoal|participacao|anuencia|responsabilidade|beneficiari)|mero beneficiario|participacao direta"
+   },
+   {
+    "nome": "Gravação de conversa",
+    "regra": "gravacao ambiental|gravacao clandestina|tema(?: repetitivo)? ?(?:n[.o]* ?)?979"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    860,
+    979
+   ]
+  },
+  "tambem": [
+   "abuso do poder econômico AIJE",
+   "abuso do poder econômico AIME gravidade",
+   "abuso do poder político e econômico"
+  ]
+ },
+ {
+  "slug": "abuso-de-poder-politico",
+  "titulo": "Abuso de poder político",
+  "area": "Eleitoral",
+  "pergunta": "Quando o uso do cargo público vira abuso e derruba o mandato?",
+  "apelidos": "AIJE, abuso de autoridade, uso da máquina, cassação, inelegibilidade, prefeito, governador, art. 22 da LC 64/90",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "abuso de poder político",
+  "filtros": {},
+  "noTitulo": "abuso d[eo]s? poder(?:es)?[^.]{0,40}politico|abuso d[eo] autoridade",
+  "lados": {
+   "favor": "Reconheceram o abuso",
+   "contra": "Não reconheceram o abuso"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|representante|investigante|impugnante",
+   "reu": "candidat[oa]s?|investigad[oa]s?|representad[oa]s?|recorrid[oa]s? candidat[oa]s?|prefeit[oa]s?|vereador(?:es|as?)?"
+  },
+  "nomes": {
+   "autor": "Quem acusou",
+   "reu": "Quem foi acusado"
+  },
+  "recortes": [
+   {
+    "nome": "Gravidade e força para mexer no resultado",
+    "regra": "gravidade|normalidade|legitimidade (?:do|das) (?:pleito|eleic)"
+   },
+   {
+    "nome": "Falta de prova firme",
+    "regra": "prova (?:robusta|segura|inconteste|cabal|solida)|provas? robustas?|fragilidade|insuficien|acervo probatorio"
+   },
+   {
+    "nome": "Contratação de servidores e cargos em troca de apoio",
+    "regra": "contratac(?:ao|oes)|nomeac(?:ao|oes)|temporari|cargos? (?:comissionad|em comissao)"
+   },
+   {
+    "nome": "Programa social e distribuição de bens",
+    "regra": "programas? socia|distribuicao|beneficios? socia|assistencia"
+   },
+   {
+    "nome": "Propaganda do governo",
+    "regra": "publicidade institucional|promocao pessoal|gastos com publicidade"
+   },
+   {
+    "nome": "Eventos, shows e festas públicas",
+    "regra": "\\bshows?\\b|festa|evento|festival|inauguracao"
+   },
+   {
+    "nome": "Pressão sobre servidores",
+    "regra": "coacao|assedio|constrangi|servidor(?:es)?[^.;]{0,60}(?:apoio|campanha|voto)"
+   },
+   {
+    "nome": "Quem fica inelegível",
+    "regra": "mero beneficiario|participacao direta|carater (?:pessoal|personalissimo)|responsabilidade pessoal|anuencia"
+   },
+   {
+    "nome": "Gravação de conversa",
+    "regra": "gravacao ambiental|gravacao clandestina|979"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    860,
+    979
+   ]
+  },
+  "tambem": [
+   "abuso do poder político AIJE",
+   "abuso de autoridade eleição",
+   "abuso do poder político contratação de servidores",
+   "abuso de poder político gravidade"
+  ]
+ },
+ {
+  "slug": "impulsionamento-pago",
+  "titulo": "Impulsionamento pago na internet",
+  "area": "Eleitoral",
+  "pergunta": "O que o candidato pode e não pode pagar para divulgar na internet?",
+  "apelidos": "impulsionamento, anúncio, tráfego pago, art. 57-C, Google Ads, Instagram, Facebook, propaganda negativa impulsionada, palavra-chave",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "impulsionamento conteúdo propaganda eleitoral",
+  "filtros": {},
+  "noTitulo": "impulsiona",
+  "lados": {
+   "favor": "Consideraram irregular",
+   "contra": "Consideraram permitido"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|representante|investigante|impugnante",
+   "reu": "candidat[oa]s?|investigad[oa]s?|representad[oa]s?|recorrid[oa]s? candidat[oa]s?|prefeit[oa]s?|vereador(?:es|as?)?"
+  },
+  "nomes": {
+   "autor": "Quem acusou",
+   "reu": "Quem foi acusado"
+  },
+  "recortes": [
+   {
+    "nome": "Anúncio para criticar adversário",
+    "regra": "negativ|critica|promover ou beneficiar|depreciat"
+   },
+   {
+    "nome": "Quem pode pagar",
+    "regra": "pessoa (?:natural|fisica|juridica)|terceir|apoiador|contratad[oa] exclusivamente"
+   },
+   {
+    "nome": "Identificação obrigatória do anúncio",
+    "regra": "identificac|cnpj|cpf|rotul|propaganda eleitoral\\W{0,3} ?(?:de forma|legivel)|inequivoc"
+   },
+   {
+    "nome": "Nome do adversário em buscador",
+    "regra": "palavras?-chave|google|busca|links? patrocinad"
+   },
+   {
+    "nome": "Antes do começo da campanha",
+    "regra": "antecipad|pre-?campanha|extemporan"
+   },
+   {
+    "nome": "Conteúdo pago no dia da eleição ou perto dela",
+    "regra": "dia (?:da|das|do) (?:eleic|pleito|votacao)|48|vesper|24 horas"
+   },
+   {
+    "nome": "Valor da multa",
+    "regra": "multa[^.;]{0,80}(?:minimo|valor|dobro|r\\$|patamar)|dosimetria"
+   },
+   {
+    "nome": "Contas de campanha e créditos não usados",
+    "regra": "prestacao de contas|creditos?|sobra"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tambem": [
+   "impulsionamento propaganda negativa",
+   "impulsionamento internet art. 57-C",
+   "impulsionamento pessoa física",
+   "impulsionamento palavra-chave"
+  ]
+ },
+ {
+  "slug": "fraude-a-cota-de-genero",
+  "titulo": "Fraude à cota de gênero",
+  "area": "Eleitoral",
+  "pergunta": "Quando a candidatura de mulher é considerada fictícia e o que acontece com a chapa?",
+  "apelidos": "candidatura laranja, candidatura fictícia, 30% de mulheres, DRAP, art. 10, § 3º, cassação da chapa, votação zerada, Súmula 73 do TSE",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "fraude cota de gênero",
+  "filtros": {},
+  "noTitulo": "cotas? de genero|fraude[^.]{0,60}genero|candidaturas? (?:femininas? )?ficticias?|percentual minimo[^.]{0,40}genero",
+  "lados": {
+   "favor": "Reconheceram a fraude",
+   "contra": "Não reconheceram a fraude"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|representante|investigante|impugnante",
+   "reu": "candidat[oa]s?|investigad[oa]s?|representad[oa]s?|recorrid[oa]s? candidat[oa]s?|prefeit[oa]s?|vereador(?:es|as?)?"
+  },
+  "nomes": {
+   "autor": "Quem acusou",
+   "reu": "Quem foi acusado"
+  },
+  "recortes": [
+   {
+    "nome": "Voto zero ou muito poucos votos",
+    "regra": "votac(?:ao|oes) (?:zerada|infima|pifia|inexpressiv|irrisori)|zero voto|nenhum voto|poucos votos"
+   },
+   {
+    "nome": "Contas zeradas ou iguais",
+    "regra": "contas (?:zeradas|padronizadas)|movimentacao financeira|prestacao de contas|ausencia de (?:gastos|receitas)"
+   },
+   {
+    "nome": "Falta de campanha",
+    "regra": "atos? (?:efetivos? )?de (?:campanha|propaganda)|ausencia de (?:campanha|propaganda)|campanha (?:para|em favor de) (?:terceir|outr)"
+   },
+   {
+    "nome": "Desistência da candidata",
+    "regra": "desist|renuncia|substituicao"
+   },
+   {
+    "nome": "Problema de saúde ou outro motivo",
+    "regra": "saude|doenca|gravidez|gestacao|familiar"
+   },
+   {
+    "nome": "Cassação de toda a chapa",
+    "regra": "todos? os (?:candidatos|eleitos)|\\bdrap\\b|cassacao|nulidade dos votos|recontagem|retotalizacao"
+   },
+   {
+    "nome": "Quem fica inelegível",
+    "regra": "inelegibilidade"
+   },
+   {
+    "nome": "Falta de prova firme",
+    "regra": "in dubio pro sufragio|prova (?:robusta|segura|inconteste)|fragilidade|insuficien"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tambem": [
+   "candidatura fictícia cota de gênero",
+   "fraude percentual mínimo gênero candidaturas",
+   "candidaturas femininas fictícias DRAP",
+   "fraude à cota de gênero votação zerada"
+  ]
+ },
+ {
+  "slug": "direito-de-resposta",
+  "titulo": "Direito de resposta na eleição",
+  "area": "Eleitoral",
+  "pergunta": "Quando o candidato atacado ganha o direito de responder?",
+  "apelidos": "resposta, ofensa, calúnia, difamação, injúria, fato sabidamente inverídico, art. 58, horário gratuito, internet",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "direito de resposta propaganda eleitoral",
+  "filtros": {},
+  "noTitulo": "direito de resposta",
+  "lados": {
+   "favor": "Deram o direito de resposta",
+   "contra": "Negaram o direito de resposta"
+  },
+  "partes": {
+   "autor": "requerente|ofendid[oa]|representante|coligac(?:ao|oes)|candidat[oa]s?",
+   "reu": "representad[oa]s?|requerid[oa]s?|emissora|provedor"
+  },
+  "nomes": {
+   "autor": "Quem pediu a resposta",
+   "reu": "Quem publicou"
+  },
+  "recortes": [
+   {
+    "nome": "Informação claramente falsa",
+    "regra": "inveridic|desinforma|falsa|falsidade"
+   },
+   {
+    "nome": "Ofensa à honra",
+    "regra": "calunia|difama|injuria|honra|ofens"
+   },
+   {
+    "nome": "Crítica política permitida",
+    "regra": "critica|liberdade de expressao|debate"
+   },
+   {
+    "nome": "Rádio, TV e horário gratuito",
+    "regra": "televis|radio|horario (?:eleitoral )?gratuito|insercao|insercoes"
+   },
+   {
+    "nome": "Internet e redes sociais",
+    "regra": "internet|redes? socia|instagram|facebook|whatsapp|youtube|twitter"
+   },
+   {
+    "nome": "Jornal e imprensa",
+    "regra": "jorna|imprensa|reportagem|materia jornalistica|emissora|entrevista"
+   },
+   {
+    "nome": "Prazo para pedir",
+    "regra": "prazo|decadencia|intempestiv|horas"
+   },
+   {
+    "nome": "Depois da eleição",
+    "regra": "perda (?:superveniente )?(?:do|de) (?:objeto|interesse)|encerramento|prejudicad"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tambem": [
+   "direito de resposta fato sabidamente inverídico",
+   "direito de resposta internet",
+   "direito de resposta horário eleitoral gratuito",
+   "direito de resposta ofensa"
+  ]
+ },
+ {
+  "slug": "inelegibilidade-por-condenacao-criminal",
+  "titulo": "Inelegibilidade por condenação criminal",
+  "area": "Eleitoral",
+  "pergunta": "Quem foi condenado por crime pode ser candidato?",
+  "apelidos": "ficha limpa, LC 135, alínea e, art. 1º, I, e, suspensão dos direitos políticos, condenação por órgão colegiado, oito anos",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "inelegibilidade condenação criminal registro de candidatura",
+  "filtros": {},
+  "noTitulo": "^(?=.*(?:registro|candidatura|inelegib|elegibilidade|rcand|rrc|quitacao|candidat))(?=.*(?:condenac(?:ao|oes) (?:criminal|penal|por crime)|alinea \\W{0,2}e\\b|\\bi, ?\\W{0,2}e\\b|direitos politicos|crimes? (?:contra|de|doloso|eleitora)|extincao da (?:pena|punibilidade)))",
+  "foraDoTitulo": "improbidade administrativa\\W|rejeicao de contas|acao penal\\b.*recurso criminal|direito de resposta|propaganda eleitoral",
+  "lados": {
+   "favor": "Barraram a candidatura",
+   "contra": "Liberaram a candidatura"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|impugnante",
+   "reu": "candidat[oa]s?|requerente|pre-candidat[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem contestou a candidatura",
+   "reu": "Quem quer ser candidato"
+  },
+  "recortes": [
+   {
+    "nome": "Contagem dos oito anos",
+    "regra": "(?:8|oito)(?: \\(oito\\))? anos|termo inicial|contagem|cumprimento da pena"
+   },
+   {
+    "nome": "Suspensão dos direitos políticos",
+    "regra": "suspensao dos? direitos politicos|art\\. 15, ?iii|condicao de elegibilidade"
+   },
+   {
+    "nome": "Condenação ainda sujeita a recurso",
+    "regra": "orgao (?:judicial )?colegiado|transito em julgado|segunda instancia"
+   },
+   {
+    "nome": "Recurso que suspende a inelegibilidade",
+    "regra": "26-c|efeito suspensivo|suspensao da inelegibilidade|liminar"
+   },
+   {
+    "nome": "Prescrição, indulto e extinção da pena",
+    "regra": "prescricao|indulto|extincao da punibilidade|extincao da pena"
+   },
+   {
+    "nome": "Crime que não gera inelegibilidade",
+    "regra": "menor potencial ofensivo|culpos|acao penal privada|§ ?4"
+   },
+   {
+    "nome": "Tráfico, armas e crimes hediondos",
+    "regra": "trafico|hediond|\\barma"
+   },
+   {
+    "nome": "Crime contra a administração ou o patrimônio público",
+    "regra": "administracao publica|patrimonio publico|licita|peculato|corrupcao"
+   },
+   {
+    "nome": "Mudança depois do pedido de registro",
+    "regra": "fato superveniente|alterac(?:ao|oes) (?:fatica|juridica)|superveniente|data da diplomacao"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tambem": [
+   "inelegibilidade alínea e LC 64",
+   "registro de candidatura condenação criminal suspensão dos direitos políticos",
+   "inelegibilidade condenação órgão colegiado crime",
+   "inelegibilidade crime prazo oito anos cumprimento da pena"
+  ]
+ },
+ {
+  "slug": "contas-de-partido",
+  "titulo": "Contas de partido político",
+  "area": "Eleitoral",
+  "pergunta": "O que leva à desaprovação das contas do partido e qual é a punição?",
+  "apelidos": "prestação de contas anual, exercício financeiro, fundo partidário, diretório, suspensão de cotas, devolução ao Tesouro, 5% para mulheres",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "prestação de contas partido político exercício financeiro",
+  "filtros": {},
+  "noTitulo": "^(?=.*(?:prestac(?:ao|oes) de contas|contas (?:anuais|partidarias|de campanha)))(?=.*(?:diretorio|orgao (?:partidario|municipal|estadual|nacional|provisorio|de direcao)|comissao provisoria|exercicio financeiro|contas anua|contas partidarias|partidos? politicos?|partido\\b|direcao (?:nacional|estadual|municipal)))",
+  "lados": {
+   "favor": "Aprovaram as contas, com ou sem ressalvas",
+   "contra": "Desaprovaram as contas ou julgaram não prestadas"
+  },
+  "partes": {
+   "autor": "candidat[oa]s?|prestador(?:a|es)?(?: de contas)?|prestadora?|partido|diretorio|agremiacao",
+   "reu": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)"
+  },
+  "nomes": {
+   "autor": "Partido",
+   "reu": "Ministério Público ou adversário"
+  },
+  "recortes": [
+   {
+    "nome": "Dinheiro de origem não identificada ou proibida",
+    "regra": "origem nao identificada|fonte vedada|\\broni\\b"
+   },
+   {
+    "nome": "Gasto com fundo partidário sem prova",
+    "regra": "fundo partidario|comprovac"
+   },
+   {
+    "nome": "5% para a participação de mulheres",
+    "regra": "participacao (?:politica )?(?:das|de) mulheres|5 ?%|art\\. 44, ?v|candidaturas? femininas?|genero"
+   },
+   {
+    "nome": "Suspensão do repasse e desconto",
+    "regra": "suspensao (?:do|de|das|dos) (?:repasse|cota|quota|recebimento)|desconto"
+   },
+   {
+    "nome": "Devolver dinheiro ao Tesouro",
+    "regra": "tesouro nacional|devolucao|recolhimento|ressarcimento"
+   },
+   {
+    "nome": "Contas não prestadas",
+    "regra": "nao prestad|nao prestacao|omiss"
+   },
+   {
+    "nome": "Falha pequena: proporcionalidade",
+    "regra": "proporcionalidade|razoabilidade|percentual (?:infimo|baixo)|\\b10 ?%"
+   },
+   {
+    "nome": "Anistia e mudança da lei",
+    "regra": "anistia|emenda constitucional|\\bec\\b|117|133"
+   },
+   {
+    "nome": "Prazo para o julgamento",
+    "regra": "prescricao|cinco anos|5 \\(cinco\\) anos|duracao razoavel"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tambem": [
+   "prestação de contas anual diretório",
+   "prestação de contas partido desaprovação fundo partidário",
+   "contas partidárias exercício financeiro",
+   "prestação de contas órgão partidário eleições"
+  ]
+ },
+ {
+  "slug": "prova-de-filiacao-partidaria",
+  "titulo": "Prova da filiação partidária",
+  "area": "Eleitoral",
+  "pergunta": "Como provar a filiação ao partido quando o nome não aparece no sistema?",
+  "apelidos": "filiação, FILIA, ficha de filiação, Súmula 20 do TSE, seis meses, duas filiações, prova unilateral, registro de candidatura",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "filiação partidária prova registro de candidatura",
+  "filtros": {},
+  "noTitulo": "filiac(?:ao|oes)(?: partidarias?)?",
+  "foraDoTitulo": "desfiliac|infidelidade|justa causa|perda d[eo] (?:cargo|mandato)|perda de cargo|cota de genero|ficticia",
+  "lados": {
+   "favor": "Aceitaram a filiação",
+   "contra": "Não aceitaram a filiação"
+  },
+  "partes": {
+   "autor": "candidat[oa]s?|requerente|pre-candidat[oa]s?|filiad[oa]s?|eleitor(?:a|es)?",
+   "reu": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|impugnante"
+  },
+  "nomes": {
+   "autor": "Quem quer ser candidato",
+   "reu": "Quem contestou a candidatura"
+  },
+  "recortes": [
+   {
+    "nome": "Ficha de filiação e documento feito pelo partido",
+    "regra": "unilatera|ficha de filiacao|fe publica|bilatera"
+   },
+   {
+    "nome": "Ata, foto e mensagens",
+    "regra": "\\bata\\b|\\batas\\b|fotograf|fotos?\\b|mensage|whatsapp|print|captura de tela|redes? socia"
+   },
+   {
+    "nome": "Sistema Filia e lista do partido",
+    "regra": "\\bfilia\\b|filiaweb|sistema|lista (?:interna|especial|de filiad)"
+   },
+   {
+    "nome": "Prazo de seis meses",
+    "regra": "seis meses|6 \\(seis\\) meses|6 meses"
+   },
+   {
+    "nome": "Duas filiações",
+    "regra": "duplicidade|dupla filiacao|coexistencia|mais recente|simultane"
+   },
+   {
+    "nome": "Direitos políticos suspensos",
+    "regra": "direitos politicos"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    974
+   ]
+  },
+  "tambem": [
+   "filiação partidária documento unilateral",
+   "filiação partidária sistema FILIA",
+   "duplicidade de filiação partidária",
+   "filiação partidária ata prazo seis meses"
+  ]
+ },
+ {
+  "slug": "outdoor-na-campanha",
+  "titulo": "Outdoor e efeito de outdoor",
+  "area": "Eleitoral",
+  "pergunta": "Quando um cartaz, painel ou adesivo grande vira propaganda proibida?",
+  "apelidos": "outdoor, painel, efeito visual de outdoor, justaposição, 4 m², comitê, adesivo, faixa, art. 39, § 8º",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "outdoor propaganda eleitoral",
+  "filtros": {},
+  "noTitulo": "outdoor|out-door|paine(?:l|is) (?:eletronic|publicitari)|justaposi",
+  "lados": {
+   "favor": "Reconheceram a propaganda irregular",
+   "contra": "Não viram irregularidade"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|representante|investigante|impugnante",
+   "reu": "candidat[oa]s?|investigad[oa]s?|representad[oa]s?|recorrid[oa]s? candidat[oa]s?|prefeit[oa]s?|vereador(?:es|as?)?"
+  },
+  "nomes": {
+   "autor": "Quem acusou",
+   "reu": "Quem foi acusado"
+  },
+  "recortes": [
+   {
+    "nome": "Vários cartazes juntos",
+    "regra": "justaposi|conjunto|efeito visual"
+   },
+   {
+    "nome": "Fachada de comitê",
+    "regra": "comite|sede (?:do|de) partido"
+   },
+   {
+    "nome": "Veículo, carreta ou caminhão",
+    "regra": "veicul|carreta|caminhao|caminhoes|onibus|reboque"
+   },
+   {
+    "nome": "Antes do começo da campanha",
+    "regra": "antecipad|extemporan|pre-?campanha|pre-?candidat"
+   },
+   {
+    "nome": "Painel eletrônico ou telão",
+    "regra": "eletronic|\\bled\\b|telao|digital"
+   },
+   {
+    "nome": "Mensagem sem pedido de voto",
+    "regra": "pedido (?:explicito|expresso) de voto|conteudo eleitoral|felicita|homenagem|parabeniza|indiferente eleitoral"
+   },
+   {
+    "nome": "Candidato que diz não saber",
+    "regra": "previo conhecimento|ciencia|notificac|responsabilidade"
+   },
+   {
+    "nome": "Valor da multa",
+    "regra": "multa[^.;]{0,80}(?:minimo|valor|r\\$|patamar)|dosimetria"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tambem": [
+   "efeito visual de outdoor",
+   "propaganda eleitoral outdoor multa",
+   "painel eletrônico propaganda eleitoral",
+   "justaposição adesivos propaganda"
+  ]
+ },
+ {
+  "slug": "compra-de-votos",
+  "titulo": "Compra de votos",
+  "area": "Eleitoral",
+  "pergunta": "O que prova a compra de votos e leva à cassação?",
+  "apelidos": "captação ilícita de sufrágio, art. 41-A, corrupção eleitoral, dinheiro por voto, cesta básica, gravação ambiental, cassação",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "captação ilícita de sufrágio",
+  "filtros": {},
+  "noTitulo": "captac(?:ao|oes) ilicitas? de sufragio|compra de votos?|41-a",
+  "lados": {
+   "favor": "Reconheceram a compra de votos",
+   "contra": "Não reconheceram"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|representante|investigante|impugnante",
+   "reu": "candidat[oa]s?|investigad[oa]s?|representad[oa]s?|recorrid[oa]s? candidat[oa]s?|prefeit[oa]s?|vereador(?:es|as?)?"
+  },
+  "nomes": {
+   "autor": "Quem acusou",
+   "reu": "Quem foi acusado"
+  },
+  "recortes": [
+   {
+    "nome": "Prova firme ou só testemunha",
+    "regra": "prova (?:robusta|segura|inconteste|cabal|solida|testemunhal)|provas? robustas?|testemunh|fragilidade|insuficien"
+   },
+   {
+    "nome": "Gravação de conversa",
+    "regra": "gravacao|gravacoes|979"
+   },
+   {
+    "nome": "Participação ou ciência do candidato",
+    "regra": "anuencia|ciencia|participacao (?:direta|indireta)|conhecimento|explicita ou implicita"
+   },
+   {
+    "nome": "Dinheiro e transferência",
+    "regra": "dinheiro|\\bpix\\b|r\\$|em especie|numerario"
+   },
+   {
+    "nome": "Cesta básica, combustível e outros bens",
+    "regra": "cestas? basica|combustive|gasolina|material de construcao|telha|cimento|alimentos"
+   },
+   {
+    "nome": "Promessa de emprego, consulta ou favor",
+    "regra": "emprego|consulta|exame|cirurgia|promessa|vantagem"
+   },
+   {
+    "nome": "Celular e busca e apreensão",
+    "regra": "celular|busca e apreensao|whatsapp|aparelho"
+   },
+   {
+    "nome": "Também houve abuso de poder",
+    "regra": "abuso d[eo] poder"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    979
+   ]
+  },
+  "tambem": [
+   "compra de votos",
+   "captação ilícita de sufrágio prova robusta",
+   "art. 41-A Lei 9.504",
+   "captação ilícita de sufrágio gravação ambiental"
+  ]
+ },
+ {
+  "slug": "quitacao-eleitoral",
+  "titulo": "Quitação eleitoral",
+  "area": "Eleitoral",
+  "pergunta": "Contas não prestadas ou multa sem pagar impedem a candidatura?",
+  "apelidos": "certidão de quitação, contas julgadas não prestadas, multa eleitoral, parcelamento, ausência às urnas, Súmula 42 do TSE, regularização",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "quitação eleitoral",
+  "filtros": {},
+  "noTitulo": "quitacao eleitoral|contas (?:julgadas )?(?:como )?nao prestadas|nao prestacao de contas|nao prestadas|omissao (?:na|de) prestacao de contas",
+  "lados": {
+   "favor": "Reconheceram a quitação",
+   "contra": "Não reconheceram a quitação"
+  },
+  "partes": {
+   "autor": "candidat[oa]s?|requerente|pre-candidat[oa]s?|filiad[oa]s?|eleitor(?:a|es)?",
+   "reu": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|impugnante"
+  },
+  "nomes": {
+   "autor": "Candidato ou eleitor",
+   "reu": "Quem contestou"
+  },
+  "recortes": [
+   {
+    "nome": "Contas julgadas não prestadas",
+    "regra": "nao prestad|nao prestacao"
+   },
+   {
+    "nome": "Até quando dura o impedimento",
+    "regra": "(?:final|fim|termino|curso) d[ao] (?:legislatura|mandato)|legislatura|persist"
+   },
+   {
+    "nome": "Regularização depois do julgamento",
+    "regra": "regulariza"
+   },
+   {
+    "nome": "Multa eleitoral e parcelamento",
+    "regra": "multa|parcel"
+   },
+   {
+    "nome": "Falta de advogado na prestação de contas",
+    "regra": "advogad|procuracao|representacao processual|capacidade postulatoria"
+   },
+   {
+    "nome": "Falta de intimação",
+    "regra": "intimac|citac|cerceamento|nulidade"
+   },
+   {
+    "nome": "Data em que se confere a quitação",
+    "regra": "data d[ao] (?:formalizacao|pedido|requerimento)|fato superveniente|superveniente"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    731
+   ]
+  },
+  "tambem": [
+   "quitação eleitoral contas não prestadas",
+   "quitação eleitoral multa parcelamento",
+   "contas julgadas não prestadas impedimento quitação",
+   "certidão de quitação eleitoral registro de candidatura"
+  ]
+ },
+ {
+  "slug": "desincompatibilizacao",
+  "titulo": "Prazo para deixar o cargo e concorrer",
+  "area": "Eleitoral",
+  "pergunta": "Quem trabalha no serviço público precisa sair quando para ser candidato?",
+  "apelidos": "desincompatibilização, afastamento, licença, servidor público, três meses, seis meses, dirigente de sindicato, conselheiro, art. 1º da LC 64/90",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "desincompatibilização registro de candidatura",
+  "filtros": {},
+  "noTitulo": "desincompatibiliz|afastamento (?:de fato|do cargo|tempestivo|das funcoes)",
+  "lados": {
+   "favor": "Liberaram a candidatura",
+   "contra": "Barraram a candidatura"
+  },
+  "partes": {
+   "autor": "candidat[oa]s?|requerente|pre-candidat[oa]s?|filiad[oa]s?|eleitor(?:a|es)?",
+   "reu": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|impugnante"
+  },
+  "nomes": {
+   "autor": "Quem quer ser candidato",
+   "reu": "Quem contestou a candidatura"
+  },
+  "recortes": [
+   {
+    "nome": "Servidor concursado: três meses",
+    "regra": "tres meses|3 \\(tres\\) meses|3 meses|servidor(?:a|es)? (?:public|efetiv|municipa|estadua|federa)"
+   },
+   {
+    "nome": "Cargo de confiança e secretário",
+    "regra": "comissao|comissionad|secretari|direcao|chefia"
+   },
+   {
+    "nome": "Afastamento de fato, sem papel",
+    "regra": "afastamento de fato|de fato|formal"
+   },
+   {
+    "nome": "Contrato temporário e terceirizado",
+    "regra": "temporari|terceiriz|contratad"
+   },
+   {
+    "nome": "Dirigente de sindicato, associação ou conselho",
+    "regra": "sindica|associac|conselh|entidade|fundac|organizacao social"
+   },
+   {
+    "nome": "Médico, professor e profissional credenciado",
+    "regra": "medic|professor|credenciad|saude"
+   },
+   {
+    "nome": "Empresa com contrato com o poder público",
+    "regra": "empresa|clausulas uniformes|contrato (?:com|administrativo)|licitac"
+   },
+   {
+    "nome": "Prova do afastamento",
+    "regra": "comprov|onus d[ae]|prova"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tambem": [
+   "desincompatibilização servidor público três meses",
+   "afastamento de fato candidatura",
+   "desincompatibilização dirigente entidade",
+   "desincompatibilização conselho municipal"
+  ]
+ },
+ {
+  "slug": "contas-publicas-rejeitadas",
+  "titulo": "Contas públicas rejeitadas e candidatura",
+  "area": "Eleitoral",
+  "pergunta": "Prefeito ou gestor com contas rejeitadas pode ser candidato?",
+  "apelidos": "ficha limpa, alínea g, art. 1º, I, g, tribunal de contas, Câmara de Vereadores, irregularidade insanável, ato doloso de improbidade, § 4º-A",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "inelegibilidade rejeição de contas públicas",
+  "filtros": {},
+  "noTitulo": "rejeicao d[ae]s? contas|contas (?:publicas )?(?:rejeitadas|irregulares|julgadas irregulares|desaprovadas pel)|alinea \\W{0,2}g\\b|\\bi, ?\\W{0,2}(?:alinea )?\\W{0,2}g\\b|desaprovacao de contas publicas",
+  "foraDoTitulo": "prestacao de contas (?:de campanha|eleitorais|anual)",
+  "lados": {
+   "favor": "Barraram a candidatura",
+   "contra": "Liberaram a candidatura"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|impugnante",
+   "reu": "candidat[oa]s?|requerente|pre-candidat[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem contestou a candidatura",
+   "reu": "Quem quer ser candidato"
+  },
+  "recortes": [
+   {
+    "nome": "Intenção de causar dano (dolo específico)",
+    "regra": "dolo especifico|ato doloso|dolos[oa]|\\bdolo\\b"
+   },
+   {
+    "nome": "Irregularidade que não tem conserto",
+    "regra": "insanave|insanabilidade|vicio insanavel"
+   },
+   {
+    "nome": "Quem julga: Câmara ou tribunal de contas",
+    "regra": "camara (?:municipal|de vereadores)|orgao competente|competencia|poder legislativo"
+   },
+   {
+    "nome": "Só multa, sem dinheiro a devolver",
+    "regra": "§ ?4.?-a|imputacao de debito|exclusivamente|sancionad[oa]s? (?:exclusivamente )?com (?:o pagamento de )?multa"
+   },
+   {
+    "nome": "Decisão que suspende a rejeição",
+    "regra": "liminar|tutela|suspens[ao]|anulad|efeito suspensivo"
+   },
+   {
+    "nome": "Convênio e verba federal",
+    "regra": "convenio|\\btcu\\b|verbas? federa|tribunal de contas da uniao"
+   },
+   {
+    "nome": "Presidente de Câmara de Vereadores",
+    "regra": "presidente d[ae] camara|gestor da camara|subsidio|vereador"
+   },
+   {
+    "nome": "Prescrição e revisão no tribunal de contas",
+    "regra": "prescri|recurso de revis|revisao"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "stf": {
+   "RG": [
+    835,
+    157
+   ]
+  },
+  "tambem": [
+   "inelegibilidade alínea g rejeição de contas",
+   "rejeição de contas ato doloso de improbidade registro de candidatura",
+   "contas rejeitadas tribunal de contas inelegibilidade",
+   "inelegibilidade imputação de débito multa § 4º-A"
+  ]
+ },
+ {
+  "slug": "pesquisa-eleitoral-irregular",
+  "titulo": "Pesquisa eleitoral sem registro ou irregular",
+  "area": "Eleitoral",
+  "pergunta": "Quem divulga pesquisa sem registro ou com erro paga multa?",
+  "apelidos": "pesquisa eleitoral, enquete, registro no TSE, PesqEle, art. 33, WhatsApp, multa de R$ 53 mil, pesquisa fraudulenta",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "pesquisa eleitoral divulgação registro",
+  "filtros": {},
+  "noTitulo": "pesquisas? (?:eleitora(?:l|is)|de (?:opiniao|intencao))|\\benquetes?\\b",
+  "lados": {
+   "favor": "Puniram ou suspenderam a divulgação",
+   "contra": "Não puniram"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|representante|investigante|impugnante",
+   "reu": "candidat[oa]s?|investigad[oa]s?|representad[oa]s?|recorrid[oa]s? candidat[oa]s?|prefeit[oa]s?|vereador(?:es|as?)?"
+  },
+  "nomes": {
+   "autor": "Quem acusou",
+   "reu": "Quem foi acusado"
+  },
+  "recortes": [
+   {
+    "nome": "Divulgar pesquisa sem registro",
+    "regra": "(?:sem|ausencia de|falta de|nao) (?:previo |o )?registr|nao registrad"
+   },
+   {
+    "nome": "Enquete ou pesquisa",
+    "regra": "enquete|sondagem"
+   },
+   {
+    "nome": "WhatsApp e redes sociais",
+    "regra": "whatsapp|redes? socia|facebook|instagram|grupo"
+   },
+   {
+    "nome": "Erro nos dados: plano amostral, questionário, bairros",
+    "regra": "plano amostral|metodolog|questionario|bairros?|ponderacao|nivel (?:economico|de instrucao)|margem de erro"
+   },
+   {
+    "nome": "Pesquisa falsa",
+    "regra": "fraud|fraudulent|falsa|montagem|manipula"
+   },
+   {
+    "nome": "Quem só repassou",
+    "regra": "compartilh|replic|reprodu|repass|terceir"
+   },
+   {
+    "nome": "Valor da multa",
+    "regra": "multa[^.;]{0,100}(?:minimo|valor|r\\$|patamar|reduc)|proporcionalidade|53\\.205"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tambem": [
+   "pesquisa eleitoral sem registro multa",
+   "enquete pesquisa eleitoral",
+   "pesquisa eleitoral irregularidade suspensão divulgação",
+   "pesquisa eleitoral fraudulenta"
+  ]
+ },
+ {
+  "slug": "propaganda-por-whatsapp",
+  "titulo": "Propaganda por WhatsApp e outros mensageiros",
+  "area": "Eleitoral",
+  "pergunta": "O que se escreve em grupo ou se dispara em massa conta como propaganda?",
+  "apelidos": "WhatsApp, Telegram, mensagem instantânea, grupo, disparo em massa, lista de transmissão, art. 57-B, art. 57-J",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "WhatsApp propaganda eleitoral",
+  "filtros": {},
+  "noTitulo": "whats ?app|telegram|mensagens? (?:instantanea|eletronica|de texto|em massa)|mensageir|disparos? (?:em massa|de mensage)",
+  "foraDoTitulo": "cota de genero|ficticia|captacao ilicita|compra de votos|abuso d[eo]s? poder|prestac(?:ao|oes) de contas",
+  "lados": {
+   "favor": "Consideraram irregular",
+   "contra": "Consideraram permitido"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|representante|investigante|impugnante",
+   "reu": "candidat[oa]s?|investigad[oa]s?|representad[oa]s?|recorrid[oa]s? candidat[oa]s?|prefeit[oa]s?|vereador(?:es|as?)?"
+  },
+  "nomes": {
+   "autor": "Quem acusou",
+   "reu": "Quem foi acusado"
+  },
+  "recortes": [
+   {
+    "nome": "Conversa em grupo fechado",
+    "regra": "grupos?\\b|privad|restrit|particular|interpessoa"
+   },
+   {
+    "nome": "Disparo em massa",
+    "regra": "disparo|em massa|lista de transmissao|automatiz"
+   },
+   {
+    "nome": "Antes do começo da campanha",
+    "regra": "antecipad|extemporan|pre-?campanha"
+   },
+   {
+    "nome": "Informação falsa",
+    "regra": "inveridic|desinforma|fals|fake"
+   },
+   {
+    "nome": "Prova por print de conversa",
+    "regra": "print|captura|ata notarial|cadeia de custodia|autenticidade"
+   },
+   {
+    "nome": "Valor da multa",
+    "regra": "multa"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tambem": [
+   "disparo em massa mensagens eleições",
+   "mensagem instantânea propaganda eleitoral",
+   "grupo de WhatsApp propaganda",
+   "Telegram propaganda eleitoral"
+  ]
+ },
+ {
+  "slug": "inteligencia-artificial-na-campanha",
+  "titulo": "Inteligência artificial e deepfake na campanha",
+  "area": "Eleitoral",
+  "pergunta": "O que é proibido fazer com inteligência artificial na propaganda?",
+  "apelidos": "deepfake, IA, conteúdo sintético, voz clonada, montagem, art. 9º-B, art. 9º-C, Resolução 23.610, Resolução 23.732",
+  "tribunais": [
+   "TSE",
+   "TRESC"
+  ],
+  "pesquisa": "inteligência artificial propaganda eleitoral",
+  "filtros": {},
+  "noTitulo": "inteligencia artificial|deep ?-?fakes?|conteudos? sintetic|\\bia\\b|sintetic|manipulad",
+  "foraDoTitulo": "jurisprudencia inventada|alucinacao|litigancia de ma-fe",
+  "noTexto": "inteligencia artificial|deep ?-?fake|sintetic|\\bia\\b",
+  "lados": {
+   "favor": "Consideraram irregular",
+   "contra": "Consideraram permitido"
+  },
+  "partes": {
+   "autor": "ministerio publico(?: eleitoral)?|mpe|parquet|coligac(?:ao|oes)|representante|investigante|impugnante",
+   "reu": "candidat[oa]s?|investigad[oa]s?|representad[oa]s?|recorrid[oa]s? candidat[oa]s?|prefeit[oa]s?|vereador(?:es|as?)?"
+  },
+  "nomes": {
+   "autor": "Quem acusou",
+   "reu": "Quem foi acusado"
+  },
+  "recortes": [
+   {
+    "nome": "Deepfake: rosto ou voz trocados",
+    "regra": "deep ?-?fake|voz|rosto|imagem e voz"
+   },
+   {
+    "nome": "Aviso de que foi feito com IA",
+    "regra": "rotul|identificac|informar|aviso|transparencia"
+   },
+   {
+    "nome": "Sátira, meme e humor",
+    "regra": "satir|humor|meme|charge|caricat|parodia|jocos"
+   },
+   {
+    "nome": "Conteúdo falso ou enganoso",
+    "regra": "inveridic|desinforma|fals|engan|descontextualiz"
+   },
+   {
+    "nome": "Retirada do conteúdo",
+    "regra": "remocao|retirada|exclusao|suspens"
+   },
+   {
+    "nome": "Valor da multa",
+    "regra": "multa"
+   },
+   {
+    "nome": "Antes do começo da campanha",
+    "regra": "antecipad|pre-?campanha|extemporan"
+   }
+  ],
+  "sumulas": [],
+  "temas": [],
+  "tambem": [
+   "deepfake eleições",
+   "deep fake propaganda eleitoral",
+   "conteúdo sintético inteligência artificial eleições",
+   "conteúdo manipulado inteligência artificial candidato",
+   "uso de inteligência artificial rotulagem"
+  ],
+  "semComparacao": "O TRE-SC tem só três acórdãos sobre o assunto na base, e o TSE concentra as decisões de 2026."
  }
 ]

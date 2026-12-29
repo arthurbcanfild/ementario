@@ -145,5 +145,12 @@ class Arquivo(unittest.TestCase):
         self.assertNotIn("0600001", str(r))
 
 
+    def test_palavra_que_o_portal_cortou(self):
+        self.assertEqual(e.com_miolo("LEI COMPLR N. 64/1990 – COMPLÇÃO DE ATA – SUPLR – FALA COMPLDA"),
+                         "LEI COMPLEMENTAR N. 64/1990 – COMPLEMENTAÇÃO DE ATA – SUPLEMENTAR – FALA COMPLEMENTADA")
+        self.assertEqual(e.com_miolo("PLDO 2027, ADIMPLIDA, IMPLÍCITO, DER/PB"), "PLDO 2027, ADIMPLIDA, IMPLÍCITO, DER/PB")
+        self.assertIn("LEI COMPLEMENTAR", e.refazer("ELEIÇÕES 2024. REGISTRO. LEI COMPLR N. 64/1990. DESPROVIMENTO.", "")[0])
+
+
 if __name__ == "__main__":
     unittest.main()

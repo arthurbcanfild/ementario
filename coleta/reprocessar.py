@@ -124,6 +124,7 @@ def main(arquivo):
     if DECRETADO and (n := tirar_citacoes(con)):
         print(f"{n} acórdãos citavam um desses processos: número retirado do texto")
     regra = f"e{regras.ESCONDE}" + (f"b{tjba.VERSAO}" if con.execute("SELECT 1 FROM acordaos WHERE tribunal IN ('TJBA','TJTO','TJRR','TJMS') LIMIT 1").fetchone() else "")
+    regra += f"j{eleitoral.VERSAO}" if con.execute("SELECT 1 FROM acordaos WHERE tribunal IN ('TSE','TRESC') LIMIT 1").fetchone() else ""
     marca = "{}{}#{}#{}".format(versao(), regra, *con.execute("SELECT count(*), max(rowid) FROM acordaos").fetchone())
     if con.execute("SELECT versao FROM feito WHERE nome='regras'").fetchone() == (marca,):
         print("nada a fazer")

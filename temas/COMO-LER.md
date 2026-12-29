@@ -87,6 +87,18 @@ Tema com `"tribunais": ["TST"]` só tem acórdãos do TST: não escreva `tribuna
 - Diga sempre para qual período vale a regra, quando a ementa separar antes e depois de 11/11/2017.
 - Fale em "trabalhador", "empresa", "poder público". Explique em poucas palavras o que for técnico ("agravo", "recurso de revista" quase nunca precisam aparecer).
 
+## Temas da Justiça Eleitoral (área Eleitoral)
+
+Tema com `"tribunais": ["TSE","TRESC"]`. No lugar do STJ e do TJSC, `resumo.tribunais` traz `"TSE"` e `"TRESC"` (no texto, escreva "TRE-SC"). O que muda na leitura:
+
+- `quem`: olhe `nomes` do tema. Em propaganda, abuso, compra de votos e cota de gênero, `"autor"` é quem acusou (Ministério Público, coligação, adversário) e `"reu"` é quem foi acusado. Em contas, `"autor"` é quem prestou contas. Contas julgadas direto no tribunal, sem recurso: `"autor"`.
+- `lado`: vale o que ficou decidido depois deste acórdão. O TSE nega quase todo recurso: veja o que o tribunal regional tinha decidido e continuou valendo. Se a ementa não disser, `neutro`.
+- Decisão provisória (liminar, referendo de liminar, tutela de urgência): dê o lado, e diga na nota e no resumo que é provisória.
+- Escreva a eleição do caso ("nas eleições de 2024"). A regra muda de uma eleição para outra: resolução do TSE, Lei Complementar 219/2025, Emenda Constitucional 133/2024. Quando os acórdãos lidos mostrarem a mudança, isso é um ponto do resumo, com o que a ementa diz da lei nova e nada além disso.
+- Súmula do TSE não está na lista oficial do site: cite o número só quando estiver na ementa do acórdão citado, escrito como "Súmula 73 do TSE", e sem completar o texto dela de memória.
+- Texto neutro: nada de nome de candidato, político, partido, coligação, instituto de pesquisa ou cidade. Escreva "um candidato a prefeito", "o partido", "a emissora". Não comente a disputa.
+- Explique em poucas palavras o que for técnico: AIJE é a investigação por abuso; AIME, a ação contra o mandato; DRAP, o registro da chapa; FEFC, o fundo eleitoral.
+
 ## Lei nova
 
 Quando uma lei recente muda a resposta do tema, ponha a lei no campo `leis` do tema, em `temas/temas.json`. Ele vira o aviso "A lei mudou em ..." no alto do resumo:
