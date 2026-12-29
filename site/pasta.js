@@ -2,7 +2,7 @@
 import { formatarLegislacao } from "./nucleo/legislacao.js";
 import { $, copiar, recado, itemAcordao, atosDoAcordao, abrirIa, copiarCitacoes, quantosAcordaos } from "./pecas.js";
 import { lerPasta, tirar, esvaziar, anotar, atribuirColecao, trechosDe, excluirTrecho, confirmarRetirada } from "./guardados.js";
-import { esc, citacao, referenciasAbnt, perguntaIa } from "./formatar.js";
+import { esc, referenciasAbnt, perguntaIa } from "./formatar.js"; import { citacao, comSigla } from "./nucleo/citar.js";
 import { lerColecoes, salvarColecao, excluirColecao, colecaoDe, filtrarColecao, pesquisasDe, excluirPesquisa, anotarColecao, enderecoPesquisa } from "./colecoes.js";
 import { blocosRelatorio, htmlRelatorio, htmlBlocos, docxRelatorio, filtrosRelatorio } from "./relatorio.js";
 import { exportarBackup, importarBackupLocal, resumoImportacao, nomeArquivoBackup } from "./backup.js";
@@ -121,7 +121,7 @@ dlgRel.addEventListener("click",e=>{if(e.target===dlgRel||e.target.closest("[dat
 dlgRel.addEventListener("close",()=>{if(urlPdf){const u=urlPdf;urlPdf="";setTimeout(()=>URL.revokeObjectURL(u),60000);}});
 $("citacoes").onclick = () => copiarCitacoes(docs);
 $("ementas").onclick = () => copiar(docs.map(d => `${d.ementa}\n${citacao(d)}`).join("\n\n"), "Ementas e citações copiadas.");
-$("abnt").onclick = () => copiar(referenciasAbnt(docs), docs.length === 1 ? "Referência ABNT copiada." : `${docs.length} referências ABNT copiadas, em ordem alfabética.`);
+$("abnt").onclick = () => copiar(referenciasAbnt(docs.map(comSigla)), docs.length === 1 ? "Referência ABNT copiada." : `${docs.length} referências ABNT copiadas, em ordem alfabética.`);
 $("ia").onclick = () => abrirIa(perguntaIa("", "", docs), `O texto leva ${docs.length === 1 ? "o acórdão" : `os ${docs.length} acórdãos`} desta seleção e uma pergunta que proíbe citar julgado fora da lista.`);
 $("esvaziar").onclick = () => { if (confirm(`Tirar ${quantosAcordaos(todos.length)} da pasta? As anotações e os destaques dessas decisões também serão apagados.`)) { if (esvaziar()) desenhar(); else recado("Seu navegador não deixou esvaziar a pasta."); } };
 $("exportarBackup").onclick = () => {

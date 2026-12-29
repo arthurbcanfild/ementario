@@ -1,7 +1,7 @@
 // Relatório local: a mesma lista de blocos serve à prévia, impressão e ao DOCX editável.
 import { formatarLegislacao } from "./nucleo/legislacao.js";
 import { CONFIG, RESULTADOS } from "./config.js";
-import { esc, referenciaAbnt, dataBr, soEmenta } from "./formatar.js";
+import { esc, dataBr, soEmenta } from "./formatar.js"; import { referenciaAbnt } from "./nucleo/citar.js";
 import { pesquisasDe } from "./colecoes.js";
 import { trechosDe } from "./guardados.js";
 const dataLocal = d => new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short"}).format(d);

@@ -11,13 +11,11 @@ const RELATOR = { STJ: "Rel. Min.", STF: "Rel. Min.", TST: "Rel. Min.", TJSC: "R
 // Nas turmas recursais dos juizados quem relata é juiz ou juíza, não desembargador: fica só "Rel.".
 const cargo = (d) => (/recursa/i.test(d.orgao ?? "") ? undefined : RELATOR[d.tribunal]);
 
-// "Desembargador Convocado do Tjmg" vem assim da base: a sigla volta às maiúsculas
-export const nomeRelator = (d) => (d.relator ?? "").replace(/\b(?:Tj|Trf)[a-z\d]{1,3}\b/g, (s) => s.toUpperCase());
 // quando o tribunal só informa a publicação, `julgado` traz essa data (para ordem e filtro) e `soPublicacao` avisa
 export const quando = (d) => `${d.soPublicacao ? "publicado" : "julgado"} em ${dataBr(d.julgado)}`;
 // TRSC é sigla nossa, para separar os juizados das câmaras: na citação vale a do tribunal, e o órgão diz a turma recursal
 export function citacao(d) {
-  const partes = [d.tribunal === "TRSC" ? "TJSC" : d.tribunal, processoBr(d.processo), `${cargo(d) ?? "Rel."} ${nomeRelator(d)}`, d.orgao, quando(d)];
+  const partes = [d.tribunal === "TRSC" ? "TJSC" : d.tribunal, processoBr(d.processo), `${cargo(d) ?? "Rel."} ${d.relator}`, d.orgao, quando(d)];
   if (d.publicado && !d.soPublicacao) partes.push(`publicado em ${dataBr(d.publicado)}`);
   return `(${partes.join(", ")})`;
 }
@@ -51,7 +49,7 @@ export function referenciaAbnt(d, hoje = new Date()) {
   }
   ementa = ementa.length < inteira.length ? `${ementa.replace(/[\s,;:–-]+$/, "")} [...]` : ementa;
   const titulo = /^(?:Ministr|Desembargador)/i.test(d.relator ?? "") ? "" : (cargo(d) ?? "").replace(/^Rel\.\s*/, ""), hojeIso = `${hoje.getFullYear()}-${hoje.getMonth() + 1}-${hoje.getDate()}`;
-  return [`${lugar}. ${corte}${entre ? ` (${entre})` : ""}`, tipoAbnt(processoBr(d.processo)), ementa, !turma && orgao, `Relator: ${titulo ? titulo + " " : ""}${nomeRelator(d)}, ${d.soPublicacao ? "publicado" : "julgado"} em ${dataAbnt(d.julgado)}`, `Disponível em: ${d.link}`, `Acesso em: ${dataAbnt(hojeIso)}`]
+  return [`${lugar}. ${corte}${entre ? ` (${entre})` : ""}`, tipoAbnt(processoBr(d.processo)), ementa, !turma && orgao, `Relator: ${titulo ? titulo + " " : ""}${d.relator}, ${d.soPublicacao ? "publicado" : "julgado"} em ${dataAbnt(d.julgado)}`, `Disponível em: ${d.link}`, `Acesso em: ${dataAbnt(hojeIso)}`]
     .filter(Boolean).map((x) => (/[.\]]$/.test(x) ? x : x + ".")).join(" ");
 }
 // Lista de referências: em ordem alfabética, com uma linha em branco entre elas

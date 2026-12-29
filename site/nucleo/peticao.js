@@ -1,5 +1,5 @@
 // Montagem da petição: junta o modelo do tema, o que a pessoa escreveu e as decisões escolhidas. Sem tela, sem rede e sem IA.
-import { referenciaAbnt, citacao } from "../formatar.js"; import { CORTE } from "../config.js";
+import { referenciaAbnt, citacao } from "./citar.js"; import { CORTE } from "../config.js";
 
 const MESES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split(" ");
 export const dataPorExtenso = (iso) => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso ?? ""); return m && MESES[m[2] - 1] ? `${Number(m[3])}${m[3] === "01" ? "º" : ""} de ${MESES[m[2] - 1]} de ${m[1]}` : ""; };

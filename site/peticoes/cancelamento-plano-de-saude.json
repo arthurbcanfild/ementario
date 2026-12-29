@@ -137,7 +137,7 @@
   "fatos": [
    "A parte autora é beneficiária do plano de saúde {plano}, na modalidade {tipo}, desde {inicio}. A mensalidade é de {mensalidade}, o que corresponde a {valor_ano} em doze meses.",
    "No dia {data_corte}, a parte ré cancelou o plano. A parte autora tomou conhecimento do cancelamento quando {descoberta}.",
-   "Sobre o motivo, a parte ré {motivo}. Procurada para reativar o plano sem processo, {resposta}. Diante disso, foi necessária a presente ação."
+   "Sobre o motivo, a parte ré {motivo}. Procurada para reativar o plano sem processo, a parte ré {resposta}. Diante disso, foi necessária a presente ação."
   ],
   "argumentos": [
    {
@@ -276,11 +276,11 @@
      "TJSC-321792068903527236214122928938"
     ],
     "cite": [
-     "STJ-1452574",
+     "STJ-951075",
      "TJSC-321783603813739176184419456629"
     ],
     "trechos": {
-     "STJ-1452574": "1. A rescisão unilateral de plano de saúde coletivo empresarial com menos de 30 beneficiários exige motivação idônea, sob pena de abusividade, em observância à boa-fé objetiva e à função social do contrato.",
+     "STJ-951075": "2. A jurisprudência do Superior Tribunal de Justiça reconhece que os contratos de plano de saúde coletivo empresarial com menos de trinta (30) beneficiários possuem características híbridas, aproximando-se dos planos individuais ou familiares, devido à reduzida diluição de riscos e ao escasso poder de barganha da estipulante. 3. A rescisão unilateral de contratos coletivos com menos de trinta (30) beneficiários deve ser motivada de forma idônea, em atenção aos princípios da boa-fé objetiva e da função social dos contratos.",
      "TJSC-321783603813739176184419456629": "2. A motivação idônea exige razão concreta, legítima e verificável para a extinção do vínculo, não bastando a referência à cláusula contratual permissiva ou à invocação genérica do direito potestativo de resilição."
     },
     "caso": [
@@ -571,7 +571,8 @@
     "id": "custeio",
     "nome": "Quem pagava o plano",
     "tipo": "longo",
-    "ex": "a empresa pagava toda a mensalidade, e a parte autora arcava apenas com a coparticipação"
+    "ex": "a empresa pagava toda a mensalidade, e a parte autora arcava apenas com a coparticipação",
+    "ajuda": "Se a empresa encerrou o plano de todos os empregados, diga isso e a data."
    },
    {
     "id": "sem_dano",
@@ -788,7 +789,7 @@
      "STJ T989"
     ],
     "texto": [
-     "Os arts. 30 e 31 da Lei 9.656/1998 condicionam a permanência no plano da empresa à contribuição durante o contrato de trabalho e ao pagamento integral depois do desligamento.",
+     "Os arts. 30 e 31 da Lei 9.656/1998 condicionam a permanência no plano da empresa à contribuição durante o contrato de trabalho e ao pagamento integral depois do desligamento. A permanência depende, ainda, da existência do contrato coletivo.",
      "O alcance dessa contribuição foi definido pelo Superior Tribunal de Justiça em recurso repetitivo, no Tema 989:"
     ],
     "aceitou": [
@@ -805,12 +806,12 @@
      "TJSC-321682532133676443366303711306"
     ],
     "cite": [
-     "STJ-000890477",
-     "STJ-000873317"
+     "STJ-000873317",
+     "STJ-000890477"
     ],
     "trechos": {
-     "STJ-000890477": "4. A resilição do contrato de plano de saúde coletivo celebrado entre a operadora e o empregador, sem a substituição por outro produto, implica a extinção da obrigação assumida pela operadora perante os empregados ativos e, igualmente, perante os inativos e ex-empregados, considerando que não possuem direito adquirido à manutenção do vínculo contratual com a operadora.",
-     "STJ-000873317": "3. No caso dos autos, o Tribunal de origem entendeu ser inviável a manutenção da parte recorrente no plano coletivo, pois não teria atendido aos requisitos do art. 31 da Lei n. 9.656/1998."
+     "STJ-000873317": "1. A questão controvertida consiste em definir se o ex-empregado aposentado faz jus à manutenção no plano de saúde coletivo empresarial quando, na atividade, a contribuição foi suportada apenas pela empresa empregadora. [...] 3. No caso dos autos, o Tribunal de origem entendeu ser inviável a manutenção da parte recorrente no plano coletivo, pois não teria atendido aos requisitos do art. 31 da Lei n. 9.656/1998.",
+     "STJ-000890477": "4. A resilição do contrato de plano de saúde coletivo celebrado entre a operadora e o empregador, sem a substituição por outro produto, implica a extinção da obrigação assumida pela operadora perante os empregados ativos e, igualmente, perante os inativos e ex-empregados, considerando que não possuem direito adquirido à manutenção do vínculo contratual com a operadora."
     },
     "caso": [
      "No caso concreto, {custeio}. Logo, não estão presentes os requisitos legais para a permanência no plano."
@@ -867,16 +868,16 @@
     "texto": "a improcedência dos pedidos"
    },
    {
+    "se": "moral",
+    "texto": "a rejeição do pedido de compensação por dano moral"
+   },
+   {
     "se": "inadimplencia",
     "texto": "subsidiariamente, se o plano for reativado, a exigência de pagamento das mensalidades em aberto e das que vencerem"
    },
    {
     "se": "tratamento",
     "texto": "subsidiariamente, se a cobertura do tratamento for mantida, a limitação da obrigação até a alta médica e mediante o pagamento integral das mensalidades"
-   },
-   {
-    "se": "moral",
-    "texto": "a rejeição do pedido de compensação por dano moral"
    }
   ],
   "provas": [

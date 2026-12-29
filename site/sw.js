@@ -46,7 +46,7 @@ const ESSENCIAIS = [
   "nucleo/prazos.js",
   "nucleo/execucao-penal.js",
   "nucleo/sumulas.js",
-  "nucleo/peticao.js",
+  "nucleo/peticao.js", "nucleo/citar.js",
   "nucleo/texto.js",
   "nucleo/legislacao.js",
   "nucleo/citacoes.js",

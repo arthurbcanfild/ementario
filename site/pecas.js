@@ -1,7 +1,7 @@
 // Peças usadas na pesquisa e nas páginas de entendimento.
 import { separar } from "./divisorias.js";
 import { CONFIG, RESULTADOS, LUGAR } from "./config.js";
-import { num, esc, dataBr, assuntos, paginaTema, processoBr, citacao, referenciaAbnt, quando, soEmenta, emSegredo, nomeRelator } from "./formatar.js";
+import { num, esc, dataBr, assuntos, paginaTema, processoBr, quando, soEmenta, emSegredo } from "./formatar.js"; import { citacao, referenciaAbnt, nomeRelator } from "./nucleo/citar.js";
 import { donoDoRecurso } from "./nucleo/quem.js";
 import { analisarDesfecho } from "./nucleo/desfecho.js";
 import { chavesLegislacaoDoTexto, formatarLegislacao } from "./nucleo/legislacao.js";

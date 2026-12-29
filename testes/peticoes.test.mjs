@@ -115,3 +115,8 @@ test("petições: a página publicada já traz a lista pronta e entra no mapa do
   const { comModelos, PAGINAS_PUBLICAS } = await import("../indexador/paginas.mjs"), l = JSON.parse(fs.readFileSync("site/peticoes/indice.json", "utf8")), h = comModelos(fs.readFileSync("site/peticoes.html", "utf8"), l);
   assert.equal([...h.matchAll(/href="peticoes\.html\?t=[a-z-]+&amp;lado=(?:autor|reu)"/g)].length, l.length * 2); assert.doesNotMatch(h, /<div id="modelos"><p class="carregando">/); assert.ok(PAGINAS_PUBLICAS.includes("peticoes.html"));
 });
+
+test("petições: a sigla do tribunal no nome do relator convocado sai em maiúsculas", async () => {
+  const { citacao, referenciaAbnt, nomeRelator } = await import("../site/nucleo/citar.js"), d = { tribunal: "STJ", processo: "REsp 1.000.000", relator: "Fulano Fictício (Desembargador Convocado do Tjmg)", orgao: "Terceira Turma", julgado: "2025-01-02", ementa: "CIVIL.", link: "https://exemplo.invalid/" };
+  assert.match(citacao(d), /Convocado do TJMG/); assert.match(referenciaAbnt(d, new Date(2026, 11, 29)), /Convocado do TJMG/); assert.equal(nomeRelator({}), ""); assert.equal(nomeRelator({ relator: "Maria Trfeldt" }), "Maria Trfeldt");
+});

@@ -8,12 +8,28 @@
   "reu": "Banco ou instituição de pagamento"
  },
  {
+  "slug": "acidente-de-transito",
+  "titulo": "Acidente de trânsito",
+  "area": "Civil",
+  "frase": "Batida entre veículos ou atropelamento, com prejuízo no veículo ou ferimento.",
+  "autor": "Vítima ou dono do veículo atingido",
+  "reu": "Motorista ou dono do veículo processado"
+ },
+ {
   "slug": "furto-estacionamento",
   "titulo": "Furto ou dano em estacionamento",
   "area": "Civil",
   "frase": "Carro, moto, bicicleta ou objeto levado ou danificado na vaga de loja, shopping, hotel ou estacionamento.",
   "autor": "Cliente ou dono do veículo",
   "reu": "Loja, shopping, hotel ou estacionamento"
+ },
+ {
+  "slug": "compra-pela-internet",
+  "titulo": "Compra pela internet: não entrega e golpe",
+  "area": "Consumidor",
+  "frase": "Compra em site ou aplicativo que não chegou, veio diferente, teve a desistência recusada ou era golpe.",
+  "autor": "Consumidor",
+  "reu": "Loja, site de vendas ou empresa de pagamento"
  },
  {
   "slug": "nome-negativado",
@@ -46,6 +62,14 @@
   "frase": "Atraso, cancelamento, embarque negado por excesso de passageiros e mala extraviada em voo nacional ou internacional.",
   "autor": "Passageiro",
   "reu": "Companhia aérea ou agência de viagem"
+ },
+ {
+  "slug": "despejo-e-aluguel",
+  "titulo": "Aluguel atrasado e despejo",
+  "area": "Imobiliário",
+  "frase": "Aluguel ou contas da locação em atraso: ação para retomar o imóvel e cobrar a dívida, ou a defesa de quem mora ou trabalha nele.",
+  "autor": "Quem alugou o imóvel (locador)",
+  "reu": "Inquilino"
  },
  {
   "slug": "cancelamento-plano-de-saude",
