@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-000878596": {
    "quem": "autor",
@@ -180,54 +180,284 @@
    "lado": "neutro",
    "nota": "A locadora recorreu e venceu a disputa sobre honorários após a renovatória perder o objeto. Como as partes já negociavam e assinaram aditivo de renovação antes mesmo da citação, sem a locatária avisar o juiz, os encargos do processo ficaram com a inquilina.",
    "trecho": "AUSÊNCIA DE RESISTÊNCIA DA LOCADORA À RENOVAÇÃO - TRATATIVAS EXTRAJUDICIAIS ANTERIORES AO AJUIZAMENTO - ADITIVO CONTRATUAL CELEBRADO ANTES DA CITAÇÃO"
+  },
+  "STJ-000822840": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Lojista e proprietária recorreram. O STJ limitou a renovação a cinco anos e lembrou que o inquilino pode pedir outra ao fim do período. Não reexaminou o laudo do aluguel nem o pedido da proprietária de retomar o imóvel para fazer obras (Súmula 7).",
+   "trecho": "Cinco anos configura prazo razoável para a renovação do contrato de locação comercial, a qual pode ser requerida novamente pelo locatário ao final do período"
+  },
+  "STJ-949907": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ manteve o aluguel fixado acima do valor pedido na petição inicial. Na ação renovatória, o juiz não fica preso aos valores propostos pelas partes, desde que se apoie em laudo pericial. A ementa não diz quem recorreu.",
+   "trecho": "o magistrado não está adstrito aos valores propostos pelas partes, podendo fixar o aluguel em montante diverso do pleiteado na inicial"
+  },
+  "STJ-000828849": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ decidiu que, se durante a ação renovatória se completar um novo período de cinco anos, o inquilino precisa entrar com outra ação para renovar de novo. O recurso foi negado, e a ementa não diz quem recorreu.",
+   "trecho": "o locatário deve propor nova ação com o intuito de renovar o contrato de locação comercial"
+  },
+  "STJ-1467135": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O STJ manteve a renovação por cinco anos também quando o inquilino soma contratos seguidos para completar o tempo mínimo. O prazo do último contrato, por ser diferente, não muda isso. A ementa não diz quem recorreu.",
+   "trecho": "o prazo de renovação do contrato será de cinco anos, independentemente do prazo do último contrato que completou o quinquênio legalmente exigido"
+  },
+  "STJ-1477320": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma empresa pública federal, dona de boxes em mercado, recorreu contra a renovação e perdeu. O STJ explicou que só ficam fora da Lei de Locações os imóveis da União, estados, municípios, autarquias e fundações públicas.",
+   "trecho": "apenas as locações de imóveis de propriedade da União, Estados, Municípios, autarquias e fundações públicas se excluem da Lei n. 8.245/1991"
+  },
+  "STJ-1489458": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ manteve o aluguel fixado por perícia acima do valor que o locador havia indicado na defesa. Os valores que as partes sugerem são estimativas e não prendem o juiz. A ementa não diz quem recorreu.",
+   "trecho": "o valor indicado pelas partes possui caráter estimativo e não vincula o julgador"
+  },
+  "STJ-1521017": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O recurso contra a renovação foi negado. O STJ aceitou que o inquilino junte os documentos exigidos depois da petição inicial, até a sentença, se houver justificativa e sem prejuízo para a outra parte. Também aceitou somar contratos seguidos para completar cinco anos.",
+   "trecho": "admite a juntada posterior, até a sentença, dos documentos previstos no art. 71 da Lei n. 8.245/1991, quando justificada e sem prejuízo ao contraditório"
+  },
+  "STJ-000814353": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A renovação foi negada porque a ação entrou fora do prazo. O STJ deu razão ao inquilino só em um ponto: ele tem 30 dias para desocupar, contados da intimação da ordem de despejo.",
+   "trecho": "Não sendo renovada a locação, o locatário tem o prazo de 30 (trinta) dias para desocupar o imóvel, contado da intimação da ordem de despejo."
+  },
+  "STJ-1505266": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A locatária recorreu e venceu sobre os juros das diferenças de aluguel. Eles correm da data de pagamento fixada na sentença definitiva ou, se ela não fixar data, da intimação para pagar no cumprimento definitivo.",
+   "trecho": "fluem da data para pagamento fixada na própria sentença transitada em julgado (mora ex re) ou, à falta dessa fixação, da intimação do devedor para pagamento"
+  },
+  "STJ-1527381": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O STJ manteve a renovação, mas reduziu o prazo para cinco anos, mesmo com contrato anterior mais longo. Não reexaminou se um aditivo assinado durante a ação tinha tirado o motivo do processo. A ementa não diz quem recorreu.",
+   "trecho": "limita-se a cinco anos, ainda que o contrato renovando possua vigência superior"
+  },
+  "TJSC-321756698139330433983468726144": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O locador de imóvel usado para antena de celular perdeu o recurso, depois que o STJ mandou o tribunal rever o caso. A locação para antena entra na proteção do ponto, e o dono não provou motivo legal para retomar o imóvel.",
+   "trecho": "Preenchidos os requisitos e não comprovado pelos locadores a existência de óbice à renovação, previstos nos arts. 51 e 52 da Lei 8.245/1991, o pedido deve ser acolhido."
+  },
+  "TJSC-321785496698811678175832844549": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A inquilina, que já tinha conseguido a renovação, recorreu só para cobrar custas e honorários do locador e perdeu. Ele havia concordado com a renovação, pedindo apenas aluguel de R$ 1.000,00, valor que foi aceito.",
+   "trecho": "A concordância do réu com a renovação contratual, condicionada apenas à majoração do aluguel acolhida na sentença, afasta sua sucumbência."
+  },
+  "TJSC-321787860182046635510736525554": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A inquilina, que teve a renovação negada, tentou suspender a ordem de despejo até o julgamento da apelação e perdeu. O tribunal disse que a desocupação é consequência prevista em lei quando a renovação é rejeitada.",
+   "trecho": "CONSEQUÊNCIA DE LEI EM CASO DE REJEIÇÃO DO INTENTO RENOVATÓRIO"
+  },
+  "TJSC-321706292581790861717792619099": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O lojista recorreu contra a negativa da renovação e o despejo por falta de pagamento e perdeu. Faltou a prova de que cumpria o contrato: havia aluguéis em atraso, ação de despejo e execução. A multa por má-fé, de 1% do valor da causa, foi mantida.",
+   "trecho": "CONJUNTO PTOBATÓRIO QUE INDICA INADIMPLÊNCIA DO APELANTE"
+  },
+  "TJSC-321776348161539671776891496213": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A locadora tentou mudar a decisão que reconheceu o direito à renovação e perdeu. Os pagamentos atrasados eram do período da pandemia, e a locadora não cobrou, o que indicou tolerância. O valor do aluguel ainda será apurado.",
+   "trecho": "CONTEXTO EXCEPCIONAL DO PERÍODO PANDÊMICO E CONDUTA DA LOCADORA, QUE NÃO PROMOVEU NENHUM ATO DE COBRANÇA, INDICANDO TOLERÂNCIA/ANUÊNCIA"
+  },
+  "TJSC-321706292581790861717792729048": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Recurso repetido do mesmo lojista, na ação de despejo ligada à renovatória: o tribunal não o analisou e manteve a sentença. A renovação foi negada porque ele não provou o cumprimento do contrato, com aluguéis em atraso.",
+   "trecho": "AUSÊNCIA DO REQUISITO DO INC. II DO ART. 71 DA LEI 8.2451/91"
+  },
+  "TJSC-321722614003120765739178859995": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Na ação de despejo ligada à renovatória, o inquilino que sublocou o terreno perdeu a renovação, porque não explorava ele mesmo a atividade. A sublocatária ganhou indenização e pode reter o imóvel pela usina de concreto que construiu.",
+   "trecho": "SUBLOCAÇÃO DEMONSTRADA A AFASTAR A PRETENSÃO AUTORAL NA HIPÓTESE CONCRETA"
+  },
+  "TJSC-321771433668252936178297482108": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Os dois lados apresentaram embargos de declaração, e o tribunal rejeitou ambos. Continuou valendo a decisão que negou a renovação e fixou o aluguel por perícia. A inquilina alegava, entre outros pontos, os efeitos da pandemia.",
+   "trecho": "julgando improcedente o pedido de renovação e fixando valor de aluguel com base em prova pericial"
+  },
+  "TJSC-321717017121391021872301691114": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O tribunal decidiu que, proposta a ação renovatória de forma regular, o contrato continua até a sentença final. O despejo só cabe se o pedido de renovação for negado. A ementa não diz quem recorreu.",
+   "trecho": "O regular ajuizamento de ação renovatória implica a continuidade da relação contratual até final sentença de mérito."
+  },
+  "TJSC-321784034508165255861459303181": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Inquilina e locadora recorreram e perderam. Ficaram mantidos o aluguel apurado pelo perito do juízo e a renovação por 60 meses, dentro do limite de cinco anos. A locadora não havia contestado o prazo na hora certa.",
+   "trecho": "PRAZO NÃO VINCULADO AO CONTRATO ANTERIOR - LIMITE MÁXIMO DE 5 ANOS"
+  },
+  "TJSC-321780073119972246254200700211": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O inquilino recorreu contra a negativa por falta de prova de que o fiador tinha condições e venceu. O juiz julgou cedo demais, sem deixar produzir provas. A sentença foi anulada e o processo volta para essa etapa.",
+   "trecho": "A improcedência do pedido baseada na insuficiência de provas, sem oportunizar à parte a produção probatória, caracteriza cerceamento de defesa."
+  },
+  "TJSC-321710424386681822111000727301": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O inquilino perdeu a renovação por falta de prova das condições da fiadora, recorreu e venceu. Como ela era a mesma do contrato original, o tribunal presumiu que continuava idônea; havendo dúvida, o juiz deveria abrir a fase de provas.",
+   "trecho": "GARANTIDORA QUE, CONTUDO, PERMANECE A MESMA DO CONTRATO ORIGINAL. PRESUNÇÃO DE IDONEIDADE."
+  },
+  "TJSC-321795533858533320525809579822": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A sublocatária recorreu contra o fim da ação e venceu. O imóvel foi vendido depois que ela entrou na Justiça, e o comprador assume o lugar dos antigos donos no processo. O tribunal não decidiu ainda se ela tem direito à renovação.",
+   "trecho": "ALIENAÇÃO DO IMÓVEL APÓS O AJUIZAMENTO DA AÇÃO, MAS ANTES DA CITAÇÃO"
+  },
+  "TJSC-321755884032019987197996557729": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A inquilina recorreu contra a cobrança das diferenças e venceu em parte. O novo aluguel é devido desde o fim do contrato anterior, mas a correção monetária só corre a partir da entrega do laudo pericial.",
+   "trecho": "NOVO ALUGUEL DEVIDO DESDE O ENCERRAMENTO DO CONTRATO ANTERIOR"
+  },
+  "TJSC-321796417511144865570933008572": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O inquilino tentou barrar a ordem de despejo por falta de pagamento, em contrato sem garantia, e perdeu. O tribunal disse que a ação renovatória não suspende o despejo e que pagar só uma parte ou parcelar a dívida não resolve o atraso.",
+   "trecho": "A ação renovatória não suspende o despejo"
+  },
+  "TJSC-321796146853532590006613272624": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A inquilina teve reconhecida a indenização pela perda do ponto, mas não a renovação, e tentou ficar no imóvel até receber. O tribunal negou: o valor ainda por calcular não impede a desocupação.",
+   "trecho": "O reconhecimento do direito à indenização pela perda do ponto comercial não impede a desocupação do imóvel."
+  },
+  "TJSC-321784726033447838732092127427": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os donos do imóvel recorreram e venceram: a renovação foi negada porque o imóvel seria retomado para uso próprio. Presume-se que o dono diz a verdade, e cabe ao inquilino provar o contrário. Se o uso for outro, a lei prevê punição.",
+   "trecho": "PRESUNÇÃO RELATIVA DE SINCERIDADE DA INTENÇÃO DO LOCADOR. ÔNUS DO LOCATÁRIO DE DESCONSTITUIR A ALEGAÇÃO."
+  },
+  "TJSC-321759354601244472361735169205": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O inquilino entrou com a ação fora do prazo, recorreu e perdeu. O tribunal disse que a notificação extrajudicial e a função social do contrato não mudam o prazo: entre um ano e seis meses antes do fim do contrato.",
+   "trecho": "A ação foi ajuizada fora do interregno legal (entre um ano e seis meses antes do término do contrato), configurando decadência do direito à renovação"
+  },
+  "TJSC-321795787274575092033001240952": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O inquilino de um estacionamento pediu indenização pelo ponto depois do despejo e perdeu. Ele não entrou com a renovatória no prazo, e o contrato virou por prazo indeterminado. Sem direito à renovação, não há indenização, mesmo com nova locação a empresa do ramo.",
+   "trecho": "Sem direito à renovação, não há renovação a ser frustrada nem base legal para a indenização."
+  },
+  "TJSC-321692294896595824310106618774": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A empresa que alugou o imóvel e o sublocou por inteiro recorreu para poder pedir a renovação e perdeu nesse ponto: só o sublocatário pode pedir. O tribunal retirou apenas a multa por falta à audiência de conciliação.",
+   "trecho": "LEGITIMIDADE EXCLUSIVA DO SUBLOCATÁRIO PARA PROPOR A DEMANDAS (51, § 1º, DA LEI DE LOCAÇÕES)"
+  },
+  "TJSC-321740590662992257874706954317": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O inquilino recorreu para baixar o aluguel provisório e perdeu, porque o valor era próximo do que ele mesmo havia oferecido. A lei permite ao dono pedir aluguel provisório de até oitenta por cento do valor que propõe.",
+   "trecho": "não excedente a oitenta por cento do pedido, desde que apresentados elementos hábeis para aferição do justo valor do aluguel"
+  },
+  "STJ-952368": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O STJ manteve a decisão que deixou os donos retomarem parte do imóvel. A lei não proíbe a retomada parcial quando há vários locadores, desde que o negócio possa continuar no restante. O STJ não reexaminou se o pedido era sincero (Súmula 7).",
+   "trecho": "não proíbe a retomada parcial em contratos com pluralidade de locadores, desde que não inviabilize por completo o negócio do locatário"
+  },
+  "TJSC-321790074243954216576000927342": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O inquilino, despejado, pediu indenização pelas obras e pelo ponto e perdeu. O contrato dizia que as obras ficariam para a locadora sem pagamento, e ele não entrou com a ação renovatória no prazo.",
+   "trecho": "Ausente o ajuizamento tempestivo da ação renovatória no prazo do art. 51, § 5º, da Lei n. 8.245/1991, não se configura direito à reparação"
+  },
+  "TJSC-321753181732391480097645903070": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O dono recorreu para aumentar o aluguel provisório e perdeu. Sem perícia pronta e sem prova do valor de mercado, o tribunal aceitou a média das propostas das partes até o fim da avaliação.",
+   "trecho": "CRITÉRIO TEMPORÁRIO E RAZOÁVEL DIANTE DA AUSÊNCIA DE PROVA TÉCNICA"
+  },
+  "TJSC-321786478271381134705832598248": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A locadora de terreno usado para antena de telefonia recorreu contra a renovação e perdeu. Os requisitos estavam presentes, o mato em volta da antena não era descumprimento grave e o aviso de que não queria renovar não impede a renovação.",
+   "trecho": "A notificação extrajudicial de desinteresse da locadora não afasta o direito à renovação compulsória"
+  },
+  "TJSC-321684350730892127816998229128": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A inquilina recorreu contra a negativa da renovação e perdeu. Os contratos escritos somavam mais de cinco anos, mas ela não explorava o comércio havia três anos sem interrupção. Os requisitos precisam estar todos presentes.",
+   "trecho": "AUSÊNCIA DE EXPLORAÇÃO COMERCIAL PELA LOCATÁRIA PELO PRAZO MÍNIMO E ININTERRUPTO DE TRÊS ANOS"
+  },
+  "TJSC-321779817598195230217414721388": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O inquilino recorreu e ganhou indenização pela perda do ponto. Ele cumpria os requisitos da renovação, contando o tempo dos titulares anteriores do mesmo negócio, mas o dono negociou o imóvel com outra pessoa (permuta).",
+   "trecho": "IMPOSSIBILIDADE DE RENOVAÇÃO DIANTE DE CIRCUNSTÂNCIA SUPERVENIENTE CONSISTENTE NA NEGOCIAÇÃO DO IMÓVEL COM TERCEIRO (PERMUTA)"
   }
  },
  "resumo": {
-  "frase": "Para renovar judicialmente a locação comercial e proteger o ponto, o comerciante precisa cumprir todos os requisitos legais de forma cumulativa: contratos escritos e ininterruptos por pelo menos cinco anos, exploração do mesmo ramo, ação proposta dentro do prazo decadencial e prova do exato cumprimento do contrato e da idoneidade dos fiadores. Quando deferida, a renovação compulsória tem prazo máximo de cinco anos e o valor do aluguel é apurado por perícia judicial.",
+  "frase": "É preciso contrato escrito, cinco anos somados sem falha, três anos no mesmo ramo, contas em dia e ação proposta entre um ano e seis meses antes do fim do contrato. Quem cumpre tudo pode renovar por até cinco anos. Quem perde o prazo fica sem a renovação e sem a indenização pelo ponto.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Requisitos cumulativos: contrato escrito, ramo e adimplência",
-    "texto": "Os tribunais exigem o preenchimento rigoroso de todos os requisitos dos arts. 51 e 71 da Lei de Locações: a renovação foi negada quando houve contrato verbal ou interrupção entre vínculos sucessivos [TJSC-321678736172990223628266139393] [STJ-1513578], falta de contrato escrito pelo prazo mínimo [TJSC-321791381680376479221001808967] ou sublocação sem exploração direta da atividade [TJSC-321722614003120765739178779209]. Atrasar aluguéis, deixar de fazer seguro contra incêndio ou sublocar sem autorização também impede a renovação [TJSC-321782423848491501350712520636] [TJSC-321797261483723077726056796044]. Além disso, o STJ afirmou que cabe ao próprio inquilino provar desde a inicial a quitação de obrigações e a capacidade financeira atual dos fiadores, sem inversão do ônus da prova [STJ-930120]."
+    "titulo": "Requisitos: precisa cumprir todos",
+    "texto": "A lei pede contrato escrito com prazo certo, soma de cinco anos, três anos no mesmo ramo e ação no prazo [TJSC-321786478271381134705832598248]. Ficou sem renovação quem teve contrato verbal no meio da sequência [TJSC-321678736172990223628266139393], intervalo entre dois contratos [STJ-1513578] ou menos de três anos de atividade [TJSC-321684350730892127816998229128]. Se o ponto todo foi sublocado, só o sublocatário pode pedir [TJSC-321692294896595824310106618774]. A regra vale para antena de celular [TJSC-321786478271381134705832598248] e imóvel de empresa pública [STJ-1477320]."
    },
    {
-    "titulo": "Prazo decadencial e indenização pelo fundo de comércio",
-    "texto": "Perder o prazo legal para propor a ação renovatória transforma o contrato em locação por prazo indeterminado e elimina tanto a renovação compulsória quanto o direito à indenização pelo ponto comercial [STJ-1488582] [STJ-1474574] [TJSC-321783456055239470928935026788]. Nos casos lidos do STJ, nem a longa exploração do ponto nem eventual notificação extrajudicial do locador sobre retomada para uso próprio dispensam o ajuizamento tempestivo da ação [STJ-1488582] [STJ-1474574]."
+    "titulo": "Prazo: de um ano a seis meses antes do fim",
+    "texto": "A ação tem de entrar entre um ano e seis meses antes do fim do contrato. Notificação fora da Justiça não muda esse prazo [TJSC-321759354601244472361735169205] [STJ-1488582]. Quem perde a data e continua no imóvel fica com contrato por prazo indeterminado, e o dono pode pedir a saída em 30 dias, sem dar motivo [TJSC-321795787274575092033001240952]. Se a ação demorar e se completarem mais cinco anos, é preciso entrar com outra [STJ-000828849]."
    },
    {
-    "titulo": "Prazo máximo de cinco anos e proteção do ponto",
-    "texto": "Mesmo quando o contrato original tinha vigência superior, tanto o STJ quanto o TJSC limitam a prorrogação judicial da locação comercial ao teto legal de cinco anos [STJ-000815583] [STJ-941890] [STJ-1445869] [TJSC-321726523509503163819408401798]. Nos casos lidos do TJSC, a proteção da renovatória alcançou área locada para estação de telefonia (ERB), rejeitou-se a retomada para uso próprio sem prova concreta da destinação [TJSC-321785346732889604857184254774] e manteve-se a eficácia imediata da sentença de renovação durante a apelação [TJSC-321797611979333978977846033299]."
+    "titulo": "Contas em dia e fiador com condições",
+    "texto": "Aluguel atrasado, falta de seguro contra incêndio e sublocação sem autorização levaram à negativa [TJSC-321782423848491501350712520636] [TJSC-321797261483723077726056796044]. A prova é do inquilino. Para o STJ (outubro de 2025), isso inclui provar que o fiador tem condições, mesmo sendo o de antes [STJ-930120]. Os documentos podem vir até a sentença, se houver justificativa [STJ-1521017]. O outro lado: atraso na pandemia, tolerado pela dona, não impediu a renovação [TJSC-321776348161539671776891496213]."
    },
    {
-    "titulo": "Valor do aluguel, perícia e juros sobre diferenças",
-    "texto": "Quando há divergência sobre o novo aluguel, o valor é definido por laudo pericial judicial submetido ao contraditório [STJ-941890] [TJSC-321764179072481228788228477931], determinando-se nova perícia se o laudo for insuficiente [STJ-000829368] ou se o juiz aplicar aumento contratual de 25% sem prova técnica [TJSC-321797613039776868010060348496]. Em shopping center, o TJSC preservou o aluguel percentual contratado por faltar fato imprevisível [TJSC-321726523509503163819408401798] e manteve o índice original de reajuste [TJSC-321785346732889604857184254774]. Já o STJ fixou que os juros de mora sobre as diferenças de aluguel só correm a partir da intimação no cumprimento definitivo de sentença [STJ-000878596] [STJ-1129331]."
+    "titulo": "Quando o dono pode retomar o imóvel",
+    "texto": "O dono pode recusar a renovação para usar o imóvel ele mesmo. Em julho de 2026, duas câmaras do TJSC decidiram diferente sobre a prova: a 3ª presumiu que o dono diz a verdade e deixou a prova contrária com o inquilino [TJSC-321784726033447838732092127427]; a 8ª exigiu que o dono mostre o uso concreto que pretende dar [TJSC-321785346732889604857184254774]. O STJ manteve a retomada de só uma parte, porque o negócio podia continuar no resto [STJ-952368]. Só avisar que não quer renovar não basta [TJSC-321786478271381134705832598248]."
    },
    {
-    "titulo": "Custas e honorários conforme quem deu causa à ação",
-    "texto": "Quando a renovatória termina por acordo extrajudicial ou reconhecimento imediato do pedido, os casos lidos do TJSC definem os honorários pelo princípio da causalidade: se a locadora ignorou notificação prévia e forçou o processo, ela paga os encargos [TJSC-321715094287006805431728441908]; mas se o inquilino acionou a Justiça sem provar recusa ou já negociava aditivo assinado antes da citação, os ônus ficam com o locatário [TJSC-321793902791300044204363413952] [TJSC-321797248158056225320114589150]."
+    "titulo": "Indenização pela perda do ponto",
+    "texto": "Sem ação no prazo, não há indenização pelo ponto [TJSC-321795787274575092033001240952], nem quando o dono avisou antes que queria o imóvel para si [STJ-1488582]. Quem cumpria os requisitos pode receber no lugar da renovação: foi o caso do dono que negociou o imóvel com outra pessoa, em uma permuta [TJSC-321779817598195230217414721388]. Ter direito à indenização não permite ficar no imóvel até receber [TJSC-321796146853532590006613272624]."
+   },
+   {
+    "titulo": "Novo contrato: até cinco anos, aluguel por perícia",
+    "texto": "A Justiça renova por até cinco anos, mesmo que o contrato fosse mais longo [STJ-1527381] [STJ-000815583], e o inquilino pode pedir de novo depois [STJ-000822840]. O aluguel sai de perícia, e o juiz não fica preso aos valores das partes [STJ-949907] [STJ-1489458]. Em shopping, o TJSC manteve o percentual sobre as vendas, por falta de fato imprevisível [TJSC-321726523509503163819408401798]. O valor novo vale desde o fim do contrato anterior [TJSC-321755884032019987197996557729]. Os juros sobre a diferença correm da data marcada na sentença definitiva ou, sem data, da intimação para pagar [STJ-1505266]."
+   },
+   {
+    "titulo": "Durante o processo e quem paga os custos",
+    "texto": "O contrato continua até a sentença [TJSC-321717017121391021872301691114], mas a ação não segura o despejo por falta de pagamento [TJSC-321796417511144865570933008572]. O dono pode pedir aluguel provisório de até oitenta por cento do que propõe [TJSC-321740590662992257874706954317]. Pedir para rever o valor do aluguel é outra ação, que pode correr ao mesmo tempo [TJSC-321797611979333978977846033299]. Negada a renovação, a saída é em 30 dias [STJ-000814353]. Os custos ficam com quem provocou o processo: a locadora que ignorou a notificação [TJSC-321715094287006805431728441908] ou o inquilino que não provou recusa [TJSC-321793902791300044204363413952]."
    }
   ],
   "favor": [
-   "STJ-000878596",
-   "STJ-000815583",
+   "TJSC-321786478271381134705832598248",
    "TJSC-321785346732889604857184254774",
-   "TJSC-321764179072481228788228477931",
-   "TJSC-321797611979333978977846033299",
-   "TJSC-321797613039776868010060348496"
+   "TJSC-321779817598195230217414721388",
+   "STJ-1521017",
+   "STJ-1477320",
+   "TJSC-321776348161539671776891496213"
   ],
   "contra": [
    "STJ-1488582",
    "STJ-930120",
-   "STJ-1474574",
-   "TJSC-321782423848491501350712520636",
-   "TJSC-321678736172990223628266139393",
+   "TJSC-321784726033447838732092127427",
+   "TJSC-321759354601244472361735169205",
+   "TJSC-321684350730892127816998229128",
    "TJSC-321797261483723077726056796044"
   ],
   "tribunais": {
-   "STJ": "Nos casos lidos, o STJ exige o cumprimento estrito dos requisitos legais e o ajuizamento no prazo decadencial até para indenização do fundo de comércio [STJ-1488582], atribuindo ao inquilino o ônus de provar quitação e idoneidade dos fiadores [STJ-930120]. Limita a renovação ao máximo de cinco anos [STJ-000815583] [STJ-941890] e fixa juros sobre diferenças de aluguel apenas a partir da intimação no cumprimento de sentença [STJ-000878596].",
-   "TJSC": "O TJSC também nega a renovação diante de contrato verbal [TJSC-321678736172990223628266139393] ou de descumprimento contratual como atraso de aluguéis e falta de seguro [TJSC-321797261483723077726056796044], e limita o prazo a cinco anos [TJSC-321726523509503163819408401798]. Presentes os requisitos, garante a renovação, rejeita retomada sem prova concreta [TJSC-321785346732889604857184254774] e apoia o novo aluguel em perícia judicial [TJSC-321764179072481228788228477931].",
-   "relacao": "igual",
-   "comparacao": "Os dois tribunais seguem as mesmas regras da Lei de Locações: exigem o cumprimento integral dos requisitos legais e do prazo decadencial, limitam a renovação compulsória a no máximo cinco anos mesmo em contratos mais longos e definem o novo aluguel com base em perícia judicial, preservando cláusulas válidas do contrato."
+   "STJ": "Cobra os requisitos à risca: sem ação no prazo, não há renovação nem indenização pelo ponto [STJ-1488582], e é o inquilino quem prova as contas em dia e as condições do fiador, mesmo que ele seja o de antes [STJ-930120]. Aceita documentos até a sentença, com justificativa [STJ-1521017], e limita a renovação a cinco anos [STJ-1527381].",
+   "TJSC": "Aplica os mesmos requisitos [TJSC-321786478271381134705832598248], o mesmo prazo [TJSC-321759354601244472361735169205] e o limite de cinco anos [TJSC-321784034508165255861459303181]. Sobre o fiador, anulou sentenças que negaram a renovação sem abrir a fase de provas [TJSC-321780073119972246254200700211] e, em março de 2024, presumiu que a fiadora do contrato antigo continuava com condições [TJSC-321710424386681822111000727301].",
+   "relacao": "parte",
+   "comparacao": "Os dois cobram os mesmos requisitos, o mesmo prazo e o limite de cinco anos. A diferença está no fiador que já era do contrato antigo: uma câmara do TJSC presumiu, em março de 2024, que ele continuava com condições; o STJ decidiu, em outubro de 2025, que o inquilino precisa provar isso."
   }
  },
  "retrato": {

@@ -1,10 +1,10 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-925776": {
    "quem": "reu",
    "lado": "favor",
-   "nota": "A parte vendedora ou compradora recorreu alegando que o contrato de locação não estava averbado na matrícula. O STJ manteve a anulação da venda em favor da inquilina: provada a ciência inequívoca do comprador sobre a locação, dispensa-se a averbação prévia, e rever provas esbarra na Súmula 7.",
+   "nota": "O contrato de aluguel não estava averbado na matrícula, mas ficou provado que o comprador sabia da locação. O STJ manteve a preferência da inquilina e a anulação da venda. Nesse caso, a averbação foi dispensada, e as provas não foram reexaminadas.",
    "trecho": "A jurisprudência deste Tribunal perfilha o entendimento de que, nesse caso, o registro do contrato de locação é desnecessário para que opere efeitos em relação ao terceiro (comprador) ciente."
   },
   "TJSC-321696346740967231405475665443": {
@@ -121,14 +121,8 @@
    "nota": "Os coproprietários de imóvel rural recorreram da decadência (com honorários elevados em 2%, somando 12%). O TJSC manteve a extinção: eles confessaram ciência da venda sem depositar o preço em 180 dias, prazo que não depende do registro da escritura nem de autorização judicial para emitir guia de depósito.",
    "trecho": "A ciência inequívoca da alienação de fração ideal de imóvel em condomínio pro indiviso constitui o termo inicial do prazo decadencial de cento e oitenta dias previsto no art. 504 do Código Civil"
   },
-  "TJSC-321761766325472401974956341977": {
-   "quem": null,
-   "lado": "neutro",
-   "nota": "O acórdão não tratou de preferência na venda de imóvel a inquilino ou coproprietário, mas de execução de dívida de condomínio edilício: o TJSC autorizou penhorar o imóvel mesmo em alienação fiduciária, mediante citação do banco, que mantém preferência apenas no recebimento do crédito do leilão.",
-   "trecho": "A instituição financeira possui o direito de preferência na satisfação do crédito resultante de eventual alienação do imóvel sujeito à penhora"
-  },
   "TJSC-321733244050674382253836197700": {
-   "quem": null,
+   "quem": "reu",
    "lado": "contra",
    "nota": "Em ação de alienação judicial de bem comum, o TJSC acolheu o recurso para reconhecer a decadência do direito de preferência dos coproprietários: a venda da fração ideal fora comunicada nos autos e transcorreram 180 dias sem ação anulatória nem depósito do preço, validando o negócio com o terceiro.",
    "trecho": "AUSÊNCIA DE AJUIZAMENTO DE AÇÃO ANULATÓRIA OU DE ADJUDICAÇÃO COMPULSÓRIA E DE DEPÓSITO DO PREÇO NO PRAZO DE CENTO E OITENTA DIAS. EXEGESE DO ART. 504 DO CÓDIGO CIVIL. DECADÊNCIA CONFIGURADA."
@@ -145,12 +139,6 @@
    "nota": "Uma das autoras e o réu recorreram para homologar acordo parcial em ação de rescisão e posse. Sem julgar o mérito da preferência, o TJSC homologou a transação: eventual inobservância do direito de preferência de outra coproprietária não anula o acordo e deve ser discutida em ação própria.",
    "trecho": "O direito de preferência do coproprietário não impede, por si só, a homologação da transação, devendo ser discutido em ação própria."
   },
-  "STJ-000873598": {
-   "quem": "reu",
-   "lado": "neutro",
-   "nota": "O acórdão não tratou de preferência na venda do imóvel, mas de cláusula de preferência comercial temporária em locação de shopping center (tenant mix). O STJ deu provimento ao recurso do empreendedor: em contrato empresarial, a limitação temporal claramente redigida não é abusiva.",
-   "trecho": "a previsão de preferência apenas temporária não trouxe excessiva desvantagem para o locatário, seja porque a cláusula estava claramente redigida"
-  },
   "STJ-955005": {
    "quem": "autor",
    "lado": "favor",
@@ -158,7 +146,7 @@
    "trecho": "Aplica-se o princípio da saisine e o regime do condomínio da herança, com direito de preferência do coerdeiro na cessão de direitos hereditários (arts. 1.794 e 1.795 do CC)"
   },
   "TJSC-321795708108308010233644114879": {
-   "quem": null,
+   "quem": "autor",
    "lado": "favor",
    "nota": "Em alienação judicial de bem comum avaliado em R$ 220.000,00, um coproprietário recorreu para fixar mínimo de 80% no segundo leilão (ante concordância da outra parte, em vez de 50%) e garantir preferência. O TJSC acolheu: desinteresse anterior pela avaliação não implica renúncia antecipada no leilão.",
    "trecho": "A declaração do agravante na origem de que, naquele momento, não pretendia adquirir a quota da agravada pelo valor da avaliação não constitui renúncia antecipada"
@@ -180,87 +168,305 @@
    "lado": "neutro",
    "nota": "Um terceiro coproprietário impugnou acordo homologado em ação de cobrança com dação em pagamento de 50% de salas comerciais, alegando violação de preferência. O STJ negou o recurso sem julgar o mérito da preferência: acordo tem efeito entre as partes e eventual invalidação exige ação autônoma.",
    "trecho": "A autocomposição homologada pode envolver relação não deduzida em juízo, mas sua eficácia é inter partes; eventual invalidação do acordo homologado demanda ação própria"
+  },
+  "STJ-923919": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Um imóvel que não pode ser dividido foi penhorado por dívida de um dos donos. O STJ disse que o cônjuge que não deve pode comprar o bem com preferência no leilão e que a parte dele é calculada pelo valor da avaliação, não pelo preço do leilão.",
+   "trecho": "a quota-parte do coproprietário alheio à execução, que exerce o direito de preferência na arrematação, deve ser calculada sobre o valor da avaliação do bem"
+  },
+  "STJ-942089": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem arrendava a terra pediu preferência na venda, mas o negócio foi desfeito. O STJ manteve o fim da ação: a preferência só existe se houver venda de fato, e saber que o dono estava negociando não basta.",
+   "trecho": "O direito de preferência não se consolida com a mera ciência da negociação nem subsiste após o desfazimento do negócio"
+  },
+  "STJ-000836973": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O dono de uma parte de imóvel rural vendeu sua fração ao arrendatário sem avisar os outros donos. O STJ manteve a preferência deles: em imóvel que não pode ser dividido, o coproprietário vem antes do arrendatário.",
+   "trecho": "o arrendatário não detém preferência em relação ao coproprietário na aquisição de fração ideal do imóvel"
+  },
+  "STJ-000882862": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O arrendatário rural não foi avisado da venda. O STJ decidiu que o preço a depositar deve ter correção monetária, que só repõe a perda do valor da moeda, e abriu prazo para o depósito. A ementa não diz quem recorreu.",
+   "trecho": "A correção monetária não se constitui em um plus mas, tão somente, na recomposição do valor da moeda defasada pelo tempo."
+  },
+  "STJ-1474144": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O arrendatário rural entrou na Justiça quando a venda já tinha sido desfeita e o imóvel voltara ao dono. O STJ manteve o fim da ação: sem comprador no lugar do qual ele pudesse entrar, não há preferência a exercer.",
+   "trecho": "O direito de preferência do arrendatário pressupõe alienação válida a terceiro."
+  },
+  "STJ-942076": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O arrendatário rural não foi avisado da venda, mas perdeu a ação. O STJ disse que o prazo é de seis meses a partir do registro da venda no cartório e que é preciso depositar o preço. A falta de aviso, sozinha, não anulou a venda.",
+   "trecho": "a decadência de 6 (seis) meses se opera a partir da transcrição do ato de alienação no Registro de Imóveis"
+  },
+  "STJ-000878296": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O arrendatário rural não avisado depositou a soma atualizada dos preços dos contratos. O STJ manteve o depósito de R$776.199,65 como correto e não aceitou o valor bem maior registrado anos depois, já com a ação em curso.",
+   "trecho": "o preço a ser depositado pelo arrendatário é aquele consignado na escritura pública de compra e venda registrada em cartório"
+  },
+  "STJ-1488897": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A sentença deu a preferência ao arrendatário rural, desde que ele depositasse o preço em prazo fixo. Ele esperou o fim dos recursos e perdeu o direito. O STJ disse que o recurso não para esse prazo.",
+   "trecho": "A fixação, em sentença, de prazo para o depósito do preço como condição para o exercício do direito de preferência constitui ônus de natureza material"
+  },
+  "STJ-1488898": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os autores ganharam a preferência em arrendamento rural, mas tinham de completar o depósito em prazo marcado e não completaram. O STJ manteve a perda do direito: o recurso da outra parte não suspende essa obrigação.",
+   "trecho": "A inércia da parte em cumprir a determinação judicial no prazo assinalado pelo juiz sentenciante, contra o qual não se insurgiu, acarreta a preclusão e a perda do direito."
+  },
+  "STJ-1489032": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Um grande produtor rural que arrendava terra pediu a preferência do Estatuto da Terra e perdeu. A Justiça estadual entendeu que ele não tem a vulnerabilidade social que essa lei protege, e o STJ não reexaminou as provas.",
+   "trecho": "não preenche os requisitos de vulnerabilidade social do Estatuto da Terra por se tratar de grande produtor rural"
+  },
+  "STJ-1469517": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O coproprietário depositou R$ 5.000.000,00, valor que constava do registro, mas perdeu. O STJ explicou que o preço da escritura pode ser contestado com outras provas. Ele sabia que o negócio real era maior, e o depósito foi insuficiente.",
+   "trecho": "ambos não conferem presunção absoluta ao preço, sujeito a prova em contrário"
+  },
+  "STJ-1469383": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pedia a preferência em parte de imóvel rural depositou menos que o preço da escritura, dizendo que ele era falso, mas não provou. O STJ manteve a perda da ação e não reexaminou as provas.",
+   "trecho": "descumprimento do requisito objetivo e legal do depósito integral do preço consignado na escritura pública de alienação"
+  },
+  "TJSC-321691615906405736468793808171": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O inquilino foi avisado e pôde comprar pelo mesmo preço e nas mesmas condições do outro interessado. O tribunal negou indenização: o dono não precisa oferecer primeiro ao inquilino, e este não escolhe a forma de pagamento.",
+   "trecho": "A obrigação do locador é apenas notificar o locatário e permitir que ele tenha preferência na aquisição do bem"
+  },
+  "TJSC-321761216861465918837678960089": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Um filho pediu preferência sobre a terra da mãe, dizendo que tinha arrendamento verbal, e perdeu. As provas não mostraram o contrato, e uso eventual do pasto entre familiares não é arrendamento rural.",
+   "trecho": "USO EVENTUAL DE INVERNO PARA PASTAGEM EM ARRANJOS FAMILIARES QUE NÃO SE CONFUNDE COM ARRENDAMENTO RURAL"
+  },
+  "TJSC-321785496698811678175841476027": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O comprador recorreu e venceu quase tudo. O arrendatário quis usar a preferência só sobre uma parte da terra vendida. O tribunal disse que ele deveria aceitar as mesmas condições do negócio e deu a posse ao comprador.",
+   "trecho": "EXIGÊNCIA NÃO CUMPRIDA PELO ARRENDATÁRIO, QUE EXERCEU DIREITO DE PREFERÊNCIA APENAS SOBRE PARCELA DA ÁREA DO IMÓVEL"
+  },
+  "TJSC-321791490945149449961457105326": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O coproprietário recebeu o aviso da venda por WhatsApp e não respondeu. O tribunal manteve a venda a outra pessoa: a lei não exige forma especial para o aviso, e o recebimento da mensagem não foi negado.",
+   "trecho": "INEXISTÊNCIA DE ESPECIFICAÇÃO LEGAL QUANTO À FORMA DE CIENTIFICAÇÃO. MENSAGEM ENVIADA POR APLICATIVO WHATSAPP."
+  },
+  "TJSC-321671142959660038622238577824": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O tribunal garantiu a preferência ao arrendatário rural com contrato verbal, porque não havia prova de que ele foi avisado da venda. Mas ele terá de pagar o preço real, que as provas mostraram ser bem maior que o da escritura.",
+   "trecho": "AUSÊNCIA DE PROVA DA NOTIFICAÇÃO DO ARRENDATÁRIO A FIM DE EXERCER SEU DIREITO DE PREFERÊNCIA"
+  },
+  "TJSC-321721666604261253100395859227": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A inquilina negociava a compra e esperava documentos das donas para o financiamento, mas elas venderam o imóvel a outra pessoa sem avisar. O tribunal manteve a indenização, inclusive por dano moral.",
+   "trecho": "VIOLAÇÃO À BOA-FÉ CONTRATUAL E AO DIREITO DE PREFERÊNCIA INCONTESTE"
+  },
+  "TJSC-321745604151894731780024673425": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem arrematou o imóvel em leilão eletrônico recorreu e perdeu. O site não aceitava lance igual, e por isso o coproprietário não pôde usar a preferência que já tinha avisado querer exercer. A arrematação ficou anulada.",
+   "trecho": "PLATAFORMA, CONTUDO, QUE INVIABILIZA A OFERTA DE LANCES DE IGUAL VALOR"
+  },
+  "TJSC-321765538985386756210219741817": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os ocupantes da terra pagavam aos donos uma porcentagem da venda da erva-mate. O tribunal viu aí parceria rural, e não arrendamento, que tem pagamento fixo. A preferência na compra não vale para a parceria.",
+   "trecho": "QUE NÃO SE ESTENDE À HIPÓTESE DE PARCERIA RURAL"
+  },
+  "TJSC-321723662182850325469084450271": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "As inquilinas de sala comercial pediram indenização por não terem tido a preferência e perderam. O tribunal exigiu ação em seis meses, depósito do preço e contrato averbado na matrícula 30 dias antes da venda.",
+   "trecho": "RECORRENTES QUE NÃO CUMPRIRAM OS REQUISITOS PREVISTOS NA LEI DO INQUILINATO"
+  },
+  "TJSC-321783227223927259007007223174": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Inquilinos tinham conseguido anular a venda, mas o imóvel foi comprado com financiamento da Caixa. O tribunal anulou a sentença e mandou o caso para a Justiça Federal, sem decidir se houve preferência.",
+   "trecho": "NECESSIDADE DE REMESSA DOS AUTOS À JUSTIÇA FEDERAL"
+  },
+  "TJSC-321797447126178388630062229100": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os donos que queriam ficar com o imóvel pediram para comprar juntos a parte do que quer sair. O tribunal aceitou a compra em conjunto, mas só na hora da venda judicial, e não já pelo valor da avaliação.",
+   "trecho": "O art. 1.322 do Código Civil não impede o exercício conjunto do direito de preferência pelos demais condôminos."
+  },
+  "TJSC-321682528232080729865879665082": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O inquilino disse que os aluguéis ficaram suspensos enquanto ele tratava da compra do imóvel. O tribunal não aceitou: o dono avisou da preferência, mas não há prova de que ele aceitou a proposta. Os aluguéis são devidos.",
+   "trecho": "AUSÊNCIA DE COMPROVAÇÃO DE ACEITAÇÃO DA PROPOSTA PELO LOCATÁRIO"
+  },
+  "TJSC-321756720201621369855762921375": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Metade do imóvel era do marido da devedora, que não foi avisado do leilão. O tribunal desfez a transferência do bem ao credor, para que ele possa usar a preferência que a lei dá ao coproprietário e ao cônjuge.",
+   "trecho": "NECESSIDADE DE INTIMAÇÃO DO COPROPRIETÁRIO PARA EXERCER O SEU DIREITO DE PREFERÊNCIA NA ARREMATAÇÃO"
+  },
+  "TJSC-321753906241713934050431909658": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em inventário, duas herdeiras cederam suas partes. Outro herdeiro havia pedido preferência, e o juiz não analisou. O tribunal anulou a sentença para que ele possa comprar, respeitada a proporção de cada herdeiro.",
+   "trecho": "POSSIBILITAR AO RECORRENTE À AQUISIÇÃO DO QUINHÃO CEDIDO POR DUAS COERDEIRAS"
+  },
+  "TJSC-321764971345955005740668549187": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Em ação sobre preferência e renovação de arrendamento rural, o réu apontou falhas na decisão. O tribunal só esclareceu que cada réu paga metade das despesas do processo. A ementa não explica o que foi decidido sobre a preferência.",
+   "trecho": "DEFINIÇÃO DE QUE CADA RÉU RESPONDERÁ POR METADE DOS ENCARGOS"
+  },
+  "TJSC-321747942322836155055042719303": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O caso é de indenização pelo fim antecipado de um arrendamento rural, sem aviso. O tribunal citou o prazo ligado à preferência só para dizer que ele não serve para calcular o que o arrendatário deixou de ganhar.",
+   "trecho": "PRAZO RELATIVO A DIREITO DE PREFERÊNCIA. INAPLICABILIDADE."
+  },
+  "TJSC-321797361977931065662589279443": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma empresa usava o imóvel de graça, por empréstimo verbal, e pediu para anular a venda. Perdeu: quem recebe imóvel emprestado não tem preferência por lei, e conversas em aplicativo não criaram essa obrigação para sempre.",
+   "trecho": "O comodato verbal confere ao comodatário somente a posse direta e precária do imóvel e não lhe assegura direito legal de preferência em caso de alienação."
+  },
+  "TJSC-321792152736819286860839591251": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O ocupante comprou o imóvel, não pagou o saldo e depois pediu indenização por perda da preferência. O tribunal negou: a venda foi feita a ele mesmo, e o imóvel não foi vendido a mais ninguém.",
+   "trecho": "O direito de preferência pressupõe efetiva preterição do locatário."
+  },
+  "STJ-930268": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O inquilino quis anular o leilão do imóvel, que o banco tomou por falta de pagamento do financiamento. O STJ negou: a preferência do inquilino não vale nesse tipo de leilão, e a do devedor do financiamento é só dele.",
+   "trecho": "não alcança hipóteses de consolidação da propriedade fiduciária ou de alienação em leilão extrajudicial"
+  },
+  "TJSC-321739812544021372332578377782": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dona de parte de imóvel rural pediu preferência e perdeu. As partes já estavam cercadas e separadas. Além disso, ela depositou R$ 150.000,00, e o preço real foi de R$ 270.000,00, mesmo com valor menor na escritura.",
+   "trecho": "somente se aplica a bens indivisíveis, o que não se verifica no caso concreto"
+  },
+  "TJSC-321743681918371174328414566964": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O inquilino foi avisado no prazo, mas fez uma proposta pior que a aceita pelo vendedor. O tribunal manteve a venda e negou indenização. O dono pode negociar com outros, se der ao inquilino a chance de igualar a proposta.",
+   "trecho": "apresentou proposta diversa e menos vantajosa que a aceita pelo vendedor"
+  },
+  "TJSC-321693136449467478389752439380": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O inquilino pediu para comprar o imóvel ou ser indenizado e perdeu. O contrato não estava averbado na matrícula, ele não depositou o preço e não provou prejuízo.",
+   "trecho": "AUSÊNCIA DE AVERBAÇÃO DO PACTO NA MATRÍCULA DO IMÓVEL"
   }
  },
  "resumo": {
-  "frase": "Se o imóvel alugado ou em condomínio indivisível for vendido sem oferta prévia nas mesmas condições, o preterido pode pedir para ficar com o bem depositando o preço no prazo legal — mas a locação exige, em regra, contrato averbado na matrícula, enquanto o condômino tem prazo decadencial de 180 dias. Quando falta averbação na locação, há divergência sobre dispensá-la se o comprador sabia do aluguel, e a indenização por perdas e danos depende de prova do prejuízo.",
+  "frase": "Têm preferência o inquilino, o dono de outra parte de imóvel que não se divide, o arrendatário rural e o herdeiro. Quem não foi avisado pode ficar com o imóvel, se pedir no prazo e depositar o preço. O inquilino precisa, em regra, ter o contrato averbado na matrícula.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Locação: averbação na matrícula e ciência do comprador",
-    "texto": "Para o inquilino adjudicar o imóvel alugado (art. 33 da Lei 8.245/1991), a regra geral exige contrato averbado na matrícula antes da venda e depósito do preço [TJSC-321696346740967231405475665443] [STJ-1449256]. Porém, nos casos lidos, há divergência mesmo dentro do STJ: a Terceira Turma dispensou a averbação e manteve a anulação da venda quando ficou provada a ciência inequívoca do comprador sobre a locação [STJ-925776], enquanto a Quarta Turma manteve decisão que exigiu a averbação prévia [STJ-1449256]. No TJSC, a dispensa só foi admitida em tese mediante prova robusta tanto da ciência do comprador quanto de fraude ou simulação [TJSC-321776194251650734427726002563]. Para perdas e danos sem adjudicação, o TJSC exigiu prova do prejuízo e da capacidade financeira do inquilino na época da venda [TJSC-321760635774622777956561622280], e o STJ também afastou indenização sem danos comprovados [STJ-1449256]."
+    "titulo": "Inquilino: contrato averbado na matrícula",
+    "texto": "Para ficar com o imóvel, o inquilino precisa averbar o contrato na matrícula 30 dias antes da venda, pedir em seis meses e depositar o preço e as despesas [TJSC-321723662182850325469084450271] [TJSC-321776194251650734427726002563]. As turmas do STJ não decidiram igual quando falta a averbação: a Terceira a dispensou, em 08/09/2025, porque o comprador sabia do aluguel [STJ-925776]; a Quarta a exigiu, em 22/06/2026 [STJ-1449256]."
    },
    {
-    "titulo": "Condomínio indivisível e prazo de 180 dias com depósito",
-    "texto": "Na venda de fração ideal de imóvel indivisível (art. 504 do CC), o coproprietário preterido precisa ajuizar a ação e depositar integralmente o preço no prazo decadencial de 180 dias [STJ-1475519] [STJ-954891] [TJSC-321733244050674382253836197700]. O prazo conta da ciência inequívoca da venda — dispensando o registro da escritura se o condômino já sabia [TJSC-321794506393717309127640497363] — ou do registro em cartório quando não há prova de ciência prévia [TJSC-321743426544810541462251525545]. Aguardar autorização judicial para depositar ou esperar financiamento não suspende os 180 dias [STJ-954891] [TJSC-321794506393717309127640497363]. A regra não vale para imóvel divisível ou quando o condomínio já foi extinto [STJ-000915201] [STJ-939502], mas vale para imóvel rural menor que um módulo rural e para cessão de direitos hereditários antes da partilha [STJ-1481246] [STJ-955005]."
+    "titulo": "Dono de uma parte: 180 dias e depósito",
+    "texto": "Quem é dono de parte de um imóvel que não se divide deve entrar com a ação e depositar o preço em 180 dias [STJ-1475519] [STJ-954891]. O prazo corre de quando ele soube da venda [TJSC-321794506393717309127640497363] ou, sem prova do aviso, do registro da escritura [TJSC-321743426544810541462251525545]. Não há preferência se o imóvel pode ser dividido [STJ-000915201]. Área rural menor que o módulo, o tamanho mínimo da região, conta como indivisível [STJ-1481246]."
    },
    {
-    "titulo": "Notificação válida, desinteresse expresso e simulação de preço",
-    "texto": "Quando o inquilino ou coproprietário recebe oferta regular nas mesmas condições e manifesta desinteresse ou deixa passar o prazo, não há violação da preferência, mesmo que o preço final ao terceiro mude depois [STJ-939523] [TJSC-321740677927017661743317630303]. Já em caso de simulação de preço, os tribunais protegem o preterido: no STJ, quando a escritura declarou valor menor que o pago, o inquilino pôde adjudicar pelo valor registrado [STJ-925949], critério seguido pelo TJSC para afastar a base do ITBI [TJSC-321793714618612528385672629293]. Quando a notificação informou preço artificialmente inflado, o TJSC anulou a comunicação, afastou a decadência e aplicou multa de 9,99% por má-fé [TJSC-321781890058820861127015613478]."
+    "titulo": "Terra arrendada e herança",
+    "texto": "O arrendatário rural tem seis meses, contados do registro da venda, e precisa depositar o preço [STJ-942076]. A regra não vale para parceria, em que o dono recebe parte da produção [TJSC-321765538985386756210219741817], e o dono de outra parte do imóvel indivisível vem antes do arrendatário [STJ-000836973]. O herdeiro tem preferência quando outro herdeiro cede sua parte antes da partilha, também com prazo de 180 dias [STJ-955005]."
    },
    {
-    "titulo": "Preferência em leilão judicial, penhora e acordos entre terceiros",
-    "texto": "Na extinção de condomínio com alienação judicial ou particular, o TJSC garantiu que a proposta de terceiro não pode ser homologada sem apreciar antes a preferência do condômino em igualdade de condições [TJSC-321785497899948676506746262976] e decidiu que desinteresse anterior pelo valor da avaliação (R$ 220.000,00) não significa renúncia antecipada no leilão [TJSC-321795708108308010233644114879]. Em execução com imóvel penhorado, o TJSC também admitiu a preferência de locatária com contrato averbado antes da perda da propriedade pelo locador [TJSC-321756651802213584598446186495]. Por outro lado, STJ e TJSC assentaram que o direito de preferência do coproprietário não impede homologar acordo entre outros litigantes, devendo ser buscado em ação própria [STJ-1489291] [TJSC-321785236068720915978231813809]."
+    "titulo": "Como deve ser o aviso",
+    "texto": "O aviso deve trazer o preço e as condições reais: com preço aumentado de propósito, ele não vale [TJSC-321781890058820861127015613478]. A lei não exige forma especial para avisar o coproprietário, e mensagem de WhatsApp já foi aceita [TJSC-321791490945149449961457105326]. Quem foi avisado e disse que não queria comprar perde a chance [STJ-939523]. O dono não precisa oferecer primeiro ao inquilino, só deixar que ele iguale a proposta [TJSC-321691615906405736468793808171]."
+   },
+   {
+    "titulo": "Qual preço depositar",
+    "texto": "Em regra, vale o preço da escritura registrada, mesmo que o comprador tenha pago mais por fora [STJ-925949] [TJSC-321793714618612528385672629293]. Mas esse preço pode ser contestado: o depósito foi insuficiente quando o interessado sabia que o negócio real era maior [STJ-1469517]. Se a sentença marca prazo para depositar, ele corre mesmo com recurso, e quem perde o prazo perde o direito [STJ-1488897] [STJ-1488898]."
+   },
+   {
+    "titulo": "Leilão, financiamento e troca por dívida",
+    "texto": "Em leilão judicial, o dono de outra parte tem preferência em igualdade de condições, e já se desfez a transferência em que ele não pôde usá-la [TJSC-321745604151894731780024673425] [TJSC-321756720201621369855762921375]. O inquilino não tem preferência no leilão feito pelo banco que tomou o imóvel por falta de pagamento [STJ-930268]. Se uma parte do imóvel é dada para pagar dívida em acordo, o outro dono deve discutir a preferência em ação própria [STJ-1489291]."
+   },
+   {
+    "titulo": "Dinheiro no lugar do imóvel",
+    "texto": "O inquilino que pede indenização precisa provar o prejuízo e que tinha dinheiro para comprar na época [TJSC-321760635774622777956561622280]. Sem contrato averbado, sem depósito e sem prova de prejuízo, o pedido foi negado [TJSC-321693136449467478389752439380]. Já a inquilina que tratava do financiamento, à espera de documentos das vendedoras, foi indenizada porque elas venderam a outro sem avisar [TJSC-321721666604261253100395859227]."
    }
   ],
   "favor": [
    "STJ-925776",
    "STJ-925949",
    "STJ-955005",
+   "STJ-000836973",
    "TJSC-321781890058820861127015613478",
-   "TJSC-321743426544810541462251525545",
-   "TJSC-321793714618612528385672629293"
+   "TJSC-321745604151894731780024673425"
   ],
   "contra": [
    "STJ-1449256",
-   "STJ-954891",
    "STJ-1475519",
-   "STJ-939523",
-   "TJSC-321696346740967231405475665443",
-   "TJSC-321760635774622777956561622280"
+   "STJ-942076",
+   "STJ-930268",
+   "TJSC-321723662182850325469084450271",
+   "TJSC-321797361977931065662589279443"
   ],
   "tribunais": {
-   "STJ": "Em condomínio e herança indivisa, exige indivisibilidade e depósito integral em 180 dias [STJ-1475519] [STJ-955005]. Em simulação de preço, vale o valor declarado na escritura levada a registro [STJ-925949]. Na locação, há tensão entre turmas: a Terceira dispensou a averbação diante da ciência inequívoca do comprador [STJ-925776], enquanto a Quarta manteve acórdão que exigiu a averbação prévia do contrato [STJ-1449256].",
-   "TJSC": "Exige averbação na matrícula e depósito para o locatário adjudicar [TJSC-321696346740967231405475665443], só admitindo flexibilizar mediante prova robusta de ciência do comprador e fraude [TJSC-321776194251650734427726002563], e cobra prova de prejuízo e capacidade financeira para indenizar [TJSC-321760635774622777956561622280]. Em condomínio, aplica a decadência de 180 dias [TJSC-321794506393717309127640497363], mas anula notificação com preço simulado [TJSC-321781890058820861127015613478].",
+   "STJ": "Exige o depósito do preço no prazo: 180 dias para o dono de outra parte [STJ-1475519] e seis meses para o arrendatário rural [STJ-942076]. Vale o preço da escritura registrada [STJ-925949], salvo prova de que o interessado sabia do valor real maior [STJ-1469517]. As turmas não decidiram igual sobre o contrato de aluguel sem averbação quando o comprador sabia da locação [STJ-925776] [STJ-1449256].",
+   "TJSC": "Também exige depósito e prazo de 180 dias do dono de outra parte [TJSC-321794506393717309127640497363]. Do inquilino, exige contrato averbado na matrícula [TJSC-321723662182850325469084450271] e só abre exceção com prova forte de que o comprador sabia do aluguel e de que houve fraude [TJSC-321776194251650734427726002563]. Já anulou arrematação que impediu o coproprietário de usar a preferência [TJSC-321745604151894731780024673425].",
    "relacao": "parte",
-   "comparacao": "Os dois aplicam a mesma regra em condomínio (180 dias com depósito integral, prevalência do valor da escritura e ação própria em caso de acordo). A diferença nos casos lidos aparece na locação sem contrato averbado: uma turma do STJ dispensou a averbação só pela ciência do comprador, enquanto o TJSC exige também prova robusta de fraude."
+   "comparacao": "Os dois exigem depósito do preço e aplicam o prazo de 180 dias ao dono de outra parte. A diferença está no aluguel sem contrato averbado: a Terceira Turma do STJ aceitou só a prova de que o comprador sabia da locação, e o TJSC pediu também prova de fraude. A Quarta Turma do STJ exigiu a averbação."
   }
  },
  "retrato": {
-  "ate": "2026-11-26",
+  "ate": "2026-12-16",
   "tribunais": {
    "STJ": {
-    "total": 10,
+    "total": 17,
     "placar": {
-     "negou": 6,
-     "nao_conheceu": 2,
-     "aceitou": 2
+     "negou": 11,
+     "aceitou": 1,
+     "nao_conheceu": 5
     }
    },
    "TJSC": {
-    "total": 35,
+    "total": 65,
     "placar": {
-     "negou": 21,
-     "em_parte": 5,
-     "aceitou": 6,
-     "outro": 3
+     "nao_identificado": 1,
+     "negou": 42,
+     "em_parte": 9,
+     "aceitou": 8,
+     "outro": 5
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 8,
+    "total": 16,
     "placar": {
-     "negou": 6,
-     "aceitou": 1,
+     "negou": 12,
+     "aceitou": 2,
+     "nao_conheceu": 1,
      "outro": 1
     }
    },
    "TJSC": {
-    "total": 4,
+    "total": 9,
     "placar": {
-     "negou": 2,
-     "em_parte": 2
+     "negou": 6,
+     "em_parte": 3
     }
    }
   },
