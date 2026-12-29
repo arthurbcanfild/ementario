@@ -1,742 +1,742 @@
 {
-  "slug": "despejo-e-aluguel",
-  "titulo": "Aluguel atrasado e despejo",
-  "area": "Imobiliário",
-  "frase": "Aluguel ou contas da locação em atraso: ação para retomar o imóvel e cobrar a dívida, ou a defesa de quem mora ou trabalha nele.",
-  "modelo": {
-    "nome": "modelos 7.1, 11.1 e 4.5 do TJDFT (despejo, cobrança de aluguel e contestação)",
-    "link": "https://www.tjdft.jus.br/servicos/distribuicao-e-atendimento/modelos-de-peticao"
-  },
-  "empresa": {
-    "autor": false,
-    "reu": false
-  },
-  "juizo": "vara",
-  "avisos": [
-    "Este modelo é para falta de pagamento e corre na vara cível, com advogado ou Defensoria Pública. No Juizado só cabe o despejo para uso próprio (art. 3º, III, da Lei 9.099/1995).",
-    "Para retomar o imóvel por fim do prazo ou para uso próprio, a regra é outra (arts. 46, 47 e 57 da Lei 8.245/1991) e pode ser preciso avisar antes. O modelo não traz esses argumentos, porque o tema só tem uma decisão lida sobre uso próprio.",
-    "No despejo, o valor da causa é de 12 aluguéis (art. 58, III, da Lei 8.245/1991). Como a dívida é cobrada junto, o modelo soma os dois valores. Confira esse ponto com quem for assinar a petição.",
-    "A saída em 15 dias exige contrato sem garantia em vigor e caução de três aluguéis. O STJ trata essa caução como condição da lei.",
-    "Quem recebeu a citação pode evitar o despejo se depositar toda a dívida em 15 dias (art. 62, II, da Lei 8.245/1991). Procure a Defensoria Pública ou um advogado logo no primeiro dia.",
-    "A cobrança de aluguel prescreve em três anos (art. 206, § 3º, I, do Código Civil)."
+ "slug": "despejo-e-aluguel",
+ "titulo": "Aluguel atrasado e despejo",
+ "area": "Imobiliário",
+ "frase": "Aluguel ou contas da locação em atraso: ação para retomar o imóvel e cobrar a dívida, ou a defesa de quem mora ou trabalha nele.",
+ "modelo": {
+  "nome": "modelos 7.1, 11.1 e 4.5 do TJDFT (despejo, cobrança de aluguel e contestação)",
+  "link": "https://www.tjdft.jus.br/servicos/distribuicao-e-atendimento/modelos-de-peticao"
+ },
+ "empresa": {
+  "autor": false,
+  "reu": false
+ },
+ "juizo": "vara",
+ "avisos": [
+  "Este modelo é para falta de pagamento e corre na vara cível, com advogado ou Defensoria Pública. No Juizado só cabe o despejo para uso próprio (art. 3º, III, da Lei 9.099/1995).",
+  "Para retomar o imóvel por fim do prazo ou para uso próprio, a regra é outra (arts. 46, 47 e 57 da Lei 8.245/1991) e pode ser preciso avisar antes. O modelo não traz esses argumentos, porque o tema só tem uma decisão lida sobre uso próprio.",
+  "No despejo, o valor da causa é de 12 aluguéis (art. 58, III, da Lei 8.245/1991). Como a dívida é cobrada junto, o modelo soma os dois valores. Confira esse ponto com quem for assinar a petição.",
+  "A saída em 15 dias exige contrato sem garantia em vigor e caução de três aluguéis. O STJ trata essa caução como condição da lei.",
+  "Quem recebeu a citação pode evitar o despejo se depositar toda a dívida em 15 dias (art. 62, II, da Lei 8.245/1991). Procure a Defensoria Pública ou um advogado logo no primeiro dia.",
+  "A cobrança de aluguel prescreve em três anos (art. 206, § 3º, I, do Código Civil)."
+ ],
+ "autor": {
+  "quem": "Quem alugou o imóvel (locador)",
+  "outro": "Inquilino",
+  "acao": "AÇÃO DE DESPEJO POR FALTA DE PAGAMENTO CUMULADA COM COBRANÇA DE ALUGUÉIS",
+  "campos": [
+   {
+    "id": "imovel",
+    "nome": "Imóvel alugado",
+    "tipo": "texto",
+    "ex": "a casa situada na Rua das Flores, 100, Centro, Lages/SC",
+    "ajuda": "Comece com artigo: “o apartamento…”, “a sala comercial…”."
+   },
+   {
+    "id": "data_contrato",
+    "nome": "Data do contrato",
+    "tipo": "data"
+   },
+   {
+    "id": "aluguel",
+    "nome": "Valor atual do aluguel",
+    "tipo": "valor"
+   },
+   {
+    "id": "valor_ano",
+    "nome": "Soma de 12 aluguéis",
+    "tipo": "valor",
+    "ajuda": "A lei manda usar esse valor no despejo.",
+    "soma": true
+   },
+   {
+    "id": "vencimento",
+    "nome": "Dia do vencimento",
+    "tipo": "texto",
+    "ex": "10"
+   },
+   {
+    "id": "meses",
+    "nome": "Aluguéis e contas em aberto",
+    "tipo": "longo",
+    "ex": "os aluguéis de janeiro a março de 2026 e as contas de água do mesmo período",
+    "ajuda": "Comece com artigo: “os aluguéis de…”."
+   },
+   {
+    "id": "valor_divida",
+    "nome": "Total da dívida até hoje",
+    "tipo": "valor",
+    "ajuda": "Some aluguel, contas, multa e juros previstos no contrato e junte o cálculo mês a mês.",
+    "soma": true
+   },
+   {
+    "id": "resposta",
+    "nome": "O que respondeu à cobrança",
+    "tipo": "longo",
+    "ex": "prometeu pagar em abril e não pagou"
+   },
+   {
+    "id": "garantia",
+    "nome": "Situação da garantia do contrato",
+    "tipo": "texto",
+    "ex": "não prevê fiança, caução, seguro-fiança nem outra garantia",
+    "ajuda": "Se havia garantia e ela acabou, explique: “previa fiança, encerrada em 10/01/2026”."
+   },
+   {
+    "id": "motivo_caucao",
+    "nome": "Por que a caução deve ser dispensada",
+    "tipo": "longo",
+    "ex": "a dívida já equivale a cinco meses de aluguel"
+   },
+   {
+    "id": "fiador",
+    "nome": "Quem deu a fiança: nome, CPF e endereço",
+    "tipo": "longo",
+    "ex": "Alex Souza, com CPF nº 000.000.000-00 e residência na Rua das Palmeiras, 20, Lages/SC"
+   },
+   {
+    "id": "clausula",
+    "nome": "Cláusula do contrato sobre benfeitorias",
+    "tipo": "texto",
+    "ex": "a cláusula 8ª"
+   },
+   {
+    "id": "condicao",
+    "nome": "Sua ligação com o imóvel",
+    "tipo": "longo",
+    "ex": "administra o imóvel da família e assinou o contrato como parte locadora"
+   }
   ],
-  "autor": {
-    "quem": "Quem alugou o imóvel (locador)",
-    "outro": "Inquilino",
-    "acao": "AÇÃO DE DESPEJO POR FALTA DE PAGAMENTO CUMULADA COM COBRANÇA DE ALUGUÉIS",
-    "campos": [
-      {
-        "id": "imovel",
-        "nome": "Imóvel alugado",
-        "tipo": "texto",
-        "ex": "a casa situada na Rua das Flores, 100, Centro, Lages/SC",
-        "ajuda": "Comece com artigo: “o apartamento…”, “a sala comercial…”."
-      },
-      {
-        "id": "data_contrato",
-        "nome": "Data do contrato",
-        "tipo": "data"
-      },
-      {
-        "id": "aluguel",
-        "nome": "Valor atual do aluguel",
-        "tipo": "valor"
-      },
-      {
-        "id": "valor_ano",
-        "nome": "Soma de 12 aluguéis",
-        "tipo": "valor",
-        "ajuda": "A lei manda usar esse valor no despejo.",
-        "soma": true
-      },
-      {
-        "id": "vencimento",
-        "nome": "Dia do vencimento",
-        "tipo": "texto",
-        "ex": "10"
-      },
-      {
-        "id": "meses",
-        "nome": "Aluguéis e contas em aberto",
-        "tipo": "longo",
-        "ex": "os aluguéis de janeiro a março de 2026 e as contas de água do mesmo período",
-        "ajuda": "Comece com artigo: “os aluguéis de…”."
-      },
-      {
-        "id": "valor_divida",
-        "nome": "Total da dívida até hoje",
-        "tipo": "valor",
-        "ajuda": "Some aluguel, contas, multa e juros previstos no contrato e junte o cálculo mês a mês.",
-        "soma": true
-      },
-      {
-        "id": "resposta",
-        "nome": "O que respondeu à cobrança",
-        "tipo": "longo",
-        "ex": "prometeu pagar em abril e não pagou"
-      },
-      {
-        "id": "garantia",
-        "nome": "Situação da garantia do contrato",
-        "tipo": "texto",
-        "ex": "não prevê fiança, caução, seguro-fiança nem outra garantia",
-        "ajuda": "Se havia garantia e ela acabou, explique: “previa fiança, encerrada em 10/01/2026”."
-      },
-      {
-        "id": "motivo_caucao",
-        "nome": "Por que a caução deve ser dispensada",
-        "tipo": "longo",
-        "ex": "a dívida já equivale a cinco meses de aluguel"
-      },
-      {
-        "id": "fiador",
-        "nome": "Quem deu a fiança: nome, CPF e endereço",
-        "tipo": "longo",
-        "ex": "Alex Souza, com CPF nº 000.000.000-00 e residência na Rua das Palmeiras, 20, Lages/SC"
-      },
-      {
-        "id": "clausula",
-        "nome": "Cláusula do contrato sobre benfeitorias",
-        "tipo": "texto",
-        "ex": "a cláusula 8ª"
-      },
-      {
-        "id": "condicao",
-        "nome": "Sua ligação com o imóvel",
-        "tipo": "longo",
-        "ex": "administra o imóvel da família e assinou o contrato como parte locadora"
-      }
+  "fatos": [
+   "A parte autora alugou à parte ré {imovel}, por contrato celebrado em {data_contrato}. O aluguel atual é de {aluguel}, com vencimento no dia {vencimento} de cada mês, o que corresponde a {valor_ano} em doze meses.",
+   "A parte ré deixou de pagar {meses}. A dívida atualizada é de {valor_divida}, conforme o cálculo discriminado anexo.",
+   "Procurada para quitar o débito, a parte ré {resposta}. O imóvel continua ocupado. Diante disso, foi necessária a presente ação."
+  ],
+  "argumentos": [
+   {
+    "id": "pagamento",
+    "titulo": "A falta de pagamento encerra o contrato e autoriza o despejo",
+    "topico": "Da rescisão da locação por falta de pagamento",
+    "marcado": true,
+    "quando": "Vale para todo caso de aluguel, condomínio, IPTU ou conta em atraso prevista no contrato.",
+    "fontes": [
+     "LOC 23 I",
+     "LOC 9 III",
+     "LOC 5",
+     "CC 397"
     ],
-    "fatos": [
-      "A parte autora alugou à parte ré {imovel}, por contrato celebrado em {data_contrato}. O aluguel atual é de {aluguel}, com vencimento no dia {vencimento} de cada mês, o que corresponde a {valor_ano} em doze meses.",
-      "A parte ré deixou de pagar {meses}. A dívida atualizada é de {valor_divida}, conforme o cálculo discriminado anexo.",
-      "Procurada para quitar o débito, a parte ré {resposta}. O imóvel continua ocupado. Diante disso, foi necessária a presente ação."
+    "texto": [
+     "O art. 23, I, da Lei 8.245/1991 obriga o locatário a pagar pontualmente o aluguel e os encargos da locação. A falta de pagamento autoriza o desfazimento do contrato, nos termos do art. 9º, III, da mesma Lei, e a retomada do imóvel se faz pela ação de despejo, conforme o art. 5º.",
+     "O aluguel tem valor certo e data de vencimento. Por isso, a mora se constitui de pleno direito no vencimento, sem necessidade de notificação prévia, nos termos do art. 397 do Código Civil."
     ],
-    "argumentos": [
-      {
-        "id": "pagamento",
-        "titulo": "A falta de pagamento encerra o contrato e autoriza o despejo",
-        "topico": "Da rescisão da locação por falta de pagamento",
-        "marcado": true,
-        "quando": "Vale para todo caso de aluguel, condomínio, IPTU ou conta em atraso prevista no contrato.",
-        "fontes": [
-          "LOC 23 I",
-          "LOC 9 III",
-          "LOC 5",
-          "CC 397"
-        ],
-        "texto": [
-          "O art. 23, I, da Lei 8.245/1991 obriga o locatário a pagar pontualmente o aluguel e os encargos da locação. A falta de pagamento autoriza o desfazimento do contrato, nos termos do art. 9º, III, da mesma Lei, e a retomada do imóvel se faz pela ação de despejo, conforme o art. 5º.",
-          "O aluguel tem valor certo e data de vencimento. Por isso, a mora se constitui de pleno direito no vencimento, sem necessidade de notificação prévia, nos termos do art. 397 do Código Civil."
-        ],
-        "aceitou": [
-          "TJSC-321696107049356184849898038008",
-          "STJ-000893441",
-          "STJ-1473478",
-          "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6",
-          "TJDFT-06cf7fbe-da19-4bd8-b4ee-a5b440f9f7cd",
-          "TJDFT-498697d6-d578-4466-a0da-4455b2a2d3c7"
-        ],
-        "recusou": [
-          "STJ-1520860",
-          "TJDFT-2059d163-76d5-4e3c-8934-f9d83cea3aab"
-        ],
-        "cite": [
-          "TJSC-321696107049356184849898038008",
-          "TJDFT-06cf7fbe-da19-4bd8-b4ee-a5b440f9f7cd"
-        ],
-        "trechos": {
-          "TJSC-321696107049356184849898038008": "AÇÃO DE DESPEJO. FALTA DE PAGAMENTO DOS REAJUSTES CONTRATUAIS E MANUTENÇÃO DO TERRENO. SENTENÇA DE PROCEDÊNCIA. DETERMINAÇÃO PARA DESOCUPAÇÃO EM 15 DIAS E PAGAMENTO DA DEVIDA DIFERENÇA DOS ALUGUÉIS. [...] SENTENÇA QUE SE CONFIRMA. PRETENSÕES RECURSAIS AFASTADAS.",
-          "TJDFT-06cf7fbe-da19-4bd8-b4ee-a5b440f9f7cd": "10. Ausente prova de pagamento ou de fato extintivo da obrigação, subsiste o inadimplemento apto a justificar a resolução contratual, o despejo e a cobrança dos aluguéis e encargos."
-        },
-        "caso": [
-          "No caso concreto, a parte ré deixou de pagar {meses}, com dívida de {valor_divida}. Não houve quitação nem depósito do valor. Logo, impõem-se a rescisão da locação e a desocupação do imóvel."
-        ],
-        "contra": "O despejo não acontece se a outra parte depositar tudo em 15 dias da citação (art. 62, II, da Lei 8.245/1991). Também foi negado quando a caução em dinheiro, cobrada acima do limite de três aluguéis, cobria a dívida, e quando quem alugou já não tinha direito de explorar o imóvel."
-      },
-      {
-        "id": "cobranca",
-        "titulo": "Os aluguéis e as contas são devidos até a entrega das chaves",
-        "topico": "Da cobrança dos aluguéis e encargos",
-        "marcado": true,
-        "quando": "Use para cobrar a dívida na mesma ação do despejo.",
-        "fontes": [
-          "LOC 62 I",
-          "CPC 323",
-          "CPC 373 II"
-        ],
-        "texto": [
-          "O art. 62, I, da Lei 8.245/1991 permite reunir o pedido de rescisão da locação e o de cobrança dos aluguéis e acessórios, com a apresentação do cálculo discriminado do débito. As parcelas que vencerem durante o processo incluem-se na condenação, conforme o art. 323 do Código de Processo Civil.",
-          "A obrigação persiste até a devolução do imóvel. Cabe à parte ré provar o pagamento ou a entrega das chaves, nos termos do art. 373, II, do mesmo Código."
-        ],
-        "aceitou": [
-          "TJSC-321733244050674382253834861057",
-          "STJ-000813723",
-          "TJSC-321724333655989316649915694195",
-          "TJDFT-cfe7fd30-4695-44ec-848b-6732618f9e34",
-          "TJSC-321690482467379162861847135447",
-          "TJDFT-06cf7fbe-da19-4bd8-b4ee-a5b440f9f7cd",
-          "TJDFT-498697d6-d578-4466-a0da-4455b2a2d3c7",
-          "TJSC-321744399047561670855027527121",
-          "TJSC-321696107049356184849898038008",
-          "STJ-1469281"
-        ],
-        "recusou": [
-          "STJ-939651",
-          "TJSC-321748630012841594327157440878",
-          "TJSC-321746190027370853473228876932",
-          "TJDFT-2059d163-76d5-4e3c-8934-f9d83cea3aab"
-        ],
-        "cite": [
-          "STJ-000813723",
-          "TJSC-321733244050674382253834861057"
-        ],
-        "trechos": {
-          "STJ-000813723": "a entrega das chaves do imóvel em juízo põe fim à relação locatícia, sendo devido o aluguel referente ao período que antecedeu à referida extinção",
-          "TJSC-321733244050674382253834861057": "EXISTÊNCIA DE PROVAS NO SENTIDO DE QUE AS CHAVES AINDA NÃO HAVIAM SIDO ENTREGUES EM DATA POSTERIOR À ALEGADA. PARTE DEMANDADA QUE NÃO SE DESINCUMBIU A CONTENTO DO ÔNUS DA PROVA. INTELIGÊNCIA DO ART. 373, II, DO CPC."
-        },
-        "caso": [
-          "No caso concreto, o cálculo anexo discrimina cada parcela em aberto e indica o total de {valor_divida}. A esse valor devem ser acrescidos os aluguéis e encargos que vencerem até a entrega das chaves."
-        ],
-        "contra": "A cobrança caiu quando o locador recusou as chaves sem motivo, quando entregou o imóvel sem condições de uso e quando a loja provou queda de faturamento na pandemia. Cobre só o que está no contrato ou na lei e desconte tudo o que já foi pago."
-      },
-      {
-        "id": "liminar",
-        "titulo": "O imóvel pode ser desocupado em 15 dias, por ordem no começo do processo",
-        "topico": "Da liminar de desocupação em quinze dias",
-        "marcado": false,
-        "quando": "Use se o contrato não tem garantia em vigor, como fiança, caução ou seguro-fiança.",
-        "fontes": [
-          "LOC 59 §1 IX",
-          "LOC 37"
-        ],
-        "texto": [
-          "Nos termos do art. 59, § 1º, IX, da Lei 8.245/1991, concede-se liminar para desocupação em quinze dias, antes de ouvida a parte contrária, na ação fundada em falta de pagamento, quando o contrato não conta com nenhuma das garantias previstas no art. 37. A medida é cabível tanto se a garantia não foi contratada quanto se ela se extinguiu.",
-          "A lei exige, ainda, a prestação de caução equivalente a três meses de aluguel."
-        ],
-        "aceitou": [
-          "TJSC-321757618082809046799642339828",
-          "TJSC-321738350024060343919232985550",
-          "TJSC-321754597195810652393501132988",
-          "TJSC-321685538936154904152893868840",
-          "TJSC-321724797067157958388089612527",
-          "TJSC-321742502343136507274622755106",
-          "TJDFT-d7160bae-797d-44b5-95d0-7c5d137c1fc2",
-          "TJDFT-92cfc85b-76d3-4432-826d-7a330f5c26fd",
-          "TJDFT-14b8fbc7-6d4d-4ff9-8b5e-0e9a87d30b06"
-        ],
-        "recusou": [
-          "STJ-000876886",
-          "STJ-1520860",
-          "TJDFT-18df6e0f-77a0-4311-8141-833ed2a18ba3"
-        ],
-        "cite": [
-          "TJSC-321724797067157958388089612527",
-          "TJDFT-14b8fbc7-6d4d-4ff9-8b5e-0e9a87d30b06"
-        ],
-        "trechos": {
-          "TJSC-321724797067157958388089612527": "PRESENÇA DOS REQUISITOS AUTORIZADORES. ART. 59, § 1º, IX, DA LEI DE LOCAÇÕES. AÇÃO FUNDADA NA INADIMPLÊNCIA DA AGRAVADA, A QUAL NÃO CONTROVERTEU A FALTA DE PAGAMENTOS. [...] DESPEJO LIMINAR CONCEDIDO.",
-          "TJDFT-14b8fbc7-6d4d-4ff9-8b5e-0e9a87d30b06": "2. Para o deferimento da desocupação liminar do imóvel, nos termos da Lei nº 8.245/1991, é preciso: a) demonstrar a existência da relação locatícia e dos termos convencionados; b) fazer comprovação idônea da falta de pagamento do aluguel e demais acessórios da locação na data do vencimento; c) que o contrato esteja desprovido de qualquer garantia locatícia por não ter sido contratada ou pelo fato de ter sido extinta; e d) que o locador preste caução no valor equivalente a três meses de aluguel."
-        },
-        "caso": [
-          "No caso concreto, o contrato {garantia}. O débito está demonstrado pelo cálculo e pelos documentos anexos, e a parte autora se dispõe a prestar a caução que o juízo exigir. Assim, estão presentes os requisitos legais para a liminar."
-        ],
-        "contra": "O STJ manteve a negativa quando faltou a caução. A ordem também cai se houver garantia que cubra a dívida, prova de acordo ou depósito de tudo em 15 dias. Em um caso de caução menor que a dívida, o TJSC considerou a garantia encerrada e manteve a ordem. Se o contrato tem fiança em vigor, não use este argumento."
-      },
-      {
-        "id": "caucao",
-        "titulo": "A dívida pode substituir a caução de três aluguéis",
-        "topico": "Da substituição ou dispensa da caução",
-        "marcado": false,
-        "quando": "Use junto com o pedido de saída em 15 dias, se a dívida passa de três aluguéis ou se você não tem como fazer o depósito.",
-        "fontes": [
-          "LOC 59 §1",
-          "LOC 64 §2"
-        ],
-        "texto": [
-          "A caução exigida pelo art. 59, § 1º, da Lei 8.245/1991 tem por fim cobrir os prejuízos do locatário caso a liminar seja reformada, como prevê o art. 64, § 2º, da mesma Lei. Se o débito supera três meses de aluguel, o próprio crédito do locador pode cumprir essa função.",
-          "Admite-se também a dispensa, em situação excepcional, quando a falta de recursos para o depósito impediria o cumprimento da liminar."
-        ],
-        "aceitou": [
-          "TJSC-321757618082809046799642339828",
-          "TJSC-321685538936154904152893868840",
-          "TJSC-321724797067157958388089612527",
-          "TJDFT-d7160bae-797d-44b5-95d0-7c5d137c1fc2",
-          "TJDFT-92cfc85b-76d3-4432-826d-7a330f5c26fd",
-          "TJDFT-14b8fbc7-6d4d-4ff9-8b5e-0e9a87d30b06"
-        ],
-        "recusou": [
-          "STJ-000876886",
-          "TJSC-321742502343136507274622755106",
-          "TJSC-321754597195810652393501132988"
-        ],
-        "cite": [
-          "TJSC-321724797067157958388089612527",
-          "TJSC-321757618082809046799642339828",
-          "TJDFT-92cfc85b-76d3-4432-826d-7a330f5c26fd"
-        ],
-        "trechos": {
-          "TJSC-321724797067157958388089612527": "LOCAÇÃO EM QUESTÃO DESPROVIDA DE GARANTIAS. DÉBITO QUE SUPERA O VALOR CORRESPONDENTE A 3 (TRÊS) MESES DE ALUGUÉIS. DISPENSA DE PRESTAÇÃO DE CAUÇÃO.",
-          "TJSC-321757618082809046799642339828": "É admissível, em caráter absolutamente excepcional, afastar a exigência legal de caução como condição para cumprimento da liminar de despejo, quando comprovada a hipossuficiência da locadora, idosa e responsável por filho portador de deficiência, diante de inadimplência incontroversa e prolongada do locatário, sob pena de inviabilizar a própria efetividade da medida judicial deferida.",
-          "TJDFT-92cfc85b-76d3-4432-826d-7a330f5c26fd": "1. É admissível a concessão de liminar de despejo por falta de pagamento, independentemente do depósito em dinheiro da caução prevista no art. 59, § 1º, da Lei nº 8.245/1991, desde que o crédito locatício inadimplido e comprovado seja superior ao valor equivalente a três meses de aluguel. 2. A dívida locatícia acumulada pode substituir a garantia legal para fins de antecipação de tutela, visando evitar o agravamento do prejuízo financeiro do locador."
-        },
-        "caso": [
-          "No caso concreto, {motivo_caucao}. Exigir novo desembolso agravaria o prejuízo causado pela falta de pagamento. Assim, a caução deve ser substituída pelo crédito em aberto ou, se não for esse o entendimento, dispensada."
-        ],
-        "contra": "O STJ já decidiu que a caução é condição da lei, e no TJSC há decisões nos dois sentidos. Tenha uma alternativa, como o depósito ou um bem, para o caso de o pedido ser negado.",
-        "rebate": [
-          "Embora haja decisões que tratam a caução como condição da liminar, verifica-se que a substituição pelo crédito em aberto preserva a finalidade da exigência legal."
-        ]
-      },
-      {
-        "id": "fiador",
-        "titulo": "Quem deu a fiança responde até a entrega das chaves",
-        "topico": "Da responsabilidade pela fiança",
-        "marcado": false,
-        "quando": "Use para cobrar também de quem assinou a fiança.",
-        "fontes": [
-          "LOC 39",
-          "LOC 62 I"
-        ],
-        "texto": [
-          "Nos termos do art. 39 da Lei 8.245/1991, salvo disposição contratual em contrário, a garantia da locação se estende até a efetiva devolução do imóvel, ainda que o contrato seja prorrogado por prazo indeterminado. O art. 62, I, da mesma Lei prevê a citação de quem prestou a fiança para responder ao pedido de cobrança."
-        ],
-        "aceitou": [
-          "STJ-000822992",
-          "TJDFT-cfe7fd30-4695-44ec-848b-6732618f9e34",
-          "TJSC-321690482467379162861847135447",
-          "STJ-1526855"
-        ],
-        "recusou": [
-          "TJSC-321738758769228640292079518059",
-          "STJ-1528044",
-          "STJ-939651"
-        ],
-        "cite": [
-          "STJ-000822992",
-          "TJDFT-cfe7fd30-4695-44ec-848b-6732618f9e34"
-        ],
-        "trechos": {
-          "STJ-000822992": "3. Nos termos da compreensão pacificada do STJ, nos contratos de locação predial urbana, à luz do art. 39 da Lei do Inquilinato, dá-se a prorrogação da fiança nos contratos locatícios prorrogados por prazo indeterminado, sem necessidade de anuência do fiador, salvo expressa disposição contratual em contrário.",
-          "TJDFT-cfe7fd30-4695-44ec-848b-6732618f9e34": "I. O termo final da responsabilidade do fiador coincide com a entrega das chaves do imóvel locado, salvo disposição contratual em contrário, nos termos do artigo 39 da Lei 8.245/1991."
-        },
-        "caso": [
-          "No caso concreto, {fiador}, prestou fiança no contrato de locação, e não há notícia de exoneração. Logo, responde pela dívida junto com a parte ré."
-        ],
-        "contra": "A fiança não alcança aditivo que não foi assinado por quem a deu (Súmula 214 do STJ), nem o tempo em que o locador recusou as chaves sem motivo. No contrato sem prazo, quem avisou que quer sair da fiança responde só por mais 120 dias. Inclua essa pessoa como segunda parte ré no Word. Se a fiança está em vigor, não cabe o pedido de saída em 15 dias."
-      },
-      {
-        "id": "benfeitoria",
-        "titulo": "A cláusula que exclui o pagamento de benfeitorias é válida",
-        "topico": "Da renúncia à indenização por benfeitorias",
-        "marcado": false,
-        "quando": "Use se a outra parte fala em obras feitas no imóvel e o contrato exclui esse pagamento.",
-        "fontes": [
-          "LOC 35",
-          "STJ S335"
-        ],
-        "transcreva": [
-          "STJ S335"
-        ],
-        "texto": [
-          "O art. 35 da Lei 8.245/1991 admite que o contrato afaste a indenização e o direito de retenção por benfeitorias. A validade dessa cláusula está consolidada na Súmula 335 do Superior Tribunal de Justiça:"
-        ],
-        "aceitou": [
-          "STJ-000856668",
-          "STJ-000813723",
-          "STJ-1473478",
-          "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6",
-          "TJSC-321724797067157958388089612527"
-        ],
-        "recusou": [
-          "STJ-000857681",
-          "TJSC-321752169236164912048780330254",
-          "TJSC-321693572849271361133996025936"
-        ],
-        "cite": [
-          "STJ-1473478",
-          "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6"
-        ],
-        "trechos": {
-          "STJ-1473478": "3. É válida a cláusula contratual de renúncia à indenização e ao direito de retenção por benfeitorias em locação urbana, conforme entendimento consolidado.",
-          "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6": "8.1. No caso, em tendo as partes expressamente pactuado a exclusão ao direito de indenização ou retenção pelas benfeitorias, correta a sentença apelada que julgou improcedente tal pedido."
-        },
-        "caso": [
-          "No caso concreto, {clausula} do contrato exclui a indenização e o direito de retenção por benfeitorias. Eventuais obras, portanto, não impedem a desocupação nem reduzem a dívida."
-        ],
-        "contra": "A cláusula não vale para construção nova, como um galpão ou uma casa no terreno. O STJ e o TJSC mandaram pagar nesses casos, quando houve boa-fé de quem construiu. Sem cláusula, a obra necessária e a obra útil autorizada são pagas."
-      },
-      {
-        "id": "legitimidade",
-        "titulo": "Quem alugou pode pedir o despejo, mesmo sem ser dono",
-        "topico": "Da legitimidade de quem figura como locador",
-        "marcado": false,
-        "quando": "Use se o imóvel está em nome de outra pessoa ou se a outra parte diz que você não é dono.",
-        "fontes": [
-          "LOC 60"
-        ],
-        "texto": [
-          "A locação cria obrigações entre quem cede e quem recebe o uso do imóvel, e não depende da propriedade. O art. 60 da Lei 8.245/1991 exige prova da propriedade somente em hipóteses específicas de despejo, entre as quais não está a falta de pagamento."
-        ],
-        "aceitou": [
-          "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6",
-          "TJDFT-06cf7fbe-da19-4bd8-b4ee-a5b440f9f7cd"
-        ],
-        "recusou": [
-          "TJDFT-2059d163-76d5-4e3c-8934-f9d83cea3aab"
-        ],
-        "cite": [
-          "TJDFT-06cf7fbe-da19-4bd8-b4ee-a5b440f9f7cd",
-          "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6"
-        ],
-        "trechos": {
-          "TJDFT-06cf7fbe-da19-4bd8-b4ee-a5b440f9f7cd": "1. A legitimidade ativa para ação de despejo por falta de pagamento decorre da condição de locador e não exige demonstração da propriedade do imóvel.",
-          "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6": "O contrato de locação possui natureza jurídica obrigacional, razão pela qual despicienda a prova da propriedade para seu ajuizamento."
-        },
-        "caso": [
-          "No caso concreto, a parte autora {condicao}, como mostra o contrato anexo. Logo, tem legitimidade para pedir a rescisão, o despejo e a cobrança."
-        ],
-        "contra": "Não basta ter assinado o contrato se você não tinha direito de alugar. Em um caso, a empresa perdeu tudo porque a concessão da área já tinha acabado. Junte procuração, autorização ou documento da posse."
-      }
+    "aceitou": [
+     "TJSC-321696107049356184849898038008",
+     "STJ-000893441",
+     "STJ-1473478",
+     "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6",
+     "TJDFT-06cf7fbe-da19-4bd8-b4ee-a5b440f9f7cd",
+     "TJDFT-498697d6-d578-4466-a0da-4455b2a2d3c7"
     ],
-    "pedidos": [
-      {
-        "se": "liminar",
-        "texto": "a concessão de liminar, antes de ouvida a parte ré, para a desocupação do imóvel em quinze dias",
-        "antes": true
-      },
-      {
-        "se": "caucao",
-        "texto": "a substituição da caução pelo crédito de aluguéis em aberto ou, sucessivamente, a sua dispensa",
-        "antes": true
-      },
-      {
-        "se": "fiador",
-        "texto": "a inclusão no processo de quem prestou a fiança, com a sua citação para responder ao pedido de cobrança, e a condenação ao pagamento da dívida junto com a parte ré"
-      },
-      {
-        "texto": "a rescisão do contrato de locação e a decretação do despejo, com a expedição de mandado para a desocupação do imóvel"
-      },
-      {
-        "se": "cobranca",
-        "texto": "a condenação da parte ré ao pagamento de {valor_divida} e dos aluguéis e encargos que vencerem até a entrega das chaves, com correção monetária e juros legais"
-      },
-      {
-        "se": "benfeitoria",
-        "texto": "o reconhecimento da validade da cláusula que exclui a indenização e a retenção por benfeitorias"
-      }
+    "recusou": [
+     "STJ-1520860",
+     "TJDFT-2059d163-76d5-4e3c-8934-f9d83cea3aab"
     ],
-    "provas": [
-      "Contrato de locação e aditivos",
-      "Cálculo mês a mês da dívida, com aluguel, contas, multa e juros separados",
-      "Contas de água, luz, condomínio e IPTU em aberto",
-      "Extrato que mostre a falta dos pagamentos",
-      "Mensagens e cartas de cobrança",
-      "Contrato de fiança ou documento da garantia, se houver",
-      "Comprovante do depósito da caução, se pedir a saída em 15 dias",
-      "Se você não é dono: procuração ou autorização para alugar"
+    "cite": [
+     "TJSC-321696107049356184849898038008",
+     "TJDFT-06cf7fbe-da19-4bd8-b4ee-a5b440f9f7cd"
+    ],
+    "trechos": {
+     "TJSC-321696107049356184849898038008": "AÇÃO DE DESPEJO. FALTA DE PAGAMENTO DOS REAJUSTES CONTRATUAIS E MANUTENÇÃO DO TERRENO. SENTENÇA DE PROCEDÊNCIA. DETERMINAÇÃO PARA DESOCUPAÇÃO EM 15 DIAS E PAGAMENTO DA DEVIDA DIFERENÇA DOS ALUGUÉIS. [...] SENTENÇA QUE SE CONFIRMA. PRETENSÕES RECURSAIS AFASTADAS.",
+     "TJDFT-06cf7fbe-da19-4bd8-b4ee-a5b440f9f7cd": "10. Ausente prova de pagamento ou de fato extintivo da obrigação, subsiste o inadimplemento apto a justificar a resolução contratual, o despejo e a cobrança dos aluguéis e encargos."
+    },
+    "caso": [
+     "No caso concreto, a parte ré deixou de pagar {meses}, com dívida de {valor_divida}. Não houve quitação nem depósito do valor. Logo, impõem-se a rescisão da locação e a desocupação do imóvel."
+    ],
+    "contra": "O despejo não acontece se a outra parte depositar tudo em 15 dias da citação (art. 62, II, da Lei 8.245/1991). Também foi negado quando a caução em dinheiro, cobrada acima do limite de três aluguéis, cobria a dívida, e quando quem alugou já não tinha direito de explorar o imóvel."
+   },
+   {
+    "id": "cobranca",
+    "titulo": "Os aluguéis e as contas são devidos até a entrega das chaves",
+    "topico": "Da cobrança dos aluguéis e encargos",
+    "marcado": true,
+    "quando": "Use para cobrar a dívida na mesma ação do despejo.",
+    "fontes": [
+     "LOC 62 I",
+     "CPC 323",
+     "CPC 373 II"
+    ],
+    "texto": [
+     "O art. 62, I, da Lei 8.245/1991 permite reunir o pedido de rescisão da locação e o de cobrança dos aluguéis e acessórios, com a apresentação do cálculo discriminado do débito. As parcelas que vencerem durante o processo incluem-se na condenação, conforme o art. 323 do Código de Processo Civil.",
+     "A obrigação persiste até a devolução do imóvel. Cabe à parte ré provar o pagamento ou a entrega das chaves, nos termos do art. 373, II, do mesmo Código."
+    ],
+    "aceitou": [
+     "TJSC-321733244050674382253834861057",
+     "STJ-000813723",
+     "TJSC-321724333655989316649915694195",
+     "TJDFT-cfe7fd30-4695-44ec-848b-6732618f9e34",
+     "TJSC-321690482467379162861847135447",
+     "TJDFT-06cf7fbe-da19-4bd8-b4ee-a5b440f9f7cd",
+     "TJDFT-498697d6-d578-4466-a0da-4455b2a2d3c7",
+     "TJSC-321744399047561670855027527121",
+     "TJSC-321696107049356184849898038008",
+     "STJ-1469281"
+    ],
+    "recusou": [
+     "STJ-939651",
+     "TJSC-321748630012841594327157440878",
+     "TJSC-321746190027370853473228876932",
+     "TJDFT-2059d163-76d5-4e3c-8934-f9d83cea3aab"
+    ],
+    "cite": [
+     "STJ-000813723",
+     "TJSC-321733244050674382253834861057"
+    ],
+    "trechos": {
+     "STJ-000813723": "a entrega das chaves do imóvel em juízo põe fim à relação locatícia, sendo devido o aluguel referente ao período que antecedeu à referida extinção",
+     "TJSC-321733244050674382253834861057": "EXISTÊNCIA DE PROVAS NO SENTIDO DE QUE AS CHAVES AINDA NÃO HAVIAM SIDO ENTREGUES EM DATA POSTERIOR À ALEGADA. PARTE DEMANDADA QUE NÃO SE DESINCUMBIU A CONTENTO DO ÔNUS DA PROVA. INTELIGÊNCIA DO ART. 373, II, DO CPC."
+    },
+    "caso": [
+     "No caso concreto, o cálculo anexo discrimina cada parcela em aberto e indica o total de {valor_divida}. A esse valor devem ser acrescidos os aluguéis e encargos que vencerem até a entrega das chaves."
+    ],
+    "contra": "A cobrança caiu quando o locador recusou as chaves sem motivo, quando entregou o imóvel sem condições de uso e quando a loja provou queda de faturamento na pandemia. Cobre só o que está no contrato ou na lei e desconte tudo o que já foi pago."
+   },
+   {
+    "id": "liminar",
+    "titulo": "O imóvel pode ser desocupado em 15 dias, por ordem no começo do processo",
+    "topico": "Da liminar de desocupação em quinze dias",
+    "marcado": false,
+    "quando": "Use se o contrato não tem garantia em vigor, como fiança, caução ou seguro-fiança.",
+    "fontes": [
+     "LOC 59 §1 IX",
+     "LOC 37"
+    ],
+    "texto": [
+     "Nos termos do art. 59, § 1º, IX, da Lei 8.245/1991, concede-se liminar para desocupação em quinze dias, antes de ouvida a parte contrária, na ação fundada em falta de pagamento, quando o contrato não conta com nenhuma das garantias previstas no art. 37. A medida é cabível tanto se a garantia não foi contratada quanto se ela se extinguiu.",
+     "A lei exige, ainda, a prestação de caução equivalente a três meses de aluguel."
+    ],
+    "aceitou": [
+     "TJSC-321757618082809046799642339828",
+     "TJSC-321738350024060343919232985550",
+     "TJSC-321754597195810652393501132988",
+     "TJSC-321685538936154904152893868840",
+     "TJSC-321724797067157958388089612527",
+     "TJSC-321742502343136507274622755106",
+     "TJDFT-d7160bae-797d-44b5-95d0-7c5d137c1fc2",
+     "TJDFT-92cfc85b-76d3-4432-826d-7a330f5c26fd",
+     "TJDFT-14b8fbc7-6d4d-4ff9-8b5e-0e9a87d30b06"
+    ],
+    "recusou": [
+     "STJ-000876886",
+     "STJ-1520860",
+     "TJDFT-18df6e0f-77a0-4311-8141-833ed2a18ba3"
+    ],
+    "cite": [
+     "TJSC-321724797067157958388089612527",
+     "TJDFT-14b8fbc7-6d4d-4ff9-8b5e-0e9a87d30b06"
+    ],
+    "trechos": {
+     "TJSC-321724797067157958388089612527": "PRESENÇA DOS REQUISITOS AUTORIZADORES. ART. 59, § 1º, IX, DA LEI DE LOCAÇÕES. AÇÃO FUNDADA NA INADIMPLÊNCIA DA AGRAVADA, A QUAL NÃO CONTROVERTEU A FALTA DE PAGAMENTOS. [...] DESPEJO LIMINAR CONCEDIDO.",
+     "TJDFT-14b8fbc7-6d4d-4ff9-8b5e-0e9a87d30b06": "2. Para o deferimento da desocupação liminar do imóvel, nos termos da Lei nº 8.245/1991, é preciso: a) demonstrar a existência da relação locatícia e dos termos convencionados; b) fazer comprovação idônea da falta de pagamento do aluguel e demais acessórios da locação na data do vencimento; c) que o contrato esteja desprovido de qualquer garantia locatícia por não ter sido contratada ou pelo fato de ter sido extinta; e d) que o locador preste caução no valor equivalente a três meses de aluguel."
+    },
+    "caso": [
+     "No caso concreto, o contrato {garantia}. O débito está demonstrado pelo cálculo e pelos documentos anexos, e a parte autora se dispõe a prestar a caução que o juízo exigir. Assim, estão presentes os requisitos legais para a liminar."
+    ],
+    "contra": "O STJ manteve a negativa quando faltou a caução. A ordem também cai se houver garantia que cubra a dívida, prova de acordo ou depósito de tudo em 15 dias. Em um caso de caução menor que a dívida, o TJSC considerou a garantia encerrada e manteve a ordem. Se o contrato tem fiança em vigor, não use este argumento."
+   },
+   {
+    "id": "caucao",
+    "titulo": "A dívida pode substituir a caução de três aluguéis",
+    "topico": "Da substituição ou dispensa da caução",
+    "marcado": false,
+    "quando": "Use junto com o pedido de saída em 15 dias, se a dívida passa de três aluguéis ou se você não tem como fazer o depósito.",
+    "fontes": [
+     "LOC 59 §1",
+     "LOC 64 §2"
+    ],
+    "texto": [
+     "A caução exigida pelo art. 59, § 1º, da Lei 8.245/1991 tem por fim cobrir os prejuízos do locatário caso a liminar seja reformada, como prevê o art. 64, § 2º, da mesma Lei. Se o débito supera três meses de aluguel, o próprio crédito do locador pode cumprir essa função.",
+     "Admite-se também a dispensa, em situação excepcional, quando a falta de recursos para o depósito impediria o cumprimento da liminar."
+    ],
+    "aceitou": [
+     "TJSC-321757618082809046799642339828",
+     "TJSC-321685538936154904152893868840",
+     "TJSC-321724797067157958388089612527",
+     "TJDFT-d7160bae-797d-44b5-95d0-7c5d137c1fc2",
+     "TJDFT-92cfc85b-76d3-4432-826d-7a330f5c26fd",
+     "TJDFT-14b8fbc7-6d4d-4ff9-8b5e-0e9a87d30b06"
+    ],
+    "recusou": [
+     "STJ-000876886",
+     "TJSC-321742502343136507274622755106",
+     "TJSC-321754597195810652393501132988"
+    ],
+    "cite": [
+     "TJSC-321724797067157958388089612527",
+     "TJSC-321757618082809046799642339828",
+     "TJDFT-92cfc85b-76d3-4432-826d-7a330f5c26fd"
+    ],
+    "trechos": {
+     "TJSC-321724797067157958388089612527": "LOCAÇÃO EM QUESTÃO DESPROVIDA DE GARANTIAS. DÉBITO QUE SUPERA O VALOR CORRESPONDENTE A 3 (TRÊS) MESES DE ALUGUÉIS. DISPENSA DE PRESTAÇÃO DE CAUÇÃO.",
+     "TJSC-321757618082809046799642339828": "É admissível, em caráter absolutamente excepcional, afastar a exigência legal de caução como condição para cumprimento da liminar de despejo, quando comprovada a hipossuficiência da locadora, idosa e responsável por filho portador de deficiência, diante de inadimplência incontroversa e prolongada do locatário, sob pena de inviabilizar a própria efetividade da medida judicial deferida.",
+     "TJDFT-92cfc85b-76d3-4432-826d-7a330f5c26fd": "1. É admissível a concessão de liminar de despejo por falta de pagamento, independentemente do depósito em dinheiro da caução prevista no art. 59, § 1º, da Lei nº 8.245/1991, desde que o crédito locatício inadimplido e comprovado seja superior ao valor equivalente a três meses de aluguel. 2. A dívida locatícia acumulada pode substituir a garantia legal para fins de antecipação de tutela, visando evitar o agravamento do prejuízo financeiro do locador."
+    },
+    "caso": [
+     "No caso concreto, {motivo_caucao}. Exigir novo desembolso agravaria o prejuízo causado pela falta de pagamento. Assim, a caução deve ser substituída pelo crédito em aberto ou, se não for esse o entendimento, dispensada."
+    ],
+    "contra": "O STJ já decidiu que a caução é condição da lei, e no TJSC há decisões nos dois sentidos. Tenha uma alternativa, como o depósito ou um bem, para o caso de o pedido ser negado.",
+    "rebate": [
+     "Embora haja decisões que tratam a caução como condição da liminar, verifica-se que a substituição pelo crédito em aberto preserva a finalidade da exigência legal."
     ]
-  },
-  "reu": {
-    "quem": "Inquilino",
-    "outro": "Quem alugou o imóvel (locador)",
-    "acao": "CONTESTAÇÃO",
-    "campos": [
-      {
-        "id": "pedido",
-        "nome": "O que a outra parte pede",
-        "tipo": "longo",
-        "ex": "o despejo e o pagamento de R$ 6.000,00"
-      },
-      {
-        "id": "versao",
-        "nome": "O que aconteceu, na sua versão",
-        "tipo": "longo",
-        "ex": "pagou os aluguéis de janeiro e fevereiro, e apenas o de março ficou em aberto, por causa da perda do emprego",
-        "ajuda": "A frase começa com “a parte ré esclarece que…”."
-      },
-      {
-        "id": "citacao_falha",
-        "nome": "O problema na citação",
-        "tipo": "longo",
-        "ex": "a carta de citação foi recebida em 02/04/2026 por pessoa que não mora no imóvel"
-      },
-      {
-        "id": "deposito",
-        "nome": "Depósito feito no processo",
-        "tipo": "longo",
-        "ex": "depositou em juízo R$ 4.500,00 em 10/04/2026, conforme o comprovante anexo"
-      },
-      {
-        "id": "falta_requisito",
-        "nome": "O que falta para a ordem de saída em 15 dias",
-        "tipo": "longo",
-        "ex": "o contrato tem caução em dinheiro de três aluguéis, ainda em poder da parte autora"
-      },
-      {
-        "id": "erros",
-        "nome": "O que está errado na cobrança",
-        "tipo": "longo",
-        "ex": "o cálculo inclui a multa duas vezes e não desconta o pagamento de 10/02/2026"
-      },
-      {
-        "id": "valor_certo",
-        "nome": "Valor que você reconhece dever",
-        "tipo": "valor"
-      },
-      {
-        "id": "obras",
-        "nome": "Obras feitas no imóvel e autorização",
-        "tipo": "longo",
-        "ex": "a troca do telhado e do encanamento, com autorização por mensagem de 05/05/2025",
-        "ajuda": "Comece com artigo: “a troca…”, “a construção…”."
-      },
-      {
-        "id": "valor_obras",
-        "nome": "Quanto gastou nas obras",
-        "tipo": "valor"
-      }
+   },
+   {
+    "id": "fiador",
+    "titulo": "Quem deu a fiança responde até a entrega das chaves",
+    "topico": "Da responsabilidade pela fiança",
+    "marcado": false,
+    "quando": "Use para cobrar também de quem assinou a fiança.",
+    "fontes": [
+     "LOC 39",
+     "LOC 62 I"
     ],
-    "fatos": [
-      "A parte autora pede {pedido}, com base na locação do imóvel descrito na inicial.",
-      "A respeito dos fatos, a parte ré esclarece que {versao}."
+    "texto": [
+     "Nos termos do art. 39 da Lei 8.245/1991, salvo disposição contratual em contrário, a garantia da locação se estende até a efetiva devolução do imóvel, ainda que o contrato seja prorrogado por prazo indeterminado. O art. 62, I, da mesma Lei prevê a citação de quem prestou a fiança para responder ao pedido de cobrança."
     ],
-    "argumentos": [
-      {
-        "id": "citacao",
-        "titulo": "A citação precisa chegar à pessoa certa",
-        "topico": "Da irregularidade da citação",
-        "preliminar": true,
-        "marcado": false,
-        "quando": "Use se outra pessoa recebeu a carta do processo, ou se você ficou no imóvel depois da separação e não foi incluído na ação.",
-        "fontes": [
-          "CPC 248 §1",
-          "CPC 239 §1",
-          "LOC 12"
-        ],
-        "texto": [
-          "Nos termos do art. 248, § 1º, do Código de Processo Civil, a carta de citação deve ser entregue ao citando, que assina o recibo. O comparecimento espontâneo supre a falta, e o prazo para contestar passa a correr dessa data, conforme o art. 239, § 1º, do mesmo Código.",
-          "A citação também é necessária para quem permanece no imóvel depois de separação, divórcio ou fim da união estável, pois o art. 12 da Lei 8.245/1991 transfere a essa pessoa a locação residencial."
-        ],
-        "aceitou": [
-          "STJ-954475",
-          "STJ-1447652"
-        ],
-        "recusou": [],
-        "cite": [
-          "STJ-954475",
-          "STJ-1447652"
-        ],
-        "trechos": {
-          "STJ-954475": "A citação de pessoa física por meio postal exige não apenas que a correspondência seja entregue no endereço correto do citando, mas, também, que o aviso de recebimento que acompanha a carta citatória contenha a assinatura do destinatário",
-          "STJ-1447652": "6. Ocorreu ofensa ao art. 12 da Lei n. 8.245/1991, pois a sub-rogação legal é automática e confere ao cônjuge remanescente a condição de locatário e a legitimidade para integrar o polo passivo e defender-se, sendo incorreto afastá-lo por ausência de assinatura no contrato."
-        },
-        "caso": [
-          "No caso concreto, {citacao_falha}. Assim, a irregularidade deve ser reconhecida, com a contagem dos prazos de defesa e de pagamento a partir do comparecimento da parte ré."
-        ],
-        "contra": "Este argumento só ganha prazo, não apaga a dívida. Quem se apresenta no processo passa a ser considerado citado desde esse dia. Em prédio com portaria, a carta recebida pelo porteiro pode valer. A lei não exige aviso antes da ação por falta de pagamento."
-      },
-      {
-        "id": "purga",
-        "titulo": "Quem paga a dívida em 15 dias evita o despejo",
-        "topico": "Do pagamento da dívida e da manutenção da locação",
-        "marcado": true,
-        "quando": "Use se você quer ficar no imóvel e já depositou, ou vai depositar, tudo o que deve.",
-        "fontes": [
-          "LOC 62 II",
-          "LOC 62 III"
-        ],
-        "texto": [
-          "Nos termos do art. 62, II, da Lei 8.245/1991, o locatário pode evitar a rescisão da locação se depositar em juízo, no prazo de quinze dias contado da citação, o débito atualizado, com os aluguéis e acessórios vencidos até o depósito, as multas exigíveis, os juros, as custas e os honorários.",
-          "Se o locador alegar que o depósito não é integral, o inciso III do mesmo artigo permite a complementação em dez dias, contados da intimação."
-        ],
-        "aceitou": [
-          "STJ-1520860",
-          "TJDFT-d7160bae-797d-44b5-95d0-7c5d137c1fc2"
-        ],
-        "recusou": [],
-        "cite": [
-          "STJ-1520860"
-        ],
-        "trechos": {
-          "STJ-1520860": "8. A compensação determinada afasta a mora e impede o despejo fundado na inadimplência, não subsistindo a medida liminar de despejo por ausência de garantia locatícia suficiente."
-        },
-        "caso": [
-          "No caso concreto, a parte ré {deposito}. Logo, a rescisão deve ser afastada e a locação, mantida."
-        ],
-        "contra": "O prazo é de 15 dias da citação e corre junto com o da defesa. O depósito precisa ser completo, com juros, multa, custas e honorários de 10%, salvo se o contrato disser outra coisa. Quem já usou esse direito nos 24 meses antes da ação não pode usar de novo (art. 62, parágrafo único, da Lei 8.245/1991). As duas decisões lidas só tocam no ponto: a base principal é a lei."
-      },
-      {
-        "id": "liminar",
-        "titulo": "Faltam requisitos para a ordem de saída em 15 dias",
-        "topico": "Da ausência dos requisitos da liminar",
-        "marcado": false,
-        "quando": "Use se já existe, ou foi pedida, ordem para sair em 15 dias.",
-        "fontes": [
-          "LOC 59 §1 IX",
-          "LOC 37",
-          "LOC 59 §3"
-        ],
-        "texto": [
-          "O art. 59, § 1º, IX, da Lei 8.245/1991 só admite a liminar por falta de pagamento quando o contrato não conta com nenhuma das garantias do art. 37 e o locador presta caução equivalente a três meses de aluguel. A ausência de um desses requisitos impede a medida.",
-          "O § 3º do mesmo artigo permite, ainda, que o locatário afaste a ordem se depositar em juízo a totalidade dos valores devidos dentro dos quinze dias concedidos para a desocupação."
-        ],
-        "aceitou": [
-          "STJ-000876886",
-          "STJ-1520860",
-          "TJDFT-18df6e0f-77a0-4311-8141-833ed2a18ba3",
-          "TJSC-321742502343136507274622755106",
-          "TJSC-321754597195810652393501132988"
-        ],
-        "recusou": [
-          "TJSC-321757618082809046799642339828",
-          "TJSC-321738350024060343919232985550",
-          "TJSC-321685538936154904152893868840",
-          "TJSC-321724797067157958388089612527",
-          "TJDFT-d7160bae-797d-44b5-95d0-7c5d137c1fc2",
-          "TJDFT-92cfc85b-76d3-4432-826d-7a330f5c26fd",
-          "TJDFT-14b8fbc7-6d4d-4ff9-8b5e-0e9a87d30b06"
-        ],
-        "cite": [
-          "STJ-000876886",
-          "TJSC-321742502343136507274622755106",
-          "TJDFT-18df6e0f-77a0-4311-8141-833ed2a18ba3"
-        ],
-        "trechos": {
-          "STJ-000876886": "2. A prestação de caução equivalente a 3 meses de aluguel é condição legal para concessão de liminar. [...] 3. A ausência de um dos requisitos previstos no art. 59 da Lei 8.245/1991, obsta a concessão da tutela antecipada pleiteada na ação de despejo.",
-          "TJSC-321742502343136507274622755106": "ARGUMENTOS DE SUPERAÇÃO DO DÉBITO EM RELAÇÃO À EVENTUAL GARANTIA QUE NÃO CONSTITUI CAUSA APTA A AFASTAR A EXIGÊNCIA, POR FALTA DE AMPARO LEGAL.",
-          "TJDFT-18df6e0f-77a0-4311-8141-833ed2a18ba3": "4. A comprovação indiciária de acordo de compensação de valores de aluguel entre o locador e o locatário é capaz de afastar, em cognição sumária, o despejo liminar."
-        },
-        "caso": [
-          "No caso concreto, {falta_requisito}. Não estão presentes, portanto, os requisitos legais. Assim, a liminar deve ser negada ou, se já concedida, revogada."
-        ],
-        "contra": "Muitas decisões aceitam trocar a caução pela dívida quando ela passa de três aluguéis, e o TJSC já afastou a proteção da garantia quando a dívida era maior que ela. O caminho mais seguro para ficar no imóvel é depositar o que é devido."
-      },
-      {
-        "id": "valor",
-        "titulo": "O valor cobrado está errado",
-        "topico": "Do excesso na cobrança",
-        "marcado": true,
-        "quando": "Use se há valor já pago, multa em dobro, conta que não é sua ou desconto que faltou.",
-        "fontes": [
-          "LOC 62 I",
-          "CC 320",
-          "CC 369"
-        ],
-        "texto": [
-          "O art. 62, I, da Lei 8.245/1991 exige que a inicial apresente cálculo discriminado do débito. Só são exigíveis os aluguéis e encargos vencidos, previstos no contrato ou na lei e ainda não pagos.",
-          "O pagamento prova-se por recibo ou por outras circunstâncias que demonstrem a quitação, conforme o art. 320 do Código Civil. Se o locador também for devedor, as dívidas líquidas e vencidas se compensam, nos termos do art. 369 do mesmo Código."
-        ],
-        "aceitou": [
-          "TJSC-321746190027370853473228876932",
-          "STJ-939651",
-          "TJDFT-7854db18-c7c9-44a8-9693-2cbfa1ecf223",
-          "TJDFT-cfe7fd30-4695-44ec-848b-6732618f9e34",
-          "TJSC-321748630012841594327157440878",
-          "TJSC-321740071466310564190897577772",
-          "STJ-1520860"
-        ],
-        "recusou": [
-          "TJSC-321744399047561670855027527121",
-          "TJDFT-498697d6-d578-4466-a0da-4455b2a2d3c7",
-          "STJ-1469281",
-          "STJ-1473478",
-          "TJSC-321733244050674382253834861057",
-          "TJSC-321690482467379162861847135447",
-          "TJSC-321724333655989316649915694195",
-          "TJSC-321759354601244472361733257461",
-          "TJSC-321696107049356184849898038008"
-        ],
-        "cite": [
-          "STJ-1520860",
-          "TJDFT-7854db18-c7c9-44a8-9693-2cbfa1ecf223"
-        ],
-        "trechos": {
-          "STJ-1520860": "7. Presentes dívidas líquidas, vencidas e de coisas fungíveis, a compensação opera por força de lei (CC, art. 369), impondo-se a compensação entre o montante caucionado e os aluguéis vencidos, com possibilidade de complementação do saldo em prazo a ser fixado pelo juízo.",
-          "TJDFT-7854db18-c7c9-44a8-9693-2cbfa1ecf223": "Embora a recorrente sustente que a cobrança estava prevista contratualmente, a existência de cláusula escrita não basta para legitimar transferência automática do custo ao locatário. [...] a cobrança foi fixada em percentual prévio de 70% (setenta por cento) do aluguel [...] sem demonstração individualizada de dano ao imóvel que extrapolasse o desgaste ordinário da locação."
-        },
-        "caso": [
-          "No caso concreto, {erros}. O valor correto é de {valor_certo}, conforme o cálculo e os comprovantes anexos. Logo, a cobrança deve ser limitada a esse montante."
-        ],
-        "contra": "Acordo de palavra para reduzir o aluguel, sem mensagem ou recibo, não foi aceito, e a pandemia sozinha também não. Aponte o erro parcela por parcela e deposite a parte que você reconhece dever, para mostrar boa-fé."
-      },
-      {
-        "id": "benfeitorias",
-        "titulo": "As obras feitas no imóvel devem ser pagas",
-        "topico": "Da indenização e da retenção por benfeitorias",
-        "marcado": false,
-        "quando": "Use se você fez obra necessária, obra útil com autorização ou construção nova no imóvel.",
-        "fontes": [
-          "LOC 35",
-          "CC 114",
-          "CC 1255"
-        ],
-        "texto": [
-          "O art. 35 da Lei 8.245/1991 assegura ao locatário, salvo disposição contratual em contrário, indenização pelas benfeitorias necessárias, ainda que não autorizadas, e pelas úteis autorizadas, com direito de retenção.",
-          "A renúncia interpreta-se estritamente, conforme o art. 114 do Código Civil. Por isso, a cláusula que exclui benfeitorias não alcança a construção nova, cuja indenização é assegurada a quem edificou de boa-fé pelo art. 1.255 do mesmo Código."
-        ],
-        "aceitou": [
-          "STJ-000857681",
-          "TJSC-321752169236164912048780330254",
-          "TJSC-321693572849271361133996025936"
-        ],
-        "recusou": [
-          "STJ-000856668",
-          "STJ-000813723",
-          "STJ-1473478",
-          "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6",
-          "TJSC-321724797067157958388089612527"
-        ],
-        "cite": [
-          "STJ-000857681",
-          "TJSC-321752169236164912048780330254"
-        ],
-        "trechos": {
-          "STJ-000857681": "4. Os negócios jurídicos benéficos e a renúncia interpretam-se estritamente (art. 114 do CC). Assim, a renúncia expressa à indenização por benfeitoria e adaptações realizadas no imóvel não pode ser interpretada extensivamente para a acessão. 5. Aquele que edifica em terreno alheio perde, em proveito do proprietário, a construção, mas se procedeu de boa-fé, terá direito à indenização (art. 1.255 do CC).",
-          "TJSC-321752169236164912048780330254": "Havendo prova da boa-fé do locatário e da autorização do locador para a edificação, impõe-se o reconhecimento do direito à indenização, nos termos do artigo 1.255 do Código Civil, a fim de evitar o enriquecimento sem causa do proprietário."
-        },
-        "caso": [
-          "No caso concreto, a parte ré realizou {obras}. A despesa foi de {valor_obras}, conforme os documentos anexos. Assim, são devidas a indenização e a retenção do imóvel até o pagamento."
-        ],
-        "contra": "Leia o contrato antes. Se há cláusula que exclui benfeitorias, só a construção nova tem chance (Súmula 335 do STJ). Em novembro de 2026, o STJ aceitou esse pedido feito na própria defesa. Por segurança, peça a quem for assinar que use também a reconvenção (art. 343 do Código de Processo Civil)."
-      }
+    "aceitou": [
+     "STJ-000822992",
+     "TJDFT-cfe7fd30-4695-44ec-848b-6732618f9e34",
+     "TJSC-321690482467379162861847135447",
+     "STJ-1526855"
     ],
-    "pedidos": [
-      {
-        "se": "citacao",
-        "texto": "o reconhecimento da irregularidade da citação, com a contagem dos prazos de defesa e de pagamento a partir do comparecimento da parte ré",
-        "antes": true
-      },
-      {
-        "se": "liminar",
-        "texto": "a negativa do pedido de desocupação liminar ou, se já deferido, a sua revogação",
-        "antes": true
-      },
-      {
-        "se": "purga",
-        "texto": "o reconhecimento do pagamento da dívida, com a manutenção do contrato de locação e o prazo legal para completar o depósito, se for apontada diferença"
-      },
-      {
-        "texto": "a improcedência dos pedidos, ressalvados os valores reconhecidos nesta defesa"
-      },
-      {
-        "se": "valor",
-        "texto": "a limitação da cobrança a {valor_certo}"
-      },
-      {
-        "se": "benfeitorias",
-        "texto": "a condenação da parte autora ao pagamento de {valor_obras} pelas obras realizadas, com correção monetária e juros legais, e o reconhecimento do direito de retenção do imóvel até o pagamento"
-      }
+    "recusou": [
+     "TJSC-321738758769228640292079518059",
+     "STJ-1528044",
+     "STJ-939651"
     ],
-    "provas": [
-      "Contrato de locação",
-      "Recibos, comprovantes de transferência e extratos dos aluguéis pagos",
-      "Comprovante do depósito em juízo",
-      "Recibo da caução ou documento de outra garantia",
-      "Cálculo do valor que você entende correto",
-      "Notas, fotos e autorização das obras",
-      "Mensagens sobre acordo, desconto ou obras",
-      "Envelope ou aviso de recebimento da citação"
-    ]
-  }
+    "cite": [
+     "STJ-000822992",
+     "TJDFT-cfe7fd30-4695-44ec-848b-6732618f9e34"
+    ],
+    "trechos": {
+     "STJ-000822992": "3. Nos termos da compreensão pacificada do STJ, nos contratos de locação predial urbana, à luz do art. 39 da Lei do Inquilinato, dá-se a prorrogação da fiança nos contratos locatícios prorrogados por prazo indeterminado, sem necessidade de anuência do fiador, salvo expressa disposição contratual em contrário.",
+     "TJDFT-cfe7fd30-4695-44ec-848b-6732618f9e34": "I. O termo final da responsabilidade do fiador coincide com a entrega das chaves do imóvel locado, salvo disposição contratual em contrário, nos termos do artigo 39 da Lei 8.245/1991."
+    },
+    "caso": [
+     "No caso concreto, {fiador}, prestou fiança no contrato de locação, e não há notícia de exoneração. Logo, responde pela dívida junto com a parte ré."
+    ],
+    "contra": "A fiança não alcança aditivo que não foi assinado por quem a deu (Súmula 214 do STJ), nem o tempo em que o locador recusou as chaves sem motivo. No contrato sem prazo, quem avisou que quer sair da fiança responde só por mais 120 dias. Inclua essa pessoa como segunda parte ré no Word. Se a fiança está em vigor, não cabe o pedido de saída em 15 dias."
+   },
+   {
+    "id": "benfeitoria",
+    "titulo": "A cláusula que exclui o pagamento de benfeitorias é válida",
+    "topico": "Da renúncia à indenização por benfeitorias",
+    "marcado": false,
+    "quando": "Use se a outra parte fala em obras feitas no imóvel e o contrato exclui esse pagamento.",
+    "fontes": [
+     "LOC 35",
+     "STJ S335"
+    ],
+    "transcreva": [
+     "STJ S335"
+    ],
+    "texto": [
+     "O art. 35 da Lei 8.245/1991 admite que o contrato afaste a indenização e o direito de retenção por benfeitorias. A validade dessa cláusula está consolidada na Súmula 335 do Superior Tribunal de Justiça:"
+    ],
+    "aceitou": [
+     "STJ-000856668",
+     "STJ-000813723",
+     "STJ-1473478",
+     "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6",
+     "TJSC-321724797067157958388089612527"
+    ],
+    "recusou": [
+     "STJ-000857681",
+     "TJSC-321752169236164912048780330254",
+     "TJSC-321693572849271361133996025936"
+    ],
+    "cite": [
+     "STJ-1473478",
+     "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6"
+    ],
+    "trechos": {
+     "STJ-1473478": "3. É válida a cláusula contratual de renúncia à indenização e ao direito de retenção por benfeitorias em locação urbana, conforme entendimento consolidado.",
+     "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6": "8.1. No caso, em tendo as partes expressamente pactuado a exclusão ao direito de indenização ou retenção pelas benfeitorias, correta a sentença apelada que julgou improcedente tal pedido."
+    },
+    "caso": [
+     "No caso concreto, {clausula} do contrato exclui a indenização e o direito de retenção por benfeitorias. Eventuais obras, portanto, não impedem a desocupação nem reduzem a dívida."
+    ],
+    "contra": "A cláusula não vale para construção nova, como um galpão ou uma casa no terreno. O STJ e o TJSC mandaram pagar nesses casos, quando houve boa-fé de quem construiu. Sem cláusula, a obra necessária e a obra útil autorizada são pagas."
+   },
+   {
+    "id": "legitimidade",
+    "titulo": "Quem alugou pode pedir o despejo, mesmo sem ser dono",
+    "topico": "Da legitimidade de quem figura como locador",
+    "marcado": false,
+    "quando": "Use se o imóvel está em nome de outra pessoa ou se a outra parte diz que você não é dono.",
+    "fontes": [
+     "LOC 60"
+    ],
+    "texto": [
+     "A locação cria obrigações entre quem cede e quem recebe o uso do imóvel, e não depende da propriedade. O art. 60 da Lei 8.245/1991 exige prova da propriedade somente em hipóteses específicas de despejo, entre as quais não está a falta de pagamento."
+    ],
+    "aceitou": [
+     "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6",
+     "TJDFT-06cf7fbe-da19-4bd8-b4ee-a5b440f9f7cd"
+    ],
+    "recusou": [
+     "TJDFT-2059d163-76d5-4e3c-8934-f9d83cea3aab"
+    ],
+    "cite": [
+     "TJDFT-06cf7fbe-da19-4bd8-b4ee-a5b440f9f7cd",
+     "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6"
+    ],
+    "trechos": {
+     "TJDFT-06cf7fbe-da19-4bd8-b4ee-a5b440f9f7cd": "1. A legitimidade ativa para ação de despejo por falta de pagamento decorre da condição de locador e não exige demonstração da propriedade do imóvel.",
+     "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6": "O contrato de locação possui natureza jurídica obrigacional, razão pela qual despicienda a prova da propriedade para seu ajuizamento."
+    },
+    "caso": [
+     "No caso concreto, a parte autora {condicao}, como mostra o contrato anexo. Logo, tem legitimidade para pedir a rescisão, o despejo e a cobrança."
+    ],
+    "contra": "Não basta ter assinado o contrato se você não tinha direito de alugar. Em um caso, a empresa perdeu tudo porque a concessão da área já tinha acabado. Junte procuração, autorização ou documento da posse."
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "liminar",
+    "texto": "a concessão de liminar, antes de ouvida a parte ré, para a desocupação do imóvel em quinze dias",
+    "antes": true
+   },
+   {
+    "se": "caucao",
+    "texto": "a substituição da caução pelo crédito de aluguéis em aberto ou, sucessivamente, a sua dispensa",
+    "antes": true
+   },
+   {
+    "se": "fiador",
+    "texto": "a inclusão no processo de quem prestou a fiança, com a sua citação para responder ao pedido de cobrança, e a condenação ao pagamento da dívida junto com a parte ré"
+   },
+   {
+    "texto": "a rescisão do contrato de locação e a decretação do despejo, com a expedição de mandado para a desocupação do imóvel"
+   },
+   {
+    "se": "cobranca",
+    "texto": "a condenação da parte ré ao pagamento de {valor_divida} e dos aluguéis e encargos que vencerem até a entrega das chaves, com correção monetária e juros legais"
+   },
+   {
+    "se": "benfeitoria",
+    "texto": "o reconhecimento da validade da cláusula que exclui a indenização e a retenção por benfeitorias"
+   }
+  ],
+  "provas": [
+   "Contrato de locação e aditivos",
+   "Cálculo mês a mês da dívida, com aluguel, contas, multa e juros separados",
+   "Contas de água, luz, condomínio e IPTU em aberto",
+   "Extrato que mostre a falta dos pagamentos",
+   "Mensagens e cartas de cobrança",
+   "Contrato de fiança ou documento da garantia, se houver",
+   "Comprovante do depósito da caução, se pedir a saída em 15 dias",
+   "Se você não é dono: procuração ou autorização para alugar"
+  ]
+ },
+ "reu": {
+  "quem": "Inquilino",
+  "outro": "Quem alugou o imóvel (locador)",
+  "acao": "CONTESTAÇÃO",
+  "campos": [
+   {
+    "id": "pedido",
+    "nome": "O que a outra parte pede",
+    "tipo": "longo",
+    "ex": "o despejo e o pagamento de R$ 6.000,00"
+   },
+   {
+    "id": "versao",
+    "nome": "O que aconteceu, na sua versão",
+    "tipo": "longo",
+    "ex": "pagou os aluguéis de janeiro e fevereiro, e apenas o de março ficou em aberto, por causa da perda do emprego",
+    "ajuda": "A frase começa com “a parte ré esclarece que…”."
+   },
+   {
+    "id": "citacao_falha",
+    "nome": "O problema na citação",
+    "tipo": "longo",
+    "ex": "a carta de citação foi recebida em 02/04/2026 por pessoa que não mora no imóvel"
+   },
+   {
+    "id": "deposito",
+    "nome": "Depósito feito no processo",
+    "tipo": "longo",
+    "ex": "depositou em juízo R$ 4.500,00 em 10/04/2026, conforme o comprovante anexo"
+   },
+   {
+    "id": "falta_requisito",
+    "nome": "O que falta para a ordem de saída em 15 dias",
+    "tipo": "longo",
+    "ex": "o contrato tem caução em dinheiro de três aluguéis, ainda em poder da parte autora"
+   },
+   {
+    "id": "erros",
+    "nome": "O que está errado na cobrança",
+    "tipo": "longo",
+    "ex": "o cálculo inclui a multa duas vezes e não desconta o pagamento de 10/02/2026"
+   },
+   {
+    "id": "valor_certo",
+    "nome": "Valor que você reconhece dever",
+    "tipo": "valor"
+   },
+   {
+    "id": "obras",
+    "nome": "Obras feitas no imóvel e autorização",
+    "tipo": "longo",
+    "ex": "a troca do telhado e do encanamento, com autorização por mensagem de 05/05/2025",
+    "ajuda": "Comece com artigo: “a troca…”, “a construção…”."
+   },
+   {
+    "id": "valor_obras",
+    "nome": "Quanto gastou nas obras",
+    "tipo": "valor"
+   }
+  ],
+  "fatos": [
+   "A parte autora pede {pedido}, com base na locação do imóvel descrito na inicial.",
+   "A respeito dos fatos, a parte ré esclarece que {versao}."
+  ],
+  "argumentos": [
+   {
+    "id": "citacao",
+    "titulo": "A citação precisa chegar à pessoa certa",
+    "topico": "Da irregularidade da citação",
+    "preliminar": true,
+    "marcado": false,
+    "quando": "Use se outra pessoa recebeu a carta do processo, ou se você ficou no imóvel depois da separação e não foi incluído na ação.",
+    "fontes": [
+     "CPC 248 §1",
+     "CPC 239 §1",
+     "LOC 12"
+    ],
+    "texto": [
+     "Nos termos do art. 248, § 1º, do Código de Processo Civil, a carta de citação deve ser entregue ao citando, que assina o recibo. O comparecimento espontâneo supre a falta, e o prazo para contestar passa a correr dessa data, conforme o art. 239, § 1º, do mesmo Código.",
+     "A citação também é necessária para quem permanece no imóvel depois de separação, divórcio ou fim da união estável, pois o art. 12 da Lei 8.245/1991 transfere a essa pessoa a locação residencial."
+    ],
+    "aceitou": [
+     "STJ-954475",
+     "STJ-1447652"
+    ],
+    "recusou": [],
+    "cite": [
+     "STJ-954475",
+     "STJ-1447652"
+    ],
+    "trechos": {
+     "STJ-954475": "A citação de pessoa física por meio postal exige não apenas que a correspondência seja entregue no endereço correto do citando, mas, também, que o aviso de recebimento que acompanha a carta citatória contenha a assinatura do destinatário",
+     "STJ-1447652": "6. Ocorreu ofensa ao art. 12 da Lei n. 8.245/1991, pois a sub-rogação legal é automática e confere ao cônjuge remanescente a condição de locatário e a legitimidade para integrar o polo passivo e defender-se, sendo incorreto afastá-lo por ausência de assinatura no contrato."
+    },
+    "caso": [
+     "No caso concreto, {citacao_falha}. Assim, a irregularidade deve ser reconhecida, com a contagem dos prazos de defesa e de pagamento a partir do comparecimento da parte ré."
+    ],
+    "contra": "Este argumento só ganha prazo, não apaga a dívida. Quem se apresenta no processo passa a ser considerado citado desde esse dia. Em prédio com portaria, a carta recebida pelo porteiro pode valer. A lei não exige aviso antes da ação por falta de pagamento."
+   },
+   {
+    "id": "purga",
+    "titulo": "Quem paga a dívida em 15 dias evita o despejo",
+    "topico": "Do pagamento da dívida e da manutenção da locação",
+    "marcado": true,
+    "quando": "Use se você quer ficar no imóvel e já depositou, ou vai depositar, tudo o que deve.",
+    "fontes": [
+     "LOC 62 II",
+     "LOC 62 III"
+    ],
+    "texto": [
+     "Nos termos do art. 62, II, da Lei 8.245/1991, o locatário pode evitar a rescisão da locação se depositar em juízo, no prazo de quinze dias contado da citação, o débito atualizado, com os aluguéis e acessórios vencidos até o depósito, as multas exigíveis, os juros, as custas e os honorários.",
+     "Se o locador alegar que o depósito não é integral, o inciso III do mesmo artigo permite a complementação em dez dias, contados da intimação."
+    ],
+    "aceitou": [
+     "STJ-1520860",
+     "TJDFT-d7160bae-797d-44b5-95d0-7c5d137c1fc2"
+    ],
+    "recusou": [],
+    "cite": [
+     "STJ-1520860"
+    ],
+    "trechos": {
+     "STJ-1520860": "8. A compensação determinada afasta a mora e impede o despejo fundado na inadimplência, não subsistindo a medida liminar de despejo por ausência de garantia locatícia suficiente."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {deposito}. Logo, a rescisão deve ser afastada e a locação, mantida."
+    ],
+    "contra": "O prazo é de 15 dias da citação e corre junto com o da defesa. O depósito precisa ser completo, com juros, multa, custas e honorários de 10%, salvo se o contrato disser outra coisa. Quem já usou esse direito nos 24 meses antes da ação não pode usar de novo (art. 62, parágrafo único, da Lei 8.245/1991). As duas decisões lidas só tocam no ponto: a base principal é a lei."
+   },
+   {
+    "id": "liminar",
+    "titulo": "Faltam requisitos para a ordem de saída em 15 dias",
+    "topico": "Da ausência dos requisitos da liminar",
+    "marcado": false,
+    "quando": "Use se já existe, ou foi pedida, ordem para sair em 15 dias.",
+    "fontes": [
+     "LOC 59 §1 IX",
+     "LOC 37",
+     "LOC 59 §3"
+    ],
+    "texto": [
+     "O art. 59, § 1º, IX, da Lei 8.245/1991 só admite a liminar por falta de pagamento quando o contrato não conta com nenhuma das garantias do art. 37 e o locador presta caução equivalente a três meses de aluguel. A ausência de um desses requisitos impede a medida.",
+     "O § 3º do mesmo artigo permite, ainda, que o locatário afaste a ordem se depositar em juízo a totalidade dos valores devidos dentro dos quinze dias concedidos para a desocupação."
+    ],
+    "aceitou": [
+     "STJ-000876886",
+     "STJ-1520860",
+     "TJDFT-18df6e0f-77a0-4311-8141-833ed2a18ba3",
+     "TJSC-321742502343136507274622755106",
+     "TJSC-321754597195810652393501132988"
+    ],
+    "recusou": [
+     "TJSC-321757618082809046799642339828",
+     "TJSC-321738350024060343919232985550",
+     "TJSC-321685538936154904152893868840",
+     "TJSC-321724797067157958388089612527",
+     "TJDFT-d7160bae-797d-44b5-95d0-7c5d137c1fc2",
+     "TJDFT-92cfc85b-76d3-4432-826d-7a330f5c26fd",
+     "TJDFT-14b8fbc7-6d4d-4ff9-8b5e-0e9a87d30b06"
+    ],
+    "cite": [
+     "STJ-000876886",
+     "TJSC-321742502343136507274622755106",
+     "TJDFT-18df6e0f-77a0-4311-8141-833ed2a18ba3"
+    ],
+    "trechos": {
+     "STJ-000876886": "2. A prestação de caução equivalente a 3 meses de aluguel é condição legal para concessão de liminar. [...] 3. A ausência de um dos requisitos previstos no art. 59 da Lei 8.245/1991, obsta a concessão da tutela antecipada pleiteada na ação de despejo.",
+     "TJSC-321742502343136507274622755106": "ARGUMENTOS DE SUPERAÇÃO DO DÉBITO EM RELAÇÃO À EVENTUAL GARANTIA QUE NÃO CONSTITUI CAUSA APTA A AFASTAR A EXIGÊNCIA, POR FALTA DE AMPARO LEGAL.",
+     "TJDFT-18df6e0f-77a0-4311-8141-833ed2a18ba3": "4. A comprovação indiciária de acordo de compensação de valores de aluguel entre o locador e o locatário é capaz de afastar, em cognição sumária, o despejo liminar."
+    },
+    "caso": [
+     "No caso concreto, {falta_requisito}. Não estão presentes, portanto, os requisitos legais. Assim, a liminar deve ser negada ou, se já concedida, revogada."
+    ],
+    "contra": "Muitas decisões aceitam trocar a caução pela dívida quando ela passa de três aluguéis, e o TJSC já afastou a proteção da garantia quando a dívida era maior que ela. O caminho mais seguro para ficar no imóvel é depositar o que é devido."
+   },
+   {
+    "id": "valor",
+    "titulo": "O valor cobrado está errado",
+    "topico": "Do excesso na cobrança",
+    "marcado": true,
+    "quando": "Use se há valor já pago, multa em dobro, conta que não é sua ou desconto que faltou.",
+    "fontes": [
+     "LOC 62 I",
+     "CC 320",
+     "CC 369"
+    ],
+    "texto": [
+     "O art. 62, I, da Lei 8.245/1991 exige que a inicial apresente cálculo discriminado do débito. Só são exigíveis os aluguéis e encargos vencidos, previstos no contrato ou na lei e ainda não pagos.",
+     "O pagamento prova-se por recibo ou por outras circunstâncias que demonstrem a quitação, conforme o art. 320 do Código Civil. Se o locador também for devedor, as dívidas líquidas e vencidas se compensam, nos termos do art. 369 do mesmo Código."
+    ],
+    "aceitou": [
+     "TJSC-321746190027370853473228876932",
+     "STJ-939651",
+     "TJDFT-7854db18-c7c9-44a8-9693-2cbfa1ecf223",
+     "TJDFT-cfe7fd30-4695-44ec-848b-6732618f9e34",
+     "TJSC-321748630012841594327157440878",
+     "TJSC-321740071466310564190897577772",
+     "STJ-1520860"
+    ],
+    "recusou": [
+     "TJSC-321744399047561670855027527121",
+     "TJDFT-498697d6-d578-4466-a0da-4455b2a2d3c7",
+     "STJ-1469281",
+     "STJ-1473478",
+     "TJSC-321733244050674382253834861057",
+     "TJSC-321690482467379162861847135447",
+     "TJSC-321724333655989316649915694195",
+     "TJSC-321759354601244472361733257461",
+     "TJSC-321696107049356184849898038008"
+    ],
+    "cite": [
+     "STJ-1520860",
+     "TJDFT-7854db18-c7c9-44a8-9693-2cbfa1ecf223"
+    ],
+    "trechos": {
+     "STJ-1520860": "7. Presentes dívidas líquidas, vencidas e de coisas fungíveis, a compensação opera por força de lei (CC, art. 369), impondo-se a compensação entre o montante caucionado e os aluguéis vencidos, com possibilidade de complementação do saldo em prazo a ser fixado pelo juízo.",
+     "TJDFT-7854db18-c7c9-44a8-9693-2cbfa1ecf223": "Embora a recorrente sustente que a cobrança estava prevista contratualmente, a existência de cláusula escrita não basta para legitimar transferência automática do custo ao locatário. [...] a cobrança foi fixada em percentual prévio de 70% (setenta por cento) do aluguel [...] sem demonstração individualizada de dano ao imóvel que extrapolasse o desgaste ordinário da locação."
+    },
+    "caso": [
+     "No caso concreto, {erros}. O valor correto é de {valor_certo}, conforme o cálculo e os comprovantes anexos. Logo, a cobrança deve ser limitada a esse montante."
+    ],
+    "contra": "Acordo de palavra para reduzir o aluguel, sem mensagem ou recibo, não foi aceito, e a pandemia sozinha também não. Aponte o erro parcela por parcela e deposite a parte que você reconhece dever, para mostrar boa-fé."
+   },
+   {
+    "id": "benfeitorias",
+    "titulo": "As obras feitas no imóvel devem ser pagas",
+    "topico": "Da indenização e da retenção por benfeitorias",
+    "marcado": false,
+    "quando": "Use se você fez obra necessária, obra útil com autorização ou construção nova no imóvel.",
+    "fontes": [
+     "LOC 35",
+     "CC 114",
+     "CC 1255"
+    ],
+    "texto": [
+     "O art. 35 da Lei 8.245/1991 assegura ao locatário, salvo disposição contratual em contrário, indenização pelas benfeitorias necessárias, ainda que não autorizadas, e pelas úteis autorizadas, com direito de retenção.",
+     "A renúncia interpreta-se estritamente, conforme o art. 114 do Código Civil. Por isso, a cláusula que exclui benfeitorias não alcança a construção nova, cuja indenização é assegurada a quem edificou de boa-fé pelo art. 1.255 do mesmo Código."
+    ],
+    "aceitou": [
+     "STJ-000857681",
+     "TJSC-321752169236164912048780330254",
+     "TJSC-321693572849271361133996025936"
+    ],
+    "recusou": [
+     "STJ-000856668",
+     "STJ-000813723",
+     "STJ-1473478",
+     "TJDFT-cbf91d31-dbe5-4ac5-9b1f-2dfa097f84a6",
+     "TJSC-321724797067157958388089612527"
+    ],
+    "cite": [
+     "STJ-000857681",
+     "TJSC-321752169236164912048780330254"
+    ],
+    "trechos": {
+     "STJ-000857681": "4. Os negócios jurídicos benéficos e a renúncia interpretam-se estritamente (art. 114 do CC). Assim, a renúncia expressa à indenização por benfeitoria e adaptações realizadas no imóvel não pode ser interpretada extensivamente para a acessão. 5. Aquele que edifica em terreno alheio perde, em proveito do proprietário, a construção, mas se procedeu de boa-fé, terá direito à indenização (art. 1.255 do CC).",
+     "TJSC-321752169236164912048780330254": "Havendo prova da boa-fé do locatário e da autorização do locador para a edificação, impõe-se o reconhecimento do direito à indenização, nos termos do artigo 1.255 do Código Civil, a fim de evitar o enriquecimento sem causa do proprietário."
+    },
+    "caso": [
+     "No caso concreto, a parte ré realizou {obras}. A despesa foi de {valor_obras}, conforme os documentos anexos. Assim, são devidas a indenização e a retenção do imóvel até o pagamento."
+    ],
+    "contra": "Leia o contrato antes. Se há cláusula que exclui benfeitorias, só a construção nova tem chance (Súmula 335 do STJ). Em novembro de 2026, o STJ aceitou esse pedido feito na própria defesa. Por segurança, peça a quem for assinar que use também a reconvenção (art. 343 do Código de Processo Civil)."
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "citacao",
+    "texto": "o reconhecimento da irregularidade da citação, com a contagem dos prazos de defesa e de pagamento a partir do comparecimento da parte ré",
+    "antes": true
+   },
+   {
+    "se": "liminar",
+    "texto": "a negativa do pedido de desocupação liminar ou, se já deferido, a sua revogação",
+    "antes": true
+   },
+   {
+    "se": "purga",
+    "texto": "o reconhecimento do pagamento da dívida, com a manutenção do contrato de locação e o prazo legal para completar o depósito, se for apontada diferença"
+   },
+   {
+    "texto": "a improcedência dos pedidos, ressalvados os valores reconhecidos nesta defesa"
+   },
+   {
+    "se": "valor",
+    "texto": "a limitação da cobrança a {valor_certo}"
+   },
+   {
+    "se": "benfeitorias",
+    "texto": "a condenação da parte autora ao pagamento de {valor_obras} pelas obras realizadas, com correção monetária e juros legais, e o reconhecimento do direito de retenção do imóvel até o pagamento"
+   }
+  ],
+  "provas": [
+   "Contrato de locação",
+   "Recibos, comprovantes de transferência e extratos dos aluguéis pagos",
+   "Comprovante do depósito em juízo",
+   "Recibo da caução ou documento de outra garantia",
+   "Cálculo do valor que você entende correto",
+   "Notas, fotos e autorização das obras",
+   "Mensagens sobre acordo, desconto ou obras",
+   "Envelope ou aviso de recebimento da citação"
+  ]
+ }
 }
