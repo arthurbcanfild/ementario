@@ -73,6 +73,14 @@ export function abrirIndice(onde) {
   if (!/^https?:/.test(onde)) return new Buscador(fonteLocal(onde));
   return Object.assign(new Buscador(fonteWeb(onde, 5000)), { web: true });
 }
+// Os filtros dos temas foram escritos com um corte que tomava "art. 1.022" pelo item 1 e parava ali. Passar por esse corte ou pelo
+// certo basta: com o título inteiro entra o que ficava de fora, e nada do que já foi lido e conferido sai.
+const corteAntigo = (e) => { const m = /\s(?:1\s?[.\-–)º]|[Ii]\s?[.\-–)]|CASO EM EXAME|Caso em exame)\s?/.exec(e.slice(0, 1500)); return m && m.index > 25 ? m.index : Math.min(300, e.length); };
+export function tituloServe(ementa, noTitulo, fora) {
+  const serve = (n) => { const cab = limpo(ementa.slice(0, n)); return (!noTitulo || noTitulo.test(cab)) && !fora?.test(cab); };
+  const novo = fimDoTitulo(ementa), antigo = corteAntigo(ementa);
+  return serve(novo) || (antigo !== novo && serve(antigo));
+}
 export async function acharTema(b, tema, notas) {
   // "tambem" traz outras formas de pedir o mesmo assunto; vale a melhor posição de cada acórdão
   const achados = new Map(), cob = await b.cobertura(); let consulta;
@@ -92,8 +100,8 @@ export async function acharTema(b, tema, notas) {
     // no TST, um acórdão trata de vários assuntos: valem só o trecho, o resultado e o recurso do assunto deste tema
     const a = d.tribunal === "TST" ? doAssunto(d.processo.split(" ")[0], d.ementa, noTitulo, fora, tema.partes) : null;
     if (d.tribunal === "TST" && !a) continue;
-    const t = limpo(a?.texto ?? d.ementa), cab = limpo(d.ementa.slice(0, fimDoTitulo(d.ementa)));
-    if (a ? noTexto && !noTexto.test(t) : (noTitulo && !noTitulo.test(cab)) || (noTexto && !noTexto.test(t)) || (fora && fora.test(cab))) continue;
+    const t = limpo(a?.texto ?? d.ementa);
+    if ((noTexto && !noTexto.test(t)) || (!a && !tituloServe(d.ementa, noTitulo, fora))) continue;
     d.classeProc = d.processo.replace(/ (?:[\d.\-/]+|em segredo de justiça)$/, "");
     // Só vale o que a ementa diz. Deduzir pelo resultado ("negou e manteve a prisão, logo foi a defesa") só funciona
     // para quem perdeu e faz o percentual de negados de cada lado parecer maior do que é.

@@ -274,6 +274,9 @@ test("referência ABNT: ordem da norma, turma entre parênteses, câmara depois 
   assert.ok(s.startsWith("SANTA CATARINA. Tribunal de Justiça de Santa Catarina. Apelação 5000000-00.2024.8.24.0001. APELAÇÃO CÍVEL. 3. Câmara de Direito Civil. Relator: Des. Francisco Falcão, publicado em 6 mar. 2023."), s);
   assert.ok(referenciaAbnt({ ...d, tribunal: "TRF2", processo: "Apelação Cível 1", orgao: "5ª Turma Especializada" }, hoje).startsWith("BRASIL. Tribunal Regional Federal (2. Região, 5. Turma Especializada). Apelação Cível 1."));
   assert.ok(referenciaAbnt({ ...d, tribunal: "STF", processo: "RE 1542482 RG", relator: "Ministro Presidente", orgao: "Tribunal Pleno" }, hoje).includes("(Tribunal Pleno). Recurso Extraordinário 1542482 RG. ")); assert.ok(referenciaAbnt({ ...d, relator: "Ministro Presidente" }, hoje).includes("Relator: Ministro Presidente,"));
+  const meio = (ementa) => referenciaAbnt({ ...d, ementa }, hoje).split("2.017.566. ")[1].split(" Relator")[0];
+  assert.equal(meio(`APELAÇÃO CÍVEL. ${"COBRANÇA DE ALUGUEL. ".repeat(15)}VIOLAÇÃO DO ART. 85 DO CPC E DA SÚMULA N. 7. RECURSO DESPROVIDO. 1. Tese.`), `APELAÇÃO CÍVEL. ${"COBRANÇA DE ALUGUEL. ".repeat(15)}[...]`);
+  assert.equal(meio("CIVIL. PENHORA. VIOLAÇÃO AO ART. 1.022 DO CPC. AUSÊNCIA. 1. Tese."), "CIVIL. PENHORA. VIOLAÇÃO AO ART. 1.022 DO CPC. AUSÊNCIA. [...]");
   const longa = referenciaAbnt({ ...d, ementa: "PALAVRA ".repeat(80) + ". 1. Tese." }, hoje); assert.ok(longa.length < 700 && longa.includes("PALAVRA [...] Relator"));
   assert.deepEqual(["Décima Primeira Câmara", "Décima Câmara", "06º Núcleo Civil", "Órgão Julgador: Oitava Câmara", "Órgão Especial", "Corte Especial"].map(orgaoAbnt), ["11. Câmara", "10. Câmara", "6. Núcleo Civil", "8. Câmara", "Órgão Especial", "Corte Especial"]);
   assert.deepEqual(referenciasAbnt([d, { ...d, processo: "AREsp 1" }], hoje).split("\n\n").map((x) => /Agravo Interno/.test(x)), [false, true]);
