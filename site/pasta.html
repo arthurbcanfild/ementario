@@ -12,28 +12,68 @@
 <script src="cor.js"></script>
 <link rel="stylesheet" href="estilo.css">
 <link rel="modulepreload" href="guardados.js">
+<link rel="modulepreload" href="colecoes.js">
+<link rel="modulepreload" href="comparacao-acordaos.js">
 <link rel="modulepreload" href="pecas.js">
+<link rel="modulepreload" href="divisorias.js">
+<link rel="modulepreload" href="preferencias-leitura.js">
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="formatar.js">
+<link rel="modulepreload" href="nucleo/citar.js">
+<link rel="modulepreload" href="nucleo/legislacao.js">
 <link rel="modulepreload" href="nucleo/quem.js">
+<link rel="modulepreload" href="nucleo/desfecho.js">
 <link rel="modulepreload" href="nucleo/texto.js">
+<link rel="modulepreload" href="relatorio.js">
+<link rel="modulepreload" href="backup.js">
 </head>
-<body>
+<body class="minha-pasta">
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculadora.html"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html" aria-current="page"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="peticoes.html">Petições</a><a href="calculos.html">Cálculos</a><a href="pasta.html" aria-current="page"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
   <div class="capa"><div class="largura">
     <h1>Minha pasta</h1>
-    <p>Só neste aparelho. Nada é enviado.</p>
+    <p>Seus julgados salvos neste navegador.</p>
   </div></div>
 </header>
 <main class="largura">
-  <div id="vazia" hidden><p>Sua pasta está vazia. Na pesquisa, toque em <b>Guardar</b> no acórdão que quer levar.</p><p><a class="botao cheio" href="./">Pesquisar</a></p></div>
+  <section class="painel-colecoes pasta-cabecalho" aria-label="Opções da pasta">
+    <div class="pasta-titulo"><h2 id="total"></h2>
+      <div id="selecaoCaderno" class="pasta-selecao" hidden><label for="colecaoFiltro" class="so-leitor">Filtrar por caderno</label><select id="colecaoFiltro" aria-label="Mostrar caderno"></select><button class="ajuda-icone" type="button" data-ajuda="Cadernos agrupam decisões, consultas e anotações por assunto ou processo." aria-label="Ajuda: Cadernos">?</button></div>
+    </div>
+    <div class="pasta-controles"><button class="botao cheio" id="citacoes" type="button">Copiar citações</button>
+      <details class="pasta-menu"><summary class="botao leve" id="opcoesPasta">Mais opções</summary><div class="pasta-menu-opcoes">
+        <button id="relatorioPasta" type="button" aria-haspopup="dialog">Gerar relatório</button>
+        <div id="exportarPasta"><button id="ementas" type="button">Citações e ementas</button><button id="abnt" type="button">Copiar em ABNT</button><button id="ia" type="button">Levar para a minha IA</button></div>
+        <div class="pasta-menu-grupo"><button id="novaColecao" type="button">+ Novo caderno</button>
+          <div id="gerirColecao" hidden><button id="renomearColecao" type="button">Renomear caderno</button><button id="excluirColecao" type="button">Excluir caderno</button></div>
+        </div>
+        <div class="pasta-menu-grupo"><button id="exportarBackup" type="button">Exportar cópia (.json)</button><label class="importar-backup"><input type="file" id="importarBackup" accept="application/json,.json" class="so-leitor">Importar cópia</label>
+          <button id="esvaziar" type="button" class="pasta-perigo">Esvaziar pasta</button>
+        </div>
+      </div></details>
+    </div>
+  </section>
+  <section id="painelCaderno" class="painel-caderno" hidden aria-label="Detalhes do caderno">
+    <details><summary>Objetivo e observações <button class="ajuda-icone" type="button" data-ajuda="Registre o que deseja investigar. Suas observações ficam salvas neste aparelho e entram no relatório." aria-label="Ajuda: Objetivo e observações">?</button></summary><label for="objetivoCaderno" class="so-leitor">Objetivo e observações gerais</label><textarea id="objetivoCaderno" class="campo" rows="3" maxlength="2000" placeholder="O que você precisa demonstrar ou investigar?"></textarea></details>
+    <details id="detPesquisas"><summary id="totalPesquisas">Consultas registradas</summary><div id="consultasCaderno"></div></details>
+  </section>
+  <div id="vazia" class="pasta-vazia" hidden><h2>Sua pasta está vazia</h2><p>Ao encontrar uma decisão útil, clique em Guardar.</p><a class="botao cheio" href="./">Pesquisar jurisprudência</a></div>
+  <div id="comparacaoBarra" class="comparacao-barra painel-ui" hidden></div>
   <div id="cheia" hidden>
-    <div class="linha-total"><h2 id="total"></h2><button class="botao texto" id="esvaziar" type="button">Esvaziar</button></div>
-    <div class="linha-botoes"><button class="botao cheio" id="citacoes" type="button">Copiar citações</button><button class="botao" id="ementas" type="button">Citações e ementas</button><button class="botao" id="abnt" type="button">Em ABNT</button><button class="botao texto" id="ia" type="button">Levar para a minha IA</button></div>
+    <p id="vaziaColecao" class="pasta-vazia" hidden>Nenhuma decisão neste caderno. Adicione decisões pela pesquisa ou em Todas as decisões.</p>
     <ol class="lista" id="lista"></ol>
   </div>
 </main>
+<dialog id="dialogRelatorio" aria-labelledby="tituloRelatorio"><div class="folha">
+  <header><h2 id="tituloRelatorio">Relatório de jurisprudência</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+  <div class="corpo"><label class="relatorio-opcao"><input type="checkbox" id="relatorioEmentas"> Incluir ementas integrais</label><p class="nota">O relatório inclui as decisões, destaques, observações, consultas registradas e referências em ABNT da seleção exibida.</p><article id="previaRelatorio" class="previa-relatorio"></article></div>
+  <footer class="relatorio-acoes"><a class="botao" id="imprimirRelatorio" target="_blank" rel="noopener">Imprimir / Salvar PDF</a><button class="botao cheio" type="button" id="baixarRelatorio">Baixar Word (.docx)</button></footer>
+</div></dialog>
+<dialog id="editarColecao" aria-labelledby="tituloColecao"><form class="folha" id="formColecao">
+  <header><h2 id="tituloColecao">Novo caderno</h2><button type="button" class="botao leve" data-fechar>Fechar</button></header>
+  <div class="corpo colecao-form"><label for="nomeColecao">Nome do caderno</label><input class="campo" id="nomeColecao" maxlength="60" placeholder="Ex.: Direito de família" required><p class="erro-filtros" id="erroColecao" role="alert" hidden></p></div>
+  <footer><button type="button" class="botao leve" data-fechar>Cancelar</button><button type="submit" class="botao cheio">Salvar caderno</button></footer>
+</form></dialog>
 <dialog id="folhaIa" aria-label="Levar para a minha IA"><div class="folha">
   <header><h2>Levar para a minha IA</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
   <div class="corpo" id="corpoIa"></div>

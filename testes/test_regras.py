@@ -105,6 +105,9 @@ class Nomes(unittest.TestCase):
             ("de cada um (Luana, Joelsinor e Fernando Silveira).", "de cada um ([nome omitido], [nome omitido] e [nome omitido])."),
             ("da primeira recorrente (Mariana), apesar", "da primeira recorrente ([nome omitido]), apesar"),
             ("o veículo Gol, placas ABC1D23, foi", "o veículo Gol, placas [dado omitido], foi"),
+            ("lançamentos na conta corrente nº 01.234.567-8, agência nº 0123", "lançamentos na conta corrente nº [dado omitido], agência nº 0123"),
+            ("CONTRATO DE CONTA-CORRENTE N. 1.234-5 NÃO APRESENTADO", "CONTRATO DE CONTA-CORRENTE N. [dado omitido] NÃO APRESENTADO"),
+            ("prestação de contas n. 0000123-45.2010.8.24.0021", "prestação de contas n. 0000123-45.2010.8.24.0021"),
         ]:
             self.assertEqual(regras.esconder_pessoas(antes), depois)
         for fica in ["EXTINÇÃO DA PUNIBILIDADE DE OFÍCIO. EXTINTA A PUNIBILIDADE DO CRIME DE FURTO QUALIFICADO.", "Estatuto da OAB 8.906/94", "a OAB/SC atuou", "em Florianópolis e Joinville", "o réu (Santa)", "Rel. Des. Fed. Baltazar de Figueiredo Bezerra Filho, D.E. 17.10.2016, julgou",

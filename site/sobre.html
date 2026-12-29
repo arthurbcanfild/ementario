@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Como funciona | Ementário</title>
-<meta name="description" content="Como a pesquisa funciona, limites, privacidade e pedido de remoção.">
+<title>Como funciona a pesquisa de jurisprudência | Ementário</title>
+<meta name="description" content="Conheça as fontes públicas, os critérios da pesquisa, os limites da base, a privacidade e como solicitar remoção de dados pessoais.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,7 +14,7 @@
 </head>
 <body>
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculadora.html"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="peticoes.html">Petições</a><a href="calculos.html">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
   <div class="capa"><div class="largura">
     <h1>Como funciona</h1>
   </div></div>
@@ -22,7 +22,7 @@
 <main class="largura texto">
 <p>O site procura o assunto nas ementas publicadas pelos tribunais e mostra primeiro as que tratam mais diretamente dele. Na pesquisa não há inteligência artificial escolhendo ou resumindo: o que aparece é o texto oficial.</p>
 <p>Só as páginas de <a href="entendimentos.html">Temas</a> têm resumo e notas feitos por IA. <a href="#ia">Veja como são feitos</a>.</p>
-<nav class="indice" aria-label="Nesta página"><a href="#pesquisar">Como pesquisar</a><a href="#placar">O placar</a><a href="#ia">Temas e uso de IA</a><a href="#a-decidir">O que falta decidir</a><a href="#calculadora">Conta da sentença</a><a href="#pensao">Pensão atrasada</a><a href="#juros">Juros do contrato</a><a href="#dano-moral">Dano moral</a><a href="#privacidade">Privacidade</a><a href="#licenca">Usar e copiar</a><a href="#remocao">Pedir remoção</a></nav>
+<nav class="indice" aria-label="Nesta página"><a href="#pesquisar">Como pesquisar</a><a href="#placar">O placar</a><a href="#ia">Temas e uso de IA</a><a href="#a-decidir">O que falta decidir</a><a href="#calculadora">Conta da sentença</a><a href="#pensao">Pensão atrasada</a><a href="#juros">Juros do contrato</a><a href="#dano-moral">Dano moral</a><a href="#varas">Como decide cada vara</a><a href="#privacidade">Privacidade</a><a href="#licenca">Usar e copiar</a><a href="#remocao">Pedir remoção</a></nav>
 <h2 id="pesquisar">Como pesquisar</h2>
 <ul>
 <li>Escreva o assunto com suas palavras: <b>plano de saúde cirurgia bariátrica</b>.</li>
@@ -80,6 +80,9 @@
 <h2 id="dano-moral">Valores de dano moral</h2>
 <p><a href="dano-moral.html">Esta página</a> mostra quanto o TJSC fixou de dano moral desde 2024, por assunto e por câmara. Só entram decisões em que houve indenização e a ementa deixa claro o valor que ficou valendo. Na dúvida, a decisão fica de fora. Por isso ela não diz se há direito à indenização nem quantos pedidos foram negados.</p>
 <p>Um programa lê os valores. Em 200 decisões sorteadas e conferidas com a ementa, 5 estavam com o valor errado e foram corrigidas, junto com as outras do mesmo tipo.</p>
+<h2 id="varas">Como decide cada vara</h2>
+<p><a href="varas.html">Esta página</a> conta as sentenças de primeiro grau que o TJSC publicou de 24/11 a 28/12/2026: 74.917, de 383 varas. Mostra, por comarca, vara e assunto, quantos pedidos foram aceitos e qual argumento o juiz mais acolhe. A conta é por vara, não por juiz, e não prevê o seu caso.</p>
+<p>Um programa, por regras e sem IA, lê o resultado no final de cada sentença e procura a frase em que o juiz concorda ou não com cada argumento. Numa amostra de 286 frases conferidas, acertou cerca de 97%. Quando não dá para saber, a sentença fica fora da conta do argumento. Porcentagem só aparece com 10 sentenças ou mais. O site guarda a vara, o assunto, a data, o resultado e o link oficial, sem o texto e sem nomes.</p>
 <h2 id="privacidade">Privacidade</h2>
 <p>O site não tem login, não usa cookies e não guarda o que você pesquisa. A busca acontece no seu aparelho. O índice dos tribunais fica guardado no navegador, para abrir mais rápido da próxima vez.</p>
 <p>Se você tocar em <b>Acompanhar</b>, aquele assunto fica anotado só no navegador deste aparelho, e o início do site mostra quantos acórdãos novos entraram. Não há aviso por e-mail. Para apagar, toque em <b>Parar</b>.</p>
@@ -88,8 +91,8 @@
 <p>Nomes de partes, documentos, telefones e e-mails são ocultados por regras automáticas. Ficam os nomes de julgadores. Alguma informação pode escapar: nesse caso, peça a remoção.</p>
 <p>Se você <a href="ia.html">pergunta pela sua IA</a>, a conversa fica com a empresa dela. O nosso servidor recebe só os termos da pesquisa e não os guarda.</p>
 <h2 id="licenca">Usar e copiar</h2>
-<p>O site é gratuito e você pode usá-lo no seu trabalho, mesmo que cobre por ele: pesquisar, copiar ementas e citar os resumos em peças, pareceres e aulas.</p>
-<p>Não é permitido vender o projeto nem colocar o código ou os resumos em um produto ou serviço pago. As decisões são públicas e não são nossas. O texto completo está em <a href="https://github.com/arthurbcanfild/projeto-jurisprudencia#licença-e-fontes">Licença e fontes</a>.</p>
+<p>O site é gratuito e você pode usá-lo no seu trabalho, mesmo que cobre por ele: pesquisar, copiar ementas e citar os resumos em peças, pareceres, votos e aulas.</p>
+<p>O código e os resumos têm todos os direitos reservados a Arthur Bortoluzzi Canfild: não é permitido copiar, redistribuir, hospedar cópia própria nem vender o projeto sem autorização por escrito. Contribuições são bem-vindas no repositório oficial. As decisões são públicas e não são nossas. O texto completo está em <a href="https://github.com/arthurbcanfild/projeto-jurisprudencia#licença-e-fontes">Licença e fontes</a>.</p>
 <h2 id="remocao">Pedir remoção</h2>
 <p>Se uma ementa mostra seus dados pessoais ou vem de processo em segredo de justiça, informe o tribunal, o número do processo (ou um trecho da ementa, se o número não aparecer) e o que deve ser retirado.</p>
 <p id="contato"></p>

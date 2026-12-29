@@ -18,20 +18,20 @@
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="guardados.js">
 </head>
-<body data-area="Civil">
+<body>
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculadora.html" aria-current="page"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
-  <div class="capa"><div class="largura">
-    <nav class="contas" aria-label="Calculadoras"><a href="calculadora.html">Sentença</a><a href="pensao.html">Pensão</a><a href="juros.html">Juros</a><a href="dano-moral.html" aria-current="page">Dano moral</a></nav>
-    <h1>Quanto o TJSC fixa de dano moral?</h1>
-    <p>Escolha o assunto e veja os valores das decisões desde 2024, com o link de cada uma.</p>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="peticoes.html">Petições</a><a href="calculos.html" aria-current="page">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="capa topo-conta"><div class="largura">
+    <a href="calculos.html" class="voltar">Todos os cálculos</a>
+    <h1>Dano moral no TJSC</h1>
+    <p>Consulte os valores de indenização por assunto desde 2024.</p>
   </div></div>
 </header>
 <main class="largura calculo valores">
 <form id="conta" autocomplete="off" novalidate>
-  <section><h2>O caso</h2>
+  <section><h2>Filtros da consulta</h2>
     <div class="campos inteira"><label><span>Assunto</span><select name="assunto"></select></label><label><span>Câmara</span><select name="camara"></select></label></div>
-    <div class="campos inteira"><label><span>Quer comparar um valor? (R$)</span><input name="valor" inputmode="decimal" placeholder="Ex.: 8.000"><small>O da sentença ou o que você vai pedir. Não sai do seu aparelho.</small></label></div>
+    <div class="campos inteira"><label><span>Valor para comparar (R$)</span><input name="valor" inputmode="decimal" placeholder="Ex.: 8.000"><small>Opcional. Use o valor pedido ou o da sentença.</small></label></div>
   </section>
 </form>
 <section id="resultado" aria-live="polite"></section>

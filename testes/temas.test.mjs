@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { fimDoTitulo } from "../site/nucleo/texto.js";
 import { quemCriminal, quemCivel, donoDoRecurso } from "../site/nucleo/quem.js";
 import { classeBr } from "../indexador/classes.mjs";
 import { doAssunto, secoes } from "../indexador/tst.mjs";
-import { orientacoesDoTema, fontesDoQuadro, mudancas, vigiados, retrato, escolherLeitura, doTema, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades } from "../indexador/temas.mjs";
+import { orientacoesDoTema, fontesDoQuadro, mudancas, vigiados, retrato, escolherLeitura, doTema, tituloServe, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades } from "../indexador/temas.mjs";
 
 const temas = JSON.parse(fs.readFileSync("temas/temas.json"));
 
@@ -178,4 +179,15 @@ test("classe em maiúsculas fica numa forma só, e o site reconhece de quem é o
   const f = (ementa) => donoDoRecurso({ tribunal: "TRSC", processo: "Procedimento do Juizado Especial Cível 5000000-00.2025.8.24.0000", materia: "Consumidor", ementa });
   assert.equal(f("RECURSO INOMINADO. SENTENÇA DE PROCEDÊNCIA. RECURSO DA RÉ. RECURSO DESPROVIDO."), "da ré");
   assert.equal(f("RECURSO INOMINADO. VALOR MANTIDO SEM RECURSO DA AUTORA. 1. Recurso inominado da operadora contra a sentença."), "da operadora");
+});
+
+test("título do acórdão: número de artigo ou de tema com milhar não é o item 1, e nada do que já entrava sai", () => {
+  const stj = "PROCESSUAL CIVIL. AGRAVO INTERNO. VIOLAÇÃO DOS ARTS. 489 E 1.022 DO CPC. AUSÊNCIA. PLANO DE SAÚDE. REEMBOLSO. SÚMULA 7/STJ. 1. Não há omissão. 2. Agravo desprovido.";
+  assert.equal(stj.slice(0, fimDoTitulo(stj)), stj.slice(0, stj.indexOf(" 1. Não")));
+  const item = "CIVIL. LOCAÇÃO DE IMÓVEL URBANO. DESPEJO. 1.O contrato venceu."; assert.equal(item.slice(0, fimDoTitulo(item)), "CIVIL. LOCAÇÃO DE IMÓVEL URBANO. DESPEJO.");
+  const paragrafo = "PENAL. ORDEM TRIBUTÁRIA (ART. 1º, I, DA LEI 8.137/90). VIOLAÇÃO DO ART. 489, § 1º, DO CPC. DOLO GENÉRICO. 1. É crime."; assert.ok(paragrafo.slice(0, fimDoTitulo(paragrafo)).endsWith("DOLO GENÉRICO."));
+  const soArtigo = `AGRAVO INTERNO (ART. 1.021 DO CPC). ${"PENHORA DE SALÁRIO. ".repeat(30)}`; assert.equal(fimDoTitulo(soArtigo), 300);
+  assert.ok(tituloServe(stj, /plano de saude/, null)); assert.ok(!tituloServe(stj, /usucapiao/, null));
+  assert.ok(tituloServe(stj, /489 e$/, /sumula 7/), "o corte antigo continua valendo para o que já entrava");
+  assert.ok(!tituloServe(stj, /plano de saude/, /sumula 7/));
 });

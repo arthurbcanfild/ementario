@@ -14,21 +14,29 @@
 <link rel="modulepreload" href="fonte_web.js">
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="formatar.js">
+<link rel="modulepreload" href="nucleo/citar.js">
 <link rel="modulepreload" href="resumo.js">
 <link rel="modulepreload" href="pecas.js">
+<link rel="modulepreload" href="divisorias.js">
+<link rel="modulepreload" href="preferencias-leitura.js">
 <link rel="modulepreload" href="comparar.js">
 <link rel="modulepreload" href="nucleo/busca.js">
+<link rel="modulepreload" href="nucleo/legislacao.js">
+<link rel="modulepreload" href="nucleo/citacoes.js">
 <link rel="modulepreload" href="nucleo/texto.js">
 <link rel="modulepreload" href="nucleo/quem.js">
+<link rel="modulepreload" href="nucleo/desfecho.js">
+<link rel="modulepreload" href="nucleo/varas.js">
 <link rel="modulepreload" href="guardados.js">
 <link rel="modulepreload" href="nucleo/sinonimos.js">
+<link rel="modulepreload" href="colecoes.js">
 </head>
 <body>
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html" aria-current="page">Temas</a><a href="calculadora.html"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
-  <div class="capa"><div class="largura">
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html" aria-current="page">Temas</a><a href="peticoes.html">Petições</a><a href="calculos.html">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="capa cabeca-tema"><div class="largura">
     <a class="voltar" href="entendimentos.html" id="area" hidden>Voltar aos temas</a>
-    <h1 class="tema" id="titulo"></h1><p id="assuntos"></p>
+    <h1 class="tema" id="titulo"></h1><details class="assuntos-tema"><summary>Assuntos deste tema</summary><p id="assuntos"></p></details>
     <button class="botao leve compartilhar" type="button" id="compartilhar" hidden>Compartilhar</button>
   </div></div>
 </header>
@@ -45,16 +53,19 @@
       <div class="ativos" id="ativos"></div>
       <h3 id="total" aria-live="polite"></h3><div class="painel"><div class="grafico" id="grafico"></div><div class="placar" id="placar"></div></div>
       <p class="nota" id="notaPlacar"></p>
+      <div id="desfechoTema" class="desfecho-tema" hidden></div>
       <details class="dobra"><summary>Escolher assunto, órgão julgador ou quem recorreu</summary>
         <div class="dois"><label>Órgão julgador<select id="orgao"></select></label></div>
         <h3>O que a ementa discute</h3><div id="recortes"></div>
         <div id="turmas" hidden><h3>Por turma</h3><p class="nota">O percentual mostra o que aconteceu com os recursos, não qual turma é mais favorável.</p><div id="porTurma"></div></div>
-        <h3>Quem recorreu</h3><p class="nota" id="notaQuem"></p><div id="quem"></div></details>
+        <h3>Quem recorreu</h3><p class="nota" id="notaQuem"></p><div id="quem"></div>
+        <div id="obicesTema" hidden></div></details>
       <details class="dobra"><summary>Ver a tabela por ano e os limites</summary><div class="rolagem" id="tabela"></div><div id="limites"></div></details>
     </section>
     <section id="tribunais" hidden></section>
     <section id="lados" hidden></section>
     <section id="acordaos"><h2>Acórdãos</h2>
+      <a class="filtros-ativos" href="#numeros" id="reverFiltros" hidden>Revisar filtros nos números</a>
       <div class="acoes"><div class="ordem" id="ordem" role="group" aria-label="Ordem da lista"></div><a class="botao" id="naPesquisa" href="./">Ver na pesquisa</a></div>
       <p class="nota" id="notaLista"></p>
       <ol class="lista" id="lista"></ol><button class="botao" id="mais" type="button" hidden>Mostrar mais</button>

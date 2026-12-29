@@ -13,7 +13,7 @@ const QUEM = [null, "defesa", "mp", "autor", "reu"], LADO = ["favor", "contra", 
 const CITA = /\[([A-Z0-9]+-[\w-]+)\]/g, FORA = /\b(?:AgRg|AgInt|AREsp|REsp|RHC|HC|EDcl|EREsp|RE|ARE|RMS|RR|AIRR|RRAg|ROT)\b[^.;]{0,20}\d/;
 const b = abrirIndice(PUB), cob = await b.cobertura(); let ruim = 0;
 for (const slug of process.argv.slice(2)) {
-  const tema = temas.find((t) => t.slug === slug), arq = path.join("temas/notas", `${slug}.json`), n = JSON.parse(fs.readFileSync(arq)), erros = [], { docs } = await acharTema(b, tema, n.notas), { partes: deLonge, faltou } = await partesDeFora(b.web ? { tribunais: cob.tribunais.filter((x) => outroEstado(x.sigla)) } : cob, tema),
+  const tema = temas.find((t) => t.slug === slug), arq = path.join("temas/notas", `${slug}.json`), n = JSON.parse(fs.readFileSync(arq)), erros = [], { docs } = await acharTema(b, tema, n.notas), { partes: deLonge, faltou } = await partesDeFora(b.web ? { tribunais: cob.tribunais.filter((x) => outroEstado(x.sigla)) } : cob, tema, fetch, { soDonos: process.env.TEMAS_REUSO === "1" }),
     partes = b.web ? deLonge.map((p) => ({ ...p, linhas: p.linhas.filter(([t]) => outroEstado(t)) })) : deLonge, porId = new Map([...docs, ...partes.flatMap((p) => p.docs)].map((d) => [d.uid, d]));
   // tribunal guardado em outro repositório que ainda não publicou este tema: as notas dele esperam, não reprovam
   // ou que publicou antes de esta nota existir

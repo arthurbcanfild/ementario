@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadora de cumprimento de sentença | Ementário</title>
+<title>Calculadora de cumprimento de sentença e correção monetária | Ementário</title>
 <meta name="description" content="Calcule de graça o valor atualizado de uma condenação cível: correção, juros, Selic, taxa legal, honorários, pagamentos e multa do art. 523. Lê print e PDF da sentença no seu aparelho.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
@@ -17,21 +17,24 @@
 <link rel="modulepreload" href="leitura.js">
 <link rel="modulepreload" href="guardados.js">
 </head>
-<body data-area="Processo civil">
+<body>
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculadora.html" aria-current="page"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
-  <div class="capa"><div class="largura">
-    <nav class="contas" aria-label="Calculadoras"><a href="calculadora.html" aria-current="page">Sentença</a><a href="pensao.html">Pensão</a><a href="juros.html">Juros</a><a href="dano-moral.html">Dano moral</a></nav>
-    <h1>Quanto falta pagar da sentença?</h1>
-    <p>Para cumprimento de sentença cível. O cálculo e a leitura de arquivos acontecem no seu aparelho: nada é enviado.</p>
-    <button class="botao ler-sentenca" type="button" id="abrirLeitura">Ler print ou PDF da sentença</button>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="peticoes.html">Petições</a><a href="calculos.html" aria-current="page">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="capa topo-conta"><div class="largura">
+    <a href="calculos.html" class="voltar">Todos os cálculos</a>
+    <h1>Saldo da sentença</h1>
+    <p>Informe o valor e as datas ou importe a sentença cível.</p>
+    <button class="botao ler-sentenca" type="button" id="abrirLeitura">Importar imagem ou PDF</button>
   </div></div>
 </header>
 <main class="largura calculo">
 <form id="conta" autocomplete="off" novalidate>
-  <section id="valores"><h2>O que a sentença mandou pagar</h2><div id="verbas"></div><button class="botao" type="button" id="maisVerba">Somar outro valor</button></section>
-  <section id="regra"><h2>Correção e juros</h2>
-    <div class="regras" role="radiogroup" aria-label="Regra de correção e juros">
+  <section id="valores"><h2>Valores da condenação</h2><div id="verbas"></div><button class="botao" type="button" id="maisVerba">Adicionar outro valor</button>
+    <div class="campos"><label><span>Calcular até</span><input type="date" name="data"></label></div>
+  </section>
+  <details class="ajuste" id="regra">
+    <summary>Correção e juros<small></small></summary>
+    <div class="opcao"><div class="regras" role="radiogroup" aria-label="Regra de correção e juros">
       <label><input type="radio" name="tipo" value="stj" checked><span><b>Juros legais</b> Selic até 29/08/2024 e, depois, IPCA mais taxa legal. Use quando a sentença fala em “juros legais” ou não diz a taxa.</span></label>
       <label><input type="radio" name="tipo" value="mista"><span><b>Taxa escrita na sentença até 29/08/2024</b> Depois, IPCA mais taxa legal. Use quando a sentença escreveu, por exemplo, 1% ao mês.</span></label>
       <label><input type="radio" name="tipo" value="titulo"><span><b>Só o que está na sentença, até o fim</b> O mesmo índice e a mesma taxa em todo o período, sem a lei nova.</span></label>
@@ -42,22 +45,26 @@
     <details class="dobra-calc"><summary>Qual regra usar?</summary>
       <p>Vale o que está escrito na decisão final do seu processo. Quando ela só diz “juros legais”, o STJ decidiu no <b>Tema 1.368</b> que a taxa é a Selic, que já inclui a correção. Desde 30/08/2024, a Lei 14.905 manda corrigir pelo IPCA e somar a taxa legal.</p>
       <p>Quando a decisão final escreveu 1% ao mês, as câmaras do TJSC costumam manter essa taxa até 29/08/2024 e aplicar a lei nova depois. Nem todas decidem igual.</p>
-      <p><a href="./?q=%22Tema+1368%22+Selic+juros+cumprimento+de+senten%C3%A7a&amp;t=TJSC">Ver o que o TJSC decide sobre isso</a></p></details>
-  </section>
-  <section id="extras"><h2>Honorários e custas</h2>
-    <div class="campos"><label><span>Honorários (%)</span><input name="hPct" inputmode="decimal" placeholder="Ex.: 10"></label><label><span>Calculados sobre</span><select name="hSobre"><option value="condenacao">A condenação</option><option value="causa">O valor da causa</option><option value="fixo">Valor fixo em reais</option></select></label></div>
+      <p><a href="./?q=%22Tema+1368%22+Selic+juros+cumprimento+de+senten%C3%A7a&amp;t=TJSC">Ver o que o TJSC decide sobre isso</a></p></details></div>
+  </details>
+  <details class="ajuste" id="extras">
+    <summary>Honorários e custas<small></small></summary>
+    <div class="opcao"><div class="campos"><label><span>Honorários (%)</span><input name="hPct" inputmode="decimal" placeholder="Ex.: 10"></label><label><span>Calculados sobre</span><select name="hSobre"><option value="condenacao">A condenação</option><option value="causa">O valor da causa</option><option value="fixo">Valor fixo em reais</option></select></label></div>
     <div class="campos" data-honorario hidden><label><span id="rotuloH">Valor da causa</span><input name="hValor" inputmode="decimal" placeholder="0,00" data-dinheiro></label><label><span>Corrigir desde</span><input type="date" name="hCorrecao"></label><label><span>Juros desde</span><input type="date" name="hJuros"></label></div>
     <p class="nota" data-honorario hidden id="notaH"></p>
-    <div id="custas"></div><button class="botao texto" type="button" id="maisCusta">Somar custas pagas</button>
-  </section>
-  <section id="pagos"><h2>Já houve pagamento?</h2><div id="pagamentos"></div><button class="botao texto" type="button" id="maisPagamento">Descontar um pagamento</button></section>
-  <section id="prazo"><h2>Passou o prazo de 15 dias sem pagar?</h2>
-    <label class="confere"><input type="checkbox" name="multa"><span>Sim, somar a multa de 10% e os honorários de 10% (art. 523 do CPC)</span></label>
+    <div id="custas"></div><button class="botao texto" type="button" id="maisCusta">Somar custas pagas</button></div>
+  </details>
+  <details class="ajuste" id="pagos">
+    <summary>Pagamentos já feitos<small></small></summary>
+    <div class="opcao"><div id="pagamentos"></div><button class="botao texto" type="button" id="maisPagamento">Descontar um pagamento</button></div>
+  </details>
+  <details class="ajuste" id="prazo">
+    <summary>Multa e honorários por atraso<small></small></summary>
+    <div class="opcao"><label class="confere"><input type="checkbox" name="multa"><span>Passou o prazo de 15 dias sem pagar. Somar a multa de 10% e os honorários de 10% (art. 523 do CPC)</span></label>
     <div data-multa hidden><div class="campos"><label><span>Último dia do prazo</span><input type="date" name="multaFim"></label></div>
-    <label class="confere"><input type="checkbox" name="juizado"><span>O processo é do Juizado Especial: só a multa</span></label></div>
-  </section>
-  <section><h2>Calcular até que dia?</h2><div class="campos"><label><span>Data do cálculo</span><input type="date" name="data"></label></div></section>
-  <button class="botao texto" type="button" id="limpar">Apagar tudo e recomeçar</button>
+    <label class="confere"><input type="checkbox" name="juizado"><span>O processo é do Juizado Especial: só a multa</span></label></div></div>
+  </details>
+  <button class="botao texto" type="button" id="limpar">Limpar cálculo</button>
 </form>
 <section id="resultado" aria-live="polite"></section>
 </main>

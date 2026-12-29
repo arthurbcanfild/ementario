@@ -4,66 +4,183 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ementário: pesquisa gratuita de jurisprudência</title>
-<meta name="description" content="Pesquise acórdãos dos últimos 5 anos, veja quantos negaram ou aceitaram o recurso e abra a decisão no site oficial do tribunal. Grátis e sem login.">
+<meta name="description" content="Pesquise jurisprudência do TJSC, STJ, STF, TST e outros tribunais. Consulte acórdãos, resultados dos recursos e fontes oficiais, grátis e sem login.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/newsreader-medio.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="cor.js"></script>
 <link rel="stylesheet" href="estilo.css">
 <script type="module" async src="base.js"></script>
 <link rel="modulepreload" href="base.js">
 <link rel="modulepreload" href="nucleo/busca.js">
+<link rel="modulepreload" href="nucleo/legislacao.js">
+<link rel="modulepreload" href="nucleo/citacoes.js">
 <link rel="modulepreload" href="nucleo/texto.js">
 <link rel="modulepreload" href="nucleo/sinonimos.js">
 <link rel="modulepreload" href="nucleo/quem.js">
+<link rel="modulepreload" href="nucleo/desfecho.js">
 <link rel="modulepreload" href="guardados.js">
 <link rel="modulepreload" href="acompanhar.js">
 <link rel="modulepreload" href="fonte_web.js">
+<link rel="modulepreload" href="fonte-navegador.js">
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="formatar.js">
+<link rel="modulepreload" href="icones.js">
+<link rel="modulepreload" href="nucleo/citar.js">
 <link rel="modulepreload" href="pecas.js">
+<link rel="modulepreload" href="divisorias.js">
+<link rel="modulepreload" href="preferencias-leitura.js">
 <link rel="modulepreload" href="sugestoes.js">
 <link rel="modulepreload" href="colar.js">
 <link rel="modulepreload" href="trecho.js">
 <link rel="modulepreload" href="peca.js">
 <link rel="modulepreload" href="minuta.js">
+<link rel="modulepreload" href="filtros.js">
+<link rel="modulepreload" href="guia.js">
+<link rel="modulepreload" href="inicio.js">
+<link rel="modulepreload" href="leitor-acordao.js">
+<link rel="modulepreload" href="comparacao-acordaos.js">
+<link rel="modulepreload" href="pesquisa-inteligente.js">
+<link rel="modulepreload" href="colecoes.js">
+<link rel="modulepreload" href="camaras.js">
+<link rel="modulepreload" href="conferir-citacoes.js">
+<link rel="modulepreload" href="relacionados.js">
+<link rel="modulepreload" href="nucleo/recomendacoes.js">
 </head>
-<body>
+<body class="pesquisa">
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio" aria-current="page"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="calculadora.html"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
-  <div class="capa"><div class="largura">
-    <h1>O que os tribunais decidiram sobre isso?</h1>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio" aria-current="page"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="peticoes.html">Petições</a><a href="calculos.html">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="capa"><div class="largura abertura">
+    <h1>Pesquisa de<br> <em>jurisprudência</em></h1>
     <form id="busca" role="search" action="./">
-      <div class="caixa"><input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Assunto ou número do processo" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" placeholder="Assunto ou processo"><button aria-label="Buscar"><span>Buscar</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.200"/></svg></button><div id="sugestoes" class="sugestoes" role="listbox" aria-label="Sugestões" hidden></div></div>
-      <details class="escolha" id="onde" hidden><summary><span class="so-leitor">Onde pesquisar: </span><span id="ondeTexto"></span></summary><div class="escolha-caixa"><b>Onde pesquisar</b><div id="tribunais" role="group" aria-label="Tribunais"></div><button class="botao cheio" type="button" id="ondePronto">Pronto</button></div></details>
+      <div id="escopoLegislativo" class="escopo-legislativo" hidden>
+        <span class="escopo-legislativo-rotulo" id="rotuloEscopoLeg">Legislação selecionada</span>
+        <div class="ativos" id="artigosAtivos" role="group" aria-labelledby="rotuloEscopoLeg"></div>
+      </div>
+      <div class="caixa">
+        <svg class="lupa" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Assunto, lei, artigo ou número do processo" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" placeholder="Assunto, lei ou processo"><button id="enviarBusca" aria-label="Buscar"><span>Buscar</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.200"/></svg></button><div id="sugestoes" class="sugestoes" role="listbox" aria-label="Sugestões" hidden></div></div>
+      <div class="opcoes-busca">
+        <details class="escolha" id="onde" hidden><summary>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5H2Zm3 3v6m4.7-6v6m4.6-6v6m4.7-6v6M3 20h18"/></svg>
+          <span class="so-leitor">Onde pesquisar: </span><span id="ondeTexto"></span></summary><div class="escolha-caixa"><b>Onde pesquisar</b><div id="tribunais" role="group" aria-label="Tribunais"></div><button class="botao cheio" type="button" id="ondePronto">Pronto</button></div></details>
+        <span class="com-ajuda"><button class="abrir-trecho" id="abrirTrecho" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="1.5"/><path d="M8 4.5H5.5A1.5 1.5 0 0 0 4 6v14a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 20V6a1.5 1.5 0 0 0-1.5-1.5H16M8 12h8m-8 4h5"/></svg>
+          Colar minuta
+        </button><button class="ajuda-icone" type="button" data-ajuda="Cole um trecho ou importe um arquivo para identificar assuntos e conferir julgados citados." aria-label="Ajuda: Colar minuta">?</button></span>
+        <button type="button" id="porLei" aria-haspopup="dialog" aria-controls="dialogLei">Lei e artigo</button>
+      </div>
     </form>
-    <button class="abrir-trecho" id="abrirTrecho" type="button">Colar minha minuta</button>
   </div></div>
 </header>
 <main class="largura">
   <div id="aviso" class="aviso" hidden></div>
   <div id="carregando" class="carregando" hidden role="status"><p>Procurando nos acórdãos…</p><div class="brilho"></div></div>
-  <div class="resultados">
-    <div class="linha-total" id="acoes" hidden><h2 id="total" aria-live="polite"></h2><div class="atalhos"><button class="botao" id="acompanhar" type="button" aria-pressed="false" hidden>Acompanhar</button><button class="botao" id="abrirFiltros" type="button">Filtrar</button></div></div>
-    <div class="cortes" id="cortes" role="group" aria-label="Ver só um tribunal" hidden></div>
+  <section id="primeiraVisita" class="primeira-visita painel-ui" aria-labelledby="tituloPrimeiraVisita" hidden>
+    <div><h2 id="tituloPrimeiraVisita">Primeira vez no Ementário?</h2><p>Busque por assunto, artigo ou processo. O guia mostra como filtrar e guardar decisões.</p></div>
+    <div class="linha-botoes"><button type="button" class="botao cheio" data-guia>Ver guia rápido</button><button type="button" class="botao texto" id="dispensarGuia">Agora não</button></div>
+  </section>
+  <div class="grade-resultados">
+    <aside id="filtrosLaterais" class="filtros-laterais painel-ui" aria-labelledby="tituloFiltrosLaterais" hidden>
+      <h2 id="tituloFiltrosLaterais">Refinar busca <button class="ajuda-icone" type="button" data-ajuda="Escolha tribunais, período, matéria, relator e outros critérios para limitar os resultados." aria-label="Ajuda: Refinar busca">?</button></h2>
+      <form id="formFiltrosLaterais">
+        <div id="corpoFiltrosLaterais"></div>
+        <div class="acoes-filtros"><button class="botao cheio" type="submit">Ver resultados</button><button class="botao texto" id="limparLaterais" type="button">Limpar filtros</button></div>
+        <p class="nota erro-filtros" id="erroFiltrosLaterais" role="alert" hidden></p>
+      </form>
+    </aside>
+    <div class="resultados">
+    <div class="linha-total" id="acoes" hidden>
+      <h2 id="total" tabindex="-1" aria-live="polite"></h2>
+      <div class="atalhos">
+        <button class="botao" id="abrirFiltros" type="button" aria-haspopup="dialog" aria-controls="filtros">Filtros</button>
+        <label class="ordem-seletor" id="ordem" hidden><span class="so-leitor">Ordenar resultados</span><select id="ordemSelect"><option value="relevancia">Relevância</option><option value="recentes">Mais recentes</option><option value="citacoes">Mais citados</option></select></label>
+        <details id="maisAcoes" class="pesquisa-mais-acoes" hidden>
+          <summary class="botao leve">Mais</summary>
+          <div class="pesquisa-menu"><span class="com-ajuda"><button class="botao" id="acompanhar" type="button" aria-pressed="false" hidden>Acompanhar</button><button class="ajuda-icone" type="button" data-ajuda="Guarde a consulta para acompanhar novos julgados quando voltar ao site." aria-label="Ajuda: Acompanhar">?</button></span><span class="com-ajuda"><button class="botao leve" id="guardarPesquisa" type="button" hidden aria-haspopup="dialog" aria-controls="dialogPesquisa">Salvar pesquisa</button><button class="ajuda-icone" type="button" data-ajuda="Registre a consulta e seus filtros em um caderno para retomar depois ou incluir no relatório." aria-label="Ajuda: Salvar pesquisa">?</button></span><button class="botao leve" id="ia" type="button" hidden>Levar para a minha IA</button></div>
+        </details>
+      </div>
+    </div>
     <div class="ativos" id="ativos"></div>
     <details id="placar" class="placar" hidden></details>
-    <div id="temaPronto"></div>
-    <div class="ordem" id="ordem" role="group" aria-label="Ordem da lista" hidden></div>
+    <details id="relacionadosPainel" class="pesquisa-relacionados" hidden><summary class="resumo-pesquisa"><span>Tribunais e pesquisas relacionadas</span></summary>
+      <div class="cortes" id="cortes" role="group" aria-label="Ver só um tribunal" hidden></div>
+      <div id="temaPronto"></div>
+      <div id="pesquisasRelacionadas" class="pesquisas-relacionadas"></div>
+    </details>
     <ol class="lista" id="lista"></ol>
-    <div class="linha-botoes fim-lista"><button class="botao" id="mais" type="button" hidden>Mostrar mais</button><button class="botao texto" id="ia" type="button" hidden>Levar para a minha IA</button></div>
+    <div id="comparacaoBarra" class="comparacao-barra painel-ui" hidden></div>
+    <div class="linha-botoes fim-lista"><button class="botao" id="mais" type="button" hidden>Mostrar mais</button></div>
+  </div>
   </div>
   <section id="minuta" class="minuta" hidden></section>
   <section id="acompanhados" class="acompanhados" hidden></section>
   <section id="recentes" class="recentes" hidden></section>
   <section id="inicio"></section>
 </main>
+<dialog id="dialogLei" aria-labelledby="tituloLei">
+  <form class="folha" id="formLei">
+    <header><h2 id="tituloLei">Buscar por lei e artigo</h2><button type="button" class="botao leve" data-fechar>Fechar</button></header>
+    <div class="campos-lei">
+      <div id="leisEscolhidas" class="ativos" hidden></div>
+      <label id="leiCombinar" hidden>Combinar artigos<select class="campo" id="leiModo"><option value="todos">Todos os artigos</option><option value="qualquer">Qualquer artigo</option></select></label>
+      <div class="lei-autocomplete">
+        <label for="leiCodigo">Lei ou código</label>
+        <input type="text" class="campo" id="leiCodigo" placeholder="Ex. CP, Maria da Penha, 8.078" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="leiSugestoes">
+        <div class="lei-lista" id="leiLista" hidden><div role="listbox" id="leiSugestoes" aria-label="Leis disponíveis"></div><p id="leiSemSugestoes" class="nota" hidden>Nenhuma lei encontrada. Tente outra sigla, nome ou número.</p></div>
+      </div>
+      <div class="recorte-lei">
+        <label>Artigo<input id="leiArtigo" class="campo" placeholder="155" autocomplete="off" maxlength="10"></label>
+        <label>Parágrafo <span class="so-leitor">(opcional)</span><input id="leiParagrafo" class="campo" placeholder="4 ou único" autocomplete="off" maxlength="14"></label>
+        <label>Inciso <span class="so-leitor">(opcional)</span><input id="leiInciso" class="campo" placeholder="2 ou II" autocomplete="off" maxlength="8"></label>
+      </div>
+      <div class="lei-adicao"><output id="leiPrevia" aria-live="polite">Escolha a lei e informe o artigo.</output><button type="button" class="botao leve" id="leiAdicionar">+ Adicionar artigo</button></div>
+      <label>Assunto <span>(opcional)</span><input id="leiAssunto" class="campo" placeholder="Ex. furto qualificado" autocomplete="off"></label>
+    </div>
+    <footer><a href="entendimentos.html?modo=legislacao">Catálogo de leis</a><button type="submit" class="botao cheio">Pesquisar jurisprudência</button></footer>
+  </form>
+</dialog>
+<dialog id="dialogPesquisa" aria-labelledby="tituloDialogPesquisa"><form class="folha" id="formPesquisa">
+  <header><h2 id="tituloDialogPesquisa">Salvar pesquisa</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
+  <div class="corpo colecao-form"><p id="pesquisaResumo"></p><label for="pesquisaCaderno">Caderno de pesquisa</label><select id="pesquisaCaderno"></select>
+    <label id="pesquisaNovo" for="pesquisaNome" hidden>Nome do novo caderno<input id="pesquisaNome" maxlength="60" class="campo" placeholder="Ex.: Guarda compartilhada"></label>
+    <p class="nota">Guarda termos, tribunais, filtros e a quantidade encontrada. Os resultados podem mudar quando a base for atualizada.</p><p id="pesquisaErro" class="erro-filtros" role="alert" hidden></p></div>
+  <footer><button class="botao leve" type="button" data-fechar>Cancelar</button><button class="botao cheio" type="submit">Salvar</button></footer>
+</form></dialog>
 <dialog id="filtros" aria-label="Filtros"><div class="folha">
   <header><h2>Filtrar</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
-  <div class="corpo" id="corpoFiltros"></div>
+  <div class="corpo"><div id="corpoFiltros"></div><p id="erroFiltros" class="nota erro-filtros" role="alert" hidden></p></div>
   <footer><button class="botao leve" type="button" id="limpar">Limpar filtros</button><button class="botao cheio" type="button" id="aplicar">Ver resultados</button></footer>
 </div></dialog>
+<dialog id="leitorAcordao" aria-labelledby="tituloLeitor">
+  <div class="folha leitor-folha">
+    <header><h2 id="tituloLeitor">Ementa</h2><div class="leitura-acoes"><button class="botao leve" type="button" data-preferencias-leitura aria-haspopup="dialog">Aa Leitura</button><button class="botao leve" type="button" data-fechar>Fechar</button></div></header>
+    <div class="navegacao-leitor">
+      <button type="button" class="botao leve" id="anteriorLeitor">← Anterior</button>
+      <p id="posicaoLeitor" aria-live="polite"></p>
+      <button type="button" class="botao leve" id="proximoLeitor">Próximo →</button>
+    </div>
+    <div class="corpo" id="corpoLeitor" tabindex="0" aria-label="Leitura da ementa"></div>
+    <div class="recado leitor-recado" id="recadoLeitor" role="status" hidden></div>
+  </div>
+</dialog>
+<dialog id="guiaRapido" aria-labelledby="tituloGuia">
+  <div class="folha">
+    <header><h2 id="tituloGuia">Como usar o Ementário</h2><button type="button" class="botao leve" data-fechar>Fechar</button></header>
+    <div class="corpo guia-corpo">
+      <ol class="guia-visual">
+        <li><div class="guia-explica"><b>Pesquise</b><p>Digite um assunto ou número de processo. Explore assuntos por área em Temas.</p></div>
+          <div class="guia-mini" aria-hidden="true"><span class="guia-mini-rotulo">Pesquisa</span><div class="guia-mini-busca"><span>guarda compartilhada</span><b>Buscar</b></div><div class="guia-mini-pills"><span>TJSC</span><span>STJ</span><span>STF</span></div></div></li>
+        <li><div class="guia-explica"><b>Refine os resultados</b><p>Escolha tribunais, período e outros filtros para encontrar decisões pertinentes.</p></div>
+          <div class="guia-mini" aria-hidden="true"><span class="guia-mini-rotulo">Refinar busca</span><div class="guia-mini-pills"><span>✓ TJSC</span><span>Último ano</span></div><div class="guia-mini-filtro"><span>Resultado do recurso</span><span>⌄</span></div><div class="guia-mini-botao">Ver resultados</div></div></li>
+        <li><div class="guia-explica"><b>Leia e guarde</b><p>Leia a ementa, copie a citação ou guarde a decisão em Minha pasta. Confira a fonte oficial antes de citar.</p></div>
+          <div class="guia-mini" aria-hidden="true"><span class="guia-mini-rotulo">TJSC · Acórdão</span><div class="guia-mini-linha"></div><div class="guia-mini-linha curta"></div><div class="guia-mini-pills"><span>Ler ementa</span><span class="guia-mini-destaque">✓ Guardar</span></div></div></li>
+      </ol>
+    </div>
+    <footer><button type="button" class="botao leve" data-fechar>Entendi</button><button type="button" class="botao cheio" id="exemploGuia">Pesquisar guarda compartilhada</button></footer>
+  </div>
+</dialog>
 <dialog id="folhaIa" aria-label="Levar para a minha IA"><div class="folha">
   <header><h2>Levar para a minha IA</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
   <div class="corpo" id="corpoIa"></div>
@@ -71,17 +188,21 @@
 <dialog id="folhaTrecho" aria-label="Pesquisar pela minuta ou por um trecho"><div class="folha">
   <header><h2>Pesquisar pela minuta</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
   <div class="corpo">
-    <label class="rotulo" for="trecho">Cole a minuta inteira ou só um parágrafo</label>
+    <div class="minuta-arquivo">
+      <label class="botao leve escolher-arquivo"><input type="file" id="arquivoTrecho" accept=".pdf,.docx,.txt,image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="so-leitor">Importar PDF, Word (.docx) ou imagem</label>
+      <div id="lendoTrecho" role="status" hidden><p id="lendoTrechoTexto"></p><progress id="lendoTrechoQuanto" max="1" value="0"></progress></div>
+    </div>
+    <label class="rotulo" for="trecho">Ou cole a minuta inteira ou só um parágrafo</label>
     <textarea id="trecho" class="campo" rows="6" autocomplete="off" spellcheck="false" aria-describedby="privado"></textarea>
-    <p class="nota" id="privado">O texto não sai do seu aparelho: nada é enviado nem guardado.</p>
+    <p class="nota" id="privado">O texto e o arquivo não saem do seu aparelho: nada é enviado nem guardado.</p>
     <div id="achadosTrecho" aria-live="polite"></div>
   </div>
-  <footer><button class="botao cheio" type="button" id="verTrecho" disabled>Escolha um assunto</button></footer>
+  <footer><button class="botao leve" type="button" id="conferirTrecho" hidden>Conferir julgados citados</button><button class="botao cheio" type="button" id="verTrecho" disabled>Escolha um assunto</button></footer>
 </div></dialog>
 <div class="recado" id="recado" role="status" hidden></div>
 <footer class="pe"><div class="largura">
   <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>
-  <p><a href="sobre.html">Como funciona</a><a href="ia.html">Perguntar pela sua IA</a><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
+  <p><button class="ler" type="button" data-guia>Guia rápido</button> <a href="sobre.html">Como funciona</a><a href="ia.html">Perguntar pela sua IA</a><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
 </div></footer>
 <noscript><p class="largura">A pesquisa roda no seu navegador e precisa de JavaScript ligado.</p></noscript>
 <script type="module" src="app.js"></script>

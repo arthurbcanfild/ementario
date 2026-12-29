@@ -1,0 +1,628 @@
+{
+ "feito": "2026-12-29",
+ "notas": {
+  "TJSC-321769797237214511337106644501": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O credor recorreu contra decisão que liberou os valores bloqueados por serem inferiores a 40 salários mínimos. O TJSC permitiu a penhora: o juiz não pode reconhecer a impenhorabilidade de ofício, e o devedor não provou que a quantia era salário nem reserva financeira.",
+   "trecho": "IMPOSSIBILIDADE DE RECONHECER DE OFÍCIO A IMPENHORABILIDADE APENAS POR SER VERBA MENOR QUE 40 SALÁRIOS MÍNIMOS. AUSENTE QUALQUER COMPROVAÇÃO DO CARÁTER POUPADOR DA QUANTIA."
+  },
+  "STJ-1477312": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor recorreu tentando afastar a preclusão do pedido de impenhorabilidade de valores abaixo de 40 salários mínimos. O STJ negou o recurso aplicando o Tema 1235 e a Súmula 83: trata-se de direito disponível que o executado precisa alegar no prazo legal, não podendo o juiz agir de ofício.",
+   "trecho": "A impenhorabilidade prevista no art. 833, inc. X, do CPC consiste em regra de direito disponível do executado e não possui natureza de ordem pública, sendo imprescindível a sua alegação tempestiva"
+  },
+  "TJSC-321769797237214511337134755853": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor recorreu contra a penhora de quantia inferior a 40 salários mínimos mantida em conta-corrente. O TJSC manteve o bloqueio: fora da caderneta de poupança, a proteção não é automática e exige que o executado comprove que o valor é reserva patrimonial para o mínimo existencial.",
+   "trecho": "AUSÊNCIA DE COMPROVAÇÃO DE QUE O MONTANTE CONSTITUIRIA RESERVA DE PATRIMÔNIO. ÔNUS DO EXECUTADO. POSSIBILIDADE, DESSA FORMA, DE PENHORA DO VALOR CONSTRITO."
+  },
+  "STJ-1448293": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O recurso especial discutia a impenhorabilidade de valores em conta poupança e a afetação do Tema 1285, mas não rebateu o fundamento do tribunal de origem sobre a falta de impugnação da intempestividade. O STJ não conheceu do recurso por deficiência na fundamentação (Súmula 284 do STF).",
+   "trecho": "As razões do recurso especial, dissociadas do fundamento autônomo do acórdão - ausência de impugnação específica da intempestividade - caracterizam deficiência na fundamentação"
+  },
+  "TJSC-321772226002673632041388198493": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O credor recorreu contra decisão que mandou devolver dinheiro bloqueado, segundo ele em conta poupança. O TJSC reformou a decisão: a defesa do devedor foi apresentada fora do prazo, e o juiz não pode reconhecer a proteção sozinho (Tema 1235).",
+   "trecho": "a intempestividade na apresentação da impugnação à penhora acarreta a preclusão temporal, impossibilitando o exame da alegada impenhorabilidade dos valores bloqueados"
+  },
+  "STJ-000885887": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Na execução fiscal, o juiz pré-determinou de ofício o desbloqueio de saldos abaixo de 40 salários mínimos. A Corte Especial do STJ proveu o recurso e fixou o Tema 1235: essa impenhorabilidade não é de ordem pública e exige pedido tempestivo do devedor, sob pena de preclusão.",
+   "trecho": "A impenhorabilidade de quantia inferior a 40 salários mínimos (art. 833, X, do CPC) não é matéria de ordem pública e não pode ser reconhecida de ofício pelo juiz"
+  },
+  "TJSC-321797351119924560003623519566": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A devedora pediu o desbloqueio de R$ 632,18 retidos em caderneta de poupança. O TJSC aplicou o Tema 1285 e determinou a liberação: até 40 salários mínimos na poupança são impenhoráveis mesmo com movimentações por PIX, salvo prova concreta de abuso, má-fé ou fraude.",
+   "trecho": "é impenhorável a quantia de até quarenta salários mínimos depositada em caderneta de poupança, ainda que a conta seja utilizada para depósitos e pagamentos"
+  },
+  "STJ-000885888": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Em outro recurso repetitivo sobre execução fiscal, a Corte Especial do STJ reformou ordem que dispensava de ofício o bloqueio de saldos inferiores a 40 salários mínimos. Pelo Tema 1235, o bloqueio é possível e a impenhorabilidade depende de alegação tempestiva do executado.",
+   "trecho": "Recurso especial conhecido e provido para reconhecer a possibilidade de bloqueio dos valores depositados em contas dos executados, ficando eventual declaração de impenhorabilidade"
+  },
+  "TJSC-321764251328593100758325954469": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O credor recorreu contra a liberação total do dinheiro bloqueado em conta-corrente. O TJSC deu provimento parcial: autorizou a penhora da parte sem prova de ser reserva de patrimônio para o mínimo existencial, mas manteve impenhorável o montante proveniente de aposentadoria.",
+   "trecho": "POSSIBILIDADE, DESSA FORMA, DE PENHORA DE PARTE DO VALOR CONSTRITO, EXCETUADO O MONTANTE PROVENIENTE DE APOSENTADORIA, NECESSÁRIA PRESERVAÇÃO DA GARANTIA DA DIGNIDADE DO DEVEDOR"
+  },
+  "STJ-000898757": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Em execução fiscal, a Primeira Seção do STJ acolheu embargos de divergência porque o acórdão anterior contrariou o Tema 1235. Reafirmou que a impenhorabilidade de valores até 40 salários mínimos não é matéria de ordem pública e não pode ser reconhecida de ofício.",
+   "trecho": "a impenhorabilidade de quantia inferior a 40 salários mínimos (art. 833, X, do CPC) não é matéria de ordem pública e não pode ser reconhecida de ofício pelo juiz"
+  },
+  "TJSC-321771968159447147455960251861": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O município credor recorreu contra o desbloqueio de ofício de valores abaixo de 40 salários mínimos em execução fiscal. O TJSC restabeleceu a penhora pelo Tema 1235: intimada, a executada só discutiu prescrição e não alegou impenhorabilidade no prazo de 5 dias.",
+   "trecho": "No caso, a executada não suscitou impenhorabilidade quando intimada a se manifestar, limitando-se a discutir prescrição intercorrente; a ordem de desbloqueio de ofício viola o Tema 1.235/STJ"
+  },
+  "STJ-000898758": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A Primeira Seção do STJ deu provimento a embargos de divergência em execução fiscal para adequar o julgamento ao Tema 1235, reafirmando que o juiz não pode declarar de ofício a impenhorabilidade de quantia inferior a 40 salários mínimos sem alegação oportuna do devedor.",
+   "trecho": "No caso dos autos, o acórdão embargado adotou orientação divergente da tese estabelecida sob a sistemática dos arts. 1.036 e seguintes do Código de Processo Civil."
+  },
+  "TJSC-321783015714052819792758231544": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A cooperativa credora recorreu da liberação de valores bloqueados pelo Sisbajud. O TJSC manteve impenhoráveis o salário (até 50 salários mínimos) e a aplicação financeira abaixo de 40 salários mínimos com caráter de reserva, mas liberou a penhora da conta-corrente sem prova de reserva.",
+   "trecho": "OUTRO BLOQUEIO QUE APESAR DE SER INFERIOR A 40 SALÁRIOS MÍNIMOS, FOI ENCONTRADO EM CONTA CORRENTE. MODIFICAÇÃO DE ENTENDIMENTO."
+  },
+  "STJ-000898759": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A Primeira Seção do STJ acolheu embargos de divergência em execução fiscal porque a decisão anterior destoava do Tema 1235, reforçando que a proteção de até 40 salários mínimos exige pedido tempestivo do executado, sob pena de preclusão.",
+   "trecho": "Esta Corte Superior, ao julgar o Tema 1.235 dos recursos especiais repetitivos, firmou a tese segundo a qual \"a impenhorabilidade de quantia inferior a 40 salários mínimos"
+  },
+  "TJSC-321796839478760979808249826813": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A devedora recorreu contra a penhora de valores em diferentes contas. O TJSC aplicou o Tema 1285 e desbloqueou o saldo de caderneta de poupança abaixo de 40 salários mínimos, mas manteve a penhora das demais quantias por falta de prova de natureza alimentar ou reserva duradoura.",
+   "trecho": "O extrato identifica conta da Caixa Econômica Federal na modalidade poupança e valor inferior a 40 salários mínimos, com prova suficiente para a incidência do art. 833, X, do CPC."
+  },
+  "STJ-923138": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Em execução fiscal, o credor opôs embargos de divergência contra acórdão que mantivera a impenhorabilidade de valores abaixo de 40 salários mínimos. A Corte Especial do STJ manteve o desbloqueio: como houve manifestação da parte executada no processo, o caso não viola o Tema 1235.",
+   "trecho": "No caso concreto, a impenhorabilidade foi reconhecida após manifestação da parte executada, não havendo similitude fática com a tese do Tema 1.235."
+  },
+  "TJSC-321757602009087016610656934994": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor recorreu contra a penhora de valor inferior a 40 salários mínimos em conta-corrente. O TJSC negou o recurso porque o executado não demonstrou que o dinheiro formava reserva patrimonial para o mínimo existencial nem que vinha de verba salarial.",
+   "trecho": "AUSÊNCIA DE COMPROVAÇÃO DE QUE O MONTANTE CONSTITUIRIA RESERVA DE PATRIMÔNIO. ÔNUS DO EXECUTADO. POSSIBILIDADE, DESSA FORMA, DE PENHORA DO VALOR CONSTRITO."
+  },
+  "STJ-1521197": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor opôs embargos de declaração insistindo na nulidade absoluta para afastar a preclusão sobre a impenhorabilidade de até 40 salários mínimos. O STJ rejeitou o recurso: não há vício na decisão que aplicou o Tema 1235 e a Súmula 83 diante da manifestação fora do prazo.",
+   "trecho": "Os embargos de declaração não constituem via adequada para rediscutir o mérito da controvérsia sobre impenhorabilidade de quantia inferior a 40 salários mínimos"
+  },
+  "TJSC-321757602009087016610661752537": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O credor recorreu da decisão que liberou todos os valores bloqueados por serem menores que 40 salários mínimos. O TJSC autorizou a penhora porque o juiz não pode declarar a impenhorabilidade de ofício e o devedor não provou natureza salarial nem caráter poupador.",
+   "trecho": "IMPOSSIBILIDADE DE RECONHECER DE OFÍCIO A IMPENHORABILIDADE APENAS POR SER VERBA MENOR QUE 40 SALÁRIOS MÍNIMOS. AUSENTE QUALQUER COMPROVAÇÃO DO CARÁTER POUPADOR DA QUANTIA."
+  },
+  "STJ-956442": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Em execução fiscal, o acórdão anterior havia reconhecido de ofício a impenhorabilidade e barrado nova tentativa de bloqueio por haver saldo inferior a 40 salários mínimos. A Corte Especial do STJ proveu os embargos de divergência aplicando o Tema 1235.",
+   "trecho": "o acórdão embargado divergiu da tese fixada no Tema n. 1.235 do STJ ao reconhecer de ofício a impenhorabilidade de valores inferiores a 40 salários mínimos"
+  },
+  "TJSC-321797514375151590248447296746": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O devedor havia tido o pedido de desbloqueio negado antes por não provar natureza salarial ou reserva. Em juízo de retratação pelo Tema 1285, o TJSC reformou o acórdão e liberou os valores da caderneta de poupança até 40 salários mínimos, ainda que usada para depósitos e pagamentos.",
+   "trecho": "A quantia de até 40 salários mínimos depositada em caderneta de poupança é impenhorável, nos termos do art. 833, inc. X, do Código de Processo Civil, ainda que a conta seja utilizada para depósitos"
+  },
+  "TJSC-321734035568575876607058127929": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O devedor recorreu contra o indeferimento do desbloqueio de valores abaixo de 40 salários mínimos em conta poupança. O TJSC liberou a quantia: comprovado o depósito em poupança dentro do limite legal, a movimentação atípica por si só não configura má-fé nem fraude.",
+   "trecho": "É firme o entendimento de que a simples movimentação atípica na conta poupança, por si só, não constitui má-fé ou fraude a ensejar a mitigação da impenhorabilidade"
+  },
+  "TJSC-321777567499978819702941643690": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A devedora pediu a liberação de R$ 784,39, R$ 148,35, R$ 9,54 e R$ 1.062,60 bloqueados em contas bancárias. O TJSC liberou parte por comprovação de origem alimentar e remuneratória, mas manteve a penhora do restante em conta-corrente por falta de prova de reserva para subsistência.",
+   "trecho": "A arguição isolada de que os ativos financeiros retidos são inferiores a 40 salários mínimos, desacompanhada de prova mínima acerca da origem dos recursos ou do propósito de poupar"
+  },
+  "TJSC-321795796965173582090305460467": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A devedora recorreu contra bloqueio alegando verbas rescisórias e limite de 40 salários mínimos. O TJSC liberou o saldo em caderneta de poupança (Tema 1285), mas manteve a penhora das demais quantias porque movimentações impediram ligar o saldo à rescisão e faltou prova de reserva.",
+   "trecho": "Comprovada a constrição em caderneta de poupança, deve ser reconhecida a impenhorabilidade dessa quantia. Quanto aos demais valores, mantidos fora da poupança, não foi demonstrada natureza alimentar"
+  },
+  "TJSC-321734168851538255830800006836": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O devedor recorreu contra a rejeição da impenhorabilidade de quantia inferior a 40 salários mínimos bloqueada pelo Sisbajud. O TJSC liberou o valor por representar reserva financeira protegida pela interpretação extensiva do art. 833, X, do CPC.",
+   "trecho": "MONTANTE QUE REPRESENTA RESERVA DE QUANTIA INFERIOR A 40 (QUARENTA) SALÁRIOS MÍNIMOS. INTERPRETAÇÃO EXTENSIVA DO ART. 833, X, DO CÓDIGO PROCESSUAL CIVIL."
+  },
+  "TJSC-321740154223896316208426058337": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em decisão de fevereiro de 2025, antes da tese final do Tema 1285, o devedor recorreu contra penhora de valor abaixo de 40 salários mínimos sem prova do caráter de poupança. O TJSC liberou a quantia por entender que, sendo o único patrimônio encontrado, a origem não importa.",
+   "trecho": "TRATANDO-SE DO ÚNICO PATRIMÔNIO ENCONTRADO DO DEVEDOR - CASO DOS AUTOS - POUCO IMPORTA A ORIGEM DO DINHEIRO, DESDE QUE SEJA INFERIOR A 40 SALÁRIOS-MÍNIMOS"
+  },
+  "TJSC-321797614051409526978065789951": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A devedora, embora menor de idade, teve mantida a penhora de dinheiro em conta bancária. O TJSC negou o agravo interno: a alegação dos 40 salários mínimos estava preclusa (Tema 1235) e sobras de remuneração anterior não demonstradas como indispensáveis não têm proteção.",
+   "trecho": "A impenhorabilidade prevista no art. 833, inc. IV, do Código de Processo Civil exige demonstração de que os valores bloqueados correspondem à última verba alimentar percebida"
+  },
+  "TJSC-321797549065245429357608972934": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A devedora recorreu após impugnação rejeitada por atraso e posterior nomeação de advogada dativa. O TJSC manteve o bloqueio: a nomeação dativa não reabre prazo vencido, e em conta diferente de poupança faltou prova concreta de origem alimentar ou finalidade de reserva.",
+   "trecho": "A impenhorabilidade de quantia inferior a 40 salários mínimos não incide automaticamente sobre valores mantidos em contas bancárias diversas da caderneta de poupança"
+  },
+  "TJSC-321797544452174086305501449366": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor apresentou recibos salariais e comprovante posterior de seguro-desemprego para liberar saldo abaixo de 40 salários mínimos. O TJSC manteve a penhora: sem extratos que liguem o saldo ao salário nem prova de reserva patrimonial para o mínimo existencial, não há impenhorabilidade.",
+   "trecho": "AUSÊNCIA DE EXTRATOS BANCÁRIOS CAPAZES DE VINCULAR O SALDO BLOQUEADO AOS PAGAMENTOS RECEBIDOS."
+  },
+  "TJSC-321797609767324635790665901245": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O devedor contestou nova busca pelo Sisbajud em menos de um ano e pediu liberação de poupança e conta-corrente. O TJSC validou a renovação pela venda de imóvel, liberou automaticamente a poupança abaixo de 40 salários mínimos e manteve penhorada a conta-corrente sem prova de reserva.",
+   "trecho": "Em conta corrente ou outra aplicação financeira, a proteção não se presume e depende de prova de que a quantia constitui reserva destinada ao mínimo existencial."
+  },
+  "STJ-1507452": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Julgamento que fixou o Tema 1285, em 21/10/2026. A caderneta de poupança é protegida até 40 salários mínimos, mesmo usada como conta corrente. Dinheiro vivo, conta corrente e outros investimentos só são protegidos se forem reserva duradoura para emergência. O recurso do caso foi negado.",
+   "trecho": "depositada em caderneta de poupança, ainda que esta seja usada para depósitos e pagamentos, como se fosse uma conta corrente"
+  },
+  "STJ-1507453": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Segundo processo do Tema 1285, julgado no mesmo dia pela Corte Especial do STJ. No caso, a poupança usada para depósitos e saques, como se fosse conta corrente, continuou protegida até 40 salários mínimos. O recurso foi negado.",
+   "trecho": "investimentos em aplicações especulativas e de alto risco e b) sobras que remanesçam de meses anteriores em conta corrente tradicional ou remunerada"
+  },
+  "STJ-000806260": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Decisão de março de 2022, anterior ao Tema 1285. A Quarta Turma do STJ considerou protegida a quantia de até 40 salários mínimos em qualquer forma, inclusive conta corrente, salvo abuso, má-fé ou fraude.",
+   "trecho": "é impenhorável a quantia de até quarenta salários mínimos poupada, seja ela mantida em papel-moeda; em conta corrente"
+  },
+  "STJ-1521553": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor reclamou depois do prazo da penhora de dinheiro. O STJ manteve a perda do direito de discutir: a proteção de até 40 salários mínimos não é de ordem pública, precisa ser pedida a tempo e o juiz não pode reconhecê-la sozinho (Tema 1235).",
+   "trecho": "deve ser arguida tempestivamente pelo executado, sob pena de preclusão; reconhecimento de ofício é inviável"
+  },
+  "STJ-000864607": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Decisão de fevereiro de 2024. O STJ manteve a liberação do dinheiro, qualquer que fosse o tipo de aplicação, e disse que o juiz podia desbloquear sem pedido e que cabia ao credor provar abuso. O entendimento sobre agir sem pedido foi superado pelo Tema 1235, de outubro de 2024.",
+   "trecho": "a impenhorabilidade é regra presumida, que autoriza inclusive seu desbloqueio de ofício pelo magistrado"
+  },
+  "STJ-000866679": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Decisão de março de 2024, anterior ao Tema 1285. O STJ protegeu valor de até 40 salários mínimos em conta corrente, salvo prova de má-fé, fraude ou abuso, que a simples movimentação fora do comum não demonstra.",
+   "trecho": "É impenhorável o valor de até 40 (quarenta) salários mínimos poupados ou mantidos pelo devedor em conta corrente ou em outras aplicações financeiras"
+  },
+  "STJ-000860615": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Decisão de novembro de 2023, anterior ao Tema 1285. Para a Terceira Turma do STJ, nem era preciso investigar o tipo de aplicação, porque qualquer valor de até 40 salários mínimos seria protegido.",
+   "trecho": "em qualquer circunstância, as quantias até 40 (quarenta) salários mínimos serão impenhoráveis"
+  },
+  "STJ-922586": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Em execução fiscal, o tribunal de origem impediu sozinho o bloqueio de valor menor que 40 salários mínimos. A Corte Especial do STJ reformou a decisão: a proteção depende de pedido do devedor feito no prazo (Tema 1235).",
+   "trecho": "O Código de Processo Civil não autoriza que o juiz reconheça a impenhorabilidade prevista no art. 833, X, de ofício"
+  },
+  "STJ-000841483": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Decisão de abril de 2023, anterior ao Tema 1285. O STJ entendeu que não fazia sentido proteger só a poupança e estendeu a proteção de 40 salários mínimos a qualquer aplicação, salvo má-fé ou fraude.",
+   "trecho": "não há razão lógica ou jurídica para que a proteção se limite a determinado tipo de investimento, em detrimento de outro"
+  },
+  "STJ-950105": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Em março de 2026, o STJ devolveu o processo ao tribunal de origem para esperar o julgamento do Tema 1285, que ainda não tinha sido decidido.",
+   "trecho": "a fim de que o processo permaneça suspenso até a publicação do acórdão do recurso especial repetitivo"
+  },
+  "STJ-937166": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Em outubro de 2025, o STJ anulou a própria decisão e devolveu o caso ao tribunal de origem, porque os processos sobre valores de até 40 salários mínimos estavam suspensos à espera do Tema 1285.",
+   "trecho": "O STJ determinou a suspensão nacional do processamento de todos os feitos que tratem da (im)penhorabilidade de valores até 40 salários-mínimos"
+  },
+  "STJ-1527771": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Já depois do Tema 1285, o STJ manteve a penhora: na poupança a proteção é automática, mas em conta corrente ou outra aplicação o devedor precisa provar que é reserva ou salário, o que não fez. O valor ser pequeno perto da dívida também não impede a penhora.",
+   "trecho": "desde que o devedor comprove que o montante constitui reserva de patrimônio destinada a assegurar o mínimo existencial"
+  },
+  "STJ-1468729": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Penhora em conta de empresa. O STJ não conheceu do recurso: a proteção de 40 salários mínimos vale, em regra, para pessoas físicas, salvo prova concreta de que o dinheiro paga salários ou é imprescindível, o que faltou no caso.",
+   "trecho": "restringe a impenhorabilidade do art. 833, X, do CPC às pessoas naturais, salvo prova concreta de destinação a salários ou de imprescindibilidade"
+  },
+  "STJ-951276": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma empresa pediu a liberação de valores da conta corrente. O STJ manteve a penhora: a regra protege a poupança familiar e não alcança, em regra, pessoas jurídicas; a empresa não provou que o dinheiro era imprescindível à atividade.",
+   "trecho": "não alcança, em regra, as pessoas jurídicas, visto que direcionada a garantir um mínimo existencial ao devedor (pessoa física)"
+  },
+  "STJ-957930": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Empresa alegou que o dinheiro bloqueado, abaixo de 40 salários mínimos, pagaria salários. O STJ manteve a penhora: empresa precisa de prova robusta de que o valor é imprescindível aos salários ou à atividade.",
+   "trecho": "exige-se prova robusta de que os valores são imprescindíveis ao pagamento de remuneração de empregados ou à atividade empresarial"
+  },
+  "STJ-000893084": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O STJ manteve a penhora em conta de empresa. A proteção não favorece pessoas jurídicas, com exceção de empresários individuais e empresas de pequeno porte que provem que o dinheiro é imprescindível à atividade.",
+   "trecho": "à exceção dos empresários individuais e das sociedades empresárias de pequeno porte, na hipótese em que há comprovação da imprescindibilidade"
+  },
+  "STJ-000885626": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Empresa de pequeno porte provou que o dinheiro bloqueado era para pagar seus quatro funcionários. O STJ manteve a liberação, por ser reserva imprescindível à atividade da empresa.",
+   "trecho": "consignando, categoricamente, que tal numerário tem por finalidade o pagamento de seus quatro funcionários"
+  },
+  "STJ-000887167": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Em outubro de 2024, o STJ manteve a penhora de valor menor que 40 salários mínimos fora da poupança, porque o devedor não provou a origem do dinheiro, que era reserva financeira nem que precisava dele para viver.",
+   "trecho": "ausência de comprovação da origem do montante constrito, de sua natureza de reserva financeira, ou de imprescindibilidade para a subsistência"
+  },
+  "STJ-954096": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor queria penhorar poupança abaixo de 40 salários mínimos para receber honorários de advogado. O STJ manteve a proteção: esses honorários não entram na exceção da prestação alimentícia (Tema 1153).",
+   "trecho": "a verba honorária sucumbencial, embora de natureza alimentar, não se enquadra na exceção do art. 833, § 2º, do CPC/2015"
+  },
+  "STJ-1496536": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor voltou a alegar a proteção de 40 salários mínimos, já recusada em recurso anterior. O STJ manteve a decisão que não reabriu a discussão: o que já foi decidido no processo não pode ser alegado de novo.",
+   "trecho": "a Corte de origem decidiu pela preclusão consumativa das matérias de ilegitimidade ativa e impenhorabilidade já apreciadas em agravo anterior"
+  },
+  "STJ-000822966": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor de honorários de advogado queria penhorar conta corrente com saldo abaixo de 40 salários mínimos. O STJ negou: a exceção da lei vale só para prestação alimentícia, e não para honorários. Decisão de agosto de 2022.",
+   "trecho": "é exclusivamente em relação às prestações alimentícias, independentemente de sua origem"
+  },
+  "STJ-957074": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma empresa e uma pessoa física pediram o desbloqueio de conta corrente e aplicações. O STJ não conheceu do recurso: a proteção automática é só da poupança, fora dela é preciso provar a reserva, e o valor ser pequeno não impede a penhora.",
+   "trecho": "é automática apenas para caderneta de poupança até 40 salários mínimos e, para conta corrente e outras aplicações, exige prova de reserva"
+  },
+  "TJSC-321753975035233055049202494370": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor pediu a liberação de valor abaixo de 40 salários mínimos em conta corrente. O TJSC manteve a penhora: ele não provou que o dinheiro era reserva nem que parte dele vinha de salário.",
+   "trecho": "AUSÊNCIA DE COMPROVAÇÃO DE QUE O MONTANTE CONSTITUIRIA RESERVA DE PATRIMÔNIO. ÔNUS DO EXECUTADO."
+  },
+  "TJSC-321757602009087016610660650890": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Penhora em conta corrente de valor abaixo de 40 salários mínimos. O TJSC negou o pedido do devedor, que não provou que a quantia era reserva de patrimônio.",
+   "trecho": "CONTUDO, NA HIPÓTESE, AUSÊNCIA DE COMPROVAÇÃO DE QUE O MONTANTE CONSTITUI RESERVA DE PATRIMÔNIO. ÔNUS DO EXECUTADO."
+  },
+  "TJSC-321769797237214511337105712937": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor disse que o dinheiro bloqueado era salário, mas não provou. O TJSC manteve a penhora e lembrou que o juiz não pode reconhecer a proteção sozinho só porque o valor é menor que 40 salários mínimos.",
+   "trecho": "AUSENTE QUALQUER COMPROVAÇÃO DO CARÁTER POUPADOR DA QUANTIA. ÔNUS DO EXECUTADO."
+  },
+  "TJSC-321741890709578189081485691052": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A devedora provou que parte do dinheiro bloqueado na conta corrente era economia guardada. O TJSC protegeu essa parte e permitiu a penhora de um percentual do restante.",
+   "trecho": "COMPROVAÇÃO DO CARÁTER POUPADOR DE PARTE DO VALOR CONSTRITO."
+  },
+  "TJSC-321770069959684163185307308050": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor queria penhorar dinheiro na conta do devedor e parte do salário dele. Em janeiro de 2026, antes do Tema 1285, o TJSC manteve a proteção do valor até 40 salários mínimos, mesmo em conta corrente.",
+   "trecho": "alcança também valores mantidos em fundos de investimento, contas correntes ou mesmo dinheiro em espécie, até o limite de 40 salários mínimos"
+  },
+  "TJSC-321797351119924560003429452297": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco queria penhorar a poupança porque ela era movimentada. O TJSC aplicou o Tema 1285 e manteve a liberação: na poupança dentro do limite não se exige prova de reserva, e a movimentação não tira a proteção.",
+   "trecho": "não sendo requisito para afastar a impenhorabilidade da caderneta de poupança dentro do limite legal"
+  },
+  "TJSC-321737664800989024377369246340": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em janeiro de 2025, o TJSC acolheu o recurso do devedor e protegeu a quantia porque, na data do bloqueio, o saldo total na poupança ou no investimento era menor que 40 salários mínimos.",
+   "trecho": "o saldo total existente na conta poupança ou investimento era inferior a 40 salários mínimos, autoriza o reconhecimento da impenhorabilidade"
+  },
+  "TJSC-321784913172102828413687542460": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O credor recorreu da liberação. O TJSC restabeleceu a penhora: o dinheiro não estava em poupança e o devedor não demonstrou que era reserva para o mínimo de sobrevivência.",
+   "trecho": "VALORES NÃO DEPOSITADOS EM CONTA POUPANÇA. RESERVA DE PATRIMÔNIO DESTINADA A ASSEGURAR O MÍNIMO EXISTENCIAL NÃO DEMONSTRADA."
+  },
+  "TJSC-321794505787671720028043206775": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Bloqueio de R$ 30.675,65 em poupança. O TJSC liberou tudo: documento do banco mostrava que a conta era poupança, e isso basta. Não se exige prova da origem nem do destino do dinheiro, e não havia sinal de fraude, má-fé ou abuso.",
+   "trecho": "A insuficiência do período abrangido pelos extratos bancários não constitui fundamento idôneo para manter a constrição"
+  },
+  "TJSC-321747415809257227449932250577": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em maio de 2025, antes do Tema 1285, uma câmara do TJSC liberou quantia menor que 40 salários mínimos sem prova de que era salário ou poupança, por ser a única reserva da devedora.",
+   "trecho": "TRATANDO-SE DA ÚNICA RESERVA DO DEVEDOR, CASO DOS AUTOS, POUCO IMPORTA A ORIGEM DO DINHEIRO"
+  },
+  "TJSC-321762459912836141277346341392": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A instituição financeira recorreu da liberação. O TJSC restabeleceu a penhora: os valores não estavam em poupança e não havia prova de reserva para garantir o mínimo de sobrevivência.",
+   "trecho": "VALORES NÃO DEPOSITADOS EM CONTA POUPANÇA. RESERVA DE PATRIMÔNIO DESTINADA A ASSEGURAR O MÍNIMO EXISTENCIAL NÃO DEMONSTRADA."
+  },
+  "TJSC-321756659011298550109329105639": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em março de 2022, o TJSC desbloqueou poupança com saldo menor que 40 salários mínimos. As movimentações constantes não tiram a proteção; só abuso, má-fé ou fraude comprovados.",
+   "trecho": "a simples ocorrência de constantes movimentações financeiras não é, por si só, motivo suficiente para descaracterizar a impenhorabilidade"
+  },
+  "TJSC-321794942278532576323590040460": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O credor recorreu da liberação de valores em conta corrente e aplicação de pessoa física. O TJSC aplicou o Tema 1285 e restabeleceu a penhora: a conta tinha sido movimentada logo antes e não havia documento sobre a aplicação.",
+   "trecho": "a movimentação imediatamente anterior à constrição do valor mantido em conta bancária"
+  },
+  "TJSC-321756723802161983026033752512": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O juiz tinha recusado a busca de dinheiro pelo Sisbajud porque o valor seria menor que 40 salários mínimos. Em 2022, o TJSC autorizou a busca: cabe ao devedor provar que o dinheiro é protegido.",
+   "trecho": "compete ao executado o ônus de comprovar a impenhorabilidade de valores bloqueados por meio do Sisbajud"
+  },
+  "TJSC-321797610438035651101316316006": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Recursos dos dois lados julgados juntos. O da credora, sobre a divisão da dívida entre os devedores, foi negado. No do devedor, o TJSC protegeu a poupança até 40 salários mínimos; em conta conjunta, presume-se que metade é de cada titular.",
+   "trecho": "Em conta conjunta, inexistindo prova em sentido contrário, presume-se o rateio igualitário do saldo entre os cotitulares"
+  },
+  "TJSC-321797610438035651101308258284": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O devedor recorreu do bloqueio de poupança conjunta. O TJSC protegeu a poupança até 40 salários mínimos e disse que a parte do outro titular não conta como dinheiro do devedor.",
+   "trecho": "não podendo a fração de terceiro ser computada como patrimônio do executado"
+  },
+  "TJSC-321789582259320482591311125763": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O TJSC liberou R$ 358,66 da pessoa física, mesmo em conta corrente, por falta de prova de má-fé, e manteve a penhora de R$ 3.693,73 da empresa, que não provou precisar do dinheiro para funcionar. Decisão de setembro de 2026, antes do Tema 1285.",
+   "trecho": "A proteção do art. 833, X, do CPC não se estende automaticamente aos valores bloqueados em conta de pessoa jurídica."
+  },
+  "TJSC-321794521510308162259226393493": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A empresa apresentou só o holerite de uma empregada, sem extratos que mostrassem o destino do dinheiro, e a pessoa física não provou que tinha uma reserva. O TJSC manteve a penhora das duas contas.",
+   "trecho": "DESTINAÇÃO AO PAGAMENTO DE VERBAS TRABALHISTAS OU A INDISPENSABILIDADE DOS RECURSOS AO EXERCÍCIO DA ATIVIDADE EMPRESARIAL"
+  },
+  "TJSC-321797447126178388639994843392": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor tinha uma aplicação financeira penhorada para pagar pensão mensal vitalícia. O TJSC esclareceu que o Tema 1285 não muda o caso: a proteção cai só no valor da pensão, e o que passar disso continua protegido.",
+   "trecho": "a afastou somente na extensão da pensão mensal vitalícia, por força da exceção do § 2º do mesmo dispositivo, que alcança expressamente o inciso X"
+  },
+  "TJSC-321786108685073292067133853045": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem tinha pensão vitalícia a receber queria penhorar a aposentadoria e as economias dos devedores. O TJSC manteve a liberação: a dívida alimentar não autoriza, por si só, tomar reservas quando isso compromete a subsistência do devedor.",
+   "trecho": "A natureza alimentar do crédito exequendo não afasta, por si só, a proteção conferida às verbas impenhoráveis"
+  },
+  "TJSC-321764243489413062997009071506": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O TJSC afastou a proteção por má-fé: a dívida estava em aberto havia mais de 15 anos, o devedor só apareceu no processo para pedir a liberação e seu padrão de vida não combinava com a ideia de reserva.",
+   "trecho": "A dívida permanece inadimplida há mais de 15 anos, evidenciando inércia e má-fé."
+  },
+  "TJSC-321776364637924565205368564095": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Bloqueio de R$ 1.166,33 que a devedora dizia ser benefício do INSS. O TJSC manteve a penhora: era sobra do mês anterior, que perde a natureza alimentar, estava fora da poupança e não se provou que era reserva.",
+   "trecho": "Valores remanescentes de meses anteriores perdem a natureza alimentar e tornam-se penhoráveis"
+  },
+  "TJSC-321797351119924560003581879669": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O devedor mostrou, com extratos, que as aplicações foram feitas ao longo do tempo e ficaram paradas até o bloqueio. O TJSC reconheceu a reserva duradoura do Tema 1285 e protegeu o dinheiro, mesmo aplicado depois do atraso da dívida.",
+   "trecho": "permaneceram aplicadas até o bloqueio e não apresentam indicação de caráter especulativo ou de alto risco"
+  },
+  "TJSC-321797518428202550495181796431": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O TJSC liberou poupança com pequenas movimentações, sem exigir prova da origem ou da finalidade. A regra do Tema 1285 sobre sobras de meses anteriores só vale para conta corrente, e não para poupança.",
+   "trecho": "não incide sobre economias depositadas em caderneta de poupança"
+  },
+  "TJSC-321796308748563152826321197919": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O TJSC manteve a penhora de aplicação financeira para pagar pensão mensal vitalícia, devida por redução da capacidade de trabalho. Pensão desse tipo é prestação alimentícia e afasta a proteção dos 40 salários mínimos; só o excedente fica protegido.",
+   "trecho": "constitui prestação alimentícia de origem indenizatória e se enquadra na exceção do art. 833, § 2.º, do CPC"
+  },
+  "TJSC-321797439472928760118438109784": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em dezembro de 2026, o TJSC aplicou o Tema 1285 e liberou R$ 173,60 de conta corrente por ser valor abaixo do limite e sem sinal de fraude, abuso ou ocultação. A ementa não diz que o devedor provou ter uma reserva.",
+   "trecho": "ausentes elementos de fraude, abuso ou ocultação patrimonial, mostra-se impenhorável"
+  },
+  "TJSC-321797535002718033884746499914": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O dinheiro estava em aplicação do tipo RDB. O TJSC restabeleceu a penhora: os extratos mostravam aplicações e resgates seguidos, sem prova de reserva duradoura para emergências, como exige o Tema 1285.",
+   "trecho": "EXTRATOS QUE REVELAM SUCESSIVAS APLICAÇÕES E RESGATES, SEM DEMONSTRAÇÃO DE QUE O NUMERÁRIO CONSTITUÍSSE RESERVA CONTÍNUA E DURADOURA"
+  },
+  "TJSC-321796958349541378737623830403": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O credor recorreu da liberação de valor em conta corrente. O TJSC restabeleceu a penhora: cabe ao devedor provar que o dinheiro fora da poupança é reserva, e só alegar não basta.",
+   "trecho": "Valores inferiores a 40 salários mínimos mantidos em conta corrente não são automaticamente impenhoráveis."
+  },
+  "TJSC-321797001450929024962776007460": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O TJSC liberou só a parcela que os extratos ligavam a um pagamento do INSS. O saldo anterior continuou penhorado: receber aposentadoria na conta não prova que todo o saldo venha dela.",
+   "trecho": "estabelece a rastreabilidade do numerário e comprova sua natureza alimentar"
+  },
+  "TJSC-321795030101174434585731732840": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Por maioria, uma câmara do TJSC manteve a liberação de R$ 3.426,52 em conta bancária. O acórdão, de 29/10/2026, ainda tratava o Tema 1285 como pendente e seguiu a orientação antiga da câmara, que não exigia prova de reserva.",
+   "trecho": "não cabe antecipar solução que implique restringir a proteção reconhecida pela orientação até então adotada por esta Câmara"
+  },
+  "TJSC-321793371048171909908597817860": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor dizia que a conta era movimentada. O TJSC manteve a liberação de R$ 27.108,54, com base em decisões do STJ de 2023: só abuso, má-fé ou fraude tirariam a proteção, mesmo em conta corrente. A ementa não menciona o Tema 1285.",
+   "trecho": "A quantia inferior a 40 salários mínimos é impenhorável, ainda que mantida em conta corrente, fundos de investimento ou em espécie."
+  },
+  "TJSC-321795537229635712778186092421": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O TJSC liberou R$ 2.638,16 de conta corrente em execução fiscal. A proteção não é automática, mas a devedora tinha renda modesta, filha menor e saldos pequenos gastos no sustento da casa, sem sinal de fraude.",
+   "trecho": "A proteção, é evidente, não é automática, exigindo demonstração de que os valores movimentados se destinam à constituir reserva"
+  },
+  "TJSC-321793817549815048625728924522": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O TJSC liberou R$ 2.057,44 de conta corrente de aposentado idoso com renda mensal líquida de R$ 1.061,18, por ser dinheiro para necessidades básicas, sem sinal de abuso, má-fé ou fraude.",
+   "trecho": "o numerário constrito se destina à satisfação de necessidades básicas"
+  },
+  "TJSC-321797445061630864258007224042": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Bloqueio de R$ 8.059,22 em execução fiscal. O TJSC manteve a penhora: a restituição do imposto de renda não é, por si só, salário protegido, e o devedor não provou que o dinheiro na conta corrente era reserva.",
+   "trecho": "A restituição de imposto de renda, por si só, não é impenhorável."
+  }
+ },
+ "resumo": {
+  "frase": "Na poupança, até 40 salários mínimos ficam protegidos, mesmo que a conta seja usada no dia a dia. Em conta corrente e outras aplicações, só se o devedor provar que o dinheiro é uma reserva para emergências. O juiz não libera sozinho: é preciso pedir no prazo.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Na poupança, a proteção é automática",
+    "texto": "Em 21/10/2026, o STJ decidiu o Tema 1285: até 40 salários mínimos na caderneta de poupança não podem ser penhorados (tomados para pagar a dívida), mesmo que a conta seja usada para depósitos e pagamentos [STJ-1507452] [STJ-1507453]. O TJSC aplica a regra sem exigir prova da origem nem da finalidade do dinheiro [TJSC-321794505787671720028043206775] [TJSC-321797518428202550495181796431]. Movimentar a poupança por PIX não tira a proteção, se não houver sinal concreto de abuso, má-fé ou fraude [TJSC-321797351119924560003623519566]. Em poupança conjunta, a parte do outro titular não conta como dinheiro do devedor [TJSC-321797610438035651101308258284]."
+   },
+   {
+    "titulo": "Conta corrente e aplicações: o devedor precisa provar",
+    "texto": "Dinheiro vivo, conta corrente, fundo ou outro investimento só é protegido se for uma reserva duradoura para emergências do devedor ou da família [STJ-1507452]. Quem prova é o devedor [STJ-1527771] [TJSC-321796958349541378737623830403]. Serviram extratos de aplicações feitas ao longo do tempo e mantidas até o bloqueio [TJSC-321797351119924560003581879669]; não serviram extratos com aplicações e resgates seguidos [TJSC-321797535002718033884746499914]. Investimento especulativo ou de alto risco e sobras de meses anteriores na conta corrente ficam sem proteção [STJ-1507453]. Salário, aposentadoria e pensão têm proteção própria, se os extratos ligarem o depósito ao saldo bloqueado [TJSC-321797001450929024962776007460] [TJSC-321777567499978819702941643690] [TJSC-321797544452174086305501449366]."
+   },
+   {
+    "titulo": "É preciso pedir, e no prazo",
+    "texto": "No Tema 1235, de 02/10/2024, o STJ decidiu que o juiz não pode reconhecer a proteção por conta própria: o devedor precisa pedir [STJ-000885887]. Depois do bloqueio, ele tem 5 dias para provar que o dinheiro é protegido; passado o prazo, restam as defesas da própria cobrança, que são a impugnação ou os embargos [STJ-000885887]. Quem alega tarde perde a proteção [STJ-1477312] [TJSC-321772226002673632041388198493]. A nomeação posterior de um advogado dativo não reabre o prazo [TJSC-321797549065245429357608972934]. Quando o devedor se manifestou no processo, o STJ manteve a liberação [STJ-923138]."
+   },
+   {
+    "titulo": "Conta corrente ainda gera decisões diferentes no TJSC",
+    "texto": "Até 2024, decisões do STJ protegiam até 40 salários mínimos em qualquer conta, sem exigir prova de reserva [STJ-000860615] [STJ-000841483]. A Corte Especial passou a exigir essa prova em fevereiro de 2024 [STJ-000887167] e confirmou a exigência no Tema 1285, de outubro de 2026 [STJ-1507452]. Depois dessa data, uma câmara do TJSC, por maioria, manteve liberado o dinheiro de uma conta bancária por considerar o tema pendente [TJSC-321795030101174434585731732840], e outra citou o Tema 1285, mas só observou que não havia sinal de fraude [TJSC-321797439472928760118438109784]. Outras exigiram a prova da reserva e autorizaram a penhora [TJSC-321794942278532576323590040460] [TJSC-321796958349541378737623830403]."
+   },
+   {
+    "titulo": "Empresa, em regra, não tem essa proteção",
+    "texto": "A regra protege a pessoa física, e não a empresa [STJ-951276] [STJ-1468729]. A exceção é o empresário individual ou a empresa de pequeno porte que prova que o dinheiro é imprescindível para funcionar [STJ-000893084]. Foi mantida a liberação do valor que pagaria os quatro funcionários de uma pequena empresa [STJ-000885626]. No TJSC, o holerite de uma empregada, sem extratos que mostrassem o destino do dinheiro, não bastou [TJSC-321794521510308162259226393493]. O STJ ainda vai decidir, no Tema 1484, se a poupança de empresas tem a proteção."
+   },
+   {
+    "titulo": "Pensão, honorários e multa criminal",
+    "texto": "A proteção não vale contra prestação alimentícia: o TJSC manteve penhorada uma aplicação para pagar pensão mensal vitalícia e protegeu só o que passasse do valor da pensão [TJSC-321796308748563152826321197919]. Em outro caso de pensão vitalícia, manteve a liberação para não comprometer a subsistência de quem devia [TJSC-321786108685073292067133853045]. Os casos lidos não eram de pensão de filho. Honorários de advogado não entram na exceção, e a poupança continua protegida (Tema 1153) [STJ-954096]. Já para a multa de condenação criminal, o STJ decidiu que a proteção da poupança não se aplica (Tema 1383, de 12/08/2026)."
+   }
+  ],
+  "favor": [
+   "STJ-1507453",
+   "TJSC-321797518428202550495181796431",
+   "TJSC-321794505787671720028043206775",
+   "TJSC-321797351119924560003581879669",
+   "STJ-000885626",
+   "STJ-923138"
+  ],
+  "contra": [
+   "STJ-1527771",
+   "STJ-000885887",
+   "STJ-951276",
+   "TJSC-321797535002718033884746499914",
+   "TJSC-321796308748563152826321197919",
+   "TJSC-321772226002673632041388198493"
+  ],
+  "tribunais": {
+   "STJ": "Pelo Tema 1285, de 21/10/2026, a poupança é protegida até 40 salários mínimos; fora dela, o dinheiro precisa ser reserva duradoura [STJ-1507452], e quem prova é o devedor [STJ-1527771]. A proteção tem de ser pedida no prazo (Tema 1235) [STJ-000885887]. Para empresas, ela é exceção e depende de prova [STJ-951276].",
+   "TJSC": "Aplica o Tema 1285 e libera a poupança, mesmo movimentada [TJSC-321797514375151590248447296746] [TJSC-321797518428202550495181796431]. Não aceita liberação sem pedido do devedor [TJSC-321771968159447147455960251861]. Em conta corrente, há decisões que exigem a prova da reserva [TJSC-321794942278532576323590040460] e outras que liberam o valor por não haver sinal de fraude [TJSC-321797439472928760118438109784].",
+   "relacao": "parte",
+   "comparacao": "Os dois seguem a mesma regra para a poupança e para o prazo do pedido. A diferença está na conta corrente: depois do Tema 1285, de outubro de 2026, ainda houve decisões do TJSC que liberaram valores sem exigir a prova de reserva que o STJ pede."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "TJSC": {
+    "total": 2486,
+    "placar": {
+     "aceitou": 1087,
+     "negou": 1058,
+     "em_parte": 286,
+     "nao_conheceu": 9,
+     "nao_identificado": 29,
+     "outro": 17
+    }
+   },
+   "STJ": {
+    "total": 78,
+    "placar": {
+     "nao_conheceu": 23,
+     "aceitou": 21,
+     "negou": 26,
+     "outro": 5,
+     "em_parte": 3
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 241,
+    "placar": {
+     "negou": 220,
+     "aceitou": 11,
+     "em_parte": 5,
+     "nao_conheceu": 3,
+     "nao_identificado": 1,
+     "outro": 1
+    }
+   },
+   "TJSC": {
+    "total": 408,
+    "placar": {
+     "negou": 361,
+     "em_parte": 16,
+     "outro": 10,
+     "aceitou": 18,
+     "nao_conheceu": 3
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 1235": "com tese (2024-10-02)",
+   "Tema 1285": "com tese (2026-10-21)",
+   "Tema 1383": "com tese (2026-08-12)",
+   "Tema 1484": "sem tese"
+  }
+ }
+}

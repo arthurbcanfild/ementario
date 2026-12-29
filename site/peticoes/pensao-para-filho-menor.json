@@ -1,0 +1,770 @@
+{
+ "slug": "pensao-para-filho-menor",
+ "tema": "valor-da-pensao",
+ "titulo": "Pensão para filho menor de 18 anos",
+ "area": "Família e sucessões",
+ "frase": "Pedir a primeira pensão para criança ou adolescente, ou responder a esse pedido.",
+ "modelo": {
+  "nome": "modelo de ação de alimentos, da Escola da Defensoria Pública do Distrito Federal",
+  "link": "https://escola.defensoria.df.gov.br/wp-content/uploads/2022/08/Modelo-Peticao-Inicial-So-Pedido-de-Alimentos-fixacao.doc"
+ },
+ "empresa": {
+  "autor": false,
+  "reu": false
+ },
+ "juizo": "familia",
+ "representado": "autor",
+ "partes": {
+  "autor": "Criança ou adolescente que pede",
+  "reu": "Quem deve pagar a pensão"
+ },
+ "avisos": [
+  "Precisa de advogado(a) ou da Defensoria Pública, que atende de graça quem não pode pagar.",
+  "Só para a primeira pensão de quem tem menos de 18 anos. Aumentar, diminuir, encerrar ou cobrar pensão atrasada são outros pedidos, com modelo próprio nesta página.",
+  "Se o nome do pai ou da mãe não está na certidão de nascimento, antes é preciso pedir o reconhecimento da paternidade ou da maternidade.",
+  "Se há violência em casa, procure a delegacia ou a Defensoria. A pensão provisória também pode ser pedida junto com a medida protetiva."
+ ],
+ "autor": {
+  "quem": "Quem cuida da criança",
+  "outro": "Pai ou mãe que deve pagar",
+  "acao": "AÇÃO DE ALIMENTOS COM PEDIDO DE ALIMENTOS PROVISÓRIOS",
+  "citacao": "a citação da parte ré para comparecer à audiência e apresentar contestação, nos termos do art. 5º da Lei 5.478/1968, sob pena de revelia e confissão quanto à matéria de fato, conforme o art. 7º da mesma Lei",
+  "campos": [
+   {
+    "id": "situacao",
+    "nome": "O que a outra parte paga hoje",
+    "tipo": "longo",
+    "ex": "não contribui com nenhum valor desde março de 2026",
+    "ajuda": "Se paga alguma coisa, conte quanto e desde quando."
+   },
+   {
+    "id": "gastos",
+    "nome": "Gastos da criança por mês",
+    "tipo": "gastos",
+    "itens": [
+     "Alimentação",
+     "Moradia",
+     "Escola e material",
+     "Saúde",
+     "Roupas e calçados",
+     "Transporte",
+     "Lazer",
+     "Outros"
+    ],
+    "ajuda": "Em moradia, divida aluguel, água e luz pelo número de pessoas da casa e ponha só a parte da criança. Se são irmãos, some os gastos deles."
+   },
+   {
+    "id": "renda",
+    "nome": "Trabalho e renda da outra parte",
+    "tipo": "longo",
+    "ex": "trabalha como motorista e recebe cerca de R$ 3.200,00 por mês",
+    "ajuda": "Se não souber quanto ganha, conte o que faz e onde trabalha."
+   },
+   {
+    "id": "pct",
+    "nome": "Pedido se houver emprego formal",
+    "tipo": "texto",
+    "ex": "30%",
+    "ajuda": "Porcentagem do que a pessoa recebe, já sem INSS e imposto de renda. É o pedido: quem decide o valor é o juiz."
+   },
+   {
+    "id": "pct_minimo",
+    "nome": "Pedido se não houver emprego formal",
+    "tipo": "texto",
+    "ex": "50%",
+    "ajuda": "Porcentagem do salário mínimo."
+   },
+   {
+    "id": "valor_mensal",
+    "nome": "Quanto o pedido dá por mês hoje",
+    "tipo": "valor",
+    "soma": 12,
+    "ajuda": "Uma estimativa. O valor da causa é a soma de 12 meses."
+   },
+   {
+    "id": "sinais",
+    "nome": "Sinais de que a renda é maior do que a pessoa diz",
+    "tipo": "longo",
+    "ex": "carro comprado em 2026, viagens publicadas em rede social e empresa aberta em seu nome"
+   },
+   {
+    "id": "extras",
+    "nome": "Gastos que não são de todo mês",
+    "tipo": "longo",
+    "ex": "tratamento de fala, dentista e material escolar"
+   },
+   {
+    "id": "empregador",
+    "nome": "Empresa onde a outra parte trabalha e endereço",
+    "tipo": "texto",
+    "ex": "Transportes Exemplo Ltda., Rua das Flores, 100, Lages/SC"
+   },
+   {
+    "id": "alegacao",
+    "nome": "O que a outra parte diz para não pagar",
+    "tipo": "longo",
+    "ex": "tem outro filho e está com parcelas de empréstimo"
+   }
+  ],
+  "fatos": [
+   "A parte autora é filha da parte ré, conforme a certidão de nascimento anexa, e vive sob os cuidados de {autor_rep_quem}.",
+   "A parte ré {situacao}. O sustento recai sobre quem cuida da parte autora no dia a dia.",
+   "As despesas mensais da parte autora são de {gastos}. A parte ré, por sua vez, {renda}.",
+   "O valor pedido nesta ação equivale hoje a cerca de {valor_mensal} por mês.",
+   {
+    "se": "extras",
+    "texto": "Há também despesas que não se repetem todos os meses, como {extras}."
+   }
+  ],
+  "argumentos": [
+   {
+    "id": "dever",
+    "titulo": "Pai e mãe têm o dever de sustentar, e a necessidade da criança é presumida",
+    "topico": "Do dever de sustento e da necessidade presumida",
+    "marcado": true,
+    "quando": "Vale para todo pedido de pensão de quem tem menos de 18 anos.",
+    "fontes": [
+     "CC 1696",
+     "ECA 22",
+     "CC 1694 §1"
+    ],
+    "texto": [
+     "O direito a alimentos entre pais e filhos está no art. 1.696 do Código Civil. O art. 22 do Estatuto da Criança e do Adolescente atribui aos pais o dever de sustento, de assistência material e afetiva e de educação dos filhos menores.",
+     "Para quem ainda não completou 18 anos, a necessidade é presumida pela própria idade. A prova das despesas serve para medir o valor, que segue as necessidades de quem pede e os recursos de quem paga, conforme o art. 1.694, § 1º, do Código Civil."
+    ],
+    "cite": [
+     "TJSC-321696021074464545180742626902",
+     "TJSC-321691671465984043084986001872"
+    ],
+    "trechos": {
+     "TJSC-321696021074464545180742626902": "NECESSIDADE PRESUMIDA DOS FILHOS MENORES. MINORAÇÃO QUE IMPLICARIA EM QUANTIA ÍNFIMA AO SUSTENTO DOS FILHOS.",
+     "TJSC-321691671465984043084986001872": "NECESSIDADE ALIMENTAR DA CRIANÇA PRESUMIDA EM RAZÃO DA TENRA IDADE."
+    },
+    "caso": [
+     "No caso concreto, a certidão de nascimento comprova a filiação e a idade da parte autora. Estão demonstrados, portanto, o dever de sustento da parte ré e a necessidade que justifica o pedido."
+    ],
+    "contra": "A presunção garante a pensão, não o valor. Sem prova dos gastos, o juiz costuma fixar um valor básico.",
+    "aceitou": [
+     "TJSC-321696021074464545180742626902",
+     "TJSC-321691671465984043084986001872",
+     "TJSC-321699970837143344166482219484",
+     "TJSC-321677239544439927333095605622",
+     "TJSC-321687530756396562260454500032",
+     "TJSC-321718113829168306708483960058",
+     "TJSC-321732823673595989499743136208",
+     "TJSC-321747931617637224463930746377",
+     "TJSC-321692022656143505082787130691",
+     "TJSC-321698402645753568052814654006",
+     "TJSC-321738856814717813322379654198",
+     "TJSC-321701956412280804485506432851",
+     "TJSC-321702328672354946622185522623"
+    ],
+    "recusou": []
+   },
+   {
+    "id": "valor",
+    "titulo": "O valor pedido cabe no que a criança precisa e no que a outra parte pode pagar",
+    "topico": "Do valor da pensão",
+    "marcado": true,
+    "quando": "Vale para todo pedido. É o ponto que mais se discute.",
+    "fontes": [
+     "CC 1694 §1",
+     "CC 1703"
+    ],
+    "texto": [
+     "O valor dos alimentos deve ser proporcional às necessidades de quem pede e aos recursos de quem paga, nos termos do art. 1.694, § 1º, do Código Civil. Pai e mãe contribuem cada um na medida do que ganham, critério que o art. 1.703 do mesmo Código adota para a manutenção dos filhos."
+    ],
+    "cite": [
+     "STJ-000864280",
+     "TJSC-321701956412280804485506432851"
+    ],
+    "trechos": {
+     "STJ-000864280": "4. Com efeito, da análise dos fundamentos constantes no acórdão recorrido, sobretudo do voto vencido, extrai-se que a pensão alimentícia estabelecida em 21% do salário-mínimo, que corresponde, atualmente, a pouco mais de 200 (duzentos) reais, não se revela suficiente para suprir as necessidades de uma criança de 5 (cinco) anos de idade. 5. Ademais, não se pode ignorar, conforme constou expressamente no decisum impugnado, que o recorrido possui razoável capacidade econômica",
+     "TJSC-321701956412280804485506432851": "PONDERAÇÃO ENTRE AS FINANÇAS PATERNAS E AS NECESSIDADES DOS ALIMENTADOS QUE ENSEJAM A MAJORAÇÃO DO AUXÍLIO AO PATAMAR DE 40% DO SALÁRIO MÍNIMO."
+    },
+    "caso": [
+     "No caso concreto, as despesas da parte autora são de {gastos}. Quem exerce os cuidados diários já contribui com a moradia, o acompanhamento e parte desses gastos, enquanto a parte ré {renda}.",
+     "A fixação em {pct} dos rendimentos líquidos, havendo emprego formal, ou em {pct_minimo} do salário mínimo, na falta dele, mantém o sustento mesmo se a parte ré mudar de trabalho. Assim, o valor pedido atende à proporção exigida pela lei."
+    ],
+    "contra": "Em 13 das 24 decisões lidas o valor baixou ou não subiu, quase sempre por falta de prova da renda ou dos gastos, ou porque quem paga sustenta outros filhos. Junte recibos, notas e o que mostrar a renda da outra parte.",
+    "aceitou": [
+     "STJ-000864280",
+     "TJSC-321697209740276779815352208913",
+     "TJSC-321701956412280804485506432851",
+     "TJSC-321699970837143344166482219484",
+     "TJSC-321696021074464545180742626902",
+     "TJSC-321747931617637224463930746377",
+     "TJSC-321687530756396562260454500032",
+     "TJSC-321691671465984043084986001872",
+     "TJSC-321732823673595989499743136208",
+     "TJSC-321677239544439927333095605622",
+     "TJSC-inf5069110502026824000020261126"
+    ],
+    "recusou": [
+     "STJ-1460324",
+     "TJSC-321743102518585804017558581315",
+     "TJSC-321721906204386641257727331657",
+     "TJSC-321724327667402203601362133609",
+     "TJSC-321692022656143505082787130691",
+     "TJSC-321678447734574987380108373457",
+     "TJSC-321686156060201525017647146821",
+     "TJSC-321702328672354946622185522623",
+     "TJSC-321698402645753568052814654006",
+     "TJSC-321716473250710553176610792545",
+     "TJSC-321718113829168306708483960058",
+     "TJSC-321726770893429142535057331086",
+     "TJSC-321738856814717813322379654198"
+    ]
+   },
+   {
+    "id": "provisorios",
+    "titulo": "A pensão pode começar já, antes do fim do processo",
+    "topico": "Dos alimentos provisórios",
+    "marcado": true,
+    "quando": "Use sempre que a criança precisar da pensão enquanto o processo corre.",
+    "fontes": [
+     "ALIM 4",
+     "ALIM 13 §2"
+    ],
+    "texto": [
+     "Nos termos do art. 4º da Lei 5.478/1968, o juiz fixa alimentos provisórios ao despachar o pedido, salvo se a parte credora declarar que não precisa deles. O art. 13, § 2º, da mesma Lei prevê que os alimentos fixados retroagem à data da citação."
+    ],
+    "cite": [
+     "TJSC-321747931617637224463930746377"
+    ],
+    "trechos": {
+     "TJSC-321747931617637224463930746377": "TUTELA DE URGÊNCIA QUE DISPENSA INTIMAÇÃO PRÉVIA DA PARTE CONTRÁRIA. ARTIGO 9º DO CÓDIGO DE PROCESSO CIVIL. [...] NECESSIDADES DA PROLE COMUM PRESUMIDAS."
+    },
+    "caso": [
+     "No caso concreto, a filiação está provada por documento e as despesas da parte autora são diárias, sem possibilidade de esperar a sentença. Logo, cabe a fixação imediata dos alimentos provisórios no valor pedido."
+    ],
+    "contra": "Em todas as decisões lidas a pensão provisória foi mantida, mas em 7 das 14 o valor baixou no recurso. O provisório pode mudar durante o processo.",
+    "aceitou": [
+     "TJSC-321747931617637224463930746377",
+     "TJSC-321701956412280804485506432851",
+     "TJSC-321691671465984043084986001872",
+     "TJSC-321696021074464545180742626902",
+     "TJSC-321677239544439927333095605622",
+     "TJSC-inf5069110502026824000020261126",
+     "TJSC-321716473250710553176610792545",
+     "TJSC-321721906204386641257727331657",
+     "TJSC-321743102518585804017558581315",
+     "TJSC-321724327667402203601362133609",
+     "TJSC-321692022656143505082787130691",
+     "TJSC-321678447734574987380108373457",
+     "TJSC-321686156060201525017647146821",
+     "TJSC-321698402645753568052814654006"
+    ],
+    "recusou": []
+   },
+   {
+    "id": "renda_real",
+    "titulo": "Trabalhar por conta própria ou esconder a renda não livra de pagar",
+    "topico": "Da capacidade financeira da parte ré",
+    "marcado": false,
+    "quando": "Use se a outra parte é autônoma, tem empresa, trabalha sem registro ou vive melhor do que diz ganhar.",
+    "fontes": [
+     "CPC 375",
+     "CPC 373 II",
+     "ALIM 20"
+    ],
+    "texto": [
+     "A capacidade de quem paga não se mede só pelo salário registrado. O art. 375 do Código de Processo Civil permite que o juiz aplique as regras da experiência comum, o que inclui considerar o patrimônio, a movimentação bancária e o padrão de vida.",
+     "Além disso, cabe à parte ré provar que não pode pagar, por ser fato que limita o direito da parte autora, conforme o art. 373, II, do Código de Processo Civil."
+    ],
+    "cite": [
+     "STJ-937967",
+     "STJ-953400",
+     "TJSC-inf5069110502026824000020261126"
+    ],
+    "trechos": {
+     "STJ-937967": "4. A constatação de indícios de padrão de vida superior, evidenciados por sinais exteriores de riqueza, inclusive aqueles divulgados em redes sociais, pode ser considerada elemento indiciário para a aferição da real capacidade financeira do alimentante, nos termos do art. 375 do CPC, desde que em conjunto com demais elementos probatórios.",
+     "STJ-953400": "3. O patrimônio do alimentante pode ser considerado como elemento de aferição da sua capacidade contributiva, não se confundindo com a base de cálculo direta da pensão.",
+     "TJSC-inf5069110502026824000020261126": "4. Movimentações bancárias. Entradas financeiras registradas em contas bancárias não equivalem necessariamente a renda, porém constituem elemento indiciário relevante quando revelam movimentação incompatível com a remuneração formal informada e não há esclarecimento documental suficiente sobre sua origem e natureza."
+    },
+    "caso": [
+     "No caso concreto, há indicação de renda superior à declarada, como {sinais}. Esses dados justificam a consulta aos sistemas de informação disponíveis ao juízo, com apoio no art. 20 da Lei 5.478/1968, e afastam a alegação genérica de falta de recursos."
+    ],
+    "contra": "Foto de rede social sozinha não basta: precisa vir com outras provas. Quando a renda ficou desconhecida, houve juiz que usou a média salarial da cidade e fixou menos do que o pedido.",
+    "aceitou": [
+     "STJ-937967",
+     "STJ-953400",
+     "STJ-000864280",
+     "TJSC-inf5069110502026824000020261126",
+     "TJSC-321732823673595989499743136208",
+     "TJSC-321687530756396562260454500032",
+     "TJSC-321691671465984043084986001872"
+    ],
+    "recusou": [
+     "STJ-1460324",
+     "TJSC-321702328672354946622185522623",
+     "TJSC-321716473250710553176610792545"
+    ]
+   },
+   {
+    "id": "extras",
+    "titulo": "Gastos com saúde e escola que não são mensais devem ser divididos",
+    "topico": "Das despesas extraordinárias",
+    "marcado": false,
+    "quando": "Use se há tratamento, remédio, dentista, óculos, uniforme ou material escolar além dos gastos do mês.",
+    "fontes": [
+     "CC 1694 §1",
+     "CC 1703"
+    ],
+    "texto": [
+     "A pensão mensal cobre os gastos previsíveis. As despesas eventuais com saúde e educação, quando comprovadas, também integram as necessidades de que trata o art. 1.694, § 1º, do Código Civil, e podem ser divididas entre os pais, que contribuem na proporção de seus recursos, na linha do art. 1.703 do mesmo Código."
+    ],
+    "cite": [
+     "TJSC-321687530756396562260454500032",
+     "TJSC-321699970837143344166482219484"
+    ],
+    "trechos": {
+     "TJSC-321687530756396562260454500032": "MANUTENÇÃO DA OBRIGAÇÃO DO GENITOR DE PAGAMENTO DE METADE DAS DESPESAS EXTRAORDINÁRIAS DO FILHO MENOR DEVIDAMENTE COMPROVADAS. DISPÊNDIOS EM REFERÊNCIA QUE SE RESTRINGEM À SAÚDE (DESPESAS MÉDICAS, ODONTOLÓGICAS E MEDICAMENTOSAS) E EDUCAÇÃO (UNIFORME E MATERIAL ESCOLAR).",
+     "TJSC-321699970837143344166482219484": "NECESSIDADES DO FILHO QUE SÃO PRESUMIDAS EM RAZÃO DA PRÓPRIA IDADE. ADEMAIS, AGRAVANTE QUE COMPROVOU DESPESAS EXTRAORDINÁRIAS, DIANTE DAS SUAS NECESSIDADES ESPECIAIS NEUROLÓGICAS E PSICOLÓGICAS."
+    },
+    "caso": [
+     "No caso concreto, a parte autora tem despesas como {extras}, que não cabem no valor mensal. Assim, a parte ré deve pagar metade das despesas extraordinárias de saúde e educação, mediante comprovante."
+    ],
+    "contra": "Foi negado quando não havia prova dos gastos ou quando, somado à pensão, o total ficou pesado demais. Diga quais despesas entram na divisão: pedido vago gera briga depois.",
+    "aceitou": [
+     "TJSC-321687530756396562260454500032",
+     "TJSC-321699970837143344166482219484",
+     "TJSC-321677239544439927333095605622",
+     "STJ-953714"
+    ],
+    "recusou": [
+     "TJSC-321743102518585804017558581315",
+     "TJSC-321738856814717813322379654198",
+     "TJSC-321716473250710553176610792545"
+    ]
+   },
+   {
+    "id": "base",
+    "titulo": "A porcentagem também pega 13º, férias e horas extras",
+    "topico": "Da base de cálculo e do desconto em folha",
+    "marcado": false,
+    "quando": "Use se a outra parte tem emprego registrado, é servidora pública ou recebe benefício.",
+    "fontes": [
+     "STJ T192",
+     "ALIM 5 §7",
+     "CPC 529"
+    ],
+    "texto": [
+     "Fixada em porcentagem, a pensão incide sobre a remuneração. O art. 5º, § 7º, da Lei 5.478/1968 determina que o juiz peça ao empregador informações sobre o salário, e o art. 529 do Código de Processo Civil admite o desconto em folha de pagamento.",
+     "Quanto ao décimo terceiro e às férias, o Superior Tribunal de Justiça fixou a seguinte tese no Tema 192:"
+    ],
+    "transcreva": [
+     "STJ T192"
+    ],
+    "cite": [
+     "STJ-1460325",
+     "STJ-951444"
+    ],
+    "trechos": {
+     "STJ-1460325": "3. As horas extras e os adicionais noturno, de insalubridade e de periculosidade possuem natureza remuneratória e incidem na base de cálculo dos alimentos fixados sobre os rendimentos líquidos.",
+     "STJ-951444": "1. As horas extras, mesmo que não habituais, integram a base de cálculo para a incidência dos alimentos fixados em percentual sobre os rendimentos líquidos do alimentante, em razão de seu caráter remuneratório e do acréscimo patrimonial que consubstancia aumento superveniente nas possibilidades do alimentante."
+    },
+    "caso": [
+     "No caso concreto, a parte ré trabalha em {empregador}. A porcentagem deve alcançar, portanto, o décimo terceiro salário, o terço de férias, as horas extras e os adicionais, com desconto direto em folha."
+    ],
+    "contra": "Verba de demissão que é indenização fica fora da conta. A participação nos lucros só entra se a pensão normal não cobrir as necessidades da criança.",
+    "aceitou": [
+     "STJ-1460325",
+     "STJ-951444",
+     "STJ-1442368",
+     "STJ-1392433"
+    ],
+    "recusou": [
+     "STJ-1477544"
+    ]
+   },
+   {
+    "id": "outro_filho",
+    "titulo": "Ter outro filho ou dívidas não livra de pagar",
+    "topico": "Da nova família e das dívidas da parte ré",
+    "marcado": false,
+    "quando": "Use se a outra parte já disse que não paga porque tem outro filho, nova família ou dívidas.",
+    "fontes": [
+     "CC 1694 §1"
+    ],
+    "texto": [
+     "A proporção do art. 1.694, § 1º, do Código Civil exige prova concreta da falta de recursos. O nascimento de outro filho, a formação de nova família e a existência de dívidas, por si sós, não demonstram que a parte ré deixou de poder contribuir."
+    ],
+    "cite": [
+     "STJ-1392463",
+     "TJSC-321689348880374577451093384152"
+    ],
+    "trechos": {
+     "STJ-1392463": "5. Segundo a jurisprudência consolidada do STJ, a constituição de nova família ou o advento de nova prole não autorizam, por si sós, a redução automática dos alimentos devidos aos filhos da união anterior. 6. O nascimento de novo descendente é circunstância que, embora possa incrementar as despesas do genitor, não gera a presunção absoluta de incapacidade financeira para manter o encargo outrora assumido",
+     "TJSC-321689348880374577451093384152": "DÍVIDAS QUE, POR SI SÓ, NÃO CONDUZEM À IDEIA DE REDUÇÃO NA CAPACIDADE CONTRIBUTIVA DO ALIMENTANTE APTA À MINORAÇÃO DO PENSIONAMENTO."
+    },
+    "caso": [
+     "No caso concreto, a parte ré alega que {alegacao}. Sem documentos que mostrem a renda atual e o peso real dessas despesas, a alegação não afasta nem reduz o dever de sustento."
+    ],
+    "rebate": [
+     "Embora haja decisões que reduzem a pensão de quem sustenta vários filhos, elas se apoiam em prova da renda e das despesas, que cabe à parte ré apresentar."
+    ],
+    "contra": "Quando a pessoa provou que sustenta vários filhos com renda baixa, a pensão foi reduzida em cinco casos lidos. As decisões tratam de pensão já fixada que se queria baixar, mas o raciocínio é o mesmo.",
+    "aceitou": [
+     "STJ-1392463",
+     "STJ-931993",
+     "STJ-1527665",
+     "TJSC-321677239544439927333095605622",
+     "TJSC-321689348880374577451093384152",
+     "TJSC-321686936741790847898162750702"
+    ],
+    "recusou": [
+     "TJSC-321718113829168306708483960058",
+     "TJSC-321675189695163196706376445163",
+     "TJSC-321721906204386641257727331657",
+     "TJSC-321686156060201525017647146821",
+     "TJSC-321738856814717813322379654198"
+    ]
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "provisorios",
+    "antes": true,
+    "texto": "a fixação imediata de alimentos provisórios em {pct} dos rendimentos líquidos da parte ré, havendo emprego formal, ou em {pct_minimo} do salário mínimo, na falta dele, com pagamento até o dia 10 de cada mês"
+   },
+   "a condenação da parte ré ao pagamento de pensão alimentícia de {pct} dos rendimentos líquidos, incluídos décimo terceiro e terço de férias, havendo emprego formal, ou de {pct_minimo} do salário mínimo, na falta dele, desde a citação",
+   {
+    "se": "extras",
+    "texto": "a condenação da parte ré ao pagamento de metade das despesas extraordinárias de saúde e educação, mediante comprovante"
+   },
+   {
+    "se": "base",
+    "texto": "a expedição de ofício ao empregador da parte ré para informar a remuneração e descontar a pensão em folha, com depósito na conta indicada por quem representa a parte autora"
+   },
+   {
+    "se": "renda_real",
+    "texto": "a consulta aos sistemas de informação disponíveis ao juízo para apurar a renda, as contas e os bens da parte ré"
+   }
+  ],
+  "provas": [
+   "Certidão de nascimento da criança ou do adolescente",
+   "Documento e CPF de quem representa e da criança, se tiver",
+   "Comprovante de residência",
+   "Recibos e notas dos gastos: escola, saúde, mercado, roupas, aluguel",
+   "O que mostrar a renda da outra parte: contracheque, anúncio de serviço, redes sociais, veículo",
+   "Conversas e comprovantes sobre o que já foi pago ou combinado",
+   "Laudos e receitas, se houver tratamento",
+   "Dados da conta para o depósito"
+  ]
+ },
+ "reu": {
+  "quem": "De quem se pede a pensão",
+  "outro": "Quem cuida da criança",
+  "acao": "CONTESTAÇÃO",
+  "avisos": [
+   "Olhe o prazo no papel que você recebeu. Faltar à audiência ou perder o prazo pode levar o juiz a aceitar os fatos como contados.",
+   "Se o juiz já fixou pensão provisória, pague desde já. Apresentar defesa não suspende a cobrança, e a dívida pode levar à prisão."
+  ],
+  "campos": [
+   {
+    "id": "pedido_autor",
+    "nome": "Quanto pedem de pensão",
+    "tipo": "texto",
+    "ex": "40% dos rendimentos líquidos",
+    "ajuda": "Está no fim da petição que você recebeu, na parte dos pedidos."
+   },
+   {
+    "id": "contribui",
+    "nome": "O que você já paga ou faz pela criança",
+    "tipo": "longo",
+    "ex": "Paga R$ 400,00 por mês desde janeiro de 2026 e mantém o plano de saúde",
+    "ajuda": "Escreva a frase inteira e só o que puder provar."
+   },
+   {
+    "id": "trabalho",
+    "nome": "Seu trabalho hoje",
+    "tipo": "texto",
+    "ex": "auxiliar de produção com carteira assinada"
+   },
+   {
+    "id": "renda",
+    "nome": "Quanto você recebe por mês, já com os descontos",
+    "tipo": "valor"
+   },
+   {
+    "id": "gastos",
+    "nome": "Seus gastos por mês",
+    "tipo": "gastos",
+    "itens": [
+     "Aluguel ou prestação",
+     "Água, luz e gás",
+     "Alimentação",
+     "Transporte",
+     "Saúde",
+     "Outras pensões",
+     "Outros"
+    ],
+    "ajuda": "Só entra na petição o que você preencher."
+   },
+   {
+    "id": "oferta",
+    "nome": "Pensão que você consegue pagar",
+    "tipo": "longo",
+    "ex": "20% dos rendimentos líquidos, ou 30% do salário mínimo se ficar sem emprego formal",
+    "ajuda": "Oferecer um valor possível dá mais força à defesa do que só dizer que não pode."
+   },
+   {
+    "id": "dependentes",
+    "nome": "Outros filhos ou dependentes",
+    "tipo": "longo",
+    "ex": "dois filhos, de 3 e 7 anos, que moram na mesma casa"
+   },
+   {
+    "id": "extras",
+    "nome": "Gastos extras pedidos sem comprovante",
+    "tipo": "longo",
+    "ex": "curso de inglês e plano de celular"
+   },
+   {
+    "id": "verbas",
+    "nome": "Valores que pedem para incluir na conta",
+    "tipo": "texto",
+    "ex": "participação nos lucros e verbas de rescisão"
+   }
+  ],
+  "fatos": [
+   "A parte autora pede pensão alimentícia de {pedido_autor}. A parte ré reconhece o dever de contribuir para o sustento e discorda apenas do valor. {contribui}.",
+   "A parte ré trabalha como {trabalho} e recebe {renda} líquidos por mês. As despesas próprias e da casa são de {gastos}.",
+   {
+    "se": "outros_filhos",
+    "texto": "Além da parte autora, sustenta {dependentes}."
+   }
+  ],
+  "argumentos": [
+   {
+    "id": "valor",
+    "titulo": "O valor pedido passa do que posso pagar",
+    "topico": "Da desproporção do valor pedido",
+    "marcado": true,
+    "quando": "Use se a pensão pedida compromete o seu próprio sustento.",
+    "fontes": [
+     "CC 1694 §1",
+     "CC 1695",
+     "CC 1703"
+    ],
+    "texto": [
+     "Os alimentos devem respeitar a proporção entre as necessidades de quem pede e os recursos de quem paga, nos termos do art. 1.694, § 1º, do Código Civil. O art. 1.695 do mesmo Código exige que a prestação possa ser cumprida sem prejuízo do necessário ao sustento de quem paga.",
+     "O sustento dos filhos cabe aos dois pais, na proporção dos recursos de cada um, critério previsto no art. 1.703 do Código Civil."
+    ],
+    "cite": [
+     "STJ-1460324",
+     "TJSC-321743102518585804017558581315"
+    ],
+    "trechos": {
+     "STJ-1460324": "A jurisprudência desta Corte Superior orienta que o magistrado detém a prerrogativa de ajustar a verba alimentar, visando ao equilíbrio entre o sustento do menor e a viabilidade do pagamento, não ficando vinculado ao percentual indicado pelo autor.",
+     "TJSC-321743102518585804017558581315": "3. Existência, neste momento, de prova robusta que demonstre a incapacidade financeira do agravante em manter o adimplemento da verba alimentar no importe de 40% dos rendimentos do genitor, além de 50% das despesas extraordionárias dos menores, em detrimento do seu próprio sustento."
+    },
+    "caso": [
+     "No caso concreto, a renda líquida da parte ré é de {renda} e as despesas são de {gastos}, conforme os documentos anexos. A pensão de {pedido_autor} compromete o próprio sustento. Assim, o valor deve ficar em {oferta}, que atende a parte autora e pode ser pago todos os meses."
+    ],
+    "contra": "Em 11 das 24 decisões lidas o valor foi mantido ou subiu. O que mais derruba a defesa é não mostrar a renda: junte contracheque, extratos e declaração de imposto de renda.",
+    "aceitou": [
+     "STJ-1460324",
+     "TJSC-321743102518585804017558581315",
+     "TJSC-321721906204386641257727331657",
+     "TJSC-321724327667402203601362133609",
+     "TJSC-321692022656143505082787130691",
+     "TJSC-321678447734574987380108373457",
+     "TJSC-321686156060201525017647146821",
+     "TJSC-321702328672354946622185522623",
+     "TJSC-321698402645753568052814654006",
+     "TJSC-321716473250710553176610792545",
+     "TJSC-321718113829168306708483960058",
+     "TJSC-321726770893429142535057331086",
+     "TJSC-321738856814717813322379654198"
+    ],
+    "recusou": [
+     "STJ-000864280",
+     "TJSC-321697209740276779815352208913",
+     "TJSC-321701956412280804485506432851",
+     "TJSC-321699970837143344166482219484",
+     "TJSC-321696021074464545180742626902",
+     "TJSC-321747931617637224463930746377",
+     "TJSC-321687530756396562260454500032",
+     "TJSC-321691671465984043084986001872",
+     "TJSC-321732823673595989499743136208",
+     "TJSC-321677239544439927333095605622",
+     "TJSC-inf5069110502026824000020261126"
+    ]
+   },
+   {
+    "id": "outros_filhos",
+    "titulo": "Também sustento outros filhos",
+    "topico": "Do sustento de outros filhos",
+    "marcado": false,
+    "quando": "Use se você paga pensão ou sustenta outros filhos e consegue provar.",
+    "fontes": [
+     "CC 1694 §1"
+    ],
+    "texto": [
+     "O dever de sustento alcança todos os filhos. Por isso, os recursos de que trata o art. 1.694, § 1º, do Código Civil são os que restam depois de considerada a parcela necessária a cada um deles."
+    ],
+    "cite": [
+     "TJSC-321718113829168306708483960058",
+     "TJSC-321721906204386641257727331657"
+    ],
+    "trechos": {
+     "TJSC-321718113829168306708483960058": "NECESSIDADE DE PONDERAR O QUANTUM VISANDO O ADIMPLEMENTO DA OBRIGAÇÃO EM RELAÇÃO A TODA PROLE. IMPORTE QUE TAMBÉM NÃO PODE REPRESENTAR QUANTIA IRRISÓRIA, INSUFICIENTE ÀS DESPESAS VITAIS DOS MENORES.",
+     "TJSC-321721906204386641257727331657": "GENITOR QUE COMPROVA PAGAMENTO DE PENSÃO ALIMENTÍCIA A OUTROS 02 (DOIS) FILHOS, BEM COMO DESPESA COM ALUGUEL. MINORAÇÃO DOS ALIMENTOS PROVISÓRIOS PARA 20% (VINTE POR CENTO) DOS GANHOS DO ALIMENTANTE."
+    },
+    "caso": [
+     "No caso concreto, a parte ré também sustenta {dependentes}, conforme as certidões e os comprovantes anexos. A renda de {renda} precisa atender a todos, o que justifica valor menor que o pedido."
+    ],
+    "rebate": [
+     "Embora o Superior Tribunal de Justiça entenda que a existência de outro filho, sozinha, não reduz a pensão, aqui ela vem acompanhada da prova da renda e das despesas da parte ré."
+    ],
+    "contra": "O STJ não aceita esse argumento sozinho. É preciso provar que a renda não dá para todos.",
+    "aceitou": [
+     "TJSC-321718113829168306708483960058",
+     "TJSC-321675189695163196706376445163",
+     "TJSC-321721906204386641257727331657",
+     "TJSC-321686156060201525017647146821",
+     "TJSC-321738856814717813322379654198"
+    ],
+    "recusou": [
+     "STJ-1392463",
+     "STJ-931993",
+     "STJ-1527665",
+     "TJSC-321677239544439927333095605622"
+    ]
+   },
+   {
+    "id": "salario",
+    "titulo": "Tenho emprego registrado: a pensão deve ser uma porcentagem do salário",
+    "topico": "Da fixação sobre os rendimentos",
+    "marcado": false,
+    "quando": "Use se pedem a pensão em salários mínimos e você tem emprego formal estável.",
+    "fontes": [
+     "CC 1694 §1"
+    ],
+    "texto": [
+     "Quando quem paga tem emprego formal, a remuneração é a medida mais segura dos recursos a que se refere o art. 1.694, § 1º, do Código Civil. A porcentagem acompanha a renda real e evita que a pensão se torne maior do que a pessoa consegue pagar."
+    ],
+    "cite": [
+     "TJSC-321692022656143505082787130691",
+     "TJSC-321724327667402203601362133609"
+    ],
+    "trechos": {
+     "TJSC-321692022656143505082787130691": "GENITOR EMPREGADO. SALÁRIO FORMAL QUE DEVE SERVIR DE PARADIGMA NO CASO CONCRETO.",
+     "TJSC-321724327667402203601362133609": "GENITOR COM VÍNCULO EMPREGATÍCIO. ALTERAÇÃO DA BASE DE CÁLCULO. PARTICULARIDADES DO CASO QUE AUTORIZAM A READEQUAÇÃO DA VERBA INSTITUÍDA PARA 20% DOS SEUS RENDIMENTOS, DEDUZIDOS OS DESCONTOS OBRIGATÓRIOS."
+    },
+    "caso": [
+     "No caso concreto, a parte ré trabalha como {trabalho}, com renda líquida de {renda} comprovada nos contracheques anexos. Logo, a pensão deve ser calculada sobre os rendimentos líquidos."
+    ],
+    "contra": "Quem troca muito de emprego ou recebe seguro-desemprego teve a pensão mantida em salário mínimo.",
+    "aceitou": [
+     "TJSC-321692022656143505082787130691",
+     "TJSC-321724327667402203601362133609"
+    ],
+    "recusou": [
+     "TJSC-321718113829168306708483960058",
+     "TJSC-321691671465984043084986001872"
+    ]
+   },
+   {
+    "id": "extras",
+    "titulo": "Gasto extra precisa de prova e de limite",
+    "topico": "Das despesas extraordinárias",
+    "marcado": false,
+    "quando": "Use se pedem metade de “despesas extras” sem dizer quais são ou sem comprovante.",
+    "fontes": [
+     "CPC 373 I"
+    ],
+    "texto": [
+     "Cabe à parte autora provar as despesas que vão além das comuns à idade, conforme o art. 373, I, do Código de Processo Civil. A divisão de gastos extraordinários também depende da indicação de quais são eles, para que a obrigação tenha limite conhecido."
+    ],
+    "cite": [
+     "TJSC-321687530756396562260454500032",
+     "TJSC-321716473250710553176610792545"
+    ],
+    "trechos": {
+     "TJSC-321687530756396562260454500032": "ABRANGÊNCIA DO TERMO \"DESPESAS EXTRAORDINÁRIAS\" QUE PODE SOBRECARREGAR DEMASIADAMENTE O PRESTADOR E CAUSAR DIVERGÊNCIAS EM EVENTUAL CUMPRIMENTO DE SENTENÇA. ELUCIDAÇÃO E PORMENORIZAÇÃO NECESSÁRIAS.",
+     "TJSC-321716473250710553176610792545": "ADEMAIS, CARÊNCIA DE DEMONSTRAÇÃO DE INSUFICIÊNCIA DA VERBA ESTIPULADA. DESPESAS EXTRAORDINÁRIAS NÃO COMPROVADAS."
+    },
+    "caso": [
+     "No caso concreto, a inicial inclui {extras} sem comprovante. Se houver divisão, ela deve se limitar a despesas de saúde e educação, comprovadas e, salvo urgência, combinadas antes."
+    ],
+    "contra": "Quando a criança provou tratamento ou necessidade especial, os gastos foram considerados.",
+    "aceitou": [
+     "TJSC-321687530756396562260454500032",
+     "TJSC-321716473250710553176610792545",
+     "TJSC-321724327667402203601362133609",
+     "TJSC-321743102518585804017558581315",
+     "TJSC-321738856814717813322379654198"
+    ],
+    "recusou": [
+     "TJSC-321677239544439927333095605622",
+     "TJSC-321699970837143344166482219484",
+     "STJ-953714"
+    ]
+   },
+   {
+    "id": "verbas",
+    "titulo": "Rescisão e participação nos lucros ficam fora da porcentagem",
+    "topico": "Das verbas que não integram a base de cálculo",
+    "marcado": false,
+    "quando": "Use se pedem que a pensão pegue verba de demissão ou participação nos lucros (PLR).",
+    "fontes": [
+     "CC 1694 §1"
+    ],
+    "texto": [
+     "A pensão fixada em porcentagem incide sobre a remuneração. As verbas de demissão com natureza de indenização e a participação nos lucros não se incorporam automaticamente aos recursos previstos no art. 1.694, § 1º, do Código Civil."
+    ],
+    "cite": [
+     "STJ-1477544",
+     "STJ-951444"
+    ],
+    "trechos": {
+     "STJ-1477544": "2. Os alimentos fixados em percentual sobre os rendimentos não incidem sobre verbas rescisórias de natureza indenizatória, conforme a jurisprudência do Superior Tribunal de Justiça.",
+     "STJ-951444": "2. A participação nos lucros e resultados, por possuir natureza indenizatória e eventual, não se incorpora automaticamente à remuneração do alimentante, sendo necessária a comprovação de necessidade específica do alimentado."
+    },
+    "caso": [
+     "No caso concreto, a parte autora pede a inclusão de {verbas}, sem demonstrar que a pensão sobre a remuneração habitual seria insuficiente. Assim, essas verbas devem ficar fora da base de cálculo."
+    ],
+    "contra": "A participação nos lucros foi incluída em dois casos em que a pensão normal não bastava, como no de filho com problema de saúde. Décimo terceiro, férias e horas extras entram na conta.",
+    "aceitou": [
+     "STJ-1477544",
+     "STJ-951444"
+    ],
+    "recusou": [
+     "STJ-1442368",
+     "STJ-1392433"
+    ]
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "valor",
+    "antes": true,
+    "texto": "a redução dos alimentos provisórios, se já fixados em valor maior, para {oferta}"
+   },
+   "a fixação da pensão alimentícia em {oferta}, com a improcedência do pedido no que passar desse valor",
+   {
+    "se": "salario",
+    "texto": "o cálculo da pensão sobre os rendimentos líquidos, descontados a contribuição previdenciária e o imposto de renda"
+   },
+   {
+    "se": "extras",
+    "texto": "a exclusão das despesas extraordinárias não comprovadas ou, se houver divisão, a limitação a gastos de saúde e educação com comprovante"
+   },
+   {
+    "se": "verbas",
+    "texto": "a exclusão de {verbas} da base de cálculo"
+   }
+  ],
+  "provas": [
+   "Três últimos contracheques ou extratos bancários",
+   "Carteira de trabalho e declaração de imposto de renda",
+   "Comprovantes do que já pagou: depósitos, Pix, plano de saúde, escola",
+   "Aluguel, contas da casa e transporte",
+   "Certidão de nascimento dos outros filhos e comprovante das outras pensões",
+   "Laudos e receitas, se tiver doença que limite o trabalho"
+  ]
+ }
+}

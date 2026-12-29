@@ -66,12 +66,12 @@ export function quadroTribunais(T, comCitas, escolhidos = padraoDe(T.dim.tribuna
   function folha(s, quem) {
     const c = contas[s];
     return `<article class="tribunal"><h3>${esc(s)} <small>${esc(NOMES_TRIBUNAL[s] ?? "")}</small></h3>${X || estados[s] || outroEstado(s) ? oQueDecide(s) : ""}
-      ${c.total < MINIMO ? `<p class="nota">Só ${num(c.total)} acórdãos na base.</p>` : `${faixa(c.placar)}<p class="conta"><b>${porCento(aceitos(c.placar), c.total)}</b> dos recursos ou pedidos aceitos, no todo ou em parte</p>${quem.length ? porQuem(c, quem) : ""}`}
+      ${c.total < MINIMO ? `<p class="nota">Só ${num(c.total)} acórdãos na base.</p>` : `<div class="proporcao" aria-hidden="true"><i style="width:${100 * aceitos(c.placar) / c.total}%"></i></div><p class="conta"><b>${porCento(aceitos(c.placar), c.total)}</b> dos recursos ou pedidos aceitos, no todo ou em parte</p>${quem.length ? `<details class="por-parte"><summary>Quem recorreu?</summary>${porQuem(c, quem, true)}</details>` : ""}`}
       ${botao(s, c)}</article>`;
   }
   // o que já foi escrito sobre os que estão na tela: o STJ com o estado de base, ou o de base com outro estado
   function veredito() {
-    const V = (r, texto, antes = "") => `${RELACAO[r] ? `<p class="veredito">${desenho(r)}<b>${antes}${esc(antes ? RELACAO[r].toLowerCase() : RELACAO[r])}</b></p>` : ""}${texto ? `<p>${esc(texto)}</p>` : ""}`;
+    const V = (r, texto, antes = "") => `<div class="sintese ${r === "igual" ? "acordo" : RELACAO[r] ? "divergencia" : ""}">${RELACAO[r] ? `<p class="veredito">${desenho(r)}<b>${antes}${esc(antes ? RELACAO[r].toLowerCase() : RELACAO[r])}</b></p>` : ""}${texto ? `<p>${esc(texto)}</p>` : ""}</div>`;
     if (X && inteiro) return V(X.relacao, X.comparacao, siglas.length > daBase.length ? `${daBase.join(" e ")}: ` : "");
     if (varios) return "";
     const e = siglas.includes(CONFIG.estado) && estados[siglas.find(outroEstado)]; if (e?.relacao) return V(e.relacao, e.comparacao);

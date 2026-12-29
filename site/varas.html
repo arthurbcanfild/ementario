@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como decide cada vara de Santa Catarina | Ementário</title>
+<meta name="description" content="Veja de graça como cada vara de Santa Catarina tem decidido, por comarca e assunto: quantas sentenças foram procedentes, em parte ou improcedentes, com o link oficial de cada uma.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="cor.js"></script>
+<link rel="stylesheet" href="estilo.css">
+<link rel="modulepreload" href="varas.js">
+<link rel="modulepreload" href="nucleo/varas.js">
+<link rel="modulepreload" href="escolher.js">
+<link rel="modulepreload" href="formatar.js">
+<link rel="modulepreload" href="config.js">
+<link rel="modulepreload" href="guardados.js">
+</head>
+<body>
+<header class="topo">
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="peticoes.html">Petições</a><a href="calculos.html" aria-current="page">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="capa topo-conta"><div class="largura">
+    <a href="calculos.html" class="voltar">Todos os cálculos</a>
+    <h1>Como decide cada vara</h1>
+    <p>Sentenças de primeiro grau de Santa Catarina: o que é aceito e quais argumentos o juiz acolhe.</p>
+  </div></div>
+</header>
+<main class="largura calculo valores varas">
+<form id="conta" autocomplete="off" novalidate>
+  <h2 class="so-leitor">O que você quer ver</h2>
+  <div class="digita" id="campoComarca"><label for="comarca">Comarca</label>
+    <div class="digita-linha"><input id="comarca" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="listaComarca" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Todas. Digite para achar"><button type="button" aria-label="Limpar a comarca" hidden></button></div>
+    <div class="digita-lista" hidden><div id="listaComarca" role="listbox" aria-label="Comarcas"></div><p class="nota" role="status" hidden></p></div></div>
+  <div class="digita" id="campoVara"><label for="vara">Vara</label>
+    <div class="digita-linha"><input id="vara" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="listaVara" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Todas. Digite para achar"><button type="button" aria-label="Limpar a vara" hidden></button></div>
+    <div class="digita-lista" hidden><div id="listaVara" role="listbox" aria-label="Varas"></div><p class="nota" role="status" hidden></p></div></div>
+  <div class="digita" id="campoAssunto"><label for="assunto">Assunto</label>
+    <div class="digita-linha"><input id="assunto" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="listaAssunto" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Todos. Digite para achar"><button type="button" aria-label="Limpar o assunto" hidden></button></div>
+    <div class="digita-lista" hidden><div id="listaAssunto" role="listbox" aria-label="Assuntos"></div><p class="nota" role="status" hidden></p></div></div>
+</form>
+<section id="resultado"></section>
+<p id="lido" class="so-leitor" role="status"></p>
+</main>
+<footer class="pe"><div class="largura">
+  <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>
+  <p><a href="sobre.html">Como funciona</a><a href="ia.html">Perguntar pela sua IA</a><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
+</div></footer>
+<noscript><p class="largura">Esta página precisa de JavaScript ligado.</p></noscript>
+<script type="module" src="varas.js"></script>
+</body>
+</html>

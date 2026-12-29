@@ -1,6 +1,9 @@
-// A base de pesquisa, num arquivo à parte: começa a baixar o índice enquanto o resto da página ainda carrega.
+// A base da pesquisa começa cedo em links com consulta. Na página inicial basta a cobertura:
+// índices e colunas só entram quando existe uma pesquisa (inclusive as acompanhadas).
 import { Buscador } from "./nucleo/busca.js";
-import { fonteWeb } from "./fonte_web.js";
+import { fonteNavegador } from "./fonte-navegador.js";
 import { CONFIG } from "./config.js";
-export const buscador = new Buscador(fonteWeb(CONFIG.dados));
-buscador.abrir(new URLSearchParams(location.search).getAll("t")).catch(() => {}); // o erro aparece na pesquisa
+export const fonte = fonteNavegador(CONFIG.dados);
+export const buscador = new Buscador(fonte);
+const params = new URLSearchParams(location.search);
+if (params.get("q")?.trim()) buscador.abrir(params.getAll("t"), true).catch(() => {});

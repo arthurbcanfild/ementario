@@ -238,10 +238,10 @@ test("minha pasta: guarda sem repetir, tira e não quebra com dado estragado", a
 
 test("cartão do link: cada tema tem endereço, título e assuntos próprios, sem deixar o HTML quebrar", async () => {
   const { comCartao, paginaDoTema } = await import("../indexador/paginas.mjs"), modelo = fs.readFileSync("site/tema.html", "utf8");
-  const h = comCartao(paginaDoTema(modelo, { slug: "guarda", titulo: 'Guarda & "visitas"', assuntos: ["Vale $1 <ou> não?", "Avós"] }), "tema-guarda.html");
-  assert.match(h, /<html lang="pt-BR" data-tema="guarda">/); assert.match(h, /<title>Guarda &#38; &#34;visitas&#34; \| Ementário<\/title>/);
-  assert.match(h, /og:title" content="Guarda &#38; &#34;visitas&#34;"/); assert.match(h, /og:description" content="Como os tribunais decidem: vale \$1 &#60;ou&#62; não e avós\. Resumo/); assert.match(h, /og:url" content="https:\/\/[^"]+\/tema-guarda\.html"/);
-  assert.equal(h.match(/<\/head>/g).length, 1); assert.match(comCartao(fs.readFileSync("site/index.html", "utf8"), "index.html"), /og:url" content="https:\/\/[^"]+\/projeto-jurisprudencia\/"/);
+  const h = comCartao(paginaDoTema(modelo, { slug: "guarda", titulo: 'Guarda & "visitas"', pergunta: "Vale $1 <ou> não?", assuntos: ["Vale $1 <ou> não?", "Avós"] }), "tema-guarda.html");
+  assert.match(h, /<html lang="pt-BR" data-tema="guarda">/); assert.match(h, /<title>Guarda &#38; &#34;visitas&#34;: jurisprudência \| Ementário<\/title>/);
+  assert.match(h, /og:title" content="Guarda &#38; &#34;visitas&#34;: jurisprudência"/); assert.match(h, /og:description" content="Vale \$1 &#60;ou&#62; não\? Consulte julgados/); assert.match(h, /og:url" content="https:\/\/[^"]+\/tema-guarda\.html"/);
+  assert.equal(h.match(/<\/head>/g).length, 1); assert.match(comCartao(fs.readFileSync("site/index.html", "utf8"), "index.html"), /og:url" content="https:\/\/projeto-jurisprudencia\.fly\.dev\/"/);
 });
 
 test("página do tema para os buscadores: título, assuntos, pergunta e resumo já escritos, link de cada tema e mapa do site", async () => {
@@ -249,13 +249,13 @@ test("página do tema para os buscadores: título, assuntos, pergunta e resumo j
   const T = { slug: "a", titulo: "Voo & atraso", area: "Consumidor", pergunta: "Cabe $& indenização?", assuntos: ["Prova", "Dano $&"], dim: { tribunal: ["STJ", "TJSC"] }, mudou: [], leis: [], docs: [{ uid: "STJ-1", processo: "REsp 1234567", tribunal: "STJ", julgado: "2025-02-01", link: "https://exemplo/?a=1&b=2" }],
     texto: { frase: "Só com <prova>.", conclusivo: true, lidos: 3, de: ["STJ"], feito: "2026-12-01", pontos: [{ titulo: "Prova", texto: "Vale R$ 5.000,00 [STJ-1]. Outro [STJ-9]." }] } };
   const h = comResumo(paginaDoTema(fs.readFileSync("site/tema.html", "utf8"), T), T);
-  assert.ok(h.includes('id="titulo">Voo &#38; atraso</h1>') && h.includes('id="assuntos">Assuntos: prova e dano $&#38;.</p>') && h.includes('<h3 class="principal">Cabe $&#38; indenização?</h3><p class="frase">') && h.includes("Só com &#60;prova&#62;.") && h.includes('class="so-resumo"') && h.includes('<body data-area="Consumidor">'));
+  assert.ok(h.includes('id="titulo">Voo &#38; atraso</h1>') && h.includes('id="assuntos">Assuntos: prova e dano $&#38;.</p>') && h.includes('<h3 class="principal">Cabe $&#38; indenização?</h3><p class="frase">') && h.includes("Só com &#60;prova&#62;.") && h.includes('class="so-resumo"'));
   assert.match(h, /Vale R\$\u00a05\.000,00 \(<a class="cita"[^>]*>REsp 1\.234\.567, <span>01\/02\/2025<\/span><\/a>\)\. Outro\./); assert.ok(!/\[STJ-/.test(h)); assert.equal(citasDe(T).cita("STJ-9"), "");
   // cada tópico vem fechado, mas com o texto inteiro no HTML, para o buscador ler
   assert.match(h, /<details class="ponto"><summary><h3>Prova<\/h3><\/summary><p>Vale/); assert.ok(!h.includes('id="abrirPontos"'));
   assert.throws(() => comResumo("<html></html>", T), /a página mudou/);
-  const l = comTemas(fs.readFileSync("site/entendimentos.html", "utf8"), [T, { ...T, slug: "b", area: "Civil" }]); assert.deepEqual([...l.matchAll(/href="(tema-[^"]+)"/g)].map((m) => m[1]), ["tema-a.html", "tema-b.html"]); assert.equal(l.match(/<section class="area"[^>]* hidden>/g).length, 2);
-  const m = mapaDoSite([["", "2026-12-26"], ["sobre.html", ""]]); assert.match(m, /^<\?xml/); assert.match(m, /<url><loc>https:\/\/[^<]+\/projeto-jurisprudencia\/<\/loc><lastmod>2026-12-26<\/lastmod><\/url>\n<url><loc>[^<]+sobre\.html<\/loc><\/url>/);
+  const l = comTemas(fs.readFileSync("site/entendimentos.html", "utf8"), [T, { ...T, slug: "b", area: "Civil" }]); assert.deepEqual([...l.matchAll(/href="(tema-[^"]+)"/g)].map((m) => m[1]), ["tema-b.html", "tema-a.html"]); assert.equal(l.match(/<details class="dobra" data-catalogo-estatico>/g).length, 2);
+  const m = mapaDoSite([["", "2026-12-26"], ["sobre.html", ""]]); assert.match(m, /^<\?xml/); assert.match(m, /<url><loc>https:\/\/projeto-jurisprudencia\.fly\.dev\/<\/loc><lastmod>2026-12-26<\/lastmod><\/url>\n<url><loc>[^<]+sobre\.html<\/loc><\/url>/);
 });
 
 test("acórdão sem página direta: o botão leva à pesquisa do tribunal e avisa como conferir", async () => {
@@ -274,6 +274,9 @@ test("referência ABNT: ordem da norma, turma entre parênteses, câmara depois 
   assert.ok(s.startsWith("SANTA CATARINA. Tribunal de Justiça de Santa Catarina. Apelação 5000000-00.2024.8.24.0001. APELAÇÃO CÍVEL. 3. Câmara de Direito Civil. Relator: Des. Francisco Falcão, publicado em 6 mar. 2023."), s);
   assert.ok(referenciaAbnt({ ...d, tribunal: "TRF2", processo: "Apelação Cível 1", orgao: "5ª Turma Especializada" }, hoje).startsWith("BRASIL. Tribunal Regional Federal (2. Região, 5. Turma Especializada). Apelação Cível 1."));
   assert.ok(referenciaAbnt({ ...d, tribunal: "STF", processo: "RE 1542482 RG", relator: "Ministro Presidente", orgao: "Tribunal Pleno" }, hoje).includes("(Tribunal Pleno). Recurso Extraordinário 1542482 RG. ")); assert.ok(referenciaAbnt({ ...d, relator: "Ministro Presidente" }, hoje).includes("Relator: Ministro Presidente,"));
+  const meio = (ementa) => referenciaAbnt({ ...d, ementa }, hoje).split("2.017.566. ")[1].split(" Relator")[0];
+  assert.equal(meio(`APELAÇÃO CÍVEL. ${"COBRANÇA DE ALUGUEL. ".repeat(15)}VIOLAÇÃO DO ART. 85 DO CPC E DA SÚMULA N. 7. RECURSO DESPROVIDO. 1. Tese.`), `APELAÇÃO CÍVEL. ${"COBRANÇA DE ALUGUEL. ".repeat(15)}[...]`);
+  assert.equal(meio("CIVIL. PENHORA. VIOLAÇÃO AO ART. 1.022 DO CPC. AUSÊNCIA. 1. Tese."), "CIVIL. PENHORA. VIOLAÇÃO AO ART. 1.022 DO CPC. AUSÊNCIA. [...]");
   const longa = referenciaAbnt({ ...d, ementa: "PALAVRA ".repeat(80) + ". 1. Tese." }, hoje); assert.ok(longa.length < 700 && longa.includes("PALAVRA [...] Relator"));
   assert.deepEqual(["Décima Primeira Câmara", "Décima Câmara", "06º Núcleo Civil", "Órgão Julgador: Oitava Câmara", "Órgão Especial", "Corte Especial"].map(orgaoAbnt), ["11. Câmara", "10. Câmara", "6. Núcleo Civil", "8. Câmara", "Órgão Especial", "Corte Especial"]);
   assert.deepEqual(referenciasAbnt([d, { ...d, processo: "AREsp 1" }], hoje).split("\n\n").map((x) => /Agravo Interno/.test(x)), [false, true]);
@@ -298,14 +301,28 @@ test("acompanhar assunto: só conta o que entrou depois, soma o que não foi vis
   m.set([...m.keys()][0], "{"); assert.deepEqual(A.lerAcompanhados(), []); delete globalThis.localStorage;
 });
 
-test("ordem da lista à mão: dois botões, um marcado", async () => {
-  const { botoesOrdem } = await import("../site/pecas.js"), h = botoesOrdem("recentes");
-  assert.deepEqual([...h.matchAll(/data-ordem="(\w+)" aria-pressed="(\w+)">([^<]+)/g)].map((m) => m.slice(1)), [["relevancia", "false", "Principais"], ["recentes", "true", "Mais recentes"]]);
+test("ordem da lista à mão: três botões, um marcado", async () => {
+  const { botoesOrdem } = await import("../site/pecas.js"), h = botoesOrdem("recentes", { citacoes: true });
+  assert.doesNotMatch(botoesOrdem("recentes"), /Mais citados/);
+  assert.deepEqual([...h.matchAll(/data-ordem="(\w+)" aria-pressed="(\w+)">([^<]+)/g)].map((m) => m.slice(1)), [["relevancia", "false", "Principais"], ["recentes", "true", "Mais recentes"], ["citacoes", "false", "Mais citados"]]);
 });
 
 test("modo escuro: toda página escolhe a cor antes de carregar o estilo, e nenhuma cor fixa escapa da troca", () => {
   for (const f of fs.readdirSync("site").filter((x) => x.endsWith(".html"))) { const h = fs.readFileSync(`site/${f}`, "utf8"); assert.ok(h.includes('<script src="cor.js"></script>\n<link rel="stylesheet" href="estilo.css">'), f); }
   const cor = fs.readFileSync("site/cor.js", "utf8"); assert.match(cor, /querySelector\("\.abas"\)\?\.prepend\(b\)/); assert.doesNotMatch(fs.readFileSync("site/estilo.css", "utf8"), /\.cor-topo \{[^}]*display: none/); // o botão fica no topo, também no celular
   const css = fs.readFileSync("site/estilo.css", "utf8"), semVariaveis = css.replace(/--[\w-]+:[^;}]*/g, "").replace("color: #0e2b2f", ""); assert.doesNotMatch(semVariaveis, /#[0-9a-f]{3,6}\b(?=[^{}]*\})|rgb\(/i);
-  const nomes = (b) => [...b.matchAll(/data-area="([^"]+)"\] \{/g)].map((m) => m[1]).sort(), [claro, escuro] = css.split("@media screen {"); assert.deepEqual(nomes(escuro.split("\n}\n")[0]), nomes(claro));
+// as pastas têm uma cor só: nenhuma área ganha cor própria
+  assert.doesNotMatch(css, /data-area=/); assert.equal([...css.matchAll(/--capa: #/g)].length, 2);
+});
+
+test("a lista de tribunais e as sugestões ficam por cima do que vem abaixo do topo", () => {
+  // view-transition-name isola a camada do topo; sem z-index nela, um cartão posicionado mais abaixo cobria a lista
+  const css = fs.readFileSync("site/estilo.css", "utf8"), regra = /\.topo \.capa \{([^}]*view-transition-name[^}]*)\}/.exec(css);
+  assert.ok(regra); assert.match(regra[1], /position: relative/); assert.match(regra[1], /z-index: [1-9]/);
+});
+
+test("toda área dos temas tem desenho, e a falta de um não quebra a lista", async () => {
+  const { icone, temIcone } = await import("../site/icones.js"), temas = JSON.parse(fs.readFileSync("temas/temas.json", "utf8"));
+  for (const a of new Set(temas.map((t) => t.area))) assert.ok(temIcone(a), a);
+  assert.match(icone("Área nova", "caso-novo"), /<svg class="icone".*<path/);
 });

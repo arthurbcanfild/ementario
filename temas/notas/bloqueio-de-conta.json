@@ -1,0 +1,416 @@
+{
+ "feito": "2026-12-27",
+ "notas": {
+  "STJ-000837980": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O bloqueio da conta foi trocado pela penhora de veículos que valiam mais que a dívida. O tribunal local viu peso excessivo para a empresa, que tem folha de pagamento grande, e o STJ manteve.",
+   "trecho": "a empresa executada possui extensa folha de pagamento, a representar prejuízo de suas atividades"
+  },
+  "TJSC-321675333113697205874599591445": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor pediu consulta ao Infojud, que mostra a declaração de renda. O TJSC autorizou sem exigir que ele tentasse antes todos os outros meios. Já haver penhora não impede buscar bens mais fáceis de vender.",
+   "trecho": "EXISTÊNCIA DE PENHORA QUE NÃO INVIABILIZA A BUSCA DE BENS DE MAIOR LIQUIDEZ"
+  },
+  "STJ-1477760": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A teimosinha foi negada porque a última busca, de 11/7/2024, tinha menos de três meses e não havia sinal de mudança no patrimônio. O STJ não reexaminou as provas e disse que a medida é possível, caso a caso.",
+   "trecho": "A \"teimosinha\" é medida possível e orientada à efetividade das execuções"
+  },
+  "TJSC-321724957168279252774876154880": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em 2024, o TJSC mandou pôr o nome da empresa devedora na Serasa, mesmo com a dívida vencida havia mais de cinco anos, e autorizou a ordem de indisponibilidade de bens pela CNIB.",
+   "trecho": "INDEFERIMENTO EM RAZÃO DO DECURSO DO PRAZO DE 5 (CINCO) ANOS DA DATA DE VENCIMENTO DA DÍVIDA"
+  },
+  "STJ-940372": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O STJ autorizou ofícios às empresas que registram recebíveis, os valores que o devedor tem a receber. O credor não consegue esses dados sozinho e não precisa provar que esgotou outros meios.",
+   "trecho": "A expedição de ofícios a entidades registradoras de recebíveis é indispensável para a efetividade do processo executivo"
+  },
+  "TJSC-321727977912876119381625583871": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A última tentativa de bloqueio tinha mais de 6 meses. Ela tinha achado dinheiro, mas o valor era protegido e foi devolvido. O TJSC autorizou tentar de novo, pois o pedido não era só para atrasar.",
+   "trecho": "ULTIMA TENTATIVA DE REALIZAÇÃO DE PENHORA QUE SE DEU HÁ MAIS DE 6 (SEIS) MESES"
+  },
+  "STJ-951327": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O STJ autorizou o Sniper, sistema que cruza dados de patrimônio. O tribunal local queria prova de que a busca daria certo ou de que o devedor melhorou de vida. Isso é um obstáculo indevido, disse o STJ.",
+   "trecho": "transferindo ao credor o ônus de comprovar fatos que somente poderão ser conhecidos após a realização da própria pesquisa patrimonial"
+  },
+  "TJSC-321791580869287684260911961464": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Resultado dividido. A CNIB foi negada, pois serve para bloquear bens já identificados, não para procurar. O Infojud foi ampliado para as três últimas declarações de renda, porque o processo é antigo.",
+   "trecho": "é incabível sua utilização como ferramenta exploratória de pesquisa de bens"
+  },
+  "STJ-000827730": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A devedora queria trocar o dinheiro bloqueado, menos de 1% da dívida, por imóveis que já tinham outros ônus. O pedido foi negado, e o STJ não reexaminou as provas.",
+   "trecho": "o numerário bloqueado corresponde a menos de 1% do valor sob execução"
+  },
+  "TJSC-321793021587959211703161662392": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A ordem de indisponibilidade pela CNIB foi negada por ser cedo demais: a busca no Sniper, já autorizada, ainda não tinha sido feita. Se os meios comuns falharem, o credor pode pedir de novo.",
+   "trecho": "A utilização da CNIB possui natureza subsidiária e pode ser reapreciada após a frustração das diligências executivas típicas."
+  },
+  "STJ-1516860": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O STJ autorizou o Sniper mesmo sem o credor ter esgotado os meios comuns. Exigir antes prova sobre a situação financeira do devedor é obstáculo indevido, porque isso só se descobre com a pesquisa.",
+   "trecho": "ainda que não tenha sido esgotados todos os meios ordinários para tanto"
+  },
+  "TJSC-321797453093368828056358429013": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O TJSC autorizou buscar veículos (Renajud) e imóveis (Serp-Jud) da empresa devedora. Se não bastar, a Receita informa as operações de exportação, com sigilo preservado.",
+   "trecho": "sem exigir prévia individualização dos bens pela credora"
+  },
+  "STJ-940644": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O STJ manteve a busca de dinheiro, veículos e declaração de renda sem exigir que o credor esgotasse outros meios. Isso não é quebra indevida de sigilo, e cabe ao devedor indicar opção menos pesada e igualmente eficaz.",
+   "trecho": "A obtenção de dados fiscais e patrimoniais via INFOJUD não caracteriza quebra indevida de sigilo fiscal"
+  },
+  "TJSC-321681238244410857030728625983": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Em 2023, o TJSC negou nova tentativa de bloqueio porque ainda não tinha passado 1 ano da última consulta. Repetir a busca deve respeitar a razoabilidade.",
+   "trecho": "OCORRIDA ANTES DO DECURSO DO PRAZO DE 1 ANO DA ÚLTIMA CONSULTA"
+  },
+  "STJ-000816582": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Dívida de imposto: o bloqueio on-line vale sem que o governo prove ter esgotado outras buscas. O governo também não foi obrigado a trocar o dinheiro por seguro, sem prova concreta do prejuízo.",
+   "trecho": "não está obrigada a aceitar substituição de penhora em dinheiro por seguro garantia sem a comprovação concreta da ofensa ao princípio da menor onerosidade"
+  },
+  "TJSC-321758131436777521133599370482": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em cobrança de imposto, o TJSC autorizou consultar Infojud, Renajud, Sniper e Prevjud para achar bens do devedor, sem exigir que o credor esgotasse outras buscas.",
+   "trecho": "DESNECESSIDADE DE ESGOTAMENTO DAS DILIGÊNCIAS PELO CREDOR"
+  },
+  "STJ-959800": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor queria impedir a busca de dinheiro, veículos e declaração de renda. O STJ manteve a busca e repetiu que o credor não precisa esgotar antes as tentativas fora do processo.",
+   "trecho": "dispensa o esgotamento de diligências extrajudiciais para a utilização dos sistemas Bacenjud, Renajud e Infojud"
+  },
+  "TJSC-321787927983364958688175873560": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em execução fiscal, o TJSC mandou pôr o nome do devedor na Serasa, como prevê o Tema 1.026 do STJ. Não é preciso esgotar outras medidas, salvo dúvida razoável sobre a dívida.",
+   "trecho": "A adoção da medida não depende do prévio esgotamento de outras diligências executivas, salvo hipótese de dúvida razoável quanto à existência do crédito."
+  },
+  "STJ-1504942": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O uso do Sniper foi negado em cobrança de imposto porque, com as pesquisas já feitas, a medida não teria utilidade. O STJ não reexaminou as provas.",
+   "trecho": "tendo o Colegiado local consignado a inexistência de eficácia da medida diante das pesquisas já realizadas"
+  },
+  "TJSC-321788279408667406485378602267": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O TJSC autorizou a CNIB, que avisa os cartórios para bloquear imóveis do devedor. As buscas anteriores tinham falhado, e a câmara disse que nem era preciso esgotar todos os outros meios.",
+   "trecho": "A demonstração de diligências frustradas para localização de bens autoriza o deferimento da medida, sem necessidade de esgotamento prévio de outras providências."
+  },
+  "STJ-000823620": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Dívida de imposto: a empresa ofereceu minérios difíceis de vender, e o governo recusou. A indisponibilidade de bens pela CNIB foi mantida. O STJ lembrou que é preciso esgotar antes as buscas e não reexaminou as provas.",
+   "trecho": "é necessária a comprovação do esgotamento de diligências para a localização de bens do devedor"
+  },
+  "TJSC-321679430361156868141234717320": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Passados quase dois anos da última tentativa de bloqueio, o TJSC autorizou nova busca de dinheiro na conta do devedor. O tempo decorrido tornou o pedido razoável.",
+   "trecho": "REITERAÇÃO DO PEDIDO EM ESPAÇO DE QUASE DOIS ANOS QUE JUSTIFICA NOVA PESQUISA DE BENS"
+  },
+  "TJSC-321689368385278460603119695425": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O TJSC autorizou o uso do Sniper para procurar patrimônio do devedor, por ser ferramenta que ajuda a dar rapidez ao processo.",
+   "trecho": "FERRAMENTA CRIADA PARA PESQUISA PATRIMONIAL QUE CONTRIBUI A CELERIDADE PROCESSUAL"
+  },
+  "TJSC-321689715960114141629591527657": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em execução fiscal, o TJSC autorizou a teimosinha. Para a câmara, as ferramentas de busca de bens não dependem da vontade do juiz, e o credor não pode ser prejudicado por dificuldade operacional.",
+   "trecho": "As ferramentas tecnológicas de procura de bens são formidáveis e não estão ao alcance da discricionariedade do juízo."
+  },
+  "TJSC-321730400684577231205695483186": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O TJSC mandou pôr o nome das devedoras na Serasa por ordem judicial (Serasajud), mesmo podendo o credor fazer a inscrição por conta própria.",
+   "trecho": "PODE SER REALIZADA PELA EXEQUENTE, SEM NECESSIDADE DE INTERVENÇÃO DO JUDICIÁRIO"
+  },
+  "TJSC-321789074352365948578051869884": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Resultado dividido. A CNIB foi negada porque ainda havia buscas comuns a fazer. Já a pesquisa em registros públicos e a de declarações de renda além do último ano foram autorizadas.",
+   "trecho": "EXISTÊNCIA DE DILIGÊNCIAS EXECUTIVAS ORDINÁRIAS AINDA PASSÍVEIS DE REALIZAÇÃO"
+  },
+  "TJSC-321796139459199797096473389699": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A busca de veículos não pode deixar de fora, de antemão, os financiados. O carro em si não é penhorado, porque pertence a quem financiou até a quitação, mas os direitos do devedor sobre o contrato podem ser.",
+   "trecho": "INADEQUAÇÃO DA EXCLUSÃO PRÉVIA E GENÉRICA DE VEÍCULOS ALIENADOS FIDUCIARIAMENTE"
+  },
+  "TJSC-321670352761298867959546504815": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O TJSC autorizou consultas a sistemas de imóveis e de contas sem exigir que a credora esgotasse outros meios, e retirou a multa por má-fé aplicada a ela.",
+   "trecho": "DESNECESSIDADE DE EXAURIMENTO PRÉVIO DE OUTRAS VIAS"
+  },
+  "TJSC-321690462086120653330672306764": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O juiz tinha negado nova tentativa de bloqueio com repetição programada. O TJSC autorizou a teimosinha, por ser adequada para o processo dar resultado.",
+   "trecho": "UTILIZAÇÃO DA FERRAMENTA DE REITERAÇÃO AUTOMÁTICA DE ORDENS DE BLOQUEIO (\"TEIMOSINHA\") QUE SE MOSTRA ADEQUADA AO CASO"
+  },
+  "TJSC-321716483239828744547268777639": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em maio de 2024, o TJSC autorizou pôr os devedores na Serasa mesmo após cinco anos do vencimento. Para a câmara, enquanto a dívida não prescreve, o tempo não impede a medida.",
+   "trecho": "EVENTUAL DECURSO DE PRAZO, À MÍNGUA DE PRESCRIÇÃO, NÃO IMPEDE A PROVIDÊNCIA"
+  },
+  "TJSC-321797611402005678392852825243": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Nova busca na conta dois meses depois da primeira foi mantida: a lei não fixa intervalo mínimo. O devedor tem renda alta e não pagou. Os valores protegidos que foram atingidos acabaram liberados depois.",
+   "trecho": "inexistindo intervalo mínimo previsto em lei"
+  },
+  "TJSC-321797544439029631872076399276": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Negadas a CNIB, por falta de prova de que meios menos pesados não bastam, a consulta a escrituras (Censec), que o credor pode fazer sozinho, e o ofício ao Incra. Ofícios à Susep e ao Ministério do Trabalho já estavam autorizados.",
+   "trecho": "AUSÊNCIA DE DEMONSTRAÇÃO CONCRETA DA INSUFICIÊNCIA OU DO ESGOTAMENTO DE MEDIDAS MENOS GRAVOSAS"
+  },
+  "TJSC-321797511866938199445211612000": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Mais de um ano após a última tentativa, o TJSC autorizou o Sniper e a teimosinha por 30 dias. Também mandou perguntar a uma empresa se o devedor trabalha lá. Suspender CNH e passaporte foi negado.",
+   "trecho": "TRANSCURSO DE MAIS DE UM ANO DESDE A ÚLTIMA TENTATIVA DE CONSTRIÇÃO"
+  },
+  "TJSC-321797630584369760182456835427": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cobrança corre desde 2014 e as buscas anteriores não acharam bens suficientes. O TJSC autorizou a consulta ao Serp-Jud, que reúne registros públicos, sem exigir o esgotamento de outros meios.",
+   "trecho": "A prolongada frustração na localização de patrimônio do executado justifica o deferimento da pesquisa por meio do SERP-JUD."
+  },
+  "STJ-959413": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Julgamento do Tema 1.325. A teimosinha é legítima. O tribunal local a negou por medo genérico de quebrar a empresa. O STJ cassou a decisão e mandou julgar de novo, olhando os fatos do caso.",
+   "trecho": "não se admitindo negativa baseada em argumentos genéricos ou abstratos"
+  },
+  "STJ-1513514": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A teimosinha é legítima, mas cada bloqueio conta em separado. Por isso ficaram protegidos dois benefícios da Previdência, atingidos em datas diferentes. O recurso do credor não foi aceito.",
+   "trecho": "Cada tentativa de bloqueio decorrente da repetição programada constitui evento constritivo autônomo"
+  },
+  "STJ-956639": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Em 22 de abril de 2026, antes do Tema 1.325, a Quarta Turma manteve a recusa de novas buscas: seria preciso mostrar fatos novos ou sinais de mudança no patrimônio do devedor.",
+   "trecho": "necessidade de fatos novos ou indícios concretos de alteração das condições financeiras do executado"
+  },
+  "STJ-1506668": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Foi mantida a recusa de repetir as buscas porque várias já tinham sido feitas e o credor não mostrou mudança na situação do devedor. O STJ não reexaminou as provas.",
+   "trecho": "novas pesquisas apenas seriam admitidas mediante demonstração da modificação econômica do executado"
+  },
+  "STJ-1507439": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor contestou os bloqueios sucessivos. O STJ manteve a teimosinha: é medida legítima, e só pode ser negada com motivo concreto (Tema 1.325).",
+   "trecho": "exigindo fundamentação concreta para eventual indeferimento (Tema Repetitivo nº 1.325/STJ)"
+  },
+  "STJ-1382610": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em dívida comum, cobrada com título extrajudicial, o STJ autorizou a teimosinha. Ela deve ser razoável no caso, mas não é ilegal nem abusiva por si só.",
+   "trecho": "A medida deve observar o princípio da razoabilidade e as particularidades do caso concreto, mas não se mostra, por si só, ilegal ou abusiva."
+  },
+  "STJ-1438500": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O tribunal local só aceitava pôr o nome do devedor na Serasa se o credor provasse que não conseguia sozinho. O STJ disse que a lei não traz essa condição e mandou reexaminar o pedido.",
+   "trecho": "não é lícito ao julgador criar condicionantes extralegais"
+  },
+  "STJ-1452482": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O STJ autorizou o uso do Serasajud, a ordem do juiz para pôr o nome na Serasa. O credor não precisa pedir antes por conta própria nem provar que não consegue.",
+   "trecho": "sem necessidade de prévio requerimento administrativo ou demonstração de impossibilidade de negativação direta pelo credor"
+  },
+  "STJ-1496691": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O nome na Serasa por ordem do juiz também tem limite: cinco anos, contados do dia seguinte ao vencimento da dívida. O STJ reformou a decisão que deixava o registro até o pagamento.",
+   "trecho": "independentemente da origem judicial da inscrição"
+  },
+  "STJ-1495519": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O TJSC tinha mantido a inscrição na Serasa, ordenada em 7/7/2025. O STJ reformou: a dívida já tinha passado do limite de cinco anos do vencimento, e a ordem do juiz não reinicia esse prazo.",
+   "trecho": "não pode ser utilizada para perpetuar restrições nem para renovar indefinidamente inscrições relativas a dívida vencida há mais de cinco anos"
+  },
+  "STJ-957556": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O STJ aceitou a CNIB em cobrança entre particulares. Mas ela vem por último: é preciso mostrar que os meios comuns se esgotaram, ouvir o devedor e fundamentar a decisão.",
+   "trecho": "exigem subsidiariedade, com demonstração de esgotamento dos meios executivos ordinários, respeito ao contraditório e decisão fundamentada"
+  },
+  "TJSC-321773333361747844308981631331": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O TJSC mandou incluir o devedor na Serasa a pedido do banco. O risco de demora na baixa não impede a medida: depois do pagamento, o registro sai em cinco dias úteis.",
+   "trecho": "O PRAZO DE CINCO DIAS ÚTEIS PARA RETIRADA APÓS PAGAMENTO, GARANTIA OU EXTINÇÃO"
+  },
+  "TJSC-321788540532113303382152448735": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os cheques venceram entre setembro de 2013 e julho de 2014. O TJSC negou a inscrição na Serasa: a sentença não reinicia o prazo de cinco anos. A dívida continua e a cobrança segue.",
+   "trecho": "A constituição do título executivo judicial não cria nova obrigação, não altera o vencimento do débito originário e não reinicia o prazo"
+  },
+  "TJSC-321793300001696306282082330476": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Já depois do Tema 1.325, o TJSC manteve a recusa: a busca anterior tinha menos de dois meses e nada achou. O credor precisava mostrar algum sinal de mudança na situação da devedora.",
+   "trecho": "CASO NO QUAL O SISTEMA SISBAJUD FOI EMPREGADO EM MENOS DE DOIS MESES DA REITERAÇÃO DO PEDIDO, SEM RESULTADO ÚTIL"
+  },
+  "TJSC-321795780410647340292592603148": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Nova busca foi negada porque a última tinha menos de um ano e nada indicava mudança no patrimônio do devedor. O credor pode pedir de novo com fato novo ou depois de mais tempo.",
+   "trecho": "a última tentativa de constrição ocorreu há menos de um ano e não foram apresentados elementos concretos"
+  },
+  "TJSC-321796936882087078258806622683": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Mais de cinco meses após a última busca, que tinha rendido pagamento parcial, o TJSC autorizou a teimosinha por 30 dias. O pedido de um ano seguido de bloqueio foi negado.",
+   "trecho": "MANUTENÇÃO DA ORDEM DE BLOQUEIO DURANTE DOZE MESES ININTERRUPTOS QUE NÃO SE REVELA NECESSÁRIA"
+  }
+ },
+ "resumo": {
+  "frase": "Pode: o STJ fixou em maio de 2026 que a \"teimosinha\", o bloqueio de conta repetido automaticamente, é legítima e só pode ser negada com motivo concreto (Tema 1.325). A busca de bens nos sistemas da Justiça também não exige esgotar outros meios, mas o juiz pode recusar pedido inútil ou repetido cedo demais.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "A teimosinha é permitida",
+    "texto": "No Tema 1.325, o STJ cassou uma decisão que negou a repetição automática por medo genérico de quebrar a empresa. Cabe ao devedor mostrar o que impede o bloqueio ou indicar outro meio menos pesado que funcione igual [STJ-959413]. O tema trata de execução fiscal, a cobrança feita pelo governo, mas a Quarta Turma aceitou a medida também em dívida comum [STJ-1382610], e a Terceira Turma aplicou o tema ao manter bloqueios repetidos [STJ-1507439]. No TJSC, foi autorizada por 30 dias, e não por um ano seguido [TJSC-321796936882087078258806622683]."
+   },
+   {
+    "titulo": "Quanto tempo esperar para repetir",
+    "texto": "A lei não fixa intervalo mínimo, e o TJSC manteve nova busca dois meses depois da primeira [TJSC-321797611402005678392852825243]. Mas outras câmaras negaram o pedido quando a última busca tinha menos de dois meses [TJSC-321793300001696306282082330476] ou menos de um ano [TJSC-321795780410647340292592603148], sem sinal de mudança no patrimônio. O STJ manteve uma recusa assim, sem reexaminar as provas [STJ-1477760]. Em abril de 2026, antes do Tema 1.325, a Quarta Turma disse que repetir as buscas exige fatos novos ou sinais de mudança no patrimônio [STJ-956639]."
+   },
+   {
+    "titulo": "Sniper, Infojud, Renajud e outras buscas",
+    "texto": "O credor não precisa esgotar outras tentativas para pedir busca de dinheiro, veículos e declaração de renda, e isso não é quebra indevida de sigilo [STJ-940644]. No Sniper, que cruza dados de patrimônio, o STJ dispensou a prova antecipada de que a busca dará certo [STJ-951327] ou de como está a situação financeira do devedor [STJ-1516860]. Mas uma recusa foi mantida porque, com as pesquisas já feitas, ele seria inútil, e o STJ não reexaminou as provas [STJ-1504942]. O TJSC também negou uma consulta a escrituras que o credor podia fazer sozinho [TJSC-321797544439029631872076399276]."
+   },
+   {
+    "titulo": "Nome na Serasa por ordem do juiz",
+    "texto": "O juiz pode mandar incluir o devedor na Serasa sem exigir que o credor tente antes por conta própria [STJ-1452482]. Vale também na execução fiscal [TJSC-321787927983364958688175873560]. Há limite de cinco anos contados do vencimento da dívida, e o STJ reformou decisão do TJSC que passou dele [STJ-1495519]. Em 2024, a 3ª Câmara Comercial do TJSC não aplicava esse limite [TJSC-321716483239828744547268777639]. Em setembro de 2026, a 2ª Câmara Civil aplicou [TJSC-321788540532113303382152448735]."
+   },
+   {
+    "titulo": "Bens indisponíveis pela CNIB",
+    "texto": "A CNIB é a central que avisa os cartórios para travar imóveis do devedor. O STJ aceita o uso, mas só depois de esgotados os meios comuns e com o devedor ouvido [STJ-957556], e em dezembro de 2026 reafirmou no Tema 1.512 que a medida é subsidiária, ou seja, vem depois das outras. O TJSC negou quando ainda havia buscas a fazer [TJSC-321789074352365948578051869884] [TJSC-321793021587959211703161662392]. Já a 4ª Câmara Comercial, em setembro de 2026, disse que não é preciso esgotar tudo antes [TJSC-321788279408667406485378602267]."
+   },
+   {
+    "titulo": "O que o devedor pode alegar",
+    "texto": "O bloqueio pode ser trocado se for pesado demais no caso: uma empresa com folha de pagamento grande conseguiu a penhora de veículos no lugar do dinheiro [STJ-000837980]. Na teimosinha, cada bloqueio é visto em separado, e benefícios da Previdência atingidos em datas diferentes ficaram protegidos [STJ-1513514]. A proteção é discutida depois do bloqueio: em um caso do TJSC, os valores protegidos foram liberados [TJSC-321797611402005678392852825243]."
+   }
+  ],
+  "favor": [
+   "STJ-1382610",
+   "STJ-951327",
+   "STJ-940644",
+   "TJSC-321797611402005678392852825243",
+   "TJSC-321796936882087078258806622683",
+   "TJSC-321797630584369760182456835427"
+  ],
+  "contra": [
+   "STJ-1477760",
+   "STJ-1495519",
+   "STJ-1504942",
+   "TJSC-321793300001696306282082330476",
+   "TJSC-321795780410647340292592603148",
+   "TJSC-321793021587959211703161662392"
+  ],
+  "tribunais": {
+   "STJ": "Aceita a teimosinha e só admite recusa com motivo concreto [STJ-959413]. Dispensa esgotar outros meios para buscar bens nos sistemas da Justiça [STJ-940644]. Limita o nome na Serasa a cinco anos do vencimento, mesmo com ordem do juiz [STJ-1495519] [STJ-1496691]. Para a CNIB, exige esgotar antes os meios comuns [STJ-957556].",
+   "TJSC": "Também autoriza a teimosinha [TJSC-321796936882087078258806622683] e as buscas sem esgotar outros meios [TJSC-321797630584369760182456835427]. Na Serasa, decisão de setembro de 2026 aplicou o limite de cinco anos [TJSC-321788540532113303382152448735]. Na CNIB, em setembro de 2026, uma câmara dispensou o esgotamento dos outros meios [TJSC-321788279408667406485378602267], e outra o exigiu [TJSC-321793021587959211703161662392].",
+   "relacao": "parte",
+   "comparacao": "Concordam na teimosinha e na busca de bens sem esgotar outros meios. A diferença está na CNIB: em setembro de 2026, uma câmara do TJSC dispensou o esgotamento dos meios comuns, que o STJ exige. Outras câmaras do TJSC seguem o STJ, que reafirmou a regra em dezembro de 2026, no Tema 1.512."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "STJ": {
+    "total": 77,
+    "placar": {
+     "aceitou": 33,
+     "negou": 11,
+     "outro": 6,
+     "nao_conheceu": 15,
+     "em_parte": 12
+    }
+   },
+   "TJSC": {
+    "total": 1075,
+    "placar": {
+     "aceitou": 615,
+     "em_parte": 132,
+     "negou": 293,
+     "outro": 15,
+     "nao_conheceu": 7,
+     "nao_identificado": 13
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 38,
+    "placar": {
+     "negou": 30,
+     "aceitou": 5,
+     "em_parte": 3
+    }
+   },
+   "TJSC": {
+    "total": 95,
+    "placar": {
+     "outro": 3,
+     "aceitou": 10,
+     "negou": 80,
+     "em_parte": 2
+    }
+   }
+  },
+  "precedentes": {
+   "Súmula 323": "vigente",
+   "Súmula 417": "vigente",
+   "Súmula 560": "vigente",
+   "Tema 219": "com tese (2010-09-15)",
+   "Tema 425": "com tese (2010-11-24)",
+   "Tema 590": "com tese (2013-05-22)",
+   "Tema 714": "com tese (2014-11-26)",
+   "Tema 1012": "com tese (2022-06-08)",
+   "Tema 1026": "com tese (2021-02-24)",
+   "Tema 1137": "com tese (2025-12-04)",
+   "Tema 1325": "com tese (2026-05-07)",
+   "Tema 1512": "com tese (2026-12-16)"
+  }
+ }
+}

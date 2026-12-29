@@ -1,0 +1,502 @@
+{
+ "feito": "2026-12-29",
+ "notas": {
+  "TJSC-321710510294854632800011873664": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em ação de cobrança defendendo a comissão de permanência cumulada, mas perdeu. O tribunal manteve a limitação à soma dos encargos do contrato e da lei: juros remuneratórios à média de mercado (até o percentual contratado), juros de mora de até 12% ao ano e multa de até 2%.",
+   "trecho": "COMISSÃO DE PERMANÊNCIA QUE DEVE SER LIMITADA À SOMA DOS ENCARGOS REMUNERATÓRIOS E MORATÓRIOS."
+  },
+  "STJ-1483332": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A Segunda Seção do STJ negou agravo interno em reclamação, sem que a ementa diga quem recorreu. Ficou mantida a decisão que admitiu a comissão de permanência apenas isoladamente, sem cumulação com correção, juros ou multa e limitada à taxa do contrato e à média de mercado (Súmula 7).",
+   "trecho": "admitindo apenas a comissão de permanência isoladamente, vedando cumulações indevidas e limitando-a à taxa contratual e à taxa média de mercado."
+  },
+  "TJSC-321747759793116975096757636766": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu em ação monitória e ganhou. O tribunal reformou a sentença para validar a comissão de permanência porque ela estava sendo cobrada de forma isolada, sem cumulação com outros encargos, em conformidade com a Súmula 472 do STJ.",
+   "trecho": "COMISSÃO DE PERMANÊNCIA COBRADA DE FORMA ISOLADA. CONFORMIDADE COM A SÚMULA 472 DO STJ. REGULARIDADE RECONHECIDA."
+  },
+  "STJ-954547": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em ação civil pública, mas perdeu no STJ. O tribunal manteve a proibição de cumular comissão de permanência com juros e multa de mora (Súmulas 30, 294, 296, 472 e 83 do STJ) e a devolução simples do que foi pago a mais, sem exigir prova de erro.",
+   "trecho": "Vedada a cobrança cumulativa da comissão de permanência com juros e multa moratórios, entendimento pacificado pelo STJ em sede de recurso repetitivo e consolidado nas Súmulas 30, 294, 296 e 472."
+  },
+  "TJSC-321769539694865482780711724109": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Banco e cliente recorreram em ação monitória, e ambos perderam. O tribunal manteve o afastamento da comissão de permanência cumulada com juros, multa e correção, com devolução do pago a mais, mas manteve a mora da devedora por não ter havido cobrança efetiva do encargo.",
+   "trecho": "COMISSÃO DE PERMANÊNCIA. IMPOSSIBILIDADE DE CUMULAÇÃO COM OUTROS ENCARGOS, TAIS COMO JUROS, MULTA E/OU CORREÇÃO MONETÁRIA."
+  },
+  "STJ-941814": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu pedindo a manutenção da comissão de permanência no lugar dos demais encargos, mas o STJ não conheceu do recurso. Ficou mantido o afastamento: o tribunal estadual não indicou que a comissão respeitava o limite da soma dos encargos do contrato (Súmulas 7 e 83).",
+   "trecho": "a comissão de permanência é válida desde que não cumulada com correção monetária, juros remuneratórios, juros moratórios e multa contratual, e que seu valor não ultrapasse a soma dos encargos previstos no contrato."
+  },
+  "TJSC-321770462596908446026465550021": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor recorreu no cumprimento de sentença tentando cumular juros de mora, multa e correção com a comissão de permanência, mas perdeu. O tribunal manteve o cálculo pericial só com a comissão isolada, por respeito à coisa julgada e às Súmulas 30, 294, 296 e 472 do STJ.",
+   "trecho": "TÍTULO EXECUTIVO JUDICIAL QUE EXPRESSAMENTE AFASTOU A POSSIBILIDADE DE CUMULAÇÃO DOS REFERIDOS ENCARGOS COM A COMISSÃO DE PERMANÊNCIA."
+  },
+  "STJ-957030": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu na revisional alegando comissão de permanência disfarçada, mas perdeu no STJ. O contrato previa só juros de mora e multa para o atraso, sem cláusula de comissão de permanência, não havendo cumulação proibida; rever o contrato esbarra nas Súmulas 5 e 7.",
+   "trecho": "A comissão de permanência não foi pactuada no contrato; há apenas previsão de juros de mora e multa no inadimplemento. Sem cláusula específica de comissão, não há cumulação vedada"
+  },
+  "TJSC-321695931791045763351377480401": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente recorreu em revisional de empréstimo consignado do INSS, mas perdeu. O tribunal manteve a improcedência por não haver no contrato previsão de comissão de permanência cumulada com outros encargos de mora, citando a Súmula 472 do STJ.",
+   "trecho": "INEXISTÊNCIA DE PREVISÃO CONTRATUAL PARA APLICAÇÃO DE COMISSÃO DE PERMANÊNCIA CUMULADA COM OUTROS ENCARGOS MORATÓRIOS. INTELIGÊNCIA DA SÚMULA 472 DO STJ."
+  },
+  "STJ-000827927": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu em ação contra o banco, mas perdeu no STJ. O tribunal reafirmou que a comissão de permanência é válida no atraso, à taxa média do Banco Central limitada à taxa do contrato, desde que não cumulada com correção (Súmula 30), juros remuneratórios (Súmula 296), juros de mora ou multa.",
+   "trecho": "admitida, no período de inadimplemento contratual, a comissão de permanência, à taxa média do mercado apurada pelo Banco Central do Brasil e limitada à taxa do contrato"
+  },
+  "TJSC-321710510294854632800011966425": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em ação de cobrança defendendo a comissão de permanência cumulada, mas perdeu. O tribunal manteve a limitação à soma dos encargos: juros à média de mercado (até o percentual contratado), juros de mora de até 12% ao ano e multa de até 2%.",
+   "trecho": "CONTRATO QUE CUMULA COMISSÃO DE PERMANÊNCIA E ENCARGOS REMUNERATÓRIOS E LEGAIS. DEFESA DA LEGALIDADE DA COMISSÃO DE PERMANÊNCIA"
+  },
+  "STJ-000853877": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ negou agravo interno em ação revisional aplicando as Súmulas 5 e 7 do STJ quanto à comissão de permanência, à memória de cálculo e à mora. A ementa não informa quem recorreu nem o que o tribunal estadual decidiu sobre a cobrança.",
+   "trecho": "No tocante à comissão de permanência, juntada de memória de cálculo discriminada e efetiva comprovação da mora, o julgado amparou-se nas cláusulas contratuais"
+  },
+  "TJSC-321771519547539899048378145635": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Cliente e banco recorreram em revisional de conta-corrente e cheque especial, e só o cliente ganhou em parte. Como o banco não juntou o contrato aos autos, o tribunal afastou a comissão de permanência por falta de prova de pactuação (Súmulas 30, 294 e 472 do STJ).",
+   "trecho": "SUA COBRANÇA É VEDADA SEM PREVISÃO CONTRATUAL E NÃO PODE SER CUMULADA COM CORREÇÃO MONETÁRIA, JUROS REMUNERATÓRIOS, JUROS DE MORA E MULTA"
+  },
+  "STJ-1449341": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor recorreu em ação monitória, mas perdeu no STJ. O tribunal manteve a legalidade da comissão de permanência cobrada no atraso dentro dos limites jurisprudenciais: taxa média limitada à do contrato e sem cumulação com correção (Súmula 30), juros (Súmula 296) ou multa.",
+   "trecho": "COMISSÃO DE PERMANÊNCIA. COBRANÇA. LEGALIDADE. OBSERVÃNCIA DOS LIMITES JURISPRUDENCIAIS. ACÓRDÃO EM CONSONÂNCIA COM A JURISPRUDÊNCIA DESTA CORTE DE JUSTIÇA."
+  },
+  "TJSC-321675192965778826726783905999": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em revisional, mas perdeu. O tribunal manteve a sentença que proibiu cumular a comissão de permanência com os demais encargos da mora, aplicando a Súmula 472 do STJ, e manteve correção pelo INPC com juros de 1% ao mês.",
+   "trecho": "COMISSÃO DE PERMANÊNCIA. IMPOSSIBILIDADE DE CUMULAÇÃO COM DEMAIS ENCARGOS DA MORA. SÚMULA 472 DO STJ."
+  },
+  "STJ-957576": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu pedindo revisão mais ampla e devolução em dobro, mas perdeu no STJ. Ficou mantido que a comissão de permanência segue os limites das Súmulas 30, 294, 296 e 472 e, sem o contrato nos autos, a mora se limita aos juros médios e moratórios legais (Súmulas 5 e 7).",
+   "trecho": "A comissão de permanência observa limites jurisprudenciais quanto à vedação de cumulação e à sua quantificação, e, inexistindo o contrato, restringe-se a cobrança, no período de mora"
+  },
+  "TJSC-321675803929195258520788847254": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em revisional de empréstimo consignado, mas perdeu. O tribunal manteve o afastamento da cobrança cumulada da comissão de permanência com juros de mora e multa (Súmula 472 do STJ), com restituição simples do valor pago a mais sem exigir prova de erro.",
+   "trecho": "AFASTAMENTO DA EXIGÊNCIA CUMULADA DA COMISSÃO DE PERMANÊNCIA COM OUTROS ENCARGOS DE MORA, OPERADO EM SENTENÇA, QUE SE CONSERVA."
+  },
+  "STJ-929974": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu contra acórdão paulista que mandava devolver valores de comissão de permanência e ganhou no STJ. O tribunal restabeleceu a sentença porque o contrato não previa cumulação da comissão com outros encargos de mora, respeitando a Súmula 472 do STJ.",
+   "trecho": "A comissão de permanência é válida desde que não cumulada com outros encargos moratórios, conforme a Súmula n. 472 do STJ."
+  },
+  "TJSC-321733938759310431597926589303": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em embargos à execução e perdeu. O tribunal manteve a proibição de somar comissão de permanência com correção monetária. Seria cobrar duas vezes, porque a comissão já inclui juros remuneratórios, correção e juros de mora.",
+   "trecho": "CUMULAÇÃO DA COMISSÃO DE PERMANÊNCIA COM A CORREÇÃO MONETÁRIA. IMPOSSIBILIDADE. NATUREZA TRÍPLICE DO ENCARGO, QUE ENGLOBA JUROS REMUNERATÓRIOS, CORREÇÃO MONETÁRIA E JUROS DE MORA."
+  },
+  "STJ-931843": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A empresa devedora recorreu em embargos à execução de cédula de crédito industrial, mas o STJ não conheceu do recurso. Além de afastar o CDC por ser crédito de insumo, o tribunal manteve que a comissão de permanência vale se não for cumulada com outros encargos (Súmulas 30, 294, 296 e 472).",
+   "trecho": "A comissão de permanência é válida desde que não cumulada com outros encargos de inadimplência, em conformidade com as Súmulas 30, 294, 296 e 472 do STJ."
+  },
+  "TJSC-321756745823684711188254179831": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em revisional de empréstimo consignado e ganhou apenas na base de cálculo dos honorários. O tribunal manteve a sentença que proibiu cumular a comissão de permanência com juros de mora e multa contratual, conforme a Súmula 472 do STJ.",
+   "trecho": "IMPOSSIBILIDADE DE CUMULAÇÃO DA COMISSÃO DE PERMANÊNCIA COM DEMAIS ENCARGOS DA MORA (JUROS MORATÓRIOS E MULTA CONTRATUAL). SÚMULA 472 DO STJ."
+  },
+  "TJSC-321692913022041883984802923003": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em revisional e ganhou em parte quanto aos juros e cadastro de inadimplentes. Como o contrato previa comissão de permanência cumulada com outros encargos de mora, o tribunal aplicou a Súmula 472 do STJ para permitir só a comissão no atraso, sem cumulação.",
+   "trecho": "EXISTÊNCIA DE PREVISÃO CONTRATUAL PARA APLICAÇÃO DE COMISSÃO DE PERMANÊNCIA CUMULADA COM OUTROS ENCARGOS MORATÓRIOS. SÚMULA 472 DO STJ. POSSIBILIDADE DE COBRANÇA SOMENTE DA COMISSÃO DE PERMANÊNCIA"
+  },
+  "TJSC-321692912429532579834903829921": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu em revisional e ganhou. O tribunal autorizou a cobrança da comissão de permanência pactuada, desde que respeitados os limites da Súmula 472 do STJ: soma dos juros à taxa média (até a contratada), juros de mora de até 12% ao ano e multa de até 2%.",
+   "trecho": "Desde que pactuada no contrato, a comissão de permanência pode ser cobrada, devendo, pois, respeitar os seguintes requisitos: limitação à soma dos encargos remuneratórios e moratórios"
+  },
+  "TJSC-321675193690425975776800113204": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em revisional e conseguiu apenas readequar a sentença no capítulo da comissão de permanência. O tribunal afirmou que a cláusula não é potestativa, mas proibiu cumular a comissão com outros encargos compensatórios ou moratórios, conforme as Súmulas 30, 294 e 472 do STJ.",
+   "trecho": "CLÁUSULA NÃO POTESTATIVA. IMPOSSIBILIDADE, CONTUDO, DE COBRANÇA CUMULADA COM OUTROS ENCARGOS DE NATUREZA COMPENSATÓRIA E MORATÓRIA. EXEGESE DAS SÚMULAS 30, 294 E 472"
+  },
+  "TJSC-321681149193076823501281640683": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em revisional de leasing e conseguiu reduzir o dano moral. Quanto à comissão de permanência, prevista no contrato junto com multa contratual, o tribunal aplicou a Súmula 472 do STJ para afastar a cumulação e permitir apenas a comissão no atraso.",
+   "trecho": "EXISTÊNCIA DE PREVISÃO CONTRATUAL PARA APLICAÇÃO DE COMISSÃO DE PERMANÊNCIA CUMULADA COM MULTA CONTRATUAL. SÚMULA 472 DO STJ."
+  },
+  "TJSC-321786061469749684072133614174": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cliente recorreu em revisional contra cooperativa de crédito e ganhou quanto à comissão de permanência. O tribunal afastou o encargo porque o contrato o previa cumulado com correção monetária e juros, o que é proibido pelas Súmulas 30 e 294 do STJ.",
+   "trecho": "A COMISSÃO DE PERMANÊNCIA, PREVISTA CONTRATUALMENTE DE FORMA CUMULADA COM CORREÇÃO MONETÁRIA E JUROS, DEVE SER AFASTADA, EM RAZÃO DA VEDAÇÃO CONSOLIDADA PELO STJ"
+  },
+  "TJSC-321797541630673598349076374510": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O banco opôs embargos de declaração sobre vários pontos, incluindo comissão de permanência, mas perdeu. O tribunal rejeitou o recurso por não haver omissão, contradição ou obscuridade no acórdão anterior, sem informar qual foi a decisão de mérito sobre o encargo.",
+   "trecho": "A matéria relativa ao CDC, aos juros remuneratórios, à comissão de permanência, ao seguro prestamista e à descaracterização da mora foi expressamente apreciada no julgado embargado"
+  },
+  "TJSC-321797525247829460231921570225": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A defesa do devedor citado por edital recorreu em ação monitória. O tribunal dispensou a memória de cálculo, mas julgou improcedentes os pedidos de revisão: não cabe revisão de ofício (Súmula 381 do STJ) e não houve prova de cobrança irregular de comissão de permanência.",
+   "trecho": "A impugnação deve permitir a identificação da irregularidade alegada, sendo vedado o reconhecimento de abusividade de ofício, conforme a Súmula 381 do STJ."
+  },
+  "TJSC-321797434973249626497021601606": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Os devedores recorreram em embargos à execução e conseguiram cassar a sentença para fazer perícia rural. Quanto à suposta cobrança de comissão de permanência, o tribunal não conheceu do pedido por ser inovação recursal, já que não havia sido alegado em primeiro grau.",
+   "trecho": "NÃO CONHECIMENTO DAS ALEGAÇÕES ESPECÍFICAS SOBRE OS LANÇAMENTOS DENOMINADOS \"TRANSF. CREDITO RES. 5.162\" E \"TRANSF. DEBITO RES. 5.162\" E SOBRE A SUPOSTA COBRANÇA DE COMISSÃO DE PERMANÊNCIA."
+  },
+  "TJSC-321797628566268594620285957778": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os devedores recorreram em ação de cobrança de limite rotativo empresarial, mas perderam. O tribunal manteve a cobrança e afastou a Súmula 472 do STJ porque a planilha discriminava correção, juros e multa, sem comissão de permanência cobrada ou disfarçada.",
+   "trecho": "COMISSÃO DE PERMANÊNCIA - COBRANÇA NÃO VERIFICADA - PLANILHA QUE DISCRIMINA CORREÇÃO MONETÁRIA, JUROS REMUNERATÓRIOS, JUROS MORATÓRIOS E MULTA CONTRATUAL"
+  },
+  "STJ-953769": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu no STJ. Ficou mantida a decisão que limitou os juros de mora a 1% ao mês e proibiu a soma de encargos no atraso que, na prática, equivalia à comissão de permanência (Súmula 472). O STJ não reexaminou contrato e provas.",
+   "trecho": "VEDAÇÃO À CUMULAÇÃO QUE, NA PRÁTICA, EQUIVALE À COMISSÃO DE PERMANÊNCIA (SÚMULA 472/STJ)"
+  },
+  "STJ-000860436": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discussão sobre os cálculos de uma execução de empréstimo. O STJ não reinterpretou o contrato (Súmula 5) e só lembrou que, se houver comissão de permanência prevista, ela não pode ser somada a correção monetária nem a juros remuneratórios (Súmulas 30 e 296).",
+   "trecho": "a jurisprudência desta corte não admite sua cumulação com correção monetária nem juros remuneratórios"
+  },
+  "STJ-000890299": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor recorreu em ação monitória e perdeu. O tribunal estadual não viu soma da comissão de permanência com outros encargos, e o STJ não reexaminou contrato e provas. Lembrou que a soma é proibida para evitar punição em dobro (Súmulas 294 e 472).",
+   "trecho": "Tal prática visa a evitar a ocorrência de dupla penalização, porque a comissão de permanência possui a mesma natureza desses encargos"
+  },
+  "STJ-000853561": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em ação de revisão de contrato e perdeu. O STJ reafirmou que a comissão de permanência só é legal no atraso se não for somada a correção monetária, juros remuneratórios, juros de mora e multa (Súmulas 30, 294 e 472).",
+   "trecho": "é legal a cobrança da comissão de permanência na fase de inadimplência, desde que não cumulada com correção monetária, juros remuneratórios, multa contratual e juros moratórios"
+  },
+  "STJ-949032": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu em busca e apreensão e ganhou no STJ. O contrato não previa comissão de permanência; cobrar no atraso juros remuneratórios combinados, juros de mora de 1% e multa de 2% é válido e não é comissão disfarçada.",
+   "trecho": "É válida a previsão de cobrança de juros remuneratórios pactuados, juros moratórios de 1% e multa de 2%, no período de inadimplemento."
+  },
+  "STJ-000854777": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Embargos à execução de contrato que somava comissão de permanência e outros encargos do atraso. O STJ manteve a solução de preservar a comissão, limitada à soma dos juros do contrato, juros de mora de 1% ao mês e multa de 2%, e cortar as demais cobranças.",
+   "trecho": "aquela deve ser preservada, desde que circunscrita à soma da taxa de juros remuneratórios contratada, dos juros de mora de 1% ao mês e da multa contratual de 2%"
+  },
+  "STJ-000865507": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor recorreu em embargos à monitória e perdeu. O STJ manteve a possibilidade de cobrar a comissão de permanência, desde que sem soma com correção monetária, juros e multa (Súmulas 294 e 472), e não reexaminou contrato e provas.",
+   "trecho": "a comissão de permanência pode ser autorizada, de acordo com a Súmula n. 294 do STJ, desde que sem cumulação com correção monetária, com juros remuneratórios e moratórios e multa"
+  },
+  "STJ-954910": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Embargos de declaração em ação monitória, acolhidos só para corrigir falhas formais, sem mudar o resultado. O STJ reafirmou que a cláusula de comissão de permanência é válida se não for somada a outros encargos do contrato (Súmulas 294 e 472).",
+   "trecho": "A cláusula de comissão de permanência é válida, desde que não cumulada com outros encargos contratuais"
+  },
+  "STJ-960251": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O devedor de cédula de crédito rural recorreu e ganhou no STJ: a comissão de permanência não pode ser exigida em cédulas de crédito rural, industrial ou comercial. No atraso, cabem juros limitados a 12% ao ano, mais 1% de mora, multa de 10% e correção.",
+   "trecho": "sendo inexigível a cobrança de comissão de permanência"
+  },
+  "STJ-1527940": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O cliente recorreu em revisão de financiamento e perdeu. A comissão de permanência tinha sido validada no tribunal de origem, mas o STJ só tratou de seguro, tarifa de avaliação e devolução em dobro, negada por não haver conduta contrária à boa-fé (Tema 929).",
+   "trecho": "a repetição do indébito em dobro exige demonstração de conduta incompatível com a boa-fé objetiva, o que não se verifica na espécie"
+  },
+  "STJ-1473741": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor de cédula de crédito rural recorreu e o STJ não conheceu do recurso. A comissão de permanência não é admitida nesse tipo de cédula, mas ali não havia previsão nem cobrança dela, só juros de mora e multa; mudar isso exigiria rever contrato e provas.",
+   "trecho": "A comissão de permanência não é admitida nas cédulas de crédito rural, conforme interpretação do Decreto-lei nº 167/1967"
+  },
+  "STJ-939679": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor de cédula rural recorreu e o STJ não conheceu do recurso. A comissão de permanência não pode ser cobrada em cédulas de crédito rural, comercial e industrial, mas a planilha do banco trazia só juros de mora e multa.",
+   "trecho": "a comissão de permanência não pode ser cobrada em contratos de cédulas de crédito rural, comercial e industrial"
+  },
+  "STJ-1505297": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor de cédula de crédito rural recorreu e perdeu. As instâncias anteriores não viram cobrança somada de comissão de permanência com outros encargos do atraso, de acordo com o Tema 52; o STJ não reexaminou contrato e provas.",
+   "trecho": "Mantida a conclusão de inexistência de cobrança cumulativa de comissão de permanência com outros encargos moratórios"
+  },
+  "STJ-1522968": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu pedindo a comissão de permanência sozinha ou a soma dos encargos do atraso, e perdeu. O STJ manteve a decisão do tribunal paulista que afastou a comissão porque ela era somada a correção monetária, juros e multa (Súmula 472).",
+   "trecho": "ao afastar a comissão de permanência cumulada com correção monetária, juros e multa, alinhou-se à jurisprudência consolidada desta Corte"
+  },
+  "STJ-000891494": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Busca e apreensão de bem dado em garantia. O STJ reafirmou que não se pode somar a comissão de permanência a outros encargos, mas que abuso em encargo cobrado só no período de atraso não tira o devedor da mora (situação de atraso e seus efeitos).",
+   "trecho": "Não descaracteriza a mora quando o reconhecimento de abusividade incidir sobre os encargos inerentes ao período de inadimplência contratual."
+  },
+  "TJSC-321772567821172503347213019487": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu em revisão de financiamento de veículo e perdeu. O contrato não previa comissão de permanência; no atraso, podem ser cobrados juntos juros remuneratórios, juros de mora e multa.",
+   "trecho": "ausente contratação e cobrança desta, impõe-se a manutenção dos encargos previstos"
+  },
+  "TJSC-321675882462873153479045803916": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente recorreu em revisão de contrato e perdeu. O pedido de afastar a comissão de permanência foi negado porque ela não estava no contrato nem era somada a outros encargos.",
+   "trecho": "AUSÊNCIA DE PACTUAÇÃO DA REFERIDA COMISSÃO, TÃO POUCO SUA CUMULAÇÃO COM OS DEMAIS ENCARGOS CONTRATUAIS."
+  },
+  "TJSC-321756720201621369855804801294": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Cliente e banco recorreram em revisão de cédulas de crédito. O banco perdeu no pedido de cobrar comissão de permanência junto com juros e multa de mora: ela só é aceita se contratada e sem soma com outros encargos.",
+   "trecho": "É admitida a incidência de comissão de permanência desde que pactuada e não cumulada com juros remuneratórios, juros moratórios, correção monetária e/ou multa contratual."
+  },
+  "TJSC-321756734810454493017086071766": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu em revisão de contrato e perdeu. O contrato previa no atraso só correção monetária, juros de mora e multa, sem comissão de permanência, e por isso não havia encargo a afastar.",
+   "trecho": "CONTRATO QUE APENAS FIXOU A INCIDÊNCIA DE CORREÇÃO MONETÁRIA, JUROS DE MORA E MULTA SOBRE O DÉBITO EM CASO DE MORA."
+  },
+  "TJSC-321783450639079568918414337394": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. Como o contrato somava comissão de permanência com juros de mora, multa e correção, a 4ª Câmara de Direito Comercial retirou a comissão e manteve os encargos comuns, negando o pedido do banco de ficar só com a comissão.",
+   "trecho": "impõe-se o afastamento da comissão, mantendo-se os encargos convencionais pactuados"
+  },
+  "TJSC-321722350331687704172616217037": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Recurso contra a aprovação de cálculos do perito. O tribunal manteve a conta: naquela sentença, os encargos do atraso eram compostos de juros remuneratórios, juros de mora e multa, e isso foi aceito desde que não houvesse cobrança repetida.",
+   "trecho": "POSSIBILIDADE, DESDE QUE NÃO OCORRA BIS IN IDEM. ENCARGOS DA INADIMPLÊNCIA COMPOSTOS POR JUROS REMUNERATÓRIOS, JUROS MORATÓRIOS E MULTA."
+  },
+  "TJSC-321797518428202550495150448745": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em ação monitória e perdeu. A comissão de permanência era válida, mas não podia ser calculada pelo FACP, fator de taxas variáveis sem origem demonstrada. A conta deve ser refeita pela média do Banco Central, limitada à taxa do contrato.",
+   "trecho": "A utilização do Fator Acumulado de Comissão de Permanência (FACP) não é admitida, por se tratar de encargo com taxas variáveis"
+  },
+  "TJSC-321756644132728037707690937076": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O banco apresentou embargos de declaração dizendo haver contradição sobre a soma da comissão de permanência com juros de mora e multa. O tribunal rejeitou, porque o assunto já tinha sido analisado com clareza; a ementa não repete o que foi decidido.",
+   "trecho": "MATÉRIA ANALISADA DE FORMA SUFICIENTEMENTE CLARA NO ACÓRDÃO."
+  },
+  "TJSC-321759871374391655915984767343": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O devedor apresentou embargos de declaração, rejeitados. Continuou valendo a decisão que afastou o cálculo pelo FACP e manteve a comissão de permanência limitada à soma dos juros e encargos do contrato, sem outros encargos.",
+   "trecho": "MANTENDO, CONTUDO, A INCIDÊNCIA DA COMISSÃO DE PERMANÊNCIA, DESDE QUE LIMITADA A SOMA DOS JUROS REMUNERATÓRIOS E ENCARGOS MORATÓRIOS ESTIPULADOS NO CONTRATO"
+  },
+  "TJSC-321788486822066453816455807075": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O devedor recorreu em embargos à execução e ganhou em parte. A comissão de permanência ficou possível porque havia cláusula expressa, mas sem soma com outros encargos e limitada a juros pela média, correção, mora de 12% ao ano e multa de 2%.",
+   "trecho": "IMPOSSIBILIDADE DE CUMULAÇÃO COM OS DEMAIS ENCARGOS DE MORA. BIS IN IDEM."
+  },
+  "TJSC-321671218136991847100191247947": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu em embargos à execução e ganhou em parte. O tribunal reformou a sentença para manter a comissão de permanência, cobrada sozinha e limitada à soma dos encargos do contrato (Súmula 472). A devolução do que foi cobrado a mais continuou.",
+   "trecho": "MANTIDA A COBRANÇA DA COMISSÃO DE PERMANÊNCIA, ISOLADAMENTE, CUJO VALOR NÃO PODE ULTRAPASSAR A SOMA DOS ENCARGOS REMUNERATÓRIOS E MORATÓRIOS PREVISTOS NO CONTRATO."
+  },
+  "TJSC-321698781312807929700251816588": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente recorreu em revisão de contrato e não teve razão nesse ponto. No atraso, o contrato previa juros remuneratórios pela taxa indicada, juros de mora de 12% ao ano e multa de 2%, e o tribunal não viu ilegalidade.",
+   "trecho": "INCIDÊNCIA, NO PERÍODO DA ANORMALIDADE CONTRATUAL, DE JUROS REMUNERATÓRIOS DE INADIMPLÊNCIA COM BASE NA TAXA INDICADA, JUROS DE MORA DE 12% AO ANO E MULTA DE 2%."
+  },
+  "TJSC-321748976969798933143612008047": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu e ganhou. O contrato trazia a comissão de permanência com outro nome, \"taxa de remuneração\", somada a outros encargos, e o tribunal proibiu a soma com multa, juros de mora e juros remuneratórios (Súmula 472).",
+   "trecho": "HOUVE A CONTRATAÇÃO ATRAVÉS DA NOMENCLATURA \"TAXA DE REMUNERAÇÃO\", DE MODO CUMULADO COM OUTROS ENCARGOS."
+  },
+  "TJSC-321680725560198998156900138299": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cliente recorreu em revisão de empréstimo consignado e ganhou. O tribunal limitou a comissão de permanência à soma de juros pela média de mercado (até a taxa do contrato), juros de mora de até 12% ao ano e multa de até 2%.",
+   "trecho": "Desde que pactuada no contrato, a comissão de permanência pode ser cobrada, devendo, pois, respeitar os seguintes requisitos"
+  },
+  "TJSC-321797457141956629220488571872": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os devedores recorreram em ação monitória e perderam. Não provaram que a comissão de permanência foi somada a juros remuneratórios ou de mora; os encargos valiam em momentos diferentes. Rever o encargo exige demonstração concreta.",
+   "trecho": "A revisão da capitalização dos juros e da comissão de permanência exige demonstração concreta de incidência em desacordo com o contrato ou de cumulação vedada."
+  },
+  "TJSC-321797351119924560003440559226": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Os devedores recorreram em embargos à execução. O pedido de afastar a comissão de permanência não foi analisado, porque o recurso não atacou o motivo da sentença: faltou indicar o valor que achavam correto e juntar o cálculo.",
+   "trecho": "Falta impugnação específica quanto às teses revisionais relativas aos juros remuneratórios, à capitalização e à comissão de permanência"
+  },
+  "TJSC-321792708951011023939170564825": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O produtor rural recorreu e ganhou em parte. O tribunal reconheceu que o crédito era rural, afastou a comissão de permanência por ser incompatível com esse crédito e mandou devolver de forma simples o que foi pago a mais.",
+   "trecho": "COMISSÃO DE PERMANÊNCIA INCOMPATÍVEL COM O CRÉDITO RURAL. REPETIÇÃO DO INDÉBITO NA FORMA SIMPLES."
+  },
+  "TJSC-321787070700633829478942863883": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em revisão de nota de crédito rural e perdeu. Mesmo com cláusula expressa, a comissão de permanência não pode ser cobrada nesse tipo de título, conforme enunciado do Grupo de Câmaras de Direito Comercial do TJSC.",
+   "trecho": "EXPRESSA PACTUAÇÃO DA COBRANÇA DO ENCARGO. IMPOSSIBILIDADE DE COBRANÇA NA NOTA DE CRÉDITO RURAL EXEQUENDA."
+  },
+  "TJSC-321784035523689501702164302838": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Banco e devedores recorreram em ação de cobrança, e os dois perderam. A comissão de permanência continuou afastada, porque a cláusula a somava a outros encargos, mas o atraso dos devedores foi mantido: abuso em encargo acessório não apaga a mora.",
+   "trecho": "apenas a comissão de permanência e a multa contratual sofreram ajuste, permanece hígida a mora"
+  }
+ },
+ "resumo": {
+  "frase": "O banco só pode cobrar comissão de permanência, um encargo do atraso, se ela estiver no contrato e vier sozinha: não pode somá-la a juros, multa nem correção monetária, e há um teto. Em cédula ou nota de crédito rural, industrial ou comercial, ela não é admitida.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "O que é e o que não pode ser somado",
+    "texto": "É um encargo que o banco cobra quando o cliente atrasa. Ele já embute juros do empréstimo, correção monetária e juros de mora, que são os juros pelo atraso [TJSC-321733938759310431597926589303]. Por isso, desde o Tema 52 do STJ, de 12/08/2009, repetido na Súmula 472, quem cobra a comissão não pode cobrar junto juros do empréstimo, juros de mora nem multa. A Súmula 30 já proibia somar com correção [STJ-954547] [STJ-000890299]."
+   },
+   {
+    "titulo": "Quando vale e qual é o teto",
+    "texto": "Ela vale se estiver no contrato e for cobrada sozinha [STJ-929974] [TJSC-321747759793116975096757636766]. Segue a taxa média de mercado do Banco Central, limitada à taxa do contrato [STJ-1449341], e não passa da soma dos encargos combinados. No TJSC, essa soma é: juros do empréstimo pela média, até a taxa do contrato, juros de mora de até 12% ao ano e multa de até 2% [TJSC-321680725560198998156900138299]. Já o cálculo pelo fator \"FACP\" foi recusado, por falta de origem demonstrada [TJSC-321797518428202550495150448745]."
+   },
+   {
+    "titulo": "Crédito rural, industrial e comercial",
+    "texto": "Nas cédulas e notas de crédito rural, industrial e comercial, a comissão de permanência não é admitida [STJ-960251] [STJ-939679], mesmo quando está escrita no contrato [TJSC-321787070700633829478942863883]. Se o banco cobrou só juros de mora e multa, não há comissão a retirar [STJ-1473741]. Há decisão em outro sentido: em outubro de 2025, a Terceira Turma do STJ aceitou a comissão não somada a outros encargos em uma cédula de crédito industrial [STJ-931843]."
+   },
+   {
+    "titulo": "Quando o banco somou tudo",
+    "texto": "A soma cai, mas a solução varia. Há decisões que mantêm só a comissão, dentro do teto, e cortam os outros encargos [STJ-000854777] [TJSC-321671218136991847100191247947] [TJSC-321692913022041883984802923003]. Outras retiram a comissão: em julho de 2026, a 4ª Câmara de Direito Comercial do TJSC deixou só os encargos comuns do atraso [TJSC-321783450639079568918414337394]. Em novembro de 2026, o STJ manteve decisão que afastou a comissão somada [STJ-1522968]."
+   },
+   {
+    "titulo": "Contrato sem comissão ou com outro nome",
+    "texto": "Se o contrato prevê no atraso só juros do empréstimo, juros de mora de 1% ao mês e multa de 2%, a cobrança conjunta vale e não é comissão disfarçada [STJ-949032] [TJSC-321698781312807929700251816588]. Mas o TJSC tratou como comissão uma \"taxa de remuneração\" somada a outros encargos e proibiu a soma [TJSC-321748976969798933143612008047]. Quem reclama precisa mostrar a cobrança irregular de forma concreta [TJSC-321797457141956629220488571872]."
+   },
+   {
+    "titulo": "Devolução do que foi pago a mais",
+    "texto": "O que foi pago a mais volta de forma simples, sem que o cliente precise provar que pagou por engano [STJ-954547], ou é compensado [TJSC-321675803929195258520788847254]. A devolução em dobro depende de conduta do banco contrária à boa-fé; em caso julgado pelo STJ em maio de 2026, isso não foi demonstrado e a devolução ficou simples [STJ-957576]."
+   },
+   {
+    "titulo": "O atraso continua",
+    "texto": "Retirar a comissão não apaga o atraso, porque ela é cobrada só depois do vencimento [STJ-000891494] [TJSC-321784035523689501702164302838]. O atraso deixa de contar quando há abuso nos encargos do período normal, como os juros do empréstimo; nesse mesmo caso, sem o contrato no processo, a comissão também caiu [TJSC-321771519547539899048378145635]. O juiz não revê cláusula por conta própria: é preciso apontar a irregularidade (Súmula 381) [TJSC-321797525247829460231921570225]."
+   }
+  ],
+  "favor": [
+   "STJ-954547",
+   "STJ-960251",
+   "STJ-1522968",
+   "TJSC-321783450639079568918414337394",
+   "TJSC-321748976969798933143612008047",
+   "TJSC-321797518428202550495150448745"
+  ],
+  "contra": [
+   "STJ-929974",
+   "STJ-949032",
+   "STJ-957030",
+   "TJSC-321747759793116975096757636766",
+   "TJSC-321671218136991847100191247947",
+   "TJSC-321797628566268594620285957778"
+  ],
+  "tribunais": {
+   "STJ": "Aceita a comissão de permanência no atraso pela taxa média de mercado, limitada à taxa do contrato e sem soma com correção, juros ou multa [STJ-1449341] [STJ-954547]. Não a admite em cédula de crédito rural [STJ-960251]. Quando ela foi somada, já mandou manter só a comissão [STJ-000854777] e já confirmou decisão que a retirou [STJ-1522968].",
+   "TJSC": "Aplica as mesmas súmulas e detalha o teto: juros pela média, até a taxa do contrato, mora de até 12% ao ano e multa de até 2% [TJSC-321680725560198998156900138299]. Não aceita a comissão em nota de crédito rural [TJSC-321787070700633829478942863883]. Quando houve soma, há decisões que deixam só a comissão [TJSC-321671218136991847100191247947] e outras que a retiram [TJSC-321783450639079568918414337394].",
+   "relacao": "igual",
+   "comparacao": "Os dois aplicam a mesma regra: a comissão só vale se estiver no contrato, vier sozinha e respeitar o teto, e não cabe no crédito rural. Nos dois há decisões que mantêm só a comissão e decisões que a retiram quando o banco a somou a outros encargos."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "TJSC": {
+    "total": 2743,
+    "placar": {
+     "negou": 1202,
+     "aceitou": 123,
+     "outro": 366,
+     "em_parte": 969,
+     "nao_conheceu": 35,
+     "nao_identificado": 48
+    }
+   },
+   "STJ": {
+    "total": 61,
+    "placar": {
+     "negou": 31,
+     "nao_conheceu": 20,
+     "aceitou": 5,
+     "em_parte": 5
+    }
+   }
+  },
+  "internos": {
+   "TJSC": {
+    "total": 136,
+    "placar": {
+     "negou": 105,
+     "outro": 9,
+     "aceitou": 6,
+     "nao_identificado": 1,
+     "em_parte": 12,
+     "nao_conheceu": 3
+    }
+   },
+   "STJ": {
+    "total": 43,
+    "placar": {
+     "negou": 39,
+     "outro": 1,
+     "em_parte": 2,
+     "aceitou": 1
+    }
+   }
+  },
+  "precedentes": {
+   "Súmula 30": "vigente",
+   "Súmula 294": "vigente",
+   "Súmula 296": "vigente",
+   "Súmula 381": "vigente",
+   "Súmula 472": "vigente",
+   "Tema 30": "com tese (2008-10-22)",
+   "Tema 36": "com tese (2008-10-22)",
+   "Tema 52": "com tese (2009-08-12)"
+  }
+ }
+}

@@ -1,0 +1,619 @@
+{
+ "feito": "2026-12-29",
+ "notas": {
+  "TJSC-321723759771484862239355430002": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente recorreu na revisional, mas perdeu. O tribunal manteve a capitalização mensal de juros e a Tabela Price: o contrato era posterior a 31/3/2000 e trazia taxa anual maior que doze vezes a mensal, o que basta pelas Súmulas 539 e 541 do STJ.",
+   "trecho": "TAXA DE JUROS ANUAL SUPERIOR AO DUODÉCUPLO DA TAXA MENSAL. EXPRESSÃO NUMÉRICA QUE É SUFICIENTE PARA PERMITIR A INCIDÊNCIA DO ENCARGO."
+  },
+  "STJ-951657": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu tentando derrubar a capitalização mensal, mas perdeu. O STJ manteve a cobrança porque a taxa anual era maior que doze vezes a mensal, o que já vale como previsão expressa. Quanto à capitalização diária, faltou interesse, pois o tribunal estadual já a havia afastado.",
+   "trecho": "a capitalização mensal é válida quando a taxa anual contratada supera o duodécuplo da taxa mensal, circunstância que evidencia pactuação expressa."
+  },
+  "TJSC-321761325286957454368353255848": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu contra a improcedência da revisional, mas perdeu. O tribunal manteve a capitalização mensal, por haver taxa anual maior que doze vezes a mensal, e validou a Tabela Price porque os juros compostos foram pactuados.",
+   "trecho": "A taxa de juros anual superior ao duodécuplo da mensal autoriza a capitalização, considerada expressa por previsão numérica."
+  },
+  "STJ-948859": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O cliente recorreu e conseguiu anular o julgamento sem perícia. O STJ lembrou que sem previsão expressa não cabe capitalização abaixo da anual, mas decidiu que verificar se a Tabela Price gera juros sobre juros é questão de fato e mandou fazer prova pericial.",
+   "trecho": "A aferição da capitalização de juros pela Tabela Price é matéria de fato e exige prova técnica, sendo indevido o tratamento como matéria exclusivamente de direito"
+  },
+  "TJSC-321769538526599205050232446243": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Cliente e banco recorreram, e ambos perderam. Sobre a capitalização, o tribunal manteve o afastamento da capitalização diária porque o contrato previa a periodicidade de forma genérica, sem informar a taxa diária, violando o dever de informação.",
+   "trecho": "CAPITALIZAÇÃO DIÁRIA DE JUROS. PACTUAÇÃO GENÉRICA. AUSÊNCIA DE INDICAÇÃO DA TAXA DIÁRIA. VIOLAÇÃO AO DEVER DE INFORMAÇÃO. CLÁUSULA ABUSIVA."
+  },
+  "STJ-1513529": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu alegando falta da taxa diária de juros, mas o STJ não conheceu do recurso pela Súmula 284 do STF. Ficou mantida a capitalização contratada, pois o tribunal estadual registrou que o contrato trazia expressamente as taxas diária, mensal e anual.",
+   "trecho": "constar do instrumento contratual a pactuação expressa das taxas nas periodicidades diária, mensal e anual, o que atrai a incidência da Súmula 284/STF"
+  },
+  "TJSC-321796315148462958967386700220": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu, mas perdeu. O tribunal manteve a exclusão da capitalização diária por falta de indicação da taxa diária, limitando a cobrança à mensal, proibiu capitalizar juros de mora (limitados a 1% ao mês) e descaracterizou a mora pelo Tema 28 do STJ.",
+   "trecho": "A cobrança de juros capitalizados em periodicidade diária exige prévia e expressa pactuação da taxa diária incidente, cuja omissão viola o dever de informação"
+  },
+  "STJ-954584": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu na revisional, mas perdeu. Embora o STJ tenha reafirmado que a capitalização diária exige informar a taxa diária, o tribunal estadual registrou que houve pactuação expressa da capitalização diária, e rever provas ou contrato esbarra nas Súmulas 5 e 7 do STJ.",
+   "trecho": "rever o entendimento acerca da previsão expressa da capitalização de juros diária demandaria o revolvimento do acervo fático-probatório e análise de cláusulas contratuais"
+  },
+  "TJSC-321763503122493109166709839066": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A instituição financeira recorreu contra a improcedência da busca e apreensão, mas perdeu. O tribunal considerou abusiva a capitalização diária sem indicação da taxa diária no contrato e manteve a descaracterização da mora pelo Tema 28 do STJ.",
+   "trecho": "CAPITALIZAÇÃO DIÁRIA DE JUROS. PACTUAÇÃO GENÉRICA. AUSÊNCIA DE INDICAÇÃO DA TAXA DIÁRIA. VIOLAÇÃO AO DEVER DE INFORMAÇÃO. CLÁUSULA ABUSIVA."
+  },
+  "STJ-923996": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu na revisional e ganhou no STJ. O tribunal derrubou a cláusula de capitalização diária por falta de indicação clara da taxa efetiva diária: mesmo com cláusula prevendo a periodicidade, a regra do duodécuplo não supre a omissão dessa taxa.",
+   "trecho": "A aplicação da tese do duodécuplo não supre a ausência da taxa diária, sendo incabível presumir a pactuação da capitalização diária a partir da diferença entre taxas mensal e anual."
+  },
+  "TJSC-321764415244936507632372576956": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu na revisional, mas perdeu. O tribunal manteve a capitalização mensal porque a taxa anual era maior que doze vezes a mensal (Súmulas 539 e 541 do STJ) e aceitou a Tabela Price por haver pactuação expressa de juros compostos.",
+   "trecho": "A capitalização de juros é permitida desde que expressamente pactuada no contrato, conforme entendimento consolidado do STJ."
+  },
+  "STJ-924042": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu na revisional e ganhou no STJ. O tribunal reconheceu abusiva a capitalização diária sem indicação clara da taxa diária — pois a diferença entre taxa mensal e anual não supre essa omissão — e descaracterizou a mora.",
+   "trecho": "A ausência de indicação da taxa diária configura afronta ao dever de informação, tornando abusiva a cláusula contratual que prevê a capitalização diária de juros."
+  },
+  "TJSC-321769528412579598280173267772": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu na revisional de empréstimo consignado do INSS, mas perdeu. O tribunal manteve a capitalização mensal porque o contrato era posterior a 31/3/2000 e trazia taxa anual maior que doze vezes a mensal, conforme as Súmulas 539 e 541 do STJ.",
+   "trecho": "A previsão contratual de taxa anual superior ao duodécuplo da mensal é suficiente para autorizar a cobrança, nos termos da Súmula 541 do Superior Tribunal de Justiça."
+  },
+  "STJ-939849": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ deu provimento parcial ao recurso sem que a ementa informe quem recorreu. Afirmou que a Tabela Price não é ilegal por si só e que verificar se ela gera capitalização indevida depende de analisar o contrato e as provas, o que esbarra nas Súmulas 5 e 7 do STJ.",
+   "trecho": "A utilização da Tabela Price, por si só, não configura ilegalidade, devendo a aferição de indevida capitalização de juros ser analisada em conformidade com as cláusulas contratuais"
+  },
+  "TJSC-321774558759769782606014130672": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em agravo interno e ganhou só nos índices da devolução. O tribunal manteve o afastamento da capitalização diária por falta da taxa diária no contrato — permitindo apenas a capitalização mensal — e manteve a descaracterização da mora pelo Tema 28 do STJ.",
+   "trecho": "PREVISÃO CONTRATUAL NA PERIODICIDADE DIÁRIA. AUSÊNCIA, NO ENTANTO, DE INDICAÇÃO EXPRESSA DA RESPECTIVA TAXA DIÁRIA DOS JUROS. VIOLAÇÃO DO DIREITO À INFORMAÇÃO"
+  },
+  "STJ-1478843": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A devedora recorreu em busca e apreensão, mas perdeu na 4ª Turma do STJ. Mesmo sem taxa diária expressa, a turma validou a capitalização diária em financiamento com parcelas fixas, por constarem as taxas mensal e anual, o valor das prestações e o total da dívida (Súmula 541).",
+   "trecho": "não há ilegalidade e/ou abusividade na cobrança das prestações estabelecidas, de modo a alcançar a quitação do valor total da dívida, indicado no contrato."
+  },
+  "TJSC-321777566267887129873587026315": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em embargos à execução, mas perdeu. O tribunal manteve o afastamento da capitalização diária por falta da taxa diária no contrato, autorizando só a capitalização mensal, além de manter a descaracterização da mora e a devolução simples.",
+   "trecho": "A AUSÊNCIA DE INFORMAÇÃO ACERCA DA TAXA DIÁRIA INVIABILIZA A COBRANÇA DE CAPITALIZAÇÃO DIÁRIA DE JUROS."
+  },
+  "STJ-1473798": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em busca e apreensão contra o acórdão que derrubou a capitalização diária por falta da taxa diária, mas perdeu na 3ª Turma do STJ. O tribunal aplicou a Súmula 5 para não rever cláusulas e a Súmula 83 por estar alinhado ao entendimento de que a cobrança é abusiva.",
+   "trecho": "o entendimento está em consonância com a jurisprudência que reputa abusiva a capitalização diária sem taxa diária expressa, atraindo a incidência da Súmula 83/STJ."
+  },
+  "TJSC-321793324929544320353798234375": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A devedora recorreu em ação de cobrança, mas perdeu. O tribunal manteve a capitalização mensal de juros porque o contrato era posterior a 31/3/2000 e trazia taxa anual maior que doze vezes a mensal, conforme as Súmulas 539 e 541 do STJ.",
+   "trecho": "TAXA DE JUROS ANUAL SUPERIOR AO DUODÉCUPLO DA TAXA MENSAL. EXPRESSÃO NUMÉRICA QUE É SUFICIENTE PARA PERMITIR A INCIDÊNCIA DO ENCARGO."
+  },
+  "STJ-1059949": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu em busca e apreensão e conseguiu apenas afastar a multa nos embargos de declaração. Na capitalização diária, a 3ª Turma do STJ manteve a abusividade pela Súmula 83: a indicação clara da taxa diária é indispensável e complementa o Tema 246.",
+   "trecho": "para a capitalização diária, é indispensável a indicação clara da taxa diária, em atenção ao dever de informação. Incidência da Súmula 83 do STJ."
+  },
+  "TJSC-321797004677826950588656014548": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A incorporadora recorreu e ganhou em parte, com resultado dividido. O tribunal manteve a Tabela Price por falta de prova de juros sobre juros nas parcelas mensais, mas manteve o corte da capitalização não prevista nos juros da carência e nos reforços, afastando a mora (Tema 28).",
+   "trecho": "CAPITALIZAÇÃO DEMONSTRADA APENAS NOS JUROS DA CARÊNCIA, SEM PREVISÃO CONTRATUAL, E NA TAXA ANUAL EQUIVALENTE DOS REFORÇOS. SISTEMA FRANCÊS DE AMORTIZAÇÃO MANTIDO"
+  },
+  "TJSC-321797370315966154829616225179": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e conseguiu apenas reduzir os honorários para R$ 1.500,00. O tribunal manteve o corte da capitalização diária por falta da taxa diária no contrato — preservando a capitalização mensal — e manteve a descaracterização da mora.",
+   "trecho": "CAPITALIZAÇÃO DIÁRIA DOS JUROS. PACTUAÇÃO QUE, EMBORA PREVISTA, NÃO INDICA A RESPECTIVA TAXA DIÁRIA. DEVER DE INFORMAÇÃO NÃO OBSERVADO."
+  },
+  "TJSC-321786624032668405464841722265": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu e conseguiu tutela de urgência. Embora o contrato autorizasse a capitalização mensal pela taxa anual superior ao duodécuplo da mensal, o tribunal afastou a capitalização diária por falta da taxa diária e suspendeu a mora mediante depósito do valor incontroverso.",
+   "trecho": "AUSÊNCIA, TODAVIA, NO CASO CONCRETO, DE INFORMAÇÃO CONTRATUAL QUANTO À TAXA DIÁRIA APLICADA. CIRCUNSTÂNCIA QUE, POR SI SÓ, IMPOSSIBILITA A APLICAÇÃO DA CAPITALIZAÇÃO DIÁRIA"
+  },
+  "TJSC-321752764326395160780702573694": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco opôs embargos de declaração em ação monitória e reverteu a decisão anterior. O tribunal validou a capitalização mensal porque o contrato era posterior a 31/3/2000 e trazia taxa anual maior que doze vezes a mensal, conforme as Súmulas 539 e 541 do STJ.",
+   "trecho": "TAXA DE JUROS ANUAL SUPERIOR AO DUODÉCUPLO DA TAXA MENSAL. EXPRESSÃO NUMÉRICA QUE É SUFICIENTE PARA PERMITIR A INCIDÊNCIA DO ENCARGO."
+  },
+  "TJSC-321758119366868028415697331983": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Os clientes recorreram em revisional de financiamento imobiliário e ganharam. O tribunal cassou a sentença por cerceamento de defesa e mandou fazer perícia contábil para apurar se a Tabela Price gerou capitalização de juros, seguindo o Tema 572 do STJ.",
+   "trecho": "NECESSIDADE DE DILAÇÃO PROBATÓRIA SOBRE POSSÍVEL ANATOCISMO. CERCEAMENTO DE DEFESA CARACTERIZADO. SENTENÇA CASSADA."
+  },
+  "TJSC-321778794773038493000168447428": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu contra cooperativa de crédito e ganhou em parte. Em um contrato que não foi juntado aos autos — havendo só extrato com taxa mensal — o tribunal proibiu a capitalização de juros (Súmulas 539 e 541) e a Tabela Price, afastou a mora e mandou devolver o excesso.",
+   "trecho": "A CAPITALIZAÇÃO DE JUROS EXIGE PACTUAÇÃO EXPRESSA, SENDO INADMISSÍVEL QUANDO O CONTRATO NÃO É JUNTADO AOS AUTOS OU CONTÉM APENAS A INDICAÇÃO DE TAXA MENSAL."
+  },
+  "TJSC-321797544439029631872077578082": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Devedora e banco recorreram em embargos à execução. O recurso do banco não foi conhecido, e a devedora só mudou a base dos honorários: o tribunal manteve a capitalização de juros porque o contrato após 31/03/2000 tinha taxa anual maior que doze vezes a mensal (Súmulas 539 e 541).",
+   "trecho": "CAPITALIZAÇÃO DE JUROS. CONTRATO CELEBRADO APÓS 31/03/2000. TAXA ANUAL SUPERIOR AO DUODÉCUPLO DA TAXA MENSAL. PACTUAÇÃO VÁLIDA. SÚMULAS N. 539 E 541"
+  },
+  "TJSC-321797550940758235879158158877": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A devedora recorreu em embargos à execução, mas perdeu. O tribunal manteve a capitalização de juros na cédula de crédito bancário porque a taxa anual era maior que doze vezes a mensal, o que basta como pactuação expressa conforme a Súmula 541 do STJ.",
+   "trecho": "A capitalização de juros é válida quando expressamente pactuada, inclusive pela previsão de taxa anual superior ao duodécuplo da mensal."
+  },
+  "TJSC-321797541630673598349106332130": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Clientes e banco recorreram, com resultado dividido sobre a capitalização. O tribunal manteve a capitalização mensal no período de normalidade (esclarecendo que taxa diária só para juros proporcionais não é capitalização diária), mas afastou a capitalização na inadimplência.",
+   "trecho": "reconhece-se a legalidade da capitalização no período da normalidade, afasta-se a capitalização no período da anormalidade"
+  },
+  "TJSC-321797526388281963329352626301": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A devedora recorreu em embargos à execução, mas perdeu. O tribunal manteve a capitalização de juros abaixo da anual porque o contrato era posterior a 31/03/2000 e trazia previsão expressa, com base na MP 2.170-36/2001, cuja constitucionalidade o STF reconheceu no Tema 33.",
+   "trecho": "A capitalização de juros em periodicidade inferior à anual é admitida nos contratos celebrados com instituições integrantes do Sistema Financeiro Nacional após 31.03.2000, desde que expressamente pactuada."
+  },
+  "STJ-000810833": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. O tribunal local concluiu que o contrato não previa de forma expressa a capitalização mensal, que é cobrar juros sobre juros todo mês. O STJ não reexaminou as provas e lembrou a regra: só vale se estiver combinada de forma clara.",
+   "trecho": "o Tribunal de origem concluiu pela ausência de previsão expressa de capitalização mensal de juros"
+  },
+  "TJSC-321778087060066501776014456849": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Empréstimo de um fundo de pensão. O tribunal disse que ele não faz parte do sistema financeiro e só pode capitalizar juros uma vez por ano. Tirou as tabelas Price e SAC e manteve o cálculo com juros simples.",
+   "trecho": "VEDAÇÃO À CAPITALIZAÇÃO EM PERIODICIDADE INFERIOR À ANUAL"
+  },
+  "STJ-000841644": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. O contrato previa juros capitalizados por dia, mas não informava a taxa diária. A cobrança diária foi considerada abusiva, e o cliente deixou de ser tratado como devedor em atraso na ação para tomar o bem.",
+   "trecho": "sob pena de reputar abusiva a capitalização diária de juros remuneratórios"
+  },
+  "TJSC-321781904089513668916238861489": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente pediu uma decisão urgente em financiamento de veículo e perdeu. O contrato é posterior a 31/3/2000 e a taxa anual passa de 12 vezes a mensal. Para o tribunal, isso basta como combinação expressa dos juros sobre juros.",
+   "trecho": "PACTUAÇÃO EXPRESSA. TAXA ANUAL SUPERIOR AO DUODÉCUPLO DA MENSAL. LEGALIDADE"
+  },
+  "STJ-1442715": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu. O contrato previa 2,14% ao mês e 28,94% ao ano, mais de 12 vezes a taxa mensal. Isso valeu como combinação expressa da capitalização mensal. A diária já tinha sido afastada, porque a taxa por dia não foi informada.",
+   "trecho": "A estipulação contratual com taxa anual superior ao duodécuplo da mensal configura, por si, forma de pactuação expressa"
+  },
+  "TJSC-321778099552733956347256568943": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem devia recorreu na execução de uma cédula de crédito bancário e perdeu. A taxa anual, de 39,94%, é maior que 12 vezes a mensal, de 2,84%. Por isso, a cobrança de juros sobre juros foi mantida.",
+   "trecho": "CONTRATO QUE PREVÊ TAXA ANUAL (39,94%) SUPERIOR AO DUODÉCUPLO DA MENSAL (2,84%)"
+  },
+  "STJ-1505273": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem devia recorreu e perdeu. Em cédula de crédito rural, a capitalização de juros vale quando está escrita no contrato. A cláusula previa juros de 4,5% ao ano, capitalizados no vencimento e na liquidação. Sem abuso, o atraso continuou valendo.",
+   "trecho": "A capitalização de juros remuneratórios em cédula de crédito rural, quando expressamente pactuada, é válida"
+  },
+  "TJSC-321784919612647442752429736001": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente recorreu e perdeu. O financiamento do veículo previa de forma expressa os juros sobre juros e também usava a tabela Price. O contrato é posterior à medida provisória que permitiu essa cobrança aos bancos.",
+   "trecho": "PREVISÃO EXPRESSA NO AJUSTE. COBRANÇA TAMBÉM EMBASADA NA TABELA PRICE. ANATOCISMO PERMITIDO"
+  },
+  "STJ-950193": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu. A cédula de crédito não dizia de quanto em quanto tempo os juros seriam capitalizados, e o STJ manteve os juros simples. O banco só ganhou na parte dos honorários de advogado.",
+   "trecho": "A ausência de cláusula expressa sobre a periodicidade da capitalização de juros impede sua aplicação"
+  },
+  "TJSC-321788983369658394578507644725": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Decisão dividida, em vários contratos com um banco. Onde havia cláusula ou taxa anual maior que 12 vezes a mensal, os juros sobre juros ficaram. Onde não havia nada disso, como conta-corrente e desconto de cheques, o tribunal mandou usar juros simples e tirou a tabela Price.",
+   "trecho": "A exclusão da capitalização impede a utilização da Tabela Price nos contratos em que ausente pactuação válida"
+  },
+  "STJ-954628": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O cliente recorreu e ganhou em parte, só na taxa: sem contrato no processo, os juros caem para a taxa média de mercado. Sobre os juros capitalizados, o tribunal local disse que a cobrança não ficou provada, e o STJ não reexaminou as provas.",
+   "trecho": "A capitalização de juros não pode ser revista em recurso especial"
+  },
+  "TJSC-321790338087194028222708285512": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A loteadora recorreu e perdeu. Ela vendeu o lote com financiamento próprio pela tabela Price. A perícia mostrou juros sobre juros, e a empresa não provou fazer parte do sistema de financiamento imobiliário. O contrato será recalculado com juros simples.",
+   "trecho": "a perícia comprovou o anatocismo no caso concreto"
+  },
+  "STJ-955247": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Financiamento da casa própria. A cliente recorreu e perdeu. Para o STJ, usar o sistema de amortização SACRE, por si só, não é cobrar juros sobre juros.",
+   "trecho": "A utilização do sistema de amortização SACRE não configura, por si só, capitalização de juros"
+  },
+  "TJSC-321793238831765278054780560586": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A cliente recorreu e perdeu. A queixa contra a capitalização diária sem taxa informada só apareceu na apelação, e o tribunal não a analisou. O juiz não pode declarar abusiva uma cláusula de banco sem pedido.",
+   "trecho": "TESE SUSCITADA SOMENTE NA APELAÇÃO. INOVAÇÃO RECURSAL"
+  },
+  "STJ-000817207": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Casa própria, em contrato anterior à Lei 11.977/2009. O STJ explicou que não valem juros sobre juros em prazo menor que um ano, mas aceitou a capitalização anual, mesmo sem cláusula expressa.",
+   "trecho": "permitida a capitalização anual, regra geral que independe de pactuação expressa"
+  },
+  "TJSC-321747307886491476568522432500": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Compra de imóvel com tabela Price. O tribunal disse que a tabela não significa, por si, juros sobre juros: é preciso perícia. A perícia concluiu que eles não foram cobrados, e o cálculo ficou como estava.",
+   "trecho": "Diante de laudo pericial claro e objetivo quanto à ausência de juros capitalizados na cobrança efetivada"
+  },
+  "STJ-000818629": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Financiamento da casa própria. O STJ não decidiu se a tabela Price gerou juros sobre juros, porque isso depende de provas e do contrato, que ele não reexamina.",
+   "trecho": "Não cabe ao Superior Tribunal de Justiça aferir se há capitalização de juros com a utilização da Tabela Price"
+  },
+  "TJSC-321776959218241529949290551506": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. O contrato não tinha cláusula sobre juros capitalizados nem informava a taxa anual. Sem isso, a cobrança caiu, e o cliente deixou de ser tratado como devedor em atraso.",
+   "trecho": "INEXISTÊNCIA DE CLÁUSULA DE PACTUAÇÃO EXPRESSA E AUSÊNCIA DE PREVISÃO DA TAXA ANUAL"
+  },
+  "STJ-000886633": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Decisão por maioria. O STJ aceitou o uso do CDI, índice dos empréstimos entre bancos, somado aos juros. Mas disse que a capitalização diária exige informar a taxa por dia: as taxas do mês e do ano não bastam.",
+   "trecho": "sendo imprescindível, também, informação acerca da taxa diária de juros"
+  },
+  "TJSC-321777484961111365603570184000": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Compradores de um lote pediram uma perícia antes de processar a vendedora, para provar juros sobre juros na tabela Price. O tribunal negou: não havia motivo para antecipar a prova. A cobrança em si não foi julgada.",
+   "trecho": "NENHUMA DAS HIPÓTESES DO ART. 381 CONFIGURADA NO CASO CONCRETO"
+  },
+  "STJ-1522839": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem emprestou recorreu e perdeu. Para a Terceira Turma, taxa anual maior que 12 vezes a mensal só mostra como a taxa foi calculada. Ela não autoriza, sozinha, cobrar juros sobre juros vencidos e não pagos: isso precisa estar escrito no contrato.",
+   "trecho": "não autoriza, por si, a cobrança de juros sobre juros vencidos e não pagos"
+  },
+  "TJSC-321785255201480679738787035387": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu. As taxas anuais eram maiores que 12 vezes as mensais. Para o tribunal, isso prova que os juros sobre juros foram combinados. Sem cobrança indevida, não há o que devolver.",
+   "trecho": "os contratos preveem taxas anuais superiores ao duodécuplo das taxas mensais contratadas"
+  },
+  "STJ-925414": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu e ganhou, em ação do banco para tomar o bem. É abusiva a cláusula genérica de capitalização diária que não informa a taxa por dia, porque o consumidor não consegue entender o alcance da cobrança.",
+   "trecho": "É abusiva a cláusula contratual genérica de capitalização diária, sem informação acerca da taxa diária"
+  },
+  "STJ-931954": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu e ganhou. O tribunal local já tinha considerado abusiva a capitalização diária sem taxa informada. O STJ tirou a consequência: sem atraso válido, falta um requisito para o banco tomar o bem.",
+   "trecho": "O reconhecimento da ilegalidade da capitalização dos juros cobrada descaracteriza a mora"
+  },
+  "TJSC-321707251972607449778892768593": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu, e a cobrança diária de juros sobre juros continuou proibida, em fevereiro de 2024. O que foi pago a mais volta de forma simples, sem dobro. O recurso foi aceito só em parte.",
+   "trecho": "COBRANÇA EM PERIODICIDADE DIÁRIA. APLICAÇÃO DA MEDIDA PROVISÓRIA N. 2.170-36/2001. IMPOSSIBILIDADE"
+  },
+  "TJSC-321773172265849020830609216375": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Crédito rural. O banco recorreu, e a capitalização diária continuou afastada, porque a taxa por dia não foi informada antes e com clareza. A capitalização mensal tinha sido admitida na sentença. O banco só ganhou um ajuste nos juros de atraso.",
+   "trecho": "devendo a previsão de capitalização em periodicidade diária vir acompanhada da indicação prévia e clara da taxa diária"
+  },
+  "TJSC-321784920561954531572540364679": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente recorreu e ganhou só na parte dos seguros. Os juros sobre juros ficaram: o contrato previa 2,33% ao mês e 31,90% ao ano, acima de 12 vezes a taxa mensal (27,96%).",
+   "trecho": "evidencia a pactuação da capitalização mensal, pois a taxa anual supera o simples duodécuplo da taxa mensal"
+  },
+  "STJ-000915138": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu e ganhou. A capitalização diária sem a taxa por dia já tinha sido considerada abusiva. Para o STJ, isso afasta o atraso, que é requisito para o banco pedir o bem de volta.",
+   "trecho": "descaracteriza a mora, pressuposto necessário ao ajuizamento da ação de busca e apreensão"
+  },
+  "STJ-1479085": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e o resultado não mudou. O contrato previa capitalização diária, mas só informava a taxa mensal. A cobrança foi considerada abusiva, o atraso foi afastado e a ação para tomar o bem foi encerrada. O STJ não reexaminou as provas.",
+   "trecho": "a cobrança de juros com capitalização diária, sem indicação da respectiva taxa, é abusiva"
+  },
+  "STJ-951662": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu e ganhou nesse ponto. A taxa anual, de 33,96%, passa de 12 vezes a mensal, de 2,47%. Para o STJ, isso mostra que a capitalização mensal foi combinada. A redução dos juros pela taxa média de mercado foi mantida.",
+   "trecho": "a taxa anual contratada (33,96%) supera o duodécuplo da taxa mensal (2,47%)"
+  },
+  "TJSC-321797630292295406863953195366": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Compradores de um lote ganharam uma decisão provisória. Podem depositar na Justiça a parte que não discutem, sem nome sujo. A loteadora não mostrou ser do sistema financeiro para capitalizar juros por mês. O tribunal ainda não decidiu se houve abuso.",
+   "trecho": "sem demonstração de integração ao Sistema Financeiro Nacional"
+  },
+  "TJSC-321797615829462134063627441822": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Quem devia recorreu contra a ordem de tomada do veículo e perdeu. O argumento da capitalização diária sem taxa informada não foi analisado, porque o juiz do caso ainda não tinha examinado o assunto.",
+   "trecho": "EXIGE PRÉVIA APRECIAÇÃO DA CLÁUSULA CONTRATUAL PELO MAGISTRADO DE ORIGEM"
+  },
+  "TJSC-321797526388281963329373146363": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cartão de crédito. O cliente recorreu e perdeu. O percentual diário que aparecia nas faturas era do imposto IOF, e não de juros sobre juros. A queixa contra a capitalização mensal não foi analisada.",
+   "trecho": "Inexistem elementos indicativos da pactuação ou da efetiva incidência da capitalização diária de juros"
+  },
+  "STJ-000819381": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente de um fundo de pensão recorreu e ganhou, por maioria. O fundo não é banco: só poderia capitalizar juros por ano, se combinado. A taxa anual maior que 12 vezes a mensal não prova, para a Quarta Turma, que houve essa combinação.",
+   "trecho": "inviável equiparar as entidades fechadas de previdência complementar a instituições financeiras"
+  },
+  "STJ-000898777": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Contrato do Sistema de Financiamento Imobiliário (SFI). Quem emprestou recorreu e perdeu. Para a Terceira Turma, a lei desse sistema não autoriza capitalizar juros em prazo menor que um ano, e a cláusula mensal caiu.",
+   "trecho": "não é possível a capitalização de juros em periodicidade inferior à anual"
+  },
+  "STJ-951543": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu e ganhou, em março de 2026. A Quarta Turma disse que a capitalização diária só vale com a taxa por dia escrita no contrato. Sem isso, a cobrança diária cai e o atraso é afastado.",
+   "trecho": "a mera referência às taxas mensal e anual é insuficiente, impondo-se o afastamento da capitalização diária"
+  },
+  "STJ-1513940": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu, em outubro de 2026. Para a Terceira Turma, a taxa diária precisa aparecer em número no contrato. Informar o custo total ou dizer que é só uma conta não resolve. A ação para tomar o bem foi negada.",
+   "trecho": "a expressa informação e previsão numérica da respectiva taxa diária"
+  },
+  "STJ-958952": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu, em maio de 2026. A Quarta Turma manteve a capitalização diária sem a taxa por dia, porque o contrato informava as taxas do mês e do ano, o número e o valor das parcelas fixas e o total da dívida.",
+   "trecho": "não há ilegalidade na cobrança das prestações mensais de valor fixo nele estabelecidas"
+  },
+  "STJ-1475212": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ escolheu este caso para fixar uma regra geral (repetitivo): se, na capitalização diária, basta o contrato dizer que ela é diária ou se é preciso informar a taxa por dia. A resposta ainda não saiu.",
+   "trecho": "basta a previsão contratual da periodicidade diária ou se é indispensável a informação expressa da taxa diária"
+  },
+  "STJ-1509867": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu, em outubro de 2026. A Terceira Turma repetiu que basta a taxa anual passar de 12 vezes a mensal para valer a capitalização. As provas não foram reexaminadas.",
+   "trecho": "sendo suficiente a previsão de taxa anual superior ao duodécuplo da mensal"
+  },
+  "STJ-1440175": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem garantiu a dívida recorreu e perdeu. A capitalização mensal vale se combinada, e a taxa anual maior que 12 vezes a mensal basta para isso. Usar a tabela Price, por si só, não é cobrar juros sobre juros.",
+   "trecho": "A adoção da tabela price, por si só, não caracteriza anatocismo"
+  },
+  "STJ-1432714": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. Sem a taxa por dia no contrato, a Terceira Turma tirou a capitalização diária, mas manteve a mensal e as taxas do mês e do ano. O atraso foi afastado, e o que foi pago a mais volta de forma simples.",
+   "trecho": "com o afastamento dessa periodicidade e a manutenção das taxas efetivas mensal e anual pactuadas"
+  },
+  "STJ-1438786": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A construtora recorreu e perdeu. Quem compra imóvel direto de construtora que não faz parte do sistema financeiro nem do imobiliário não paga juros sobre juros por mês, mesmo que o contrato preveja.",
+   "trecho": "firmados com construtoras não integrantes do SFN/SFI, ainda que pactuada, por ausência de autorização legal específica"
+  },
+  "TJSC-321793801336901333485790023500": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cliente recorreu e ganhou em parte, em novembro de 2026. O contrato previa capitalização diária sem dizer a taxa. O tribunal tirou só a diária, manteve a mensal e as taxas do contrato e afastou o atraso. O valor pago a mais volta de forma simples.",
+   "trecho": "AFASTAMENTO APENAS DA CAPITALIZAÇÃO DIÁRIA"
+  },
+  "TJSC-321797551013183858718933699687": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram e perderam. Sem a taxa diária no contrato, a capitalização diária caiu, e o banco não podia tomar o carro. Como o veículo já tinha sido vendido, ele deve devolver o valor de mercado, além de multa.",
+   "trecho": "A AUSÊNCIA DE INFORMAÇÃO DA TAXA DIÁRIA VIOLA O DEVER DE INFORMAÇÃO E IMPEDE SUA COBRANÇA"
+  },
+  "TJSC-321795119100298085908928150403": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O cliente pediu uma decisão urgente e perdeu. O tribunal considerou que a falta da taxa diária é um ponto ainda discutido, que o STJ vai decidir no Tema 1474. Por isso, não viu direito claro o bastante para agir já.",
+   "trecho": "QUESTÃO CONTROVERTIDA E AFETADA AO RITO DOS RECURSOS REPETITIVOS (TEMA 1.474/STJ)"
+  },
+  "TJSC-321795112883130705697179971691": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram e perderam. A capitalização diária sem taxa informada foi afastada, e a mensal ficou. O valor pago a mais volta em dobro, porque o contrato é posterior à decisão do STJ que já exigia essa informação.",
+   "trecho": "AFASTAMENTO DA PERIODICIDADE DIÁRIA, PRESERVADAS A CAPITALIZAÇÃO MENSAL E AS TAXAS EFETIVAS CONTRATADAS"
+  },
+  "TJSC-321797525247829460231940170805": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu e ganhou, em dezembro de 2026. O contrato tinha 48 parcelas fixas e informava 1,67% ao mês e 21,98% ao ano. Para o tribunal, faltar a taxa diária não é abuso nesse caso, e o carro ficou com o banco.",
+   "trecho": "inexistindo falha informacional capaz de viciar o consentimento e a decisão orientada do consumidor"
+  },
+  "TJSC-321795711380646157501745327628": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu e ganhou, em novembro de 2026. Em financiamento de carro com parcelas fixas e taxas do mês e do ano informadas, a falta da taxa diária não autoriza trocar a taxa do contrato por juros simples. O atraso foi mantido.",
+   "trecho": "a ausência de destaque numérico da taxa diária não autoriza a alteração da taxa efetiva nem a substituição por juros simples"
+  },
+  "TJSC-321782738688311539893702966853": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os compradores do imóvel recorreram e ganharam. A construtora não faz parte do sistema financeiro nem do imobiliário e não podia usar a tabela Price. A perícia achou diferença de R$ 135.483,66 em relação aos juros simples.",
+   "trecho": "A construtora apelada não integra nenhum desses sistemas"
+  },
+  "TJSC-321785433525454260467207387776": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Financiamento da casa própria assinado em 2013. A cliente recorreu e perdeu. Depois da Lei 11.977/2009, a capitalização mensal pode ser combinada nesses contratos, e o sistema SAC também é permitido.",
+   "trecho": "AUTORIZA A PACTUAÇÃO DE CAPITALIZAÇÃO MENSAL NAS OPERAÇÕES DO SFH"
+  },
+  "TJSC-321776956881384050759950235813": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Financiamento da casa própria assinado em 1988. Os dois lados recorreram e perderam. O tribunal tirou a tabela Price, porque antes da Lei 11.977/2009 não havia autorização para juros sobre juros, e mandou calcular com juros simples.",
+   "trecho": "É vedado empregar a Tabela Price em contratos do SFH celebrados antes da Lei n. 11.977/2009"
+  }
+ },
+ "resumo": {
+  "frase": "Pode, se o contrato é de 31 de março de 2000 em diante e a cobrança está combinada de forma clara. Por mês, costuma bastar que a taxa do ano passe de 12 vezes a do mês. Por dia, sem a taxa diária escrita, há decisões nos dois sentidos, e o STJ ainda vai fixar a regra (Tema 1474).",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Por mês: precisa estar no contrato",
+    "texto": "Cobrar juros sobre juros tem o nome de capitalização. Desde 31 de março de 2000, o banco pode fazer isso em prazo menor que um ano, se o contrato previr de forma expressa e clara (Súmula 539 do STJ) [STJ-000810833] [TJSC-321797526388281963329352626301]. Não é preciso ler a palavra capitalização: basta a taxa do ano passar de 12 vezes a do mês (Súmula 541 do STJ). Foi assim com 2,84% ao mês e 39,94% ao ano no TJSC [TJSC-321778099552733956347256568943] e com 2,47% ao mês e 33,96% ao ano no STJ [STJ-951662]. Sem cláusula e sem a taxa anual, a cobrança caiu [TJSC-321776959218241529949290551506]; também caiu quando o banco não apresentou o contrato [TJSC-321778794773038493000168447428] ou quando o contrato não dizia de quanto em quanto tempo os juros seriam somados à dívida [STJ-950193]."
+   },
+   {
+    "titulo": "Por dia: decisões nos dois sentidos",
+    "texto": "A dúvida é o contrato que prevê capitalização diária e só informa as taxas do mês e do ano. A Terceira Turma do STJ exige a taxa por dia em número: sem ela, tira a cobrança diária e mantém a mensal [STJ-1432714] [STJ-1513940]. A Quarta Turma decidiu igual em março de 2026 [STJ-951543], mas em maio e em setembro aceitou a cobrança em contratos com parcelas fixas [STJ-958952] [STJ-1478843]. No TJSC há decisões recentes contra o banco [TJSC-321793801336901333485790023500] [TJSC-321796315148462958967386700220] e a favor dele [TJSC-321797525247829460231940170805] [TJSC-321795711380646157501745327628]. O STJ separou o assunto para fixar a regra no Tema 1474 [STJ-1475212]. Quando o contrato já traz as taxas do dia, do mês e do ano, a cobrança ficou mantida [STJ-1513529]."
+   },
+   {
+    "titulo": "Juros sobre a parcela atrasada",
+    "texto": "Uma coisa é a taxa das parcelas em dia; outra é somar juros sobre o que venceu e não foi pago. O TJSC não deixou capitalizar os juros de mora, que são os cobrados pelo atraso [TJSC-321796315148462958967386700220], nem capitalizar no período de atraso [TJSC-321797541630673598349106332130]. Em novembro de 2026, a Terceira Turma do STJ decidiu que a taxa anual maior que 12 vezes a mensal só mostra como a taxa foi calculada e não autoriza, sozinha, juros sobre juros vencidos e não pagos [STJ-1522839]. Um mês antes, a mesma turma tinha repetido que essa diferença basta para a capitalização mensal [STJ-1509867]."
+   },
+   {
+    "titulo": "O que muda quando a cobrança cai",
+    "texto": "Se a capitalização é considerada abusiva, o cliente deixa de ser tratado como devedor em atraso (Tema 28 do STJ). Sem atraso válido, o banco não consegue tomar o carro financiado [STJ-931954] [TJSC-321797551013183858718933699687]. Se ela é aceita, o atraso continua valendo [STJ-1478843]. O que foi pago a mais voltou de forma simples em um caso do TJSC [TJSC-321793801336901333485790023500] e em dobro em outro, porque o contrato era mais novo que a decisão do STJ que passou a exigir a taxa diária [TJSC-321795112883130705697179971691]. Essa mesma decisão disse que o Tema 1474 não suspende as apelações."
+   },
+   {
+    "titulo": "Tabela Price",
+    "texto": "A tabela Price, que mantém as parcelas iguais, não é ilegal por si só [STJ-939849]. Para saber se ela esconde juros sobre juros é preciso perícia, disseram o STJ [STJ-948859] e o TJSC [TJSC-321758119366868028415697331983]. Em um caso, o perito concluiu que não houve juros sobre juros [TJSC-321747307886491476568522432500]. O TJSC aceita a tabela quando a capitalização mensal está combinada [TJSC-321761325286957454368353255848] e a retirou quando o contrato não foi apresentado [TJSC-321778794773038493000168447428]."
+   },
+   {
+    "titulo": "Construtora, fundo de pensão, casa própria e rural",
+    "texto": "A permissão vale para quem faz parte do sistema financeiro. Construtora de fora dele não pode capitalizar por mês, mesmo com cláusula no contrato [STJ-1438786] [TJSC-321782738688311539893702966853], nem a loteadora que financiou o próprio lote [TJSC-321790338087194028222708285512]. Fundo de pensão só pode fazer isso por ano [STJ-000819381] [TJSC-321778087060066501776014456849]. No financiamento pelo Sistema Financeiro da Habitação, contratos anteriores à Lei 11.977/2009 não admitem prazo menor que um ano [STJ-000817207]; depois dela, a mensal pode ser combinada [TJSC-321785433525454260467207387776]. No Sistema de Financiamento Imobiliário, a Terceira Turma do STJ só aceitou a anual [STJ-000898777]. No crédito rural, vale o que está escrito (Súmula 93 do STJ) [STJ-1505273], mas a diária sem taxa informada caiu no TJSC [TJSC-321773172265849020830609216375]."
+   }
+  ],
+  "favor": [
+   "STJ-1513940",
+   "STJ-951543",
+   "STJ-1522839",
+   "STJ-1438786",
+   "TJSC-321776959218241529949290551506",
+   "TJSC-321793801336901333485790023500"
+  ],
+  "contra": [
+   "STJ-951662",
+   "STJ-1478843",
+   "STJ-958952",
+   "TJSC-321778099552733956347256568943",
+   "TJSC-321761325286957454368353255848",
+   "TJSC-321797525247829460231940170805"
+  ],
+  "tribunais": {
+   "STJ": "O banco pode cobrar juros sobre juros se o contrato previr com clareza [STJ-000810833]. Taxa anual maior que 12 vezes a mensal costuma bastar [STJ-951662], mas não para somar juros sobre parcelas vencidas, segundo a Terceira Turma [STJ-1522839]. Na cobrança diária sem a taxa por dia, a Terceira Turma tira a cobrança [STJ-1513940], e a Quarta passou a aceitá-la em contratos com parcelas fixas [STJ-1478843].",
+   "TJSC": "Aplica a mesma regra: vale o que foi combinado com clareza, e a taxa anual maior que 12 vezes a mensal serve de prova [TJSC-321785255201480679738787035387]. Sem cláusula e sem taxa anual, os juros sobre juros caem [TJSC-321776959218241529949290551506]. Na cobrança diária sem a taxa por dia, há câmara que a afasta e mantém a mensal [TJSC-321793801336901333485790023500] e câmara que a aceita em contratos com parcelas fixas [TJSC-321797525247829460231940170805].",
+   "relacao": "igual",
+   "comparacao": "A regra é a mesma nos dois. A diferença sobre a cobrança diária sem taxa informada não é entre um tribunal e outro: ela existe dentro dos dois, e o STJ vai resolver a dúvida no Tema 1474."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-18",
+  "tribunais": {
+   "STJ": {
+    "total": 259,
+    "placar": {
+     "em_parte": 36,
+     "negou": 125,
+     "aceitou": 34,
+     "nao_conheceu": 61,
+     "outro": 2,
+     "nao_identificado": 1
+    }
+   },
+   "TJSC": {
+    "total": 8939,
+    "placar": {
+     "negou": 3898,
+     "aceitou": 615,
+     "outro": 1280,
+     "em_parte": 2982,
+     "nao_identificado": 114,
+     "nao_conheceu": 50
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 192,
+    "placar": {
+     "negou": 171,
+     "em_parte": 10,
+     "aceitou": 5,
+     "outro": 6
+    }
+   },
+   "TJSC": {
+    "total": 858,
+    "placar": {
+     "em_parte": 51,
+     "negou": 718,
+     "outro": 55,
+     "aceitou": 23,
+     "nao_conheceu": 10,
+     "nao_identificado": 1
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 33 do STF (repercussão geral)": "com tese",
+   "Súmula 93": "vigente",
+   "Súmula 102": "vigente",
+   "Súmula 539": "vigente",
+   "Súmula 541": "vigente",
+   "Tema 28": "com tese (2008-10-22)",
+   "Tema 30": "com tese (2008-10-22)",
+   "Tema 36": "com tese (2008-10-22)",
+   "Tema 48": "com tese (2009-09-09)",
+   "Tema 210": "com tese (2010-02-24)",
+   "Tema 211": "com tese (2010-02-24)",
+   "Tema 246": "com tese (2012-08-08)",
+   "Tema 247": "com tese (2012-08-08)",
+   "Tema 426": "com tese (2011-09-21)",
+   "Tema 572": "com tese (2014-12-03)",
+   "Tema 654": "com tese (2014-02-26)",
+   "Tema 953": "com tese (2017-02-08)",
+   "Tema 1073": "com tese (2020-10-28)",
+   "Tema 1474": "sem tese"
+  }
+ }
+}

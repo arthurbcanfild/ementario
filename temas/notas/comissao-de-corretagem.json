@@ -1,0 +1,861 @@
+{
+ "feito": "2026-12-29",
+ "notas": {
+  "STJ-000869703": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O comprador recorreu em ação de restituição da taxa SATI. O STJ negou provimento (Súmula 83 do STJ) e manteve a prescrição de três anos prevista no Tema 938 do STJ, contada a partir da data do efetivo pagamento, sem analisar a validade da cobrança.",
+   "trecho": "o termo inicial de fluência do prazo prescricional do direito ao reembolso de valores pagos a título de comissão de corretagem e taxa SATI é a data do efetivo pagamento"
+  },
+  "TJSC-321795519233899529410688076748": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A corretora recorreu cobrando comissão pela intermediação de locação com reserva de direito de compra. O TJSC negou: a opção de compra não foi exercida, não houve resultado útil da mediação, e a cláusula de pagamento por desistência não dispensa a concretização do negócio.",
+   "trecho": "A mera celebração de contrato de locação com reserva de direito de compra, sem exercício da opção e sem concretização da compra e venda, não torna exigível a comissão de corretagem."
+  },
+  "STJ-000840953": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O comprador recorreu em ação para anular cláusula abusiva e reaver a taxa SATI. O STJ negou provimento (Súmula 568 do STJ) e manteve o entendimento de que o prazo prescricional para reembolso de corretagem e taxa SATI começa na data do pagamento efetivo.",
+   "trecho": "o termo inicial de fluência do prazo prescricional do direito ao reembolso de valores pagos a título de comissão de corretagem e taxa SATI é a data do efetivo pagamento."
+  },
+  "TJSC-321788365799296059613812383947": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Em embargos à execução de contrato de corretagem com exclusividade, o TJSC negou o recurso da devedora e manteve a cobrança da comissão: não houve prova de distrato verbal, o corretor aproximou as partes e a venda posterior a terceiro indicou simulação para evitar o pagamento.",
+   "trecho": "A alegação de distrato verbal não foi comprovada e não afasta, por si só, o direito à comissão quando o resultado útil do contrato foi alcançado, sobretudo diante da cláusula de exclusividade"
+  },
+  "STJ-1522813": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A corretora recorreu em distrato por desistência do comprador. O STJ deu provimento: afastou sua legitimidade para devolver parcelas do preço (Tema 1173 do STJ) e reconheceu a prescrição trienal (Tema 938 do STJ) sobre a devolução da corretagem e da taxa SATI por falta de informação prévia.",
+   "trecho": "Incide a prescrição trienal do art. 206, § 3º, IV, do CC sobre a pretensão de restituição dos valores pagos a título de comissão de corretagem e de taxa SATI (Tema n. 938/STJ)"
+  },
+  "TJSC-321772213809204730040097974280": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Corretores cobraram R$ 615.000,00 (3%) de comissão sobre imóveis rurais com exclusividade temporária. O TJSC negou: a proposta apresentada (R$ 20.500.000,00) ficou abaixo do mínimo de R$ 22.000.000,00 e não avançou, e a venda a outra empresa ocorreu após a exclusividade, sem intermediação deles.",
+   "trecho": "Ausente nexo causal entre a atuação dos autores e a alienação efetiva, não se reconhece direito à comissão nem a pagamento alternativo por trabalho"
+  },
+  "STJ-000869361": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A corretora recorreu contra sua responsabilização solidária em ação sobre corretagem e taxa SATI. O STJ negou provimento: a Súmula 7 do STJ impede rever seu envolvimento na incorporação do empreendimento, e a prescrição da devolução de corretagem parcelada começa no desembolso total.",
+   "trecho": "O termo inicial da prescrição da pretensão de restituição dos valores pagos parceladamente a título de comissão de corretagem é a data do efetivo pagamento (desembolso total)."
+  },
+  "TJSC-321685731945783047712097803683": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vendedora recorreu pedindo a condenação da compradora ao pagamento de comissão de corretagem. O TJSC negou: faltou informação prévia e clara sobre o preço total da unidade com destaque do valor da corretagem, descumprindo os requisitos do Tema 938 do STJ.",
+   "trecho": "AUSÊNCIA DE INFORMAÇÃO CLARA ACERCA DO PREÇO TOTAL DA AQUISIÇÃO DA UNIDADE AUTÔNOMA, COM O DESTAQUE DO VALOR DA COMISSÃO DE CORRETAGEM. FALHA DO DEVER DE INFORMAÇÃO."
+  },
+  "STJ-929388": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A corretora recorreu contra condenação solidária com a incorporadora para devolver corretagem e taxa SATI por descumprimento da obra. Em recurso repetitivo (Tema 1173 do STJ), o STJ afastou a responsabilidade da corretora, salvo se participou da construção, integra o mesmo grupo ou há confusão patrimonial.",
+   "trecho": "inexiste responsabilidade do corretor de imóveis ou da sociedade intermediadora por descumprimento de obrigações, pela construtora ou incorporadora, relativas ao empreendimento imobiliário"
+  },
+  "TJSC-321698846011538556418185319230": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Comprador e intermediadora recorreram. O TJSC manteve a devolução simples da comissão de corretagem porque, após receber valores pela reserva do imóvel, a ré não deu andamento à negociação e o contrato não foi assinado pela vendedora, faltando resultado útil; também negou devolução em dobro.",
+   "trecho": "INEXISTÊNCIA DE CONCLUSÃO DO NEGÓCIO EM DECORRÊNCIA DA FALTA DE ASSINATURA DA PROMISSÁRIA VENDEDORA NA PROPOSTA DO INSTRUMENTO PARTICULAR DE DIREITOS E OBRIGAÇÕES."
+  },
+  "STJ-921728": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ conheceu em parte e deu provimento ao recurso especial para aplicar a prescrição de três anos do Tema 938 do STJ sobre o pedido de restituição de valores pagos em contrato de corretagem, sem analisar a validade da cobrança. A ementa não identifica quem recorreu.",
+   "trecho": "Incidência da prescrição trienal sobre a pretensão de restituição dos valores pagos a título de comissão de corretagem ou de serviço de assistência técnico-imobiliária (SATI)"
+  },
+  "TJSC-321756676577860071300940793851": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A corretora recorreu contra a condenação para devolver a comissão após rescisão da compra e venda por falta de averbação do imóvel pelos vendedores. O TJSC deu provimento e manteve o direito à comissão: a intermediação aproximou as partes e fechou o contrato, e a falha posterior é alheia ao corretor.",
+   "trecho": "TRABALHO DE INTERMEDIAÇÃO REALIZADO A CONTENTO, COM A APROXIMAÇÃO DOS CONTRATANTES E CELEBRAÇÃO DO CONTRATO DE COMPRA E VENDA. RESULTADO ÚTIL ALCANÇADO."
+  },
+  "STJ-937544": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O STJ deu provimento parcial ao recurso para validar a cobrança de taxa de decoração e afastar a devolução da comissão de corretagem. Pelo Tema 938 do STJ, é válida a cláusula que transfere a corretagem ao comprador na planta quando há informação prévia do preço total com destaque do valor.",
+   "trecho": "é válida a cláusula contratual que transfere ao promitente-comprador a obrigação de pagar a comissão de corretagem nos contratos de promessa de compra e venda de unidade autônoma"
+  },
+  "TJSC-321714064121649140632666756625": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O vendedor recorreu contra o indeferimento de liminar para depositar em juízo a comissão de corretagem, alegando demora de oito meses causada pela corretora. O TJSC negou: o serviço foi prestado e a suposta má prestação exige instrução na origem, sem julgamento definitivo sobre a comissão.",
+   "trecho": "O SERVIÇO DE CORRETAGEM FOI EFETIVAMENTE PRESTADO E QUE A APURAÇÃO QUANTO À ALEGADA MÁ PRESTAÇÃO DO SERVIÇO DEMANDARÁ APROFUNDAMENTO COGNITIVO NA ORIGEM"
+  },
+  "STJ-931221": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A compradora desistiu porque não conseguiu financiamento, em contrato sob a Lei do Distrato, e recorreu. O STJ anulou parte da decisão: mesmo com cláusula válida (Tema 938 do STJ), a vendedora não pode reter a corretagem além do percentual da multa, para não cobrar duas vezes. O caso voltou para novo julgamento.",
+   "trecho": "é indevida a retenção dos valores pagos a esse título além do percentual fixado para a cláusula penal, sob pena de bis in idem e enriquecimento ilícito da vendedora"
+  },
+  "TJSC-321793389347787687510515621587": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O corretor recorreu após perder ação de cobrança de comissão porque o juiz indeferiu prova oral. O TJSC cassou a sentença por cerceamento de defesa e devolveu o processo à origem para ouvir testemunhas sobre as visitas e a aproximação dos compradores, sem julgar ainda o mérito.",
+   "trecho": "não eliminam a necessidade de apurar, com contraditório, se o autor participou de etapas anteriores da negociação e se sua atuação contribuiu para o resultado útil"
+  },
+  "STJ-952491": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O STJ negou provimento ao recurso e manteve a devolução da comissão de corretagem. Embora a transferência ao comprador seja válida com informação prévia e destaque do valor, o tribunal estadual constatou falta de destaque no contrato, ponto que não pode ser revisto pelas Súmulas 5 e 7 do STJ.",
+   "trecho": "A revisão da conclusão das instâncias ordinárias sobre a ausência de destaque do valor da comissão de corretagem no contrato celebrado pelas partes é vedada na via do recurso especial"
+  },
+  "TJSC-321732039871495612537846759006": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A vendedora recorreu contra a condenação ao pagamento de comissão de corretagem e pediu redução para 1%. O TJSC manteve a sentença: ficou provada a intervenção direta do corretor levando ao consenso sobre o negócio, mesmo com tentativa de ocultação, devendo ser pago o percentual usual de mercado.",
+   "trecho": "COMISSÃO DE CORRETAGEM QUE É DEVIDA AO PASSO DE OS TRABALHOS DE APROXIMAÇÃO REALIZADOS PELO CORRETOR RESULTAREM EM CONSENSO SOBRE ELEMENTOS ESSENCIAIS DO NEGÓCIO."
+  },
+  "STJ-952849": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Corretora e incorporadora recorreram na rescisão por culpa da vendedora. O STJ isentou a corretora por não ter atuado além da intermediação, mas manteve a condenação da incorporadora à devolução integral de tudo o que foi pago, inclusive a comissão de corretagem (Súmula 543 do STJ), e R$ 5.000,00 de dano moral por autor.",
+   "trecho": "A devolução integral dos valores pagos, incluindo a comissão de corretagem, está em conformidade com a Súmula 543 do STJ, que determina o retorno das partes ao estado anterior"
+  },
+  "TJSC-321785515755093554494910915379": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Compradora e réus recorreram. O TJSC manteve a condenação à devolução de R$ 3.000,00 retidos a título de comissão de corretagem: afastou a prescrição de três anos do Tema 938 do STJ porque a devolução decorre da resolução do contrato, sujeita ao prazo de dez anos.",
+   "trecho": "Também não incide a prescrição trienal do Tema 938/STJ, pois a pretensão decorre da resolução contratual e se submete ao prazo decenal do art. 205 do CC."
+  },
+  "TJSC-321680310962938911813639510084": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Os compradores recorreram em ação por atraso de obra e cobrança de corretagem. Quanto à corretagem, o TJSC reconheceu a prescrição de três anos do Tema 938 do STJ, contada do pagamento, e excluiu a imobiliária por ilegitimidade quanto ao atraso da obra, sem analisar a validade da cobrança.",
+   "trecho": "PRESCRIÇÃO DA PRETENSÃO DE RESSARCIMENTO DOS VALORES PAGOS POR COMISSÃO DE CORRETAGEM. OCORRÊNCIA. INCIDÊNCIA DA PRESCRIÇÃO TRIENAL. TEMA 938 DO STJ."
+  },
+  "TJSC-321788187820940002805154152268": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Corretora e loteadora recorreram na rescisão por irregularidade ambiental do loteamento, culpa da loteadora. O TJSC livrou a corretora, sem vínculo com o empreendimento, e tirou a devolução separada da comissão, porque quem a pagou foi a própria loteadora, e não os compradores.",
+   "trecho": "A restituição da comissão de corretagem é indevida quando o contrato prevê que a verba integra o preço global do negócio e o pagamento atribuído exclusivamente ao vendedor."
+  },
+  "STJ-937443": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A corretora recorreu contra sua condenação solidária na rescisão de compra e venda de imóvel. O STJ deu provimento e reconheceu sua ilegitimidade passiva: os Temas 938 e 939 do STJ não tratam de solidariedade pelo contrato principal, e a corretora só responde por falha na própria intermediação.",
+   "trecho": "Inadequada aplicação dos Temas Repetitivos 938 e 939/STJ pelo Tribunal bandeirante, que versam sobre comissão de corretagem e não sobre responsabilidade solidária por obrigações do contrato principal."
+  },
+  "TJSC-321756741872166880927877458057": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A ré recorreu contra a ordem de devolver cobrança ligada a serviço de assessoria (SATI) e corretagem após distrato amigável por falta de financiamento. O TJSC reformou a sentença e validou a retenção porque o instrumento de distrato destacou expressamente o valor sem vício de consentimento.",
+   "trecho": "CELEBRAÇÃO DE INSTRUMENTO DE DISTRATO COM EXPRESSA REFERÊNCIA AO MONTANTE COBRADO A TÍTULO DE COMISSÃO DE CORRETAGEM. RETENÇÃO AUTORIZADA."
+  },
+  "TJSC-321730919630403855960944650349": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Intermediadora e vendedora recorreram em contrato de corretagem na venda de grãos. O TJSC afastou a devolução da comissão de corretagem porque a desistência posterior da compradora não retira a remuneração do corretor, mas condenou a corretora por perdas e danos por não avisar do cancelamento antes do envio.",
+   "trecho": "DESISTÊNCIA POSTERIOR DA ADQUIRENTE QUE NÃO É ÓBICE AO PAGAMENTO DA REMUNERAÇÃO AO INTERMEDIADOR."
+  },
+  "STJ-938635": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Imobiliária e comprador recorreram na rescisão por não entrega do imóvel pela construtora. O STJ afastou a solidariedade da imobiliária pela obra, mas manteve sua obrigação de devolver a comissão de corretagem em razão da rescisão por culpa exclusiva da vendedora, além de deferir lucros cessantes (Tema 996 do STJ).",
+   "trecho": "Mantida a responsabilidade da corretora pela devolução da comissão de corretagem, em face da rescisão do negócio principal por culpa exclusiva da vendedora."
+  },
+  "TJSC-321797261875064262826190940731": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Corretora e ré recorreram em ação de cobrança de corretagem. O TJSC rejeitou o pedido da ré de afastar a comissão porque o contrato final aproveitou tratativas conduzidas pela autora, mas manteve o rateio da remuneração por haver outro corretor essencial à conclusão do negócio.",
+   "trecho": "RECONHECIMENTO DE CONCURSO DE CORRETORES. TERCEIRO CORRETOR QUE TAMBÉM SE MOSTROU ESSENCIAL À CONCLUSÃO DO NEGÓCIO FIRMADO. INTELIGÊNCIA DO ART. 728 DO CÓDIGO CIVIL."
+  },
+  "TJSC-321788465700715881654849456404": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Comprador, imobiliária e corretor recorreram. O TJSC acolheu o recurso dos intermediadores e afastou a devolução da comissão de corretagem: o serviço de intermediação foi prestado e o distrato decorreu de débitos fiscais não informados pelos vendedores, sem culpa nem participação da imobiliária.",
+   "trecho": "A comissão de corretagem não é passível de restituição, pois o serviço de intermediação foi efetivamente prestado e não houve participação da intermediadora na causa da rescisão contratual."
+  },
+  "TJSC-321784133611619145270355828695": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O espólio do corretor recorreu contra ordem de devolução de valores pagos como sinal em venda frustrada. O TJSC manteve a restituição simples: não houve pactuação autônoma de corretagem nem conclusão do negócio ou prova de culpa alheia ao intermediador, tornando inexigível a comissão.",
+   "trecho": "COMISSÃO DE CORRETAGEM. INEXIGIBILIDADE. AUSÊNCIA DE CONCLUSÃO DO NEGÓCIO OU DE PROVA DE FRUSTRAÇÃO POR FATO ALHEIO À ATUAÇÃO DO INTERMEDIADOR."
+  },
+  "TJSC-321782830210839366783314889140": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Compradora e imobiliária recorreram na rescisão de compra de imóvel sem registro de incorporação. O TJSC manteve a devolução da comissão de corretagem e condenou a corretora solidariamente por todos os danos: omitir a falta de registro viola o dever de informação e invalida a utilidade da intermediação.",
+   "trecho": "verificada falha no dever de informação que invalida o negócio e torna ineficaz a intermediação, a comissão de corretagem perde causa legítima e deve ser restituída ao consumidor."
+  },
+  "STJ-000832970": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ manteve a decisão sobre o prazo para pedir de volta a corretagem e a taxa SATI: ele começa a correr no dia em que o valor foi pago. A ementa não diz quem recorreu nem discute se a cobrança era válida.",
+   "trecho": "o termo inicial de fluência do prazo prescricional do direito ao reembolso de valores pagos a título de comissão de corretagem e taxa SATI é a data do efetivo pagamento"
+  },
+  "STJ-000838757": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A Segunda Seção desistiu de rever o Tema 938 do STJ na parte do prazo. Continua a prescrição de três anos para pedir a devolução da corretagem quando a cláusula é abusiva, para manter coerência com o Tema 610 do STJ, que também não mudou.",
+   "trecho": "PRESCRIÇÃO TRIENAL DA PRETENSÃO DE RESTITUIÇÃO DA COMISSÃO DE CORRETAGEM NA HIPÓTESE DE ABUSIVIDADE DA CLÁUSULA"
+  },
+  "STJ-939333": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O comprador desistiu, e a vendedora recorreu para ficar com a corretagem. O STJ aceitou: basta o contrato trazer, em quadro-resumo ou cláusula, o preço total e o valor da comissão. Não precisa provar o repasse ao corretor. Com isso, ela pode reter o valor inteiro (Lei 13.786/2018).",
+   "trecho": "sendo descabida a imposição de requisitos não previstos no precedente vinculante, como a comprovação do efetivo repasse do valor ao corretor"
+  },
+  "STJ-949123": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Em ação para reaver corretagem e taxa SATI, o STJ manteve o prazo de três anos (Tema 938 do STJ) e disse que ele corre a partir de cada pagamento, e não da assinatura do contrato. A validade da cobrança não foi discutida.",
+   "trecho": "a pretensão de repetição dos valores surge com a consumação de cada pagamento realizado, não da data de celebração do contrato"
+  },
+  "STJ-1473434": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ não mudou a decisão que tratou o valor cobrado como taxa SATI (assessoria na compra), e não como corretagem. Trocar a classificação exigiria reexaminar provas e contrato (Súmulas 5 e 7 do STJ).",
+   "trecho": "o Tribunal estadual qualificou o valor como taxa SATI, e que a reclassificação para corretagem exigiria reexame de provas e cláusulas contratuais"
+  },
+  "STJ-000882516": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O STJ manteve a devolução da corretagem ao comprador porque o contrato acabou por culpa da construtora. Lembrou também que é abusivo cobrar a taxa SATI (assessoria) ligada à promessa de compra e venda.",
+   "trecho": "No caso de rescisão contratual por culpa da construtora, o comprador deve ser restituído da comissão de corretagem."
+  },
+  "STJ-000904188": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O STJ manteve a decisão que negou a comissão: o comprador teve dificuldade para conseguir o financiamento e desistiu, o negócio não foi concluído e a intermediação não teve resultado útil. Rever isso exigiria reexaminar provas (Súmula 7 do STJ).",
+   "trecho": "Incabível comissão de corretagem no contrato de compra e venda de imóveis, quando o negócio não foi concluído por desistência do comprador"
+  },
+  "STJ-1433186": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O comprador desfez a compra e pediu a corretagem de volta. O STJ não reexaminou as provas (Súmula 7 do STJ). Ficou valendo que o contrato trazia o valor, a forma de pagamento e quem receberia, com informação prévia (Tema 938 do STJ), e por isso não há devolução.",
+   "trecho": "é indevida a restituição dos valores pagos a esse título quando a rescisão parte do consumidor"
+  },
+  "STJ-925520": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A obra atrasou e a compra foi desfeita por culpa da construtora. O STJ manteve a devolução de tudo, com corretagem e taxa SATI, e afastou o prazo de três anos do Tema 938 do STJ: nesse caso, a corretagem é parte do que a empresa tem de devolver.",
+   "trecho": "a devolução da comissão de corretagem é consequência lógica do dever de restituição dos valores pagos, não se aplica o prazo prescricional de 3 (três) anos objeto do Tema 938"
+  },
+  "STJ-1467047": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Em compra na planta desfeita porque a obra não começou, o STJ esclareceu a decisão anterior: a incorporadora responde sozinha pela devolução da corretagem e da taxa SATI. A imobiliária que só intermediou ficou livre (Tema 1173 do STJ).",
+   "trecho": "a incorporadora responde, de modo exclusivo, também pela restituição dos valores pagos a título de comissão de corretagem e taxa SATI"
+  },
+  "STJ-958389": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A obra na planta não começou e a compra foi desfeita. A imobiliária recorreu e o STJ a livrou de devolver corretagem e taxa SATI: ela só intermediou, sem falha no serviço nem ligação com a obra (Tema 1173 do STJ). A condenação ficou só com a incorporadora.",
+   "trecho": "Mera intermediação, sem falha específica de corretagem nem envolvimento na incorporação/construção, não atrai responsabilidade pelo inadimplemento da incorporadora."
+  },
+  "STJ-952141": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Na compra de um lote sob a Lei 13.786/2018, os dois lados recorreram. O STJ manteve a prescrição de três anos para pedir de volta a corretagem (Tema 938 do STJ) e a retenção de 20% do que foi pago, e mandou devolver o resto de uma vez.",
+   "trecho": "ao reconhecer a prescrição da pretensão de restituição da comissão de corretagem em três anos, alinha-se ao entendimento consolidado desta Corte no Tema 938/STJ"
+  },
+  "STJ-1526954": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A intermediadora recorreu para não responder, com a vendedora, pela devolução de 80% do preço, já descontada a corretagem. O STJ não reexaminou a participação dela no negócio (Súmulas 5 e 7 do STJ), e a condenação das duas ficou valendo.",
+   "trecho": "a verificação da participação da intermediadora demanda interpretação contratual e revolvimento do conjunto fático-probatório"
+  },
+  "STJ-1526695": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O corretor pediu que a Justiça fixasse a comissão de um contrato feito de boca e reconhecesse R$ 80.000,00. O STJ não analisou o pedido, porque dependeria de reexaminar as provas do acordo (Súmula 7 do STJ).",
+   "trecho": "bem como de reconhecer a exigibilidade da remuneração de R$ 80.000,00, demanda reexame das provas sobre a referida avença"
+  },
+  "TJSC-321698784037161017550426479807": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A autora cobrou a comissão e perdeu na sentença. O TJSC reformou: a intermediação levou ao compromisso de compra e venda assinado, e isso já é o resultado útil. A comissão ficou em 5% do valor do contrato.",
+   "trecho": "COMISSÃO DEVIDA CASO A INTERMEDIAÇÃO TENHA SIDO DETERMINANTE AO FECHAMENTO DO NEGÓCIO."
+  },
+  "TJSC-321770232045752227442291749601": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A dona encerrou o contrato com a administradora do imóvel e, poucos dias depois, vendeu à inquilina que ela havia apresentado. Os dois lados recorreram. O TJSC viu tentativa de fugir da comissão e mandou pagar os 6% previstos no contrato.",
+   "trecho": "DEMANDADA QUE RESCINDIU O CONTRATO DE GESTÃO E POUCOS DIAS DEPOIS REALIZOU A VENDA DO IMÓVEL À LOCATÁRIA."
+  },
+  "TJSC-321743104492098921189130894996": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A autora cobrou uma comissão combinada de boca. O TJSC negou: não houve aproximação útil entre as partes, e ela não provou o direito que alegava.",
+   "trecho": "AJUSTE DA CORRETAGEM FIRMADA ATRAVÉS DE CONTRATO VERBAL. INEXISTÊNCIA, COTUDO, DE APROXIMAÇÃO ÚTIL."
+  },
+  "TJSC-321698860709403316558483346158": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os compradores pediram de volta a corretagem retida no distrato (o acordo que desfez a compra). O TJSC negou: eles assumiram esse pagamento no distrato, com o valor esclarecido e sem prova de que a vontade deles foi viciada (Tema 938 do STJ).",
+   "trecho": "EXPRESSA REFERÊNCIA AO MONTANTE COBRADO A TÍTULO DE COMISSÃO DE CORRETAGEM - DISTRATO ASSINADO SEM VÍCIO DE CONSENTIMENTO"
+  },
+  "TJSC-321760641252804053887623025128": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A vendedora recorreu dizendo que a intermediação não deu resultado. O TJSC manteve a comissão: a autora aproximou as partes, e não importa que a venda tenha sido fechada depois, por meio de outra imobiliária.",
+   "trecho": "sendo irrelevante que o negócio tenha sido concluído após aperfeiçoamento do referido trabalho, ainda que por meio de outra imobiliária"
+  },
+  "TJSC-321670363924089591110427634532": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor disse que a corretagem era abusiva e pediu a devolução. O TJSC negou: a imobiliária aproximou as partes, a cobrança estava no contrato assinado e ele foi informado do preço do negócio (Tema 938 do STJ).",
+   "trecho": "CONSUMIDOR DEVIDAMENTE INFORMADO ACERCA DO PREÇO DA TRANSAÇÃO, CONFORME O DECIDIDO NO TEMA N. 938 DO STJ."
+  },
+  "TJSC-321773141599763721439422425977": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Os dois lados recorreram. O TJSC manteve a devolução da corretagem retida quando a compra foi desfeita: não houve informação prévia e destacada (Tema 938 do STJ). A devolução é simples, e não em dobro, porque não ficou configurada conduta contrária à boa-fé.",
+   "trecho": "Constatou-se que não houve informação prévia, adequada e destacada sobre a comissão de corretagem, sendo indevida sua transferência à parte consumidora"
+  },
+  "TJSC-321792611792015229048980554469": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A autora cobrou comissão pela venda de oito imóveis, com contrato de boca. O TJSC, por maioria, negou: o contrato verbal vale, mas as provas mostraram só conversas, sem proposta aceita de vez nem negócio fechado. Também negou indenização pela chance perdida.",
+   "trecho": "DEMONSTRA APENAS A EXISTÊNCIA DE TRATATIVAS NEGOCIAIS, SEM EVIDENCIAR A ACEITAÇÃO DEFINITIVA DAS PROPOSTAS OU O APERFEIÇOAMENTO DOS NEGÓCIOS"
+  },
+  "TJSC-321765538985386756210221296128": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os réus não queriam pagar a comissão porque discutiam em outra ação o desfazimento do contrato intermediado. O TJSC manteve a cobrança: o contrato de cessão foi assinado, e a comissão não depende de eles terem lucro com o negócio.",
+   "trecho": "REMUNERAÇÃO QUE NÃO ESTÁ CONDICIONADA À OBTENÇÃO DE PROVEITO ECONÔMICO PELOS REQUERIDOS POR FORÇA DO CONTRATO."
+  },
+  "TJSC-321784831039444936613111042298": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A corretora cobrou comissões pagas só em parte e perdeu na sentença. O TJSC reformou: houve proposta formal, contrato assinado e sinal pago, e o distrato posterior não tira o direito à comissão. O valor será calculado depois, porque havia vários corretores.",
+   "trecho": "sendo irrelevante o desfazimento posterior do negócio por arrependimento das partes"
+  },
+  "TJSC-321741870952280473988714791879": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O réu recorreu para não pagar a comissão de uma permuta (troca de imóveis). O TJSC manteve a cobrança: o corretor aproximou as partes, o contrato foi assinado, e o pagamento não dependia da venda dos imóveis recebidos na troca.",
+   "trecho": "REMUNERAÇÃO QUE, ADEMAIS, NÃO ESTAVA CONDICIONADA À POSTERIOR VENDA DOS IMÓVEIS RECEBIDOS PELO RÉU EM PERMUTA."
+  },
+  "TJSC-321745604151894731780027413989": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram. O TJSC disse que só paga a comissão quem contratou o corretor: a ex-esposa, que não contratou ninguém, não deve. Como só um dos autores foi contratado, não há divisão. Herdeiros respondem na proporção da herança.",
+   "trecho": "VERBA QUE É DE EXCLUSIVA RESPONSABILIDADE DE QUEM CONTRATOU O PROFISSIONAL."
+  },
+  "TJSC-321721735067891619998965602274": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Compradores de um terreno desfizeram a compra. O pedido sobre taxa SATI e corretagem não foi analisado, porque o recurso não atacou os motivos da sentença. O TJSC tirou a taxa de uso do terreno e manteve a multa de 10% do valor do contrato.",
+   "trecho": "RECURSO NÃO CONHECIDO QUANTO AO AFASTAMENTO DA COBRANÇA DE TAXA SATI E COMISSÃO DE CORRETAGEM."
+  },
+  "TJSC-321756720201621369855546944670": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A dona do imóvel recorreu contra a cobrança de comissão em aluguel com opção de compra. O TJSC deu razão a ela: a comissão foi combinada para o caso de venda, e os inquilinos não compraram até o fim do contrato.",
+   "trecho": "Não sobrevindo a condição a que o negócio jurídico estava subordinado, é indevida a cobrança de comissão de corretagem"
+  },
+  "TJSC-321762884957523999652133097854": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O comprador deixou de pagar e a compra foi desfeita. O TJSC autorizou descontar a corretagem do valor a devolver, porque o contrato previa esse desconto e informava com clareza o valor da comissão (art. 67-A da Lei 4.591/1964).",
+   "trecho": "É válida a dedução da comissão de corretagem do valor a ser restituído ao comprador em caso de rescisão contratual por culpa deste."
+  },
+  "TJSC-321773931252382497043036763236": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador recorreu porque a corretagem foi descontada do que ele tinha a receber. O TJSC proibiu o desconto: o contrato dizia que a comissão era da vendedora e não previa retenção em caso de distrato.",
+   "trecho": "COMISSÃO DE CORRETAGEM ATRIBUÍDA CONTRATUALMENTE À VENDEDORA. INVIABILIDADE DE ABATIMENTO DO VALOR NA RESTITUIÇÃO AO COMPRADOR."
+  },
+  "TJSC-321797613039776868010072947526": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A autora recorreu porque o juiz reduziu o percentual combinado. O TJSC mandou pagar a comissão inteira do contrato: o compromisso foi assinado, e a falta de financiamento dos compradores, que desfez o negócio, não justifica a redução.",
+   "trecho": "DESFAZIMENTO DO NEGÓCIO EM RAZÃO DE DIFICULDADE DOS ADQUIRENTES NA OBTENÇÃO DE FINANCIAMENTO BANCÁRIO QUE NÃO JUSTIFICA A REDUÇÃO DA REMUNERAÇÃO PACTUADA."
+  },
+  "TJSC-321749849325865685305009334312": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A imobiliária apresentou o imóvel a uma cooperativa, que depois procurou a dona e comprou direto, por valor menor. O TJSC reformou a sentença e mandou pagar 6% do valor do negócio: a aproximação foi útil, mesmo com o fechamento posterior sem o corretor.",
+   "trecho": "COMISSÃO DEVIDA EM VIRTUDE DA APROXIMAÇÃO ÚTIL, AINDA QUE O NEGÓCIO TENHA SIDO CONCLUÍDO EM MOMENTO POSTERIOR SEM A PARTICIPAÇÃO DO CORRETOR."
+  },
+  "TJSC-321712168722701881723907503236": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A autora perdeu na sentença e recorreu. O TJSC mandou pagar a comissão, porque a intermediação levou ao compromisso de compra e venda assinado. O percentual será o da tabela do conselho da profissão.",
+   "trecho": "COMISSÃO QUE DEVE OBSERVAR O PERCENTUAL INDICADO NA TABELA DO CONSELHO DE CLASSE."
+  },
+  "TJSC-321797610438035651101332923331": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A comissão foi combinada em 5% dos lotes de um loteamento que não saiu do papel. A autora pediu o valor em dinheiro. O TJSC negou: o pagamento dependia de o loteamento ser implantado, e não ficou provado que a ré impediu isso de propósito.",
+   "trecho": "Não implementada a condição, a comissão não se torna exigível."
+  },
+  "TJSC-321797528754460349952275679963": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os autores aproximaram a dona de uma área e o comprador da madeira, com acordo de boca. O TJSC mandou pagar 5% da venda: áudios mostraram que ela conhecia o percentual e não reclamou. Fechar os detalhes sem os corretores não tira a comissão.",
+   "trecho": "O contrato de corretagem admite a forma verbal, sendo devida a remuneração uma vez alcançado o resultado útil previsto no art. 725 do Código Civil."
+  },
+  "TJSC-321797613039776868010039154995": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os compradores assinaram o compromisso, tiveram o crédito aprovado e desistiram. O TJSC mandou pagar a comissão inteira: a intermediação deu resultado, e o contrato dizia que pagaria a comissão quem desse causa ao fim do negócio.",
+   "trecho": "EXPRESSA PREVISÃO CONTRATUAL ATRIBUINDO A RESPONSABILIDADE DA PARTE QUE DESSE CAUSA À RESOLUÇÃO DO NEGÓCIO, PELO PAGAMENTO INTEGRAL DO COMISSIONAMENTO."
+  },
+  "STJ-000920097": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A Segunda Seção fixou o Tema 1099 do STJ: quando a compra é desfeita por atraso na entrega, o prazo para pedir a corretagem de volta à construtora é de dez anos, contado de quando o comprador soube da recusa em devolver tudo. Não vale para o pedido feito contra o corretor.",
+   "trecho": "Prescrição decenal (art. 205, CC/2002) da pretensão de restituição dos valores pagos a título de comissão de corretagem"
+  },
+  "STJ-1438504": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A compra foi desfeita pelo comprador e o tribunal local só deixou a vendedora reter a multa de 50%. Ela recorreu e o STJ autorizou descontar também a corretagem inteira, se houver previsão clara no contrato: a lei permite somar as duas (Lei 13.786/2018).",
+   "trecho": "sendo indevida interpretação restritiva que absorva a corretagem na cláusula penal"
+  },
+  "STJ-950752": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Na compra de um lote sob a Lei 13.786/2018, desfeita por culpa do comprador, o tribunal local só deixou reter a multa de 10%. A vendedora recorreu e o STJ autorizou descontar também a corretagem inteira, quando o valor foi destacado antes.",
+   "trecho": "permitem a retenção/desconto integral da comissão de corretagem em caso de resolução por culpa exclusiva do adquirente"
+  },
+  "STJ-957979": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os compradores desistiram e o tribunal local deixou as vendedoras reter 20% do que foi pago, com a corretagem dentro da conta. Elas recorreram e o STJ manteve: na desistência do comprador, a corretagem entra no valor da retenção, e não é cobrada à parte.",
+   "trecho": "tratando-se de desistência do comprador, o percentual de comissão de corretagem deve integrar o montante a ser considerado na retenção"
+  },
+  "STJ-930883": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contrato anterior à Lei 13.786/2018, desfeito por desistência do comprador. O STJ manteve a retenção de 25% do que foi pago e disse que a corretagem já está incluída nela: cobrar à parte seria ganho indevido da vendedora.",
+   "trecho": "deve ser considerada incluída no percentual de retenção em caso de rescisão contratual, sob pena de enriquecimento ilícito da vendedora"
+  },
+  "STJ-952616": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O comprador desistiu de contrato anterior à Lei 13.786/2018. O STJ aplicou a retenção de 25%, mas não deixou a vendedora ficar também com a corretagem, porque o contrato não mostrava em separado o valor da comissão (Tema 938 do STJ).",
+   "trecho": "não se verifica discriminado qual valor seria pago a título de comissão de corretagem, não sendo devida a retenção do valor"
+  },
+  "STJ-000910424": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Compradores que desistiram recorreram contra a corretagem e a retenção. O STJ não reexaminou as provas: valeu a conclusão local de que a informação sobre o encargo era clara (Tema 938 do STJ), e a retenção de até 50% é válida em obra com patrimônio de afetação.",
+   "trecho": "rever a conclusão do tribunal local acerca da presença de informações claras a respeito do encargo cobrado, demandaria o revolvimento do acervo fático-probatório"
+  },
+  "STJ-1493719": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O comprador desfez a compra e a corretagem entrou no valor a devolver. A vendedora recorreu dizendo que o quadro-resumo trazia a comissão. O STJ manteve a devolução: conferir se houve informação prévia e destaque exigiria reler contrato e provas (Súmulas 5 e 7 do STJ).",
+   "trecho": "o acórdão recorrido incluiu a corretagem na restituição sem perquirir a prévia informação e o devido destaque"
+  },
+  "STJ-941067": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A compra foi desfeita porque o financiamento não saiu e havia problemas nos documentos do imóvel. O STJ manteve a comissão dos corretores, mesmo com contrato de boca: o compromisso foi assinado, e o que veio depois não foi culpa deles.",
+   "trecho": "O desfazimento posterior do negócio, por motivos alheios à atuação do corretor, não afasta o direito à remuneração pactuada."
+  },
+  "STJ-941349": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A compradora desistiu e a venda não se concluiu. O STJ deu provimento ao recurso e afastou a comissão: o corretor assume obrigação de resultado e só recebe se o negócio for concluído. A ementa não diz se já havia contrato assinado.",
+   "trecho": "a compra e venda do imóvel não foi ultimada por desistência da compradora, o que demonstra que a intermediação não alcançou seu resultado útil"
+  },
+  "STJ-000833730": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O comprador desistiu depois da intermediação. O STJ manteve a comissão e disse que as duas turmas que julgam o assunto a reconhecem quando o trabalho do corretor leva ao fechamento do negócio, ainda que alguém se arrependa sem motivo.",
+   "trecho": "ainda que este não se efetive em virtude do arrependimento imotivado das partes"
+  },
+  "STJ-957189": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O negócio não foi adiante e o tribunal local mandou devolver a corretagem. Quem a recebeu recorreu e o STJ afastou a devolução: não houve falha na intermediação, e as partes já tinham concordado com o essencial do negócio.",
+   "trecho": "não foi constatada falha na atividade de intermediação e que o negócio jurídico não foi concretizado pela desistência dos vendedores"
+  },
+  "STJ-938976": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A empresa que comprou um imóvel dizia não dever comissão por falta de contrato escrito. O STJ manteve a cobrança: em regra paga o vendedor, que contrata o corretor, mas e-mails provaram que foi a compradora quem pediu o serviço. Aí não se exige contrato com o valor destacado.",
+   "trecho": "bastando que se faça a prova de que o comprador foi quem contratou os serviços do corretor"
+  },
+  "STJ-949058": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A sentença deu ao corretor R$ 501.405,12 (4%), pagos pelas compradoras, mas o tribunal local negou. Ele recorreu e o STJ manteve: não houve prova de que elas o contrataram nem de que aceitaram antes esse encargo.",
+   "trecho": "não houve prova da contratação do agravante pelas agravadas, tampouco cláusula de exclusividade que amparasse a pretensão contra elas"
+  },
+  "STJ-000884334": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O STJ manteve a decisão sobre a comissão em negócio com mais de um corretor. Em regra ela é dividida em partes iguais, mas o contrato pode dizer outra coisa, como neste caso, em que havia cláusula de exclusividade.",
+   "trecho": "a remuneração será paga a todos em partes iguais, salvo ajuste em contrário (art. 728 do Código Civil)"
+  },
+  "STJ-1478412": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O negócio foi desfeito e a intermediadora cobrou a comissão dos compradores. O STJ manteve a negativa: o contrato que ela mesma escreveu punha a comissão a cargo dos vendedores. Rever isso exigiria reexaminar contrato e provas (Súmulas 5 e 7 do STJ).",
+   "trecho": "o próprio instrumento da compra e venda redigido pela imobiliária estabeleceu que a responsabilidade pela comissão recairia sobre os vendedores"
+  },
+  "STJ-000908759": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A promessa de compra e venda foi assinada e depois desfeita por distrato, com devolução dos valores. O STJ manteve a comissão: aproximar as partes e chegar à assinatura já basta, desde que o fim do negócio não seja culpa do corretor.",
+   "trecho": "é resultado apto a ensejar o pagamento da comissão de corretagem, ainda que sobrevenha distrato, desde que não por culpa do corretor"
+  },
+  "STJ-000906254": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O comprador desfez a compra na planta e não queria pagar a corretagem. O STJ manteve a dívida: a cláusula informava antes o preço do imóvel e o da comissão (Tema 938 do STJ), e desistir depois de assinar não apaga essa obrigação.",
+   "trecho": "É válida a transferência do pagamento da comissão de corretagem ao comprador, desde que haja cláusula contratual em que previamente informados os valores específicos da unidade e da referida comissão"
+  },
+  "STJ-1493798": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os réus foram condenados a pagar 6% sobre a venda de um imóvel rural de R$ 54.000.000,00 e recorreram contra o uso da tabela do conselho dos corretores. O STJ manteve: sem percentual combinado, ela serve de referência dos costumes do lugar.",
+   "trecho": "A utilização da tabela CRECI para fixação da remuneração do corretor atende ao disposto no art. 724 do CC como referência aos usos locais."
+  },
+  "STJ-941640": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O STJ não reviu a decisão que impediu passar a corretagem ao comprador, porque o contrato não tinha previsão clara e prévia da comissão (Tema 960 do STJ, do programa Minha Casa, Minha Vida). O dano moral pelo atraso e pelos defeitos da obra também ficou.",
+   "trecho": "A ausência de previsão contratual clara e prévia acerca da comissão de corretagem impede sua transferência ao comprador"
+  },
+  "STJ-000838938": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O contrato de corretagem dizia que a comissão só seria paga após o registro do imóvel, que não aconteceu. O STJ negou o pagamento: em regra o registro não é preciso, mas as partes podem combinar que a comissão dependa de um fato futuro.",
+   "trecho": "as partes podem optar por condicionar o pagamento da comissão a evento futuro e incerto"
+  },
+  "STJ-000917027": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa de corretagem apresentou um terreno menor, e o cliente comprou uma área maior. O STJ mandou calcular a comissão sobre o negócio inteiro, e disse que dois corretores que ajudaram no resultado têm direito a receber, mesmo atuando em momentos diferentes.",
+   "trecho": "A comissão de corretagem deve incidir sobre o valor total do negócio quando a atuação do corretor contribui para a concretização do contrato sobre a área total adquirida."
+  },
+  "STJ-000901035": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O vendedor não cumpriu o contrato e a compra foi desfeita. O STJ afastou o prazo de três anos do Tema 938 do STJ: nesse caso, o prazo para pedir a corretagem de volta só começa depois que o contrato é desfeito.",
+   "trecho": "quando a causa de pedir é a rescisão do contrato por inadimplemento do vendedor, o prazo prescricional tem início após a resolução do contrato"
+  },
+  "STJ-939170": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A corretora falhou gravemente no dever de avisar sobre os riscos da compra. O STJ manteve a responsabilidade dela por ato próprio e afastou o prazo do Tema 938 do STJ, porque a compra foi desfeita por culpa da vendedora e a corretagem entra nas perdas do comprador.",
+   "trecho": "a corretora incorreu em falha grave no seu dever de informar sobre os riscos da contratação"
+  },
+  "STJ-1475514": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O imóvel atrasou e a compra foi desfeita, com devolução de tudo, inclusive a corretagem. A vendedora disse que o pedido tinha prescrito em três anos. O STJ manteve a devolução e o prazo de dez anos (Tema 1099 do STJ).",
+   "trecho": "o acórdão aplicou o prazo decenal do art. 205 do CC à pretensão de restituição da corretagem fundada na resolução por atraso na entrega"
+  },
+  "STJ-1383792": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O corretor aproximou as empresas em 2014 e o negócio saiu em 2019. O STJ manteve a comissão, sem reexaminar as provas, e disse que o corretor tem cinco anos para cobrar o que lhe devem.",
+   "trecho": "Aplica-se o prazo quinquenal de prescrição (art. 206, §5º, do CC) à pretensão do corretor de receber a comissão de corretagem."
+  },
+  "TJSC-321713526786238051059670428229": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Um dos autores recorreu porque recebeu só a comissão de aluguel. O TJSC viu que o contrato era de compra e venda e fixou 6% do negócio, mesmo com a desistência depois da assinatura. Não ter registro no conselho dos corretores não tira o direito de receber.",
+   "trecho": "AUSÊNCIA DE REGISTRO PERANTE O CRECI-SC QUE NÃO MACULA O DIREITO DE REMUNERAÇÃO DAQUELE QUE PROCEDEU A APROXIMAÇÃO DAS PARTES"
+  },
+  "TJSC-321796393666697167144505693988": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os réus alegaram que parte dos autores não tinha registro no conselho dos corretores. O TJSC manteve a comissão de 3%: o serviço foi prestado, houve acordo de boca para dividir a comissão, e quem mostrou o imóvel tinha registro. A dona do imóvel também paga.",
+   "trecho": "A ausência de inscrição no CRECI não impede, por si só, o recebimento da comissão quando comprovada a prestação do serviço, sob pena de enriquecimento indevido."
+  },
+  "TJSC-321775851275211900411518938588": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O corretor mostrou o apartamento, que foi alugado e, oito meses depois da intermediação, vendido direto pela dona. Os dois lados recorreram. O TJSC manteve a comissão de 6% sobre R$ 1.000.000,00, percentual usual, e negou dano moral ao corretor.",
+   "trecho": "A conclusão da venda diretamente entre adquirente e proprietária, oito meses após a intermediação, não rompe o nexo causal"
+  },
+  "TJSC-321795137986851903959016118029": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os autores mostraram os imóveis e fizeram a proposta; outro intermediador ajudou a fechar. O TJSC deu a eles metade da comissão, paga pela empresa que os contratou. Os vendedores não pagam: saber da atuação dos corretores não os torna devedores.",
+   "trecho": "A atuação sucessiva de mais de um intermediador na obtenção do resultado útil determina a divisão da comissão em partes iguais, salvo ajuste em contrário."
+  },
+  "TJSC-321796909688633945087221471589": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A construtora foi condenada a pagar 6% à corretora que apresentou os terrenos, mas o negócio foi fechado por outra imobiliária. O TJSC manteve o direito da corretora e dividiu a comissão em partes iguais, porque as duas ajudaram no resultado.",
+   "trecho": "É devida comissão de corretagem ao corretor cuja aproximação útil guarda nexo causal com o negócio celebrado, ainda que concluído por outra imobiliária."
+  },
+  "TJSC-321794600326986985077645022361": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O corretor procurou a compradora quando a venda já era conduzida por outra corretora. O TJSC negou a comissão e a divisão: sem exclusividade, ele precisa provar que ajudou de verdade no negócio, e não falou com o comprador nem com os outros corretores.",
+   "trecho": "O corretor que ingressa em negociação já conduzida por outra corretora, sem demonstrar contribuição concreta para o resultado, não faz jus à comissão nem ao rateio do art. 728 do Código Civil."
+  },
+  "TJSC-321796411189768387435725597887": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A compradora era da Faixa 1 do Minha Casa, Minha Vida, em que não se pode cobrar corretagem do comprador (Tema 960 do STJ). Mesmo assim, o TJSC negou a devolução, porque ela não mostrou nem sinal de prova de que tinha pago a comissão.",
+   "trecho": "BENEFICIÁRIA ENQUADRADA NA FAIXA 1, CONSIDERADA A SUA RENDA. IMPOSSIBILIDADE DE COBRANÇA DE COMISSÃO DE CORRETAGEM EM CASOS TAIS."
+  },
+  "TJSC-321688308703042271085360845213": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Compradora do Minha Casa, Minha Vida pediu a corretagem de volta. O TJSC mandou devolver: o contrato não trazia o preço total com o valor da comissão em destaque (Tema 960 do STJ). A devolução é simples, porque não se provou má-fé.",
+   "trecho": "HIPÓTESE EM QUE NÃO CONSTOU NO CONTRATO O PREÇO TOTAL DA AQUISIÇÃO DA UNIDADE AUTÔNOMA, COM O DESTAQUE DO VALOR DA COMISSÃO DE CORRETAGEM."
+  },
+  "TJSC-321763040463249036818205445727": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A incorporadora atrasou a obra e recorreu contra a devolução total. O TJSC manteve a devolução de tudo, com a corretagem e multa de 2%, e aplicou o prazo de dez anos do Tema 1099 do STJ, não o de três.",
+   "trecho": "A restituição da comissão de corretagem é devida quando a rescisão do contrato de promessa de compra e venda decorre de culpa exclusiva da incorporadora"
+  },
+  "TJSC-321787773494493801801804073614": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A parte autora queria o prazo de dez anos para reaver a corretagem. O TJSC manteve o de três anos, contado do pagamento (Tema 938 do STJ): juntar pedido de anular ou desfazer o contrato não muda o prazo se não há descumprimento da empresa.",
+   "trecho": "A cumulação do pedido com pretensões de nulidade ou resolução contratual não afasta a incidência do entendimento vinculante."
+  },
+  "TJSC-321765386135442337745836661403": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O corretor cobrou a comissão de um interessado na compra. O TJSC negou: paga quem contratou o corretor, em geral o vendedor. Mostrar imóveis a alguém, sem acordo claro, não quer dizer que essa pessoa aceitou pagar.",
+   "trecho": "a responsabilidade pelo pagamento da comissão recai sobre quem contratou o corretor, que, conforme o que ordinariamente acontece, é o vendedor"
+  },
+  "TJSC-321790294232401636745960875358": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A imobiliária teve de devolver a corretagem a uma consumidora e cobrou da construtora. O TJSC mandou a construtora ressarcir tudo: foi ela que contratou o serviço, e a comissão indevida para a cliente continua sendo custo de quem contratou.",
+   "trecho": "A declaração de inexigibilidade da comissão em relação ao adquirente não extingue a obrigação de remunerar o serviço de intermediação efetivamente prestado"
+  },
+  "TJSC-321794418434360624648475202819": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A incorporadora desistiu do prédio e desfez as vendas. O TJSC manteve a comissão das três unidades com compromisso assinado, mas tirou a de outras duas, em que só havia contrato sem assinatura e uma declaração da própria imobiliária.",
+   "trecho": "A assinatura da promessa de compra e venda demonstra que o resultado útil foi alcançado."
+  },
+  "TJSC-321790184596581446314606786355": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A corretora mostrou o imóvel, mas não houve acordo de preço e a conversa parou. Depois, a venda saiu com outra corretora e novas condições. O TJSC negou a comissão e a divisão: a primeira aproximação não foi a causa do negócio.",
+   "trecho": "A mera aproximação inicial das partes ou apresentação do imóvel não configura, por si só, causa eficiente apta a gerar direito à comissão de corretagem."
+  },
+  "TJSC-321694714041371971853669116351": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O corretor cobrou a comissão dos vendedores. O TJSC negou: quem o contratou foi a compradora, então é ela quem deve pagar, mesmo com autorização do proprietário para a venda.",
+   "trecho": "a comissão de corretagem é devida pelo comprador, por quem contratou o corretor/autor"
+  },
+  "TJSC-321779469749382846570933705247": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O corretor vendeu imóvel sem registro de incorporação e foi condenado a devolver a comissão e pagar dano moral. O TJSC manteve: não basta o comprador saber da falta do registro, o corretor tem de explicar os riscos.",
+   "trecho": "A INTERMEDIAÇÃO DE VENDA DE IMÓVEL SEM REGISTRO DE INCORPORAÇÃO CONFIGURA FALHA NA PRESTAÇÃO DOS SERVIÇOS DE CORRETAGEM, AINDA QUE HAJA CIÊNCIA FORMAL DO ADQUIRENTE."
+  },
+  "TJSC-321790338087194028222709627428": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O comprador parou de pagar e a compra foi desfeita. Os dois lados recorreram. O TJSC deixou a vendedora ficar com a multa de 25% do que foi pago e também com a corretagem, porque o contrato informou antes o preço total e destacou a comissão.",
+   "trecho": "Cumpridos esses requisitos, a retenção é autorizada pelo Tema 938/STJ e pelo art. 67-A, I, da Lei nº 4.591/1964."
+  },
+  "TJSC-321795455713131302837881690483": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os compradores desistiram e a incorporadora queria reter 50% e descontar a corretagem. O TJSC manteve só 25%: a corretagem pode ser descontada, mas a empresa não provou que a pagou. O valor escrito no contrato não basta como prova do gasto.",
+   "trecho": "A simples indicação do valor ou do percentual da corretagem no contrato e no demonstrativo de retenções não comprova a realização da despesa"
+  },
+  "TJSC-321775847314400159181095036923": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A vendedora lembrou que o próprio comprador propôs a retenção de R$ 168.000,00 ao desfazer a compra. O TJSC manteve a decisão contra a cobrança: concordar depois, no distrato, não substitui a informação que devia ser dada antes (Tema 938 do STJ).",
+   "trecho": "o Tema 938 do STJ exige informação prévia e destacada no momento da contratação (ou antes dela), e não mera concordância posterior em distrato ou tratativas subsequentes"
+  },
+  "TJSC-321796906715109550763381131611": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A vendedora recorreu contra a devolução da corretagem. O TJSC manteve: o contrato não passava a comissão à compradora nem destacava o valor, e quem vendeu eram profissionais ligados ao próprio empreendimento, em plantão de vendas.",
+   "trecho": "não continha cláusula atribuindo à adquirente a responsabilidade pelo pagamento da comissão de corretagem, tampouco apresentava destaque específico do respectivo valor"
+  },
+  "STJ-1444006": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ manteve o prazo de três anos para pedir a devolução de valores pagos como comissão de corretagem (Tema 938 do STJ). A ementa não discute se a cobrança era válida nem diz quem recorreu.",
+   "trecho": "Restituição de valores pagos a título de comissão de corretagem. Prazo trienal."
+  },
+  "STJ-000855696": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O pedido era só de devolução da taxa SATI (corretagem) e de IPTU, sem a construtora ter descumprido o contrato. O STJ aplicou o prazo de três anos (Tema 938 do STJ) e disse que o Tema 1099 do STJ, sobre atraso na entrega, não servia para o caso.",
+   "trecho": "O caso dos autos não se trata de descumprimento contratual por parte da construtora/incorporadora, e sim de mero pedido de restituição de valores pagos a título de taxa SATI (corretagem) e IPTU."
+  },
+  "STJ-1452057": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O comprador desistiu de um lote comprado já sob a Lei 13.786/2018. O STJ aceitou que a incorporadora desconte a corretagem, a taxa de uso prevista no contrato e a multa de 10% do valor atualizado do contrato. Mas ele não pode sair devendo.",
+   "trecho": "POSSIBILIDADE DE RETENÇÃO DE VALORES PELA INCORPORADORA, INCLUSIVE, DA TAXA DE FRUIÇÃO E COMISSÃO DE CORRETAGEM."
+  },
+  "STJ-1478642": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Em contrato de multipropriedade (imóvel dividido por períodos do ano), a vendedora queria descontar a corretagem além dos 25%. O STJ não examinou: a decisão local não dizia se o comprador foi informado antes, com destaque do valor (Tema 938 do STJ).",
+   "trecho": "relativa à informação do preço de aquisição com destaque do valor da comissão de corretagem, não se permite extrair do acórdão recorrido"
+  },
+  "STJ-1514781": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Na compra de um lote desfeita por causa do comprador, a vendedora queria descontar a corretagem à parte. O STJ não analisou, porque seria preciso reinterpretar o contrato (Súmula 5 do STJ).",
+   "trecho": "COMISSÃO DE CORRETAGEM. DEDUÇÃO AUTÔNOMA. NECESSIDADE DE REINTERPRETAÇÃO CONTRATUAL. SÚMULA N. 5/STJ."
+  },
+  "STJ-951264": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A compra foi desfeita por culpa do comprador, com devolução de 90% do que foi pago. A vendedora pedia mais retenção e a corretagem. O STJ manteve a decisão local, sem reler o contrato e as provas (Súmulas 5 e 7 do STJ).",
+   "trecho": "a Súmula n. 5 do STJ afasta a revisão de cláusulas contratuais sobre retenção e corretagem"
+  },
+  "STJ-941554": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O STJ manteve a decisão que não deixou passar a corretagem ao comprador: faltou informação a ele e prova de que um corretor intermediou a venda. Rever isso exigiria reexaminar provas (Súmula 7 do STJ).",
+   "trecho": "A transferência da comissão de corretagem ao comprador é válida desde que observados o dever de informação e a comprovação da intermediação por corretor, o que não ocorreu no caso concreto"
+  },
+  "STJ-937478": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A compradora desfez a compra e recorreu. O STJ manteve a perda da corretagem inteira (R$ 20.880,35) e a retenção de 50% das parcelas, em obra com patrimônio de afetação, porque não houve culpa da vendedora, vício na assinatura nem desproporção evidente.",
+   "trecho": "CLÁUSULA PENAL COM RETENÇÃO DE 50% E PERDA INTEGRAL DA CORRETAGEM EM REGIME DE PATRIMÔNIO DE AFETAÇÃO. VALIDADE NO CASO CONCRETO."
+  },
+  "STJ-959678": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A infraestrutura do loteamento atrasou e não foi entregue. O STJ manteve a devolução de tudo e, para a corretagem, o prazo de dez anos (Tema 1099 do STJ), e não o de três que a empresa pedia.",
+   "trecho": "a prescrição decenal do art. 205 do CC para o caso de restituição de corretagem fundada na resolução por atraso na entrega"
+  },
+  "STJ-1481134": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma permuta foi assinada e depois desfeita, e o próprio distrato previa a comissão. O STJ manteve o pagamento aos corretores, sem reexaminar contrato e provas (Súmulas 5 e 7 do STJ).",
+   "trecho": "a assinatura do contrato de permuta, bem como do seu distrato com previsão expressa quanto ao pagamento da comissão de corretagem"
+  },
+  "STJ-954836": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A vendedora foi considerada culpada pelo fim do contrato, e o tribunal local não viu informação prévia do preço com a corretagem em destaque (Tema 938 do STJ). O STJ manteve essa decisão, sem reler contrato e provas (Súmulas 5 e 7 do STJ).",
+   "trecho": "revisar, em recurso especial, a conclusão do Tribunal de origem quanto à ausência de informação prévia do preço total da unidade com destaque da comissão de corretagem"
+  },
+  "TJSC-321734199319829558084032901013": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Pedido de devolução da corretagem paga na compra de imóvel na planta. O TJSC manteve o prazo de três anos (Tema 938 do STJ). A ementa não discute se a cobrança era válida.",
+   "trecho": "no tocante à incidência da prescrição trienal sobre a pretensão de restituição dos valores pagos a título de comissão de corretagem"
+  },
+  "TJSC-321687295226500735675754913183": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O TJSC manteve a decisão que seguiu os Temas 938 e 960 do STJ: a corretagem pode ser passada ao consumidor, se ele for informado antes. A ementa não conta o que ficou decidido no caso nem quem recorreu.",
+   "trecho": "ÔNUS DA OBRIGAÇÃO PASSÍVEL SER TRANSFERIDA AO CONSUMIDOR. DEVER DE INFORMAÇÃO. NECESSIDADE DE OBSERVÂNCIA."
+  }
+ },
+ "resumo": {
+  "frase": "Quem contratou o corretor paga a comissão quando ele aproxima as partes e o negócio é fechado. Na compra na planta, ela só passa ao comprador se o preço total e o valor da comissão forem informados antes, com destaque. Se a compra acaba por culpa da construtora, o comprador recebe a comissão de volta.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Quem paga a comissão",
+    "texto": "Em regra, paga quem contratou o corretor, em geral o vendedor [TJSC-321765386135442337745836661403]. A empresa compradora que chamou os corretores teve de pagar, mesmo sem contrato escrito [STJ-938976], mas compradoras que não contrataram nem aceitaram o encargo ficaram livres [STJ-949058]. Na compra na planta, o contrato pode passar a comissão ao comprador, se informar antes o preço total e destacar o valor dela (Tema 938) [STJ-937544]. Sem isso, a empresa não pode cobrar [TJSC-321685731945783047712097803683] ou tem de devolver [STJ-952491]. A regra é a mesma no Minha Casa, Minha Vida (Tema 960) [TJSC-321688308703042271085360845213], menos na Faixa 1, em que a cobrança é proibida [TJSC-321796411189768387435725597887]."
+   },
+   {
+    "titulo": "Venda fechada sem o corretor",
+    "texto": "Se a aproximação feita pelo corretor levou ao negócio, a comissão é devida mesmo que o comprador feche direto com o dono [TJSC-321749849325865685305009334312], inclusive oito meses depois [TJSC-321775851275211900411518938588]. O TJSC mandou pagar também quando o acordo foi só de boca [TJSC-321797528754460349952275679963] e quando faltava registro no conselho dos corretores, o CRECI [TJSC-321713526786238051059670428229]. Mas só mostrar o imóvel não basta: a comissão foi negada quando não houve acordo de preço e a venda saiu depois por outra corretora [TJSC-321790184596581446314606786355]. Se dois corretores ajudaram no resultado, eles dividem em partes iguais, salvo outro combinado [STJ-000884334] [TJSC-321796909688633945087221471589]."
+   },
+   {
+    "titulo": "Negócio desfeito depois",
+    "texto": "Com a promessa de compra e venda assinada, a comissão foi mantida mesmo com distrato (acordo que desfaz a compra) ou desistência, quando a culpa não era do corretor [STJ-000908759] [STJ-941067] [TJSC-321797613039776868010039154995]. Quando o negócio não chegou a ser concluído, ela foi negada [STJ-000904188] [TJSC-321792611792015229048980554469]. No STJ, porém, as turmas nem sempre dizem isso do mesmo jeito: em novembro de 2025, a Terceira Turma negou a comissão porque a compradora desistiu, sem a ementa dizer se já havia contrato assinado [STJ-941349]. O contrato também pode prender o pagamento a uma condição, como o registro do imóvel [STJ-000838938]."
+   },
+   {
+    "titulo": "Comprador desistiu: a empresa retém a comissão?",
+    "texto": "Nos contratos posteriores à Lei do Distrato (Lei 13.786/2018), o STJ está dividido. A Quarta Turma deixou a empresa ficar com a comissão inteira, além da multa, quando o contrato informou o valor com clareza [STJ-1438504] [STJ-950752]. A Terceira decidiu dos dois lados: também aceitou, até sem prova de que o corretor recebeu [STJ-939333], mas em outros casos disse que a comissão já está dentro da retenção e não pode ser cobrada à parte [STJ-931221] [STJ-957979], como nos contratos anteriores à lei [STJ-930883]. O TJSC aceitou o desconto com valor destacado no contrato [TJSC-321790338087194028222709627428] e o negou quando o contrato punha a comissão por conta da vendedora [TJSC-321773931252382497043036763236] ou faltou prova de que a empresa a pagou [TJSC-321795455713131302837881690483]."
+   },
+   {
+    "titulo": "Culpa da construtora e papel da imobiliária",
+    "texto": "Se a compra é desfeita por culpa da construtora, o comprador recebe a comissão de volta [STJ-000882516] [TJSC-321763040463249036818205445727]. A imobiliária que só intermediou não responde por essa falha, a não ser que tenha participado da obra, seja do mesmo grupo ou misture seu patrimônio com o da construtora (Tema 1173) [STJ-929388]. Quanto à própria comissão, a Terceira Turma mandou a imobiliária devolver em dezembro de 2025 [STJ-938635], mas a livrou em outro caso, em maio de 2026 [STJ-958389]. E o corretor responde quando a falha é dele, como não alertar sobre os riscos da compra [STJ-939170] [TJSC-321779469749382846570933705247]."
+   },
+   {
+    "titulo": "Prazo para cobrar ou pedir de volta",
+    "texto": "Para pedir de volta uma comissão cobrada de forma abusiva, o prazo é de três anos (Tema 938), contados do pagamento [STJ-000832970]. Se ela foi paga em parcelas, a Quarta Turma do STJ contou o prazo de cada uma [STJ-949123], e a Terceira, do pagamento total [STJ-000869361]. Se a compra foi desfeita por atraso na entrega, são dez anos contra a construtora, a partir do dia em que o comprador soube que ela não devolveria tudo; esse prazo não vale contra o corretor (Tema 1099) [STJ-000920097]. No TJSC, uma câmara aplicou os dez anos mesmo sem culpa provada da empresa [TJSC-321785515755093554494910915379], e outra ficou nos três quando não se apontava descumprimento do vendedor [TJSC-321787773494493801801804073614]. Já o corretor tem cinco anos para cobrar o que lhe devem [STJ-1383792]."
+   }
+  ],
+  "favor": [
+   "STJ-938976",
+   "STJ-000908759",
+   "STJ-1438504",
+   "TJSC-321749849325865685305009334312",
+   "TJSC-321797613039776868010039154995",
+   "TJSC-321790338087194028222709627428"
+  ],
+  "contra": [
+   "STJ-952491",
+   "STJ-941349",
+   "STJ-957979",
+   "STJ-000882516",
+   "TJSC-321790184596581446314606786355",
+   "TJSC-321773931252382497043036763236"
+  ],
+  "tribunais": {
+   "STJ": "Na compra na planta, o comprador só paga a comissão se soube antes do preço total e do valor dela [STJ-937544] [STJ-952491]. Com a promessa assinada, o corretor recebe mesmo que venha um distrato, se a culpa não foi dele [STJ-000908759]. Quando o comprador desiste, há decisões que somam a comissão à multa [STJ-1438504] e outras que a consideram já incluída na retenção [STJ-957979].",
+   "TJSC": "Também exige informação prévia e destacada para passar a comissão ao comprador [TJSC-321773141599763721439422425977]. Manda pagar o corretor que aproximou as partes, mesmo que a venda tenha sido fechada sem ele [TJSC-321749849325865685305009334312], e nega quando a apresentação do imóvel não foi a causa do negócio [TJSC-321790184596581446314606786355]. Se o comprador não paga as parcelas, já deixou a empresa reter a comissão além da multa [TJSC-321790338087194028222709627428].",
+   "relacao": "igual",
+   "comparacao": "Combinam na informação prévia ao comprador, na exigência de um negócio fechado e em livrar a imobiliária que só intermediou. Um detalhe: ao descontar a comissão de quem desistiu, a Terceira Turma do STJ dispensou a prova do repasse ao corretor, e uma câmara do TJSC exigiu prova do pagamento, em contrato com cláusulas diferentes."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "STJ": {
+    "total": 120,
+    "placar": {
+     "aceitou": 18,
+     "negou": 56,
+     "nao_conheceu": 27,
+     "em_parte": 16,
+     "outro": 3
+    }
+   },
+   "TJSC": {
+    "total": 688,
+    "placar": {
+     "aceitou": 68,
+     "nao_identificado": 10,
+     "negou": 418,
+     "em_parte": 139,
+     "outro": 49,
+     "nao_conheceu": 4
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 168,
+    "placar": {
+     "negou": 155,
+     "em_parte": 5,
+     "aceitou": 6,
+     "outro": 2
+    }
+   },
+   "TJSC": {
+    "total": 135,
+    "placar": {
+     "negou": 100,
+     "nao_conheceu": 4,
+     "outro": 22,
+     "aceitou": 3,
+     "em_parte": 6
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 938": "com tese (2016-08-24)",
+   "Tema 939": "com tese (2016-08-24)",
+   "Tema 960": "com tese (2018-06-13)",
+   "Tema 1099": "com tese (2025-08-13)",
+   "Tema 1173": "com tese (2025-10-08)"
+  }
+ }
+}

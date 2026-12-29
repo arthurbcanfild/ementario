@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de execução penal: progressão de regime e prescrição | Ementário</title>
+<meta name="description" content="Calcule de graça a progressão de regime pelo art. 112 da LEP (com detração e remição) e os prazos de prescrição penal do art. 109 do Código Penal.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="cor.js"></script>
+<link rel="stylesheet" href="estilo.css">
+<link rel="modulepreload" href="execucao-penal.js">
+<link rel="modulepreload" href="nucleo/execucao-penal.js">
+<link rel="modulepreload" href="nucleo/prazos.js">
+<link rel="modulepreload" href="textos_calculo.js">
+<link rel="modulepreload" href="guardados.js">
+</head>
+<body>
+<header class="topo">
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="peticoes.html">Petições</a><a href="calculos.html" aria-current="page">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="capa topo-conta"><div class="largura">
+    <a href="calculos.html" class="voltar">Todos os cálculos</a>
+    <h1>Execução penal e prescrição</h1>
+    <p>Calcule o lapso de progressão de regime (LEP) e o prazo de prescrição penal (CP).</p>
+  </div></div>
+</header>
+<main class="largura calculo">
+<div class="guias" role="tablist" aria-label="Tipo de cálculo penal">
+  <button type="button" role="tab" id="tabProg" aria-controls="painelProg" aria-selected="true">Progressão de regime</button>
+  <button type="button" role="tab" id="tabPresc" aria-controls="painelPresc" aria-selected="false" tabindex="-1">Prescrição penal</button>
+</div>
+
+<section id="painelProg" role="tabpanel" aria-labelledby="tabProg">
+<form id="formProg" autocomplete="off" novalidate>
+  <section>
+    <h2>Pena e fração (art. 112 da LEP)</h2>
+    <div class="campos">
+      <label><span>Anos</span><input type="number" name="anos" min="0" max="200" value="4" inputmode="numeric"></label>
+      <label><span>Meses</span><input type="number" name="meses" min="0" max="11" value="0" inputmode="numeric"></label>
+      <label><span>Dias</span><input type="number" name="dias" min="0" max="364" value="0" inputmode="numeric"></label>
+    </div>
+    <div class="campos inteira">
+      <label><span>Porcentagem aplicável (Pacote Anticrime)</span><select name="fracaoId" id="fracaoId"></select></label>
+      <label><span>Data-base (início ou última falta grave)</span><input type="date" name="dataBase"></label>
+    </div>
+  </section>
+  <details class="ajuste" id="ajusteRemicao">
+    <summary>Detração e remição (trabalho, estudo e leitura)<small></small></summary>
+    <div class="opcao">
+      <div class="campos">
+        <label><span>Detração (dias presos antes da data-base)</span><input type="number" name="detracaoDias" min="0" value="0" inputmode="numeric"></label>
+        <label><span>Dias trabalhados (3 para 1)</span><input type="number" name="diasTrabalho" min="0" value="0" inputmode="numeric"></label>
+      </div>
+      <div class="campos">
+        <label><span>Horas de estudo (12h para 1 dia)</span><input type="number" name="horasEstudo" min="0" value="0" inputmode="numeric"></label>
+        <label><span>Obras lidas (4 dias por obra)</span><input type="number" name="livros" min="0" value="0" inputmode="numeric"></label>
+      </div>
+      <label class="confere"><input type="checkbox" name="concluiuCiclo"><span>Concluiu ensino fundamental, médio ou superior durante a pena (acréscimo de 1/3 na remição por estudo — art. 126, § 5º, LEP)</span></label>
+    </div>
+  </details>
+  <button class="botao texto" type="button" id="limparProg">Limpar</button>
+</form>
+<section id="resProg" aria-live="polite"></section>
+</section>
+
+<section id="painelPresc" role="tabpanel" aria-labelledby="tabPresc" hidden>
+<form id="formPresc" autocomplete="off" novalidate>
+  <section>
+    <h2>Pena e marco inicial (art. 109 do CP)</h2>
+    <div class="campos">
+      <label><span>Anos</span><input type="number" name="anos" min="0" max="200" value="2" inputmode="numeric"></label>
+      <label><span>Meses</span><input type="number" name="meses" min="0" max="11" value="0" inputmode="numeric"></label>
+      <label><span>Dias</span><input type="number" name="dias" min="0" max="364" value="0" inputmode="numeric"></label>
+    </div>
+    <div class="campos inteira">
+      <label><span>Data do marco inicial (fato, denúncia, sentença…)</span><input type="date" name="dataMarco"></label>
+    </div>
+    <label class="confere"><input type="checkbox" name="reduzirMetade"><span>Redução pela metade (menor de 21 anos na data do fato ou maior de 70 na sentença — art. 115 do CP)</span></label>
+    <label class="confere"><input type="checkbox" name="reincidenteExecutoria"><span>Reincidente na prescrição da pretensão executória (+1/3 — art. 110, caput, CP; não vale na pretensão punitiva, Súmula 220 do STJ)</span></label>
+    <label class="confere"><input type="checkbox" name="anterior2010"><span>Fato anterior a 06/05/2010 (pena inferior a 1 ano prescrevia em 2 anos antes da Lei 12.234/2010)</span></label>
+  </section>
+  <button class="botao texto" type="button" id="limparPresc">Limpar</button>
+</form>
+<section id="resPresc" aria-live="polite"></section>
+</section>
+</main>
+<div class="recado" id="recado" role="status" hidden></div>
+<footer class="pe"><div class="largura">
+  <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>
+  <p><a href="sobre.html">Como funciona</a><a href="ia.html">Perguntar pela sua IA</a><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
+</div></footer>
+<noscript><p class="largura">Esta página precisa de JavaScript ligado.</p></noscript>
+<script type="module" src="execucao-penal.js"></script>
+</body>
+</html>

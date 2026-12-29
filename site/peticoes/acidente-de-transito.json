@@ -1,0 +1,757 @@
+{
+ "slug": "acidente-de-transito",
+ "titulo": "Acidente de trânsito",
+ "area": "Civil",
+ "frase": "Batida entre veículos ou atropelamento, com prejuízo no veículo ou ferimento.",
+ "modelo": {
+  "nome": "modelos 2.1 a 2.4 do TJDFT (acidente de trânsito)",
+  "link": "https://www.tjdft.jus.br/servicos/distribuicao-e-atendimento/modelos-de-peticao"
+ },
+ "empresa": {
+  "autor": false,
+  "reu": false
+ },
+ "juizo": "jec",
+ "avisos": [
+  "O prazo para pedir a indenização é de três anos, contado do acidente (art. 206, § 3º, V, do Código Civil).",
+  "O Juizado aceita causas de até 40 salários mínimos e de menor complexidade. Se for preciso perícia para saber quem causou o acidente ou o tamanho da sequela, escolha a vara cível. Acima de 20 salários mínimos é obrigatório ter advogado.",
+  "No Juizado, a ação pode ser proposta onde você mora ou onde o acidente aconteceu (art. 4º, III, da Lei 9.099/1995).",
+  "O formulário tem uma só parte ré. Para cobrar de quem dirigia e também de quem é dono do veículo, acrescente a segunda pessoa no Word, com nome, CPF e endereço.",
+  "A seguradora do outro veículo não pode ser processada sozinha por quem sofreu o prejuízo (Súmula 529 do STJ). No Juizado, quem se defende também não pode chamar a seguradora para o processo (art. 10 da Lei 9.099/1995).",
+  "Este modelo não serve para morte da vítima nem para passageiro de ônibus ou de aplicativo e usuário de rodovia com pedágio, que têm regras próprias.",
+  "Cicatriz ou marca permanente pode gerar pedido de dano estético, somado ao dano moral (Súmula 387 do STJ).",
+  "Na defesa: no Juizado, você pode cobrar o seu próprio prejuízo na contestação (art. 31 da Lei 9.099/1995). Quem já tinha vendido o veículo não responde pelo acidente (Súmula 132 do STJ), mas precisa provar a entrega. Nas decisões lidas, faltou essa prova."
+ ],
+ "autor": {
+  "quem": "Vítima ou dono do veículo atingido",
+  "outro": "Motorista ou dono do outro veículo",
+  "acao": "AÇÃO DE REPARAÇÃO DE DANOS CAUSADOS EM ACIDENTE DE TRÂNSITO",
+  "campos": [
+   {
+    "id": "data",
+    "nome": "Dia do acidente",
+    "tipo": "data"
+   },
+   {
+    "id": "hora",
+    "nome": "Horário aproximado",
+    "tipo": "texto",
+    "ex": "18h40"
+   },
+   {
+    "id": "local",
+    "nome": "Local do acidente",
+    "tipo": "texto",
+    "ex": "na Avenida Brasil, esquina com a Rua das Flores, em Lages/SC",
+    "ajuda": "Comece com “na”, “no” ou “em”."
+   },
+   {
+    "id": "meu",
+    "nome": "Seu veículo, ou você, se estava a pé",
+    "tipo": "texto",
+    "ex": "o automóvel Fiat Argo, placa ABC1D23, conduzido pela parte autora",
+    "ajuda": "Comece com artigo: “a motocicleta…”, “a bicicleta…”. A pé: “a parte autora, que atravessava a rua na faixa”."
+   },
+   {
+    "id": "outro",
+    "nome": "O outro veículo",
+    "tipo": "texto",
+    "ex": "o automóvel VW Gol, placa XYZ9A87, conduzido pela parte ré"
+   },
+   {
+    "id": "dinamica",
+    "nome": "Como o acidente aconteceu",
+    "tipo": "longo",
+    "ex": "o outro veículo avançou o cruzamento sem parar e atingiu a lateral direita do automóvel da parte autora"
+   },
+   {
+    "id": "registro",
+    "nome": "Boletim de ocorrência",
+    "tipo": "texto",
+    "ex": "nº 00123/2026, da Polícia Militar de Lages"
+   },
+   {
+    "id": "resposta",
+    "nome": "O que respondeu ao pedido de pagamento",
+    "tipo": "longo",
+    "ex": "recusou o pagamento por mensagem em 10/03/2026"
+   },
+   {
+    "id": "provas_tem",
+    "nome": "Outras provas de como foi o acidente",
+    "tipo": "longo",
+    "ex": "fotos dos veículos no local, vídeo de câmera de um comércio vizinho e duas testemunhas",
+    "ajuda": "A frase é “está demonstrada por…, além do boletim de ocorrência”."
+   },
+   {
+    "id": "posicao",
+    "nome": "Como estava o seu veículo quando foi atingido atrás",
+    "tipo": "texto",
+    "ex": "parado no semáforo fechado"
+   },
+   {
+    "id": "manobra",
+    "nome": "Manobra irregular do outro veículo",
+    "tipo": "longo",
+    "ex": "o outro veículo entrou na via principal sem respeitar a placa de parada obrigatória"
+   },
+   {
+    "id": "dono",
+    "nome": "Quem é o dono e quem dirigia o outro veículo",
+    "tipo": "longo",
+    "ex": "o veículo está registrado em nome da parte ré e era conduzido por pessoa da família"
+   },
+   {
+    "id": "danos",
+    "nome": "O que foi danificado",
+    "tipo": "longo",
+    "ex": "para-choque, porta direita e farol"
+   },
+   {
+    "id": "valor_conserto",
+    "nome": "Valor do conserto ou da perda total",
+    "tipo": "valor",
+    "ajuda": "Use a nota do conserto ou o menor orçamento. Na perda total, use a Tabela FIPE do mês do acidente.",
+    "soma": true
+   },
+   {
+    "id": "renda",
+    "nome": "Trabalho e tempo parado",
+    "tipo": "longo",
+    "ex": "trabalha com entregas e ficou 45 dias sem poder trabalhar, conforme o atestado e os extratos anexos"
+   },
+   {
+    "id": "valor_renda",
+    "nome": "Renda que deixou de receber",
+    "tipo": "valor",
+    "soma": true
+   },
+   {
+    "id": "lesoes",
+    "nome": "Ferimentos e tratamento",
+    "tipo": "longo",
+    "ex": "sofreu fratura no braço direito, ficou três dias em internação e passou por cirurgia"
+   },
+   {
+    "id": "valor_moral",
+    "nome": "Dano moral pedido",
+    "tipo": "valor",
+    "soma": true
+   }
+  ],
+  "fatos": [
+   "No dia {data}, por volta das {hora}, ocorreu acidente de trânsito {local}, entre {meu}, e {outro}.",
+   "Na ocasião, {dinamica}. A ocorrência foi registrada no boletim {registro}.",
+   "Procurada para resolver a questão sem processo, a parte ré {resposta}. Diante disso, foi necessária a presente ação."
+  ],
+  "argumentos": [
+   {
+    "id": "provas",
+    "titulo": "As provas mostram quem causou o acidente",
+    "topico": "Da responsabilidade pelo acidente",
+    "marcado": true,
+    "quando": "Vale para todo caso. É a prova de como foi o acidente que decide esse tipo de ação.",
+    "fontes": [
+     "CC 186",
+     "CC 927",
+     "CTB 28"
+    ],
+    "texto": [
+     "Nos termos dos arts. 186 e 927 do Código Civil, quem causa dano a outra pessoa por ação ou omissão voluntária, negligência ou imprudência fica obrigado a repará-lo. No acidente de trânsito, são pressupostos do dever de indenizar a conduta culposa, o dano e o nexo causal.",
+     "O art. 28 do Código de Trânsito Brasileiro impõe ao condutor o domínio do veículo a todo momento e a direção com atenção e os cuidados indispensáveis à segurança do trânsito."
+    ],
+    "aceitou": [
+     "TJSC-321752759912619887462139496300",
+     "TJSC-321714679082965389107148522725",
+     "TJDFT-0f3378fb-1081-42b0-ab8a-050f5b6cc115",
+     "TJDFT-4e220302-7163-4591-814f-7ffe19c6f156",
+     "TJDFT-2f326aaa-e291-4973-b7be-a4727e9ec6b7",
+     "STJ-950958",
+     "TJDFT-2d7e631a-2b77-43f6-8d69-b4093fecbb7d",
+     "STJ-924074"
+    ],
+    "recusou": [
+     "TJSC-321731946846181028887793396315",
+     "TJDFT-592a0b04-4b31-4720-b0ec-fc03a5b1fc26",
+     "TJDFT-8b4313c6-c971-47a8-8e77-cec4880948ad",
+     "STJ-924669"
+    ],
+    "cite": [
+     "STJ-950958",
+     "TJSC-321752759912619887462139496300"
+    ],
+    "trechos": {
+     "STJ-950958": "3. A responsabilidade civil da recorrente foi reconhecida com base em provas que demonstraram sua conduta imprudente, excesso de velocidade e estado de embriaguez, além do nexo de causalidade com os danos causados.",
+     "TJSC-321752759912619887462139496300": "2. O boletim de ocorrência constitui elemento probatório relevante, cuja presunção relativa de veracidade subsiste na ausência de prova em sentido contrário."
+    },
+    "caso": [
+     "No caso concreto, a dinâmica do acidente está demonstrada por {provas_tem}, além do boletim de ocorrência {registro}. Esses elementos indicam que a colisão decorreu da conduta de quem dirigia o outro veículo. Logo, impõe-se o dever de indenizar."
+    ],
+    "contra": "Quando há só duas versões opostas, o pedido é negado. Desenho do acidente feito por você não basta, e conversa sobre acordo não vale como confissão de culpa. Procure vídeo, testemunha sem parentesco, fotos da posição dos veículos e mensagens em que a outra pessoa admite o que fez.",
+    "rebate": [
+     "Embora haja decisões que negam a indenização quando a dinâmica do acidente não é esclarecida, verifica-se que, neste caso, a narrativa se apoia nos elementos de prova indicados acima."
+    ]
+   },
+   {
+    "id": "traseira",
+    "titulo": "Quem bate atrás é considerado culpado, salvo prova em contrário",
+    "topico": "Da presunção de culpa na colisão traseira",
+    "marcado": false,
+    "quando": "Use se o seu veículo foi atingido na traseira.",
+    "fontes": [
+     "CTB 29 II",
+     "CPC 373 II"
+    ],
+    "texto": [
+     "O art. 29, II, do Código de Trânsito Brasileiro obriga o condutor a guardar distância de segurança lateral e frontal entre o seu e os demais veículos. Por essa razão, presume-se a culpa de quem colide na traseira do veículo que segue à frente.",
+     "A presunção é relativa. Compete à parte ré provar o fato que a afaste, nos termos do art. 373, II, do Código de Processo Civil."
+    ],
+    "aceitou": [
+     "TJSC-321752759912619887462139496300",
+     "TJSC-321738877711348618544553021723",
+     "TJSC-321729069763393130360402369223",
+     "TJSC-321731955617605502368716399449",
+     "TJDFT-ccab570f-befa-40c2-b3c7-a1b0c3f9c874",
+     "TJDFT-0568289d-b7f3-4015-93d7-5f37aa33147f"
+    ],
+    "recusou": [
+     "STJ-924669",
+     "TJDFT-2d7e631a-2b77-43f6-8d69-b4093fecbb7d"
+    ],
+    "cite": [
+     "TJSC-321729069763393130360402369223",
+     "TJSC-321738877711348618544553021723"
+    ],
+    "trechos": {
+     "TJSC-321729069763393130360402369223": "3. É presumida a culpa do condutor que colide na traseira do veículo à frente, cabendo a ele o ônus de elidir essa presunção. Dessa forma, a responsabilidade exclusiva dos réus pelo acidente é mantida, uma vez que não foram apresentadas provas que comprovassem a alegada culpa integral ou concorrente.",
+     "TJSC-321738877711348618544553021723": "De acordo com a jurisprudência do Superior Tribunal de Justiça, é presumida a culpa do condutor que colide na parte traseira do veículo que está imediatamente à sua frente, cabendo-lhe a prova de desoneração de sua culpa (EDcl no AgInt no AREsp n. 1.954.548/SP). Ausentes elementos de prova aptos a demonstrar a infração do condutor da frente, prevalece a presunção de culpa indicada."
+    },
+    "caso": [
+     "No caso concreto, o veículo da parte autora estava {posicao} quando foi atingido na traseira. Não há prova de freada injustificada nem de outro fato que transfira a responsabilidade. Logo, prevalece a presunção de culpa."
+    ],
+    "contra": "A presunção cai se ficar provado que quem ia na frente freou de repente e sem motivo. Em um caso, mensagens e a audiência confirmaram que o motorista da frente freou por susto, e a culpa foi dele."
+   },
+   {
+    "id": "manobra",
+    "titulo": "Quem entra na via, converte ou ultrapassa precisa ceder a passagem",
+    "topico": "Da manobra irregular e da preferência de passagem",
+    "marcado": false,
+    "quando": "Use em cruzamento, conversão, saída de garagem, mudança de faixa ou ultrapassagem.",
+    "fontes": [
+     "CTB 34",
+     "CTB 38 pu",
+     "CTB 44"
+    ],
+    "texto": [
+     "Nos termos do art. 34 do Código de Trânsito Brasileiro, o condutor que queira executar uma manobra deve certificar-se de que pode fazê-la sem perigo para os demais usuários da via. Nos cruzamentos, o art. 44 exige prudência especial e velocidade moderada, para dar passagem a quem tem preferência.",
+     "Na mudança de direção, o art. 38, parágrafo único, do mesmo Código obriga o condutor a ceder passagem aos pedestres, aos ciclistas e aos veículos que transitem em sentido contrário."
+    ],
+    "aceitou": [
+     "TJSC-321734611353965728567299819579",
+     "STJ-924074",
+     "TJSC-321714679082965389107148522725",
+     "TJDFT-4e220302-7163-4591-814f-7ffe19c6f156",
+     "TJDFT-2f326aaa-e291-4973-b7be-a4727e9ec6b7",
+     "TJDFT-0f3378fb-1081-42b0-ab8a-050f5b6cc115",
+     "TJDFT-4d9f63ba-419d-4b7c-b09e-cd5e75269d27"
+    ],
+    "recusou": [
+     "TJSC-321728406785040778687819840865",
+     "TJDFT-592a0b04-4b31-4720-b0ec-fc03a5b1fc26",
+     "TJDFT-8b4313c6-c971-47a8-8e77-cec4880948ad"
+    ],
+    "cite": [
+     "STJ-924074",
+     "TJSC-321734611353965728567299819579",
+     "TJSC-321714679082965389107148522725"
+    ],
+    "trechos": {
+     "STJ-924074": "não há qualquer prova de que a vítima tenha contribuído para o evento danoso, já que vinha em sua mão, dentro da velocidade da via, quando foi surpreendido pelo ônibus, que efetuou uma conversão ilegal, invadiu a contramão e impediu que a parte autora desviasse do ônibus.",
+     "TJSC-321734611353965728567299819579": "o condutor do veículo da ré não observou os deveres de cautela ao realizar o cruzamento da pista, além de estar embriagado. Assim, eventual excesso de velocidade não se mostrou determinante para o evento danoso.",
+     "TJSC-321714679082965389107148522725": "BOLETIM DE OCORRÊNCIA COM PRESUNÇÃO DE VERACIDADE APONTA QUE VEÍCULO DO RÉU INVADIU RODOVIA E OBSTRUIU PREFERÊNCIA DE MOTO DAS VÍTIMAS. PROVA ORAL INSUFICIENTE PARA DERRUIR A VERSÃO CONTIDA NO DOCUMENTO DA AUTORIDADE POLICIAL. INDENIZAÇÃO DEVIDA."
+    },
+    "caso": [
+     "No caso concreto, {manobra}. Houve descumprimento do dever de cautela, causa direta da colisão. Logo, a responsabilidade é de quem executou a manobra."
+    ],
+    "contra": "Placa, semáforo e vídeo fazem diferença. O pedido foi negado quando a perícia não conseguiu dizer o que causou a batida, quando cada motorista contou uma versão e as fotos não resolviam a dúvida, e quando a motocicleta da vítima andava à noite com o farol apagado."
+   },
+   {
+    "id": "dono",
+    "titulo": "O dono do veículo responde junto com quem dirigia",
+    "topico": "Da responsabilidade solidária de quem é proprietário do veículo",
+    "marcado": false,
+    "quando": "Use se você cobra de quem é dono do veículo e emprestou para outra pessoa dirigir.",
+    "fontes": [
+     "CC 942"
+    ],
+    "texto": [
+     "Nos termos do art. 942 do Código Civil, se a ofensa tiver mais de um autor, todos respondem solidariamente pela reparação. No acidente de trânsito, quem é proprietário do veículo e entrega a sua condução a outra pessoa responde de forma objetiva e solidária pelos atos culposos de quem dirigia."
+    ],
+    "aceitou": [
+     "STJ-927589",
+     "TJSC-321727895208380374542954275431",
+     "TJSC-321731404797273373313604003131",
+     "TJSC-321734611353965728567299819579",
+     "TJDFT-4d9f63ba-419d-4b7c-b09e-cd5e75269d27",
+     "TJDFT-ba6731be-5700-4641-9b87-8ec34e71b1f7",
+     "TJDFT-dd1c07d4-6795-4d36-aed8-3ba4cc55311e"
+    ],
+    "recusou": [
+     "TJSC-321731946846181028887793396315"
+    ],
+    "cite": [
+     "STJ-927589",
+     "TJSC-321727895208380374542954275431"
+    ],
+    "trechos": {
+     "STJ-927589": "5. O acórdão recorrido está de acordo com a jurisprudência do Superior Tribunal de Justiça, que entende que o proprietário do veículo automotor responde solidária e objetivamente pelos atos culposos de terceiro condutor.",
+     "TJSC-321727895208380374542954275431": "5. O proprietário do veículo responde objetiva e solidariamente pelos atos culposos de terceiro que o conduz e provoca o acidente, conforme entendimento do STJ e do TJSC."
+    },
+    "caso": [
+     "No caso concreto, {dono}. Demonstrada a culpa na condução do veículo, a parte ré responde pela totalidade da indenização, ainda que não estivesse ao volante."
+    ],
+    "contra": "Se a culpa de quem dirigia não for provada, quem é dono também não paga. Confira no Detran em nome de quem está o veículo e peça a prova da entrega se alguém disser que já tinha vendido."
+   },
+   {
+    "id": "conserto",
+    "titulo": "O prejuízo com o veículo deve ser pago",
+    "topico": "Do dano material",
+    "marcado": true,
+    "quando": "Use se houve conserto, perda total, franquia do seguro, guincho ou outro gasto.",
+    "fontes": [
+     "CC 944",
+     "CC 402"
+    ],
+    "texto": [
+     "A indenização mede-se pela extensão do dano, nos termos do art. 944 do Código Civil, e abrange o que a vítima efetivamente perdeu, conforme o art. 402 do mesmo Código. O prejuízo prova-se por orçamentos e notas fiscais compatíveis com as avarias."
+    ],
+    "aceitou": [
+     "TJSC-321731404797273373313604003131",
+     "TJDFT-2f326aaa-e291-4973-b7be-a4727e9ec6b7",
+     "TJDFT-2d7e631a-2b77-43f6-8d69-b4093fecbb7d",
+     "TJDFT-0f3378fb-1081-42b0-ab8a-050f5b6cc115",
+     "STJ-940342"
+    ],
+    "recusou": [
+     "TJSC-321714679082965389107148522725",
+     "TJDFT-84579905-2044-4901-b1cc-82e4f190ba1b"
+    ],
+    "cite": [
+     "STJ-940342",
+     "TJSC-321731404797273373313604003131"
+    ],
+    "trechos": {
+     "STJ-940342": "4. Mantém-se a condenação referente aos danos materiais comprovados e diretamente ligados ao sinistro, quais sejam, o valor da franquia do seguro e os custos com transporte escolar",
+     "TJSC-321731404797273373313604003131": "6. As notas fiscais que acompanham a inicial, que comprovam os serviços realizados no veículo são compatíveis com o tipo de colisão. Assim, a simples impugnação apresentada, sem qualquer embasamento ou indicação específica das supostas incongruências, não é suficiente para desqualificar a validade desses documentos."
+    },
+    "caso": [
+     "No caso concreto, o acidente causou danos em {danos}. O prejuízo é de {valor_conserto}, conforme os documentos anexos. Esse é o montante devido a título de dano material."
+    ],
+    "contra": "Junte três orçamentos, porque costuma valer o menor. Gasto sem nota que mostre a ligação com o acidente não é pago, e uma decisão recusou orçamento sem comprovante de pagamento. O STJ negou a desvalorização do veículo que vinha de conserto malfeito por terceiro."
+   },
+   {
+    "id": "renda",
+    "titulo": "Quem perde renda ou capacidade de trabalho deve ser indenizado",
+    "topico": "Dos lucros cessantes e da pensão",
+    "marcado": false,
+    "quando": "Use se você ficou sem trabalhar ou se restou sequela que reduz a sua capacidade de trabalho.",
+    "fontes": [
+     "CC 402",
+     "CC 949",
+     "CC 950"
+    ],
+    "texto": [
+     "Nos termos do art. 949 do Código Civil, em caso de lesão, a indenização abrange as despesas do tratamento e os lucros cessantes até o fim da convalescença. Os lucros cessantes correspondem ao que a vítima razoavelmente deixou de lucrar, conforme o art. 402 do mesmo Código.",
+     "Se a ofensa diminuir a capacidade de trabalho, a indenização inclui pensão proporcional à depreciação sofrida, na forma do art. 950 do Código Civil."
+    ],
+    "aceitou": [
+     "STJ-941311",
+     "TJSC-321689778262203708258881526822",
+     "TJSC-321677639697446266199769441872",
+     "STJ-1452507",
+     "TJSC-321727895208380374542954275431"
+    ],
+    "recusou": [
+     "TJSC-321731404797273373313599219706",
+     "TJDFT-32c7d8c2-cc06-42f3-8d08-ad4c672c8b3d",
+     "TJDFT-2f326aaa-e291-4973-b7be-a4727e9ec6b7"
+    ],
+    "cite": [
+     "STJ-941311",
+     "TJSC-321689778262203708258881526822"
+    ],
+    "trechos": {
+     "STJ-941311": "1. A jurisprudência consolidada do Superior Tribunal de Justiça estabelece que a pensão mensal prevista no artigo 950 do Código Civil é devida não apenas na hipótese de incapacidade total, mas também quando verificada a redução, ainda que parcial e permanente, da aptidão da vítima para o trabalho. A finalidade do instituto é reparar o dano sofrido por aquele que, em razão do ato ilícito, passa a desempenhar suas funções com maior sacrifício, dificuldade ou dispêndio de energia.",
+     "TJSC-321689778262203708258881526822": "1 Presentes indícios seguros sobre a responsabilidade pelo acidente de trânsito e comprovados os danos e a invalidez permanente da vítima, impõe-se a fixação de pensão mensal, em atendimento ao disposto no art. 950 do Código Civil."
+    },
+    "caso": [
+     "No caso concreto, a parte autora {renda}. A renda perdida nesse período é de {valor_renda}. Se ficar provada a perda permanente da capacidade de trabalho, é devida também pensão mensal na proporção dessa perda."
+    ],
+    "contra": "As decisões favoráveis tratam de pensão por sequela permanente, provada por perícia ou documento médico. Pedidos de renda perdida caíram por falta de prova. Junte extratos, declaração de imposto de renda, notas ou contrato, além do atestado com o tempo parado. Se houver sequela, a perícia costuma levar o caso para a vara cível."
+   },
+   {
+    "id": "moral",
+    "titulo": "Lesão física causa dano moral",
+    "topico": "Do dano moral",
+    "marcado": false,
+    "quando": "Use se alguém se feriu. Sem ferimento, o pedido costuma ser negado.",
+    "fontes": [
+     "CC 186",
+     "CC 927"
+    ],
+    "texto": [
+     "A reparação do dano moral tem amparo nos arts. 186 e 927 do Código Civil. No acidente de trânsito com vítima, o dano decorre da ofensa à integridade física e do sofrimento causado pela lesão, pelo tratamento e pela recuperação."
+    ],
+    "aceitou": [
+     "STJ-000847551",
+     "STJ-924074",
+     "TJSC-321727895208380374542954275431",
+     "STJ-1452507",
+     "TJDFT-84579905-2044-4901-b1cc-82e4f190ba1b",
+     "TJDFT-5f7792e7-469a-4cca-9b41-0b93ddfa0862",
+     "TJSC-321714679082965389107148522725",
+     "TJSC-321677639697446266199769441872"
+    ],
+    "recusou": [
+     "STJ-940342",
+     "TJDFT-2d7e631a-2b77-43f6-8d69-b4093fecbb7d",
+     "TJDFT-2f326aaa-e291-4973-b7be-a4727e9ec6b7"
+    ],
+    "cite": [
+     "STJ-924074",
+     "TJDFT-5f7792e7-469a-4cca-9b41-0b93ddfa0862"
+    ],
+    "trechos": {
+     "STJ-924074": "não se mostra desproporcional, a justificar sua reavaliação em recurso especial, tendo em vista que o recorrido, além de passar 5 (cinco) dias internado no Hospital Geral do Estado e mais de seis meses sem poder trabalhar, quebrou o pé e os braços, com perda da movimentação da mão esquerda.",
+     "TJDFT-5f7792e7-469a-4cca-9b41-0b93ddfa0862": "8. O corte profundo na testa do autor viola sua personalidade, justificando a indenização por danos morais"
+    },
+    "caso": [
+     "No caso concreto, a parte autora {lesoes}. Essas lesões estão comprovadas pelos documentos médicos anexos e justificam a compensação por dano moral, que se requer seja fixada em {valor_moral}."
+    ],
+    "contra": "Em acidente sem ferimento, o STJ exige prova de situação que vá além do aborrecimento. Junte prontuário, atestados, fotos da lesão e notas de remédios.",
+    "rebate": [
+     "Embora o dano moral não se presuma nos acidentes sem vítima, verifica-se que, neste caso, houve lesão física comprovada."
+    ]
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "conserto",
+    "texto": "a condenação da parte ré ao pagamento de {valor_conserto}, a título de dano material, com correção monetária e juros legais"
+   },
+   {
+    "se": "renda",
+    "texto": "a condenação da parte ré ao pagamento de {valor_renda}, a título de lucros cessantes, com correção monetária e juros legais, e, se ficar provada a perda permanente da capacidade de trabalho, ao pagamento de pensão mensal na proporção dessa perda"
+   },
+   {
+    "se": "moral",
+    "texto": "a condenação da parte ré ao pagamento de {valor_moral}, a título de compensação por dano moral, com correção monetária e juros legais"
+   }
+  ],
+  "provas": [
+   "Boletim de ocorrência",
+   "Fotos e vídeos do local, da placa ou do semáforo e da posição dos veículos",
+   "Nome e endereço das testemunhas",
+   "Mensagens trocadas depois do acidente",
+   "Documento do seu veículo e consulta de quem é dono do outro",
+   "Três orçamentos, nota do conserto ou Tabela FIPE",
+   "Prontuário, atestados, fotos da lesão e notas de remédios",
+   "Extratos, notas ou contrato que mostrem a renda perdida"
+  ]
+ },
+ "reu": {
+  "quem": "Motorista ou dono do veículo processado",
+  "outro": "Pessoa que pede a indenização",
+  "acao": "CONTESTAÇÃO",
+  "campos": [
+   {
+    "id": "pedido",
+    "nome": "O que a outra parte pede",
+    "tipo": "longo",
+    "ex": "o pagamento do conserto e R$ 8.000,00 de dano moral"
+   },
+   {
+    "id": "versao",
+    "nome": "O que aconteceu, na sua versão",
+    "tipo": "longo",
+    "ex": "o veículo da parte autora mudou de faixa sem sinalizar e atingiu a lateral do veículo da parte ré"
+   },
+   {
+    "id": "falhas",
+    "nome": "O que falta nas provas da outra parte",
+    "tipo": "longo",
+    "ex": "há apenas o relato da parte autora, sem testemunha, vídeo ou foto da posição dos veículos"
+   },
+   {
+    "id": "conduta",
+    "nome": "O que a outra parte fez de errado",
+    "tipo": "longo",
+    "ex": "a parte autora conduzia motocicleta à noite com o farol apagado"
+   },
+   {
+    "id": "freada",
+    "nome": "O que o veículo da frente fez",
+    "tipo": "longo",
+    "ex": "o veículo da frente freou de repente, sem obstáculo ou semáforo adiante"
+   },
+   {
+    "id": "excesso",
+    "nome": "O que está cobrado a mais",
+    "tipo": "longo",
+    "ex": "o orçamento inclui peças do lado oposto ao da colisão"
+   },
+   {
+    "id": "sem_lesao",
+    "nome": "O que mostra que não houve dano moral",
+    "tipo": "longo",
+    "ex": "o boletim de ocorrência registra apenas danos nos veículos, sem pessoa ferida"
+   }
+  ],
+  "fatos": [
+   "A parte autora pede {pedido}, sob a alegação de que a parte ré é responsável pelo acidente de trânsito descrito na inicial.",
+   "Os fatos, contudo, não ocorreram da forma narrada. Na ocasião, {versao}."
+  ],
+  "argumentos": [
+   {
+    "id": "prova",
+    "titulo": "Não há prova de quem causou o acidente",
+    "topico": "Da ausência de prova da culpa",
+    "marcado": true,
+    "quando": "Use se há versões diferentes e a outra parte não tem vídeo, testemunha ou perícia.",
+    "fontes": [
+     "CPC 373 I",
+     "CC 186",
+     "CC 927"
+    ],
+    "texto": [
+     "A responsabilidade por acidente de trânsito entre particulares depende de conduta culposa, dano e nexo causal, conforme os arts. 186 e 927 do Código Civil. Nos termos do art. 373, I, do Código de Processo Civil, cabe à parte autora provar esses elementos."
+    ],
+    "aceitou": [
+     "TJSC-321731946846181028887793396315",
+     "TJDFT-592a0b04-4b31-4720-b0ec-fc03a5b1fc26",
+     "TJDFT-8b4313c6-c971-47a8-8e77-cec4880948ad",
+     "STJ-924669"
+    ],
+    "recusou": [
+     "TJSC-321752759912619887462139496300",
+     "TJSC-321714679082965389107148522725",
+     "TJDFT-0f3378fb-1081-42b0-ab8a-050f5b6cc115",
+     "TJDFT-4e220302-7163-4591-814f-7ffe19c6f156",
+     "TJDFT-2f326aaa-e291-4973-b7be-a4727e9ec6b7",
+     "STJ-950958",
+     "TJDFT-2d7e631a-2b77-43f6-8d69-b4093fecbb7d",
+     "STJ-924074"
+    ],
+    "cite": [
+     "TJSC-321731946846181028887793396315",
+     "TJDFT-8b4313c6-c971-47a8-8e77-cec4880948ad",
+     "TJDFT-592a0b04-4b31-4720-b0ec-fc03a5b1fc26"
+    ],
+    "trechos": {
+     "TJSC-321731946846181028887793396315": "A ausência de prova da culpa da condutora do veículo afasta a responsabilidade civil pelos danos causados no acidente de trânsito.",
+     "TJDFT-8b4313c6-c971-47a8-8e77-cec4880948ad": "11. Diante da divergência entre as versões e da insuficiência probatória para identificar o condutor responsável pela colisão, não cabe impor o dever de indenizar.",
+     "TJDFT-592a0b04-4b31-4720-b0ec-fc03a5b1fc26": "1. A responsabilidade civil por acidente de trânsito exige prova da culpa do agente. A prova pericial inconclusiva quanto à dinâmica do acidente, aliada à inexistência de outros elementos seguros de imputação, impõe a improcedência do pedido indenizatório."
+    },
+    "caso": [
+     "No caso concreto, {falhas}. Sem elemento que esclareça a dinâmica do acidente, não é possível atribuir culpa à parte ré. Logo, os pedidos devem ser julgados improcedentes."
+    ],
+    "contra": "Boletim feito pela polícia no local, vídeo, testemunha ou mensagem em que você admite a culpa derrubam este argumento. Se você tem provas da sua versão, junte agora."
+   },
+   {
+    "id": "vitima",
+    "titulo": "A culpa foi da outra parte, no todo ou em parte",
+    "topico": "Da culpa exclusiva ou concorrente da vítima",
+    "marcado": false,
+    "quando": "Use se quem pede a indenização desrespeitou regra de trânsito e isso ajudou a causar o acidente.",
+    "fontes": [
+     "CC 945",
+     "CPC 373 II"
+    ],
+    "texto": [
+     "A culpa exclusiva da vítima rompe o nexo causal e afasta o dever de indenizar. Se houver culpa das duas partes, o art. 945 do Código Civil determina que a indenização seja fixada de acordo com a gravidade da culpa da vítima em confronto com a de quem causou o dano.",
+     "A demonstração desse fato compete à parte ré, nos termos do art. 373, II, do Código de Processo Civil."
+    ],
+    "aceitou": [
+     "TJSC-321729181641889319147842661895",
+     "TJSC-321728406785040778687819840865",
+     "STJ-939452",
+     "TJSC-321711905712729288027680037521",
+     "STJ-956871"
+    ],
+    "recusou": [
+     "STJ-000860620",
+     "STJ-924074",
+     "STJ-951892",
+     "TJSC-321714679082965389107148522725",
+     "TJDFT-4e220302-7163-4591-814f-7ffe19c6f156",
+     "TJSC-321752759912619887462139496300",
+     "TJSC-321729069763393130360402369223",
+     "TJDFT-ccab570f-befa-40c2-b3c7-a1b0c3f9c874",
+     "TJDFT-2f326aaa-e291-4973-b7be-a4727e9ec6b7",
+     "TJDFT-0f3378fb-1081-42b0-ab8a-050f5b6cc115",
+     "TJSC-321734611353965728567299819579",
+     "STJ-000819616",
+     "STJ-1382464"
+    ],
+    "cite": [
+     "STJ-956871",
+     "TJSC-321728406785040778687819840865"
+    ],
+    "trechos": {
+     "STJ-956871": "3. A fundamentação é suficiente quando o acórdão explicita, com base nas circunstâncias do caso, o comportamento culposo de pedestre e condutor e aplica o art. 945 do CC para graduar a responsabilidade concorrente",
+     "TJSC-321728406785040778687819840865": "6. A conduta do motociclista, em violação ao art. 40, I, do CTB, foi determinante para a ocorrência do acidente, impossibilitando sua visualização pelo condutor do automóvel."
+    },
+    "caso": [
+     "No caso concreto, {conduta}. Essa conduta foi determinante para o acidente e afasta o dever de indenizar. Se também for reconhecida culpa da parte ré, a indenização deve ser reduzida na proporção da culpa de cada parte."
+    ],
+    "contra": "Este argumento é recusado na maioria das decisões lidas, quase sempre por falta de prova. Alegar excesso de velocidade sem medição ou testemunha não basta, e dirigir sem habilitação, sozinho, não prova culpa."
+   },
+   {
+    "id": "traseira",
+    "titulo": "Quem vai na frente também pode ter culpa",
+    "topico": "Do afastamento da presunção na colisão traseira",
+    "marcado": false,
+    "quando": "Use se você bateu atrás, mas o veículo da frente freou sem motivo ou fez manobra inesperada.",
+    "fontes": [
+     "CTB 29 II",
+     "CTB 42"
+    ],
+    "texto": [
+     "A presunção de culpa de quem colide na traseira decorre do dever de guardar distância, previsto no art. 29, II, do Código de Trânsito Brasileiro. Essa presunção é relativa e admite prova em contrário.",
+     "O art. 42 do mesmo Código proíbe o condutor de frear bruscamente o veículo, salvo por razões de segurança."
+    ],
+    "aceitou": [
+     "TJDFT-2d7e631a-2b77-43f6-8d69-b4093fecbb7d",
+     "STJ-927591",
+     "STJ-924669"
+    ],
+    "recusou": [
+     "TJSC-321752759912619887462139496300",
+     "TJSC-321738877711348618544553021723",
+     "TJSC-321729069763393130360402369223",
+     "TJSC-321731955617605502368716399449",
+     "TJDFT-ccab570f-befa-40c2-b3c7-a1b0c3f9c874",
+     "TJDFT-0568289d-b7f3-4015-93d7-5f37aa33147f"
+    ],
+    "cite": [
+     "STJ-927591",
+     "TJDFT-2d7e631a-2b77-43f6-8d69-b4093fecbb7d"
+    ],
+    "trechos": {
+     "STJ-927591": "4. A presunção de culpa do condutor que colide na parte traseira do veículo à sua frente é relativa e admite prova em contrário.",
+     "TJDFT-2d7e631a-2b77-43f6-8d69-b4093fecbb7d": "12. A conclusão de que a condutora do veículo do autor não mantinha distância de segurança não se sustenta diante das peculiaridades do caso concreto. A prova produzida evidencia que a colisão decorreu de frenagem abrupta e inesperada do veículo precedente, provocada por reação desproporcional do próprio condutor, circunstância apta a romper o nexo lógico que normalmente justifica a presunção de culpa nas colisões traseiras."
+    },
+    "caso": [
+     "No caso concreto, {freada}. Logo, a colisão decorreu da conduta de quem dirigia o veículo da frente, o que afasta a presunção de culpa."
+    ],
+    "contra": "Sem prova da freada brusca, quem bate atrás perde. Procure vídeo, testemunha ou mensagem em que a outra pessoa admita o que fez."
+   },
+   {
+    "id": "valor",
+    "titulo": "Só se paga o prejuízo provado",
+    "topico": "Dos limites da indenização",
+    "marcado": true,
+    "quando": "Use para limitar o valor, mesmo que haja condenação.",
+    "fontes": [
+     "CC 944",
+     "CC 403"
+    ],
+    "texto": [
+     "Em caso de condenação, a indenização deve limitar-se ao prejuízo comprovado. O art. 944 do Código Civil estabelece que ela se mede pela extensão do dano, e o art. 403 restringe as perdas e danos aos prejuízos que decorram do fato de forma direta e imediata."
+    ],
+    "aceitou": [
+     "TJSC-321714679082965389107148522725",
+     "STJ-940342",
+     "TJDFT-84579905-2044-4901-b1cc-82e4f190ba1b",
+     "TJDFT-32c7d8c2-cc06-42f3-8d08-ad4c672c8b3d",
+     "TJSC-321731404797273373313599219706",
+     "TJDFT-2f326aaa-e291-4973-b7be-a4727e9ec6b7"
+    ],
+    "recusou": [
+     "TJSC-321731404797273373313604003131",
+     "TJDFT-0f3378fb-1081-42b0-ab8a-050f5b6cc115"
+    ],
+    "cite": [
+     "STJ-940342",
+     "TJSC-321714679082965389107148522725",
+     "TJDFT-84579905-2044-4901-b1cc-82e4f190ba1b"
+    ],
+    "trechos": {
+     "STJ-940342": "2. Quanto aos danos materiais relativos à depreciação do veículo, o laudo pericial vinculou a depreciação ocorrida à qualidade do reparo realizado por terceiro - oficina autorizada escolhida pela parte autora e acionada por sua seguradora, sem participação da empresa ré - e não ao sinistro em si, não havendo nexo causal direto e imediato entre a conduta da recorrente e o dano, conforme exigido pelo artigo 403 do Código Civil.",
+     "TJSC-321714679082965389107148522725": "DANOS MATERIAIS. REDUÇÃO PARCIAL. DESPESAS MÉDICAS E CAPACETES COMPROVADOS, PORÉM VALOR DE CONSERTO DA MOTO FIXADO SEM ATENDER MENOR ORÇAMENTO.",
+     "TJDFT-84579905-2044-4901-b1cc-82e4f190ba1b": "1. A indenização por dano material depende de comprovação inequívoca do prejuízo, não se admite com base em presunção, prova insuficiente ou dano hipotético."
+    },
+    "caso": [
+     "No caso concreto, {excesso}. Assim, a parcela sem comprovação deve ser excluída, e o conserto deve observar o orçamento de menor valor."
+    ],
+    "contra": "Contestar o valor de forma genérica não funciona. Aponte a peça, o serviço ou o gasto que não tem ligação com o acidente e, se puder, junte outro orçamento."
+   },
+   {
+    "id": "moral",
+    "titulo": "Batida sem ferido não gera dano moral automático",
+    "topico": "Da inexistência de dano moral",
+    "marcado": false,
+    "quando": "Use se há pedido de dano moral e ninguém se feriu.",
+    "fontes": [
+     "CPC 373 I"
+    ],
+    "texto": [
+     "No acidente de trânsito sem vítima, o prejuízo é, em regra, patrimonial. O dano moral não se presume nessa hipótese e exige prova de ofensa concreta a direito da personalidade, ônus que compete à parte autora, nos termos do art. 373, I, do Código de Processo Civil."
+    ],
+    "aceitou": [
+     "STJ-940342",
+     "TJDFT-2d7e631a-2b77-43f6-8d69-b4093fecbb7d",
+     "TJDFT-2f326aaa-e291-4973-b7be-a4727e9ec6b7"
+    ],
+    "recusou": [
+     "STJ-000847551",
+     "STJ-924074",
+     "TJSC-321727895208380374542954275431",
+     "STJ-1452507",
+     "TJDFT-84579905-2044-4901-b1cc-82e4f190ba1b",
+     "TJDFT-5f7792e7-469a-4cca-9b41-0b93ddfa0862",
+     "TJSC-321714679082965389107148522725",
+     "TJSC-321677639697446266199769441872"
+    ],
+    "cite": [
+     "STJ-940342",
+     "TJDFT-2f326aaa-e291-4973-b7be-a4727e9ec6b7"
+    ],
+    "trechos": {
+     "STJ-940342": "3. A jurisprudência do Superior Tribunal de Justiça estabelece que, em acidentes automobilísticos sem vítimas, o dano moral não se presume, exigindo-se a comprovação de circunstâncias que extrapolem o mero aborrecimento. No caso, não demonstradas circunstâncias excepcionais, não se justifica a compensação pecuniária por danos morais.",
+     "TJDFT-2f326aaa-e291-4973-b7be-a4727e9ec6b7": "3. A compensação por danos morais em acidente de trânsito sem vítimas somente é admissível mediante demonstração concreta de violação aos direitos da personalidade."
+    },
+    "caso": [
+     "No caso concreto, {sem_lesao}. Ausente circunstância que ultrapasse o prejuízo material, o pedido de compensação por dano moral não comporta acolhimento."
+    ],
+    "contra": "As decisões contrárias tratam de vítimas com ferimentos. Se houve lesão, o pedido costuma ser aceito, e a discussão passa a ser o valor."
+   }
+  ],
+  "pedidos": [
+   {
+    "texto": "a improcedência dos pedidos"
+   },
+   {
+    "se": "vitima",
+    "texto": "subsidiariamente, a redução da indenização na proporção da culpa da parte autora"
+   },
+   {
+    "se": "moral",
+    "texto": "a rejeição do pedido de compensação por dano moral"
+   },
+   {
+    "se": "valor",
+    "texto": "subsidiariamente, em caso de condenação, a limitação da indenização ao prejuízo comprovado"
+   }
+  ],
+  "provas": [
+   "Boletim de ocorrência, se a sua versão foi registrada",
+   "Fotos e vídeos do local e dos veículos",
+   "Nome e endereço das testemunhas",
+   "Mensagens trocadas depois do acidente",
+   "Orçamento próprio para o mesmo conserto",
+   "Apólice de seguro, se houver",
+   "Se o veículo já tinha sido vendido: recibo e prova da entrega antes do acidente"
+  ]
+ }
+}

@@ -1,5 +1,5 @@
-import test from "node:test"; import assert from "node:assert/strict";
-import { aDecidir, areaDe, AREAS } from "../indexador/adecidir.mjs"; import { filtrar } from "../site/a-decidir.js"; import { aDecidir as cartao, cortar } from "../site/pecas.js";
+import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
+import { aDecidir, areaDe, AREAS } from "../indexador/adecidir.mjs"; import { filtrar, sugerirPendentes, previaPendente } from "../site/a-decidir.js"; import { aDecidir as cartao, cortar } from "../site/pecas.js";
 
 const stj = (x) => ({ tipo: "Tema", numero: 1, situacao: "Afetado", questao: "Questão", tese: "", afetado: "2026-01-02", julgado: "", link: "https://stj/x", ...x });
 const prec = { temas: [stj({ numero: 1463, questao: "Definir a obrigatoriedade de custeio de musicoterapia, pela operadora de plano de saúde", suspende: "recurso", ordem: "Há determinação de suspensão dos recursos." }), stj({ numero: 1510, afetado: "2026-12-21", orgao: "S2" }), stj({ numero: 9, tese: "Já decidido" }), stj({ numero: 1464, porPublicar: true })],
@@ -25,7 +25,22 @@ test("área pela questão, quando nenhum tema do site cita o item", () => {
 });
 test("filtro da página: palavras sem acento, tribunal, área e processos parados", () => {
   const l = aDecidir(temas, prec), n = (f) => filtrar(l, f).map((x) => x.n);
-  assert.deepEqual(n({ texto: "operadora saude" }), [1463]); assert.deepEqual(n({ para: true }), [1463]); assert.deepEqual(n({ t: "TST" }), [315]); assert.deepEqual(n({ texto: "consorcio" }), []);
+  assert.deepEqual(n({ texto: "operadora saude" }), [1463]); assert.deepEqual(n({ texto: "Tema 1.463" }), [1463]); assert.deepEqual(n({ para: true }), [1463]); assert.deepEqual(n({ t: "TST" }), [315]); assert.deepEqual(n({ texto: "consorcio" }), []);
+});
+test("sugestões com preview em Julgamentos pendentes: número, assunto, fallback entre filtros e combobox", () => {
+  const l = aDecidir(temas, prec);
+  const s1 = sugerirPendentes(l, { texto: "1.463" });
+  assert.equal(s1.itens[0].item.n, 1463);
+  assert.equal(s1.foraDoFiltro, false);
+  assert.match(previaPendente(s1.itens[0].item), /STJ · Consumidor, bancos e saúde · Para processos · Definir a obrigatoriedade/);
+  // Conflito de tribunal (filtro em TST mas busca por Tema 1485 do STF)
+  const s2 = sugerirPendentes(l, { texto: "Tema 1485 STF", t: "TST" });
+  assert.equal(s2.foraDoFiltro, true);
+  assert.equal(s2.itens[0].item.n, 1485);
+  // Página a-decidir.html tem combobox + listbox #sugestoes
+  const pagina = fs.readFileSync("site/a-decidir.html", "utf8");
+  assert.match(pagina, /role="combobox"[^>]*aria-controls="sugestoes"/);
+  assert.match(pagina, /id="sugestoes" class="sugestoes" role="listbox"/);
 });
 test("cartão da questão: diz quem para, sem inventar quando a lista não informa", () => {
   const base = { nome: "Tema 1 do STJ", link: "https://stj/1", questao: "Q <b>", temas: [] };

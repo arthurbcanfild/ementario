@@ -1,7 +1,7 @@
 // Servidor do plugin: recebe pedidos no padrão MCP (Claude, ChatGPT) em /mcp e mostra a mesma pesquisa em página simples em /pesquisa.
 // Só leitura, sem login e sem guardar nada. Função pura de Request para Response: roda em qualquer hospedagem.
-import { Consulta, Engano, textoDaPesquisa, textoDaComparacao, textoDoNumero, textoDoTema, textoDosTribunais } from "./consulta.mjs";
-import { CONFIG, RESULTADOS } from "../site/config.js"; import { esc } from "../site/formatar.js";
+import { Consulta, Engano, textoDaPesquisa, textoDaComparacao, textoDoNumero, textoDoTema, textoDosTribunais, textoDosPendentes, textoDoDanoMoral, textoDosJuros } from "./consulta.mjs";
+import { CONFIG, RESULTADOS } from "../site/config.js"; import { OFICIAL } from "../site/oficial.js"; import { esc } from "../site/formatar.js";
 
 const VERSOES = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"], LIMITE = 1e5;
 export const INSTRUCOES = `Ementário: pesquisa pública e gratuita de acórdãos brasileiros dos últimos cinco anos (STF, STJ, TJSC, TRF4 e outros), com ementas oficiais.
@@ -11,10 +11,11 @@ Como usar:
 3. Faça de 2 a 4 pesquisas com termos diferentes antes de concluir. Se vierem menos de 5 acórdãos, simplifique os termos.
 4. Procure os dois lados: repita com resultado "aceitou" e "em_parte", e depois com "negou".
 5. Se a pessoa disse a câmara ou o relator, use os filtros camara e relator; para ver se as câmaras divergem, use comparar_camaras.
-6. Leia as ementas antes de dizer o entendimento. O placar é do recurso, não de quem ganhou: negar o recurso do plano de saúde é vitória do paciente.
-7. Responda: o entendimento em uma ou duas frases; quantos acórdãos foram achados e lidos; as decisões contrárias e o que mudou o resultado; as citações copiadas como vieram, com o link oficial.
-8. Cite só o que esta ferramenta devolveu. Nunca complete com julgado de memória. Se não achou, diga que não achou.
-9. Avise que a base pode não ter todos os julgados e que o inteiro teor deve ser conferido antes de citar em peça.`;
+6. Para saber se há repetitivo ou repercussão geral pendente ou suspendendo processos, use ver_pendentes. Para valores de dano moral ou taxa média de juros do Banco Central no TJSC, use consultar_dano_moral e consultar_juros.
+7. Leia as ementas antes de dizer o entendimento. O placar é do recurso, não de quem ganhou: negar o recurso do plano de saúde é vitória do paciente.
+8. Responda: o entendimento em uma ou duas frases; quantos acórdãos foram achados e lidos; as decisões contrárias e o que mudou o resultado; as citações copiadas como vieram, com o link oficial.
+9. Cite só o que esta ferramenta devolveu. Nunca complete com julgado de memória. Se não achou, diga que não achou.
+10. Avise que a base pode não ter todos os julgados e que o inteiro teor deve ser conferido antes de citar em peça.`;
 
 const LEITURA = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, texto = (description) => ({ type: "string", description });
 const TRIBUNAIS = { type: "array", items: { type: "string" }, maxItems: 4, description: 'Siglas, até 4. Ex.: ["TJSC"]. Vazio: STF, STJ, TJSC e TRF4. Veja todos em listar_tribunais.' };
@@ -36,6 +37,12 @@ export const FERRAMENTAS = [
     inputSchema: { type: "object", required: ["processo"], additionalProperties: false, properties: { processo: texto("Número completo. Ex.: 5014093-60.2026.8.24.0022 ou REsp 2160810"), tribunal: texto("Sigla, se souber.") } }, fazer: async (c, x) => textoDoNumero(await c.decisao(x)) },
   { name: "ver_tema", title: "Ver tema pronto", annotations: LEITURA, description: "Resumo pronto de assuntos frequentes: resposta curta, pontos com citações, números, súmulas, temas repetitivos e lei nova. Sem `tema`, lista todos.",
     inputSchema: { type: "object", additionalProperties: false, properties: { tema: texto("Código ou assunto. Ex.: alimentos-avoengos") } }, fazer: async (c, x) => textoDoTema(await c.tema(x)) },
+  { name: "ver_pendentes", title: "Ver temas pendentes de julgamento", annotations: LEITURA, description: "Lista temas repetitivos e de repercussão geral ainda não julgados (ou sem tese publicada) no STJ, STF e TST, indicando quais suspendem processos.",
+    inputSchema: { type: "object", additionalProperties: false, properties: { consulta: texto("Palavras-chave do assunto. Ex.: plano de saúde, revisão, FGTS"), tribunal: texto("Filtrar por tribunal: STJ, STF ou TST."), area: texto("Filtrar por área do direito. Ex.: Civil, Tributário, Trabalhista."), so_suspensos: { type: "boolean", description: "Se true, mostra apenas questões com ordem de suspensão de processos." } } }, fazer: async (c, x) => textoDosPendentes(await c.pendentes(x)) },
+  { name: "consultar_dano_moral", title: "Consultar valores de dano moral no TJSC", annotations: LEITURA, description: "Consulta a distribuição real de valores de dano moral fixados pelo TJSC desde 2024 por assunto e por câmara, com faixa central, valor mais comum e exemplos com link oficial. Sem `assunto`, lista todos os assuntos.",
+    inputSchema: { type: "object", additionalProperties: false, properties: { assunto: texto("Código ou nome do assunto. Ex.: voo, nome-negativado, plano-de-saude, erro-medico."), camara: texto("Filtrar por câmara do TJSC. Ex.: 1ª Câmara de Direito Civil."), valor: { type: "number", description: "Valor em reais para comparar com as decisões do TJSC. Ex.: 10000." } } }, fazer: async (c, x) => textoDoDanoMoral(await c.danoMoral(x)) },
+  { name: "consultar_juros", title: "Consultar juros médios do Banco Central e TJSC", annotations: LEITURA, description: "Consulta a taxa média de juros do Banco Central por tipo de crédito e mês (AAAA-MM), compara com a taxa de um contrato e mostra como o TJSC decidiu em casos na mesma faixa. Sem `tipo`, lista os 21 tipos de crédito.",
+    inputSchema: { type: "object", additionalProperties: false, properties: { tipo: texto("Código da série do BC ou nome do crédito. Ex.: empréstimo pessoal, veículo, 25464."), mes: texto("Mês da contratação no formato AAAA-MM. Padrão: último mês disponível."), taxa_mensal: { type: "number", description: "Taxa mensal do contrato em %. Ex.: 4.5." }, taxa_anual: { type: "number", description: "Taxa anual do contrato em %, usada se taxa_mensal não for informada." }, camara: texto("Filtrar decisões do TJSC por câmara.") } }, fazer: async (c, x) => textoDosJuros(await c.juros(x)) },
   { name: "listar_tribunais", title: "Ver tribunais da base", annotations: LEITURA, description: "Tribunais disponíveis, com quantidade, período e o que falta em cada um.",
     inputSchema: { type: "object", additionalProperties: false, properties: {} }, fazer: async (c) => textoDosTribunais(await c.tribunais()) },
 ];
@@ -82,7 +89,7 @@ export function criar(consulta = new Consulta(), espera = 45000) {
       const r = await usar("pesquisar_jurisprudencia", { consulta: g("q"), tribunais: g("tribunal"), resultado: g("resultado"), materia: g("materia"), camara: g("camara"), relator: g("relator"), de: g("de"), ate: g("ate"), ordem: g("ordem"), pagina: g("pagina") });
       return pagina(`${g("q") ?? "Pesquisa"} | ${CONFIG.nome}`, `<h1>${CONFIG.nome}</h1><pre>${esc(r.content[0].text)}</pre>`, r.isError ? 400 : 200);
     }
-    if (rota === "/") return pagina(`${CONFIG.nome} para IAs`, `<h1>${CONFIG.nome} para IAs</h1><p>Este endereço liga o <a href="${CONFIG.endereco}">${CONFIG.nome}</a> ao Claude e ao ChatGPT. O endereço do conector é <b>${esc(u.origin)}/mcp</b>.</p><h2>Privacidade</h2><p>Recebemos só os termos que a IA pesquisa. Eles não são guardados por nós nem usados para outra coisa. Não há login nem cookie. A hospedagem pode registrar por pouco tempo dados técnicos do acesso. O que você escreve na conversa segue as regras da IA que você usa.</p><h2>Uso</h2><p>Ementas oficiais e públicas. A base pode não ter todos os julgados: confira no site do tribunal antes de citar. Contato: ${esc(CONFIG.contato)}.</p>`);
-    return pagina("Não encontrado", `<h1>Não encontrado</h1><p><a href="${CONFIG.endereco}">Ir para o ${CONFIG.nome}</a></p>`, 404);
+    if (rota === "/") return pagina(`${CONFIG.nome} para IAs`, `<h1>${CONFIG.nome} para IAs</h1><p>Este endereço liga o <a href="${OFICIAL}">${CONFIG.nome}</a> ao Claude, ao ChatGPT, ao Antigravity e ao Gemini CLI. O endereço do conector é <b>${esc(u.origin)}/mcp</b>.</p><h2>Privacidade</h2><p>Recebemos só os termos que a IA pesquisa. Eles não são guardados por nós nem usados para outra coisa. Não há login nem cookie. A hospedagem pode registrar por pouco tempo dados técnicos do acesso. O que você escreve na conversa segue as regras da IA que você usa.</p><h2>Uso</h2><p>Ementas oficiais e públicas. A base pode não ter todos os julgados: confira no site do tribunal antes de citar. Contato: ${esc(CONFIG.contato)}.</p>`);
+    return pagina("Não encontrado", `<h1>Não encontrado</h1><p><a href="${OFICIAL}">Ir para o ${CONFIG.nome}</a></p>`, 404);
   };
 }

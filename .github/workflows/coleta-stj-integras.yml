@@ -1,0 +1,26 @@
+name: Coleta das íntegras do STJ
+# Só à mão. Completa o STJ com o conjunto de íntegras dos dados abertos (coleta/stj_integras.py), uma base por ano de publicação.
+# Um pedido por vez em cada máquina e duas máquinas no máximo: com seis pedidos ao mesmo tempo o portal passou a recusar.
+# Cada execução continua de onde a anterior parou.
+on:
+  workflow_dispatch:
+    inputs:
+      ha: { default: "[0, 1, 2, 3, 4]", description: "Anos atrás, do mais novo ao mais antigo. Ex.: [0] só o ano atual" }
+permissions:
+  contents: write
+jobs:
+  ano:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: { ha: "${{ fromJSON(inputs.ha) }}" }
+    name: há ${{ matrix.ha }} anos
+    concurrency: { group: "stj-integras-${{ matrix.ha }}", cancel-in-progress: false }
+    env: { GH_TOKEN: "${{ github.token }}", HA: "${{ matrix.ha }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q testes/test_regras.py testes/test_stj_integras.py
+      - run: coleta/estado.sh baixar STJ   # para não repetir o que já veio pelos espelhos
+      - run: coleta/coletar.sh STJ-integras stj_integras.py "ano-$HA"

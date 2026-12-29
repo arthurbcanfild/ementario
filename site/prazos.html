@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de prazos processuais | Ementário</title>
+<meta name="description" content="Calcule prazos processuais gratuitos no CPC, Juizados Especiais, CLT e CPP, com feriados nacionais, recesso forense, prazo em dobro e suspensões locais.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="cor.js"></script>
+<link rel="stylesheet" href="estilo.css">
+<link rel="modulepreload" href="prazos.js">
+<link rel="modulepreload" href="nucleo/prazos.js">
+<link rel="modulepreload" href="textos_calculo.js">
+<link rel="modulepreload" href="guardados.js">
+</head>
+<body>
+<header class="topo">
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="peticoes.html">Petições</a><a href="calculos.html" aria-current="page">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="capa topo-conta"><div class="largura">
+    <a href="calculos.html" class="voltar">Todos os cálculos</a>
+    <h1>Prazos processuais</h1>
+    <p>Conte dias úteis ou corridos com feriados nacionais e recesso forense.</p>
+  </div></div>
+</header>
+<main class="largura calculo">
+<form id="conta" autocomplete="off" novalidate>
+  <section>
+    <h2>Dados do prazo</h2>
+    <div class="campos inteira">
+      <label><span>Regra de contagem</span>
+        <select name="rito">
+          <option value="cpc">CPC / Cível (dias úteis)</option>
+          <option value="jec">Juizado Especial Cível (dias úteis)</option>
+          <option value="clt">Trabalhista — CLT (dias úteis)</option>
+          <option value="cpp">Penal — CPP (dias corridos)</option>
+        </select>
+      </label>
+    </div>
+    <div class="campos">
+      <label><span>Data da intimação ou publicação</span><input type="date" name="dataBase"></label>
+      <label><span>Prazo (dias)</span><input type="number" name="dias" min="1" max="365" value="15" inputmode="numeric"></label>
+    </div>
+    <div class="atalhos-prazo" role="group" aria-label="Prazos frequentes">
+      <button type="button" class="botao leve" data-dias="5">5 dias</button>
+      <button type="button" class="botao leve" data-dias="8">8 dias</button>
+      <button type="button" class="botao leve" data-dias="10">10 dias</button>
+      <button type="button" class="botao leve" data-dias="15">15 dias</button>
+      <button type="button" class="botao leve" data-dias="30">30 dias</button>
+    </div>
+    <label class="confere"><input type="checkbox" name="dobro"><span>Prazo em dobro (Fazenda Pública, Ministério Público, Defensoria ou litisconsortes físicos)</span></label>
+  </section>
+  <details class="ajuste" id="ajustesPrazo">
+    <summary>Recesso, pontos facultativos e feriados locais<small></small></summary>
+    <div class="opcao">
+      <label class="confere"><input type="checkbox" name="recesso" checked><span>Suspender no recesso forense (20/12 a 20/01)</span></label>
+      <label class="confere"><input type="checkbox" name="carnaval" checked><span>Considerar segunda e terça de Carnaval como dias não úteis</span></label>
+      <label class="confere"><input type="checkbox" name="corpusChristi" checked><span>Considerar Corpus Christi como dia não útil</span></label>
+      <div id="suspensoes"></div>
+      <button class="botao texto" type="button" id="maisSuspensao">+ Adicionar feriado local ou suspensão</button>
+      <p class="nota">Feriados estaduais, municipais e portarias do tribunal (como indisponibilidade do sistema) variam por comarca e devem ser conferidos no calendário oficial.</p>
+    </div>
+  </details>
+  <button class="botao texto" type="button" id="limpar">Limpar cálculo</button>
+</form>
+<section id="resultado" aria-live="polite"></section>
+</main>
+<div class="recado" id="recado" role="status" hidden></div>
+<footer class="pe"><div class="largura">
+  <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>
+  <p><a href="sobre.html">Como funciona</a><a href="ia.html">Perguntar pela sua IA</a><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
+</div></footer>
+<noscript><p class="largura">Esta página precisa de JavaScript ligado.</p></noscript>
+<script type="module" src="prazos.js"></script>
+</body>
+</html>

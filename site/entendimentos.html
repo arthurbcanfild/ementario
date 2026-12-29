@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Temas prontos | Ementário</title>
-<meta name="description" content="Como os tribunais vêm decidindo assuntos comuns: resumo, números por ano e decisões dos dois lados, com link oficial.">
+<title>Jurisprudência por tema e área do direito | Ementário</title>
+<meta name="description" content="Explore temas de direito civil, família, consumidor, criminal e trabalhista, com entendimentos dos tribunais, estatísticas e acórdãos com fonte oficial.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,34 +13,58 @@
 <link rel="stylesheet" href="estilo.css">
 <link rel="modulepreload" href="fonte_web.js">
 <link rel="modulepreload" href="pecas.js">
+<link rel="modulepreload" href="preferencias-leitura.js">
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="formatar.js">
+<link rel="modulepreload" href="icones.js">
+<link rel="modulepreload" href="nucleo/citar.js">
+<link rel="modulepreload" href="divisorias.js">
 <link rel="modulepreload" href="sugestoes.js">
 <link rel="modulepreload" href="comparar.js">
 <link rel="modulepreload" href="nucleo/texto.js">
 <link rel="modulepreload" href="nucleo/busca.js">
+<link rel="modulepreload" href="nucleo/legislacao.js">
+<link rel="modulepreload" href="nucleo/citacoes.js">
 <link rel="modulepreload" href="nucleo/quem.js">
+<link rel="modulepreload" href="nucleo/desfecho.js">
 <link rel="modulepreload" href="guardados.js">
 <link rel="modulepreload" href="nucleo/sinonimos.js">
+<link rel="modulepreload" href="pesquisa-inteligente.js">
+<link rel="modulepreload" href="colecoes.js">
+<link rel="modulepreload" href="legislacao-catalogo.js">
 </head>
-<body>
+<body class="catalogo">
 <header class="topo">
-  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html" aria-current="page">Temas</a><a href="calculadora.html"><span class="so-largo">Calculadora</span><span class="so-cel">Cálculo</span></a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html" aria-current="page">Temas</a><a href="peticoes.html">Petições</a><a href="calculos.html">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
   <div class="capa"><div class="largura">
-    <h1>Temas prontos</h1>
+    <a class="voltar" id="voltarAreas" href="entendimentos.html" hidden>Todas as áreas</a>
+    <div class="pasta-aberta"><span id="desenhoArea" hidden></span><h1 id="tituloTemas">Temas por <em>área</em></h1><p id="quantosArea" hidden></p></div>
+    <div class="ordem modo-temas" id="modoTemas" role="group" aria-label="Modo de navegação">
+      <button type="button" data-modo="assunto" aria-pressed="true">Por assunto</button>
+      <button type="button" data-modo="legislacao" aria-pressed="false">Catálogo de leis</button>
+    </div>
+    <p id="descricaoCatalogoLeg" class="descricao-catalogo-leg" hidden>Explore os artigos mais citados e abra a pesquisa de acórdãos.</p>
     <form id="filtro" role="search" hidden>
-      <div class="caixa"><input id="f" type="search" enterkeyhint="done" autocomplete="off" aria-label="Procurar um tema" aria-controls="temas" placeholder="Procurar tema: pensão, pix…"></div>
-      <div class="opcoes-temas"><label class="do-estado" id="caixaEstado" hidden>Estado para comparar <select id="estado"></select></label>
+      <div class="caixa">
+        <svg class="lupa" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input id="f" type="search" enterkeyhint="done" autocomplete="off" aria-label="Procurar um tema" aria-controls="temas" placeholder="Buscar em todos os temas"></div>
+      <details class="preferencias" id="preferencias">
+        <summary>Comparar tribunais<span id="filtrosTemas"></span> <button class="ajuda-icone" type="button" data-ajuda="Veja onde o entendimento do tribunal estadual difere dos tribunais superiores." aria-label="Ajuda: Comparar tribunais">?</button></summary>
+        <div class="opcoes-temas"><label class="do-estado" id="caixaEstado" hidden>Estado para comparar <select id="estado"></select></label>
       <label class="so-diferem" id="caixaDif" hidden><input type="checkbox" id="dif"> <span id="nomeDif">Só onde STJ e TJSC diferem</span></label></div>
+      </details>
     </form>
   </div></div>
 </header>
 <main class="largura">
-<a class="chamada-ia" href="a-decidir.html"><b>O que o STJ e o STF ainda vão decidir</b></a>
-<p id="quantos" role="status" hidden></p>
+<div class="estado-temas">
+  <button type="button" id="todasAreas" class="ler" hidden>Todas as áreas</button>
+  <p id="quantos" role="status" hidden></p>
+</div>
 <div id="temas"><p class="carregando">Carregando…</p></div>
 <div id="naBase"></div>
-<noscript><p>Esta página precisa de JavaScript ligado.</p></noscript>
+<p class="links-temas"><a href="sumulas.html">Súmulas, teses e enunciados</a> <a href="a-decidir.html">Julgamentos pendentes no STJ, STF e TST</a></p>
+<noscript><p>Para usar a pesquisa e os filtros, ative o JavaScript.</p></noscript>
 </main>
 <footer class="pe"><div class="largura">
   <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>

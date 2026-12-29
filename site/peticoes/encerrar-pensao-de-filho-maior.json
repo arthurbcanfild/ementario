@@ -1,0 +1,671 @@
+{
+ "slug": "encerrar-pensao-de-filho-maior",
+ "tema": "fim-da-pensao",
+ "titulo": "Encerrar a pensão de filho maior",
+ "area": "Família e sucessões",
+ "frase": "O filho fez 18 anos e quem paga quer parar, ou o filho ainda precisa e quer manter a pensão.",
+ "modelo": {
+  "nome": "modelo de guarda com exoneração de alimentos, da Escola da Defensoria Pública do Distrito Federal",
+  "link": "https://escola.defensoria.df.gov.br/wp-content/uploads/2022/08/Modelo-5-Peticao-Inicial-Guarda-modificacao-com-exoneracao-da-obrigacao-alimentar.doc"
+ },
+ "empresa": {
+  "autor": false,
+  "reu": false
+ },
+ "juizo": "familia",
+ "partes": {
+  "autor": "Quem paga a pensão",
+  "reu": "Filho ou filha maior de idade"
+ },
+ "ajudaCausa": "Em branco, o site usa 12 meses da pensão de hoje.",
+ "avisos": [
+  "Precisa de advogado(a) ou da Defensoria Pública, que atende de graça quem não pode pagar.",
+  "A pensão não acaba sozinha aos 18 anos. É preciso uma decisão do juiz, mesmo que os dois lados concordem. Se há acordo, basta pedir a homologação dele."
+ ],
+ "autor": {
+  "quem": "Quem paga a pensão",
+  "outro": "Filho ou filha maior de idade",
+  "acao": "AÇÃO DE EXONERAÇÃO DE ALIMENTOS",
+  "citacao": "a citação da parte ré para comparecer à audiência e apresentar contestação, nos termos do art. 5º da Lei 5.478/1968, sob pena de revelia e confissão quanto à matéria de fato, conforme o art. 7º da mesma Lei",
+  "avisos": [
+   "Até o juiz decidir, vale a pensão de hoje. Parar ou diminuir por conta própria gera dívida, que pode levar à prisão.",
+   "Se há filhos menores na mesma pensão, diga na petição quanto cabe a cada um. O pedido só atinge a parte de quem fez 18 anos."
+  ],
+  "campos": [
+   {
+    "id": "pensao_atual",
+    "nome": "Pensão de hoje",
+    "tipo": "texto",
+    "ex": "30% do salário mínimo",
+    "ajuda": "Como está escrito na decisão ou no acordo."
+   },
+   {
+    "id": "origem",
+    "nome": "Quando e onde ela foi fixada",
+    "tipo": "longo",
+    "ex": "por acordo homologado em maio de 2022, no processo nº 0000000-00.2022.8.24.0000"
+   },
+   {
+    "id": "nascimento_filho",
+    "nome": "Nascimento do filho ou da filha",
+    "tipo": "data",
+    "falta": "data de nascimento"
+   },
+   {
+    "id": "vida",
+    "nome": "Como ele ou ela vive hoje",
+    "tipo": "longo",
+    "ex": "mora com a mãe, não tem filhos e trabalha em horário comercial",
+    "ajuda": "Escreva só o que puder mostrar."
+   },
+   {
+    "id": "valor_atual",
+    "nome": "Quanto a pensão de hoje dá por mês",
+    "tipo": "valor",
+    "soma": 12
+   },
+   {
+    "id": "trabalho_filho",
+    "nome": "Trabalho e renda do filho ou da filha",
+    "tipo": "longo",
+    "ex": "trabalha como vendedora desde janeiro de 2026 e recebe cerca de R$ 2.100,00 por mês"
+   },
+   {
+    "id": "estudos",
+    "nome": "Situação dos estudos",
+    "tipo": "longo",
+    "ex": "concluiu o curso técnico em dezembro de 2025 e não fez nova matrícula"
+   },
+   {
+    "id": "renda_hoje",
+    "nome": "Seu trabalho e renda hoje",
+    "tipo": "longo",
+    "ex": "recebe aposentadoria de R$ 1.900,00 por mês"
+   },
+   {
+    "id": "gastos",
+    "nome": "Seus gastos por mês",
+    "tipo": "gastos",
+    "itens": [
+     "Aluguel ou prestação",
+     "Água, luz e gás",
+     "Alimentação",
+     "Transporte",
+     "Saúde",
+     "Outras pensões",
+     "Outros"
+    ],
+    "ajuda": "Só entra na petição o que você preencher."
+   },
+   {
+    "id": "oferta",
+    "nome": "Se não encerrar, valor que você consegue pagar",
+    "tipo": "longo",
+    "ex": "15% do salário mínimo até o fim do curso"
+   }
+  ],
+  "fatos": [
+   "A parte autora paga à parte ré pensão alimentícia de {pensao_atual}, fixada {origem}, o que equivale hoje a {valor_atual} por mês.",
+   "A parte ré nasceu em {nascimento_filho} e já completou 18 anos. Atualmente, {vida}."
+  ],
+  "argumentos": [
+   {
+    "id": "maioridade",
+    "titulo": "Depois dos 18 anos, é o filho que precisa provar que ainda depende da pensão",
+    "topico": "Da maioridade e da prova da necessidade",
+    "marcado": true,
+    "quando": "Em todo pedido para encerrar a pensão de filho que já fez 18 anos.",
+    "texto": [
+     "O poder familiar termina com a maioridade, conforme o art. 1.635, III, do Código Civil. A partir daí, a pensão deixa de ter apoio na necessidade presumida e passa a depender da prova de que o filho não consegue se manter, segundo o art. 1.695 do mesmo Código.",
+     "Demonstrada a mudança, o art. 1.699 do Código Civil autoriza a exoneração."
+    ],
+    "fontes": [
+     "CC 1635 III",
+     "CC 1695",
+     "CC 1699"
+    ],
+    "cite": [
+     "TJSC-321724960775603068825472303185",
+     "TJSC-321676582544044125172492233956"
+    ],
+    "trechos": {
+     "TJSC-321724960775603068825472303185": "MAIORIDADE CIVIL QUE IMPÕE À ALIMENTANDA COMPROVAR A NECESSIDADE DA VERBA ALIMENTAR.",
+     "TJSC-321676582544044125172492233956": "A necessidade do alimentado, com maioridade civil atingida, não é mais considerada presumida. A obrigação de prestar alimentos, que antes tinha alicerce na existência do poder familiar e na incapacidade do filho, rege-se agora pela relação de parentesco e centra-se na solidariedade dela decorrente, demandando prova cabal acerca de sua indispensabilidade."
+    },
+    "caso": [
+     "No caso concreto, a parte ré já é maior de idade e, atualmente, {vida}. Não há notícia de impedimento para que se mantenha com o próprio trabalho. Assim, cabe a ela demonstrar que ainda precisa da pensão."
+    ],
+    "contra": "Se o filho está na faculdade ou em curso técnico, o STJ presume que ele ainda precisa, e você é quem deve provar o contrário. Ter 18 anos, sozinho, não basta.",
+    "aceitou": [
+     "TJSC-321724960775603068825472303185",
+     "TJSC-321695984744540726901543636166",
+     "TJSC-321702582962613594708784627586",
+     "TJSC-321676582544044125172492233956",
+     "TJSC-321715282694950178980437879147",
+     "STJ-000910658",
+     "STJ-000871716",
+     "STJ-1468511"
+    ],
+    "recusou": [
+     "TJSC-321755203645366562206449808663",
+     "STJ-937969",
+     "STJ-1478423",
+     "STJ-959812"
+    ]
+   },
+   {
+    "id": "trabalha",
+    "titulo": "O filho já trabalha e se sustenta",
+    "topico": "Da capacidade de prover o próprio sustento",
+    "marcado": false,
+    "quando": "Quando há emprego, empresa ou outra renda que dê para as despesas básicas.",
+    "texto": [
+     "Nos termos do art. 1.695 do Código Civil, os alimentos são devidos a quem não tem bens nem consegue se manter pelo próprio trabalho. Quem exerce atividade remunerada suficiente deixa de preencher esse requisito."
+    ],
+    "fontes": [
+     "CC 1695"
+    ],
+    "cite": [
+     "TJSC-321715282694950178980437879147",
+     "TJSC-321702582962613594708784627586"
+    ],
+    "trechos": {
+     "TJSC-321715282694950178980437879147": "CONCLUSÃO DE CURSO DE ENSINO SUPERIOR. PÓS-GRADUAÇÃO. MENSALIDADE EM VALOR INFERIOR A 15% DO SALÁRIO MÍNIMO. EXERCÍCIO DE ATIVIDADE LABORATIVA REMUNERADA. POSSIBILIDADE DE AUTOSSUFICIÊNCIA NÃO REFUTADA.",
+     "TJSC-321702582962613594708784627586": "FREQUÊNCIA EM CURSO DE ENSINO MÉDIO CUMULADA COM EXERCÍCIO DE ATIVIDADE LABORATIVA REMUNERADA. AUSÊNCIA DE PROVA QUANTO À NECESSIDADE DA VERBA ALIMENTAR. PRESUNÇÃO DESTA NÃO MAIS EXISTENTE."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {trabalho_filho}. A renda própria cobre as despesas básicas e afasta a dependência. Logo, a obrigação deve ser encerrada."
+    ],
+    "contra": "Emprego com salário baixo durante a faculdade não bastou em parte das decisões. Mostre quanto o filho ganha e que isso cobre o sustento.",
+    "aceitou": [
+     "TJSC-321715282694950178980437879147",
+     "TJSC-321676582544044125172492233956",
+     "TJSC-321702582962613594708784627586",
+     "TJSC-321695984744540726901543636166",
+     "TJSC-321715960930565154401741252137",
+     "STJ-1468511"
+    ],
+    "recusou": [
+     "STJ-1478423",
+     "TJSC-321701343567162164681827803897",
+     "TJSC-321674587263995579693208739067"
+    ]
+   },
+   {
+    "id": "estudos",
+    "titulo": "Os estudos terminaram ou foram abandonados",
+    "topico": "Do encerramento dos estudos",
+    "marcado": false,
+    "quando": "Quando o filho se formou, parou de estudar ou atrasa o curso sem motivo.",
+    "texto": [
+     "A pensão ao filho maior se justifica, em regra, pela formação escolar em curso. Com o fim ou o abandono dos estudos, desaparece a razão que mantinha a necessidade, o que permite a exoneração prevista no art. 1.699 do Código Civil."
+    ],
+    "fontes": [
+     "CC 1699"
+    ],
+    "cite": [
+     "STJ-1496692",
+     "TJSC-321724960775603068825472303185"
+    ],
+    "trechos": {
+     "STJ-1496692": "5. Na hipótese em exame, o Tribunal de origem entendeu que o alimentando cumpriu seu ônus de demonstrar a subsistência da necessidade dos alimentos, porquanto matriculado em curso de ensino superior, ficando o alimentante exonerado da obrigação alimentar após o seu término.",
+     "TJSC-321724960775603068825472303185": "EMBORA DA RECENTE ANÁLISE DO CASO CONCRETO, COMPETIA À ALIMENTANDA COMPROVAR NESTES AUTOS QUE ESTAVA MATRICULADA EM CURSO DE ENSINO TÉCNICO OU SUPERIOR, ESPECIALMENTE PORQUE, AO QUE TUDO INDICA, JÁ FINALIZOU O CURSO OUTRORA UTILIZADO COMO FUNDAMENTO PARA O RECEBIMENTO DOS ALIMENTOS."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {estudos}. Sem formação em andamento que dificulte o trabalho, não há motivo para prolongar a obrigação. Assim, cabe a exoneração."
+    ],
+    "contra": "Vale para quem já terminou ou parou. Enquanto o filho estuda, a pensão costuma continuar.",
+    "aceitou": [
+     "TJSC-321724960775603068825472303185",
+     "TJSC-321715282694950178980437879147",
+     "STJ-1468511",
+     "STJ-1496692"
+    ],
+    "recusou": []
+   },
+   {
+    "id": "minha_renda",
+    "titulo": "A minha condição de pagar piorou",
+    "topico": "Da redução da capacidade de quem paga",
+    "marcado": false,
+    "quando": "Quando sua renda caiu, você adoeceu, se aposentou ou ganha menos do que o filho.",
+    "texto": [
+     "O pagamento da pensão não pode retirar de quem paga o necessário ao próprio sustento, limite previsto no art. 1.695 do Código Civil. A mudança na situação financeira de quem paga também autoriza a revisão ou a exoneração, conforme o art. 1.699 do mesmo Código."
+    ],
+    "fontes": [
+     "CC 1695",
+     "CC 1699"
+    ],
+    "cite": [
+     "TJSC-321715960930565154401741252137",
+     "TJSC-321711556922421241401034640959"
+    ],
+    "trechos": {
+     "TJSC-321715960930565154401741252137": "FILHOS INTEGRADOS AO MERCADO DE TRABALHO. VÍNCULO DE EMPREGO FORMAL COMPROVADO. RENDA SUPERIOR A DO ALIMENTANTE.",
+     "TJSC-321711556922421241401034640959": "ALTERAÇÃO DA CAPACIDADE FINANCEIRA DO ASCENDENTE. MINORAÇÃO DA VERBA ALIMENTAR QUE SE MOSTRA VIÁVEL NA HIPÓTESE. GENITOR QUE LABORA COMO SUPERVISOR E AUFERE RENDIMENTOS POUCO EXPRESSIVOS."
+    },
+    "caso": [
+     "No caso concreto, a parte autora {renda_hoje}, e as despesas mensais são de {gastos}, conforme os documentos anexos. A manutenção de {pensao_atual} para pessoa adulta compromete o próprio sustento. Portanto, a obrigação deve cessar ou, ao menos, diminuir."
+    ],
+    "contra": "Em geral este ponto levou à redução, e não ao fim da pensão. Desemprego, dívida ou outro filho, sem prova da renda, não bastaram.",
+    "aceitou": [
+     "TJSC-321715960930565154401741252137",
+     "TJSC-321676582544044125172492233956",
+     "TJSC-321711556922421241401034640959"
+    ],
+    "recusou": [
+     "TJSC-321670600873769636245578071758",
+     "TJSC-321691079380761024504539029942",
+     "TJSC-321674587263995579693208739067",
+     "TJSC-321701343567162164681827803897"
+    ]
+   },
+   {
+    "id": "reduzir",
+    "titulo": "Se não encerrar, que ao menos diminua",
+    "topico": "Do pedido subsidiário de redução",
+    "marcado": true,
+    "quando": "Quase sempre vale incluir: pedido de redução feito só no recurso não é analisado.",
+    "texto": [
+     "O art. 326 do Código de Processo Civil permite formular pedidos em ordem subsidiária, para que o segundo seja examinado se o primeiro não for acolhido. O art. 1.699 do Código Civil autoriza tanto a exoneração quanto a redução."
+    ],
+    "fontes": [
+     "CPC 326",
+     "CC 1699"
+    ],
+    "cite": [
+     "TJSC-321711556922421241401034640959",
+     "TJSC-321691079380761024504539029942"
+    ],
+    "trechos": {
+     "TJSC-321711556922421241401034640959": "NECESSIDADE DE REDUÇÃO DA VERBA PARA 30% DO SALÁRIO MÍNIMO.",
+     "TJSC-321691079380761024504539029942": "REDUÇÃO DA VERBA ALIMENTAR. POSSIBILIDADE. REDUÇÃO DOS ALIMENTOS DE 50% PARA 25% DO SALÁRIO MÍNIMO QUE SE MOSTRA ADEQUADO."
+    },
+    "caso": [
+     "No caso concreto, ainda que se entenda que a parte ré precisa de algum auxílio, a situação atual não justifica o valor fixado quando era menor de idade. Assim, cabe a redução para {oferta}."
+    ],
+    "contra": "A redução foi negada quando quem paga não provou a própria renda.",
+    "aceitou": [
+     "TJSC-321711556922421241401034640959",
+     "TJSC-321674587263995579693208739067",
+     "TJSC-321691079380761024504539029942",
+     "TJSC-321701343567162164681827803897",
+     "TJSC-321715960930565154401741252137",
+     "STJ-000910658"
+    ],
+    "recusou": [
+     "TJSC-321700823167182936066505406354",
+     "TJSC-321670600873769636245578071758"
+    ]
+   },
+   {
+    "id": "urgencia",
+    "titulo": "Reduzir já, antes do fim do processo",
+    "topico": "Da redução provisória",
+    "marcado": false,
+    "quando": "Quando há prova forte de que o filho trabalha ou já terminou os estudos.",
+    "texto": [
+     "O art. 300 do Código de Processo Civil permite antecipar o pedido quando há probabilidade do direito e risco na demora. A Súmula 358 do Superior Tribunal de Justiça exige que a parte que recebe seja ouvida antes do cancelamento, o que não impede a redução provisória quando a prova é clara."
+    ],
+    "fontes": [
+     "CPC 300",
+     "STJ S358"
+    ],
+    "cite": [
+     "TJSC-321674587263995579693208739067",
+     "TJSC-321711556922421241401034640959"
+    ],
+    "trechos": {
+     "TJSC-321674587263995579693208739067": "DEFERIMENTO PARCIAL DA TUTELA PROVISÓRIA DE URGÊNCIA PARA REDUZIR O VALOR DOS ALIMENTOS AO PATAMAR DE TRINTA POR CENTO DO SALÁRIO MÍNIMO.",
+     "TJSC-321711556922421241401034640959": "FILHO QUE ATINGIU A MAIORIDADE. ALEGAÇÃO QUE ESTARIA DESENVOLVENDO ATIVIDADE LABORATIVA. ALTERAÇÃO DA CAPACIDADE FINANCEIRA DO ASCENDENTE. MINORAÇÃO DA VERBA ALIMENTAR QUE SE MOSTRA VIÁVEL NA HIPÓTESE."
+    },
+    "caso": [
+     "No caso concreto, a parte ré é maior de idade e, atualmente, {vida}. O que for pago durante o processo não é devolvido, o que mostra o risco da espera. Logo, cabe a redução provisória para {oferta}."
+    ],
+    "contra": "Parar de pagar já no começo foi negado em todas as decisões lidas. O que se conseguiu foi baixar o valor.",
+    "aceitou": [
+     "TJSC-321711556922421241401034640959",
+     "TJSC-321674587263995579693208739067"
+    ],
+    "recusou": [
+     "TJSC-321710530100714947972090422228",
+     "TJSC-321725022537234514754544878317",
+     "TJSC-321670600873769636245578071758"
+    ]
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "urgencia",
+    "antes": true,
+    "texto": "a redução imediata da pensão, em caráter provisório, para {oferta}"
+   },
+   "a exoneração da parte autora do pagamento da pensão alimentícia de {pensao_atual}, com efeito desde a citação",
+   {
+    "se": "reduzir",
+    "texto": "de forma subsidiária, se não for acolhida a exoneração, a redução da pensão para {oferta}"
+   },
+   "a comunicação ao empregador ou ao órgão pagador para encerrar ou ajustar o desconto em folha, se houver"
+  ],
+  "provas": [
+   "Decisão ou acordo que fixou a pensão",
+   "Certidão de nascimento ou documento que mostre a idade do filho",
+   "O que mostrar o trabalho do filho: anúncio, rede profissional, foto em serviço, empresa aberta",
+   "O que mostrar o fim ou o abandono dos estudos",
+   "Seus contracheques, extratos ou benefício do INSS",
+   "Aluguel, contas da casa e gastos com saúde",
+   "Comprovantes da pensão já paga"
+  ]
+ },
+ "reu": {
+  "quem": "Filho ou filha maior de idade",
+  "outro": "Quem paga a pensão",
+  "acao": "CONTESTAÇÃO",
+  "avisos": [
+   "Olhe o prazo no papel que você recebeu e responda. Sem defesa, a pensão pode acabar: depois dos 18 anos, é você quem precisa mostrar que ainda depende dela.",
+   "Junte já com a defesa a declaração de matrícula e os recibos. Foi o que mais decidiu os casos lidos."
+  ],
+  "campos": [
+   {
+    "id": "pensao_atual",
+    "nome": "Pensão de hoje",
+    "tipo": "texto",
+    "ex": "30% do salário mínimo",
+    "ajuda": "Como está escrito na decisão ou no acordo."
+   },
+   {
+    "id": "estudo",
+    "nome": "O que você estuda",
+    "tipo": "longo",
+    "ex": "cursa o quarto semestre de Enfermagem, no período da manhã, com previsão de formatura em dezembro de 2028"
+   },
+   {
+    "id": "gastos",
+    "nome": "Seus gastos por mês",
+    "tipo": "gastos",
+    "itens": [
+     "Alimentação",
+     "Moradia",
+     "Mensalidade",
+     "Livros e material",
+     "Transporte",
+     "Saúde",
+     "Roupas e calçados",
+     "Outros"
+    ],
+    "ajuda": "Em moradia, divida aluguel, água e luz pelo número de pessoas da casa e ponha só a sua parte."
+   },
+   {
+    "id": "trabalho_filho",
+    "nome": "Seu trabalho e quanto recebe",
+    "tipo": "longo",
+    "ex": "faz estágio de 20 horas por semana e recebe R$ 800,00 por mês"
+   },
+   {
+    "id": "saude",
+    "nome": "Doença ou deficiência que limita o trabalho",
+    "tipo": "longo",
+    "ex": "tem transtorno do espectro autista e depende de acompanhamento diário"
+   },
+   {
+    "id": "alegacao",
+    "nome": "O que a outra parte diz para parar de pagar",
+    "tipo": "longo",
+    "ex": "está com dívidas e formou nova família"
+   },
+   {
+    "id": "final",
+    "nome": "Até quando você precisa da pensão",
+    "tipo": "texto",
+    "ex": "a conclusão do curso, prevista para dezembro de 2028"
+   }
+  ],
+  "fatos": [
+   "A parte ré recebe pensão alimentícia de {pensao_atual}. A parte autora pede o fim da obrigação porque a parte ré completou 18 anos e afirma que {alegacao}.",
+   "As despesas mensais da parte ré são de {gastos}. A pensão é necessária até {final}.",
+   {
+    "se": "estuda",
+    "texto": "A parte ré {estudo}."
+   }
+  ],
+  "argumentos": [
+   {
+    "id": "estuda",
+    "titulo": "Ainda estudo",
+    "topico": "Da continuidade dos estudos",
+    "marcado": true,
+    "quando": "Quando você está no ensino médio, em curso técnico ou na faculdade.",
+    "texto": [
+     "Os alimentos entre parentes incluem o necessário à educação, conforme o art. 1.694 do Código Civil. Para quem segue estudando depois da maioridade, o Superior Tribunal de Justiça presume que a necessidade continua, e cabe a quem paga provar o contrário."
+    ],
+    "fontes": [
+     "CC 1694"
+    ],
+    "cite": [
+     "STJ-959812",
+     "TJSC-321755203645366562206449808663"
+    ],
+    "trechos": {
+     "STJ-959812": "4. Não obstante, prosseguindo o filho nos estudos superiores após a maioridade, presume-se a continuidade de sua necessidade (presunção iuris tantum), cabendo ao alimentante a prova em contrário.",
+     "TJSC-321755203645366562206449808663": "REGULAR INSERÇÃO EM ETAPA FINAL DE ENSINO MÉDIO DEMONSTRADA NA DEFESA. INEXIGIBILIDADE DE PROVA ANTECIPADA DE MATRÍCULA EM CURSO TÉCNICO OU SUPERIOR. DESENVOLVIMENTO EDUCACIONAL CONTÍNUO."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {estudo}, conforme a declaração de matrícula anexa. A formação em andamento explica a permanência da necessidade. Assim, a pensão deve ser mantida até {final}."
+    ],
+    "contra": "A pensão acabou para quem atrasou o curso sem motivo ou já trabalhava com renda suficiente. Mostre a frequência e o andamento do curso.",
+    "aceitou": [
+     "STJ-959812",
+     "STJ-1478423",
+     "STJ-929873",
+     "TJSC-321755203645366562206449808663",
+     "TJSC-321710530100714947972090422228",
+     "STJ-1447110",
+     "STJ-1525200",
+     "STJ-937969",
+     "TJSC-321701343567162164681827803897",
+     "TJSC-321691079380761024504539029942"
+    ],
+    "recusou": [
+     "STJ-1468511",
+     "TJSC-321676582544044125172492233956",
+     "TJSC-321702582962613594708784627586"
+    ]
+   },
+   {
+    "id": "nao_automatica",
+    "titulo": "Fazer 18 anos não acaba com a pensão",
+    "topico": "Da maioridade como fundamento insuficiente",
+    "marcado": true,
+    "quando": "Quando o pedido se apoia quase só na idade.",
+    "texto": [
+     "O art. 1.699 do Código Civil exige mudança real na situação financeira para a exoneração. A idade altera o fundamento da obrigação, que passa a ser o parentesco, mas não a encerra. Sobre o ponto, a Súmula 358 do Superior Tribunal de Justiça estabelece:"
+    ],
+    "fontes": [
+     "CC 1699",
+     "STJ S358"
+    ],
+    "transcreva": [
+     "STJ S358"
+    ],
+    "cite": [
+     "STJ-937969",
+     "STJ-1525200"
+    ],
+    "trechos": {
+     "STJ-937969": "2. A exoneração da obrigação alimentar exige prova inequívoca da cessação da necessidade do alimentando, nos termos dos arts. 1.695 e 1.699 do Código Civil, não bastando, para tanto, o simples implemento de idade ou a presunção de capacidade econômica.",
+     "STJ-1525200": "2. A maioridade não extingue, por si, a obrigação alimentar, persistindo o dever de assistência fundado no parentesco, assegurando-se ao alimentando a oportunidade de demonstrar incapacidade de prover o próprio sustento ou necessidade de manutenção da pensão enquanto cursa ensino técnico ou superior."
+    },
+    "caso": [
+     "No caso concreto, a maioridade não veio acompanhada de independência financeira. As despesas da parte ré são de {gastos} e ainda dependem da pensão. Logo, a idade não basta para encerrar a obrigação."
+    ],
+    "contra": "Este ponto impede o fim automático, mas não garante a pensão. Sem prova de que você ainda precisa, ela pode acabar.",
+    "aceitou": [
+     "STJ-937969",
+     "STJ-1525200",
+     "STJ-937256",
+     "STJ-000873290",
+     "STJ-1524033",
+     "STJ-959812",
+     "TJSC-321710530100714947972090422228",
+     "TJSC-321725022537234514754544878317"
+    ],
+    "recusou": []
+   },
+   {
+    "id": "trabalho_pouco",
+    "titulo": "Trabalho, mas não consigo me sustentar",
+    "topico": "Da insuficiência da renda própria",
+    "marcado": false,
+    "quando": "Quando você tem estágio, trabalho informal ou salário que não cobre as despesas.",
+    "texto": [
+     "O art. 1.695 do Código Civil exige que o filho não consiga prover o próprio sustento pelo trabalho. Exercer atividade remunerada não afasta o direito quando a renda não cobre as despesas necessárias."
+    ],
+    "fontes": [
+     "CC 1695"
+    ],
+    "cite": [
+     "TJSC-321701343567162164681827803897"
+    ],
+    "trechos": {
+     "TJSC-321701343567162164681827803897": "SIMPLES BUSCA PELA MANUTENÇÃO DA PRÓPRIA SUBSISTÊNCIA, QUANDO NÃO SEJA CAPAZ DE DAR AO ALIMENTANDO PLENA CONDIÇÃO DE SUSTENTO, QUE NÃO PODERIA SERVIR PARA EXONERAR O DEVER ALIMENTAR DO GENITOR."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {trabalho_filho}. As despesas são de {gastos}, valor que a renda própria não alcança. Portanto, a pensão continua necessária."
+    ],
+    "contra": "As decisões estão divididas. Quem ganhava o bastante para o básico perdeu a pensão, mesmo estudando. Mostre a conta: quanto entra e quanto gasta.",
+    "aceitou": [
+     "STJ-1478423",
+     "TJSC-321701343567162164681827803897",
+     "TJSC-321691079380761024504539029942"
+    ],
+    "recusou": [
+     "TJSC-321715282694950178980437879147",
+     "TJSC-321676582544044125172492233956",
+     "TJSC-321702582962613594708784627586",
+     "TJSC-321695984744540726901543636166"
+    ]
+   },
+   {
+    "id": "saude",
+    "titulo": "Tenho doença ou deficiência que me impede de trabalhar",
+    "topico": "Da incapacidade para o próprio sustento",
+    "marcado": false,
+    "quando": "Quando há laudo que mostre a limitação para o trabalho.",
+    "texto": [
+     "O art. 1.590 do Código Civil estende aos filhos maiores incapazes as regras sobre alimentos dos filhos menores. Quando a doença ou a deficiência impede o sustento próprio, a obrigação permanece depois dos 18 anos."
+    ],
+    "fontes": [
+     "CC 1590"
+    ],
+    "cite": [
+     "TJSC-321676582544044125172491015200",
+     "STJ-937256"
+    ],
+    "trechos": {
+     "TJSC-321676582544044125172491015200": "ALIMENTADO INTERDITADO QUE APRESENTA DIAGNÓSTICO DE AUTISMO GRAVE E QUADRO DE EPILEPSIA. INCAPACIDADE DEMONSTRADA. RECEBIMENTO DE BENEFÍCIO ASSISTENCIAL. INSUFICIÊNCIA DE RECURSOS.",
+     "STJ-937256": "I. A maioridade civil não implica, por si só, a cessação automática do dever de prestar alimentos, especialmente em caso de necessidade do alimentando."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {saude}, conforme os laudos anexos. A limitação impede o trabalho que garantiria o próprio sustento. Assim, a pensão deve ser mantida."
+    ],
+    "contra": "A pensão acabou para uma filha que recebia benefício maior do que a renda de quem pagava e não provou que não podia trabalhar. Se você recebe benefício, mostre que ele não basta. Havendo curatela, quem representa também assina.",
+    "aceitou": [
+     "STJ-937256",
+     "TJSC-321676582544044125172491015200",
+     "TJSC-321700823167182936066505406354"
+    ],
+    "recusou": [
+     "TJSC-321677250811407445772533574917"
+    ]
+   },
+   {
+    "id": "pode_pagar",
+    "titulo": "Quem paga continua podendo pagar",
+    "topico": "Da falta de prova da impossibilidade",
+    "marcado": false,
+    "quando": "Quando a outra parte alega dívidas, nova família ou queda de renda sem documentos.",
+    "texto": [
+     "Cabe à parte autora provar a mudança em sua situação financeira, por ser o fato que dá base ao pedido, conforme o art. 373, I, do Código de Processo Civil. Dívidas, nova família ou nascimento de outro filho não demonstram, sozinhos, a impossibilidade de pagar."
+    ],
+    "fontes": [
+     "CPC 373 I"
+    ],
+    "cite": [
+     "TJSC-321670600873769636245578071758",
+     "STJ-937256"
+    ],
+    "trechos": {
+     "TJSC-321670600873769636245578071758": "INEXISTÊNCIA, TODAVIA, DE ELEMENTOS PROBATÓRIOS A DEMONSTRAR A RENDA DO RECORRENTE E SUA REDUÇÃO (ART. 373, I, CPC). NECESSIDADE DE INSTRUÇÃO PROBATÓRIA PARA APURAR A INVOCADA ALTERAÇÃO DAS CONDIÇÕES DAS PARTES. ALEGAÇÕES DE NOVA FAMÍLIA E DO NASCIMENTO DE OUTRA FILHA QUE, POR SI SÓS, NÃO AUTORIZAM A MODIFICAÇÃO DO ENCARGO.",
+     "STJ-937256": "II. A constituição de nova família pelo alimentante não exime o dever de prestar alimentos aos filhos anteriores, sendo dever do novo casal contribuir para o sustento da prole comum."
+    },
+    "caso": [
+     "No caso concreto, a parte autora alega que {alegacao}, sem documentos que mostrem a renda atual e a da época em que a pensão foi fixada. A alegação não autoriza, portanto, a exoneração."
+    ],
+    "contra": "Se o filho ganha perto do que ganha quem paga, ou mais, o argumento perde força.",
+    "aceitou": [
+     "STJ-1447110",
+     "TJSC-321691079380761024504539029942",
+     "TJSC-321670600873769636245578071758",
+     "TJSC-321701343567162164681827803897",
+     "STJ-937256"
+    ],
+    "recusou": [
+     "TJSC-321715960930565154401741252137",
+     "TJSC-321676582544044125172492233956"
+    ]
+   },
+   {
+    "id": "contraditorio",
+    "titulo": "A pensão não pode parar antes de eu ser ouvido",
+    "topico": "Da impossibilidade de suspensão imediata",
+    "marcado": false,
+    "quando": "Quando a outra parte pediu para suspender a pensão já no começo do processo.",
+    "texto": [
+     "A Súmula 358 do Superior Tribunal de Justiça condiciona o cancelamento da pensão do filho maior a decisão judicial com contraditório. A suspensão imediata ainda dependeria da probabilidade do direito e do risco na demora, exigidos pelo art. 300 do Código de Processo Civil."
+    ],
+    "fontes": [
+     "STJ S358",
+     "CPC 300"
+    ],
+    "cite": [
+     "TJSC-321725022537234514754544878317",
+     "TJSC-321710530100714947972090422228"
+    ],
+    "trechos": {
+     "TJSC-321725022537234514754544878317": "MAIORIDADE QUE, POR SI SÓ, NÃO ACARRETA A EXTINÇÃO AUTOMÁTICA DO DEVER ALIMENTAR. NECESSIDADE DE CONTRADITÓRIO, NOS TERMOS DA SÚMULA 358 DO SUPERIOR TRIBUNAL DE JUSTIÇA.",
+     "TJSC-321710530100714947972090422228": "FILHO QUE ATINGIU A MAIORIDADE. EXONERAÇÃO, CONTUDO, QUE NÃO É AUTOMÁTICA. MEDIDA CABÍVEL SOMENTE EM CASOS EXCEPCIONAIS."
+    },
+    "caso": [
+     "No caso concreto, a parte ré usa a pensão para despesas de {gastos}. A interrupção antes da produção de provas deixaria sem cobertura gastos básicos. Logo, o pedido de urgência deve ser rejeitado."
+    ],
+    "contra": "O juiz pode baixar o valor no começo do processo se já houver prova de que você trabalha.",
+    "aceitou": [
+     "TJSC-321710530100714947972090422228",
+     "TJSC-321725022537234514754544878317",
+     "TJSC-321670600873769636245578071758"
+    ],
+    "recusou": [
+     "TJSC-321711556922421241401034640959"
+    ]
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "contraditorio",
+    "antes": true,
+    "texto": "a rejeição do pedido de suspensão ou redução imediata da pensão"
+   },
+   "a improcedência do pedido, com a manutenção da pensão em {pensao_atual}",
+   "de forma subsidiária, a redução da pensão em lugar da exoneração, ou a sua manutenção até {final}"
+  ],
+  "provas": [
+   "Declaração de matrícula e frequência, com a previsão de término",
+   "Histórico ou boletim que mostre o andamento do curso",
+   "Recibos de mensalidade, material, transporte, moradia e alimentação",
+   "Contrato de estágio, contracheque ou carteira de trabalho",
+   "Laudos e receitas, se houver doença ou deficiência",
+   "O que mostrar a renda de quem paga",
+   "Decisão ou acordo que fixou a pensão"
+  ]
+ }
+}

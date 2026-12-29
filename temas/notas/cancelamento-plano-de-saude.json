@@ -1,0 +1,506 @@
+{
+ "feito": "2026-12-29",
+ "notas": {
+  "STJ-000920063": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os beneficiários recorreram contra o cancelamento de plano coletivo empresarial por baixa da empresa contratante. O STJ não conheceu do recurso por deficiência na fundamentação (Súmula 284 do STF), mantendo válido o cancelamento e inaplicável o Tema 1082 por ser anterior ao diagnóstico da doença grave.",
+   "trecho": "a rescisão contratual ocorreu antes do diagnóstico da doença grave, tornando inaplicável o Tema 1082 do STJ"
+  },
+  "TJSC-321694022126635814702370100635": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O beneficiário recorreu contra a sentença que validou a rescisão unilateral de plano coletivo empresarial com menos de 30 usuários. O tribunal reformou a decisão e restabeleceu o plano: contratos desse porte têm natureza híbrida e exigem motivação idônea, sendo abusiva a rescisão imotivada.",
+   "trecho": "Os contratos de plano de saúde coletivos com menos de trinta beneficiários apresentam natureza híbrida, já que possuem características de contratos individuais ou familiares."
+  },
+  "STJ-1507506": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu tentando validar o cancelamento por inadimplência. O STJ negou o agravo (Súmulas 7 e 83 do STJ e Súmula 283 do STF), mantendo o impedimento à rescisão: não houve impugnação ao fundamento do adimplemento substancial e a jurisprudência exige notificação prévia e comprovada.",
+   "trecho": "A necessidade de notificação prévia e comprovada para cancelamento do plano de saúde por inadimplência está em conformidade com a jurisprudência desta Corte"
+  },
+  "TJSC-321727459217858553237241317959": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a liminar que restabeleceu o contrato rescindido unilateralmente. O tribunal negou o recurso e manteve a cobertura: embora a rescisão seja admitida após 12 meses e aviso de 60 dias, a beneficiária estava em tratamento e tem direito à continuidade pelo Tema 1082 do STJ.",
+   "trecho": "BENEFICIÁRIA QUE SE ENCONTRA EM TRATAMENTO. CONTINUIDADE DO VÍNCULO QUE SE IMPÕE. ENTENDIMENTO SEDIMENTADO EM RECURSO REPETITIVO PELO SUPERIOR TRIBUNAL DE JUSTIÇA. TEMA 1.082."
+  },
+  "STJ-928463": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O STJ proveu parcialmente o recurso em cancelamento de plano de autogestão. Embora afaste o CDC (Súmula 608 do STJ), aplicou o Tema 1082: mesmo após rescisão regular de plano coletivo, a operadora deve manter o tratamento essencial até a alta médica, pagando o titular a mensalidade. A ementa não informa quem recorreu.",
+   "trecho": "mesmo após o exercício regular do direito à rescisão unilateral de plano coletivo, deverá assegurar a continuidade dos cuidados assistenciais prescritos a usuário internado"
+  },
+  "TJSC-321775078717756752160523740023": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra liminar que suspendeu multa de fidelização e negativação após cancelamento por suposto atraso de mais de 60 dias. O tribunal negou o recurso: cabe à operadora provar a notificação prévia do consumidor até o 50º dia de atraso, e não houve documento que comprovasse a ciência.",
+   "trecho": "O cancelamento por inadimplência, nos termos do art. 13, parágrafo único, II, da Lei nº 9.656/1998, depende de notificação prévia do consumidor até o 50º dia de inadimplência"
+  },
+  "STJ-930449": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra o restabelecimento de contrato coletivo cancelado por inadimplência e a condenação por danos morais. O STJ não conheceu do recurso (Súmulas 5, 7 e 83 do STJ), reafirmando que a regra de 60 dias de atraso e notificação prévia vale tanto para planos individuais quanto coletivos.",
+   "trecho": "A jurisprudência do Superior Tribunal de Justiça não diferencia contratos individuais e coletivos para aplicação das regras de cancelamento por inadimplência"
+  },
+  "TJSC-321680716842376321577207934826": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O beneficiário recorreu contra a sentença que validou a rescisão unilateral de plano coletivo com menos de 30 usuários. O tribunal manteve o cancelamento: embora contratos desse porte exijam motivação idônea, o requisito foi cumprido e havia cláusula prevendo aviso prévio de 60 dias.",
+   "trecho": "PLANO COLETIVO DE ASSISTÊNCIA À SAÚDE COM MENOS DE TRINTA BENEFICIÁRIOS - RESILIÇÃO QUE NÃO É VEDADA, PORÉM, EXIGE MOTIVAÇÃO IDÔNEA"
+  },
+  "STJ-000920062": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu tentando validar a rescisão unilateral imotivada de contrato coletivo com apenas quatro beneficiários da mesma família, um deles em tratamento contínuo. O STJ não conheceu do recurso (Súmula 83), mantendo a proteção do CDC e do Tema 1082 contra rescisão imotivada em plano falso coletivo.",
+   "trecho": "aplica a legislação consumerista a contratos de plano de saúde coletivo com poucos beneficiários, vedando a rescisão unilateral imotivada."
+  },
+  "TJSC-321783603813739176184419456629": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a anulação da rescisão unilateral de contrato coletivo empresarial com dois usuários. O tribunal negou o recurso aplicando o Tema 1047 do STJ: citar apenas cláusula contratual não é motivação idônea, e a possibilidade de portabilidade de carências não convalida o cancelamento inválido.",
+   "trecho": "A resilição unilateral, pela operadora, de contrato de plano de saúde coletivo empresarial com menos de trinta beneficiários é válida apenas quando apresentada motivação idônea"
+  },
+  "STJ-1501915": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ negou o recurso e aplicou o Tema 1047: planos coletivos com menos de 30 usuários não viram planos familiares com proibição total de rescisão, mas a rescisão unilateral exige motivação idônea. A ementa não informa quem recorreu nem se o cancelamento foi anulado ou mantido no caso.",
+   "trecho": "Os contratos de plano de saúde com menos de 30 (trinta) usuários não podem ser trasmudados para planos familiares"
+  },
+  "TJSC-321776088450837656388755031784": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu contra liminar de migração para plano individual de crianças com autismo após cancelamento de contrato coletivo. Por maioria, o tribunal revogou a medida: o Tema 1082 do STJ pressupõe perspectiva de alta médica e risco iminente à vida ou integridade física, não abrangendo tratamento contínuo de autismo.",
+   "trecho": "A tese foi construída com base em perspectiva de alta médica, o que não se verifica nos casos de TEA, doença crônica do neurodesenvolvimento cujo tratamento é contínuo e vitalício"
+  },
+  "STJ-925473": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A operadora e a administradora recorreram contra o restabelecimento do plano e a condenação por danos morais após cancelamento por inadimplência sem notificação prévia. O STJ não conheceu dos recursos (Súmula 83), reafirmando que cancelar sem aviso prévio ou após receber mensalidades posteriores viola a lei e a boa-fé.",
+   "trecho": "o cancelamento do contrato de plano de saúde após o recebimento das mensalidades posteriores àquela inadimplida é incompatível com o princípio da boa-fé objetiva."
+  },
+  "TJSC-321789662617002932429733095265": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra o restabelecimento de contrato cancelado por inadimplência. O tribunal negou o recurso: não houve prova de notificação prévia clara até o 50º dia de atraso sobre o débito e o risco de cancelamento, e o consumidor quitou a pendência assim que descobriu a suspensão.",
+   "trecho": "A rescisão unilateral do plano de saúde por inadimplemento exige atraso superior a 60 dias e comprovação de notificação prévia do consumidor até o quinquagésimo dia de mora."
+  },
+  "STJ-000920059": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a anulação da rescisão unilateral de contrato coletivo com menos de 30 beneficiários e contra os danos morais. O STJ não conheceu do recurso (Súmula 7), mantendo que plano falso coletivo exige motivação idônea e que o cancelamento gerou dano moral a beneficiários com saúde frágil.",
+   "trecho": "A rescisão unilateral de contrato de plano de saúde coletivo com menos de 30 beneficiários é considerada inválida, pois caracteriza-se como \"falso coletivo\", exigindo motivação idônea para a rescisão."
+  },
+  "TJSC-321770245170439041493666735180": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra o restabelecimento de contrato coletivo cancelado durante tratamento de câncer e contra os danos morais. O tribunal manteve o tratamento até a alta médica (Tema 1082 do STJ), com novo aviso pós-alta para portabilidade de carências, mas afastou o dano moral por falta de prova de agravamento.",
+   "trecho": "comprovou-se a necessidade de continuidade do tratamento oncológico do autor, o que impede o cancelamento imediato"
+  },
+  "STJ-1460648": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O beneficiário, internado em tratamento de câncer, recorreu porque o tribunal estadual manteve a cobertura até a alta médica (Tema 1082), mas tirou os danos morais. O STJ deu provimento e restabeleceu a indenização: cancelar o plano durante tratamento oncológico é abusivo e agrava o sofrimento psicológico.",
+   "trecho": "O cancelamento do plano coletivo em meio a tratamento oncológico configura conduta abusiva e viola a boa-fé objetiva e a função social do contrato"
+  },
+  "TJSC-321772740443152025895358322355": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A operadora e a administradora recorreram contra a anulação do cancelamento e a indenização. O tribunal negou os recursos: a mensalidade estava paga, não houve aviso prévio e ambas respondem juntas pelos danos materiais e por R$ 3.000,00 de danos morais, pois a paciente fazia acompanhamento pós-operatório de nódulo mamário.",
+   "trecho": "O cancelamento foi indevido, pois a mensalidade de agosto de 2021 estava devidamente paga, inexistindo inadimplência superior a sessenta dias. A autora não recebeu qualquer notificação prévia."
+  },
+  "STJ-1470997": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu defendendo a rescisão imotivada de contrato coletivo empresarial com menos de 30 beneficiários, havendo usuária em tratamento. O STJ não conheceu do recurso (Súmula 83 do STJ e Súmula 282 do STF), mantendo o restabelecimento do plano conforme os Temas 1047 e 1082 do STJ.",
+   "trecho": "no julgamento do Tema 1.047/STJ, segundo o qual a resilição unilateral de plano coletivo empresarial com menos de 30 beneficiários exige motivação idônea"
+  },
+  "TJSC-321718366550793119163851577021": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra liminar que suspendeu a rescisão unilateral de contrato coletivo com menos de 30 usuários para manter tratamento de paciente com autismo, TDAH e transtorno sensorial, sob multa diária de R$ 1.000,00 limitada a R$ 30.000,00. O tribunal manteve a liminar pela falta de motivação idônea.",
+   "trecho": "PLANO DE SAÚDE COLETIVO COM MENOS DE TRINTA BENEFICIÁRIOS. NATUREZA HÍBRIDA. NECESSIDADE DE MOTIVAÇÃO IDÔNEA PARA A RESCISÃO UNILATERAL, O QUE NÃO HOUVE NA ESPÉCIE."
+  },
+  "STJ-000907580": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a obrigação de oferecer migração para plano individual após rescisão abusiva de contrato coletivo com 13 beneficiários. O STJ afastou o dever de ofertar plano individual que a operadora não comercializa, mas manteve a obrigação de dar continuidade ao plano coletivo contratado.",
+   "trecho": "Mantida a condenação da operadora de plano de saúde em dar continuidade ao plano de saúde coletivo contratado."
+  },
+  "STJ-949082": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ devolveu o processo ao tribunal estadual para apurar nas provas se houve notificação prévia regular. Reafirmou que planos coletivos podem ser rescindidos sem justificativa após 12 meses de vigência, desde que haja aviso prévio mínimo de 60 dias. A ementa não informa qual parte recorreu.",
+   "trecho": "podem ser rescindidos imotivadamente após a vigência do período de 12 (doze) meses e mediante prévia notificação da outra parte com antecedência mínima de 60 (sessenta) dias"
+  },
+  "STJ-928744": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A paciente, em quimioterapia para melanoma metastático, recorreu porque o tribunal estadual manteve o plano mas afastou os danos morais. O STJ deu provimento: a rescisão durante tratamento oncológico com aviso tardio viola o Tema 1082 e gera dano moral pela interrupção abrupta do tratamento.",
+   "trecho": "A interrupção abrupta de tratamento quimioterápico em paciente com melanoma metastático gera abalo psicológico relevante e sofrimento que excedem o mero inadimplemento contratual"
+  },
+  "TJSC-321790958175395842595581476395": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O plano recorreu contra a manutenção de contrato coletivo por adesão durante tratamento de autismo. O tribunal afastou o Tema 1082 do STJ, por não haver prova de risco à vida ou integridade física, mas manteve a cobertura até nova rescisão porque a operadora descumpriu o prazo contratual de 60 dias de aviso prévio.",
+   "trecho": "A necessidade de tratamento multidisciplinar contínuo, sem demonstração de risco à sobrevivência ou à incolumidade física do beneficiário, não atrai a proteção do Tema 1.082 do STJ"
+  },
+  "STJ-955674": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a obrigação de manter o beneficiário em tratamento e oferecer migração para plano individual após rescisão de plano coletivo. O STJ garantiu a continuidade do tratamento até a alta (Tema 1082) e a portabilidade de carências, mas afastou a oferta de plano individual que a operadora não comercializa.",
+   "trecho": "deverá assegurar a continuidade dos cuidados assistenciais prescritos a usuário internado ou em pleno tratamento médico garantidor de sua sobrevivência"
+  },
+  "STJ-924172": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O plano recorreu contra decisão que anulou a cláusula de rescisão unilateral imotivada de contrato coletivo empresarial. O STJ afirmou que a cláusula é válida quando há 30 ou mais beneficiários, mas devolveu o processo à origem para verificar por prova técnica se algum usuário fazia tratamento essencial à vida.",
+   "trecho": "É necessária motivação idônea para a rescisão unilateral apenas nos contratos coletivos com menos de trinta beneficiários"
+  },
+  "TJSC-321797613039776868019960204468": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra liminar que restabeleceu contrato familiar cancelado por inadimplência. Por maioria, o tribunal manteve o plano: uma das mensalidades já havia sido paga antes da notificação, a outra não constava do aviso, não se somam atrasos já quitados e havia consultas e acompanhamento médico em curso.",
+   "trecho": "NOTIFICAÇÃO EXTRAJUDICIAL ABRANGENDO DUAS MENSALIDADES, UMA DELAS QUITADA ANTES DO RECEBIMENTO DA COMUNICAÇÃO E DO EFETIVO CANCELAMENTO DO CONTRATO."
+  },
+  "TJSC-321797613039776868019985153697": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a continuidade de cobertura após rescisão de contrato coletivo empresarial e contra os danos morais. O tribunal aplicou o Tema 1082 do STJ para manter tratamentos essenciais e acompanhamento gestacional até a alta médica, mas afastou o dano moral pelo parto feito na rede pública (Tema 1365 do STJ).",
+   "trecho": "REGULARIDADE DA RESILIÇÃO CONTRATUAL QUE NÃO EXIME A OPERADORA DE ASSEGURAR A CONTINUIDADE DOS TRATAMENTOS MÉDICOS IMPRESCINDÍVEIS À PRESERVAÇÃO DA INCOLUMIDADE FÍSICA"
+  },
+  "TJSC-321797526790468910671765692055": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a manutenção de beneficiária com doença neurológica grave após o fim do prazo pós-emprego. O tribunal distinguiu o caso do Tema 1082 do STJ, mas manteve a cobertura provisória para cuidados essenciais à vida ou integridade física até alta ou estabilização, sem congelar reajustes.",
+   "trecho": "O término do período de permanência pós-emprego não se confunde com a rescisão unilateral do contrato coletivo de plano de saúde"
+  },
+  "TJSC-321796920897327262320961529292": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A administradora de benefícios recorreu contra liminar que garantiu terapia contínua a criança com autismo após o rompimento do contrato com a operadora. O tribunal manteve a cobertura: não houve prova de notificação do cancelamento e aplicou o Tema 1082 do STJ para preservar a continuidade do tratamento.",
+   "trecho": "Tratando-se de beneficiário menor de idade com Transtorno do Espectro Autista submetido a tratamento contínuo, incide a orientação firmada pelo STJ no Tema 1.082"
+  },
+  "STJ-000915223": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. Cancelar por falta de pagamento exige avisar o beneficiário antes, mesmo em plano coletivo. O tribunal de origem concluiu que não houve esse aviso, e o STJ não reexaminou as provas.",
+   "trecho": "a notificação prévia ao beneficiário do plano de saúde do cancelamento do contrato por inadimplemento é requisito obrigatório, ainda que o plano de saúde seja coletivo"
+  },
+  "TJSC-321682532133676443366303711306": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a decisão de urgência e perdeu. O ex-empregado aposentado continua no plano coletivo, com os mesmos valores dos empregados na ativa, conforme o art. 31 da lei dos planos e o Tema 1.034 do STJ.",
+   "trecho": "MANUTENÇÃO EM PLANO DE SAÚDE COLETIVO. CONDIÇÕES PREVISTAS NO ARTIGO 31 DA LEI N. 9.656/1998"
+  },
+  "STJ-000917687": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou. O contrato coletivo foi encerrado com aviso de 60 dias e não precisa ser restabelecido. O plano também não é obrigado a criar plano individual se não vende esse tipo. A indenização de R$ 10.000,00 por dano moral caiu.",
+   "trecho": "não poderá ser obrigada a restabelecer plano de saúde coletivo que foi devidamente extinto"
+  },
+  "TJSC-321709916395630722627735587658": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. Em contrato de empresa com menos de 30 pessoas, encerrar exige um motivo justo. A operadora só mandou aviso do fim do contrato, sem dizer as razões, e por isso o plano foi mantido.",
+   "trecho": "OPERADORA APELANTE QUE SE LIMITOU A ENCAMINHAR NOTIFICAÇÃO EXTRAJUDICIAL INFORMANDO A RESCISÃO CONTRATUAL, SEM ESPECIFICAR SUAS RAZÕES"
+  },
+  "STJ-000921084": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. Quando o titular morre, os dependentes podem continuar no plano coletivo por adesão, nas mesmas condições, desde que assumam todas as obrigações do contrato.",
+   "trecho": "os seus dependentes fazem jus à manutenção do plano de saúde coletivo por adesão"
+  },
+  "TJSC-321786135125123002039844937903": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empregada demitida sem justa causa teve o plano da empresa restabelecido em decisão de urgência. O recurso só foi aceito em parte, para deixar claro que ela precisa pagar a mensalidade inteira, sem a parte que a empresa pagava.",
+   "trecho": "desde que assuma o pagamento integral das mensalidades"
+  },
+  "STJ-000882346": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O recurso contra o fim do contrato foi negado. O plano coletivo pode ser encerrado sem motivo depois de 12 meses e com aviso prévio. A regra que limita o cancelamento vale só para planos individuais ou familiares. A ementa não diz quantas pessoas havia no plano.",
+   "trecho": "É possível a resilição unilateral e imotivada de contrato coletivo de plano de saúde após o período de 12 meses e mediante prévia notificação da parte"
+  },
+  "TJSC-321789059967369891356553801417": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A ré não provou a falta de pagamento nem que aquele contrato estava no encerramento coletivo. O plano voltou a valer. A indenização por dano moral caiu, porque não houve prova de atendimento negado nem de tratamento interrompido.",
+   "trecho": "O cancelamento indevido do plano de saúde não gera, por si só, dano moral indenizável"
+  },
+  "STJ-000913507": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. Dependentes por mais de 20 anos podem assumir o plano coletivo após a morte do titular, pagando o valor inteiro. A cláusula que limitava o dependente a 24 anos de idade não impede isso.",
+   "trecho": "enseja aos dependentes já inscritos o direito de pleitear a sucessão da titularidade"
+  },
+  "TJSC-321792068903527236214122928938": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O plano foi mantido para paciente em tratamento de autismo, mesmo com o contrato encerrado após aviso. O relator discorda, mas seguiu a posição atual das duas turmas do STJ, que aplicam o Tema 1.082 a esses casos.",
+   "trecho": "POSIÇÃO CUJA OBSERVÂNCIA SE IMPÕE EM RESPEITO AO SISTEMA DE PRECEDENTES"
+  },
+  "STJ-1438927": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. A aposentada demitida sem justa causa, que contribuiu por mais de dez anos, fica no plano coletivo por prazo indeterminado, pagando o valor inteiro. O STJ não reexaminou as provas da contribuição.",
+   "trecho": "assegurar a manutenção do beneficiário aposentado que contribuiu por mais de dez anos no plano de saúde coletivo, desde que assuma o pagamento integral"
+  },
+  "STJ-1468671": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou. A antiga empregadora encerrou o contrato coletivo. A ex-empregada pode ir para um plano individual sem nova carência (prazo de espera), mas com preço de mercado, e não com a mensalidade antiga.",
+   "trecho": "vedada a manutenção das mensalidades do plano coletivo extinto"
+  },
+  "TJSC-321776443889334599434938022507": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O cancelamento foi ilegal: uma mensalidade não foi debitada por falha operacional e foi paga em menos de 60 dias. Ficaram mantidos o plano e as indenizações por dano moral e material. O recurso só mudou a data de início da correção.",
+   "trecho": "É ILÍCITA A RESCISÃO UNILATERAL DO PLANO DE SAÚDE SEM ATRASO SUPERIOR A SESSENTA DIAS E SEM PRÉVIA NOTIFICAÇÃO VÁLIDA DO CONSUMIDOR"
+  },
+  "TJSC-321778011143493270097999944828": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. A ex-empregada aposentada, em tratamento de câncer, contribuiu por quatro anos e tem direito a ficar mais quatro, até 2028, pagando o valor inteiro. O cancelamento antes disso contrariou a lei e o contrato.",
+   "trecho": "à razão de um ano de manutenção para cada ano de contribuição"
+  },
+  "STJ-000873317": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O aposentado recorreu e perdeu. Quando só a empresa pagava o plano, o ex-empregado não tem direito de continuar, salvo previsão em contrato ou acordo coletivo (Tema 989). Pagar só coparticipação não conta. O STJ não reexaminou as provas.",
+   "trecho": "não há direito de permanência do ex-empregado aposentado ou demitido sem justa causa como beneficiário"
+  },
+  "STJ-000874916": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A ex-empregada recorreu e perdeu. O plano era pago só pela empresa, e coparticipação não conta como contribuição. O tribunal de origem disse que ela não estava em tratamento essencial à sobrevivência, e o STJ não reexaminou as provas.",
+   "trecho": "a autora não está em tratamento médico essencial à sua sobrevivência"
+  },
+  "TJSC-321796308748563152826392817504": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a decisão de urgência e perdeu. O prazo de permanência depois da demissão tinha acabado, mas o dependente estava em tratamento de câncer. A 3ª Câmara Civil aplicou o Tema 1.082 e manteve a cobertura.",
+   "trecho": "O Tema 1.082 do STJ alcança hipóteses em que a extinção do vínculo contratual é legítima, desde que a interrupção da assistência comprometa tratamento em curso"
+  },
+  "STJ-000912154": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou. Com o fim do contrato coletivo, a pessoa pode passar para plano individual sem carência, mas só se a operadora vender esse tipo de plano. Como não vendia, não foi obrigada.",
+   "trecho": "desde que a operadora comercialize tais modalidades de plano"
+  },
+  "TJSC-321790693634297998759306827485": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O cancelamento foi errado: a falha na adesão foi das próprias empresas, e não da consumidora. Operadora, administradora e corretora respondem juntas. A multa por dia de atraso foi mantida, mas a indenização por dano moral caiu, por falta de prova.",
+   "trecho": "A irregularidade praticada pela corretora não configura fato exclusivo de terceiro apto a romper o nexo causal"
+  },
+  "TJSC-321738096213939306372623806648": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou. A empresa contratante deixou de pagar e o contrato coletivo acabou. A operadora não precisa restabelecê-lo com o mesmo preço, só oferecer a passagem para plano individual ou familiar, sem nova carência.",
+   "trecho": "A operadora de plano de saúde não é obrigada a manter plano coletivo extinto nas mesmas condições econômicas"
+  },
+  "TJSC-321742581571492249183792106040": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou. O atraso passou de 60 dias, e o beneficiário foi avisado por carta no endereço cadastrado e por e-mails que discutiam a dívida. O aviso não precisa da assinatura da própria pessoa.",
+   "trecho": "A notificação pode ser realizada por correspondência ao endereço cadastrado ou meios eletrônicos"
+  },
+  "STJ-1464906": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A proteção de quem está em tratamento vale para a criança com TDAH em terapias. O recurso foi aceito em parte, e o STJ explicou quando a obrigação acaba: alta, quadro estável, troca de plano ou novo plano coletivo.",
+   "trecho": "cessando, portanto, a obrigação da operadora com a comprovada alta médica ou com a estabilização do quadro clínico"
+  },
+  "STJ-000890477": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou. Se o contrato com a empresa acaba, acaba também para os ex-empregados. Mas a pessoa pode levar a carência já cumprida para outro plano, e quem está internado ou em tratamento essencial segue coberto até a alta.",
+   "trecho": "não possuem direito adquirido à manutenção do vínculo contratual com a operadora"
+  },
+  "STJ-940422": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou. O encerramento do contrato coletivo da empresa foi legítimo, e a operadora que só trabalha com planos coletivos não é obrigada a oferecer plano individual.",
+   "trecho": "operadoras de plano de saúde não são obrigadas a comercializar planos individuais quando atuam exclusivamente no segmento de planos coletivos"
+  },
+  "STJ-937366": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O aposentado recorreu e ganhou. A empresa não pode separar os aposentados em um plano próprio e mais caro: ativos e inativos ficam no mesmo plano (Tema 1.034). O que ele pagou a mais volta, sem ser em dobro.",
+   "trecho": "com critérios de custeio diferenciados, viola o princípio da paridade e a exigência de plano único"
+  },
+  "TJSC-321797533638667371742575858135": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O aposentado recorreu e perdeu. Ele queria ficar no plano que a empresa encerrou. A igualdade com os empregados na ativa é medida no plano da nova operadora, e não no antigo.",
+   "trecho": "A pretensão de permanecer na apólice extinta contraria o Tema 1.034/STJ e a jurisprudência dominante"
+  },
+  "STJ-951075": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Julgamento que fixou a tese do Tema 1.047: o plano coletivo de empresa com menos de 30 pessoas só pode ser encerrado pela operadora com motivo justo. No caso concreto, houve acordo e desistência dos recursos.",
+   "trecho": "é válida, desde que apresentada motivação idônea"
+  },
+  "STJ-1452574": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O recurso a favor do encerramento foi negado. O contrato tinha 15 pessoas da mesma família e foi tratado como falso coletivo. Com menos de 30 pessoas, a operadora precisa de motivo justo (Tema 1.047). O STJ não reexaminou as provas.",
+   "trecho": "Não se legitima a rescisão unilateral imotivada em plano coletivo empresarial com menos de 30 beneficiários"
+  },
+  "STJ-925426": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O recurso contra o cancelamento foi negado. O aviso por carta com aviso de recebimento, entregue no endereço do contrato, vale. A lei não exige que o próprio titular receba.",
+   "trecho": "há de ser admitida a comunicação por via postal com aviso de recebimento, entregue no endereço do consumidor contratante"
+  },
+  "STJ-952841": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O aviso eletrônico foi considerado inválido, e os recursos foram negados. O e-mail pode valer, mas só com prova clara de que a pessoa tomou ciência. Não houve dano moral, por falta de prova. O STJ não reexaminou as provas.",
+   "trecho": "A notificação por e-mail pode ser válida, desde que haja comprovação inequívoca de que o notificado efetivamente dela tomou ciência"
+  },
+  "STJ-000920147": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A consumidora recorreu e ganhou. O aviso foi entregue no endereço certo, mas a operadora aceitou mensalidades depois do atraso e criou a expectativa de que o plano continuaria. O contrato e a indenização por dano moral foram restabelecidos.",
+   "trecho": "o recebimento de mensalidades após a inadimplência e dentro do prazo legal para purgação da mora configura conduta contraditória da operadora"
+  },
+  "STJ-957475": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O recurso do plano não foi aceito. Paciente com autismo em tratamento continua coberto depois do fim do contrato coletivo, até a alta, desde que pague a mensalidade inteira.",
+   "trecho": "até a efetiva alta médica, desde que garantido o pagamento integral das mensalidades pelo usuário"
+  },
+  "STJ-000908694": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O caso era de cancelamento por falta de pagamento com aviso fora do prazo, mas o STJ só decidiu sobre o dano moral. A discussão sobre a interpretação do contrato, sozinha, não gera indenização.",
+   "trecho": "A mera discussão quanto à interpretação de cláusulas contratuais de prestação de serviços de assistência à saúde não gera dano moral"
+  },
+  "STJ-1526687": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ não disse se o cancelamento valeu. Ele viu falha no acórdão de origem, que não explicou se o aviso entregue na sede da empresa contratante era válido.",
+   "trecho": "há omissão no acórdão recorrido, com relação à validade da notificação"
+  },
+  "TJSC-321796338372481378077430169762": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. A carta voltou sem ser entregue, e e-mails, ligações e aviso em jornal não provaram a comunicação. Além disso, a consumidora pagou a dívida no prazo que a própria operadora deu.",
+   "trecho": "A devolução da correspondência sem entrega não satisfaz esse requisito"
+  },
+  "TJSC-321670583170736774053383552482": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor recorreu e perdeu. O atraso passou de 60 dias e o aviso foi mandado por carta e por e-mail, nos endereços que ele mesmo informou. Não era preciso que ele assinasse o recebimento.",
+   "trecho": "DESNECESSIDADE DE ASSINATURA PESSOAL DO DEVEDOR NO AVISO DE RECEBIMENTO"
+  }
+ },
+ "resumo": {
+  "frase": "No plano individual, não pode cancelar sem motivo; por dívida, só com mais de 60 dias de atraso e aviso antes. O coletivo pode ser encerrado com aviso, mas com menos de 30 pessoas precisa de motivo justo. Mesmo assim, quem está em tratamento essencial fica até a alta, se pagar a mensalidade.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Plano individual ou coletivo: a regra muda",
+    "texto": "A proibição de encerrar o contrato sem motivo vale para o plano individual ou familiar. O coletivo pode ser encerrado sem motivo depois de 12 meses e com aviso antes [STJ-000882346], de pelo menos 60 dias [STJ-949082]. Com menos de 30 pessoas, a operadora precisa de motivo justo: é o Tema 1.047, julgado em março de 2026 [STJ-951075] [STJ-1452574]. Citar a cláusula do contrato não basta [TJSC-321783603813739176184419456629]. Em 2023, o TJSC aceitou o fim de um plano pequeno porque viu motivo justo [TJSC-321680716842376321577207934826]."
+   },
+   {
+    "titulo": "Quem está em tratamento fica até a alta",
+    "texto": "Mesmo com o contrato coletivo bem encerrado, a operadora segue cobrindo quem está internado ou em tratamento essencial à vida ou à integridade física, com a mensalidade paga por inteiro: é o Tema 1.082 do STJ [STJ-955674]. Vale também para o plano de autogestão, mantido pela própria empresa ou categoria [STJ-928463], e para a gravidez já acompanhada [TJSC-321797613039776868019985153697]. A obrigação acaba com a alta, o quadro estável, a troca de plano ou a contratação de outro plano coletivo [STJ-1464906]. Não valeu para quem descobriu a doença depois do cancelamento [STJ-000920063]."
+   },
+   {
+    "titulo": "Autismo: STJ protege, TJSC se divide",
+    "texto": "O STJ aplica a proteção do Tema 1.082 ao tratamento de autismo [STJ-957475] e às terapias de TDAH [STJ-1464906]. No TJSC há decisões nos dois sentidos. Duas câmaras disseram, em abril e em outubro de 2026, que o tratamento contínuo não tem alta prevista nem risco à vida ou à integridade física [TJSC-321776088450837656388755031784] [TJSC-321790958175395842595581476395]. Dias depois, a 1ª Câmara Civil, uma delas, seguiu a posição do STJ, com ressalva do relator [TJSC-321792068903527236214122928938]. A 6ª também manteve a terapia de uma criança [TJSC-321796920897327262320961529292]."
+   },
+   {
+    "titulo": "Falta de pagamento: 60 dias e aviso",
+    "texto": "É preciso ter mais de 60 dias de atraso nos últimos 12 meses e aviso até o 50º dia [TJSC-321742581571492249183792106040] [TJSC-321796338372481378077430169762]. O STJ aplica a regra também ao plano coletivo [STJ-930449]. Vale a carta entregue no endereço do contrato, sem a assinatura do titular [STJ-925426]; carta devolvida não serve [TJSC-321796338372481378077430169762], e o e-mail só vale com prova clara de que a pessoa tomou ciência [STJ-952841]. Se a operadora aceita mensalidades depois do atraso, pode perder o direito de cancelar [STJ-000920147]. Dias de atraso de parcelas já pagas não contam, segundo decisão de urgência do TJSC [TJSC-321797613039776868019960204468]."
+   },
+   {
+    "titulo": "Demitido, aposentado e família do titular",
+    "texto": "Quem contribuiu e foi demitido sem justa causa pode continuar no plano da empresa por um tempo, pagando o valor inteiro [TJSC-321786135125123002039844937903]. O aposentado fica por prazo indeterminado se contribuiu por mais de dez anos [STJ-1438927], ou um ano para cada ano pago, se foi menos [TJSC-321778011143493270097999944828]. Acabado esse prazo, o TJSC manteve a cobertura de pacientes com doença grave em tratamento [TJSC-321796308748563152826392817504] [TJSC-321797526790468910671765692055]. Se só a empresa pagava, não há esse direito, salvo previsão em contrato ou acordo coletivo [STJ-000873317]. Quando o contrato da empresa acaba, acaba também para o ex-empregado [STJ-000890477]. Se o titular morre, os dependentes podem assumir o plano coletivo e os pagamentos [STJ-000921084] [STJ-000913507]."
+   },
+   {
+    "titulo": "Troca de plano e dano moral",
+    "texto": "Encerrado o coletivo, a pessoa pode levar para outro plano a carência (prazo de espera) já cumprida, sem custo extra [STJ-955674]. A operadora só precisa oferecer plano individual se vender esse tipo [STJ-000912154], e o preço é o de mercado [STJ-1468671]. O STJ deu dano moral pelo cancelamento durante tratamento de câncer [STJ-1460648] [STJ-928744]. O TJSC manteve R$ 3.000,00 para uma paciente em acompanhamento depois de cirurgia [TJSC-321772740443152025895358322355] e negou a indenização sem prova de prejuízo [TJSC-321789059967369891356553801417]."
+   }
+  ],
+  "favor": [
+   "STJ-930449",
+   "STJ-1452574",
+   "STJ-957475",
+   "TJSC-321783603813739176184419456629",
+   "TJSC-321797613039776868019985153697",
+   "TJSC-321796338372481378077430169762"
+  ],
+  "contra": [
+   "STJ-000882346",
+   "STJ-000917687",
+   "STJ-000873317",
+   "TJSC-321742581571492249183792106040",
+   "TJSC-321680716842376321577207934826",
+   "TJSC-321776088450837656388755031784"
+  ],
+  "tribunais": {
+   "STJ": "Aceita encerrar o plano coletivo com aviso [STJ-000882346], mas pede motivo justo se houver menos de 30 pessoas [STJ-951075]. Por dívida, exige mais de 60 dias de atraso e aviso, também no coletivo [STJ-930449]. Protege quem está em tratamento essencial até a alta ou o quadro estável [STJ-1464906], inclusive no autismo [STJ-957475].",
+   "TJSC": "Segue as mesmas regras: derrubou cancelamento sem aviso provado [TJSC-321796338372481378077430169762] e plano pequeno encerrado sem motivo [TJSC-321783603813739176184419456629], e aceitou o cancelamento com atraso e aviso certos [TJSC-321742581571492249183792106040]. No autismo, uma câmara negou a proteção até a alta [TJSC-321776088450837656388755031784] e outra a manteve [TJSC-321796920897327262320961529292].",
+   "relacao": "parte",
+   "comparacao": "Os dois aplicam as mesmas regras sobre atraso, aviso, planos com menos de 30 pessoas e tratamento em curso. A diferença está no autismo: as decisões lidas do STJ mantêm a cobertura depois do fim do contrato coletivo, e no TJSC, em 2026, houve decisões nos dois sentidos."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-18",
+  "tribunais": {
+   "STJ": {
+    "total": 293,
+    "placar": {
+     "aceitou": 42,
+     "nao_conheceu": 98,
+     "negou": 111,
+     "outro": 2,
+     "em_parte": 40
+    }
+   },
+   "TJSC": {
+    "total": 531,
+    "placar": {
+     "negou": 348,
+     "aceitou": 62,
+     "em_parte": 82,
+     "nao_identificado": 9,
+     "outro": 25,
+     "nao_conheceu": 5
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 225,
+    "placar": {
+     "negou": 208,
+     "em_parte": 7,
+     "aceitou": 5,
+     "outro": 3,
+     "nao_conheceu": 2
+    }
+   },
+   "TJSC": {
+    "total": 68,
+    "placar": {
+     "negou": 56,
+     "outro": 6,
+     "aceitou": 4,
+     "em_parte": 2
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 989": "com tese (2018-08-22)",
+   "Tema 1034": "com tese (2020-12-09)",
+   "Tema 1047": "com tese (2026-03-05)",
+   "Tema 1082": "com tese (2022-06-22)"
+  }
+ }
+}

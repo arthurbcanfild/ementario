@@ -1,0 +1,543 @@
+{
+ "slug": "encerrar-pensao-de-ex-conjuge",
+ "tema": "fim-da-pensao",
+ "titulo": "Encerrar a pensão de ex-marido ou ex-mulher",
+ "area": "Família e sucessões",
+ "frase": "Parar de pagar pensão depois do divórcio ou da união estável, ou manter a que você recebe.",
+ "modelo": {
+  "nome": "modelo de guarda com exoneração de alimentos, da Escola da Defensoria Pública do Distrito Federal",
+  "link": "https://escola.defensoria.df.gov.br/wp-content/uploads/2022/08/Modelo-5-Peticao-Inicial-Guarda-modificacao-com-exoneracao-da-obrigacao-alimentar.doc"
+ },
+ "empresa": {
+  "autor": false,
+  "reu": false
+ },
+ "juizo": "familia",
+ "partes": {
+  "autor": "Quem paga a pensão",
+  "reu": "Quem recebe a pensão"
+ },
+ "ajudaCausa": "Em branco, o site usa 12 meses da pensão de hoje.",
+ "avisos": [
+  "Precisa de advogado(a) ou da Defensoria Pública, que atende de graça quem não pode pagar.",
+  "Serve para casamento e união estável. A pensão dos filhos é outro pedido e não muda com este."
+ ],
+ "autor": {
+  "quem": "Quem paga a pensão",
+  "outro": "Ex-marido, ex-mulher ou ex-companheiro(a)",
+  "acao": "AÇÃO DE EXONERAÇÃO DE ALIMENTOS",
+  "citacao": "a citação da parte ré para comparecer à audiência e apresentar contestação, nos termos do art. 5º da Lei 5.478/1968, sob pena de revelia e confissão quanto à matéria de fato, conforme o art. 7º da mesma Lei",
+  "avisos": [
+   "Até o juiz decidir, vale a pensão de hoje. Parar ou diminuir por conta própria gera dívida, que pode levar à prisão.",
+   "Quem recebe casou de novo ou vive em união estável? A lei encerra a pensão nesse caso, mas é preciso pedir ao juiz e provar. Conte isso no campo sobre o que mudou."
+  ],
+  "campos": [
+   {
+    "id": "pensao_atual",
+    "nome": "Pensão de hoje",
+    "tipo": "texto",
+    "ex": "30% do salário mínimo",
+    "ajuda": "Como está escrito na decisão ou no acordo."
+   },
+   {
+    "id": "origem",
+    "nome": "Quando e onde ela foi fixada",
+    "tipo": "longo",
+    "ex": "no divórcio, em agosto de 2016, por acordo homologado no processo nº 0000000-00.2016.8.24.0000"
+   },
+   {
+    "id": "relacao",
+    "nome": "Como foi a relação",
+    "tipo": "longo",
+    "ex": "foram casadas de 2004 a 2016, com divórcio em agosto de 2016",
+    "ajuda": "A frase começa com “As partes”. Diga a duração e quando acabou."
+   },
+   {
+    "id": "mudanca",
+    "nome": "O que mudou desde então",
+    "tipo": "longo",
+    "ex": "a parte ré concluiu curso superior e abriu um salão de beleza"
+   },
+   {
+    "id": "valor_atual",
+    "nome": "Quanto a pensão de hoje dá por mês",
+    "tipo": "valor",
+    "soma": 12
+   },
+   {
+    "id": "tempo",
+    "nome": "Há quanto tempo você paga",
+    "tipo": "texto",
+    "ex": "dez anos"
+   },
+   {
+    "id": "renda_ela",
+    "nome": "Renda ou bens de quem recebe",
+    "tipo": "longo",
+    "ex": "recebe aposentadoria de um salário mínimo e aluguel de uma casa"
+   },
+   {
+    "id": "renda_hoje",
+    "nome": "Seu trabalho e renda hoje",
+    "tipo": "longo",
+    "ex": "recebe aposentadoria de R$ 2.400,00 por mês e faz tratamento de saúde"
+   },
+   {
+    "id": "gastos",
+    "nome": "Seus gastos por mês",
+    "tipo": "gastos",
+    "itens": [
+     "Aluguel ou prestação",
+     "Água, luz e gás",
+     "Alimentação",
+     "Transporte",
+     "Saúde",
+     "Outras pensões",
+     "Outros"
+    ],
+    "ajuda": "Só entra na petição o que você preencher."
+   },
+   {
+    "id": "oferta",
+    "nome": "Se não encerrar, valor ou prazo que você aceita",
+    "tipo": "longo",
+    "ex": "20% do salário mínimo por mais 12 meses"
+   }
+  ],
+  "fatos": [
+   "As partes {relacao}. A parte autora paga à parte ré pensão alimentícia de {pensao_atual}, fixada {origem}, o que equivale hoje a {valor_atual} por mês.",
+   "O pagamento já dura {tempo}. Desde a fixação, {mudanca}."
+  ],
+  "argumentos": [
+   {
+    "id": "temporaria",
+    "titulo": "A pensão entre ex-cônjuges é temporária e já cumpriu o seu papel",
+    "topico": "Do caráter temporário da obrigação",
+    "marcado": true,
+    "quando": "Quando já houve tempo para a pessoa voltar a trabalhar e se organizar.",
+    "texto": [
+     "Os alimentos entre ex-cônjuges ou ex-companheiros têm apoio no art. 1.694 do Código Civil e servem para permitir a reorganização da vida depois da separação. Alcançado esse fim, o art. 1.699 do mesmo Código autoriza a exoneração.",
+     "O art. 1.708 do Código Civil também prevê o fim da obrigação com o casamento ou a união estável de quem recebe."
+    ],
+    "fontes": [
+     "CC 1694",
+     "CC 1699",
+     "CC 1708"
+    ],
+    "cite": [
+     "STJ-957051",
+     "STJ-1501887"
+    ],
+    "trechos": {
+     "STJ-957051": "4. O acórdão recorrido está em consonância com a jurisprudência do STJ, que reconhece a natureza excepcional e transitória da obrigação de pagar alimentos entre ex-cônjuges, devendo persistir apenas pelo prazo necessário para a reinserção no mercado de trabalho ou autonomia financeira do alimentado, salvo situações excepcionais como incapacidade ou absoluta impossibilidade de subsistência.",
+     "STJ-1501887": "4. A Corte de origem manteve a sentença por entender que a pensão percebida por cerca de 12 anos cumpriu sua função, inexistindo incapacidade laborativa e havendo condições de subsistência pela alimentanda."
+    },
+    "caso": [
+     "No caso concreto, a pensão é paga há {tempo}, período suficiente para a reorganização da vida. Além disso, {mudanca}. Assim, não há razão para manter a obrigação sem prazo."
+    ],
+    "rebate": [
+     "Embora haja decisões que mantêm a pensão sem prazo, elas tratam de pessoas sem condição prática de trabalhar, por idade, doença ou longa dedicação exclusiva ao lar, situação que deve ser provada."
+    ],
+    "contra": "A idade avançada, a doença e os anos dedicados só à casa e à família pesaram muito contra quem queria parar. Na maioria das decisões lidas a pensão continuou, às vezes com valor menor.",
+    "aceitou": [
+     "STJ-952253",
+     "STJ-957051",
+     "STJ-1501887",
+     "STJ-936848",
+     "TJSC-321689348880374577451082111684"
+    ],
+    "recusou": [
+     "STJ-000820262",
+     "STJ-927889",
+     "STJ-000860335",
+     "STJ-000917740",
+     "STJ-000823724",
+     "STJ-1521971",
+     "TJSC-321700823167182936066501746638",
+     "TJSC-321715611005318467226974821338",
+     "TJSC-321691671465984043084987851932"
+    ]
+   },
+   {
+    "id": "renda_dela",
+    "titulo": "Quem recebe tem renda ou bens para se manter",
+    "topico": "Da renda própria da parte ré",
+    "marcado": false,
+    "quando": "Quando há emprego, aposentadoria, aluguel ou bens que gerem renda.",
+    "texto": [
+     "Nos termos do art. 1.695 do Código Civil, os alimentos são devidos a quem não tem bens suficientes nem consegue se manter pelo próprio trabalho. A existência de renda própria afasta esse requisito."
+    ],
+    "fontes": [
+     "CC 1695"
+    ],
+    "cite": [
+     "TJSC-321689348880374577451082111684"
+    ],
+    "trechos": {
+     "TJSC-321689348880374577451082111684": "ADEMAIS, RENDA MENSAL PROVENIENTE DE BENEFÍCIO DE APOSENTADORIA CAPAZ DE PROVER MÍNIMA SUBSISTÊNCIA."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {renda_ela}. Com renda própria, a pensão deixou de ser necessária ao sustento. Logo, a obrigação deve cessar."
+    ],
+    "contra": "Aposentadoria de um salário mínimo já foi considerada suficiente em um caso e insuficiente em outro.",
+    "aceitou": [
+     "TJSC-321689348880374577451082111684",
+     "STJ-936848",
+     "STJ-1501887"
+    ],
+    "recusou": [
+     "TJSC-321700823167182936066501746638",
+     "STJ-000823724"
+    ]
+   },
+   {
+    "id": "minha_renda",
+    "titulo": "A minha condição de pagar piorou",
+    "topico": "Da redução da capacidade de quem paga",
+    "marcado": false,
+    "quando": "Quando você se aposentou, adoeceu ou passou a ganhar menos.",
+    "texto": [
+     "O art. 1.695 do Código Civil protege o necessário ao sustento de quem paga. A mudança em sua situação financeira autoriza a exoneração ou a redução, conforme o art. 1.699 do mesmo Código."
+    ],
+    "fontes": [
+     "CC 1695",
+     "CC 1699"
+    ],
+    "cite": [
+     "TJSC-321715611005318467226974821338",
+     "TJSC-321691671465984043084987851932"
+    ],
+    "trechos": {
+     "TJSC-321715611005318467226974821338": "PRESTADOR IDOSO, COM PROBLEMAS DE SAÚDE QUE LHE CONSOMEM PARTE DA RENDA, E QUE POSSUI A SUA APOSENTADORIA COMO ÚNICA FONTE DE MANUTENÇÃO.",
+     "TJSC-321691671465984043084987851932": "ALIMENTANTE ACOMETIDO POR PROBLEMAS DE SAÚDE, INCLUSIVE COM VISÃO MONOCULAR. CONSEQUENTE DIFICULDADE PARA O LABOR. INEXISTÊNCIA DE OUTRAS FONTES DE RENDA."
+    },
+    "caso": [
+     "No caso concreto, a parte autora {renda_hoje}, e as despesas mensais são de {gastos}, conforme os documentos anexos. O pagamento de {pensao_atual} compromete o próprio sustento. Portanto, a obrigação deve cessar ou, ao menos, diminuir."
+    ],
+    "contra": "Nas decisões favoráveis, este ponto baixou o valor, mas não encerrou a pensão.",
+    "aceitou": [
+     "TJSC-321715611005318467226974821338",
+     "TJSC-321691671465984043084987851932"
+    ],
+    "recusou": [
+     "TJSC-321689004993256557447375974572",
+     "TJSC-321700823167182936066501746638",
+     "STJ-954079"
+    ]
+   },
+   {
+    "id": "reduzir",
+    "titulo": "Se não encerrar, que ao menos diminua ou tenha prazo",
+    "topico": "Do pedido subsidiário de redução",
+    "marcado": true,
+    "quando": "Quase sempre vale incluir: é o resultado mais comum quando a pessoa que recebe é idosa.",
+    "texto": [
+     "O art. 326 do Código de Processo Civil permite formular pedidos em ordem subsidiária, para que o segundo seja examinado se o primeiro não for acolhido. O art. 1.699 do Código Civil autoriza tanto a exoneração quanto a redução."
+    ],
+    "fontes": [
+     "CPC 326",
+     "CC 1699"
+    ],
+    "cite": [
+     "STJ-957370",
+     "TJSC-321715611005318467226974821338"
+    ],
+    "trechos": {
+     "STJ-957370": "5. Nos termos da orientação jurisprudencial consolidada no Superior Tribunal de Justiça, a decisão que, diante de pedido de exoneração total da pensão, conclui pela redução do valor dos alimentos não configura julgamento extra petita, pois o pedido mais abrangente abrange, implicitamente, o de menor extensão.",
+     "TJSC-321715611005318467226974821338": "MONTANTE ALIMENTAR NO PATAMAR DE 50% DO SALÁRIO MÍNIMO MENSAL CONDIZENTE COM O TRINÔMIO NECESSIDADE, POSSIBILIDADE E PROPORCIONALIDADE."
+    },
+    "caso": [
+     "No caso concreto, mesmo que se reconheça alguma necessidade da parte ré, a situação atual das partes não justifica o valor fixado no passado. Assim, cabe a redução para {oferta}."
+    ],
+    "contra": "A redução foi desfeita quando quem pagava tinha renda estável e quem recebia já tinha 72 anos.",
+    "aceitou": [
+     "STJ-957370",
+     "TJSC-321715611005318467226974821338",
+     "TJSC-321691671465984043084987851932"
+    ],
+    "recusou": [
+     "TJSC-321700823167182936066501746638"
+    ]
+   }
+  ],
+  "pedidos": [
+   "a exoneração da parte autora do pagamento da pensão alimentícia de {pensao_atual}, com efeito desde a citação",
+   {
+    "se": "reduzir",
+    "texto": "de forma subsidiária, se não for acolhida a exoneração, a fixação da pensão em {oferta}"
+   },
+   "a comunicação ao empregador ou ao órgão pagador para encerrar ou ajustar o desconto em folha, se houver"
+  ],
+  "provas": [
+   "Decisão, escritura ou acordo que fixou a pensão",
+   "Certidão de casamento com o divórcio, ou documento da união estável",
+   "O que mostrar a renda de quem recebe: emprego, aposentadoria, aluguel, empresa",
+   "O que mostrar novo casamento ou união estável, se houver",
+   "Seus contracheques, extratos ou benefício do INSS",
+   "Laudos e gastos com saúde",
+   "Comprovantes da pensão já paga"
+  ]
+ },
+ "reu": {
+  "quem": "Quem recebe a pensão",
+  "outro": "Ex-marido, ex-mulher ou ex-companheiro(a)",
+  "acao": "CONTESTAÇÃO",
+  "avisos": [
+   "Olhe o prazo no papel que você recebeu. Faltar à audiência ou perder o prazo pode levar o juiz a aceitar os fatos como contados.",
+   "Laudo, idade e história de trabalho decidem estes casos. Junte tudo já com a defesa."
+  ],
+  "campos": [
+   {
+    "id": "pensao_atual",
+    "nome": "Pensão de hoje",
+    "tipo": "texto",
+    "ex": "30% do salário mínimo",
+    "ajuda": "Como está escrito na decisão ou no acordo."
+   },
+   {
+    "id": "relacao",
+    "nome": "Como foi a relação",
+    "tipo": "longo",
+    "ex": "foram casadas por 32 anos, até 2018",
+    "ajuda": "A frase começa com “As partes”."
+   },
+   {
+    "id": "historia",
+    "nome": "Seu trabalho durante a relação e hoje",
+    "tipo": "longo",
+    "ex": "cuidou da casa e dos três filhos durante todo o casamento e nunca teve emprego registrado",
+    "ajuda": "A frase começa com “A parte ré”."
+   },
+   {
+    "id": "idade_saude",
+    "nome": "Sua idade e saúde",
+    "tipo": "longo",
+    "ex": "tem 68 anos, artrose nos dois joelhos e faz tratamento contínuo"
+   },
+   {
+    "id": "gastos",
+    "nome": "Seus gastos por mês",
+    "tipo": "gastos",
+    "itens": [
+     "Aluguel ou prestação",
+     "Água, luz e gás",
+     "Alimentação",
+     "Transporte",
+     "Saúde e remédios",
+     "Outros"
+    ],
+    "ajuda": "Só entra na petição o que você preencher."
+   },
+   {
+    "id": "renda_ela",
+    "nome": "Sua renda, se houver",
+    "tipo": "longo",
+    "ex": "recebe aposentadoria de um salário mínimo"
+   },
+   {
+    "id": "acordo",
+    "nome": "O que foi combinado sobre a duração da pensão",
+    "tipo": "longo",
+    "ex": "o acordo de divórcio previu o pagamento por toda a vida"
+   },
+   {
+    "id": "bens",
+    "nome": "Bens do casal ainda não divididos",
+    "tipo": "longo",
+    "ex": "a casa e o carro, que estão com a parte autora"
+   }
+  ],
+  "fatos": [
+   "As partes {relacao}. A parte ré recebe pensão alimentícia de {pensao_atual}, que a parte autora pretende encerrar.",
+   "A parte ré {historia}. As despesas mensais são de {gastos}."
+  ],
+  "argumentos": [
+   {
+    "id": "excecao",
+    "titulo": "Pela idade, pela saúde ou pelos anos dedicados à casa, não tenho como me sustentar",
+    "topico": "Da impossibilidade prática de trabalhar",
+    "marcado": true,
+    "quando": "É a defesa principal. Serve para quem tem idade avançada, doença ou ficou anos fora do mercado.",
+    "texto": [
+     "Os alimentos entre ex-cônjuges são, em regra, temporários. A obrigação continua quando quem recebe não consegue prover o próprio sustento, hipótese do art. 1.695 do Código Civil, por idade, doença ou longo período de dedicação exclusiva à família."
+    ],
+    "fontes": [
+     "CC 1695"
+    ],
+    "cite": [
+     "STJ-927889",
+     "STJ-000820262"
+    ],
+    "trechos": {
+     "STJ-927889": "6. A jurisprudência desta Corte Superior tem admitido a perenidade da obrigação de prestar alimentos entre ex-cônjuges em situações excepcionais, como (I) na impossibilidade prática de reinserção do alimentando no mercado de trabalho; em hipótese de (II) idade avançada do alimentando; ou de (III) condição de saúde fragilizada.",
+     "STJ-000820262": "3. A jurisprudência desta Corte Superior tem admitido a perenidade da obrigação de prestar alimentos entre cônjuges quando a situação fática demonstrar a impossibilidade de um dos cônjuges suprir sua subsistência, sobretudo nos casos em que idade do ex-cônjuge e o longo período dedicado exclusivamente à família e ao lar configure a impossibilidade prática de sua inclusão no mercado de trabalho."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {idade_saude}. Além disso, {historia}. Essas condições tornam improvável a entrada no mercado de trabalho. Assim, a pensão deve ser mantida."
+    ],
+    "contra": "A pensão acabou para quem podia trabalhar e já a recebia havia muitos anos, e para quem tinha aposentadoria e o divórcio era antigo.",
+    "aceitou": [
+     "STJ-000820262",
+     "STJ-927889",
+     "STJ-000860335",
+     "STJ-000917740",
+     "STJ-000823724",
+     "STJ-1521971",
+     "TJSC-321700823167182936066501746638",
+     "TJSC-321715611005318467226974821338",
+     "TJSC-321691671465984043084987851932"
+    ],
+    "recusou": [
+     "STJ-952253",
+     "STJ-957051",
+     "STJ-1501887",
+     "STJ-936848",
+     "TJSC-321689348880374577451082111684"
+    ]
+   },
+   {
+    "id": "renda_pouca",
+    "titulo": "O que ganho não basta",
+    "topico": "Da insuficiência da renda própria",
+    "marcado": false,
+    "quando": "Quando você tem aposentadoria, benefício ou trabalho informal, mas ainda precisa da pensão.",
+    "texto": [
+     "O art. 1.694, § 1º, do Código Civil manda fixar os alimentos na proporção das necessidades de quem recebe e dos recursos de quem paga. A renda própria deve ser considerada, mas só afasta a obrigação quando cobre as despesas necessárias."
+    ],
+    "fontes": [
+     "CC 1694 §1"
+    ],
+    "cite": [
+     "TJSC-321700823167182936066501746638",
+     "STJ-000823724"
+    ],
+    "trechos": {
+     "TJSC-321700823167182936066501746638": "ALIMENTADA QUE RECEBE APOSENTADORIA DE UM SALÁRIO MÍNIMO. FATO QUE NÃO AFASTA O DEVER DO AUTOR DE PRESTAR ALIMENTOS À EX-CÔNJUGE.",
+     "STJ-000823724": "3. No caso concreto, o eg. Tribunal de origem reconheceu que a recorrente é pessoa idosa e apresenta sérios problemas de saúde, e, muito embora trabalhe no ramo de artesanato na informalidade, ainda necessita de auxílio."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {renda_ela}, enquanto as despesas são de {gastos}. A renda não cobre o necessário. Portanto, a pensão continua indispensável."
+    ],
+    "contra": "Em um caso, a aposentadoria foi considerada suficiente e a pensão acabou. Mostre os gastos que ela não cobre.",
+    "aceitou": [
+     "TJSC-321700823167182936066501746638",
+     "STJ-000823724"
+    ],
+    "recusou": [
+     "TJSC-321689348880374577451082111684",
+     "STJ-936848"
+    ]
+   },
+   {
+    "id": "acordo",
+    "titulo": "Havia acordo de pagar sem prazo, ou o pagamento seguiu por muitos anos depois",
+    "topico": "Do acordo e da confiança na continuidade",
+    "marcado": false,
+    "quando": "Quando o acordo prevê pensão por toda a vida ou quem paga continuou por muito tempo depois do prazo.",
+    "texto": [
+     "O acordo sobre alimentos só pode ser revisto se mudar a situação financeira das partes, conforme o art. 1.699 do Código Civil. O pagamento mantido por longo período também gera confiança legítima, protegida pela boa-fé a que se refere o art. 422 do mesmo Código."
+    ],
+    "fontes": [
+     "CC 1699",
+     "CC 422"
+    ],
+    "cite": [
+     "STJ-954079",
+     "STJ-000917195"
+    ],
+    "trechos": {
+     "STJ-954079": "4. Compromisso celebrado entre partes capazes que não pode ser rompido ad nutum pelo alimentante, sem a demonstração, pelo ex-marido, de que foram alteradas as condições de fato justificadoras do pacto.",
+     "STJ-000917195": "5. O alimentante que, mesmo exonerado, opta voluntariamente por continuar realizando os pagamentos, conduz ao alimentando a expectativa de continuidade da prestação"
+    },
+    "caso": [
+     "No caso concreto, {acordo}. A parte autora não demonstra mudança que justifique o rompimento. Logo, a obrigação deve ser mantida."
+    ],
+    "contra": "São só duas decisões, em casos bem particulares: um acordo de pensão por toda a vida e mais de vinte anos de pagamento depois do prazo.",
+    "aceitou": [
+     "STJ-954079",
+     "STJ-000917195"
+    ],
+    "recusou": []
+   },
+   {
+    "id": "partilha",
+    "titulo": "A pensão deve durar até a divisão dos bens",
+    "topico": "Da manutenção até a partilha",
+    "marcado": false,
+    "quando": "Quando os bens do casal ainda não foram divididos.",
+    "texto": [
+     "Enquanto os bens comuns não são divididos, quem está sem a sua parte pode continuar a depender da pensão. A mudança que autoriza a exoneração, segundo o art. 1.699 do Código Civil, só se completa com a partilha efetiva."
+    ],
+    "fontes": [
+     "CC 1699"
+    ],
+    "cite": [
+     "STJ-1507335"
+    ],
+    "trechos": {
+     "STJ-1507335": "4. A manutenção dos alimentos até a efetiva partilha dos bens comuns, diante das circunstâncias reconhecidas pelas instâncias ordinárias, não contraria a natureza excepcional e transitória da obrigação entre ex-cônjuges."
+    },
+    "caso": [
+     "No caso concreto, ainda não foram divididos {bens}. Sem acesso à sua parte no patrimônio, a parte ré não tem como se reorganizar. Assim, a pensão deve seguir ao menos até a partilha."
+    ],
+    "contra": "Nos dois casos, a própria decisão que fixou a pensão a ligava à divisão dos bens. Junte essa decisão.",
+    "aceitou": [
+     "STJ-1507335",
+     "STJ-924044"
+    ],
+    "recusou": []
+   },
+   {
+    "id": "so_reduzir",
+    "titulo": "Se for mudar, que a pensão diminua em vez de acabar",
+    "topico": "Da redução em lugar da exoneração",
+    "marcado": false,
+    "quando": "Vale incluir quase sempre, como segunda opção.",
+    "texto": [
+     "O art. 1.699 do Código Civil prevê a exoneração e a redução conforme as circunstâncias. Se algum ajuste for necessário, a redução preserva o mínimo para quem ainda depende da pensão."
+    ],
+    "fontes": [
+     "CC 1699"
+    ],
+    "cite": [
+     "STJ-957370",
+     "TJSC-321691671465984043084987851932"
+    ],
+    "trechos": {
+     "STJ-957370": "pois exonerou integralmente a obrigação sem enfrentar, de forma fundamentada, as particularidades da alimentanda, pessoa idosa, com comorbidades e que jamais exerceu atividade remunerada, fatores que impactam sua capacidade de inserção no mercado de trabalho e de obtenção de autonomia financeira",
+     "TJSC-321691671465984043084987851932": "MODIFICAÇÃO DA SITUAÇÃO DAS PARTES NA ATUALIDADE. DEVER ALIMENTAR MANTIDO MAS COM REDUÇÃO DO QUANTUM."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {idade_saude}, e as despesas mensais são de {gastos}. O fim total da pensão a deixaria sem o básico. Logo, eventual mudança deve se limitar ao valor."
+    ],
+    "contra": "Ao pedir isso, deixe claro que é só para o caso de o juiz não manter a pensão inteira.",
+    "aceitou": [
+     "STJ-957370",
+     "TJSC-321715611005318467226974821338",
+     "TJSC-321691671465984043084987851932"
+    ],
+    "recusou": []
+   }
+  ],
+  "pedidos": [
+   "a improcedência do pedido, com a manutenção da pensão em {pensao_atual}",
+   {
+    "se": "partilha",
+    "texto": "de forma subsidiária, a manutenção da pensão até a partilha dos bens do casal"
+   },
+   {
+    "se": "so_reduzir",
+    "texto": "de forma subsidiária, a redução do valor em lugar da exoneração, com prazo suficiente para a parte ré se reorganizar"
+   }
+  ],
+  "provas": [
+   "Decisão, escritura ou acordo que fixou a pensão",
+   "Documento que mostre a idade",
+   "Laudos, receitas e gastos com saúde",
+   "Carteira de trabalho e extrato do INSS, que mostram o tempo fora do mercado",
+   "Recibos das despesas da casa",
+   "Extrato da aposentadoria ou do benefício, se houver",
+   "O que mostrar a renda de quem paga"
+  ]
+ }
+}

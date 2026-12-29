@@ -35,13 +35,18 @@ const TIPOS = { AgInt: "Agravo Interno", AgRg: "Agravo Regimental", EDcl: "Embar
   REsp: "Recurso Especial", AREsp: "Agravo em Recurso Especial", RHC: "Recurso em Habeas Corpus", HC: "Habeas Corpus", RMS: "Recurso em Mandado de Segurança", MS: "Mandado de Segurança", CC: "Conflito de Competência", Rcl: "Reclamação", AR: "Ação Rescisória",
   RE: "Recurso Extraordinário", ARE: "Recurso Extraordinário com Agravo", ADI: "Ação Direta de Inconstitucionalidade", ADC: "Ação Declaratória de Constitucionalidade", ADPF: "Arguição de Descumprimento de Preceito Fundamental" };
 const tipoAbnt = (p) => { const m = /^([A-Za-z]+(?: n[oa]s? [A-Za-z]+)*)( \d.*)$/.exec(p); return m ? m[1].split(/( n[oa]s? )/).map((x) => (Object.hasOwn(TIPOS, x) ? TIPOS[x] : x)).join("") + m[2] : p; };
+const ITEM = /^\s*(?:1\s?(?:[-–)º]|\.(?!\d{3}))|I\s?[.–)-]|CASO EM EXAME)/i, ABREVIADA = /(?:^|[\s(])(?:arts?|artigos?|ns?|inc|des|rel|min|dra?|a?resp|fls?|p|v|c|cf|ed|proc|sra?)$/i,
+  PENDURADA = /(?:\s+(?:[aeo]s?|d[aeo]s?|n[ao]s?|uma?s?|pel[ao]s?|que|com|para|por|em|sem|arts?\.?|n\.?))+$/i;
 export function referenciaAbnt(d, hoje = new Date()) {
   const [lugar, corte, regiao] = CORTE[d.tribunal] ?? ["BRASIL", d.tribunal], orgao = orgaoAbnt(d.orgao ?? ""), turma = /\b(?:Turma|Seção|Pleno|Corte Especial)\b/.test(orgao);
   const entre = [regiao, turma && orgao].filter(Boolean).join(", "), inteira = d.ementa.replace(/^\s*ementa\s*[:.–-]*\s*/i, "").trim();
   // só a abertura da ementa; o corte aparece como a norma manda, com [...]
-  let ementa = inteira.slice(0, fimDoTitulo(inteira)).trim();
-  if (ementa.length > 350) { const ponto = ementa.lastIndexOf(". ", 350); ementa = ementa.slice(0, ponto > 80 ? ponto + 1 : ementa.lastIndexOf(" ", 350)).trim(); }
-  else if (ementa.length < inteira.length && !/[.!?]$/.test(ementa)) ementa = ementa.replace(/\s+\S*$/, "");
+  const fim = fimDoTitulo(inteira); let ementa = inteira.slice(0, Math.min(fim, 350)).trim();
+  // parou antes do fim dos títulos: volta ao último ponto final de verdade ("ART. 85" e "SÚMULA N. 7" não são) ou à última palavra cheia
+  if (ementa.length < inteira.length && !(fim <= 350 && ITEM.test(inteira.slice(fim)))) {
+    let ponto = 0; for (const m of ementa.matchAll(/[.!?](?=\s+[A-ZÀ-Ú"“(]|$)/g)) if (!ABREVIADA.test(ementa.slice(0, m.index))) ponto = m.index + 1;
+    ementa = ponto > 80 ? ementa.slice(0, ponto) : ementa.replace(/\s+\S*$/, "").replace(PENDURADA, "");
+  }
   ementa = ementa.length < inteira.length ? `${ementa.replace(/[\s,;:–-]+$/, "")} [...]` : ementa;
   const titulo = /^(?:Ministr|Desembargador)/i.test(d.relator ?? "") ? "" : (cargo(d) ?? "").replace(/^Rel\.\s*/, ""), hojeIso = `${hoje.getFullYear()}-${hoje.getMonth() + 1}-${hoje.getDate()}`;
   return [`${lugar}. ${corte}${entre ? ` (${entre})` : ""}`, tipoAbnt(processoBr(d.processo)), ementa, !turma && orgao, `Relator: ${titulo ? titulo + " " : ""}${d.relator}, ${d.soPublicacao ? "publicado" : "julgado"} em ${dataAbnt(d.julgado)}`, `Disponível em: ${d.link}`, `Acesso em: ${dataAbnt(hojeIso)}`]
