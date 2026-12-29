@@ -13506,19 +13506,24 @@
  },
  {
   "slug": "acao-rescisoria",
-  "titulo": "Ação rescisória",
+  "titulo": "Ação rescisória: como desfazer decisão definitiva",
   "area": "Processo civil",
-  "pergunta": "Quando cabe ação rescisória para desconstituir uma decisão transitada em julgado e como se conta o prazo de 2 anos?",
-  "apelidos": "art. 966 do CPC, coisa julgada, prazo decadencial 2 anos, Súmula 401 do STJ, Súmula 343 do STF, violação manifesta, prova nova, erro de fato, ação rescisória cabimento prazo de 2 anos e violação manifesta de norma",
+  "pergunta": "Quando dá para desfazer uma decisão definitiva com ação rescisória, e qual é o prazo?",
+  "apelidos": "Ação rescisória, art. 966 do CPC, coisa julgada, prazo decadencial 2 anos, Súmula 401 do STJ, Súmula 343 do STF, violação manifesta, prova nova, erro de fato, ação rescisória cabimento prazo de 2 anos e violação manifesta de norma, transitada em julgado, depósito de 5%, desfazer sentença",
   "pesquisa": "\"ação rescisória\" \"art. 966\" CPC",
   "tambem": [
    "\"ação rescisória\" \"violação manifesta\" \"Súmula 343\"",
    "\"ação rescisória\" \"prazo decadencial\" \"Súmula 401\"",
-   "\"ação rescisória\" \"prova nova\" \"erro de fato\""
+   "\"ação rescisória\" \"prova nova\" \"erro de fato\"",
+   "\"ação rescisória\" \"depósito prévio\"",
+   "\"ação rescisória\" \"ofensa à coisa julgada\"",
+   "\"ação rescisória\" \"prova falsa\"",
+   "\"ação rescisória\" decadência",
+   "\"ação rescisória\" \"documento novo\""
   ],
   "noTitulo": "acao rescisoria|rescisoria",
   "noTexto": "acao rescisoria|art\\.? ?966|art\\.? ?975|sumula 401|sumula 343",
-  "foraDoTitulo": "trabalhist|direito do trabalho|direito previdenciario|previdencia (?:privada|complementar)|acidentari|(?<!clausula )\\bpenal\\b|crime|tributari",
+  "foraDoTitulo": "trabalhist|direito do trabalho|direito penal|processual penal|\\bcrimes?\\b|(?:verbas?|multas?) rescisorias?",
   "lados": {
    "favor": "Julgaram procedente ou admitiram a rescisória",
    "contra": "Julgaram improcedente ou extinguiram a rescisória"
@@ -13533,31 +13538,53 @@
   },
   "recortes": [
    {
-    "nome": "Violação manifesta de norma / Súmula 343 do STF",
-    "regra": "violacao manifesta|art\\.? ?966,? ?v|sumula 343|texto controvertido|sucedaneo recursal"
+    "nome": "Violação de norma e Súmula 343",
+    "regra": "violacao manifesta|violacao (?:literal )?(?:a|de|da) (?:literal )?(?:disposic|dispositivo|norma)|art\\.? ?966,? ?(?:inciso )?v\\b|sumula (?:n\\.? ?)?343|interpretacao controvertida"
    },
    {
-    "nome": "Prazo decadencial de 2 anos (Súmula 401 / art. 975)",
-    "regra": "decadencia|dois anos|2 anos|sumula 401|art\\.? ?975|transito em julgado"
+    "nome": "Prazo de dois anos",
+    "regra": "decadencia|dois anos|2 \\(?(?:dois\\) )?anos|\\bbienio|sumula (?:n\\.? ?)?401|art\\.? ?975"
    },
    {
-    "nome": "Prova nova (art. 966, VII)",
-    "regra": "prova nova|art\\.? ?966,? ?vii|documento novo"
+    "nome": "Prova nova",
+    "regra": "provas? novas?|documentos? novos?|art\\.? ?966,? ?(?:inciso )?vii\\b"
    },
    {
-    "nome": "Erro de fato verificável nos autos (art. 966, VIII)",
-    "regra": "erro de fato|art\\.? ?966,? ?viii"
+    "nome": "Erro de fato",
+    "regra": "erro de fato|art\\.? ?966,? ?(?:inciso )?viii\\b"
    },
    {
-    "nome": "Depósito prévio de 5% e gratuidade",
-    "regra": "deposito previo|5%|art\\.? ?968|gratuidade"
+    "nome": "Prova falsa",
+    "regra": "provas? falsas?|falsidade|art\\.? ?966,? ?(?:inciso )?vi\\b"
+   },
+   {
+    "nome": "Ofensa à coisa julgada",
+    "regra": "(?:ofensa|violacao|afronta) (?:a|da) coisa julgada|coisa julgada anterior|art\\.? ?966,? ?(?:inciso )?iv\\b"
+   },
+   {
+    "nome": "Depósito de 5% e gratuidade",
+    "regra": "deposito previo|\\b5%|cinco por cento|art\\.? ?968|gratuidade|justica gratuita"
+   },
+   {
+    "nome": "Acordo homologado e decisão sem mérito",
+    "regra": "homologa(?:toria|cao) d[eo] (?:acordo|transacao)|homologatoria|acao anulatoria|querela nullitatis|sem resolucao d[eo] merito"
    }
   ],
   "sumulas": [
-   401
+   401,
+   175
   ],
-  "temas": [],
-  "vigiar": "acao rescisoria"
+  "temas": [
+   239,
+   552
+  ],
+  "vigiar": "acao rescisoria",
+  "stf": {
+   "RG": [
+    136,
+    733
+   ]
+  }
  },
  {
   "slug": "embargos-de-terceiro",
@@ -13917,19 +13944,25 @@
  },
  {
   "slug": "dissolucao-parcial-sociedade",
-  "titulo": "Saída de sócio e apuração de haveres",
+  "titulo": "Saída de sócio: como se calcula a parte dele",
   "area": "Empresarial",
-  "pergunta": "Como funciona a saída ou exclusão de sócio e como se calcula o valor das suas quotas na apuração de haveres?",
-  "apelidos": "quebra da affectio societatis, apuração de haveres, balanço de determinação, art. 606 do CPC, fluxo de caixa descontado, exclusão de sócio, data-base, dissolução parcial de sociedade e apuração de haveres",
+  "pergunta": "Como um sócio sai ou é expulso da empresa, e como se calcula a parte dele?",
+  "apelidos": "Saída de sócio e apuração de haveres, quebra da affectio societatis, apuração de haveres, balanço de determinação, art. 606 do CPC, fluxo de caixa descontado, exclusão de sócio, data-base, dissolução parcial de sociedade, ex-cônjuge de sócio, cotas em divórcio, morte de sócio, S.A. fechada",
   "pesquisa": "\"dissolução parcial de sociedade\" \"apuração de haveres\"",
   "tambem": [
    "\"apuração de haveres\" \"balanço de determinação\" \"fluxo de caixa\"",
    "\"dissolução parcial\" \"affectio societatis\" retirada sócio",
-   "\"exclusão de sócio\" \"falta grave\" sociedade"
+   "\"exclusão de sócio\" \"falta grave\" sociedade",
+   "\"exclusão extrajudicial\" sócio",
+   "\"apuração de haveres\" falecimento sócio herdeiros",
+   "\"apuração de haveres\" ex-cônjuge quotas",
+   "\"dissolução parcial\" \"sociedade anônima\" fechada",
+   "\"direito de retirada\" sócio notificação",
+   "\"sócio retirante\" haveres juros"
   ],
-  "noTitulo": "dissolucao parcial|apuracao de haveres|exclusao de socio|retirada de socio",
+  "noTitulo": "dissolucao parcial|apuracao (?:dos |de |e pagamento de )?haveres|exclusao (?:extrajudicial |judicial )?d[eo] socio|retirada d[eo] socio|socios? (?:retirante|excluid|dissidente)|\\bhaveres\\b|balanco (?:especial )?de determinacao",
   "noTexto": "dissolucao parcial|apuracao de haveres|affectio societatis|balanco de determinacao|art\\.? ?606|haveres",
-  "foraDoTitulo": "trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
+  "foraDoTitulo": "(?:reclamacao|acao|execucao|credito) trabalhista|direito do trabalho|direito tributario|e tributario|credito tributario|\\bcrimes?\\b|direito penal|processual penal|direito previdenciario|previdencia (?:privada|complementar)|desapropriacao|recuperacao judicial",
   "lados": {
    "favor": "Decretaram a dissolução ou acolheram o pedido de haveres",
    "contra": "Negaram a exclusão, o critério de cálculo ou a dissolução"
@@ -13944,24 +13977,36 @@
   },
   "recortes": [
    {
-    "nome": "Critério de cálculo: balanço de determinação vs. fluxo de caixa",
-    "regra": "balanco de determinacao|fluxo de caixa|art\\.? ?606|contrato social|patrimonial|fundo de comercio|intangiveis"
+    "nome": "Como se calcula o valor",
+    "regra": "balanco (?:especial |patrimonial )?(?:especial )?de determinacao|fluxo de caixa|art\\.? ?606|fundo de comercio|aviamento|intangive"
    },
    {
-    "nome": "Data-base da resolução da sociedade",
-    "regra": "data.?base|data da resolucao|art\\.? ?605|notificacao|sessenta dias|60 dias"
+    "nome": "Data da saída",
+    "regra": "data.?base|data d[ae] (?:resolucao|saida|retirada|dissolucao)|art\\.? ?605|sessenta dias|60 ?(?:\\(sessenta\\) )?dias"
    },
    {
-    "nome": "Quebra da affectio societatis e retirada imotivada",
-    "regra": "affectio societatis|retirada|prazo indeterminado|direito potestativo"
+    "nome": "Saída por vontade própria",
+    "regra": "direito (?:potestativo )?de retirada|retirada imotivada|direito potestativo|prazo indeterminado|affectio societatis"
    },
    {
-    "nome": "Exclusão de sócio por falta grave",
-    "regra": "exclusao de socio|falta grave|justa causa|art\\.? ?1\\.?030|art\\.? ?1\\.?085"
+    "nome": "Exclusão por falta grave",
+    "regra": "exclusao (?:judicial |extrajudicial )?d[eo] socio|falta grave|art\\.? ?1\\.?030|art\\.? ?1\\.?085"
    },
    {
-    "nome": "Juros, correção monetária e forma de pagamento dos haveres",
-    "regra": "juros|correcao|art\\.? ?1\\.?031|90 dias|parcelamento|lucros"
+    "nome": "Juros e prazo para pagar",
+    "regra": "juros|art\\.? ?1\\.?031|90 ?(?:\\(noventa\\) )?dias|noventa dias|parcelad"
+   },
+   {
+    "nome": "Morte, herança e divórcio",
+    "regra": "herdeir|espolio|falecimento|socio falecido|inventario|conjuge|divorcio|separacao de fato|meacao"
+   },
+   {
+    "nome": "Sociedade anônima fechada",
+    "regra": "sociedade anonima|capital fechado|companhia fechada"
+   },
+   {
+    "nome": "Lucros e dividendos",
+    "regra": "\\blucros?\\b|dividendos|pro.?labore"
    }
   ],
   "sumulas": [],
@@ -14027,17 +14072,23 @@
   "slug": "representacao-comercial",
   "titulo": "Representante comercial: indenização e aviso",
   "area": "Empresarial",
-  "pergunta": "Quando o representante comercial tem direito à indenização de 1/12, aviso prévio e comissões após a rescisão do contrato?",
+  "pergunta": "O que o representante comercial recebe quando o contrato acaba, e quando ele perde esse direito?",
   "apelidos": "Lei 4.886/1965, art. 27, indenização 1/12, aviso prévio 1/3, justa causa, zona de exclusividade, CORE, prescrição 5 anos, representação comercial indenização de 1/12 aviso prévio e rescisão",
   "pesquisa": "\"representação comercial\" indenização \"1/12\"",
   "tambem": [
    "\"representação comercial\" \"Lei 4.886\" rescisão",
    "\"representante comercial\" \"aviso prévio\" \"justa causa\"",
-   "\"representação comercial\" prescrição comissões"
+   "\"representação comercial\" prescrição comissões",
+   "\"representação comercial\" exclusividade zona",
+   "\"representação comercial\" foro competência",
+   "\"representação comercial\" \"del credere\"",
+   "\"representação comercial\" \"vínculo empregatício\"",
+   "\"representação comercial\" distribuição contrato",
+   "\"representação comercial\" comissões cobrança"
   ],
-  "noTitulo": "representacao comercial|representante comercial",
+  "noTitulo": "representac(?:ao|oes) comercia|representantes? comercia|4\\.?886",
   "noTexto": "representacao comercial|representante comercial|4\\.?886|1/12|um doze avos",
-  "foraDoTitulo": "trabalhist|direito do trabalho|vinculo empregaticio|tributari|imposto de renda|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
+  "foraDoTitulo": "direito do trabalho|direito tributario|e tributario|imposto de renda|(?<!clausula )\\bpenal\\b|\\bcrimes?\\b|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
   "lados": {
    "favor": "Reconheceram a indenização ou comissões ao representante",
    "contra": "Afastaram a indenização ou reconheceram justa causa/prescrição"
@@ -14052,29 +14103,50 @@
   },
   "recortes": [
    {
-    "nome": "Indenização de 1/12 (art. 27, j, da Lei 4.886/65)",
-    "regra": "1/12|um doze avos|art\\.? ?27|rescisao imotivada|sem justa causa"
+    "nome": "Indenização de 1/12",
+    "regra": "1/12|(?:um )?doze avos|art\\.? ?27|rescisao (?:imotivada|injustificada|unilateral)|sem justa causa"
    },
    {
-    "nome": "Justa causa para rescisão (arts. 35 e 36)",
-    "regra": "justa causa|art\\.? ?35|art\\.? ?36|desidia|quebra de exclusividade"
+    "nome": "Justa causa",
+    "regra": "por justa causa|justa causa (?:para|do|da|nao|comprov|configur|alegad)|art\\.? ?35|art\\.? ?36|desidia|justo motivo"
    },
    {
-    "nome": "Aviso prévio (art. 34)",
-    "regra": "aviso previo|art\\.? ?34|1/3|um terco"
+    "nome": "Aviso prévio",
+    "regra": "aviso.?previo|art\\.? ?34\\b"
    },
    {
-    "nome": "Falta de registro no CORE ou pagamento antecipado de 1/12",
-    "regra": "core|conselho regional|antecipad|clausula nula|mensal"
+    "nome": "Comissões e base de cálculo",
+    "regra": "base de calculo|valor total das mercadorias|\\bipi\\b|\\bicms\\b|\\bfrete|diferencas? de comiss|reducao das? comiss|art\\.? ?32\\b"
    },
    {
-    "nome": "Prescrição quinquenal (art. 44, parágrafo único)",
-    "regra": "prescric|quinquenal|cinco anos|5 anos|art\\.? ?44"
+    "nome": "Desconto por cliente que não pagou",
+    "regra": "del ?credere|art\\.? ?43\\b|estorno"
+   },
+   {
+    "nome": "Exclusividade de área",
+    "regra": "exclusividade"
+   },
+   {
+    "nome": "Falta de registro no CORE",
+    "regra": "\\bcore(?:/|-|\\b)|conselho regional|(?:ausencia|falta|sem) (?:de )?(?:registro|inscricao)"
+   },
+   {
+    "nome": "Prazo para cobrar",
+    "regra": "prescric|quinquenal|art\\.? ?44\\b"
+   },
+   {
+    "nome": "Foro do processo",
+    "regra": "eleicao de foro|foro (?:eleito|contratual)|incompetencia|competencia (?:territorial|relativa)|art\\.? ?39\\b"
    }
   ],
   "sumulas": [],
   "temas": [],
-  "vigiar": "representacao comercial|representante comercial.*4\\.?886"
+  "vigiar": "representac(?:ao|oes) comercia|representantes? comercia",
+  "stf": {
+   "RG": [
+    550
+   ]
+  }
  },
  {
   "slug": "homicidio-qualificado",

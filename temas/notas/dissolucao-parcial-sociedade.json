@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-000875916": {
    "quem": "reu",
@@ -52,7 +52,7 @@
   "STJ-000840365": {
    "quem": "reu",
    "lado": "favor",
-   "nota": "A parte devedora recorreu tentando aplicar cláusula contratual de dissolução extrajudicial e prazo diferido para pagar haveres a ex-sócio. O STJ negou provimento: além das Súmulas 5 e 283 do STF, se o litígio judicial esgota o prazo do contrato, os haveres são exigíveis de imediato.",
+   "nota": "A parte devedora recorreu tentando aplicar cláusula contratual de dissolução extrajudicial e prazo diferido para pagar haveres a ex-sócio. O STJ negou provimento, com base também nas Súmulas 5 do STJ e 283 do STF: se o litígio judicial esgota o prazo do contrato, os haveres são exigíveis de imediato.",
    "trecho": "se houver divergência a respeito, e só for dirimida em ação judicial, cuja tramitação tenha esgotado o aludido prazo, o pagamento dos haveres é exigível de imediato"
   },
   "TJSC-inf5028200522021824003320260924": {
@@ -100,7 +100,7 @@
   "STJ-000837881": {
    "quem": null,
    "lado": "favor",
-   "nota": "Em dissolução parcial de sociedade por tempo indeterminado, o STJ decidiu que a retirada é direito potestativo e os haveres devem ser apurados na data da saída efetiva, com lucros até esse marco e juros de mora desde a citação. O texto não indica quem recorreu.",
+   "nota": "Em sociedade por tempo indeterminado, o STJ decidiu que a saída é direito do sócio e que a parte dele é calculada na data da saída efetiva, com os lucros até esse dia. Disse também que os juros desde a citação estavam corretos, ponto em que não houve recurso. O texto não indica quem recorreu.",
    "trecho": "Logo, a data de efetiva saída do sócio fixa o momento temporal que deve ser considerado como data de corte na apuração de haveres"
   },
   "TJSC-321775768660377263252946184452": {
@@ -180,76 +180,276 @@
    "lado": "contra",
    "nota": "Autor e réu recorreram em ação de reconhecimento de sócio de fato e dissolução parcial. O tribunal acolheu o recurso do réu e julgou os pedidos improcedentes: comprovantes financeiros e tratativas não provaram vínculo societário nem aumento de quotas de 33,33% para 50%.",
    "trecho": "RECIBOS, NOTAS FISCAIS E COMPROVANTES DE OPERAÇÕES FINANCEIRAS QUE EVIDENCIAM DESEMBOLSOS RELACIONADOS À ATIVIDADE EMPRESARIAL, MAS NÃO DEMONSTRAM SUA NATUREZA SOCIETÁRIA."
+  },
+  "STJ-000860367": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O STJ manteve a saída de sócios de uma sociedade anônima fechada por quebra da confiança, porque nela o vínculo pessoal entre os sócios pesa mais. Quem responde ao processo é a própria companhia. Rever as custas da perícia exigiria reexame de provas (Súmula 7).",
+   "trecho": "a possibilidade jurídica da dissolução parcial de sociedade anônima fechada, em que prepondere o liame subjetivo entre os sócios"
+  },
+  "STJ-000877496": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Discutia-se desde quando correm os juros sobre a parte do sócio que saiu. O STJ manteve a contagem desde a citação, por causa de situação excepcional reconhecida pelo tribunal de origem, e não aplicou o prazo do art. 1.031, § 2º, do Código Civil.",
+   "trecho": "devem ser contados a partir da citação da ação de dissolução de sociedade"
+  },
+  "STJ-000865076": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A Quarta Turma decidiu que o ex-sócio recebe os lucros declarados até a data da saída; depois, só correção e juros. Os juros contam da citação quando há briga sobre o valor. Se o perito já atualizou a conta, a correção corre a partir do laudo.",
+   "trecho": "Os juros incidirão a partir da citação, quando houver a regular citação dos requeridos na ação de dissolução parcial de sociedade"
+  },
+  "STJ-000906934": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A companhia ré recorreu contra a saída de sócio de sociedade anônima fechada. O STJ manteve a decisão: a quebra da confiança basta quando o vínculo pessoal prevalece, e o processo é contra a própria companhia, sem precisar incluir todos os acionistas.",
+   "trecho": "não havendo litisconsórcio necessário com todos os acionistas"
+  },
+  "STJ-1481491": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Um sócio morreu e se discutia se tinha passado o prazo para cobrar o valor das cotas. O STJ afastou a prescrição: o pedido de abertura do inventário interrompe o prazo, e os direitos só podem ser exercidos depois de definido quem fica com as cotas.",
+   "trecho": "O pedido de abertura de inventário interrompe o curso do prazo prescricional para pendências entre meeiro, herdeiros e/ou legatários"
+  },
+  "STJ-958319": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O STJ manteve a rejeição da saída de um sócio menor de idade. Faltou prova de que o aviso chegou à outra sócia, e ele foi assinado por só um dos pais. A lei exige aviso com pelo menos 60 dias de antecedência e a assinatura dos dois pais.",
+   "trecho": "a notificação subscrita apenas por um dos genitores é nula, maculando o ato desde a sua formação"
+  },
+  "STJ-958269": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Foi a sociedade que entrou com a ação para definir a parte do ex-sócio. O STJ decidiu que a citação dele não põe a empresa em atraso. Sem regra no contrato, os juros só correm depois de 90 dias da liquidação, que é o cálculo final.",
+   "trecho": "a citação do sócio retirante não configura mora da sociedade"
+  },
+  "STJ-937816": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Em ação para reconhecer sociedade de fato e retirar sócio de sociedade anônima fechada, o STJ mandou o tribunal de origem julgar de novo: ele não examinou se a própria sociedade tinha de ser incluída no processo. Também afastou uma multa.",
+   "trecho": "O acórdão recorrido foi omisso quanto a análise sobre a necessidade de inclusão da sociedade no polo passivo"
+  },
+  "STJ-000890449": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O contrato registrado dava ao sócio 0,4712% das cotas; uma alteração assinada, mas não registrada, falava em fatia bem maior. O STJ decidiu que cabia ao sócio provar que pagou o capital prometido. Como não provou, arca com a consequência no cálculo.",
+   "trecho": "a integralização do capital social, contudo, não se desincumbiu do seu ônus"
+  },
+  "STJ-1527363": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A ação começou quando valia o Código Civil de 1916. Por isso, o STJ aplicou a regra antiga e contou os juros sobre a parte do sócio excluído desde a citação. Não reviu o valor da marca, porque exigiria reexame de provas (Súmula 7).",
+   "trecho": "Os juros moratórios sobre os haveres de sócio excluído fluem desde a citação inicial"
+  },
+  "STJ-1477508": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Em agosto de 2026, a Terceira Turma decidiu que, sem regra diferente no contrato, os juros só correm depois de 90 dias da liquidação, e não desde a citação, porque o valor ainda não era conhecido. Não examinou a cláusula de parcelamento.",
+   "trecho": "fluindo apenas após o prazo de 90 dias contado da liquidação dos haveres"
+  },
+  "STJ-930500": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Sociedade anônima fechada mudou o estatuto às vésperas da ação, piorando o cálculo e o pagamento de quem saía. O STJ não aceitou a mudança. Os juros correm depois de 90 dias da citação, salvo prova de aviso anterior.",
+   "trecho": "estabelecendo critérios de apuração e pagamento de haveres prejudiciais aos interesses dos sócios dissidentes"
+  },
+  "STJ-000865261": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Em fevereiro de 2024, a Terceira Turma decidiu que, em ação proposta já no Código Civil de 2002, os juros sobre a parte do sócio só correm depois de 90 dias da liquidação. Desde a citação, só para fatos anteriores a esse Código.",
+   "trecho": "os juros de mora terão por termo inicial o vencimento do prazo legal nonagesimal, contado da liquidação dos haveres"
+  },
+  "STJ-000874097": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Um sócio morreu e se discutia como calcular a parte dos herdeiros. O STJ disse que vale a regra do contrato social. Se ele não tem regra própria ou só repete a lei, usa-se o balanço de determinação, com bens e dívidas pelo valor real.",
+   "trecho": "deve ser adotado o balanço de determinação como critério da apuração de haveres por ser aquele que melhor reflete o valor patrimonial da empresa"
+  },
+  "STJ-000909755": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Em abril de 2025, a Terceira Turma manteve o afastamento do fluxo de caixa descontado. Disse que a regra do contrato social só prevalece se as partes concordarem com o resultado. Se houver briga, usa-se o balanço de determinação.",
+   "trecho": "somente prevalecerá se houver consenso entre as partes quanto ao resultado alcançado"
+  },
+  "TJSC-321693601277631713017004550636": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Herdeiros de um antigo sócio saíram do processo. Ele tinha vendido suas cotas, e quem vende responde por dois anos; a citação veio mais de dez anos depois. O tribunal lembrou que a sociedade e os sócios que ficaram respondem juntos à ação.",
+   "trecho": "PRAZO DE 02 (DOIS) ANOS DE MANUTENÇÃO DA RESPONSABILIDADE DO CEDENTE"
+  },
+  "TJSC-321792425147643274669473050395": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Ex-cônjuge que não é sócio não pode exigir a dissolução da empresa, mas recebe metade do valor das cotas comuns, avaliadas na época do cálculo, e metade dos lucros pagos desde o divórcio até a data do balanço. Quem paga é só o ex-cônjuge sócio.",
+   "trecho": "NÃO ADQUIRE A CONDIÇÃO DE SÓCIO NEM PODE EXIGIR A DISSOLUÇÃO PARCIAL DA SOCIEDADE"
+  },
+  "TJSC-321670952683189727192224451078": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A ex-mulher de um sócio pediu o cálculo do valor das cotas. Os réus disseram que a empresa não devia estar no processo. O TJSC manteve a empresa, porque os valores são pagos à conta da cota do sócio (art. 600 do CPC).",
+   "trecho": "LEGITIMIDADE PASSIVA DA PESSOA JURÍDICA PARA FIGURAR NO POLO PASSIVO DA DEMANDA"
+  },
+  "TJSC-321749761089994274475756494050": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O TJSC suspendeu a expulsão de sócio decidida em assembleia: faltaram publicações exigidas no contrato, e a convocação não dizia quais eram as faltas. Votar contra os outros sócios ou entrar com ações não é, em princípio, falta grave.",
+   "trecho": "MERA QUEBRA DA AFFECTIO SOCIETATIS INSUFICIENTE À EXCLUSÃO DO SÓCIO MINORITÁRIO"
+  },
+  "TJSC-321756662601829583209498700295": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O TJSC manteve a saída de acionistas de sociedade anônima fechada formada por uma família, por quebra da confiança. Mudou só a data do cálculo: o dia em que a ação foi proposta. A conta é feita por balanço especial.",
+   "trecho": "DISSOLUÇÃO PARCIAL DE SOCIEDADE ANÔNIMA DE CAPITAL FECHADO PELA AUSÊNCIA DA AFFECTIO SOCIETATIS. POSSIBILIDADE"
+  },
+  "TJSC-321786047588831525390983721757": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma ex-companheira pediu a dissolução das empresas e o cálculo da sua parte. O TJSC encerrou o processo sem exame do mérito: a partilha ainda estava em discussão na vara de família, e sem ela não dá para saber se há direito sobre as cotas.",
+   "trecho": "pressupõem prévia e definitiva definição da partilha de bens"
+  },
+  "TJSC-321788455756831710994095332651": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Sócios queriam que a Junta Comercial registrasse logo a saída deles. O TJSC negou por enquanto: a saída é um direito, mas faltou prova segura de que todos os outros sócios receberam o aviso e de que o prazo legal passou.",
+   "trecho": "SUA EFICÁCIA DEPENDE DA OBSERVÂNCIA DAS EXIGÊNCIAS LEGAIS DE NOTIFICAÇÃO E DO PRAZO PREVISTO EM LEI"
+  },
+  "TJSC-321756751293012884669060544910": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Depois da morte de um sócio, o espólio pediu para sair. Os outros sócios mudaram o contrato para vender imóveis sem a concordância de todos e puseram à venda a casa dos herdeiros. O TJSC bloqueou esse imóvel para garantir o pagamento.",
+   "trecho": "A FIM DE GARANTIR A CONSERVAÇÃO DO REFERIDO BEM E A APURAÇÃO DO VALOR DEVIDO AO SÓCIO RETIRANTE"
+  },
+  "TJSC-321728599336647432766797985287": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O TJSC manteve a expulsão de sócio que largou de repente a gerência da fábrica e foi trabalhar em concorrente. A data do cálculo é o fim definitivo da ação de exclusão. Os juros correm depois de 90 dias do fim da liquidação.",
+   "trecho": "JUROS DE MORA QUE DEVEM SER COMPUTADOS A PARTIR DO PRAZO NONAGESIMAL CONTADO DO TRÂNSITO EM JULGADO DA LIQUIDAÇÃO DOS HAVERES"
+  },
+  "TJSC-321782862693540724996732188542": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Sócia saiu por notificação. O TJSC manteve a data do cálculo no 60º dia depois do aviso e fixou os juros só depois de 90 dias da liquidação; até lá, corre a correção. A empresa tem de mostrar os documentos contábeis nessa fase.",
+   "trecho": "TERMO INICIAL CORRESPONDENTE AO ESCOAMENTO DO PRAZO DE NOVENTA DIAS CONTADO DA LIQUIDAÇÃO DOS HAVERES"
+  },
+  "TJSC-321718992357467093270042391979": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os dois sócios morreram e os herdeiros dos dois não quiseram continuar a empresa. O TJSC transformou a dissolução parcial em total. A conta usa a data da morte do sócio e, sem regra no contrato, o critério do art. 606 do CPC.",
+   "trecho": "APURAÇÃO DE HAVERES QUE DEVE TER COMO TERMO INICIAL A DATA DO ÓBITO DO SÓCIO"
+  },
+  "TJSC-321742330680262752576680790723": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma acionista queria sair da empresa fechada da família, por briga com os irmãos. O TJSC aceitou: a quebra da confiança basta, e o usufruto dos pais sobre as ações não pode prendê-la por tempo indeterminado.",
+   "trecho": "JURISPRUDÊNCIA SEDIMENTADA NO STJ QUE A QUEBRA DA AFEIÇÃO SOCIAL ENTRE REQUERENTE E DEMAIS SÓCIOS PERMITE DISSOLUÇÃO PARCIAL"
+  },
+  "TJSC-321754043766468020634829678844": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa já tinha sido fechada, e o ex-marido de uma sócia pediu o cálculo da sua metade. O TJSC mandou o processo continuar: o direito dele é ao valor das cotas, já reconhecido em decisão definitiva, e não acaba com o fim da empresa.",
+   "trecho": "MAS À EXPRESSÃO ECONÔMICA DESSA PARTICIPAÇÃO SOCIETÁRIA COMO UM BEM COMUM DO CASAL"
+  },
+  "TJSC-321744320627048605305283387131": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A sócia avisou que sairia, e os outros só pediram o fechamento total 1 ano e 5 meses depois; a lei dá 30 dias. O TJSC reconheceu a saída, com cálculo na data de 60 dias depois do aviso, e recusou o fechamento total.",
+   "trecho": "SOMENTE VEIO A OCORRER APÓS 1 ANO E 5 MESES DA NOTIFICAÇÃO EXTRAJUDICIAL"
+  },
+  "TJSC-321796939841986425698143932801": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O processo de saída de sócio foi encerrado porque a petição inicial era inepta, isto é, mal formulada. O TJSC manteve: a autora já tinha respondido sobre o defeito, e não dava mais para corrigir o pedido depois da defesa.",
+   "trecho": "SENTENÇA DE EXTINÇÃO DO FEITO, EM RAZÃO DA INÉPCIA DA INICIAL, MANTIDA"
+  },
+  "TJSC-321797018610857712722662214042": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A parte autora queria a fixação imediata do valor e pró-labore. O TJSC negou: faltavam documentos para fechar a conta, que será feita depois, na liquidação, e o contrato exigia acordo entre os sócios para o pró-labore, sem prova disso.",
+   "trecho": "o contrato social condiciona sua instituição ao acordo entre os sócios e não há prova dessa deliberação"
+  },
+  "TJSC-321785518714568986475286543145": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O TJSC manteve a data do cálculo em 2005, quando o sócio avisou de forma clara que saía. Negou nova avaliação a valor de mercado e manteve o pagamento parcelado, porque o contrato social da época previa as duas coisas.",
+   "trecho": "A forma de pagamento parcelado dos haveres deve ser mantida, pois prevista expressamente no contrato social"
   }
  },
  "resumo": {
-  "frase": "Em sociedades por prazo indeterminado, o sócio pode sair imotivadamente, enquanto a exclusão forçada exige prova de falta grave (não basta quebra da confiança). Na omissão do contrato social, os haveres são calculados pelo balanço de determinação com base no patrimônio real na data-base, sem fluxo de caixa descontado.",
+  "frase": "Em empresa sem prazo para acabar, o sócio pode sair sem dar motivo: avisa os outros e espera 60 dias. Para expulsar alguém, é preciso provar falta grave. Se o contrato não disser outra coisa, a parte de quem sai é o valor real do patrimônio na data da saída, sem lucros futuros.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Retirada do sócio e data-base da dissolução",
-    "texto": "Na sociedade por prazo indeterminado, a retirada imotivada é direito potestativo (art. 1.029 do CC) e a data-base para apurar haveres é o 60º dia após o recebimento da notificação extrajudicial (art. 605, II, do CPC) ou a data da efetiva saída [STJ-000837881] [TJSC-321787759615305817650202054611] [TJSC-321795460280523292088120012048]. Já na sociedade por prazo determinado, o sócio precisa comprovar justa causa judicialmente [TJSC-321790285237669921735031133761]. Os sócios também podem formalizar a saída e o valor das quotas por acordo livre, sem balanço judicial, se não houver fraude ou vício de vontade [TJSC-inf5028200522021824003320260924]."
+    "titulo": "Sair por vontade própria",
+    "texto": "Em empresa sem prazo para acabar, basta avisar os outros sócios. A saída vale 60 dias depois que o aviso chega, e essa é a data do cálculo [TJSC-321787759615305817650202054611] [TJSC-321744320627048605305283387131]. É preciso provar que o aviso foi recebido [STJ-958319] [TJSC-321788455756831710994095332651]. Em 2023, o TJSC aceitou que a citação no processo substituísse o aviso [TJSC-321692897578309169334546554835]. Se a empresa tem prazo certo, sair exige justa causa [TJSC-321790285237669921735031133761]. Os sócios também podem combinar tudo por acordo [TJSC-inf5028200522021824003320260924]."
    },
    {
-    "titulo": "Exclusão de sócio exige falta grave",
-    "texto": "STJ e TJSC convergem que a simples quebra da affectio societatis não basta para excluir um sócio, exigindo prova robusta de falta grave (arts. 1.030 e 1.085 do CC) [STJ-1501838] [TJSC-321727990237295515222933927242] [TJSC-321769719834846081749115958601]. A exclusão foi confirmada diante de retirada indevida de dinheiro do caixa [STJ-000875916], apropriação de bens e bloqueio de obras [TJSC-321775768660377263252946184452] e manutenção de contas à margem da escrituração com abertura de empresa concorrente [TJSC-321796963867620033923356181018]."
+    "titulo": "Expulsar um sócio",
+    "texto": "Perder a confiança não basta: é preciso provar falta grave [STJ-1501838] [TJSC-321727990237295515222933927242]. Valeram como falta grave tirar dinheiro do caixa contra o combinado [STJ-000875916], deixar contas da empresa fora dos registros por mais de três anos [TJSC-321796963867620033923356181018] e largar a gerência para trabalhar em concorrente [TJSC-321728599336647432766797985287]. Na expulsão feita em assembleia, a convocação tem de dizer os motivos: o TJSC suspendeu uma que era genérica [TJSC-321749761089994274475756494050]."
    },
    {
-    "titulo": "Balanço de determinação versus fluxo de caixa descontado",
-    "texto": "Se o contrato social não prevê outro critério, os haveres devem ser apurados pelo balanço de determinação (arts. 1.031 do CC e 606 do CPC), sendo vedado usar ou cumular o fluxo de caixa descontado por incluir projeções de lucros futuros [STJ-929840] [STJ-1501863] [STJ-1511566] [TJSC-321726679615973685275560627083]. Ativos intangíveis como fundo de comércio e marca integram o balanço, mas apenas se avaliados por bases contábeis objetivas e retrospectivas, descartando o método royalty relief baseado em projeções futuras [STJ-000904751] [STJ-930255]."
+    "titulo": "Como se calcula a parte de quem sai",
+    "texto": "Usa-se o balanço de determinação: o que a empresa tem e deve, pelo valor real, na data da saída [STJ-000874097] [STJ-1501863]. Previsão de lucro futuro, o chamado fluxo de caixa descontado, fica fora [STJ-1511566] [TJSC-321726679615973685275560627083]. A marca e o fundo de comércio, que é a força do negócio e da clientela, entram, mas só com dados do passado [STJ-000904751] [STJ-930255]. O contrato pode ter regra própria [STJ-000874097]; em abril de 2025, porém, o STJ disse que ela só vale se todos aceitarem o resultado [STJ-000909755]."
    },
    {
-    "titulo": "Lucros, divórcio e prova da condição de sócio",
-    "texto": "Em regra, lucros posteriores à data-base não entram nos haveres, incidindo correção monetária e juros [STJ-000837881] [TJSC-321796963867620033923356181018]. Em divórcio sob comunhão parcial, porém, o STJ garantiu ao ex-cônjuge não sócio a meação dos lucros e dividendos distribuídos desde a separação de fato até o pagamento dos haveres [STJ-927643]. Para sócio de fato, meros desembolsos e tratativas não provam o vínculo societário nem geram haveres [TJSC-321796963867620033923293920351]."
+    "titulo": "Juros e prazo para pagar: o STJ está dividido",
+    "texto": "Sem regra no contrato, a lei dá 90 dias para pagar depois do cálculo final [STJ-958269]. Para uma linha, os juros só correm depois disso [STJ-1477508] [TJSC-321782862693540724996732188542]. Outra conta desde a citação, o chamado ao processo [STJ-000865076]. A Terceira Turma também já contou 90 dias da citação, a última vez em outubro de 2026 [STJ-930500] [STJ-1501863]. Se quem processou foi a empresa, a citação do sócio não conta [STJ-958269]. O TJSC manteve o parcelamento previsto no contrato [TJSC-321785518714568986475286543145], mas prazo que se esgota durante a briga judicial não adia o pagamento [STJ-000840365]."
    },
    {
-    "titulo": "Juros de mora e prazo de pagamento (divergência no STJ)",
-    "texto": "Em fevereiro de 2023, a Quarta Turma do STJ determinou juros de mora desde a citação, restringindo o prazo de 90 dias (art. 1.031, § 2º, do CC) à saída sem litígio [STJ-000837881], entendimento seguido pelo TJSC em maio de 2024 [TJSC-321715345439252924097055262975]. Em outubro de 2026, contudo, a Terceira Turma do STJ fixou que, na dissolução judicial, o prazo de 90 dias corre da citação e os juros só incidem depois dele [STJ-1501863]. Quando o processo esgota o prazo contratual de pagamento, os haveres tornam-se exigíveis de imediato [STJ-000840365]."
+    "titulo": "Lucros e data do cálculo",
+    "texto": "O ex-sócio recebe os lucros declarados até a data da saída. Depois dela, só correção e juros [STJ-000837881] [STJ-000865076] [TJSC-321796963867620033923356181018]. A data muda conforme o caso: 60 dias depois do aviso, na saída por vontade própria [TJSC-321787759615305817650202054611]; o dia da morte do sócio [TJSC-321718992357467093270042391979]; ou o fim definitivo do processo, na expulsão pela Justiça [TJSC-321728599336647432766797985287]."
+   },
+   {
+    "titulo": "Divórcio e herança",
+    "texto": "O ex-cônjuge não vira sócio, mas recebe metade do valor das cotas comuns do casal [TJSC-321792425147643274669473050395]. O STJ garantiu também metade dos lucros distribuídos desde a separação de fato até o pagamento [STJ-927643]; o TJSC parou essa conta na data do balanço [TJSC-321792425147643274669473050395]. Antes, a partilha precisa estar definida [TJSC-321786047588831525390983721757]. O herdeiro com cota definida em acordo pode pedir a saída antes do fim do inventário [TJSC-321756729593780176526473872391], e abrir o inventário interrompe o prazo para cobrar [STJ-1481491]."
+   },
+   {
+    "titulo": "S.A. fechada, sócio de fato e fechamento total",
+    "texto": "Em sociedade anônima fechada, como a de família, a quebra da confiança permite ao acionista sair [STJ-000860367] [STJ-000906934] [TJSC-321742330680262752576680790723]. Quem não está no contrato precisa provar que é sócio: pagar despesas e negociar a entrada não bastou [TJSC-321796963867620033923293920351]. Se ninguém quer continuar, a empresa toda é encerrada [TJSC-321718992357467093270042391979]. Mas quem fica tem 30 dias do aviso de saída para pedir isso [TJSC-321744320627048605305283387131]."
    }
   ],
   "favor": [
-   "STJ-000875916",
    "STJ-000837881",
-   "STJ-000840365",
+   "STJ-000860367",
+   "STJ-000875916",
    "TJSC-321787759615305817650202054611",
-   "TJSC-321775768660377263252946184452",
-   "TJSC-inf5028200522021824003320260924"
+   "TJSC-321742330680262752576680790723",
+   "TJSC-321744320627048605305283387131"
   ],
   "contra": [
-   "STJ-929840",
    "STJ-1501838",
-   "STJ-930255",
+   "STJ-1511566",
+   "STJ-958319",
    "TJSC-321727990237295515222933927242",
    "TJSC-321790285237669921735031133761",
    "TJSC-321796963867620033923293920351"
   ],
   "tribunais": {
-   "STJ": "Exige falta grave para excluir sócio, não bastando a quebra da confiança [STJ-000875916] [STJ-1501838]. Na omissão do contrato, impõe o balanço de determinação com dados objetivos e retrospectivos para intangíveis, vedando o fluxo de caixa descontado [STJ-929840] [STJ-930255]. Nos juros de mora, a Quarta Turma contou da citação em 2023 [STJ-000837881], mas a Terceira Turma passou a contá-los após 90 dias da citação em 2026 [STJ-1501863].",
-   "TJSC": "Também exige falta grave para exclusão [TJSC-321727990237295515222933927242] [TJSC-321796963867620033923356181018] e aplica o balanço de determinação sem fluxo de caixa quando o contrato é omisso [TJSC-321726679615973685275560627083]. Na retirada por prazo indeterminado, fixa a data-base em 60 dias da notificação [TJSC-321787759615305817650202054611], mas exige justa causa no prazo determinado [TJSC-321790285237669921735031133761]. Em maio de 2024, contou juros da citação seguindo o STJ de 2023 [TJSC-321715345439252924097055262975].",
-   "relacao": "igual",
-   "comparacao": "Os dois tribunais seguem as mesmas regras sobre exclusão por falta grave, retirada imotivada e cálculo dos haveres por balanço de determinação sem fluxo de caixa. Nos juros de mora, o acórdão do TJSC de maio de 2024 seguiu o STJ de 2023 (Quarta Turma), antes da mudança de outubro de 2026 da Terceira Turma."
+   "STJ": "Nos casos lidos, o STJ exige falta grave para expulsar sócio [STJ-1501838] e calcula a parte pelo patrimônio, sem lucro futuro [STJ-1511566]. Nos juros, está dividido: há decisões que contam da citação [STJ-000865076], de 90 dias depois da citação [STJ-1501863] e de 90 dias depois do cálculo final [STJ-1477508].",
+   "TJSC": "Nos casos lidos, o TJSC também exige falta grave [TJSC-321727990237295515222933927242] e afasta o lucro futuro [TJSC-321726679615973685275560627083]. Nos juros, contou da citação em maio de 2024 [TJSC-321715345439252924097055262975], mas de 90 dias depois do cálculo final em outubro de 2024 e em junho de 2026 [TJSC-321728599336647432766797985287] [TJSC-321782862693540724996732188542].",
+   "relacao": "parte",
+   "comparacao": "Os dois concordam sobre a saída, a expulsão e o cálculo da parte do sócio. Nos juros, cada um tem decisões em sentidos diferentes. A conta de 90 dias depois da citação, usada pela Terceira Turma do STJ em 2025 e 2026, não apareceu nos casos lidos do TJSC."
   }
  },
  "retrato": {
   "ate": "2026-12-17",
   "tribunais": {
    "STJ": {
-    "total": 49,
+    "total": 50,
     "placar": {
-     "negou": 21,
+     "negou": 22,
      "em_parte": 15,
+     "outro": 1,
      "nao_conheceu": 7,
-     "aceitou": 5,
-     "outro": 1
+     "aceitou": 5
     }
    },
    "TJSC": {
-    "total": 216,
+    "total": 224,
     "placar": {
-     "em_parte": 41,
-     "negou": 119,
-     "aceitou": 28,
-     "outro": 22,
+     "em_parte": 43,
+     "negou": 122,
+     "aceitou": 30,
+     "outro": 23,
      "nao_conheceu": 4,
      "nao_identificado": 2
     }
@@ -257,20 +457,20 @@
   },
   "internos": {
    "STJ": {
-    "total": 62,
+    "total": 67,
     "placar": {
-     "negou": 54,
+     "negou": 58,
+     "outro": 3,
      "em_parte": 3,
      "aceitou": 2,
-     "outro": 2,
      "nao_conheceu": 1
     }
    },
    "TJSC": {
-    "total": 34,
+    "total": 35,
     "placar": {
-     "negou": 27,
      "em_parte": 3,
+     "negou": 28,
      "outro": 4
     }
    }
