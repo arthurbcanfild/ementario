@@ -86,6 +86,6 @@ O teste aceita uma segunda URL com os índices originais da mesma coleta para co
 
 Para montar `Dockerfile.completo` a partir de um espelho/staging de reindexação (com `checksums.json` opcional validado em SHA-256), passe `--build-arg ORIGEM_DADOS=<url-ou-caminho>`. Os blocos de `listas` e `posicoes` que já vêm compactados em DEFLATE bruto pelo indexador são preservados sem recompactação pelo `compactar.py`.
 
-A inicialização usa o endereço público do app nas páginas, no mapa do site e nos links de compartilhamento. Para domínio próprio, configure DOMINIO_PUBLICO somente com o nome do host, após configurar DNS e certificado no Fly.
+O endereço principal do site fica em `site/oficial.js` e vale nas duas hospedagens: páginas, mapa do site e links de compartilhamento apontam para ele, também na cópia do GitHub Pages. Para domínio próprio, configure DNS e certificado no Fly e troque o endereço em `site/oficial.js` e em `site/robots.txt`.
 
 A configuração atual mantém uma única máquina em `iad` (Virgínia), com 256 MB, sempre ligada. Confira a região, o número de máquinas e o consumo antes de publicar. Não altere esses parâmetros para acelerar o build. O plano Free pode passar automaticamente para Developer e cobrar todo o uso do mês.

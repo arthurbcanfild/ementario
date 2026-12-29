@@ -7,5 +7,5 @@
   "functions": { "api/index.mjs": { "maxDuration": 60 } },
   "rewrites": [{ "source": "/", "destination": "/api/index" }, { "source": "/:rota*", "destination": "/api/index?rota=:rota*" }],
   "git": { "deploymentEnabled": { "main": true, "claude/*": false } },
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- api plugin site/nucleo site/config.js site/formatar.js site/fonte_web.js site/sugestoes.js vercel.json package.json"
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- api plugin site/nucleo site/config.js site/oficial.js site/formatar.js site/fonte_web.js site/sugestoes.js vercel.json package.json"
 }

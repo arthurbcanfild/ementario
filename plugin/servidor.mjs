@@ -1,7 +1,7 @@
 // Servidor do plugin: recebe pedidos no padrão MCP (Claude, ChatGPT) em /mcp e mostra a mesma pesquisa em página simples em /pesquisa.
 // Só leitura, sem login e sem guardar nada. Função pura de Request para Response: roda em qualquer hospedagem.
 import { Consulta, Engano, textoDaPesquisa, textoDaComparacao, textoDoNumero, textoDoTema, textoDosTribunais, textoDosPendentes, textoDoDanoMoral, textoDosJuros } from "./consulta.mjs";
-import { CONFIG, RESULTADOS } from "../site/config.js"; import { esc } from "../site/formatar.js";
+import { CONFIG, RESULTADOS } from "../site/config.js"; import { OFICIAL } from "../site/oficial.js"; import { esc } from "../site/formatar.js";
 
 const VERSOES = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"], LIMITE = 1e5;
 export const INSTRUCOES = `Ementário: pesquisa pública e gratuita de acórdãos brasileiros dos últimos cinco anos (STF, STJ, TJSC, TRF4 e outros), com ementas oficiais.
@@ -89,7 +89,7 @@ export function criar(consulta = new Consulta(), espera = 45000) {
       const r = await usar("pesquisar_jurisprudencia", { consulta: g("q"), tribunais: g("tribunal"), resultado: g("resultado"), materia: g("materia"), camara: g("camara"), relator: g("relator"), de: g("de"), ate: g("ate"), ordem: g("ordem"), pagina: g("pagina") });
       return pagina(`${g("q") ?? "Pesquisa"} | ${CONFIG.nome}`, `<h1>${CONFIG.nome}</h1><pre>${esc(r.content[0].text)}</pre>`, r.isError ? 400 : 200);
     }
-    if (rota === "/") return pagina(`${CONFIG.nome} para IAs`, `<h1>${CONFIG.nome} para IAs</h1><p>Este endereço liga o <a href="${CONFIG.endereco}">${CONFIG.nome}</a> ao Claude, ao ChatGPT, ao Antigravity e ao Gemini CLI. O endereço do conector é <b>${esc(u.origin)}/mcp</b>.</p><h2>Privacidade</h2><p>Recebemos só os termos que a IA pesquisa. Eles não são guardados por nós nem usados para outra coisa. Não há login nem cookie. A hospedagem pode registrar por pouco tempo dados técnicos do acesso. O que você escreve na conversa segue as regras da IA que você usa.</p><h2>Uso</h2><p>Ementas oficiais e públicas. A base pode não ter todos os julgados: confira no site do tribunal antes de citar. Contato: ${esc(CONFIG.contato)}.</p>`);
-    return pagina("Não encontrado", `<h1>Não encontrado</h1><p><a href="${CONFIG.endereco}">Ir para o ${CONFIG.nome}</a></p>`, 404);
+    if (rota === "/") return pagina(`${CONFIG.nome} para IAs`, `<h1>${CONFIG.nome} para IAs</h1><p>Este endereço liga o <a href="${OFICIAL}">${CONFIG.nome}</a> ao Claude, ao ChatGPT, ao Antigravity e ao Gemini CLI. O endereço do conector é <b>${esc(u.origin)}/mcp</b>.</p><h2>Privacidade</h2><p>Recebemos só os termos que a IA pesquisa. Eles não são guardados por nós nem usados para outra coisa. Não há login nem cookie. A hospedagem pode registrar por pouco tempo dados técnicos do acesso. O que você escreve na conversa segue as regras da IA que você usa.</p><h2>Uso</h2><p>Ementas oficiais e públicas. A base pode não ter todos os julgados: confira no site do tribunal antes de citar. Contato: ${esc(CONFIG.contato)}.</p>`);
+    return pagina("Não encontrado", `<h1>Não encontrado</h1><p><a href="${OFICIAL}">Ir para o ${CONFIG.nome}</a></p>`, 404);
   };
 }

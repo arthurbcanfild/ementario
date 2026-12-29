@@ -1,20 +1,20 @@
 // Prepara as páginas para publicar: cartão do link (WhatsApp, redes, buscadores), um endereço próprio para cada tema, com o resumo já escrito, e o mapa do site.
 import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url";
-import { CONFIG } from "../site/config.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { listaTemas } from "../site/pecas.js"; import { htmlInicio } from "../site/inicio.js";
+import { CONFIG } from "../site/config.js"; import { OFICIAL } from "../site/oficial.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { listaTemas } from "../site/pecas.js"; import { htmlInicio } from "../site/inicio.js";
 
 // Mesma lista de páginas públicas para a montagem e o sitemap. Pasta e modelo de tema não são indexáveis.
 export const PAGINAS_PUBLICAS = Object.freeze(["index.html", "entendimentos.html", "sumulas.html", "calculos.html", "calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "prazos.html", "execucao-penal.html", "a-decidir.html", "cobertura.html", "sobre.html", "ia.html"]);
 const COLECOES = new Set(["index.html", "entendimentos.html", "sumulas.html", "calculos.html"]);
 const CALCULOS = new Set(["calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "prazos.html", "execucao-penal.html"]);
-const endereco = (f) => CONFIG.endereco + (f === "index.html" ? "" : f);
+const endereco = (f) => OFICIAL + (f === "index.html" ? "" : f);
 const decodificar = (s) => s.replace(/&#(\d+);|&(amp|quot|apos|lt|gt);/g, (m, n, nome) => n ? String.fromCodePoint(Number(n)) : ({amp:"&",quot:'"',apos:"'",lt:"<",gt:">"})[nome] ?? m);
 const titulo = (h) => decodificar(/<title>([^<]*)<\/title>/.exec(h)[1]);
 const descricao = (h) => decodificar(/<meta name="description" content="([^"]*)">/.exec(h)?.[1] ?? "");
 // JSON em HTML: mesmo se algum título tiver "<" ou "</script>", não pode fechar o elemento.
 const jsonLd = (objeto) => JSON.stringify(objeto).replace(/[<>&]/g, c => "\\u" + c.charCodeAt(0).toString(16).padStart(4,"0"));
 export function dadosEstruturados(arquivo, nome, resumo, tema = null) {
-  const url = endereco(arquivo), siteId = CONFIG.endereco + "#site";
-  const grafo = [{ "@type": "WebSite", "@id": siteId, url: CONFIG.endereco, name: CONFIG.nome, inLanguage: "pt-BR" },
+  const url = endereco(arquivo), siteId = OFICIAL + "#site";
+  const grafo = [{ "@type": "WebSite", "@id": siteId, url: OFICIAL, name: CONFIG.nome, inLanguage: "pt-BR" },
     { "@type": COLECOES.has(arquivo) ? "CollectionPage" : "WebPage", "@id": url + "#pagina", url, name: nome, description: resumo, inLanguage: "pt-BR", isPartOf: { "@id": siteId }, isAccessibleForFree: true }];
   if (arquivo !== "index.html") {
     const caminho = [[CONFIG.nome, "index.html"]];
@@ -149,7 +149,9 @@ export function publicarPaginas(pasta = "dados/pronto") {
   gravar("enunciados.json", JSON.stringify(montarEnunciados(cjf, outras, foruns)));
   gravar("orientacoes-foruns.json", JSON.stringify(montarOrientacoesForuns(foruns)));
   gravar("sitemap.xml", mapaDoSite([...PAGINAS_PUBLICAS.map(f => [f]), ...mapa]));
-  // a hospedagem mostra esta página em qualquer endereço que não existe: os links precisam partir da raiz do site
+  // na publicação, os links de compartilhar e dos relatórios levam ao endereço principal, em qualquer hospedagem
+  gravar("config.js", ler("config.js").replaceAll(CONFIG.endereco, OFICIAL));
+  // a hospedagem mostra esta página em qualquer endereço que não existe: os links precisam partir da raiz desta cópia do site
   gravar("404.html", ler("404.html").replace("<head>", `<head>\n<base href="${new URL(CONFIG.endereco).pathname}">`));
   console.log(`páginas: ${temas.length} temas com endereço próprio e ${mapa.length + PAGINAS_PUBLICAS.length} endereços no mapa do site`);
 }
