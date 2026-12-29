@@ -128,6 +128,8 @@ def main(destino, arquivos):
             for reg, motivo in grupo.imap(converter, lote, chunksize=100):
                 conta[motivo or ("gravado" if base.gravar(con, reg) else "repetido")] += 1
             con.commit()
+    con.execute("INSERT OR REPLACE INTO arquivos(chave, lidos) VALUES('repojus', ?)", (sum(conta.values()),))
+    con.commit()
     print(dict(conta))
 
 
