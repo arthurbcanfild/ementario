@@ -1324,6 +1324,14 @@ mark.marca-pessoal { border-bottom:2px solid currentColor; }
 .guia-mini-linha.curta { width: 72%; }
 .guia-ia .ia > section { margin-block: 2rem; }
 .calculo .guias { margin: 0 0 1.75rem; border-bottom: 1px solid var(--linha); }
+/* Execução penal: as abas ficam em cima e cada painel tem o formulário de um lado e o resultado do outro */
+@media (min-width: 60rem) {
+  .calculo > .guias, .calculo > [role="tabpanel"] { grid-column: 1 / -1; }
+  .calculo > .guias { margin-bottom: 0; }
+  .calculo > [role="tabpanel"]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 2.5rem; align-items: start; }
+  .calculo > [role="tabpanel"] .campos:has([name="anos"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .calculo > [role="tabpanel"] > [aria-live] { position: sticky; top: 1rem; }
+}
 .assuntos-tema:has(#assuntos:empty) { display: none; }
 .guia-sem-conexao ol { margin: 1rem 0; padding-left: 1.4rem; display: grid; gap: .6rem; }
 .guia-sem-conexao { margin-block: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--linha); }
