@@ -55,14 +55,14 @@ verificam pesquisa, legislação, citações, HTTP Range, páginas e sitemap dos
 ### CLI e recuperação
 
 Para publicar pela CLI, consulte a máquina existente com
-`flyctl machine list -a projeto-jurisprudencia --json` e obtenha o digest em
+`flyctl machine list -a ementario --json` e obtenha o digest em
 `image_ref.digest`. Nunca use uma tag mutável ou o digest de uma release antiga
 como padrão do frontend. Exemplo, depois de validar o digest:
 
 ```sh
-fly deploy -a projeto-jurisprudencia --remote-only --ha=false \
-  --build-arg IMAGEM_DADOS="registry.fly.io/projeto-jurisprudencia@$DIGEST" --wait-timeout 15m
-VALIDAR_TEMAS=1 node deploy/fly/testar.mjs https://projeto-jurisprudencia.fly.dev/
+fly deploy -a ementario --remote-only --ha=false \
+  --build-arg IMAGEM_DADOS="registry.fly.io/ementario@$DIGEST" --wait-timeout 15m
+VALIDAR_TEMAS=1 node deploy/fly/testar.mjs https://ementario.fly.dev/
 ```
 
 Uma montagem completa cria uma nova imagem de dados; um deploy leve herda as
@@ -93,3 +93,9 @@ Para montar `Dockerfile.completo` a partir de um espelho/staging de reindexaçã
 O endereço principal do site fica em `site/oficial.js` e vale nas duas hospedagens: páginas, mapa do site e links de compartilhamento apontam para ele, também na cópia do GitHub Pages. Para domínio próprio, configure DNS e certificado no Fly e troque o endereço em `site/oficial.js` e em `site/robots.txt`.
 
 A configuração atual mantém uma única máquina em `iad` (Virgínia), com 256 MB, sempre ligada. Confira a região, o número de máquinas e o consumo antes de publicar. Não altere esses parâmetros para acelerar o build. O plano Free pode passar automaticamente para Developer e cobrar todo o uso do mês.
+
+## Endereço antigo
+
+`projeto-jurisprudencia.fly.dev` só redireciona para `ementario.fly.dev`. O modo `antigo` do workflow publica
+`deploy/fly/antigo/`: um nginx sem a base, que dorme quando ninguém usa. A exceção é `/pasta.html`, que entrega ao
+endereço novo o que a pessoa guardou naquele navegador (`site/pasta.js`, botão "Trazer para cá").

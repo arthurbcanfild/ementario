@@ -5,10 +5,10 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "rapido (só frontend), temas (catálogo e frontend, mesma base) ou completo (nova base)"
+        description: "rapido (só frontend), temas (catálogo e frontend, mesma base), completo (nova base) ou antigo (o endereço antigo passa a só redirecionar)"
         type: choice
         default: rapido
-        options: [rapido, temas, completo]
+        options: [rapido, temas, completo, antigo]
 permissions:
   contents: read
 concurrency:
@@ -17,11 +17,14 @@ concurrency:
 
 jobs:
   deploy:
+    if: inputs.modo != 'antigo'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
       FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
-      APP: projeto-jurisprudencia
+      APP: ementario
+      SITE: https://ementario.fly.dev
+      ANTIGO: projeto-jurisprudencia
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,15 +34,18 @@ jobs:
         id: snapshot
         run: |
           set -o pipefail
-          flyctl machine list -a "$APP"
-          maquinas=$(flyctl machine list -a "$APP" --json)
+          # Na primeira publicação, o endereço novo ainda não tem máquina: a base vem da imagem do antigo.
+          origem=$APP
+          [ "$(flyctl machine list -a "$APP" --json | jq length)" != 0 ] || origem=$ANTIGO
+          flyctl machine list -a "$origem"
+          maquinas=$(flyctl machine list -a "$origem" --json)
           digest=$(jq -er '[.[] | select(.state != "destroyed")] | if length == 1 then .[0].image_ref.digest else error("Esperava exatamente uma máquina") end' <<< "$maquinas")
           [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::Digest da máquina inválido; deploy cancelado."; exit 1; }
-          echo "imagem=registry.fly.io/$APP@$digest" >> "$GITHUB_OUTPUT"
+          echo "imagem=registry.fly.io/$origem@$digest" >> "$GITHUB_OUTPUT"
           # Confere que um deploy rápido não retrocede nem altera o catálogo ou a cobertura.
           if [ "${{ inputs.modo }}" != completo ]; then
             for arquivo in cobertura entendimentos/indice; do
-              curl -fsS --retry 3 --max-time 60 "https://projeto-jurisprudencia.fly.dev/dados/$arquivo.json" | sha256sum | cut -d' ' -f1 >> "$RUNNER_TEMP/snapshot-antes"
+              curl -fsS --retry 3 --max-time 60 "https://$origem.fly.dev/dados/$arquivo.json" | sha256sum | cut -d' ' -f1 >> "$RUNNER_TEMP/snapshot-antes"
             done
           fi
       - name: Conferir catálogo publicado no Pages
@@ -93,23 +99,48 @@ jobs:
         run: |
           set -o pipefail
           if [ "$MODO" != completo ]; then
-            curl -fsS --retry 3 --max-time 60 https://projeto-jurisprudencia.fly.dev/dados/cobertura.json | sha256sum | cut -d' ' -f1 > "$RUNNER_TEMP/snapshot-depois"
+            curl -fsS --retry 3 --max-time 60 "$SITE/dados/cobertura.json" | sha256sum | cut -d' ' -f1 > "$RUNNER_TEMP/snapshot-depois"
           fi
           if [ "$MODO" = rapido ]; then
-            curl -fsS --retry 3 --max-time 60 https://projeto-jurisprudencia.fly.dev/dados/entendimentos/indice.json | sha256sum | cut -d' ' -f1 >> "$RUNNER_TEMP/snapshot-depois"
+            curl -fsS --retry 3 --max-time 60 "$SITE/dados/entendimentos/indice.json" | sha256sum | cut -d' ' -f1 >> "$RUNNER_TEMP/snapshot-depois"
             diff -u "$RUNNER_TEMP/snapshot-antes" "$RUNNER_TEMP/snapshot-depois"
           else
             if [ "$MODO" = temas ]; then
               head -n 1 "$RUNNER_TEMP/snapshot-antes" | diff - "$RUNNER_TEMP/snapshot-depois"
             fi
-            curl -fsS --retry 3 --max-time 60 https://projeto-jurisprudencia.fly.dev/dados/entendimentos/indice.json | jq -e --arg fontes "$FONTES_TEMAS" '.fontesSHA256 == $fontes and (.temas | length > 0)' >/dev/null
+            curl -fsS --retry 3 --max-time 60 "$SITE/dados/entendimentos/indice.json" | jq -e --arg fontes "$FONTES_TEMAS" '.fontesSHA256 == $fontes and (.temas | length > 0)' >/dev/null
           fi
-          VALIDAR_TEMAS=1 node deploy/fly/testar.mjs https://projeto-jurisprudencia.fly.dev/
+          VALIDAR_TEMAS=1 node deploy/fly/testar.mjs "$SITE/"
           if [ "$MODO" = "completo" ]; then
-            leg=$(curl -fsS https://projeto-jurisprudencia.fly.dev/dados/STF/indice.json | jq -r '.leg // 0')
+            leg=$(curl -fsS "$SITE/dados/STF/indice.json" | jq -r '.leg // 0')
             [ "$leg" = "1" ] || { echo "::error::Índice STF no Fly sem leg=1 (leg=$leg)."; exit 1; }
-            partes=$(curl -fsS https://projeto-jurisprudencia.fly.dev/dados/cobertura.json | jq '[.tribunais[].partes[]] | length')
-            curl -fsS https://projeto-jurisprudencia.fly.dev/dados/legislacao.json | jq -e --argjson n "$partes" '.parcial == false and (.partesProcessadas | length) == $n' >/dev/null
-            curl -fsS https://projeto-jurisprudencia.fly.dev/dados/citacoes/meta.json | jq -e --argjson n "$partes" '.parcial == false and (.partesProcessadas | length) == $n' >/dev/null
+            partes=$(curl -fsS "$SITE/dados/cobertura.json" | jq '[.tribunais[].partes[]] | length')
+            curl -fsS "$SITE/dados/legislacao.json" | jq -e --argjson n "$partes" '.parcial == false and (.partesProcessadas | length) == $n' >/dev/null
+            curl -fsS "$SITE/dados/citacoes/meta.json" | jq -e --argjson n "$partes" '.parcial == false and (.partesProcessadas | length) == $n' >/dev/null
             echo "Fly.io confirmado com $partes/$partes partes, leg=1, legislacao.json e citacoes/ completos!" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
+
+  # Só depois de o endereço novo estar no ar. A imagem do antigo deixa de ter a base e a máquina dorme quando ninguém usa.
+  antigo:
+    if: inputs.modo == 'antigo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      SITE: https://ementario.fly.dev
+      VELHO: https://projeto-jurisprudencia.fly.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Conferir o endereço novo antes de mexer no antigo
+        run: VALIDAR_TEMAS=1 node deploy/fly/testar.mjs "$SITE/"
+      - run: flyctl deploy deploy/fly/antigo -a projeto-jurisprudencia -c deploy/fly/antigo/fly.toml --remote-only --ha=false --wait-timeout 10m
+      - name: Conferir o redirecionamento
+        run: |
+          for c in "/" "/?q=dano+moral&t=TJSC" "/tema-furto-insignificancia.html"; do
+            r=$(curl -s --retry 5 --retry-all-errors --max-time 60 -o /dev/null -w '%{http_code} %{redirect_url}' "$VELHO$c")
+            echo "$c -> $r"; [ "$r" = "301 $SITE$c" ] || { echo "::error::Redirecionamento errado."; exit 1; }
+          done
+          curl -fsS --max-time 60 "$VELHO/pasta.html" | grep -q "mudou de endereço"

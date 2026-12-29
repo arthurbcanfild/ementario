@@ -1,6 +1,6 @@
 # Ementário: pesquisa gratuita de jurisprudência
 
-**Acesse o Ementário em [projeto-jurisprudencia.fly.dev](https://projeto-jurisprudencia.fly.dev/).**
+**Acesse o Ementário em [ementario.fly.dev](https://ementario.fly.dev/).**
 
 O [endereço anterior no GitHub Pages](https://arthurbcanfild.github.io/projeto-jurisprudencia/) continua disponível.
 

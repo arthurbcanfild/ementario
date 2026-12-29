@@ -241,7 +241,7 @@ test("cartão do link: cada tema tem endereço, título e assuntos próprios, se
   const h = comCartao(paginaDoTema(modelo, { slug: "guarda", titulo: 'Guarda & "visitas"', pergunta: "Vale $1 <ou> não?", assuntos: ["Vale $1 <ou> não?", "Avós"] }), "tema-guarda.html");
   assert.match(h, /<html lang="pt-BR" data-tema="guarda">/); assert.match(h, /<title>Guarda &#38; &#34;visitas&#34;: jurisprudência \| Ementário<\/title>/);
   assert.match(h, /og:title" content="Guarda &#38; &#34;visitas&#34;: jurisprudência"/); assert.match(h, /og:description" content="Vale \$1 &#60;ou&#62; não\? Consulte julgados/); assert.match(h, /og:url" content="https:\/\/[^"]+\/tema-guarda\.html"/);
-  assert.equal(h.match(/<\/head>/g).length, 1); assert.match(comCartao(fs.readFileSync("site/index.html", "utf8"), "index.html"), /og:url" content="https:\/\/projeto-jurisprudencia\.fly\.dev\/"/);
+  assert.equal(h.match(/<\/head>/g).length, 1); assert.match(comCartao(fs.readFileSync("site/index.html", "utf8"), "index.html"), /og:url" content="https:\/\/ementario\.fly\.dev\/"/);
 });
 
 test("página do tema para os buscadores: título, assuntos, pergunta e resumo já escritos, link de cada tema e mapa do site", async () => {
@@ -255,7 +255,7 @@ test("página do tema para os buscadores: título, assuntos, pergunta e resumo j
   assert.match(h, /<details class="ponto"><summary><h3>Prova<\/h3><\/summary><p>Vale/); assert.ok(!h.includes('id="abrirPontos"'));
   assert.throws(() => comResumo("<html></html>", T), /a página mudou/);
   const l = comTemas(fs.readFileSync("site/entendimentos.html", "utf8"), [T, { ...T, slug: "b", area: "Civil" }]); assert.deepEqual([...l.matchAll(/href="(tema-[^"]+)"/g)].map((m) => m[1]), ["tema-b.html", "tema-a.html"]); assert.equal(l.match(/<details class="dobra" data-catalogo-estatico>/g).length, 2);
-  const m = mapaDoSite([["", "2026-12-26"], ["sobre.html", ""]]); assert.match(m, /^<\?xml/); assert.match(m, /<url><loc>https:\/\/projeto-jurisprudencia\.fly\.dev\/<\/loc><lastmod>2026-12-26<\/lastmod><\/url>\n<url><loc>[^<]+sobre\.html<\/loc><\/url>/);
+  const m = mapaDoSite([["", "2026-12-26"], ["sobre.html", ""]]); assert.match(m, /^<\?xml/); assert.match(m, /<url><loc>https:\/\/ementario\.fly\.dev\/<\/loc><lastmod>2026-12-26<\/lastmod><\/url>\n<url><loc>[^<]+sobre\.html<\/loc><\/url>/);
 });
 
 test("acórdão sem página direta: o botão leva à pesquisa do tribunal e avisa como conferir", async () => {

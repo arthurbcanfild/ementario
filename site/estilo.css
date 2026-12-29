@@ -1330,6 +1330,8 @@ mark.marca-pessoal { border-bottom:2px solid currentColor; }
 .pasta-acoes-secundarias { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .75rem; }
 .pasta-acoes-secundarias [data-remover-pasta] { color: var(--suave); text-decoration: underline; }
 .minha-pasta .pasta-vazia { margin: 1.5rem auto 3rem; text-align: center; }
+.pasta-antigo { margin: 1.5rem auto 2rem; text-align: center; color: var(--suave); }
+.pasta-antigo .botao { margin: .35rem 0 0 .35rem; }
 .minha-pasta .pasta-menu-opcoes { min-width: min(16rem, calc(100vw - 2rem)); }
 @media (max-width: 40rem) {
   .minha-pasta .pasta-cabecalho { align-items: center; }

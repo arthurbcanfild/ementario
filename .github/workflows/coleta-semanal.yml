@@ -21,7 +21,7 @@ jobs:
     needs: recesso
     if: needs.recesso.outputs.parado != 'sim'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 100  # montagem completa: 60 minutos já não bastaram em 29/12/2026
     outputs: { publicar: "${{ steps.pode.outputs.publicar }}" }
     env:
       GH_TOKEN: ${{ github.token }}

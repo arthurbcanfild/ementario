@@ -1,9 +1,8 @@
-# fly.toml app configuration file generated for projeto-jurisprudencia on 2026-12-28T00:34:04Z
-#
+# O site, em ementario.fly.dev. O endereço antigo só redireciona: deploy/fly/antigo/.
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = "projeto-jurisprudencia"
+app = "ementario"
 primary_region = 'iad'
 
 [build]

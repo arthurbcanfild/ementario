@@ -21,7 +21,7 @@ on:
       referencia_cobertura:
         description: "URL da cobertura de referência para conferência de paridade"
         type: string
-        default: "https://projeto-jurisprudencia.fly.dev/dados/cobertura.json"
+        default: "https://ementario.fly.dev/dados/cobertura.json"
 permissions:
   contents: write
   actions: read
