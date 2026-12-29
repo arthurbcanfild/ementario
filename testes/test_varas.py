@@ -1,9 +1,15 @@
+import importlib.util
+import json
 import os
 import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "coleta"))
 import varas  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("montar_varas", os.path.join(os.path.dirname(__file__), "..", "indexador", "varas.py"))
+montar_varas = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(montar_varas)
 
 
 class Resultado(unittest.TestCase):
@@ -26,6 +32,9 @@ class Resultado(unittest.TestCase):
             ("Ante o exposto, determino o cancelamento da distribuição, na forma do art. 290 do CPC.", "extinto sem julgar"),
             ("Ante o exposto, extingo o feito por pagamento. Custas pela executada.", "execução encerrada"),
             ("Ante o exposto, REJEITO os embargos de declaração.", "embargos de declaração"),
+            ("Ante o exposto, ACOLHO os embargos monitórios e JULGO IMPROCEDENTE o pedido monitório.", "improcedente"),
+            ("Ante o exposto, ACOLHO EM PARTE os embargos de declaração para suprir a omissão quanto ao dano moral, que julgo improcedente.", "embargos de declaração"),
+            ("A Turma julgou improcedente o pedido em caso igual. " + "Fundamento. " * 200 + "Julgo procedente o pedido.", "procedente"),
         ])
 
     def test_pedido_do_reu_nao_conta(self):
@@ -44,6 +53,26 @@ class Resultado(unittest.TestCase):
             ("Ante o exposto, determino o arquivamento do termo circunstanciado.", "arquivado"),
             ("Ante o exposto, PRONUNCIO o acusado.", "pronunciou"),
         ], True)
+
+
+class Montagem(unittest.TestCase):
+    def test_lugar(self):
+        self.assertEqual(montar_varas.lugar("1ª Vara Cível da Comarca de Lages"), ("1ª Vara Cível", "Lages"))
+        self.assertEqual(montar_varas.lugar("Vara Estadual de Direito Bancário"), ("Vara Estadual de Direito Bancário", ""))
+
+    def test_conta_uma_vez_e_nao_guarda_texto(self):
+        v, c = "1ª Vara Cível da Comarca de Lages", "Procedimento Comum Cível"
+        linhas = [("1", v, "Dano (Direito Civil)", c, "2026-12-01", "procedente", "impressao1"),
+                  ("2", v, "Dano", c, "2026-12-01", "procedente", "impressao1"),  # a mesma sentença, publicada duas vezes
+                  ("3", v, "Dano", c, "2026-12-02", "improcedente", "bb"),
+                  ("4", v, "Dano", c, "2026-12-03", "embargos de declaração", "cc"),
+                  ("5", v, "Dano", "CUMPRIMENTO DE SENTENÇA", "2026-12-04", "procedente", "dd")]
+        indice, links = montar_varas.montar(linhas)
+        self.assertEqual(indice["assuntos"], ["Dano"])
+        self.assertEqual(indice["conta"], [[0, 0, 0, 0, 1], [0, 0, 0, 2, 1], [0, 0, 1, 0, 1]])
+        self.assertEqual((indice["de"], indice["ate"]), ("2026-12-01", "2026-12-04"))
+        self.assertEqual([x[0] for x in links[0]], ["5", "3", "1"])
+        self.assertNotIn("impressao1", json.dumps([indice, links]))
 
 
 if __name__ == "__main__":

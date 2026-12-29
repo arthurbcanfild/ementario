@@ -1556,3 +1556,18 @@ details.placar > summary.resumo-pesquisa, .resumo-pesquisa { display: flex; gap:
 @media (max-width: 22.5rem) { .passos.partes .largura { gap: .5rem; } .passos.partes a { gap: .25rem; } .passos .falta { min-width: 1.3rem; padding: 0 .25rem; } }
 @media print { .pagina-peticoes #ficha, .pagina-peticoes .acoes-peca, .pagina-peticoes .topo, .pagina-peticoes .pe, .pagina-peticoes .barra-total { display: none !important; } .pagina-peticoes #peca { position: static; max-height: none; overflow: visible; background: none; padding: 0; } .pagina-peticoes #peca::before { display: none; } .folha-peca { page: peca; box-shadow: none; padding: 0; margin: 0; font-size: 12pt; } .folha-peca h3, .folha-peca h4, .folha-peca .b-p:has(+ .b-cita), .folha-peca .b-p:has(+ .b-item) { break-after: avoid; } .pagina-peticoes .recado { display: none !important; } .feito { color: inherit; } }
 @page peca { margin: 2.5cm 2cm 2cm 3cm; }
+
+/* Como decide cada vara: verde, ocre e vermelho são o pedido de quem entrou com a ação; no crime a cor é neutra */
+.faixa-vara { height: .75rem; border-radius: .2rem; overflow: hidden; }
+.v0 { background: var(--r-aceitou); } .v1 { background: var(--r-parte); } .v2 { background: var(--r-negou); }
+.crime .v0, .crime.faixa-vara .v0 { background: var(--r-nc); } .crime .v2, .crime.faixa-vara .v2 { background: var(--r-outro); }
+.valores .tres-lados li > i, .legenda-vara i { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; }
+.faixa-vara + .tres-lados { margin-top: .6rem; } .tres-lados small { display: block; color: var(--suave); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 40rem) { .faixa-vara + .tres-lados li { padding: .55rem .5rem; font-size: .9375rem; } }
+@media (max-width: 22.5rem) { .faixa-vara + .tres-lados { grid-template-columns: 1fr; } }
+.estado-todo { margin: 1rem 0 0; display: grid; gap: .35rem; } .estado-todo .faixa-vara { height: .45rem; } .estado-todo span:last-child { color: var(--suave); font-size: 1rem; }
+.legenda-vara { list-style: none; margin: 0 0 .4rem; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: 1rem; } .legenda-vara i { margin-right: .4rem; }
+.lista-varas { list-style: none; margin: 0 0 .8rem; padding: 0; } .lista-varas a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; align-items: end; padding: .8rem 0; border-bottom: 1px solid var(--linha); color: var(--tinta); text-decoration: none; }
+.lista-varas b { color: var(--caneta); line-height: 1.3; } .lista-varas b small { display: block; color: var(--suave); font-weight: 400; font-size: 1rem; } .lista-varas a:hover b { text-decoration: underline; } .lista-varas .faixa-vara { grid-column: 1 / -1; }
+.lista-varas a > span:not(.faixa-vara, .so-leitor), .lista-varas em { font-size: 1rem; font-style: normal; color: var(--suave); font-variant-numeric: tabular-nums; } .lista-varas em { grid-column: 1 / -1; }
+.outras-sentencas { list-style: none; margin: 0 0 1rem; padding: 0; } .outras-sentencas li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--linha); } .outras-sentencas b { font-variant-numeric: tabular-nums; }

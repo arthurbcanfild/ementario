@@ -6,8 +6,9 @@ Não guarda nome, número do processo, juiz nem o texto. O tribunal publica desd
 O assunto não vem escrito na sentença: lê-se um assunto por vez, pelo filtro do próprio site, dividindo por semana e por
 vara até caber em uma página. Usa o leitor e as travas de trf4.py: se o site recusa ou pede verificação, para tudo.
 
-Uso: python3 coleta/varas.py --inicio 2026-11-24 --fim 2026-12-28 [--filas 3] [--horas 2] [--base arquivo] [--trecho]
---trecho guarda também o final da sentença, para conferir a leitura do resultado. Ele tem nomes: só em pasta fora do repositório.
+Uso: python3 coleta/varas.py --inicio 2026-11-24 --fim 2026-12-28 [--filas 3] [--horas 2] [--base arquivo] [--texto]
+--texto guarda também a sentença, para conferir a leitura e achar os argumentos. Ela tem nomes: só em pasta temporária fora do
+repositório, para apagar no fim.
 """
 import argparse
 import hashlib
@@ -16,6 +17,7 @@ import sqlite3
 import sys
 import threading
 import time
+import zlib
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import date, timedelta
 
@@ -38,8 +40,9 @@ def final(texto):
     for m in reversed([m.start() for m in _INICIO_FINAL.finditer(texto) if m.start() > len(texto) * .15]):
         if _VERBO.search(texto[m:m + 900]):
             return texto[m:m + 1600]
-    v = re.search(r"(?i)\b(?:julgo|homologo|absolvo|condeno|extingo|declaro extint)", texto)
-    return texto[v.start():v.start() + 1600] if v else texto[-1200:]
+    v = [m.start() for m in re.finditer(r"(?i)\b(?:julgo|homologo|absolvo|condeno|extingo|declaro extint[oa])\b", texto)]
+    v = [i for i in v if i > v[-1] - 1200][:1] if v else v  # começo do último grupo: antes dele pode haver decisão citada
+    return texto[v[0]:v[0] + 1600] if v else texto[-1200:]
 
 
 _RECONVENCAO = re.compile(r"(?i)(?:e,? )?(?:de outro lado,? |por sua vez,? |ainda,? |outrossim,? |(?:quanto|em rela[çc][ãa]o) [àa] |na |no tocante [àa] |JULGO (?:IM)?PROCEDENTES? "
@@ -53,8 +56,10 @@ def _pedido(f):
         f = f[:corte.start()]
     if re.search(r"(?i)parcial(?:mente)?,? (?:im)?proced|procedentes?,? (?:apenas |somente )?em parte|em parte,? (?:o|os) pedido|acolho (?:em parte|parcialmente)|procedência parcial", f):
         return "procedente em parte"
-    nao = re.search(r"(?i)\bimprocedentes?\b|\b(?:rejeito|rejeitar) (?:o|os|a|as) (?:pedido|pretens|embargo)", f)
-    sim = re.search(r"(?i)\bprocedentes?\b|\bacolho (?:o|os|a) (?:pedido|pretens|embargo)", f)
+    nao, sim = re.search(r"(?i)\bimprocedentes?\b", f), re.search(r"(?i)\bprocedentes?\b", f)
+    if not nao and not sim:  # embargos do devedor só decidem o pedido quando a sentença não diz se ele procede
+        nao = re.search(r"(?i)\b(?:rejeito|rejeitar) (?:o|os|a|as) (?:pedido|pretens|embargo)", f)
+        sim = re.search(r"(?i)\bacolho (?:o|os|a) (?:pedido|pretens|embargo)", f)
     return "procedente em parte" if nao and sim else "improcedente" if nao else "procedente" if sim else ""
 
 
@@ -76,7 +81,8 @@ def resultado(f, criminal=False):
             return "absolveu"
         if tem(r"arquivamento d[oe]s? (?:presente |feito|autos|inquérito|termo|procedimento)|determino o arquivamento|homologo (?:o|a promoção de) arquivamento"):
             return "arquivado"
-    if tem(r"embargos (?:de declaração|declaratórios)|aclaratórios") and not tem(r"(?:im)?procedente"):
+    declara = r"embargos (?:de declaração|declaratórios|aclaratórios)|aclaratórios"
+    if tem(declara) and not tem(r"(?:im)?procedente") or tem(r"\b(?:acolho|rejeito|conheço|nego|dou|não conheço)\b[^.;]{0,60}(?:" + declara + ")"):
         return "embargos de declaração"
     if tem(r"homolog\w+[^.]{0,120}(?:acordo|transaç|avença|composição|autocomposição|conciliação)|487, (?:inciso )?III, [\"“”']?b"):
         return "acordo"
@@ -110,7 +116,7 @@ def ler_bloco(bloco):
             "texto": trf4._limpo(texto[1]) if texto else campos.get("DECISÃO", "")}
 
 
-def converter(bloco, assunto, com_trecho=False):
+def converter(bloco, assunto, com_texto=False):
     """O que se guarda de uma sentença. A impressão (irreversível) só serve para achar a mesma sentença publicada duas vezes."""
     b = ler_bloco(bloco)
     if not (b["id"] and b["vara"] and b["dia"] and b["texto"]):
@@ -118,13 +124,13 @@ def converter(bloco, assunto, com_trecho=False):
     f = final(b["texto"])
     impressao = hashlib.sha256((b["processo"] + b["texto"]).encode()).hexdigest()[:16]
     return (b["id"], b["vara"], assunto, b["classe"], "-".join(reversed(b["dia"][:10].split("/"))),
-            resultado(f, bool(CRIME.search(b["classe"] + " " + b["vara"]))), impressao, f if com_trecho else None)
+            resultado(f, bool(CRIME.search(b["classe"] + " " + b["vara"]))), impressao, zlib.compress(b["texto"].encode(), 9) if com_texto else None)
 
 
 def abrir(arquivo):
     con = sqlite3.connect(arquivo)
     con.executescript("""CREATE TABLE IF NOT EXISTS sentencas(id TEXT PRIMARY KEY, vara TEXT, assunto TEXT, classe TEXT, dia TEXT,
-                           resultado TEXT, impressao TEXT, trecho TEXT);
+                           resultado TEXT, impressao TEXT, texto BLOB);
                          CREATE TABLE IF NOT EXISTS lidos(ini TEXT, fim TEXT, assunto TEXT, total INT, vieram INT, PRIMARY KEY(ini, fim, assunto));""")
     return con
 
@@ -143,7 +149,7 @@ def main():
     a.add_argument("--base", default="dados/bases/VARAS.sqlite")
     a.add_argument("--filas", type=int, default=3)
     a.add_argument("--horas", type=float, default=2)
-    a.add_argument("--trecho", action="store_true")
+    a.add_argument("--texto", action="store_true")
     a = a.parse_args()
     trf4.configurar("TJSC1")
     con, limite, local = abrir(a.base), time.time() + a.horas * 3600, threading.local()
@@ -152,7 +158,7 @@ def main():
         if not hasattr(local, "acesso"):
             local.acesso = trf4.novo_acesso()
         total, itens = trf4.ler_tudo(local.acesso, ini, fim, ((ASSUNTO, assunto),))
-        return total, [converter(b, assunto, a.trecho) for b in itens.values()]
+        return total, [converter(b, assunto, a.texto) for b in itens.values()]
 
     acesso = trf4.novo_acesso()
     tarefas = []
