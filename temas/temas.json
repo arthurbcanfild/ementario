@@ -12613,19 +12613,32 @@
  },
  {
   "slug": "divorcio-liminar",
-  "titulo": "Divórcio antes da partilha (liminar)",
+  "titulo": "Divórcio imediato, antes da partilha",
   "area": "Família e sucessões",
   "pergunta": "O juiz pode decretar o divórcio logo no início do processo, antes da citação ou da partilha de bens?",
-  "apelidos": "divórcio impositivo, direito potestativo, tutela de evidência, EC 66/2010, Súmula 197 do STJ, julgamento parcial do mérito, divórcio liminar direito potestativo antes da partilha",
+  "apelidos": "divórcio impositivo, direito potestativo, tutela de evidência, EC 66/2010, Súmula 197 do STJ, julgamento parcial do mérito, divórcio liminar direito potestativo antes da partilha, Divórcio antes da partilha (liminar), divórcio depois da morte, post mortem, nome de casada, sobrenome, Tema 1053 do STF",
   "pesquisa": "divórcio \"direito potestativo\"",
   "tambem": [
    "divórcio \"tutela de evidência\"",
    "\"decretação do divórcio\" liminar",
-   "divórcio \"julgamento antecipado parcial\""
+   "divórcio \"julgamento antecipado parcial\"",
+   "divórcio potestativo",
+   "divórcio \"post mortem\"",
+   "divórcio falecimento cônjuge",
+   "divórcio \"Súmula 197\"",
+   "\"decretação do divórcio\"",
+   "divórcio \"nome de casada\"",
+   "\"nome de solteira\" divórcio",
+   "divórcio sobrenome",
+   "\"separação judicial\" \"EC 66\"",
+   "divórcio averbação registro",
+   "divórcio \"julgamento parcial de mérito\"",
+   "divórcio \"decisão parcial de mérito\"",
+   "\"união estável\" dissolução \"julgamento antecipado parcial\""
   ],
-  "noTitulo": "divorcio",
-  "noTexto": "divorcio|potestativo|sumula 197|liminar|tutela de evidencia|julgamento antecipado parcial|ec 66",
-  "foraDoTitulo": "tributari|direito previdenciario|previdencia (?:privada|complementar)|acidentari|(?<!clausula )\\bpenal\\b|crime|trabalhist|direito do trabalho",
+  "noTitulo": "divorcio|separacao judicial|sobrenome marital|dissolucao de uniao estavel|julgamento antecipado parcial de merito",
+  "noTexto": "(?:divorc|casament|matrimon|vinculo conjug|conjuge)[^.]{0,200}potestativ|potestativ[^.]{0,160}(?:divorc|casament|matrimon|vinculo conjug)|divorcio (?:post mortem|postumo|liminar|imediato)|(?:decret|dissoluc)[^.;]{0,90}(?:in limine|liminar|imediat|desde ja|de oficio|de plano|superveniente do divorcio)|(?:in limine|liminar(?:mente)?|imediat[ao])[^.;]{0,60}(?:decret\\w+ (?:d?o )?divorcio|fim do casamento|dissolucao do (?:vinculo|casamento))|tutela de evidencia|julgamento (?:antecipado parcial|parcial antecipado|parcial d[eo] merito)|decisao parcial de merito|^.{0,330}(?:nome de (?:casad|solteir)|sobrenome|patronimic)|sumula (?:n[.º°]* ?)?197\\b|\\bec (?:n[.º°]* ?)?66\\b|emenda constitucional (?:n[.º°]* ?)?66\\b|^.{0,400}reconciliac|divorcio de pessoa|separacao de fato no assento|partilha[^.]{0,120}(?:imprescritiv|nao se sujeita a prescric)",
+  "foraDoTitulo": "tributari|direito previdenciario|previdencia (?:privada|complementar)|acidentari|(?<!clausula )\\bpenal\\b|crime|trabalhist|direito do trabalho|extincao d[eo] condominio|embargos de terceiro|alienacao (?:judicial|de coisa)|execucao fiscal|concurso publico|inexistencia de debito|condicao puramente|retificacao de registro civil de casamento|usucapiao familiar",
   "lados": {
    "favor": "Decretaram ou mantiveram o divórcio imediato",
    "contra": "Negaram a decretação liminar do divórcio"
@@ -12641,15 +12654,15 @@
   "recortes": [
    {
     "nome": "Direito potestativo (EC 66/2010)",
-    "regra": "potestativo|ec 66|emenda constitucional 66|incondicionad"
+    "regra": "potestativo|\\bec (?:n[.º°]* ?)?66|emenda constitucional (?:n[.º°]* ?)?66|incondicionad"
    },
    {
     "nome": "Concessão antes de ouvir o outro cônjuge (liminar)",
-    "regra": "liminar|inaudita altera|antes da citacao|tutela de evidencia|art\\.? ?311"
+    "regra": "divorcio liminar|in limine|inaudita altera|antes da citacao|previa citacao|tutela de evidencia|art(?:igo|\\.)? ?311|decret[^.]{0,80}liminar|liminar[^.]{0,80}divorcio"
    },
    {
     "nome": "Divórcio sem partilha prévia (Súmula 197)",
-    "regra": "sumula 197|partilha|julgamento antecipado parcial|art\\.? ?356"
+    "regra": "sumula (?:n[.º°]* ?)?197|previa partilha|julgamento (?:antecipado parcial|parcial antecipado)|art(?:igo|\\.)? ?356|partilha[^.]{0,60}(?:posterior|futura|remanescente|acao propria)|posterior ao divorcio|apos o divorcio"
    },
    {
     "nome": "Uso do nome de casado",
@@ -12657,14 +12670,23 @@
    },
    {
     "nome": "Divórcio post mortem (morte durante o processo)",
-    "regra": "post mortem|falecimento|obito"
+    "regra": "post mortem|postum|falecimento|obito|morte superveniente|ja falecida"
+   },
+   {
+    "nome": "Partilha depois do divórcio: não prescreve",
+    "regra": "partilha[^.]{0,200}(?:prescri|prazo)|prescri[^.]{0,120}partilha|imprescritivel"
    }
   ],
   "sumulas": [
    197
   ],
   "temas": [],
-  "vigiar": "divorcio.*liminar|divorcio.*potestativo"
+  "vigiar": "divorcio.*liminar|divorcio.*potestativo",
+  "stf": {
+   "RG": [
+    1053
+   ]
+  }
  },
  {
   "slug": "alienacao-parental",
@@ -12742,19 +12764,32 @@
   "titulo": "Separação obrigatória de bens (mais de 70 anos)",
   "area": "Família e sucessões",
   "pergunta": "Na separação obrigatória de bens, os bens adquiridos na união se dividem e os maiores de 70 anos podem escolher outro regime?",
-  "apelidos": "art. 1.641 do Código Civil, maiores de 70 anos, septuagenário, Súmula 377 do STF, Súmula 655 do STJ, Tema 1236 do STF, esforço comum, regime de separação obrigatória de bens maiores de 70 anos e esforço comum",
+  "apelidos": "regime da separação obrigatória de bens, separação legal de bens, art. 1.641 do Código Civil, maiores de 70 anos, septuagenário, idoso que casa, Súmula 377 do STF, Súmula 655 do STJ, Tema 1236 do STF, esforço comum, causa suspensiva, casamento sem inventário do cônjuge anterior, divorciado sem partilha, art. 1.523 do Código Civil, herança do cônjuge na separação obrigatória, pacto antenupcial, mudança de regime de bens",
   "pesquisa": "\"separação obrigatória de bens\"",
   "tambem": [
    "\"separação obrigatória\" \"esforço comum\"",
    "\"separação obrigatória\" \"70 anos\"",
-   "\"Súmula 655\" separação obrigatória"
+   "\"Súmula 655\" separação obrigatória",
+   "\"Súmula 377\" \"esforço comum\"",
+   "\"separação legal\" bens cônjuge",
+   "\"Tema 1236\" regime bens",
+   "\"causa suspensiva\" casamento regime bens",
+   "\"1.641\" regime bens",
+   "\"1.523\" casamento partilha",
+   "\"pacto antenupcial\" separação obrigatória",
+   "septuagenário regime bens",
+   "\"separação legal de bens\"",
+   "\"alteração do regime\" bens separação obrigatória",
+   "\"Súmula 377\" regime bens",
+   "sexagenário regime bens união estável",
+   "\"separação obrigatória\" herança concorrência"
   ],
-  "noTitulo": "separacao obrigatoria|separacao legal|regime de bens|septuagenari",
-  "noTexto": "separacao obrigatoria|separacao legal|1\\.?641|sumula 377|sumula 655|tema 1236|septuagenari",
-  "foraDoTitulo": "tributari|(?<!clausula )\\bpenal\\b|crime|trabalhist|direito do trabalho|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
+  "noTitulo": "",
+  "noTexto": "^.{0,600}(?:separacao (?:obrigatoria|legal|convencional)|sumula (?:n[.º°]* ?)?(?:655|377)|septuagenari|sexagenari|1\\.?641|1\\.?523|causas? suspensivas?|tema (?:n[.º°]* ?)?1\\.?236)|^.{0,1600}(?:separacao (?:obrigatoria|legal|convencional)|sumula (?:n[.º°]* ?)?(?:655|377)|septuagenari|sexagenari|1\\.?641|1\\.?523|causas? suspensivas?|tema (?:n[.º°]* ?)?1\\.?236).*(?:separacao (?:obrigatoria|legal|convencional)|sumula (?:n[.º°]* ?)?(?:655|377)|septuagenari|sexagenari|1\\.?641|1\\.?523|causas? suspensivas?|tema (?:n[.º°]* ?)?1\\.?236|esforco comum|regime d[eao]s? (?:bens|separacao)|concorr|uniao estavel)",
+  "foraDoTitulo": "tributari|(?<!clausula )\\bpenal\\b|crime|trabalhist|direito do trabalho|direito previdenciario|previdencia (?:privada|complementar)|acidentari|remicao|desapropriacao|revisional de alimentos|pensao por morte|execucao de titulo extrajudicial|rescisao contratual|obrigacao de fazer|ineficacia da penhora|impenhorabilidade|responsabilidade civil profissional",
   "lados": {
-   "favor": "Reconheceram a partilha ou afastaram a obrigatoriedade",
-   "contra": "Negaram a partilha por falta de prova de esforço comum"
+   "favor": "Reconheceram a partilha ou afastaram a separação obrigatória",
+   "contra": "Negaram a partilha ou a herança, ou mantiveram a separação obrigatória"
   },
   "partes": {
    "autor": "conjuge|companheir[oa]|autor(?:a|es)?|meeir[oa]",
@@ -12766,24 +12801,32 @@
   },
   "recortes": [
    {
-    "nome": "Escolha de outro regime por escritura (Tema 1236 do STF)",
-    "regra": "tema 1236|escritura publica|autonomia|70 anos|setenta anos"
+    "nome": "Prova do esforço comum (Súmulas 377 do STF e 655 do STJ)",
+    "regra": "esforco comum|comum esforco|sumula (?:n[.º°]* ?)?(?:377|655)"
    },
    {
-    "nome": "Prova do esforço comum (Súmula 377 STF / Súmula 655 STJ)",
-    "regra": "esforco comum|sumula 377|sumula 655|nao se presume|comprovacao"
+    "nome": "Mais de 70 anos e escritura pública (Tema 1236 do STF)",
+    "regra": "tema (?:n[.º°]* ?)?1\\.?236|septuagenari|(?:70|setenta)(?: \\(setenta\\))? anos"
    },
    {
-    "nome": "União estável com maior de 70 anos",
-    "regra": "uniao estavel|companheir|septuagenari"
+    "nome": "Uniões antigas: limite de 60 anos",
+    "regra": "sexagenari|(?:60|sessenta)(?: \\(sessenta\\))? anos|12\\.344"
    },
    {
-    "nome": "Direito sucessório / concorrência na herança",
-    "regra": "sucessao|heranca|herdeir|art\\.? ?1\\.?829|concorrencia"
+    "nome": "Casamento anterior sem partilha ou inventário",
+    "regra": "causas? suspensivas?|1\\.?523"
    },
    {
-    "nome": "Mudança de regime ou efeitos prospectivos",
-    "regra": "alteracao de regime|prospectiv|retroativ"
+    "nome": "Herança do cônjuge ou companheiro",
+    "regra": "1\\.?829|concorrencia sucessoria|concorre|herdeir[oa] necessari|direito sucessorio|vocacao hereditaria"
+   },
+   {
+    "nome": "Pacto, separação escolhida e mudança de regime",
+    "regra": "separacao convencional|pacto antenupcial|(?:alteracao|modificacao|mudanca) d[eo] regime"
+   },
+   {
+    "nome": "Direito de morar no imóvel e venda sem autorização",
+    "regra": "direito (?:real )?de habitacao|(?:venia|outorga|autorizacao) conjugal|consentimento do (?:conjuge|companheiro)"
    }
   ],
   "sumulas": [
@@ -12792,7 +12835,8 @@
   "temas": [],
   "stf": {
    "RG": [
-    1236
+    1236,
+    809
    ]
   },
   "vigiar": "separacao obrigatoria|separacao legal de bens|septuagenario"
