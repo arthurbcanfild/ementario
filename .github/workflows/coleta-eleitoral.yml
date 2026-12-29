@@ -17,11 +17,17 @@ jobs:
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: ls eleitoral/*.sqlite.xz
-      - run: python3 -W ignore -m unittest -q testes/test_regras.py testes/test_eleitoral.py testes/test_militar.py
-      - run: mkdir -p dados/bases && for f in eleitoral/*.sqlite.xz; do xz -dkc "$f" > "dados/bases/$(basename "$f" .xz)"; done
-      - run: for f in dados/bases/*.sqlite; do python3 -W ignore coleta/reprocessar.py "$f"; done
+      # o commit que tira as bases da branch também cai aqui: aí não há o que enviar
+      - id: ha
+        run: if ls eleitoral/*.sqlite.xz; then echo "bases=sim" >> "$GITHUB_OUTPUT"; else echo "Nenhuma base para enviar."; fi
+      - if: steps.ha.outputs.bases
+        run: python3 -W ignore -m unittest -q testes/test_regras.py testes/test_eleitoral.py testes/test_militar.py
+      - if: steps.ha.outputs.bases
+        run: mkdir -p dados/bases && for f in eleitoral/*.sqlite.xz; do xz -dkc "$f" > "dados/bases/$(basename "$f" .xz)"; done
+      - if: steps.ha.outputs.bases
+        run: for f in dados/bases/*.sqlite; do python3 -W ignore coleta/reprocessar.py "$f"; done
       - name: Conferir
+        if: steps.ha.outputs.bases
         run: |
           python3 - <<'PY'
           import os, sqlite3
@@ -32,4 +38,5 @@ jobs:
               print(t, n, "acórdãos de", de, "a", ate, "| resultado não identificado:", sem, "| sem relator:", rel)
               assert n >= minimo and sem < n * 0.03 and rel < n * 0.03, "números fora do esperado: não envio"
           PY
-      - run: for f in dados/bases/*.sqlite; do coleta/estado.sh enviar "$(basename "$f" .sqlite)"; done
+      - if: steps.ha.outputs.bases
+        run: for f in dados/bases/*.sqlite; do coleta/estado.sh enviar "$(basename "$f" .sqlite)"; done
