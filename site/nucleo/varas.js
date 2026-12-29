@@ -25,11 +25,9 @@ export function agrupar(linhas, campo, lado) {
   return { mostra: todos.filter((x) => x.n >= MINIMO).sort((a, b) => b.n - a.n), poucas: todos.filter((x) => x.n < MINIMO).length };
 }
 // Porcentagens inteiras que somam 100
-export function porcentos(partes) {
-  const n = partes.reduce((a, b) => a + b, 0); if (!n) return partes.map(() => 0);
-  const x = partes.map((p) => (100 * p) / n), base = x.map(Math.floor); let falta = 100 - base.reduce((a, b) => a + b, 0);
-  for (const i of x.map((v, i) => i).sort((a, b) => (x[b] - base[b]) - (x[a] - base[a]))) if (falta-- > 0) base[i]++;
-  return base;
+export function porcentos([todo, parte, nada]) { // o aceito (todo + parte) arredonda primeiro: assim a soma das linhas é sempre o número que aparece nas listas
+  const n = todo + parte + nada; if (!n) return [0, 0, 0];
+  const sim = Math.round((100 * (todo + parte)) / n), tudo = Math.min(sim, Math.round((100 * todo) / n)); return [tudo, sim - tudo, 100 - sim];
 }
 // Argumentos de um assunto. lista = [nome, 1 se é crime, [[nº da vara, aceito, em parte, negado], ...], o que diz (se houver)]
 // "Aceito" soma o que foi aceito por inteiro e em parte. O argumento aparecer na sentença não quer dizer que foi ele que decidiu.

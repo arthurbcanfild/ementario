@@ -8,8 +8,10 @@ const $ = (id) => document.getElementById(id), pasta = "varas/";
 const TJSC = "https://eprocwebcon.tjsc.jus.br/consulta1g/externo_controlador.php?acao=jurisprudencia@jurisprudencia/download_inteiro_teor&id_jurisprudencia=";
 const ESTADO = "(estado)", ESTADO_NOME = "Varas que atendem o estado todo"; // varas sem comarca
 const LADOS = {
-  civel: { nomes: CIVEL, rotulos: ["Procedente", "Em parte", "Improcedente"], titulo: "O pedido foi aceito?", sim: "aceitaram o pedido", aceito: "pedidos aceitos, por inteiro ou em parte", soma: "procedente e em parte" },
-  crime: { nomes: CRIME, rotulos: ["Condenou", "Em parte", "Absolveu"], titulo: "O juiz condenou?", sim: "condenaram", aceito: "condenações, no todo ou em parte", soma: "condenou e em parte" },
+  civel: { nomes: CIVEL, titulo: "O pedido foi aceito?", decidiram: "decidiram o pedido", fez: "aceitou", sim: "Pedido aceito", nao: "Pedido negado", rotulos: ["Procedente", "Em parte", "Improcedente"],
+    respostas: [["Sim, tudo", "procedente"], ["Sim, uma parte", "procedente em parte"], ["Não", "improcedente"]], ordens: { aceitos: "Mais aceitos", negados: "Mais negados", usados: "Mais usados" } },
+  crime: { nomes: CRIME, titulo: "O juiz condenou?", decidiram: "decidiram a acusação", fez: "condenou", sim: "Condenação", nao: "Absolvição", rotulos: ["Condenou", "Em parte", "Absolveu"],
+    respostas: [["Sim, por tudo", ""], ["Sim, por uma parte", ""], ["Não, absolveu", ""]], ordens: { aceitos: "Condenação", negados: "Absolvição", usados: "Mais usados" } },
 };
 const OUTRAS = { "cobrança": "Cobrança de sentença ou de dívida", acordo: "Acordo", "extinto sem julgar": "Encerrado sem julgar o pedido", "prescrição ou decadência": "Prazo perdido (prescrição ou decadência)", "execução encerrada": "Dívida paga ou cobrança encerrada", "punibilidade extinta": "Punição extinta", pronunciou: "Mandou a júri", civel: "Julgadas em processos que não são de crime", crime: "Julgadas em processos de crime", "queixa ou denúncia rejeitada": "Queixa ou denúncia rejeitada", arquivado: "Arquivado", "homologação": "Homologação", "não identificado": "O programa não soube ler" };
 const POUCAS_LINHAS = 8;
@@ -18,7 +20,7 @@ let base, campos, guia = "varas", abertas = new Set(), lista = { filtro: "", ate
 
 const sentencas = (n) => `${num(n)} ${n === 1 ? "sentença" : "sentenças"}`;
 const nomeComarca = (c) => c || ESTADO_NOME;
-const aceitas = (r) => Math.round((100 * (r.partes[0] + r.partes[1])) / r.n); // por inteiro ou em parte
+const aceitas = (r) => { const p = porcentos(r.partes); return p[0] + p[1]; }; // no todo ou em parte
 
 /* ---------- o que aparece ao digitar */
 const comarcas = () => { const n = new Map(); for (const l of filtrar(base, { assunto: e.assunto })) { const c = base.varas[l.vara].comarca; n.set(c, (n.get(c) ?? 0) + l.n); } return [...n].map(([c, conta]) => ({ valor: c || ESTADO, nome: nomeComarca(c), conta })).sort((a, b) => (a.valor === ESTADO) - (b.valor === ESTADO) || a.nome.localeCompare(b.nome, "pt-BR")); };
@@ -41,26 +43,26 @@ function escolher(campo, x) {
   mudou();
 }
 
-/* ---------- desenhos */
-const faixa = (lado, partes, { numeros = false, marca = null } = {}) => { const p = porcentos(partes); return `<span class="medida${marca == null ? "" : " com-marca"}" aria-hidden="true"><span class="faixa faixa-vara ${lado}${numeros ? " com-numeros" : ""}">${partes.map((q, i) => (q ? `<i class="v${i}" style="flex:${q}">${numeros && p[i] >= 11 ? `${p[i]}%` : ""}</i>` : "")).join("")}</span>${marca == null ? "" : `<i class="marca-estado" style="left:${marca}%"></i>`}</span>`; };
+/* ---------- desenhos: cada linha tem um nome, uma porcentagem, uma barra de uma cor só e a conta por escrito */
+const linhaBarra = (lado, cor, nome, pct, conta) => `<b>${nome}</b><strong>${pct}%</strong><span class="enche ${lado}" aria-hidden="true"><i class="v${cor}" style="width:${pct}%"></i></span><small>${conta}</small>`;
+const contaDe = (lado, partes, negou) => `${LADOS[lado][negou ? "nao" : "sim"]} em ${num(negou ? partes[2] : partes[0] + partes[1])} de ${sentencas(partes[0] + partes[1] + partes[2])}`;
+const linhaSoma = (lado, nome, x, { negou = false, mais = "" } = {}) => linhaBarra(lado, negou ? 2 : 0, nome, negou ? 100 - aceitas(x) : aceitas(x), contaDe(lado, x.partes, negou) + mais);
 const leitura = (lado, partes) => { const p = porcentos(partes); return LADOS[lado].rotulos.map((r, i) => `${r.toLowerCase()} ${p[i]}%`).join(", "); };
-const legenda = (lado, marca) => `<ul class="legenda-vara ${lado}">${LADOS[lado].rotulos.map((r, i) => `<li><i class="v${i}" aria-hidden="true"></i>${r}</li>`).join("")}${marca ? `<li><i class="marca-estado" aria-hidden="true"></i>${marca}</li>` : ""}</ul>`;
 
 function quadro(lado, r, estreito) {
   const d = LADOS[lado], x = r[lado]; if (!x.n) return "";
-  const todo = estreito && resumo(filtrar(base, { assunto: e.assunto }))[lado], q = todo?.n >= MINIMO && porcentos(todo.partes), p = porcentos(x.partes), noAssunto = e.assunto == null ? "" : ", neste assunto";
-  const numeros = (ps, partes, embaixo) => `<ul class="tres-numeros">${d.rotulos.map((n, i) => `<li><b><i class="v${i}" aria-hidden="true"></i>${ps[i]}%</b><span>${n}</span><small>${num(partes[i])}<span class="so-leitor"> sentenças</span></small>${embaixo ? `<small>estado: ${embaixo[i]}%</small>` : ""}</li>`).join("")}</ul>`;
-  if (x.n < MINIMO) return `<section class="regua ${lado}"><h3>${d.titulo}</h3><p>${x.n === 1 ? "Só uma sentença daqui decidiu" : `Só ${num(x.n)} sentenças daqui decidiram`} isso, e é pouco para dizer como se julga: o mínimo são ${MINIMO}.${q ? ` No estado todo${noAssunto}, foram ${num(todo.n)}:` : ""}</p>${q ? faixa(lado, todo.partes) + numeros(q, todo.partes) : ""}</section>`;
-  return `<section class="regua ${lado}"><h3>${d.titulo}</h3><p>O juiz decidiu isso em ${num(x.n)} das ${sentencas(r.total)}.</p>
-    ${faixa(lado, x.partes)}${q ? faixa(lado, todo.partes) : ""}${numeros(p, x.partes, q)}
-    ${q ? `<p class="nota">A linha fina é o estado todo${noAssunto}: ${sentencas(todo.n)}.</p>` : ""}${x.n < 40 ? '<p class="aviso">São poucas sentenças. Use como exemplo, não como padrão.</p>' : ""}</section>`;
+  const todo = estreito && resumo(filtrar(base, { assunto: e.assunto }))[lado], q = todo?.n >= MINIMO && porcentos(todo.partes), noAssunto = e.assunto == null ? "" : ", neste assunto";
+  const respostas = (partes, estado) => { const p = porcentos(partes); return `<ul class="lista-barras respostas">${d.respostas.map(([nome, termo], i) => `<li>${linhaBarra(lado, i, termo ? `${nome} <small>${termo}</small>` : nome, p[i], `${sentencas(partes[i])}${estado ? `. No estado, ${estado[i]}%` : ""}`)}</li>`).join("")}</ul>`; };
+  if (x.n < MINIMO) return `<section class="regua"><h3>${d.titulo}</h3><p>${x.n === 1 ? "Só uma sentença daqui decidiu" : `Só ${num(x.n)} sentenças daqui decidiram`} isso, e é pouco para dizer como se julga: o mínimo são ${MINIMO}.${q ? ` No estado todo${noAssunto}, foram ${num(todo.n)}:` : ""}</p>${q ? respostas(todo.partes) : ""}</section>`;
+  return `<section class="regua"><h3>${d.titulo}</h3><p>Das ${sentencas(r.total)}, ${num(x.n)} ${d.decidiram}. Em ${aceitas(x)}% delas o juiz ${d.fez}, no todo ou em parte.</p>
+    ${respostas(x.partes, q)}${x.n < 40 ? '<p class="aviso">São poucas sentenças. Use como exemplo, não como padrão.</p>' : ""}</section>`;
 }
 function quadroGrupos(lado, linhas, sozinho) {
   const por = e.vara == null ? "vara" : "assunto", g = agrupar(linhas, por, lado); if (!g.mostra.length) return "";
   const nome = (id) => (por === "assunto" ? esc(base.assuntos[id]) : `${esc(base.varas[id].nome)}${e.comarca == null && base.varas[id].comarca ? `<small>${esc(base.varas[id].comarca)}</small>` : ""}`), chave = `grupo-${lado}`, vistas = abertas.has(chave) ? g.mostra : g.mostra.slice(0, POUCAS_LINHAS);
-  const geral = por === "vara" ? resumo(filtrar(base, { assunto: e.assunto }))[lado] : null, doEstado = (id) => { const r = geral ?? resumo(filtrar(base, { assunto: id }))[lado]; return r.n >= MINIMO ? aceitas(r) : null; };
-  return `<section class="grupo-varas">${sozinho ? "" : `<h3>${lado === "crime" ? "Nos crimes" : "Nos outros processos"}</h3>`}${legenda(lado, por === "vara" ? `no estado: ${doEstado()}%, ${LADOS[lado].soma}` : `no estado, neste assunto: ${LADOS[lado].soma}`)}
-    <ul class="lista-varas">${vistas.map((x) => `<li><a href="#" data-${por}="${x.id}"><b>${nome(x.id)}</b><span>${sentencas(x.n)}</span>${faixa(lado, x.partes, { numeros: true, marca: doEstado(x.id) })}<span class="so-leitor">${leitura(lado, x.partes)}</span></a></li>`).join("")}</ul>
+  const doEstado = (assunto) => { const x = resumo(filtrar(base, { assunto }))[lado]; return x.n >= MINIMO ? x : null; }, geral = por === "vara" ? doEstado(e.assunto) : null, compara = (id) => { const x = por === "assunto" && doEstado(id); return x ? `. No&nbsp;estado,&nbsp;${aceitas(x)}%` : ""; };
+  return `<section class="grupo-varas">${sozinho ? "" : `<h3>${lado === "crime" ? "Nos crimes" : "Nos outros processos"}</h3>`}
+    ${geral ? `<div class="lista-barras referencia">${linhaSoma(lado, "Média do estado", geral)}</div>` : ""}<ul class="lista-barras lista-varas">${vistas.map((x) => `<li><a href="#" data-${por}="${x.id}">${linhaSoma(lado, nome(x.id), x, { mais: compara(x.id) })}</a></li>`).join("")}</ul>
     ${g.mostra.length > vistas.length ? `<button class="botao" type="button" data-abre="${chave}">Ver ${por === "vara" ? "todas as" : "todos os"} ${num(g.mostra.length)}</button>` : ""}
     ${g.poucas ? `<p class="nota">${g.poucas === 1 ? `${por === "vara" ? "Outra vara" : "Outro assunto"} tem` : `${por === "vara" ? "Outras" : "Outros"} ${num(g.poucas)} ${por === "vara" ? "varas" : "assuntos"} têm`} menos de ${MINIMO} sentenças julgadas e não ${g.poucas === 1 ? "aparece" : "aparecem"} aqui.</p>` : ""}</section>`;
 }
@@ -80,7 +82,7 @@ function refazer() {
   $("resultado").innerHTML = `<header class="de-quem"><h2>${esc(titulo)}</h2><p>${v?.comarca ? `${esc(v.comarca)}. ` : ""}${e.assunto == null ? "Todos os assuntos" : esc(base.assuntos[e.assunto])}. ${sentencas(r.total)}, de ${dataBr(base.de)} a ${dataBr(base.ate)}.</p></header>
     ${lados.length ? lados.map((l) => quadro(l, r, e.comarca != null)).join("") : `<p>${r.total ? "Em nenhuma delas o juiz decidiu o pedido." : `Não há sentença deste assunto ${onde()} nesse período.`}</p>${!r.total && e.assunto != null ? '<p class="saidas"><button class="botao" type="button" id="semAssunto">Ver todos os assuntos</button><button class="botao" type="button" id="semLugar">Ver o estado todo</button></p>' : ""}`}
     ${r.total ? '<div class="guias" role="tablist" aria-label="Ver por"></div><div id="painel" role="tabpanel" tabindex="-1"></div>' : ""}${quadroOutras(r)}
-    <details class="ajuste sem-impressao"><summary>O que estes números dizem, e o que não dizem</summary><ul class="simples"><li>O TJSC publica as sentenças de primeiro grau desde 24/11/2026 e vai incluir as antigas aos poucos. Processos em segredo não aparecem, e por isso quase não há família.</li><li>A conta é por vara, não por juiz. Ela mostra o que já foi decidido e não prevê o seu caso: cada processo tem as suas provas.</li><li>“Procedente” quer dizer que quem entrou com a ação ganhou. O pedido feito pelo réu na mesma ação não entra.</li><li>Um programa leu o resultado no final de cada sentença e pode errar. O assunto é o que o próprio tribunal registrou.</li><li>O argumento aparecer na sentença não prova que foi ele que decidiu: o juiz também cita o que rejeita. Só entram argumentos vistos em pelo menos 15 sentenças de 3 varas, lidos por um programa na parte em que o juiz fundamenta.</li><li>Com menos de ${MINIMO} sentenças julgadas, a proporção não aparece.</li></ul></details>`;
+    <details class="ajuste sem-impressao"><summary>O que estes números dizem, e o que não dizem</summary><ul class="simples"><li>O TJSC publica as sentenças de primeiro grau desde 24/11/2026 e vai incluir as antigas aos poucos. Processos em segredo não aparecem, e por isso quase não há família.</li><li>A conta é por vara, não por juiz. Ela mostra o que já foi decidido e não prevê o seu caso: cada processo tem as suas provas.</li><li>“Pedido aceito” quer dizer que quem entrou com a ação ganhou, no todo ou em parte. O pedido feito pelo réu na mesma ação não entra.</li><li>Um programa leu o resultado no final de cada sentença e pode errar. O assunto é o que o próprio tribunal registrou.</li><li>A porcentagem é do pedido, não do argumento: ele aparecer na sentença não prova que foi ele que decidiu: o juiz também cita o que rejeita. Só entram argumentos vistos em pelo menos 15 sentenças de 3 varas, lidos por um programa na parte em que o juiz fundamenta.</li><li>Com menos de ${MINIMO} sentenças julgadas, a proporção não aparece.</li></ul></details>`;
   $("lido").textContent = `${titulo}: ${sentencas(r.total)}. ${lados.filter((l) => r[l].n >= MINIMO).map((l) => leitura(l, r[l].partes)).join(". ")}`;
   if (r.total) abrirGuia();
   if ($("semAssunto")) { $("semAssunto").onclick = () => escolher("assunto", null); $("semLugar").onclick = () => escolher("comarca", null); }
@@ -93,7 +95,7 @@ function abrirGuia(foco) {
   for (const b of barra.children) b.onclick = () => { guia = b.id.slice(5); abrirGuia(true); };
   barra.onkeydown = (ev) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (!d) return; ev.preventDefault(); const i = guias.findIndex(([k]) => k === guia); guia = guias.at((i + d) % guias.length)[0]; abrirGuia(true); };
   if (foco) barra.querySelector("[aria-selected=true]").focus({ preventScroll: true });
-  if (guia === "varas") painel.innerHTML = `<p>${e.vara == null ? "Da vara com mais sentenças para a que tem menos. Toque para ver só ela." : "Do assunto com mais sentenças para o que tem menos. Toque para ver só ele."}</p>${grupos}`;
+  if (guia === "varas") painel.innerHTML = `<p>${e.vara == null ? "Da vara com mais sentenças para a que tem menos. A porcentagem soma o que foi aceito no todo e em parte. Toque na vara para ver só ela." : "Do assunto com mais sentenças para o que tem menos. A porcentagem soma o que foi aceito no todo e em parte. Toque no assunto para ver só ele."}</p>${grupos}`;
   if (guia === "argumentos") abrirArgumentos(); if (guia === "sentencas") abrirSentencas(); ligar(painel);
 }
 function ligar(painel) {
@@ -102,20 +104,20 @@ function ligar(painel) {
 }
 
 /* ---------- argumentos */
-const ORDENS = { aceitos: "Mais aceitos", negados: "Mais negados", usados: "Mais usados" }, porAssunto = new Map();
+const porAssunto = new Map();
 const atalhos = (titulo, itens, dado) => `<p>${titulo}</p><ul class="escolhas-vara">${itens.map((x) => `<li><a href="#" data-${dado}="${x.valor}">${esc(x.nome)}<span>${num(x.total ?? x.conta)}<span class="so-leitor"> sentenças</span></span></a></li>`).join("")}</ul>`;
 async function abrirArgumentos() {
   const painel = $("painel"), a = e.assunto; if (a == null) { const l = assuntosCom(base, linhas).filter((x) => base.argumentos?.includes(x.valor)).slice(0, 8); painel.innerHTML = l.length ? atalhos("Escolha um assunto para ver quais argumentos aparecem quando o pedido é aceito e quando é negado. Você também pode digitar outro no campo Assunto.", l, "assunto") : "<p>Ainda não há sentenças suficientes para comparar argumentos aqui.</p>"; return; }
   if (!base.argumentos?.includes(a)) { painel.innerHTML = "<p>Este assunto ainda tem poucas sentenças para comparar argumentos.</p>"; return; }
   if (!porAssunto.has(a)) { painel.innerHTML = "<p>Abrindo os argumentos…</p>"; try { const x = await fetch(`${pasta}argumentos/${a}.json`); if (!x.ok) throw new Error(x.status); porAssunto.set(a, await x.json()); } catch (x) { console.error(x); if (painel.isConnected && guia === "argumentos") painel.innerHTML = '<p class="aviso">Os argumentos não abriram. Confira a internet e recarregue a página.</p>'; return; } }
   if (!painel.isConnected || guia !== "argumentos" || e.assunto !== a) return;
-  const estado = resumo(filtrar(base, { assunto: a })), aqui = e.vara != null ? new Set([e.vara]) : e.comarca != null ? new Set(base.varas.filter((v) => v.comarca === e.comarca).map((v) => v.id)) : null, lugar = e.vara != null ? "Nesta vara" : e.comarca ? "Nesta comarca" : "Nestas varas";
-  const lado = (l) => { const itens = argumentos(porAssunto.get(a), l === "crime", ordem, aqui); if (!itens.length) return ""; const media = aceitas(estado[l]), d = LADOS[l];
-    const linha = (x) => { const lei = x.diz ? x.nome : leiPorExtenso(x.nome); return `<li><b>${esc(x.diz || x.nome)}</b><strong>${Math.round(100 * x.aceito)}%<span class="so-leitor"> ${d.sim}</span></strong>${faixa(l, x.partes, { marca: media })}<small>${lei ? `${esc(lei)}. ` : ""}${sentencas(x.n)} de ${num(x.varas)} varas${x.nAqui >= MINIMO ? `. ${lugar}, ${num(x.aqui[0] + x.aqui[1])} de ${num(x.nAqui)}` : ""}</small></li>`; };
-    const bloco = (titulo, chave, xs) => { const poucas = abertas.has(chave) ? xs : xs.slice(0, POUCAS_LINHAS); return xs.length ? `<h3>${titulo}</h3><ul class="lista-varas lista-argumentos">${poucas.map(linha).join("")}</ul>${xs.length > poucas.length ? `<button class="botao" type="button" data-abre="${chave}">Ver todos os ${num(xs.length)}</button>` : ""}` : ""; };
+  const estado = resumo(filtrar(base, { assunto: a })), aqui = e.vara != null ? new Set([e.vara]) : e.comarca != null ? new Set(base.varas.filter((v) => v.comarca === e.comarca).map((v) => v.id)) : null, lugar = e.vara != null ? "Nesta vara" : e.comarca ? `Em ${esc(e.comarca)}` : "Nestas varas", negou = ordem === "negados", principal = estado.crime.n > estado.civel.n ? "crime" : "civel";
+  const lado = (l) => { const itens = argumentos(porAssunto.get(a), l === "crime", ordem, aqui); if (!itens.length) return ""; const d = LADOS[l];
+    const linha = (x) => { const lei = x.diz ? x.nome : leiPorExtenso(x.nome); return `<li>${linhaSoma(l, `${esc(x.diz || x.nome)}${lei ? `<small>${esc(lei)}</small>` : ""}`, x, { negou, mais: x.nAqui >= MINIMO ? `. ${lugar}, ${num(negou ? x.aqui[2] : x.aqui[0] + x.aqui[1])} de ${num(x.nAqui)}` : "" })}</li>`; };
+    const bloco = (titulo, chave, xs) => { const poucas = abertas.has(chave) ? xs : xs.slice(0, POUCAS_LINHAS); return xs.length ? `<h3>${titulo}</h3><ul class="lista-barras lista-argumentos">${poucas.map(linha).join("")}</ul>${xs.length > poucas.length ? `<button class="botao" type="button" data-abre="${chave}">Ver todos os ${num(xs.length)}</button>` : ""}` : ""; };
     const ehLei = (x) => /^(?:Art\.|Súmula|Tema) /.test(x.nome);
-    return `<p>A porcentagem é de ${d.aceito}, nas sentenças do estado todo em que o argumento aparece.</p>${legenda(l, `média do assunto: ${media}%`)}${bloco("O que o juiz discutiu", `teses-${l}`, itens.filter((x) => !ehLei(x)))}${bloco("Leis, súmulas e temas citados", `leis-${l}`, itens.filter(ehLei))}`; };
-  painel.innerHTML = `<div class="ordem-arg" role="group" aria-label="Ordem dos argumentos">${Object.entries(ORDENS).map(([k, n]) => `<button type="button" data-ordem="${k}" aria-pressed="${k === ordem}">${n}</button>`).join("")}</div>${(estado.crime.n > estado.civel.n ? ["crime", "civel"] : ["civel", "crime"]).map(lado).join("")}`;
+    return `<p>Cada linha junta as sentenças do estado em que o juiz tratou daquele argumento e mostra quantas ${l === "crime" ? (negou ? "absolveram" : "condenaram, no todo ou em parte") : (negou ? "negaram o pedido" : "aceitaram o pedido, no todo ou em parte")}.</p><div class="lista-barras referencia">${linhaSoma(l, "Média deste assunto", estado[l], { negou })}</div>${bloco("O que o juiz discutiu", `teses-${l}`, itens.filter((x) => !ehLei(x)))}${bloco("Leis, súmulas e temas citados", `leis-${l}`, itens.filter(ehLei))}`; };
+  painel.innerHTML = `<div class="ordem-arg" role="group" aria-label="Ordem dos argumentos">${Object.entries(LADOS[principal].ordens).map(([k, n]) => `<button type="button" data-ordem="${k}" aria-pressed="${k === ordem}">${n}</button>`).join("")}</div>${(principal === "crime" ? ["crime", "civel"] : ["civel", "crime"]).map(lado).join("")}`;
   for (const b of painel.querySelectorAll("[data-ordem]")) b.onclick = () => { ordem = b.dataset.ordem; abertas = new Set([...abertas].filter((x) => x.startsWith("grupo"))); abrirArgumentos().then(() => painel.querySelector(`[data-ordem=${ordem}]`)?.focus({ preventScroll: true })); };
   ligar(painel);
 }
