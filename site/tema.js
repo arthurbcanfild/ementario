@@ -8,6 +8,7 @@ import { quadroTribunais, botoesTribunais, padraoDe, emOrdem } from "./comparar.
 import { lerEstado, guardarEstado } from "./guardados.js";
 import { destaques } from "./nucleo/busca.js";
 import { desfechoDoCubo, resumirDesfechos } from "./nucleo/desfecho.js";
+import { fraseDoTema } from "./nucleo/varas.js";
 
 const PAGINA = 5, SUMULAS = 4, PENDENTES = 2; // o que aparece antes do "ver mais"
 const p0 = new URLSearchParams(location.search), slug = (p0.get("t") ?? document.documentElement.dataset.tema ?? /\/tema-([a-z0-9-]+)\.html$/.exec(location.pathname)?.[1] ?? "").replace(/[^a-z0-9-]/g, "");
@@ -179,7 +180,18 @@ function ligarFerramenta() { const f = ferramentaDe(T.slug); if (f) $("resumo").
 async function ligarPeticao() {
   try {
     const r = await fetch("peticoes/indice.json"), m = r.ok && (await r.json()).find((x) => (x.tema ?? x.slug) === T.slug); if (!m) return;
-    $("resumo").insertAdjacentHTML("afterend", `<a class="chamada-ia" href="peticoes.html?t=${m.slug}"><b>Monte a petição deste tema</b><span>Inicial ou contestação com a lei, as súmulas e as decisões. Você completa os fatos e baixa em Word.</span></a>`);
+    porCartao($("resumo"), "afterend", `peticoes.html?t=${m.slug}`, "Monte a petição deste tema", "Inicial ou contestação com a lei, as súmulas e as decisões. Você completa os fatos e baixa em Word.");
+  } catch { /* sem a lista, a página segue sem o atalho */ }
+}
+// Os cartões que chegam depois acompanham o Resumo: se a pessoa já abriu outra parte, entram escondidos
+function porCartao(perto, onde, link, nome, texto) {
+  perto.insertAdjacentHTML(onde, `<a class="chamada-ia${$("resumo").classList.contains("fora-da-leitura") ? " fora-da-leitura" : ""}" href="${esc(link)}"><b>${nome}</b><span>${esc(texto)}</span></a>`);
+}
+// Tema com assunto próprio nas sentenças de primeiro grau do TJSC (indexador/temas-varas.mjs)
+async function ligarVaras() {
+  try {
+    const r = await fetch("varas/temas.json"), d = r.ok && (await r.json()), x = d && Object.hasOwn(d.temas, T.slug) && d.temas[T.slug]; if (!x) return;
+    porCartao($("oficial"), "beforebegin", `varas.html?assunto=${encodeURIComponent(x.assunto)}`, "Veja como decidem as varas de SC", fraseDoTema(d, x));
   } catch { /* sem a lista, a página segue sem o atalho */ }
 }
 
@@ -281,7 +293,7 @@ try {
   $("area").textContent = `Temas · ${T.area}`;
   $("tudo").hidden = $("partes").hidden = false; $("tudo").classList.remove("so-resumo"); $("carregando").hidden = true;
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${doTST() ? `<p class="nota">No TST, o mesmo acórdão costuma tratar de vários assuntos. Aqui o resultado é o deste assunto, tirado do trecho da ementa que fala dele; na pesquisa, aparece o do recurso inteiro. Boa parte é agravo contra a decisão que barrou o recurso: quando ele é negado, em geral o TST não chegou a examinar o assunto.</p>` : ""}${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
-  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); ligarFerramenta(); ligarPeticao(); desenharOrientacoes(); desenharLista();
+  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); ligarFerramenta(); ligarPeticao(); ligarVaras(); desenharOrientacoes(); desenharLista();
   mostrarParte(!!location.hash);
   carregarOrientacoesForuns();
   window.addEventListener("hashchange", () => mostrarParte(true));
