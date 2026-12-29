@@ -16,3 +16,8 @@ test("lê o argumento na fundamentação, não no relatório, e deixa fora juros
   const t = "A ré alegou culpa exclusiva do consumidor. É o relatório. Decido. Houve falha na prestação do serviço (art. 14 do CDC e Súmula 479 do STJ). Juros pelo art. 406 do Código Civil, Súmula 54 do STJ, custas pelo art. 85, § 2º, do CPC. Houve falha.";
   assert.doesNotMatch(fundamentacao(t), /culpa exclusiva/); assert.deepEqual([...lerArg(t)].sort(), ["Art. 14 do CDC", "Falha na prestação do serviço", "Súmula 479 do STJ"]);
 });
+test("consequência, artigo que só diz que é consumo e lei municipal não viram argumento; cada significado é curto", async () => {
+  const t = "É o relatório. Decido. Arts. 2º e 3º do CDC. Precatório do art. 100, § 1º, da CF. Aplica-se o art. 42, parágrafo único, do CDC. Isento de custas (art. 129 da Lei 8.213/1991). Art. 15 da Lei Complementar 55.";
+  assert.deepEqual([...lerArg(t)], ["Art. 42, parágrafo único do CDC"]);
+  const { SIGNIFICADO } = await import("../indexador/significados.mjs"); for (const [k, v] of Object.entries(SIGNIFICADO)) { assert.match(k, /^(Art\. |Súmula |Tema )/); assert.ok(v.length < 80, k); }
+});

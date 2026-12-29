@@ -2,7 +2,7 @@
 // Sai só a contagem: site/varas/argumentos/N.json, N = nº do assunto em site/varas/indice.json.
 // Uso: node indexador/argumentos.mjs BASE [site/varas]
 import { DatabaseSync } from "node:sqlite"; import fs from "node:fs"; import zlib from "node:zlib"; import { pathToFileURL } from "node:url";
-import { extrairLegislacao, formatarLegislacao } from "../site/nucleo/legislacao.js";
+import { SIGNIFICADO } from "./significados.mjs"; import { extrairLegislacao, formatarLegislacao } from "../site/nucleo/legislacao.js";
 
 // Teses, com o nome que a pessoa entende. Aparecer não é ser aceita: a tela mostra só com que resultado cada uma aparece.
 export const TESES = [
@@ -10,11 +10,11 @@ export const TESES = [
   ["Culpa exclusiva da vítima ou de terceiro", /culpa exclusiva/i],
   ["Caso fortuito ou força maior", /(?:caso fortuito|fortuito externo|for[çc]a maior)/i],
   ["Risco da própria atividade (fortuito interno)", /fortuito interno/i],
-  ["Mero aborrecimento", /mer[oa]s? (?:aborrecimento|dissabor|contratempo)/i],
+  ["Dano moral ou só mero aborrecimento", /mer[oa]s? (?:aborrecimento|dissabor|contratempo)/i],
   ["Dano moral presumido", /in re ipsa|dan[oa] moral presumid/i],
   ["Desvio produtivo do consumidor", /desvio produtivo|perda do tempo [úu]til/i],
   ["Inversão do ônus da prova", /invers[ãa]o do [ôo]nus (?:da prova|probat[óo]rio)/i],
-  ["Quem pediu não provou o que alegou", /(?:n[ãa]o (?:se desincumbiu|comprovou|logrou (?:[êe]xito em )?(?:comprovar|demonstrar))[^.]{0,60}(?:parte )?autora?\b|autora? (?:da a[çc][ãa]o )?n[ãa]o (?:se desincumbiu|comprovou|logrou)|aus[êe]ncia de (?:prova|comprova[çc][ãa]o) (?:do fato constitutivo|m[íi]nima))/i],
+  ["Se quem pediu provou o que alegou", /(?:n[ãa]o (?:se desincumbiu|comprovou|logrou (?:[êe]xito em )?(?:comprovar|demonstrar))[^.]{0,60}(?:parte )?autora?\b|autora? (?:da a[çc][ãa]o )?n[ãa]o (?:se desincumbiu|comprovou|logrou)|aus[êe]ncia de (?:prova|comprova[çc][ãa]o) (?:do fato constitutivo|m[íi]nima))/i],
   ["O réu não provou o que alegou", /(?:r[ée]u?|requerid[oa]|demandad[oa]|banco|empresa|companhia)(?: ré| requerida)? n[ãa]o (?:se desincumbiu|comprovou|logrou|apresentou|juntou|trouxe)/i],
   ["Réu não se defendeu (revelia)", /\brevelia\b|presun[çc][ãa]o (?:relativa )?de veracidade/i],
   ["Boa-fé e dever de informar", /dever de informa[çc][ãa]o|boa-f[ée] objetiva/i],
@@ -29,7 +29,6 @@ export const TESES = [
   ["Golpe ou fraude praticada por terceiro", /golpe d[oae]|fraude (?:praticada|perpetrada|cometida) por terceir|engenharia social/i],
   ["Devolução em dobro", /(?:repeti[çc][ãa]o|restitui[çc][ãa]o|devolu[çc][ãa]o)(?: do ind[ée]bito| dos valores)?,? (?:em dobro|na forma dobrada)|repeti[çc][ãa]o em dobro/i],
   ["Já havia outra anotação no nome (Súmula 385 do STJ)", /s[úu]mula (?:n[.º°]* ?)?385|preexist[êe]ncia de (?:leg[íi]tima )?(?:inscri[çc]|anota[çc])/i],
-  ["Laudo ou perícia do juízo", /laudo pericial|per[íi]cia judicial|perit[oa] (?:judicial|do ju[íi]zo)/i],
   ["Laudo não aponta incapacidade ou redução", /(?:aus[êe]ncia|inexist[êe]ncia) de (?:incapacidade|redu[çc][ãa]o da capacidade)|n[ãa]o h[áa] (?:incapacidade|redu[çc][ãa]o)/i],
   ["Direito à saúde e dever do Estado", /direito (?:fundamental )?[àa] sa[úu]de/i],
   ["Remédio fora da lista do SUS", /n[ãa]o (?:incorporad|padronizad|constante|previst)[oa]s?[^.]{0,40}(?:SUS|RENAME|lista|rol)/i],
@@ -46,13 +45,16 @@ export const TESES = [
   ["Palavra da vítima", /palavras? da v[íi]tima|(?:relato|depoimento|declara[çc][õo]es) d[ao]s? (?:v[íi]tima|ofendid)/i, "crime"],
   ["Palavra dos policiais", /(?:palavra|depoimentos?|relatos?|testemunhos?) dos (?:agentes )?polici(?:ais|al)|agentes p[úu]blicos/i, "crime"],
   ["Confissão", /confiss[ãa]o/i, "crime"], ["Insignificância", /insignific[âa]ncia|bagatela/i, "crime"], ["Legítima defesa", /leg[íi]tima defesa/i, "crime"],
-  ["Desclassificação do crime", /desclassifica/i, "crime"], ["Falta de intenção (dolo)", /aus[êe]ncia de dolo|atipicidade/i, "crime"], ["Tráfico privilegiado", /tr[áa]fico privilegiado|33, ?§ ?4/i, "crime"], ["Prova ilícita ou busca irregular", /prova il[íi]cita|ilicitude da prova|busca pessoal|viola[çc][ãa]o de domic[íi]lio|fundada suspeita/i, "crime"],
+  ["Desclassificação do crime", /desclassifica/i, "crime"], ["Se houve intenção (dolo)", /aus[êe]ncia de dolo|atipicidade/i, "crime"], ["Tráfico privilegiado", /tr[áa]fico privilegiado|33, ?§ ?4/i, "crime"], ["Prova ilícita ou busca irregular", /prova il[íi]cita|ilicitude da prova|busca pessoal|viola[çc][ãa]o de domic[íi]lio|fundada suspeita/i, "crime"],
 ];
 // Regras do andamento, custas, honorários, juros e correção: vêm depois de decidir quem tem razão, não são argumento
 const FORA_ARTIGO = /^(?:cpc|cpp)[:|/-]|^(?:lei-)?(?:9099|12153|11419|14905|9494|1060)\b/i;
 const FICA = /^Art\. (?:373|674|700|561|311)\b.* CPC$/; // ônus da prova, embargos de terceiro, monitória, posse e tutela de evidência pesam no resultado
 const CONSEQUENCIA = /^Art\. (?:389|395|397|404|405|406|407|944)\b.* CC$|EC 113|EC 136|Lei (?:9\.099|12\.153|11\.419|14\.905|9\.494|1\.060|8\.952)|Lei 17\.654|LC 156|Art\. 129\b.* Lei 8\.213|Art\. (?:59|68|33, § 2º|33, § 3º|44|49|60|77|804|387)\b.* C(?:P|PP)$/;
-const NUM_FORA = new Set(["tema 810", "tema 905", "tema 1170", "tema 1059", "tema 1076", "tema 872", "tema 1361", "súmula 14", "súmula 43", "súmula 54", "súmula 59", "súmula 111", "súmula 303", "súmula 326", "súmula 362", "súmula 105", "súmula 204", "súmula 148", "súmula 519", "súmula 231", "súmula 444"]);
+// Só diz que é relação de consumo, garante o acesso à Justiça ou trata de precatório, juros, perdas e danos e pena
+const BASE = /^Art\. (?:2º|3º)(?:, § [12]º)?,? do CDC$|^Art\. (?:5º, (?:XXXV|LXXVIII|LIV|LV)|100(?:, § \d+º)?|15, III|93, IX) da CF$|^Art\. (?:182|368|369|398|402|403|884, .*)\b.* CC$|^Art\. (?:33, § [23]º.*|50|61.*|65.*|69|71|91.*) do CP$|^Art\. (?:42|43|63.*|72) da Lei de Drogas$|^Art\. 41-A\b|^Art\. 3º, § 1º do DL 911$|^Art\. 43 do CTN$|^Art\. 42 do CDC$/;
+const MUNICIPAL = / da LC (?!87$|101$|116$|123$|142$|150$|173$)\d{1,3}$/; // o mesmo número existe em várias cidades: não dá para juntar
+const NUM_FORA = new Set(["súmula 7", "tema 1368", "tema 1044", "súmula vinculante 10", "tema 810", "tema 905", "tema 1170", "tema 1059", "tema 1076", "tema 872", "tema 1361", "súmula 14", "súmula 43", "súmula 54", "súmula 59", "súmula 111", "súmula 303", "súmula 326", "súmula 362", "súmula 105", "súmula 204", "súmula 148", "súmula 519", "súmula 231", "súmula 444"]);
 
 // Só o que vem depois do relatório: antes dele está o que cada parte alegou
 export function fundamentacao(t) {
@@ -62,10 +64,10 @@ export function fundamentacao(t) {
 export function argumentos(texto, crime = false) {
   const t = fundamentacao(texto), s = new Set();
   for (const [nome, re, lado] of TESES) if ((lado === "crime") === crime || (!crime && !lado)) if (re.test(t)) s.add(nome);
-  for (const l of extrairLegislacao(t)) { const r = formatarLegislacao(l.id, { curto: true }); if (!r || !/^Art\./.test(r) || CONSEQUENCIA.test(r) || (/ CPC$| CPP$/.test(r) && !FICA.test(r)) || FORA_ARTIGO.test(l.id)) continue; s.add(r); }
+  for (const l of extrairLegislacao(t)) { const r = formatarLegislacao(l.id, { curto: true }); if (!r || !/^Art\./.test(r) || CONSEQUENCIA.test(r) || BASE.test(r) || MUNICIPAL.test(r) || (/ CPC$| CPP$/.test(r) && !FICA.test(r)) || FORA_ARTIGO.test(l.id)) continue; s.add(r); }
   for (const x of t.matchAll(/\b(s[úu]mula(?: vinculante)?|tema)s? (?:repetitivos? )?(?:n[.º°]* ?)?(\d{1,4}|\d\.\d{3})\b(?:[\s,/()-]*(?:do |da )?(STJ|STF|TJSC|Superior|Supremo|TNU))?/gi)) {
     const vinc = /vinculante/i.test(x[1]), tipo = /^s/i.test(x[1]) ? "Súmula" : "Tema", n = x[2].replace(".", ""), tribunal = vinc ? "" : /^superior/i.test(x[3] ?? "") ? "STJ" : /^supremo/i.test(x[3] ?? "") ? "STF" : (x[3] ?? "").toUpperCase();
-    if (NUM_FORA.has(`${tipo} ${n}`.toLowerCase()) || (!vinc && !tribunal)) continue; s.add(`${tipo}${vinc ? " vinculante" : ""} ${n}${tribunal ? ` do ${tribunal}` : ""}`);
+    if (NUM_FORA.has(`${tipo}${vinc ? " vinculante" : ""} ${n}`.toLowerCase()) || (!vinc && !tribunal)) continue; s.add(`${tipo}${vinc ? " vinculante" : ""} ${n}${tribunal ? ` do ${tribunal}` : ""}`);
   }
   return s;
 }
@@ -82,7 +84,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const [, , base, saida = "site/varas"] = process.argv, ligacao = JSON.parse(fs.readFileSync(`${base}.ligacao.json`, "utf8")), c = new DatabaseSync(base, { readOnly: true }), le = c.prepare("SELECT texto FROM sentencas WHERE id=?");
   const m = contar((function* () { for (const [id, vara, assunto, resultado] of ligacao) { if (LADO[resultado] == null) continue; yield { vara, assunto, resultado, texto: zlib.inflateSync(le.get(id).texto).toString() }; } })());
   fs.rmSync(`${saida}/argumentos`, { recursive: true, force: true }); fs.mkdirSync(`${saida}/argumentos`, { recursive: true }); const com = []; let total = 0;
-  for (const [a, g] of m) { const lista = []; for (const [k, vs] of g) { const n = [...vs.values()].flat().reduce((x, y) => x + y, 0); if (n < MIN_SENTENCAS || vs.size < MIN_VARAS) continue; lista.push([k.slice(2), k[0] === "c" ? 1 : 0, [...vs].map(([v, q]) => [v, ...q])]); }
+  for (const [a, g] of m) { const lista = []; for (const [k, vs] of g) { const n = [...vs.values()].flat().reduce((x, y) => x + y, 0); if (n < MIN_SENTENCAS || vs.size < MIN_VARAS) continue; lista.push([k.slice(2), k[0] === "c" ? 1 : 0, [...vs].map(([v, q]) => [v, ...q]), ...(SIGNIFICADO[k.slice(2)] ? [SIGNIFICADO[k.slice(2)]] : [])]); }
     if (lista.length) { com.push(a); total += lista.length; fs.writeFileSync(`${saida}/argumentos/${a}.json`, JSON.stringify(lista)); } }
   const arq = `${saida}/indice.json`, d = JSON.parse(fs.readFileSync(arq, "utf8")); d.argumentos = com.sort((x, y) => x - y); fs.writeFileSync(arq, JSON.stringify(d)); console.log(`${total} argumentos em ${com.length} assuntos`);
 }

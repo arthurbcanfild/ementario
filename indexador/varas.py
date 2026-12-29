@@ -9,6 +9,7 @@ Uso: python3 indexador/varas.py [--base dados/bases/VARAS.sqlite] [--saida site/
 import argparse
 import collections
 import json
+import multiprocessing
 import os
 import re
 import sqlite3
@@ -68,18 +69,23 @@ def montar(linhas):
     return indice, {k: sorted(v, key=lambda x: x[3], reverse=True) for k, v in links.items()}
 
 
+def reler(linha):
+    *resto, r, imp, texto = linha
+    if texto:
+        r = varas.ler(zlib.decompress(texto).decode(), resto[3])
+    return (*resto, r, imp)
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--base", default="dados/bases/VARAS.sqlite")
     a.add_argument("--saida", default="site/varas")
     a.add_argument("--reler", action="store_true")
     a = a.parse_args()
-    con = sqlite3.connect(f"file:{a.base}?mode=ro", uri=True)
-    linhas = []
-    for *resto, r, imp, t in con.execute("SELECT id, vara, assunto, classe, dia, resultado, impressao, texto FROM sentencas"):
-        if a.reler and t:
-            r = varas.resultado(varas.final(zlib.decompress(t).decode()), bool(varas.CRIME.search(resto[3] + " " + resto[1])))
-        linhas.append((*resto, r, imp))
+    con = sqlite3.connect(f"file:{a.base}?mode=ro", uri=True, check_same_thread=False)  # a fila do Pool lê em outra linha
+    consulta = con.execute(f"SELECT id, vara, assunto, classe, dia, resultado, impressao, {'texto' if a.reler else 'NULL'} FROM sentencas")
+    with multiprocessing.Pool() as grupo:
+        linhas = list(grupo.imap_unordered(reler, consulta, 500)) if a.reler else [x[:7] for x in consulta]
     indice, links = montar(linhas)
     # nº da vara, do assunto e resultado de cada sentença contada, para indexador/argumentos.mjs. Fica ao lado da base, fora do site.
     ligacao = [[i, v, na, indice["resultados"][r]] for v, ls in links.items() for i, na, cobranca, _, r in ls if not cobranca]

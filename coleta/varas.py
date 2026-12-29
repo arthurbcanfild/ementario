@@ -47,7 +47,7 @@ def final(texto):
     return texto[v[0]:v[0] + 1600] if v else texto[-1200:]
 
 
-_RECONVENCAO = re.compile(r"(?i)(?:e,? )?(?:de outro lado,? |por sua vez,? |ainda,? |outrossim,? |(?:quanto|em rela[çc][ãa]o) [àa] |na |no tocante [àa] |JULGO (?:IM)?PROCEDENTES? "
+_RECONVENCAO = re.compile(r"(?i)(?:e,? )?(?:de outro lado,? |por sua vez,? |ainda,? |outrossim,? |(?:quanto|em rela[çc][ãa]o) [àa] |na |no tocante [àa] |JULG(?:O|ANDO) (?:IM)?PROCEDENTES? "
                           r"(?:o|os|a) (?:pedidos? )?(?:formulados? )?(?:n?a |da )?)?(?:reconven[çc][ãa]o|pedidos? reconvenciona(?:l|is)|pedidos? contrapostos?)")
 
 
@@ -56,16 +56,44 @@ def _pedido(f):
     corte = _RECONVENCAO.search(f)
     if corte and re.search(r"(?i)procedente", f[:corte.start()]):
         f = f[:corte.start()]
-    if re.search(r"(?i)parcial(?:mente)?,? (?:im)?proced|procedentes?,? (?:apenas |somente )?em parte|em parte,? (?:o|os) pedido|acolho (?:em parte|parcialmente)|procedência parcial", f):
+    if re.search(r"(?i)parcial\w*,? (?:im)?proced|procedentes?,? (?:apenas |somente )?em parte|em parte,? (?:o|os) pedido|acolho (?:em parte|parcialmente)|procedência parcial|parcial procedência", f):
         return "procedente em parte"
     nao, sim = re.search(r"(?i)\bimprocedentes?\b", f), re.search(r"(?i)\bprocedentes?\b", f)
     if not nao and not sim:  # embargos do devedor só decidem o pedido quando a sentença não diz se ele procede
         nao = re.search(r"(?i)\b(?:rejeito|rejeitar) (?:o|os|a|as) (?:pedido|pretens|embargo)", f)
         sim = re.search(r"(?i)\bacolho (?:o|os|a) (?:pedido|pretens|embargo)", f)
+    if nao and not sim and re.search(r"(?i)improcedentes? (?:os|quanto aos|em rela[çc][ãa]o aos) demais pedidos", f) and re.search(r"(?i)\b(?:condeno|condenar|declaro|declarar|determino|determinar|confirmo|acolho)\b", f[:nao.start()]):
+        return "procedente em parte"
     return "procedente em parte" if nao and sim else "improcedente" if nao else "procedente" if sim else ""
 
 
-def resultado(f, criminal=False):
+def _resto(f, classe):
+    """Sentenças que não dizem "procedente": mandado de segurança, monitória sem defesa, condenação direta, partilha."""
+    def tem(r):
+        return re.search("(?i)" + r, f)
+    if tem(r"extint[ao]s?\b[^.;]{0,40}\b(?:punibilidade|pena)\b"):
+        return "punibilidade extinta"
+    if tem(r"onde se lê|(?:sentença|decisão) embargada|(?:demais|os) termos d[ao] (?:sentença|julgado|decisão)|rejeitados os embargos|(?:rejeito|acolho) o recurso|\b1\.02[23]\b"):
+        return "embargos de declaração"
+    if tem(r"\bdeneg(?:o|ar|ada)\b[^.;]{0,60}\bsegurança|segurança denegada"):
+        return "improcedente"
+    if tem(r"\bconced(?:o|er|ida)\b[^.;]{0,60}\bsegurança"):
+        return "procedente em parte" if tem(r"\bconced(?:o|er)\b[^.;]{0,30}(?:em parte|parcial)|segurança[^.;]{0,30}(?:em parte|parcialmente)") else "procedente"
+    if tem(r"\bacolher (?:em parte|parcialmente)"):
+        return "procedente em parte"
+    if re.search("(?i)^embargos", classe) and (m := tem(r"\b(rejeito|acolho) (?:liminarmente )?os (?:presentes )?embargos")):
+        return "improcedente" if m[1].lower() == "rejeito" else "procedente"
+    if re.search(r"(?i)^(?:cumprimento|execu[çc][ãa]o|liquida)", classe):
+        return "execução encerrada" if tem(r"\b(?:julgo|declaro) extint|\bextingo\b") else "não identificado"
+    if tem(r"\bacolher o pedido|(?:declaro|reconheço|constituo|constituiu|fica|converto)\b[^;]{0,200}título executivo|consolid\w+[^.;]{0,120}\b(?:propriedade|posse)\b"
+           r"|\bconden(?:o|ar)\b(?:(?!custas|despesas|honorários|multa|parte autora|autor\b|autora\b)[^.;]){0,90}(?:pagamento|pagar)\b(?:(?!custas|despesas|honorários|multa)[^.;]){0,40}R\$"):
+        return "procedente"
+    if tem(r"julgo por sentença[^;]{0,200}partilha"):
+        return "homologação"
+    return "não identificado"
+
+
+def resultado(f, criminal=False, classe=""):
     """Resultado da sentença, lido no trecho final."""
     def tem(r):
         return re.search("(?i)" + r, f)
@@ -90,7 +118,16 @@ def resultado(f, criminal=False):
         return "acordo"
     executa = r"\b92[45]\b|\b526, ?§ ?3|prescrição intercorrente|extint[ao] (?:a |o )?(?:presente )?(?:execução|cumprimento)|satisfação da obrigação|\bquitação" \
               r"|satisfeita a obrigação|(?:pelo|por|do) (?:integral )?(?:pagamento|cumprimento)(?: integral)?(?: da obrigação|\.|,)"
-    if (p := _pedido(f)) and not (tem(r"\b92[45]\b") and p == "improcedente" and not tem("improcedente")):
+    p = _pedido(f)
+    if p and not tem("procedente"):  # "rejeito o pedido" de outra coisa, num processo extinto ou em embargos de declaração
+        if tem(r"\b485\b|sem (?:resolução|julgamento|análise) d[eo] mérito") and not tem(r"487, (?:inciso |inc\. )?I\b"):
+            return "extinto sem julgar"
+        if tem(r"\b(?:omissão|contradição|obscuridade)\b|dispositivo da sentença|sentença embarg|reabr\w+ o prazo recursal|1\.02[23]") \
+                or not re.search("(?i)^embargos|monit[óo]ria", classe) and tem(r"\b(?:rejeito|acolho) (?:em parte |parcialmente )?os (?:presentes )?embargos"):
+            return "embargos de declaração"
+        if p == "improcedente" and tem(r"\b92[45]\b"):
+            p = ""
+    if p:
         return p
     if tem(executa):
         return "execução encerrada"
@@ -100,10 +137,25 @@ def resultado(f, criminal=False):
         return "extinto sem julgar"
     if tem("homolog"):
         return "homologação"
-    return "não identificado"
+    return _resto(f, classe)
 
 
-CRIME = re.compile(r"(?i)criminal|penal|j[úu]ri|antit[óo]xicos|viol[êe]ncia dom[ée]stica")
+# Pela classe, não pela vara: há juizado cível e criminal ao mesmo tempo
+CRIME = re.compile(r"(?i)criminal|\bpenal|\bj[úu]ri\b|antit[óo]xicos|\bcrimes?\b|circunstanciado|inqu[ée]rito policial|acusado|apreendid[ao]s|reabilita|liberdade provis")
+
+
+def ler(texto, classe):
+    """O resultado da sentença inteira. Se o juiz só confirma a decisão do juiz leigo, vale a decisão do juiz leigo, que vem antes."""
+    f, criminal = final(texto), bool(CRIME.search(classe))
+    r = resultado(f, criminal, classe)
+    if r in ("homologação", "não identificado") and re.search(r"(?i)ju[ií]z[ao]?\s+leig|40 da Lei n?[.º° ]*9\.099", f):
+        antes = texto[:texto.lower().rfind("homolog")]
+        m = [m.start() for m in _INICIO_FINAL.finditer(antes)]
+        f = antes[m[-1]:m[-1] + 2600] if m and re.search(r"(?i)procedente|procedência", antes[m[-1]:]) else final(antes)
+        f = re.sub(r"(?i)(?<!parcial )\b(im)?procedência\b", lambda x: (x[1] or "") + "procedente", f)  # "proponho a improcedência"
+        r = resultado(f, criminal, classe) if len(antes) > 300 else "não identificado"
+        return "não identificado" if r == "homologação" else r
+    return r
 
 
 def ler_bloco(bloco):
@@ -123,10 +175,9 @@ def converter(bloco, assunto, com_texto=False):
     b = ler_bloco(bloco)
     if not (b["id"] and b["vara"] and b["dia"] and b["texto"]):
         return None
-    f = final(b["texto"])
     impressao = hashlib.sha256((b["processo"] + b["texto"]).encode()).hexdigest()[:16]
     return (b["id"], b["vara"], assunto, b["classe"], "-".join(reversed(b["dia"][:10].split("/"))),
-            resultado(f, bool(CRIME.search(b["classe"] + " " + b["vara"]))), impressao, zlib.compress(b["texto"].encode(), 9) if com_texto else None)
+            ler(b["texto"], b["classe"]), impressao, zlib.compress(b["texto"].encode(), 9) if com_texto else None)
 
 
 def abrir(arquivo):
