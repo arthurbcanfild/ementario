@@ -10285,10 +10285,10 @@
  },
  {
   "slug": "dano-estetico",
-  "titulo": "Dano estético e cumulação com dano moral",
+  "titulo": "Dano estético: cicatriz, marca ou deformidade",
   "area": "Civil",
   "pergunta": "Quando cabe indenização por dano estético além do dano moral?",
-  "apelidos": "cicatriz, deformidade, sequela estética, Súmula 387, aleijão, marca permanente",
+  "apelidos": "cumulação com dano moral, cicatriz, deformidade, sequela estética, Súmula 387, aleijão, marca permanente, amputação, queimadura, erro médico, cirurgia plástica",
   "pesquisa": "\"dano estético\"",
   "tambem": [
    "\"danos estéticos\" indenização",
@@ -10333,17 +10333,18 @@
    }
   ],
   "sumulas": [
-   387
+   387,
+   402
   ],
   "temas": [],
   "vigiar": "dano estetico|danos esteticos"
  },
  {
   "slug": "lucros-cessantes",
-  "titulo": "Lucros cessantes: prova do prejuízo",
+  "titulo": "Lucros cessantes: o que você deixou de ganhar",
   "area": "Civil",
   "pergunta": "O que é preciso provar para receber indenização por lucros cessantes?",
-  "apelidos": "o que deixou de ganhar, dano material, faturamento, lucro hipotético, prova efetiva",
+  "apelidos": "o que deixou de ganhar, prova do prejuízo, dano material, faturamento, lucro hipotético, prova efetiva, caminhão parado, carro parado, aluguel perdido, renda perdida",
   "pesquisa": "\"lucros cessantes\"",
   "tambem": [
    "\"lucros cessantes\" comprovação prova",
@@ -10389,7 +10390,9 @@
   ],
   "sumulas": [],
   "temas": [
-   834
+   834,
+   970,
+   996
   ],
   "vigiar": "lucros cessantes"
  },
@@ -10751,19 +10754,19 @@
  },
  {
   "slug": "perda-de-uma-chance",
-  "titulo": "Responsabilidade civil pela perda de uma chance",
+  "titulo": "Perda de uma chance: quando dá direito a indenização",
   "area": "Civil",
   "pergunta": "Quando cabe indenização pela perda de uma chance séria e real?",
-  "apelidos": "chance séria e real, erro de advogado, perda de prazo, erro médico chance de cura, probabilidade",
+  "apelidos": "responsabilidade civil pela perda de uma chance, chance séria e real, erro de advogado, perda de prazo, advogado perdeu prazo, erro médico chance de cura, diagnóstico tardio, concurso, oportunidade perdida, probabilidade",
   "pesquisa": "\"perda de uma chance\"",
   "tambem": [
    "\"perda de uma chance\" advogado prazo",
    "\"perda de uma chance\" médico",
    "\"perda de uma chance\" \"séria e real\""
   ],
-  "noTitulo": "perda de uma chance|perda da chance",
+  "noTitulo": "perda d[ae] (?:uma |sua )?chance",
   "noTexto": "perda d[ea] uma? chance",
-  "foraDoTitulo": "trabalhist|direito do trabalho|(?<!clausula )\\bpenal\\b|crime|tributari",
+  "foraDoTitulo": "direito do trabalho|(?<!clausula )\\bpenal\\b|(?<!queixa[- ])\\bcrime|^apelac(?:ao|oes) crimina|^(?:agravo regimental no )?habeas corpus|chance probatoria|tributari",
   "lados": {
    "favor": "Reconheceram a perda de uma chance",
    "contra": "Afastaram a perda de uma chance"
