@@ -10,7 +10,8 @@ export function htmlInicio(temas, ts) {
     ["juros.html", "Juros do contrato e a média"],
     ["dano-moral.html", "Dano moral no TJSC"],
     ["prazos.html", "Prazos processuais"],
-    ["execucao-penal.html", "Execução penal e prescrição"]
+    ["execucao-penal.html", "Execução penal e prescrição"],
+    ["varas.html", "Como decide cada vara"]
   ];
   const areas = ["Civil", "Criminal", "Trabalhista", "Consumidor"];
   const pastas = areas.map((area) => {
