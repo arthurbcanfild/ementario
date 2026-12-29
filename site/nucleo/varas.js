@@ -29,17 +29,10 @@ export function porcentos([todo, parte, nada]) { // o aceito (todo + parte) arre
   const n = todo + parte + nada; if (!n) return [0, 0, 0];
   const sim = Math.round((100 * (todo + parte)) / n), tudo = Math.min(sim, Math.round((100 * todo) / n)); return [tudo, sim - tudo, 100 - sim];
 }
-// Argumentos de um assunto, do mais citado para o menos. lista = [o que o juiz faz ("fala em ...") ou a lei, 1 se é crime, [[nº da vara, aceito, em parte, negado], ...], o que a lei diz (se houver)]. Com varas, conta só nelas
-export function argumentos(lista, crime, varas = null) {
-  return lista.filter((x) => !!x[1] === crime).map(([nome, , vs, diz = ""]) => {
-    const partes = [1, 2, 3].map((i) => vs.reduce((s, v) => s + (!varas || varas.has(v[0]) ? v[i] : 0), 0)), n = partes[0] + partes[1] + partes[2];
-    return { nome, diz, partes, n, aceito: n ? (partes[0] + partes[1]) / n : 0 };
-  }).filter((x) => x.n >= MINIMO).sort((a, b) => b.n - a.n);
-}
-// Os que mudam o resultado: a 5 pontos ou mais da média, e mais longe do que o acaso explicaria com essa quantidade de sentenças
-export function separar(itens, media) {
-  const longe = (x) => Math.abs(x.aceito - media) >= Math.max(0.05, 1.64 * Math.sqrt((media * (1 - media)) / x.n));
-  return { mais: itens.filter((x) => x.aceito > media && longe(x)).sort((a, b) => b.aceito - a.aceito || b.n - a.n), menos: itens.filter((x) => x.aceito < media && longe(x)).sort((a, b) => a.aceito - b.aceito || b.n - a.n), todos: itens };
+// Argumentos do lugar e do assunto escolhidos, do mais acolhido para o menos. d = { nomes: [[argumento, de quem é]], conta: [[nº do argumento, do assunto, da vara, acolheu, rejeitou]] }
+export function argumentos(d, b, { comarca = null, vara = null, assunto = null } = {}, minimo = MINIMO) {
+  const soma = new Map(); for (const [i, a, v, sim, nao] of d.conta) { if ((assunto != null && a !== assunto) || (vara != null ? v !== vara : comarca != null && b.varas[v].comarca !== comarca)) continue; const x = soma.get(i) ?? soma.set(i, { sim: 0, n: 0, varas: new Set() }).get(i); x.sim += sim; x.n += sim + nao; x.varas.add(v); }
+  return [...soma].filter(([, x]) => x.n >= minimo && (comarca != null || vara != null || x.varas.size > 2)).map(([id, x]) => ({ id, nome: d.nomes[id][0], lado: d.nomes[id][1], sim: x.sim, n: x.n, pct: Math.round((100 * x.sim) / x.n) })).sort((x, y) => y.sim / y.n - x.sim / x.n || y.n - x.n); // no estado, texto repetido de uma vara só não vira linha
 }
 
 // Nome do assunto como o tribunal registra, às vezes pela metade ("Leve (Criminal)"). Aqui vai o que falta para entender. Conferido nas próprias sentenças.
@@ -67,6 +60,3 @@ export function assuntosCom(b, linhas) {
   for (const l of linhas) if (!l.cobranca && (CIVEL.includes(l.resultado) || CRIME.includes(l.resultado))) n.set(l.assunto, (n.get(l.assunto) ?? 0) + l.n);
   return [...n].sort((x, y) => y[1] - x[1]).map(([id, conta]) => ({ valor: id, nome: b.assuntos[id], detalhe: esclarecer(b.assuntos[id]), extra: APELIDOS.filter(([r]) => r.test(b.assuntos[id])).map((a) => a[1]).join(" "), conta, total: tudo.get(id) }));
 }
-// Leis que quase ninguém conhece pelo número
-const LEIS = { "12.965": "Marco Civil da Internet", "8.213": "Benefícios do INSS", "11.101": "Recuperação judicial e falência", "8.137": "Crimes contra a ordem tributária", "8.080": "Lei do SUS", "7.565": "Código Brasileiro de Aeronáutica", "7.357": "Lei do Cheque", "4.591": "Condomínios e incorporações", "12.016": "Mandado de segurança", "11.795": "Consórcios", "10.931": "Cédula de crédito bancário", "6.015": "Registros públicos", "15.040": "Lei do Contrato de Seguro", "10.820": "Desconto em folha", "5.474": "Lei das Duplicatas" };
-export const leiPorExtenso = (nome) => LEIS[/ da Lei ([\d.]+)/.exec(nome)?.[1]?.replace(/\.$/, "")] ?? "";

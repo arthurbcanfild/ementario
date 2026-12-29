@@ -87,7 +87,7 @@ def main():
     with multiprocessing.Pool() as grupo:
         linhas = list(grupo.imap_unordered(reler, consulta, 500)) if a.reler else [x[:7] for x in consulta]
     indice, links = montar(linhas)
-    # nº da vara, do assunto e resultado de cada sentença contada, para indexador/argumentos.mjs. Fica ao lado da base, fora do site.
+    # nº da vara, do assunto e resultado de cada sentença contada, para indexador/acolhidos.mjs. Fica ao lado da base, fora do site.
     ligacao = [[i, v, na, indice["resultados"][r]] for v, ls in links.items() for i, na, cobranca, _, r in ls if not cobranca]
     with open(a.base + ".ligacao.json", "w", encoding="utf-8") as f:
         json.dump(ligacao, f)
