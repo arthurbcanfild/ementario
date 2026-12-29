@@ -25,6 +25,7 @@ import regras
 import regras_tj
 import tjba
 import tjms_repojus
+import tjmt_repojus
 import tjrr
 import tjto
 import tjpr
@@ -606,6 +607,20 @@ Campo Grande, 5 de março de 2024
             self.assertNotRegex(regras.esconder_em_segredo(t), "(?i)zuleide|fictoni|prado")
         # cidade com nome de gente: fica depois de "Município de", sai quando é a parte
         self.assertEqual(tjms_repojus.apagar("Município de Coronel Fictício Teste e Coronel Fictício Teste", ["Coronel Fictício de Teste"]), "Município de Coronel Fictício Teste e [nome omitido]")
+
+    def test_tjmt_da_repojus(self):
+        def converter(ementa, partes="JOSE BRASIL DE SOUSA - CPF: 000.000.000-00 (APELANTE), BANCO EXEMPLO S.A. (APELADO)", decisao="POR UNANIMIDADE, PROVEU PARCIALMENTE O RECURSO"):
+            texto = f"Classe:\n\nAPELAÇÃO CÍVEL (198)\nAssunto:\n\n[Contratos]\nParte(s):\n\n[{partes}]\n\nA C Ó R D Ã O\nVistos, a Câmara proferiu a seguinte decisão: {decisao}\n\nE\n\nM\n\nE\n\nN\n\nT\n\nA\n\n{ementa}\n\nR E L A T Ó R I O\nTexto do relatório."
+            return tjmt_repojus.converter(("1000000-00.2024.8.11.0000", "acordao", "ANTONIA SIQUEIRA GONCALVES", "Terceira Câmara de Direito Privado", "2024-05-08", None, texto, "https://jurisprudencia.tjmt.jus.br/consulta?documento=1"))[0]
+        base_ = "APELAÇÃO CÍVEL – CONTRATO BANCÁRIO – JUROS ABUSIVOS – RECURSO DE JOSÉ BRASIL DE SOUSA PROVIDO EM PARTE. Vara Cível da Comarca de Vera, Estado de Mato Grosso."
+        r = converter(base_)
+        self.assertEqual((r["uid"], r["resultado"], r["classe"]), ("TJMT-1", "em_parte", "Apelação Cível"))
+        self.assertNotRegex(r["ementa"], "(?i)brasil|sousa|relat[óo]rio|^E M")
+        self.assertIn("Comarca de Vera, Estado de Mato Grosso", r["ementa"])
+        cauda = " É o entendimento consolidado desta Câmara sobre a matéria, sem divergência." * 2
+        r = converter(base_ + cauda + " TERCEIRA CÂMARA DE DIREITO PRIVADO AGRAVO DE INSTRUMENTO No 1000000-00.2024.8.11.0000 AGRAVANTE: FULANO DE TAL")
+        self.assertTrue(r["ementa"].endswith("divergência."))
+        self.assertIsNone(converter("Vide Súmula do Julgamento proferida pela Turma."))
 
     def test_tjba(self):
         cabeca = "PODER JUDICIÁRIO TRIBUNAL DE JUSTIÇA DO ESTADO DA BAHIA Segunda Câmara Cível Processo: APELAÇÃO CÍVEL n. 8000001-02.2025.8.05.0001 Órgão Julgador: Segunda Câmara Cível APELANTE: %s Advogado(s): JOANA ADVOGADA FICTA APELADO: BANCO FICTO S/A e outros Advogado(s):JOSE OUTRO FICTO ACORDÃO "
