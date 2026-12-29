@@ -27,6 +27,8 @@ from tjsc import Parar
 
 trf4.FONTES["TJSC1"] = ("https://eprocwebcon.tjsc.jus.br/consulta1g/", None, "6", "11")
 ASSUNTO = "ckbFiltroassunto_principal[]"
+# O assunto já vai no pedido. Dividir por ele outra vez somaria outros assuntos (o site junta os marcados): sem ele, o que passa de 100 vem por páginas
+DIVISOES = tuple(d for d in trf4.DIVISOES if d != ASSUNTO)
 
 _INICIO_FINAL = re.compile(
     r"(?i)(?:ante|diante|em face|face|à vista|em vista) (?:a?o|do)s? (?:quanto |todo |acima )?(?:exposto|expendido|fundamentos?)"
@@ -153,12 +155,16 @@ def main():
     a.add_argument("--texto", action="store_true")
     a = a.parse_args()
     trf4.configurar("TJSC1")
+    trf4.DIVISOES = DIVISOES
     con, limite, local = abrir(a.base), time.time() + a.horas * 3600, threading.local()
 
     def ler(ini, fim, assunto):
         if not hasattr(local, "acesso"):
             local.acesso = trf4.novo_acesso()
         total, itens = trf4.ler_tudo(local.acesso, ini, fim, ((ASSUNTO, assunto),))
+        if len(itens) > total:  # veio o que não foi pedido: não dá para saber o assunto de cada uma
+            print(f"{ini} {assunto}: vieram {len(itens)} de {total}; não entra", flush=True)
+            return total, []
         return total, [converter(b, assunto, a.texto) for b in itens.values()]
 
     acesso = trf4.novo_acesso()

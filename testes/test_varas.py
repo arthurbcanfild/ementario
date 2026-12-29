@@ -5,6 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "coleta"))
+import trf4  # noqa: E402
 import varas  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("montar_varas", os.path.join(os.path.dirname(__file__), "..", "indexador", "varas.py"))
@@ -53,6 +54,24 @@ class Resultado(unittest.TestCase):
             ("Ante o exposto, determino o arquivamento do termo circunstanciado.", "arquivado"),
             ("Ante o exposto, PRONUNCIO o acusado.", "pronunciou"),
         ], True)
+
+
+class Leitura(unittest.TestCase):
+    def test_nao_divide_pelo_assunto_que_ja_foi_pedido(self):
+        """Mais de 100 na mesma vara, juiz e classe: passa as páginas, sem marcar outros assuntos."""
+        pedidos, antes = [], (trf4.ler, trf4.pedir, trf4._blocos, trf4.opcoes, trf4.DIVISOES, trf4.PAUSA)
+        blocos = {str(i): "b" for i in range(150)}
+        try:
+            trf4.DIVISOES, trf4.PAUSA = varas.DIVISOES, 0
+            trf4.opcoes = lambda t, campo: [("um", 150)] if campo != varas.ASSUNTO else [("A", 150), ("B", 900)]
+            trf4.ler = lambda ac, i, f, filtros=(): (pedidos.append(filtros), (150, dict(list(blocos.items())[:100]), ""))[1]
+            trf4.pedir = lambda ac, i, f, filtros=(), pagina=1: (pedidos.append(filtros), pagina)[1]
+            trf4._blocos = lambda p: dict(list(blocos.items())[(p - 1) * 100:p * 100])
+            total, itens = trf4.ler_tudo(None, None, None, ((varas.ASSUNTO, "A"),))
+        finally:
+            trf4.ler, trf4.pedir, trf4._blocos, trf4.opcoes, trf4.DIVISOES, trf4.PAUSA = antes
+        self.assertEqual((total, len(itens)), (150, 150))
+        self.assertNotIn((varas.ASSUNTO, "B"), [f for p in pedidos for f in p])
 
 
 class Montagem(unittest.TestCase):
