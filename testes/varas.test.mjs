@@ -46,3 +46,8 @@ test("os três campos são de digitar, com nome e lista ligada a cada um", () =>
 test("cada barra tem uma cor só, a porcentagem e a conta por escrito", () => {
   const j = fs.readFileSync("site/varas.js", "utf8"); assert.match(j, /sim: "Pedido aceito", nao: "Pedido negado"/); assert.match(j, /Acolhido em <strong>/); assert.match(j, /Acolher é o juiz concordar com o argumento/); assert.match(j, /Ficam de fora as sentenças em que não deu para ler/); assert.doesNotMatch(j, /marca-estado|legenda-vara/);
 });
+test("os dados publicados têm só número, assunto, data e resultado, e as contas fecham com o índice", () => {
+  const d = JSON.parse(fs.readFileSync("site/varas/indice.json", "utf8")), a = JSON.parse(fs.readFileSync("site/varas/argumentos.json", "utf8")); let total = 0;
+  for (let v = 0; v < d.varas.length; v++) for (const l of JSON.parse(fs.readFileSync(`site/varas/${v}.json`, "utf8"))) { total++; if (l.length !== 5 || !/^\d+$/.test(l[0]) || !d.assuntos[l[1]] || !/^\d{4}-\d\d-\d\d$/.test(l[3]) || !d.resultados[l[4]] || l[3] < d.de || l[3] > d.ate) assert.fail(`linha estranha na vara ${v}`); }
+  assert.equal(total, d.conta.reduce((s, l) => s + l[4], 0)); assert.deepEqual(a.nomes, ARGUMENTOS.map((x) => [x.nome, x.lado])); assert.ok(a.conta.every((l) => l.length === 5 && l.every(Number.isInteger) && a.nomes[l[0]] && d.assuntos[l[1]] && d.varas[l[2]]));
+});
