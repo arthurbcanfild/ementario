@@ -110,3 +110,8 @@ test("petição: o Word marca em amarelo o que falta e protege os sinais do text
   const x = Buffer.from(docxPeca(montar({ valores: { local: "Mercado & Cia <Centro>" } }))).toString("utf8");
   assert.match(x, /w:highlight w:val="yellow"/); assert.match(x, /Mercado &amp; Cia &lt;Centro&gt;/); assert.match(x, /w:left="2268"/); assert.match(x, /\[Content_Types\]\.xml/);
 });
+
+test("petições: a página publicada já traz a lista pronta e entra no mapa do site", async () => {
+  const { comModelos, PAGINAS_PUBLICAS } = await import("../indexador/paginas.mjs"), l = JSON.parse(fs.readFileSync("site/peticoes/indice.json", "utf8")), h = comModelos(fs.readFileSync("site/peticoes.html", "utf8"), l);
+  assert.equal([...h.matchAll(/href="peticoes\.html\?t=[a-z-]+&amp;lado=(?:autor|reu)"/g)].length, l.length * 2); assert.doesNotMatch(h, /<div id="modelos"><p class="carregando">/); assert.ok(PAGINAS_PUBLICAS.includes("peticoes.html"));
+});

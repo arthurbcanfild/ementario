@@ -46,5 +46,13 @@
   "frase": "Atraso, cancelamento, embarque negado por excesso de passageiros e mala extraviada em voo nacional ou internacional.",
   "autor": "Passageiro",
   "reu": "Companhia aérea ou agência de viagem"
+ },
+ {
+  "slug": "cancelamento-plano-de-saude",
+  "titulo": "Plano de saúde cancelado",
+  "area": "Saúde",
+  "frase": "Plano cancelado pela operadora por atraso, por fim do contrato coletivo, durante tratamento ou depois de sair do emprego.",
+  "autor": "Beneficiário do plano",
+  "reu": "Operadora do plano"
  }
 ]

@@ -1,0 +1,892 @@
+{
+ "slug": "cancelamento-plano-de-saude",
+ "titulo": "Plano de saúde cancelado",
+ "area": "Saúde",
+ "frase": "Plano cancelado pela operadora por atraso, por fim do contrato coletivo, durante tratamento ou depois de sair do emprego.",
+ "modelo": {
+  "nome": "modelo 14.3 do TJDFT (plano de saúde cancelado)",
+  "link": "https://www.tjdft.jus.br/servicos/distribuicao-e-atendimento/modelos-de-peticao"
+ },
+ "empresa": {
+  "autor": false,
+  "reu": true
+ },
+ "juizo": "jec",
+ "avisos": [
+  "Se há risco para a saúde, procure hoje a Defensoria Pública ou um advogado. O plantão da Justiça recebe pedido urgente à noite e no fim de semana.",
+  "O Juizado aceita causas de até 40 salários mínimos e de menor complexidade. Se o caso depender de perícia médica, escolha a vara cível. Acima de 20 salários mínimos é obrigatório ter advogado.",
+  "A regra muda conforme o plano. O individual ou familiar só pode ser cancelado por fraude ou por atraso maior que 60 dias com aviso, e nunca com o titular internado (art. 13 da Lei 9.656/1998). O coletivo pode ser encerrado com aviso, com as exceções explicadas nos argumentos.",
+  "Continue pagando as mensalidades ou guarde a prova de que tentou pagar. Sem isso, a ordem para manter o plano pode cair.",
+  "Se uma administradora de benefícios cuida da cobrança, inclua essa empresa como segunda parte ré no Word. Há decisão que responsabiliza as duas.",
+  "Em plano de autogestão, feito só para empregados de uma empresa ou de um órgão, não vale o Código de Defesa do Consumidor (Súmula 608 do STJ). Apague os trechos que citam esse código.",
+  "Se você pagou consulta, exame ou remédio por causa do cancelamento, acrescente o pedido de reembolso e junte os recibos."
+ ],
+ "autor": {
+  "quem": "Beneficiário do plano",
+  "outro": "Operadora do plano",
+  "acao": "AÇÃO DE RESTABELECIMENTO DE PLANO DE SAÚDE COM PEDIDO DE TUTELA DE URGÊNCIA",
+  "campos": [
+   {
+    "id": "plano",
+    "nome": "Nome do plano e número do contrato ou da carteirinha",
+    "tipo": "texto",
+    "ex": "Vida Mais Familiar, contrato nº 12345, carteirinha nº 678"
+   },
+   {
+    "id": "tipo",
+    "nome": "Tipo do plano",
+    "tipo": "texto",
+    "ex": "familiar",
+    "ajuda": "Escreva individual, familiar, coletivo empresarial ou coletivo por adesão. Está no contrato ou na carteirinha."
+   },
+   {
+    "id": "inicio",
+    "nome": "Desde quando tem o plano",
+    "tipo": "texto",
+    "ex": "março de 2019"
+   },
+   {
+    "id": "mensalidade",
+    "nome": "Valor da mensalidade",
+    "tipo": "valor"
+   },
+   {
+    "id": "valor_ano",
+    "nome": "Soma de 12 mensalidades",
+    "tipo": "valor",
+    "ajuda": "Serve para calcular o valor da causa.",
+    "soma": true
+   },
+   {
+    "id": "data_corte",
+    "nome": "Dia em que o plano foi cancelado",
+    "tipo": "data"
+   },
+   {
+    "id": "descoberta",
+    "nome": "Como ficou sabendo do cancelamento",
+    "tipo": "longo",
+    "ex": "a clínica recusou a carteirinha no dia da consulta",
+    "ajuda": "A frase começa com “tomou conhecimento quando…”."
+   },
+   {
+    "id": "motivo",
+    "nome": "O que a operadora disse sobre o motivo",
+    "tipo": "longo",
+    "ex": "alegou falta de pagamento da mensalidade de janeiro de 2026",
+    "ajuda": "Se ninguém explicou, escreva “não apresentou explicação”."
+   },
+   {
+    "id": "resposta",
+    "nome": "O que respondeu ao pedido para reativar",
+    "tipo": "longo",
+    "ex": "negou o pedido, conforme o protocolo nº 2026001234"
+   },
+   {
+    "id": "aviso",
+    "nome": "O que você recebeu antes do cancelamento",
+    "tipo": "longo",
+    "ex": "não recebeu carta, e-mail nem telefonema sobre a dívida ou o risco de cancelamento",
+    "ajuda": "Se recebeu algo, diga o que era e em que dia chegou."
+   },
+   {
+    "id": "pagamentos",
+    "nome": "Situação dos pagamentos",
+    "tipo": "longo",
+    "ex": "a mensalidade de janeiro venceu no dia 10 e foi paga no dia 28, com 18 dias de atraso",
+    "ajuda": "Diga o vencimento, o dia em que pagou e se a operadora aceitou pagamentos depois do atraso."
+   },
+   {
+    "id": "pessoas",
+    "nome": "Quantas pessoas estão no contrato",
+    "tipo": "texto",
+    "ex": "quatro pessoas da mesma família"
+   },
+   {
+    "id": "tratamento",
+    "nome": "Tratamento que está em curso",
+    "tipo": "longo",
+    "ex": "sessões de quimioterapia iniciadas em janeiro de 2026, conforme o relatório médico anexo"
+   },
+   {
+    "id": "vinculo",
+    "nome": "Sua ligação com o plano da empresa ou do titular",
+    "tipo": "longo",
+    "ex": "contribuiu para o plano da empresa durante oito anos e perdeu o emprego sem justa causa em 02/02/2026",
+    "ajuda": "Em caso de morte do titular: “era dependente no plano desde 2015, e o titular faleceu em 02/02/2026”."
+   },
+   {
+    "id": "abalo",
+    "nome": "Consequências do cancelamento para você",
+    "tipo": "longo",
+    "ex": "teve uma sessão de quimioterapia desmarcada e precisou de atendimento em pronto-socorro público"
+   },
+   {
+    "id": "valor_moral",
+    "nome": "Dano moral pedido",
+    "tipo": "valor",
+    "soma": true
+   },
+   {
+    "id": "risco",
+    "nome": "Por que não dá para esperar",
+    "tipo": "longo",
+    "ex": "tem consulta com cardiologista marcada para 10/04/2026 e usa medicação contínua"
+   }
+  ],
+  "fatos": [
+   "A parte autora é beneficiária do plano de saúde {plano}, na modalidade {tipo}, desde {inicio}. A mensalidade é de {mensalidade}, o que corresponde a {valor_ano} em doze meses.",
+   "No dia {data_corte}, a parte ré cancelou o plano. A parte autora tomou conhecimento do cancelamento quando {descoberta}.",
+   "Sobre o motivo, a parte ré {motivo}. Procurada para reativar o plano sem processo, {resposta}. Diante disso, foi necessária a presente ação."
+  ],
+  "argumentos": [
+   {
+    "id": "aviso",
+    "titulo": "Sem aviso comprovado, o cancelamento não vale",
+    "topico": "Da falta de notificação prévia",
+    "marcado": true,
+    "quando": "Vale para quase todo caso. Use se você não recebeu aviso claro sobre a dívida ou sobre o fim do contrato.",
+    "fontes": [
+     "PLANO 13 pu II",
+     "CC 473",
+     "CDC 6 VIII"
+    ],
+    "texto": [
+     "Nos termos do art. 13, parágrafo único, II, da Lei 9.656/1998, a suspensão ou a rescisão unilateral do contrato por falta de pagamento só é admitida quando o atraso supera sessenta dias, consecutivos ou não, nos últimos doze meses, e o consumidor é comprovadamente notificado até o quinquagésimo dia de inadimplência.",
+     "Nas demais hipóteses, a extinção por vontade da operadora também depende de aviso, pois o art. 473 do Código Civil condiciona a resilição unilateral à denúncia notificada à outra parte. A operadora expede a comunicação e guarda os registros de entrega, o que justifica a inversão do ônus da prova prevista no art. 6º, VIII, do Código de Defesa do Consumidor."
+    ],
+    "aceitou": [
+     "STJ-1507506",
+     "TJSC-321775078717756752160523740023",
+     "STJ-930449",
+     "STJ-925473",
+     "TJSC-321789662617002932429733095265",
+     "STJ-000915223",
+     "STJ-952841",
+     "TJSC-321796338372481378077430169762",
+     "TJSC-321776443889334599434938022507",
+     "TJSC-321772740443152025895358322355",
+     "STJ-949082",
+     "TJSC-321790958175395842595581476395",
+     "TJSC-321796920897327262320961529292",
+     "STJ-928744"
+    ],
+    "recusou": [
+     "STJ-925426",
+     "TJSC-321742581571492249183792106040",
+     "TJSC-321670583170736774053383552482",
+     "STJ-000920147",
+     "STJ-000917687"
+    ],
+    "cite": [
+     "STJ-925473",
+     "TJSC-321796338372481378077430169762",
+     "TJSC-321789662617002932429733095265"
+    ],
+    "trechos": {
+     "STJ-925473": "5. A falta de notificação prévia inviabiliza a resolução válida do contrato, conforme exigido pelo artigo 13, § único, inciso II, da Lei nº 9.656/98, e o cancelamento abrupto do plano de saúde pode causar dano moral.",
+     "TJSC-321796338372481378077430169762": "3. A notificação postal com aviso de recebimento dispensa a assinatura pessoal do consumidor, mas exige prova da entrega no endereço de destino. A devolução da correspondência sem entrega não satisfaz esse requisito",
+     "TJSC-321789662617002932429733095265": "1. A rescisão unilateral do plano de saúde por inadimplemento exige atraso superior a 60 dias e comprovação de notificação prévia do consumidor até o quinquagésimo dia de mora. 2. Ausente prova de comunicação clara acerca do débito e do risco de cancelamento, é irregular a rescisão unilateral do contrato."
+    },
+    "caso": [
+     "No caso concreto, a parte autora {aviso}. Não foi apresentada comunicação que informasse, de forma clara, o valor da dívida, o prazo para pagamento e o risco de cancelamento. Logo, o cancelamento realizado em {data_corte} é inválido."
+    ],
+    "contra": "A operadora ganha quando prova que a carta chegou ao endereço do contrato, mesmo assinada por outra pessoa, ou que houve troca de e-mails sobre a dívida. Confira se o seu endereço estava atualizado e guarde tudo o que recebeu.",
+    "rebate": [
+     "Embora haja decisões que dispensam a assinatura do próprio consumidor no aviso de recebimento, verifica-se que elas pressupõem prova da entrega no endereço do contrato, documento que compete à parte ré apresentar."
+    ]
+   },
+   {
+    "id": "atraso",
+    "titulo": "A dívida não autorizava o cancelamento",
+    "topico": "Da ausência de inadimplência que autorize a rescisão",
+    "marcado": false,
+    "quando": "Use se o atraso foi de até 60 dias, se a mensalidade já estava paga ou se a operadora continuou recebendo pagamentos depois do atraso.",
+    "fontes": [
+     "PLANO 13 pu II",
+     "CC 422"
+    ],
+    "texto": [
+     "O atraso no pagamento só autoriza a rescisão quando supera sessenta dias nos últimos doze meses, conforme o art. 13, parágrafo único, II, da Lei 9.656/1998. A mensalidade isolada, quitada antes desse limite, não permite a extinção do contrato.",
+     "O art. 422 do Código Civil obriga os contratantes a guardar a boa-fé na execução do contrato. A operadora que recebe mensalidades depois do atraso gera a legítima expectativa de continuidade do vínculo, incompatível com o cancelamento posterior."
+    ],
+    "aceitou": [
+     "STJ-930449",
+     "TJSC-321772740443152025895358322355",
+     "TJSC-321776443889334599434938022507",
+     "TJSC-321789059967369891356553801417",
+     "TJSC-321797613039776868019960204468",
+     "STJ-925473",
+     "STJ-000920147",
+     "TJSC-321796338372481378077430169762",
+     "TJSC-321789662617002932429733095265",
+     "STJ-1507506"
+    ],
+    "recusou": [
+     "TJSC-321742581571492249183792106040",
+     "TJSC-321670583170736774053383552482"
+    ],
+    "cite": [
+     "STJ-930449",
+     "STJ-000920147",
+     "TJSC-321776443889334599434938022507"
+    ],
+    "trechos": {
+     "STJ-930449": "4. O cancelamento unilateral de contrato de plano de saúde por inadimplência exige a observância do prazo de 60 dias e a notificação prévia ao consumidor, conforme disposto no art. 13, parágrafo único, II, da Lei n. 9.656/1998. 5. A jurisprudência do Superior Tribunal de Justiça não diferencia contratos individuais e coletivos para aplicação das regras de cancelamento por inadimplência, devendo prevalecer os princípios da legislação consumerista que protegem o consumidor contra práticas abusivas.",
+     "STJ-000920147": "No entanto, o recebimento de mensalidades após a inadimplência e dentro do prazo legal para purgação da mora configura conduta contraditória da operadora, por violar o princípio da boa-fé objetiva e gerar legítima expectativa de continuidade contratual no consumidor",
+     "TJSC-321776443889334599434938022507": "6. O INADIMPLEMENTO NÃO SE CARACTERIZOU COMO VOLUNTÁRIO OU REITERADO, POIS A MENSALIDADE DEIXOU DE SER DEBITADA POR FALHA OPERACIONAL, TENDO SIDO QUITADA EM PRAZO INFERIOR A SESSENTA DIAS. 7. A RESCISÃO CONTRATUAL EXIGE, CUMULATIVAMENTE, ATRASO SUPERIOR A SESSENTA DIAS NOS ÚLTIMOS DOZE MESES E NOTIFICAÇÃO PRÉVIA VÁLIDA ATÉ O QUINQUAGÉSIMO DIA, REQUISITOS NÃO DEMONSTRADOS NOS AUTOS."
+    },
+    "caso": [
+     "No caso concreto, {pagamentos}. Nessas condições, não estavam presentes os requisitos legais para a rescisão. Logo, o contrato deve ser mantido."
+    ],
+    "contra": "Se o atraso somado passou de 60 dias nos últimos 12 meses e o aviso foi entregue, o cancelamento costuma valer. Some os dias de cada mensalidade. Em uma decisão, o TJSC não contou os dias das mensalidades que já estavam pagas."
+   },
+   {
+    "id": "pequeno",
+    "titulo": "Plano da empresa com menos de 30 pessoas só termina com motivo justo",
+    "topico": "Da necessidade de motivação idônea",
+    "marcado": false,
+    "quando": "Use se o plano é empresarial e o contrato tem menos de 30 pessoas. É comum em plano de MEI ou de pequena empresa da família.",
+    "fontes": [
+     "STJ T1047",
+     "CC 422"
+    ],
+    "transcreva": [
+     "STJ T1047"
+    ],
+    "texto": [
+     "O contrato coletivo empresarial com poucos beneficiários tem reduzido poder de negociação diante da operadora. Por isso, a extinção sem justificativa é incompatível com a boa-fé exigida pelo art. 422 do Código Civil.",
+     "A matéria foi decidida pelo Superior Tribunal de Justiça em recurso repetitivo, no Tema 1.047:"
+    ],
+    "aceitou": [
+     "STJ-951075",
+     "STJ-1452574",
+     "STJ-1501915",
+     "STJ-1470997",
+     "STJ-000920062",
+     "STJ-000920059",
+     "TJSC-321783603813739176184419456629",
+     "TJSC-321709916395630722627735587658",
+     "TJSC-321694022126635814702370100635",
+     "TJSC-321718366550793119163851577021",
+     "STJ-000907580"
+    ],
+    "recusou": [
+     "TJSC-321680716842376321577207934826",
+     "TJSC-321792068903527236214122928938"
+    ],
+    "cite": [
+     "STJ-1452574",
+     "TJSC-321783603813739176184419456629"
+    ],
+    "trechos": {
+     "STJ-1452574": "1. A rescisão unilateral de plano de saúde coletivo empresarial com menos de 30 beneficiários exige motivação idônea, sob pena de abusividade, em observância à boa-fé objetiva e à função social do contrato.",
+     "TJSC-321783603813739176184419456629": "2. A motivação idônea exige razão concreta, legítima e verificável para a extinção do vínculo, não bastando a referência à cláusula contratual permissiva ou à invocação genérica do direito potestativo de resilição."
+    },
+    "caso": [
+     "No caso concreto, o contrato reúne {pessoas}, número inferior a trinta. A parte ré não indicou razão concreta e verificável para encerrar o vínculo. Logo, a rescisão é inválida."
+    ],
+    "contra": "Prove quantas pessoas há no contrato. Em um dos casos perdidos, o processo não informava esse número. No outro, o motivo dado pela operadora foi aceito. A lei não proíbe o fim desse contrato, só exige motivo.",
+    "rebate": [
+     "Embora a operadora possa invocar cláusula contratual que autorize a extinção, verifica-se que, nos contratos com menos de trinta beneficiários, essa previsão não dispensa a motivação idônea."
+    ]
+   },
+   {
+    "id": "tratamento",
+    "titulo": "Quem está em tratamento essencial fica coberto até a alta",
+    "topico": "Da continuidade do tratamento até a alta médica",
+    "marcado": false,
+    "quando": "Use se alguém do contrato estava internado ou em tratamento que não pode parar no dia do cancelamento.",
+    "fontes": [
+     "STJ T1082"
+    ],
+    "transcreva": [
+     "STJ T1082"
+    ],
+    "texto": [
+     "A extinção do contrato, ainda que regular, não autoriza a interrupção de tratamento médico essencial em curso. O direito à continuidade da cobertura foi fixado pelo Superior Tribunal de Justiça em recurso repetitivo, no Tema 1.082:"
+    ],
+    "aceitou": [
+     "TJSC-321727459217858553237241317959",
+     "STJ-928463",
+     "STJ-000920062",
+     "TJSC-321770245170439041493666735180",
+     "STJ-1460648",
+     "STJ-1470997",
+     "STJ-928744",
+     "STJ-955674",
+     "TJSC-321797613039776868019985153697",
+     "TJSC-321797526790468910671765692055",
+     "TJSC-321796920897327262320961529292",
+     "TJSC-321792068903527236214122928938",
+     "TJSC-321796308748563152826392817504",
+     "STJ-1464906",
+     "STJ-957475"
+    ],
+    "recusou": [
+     "STJ-000920063",
+     "TJSC-321776088450837656388755031784",
+     "TJSC-321790958175395842595581476395",
+     "STJ-000874916"
+    ],
+    "cite": [
+     "STJ-957475",
+     "TJSC-321796920897327262320961529292"
+    ],
+    "trechos": {
+     "STJ-957475": "2. O Superior Tribunal de Justiça, ao julgar o Tema Repetitivo 1082, fixou a tese de que a operadora, mesmo após o exercício regular do direito de rescisão unilateral de plano coletivo e mesmo que não comercialize planos de saúde individuais, deverá assegurar a continuidade dos cuidados assistenciais prescritos a beneficiário que se encontre internado ou em pleno tratamento de doença grave, até a efetiva alta médica, desde que garantido o pagamento integral das mensalidades pelo usuário.",
+     "TJSC-321796920897327262320961529292": "2. Mesmo após o exercício regular do direito à rescisão unilateral de plano coletivo, deve ser assegurada a continuidade dos cuidados assistenciais ao beneficiário em pleno tratamento médico destinado à preservação de sua sobrevivência ou incolumidade física, observados os requisitos firmados no Tema 1.082 do STJ."
+    },
+    "caso": [
+     "No caso concreto, há tratamento em curso, que consiste em {tratamento}. A parte autora assume o pagamento integral das mensalidades. Logo, a parte ré deve manter a cobertura até a efetiva alta."
+    ],
+    "contra": "Junte relatório médico que explique o risco de parar o tratamento e continue pagando. O pedido foi negado quando a doença só foi descoberta depois do cancelamento e quando não havia prova de risco à vida ou à integridade física. Em casos de autismo há decisões contrárias, mas as duas turmas do STJ que julgam o assunto têm mantido a cobertura.",
+    "rebate": [
+     "Embora haja decisões que afastam essa proteção quando o tratamento é contínuo e não tem previsão de alta, verifica-se que o Superior Tribunal de Justiça a reconheceu também nessa hipótese, no julgado citado acima."
+    ]
+   },
+   {
+    "id": "familia",
+    "titulo": "Demissão, aposentadoria ou morte do titular não tiram a pessoa do plano",
+    "topico": "Do direito de permanência no plano",
+    "marcado": false,
+    "quando": "Use se o plano vinha do emprego de quem saiu sem justa causa ou se aposentou, ou se o titular morreu e os dependentes perderam o plano.",
+    "fontes": [
+     "PLANO 30",
+     "PLANO 30 §3",
+     "PLANO 31"
+    ],
+    "texto": [
+     "O art. 30 da Lei 9.656/1998 assegura à pessoa que contribuiu para o plano da empresa, em caso de dispensa sem justa causa, o direito de permanecer como beneficiária nas mesmas condições de cobertura, desde que assuma o pagamento integral. O art. 31 estende esse direito a quem se aposenta.",
+     "Em caso de morte do titular, o art. 30, § 3º, da mesma Lei assegura a permanência dos dependentes cobertos pelo plano coletivo."
+    ],
+    "aceitou": [
+     "TJSC-321786135125123002039844937903",
+     "STJ-1438927",
+     "TJSC-321778011143493270097999944828",
+     "TJSC-321682532133676443366303711306",
+     "STJ-000921084",
+     "STJ-000913507"
+    ],
+    "recusou": [
+     "STJ-000873317",
+     "STJ-000874916",
+     "STJ-000890477",
+     "STJ-1468671",
+     "TJSC-321797533638667371742575858135"
+    ],
+    "cite": [
+     "STJ-1438927",
+     "STJ-000913507",
+     "TJSC-321786135125123002039844937903"
+    ],
+    "trechos": {
+     "STJ-1438927": "4. O acórdão recorrido está em consonância com a jurisprudência desta Corte, no sentido de assegurar a manutenção do beneficiário aposentado que contribuiu por mais de dez anos no plano de saúde coletivo, desde que assuma o pagamento integral",
+     "STJ-000913507": "3. A jurisprudência do STJ estabelece que o falecimento do titular de plano de saúde coletivo - seja empresarial ou por adesão - enseja aos dependentes já inscritos o direito de pleitear a sucessão da titularidade, nos termos dos arts. 30 e 31 da Lei nº 9.656/1998, desde que assumam integralmente o pagamento das obrigações contratuais.",
+     "TJSC-321786135125123002039844937903": "1. O ex-empregado dispensado sem justa causa tem direito à manutenção do plano de saúde empresarial nas mesmas condições de cobertura assistencial, desde que assuma o pagamento integral das mensalidades."
+    },
+    "caso": [
+     "No caso concreto, a parte autora {vinculo}. O plano era coletivo, e a parte autora assume o pagamento integral das mensalidades. Assim, impõe-se a manutenção do vínculo pelo prazo previsto em lei."
+    ],
+    "contra": "Esse direito não existe se só a empresa pagava o plano, mesmo que você pagasse coparticipação (Tema 989 do STJ), nem se a empresa encerrou o plano de todos os empregados. Na demissão, o prazo é de um terço do tempo de plano, com mínimo de 6 e máximo de 24 meses, e termina com o novo emprego (art. 30, §§ 1º e 5º, da Lei 9.656/1998). Junte holerites com o desconto."
+   },
+   {
+    "id": "moral",
+    "titulo": "O cancelamento indevido causou dano moral",
+    "topico": "Do dano moral",
+    "marcado": false,
+    "quando": "Use se o cancelamento trouxe consequência concreta, como atendimento recusado, tratamento parado ou piora da saúde.",
+    "fontes": [
+     "CDC 14",
+     "CC 186",
+     "CC 927"
+    ],
+    "texto": [
+     "Nos termos do art. 14 do Código de Defesa do Consumidor, o fornecedor responde, independentemente da existência de culpa, pelos danos causados por defeito na prestação do serviço. O dever de reparar o dano exclusivamente moral decorre também dos arts. 186 e 927 do Código Civil.",
+     "O cancelamento indevido do plano de saúde gera dano moral quando priva o beneficiário de atendimento ou interrompe tratamento."
+    ],
+    "aceitou": [
+     "STJ-930449",
+     "STJ-925473",
+     "STJ-000920059",
+     "STJ-1460648",
+     "TJSC-321772740443152025895358322355",
+     "STJ-928744",
+     "TJSC-321776443889334599434938022507",
+     "STJ-000920147"
+    ],
+    "recusou": [
+     "TJSC-321770245170439041493666735180",
+     "TJSC-321797613039776868019985153697",
+     "STJ-000917687",
+     "TJSC-321789059967369891356553801417",
+     "TJSC-321790693634297998759306827485",
+     "STJ-952841",
+     "STJ-000908694"
+    ],
+    "cite": [
+     "STJ-1460648",
+     "STJ-928744"
+    ],
+    "trechos": {
+     "STJ-1460648": "7. A recusa indevida/injustificada de cobertura e o cancelamento durante internação e tratamento de doença grave agravam o sofrimento e a aflição psicológica do beneficiário, caracterizando dano moral indenizável, que não se reduz a mero inadimplemento contratual.",
+     "STJ-928744": "6. A interrupção abrupta de tratamento quimioterápico em paciente com melanoma metastático gera abalo psicológico relevante e sofrimento que excedem o mero inadimplemento contratual, configurando dano moral indenizável"
+    },
+    "caso": [
+     "No caso concreto, a parte autora {abalo}. Essas consequências ultrapassam o descumprimento contratual e justificam a compensação por dano moral, que se requer seja fixada em {valor_moral}."
+    ],
+    "contra": "É o ponto mais dividido. Sem prova de atendimento recusado, tratamento parado ou piora da saúde, o pedido costuma ser negado. Junte a recusa da clínica, mensagens e relatório médico.",
+    "rebate": [
+     "Embora haja decisões que tratam o cancelamento como simples descumprimento de contrato, verifica-se que elas se referem a casos sem prova de consequência concreta, o que não corresponde aos fatos narrados."
+    ]
+   },
+   {
+    "id": "urgencia",
+    "titulo": "O plano precisa ser reativado já, antes do fim do processo",
+    "topico": "Da tutela de urgência",
+    "marcado": true,
+    "quando": "Use sempre que ficar sem o plano até a sentença trouxer risco para a saúde.",
+    "fontes": [
+     "CPC 300",
+     "CPC 537"
+    ],
+    "texto": [
+     "Nos termos do art. 300 do Código de Processo Civil, a tutela de urgência será concedida quando houver elementos que evidenciem a probabilidade do direito e o perigo de dano ou o risco ao resultado útil do processo. O art. 537 do mesmo Código autoriza a fixação de multa para assegurar o cumprimento da ordem."
+    ],
+    "aceitou": [
+     "TJSC-321727459217858553237241317959",
+     "TJSC-321718366550793119163851577021",
+     "TJSC-321797613039776868019960204468",
+     "TJSC-321797526790468910671765692055",
+     "TJSC-321796920897327262320961529292",
+     "TJSC-321682532133676443366303711306",
+     "TJSC-321786135125123002039844937903",
+     "TJSC-321778011143493270097999944828",
+     "TJSC-321796308748563152826392817504"
+    ],
+    "recusou": [
+     "TJSC-321776088450837656388755031784",
+     "TJSC-321738096213939306372623806648"
+    ],
+    "cite": [
+     "TJSC-321797613039776868019960204468",
+     "TJSC-321796308748563152826392817504"
+    ],
+    "trechos": {
+     "TJSC-321797613039776868019960204468": "DÚVIDA RELEVANTE QUANTO À REGULARIDADE DO CANCELAMENTO. BENEFICIÁRIOS EM ACOMPANHAMENTO MÉDICO OU COM CONSULTAS ESPECIALIZADAS AGENDADAS. RISCO DE DESASSISTÊNCIA MÉDICA EVIDENCIADO. REVERSIBILIDADE DA MEDIDA, CUJA MANUTENÇÃO ESTÁ CONDICIONADA AO PAGAMENTO REGULAR DAS CONTRAPRESTAÇÕES VINCENDAS. REQUISITOS DO ART. 300 DO CPC SATISFEITOS.",
+     "TJSC-321796308748563152826392817504": "7. Também não se configura perigo de dano inverso apto a impedir a medida, pois o prejuízo alegado pela operadora é patrimonial e reversível, ao passo que a interrupção do tratamento pode causar dano irreparável ao dependente da agravada."
+    },
+    "caso": [
+     "No caso concreto, a probabilidade do direito decorre dos documentos anexos, que comprovam a contratação, os pagamentos e o cancelamento em {data_corte}. O perigo de dano está presente, pois a parte autora {risco}.",
+     "A medida é reversível, uma vez que a parte autora continuará a pagar a mensalidade de {mensalidade} enquanto durar a cobertura. Assim, impõe-se a reativação imediata do plano."
+    ],
+    "contra": "Junte prova do risco, como relatório médico, receita ou consulta marcada. A ordem rápida foi negada em dois casos de plano coletivo, um em que a empresa contratante parou de pagar e outro de autismo, sem previsão de alta."
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "urgencia",
+    "texto": "a concessão de tutela de urgência, antes de ouvida a parte ré, para reativar o plano {plano} no prazo que o juízo fixar, com a mesma cobertura e o mesmo preço e com a emissão dos boletos das mensalidades, sob pena de multa diária",
+    "antes": true
+   },
+   {
+    "se": "aviso",
+    "texto": "a inversão do ônus da prova e a determinação para que a parte ré apresente o aviso de cancelamento, o comprovante de entrega e o histórico de pagamentos do contrato"
+   },
+   {
+    "texto": "a declaração de invalidade do cancelamento e a condenação da parte ré a manter o plano {plano}, nas condições anteriores de cobertura e preço, mediante o pagamento das mensalidades"
+   },
+   {
+    "se": "familia",
+    "texto": "a permanência da parte autora no plano pelo prazo legal, nas mesmas condições de cobertura, mediante o pagamento integral das mensalidades"
+   },
+   {
+    "se": "tratamento",
+    "texto": "subsidiariamente, se a extinção do contrato for considerada válida, a condenação da parte ré a manter a cobertura do tratamento em curso até a efetiva alta, mediante o pagamento integral das mensalidades"
+   },
+   {
+    "se": "moral",
+    "texto": "a condenação da parte ré ao pagamento de {valor_moral}, a título de compensação por dano moral, com correção monetária e juros legais"
+   }
+  ],
+  "provas": [
+   "Carteirinha e contrato do plano",
+   "Boletos e comprovantes de pagamento dos últimos 12 meses",
+   "Carta, e-mail ou mensagem sobre a dívida ou o cancelamento",
+   "Protocolos e respostas da operadora",
+   "Relatório médico atual, com o tratamento e o risco de parar",
+   "Prova de consulta, exame ou internação recusada",
+   "No plano da empresa: holerites com o desconto e termo de rescisão ou carta de aposentadoria",
+   "No plano da empresa: lista das pessoas do contrato"
+  ]
+ },
+ "reu": {
+  "quem": "Operadora do plano",
+  "outro": "Beneficiário do plano",
+  "acao": "CONTESTAÇÃO",
+  "campos": [
+   {
+    "id": "pedido",
+    "nome": "O que a outra parte pede",
+    "tipo": "longo",
+    "ex": "a reativação do plano e R$ 10.000,00 de dano moral"
+   },
+   {
+    "id": "versao",
+    "nome": "O que aconteceu, na versão da operadora",
+    "tipo": "longo",
+    "ex": "o contrato foi encerrado por falta de pagamento das mensalidades de janeiro a março de 2026"
+   },
+   {
+    "id": "divida",
+    "nome": "Mensalidades em atraso e soma dos dias",
+    "tipo": "longo",
+    "ex": "as mensalidades de janeiro a março de 2026 ficaram em aberto, com 75 dias de atraso na data do cancelamento"
+   },
+   {
+    "id": "notificacao",
+    "nome": "Como e quando o aviso foi entregue",
+    "tipo": "longo",
+    "ex": "carta com aviso de recebimento, entregue no endereço do contrato em 20/02/2026, no 40º dia de atraso"
+   },
+   {
+    "id": "contrato",
+    "nome": "Tipo do contrato, número de pessoas e aviso de encerramento",
+    "tipo": "longo",
+    "ex": "coletivo empresarial, com 120 beneficiários, vigente desde 2019 e encerrado depois de aviso com 60 dias de antecedência"
+   },
+   {
+    "id": "quadro",
+    "nome": "Por que o tratamento não obriga a manter o plano",
+    "tipo": "longo",
+    "ex": "o diagnóstico foi feito em 10/05/2026, depois do fim do contrato"
+   },
+   {
+    "id": "oferta",
+    "nome": "O que a operadora ofereceu depois do fim do contrato",
+    "tipo": "longo",
+    "ex": "informou o direito à portabilidade de carências por carta de 02/03/2026"
+   },
+   {
+    "id": "custeio",
+    "nome": "Quem pagava o plano",
+    "tipo": "longo",
+    "ex": "a empresa pagava toda a mensalidade, e a parte autora arcava apenas com a coparticipação"
+   },
+   {
+    "id": "sem_dano",
+    "nome": "O que mostra que não houve prejuízo à saúde",
+    "tipo": "longo",
+    "ex": "não há registro de atendimento recusado entre o cancelamento e o início da ação"
+   }
+  ],
+  "fatos": [
+   "A parte autora pede {pedido}, sob a alegação de que o plano de saúde foi cancelado de forma indevida.",
+   "Os fatos, contudo, não ocorreram da forma narrada. Segundo os registros da parte ré, {versao}."
+  ],
+  "argumentos": [
+   {
+    "id": "inadimplencia",
+    "titulo": "O cancelamento por falta de pagamento seguiu a lei",
+    "topico": "Da regularidade da rescisão por inadimplência",
+    "marcado": true,
+    "quando": "Use se o atraso passou de 60 dias e há prova de que o aviso foi entregue até o 50º dia.",
+    "fontes": [
+     "PLANO 13 pu II",
+     "CPC 373 II"
+    ],
+    "texto": [
+     "O art. 13, parágrafo único, II, da Lei 9.656/1998 autoriza a rescisão unilateral quando o atraso no pagamento supera sessenta dias, consecutivos ou não, nos últimos doze meses, e o consumidor é notificado até o quinquagésimo dia de inadimplência.",
+     "A lei não exige que o próprio titular assine o recebimento. É suficiente a prova da entrega no endereço informado no contrato, ônus que compete à parte ré, nos termos do art. 373, II, do Código de Processo Civil."
+    ],
+    "aceitou": [
+     "STJ-925426",
+     "TJSC-321742581571492249183792106040",
+     "TJSC-321670583170736774053383552482"
+    ],
+    "recusou": [
+     "STJ-1507506",
+     "TJSC-321775078717756752160523740023",
+     "STJ-930449",
+     "STJ-925473",
+     "TJSC-321789662617002932429733095265",
+     "STJ-000915223",
+     "STJ-952841",
+     "TJSC-321796338372481378077430169762",
+     "TJSC-321776443889334599434938022507",
+     "TJSC-321772740443152025895358322355",
+     "TJSC-321789059967369891356553801417",
+     "TJSC-321797613039776868019960204468",
+     "STJ-000920147"
+    ],
+    "cite": [
+     "STJ-925426",
+     "TJSC-321742581571492249183792106040"
+    ],
+    "trechos": {
+     "STJ-925426": "Considerando que o legislador não exige, expressamente, a notificação pessoal do titular do plano de saúde, há de ser admitida a comunicação por via postal com aviso de recebimento, entregue no endereço do consumidor contratante, como consta da súmula normativa 28 da ANS",
+     "TJSC-321742581571492249183792106040": "1. A rescisão unilateral do contrato de plano de saúde por inadimplência superior a 60 dias, consecutivos ou não, é válida quando realizada mediante notificação regular do beneficiário até o 50º dia de atraso, por meios eficazes e razoáveis. 2. A notificação pode ser realizada por correspondência ao endereço cadastrado ou meios eletrônicos, não sendo exigida a assinatura pessoal do destinatário para sua validade."
+    },
+    "caso": [
+     "No caso concreto, {divida}. A notificação foi feita por {notificacao}. Preenchidos os requisitos legais, a rescisão é válida."
+    ],
+    "contra": "As operadoras perdem quando não provam a entrega do aviso, quando o atraso era menor que 60 dias ou quando receberam mensalidades depois do atraso. Sem o comprovante de entrega, este argumento é fraco.",
+    "rebate": [
+     "Embora haja decisões que invalidam o cancelamento por falta de prova da notificação, verifica-se que, nestes autos, o envio e a entrega estão demonstrados pelos documentos anexos."
+    ]
+   },
+   {
+    "id": "coletivo",
+    "titulo": "Plano coletivo pode ser encerrado com aviso, sem justificar o motivo",
+    "topico": "Da validade da extinção do plano coletivo",
+    "marcado": false,
+    "quando": "Use se o contrato é coletivo, tem 30 pessoas ou mais e o aviso foi dado no prazo do contrato.",
+    "fontes": [
+     "CC 473",
+     "STJ T1047"
+    ],
+    "texto": [
+     "O art. 473 do Código Civil admite a resilição unilateral mediante denúncia notificada à outra parte. No plano de saúde coletivo, a extinção por iniciativa da operadora é admitida depois de doze meses de vigência e com aviso prévio.",
+     "A exigência de motivação idônea, fixada no Tema 1.047 do Superior Tribunal de Justiça, alcança somente os contratos empresariais com menos de trinta beneficiários."
+    ],
+    "aceitou": [
+     "STJ-000882346",
+     "STJ-949082",
+     "STJ-924172",
+     "STJ-000917687",
+     "STJ-940422",
+     "STJ-000890477",
+     "TJSC-321680716842376321577207934826",
+     "TJSC-321792068903527236214122928938",
+     "TJSC-321738096213939306372623806648"
+    ],
+    "recusou": [
+     "STJ-951075",
+     "STJ-1452574",
+     "STJ-1501915",
+     "STJ-1470997",
+     "STJ-000920062",
+     "STJ-000920059",
+     "TJSC-321783603813739176184419456629",
+     "TJSC-321709916395630722627735587658",
+     "TJSC-321694022126635814702370100635",
+     "TJSC-321718366550793119163851577021",
+     "STJ-000907580",
+     "TJSC-321790958175395842595581476395",
+     "TJSC-321796920897327262320961529292"
+    ],
+    "cite": [
+     "STJ-000882346",
+     "STJ-000917687"
+    ],
+    "trechos": {
+     "STJ-000882346": "1. É possível a resilição unilateral e imotivada de contrato coletivo de plano de saúde após o período de 12 meses e mediante prévia notificação da parte, pois o art. 13, parágrafo único, II, da Lei n. 9.656/1998 aplica-se exclusivamente a contratos individuais ou familiares.",
+     "STJ-000917687": "2. A operadora de plano de saúde não poderá ser obrigada a restabelecer plano de saúde coletivo que foi devidamente extinto"
+    },
+    "caso": [
+     "No caso concreto, o contrato era {contrato}. Foram respeitados a vigência mínima e o aviso prévio. Assim, a extinção é válida."
+    ],
+    "contra": "Este argumento não serve para contrato com menos de 30 pessoas encerrado sem motivo concreto, que é o que a maioria das decisões contrárias discute. Também não basta se faltou aviso ou se há paciente em tratamento essencial. Leve a prova do número de pessoas e da entrega do aviso."
+   },
+   {
+    "id": "tratamento",
+    "titulo": "Não há tratamento que obrigue a manter a cobertura",
+    "topico": "Da inaplicabilidade do Tema 1.082 do Superior Tribunal de Justiça",
+    "marcado": false,
+    "quando": "Use se a doença foi descoberta depois do fim do contrato ou se o tratamento não protege a vida nem a integridade física.",
+    "fontes": [
+     "STJ T1082"
+    ],
+    "texto": [
+     "O Tema 1.082 do Superior Tribunal de Justiça assegura a continuidade dos cuidados ao usuário internado ou em pleno tratamento garantidor de sua sobrevivência ou de sua incolumidade física, até a efetiva alta e mediante o pagamento integral da contraprestação.",
+     "A tese não alcança a doença diagnosticada depois da extinção do contrato nem o acompanhamento cuja interrupção não traga risco à vida ou à integridade física."
+    ],
+    "aceitou": [
+     "STJ-000920063",
+     "TJSC-321776088450837656388755031784",
+     "TJSC-321790958175395842595581476395",
+     "STJ-000874916"
+    ],
+    "recusou": [
+     "TJSC-321727459217858553237241317959",
+     "STJ-928463",
+     "STJ-000920062",
+     "TJSC-321770245170439041493666735180",
+     "STJ-1460648",
+     "STJ-1470997",
+     "STJ-928744",
+     "STJ-955674",
+     "TJSC-321797613039776868019985153697",
+     "TJSC-321797526790468910671765692055",
+     "TJSC-321796920897327262320961529292",
+     "TJSC-321792068903527236214122928938",
+     "TJSC-321796308748563152826392817504",
+     "STJ-1464906",
+     "STJ-957475"
+    ],
+    "cite": [
+     "STJ-000920063",
+     "TJSC-321790958175395842595581476395"
+    ],
+    "trechos": {
+     "STJ-000920063": "2. O acórdão recorrido destacou que a rescisão contratual ocorreu antes do diagnóstico da doença grave, tornando inaplicável o Tema 1082 do STJ, que assegura a continuidade dos cuidados assistenciais em casos de internação ou tratamento médico em curso.",
+     "TJSC-321790958175395842595581476395": "Embora o tratamento multidisciplinar seja essencial ao desenvolvimento da beneficiária, não demonstrado risco à sua sobrevivência ou integridade física decorrente de sua interrupção, não incide a excepcionalidade prevista no precedente."
+    },
+    "caso": [
+     "No caso concreto, {quadro}. Ausentes os pressupostos da tese repetitiva, não subsiste a obrigação de cobertura depois do fim do contrato."
+    ],
+    "contra": "É a defesa mais difícil. Em câncer, internação e outros tratamentos graves, a operadora perde. Em autismo ainda há decisões nos dois sentidos, mas as duas turmas do STJ que julgam o assunto têm mantido a cobertura."
+   },
+   {
+    "id": "individual",
+    "titulo": "Quem só vende plano coletivo não precisa criar plano individual",
+    "topico": "Da inexistência de obrigação de oferecer plano individual",
+    "marcado": false,
+    "quando": "Use se a outra parte pede a troca para plano individual e a operadora não vende essa modalidade.",
+    "fontes": [
+     "CC 421"
+    ],
+    "texto": [
+     "O art. 421 do Código Civil assegura a liberdade contratual nos limites da função social do contrato. Esse dispositivo não autoriza impor à operadora a venda de modalidade que ela não comercializa.",
+     "Extinto o plano coletivo, a migração para plano individual ou familiar depende de a operadora oferecer esse produto. O beneficiário conserva o direito à portabilidade de carências."
+    ],
+    "aceitou": [
+     "STJ-000907580",
+     "STJ-955674",
+     "STJ-000917687",
+     "STJ-000912154",
+     "STJ-940422"
+    ],
+    "recusou": [
+     "TJSC-321738096213939306372623806648"
+    ],
+    "cite": [
+     "STJ-940422",
+     "STJ-000912154"
+    ],
+    "trechos": {
+     "STJ-940422": "1. A jurisprudência do STJ estabelece que operadoras de plano de saúde não são obrigadas a comercializar planos individuais quando atuam exclusivamente no segmento de planos coletivos. [...] 4. A imposição de migração para plano individual, quando a operadora não o comercializa, configura afronta à autonomia privada e à liberdade contratual, além de extrapolar os limites da regulamentação da ANS.",
+     "STJ-000912154": "quando houver o cancelamento do plano privado coletivo de assistência à saúde, deve ser permitido que empregados ou ex-empregados migrem para planos individuais ou familiares, sem o cumprimento de carência, desde que a operadora comercialize tais modalidades de plano"
+    },
+    "caso": [
+     "No caso concreto, a parte ré não comercializa plano individual ou familiar e {oferta}. Logo, não pode ser obrigada a oferecer essa modalidade à parte autora."
+    ],
+    "contra": "Prove que a operadora não vende plano individual, com o registro na ANS. Se vender, terá de aceitar a troca sem nova carência. Este argumento não livra da obrigação de manter paciente em tratamento essencial."
+   },
+   {
+    "id": "exempregado",
+    "titulo": "Se só a empresa pagava, quem saiu do emprego não tem direito de ficar",
+    "topico": "Da ausência do direito de permanência",
+    "marcado": false,
+    "quando": "Use se a outra parte saiu da empresa e o empregador pagava o plano sozinho, ou se a empresa encerrou o plano de todos.",
+    "fontes": [
+     "PLANO 30",
+     "PLANO 31",
+     "STJ T989"
+    ],
+    "transcreva": [
+     "STJ T989"
+    ],
+    "texto": [
+     "Os arts. 30 e 31 da Lei 9.656/1998 condicionam a permanência no plano da empresa à contribuição durante o contrato de trabalho e ao pagamento integral depois do desligamento.",
+     "O alcance dessa contribuição foi definido pelo Superior Tribunal de Justiça em recurso repetitivo, no Tema 989:"
+    ],
+    "aceitou": [
+     "STJ-000873317",
+     "STJ-000874916",
+     "STJ-000890477",
+     "STJ-1468671",
+     "TJSC-321797533638667371742575858135"
+    ],
+    "recusou": [
+     "TJSC-321786135125123002039844937903",
+     "STJ-1438927",
+     "TJSC-321778011143493270097999944828",
+     "TJSC-321682532133676443366303711306"
+    ],
+    "cite": [
+     "STJ-000890477",
+     "STJ-000873317"
+    ],
+    "trechos": {
+     "STJ-000890477": "4. A resilição do contrato de plano de saúde coletivo celebrado entre a operadora e o empregador, sem a substituição por outro produto, implica a extinção da obrigação assumida pela operadora perante os empregados ativos e, igualmente, perante os inativos e ex-empregados, considerando que não possuem direito adquirido à manutenção do vínculo contratual com a operadora.",
+     "STJ-000873317": "3. No caso dos autos, o Tribunal de origem entendeu ser inviável a manutenção da parte recorrente no plano coletivo, pois não teria atendido aos requisitos do art. 31 da Lei n. 9.656/1998."
+    },
+    "caso": [
+     "No caso concreto, {custeio}. Logo, não estão presentes os requisitos legais para a permanência no plano."
+    ],
+    "contra": "Se havia desconto da mensalidade no holerite, o ex-empregado costuma ganhar. Mesmo com o fim do contrato da empresa, continua valendo a proteção de quem está em tratamento essencial e a portabilidade de carências."
+   },
+   {
+    "id": "moral",
+    "titulo": "O cancelamento, sozinho, não gera dano moral",
+    "topico": "Da inexistência de dano moral",
+    "marcado": true,
+    "quando": "Use se há pedido de dano moral e ninguém ficou sem atendimento.",
+    "fontes": [
+     "CPC 373 I"
+    ],
+    "texto": [
+     "O descumprimento contratual não gera, por si só, dano moral. Nos termos do art. 373, I, do Código de Processo Civil, cabe à parte autora provar a recusa de atendimento, a interrupção de tratamento ou outra consequência que atinja direito da personalidade."
+    ],
+    "aceitou": [
+     "TJSC-321770245170439041493666735180",
+     "TJSC-321797613039776868019985153697",
+     "STJ-000917687",
+     "TJSC-321789059967369891356553801417",
+     "TJSC-321790693634297998759306827485",
+     "STJ-952841",
+     "STJ-000908694"
+    ],
+    "recusou": [
+     "STJ-930449",
+     "STJ-925473",
+     "STJ-000920059",
+     "STJ-1460648",
+     "TJSC-321772740443152025895358322355",
+     "STJ-928744",
+     "TJSC-321776443889334599434938022507",
+     "STJ-000920147"
+    ],
+    "cite": [
+     "STJ-000908694",
+     "TJSC-321789059967369891356553801417"
+    ],
+    "trechos": {
+     "STJ-000908694": "1. A mera discussão quanto à interpretação de cláusulas contratuais de prestação de serviços de assistência à saúde não gera dano moral sujeito à indenização.",
+     "TJSC-321789059967369891356553801417": "5. O cancelamento indevido do plano de saúde não gera, por si só, dano moral indenizável. Ausente prova de negativa de atendimento, interrupção de tratamento, agravamento do quadro clínico ou qualquer outra circunstância excepcional apta a caracterizar lesão a direito da personalidade, impõe-se a improcedência do pedido indenizatório."
+    },
+    "caso": [
+     "No caso concreto, {sem_dano}. Ausente prova de consequência que ultrapasse a discussão contratual, o pedido de compensação por dano moral não comporta acolhimento."
+    ],
+    "contra": "O dano moral é reconhecido quando o cancelamento interrompe tratamento de doença grave, quando faltou aviso ou quando a operadora recebeu pagamentos e cancelou mesmo assim."
+   }
+  ],
+  "pedidos": [
+   {
+    "texto": "a improcedência dos pedidos"
+   },
+   {
+    "se": "inadimplencia",
+    "texto": "subsidiariamente, se o plano for reativado, a exigência de pagamento das mensalidades em aberto e das que vencerem"
+   },
+   {
+    "se": "tratamento",
+    "texto": "subsidiariamente, se a cobertura do tratamento for mantida, a limitação da obrigação até a alta médica e mediante o pagamento integral das mensalidades"
+   },
+   {
+    "se": "moral",
+    "texto": "a rejeição do pedido de compensação por dano moral"
+   }
+  ],
+  "provas": [
+   "Contrato do plano e lista de beneficiários",
+   "Aviso enviado e comprovante de entrega no endereço do contrato",
+   "Histórico de mensalidades, com vencimento e data de cada pagamento",
+   "E-mails, mensagens e protocolos de atendimento",
+   "No plano coletivo: aviso de encerramento enviado à empresa ou associação",
+   "No plano da empresa: documento que mostre quem pagava a mensalidade",
+   "Registro na ANS dos planos que a operadora vende"
+  ]
+ }
+}

@@ -414,7 +414,7 @@
      "TJSC-321783541047306771217923137929": "EMPREGO DE TÉCNICA FRAUDULENTA DO SIM SWAP, QUE CONSISTE NA TRANSPOSIÇÃO DO NÚMERO TELEFÔNICO DO CONSUMIDOR DE UM CHIP PARA OUTRO EM POSSE DE GOLPISTA. ALEGAÇÃO DE EXCLUDENTE DE RESPONSABILIDADE DA EMPRESA. AFASTAMENTO. ACESSO AO SISTEMA POR OUTRO APARELHO TELEFÔNICO. AUSÊNCIA DE MECANISMOS DE SEGURANÇA QUE CONFIGURAM FORTUITO INTERNO. RESPONSABILIDADE CIVIL DA OPERADORA RÉ CONFIGURADA.",
      "TJSC-321787860182046635510739278867": "PORTABILIDADE INDEVIDA DE LINHA TELEFÔNICA PARA OPERADORA OUTRA. PERDA DEFINITIVA DO NÚMERO. CONSUMIDORA TITULAR DA LINHA HÁ MAIS DE DUAS DÉCADAS. FALHA NA PRESTAÇÃO DE SERVIÇO EVIDENCIADA."
     },
-    "contra": "Em quase todos os casos lidos a operadora foi condenada, mas o valor caiu no recurso. Só perdeu quem teve o aplicativo de mensagens invadido sem troca de chip nem transferência da linha.",
+    "contra": "Em quase todos os casos lidos a operadora foi condenada, mas na maioria deles o valor caiu no recurso. Só perdeu quem teve o aplicativo de mensagens invadido sem troca de chip nem transferência da linha.",
     "rebate": [
      "Embora haja decisão que afasta a responsabilidade da operadora, ela trata de invasão de aplicativo sem troca de chip nem transferência da linha, situação diversa da descrita acima."
     ]
@@ -552,7 +552,7 @@
     "id": "cancelamento",
     "nome": "O que mostram os registros sobre o cancelamento",
     "tipo": "longo",
-    "ex": "o pedido só foi feito em 10/06/2026, depois do vencimento das faturas cobradas"
+    "ex": "não há registro de pedido de cancelamento, e a linha continuou em uso até 10/06/2026"
    },
    {
     "id": "interrupcao",
@@ -668,7 +668,7 @@
     "titulo": "Não há prova do pedido de cancelamento",
     "topico": "Da ausência de prova do cancelamento",
     "marcado": false,
-    "quando": "Use se não há registro do pedido ou se as faturas são anteriores a ele.",
+    "quando": "Use se não há registro do pedido de cancelamento.",
     "fontes": [
      "CPC 373 I",
      "CC 188 I"
@@ -847,7 +847,7 @@
     },
     "contra": "O STJ não exige má-fé para a devolução em dobro (Tema 929) e decidiu que o marco de março de 2021 não vale para telefonia. É um argumento fraco sem explicação concreta para o erro.",
     "rebate": [
-     "Embora haja decisões que determinam a devolução em dobro, elas se referem a cobrança contrária à boa-fé, o que a correção espontânea do erro afasta."
+     "Embora haja decisões que determinam a devolução em dobro, elas se referem a cobrança contrária à boa-fé, hipótese afastada pela origem do erro descrita acima."
     ]
    }
   ],

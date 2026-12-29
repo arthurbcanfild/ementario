@@ -83,7 +83,7 @@
     "id": "emprestimo",
     "nome": "Empréstimo feito em seu nome",
     "tipo": "longo",
-    "ex": "empréstimo de R$ 15.000,00, em 48 parcelas de R$ 520,00, contratado pelo aplicativo"
+    "ex": "empréstimo de R$ 15.000,00, em 48 parcelas de R$ 520,00, pelo aplicativo do banco"
    },
    {
     "id": "destino",
@@ -119,11 +119,11 @@
    }
   ],
   "fatos": [
-   "No dia {data}, a parte autora, que mantém relação com a parte ré, foi vítima de {golpe}.",
+   "No dia {data}, a parte autora foi vítima de {golpe}, com o uso de serviço da parte ré.",
    "Na ocasião, a parte autora {contato}. A ocorrência foi registrada no boletim {registro}.",
    {
     "se": "emprestimo",
-    "texto": "Em nome da parte autora, foi feito {emprestimo}. Não houve contratação válida, e o valor {destino}."
+    "texto": "Em nome da parte autora, foi feito {emprestimo}. A operação resultou da fraude, e o valor {destino}."
    },
    "O prejuízo foi de {valor_prejuizo}. Procurada para resolver a questão sem processo, a parte ré {resposta}. Diante disso, foi necessária a presente ação."
   ],
@@ -411,7 +411,7 @@
      "O art. 884 do Código Civil veda o enriquecimento sem causa, que só existe quando há proveito. Se o valor foi desviado pelo fraudador, não cabe descontá-lo da indenização devida à vítima."
     ],
     "caso": [
-     "No caso concreto, foi registrado em nome da parte autora {emprestimo}, sem contratação válida. O valor {destino}, de modo que não houve proveito econômico.",
+     "No caso concreto, a contratação do empréstimo resultou da fraude e não expressa vontade válida da parte autora. O valor {destino}, de modo que não houve proveito econômico.",
      "Logo, impõe-se a declaração de inexistência da dívida de {valor_emprestimo}. Os descontos devem cessar desde já, na forma do art. 300 do Código de Processo Civil, pois reduzem a renda mensal da parte autora enquanto durar o processo."
     ],
     "aceitou": [
@@ -765,7 +765,7 @@
      "STJ-000916513": "2. O Tribunal de origem concluiu pela culpa exclusiva da parte agravante, pelos prejuízos experimentados a partir da fraude do \"golpe do motoboy\", diante da sua atuação em informar os seus dados bancários e em entregar o cartão de crédito, ao lado da inexistência de comprovação de vazamento de dados bancários ou de movimentação incompatível com o seu perfil de elevado consumo.",
      "TJDFT-6529f8e3-f1c1-4217-a0d1-56b9f9fe1268": "8. A fraude foi viabilizada por atuação de terceiros que induziram a consumidora a fornecer informações e praticar atos voluntários, sem prova de falha nos sistemas de segurança da instituição financeira. 9. Essa dinâmica caracteriza fortuito externo, apto a romper o nexo causal e afastar a responsabilidade objetiva prevista no art. 14 do CDC."
     },
-    "contra": "É a defesa mais comum e a que mais falha: o STJ costuma afastá-la quando as operações fugiam do padrão. Use junto com o argumento das operações regulares e peça, como alternativa, a divisão do prejuízo.",
+    "contra": "Esta defesa falhou na maioria das decisões lidas: o STJ costuma afastá-la quando as operações fugiam do padrão. Use junto com o argumento das operações regulares e peça, como alternativa, a divisão do prejuízo.",
     "rebate": [
      "Embora o Superior Tribunal de Justiça afaste a culpa exclusiva em alguns casos, ele o faz quando há operações atípicas não bloqueadas, circunstância ausente neste processo."
     ]
@@ -783,7 +783,7 @@
      "Conforme o art. 945 do Código Civil, a indenização deve levar em conta a gravidade da culpa da vítima que concorreu para o dano. A regra aplica-se às fraudes bancárias em que o descuido do correntista e a falha do serviço contribuíram para o resultado."
     ],
     "caso": [
-     "No caso concreto, a parte autora {conduta}, embora a parte ré {aviso}. Assim, em caso de condenação, a indenização deve ser reduzida na proporção dessa contribuição."
+     "No caso concreto, a parte autora {conduta}. A parte ré, por sua vez, {aviso}. Assim, em caso de condenação, a indenização deve ser reduzida na proporção dessa contribuição."
     ],
     "aceitou": [
      "STJ-931983",
