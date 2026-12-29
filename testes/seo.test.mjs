@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
 import { CONFIG } from "../site/config.js";
+import { OFICIAL } from "../site/oficial.js";
 import { htmlInicio } from "../site/inicio.js";
 import { PAGINAS_PUBLICAS, comCartao, paginaDoTema, mapaDoSite } from "../indexador/paginas.mjs";
 import { trocar } from "../indexador/rapido.mjs";
@@ -14,11 +15,11 @@ test("SEO: metadados próprios, dados estruturados seguros e trilha da página",
   const f = "tema-guarda-exemplo.html", h = comCartao(paginaDoTema(html("tema.html"),tema),f,{tema});
   const { "@context": contexto, "@graph": g } = ld(h);
   assert.equal(contexto,"https://schema.org");
-  assert.equal(g[0].url,CONFIG.endereco);
+  assert.equal(g[0].url,OFICIAL);
   assert.equal(g[1].name,tema.titulo + ": jurisprudência");
-  assert.equal(g[1].url,CONFIG.endereco + f);
+  assert.equal(g[1].url,OFICIAL + f);
   assert.equal(g[1].description,"Como fica a guarda? Consulte julgados, dados por ano, resumo do tema e fontes oficiais.");
-  assert.deepEqual(g[2].itemListElement.map(i => [i.position,i.name,i.item]),[[1,CONFIG.nome,CONFIG.endereco],[2,"Temas",CONFIG.endereco+"entendimentos.html"],[3,tema.titulo,CONFIG.endereco+f]]);
+  assert.deepEqual(g[2].itemListElement.map(i => [i.position,i.name,i.item]),[[1,CONFIG.nome,OFICIAL],[2,"Temas",OFICIAL+"entendimentos.html"],[3,tema.titulo,OFICIAL+f]]);
   assert.match(h,/name="twitter:image" content="https:[^"]+cartao\.png"/);
   assert.match(h,/property="og:image:alt"/);
   assert.equal((h.match(/<\/script>/g) ?? []).length,(html("tema.html").match(/<\/script>/g) ?? []).length+1);
@@ -26,7 +27,7 @@ test("SEO: metadados próprios, dados estruturados seguros e trilha da página",
   const privada = comCartao(html("pasta.html"),"pasta.html",{indexavel:false});
   assert.match(privada,/name="robots" content="noindex"/); assert.doesNotMatch(privada,/application\/ld\+json/);
   const calc = ld(comCartao(html("pensao.html"),"pensao.html"))["@graph"];
-  assert.equal(calc[2].itemListElement[1].item,CONFIG.endereco+"calculos.html");
+  assert.equal(calc[2].itemListElement[1].item,OFICIAL+"calculos.html");
 });
 test("SEO: página inicial já contém as mesmas ferramentas, links e números que o JS", () => {
   const h = htmlInicio([tema],[{n:7,atualizado:"2026-12-26"}]);
@@ -46,8 +47,8 @@ test("SEO: publicação rápida gera todas as páginas, sitemap e canônicas coe
     const urls = [...ler("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
     assert.equal(urls.length,PAGINAS_PUBLICAS.length+1);
     assert.equal(new Set(urls).size,urls.length);
-    assert.ok(urls.includes(CONFIG.endereco+"calculos.html"));
-    assert.ok(urls.includes(CONFIG.endereco+"sumulas.html"));
+    assert.ok(urls.includes(OFICIAL+"calculos.html"));
+    assert.ok(urls.includes(OFICIAL+"sumulas.html"));
     const enu = JSON.parse(ler("enunciados.json"));
     assert.ok(Array.isArray(enu.itens) && enu.itens.length > 780);
     assert.equal(enu.fontesForuns.length,5);
@@ -56,7 +57,7 @@ test("SEO: publicação rápida gera todas as páginas, sitemap e canônicas coe
     assert.deepEqual(JSON.parse(ler("dados/entendimentos/guarda-exemplo.json")),tema);
     const titulos=new Set(), descricoes=new Set();
     for (const url of urls) {
-      const f=url.slice(CONFIG.endereco.length)||"index.html", h=ler(f);
+      const f=url.slice(OFICIAL.length)||"index.html", h=ler(f);
       assert.equal((h.match(/rel="canonical"/g)||[]).length,1);
       assert.ok(h.includes('rel="canonical" href="'+url+'"'));
       const pagina=ld(h)["@graph"][1]; assert.equal(pagina.url,url);
@@ -70,9 +71,13 @@ test("SEO: publicação rápida gera todas as páginas, sitemap e canônicas coe
     assert.match(ler("entendimentos.html"),/data-catalogo-estatico/);
     assert.match(ler("entendimentos.html"),/href="tema-guarda-exemplo.html"/);
     for(const f of ["pasta.html","tema.html","404.html"]) {
-      assert.match(ler(f),/name="robots" content="noindex"/); assert.ok(!urls.includes(CONFIG.endereco+f));
+      assert.match(ler(f),/name="robots" content="noindex"/); assert.ok(!urls.includes(OFICIAL+f));
     }
     assert.doesNotMatch(ler("sitemap.xml"),/<lastmod>/);
+    // as duas hospedagens apontam para o mesmo endereço; só a página de erro parte da raiz de cada cópia
+    assert.ok(ler("config.js").includes(OFICIAL)); assert.ok(!ler("config.js").includes(CONFIG.endereco));
+    assert.ok(ler("robots.txt").includes("Sitemap: "+OFICIAL+"sitemap.xml"));
+    assert.ok(ler("404.html").includes(`<base href="${new URL(CONFIG.endereco).pathname}">`));
     assert.doesNotMatch(mapaDoSite([["sobre.html","inválido"]]),/<lastmod>/);
   } finally {fs.rmSync(pasta,{recursive:true,force:true});}
 });

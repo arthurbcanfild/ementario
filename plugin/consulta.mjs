@@ -4,6 +4,7 @@ import { Buscador, numeroDoProcesso } from "../site/nucleo/busca.js";
 import { semAcento } from "../site/nucleo/texto.js";
 import { fonteWeb } from "../site/fonte_web.js";
 import { CONFIG, RESULTADOS } from "../site/config.js";
+import { OFICIAL } from "../site/oficial.js";
 import { num, dataBr, citacao, paginaTema, processoBr, soEmenta, emSegredo, tribunalDoNumero, comJuizados } from "../site/formatar.js";
 import { temaDaPesquisa, tesesDaPesquisa, filtrarTemas } from "../site/sugestoes.js";
 import { abrirCasos as abrirDanoMoral, resumo as resumoDanoMoral, comparar as compararDanoMoral } from "../site/nucleo/danomoral.js";
@@ -57,7 +58,7 @@ export class Consulta {
     try { if (camara) filtros.orgao = await this.nomes(q, ts, filtros, "camara", camara); if (relator) filtros.relator = await this.nomes(q, ts, filtros, "relator", relator); r = await this.base().buscar(q, { tribunais: ts, filtros, ordem: ordem === "recentes" ? "recentes" : "relevancia" }); docs = await r.pagina((p - 1) * POR_PAGINA, POR_PAGINA); }
     catch (e) { if (segunda || e instanceof Engano) throw e; this.base(true); return this.pesquisar(pedido, true); } // base trocada no meio da leitura: começa de novo
     const extra = r.total && p === 1 && !numeroDoProcesso(q) ? await Promise.all([this.lerTemas(), this.lerTeses()]).then(([temas, teses]) => ({ tema: temaDaPesquisa(q, temas), teses: tesesDaPesquisa(r.consulta.grupos, teses) })).catch(() => ({})) : {};
-    const site = new URL(CONFIG.endereco); site.searchParams.set("q", q); for (const t of ts) site.searchParams.append("t", t);
+    const site = new URL(OFICIAL); site.searchParams.set("q", q); for (const t of ts) site.searchParams.append("t", t);
     return { q, ts, p, filtros, ordem, r, docs, ...extra, site: site.href };
   }
 
@@ -229,7 +230,7 @@ export function textoDoTema({ temas, q, T }) {
     T.mudou?.length ? `NOVIDADE DEPOIS DO RESUMO: ${T.mudou.join("; ")}` : "",
     `NÚMEROS (${num(T.total)} acórdãos, sem contar os outros estados; ${dataBr(T.de)} a ${dataBr(T.ate)})\n${linhaPlacar(T.placar)}\n${AVISO}`,
     T.precedentes?.length ? `SÚMULAS E TESES\n${T.precedentes.map((x) => `${x.nome}${x.situacao ? ` (${x.situacao})` : ""}: ${x.semTese ? "questão ainda sem tese: " : ""}${x.texto} ${x.link ?? ""}`).join("\n")}` : "",
-    `Página do tema: ${CONFIG.endereco}${paginaTema(T.slug)}\nPara acórdãos atuais: pesquisar_jurisprudencia com "${T.pesquisa}".`].filter(Boolean).join("\n\n");
+    `Página do tema: ${OFICIAL}${paginaTema(T.slug)}\nPara acórdãos atuais: pesquisar_jurisprudencia com "${T.pesquisa}".`].filter(Boolean).join("\n\n");
 }
 export const textoDosTribunais = (ts) => `Tribunais na base (${num(ts.reduce((s, t) => s + t.n, 0))} acórdãos). Sem escolher, a pesquisa usa ${ts.filter((t) => t.padrao !== false).map((t) => t.sigla).join(", ")}.\n${ts.map((t) => `- ${t.sigla}: ${t.nome}. ${num(t.n)} acórdãos, de ${dataBr(t.de)} a ${dataBr(t.ate)}.${t.aviso ? ` ${t.aviso[0].toUpperCase()}${t.aviso.slice(1)}` : ""}`).join("\n")}`;
 
@@ -287,7 +288,7 @@ export function textoDosPendentes({ consulta, tribunal, area, so_suspensos, em, 
     `Total: ${num(pendentes.length)} aguardando julgamento${semTese.length ? ` e ${num(semTese.length)} já julgados aguardando publicação da tese` : ""}.`,
     pendentes.length ? pendentes.slice(0, 20).map(linha).join("\n") + (pendentes.length > 20 ? `\nE mais ${pendentes.length - 20} questões.` : "") : "",
     semTese.length ? `\nJÁ JULGADOS SEM TESE PUBLICADA NA LISTA OFICIAL\n${semTese.slice(0, 8).map(linha).join("\n")}` : "",
-    `Fontes: listas de STJ (${dataBr(em.STJ)}), STF/CNJ (${dataBr(em.STF)}) e TST (${dataBr(em.TST)}). Ver no site: ${CONFIG.endereco}a-decidir.html`,
+    `Fontes: listas de STJ (${dataBr(em.STJ)}), STF/CNJ (${dataBr(em.STF)}) e TST (${dataBr(em.TST)}). Ver no site: ${OFICIAL}a-decidir.html`,
   ].filter(Boolean).join("\n\n");
 }
 
@@ -295,7 +296,7 @@ export function textoDoDanoMoral(r) {
   if (r.lista) {
     return `VALORES DE DANO MORAL NO TJSC (${dataBr(r.de)} a ${dataBr(r.ate)}; ${num(r.total)} decisões)\nUse consultar_dano_moral com o código ou nome de um assunto:\n` +
       r.lista.map((x) => `- ${x.codigo}: ${x.nome} (${num(x.n)} decisões)`).join("\n") +
-      `\nVer no site: ${CONFIG.endereco}dano-moral.html`;
+      `\nVer no site: ${OFICIAL}dano-moral.html`;
   }
   const s = r.resumo;
   if (!s) return `Nenhuma decisão encontrada para ${r.nome}${r.camara ? ` em ${r.camara}` : ""}.`;
@@ -307,7 +308,7 @@ export function textoDoDanoMoral(r) {
     r.comparacao ? `Comparação com ${reaisBr(r.comparacao.valor)}: ${num(r.comparacao.menos)} fixaram menos, ${num(r.comparacao.igual)} o mesmo valor e ${num(r.comparacao.mais)} fixaram mais.` : "",
     r.nota ? `NOTA: ${r.nota}` : "",
     `EXEMPLOS RECENTES NO TJSC:\n${r.exemplos.map((c) => `- ${c.processo} (${c.orgao}, ${dataBr(c.data)}): ${c.feito} ${reaisBr(c.valor)}${c.cada ? " por pessoa" : ""} — ${TJSC_LINK}${c.id}`).join("\n")}`,
-    `AVISO: valores dependem das provas e circunstâncias de cada caso. Confira o inteiro teor no link oficial. Ver no site: ${CONFIG.endereco}dano-moral.html`,
+    `AVISO: valores dependem das provas e circunstâncias de cada caso. Confira o inteiro teor no link oficial. Ver no site: ${OFICIAL}dano-moral.html`,
   ].filter(Boolean).join("\n\n");
 }
 
@@ -315,7 +316,7 @@ export function textoDosJuros(r) {
   if (r.lista) {
     return `TAXAS MÉDIAS DO BANCO CENTRAL (atualizado em ${dataBr(r.atualizado)})\nChame consultar_juros com o código ou nome do tipo de crédito e o mês (AAAA-MM):\n` +
       r.lista.map((x) => `- ${x.serie}: ${x.nome}`).join("\n") +
-      `\nVer no site: ${CONFIG.endereco}juros.html`;
+      `\nVer no site: ${OFICIAL}juros.html`;
   }
   const a = r.analiseTjsc;
   return [
@@ -327,6 +328,6 @@ export function textoDosJuros(r) {
       `COMO O TJSC DECIDIU NA MESMA FAIXA (${a.faixaNome}${a.camara ? `, ${a.camara}` : ""}): baixou os juros em ${num(a.baixou)} de ${num(a.baixou + a.manteve)} decisões (${a.baixou + a.manteve ? pct(a.baixou, a.baixou + a.manteve) : "0%"}).`,
       a.exemplos.length ? `DECISÕES PARECIDAS NO TJSC:\n${a.exemplos.map((c) => `- ${c.processo} (${c.orgao}, ${dataBr(c.data)}): contrato ${pctBr(c.contrato)} vs média ${pctBr(c.media)} (${c.vezes.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}x) — ${c.baixou ? "baixou os juros" : "manteve os juros"} — ${TJSC_LINK}${c.id}`).join("\n")}` : "",
     ].filter(Boolean).join("\n") : "Informe taxa_mensal ou taxa_anual para comparar com a média e ver como o TJSC decide nessa faixa.",
-    `AVISO: a abusividade depende das circunstâncias do caso (STJ, Tema 27). Confira o inteiro teor no link oficial. Ver no site: ${CONFIG.endereco}juros.html`,
+    `AVISO: a abusividade depende das circunstâncias do caso (STJ, Tema 27). Confira o inteiro teor no link oficial. Ver no site: ${OFICIAL}juros.html`,
   ].filter(Boolean).join("\n\n");
 }

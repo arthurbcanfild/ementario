@@ -7,6 +7,7 @@ Atualizado em 27/12/2026.
 ## Pronto
 - **Temas escritos no Antigravity, conferidos (29/12/2026):** os 58 temas dos PRs 121 e 127 foram checados. As 1.354 citações existem e estão do lado certo. Os problemas eram a leitura curta (30 acórdãos por tema, contra cerca de 58 nos outros) e filtros que pegavam pedaço de palavra e deixavam muita decisão de fora. Os filtros foram corrigidos e 21 temas foram relidos: de 630 para 1.496 acórdãos lidos, com o resumo refeito. 42 títulos ficaram mais curtos; o antigo continua achando o tema na busca. **Falta:** reforçar a leitura de cerca de 37 temas que seguem com 30 (os de base maior primeiro: tutela de urgência, honorários e causalidade, penhora de poupança, lucros cessantes, embargos de terceiro, rol da ANS).
 - **A rever quando saírem as teses do STJ:** Temas 1464, 1465 e 1466 (retenção na desistência do imóvel), 1474 (juros por dia), 1340 (home care) e 954 (telefone fixo).
+- **Endereço principal no Google (29/12/2026):** é o do Fly, [projeto-jurisprudencia.fly.dev](https://projeto-jurisprudencia.fly.dev/), definido em `site/oficial.js`. A cópia do GitHub Pages continua no ar, mas a página canônica, o mapa do site, os cartões, os links de compartilhar e os relatórios apontam para o Fly. O Fly também ganhou `robots.txt` com o mapa do site. O plugin leva ao Fly nos links e segue lendo os dados do Pages.
 - **Revisão do visual (29/12/2026):** cada área de Temas abre como uma pasta, na mesma cor do início, e o Criminal vem separado em 11 grupos (`site/divisorias.js`; um teste avisa se um tema ficar sem grupo). Um sinal só para "abre aqui" em todo o site, títulos em uma letra só, barra de resultados em uma linha, "Comparar" junto dos outros botões com a barra embaixo da tela, abas do tema em uma linha no celular. Conferido em 412, 360 e 1366 px, claro e escuro, em celular emulado; não conferido em aparelho físico nem no Safari.
 - **Site no ar desde 26/12/2026:** [arthurbcanfild.github.io/projeto-jurisprudencia](https://arthurbcanfild.github.io/projeto-jurisprudencia/). Testado no endereço real, no tamanho de um celular: início, uma pesquisa, os 20 temas listados, um tema, cobertura e "Como funciona", sem erros.
 - **STJ, últimos 5 anos:** 232.481 acórdãos na conferência de hoje, de 02/02/2022 a 26/11/2026. A coleta semanal já trouxe mais 1.571 (234.052).
@@ -90,7 +91,7 @@ Atualizado em 27/12/2026.
 - A montagem inclui a página de Cálculos no sitemap, gera canônicas e metadados únicos para todas as páginas públicas e mantém Minha pasta, o molde de tema e a página 404 fora da indexação. A data global da base não é usada como `lastmod` de cada URL.
 - A mesma função monta o início no HTML de publicação e no navegador. O catálogo de temas tem links nativos em áreas expansíveis se os filtros ainda não estiverem disponíveis. Nenhuma fórmula ou dado jurídico mudou.
 - Cartões de compartilhamento usam a imagem existente (1200 × 630), títulos, descrições e texto alternativo. JSON-LD descreve o site, as páginas e caminhos de navegação; o Google não aceita nome de site próprio em subdiretório, como este GitHub Pages, e não há garantia de resultado destacado.
-- O sitemap público será `https://arthurbcanfild.github.io/projeto-jurisprudencia/sitemap.xml`. Não usamos `robots.txt` dentro do subdiretório: buscadores leem esse arquivo no início do host. A exclusão é feita por `noindex` no HTML.
+- O sitemap público é `https://projeto-jurisprudencia.fly.dev/sitemap.xml`, indicado também no `robots.txt` do Fly (no Pages esse arquivo não vale: buscadores só o leem no início do host). A exclusão é feita por `noindex` no HTML.
 - Search Console: a tag de verificação já está configurada e a montagem a preserva. O dono deve conferir a propriedade com prefixo de URL, confirmar se aparece como verificada e enviar `sitemap.xml` em Sitemaps. Inspecionar o início, Temas e Cálculos e solicitar indexação se necessário. Consultar os relatórios de Páginas e Desempenho para acompanhar cobertura e termos pesquisados; não há prazo garantido para aparecer.
 
 ## Depende de uma pessoa
@@ -100,7 +101,7 @@ Atualizado em 27/12/2026.
 4. ~~Contato para pedidos de remoção~~: preenchido em `site/config.js`.
 5. **Nome do site.** "Ementário" é provisório.
 6. **Ler alguns resumos** dos temas antes de divulgar o site.
-7. **Cadastrar o site no Google Search Console** (grátis, com a conta Google do dono): tipo "Prefixo do URL", endereço do site, opção "Tag HTML". O código entra em `google`, no `site/config.js`; depois de publicar, tocar em Verificar e enviar `sitemap.xml` em Sitemaps.
+7. **Cadastrar o site no Google Search Console** (grátis, com a conta Google do dono): tipo "Prefixo do URL", endereço `https://projeto-jurisprudencia.fly.dev/`, opção "Tag HTML". O código entra em `google`, no `site/config.js`; depois de publicar, tocar em Verificar e enviar `sitemap.xml` em Sitemaps.
 
 ## Números reais
 

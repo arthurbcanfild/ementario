@@ -63,7 +63,7 @@ docker build -f Dockerfile.site -t ementario-site .
 docker run --rm -p 8080:8080 ementario-site
 ```
 
-O site abre em `http://localhost:8080/`. O Nginx entrega os `.bin` com HTTP Range; em outra janela, `curl -i -H 'Range: bytes=0-31' http://localhost:8080/dados/STJ/texto-0.bin` deve responder `206 Partial Content`. Para usar a imagem no Fly.io, configure a porta interna como `8080`; ela não precisa de volume. A URL canônica e os links de compartilhamento continuam apontando para o Pages enquanto `site/config.js` mantiver o endereço atual. A visibilidade de um pacote novo no GHCR pode precisar ser marcada como pública nas configurações do GitHub.
+O site abre em `http://localhost:8080/`. O Nginx entrega os `.bin` com HTTP Range; em outra janela, `curl -i -H 'Range: bytes=0-31' http://localhost:8080/dados/STJ/texto-0.bin` deve responder `206 Partial Content`. Para usar a imagem no Fly.io, configure a porta interna como `8080`; ela não precisa de volume. A URL canônica, o mapa do site e os links de compartilhamento apontam para o endereço de `site/oficial.js`, em qualquer hospedagem. A visibilidade de um pacote novo no GHCR pode precisar ser marcada como pública nas configurações do GitHub.
 
 ## Licença e fontes
 
