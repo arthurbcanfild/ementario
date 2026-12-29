@@ -77,7 +77,7 @@ function argumento(a) {
 }
 function desenharFicha() {
   const L = M[lado], lidas = new Set(L.argumentos.flatMap((a) => [...a.aceitou, ...a.recusou])).size;
-  ficha.innerHTML = `${M.avisos?.length ? `<div class="aviso">${M.avisos.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
+  ficha.innerHTML = `${M.avisos?.length ? `<div class="aviso"><div><p>${esc(M.avisos[0])}</p>${M.avisos.length > 1 ? `<details><summary>${M.avisos.length > 2 ? `Mais ${M.avisos.length - 1} avisos` : "Mais um aviso"} sobre este caso</summary>${M.avisos.slice(1).map((x) => `<p>${esc(x)}</p>`).join("")}</details>` : ""}</div></div>` : ""}
     <section aria-labelledby="hFatos"><h2 id="hFatos">Fatos</h2><p class="nota">Deixe em branco o que não souber. O espaço sai marcado em amarelo no Word.</p><div class="campos inteira" id="camposFatos"></div></section>
     <section aria-labelledby="hArg"><h2 id="hArg">Argumentos</h2><p class="nota">Marque só o que combina com o seu caso. A contagem vem de ${num(lidas)} decisões do STJ e do TJSC lidas para este tema. Ela mostra o que já foi aceito, não o que vai acontecer.</p>${L.argumentos.map(argumento).join("")}<p><a href="${paginaTema(slug)}">Ver o tema completo, com números e todas as decisões</a></p></section>
     <details class="ajuste" id="abaPartes"><summary>Partes, cidade e juízo<small></small></summary><div class="opcao" id="camposPartes"></div></details>

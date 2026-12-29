@@ -1537,7 +1537,7 @@ details.placar > summary.resumo-pesquisa, .resumo-pesquisa { display: flex; gap:
 #ficha textarea { width: 100%; min-height: 4.6rem; padding: .6rem .75rem; border: 1px solid var(--suave); border-radius: var(--raio-controle); background: var(--campo); color: var(--tinta); font: inherit; line-height: 1.45; resize: vertical; field-sizing: content; }
 #ficha input:is([type=text], [type=date]), #ficha select { width: 100%; max-width: none; min-height: var(--altura-controle); padding: .5rem .75rem; } #ficha .campos label { min-width: 0; } #ficha .campos { max-width: none; margin-top: 1rem; }
 #ficha .campo-data input, #ficha .campo-valor input { max-width: 14rem; }
-#ficha > .aviso p { margin: 0; } #ficha > .aviso p + p { margin-top: .6rem; } #ficha > .aviso { margin-bottom: 1.8rem; }
+#ficha > .aviso p { margin: 0; } #ficha > .aviso details > p { margin-top: .6rem; } #ficha > .aviso summary { min-height: 2.75rem; display: flex; align-items: center; color: var(--caneta); font-weight: 550; cursor: pointer; } #ficha > .aviso details:not([open]) summary { margin-bottom: -.6rem; } #ficha > .aviso { margin-bottom: 1.8rem; }
 .argumento { padding: 1.1rem 0; border-top: 1px solid var(--linha); }
 .argumento > .confere { margin: 0; padding: 0; min-height: 0; line-height: 1.35; font-size: 1.125rem; }
 .argumento > :not(.confere) { margin-left: 2.05rem; }

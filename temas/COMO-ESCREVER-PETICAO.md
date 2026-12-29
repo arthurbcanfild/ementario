@@ -15,7 +15,7 @@ Cada modelo fica em `site/peticoes/<slug do tema>.json` e aproveita um tema que 
   "modelo": { "nome", "link" },            // de onde veio a ideia dos campos (TJDFT)
   "empresa": { "autor": false, "reu": true }, // quem costuma ser empresa
   "juizo": "jec" ou "vara",
-  "avisos": [ "prazo, exceção ou caso em que o modelo não serve" ],
+  "avisos": [ "prazo, exceção ou caso em que o modelo não serve; o primeiro fica sempre à vista, os outros abrem com um toque" ],
   "autor": { … }, "reu": { … } }
 ```
 
