@@ -1,4 +1,5 @@
 // Peças usadas na pesquisa e nas páginas de entendimento.
+import { separar } from "./divisorias.js";
 import { CONFIG, RESULTADOS, LUGAR } from "./config.js";
 import { num, esc, dataBr, assuntos, paginaTema, processoBr, citacao, referenciaAbnt, quando, soEmenta, emSegredo } from "./formatar.js";
 import { donoDoRecurso } from "./nucleo/quem.js";
@@ -71,6 +72,10 @@ export const listaTemas = (temas, inteiro = false, estado = "") => `<ul class="t
 
 // Página de temas: as áreas e, embaixo, a lista da que está aberta. As outras ficam escondidas no HTML, e não de fora, para o buscador achar o link de cada tema.
 export const areaComTemas = (a, l, escondida = false, estado = "") => `<section class="area" data-area="${esc(a)}"${escondida ? " hidden" : ""}><h2 class="secao">${esc(a)}</h2>${listaTemas(l.filter((t) => t.area === a), true, estado)}</section>`;
+// A área aberta: com muitos temas, cada divisória abre a lista dela. `abertas`: as que já estavam abertas ao voltar para a página.
+export const pastaDaArea = (area, temas, estado = "", abertas = []) => separar(area, temas).map(([nome, l]) => nome
+  ? `<details class="divisoria" data-divisoria="${esc(nome)}"${abertas.includes(nome) ? " open" : ""}><summary><h2>${esc(nome)}</h2><small>${l.length}<span class="so-leitor"> ${l.length === 1 ? "tema" : "temas"}</span></small></summary>${listaTemas(l, true, estado)}</details>`
+  : listaTemas(l, true, estado)).join("");
 export const temasPorArea = (temas, aberta = "", estado = "") => gradeAreas(temas, aberta) + areasDe(temas).map((a) => areaComTemas(a, temas, a !== aberta, estado)).join("");
 
 // Pilhas de processos: uma por ano, cada folha com a cor do resultado. Puro, para poder testar.
@@ -314,7 +319,7 @@ export function seloDesfecho(d, dono) {
   const ajuda = efeitos.length
     ? "Efeito identificado por uma expressão no dispositivo ou no final da ementa. Não equivale ao resultado de todos os pedidos; confira a decisão."
     : "Sinais automáticos da ementa e do recurso. Não indicam quem ganhou a causa; os fundamentos citados podem não ser a razão decisiva do julgamento.";
-  return `<div class="desfecho-meta">${partes.join(" ")}<button class="ajuda-icone" type="button" data-ajuda="${esc(ajuda)}" aria-label="Sobre a leitura automática do desfecho">?</button></div>`;
+  return `<div class="desfecho-meta"><span>${partes.join(" ")}</span><button class="ajuda-icone" type="button" data-ajuda="${esc(ajuda)}" aria-label="Sobre a leitura automática do desfecho">?</button></div>`;
 }
 // O índice antigo pode devolver apenas proximidade textual do artigo e da lei.
 // Não escondemos acórdãos nem alteramos o total: avisamos quando a exata
@@ -335,13 +340,13 @@ export function seloLegislacao(d, consulta, filtros = {}) {
 export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = false, completa = false, painel = false, comparar = "", consulta = null, filtrosLeg = {} } = {}) {
   const quem = dono ?? donoDoRecurso(d);
   const tese = teseDaEmenta(d.ementa, marcas), [a, b] = tese ? [tese[0], Math.min(tese[1], fimDaPalavra(d.ementa, tese[0] + tam * 1.4))] : melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado] ?? RESULTADOS.nao_identificado, tem = pasta || naPasta(d.uid), proc = processoBr(d.processo), m = /^(.*?) ?([\d.\-/]+)$/.exec(proc);
-  return `<li data-i="${esc(i)}"><p class="desfecho"><span class="sigla">${esc(d.tribunal)}</span><span class="tarja" style="background:${R.cor};color:var(--r-texto-${["aceitou", "negou", "nao_conheceu"].includes(d.resultado) ? "forte" : "suave"})">${esc(tarjaDe(d, quem))}</span>${d.novo ? `<span class="novo">Novo</span>` : ""}${pasta ? "" : comparar}</p>
+  return `<li data-i="${esc(i)}"><p class="desfecho"><span class="sigla">${esc(d.tribunal)}</span><span class="tarja" style="background:${R.cor};color:var(--r-texto-${["aceitou", "negou", "nao_conheceu"].includes(d.resultado) ? "forte" : "suave"})">${esc(tarjaDe(d, quem))}</span>${d.novo ? `<span class="novo">Novo</span>` : ""}</p>
       <h3>${m ? `${esc(m[1])} <span class="junto">${esc(m[2])}</span>` : esc(proc)}</h3>
       <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${d.relator}`].filter(Boolean).join(", "))}</p>${pasta ? "" : seloDesfecho(d, quem)}${pasta ? "" : seloLegislacao(d, consulta, filtrosLeg)}${pasta ? "" : seloCitacoes(d)}${pasta ? "" : nota}
       <div class="detalhes"${completa ? "" : " hidden"}><p>${esc(d.materia)}.${d.decisao ? ` Decisão: ${esc(d.decisao.replace(/\.$/, ""))}.` : ""}</p>${soEmenta(d) ? `<p>${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}
         <p class="links"><button type="button" data-a="citar">Copiar citação</button><button type="button" data-a="abnt">Copiar em ABNT</button><button type="button" data-a="destacar" aria-haspopup="dialog">Destacar trecho</button>${pasta?"":'<button type="button" data-a="caderno" aria-haspopup="dialog">Adicionar ao caderno</button>'}${PODE_ENVIAR ? `<button type="button" data-a="enviar">Enviar</button>` : ""}${completa ? "" : `<button type="button" data-preferencias-leitura aria-haspopup="dialog">Aa Leitura</button>`}</p></div>
       <div class="ementa">${completa ? ementaInteira(d.ementa, marcas, destaquesPessoais(d)) : `${tese ? "<b>Tese:</b> " : a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${(tese ? b < tese[1] : b < d.ementa.length) ? " …" : ""}`}</div>
-      <div class="atos"><button class="botao ${pasta ? "leve" : "cheio"}" type="button" data-a="ementa">Copiar ementa</button>${pasta ? "" : `<button class="botao pasta" type="button" data-a="guardar" data-uid="${esc(d.uid)}" aria-pressed="${tem}" title="${tem ? "Retirar da Minha pasta" : "Guardar em Minha pasta"}">${tem ? "Salvo" : "Guardar"}</button>`}${completa ? "" : `<button class="botao texto" type="button" data-a="inteira" aria-expanded="false"${painel ? ' aria-haspopup="dialog" aria-controls="leitorAcordao"' : ""}>Ler ementa</button>`}<a href="${esc(d.link)}" target="_blank" rel="noopener">${soEmenta(d) ? "Pesquisar" : "Abrir"} no ${esc(d.tribunal)}</a></div>${pasta ? `<details class="pasta-detalhe" data-organizar="${esc(d.uid)}"><summary>Organizar e mais ações${d.nota || d.trechos?.length ? ' <span>· Com notas ou destaques</span>' : ""}</summary>${nota}<div class="pasta-acoes-secundarias">${comparar}<button class="botao texto" type="button" data-a="guardar" data-remover-pasta data-uid="${esc(d.uid)}">Retirar da pasta</button></div></details>` : ""}</li>`;
+      <div class="atos"><button class="botao ${pasta ? "leve" : "cheio"}" type="button" data-a="ementa">Copiar ementa</button>${pasta ? "" : `<button class="botao pasta" type="button" data-a="guardar" data-uid="${esc(d.uid)}" aria-pressed="${tem}" title="${tem ? "Retirar da Minha pasta" : "Guardar em Minha pasta"}">${tem ? "Salvo" : "Guardar"}</button>`}${completa ? "" : `<button class="botao texto" type="button" data-a="inteira" aria-expanded="false"${painel ? ' aria-haspopup="dialog" aria-controls="leitorAcordao"' : ""}>Ler ementa</button>`}${pasta ? "" : comparar}<a href="${esc(d.link)}" target="_blank" rel="noopener">${soEmenta(d) ? "Pesquisar" : "Abrir"} no ${esc(d.tribunal)}</a></div>${pasta ? `<details class="pasta-detalhe" data-organizar="${esc(d.uid)}"><summary>Organizar e mais ações${d.nota || d.trechos?.length ? ' <span>· Com notas ou destaques</span>' : ""}</summary>${nota}<div class="pasta-acoes-secundarias">${comparar}<button class="botao texto" type="button" data-a="guardar" data-remover-pasta data-uid="${esc(d.uid)}">Retirar da pasta</button></div></details>` : ""}</li>`;
 }
 const fimDaPalavra = (t, i) => { let f = Math.min(t.length, Math.round(i)); while (f < t.length && !/\s/.test(t[f])) f++; return f; };
 

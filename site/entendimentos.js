@@ -1,6 +1,6 @@
 // Temas prontos, por área e por legislação. O estado fica no endereço, para o "voltar" do navegador não perder nada.
 import { fonteWeb } from "./fonte_web.js";
-import { $, areaComTemas } from "./pecas.js";
+import { $, areaComTemas, pastaDaArea } from "./pecas.js";
 import { filtrarTemas, difere } from "./sugestoes.js";
 import { emOrdem } from "./comparar.js";
 import { lerEstado, guardarEstado } from "./guardados.js";
@@ -51,7 +51,7 @@ function catalogo() {
   for (const t of temas) contagem.set(t.area, (contagem.get(t.area) ?? 0) + 1);
   const itens = [...contagem].sort(([a], [b]) => a.localeCompare(b, "pt-BR"));
   return `<nav class="indice-areas" aria-label="Áreas do direito">${itens.map(([area, n]) =>
-    `<a href="?area=${encodeURIComponent(area)}"><span>${esc(area)}</span><small>${n}<span class="so-leitor"> ${n === 1 ? "tema" : "temas"}</span></small></a>`
+    `<a href="?area=${encodeURIComponent(area)}" data-area="${esc(area)}"><span>${esc(area)}</span><small>${n}<span class="so-leitor"> ${n === 1 ? "tema" : "temas"}</span></small></a>`
   ).join("")}</nav>`;
 }
 
@@ -62,7 +62,24 @@ async function garantirCatalogoLeg() {
   return catalogoLeg;
 }
 
+// A área escolhida abre como pasta: o nome e a cor dela no topo, e as divisórias abaixo.
+function abrirPasta(area, n = 0) {
+  if (area) document.body.dataset.area = area; else delete document.body.dataset.area;
+  $("voltarAreas").hidden = $("quantosArea").hidden = !area;
+  $("modoTemas").hidden = $("preferencias").hidden = Boolean(area);
+  $("quantosArea").textContent = area ? `${n} ${n === 1 ? "tema" : "temas"}` : "";
+  document.title = area ? `${area}: temas | ${CONFIG.nome}` : TITULO;
+}
+const TITULO = document.title;
+let divisorias = history.state?.divisorias ?? [];
+$("temas").addEventListener("toggle", (e) => {
+  const nome = e.target.dataset?.divisoria; if (!nome) return;
+  divisorias = divisorias.filter((x) => x !== nome); if (e.target.open) divisorias.push(nome);
+  history.replaceState({ ...history.state, divisorias }, "");
+}, true);
+
 async function desenharLegislacao() {
+  abrirPasta("");
   $("preferencias").hidden = true;
   $("tituloTemas").innerHTML = "Catálogo de <em>leis</em>";
   $("descricaoCatalogoLeg").hidden = Boolean(est.ref);
@@ -143,11 +160,9 @@ function atualizarModoBotoes() {
 function desenhar() {
   atualizarModoBotoes();
   if (est.modo === "legislacao") { desenharLegislacao(); return; }
-  $("preferencias").hidden = false;
   $("filtro").hidden = false;
   $("descricaoCatalogoLeg").hidden = true;
   $("quantos").hidden = false;
-  $("tituloTemas").innerHTML = "Temas por <em>área</em>";
   $("f").placeholder = "Buscar em todos os temas";
   $("f").setAttribute("aria-label", "Procurar um tema");
   const q = est.texto.trim(), filtrou = q || est.dif;
@@ -158,12 +173,15 @@ function desenhar() {
   $("caixaDif").hidden = !temas.some(t => difere(t, est.estado)) && !est.dif;
   $("nomeDif").textContent = `Só onde ${par} diferem`;
   $("filtrosTemas").textContent = est.dif ? ` · Divergências entre ${par}` : est.estado ? ` · ${par}` : "";
-  const emArea = !filtrou && est.area;
-  $("todasAreas").hidden = !emArea && !filtrou;
-  $("todasAreas").textContent = filtrou ? "Limpar filtros" : "Todas as áreas";
+  const emArea = filtrou ? "" : est.area;
+  abrirPasta(emArea, lista.length);
+  $("tituloTemas").innerHTML = emArea ? esc(emArea) : "Temas por <em>área</em>";
+  $("todasAreas").hidden = !filtrou;
+  $("todasAreas").textContent = "Limpar filtros";
+  $("quantos").hidden = Boolean(emArea);
   const quantidade = `${lista.length} ${lista.length === 1 ? "tema" : "temas"}`;
-  $("quantos").textContent = !lista.length ? "Nenhum tema encontrado" : emArea || filtrou ? quantidade : `${quantidade} em ${areas.length} áreas`;
-  $("temas").innerHTML = emArea || filtrou
+  $("quantos").textContent = !lista.length ? "Nenhum tema encontrado" : filtrou ? quantidade : `${quantidade} em ${areas.length} áreas`;
+  $("temas").innerHTML = emArea ? pastaDaArea(emArea, lista, est.estado, divisorias) : filtrou
     ? areas.map(a => areaComTemas(a, lista, false, est.estado)).join("")
     : catalogo();
   $("naBase").innerHTML = q ? `<p class="procurar"><a class="botao" href="./?q=${encodeURIComponent(q)}">Pesquisar “${esc(q)}” em todos os acórdãos</a></p>` : "";

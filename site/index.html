@@ -27,6 +27,7 @@
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="formatar.js">
 <link rel="modulepreload" href="pecas.js">
+<link rel="modulepreload" href="divisorias.js">
 <link rel="modulepreload" href="preferencias-leitura.js">
 <link rel="modulepreload" href="sugestoes.js">
 <link rel="modulepreload" href="colar.js">
@@ -92,22 +93,22 @@
       <h2 id="total" tabindex="-1" aria-live="polite"></h2>
       <div class="atalhos">
         <button class="botao" id="abrirFiltros" type="button" aria-haspopup="dialog" aria-controls="filtros">Filtros</button>
+        <label class="ordem-seletor" id="ordem" hidden><span class="so-leitor">Ordenar resultados</span><select id="ordemSelect"><option value="relevancia">Relevância</option><option value="recentes">Mais recentes</option><option value="citacoes">Mais citados</option></select></label>
         <details id="maisAcoes" class="pesquisa-mais-acoes" hidden>
-          <summary class="botao leve">Mais <span aria-hidden="true">⌄</span></summary>
+          <summary class="botao leve">Mais</summary>
           <div class="pesquisa-menu"><span class="com-ajuda"><button class="botao" id="acompanhar" type="button" aria-pressed="false" hidden>Acompanhar</button><button class="ajuda-icone" type="button" data-ajuda="Guarde a consulta para acompanhar novos julgados quando voltar ao site." aria-label="Ajuda: Acompanhar">?</button></span><span class="com-ajuda"><button class="botao leve" id="guardarPesquisa" type="button" hidden aria-haspopup="dialog" aria-controls="dialogPesquisa">Salvar pesquisa</button><button class="ajuda-icone" type="button" data-ajuda="Registre a consulta e seus filtros em um caderno para retomar depois ou incluir no relatório." aria-label="Ajuda: Salvar pesquisa">?</button></span><button class="botao leve" id="ia" type="button" hidden>Levar para a minha IA</button></div>
         </details>
       </div>
     </div>
     <div class="ativos" id="ativos"></div>
-    <label class="ordem-seletor" id="ordem" hidden><span class="so-leitor">Ordenar resultados</span><select id="ordemSelect"><option value="relevancia">Relevância</option><option value="recentes">Mais recentes</option><option value="citacoes">Mais citados</option></select></label>
     <details id="placar" class="placar" hidden></details>
-    <details id="relacionadosPainel" class="pesquisa-relacionados" hidden><summary class="resumo-pesquisa"><span>Tribunais e pesquisas relacionadas</span><span class="seta-resumo" aria-hidden="true">⌄</span></summary>
+    <details id="relacionadosPainel" class="pesquisa-relacionados" hidden><summary class="resumo-pesquisa"><span>Tribunais e pesquisas relacionadas</span></summary>
       <div class="cortes" id="cortes" role="group" aria-label="Ver só um tribunal" hidden></div>
       <div id="temaPronto"></div>
       <div id="pesquisasRelacionadas" class="pesquisas-relacionadas"></div>
     </details>
-    <div id="comparacaoBarra" class="comparacao-barra painel-ui" hidden></div>
     <ol class="lista" id="lista"></ol>
+    <div id="comparacaoBarra" class="comparacao-barra painel-ui" hidden></div>
     <div class="linha-botoes fim-lista"><button class="botao" id="mais" type="button" hidden>Mostrar mais</button></div>
   </div>
   </div>

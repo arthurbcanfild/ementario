@@ -194,7 +194,7 @@ function desenharPlacar(r) {
   const blocoDesfecho = r.total ? `<details class="placar-desfecho" data-desfecho><summary>Efeitos do julgamento e fundamentos</summary>
     <div data-desfecho-corpo><p class="nota">Abra para analisar os principais resultados desta busca…</p></div>
   </details>` : "";
-  $("placar").innerHTML = `<summary class="resumo-pesquisa"><span>Panorama dos resultados</span><span class="seta-resumo" aria-hidden="true">⌄</span></summary>
+  $("placar").innerHTML = `<summary class="resumo-pesquisa"><span>Panorama dos resultados</span></summary>
     <p class="nota">${num(soma)} ${soma === 1 ? "acórdão considerado" : "acórdãos considerados"}${estado.filtros.resultado?.length ? " · Sem o filtro de resultado" : ""}. Classificação automática dos resultados dos recursos.</p>
     ${faixa(todos)}
     <p class="nota">${aceitosEm(todos)}</p>
