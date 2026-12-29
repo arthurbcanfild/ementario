@@ -325,6 +325,35 @@ Ficou fora da escolha: conferir as citações de uma peça.
 - **"Outras orientações" (26/12/2026):** quadro à parte das súmulas, em 61 temas, com 157 enunciados das Jornadas do CJF (`enunciados` em `temas/temas.json`, `coleta/enunciados_cjf.py`). Escolhidos por leitura entre 1.781; ficaram de fora os cancelados e os superados por lei nova, STF ou STJ (direito ao esquecimento, foro do estelionato, solidariedade na improbidade, penhora de salário por honorários). A autorização de reprodução está escrita nas Jornadas de Direito Civil III a VII, Processo Civil III e Comercial I; nas outras não foi achada, e o quadro cita trechos curtos com a fonte. Entraram também 19 enunciados de saúde do CNJ (lista da VIII Jornada, junho de 2026), 7 do Fórum Nacional do Superendividamento e a Súmula 3 do Procon-SP, sobre juros (`coleta/orientacoes.py`, campo `orientacoes` do tema). Senacon ficou de fora: das 119 notas técnicas de 2022 a 2026, quase todas são processos contra uma empresa ou pareceres sobre projeto de lei. As Súmulas 1 e 2 do Procon-SP não tratam de nenhum tema do site. FONAJE bloqueia a leitura automática.
 - Busca pessoal: numa triagem só por cabeçalho, 48 das cerca de 57 buscas anuladas pelo TJSC em 2026 eram da 6ª Câmara Criminal. Pede uma leitura própria antes de entrar em qualquer resumo.
 
+### Os 20 temas eleitorais (planejados em 29/12/2026, a pedido do dono)
+
+Escolhidos pelo assunto que o TSE registra em cada processo (dados abertos, eleições de 2022, 2024 e 2026). Os números são de acórdãos desses processos: um processo pode ter mais de um assunto. TRE-SC e TSE lado a lado, como TJSC e STJ. Só dá para escrever depois que as ementas estiverem na base.
+
+| Tema | TRE-SC | TSE |
+|---|---|---|
+| Contas de candidato: o que leva à desaprovação | 1.530 | 1.353 |
+| Propaganda antes da hora | 238 | 908 |
+| Notícia falsa na propaganda | 146 | 675 |
+| Conduta vedada a agente público | 105 | 547 |
+| Abuso de poder econômico | 84 | 553 |
+| Abuso de poder político | 86 | 550 |
+| Impulsionamento pago na internet | 212 | 411 |
+| Fraude à cota de gênero | 21 | 514 |
+| Direito de resposta | 82 | 300 |
+| Inelegibilidade por condenação criminal | 115 | 215 |
+| Contas de partido | 106 | 177 |
+| Prova da filiação partidária | 144 | 126 |
+| Outdoor e efeito de outdoor | 73 | 182 |
+| Compra de votos | 44 | 207 |
+| Quitação eleitoral | 31 | 189 |
+| Prazo para deixar o cargo (desincompatibilização) | 91 | 106 |
+| Contas públicas rejeitadas | 34 | 152 |
+| Pesquisa eleitoral sem registro | 31 | 116 |
+| Propaganda por WhatsApp e outros mensageiros | 58 | 45 |
+| Inteligência artificial e deepfake na campanha | 1 | 74 |
+
+Com poucos do TRE-SC (cota de gênero, contas públicas rejeitadas, pesquisa sem registro e, sobretudo, inteligência artificial), o tema sai apoiado no TSE e diz isso. Ficaram de fora, por volume: corrupção eleitoral, boca de urna, violência política de gênero e troca de partido.
+
 ## Próximo passo
 **Temas novos em andamento (29/12/2026), a pedido do dono:** criar o máximo de temas, em levas lidas, conferidas e publicadas uma a uma. Os planejados que repetiam os 58 temas de 28/12 saíram da lista. Ordem de publicação: juntar, esperar a montagem do site e rodar **Deploy Fly.io** no modo `temas`. As turmas recursais de SC e o TRF4 de 2024 estão na pesquisa e foram conferidos no endereço real. Continua sozinha só a atualização semanal, que volta em 10/1/2027, depois do recesso. Falta: TRF4 de 2022, e os tribunais de `indexador/pendentes.json`. Ficou para depois: resumos do TJPR nos temas e mais temas.
 
