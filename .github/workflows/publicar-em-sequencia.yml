@@ -1,0 +1,64 @@
+# Publica uma leva inteira sem ninguém acompanhando: espera os repositórios de dados, monta o site e atualiza o Fly.
+# Só roda à mão. Para no primeiro erro, e aí o site no ar fica como estava.
+name: Publicar em sequência (dados, site e Fly)
+on:
+  workflow_dispatch:
+    inputs:
+      esperar:
+        description: "Execuções a esperar antes, separadas por espaço. Ex.: jurisprudencia-dados-6:52636433774. Vazio: começa pelo site"
+        type: string
+        default: ""
+permissions: { contents: read, actions: write }
+concurrency: { group: publicar-em-sequencia, cancel-in-progress: false }
+jobs:
+  sequencia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env: { GH_TOKEN: "${{ github.token }}", ESPERAR: "${{ inputs.esperar }}" }
+    steps:
+      - name: Preparar
+        run: |
+          cat > "$RUNNER_TEMP/f.sh" <<'FIM'
+          R=repos/$GITHUB_REPOSITORY/actions
+          # espera a execução terminar; só passa se deu certo
+          espera() {
+            local l=""
+            for _ in $(seq 1 200); do
+              l=$(gh api "$1" -q '"\(.status) \(.conclusion)"' 2>/dev/null) || l=""
+              [[ "$l" == completed* ]] && break
+              sleep 60
+            done
+            echo "$2: ${l:-sem resposta}" | tee -a "$GITHUB_STEP_SUMMARY"
+            [ "$l" = "completed success" ] || { echo "::error::$2 não terminou bem. O site no ar continua como estava."; return 1; }
+          }
+          # aciona um workflow daqui e devolve o número da execução nova
+          aciona() {
+            local w=$1 antes id=""; shift
+            antes=$(gh api "$R/workflows/$w/runs?event=workflow_dispatch&per_page=1" -q '.workflow_runs[0].id // 0') || return 1
+            gh api -X POST "$R/workflows/$w/dispatches" -f ref=main "$@" || return 1
+            for _ in $(seq 1 30); do
+              sleep 10
+              id=$(gh api "$R/workflows/$w/runs?event=workflow_dispatch&per_page=1" -q '.workflow_runs[0].id // 0') || id=0
+              [ "$id" -gt "$antes" ] && { echo "$id"; return 0; }
+            done
+            return 1
+          }
+          FIM
+      - name: Esperar os repositórios de dados
+        if: inputs.esperar != ''
+        run: |
+          . "$RUNNER_TEMP/f.sh"
+          for x in $ESPERAR; do
+            [[ "$x" =~ ^[A-Za-z0-9_.-]+:[0-9]+$ ]] || { echo "::error::Não entendi: $x"; exit 1; }
+            espera "repos/$GITHUB_REPOSITORY_OWNER/${x%%:*}/actions/runs/${x##*:}" "${x%%:*}"
+          done
+      - name: Montar e publicar o site
+        run: |
+          . "$RUNNER_TEMP/f.sh"
+          id=$(aciona coleta-semanal.yml); echo "site: execução $id"
+          espera "$R/runs/$id" "Site"
+      - name: Atualizar o Fly
+        run: |
+          . "$RUNNER_TEMP/f.sh"
+          id=$(aciona deploy-fly.yml -f "inputs[modo]=completo"); echo "fly: execução $id"
+          espera "$R/runs/$id" "Fly"
