@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelos de petição com jurisprudência | Ementário</title>
+<meta name="description" content="Monte de graça a petição inicial ou a contestação com lei, súmulas e decisões do STJ e do TJSC. Complete os fatos e baixe em Word. Nada sai do seu aparelho.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="cor.js"></script>
+<link rel="stylesheet" href="estilo.css">
+<link rel="modulepreload" href="peticoes.js">
+<link rel="modulepreload" href="nucleo/peticao.js">
+<link rel="modulepreload" href="formatar.js">
+<link rel="modulepreload" href="nucleo/texto.js">
+<link rel="modulepreload" href="guardados.js">
+</head>
+<body class="pagina-peticoes">
+<header class="topo">
+  <div class="largura cabeca"><a class="nome" href="./"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M3 1h20v5H3z" fill="var(--r-aceitou)"/><path d="M0 8.500h20v5H0z" fill="var(--r-parte)"/><path d="M5 16h20v5H5z" fill="var(--r-negou)"/></svg>Ementário</a><nav class="abas" aria-label="Páginas do site"><a href="./" class="inicio"><span class="so-largo">Pesquisa</span><span class="so-cel">Busca</span></a><a href="entendimentos.html">Temas</a><a href="peticoes.html" aria-current="page">Petições</a><a href="calculos.html">Cálculos</a><a href="pasta.html"><span class="so-largo">Minha pasta</span><span class="so-cel">Pasta</span> <span data-pasta hidden></span></a></nav></div>
+  <div class="capa topo-conta"><div class="largura">
+    <a href="peticoes.html" class="voltar" id="voltar" hidden>Todas as petições</a>
+    <h1 id="titulo">Petições</h1>
+    <p id="descricao">Escolha o caso. O site junta a lei, as súmulas e as decisões. Você completa os fatos e baixa em Word.</p>
+    <div class="ordem lados-peticao" id="lados" role="group" aria-label="De que lado você está" hidden></div>
+  </div></div>
+</header>
+<main class="largura">
+<section id="catalogo"><div id="modelos"><p class="carregando">Carregando…</p></div>
+  <div class="como-peticao">
+    <h2>Antes de usar</h2>
+    <ul>
+      <li>É um modelo para revisar, não uma promessa de resultado. Confira os fatos, os prazos e as decisões antes de protocolar.</li>
+      <li>No Juizado Especial Cível dá para entrar sem advogado em causas de até 20 salários mínimos. Acima disso, na vara cível e nos recursos, é preciso advogado ou Defensoria.</li>
+      <li>É gratuito, não usa inteligência artificial para montar o texto e nada do que você escreve sai do aparelho.</li>
+    </ul>
+    <p class="nota">Os dados pedidos em cada caso seguem a estrutura dos <a href="https://www.tjdft.jus.br/servicos/distribuicao-e-atendimento/modelos-de-peticao" target="_blank" rel="noopener">modelos de petição do TJDFT</a>. Os argumentos e os textos são do Ementário.</p>
+  </div>
+</section>
+<div class="oficina" id="oficina" hidden>
+  <form id="ficha" autocomplete="off" novalidate></form>
+  <section id="peca" aria-labelledby="tituloPeca">
+    <div class="acoes-peca"><h2 id="tituloPeca">Sua petição</h2><p id="faltam" role="status"></p>
+      <div class="acoes"><button type="button" class="botao cheio" id="baixar">Baixar em Word</button><button type="button" class="botao" id="copiar">Copiar texto</button><button type="button" class="botao leve" id="imprimir">Imprimir</button></div></div>
+    <article class="folha-peca" id="folha" aria-label="Texto da petição"></article>
+    <p class="nota sem-impressao">Modelo para revisar. Antes de protocolar, abra cada decisão, confira os fatos e os prazos e, se puder, peça a leitura de alguém da advocacia, da Defensoria ou do atendimento do Juizado.</p>
+  </section>
+</div>
+</main>
+<div class="barra-total" id="barra" hidden><div class="largura"><span><small>Sua petição</small><b id="barraTexto"></b></span><button type="button" id="verPeca">Ver a petição</button></div></div>
+<div class="recado" id="recado" role="status" hidden></div>
+<footer class="pe"><div class="largura">
+  <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>
+  <p><a href="sobre.html">Como funciona</a><a href="ia.html">Perguntar pela sua IA</a><a href="cobertura.html">O que já está na base</a><a href="sobre.html#remocao">Pedir remoção de dados pessoais</a><a href="https://github.com/arthurbcanfild/projeto-jurisprudencia">Contribuir com o projeto</a></p>
+</div></footer>
+<noscript><p class="largura">Esta página precisa de JavaScript ligado.</p></noscript>
+<script type="module" src="peticoes.js"></script>
+</body>
+</html>

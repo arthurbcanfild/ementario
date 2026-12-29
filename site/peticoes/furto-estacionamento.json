@@ -1,0 +1,774 @@
+{
+ "slug": "furto-estacionamento",
+ "titulo": "Furto ou dano em estacionamento",
+ "area": "Civil",
+ "frase": "Carro, moto, bicicleta ou objeto levado ou danificado na vaga de loja, shopping, hotel ou estacionamento.",
+ "modelo": {
+  "nome": "modelo 19.3 do TJDFT (furto de veículo em estacionamento)",
+  "link": "https://www.tjdft.jus.br/servicos/distribuicao-e-atendimento/modelos-de-peticao"
+ },
+ "empresa": {
+  "autor": false,
+  "reu": true
+ },
+ "juizo": "jec",
+ "avisos": [
+  "Em garagem de condomínio a regra é outra: o condomínio só responde se a convenção disser. Este modelo não serve para esse caso.",
+  "O prazo costuma ser de cinco anos no consumo (art. 27 do CDC), contado de quando a pessoa soube do dano e de quem o causou."
+ ],
+ "autor": {
+  "quem": "Cliente ou dono do veículo",
+  "outro": "Loja, shopping, hotel ou estacionamento",
+  "acao": "AÇÃO DE INDENIZAÇÃO POR DANOS MATERIAIS E MORAIS",
+  "campos": [
+   {
+    "id": "data",
+    "nome": "Dia do fato",
+    "tipo": "data"
+   },
+   {
+    "id": "hora",
+    "nome": "Horário aproximado",
+    "tipo": "texto",
+    "ex": "19h30"
+   },
+   {
+    "id": "local",
+    "nome": "Estabelecimento e endereço da vaga",
+    "tipo": "texto",
+    "ex": "Supermercado Central, Rua das Flores, 100, Centro"
+   },
+   {
+    "id": "bem",
+    "nome": "O que foi levado ou danificado",
+    "tipo": "texto",
+    "ex": "o automóvel Fiat Uno 2015, placa ABC1D23",
+    "ajuda": "Escreva com artigo: “a motocicleta…”, “a bicicleta…”."
+   },
+   {
+    "id": "visita",
+    "nome": "O que você foi fazer no local",
+    "tipo": "texto",
+    "ex": "fazer compras"
+   },
+   {
+    "id": "fato",
+    "nome": "O que encontrou ao voltar",
+    "tipo": "longo",
+    "ex": "o veículo não estava mais na vaga"
+   },
+   {
+    "id": "registro",
+    "nome": "Boletim de ocorrência",
+    "tipo": "texto",
+    "ex": "nº 00123/2026, da 1ª Delegacia de Polícia de Lages"
+   },
+   {
+    "id": "resposta",
+    "nome": "O que a empresa respondeu",
+    "tipo": "longo",
+    "ex": "negou o pagamento por e-mail em 10/3/2026"
+   },
+   {
+    "id": "sinais",
+    "nome": "Sinais de segurança ou controle na vaga",
+    "tipo": "longo",
+    "ex": "cancela, tíquete, câmeras e muro em volta"
+   },
+   {
+    "id": "pessoas",
+    "nome": "Provas que você tem do fato no local",
+    "tipo": "longo",
+    "ex": "cupom de compra das 19h12, tíquete de entrada e uma testemunha"
+   },
+   {
+    "id": "violencia",
+    "nome": "Como foi o roubo e em que ponto da área",
+    "tipo": "longo",
+    "ex": "um homem armado abordou a parte autora ao lado da cancela de saída"
+   },
+   {
+    "id": "objetos",
+    "nome": "Objetos levados e a prova de cada um",
+    "tipo": "longo",
+    "ex": "um notebook (nota fiscal anexa) e uma mochila"
+   },
+   {
+    "id": "abalo",
+    "nome": "Consequências além do prejuízo",
+    "tipo": "longo",
+    "ex": "ficou 40 dias sem carro para trabalhar e foi seis vezes à loja sem solução"
+   },
+   {
+    "id": "valor_bem",
+    "nome": "Valor do veículo ou do conserto",
+    "tipo": "valor",
+    "soma": true
+   },
+   {
+    "id": "valor_objetos",
+    "nome": "Valor dos objetos",
+    "tipo": "valor",
+    "soma": true
+   },
+   {
+    "id": "valor_moral",
+    "nome": "Dano moral pedido",
+    "tipo": "valor",
+    "soma": true
+   }
+  ],
+  "fatos": [
+   "No dia {data}, por volta das {hora}, a parte autora deixou {bem} no estacionamento de {local}, onde foi {visita}.",
+   "Ao retornar, constatou que {fato}. A ocorrência foi registrada no boletim {registro}.",
+   {
+    "se": "roubo",
+    "texto": "O crime ocorreu no interior do estacionamento, onde {violencia}."
+   },
+   "Procurada para resolver a questão sem processo, a parte ré {resposta}. Diante disso, foi necessária a presente ação."
+  ],
+  "argumentos": [
+   {
+    "id": "guarda",
+    "titulo": "Quem oferece estacionamento responde pelo furto ou dano",
+    "topico": "Da responsabilidade objetiva da parte ré",
+    "marcado": true,
+    "quando": "Serve para furto, arrombamento ou batida em vaga de loja, mercado, shopping, hotel ou estacionamento pago.",
+    "fontes": [
+     "STJ S130",
+     "CDC 14"
+    ],
+    "texto": [
+     "A relação entre as partes é de consumo, pois a vaga de estacionamento integra o serviço oferecido à clientela. Nos termos do art. 14 do Código de Defesa do Consumidor, o fornecedor responde, independentemente da existência de culpa, pelos danos causados por defeito na prestação do serviço.",
+     "Em caso de furto ou dano em estacionamento, essa responsabilidade está consolidada na Súmula 130 do Superior Tribunal de Justiça:"
+    ],
+    "transcreva": [
+     "STJ S130"
+    ],
+    "cite": [
+     "STJ-1488298",
+     "TJSC-321782400585120002669523045689"
+    ],
+    "trechos": {
+     "STJ-1488298": "2. O acórdão recorrido consignou expressamente que os estabelecimentos comerciais respondem objetivamente pelos danos decorrentes de furto ocorrido em estacionamento disponibilizado aos consumidores, reconhecendo, com base no conjunto probatório dos autos, a presença do dano e do nexo causal, bem como a ausência de elementos aptos a afastar a responsabilidade da recorrente.",
+     "TJSC-321782400585120002669523045689": "(i) a relação de consumo configura-se pela disponibilização de serviço acessório destinado à atração de clientela, sendo desnecessária a comprovação de aquisição de produtos para o reconhecimento do dever de segurança; [...] (iv) o furto ocorrido em estacionamento constitui risco inerente à atividade econômica, não caracterizando fortuito externo, inexistindo prova de culpa exclusiva da vítima ou de fato de terceiro apto a romper o nexo causal;"
+    },
+    "caso": [
+     "No caso concreto, a parte autora era cliente e deixou {bem} em vaga oferecida pela parte ré. Estão presentes o defeito do serviço, o dano e o nexo causal. Logo, impõe-se o dever de indenizar."
+    ],
+    "rebate": [
+     "Embora existam decisões que afastam a indenização quando a vaga é simples extensão da via pública, essa não é a situação dos autos, em que a vaga integra o serviço prestado pela parte ré."
+    ],
+    "contra": "As decisões contrárias tratam de vaga aberta a qualquer pessoa, sem cancela, vigia ou controle, ou de quem parou ali sem ser cliente.",
+    "aceitou": [
+     "STJ-000840447",
+     "STJ-1488298",
+     "STJ-927875",
+     "STJ-1516922",
+     "STJ-1439167",
+     "STJ-956491",
+     "STJ-936851",
+     "STJ-1477501",
+     "TJSC-321782400585120002669523045689",
+     "TJSC-321675271088090756676129477857",
+     "TJSC-321747068608510010893441147330",
+     "TJSC-321773254151034650779967542470",
+     "TJSC-321717963076408582752430790811",
+     "TJSC-321756723802161983025936153518",
+     "TJSC-321725496696476016621448924764",
+     "TJSC-321756745823684711188528669192",
+     "TJSC-321756763418023965190068726423",
+     "TJSC-321796335245853628684148150325",
+     "TJSC-321793902791300044204361505008",
+     "TJSC-321776961204452826557901144216",
+     "TJSC-321761949615727532474132910248",
+     "TJSC-321746472902254770731030629733",
+     "TJSC-321734545002353938140245236238"
+    ],
+    "recusou": [
+     "STJ-1480196",
+     "TJSC-321783097884603085341370885745",
+     "TJSC-321758204179963035071377900831",
+     "TJSC-321701350479634229429604540775",
+     "TJSC-321741282312018729996709429629",
+     "TJSC-321747139668603612303189113209"
+    ]
+   },
+   {
+    "id": "gratuita",
+    "titulo": "Vaga gratuita não livra a empresa",
+    "topico": "Da irrelevância da gratuidade da vaga",
+    "marcado": false,
+    "quando": "Use se a vaga era de graça ou se a empresa já disse que “não cobra pelo estacionamento”.",
+    "fontes": [
+     "CDC 14 §1"
+    ],
+    "texto": [
+     "A ausência de cobrança pela vaga não afasta a responsabilidade do fornecedor. O estacionamento gratuito atrai clientela e traz vantagem econômica indireta ao estabelecimento, que responde pela segurança que o consumidor dele pode esperar, conforme o art. 14, § 1º, do Código de Defesa do Consumidor."
+    ],
+    "cite": [
+     "STJ-1450789",
+     "TJSC-321782400585120002669523045689"
+    ],
+    "trechos": {
+     "STJ-1450789": "2. O Superior Tribunal de Justiça, conferindo interpretação extensiva à Súmula 130/STJ, entende que estabelecimentos comerciais, tais como grandes shoppings centers e hipermercados, ao oferecerem estacionamento, ainda que gratuito, respondem pelos assaltos à mão armada praticados contra os clientes quando, apesar de o estacionamento não ser inerente à natureza do serviço prestado, gera legítima expectativa de segurança ao cliente em troca dos benefícios financeiros indiretos decorrentes desse acréscimo de conforto aos consumidores.",
+     "TJSC-321782400585120002669523045689": "(iii) a circunstância de o estacionamento ser gratuito, aberto ou eventualmente utilizado por terceiros não afasta o dever de guarda quando integrado ao estabelecimento comercial e oferecido como comodidade ao consumidor;"
+    },
+    "caso": [
+     "No caso concreto, a área contava com {sinais}, elementos que geraram na parte autora a legítima expectativa de que o bem estaria protegido. Assim, a gratuidade da vaga não exime a parte ré do dever de indenizar."
+    ],
+    "rebate": [
+     "Embora haja decisões que afastam a responsabilidade em estacionamento gratuito, elas se referem a área aberta, sem controle de acesso e sem vigilância, o que não corresponde às características do local dos fatos."
+    ],
+    "contra": "É o ponto mais disputado. Quando a vaga é aberta, gratuita e sem nenhum controle, muitas decisões livram a empresa. Descreva bem câmeras, cancela, muro ou vigia.",
+    "aceitou": [
+     "STJ-1450789",
+     "TJSC-321782400585120002669523045689",
+     "TJSC-321717963076408582752430790811",
+     "TJSC-321725496696476016621448924764",
+     "TJSC-321761949615727532474132910248"
+    ],
+    "recusou": [
+     "STJ-957673",
+     "STJ-1480196",
+     "TJSC-321783097884603085341370885745",
+     "TJSC-321758204179963035071377900831",
+     "TJSC-321701350479634229429604540775",
+     "TJSC-321712334538497905931774371752",
+     "TJSC-321741282312018729996709429629",
+     "TJSC-321747139668603612303189113209",
+     "TJSC-321790017958274256457053454002",
+     "TJSC-321716989199378663149574566039"
+    ]
+   },
+   {
+    "id": "provas",
+    "titulo": "As provas mostram que o fato aconteceu ali",
+    "topico": "Da prova dos fatos e do ônus da parte ré",
+    "marcado": true,
+    "quando": "Vale para quase todo caso: a dúvida sobre o local é o que mais derruba esse tipo de pedido.",
+    "fontes": [
+     "CDC 6 VIII",
+     "CDC 14 §3 I II",
+     "CPC 400"
+    ],
+    "texto": [
+     "Cabe ao fornecedor demonstrar que o defeito do serviço não existiu ou que houve culpa exclusiva do consumidor ou de terceiro, conforme o art. 14, § 3º, do Código de Defesa do Consumidor. Além disso, o art. 6º, VIII, do mesmo Código autoriza a inversão do ônus da prova em favor do consumidor.",
+     "As gravações das câmeras e o registro de entrada e saída de veículos, quando existentes, estão em poder da parte ré. Se ela deixar de apresentá-los depois de determinação judicial, os fatos que se pretendia provar podem ser admitidos como verdadeiros, na forma do art. 400 do Código de Processo Civil."
+    ],
+    "cite": [
+     "TJSC-321782400585120002669523045689",
+     "TJSC-321776961204452826557901144216"
+    ],
+    "trechos": {
+     "TJSC-321782400585120002669523045689": "2. O boletim de ocorrência, corroborado por prova testemunhal coerente, é suficiente para comprovar o furto e o nexo causal, inexistindo excludente de responsabilidade quando o evento decorre de risco inerente à atividade econômica.",
+     "TJSC-321776961204452826557901144216": "3.4. A ausência de apresentação, pela empresa hoteleira, das gravações do sistema de monitoramento, embora judicialmente requisitadas, autoriza a presunção de veracidade dos fatos que se pretendia provar por meio da exibição, nos termos do art. 400 do CPC. 3.5. As empresas que disponibilizam estacionamento a clientes respondem objetivamente por danos e furtos ocorridos no local, por se tratar de fortuito interno inerente ao risco do empreendimento."
+    },
+    "caso": [
+     "No caso concreto, o fato está demonstrado pelo boletim de ocorrência {registro} e por {pessoas}. Esses elementos confirmam o dia, o horário e o local indicados na inicial."
+    ],
+    "rebate": [
+     "Embora parte da jurisprudência considere insuficiente o boletim de ocorrência isolado, ele vem acompanhado, aqui, de outros elementos que confirmam a narrativa."
+    ],
+    "contra": "Só o boletim de ocorrência não bastou em três casos lidos. Junte tíquete, cupom, foto, extrato do cartão ou testemunha, e peça as gravações por escrito o quanto antes, porque elas são apagadas.",
+    "aceitou": [
+     "TJSC-321675271088090756676129477857",
+     "TJSC-321782400585120002669523045689",
+     "TJSC-321793902791300044204361505008",
+     "TJSC-321776961204452826557901144216",
+     "TJSC-321746472902254770731030629733"
+    ],
+    "recusou": [
+     "TJSC-321681736327516300312986482525",
+     "TJSC-321762877024426906333258642609",
+     "TJSC-321701350479634229429604540775"
+    ]
+   },
+   {
+    "id": "roubo",
+    "titulo": "Roubo com arma também gera o dever de indenizar",
+    "topico": "Do roubo como risco da atividade",
+    "marcado": false,
+    "quando": "Use só se houve arma ou ameaça. É mais forte em shopping, área fechada, com cancela ou controle de entrada.",
+    "fontes": [
+     "CDC 14 §3 II"
+    ],
+    "texto": [
+     "Nos termos do art. 14, § 3º, II, do Código de Defesa do Consumidor, apenas a culpa exclusiva de terceiro afasta a responsabilidade do fornecedor. O roubo praticado em estacionamento que gera no cliente a expectativa de segurança constitui fortuito interno, integra o risco do empreendimento e não rompe o nexo causal."
+    ],
+    "cite": [
+     "STJ-000837580",
+     "STJ-1450789",
+     "TJSC-321751542989599354295626455045"
+    ],
+    "trechos": {
+     "STJ-000837580": "6. Roubo na cancela do estabelecimento comercial. O shopping center e o estacionamento vinculado podem ser responsabilizados por defeitos na prestação do serviço não só quando o consumidor se encontra efetivamente dentro da área assegurada, mas também quando se submete à cancela para ingressar no estabelecimento comercial. [...] O fato de terceiro não será capaz de afastar o dever do fornecedor de indenizar a vítima do evento lesivo caso se insira nos riscos inerentes à atividade empresarial e no padrão mínimo de segurança que se espera de seu exercício.",
+     "STJ-1450789": "2. O Superior Tribunal de Justiça, conferindo interpretação extensiva à Súmula 130/STJ, entende que estabelecimentos comerciais, tais como grandes shoppings centers e hipermercados, ao oferecerem estacionamento, ainda que gratuito, respondem pelos assaltos à mão armada praticados contra os clientes quando, apesar de o estacionamento não ser inerente à natureza do serviço prestado, gera legítima expectativa de segurança ao cliente em troca dos benefícios financeiros indiretos decorrentes desse acréscimo de conforto aos consumidores.",
+     "TJSC-321751542989599354295626455045": "3. A responsabilidade da instituição de ensino é objetiva, nos termos do art. 14 do Código de Defesa do Consumidor, sendo inaplicável a exclusão por culpa de terceiro quando demonstrada falha na segurança interna."
+    },
+    "caso": [
+     "No caso concreto, a abordagem ocorreu na área de estacionamento oferecida e controlada pela parte ré. Trata-se, portanto, de risco próprio do serviço, que não exclui a responsabilidade."
+    ],
+    "rebate": [
+     "Embora o Superior Tribunal de Justiça afaste a indenização quando o estacionamento é aberto, gratuito e de livre acesso, as características do local dos fatos são diversas e geravam expectativa concreta de segurança."
+    ],
+    "contra": "O tema divide os tribunais. O STJ livra a empresa quando a vaga é aberta, gratuita e de livre acesso, porque trata o roubo como fato de fora do serviço.",
+    "aceitou": [
+     "STJ-000837580",
+     "STJ-1450789",
+     "STJ-000862955",
+     "STJ-000858304",
+     "TJSC-321706819301225658472995293520",
+     "TJSC-321756672927126521090652564295",
+     "TJSC-321756666202149546709946624563",
+     "TJSC-321756716601992396255385850876",
+     "TJSC-321751542989599354295626455045"
+    ],
+    "recusou": [
+     "STJ-1478494",
+     "STJ-1469067",
+     "STJ-957673",
+     "STJ-000800680",
+     "STJ-000820294",
+     "STJ-000833763",
+     "TJSC-321712334538497905931774371752",
+     "TJSC-321790017958274256457053454002",
+     "TJSC-321691619232555342579139078384"
+    ]
+   },
+   {
+    "id": "fipe",
+    "titulo": "O veículo vale a Tabela FIPE do dia do furto",
+    "topico": "Do valor do dano material",
+    "marcado": false,
+    "quando": "Use se o carro ou a moto não foi recuperado.",
+    "fontes": [
+     "CC 944"
+    ],
+    "texto": [
+     "A indenização mede-se pela extensão do dano, nos termos do art. 944 do Código Civil. Na subtração de veículo, o prejuízo corresponde ao valor de mercado do bem na data do fato, em regra indicado pela Tabela FIPE, salvo prova de depreciação específica."
+    ],
+    "cite": [
+     "STJ-1516922",
+     "TJSC-321756763418023965190068726423"
+    ],
+    "trechos": {
+     "STJ-1516922": "2. Adotado o princípio da reparação integral (art. 944 do Código Civil), a indenização pela subtração de veículo deve corresponder ao valor que a vítima poderia ter obtido, caso decidisse alienar o bem no mercado na data do evento danoso. Esse valor coincide, em regra, com o indicado pela Tabela FIPE, salvo prova de depreciação singular do veículo. O preço pago na aquisição do bem, em momento anterior, não mede o prejuízo sofrido.",
+     "TJSC-321756763418023965190068726423": "AUSÊNCIA DE PROVA DO ESTADO DO VEÍCULO À ÉPOCA DO SINISTRO. INDENIZAÇÃO QUE DEVE OBSERVAR O VALOR CORRESPONDENTE À TABELA FIPE DO AUTOMÓVEL NA DATA DA OCORRÊNCIA."
+    },
+    "caso": [
+     "No caso concreto, a consulta à Tabela FIPE anexa indica o valor de {valor_bem} para {bem} na data do fato. Esse é o montante devido a título de dano material."
+    ],
+    "aceitou": [
+     "STJ-1516922",
+     "STJ-956491",
+     "TJSC-321756763418023965190068726423"
+    ],
+    "recusou": []
+   },
+   {
+    "id": "objetos",
+    "titulo": "Os objetos levados de dentro do veículo também são pagos",
+    "topico": "Dos objetos que estavam no veículo",
+    "marcado": false,
+    "quando": "Use se levaram bolsa, notebook, dinheiro, cartões ou outros bens.",
+    "fontes": [
+     "CDC 6 VI"
+    ],
+    "texto": [
+     "A efetiva reparação dos danos patrimoniais é direito básico do consumidor, previsto no art. 6º, VI, do Código de Defesa do Consumidor, e alcança os bens que se encontravam no interior do veículo."
+    ],
+    "cite": [
+     "STJ-1439167",
+     "TJSC-321746472902254770731030629733"
+    ],
+    "trechos": {
+     "STJ-1439167": "1. Não há falar em culpa exclusiva da vítima quando o consumidor deposita sua confiança em estacionamento privado, o que atrai a responsabilidade solidária das rés, em consonância com a Súmula n. 130/STJ.",
+     "TJSC-321746472902254770731030629733": "RESPONSABILIDADE POR FURTO EM VEÍCULO DEIXADO A SEU CUIDADO. CONTRATO DE DEPÓSITO. SÚMULA 130 DO STJ. RISCO INERENTE À ATIVIDADE. FORTUITO INTERNO. [...] EXISTÊNCIA DOS MONTANTES IGUALMENTE DEMONSTRADA. CONDENAÇÃO MANTIDA."
+    },
+    "caso": [
+     "No caso concreto, a subtração alcançou também {objetos}, no valor total de {valor_objetos}. A existência e o valor dos bens estão demonstrados pelos documentos anexos, de modo que a indenização deve incluí-los."
+    ],
+    "contra": "Objeto sem prova não é pago. Junte nota fiscal, foto, extrato ou testemunha de cada item.",
+    "aceitou": [
+     "STJ-1477501",
+     "STJ-1439167",
+     "TJSC-321756723802161983025936153518",
+     "TJSC-321746472902254770731030629733",
+     "TJSC-321734545002353938140245236238"
+    ],
+    "recusou": [
+     "TJSC-321784723554165746373346088302"
+    ]
+   },
+   {
+    "id": "moral",
+    "titulo": "Houve dano moral, e não só aborrecimento",
+    "topico": "Do dano moral",
+    "marcado": false,
+    "quando": "Use se houve violência, privação longa do veículo ou muitas tentativas sem solução. No simples furto, costuma ser negado.",
+    "fontes": [
+     "CDC 6 VI",
+     "CC 186",
+     "CC 927"
+    ],
+    "texto": [
+     "A reparação do dano moral tem amparo nos arts. 186 e 927 do Código Civil e no art. 6º, VI, do Código de Defesa do Consumidor. Em caso de furto ou dano em estacionamento, ela é devida quando as consequências ultrapassam o prejuízo patrimonial e atingem de forma concreta a rotina, o tempo ou a tranquilidade do consumidor."
+    ],
+    "cite": [
+     "STJ-1439167",
+     "TJSC-321784723554165746373346088302"
+    ],
+    "trechos": {
+     "STJ-1439167": "2. O valor arbitrado a título de dano moral não se revela teratológico ou irrisório, pois considerou não apenas o furto, mas também o desvio produtivo do consumidor",
+     "TJSC-321784723554165746373346088302": "DANOS MORAIS. PERDA TOTAL DE VEÍCULO SOB A GUARDA DO ESTABELECIMENTO. SITUAÇÃO QUE EXTRAPOLA O MERO ABORRECIMENTO COTIDIANO. PRIVAÇÃO PROLONGADA DO AUTOMÓVEL E TRANSTORNOS DECORRENTES DO SINISTRO."
+    },
+    "caso": [
+     "No caso concreto, a parte autora {abalo}. Essas circunstâncias superam o mero aborrecimento e justificam a compensação por dano moral, que se requer seja fixada em {valor_moral}."
+    ],
+    "rebate": [
+     "Embora o furto de bem, isoladamente, não gere dano moral presumido, o pedido se apoia nas consequências concretas descritas acima."
+    ],
+    "contra": "No furto comum, o TJSC costuma pagar só o prejuízo material. O dano moral precisa de fato concreto.",
+    "aceitou": [
+     "STJ-1439167",
+     "STJ-956491",
+     "STJ-000837580",
+     "STJ-000862955",
+     "STJ-1477501",
+     "TJSC-321706819301225658472995293520",
+     "TJSC-321756716601992396255385850876",
+     "TJSC-321784723554165746373346088302"
+    ],
+    "recusou": [
+     "TJSC-321747068608510010893441147330",
+     "TJSC-321717963076408582752430790811",
+     "TJSC-321756745823684711188528669192",
+     "TJSC-321756763418023965190068726423",
+     "TJSC-321796335245853628684148150325",
+     "TJSC-321793902791300044204361505008",
+     "TJSC-321734545002353938140245236238"
+    ]
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "provas",
+    "texto": "a inversão do ônus da prova e a determinação para que a parte ré apresente as gravações das câmeras e o registro de entrada e saída do dia {data}"
+   },
+   {
+    "texto": "a condenação da parte ré ao pagamento de {valor_bem}, a título de dano material, com correção monetária e juros legais"
+   },
+   {
+    "se": "objetos",
+    "texto": "a condenação da parte ré ao pagamento de {valor_objetos}, relativos aos objetos subtraídos, com correção monetária e juros legais"
+   },
+   {
+    "se": "moral",
+    "texto": "a condenação da parte ré ao pagamento de {valor_moral}, a título de compensação por dano moral, com correção monetária e juros legais"
+   }
+  ],
+  "provas": [
+   "Boletim de ocorrência feito logo depois do fato",
+   "Tíquete, cupom de compra ou extrato do cartão com data e hora",
+   "Fotos do local, da cancela, das câmeras e do dano",
+   "Documento do veículo e consulta da Tabela FIPE do mês do furto",
+   "Orçamentos ou nota do conserto",
+   "Nome e endereço das testemunhas",
+   "Pedido das gravações feito à empresa e a resposta"
+  ]
+ },
+ "reu": {
+  "quem": "Loja, shopping, hotel ou estacionamento",
+  "outro": "Cliente ou dono do veículo",
+  "acao": "CONTESTAÇÃO",
+  "campos": [
+   {
+    "id": "pedido",
+    "nome": "O que a outra parte pede",
+    "tipo": "longo",
+    "ex": "o valor do veículo pela Tabela FIPE e R$ 10.000,00 de dano moral"
+   },
+   {
+    "id": "versao",
+    "nome": "O que aconteceu, na versão da empresa",
+    "tipo": "longo",
+    "ex": "não há registro de entrada do veículo no dia informado"
+   },
+   {
+    "id": "area",
+    "nome": "Como é a área das vagas",
+    "tipo": "longo",
+    "ex": "recuo da calçada, sem cancela, muro ou vigia, usado por qualquer pessoa"
+   },
+   {
+    "id": "falhas",
+    "nome": "O que falta nas provas da outra parte",
+    "tipo": "longo",
+    "ex": "há só o boletim de ocorrência, feito três dias depois"
+   },
+   {
+    "id": "crime",
+    "nome": "Como foi o roubo",
+    "tipo": "longo",
+    "ex": "dois homens armados chegaram pela rua e abordaram a vítima"
+   },
+   {
+    "id": "excesso",
+    "nome": "O que está cobrado a mais",
+    "tipo": "longo",
+    "ex": "o orçamento inclui peças sem relação com o dano"
+   }
+  ],
+  "fatos": [
+   "A parte autora pede {pedido}, sob a alegação de que o fato ocorreu em estacionamento mantido pela parte ré.",
+   "Os fatos, contudo, não ocorreram da forma narrada. Segundo apurou a parte ré, {versao}."
+  ],
+  "argumentos": [
+   {
+    "id": "aberta",
+    "titulo": "Vaga aberta e sem controle não cria dever de guarda",
+    "topico": "Da inexistência de dever de guarda",
+    "marcado": false,
+    "quando": "Use se a vaga é gratuita, aberta a qualquer pessoa e sem cancela, tíquete, câmeras ou vigia.",
+    "fontes": [
+     "STJ S130"
+    ],
+    "texto": [
+     "A Súmula 130 do Superior Tribunal de Justiça pressupõe estacionamento oferecido com estrutura apta a gerar no cliente legítima expectativa de segurança. A existência de vaga aberta ao público, sem controle de acesso, vigilância ou cobrança, não caracteriza, por si só, a assunção do dever de guarda."
+    ],
+    "cite": [
+     "STJ-957673",
+     "TJSC-321741282312018729996709429629",
+     "TJSC-321783097884603085341370885745"
+    ],
+    "trechos": {
+     "STJ-957673": "\"nos casos em que o estacionamento representa mera comodidade, sendo área aberta, gratuita e de livre acesso por todos, o estabelecimento comercial não pode ser responsabilizado por roubo à mão armada, fato de terceiro que exclui a responsabilidade, por se tratar de fortuito externo\" (EREsp n. 1.431.606/SP, relatora Ministra Maria Isabel Gallotti, Segunda Seção, julgado em 27/3/2019, DJe de 2/5/2019).",
+     "TJSC-321741282312018729996709429629": "ESTACIONAMENTO GRATUITO E DESPROVIDO DE CERCA OU CANCELA PARA CONTROLE DE ACESSO, CONSISTINDO EM SIMPLES EXTENSÃO DA CALÇADA, DISPONÍVEL TANTO PARA HÓSPEDES DO HOTEL COMO TERCEIROS. INVIABILIDADE DA RESPONSABILIZAÇÃO PRESTIGIADA PELA SÚMULA 130 DO STJ SE O DANO É ATRIBUÍVEL AO FATO DE TERCEIRO, CONSIDERANDO QUE O SINISTRO OCORREU NA MADRUGADA E NÃO HAVIA VIGILÂNCIA ESPECÍFICA.",
+     "TJSC-321783097884603085341370885745": "1. A incidência da Súmula 130 do STJ exige a demonstração de circunstâncias aptas a caracterizar a assunção do dever de guarda pelo estabelecimento comercial, não bastando a mera disponibilização de estacionamento. 2. Não responde o estabelecimento comercial pelos danos causados por terceiro em estacionamento externo, gratuito, aberto ao público e desprovido de controle de acesso ou estrutura de vigilância, por inexistir legítima expectativa de segurança do consumidor."
+    },
+    "caso": [
+     "No caso concreto, trata-se de {area}. Ausente estrutura de guarda, não há defeito do serviço nem dever de indenizar danos causados por terceiro."
+    ],
+    "rebate": [
+     "Embora haja condenações em casos de vaga gratuita, elas se referem a áreas que, pela estrutura, transmitiam segurança ao cliente, situação diversa da descrita acima."
+    ],
+    "contra": "Supermercado e shopping costumam perder mesmo com vaga gratuita. Câmeras no local já bastaram para condenar.",
+    "aceitou": [
+     "STJ-957673",
+     "STJ-1480196",
+     "TJSC-321783097884603085341370885745",
+     "TJSC-321758204179963035071377900831",
+     "TJSC-321701350479634229429604540775",
+     "TJSC-321712334538497905931774371752",
+     "TJSC-321741282312018729996709429629",
+     "TJSC-321747139668603612303189113209",
+     "TJSC-321790017958274256457053454002",
+     "TJSC-321716989199378663149574566039"
+    ],
+    "recusou": [
+     "STJ-1450789",
+     "TJSC-321782400585120002669523045689",
+     "TJSC-321717963076408582752430790811",
+     "TJSC-321725496696476016621448924764",
+     "TJSC-321761949615727532474132910248"
+    ]
+   },
+   {
+    "id": "fortuito",
+    "titulo": "Roubo com arma é fato de terceiro",
+    "topico": "Do fato exclusivo de terceiro",
+    "marcado": false,
+    "quando": "Use se houve arma e a área era aberta e de livre acesso.",
+    "fontes": [
+     "CDC 14 §3 II",
+     "CC 393"
+    ],
+    "texto": [
+     "Nos termos do art. 14, § 3º, II, do Código de Defesa do Consumidor, o fornecedor não responde quando o dano decorre de culpa exclusiva de terceiro. Do mesmo modo, o art. 393 do Código Civil afasta a responsabilidade pelos prejuízos resultantes de caso fortuito ou força maior.",
+     "O roubo à mão armada em área de livre acesso é fato estranho à atividade do estabelecimento e rompe o nexo causal."
+    ],
+    "cite": [
+     "STJ-957673",
+     "STJ-1478494",
+     "TJSC-321712334538497905931774371752"
+    ],
+    "trechos": {
+     "STJ-957673": "\"nos casos em que o estacionamento representa mera comodidade, sendo área aberta, gratuita e de livre acesso por todos, o estabelecimento comercial não pode ser responsabilizado por roubo à mão armada, fato de terceiro que exclui a responsabilidade, por se tratar de fortuito externo\" (EREsp n. 1.431.606/SP, relatora Ministra Maria Isabel Gallotti, Segunda Seção, julgado em 27/3/2019, DJe de 2/5/2019).",
+     "STJ-1478494": "10. Incide a Súmula n. 83 do STJ porque o entendimento do Tribunal de origem, ao reconhecer o fortuito externo em roubo mediante arma de fogo e afastar a responsabilidade do estabelecimento, está alinhado à orientação consolidada desta Corte.",
+     "TJSC-321712334538497905931774371752": "ESPAÇO EXTERNO, ABERTO, GRATUITO E DESPROVIDO DE CONTROLE DE ACESSO. MERA COMODIDADE. LIVRE ACESSO POR QUALQUER PESSOA. ADEMAIS, ACONTECIMENTO ALHEIO AO CONTROLE DO FORNECEDOR. FORTUITO EXTERNO. CAUSA EXCLUDENTE DE RESPONSABILIDADE."
+    },
+    "caso": [
+     "No caso concreto, {crime}. A parte ré não tinha meios de prever ou impedir a ação, praticada em área aberta a qualquer pessoa, o que caracteriza fortuito externo."
+    ],
+    "rebate": [
+     "Embora haja decisões em sentido contrário, elas tratam de área fechada ou controlada por cancela ou vigilância, características ausentes no local dos fatos."
+    ],
+    "contra": "Em shopping, área fechada ou com cancela, o STJ condena mesmo com arma.",
+    "aceitou": [
+     "STJ-957673",
+     "STJ-1478494",
+     "STJ-1469067",
+     "STJ-000800680",
+     "STJ-000820294",
+     "STJ-000833763",
+     "TJSC-321712334538497905931774371752",
+     "TJSC-321790017958274256457053454002",
+     "TJSC-321691619232555342579139078384"
+    ],
+    "recusou": [
+     "STJ-000837580",
+     "STJ-1450789",
+     "STJ-000862955",
+     "STJ-000858304",
+     "TJSC-321706819301225658472995293520",
+     "TJSC-321756672927126521090652564295",
+     "TJSC-321756666202149546709946624563",
+     "TJSC-321756716601992396255385850876",
+     "TJSC-321751542989599354295626455045"
+    ]
+   },
+   {
+    "id": "prova",
+    "titulo": "Não há prova de que o fato ocorreu ali",
+    "topico": "Da ausência de prova do fato e do nexo causal",
+    "marcado": true,
+    "quando": "Use se a outra parte juntou só o boletim de ocorrência ou o próprio relato.",
+    "fontes": [
+     "CPC 373 I",
+     "CDC 14 §3 I"
+    ],
+    "texto": [
+     "A responsabilidade objetiva dispensa a prova da culpa, mas não a do dano e do nexo causal. Nos termos do art. 373, I, do Código de Processo Civil, cabe à parte autora provar os fatos constitutivos do seu direito. E, conforme o art. 14, § 3º, I, do Código de Defesa do Consumidor, o fornecedor não responde quando o defeito do serviço não existiu."
+    ],
+    "cite": [
+     "TJSC-321681736327516300312986482525",
+     "TJSC-321762877024426906333258642609"
+    ],
+    "trechos": {
+     "TJSC-321681736327516300312986482525": "BOLETIM DE OCORRÊNCIA QUE, POR SI SÓ, NÃO É DOCUMENTO HÁBIL A DEMONSTRAR A OCORRÊNCIA DO FURTO. DEPOIMENTO DO SEGURADO COM NÍTIDO INTERESSE NO FEITO. PROVAS SEM VALOR PROBANTE E, PORTANTO, INSUFICIENTES PARA RESPONSABILIZAR A EMPRESA RÉ",
+     "TJSC-321762877024426906333258642609": "1. Boletim de ocorrência que não possui presunção absoluta de veracidade, tratando-se de mero registro unilateral, incapaz, por si só, de comprovar o local do sinistro. [...] 2. Ausência de comprovação mínima da ocorrência do fato constitutivo do direito. Responsabilidade objetiva nas relações de consumo que não dispensa prova do evento danoso e do nexo causal."
+    },
+    "caso": [
+     "No caso concreto, {falhas}. O boletim de ocorrência registra a versão de quem o solicitou e, sem outros elementos, não demonstra que o fato ocorreu no estacionamento da parte ré. Logo, o pedido deve ser julgado improcedente."
+    ],
+    "rebate": [
+     "Embora o boletim de ocorrência seja aceito quando acompanhado de testemunha, gravação ou comprovante de compra, esses elementos não constam dos autos."
+    ],
+    "contra": "Boletim feito na hora, somado a testemunha, cupom ou filmagem, foi aceito. Quem não mostrou as gravações pedidas pelo juiz perdeu: junte as imagens ou explique por que não existem.",
+    "aceitou": [
+     "TJSC-321681736327516300312986482525",
+     "TJSC-321762877024426906333258642609",
+     "TJSC-321701350479634229429604540775"
+    ],
+    "recusou": [
+     "TJSC-321675271088090756676129477857",
+     "TJSC-321782400585120002669523045689",
+     "TJSC-321793902791300044204361505008",
+     "TJSC-321776961204452826557901144216",
+     "TJSC-321746472902254770731030629733"
+    ]
+   },
+   {
+    "id": "moral",
+    "titulo": "Furto de bem não gera dano moral automático",
+    "topico": "Da inexistência de dano moral",
+    "marcado": false,
+    "quando": "Use se há pedido de dano moral e não houve violência.",
+    "fontes": [
+     "CPC 373 I"
+    ],
+    "texto": [
+     "O furto de bem causa, em regra, prejuízo de ordem patrimonial. O dano moral não se presume nessa hipótese e exige prova de repercussão concreta sobre direitos da personalidade, ônus que compete à parte autora, nos termos do art. 373, I, do Código de Processo Civil."
+    ],
+    "cite": [
+     "TJSC-321796335245853628684148150325",
+     "TJSC-321756763418023965190068726423"
+    ],
+    "trechos": {
+     "TJSC-321796335245853628684148150325": "(1) O prejuízo patrimonial decorrente do furto de bem em estacionamento de estabelecimento comercial, por si só, não configura dano moral, quando ausente demonstração de repercussão concreta sobre direitos da personalidade ou de perda relevante do tempo útil do consumidor;",
+     "TJSC-321756763418023965190068726423": "ELEMENTOS PROBATÓRIOS QUE NÃO CONFIRMAM A EXISTÊNCIA DE ABALO ANÍMICO QUE ULTRAPASSE O MERO DISSABOR. DANO NÃO PRESUMIDO. COMPENSAÇÃO INCABÍVEL."
+    },
+    "caso": [
+     "No caso concreto, a parte autora não demonstra consequência que ultrapasse o prejuízo material alegado. O pedido de compensação por dano moral, por conseguinte, não comporta acolhimento."
+    ],
+    "contra": "Houve condenação quando existiu violência, perda total do carro ou tempo perdido com muitas tentativas de solução.",
+    "aceitou": [
+     "TJSC-321747068608510010893441147330",
+     "TJSC-321717963076408582752430790811",
+     "TJSC-321756745823684711188528669192",
+     "TJSC-321756763418023965190068726423",
+     "TJSC-321796335245853628684148150325",
+     "TJSC-321793902791300044204361505008",
+     "TJSC-321734545002353938140245236238"
+    ],
+    "recusou": [
+     "STJ-1439167",
+     "STJ-956491",
+     "STJ-000837580",
+     "STJ-000862955",
+     "STJ-1477501",
+     "TJSC-321706819301225658472995293520",
+     "TJSC-321756716601992396255385850876",
+     "TJSC-321784723554165746373346088302"
+    ]
+   },
+   {
+    "id": "valor",
+    "titulo": "Só se paga o prejuízo provado",
+    "topico": "Dos limites da indenização",
+    "marcado": false,
+    "quando": "Use para limitar o valor, mesmo que a empresa seja condenada.",
+    "fontes": [
+     "CC 944",
+     "CC 402"
+    ],
+    "texto": [
+     "Em caso de condenação, a indenização deve corresponder ao prejuízo comprovado. Nos termos do art. 402 do Código Civil, as perdas e danos abrangem o que o credor efetivamente perdeu e o que razoavelmente deixou de lucrar, e o art. 944 do mesmo Código estabelece que a indenização se mede pela extensão do dano."
+    ],
+    "cite": [
+     "TJSC-321747068608510010893441147330",
+     "TJSC-321784723554165746373346088302"
+    ],
+    "trechos": {
+     "TJSC-321747068608510010893441147330": "Comprovado o dano emergente por meio da apresentação de documentos idôneos, como orçamentos ou notas fiscais, o montante da reparação será baseado no orçamento de menor valor, com vistas de menor onerar o causador do dano.",
+     "TJSC-321784723554165746373346088302": "AUSÊNCIA DE PROVA MÍNIMA DA EXISTÊNCIA DOS ITENS, DE SEUS RESPECTIVOS VALORES E DO EFETIVO NEXO CAUSAL ENTRE AS DESPESAS ALEGADAS E O EVENTO DANOSO. [...] LUCROS CESSANTES QUE NÃO SE PRESUMEM."
+    },
+    "caso": [
+     "No caso concreto, {excesso}. Assim, a parcela sem comprovação deve ser excluída, e eventual conserto deve observar o orçamento idôneo de menor valor."
+    ],
+    "contra": "O STJ não aceitou trocar a Tabela FIPE pelo preço que o dono pagou na compra do carro.",
+    "aceitou": [
+     "TJSC-321784723554165746373346088302",
+     "TJSC-321706819301225658472995293520",
+     "TJSC-321747068608510010893441147330",
+     "TJSC-321730388639164123374420028321"
+    ],
+    "recusou": [
+     "STJ-1516922",
+     "STJ-000884140"
+    ]
+   }
+  ],
+  "pedidos": [
+   {
+    "texto": "a improcedência dos pedidos"
+   },
+   {
+    "se": "moral",
+    "texto": "a rejeição do pedido de compensação por dano moral"
+   },
+   {
+    "se": "valor",
+    "texto": "subsidiariamente, em caso de condenação, a limitação da indenização ao prejuízo comprovado"
+   }
+  ],
+  "provas": [
+   "Contrato social e procuração ou carta de preposição",
+   "Fotos atuais da área das vagas e das placas",
+   "Gravações do dia ou declaração sobre o prazo em que são apagadas",
+   "Registro de entrada e saída de veículos, se houver",
+   "Nome e endereço das testemunhas"
+  ]
+ }
+}

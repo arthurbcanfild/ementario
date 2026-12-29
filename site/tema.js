@@ -175,6 +175,14 @@ const FERRAMENTAS = {
 const ferramentaDe = (slug) => FERRAMENTAS[slug] ?? (DANO_MORAL[slug] && [`dano-moral.html?a=${DANO_MORAL[slug]}`, "Veja quanto o TJSC fixa de dano moral", "Os valores desde 2024, por câmara, com o link de cada decisão."]);
 function ligarFerramenta() { const f = ferramentaDe(T.slug); if (f) $("resumo").insertAdjacentHTML("afterend", `<a class="chamada-ia" href="${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></a>`); }
 
+// Tema que já tem modelo de petição ganha o atalho; a lista vem do índice publicado
+async function ligarPeticao() {
+  try {
+    const r = await fetch("peticoes/indice.json"), m = r.ok && (await r.json()).find((x) => x.slug === T.slug); if (!m) return;
+    $("resumo").insertAdjacentHTML("afterend", `<a class="chamada-ia" href="peticoes.html?t=${m.slug}"><b>Monte a petição deste tema</b><span>Inicial ou contestação com a lei, as súmulas e as decisões. Você completa os fatos e baixa em Word.</span></a>`);
+  } catch { /* sem a lista, a página segue sem o atalho */ }
+}
+
 function desenharOficial() {
   const li = (x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<div>${x.falta ? "Questão: " : ""}${cortar(x.texto)}</div></li>`;
   const [pendentes, l] = [T.precedentes.filter((x) => x.semTese && !x.falta).sort((a, b) => ((a.desde ?? "") < (b.desde ?? "") ? 1 : -1)), T.precedentes.filter((x) => !x.semTese || x.falta)], casa = doTST() ? "TST" : "STJ";
@@ -273,7 +281,7 @@ try {
   $("area").textContent = `Temas · ${T.area}`;
   $("tudo").hidden = $("partes").hidden = false; $("tudo").classList.remove("so-resumo"); $("carregando").hidden = true;
   $("limites").innerHTML = `<p class="nota">São ${num(T.total)} acórdãos de ${dataBr(T.de)} a ${dataBr(T.ate)}, encontrados por uma pesquisa pronta. A base pode não ter todos os julgados. Recortes e quem recorreu saem de regras automáticas sobre a ementa e podem ter erro.</p>${doTST() ? `<p class="nota">No TST, o mesmo acórdão costuma tratar de vários assuntos. Aqui o resultado é o deste assunto, tirado do trecho da ementa que fala dele; na pesquisa, aparece o do recurso inteiro. Boa parte é agravo contra a decisão que barrou o recurso: quando ele é negado, em geral o TST não chegou a examinar o assunto.</p>` : ""}${T.avisos.map((a) => `<p class="nota">${esc(a)}</p>`).join("")}`;
-  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); ligarFerramenta(); desenharOrientacoes(); desenharLista();
+  desenharResumo(); desenharTribunais(); desenharFiltros(); desenharNumeros(); desenharOficial(); ligarFerramenta(); ligarPeticao(); desenharOrientacoes(); desenharLista();
   mostrarParte(!!location.hash);
   carregarOrientacoesForuns();
   window.addEventListener("hashchange", () => mostrarParte(true));

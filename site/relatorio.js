@@ -89,7 +89,10 @@ export function docxRelatorio(blocos){
     if(b.tipo==="quote")style='<w:pPr><w:ind w:left="360"/></w:pPr>';
     return `<w:p>${style}${r}</w:p>`;
   }).join("");
-  const estilos=[36,28,24,22].map((s,i)=>`<w:style w:type="paragraph" w:styleId="Heading${i+1}"><w:name w:val="heading ${i+1}"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="100"/></w:pPr><w:rPr><w:b/><w:sz w:val="${s}"/></w:rPr></w:style>`).join("");
+  return pacoteDocx(corpo,rels);
+}
+function pacoteDocx(corpo,rels=[],tamanhos=[36,28,24,22]){
+  const estilos=tamanhos.map((s,i)=>`<w:style w:type="paragraph" w:styleId="Heading${i+1}"><w:name w:val="heading ${i+1}"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="100"/></w:pPr><w:rPr><w:b/><w:sz w:val="${s}"/></w:rPr></w:style>`).join("");
   return zipArquivos({
     "[Content_Types].xml":`${cab}<Types xmlns="${NS}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`,
     "_rels/.rels":`${cab}<Relationships xmlns="${REL}"><Relationship Id="rId1" Type="${DOCREL}/officeDocument" Target="word/document.xml"/></Relationships>`,
@@ -97,4 +100,18 @@ export function docxRelatorio(blocos){
     "word/styles.xml":`${cab}<w:styles xmlns:w="${NS}/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:spacing w:after="120" w:line="320" w:lineRule="auto"/></w:pPr><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/></w:rPr></w:style>${estilos}</w:styles>`,
     "word/_rels/document.xml.rels":`${cab}<Relationships xmlns="${REL}"><Relationship Id="rId1" Type="${DOCREL}/styles" Target="styles.xml"/>${rels.join("")}</Relationships>`
   });
+}
+// Peça processual: texto justificado com recuo, citações em corpo menor e recuadas 4 cm, e em amarelo o que falta preencher.
+const PECA={
+  enderecamento:['<w:spacing w:after="600"/>',"<w:b/><w:caps/>"], acao:['<w:spacing w:before="240" w:after="240"/><w:jc w:val="center"/>',"<w:b/>"], centro:['<w:spacing w:before="360" w:after="120"/><w:jc w:val="center"/>',""],
+  p:['<w:spacing w:after="160" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="851"/><w:jc w:val="both"/>',""], item:['<w:spacing w:after="100" w:line="360" w:lineRule="auto"/><w:ind w:left="567"/><w:jc w:val="both"/>',""],
+  cita:['<w:spacing w:after="160" w:line="240" w:lineRule="auto"/><w:ind w:left="2268"/><w:jc w:val="both"/>','<w:sz w:val="22"/>'],
+};
+export function docxPeca(blocos){
+  const corpo=blocos.map(b=>{
+    const [par0,letra]=PECA[b.tipo==="julgado"?"cita":b.tipo]??["",""], par=b.tipo==="julgado"?par0.replace(/<w:(?:jc|ind) [^>]*>/g,""):par0, solto=b.solto?par.replace(/<w:ind [^>]*>/,""):par, forte=b.forte?"<w:b/>":"";
+    const pPr=/^h[23]$/.test(b.tipo)?`<w:pStyle w:val="Heading${b.tipo[1]}"/>${b.quebra?"<w:pageBreakBefore/>":""}<w:jc w:val="both"/>`:solto;
+    return `<w:p><w:pPr>${pPr}</w:pPr>${b.pedacos.map(x=>run(x.t,`${x.italico?"<w:i/>":""}${letra||forte}${x.vazio?'<w:highlight w:val="yellow"/>':""}`)).join("")}</w:p>`;
+  }).join("");
+  return pacoteDocx(corpo,[],[28,26,24,24]);
 }
