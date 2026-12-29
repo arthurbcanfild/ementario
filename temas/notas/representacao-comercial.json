@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "TJSC-321775760311851242322903010564": {
    "quem": "autor",
@@ -94,7 +94,7 @@
   "STJ-000912357": {
    "quem": null,
    "lado": "neutro",
-   "nota": "Em recursos de ambas as partes, o STJ decidiu que a falta de registro no Conselho Regional não impede cobrar comissões contratadas, mas barra a indenização do art. 27, j, § 1º, da Lei 4.886/1965. Porém, para o representante sem registro, o prazo prescricional das comissões é de 10 anos (art. 205 do CC), e não cinco anos.",
+   "nota": "Em maio de 2025, o STJ decidiu que a falta de registro no conselho não impede cobrar comissões, mas barra a indenização do art. 27, j. Aplicou também prazo de 10 anos para as comissões, mas esse ponto caiu depois: nos embargos (STJ-939388), o recurso que o discutia não foi conhecido.",
    "trecho": "a ausência de cadastro no Conselho de Representantes Comerciais, muito embora não inviabilize a pretensão de recebimento das comissões contratadas, impede a cobrança da multa estabelecida pelo art. 27"
   },
   "TJSC-321738681282308181458351845995": {
@@ -116,9 +116,9 @@
    "trecho": "A indenização de 1/12 prevista no art. 27, 'j', e o aviso prévio ou sua indenização substitutiva, previsto no art. 34 da Lei n. 4.886/1965, pressupõem a comprovação do registro"
   },
   "STJ-939388": {
-   "quem": null,
-   "lado": "neutro",
-   "nota": "Em embargos de declaração sobre ação de representação comercial, o STJ afastou contradição sobre as Súmulas 5 e 7, reconheceu a tempestividade de agravo anterior, mas deixou de conhecê-lo por inovação recursal e falta de impugnação específica dos fundamentos da decisão (Súmula 182).",
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "No mesmo processo do STJ-000912357, a empresa apresentou embargos. O STJ deixou de conhecer o recurso da representante, que tinha levado ao prazo maior para cobrar comissões. O resto ficou como estava: sem registro no conselho, não cabe a multa da lei.",
    "trecho": "sendo o agravo não conhecido em razão da inovação recursal e da falta de impugnação específica dos fundamentos da decisão agravada, conforme Súmula n. 182 do STJ."
   },
   "TJSC-321765919229511378590100746738": {
@@ -180,99 +180,321 @@
    "lado": "contra",
    "nota": "A representante recorreu contra a improcedência das verbas rescisórias. O TJSC manteve a sentença: atuar para marca concorrente de vestuário infantil violando cláusula expressa, sem prova de autorização, configura justa causa (art. 35, c, da Lei 4.886/1965) e afasta o 1/12 e o aviso prévio.",
    "trecho": "CONTRATO QUE CONTÉM CLÁUSULA EXPRESSA DE VEDAÇÃO À REPRESENTAÇÃO DE EMPRESAS CONCORRENTES. ATUAÇÃO SIMULTÂNEA DA AUTORA EM FAVOR DE OUTRA EMPRESA DO SEGMENTO DE VESTUÁRIO INFANTIL."
+  },
+  "STJ-000858598": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Os dois lados recorreram, e cada um ganhou um ponto. Imposto não pode ser descontado da comissão, mesmo que isso tenha sido aceito por anos, porque a lei obriga. Já a cláusula que afasta a exclusividade de região vale: a empresa podia vender direto ou por terceiros.",
+   "trecho": "A exclusividade de zona ou zonas, prevista no art. 31, caput, da Lei nº 4.886/1965, pode ser expressamente restringida ou afastada pela vontade das partes"
+  },
+  "STJ-958930": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O STJ invalidou a cláusula del credere, que põe no representante o risco de o cliente não pagar. A lei proíbe essa cláusula; em contrato anterior à Lei 8.420/1992, ela só valeria se fosse escrita com clareza. O processo voltou para julgar os outros pedidos.",
+   "trecho": "não autoriza imputar ao representante comercial o risco do inadimplemento, pois a solidariedade não se presume"
+  },
+  "STJ-939157": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Os dois lados recorreram e perderam. Ficou mantido que não houve justa causa, porque a própria empresa dificultou o alcance das metas, e que o contrato não punha no representante o risco de calote. O STJ não reexaminou provas nem o contrato (Súmulas 5 e 7).",
+   "trecho": "não houve justa causa para a rescisão contratual"
+  },
+  "STJ-000860020": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Contrato de distribuição e representação de equipamentos de informática. Por maioria, o STJ aceitou a cláusula que limitava a responsabilidade da fornecedora, porque a distribuidora também era empresa grande e podia entender o que assinou. Não tratou do 1/12 nem do aviso prévio.",
+   "trecho": "CLÁUSULA LIMITATIVA DE RESPONSABILIDADE. LEGALIDADE. RECONHECIMENTO"
+  },
+  "STJ-000892029": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa queria tirar os impostos da conta da comissão. O STJ negou: a comissão do representante incide sobre o valor total das mercadorias, sem descontar impostos nem encargos financeiros (art. 32, § 4º, da Lei 4.886/65).",
+   "trecho": "deverá incidir sobre o valor total das mercadorias, sem os descontos de impostos e encargos financeiros"
+  },
+  "STJ-927583": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O representante não tinha registro no conselho. O STJ decidiu que ele recebe pelos serviços prestados, conforme o contrato, mas fica fora da Lei 4.886/1965. A cláusula que desconta dele o calote do cliente deve ser analisada pelo Código Civil, em novo julgamento.",
+   "trecho": "mas afasta a incidência do regramento previsto na Lei n. 4.886/1965"
+  },
+  "STJ-941194": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa queria levar a ação para a cidade escolhida no contrato. O STJ manteve o processo onde estava: essa escolha é possível, mas cai quando o representante é a parte mais fraca ou teria dificuldade de acesso à Justiça.",
+   "trecho": "é relativa, podendo ser livremente alterada pelas partes, salvo se verificada a hipossuficiência da parte ou prejuízo ao acesso à Justiça"
+  },
+  "STJ-941476": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O representante tinha entrado antes com ação trabalhista. O STJ decidiu que a citação interrompe o prazo para cobrar as comissões, mesmo feita por juiz sem competência para o caso. O prazo é de cinco anos, mês a mês. O processo voltou para nova análise.",
+   "trecho": "A citação regularmente efetivada, ainda que determinada por juízo incompetente, possui eficácia interruptiva da prescrição"
+  },
+  "STJ-958777": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O representante aceitou por 13 anos comissões diferentes por marca e só reclamou no fim. O STJ negou essas diferenças, pois a média não caiu. Aceitou compensar comissão adiantada de venda não concluída. Mas os impostos ficam na conta da comissão.",
+   "trecho": "Não se configura del credere quando as comissões são pagas antecipadamente"
+  },
+  "STJ-1526672": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Contrato misto de distribuição, representação e promoção de vendas. A empresa não provou justa causa, e o STJ manteve o 1/12 e o aviso prévio. A conta usa só o que foi recebido como representação, durante todo o contrato (Súmulas 5 e 7).",
+   "trecho": "recai exclusivamente sobre os valores recebidos a título de representação comercial durante toda a vigência contratual"
+  },
+  "STJ-954832": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Contrato verbal, com 1/12 e aviso prévio reconhecidos na origem. O STJ deu razão à empresa: quem não tem registro no conselho da categoria fica fora da Lei 4.886/1965, e o caso segue o Código Civil. O tribunal de origem vai julgar de novo.",
+   "trecho": "A ausência de registro no órgão de classe afasta a aplicação da Lei n. 4.886/1965, devendo a relação de representação comercial ser regida pelo Código Civil"
+  },
+  "STJ-1505260": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa pagava comissão sobre o valor sem impostos. O STJ manteve: cláusula assim não vale, e pagar a menos é culpa da empresa, que gera o 1/12. Como a rescisão veio depois do pedido de recuperação judicial, o crédito fica fora da recuperação.",
+   "trecho": "O pagamento a menor das comissões, reconhecido pelas instâncias ordinárias, constitui inadimplemento contratual das representadas"
+  },
+  "STJ-921809": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A representante queria comissão por vendas feitas na região dela. O contrato não falava em exclusividade, e ela não provou esse acordo por outros meios. O STJ não reexaminou as provas (Súmulas 5 e 7) e lembrou que a exclusividade não se presume.",
+   "trecho": "ausência de pactuação expressa de exclusividade no contrato em questão, bem como pela inexistência de quaisquer outras provas nesse sentido"
+  },
+  "TJSC-321726852789428401653694911734": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Em ação anterior, a empresa depositou os valores da rescisão e a representante deu quitação sem reclamar dos descontos por calote de clientes. O TJSC decidiu que ela não pode cobrar esses descontos em outro processo, porque o assunto já foi julgado.",
+   "trecho": "OUTORGA DE QUITAÇÃO PELA REPRESENTANTE CREDORA"
+  },
+  "TJSC-321756676577860071301132833885": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Era distribuição, combinada de boca em 1996, e não representação. As distribuidoras pediam indenização por quebra da exclusividade na região. O TJSC negou, porque elas não provaram que havia esse acordo.",
+   "trecho": "AUSENTE CLÁUSULA DE EXCLUSIVIDADE, NÃO HÁ FALAR EM QUEBRA DE CONTRATO NA ESPÉCIE"
+  },
+  "TJSC-321763654702113037442991830521": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O autor dizia que só intermediava vendas e contestava uma dívida protestada. A Justiça do Trabalho já tinha negado o vínculo de emprego. O TJSC viu compra e venda, com notas e entregas assinadas, e não representação. A dívida foi mantida.",
+   "trecho": "A atuação como mero representante comercial tampouco é aferível, pois não foi corroborada por prova documental ou testemunhal idônea"
+  },
+  "TJSC-321793715492676212394787522191": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Contrato de transporte com venda de fretes. As autoras queriam a regra que protege o representante na escolha da cidade do processo. O TJSC manteve a cidade do contrato: não dava para definir ainda se era representação, e faltou prova de dificuldade real.",
+   "trecho": "Ausente demonstração concreta de abusividade ou de dificuldade de acesso à jurisdição, deve ser preservado o foro contratualmente eleito"
+  },
+  "TJSC-321683044903973634911163473859": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Dois juízes discutiam quem julgaria a ação do representante. O TJSC manteve a cidade onde ele mora e afastou a escolhida no contrato, porque ele era a parte mais fraca e a mudança poderia dificultar seu acesso à Justiça.",
+   "trecho": "INEFICÁCIA DA CLÁUSULA DE ELEIÇÃO DE FORO. INCIDÊNCIA DA REGRA PREVISTA NO ART. 39 DA LEI N. 4.886/65"
+  },
+  "TJSC-321690547307192253618368069787": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O representante pediu indenização porque perdeu a exclusividade. O TJSC negou: o contrato não previa exclusividade e ainda permitia que a empresa contratasse outros para a mesma região.",
+   "trecho": "PERMITIDA À REPRESENTADA ADMITIR OUTROS CONTRATADOS PARA A MESMA ZONA DE ATUAÇÃO"
+  },
+  "TJSC-321711375837351975931888697981": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O autor cobrava comissões como representante comercial. O TJSC negou: ele exercia função de gerente comercial, não provou a promessa de comissão, e as testemunhas se contradisseram.",
+   "trecho": "PROMESSA DE PAGAMENTO DE COMISSÃO POR VENDAS AO AUTOR NÃO COMPROVADA"
+  },
+  "TJSC-321720125509290329258261431854": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O representante emitiu duplicata sem venda real, o que gerou descrédito para a empresa. O TJSC viu justa causa e negou o 1/12 e o aviso prévio. Também não aplicou regras trabalhistas, porque a atividade é autônoma.",
+   "trecho": "DESCRÉDITO COMERCIAL DA EMPRESA REPRESENTADA ANTE A EMISSÃO DE DUPLICATA SEM LASTRO COMERCIAL"
+  },
+  "TJSC-321730400684577231205668721014": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A autora revendia livros e pediu a indenização de representante. O TJSC negou: era distribuição, com compra para revenda, e ela não provou que recebia comissão ou fazia só a intermediação.",
+   "trecho": "REQUERENTE QUE NÃO DEMONSTROU O RECEBIMENTO DE COMISSÕES, TAMPOUCO A PRESTAÇÃO DE SERVIÇOS DE MERA INTERMEDIAÇÃO"
+  },
+  "TJSC-321716406297172929268255799284": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A empresa ganhou um ponto e perdeu outro. O recibo juntado pelo próprio representante provou que a verba da rescisão já tinha sido paga. Mas a exclusividade na região foi mantida, porque o contrato escrito nada dizia sobre ela.",
+   "trecho": "RECIBO DE QUITAÇÃO ACOSTADO AOS AUTOS PELO PRÓPRIO AUTOR QUE DECLARA DE FORMA INDUBITÁVEL TAL ADIMPLEMENTO"
+  },
+  "TJSC-321723757173824564049058473457": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O contrato escrito não falava em exclusividade, e a representante queria provar o acordo com testemunhas. O juiz decidiu sem ouvi-las. O TJSC anulou a sentença, porque essa prova podia mudar o resultado.",
+   "trecho": "REQUERIMENTO DE COMPROVAÇÃO DA PACTUAÇÃO COM EXCLUSIVIDADE POR MEIO DE PROVA TESTEMUNHAL"
+  },
+  "TJSC-321732273106511781282156744398": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O juiz tinha mandado a ação para a cidade escolhida no contrato, em São Paulo. O TJSC trouxe o processo de volta para a cidade da representante, porque ela mostrou ser a parte mais fraca e teria dificuldade de acesso à Justiça.",
+   "trecho": "POSSIBILIDADE DE AFASTAR A CLÁUSULA DE ELEIÇÃO DE FORO"
+  },
+  "TJSC-321726831340725577491542848778": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa dizia que era distribuição. O TJSC viu representação comercial: havia comissões, relatórios, controle da empresa e nenhuma compra de produtos. Sem justa causa, mandou pagar o 1/12 e o aviso prévio.",
+   "trecho": "AUSÊNCIA DE AQUISIÇÃO DE PRODUTOS - CONJUNTO PROBATÓRIO A CONCLUIR PELO VÍNCULO DE REPRESENTAÇÃO COMERCIAL"
+  },
+  "TJSC-321762178478722631881088180562": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O contrato tinha outro nome, mas era representação comercial. O TJSC anulou a cláusula que descontava do representante o calote dos clientes e mandou pagar as verbas da rescisão, mesmo sem registro no conselho da categoria.",
+   "trecho": "FALTA DE REGISTRO NO CONSELHO REGIONAL QUE NÃO DESCARACTERIZA A RELAÇÃO JURÍDICA"
+  },
+  "TJSC-321797630292295406863976840484": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O TJSC manteve a ajuda de custo combinada e declarou o contrato encerrado por culpa da empresa, que não a pagou. Negou as comissões: o contrato exigia venda concluída e paga, e só havia propostas. Negou também dano moral.",
+   "trecho": "O contrato condiciona a comissão às vendas efetivamente realizadas e recebidas"
+  },
+  "TJSC-321797467008847968950803325589": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O Órgão Especial do TJSC definiu que recursos sobre contrato de representação comercial, ou relação empresarial parecida, vão para as câmaras de direito comercial, e não para as de direito civil. O pedido da autora não foi julgado.",
+   "trecho": "inserem-se na competência das Câmaras de Direito Comercial"
+  },
+  "TJSC-321676468872922493410503644096": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa dizia que a Justiça do Trabalho deveria julgar a cobrança de comissão de contrato verbal. O TJSC negou: não há relação de emprego, e a Justiça comum é a competente (Tema 550 do STF). A condenação foi mantida.",
+   "trecho": "INEXISTÊNCIA DE RELAÇÃO EMPREGATÍCIA. TEMA 550 DO STF"
+  },
+  "TJSC-321787844392599178561436022234": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa baixava a comissão sem acordo e cancelava a remuneração quando o cliente não pagava. O TJSC mandou pagar as diferenças, devolver os descontos por calote e o valor dos mostruários, e refazer a conta do 1/12 e do aviso prévio.",
+   "trecho": "OS DESCONTOS TRANSFERIRAM À REPRESENTANTE O RISCO DA INSOLVÊNCIA DOS CLIENTES E VIOLARAM O ART. 43 DA LEI N. 4.886/1965"
+  },
+  "TJSC-321789069776807946847572152484": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Sem registro no conselho, o TJSC aplicou o Código Civil e negou a indenização da lei dos representantes. Negou também as diferenças de comissão: a mudança foi aceita por mais de quinze anos sem reclamação, e faltaram documentos.",
+   "trecho": "REQUISITO INDISPENSÁVEL À INCIDÊNCIA DO REGIME JURÍDICO ESPECIAL"
+  },
+  "TJSC-321722962244101083986724361979": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O contrato embutia nas comissões uma parcela de 0,38% como adiantamento do 1/12. O TJSC considerou a cláusula ilegal e manteve o direito à indenização, mas mandou descontar o que já tinha sido pago com esse nome, para não pagar duas vezes.",
+   "trecho": "POSSIBILIDADE, POR OUTRO LADO, DE COMPENSAÇÃO ENTRE A INDENIZAÇÃO DEVIDA PELA RESILIÇÃO DO PACTO E OS VALORES ADIANTADOS"
+  },
+  "TJSC-321783635774801490367777177380": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa encerrou o contrato e culpou a pandemia. O TJSC respondeu que isso é risco do negócio e manteve o 1/12, o aviso prévio, a devolução de descontos por calote de clientes, os gastos com showroom e o dano moral.",
+   "trecho": "DIFICULDADES FINANCEIRAS E REESTRUTURAÇÃO DE MERCADO. RISCO DA ATIVIDADE EMPRESARIAL"
+  },
+  "TJSC-321791894947192595943876745464": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O representante não tinha registro no conselho, saiu por conta própria e assinou quitação ampla. O TJSC aplicou o Código Civil, negou o 1/12 e aceitou a cláusula que punha nele o risco de calote, porque foi combinada de forma clara.",
+   "trecho": "A cláusula del credere mostra-se válida quando livremente pactuada entre agentes econômicos capazes"
   }
  },
  "resumo": {
-  "frase": "O representante comercial tem direito à indenização de 1/12 sobre toda a retribuição auferida no contrato e ao aviso prévio (1/3 dos três meses anteriores, em vínculos de mais de seis meses) quando a rescisão ocorre sem justa causa da empresa ou por culpa desta (como atraso de comissões), mesmo em contrato verbal. As verbas são afastadas se houver justa causa comprovada do representante, rescisão por sua iniciativa ou distrato com quitação válida, e há divergência nos casos lidos sobre os efeitos da falta de registro no CORE.",
+  "frase": "Se a empresa encerra o contrato sem justa causa, o representante recebe 1/12 de tudo o que ganhou e, após seis meses de contrato, aviso prévio. Se ele deu justa causa ou saiu por vontade própria, perde os dois. Sem registro no conselho, o STJ nega essas verbas, mas mantém as comissões.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Rescisão sem justa causa ou por culpa da representada e base das comissões",
-    "texto": "Na rescisão imotivada pela representada — inclusive em contrato verbal comprovado — são devidas a indenização de 1/12 sobre todo o período (art. 27, j, da Lei 4.886/1965) e, em contratos com mais de seis meses, a indenização do aviso prévio de 1/3 dos três meses anteriores (art. 34) [TJSC-321779475983870381793665742133] [TJSC-321790259059011674334379246983] [TJSC-321734447716349961061417443034]. Crise financeira ou recuperação judicial não dispensam essas verbas como força maior automática [STJ-956418], e as comissões incidem sobre o valor total das mercadorias sem descontar impostos ou frete [STJ-1433387] [STJ-000881054] [STJ-1519288]. Na rescisão indireta por culpa da representada (art. 36), o STJ e a 3ª Câmara do TJSC acumulam 1/12 e aviso prévio [STJ-958740] [TJSC-321713472642758189180633337770], enquanto a 5ª Câmara do TJSC, em 2024, concedeu apenas o 1/12 e negou o aviso prévio [TJSC-321738681282308181458351845995]."
+    "titulo": "Empresa encerra sem justa causa",
+    "texto": "O representante recebe 1/12 de tudo o que ganhou no contrato inteiro [STJ-1519288] [TJSC-321790259059011674334379246983]. Com mais de seis meses de contrato, soma-se o aviso prévio [TJSC-321790259059011674334379246983], de um terço das comissões dos três últimos meses [TJSC-321734447716349961061417443034]. Vale até para contrato verbal [TJSC-321779475983870381793665742133]. Crise, recuperação judicial e pandemia, por si sós, não dispensam o pagamento [STJ-956418] [TJSC-321783635774801490367777177380]. Embutir o 1/12 nas comissões mensais é ilegal, mas o que já foi pago com esse nome é descontado [TJSC-321722962244101083986724361979]."
    },
    {
-    "titulo": "Justa causa do representante exige prova concreta (art. 35)",
-    "texto": "A justa causa para dispensar as verbas rescisórias depende de prova concreta pela representada: nos casos lidos, mera queda nas vendas, e-mail em tom inadequado sem descrédito comercial, testemunha indireta ou boletins de ocorrência unilaterais não bastaram [TJSC-321765919229511378590100746738] [TJSC-321780518616578128870922466818] [TJSC-321751762860718823145695255057] [TJSC-321796958349541378737481093036]. Em contrapartida, a justa causa foi reconhecida diante de venda de produtos concorrentes contra cláusula expressa sem autorização [TJSC-321776444555909256863927176522] [TJSC-321795803402301816498656499644] e de queda prolongada de vendas por mais de um ano com abandono de cidades apesar de cobranças [TJSC-321775760311851242322903010564]."
+    "titulo": "Justa causa precisa de prova",
+    "texto": "É a empresa que tem de provar a falta do representante [TJSC-321733435396987049363958038265]. Não bastaram a queda nas vendas [TJSC-321765919229511378590100746738], um e-mail em tom inadequado [TJSC-321780518616578128870922466818] nem boletins de ocorrência [TJSC-321796958349541378737481093036]. Valeram vender produto concorrente contra o contrato [TJSC-321776444555909256863927176522] [TJSC-321795803402301816498656499644], passar mais de um ano com vendas em queda e cidades sem atendimento [TJSC-321775760311851242322903010564] e emitir duplicata sem venda real [TJSC-321720125509290329258261431854]."
    },
    {
-    "titulo": "Distrato, quitação e iniciativa da rescisão",
-    "texto": "Nos casos lidos do TJSC, o representante não teve direito à indenização de 1/12 nem ao aviso prévio quando o distrato registrou que a extinção partiu dele ou quando não provou a alegada culpa da representada [TJSC-321786733249495196404097604061] [TJSC-321709840361444687939763728725]. A cláusula de quitação plena em distrato impediu rediscutir comissões quando não houve prova de vício de consentimento [TJSC-321775760311851242322903111523] [TJSC-321786733249495196404097604061], mas foi afastada quanto a verbas sonegadas em recibo rescisório que tratou a dispensa indevidamente como motivada [TJSC-321780518616578128870922466818]."
+    "titulo": "Quando é o representante que sai",
+    "texto": "Se a empresa não paga as comissões ou paga menos, ele pode encerrar o contrato e receber o 1/12 [STJ-1505260] [TJSC-321738681282308181458351845995]. Em maio de 2026, o STJ somou o aviso prévio [STJ-958740]; em 2024, o TJSC tinha decisões nos dois sentidos [TJSC-321713472642758189180633337770] [TJSC-321738681282308181458351845995]. É ele quem precisa provar a culpa da empresa [TJSC-321709840361444687939763728725]. Se sai por vontade própria, não recebe nenhum dos dois [TJSC-321786733249495196404097604061]. A quitação assinada no fim vale, salvo prova de engano ou pressão [TJSC-321775760311851242322903111523], mas não cobre verba negada por justa causa que não existiu [TJSC-321780518616578128870922466818]."
    },
    {
-    "titulo": "Falta de registro no CORE divide decisões nos casos lidos",
-    "texto": "No STJ e na 6ª Câmara do TJSC, a falta de inscrição no Conselho Regional dos Representantes Comerciais (CORE) não impede cobrar comissões pelos serviços prestados — com prescrição de 10 anos do Código Civil, segundo o STJ —, mas afasta as verbas específicas da Lei 4.886/1965 (indenização de 1/12 e aviso prévio) [STJ-000912357] [TJSC-321792415957792649728441477142]. Em sentido oposto, outras câmaras do TJSC mantiveram a indenização e o aviso prévio dispensando o registro ou entendendo que a irregularidade tolerada pela representada durante anos não pode ser invocada só no fim do contrato [TJSC-321713472642758189180633337770] [TJSC-321796958349541378737481093036]."
+    "titulo": "Comissões e calote do cliente",
+    "texto": "A comissão é calculada sobre o valor total da venda, sem descontar impostos nem frete [STJ-1433387]. Cláusula em sentido contrário não vale [STJ-1505260]. A empresa também não pode baixar a comissão sozinha [TJSC-321787844392599178561436022234], mas o STJ aceitou variação prevista no contrato e praticada por 13 anos, sem queda na média [STJ-958777]. A lei proíbe a cláusula del credere, que põe no representante o risco de o cliente não pagar [STJ-958930] [TJSC-321762178478722631881088180562]. Compensar comissão adiantada de venda que não se concluiu é permitido [STJ-958777]."
    },
    {
-    "titulo": "Prescrição de cinco anos nas comissões e reflexo no 1/12",
-    "texto": "A cobrança de diferenças de comissões prescreve em cinco anos contados mês a mês do vencimento de cada parcela (art. 44, parágrafo único, da Lei 4.886/1965), inclusive contra massa falida [STJ-000839761] [STJ-937255] [TJSC-321775760311851242322903111523], podendo ser interrompida por ação trabalhista anterior com mesmas partes e causa de pedir [TJSC-321786733249495196404097604061]. Diferenças de comissões já prescritas não entram na base de cálculo da indenização de 1/12 [STJ-000884952] [TJSC-321734085529525881542059832593], mas a prescrição quinquenal não limita o 1/12 aos últimos cinco anos: o cálculo abrange toda a retribuição efetivamente auferida durante o contrato [STJ-1519288] [TJSC-321790259059011674334379246983] [TJSC-321796240568735977694799876772]."
+    "titulo": "Registro no conselho da categoria (CORE)",
+    "texto": "Para o STJ, quem não tem registro recebe as comissões, mas não as verbas da lei dos representantes, como o 1/12 [STJ-000912357] [STJ-927583] [STJ-954832]. O TJSC decidiu igual em setembro e outubro de 2026 [TJSC-321789069776807946847572152484] [TJSC-321792415957792649728441477142]. Mas houve câmaras que pagaram mesmo assim, em 2024 e 2025 [TJSC-321713472642758189180633337770] [TJSC-321762178478722631881088180562] e em dezembro de 2026, neste caso porque a empresa aceitou a falta de registro por anos [TJSC-321796958349541378737481093036]. Sem registro, a cláusula del credere é julgada pelo Código Civil [STJ-927583], e o TJSC já a aceitou [TJSC-321791894947192595943876745464]."
+   },
+   {
+    "titulo": "Prazo de cinco anos",
+    "texto": "O direito de cobrar diferenças de comissão acaba em cinco anos, contados mês a mês [STJ-937255] [TJSC-321775760311851242322903111523]. Uma ação trabalhista anterior interrompe esse prazo [STJ-941476] [TJSC-321786733249495196404097604061]; a falência de quem cobra as comissões não o suspende [STJ-000839761]. O 1/12 é calculado sobre o contrato inteiro, e não só sobre os últimos cinco anos [STJ-1519288]. Mas as diferenças que já passaram do prazo ficam fora da conta [STJ-000884952] [TJSC-321734085529525881542059832593]."
+   },
+   {
+    "titulo": "Exclusividade, local da ação e tipo de contrato",
+    "texto": "Se o contrato não fala em exclusividade na região, é preciso prová-la [STJ-921809]; em 2024, o TJSC a reconheceu só pelo silêncio do contrato [TJSC-321716406297172929268255799284]. Cláusula que a afasta vale [STJ-000858598]. A ação corre onde mora o representante, e cláusula com outra cidade cai se ele for a parte mais fraca [STJ-941194] [TJSC-321683044903973634911163473859] [TJSC-321732273106511781282156744398]. Não há vínculo de emprego: julga a Justiça comum [TJSC-321676468872922493410503644096]. Quem compra para revender é distribuidor e não recebe essas verbas [TJSC-321730400684577231205668721014]; quem ganha comissão sem comprar o produto é representante [TJSC-321726831340725577491542848778]."
    }
   ],
   "favor": [
    "STJ-958740",
    "STJ-1519288",
    "STJ-956418",
+   "STJ-958930",
    "TJSC-321790259059011674334379246983",
-   "TJSC-321780518616578128870922466818",
-   "TJSC-321796958349541378737481093036"
+   "TJSC-321726831340725577491542848778"
   ],
   "contra": [
+   "STJ-954832",
    "STJ-000884952",
-   "STJ-000839761",
+   "STJ-921809",
    "TJSC-321792415957792649728441477142",
    "TJSC-321775760311851242322903010564",
-   "TJSC-321776444555909256863927176522",
    "TJSC-321786733249495196404097604061"
   ],
   "tribunais": {
-   "STJ": "Nos casos lidos, o STJ garante a indenização de 1/12 sobre toda a retribuição do contrato e o aviso prévio tanto na rescisão imotivada (mesmo em crise ou recuperação judicial) quanto na rescisão por culpa da representada, com comissões sem desconto de tributos ou frete [STJ-956418] [STJ-958740] [STJ-1519288] [STJ-1433387]. Aplica prescrição quinquenal mês a mês às diferenças de comissões (excluindo-as da base do 1/12) e exige registro no CORE para a multa do art. 27, j [STJ-000884952] [STJ-000912357].",
-   "TJSC": "O TJSC segue a regra de conceder 1/12 e aviso prévio sem prova concreta de justa causa (afastando-os em concorrência vedada, desídia comprovada ou distrato por iniciativa do representante) e aplica prescrição de cinco anos mês a mês às diferenças [TJSC-321790259059011674334379246983] [TJSC-321776444555909256863927176522] [TJSC-321734085529525881542059832593]. Porém, enquanto a 6ª Câmara exige registro no CORE para as verbas legais [TJSC-321792415957792649728441477142], a 1ª e a 3ª Câmaras deferiram 1/12 e aviso prévio sem o registro [TJSC-321796958349541378737481093036].",
+   "STJ": "Nos casos lidos, o STJ calcula o 1/12 sobre o contrato inteiro [STJ-1519288] e soma o aviso prévio mesmo quando é o representante que sai por culpa da empresa [STJ-958740]. Não aceita descontar impostos da comissão [STJ-1505260]. Sem registro no conselho, aplica o Código Civil e afasta as verbas da lei especial [STJ-954832] [STJ-927583].",
+   "TJSC": "Nos casos lidos, o TJSC paga o 1/12 e o aviso prévio quando a empresa não prova justa causa [TJSC-321790259059011674334379246983]. Sobre o registro, há decisões nos dois sentidos: a 6ª Câmara de Direito Comercial exigiu [TJSC-321792415957792649728441477142], a 5ª dispensou em 2025 [TJSC-321762178478722631881088180562] e a 1ª exigiu em setembro de 2026 [TJSC-321789069776807946847572152484], mas dispensou em dezembro, em caso de tolerância da empresa [TJSC-321796958349541378737481093036].",
    "relacao": "parte",
-   "comparacao": "Os dois tribunais coincidem quanto à base total do 1/12, à prescrição quinquenal mês a mês das diferenças de comissões e à prova rigorosa da justa causa, mas nos casos lidos diferem sobre o registro no CORE: o STJ afasta a verba da Lei 4.886/1965 sem cadastro, enquanto parte das câmaras do TJSC a mantém quando a falta foi tolerada."
+   "comparacao": "Os dois calculam o 1/12 sobre o contrato inteiro e aplicam o prazo de cinco anos às diferenças de comissão. A divergência está no registro: o STJ nega as verbas da lei especial a quem não é registrado, e parte das decisões do TJSC paga mesmo assim."
   }
  },
  "retrato": {
-  "ate": "2026-12-15",
+  "ate": "2026-12-18",
   "tribunais": {
-   "TJSC": {
-    "total": 130,
+   "STJ": {
+    "total": 24,
     "placar": {
-     "negou": 69,
-     "em_parte": 31,
-     "aceitou": 12,
-     "outro": 14,
-     "nao_identificado": 3,
-     "nao_conheceu": 1
+     "nao_identificado": 1,
+     "aceitou": 5,
+     "negou": 11,
+     "em_parte": 3,
+     "nao_conheceu": 4
     }
    },
-   "STJ": {
-    "total": 14,
+   "TJSC": {
+    "total": 266,
     "placar": {
-     "negou": 7,
-     "aceitou": 3,
-     "em_parte": 1,
-     "nao_conheceu": 3
+     "aceitou": 33,
+     "negou": 151,
+     "nao_identificado": 5,
+     "outro": 24,
+     "em_parte": 51,
+     "nao_conheceu": 2
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 16,
+    "total": 31,
     "placar": {
-     "negou": 13,
-     "em_parte": 3
+     "negou": 27,
+     "em_parte": 3,
+     "aceitou": 1
     }
    },
    "TJSC": {
-    "total": 14,
+    "total": 24,
     "placar": {
-     "negou": 9,
-     "outro": 2,
+     "negou": 16,
+     "outro": 4,
      "nao_conheceu": 2,
-     "nao_identificado": 1
+     "nao_identificado": 1,
+     "em_parte": 1
     }
    }
   },
   "precedentes": {
+   "Tema 550 do STF (repercussão geral)": "com tese",
    "Súmula 184": "vigente"
   }
  }
