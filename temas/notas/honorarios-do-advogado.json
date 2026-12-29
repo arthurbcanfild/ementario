@@ -1,0 +1,387 @@
+{
+ "feito": "2026-12-27",
+ "notas": {
+  "STJ-1434033": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Fora do assunto. O credor queria cobrar do devedor os honorários que combinou com o próprio advogado. O STJ negou: esse valor é devido só por quem contratou o advogado.",
+   "trecho": "sendo devidos exclusivamente pela parte contratante, conforme pactuação entre as partes"
+  },
+  "TJSC-321782499437931768208619528389": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado queria um valor maior. Sem contrato escrito, o tribunal manteve os honorários fixados pelo juiz sobre o que o cliente de fato recebeu no acordo. O cliente pode fazer acordo depois de trocar de advogado.",
+   "trecho": "Na ausência de contrato escrito, os honorários contratuais devem ser fixados por arbitramento"
+  },
+  "STJ-812784": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O cliente recorreu. O processo só pedia a cobrança do valor combinado, mas o juiz fixou outro valor por conta própria. O STJ disse que isso não pode: sem pedido para o juiz fixar os honorários, ele não pode fazer isso.",
+   "trecho": "não é dado ao juiz proceder ao arbitramento dos honorários, sob pena de proferir decisão extra petita"
+  },
+  "TJSC-321782499437931768208621045890": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Cliente e advogado recorreram. O advogado recebeu dinheiro em nome do cliente, não prestou contas e não provou autorização para ficar com ele. Tem de devolver o saldo e pagar dano moral. A cobrança que ele fez no mesmo processo foi negada por falta de prova.",
+   "trecho": "A retenção de valores por advogado, sem autorização contratual expressa e sem prestação de contas idônea"
+  },
+  "STJ-939756": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O cliente recorreu. O contrato era verbal e o advogado só receberia se ganhasse. Como a causa não teve êxito, o STJ tirou a condenação. A ementa ressalva que a dispensa sem motivo antes da sentença permite fixar valor proporcional.",
+   "trecho": "Não havendo proveito econômico ou resultado favorável, não se perfectibiliza a obrigação de pagar honorários convencionados."
+  },
+  "TJSC-321794411912212249177756968806": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O cliente recorreu e perdeu nesse ponto. O contrato era só de boca, e o serviço do advogado se presume pago. O prazo de 5 anos para cobrar conta do fim do mandato. A tabela da OAB serve de orientação.",
+   "trecho": "o mandato presume-se oneroso quando não demonstrada estipulação expressa em sentido contrário"
+  },
+  "STJ-943128": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Um banco rompeu o contrato antes do fim das causas, em que o pagamento dependia do resultado. O STJ não reexaminou as provas nem o contrato e confirmou que o juiz pode fixar honorários proporcionais nesse caso.",
+   "trecho": "possibilidade de arbitramento judicial de honorários advocatícios quando o contrato de prestação de serviços, com cláusula de êxito, é rescindido unilateralmente"
+  },
+  "TJSC-321785258746360997378228315822": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada foi dispensada antes do fim. O tribunal afastou a perda do prazo, porque os 5 anos contam do recebimento do dinheiro pelo cliente, e fixou honorários em proporção ao trabalho que ela fez.",
+   "trecho": "A revogação unilateral do mandato não implica renúncia aos honorários, ausente manifestação expressa nesse sentido"
+  },
+  "STJ-952493": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado recorreu e ganhou. O contrato previa pagamento só em caso de êxito, e o cliente o dispensou antes do fim, sem motivo. O STJ reconheceu o direito a honorários proporcionais ao serviço prestado.",
+   "trecho": "a revogação do mandato antes do término da causa autoriza o arbitramento proporcional dos honorários pelos serviços prestados"
+  },
+  "TJSC-321786962568987417588998547560": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A cliente recorreu e ganhou em parte. Contrato sem assinatura vale se houver outras provas, como procuração e pagamento inicial. Mas a cláusula era confusa e foi lida contra quem a escreveu: nada de percentual sobre o valor do imóvel.",
+   "trecho": "A ausência de assinatura no contrato de honorários não impede o reconhecimento da contratação"
+  },
+  "STJ-1480460": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A discussão era sobre qual valor serve de base para o percentual do advogado. Ficou valendo o valor líquido que os clientes receberam. O STJ não reexaminou o contrato nem as provas.",
+   "trecho": "deveria corresponder ao valor líquido efetivamente recebido pelos clientes"
+  },
+  "TJSC-321795557911495920328991135420": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O escritório foi dispensado e recorreu. As etapas de pagamento do contrato não mediam o trabalho feito, então o tribunal fixou outro valor. O sócio, sozinho, não pode cobrar em nome próprio o que é do escritório.",
+   "trecho": "A revogação unilateral do mandato autoriza o arbitramento judicial dos honorários contratuais quando o critério convencionado não remunera adequadamente"
+  },
+  "STJ-924152": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O contrato era só de boca e o juiz fixou o valor. O STJ decidiu apenas desde quando corre a correção monetária: da data em que o valor é fixado pelo juiz.",
+   "trecho": "a atualização monetária do valor dos honorários advocatícios tem início no momento da sua fixação"
+  },
+  "TJSC-321795969381010365290445562199": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O advogado recorreu, e a sentença que negou o pedido foi anulada. Ter contrato escrito não impede, por si só, pedir que o juiz fixe os honorários. O processo voltou para ouvir testemunhas.",
+   "trecho": "EXISTÊNCIA DE CONTRATO ESCRITO QUE NÃO AFASTA, POR SI SÓ, O CABIMENTO DA AÇÃO DE ARBITRAMENTO"
+  },
+  "STJ-957319": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O cliente recorreu e perdeu. Ele rompeu o contrato sem motivo e impediu que o advogado chegasse ao êxito. Cabe valor proporcional. Recibos de quitação por etapa não cobrem o trabalho que ficou de fora deles.",
+   "trecho": "Termos de quitação por etapas não afastam a remuneração do trabalho não abrangido"
+  },
+  "TJSC-321755191848579730835918323672": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O cliente dizia que o prazo para cobrar tinha acabado. O tribunal negou: os 5 anos contam do fim definitivo do processo em que o advogado atuou, e não da sentença.",
+   "trecho": "inicia-se com o trânsito em julgado da decisão que encerra a atuação do advogado, e não com a mera prolação da sentença"
+  },
+  "STJ-000847047": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Fora do assunto. Quem foi excluído de um processo queria receber da outra parte o que pagou ao próprio advogado. O STJ disse que essa despesa é de quem contratou.",
+   "trecho": "despesa extraprocessual de responsabilidade exclusiva da parte contratante"
+  },
+  "TJSC-321780419911698494241234298359": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O escritório atuou por mais de duas décadas. O tribunal manteve os honorários fixados e também os que são pagos por quem perde a causa. A acusação de descuido do advogado não foi provada.",
+   "trecho": "Os honorários de sucumbência constituem direito autônomo e exclusivo do advogado"
+  },
+  "STJ-000892244": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O cliente recorreu e perdeu. Dispensado o advogado, o valor cheio do contrato não pode ser exigido, nem com cláusula que mande pagar tudo. Mas ali ele só cobrava a parte do serviço já feito, e a cobrança pelo contrato pôde seguir.",
+   "trecho": "não podem ser exigidos por inteiro na hipótese de revogação do mandato durante o trâmite do feito"
+  },
+  "TJSC-321784047380397007040952842893": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O advogado dizia ter um contrato de boca de 30%, mas não provou o acordo com aquela pessoa. Para o tribunal, mostrar que trabalhou na causa não basta: é preciso provar quem contratou e em que termos.",
+   "trecho": "não sendo suficiente a mera comprovação da prestação de serviços advocatícios"
+  },
+  "STJ-1437594": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O cliente recorreu e perdeu. O rompimento sem motivo permite ao juiz fixar honorários proporcionais ao serviço. As quitações eram limitadas a certos pagamentos. O STJ não reexaminou provas nem contrato.",
+   "trecho": "autoriza o arbitramento proporcional da verba honorária pelos serviços prestados"
+  },
+  "TJSC-321774545132048437334557125695": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram. O contrato previa 20% em caso de êxito, mas o advogado foi dispensado antes do fim: ficou com 10%. Não vale multa por dispensar o advogado, e demorar a cobrar não é desistir.",
+   "trecho": "A revogação unilateral do mandato não afasta o direito do advogado à remuneração pelos serviços prestados"
+  },
+  "TJSC-321775843771545961231513800383": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A advogada saiu do inventário por conta própria antes do fim. O tribunal não deu o valor cheio de 10%, mas fixou 7,5%, porque ela trabalhou por vários anos no caso.",
+   "trecho": "A renúncia voluntária da advogada ao mandato, antes da implementação daquela condição suspensiva, impede o recebimento integral da verba contratada"
+  },
+  "TJSC-321793996211006277646001602702": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado queria mais. O tribunal manteve R$ 3.000,00: a cláusula que antecipa o vencimento quando ele é dispensado não garante todo o valor que dependia do êxito. A tabela da OAB só orienta.",
+   "trecho": "PREVISÃO QUE NÃO ASSEGURA O RECEBIMENTO INTEGRAL DA REMUNERAÇÃO VINCULADA AO ÊXITO DA DEMANDA"
+  },
+  "TJSC-321773664585795702434369865692": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O cliente recorreu. O advogado demorou a repassar o dinheiro e isso gerou dano moral. Mas os honorários combinados não são devolvidos, porque o serviço já tinha sido todo prestado.",
+   "trecho": "não autoriza a rescisão dos ajustes nem a devolução dos honorários contratuais quando os serviços advocatícios já haviam sido integralmente prestados"
+  },
+  "TJSC-321774545132048437334557309837": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram. O advogado foi dispensado depois de atuar em toda a primeira fase da causa e ficou com 10%, menos do que o contrato previa para o êxito. Não vale multa por dispensar o advogado.",
+   "trecho": "A revogação unilateral do mandato não afasta o direito do advogado à remuneração pelos serviços prestados"
+  },
+  "TJSC-321785443875624663877361425557": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O contrato previa um valor extra se o cliente ficasse com a posse do imóvel. Isso não aconteceu: o caso acabou em acordo com venda do bem. A cobrança desse extra foi encerrada.",
+   "trecho": "A ausência de implementação da condição contratual específica impede a subsistência da cobrança da verba adicional."
+  },
+  "TJSC-321792166528271461062292617709": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O contrato era só de boca, e a sentença tinha negado o pedido. O tribunal condenou o cliente a pagar o valor que não era discutido, mas não mais do que isso: causa complexa e trabalho em segundo grau já estavam incluídos no combinado.",
+   "trecho": "COMPLEXIDADE DA CAUSA E ATUAÇÃO EM SEGUNDO GRAU QUE NÃO JUSTIFICAM MAJORAÇÃO"
+  },
+  "TJSC-321796401943089711154042192344": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O contrato dependia de êxito, o advogado foi dispensado antes da sentença e a causa depois foi perdida. Mesmo assim, o tribunal fixou R$ 3.000,00 pelo trabalho feito até a dispensa, como a petição inicial e a réplica.",
+   "trecho": "a inexistência do êxito econômico previsto como base da remuneração contratual não afasta o direito aos honorários pelos serviços efetivamente prestados"
+  },
+  "TJSC-321720125509290329258267770458": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O tribunal permitiu separar, do dinheiro depositado no processo, a parte dos honorários prevista no contrato. O valor só pode ser retirado depois de ouvir o devedor desses honorários: é preciso saber se já houve pagamento e se há conflito com o advogado.",
+   "trecho": "AUTORIZAÇÃO À RESERVA DO VALOR DEPOSITADO EM JUÍZO NA PROPORÇÃO DO ESTIPULADO CONTRATUALMENTE"
+  },
+  "TJSC-321797613039776868019992760797": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Fora do assunto. O antigo advogado queria não pagar as custas de um recurso em que pedia reserva de honorários. O tribunal só tratou das custas.",
+   "trecho": "PEDIDO INCIDENTAL DE RESERVA DE HONORÁRIOS PELO ANTIGO PROCURADOR QUE NÃO ALTERA A NATUREZA DO PROCEDIMENTO"
+  },
+  "TJSC-321797508962191120762943023862": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O cliente recorreu e perdeu. A cláusula de êxito vale e o percentual é calculado sobre a base prevista no contrato. Reclamar da atuação do advogado, sem prova, não muda o que foi combinado.",
+   "trecho": "A mera alegação de inércia ou insatisfação com a atuação profissional não basta para alterar a obrigação contratual."
+  },
+  "TJSC-321797614051409526978064033267": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Fora do assunto. O advogado queria não pagar as custas do recurso. O tribunal disse que a dispensa vale para as custas do início da ação de cobrança, e não para as do recurso.",
+   "trecho": "BENEFÍCIO RESTRITO ÀS CUSTAS DE AJUIZAMENTO E QUE NÃO SE APLICA AO PREPARO"
+  },
+  "TJSC-321797526790468910671775524936": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O advogado queria bloquear bens antes do julgamento. O tribunal negou por falta de risco. Disse também que a procuração, sozinha, não prova que o cliente aceitou os valores de um contrato assinado por outra pessoa.",
+   "trecho": "não demonstra, por si só, ciência e anuência inequívocas às condições econômicas do contrato de honorários"
+  },
+  "STJ-958170": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os advogados recorreram e ganharam. O contrato era só de boca e o valor de R$ 5.000,00 foi considerado irrisório perto do que a cliente ganhou, cerca de R$ 320.000,00. O STJ aumentou para R$ 15.000,00.",
+   "trecho": "na ausência de estipulação escrita, os honorários devem ser fixados por arbitramento judicial em valor compatível com o trabalho realizado e o valor econômico da questão"
+  },
+  "STJ-000812425": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O tribunal local considerou abusivo cobrar 50% do que o cliente recebeu e reduziu o percentual. O recurso do advogado foi negado porque o STJ não reexamina provas nem contrato.",
+   "trecho": "houve abusividade da cláusula contratual que estabeleceu os honorários advocatícios no percentual de 50% do valor recebido"
+  },
+  "STJ-942794": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O contrato mandava pagar o êxito \"seja qual for a razão\" do resultado. O tribunal local achou a cláusula abusiva e viu que o resultado não veio do trabalho do advogado. O STJ não reexaminou provas nem contrato, e a cobrança ficou extinta.",
+   "trecho": "reconheceu a abusividade da cláusula de êxito desvinculada do resultado da atuação e a inexistência de êxito judicial"
+  },
+  "STJ-943136": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Cliente e advogados recorreram. Sem contrato escrito, mas com prova do serviço, ficou valendo o valor mínimo da tabela da OAB. O STJ não reexaminou o valor, porque dependeria de provas.",
+   "trecho": "reconheceu a prestação parcial dos serviços e a ausência de contrato escrito, fixando os honorários no valor mínimo da Tabela da OAB/RJ"
+  },
+  "STJ-000900924": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O advogado não provou que o serviço seria pago. Havia proximidade entre as partes, e o tribunal local entendeu que ele ofereceu ajuda gratuita. O STJ manteve: sem acordo escrito, o advogado precisa provar que o combinado previa pagamento.",
+   "trecho": "não há que se presumir que o advogado sempre terá direito aos honorários convencionais, além dos honorários sucumbenciais"
+  },
+  "STJ-929169": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O contrato era verbal e o advogado renunciou ao caso. O STJ tratou do prazo: os 5 anos para cobrar contam do dia em que o cliente soube da renúncia.",
+   "trecho": "O termo inicial do prazo quinquenal para cobrança dos honorários advocatícios contratuais é a data da ciência do cliente acerca da renúncia do mandato pelo advogado."
+  },
+  "STJ-1432171": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O escritório cobrava honorários que dependiam de êxito. O tribunal local negou, porque a condição do contrato não se cumpriu e não ficou claro o quanto o trabalho influiu no resultado. O STJ não reexaminou provas nem contrato.",
+   "trecho": "não ser possível delinear com segurança a amplitude da atuação da sociedade de advogados nem sua efetiva influência no resultado final"
+  },
+  "STJ-1478858": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A cliente dizia que o prazo para cobrar tinha acabado. O STJ negou: se o pagamento depende do êxito, o prazo só começa quando o cliente recebe o dinheiro, mesmo que o advogado tenha sido dispensado antes.",
+   "trecho": "é a data do recebimento/levantamento dos valores pelo cliente, momento em que se implementa a condição suspensiva"
+  },
+  "STJ-1438938": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Advogados ficaram com dinheiro que era dos herdeiros do cliente. Eles queriam descontar honorários, mas não havia contrato escrito nem pedido próprio no processo. O STJ manteve a condenação, sem reexaminar as provas.",
+   "trecho": "a dedução incidental de honorários contratuais em ação de cobrança movida pelos clientes é inadmissível quando inexiste contrato escrito"
+  },
+  "STJ-1503712": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O contrato não dizia sobre qual valor incidia o percentual do advogado. O STJ decidiu que é sobre o valor líquido, o que o cliente de fato recebeu depois dos descontos obrigatórios.",
+   "trecho": "o percentual ajustado a título de cláusula quota litis incide sobre o valor líquido, entendido como a quantia efetivamente recebida pelo cliente"
+  },
+  "TJSC-321782499437931768208620925818": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O cliente recorreu e ganhou em parte. O advogado cobrava 50% de uma verba trabalhista. O tribunal achou excessivo passar de 30%, reduziu e mandou devolver o que foi cobrado a mais. Não houve indenização.",
+   "trecho": "mostra-se excessivo o percentual superior a 30%, impondo-se sua redução"
+  },
+  "TJSC-321744756354341666150968129838": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O cliente dizia que os honorários eram abusivos. O tribunal discordou: 15% e 10% sobre o êxito são percentuais comuns na advocacia. Só mandou descontar um pagamento que ele já tinha feito.",
+   "trecho": "os percentuais estipulados sobre o êxito (15% e 10%) estão no patamar comumente praticado pela advocacia"
+  }
+ },
+ "resumo": {
+  "frase": "Sim. Sem contrato escrito, o juiz pode fixar o valor, mas o advogado pode perder se não provar quem o contratou e que o serviço seria pago. Se foi dispensado antes do fim, ele recebe em proporção ao que trabalhou, e não o valor cheio.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Sem contrato escrito, o juiz fixa o valor",
+    "texto": "O valor deve combinar com o trabalho feito e com o que estava em jogo. O STJ aumentou de R$ 5.000,00 para R$ 15.000,00 os honorários de um contrato só de boca, porque o valor era irrisório [STJ-958170]. O TJSC também fixou honorários sem contrato escrito, com base no que o cliente de fato recebeu [TJSC-321782499437931768208619528389], e aceitou contrato sem assinatura quando havia procuração e pagamento inicial [TJSC-321786962568987417588998547560]."
+   },
+   {
+    "titulo": "O advogado pode ter de provar o combinado",
+    "texto": "No TJSC, um advogado perdeu porque só mostrou que trabalhou na causa, sem provar quem o contratou e em que termos [TJSC-321784047380397007040952842893]. Outro perdeu porque a Justiça local viu sinais de ajuda gratuita, pela proximidade entre as partes, e o STJ não reexaminou as provas [STJ-000900924]. Mas há decisão do TJSC que presume pago o serviço do advogado quando nada mostra que seria de graça [TJSC-321794411912212249177756968806]. O pedido também importa: se o processo só cobra o valor combinado, o juiz não pode fixar outro por conta própria [STJ-812784]."
+   },
+   {
+    "titulo": "Dispensado antes do fim, recebe em proporção",
+    "texto": "Quando o cliente dispensa o advogado sem motivo, o juiz pode fixar um valor pelo que já foi feito, mesmo que o contrato só previsse pagamento em caso de êxito [STJ-952493] [STJ-957319]. O valor cheio não pode ser exigido, nem com cláusula que mande pagar tudo [STJ-000892244]. No TJSC, os 20% combinados viraram 10% [TJSC-321774545132048437334557125695]. Uma advogada que saiu por conta própria também recebeu só uma parte: 7,5%, e não 10% [TJSC-321775843771545961231513800383]."
+   },
+   {
+    "titulo": "Quando o pagamento depende de ganhar",
+    "texto": "Se o combinado era receber só em caso de êxito e a causa foi perdida, o STJ afastou os honorários, mas ressalvou a dispensa sem motivo antes da sentença [STJ-939756]. O TJSC também negou um valor extra porque o resultado previsto no contrato não aconteceu [TJSC-321785443875624663877361425557]. Em caso de advogado dispensado no meio do caminho, o TJSC fixou R$ 3.000,00 pelo trabalho feito, embora a causa tenha sido perdida depois [TJSC-321796401943089711154042192344]."
+   },
+   {
+    "titulo": "Percentual alto pode ser reduzido",
+    "texto": "O TJSC considerou excessivo passar de 30% em uma verba trabalhista e mandou devolver a diferença [TJSC-321782499437931768208620925818]. Em outro caso, achou normais os percentuais de 15% e 10% [TJSC-321744756354341666150968129838]. O STJ deixou valer a redução de um contrato de 50%, sem reexaminar as provas [STJ-000812425]. Se o contrato não diz a base de cálculo, o STJ manda usar o valor líquido que o cliente recebeu [STJ-1503712]."
+   },
+   {
+    "titulo": "Prazo para cobrar e dinheiro retido",
+    "texto": "O prazo para cobrar é de 5 anos. Se o advogado renunciou, conta do dia em que o cliente soube [STJ-929169]; se o pagamento depende do êxito, conta de quando o cliente recebe o dinheiro [STJ-1478858] [TJSC-321785258746360997378228315822]. Em um contrato de boca, o TJSC contou do fim do mandato [TJSC-321794411912212249177756968806]. O advogado não pode simplesmente ficar com o dinheiro do cliente: sem autorização no contrato e sem prestar contas, o TJSC mandou devolver e pagar dano moral [TJSC-321782499437931768208621045890]."
+   }
+  ],
+  "favor": [
+   "STJ-952493",
+   "STJ-957319",
+   "STJ-958170",
+   "TJSC-321794411912212249177756968806",
+   "TJSC-321785258746360997378228315822",
+   "TJSC-321774545132048437334557125695"
+  ],
+  "contra": [
+   "STJ-939756",
+   "STJ-812784",
+   "STJ-000900924",
+   "TJSC-321784047380397007040952842893",
+   "TJSC-321785443875624663877361425557",
+   "TJSC-321782499437931768208620925818"
+  ],
+  "tribunais": {
+   "STJ": "Admite que o juiz fixe os honorários quando não há contrato escrito [STJ-958170] e quando o cliente dispensa o advogado antes do fim, em proporção ao serviço [STJ-952493]. O valor cheio não pode ser exigido nesse caso [STJ-000892244]. Se o pagamento dependia do êxito e a causa foi perdida, não há honorários [STJ-939756].",
+   "TJSC": "Também fixa honorários sem contrato escrito [TJSC-321782499437931768208619528389] e dá ao advogado dispensado só a parte que corresponde ao trabalho [TJSC-321774545132048437334557125695]. Negou a cobrança sem prova de quem contratou e do que foi combinado [TJSC-321784047380397007040952842893], mas também já presumiu que o serviço seria pago [TJSC-321794411912212249177756968806]. Paga pelo trabalho feito até a dispensa mesmo que a causa seja perdida depois [TJSC-321796401943089711154042192344].",
+   "relacao": "igual",
+   "comparacao": "Os dois aplicam a mesma regra: sem contrato escrito, o juiz fixa o valor; dispensado antes do fim, o advogado recebe em proporção ao trabalho. Nos dois, o pagamento por êxito depende do resultado, salvo quando o cliente rompe o contrato no meio do caminho."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-18",
+  "tribunais": {
+   "STJ": {
+    "total": 144,
+    "placar": {
+     "em_parte": 30,
+     "nao_conheceu": 34,
+     "aceitou": 16,
+     "negou": 61,
+     "nao_identificado": 1,
+     "outro": 2
+    }
+   },
+   "TJSC": {
+    "total": 1311,
+    "placar": {
+     "negou": 572,
+     "outro": 102,
+     "em_parte": 360,
+     "aceitou": 244,
+     "nao_identificado": 28,
+     "nao_conheceu": 5
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 177,
+    "placar": {
+     "negou": 160,
+     "outro": 4,
+     "em_parte": 8,
+     "aceitou": 5
+    }
+   },
+   "TJSC": {
+    "total": 259,
+    "placar": {
+     "negou": 203,
+     "outro": 33,
+     "em_parte": 7,
+     "aceitou": 15,
+     "nao_identificado": 1
+    }
+   }
+  },
+  "precedentes": {
+   "Súmula 363": "vigente",
+   "Tema 506": "com tese (2013-11-06)",
+   "Tema 1175": "com tese (2023-09-13)",
+   "Tema 1478": "sem tese"
+  }
+ }
+}

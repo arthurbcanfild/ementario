@@ -1,0 +1,312 @@
+{
+ "feito": "2026-12-27",
+ "notas": {
+  "STJ-000911547": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O pedido de desfazer uma compra e venda foi rejeitado por falta de prova, depois de o juiz negar as provas pedidas. O STJ viu cerceamento de defesa (impedir a parte de provar o que diz): a sentença é nula e a fase de provas deve ser aberta.",
+   "trecho": "O cerceamento de defesa importa na nulidade da sentença, determinando-se a abertura da necessária instrução probatória."
+  },
+  "TJSC-321772571877251842127637952352": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Numa revisão de empréstimo pessoal, o banco dizia que faltou perícia. O TJSC não anulou: os documentos bastavam e a discussão era só de cálculo. Foi mantida a redução dos juros, que estavam bem acima da média do mercado.",
+   "trecho": "PROVA PERICIAL DESNECESSÁRIA DIANTE DA SUFICIÊNCIA DOCUMENTAL E DO CARÁTER EMINENTEMENTE MATEMÁTICO DA CONTROVÉRSIA"
+  },
+  "STJ-1438272": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O tribunal de origem achou que as provas do processo bastavam para julgar logo. O STJ não reexaminou essas provas (Súmula 7) e disse que julgar sem abrir nova fase de provas não é erro quando o processo já está bem instruído.",
+   "trecho": "o julgamento antecipado da lide não configura cerceamento de defesa quando o feito estiver devidamente instruído"
+  },
+  "TJSC-321778190243934609596773346441": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem cobrava por uma obra perdeu por não provar o serviço, mas a perícia, pedida pelos dois lados, tinha sido negada. O TJSC cassou a sentença: só a prova técnica mostraria o que foi feito.",
+   "trecho": "É NULA A SENTENÇA QUE JULGA IMPROCEDENTE O PEDIDO POR INSUFICIÊNCIA PROBATÓRIA SEM OPORTUNIZAR A PRODUÇÃO DA PROVA TÉCNICA REQUERIDA POR AMBAS AS PARTES"
+  },
+  "STJ-000913305": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Um investidor em criptoativos reclamava de conta invadida. As provas pedidas foram negadas, e ele perdeu por falta de prova. O STJ deu razão ao recurso: houve cerceamento de defesa.",
+   "trecho": "Há cerceamento de defesa quando o tribunal julga improcedente o pedido por ausência de provas cuja produção foi indeferida no curso do processo."
+  },
+  "TJSC-321781282483520935481013037502": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Num empréstimo com assinatura contestada, o banco pediu a perícia e pagou o perito, que quis ver os contratos originais. O juiz sentenciou sem avisar o banco. O TJSC anulou a sentença e mandou fazer a perícia.",
+   "trecho": "Configura cerceamento de defesa o julgamento antecipado da lide sem realização de perícia grafotécnica previamente deferida"
+  },
+  "STJ-000907455": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O STJ manteve a decisão que não viu cerceamento de defesa: quem é chamado a dizer quais provas quer e fica calado perde esse direito, mesmo que tenha pedido provas na petição inicial ou na contestação.",
+   "trecho": "A preclusão ocorre mesmo que haja pedido de produção de provas na inicial ou na contestação, mas a parte silencia na fase de especificação."
+  },
+  "TJSC-321781282483520935481014787089": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A ré tinha procuração de uma pessoa já falecida e devia explicar saques da conta dela. Pediu testemunhas, o juiz negou e depois a condenou por não provar o destino do dinheiro. O TJSC anulou a sentença e mandou ouvir as testemunhas.",
+   "trecho": "Configura cerceamento de defesa o indeferimento de prova testemunhal requerida para comprovação de fato controvertido posteriormente considerado não demonstrado na sentença"
+  },
+  "STJ-000916588": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Um banco processou uma empresa de pagamentos por prejuízo com fraude. Teve a perícia negada e perdeu por falta de prova. O STJ deu razão ao banco: a perícia era necessária para saber se a empresa cumpria suas obrigações.",
+   "trecho": "a realização de prova pericial, com foco nas áreas de compliance e de gestão de riscos, mostra-se necessária para o deslinde da controvérsia"
+  },
+  "TJSC-321781811552957163417323022826": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Num pedido de usucapião (ganhar o imóvel pelo tempo de uso), o juiz negou sem ouvir as testemunhas pedidas sobre mais de 50 anos de posse. O TJSC cassou a sentença: os documentos não bastavam.",
+   "trecho": "A sentença foi proferida sem oportunizar a produção de prova oral, requerida pelo autor, e essencial à comprovação da alegada posse de mais de 50 anos."
+  },
+  "STJ-1450747": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Uma das partes reclamou da perícia negada numa ação de indenização. O STJ disse que cabe ao juiz avaliar se a prova é necessária e não reexaminou as provas (Súmula 7). Ficou valendo que as já existentes bastavam.",
+   "trecho": "o magistrado é o destinatário final das provas, cabendo-lhe analisar a necessidade de sua produção"
+  },
+  "TJSC-321794516571998970218847297391": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco dizia que faltaram depoimento e perícia num empréstimo digital. O TJSC não anulou, porque os documentos bastavam. Com eles, considerou o contrato válido e deu a causa ao banco. Disse que, nesses casos, a perícia não é obrigatória.",
+   "trecho": "PRECEDENTE QUE NÃO INSTITUI PROVA TARIFADA NEM TORNA A PERÍCIA OBRIGATÓRIA"
+  },
+  "STJ-1466728": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Um servidor queria perícia para provar que trabalhava em função diferente da do cargo. O STJ não julgou o recurso a fundo, pois teria de rever provas. Disse que negar a perícia com motivo, quando o processo já tem o suficiente, não é erro.",
+   "trecho": "não configurando cerceamento de defesa quando o julgador reputa suficientes os elementos já constantes dos autos"
+  },
+  "TJSC-321794870639363078698793007090": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Numa ação contra um hospital, a autora queria uma segunda perícia e testemunhas. O TJSC negou: o primeiro laudo era claro e respondeu às perguntas. Nova perícia não serve para trocar um laudo desfavorável.",
+   "trecho": "A segunda perícia somente é cabível quando a matéria não estiver suficientemente esclarecida, não servindo para substituir laudo desfavorável à parte."
+  },
+  "STJ-930719": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Numa cobrança de aluguel, o tribunal de origem anulou a sentença porque o juiz julgou sem abrir a fase de provas. A locadora recorreu e perdeu no STJ: a fiadora não perdeu o direito à prova, já que nem foi chamada a dizer quais queria.",
+   "trecho": "não implica preclusão do direito probatório quando o magistrado não oportuniza a fase de especificação de provas"
+  },
+  "TJSC-321773840642175105080678240476": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Vítima de contrato fraudado queria testemunhas para provar o abalo emocional. O TJSC não anulou a sentença: essa prova era desnecessária. Também negou o dano moral, por falta de nome sujo ou de outra consequência concreta.",
+   "trecho": "DESNECESSIDADE DE PRODUÇÃO DE PROVA ORAL PARA COMPROVAÇÃO DE ALEGADO ABALO ANÍMICO"
+  },
+  "STJ-942206": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Um devedor alegava agiotagem e queria o depoimento da outra parte. O pedido foi negado porque ele não mostrou nem o mínimo do que dizia. O STJ não julgou o recurso a fundo, pois teria de rever provas (Súmula 7).",
+   "trecho": "o indeferimento de prova desnecessária ou protelatória não configura cerceamento de defesa"
+  },
+  "TJSC-321774620548314853842490784646": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A parte reclamou de o juiz ter julgado sem mais provas, mas ela mesma tinha pedido o julgamento imediato. O TJSC não anulou: ninguém pode se contradizer dentro do processo.",
+   "trecho": "A parte não pode alegar cerceamento de defesa se, instada a se manifestar sobre as provas que pretendia produzir, requereu o julgamento antecipado da lide."
+  },
+  "STJ-1505320": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Numa cobrança por mercadorias deixadas para venda, a parte cobrada, já condenada, dizia que lhe negaram prova. O tribunal de origem achou a prova desnecessária. O STJ manteve a decisão, sem reexaminar as provas nem o contrato.",
+   "trecho": "afastou o cerceamento de defesa por desnecessidade da prova"
+  },
+  "TJSC-321783030695479529104777236719": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O juiz negou as testemunhas e depois rejeitou o pedido de indenização por falta de prova do prejuízo. O TJSC cassou a sentença: ninguém pode ser prejudicado pela falta de uma prova que o próprio juiz impediu.",
+   "trecho": "A PARTE NÃO PODE SER PREJUDICADA PELA AUSÊNCIA DE PROVA CUJA PRODUÇÃO FOI IMPEDIDA PELO PRÓPRIO JUÍZO"
+  },
+  "STJ-1505477": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Numa defesa contra execução, foram negados a perícia contábil e o depoimento. O tribunal de origem achou que os documentos bastavam, e o STJ não reexaminou as provas (Súmula 7).",
+   "trecho": "quando o acervo documental é considerado suficiente para o julgamento, não configura cerceamento de defesa"
+  },
+  "TJSC-321795780574968961662464299986": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Paciente operada do joelho perdeu com base em um laudo que não explicava pontos importantes, e ela avisou disso antes da sentença. O TJSC anulou a sentença e abriu espaço para uma segunda perícia, com outro médico. O primeiro laudo continua valendo como prova.",
+   "trecho": "Configura cerceamento de defesa o julgamento fundado de modo decisivo em laudo cuja fundamentação permanece insuficiente"
+  },
+  "TJSC-321796936924118942985014904057": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor negou a assinatura num empréstimo consignado e pediu a perícia da letra. O juiz julgou sem ela e negou os pedidos. O TJSC anulou a sentença: assinatura feita à mão exige exame técnico.",
+   "trecho": "a análise da autenticidade de assinatura manuscrita exige exame técnico indispensável à formação do convencimento judicial"
+  },
+  "TJSC-321796300232157479624024096697": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem emprestou um imóvel de boca pediu a devolução, e o processo foi encerrado por falta de aviso formal ao ocupante. O TJSC cassou a sentença: era preciso ouvir as testemunhas, pedidas pelos dois lados, para saber se ele já tinha ciência.",
+   "trecho": "Configura cerceamento de defesa a extinção prematura do processo por insuficiência de prova sobre fato controvertido"
+  },
+  "STJ-1519241": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em ação por erro médico em hospital público, foi negado o pedido de exames que estavam com a parte ré, e quem processou perdeu por falta de prova. O STJ anulou a sentença, reabriu a fase de provas e passou à parte ré a obrigação de provar.",
+   "trecho": "seguido de julgamento de improcedência por ausência de provas"
+  },
+  "TJSC-321706720397048003603498470557": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor contestou a assinatura do contrato que o banco juntou, e o juiz julgou assim mesmo. O TJSC anulou a sentença: antes, devia perguntar às partes se queriam provas, principalmente a perícia da assinatura.",
+   "trecho": "NECESSIDADE DE PRÉVIA INTIMAÇÃO DAS PARTES PARA MANIFESTAR O INTERESSE NA PRODUÇÃO DE PROVAS, ESPECIALMENTE NA PERÍCIA GRAFOTÉCNICA"
+  },
+  "TJSC-321718105402180847337772433029": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Num contrato com banco, o consumidor negou a assinatura ao responder à defesa, e o juiz julgou sem apurar isso. O TJSC anulou a sentença: as partes tinham de ser perguntadas se queriam provas, principalmente a perícia da letra.",
+   "trecho": "JULGAMENTO ANTECIPADO DO MÉRITO, MESMO DIANTE DA CONTROVÉRSIA PENDENTE SOBRE A LEGITIMIDADE DA ASSINATURA"
+  },
+  "TJSC-321772221394172589070885888428": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A paciente dizia não ter autorizado parte de uma cirurgia plástica e que o documento foi alterado depois. A sentença se baseou nesse documento, sem abrir prova sobre ele. O TJSC anulou e mandou fazer audiência e perícia.",
+   "trecho": "quando há impugnação específica de documento essencial e indícios de adulteração, é obrigatória a reabertura da instrução"
+  },
+  "STJ-000893213": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O juiz julgou sem ouvir testemunhas uma briga sobre um contrato feito de boca. O STJ anulou e mandou o processo voltar para a fase de provas, porque os fatos eram complexos e o acordo, informal.",
+   "trecho": "configurou cerceamento de defesa, dada a complexidade dos fatos e a informalidade do terceiro pacto celebrado entre as partes (contrato oral)"
+  },
+  "STJ-937621": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Numa disputa de posse, o tribunal de origem disse que os réus não pediram provas, mas eles mostraram que pediram a tempo. O STJ anulou só a decisão desse tribunal e mandou julgar de novo, falando da prova pedida. Não decidiu se a sentença cai.",
+   "trecho": "O pronunciamento expresso acerca da relevância da prova postulada é necessário"
+  },
+  "TJSC-321797688685344174843391118421": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor queria perícia nos sistemas digitais do banco para contestar cartões consignados. O TJSC não anulou: assinatura eletrônica, selfie, localização, dados do aparelho e depósito em conta já mostravam a contratação.",
+   "trecho": "CERCEAMENTO DE DEFESA - PERÍCIA EM SISTEMAS DIGITAIS - DESNECESSIDADE - CONJUNTO PROBATÓRIO SUFICIENTE"
+  },
+  "TJSC-321797688685344174843379472373": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O administrador de empresas ligadas à devedora foi chamado a pagar a dívida e reclamou de falta de prova. O TJSC rejeitou: ele não disse na hora certa quais provas queria, fez só um pedido genérico, e os documentos bastavam.",
+   "trecho": "AUSÊNCIA DE ESPECIFICAÇÃO OPORTUNA DAS PROVAS - PROTESTO GENÉRICO - PROVA DOCUMENTAL SUFICIENTE - REJEIÇÃO"
+  },
+  "TJSC-321797611979333978977810781652": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Uma rede social desativou a conta de um usuário e, ao perder, disse que faltou prova. O TJSC não anulou: chamada a dizer quais provas queria, ela pediu o julgamento imediato. A conta teve de ser reativada.",
+   "trecho": "Não há cerceamento de defesa quando a parte, intimada a especificar provas, requer o julgamento antecipado e deixa de postular a diligência posteriormente reputada necessária."
+  },
+  "TJSC-321797688685344174843403905596": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Em ação sobre golpe na compra de um carro por Pix, o TJSC rejeitou a alegação de que faltou prova: os documentos bastavam. Os bancos não respondem, porque a própria cliente fez as transferências e não houve falha de segurança.",
+   "trecho": "CERCEAMENTO DE DEFESA - JULGAMENTO ANTECIPADO - SUFICIÊNCIA DA PROVA DOCUMENTAL - REJEIÇÃO"
+  }
+ },
+ "resumo": {
+  "frase": "Nem sempre. A sentença é anulada quando a prova negada era necessária, principalmente se a pessoa perdeu por falta dela. Se o que há no processo já basta, ou se a prova não foi pedida na hora certa, a sentença não é anulada por isso.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Perder por falta da prova que foi negada",
+    "texto": "É o erro mais claro nos casos lidos. O juiz não pode negar a prova e depois rejeitar o pedido porque ela falta: isso é cerceamento de defesa (impedir a parte de provar o que diz) e torna a sentença nula [STJ-000911547]. O STJ aplicou a regra a um investidor que reclamava de conta invadida [STJ-000913305] e a um banco que teve a perícia negada [STJ-000916588]. O TJSC fez o mesmo com testemunhas negadas [TJSC-321783030695479529104777236719] [TJSC-321781282483520935481014787089]."
+   },
+   {
+    "titulo": "Quando os documentos não bastam",
+    "texto": "O TJSC anulou sentenças em que o fato dependia de perícia, como o serviço feito numa obra [TJSC-321778190243934609596773346441], ou de testemunhas, como a posse de mais de 50 anos num pedido de usucapião [TJSC-321781811552957163417323022826]. O STJ fez o mesmo num contrato feito de boca, com fatos complexos [STJ-000893213]. Anular não é ganhar a causa: o processo volta para a fase de provas e haverá nova decisão."
+   },
+   {
+    "titulo": "Assinatura contestada",
+    "texto": "Se a pessoa nega a assinatura feita à mão num contrato, o TJSC já anulou sentença dada sem perícia da letra [TJSC-321796936924118942985014904057] [TJSC-321706720397048003603498470557]. Isso também valeu para o banco, que tinha pedido e pago a perícia [TJSC-321781282483520935481013037502]. No contrato digital, o TJSC dispensou a perícia quando selfie, localização, dados do aparelho e depósito em conta já mostravam a contratação [TJSC-321797688685344174843391118421]."
+   },
+   {
+    "titulo": "Quando a sentença não é anulada",
+    "texto": "Cabe ao juiz avaliar se a prova é necessária [STJ-1450747], e ele pode recusar, explicando o motivo, a que não acrescenta nada [STJ-1466728]. O TJSC não anulou quando a discussão era só de cálculo de juros [TJSC-321772571877251842127637952352] nem quando as testemunhas serviriam só para provar abalo emocional [TJSC-321773840642175105080678240476]. Vários recursos lidos pararam no STJ porque ele não reexamina se as provas bastavam (Súmula 7) [STJ-1505477] [STJ-1438272]."
+   },
+   {
+    "titulo": "É preciso pedir a prova na hora certa",
+    "texto": "Quem é chamado a dizer quais provas quer e fica calado perde o direito, mesmo que já tenha pedido provas no começo do processo [STJ-000907455]. Quem pediu para o juiz julgar logo também não pode reclamar depois [TJSC-321774620548314853842490784646] [TJSC-321797611979333978977810781652]. Mas, se o juiz julgou sem fazer essa pergunta, o direito não se perde, e a sentença pode ser anulada [STJ-930719]."
+   },
+   {
+    "titulo": "Segunda perícia",
+    "texto": "Uma nova perícia só cabe se a primeira não esclareceu o caso; não serve para trocar um laudo desfavorável [TJSC-321794870639363078698793007090]. O TJSC abriu espaço para a segunda, com outro médico, quando o laudo deixou sem explicação pontos importantes de uma cirurgia no joelho e a paciente tinha avisado disso antes da sentença [TJSC-321795780574968961662464299986]."
+   }
+  ],
+  "favor": [
+   "STJ-000911547",
+   "STJ-000913305",
+   "STJ-1519241",
+   "TJSC-321783030695479529104777236719",
+   "TJSC-321778190243934609596773346441",
+   "TJSC-321796936924118942985014904057"
+  ],
+  "contra": [
+   "STJ-000907455",
+   "STJ-1450747",
+   "STJ-1466728",
+   "TJSC-321794870639363078698793007090",
+   "TJSC-321774620548314853842490784646",
+   "TJSC-321797688685344174843391118421"
+  ],
+  "tribunais": {
+   "STJ": "Anula quando a prova foi negada e a pessoa perdeu justamente por falta dela [STJ-000911547] [STJ-1519241]. Fora disso, é o juiz quem avalia se a prova é necessária, e recusar com motivo a que não faz falta não é erro [STJ-1466728]. Quem não disse quais provas queria, quando foi chamado, perde o direito [STJ-000907455]. Em geral, o STJ não reexamina se as provas bastavam (Súmula 7) [STJ-1450747].",
+   "TJSC": "Segue a mesma regra. Anula quando o juiz nega testemunha ou perícia e depois diz que faltou prova [TJSC-321783030695479529104777236719] [TJSC-321778190243934609596773346441]. Não anula quando os documentos bastam [TJSC-321772571877251842127637952352] ou quando a própria parte pediu o julgamento imediato [TJSC-321774620548314853842490784646].",
+   "relacao": "igual",
+   "comparacao": "A regra é a mesma: negar prova necessária anula a sentença; negar prova desnecessária, não. Nos casos lidos, a diferença está no exame: o TJSC avaliou se faltou prova em cada processo, e o STJ, em vários deles, não reviu essa avaliação."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-18",
+  "tribunais": {
+   "TJSC": {
+    "total": 8545,
+    "placar": {
+     "negou": 4566,
+     "aceitou": 1582,
+     "outro": 958,
+     "nao_identificado": 221,
+     "em_parte": 1194,
+     "nao_conheceu": 24
+    }
+   },
+   "STJ": {
+    "total": 377,
+    "placar": {
+     "aceitou": 38,
+     "nao_conheceu": 109,
+     "negou": 196,
+     "em_parte": 32,
+     "outro": 2
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 554,
+    "placar": {
+     "em_parte": 10,
+     "negou": 513,
+     "aceitou": 11,
+     "nao_conheceu": 9,
+     "outro": 11
+    }
+   },
+   "TJSC": {
+    "total": 220,
+    "placar": {
+     "negou": 206,
+     "em_parte": 9,
+     "outro": 3,
+     "aceitou": 2
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 424 do STF (repercussão geral)": "com tese",
+   "Tema 437": "com tese (2012-02-08)"
+  }
+ }
+}
