@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
 import { CONFIG } from "../site/config.js";
 import { OFICIAL, GOOGLE } from "../site/oficial.js";
-import { htmlInicio } from "../site/inicio.js";
+import { htmlInicio, htmlNumeros } from "../site/inicio.js";
 import { PAGINAS_PUBLICAS, comCartao, paginaDoTema, mapaDoSite } from "../indexador/paginas.mjs";
 import { trocar } from "../indexador/rapido.mjs";
 
@@ -30,7 +30,7 @@ test("SEO: metadados próprios, dados estruturados seguros e trilha da página",
   assert.equal(calc[2].itemListElement[1].item,OFICIAL+"calculos.html");
 });
 test("SEO: página inicial já contém as mesmas ferramentas, links e números que o JS", () => {
-  const h = htmlInicio([tema],[{n:7,atualizado:"2026-12-26"}]);
+  const h = htmlNumeros([{n:7,atualizado:"2026-12-26"}]) + htmlInicio([tema]);
   assert.match(h,/Temas por área/); assert.match(h,/7 acórdãos/); assert.match(h,/26\/12\/2026/);
   for (const f of ["entendimentos.html","sumulas.html","calculadora.html","pensao.html","juros.html","dano-moral.html","prazos.html","execucao-penal.html","varas.html","a-decidir.html","ia.html","cobertura.html"]) assert.ok(h.includes('href="'+f+'"'),f);
   assert.match(h.split("</details>")[1],/<a href="varas\.html">Como decide cada vara<\/a>/); assert.equal(h.split('href="varas.html"').length,2,"um atalho só, fora de Calculadoras");
@@ -67,7 +67,7 @@ test("SEO: publicação rápida gera todas as páginas, sitemap e canônicas coe
       assert.doesNotMatch(h,/name="robots" content="noindex"/);
     }
     assert.equal(titulos.size,urls.length); assert.equal(descricoes.size,urls.length);
-    assert.match(ler("index.html"),/Temas por área/);
+    assert.match(ler("index.html"),/Temas por área/); assert.match(ler("index.html"),/id="numerosBase"[^>]*><a href="cobertura.html">10 acórdãos/);
     for (const c of [GOOGLE,CONFIG.google].filter(Boolean)) assert.ok(ler("index.html").includes(`<meta name="google-site-verification" content="${c}">`));
     assert.match(ler("entendimentos.html"),/data-catalogo-estatico/);
     assert.match(ler("entendimentos.html"),/href="tema-guarda-exemplo.html"/);

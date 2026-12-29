@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { htmlFiltros, lerFiltros } from "../site/filtros.js";
 import { jaViuGuia, marcarGuiaVisto, CHAVE_GUIA } from "../site/guia.js";
 import { itemAcordao } from "../site/pecas.js";
@@ -32,6 +33,28 @@ test("leitor mostra todo o texto e preserva ações; lista mantém trecho", () =
   const curta = itemAcordao(d, [], 0, { painel: true }), inteira = itemAcordao(d, [], 0, { completa: true });
   assert.match(curta, /aria-controls="leitorAcordao"/); assert.doesNotMatch(curta, /Final da ementa/);
   assert.match(inteira, /Final da ementa/); assert.doesNotMatch(inteira, /data-a="inteira"/); assert.match(inteira, /data-a="guardar"/); assert.match(inteira, /data-a="abnt"/);
+});
+
+test("lista da pesquisa: Mais, nomes completos nos botões e nada disso no leitor", () => {
+  const d = { uid: "t", tribunal: "TJSC", processo: "Apelação 123", resultado: "negou", ementa: "Exemplo.", materia: "Civil", julgado: "2025-01-01", link: "https://example.com" };
+  const semTags = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const lista = itemAcordao(d, [], 0, { painel: true }), leitor = itemAcordao(d, [], 0, { completa: true });
+  assert.match(lista, /data-a="mais" aria-expanded="false" aria-label="Mais ações"/); assert.doesNotMatch(leitor, /data-a="mais"/);
+  assert.match(semTags(lista), /Copiar ementa/); assert.match(semTags(lista), /Ler ementa/); assert.match(lista, /Abrir no TJSC/);
+  const css = fs.readFileSync(new URL("../site/estilo.css", import.meta.url), "utf8");
+  assert.match(css, /\.desfecho-meta:has\(\.desfecho-motivos\):not\(:has\(\.desfecho-lado\)\)/, "o lado vencedor e o aviso de lei continuam à vista");
+});
+
+test("filtros: a dica fica fora do summary", async () => {
+  const { htmlFiltros } = await import("../site/filtros.js");
+  const h = htmlFiltros({ filtros: {}, t: [] }, {}, []);
+  assert.match(h, /data-ajuda=/); for (const [s] of h.matchAll(/<summary>.*?<\/summary>/gs)) assert.doesNotMatch(s, /<button/);
+});
+
+test("números da base: milhões para baixo, singular e lista vazia", async () => {
+  const { htmlNumeros } = await import("../site/inicio.js"), n = (x) => htmlNumeros([{ n: x, atualizado: "2026-12-27" }]);
+  assert.match(n(5_999_999), /5,9 milhões de acórdãos/); assert.match(n(1_000_000), />1 milhão de/); assert.match(n(999_999), /999\.999 acórdãos/);
+  assert.match(n(7), /1 base ·.*27\/12\/2026/); assert.equal(htmlNumeros([]), "");
 });
 
 test("legenda compacta: identifica resultados e valores sem depender da cor", async () => {

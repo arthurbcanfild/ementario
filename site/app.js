@@ -13,7 +13,7 @@ import { calcularComparacaoCamaras, htmlComparacaoCamaras } from "./camaras.js";
 import { ligarComparacao } from "./comparacao-acordaos.js";
 import { ligarLeitor } from "./leitor-acordao.js";
 import { ligarGuia } from "./guia.js";
-import { htmlInicio } from "./inicio.js";
+import { htmlInicio, htmlNumeros } from "./inicio.js";
 import { pesquisasRelacionadas } from "./pesquisa-inteligente.js";
 import { lerColecoes, salvarColecao, salvarPesquisa, retratoPesquisa, enderecoPesquisa, tituloPesquisa } from "./colecoes.js";
 import { lerHistorico, lembrarPesquisa, esquecerRecentes } from "./guardados.js";
@@ -194,7 +194,7 @@ function desenharPlacar(r) {
   const blocoDesfecho = r.total ? `<details class="placar-desfecho" data-desfecho><summary>Efeitos do julgamento e fundamentos</summary>
     <div data-desfecho-corpo><p class="nota">Abra para analisar os principais resultados desta busca…</p></div>
   </details>` : "";
-  $("placar").innerHTML = `<summary class="resumo-pesquisa"><span>Panorama dos resultados</span></summary>
+  $("placar").innerHTML = `<summary class="resumo-pesquisa"><span>Panorama<span class="resto"> dos resultados</span></span></summary>
     <p class="nota">${num(soma)} ${soma === 1 ? "acórdão considerado" : "acórdãos considerados"}${estado.filtros.resultado?.length ? " · Sem o filtro de resultado" : ""}. Classificação automática dos resultados dos recursos.</p>
     ${faixa(todos)}
     <p class="nota">${aceitosEm(todos)}</p>
@@ -693,7 +693,8 @@ window.addEventListener("popstate", (e) => {
     },
   });
   const ts = cobertura.tribunais;
-  if (temas.length || !$("inicio").childElementCount) $("inicio").innerHTML = htmlInicio(temas, ts);
+  $("numerosBase").innerHTML = htmlNumeros(ts);
+  if (temas.length || !$("inicio").childElementCount) $("inicio").innerHTML = htmlInicio(temas);
   if (!minuta.aberta()) {
     desenharAcompanhados(); desenharRecentes(); atualizarGuia(!temBuscaAtiva());
     if (temas.length && pesquisaAtual && atual) { desenharRelacionadas(); desenharTema(atual, vez)(); }
