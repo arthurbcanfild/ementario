@@ -145,5 +145,21 @@ class Arquivo(unittest.TestCase):
         self.assertNotIn("0600001", str(r))
 
 
+    def test_palavra_que_o_portal_cortou(self):
+        self.assertEqual(e.com_miolo("LEI COMPLR N. 64/1990 – COMPLÇÃO DE ATA – SUPLR – FALA COMPLDA"),
+                         "LEI COMPLEMENTAR N. 64/1990 – COMPLEMENTAÇÃO DE ATA – SUPLEMENTAR – FALA COMPLEMENTADA")
+        self.assertEqual(e.com_miolo("PLDO 2027, ADIMPLIDA, IMPLÍCITO, DER/PB"), "PLDO 2027, ADIMPLIDA, IMPLÍCITO, DER/PB")
+        self.assertIn("LEI COMPLEMENTAR", e.refazer("ELEIÇÕES 2024. REGISTRO. LEI COMPLR N. 64/1990. DESPROVIMENTO.", "")[0])
+
+    def test_nome_de_quem_nao_e_parte(self):
+        f = lambda t, **k: e.soltos(t, **k)
+        self.assertEqual(f("a campanha de Zenóbia Zuzuarte Lima. Depois, Zenóbia Zuzuarte pediu votos"), "a campanha de [nome omitido]. Depois, [nome omitido] pediu votos")
+        self.assertEqual(f("deferir o registro de candidatura de Zebedeu Paes Zuzuarte ao cargo de vereador"), "deferir o registro de candidatura de [nome omitido] ao cargo de vereador")
+        self.assertEqual(f("nota da empresa Joana Zuzuarte ME, no valor"), "nota da empresa [nome omitido] ME, no valor")
+        # ficam: cidade, julgador, empresa, órgão e lei
+        for fica in ("a candidata Maria da Penha é nome de lei", "gastos com Silva Lima Comunicação Ltda", "servidor da Justiça Eleitoral", "voto do Ministro Zeferino Zuzuarte Lima", "prefeito de Rosário do Catete/SE", "candidato por Rosário Lima"):
+            self.assertEqual(f(fica, cidades={"rosario lima"}), fica)
+
+
 if __name__ == "__main__":
     unittest.main()

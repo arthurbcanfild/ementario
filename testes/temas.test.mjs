@@ -71,6 +71,15 @@ test("leitura mistura relevantes, aceitos e recentes, sem repetir", () => {
   const docs = Array.from({ length: 200 }, (_, i) => ({ uid: "u" + i, julgado: `20${20 + (i % 5)}-01-01`, resultado: i > 150 ? "aceitou" : "negou" })), l = escolherLeitura(docs, 50);
   assert.equal(new Set(l.map((x) => x.uid)).size, 50); assert.ok(l.filter((x) => x.resultado === "aceitou").length >= 5);
 });
+test("leitura eleitoral: quem julgou a questão vem antes do recurso barrado", () => {
+  const d = (i, ementa) => ({ uid: "TSE-" + i, tribunal: "TSE", processo: "AgR-REspEl " + i, julgado: "2026-01-01", resultado: "negou", ementa });
+  const docs = [...Array.from({ length: 30 }, (_, i) => d(i, "ELEIÇÕES 2024. AGRAVO INTERNO. AUSÊNCIA DE IMPUGNAÇÃO DOS FUNDAMENTOS. SÚMULA Nº 26/TSE.")), ...Array.from({ length: 10 }, (_, i) => d(30 + i, "ELEIÇÕES 2024. OUTDOOR. PEDIDO DE VOTO. MULTA MANTIDA."))];
+  const l = escolherLeitura(docs, 12); assert.equal(l.length, 12); assert.equal(l.filter((x) => /OUTDOOR/.test(x.ementa)).length, 10);
+});
+test("agravo regimental e embargos do TSE são internos: ficam fora da média dos recursos", () => {
+  const r = retrato(["AgR-REspEl 1", "ED-AREspE 2", "REspEl 3"].map((processo) => ({ tribunal: "TSE", processo, resultado: "negou", julgado: "2026-01-01", ementa: "PROPAGANDA." })), { slug: "x" }, { sumulas: [], temas: [], stf: [], tst: [] });
+  assert.equal(r.internos.TSE.total, 2); assert.equal(r.tribunais.TSE.total, 1);
+});
 test("tribunais do tema: STJ e estaduais se nada for dito, e TRF vale por todos os TRFs", () => {
   const todos = ["STF", "STJ", "TJSC", "TJDFT", "TRF2", "TRF4", "TRF6", "TST"];
   assert.deepEqual(doTema({}, todos), ["STJ", "TJSC", "TJDFT"]); assert.deepEqual(doTema({ tribunais: ["STJ", "TRF"] }, todos), ["STJ", "TRF2", "TRF4", "TRF6"]);

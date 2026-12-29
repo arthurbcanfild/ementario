@@ -7,7 +7,7 @@ O [endereço anterior no GitHub Pages](https://arthurbcanfild.github.io/projeto-
 Site público, sem login e sem anúncios, para pesquisar acórdãos dos últimos 5 anos. A busca roda no navegador e lê só os pedaços do índice de que precisa, então não há servidor de busca nem IA paga: o resultado vem direto da base.
 
 - **Pesquisa** por palavras, número do processo, frase exata, exclusão e sinônimos jurídicos, com filtros, placar do que aconteceu com os recursos e link oficial em cada acórdão.
-- **Temas:** 242 temas, 23 deles trabalhistas, só com o TST. Nos demais, STJ e TJSC lado a lado, recortes, placar por ano, súmulas e temas do STF e do STJ, e um resumo feito por IA a partir das ementas.
+- **Temas:** 262 temas: 23 trabalhistas, só com o TST, e 20 eleitorais, com o TSE e o TRE-SC lado a lado. Nos demais, STJ e TJSC lado a lado, recortes, placar por ano, súmulas e temas do STF e do STJ, e um resumo feito por IA a partir das ementas.
 - **Minha pasta:** organiza acórdãos, pesquisas, anotações e destaques em cadernos locais. Permite copiar citações e gerar relatórios em Word ou imprimir pelo navegador.
 - **Cobertura:** o que há na base, até quando, e quais tribunais faltam e por quê.
 
@@ -85,6 +85,7 @@ Os textos das decisões são públicos, não estão sob essas licenças e perten
 - TJDFT: [pesquisa pública de jurisprudência](https://jurisdf.tjdft.jus.br/).
 - TJPR: [pesquisa pública de jurisprudência](https://portal.tjpr.jus.br/jurisprudencia/).
 - TSE e TRE-SC: [pesquisa de jurisprudência da Justiça Eleitoral](https://jurisprudencia.tse.jus.br/), exportada no navegador.
+- STM: [pesquisa de jurisprudência do tribunal](https://jurisprudencia.stm.jus.br/), exportada no navegador.
 - TST: [pesquisa pública de jurisprudência](https://jurisprudencia.tst.jus.br/).
 - TRF2, TRF4 e TRF6: pesquisas públicas de jurisprudência do eproc de cada tribunal.
 - Teses e súmulas vinculantes do STF: [Banco Nacional de Precedentes](https://pangeabnp.pdpj.jus.br/), do CNJ.

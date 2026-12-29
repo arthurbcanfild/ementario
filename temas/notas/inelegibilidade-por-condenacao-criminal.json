@@ -1,0 +1,318 @@
+{
+ "feito": "2026-12-29",
+ "notas": {
+  "TRESC-ab2838e6b5be8c18": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Eleições de 2026. O Ministério Público contestou e o registro foi negado. O candidato a deputado estadual tinha condenação mantida pelo Tribunal de Justiça por corrupção passiva, fraude em licitação e organização criminosa. Recurso em andamento não suspende o efeito.",
+   "trecho": "a simples interposição de recurso, a impetração de habeas corpus ou a existência de ações em curso perante Tribunais Superiores não suspendem, por si sós, os efeitos eleitorais da condenação colegiada"
+  },
+  "TSE-8c7bb28b2f406b08": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2026. A candidata, condenada por apropriação indébita, recorreu e perdeu. O TSE disse que ela está inelegível tanto pela regra antiga (oito anos depois da pena) quanto pela lei de 2025 (oito anos desde a condenação pelo tribunal, em 2021).",
+   "trecho": "nos casos de crime contra o patrimônio privado (item 2), a inelegibilidade incide pelo prazo de 8 (oito) anos a partir da condenação proferida por órgão colegiado"
+  },
+  "TRESC-20caf26c75655d03": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2024. Um candidato a vereador recorreu e perdeu. Tinha condenação definitiva por estelionato, que suspende os direitos políticos mesmo com pena substituída, e também não tinha quitação eleitoral por ter faltado à votação.",
+   "trecho": "ESTELIONATO (CP, art. 171) - CRIME CONTRA O PATRIMÔNIO PRIVADO - ATRAÇÃO DA CAUSA DE INELEGIBILIDADE"
+  },
+  "TSE-77fb26799e637d5f": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2026. O candidato, condenado por crime tributário, recorreu e perdeu. Ele não provou que a pena foi cumprida ou extinta. Arquivar o processo criminal não prova isso, e o pedido de prescrição ainda sem decisão não ajuda.",
+   "trecho": "O arquivamento dos autos criminais, decorrente da baixa ao primeiro grau para execução da condenação, não demonstra a cessação de seus efeitos."
+  },
+  "TRESC-7a46a23de0af3a33": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2024. O candidato a vereador recorreu e perdeu. Foi condenado por um tribunal por estupro de vulnerável, e a chance de ganhar o recurso no futuro não basta. Para o TRE-SC, isso não fere a presunção de inocência.",
+   "trecho": "a mera probabilidade de provimento de recurso especial interposto contra o acórdão condenatório não constitui fato superveniente com aptidão para tornar o recorrente elegível"
+  },
+  "TSE-afc6b5248eb6b417": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2022. O candidato recorreu e perdeu. Foi condenado por aumentar gasto com pessoal no fim do mandato. O crime não é de menor potencial ofensivo: conta a pena máxima prevista na lei (quatro anos), e não a que ele recebeu (um ano).",
+   "trecho": "'não é a pena imposta, mas a quantidade da pena máxima abstratamente cominada'"
+  },
+  "TRESC-02b3a46207af2098": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2026. O registro foi negado. A candidata tinha condenação definitiva por crime de trânsito, com pena trocada por pagamento de um salário mínimo, e não provou que pagou. Sem isso, seguem suspensos os direitos políticos e a filiação ao partido.",
+   "trecho": "A ausência de certidão do juízo da execução, comprovante de pagamento da prestação pecuniária, decisão de extinção da pena"
+  },
+  "TSE-accfe36400873589": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2026. O candidato a deputado federal recorreu e perdeu. O recurso criminal que suspende a condenação só vale para a parte em que os juízes divergiram. A condenação por uso indevido de bens públicos foi unânime e continua valendo.",
+   "trecho": "sendo a divergência apenas parcial, os embargos infringentes terão como único objeto o ponto controvertido da condenação, não alcançando a parcela unânime"
+  },
+  "TRESC-05b54a3696aefe04": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Eleições de 2024. Um candidato a vereador recorreu e conseguiu o registro. Depois da sentença eleitoral, o STJ anulou, em habeas corpus, a ação penal por falsificação de documento que causava a inelegibilidade.",
+   "trecho": "DECISÃO ANULANDO A AÇÃO PENAL QUE DEU CAUSA À INELEGIBILIDADE"
+  },
+  "TSE-d4064e1f003fdf45": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2022. O candidato, condenado por tráfico de drogas, recorreu e perdeu. A pena foi extinta em 2017 e os oito anos seguintes ainda não tinham passado. Não se desconta o tempo entre a condenação e a decisão definitiva.",
+   "trecho": "não se admite detração para fins da causa de inelegibilidade do art. 1º, I, e, da LC 64/90"
+  },
+  "TRESC-da92660113b132d2": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Julgado em setembro de 2024. O candidato a prefeito recorreu e perdeu. Tinha condenação por se apropriar de 46 contêineres da União. A liminar do STJ que o ajudava valia até o fim de um recurso; quando esse recurso foi rejeitado, a condenação voltou a valer.",
+   "trecho": "ACÓRDÃO CONDENATÓRIO QUE VOLTOU A PRODUZIR SEUS EFEITOS, ENTRE OS QUAIS A INELEGIBILIDADE"
+  },
+  "TSE-953e3991629a5034": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2024. O candidato a vereador recorreu e perdeu. A condenação definitiva suspende os direitos políticos de forma automática, mesmo quando a prisão é trocada por pena alternativa.",
+   "trecho": "A suspensão dos direitos políticos é efeito automático da condenação criminal transitada em julgado"
+  },
+  "TRESC-eb5d427d6e87fd6c": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2026. O registro foi negado sem que ninguém tivesse contestado. A candidata a deputada estadual cumpre pena por condenação definitiva por associação criminosa. O tribunal pode ver isso por conta própria, desde que antes ouça a candidata.",
+   "trecho": "A condenação pelo crime de associação criminosa previsto no art. 288 do Código Penal configura a causa de inelegibilidade"
+  },
+  "TSE-3446217ae8399f25": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Eleições de 2026. O Ministério Público recorreu e perdeu. Com a Lei Complementar 219/2025, os oito anos por crime ambiental correm sem parar desde a condenação pelo tribunal, em agosto de 2016. O prazo acabou em 2024, e o candidato foi liberado.",
+   "trecho": "a contagem do prazo de 8 (oito) anos deve ocorrer de forma ininterrupta a partir da condenação colegiada"
+  },
+  "TRESC-27a9e34e1b1ad62d": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Eleições de 2026. O Ministério Público contestou e o registro foi negado. O candidato foi condenado pelo Tribunal de Justiça por desvio de bens públicos quando prefeito. A Justiça Eleitoral não declara prescrição nem nulidade do processo criminal.",
+   "trecho": "Não cabe à Justiça Eleitoral declarar a prescrição da pretensão punitiva ou examinar eventuais nulidades da ação penal originária para afastar a inelegibilidade"
+  },
+  "TSE-9b6afe53193bddca": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2024. O candidato a prefeito recorreu e perdeu. Valeu a regra de oito anos contados depois do cumprimento da pena, qualquer que seja ela: prisão, pena alternativa ou multa.",
+   "trecho": "entendimento jurisprudencial reiterado por este Tribunal para as Eleições de 2024"
+  },
+  "TRESC-bedf5d0a909ff1f8": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2024. O candidato a vereador recorreu e perdeu. Foi condenado por tortura e acabou de cumprir a pena em abril de 2018. Os oito anos seguintes ainda não tinham passado.",
+   "trecho": "CONDENAÇÃO POR CRIME DE TORTURA – PRAZO DE 8 (OITO) ANOS DE INELEGIBILIDADE CONTADO DA DATA EM QUE OCORREU O CUMPRIMENTO INTEGRAL DA PENA"
+  },
+  "TSE-c24500332a0ae567": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2026. O candidato a deputado estadual recorreu e perdeu. Tinha condenação mantida pelo Tribunal de Justiça por crime em loteamento, tratado como crime contra a administração pública, e outra por abuso de poder nas eleições de 2020.",
+   "trecho": "É ônus do candidato comprovar a sua capacidade eleitoral passiva"
+  },
+  "TRESC-fc8e824665c0ad3d": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2024. O candidato a vereador recorreu e perdeu. Condenado por dispensa indevida de licitação, queria provar que a pena acabou antes da data oficial. Para isso, seria preciso uma certidão do processo de execução da pena.",
+   "trecho": "Essa baliza temporal pode ser alterada caso comprovado por certidão constante do processo de execução penal que o cumprimento integral da pena ocorreu em momento anterior."
+  },
+  "TSE-248b0783d5e3243d": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2020. O candidato a prefeito recorreu e perdeu. Foi condenado por incendiar uma casa. O nome do crime no código não importa: atingiu o patrimônio de outra pessoa e entra na lista. O prazo foi contado do indulto, em 2016.",
+   "trecho": "devem ser analisadas não apenas pelo nomen iuris atribuído pelo Código Penal, mas de acordo com os bens jurídicos tutelados"
+  },
+  "TRESC-e5383c5d3adec9bc": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Eleições de 2024. O candidato a vereador recorreu e conseguiu o registro. Os oito anos contam do dia em que ele terminou de cumprir a pena, provado por certidão (1º/9/2016), e não da decisão posterior que só declarou a pena extinta.",
+   "trecho": "a sentença de extinção da punibilidade tem caráter meramente declaratório de situação preexistente, não tendo o condão de adiar o marco inicial"
+  },
+  "TSE-50b5391768fea6c1": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2026. O pedido para liberar o candidato a deputado federal foi negado. Ele tem condenação mantida por tribunal por crime contra a administração pública. Recurso pendente não basta: é preciso decisão que suspenda a condenação.",
+   "trecho": "A existência de recursos pendentes, sem decisão judicial que suspenda ou desconstitua a condenação, não afasta a inelegibilidade."
+  },
+  "TRESC-be5acb254d12836f": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2024. O candidato a vereador recorreu e perdeu. Tem condenação definitiva e ainda não prestou os serviços à comunidade que substituíram a prisão. Até acabar a pena, os direitos políticos ficam suspensos.",
+   "trecho": "PENA DE PRESTAÇÃO DE SERVIÇOS À COMUNIDADE QUE AINDA NÃO FOI CUMPRIDA PELO RECORRENTE"
+  },
+  "TSE-d0f47e68a6a7a34d": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Eleições de 2022. O candidato a deputado federal recorreu e conseguiu o registro. A pena já estava extinta, e a filiação ao partido, feita antes da condenação, só tinha ficado suspensa: voltou a valer junto com os direitos políticos.",
+   "trecho": "será suspensa e voltará a produzir todos os efeitos, inclusive para fins de condição de elegibilidade"
+  },
+  "TRESC-64a7e718be5a6d02": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Eleições de 2024. O candidato a vereador recorreu e conseguiu o registro. Uma liminar do STJ anulou a ação penal desde o começo e, com isso, suspendeu a condenação dada pelo Tribunal de Justiça.",
+   "trecho": "CONCESSÃO, ENTRETANTO, DE LIMINAR POR MINISTRO DO SUPERIOR TRIBUNAL DE JUSTIÇA ANULANDO A AÇÃO PENAL DESDE O RECEBIMENTO DA DENÚNCIA"
+  },
+  "TSE-fbf3c94938786664": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2024. Um vereador eleito perdeu o diploma: a condenação dele ficou definitiva em março de 2024, antes da eleição. Não importa que só tenha começado a cumprir a pena em 2025. O TSE só tirou uma multa processual.",
+   "trecho": "a suspensão dos direitos políticos consiste em efeito automático do trânsito em julgado da condenação criminal e persiste enquanto durarem seus efeitos"
+  },
+  "TSE-e5ecf5d30e4c2e7b": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Eleições de 2024. O TSE negou o registro de um prefeito eleito, condenado por fraude em licitação. O acordo com o Ministério Público (ANPP) só foi proposto e homologado em 2025, depois da eleição, e não serve para afastar a inelegibilidade.",
+   "trecho": "não implica automática suspensão dos efeitos da condenação criminal, para a qual se exige a respectiva homologação"
+  },
+  "TRESC-39483f2c1345e42d": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Eleições de 2024. O candidato a vereador recorreu e conseguiu o registro. A pena por lesão corporal prescreveu em 2020, mesmo que a decisão só tenha saído em 2024, e os direitos políticos voltaram naquela data.",
+   "trecho": "DECISÃO EXTINTIVA DE NATUREZA ESSENCIALMENTE DECLARATÓRIA – EFEITOS JURÍDICOS QUE RETROAGEM"
+  },
+  "TRESC-d969452e3c971e41": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Eleições de 2024. O candidato a vereador, condenado por apropriação indébita, recorreu e conseguiu o registro. O prazo conta do dia em que ele cumpriu a pena, e não da sentença que a declarou extinta; por isso, já tinha acabado.",
+   "trecho": "A sentença de extinção da punibilidade tem caráter meramente declaratório de situação preexistente"
+  },
+  "TRESC-81d1f1cf7390895b": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Eleições de 2024. O candidato recorreu e conseguiu o registro. Foi condenado por crime tributário com pena de seis meses a dois anos. É crime de menor potencial ofensivo, que não gera inelegibilidade.",
+   "trecho": "CRIME DE MENOR POTENCIAL OFENSIVO – ART. 61 DA LEI N. 9.099/1995 – INCIDÊNCIA DO § 4º DO ART. 1º DA LEI COMPLEMENTAR N. 64/1990"
+  },
+  "TSE-c66714e52fb52259": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Eleições de 2024. Quem contestou um prefeito eleito não conseguiu tirar o registro: a condenação por um tribunal saiu depois da votação e não vale para aquela eleição. O TSE só reduziu a multa por má-fé para R$ 5.000,00.",
+   "trecho": "As causas de inelegibilidade constituídas após o registro apenas possuem o condão de interferir no registro de candidatura se ocorrerem até a realização do pleito."
+  },
+  "TSE-7146ac235c98e378d9103b8c0cb79f81": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Eleições de 2026. Não é caso de condenação. Por maioria, o TSE negou o registro de um candidato a governador porque viu provas fortes de que uma facção criminosa o favorecia. Para esse impedimento, da Constituição, não é preciso condenação nem denúncia.",
+   "trecho": "independe de denúncia, condenação criminal ou trânsito em julgado, desde que elementos robustos, precisos e concordantes"
+  },
+  "TSE-c70e0cfd887c5442": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2026. O candidato a deputado federal recorreu e perdeu. Entrou no partido em março de 2026, quando ainda estava com os direitos políticos suspensos por condenação definitiva. Filiação feita nesse período é nula.",
+   "trecho": "é nula a filiação partidária em período no qual o eleitor estava com seus direitos políticos suspensos"
+  },
+  "TSE-4d76462fd422d5c6": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2026. O candidato a deputado estadual, condenado por organização criminosa, recorreu e perdeu. O pedido para suspender a inelegibilidade deve ser feito ao tribunal que julga o recurso criminal, e não no processo de registro.",
+   "trecho": "não sendo o processo de registro de candidatura a via processual adequada para a obtenção da medida"
+  },
+  "TSE-02db34ce892a06f6": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Eleições de 2026. O recurso contra o registro foi negado. O candidato foi condenado por roubo. Pela Lei Complementar 219/2025, os oito anos contam desde a condenação, sem parar durante a suspensão dos direitos políticos.",
+   "trecho": "a tese recursal de suspensão da contagem do prazo de inelegibilidade em razão da suspensão dos direitos políticos não merece prosperar"
+  },
+  "TSE-c63b496ff034e1fb": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Eleições de 2026. O candidato a deputado federal recorreu e perdeu. Foi condenado por roubo por um tribunal em julho de 2025. Basta isso, mesmo com recurso pendente no STJ, porque nenhuma decisão suspendeu a condenação.",
+   "trecho": "A condenação colegiada é suficiente para configurar a inelegibilidade, independentemente do trânsito em julgado."
+  }
+ },
+ "resumo": {
+  "frase": "Em regra, não pode quem tem condenação definitiva e ainda não acabou de cumprir a pena, nem, por oito anos, quem foi condenado por um tribunal por crime da lista da lei. Pode quem já passou desse prazo ou conseguiu suspender ou anular a condenação. Em 2025, a lei encurtou a conta para parte dos crimes.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Condenação definitiva: até acabar a pena",
+    "texto": "Quando não cabe mais recurso, os direitos políticos ficam suspensos até a pena ser cumprida ou extinta, mesmo que a prisão tenha virado pena alternativa [TSE-953e3991629a5034] [TRESC-be5acb254d12836f] ou pagamento em dinheiro [TRESC-02b3a46207af2098]. Quem quer ser candidato precisa provar que a pena acabou; processo arquivado não basta [TSE-77fb26799e637d5f]. Até quem já foi eleito pode perder o diploma por isso [TSE-fbf3c94938786664]."
+   },
+   {
+    "titulo": "Condenação por tribunal: recurso não basta",
+    "texto": "Nos crimes da lista da lei, basta a condenação por um tribunal, mesmo com recurso no STJ [TSE-c63b496ff034e1fb] [TRESC-ab2838e6b5be8c18]. Para concorrer, é preciso uma decisão que suspenda ou anule a condenação, pedida ao tribunal que julga o recurso criminal, e não à Justiça Eleitoral [TSE-4d76462fd422d5c6]. Com a ação penal anulada pelo STJ, o TRE-SC liberou candidatos [TRESC-05b54a3696aefe04] [TRESC-64a7e718be5a6d02]."
+   },
+   {
+    "titulo": "O que mudou com a lei de 2025",
+    "texto": "Segundo o TSE, com a Lei Complementar 219/2025, crimes como os contra o patrimônio privado e o meio ambiente impedem a candidatura por oito anos desde a condenação pelo tribunal, sem parar a conta [TSE-3446217ae8399f25] [TSE-02db34ce892a06f6]. Para os crimes contra a administração pública e outros da lista, seguem os oito anos depois de cumprida a pena [TSE-3446217ae8399f25] [TSE-50b5391768fea6c1]. Um acórdão registra que a mudança é discutida no STF [TSE-8c7bb28b2f406b08]."
+   },
+   {
+    "titulo": "De quando conta o fim da pena",
+    "texto": "Nas eleições de 2024, antes da lei nova, os oito anos eram contados depois da pena [TSE-9b6afe53193bddca]. O TRE-SC contou do dia em que a pena foi mesmo cumprida, e não da decisão que a declarou extinta, e liberou candidatos [TRESC-e5383c5d3adec9bc] [TRESC-d969452e3c971e41]. Mas é preciso certidão do processo de execução da pena; sem ela, o pedido foi negado [TRESC-fc8e824665c0ad3d]."
+   },
+   {
+    "titulo": "Que crimes contam",
+    "texto": "Crime com pena máxima de até dois anos não gera a inelegibilidade de oito anos [TRESC-81d1f1cf7390895b]; vale a pena máxima da lei, e não a que a pessoa recebeu [TSE-afc6b5248eb6b417]. Também não importa só o nome do crime: incendiar uma casa foi tratado como crime contra o patrimônio [TSE-248b0783d5e3243d], e fraude em licitação, como crime contra a administração pública [TRESC-fc8e824665c0ad3d]."
+   },
+   {
+    "titulo": "Fatos novos perto da eleição",
+    "texto": "Condenação por tribunal que sai depois da votação não derruba o registro daquela eleição [TSE-c66714e52fb52259]. Para as eleições de 2024, o TSE só aceitou o fato que livra o candidato se ocorresse até o primeiro turno [TSE-e5ecf5d30e4c2e7b]. Para as de 2026, o TRE-SC disse que ele pode provar a mudança até a diplomação [TRESC-27a9e34e1b1ad62d]."
+   }
+  ],
+  "favor": [
+   "TSE-c63b496ff034e1fb",
+   "TSE-8c7bb28b2f406b08",
+   "TSE-953e3991629a5034",
+   "TRESC-ab2838e6b5be8c18",
+   "TRESC-02b3a46207af2098",
+   "TSE-77fb26799e637d5f"
+  ],
+  "contra": [
+   "TSE-3446217ae8399f25",
+   "TSE-02db34ce892a06f6",
+   "TSE-d0f47e68a6a7a34d",
+   "TRESC-05b54a3696aefe04",
+   "TRESC-e5383c5d3adec9bc",
+   "TRESC-81d1f1cf7390895b"
+  ],
+  "tribunais": {
+   "TSE": "Barra quem tem condenação definitiva com pena em aberto [TSE-953e3991629a5034] e quem foi condenado por tribunal por crime da lista, mesmo com recurso pendente [TSE-c63b496ff034e1fb]. Nas eleições de 2026, já aplicou a lei de 2025: liberou candidatos quando os oito anos desde a condenação tinham passado [TSE-3446217ae8399f25], mas não nos crimes contra a administração pública, em que a conta começa depois da pena [TSE-50b5391768fea6c1].",
+   "TRESC": "Também barra quem ainda não cumpriu a pena [TRESC-02b3a46207af2098] e quem foi condenado por tribunal, sem poder rever o processo criminal [TRESC-27a9e34e1b1ad62d]. Libera quando a ação penal foi anulada [TRESC-05b54a3696aefe04], quando o crime é de menor potencial ofensivo [TRESC-81d1f1cf7390895b] ou quando a certidão mostra que a pena acabou há mais de oito anos [TRESC-e5383c5d3adec9bc].",
+   "relacao": "igual",
+   "comparacao": "Os dois aplicam a mesma regra e exigem decisão que suspenda ou anule a condenação para liberar o candidato. Nos casos lidos, as liberações do TRE-SC são de 2024, antes da lei de 2025; a conta nova do prazo, para parte dos crimes, aparece explicada em decisões do TSE de 2026."
+  }
+ },
+ "retrato": {
+  "ate": "2026-11-20",
+  "tribunais": {
+   "TRESC": {
+    "total": 46,
+    "placar": {
+     "outro": 5,
+     "negou": 33,
+     "aceitou": 7,
+     "nao_identificado": 1
+    }
+   },
+   "TSE": {
+    "total": 66,
+    "placar": {
+     "negou": 51,
+     "nao_conheceu": 4,
+     "aceitou": 5,
+     "em_parte": 1,
+     "outro": 4,
+     "nao_identificado": 1
+    }
+   }
+  },
+  "internos": {
+   "TSE": {
+    "total": 76,
+    "placar": {
+     "nao_conheceu": 13,
+     "negou": 59,
+     "outro": 2,
+     "em_parte": 1,
+     "aceitou": 1
+    }
+   },
+   "TRESC": {
+    "total": 2,
+    "placar": {
+     "outro": 1,
+     "negou": 1
+    }
+   }
+  },
+  "precedentes": {}
+ }
+}

@@ -21,6 +21,7 @@ const aceitos = (p) => (p.aceitou ?? 0) + (p.em_parte ?? 0);
 
 const vale = (sigla) => (est.tribunal ? sigla === est.tribunal : est.comparar.includes(sigla)), padrao = () => padraoDe(T.dim.tribunal);
 // tema de um tribunal só (o TST): no lugar da comparação entre tribunais, a página mostra as turmas dele
+const daEleicao = () => T.dim.tribunal.some((t) => t === "TSE" || t === "TRESC");
 const doTST = () => T.dim.tribunal.length === 1 && T.dim.tribunal[0] === "TST", TURMA_MINIMO = 30;
 
 // ---------- contas sobre o cubo: [tribunal, órgão, ano, resultado, quem, recortes, quantidade]
@@ -82,7 +83,7 @@ function desenharNumeros() {
   const r = somar(), f = frasePlacar(r.total, r.placar), geral = somar({ resultado: "" }), anos = somar({ ano: "" }).anos;
   $("total").textContent = r.total ? f.total : "";
   $("placar").innerHTML = geral.total ? `${barraPlacar(geral.placar, geral.total, { filtrar: true, escolhidos: est.resultado ? [est.resultado] : [] })}` : `<p>Nenhum acórdão com esses filtros.</p>`;
-  $("notaPlacar").textContent = geral.total ? `Toque em um resultado ou ano para ver só esses. Negar o recurso de um lado pode ser vitória do outro.${!est.tribunal && est.comparar.length > 2 ? " Aqui os tribunais marcados estão somados; o percentual de cada um está na comparação." : ""}` : "";
+  $("notaPlacar").textContent = geral.total ? `Toque em um resultado ou ano para ver só esses. Negar o recurso de um lado pode ser vitória do outro.${!est.tribunal && est.comparar.length > 2 ? " Aqui os tribunais marcados estão somados; o percentual de cada um está na comparação." : ""}${daEleicao() && /^contas-de-/.test(T.slug) ? " Contas julgadas direto no tribunal não são recurso: ali, “aceitou” quer dizer contas aprovadas; “em parte”, com ressalvas; “negou”, desaprovadas." : ""}` : "";
   $("grafico").innerHTML = $("tabela").innerHTML = ""; if (Object.keys(anos).length) graficoAnos($("grafico"), $("tabela"), anos, { ano: est.ano, aoEscolher: (a) => { est.ano = a; refazer(); } });
   $("recortes").innerHTML = `<div class="linhas">${cabeca("A ementa fala de")}${T.recortes.map((n, i) => linha(`data-r="${i}"`, n, somar({ recortes: new Set([...est.recortes, i]) }), est.recortes.has(i))).join("")}</div>`;
   desenharTurmas();
@@ -199,7 +200,7 @@ function desenharOficial() {
   const li = (x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.situacao ? ` <small>${esc(x.situacao)}</small>` : ""}<div>${x.falta ? "Questão: " : ""}${cortar(x.texto)}</div></li>`;
   const [pendentes, l] = [T.precedentes.filter((x) => x.semTese && !x.falta).sort((a, b) => ((a.desde ?? "") < (b.desde ?? "") ? 1 : -1)), T.precedentes.filter((x) => !x.semTese || x.falta)], casa = doTST() ? "TST" : "STJ";
   $("oficial").innerHTML = (pendentes.length ? `<h2>O que ainda vai ser decidido</h2><p class="nota">${pendentes.length === 1 ? "Esta questão já foi escolhida e a resposta" : "Estas questões já foram escolhidas e a resposta de cada uma"} vai valer para os casos iguais em todo o país. <a href="a-decidir.html">Ver a lista completa</a></p><ul class="oficiais">${pendentes.slice(0, PENDENTES).map(aDecidir).join("")}</ul>${pendentes.length > PENDENTES ? `<details class="dobra"><summary>Ver mais ${pendentes.length - PENDENTES}</summary><ul class="oficiais">${pendentes.slice(PENDENTES).map(aDecidir).join("")}</ul></details>` : ""}` : "") +
-    `<h2>${doTST() ? "Súmulas, orientações e temas do STF e do TST" : "Súmulas e temas do STF e do STJ"}</h2>` + (l.length ? `<ul class="oficiais">${l.slice(0, SUMULAS).map(li).join("")}</ul>${l.length > SUMULAS ? `<details class="dobra"><summary>Ver mais ${l.length - SUMULAS}</summary><ul class="oficiais">${l.slice(SUMULAS).map(li).join("")}</ul></details>` : ""}` : `<p>Não encontramos súmula ou tema já decidido do STF ou do ${casa} sobre este assunto.</p>`) +
+    `<h2>${doTST() ? "Súmulas, orientações e temas do STF e do TST" : daEleicao() ? "Temas do STF" : "Súmulas e temas do STF e do STJ"}</h2>` + (l.length ? `<ul class="oficiais">${l.slice(0, SUMULAS).map(li).join("")}</ul>${l.length > SUMULAS ? `<details class="dobra"><summary>Ver mais ${l.length - SUMULAS}</summary><ul class="oficiais">${l.slice(SUMULAS).map(li).join("")}</ul></details>` : ""}` : daEleicao() ? `<p>Não encontramos tema já decidido do STF sobre este assunto. As súmulas do TSE ainda não estão nesta lista: quando a ementa cita uma, ela aparece no resumo.</p>` : `<p>Não encontramos súmula ou tema já decidido do STF ou do ${casa} sobre este assunto.</p>`) +
     (T.precedentes.length ? `<p class="nota">Fontes: ${doTST() ? "pesquisa de jurisprudência do TST (súmulas e orientações) e Banco Nacional de Precedentes do CNJ (temas do STF e do TST)" : "Superior Tribunal de Justiça e Banco Nacional de Precedentes do CNJ (textos do STF)"}, listas de ${dataBr(T.precedentesEm)}.</p>` : "");
 }
 
