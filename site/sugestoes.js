@@ -140,7 +140,7 @@ export function ligarSugestoes(campo, caixa, temas, pesquisar, { catalogoLeg = (
     caixa.innerHTML =
       legs.map((l) => `<a role="option" id="sug${i++}" class="sug-leg" href="?${esc(new URLSearchParams(destinoLegislativo(campo.value, l.id)).toString())}" data-leg="${esc(l.id)}"><b>${esc(l.rotulo)}</b><small>Legislação${l.n != null ? ` · ${num(l.n)} decisões na base` : l.subtitulo ? ` · ${esc(l.subtitulo)}` : ""}</small></a>`).join("") +
       s.termos.map((t) => `<a role="option" id="sug${i++}" href="?q=${encodeURIComponent(t)}" data-q="${esc(t)}">${esc(t)}</a>`).join("") +
-      s.temas.map((t) => `<a role="option" id="sug${i++}" class="tema" data-area="${esc(t.area)}" href="${paginaTema(esc(t.slug))}"><b>${esc(t.titulo)}</b><small>Tema pronto, ${num(t.total)} acórdãos</small></a>`).join("");
+      s.temas.map((t) => `<a role="option" id="sug${i++}" class="tema" href="${paginaTema(esc(t.slug))}"><b>${esc(t.titulo)}</b><small>Tema pronto, ${num(t.total)} acórdãos</small></a>`).join("");
     opcoes = [...caixa.children]; caixa.hidden = false; campo.setAttribute("aria-expanded", "true"); marcar(-1);
   };
   campo.addEventListener("input", abrir);

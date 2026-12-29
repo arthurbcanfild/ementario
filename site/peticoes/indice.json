@@ -1,0 +1,82 @@
+[
+ {
+  "slug": "golpe-e-fraude-bancaria",
+  "titulo": "Golpes e fraudes bancárias",
+  "area": "Bancário",
+  "frase": "Dinheiro perdido em falsa central, motoboy, Pix, boleto falso ou empréstimo que você não contratou.",
+  "autor": "Vítima do golpe ou da fraude",
+  "reu": "Banco ou instituição de pagamento"
+ },
+ {
+  "slug": "acidente-de-transito",
+  "titulo": "Acidente de trânsito",
+  "area": "Civil",
+  "frase": "Batida entre veículos ou atropelamento, com prejuízo no veículo ou ferimento.",
+  "autor": "Vítima ou dono do veículo atingido",
+  "reu": "Motorista ou dono do veículo processado"
+ },
+ {
+  "slug": "furto-estacionamento",
+  "titulo": "Furto ou dano em estacionamento",
+  "area": "Civil",
+  "frase": "Carro, moto, bicicleta ou objeto levado ou danificado na vaga de loja, shopping, hotel ou estacionamento.",
+  "autor": "Cliente ou dono do veículo",
+  "reu": "Loja, shopping, hotel ou estacionamento"
+ },
+ {
+  "slug": "compra-pela-internet",
+  "titulo": "Compra pela internet: não entrega e golpe",
+  "area": "Consumidor",
+  "frase": "Compra em site ou aplicativo que não chegou, veio diferente, teve a desistência recusada ou era golpe.",
+  "autor": "Consumidor",
+  "reu": "Loja, site de vendas ou empresa de pagamento"
+ },
+ {
+  "slug": "nome-negativado",
+  "titulo": "Nome negativado por engano",
+  "area": "Consumidor",
+  "frase": "Nome incluído ou mantido no SPC, no Serasa ou em protesto por dívida que não existe, já foi paga ou não teve aviso.",
+  "autor": "Pessoa ou empresa negativada",
+  "reu": "Empresa, banco ou cadastro que negativou"
+ },
+ {
+  "slug": "vicio-do-produto",
+  "titulo": "Produto com defeito: troca ou dinheiro de volta",
+  "area": "Consumidor",
+  "frase": "Celular, eletrodoméstico, móvel ou veículo com defeito que a loja ou o fabricante não resolveu.",
+  "autor": "Consumidor",
+  "reu": "Loja ou fabricante"
+ },
+ {
+  "slug": "telefonia-cobranca",
+  "titulo": "Telefone e internet: cobrança e corte",
+  "area": "Consumidor",
+  "frase": "Serviço que você não pediu, multa de fidelidade, cobrança depois do cancelamento, linha cortada ou número perdido.",
+  "autor": "Cliente ou pessoa cobrada",
+  "reu": "Operadora de telefone ou internet"
+ },
+ {
+  "slug": "atraso-de-voo",
+  "titulo": "Voo atrasado, cancelado ou mala perdida",
+  "area": "Consumidor",
+  "frase": "Atraso, cancelamento, embarque negado por excesso de passageiros e mala extraviada em voo nacional ou internacional.",
+  "autor": "Passageiro",
+  "reu": "Companhia aérea ou agência de viagem"
+ },
+ {
+  "slug": "despejo-e-aluguel",
+  "titulo": "Aluguel atrasado e despejo",
+  "area": "Imobiliário",
+  "frase": "Aluguel ou contas da locação em atraso: ação para retomar o imóvel e cobrar a dívida, ou a defesa de quem mora ou trabalha nele.",
+  "autor": "Quem alugou o imóvel (locador)",
+  "reu": "Inquilino"
+ },
+ {
+  "slug": "cancelamento-plano-de-saude",
+  "titulo": "Plano de saúde cancelado",
+  "area": "Saúde",
+  "frase": "Plano cancelado pela operadora por atraso, por fim do contrato coletivo, durante tratamento ou depois de sair do emprego.",
+  "autor": "Beneficiário do plano",
+  "reu": "Operadora do plano"
+ }
+]

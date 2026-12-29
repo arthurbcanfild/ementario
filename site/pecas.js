@@ -1,7 +1,7 @@
 // Peças usadas na pesquisa e nas páginas de entendimento.
 import { separar } from "./divisorias.js";
 import { CONFIG, RESULTADOS, LUGAR } from "./config.js";
-import { num, esc, dataBr, assuntos, paginaTema, processoBr, citacao, referenciaAbnt, quando, soEmenta, emSegredo } from "./formatar.js";
+import { num, esc, dataBr, assuntos, paginaTema, processoBr, quando, soEmenta, emSegredo } from "./formatar.js"; import { citacao, referenciaAbnt, nomeRelator } from "./nucleo/citar.js";
 import { donoDoRecurso } from "./nucleo/quem.js";
 import { analisarDesfecho } from "./nucleo/desfecho.js";
 import { chavesLegislacaoDoTexto, formatarLegislacao } from "./nucleo/legislacao.js";
@@ -71,7 +71,7 @@ const diferenca = (t, estado) => (estado ? DIFERE[t.estados?.[estado]] && `${est
 export const listaTemas = (temas, inteiro = false, estado = "") => `<ul class="temas">${temas.map((t) => `<li><a href="${paginaTema(esc(t.slug))}"><b>${esc(t.titulo)}</b>${inteiro ? `<span>${esc(assuntos(t.assuntos, 90).replace(/^./, (c) => c.toUpperCase()))}</span>${diferenca(t, estado) ? `<small>${esc(diferenca(t, estado))}</small>` : ""}` : ""}</a></li>`).join("")}</ul>`;
 
 // Página de temas: as áreas e, embaixo, a lista da que está aberta. As outras ficam escondidas no HTML, e não de fora, para o buscador achar o link de cada tema.
-export const areaComTemas = (a, l, escondida = false, estado = "") => `<section class="area" data-area="${esc(a)}"${escondida ? " hidden" : ""}><h2 class="secao">${esc(a)}</h2>${listaTemas(l.filter((t) => t.area === a), true, estado)}</section>`;
+export const areaComTemas = (a, l, escondida = false, estado = "") => `<section class="area"${escondida ? " hidden" : ""}><h2 class="secao">${esc(a)}</h2>${listaTemas(l.filter((t) => t.area === a), true, estado)}</section>`;
 // A área aberta: com muitos temas, cada divisória abre a lista dela. `abertas`: as que já estavam abertas ao voltar para a página.
 export const pastaDaArea = (area, temas, estado = "", abertas = []) => separar(area, temas).map(([nome, l]) => nome
   ? `<details class="divisoria" data-divisoria="${esc(nome)}"${abertas.includes(nome) ? " open" : ""}><summary><h2>${esc(nome)}</h2><small>${l.length}<span class="so-leitor"> ${l.length === 1 ? "tema" : "temas"}</span></small></summary>${listaTemas(l, true, estado)}</details>`
@@ -342,7 +342,7 @@ export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = 
   const tese = teseDaEmenta(d.ementa, marcas), [a, b] = tese ? [tese[0], Math.min(tese[1], fimDaPalavra(d.ementa, tese[0] + tam * 1.4))] : melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado] ?? RESULTADOS.nao_identificado, tem = pasta || naPasta(d.uid), proc = processoBr(d.processo), m = /^(.*?) ?([\d.\-/]+)$/.exec(proc);
   return `<li data-i="${esc(i)}"><p class="desfecho"><span class="sigla">${esc(d.tribunal)}</span><span class="tarja" style="background:${R.cor};color:var(--r-texto-${["aceitou", "negou", "nao_conheceu"].includes(d.resultado) ? "forte" : "suave"})">${esc(tarjaDe(d, quem))}</span>${d.novo ? `<span class="novo">Novo</span>` : ""}</p>
       <h3>${m ? `${esc(m[1])} <span class="junto">${esc(m[2])}</span>` : esc(proc)}</h3>
-      <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${d.relator}`].filter(Boolean).join(", "))}</p>${pasta ? "" : seloDesfecho(d, quem)}${pasta ? "" : seloLegislacao(d, consulta, filtrosLeg)}${pasta ? "" : seloCitacoes(d)}${pasta ? "" : nota}
+      <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${nomeRelator(d)}`].filter(Boolean).join(", "))}</p>${pasta ? "" : seloDesfecho(d, quem)}${pasta ? "" : seloLegislacao(d, consulta, filtrosLeg)}${pasta ? "" : seloCitacoes(d)}${pasta ? "" : nota}
       <div class="detalhes"${completa ? "" : " hidden"}><p>${esc(d.materia)}.${d.decisao ? ` Decisão: ${esc(d.decisao.replace(/\.$/, ""))}.` : ""}</p>${soEmenta(d) ? `<p>${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}
         <p class="links"><button type="button" data-a="citar">Copiar citação</button><button type="button" data-a="abnt">Copiar em ABNT</button><button type="button" data-a="destacar" aria-haspopup="dialog">Destacar trecho</button>${pasta?"":'<button type="button" data-a="caderno" aria-haspopup="dialog">Adicionar ao caderno</button>'}${PODE_ENVIAR ? `<button type="button" data-a="enviar">Enviar</button>` : ""}${completa ? "" : `<button type="button" data-preferencias-leitura aria-haspopup="dialog">Aa Leitura</button>`}</p></div>
       <div class="ementa">${completa ? ementaInteira(d.ementa, marcas, destaquesPessoais(d)) : `${tese ? "<b>Tese:</b> " : a ? "… " : ""}${marcar(d.ementa, marcas, a, b)}${(tese ? b < tese[1] : b < d.ementa.length) ? " …" : ""}`}</div>

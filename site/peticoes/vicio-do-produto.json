@@ -1,0 +1,852 @@
+{
+ "slug": "vicio-do-produto",
+ "titulo": "Produto com defeito: troca ou dinheiro de volta",
+ "area": "Consumidor",
+ "frase": "Celular, eletrodoméstico, móvel ou veículo com defeito que a loja ou o fabricante não resolveu.",
+ "modelo": {
+  "nome": "modelos 5.2.0, 5.2.1 e 5.2.2 do TJDFT (produto com defeito)",
+  "link": "https://www.tjdft.jus.br/servicos/distribuicao-e-atendimento/modelos-de-peticao"
+ },
+ "empresa": {
+  "autor": false,
+  "reu": true
+ },
+ "juizo": "jec",
+ "avisos": [
+  "O prazo para reclamar é curto: 90 dias em produto durável e 30 em não durável (art. 26 do CDC). No defeito escondido, conta de quando ele aparece. A reclamação provada segura o prazo até a empresa dizer não de forma clara; depois disso, não espere.",
+  "Se o defeito causou acidente ou ferimento, a regra é outra e o prazo é de cinco anos (arts. 12 e 27 do CDC). Este modelo trata do defeito no próprio produto.",
+  "O pedido de indenização tem prazo próprio e maior, mas as decisões lidas não coincidem: dez anos em uma do STJ, cinco em uma do TJSC.",
+  "Defeito que só uma perícia explica pode ser considerado complexo demais para o Juizado. Junte laudo ou orçamento que descreva o problema. Carro costuma passar do limite de valor do Juizado, de 40 salários mínimos.",
+  "Compra de uma pessoa que não é comerciante, ou para revenda, costuma seguir o Código Civil, com outros prazos. Este modelo não serve para esses casos."
+ ],
+ "autor": {
+  "quem": "Consumidor",
+  "outro": "Loja ou fabricante",
+  "acao": "AÇÃO DE REPARAÇÃO POR VÍCIO DO PRODUTO",
+  "campos": [
+   {
+    "id": "produto",
+    "nome": "Produto comprado",
+    "tipo": "texto",
+    "ex": "a geladeira da marca Exemplo, modelo 300",
+    "ajuda": "Escreva com artigo: “o celular…”, “a geladeira…”."
+   },
+   {
+    "id": "data_compra",
+    "nome": "Dia da compra",
+    "tipo": "data"
+   },
+   {
+    "id": "onde",
+    "nome": "Onde comprou",
+    "tipo": "texto",
+    "ex": "na loja da parte ré no centro da cidade",
+    "ajuda": "Se comprou em outra loja, escreva o nome dela: “na Loja Exemplo”."
+   },
+   {
+    "id": "nota",
+    "nome": "Comprovante da compra",
+    "tipo": "texto",
+    "ex": "nota fiscal nº 12345"
+   },
+   {
+    "id": "valor_produto",
+    "nome": "Preço pago",
+    "tipo": "valor",
+    "soma": true
+   },
+   {
+    "id": "data_defeito",
+    "nome": "Dia em que o defeito apareceu",
+    "tipo": "data"
+   },
+   {
+    "id": "defeito",
+    "nome": "O que aconteceu com o produto",
+    "tipo": "longo",
+    "ex": "deixou de refrigerar os alimentos"
+   },
+   {
+    "id": "reclamacao",
+    "nome": "Como e quando você reclamou",
+    "tipo": "longo",
+    "ex": "por mensagem e na própria loja em 05/02/2026, sob o protocolo nº 123"
+   },
+   {
+    "id": "conserto",
+    "nome": "O que a empresa fez",
+    "tipo": "longo",
+    "ex": "recolheu o produto para conserto e o devolveu 45 dias depois com o mesmo defeito",
+    "ajuda": "Se não houve conserto: “não apresentou solução”."
+   },
+   {
+    "id": "escolha",
+    "nome": "O que você quer",
+    "tipo": "longo",
+    "ex": "restituir o preço pago, mediante a devolução do produto",
+    "ajuda": "A lei dá três opções: “restituir o preço pago, mediante a devolução do produto”, “substituir o produto por outro da mesma espécie, em perfeitas condições de uso” ou “conceder abatimento proporcional do preço”."
+   },
+   {
+    "id": "essencial",
+    "nome": "Por que você não precisa esperar 30 dias",
+    "tipo": "longo",
+    "ex": "o produto é essencial, pois conserva os alimentos da família",
+    "ajuda": "Vale para produto essencial ou quando o conserto diminui o valor ou a qualidade: “o conserto exige abrir o motor e reduz o valor do veículo”."
+   },
+   {
+    "id": "papel",
+    "nome": "O que a empresa processada fez",
+    "tipo": "texto",
+    "ex": "vendeu o produto e emitiu a nota fiscal",
+    "ajuda": "Exemplos: “fabricou o produto”, “vendeu o produto”."
+   },
+   {
+    "id": "provas",
+    "nome": "Provas do defeito",
+    "tipo": "longo",
+    "ex": "laudo da assistência técnica, ordens de serviço e fotografias"
+   },
+   {
+    "id": "prazo_fatos",
+    "nome": "Datas do defeito, da reclamação e da resposta",
+    "tipo": "longo",
+    "ex": "o defeito surgiu em 01/02/2026, a reclamação foi feita quatro dias depois e a parte ré não apresentou resposta negativa"
+   },
+   {
+    "id": "gastos",
+    "nome": "Despesas causadas pelo defeito",
+    "tipo": "longo",
+    "ex": "o conserto feito por outra oficina e o aluguel de um aparelho substituto"
+   },
+   {
+    "id": "valor_gastos",
+    "nome": "Total das despesas com recibo",
+    "tipo": "valor",
+    "soma": true
+   },
+   {
+    "id": "abalo",
+    "nome": "Consequências além do prejuízo em dinheiro",
+    "tipo": "longo",
+    "ex": "ficou quatro meses sem o produto e levou o aparelho seis vezes à assistência técnica sem solução"
+   },
+   {
+    "id": "valor_moral",
+    "nome": "Dano moral pedido",
+    "tipo": "valor",
+    "soma": true
+   }
+  ],
+  "fatos": [
+   "Em {data_compra}, a parte autora adquiriu {produto}, {onde}, pelo preço de {valor_produto}, conforme {nota}.",
+   "O defeito surgiu em {data_defeito}, quando o produto {defeito}. A reclamação foi feita {reclamacao}.",
+   "A parte ré {conserto}. Persistindo o problema, foi necessária a presente ação."
+  ],
+  "argumentos": [
+   {
+    "id": "trinta",
+    "titulo": "Defeito não resolvido em 30 dias: a escolha é do consumidor",
+    "topico": "Do vício não sanado no prazo de trinta dias",
+    "marcado": true,
+    "quando": "Serve quando você reclamou e, depois de 30 dias somados, o defeito continua ou voltou.",
+    "fontes": [
+     "CDC 18 §1 I II III"
+    ],
+    "texto": [
+     "Nos termos do art. 18, § 1º, do Código de Defesa do Consumidor, se o vício não for sanado no prazo máximo de trinta dias, o consumidor pode exigir, à sua escolha, a substituição do produto, a restituição imediata da quantia paga, monetariamente atualizada, ou o abatimento proporcional do preço.",
+     "Quando o mesmo defeito se repete, o prazo é contado de forma contínua e não recomeça a cada nova tentativa de conserto. Se a opção for pela devolução do preço, a restituição é integral, sem desconto pelo uso ou pela desvalorização do bem."
+    ],
+    "cite": [
+     "STJ-954027",
+     "STJ-000916354",
+     "TJSC-321797273744024459797781907635"
+    ],
+    "trechos": {
+     "STJ-954027": "1. O entendimento do Superior Tribunal de Justiça é no sentido de que caso o vício de qualidade do produto não seja sanado no prazo de 30 (trinta) dias previsto no § 1º do art. 18 do Código de Defesa do Consumidor, o consumidor poderá, independentemente de justificativa, optar entre as alternativas indicadas nos incisos do mesmo dispositivo legal, quais sejam: (i) a substituição do produto por outro da mesma espécie, em perfeitas condições de uso, (ii) a restituição imediata da quantia paga ou (iii) o abatimento proporcional do preço.",
+     "STJ-000916354": "4. Tratando-se de sucessivas manifestações de vício idêntico no produto, o prazo de trinta dias previsto no art. 18, § 1º, inciso I, do CDC deve ser computado de forma ininterrupta, independentemente de quantos fornecedores da cadeia solidária tenham participado das tentativas de reparo [...] 6. Ultrapassado o prazo de trinta dias para correção do vício, configura-se o direito potestativo do consumidor de optar pela substituição do produto, a restituição do valor pago ou o abatimento proporcional do preço, nos termos do CDC.",
+     "TJSC-321797273744024459797781907635": "6. Caracterizado o vício de qualidade e não sanado no prazo legal, incide o art. 18, § 1º, I, do CDC, que autoriza a substituição do produto por outro da mesma espécie, em perfeitas condições de uso. O funcionamento regular do equipamento no momento da perícia não afasta a obrigação de substituição, pois já extrapolado o prazo legal para solução do vício."
+    },
+    "caso": [
+     "No caso concreto, a reclamação foi feita {reclamacao}, e a parte ré {conserto}. O prazo legal terminou sem solução definitiva. Logo, cabe à parte autora a escolha da medida, e ela opta por exigir que a parte ré seja condenada a {escolha}."
+    ],
+    "rebate": [
+     "Embora haja decisões que negam a troca ou a restituição após o prazo, elas se referem a produto efetivamente consertado, usado por longo período ou já vendido a terceiro, circunstâncias que não se verificam no presente caso."
+    ],
+    "contra": "Carro já consertado, com anos de uso ou vendido a outra pessoa não foi trocado nem devolvido, mesmo quando o conserto passou de 30 dias. Uma decisão do TJSC, de 2022, mandou devolver pela Tabela FIPE, e não pelo preço pago.",
+    "aceitou": [
+     "STJ-000896585",
+     "TJSC-321756659011298550109110712318",
+     "TJSC-321797688685344174843375831937",
+     "STJ-000916354",
+     "TJSC-321681420297006422109710727970",
+     "TJSC-321684271767405004758940351822",
+     "STJ-1443365",
+     "STJ-938196",
+     "STJ-000863189",
+     "STJ-921585",
+     "TJSC-321783097884603085341374601742",
+     "STJ-000874565",
+     "STJ-1517470",
+     "TJSC-321779398559761519463678879082",
+     "TJSC-321782830210839366783315524602",
+     "TJSC-321780664437440411188283911680",
+     "STJ-954027",
+     "TJSC-321797365045923641563896907295",
+     "TJSC-321797273744024459797781907635"
+    ],
+    "recusou": [
+     "STJ-941181",
+     "TJSC-321676047388706349857507503351",
+     "STJ-000807790"
+    ]
+   },
+   {
+    "id": "imediato",
+    "titulo": "Produto essencial ou conserto que desvaloriza: não precisa esperar",
+    "topico": "Do uso imediato das alternativas legais",
+    "marcado": false,
+    "quando": "Use se o produto é essencial, como a geladeira, ou se o conserto diminui o valor ou a qualidade do bem.",
+    "fontes": [
+     "CDC 18 §3"
+    ],
+    "texto": [
+     "O art. 18, § 3º, do Código de Defesa do Consumidor dispensa a espera pelo prazo de conserto em duas situações. A primeira ocorre quando a substituição das partes viciadas puder comprometer a qualidade ou as características do produto ou diminuir-lhe o valor. A segunda ocorre quando se tratar de produto essencial."
+    ],
+    "cite": [
+     "TJSC-321795557911495920329000111579",
+     "TJSC-321780072328926438295138119610"
+    ],
+    "trechos": {
+     "TJSC-321795557911495920329000111579": "A conclusão do reparo dentro do prazo de 30 dias não impede o exercício imediato das alternativas previstas no § 1º do dispositivo quando a intervenção necessária comprometer as características ou diminuir o valor do bem, conforme a exceção estabelecida no § 3º.",
+     "TJSC-321780072328926438295138119610": "(x) Tratando-se de produto essencial, mostra-se desnecessário o prévio encaminhamento à assistência técnica, podendo o consumidor valer-se imediatamente das alternativas do art. 18, § 1º, do CDC, nos termos do § 3º do mesmo dispositivo."
+    },
+    "caso": [
+     "No caso concreto, {essencial}. Assim, a parte autora pode exigir desde logo a medida escolhida, ainda que o prazo de trinta dias não tenha terminado."
+    ],
+    "contra": "Há só duas decisões lidas, sobre geladeira e motor de carro. A lei não traz lista de produtos essenciais: explique para que você usa o produto no dia a dia.",
+    "aceitou": [
+     "TJSC-321795557911495920329000111579",
+     "TJSC-321780072328926438295138119610"
+    ],
+    "recusou": []
+   },
+   {
+    "id": "solidaria",
+    "titulo": "Loja e fabricante respondem juntos",
+    "topico": "Da responsabilidade solidária dos fornecedores",
+    "marcado": true,
+    "quando": "Serve quando a loja manda procurar o fabricante, ou o contrário.",
+    "fontes": [
+     "CDC 18"
+    ],
+    "texto": [
+     "Nos termos do art. 18 do Código de Defesa do Consumidor, os fornecedores de produtos de consumo respondem solidariamente pelos vícios de qualidade que os tornem impróprios ou inadequados ao uso ou lhes diminuam o valor. O consumidor pode, por essa razão, exigir a solução de qualquer integrante da cadeia de fornecimento."
+    ],
+    "cite": [
+     "STJ-921585",
+     "STJ-929319"
+    ],
+    "trechos": {
+     "STJ-921585": "Tanto fabricantes quanto comerciantes respondem solidariamente pelas obrigações, assinaladas no art. 18, § 1º, do CDC, de propiciar o reparo e a substituição dos produtos defeituosos.",
+     "STJ-929319": "O artigo 18 do Código de Defesa do Consumidor impõe a responsabilidade solidária de todos os fornecedores dos produtos quando constatado vício no bem adquirido."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {papel}, o que a insere na cadeia de fornecimento. Logo, responde pelo vício perante a parte autora, ainda que atribua a origem do defeito a outra empresa."
+    ],
+    "contra": "A oficina que só fez o conserto e o banco comum que financiou a compra ficaram fora em decisões lidas.",
+    "aceitou": [
+     "STJ-000896585",
+     "STJ-000815573",
+     "STJ-929319",
+     "STJ-808428",
+     "TJSC-321756659011298550109110712318",
+     "STJ-000916354",
+     "TJSC-321681420297006422109710727970",
+     "STJ-000917925",
+     "STJ-1443365",
+     "STJ-938196",
+     "STJ-921585",
+     "TJSC-321783097884603085341374601742",
+     "TJSC-321779398559761519463678879082",
+     "TJSC-321780072328926438295138119610"
+    ],
+    "recusou": []
+   },
+   {
+    "id": "prova",
+    "titulo": "Cabe à empresa provar o mau uso",
+    "topico": "Da prova do vício e do ônus da parte ré",
+    "marcado": true,
+    "quando": "Serve se a empresa culpou você pelo defeito ou se recusou a dar laudo.",
+    "fontes": [
+     "CDC 6 VIII",
+     "CPC 373 II"
+    ],
+    "texto": [
+     "O art. 6º, VIII, do Código de Defesa do Consumidor autoriza a inversão do ônus da prova em favor do consumidor quando a alegação for verossímil ou quando ele for hipossuficiente. O mau uso do produto é fato impeditivo do direito, e a sua prova incumbe ao fornecedor, conforme o art. 373, II, do Código de Processo Civil."
+    ],
+    "cite": [
+     "TJSC-321784847335561272814811390312",
+     "STJ-000917925"
+    ],
+    "trechos": {
+     "TJSC-321784847335561272814811390312": "4. A alegação de mau uso do equipamento constitui fato impeditivo da pretensão autoral, razão pela qual incumbia à parte ré comprová-la, nos termos do art. 373, inciso II, do Código de Processo Civil. Ausente laudo técnico, relatório de inspeção ou outro elemento objetivo capaz de infirmar a versão da parte autora, deve ser mantido o reconhecimento do vício do produto e da responsabilidade da fornecedora pelos prejuízos dele decorrentes.",
+     "STJ-000917925": "1. A responsabilidade solidária do fabricante e do comerciante por vício do produto persiste, mesmo diante de alegações de mau uso, quando a perícia é inconclusiva."
+    },
+    "caso": [
+     "No caso concreto, o defeito está demonstrado por {provas}. Eventual alegação de mau uso depende de elemento técnico a ser apresentado pela parte ré. Assim, sem essa prova, prevalece a conclusão de que o vício é do próprio produto."
+    ],
+    "rebate": [
+     "Embora haja decisões que rejeitam o pedido por falta de prova do defeito, elas se referem a casos sem elementos técnicos mínimos ou com sinais de mau uso. O presente pedido está acompanhado dos documentos indicados acima."
+    ],
+    "contra": "A inversão não dispensa um começo de prova. Perdeu quem não entregou o produto à perícia, desistiu dela ou tinha sinais de queda, oxidação ou desgaste. Guarde o produto e peça laudo antes de mandar consertar por fora.",
+    "aceitou": [
+     "STJ-000917925",
+     "TJSC-321684271767405004758940351822",
+     "TJSC-321711485965803855232350195517",
+     "TJSC-321780072328926438295138119610",
+     "TJSC-321784301537117662368882929825",
+     "TJSC-321780664437440411188283911680",
+     "TJSC-321784847335561272814811390312",
+     "TJSC-321797365045923641563896907295",
+     "TJSC-321797273744024459797781907635"
+    ],
+    "recusou": [
+     "TJSC-321701883390588380755553271778",
+     "STJ-000916199",
+     "TJSC-321781637615094670848251076817",
+     "TJSC-321797611979333978977837534535",
+     "TJSC-321797445974500048578837325860"
+    ]
+   },
+   {
+    "id": "prazo",
+    "titulo": "A reclamação foi feita no prazo",
+    "topico": "Da inexistência de decadência",
+    "marcado": false,
+    "quando": "Use se a empresa disse que o prazo ou a garantia acabou, ou se o defeito estava escondido.",
+    "fontes": [
+     "CDC 26 II",
+     "CDC 26 §2 I",
+     "CDC 26 §3",
+     "CDC 50"
+    ],
+    "texto": [
+     "O art. 26, II, do Código de Defesa do Consumidor fixa em noventa dias o prazo para reclamar de vício em produto durável. Em caso de vício oculto, o § 3º do mesmo artigo determina que a contagem se inicie quando o defeito ficar evidenciado. A reclamação comprovada obsta o prazo até a resposta negativa inequívoca do fornecedor, conforme o § 2º, I.",
+     "A garantia dada pelo fornecedor é complementar à legal, nos termos do art. 50 do Código de Defesa do Consumidor, o que impede que uma seja descontada da outra."
+    ],
+    "cite": [
+     "TJSC-321785346732889604857179876437",
+     "TJSC-321764970871747863650618718089",
+     "TJSC-321784301537117662368882929825"
+    ],
+    "trechos": {
+     "TJSC-321785346732889604857179876437": "A reclamação comprovadamente formulada pelo consumidor obsta a decadência até resposta negativa inequívoca do fornecedor, nos termos do art. 26, § 2º, I, do CDC. Ausente demonstração segura de resposta negativa inequívoca, não se reconhece, de plano, a consumação do prazo decadencial.",
+     "TJSC-321764970871747863650618718089": "1. A teor da jurisprudência consolidada do Superior Tribunal de Justiça e deste Tribunal, o prazo decadencial para o exercício do direito de reclamar vícios em produtos duráveis apenas tem início após o término da garantia contratual.",
+     "TJSC-321784301537117662368882929825": "4. O vício oculto submete-se à disciplina do art. 26, § 3º, do Código de Defesa do Consumidor, sendo irrelevante, por si só, o término da garantia contratual quando o defeito se manifesta dentro da vida útil esperada do produto."
+    },
+    "caso": [
+     "No caso concreto, {prazo_fatos}. Logo, não se consumou a decadência."
+    ],
+    "rebate": [
+     "Embora haja decisões que reconhecem a decadência, elas tratam de consumidor que deixou passar mais de noventa dias da ciência do defeito ou da resposta negativa, o que não ocorreu, conforme as datas indicadas acima."
+    ],
+    "contra": "O ponto divide as decisões. Perdeu quem esperou mais de 90 dias depois do “não” da empresa ou só reclamou com o prazo vencido. Nova reclamação não reabre prazo que já acabou.",
+    "aceitou": [
+     "TJSC-321764970871747863650618718089",
+     "TJSC-321675356303022856434268149787",
+     "STJ-000851797",
+     "TJSC-321790864973335734008542798536",
+     "TJSC-321741283716885136156841608954",
+     "TJSC-321756761974392997819881534637",
+     "TJSC-321783097884603085341374601742",
+     "TJSC-321785346732889604857179876437",
+     "TJSC-321780072328926438295138119610",
+     "TJSC-321784301537117662368882929825"
+    ],
+    "recusou": [
+     "TJSC-321778783365226691539966496496",
+     "TJSC-321756328668855864934417730339",
+     "TJSC-321756714260714467464888297973",
+     "TJSC-321766176634433934037069427393",
+     "TJSC-321762272369195481180010833664",
+     "TJSC-321781637615094670848251076817",
+     "TJSC-321797630292295406863985986285",
+     "TJSC-321728059143137172542257504868"
+    ]
+   },
+   {
+    "id": "gastos",
+    "titulo": "Os gastos causados pelo defeito também são pagos",
+    "topico": "Das despesas causadas pelo vício",
+    "marcado": false,
+    "quando": "Use se você pagou conserto por fora, aluguel de outro bem ou transporte por causa do defeito.",
+    "fontes": [
+     "CDC 6 VI",
+     "CDC 18 §1 II"
+    ],
+    "texto": [
+     "O art. 6º, VI, do Código de Defesa do Consumidor assegura a efetiva reparação dos danos patrimoniais. O art. 18, § 1º, II, do mesmo Código ressalva, além da restituição do preço, as perdas e os danos decorrentes do vício. O prazo de trinta dias para conserto não limita essa reparação."
+    ],
+    "cite": [
+     "STJ-000908307",
+     "TJSC-321783541047306771217924510381"
+    ],
+    "trechos": {
+     "STJ-000908307": "6. A interpretação sistemática do CDC, especialmente à luz do princípio da reparação integral (art. 6º, VI), impõe que o consumidor seja ressarcido por todos os prejuízos materiais decorrentes do vício do produto, quando judicialmente reconhecido, independentemente de terem ocorrido dentro ou fora do prazo de 30 dias.",
+     "TJSC-321783541047306771217924510381": "APARELHO QUE PERMANECEU SEM FUNCIONAMENTO APÓS O RETORNO DA ASSISTÊNCIA TÉCNICA. CONTRATAÇÃO DE TERCEIRO PARA REPARO DECORRENTE DA INEFICÁCIA DA SOLUÇÃO APRESENTADA PELA RÉ. ALEGAÇÃO DE PERDA DA GARANTIA AFASTADA. DEVER DE RESSARCIMENTO MANTIDO."
+    },
+    "caso": [
+     "No caso concreto, a parte autora arcou com {gastos}, no total de {valor_gastos}, conforme os comprovantes anexos. As despesas decorreram diretamente do defeito. Logo, impõe-se o ressarcimento."
+    ],
+    "rebate": [
+     "Embora haja decisão que nega indenização quando o conserto termina em trinta dias, o Superior Tribunal de Justiça entende que o ressarcimento alcança os prejuízos ocorridos dentro ou fora desse prazo."
+    ],
+    "contra": "Junte recibo de cada gasto. Em 2023, o TJSC negou os lucros que a dona de um caminhão deixou de ter durante um conserto de 26 dias. Em 2025, o STJ decidiu que o prazo de 30 dias não limita a indenização.",
+    "aceitou": [
+     "STJ-000908307",
+     "TJSC-321795557911495920329000111579",
+     "TJSC-321783541047306771217924510381",
+     "TJSC-321784847335561272814811390312"
+    ],
+    "recusou": [
+     "TJSC-321700924333430647727732249768"
+    ]
+   },
+   {
+    "id": "moral",
+    "titulo": "Houve dano moral, e não só aborrecimento",
+    "topico": "Do dano moral",
+    "marcado": false,
+    "quando": "Use se houve muitas tentativas sem solução, risco à segurança ou nome negativado. No defeito comum, costuma ser negado.",
+    "fontes": [
+     "CDC 6 VI",
+     "CC 186",
+     "CC 927"
+    ],
+    "texto": [
+     "A reparação do dano moral tem amparo nos arts. 186 e 927 do Código Civil e no art. 6º, VI, do Código de Defesa do Consumidor. Em caso de vício do produto, ela é devida quando a repetição do defeito, o risco à segurança ou a conduta do fornecedor atingem de forma concreta a rotina, o tempo ou a tranquilidade do consumidor."
+    ],
+    "cite": [
+     "TJSC-321779398559761519463678879082",
+     "TJSC-321782830210839366783315524602",
+     "TJSC-321797361977931065662567888384"
+    ],
+    "trechos": {
+     "TJSC-321779398559761519463678879082": "7. O conjunto probatório demonstra que os transtornos suportados pelo consumidor extrapolam o mero dissabor cotidiano, notadamente diante do risco à segurança, das reiteradas idas à concessionária e da frustração da legítima expectativa decorrente da aquisição de bem novo, configurando dano moral indenizável.",
+     "TJSC-321782830210839366783315524602": "6. O dano moral foi corretamente reconhecido, pois os vícios reiterados em veículo zero quilômetro, somados às tentativas frustradas de reparo, ultrapassam o mero aborrecimento.",
+     "TJSC-321797361977931065662567888384": "6. A inscrição indevida em cadastro de inadimplentes configura ato ilícito e gera dano moral presumido, independentemente da demonstração de prejuízo extrapatrimonial concreto."
+    },
+    "caso": [
+     "No caso concreto, a parte autora {abalo}. Essas circunstâncias superam o mero aborrecimento e justificam a compensação por dano moral, que se requer seja fixada em {valor_moral}."
+    ],
+    "rebate": [
+     "Embora o vício do produto, isoladamente, não gere dano moral presumido, o pedido se apoia nas consequências concretas descritas acima."
+    ],
+    "contra": "A maioria das decisões lidas negou. Quase todas as que aceitaram tratam de carro com defeito grave; uma tratou de nome negativado. Nas decisões sobre celular, notebook, geladeira e televisão, o dano moral foi negado.",
+    "aceitou": [
+     "STJ-000815573",
+     "TJSC-321756659011298550109110712318",
+     "TJSC-321797361977931065662567888384",
+     "STJ-938196",
+     "TJSC-321795557911495920329000111579",
+     "TJSC-321779398559761519463678879082",
+     "TJSC-321782830210839366783315524602"
+    ],
+    "recusou": [
+     "TJSC-321766176634433934037069427393",
+     "TJSC-321741283716885136156841608954",
+     "TJSC-321681420297006422109710727970",
+     "TJSC-321728059143137172542257504868",
+     "TJSC-321783097884603085341374601742",
+     "TJSC-321783541047306771217924510381",
+     "TJSC-321780072328926438295138119610",
+     "TJSC-321784301537117662368882929825",
+     "TJSC-321784847335561272814811390312",
+     "TJSC-321797445974500048578837325860"
+    ]
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "prova",
+    "texto": "a inversão do ônus da prova quanto à origem do defeito e ao alegado mau uso"
+   },
+   {
+    "texto": "a condenação da parte ré a {escolha}, com correção monetária e juros legais sobre os valores em dinheiro"
+   },
+   {
+    "se": "gastos",
+    "texto": "a condenação da parte ré ao pagamento de {valor_gastos}, relativos às despesas causadas pelo vício, com correção monetária e juros legais"
+   },
+   {
+    "se": "moral",
+    "texto": "a condenação da parte ré ao pagamento de {valor_moral}, a título de compensação por dano moral, com correção monetária e juros legais"
+   }
+  ],
+  "provas": [
+   "Nota fiscal ou comprovante da compra",
+   "Termo de garantia",
+   "Ordens de serviço com as datas de entrada e saída",
+   "Laudo ou orçamento que descreva o defeito",
+   "Fotos e vídeos do problema",
+   "Protocolos, e-mails e mensagens da reclamação e da resposta",
+   "Recibos dos gastos causados pelo defeito",
+   "Contrato do financiamento, se a compra foi financiada"
+  ]
+ },
+ "reu": {
+  "quem": "Loja ou fabricante",
+  "outro": "Consumidor",
+  "acao": "CONTESTAÇÃO",
+  "campos": [
+   {
+    "id": "pedido",
+    "nome": "O que a outra parte pede",
+    "tipo": "longo",
+    "ex": "a devolução do preço e R$ 5.000,00 de dano moral"
+   },
+   {
+    "id": "versao",
+    "nome": "O que aconteceu, na versão da empresa",
+    "tipo": "longo",
+    "ex": "o produto foi vendido em 10/01/2026 e só chegou à assistência técnica em 20/05/2026, com sinais de queda"
+   },
+   {
+    "id": "papel",
+    "nome": "O que a empresa fez",
+    "tipo": "longo",
+    "ex": "apenas executou o conserto em garantia, sem fabricar nem vender o produto",
+    "ajuda": "Outro exemplo: “apenas concedeu o financiamento da compra”."
+   },
+   {
+    "id": "datas",
+    "nome": "Datas do defeito, da reclamação e da ação",
+    "tipo": "longo",
+    "ex": "a resposta negativa foi enviada em 10/01/2026, e a ação só foi proposta em 20/06/2026"
+   },
+   {
+    "id": "falhas",
+    "nome": "O que falta na prova do defeito",
+    "tipo": "longo",
+    "ex": "não há laudo técnico, e as fotografias juntadas mostram sinais de queda"
+   },
+   {
+    "id": "conserto",
+    "nome": "Como e quando o defeito foi resolvido",
+    "tipo": "longo",
+    "ex": "o produto foi consertado em 18 dias e devolvido em perfeito funcionamento"
+   },
+   {
+    "id": "sem_dano",
+    "nome": "O que falta para provar o dano moral",
+    "tipo": "longo",
+    "ex": "a parte autora relata apenas o tempo de espera pelo conserto"
+   },
+   {
+    "id": "estado",
+    "nome": "Com quem está o produto e como está",
+    "tipo": "longo",
+    "ex": "o produto permanece em poder da parte autora e em uso"
+   }
+  ],
+  "fatos": [
+   "A parte autora pede {pedido}, sob a alegação de defeito em produto adquirido.",
+   "Os fatos, contudo, não ocorreram da forma narrada. Segundo apurou a parte ré, {versao}."
+  ],
+  "argumentos": [
+   {
+    "id": "terceiro",
+    "titulo": "Quem só consertou ou financiou não responde pelo defeito",
+    "topico": "Da ilegitimidade passiva",
+    "marcado": false,
+    "quando": "Use se a empresa é oficina, assistência técnica ou banco sem ligação com o fabricante. Não serve para quem vendeu ou fabricou.",
+    "fontes": [
+     "CDC 18"
+    ],
+    "texto": [
+     "O art. 18 do Código de Defesa do Consumidor atribui aos fornecedores do produto a responsabilidade solidária pelos vícios de qualidade. Essa responsabilidade alcança quem participa da fabricação e da venda. Não se estende a quem apenas prestou assistência técnica ou concedeu o crédito, sem falha no próprio serviço."
+    ],
+    "cite": [
+     "TJSC-321795557911495920329000111579",
+     "STJ-1517470"
+    ],
+    "trechos": {
+     "TJSC-321795557911495920329000111579": "A concessionária que não participou da fabricação, comercialização ou substituição contratual do veículo, limitando-se ao atendimento em garantia, não responde pela resolução do negócio quando inexistente prova de falha técnica própria ou de contribuição causal para o defeito.",
+     "STJ-1517470": "1. Comprovada a condição de banco de varejo da instituição financeira, sem vínculo societário com o grupo econômico da montadora, inviável a atribuição de responsabilidade pelo vício do produto financiado."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {papel}. Ausente participação na cadeia de fornecimento do produto e falha no serviço prestado, a parte ré não tem legitimidade para responder pelo vício alegado."
+    ],
+    "contra": "Se o financiamento foi feito para aquela compra, o TJSC já decidiu que ele se desfaz junto com ela, e o banco responde pelos valores do empréstimo. Quem vendeu ou fabricou não consegue sair do processo.",
+    "aceitou": [
+     "TJSC-321795557911495920329000111579",
+     "STJ-1517470"
+    ],
+    "recusou": [
+     "TJSC-321797365045923641563896907295"
+    ]
+   },
+   {
+    "id": "prazo",
+    "titulo": "O prazo para reclamar acabou",
+    "topico": "Da decadência",
+    "marcado": false,
+    "quando": "Use se passaram mais de 90 dias (30, em produto não durável) do defeito ou do “não” da empresa.",
+    "fontes": [
+     "CDC 26 II",
+     "CDC 26 §1",
+     "CDC 26 §2 I",
+     "CDC 26 §3"
+    ],
+    "texto": [
+     "Nos termos do art. 26, II, do Código de Defesa do Consumidor, o direito de reclamar de vício em produto durável caduca em noventa dias. O prazo é contado da entrega do produto ou, em caso de vício oculto, do momento em que o defeito ficar evidenciado, conforme os §§ 1º e 3º do mesmo artigo.",
+     "A reclamação do consumidor obsta o prazo apenas até a resposta negativa inequívoca, nos termos do § 2º, I. A partir dela, a contagem volta a correr."
+    ],
+    "cite": [
+     "TJSC-321762272369195481180010833664",
+     "TJSC-321766176634433934037069427393"
+    ],
+    "trechos": {
+     "TJSC-321762272369195481180010833664": "5. A reclamação comprovadamente formulada pelo consumidor perante o fornecedor obsta a decadência até a resposta negativa inequívoca. [...] O prazo decadencial para vício oculto em produto durável, reaberto após resposta negativa do fornecedor, não se suspende por notificação posterior ao término do prazo legal.",
+     "TJSC-321766176634433934037069427393": "(iii) O prazo decadencial para vício oculto em produto durável é de 90 dias, contado da ciência inequívoca do defeito, conforme art. 26 do CDC, não se aplicando o prazo prescricional do art. 27 para essa pretensão."
+    },
+    "caso": [
+     "No caso concreto, {datas}. Logo, consumou-se a decadência do direito de exigir a troca do produto, a devolução do preço ou o abatimento."
+    ],
+    "rebate": [
+     "Embora haja decisões que afastam a decadência, elas se referem a garantia contratual ainda em curso, a falta de resposta do fornecedor ou a defeito surgido pouco antes da reclamação, hipóteses diversas da presente."
+    ],
+    "contra": "O prazo não corre durante a garantia de contrato nem enquanto a empresa não responde de forma clara. Defeito escondido em produto que deveria durar mais também afastou a decadência. O pedido de indenização tem prazo próprio, mais longo.",
+    "aceitou": [
+     "TJSC-321778783365226691539966496496",
+     "TJSC-321756328668855864934417730339",
+     "TJSC-321756714260714467464888297973",
+     "TJSC-321766176634433934037069427393",
+     "TJSC-321762272369195481180010833664",
+     "TJSC-321781637615094670848251076817",
+     "TJSC-321797630292295406863985986285",
+     "TJSC-321728059143137172542257504868"
+    ],
+    "recusou": [
+     "TJSC-321764970871747863650618718089",
+     "TJSC-321675356303022856434268149787",
+     "STJ-000851797",
+     "TJSC-321790864973335734008542798536",
+     "TJSC-321741283716885136156841608954",
+     "TJSC-321756761974392997819881534637",
+     "TJSC-321783097884603085341374601742",
+     "TJSC-321785346732889604857179876437",
+     "TJSC-321780072328926438295138119610",
+     "TJSC-321784301537117662368882929825"
+    ]
+   },
+   {
+    "id": "prova",
+    "titulo": "Não há prova de defeito do produto",
+    "topico": "Da ausência de prova do vício",
+    "marcado": true,
+    "quando": "Use se falta laudo ou se há sinal de queda, umidade, desgaste, instalação errada ou conserto por terceiro.",
+    "fontes": [
+     "CDC 18",
+     "CPC 373 I"
+    ],
+    "texto": [
+     "A responsabilidade prevista no art. 18 do Código de Defesa do Consumidor pressupõe a existência de vício de qualidade no produto. A inversão do ônus da prova não dispensa o consumidor de apresentar elementos mínimos do defeito, fato constitutivo do seu direito, nos termos do art. 373, I, do Código de Processo Civil."
+    ],
+    "cite": [
+     "STJ-000916199",
+     "TJSC-321797611979333978977837534535",
+     "TJSC-321797445974500048578837325860"
+    ],
+    "trechos": {
+     "STJ-000916199": "3. A responsabilidade civil do fornecedor é objetiva, mas exige a demonstração de vício do produto, o que não foi comprovado pelo consumidor, que não apresentou o produto para perícia.",
+     "TJSC-321797611979333978977837534535": "A inversão do ônus da prova não dispensa o consumidor da apresentação de elementos mínimos capazes de caracterizar o alegado vício do produto.",
+     "TJSC-321797445974500048578837325860": "1. A perícia judicial que atribui as manchas do revestimento cerâmico à execução do assentamento e atesta a conformidade do produto com a norma técnica afasta a responsabilidade do fabricante e do comerciante por vício do produto."
+    },
+    "caso": [
+     "No caso concreto, {falhas}. Sem a demonstração de que o problema existia no produto e não decorreu do uso, não se configura o vício. Logo, o pedido deve ser julgado improcedente."
+    ],
+    "rebate": [
+     "Embora haja condenações fundadas na falta de prova do mau uso, elas se referem a casos em que o defeito estava demonstrado por laudo, ordens de serviço ou falhas repetidas, elementos ausentes nos autos."
+    ],
+    "contra": "Dizer que houve mau uso não basta. A maioria das decisões lidas condenou a empresa que não trouxe laudo, recusou a perícia ou só mostrou fotos. Se o produto está com a empresa, guarde-o para a perícia.",
+    "aceitou": [
+     "TJSC-321701883390588380755553271778",
+     "STJ-000916199",
+     "TJSC-321781637615094670848251076817",
+     "TJSC-321797611979333978977837534535",
+     "TJSC-321797445974500048578837325860"
+    ],
+    "recusou": [
+     "STJ-000917925",
+     "TJSC-321684271767405004758940351822",
+     "TJSC-321711485965803855232350195517",
+     "TJSC-321780072328926438295138119610",
+     "TJSC-321784301537117662368882929825",
+     "TJSC-321780664437440411188283911680",
+     "TJSC-321784847335561272814811390312",
+     "TJSC-321797365045923641563896907295",
+     "TJSC-321797273744024459797781907635"
+    ]
+   },
+   {
+    "id": "conserto",
+    "titulo": "O defeito foi consertado",
+    "topico": "Do vício sanado",
+    "marcado": false,
+    "quando": "Use se o conserto resolveu de vez, de preferência em até 30 dias, e o produto voltou ao uso normal.",
+    "fontes": [
+     "CDC 18 §1"
+    ],
+    "texto": [
+     "O art. 18, § 1º, do Código de Defesa do Consumidor concede ao fornecedor o prazo de trinta dias para sanar o vício. A substituição do produto, a restituição do preço e o abatimento são alternativas previstas para o caso de o vício persistir."
+    ],
+    "cite": [
+     "STJ-000876601",
+     "TJSC-321676047388706349857507503351"
+    ],
+    "trechos": {
+     "STJ-000876601": "Nos termos do §1º, do art. 18, do CDC, tem o fornecedor o prazo de 30 (trinta) dias para reparar o vício no produto colocado no mercado. [...] Na hipótese dos autos, o acórdão estadual destaca que os vícios foram devidamente reparados e o automóvel continuou sendo utilizado pela autora por anos.",
+     "TJSC-321676047388706349857507503351": "É inviável a restituição do valor pago no produto quando o defeito é reparado pelo fornecedor e não há provas da existência de vícios que tornem o bem impróprio ao uso ou lhe diminuam o valor."
+    },
+    "caso": [
+     "No caso concreto, {conserto}. Restabelecido o uso normal do produto, não há fundamento para a troca nem para a devolução do preço."
+    ],
+    "rebate": [
+     "Embora haja decisões que autorizam a troca ou a restituição após o conserto, elas se referem a defeito que persistiu ou a reparo que desvalorizou o bem, situação diversa da descrita acima."
+    ],
+    "contra": "Os 30 dias correm uma vez só e somam todas as idas à assistência pelo mesmo defeito. Se ele voltou, ou se o conserto desvalorizou o bem, a escolha é do consumidor.",
+    "aceitou": [
+     "STJ-000876601",
+     "STJ-941181",
+     "TJSC-321700924333430647727732249768",
+     "TJSC-321676047388706349857507503351",
+     "STJ-000807790"
+    ],
+    "recusou": [
+     "TJSC-321797688685344174843375831937",
+     "TJSC-321795557911495920329000111579",
+     "TJSC-321783097884603085341374601742",
+     "TJSC-321779398559761519463678879082",
+     "TJSC-321797273744024459797781907635"
+    ]
+   },
+   {
+    "id": "moral",
+    "titulo": "Defeito de produto não gera dano moral automático",
+    "topico": "Da inexistência de dano moral",
+    "marcado": true,
+    "quando": "Use se há pedido de dano moral sem prova de consequência concreta.",
+    "fontes": [
+     "CPC 373 I"
+    ],
+    "texto": [
+     "O vício do produto causa, em regra, prejuízo de ordem patrimonial. O dano moral não se presume nessa hipótese e exige prova de repercussão concreta sobre direitos da personalidade, ônus que compete à parte autora, nos termos do art. 373, I, do Código de Processo Civil."
+    ],
+    "cite": [
+     "TJSC-321784301537117662368882929825",
+     "TJSC-321783097884603085341374601742"
+    ],
+    "trechos": {
+     "TJSC-321784301537117662368882929825": "8. A configuração do dano moral exige demonstração de lesão efetiva aos direitos da personalidade, não se caracterizando pelo simples defeito do produto ou pelos transtornos ordinários decorrentes da relação de consumo. [...] 10. A privação temporária do uso do aparelho, desacompanhada de consequências excepcionais, não ultrapassa a esfera dos meros aborrecimentos e não justifica indenização por dano moral.",
+     "TJSC-321783097884603085341374601742": "A permanência de vício que não compromete a utilização do produto, tampouco gera prejuízos à segurança dos usuários, por si só, não configura dano moral indenizável"
+    },
+    "caso": [
+     "No caso concreto, {sem_dano}. O pedido de compensação por dano moral, por conseguinte, não comporta acolhimento."
+    ],
+    "rebate": [
+     "Embora haja condenações por dano moral em caso de vício do produto, elas se referem, em sua maioria, a veículo novo com defeitos graves e sucessivas tentativas de reparo, circunstâncias ausentes no presente caso."
+    ],
+    "contra": "Houve condenação em casos de carro novo com defeito grave, risco à segurança e muitas idas à oficina, e também quando o nome do consumidor foi negativado.",
+    "aceitou": [
+     "TJSC-321766176634433934037069427393",
+     "TJSC-321741283716885136156841608954",
+     "TJSC-321681420297006422109710727970",
+     "TJSC-321728059143137172542257504868",
+     "TJSC-321783097884603085341374601742",
+     "TJSC-321783541047306771217924510381",
+     "TJSC-321780072328926438295138119610",
+     "TJSC-321784301537117662368882929825",
+     "TJSC-321784847335561272814811390312",
+     "TJSC-321797445974500048578837325860"
+    ],
+    "recusou": [
+     "STJ-000815573",
+     "TJSC-321756659011298550109110712318",
+     "TJSC-321797361977931065662567888384",
+     "STJ-938196",
+     "TJSC-321795557911495920329000111579",
+     "TJSC-321779398559761519463678879082",
+     "TJSC-321782830210839366783315524602"
+    ]
+   },
+   {
+    "id": "devolucao",
+    "titulo": "Se o preço for devolvido, o produto volta",
+    "topico": "Da devolução do produto",
+    "marcado": false,
+    "quando": "Use para o caso de condenação, se o produto continua com a outra parte.",
+    "fontes": [
+     "CDC 18 §1 II",
+     "CC 884"
+    ],
+    "texto": [
+     "A restituição do preço, prevista no art. 18, § 1º, II, do Código de Defesa do Consumidor, desfaz o negócio e restabelece a situação anterior das partes. A devolução do produto é consequência dessa medida, pois o art. 884 do Código Civil veda o enriquecimento sem causa."
+    ],
+    "cite": [
+     "TJSC-321783097884603085341374601742",
+     "TJSC-321780664437440411188283911680"
+    ],
+    "trechos": {
+     "TJSC-321783097884603085341374601742": "7. Não sanado o vício no prazo legal, é assegurado ao consumidor optar pela restituição do valor pago, com resolução do contrato, condicionada à devolução do bem, sob pena de enriquecimento sem causa.",
+     "TJSC-321780664437440411188283911680": "5. Não há enriquecimento sem causa, pois a sentença condicionou expressamente a restituição dos valores à devolução integral dos bens adquiridos, assegurando a recomposição do equilíbrio patrimonial entre as partes."
+    },
+    "caso": [
+     "No caso concreto, {estado}. Assim, em caso de condenação à restituição do preço, impõe-se que a parte autora devolva o bem, livre de ônus."
+    ],
+    "contra": "Não peça desconto pelo uso ou pela Tabela FIPE sem prova: o STJ manda devolver o preço inteiro corrigido.",
+    "aceitou": [
+     "TJSC-321756659011298550109110712318",
+     "TJSC-321684271767405004758940351822",
+     "TJSC-321795557911495920329000111579",
+     "TJSC-321783097884603085341374601742",
+     "TJSC-321782830210839366783315524602",
+     "TJSC-321780664437440411188283911680",
+     "TJSC-321797365045923641563896907295"
+    ],
+    "recusou": []
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "terceiro",
+    "texto": "o reconhecimento da ilegitimidade passiva da parte ré, com a extinção do processo, sem resolução do mérito, em relação a ela"
+   },
+   {
+    "se": "prazo",
+    "texto": "o reconhecimento da decadência do direito de exigir a troca do produto, a devolução do preço ou o abatimento, com resolução do mérito nessa parte"
+   },
+   {
+    "texto": "a improcedência dos pedidos"
+   },
+   {
+    "se": "moral",
+    "texto": "a rejeição do pedido de compensação por dano moral"
+   },
+   {
+    "se": "devolucao",
+    "texto": "subsidiariamente, em caso de condenação à restituição do preço, a determinação para que a parte autora devolva o produto, livre de ônus"
+   }
+  ],
+  "provas": [
+   "Contrato social e procuração ou carta de preposição",
+   "Nota fiscal da venda e termo de garantia",
+   "Ordens de serviço com datas de entrada e entrega",
+   "Laudo da assistência técnica com fotos",
+   "Resposta enviada ao consumidor, com a data",
+   "Oferta de troca, conserto ou devolução já feita",
+   "Contrato que mostre o papel da empresa no negócio"
+  ]
+ }
+}

@@ -14,7 +14,7 @@ export function daConta(inicio = ["montar", "legislacao", "citacoes", "temas", "
 }
 // Só o que está nesta lista permite o caminho rápido. Qualquer outro arquivo refaz tudo.
 export function motivoParaRefazer(mudou, conta = daConta()) {
-  const leve = (f) => !conta.has(f) && (/^(site|testes|plugin|api|\.claude-plugin)\//.test(f) || f === "vercel.json" || ["indexador/paginas.mjs", "indexador/indices.py", "indexador/dano_moral.py", "indexador/rapido.mjs", "coleta/enunciados_foruns.json", ".dockerignore"].includes(f) || /\.md$/.test(f) || f === "LICENSE");
+  const leve = (f) => !conta.has(f) && (/^(site|testes|plugin|api|\.claude-plugin)\//.test(f) || f === "vercel.json" || ["indexador/paginas.mjs", "indexador/indices.py", "indexador/dano_moral.py", "indexador/peticoes.py", "indexador/rapido.mjs", "coleta/enunciados_foruns.json", ".dockerignore"].includes(f) || /\.md$/.test(f) || f === "LICENSE");
   return mudou.find((f) => !leve(f)) ?? "";
 }
 // Temas/notas não alteram o índice invertido. Tudo que muda o motor, as regras de coleta

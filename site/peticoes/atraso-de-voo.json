@@ -1,0 +1,942 @@
+{
+ "slug": "atraso-de-voo",
+ "titulo": "Voo atrasado, cancelado ou mala perdida",
+ "area": "Consumidor",
+ "frase": "Atraso, cancelamento, embarque negado por excesso de passageiros e mala extraviada em voo nacional ou internacional.",
+ "modelo": {
+  "nome": "modelos 17.1, 17.3, 17.6 e 17.8 do TJDFT (atraso e cancelamento de voo, extravio de bagagem e excesso de reservas)",
+  "link": "https://www.tjdft.jus.br/servicos/distribuicao-e-atendimento/modelos-de-peticao"
+ },
+ "empresa": {
+  "autor": false,
+  "reu": true
+ },
+ "juizo": "jec",
+ "avisos": [
+  "O STF ainda vai decidir, no Tema 1.417, que lei vale quando o voo atrasa ou é cancelado por mau tempo ou outro fato fora do controle da empresa. Até lá, processos sobre esse ponto podem ficar parados. Decisões lidas do TJDFT deixaram seguir os casos de manutenção do avião e de venda de passagens a mais.",
+  "Voo internacional tem duas regras. O prejuízo material segue a Convenção de Montreal, com limite de valor e prazo mais curto, de dois anos. O dano moral segue o Código do Consumidor, sem esse limite.",
+  "Em voo dentro do Brasil, o prazo costuma ser de cinco anos (art. 27 do CDC). Entrar com a ação em até dois anos evita discussão.",
+  "Atraso, sozinho, costuma não bastar para dano moral: a lei pede prova do prejuízo (art. 251-A do Código Brasileiro de Aeronáutica). Guarde tudo desde o aeroporto.",
+  "Quem só vendeu a passagem costuma ficar fora, segundo o STJ. O modelo é para processar a companhia aérea. Agência que vendeu pacote completo já foi condenada junto."
+ ],
+ "autor": {
+  "quem": "Passageiro",
+  "outro": "Companhia aérea",
+  "acao": "AÇÃO DE INDENIZAÇÃO POR DANOS MATERIAIS E MORAIS",
+  "campos": [
+   {
+    "id": "trecho",
+    "nome": "Trecho da viagem",
+    "tipo": "texto",
+    "ex": "Florianópolis/SC a Lisboa, com conexão em São Paulo/SP"
+   },
+   {
+    "id": "reserva",
+    "nome": "Código da reserva ou número do bilhete",
+    "tipo": "texto",
+    "ex": "ABC123"
+   },
+   {
+    "id": "data",
+    "nome": "Dia da viagem",
+    "tipo": "data"
+   },
+   {
+    "id": "hora",
+    "nome": "Horário previsto de partida",
+    "tipo": "texto",
+    "ex": "10h15"
+   },
+   {
+    "id": "problema",
+    "nome": "O que aconteceu com o voo",
+    "tipo": "longo",
+    "ex": "o voo foi cancelado quando os passageiros já aguardavam no portão de embarque"
+   },
+   {
+    "id": "motivo",
+    "nome": "O que a empresa disse sobre o motivo",
+    "tipo": "longo",
+    "ex": "informou a necessidade de manutenção não programada da aeronave",
+    "ajuda": "Se ninguém explicou, escreva “não apresentou explicação”."
+   },
+   {
+    "id": "assistencia",
+    "nome": "O que a empresa ofereceu durante a espera",
+    "tipo": "longo",
+    "ex": "forneceu apenas um voucher de lanche, sem hospedagem nem transporte",
+    "ajuda": "Se nada foi oferecido, escreva “não ofereceu alimentação, hospedagem nem transporte”."
+   },
+   {
+    "id": "desfecho",
+    "nome": "Como a viagem terminou",
+    "tipo": "longo",
+    "ex": "a chegada ao destino ocorreu às 22h do dia seguinte, com 26 horas de atraso",
+    "ajuda": "Se você não viajou, escreva “a viagem não foi realizada e o valor da passagem não foi devolvido”."
+   },
+   {
+    "id": "resposta",
+    "nome": "O que a empresa respondeu à reclamação",
+    "tipo": "longo",
+    "ex": "negou o reembolso por e-mail em 10/03/2026"
+   },
+   {
+    "id": "clima",
+    "nome": "Por que o mau tempo não explica o problema",
+    "tipo": "longo",
+    "ex": "outros voos da mesma rota partiram em horário próximo ao contratado"
+   },
+   {
+    "id": "overbooking",
+    "nome": "Como o embarque foi negado",
+    "tipo": "longo",
+    "ex": "tinha reserva confirmada, apresentou-se no portão às 9h30 e não pôde embarcar por falta de lugar"
+   },
+   {
+    "id": "gastos",
+    "nome": "Despesas causadas pelo problema",
+    "tipo": "longo",
+    "ex": "hospedagem, duas refeições e transporte até o aeroporto",
+    "ajuda": "Se a viagem não aconteceu, inclua a passagem."
+   },
+   {
+    "id": "valor_gastos",
+    "nome": "Total das despesas com recibo",
+    "tipo": "valor",
+    "soma": true
+   },
+   {
+    "id": "abalo",
+    "nome": "Consequências além do prejuízo em dinheiro",
+    "tipo": "longo",
+    "ex": "perdeu uma entrevista de emprego marcada para o dia da chegada e passou a noite no aeroporto"
+   },
+   {
+    "id": "provas_abalo",
+    "nome": "Provas dessas consequências",
+    "tipo": "longo",
+    "ex": "convocação para a entrevista, recebida por e-mail, e fotografias feitas no aeroporto"
+   },
+   {
+    "id": "mala",
+    "nome": "O que aconteceu com a mala",
+    "tipo": "longo",
+    "ex": "a mala não chegou ao destino e não foi localizada até hoje"
+   },
+   {
+    "id": "registro_mala",
+    "nome": "Registro feito na empresa",
+    "tipo": "texto",
+    "ex": "nº FLN12345, feito no dia do desembarque"
+   },
+   {
+    "id": "objetos",
+    "nome": "O que você perdeu ou precisou comprar",
+    "tipo": "longo",
+    "ex": "roupas e calçados que estavam na mala, conforme a lista anexa",
+    "ajuda": "Se a mala voltou, liste o que você precisou comprar enquanto esperava."
+   },
+   {
+    "id": "valor_mala",
+    "nome": "Valor do prejuízo com a mala",
+    "tipo": "valor",
+    "soma": true
+   },
+   {
+    "id": "valor_moral",
+    "nome": "Dano moral pedido",
+    "tipo": "valor",
+    "soma": true
+   }
+  ],
+  "fatos": [
+   "A parte autora contratou com a parte ré o transporte aéreo no trecho {trecho}, com partida prevista para {data}, às {hora}, conforme a reserva {reserva}.",
+   {
+    "se": "falha",
+    "texto": "Na data da viagem, {problema}. Quanto ao motivo, a parte ré {motivo}."
+   },
+   {
+    "se": "falha",
+    "texto": "Durante a espera, a parte ré {assistencia}. Ao final, {desfecho}."
+   },
+   {
+    "se": "mala",
+    "texto": "Quanto à bagagem despachada, {mala}. A ocorrência consta do registro de irregularidade de bagagem {registro_mala}."
+   },
+   "Procurada para resolver a questão sem processo, a parte ré {resposta}. Diante disso, foi necessária a presente ação."
+  ],
+  "argumentos": [
+   {
+    "id": "falha",
+    "titulo": "A companhia responde pela falha no voo, sem discussão de culpa",
+    "topico": "Da responsabilidade objetiva da parte ré",
+    "marcado": true,
+    "quando": "Serve para atraso, cancelamento ou perda de conexão, inclusive por manutenção do avião, falta de tripulação ou mudança na malha.",
+    "fontes": [
+     "CDC 14",
+     "CC 737",
+     "CDC 6 VIII"
+    ],
+    "texto": [
+     "A relação entre as partes é de consumo. Nos termos do art. 14 do Código de Defesa do Consumidor, o fornecedor de serviços responde, independentemente da existência de culpa, pelos danos causados por defeito na prestação do serviço. O art. 737 do Código Civil, por sua vez, sujeita o transportador aos horários e itinerários previstos, sob pena de responder por perdas e danos, salvo motivo de força maior.",
+     "A manutenção da aeronave e a organização da malha aérea são inerentes à atividade de transporte. Constituem fortuito interno e, por essa razão, não afastam o dever de indenizar."
+    ],
+    "cite": [
+     "TJDFT-4c0b1ac1-2641-4897-81a3-a7c64b165c5c",
+     "TJSC-321676047388706349857451022395"
+    ],
+    "trechos": {
+     "TJDFT-4c0b1ac1-2641-4897-81a3-a7c64b165c5c": "4. A manutenção não programada da aeronave constitui fortuito interno, inerente ao risco da atividade econômica desempenhada pela companhia aérea, não se enquadrando no objeto da controvérsia submetida ao Tema 1.417/STF. [...] 7. A manutenção de aeronave e o remanejamento da malha aérea configuram fatos inerentes à atividade do transportador, incapazes de afastar o dever de indenizar.",
+     "TJSC-321676047388706349857451022395": "2. A manutenção de aeronaves é inerente ao serviço prestado pelas companhias aéreas, portanto, não sendo aplicável a excludente de responsabilidade por ocorrência de fortuito interno."
+    },
+    "caso": [
+     "No caso concreto, a partida estava prevista para as {hora} de {data}, mas {desfecho}. Verifica-se, portanto, o descumprimento do horário contratado.",
+     "Os registros técnicos do voo estão em poder da parte ré, o que justifica a inversão do ônus da prova prevista no art. 6º, VIII, do Código de Defesa do Consumidor. Logo, sem a comprovação de causa excludente, impõe-se o dever de reparar os danos decorrentes da falha."
+    ],
+    "rebate": [
+     "Embora haja decisões que afastam a responsabilidade da transportadora, elas se referem a condições climáticas que impediram a operação ou a documento exigido do passageiro, hipóteses que dependem de prova a cargo da parte ré."
+    ],
+    "contra": "As decisões contrárias trataram de mau tempo que fechou o aeroporto e de passageiro sem o teste de saúde exigido na viagem. Reconhecer a falha também não basta para o dano moral, que tem argumento próprio.",
+    "aceitou": [
+     "TJSC-321738883548408575135162042506",
+     "TJSC-321739204859234711558861349925",
+     "TJSC-321746707239148526007431068260",
+     "TJSC-321732792198563413338971370368",
+     "TJSC-321739204859234711558861433501",
+     "TJSC-321743540347629642503600457292",
+     "STJ-000808293",
+     "TJSC-321757075636145308822745333229",
+     "TJSC-321753906241713934050412357812",
+     "TJSC-321676047388706349857451022395",
+     "TJSC-321713217762639565483912202322",
+     "TJDFT-78949112-c41a-48f9-850b-643a9d04becf",
+     "TJDFT-d2c9b595-46dc-4631-acf3-00cdad927a77",
+     "TJDFT-4c0b1ac1-2641-4897-81a3-a7c64b165c5c",
+     "TJDFT-cb1205bb-4884-4942-bcc2-a0ddf11be58f",
+     "TJDFT-6ece643c-7e0c-4a12-842f-dff1bf5185cb",
+     "TJDFT-6b76fb64-fcf7-44a0-ac61-6f9ca7935b2a",
+     "TJDFT-622a7924-1f60-435e-be3c-3bc8e7453bbe",
+     "TJDFT-ddfa8f61-c609-4a57-8a67-d47fe6a24821"
+    ],
+    "recusou": [
+     "TJSC-321742490111037229843537909292",
+     "TJSC-321708711438276796701435494609",
+     "STJ-1513697",
+     "TJDFT-65b4880e-d16b-4ddf-a7b5-2ab90ec1cb14"
+    ]
+   },
+   {
+    "id": "clima",
+    "titulo": "Mau tempo precisa ser provado pela empresa",
+    "topico": "Da ausência de prova de força maior",
+    "marcado": false,
+    "quando": "Use se a empresa culpou a chuva, a neblina ou o fechamento do aeroporto e não mostrou prova disso.",
+    "fontes": [
+     "CC 737",
+     "CBA 256 §3 I",
+     "CBA 256 §4",
+     "CPC 373 II"
+    ],
+    "texto": [
+     "O art. 737 do Código Civil admite a força maior como excludente da responsabilidade do transportador. No transporte aéreo, o art. 256, § 3º, I, do Código Brasileiro de Aeronáutica exige que a restrição ao pouso ou à decolagem tenha sido imposta por órgão do sistema de controle do espaço aéreo e que o evento seja superveniente, imprevisível e inevitável.",
+     "Por se tratar de fato impeditivo do direito do passageiro, a prova incumbe ao transportador, conforme o art. 373, II, do Código de Processo Civil. Ainda que haja força maior, o art. 256, § 4º, do Código Brasileiro de Aeronáutica mantém o dever de prestar assistência material e de oferecer reembolso ou reacomodação."
+    ],
+    "cite": [
+     "TJSC-321746707239148526007431068260",
+     "TJDFT-d2c9b595-46dc-4631-acf3-00cdad927a77"
+    ],
+    "trechos": {
+     "TJSC-321746707239148526007431068260": "3.1. A alegação de condições climáticas desfavoráveis não é comprovada de forma suficiente, uma vez que a companhia aérea apresentou apenas telas de sistema e dados do site REDEMET, provas consideradas unilaterais e insuficientes para justificar a impossibilidade de decolagem no horário previsto. [...] 3.2. Outros voos decolaram em horário próximo ao do apelado, conforme dados da ANAC, o que enfraquece a tese de que condições climáticas adversas justificariam o atraso específico do voo em questão.",
+     "TJDFT-d2c9b595-46dc-4631-acf3-00cdad927a77": "7. Apesar da justificativa apresentada pela parte ré/recorrente de que o cancelamento decorreu de péssimas condições meteorológicas na cidade de São Paulo [...] é certo que o trecho da viagem era entre Brasília/Recife, sem conexão na cidade de São Paulo [...] De modo que falece a tese defensiva da ré/recorrente."
+    },
+    "caso": [
+     "No caso concreto, a parte ré atribuiu o ocorrido às condições do tempo, mas {clima}. Assim, sem documento do controle do espaço aéreo que confirme a restrição no aeroporto e no horário do voo, não se configura a excludente."
+    ],
+    "rebate": [
+     "Embora haja decisões que reconhecem a força maior por mau tempo, elas partem de condição climática admitida nos autos como causa do atraso, o que não foi demonstrado pela parte ré."
+    ],
+    "contra": "Se a empresa provar que o aeroporto fechou, o dano moral costuma cair. A assistência e o reembolso continuam devidos. É também o ponto que pode deixar o processo parado (veja os avisos).",
+    "aceitou": [
+     "TJSC-321746707239148526007431068260",
+     "TJSC-321732792198563413338971370368",
+     "TJSC-321743540347629642503600457292",
+     "TJSC-321713217762639565483912202322",
+     "TJDFT-d2c9b595-46dc-4631-acf3-00cdad927a77"
+    ],
+    "recusou": [
+     "TJSC-321742490111037229843537909292",
+     "TJSC-321708711438276796701435494609",
+     "TJDFT-65b4880e-d16b-4ddf-a7b5-2ab90ec1cb14"
+    ]
+   },
+   {
+    "id": "overbooking",
+    "titulo": "Vender mais passagens do que lugares é falha da empresa",
+    "topico": "Da preterição de embarque",
+    "marcado": false,
+    "quando": "Use se você tinha reserva confirmada, chegou na hora e não embarcou por falta de lugar.",
+    "fontes": [
+     "CDC 14"
+    ],
+    "texto": [
+     "A venda de passagens acima da capacidade da aeronave decorre de decisão comercial do transportador e integra o risco da sua atividade. A recusa de embarque de passageiro com reserva confirmada caracteriza defeito do serviço, nos termos do art. 14 do Código de Defesa do Consumidor, e dispensa a prova de culpa."
+    ],
+    "cite": [
+     "TJDFT-78949112-c41a-48f9-850b-643a9d04becf",
+     "TJSC-321743540347629642503600457292"
+    ],
+    "trechos": {
+     "TJDFT-78949112-c41a-48f9-850b-643a9d04becf": "7. O overbooking constitui falha na prestação do serviço, pois decorre de prática deliberada da transportadora, que assume o risco da atividade ao vender passagens além da capacidade. [...] 10. A reacomodação não afasta o dever de indenizar, especialmente quando há atraso expressivo.",
+     "TJSC-321743540347629642503600457292": "TESE DEFENSIVA NO SENTIDO DE QUE O ATRASO NA DECOLAGEM DECORREU DE CONDIÇÕES CLIMÁTICAS ADVERSAS. INSUBSISTÊNCIA. ELEMENTOS PROBATÓRIOS QUE INDICAM A PRETERIÇÃO DE EMBARQUE. ATRASO DE 14 HORAS NA CHEGADA DOS AUTORES NO DESTINO. ASSISTÊNCIA MATERIAL NÃO PRESTADA PELA COMPANHIA AÉREA. FALHA NA PRESTAÇÃO DO SERVIÇO INCONTROVERSA."
+    },
+    "caso": [
+     "No caso concreto, a parte autora {overbooking}. A reacomodação em outro voo não elimina a falha, que se consumou com a recusa do embarque contratado. Logo, a parte ré responde pelos danos decorrentes da preterição."
+    ],
+    "contra": "Quem recusou o novo voo e chegou com pouco atraso não recebeu dano moral. Peça a declaração de que o embarque foi negado e guarde a prova da hora em que você chegou ao portão.",
+    "aceitou": [
+     "TJSC-321738883548408575135162042506",
+     "TJSC-321743540347629642503600457292",
+     "TJSC-321755035530984507899070784320",
+     "TJDFT-78949112-c41a-48f9-850b-643a9d04becf",
+     "TJDFT-cb1205bb-4884-4942-bcc2-a0ddf11be58f"
+    ],
+    "recusou": [
+     "TJSC-321678191338399885093217082638"
+    ]
+   },
+   {
+    "id": "material",
+    "titulo": "Os gastos causados pelo problema são devolvidos",
+    "topico": "Dos danos materiais",
+    "marcado": false,
+    "quando": "Use se você pagou hotel, comida, transporte, nova passagem ou perdeu reserva já paga.",
+    "fontes": [
+     "CDC 6 VI",
+     "CC 741",
+     "CBA 256 §4"
+    ],
+    "texto": [
+     "O art. 6º, VI, do Código de Defesa do Consumidor assegura a efetiva reparação dos danos patrimoniais. No contrato de transporte, o art. 741 do Código Civil atribui ao transportador, quando a viagem se interrompe, a obrigação de concluir o trajeto e de arcar com as despesas de estada e alimentação durante a espera.",
+     "O art. 256, § 4º, do Código Brasileiro de Aeronáutica prevê, ainda, a assistência material e as alternativas de reembolso, reacomodação ou execução do serviço por outra modalidade de transporte."
+    ],
+    "cite": [
+     "TJDFT-ddfa8f61-c609-4a57-8a67-d47fe6a24821",
+     "TJSC-321746564925136750460622747042"
+    ],
+    "trechos": {
+     "TJDFT-ddfa8f61-c609-4a57-8a67-d47fe6a24821": "12. Caracterizada, portanto, falha na prestação de serviços, as rés devem responder pelos danos materiais sofridos, que guardam direta relação com o evento danoso (necessidade de aquisição e nova passagem aérea)",
+     "TJSC-321746564925136750460622747042": "5. Considerando o atraso superior de 4 horas do voo inicial do autor, deveria a parte ré ter promovido a assistência material quanto ao translado de ida e volta do passageiro. Logo, cabível a restituição do valor gasto pelo autor para o retornar ao aeroporto."
+    },
+    "caso": [
+     "No caso concreto, a parte autora arcou com {gastos}, no total de {valor_gastos}, conforme os comprovantes anexos. As despesas decorreram diretamente da falha no transporte. Logo, impõe-se o ressarcimento."
+    ],
+    "contra": "Só entra o que tiver recibo, fatura ou nota. Em voo internacional, o prejuízo material tem um limite.",
+    "aceitou": [
+     "TJSC-321746564925136750460622747042",
+     "TJSC-321676047388706349857451022395",
+     "TJDFT-65b4880e-d16b-4ddf-a7b5-2ab90ec1cb14",
+     "TJDFT-f14befca-30e2-4345-beb9-f4f7a3e57c15",
+     "TJDFT-622a7924-1f60-435e-be3c-3bc8e7453bbe",
+     "TJDFT-ddfa8f61-c609-4a57-8a67-d47fe6a24821"
+    ],
+    "recusou": []
+   },
+   {
+    "id": "moral",
+    "titulo": "O transtorno foi além do aborrecimento e está provado",
+    "topico": "Do dano moral",
+    "marcado": true,
+    "quando": "Use se houve perda de compromisso, noite no aeroporto, falta de ajuda ou atraso muito longo. Atraso, sozinho, costuma não bastar.",
+    "fontes": [
+     "CBA 251-A",
+     "CDC 6 VI"
+    ],
+    "texto": [
+     "O art. 6º, VI, do Código de Defesa do Consumidor assegura a efetiva reparação do dano moral. No transporte aéreo, o art. 251-A do Código Brasileiro de Aeronáutica condiciona essa indenização à demonstração da efetiva ocorrência do prejuízo e de sua extensão pelo passageiro.",
+     "Nessa análise, a jurisprudência considera a duração do atraso, a assistência prestada, a informação oferecida e a perda de compromisso no destino."
+    ],
+    "cite": [
+     "TJDFT-6ece643c-7e0c-4a12-842f-dff1bf5185cb",
+     "TJSC-321753906241713934050412357812"
+    ],
+    "trechos": {
+     "TJDFT-6ece643c-7e0c-4a12-842f-dff1bf5185cb": "6. Supera os limites do mero aborrecimento e alcança o dano moral indenizável o cancelamento do voo, a permanência da consumidora durante todo o dia no aeroporto e a chegada ao destino com cerca de 12 horas de atraso.",
+     "TJSC-321753906241713934050412357812": "POUSO NO DESTINO COM MAIS DE NOVE HORAS DE ATRASO. PREJUÍZO A COMPROMISSO PROFISSIONAL DEMONSTRADO. ATRASO CONSTATADO TAMBÉM NO VOO DE VOLTA, COM NECESSIDADE DE ATUAÇÃO INDEPENDENTE DO CONSUMIDOR PARA REALOCAÇÃO EM VOO MAIS PRÓXIMO. DANOS MORAIS COMPROVADOS."
+    },
+    "caso": [
+     "No caso concreto, a parte autora {abalo}. Esses fatos estão demonstrados por {provas_abalo}.",
+     "Assim, comprovados o prejuízo e a sua extensão, impõe-se a compensação por dano moral, que se requer seja fixada em {valor_moral}."
+    ],
+    "rebate": [
+     "Embora haja decisões que afastam o dano moral por atraso ou cancelamento de voo, elas se fundamentam na falta de prova de consequência concreta ou na assistência recebida pelo passageiro. O presente pedido se apoia nos fatos e nos documentos indicados acima."
+    ],
+    "contra": "É o ponto mais disputado: a maioria das decisões lidas negou o dano moral quando só havia o atraso. Mudaram o resultado a perda de compromisso com prova, a noite no aeroporto, a falta de ajuda e a espera muito longa.",
+    "aceitou": [
+     "TJSC-321680173227863175073769735716",
+     "TJSC-321738883548408575135162042506",
+     "TJSC-321746707239148526007431068260",
+     "TJSC-321732792198563413338971370368",
+     "TJSC-321743540347629642503600457292",
+     "STJ-000808293",
+     "TJSC-321753906241713934050412357812",
+     "TJSC-321676047388706349857451022395",
+     "TJSC-321678206497968734952998194170",
+     "TJDFT-46d07bc1-b7e5-45fd-85a9-181ef636eff0",
+     "TJDFT-78949112-c41a-48f9-850b-643a9d04becf",
+     "TJDFT-d2c9b595-46dc-4631-acf3-00cdad927a77",
+     "TJDFT-4c0b1ac1-2641-4897-81a3-a7c64b165c5c",
+     "TJDFT-cb1205bb-4884-4942-bcc2-a0ddf11be58f",
+     "TJDFT-6ece643c-7e0c-4a12-842f-dff1bf5185cb",
+     "TJDFT-ddfa8f61-c609-4a57-8a67-d47fe6a24821"
+    ],
+    "recusou": [
+     "STJ-1520512",
+     "TJSC-321739204859234711558861349925",
+     "STJ-929165",
+     "STJ-000876430",
+     "TJSC-321739204859234711558861433501",
+     "STJ-957606",
+     "TJSC-321756508145637478983238011795",
+     "STJ-000822988",
+     "TJSC-321678191338399885093217082638",
+     "TJSC-321729000969771169258923169180",
+     "TJSC-321742490111037229843537909292",
+     "STJ-943353",
+     "STJ-943454",
+     "TJSC-321757075636145308822745333229",
+     "TJSC-321708711438276796701435494609",
+     "TJSC-321713217762639565483912202322",
+     "TJSC-321713217762639565483909767752",
+     "TJDFT-65b4880e-d16b-4ddf-a7b5-2ab90ec1cb14",
+     "TJDFT-863db59f-0068-4b46-a495-07d3dd7d82c5",
+     "TJDFT-117fee7f-889a-4d0e-898a-55fbab53ddad",
+     "TJDFT-6b76fb64-fcf7-44a0-ac61-6f9ca7935b2a",
+     "TJDFT-622a7924-1f60-435e-be3c-3bc8e7453bbe"
+    ]
+   },
+   {
+    "id": "mala",
+    "titulo": "A empresa responde pela mala que sumiu ou atrasou",
+    "topico": "Do extravio da bagagem",
+    "marcado": false,
+    "quando": "Use se a mala despachada sumiu, demorou a chegar ou voltou danificada.",
+    "fontes": [
+     "CC 734",
+     "CDC 14"
+    ],
+    "texto": [
+     "Nos termos do art. 734 do Código Civil, o transportador responde pelos danos causados às pessoas transportadas e a suas bagagens, salvo motivo de força maior. A falta de entrega da bagagem no desembarque caracteriza o defeito do serviço previsto no art. 14 do Código de Defesa do Consumidor.",
+     "O parágrafo único do art. 734 do Código Civil permite ao transportador exigir a declaração do valor da bagagem. Se não a exigiu, não pode opor ao passageiro a falta de nota fiscal de cada pertence."
+    ],
+    "cite": [
+     "TJDFT-46d07bc1-b7e5-45fd-85a9-181ef636eff0",
+     "TJSC-321680173227863175073769735716"
+    ],
+    "trechos": {
+     "TJDFT-46d07bc1-b7e5-45fd-85a9-181ef636eff0": "10. Nessa perspectiva, revela-se adequada a fixação com base na equidade e na análise do caso concreto, considerando o inventário apresentado pelo passageiro, sobretudo porque os bens descritos guardam compatibilidade com o período da viagem. [...] 13. O extravio definitivo de bagagem de passageiro, contendo pertences pessoais, configura circunstância grave apta a violar direitos extrapatrimoniais da personalidade, diante da perda irreversível dos objetos.",
+     "TJSC-321680173227863175073769735716": "TRANSPORTADORA QUE DEVE CONDUZIR COM SEGURANÇA E CAUTELA TANTO O PASSAGEIRO COMO SUAS BAGAGENS. ENTREGA QUE DEVE OCORRER NO DESEMBARQUE. ATO ILÍCITO CARACTERIZADO. DANOS MORAIS. BAGAGEM QUE FOI ENTREGUE SOMENTE APÓS OS AUTORES RETORNAREM AO BRASIL. REQUERENTES QUE FICARAM 22 DIAS SEM PODER USUFRUIR DE SEUS PERTENCES. FRUSTRAÇÕES E ANGÚSTIAS QUE TRANSCENDEM O MERO DISSABOR."
+    },
+    "caso": [
+     "No caso concreto, {mala}. O prejuízo compreende {objetos}, no total de {valor_mala}, relação compatível com a viagem realizada. Logo, impõe-se a reparação."
+    ],
+    "rebate": [
+     "Embora haja decisões que negam a indenização, elas tratam de bagagem devolvida em poucos dias, sem perda, ou de pertences sem prova mínima, circunstâncias diversas das descritas acima."
+    ],
+    "contra": "Mala devolvida em poucos dias não gerou dano moral nas decisões lidas, e objeto sem nenhuma prova ficou de fora. Faça o registro no aeroporto e uma lista do que estava na mala.",
+    "aceitou": [
+     "TJSC-321680173227863175073769735716",
+     "TJSC-321678206497968734952998194170",
+     "TJDFT-46d07bc1-b7e5-45fd-85a9-181ef636eff0"
+    ],
+    "recusou": [
+     "TJSC-321756508145637478983238011795",
+     "TJSC-321729000969771169258923169180",
+     "TJSC-321713217762639565483909767752"
+    ]
+   },
+   {
+    "id": "internacional",
+    "titulo": "Em voo internacional, o dano moral segue o Código do Consumidor",
+    "topico": "Do dano moral no transporte aéreo internacional",
+    "marcado": false,
+    "quando": "Use só em voo internacional, se houver pedido de dano moral.",
+    "fontes": [
+     "STF RG1240",
+     "CDC 6 VI"
+    ],
+    "texto": [
+     "Os tratados que limitam a responsabilidade do transportador aéreo internacional alcançam apenas o dano material. A reparação do dano moral permanece regida pelo art. 6º, VI, do Código de Defesa do Consumidor, que assegura a sua efetividade e não prevê limite de valor.",
+     "O Supremo Tribunal Federal fixou esse entendimento no Tema 1.240 da repercussão geral:"
+    ],
+    "transcreva": [
+     "STF RG1240"
+    ],
+    "cite": [
+     "STJ-923026",
+     "STJ-1522975"
+    ],
+    "trechos": {
+     "STJ-923026": "1. A Convenção de Montreal limita a indenização por danos materiais em transporte aéreo internacional, mas não se aplica aos danos morais. 2. A indenização por danos morais deve observar o Código de Defesa do Consumidor.",
+     "STJ-1522975": "6. Incide a Súmula n. 83 do STJ porque o acórdão recorrido está em conformidade com a jurisprudência desta Corte quanto à aplicação do Código de Defesa do Consumidor aos danos morais em transporte aéreo internacional, relativamente ao ponto jurídico da prevalência das convenções internacionais apenas sobre danos materiais."
+    },
+    "caso": [
+     "No caso concreto, o contrato teve por objeto voo internacional, no trecho {trecho}. Logo, o pedido de compensação por dano moral não se sujeita aos limites da Convenção de Montreal e deve observar a extensão do dano."
+    ],
+    "aceitou": [
+     "STJ-000831631",
+     "STJ-923026",
+     "STJ-000808293",
+     "TJSC-321676047388706349857451022395",
+     "STJ-1522975",
+     "TJDFT-cb1205bb-4884-4942-bcc2-a0ddf11be58f"
+    ],
+    "recusou": []
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "falha",
+    "texto": "a inversão do ônus da prova e a determinação para que a parte ré apresente o registro do voo contratado para {data}, com os horários, o motivo da alteração e a assistência prestada"
+   },
+   {
+    "se": "material",
+    "texto": "a condenação da parte ré ao pagamento de {valor_gastos}, a título de dano material, com correção monetária e juros legais"
+   },
+   {
+    "se": "mala",
+    "texto": "a condenação da parte ré ao pagamento de {valor_mala}, relativos à bagagem, com correção monetária e juros legais"
+   },
+   {
+    "se": "moral",
+    "texto": "a condenação da parte ré ao pagamento de {valor_moral}, a título de compensação por dano moral, com correção monetária e juros legais"
+   }
+  ],
+  "provas": [
+   "Bilhete, reserva e cartões de embarque",
+   "Avisos de atraso ou cancelamento por mensagem, e-mail ou foto do painel",
+   "Declaração do motivo do atraso, pedida no balcão da empresa",
+   "Recibos de hotel, comida, transporte e nova passagem",
+   "Prova do compromisso perdido (convite, reserva, convocação ou contrato)",
+   "Registro de irregularidade de bagagem e etiqueta da mala",
+   "Lista dos objetos da mala, com fotos ou notas que tiver",
+   "Protocolo da reclamação e a resposta da empresa"
+  ]
+ },
+ "reu": {
+  "quem": "Companhia aérea ou agência de viagem",
+  "outro": "Passageiro",
+  "acao": "CONTESTAÇÃO",
+  "campos": [
+   {
+    "id": "pedido",
+    "nome": "O que a outra parte pede",
+    "tipo": "longo",
+    "ex": "o reembolso de despesas e R$ 10.000,00 de dano moral"
+   },
+   {
+    "id": "versao",
+    "nome": "O que aconteceu, na versão da empresa",
+    "tipo": "longo",
+    "ex": "o voo partiu com três horas de atraso, em razão de neblina no aeroporto de origem"
+   },
+   {
+    "id": "agencia",
+    "nome": "O que a empresa fez na venda",
+    "tipo": "longo",
+    "ex": "vendeu as passagens pela internet e enviou os bilhetes no mesmo dia"
+   },
+   {
+    "id": "companhia",
+    "nome": "Companhia que fazia o voo",
+    "tipo": "texto",
+    "ex": "Companhia Aérea Exemplo S.A."
+   },
+   {
+    "id": "sem_dano",
+    "nome": "O que falta para provar o dano moral",
+    "tipo": "longo",
+    "ex": "a parte autora chegou ao destino no mesmo dia e não comprovou a perda de nenhum compromisso"
+   },
+   {
+    "id": "assistencia",
+    "nome": "Que ajuda foi dada ao passageiro",
+    "tipo": "longo",
+    "ex": "forneceu alimentação e lugar no primeiro voo disponível"
+   },
+   {
+    "id": "clima",
+    "nome": "O que o mau tempo impediu",
+    "tipo": "longo",
+    "ex": "o aeroporto de origem permaneceu fechado para decolagens das 8h às 11h"
+   },
+   {
+    "id": "prova_clima",
+    "nome": "Documentos que provam o mau tempo",
+    "tipo": "longo",
+    "ex": "boletim meteorológico do aeroporto e registro da restrição imposta pelo controle do espaço aéreo"
+   },
+   {
+    "id": "falhas",
+    "nome": "O que falta na prova dos gastos",
+    "tipo": "longo",
+    "ex": "não foram juntados recibos das refeições nem da segunda hospedagem"
+   },
+   {
+    "id": "mala",
+    "nome": "Quando e como a mala foi devolvida",
+    "tipo": "longo",
+    "ex": "a mala foi entregue no endereço indicado no dia seguinte, sem avaria"
+   },
+   {
+    "id": "rota",
+    "nome": "Trecho internacional",
+    "tipo": "texto",
+    "ex": "São Paulo/SP e Lisboa"
+   }
+  ],
+  "fatos": [
+   "A parte autora pede {pedido}, sob a alegação de falha no transporte aéreo contratado.",
+   "Os fatos, contudo, não autorizam a condenação pretendida. Segundo os registros da parte ré, {versao}."
+  ],
+  "argumentos": [
+   {
+    "id": "agencia",
+    "titulo": "Quem só vendeu a passagem não responde pelo voo",
+    "topico": "Da ilegitimidade passiva",
+    "marcado": false,
+    "quando": "Use se a empresa é agência ou site que apenas vendeu a passagem. Não serve para a companhia aérea.",
+    "fontes": [
+     "CDC 14 §3 II"
+    ],
+    "texto": [
+     "Nos termos do art. 14, § 3º, II, do Código de Defesa do Consumidor, o fornecedor não responde quando o dano decorre de culpa exclusiva de terceiro. A obrigação de transportar é assumida pela companhia aérea, e a intermediação da venda se encerra com a emissão regular dos bilhetes."
+    ],
+    "cite": [
+     "STJ-939965",
+     "STJ-931246"
+    ],
+    "trechos": {
+     "STJ-939965": "1. A empresa de turismo vendedora de passagem aérea não responde solidariamente com a companhia aérea pelos danos morais e materiais experimentados pelo passageiro em razão do cancelamento do voo.",
+     "STJ-931246": "5. A jurisprudência consolidada do Superior Tribunal de Justiça afasta a responsabilidade solidária das agências de turismo quando sua atuação se limita à intermediação da venda de passagens aéreas, sem participação direta na execução do contrato de transporte. [...] 7. Ausente qualquer defeito próprio na prestação do serviço da agência, impõe-se reconhecer a sua ilegitimidade passiva para responder por danos materiais e morais oriundos do cancelamento de voo."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {agencia}. A execução do transporte coube exclusivamente à transportadora {companhia}. Logo, ausente defeito no serviço de venda, a parte ré não tem legitimidade para responder pelos danos alegados."
+    ],
+    "rebate": [
+     "Embora haja condenação de agência que vendeu pacote turístico completo e participou da tentativa de reacomodação do passageiro, a parte ré não exerceu essas atividades."
+    ],
+    "contra": "Agência que vendeu pacote com hotel e traslado, ou que cuidou da troca do voo, foi condenada junto com a companhia. O TJSC também condenou uma agência em caso de venda de passagens a mais.",
+    "aceitou": [
+     "STJ-939965",
+     "STJ-931246"
+    ],
+    "recusou": [
+     "TJSC-321738883548408575135162042506",
+     "TJDFT-ddfa8f61-c609-4a57-8a67-d47fe6a24821"
+    ]
+   },
+   {
+    "id": "moral",
+    "titulo": "Atraso ou cancelamento não gera dano moral automático",
+    "topico": "Da inexistência de dano moral",
+    "marcado": true,
+    "quando": "Use se há pedido de dano moral sem prova de consequência concreta.",
+    "fontes": [
+     "CBA 251-A",
+     "CPC 373 I"
+    ],
+    "texto": [
+     "O art. 251-A do Código Brasileiro de Aeronáutica condiciona a indenização por dano extrapatrimonial à demonstração da efetiva ocorrência do prejuízo e de sua extensão. Essa prova compete ao passageiro, conforme a regra do art. 373, I, do Código de Processo Civil.",
+     "O atraso ou o cancelamento do voo, isoladamente, não gera presunção de dano moral."
+    ],
+    "cite": [
+     "STJ-1520512",
+     "STJ-943353",
+     "TJSC-321757075636145308822745333229"
+    ],
+    "trechos": {
+     "STJ-1520512": "5. O entendimento do acórdão recorrido está alinhado à orientação dominante do STJ de que o dano moral em atraso/cancelamento de voo não é presumido, sendo necessária comprovação concreta da lesão extrapatrimonial",
+     "STJ-943353": "3. O dano moral em casos de atraso de voo não é presumido (in re ipsa), devendo o passageiro comprovar efetiva ofensa aos seus direitos da personalidade, tais como constrangimento, exposição vexatória, perda de compromissos relevantes ou sofrimento psíquico intenso.",
+     "TJSC-321757075636145308822745333229": "1. O dano moral decorrente de atraso em voo não é presumido (in re ipsa), condicionando-se a sua configuração à demonstração de circunstância excepcional que viole direitos da personalidade, como a perda de compromisso profissional ou pessoal de natureza inadiável e relevante, cujo ônus probatório recai sobre o passageiro."
+    },
+    "caso": [
+     "No caso concreto, {sem_dano}. Ausente a prova de lesão concreta a direito da personalidade, o pedido de compensação por dano moral não comporta acolhimento."
+    ],
+    "rebate": [
+     "Embora haja decisões que reconhecem o dano moral, elas se apoiam em circunstâncias comprovadas, como a longa espera sem assistência ou a perda de compromisso, ausentes no presente caso."
+    ],
+    "contra": "Houve condenação quando o passageiro ficou sem ajuda, esperou muitas horas ou a noite toda, perdeu compromisso com prova ou foi vítima de venda de passagens a mais.",
+    "aceitou": [
+     "STJ-1520512",
+     "TJSC-321739204859234711558861349925",
+     "STJ-929165",
+     "STJ-000876430",
+     "TJSC-321739204859234711558861433501",
+     "STJ-957606",
+     "STJ-000822988",
+     "TJSC-321678191338399885093217082638",
+     "TJSC-321742490111037229843537909292",
+     "STJ-943353",
+     "STJ-943454",
+     "TJSC-321757075636145308822745333229",
+     "TJSC-321708711438276796701435494609",
+     "TJSC-321713217762639565483912202322",
+     "TJDFT-65b4880e-d16b-4ddf-a7b5-2ab90ec1cb14",
+     "TJDFT-863db59f-0068-4b46-a495-07d3dd7d82c5",
+     "TJDFT-117fee7f-889a-4d0e-898a-55fbab53ddad",
+     "TJDFT-6b76fb64-fcf7-44a0-ac61-6f9ca7935b2a",
+     "TJDFT-622a7924-1f60-435e-be3c-3bc8e7453bbe"
+    ],
+    "recusou": [
+     "TJSC-321738883548408575135162042506",
+     "TJSC-321746707239148526007431068260",
+     "TJSC-321732792198563413338971370368",
+     "TJSC-321743540347629642503600457292",
+     "STJ-000808293",
+     "TJSC-321753906241713934050412357812",
+     "TJSC-321676047388706349857451022395",
+     "TJDFT-78949112-c41a-48f9-850b-643a9d04becf",
+     "TJDFT-d2c9b595-46dc-4631-acf3-00cdad927a77",
+     "TJDFT-4c0b1ac1-2641-4897-81a3-a7c64b165c5c",
+     "TJDFT-cb1205bb-4884-4942-bcc2-a0ddf11be58f",
+     "TJDFT-6ece643c-7e0c-4a12-842f-dff1bf5185cb",
+     "TJDFT-ddfa8f61-c609-4a57-8a67-d47fe6a24821"
+    ]
+   },
+   {
+    "id": "assistencia",
+    "titulo": "A empresa deu assistência e resolveu a viagem",
+    "topico": "Da assistência prestada ao passageiro",
+    "marcado": true,
+    "quando": "Use se a empresa deu comida, hotel, transporte ou lugar em outro voo e tem prova disso.",
+    "fontes": [
+     "CBA 256 §4",
+     "CBA 251-A"
+    ],
+    "texto": [
+     "O art. 256, § 4º, do Código Brasileiro de Aeronáutica impõe ao transportador, em caso de atraso ou interrupção do voo, a assistência material e a oferta das alternativas de reembolso, reacomodação ou execução do serviço por outra modalidade de transporte.",
+     "O cumprimento desse dever reduz as consequências do atraso e deve ser considerado na verificação do prejuízo exigida pelo art. 251-A do mesmo Código."
+    ],
+    "cite": [
+     "TJDFT-863db59f-0068-4b46-a495-07d3dd7d82c5",
+     "TJSC-321739204859234711558861433501"
+    ],
+    "trechos": {
+     "TJDFT-863db59f-0068-4b46-a495-07d3dd7d82c5": "16. No caso, a parte ré comprovou o fornecimento de assistência por meio da concessão de vouchers de alimentação e de hospedagem [...] 17. Ademais, não houve demonstração de que o autor perdeu compromisso inadiável no destino ou de que o atraso trouxe repercussões à sua saúde.",
+     "TJSC-321739204859234711558861433501": "PREJUÍZO EXTRAPATRIMONIAL, CONTUDO, NÃO VISLUMBRADO NO CASO CONCRETO. APESAR DO ATRASO NO ITINERÁRIO PLANEJADO, A COMPANHIA AÉREA PRESTOU AUXÍLIO AO PASSAGEIRO. MERA FRUSTRAÇÃO DECORRENTE DA FALHA NA PRESTAÇÃO DO SERVIÇO CONTRATADO. CONDENAÇÃO INDEVIDA."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {assistencia}, conforme os registros anexos. Prestada a assistência e concluída a viagem, não se verifica consequência que ultrapasse o próprio atraso."
+    ],
+    "rebate": [
+     "Embora haja condenações de transportadoras, elas se referem, em sua maioria, a casos em que a assistência não foi prestada ou não foi comprovada."
+    ],
+    "contra": "A assistência precisa de prova: voucher, recibo, registro do hotel. Quem não provou perdeu. Mesmo com outro voo, a espera muito longa ou a venda de passagens a mais já gerou condenação.",
+    "aceitou": [
+     "STJ-1520512",
+     "TJSC-321739204859234711558861433501",
+     "TJSC-321678191338399885093217082638",
+     "STJ-943353",
+     "TJSC-321757075636145308822745333229",
+     "TJSC-321708711438276796701435494609",
+     "TJDFT-863db59f-0068-4b46-a495-07d3dd7d82c5",
+     "TJDFT-6b76fb64-fcf7-44a0-ac61-6f9ca7935b2a"
+    ],
+    "recusou": [
+     "TJSC-321746707239148526007431068260",
+     "TJSC-321732792198563413338971370368",
+     "TJSC-321743540347629642503600457292",
+     "STJ-000808293",
+     "TJSC-321676047388706349857451022395",
+     "TJDFT-78949112-c41a-48f9-850b-643a9d04becf",
+     "TJDFT-4c0b1ac1-2641-4897-81a3-a7c64b165c5c",
+     "TJDFT-cb1205bb-4884-4942-bcc2-a0ddf11be58f",
+     "TJDFT-6ece643c-7e0c-4a12-842f-dff1bf5185cb"
+    ]
+   },
+   {
+    "id": "clima",
+    "titulo": "Mau tempo provado é força maior",
+    "topico": "Da força maior",
+    "marcado": false,
+    "quando": "Use só se há documento do aeroporto ou do controle do espaço aéreo sobre o horário do voo.",
+    "fontes": [
+     "CC 734",
+     "CC 737",
+     "CBA 256 §3 I"
+    ],
+    "texto": [
+     "Os arts. 734 e 737 do Código Civil afastam a responsabilidade do transportador em caso de força maior. O art. 256, § 3º, I, do Código Brasileiro de Aeronáutica inclui nessa hipótese as restrições ao pouso ou à decolagem decorrentes de condições meteorológicas adversas impostas por órgão do sistema de controle do espaço aéreo."
+    ],
+    "cite": [
+     "TJSC-321708711438276796701435494609",
+     "TJSC-321742490111037229843537909292"
+    ],
+    "trechos": {
+     "TJSC-321708711438276796701435494609": "COMPROVAÇÃO DE MÁS CONDIÇÕES CLIMÁTICAS QUE IMPOSIBILITARAM A DECOLAGEM DA AERONAVE. CASO FORTUITO EXTERNO OU FORÇA MAIOR CONFIGURADO. EXCLUDENTE DA RESPONSABILIDADE. ARTIGO 734 DO CC.",
+     "TJSC-321742490111037229843537909292": "O atraso de voo, ocasionado por condições climáticas adversas, caracteriza situação de força maior que, por configurar risco incontrolável, não configura falha no serviço prestado, afastando, portanto, a possibilidade de reparação por danos morais."
+    },
+    "caso": [
+     "No caso concreto, {clima}. A restrição está demonstrada por {prova_clima}. Trata-se de evento superveniente, imprevisível e inevitável, que rompe o nexo causal e afasta o dever de indenizar."
+    ],
+    "rebate": [
+     "Embora haja decisões que rejeitam a alegação de mau tempo, elas tratam de casos em que a transportadora não comprovou a restrição no aeroporto e no horário do voo."
+    ],
+    "contra": "Tela do próprio sistema não bastou. Junte o boletim do aeroporto certo, no horário do voo, e a restrição do controle aéreo. A assistência ao passageiro continua obrigatória.",
+    "aceitou": [
+     "TJSC-321742490111037229843537909292",
+     "TJSC-321708711438276796701435494609",
+     "TJDFT-65b4880e-d16b-4ddf-a7b5-2ab90ec1cb14"
+    ],
+    "recusou": [
+     "TJSC-321746707239148526007431068260",
+     "TJSC-321732792198563413338971370368",
+     "TJSC-321743540347629642503600457292",
+     "TJSC-321713217762639565483912202322",
+     "TJDFT-d2c9b595-46dc-4631-acf3-00cdad927a77"
+    ]
+   },
+   {
+    "id": "prova",
+    "titulo": "Prejuízo sem prova não se paga",
+    "topico": "Da ausência de prova do dano material",
+    "marcado": false,
+    "quando": "Use se faltam recibos, notas ou prova do que estava na mala.",
+    "fontes": [
+     "CPC 373 I",
+     "CC 944"
+    ],
+    "texto": [
+     "Nos termos do art. 373, I, do Código de Processo Civil, incumbe à parte autora a prova do fato constitutivo do seu direito. O art. 944 do Código Civil estabelece que a indenização se mede pela extensão do dano, o que exige a comprovação de cada despesa ou bem perdido."
+    ],
+    "cite": [
+     "TJSC-321713217762639565483909767752",
+     "TJSC-321755035530984507899070784320"
+    ],
+    "trechos": {
+     "TJSC-321713217762639565483909767752": "ACERVO PROBATÓRIO INSUFICIENTE A DEMONSTRAR QUE OS PERTENCES RECLAMADOS ESTAVAM NA BAGAGEM. ADEMAIS, DEMANDANTE QUE SEQUER COMPROVOU TER ADQUIRIDO O CINTO E TENIS DE MARCAS ANTES DA VIAGEM, BEM COMO, SE TRATAR DE UM PRODUTO ORIGINAL, FATO INDISPENSÁVEL A INDENIZAÇÃO PRETENDIDA.",
+     "TJSC-321755035530984507899070784320": "A compensação financeira prevista em normativas da ANAC não foi acolhida por ausência de comprovação da promessa ou oferta do valor pela companhia aérea, nos termos do art. 373, I, do CPC."
+    },
+    "caso": [
+     "No caso concreto, {falhas}. Assim, os valores sem comprovação devem ser excluídos de eventual condenação."
+    ],
+    "contra": "Quando a mala sumiu de vez, o TJDFT aceitou a lista de objetos compatível com a viagem, mesmo sem todas as notas fiscais.",
+    "aceitou": [
+     "TJSC-321755035530984507899070784320",
+     "TJSC-321746564925136750460622747042",
+     "TJSC-321713217762639565483909767752"
+    ],
+    "recusou": [
+     "TJDFT-46d07bc1-b7e5-45fd-85a9-181ef636eff0"
+    ]
+   },
+   {
+    "id": "mala",
+    "titulo": "Mala devolvida logo não gera dano moral",
+    "topico": "Da restituição da bagagem",
+    "marcado": false,
+    "quando": "Use se a mala atrasou poucos dias e foi entregue sem perda nem dano.",
+    "fontes": [
+     "CBA 251-A",
+     "CPC 373 I"
+    ],
+    "texto": [
+     "O extravio temporário de bagagem não gera presunção de dano moral. O art. 251-A do Código Brasileiro de Aeronáutica exige a demonstração do prejuízo e de sua extensão, ônus que compete ao passageiro, nos termos do art. 373, I, do Código de Processo Civil."
+    ],
+    "cite": [
+     "TJSC-321756508145637478983238011795",
+     "TJSC-321729000969771169258923169180"
+    ],
+    "trechos": {
+     "TJSC-321756508145637478983238011795": "DANO MORAL NÃO PRESUMÍVEL. EXTRAVIO DA BAGAGEM TEMPORÁRIO QUE SE DEU NO VOO DE RETORNO PARA SUA RESIDÊNCIA. AUSÊNCIA DE PROVA DOS DANOS. RESTITUIÇÃO DA BAGAGEM SEM PERDAS OU AVARIAS.",
+     "TJSC-321729000969771169258923169180": "DEVOLUÇÃO DOS PERTENCES NO DIA SEGUINTE. AUSÊNCIA DE DANOS MORAIS. SITUAÇÃO INCÔMODA, SEM DÚVIDA, MAS INAPTA A CAUSAR MAIS DO QUE DESCONFORTO COTIDIANO. DANO NÃO CARACTERIZADO."
+    },
+    "caso": [
+     "No caso concreto, {mala}. Restituída a bagagem e ausente prova de prejuízo, não se configura dano moral."
+    ],
+    "contra": "Mala que só chegou depois de 22 dias, ou que atrasou antes de um casamento, gerou condenação.",
+    "aceitou": [
+     "TJSC-321756508145637478983238011795",
+     "TJSC-321729000969771169258923169180",
+     "TJSC-321713217762639565483909767752"
+    ],
+    "recusou": [
+     "TJSC-321680173227863175073769735716",
+     "TJSC-321678206497968734952998194170"
+    ]
+   },
+   {
+    "id": "internacional",
+    "titulo": "Em voo internacional, o prejuízo material tem limite",
+    "topico": "Do limite da indenização material no transporte internacional",
+    "marcado": false,
+    "quando": "Use em voo internacional, se há pedido de prejuízo material. Não limita o dano moral.",
+    "fontes": [
+     "STF RG210"
+    ],
+    "texto": [
+     "No transporte aéreo internacional, a indenização por dano material observa os limites previstos em tratado. O Supremo Tribunal Federal consolidou esse entendimento no Tema 210 da repercussão geral:"
+    ],
+    "transcreva": [
+     "STF RG210"
+    ],
+    "cite": [
+     "TJDFT-f14befca-30e2-4345-beb9-f4f7a3e57c15",
+     "STJ-923026"
+    ],
+    "trechos": {
+     "TJDFT-f14befca-30e2-4345-beb9-f4f7a3e57c15": "por se tratar de transporte aéreo internacional, as normas e os tratados internacionais limitadores da responsabilidade das transportadoras aéreas de passageiros, especialmente as Convenções de Varsóvia e Montreal, têm prevalência em relação ao Código de Defesa do Consumidor.",
+     "STJ-923026": "4. A aplicação das Convenções Internacionais previstas no Tema n. 210 refere-se, apenas, aos danos materiais e não aos danos morais que continuam sendo disciplinados pelas normas do Código de Defesa do Consumidor."
+    },
+    "caso": [
+     "No caso concreto, o voo ligava {rota}, trajeto sujeito à Convenção de Montreal. Logo, eventual condenação por dano material deve respeitar o limite nela previsto."
+    ],
+    "contra": "O limite não vale se o passageiro fez declaração especial do valor da mala, e não alcança o dano moral.",
+    "aceitou": [
+     "STJ-000831631",
+     "TJSC-321680173227863175073769735716",
+     "STJ-923026",
+     "TJSC-321676047388706349857451022395",
+     "STJ-1522975",
+     "TJDFT-f14befca-30e2-4345-beb9-f4f7a3e57c15"
+    ],
+    "recusou": []
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "clima",
+    "antes": true,
+    "texto": "a suspensão do processo até o julgamento do Tema 1.417 da repercussão geral pelo Supremo Tribunal Federal, por se tratar de alteração de voo decorrente de força maior"
+   },
+   {
+    "se": "agencia",
+    "texto": "o reconhecimento da ilegitimidade passiva da parte ré, com a extinção do processo sem resolução do mérito"
+   },
+   {
+    "texto": "a improcedência dos pedidos"
+   },
+   {
+    "se": "moral",
+    "texto": "a rejeição do pedido de compensação por dano moral"
+   },
+   {
+    "se": "prova",
+    "texto": "subsidiariamente, em caso de condenação, a limitação do dano material às despesas comprovadas"
+   },
+   {
+    "se": "internacional",
+    "texto": "subsidiariamente, em caso de condenação por dano material, a aplicação do limite previsto na Convenção de Montreal"
+   }
+  ],
+  "provas": [
+   "Contrato social e procuração ou carta de preposição",
+   "Registro do voo com horários de partida e chegada",
+   "Boletim meteorológico do aeroporto e restrição do controle do espaço aéreo",
+   "Comprovantes de comida, hotel, transporte e reacomodação",
+   "Avisos enviados ao passageiro, com data e hora",
+   "Registro da entrega da bagagem",
+   "Contrato de venda, se a empresa só intermediou a passagem"
+  ]
+ }
+}

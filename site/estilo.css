@@ -1,13 +1,14 @@
-/* Ementário: tipografia de leitura e pastas por área. Os resultados mantêm
-   a paleta dos desfechos do recurso, com rótulos e valores além das cores. */
+/* Ementário: tipografia de leitura e pastas de arquivo. A cor aqui sempre diz alguma coisa:
+   verde, ocre e vermelho são o resultado do recurso, e o amarelo é o que falta preencher.
+   As pastas têm uma cor só (--capa); cada área se conhece pelo nome e pelo desenho. */
 @font-face { font-family: Newsreader; src: url(fontes/newsreader-medio.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: Newsreader; src: url(fontes/newsreader-italico.woff2) format("woff2"); font-style: italic; font-weight: 400; font-display: swap; }
 @font-face { font-family: Besley; src: url(fontes/besley.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: Franklin; src: url(fontes/franklin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
   color-scheme: light;
-  --tinta: #162f29; --suave: #4b6059; --caneta: #195c46; --linha: #d5dbd1; --papel: #fcfbf7; --mesa: #edf1ea; --marca: #f6e6a3; --caneta-forte: #103c31; --erro: #fde8e0; --atencao: #fff3bf; --fundo-janela: rgb(14 43 47 / .55); --risco: rgb(28 63 166 / .35); --exemplo: #64736d;
-  --capa: #e2ece3; --dobra: rgb(14 43 47 / .18);
+  --tinta: #162f29; --suave: #4b6059; --caneta: #195c46; --linha: #d5dbd1; --papel: #fcfbf7; --mesa: #edf1ea; --marca: #f6e6a3; --sobre-marca: #0e2b2f; --caneta-forte: #103c31; --erro: #fde8e0; --atencao: #fff3bf; --fundo-janela: rgb(14 43 47 / .55); --risco: rgb(28 63 166 / .35); --exemplo: #64736d;
+  --capa: #dce8de; --dobra: rgb(14 43 47 / .18);
   --r-aceitou: #23745b; --r-parte: #d8ae50; --r-negou: #a54243; --r-nc: #546d9a; --r-outro: #a2abb4; --r-ni: #d4d9de;
   --r-texto-forte: #fff; --r-texto-suave: #172622;
   --editorial: Newsreader, Georgia, serif; --largura-inicio: 77rem; --botao: #175540; --campo: #fff; --sombra: rgb(24 51 40 / .09);
@@ -17,46 +18,16 @@
   --raio-controle: .3rem; --raio-painel: .4rem; --altura-controle: 2.75rem;
   --texto-ui: 1rem; --peso-controle: 600; --foco: 3px solid var(--caneta);
 }
-[data-area="Criminal"] { --capa: #f4e3cc; }
-[data-area="Família e sucessões"] { --capa: #e2daef; }
-[data-area="Consumidor"] { --capa: #eedde1; }
-[data-area="Previdenciário"] { --capa: #f6d6c0; }
-[data-area="Trabalhista"] { --capa: #dae6f1; }
-[data-area="Administrativo"] { --capa: #e2e6c4; }
-[data-area="Civil"] { --capa: #dae8dc; }
-[data-area="Processo civil"] { --capa: #e3dfd6; }
-[data-area="Empresarial"] { --capa: #d6dde3; }
-[data-area="Tributário"] { --capa: #f1e6b0; }
-[data-area="Execução penal"] { --capa: #eed2e3; }
-[data-area="Bancário"] { --capa: #d5dbf3; }
-[data-area="Saúde"] { --capa: #cbe6e6; }
-[data-area="Imobiliário"] { --capa: #ecd3bb; }
-[data-area="Ambiental"] { --capa: #c5dfc4; }
 /* modo escuro: as mesmas pastas com a luz apagada. Só na tela; no papel sai sempre claro */
 @media screen {
   :root[data-cor=escuro] {
     color-scheme: dark;
     --campo: #152626; --botao: #a3d9bf; --sombra: rgb(0 0 0 / .2);
     --tinta: #e4eeec; --suave: #a8babb; --caneta: #a3d9bf; --caneta-forte: #cceedd; --linha: #34494c; --papel: #0f1b1d; --mesa: #1a2a2c;
-    --capa: #294f46; --dobra: rgb(228 238 236 / .2); --erro: #4d2a20; --atencao: #453b12; --fundo-janela: rgb(0 0 0 / .65); --risco: rgb(169 190 255 / .45); --exemplo: #8fa3a5;
+    --capa: #23433b; --dobra: rgb(228 238 236 / .2); --erro: #4d2a20; --atencao: #453b12; --fundo-janela: rgb(0 0 0 / .65); --risco: rgb(169 190 255 / .45); --exemplo: #8fa3a5;
     --r-aceitou: #78c4a3; --r-parte: #e1b45c; --r-negou: #e59897; --r-nc: #91b0d4; --r-outro: #a6adb1; --r-ni: #d7dce0;
     --r-texto-forte: #172622;
   }
-  [data-cor=escuro] [data-area="Criminal"] { --capa: #50391f; }
-  [data-cor=escuro] [data-area="Família e sucessões"] { --capa: #4a405d; }
-  [data-cor=escuro] [data-area="Consumidor"] { --capa: #4a2f3a; }
-  [data-cor=escuro] [data-area="Previdenciário"] { --capa: #64381f; }
-  [data-cor=escuro] [data-area="Trabalhista"] { --capa: #213c50; }
-  [data-cor=escuro] [data-area="Administrativo"] { --capa: #444b13; }
-  [data-cor=escuro] [data-area="Civil"] { --capa: #1d4334; }
-  [data-cor=escuro] [data-area="Processo civil"] { --capa: #45443b; }
-  [data-cor=escuro] [data-area="Empresarial"] { --capa: #3b4856; }
-  [data-cor=escuro] [data-area="Tributário"] { --capa: #4d4512; }
-  [data-cor=escuro] [data-area="Execução penal"] { --capa: #5f3751; }
-  [data-cor=escuro] [data-area="Bancário"] { --capa: #3c4468; }
-  [data-cor=escuro] [data-area="Saúde"] { --capa: #125053; }
-  [data-cor=escuro] [data-area="Imobiliário"] { --capa: #613d17; }
-  [data-cor=escuro] [data-area="Ambiental"] { --capa: #2b5426; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -571,15 +542,12 @@ footer.pe a { display: inline-block; padding: .3rem 0; margin-right: 1.25rem; }
 .linha-areas a { font-size: 1.0625rem; font-weight: 550; text-underline-offset: .33em; }
 .pastas-area { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.35rem; margin-top: 1.9rem; }
 .pasta-area {
-  --pasta: var(--capa); --traco: #245940;
   position: relative; display: flex; flex-direction: column; align-items: flex-start;
-  text-decoration: none; color: var(--traco); background: var(--pasta); padding: 1.45rem 1.55rem 1.1rem;
+  text-decoration: none; color: var(--tinta); background: var(--capa); padding: 1.45rem 1.55rem 1.1rem;
   border-radius: 0 .55rem .55rem .55rem; margin-top: .75rem;
 }
-.pasta-area[data-area="Criminal"]:any-link { --traco: #724921; }
-.pasta-area[data-area="Trabalhista"]:any-link { --traco: #2b4d6c; }
-.pasta-area[data-area="Consumidor"]:any-link { --traco: #6a394a; }
-[data-cor=escuro] .pasta-area:any-link { color: var(--tinta); }
+.icone { flex: none; width: 1.75rem; height: 1.75rem; color: var(--caneta); }
+.pasta-area .icone { width: 2.125rem; height: 2.125rem; }
 .pasta-area::before {
   content: ""; position: absolute; left: 0; top: -.7rem; width: 38%; height: .8rem;
   background: inherit; border-radius: .4rem 0 0 0; clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%);
@@ -649,7 +617,7 @@ footer.pe p { max-width: none; }
   .pesquisa:not(.com-busca) .abertura::before { inset: .35rem -17% auto 49%; height: 9.2rem; mask-image: linear-gradient(90deg, transparent 23%, black 65%); }
   .abertura h1 { font-size: clamp(2rem, 10.2vw, 3.25rem); }
   .pasta-area { padding: 1rem; }
-  .pasta-area svg { width: 1.75rem; height: 1.75rem; }
+  .pasta-area .icone { width: 1.9rem; height: 1.9rem; }
   .pasta-area b { font-size: clamp(1.25rem, 5.7vw, 1.55rem); }
 }
 @media (max-width: 24rem) {
@@ -674,6 +642,7 @@ footer.pe p { max-width: none; }
 [data-area] > .topo .pasta-aberta::before { content: ""; position: absolute; left: 0; top: -.7rem; width: min(38%, 15rem); height: .8rem; background: inherit; border-radius: .4rem 0 0 0; clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%); }
 [data-area] > .topo .pasta-aberta h1 { font-size: clamp(2.1rem, 4.4vw, 3.2rem); margin: 0; }
 .pasta-aberta p { margin: .35rem 0 0; }
+[data-area] > .topo .pasta-aberta { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; align-items: center; } .pasta-aberta > span:not([hidden]) { grid-row: span 2; display: flex; } .pasta-aberta > span .icone { width: 2.5rem; height: 2.5rem; }
 .divisoria { border-top: 1px solid var(--linha); } .divisoria:first-of-type { border-top: 0; } .divisoria:last-of-type { border-bottom: 1px solid var(--linha); }
 .divisoria > summary { display: flex; align-items: center; gap: .6rem; min-height: 3.75rem; padding: .7rem .35rem .7rem 0; }
 .divisoria > summary h2 { flex: 1; margin: 0; font-size: 1.375rem; line-height: 1.25; } .divisoria > summary small { font-size: 1rem; color: var(--suave); font-variant-numeric: tabular-nums; }
@@ -688,15 +657,13 @@ footer.pe p { max-width: none; }
 .estado-temas { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; }
 .estado-temas #quantos { color: var(--suave); font-weight: 450; }
 .indice-areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; margin: 1rem 0 2.5rem; }
-.indice-areas a::before { content: ""; flex: none; width: 1.5rem; height: 1.15rem; border-radius: .15rem; background: color-mix(in srgb, var(--capa) 80%, var(--tinta)); filter: saturate(2); clip-path: polygon(0 0, 42% 0, 52% 20%, 100% 20%, 100% 100%, 0 100%); }
-[data-cor=escuro] .indice-areas a::before { background: color-mix(in srgb, var(--capa) 62%, var(--tinta)); }
-.indice-areas a span:first-child { flex: 1; }
+.indice-areas a > span { flex: 1; }
 .indice-areas a { display: flex; align-items: center; justify-content: space-between; gap: .75rem; border-bottom: 1px solid var(--linha); min-height: 4.2rem; color: var(--tinta); text-decoration: none; font-weight: 550; line-height: 1.3; }
 .indice-areas small { flex: none; white-space: nowrap; color: var(--suave); font-size: 1rem; font-variant-numeric: tabular-nums; font-weight: 400; }
 .indice-areas a:hover, .indice-areas a:focus-visible { color: var(--caneta); border-color: currentColor; }
 .catalogo .area .secao { font-size: 1.95rem; border: 0; padding: 0; }
 .catalogo .temas a { padding-block: 1.1rem; }
-.catalogo .temas span { font-size: 1.06rem; max-width: 64ch; }
+.catalogo .temas span { font-size: 1.06rem; max-width: 64ch; text-wrap: pretty; }
 .catalogo .temas small { font-size: .96rem; color: var(--caneta); }
 .catalogo .area { margin-block: 1.4rem 2rem; }
 .escolher-conta main.largura { padding-top: clamp(2.3rem, 5vw, 4.4rem); }
@@ -840,6 +807,7 @@ main.calculo { padding-top: 2rem; }
 .abas .inicio { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' d='M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6'%2F%3E%3C%2Fsvg%3E"); }
 .abas a[href="entendimentos.html"] { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' d='M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21'%2F%3E%3C%2Fsvg%3E"); }
 .abas a[href="calculos.html"] { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' d='M5 2H19V22H5ZM8 6H16M9 10h.1M12 10h.1M15 10h.1M9 14h.1M12 14h.1M15 14v4M9 18h.1M12 18h.1'%2F%3E%3C%2Fsvg%3E"); }
+.abas a[href="peticoes.html"] { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' d='M14 2H5V22H19V7ZM14 2V7H19M8.500 12H15.500M8.500 16H13'%2F%3E%3C%2Fsvg%3E"); }
 .lista [data-a="ementa"] { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' d='M9 9H21V22H9ZM5 15H3V3H15V5'%2F%3E%3C%2Fsvg%3E"); }
 .lista [data-a="guardar"] { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' d='M5 3H19V22L12 17L5 22Z'%2F%3E%3C%2Fsvg%3E"); }
 .lista [data-a="guardar"][aria-pressed=true], .sintese.acordo .veredito { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' d='M4 12L9 17L20 6'%2F%3E%3C%2Fsvg%3E"); }
@@ -877,6 +845,7 @@ main.calculo { padding-top: 2rem; }
 }
 @media (max-width: 48rem) {
   .abas a, .abas a[href="pasta.html"] { flex-direction: column; justify-content: center; gap: .2rem; padding-block: .45rem; }
+  .abas a { font-size: min(1rem, 4.7vw); } /* com a letra do aparelho aumentada, os cinco itens ainda cabem lado a lado */
   .abas a[href="pasta.html"]::before { display: block; }
   .abas a [data-pasta] { top: 0; right: -.6rem; }
   .ao-topo { position: static; width: fit-content; margin: 1.5rem auto; padding: .7rem 1rem; gap: .4rem; }
@@ -1513,3 +1482,66 @@ details.placar > summary.resumo-pesquisa, .resumo-pesquisa { display: flex; gap:
   .catalogo-enunciados .opcoes-temas { margin-top: .45rem; }
   .catalogo-enunciados .opcoes-temas .so-diferem { min-height: 2.75rem; }
 }
+
+/* Petições: uma pasta com duas abas. A aba é o lado da pessoa; dentro ficam os casos e, depois, os quatro passos. */
+.guias-pasta { display: flex; gap: .2rem; } .guias-pasta[hidden] { display: none; }
+.guias-pasta button { display: flex; flex-direction: column; justify-content: flex-start; flex: 0 1 17rem; min-height: 3.6rem; border: 0; border-radius: .55rem 0 0 0; padding: .55rem 1.5rem .6rem 1rem; background: var(--mesa); color: var(--tinta); text-align: left; font: inherit; font-weight: 600; font-size: 1.0625rem; line-height: 1.25; cursor: pointer; clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 100%, 0 100%); }
+.guias-pasta button[aria-pressed=true] { background: var(--capa); } .guias-pasta button:focus-visible { outline-offset: -5px; }
+.guias-pasta button:not([aria-pressed=true]):hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.guias-pasta small { display: block; margin-top: .1rem; font-size: .9375rem; font-weight: 400; line-height: 1.3; color: var(--suave); }
+#modelos .guias-pasta { margin-top: 1.6rem; }
+.pasta-casos { background: var(--capa); padding: .6rem; border-radius: 0 .55rem .55rem .55rem; }
+.casos { list-style: none; margin: 0; padding: 0 1.1rem; background: var(--campo); } .casos[hidden] { display: none; }
+.casos li + li { border-top: 1px solid var(--linha); }
+.casos a { display: flex; gap: 1rem; padding: 1.05rem 0 1.1rem; color: var(--tinta); text-decoration: none; line-height: 1.45; }
+.casos b { display: block; font: 500 1.4375rem/1.2 var(--editorial); letter-spacing: -.02em; } .casos a:hover b { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; }
+.casos span > span { display: block; margin: .3rem 0 .35rem; color: var(--suave); } .casos small { font-size: .9375rem; font-weight: 550; color: var(--caneta); }
+@media (min-width: 60rem) { .casos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; padding: 0 1.6rem; } .casos li:nth-child(2) { border-top: 0; } }
+.como-peticao { max-width: 46rem; margin-top: 3rem; } .como-peticao li { margin-bottom: .6rem; line-height: 1.5; }
+.pagina-peticoes .topo-conta { border-bottom: 0; padding-bottom: 0; } .pagina-peticoes .topo { border-bottom: 0; } #lados { margin-top: 1.3rem; }
+/* a borda da pasta: os passos, com o que falta em cada um */
+.passos.partes { background: var(--capa); border-bottom: 0; } .passos.partes .largura { justify-content: flex-start; gap: clamp(.9rem, 4.6vw, 2.2rem); } .passos a { display: flex; align-items: center; gap: .35rem; min-height: 3rem; }
+.falta { min-width: 1.45rem; padding: 0 .35rem; border-radius: .2rem; background: var(--marca); color: var(--sobre-marca); font-size: .875rem; font-weight: 700; line-height: 1.45rem; text-align: center; font-variant-numeric: tabular-nums; }
+.seguinte { display: none; }
+.oficina { display: grid; gap: 2.5rem; margin-top: 0; scroll-margin-top: 4.2rem; }
+.oficina > * { min-width: 0; }
+#ficha > section { scroll-margin-top: 4.2rem; } #ficha > section > h2:not(:first-child) { margin-top: 2.2rem; } #ficha h2 { margin: 0 0 .3rem; } #ficha .nota { margin-top: 0; }
+#ficha textarea { width: 100%; min-height: 4.6rem; padding: .6rem .75rem; border: 1px solid var(--suave); border-radius: var(--raio-controle); background: var(--campo); color: var(--tinta); font: inherit; line-height: 1.45; resize: vertical; field-sizing: content; }
+#ficha input:is([type=text], [type=date]), #ficha select { width: 100%; max-width: none; min-height: var(--altura-controle); padding: .5rem .75rem; border: 1px solid var(--suave); border-radius: var(--raio-controle); background-color: var(--campo); color: var(--tinta); } #ficha .campos label { min-width: 0; } #ficha .campos { max-width: none; margin-top: 1rem; }
+#ficha .campo-data input, #ficha .campo-valor input { max-width: 14rem; }
+#ficha .aviso p { margin: 0; } #ficha .aviso details > p { margin-top: .6rem; } #ficha .aviso summary { min-height: 2.75rem; display: flex; align-items: center; color: var(--caneta); font-weight: 550; cursor: pointer; } #ficha .aviso details:not([open]) summary { margin-bottom: -.6rem; } #ficha .aviso { margin-bottom: 1.8rem; }
+.argumento { padding: 1.1rem 0; border-top: 1px solid var(--linha); }
+.argumento > .confere { margin: 0; padding: 0; min-height: 0; line-height: 1.35; font-size: 1.125rem; }
+.argumento > :not(.confere) { margin-left: 2.05rem; }
+.argumento .quando { margin-block: .35rem .5rem; color: var(--suave); line-height: 1.45; }
+.argumento .peso { margin-block: 0; font-size: .9375rem; line-height: 1.4; } .peso .faixa { display: flex; width: min(100%, 13rem); height: .45rem; margin: 0 0 .35rem; border-radius: .15rem; overflow: hidden; }
+.argumento > details > summary { min-height: 2.75rem; display: flex; align-items: center; color: var(--caneta); font-weight: 550; cursor: pointer; }
+.detalhe h4 { margin: 1.1rem 0 .3rem; font-size: 1rem; } .detalhe h4:first-child { margin-top: .2rem; } .detalhe p { margin: 0; line-height: 1.5; }
+.leis-peticao, .decisoes { list-style: none; margin: 0; padding: 0; } .leis-peticao summary { min-height: 2.5rem; display: flex; align-items: center; cursor: pointer; } .leis-peticao blockquote { margin: .2rem 0 .4rem; padding-left: .8rem; border-left: 3px solid var(--linha); line-height: 1.5; }
+.decisoes li { padding: .65rem 0; border-bottom: 1px solid var(--linha); line-height: 1.45; } .decisoes li > a { display: inline-block; padding: .3rem 0; font-size: .9375rem; } .decisoes .confere { margin: 0; padding: 0; font-weight: 400; } .decisoes .confere + a { margin-left: 2.05rem; } .decisoes span > span, .decisoes div > span { display: block; } .decisoes small { color: var(--suave); }
+.mais-decisoes > summary { min-height: 2.75rem; display: flex; align-items: center; color: var(--caneta); cursor: pointer; }
+.parte { border: 0; margin: 1.4rem 0 0; padding: 0; display: grid; gap: .9rem; justify-items: start; } .parte legend { font-weight: 650; font-size: 1.125rem; margin-bottom: .6rem; padding: 0; } .parte label { width: 100%; } .parte label span { display: block; font-weight: 600; margin-bottom: .25rem; }
+#camposPartes > .ordem { margin-block: .6rem 1rem; }
+#ficha .provas { margin: .5rem 0 0; padding-left: 1.2rem; line-height: 1.6; } #apagar { margin-top: 1.4rem; }
+#peca { position: relative; background: var(--capa); padding: 1.1rem clamp(.7rem, 3vw, 1.4rem) 1.2rem; border-radius: 0 .55rem .55rem .55rem; margin-top: .7rem; }
+#peca::before { content: ""; position: absolute; left: 0; top: -.7rem; width: 38%; height: .8rem; background: inherit; border-radius: .4rem 0 0 0; clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%); }
+.acoes-peca h2 { margin: 0; } .acoes-peca p { margin: .2rem 0 .8rem; } #peca > .nota { color: var(--tinta); margin-bottom: 0; }
+.folha-peca { margin-top: 1rem; padding: clamp(1.4rem, 6vw, 3.4rem) clamp(1.1rem, 6vw, 3.2rem); background: var(--campo); color: var(--tinta); font: 400 1.0625rem/1.65 Georgia, "Times New Roman", serif; box-shadow: 0 .15rem .9rem var(--sombra); overflow-wrap: anywhere; }
+.folha-peca p { margin: 0 0 .9rem; text-indent: 2.2rem; } .folha-peca .solto { text-indent: 0; } .folha-peca .forte { font-weight: 700; }
+.folha-peca .b-enderecamento { text-indent: 0; font-weight: 700; text-transform: uppercase; margin-bottom: 2.2rem; } .folha-peca .b-acao { text-indent: 0; font-weight: 700; text-align: center; margin-block: 1.4rem; }
+.folha-peca h3 { font: 700 1.125rem/1.35 Georgia, "Times New Roman", serif; margin: 1.9rem 0 .8rem; } .folha-peca .quebra { margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid var(--linha); break-before: page; } .folha-peca h4 { font: 700 1.0625rem/1.4 Georgia, "Times New Roman", serif; margin: 1.4rem 0 .6rem; }
+.folha-peca .b-cita { text-indent: 0; margin-left: clamp(1rem, 14%, 5rem); font-size: .9375rem; line-height: 1.5; } .folha-peca .b-julgado { text-indent: 0; font-size: .9375rem; line-height: 1.5; } .folha-peca .b-item { text-indent: 0; padding-left: 1.2rem; } .folha-peca .b-centro { text-indent: 0; text-align: center; margin-top: 1.8rem; }
+.lacuna:any-link { padding: .05rem .15rem; border-radius: .15rem; background: var(--marca); color: var(--sobre-marca); text-decoration: none; text-transform: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; } .lacuna:hover { text-decoration: underline; }
+.feito { color: var(--caneta); cursor: pointer; }
+.montar-peticao { display: inline-flex; align-items: center; margin-top: .3rem; }
+@media screen and (max-width: 59.99rem) { .com-total.pagina-peticoes main { padding-bottom: 3rem; } body:not([data-passo=peticao]) #peca, [data-passo=peticao] .barra-total, .com-total.pagina-peticoes #descricao { display: none; } .com-total.pagina-peticoes main.largura { padding-top: 1.4rem; } [data-passo=peticao] #peca { order: -1; } }
+@media (min-width: 60rem) {
+  .pagina-peticoes .largura { width: min(100% - 4rem, 76rem); max-width: none; }
+  .seguinte { display: inline-flex; align-items: center; margin-top: 1.6rem; }
+  .pagina-peticoes .oficina { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 3rem; align-items: start; margin-top: 2.2rem; }
+  .pagina-peticoes #peca { position: sticky; top: 4rem; max-height: calc(100vh - 5rem); margin-top: 0; overflow: auto; border-radius: .55rem; } .pagina-peticoes #peca::before { display: none; }
+}
+@media (max-width: 34rem) { .guias-pasta button { flex: 1 1 0; padding-right: 1.25rem; } .pasta-casos { padding: .45rem; } .casos { padding: 0 .85rem; } .casos a { gap: .8rem; } .casos b { font-size: 1.3125rem; } .casos .icone { width: 1.6rem; height: 1.6rem; } }
+@media (max-width: 22.5rem) { .passos.partes .largura { gap: .5rem; } .passos.partes a { gap: .25rem; } .passos .falta { min-width: 1.3rem; padding: 0 .25rem; } }
+@media print { .pagina-peticoes #ficha, .pagina-peticoes .acoes-peca, .pagina-peticoes .topo, .pagina-peticoes .pe, .pagina-peticoes .barra-total { display: none !important; } .pagina-peticoes #peca { position: static; max-height: none; overflow: visible; background: none; padding: 0; } .pagina-peticoes #peca::before { display: none; } .folha-peca { page: peca; box-shadow: none; padding: 0; margin: 0; font-size: 12pt; } .folha-peca h3, .folha-peca h4, .folha-peca .b-p:has(+ .b-cita), .folha-peca .b-p:has(+ .b-item) { break-after: avoid; } .pagina-peticoes .recado { display: none !important; } .feito { color: inherit; } }
+@page peca { margin: 2.5cm 2cm 2cm 3cm; }

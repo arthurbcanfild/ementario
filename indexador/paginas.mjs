@@ -1,10 +1,10 @@
 // Prepara as páginas para publicar: cartão do link (WhatsApp, redes, buscadores), um endereço próprio para cada tema, com o resumo já escrito, e o mapa do site.
 import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url";
-import { CONFIG } from "../site/config.js"; import { OFICIAL, GOOGLE } from "../site/oficial.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { listaTemas } from "../site/pecas.js"; import { htmlInicio } from "../site/inicio.js";
+import { CONFIG } from "../site/config.js"; import { OFICIAL, GOOGLE } from "../site/oficial.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { listaTemas } from "../site/pecas.js"; import { htmlModelos } from "../site/modelos.js"; import { htmlInicio } from "../site/inicio.js";
 
 // Mesma lista de páginas públicas para a montagem e o sitemap. Pasta e modelo de tema não são indexáveis.
-export const PAGINAS_PUBLICAS = Object.freeze(["index.html", "entendimentos.html", "sumulas.html", "calculos.html", "calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "prazos.html", "execucao-penal.html", "a-decidir.html", "cobertura.html", "sobre.html", "ia.html"]);
-const COLECOES = new Set(["index.html", "entendimentos.html", "sumulas.html", "calculos.html"]);
+export const PAGINAS_PUBLICAS = Object.freeze(["index.html", "entendimentos.html", "peticoes.html", "sumulas.html", "calculos.html", "calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "prazos.html", "execucao-penal.html", "a-decidir.html", "cobertura.html", "sobre.html", "ia.html"]);
+const COLECOES = new Set(["index.html", "entendimentos.html", "peticoes.html", "sumulas.html", "calculos.html"]);
 const CALCULOS = new Set(["calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "prazos.html", "execucao-penal.html"]);
 const endereco = (f) => OFICIAL + (f === "index.html" ? "" : f);
 const decodificar = (s) => s.replace(/&#(\d+);|&(amp|quot|apos|lt|gt);/g, (m, n, nome) => n ? String.fromCodePoint(Number(n)) : ({amp:"&",quot:'"',apos:"'",lt:"<",gt:">"})[nome] ?? m);
@@ -46,7 +46,7 @@ export const paginaDoTema = (modelo, t) => modelo.replace('<html lang="pt-BR">',
 // O buscador lê o HTML antes de rodar o JavaScript, e às vezes só ele: título, assuntos e resumo já vão escritos. A página troca pelo mesmo texto quando abre.
 const trocar = (html, de, para) => { if (html.split(de).length !== 2) throw new Error(`a página mudou e a montagem não achou: ${de}`); return html.replace(de, () => para); };
 export function comResumo(html, T) {
-  return [['<body>', `<body data-area="${esc(T.area)}">`], ['id="titulo"></h1>', `id="titulo">${esc(T.titulo)}</h1>`], ['id="assuntos"></p>', `id="assuntos">Assuntos: ${esc(assuntos(T.assuntos))}.</p>`],
+  return [['id="titulo"></h1>', `id="titulo">${esc(T.titulo)}</h1>`], ['id="assuntos"></p>', `id="assuntos">Assuntos: ${esc(assuntos(T.assuntos))}.</p>`],
     // o que fica acima do resumo já vem à vista, para o texto não pular
     ['id="area" hidden', 'id="area"'], ['id="compartilhar" hidden', 'id="compartilhar"'], ['aria-label="Partes desta página" hidden', 'aria-label="Partes desta página"'],
     ['<div id="carregando" class="carregando" role="status">', '<div id="carregando" class="carregando" role="status" hidden>'], ['<div id="tudo" hidden>', '<div id="tudo" class="so-resumo">'],
@@ -56,6 +56,7 @@ export function comResumo(html, T) {
 // sem JavaScript ou se o carregamento falhar, os links continuam navegáveis.
 export const comTemas = (html, temas) => trocar(html, '<div id="temas"><p class="carregando">Carregando…</p></div>', `<div id="temas">${[...new Set(temas.map(t => t.area))].sort((a,b) => a.localeCompare(b,"pt-BR")).map(area =>
   `<details class="dobra" data-catalogo-estatico><summary>${esc(area)}</summary>${listaTemas(temas.filter(t => t.area === area), true)}</details>`).join("")}</div>`);
+export const comModelos = (html, modelos) => trocar(html, '<div id="modelos"><p class="carregando">Carregando…</p></div>', `<div id="modelos">${htmlModelos(modelos)}</div>`);
 export const comInicio = (html, temas, cobertura) => trocar(html, '<section id="inicio"></section>', `<section id="inicio">${htmlInicio(temas, cobertura.tribunais)}</section>`);
 // Sitemap: datas opcionais, somente quando representam a mudança da página; a data global da base não é lastmod de todos os temas.
 export const mapaDoSite = (paginas) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map(([f, dia]) => `<url><loc>${esc(endereco(f))}</loc>${/^\d{4}-\d{2}-\d{2}$/.test(dia ?? "") ? `<lastmod>${dia}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
@@ -129,7 +130,7 @@ export function montarEnunciados(cjf, outras, foruns = null) {
 
 export function publicarPaginas(pasta = "dados/pronto") {
   const ler = (f) => fs.readFileSync(path.join(pasta, f), "utf8"), gravar = (f, h) => fs.writeFileSync(path.join(pasta, f), h);
-  const modelo = ler("tema.html"), { temas } = JSON.parse(ler("dados/entendimentos/indice.json")), cobertura = JSON.parse(ler("dados/cobertura.json"));
+  const modelo = ler("tema.html"), { temas } = JSON.parse(ler("dados/entendimentos/indice.json")), cobertura = JSON.parse(ler("dados/cobertura.json")), modelos = JSON.parse(ler("peticoes/indice.json"));
   const mapa = [];
   for (const t of temas) {
     const f = paginaTema(t.slug), T = JSON.parse(ler(`dados/entendimentos/${t.slug}.json`));
@@ -140,6 +141,7 @@ export function publicarPaginas(pasta = "dados/pronto") {
     let html = ler(f);
     if (f === "index.html") html = provaDoGoogle(comInicio(html, temas, cobertura));
     else if (f === "entendimentos.html") html = comTemas(html, temas);
+    else if (f === "peticoes.html") html = comModelos(html, modelos);
     gravar(f, comCartao(html, f));
   }
   for (const f of ["pasta.html", "tema.html"]) gravar(f, comCartao(ler(f), f, { indexavel: false }));

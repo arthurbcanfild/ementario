@@ -1,0 +1,831 @@
+{
+ "slug": "compra-pela-internet",
+ "titulo": "Compra pela internet: não entrega e golpe",
+ "area": "Consumidor",
+ "frase": "Compra em site ou aplicativo que não chegou, veio diferente, teve a desistência recusada ou era golpe.",
+ "modelo": {
+  "nome": "modelos 5.1.0, 5.1.1, 5.4 e 5.5 do TJDFT (compra não entregue, compra pela internet e site falso)",
+  "link": "https://www.tjdft.jus.br/servicos/distribuicao-e-atendimento/modelos-de-peticao"
+ },
+ "empresa": {
+  "autor": false,
+  "reu": true
+ },
+ "juizo": "jec",
+ "avisos": [
+  "Se foi golpe, registre boletim de ocorrência e avise o banco no mesmo dia, pedindo a devolução do valor. Guarde o protocolo.",
+  "Na maioria das decisões lidas sobre site falso, leilão falso e pagamento fora da plataforma, o pedido contra o banco, o site ou a empresa imitada foi negado. Se souber quem vendeu ou quem recebeu o dinheiro, processe também essa pessoa ou empresa.",
+  "Para desistir da compra em 7 dias, o aviso precisa ser claro. Faça por escrito e guarde a prova do envio.",
+  "As decisões lidas sobre produto não entregue mandaram devolver o preço de forma simples, e não em dobro. Por isso o modelo pede o valor pago.",
+  "O modelo é para compra feita por consumidor. Disputa entre empresas e compra de pessoa que não é comerciante costumam seguir outras regras."
+ ],
+ "autor": {
+  "quem": "Consumidor",
+  "outro": "Loja, site de vendas ou empresa de pagamento",
+  "acao": "AÇÃO DE RESTITUIÇÃO DE VALORES CUMULADA COM INDENIZAÇÃO",
+  "campos": [
+   {
+    "id": "produto",
+    "nome": "Produto comprado",
+    "tipo": "texto",
+    "ex": "o celular da marca Exemplo, modelo 10",
+    "ajuda": "Escreva com artigo: “o celular…”, “a geladeira…”."
+   },
+   {
+    "id": "data_compra",
+    "nome": "Dia da compra",
+    "tipo": "data"
+   },
+   {
+    "id": "onde",
+    "nome": "Site ou aplicativo da compra",
+    "tipo": "texto",
+    "ex": "na loja virtual www.exemplo.com.br"
+   },
+   {
+    "id": "valor_pago",
+    "nome": "Valor pago",
+    "tipo": "valor",
+    "soma": true
+   },
+   {
+    "id": "forma",
+    "nome": "Forma de pagamento",
+    "tipo": "texto",
+    "ex": "por Pix",
+    "ajuda": "Outros exemplos: “com cartão de crédito, em três parcelas”, “por boleto”."
+   },
+   {
+    "id": "comprovante",
+    "nome": "Comprovantes da compra",
+    "tipo": "texto",
+    "ex": "pedido nº 12345 e recibo do pagamento"
+   },
+   {
+    "id": "prazo_entrega",
+    "nome": "Prazo prometido para a entrega",
+    "tipo": "texto",
+    "ex": "até 10/02/2026"
+   },
+   {
+    "id": "anuncio",
+    "nome": "O que o anúncio prometia",
+    "tipo": "longo",
+    "ex": "aparelho novo, com 256 GB de memória"
+   },
+   {
+    "id": "recebido",
+    "nome": "O que você recebeu",
+    "tipo": "longo",
+    "ex": "um aparelho usado, com 128 GB de memória"
+   },
+   {
+    "id": "desistencia",
+    "nome": "Como e quando você avisou que desistiu",
+    "tipo": "longo",
+    "ex": "por e-mail em 12/02/2026, cinco dias depois da entrega"
+   },
+   {
+    "id": "reclamacao",
+    "nome": "Como e quando você reclamou",
+    "tipo": "longo",
+    "ex": "por e-mail em 20/02/2026 e pelo atendimento, sob o protocolo nº 123"
+   },
+   {
+    "id": "resposta",
+    "nome": "O que a empresa respondeu",
+    "tipo": "longo",
+    "ex": "prometeu devolver o dinheiro, mas não devolveu",
+    "ajuda": "Se não houve resposta: “não respondeu”."
+   },
+   {
+    "id": "papel",
+    "nome": "O que o site fez na venda",
+    "tipo": "longo",
+    "ex": "publicou o anúncio, processou o pagamento e oferece programa de proteção ao comprador"
+   },
+   {
+    "id": "falha",
+    "nome": "O que a empresa de pagamento fez de errado",
+    "tipo": "longo",
+    "ex": "foi avisada da fraude em 12/02/2026 e, mesmo assim, manteve a cobrança das parcelas"
+   },
+   {
+    "id": "abalo",
+    "nome": "Consequências além do prejuízo em dinheiro",
+    "tipo": "longo",
+    "ex": "ficou cinco meses sem o produto e sem o dinheiro, depois de três promessas de devolução não cumpridas"
+   },
+   {
+    "id": "valor_moral",
+    "nome": "Dano moral pedido",
+    "tipo": "valor",
+    "soma": true
+   }
+  ],
+  "fatos": [
+   "Em {data_compra}, a parte autora comprou {produto}, {onde}, e pagou {valor_pago}, {forma}, conforme {comprovante}.",
+   {
+    "se": "entrega",
+    "texto": "A entrega foi prometida para {prazo_entrega}. O produto, contudo, não foi entregue."
+   },
+   {
+    "se": "diferente",
+    "texto": "O anúncio informava {anuncio}. A parte autora, porém, recebeu {recebido}."
+   },
+   {
+    "se": "arrependimento",
+    "texto": "A parte autora desistiu da compra e comunicou a desistência {desistencia}."
+   },
+   "A reclamação foi feita {reclamacao}. A parte ré {resposta}. Diante disso, foi necessária a presente ação."
+  ],
+  "argumentos": [
+   {
+    "id": "entrega",
+    "titulo": "Quem não entrega devolve o preço",
+    "topico": "Do descumprimento da oferta e da restituição do preço",
+    "marcado": true,
+    "quando": "Serve se você pagou e o produto não chegou. Desmarque se ele chegou.",
+    "fontes": [
+     "CDC 30",
+     "CDC 35 III",
+     "CPC 373 II"
+    ],
+    "texto": [
+     "Nos termos do art. 30 do Código de Defesa do Consumidor, a oferta obriga o fornecedor e integra o contrato. Em caso de descumprimento, o art. 35, III, do mesmo Código autoriza o consumidor a rescindir o contrato, com direito à restituição da quantia paga, monetariamente atualizada, e a perdas e danos.",
+     "A prova da entrega incumbe ao fornecedor, por constituir fato extintivo do direito do consumidor, conforme o art. 373, II, do Código de Processo Civil."
+    ],
+    "cite": [
+     "TJSC-321793992399891432184100850554",
+     "TJSC-321791381680376479221005738454"
+    ],
+    "trechos": {
+     "TJSC-321793992399891432184100850554": "2. Comprovados o pagamento do preço, a reclamação tempestiva acerca do não recebimento do produto adquirido e a ausência de ressarcimento, sem prova de regular entrega ou de causa excludente da responsabilidade, é devida a restituição integral do valor desembolsado.",
+     "TJSC-321791381680376479221005738454": "MECANISMO DE SEGURANÇA QUE, EMBORA LEGÍTIMO EM TESE, NÃO COMPROVA A EXPEDIÇÃO OU A ENTREGA DA MERCADORIA, NEM AFASTA O INADIMPLEMENTO CONTRATUAL. AUSÊNCIA DE COMPROVANTE DE POSTAGEM, RASTREAMENTO VÁLIDO OU RECIBO DE ENTREGA. ÔNUS PROBATÓRIO NÃO SATISFEITO. RETENÇÃO INDEVIDA DO PREÇO. DEVER DE RESTITUIÇÃO MANTIDO."
+    },
+    "caso": [
+     "No caso concreto, o pagamento de {valor_pago} está comprovado, e o produto não foi entregue no prazo prometido. Cabe à parte ré demonstrar a entrega regular ou a devolução do preço. Logo, sem essa prova, impõe-se a restituição integral do valor pago."
+    ],
+    "contra": "Perdeu quem confirmou no site o recebimento de um produto que não chegou, a pedido da vendedora. Quem já teve o estorno por falta de estoque não conseguiu exigir a entrega. Escolha entre o produto e o dinheiro: os dois juntos não dá.",
+    "aceitou": [
+     "TJSC-321783541047306771217919754699",
+     "TJSC-321796381690480139832931550425",
+     "TJSC-321793992399891432184100850554",
+     "TJSC-321750274219958176789562313100",
+     "TJSC-321779583113387509843542280336",
+     "TJSC-321791381680376479221005738454"
+    ],
+    "recusou": [
+     "STJ-1473421",
+     "TJSC-321730399608299639005587757137"
+    ]
+   },
+   {
+    "id": "diferente",
+    "titulo": "Produto diferente do anunciado também dá direito à devolução",
+    "topico": "Da entrega de produto diverso do anunciado",
+    "marcado": false,
+    "quando": "Use se chegou outro produto, um modelo inferior, usado ou falsificado.",
+    "fontes": [
+     "CDC 18 §1 II",
+     "CDC 30",
+     "CDC 35 III"
+    ],
+    "texto": [
+     "O art. 30 do Código de Defesa do Consumidor vincula o fornecedor às informações da oferta. O art. 18 do mesmo Código inclui entre os vícios do produto a disparidade com a mensagem publicitária. Nas duas hipóteses, o consumidor pode desfazer o negócio e exigir a restituição do preço, monetariamente atualizado, conforme os arts. 18, § 1º, II, e 35, III."
+    ],
+    "cite": [
+     "TJSC-321787226214134695697334825664",
+     "TJSC-321759443248188463521357150857"
+    ],
+    "trechos": {
+     "TJSC-321787226214134695697334825664": "A entrega de produto com especificação diversa da anunciada caracteriza descumprimento da oferta e violação do dever de informação, assegurando ao consumidor os remédios previstos na legislação consumerista.",
+     "TJSC-321759443248188463521357150857": "FORNECIMENTO DE SUPLEMENTO ALIMENTAR FALSIFICADO NA PLATAFORMA. EMPRESA INTERMEDIÁRIA, DETENTORA DA INTERFACE COMERCIAL, QUE ASSUME A POSIÇÃO DE FORNECEDORA PERANTE O CLIENTE CONSUMIDOR. RESPONSABILIDADE OBJETIVA E SOLIDÁRIA."
+    },
+    "caso": [
+     "No caso concreto, o anúncio informava {anuncio}, mas foi entregue {recebido}. O produto recebido não corresponde à oferta que motivou a compra. Assim, a parte autora tem direito à restituição do preço, mediante a devolução do produto recebido."
+    ],
+    "contra": "Guarde a tela do anúncio e tire fotos da embalagem e do produto assim que chegar. Não descarte o que recebeu, porque ele terá de ser devolvido.",
+    "aceitou": [
+     "TJSC-321793727486591006165963563841",
+     "TJSC-321787226214134695697334825664",
+     "TJSC-321759443248188463521357150857"
+    ],
+    "recusou": []
+   },
+   {
+    "id": "plataforma",
+    "titulo": "O site que organiza a venda e o pagamento responde junto",
+    "topico": "Da responsabilidade solidária da plataforma de vendas",
+    "marcado": true,
+    "quando": "Use se a compra e o pagamento passaram pelo próprio site ou aplicativo de vendas. Desmarque se você processar só a loja.",
+    "fontes": [
+     "CDC 7 pu",
+     "CDC 14",
+     "CDC 25 §1"
+    ],
+    "texto": [
+     "O art. 7º, parágrafo único, e o art. 25, § 1º, do Código de Defesa do Consumidor estabelecem a responsabilidade solidária de todos os que contribuem para o dano. O art. 14 do mesmo Código dispensa a prova de culpa do fornecedor de serviços.",
+     "A plataforma que intermedeia a venda, processa o pagamento e obtém remuneração com a transação integra a cadeia de fornecimento. Por isso, responde perante o consumidor ainda que o produto seja oferecido por outro vendedor."
+    ],
+    "cite": [
+     "STJ-958395",
+     "STJ-1496748",
+     "TJSC-321779583113387509843542280336"
+    ],
+    "trechos": {
+     "STJ-958395": "1. A plataforma de comércio eletrônico que disponibiliza ambiente estruturado para anúncio, oferta, intermediação e pagamento, estabelece regras de uso, reputação e solução de conflitos, bem como aufere vantagem econômica com o fluxo de transações, não atua como mero veículo de publicidade, mas como fornecedora de serviços, na forma do art. 3º, caput e § 2º, do Código de Defesa do Consumidor.",
+     "STJ-1496748": "A título de obiter dictum, ao julgar o Tema 987 da Repercussão Geral, o Supremo Tribunal Federal declarou que \"os provedores de aplicações de internet que funcionarem como marketplaces respondem civilmente de acordo com o Código de Defesa do Consumidor (Lei nº 8.078/90)\".",
+     "TJSC-321779583113387509843542280336": "A plataforma de marketplace responde solidariamente pela não entrega de produto comercializado em seu ambiente virtual. Integra a cadeia de fornecimento nos termos do art. 7º, parágrafo único, e art. 14 do CDC."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {papel}. Essa participação supera a simples publicação de anúncio. Logo, a parte ré responde solidariamente pela restituição do preço."
+    ],
+    "rebate": [
+     "Embora haja decisões que afastam a responsabilidade de sites de anúncios, elas se referem, em regra, a negócios concluídos e pagos fora da plataforma, sem falha nos serviços dela, hipótese diversa da presente."
+    ],
+    "contra": "Este é o ponto mais disputado. O site que só publicou o anúncio não respondeu quando a conversa e o pagamento aconteceram por fora. O pedido também foi negado quando o golpe veio depois da compra, por telefone ou aplicativo de mensagens, e quando o comprador confirmou o recebimento sem ter recebido.",
+    "aceitou": [
+     "TJSC-321783541047306771217919754699",
+     "TJSC-321793727486591006165963563841",
+     "STJ-1468477",
+     "TJSC-321787226214134695697334825664",
+     "STJ-958395",
+     "TJSC-321793992399891432184100850554",
+     "TJSC-321779583113387509843542280336",
+     "TJSC-321759443248188463521357150857",
+     "STJ-1496748"
+    ],
+    "recusou": [
+     "STJ-1474530",
+     "STJ-000818586",
+     "TJSC-321730399608299639005587757137",
+     "TJSC-321732303445450005945211575652",
+     "STJ-930907",
+     "STJ-000908629",
+     "TJSC-321795810322610883664613891077",
+     "TJSC-321680725037479899016801596935"
+    ]
+   },
+   {
+    "id": "pagamento",
+    "titulo": "Banco ou empresa de pagamento responde quando o próprio serviço falhou",
+    "topico": "Da falha na prestação do serviço de pagamento",
+    "marcado": false,
+    "quando": "Use só se você também processa o banco, o cartão ou a empresa de pagamento e consegue apontar o que ela fez de errado.",
+    "fontes": [
+     "CDC 14",
+     "STJ S479"
+    ],
+    "texto": [
+     "As empresas que administram meios de pagamento respondem, independentemente de culpa, pelos danos causados por falha na prestação do serviço, nos termos do art. 14 do Código de Defesa do Consumidor. Compete a elas adotar medidas de prevenção à fraude e apurar a contestação apresentada pelo consumidor.",
+     "Quanto às instituições financeiras, esse entendimento está consolidado na Súmula 479 do Superior Tribunal de Justiça:"
+    ],
+    "transcreva": [
+     "STJ S479"
+    ],
+    "cite": [
+     "STJ-949113",
+     "STJ-000899490",
+     "TJSC-321750274219958176789562313100"
+    ],
+    "trechos": {
+     "STJ-949113": "A manutenção de cobranças em fatura após a comunicação da fraude, sem apuração ou bloqueio preventivo, caracteriza falha no dever de segurança e cooperação, atraindo a responsabilidade objetiva e solidária da instituição financeira.",
+     "STJ-000899490": "O posicionamento adotado pelo Tribunal de origem destoa da jurisprudência desta Corte, no sentido de que as instituições bancárias devem responder objetivamente pelos danos sofridos em decorrência de golpes bancários, tendo em vista que cabe aos bancos adotar as providências necessárias à sua prevenção.",
+     "TJSC-321750274219958176789562313100": "A empresa que intermedeia pagamento em plataforma de comércio eletrônico integra a cadeia de fornecimento e responde solidariamente por falha na prestação do serviço do produto."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {falha}. A falha ocorreu no serviço prestado pela própria parte ré e contribuiu para o prejuízo. Logo, ela responde pela devolução dos valores."
+    ],
+    "rebate": [
+     "Embora haja decisões que isentam a empresa que apenas processou o pagamento, elas se referem a operações sem falha no serviço. No presente caso, a falha está descrita acima e comprovada pelos documentos anexos."
+    ],
+    "contra": "Na maioria das decisões lidas, quem só processou o pagamento não respondeu, principalmente quando a própria pessoa fez o Pix ou pagou fora do site oficial. Ajuda provar o aviso da fraude no mesmo dia e a cobrança mantida depois dele.",
+    "aceitou": [
+     "STJ-000859122",
+     "STJ-949113",
+     "TJSC-321750274219958176789562313100",
+     "STJ-000899490"
+    ],
+    "recusou": [
+     "STJ-949481",
+     "TJSC-321748514077357275285319871251",
+     "TJSC-321795204061056500407965240364",
+     "TJSC-321720114914132035577128767661",
+     "TJSC-321739290421960379870478100134",
+     "TJSC-321748021670834341163378753063",
+     "TJSC-321795109549154813379085747542"
+    ]
+   },
+   {
+    "id": "arrependimento",
+    "titulo": "Desistência em 7 dias devolve o preço, sem precisar de motivo",
+    "topico": "Do direito de arrependimento",
+    "marcado": false,
+    "quando": "Use se você avisou que desistiu em até 7 dias da compra ou do recebimento.",
+    "fontes": [
+     "CDC 49",
+     "CDC 49 pu"
+    ],
+    "texto": [
+     "Nos termos do art. 49 do Código de Defesa do Consumidor, o consumidor pode desistir do contrato no prazo de sete dias, a contar da assinatura ou do recebimento do produto ou serviço, sempre que a contratação ocorrer fora do estabelecimento comercial. O exercício desse direito não exige motivo.",
+     "Conforme o parágrafo único do mesmo artigo, os valores pagos durante o prazo de reflexão devem ser devolvidos de imediato, monetariamente atualizados."
+    ],
+    "cite": [
+     "TJSC-321765474752232351993506657638",
+     "TJSC-321762272765290145477735992144"
+    ],
+    "trechos": {
+     "TJSC-321765474752232351993506657638": "(v) Nas relações de consumo, é assegurado ao consumidor o direito de arrependimento nas contratações fora do estabelecimento, com prazo de 7 dias, independentemente de motivação. [...] (vii) Reconhecido o direito de arrependimento, impõe-se a resolução do negócio e a restituição recíproca das prestações, restabelecendo-se as partes ao status quo ante.",
+     "TJSC-321762272765290145477735992144": "CONTRATAÇÃO EFETIVADA POR MEIO DE APLICATIVO DE MENSAGENS, COM POSTERIOR INSTALAÇÃO E FORMALIZAÇÃO PRESENCIAL. MERA PROVIDÊNCIA FORMAL PARA VIABILIZAR O SERVIÇO INCAPAZ DE DESNATURAR A CONTRATAÇÃO REMOTA. RECONHECIDA A INCIDÊNCIA DO ART. 49 DO CDC E A LEGITIMIDADE DO EXERCÍCIO DO DIREITO DE ARREPENDIMENTO PELO CONSUMIDOR."
+    },
+    "caso": [
+     "No caso concreto, a compra foi feita à distância, e a desistência foi comunicada {desistencia}. O aviso ocorreu dentro do prazo legal. Logo, impõe-se a devolução integral do valor pago."
+    ],
+    "contra": "Perdeu quem só disse que ia repensar, quem avisou depois dos 7 dias, quem não tinha prova do aviso e quem assinou o contrato na loja. Quando a entrega dependia só da compradora, o prazo contou da assinatura.",
+    "aceitou": [
+     "TJSC-321762272765290145477735992144",
+     "STJ-1438577",
+     "TJSC-321765474752232351993506657638",
+     "TJSC-321775839781772524680303546626"
+    ],
+    "recusou": [
+     "TJSC-321782400379507835209969580974",
+     "STJ-939486",
+     "TJSC-321797611979333978977843994673",
+     "TJSC-321796069923891031556153754014",
+     "TJSC-321773664585795702434365713893"
+    ]
+   },
+   {
+    "id": "moral",
+    "titulo": "Houve dano moral, e não só aborrecimento",
+    "topico": "Do dano moral",
+    "marcado": false,
+    "quando": "Use se houve algo além da falta de entrega: risco à saúde, promessas de devolução não cumpridas, cobrança indevida. Sozinho, o atraso costuma ser negado.",
+    "fontes": [
+     "CDC 6 VI",
+     "CC 186",
+     "CC 927"
+    ],
+    "texto": [
+     "A reparação do dano moral tem amparo nos arts. 186 e 927 do Código Civil e no art. 6º, VI, do Código de Defesa do Consumidor. Em compra pela internet, ela é devida quando o descumprimento vem acompanhado de circunstância que atinge de forma concreta a saúde, o tempo ou a tranquilidade do consumidor."
+    ],
+    "cite": [
+     "TJSC-321796381690480139832931550425",
+     "TJSC-321791381680376479221005738454",
+     "TJSC-321793727486591006165963563841"
+    ],
+    "trechos": {
+     "TJSC-321796381690480139832931550425": "A substituição do estorno por crédito para nova compra, seguida de novo inadimplemento e da ausência de restituição dos valores pagos, caracteriza situação excepcional que ultrapassa os limites do mero descumprimento contratual e enseja compensação por danos morais.",
+     "TJSC-321791381680376479221005738454": "CONTEXTO FÁTICO QUE ULTRAPASSA O MERO ABORRECIMENTO. PRIVAÇÃO DO PRODUTO E DO VALOR PAGO. TENTATIVAS INFRUTÍFERAS DE SOLUÇÃO ADMINISTRATIVA. NECESSIDADE DE AJUIZAMENTO DA DEMANDA. ABALO EXTRAPATRIMONIAL CONFIGURADO.",
+     "TJSC-321793727486591006165963563841": "SUCESSIVAS E INFRUTÍFERAS TENTATIVAS DE SOLUÇÃO PELA VIA ADMINISTRATIVA. NECESSIDADE DE DESLOCAMENTO DO CONSUMIDOR A CENTRO DE DISTRIBUIÇÃO. AUSÊNCIA DE SOLUÇÃO EFETIVA APÓS A DEVOLUÇÃO DO PRODUTO. PERDA DE TEMPO ÚTIL RELEVANTE. APLICAÇÃO DA TEORIA DO DESVIO PRODUTIVO DO CONSUMIDOR. VIOLAÇÃO QUE ULTRAPASSA O MERO DISSABOR COTIDIANO. DEVER DE INDENIZAR CONFIGURADO."
+    },
+    "caso": [
+     "No caso concreto, a parte autora {abalo}. Essas circunstâncias ultrapassam o descumprimento do contrato e justificam a compensação por dano moral, que se requer seja fixada em {valor_moral}."
+    ],
+    "rebate": [
+     "Embora a falta de entrega, isoladamente, não gere dano moral presumido, o pedido se apoia nas consequências concretas descritas acima."
+    ],
+    "contra": "A maioria das decisões lidas negou, mesmo quando o produto era um presente ou houve troca de e-mails sem solução. Aceitaram em casos como produto falsificado já consumido, crédito para nova compra que também falhou e cobrança mantida depois da desistência.",
+    "aceitou": [
+     "TJSC-321762272765290145477735992144",
+     "TJSC-321793727486591006165963563841",
+     "TJSC-321796381690480139832931550425",
+     "TJSC-321759443248188463521357150857",
+     "TJSC-321791381680376479221005738454"
+    ],
+    "recusou": [
+     "STJ-1473421",
+     "TJSC-321765474752232351993506657638",
+     "TJSC-321775839781772524680303546626",
+     "TJSC-321782652165983733104632773419",
+     "TJSC-321793992399891432184100850554",
+     "TJSC-321750274219958176789562313100",
+     "TJSC-321779583113387509843542280336",
+     "TJSC-321773664585795702434365713893"
+    ]
+   }
+  ],
+  "pedidos": [
+   {
+    "se": "arrependimento",
+    "texto": "o reconhecimento do exercício do direito de arrependimento, com o desfazimento do contrato"
+   },
+   {
+    "texto": "a condenação da parte ré à restituição de {valor_pago}, com correção monetária e juros legais"
+   },
+   {
+    "se": "plataforma",
+    "texto": "o reconhecimento da responsabilidade solidária das empresas que figurarem como parte ré"
+   },
+   {
+    "se": "diferente",
+    "texto": "a determinação para que a parte ré retire o produto entregue, sem custo para a parte autora"
+   },
+   {
+    "se": "moral",
+    "texto": "a condenação da parte ré ao pagamento de {valor_moral}, a título de compensação por dano moral, com correção monetária e juros legais"
+   }
+  ],
+  "provas": [
+   "Tela do anúncio com preço, prazo e nome do vendedor",
+   "Confirmação do pedido",
+   "Comprovante do pagamento ou fatura do cartão",
+   "Mensagens, e-mails e protocolos de atendimento",
+   "Rastreamento da entrega",
+   "Fotos do produto recebido e da embalagem",
+   "Aviso de desistência com a data",
+   "Boletim de ocorrência e contestação feita ao banco, se houve golpe"
+  ]
+ },
+ "reu": {
+  "quem": "Loja, site de vendas ou empresa de pagamento",
+  "outro": "Consumidor",
+  "acao": "CONTESTAÇÃO",
+  "campos": [
+   {
+    "id": "pedido",
+    "nome": "O que a outra parte pede",
+    "tipo": "longo",
+    "ex": "a devolução de R$ 1.500,00 e R$ 5.000,00 de dano moral"
+   },
+   {
+    "id": "versao",
+    "nome": "O que aconteceu, na versão da empresa",
+    "tipo": "longo",
+    "ex": "a negociação foi feita por aplicativo de mensagens, e o pagamento foi enviado a pessoa sem vínculo com a empresa"
+   },
+   {
+    "id": "participacao",
+    "nome": "O que o site fez no negócio",
+    "tipo": "longo",
+    "ex": "apenas publicou o anúncio, sem intermediar a negociação nem receber o pagamento"
+   },
+   {
+    "id": "servico",
+    "nome": "O que a empresa de pagamento fez",
+    "tipo": "longo",
+    "ex": "processou o pagamento autorizado pela parte autora e, ao receber a contestação, abriu a apuração em 12/02/2026"
+   },
+   {
+    "id": "golpe",
+    "nome": "Como o golpe aconteceu",
+    "tipo": "longo",
+    "ex": "o pagamento foi feito por Pix a pessoa física, em site que imitava o da parte ré"
+   },
+   {
+    "id": "cumprimento",
+    "nome": "Como e quando a empresa entregou ou devolveu",
+    "tipo": "longo",
+    "ex": "o valor foi estornado em 20/02/2026, conforme o comprovante anexo",
+    "ajuda": "Outro exemplo: “o produto foi entregue em 10/02/2026, conforme o recibo assinado”."
+   },
+   {
+    "id": "desistencia",
+    "nome": "Por que a desistência não vale",
+    "tipo": "longo",
+    "ex": "a desistência só foi comunicada quinze dias depois da entrega do produto",
+    "ajuda": "Outro exemplo: “o contrato foi assinado na própria loja”."
+   },
+   {
+    "id": "sem_dano",
+    "nome": "O que falta para provar o dano moral",
+    "tipo": "longo",
+    "ex": "a parte autora relata apenas a troca de mensagens e a espera pelo estorno"
+   },
+   {
+    "id": "cobranca",
+    "nome": "Como o valor foi cobrado",
+    "tipo": "longo",
+    "ex": "o preço foi cobrado uma única vez, no valor combinado"
+   }
+  ],
+  "fatos": [
+   "A parte autora pede {pedido}, sob a alegação de falha em compra feita pela internet.",
+   "Os fatos, contudo, não ocorreram da forma narrada. Segundo apurou a parte ré, {versao}."
+  ],
+  "argumentos": [
+   {
+    "id": "classificados",
+    "titulo": "O site só publicou o anúncio, ou o negócio foi fechado por fora",
+    "topico": "Da ausência de participação na venda",
+    "marcado": false,
+    "quando": "Use se a empresa é site de anúncios e a conversa e o pagamento aconteceram fora dele.",
+    "fontes": [
+     "CDC 14 §3 II"
+    ],
+    "texto": [
+     "O fornecedor de serviços não responde quando comprovar a culpa exclusiva do consumidor ou de terceiro, nos termos do art. 14, § 3º, II, do Código de Defesa do Consumidor. Essa hipótese abrange o site que apenas publica anúncios e não intermedeia a negociação, o pagamento ou a entrega."
+    ],
+    "cite": [
+     "STJ-930907",
+     "STJ-000818586",
+     "TJSC-321732303445450005945211575652"
+    ],
+    "trechos": {
+     "STJ-930907": "Na hipótese, o recorrido adquiriu veículo anunciado na plataforma da recorrente (OLX), sendo a negociação concluída fora do ambiente virtual, sem utilização de ferramentas disponibilizadas pela plataforma. Configuração da atuação da OLX como mero site de classificados, reconhecendo-se a fraude como fato exclusivo de terceiro, apto a romper o nexo causal (art. 14, § 3º, II, do CDC).",
+     "STJ-000818586": "Não obstante a evidente relação de consumo existente, a sociedade recorrida responsável pela plataforma de anúncios \"OLX\", no presente caso, atuou como mera página eletrônica de \"classificados\", não podendo, portanto, ser responsabilizada pelo descumprimento do contrato eletrônico firmado entre seus usuários ou por eventual fraude cometida, pois não realizou qualquer intermediação dos negócios jurídicos celebrados na respectiva plataforma, visto que as contratações de produtos ou serviços foram realizadas diretamente entre o fornecedor e o consumidor.",
+     "TJSC-321732303445450005945211575652": "PLATAFORMA \"OLX\" QUE NÃO AGIU COMO INTERMEDIÁRIA DA VENDA. PAGAMENTO QUE FOI REALIZADO DIRETAMENTE AO NEGOCIANTE. AUSÊNCIA DE FALHA DO SERVIÇO DA \"OLX\"."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {participacao}. O prejuízo decorreu de conduta de terceiro, fora dos serviços prestados pela plataforma. Logo, inexiste nexo causal que justifique a condenação da parte ré."
+    ],
+    "rebate": [
+     "Embora haja decisões que condenam plataformas de venda, elas se referem a empresas que intermediaram o negócio e processaram o pagamento, atuação que não se verifica no presente caso."
+    ],
+    "contra": "Não serve para o site em que a compra e o pagamento passam pela plataforma: aí a maioria das decisões lidas condenou. O STF também disse, no Tema 987, que esses sites respondem conforme o Código de Defesa do Consumidor. Regra interna de programa de garantia não reduz os direitos de quem comprou.",
+    "aceitou": [
+     "STJ-1474530",
+     "STJ-000818586",
+     "TJSC-321730399608299639005587757137",
+     "TJSC-321732303445450005945211575652",
+     "STJ-930907",
+     "STJ-000908629",
+     "TJSC-321795810322610883664613891077",
+     "TJSC-321680725037479899016801596935"
+    ],
+    "recusou": [
+     "TJSC-321783541047306771217919754699",
+     "TJSC-321793727486591006165963563841",
+     "STJ-1468477",
+     "TJSC-321787226214134695697334825664",
+     "STJ-958395",
+     "TJSC-321793992399891432184100850554",
+     "TJSC-321779583113387509843542280336",
+     "TJSC-321759443248188463521357150857",
+     "STJ-1496748"
+    ]
+   },
+   {
+    "id": "pagamento",
+    "titulo": "Quem só processou o pagamento não responde pela entrega",
+    "topico": "Da ausência de falha no serviço de pagamento",
+    "marcado": false,
+    "quando": "Use se a empresa é banco, cartão ou intermediadora de pagamento e não vendeu o produto.",
+    "fontes": [
+     "CDC 14 §3 I II"
+    ],
+    "texto": [
+     "Nos termos do art. 14, § 3º, I e II, do Código de Defesa do Consumidor, o fornecedor de serviços não responde quando provar que o defeito inexiste ou que a culpa é exclusiva de terceiro. A empresa que apenas processa o pagamento de compra feita em loja alheia responde pelo serviço financeiro, e não pela entrega do produto."
+    ],
+    "cite": [
+     "STJ-949481",
+     "TJSC-321795204061056500407965240364"
+    ],
+    "trechos": {
+     "STJ-949481": "Ao atuar como mera administradora do cartão de crédito em compra realizada fora de seu ecossistema, a instituição de pagamento não integra a cadeia de fornecimento do produto, não podendo ser solidariamente responsabilizada por vício ou fato relacionado à entrega da mercadoria.",
+     "TJSC-321795204061056500407965240364": "A Súmula 479 do Superior Tribunal de Justiça pressupõe a ocorrência de fortuito interno, isto é, de fraude relacionada aos riscos inerentes à própria atividade da instituição financeira. No caso, não há demonstração de falha intrínseca aos serviços prestados pela ré, pois a transferência teve origem em comunicação recebida de terceiros, em contexto externo à sua esfera de atuação."
+    },
+    "caso": [
+     "No caso concreto, a parte ré {servico}. A entrega cabia ao vendedor, e o serviço de pagamento foi prestado sem falha. Logo, o pedido deve ser julgado improcedente em relação à parte ré."
+    ],
+    "rebate": [
+     "Embora haja decisões que responsabilizam empresas de pagamento, elas se referem a cobrança mantida após o aviso da fraude, a omissão na apuração do golpe ou a participação nos ganhos da venda, circunstâncias ausentes nos autos."
+    ],
+    "contra": "As decisões estão divididas, até no STJ: ele já condenou banco que manteve a cobrança depois do aviso da fraude e banco que não mostrou os extratos da conta do golpista. Prove o que a empresa fez, e quando, ao receber a reclamação.",
+    "aceitou": [
+     "STJ-949481",
+     "TJSC-321748514077357275285319871251",
+     "TJSC-321795204061056500407965240364",
+     "TJSC-321720114914132035577128767661",
+     "TJSC-321739290421960379870478100134",
+     "TJSC-321748021670834341163378753063",
+     "TJSC-321795109549154813379085747542"
+    ],
+    "recusou": [
+     "STJ-000859122",
+     "STJ-949113",
+     "TJSC-321750274219958176789562313100",
+     "STJ-000899490"
+    ]
+   },
+   {
+    "id": "golpe",
+    "titulo": "O prejuízo veio de golpe de terceiro, sem falha da empresa",
+    "topico": "Da fraude praticada por terceiro",
+    "marcado": false,
+    "quando": "Use se houve site falso, leilão falso ou pagamento a golpista que se passou pela empresa.",
+    "fontes": [
+     "CDC 14 §3 II"
+    ],
+    "texto": [
+     "O art. 14, § 3º, II, do Código de Defesa do Consumidor exclui a responsabilidade do fornecedor em caso de culpa exclusiva do consumidor ou de terceiro. A fraude praticada fora dos canais oficiais da empresa, sem falha nos seus serviços, caracteriza fortuito externo e rompe o nexo causal."
+    ],
+    "cite": [
+     "STJ-1450389",
+     "TJSC-321772545726555276867211106600",
+     "TJSC-321739290421960379870478100134"
+    ],
+    "trechos": {
+     "STJ-1450389": "O entendimento do Tribunal de origem harmoniza-se com a jurisprudência consolidada desta Corte Superior, que afasta a responsabilidade do fornecedor em casos de fraude perpetrada em ambiente virtual fora de seus canais oficiais, quando evidenciada a negligência da vítima que não se cerca das cautelas mínimas, atraindo a incidência da excludente de responsabilidade prevista no art. 14, § 3º, II, do CDC e a aplicação da Súmula n. 83 do STJ.",
+     "TJSC-321772545726555276867211106600": "AUSÊNCIA DE APARÊNCIA DE LEGITIMIDADE, FALHA NO DEVER DE SEGURANÇA OU INFORMAÇÃO, OU QUALQUER ELEMENTO QUE PERMITA ASSOCIAR A FRAUDE À ATIVIDADE EMPRESARIAL DA RÉ. HIPÓTESE DE FORTUITO EXTERNO. CONTRIBUIÇÃO DO CONSUMIDOR AO RESULTADO DANOSO AO EFETUAR PAGAMENTO A PARTICULAR E OPERAR POR MEIO DE CONTATO INVERIFICÁVEL. ROMPIMENTO DO NEXO CAUSAL.",
+     "TJSC-321739290421960379870478100134": "O caso configura fortuito externo, pois o dano não decorreu de defeito no serviço bancário, mas sim de ação criminosa de terceiros, o que afasta a responsabilidade objetiva do banco nos termos do artigo 14, § 3º, II, do Código de Defesa do Consumidor."
+    },
+    "caso": [
+     "No caso concreto, {golpe}. Não há prova de vazamento de dados, de falha de segurança nem de participação da parte ré na fraude. Logo, o prejuízo não pode ser atribuído à parte ré."
+    ],
+    "rebate": [
+     "Embora as instituições financeiras tenham o dever de prevenir golpes, a responsabilização depende de falha no serviço prestado, o que não foi demonstrado nos autos."
+    ],
+    "contra": "Houve condenação de banco que manteve a cobrança depois do aviso da fraude, de banco que não mostrou os extratos da conta do golpista e de quem publicou o anúncio falso sem conferir.",
+    "aceitou": [
+     "STJ-1513792",
+     "STJ-949481",
+     "STJ-000818586",
+     "TJSC-321748514077357275285319871251",
+     "TJSC-321732303445450005945211575652",
+     "TJSC-321772545726555276867211106600",
+     "STJ-930907",
+     "STJ-1450389",
+     "TJSC-321795204061056500407965240364",
+     "TJSC-321739290421960379870478100134",
+     "TJSC-321795810322610883664613891077",
+     "TJSC-321680725037479899016801596935",
+     "TJSC-321795109549154813379085747542"
+    ],
+    "recusou": [
+     "STJ-949113",
+     "TJSC-321797016665685427358802227630",
+     "STJ-000899490"
+    ]
+   },
+   {
+    "id": "cumprida",
+    "titulo": "O produto foi entregue, ou o preço já foi devolvido",
+    "topico": "Do cumprimento da obrigação",
+    "marcado": true,
+    "quando": "Use se há recibo de entrega, rastreamento concluído ou comprovante do estorno.",
+    "fontes": [
+     "CPC 373 II"
+    ],
+    "texto": [
+     "O art. 373, II, do Código de Processo Civil atribui à parte ré a prova do fato extintivo do direito alegado. A entrega do produto ou a devolução integral do preço satisfaz a obrigação e afasta o pedido de reparação do dano material."
+    ],
+    "cite": [
+     "TJSC-321782652165983733104632773419"
+    ],
+    "trechos": {
+     "TJSC-321782652165983733104632773419": "O reembolso integral do valor despendido, ainda que realizado após o ajuizamento da ação, repara o prejuízo patrimonial do consumidor e acarreta a perda superveniente do objeto quanto o pedido de dano material."
+    },
+    "caso": [
+     "No caso concreto, {cumprimento}. Logo, está satisfeita a obrigação, e não subsiste o pedido de restituição do preço."
+    ],
+    "rebate": [
+     "Embora haja condenações à restituição do preço, elas se referem a casos sem comprovante de entrega ou de estorno, documento que acompanha esta defesa."
+    ],
+    "contra": "Alegação sem documento não bastou: perdeu a loja que não apresentou comprovante de postagem, rastreamento ou recibo e a que segurou o dinheiro por “verificação de segurança”.",
+    "aceitou": [
+     "STJ-1473421",
+     "TJSC-321782652165983733104632773419"
+    ],
+    "recusou": [
+     "TJSC-321793992399891432184100850554",
+     "TJSC-321791381680376479221005738454"
+    ]
+   },
+   {
+    "id": "arrependimento",
+    "titulo": "Desistência fora do prazo, sem aviso claro ou de compra na loja",
+    "topico": "Da inaplicabilidade do direito de arrependimento",
+    "marcado": false,
+    "quando": "Use se o pedido se baseia na desistência em 7 dias e falta algum requisito.",
+    "fontes": [
+     "CDC 49"
+    ],
+    "texto": [
+     "O art. 49 do Código de Defesa do Consumidor condiciona o direito de arrependimento à contratação fora do estabelecimento comercial e à manifestação da desistência no prazo de sete dias. A comunicação deve ser clara e comprovada."
+    ],
+    "cite": [
+     "TJSC-321782400379507835209969580974",
+     "TJSC-321796069923891031556153754014",
+     "STJ-939486"
+    ],
+    "trechos": {
+     "TJSC-321782400379507835209969580974": "O direito de arrependimento previsto no art. 49 do CDC exige manifestação clara, objetiva e inequívoca de desistência dentro do prazo legal de sete dias, não se caracterizando por meras expressões de dúvida, hesitação negocial ou intenção de reavaliar o negócio.",
+     "TJSC-321796069923891031556153754014": "O exercício do direito de arrependimento exige prova da comunicação inequívoca ao fornecedor dentro do prazo legal, o que não foi demonstrado nos autos.",
+     "STJ-939486": "1. O art. 49 do Código de Defesa do Consumidor estabelece, de forma taxativa, o direito de arrependimento exclusivamente para contratações realizadas fora do estabelecimento comercial, visando proteger o consumidor em situações específicas de vulnerabilidade decorrentes de técnicas de venda agressivas ou da impossibilidade de avaliar adequadamente o produto ou serviço."
+    },
+    "caso": [
+     "No caso concreto, {desistencia}. Ausente requisito previsto em lei, o contrato permanece válido. Logo, não há fundamento para a devolução do preço com base no arrependimento."
+    ],
+    "rebate": [
+     "Embora a lei dispense a indicação de motivo, as decisões que reconhecem o arrependimento tratam de desistência comunicada com clareza e dentro do prazo, o que não ocorreu no presente caso."
+    ],
+    "contra": "Quem desiste não precisa dar motivo. Alegar “indícios de uso” não afastou a devolução, nem o fato de a instalação ter sido presencial quando o negócio foi fechado por mensagem.",
+    "aceitou": [
+     "TJSC-321782400379507835209969580974",
+     "STJ-939486",
+     "TJSC-321797611979333978977843994673",
+     "TJSC-321796069923891031556153754014",
+     "TJSC-321773664585795702434365713893"
+    ],
+    "recusou": [
+     "TJSC-321762272765290145477735992144",
+     "STJ-1438577",
+     "TJSC-321765474752232351993506657638",
+     "TJSC-321775839781772524680303546626"
+    ]
+   },
+   {
+    "id": "moral",
+    "titulo": "Compra não entregue não gera dano moral automático",
+    "topico": "Da inexistência de dano moral",
+    "marcado": true,
+    "quando": "Use se há pedido de dano moral sem prova de consequência concreta.",
+    "fontes": [
+     "CPC 373 I"
+    ],
+    "texto": [
+     "O descumprimento de contrato de compra não gera dano moral presumido. Compete à parte autora provar repercussão concreta sobre direitos da personalidade, por se tratar de fato constitutivo do seu direito, nos termos do art. 373, I, do Código de Processo Civil."
+    ],
+    "cite": [
+     "TJSC-321793992399891432184100850554",
+     "TJSC-321779583113387509843542280336"
+    ],
+    "trechos": {
+     "TJSC-321793992399891432184100850554": "O inadimplemento contratual não configura, por si só, dano moral. A frustração da expectativa de recebimento do produto, sua destinação como presente e as tentativas administrativas de solução, sem demonstração de repercussão concreta sobre direitos da personalidade, constituem transtornos inerentes ao descumprimento contratual e não justificam compensação extrapatrimonial.",
+     "TJSC-321779583113387509843542280336": "O inadimplemento contratual por ausência de entrega de mercadoria configura, em regra, mero dissabor. Não enseja dano moral in re ipsa sem a prova de abalo a direitos da personalidade ou essencialidade do bem."
+    },
+    "caso": [
+     "No caso concreto, {sem_dano}. Não há prova de consequência que ultrapasse os transtornos próprios do descumprimento contratual. Logo, o pedido de compensação por dano moral deve ser rejeitado."
+    ],
+    "rebate": [
+     "Embora haja condenações por dano moral em compra pela internet, elas se referem, em sua maioria, a situações agravadas, como risco à saúde e cobrança após o cancelamento, ausentes no presente caso."
+    ],
+    "contra": "Houve condenação quando o produto era falsificado e trouxe risco à saúde, quando o crédito dado no lugar do estorno também falhou e quando a cobrança continuou depois da desistência. Uma decisão condenou só pela demora e pelas tentativas sem resposta.",
+    "aceitou": [
+     "STJ-1473421",
+     "TJSC-321765474752232351993506657638",
+     "TJSC-321775839781772524680303546626",
+     "TJSC-321782652165983733104632773419",
+     "TJSC-321793992399891432184100850554",
+     "TJSC-321750274219958176789562313100",
+     "TJSC-321779583113387509843542280336",
+     "TJSC-321773664585795702434365713893"
+    ],
+    "recusou": [
+     "TJSC-321762272765290145477735992144",
+     "TJSC-321793727486591006165963563841",
+     "TJSC-321796381690480139832931550425",
+     "TJSC-321759443248188463521357150857",
+     "TJSC-321791381680376479221005738454"
+    ]
+   },
+   {
+    "id": "dobro",
+    "titulo": "A devolução é simples, não em dobro",
+    "topico": "Da restituição na forma simples",
+    "marcado": false,
+    "quando": "Use se a outra parte pede de volta o dobro do que pagou.",
+    "fontes": [
+     "CDC 42 pu"
+    ],
+    "texto": [
+     "O art. 42, parágrafo único, do Código de Defesa do Consumidor prevê a repetição em dobro para o consumidor cobrado em quantia indevida. O preço da compra era devido na data do pagamento, e a sua devolução decorre do desfazimento do contrato. Por essa razão, a restituição se faz na forma simples."
+    ],
+    "cite": [
+     "TJSC-321779583113387509843542280336",
+     "TJSC-321791381680376479221005738454"
+    ],
+    "trechos": {
+     "TJSC-321779583113387509843542280336": "A restituição de valores deve ocorrer de forma simples. A hipótese é de descumprimento de obrigação contratual e não de cobrança indevida de quantia inexistente.",
+     "TJSC-321791381680376479221005738454": "PAGAMENTO ORIGINARIAMENTE DEVIDO, SEM DEMONSTRAÇÃO DE COBRANÇA INDEVIDA NOS TERMOS DO ART. 42, PARÁGRAFO ÚNICO, DO CDC. RESTITUIÇÃO SIMPLES ADEQUADA."
+    },
+    "caso": [
+     "No caso concreto, {cobranca}. Não houve cobrança em duplicidade nem de quantia inexistente. Assim, em caso de condenação, a restituição deve corresponder ao valor efetivamente pago."
+    ],
+    "contra": "Se houve cobrança depois do cancelamento, o resultado pode mudar: uma das decisões lidas lembra que, para valores cobrados depois de 30/03/2021, a devolução em dobro não exige prova de má-fé.",
+    "aceitou": [
+     "TJSC-321793727486591006165963563841",
+     "TJSC-321765474752232351993506657638",
+     "TJSC-321779583113387509843542280336",
+     "TJSC-321791381680376479221005738454"
+    ],
+    "recusou": []
+   }
+  ],
+  "pedidos": [
+   {
+    "texto": "a improcedência dos pedidos"
+   },
+   {
+    "se": "moral",
+    "texto": "a rejeição do pedido de compensação por dano moral"
+   },
+   {
+    "se": "dobro",
+    "texto": "subsidiariamente, em caso de condenação, a limitação da restituição ao valor efetivamente pago, na forma simples"
+   }
+  ],
+  "provas": [
+   "Contrato social e procuração ou carta de preposição",
+   "Registro do anúncio e da compra no sistema",
+   "Comprovante de postagem, rastreamento e recibo de entrega",
+   "Comprovante do estorno",
+   "Conversas e protocolos do atendimento",
+   "Termos de uso e avisos de segurança do site",
+   "Registro da apuração feita depois da contestação do pagamento"
+  ]
+ }
+}
