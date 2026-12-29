@@ -128,7 +128,7 @@ function refazerPresc() {
     <div class="total-geral">
       <h2>${r.dataLimite ? "Data-limite da prescrição" : "Prazo prescricional"}</h2>
       <p class="valor-total">${r.dataLimite ? br(r.dataLimite) : esc(r.prazoTexto)}</p>
-      <p class="nota">Prazo: <b>${esc(r.prazoTexto)}</b>${r.dataLimite ? ` · Marco inicial: ${br(r.dataMarco)}${r.prescrito ? ' · Prazo ultrapassado em relação a hoje<span class="sem-impressao"> (verifique interrupções)</span>' : ""}` : ""}</p>
+      <p class="nota">${r.dataLimite ? `Prazo: <b>${esc(r.prazoTexto)}</b> · Marco inicial: ${br(r.dataMarco)}${r.prescrito ? ' · Prazo ultrapassado em relação a hoje<span class="sem-impressao"> (verifique interrupções)</span>' : ""}` : "Informe a data do marco inicial para ver o dia em que o prazo termina."}</p>
     </div>
     <div class="acoes">
       <button class="botao cheio" type="button" id="copiarPresc">Copiar memória</button>
