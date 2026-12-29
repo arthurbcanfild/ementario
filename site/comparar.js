@@ -3,7 +3,7 @@ import { num, esc, siglaBr } from "./formatar.js";
 import { faixa, porCento, NOMES_QUEM } from "./pecas.js";
 import { CONFIG, LUGAR, outroEstado } from "./config.js";
 
-export const NOMES_TRIBUNAL = { STJ: "Superior Tribunal de Justiça", TJSC: "Tribunal de Justiça de Santa Catarina", STF: "Supremo Tribunal Federal", TST: "Tribunal Superior do Trabalho", TSE: "Tribunal Superior Eleitoral", TRESC: "Tribunal Regional Eleitoral de Santa Catarina", TJDFT: "Tribunal de Justiça do Distrito Federal e dos Territórios", TJPR: "Tribunal de Justiça do Paraná", TJBA: "Tribunal de Justiça da Bahia", TJRR: "Tribunal de Justiça de Roraima", TJMS: "Tribunal de Justiça de Mato Grosso do Sul",
+export const NOMES_TRIBUNAL = { STJ: "Superior Tribunal de Justiça", TJSC: "Tribunal de Justiça de Santa Catarina", STF: "Supremo Tribunal Federal", TST: "Tribunal Superior do Trabalho", TSE: "Tribunal Superior Eleitoral", STM: "Superior Tribunal Militar", TRESC: "Tribunal Regional Eleitoral de Santa Catarina", TJDFT: "Tribunal de Justiça do Distrito Federal e dos Territórios", TJPR: "Tribunal de Justiça do Paraná", TJBA: "Tribunal de Justiça da Bahia", TJRR: "Tribunal de Justiça de Roraima", TJMS: "Tribunal de Justiça de Mato Grosso do Sul",
   TRF2: "Justiça Federal: RJ e ES", TRF4: "Justiça Federal: PR, SC e RS", TRF6: "Justiça Federal: MG" };
 export const RELACAO = { igual: "Aplicam a mesma regra", parte: "Diferem em um ponto", diferente: "Decidem de forma diferente" };
 // como outro estado se compara com o de base

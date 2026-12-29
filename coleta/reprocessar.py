@@ -15,6 +15,7 @@ import time
 
 import base
 import eleitoral
+import militar
 import regras
 import regras_tj
 import superiores
@@ -102,6 +103,8 @@ def _refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado, proce
         return e, decisao, *tjpr.classificar(e, decisao, orgao, classe)
     if tribunal in ("TSE", "TRESC"):
         return eleitoral.refazer(regras.sem_rotulo(ementa), decisao)
+    if tribunal == "STM":
+        return militar.refazer(regras.sem_rotulo(ementa), classe)
     if tribunal in ("STF", "TST"):
         return e, decisao, *superiores.classificar(e, decisao, orgao, classe, tribunal)
     return e, decisao, regras_tj.materia(e, orgao, classe, tjsc.competencia(orgao)), regras_tj.resultado(e)
@@ -125,6 +128,7 @@ def main(arquivo):
         print(f"{n} acórdãos citavam um desses processos: número retirado do texto")
     regra = f"e{regras.ESCONDE}" + (f"b{tjba.VERSAO}" if con.execute("SELECT 1 FROM acordaos WHERE tribunal IN ('TJBA','TJTO','TJRR','TJMS') LIMIT 1").fetchone() else "")
     regra += f"j{eleitoral.VERSAO}" if con.execute("SELECT 1 FROM acordaos WHERE tribunal IN ('TSE','TRESC') LIMIT 1").fetchone() else ""
+    regra += f"m{militar.VERSAO}" if con.execute("SELECT 1 FROM acordaos WHERE tribunal='STM' LIMIT 1").fetchone() else ""
     marca = "{}{}#{}#{}".format(versao(), regra, *con.execute("SELECT count(*), max(rowid) FROM acordaos").fetchone())
     if con.execute("SELECT versao FROM feito WHERE nome='regras'").fetchone() == (marca,):
         print("nada a fazer")

@@ -1,7 +1,8 @@
-name: Base da Justiça Eleitoral (TRE-SC e TSE)
+name: Base da Justiça Eleitoral e do STM
 # O site da Justiça Eleitoral não responde às máquinas do GitHub e pede confirmação de que há uma pessoa: a exportação é feita no
 # navegador e tratada fora daqui (coleta/eleitoral.py). Só a base pronta, sem o nome das partes, passa por aqui, a caminho da release:
-# eleitoral/TRESC.sqlite.xz e eleitoral/TSE.sqlite.xz, num commit que sai da branch logo depois. Os CSVs originais nunca entram.
+# eleitoral/TRESC.sqlite.xz, eleitoral/TSE.sqlite.xz ou eleitoral/STM.sqlite.xz (coleta/militar.py), num commit que sai da branch logo depois.
+# Vão só as bases presentes. Os CSVs originais nunca entram.
 on:
   push:
     branches: ["claude/**"]
@@ -17,17 +18,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ls eleitoral/*.sqlite.xz
-      - run: python3 -W ignore -m unittest -q testes/test_regras.py testes/test_eleitoral.py
-      - run: mkdir -p dados/bases && for t in TRESC TSE; do xz -dkc "eleitoral/$t.sqlite.xz" > "dados/bases/$t.sqlite"; done
-      - run: for t in TRESC TSE; do python3 -W ignore coleta/reprocessar.py "dados/bases/$t.sqlite"; done
+      - run: python3 -W ignore -m unittest -q testes/test_regras.py testes/test_eleitoral.py testes/test_militar.py
+      - run: mkdir -p dados/bases && for f in eleitoral/*.sqlite.xz; do xz -dkc "$f" > "dados/bases/$(basename "$f" .xz)"; done
+      - run: for f in dados/bases/*.sqlite; do python3 -W ignore coleta/reprocessar.py "$f"; done
       - name: Conferir
         run: |
           python3 - <<'PY'
-          import sqlite3
-          for t, minimo in (("TRESC", 4300), ("TSE", 13500)):
+          import os, sqlite3
+          for t, minimo in (("TRESC", 4300), ("TSE", 13500), ("STM", 3400)):
+              if not os.path.exists(f"dados/bases/{t}.sqlite"): continue
               c = sqlite3.connect(f"dados/bases/{t}.sqlite")
               n, de, ate, sem, rel = c.execute("SELECT count(*), min(julgado), max(julgado), sum(resultado='nao_identificado'), sum(coalesce(relator,'')='') FROM acordaos").fetchone()
               print(t, n, "acórdãos de", de, "a", ate, "| resultado não identificado:", sem, "| sem relator:", rel)
               assert n >= minimo and sem < n * 0.03 and rel < n * 0.03, "números fora do esperado: não envio"
           PY
-      - run: for t in TRESC TSE; do coleta/estado.sh enviar "$t"; done
+      - run: for f in dados/bases/*.sqlite; do coleta/estado.sh enviar "$(basename "$f" .sqlite)"; done

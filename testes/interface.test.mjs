@@ -97,6 +97,7 @@ test("Justiça Eleitoral: citação e referência com a sigla e a classe por ext
   assert.match(referenciaAbnt(d("TSE", "ED-AgR-AREspE 0600001-02.2024.6.26.0001")), /^BRASIL\. Tribunal Superior Eleitoral.*Embargos de Declaração no Agravo Regimental no Agravo em Recurso Especial Eleitoral 0600001/);
   assert.match(referenciaAbnt(d("TSE", "Ref-Rp 0600001-02.2024.6.00.0000")), /Referendo na Representação/); assert.match(referenciaAbnt(d("TSE", "ED-PC-PP 0600001-02.2024.6.00.0000")), /Embargos de Declaração na Prestação de Contas Anual 0600001/); assert.match(referenciaAbnt(d("TSE", "AgR-RO-El 0600001-02.2024.6.26.0001")), /Agravo Regimental no Recurso Ordinário Eleitoral/);
   assert.match(referenciaAbnt(d("TRESC", "Recurso Eleitoral 0600001-02.2024.6.24.0001")), /^SANTA CATARINA\. Tribunal Regional Eleitoral de Santa Catarina/);
+  const m = d("STM", "Apelação Criminal 7000001-02.2024.7.10.0010"); assert.match(citacao(m), /STM, Apelação Criminal .*Rel\. Min\. Fulano/); assert.match(referenciaAbnt(m), /^BRASIL\. Superior Tribunal Militar/); assert.equal(tribunalDoNumero("70000010220247100010", ["STM", "TSE"]), "STM");
 });
 
 test("trecho colado: acha os assuntos escritos nele, sem repetir a mesma ideia, e aponta o tema pronto", () => {

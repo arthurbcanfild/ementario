@@ -53,7 +53,7 @@ export function separarTopicos(texto) {
   return r.map((t) => ({ titulo: comeco(t.texto), texto: t.texto }));
 }
 
-const TRIBUNAL = /^\s*(?:,\s*)?(?:\/\s*|d[oa] (?:c\.?\s*|e\.?\s*|colendo |egr[ée]gio )?)(STJ|STF|TST|TSE|TJSC|TNU|Superior Tribunal de Justi[çc]a|Supremo Tribunal Federal)\b/i;
+const TRIBUNAL = /^\s*(?:,\s*)?(?:\/\s*|d[oa] (?:c\.?\s*|e\.?\s*|colendo |egr[ée]gio )?)(STJ|STF|TST|TSE|STM|TJSC|TNU|Superior Tribunal de Justi[çc]a|Supremo Tribunal Federal)\b/i;
 const SIGLA = { "superior tribunal de justiça": "STJ", "supremo tribunal federal": "STF" };
 const NORMAS = [["CDC", /^(?:CDC|C[óo]digo de Defesa do Consumidor)/i], ["CPC", /^(?:N?CPC|(?:Novo )?C[óo]digo de Processo Civil)/i], ["CPP", /^(?:CPP|C[óo]digo de Processo Penal)/i], ["LEP", /^(?:LEP|Lei de Execu[çc](?:[ãa]o|[õo]es) Pena(?:l|is))/i],
   ["CLT", /^(?:CLT|Consolida[çc][ãa]o das Leis do Trabalho)/i], ["CTN", /^(?:CTN|C[óo]digo Tribut[áa]rio Nacional)/i], ["CTB", /^(?:CTB|C[óo]digo de Tr[âa]nsito)/i], ["ECA", /^(?:ECA|Estatuto da Crian[çc]a)/i],
