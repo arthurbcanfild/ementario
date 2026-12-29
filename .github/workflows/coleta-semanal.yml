@@ -16,26 +16,10 @@ permissions:
 concurrency: { group: coleta, cancel-in-progress: false }
 jobs:
   recesso: { uses: ./.github/workflows/recesso.yml }
-  # Só na coleta da semana: mudança no site ou sem_coleta usa a base guardada, sem pedir nada ao STJ.
-  stj:
-    needs: recesso
-    if: github.event_name != 'push' && !inputs.sem_coleta && needs.recesso.outputs.parado != 'sim'
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    env:
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 -m unittest -q testes/test_regras.py
-      - run: coleta/estado.sh baixar STJ
-      - run: python3 coleta/baixar_stj.py dados/stj dados/bases/STJ.sqlite
-      - run: python3 coleta/importar_stj.py dados/stj dados/bases/STJ.sqlite
-      - run: python3 coleta/reprocessar.py dados/bases/STJ.sqlite
-      - run: coleta/estado.sh enviar STJ
-  # Monta o site inteiro. Se o STJ não responder, vale a base guardada; se a montagem ou a conferência falhar, o site publicado fica como estava.
+  # Monta o site inteiro com as bases guardadas (o STJ é lido antes, na Coleta dos tribunais); se a montagem ou a conferência falhar, o site publicado fica como estava.
   site:
-    needs: [recesso, stj]
-    if: ${{ !cancelled() && needs.recesso.outputs.parado != 'sim' }}
+    needs: recesso
+    if: needs.recesso.outputs.parado != 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs: { publicar: "${{ steps.pode.outputs.publicar }}" }
@@ -90,14 +74,12 @@ jobs:
             rm -rf dados/pronto "$RUNNER_TEMP/site.zip"
             echo "Refazendo o site inteiro."
           fi
-      - if: needs.stj.result == 'failure'
-        run: echo "::warning::A coleta do STJ falhou. O site foi montado com a base guardada."
       # Bases já tratadas pelas regras de agora: ficam guardadas, e só mudam quando muda a base ou o código da coleta.
       - id: chave
         if: steps.modo.outputs.rapido != 'sim'
         run: |
           cat > "$RUNNER_TEMP/chave.sh" <<'FIM'
-          ids=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/base" -q '[.assets[]|select(.name|test("^(STF|STJ|TJSC|TJSC-novo|TJSC-inicio)[.]sqlite[.]zst$"))|.id]|sort|join("-")')
+          ids=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/base" -q '[.assets[]|select(.name|test("^(STF|STJ|STJ-integras-20[0-9]+|TJSC|TJSC-novo|TJSC-inicio)[.]sqlite[.]zst$"))|.id]|sort|join("-")')
           echo "chave=bases-$(cat coleta/*.py coleta/estado.sh | sha256sum | cut -c1-16)-$ids"
           FIM
           bash -e "$RUNNER_TEMP/chave.sh" >> "$GITHUB_OUTPUT"
@@ -106,7 +88,9 @@ jobs:
         uses: actions/cache/restore@v4
         with: { path: dados/bases, key: "${{ steps.chave.outputs.chave }}" }
       - if: steps.modo.outputs.rapido != 'sim' && steps.guardadas.outputs.cache-hit != 'true'
-        run: for t in STF STJ TJSC TJSC-novo TJSC-inicio; do coleta/estado.sh baixar $t; done   # TJSC-novo só existe depois da primeira coleta
+        run: |
+          integras=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/base" -q '.assets[].name' | grep -oE '^STJ-integras-20[0-9]+' | sort -u)
+          for t in STF STJ $integras TJSC TJSC-novo TJSC-inicio; do coleta/estado.sh baixar $t; done
       - name: Aplicar as regras atuais às bases
         if: steps.modo.outputs.rapido != 'sim'
         run: ls dados/bases/*.sqlite | xargs -P3 -I{} python3 coleta/reprocessar.py {}
@@ -143,11 +127,15 @@ jobs:
           [ -z "$refazer" ] || echo "::warning::Há tema de Entendimentos para refazer. Veja o resumo desta execução."
           echo "resumos conferidos: $certos de $todos"
           [ "$certos" = "$todos" ] || { grep -v -h "^  regra" conf-*.txt | grep -v ": ok" | head -40; exit 1; }
-      # A parte nova do TJSC mora no jurisprudencia-dados-4 e o começo dos cinco anos, no -6, quando já estiverem publicados lá; senão, ficam aqui mesmo.
+      # A parte nova do TJSC mora no jurisprudencia-dados-4 e o começo dos cinco anos, no -6; as íntegras do STJ, no -6 e no -10.
+      # O que ainda não estiver publicado lá fica aqui mesmo.
       - if: steps.modo.outputs.rapido != 'sim'
         run: |
           [ ! -d dados/pronto/dados/TJSC-novo ] || node indexador/mudar.mjs dados/pronto/dados TJSC-novo https://arthurbcanfild.github.io/jurisprudencia-dados-4/
           [ ! -d dados/pronto/dados/TJSC-inicio ] || node indexador/mudar.mjs dados/pronto/dados TJSC-inicio https://arthurbcanfild.github.io/jurisprudencia-dados-6/
+          for d in dados/pronto/dados/STJ-integras-*/; do
+            [ ! -d "$d" ] || node indexador/mudar.mjs dados/pronto/dados "$(basename "$d")" https://arthurbcanfild.github.io/jurisprudencia-dados-6/ https://arthurbcanfild.github.io/jurisprudencia-dados-10/
+          done
       - name: Consolidar os índices legislativos e de citações com a cobertura final
         if: steps.modo.outputs.rapido != 'sim'
         env:

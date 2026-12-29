@@ -2,7 +2,7 @@
  "STF": {"nome": "Supremo Tribunal Federal", "fonte": "Pesquisa pública de jurisprudência do STF", "url": "https://jurisprudencia.stf.jus.br/pages/search", "licenca": "",
   "aviso": "acórdãos do plenário e das turmas. Decisões de um ministro só ficam de fora. Processos em sigilo, quando entram, aparecem só com a ementa, sem número."},
  "STJ": {"nome": "Superior Tribunal de Justiça", "fonte": "Portal de Dados Abertos do STJ", "url": "https://dadosabertos.web.stj.jus.br/group/jurisprudencia", "licenca": "CC-BY",
-  "aviso": "a partir de junho de 2026 o tribunal passou a publicar muito mais acórdãos nos dados abertos; antes, só uma seleção. O salto em 2026 não quer dizer que houve mais julgamentos."},
+  "aviso": "em alguns dias de 2026, principalmente de 27/11 em diante, o tribunal ainda não divulgou o texto de todos os acórdãos nos dados abertos. Eles entram quando forem divulgados."},
  "TJSC": {"nome": "Tribunal de Justiça de Santa Catarina", "fonte": "Pesquisa pública de jurisprudência (portal antigo)", "url": "https://busca.tjsc.jus.br/jurisprudencia/", "licenca": "", "maximo": 480000,
   "aviso": "acórdãos das câmaras. Desde outubro de 2025 há mais agravos internos e embargos de declaração, quase sempre negados, e por isso o percentual de aceitos parece menor. Família, infância e crimes sexuais entram pela ementa que o tribunal publica, com os nomes escondidos; o inteiro teor deles não é aberto. As turmas recursais dos juizados estão à parte, na sigla TRSC."},
  "TRSC": {"nome": "Turmas recursais dos juizados especiais de Santa Catarina", "fonte": "Pesquisa pública de jurisprudência do TJSC", "url": "https://eprocwebcon.tjsc.jus.br/consulta2g/externo_controlador.php?acao=jurisprudencia@jurisprudencia/pesquisar", "licenca": "", "padrao": false,
