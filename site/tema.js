@@ -178,7 +178,7 @@ function ligarFerramenta() { const f = ferramentaDe(T.slug); if (f) $("resumo").
 // Tema que já tem modelo de petição ganha o atalho; a lista vem do índice publicado
 async function ligarPeticao() {
   try {
-    const r = await fetch("peticoes/indice.json"), m = r.ok && (await r.json()).find((x) => x.slug === T.slug); if (!m) return;
+    const r = await fetch("peticoes/indice.json"), m = r.ok && (await r.json()).find((x) => (x.tema ?? x.slug) === T.slug); if (!m) return;
     $("resumo").insertAdjacentHTML("afterend", `<a class="chamada-ia" href="peticoes.html?t=${m.slug}"><b>Monte a petição deste tema</b><span>Inicial ou contestação com a lei, as súmulas e as decisões. Você completa os fatos e baixa em Word.</span></a>`);
   } catch { /* sem a lista, a página segue sem o atalho */ }
 }
