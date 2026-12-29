@@ -11729,17 +11729,32 @@
   "slug": "bloqueio-conta-bancaria",
   "titulo": "Conta bloqueada pelo banco",
   "area": "Bancário",
-  "pergunta": "Quando o banco responde por bloquear conta bancária, encerrar conta ou reter salário e valores do cliente?",
+  "pergunta": "Quando o banco responde por bloquear ou encerrar a conta, ou por ficar com o salário e o saldo do cliente?",
   "apelidos": "conta bloqueada, retenção de salário, encerramento unilateral de conta, suspeita de fraude, conta-salário, dano moral bancário, bloqueio indevido de conta bancária ou retenção de saldo pelo banco",
   "pesquisa": "bloqueio \"conta corrente\" banco",
   "tambem": [
    "\"encerramento\" \"conta corrente\" banco",
    "\"retenção de salário\" banco",
-   "\"bloqueio\" \"conta bancária\" instituição financeira"
+   "\"bloqueio\" \"conta bancária\" instituição financeira",
+   "\"encerramento unilateral\" conta",
+   "\"encerramento de conta\" notificação",
+   "\"resilição unilateral\" \"conta corrente\"",
+   "\"retenção de salário\"",
+   "\"conta salário\" retenção",
+   "\"conta salário\" portabilidade",
+   "\"bloqueio\" conta suspeita fraude",
+   "\"bloqueio\" \"conta digital\"",
+   "\"retenção de saldo\"",
+   "\"instituição de pagamento\" bloqueio conta",
+   "\"bloqueio\" \"conta de pagamento\"",
+   "encerramento \"conta corrente\" notificação",
+   "\"Tema 1.119\" conta",
+   "\"portabilidade\" \"conta salário\" banco",
+   "encerramento \"conta bancária\" consumidor banco"
   ],
-  "noTitulo": "bloqueio|encerramento|retencao|conta bancaria|conta corrente|conta.?salario|bancari",
-  "noTexto": "bloqueio|retencao|encerramento|conta bancaria|conta corrente|conta.?salario",
-  "foraDoTitulo": "sisbajud|bacenjud|penhora|execucao fiscal|tributari|(?<!clausula )\\bpenal\\b|crime|trabalhist|direito do trabalho|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
+  "noTitulo": "bloque|encerramento|encerrad|resilicao unilateral|cancelamento unilateral|cancelamento (?:de|da) conta|suspensao (?:de|da) conta|retencao|retid|reter|desconto integral|conta.?salario|conta.?(?:digital|corrente|bancaria|de pagamento)|contas.?(?:bancarias|correntes|digitais)|instituicao de pagamento|(?:liberacao|devolucao) de valores|direito (?:processual civil e )?bancario|servicos? bancario|obrigacao de fazer|bancario e consumidor|quantum fixado|\\b(?:tema|489 e|arts?)$",
+  "noTexto": "(?:bloquei\\w*|desbloquei\\w*|indisponibilidade|resilicao unilateral|encerramento|encerrou|encerrar|suspensao|cancelamento)[^.;]{0,60}\\b(?:contas?\\b(?! de luz)|saldos?\\b|relacao bancaria|servicos? bancario)|\\bcontas?\\b[^.;]{0,50}(?:bloquead|encerrad|bloqueio|encerramento|cancelada)|bloqueio de (?:cartao|valores|numerario)|(?:retencao|retev\\w*|\\breter\\b|retid\\w+|apropriacao|desconto integral)[^.;]{0,60}(?:salari|saldo|remunerac|provento|\\bconta|beneficio|numerario|verba)|(?:retencao|desbloqueio|bloqueio)[^.;]{0,20}(?:de|dos|d[eo]s?) valores|(?:valores|recursos|quantia|saldo|numerario|dinheiro)[^.;]{0,30}(?:bloquead|retid|indisponiveis)",
+  "foraDoTitulo": "sisbajud|apostas|armazenamento em nuvem|endereco eletronico|hipoteca|alienacao fiduciaria|expurgos|bacenjud|penhor|execucao fiscal|tributari|(?<!clausula )\\bpenal\\b|apelacao criminal|trabalhist|direito do trabalho|direito previdenciario|previdencia (?:privada|complementar)|acidentari|embargos (?:de terceiro|a execucao)|execucao de titulo|acao de execucao|cumprimento (?:provisorio )?de sentenca|liquidacao de sentenca|conflito (?:negativo )?de competencia|recuperacao judicial|recuperanda|improbidade|bloqueio cautelar de ativos|bloqueio de ativos financeiros|\\barresto\\b|\\bsequestro\\b|bloqueio judicial|acao monitoria|prestacao de contas|exigir contas|desapropria|inquerito|motorista|imobiliari|locacao|administrativo|fraude a execucao|telefonia|determinacao judicial|(?:determin\\w+|deferiu|indeferiu)[^.]{0,60}\\bo bloqueio|pedido de bloqueio|nome de terceiro|^(?!.*(?:bloque|encerr|retencao|retid)).*(?:golpe|fraude bancaria|fraude na abertura|abertura irregular|consignado|gratuidade|justica gratuita)",
   "lados": {
    "favor": "Condenaram o banco pelo bloqueio ou retenção",
    "contra": "Mantiveram o ato do banco ou afastaram o dano moral"
@@ -11755,27 +11770,35 @@
   "recortes": [
    {
     "nome": "Bloqueio por suspeita de fraude ou segurança",
-    "regra": "suspeita de fraude|seguranca|movimentacao atipica|prevencao|medida cautelar"
+    "regra": "suspeita de (?:fraude|golpe|irregularidade|uso indevido|ilicit)|movimentac(?:ao|oes) (?:atipica|suspeita)|bloqueio (?:preventivo|cautelar)|medida de seguranca|mecanismo especial de devolucao"
    },
    {
-    "nome": "Encerramento unilateral de conta sem aviso prévio",
-    "regra": "encerramento unilateral|notificacao previa|aviso previo|desinteresse comercial"
+    "nome": "Conta encerrada pelo banco",
+    "regra": "(?:encerramento|resilicao|cancelamento|rescisao)[^.;]{0,30}unilateral|unilateral[^.;]{0,30}(?:encerramento|resilicao|cancelamento|rescisao)|notificacao previa|aviso previo|desinteresse comercial"
    },
    {
-    "nome": "Retenção de salário ou proventos para cobrir dívida",
-    "regra": "retencao de salario|conta.?salario|proventos|verba alimentar|limite de 30"
+    "nome": "Salário retido para pagar dívida",
+    "regra": "retencao[^.;]{0,40}(?:salari|provento|remunerac|beneficio|verba)|conta.?salario|tema (?:n\\.? ?)?1\\.?085|desconto integral"
    },
    {
-    "nome": "Dano moral pelo bloqueio prolongado ou indevido",
-    "regra": "dano moral|danos morais|indevid|bloqueio prolongado|verba alimentar"
+    "nome": "Dano moral",
+    "regra": "danos? mora"
    },
    {
-    "nome": "Ordem judicial vs. ato próprio do banco",
-    "regra": "ordem judicial|determinacao judicial|exercicio regular"
+    "nome": "Conta de empresa",
+    "regra": "pessoa juridica|empresa autora|autora empresa|empresaria?l"
+   },
+   {
+    "nome": "Cobrança depois de encerrada a conta",
+    "regra": "(?:pedido|solicitacao|requerimento)[^.;]{0,30}encerramento|conta (?:inativa|encerrada)|apos o encerramento"
    }
   ],
   "sumulas": [],
-  "temas": [],
+  "temas": [
+   1085,
+   1119,
+   1490
+  ],
   "vigiar": "bloqueio.*conta bancaria|encerramento unilateral.*conta|retencao.*salario.*banco"
  },
  {
@@ -13021,20 +13044,23 @@
   "slug": "tutela-de-urgencia",
   "titulo": "Tutela de urgência (liminar)",
   "area": "Processo civil",
-  "pergunta": "Quando o juiz deve conceder liminar (tutela de urgência) e quando a tutela antecedente se estabiliza?",
-  "apelidos": "liminar, art. 300 do CPC, probabilidade do direito, perigo de dano, irreversibilidade, estabilização da tutela, art. 304, tutela de urgência liminar requisitos e estabilização",
+  "pergunta": "Quando o juiz concede a liminar (tutela de urgência) e quando nega?",
+  "apelidos": "liminar, decisão liminar, pedido urgente, antecipação de tutela, art. 300 do CPC, probabilidade do direito, perigo de dano, irreversibilidade, tutela antecedente, estabilização da tutela, art. 303, art. 304, requisitos da liminar",
   "pesquisa": "\"tutela de urgência\" \"probabilidade do direito\"",
   "tambem": [
    "\"estabilização da tutela\" \"art. 304\" CPC",
    "\"tutela de urgência\" \"perigo de dano\" \"irreversibilidade\"",
-   "\"tutela antecipada\" \"art. 300\" requisitos"
+   "\"tutela antecipada\" \"art. 300\" requisitos",
+   "tutela antecipada antecedente estabilização contestação",
+   "tutela \"caráter antecedente\" estabilização recurso",
+   "tutela antecedente aditamento \"petição inicial\" extinção"
   ],
-  "noTitulo": "tutela de urgencia|tutela antecipada|liminar|estabilizacao da tutela",
+  "noTitulo": "tutelas? (?:provisoria|de urgencia|antecipada|antecedente|cautelar|recursal)|antecipacao d[ao]s? (?:efeitos da )?tutela|\\bliminar|estabilizacao",
   "noTexto": "tutela de urgencia|tutela antecipada|art\\.? ?300|art\\.? ?304|probabilidade do direito|perigo de dano",
-  "foraDoTitulo": "(?<!clausula )\\bpenal\\b|crime|trabalhist|direito do trabalho|direito previdenciario|previdencia (?:privada|complementar)|acidentari|tributari|saude|plano de saude|medicamento",
+  "foraDoTitulo": "(?<!clausula )\\bpenal\\b|crime|apelacao criminal|medidas? protetivas? de urgencia|trabalhist|direito do trabalho|^(?!.*estabilizac).*(?:direito previdenciario|previdencia (?:privada|complementar)|acidentari|tributari|saude|medicamento)",
   "lados": {
-   "favor": "Concederam ou mantiveram a tutela de urgência",
-   "contra": "Indeferiram ou revogaram a tutela de urgência"
+   "favor": "Deram ou mantiveram a liminar",
+   "contra": "Negaram ou derrubaram a liminar"
   },
   "partes": {
    "autor": "autor(?:a|es)?|requerente|consumidor(?:a|es)?",
@@ -13055,7 +13081,7 @@
    },
    {
     "nome": "Estabilização da tutela antecedente (art. 304)",
-    "regra": "estabilizacao|art\\.? ?304|antecedente|impugnacao|contestacao"
+    "regra": "estabiliza[a-z]* d|arts?\\.? ?30[34]\\b|(?:carater|tutela|cautelar|antecipada|urgencia) antecedente"
    },
    {
     "nome": "Necessidade de dilação probatória (cognição sumária)",
@@ -13063,7 +13089,7 @@
    },
    {
     "nome": "Revisão no STJ (Súmula 735 STF / Súmula 7 STJ)",
-    "regra": "sumula 735|sumula 7|precari|liminar"
+    "regra": "735|sumulas? (?:n[.o]* ?)?7\\b"
    }
   ],
   "sumulas": [],
@@ -13074,15 +13100,26 @@
   "slug": "multa-diaria-astreintes",
   "titulo": "Multa diária (astreintes)",
   "area": "Processo civil",
-  "pergunta": "Quando o juiz pode reduzir, limitar ou afastar a multa diária (astreintes) acumulada por descumprimento de ordem judicial?",
-  "apelidos": "astreintes, multa cominatória, art. 537 do CPC, enriquecimento sem causa, coisa julgada, Tema 706, Tema 98, intimação pessoal, multa diária astreintes redução teto e cobrança",
+  "pergunta": "Quando a multa diária (astreintes) pode ser cobrada e quando o juiz pode reduzir, limitar ou afastar o valor?",
+  "apelidos": "astreintes, multa cominatória, art. 537 do CPC, enriquecimento sem causa, coisa julgada, Tema 706, Tema 98, intimação pessoal, multa diária astreintes redução teto e cobrança, Súmula 410, Tema 1.296, Tema 1.442, multa vencida",
   "pesquisa": "astreintes redução \"multa diária\"",
   "tambem": [
    "astreintes \"coisa julgada\" \"Tema 706\"",
    "astreintes \"enriquecimento sem causa\" desproporcional",
-   "\"multa cominatória\" \"art. 537\" redução"
+   "\"multa cominatória\" \"art. 537\" redução",
+   "astreintes \"multa vencida\"",
+   "astreintes vencidas",
+   "\"multa cominatória\" vencida revisão",
+   "astreintes \"intimação pessoal\"",
+   "astreintes \"cumprimento provisório\"",
+   "astreintes \"cumprimento de sentença\" valor",
+   "astreintes \"execução provisória\"",
+   "astreintes \"recursos especiais repetitivos\"",
+   "astreintes \"confirmação\" \"sentença de mérito\"",
+   "astreintes \"exibição de documentos\"",
+   "\"multa cominatória\" \"intimação pessoal\""
   ],
-  "noTitulo": "astreinte|multa cominatoria|multa diaria",
+  "noTitulo": "astreinte|multa cominatoria|multa diaria|recurso especial repetitivo\\. tema n",
   "noTexto": "astreinte|multa cominatoria|multa diaria|art\\.? ?537|tema 706",
   "foraDoTitulo": "trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
   "lados": {
@@ -13103,20 +13140,28 @@
     "regra": "reducao|exorbitan|desproporcional|enriquecimento sem causa|art\\.? ?537,? ?§ ?1"
    },
    {
+    "nome": "Multa já vencida: dá para reduzir? (Tema 1.442)",
+    "regra": "(?:multas?|astreintes?|valor(?:es)?|parcelas?|montante) (?:cominatorias? |periodicas? |diarias? )?(?:\\(astreintes\\) )?(?:ja )?(?:vencid|vincend)|1\\.?442|1\\.?766\\.?665|reducao retroativa|revisao retroativa"
+   },
+   {
     "nome": "Não faz coisa julgada nem preclui (Tema 706)",
-    "regra": "tema 706|coisa julgada|preclusao|modificavel"
+    "regra": "tema (?:n\\. |n[ºo] )?706|coisa julgada|preclu"
    },
    {
-    "nome": "Astreintes contra a Fazenda Pública (Tema 98)",
-    "regra": "tema 98|fazenda publica|ente publico|estado|municipio"
+    "nome": "Cobrança antes do fim do processo",
+    "regra": "cumprimento provisorio|execucao provisoria|537,? ?§ ?3|tema (?:n\\. |n[ºo] )?743"
    },
    {
-    "nome": "Exigência de intimação prévia (Súmula 410)",
-    "regra": "sumula 410|intimacao pessoal|termo inicial"
+    "nome": "Intimação pessoal (Súmula 410 e Tema 1.296)",
+    "regra": "sumula (?:n\\. |n[ºo] )?410|intimacao pessoal|1\\.?296|domicilio judicial eletronico"
    },
    {
-    "nome": "Exibição de documentos (Súmula 372 / Tema 705 / 1000)",
-    "regra": "sumula 372|tema 705|tema 1000|exibicao de documento"
+    "nome": "Multa contra o poder público (Tema 98)",
+    "regra": "tema (?:n\\. |n[ºo] )?98\\b|fazenda publica|ente publico|\\bmunicipio (?:de|reu|executado|agravante|apelante)|estado de santa catarina"
+   },
+   {
+    "nome": "Exibição de documentos (Súmula 372 e Tema 1.000)",
+    "regra": "sumula (?:n\\. |n[ºo] )?372|tema (?:n\\. |n[ºo] )?705|tema (?:n\\. |n[ºo] )?1\\.?000|exibicao (?:de|dos?|judicial de) (?:documento|imagen|contrato)"
    }
   ],
   "sumulas": [
@@ -13125,9 +13170,14 @@
   ],
   "temas": [
    98,
+   149,
    705,
    706,
-   1000
+   743,
+   1000,
+   1296,
+   1442,
+   1448
   ],
   "vigiar": "astreintes|multa cominatoria|multa diaria.*537"
  },
@@ -13215,7 +13265,7 @@
   "slug": "penhora-poupanca",
   "titulo": "Penhora de poupança até 40 salários mínimos",
   "area": "Processo civil",
-  "pergunta": "Quando valores de até 40 salários mínimos em poupança, conta corrente ou aplicações são impenhoráveis?",
+  "pergunta": "Quando o dinheiro guardado até 40 salários mínimos fica protegido da penhora?",
   "apelidos": "art. 833, X, do CPC, 40 salários mínimos, SISBAJUD, conta corrente, conta poupança, Tema 1235, Tema 1285, reserva financeira, impenhorabilidade de poupança e valores até 40 salários mínimos",
   "pesquisa": "\"40 salários mínimos\" impenhorabilidade",
   "tambem": [
@@ -13223,12 +13273,12 @@
    "\"Tema 1235\" penhora \"40 salários mínimos\"",
    "\"Tema 1285\" poupança impenhorabilidade"
   ],
-  "noTitulo": "impenhorab|penhora|40 salarios|quarenta salarios|poupanca|sisbajud",
-  "noTexto": "40 salarios|quarenta salarios|art\\.? ?833,? ?x|tema 1235|tema 1285|poupanca",
-  "foraDoTitulo": "trabalhist|direito do trabalho|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari|bem de familia",
+  "noTitulo": "impenhorab|penhora|(?:40|quarenta)\\)? salarios|poupanca|sisbajud|bacenjud|1\\.?(?:235|285)\\b|(?:repetitivos|seguimento)\\. tema$|proposta de afetacao|agravo de instrumento[ .(-]+(?:previsao no )?art\\.?$|(?:bloque|constri).{0,60}(?:valor|numerario|ativos|conta|quantia)|(?:valor|numerario|ativos|conta|quantia).{0,60}(?:bloque|constri)",
+  "noTexto": "(?:40|quarenta)\\)? salarios|art\\.? ?833,? ?x\\b|tema (?:n\\.? ?)?1\\.?(?:235|285)\\b|poupanca",
+  "foraDoTitulo": "direito do trabalho|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|acidentari|bem de familia",
   "lados": {
-   "favor": "Reconheceram a impenhorabilidade e desbloquearam o valor",
-   "contra": "Mantiveram a penhora do valor"
+   "favor": "Protegeram o dinheiro",
+   "contra": "Mantiveram a penhora"
   },
   "partes": {
    "autor": "executad[oa]|devedor(?:a|es)?|agravante",
@@ -13241,11 +13291,11 @@
   "recortes": [
    {
     "nome": "Extensão a conta corrente, CDB e aplicações (Tema 1285)",
-    "regra": "tema 1285|conta.?corrente|aplicac|cdb|papel.?moeda|reserva"
+    "regra": "tema (?:n\\.? ?)?1\\.?285|conta.?corrente|aplicac|\\bcdb\\b|papel.?moeda|reserva"
    },
    {
     "nome": "Não reconhecida de ofício / preclusão (Tema 1235)",
-    "regra": "tema 1235|de oficio|preclusao|primeiro momento|nao e materia de ordem publica"
+    "regra": "tema (?:n\\.? ?)?1\\.?235|de oficio|preclusao|primeiro momento|nao e materia de ordem publica"
    },
    {
     "nome": "Abuso, má-fé ou fraude (afastamento da proteção)",
@@ -13253,17 +13303,18 @@
    },
    {
     "nome": "Pessoa jurídica / empresário individual",
-    "regra": "pessoa juridica|empresa|tema 1484|mei|empresario"
+    "regra": "pessoas? juridicas?|\\bempresas?\\b|tema 1\\.?484|\\bmei\\b|microempreendedor|empresari"
    },
    {
-    "nome": "Exceção de prestação alimentícia",
-    "regra": "aliment|pensao|prestacao alimenticia|art\\.? ?833,? ?§ ?2"
+    "nome": "Dívida de pensão alimentícia",
+    "regra": "(?:execucao|debito|divida|credito|obrigacao|pagamento|cumprimento de sentenca) de (?:alimentos|pensao|prestac(?:ao|oes) alimenticias?)|(?:prestacao|pensao) alimenticia|833,? ?§ ?2|§ ?2.{0,4} do (?:art|mesmo|citado)"
    }
   ],
   "sumulas": [],
   "temas": [
    1235,
    1285,
+   1383,
    1484
   ],
   "vigiar": "40 salarios minimos.*penhora|impenhorabilidade.*poupanca"
@@ -13509,16 +13560,17 @@
   "titulo": "Multa de 10% para quem não paga a condenação",
   "area": "Processo civil",
   "pergunta": "Quando incide a multa de 10% e os honorários de 10% no cumprimento de sentença e quando o depósito em juízo evita a multa?",
-  "apelidos": "art. 523, § 1º, do CPC, prazo de 15 dias, depósito para garantia do juízo, cumprimento provisório, impugnação, pagamento voluntário, multa de 10% e honorários no cumprimento de sentença art. 523 do cpc",
+  "apelidos": "art. 523, § 1º, do CPC, prazo de 15 dias, depósito para garantia do juízo, cumprimento provisório, impugnação, pagamento voluntário, multa de 10% e honorários no cumprimento de sentença art. 523 do cpc, Tema 677, seguro garantia, recuperação judicial, Fazenda Pública, RPV",
   "pesquisa": "\"art. 523\" multa \"cumprimento de sentença\"",
   "tambem": [
    "\"art. 523\" \"10%\" \"depósito\" \"garantia do juízo\"",
    "\"art. 523\" \"cumprimento provisório\" multa honorários",
-   "\"art. 523\" \"intimação\" \"15 dias\" multa"
+   "\"art. 523\" \"intimação\" \"15 dias\" multa",
+   "\"art. 523\" multa honorários"
   ],
   "noTitulo": "523|cumprimento de sentenca|multa.*10%",
   "noTexto": "art\\.? ?523|523,? ?§ ?1|multa de 10%|quinze dias|15 dias",
-  "foraDoTitulo": "trabalhist|direito do trabalho|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari|tributari|alimentos",
+  "foraDoTitulo": "trabalhist|direito do trabalho|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|acidentari|tributari|alimentos|agravo retido",
   "lados": {
    "favor": "Mantiveram ou aplicaram a multa e honorários de 10%",
    "contra": "Afastaram a multa ou os honorários do art. 523"
@@ -13533,28 +13585,48 @@
   },
   "recortes": [
    {
-    "nome": "Depósito apenas para garantia (não elide a multa)",
-    "regra": "garantia do juizo|nao elide|condicionad|levantamento|pagamento voluntario"
+    "nome": "Depósito para garantia ou pagamento",
+    "regra": "garantia do juizo|garantir o juizo|para garantia|seguro.garantia|tema (?:repetitivo )?(?:n\\. ?)?677|depositad[oa] em garantia|deposito (?:judicial )?(?:em|como|a titulo de) garantia"
    },
    {
-    "nome": "Cumprimento provisório de sentença (art. 520)",
-    "regra": "cumprimento provisorio|art\\.? ?520|provisoria"
+    "nome": "Cumprimento provisório",
+    "regra": "cumprimento provisorio|execucao provisoria|art\\.? ?520"
    },
    {
-    "nome": "Pagamento parcial (incidência sobre o saldo)",
-    "regra": "parcial|remanescente|art\\.? ?523,? ?§ ?2|excesso de execucao"
+    "nome": "Pagamento parcial",
+    "regra": "pagamento parcial|deposito parcial|parcial da divida|saldo remanescente|montante remanescente|valor remanescente|incontrovers|523,? ?§ ?2"
    },
    {
-    "nome": "Intimação do devedor e termo inicial dos 15 dias",
-    "regra": "intimacao|diario da justica|advogado|15 dias|quinze dias|termo inicial"
+    "nome": "Erro ou excesso na conta",
+    "regra": "excesso d[ae] execucao|contadoria|memoria de calculo|erro (?:material )?n?[od]?[os]? ?calculos?|criterios? de (?:calculo|atualizacao)"
    },
    {
-    "nome": "Fazenda Pública (não incidência / art. 534)",
-    "regra": "fazenda publica|art\\.? ?534|precatorio|rpv"
+    "nome": "Intimação e prazo de 15 dias",
+    "regra": "nulidade da intimacao|intimacao (?:pessoal|valida|eletronica|do advogado|na pessoa|para pagamento|do devedor|d[oa] executad[oa])|art\\.? ?513|termo inicial do prazo|comparecimento espontaneo|domicilio judicial eletronico"
+   },
+   {
+    "nome": "Recuperação judicial, falência e liquidação extrajudicial",
+    "regra": "recuperacao judicial|falencia|falimentar|massa falida|liquidacao extrajudicial|extraconcursal"
+   },
+   {
+    "nome": "Fazenda Pública",
+    "regra": "fazenda publica|art\\.? ?534|precatorio|requisicao de pequeno valor|\\brpv\\b"
+   },
+   {
+    "nome": "Justiça gratuita",
+    "regra": "justica gratuita|gratuidade|assistencia judiciaria|art\\.? ?98,"
    }
   ],
-  "sumulas": [],
-  "temas": [],
+  "sumulas": [
+   517,
+   519
+  ],
+  "temas": [
+   380,
+   536,
+   677,
+   1190
+  ],
   "vigiar": "art\\.? ?523.*multa|cumprimento de sentenca.*523"
  },
  {
@@ -13631,18 +13703,30 @@
  },
  {
   "slug": "excecao-de-pre-executividade",
-  "titulo": "Exceção de pré-executividade",
+  "titulo": "Exceção de pré-executividade: defesa sem garantir a dívida",
   "area": "Processo civil",
-  "pergunta": "Quais defesas podem ser apresentadas em exceção de pré-executividade sem garantir o juízo e quando há condenação em honorários?",
-  "apelidos": "Súmula 393 do STJ, matérias de ordem pública, dilação probatória, prescrição, ilegitimidade, Tema 104, Tema 108, Tema 961, Tema 1229, exceção de pré-executividade matérias admitidas e honorários",
+  "pergunta": "O que o devedor pode alegar na execução sem garantir a dívida, e quem paga os honorários?",
+  "apelidos": "Exceção de pré-executividade, objeção de pré-executividade, defesa na execução sem penhora, Súmula 393 do STJ, matérias de ordem pública, dilação probatória, prescrição, ilegitimidade, Tema 104, Tema 108, Tema 961, Tema 1229, Tema 1265, exceção de pré-executividade matérias admitidas e honorários",
   "pesquisa": "\"exceção de pré-executividade\" \"dilação probatória\"",
   "tambem": [
    "\"exceção de pré-executividade\" \"Súmula 393\" ordem pública",
    "\"exceção de pré-executividade\" honorários \"princípio da causalidade\"",
-   "\"exceção de pré-executividade\" prescrição ilegitimidade"
+   "\"exceção de pré-executividade\" prescrição ilegitimidade",
+   "\"exceção de pré-executividade\" rejeitada honorários",
+   "\"exceção de pré-executividade\" acolhimento honorários",
+   "\"exceção de pré-executividade\" \"recurso cabível\"",
+   "\"exceção de pré-executividade\" \"excesso de execução\"",
+   "\"exceção de pré-executividade\" preclusão \"embargos à execução\"",
+   "\"exceção de pré-executividade\" sócio \"polo passivo\"",
+   "\"exceção de pré-executividade\" nulidade citação",
+   "\"exceção de pré-executividade\" impenhorabilidade",
+   "\"exceção de pré-executividade\" exclusão \"polo passivo\"",
+   "\"exceção de pré-executividade\" honorários equidade",
+   "\"exceção de pré-executividade\" \"dilação probatória\"",
+   "\"exceção de pré-executividade\" desistência"
   ],
-  "noTitulo": "excecao de pre.?executividade|pre.?executividade",
-  "noTexto": "excecao de pre.?executividade|sumula 393",
+  "noTitulo": "pre\\W{0,3}executi?vi?dade|sumula (?:n\\.? ?)?393|\\btemas? (?:n\\.? ?)?(?:1\\.?229|1\\.?265)\\b|\\b(?:tema(?: repetitivo)?(?: n)?|489(?: e|, §)?|artigos?|arts?|sumulas?|n)\\W*$",
+  "noTexto": "excecao de pre\\W{0,3}executi?vi?dade|sumula (?:n\\.? ?)?393",
   "foraDoTitulo": "trabalhist|direito do trabalho|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
   "lados": {
    "favor": "Admitiram ou acolheram a exceção de pré-executividade",
@@ -13658,24 +13742,32 @@
   },
   "recortes": [
    {
-    "nome": "Matéria de ordem pública sem dilação probatória (Súmula 393 / Tema 104)",
-    "regra": "sumula 393|tema 104|dilacao probatoria|ordem publica|prova pre.?constituida"
+    "nome": "Quando cabe e quando falta prova (Súmula 393)",
+    "regra": "sumula (?:n\\.? ?)?393|tema (?:n\\.? ?)?104\\b|dilacao probatoria|prova pre.?constituida|instrucao probatoria"
    },
    {
-    "nome": "Sócio incluído na CDA (Tema 108)",
-    "regra": "tema 108|socio|cda|certidao de divida ativa|ilegitimidade"
+    "nome": "Sócio ou outra pessoa cobrada sem ser devedora",
+    "regra": "temas? (?:n\\.? ?)?(?:108|961|1\\.?265)\\b|\\bsocios?\\b|redirecionamento|ilegitimidade passiva|sucessao empresarial"
    },
    {
-    "nome": "Honorários advocatícios (Temas 961 e 1229)",
-    "regra": "honorarios|tema 961|tema 1229|causalidade|extincao"
+    "nome": "Honorários do advogado",
+    "regra": "honorarios (?:advocaticios|sucumbenciais|de sucumbencia|de advogado)|verba honoraria|principio da causalidade"
    },
    {
-    "nome": "Prescrição ou decadência alegada na exceção",
-    "regra": "prescric|decadencia|intercorrente"
+    "nome": "Prescrição ou decadência",
+    "regra": "prescric|decadencia"
    },
    {
-    "nome": "Recurso cabível (agravo de instrumento vs. apelação)",
-    "regra": "agravo de instrumento|apelacao|rejeicao|extincao|fungibilidade"
+    "nome": "Erro de cálculo e valor cobrado a mais",
+    "regra": "excesso de execucao|erros? (?:de calculo|material|aritmetico)|planilha|memoria de calculo"
+   },
+   {
+    "nome": "Citação, penhora e assunto já decidido",
+    "regra": "citacao|impenhorab|preclus|coisa julgada"
+   },
+   {
+    "nome": "Qual recurso cabe",
+    "regra": "recurso cabivel|fungibilidade|erro grosseiro|inadequacao (?:da via )?recursal|unirrecorribilidade|recurso inadequado"
    }
   ],
   "sumulas": [
@@ -13684,8 +13776,12 @@
   "temas": [
    104,
    108,
+   262,
+   410,
+   421,
    961,
-   1229
+   1229,
+   1265
   ],
   "vigiar": "excecao de pre.?executividade"
  },

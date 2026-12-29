@@ -1,10 +1,10 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "TJSC-321694134852322991423593038668": {
    "quem": "reu",
    "lado": "neutro",
-   "nota": "A Fazenda recorreu contra a condenação em honorários após a execução fiscal ser extinta por prescrição intercorrente em exceção de pré-executividade. O tribunal retirou os honorários: pelo princípio da causalidade, a falta de bens penhoráveis impede cobrar honorários do credor.",
+   "nota": "A execução fiscal acabou por prescrição intercorrente, e a Fazenda nem contestou a exceção. Em agosto de 2023, o TJSC tirou os honorários que ela tinha de pagar, porque foi o devedor quem deu causa ao processo.",
    "trecho": "a decretação da prescrição intercorrente, por ausência de localização de bens da parte devedora, não autoriza a condenação do exequente em verba honorária"
   },
   "STJ-1474906": {
@@ -22,7 +22,7 @@
   "STJ-1460035": {
    "quem": "autor",
    "lado": "contra",
-   "nota": "O executado recorreu contra decisão que afastou a exceção de pré-executividade em execução de duplicatas sem aceite. O STJ negou provimento: verificar a exigibilidade de duplicatas protestadas exige examinar provas do negócio, o que não cabe na exceção pela Súmula 393.",
+   "nota": "Execução de duplicatas sem aceite. O STJ manteve a derrota do executado: saber se o título podia ser cobrado exige examinar protesto e provas do negócio, o que não cabe na exceção.",
    "trecho": "o juízo sobre a executividade do título demanda análise do conjunto dos elementos dos autos, valoração incompatível com a cognição sumária da exceção de pré-executividade."
   },
   "TJSC-321756720201621369855531537043": {
@@ -34,19 +34,19 @@
   "STJ-000835728": {
    "quem": "reu",
    "lado": "favor",
-   "nota": "A credora recorreu contra o acolhimento de exceção de pré-executividade do Estado em execução de ação coletiva. O STJ manteve a decisão: matéria de ordem pública provada por ficha financeira cabe na exceção (Súmula 393) e, com causa de R$ 153.211,87, não cabem honorários por equidade.",
+   "nota": "O Estado, que era o cobrado, usou a exceção e venceu: a servidora se aposentou antes da ação coletiva e não podia cobrar com base nela. O STJ manteve, porque o assunto pode ser examinado a qualquer tempo. Não reexaminou as provas nem reduziu os honorários.",
    "trecho": "a exceção de pré-executividade somente é cabível nas situações em que não se faz necessária dilação probatória ou em que as questões possam ser conhecidas de ofício pelo magistrado."
   },
   "TJSC-321781013183056683282803977288": {
    "quem": "reu",
    "lado": "favor",
-   "nota": "O exequente recorreu contra decisão que acolheu exceção de pré-executividade e reconheceu prescrição intercorrente no processo administrativo tributário. O tribunal negou: pela Súmula 393 do STJ, a prescrição é de ordem pública e foi comprovada de plano pelos documentos.",
+   "nota": "O credor recorreu porque o TJSC reconheceu prescrição no processo administrativo, antes da execução fiscal: ele ficou parado mais de três anos. O tribunal manteve. A exceção cabia, porque os documentos já mostravam a demora.",
    "trecho": "MATÉRIA DE ORDEM PÚBLICA, PASSÍVEL DE EXAME SEM PRODUÇÃO DE PROVAS, CONFORME SÚMULA 393 DO STJ. DOCUMENTOS JUNTADOS EVIDENCIAM A OCORRÊNCIA DA PRESCRIÇÃO INTERCORRENTE."
   },
   "STJ-1519853": {
    "quem": "autor",
    "lado": "contra",
-   "nota": "O contribuinte recorreu contra a rejeição de exceção de pré-executividade em execução fiscal. O STJ negou provimento: pela Súmula 393, a via não admite dilação probatória, e rever a conclusão de que faltava prova sobre mercadorias de exportação esbarra na Súmula 7.",
+   "nota": "O contribuinte recorreu contra a rejeição da exceção em execução fiscal. O STJ negou: era preciso produzir prova sobre mercadorias que teriam ido para exportação, e isso não cabe na exceção. O STJ também não reexamina provas.",
    "trecho": "concluiu que há necessidade de dilação probatória para aferir a regularidade das mercadorias supostamente destinadas à exportação, o que torna inadequada a exceção de pré-executividade."
   },
   "TJSC-321756647729471881078099956027": {
@@ -58,19 +58,19 @@
   "STJ-955549": {
    "quem": "autor",
    "lado": "favor",
-   "nota": "O executado recorreu pedindo honorários após o credor desistir de execução proposta contra espólio já extinto, depois de apresentada exceção de pré-executividade. O STJ deu provimento e fixou honorários em 10%, pois a defesa angularizou o processo e incide a causalidade.",
+   "nota": "O credor propôs a execução contra um espólio que já não existia e desistiu depois que a exceção foi apresentada. O STJ deu razão ao executado e fixou honorários de 10% do valor atualizado da causa.",
    "trecho": "A citação válida e a subsequente apresentação de defesa, inclusive por exceção de pré-executividade, caracterizam a angularização da relação processual."
   },
   "TJSC-321756751293012884669032417162": {
    "quem": "reu",
    "lado": "neutro",
-   "nota": "A Fazenda recorreu contra a condenação em honorários após extinção de execução fiscal por prescrição intercorrente, em exceção de pré-executividade sem impugnação. O tribunal afastou os honorários pelo princípio da causalidade, pois não foram localizados bens do devedor.",
+   "nota": "Execução fiscal que acabou por prescrição intercorrente, sem que a Fazenda contestasse a exceção. Em outubro de 2022, antes do Tema 1.229, o TJSC já tirava os honorários contra ela, porque foi o devedor quem deu causa ao processo.",
    "trecho": "a decretação da prescrição intercorrente, por ausência de localização de bens da parte devedora, não autoriza a condenação do exequente em verba honorária"
   },
   "STJ-1449722": {
    "quem": "autor",
    "lado": "contra",
-   "nota": "O executado recorreu contra a rejeição de exceção de pré-executividade que alegava ilegitimidade, prescrição intercorrente e quitação da dívida. O STJ negou provimento: a via não comporta matérias dependentes de prova, e a Súmula 7 impede rever essa conclusão.",
+   "nota": "O executado alegava que não podia ser cobrado, que houve prescrição intercorrente e que a dívida estava paga. O STJ negou: no caso, tudo isso dependia de produzir provas, e ele não reexamina provas.",
    "trecho": "A exceção de pré-executividade não comporta o exame de matérias que, no caso concreto, dependem de prova"
   },
   "TJSC-321782241228843170021988786664": {
@@ -82,7 +82,7 @@
   "STJ-1473454": {
    "quem": "autor",
    "lado": "neutro",
-   "nota": "O devedor recorreu buscando honorários após exceção de pré-executividade acolhida por prescrição em execução de cédula rural. O STJ não conheceu do recurso: pelo princípio da causalidade, o devedor inadimplente arca com os ônus, não se aplicando o Tema 410.",
+   "nota": "A exceção foi aceita e a execução de cédula rural acabou por prescrição. O executado queria honorários. Em agosto de 2026, o STJ não examinou o recurso: nesse caso o custo fica com quem não pagou a dívida, mesmo que a citação tenha demorado.",
    "trecho": "Extinta a execução por prescrição da pretensão executiva, os honorários advocatícios são fixados pelo princípio da causalidade, recaindo os ônus sobre o devedor inadimplente"
   },
   "TJSC-321785495386495925522789910543": {
@@ -106,7 +106,7 @@
   "STJ-952547": {
    "quem": "autor",
    "lado": "contra",
-   "nota": "O executado recorreu tentando discutir excesso de execução e encargos abusivos em exceção de pré-executividade. O STJ negou provimento: a via exige matéria conhecível de ofício e prova pré-constituída, sem dilação probatória, incidindo as Súmulas 7 e 83.",
+   "nota": "O executado quis discutir, pela exceção, valor cobrado a mais e encargos abusivos. O STJ negou: a exceção exige assunto que o juiz possa examinar sozinho e prova já pronta. O caminho aqui eram os embargos à execução.",
    "trecho": "a exceção de pré-executividade exige matéria cognoscível de ofício e ausência de necessidade de dilação probatória, com prova pré-constituída; aplica-se a Súmula n. 83 do STJ."
   },
   "TJSC-321763034797329032240839337869": {
@@ -118,7 +118,7 @@
   "STJ-1520652": {
    "quem": "autor",
    "lado": "neutro",
-   "nota": "O executado recorreu buscando alterar a base de cálculo de honorários fixados após prescrição intercorrente em exceção de pré-executividade. O STJ negou: nesses casos, a causalidade não impõe honorários ao credor, mantidos os da origem só para não piorar a situação do recorrente.",
+   "nota": "O executado queria aumentar os honorários fixados depois de prescrição intercorrente. O STJ negou: nesses casos o credor nem deveria pagar honorários. Só manteve os que já existiam para não piorar a situação de quem recorreu.",
    "trecho": "o implemento da prescrição intercorrente não afasta o princípio da causalidade em desfavor da parte executada nem atrai a sucumbência para a parte exequente."
   },
   "TJSC-321762463277782329537681436401": {
@@ -180,98 +180,590 @@
    "lado": "contra",
    "nota": "Os executados recorreram contra a rejeição de exceção de pré-executividade em contrato de cessão de crédito. O tribunal negou: contestar assinaturas eletrônicas validadas e apontar excesso com parecer particular que redefine encargos exige instrução probatória.",
    "trecho": "DISCUSSÃO ACERCA DA HIGIDEZ DAS ASSINATURAS ELETRÔNICAS QUE DEMANDA DILAÇÃO PROBATÓRIA, INCOMPATÍVEL COM A VIA ESTREITA DA EXCEÇÃO DE PRÉ-EXECUTIVIDADE."
+  },
+  "STJ-942899": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O executado quis discutir de novo, pela exceção, se podia ser cobrado e se o título tinha defeitos. O STJ negou: isso já tinha sido decidido nos embargos à execução, sem mais recurso. A prescrição por processo parado também foi negada, porque o caso andou.",
+   "trecho": "foram considerados preclusos, em razão do trânsito em julgado dos embargos à execução, sendo vedada sua rediscussão"
+  },
+  "STJ-930279": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O executado dizia que o título não era certo e que a cobrança tinha valores indevidos. O STJ não examinou o recurso: essas alegações pediam produção de provas, o que não cabe na exceção, e o STJ não reexamina provas.",
+   "trecho": "a análise da certeza e liquidez do título executivo e a apuração de valores indevidos demandariam instrução probatória"
+  },
+  "STJ-957728": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A execução acabou por prescrição intercorrente, depois de não se achar o devedor ou bens. O STJ deu razão ao credor: ele não paga honorários, porque foi o devedor quem deu causa ao processo ao não pagar.",
+   "trecho": "não afasta a aplicação do princípio da causalidade em desfavor do executado, que deu causa à instauração do processo"
+  },
+  "STJ-1072974": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Depois da exceção, o Estado concordou em tirar uma multa da dívida. O STJ disse que os honorários são devidos, porque parte da cobrança acabou, mas caem pela metade quando o credor reconhece o pedido.",
+   "trecho": "autoriza a redução, pela metade, dos honorários de sucumbência, na hipótese em que a parte exequente reconhece a procedência do pedido"
+  },
+  "STJ-000822896": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O tribunal de origem não quis examinar várias defesas. O STJ mandou julgar de novo: pela exceção dá para discutir quem pode cobrar e ser cobrado, requisitos do título e até valor a mais, desde que a prova já esteja pronta.",
+   "trecho": "VIABILIDADE DA UTILIZAÇÃO DA EXCEÇÃO DE PRÉ-EXECUTIVIDADE PARA O ENFRENTAMENTO DE TAIS MATÉRIAS, DESDE QUE EMBASADAS EM PROVA PRÉ-CONSTITUÍDA"
+  },
+  "STJ-1475555": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Bens foram bloqueados por engano do cartório, sem pedido dos credores. A exceção foi acolhida, mas o STJ manteve a decisão de que os credores não pagam honorários, porque não deram causa ao erro.",
+   "trecho": "a constrição indevida decorreu de equívoco da serventia, sem requerimento dos exequentes"
+  },
+  "STJ-1520431": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O tribunal de origem disse que a exceção não cabia porque o caso pedia produção de provas. O STJ manteve: rever essa conclusão exigiria reexaminar os fatos, o que ele não faz.",
+   "trecho": "concluiu pelo descabimento da exceção de pré-executividade ao argumento de necessidade de dilação probatória"
+  },
+  "STJ-000909540": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Execução fiscal de PIS e COFINS. O contribuinte queria tirar o ICMS da conta pela exceção. O STJ deu razão à Fazenda: não havia prova pronta de que o ICMS estava na dívida, e calcular o valor a excluir pede produção de provas.",
+   "trecho": "para dimensionar o valor a ser excluído da execução, seria necessária a dilação probatória"
+  },
+  "STJ-958187": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Em maio de 2026, a Primeira Seção do STJ uniformizou o ponto: tirar o ICMS da base do PIS e da COFINS não cabe na exceção, porque exige notas fiscais, documentos contábeis e, muitas vezes, perícia. A Fazenda Nacional venceu.",
+   "trecho": "exigem a juntada de documentos fiscais e contábeis, e, em muitos casos, perícia contábil, configurando dilação probatória"
+  },
+  "STJ-1526899": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Execução de duplicatas sem aceite. O executado dizia que faltava protesto. O STJ manteve a rejeição da exceção: saber se houve protesto e se a entrega foi provada exige reexame de provas.",
+   "trecho": "Verificar a existência do protesto e a suficiência da prova de entrega exige reexame de fatos e provas"
+  },
+  "STJ-000886538": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Julgamento do Tema 1.229, em 09/10/2024. Quando a exceção é acolhida e a execução fiscal acaba por prescrição intercorrente, a Fazenda não paga honorários, mesmo que tenha sido contra o pedido. A dívida existia e foi o devedor quem não pagou.",
+   "trecho": "não há falar em condenação ao pagamento de verba honorária ao executado"
+  },
+  "STJ-000914863": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Julgamento do Tema 1.265, em 14/05/2025. Se a exceção só tira uma pessoa da execução fiscal e a dívida continua contra os outros, os honorários são fixados por equidade, isto é, num valor que o juiz considera justo, e não em percentual da dívida.",
+   "trecho": "o crédito tributário continua exigível, em sua totalidade, dos demais devedores"
+  },
+  "STJ-000885404": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O sócio saiu da execução fiscal, que continuou contra outros. O STJ aplicou o Tema 961: o advogado dele tem direito a honorários. O processo voltou ao tribunal de origem para fixar o valor.",
+   "trecho": "quando o sócio é excluído do polo passivo da execução fiscal, que não é extinta"
+  },
+  "STJ-1479485": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O nome do sócio-gerente estava na certidão da dívida. O STJ aplicou o Tema 108: nesse caso é o sócio quem precisa provar que não responde, e isso não cabe na exceção.",
+   "trecho": "a ele incumbe o ônus de provar a ausência dos pressupostos do art. 135 do CTN"
+  },
+  "STJ-000877594": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O nome do sócio estava na certidão da dívida, mas ninguém negava que ele tinha passado suas cotas antes de a dívida ser inscrita. O STJ manteve a exceção acolhida: não era preciso produzir prova.",
+   "trecho": "fato de não haver controvérsia quanto à transferência das cotas societárias em momento anterior à constituição da dívida ativa"
+  },
+  "STJ-1477651": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Decisão de setembro de 2026 sobre qual recurso usar. Se a exceção é aceita só em parte e a execução fiscal continua, o recurso certo é o agravo de instrumento, e não a apelação.",
+   "trecho": "possui natureza de decisão interlocutória, sendo recorrível mediante agravo de instrumento"
+  },
+  "STJ-938387": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A decisão tirou parte dos executados e a execução seguiu. O recurso certo é o agravo de instrumento. Mas, por maioria, a Quarta Turma aceitou a apelação no lugar dele, porque a dúvida era razoável.",
+   "trecho": "tem-se presente dúvida razoável quanto ao recurso a ser interposto contra a parte da decisão"
+  },
+  "STJ-000865915": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Quando a exceção é rejeitada, quem a apresentou não paga honorários por isso. Foi o que a Primeira Turma do STJ repetiu em fevereiro de 2024.",
+   "trecho": "não é cabível a condenação a honorários advocatícios quando rejeitada ou julgada improcedente a exceção de pré-executividade"
+  },
+  "STJ-1477817": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A exceção serviu para tirar a penhora da casa da família, mas a dívida continuou igual. O STJ manteve a decisão sem honorários: eles só são devidos se a execução acaba, ao menos em parte, ou se o valor cobrado diminui.",
+   "trecho": "é acolhida apenas para levantar penhora sobre bem de família, sem extinguir, total ou parcialmente, a execução"
+  },
+  "STJ-926162": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O que já foi decidido na exceção não pode ser repetido depois nos embargos à execução fiscal com os mesmos argumentos. O executado perdeu.",
+   "trecho": "matérias decididas em exceção de pré-executividade não podem ser reiteradas, sob os mesmos argumentos, em embargos à execução fiscal"
+  },
+  "STJ-000824485": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Execução de título extrajudicial. A exceção foi rejeitada, e o STJ manteve o entendimento de que isso não gera honorários para o advogado do credor.",
+   "trecho": "Não é cabível a condenação em honorários advocatícios quando rejeitada exceção de pré-executividade"
+  },
+  "STJ-000896414": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A exceção foi acolhida, e o STJ manteve os honorários para o advogado do executado. Eles são devidos mesmo quando a exceção é aceita só em parte.",
+   "trecho": "o acolhimento, ainda que parcial, da exceção de pré-executividade, autoriza a fixação de honorários advocatícios"
+  },
+  "STJ-1523585": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Execução fiscal. O Estado do Rio de Janeiro queria honorários porque a exceção foi rejeitada. Em novembro de 2026, o STJ negou: exceção rejeitada não gera honorários.",
+   "trecho": "não ser cabível a condenação em honorários advocatícios em exceção de pré-executividade rejeitada"
+  },
+  "STJ-000861632": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Um dos executados saiu da execução pela exceção. O credor queria honorários menores, pela regra de quem reconhece que cobrou a pessoa errada. O STJ negou, porque não foi isso que aconteceu no caso.",
+   "trecho": "aplica-se às hipóteses em que o autor reconhece a ilegitimidade passiva suscitada pelo réu"
+  },
+  "STJ-1473823": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Cumprimento de sentença. A exceção tirou o sócio, mas a dívida continuou contra o devedor. A Quarta Turma do STJ manteve os honorários por equidade, e não em percentual sobre a causa: não há ganho econômico que se possa medir.",
+   "trecho": "não há proveito econômico imediato ou mensurável nem correlação direta com o valor da causa"
+  },
+  "STJ-000847547": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A exceção só serviu para reconhecer que o imóvel da família não podia ser penhorado. Como a execução não acabou nem em parte, o STJ negou honorários.",
+   "trecho": "são cabíveis quando acolhida parcialmente a exceção de pré-executividade, desde que extinta a execução, ainda que em parte"
+  },
+  "STJ-000842082": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A exceção tirou uma pessoa da execução fiscal, que continuou. A Fazenda foi contra os honorários, mas o STJ os manteve, seguindo o Tema 961.",
+   "trecho": "quando o sócio é excluído do polo passivo da execução fiscal, que não é extinta"
+  },
+  "STJ-000888243": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Se a exceção é aceita e a execução acaba, o recurso certo é a apelação, e não o agravo de instrumento. No caso, usar o recurso errado foi visto como erro grosseiro.",
+   "trecho": "que acolhe a exceção de pré-executividade e extingue a execução é a apelação, não o agravo de instrumento"
+  },
+  "STJ-1476109": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Em setembro de 2026, por maioria, a Corte Especial do STJ confirmou o Tema 1.265: se a exceção só tira a pessoa da execução fiscal, os honorários são por equidade, mesmo com a regra geral que manda usar percentual em causas de valor alto.",
+   "trecho": "decidiu a controvérsia em conformidade com o Tema 1265/STJ"
+  },
+  "STJ-1483891": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A pessoa saiu da execução fiscal, e os honorários foram fixados por equidade. A Primeira Turma do STJ disse que, mesmo assim, o valor não pode ser irrisório, e manteve 1% do valor da causa.",
+   "trecho": "presumindo-se irrisórios os honorários arbitrados em patamar inferior a 1% do valor da causa ou do proveito econômico obtido"
+  },
+  "STJ-954334": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O executado apareceu no processo e apresentou a exceção. Depois, o credor desistiu da execução. O STJ mandou o credor pagar honorários, para remunerar o trabalho do advogado.",
+   "trecho": "são devidos honorários advocatícios em seu favor, a serem suportados pela parte exequente que desistiu da ação"
+  },
+  "STJ-000889652": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Execução comum que acabou por prescrição, reconhecida na exceção. O STJ manteve a decisão sem honorários para o advogado do executado, seja a prescrição intercorrente ou da própria cobrança.",
+   "trecho": "não enseja a fixação de verba honorária em favor do executado"
+  },
+  "STJ-930953": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A exceção foi aceita, mas a execução não acabou, nem em parte. Por isso o STJ manteve a decisão sem honorários.",
+   "trecho": "quando o acolhimento da exceção de pré-executividade resultar na extinção, ainda que parcial, da execução, o que não ocorreu no caso"
+  },
+  "STJ-1523506": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Um de dois executados conseguiu, pela exceção, cortar por prescrição parte da dívida fiscal. A Fazenda paga honorários em percentual, mas só sobre a parte dele, que é metade do valor cortado. Não se aplica o Tema 1.265, porque a dívida diminuiu de fato.",
+   "trecho": "deve recair sobre a quota-parte proporcional do litisconsorte (metade do proveito econômico)"
+  },
+  "STJ-1516868": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Execução comum que acabou por prescrição intercorrente. Em novembro de 2026, o STJ tirou os honorários que o credor tinha de pagar, mesmo tendo ele sido contra o reconhecimento da prescrição.",
+   "trecho": "ainda que tenha havido resistência ao reconhecimento da prescrição intercorrente"
+  },
+  "STJ-949475": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Dívida de cédula bancária. A citação não foi feita no prazo e a cobrança prescreveu. Em fevereiro de 2026, a Terceira Turma do STJ manteve a decisão sem honorários contra o credor.",
+   "trecho": "não é mesmo cabível a fixação de honorários advocatícios em desfavor do credor"
+  },
+  "STJ-000914756": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O que foi decidido de vez na exceção não pode voltar nos embargos à execução fiscal, nem quando é assunto que o juiz poderia examinar sozinho.",
+   "trecho": "ainda que de ordem pública, não podem ser renovadas na oposição de embargos do devedor"
+  },
+  "TJSC-321764086855241677470175088397": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cobrança de valor fixado pelo Tribunal de Contas do Estado. A exceção alegava prescrição e falta de defesa na inclusão dos sócios. O TJSC negou: as datas que param ou suspendem o prazo precisavam de prova, e isso fica para os embargos.",
+   "trecho": "exige análise de marcos interruptivos e suspensivos não demonstrados de forma inequívoca"
+  },
+  "TJSC-321790782565080724488724137276": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Execução de contrato de aluguel. A executada dizia que não era devedora, mas o contrato a chamava de também locatária. O TJSC negou: seria preciso interpretar o contrato. Também não viu prescrição, porque o credor seguiu procurando a executada.",
+   "trecho": "demanda interpretação do instrumento contratual, providência incompatível com a via eleita"
+  },
+  "TJSC-321724776260024568276028334209": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Execução fiscal. A pessoa cobrada dizia que não era a devedora. O TJSC manteve a rejeição da exceção, porque saber isso exigia produzir provas.",
+   "trecho": "IMPOSSIBILIDADE DE DISCUSSÃO NA VIA ESTREITA QUE VEDA A DILAÇÃO PROBATÓRIA NECESSÁRIA NO CASO"
+  },
+  "TJSC-321756720201621369855766519189": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Decisão de agosto de 2022. A exceção foi aceita em parte, mas o TJSC negou honorários à executada, porque foi ela quem deu causa à execução.",
+   "trecho": "não é devida a fixação de verba honorária em favor da executada que deu causa à propositura da execução"
+  },
+  "TJSC-321789125904465890983452494175": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Um ex-sócio provou com documentos que saiu da empresa antes de ela fechar de forma irregular. O TJSC manteve a exclusão dele, a prescrição da dívida fiscal e os honorários pagos pelo Estado, em setembro de 2026.",
+   "trecho": "A exceção de pré-executividade admite exame de ilegitimidade passiva e prescrição com base em prova documental pré-constituída"
+  },
+  "TJSC-321690308403777325041694104335": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Execução fiscal. O executado dizia que não devia ser cobrado. O TJSC manteve a decisão que nem examinou a exceção, porque o caso pedia produção de provas.",
+   "trecho": "TESE RECURSAL DE ILEGITIMIDADE PASSIVA. IMPOSSIBILIDADE DE DISCUSSÃO NA VIA ESTREITA QUE VEDA A DILAÇÃO PROBATÓRIA"
+  },
+  "TJSC-321796217088373104431577205481": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A executada dizia que terceiros usaram seus dados em fraude. O TJSC negou, porque os documentos dela não provavam isso de pronto. Também não viu prescrição, já que a demora não foi culpa do credor.",
+   "trecho": "A alegação de fraude, homonímia e ilegitimidade passiva não encontra prova pré-constituída"
+  },
+  "TJSC-321680635197374989857380484981": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O contribuinte dizia que não houve o fato que gera o imposto no período cobrado. O TJSC manteve a rejeição da exceção: a certidão da dívida vale até prova em contrário, e essa prova não estava pronta.",
+   "trecho": "PRESUNÇÃO DE CERTEZA E LIQUIDEZ DO TÍTULO EXECUTIVO"
+  },
+  "TJSC-321787918488554269059482991752": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Herdeiros de um sócio diziam que não receberam herança. O TJSC negou: não trouxeram documento que mostrasse isso, e a inclusão deles já estava decidida em outro incidente, sem mais recurso.",
+   "trecho": "a suposta inexistência de patrimônio hereditário é afirmada sem qualquer suporte documental idôneo"
+  },
+  "TJSC-321764361416846146526743763735": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Execução fiscal. O TJSC manteve a rejeição da exceção porque a defesa dependia de produzir provas. A ementa não diz qual era a defesa.",
+   "trecho": "ARGUMENTO DEFENSIVO QUE DEMANDARIA DILAÇÃO PROBATÓRIA. EXPEDIENTE DEFESO NA VIA ELEITA"
+  },
+  "TJSC-321787573583498510820714869146": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Execução de três cheques. Dois eram nominais a outra pessoa e só tinham carimbo no verso, sem assinatura. O TJSC tirou esses dois da cobrança, porque bastava olhar os documentos. A execução segue pelo terceiro, e a prescrição foi negada.",
+   "trecho": "MATÉRIA COGNOSCÍVEL DE OFÍCIO E DEMONSTRÁVEL POR PROVA PRÉ-CONSTITUÍDA, ADMISSÍVEL EM EXCEÇÃO DE PRÉ-EXECUTIVIDADE"
+  },
+  "TJSC-321675181292774074837422967396": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Cobrança de IPTU. A exceção reconheceu que parte da dívida estava prescrita. Em janeiro de 2023, o TJSC mandou pagar honorários ao advogado do executado, porque a dívida diminuiu.",
+   "trecho": "ACOLHIMENTO DO INCIDENTE, QUE IMPLICOU NA EXTINÇÃO PARCIAL DO DÉBITO"
+  },
+  "TJSC-321677588816816277250634680175": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "IPTU já depositado em outra ação. O juiz tinha rejeitado a exceção, por achar que era preciso produzir prova. O TJSC discordou, porque bastava ler os documentos: com o depósito, a execução nem podia ter sido proposta. A cobrança acabou e o município paga os honorários.",
+   "trecho": "DEMANDA APENAS O EXAME DOS DOCUMENTOS CONSTANTES NOS AUTOS"
+  },
+  "TJSC-321677588816816277250634757741": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Outro recurso com ementa igual, do mesmo dia: IPTU com valores já depositados em outra ação. O TJSC aceitou a exceção, acabou com a execução e pôs os honorários por conta do município.",
+   "trecho": "INDEVIDA A PROPOSITURA DA EXECUCIONAL, IMPONDO-SE A SUA EXTINÇÃO"
+  },
+  "TJSC-321797544841893056062413130528": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O executado dizia que o aviso do Fisco foi para um endereço antigo, da empresa de que era sócio. O TJSC fez a execução voltar a andar: saber quem recebeu e quando ele saiu da empresa exige prova.",
+   "trecho": "exige dilação probatória, incompatível com a exceção de pré-executividade"
+  },
+  "TJSC-321797535002718033884745283010": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O executado queria livrar o veículo da penhora, tratar a dívida como rural e discutir juros. O TJSC negou: o veículo era a garantia da própria dívida, e juros e cálculos exigem análise que não cabe na exceção.",
+   "trecho": "IMPENHORABILIDADE INOPONÍVEL À EXECUÇÃO DE DÍVIDA RELATIVA AO PRÓPRIO BEM"
+  },
+  "TJSC-321796417201385964680074031177": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Execução fiscal que acabou porque o prazo para cobrar passou, por falha da própria Fazenda. Em novembro de 2026, o TJSC manteve os honorários contra ela: o Tema 1.229 só vale para a prescrição intercorrente.",
+   "trecho": "Inaplicável a tese firmada no Tema 1.229 do Superior Tribunal de Justiça, pois a hipótese dos autos é de prescrição direta"
+  },
+  "TJSC-321797203825344137562471220770": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Execução fiscal que acabou por prescrição intercorrente. O TJSC tinha mandado o executado pagar os honorários. Em dezembro de 2026, voltou atrás para seguir o Tema 1.229: nesse caso não há honorários.",
+   "trecho": "deve ser afastada a condenação ao pagamento de honorários advocatícios quando o acórdão recorrido diverge da tese"
+  },
+  "TJSC-321793198362053526950493745236": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma pessoa morreu antes de ser citada e saiu da execução fiscal; a dívida continua contra a empresa. O TJSC seguiu o Tema 1.265, com honorários por equidade, mas achou R$ 2.000,00 pouco e subiu para R$ 3.200,00.",
+   "trecho": "A majoração para R$ 3.200,00 assegura remuneração adequada e proporcional"
+  },
+  "TJSC-321795555433761322087129793230": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Cumprimento de sentença. Uma das pessoas cobradas saiu do processo pela exceção, e a dívida continuou contra as outras. O TJSC manteve honorários por equidade, mas subiu de R$ 1.500,00 para R$ 5.000,00.",
+   "trecho": "A exclusão de coexecutado do polo passivo, sem alteração do crédito exequendo, autoriza a fixação de honorários por apreciação equitativa"
+  },
+  "TJSC-321797438439233598630912697900": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A executada saiu do processo porque a citação era nula. O TJSC não aceitou calcular os honorários nem sobre a dívida toda nem sobre o valor bloqueado: fixou por equidade, seguindo os Temas 961 e 1.265.",
+   "trecho": "INADEQUAÇÃO TANTO DO VALOR INTEGRAL DA EXECUÇÃO QUANTO DO MONTANTE BLOQUEADO COMO BASE DE CÁLCULO"
+  },
+  "TJSC-321793833226172589137053206611": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A pessoa que deu o sítio em garantia saiu da execução. O TJSC manteve os honorários em percentual sobre o valor do imóvel, sem aplicar o Tema 1.265, porque nesse caso dava para medir o ganho.",
+   "trecho": "PROVEITO ECONÔMICO MENSURÁVEL PELO VALOR HISTÓRICO ATUALIZADO DO IMÓVEL HIPOTECADO"
+  },
+  "TJSC-321793725104559798817115085513": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A conta do credor indicou R$ 9.375.232,49 quando o cobrado era R$ 937.523,25. O TJSC viu só um erro de escrita, já corrigido, e não cobrança a mais. A exceção foi rejeitada, e não houve honorários para o advogado da executada.",
+   "trecho": "não configura excesso de execução nem acolhimento, ainda que parcial, da exceção de pré-executividade"
+  },
+  "TJSC-321683817679942256683544096683": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A exceção foi rejeitada, e o juiz mandou a executada pagar honorários por isso. O TJSC tirou essa condenação: só há honorários quando a exceção é aceita, ao menos em parte.",
+   "trecho": "SÓ TEM CABIMENTO QUANDO FOR ACOLHIDA, AINDA QUE EM PARTE, A EXCEÇÃO DE PRÉ-EXECUTIVIDADE"
+  },
+  "TJSC-321755690194554648697471475749": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A exceção foi rejeitada e a execução continuou. O recurso certo era o agravo de instrumento. Como a parte usou a apelação, o TJSC não examinou o pedido e não aceitou trocar um recurso pelo outro.",
+   "trecho": "que não põe fim à execução é o agravo de instrumento, caracterizando erro grosseiro a interposição de apelação"
+  },
+  "TJSC-321753379314053298665369745508": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A exceção livrou um imóvel da penhora, e a execução continuou. O recurso certo era o agravo de instrumento. Como foi usada a apelação, o TJSC não examinou o recurso.",
+   "trecho": "CABIMENTO DE AGRAVO DE INSTRUMENTO. INTERPOSIÇÃO DE APELAÇÃO. EQUÍVOCO. INAPLICABILIDADE DA FUNGIBILIDADE RECURSAL"
+  },
+  "TJSC-321796146953473557726701899461": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa foi citada em endereço que não era o seu e perdeu a ação sem se defender. O TJSC aceitou a exceção: a citação é nula, a sentença cai, a cobrança acaba e o prazo de defesa começa de novo.",
+   "trecho": "A nulidade da citação pode ser arguida em exceção de pré-executividade no cumprimento de sentença, quando o processo correu à revelia"
+  },
+  "TJSC-321796146853532590006581631915": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A executada queria rediscutir o cálculo da dívida pela exceção. O TJSC manteve a rejeição: o assunto já tinha sido julgado nos embargos à execução, sem mais recurso.",
+   "trecho": "impede a rediscussão, por exceção de pré-executividade, de matéria já decidida em embargos à execução transitados em julgado"
+  },
+  "TJSC-321777998007682621767699268152": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A executada alegou citação nula na primeira vez em que falou no processo. O juiz achou que ela tinha perdido a chance. O TJSC discordou e mandou examinar o assunto na exceção, sem dizer se a citação era nula.",
+   "trecho": "FORMALISMO EXCESSIVO DA DECISÃO RECORRIDA AO RECONHECER A PRECLUSÃO"
+  },
+  "TJSC-321792672636479589555446395643": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O juiz tinha tirado um ex-sócio da execução por ter passado o prazo de responsabilidade. O TJSC discordou: a execução foi proposta dentro do prazo. A exceção foi rejeitada, e os honorários do ex-sócio caíram.",
+   "trecho": "POSTERIOR DEMORA NA CITAÇÃO QUE NÃO AFASTA A RESPONSABILIDADE DO SÓCIO RETIRANTE"
+  },
+  "TJSC-321785442598173461637425232251": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O juiz usou a exceção para acabar com a penhora de 15% da renda do executado. O TJSC restabeleceu a penhora: a proteção do salário tem hora certa para ser pedida, e o assunto já estava decidido sem recurso.",
+   "trecho": "DIREITO PATRIMONIAL DISPONÍVEL QUE DEVE SER ALEGADO OPORTUNAMENTE PELO EXECUTADO, SOB PENA DE PRECLUSÃO"
+  },
+  "TJSC-321783539198647324607689372348": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Execução de banco que acabou por prescrição intercorrente. Em julho de 2026, a 2ª Câmara de Direito Comercial do TJSC manteve honorários de 10% contra o banco, agora sobre o valor que deixou de ser cobrado. Outras decisões negam honorários nesse caso.",
+   "trecho": "MANUTENÇÃO DA INVERSÃO DOS ÔNUS SUCUMBENCIAIS EM DESFAVOR DO BANCO DO BRASIL S.A."
+  },
+  "TJSC-321753376397875409016013720794": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A citação por edital foi anulada e a dívida estava prescrita. Em julho de 2025, o TJSC manteve os honorários contra o credor, que não fez a citação no prazo, e disse que o Tema 1.229 não se aplica.",
+   "trecho": "PARTE CREDORA QUE NÃO PROMOVEU A CITAÇÃO DA PARTE ADVERSA NO PRAZO LEGAL"
+  },
+  "TJSC-321748967844159741613816064693": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A execução acabou porque os devedores não foram citados a tempo. Em junho de 2025, o TJSC manteve os honorários contra a credora: a lei que livra as duas partes desse custo só fala da prescrição intercorrente.",
+   "trecho": "POR NÃO TER REALIZADO O ATO PROCESSUAL QUE LHE COMPETIA NO TEMPO OPORTUNO"
+  },
+  "TJSC-321792185334496221484781415857": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Cumprimento de sentença que acabou por prescrição intercorrente. O TJSC negou honorários ao advogado do executado: desde a Lei 14.195/2021, a extinção por esse motivo não gera custo para nenhuma das partes.",
+   "trecho": "EXTINÇÃO SEM ÔNUS PARA AS PARTES. REGRA APLICÁVEL TAMBÉM QUANDO A PRESCRIÇÃO INTERCORRENTE É RECONHECIDA"
+  },
+  "TJSC-321793238831765278055108446009": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A cédula bancária venceu em 10/3/2013, e o banco só entrou com a execução em 21/6/2017, depois do prazo de três anos. O TJSC manteve a exceção aceita e a execução extinta, e aumentou os honorários.",
+   "trecho": "PRESCRIÇÃO CONSUMADA ANTES DA PROPOSITURA DA DEMANDA"
+  },
+  "TJSC-321770915984716895114004799802": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Cédula rural. O devedor só foi citado depois do prazo, porque o credor deu informações imprecisas para achá-lo. Em fevereiro de 2026, o TJSC manteve a prescrição e os honorários contra o credor.",
+   "trecho": "DISPOSITIVO QUE SE REFERE À PRESCRIÇÃO INTERCORRENTE"
+  },
+  "STJ-000915174": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O TJSC tinha mandado um banco pagar honorários porque a execução acabou por prescrição. Em junho de 2025, a Terceira Turma do STJ tirou essa condenação: quem deu causa ao processo foi o devedor, mesmo que o credor tenha demorado.",
+   "trecho": "A desídia ou inércia da parte credora, ocasionando a prescrição, não atrai para si a responsabilidade pelos honorários advocatícios"
+  },
+  "STJ-000908342": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A citação por edital era nula, e a execução acabou por prescrição. O STJ manteve a decisão sem honorários contra o credor: foi o devedor quem deu causa ao processo ao não pagar.",
+   "trecho": "Não se justifica a imposição de sucumbência à parte exequente, que teve frustrada a pretensão de satisfação de seu crédito, em razão de prescrição"
+  },
+  "STJ-954402": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma avalista só foi incluída na execução depois que o prazo contra ela tinha acabado. O STJ manteve a saída dela e os honorários contra o credor, porque a exceção acabou com a execução em relação a ela.",
+   "trecho": "quando acolhida a exceção de pré-executividade para extinguir a execução em relação a ele, por força do princípio da causalidade"
+  },
+  "STJ-931021": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Execução comum que acabou por prescrição intercorrente depois da exceção. O STJ negou honorários: em decisões posteriores a 26/8/2021, a lei manda encerrar o processo sem custo para nenhuma das partes, mesmo que o credor tenha sido contra.",
+   "trecho": "aplica-se independentemente da forma como a prescrição intercorrente foi reconhecida, seja de ofício pelo magistrado ou por provocação da parte"
+  },
+  "STJ-000917193": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Execução comum. A prescrição intercorrente ficou reconhecida, mas o STJ tirou os honorários contra o credor, porque foi o devedor quem deu causa ao processo ao não pagar.",
+   "trecho": "não se justifica a imposição de sucumbência ao exequente, frustrado em seu direito de crédito em razão de prescrição intercorrente"
+  },
+  "STJ-000840888": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Execução fiscal extinta porque a dívida prescreveu. O tribunal de origem não deu honorários. O STJ mandou fixá-los contra a Fazenda, porque não era caso de prescrição intercorrente, a do processo que fica parado.",
+   "trecho": "para assegurar a possibilidade de condenação da Fazenda Pública ao pagamento de honorários advocatícios quando acolhida a Exceção de Pré-Executividade"
+  },
+  "STJ-000857364": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A Fazenda demorou mais de cinco anos para incluir outra pessoa na execução fiscal, e a exceção dela foi aceita. Em setembro de 2023, a Primeira Seção do STJ decidiu que os honorários são devidos: esse atraso é diferente da prescrição intercorrente.",
+   "trecho": "tendo em vista que a Fazenda exequente tomou conhecimento dos indícios de dissolução irregular em 20.7.2011 e requereu o redirecionamento somente em"
   }
  },
  "resumo": {
-  "frase": "Pela Súmula 393 do STJ, a exceção de pré-executividade admite apenas matérias de ordem pública comprováveis de plano, sem produção de provas. Quando acolhida, há condenação em honorários contra o credor pelo princípio da causalidade, salvo na extinção por prescrição intercorrente ou por erro exclusivo do juízo.",
+  "frase": "Dá para se defender da cobrança sem garantir a dívida quando o problema já aparece nos documentos, como cobrar a pessoa errada ou uma dívida prescrita. Se for preciso produzir prova, não. Quem cobra paga honorários se a cobrança acaba ou diminui, mas há exceções, como a do processo que ficou parado.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Regra de cabimento: ordem pública e prova pronta",
-    "texto": "A exceção de pré-executividade serve apenas para questões que o juiz pode reconhecer de ofício e que estejam provadas de imediato nos autos, sem dilação probatória, conforme a Súmula 393 do STJ [STJ-1519853] [STJ-952547]. Embora a súmula mencione a execução fiscal, os tribunais aplicam os mesmos dois requisitos na execução comum e no cumprimento de sentença [TJSC-321797688685344174843374195476] [TJSC-321792708951011023939170216643]."
+    "titulo": "Quando essa defesa cabe",
+    "texto": "A exceção de pré-executividade é um pedido feito na própria execução (a cobrança na Justiça), sem precisar garantir a dívida. Ela exige duas coisas: um assunto que o juiz possa examinar por conta própria e prova já pronta. É a Súmula 393 do STJ [STJ-1519853]. A súmula fala da cobrança feita pelo Fisco, mas a mesma regra vale na execução comum [TJSC-321797688685344174843374195476] [TJSC-321792708951011023939170216643]."
    },
    {
-    "titulo": "Defesas admitidas na prática",
-    "texto": "Nos casos lidos, os tribunais admitiram ou acolheram a exceção para reconhecer prescrição intercorrente demonstrada pelos documentos [TJSC-321781013183056683282803977288] [TJSC-321763570614487463023824926634], ilegitimidade passiva provada de plano — como falta de sucessão empresarial ou exclusão de quem não integrava o título coletivo [STJ-000835728] [TJSC-321764349022183262106159072982] [TJSC-321785495386495925522789910543] — e excesso de execução puramente aritmético, visível nos cálculos ou planilhas do próprio credor [TJSC-321690292919553939131594836006] [TJSC-321792708951011023939170216643]."
+    "titulo": "O que já foi aceito",
+    "texto": "Nos casos lidos, foram aceitos: ex-sócio que saiu da empresa antes de a dívida ser inscrita ou antes do fechamento irregular [STJ-000877594] [TJSC-321789125904465890983452494175]; dívida prescrita, isto é, cobrada fora do prazo [TJSC-321793238831765278055108446009]; citação nula, quando a pessoa não foi avisada do processo como devia [TJSC-321796146953473557726701899461]; cheque sem a assinatura que o passaria a quem cobra [TJSC-321787573583498510820714869146]; e erro de conta que se vê nos próprios cálculos [TJSC-321690292919553939131594836006]."
    },
    {
-    "titulo": "Defesas rejeitadas por exigirem provas",
-    "texto": "Foram barradas as teses que dependem de perícia, interpretação contratual ou novos documentos, remetidas aos embargos à execução: revisão de encargos abusivos, multas contratuais e cláusula penal [STJ-952547] [TJSC-321797518431077732812895897895], exclusão do ICMS da base do PIS/COFINS [STJ-942590], exigibilidade de duplicatas sem aceite [STJ-1460035], contestação de assinatura eletrônica [TJSC-321797535002718033884729699983] e alongamento de dívida rural [TJSC-321797538960663752816312171190]."
+    "titulo": "O que não cabe",
+    "texto": "Se a resposta depende de produzir prova, a discussão fica para os embargos à execução, uma defesa mais ampla. Foi assim com juros, multas e cláusulas do contrato [STJ-952547] [TJSC-321797518431077732812895897895] e com a retirada do ICMS da base do PIS e da COFINS [STJ-958187]. O sócio com nome na certidão da dívida, em regra, também não consegue usar a exceção, porque é ele quem precisa provar que não responde [STJ-1479485]. E o que já foi julgado nos embargos não volta [STJ-942899] [TJSC-321796146853532590006581631915]."
    },
    {
-    "titulo": "Quando o credor paga honorários",
-    "texto": "Acolhida a exceção — mesmo parcialmente, para reduzir juros e o valor cobrado —, o exequente paga honorários pelos princípios da sucumbência e da causalidade [STJ-1474906]. O mesmo ocorre na extinção por ilegitimidade passiva [TJSC-321785495386495925522789910543] [TJSC-321719344770473965196675194829], quando o credor inclui herdeiros sabendo que não há bens [TJSC-321763034797329032240839337869] ou desiste da ação depois de apresentada a exceção [STJ-955549]."
+    "titulo": "Quem paga os honorários do advogado",
+    "texto": "Se a exceção acaba com a cobrança ou diminui o valor, quem cobrou paga o advogado do executado. Isso vale para a Fazenda Pública [STJ-1474906] e para quem desiste depois da defesa [STJ-954334]. Não há honorários se a exceção é rejeitada [STJ-1523585] [TJSC-321683817679942256683544096683] ou se só tira a penhora de um bem [STJ-1477817]. Se ela só tira uma pessoa e a dívida fiscal continua, há honorários (Tema 961) [STJ-000842082], mas num valor que o juiz considera justo, e não pela tabela de percentuais (Tema 1.265, de 14/05/2025) [STJ-000914863] [STJ-1476109]. Esse valor não pode ser irrisório [STJ-1483891]."
    },
    {
-    "titulo": "Quando não há honorários contra o credor",
-    "texto": "Na extinção por prescrição ou prescrição intercorrente, STJ e TJSC afastam honorários contra o exequente porque foi o devedor inadimplente ou sem bens penhoráveis quem deu causa à execução [STJ-1473454] [STJ-1520652] [TJSC-321694134852322991423593038668] [TJSC-321756751293012884669032417162]. O TJSC também afastou a verba quando a citação indevida partiu de ordem de ofício do juiz, sem pedido do credor [TJSC-321762463277782329537681436401]."
+    "titulo": "Honorários quando a dívida prescreveu",
+    "texto": "Na cobrança fiscal, a Fazenda não paga honorários se houve prescrição intercorrente, isto é, se o processo ficou parado tempo demais. É o Tema 1.229, de 09/10/2024 [STJ-000886538]. Nos outros casos de prescrição lidos, ela pagou [STJ-000840888] [TJSC-321796417201385964680074031177]. Na cobrança feita por banco ou outro particular há divergência: o STJ livra o credor [STJ-949475] [STJ-000915174], e câmaras do TJSC mandam ele pagar quando o devedor não foi citado (avisado do processo) no prazo [TJSC-321770915984716895114004799802] [TJSC-321753376397875409016013720794]."
+   },
+   {
+    "titulo": "Qual recurso usar",
+    "texto": "Se a exceção é aceita e a execução acaba, o recurso é a apelação [STJ-000888243]. Se ela é rejeitada, ou aceita só em parte, a cobrança continua e o recurso é o agravo de instrumento [STJ-1477651] [TJSC-321755690194554648697471475749]. Errar pode fazer o recurso nem ser examinado [TJSC-321753379314053298665369745508]. Em outubro de 2025, por maioria, uma turma do STJ aceitou a apelação no lugar do agravo, por haver dúvida razoável [STJ-938387]."
    }
   ],
   "favor": [
+   "STJ-000877594",
+   "STJ-000822896",
    "STJ-1474906",
-   "STJ-000835728",
-   "STJ-955549",
-   "TJSC-321785495386495925522789910543",
-   "TJSC-321792708951011023939170216643",
-   "TJSC-321764349022183262106159072982"
+   "TJSC-321789125904465890983452494175",
+   "TJSC-321787573583498510820714869146",
+   "TJSC-321796146953473557726701899461"
   ],
   "contra": [
-   "STJ-1460035",
-   "STJ-942590",
-   "STJ-952547",
-   "TJSC-321756647729471881078099956027",
+   "STJ-958187",
+   "STJ-1479485",
+   "STJ-942899",
    "TJSC-321797518431077732812895897895",
-   "TJSC-321797535002718033884729699983"
+   "TJSC-321797544841893056062413130528",
+   "TJSC-321785442598173461637425232251"
   ],
   "tribunais": {
-   "STJ": "Aplica a Súmula 393 para exigir matéria conhecível de ofício e prova pré-constituída, barrando discussões que peçam perícia ou exame probatório, como exclusão do ICMS do PIS/COFINS, duplicatas sem aceite e encargos abusivos [STJ-942590] [STJ-1460035] [STJ-952547]. Nos honorários, condena o credor quando a exceção reduz a dívida ou leva à desistência [STJ-1474906] [STJ-955549], mas afasta a verba contra o credor na prescrição [STJ-1473454].",
-   "TJSC": "Segue a Súmula 393 do STJ em execuções fiscais e comuns: admite a exceção para prescrição intercorrente, ilegitimidade passiva com prova pronta e erro aritmético visível nos cálculos [TJSC-321781013183056683282803977288] [TJSC-321764349022183262106159072982] [TJSC-321792708951011023939170216643], mas rejeita revisão contratual e alongamento rural [TJSC-321797518431077732812895897895]. Condena o credor em honorários por ilegitimidade [TJSC-321785495386495925522789910543], não na prescrição intercorrente [TJSC-321694134852322991423593038668].",
-   "relacao": "igual",
-   "comparacao": "Os dois tribunais aplicam as mesmas regras de cabimento (Súmula 393 do STJ) e de honorários pelo princípio da causalidade. Ambos admitem defesas de ordem pública provadas de plano, rejeitam teses que pedem instrução probatória e só condenam o credor em honorários quando ele deu causa ao incidente, não na prescrição intercorrente."
+   "STJ": "Exige assunto que o juiz possa examinar por conta própria e prova já pronta [STJ-952547] [STJ-1519853]. Não reabre o que já foi julgado nos embargos [STJ-942899]. Dá honorários quando a cobrança acaba ou diminui [STJ-1474906] [STJ-000896414], e não quando a exceção é rejeitada [STJ-1523585]. Se a dívida particular prescreveu, não cobra honorários do credor [STJ-949475] [STJ-1516868]; em 2025, tirou uma condenação dessas que vinha do TJSC [STJ-000915174]. Mas manteve honorários para uma avalista incluída fora do prazo [STJ-954402].",
+   "TJSC": "Segue a Súmula 393 na cobrança fiscal e na comum [TJSC-321764086855241677470175088397] [TJSC-321797688685344174843374195476]. Aplica os Temas 1.229 e 1.265 na cobrança fiscal [TJSC-321797203825344137562471220770] [TJSC-321793198362053526950493745236]. Mas manteve honorários contra credores particulares quando a dívida prescreveu por falta de citação no prazo [TJSC-321770915984716895114004799802] [TJSC-321748967844159741613816064693] e, em um caso, na prescrição intercorrente [TJSC-321783539198647324607689372348].",
+   "relacao": "parte",
+   "comparacao": "Os dois exigem prova já pronta e seguem a Súmula 393. A diferença está nos honorários quando a dívida com banco ou outro particular prescreve por falta de citação no prazo: nas decisões lidas, o STJ livra o credor, e câmaras do TJSC mandam ele pagar. Na prescrição intercorrente, os dois negam, com uma exceção no TJSC em 2026."
   }
  },
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
-   "TJSC": {
-    "total": 1502,
+   "STJ": {
+    "total": 236,
     "placar": {
-     "aceitou": 276,
-     "negou": 953,
-     "em_parte": 220,
-     "nao_identificado": 12,
-     "outro": 33,
-     "nao_conheceu": 8
+     "aceitou": 32,
+     "em_parte": 30,
+     "negou": 104,
+     "nao_conheceu": 64,
+     "outro": 6
     }
    },
-   "STJ": {
-    "total": 122,
+   "TJSC": {
+    "total": 3065,
     "placar": {
-     "aceitou": 16,
-     "nao_conheceu": 33,
-     "em_parte": 14,
-     "negou": 57,
-     "outro": 2
+     "negou": 1855,
+     "aceitou": 612,
+     "nao_conheceu": 36,
+     "em_parte": 462,
+     "outro": 69,
+     "nao_identificado": 31
     }
    }
   },
   "internos": {
-   "TJSC": {
-    "total": 251,
+   "STJ": {
+    "total": 453,
     "placar": {
-     "negou": 212,
-     "em_parte": 14,
-     "outro": 11,
-     "aceitou": 12,
-     "nao_conheceu": 2
+     "negou": 434,
+     "aceitou": 10,
+     "em_parte": 6,
+     "outro": 3
     }
    },
-   "STJ": {
-    "total": 214,
+   "TJSC": {
+    "total": 608,
     "placar": {
-     "negou": 211,
-     "aceitou": 2,
-     "outro": 1
+     "aceitou": 50,
+     "negou": 478,
+     "em_parte": 41,
+     "outro": 28,
+     "nao_conheceu": 7,
+     "nao_identificado": 4
     }
    }
   },

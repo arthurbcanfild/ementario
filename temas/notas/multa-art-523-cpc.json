@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-956332": {
    "quem": "reu",
@@ -46,7 +46,7 @@
   "TJSC-321781882405018508005014788016": {
    "quem": "reu",
    "lado": "favor",
-   "nota": "O executado recorreu em cumprimento provisório de honorários contra a dispensa de caução e a multa e honorários do art. 523, § 1º. O tribunal negou provimento: o cumprimento provisório dispensa trânsito em julgado e caução sem risco concreto, e a falta de pagamento no prazo atrai as sanções (Tema 677 do STJ).",
+   "nota": "Na cobrança provisória de honorários de advogado, o devedor queria uma garantia (caução) do credor e não pagar a multa. O tribunal negou: sem pagamento no prazo, a multa e os honorários são devidos, e nem contestar nem depositar só como garantia evita isso (Tema 677 do STJ).",
    "trecho": "A multa e os honorários previstos no art. 523, § 1º, do CPC incidem no cumprimento provisório de sentença quando inexistente pagamento voluntário no prazo legal."
   },
   "STJ-955590": {
@@ -118,7 +118,7 @@
   "TJSC-321784319033054606099417363108": {
    "quem": "reu",
    "lado": "favor",
-   "nota": "O executado recorreu em cumprimento provisório alegando falta de trânsito em julgado, necessidade de caução e descabimento das sanções. O tribunal negou: a caução é dispensada em crédito alimentar como honorários, e sem pagamento voluntário no prazo incidem a multa e os honorários do art. 523, § 1º (Tema 677 do STJ).",
+   "nota": "Na cobrança provisória, o devedor dizia que a decisão ainda não era definitiva. O tribunal manteve a multa e os honorários, porque não houve pagamento no prazo, e disse que depósito só de garantia não os afasta. Dispensou a caução do credor, por se tratar de honorários de advogado.",
    "trecho": "A multa e os honorários previstos no art. 523, §1º, do CPC incidem no cumprimento provisório de sentença quando não há pagamento voluntário no prazo legal."
   },
   "TJSC-321789665988535804941157766489": {
@@ -180,102 +180,604 @@
    "lado": "favor",
    "nota": "O banco executado recorreu contra a rejeição da impugnação e a cobrança de multa e honorários do art. 523, § 1º, em ação revisional. O tribunal manteve os encargos: regularmente intimada, a executada não quitou integralmente a dívida no prazo legal, não bastando garantia do juízo ou impugnação.",
    "trecho": "A penalidade do art. 523, § 1º, do Código de Processo Civil incide quando, intimado para pagamento voluntário, o executado não quita integralmente o débito no prazo legal"
+  },
+  "STJ-000827469": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Cobrança de sentença arbitral. A devedora depositou o valor, mas avisou que era só garantia e que não estava pagando. O STJ deu razão ao credor e aplicou a multa e os honorários.",
+   "trecho": "destacando expressamente que não se tratava de cumprimento voluntário da obrigação"
+  },
+  "STJ-1435903": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ explicou a contagem dos prazos: acabados os 15 dias para pagar, começam sozinhos outros 15 dias para o devedor apresentar a defesa (impugnação), sem nova intimação. Fiador que participou da ação de despejo também pode ser cobrado.",
+   "trecho": "inicia-se após o final do prazo (15 dias) para pagamento voluntário, não dependendo de nova intimação"
+  },
+  "STJ-000891867": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Na cobrança provisória (a decisão ainda podia mudar), o devedor depositou todo o valor como garantia. O STJ manteve sem multa. Explicou que, na cobrança definitiva, é diferente: ali é preciso pagar de fato.",
+   "trecho": "O depósito judicial em cumprimento provisório de sentença não se confunde com pagamento voluntário, mas é suficiente para afastar a multa"
+  },
+  "STJ-957064": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Na cobrança provisória, o devedor depositou todo o valor dentro do prazo. O STJ manteve sem multa e sem honorários, mesmo que o credor não pudesse sacar o dinheiro na hora.",
+   "trecho": "ainda que não haja levantamento imediato pelo exequente, afasta a incidência da multa e dos honorários"
+  },
+  "STJ-1438056": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor depositou o valor, mas como garantia, e não como pagamento. O STJ manteve a multa e os honorários, com base no Tema 677.",
+   "trecho": "A instância ordinária qualificou o depósito judicial como efetuado para garantia do juízo, e não como pagamento voluntário"
+  },
+  "STJ-926290": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Na cobrança provisória, o devedor apresentou um seguro garantia no lugar do dinheiro. O STJ manteve a multa e os honorários: só o depósito integral, voluntário e sem condição, feito no prazo, livra o devedor.",
+   "trecho": "oferecimento de seguro para garantia do juízo não exime o executado da multa e dos honorários"
+  },
+  "STJ-1449169": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cobrança provisória virou definitiva, e o devedor, intimado, não pagou. O STJ deu razão ao credor: cabe a multa, e o depósito feito como garantia não basta. Juros e correção continuam até o pagamento, com desconto do que está na conta judicial (Tema 677).",
+   "trecho": "o depósito judicial efetuado para garantia do juízo não extingue a mora"
+  },
+  "STJ-957284": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Uma empresa teve dinheiro bloqueado e acabou pagando a dívida de outra. O STJ decidiu que ela assume o lugar do credor e pode cobrar a devedora no mesmo processo, sem nova intimação para pagar.",
+   "trecho": "É despicienda a realização de nova intimação da executada para pagar a dívida"
+  },
+  "STJ-931148": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O devedor apresentou seguro garantia depois do prazo para pagar. O STJ mandou voltar a multa de 10% e os honorários de 10%. Também disse que o prazo de 15 dias começa quando o devedor aparece por conta própria no processo.",
+   "trecho": "apenas o depósito tempestivo e incondicional é apto a afastar a multa e os honorários advocatícios"
+  },
+  "STJ-1522844": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor não pagou o valor de uma multa diária que já estava sendo cobrada. O STJ decidiu que a multa de 10% e os honorários também valem sobre esse valor. Não é punir duas vezes, porque cada multa tem um motivo diferente.",
+   "trecho": "Tais sanções possuem finalidades diversas e fatos geradores distintos"
+  },
+  "TJSC-321785786623766776373858160889": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A devedora depositou no prazo, mas disse que a conta estava alta demais e pediu que parte do dinheiro ficasse retida como garantia. O tribunal manteve a multa e os honorários: o valor não foi liberado por inteiro e sem condição (Tema 677 do STJ).",
+   "trecho": "AUSÊNCIA DE DISPONIBILIZAÇÃO INTEGRAL E INCONDICIONADA DA QUANTIA À CREDORA"
+  },
+  "TJSC-321764930730253255836407007366": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A devedora foi intimada a pagar em 15 dias, não pagou e só contestou a conta. O tribunal manteve a multa e os honorários de 10%: discutir o valor não evita a cobrança. Ela também só reclamou da multa no recurso, tarde demais.",
+   "trecho": "IRRELEVÂNCIA DA EXISTÊNCIA DE IMPUGNAÇÃO AO QUANTUM SE NÃO HOUVER DEPÓSITO VOLUNTÁRIO INCONDICIONADO"
+  },
+  "TJSC-321782652165983733104633253877": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O devedor dizia que a multa tinha sido cobrada antes da hora. O tribunal negou: o pedido inicial só avisava que haveria multa se ele não pagasse em 15 dias. Avisar não é cobrar, e a conta não incluía a multa.",
+   "trecho": "constitui advertência própria do rito do cumprimento de sentença e não representa cobrança imediata das penalidades legais"
+  },
+  "TJSC-321793390434994034290920657793": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor depositou o valor só como garantia. O tribunal mandou calcular a multa e os honorários sobre a dívida inteira, antes de descontar o depósito. Entram na conta também as despesas do processo previstas na condenação.",
+   "trecho": "incidem sobre o débito exigível antes da amortização do depósito judicial realizado para garantia do juízo"
+  },
+  "TJSC-321786742803234815933702156553": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A devedora tem justiça gratuita. O tribunal suspendeu a cobrança dos honorários de advogado, mas manteve a multa por não pagar no prazo, porque a gratuidade não livra das multas do processo.",
+   "trecho": "permanece exigível mesmo em relação ao beneficiário da gratuidade da justiça"
+  },
+  "TJSC-321776187456261218666803741970": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor foi avisado pelos advogados, no sistema eletrônico, e só se defendeu muito depois do prazo de 15 dias. O tribunal disse que a intimação valeu e manteve a multa, porque não houve pagamento.",
+   "trecho": "CIÊNCIA DOS PROCURADORES PELO SISTEMA ELETRÔNICO"
+  },
+  "TJSC-321793389347787687510516220504": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os devedores pediram para parcelar a dívida e disseram que queriam pagar. O tribunal manteve a multa e os honorários de 10%: pedir parcelamento não é pagar, o credor não é obrigado a aceitar e boa-fé não afasta a multa.",
+   "trecho": "O pedido de parcelamento não se equipara ao pagamento voluntário nem à garantia integral do juízo"
+  },
+  "TJSC-321750421323434520734984761543": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A devedora pagou atrasada porque o sistema Eproc mostrava prazo de 30 dias. O tribunal manteve a multa e os honorários: o prazo legal é de 15 dias, e o que aparece no sistema é só informação.",
+   "trecho": "A informação constante do sistema eletrônico eproc possui caráter meramente informativo"
+  },
+  "TJSC-321773227431644155779490314874": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor pagou parte da dívida antes mesmo de a cobrança começar. O credor queria a multa sobre o total. O tribunal negou: a multa e os honorários só valem sobre o que ainda faltar.",
+   "trecho": "HOUVE ADIMPLEMENTO PARCIAL DO DÉBITO, ANTES MESMO DO INÍCIO DO CUMPRIMENTO DE SENTENÇA"
+  },
+  "TJSC-321786037789764106009645041535": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Na cobrança provisória, a ré depositou o valor sem impor condição. O dinheiro só ficou preso porque a credora não deu a garantia (caução) exigida para sacar antes do fim do processo. O tribunal negou a multa e os honorários.",
+   "trecho": "a permanência dos valores em juízo decorreu da ausência de caução pela parte autora"
+  },
+  "TJSC-321669229425421919081403082336": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma empresa de telefonia foi intimada a pagar antes de entrar em recuperação judicial e não pagou. O tribunal mandou incluir na conta a multa e os honorários, porque naquele momento ela ainda podia pagar.",
+   "trecho": "INTIMAÇÃO PARA PAGAMENTO VOLUNTÁRIO ANTERIOR AO DEFERIMENTO DA RECUPERAÇÃO JUDICIAL DA TELEFONIA"
+  },
+  "TJSC-321674757567107494481063085973": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Outro caso de telefonia: a intimação para pagar veio antes da recuperação judicial, e a empresa ficou parada. O tribunal mandou incluir a multa e os honorários. Lembrou que rejeitar a defesa do devedor não gera, por si, novos honorários.",
+   "trecho": "SITUAÇÃO QUE POSSIBILITA O PAGAMENTO VOLUNTÁRIO. POSSIBILIDADE DE INCLUSÃO NO CÁLCULO"
+  },
+  "TJSC-321684775199196928171497815878": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A decisão anterior não tinha falado da multa. O tribunal corrigiu a falha e mandou incluir a multa e os honorários, porque a empresa de telefonia foi intimada a pagar antes da recuperação judicial e não pagou.",
+   "trecho": "TELEFONIA QUE, INTIMADA PARA REALIZAR O PAGAMENTO, PERMANECEU INERTE"
+  },
+  "TJSC-321780000004720620216548888878": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A primeira intimação do banco foi enviada, por engano, ao advogado da outra parte. O tribunal decidiu que os prazos contam da segunda intimação, a correta. A defesa do banco estava em dia e o juiz terá de analisá-la.",
+   "trecho": "a primeira intimação foi equivocadamente endereçada ao advogado da parte contrária"
+  },
+  "TJSC-321797511866938199445205479362": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O condomínio queria cobrar de quem arrematou o imóvel em leilão a multa e os honorários gerados pela antiga dona. O tribunal negou: a compradora responde pela dívida do condomínio, mas não foi nem chamada a pagar no prazo de 15 dias.",
+   "trecho": "NOTADAMENTE SE SEQUER FOI INSTADA PARA O PAGAMENTO VOLUNTÁRIO"
+  },
+  "TJSC-321797544439029631872029669445": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O devedor quis discutir a conta e a multa por um pedido simples (exceção de pré-executividade), sem produzir provas. O tribunal não aceitou: esse tipo de discussão exige provas e exame das contas.",
+   "trecho": "QUESTÕES QUE DEMANDAM DILAÇÃO PROBATÓRIA E EXAME CONTÁBIL"
+  },
+  "STJ-1522959": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Empresa em recuperação judicial. O STJ decidiu que a multa e os honorários não valem sobre a dívida que entra na recuperação, pois a empresa não pode pagá-la por conta própria. Só valem sobre a parte que ficou de fora, no caso os honorários do advogado.",
+   "trecho": "não incidem sobre o crédito concursal de empresa em recuperação judicial, que não pode ser objeto de pagamento espontâneo"
+  },
+  "STJ-1517524": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Dívida incluída na recuperação judicial da empresa. A origem tinha afastado a multa e os honorários por não ser possível pagar por conta própria. O STJ não mudou a decisão, porque o recurso não atacou bem esse motivo.",
+   "trecho": "quanto à multa e aos honorários do art. 523, § 1º, do CPC"
+  },
+  "STJ-1474603": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dívida era posterior à recuperação judicial, mas a origem afastou a multa porque a empresa não podia dispor livremente do seu dinheiro. O STJ não mudou a decisão, porque teria de reexaminar fatos e provas (Súmula 7).",
+   "trecho": "quanto à ausência de livre disposição patrimonial e ao controle pelo juízo recuperacional"
+  },
+  "STJ-1447678": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Dívida fora da recuperação judicial. Para o STJ, a multa só cabe se a empresa se recusar a pagar depois que o juiz da recuperação autorizar e comunicar o depósito, respeitada a ordem de pagamento fixada lá.",
+   "trecho": "incidem quando houver recusa voluntária ao pagamento após a autorização e a comunicação do juízo da recuperação para depósito"
+  },
+  "STJ-000904799": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Dívida anterior ao pedido de recuperação judicial. O STJ manteve sem multa: a empresa em recuperação não pode pagar essa dívida por conta própria, então não houve recusa. A correção da dívida para na data do pedido de recuperação.",
+   "trecho": "pois não há recusa voluntária ao adimplemento da obrigação"
+  },
+  "STJ-929556": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Em cobrança contra empresa em recuperação judicial, o STJ manteve a multa, por ser dívida que não entra na recuperação (extraconcursal).",
+   "trecho": "É aplicável a multa do art. 523, §1º, do CPC em caso de crédito extraconcursal"
+  },
+  "STJ-921797": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma empresa pública queria as regras especiais da Fazenda Pública. O STJ negou, porque ela explora atividade econômica. Como o depósito foi feito só como garantia, ficaram a multa e os honorários.",
+   "trecho": "empresa pública exploradora de atividade econômica, não sendo a ela aplicáveis as prerrogativas conferidas à Fazenda Pública"
+  },
+  "STJ-000877279": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Regra para todo o país: se o poder público não contesta a cobrança, não paga honorários nessa fase, mesmo em dívida pequena paga por RPV. Vale para cobranças iniciadas depois da publicação da decisão. Neste caso, mais antigo, os honorários foram fixados.",
+   "trecho": "não são devidos honorários advocatícios sucumbenciais em cumprimento de sentença contra a Fazenda Pública"
+  },
+  "STJ-954963": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor conseguiu a justiça gratuita no meio da cobrança. O STJ manteve a multa e os honorários: a gratuidade só vale dali para a frente e não apaga o que já era devido.",
+   "trecho": "a gratuidade de justiça tem efeitos ex nunc e não afasta multa e honorários fixados antes do deferimento"
+  },
+  "STJ-1449199": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A empresa faliu, mas o prazo de 15 dias para pagar já tinha acabado antes da falência. O STJ manteve a multa.",
+   "trecho": "quando o prazo para pagamento voluntário se exaure antes da decretação da falência"
+  },
+  "STJ-929945": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A dívida foi fixada em sentença depois do pedido de recuperação judicial. O STJ deu razão ao credor: essa dívida não segue os limites da recuperação, e a multa pode ser aplicada.",
+   "trecho": "Por se tratar de crédito extraconcursal, poderá haver a incidência da multa"
+  },
+  "STJ-940328": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Honorários de advogado que ficaram fora da recuperação judicial da empresa. O STJ manteve a multa e os honorários da cobrança.",
+   "trecho": "Sendo o crédito extraconcursal, é cabível a penalidade do art. 523, § 1º, do CPC"
+  },
+  "STJ-1444199": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os herdeiros do devedor discutiam a intimação deles e pediam justiça gratuita. O STJ manteve a multa e os honorários, porque mudar isso exigiria reexaminar fatos e provas (Súmula 7).",
+   "trecho": "MULTA E HONORÁRIOS DO ART. 523, § 1º, DO CPC. MANUTENÇÃO"
+  },
+  "STJ-1501360": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor depositou no prazo a parte que reconhecia dever, e o credor sacou. O credor queria a multa sobre tudo. O STJ manteve a multa e os honorários só sobre o que faltou pagar.",
+   "trecho": "incidirão apenas sobre o montante remanescente da dívida"
+  },
+  "STJ-1472825": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor depositou a parte que reconhecia dever e concordou com o saque imediato. O STJ manteve a multa e os honorários só sobre o resto: esse depósito vale como pagamento. Se fosse só garantia, não valeria.",
+   "trecho": "o depósito judicial com inequívoca natureza de pagamento voluntário da parcela incontroversa, sem condicionamento ao levantamento, afasta a multa"
+  },
+  "STJ-930936": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A devedora dizia que era cobrar honorários sobre honorários. O STJ negou: a multa e os honorários dessa fase são calculados sobre toda a condenação, com os honorários da sentença e as custas do processo.",
+   "trecho": "incluindo os honorários sucumbenciais da fase de conhecimento e as custas processuais"
+  },
+  "STJ-000867342": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O devedor depositou no prazo a parte que reconhecia dever, e o valor foi sacado. O STJ manteve a multa e os honorários só sobre o saldo que faltou.",
+   "trecho": "mediante depósito da parte incontroversa, a multa e os honorários advocatícios incidirão somente sobre o saldo remanescente"
+  },
+  "STJ-000842180": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O STJ decidiu que o credor pode cobrar de forma definitiva a parte da condenação que ninguém mais discute e, ao mesmo tempo, cobrar de forma provisória a parte ainda em recurso. O tribunal de origem terá de ver se há essa parte.",
+   "trecho": "cumprimento definitivo de parcela incontroversa do mesmo título judicial de condenação ao pagamento de quantia"
+  },
+  "STJ-1488772": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor tinha depositado dinheiro em outra ação, para impedir um protesto, antes da condenação. O STJ manteve a multa e os honorários: esse depósito não é pagamento, e indicá-lo depois não apaga o atraso (Tema 677).",
+   "trecho": "não configura pagamento voluntário apto a afastar a multa e os honorários"
+  },
+  "STJ-1467379": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Cobrança de diferenças de poupança com base em ação coletiva. O STJ decidiu que, antes de cobrar, é preciso apurar o valor devido (liquidação). Não chegou a decidir sobre a multa.",
+   "trecho": "Determina-se a prévia liquidação da sentença coletiva antes do cumprimento individual"
+  },
+  "STJ-1467387": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Na cobrança provisória, o devedor ofereceu seguro garantia. O STJ manteve a multa e os honorários: oferecer bens ou seguro não é pagar.",
+   "trecho": "o oferecimento de bens à penhora ou a substituição da penhora pelo seguro garantia não impede a incidência da multa e dos honorários"
+  },
+  "TJSC-321780103889626070947500879013": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O poder público atrasou o pagamento de uma dívida pequena (RPV), e o juiz aplicou a multa e os honorários. O tribunal tirou os dois: a lei proíbe essa multa contra a Fazenda Pública.",
+   "trecho": "INAPLICABILIDADE À FAZENDA PÚBLICA. EXPRESSA VEDAÇÃO CONTIDA NO ART. 534, § 2º, DO CPC"
+  },
+  "TJSC-321787760955652451070333731780": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cobrança contra o poder público. O juiz negou a multa, e o tribunal manteve a decisão. A atualização do valor até o pagamento é feita no próprio andamento da cobrança.",
+   "trecho": "INDEFERIMENTO DO PEDIDO DE INCIDÊNCIA DA MULTA DO ART. 523, § 1º, DO CPC"
+  },
+  "TJSC-321787700698850155834011484047": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma empresa incluiu a multa e os honorários na conta contra um município. O tribunal manteve a retirada: a cobrança contra o poder público tem regras próprias. O aviso errado do juiz no começo não mudou isso.",
+   "trecho": "sendo incompatível com a incidência da multa e dos honorários previstos no art. 523, § 1º, do CPC, próprios do rito de cumprimento contra devedor comum"
+  },
+  "TJSC-321754501077116672553001552936": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Uma autarquia federal pagou a RPV depois do prazo de dois meses. O tribunal manteve os honorários de advogado: a lei livra o poder público da multa, mas não desses honorários quando o pagamento atrasa.",
+   "trecho": "QUE AFASTA TÃO SOMENTE A MULTA A QUE SE REFERE O ART. 523, § 1°, DO ESTATUTO PROCESSUAL, MAS NÃO A VERBA HONORÁRIA"
+  },
+  "TJSC-321786622899411632383614392050": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O produto foi comprado antes da recuperação judicial da empresa, mas o defeito só apareceu depois. O tribunal decidiu que a dívida fica fora da recuperação e mudou a decisão que tinha afastado a multa. A ementa não diz se a multa será aplicada.",
+   "trecho": "VÍCIO OCULTO CONSTATADO APENAS APÓS O DEFERIMENTO DA RECUPERAÇÃO JUDICIAL"
+  },
+  "TJSC-321783943606710824400049716842": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Honorários de advogado fixados depois do pedido de recuperação judicial da empresa. O tribunal manteve a multa e os honorários da cobrança, porque essa dívida fica fora da recuperação.",
+   "trecho": "Reconhecida a natureza extraconcursal do crédito, não se aplicam as limitações do regime recuperacional"
+  },
+  "TJSC-321771441564550315689125383066": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A devedora ganhou justiça gratuita só depois de perder o prazo para pagar. O tribunal manteve a multa: a gratuidade vale dali para a frente e não apaga o que já era devido.",
+   "trecho": "IMPOSSIBILIDADE DE AFASTAMENTO DE ENCARGOS PRETÉRITOS"
+  },
+  "TJSC-321779217949064184085151374500": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Um segurado tinha de devolver valores ao INSS e não pagou no prazo. Depois, a dívida foi abatida de outro crédito dele. O tribunal manteve a multa de 10%, mesmo com justiça gratuita, que só suspende os honorários de advogado.",
+   "trecho": "A gratuidade da justiça suspende apenas a exigibilidade dos honorários advocatícios"
+  },
+  "TJSC-321784920561954531572540015746": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa devedora estava em liquidação extrajudicial, um encerramento forçado feito fora da Justiça. O tribunal tirou a multa e os honorários, porque ela não podia pagar um credor à parte dos outros.",
+   "trecho": "A decretação da liquidação extrajudicial impede o pagamento voluntário fora do concurso de credores"
+  },
+  "TJSC-321790018162675778197664405181": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Em cobrança de pensão alimentícia, o devedor só reclamou da multa e pediu justiça gratuita no recurso. O tribunal não analisou esses pedidos: eles precisam passar antes pelo juiz do caso.",
+   "trecho": "As matérias deduzidas no recurso não integraram o objeto da decisão agravada"
+  },
+  "TJSC-321780086150582408605590830894": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A devedora já tinha depositado o valor quando a cobrança virou definitiva, e o dinheiro foi sacado logo em seguida. O tribunal negou a multa, porque não sobrou dívida sobre a qual cobrá-la.",
+   "trecho": "as quantias depositadas pela executada foram levantadas, não havendo base residual para a incidência da penalidade"
+  },
+  "TJSC-321775156878748618289343104311": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A credora dizia que faltava a multa na conta contra uma empresa em recuperação judicial. O tribunal verificou que o cálculo da contadoria já trazia a multa de 10% e os honorários, e manteve a conta.",
+   "trecho": "LAUDO DA CONTADORIA JUDICIAL QUE EXPRESSAMENTE DISCRIMINA A PENALIDADE DE 10%"
+  },
+  "TJSC-321756751293012884669122925266": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A seguradora depositou todo o valor no prazo: uma parte reconhecia dever e a outra contestava. Perdeu a contestação, mas o tribunal cobrou a multa e os honorários só sobre a parte que ela contestou.",
+   "trecho": "INCIDÊNCIA DA MULTA E DOS HONORÁRIOS ADVOCATÍCIOS APENAS SOBRE A PARTE CONTROVERTIDA"
+  },
+  "TJSC-321756669814610356810259544601": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa já estava em recuperação judicial quando foi intimada a pagar uma dívida que entra na recuperação. O tribunal tirou a multa e os honorários, porque ela não podia pagar por conta própria.",
+   "trecho": "PROCESSAMENTO ESTABELECIDO EM MOMENTO ANTERIOR A INTIMAÇÃO DA DEVEDORA PARA O CUMPRIMENTO VOLUNTÁRIO DA OBRIGAÇÃO"
+  },
+  "TJSC-321750769446832636591488264926": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor pagou 30% e parcelou o resto com a concordância do credor. O tribunal tirou a multa e os honorários da parte combinada, porque foi um acordo. Eles ficaram só sobre o valor em discussão.",
+   "trecho": "a anuência expressa do credor com o parcelamento do valor incontroverso configura transação válida"
+  },
+  "TJSC-321761166422073125691692059773": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor depositou o valor só como garantia, para discutir a dívida. O tribunal manteve a multa e os honorários.",
+   "trecho": "O depósito judicial realizado com a finalidade de garantir o juízo não configura pagamento voluntário da obrigação"
+  },
+  "TJSC-321714667565155740086358185579": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O banco reclamou que a multa tinha sido cobrada duas vezes. A credora já havia corrigido a conta, e o tribunal aceitou a nova. Só mandou atualizar o valor que o banco tinha depositado antes de fazer o desconto.",
+   "trecho": "NOVO CÁLCULO APÓS SER INTIMADA PARA SE MANIFESTAR SOBRE A IMPUGNAÇÃO, CORRIGINDO O EQUÍVOCO"
+  },
+  "TJSC-321792009668399849815835425115": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa tinha advogado no processo, mas a intimação para pagar foi só para ela, pelo Domicílio Judicial Eletrônico, e ninguém abriu o aviso. O tribunal anulou a intimação e tirou a multa e os honorários.",
+   "trecho": "Havendo advogado constituído nos autos, a intimação para pagamento voluntário no cumprimento de sentença deve ser realizada na pessoa do procurador"
+  },
+  "TJSC-321794334531357286969956673383": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A devedora não tinha advogado. A carta para pagar foi enviada ao endereço que estava no processo, e ela não tinha avisado nenhuma mudança. O tribunal considerou o aviso válido, mesmo sem ter sido recebido, e manteve a multa e os honorários.",
+   "trecho": "a ausência de recebimento não invalida o ato quando não houve comunicação prévia de alteração de endereço"
+  },
+  "TJSC-321740157419992251459441360329": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Na cobrança provisória, a devedora depositou tudo no prazo, sem contestar, e os credores aceitaram e sacaram. Depois pediram mais. O tribunal negou a multa e encerrou a cobrança.",
+   "trecho": "com anuência inicial dos credores quanto à quitação da dívida, caracteriza pagamento voluntário"
+  },
+  "TJSC-321797615052349346728703907958": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa estava em processo de encerramento (liquidação da sociedade). O tribunal manteve a multa e os honorários: isso não é o mesmo que a liquidação extrajudicial e não impede a cobrança.",
+   "trecho": "A dissolução e liquidação societária não produzem os efeitos da liquidação extrajudicial"
+  },
+  "TJSC-321780087833528479885894888861": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A devedora dizia que não foi avisada. O tribunal viu que o advogado dela foi intimado pelo portal do Eproc e manteve a multa e os honorários, que valem também na cobrança provisória.",
+   "trecho": "A MULTA E OS HONORÁRIOS SÃO DEVIDOS INCLUSIVE NO CUMPRIMENTO PROVISÓRIO DE SENTENÇA"
+  },
+  "TJSC-321793906871369773374783347572": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A devedora dizia que o valor ainda não estava certo e queria uma apuração por perito. O tribunal negou, porque bastava fazer contas, e manteve a multa e os honorários: discordar do valor não substitui o pagamento.",
+   "trecho": "A MERA ALEGAÇÃO GENÉRICA DE COMPLEXIDADE DOS CÁLCULOS NÃO É SUFICIENTE"
+  },
+  "TJSC-321795717456243544936081090029": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A devedora depositou o valor como garantia, para discutir uma multa diária. O tribunal manteve a multa e os honorários do art. 523 sobre a parte em discussão, sem contar a parte que ela aceitou e a credora sacou.",
+   "trecho": "sobre o saldo controvertido, excluída a parcela incontroversa levantada pela credora"
+  },
+  "STJ-1494584": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O credor queria a multa. O tribunal de origem a tinha afastado, porque o valor ainda estava sendo apurado e a parte reconhecida foi depositada após a intimação. O STJ não viu falha nessa decisão.",
+   "trecho": "inclusive quanto à natureza da etapa processual (liquidação) e ao afastamento da multa do art. 523 do CPC"
+  },
+  "STJ-928443": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor tinha perdido a justiça gratuita e não pagou no prazo. O STJ manteve a multa e os honorários: só escapa quem deposita por vontade própria, sem condicionar o saque a uma discussão da dívida.",
+   "trecho": "será excluída apenas se o executado depositar voluntariamente a quantia devida em juízo"
+  },
+  "STJ-1514041": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O credor pedia a multa por falta de depósito do valor total. O STJ não analisou esse ponto: o tribunal de origem já tinha aplicado o Tema 380, e a discussão terminou lá.",
+   "trecho": "não cabe nova discussão acerca da matéria, exaurindo-se a instância recursal"
+  },
+  "STJ-000828992": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cobrança de sentença arbitral com vários devedores. Para o STJ, o prazo de 15 dias começa quando a última citação entra no processo. Uma nova devedora foi incluída e ganhou prazo próprio para pagar, por isso não houve multa.",
+   "trecho": "com a juntada aos autos do último mandado citatório cumprido - que se abre prazo para pagamento voluntário do débito"
+  },
+  "STJ-1478458": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor conseguiu baixar o valor cobrado e queria novo prazo para pagar sem multa. O STJ negou: a redução só muda a base da conta. Como não houve depósito, a multa continua, calculada sobre o valor certo.",
+   "trecho": "o reconhecimento de excesso de execução apenas ajusta a base de cálculo da multa"
+  },
+  "STJ-941847": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discutia-se o que entra na conta da multa e dos honorários. O STJ não mudou nada: os critérios já tinham sido decididos e não podiam ser discutidos de novo.",
+   "trecho": "A pretensão de alterar os parâmetros definidos na decisão com trânsito em julgado configura tentativa de reexame de matéria preclusa"
+  },
+  "STJ-1515006": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O valor a devolver num plano de saúde ainda precisava ser apurado. O STJ manteve sem multa e sem honorários: eles só cabem depois de definido o valor e de intimado o devedor para pagar.",
+   "trecho": "não incidem em obrigações ilíquidas, apenas sendo aplicáveis após a liquidação do débito e a intimação para pagamento"
+  },
+  "STJ-1148821": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O devedor depositou o valor só para poder contestar a cobrança e dizia que era pagamento parcial. O STJ manteve a multa e os honorários sobre o total, porque garantia não é pagamento.",
+   "trecho": "sendo inaplicável o § 2º, que pressupõe pagamento parcial tempestivo com natureza de adimplemento voluntário"
+  },
+  "STJ-1451687": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O STJ manteve a multa e os honorários. Para escapar, é preciso pagar por vontade própria, no prazo e por inteiro, sem impor condição para o credor sacar (Tema 677).",
+   "trecho": "somente ocorre mediante pagamento voluntário, tempestivo e integral do débito, sem condicionantes ao levantamento pelo credor"
+  },
+  "STJ-1459115": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discutiam-se as contas da cobrança e a multa, depois da falência da empresa. O STJ não mudou a decisão, porque teria de reexaminar cálculos e provas (Súmula 7).",
+   "trecho": "A revisão pretendida demanda reexame de memórias de cálculo"
   }
  },
  "resumo": {
-  "frase": "No cumprimento definitivo de sentença, a multa de 10% e os honorários de 10% incidem automaticamente se o devedor não pagar integralmente em 15 dias de forma livre para levantamento pelo credor; depósito apenas para garantir o juízo ou discutir a dívida não evita a cobrança. Já no cumprimento provisório, o depósito judicial integral em dinheiro dentro do prazo afasta as penalidades mesmo com pedido de retenção até o trânsito em julgado, mas seguro-garantia ou depósito insuficiente não bastam.",
+  "frase": "Quem é condenado e não paga em 15 dias deve mais 10% de multa e 10% de honorários de advogado. Depositar o dinheiro só para discutir a dívida não evita esse acréscimo. A exceção é a cobrança provisória, feita enquanto ainda há recurso: nela, para o STJ, depositar todo o valor no prazo basta.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Depósito para garantia no cumprimento definitivo",
-    "texto": "No cumprimento definitivo, o depósito só evita a multa de 10% e os honorários de 10% quando é voluntário, integral e livre para levantamento imediato pelo credor [STJ-957897] [STJ-949348] [TJSC-321699566198670522912496577562]. Se o devedor deposita apenas para garantir o juízo, apresentar impugnação ou pedir efeito suspensivo, os encargos incidem mesmo que parte da impugnação seja acolhida depois [STJ-957897] [TJSC-321793981342034585092599796873] [TJSC-321797549065245429357567111640]."
+    "titulo": "Depositar para discutir não é pagar",
+    "texto": "Quando a decisão já é definitiva, só escapa da multa quem paga em 15 dias, por inteiro e sem condição, com o dinheiro livre para o credor sacar [STJ-1451687] [STJ-949348]. Se o depósito é só uma garantia, para contestar a conta, são cobrados a multa de 10% e os honorários de 10% [STJ-1438056] [TJSC-321699566198670522912496577562]. É assim mesmo quando o devedor tem razão em parte: o acréscimo é calculado sobre o valor corrigido [TJSC-321793981342034585092599796873]. Esse depósito também não faz parar os juros do atraso (Tema 677) [STJ-1449169]. O TJSC calcula a multa sobre a dívida antes de descontar o depósito [TJSC-321793390434994034290920657793]."
    },
    {
-    "titulo": "Cumprimento provisório: depósito integral x seguro-garantia",
-    "texto": "Quando o título ainda não transitou em julgado, tanto o STJ quanto câmaras do TJSC afastam a multa e os honorários do art. 523, § 1º, se o devedor faz depósito judicial integral em dinheiro no prazo de 15 dias (art. 520, § 3º), ainda que em garantia ou pedindo retenção até o julgamento do recurso [STJ-1507498] [TJSC-321789665988535804941157766489] [TJSC-321764262725018455876361537690] [TJSC-321676393105271745002568142639]. Porém, a multa e os honorários incidem no cumprimento provisório quando não há pagamento no prazo, quando os depósitos são insuficientes ou quando se oferece apenas seguro-garantia ou fiança bancária [STJ-942010] [STJ-1506692] [STJ-956332] [TJSC-321775829196040658660669640166] [TJSC-321781882405018508005014788016]."
+    "titulo": "Cobrança provisória: depositar tudo basta",
+    "texto": "A cobrança provisória é feita enquanto a decisão ainda pode mudar em um recurso. Nela, depositar todo o valor em dinheiro, no prazo de 15 dias, evita a multa e os honorários, mesmo que o credor ainda não possa sacar [STJ-957064] [STJ-000891867] [TJSC-321764262725018455876361537690]. Duas decisões do TJSC de 2026, porém, dizem que depósito só de garantia não basta nem nessa fase [TJSC-321781882405018508005014788016] [TJSC-321784319033054606099417363108]. Também não basta depositar só uma parte [STJ-1506692] nem oferecer seguro garantia [STJ-926290] [TJSC-321775829196040658660669640166] ou fiança bancária [STJ-956332]. Se a cobrança vira definitiva, o STJ aplicou a multa a quem foi intimado e não pagou, em um caso que vinha da lei antiga [STJ-1449169]. O TJSC livrou quem já tinha depositado tudo na fase provisória [TJSC-321789665988535804941157766489]."
    },
    {
-    "titulo": "Pagamento integral, parcial e atrasado",
-    "texto": "O pagamento voluntário integral em 15 dias no exato valor da planilha do credor afasta multa e honorários, mesmo havendo defasagem até a data do depósito [STJ-1457699]. O pagamento parcial no prazo livra apenas a parcela quitada, mantendo os encargos sobre o saldo em aberto [STJ-000815688] [STJ-000831822] [TJSC-321797611979333978977828080756]. Já o pagamento após os 15 dias não desfaz a penalidade, e multa e honorários incidem juntos [TJSC-321790194252606435395534378470] [TJSC-321783108293646662112495389741]."
+    "titulo": "Pagou só uma parte, atrasou ou pediu para parcelar",
+    "texto": "Quem paga uma parte no prazo só deve a multa e os honorários sobre o que faltou [STJ-1501360] [TJSC-321797611979333978977828080756]. Depositar a parte que reconhece dever, com o saque liberado, conta como pagamento dessa parte [STJ-1472825]. Quem paga em 15 dias o valor exato da conta do credor fica livre, mesmo que ela esteja desatualizada [STJ-1457699]. Pagar depois do prazo não apaga o acréscimo [TJSC-321790194252606435395534378470], e a multa e os honorários vêm juntos [TJSC-321783108293646662112495389741]. Pedir parcelamento também não evita [TJSC-321793389347787687510516220504], mas a parte que o credor aceitou parcelar fica sem multa [TJSC-321750769446832636591488264926]. O acréscimo é calculado sobre toda a condenação, com os honorários da sentença e as custas [STJ-930936]."
    },
    {
-    "titulo": "Intimação e contagem do prazo de 15 dias",
-    "texto": "O comparecimento espontâneo do advogado no processo eletrônico supre a falta de intimação formal e dispara os 15 dias [STJ-955590], assim como é válida a intimação pelo domicílio judicial eletrônico antes da habilitação de advogado [TJSC-321776348751327706893785687531]. O TJSC também decidiu que a marcação de 30 dias no sistema Eproc apenas soma os 15 dias de pagamento e os 15 dias de impugnação, não justificando atraso [TJSC-321792759325720399646209013916], e que novo cálculo após impugnação não abre outro prazo de 15 dias [TJSC-321669925568784364724397748076]."
+    "titulo": "Quando começam os 15 dias",
+    "texto": "O prazo conta do aviso (intimação) para pagar. Quem tem advogado no processo deve ser avisado por meio dele; avisar só a empresa levou o TJSC a tirar a multa [TJSC-321792009668399849815835425115]. Sem advogado, valem o Domicílio Judicial Eletrônico [TJSC-321776348751327706893785687531] e a carta ao endereço do processo [TJSC-321794334531357286969956673383]. Se o devedor aparece por conta própria, o prazo já começa [STJ-931148] [STJ-955590]."
    },
    {
-    "titulo": "Quando as penalidades caem ou o rito é anulado",
-    "texto": "Se a própria verba executada for inexigível — como multa diária cobrada sem prévia intimação pessoal do devedor (Súmula 410 e Tema 1296 do STJ) —, caem junto a multa e os honorários do art. 523, § 1º [TJSC-321787918488554269059483758817]. Além disso, o depósito dentro dos 15 dias não permite ao juiz extinguir o processo imediatamente sem aguardar o prazo de impugnação [TJSC-321778087060066501776012531429]."
+    "titulo": "Cuidados com o prazo",
+    "texto": "Os 30 dias mostrados no sistema Eproc não valem para pagar [TJSC-321750421323434520734984761543]. Corrigir a conta não abre novo prazo [STJ-1478458] [TJSC-321669925568784364724397748076]. Se o valor ainda precisa ser apurado, a multa só cabe depois disso (Tema 380) [STJ-1515006]. Acabado o prazo para pagar, começam mais 15 dias para se defender, sem novo aviso [STJ-1435903], e o juiz não pode encerrar o processo antes disso [TJSC-321778087060066501776012531429]."
+   },
+   {
+    "titulo": "Empresa em recuperação judicial, falência ou liquidação",
+    "texto": "Na recuperação judicial, a empresa em crise paga as dívidas antigas conforme um plano. Sobre essas dívidas não há multa, porque ela não pode pagar por conta própria [STJ-1522959] [STJ-000904799] [TJSC-321756669814610356810259544601]. Sobre as que ficam fora da recuperação, como as fixadas depois do pedido, a multa cabe [STJ-940328] [STJ-929945]. Mesmo aí, há decisão que exige antes a autorização do juiz da recuperação [STJ-1447678] e outra que manteve a empresa sem multa [STJ-1474603]. Se o prazo para pagar acabou antes da falência, a multa fica [STJ-1449199]. O TJSC decidiu assim também para quem foi intimado antes da recuperação [TJSC-321669229425421919081403082336], mas tirou a multa de empresa em liquidação extrajudicial [TJSC-321784920561954531572540015746]."
+   },
+   {
+    "titulo": "Poder público, justiça gratuita e multa diária",
+    "texto": "A multa não vale contra a Fazenda Pública, como estados e municípios [TJSC-321780103889626070947500879013] [TJSC-321787700698850155834011484047]. Nas cobranças iniciadas depois do Tema 1.190, de junho de 2024, ela também não paga honorários nessa fase se não contestar [STJ-000877279]. O TJSC os manteve quando a RPV, a requisição de pequeno valor, foi paga com atraso [TJSC-321754501077116672553001552936]. Empresa pública que explora atividade econômica não tem essa proteção [STJ-921797]. A justiça gratuita suspende os honorários, mas não a multa [TJSC-321786742803234815933702156553], e não apaga o que já era devido antes dela [STJ-954963]. A multa de 10% vale também sobre a multa diária cobrada [STJ-1522844]; se a multa diária cai, os 10% caem junto [TJSC-321787918488554269059483758817]."
    }
   ],
   "favor": [
    "STJ-957897",
-   "STJ-949348",
-   "STJ-955590",
-   "TJSC-321775829196040658660669640166",
+   "STJ-1438056",
+   "STJ-931148",
+   "STJ-926290",
    "TJSC-321793981342034585092599796873",
-   "TJSC-321783108293646662112495389741"
+   "TJSC-321793389347787687510516220504"
   ],
   "contra": [
-   "STJ-1457699",
-   "STJ-1507498",
+   "STJ-957064",
+   "STJ-1472825",
+   "STJ-1522959",
    "TJSC-321789665988535804941157766489",
-   "TJSC-321676393105271745002568142639",
-   "TJSC-321764262725018455876361537690",
-   "TJSC-321787918488554269059483758817"
+   "TJSC-321780103889626070947500879013",
+   "TJSC-321792009668399849815835425115"
   ],
   "tribunais": {
-   "STJ": "Exige pagamento voluntário integral e sem condicionantes no cumprimento definitivo, mantendo a multa de 10% e os honorários de 10% quando o depósito serve só de garantia [STJ-957897] [STJ-949348] ou é insuficiente [STJ-1506692]. Afasta os encargos se o devedor paga integralmente em 15 dias o valor da planilha [STJ-1457699] ou faz depósito integral tempestivo no cumprimento provisório [STJ-1507498].",
-   "TJSC": "Aplica multa de 10% e honorários de 10% de forma cumulativa quando o pagamento atrasa ou o depósito é condicionado à impugnação ou feito por seguro-garantia [TJSC-321793981342034585092599796873] [TJSC-321775829196040658660669640166] [TJSC-321783108293646662112495389741]. No cumprimento provisório, afasta as penalidades quando há depósito integral em dinheiro no prazo [TJSC-321789665988535804941157766489] [TJSC-321764262725018455876361537690], mas mantém quando não há pagamento [TJSC-321781882405018508005014788016].",
+   "STJ": "Só livra da multa quem paga no prazo, por inteiro e sem condição; depósito em garantia não basta (Tema 677) [STJ-1451687] [STJ-1438056]. Na cobrança provisória, o depósito de todo o valor evita a multa [STJ-957064], mas o seguro garantia não [STJ-926290]. Contra empresa em recuperação judicial, a multa não vale sobre as dívidas que entram na recuperação [STJ-1522959].",
+   "TJSC": "Cobra a multa de quem deposita só para discutir a conta [TJSC-321793981342034585092599796873]. Na cobrança provisória, há decisões que livram quem deposita tudo [TJSC-321789665988535804941157766489] e outras que dizem que a garantia não basta [TJSC-321784319033054606099417363108]. Tira a multa quando a cobrança é contra o poder público [TJSC-321780103889626070947500879013] ou quando o advogado do devedor não foi avisado [TJSC-321792009668399849815835425115].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais seguem as mesmas regras: no cumprimento definitivo, depósito em garantia ou condicionado à impugnação não evita a multa de 10% nem os honorários de 10%, enquanto no cumprimento provisório o depósito integral em dinheiro no prazo de 15 dias afasta as penalidades, ao contrário do seguro-garantia."
+   "comparacao": "Nos casos lidos, os dois seguem as mesmas regras: garantia não é pagamento, quem paga uma parte só deve a multa sobre o resto e dívida que entra na recuperação judicial fica sem multa. Na cobrança provisória, o STJ aceita o depósito de todo o valor; no TJSC há decisões assim e outras que não aceitam a garantia."
   }
  },
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
    "STJ": {
-    "total": 135,
+    "total": 140,
     "placar": {
      "nao_conheceu": 19,
      "aceitou": 24,
-     "negou": 72,
+     "negou": 77,
      "em_parte": 20
     }
    },
    "TJSC": {
-    "total": 1672,
+    "total": 1695,
     "placar": {
-     "negou": 992,
-     "nao_conheceu": 18,
-     "aceitou": 180,
-     "outro": 64,
-     "em_parte": 384,
+     "negou": 1004,
+     "nao_conheceu": 19,
+     "aceitou": 183,
+     "outro": 66,
+     "em_parte": 389,
      "nao_identificado": 34
     }
    }
   },
   "internos": {
-   "TJSC": {
-    "total": 294,
-    "placar": {
-     "negou": 227,
-     "em_parte": 14,
-     "nao_identificado": 1,
-     "outro": 27,
-     "aceitou": 9,
-     "nao_conheceu": 16
-    }
-   },
    "STJ": {
-    "total": 104,
+    "total": 112,
     "placar": {
-     "negou": 98,
+     "negou": 104,
      "aceitou": 3,
      "nao_conheceu": 2,
-     "em_parte": 1
+     "outro": 1,
+     "em_parte": 2
+    }
+   },
+   "TJSC": {
+    "total": 310,
+    "placar": {
+     "negou": 232,
+     "em_parte": 16,
+     "nao_identificado": 2,
+     "outro": 29,
+     "aceitou": 12,
+     "nao_conheceu": 19
     }
    }
   },
-  "precedentes": {}
+  "precedentes": {
+   "Súmula 517": "vigente",
+   "Súmula 519": "vigente",
+   "Tema 380": "com tese (2015-03-04)",
+   "Tema 536": "com tese (2013-06-19)",
+   "Tema 677": "com tese (2014-05-07)",
+   "Tema 1190": "com tese (2024-06-20)"
+  }
  }
 }
