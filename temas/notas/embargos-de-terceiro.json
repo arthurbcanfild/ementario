@@ -1,10 +1,10 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-1489356": {
    "quem": "autor",
    "lado": "neutro",
-   "nota": "Os embargantes pediram para afastar os honorários impostos pelo tribunal estadual, mesmo tendo vencido na posse. O STJ manteve a condenação pela Súmula 303 e pelo Tema 872, porque o contrato de gaveta gerou o problema no registro, e aplicou a Súmula 7.",
+   "nota": "Os embargantes venceram na posse, mas tinham comprado por contrato \"de gaveta\", isto é, sem registro. O STJ manteve os honorários com eles, porque foi esse contrato que gerou o problema (Súmula 303 e Tema 872), e não reexaminou as provas.",
    "trecho": "O princípio da causalidade rege a distribuição dos ônus sucumbenciais em embargos de terceiro, conforme a tese firmada no Tema 872/STJ e a Súmula 303/STJ"
   },
   "TJSC-321753112493365333477176575696": {
@@ -16,7 +16,7 @@
   "STJ-955606": {
    "quem": null,
    "lado": "neutro",
-   "nota": "O STJ reafirmou que cabe ao cônjuge do executado defender sua meação ou reservar metade do valor da venda por meio de embargos de terceiro. Porém, não analisou o mérito da questão por falta de prequestionamento na origem, aplicando a Súmula 282 do STF.",
+   "nota": "Discutia-se a reserva da metade do cônjuge na venda de um imóvel penhorado. O STJ lembrou que cabe ao próprio cônjuge pedir isso, por embargos de terceiro, e negou o recurso, porque parte da discussão não tinha sido levantada antes no processo.",
    "trecho": "A matéria em discussão não está prequestionada, não tendo sido sequer suscitada em declaratórios, atraindo a incidência da Súmula nº 282/STF."
   },
   "TJSC-321763579631585211595367165218": {
@@ -28,7 +28,7 @@
   "STJ-1488894": {
    "quem": "autor",
    "lado": "neutro",
-   "nota": "O comprador venceu os embargos, mas não havia registrado o compromisso de compra e venda. O STJ manteve os honorários a cargo dele pela Súmula 303, pois sua falta de registro provocou a penhora, além de haver preclusão por só impugnar a verba em embargos de declaração.",
+   "nota": "O comprador venceu os embargos, mas não tinha registrado o compromisso de compra e venda. O STJ manteve os honorários com ele (Súmula 303), porque a falta de registro provocou a penhora e porque ele só reclamou da verba tarde demais no processo.",
    "trecho": "O comprador que não registra o compromisso de compra e venda e provoca a penhora do bem deve arcar com a sucumbência, ainda que vencedor nos embargos."
   },
   "TJSC-321683829156544495282304235515": {
@@ -46,7 +46,7 @@
   "TJSC-321720654078380982583661792980": {
    "quem": null,
    "lado": "neutro",
-   "nota": "O tribunal afastou a alegação de cerceamento de defesa pelo julgamento antecipado, pois as provas dos autos eram suficientes, e mencionou o cabimento dos embargos de terceiro pela Súmula 84 do STJ. A ementa não informa quem recorreu nem se a penhora foi mantida ou levantada.",
+   "nota": "O tribunal considerou que as provas do processo já bastavam e que não era preciso produzir outras. Lembrou que quem tem compromisso de compra sem registro pode usar os embargos (Súmula 84). A ementa não diz se a penhora caiu ou ficou.",
    "trecho": "Não há que se falar em cerceamento de defesa quando a específica produção de provas requerida pela parte recorrente for nitidamente descabida e desnecessária para a resolução do litígio"
   },
   "STJ-1443082": {
@@ -64,7 +64,7 @@
   "STJ-1432101": {
    "quem": null,
    "lado": "neutro",
-   "nota": "O STJ manteve a condenação nos honorários porque o tribunal de origem reconheceu ciência prévia de que o imóvel não pertencia ao devedor e resistência ao mérito dos embargos, o que afasta a Súmula 303. Rever essas provas encontra barreira na Súmula 7.",
+   "nota": "A parte já sabia que o imóvel não era do devedor e, mesmo assim, resistiu aos embargos. O STJ manteve com ela os honorários: quem resiste sabendo que o bem é de outro perde a proteção da Súmula 303. As provas não foram reexaminadas.",
    "trecho": "Afasta-se a aplicação da Súmula 303/STJ quando o embargado, ciente de que o bem pertence a outrem ou sendo cientificado por meio da oposição processual, manifesta resistência ao mérito"
   },
   "TJSC-321761226331832949920009709630": {
@@ -88,7 +88,7 @@
   "STJ-931215": {
    "quem": null,
    "lado": "contra",
-   "nota": "O tribunal estadual rejeitou o pedido do cônjuge executado para reservar a meação do outro cônjuge na execução. O STJ não conheceu do recurso pela Súmula 83: o executado não tem legitimidade para defender direito alheio, devendo o próprio cônjuge opor embargos de terceiro.",
+   "nota": "O próprio devedor pediu a reserva da metade do outro cônjuge. O STJ não aceitou: ninguém pode defender em nome próprio direito que é de outro. Quem tem de agir é o cônjuge que não deve, por embargos de terceiro.",
    "trecho": "a defesa da meação pelo cônjuge não executado deve ocorrer mediante embargos de terceiro, sendo o cônjuge executado parte ilegítima para fazê-lo em nome próprio"
   },
   "TJSC-321761831237507538912215285900": {
@@ -178,56 +178,406 @@
   "TJSC-321797629401173649051873587421": {
    "quem": "autor",
    "lado": "neutro",
-   "nota": "A embargante recorreu contra a sentença que manteve a penhora de imóvel partilhado em divórcio por suposta fraude à execução. O tribunal anulou a sentença por cerceamento de defesa para que sejam ouvidas testemunhas sobre boa-fé e bem de família, sem decidir ainda se a penhora cai.",
+   "nota": "A penhora do imóvel que a embargante recebeu no divórcio tinha sido mantida por suposta fraude. O tribunal anulou a sentença porque ela não pôde ouvir testemunhas sobre a boa-fé e sobre a moradia da família. Ainda não se decidiu se a penhora cai.",
    "trecho": "JULGAMENTO ANTECIPADO DA LIDE, NÃO OBSTANTE O REQUERIMENTO DE PRODUÇÃO DE PROVA TESTEMUNHAL. RECONHECIMENTO DA MÁ-FÉ DA ADQUIRENTE COM BASE EM CIRCUNSTÂNCIAS FÁTICAS CONTROVERTIDAS"
+  },
+  "STJ-931371": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Um imóvel de família foi penhorado, e a discussão ficou só nos honorários. O tribunal de origem não condenou o banco porque ele não sabia que ali morava uma família. O STJ não julgou o recurso, pois teria de rever as provas (Súmula 7).",
+   "trecho": "a instituição financeira não tinha ciência de que o imóvel constrito era bem de família"
+  },
+  "STJ-924144": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A meação, metade do cônjuge que não deve, estava em um imóvel que não pode ser dividido. O STJ permitiu levar o imóvel inteiro a leilão, com a condição de reservar ao cônjuge metade do preço obtido.",
+   "trecho": "podem ser levados à hasta pública, reservando-se ao cônjuge meeiro do executado a metade do preço obtido"
+  },
+  "STJ-930053": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O comprador tinha contrato de compra e venda sem registro. O STJ aceitou os embargos de terceiro com base na posse (Súmula 84) e afastou a fraude, porque não havia penhora registrada nem prova de má-fé dele (Súmula 375).",
+   "trecho": "o reconhecimento da fraude à execução depende do registro da penhora do bem alienado ou da prova de má-fé do terceiro adquirente"
+  },
+  "STJ-000847416": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Discutia-se a penhora da conta bancária da esposa do devedor, casados em comunhão universal. O STJ permitiu, respeitada a metade dela, porque nesse regime o patrimônio é um só. Se o bloqueio pegar bem só dela, a defesa é por embargos de terceiro.",
+   "trecho": "revela-se perfeitamente possível a constrição judicial de bens do cônjuge do devedor, casados sob o regime da comunhão universal de bens"
+  },
+  "STJ-1493956": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A esposa do devedor, casada em comunhão universal, pediu a liberação urgente do dinheiro bloqueado em seu nome. Metade já tinha sido liberada, e o STJ manteve o bloqueio do resto: dizer que a conta é só dela não basta sem prova forte da origem do dinheiro.",
+   "trecho": "sendo lícita a constrição de ativos financeiros registrados em nome do cônjuge do executado, desde que resguardada a meação"
+  },
+  "STJ-942356": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Discutia-se se a metade do cônjuge responde pela dívida que o outro fez. O STJ manteve a penhora: em regra, é o cônjuge quem precisa provar que a dívida não beneficiou a família, e as provas do caso não podem ser reexaminadas (Súmula 7).",
+   "trecho": "a regra geral é de que é do meeiro o ônus da prova de que esta não beneficiou a família"
+  },
+  "STJ-000833252": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O imóvel foi comprado por escritura que não foi levada a registro. O STJ manteve a vitória do comprador: na data da compra não havia penhora nem aviso da execução no registro, e nada provava má-fé dele.",
+   "trecho": "quando da aquisição do bem, não havia registro de penhora ou outro ato de constrição judicial ou averbação premonitória"
+  },
+  "STJ-000879431": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O STJ já tinha afastado o bloqueio de um imóvel por ser moradia da família. Faltava dizer quem pagava os honorários: ficaram com a parte que defendia o bloqueio, porque foi ela quem deu causa a ele (Súmula 303).",
+   "trecho": "uma vez reconhecida a impossibilidade do imóvel caracterizado como bem de família compor a cautelar de indisponibilidade"
+  },
+  "STJ-957920": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A esposa, casada em comunhão parcial e fora do processo, teve bloqueados 50% do saldo da conta que é só dela. O STJ liberou tudo: o casamento sozinho não autoriza a penhora, e o dinheiro vinha do trabalho dela.",
+   "trecho": "não autoriza, por si só, a penhora de valores depositados em conta bancária de cônjuge que não figura como executado"
+  },
+  "STJ-1526650": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador queria cancelar a penhora do imóvel. Ela já estava na matrícula antes da compra, e ele só tinha contrato particular, sem registro nem prova de pagamento. O STJ manteve a conclusão de fraude, sem rever as provas.",
+   "trecho": "AVERBAÇÃO DE PENHORA NA MATRÍCULA ANTERIOR À AQUISIÇÃO"
+  },
+  "STJ-1480688": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Foi penhorada a fração de um imóvel que pertencia a um dos donos, fiador de aluguel. O STJ cancelou a penhora: a casa não pode ser dividida e nela mora, há décadas, outra dona, idosa, que não deve nada.",
+   "trecho": "quando a constrição recai sobre imóvel indivisível utilizado como residência de coproprietária estranha à relação obrigacional"
+  },
+  "STJ-1461416": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Em outro processo já se tinha decidido que a casa podia ser penhorada, mas a esposa do devedor não participou dele. O STJ disse que essa decisão não a atinge e mandou julgar os embargos dela, com produção de provas.",
+   "trecho": "A coisa julgada não é oponível a terceiro que não participou da lide anterior"
+  },
+  "STJ-1461427": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Em cobrança de pensão alimentícia, o dono de parte do imóvel, que não era devedor, queria livrar a casa inteira. O STJ manteve a penhora do imóvel, que não pode ser dividido, com reserva do valor da parte dele.",
+   "trecho": "manter a possibilidade de penhora do bem indivisível, com preservação econômica da quota-parte do coproprietário não devedor"
+  },
+  "STJ-960054": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O apartamento penhorado estava alugado, e a viúva dizia que era bem de família. O STJ manteve a penhora, com reserva da metade dela: havia outro imóvel residencial e faltou provar que o aluguel sustentava a família (Súmula 486).",
+   "trecho": "a existência de outro imóvel residencial e a falta de prova da reversão dos alugueres para a subsistência da parte devedora"
+  },
+  "STJ-1500353": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor alegava fraude contra credores. As decisões anteriores liberaram o imóvel por ser moradia da família, o que tornava essa fraude sem importância. O STJ manteve o resultado, sem reexaminar as provas.",
+   "trecho": "a impenhorabilidade do bem de família torna irrelevante eventual fraude contra credores"
+  },
+  "STJ-1511851": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A dívida vinha de acidente de trânsito causado por um dos cônjuges. O STJ manteve a proteção da metade do outro: nesse tipo de dívida, é o credor quem precisa provar que a família teve ganho. Disse também que o cônjuge deve ser intimado da penhora do imóvel.",
+   "trecho": "só atinge a meação mediante prova, a cargo do credor, de proveito econômico da entidade familiar"
+  },
+  "STJ-1504653": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A recorrente dizia que a escritura de compra e venda escondia uma doação, para livrar o imóvel da penhora da metade do executado. O STJ manteve a penhora: quem participou do negócio simulado não pode usá-lo contra credor de boa-fé.",
+   "trecho": "A nulidade de negócio jurídico simulado não pode ser arguida contra terceiros de boa-fé"
+  },
+  "STJ-1392486": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Em casamento sob comunhão universal, discutia-se a penhora da metade do cônjuge por dívida do outro. O STJ permitiu: cabe ao cônjuge provar que a dívida não beneficiou a família.",
+   "trecho": "incumbindo ao meeiro a prova de que a obrigação não se reverteu em benefício da entidade familiar"
+  },
+  "STJ-1509939": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A viúva, casada em comunhão universal, queria proteger sua metade em execução fiscal contra o marido. O STJ manteve a penhora: a dívida vinha do trabalho que sustentava a casa, ela não provou o contrário e as provas não se reexaminam.",
+   "trecho": "a dívida exequenda decorre de tributos incidentes sobre atividade profissional desenvolvida pelo executado"
+  },
+  "STJ-1495502": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Compradores com matrícula limpa tinham vencido, mas o tribunal estadual viu fraude contra credores e trouxe a penhora de volta. A Quarta Turma do STJ manteve: disse que essa fraude pode ser reconhecida nos próprios embargos de terceiro.",
+   "trecho": "possibilidade de reconhecimento de nulidade por simulação/fraude contra credores em embargos de terceiro"
+  },
+  "STJ-956396": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor alegava fraude na venda do imóvel. O STJ manteve a vitória dos compradores: não havia penhora registrada nem prova de má-fé. E disse que a fraude contra credores precisa de ação própria (Súmula 195).",
+   "trecho": "é incabível discutir nulidade de negócio jurídico supostamente praticado em fraude a credores, devendo-se utilizar a via própria"
+  },
+  "STJ-1452321": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O dinheiro de um terceiro foi bloqueado em conta, e os embargos foram rejeitados por atraso. O STJ disse que os 5 dias contam da ordem que libera o dinheiro ao credor, considerou o pedido em dia e mandou julgá-lo.",
+   "trecho": "deve ser contado da autorização de expedição de alvará ou mandado de levantamento"
+  },
+  "STJ-1452571": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Os embargos contra a penhora de um imóvel foram rejeitados porque o comprador perdeu o prazo de defesa sobre a fraude. O STJ corrigiu: ele ainda pode usar os embargos até 5 dias depois da arrematação, antes da assinatura da carta.",
+   "trecho": "O prazo do art. 792, § 4º, do CPC é preventivo e não preclusivo, não impedindo a oposição de embargos de terceiro repressivos"
+  },
+  "STJ-1442265": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O tribunal estadual contou os 5 dias a partir do dia em que o terceiro soube da penhora e rejeitou os embargos por atraso. O STJ corrigiu: a data da ciência só pode servir para ajudar o terceiro, não para encurtar o prazo.",
+   "trecho": "pode ser contado da ciência inequívoca do ato que pode resultar em ofensa do direito do terceiro, desde que em seu benefício"
+  },
+  "STJ-1445946": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O embargante tinha contrato de compra sem registro, mas os documentos não provaram que ele ocupava o imóvel antes da penhora. O STJ manteve a penhora: a Súmula 84 dispensa o registro, não a prova da posse.",
+   "trecho": "não dispensa a comprovação da posse ou da existência de direito incompatível com a constrição"
+  },
+  "STJ-1459894": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O imóvel comercial foi comprado por contrato sem registro e depois dado em hipoteca ao banco, que a registrou. O STJ rejeitou os embargos do comprador: contrato sem registro não vale contra o banco que recebeu a garantia de boa-fé.",
+   "trecho": "não é oponível ao credor hipotecário que de boa-fé recebeu o imóvel comercial como garantia real"
+  },
+  "STJ-1439479": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O imóvel foi vendido depois que a dívida de imposto do antigo dono já estava em dívida ativa. O STJ manteve a penhora: nesse caso a fraude é presumida, mesmo com vendas em sequência, e a boa-fé do comprador não conta (Tema 290).",
+   "trecho": "é irrelevante a existência de boa-fé ou de má-fé do terceiro adquirente"
+  },
+  "STJ-1527737": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O embargante ocupava um imóvel recebido por cessão de direitos de herança, sem registro. O STJ manteve a proteção da posse dele: não é preciso ter registro, e a cessão é válida quando há uma só herdeira ou todos os herdeiros concordam.",
+   "trecho": "é válida e eficaz desde a celebração, permitindo proteção possessória na via dos embargos de terceiro"
+  },
+  "STJ-1460305": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O comprador não registrou a compra, mas o credor insistiu na penhora mesmo depois de saber dela. O STJ manteve a conclusão de que não houve fraude e passou ao credor os honorários e as custas (Tema 872).",
+   "trecho": "Configurada a resistência do embargado após ciência da transmissão, impõe-se a inversão dos encargos sucumbenciais"
+  },
+  "TJSC-321710193142228560236756541252": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O comprador não tinha atualizado a matrícula do imóvel, o que levou à penhora. Mesmo assim, os honorários ficaram com o credor, porque ele insistiu na penhora e discutiu se o comprador ocupava mesmo o imóvel (Tema 872).",
+   "trecho": "INSISTÊNCIA DA PARTE EMBARGADA NA MANUTENÇÃO DA RESTRIÇÃO"
+  },
+  "TJSC-321760723782868108935965055319": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor queria penhorar o imóvel inteiro do casal, em comunhão universal, por dívida de honorários de advogado de outro processo. O tribunal protegeu a metade da esposa, que não participou daquele processo e não precisa provar nada.",
+   "trecho": "POR SE TRATAR DE DÍVIDA ORIUNDA DE HONORÁRIOS, NOS MOLDES DO ENTENDIMENTO DA CORTE SUPERIOR DE JUSTIÇA, DEVE SER RESGUARDO SEU DIREITO DE MEAÇÃO"
+  },
+  "TJSC-321777055447113975818922728176": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os compradores ocupavam o imóvel antes do bloqueio, com contrato particular sem registro. Documentos e testemunhas provaram a posse, e o tribunal manteve a liberação. Os honorários seguiram com os compradores porque só a outra parte recorreu.",
+   "trecho": "A posse anterior ao ato constritivo, demonstrada por provas documentais e testemunhais, justifica o levantamento da penhora"
+  },
+  "TJSC-321789040962953855184548552208": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A compradora tinha contrato particular, mas a matrícula já mostrava que o imóvel estava em alienação fiduciária, isto é, em nome do credor até a quitação. O tribunal manteve o bloqueio, que atingiu só os direitos desse credor.",
+   "trecho": "CIRCUNSTÂNCIA QUE NÃO CONDUZ, POR SI SÓ, AO RECONHECIMENTO DO DIREITO MATERIAL INVOCADO"
+  },
+  "TJSC-321677588919348672668110394099": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O município recorreu depois de perder. O tribunal manteve a liberação do imóvel: outras provas mostravam que os embargantes o ocupavam, e a falta de registro não importava. O município pagou os honorários porque resistiu.",
+   "trecho": "AUSÊNCIA DE REGISTRO EM CARTÓRIO IMOBILIÁRIO. IRRELEVÂNCIA. EXISTÊNCIA DE OUTROS INDÍCIOS NOS AUTOS, A COMPROVAR A POSSE DOS EMBARGANTES"
+  },
+  "TJSC-321754663507542168043308704293": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Um terceiro reclamava da penhora de valores que ele devia ao devedor. O tribunal rejeitou o recurso porque só repetia argumentos já julgados e disse que a compra do imóvel já tinha sido discutida em embargos de terceiro.",
+   "trecho": "DOCUMENTOS QUE COMPROVAM QUE O DEVEDOR POSSUI VALORES A RECEBER DE TERCEIRO INTERESSADO"
+  },
+  "TJSC-321781216047136643844047533026": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A embargante comprou o imóvel por contrato particular antes da execução e até antes do documento da dívida. O tribunal manteve a liberação, mesmo sem registro, porque havia prova da compra e da posse e nenhum sinal de má-fé.",
+   "trecho": "INSTRUMENTO FIRMADO ANTES DA EXECUÇÃO E DA FORMAÇÃO DO PRÓPRIO TÍTULO EXECUTIVO"
+  },
+  "TJSC-321772195402086503458268741089": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A esposa queria livrar o veículo comprado durante o casamento, em comunhão parcial, de dívida que o marido fez antes de casar. O tribunal manteve a penhora: o carro pode ser vendido inteiro, e ela recebe metade do valor.",
+   "trecho": "desde que assegurado ao cônjuge não devedor o recebimento de sua meação sobre o produto da alienação judicial"
+  },
+  "TJSC-321773776912747258904108122926": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O comprador do veículo venceu, mas ficou com os honorários. O aviso da execução já estava no registro do carro antes da compra, e a credora concordou em retirá-lo sem resistir.",
+   "trecho": "Efetuada a averbação premonitória antes da aquisição do bem e inexistindo resistência da embargada"
+  },
+  "TJSC-321781736175245557688606464425": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor dizia que o embargante só estava no imóvel por tolerância da família. O tribunal manteve a liberação: documentos provaram posse antiga e própria, e a regra vale até para contrato verbal, desde que a prova seja forte.",
+   "trecho": "entendimento extensível a contratos verbais, desde que comprovada, de forma robusta, a posse anterior ao gravame"
+  },
+  "TJSC-321792060831605541185526474252": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O credor desistiu da penhora antes de ser citado nos embargos, que perderam a utilidade. O tribunal livrou o embargante das custas: nessa situação, ninguém paga custas nem honorários.",
+   "trecho": "a extinção do feito por perda do objeto deve ocorrer sem condenação de qualquer das partes ao pagamento de custas processuais ou honorários advocatícios"
+  },
+  "TJSC-321796920897327262320976130802": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O apartamento foi prometido a dois compradores. Os embargantes, que o ocupavam por uma cadeia de contratos anterior ao processo, conseguiram derrubar a ordem para sair. Não ter pedido certidões, sozinho, não prova má-fé.",
+   "trecho": "A ausência de matrícula individualizada e de consultas judiciais não comprovou ciência do litígio ou má-fé dos adquirentes"
+  },
+  "TJSC-321725400569899696501372692152": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A decisão anterior tinha esquecido de examinar os honorários. O tribunal completou o texto com base na Súmula 303 e na ideia de que paga quem deu causa, mas manteve o resultado. A ementa não diz quem pagou.",
+   "trecho": "INCLUSÃO DA ANÁLISE DOS HONORÁRIOS SUCUMBENCIAIS DO ACÓRDÃO"
+  },
+  "TJSC-321773943262539445301438342334": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O veículo foi bloqueado por erro da própria Justiça. A embargante venceu, mas tinha sido condenada nos honorários. O tribunal tirou essa condenação e não fixou honorários para ninguém, porque nenhuma das partes teve culpa.",
+   "trecho": "RESTRIÇÃO INCIDENTE SOBRE VEÍCULO EM RAZÃO DE ERRO MATERIAL DO PRÓPRIO PODER JUDICIÁRIO"
+  },
+  "TJSC-321797549065245429357547363381": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "As embargantes registraram a escritura antes da falência e antes do bloqueio do imóvel. Venceram, mas tinham sido condenadas nos honorários. O tribunal passou a conta à outra parte, que insistiu no bloqueio mesmo sabendo da transferência.",
+   "trecho": "mesmo após ser citada e tomar ciência inequívoca da transmissão do bem, apresentou contestação e insistiu na manutenção da indisponibilidade"
+  },
+  "TJSC-321797549065245429357931562919": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O aviso da execução foi posto na matrícula antes do registro da venda. O tribunal devolveu a penhora e o aviso até o julgamento dos embargos, mas os compradores continuam no imóvel e ele não pode ser vendido a outros.",
+   "trecho": "recomenda a preservação da situação registral até a instrução dos embargos de terceiro"
+  },
+  "TJSC-321797361977931065662538299831": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A esposa do devedor dizia que o apartamento era a casa da família, mas só mostrou a matrícula e o endereço. O tribunal manteve a penhora dele e das garagens com matrícula própria, com 50% do valor da venda para ela.",
+   "trecho": "A matrícula do imóvel e a indicação do endereço na petição inicial não demonstram, isoladamente, a efetiva ocupação permanente"
+  },
+  "TJSC-321788540532113303382264363692": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A esposa do devedor defendeu a casa da família em nome próprio. O tribunal retirou a penhora mesmo havendo outros imóveis: valem os documentos da moradia, e a decisão dada contra o marido não a atinge. O credor pagou os honorários porque resistiu.",
+   "trecho": "possui legitimidade para opor embargos de terceiro em defesa de direito próprio, da meação e da proteção do bem de família"
+  },
+  "TJSC-321790878608702732037297565786": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A embargante queria livrar a casa da família, penhorada porque o companheiro foi fiador de aluguel. O tribunal manteve a penhora: a casa do fiador responde pela dívida, com reserva da metade dela no valor da venda.",
+   "trecho": "o bem de família do fiador de contrato de locação é penhorável, resguardada a meação do cônjuge não executado"
+  },
+  "TJSC-321795711187977019948668885759": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A compradora de um veículo manteve a liberação e ainda se livrou dos honorários: ela não transferiu o carro porque o próprio credor criou obstáculo. O tribunal disse que fraude contra credores se discute em ação própria.",
+   "trecho": "NÃO EFETUAÇÃO DA TRANSFERÊNCIA DO VEÍCULO POR OBSTÁCULO ERIGIDO PELO EMBARGADO"
+  },
+  "TJSC-321795803402301816498638637047": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A mãe do devedor teve dinheiro da poupança bloqueado e só entrou com os embargos mais de dois meses depois da ordem de pagamento ao credor. O tribunal considerou perdido o prazo de 5 dias, até porque ela já sabia do bloqueio.",
+   "trecho": "O PRAZO DE CINCO DIAS TEM COMO MARCO A AUTORIZAÇÃO DE LEVANTAMENTO EM FAVOR DO CREDOR, E NÃO O BLOQUEIO ISOLADO"
+  },
+  "TJSC-321795717456243544936076953200": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A esposa pediu a proteção da sua metade, e o juiz suspendeu a venda do imóvel. O credor dizia que ela perdeu o prazo porque já sabia da penhora. O tribunal manteve a suspensão: saber da penhora não faz o prazo correr contra ela.",
+   "trecho": "a ciência da penhora não constitui termo inicial autônomo para a contagem do prazo em prejuízo do terceiro"
+  },
+  "TJSC-321796928975002950261512372310": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor dizia que o veículo era do devedor, que o usava, e não do parente em cujo nome estava. O tribunal manteve a liberação: financiamento, manutenção e testemunhas mostravam que o carro era do embargante.",
+   "trecho": "O parentesco e o uso compartilhado do bem não suprem essa ausência de prova"
+  },
+  "TJSC-321796145521808647645185136338": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O comprador do veículo não fez a transferência no órgão de trânsito, e o carro acabou penhorado. O credor desistiu da penhora antes de se defender nos embargos. O tribunal passou os honorários ao comprador (Tema 872).",
+   "trecho": "a desistência da constrição já havia sido formalizada anteriormente no cumprimento de sentença"
+  },
+  "TJSC-321797457889725703631262621997": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O comprador do veículo não fez a transferência; só havia uma intenção de venda anotada no Detran. O tribunal manteve os honorários com ele: essa anotação não é a comunicação de venda, e a credora não resistiu quando soube da compra.",
+   "trecho": "NEM SUPRE A ATUALIZAÇÃO CADASTRAL DO VEÍCULO"
+  },
+  "TJSC-321795714796519164753507564964": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O embargante dizia ter comprado o veículo, mas não juntou prova no momento certo e quis trazer documentos só no recurso. O tribunal manteve o bloqueio: não haver penhora registrada não dispensa provar a compra ou a posse.",
+   "trecho": "A ausência de registro da penhora não dispensa a prova da aquisição ou posse do bem"
+  },
+  "TJSC-321796963867620033923370049946": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A família comprou o imóvel por contrato em 1994 e não registrou. Anos depois a vendedora o vendeu a outra pessoa, que o deu em garantia. O tribunal manteve a família na posse, mas disse que anular a venda exige outra ação.",
+   "trecho": "PROPRIEDADE REGISTRAL E BOA-FÉ DA CREDORA FIDUCIÁRIA QUE NÃO OBSTAM A MANUTENÇÃO DA POSSE"
+  },
+  "TJSC-321797365045923641563899685563": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A embargante dizia morar em um apartamento penhorado por dívida de outra pessoa. O tribunal suspendeu a penhora e a venda dessa unidade até o julgamento: os documentos tornavam a posse provável, mas a decisão é provisória.",
+   "trecho": "autoriza a suspensão das medidas constritivas quando suficientemente demonstrada, em cognição sumária, a posse ou o domínio do terceiro sobre o bem atingido"
   }
  },
  "resumo": {
-  "frase": "Quem comprova posse ou compra anterior à execução consegue levantar a penhora mesmo sem registro do imóvel (Súmula 84), enquanto a defesa da meação exige embargos do próprio cônjuge e prova de que a dívida não beneficiou a família. Os honorários cabem a quem deu causa à penhora, inclusive ao comprador sem registro, salvo se o credor insistir na constrição após saber da venda (Súmula 303 e Tema 872).",
+  "frase": "Consegue, se provar que comprou ou ocupava o bem antes da penhora, mesmo sem registro (Súmula 84 do STJ). O cônjuge pode defender a metade dele, mas em regra precisa provar que a dívida não beneficiou a família. Mesmo vencendo, quem não registrou a compra pode ter de pagar os honorários.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Imóvel sem registro e veículos",
-    "texto": "O comprador de boa-fé pode levantar a penhora com base na posse e em contrato particular de compra e venda não registrado, aplicando a Súmula 84 do STJ [TJSC-321753112493365333477176575696] [TJSC-321797630292295406864022580496], inclusive para resguardar sua fração em imóvel indiviso na execução fiscal [TJSC-321793727683633874686023452801]. No caso de veículo adquirido antes da penhora sem restrição registrada, o TJSC também determinou o levantamento aplicando a Súmula 375 do STJ [TJSC-321763579631585211595367165218]."
+    "titulo": "Compra ou posse sem registro",
+    "texto": "\"Terceiro\" é quem não é parte no processo, mas teve um bem atingido; \"embargos de terceiro\" é a ação para liberá-lo. Vale a compra sem registro, se ela ou a posse vieram antes da penhora (Súmula 84) [STJ-930053] [STJ-000833252] [TJSC-321753112493365333477176575696] [TJSC-321781216047136643844047533026]. O TJSC aceitou até contrato verbal, com prova forte da posse [TJSC-321781736175245557688606464425], e liberou veículo comprado por procuração antes da penhora [TJSC-321763579631585211595367165218], imóvel que ficou com a ex-esposa em divórcio anterior [TJSC-321669984208000692330675703624] e imóvel que os netos herdaram direto dos avós, porque nunca foi do devedor [TJSC-321797528754460349952390715094]. A falta de registro é perdoada, a falta de prova não: perdeu quem não mostrou a posse do imóvel [STJ-1445946] ou a compra do veículo [TJSC-321795714796519164753507564964]."
    },
    {
-    "titulo": "Honorários quando falta registro",
-    "texto": "Pela Súmula 303 e pelo Tema 872 do STJ, os honorários seguem o princípio da causalidade: se o terceiro não registrou o imóvel, a promessa ou a partilha, ele arca com a sucumbência mesmo vencendo os embargos [STJ-1489356] [STJ-1488894] [TJSC-321722016531008855456523995874] [TJSC-321797508962191120762909692479]. O mesmo vale quando um erro de partilha provocou a penhora e o credor aceitou reduzi-la logo que se manifestou [TJSC-321795810322610883664592692410]."
+    "titulo": "Quando a compra não protege",
+    "texto": "O comprador perdeu quando a penhora já estava na matrícula [STJ-1526650], quando o vendedor já tinha dívida de imposto inscrita em dívida ativa (aí a boa-fé não conta, Tema 290) [STJ-1439479] e quando a compra de um imóvel comercial não foi registrada e o banco registrou a hipoteca dele [STJ-1459894]. Fora da dívida de imposto, se não há penhora registrada, em regra o credor precisa provar a má-fé do comprador (Súmula 375) [STJ-956396]."
    },
    {
-    "titulo": "Quando o credor paga os honorários",
-    "texto": "A responsabilidade passa ao credor quando, mesmo ciente de que o bem pertence a terceiro, ele resiste ao mérito dos embargos ou insiste em manter a penhora [STJ-1432101] [TJSC-321761226331832949920009709630] [TJSC-321669996559707699661837885226]. Nos casos lidos, o TJSC também condenou o credor nos honorários quando penhorou conta de homônimo ou bem de família conhecido e só concordou com o desbloqueio após os embargos [TJSC-321756676577860071301189036725] [TJSC-321708715375330199811815491378] [TJSC-321797630292295406864022580496]."
+    "titulo": "Quando a venda deixou o devedor sem bens",
+    "texto": "Essa venda se chama \"fraude contra credores\". Ainda não está firme se o credor pode alegá-la nos próprios embargos. Em abril de 2026, a Quarta Turma do STJ exigiu ação própria (Súmula 195) [STJ-956396]. Em outubro, a mesma turma manteve decisão do TJSC que reconheceu a fraude nos embargos [STJ-1495502]. Em outro caso, o TJSC exigiu ação própria [TJSC-321795711187977019948668885759]."
    },
    {
-    "titulo": "Defesa da meação do cônjuge",
-    "texto": "O STJ exige que o próprio cônjuge não executado oponha embargos de terceiro, não aceitando simples petição nem pedido feito pelo devedor em nome próprio [STJ-938453] [STJ-931215], e exclui proventos de aposentadoria da meação [STJ-1443082]. No TJSC, na comunhão universal, dívidas empresariais ou de cheque especial presumem proveito familiar e mantêm a penhora sem prova contrária [TJSC-321683829156544495282304235515] [TJSC-321692894339802544633673692619] [TJSC-321718710672771055101108891650], mas dívida de acidente de trânsito não se comunica e a meação não pode ser retirada sem exame concreto do proveito familiar [TJSC-321669984208000692330675703624] [TJSC-321791929264341123387412874737]."
+    "titulo": "A metade do cônjuge",
+    "texto": "Cada cônjuge tem, em regra, metade dos bens comuns (a \"meação\"). Quem defende essa metade é o próprio cônjuge, por embargos de terceiro, e não o devedor nem um simples pedido na execução [STJ-931215] [STJ-938453]. Em regra, ele precisa provar que a dívida não beneficiou a família [STJ-942356] [STJ-1392486] [TJSC-321718710672771055101108891650]. Essa regra não valeu para acidente de trânsito, em que a prova cabe ao credor [STJ-1511851], para honorários de processo do qual o cônjuge não participou [TJSC-321760723782868108935965055319] e para o salário na conta só da esposa, em comunhão parcial [STJ-957920]. A aposentadoria do outro cônjuge não entra na meação [STJ-1443082]. Se o bem não pode ser dividido, ele é vendido inteiro, e o cônjuge recebe metade do preço [STJ-924144] [TJSC-321772195402086503458268741089]."
    },
    {
-    "titulo": "Bens fora do patrimônio do devedor e provas",
-    "texto": "O TJSC levantou a penhora sobre imóvel herdado diretamente por netos por direito de representação de pai pré-morto, por nunca ter integrado o patrimônio do executado [TJSC-321797528754460349952390715094]. Quando a suposta má-fé na aquisição ou a condição de bem de família envolve fatos controvertidos, o julgamento antecipado sem prova testemunhal anula a sentença por cerceamento de defesa [TJSC-321797629401173649051873587421]."
+    "titulo": "A casa da família",
+    "texto": "O cônjuge que não é parte pode defender a casa em nome próprio, mesmo que o devedor já tenha perdido essa discussão [STJ-1461416] [TJSC-321788540532113303382264363692]. É preciso provar que a família mora ali: matrícula e endereço não bastaram [TJSC-321797361977931065662538299831]. O STJ livrou o imóvel inteiro onde morava uma coproprietária idosa que não devia [STJ-1480688], mas, em cobrança de pensão alimentícia, manteve a penhora com reserva da parte de quem não devia [STJ-1461427]. A casa do fiador de aluguel pode ser penhorada, com a mesma reserva para o cônjuge [TJSC-321790878608702732037297565786]."
+   },
+   {
+    "titulo": "Quem paga os honorários",
+    "texto": "Paga quem causou a penhora (Súmula 303). Quem não registrou a compra paga mesmo vencendo, se o credor não resistir [STJ-1488894] [TJSC-321797508962191120762909692479], e isso vale para o veículo não transferido no Detran [TJSC-321796145521808647645185136338]. O credor paga se insistir na penhora depois de saber da venda (Tema 872) [STJ-1460305] [TJSC-321761226331832949920009709630]. Pagou também quem bloqueou a conta de uma pessoa com o mesmo nome da devedora e só reconheceu o erro depois da ação [TJSC-321756676577860071301189036725]. Se o credor desiste da penhora antes de ser citado, o TJSC decidiu que ninguém paga [TJSC-321792060831605541185526474252]."
+   },
+   {
+    "titulo": "Até quando dá para entrar",
+    "texto": "Na execução, o prazo vai até 5 dias depois da venda ou da entrega do bem ao credor, e sempre antes da assinatura da carta que transfere o bem [STJ-1452571]. Se o bloqueio foi de dinheiro, os 5 dias contam da ordem que libera o valor ao credor [STJ-1452321], e o TJSC rejeitou o pedido feito mais de dois meses depois dela [TJSC-321795803402301816498638637047]. Saber da penhora antes não encurta o prazo [STJ-1442265] [TJSC-321795717456243544936076953200]. Com indícios da posse, o juiz pode suspender a venda até julgar [TJSC-321797365045923641563899685563]. E não pode concluir que houve má-fé sem ouvir as testemunhas pedidas [TJSC-321797629401173649051873587421]."
    }
   ],
   "favor": [
+   "STJ-930053",
+   "STJ-957920",
+   "STJ-1480688",
    "TJSC-321753112493365333477176575696",
-   "TJSC-321763579631585211595367165218",
-   "TJSC-321793727683633874686023452801",
-   "TJSC-321797630292295406864022580496",
-   "TJSC-321669984208000692330675703624",
-   "TJSC-321797528754460349952390715094"
+   "TJSC-321760723782868108935965055319",
+   "TJSC-321788540532113303382264363692"
   ],
   "contra": [
-   "STJ-1443082",
-   "STJ-938453",
-   "STJ-931215",
-   "TJSC-321683829156544495282304235515",
-   "TJSC-321692894339802544633673692619",
-   "TJSC-321718710672771055101108891650"
+   "STJ-1526650",
+   "STJ-1439479",
+   "STJ-1392486",
+   "TJSC-321718710672771055101108891650",
+   "TJSC-321795714796519164753507564964",
+   "TJSC-321790878608702732037297565786"
   ],
   "tribunais": {
-   "STJ": "Aplica a Súmula 303 e o Tema 872: quem não registra o contrato paga honorários mesmo vencendo os embargos [STJ-1489356] [STJ-1488894], mas o credor assume o encargo se resistir após saber da venda [STJ-1432101], barrando a revisão de provas pela Súmula 7 [STJ-000899094]. Na meação, exige embargos do próprio cônjuge [STJ-938453] [STJ-931215] e afasta a proteção sobre proventos de aposentadoria [STJ-1443082].",
-   "TJSC": "Levanta a penhora com posse e compra anterior sem registro pela Súmula 84 [TJSC-321753112493365333477176575696] [TJSC-321797630292295406864022580496] e em veículo de boa-fé sem restrição [TJSC-321763579631585211595367165218]. Na meação, exige prova contra o proveito familiar na comunhão universal [TJSC-321683829156544495282304235515]. Nos honorários, segue a Súmula 303 e o Tema 872, condenando o credor só quando resiste [TJSC-321797508962191120762909692479].",
+   "STJ": "Protege o comprador sem registro, se não havia penhora registrada nem prova de má-fé [STJ-930053] [STJ-000833252]. Exige que o próprio cônjuge defenda a metade dele [STJ-938453] e, em regra, prove que a dívida não beneficiou a família [STJ-1392486]. Nos honorários, paga quem não registrou, salvo se o credor insistir na penhora [STJ-1460305]. Não reexamina as provas da posse, da fraude ou da boa-fé.",
+   "TJSC": "Segue as súmulas do STJ e examina as provas de perto. Libera o bem quando há posse ou compra anterior bem provada [TJSC-321753112493365333477176575696] [TJSC-321781216047136643844047533026] e mantém a penhora quando a prova falta [TJSC-321795714796519164753507564964]. Na metade do cônjuge, também presume que a dívida beneficiou a família, em comunhão universal [TJSC-321718710672771055101108891650]. Nos honorários, aplica o Tema 872 [TJSC-321797508962191120762909692479].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais seguem a mesma orientação da Súmula 303 e do Tema 872 nos honorários e exigem requisitos rigorosos na meação. Nos casos lidos, o STJ concentrou-se na via processual da meação e na revisão dos honorários sob a Súmula 7, enquanto o TJSC examinou mais o mérito da posse, da boa-fé e do proveito familiar."
+   "comparacao": "Os dois seguem as mesmas súmulas sobre compra sem registro, metade do cônjuge e honorários. O TJSC examina documentos e testemunhas da posse; o STJ não reexamina essas provas. O ponto menos firme, nos dois, é se a fraude contra credores pode ser discutida nos embargos de terceiro."
   }
  },
  "retrato": {
@@ -284,8 +634,11 @@
    "Súmula 84": "vigente",
    "Súmula 134": "vigente",
    "Súmula 195": "vigente",
+   "Súmula 251": "vigente",
    "Súmula 303": "vigente",
+   "Súmula 375": "vigente",
    "Tema 236": "com tese (2010-11-17)",
+   "Tema 290": "com tese (2010-11-10)",
    "Tema 872": "com tese (2016-09-14)"
   }
  }
