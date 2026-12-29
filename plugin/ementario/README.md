@@ -1,6 +1,6 @@
 # Ementário para o Claude
 
-Conte o caso e pergunte qual é o entendimento. O Claude pesquisa acórdãos reais no [Ementário](https://ementario.fly.dev/), lê as ementas e responde com o que os tribunais costumam decidir, as decisões contrárias e as citações com link oficial.
+Conte o caso e pergunte qual é o entendimento. O Claude pesquisa acórdãos reais no [Ementário](https://projeto-jurisprudencia.fly.dev/), lê as ementas e responde com o que os tribunais costumam decidir, as decisões contrárias e as citações com link oficial.
 
 **Instalar:** em claude.ai, abra Personalizar, Plugins, Adicionar, Adicionar marketplace, e escreva `arthurbcanfild/projeto-jurisprudencia`. Depois, adicione o plugin Ementário.
 

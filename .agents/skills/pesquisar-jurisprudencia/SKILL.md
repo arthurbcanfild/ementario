@@ -5,7 +5,7 @@ description: Pesquisa acórdãos reais de tribunais brasileiros (TJSC, STJ, STF,
 
 # Pesquisar jurisprudência no Ementário (Antigravity)
 
-Esta skill ensina o Antigravity a pesquisar jurisprudência real no **Ementário** (`https://ementario.fly.dev/`), sem nunca inventar julgados de memória.
+Esta skill ensina o Antigravity a pesquisar jurisprudência real no **Ementário** (`https://projeto-jurisprudencia.fly.dev/`), sem nunca inventar julgados de memória.
 
 ## Como chamar as ferramentas
 

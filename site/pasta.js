@@ -7,7 +7,6 @@ import { lerColecoes, salvarColecao, excluirColecao, colecaoDe, filtrarColecao, 
 import { blocosRelatorio, htmlRelatorio, htmlBlocos, docxRelatorio, filtrosRelatorio } from "./relatorio.js";
 import { exportarBackup, importarBackupLocal, resumoImportacao, nomeArquivoBackup } from "./backup.js";
 import { ligarComparacao } from "./comparacao-acordaos.js";
-import { OFICIAL, ANTIGO } from "./oficial.js";
 
 const selecaoCaderno=()=>colecoes.find(c=>c.id===filtro);
 const focoPasta=()=>colecoes.length ? $("colecaoFiltro") : $("opcoesPasta");
@@ -35,7 +34,6 @@ function desenhar() {
   $("selecaoCaderno").hidden = !colecoes.length;
   $("gerirColecao").hidden = filtro === "*" || !filtro;
   $("vazia").hidden = !!todos.length || filtro !== "*"; $("cheia").hidden = !todos.length && filtro === "*";
-  $("doAntigo").hidden = location.origin !== new URL(OFICIAL).origin || (!!todos.length && location.hash !== "#trazer");
   $("vaziaColecao").hidden = !!docs.length || filtro === "*";
   $("total").textContent = quantosAcordaos(docs.length) + (docs.length === 1 ? " salvo" : " salvos"); desenharCaderno();
   $("total").hidden = !todos.length && filtro === "*";
@@ -134,31 +132,17 @@ $("exportarBackup").onclick = () => {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
   recado(c ? `Cópia do caderno “${c.nome}” salva.` : "Cópia da pasta salva.");
 };
-function juntar(dados, semNada) {
-  const r = importarBackupLocal(dados);
-  if (r.erro) return recado(semNada ?? r.erro);
-  desenhar();
-  window.dispatchEvent(new StorageEvent("storage", { key: "ementario.pasta" }));
-  recado(resumoImportacao(r.resumo));
-}
-// A página do endereço antigo (deploy/fly/antigo/pasta.html) devolve o que está guardado lá, neste mesmo navegador. Só vale a resposta que vem dele, e só depois do toque.
-$("trazer").onclick = () => {
-  const outra = window.open(ANTIGO + "pasta.html");
-  if (!outra) return recado("Seu navegador bloqueou a janela do endereço antigo. Permita janelas neste site e toque de novo.");
-  addEventListener("message", function chegou(e) {
-    if (e.origin !== new URL(ANTIGO).origin || e.source !== outra) return;
-    removeEventListener("message", chegou);
-    if (location.hash === "#trazer") history.replaceState(null, "", location.pathname);
-    juntar(e.data, "Não havia nada guardado no endereço antigo neste navegador.");
-  });
-};
 $("importarBackup").onchange = async (e) => {
   const arquivo = e.target.files?.[0];
   e.target.value = "";
   e.target.closest("details").open = false;
   if (!arquivo) return;
   try {
-    juntar(await arquivo.text());
+    const r = importarBackupLocal(await arquivo.text());
+    if (r.erro) return recado(r.erro);
+    desenhar();
+    window.dispatchEvent(new StorageEvent("storage", { key: "ementario.pasta" }));
+    recado(resumoImportacao(r.resumo));
   } catch {
     recado("Não foi possível ler o arquivo selecionado.");
   }

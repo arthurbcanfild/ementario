@@ -26,7 +26,7 @@ test("montagem completa permanece disponível e não é o padrão de produção"
 
 test("Fly: modos leves sempre usam o digest da máquina atual e conferem o snapshot", () => {
   const y = ler(".github/workflows/deploy-fly.yml");
-  assert.match(y, /options: \[rapido, temas, completo, antigo\]/);
+  assert.match(y, /options: \[rapido, temas, completo\]/);
   assert.match(y, /image_ref\.digest/);
   assert.equal((y.match(/--build-arg "IMAGEM_DADOS=\$IMAGEM_DADOS"/g) ?? []).length, 2);
   assert.match(y, /fontesSHA256/);
@@ -38,20 +38,4 @@ test("Fly: modos leves sempre usam o digest da máquina atual e conferem o snaps
   assert.match(d, /COPY --from=catalogo .*entendimentos\/ \/srv\/www\/dados\/entendimentos\//);
   assert.doesNotMatch(d, /compactar\.py|python baixar\.py/);
   assert.match(ler(".dockerignore"), /^!Dockerfile\.temas$/m);
-});
-test("endereço: a página, o robots, o app do Fly e a publicação usam o mesmo, e o antigo só redireciona", async () => {
-  const { OFICIAL, ANTIGO } = await import("../site/oficial.js");
-  const app = new URL(OFICIAL).hostname.replace(".fly.dev", ""), velho = new URL(ANTIGO).hostname.replace(".fly.dev", "");
-  assert.notEqual(app, velho);
-  assert.match(ler("fly.toml"), new RegExp(`^app = "${app}"$`, "m"));
-  assert.match(ler("deploy/fly/antigo/fly.toml"), new RegExp(`^app = "${velho}"$`, "m"));
-  const y = ler(".github/workflows/deploy-fly.yml");
-  assert.match(y, new RegExp(`APP: ${app}\\n`)); assert.ok(y.includes("SITE: " + OFICIAL.slice(0, -1) + "\n"));
-  assert.ok(ler("site/robots.txt").includes(OFICIAL + "sitemap.xml"));
-  assert.ok(ler("deploy/fly/antigo/nginx.conf").includes(`return 301 ${OFICIAL.slice(0, -1)}$request_uri;`));
-  // a pasta guardada só é entregue ao endereço novo, e as chaves são as que o site usa
-  const p = ler("deploy/fly/antigo/pasta.html");
-  assert.ok(p.includes(`const NOVO = "${OFICIAL.slice(0, -1)}"`)); assert.doesNotMatch(p, /postMessage\([^)]*"\*"/);
-  const { CHAVE_COLECOES } = await import("../site/colecoes.js");
-  assert.ok(p.includes(`ler("${CHAVE_COLECOES}")`)); assert.ok(p.includes('ler("ementario.pasta")')); assert.ok(ler("site/guardados.js").includes('"ementario.pasta"'));
 });
