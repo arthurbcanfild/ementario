@@ -51,7 +51,7 @@ export const TESES = [
 // Regras do andamento, custas, honorários, juros e correção: vêm depois de decidir quem tem razão, não são argumento
 const FORA_ARTIGO = /^(?:cpc|cpp)[:|/-]|^(?:lei-)?(?:9099|12153|11419|14905|9494|1060)\b/i;
 const FICA = /^Art\. (?:373|674|700|561|311)\b.* CPC$/; // ônus da prova, embargos de terceiro, monitória, posse e tutela de evidência pesam no resultado
-const CONSEQUENCIA = /^Art\. (?:389|395|397|404|405|406|407|944)\b.* CC$|EC 113|EC 136|Lei (?:9\.099|12\.153|11\.419|14\.905|9\.494|1\.060|8\.952)|Lei 17\.654|LC 156|Art\. (?:59|68|33, § 2º|33, § 3º|44|49|60|77|804|387)\b.* C(?:P|PP)$/;
+const CONSEQUENCIA = /^Art\. (?:389|395|397|404|405|406|407|944)\b.* CC$|EC 113|EC 136|Lei (?:9\.099|12\.153|11\.419|14\.905|9\.494|1\.060|8\.952)|Lei 17\.654|LC 156|Art\. 129\b.* Lei 8\.213|Art\. (?:59|68|33, § 2º|33, § 3º|44|49|60|77|804|387)\b.* C(?:P|PP)$/;
 const NUM_FORA = new Set(["tema 810", "tema 905", "tema 1170", "tema 1059", "tema 1076", "tema 872", "tema 1361", "súmula 14", "súmula 43", "súmula 54", "súmula 59", "súmula 111", "súmula 303", "súmula 326", "súmula 362", "súmula 105", "súmula 204", "súmula 148", "súmula 519", "súmula 231", "súmula 444"]);
 
 // Só o que vem depois do relatório: antes dele está o que cada parte alegou
