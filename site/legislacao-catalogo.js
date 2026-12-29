@@ -1,7 +1,7 @@
 // Catálogo de jurisprudência por legislação (modo "Catálogo de leis" em Temas).
 // Carrega `dados/legislacao.json` sob demanda e usa a base real para listar diplomas,
 // artigos mais citados, evolução temporal e artigos frequentemente citados juntos.
-import { esc, num } from "./formatar.js";
+import { esc, num, siglaBr } from "./formatar.js";
 import { semAcento } from "./nucleo/texto.js";
 import { diplomaPorId, formatarLegislacao } from "./nucleo/legislacao.js";
 
@@ -85,7 +85,7 @@ export function htmlDetalheArtigo(artigo, diploma, { tribunal = "", de = "", ate
     ${info.redacao ? `<details class="ajuda-contextual"><summary aria-label="Sobre a redação vigente deste dispositivo">? Redação e vigência</summary><p class="nota">${esc(info.redacao)}</p></details>` : ""}
     ${tribunais.length ? `<section class="leg-secao leg-distribuicao">
       <h3>Decisões por tribunal</h3>
-      <ul>${tribunais.map(([s, n]) => `<li><span>${esc(s)}</span><strong>${num(n)}</strong></li>`).join("")}</ul>
+      <ul>${tribunais.map(([s, n]) => `<li><span>${esc(siglaBr(s))}</span><strong>${num(n)}</strong></li>`).join("")}</ul>
     </section>` : ""}
     ${artigo.n != null ? `<details class="leg-secao"><summary>Evolução anual na base</summary>${htmlEvolucaoAnual(artigo.anos)}</details>` : ""}
     ${artigo.co?.length ? `<details class="leg-secao">

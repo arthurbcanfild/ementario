@@ -1,6 +1,6 @@
 // O formulário lateral e o diálogo usam o mesmo estado e as mesmas regras.
 import { RESULTADOS } from "./config.js";
-import { esc, num } from "./formatar.js";
+import { esc, num, siglaBr } from "./formatar.js";
 import { listaTribunais, nomeDaEscolha, padroes } from "./pecas.js";
 import { combinarFiltro } from "./camaras.js";
 import { formatarLegislacao, sugerirLegislacao, interpretarConsultaLegislacao } from "./nucleo/legislacao.js";
@@ -9,7 +9,7 @@ export const CAMPOS = { resultado: "Resultado do recurso", materia: "Matéria", 
 // Fica ao lado do <summary>, nunca dentro: botão dentro de botão confunde o leitor de tela.
 const ajuda = (nome, texto) => `<button type="button" class="ajuda-icone" data-ajuda="${esc(texto)}" aria-label="Ajuda: ${esc(nome)}">?</button>`;
 const AJUDA = { resultado: "Resultado do recurso, não necessariamente quem venceu a causa.", materia: "Área ou assunto classificado pelo tribunal.", orgao: "Câmara, turma ou outro colegiado que julgou o processo.", relator: "Magistrado responsável pela relatoria do julgamento.", classe: "Tipo de processo ou recurso." };
-export const nomeDe = (campo, v) => campo === "resultado" ? RESULTADOS[v]?.nome ?? v : campo === "legislacao" ? formatarLegislacao(v, { curto: true }) : v;
+export const nomeDe = (campo, v) => campo === "resultado" ? RESULTADOS[v]?.nome ?? v : campo === "legislacao" ? formatarLegislacao(v, { curto: true }) : campo === "tribunal" ? siglaBr(v) : v;
 
 function htmlFiltroLegislacao(estado, facetas, catalogoLeg) {
   const selecionadas = estado.filtros.legislacao ?? [];

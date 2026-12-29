@@ -2,7 +2,7 @@
 import { fonteWeb } from "./fonte_web.js";
 import { CONFIG, RESULTADOS } from "./config.js";
 import { resumoDoTema, citasDe, escRS } from "./resumo.js";
-import { num, dataBr, esc, assuntos, processoBr, frasePlacar } from "./formatar.js";
+import { num, dataBr, esc, assuntos, processoBr, frasePlacar, siglaBr } from "./formatar.js";
 import { $, recado, copiar, barraPlacar, graficoAnos, itemAcordao, atosDoAcordao, porCento, botoesOrdem, aDecidir, cortar, NOMES_QUEM } from "./pecas.js";
 import { quadroTribunais, botoesTribunais, padraoDe, emOrdem } from "./comparar.js";
 import { lerEstado, guardarEstado } from "./guardados.js";
@@ -118,7 +118,7 @@ function desenharNumeros() {
       boxObices.replaceChildren();
     }
   }
-  $("ativos").innerHTML = [...est.recortes].map((i) => [`data-r="${i}"`, T.recortes[i]]).concat(est.tribunal ? [[`data-t="${est.tribunal}"`, est.tribunal]] : [], doTST() && est.orgao ? [[`data-orgao="${esc(est.orgao)}"`, est.orgao]] : [], est.quem === null ? [] : [[`data-q="${est.quem}"`, nomeQuem(est.quem)]], est.ano ? [[`data-ano="${est.ano}"`, est.ano]] : [], est.resultado ? [[`data-resultado="${est.resultado}"`, RESULTADOS[est.resultado].nome]] : []).map(([a, n]) => `<button type="button" ${a} aria-label="Retirar filtro ${esc(n)}">${esc(n)} ✕</button>`).join("");
+  $("ativos").innerHTML = [...est.recortes].map((i) => [`data-r="${i}"`, T.recortes[i]]).concat(est.tribunal ? [[`data-t="${est.tribunal}"`, siglaBr(est.tribunal)]] : [], doTST() && est.orgao ? [[`data-orgao="${esc(est.orgao)}"`, est.orgao]] : [], est.quem === null ? [] : [[`data-q="${est.quem}"`, nomeQuem(est.quem)]], est.ano ? [[`data-ano="${est.ano}"`, est.ano]] : [], est.resultado ? [[`data-resultado="${est.resultado}"`, RESULTADOS[est.resultado].nome]] : []).map(([a, n]) => `<button type="button" ${a} aria-label="Retirar filtro ${esc(n)}">${esc(n)} ✕</button>`).join("");
 }
 function desenharTurmas() {
   const caixa = $("turmas"); caixa.hidden = !doTST(); if (caixa.hidden) return;

@@ -3,9 +3,9 @@ import { resumirDesfechos } from "./nucleo/desfecho.js";
 import { DIPLOMAS, interpretarConsultaLegislacao, montarIdLegislacao, normalizarArtigo, normalizarParagrafo, incisoDaConsulta, artigoSemDiploma, formatarLegislacao } from "./nucleo/legislacao.js";
 import { buscador, fonte } from "./base.js";
 import { CONFIG } from "./config.js";
-import { num, dataBr, esc, paginaTema, perguntaIa, tribunalDoNumero, comJuizados } from "./formatar.js";
+import { num, dataBr, esc, paginaTema, perguntaIa, tribunalDoNumero, comJuizados, siglaBr } from "./formatar.js";
 import { $, recado, barraPlacar, faixa, aceitosEm, graficoAnos, itemAcordao, atosDoAcordao, abrirIa, listaTribunais, nomeDaEscolha, padroes, ondeProcurou, quantosAcordaos, botoesCorte, NOTA_PLACAR } from "./pecas.js";
-import { ligarSugestoes, temaDaPesquisa, tesesDaPesquisa, corrigir, palavrasConhecidas, assuntoDeTrabalho, buscarDiplomas, rotuloDiploma, diplomaExato } from "./sugestoes.js";
+import { ligarSugestoes, temaDaPesquisa, tesesDaPesquisa, corrigir, palavrasConhecidas, assuntoDeTrabalho, assuntoEleitoral, buscarDiplomas, rotuloDiploma, diplomaExato } from "./sugestoes.js";
 import { ligarTrecho, ehTrecho } from "./colar.js";
 import { ligarMinuta } from "./minuta.js";
 import { CAMPOS, nomeDe, htmlFiltros, lerFiltros, ligarBuscaFiltros } from "./filtros.js";
@@ -144,7 +144,7 @@ function desenharAvisos(r, novos = 0) {
   const temLeg = Boolean(r.consulta.legislacao?.length || estado.filtros.legislacao?.length);
   if (!r.consulta.grupos.length && !temLeg) p.push("Escreva o assunto com palavras mais específicas, por exemplo: guarda compartilhada.");
   else if (!r.total && Object.keys(estado.filtros).length) p.push("Nenhum acórdão com esses filtros. Retire algum filtro.");
-  else if (!r.total && numero) p.push(x?.sigla === "" ? "Este número é de um tribunal que ainda não está na base." : `Nenhum acórdão com este número${x?.sigla ? ` no ${esc(x.sigla)}` : ""}. A base tem só acórdãos, de ${ts.map((t) => t.de).sort()[0].slice(0, 4)} em diante: sentença e decisão de um juiz só não aparecem.`);
+  else if (!r.total && numero) p.push(x?.sigla === "" ? "Este número é de um tribunal que ainda não está na base." : `Nenhum acórdão com este número${x?.sigla ? ` no ${esc(siglaBr(x.sigla))}` : ""}. A base tem só acórdãos, de ${ts.map((t) => t.de).sort()[0].slice(0, 4)} em diante: sentença e decisão de um juiz só não aparecem.`);
   else if (!r.total) p.push("Nenhum acórdão encontrado. Tente menos palavras ou outra forma de dizer o mesmo assunto.");
   if (r.legislacaoAproximada) p.push("Parte dos índices ainda não foi reprocessada; as referências legislativas nesses resultados são aproximadas.");
   if (estado.ordem === "citacoes" && !r.citacoesDisponiveis) p.push("A ordenação por citações ainda não está disponível para todos os tribunais selecionados. Exibindo por relevância.");
@@ -154,8 +154,8 @@ function desenharAvisos(r, novos = 0) {
   if (r.ampliada && r.total) p.push("Nenhum acórdão tinha todas as palavras. Estes têm a maior parte delas.");
   const trabalho = tst && !estado.t.includes("TST") && !numero && (assuntoDeTrabalho(estado.q) || temaDaPesquisa(estado.q, temas)?.area === "Trabalhista");
   if (trabalho) p.push(`Assunto de trabalho? Quem mais julga é o TST. <button class="ler" type="button" data-incluir="TST">Incluir o TST</button>`);
-  const faltam = ["TSE", "TRESC"].filter((s) => ts.some((t) => t.sigla === s) && !estado.t.includes(s)), eleitoral = faltam.length && !numero && (assuntoEleitoral(estado.q) || temaDaPesquisa(estado.q, temas)?.area === "Eleitoral");
-  if (eleitoral) p.push(`Assunto de eleição? Quem mais julga é a Justiça Eleitoral. <button class="ler" type="button" data-incluir="${faltam.join(" ")}">Incluir ${faltam.length > 1 ? "o TSE e o TRE-SC" : `o ${faltam[0] === "TSE" ? "TSE" : "TRE-SC"}`}</button>`);
+  const deEleicao = ["TSE", "TRESC"].filter((s) => ts.some((t) => t.sigla === s)), eleitoral = deEleicao.length && !deEleicao.some((s) => estado.t.includes(s)) && !numero && (assuntoEleitoral(estado.q) || temaDaPesquisa(estado.q, temas)?.area === "Eleitoral");
+  if (eleitoral) p.push(`Assunto de eleição? Quem mais julga é a Justiça Eleitoral. <button class="ler" type="button" data-incluir="${deEleicao.join(" ")}">Incluir o TSE${deEleicao.length > 1 ? " e o TRE-SC" : ""}</button>`);
   aviso(p.map((x) => `<p>${x}</p>`).join("") + (r.total || trabalho || eleitoral || numero || !r.consulta.grupos.length ? "" : ondeProcurou(ts, estado.t)));
   if (!r.total) $("aviso").insertAdjacentHTML("beforeend", '<button type="button" class="ler" data-revisar>Editar pesquisa</button>');
   if (r.semTermo.length && !numero) sugerirEscrita(r.semTermo, vez);
@@ -180,7 +180,7 @@ function tribunalUnico(r) {
 }
 let camarasModo = "orgao", camarasCache = new Map(), desfechoCache = null;
 function desenharPlacar(r) {
-  const avisos = cobertura.tribunais.filter((t) => t.aviso && r.facetas.tribunal[t.sigla]).map((t) => `${t.sigla}: ${t.aviso}`);
+  const avisos = cobertura.tribunais.filter((t) => t.aviso && r.facetas.tribunal[t.sigla]).map((t) => `${siglaBr(t.sigla)}: ${t.aviso}`);
   const nomes = r.consulta.grupos.filter((g) => g.sinonimos?.length > 1).flatMap((g) => g.sinonimos.filter((s) => s.toLowerCase() !== g.rotulo.toLowerCase()).slice(0, 4)).slice(0, 7);
   const todos = r.facetas.resultado, soma = Object.values(todos).reduce((s, x) => s + x, 0), ano = anoEscolhido(); // a legenda conta todos os resultados, mesmo com um escolhido
   const unico = tribunalUnico(r);

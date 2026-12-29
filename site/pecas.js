@@ -1,7 +1,7 @@
 // Peças usadas na pesquisa e nas páginas de entendimento.
 import { separar } from "./divisorias.js";
 import { CONFIG, RESULTADOS, LUGAR } from "./config.js";
-import { num, esc, dataBr, assuntos, paginaTema, processoBr, quando, soEmenta, emSegredo } from "./formatar.js"; import { citacao, referenciaAbnt, nomeRelator } from "./nucleo/citar.js";
+import { num, esc, dataBr, assuntos, paginaTema, processoBr, quando, soEmenta, emSegredo, siglaBr } from "./formatar.js"; import { citacao, referenciaAbnt, nomeRelator } from "./nucleo/citar.js";
 import { donoDoRecurso } from "./nucleo/quem.js";
 import { analisarDesfecho } from "./nucleo/desfecho.js";
 import { chavesLegislacaoDoTexto, formatarLegislacao } from "./nucleo/legislacao.js";
@@ -298,7 +298,7 @@ export function seloCitacoes(d) {
 export function botoesCorte(contas, escolhido = "") {
   const l = Object.entries(contas).sort((a, b) => b[1] - a[1]); if (l.length < 2 && !escolhido) return "";
   if (escolhido && !contas[escolhido]) l.push([escolhido, 0]);
-  return [["", "Todos"], ...l.map(([s, n]) => [s, `${esc(s)} <small>${num(n)}</small>`])].map(([s, t]) => `<button type="button" data-corte="${esc(s)}" aria-pressed="${s === escolhido}">${t}</button>`).join("");
+  return [["", "Todos"], ...l.map(([s, n]) => [s, `${esc(siglaBr(s))} <small>${num(n)}</small>`])].map(([s, t]) => `<button type="button" data-corte="${esc(s)}" aria-pressed="${s === escolhido}">${t}</button>`).join("");
 }
 export const quantosAcordaos = (n) => `${num(n)} ${n === 1 ? "acórdão" : "acórdãos"}`;
 export const copiarCitacoes = (docs) => copiar(docs.map(citacao).join("\n"), docs.length === 1 ? "Citação copiada." : `${num(docs.length)} citações copiadas.`);
@@ -341,7 +341,7 @@ export function seloLegislacao(d, consulta, filtros = {}) {
 export function itemAcordao(d, marcas, i, { nota = "", tam = 280, dono, pasta = false, completa = false, painel = false, comparar = "", consulta = null, filtrosLeg = {} } = {}) {
   const quem = dono ?? donoDoRecurso(d);
   const tese = teseDaEmenta(d.ementa, marcas), [a, b] = tese ? [tese[0], Math.min(tese[1], fimDaPalavra(d.ementa, tese[0] + tam * 1.4))] : melhorTrecho(d.ementa, marcas, tam), R = RESULTADOS[d.resultado] ?? RESULTADOS.nao_identificado, tem = pasta || naPasta(d.uid), proc = processoBr(d.processo), m = /^(.*?) ?([\d.\-/]+)$/.exec(proc);
-  return `<li data-i="${esc(i)}"><p class="desfecho"><span class="sigla">${esc(d.tribunal)}</span><span class="tarja" style="background:${R.cor};color:var(--r-texto-${["aceitou", "negou", "nao_conheceu"].includes(d.resultado) ? "forte" : "suave"})">${esc(tarjaDe(d, quem))}</span>${d.novo ? `<span class="novo">Novo</span>` : ""}</p>
+  return `<li data-i="${esc(i)}"><p class="desfecho"><span class="sigla">${esc(siglaBr(d.tribunal))}</span><span class="tarja" style="background:${R.cor};color:var(--r-texto-${["aceitou", "negou", "nao_conheceu"].includes(d.resultado) ? "forte" : "suave"})">${esc(tarjaDe(d, quem))}</span>${d.novo ? `<span class="novo">Novo</span>` : ""}</p>
       <h3>${m ? `${esc(m[1])} <span class="junto">${esc(m[2])}</span>` : esc(proc)}</h3>
       <p class="dados">${quando(d).replace(/^./, (c) => c.toUpperCase())}. ${esc([d.orgao, d.relator && `rel. ${nomeRelator(d)}`].filter(Boolean).join(", "))}</p>${pasta ? "" : seloDesfecho(d, quem)}${pasta ? "" : seloLegislacao(d, consulta, filtrosLeg)}${pasta ? "" : seloCitacoes(d)}${pasta ? "" : nota}
       <div class="detalhes"${completa ? "" : " hidden"}><p>${esc(d.materia)}.${d.decisao ? ` Decisão: ${esc(d.decisao.replace(/\.$/, ""))}.` : ""}</p>${soEmenta(d) ? `<p>${emSegredo(d) ? "Processo em segredo de justiça: o tribunal publica só a ementa, e aqui o número e o link não aparecem. Para conferir, pesquise um trecho da ementa no site dele." : "O tribunal publica só a ementa deste processo. Para conferir, pesquise o número no site dele."}</p>` : ""}
@@ -364,18 +364,18 @@ export function abrirIa(texto, explica) {
 
 // Escolha de tribunais. Ninguém escolheu: valem os que abrem sozinhos (os outros têm "padrao": false).
 export const padroes = (ts) => ts.filter((t) => t.padrao !== false).map((t) => t.sigla);
-export const listaTribunais = (ts, marcados = []) => { const m = marcados.length ? marcados : padroes(ts); return ts.map((t) => `<label><input type="checkbox" value="${esc(t.sigla)}" ${m.includes(t.sigla) ? "checked" : ""}><b>${esc(t.sigla)}</b><span>${esc(LUGAR[t.sigla] ?? t.nome ?? "")}</span></label>`).join(""); };
-const emFila = (l) => l.join(", ").replace(/, ([^,]+)$/, " e $1");
+export const listaTribunais = (ts, marcados = []) => { const m = marcados.length ? marcados : padroes(ts); return ts.map((t) => `<label><input type="checkbox" value="${esc(t.sigla)}" ${m.includes(t.sigla) ? "checked" : ""}><b>${esc(siglaBr(t.sigla))}</b><span>${esc(LUGAR[t.sigla] ?? t.nome ?? "")}</span></label>`).join(""); };
+const emFila = (l) => l.map(siglaBr).join(", ").replace(/, ([^,]+)$/, " e $1");
 export function nomeDaEscolha(ts, marcados = []) {
   const l = ts.map((t) => t.sigla).filter((s) => (marcados.length ? marcados : padroes(ts)).includes(s));
-  return l.length > 1 && l.length === ts.length ? "Todos os tribunais" : l.length > 4 ? `${l.slice(0, 2).join(", ")} e mais ${l.length - 2}` : emFila(l);
+  return l.length > 1 && l.length === ts.length ? "Todos os tribunais" : l.length > 4 ? `${l.slice(0, 2).map(siglaBr).join(", ")} e mais ${l.length - 2}` : emFila(l);
 }
 
 // Diz onde a pesquisa foi feita quando ninguém escolheu tribunal e há outros de fora: "horas extras" sem o TST engana.
 export function ondeProcurou(ts, marcados = []) {
   const fora = ts.filter((t) => t.padrao === false), dentro = ts.filter((t) => t.padrao !== false).map((t) => t.sigla);
   if (marcados.length || !fora.length || !dentro.length) return "";
-  return `<p class="onde">Procuramos no ${emFila(dentro)}. <span>Incluir também: ${fora.map((t) => `<button type="button" data-incluir="${esc(t.sigla)}">${esc(t.sigla)}</button>`).join(" ")}</span></p>`;
+  return `<p class="onde">Procuramos no ${emFila(dentro)}. <span>Incluir também: ${fora.map((t) => `<button type="button" data-incluir="${esc(t.sigla)}">${esc(siglaBr(t.sigla))}</button>`).join(" ")}</span></p>`;
 }
 
 // Questão que o STJ, o STF ou o TST ainda vai decidir. Só a lista do STJ diz quem fica parado até lá.

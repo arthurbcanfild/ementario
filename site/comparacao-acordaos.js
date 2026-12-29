@@ -1,4 +1,4 @@
-import { esc, quando, processoBr, soEmenta } from "./formatar.js";
+import { esc, quando, processoBr, soEmenta, siglaBr } from "./formatar.js";
 import { RESULTADOS } from "./config.js";
 import { $, copiarCitacoes, recado, ementaInteira, tarjaDe } from "./pecas.js";
 
@@ -24,7 +24,7 @@ export function botaoComparar(d, selecionado = false) {
 export function cartaoComparacao(d, i, abrir = false) {
   const R = RESULTADOS[d.resultado], link = /^https?:\/\//i.test(d.link ?? "") ? d.link : "";
   return `<article class="comparacao-item">
-    <header><div class="desfecho"><span class="sigla">${esc(d.tribunal)}</span><button class="botao texto" type="button" data-retirar="${esc(d.uid)}" aria-label="Retirar ${esc(d.processo)} da comparação">Retirar</button></div>
+    <header><div class="desfecho"><span class="sigla">${esc(siglaBr(d.tribunal))}</span><button class="botao texto" type="button" data-retirar="${esc(d.uid)}" aria-label="Retirar ${esc(d.processo)} da comparação">Retirar</button></div>
       <h3>${esc(processoBr(d.processo))}</h3><span class="tarja" style="background:${R.cor};color:var(--r-texto-${["aceitou","negou","nao_conheceu"].includes(d.resultado) ? "forte" : "suave"})">${esc(tarjaDe(d))}</span>
     </header>
     <dl class="comparacao-dados"><div><dt>Data</dt><dd>${esc(quando(d))}</dd></div><div><dt>Órgão julgador</dt><dd>${esc(d.orgao || "Não informado")}</dd></div><div><dt>Relator</dt><dd>${esc(d.relator || "Não informado")}</dd></div><div><dt>Matéria</dt><dd>${esc(d.materia || "Não informada")}</dd></div></dl>

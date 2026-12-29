@@ -1,7 +1,7 @@
 // Petições: a pessoa escolhe o caso e o lado, preenche os fatos e marca os argumentos; a peça se monta aqui, no aparelho, sem IA.
 import { fonteWeb } from "./fonte_web.js";
 import { CONFIG } from "./config.js";
-import { esc, dataBr, processoBr, paginaTema, num } from "./formatar.js";
+import { esc, dataBr, processoBr, paginaTema, num, siglaBr } from "./formatar.js";
 import { $, recado, copiar } from "./pecas.js";
 import { docxPeca } from "./relatorio.js";
 import { montarPeca, textoDaPeca, lacunas, camposAtivos, camposDasPartes, camposDoJuizo, marcadosDeInicio, contagem, fraseDaContagem, valorDaCausa, emReais, lerValor, PRIORIDADES, lerGastos, idDoGasto, idDoFilho, numFilhos, anosCompletos, MAX_FILHOS, ladoDaCrianca } from "./nucleo/peticao.js";
@@ -65,7 +65,7 @@ function desenharPartes() {
 const citadas = (a) => est.citar.get(a.id) ?? a.cite;
 function decisao(uid, marcada) {
   const d = docs.get(uid); if (!d) return "";
-  const texto = `<b>${esc(d.tribunal)}, ${esc(processoBr(d.processo))}</b> <small>${dataBr(d.julgado)}</small><span>${esc(d.nota?.texto ?? "")}</span>`;
+  const texto = `<b>${esc(siglaBr(d.tribunal))}, ${esc(processoBr(d.processo))}</b> <small>${dataBr(d.julgado)}</small><span>${esc(d.nota?.texto ?? "")}</span>`;
   return `<li>${marcada === undefined ? `<div>${texto}</div>` : `<label class="confere no-alto"><input type="checkbox" data-cita="${esc(uid)}" ${marcada ? "checked" : ""}><span>${texto}</span></label>`}<a href="${esc(d.link)}" target="_blank" rel="noopener">Abrir no tribunal</a></li>`;
 }
 function detalhe(a) {

@@ -2,7 +2,7 @@
 // 1. Referências citadas (dispositivos legais, súmulas/temas e precedentes com ligação confirmada ou busca aproximada)
 // 2. Citações recebidas (diferenciando acórdão vs processo e tribunal processado vs não processado)
 // 3. Decisões relacionadas (recomendações multi-sinal locais com motivos explícitos)
-import { esc, num, dataBr, processoBr } from "./formatar.js";
+import { esc, num, dataBr, processoBr, siglaBr } from "./formatar.js";
 import { RESULTADOS } from "./config.js";
 import { extrairLegislacao } from "./nucleo/legislacao.js";
 import { extrairCitacoes } from "./nucleo/citacoes.js";
@@ -64,7 +64,7 @@ export function htmlRecomendacoes(itens) {
   return `<p class="nota">Sugestões baseadas em dispositivos legais, súmulas, precedentes e termos em comum. Decisões relacionadas podem adotar conclusões jurídicas diferentes.</p>
     <ul class="jur-rel-lista">${itens.map(({ doc, motivos }, idx) => {
       const resNome = RESULTADOS[doc.resultado]?.nome ?? "";
-      return `<li><div><b>${esc(doc.tribunal)} · ${esc(processoBr(doc.processo))}</b>
+      return `<li><div><b>${esc(siglaBr(doc.tribunal))} · ${esc(processoBr(doc.processo))}</b>
         <span class="jur-rel-motivos">Decisão relacionada · ${esc(motivos.join(" · "))}</span>
         <small>${[doc.julgado && dataBr(doc.julgado), resNome, doc.orgao].filter(Boolean).join(" · ")}</small></div>
         <button type="button" class="botao leve" data-abrir-rec="${idx}">Abrir no leitor</button></li>`;

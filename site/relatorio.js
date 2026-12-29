@@ -1,7 +1,7 @@
 // Relatório local: a mesma lista de blocos serve à prévia, impressão e ao DOCX editável.
 import { formatarLegislacao } from "./nucleo/legislacao.js";
 import { CONFIG, RESULTADOS } from "./config.js";
-import { esc, dataBr, soEmenta } from "./formatar.js"; import { referenciaAbnt } from "./nucleo/citar.js";
+import { esc, dataBr, soEmenta, siglaBr } from "./formatar.js"; import { referenciaAbnt } from "./nucleo/citar.js";
 import { pesquisasDe } from "./colecoes.js";
 import { trechosDe } from "./guardados.js";
 const dataLocal = d => new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short"}).format(d);
@@ -30,7 +30,7 @@ export function blocosRelatorio({nome="Todas as decisões",caderno=null,docs=[],
   if(docs.length){
     add("h2","Decisões selecionadas");
     docs.forEach((d,i)=>{
-      add("h3",`${i+1}. ${d.tribunal==="TRSC"?"TJSC":d.tribunal} · ${d.processo}`);
+      add("h3",`${i+1}. ${d.tribunal==="TRSC"?"TJSC":siglaBr(d.tribunal)} · ${d.processo}`);
       const dados=[!d.julgado?"Data não informada":d.soPublicacao?"Publicado em "+dataBr(d.julgado):"Julgado em "+dataBr(d.julgado),d.orgao,d.relator?"Rel. "+d.relator:null,RESULTADOS[d.resultado]?.nome].filter(Boolean).join(" · ");
       add("p",dados);
       const url=seguro(d.link); if(url)add("link",(soEmenta(d)?"Pesquisar no tribunal: ":"Fonte oficial: ")+url,url);
