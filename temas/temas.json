@@ -12941,8 +12941,9 @@
    "contra": "Negaram a renovação ou acolheram a retomada"
   },
   "partes": {
-   "autor": "locatari[oa]|inquilin[oa]|comerciante|empresa autora|autor(?:a|es)?",
-   "reu": "locador(?:a)?|proprietari[oa]|shopping|reu|re"
+   "autor": "locatari[oa]s?|inquilin[oa]s?|comerciantes?|empresa autora",
+   "reu": "locador[a-z]*|proprietari[oa]s?|shopping",
+   "invertido": "^(?!.{0,120}acao renovatoria).{0,260}(?:despejo|cobranca|execucao)|cumprimento de sentenca.{0,160}impugnacao da devedora"
   },
   "nomes": {
    "autor": "Locatário (comerciante)",
@@ -12978,24 +12979,39 @@
   "slug": "indenizacao-benfeitorias",
   "titulo": "Indenização por obras no imóvel (benfeitorias)",
   "area": "Imobiliário",
-  "pergunta": "Quem constrói ou reforma imóvel alheio tem direito a indenização ou retenção pelas benfeitorias?",
+  "pergunta": "Quem constrói ou faz obras em imóvel de outra pessoa pode ser indenizado ou ficar no imóvel até receber?",
   "apelidos": "benfeitorias necessárias, úteis, voluptuárias, acessões, posse de boa-fé, direito de retenção, Súmula 335, Súmula 619, indenização e direito de retenção por benfeitorias e acessões",
   "pesquisa": "indenização benfeitorias \"direito de retenção\"",
   "tambem": [
    "benfeitorias \"Súmula 335\" locação renúncia",
    "benfeitorias \"posse de boa-fé\" \"má-fé\"",
-   "benfeitorias \"bem público\" \"Súmula 619\""
+   "benfeitorias \"bem público\" \"Súmula 619\"",
+   "indenização por benfeitorias",
+   "benfeitorias \"direito de retenção\" reintegração de posse",
+   "acessão construção \"terreno de terceiro\" indenização",
+   "acessões \"boa-fé\" indenização imóvel",
+   "benfeitorias comodato indenização",
+   "benfeitorias \"rescisão\" \"compra e venda\" imóvel",
+   "benfeitorias reivindicatória",
+   "benfeitorias \"união estável\" partilha construção terreno",
+   "\"Súmula 619\" ocupação indevida",
+   "benfeitorias evicção",
+   "benfeitorias prescrição indenização",
+   "benfeitorias usucapião indenização",
+   "benfeitorias \"arrendamento rural\" indenização",
+   "benfeitorias despejo retenção"
   ],
-  "noTitulo": "benfeitoria|acesso|retencao",
-  "noTexto": "benfeitoria|acesso|direito de retencao|sumula 335|sumula 619",
-  "foraDoTitulo": "trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari|desapropriacao",
+  "noTitulo": "benfeitoria|\\bacess(?:ao|oes)\\b|direito (?:de|a) retencao|retencao (?:do|da|de) (?:imovel|bem|posse)|sumulas? (?:n\\.? ?)?(?:335|619)|(?:constru|edifica|erig|ergui)\\w+ (?:em|sobre|no) (?:terreno|imovel|lote|area|solo) (?:alhei|de terceir|public|d[oae]s? (?:ex-?)?(?:sogr|pais|genitor|famil))",
+  "noTexto": "benfeitoria|\\bacess(?:ao|oes)\\b|direito de retencao",
+  "foraDoTitulo": "servidao administrativa|servidao de passagem|linha de transmissao|vicios? construtiv|atraso na entrega|trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari|desapropriacao",
   "lados": {
    "favor": "Reconheceram a indenização ou retenção por benfeitorias",
    "contra": "Negaram a indenização ou retenção"
   },
   "partes": {
-   "autor": "possuidor|locatari|ocupante|autor(?:a|es)?",
-   "reu": "proprietari|locador|municipio|estado|reu|re"
+   "autor": "possuidor[a-z]*|locatari[oa]s?|inquilin[oa]s?|ocupantes?|comodatari[oa]s?|arrendatari[oa]s?",
+   "reu": "proprietari[oa]s?|locador[a-z]*|comodantes?|municipio|estado|ente publico",
+   "invertido": "^(?!.{0,400}(?:acao (?:de |ordinaria de )?(?:indenizac|cobranca|reconhecimento e dissolucao|divorcio|usucapiao)|acao indenizatoria)(?!.{0,160}(?:taxa de fruicao|alugueres|alugueis))).{0,700}(?:rei?n?vindica|reintegracao (?:de|na) posse|imissao (?:de|na) posse|despejo|possessori|extincao de condominio|nunciacao|alugueres|alugueis)"
   },
   "nomes": {
    "autor": "Possuidor ou inquilino",
@@ -13003,24 +13019,36 @@
   },
   "recortes": [
    {
-    "nome": "Cláusula de renúncia na locação (Súmula 335)",
-    "regra": "sumula 335|renuncia|locacao|contrato de locacao|clausula"
+    "nome": "Aluguel e cláusula de renúncia (Súmula 335)",
+    "regra": "sumulas? (?:n\\.? ?)?335|renuncia|locacao|locatari|inquilin"
    },
    {
-    "nome": "Imóvel público (Súmula 619 — mera detenção)",
-    "regra": "sumula 619|bem publico|imovel publico|mera detencao"
+    "nome": "Área pública (Súmula 619)",
+    "regra": "sumulas? (?:n\\.? ?)?619|bem publico|imovel publico|area publica|terreno publico|mera detencao"
    },
    {
-    "nome": "Posse de boa-fé vs. má-fé (necessárias vs. úteis)",
-    "regra": "boa.?fe|ma.?fe|necessarias|uteis|voluptuarias|art\\.? ?1\\.?219|art\\.? ?1\\.?220"
+    "nome": "Boa-fé e má-fé de quem fez a obra",
+    "regra": "boa.?fe|ma.?fe|art\\.? ?1\\.?219|art\\.? ?1\\.?220"
    },
    {
-    "nome": "Prova das benfeitorias e perícia",
-    "regra": "nao comprov|prova|pericia|recibos|notas fiscais"
+    "nome": "Ficar no imóvel até receber (retenção)",
+    "regra": "retencao|reter"
    },
    {
-    "nome": "Construção em terreno de terceiros / familiares (acessão)",
-    "regra": "acessao|construcao|terreno de terceiros|sogro|familia|uniao estavel"
+    "nome": "Imóvel emprestado (comodato)",
+    "regra": "comodat"
+   },
+   {
+    "nome": "Casal, sogros e outros parentes",
+    "regra": "uniao estavel|divorcio|conjuge|companheir|convivente|sogr|genitor|familiar|herdeir"
+   },
+   {
+    "nome": "Compra e venda desfeita",
+    "regra": "compra e venda|promessa de venda|promitente|compromissari|eviccao"
+   },
+   {
+    "nome": "Prazo, pedido e prova das obras",
+    "regra": "prescri|contestacao|reconvencao|extra petita|nao comprov|ausencia de prova|pericia|notas fiscais"
    }
   ],
   "sumulas": [
@@ -13106,38 +13134,50 @@
  },
  {
   "slug": "direito-de-preferencia",
-  "titulo": "Direito de preferência na venda de imóvel",
+  "titulo": "Preferência na compra de imóvel",
   "area": "Imobiliário",
-  "pergunta": "O que acontece quando o imóvel alugado ou em condomínio é vendido sem oferecer preferência ao inquilino ou coproprietário?",
-  "apelidos": "preempção, art. 27 da Lei do Inquilinato, art. 33, averbação na matrícula, perdas e danos, adjudicação pelo locatário, art. 504 do CC, direito de preferência na venda de imóvel locação e condomínio",
+  "pergunta": "Quem tem preferência na compra de um imóvel e o que acontece se ele for vendido a outra pessoa sem aviso?",
+  "apelidos": "direito de preferência na venda de imóvel, preempção, inquilino quer comprar, art. 27 da Lei do Inquilinato, art. 33, averbação na matrícula, perdas e danos, adjudicação pelo locatário, art. 504 do CC, coproprietário, condômino, arrendatário rural, Estatuto da Terra, herdeiro, cessão de herança, direito de preferência na venda de imóvel locação e condomínio",
   "pesquisa": "\"direito de preferência\" locação",
   "tambem": [
    "\"direito de preferência\" imóvel \"art. 33\"",
    "\"direito de preferência\" \"condômino\" imóvel",
-   "\"direito de preferência\" \"art. 504\""
+   "\"direito de preferência\" \"art. 504\"",
+   "\"direito de preferência\" locatário venda",
+   "\"direito de preferência\" inquilino",
+   "\"direito de preferência\" coproprietário",
+   "\"direito de preferência\" \"fração ideal\"",
+   "\"direito de preferência\" arrendatário",
+   "\"direito de preferência\" \"arrendamento rural\"",
+   "\"direito de preferência\" coerdeiro",
+   "\"cessão de direitos hereditários\" preferência",
+   "preempção imóvel",
+   "\"direito de preferência\" leilão imóvel",
+   "preterição preferência locatário"
   ],
-  "noTitulo": "direito de preferencia|preempcao",
-  "noTexto": "direito de preferencia|preempcao|art\\.? ?27|art\\.? ?33|art\\.? ?504",
-  "foraDoTitulo": "licitacao|concurso|trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari|recuperacao|falencia|acoes",
+  "noTitulo": "direito de preferencia|preempcao|exercicio d[ae] preferencia|preferencia (?:d[aeo]s? |na |para |legal)|preterid|pretericao|tanto por tanto|art\\.? ?504|art\\. 33 da lei",
+  "noTexto": "direito de preferencia|direito de preempcao|preempcao|exercicio d[ae] preferencia",
+  "foraDoTitulo": "tenant mix|licitacao|licitatori|concurso (?:publico|de credores)|trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|\\bcrimes?\\b|direito previdenciario|previdencia (?:privada|complementar)|acidentari|recuperacao judicial|falencia|falimentar|subscricao|acionista|sociedade limitada|quotas|propter rem|credor(?:a)? fiduciari|marca|honorarios contratuais|precatorio|veiculo|caixa economica federal|revisional de contrato|^(?![\\s\\S]*(?:locatari|inquilin|arrendatari|condomin|coproprietari|locacao))[\\s\\S]*(?:alienacao fiduciaria|fiduciante|execucao extrajudicial|leil(?:ao|oes) extrajudicia|consolidacao da propriedade)",
   "lados": {
-   "favor": "Reconheceram a violação do direito de preferência",
-   "contra": "Afastaram a anulação da venda ou a indenização"
+   "favor": "Reconheceram a preferência na compra",
+   "contra": "Negaram a preferência na compra"
   },
   "partes": {
-   "autor": "locatari[oa]|inquilin[oa]|condomino|coproprietari|autor(?:a|es)?",
-   "reu": "locador|proprietari|vendedor|comprador|adquirente|reu|re"
+   "autor": "locatari[oa]s?|inquilin[oa]s?|condomin[oa]s?|coproprietari[oa]s?|arrendatari[oa]s?|coerdeir[oa]s?",
+   "reu": "locador[a-z]*|proprietari[oa]s?|vendedor[a-z]*|comprador[a-z]*|adquirentes?|arrematantes?|arrendantes?",
+   "invertido": "^(?!.{0,200}(?:nulidade|preempcao|adjudicacao|reintegracao de posse)).{0,260}(?:acao de despejo|alienacao judicial de (?:bem|coisa) comu|consignacao em pagamento c/c imissao|extincao de condominio|imissao (?:de|na) posse)"
   },
   "nomes": {
-   "autor": "Inquilino ou coproprietário",
+   "autor": "Quem tem a preferência",
    "reu": "Vendedor ou comprador"
   },
   "recortes": [
    {
-    "nome": "Averbação do contrato na matrícula para adjudicar (art. 33)",
+    "nome": "Contrato averbado na matrícula (art. 33)",
     "regra": "averbacao|art\\.? ?33|matricula|30 dias|adjudicar"
    },
    {
-    "nome": "Perdas e danos mesmo sem averbação",
+    "nome": "Perdas e danos",
     "regra": "perdas e danos|indenizacao|nao comprov.*prejuizo|comprovacao.*dano"
    },
    {
@@ -13150,7 +13190,19 @@
    },
    {
     "nome": "Arrendamento rural (Estatuto da Terra)",
-    "regra": "arrendamento rural|estatuto da terra|imovel rural"
+    "regra": "arrendament|arrendatari|estatuto da terra"
+   },
+   {
+    "nome": "Herdeiro e cessão de herança",
+    "regra": "cessao de direitos hereditarios|coerdeir|co-herdeir|art\\.? ?1\\.?79[45]|quota hereditaria"
+   },
+   {
+    "nome": "Depósito do preço",
+    "regra": "deposit(?:o|ar|ando|ado) (?:d[oe] |integral|tanto|judicial|do valor)|deposito"
+   },
+   {
+    "nome": "Leilão, penhora e dação",
+    "regra": "leilao|hasta publica|arremata|dacao em pagamento|penhora"
    }
   ],
   "sumulas": [],
@@ -13159,26 +13211,40 @@
  },
  {
   "slug": "retificacao-registro-imovel",
-  "titulo": "Retificação de registro público e área de imóvel",
+  "titulo": "Corrigir área ou medidas na matrícula do imóvel",
   "area": "Imobiliário",
-  "pergunta": "Quando é possível corrigir a área, confrontações ou dados da matrícula de um imóvel na Justiça?",
-  "apelidos": "retificação de matrícula, retificação de área, art. 213 da Lei de Registros Públicos, confrontantes, anuência de vizinhos, sobreposição de área",
+  "pergunta": "Quando dá para corrigir a área, as medidas ou outros dados na matrícula de um imóvel?",
+  "apelidos": "Retificação de registro público e área de imóvel, retificação de matrícula, retificação de área, art. 213 da Lei de Registros Públicos, confrontantes, anuência de vizinhos, sobreposição de área, georreferenciamento, ação demarcatória",
   "pesquisa": "\"retificação de registro\" imóvel",
   "tambem": [
    "\"retificação de área\" matrícula imóvel",
-   "\"retificação de registro imobiliário\" confrontantes",
-   "\"art. 213\" \"Lei 6.015\" retificação imóvel"
+   "\"retificação de registro imobiliário\"",
+   "\"retificação de matrícula\"",
+   "\"retificação do registro\" imóvel",
+   "\"ação de retificação\" registro área",
+   "\"art. 213\" retificação imóvel",
+   "\"medida perimetral\" confrontantes",
+   "retificação confrontantes matrícula",
+   "retificação administrativa matrícula nulidade",
+   "georreferenciamento imóvel rural registro",
+   "\"ação demarcatória\" registro divergência área",
+   "demarcatória retificação área matrícula",
+   "\"ação demarcatória\" registro imobiliário",
+   "demarcatória divergência",
+   "\"jurisdição voluntária\" retificação área imóvel",
+   "\"sobreposição de matrículas\" retificação"
   ],
-  "noTitulo": "retificacao.*registro|retificacao.*area|retificacao.*matricula",
-  "noTexto": "retificacao|matricula|registro imobiliario|6\\.?015|art\\.? ?213|confrontante",
-  "foraDoTitulo": "registro civil|nome|nascimento|obito|casamento|trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
+  "noTitulo": "retificac(?:ao|oes) (?:de|do|dos) registros?|(?:retificac(?:ao|oes)|retificar|correcao (?:de|da|do) (?:registro|matricula|area)).{0,60}(?:registros? (?:de imove|do imove|imobiliari|public|da propriedade)|matriculas?|areas?|imove(?:l|is)|metragem|medidas?|divisas?|confrontac)|(?:registros? (?:de imove|do imove|imobiliari|public|da propriedade)|matriculas?|areas?|imove(?:l|is)|metragem|medidas?|divisas?|confrontac).{0,60}(?:retificac(?:ao|oes)|retificar)|medidas? perimetra|(?:registr|matricul|averba).*georreferenciamento|georreferenciamento.*(?:registr|matricul|averba)|demarcato.*(?:retificac|diverg|metragem|via (?:eleita|inadequada)|area registra)|(?:diverg|metragem).*demarcato",
+  "noTexto": "^(?=[\\s\\S]*(?:imovel|imoveis|matricula|imobiliari|acrescimo de area|terreno))[\\s\\S]*(?:retifica(?:cao|coes|r)|6\\.?015|art\\.? ?213|medidas? perimetra|georreferenc|diverg.{0,80}(?:registr|matricula)|(?:registr|matricula).{0,80}diverg)",
+  "foraDoTitulo": "registro civil|\\bnascimento\\b|\\bobito\\b|\\bcasamento\\b|assento de|trabalhist|direito do trabalho|tributari|\\biptu\\b|\\bitbi\\b|(?<!clausula )\\bpenal\\b|\\bcrimes?\\b|previdenciari|previdencia (?:privada|complementar)|acidentari|desapropriac|indigena|quilombol|servidao|vicios? construtiv|adjudicacao compulsoria|fraude a execucao|bem de familia|acao pauliana|acao de usucapiao|adequacao do polo passivo|cumprimento de sentenca|garantia real|nunciacao de obra|acao de manutencao de posse|acao de reintegracao de posse(?!.{0,40}retificac)|acao rescisoria|acao de inventario|agravo de instrumento\\. inventario|arrolamento comum|uniao estavel|rescisao de contrato|curso d.agua|embargos a execucao",
   "lados": {
-   "favor": "Deferiram a retificação do registro",
-   "contra": "Indeferiram ou mantiveram o bloqueio da retificação"
+   "favor": "Aceitaram o pedido de correção",
+   "contra": "Negaram, anularam ou suspenderam a correção"
   },
   "partes": {
-   "autor": "proprietari[oa]|requerente|autor(?:a|es)?",
-   "reu": "confrontante|vizinho|municipio|estado|uniao|oficial|impugnante"
+   "autor": "proprietari[oa]s?|requerentes?",
+   "reu": "confrontantes?|vizinh[oa]s?|municipio|estado|uniao|oficial|impugnantes?|ministerio publico",
+   "invertido": "^.{0,420}(?:(?:nulidade|anulatoria|anulacao)[^.]{0,80}(?:retificac|registr)|direito real sobre fracao ideal)"
   },
   "nomes": {
    "autor": "Proprietário",
@@ -13186,24 +13252,36 @@
   },
   "recortes": [
    {
-    "nome": "Anuência ou impugnação de confrontantes",
-    "regra": "confrontante|anuencia|impugnacao|vizinho|citacao"
+    "nome": "Vizinhos: acordo, aviso e oposição",
+    "regra": "confrontante|confinante|anuencia|impugnac|vizinh|lindeir"
    },
    {
-    "nome": "Aumento de área / vedação de substituir usucapião",
-    "regra": "acrescimo|aumento de area|usucapiao|aquisicao de propriedade|intramuros"
+    "nome": "Aumento da área registrada",
+    "regra": "acrescimo|aumento|area excedente|area maior|ampliacao"
    },
    {
-    "nome": "Sobreposição de matrículas ou dúvida fundada",
-    "regra": "sobreposicao|duvida|litigio|vias ordinarias|pericia|levantamento"
+    "nome": "Usucapião em vez da correção",
+    "regra": "usucapi"
    },
    {
-    "nome": "Via administrativa (cartório) vs. judicial",
-    "regra": "via administrativa|cartorio|oficial|interesse de agir|art\\.? ?213"
+    "nome": "Correção feita no cartório",
+    "regra": "via administrativa|esfera administrativa|extrajudicial|retificacao administrativa|procedimento administrativo|cartorio|serventia|oficial registrador|registrador"
    },
    {
-    "nome": "Imóvel rural / georreferenciamento / INCRA",
-    "regra": "georreferenciamento|imovel rural|incra|sigef"
+    "nome": "Divisa em disputa (ação demarcatória)",
+    "regra": "demarcat|linha divisoria|marcos? divisor"
+   },
+   {
+    "nome": "Duas matrículas na mesma área",
+    "regra": "sobrepo|duplicidade de (?:matricula|registro)"
+   },
+   {
+    "nome": "Imóvel rural e georreferenciamento",
+    "regra": "georreferenc|imove(?:l|is) rura|\\bincra\\b|sigef|\\bccir\\b"
+   },
+   {
+    "nome": "Escritura, partes dos donos e dados pessoais",
+    "regra": "escritura|usufruto|frac(?:ao|oes) idea|doacao|qualificacao d|condomin"
    }
   ],
   "sumulas": [],

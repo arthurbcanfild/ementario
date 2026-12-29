@@ -1,12 +1,6 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
-  "TJSC-321706644791396884925505667093": {
-   "quem": "autor",
-   "lado": "neutro",
-   "nota": "O proprietário pediu indenização ao Estado após fazer retificação de área por conta própria em 2019 e alegar desapropriação parcial. Sem julgar a retificação em si, o TJSC negou a indenização porque não houve acordo nem registro da desapropriação, e a retificação unilateral não transfere a área ao Estado.",
-   "trecho": "RETIFICAÇÃO DA ÁREA PERIMETRAL REALIZADA SEM OBSERVÂNCIA AO PROCEDIMENTO DE DESAPROPRIAÇÃO POR UTILIDADE PÚBLICA. ÁREA SUPRIMIDA QUE NÃO PASSOU À PROPRIEDADE DO ESTADO."
-  },
   "STJ-000879369": {
    "quem": "autor",
    "lado": "contra",
@@ -39,8 +33,8 @@
   },
   "TJSC-321783100975479837791740884115": {
    "quem": "autor",
-   "lado": "neutro",
-   "nota": "O proprietário recorreu contra a extinção imediata de pedido de retificação com acréscimo expressivo de área. Sem decidir o mérito, o TJSC cassou a sentença: a diferença expressiva por si só não impede o processamento, sendo obrigatória a prévia notificação dos confrontantes e das Fazendas Públicas.",
+   "lado": "favor",
+   "nota": "O processo tinha sido encerrado porque a área aumentaria muito. O tribunal mandou reabrir: aumento grande não impede, por si só, a correção, e antes de decidir é preciso avisar os vizinhos, o município e o Estado. O resultado final ainda não foi decidido.",
    "trecho": "A ação de retificação de registro imobiliário, na modalidade de acréscimo de área, não é inadmissível pelo só fato de a diferença entre a área registrada e a apurada ser expressiva"
   },
   "STJ-930216": {
@@ -94,7 +88,7 @@
   "STJ-938220": {
    "quem": null,
    "lado": "contra",
-   "nota": "Na ação de retificação para especificar percentuais de propriedade de condôminos, as instâncias de origem mantiveram a improcedência porque o registro refletia fielmente a escritura pública, remetendo os autos para delimitar quinhão hereditário. O STJ afastou julgamento extra petita e não conheceu do recurso.",
+   "nota": "O pedido era para pôr no registro a parte de cada dono. A Justiça estadual negou, porque o registro era fiel à escritura, e mandou definir as partes em outra vara. O STJ não analisou o recurso, por falta de requisito, e o resultado ficou mantido.",
    "trecho": "A sentença julgou improcedente o pedido, ao reconhecer que o registro refletia fielmente os termos da escritura pública, sendo necessária ação própria para eventual re-ratificação do título."
   },
   "TJSC-321721213144056445042282683652": {
@@ -115,28 +109,22 @@
    "nota": "O proprietário recorreu contra a improcedência do pedido de retificação para aumento substancial de área. O TJSC manteve a negativa: mesmo havendo anuência dos confrontantes, o aumento expressivo da propriedade não pode ser resolvido por mera retificação de matrícula, exigindo ação de usucapião.",
    "trecho": "AUMENTO SUBSTANCIAL DA PROPRIEDADE. ANUÊNCIA DOS CONFRONTANTES. IRRELEVÂNCIA. IMPOSSIBILIDADE DE RESOLVER A DIVERGÊNCIA POR MEIO DE MERA RETIFICAÇÃO DE MATRÍCULA."
   },
-  "STJ-951914": {
-   "quem": "autor",
-   "lado": "neutro",
-   "nota": "Em ação de adjudicação compulsória cumulada com retificação de registro, o STJ acolheu o recurso da autora para afastar a anulação da sentença (Súmula 568): não tratou dos requisitos da retificação, decidindo apenas que a adjudicação compulsória dispensa citar toda a cadeia de cedentes intermediários.",
-   "trecho": "Aplica-se a orientação do STJ de que, na ação de adjudicação compulsória, não é necessária a participação dos cedentes como litisconsortes, sendo legítimo o promitente vendedor para o polo passivo"
-  },
   "TJSC-321760795736837518495003269798": {
    "quem": "reu",
-   "lado": "neutro",
-   "nota": "O confrontante recorreu da sentença que havia deferido a retificação. O TJSC rejeitou a decadência do art. 501 do CC — pois a ação de retificação é declaratória e imprescritível —, mas cassou a sentença para retomar o processo porque a notificação administrativa não substitui a citação judicial de todos os vizinhos.",
+   "lado": "contra",
+   "nota": "A correção tinha sido aceita, e um vizinho recorreu. O tribunal disse que não há prazo para pedir a correção, mas anulou a sentença: todos os vizinhos precisam ser citados no processo, e o aviso do cartório não substitui isso.",
    "trecho": "NOTIFICAÇÃO ADMINISTRATIVA QUE NÃO SUPRE A NECESSIDADE DE CITAÇÃO DE TODOS OS CONFRONTANTES NA FASE JUDICIAL. EXEGESE DO ART. 212, PARÁGRAFO ÚNICO, DA LEI N. 6.015/1973."
   },
   "TJSC-321697541205647826141964230314": {
    "quem": "autor",
-   "lado": "neutro",
-   "nota": "O proprietário recorreu contra o indeferimento da petição inicial em pedido de retificação das confrontações do terreno. Sem julgar o mérito, o TJSC cassou a sentença pela teoria da asserção: a alegação de que a matrícula não retrata a realidade basta para processar a ação pelo art. 212 da Lei 6.015/73.",
+   "lado": "favor",
+   "nota": "O dono queria corrigir as divisas na matrícula, e o juiz recusou o pedido logo no início. O tribunal mandou o processo seguir: basta dizer que a matrícula não retrata a realidade. Se isso não for provado, o pedido será negado no fim.",
    "trecho": "ALEGAÇÃO DE QUE A MATRÍCULA NÃO EXPRIME A VERDADE QUE É SUFICIENTE PARA AUTORIZAR O PROCESSAMENTO DE AÇÃO DE RETIFICAÇÃO. ART. 212 DA LEI DE REGISTROS PÚBLICOS."
   },
   "TJSC-321784381681939756516048177302": {
    "quem": null,
    "lado": "favor",
-   "nota": "Ambas as partes recorreram em ação de retificação de imóvel rural dividido por rodovia federal. O TJSC manteve a retificação com abertura de duas matrículas — mesmo abaixo da fração mínima de parcelamento e sem exigir CAR, CCIR ou ITR prévios —, mas negou a extinção de condomínio nessa via.",
+   "nota": "Uma rodovia federal cortou um imóvel rural em dois. O tribunal manteve a correção, com duas matrículas, mesmo com área menor que o mínimo. Exigências ambientais e fiscais ficam para o registro no cartório. A divisão entre os donos foi negada nessa ação.",
    "trecho": "A retificação de registro imobiliário é cabível para adequar a descrição do imóvel à realidade física decorrente de seccionamento por obra pública."
   },
   "TJSC-321724174463623455932804527905": {
@@ -148,7 +136,7 @@
   "TJSC-321748609467459764524999393941": {
    "quem": "autor",
    "lado": "favor",
-   "nota": "A proprietária recorreu contra a extinção sem mérito do pedido de retificação. O TJSC deu provimento reconhecendo o interesse processual e a adequação do pedido: sem intenção de aumentar a área, a retificação é cabível para suprir a falta de azimutes e graus e adequar a matrícula à realidade.",
+   "nota": "A dona queria incluir na matrícula ângulos e medidas que faltavam, sem aumentar a área. O processo tinha sido encerrado, e o tribunal reconheceu que a ação serve para corrigir esse tipo de falha.",
    "trecho": "A descrição do imóvel não condiz com a realidade, pois não possui azimutes e graus necessários, sendo possível a retificação para adequar a matrícula à realidade."
   },
   "TJSC-321678208717934807132944685133": {
@@ -164,7 +152,7 @@
    "trecho": "EMPRESA QUE NÃO APRESENTOU OPOSIÇÃO EFETIVA AO PEDIDO DE RETIFICAÇÃO. MANIFESTAÇÃO LIMITADA AO REQUERIMENTO DE DEMARCAÇÃO E À RESERVA DE MANIFESTAÇÃO APÓS EVENTUAL PROVA TÉCNICA."
   },
   "TJSC-321795717631889988682282968324": {
-   "quem": null,
+   "quem": "autor",
    "lado": "contra",
    "nota": "Os proprietários recorreram contra a anulação de retificação administrativa de imóvel rural (honorários ajustados para R$ 2.000,00, Tema 1.076). O TJSC manteve a nulidade da averbação: inserir medidas perimetrais exige notificar confrontantes mesmo sem mudar a área, e falha do cartório não convalida o ato.",
    "trecho": "É nula a averbação de retificação lançada sem a notificação do confrontante que não assinou a planta, ainda que a omissão seja exclusiva da serventia e não haja prova de deslocamento da divisa."
@@ -180,86 +168,290 @@
    "lado": "neutro",
    "nota": "Em conflito negativo de competência envolvendo ação de nulidade de venda simulada cumulada com colação, redução de doação inoficiosa e retificação de registro, o TJSC não julgou a retificação e declarou competente a Vara de Sucessões e Registros Públicos porque os pedidos sucessórios integram o objeto central.",
    "trecho": "PEDIDOS EXPRESSOS DE RECONHECIMENTO DE DOAÇÃO INDIRETA, ADIANTAMENTO DE LEGÍTIMA, COLAÇÃO, REDUÇÃO DE LIBERALIDADE INOFICIOSA E RECOMPOSIÇÃO DO ACERVO HEREDITÁRIO."
+  },
+  "STJ-000877577": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O STJ manteve a anulação de uma mudança nas medidas do imóvel, porque nem todos os vizinhos de divisa foram avisados. Esse aviso é uma exigência essencial da lei, e a falta dele torna o procedimento nulo.",
+   "trecho": "imprescindível a notificação de todos os confrontantes para a regularidade do procedimento"
+  },
+  "STJ-000826779": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O STJ aceitou a ação demarcatória, que marca a divisa entre terrenos, para resolver diferença entre os marcos no local e o que está no registro. O processo, que tinha sido encerrado, deve seguir. O caso não é de pedido de correção da matrícula.",
+   "trecho": "A ação demarcatória é a via adequada para dirimir a discrepância entre a realidade fática dos marcos divisórios e o constante no registro imobiliário"
+  },
+  "STJ-1442946": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem questionava a correção de uma matrícula perdeu. A Justiça estadual entendeu que houve erro material, corrigido sem mudar o direito registrado. O STJ manteve essa decisão e não reexaminou as provas.",
+   "trecho": "foi decidida com base na premissa de existência de erro material"
+  },
+  "STJ-1477429": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O pedido juntava a correção do registro com o registro de um loteamento e a abertura de matrículas. Foi negado porque não se provou o registro do loteamento em 180 dias. O STJ manteve o resultado e não tratou das regras da correção.",
+   "trecho": "reconhecendo a falta de prova do registro do loteamento em 180 dias"
+  },
+  "TJSC-321671046326665661731918809736": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O dono queria aumentar em quase 60% a área da matrícula, para igualar à medida real. O tribunal negou: não havia prova de erro no registro, e um aumento desses deve ser pedido em ação de usucapião.",
+   "trecho": "PEDIDO QUE DEVE SER FORMULADO POR MEIO DE AÇÃO DE USUCAPIÃO E NÃO POR MERA RETIFICAÇAO DE REGISTRO PÚBLICO"
+  },
+  "TJSC-321733340141559181336376829941": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O pedido era para sair do condomínio (imóvel com vários donos) por meio da correção do registro. O tribunal negou: ela só vale para imóvel já separado, e não para parte de uma área maior que nunca foi dividida formalmente.",
+   "trecho": "sendo inaplicável para frações ideais de glebas maiores sem procedimento de divisão formal"
+  },
+  "TJSC-321756739402573132917510588150": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O dono pediu a correção de uma diferença de cerca de 200 m². O tribunal negou, porque faltava a concordância ou assinatura dos vizinhos de divisa, e considerou correta a recusa do cartório.",
+   "trecho": "NECESSIDADE DE ANUÊNCIA/ASSINATURA DOS CONFRONTANTES DO IMÓVEL"
+  },
+  "TJSC-321782322684813728390225699992": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Duas matrículas vizinhas cobriam em parte a mesma área. A perícia mostrou que a correção de uma delas desrespeitou o marco antigo da divisa. O tribunal fez valer o registro mais antigo e manteve a devolução de 35,63 m².",
+   "trecho": "RETIFICAÇÃO REGISTRAL QUE DESRESPEITOU O MARCO DIVISÓRIO PREEXISTENTE"
+  },
+  "TJSC-321793102459191229530566990030": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma correção feita no cartório acabou avançando sobre a área da matrícula vizinha. O tribunal manteve a anulação de parte dela e, em vez de cancelar a matrícula, mandou acertá-la conforme as plantas do perito.",
+   "trecho": "A RETIFICAÇÃO REGISTRAL É MEDIDA ADEQUADA QUANDO CONSTATADA SOBREPOSIÇÃO PARCIAL DE ÁREAS DECORRENTE DE PROCEDIMENTO ADMINISTRATIVO IRREGULAR"
+  },
+  "TJSC-321683733272319810112465465440": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O autor queria incluir 43.239,20 m² na matrícula. O tribunal negou, porque o município apontou diferenças na área e os requisitos da lei não foram cumpridos.",
+   "trecho": "EXISTÊNCIA DE DIVERGÊNCIAS APONTADAS PELA MUNICIPALIDADE"
+  },
+  "TJSC-321699903854599365050127179270": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os donos diziam que a matrícula era omissa sobre o tamanho do imóvel. O tribunal manteve o fim do processo: o pedido aumentaria a área registrada, e essa ação serve para corrigir erros.",
+   "trecho": "PRETENSÃO QUE ENSEJA ACRÉSCIMO NA METRAGEM REGISTRADA"
+  },
+  "TJSC-321716933526310119593550840440": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O dono pediu a correção com urgência, dizendo que o aterro de uma lagoa e uma rua nova mudaram os lotes. O tribunal negou a urgência: isso ainda não estava provado, e a correção não é condição para negociar o imóvel.",
+   "trecho": "RETIFICAÇÃO DE REGISTRO QUE NÃO É CONDIÇÃO PARA QUE O IMÓVEL SEJA OBJETO DE NEGÓCIO JURÍDICO"
+  },
+  "TJSC-321720130109958710118805449543": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A compradora de parte de um imóvel rural não conseguia registrar a escritura, porque o cartório exigia antes a correção da matrícula. O tribunal deu ordem urgente para que a outra parte, responsável por isso, faça a correção.",
+   "trecho": "PARTE INTERESSADA, ORA AGRAVADA, QUE NÃO VEM CUMPRINDO COM A REFERIDA OBRIGAÇÃO"
+  },
+  "TJSC-321732212076618237515622089115": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O pedido aumentaria a área do imóvel em 8.904,96 m², e um vizinho já tinha se oposto no cartório. O tribunal manteve o fim do processo, por entender que a ação de retificação não serve para isso.",
+   "trecho": "IMPUGNAÇÃO DE CONFRONTANTE NA ESFERA ADMINISTRATIVA"
+  },
+  "TJSC-321764255435271904735944432702": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Um morador quis anular a correção feita no cartório, dizendo que ela pegou área que ele ocupa. O tribunal manteve a correção: os vizinhos aprovaram e não havia prova de falha nem de prejuízo. A posse pode ser defendida em outra ação.",
+   "trecho": "PROCEDIMENTO REALIZADO CONFORME NORMAS LEGAIS, COM APROVAÇÃO DOS CONFRONTANTES E RESPONSABILIDADE TÉCNICA"
+  },
+  "TJSC-321741698722248698532512874455": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal aceitou corrigir a matrícula mesmo com aumento importante da área. O terreno já estava murado havia muito tempo, ninguém se opôs e os documentos exigidos pela lei foram entregues.",
+   "trecho": "Trata-se de meramente ajustar uma realidade corporal certa (não se mudam os limites físicos do terreno) à exata proporção geométrica"
+  },
+  "TJSC-321753184816010226007686246712": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O tribunal negou o aumento da área na matrícula, porque o pedaço a mais era, na verdade, parte da rua ao lado, ocupada de forma indevida.",
+   "trecho": "a metragem excedente advém da apropriação indevida de rua contígua"
+  },
+  "TJSC-321790022518601330667490262355": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Depois de uma correção no registro, os vizinhos continuaram a discordar sobre onde passa a divisa. O tribunal disse que esse caso é de ação demarcatória, pois a correção do registro serve quando os limites são conhecidos e aceitos.",
+   "trecho": "RETIFICAÇÃO REGISTRAL DESTINADA A SANAR OMISSÃO, IMPRECISÃO OU DESCONFORMIDADE DO ASSENTO QUANDO CONHECIDOS E INCONTROVERSOS OS LIMITES MATERIAIS"
+  },
+  "TJSC-321797630292295406864007632582": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O dono usou a ação demarcatória para recuperar a área que constava no registro. O tribunal negou: as divisas no local são conhecidas e antigas, e a diferença estava só na conta da área.",
+   "trecho": "Quando os limites físicos são conhecidos e consolidados, a pretensão de recompor metragem registrada não se ajusta à finalidade da demanda"
+  },
+  "TJSC-321792779663511998056647216143": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dona de imóveis rurais não entregou a medição com coordenadas certificada (georreferenciamento) nem o cadastro rural em dia, mesmo depois de vários prazos. O tribunal negou a correção, mas ela pode pedir de novo com os documentos.",
+   "trecho": "a ausência de georreferenciamento certificado e de cadastro rural atualizado conduz à improcedência do pedido, sem prejuízo de sua renovação"
+  },
+  "TJSC-321772193440915303541122576392": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O tribunal negou a correção, embora houvesse medição nova e concordância dos vizinhos. Faltou provar que o registro já nasceu errado, pois a área ficou bem maior e o desenho do terreno mudou.",
+   "trecho": "A retificação judicial exige prova segura de que o registro, ao tempo de sua abertura, continha erro corrigível"
+  },
+  "TJSC-321716304760239307288820233803": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O pedido aumentaria a área da matrícula em 18%. O tribunal manteve o fim do processo, porque não havia prova de erro no registro. A concordância dos vizinhos, sozinha, não garante a correção.",
+   "trecho": "EVENTUAL CONCORDÂNCIA DOS CONFRONTANTES QUE NÃO ENSEJA NECESSARIAMENTE A PROCEDÊNCIA DA DEMANDA"
+  },
+  "TJSC-321757439636646794242007157432": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O tribunal disse que quem tem escritura de compra ainda sem registro pode pedir a correção. Mesmo assim negou o pedido: a diferença de área era muito grande e podia indicar divisão irregular do terreno, o que exige outra ação.",
+   "trecho": "a escritura pública de compra e venda de imóvel por si só basta para a firmar a legitimidade"
+  },
+  "TJSC-321770232045752227442292795604": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O processo tinha sido encerrado porque o dono não foi antes ao cartório. O tribunal mandou o caso seguir: a pessoa pode escolher entre pedir a correção no cartório ou direto na Justiça.",
+   "trecho": "É uma faculdade do interessado a formalização de requerimento de retificação de registro imobiliário pela via administrativa ou diretamente mediante procedimento judicial"
+  },
+  "TJSC-321791577868553166160558186825": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma sentença tinha corrigido a matrícula sem chamar os donos do terreno vizinho atingido. O tribunal manteve a anulação: o aviso do cartório, a concordância de quem só ocupa a área ou saber do processo por fora não substituem a citação.",
+   "trecho": "não sendo a falta suprida pela notificação administrativa nem pela anuência do possuidor da área"
+  },
+  "TJSC-321714480470939560878044274556": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cartório se recusou a corrigir a matrícula, e os donos foram à Justiça. O tribunal aceitou a correção: um profissional mediu o terreno, o aumento não era grande e os vizinhos concordaram.",
+   "trecho": "PROPRIETÁRIOS DOS IMÓVEIS LINDEIROS QUE ASSENTIRAM COM O PEDIDO DE RETIFICAÇÃO"
+  },
+  "TJSC-321749156997194159682410087270": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal aceitou a correção com aumento de área. Havia planta e memorial feitos por profissional, ninguém se opôs e não havia sinal de fraude. A lei não fixa um limite para o aumento.",
+   "trecho": "INEXISTÊNCIA DE PREVISÃO LEGAL LIMITANDO O PERCENTUAL DE AUMENTO"
+  },
+  "TJSC-321756728604794027276615549108": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O processo de correção tinha sido encerrado por causa da oposição de vizinhos. O tribunal mandou reabrir e fazer perícia, porque parte da oposição era genérica e não se sabia se a mudança atingia os terrenos deles.",
+   "trecho": "IMPUGNAÇÃO GENÉRICA DE PARTE DOS CONFRONTANTES"
+  },
+  "TJSC-321740739632046349251784866844": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O pedido de correção de um imóvel rural, com grande aumento de área, tinha sido encerrado. O tribunal mandou o caso seguir: a lei não limita o aumento, ninguém se opôs e é preciso analisar a situação concreta.",
+   "trecho": "INEXISTÊNCIA DE IMPUGNAÇÃO. NECESSIDADE DE ANÁLISE DO CASO CONCRETO. VIA ELEITA ADEQUADA"
+  },
+  "TJSC-321761166422073125691693024412": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Alguém tentou mudar a metragem da matrícula em uma ação demarcatória. O tribunal negou: essa ação só marca ou renova a divisa entre terrenos, e não corrige a área registrada nem discute quem é o dono.",
+   "trecho": "não se prestando à correção de divergências de área registral ou à discussão sobre domínio"
+  },
+  "TJSC-321697571751454026433451159715": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Um morador queria anular uma correção feita no cartório e receber indenização. O tribunal negou a ordem urgente, por falta de provas, e tirou o oficial do cartório do processo, porque a indenização deve ser pedida ao Estado.",
+   "trecho": "o Oficial Registrador é parte ilegítima para responder à demanda na origem"
+  },
+  "TJSC-321784308756695892448349359483": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O condomínio quis tirar da matrícula a parte da garagem que pertence a uma moradora. O tribunal negou: a correção no cartório por erro evidente não pode mudar o direito registrado, ainda mais sem ouvir a dona.",
+   "trecho": "destina-se à correção de erro evidente e estritamente material, sem alteração substancial do conteúdo jurídico do registro"
   }
  },
  "resumo": {
-  "frase": "É possível retificar o registro na Justiça para corrigir erros materiais, omissões de medidas ou dados em desacordo com o título ou com a realidade física dentro dos limites do imóvel, desde que sejam citados ou notificados os confrontantes e não haja impugnação fundamentada. Quando há disputa de divisas, ausência de notificação de vizinhos ou tentativa de incorporar área excedente não titulada, os tribunais barram a retificação e exigem ação própria, como usucapião ou demarcatória.",
+  "frase": "Dá para corrigir a matrícula, no cartório ou na Justiça, quando há erro comprovado e todos os vizinhos de divisa são avisados. Se um deles se opõe com razões sérias, é preciso outra ação. O STJ barra aumento grande de área; parte do TJSC aceita analisar, se ninguém se opõe.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Quando a retificação é admitida",
-    "texto": "A ação serve para corrigir omissões, imprecisões ou dados que não correspondem à escritura ou à realidade física sem invadir terreno alheio [STJ-1469097] [TJSC-321748609467459764524999393941]. O STJ manteve retificação intramuros com citação regular por edital e perícia descartando bens públicos [STJ-1469097]. No TJSC, deferiu-se a correção da matrícula para refletir a divisão prevista em escritura de doação [TJSC-321762557735810567949310064834], a inclusão de azimutes e graus ausentes sem acréscimo de área [TJSC-321748609467459764524999393941] e a adequação de imóvel rural dividido por rodovia federal, mesmo com fração abaixo do mínimo de parcelamento [TJSC-321784381681939756516048177302]. O TJSC também assentou que o pedido é declaratório e imprescritível [TJSC-321760795736837518495003269798], mas não serve para corrigir registro fiel à escritura nem para extinguir condomínio [STJ-938220] [TJSC-321784381681939756516048177302]."
+    "titulo": "O que dá para corrigir",
+    "texto": "A correção serve para erros e omissões do registro, dentro dos limites do imóvel e sem atingir outras pessoas [STJ-930216]. O TJSC já mandou acertar a matrícula para seguir a escritura de doação [TJSC-321762557735810567949310064834] e manteve a abertura de duas matrículas para um imóvel rural cortado por rodovia [TJSC-321784381681939756516048177302]. Ela não serve para dividir um imóvel que tem vários donos [TJSC-321784381681939756516048177302] [TJSC-321733340141559181336376829941]."
    },
    {
-    "titulo": "Acréscimo substancial de área divide câmaras no TJSC",
-    "texto": "O STJ barrou a retificação quando a parte tentou ampliar a área em 68% (de 400 m² para 673,92 m²) ou incorporar área excedente sem título, remetendo o interessado à ação própria [STJ-930309] [STJ-930216]. No TJSC, nos casos lidos, parte das câmaras (Primeira, Quinta e Sétima) segue essa linha rígida e extingue ou nega pedidos com aumento ou redução considerável de área — mesmo havendo anuência dos confrontantes — exigindo usucapião [TJSC-321770996384797015202439038604] [TJSC-321725284036186281989243398771] [TJSC-321687262186264842104199049602] [TJSC-321687262186264842104202426077]. Já a Terceira e a Décima Câmaras cassaram extinções precoces por entenderem que diferença expressiva de metragem, isoladamente, não impede processar e instruir a retificação se os confrontantes não impugnarem [TJSC-321724174463623455932804527905] [TJSC-321678208717934807132944685133] [TJSC-321783100975479837791740884115]."
+    "titulo": "No cartório ou na Justiça",
+    "texto": "A pessoa pode escolher entre o cartório e a Justiça [TJSC-321770232045752227442292795604]. Não há prazo para pedir [TJSC-321760795736837518495003269798]. No cartório, a correção por erro evidente não pode mudar o direito registrado: o TJSC não aceitou tirar assim a parte de uma moradora na garagem [TJSC-321784308756695892448349359483]. Quando o cartório recusou o pedido, o tribunal aceitou a correção com medição de profissional, aumento pequeno e vizinhos de acordo [TJSC-321714480470939560878044274556]."
    },
    {
-    "titulo": "Oposição fundamentada dos confrontantes e risco de sobreposição",
-    "texto": "Havendo impugnação fundamentada de vizinhos ou disputa sobre posse e divisas, tanto o STJ quanto o TJSC bloqueiam o rito de jurisdição voluntária e remetem o conflito às vias ordinárias ou à usucapião [STJ-000879369] [TJSC-321721213144056445042282683652]. No TJSC, isso levou à extinção de pedido de acréscimo de 36% (de 450,00 m² para 612,89 m²) contestado pelos lindeiros [TJSC-321778071402015941326772819204] e de retificação que aumentava terreno de terceiro sem anuência de todos os vizinhos [TJSC-321732904989623059618268538531]. Também se manteve a suspensão da retificação por até um ano para aguardar perícia em ação demarcatória do imóvel confrontante, evitando decisões conflitantes sobre a divisa [TJSC-321794500650687297458571296181]."
+    "titulo": "Aumento grande de área",
+    "texto": "O STJ exige outra ação quando o aumento é grande, como no caso de 68% julgado em 29/09/2025 [STJ-930309]. Área sem título não entra por esse caminho [STJ-930216]. No TJSC há divergência. Parte das decisões exige usucapião [TJSC-321770996384797015202439038604], mesmo com vizinhos de acordo [TJSC-321725284036186281989243398771]. Outras aceitam o pedido quando ninguém se opõe, pois a lei não fixa limite de aumento [TJSC-321749156997194159682410087270] [TJSC-321740739632046349251784866844]."
    },
    {
-    "titulo": "Citação e notificação obrigatória de todos os vizinhos",
-    "texto": "A participação dos confrontantes é requisito essencial, tanto no cartório quanto em juízo [TJSC-321795717631889988682282968324] [TJSC-321760795736837518495003269798]. O TJSC manteve a nulidade de retificação administrativa que inseriu medidas perimetrais sem notificar vizinho que não assinou a planta — mesmo sem alterar a área total e ainda que a falha fosse exclusiva do cartório, não bastando notificação posterior [TJSC-321795717631889988682282968324]. Na via judicial, cassou sentença porque a notificação administrativa não dispensa citar todos os confrontantes no processo [TJSC-321760795736837518495003269798] e anulou extinção anterior à notificação de vizinhos e Fazendas [TJSC-321783100975479837791740884115]. Vizinho que só pede cautela técnica não paga sucumbência, mas quem resiste indevidamente responde por honorários [TJSC-321797601463587953081815864332]."
+    "titulo": "É preciso provar o erro",
+    "texto": "O TJSC já negou a correção porque não se provou que o registro nasceu errado, embora houvesse medição nova e vizinhos de acordo [TJSC-321772193440915303541122576392]. Também negou por isso um aumento de 18% [TJSC-321716304760239307288820233803]. Não se pode incluir pedaço de rua [TJSC-321753184816010226007686246712]. No imóvel rural, faltando a medição com coordenadas certificada (georreferenciamento) e o cadastro em dia, o pedido é negado, mas pode ser refeito [TJSC-321792779663511998056647216143]."
+   },
+   {
+    "titulo": "Todos os vizinhos devem ser avisados",
+    "texto": "Sem avisar todos os vizinhos de divisa, a mudança das medidas é nula [STJ-000877577]. Isso vale até quando a falha foi só do cartório e a área total não mudou [TJSC-321795717631889988682282968324]. Na Justiça, o aviso feito pelo cartório não substitui a citação, que é o chamado oficial ao processo [TJSC-321760795736837518495003269798] [TJSC-321791577868553166160558186825]. A indenização por erro do cartório deve ser pedida ao Estado, e não ao oficial [TJSC-321697571751454026433451159715]."
+   },
+   {
+    "titulo": "Quando o vizinho não concorda",
+    "texto": "Se a oposição tem fundamento e há dúvida sobre a área, a correção não segue por esse caminho, e a disputa vai para uma ação comum [STJ-000879369] [TJSC-321721213144056445042282683652]. Em caso de oposição genérica de parte dos vizinhos, o TJSC mandou fazer perícia [TJSC-321756728604794027276615549108]. Vizinhos que resistiram no início, e depois concordaram, tiveram de pagar honorários de advogado; a empresa que só pediu cautela, não [TJSC-321797601463587953081815864332]."
+   },
+   {
+    "titulo": "Diferença para a ação demarcatória",
+    "texto": "A correção do registro serve quando os limites são conhecidos e aceitos. Se a briga é sobre onde passa a divisa, cabe a ação demarcatória [TJSC-321790022518601330667490262355]. O STJ aceita essa ação quando os marcos no local não batem com o registro [STJ-000826779]. O TJSC já decidiu que ela não serve só para acertar a metragem da matrícula [TJSC-321761166422073125691693024412]. A correção pode ficar suspensa por até um ano à espera da perícia sobre a divisa [TJSC-321794500650687297458571296181]."
    }
   ],
   "favor": [
    "STJ-1469097",
-   "TJSC-321762557735810567949310064834",
-   "TJSC-321784381681939756516048177302",
-   "TJSC-321748609467459764524999393941",
-   "TJSC-321724174463623455932804527905",
-   "TJSC-321678208717934807132944685133"
+   "STJ-1442946",
+   "TJSC-321749156997194159682410087270",
+   "TJSC-321783100975479837791740884115",
+   "TJSC-321714480470939560878044274556",
+   "TJSC-321770232045752227442292795604"
   ],
   "contra": [
-   "STJ-000879369",
-   "STJ-930216",
+   "STJ-000877577",
    "STJ-930309",
-   "TJSC-321778071402015941326772819204",
-   "TJSC-321795717631889988682282968324",
-   "TJSC-321725284036186281989243398771"
+   "STJ-930216",
+   "STJ-000879369",
+   "TJSC-321725284036186281989243398771",
+   "TJSC-321795717631889988682282968324"
   ],
   "tribunais": {
-   "STJ": "Restringe a retificação a erros materiais ou omissões dentro dos limites do bem, mantendo a retificação intramuros quando há citação regular e perícia sem lesão a vizinhos ou áreas públicas [STJ-1469097]. Barra o pedido quando há acréscimo substancial de 68% [STJ-930309], incorporação de área excedente sem título [STJ-930216], impugnação fundamentada com dúvida probatória [STJ-000879369] ou registro fiel à escritura [STJ-938220].",
-   "TJSC": "Deferiu retificações para adequar a matrícula a escritura de doação ou corte por rodovia [TJSC-321762557735810567949310064834] [TJSC-321784381681939756516048177302], mas anula ou extingue quando falta notificação de confrontante ou há impugnação fundamentada [TJSC-321795717631889988682282968324]. Em acréscimo expressivo sem oposição, câmaras divergem entre exigir usucapião [TJSC-321725284036186281989243398771] ou admitir instrução [TJSC-321724174463623455932804527905].",
+   "STJ": "Aceita corrigir erros e omissões dentro dos limites do imóvel, mas não incluir área sem título [STJ-930216] nem fazer aumento grande [STJ-930309]. Exige o aviso a todos os vizinhos de divisa [STJ-000877577]. Se há oposição fundamentada e dúvida sobre a área, manda usar outra ação [STJ-000879369]. Manteve uma correção em que não houve prejuízo aos vizinhos nem área pública atingida [STJ-1469097].",
+   "TJSC": "Também exige que todos os vizinhos sejam chamados [TJSC-321791577868553166160558186825] e barra o pedido quando a oposição deles tem fundamento [TJSC-321778071402015941326772819204]. No aumento grande de área sem oposição, há decisões que exigem usucapião [TJSC-321725284036186281989243398771] [TJSC-321770996384797015202439038604] e outras que aceitam analisar ou corrigir [TJSC-321783100975479837791740884115] [TJSC-321749156997194159682410087270].",
    "relacao": "parte",
-   "comparacao": "Os dois tribunais concordam que a retificação corrige erros materiais e trava diante de impugnação fundamentada dos confrontantes ou de disputa de divisas. A diferença está no acréscimo expressivo de área sem oposição: o STJ remete à ação própria, enquanto no TJSC parte das câmaras aceita processar e instruir o pedido."
+   "comparacao": "Os dois exigem o aviso a todos os vizinhos e mandam para outra ação quando a oposição tem fundamento. A diferença está no aumento grande de área: o STJ manda usar outra ação, e no TJSC há decisões que aceitam o pedido quando ninguém se opõe."
   }
  },
  "retrato": {
-  "ate": "2026-12-15",
+  "ate": "2026-12-18",
   "tribunais": {
    "TJSC": {
-    "total": 115,
+    "total": 159,
     "placar": {
-     "negou": 73,
-     "outro": 11,
-     "aceitou": 16,
-     "em_parte": 10,
+     "negou": 105,
      "nao_identificado": 3,
+     "em_parte": 14,
+     "outro": 14,
+     "aceitou": 21,
      "nao_conheceu": 2
     }
    },
    "STJ": {
-    "total": 4,
+    "total": 5,
     "placar": {
      "aceitou": 2,
-     "nao_conheceu": 1,
-     "negou": 1
+     "negou": 2,
+     "nao_conheceu": 1
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 6,
+    "total": 8,
     "placar": {
-     "negou": 6
+     "negou": 8
     }
    },
    "TJSC": {
-    "total": 12,
+    "total": 20,
     "placar": {
-     "negou": 10,
+     "negou": 18,
      "outro": 1,
      "nao_conheceu": 1
     }
