@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-27",
+ "feito": "2026-12-29",
  "notas": {
   "TJSC-321669664770204830927097181719": {
    "quem": "reu",
@@ -13,12 +13,6 @@
    "nota": "O pescador recorreu e ganhou. O tribunal local havia reconhecido a prescrição de 3 anos usando notícias antigas de mortandade de peixes sem fazer perícia. O STJ afastou essa conclusão e mandou produzir provas para apurar quando ele soube de fato do dano causado pela hidrelétrica.",
    "trecho": "notícias genéricas de mortandade não bastam para delimitar o marco inicial sem prova técnica ou elementos concretos"
   },
-  "TJSC-321721331182188242094748502738": {
-   "quem": "reu",
-   "lado": "contra",
-   "nota": "O devedor recorreu e ganhou. A execução de indenização por dano moral segue o prazo de 3 anos da reparação civil, e não o de 5 anos do Código de Defesa do Consumidor. Como o credor ficou mais de 3 anos sem agir após 1 ano de suspensão, a prescrição intercorrente foi reconhecida.",
-   "trecho": "EXEQUENTE QUE PERMANECE MAIS DE TRÊS ANOS SEM SE MANIFESTAR NOS AUTOS, APÓS CUMPRIDO O PRAZO DE UM ANO DE SUSPENSÃO DO PRAZO PRESCRICIONAL"
-  },
   "STJ-937877": {
    "quem": "reu",
    "lado": "contra",
@@ -30,18 +24,6 @@
    "lado": "contra",
    "nota": "Quem pedia indenização por dano moral recorreu e perdeu. O prazo de 3 anos da reparação civil começou a correr na data da demissão por justa causa, quando houve ciência clara do dano. Como o tempo passou antes da ação, a prescrição foi mantida.",
    "trecho": "CIÊNCIA INEQUÍVOCA DO DANO NA DATA DA DEMISSÃO POR JUSTA CAUSA. PRESCRIÇÃO CONFIGURADA."
-  },
-  "STJ-1478067": {
-   "quem": "reu",
-   "lado": "favor",
-   "nota": "Quem alegava prescrição na execução recorreu e perdeu. Mesmo em relação de consumo, o prazo de 5 anos do Código de Defesa do Consumidor só vale para acidente de consumo, e não para descumprimento de contrato. Como se aplicou o prazo de 10 anos, a prescrição intercorrente ficou afastada.",
-   "trecho": "Nas pretensões fundadas em responsabilidade civil contratual, ainda que no âmbito de relações consumeristas, incide o prazo prescricional decenal estabelecido no artigo 205 do Código Civil"
-  },
-  "TJSC-321796308748563152826311910456": {
-   "quem": "reu",
-   "lado": "favor",
-   "nota": "O devedor recorreu e perdeu. Como a condenação veio de contrato de compra e venda de veículo, o prazo de prescrição na execução segue o da ação: 10 anos, e não 3 anos. Como esse tempo não havia passado, a prescrição intercorrente foi afastada.",
-   "trecho": "a pretensão reconhecida no título judicial decorre de responsabilidade contratual, relacionada a contrato de compra e venda de veículo, razão pela qual incide o prazo decenal do art. 205 do CC"
   },
   "STJ-000858988": {
    "quem": null,
@@ -61,12 +43,6 @@
    "nota": "Quem pediu a rescisão de arrendamento rural com perdas e danos recorreu e ganhou. O tribunal local havia reconhecido prescrição em 3 anos tratando o caso como cobrança de aluguel. O STJ afastou esse prazo, aplicou 10 anos por ser descumprimento de contrato e devolveu o caso para reexame.",
    "trecho": "Em ações fundadas em inadimplemento contratual, inclusive quando se busca a resolução do contrato cumulada com perdas e danos, aplica-se o prazo prescricional decenal previsto no art. 205 do Código Civil"
   },
-  "TJSC-321796308748563152826362195610": {
-   "quem": "autor",
-   "lado": "favor",
-   "nota": "Quem executava a sentença recorreu e ganhou. Como a condenação veio de descumprimento de contrato, a prescrição no meio da execução é de 10 anos, contados após 1 ano de suspensão. Arquivado o processo em 2020, o prazo só venceria em 2031, e a prescrição foi afastada.",
-   "trecho": "Como o decênio somente se consumaria em 3-4-2031, não houve transcurso do prazo prescricional, razão pela qual a sentença deve ser reformada para afastar a prescrição"
-  },
   "STJ-000819056": {
    "quem": null,
    "lado": "neutro",
@@ -84,12 +60,6 @@
    "lado": "favor",
    "nota": "Quem alegava a prescrição em ação por fraude com cheques recorreu e perdeu. O recurso pedia que os 3 anos corressem desde a compensação de cada cheque, mas o STJ disse que isso exigiria reexaminar provas e lembrou que, em casos peculiares, o prazo pode começar na ciência clara do dano.",
    "trecho": "a jurisprudência desta Corte Superior admite a mitigação da teoria objetiva em favor da vertente subjetiva da actio nata em circunstâncias peculiares."
-  },
-  "TJSC-321796320563408107508702609147": {
-   "quem": "reu",
-   "lado": "contra",
-   "nota": "O devedor recorreu e ganhou. Em execução de indenização por dano fora de contrato, o prazo é de 3 anos, contados após 1 ano de suspensão. Como o credor não praticou nenhum ato útil nesse tempo e meros registros do sistema não interrompem o prazo, a prescrição foi reconhecida.",
-   "trecho": "AUSÊNCIA DE ATO ÚTIL DO EXEQUENTE NO PERÍODO SUBSEQUENTE. MEROS REGISTROS SISTÊMICOS QUE NÃO INTERROMPEM NEM REINICIAM O LAPSO PRESCRICIONAL. PRESCRIÇÃO INTERCORRENTE CONFIGURADA."
   },
   "STJ-950059": {
    "quem": "autor",
@@ -163,113 +133,362 @@
    "nota": "O réu recorreu alegando prescrição e perdeu. Como o pedido era de obrigação de fazer para desmembrar imóveis e permitir a escritura, e não de multa ou indenização, o TJSC entendeu que o prazo de 10 anos não atingiu essa pretensão.",
    "trecho": "O prazo decenal não alcança a pretensão de cumprimento da obrigação de desmembrar, que viabiliza a outorga da escritura."
   },
-  "TJSC-321797541630673598349102343733": {
-   "quem": "autor",
-   "lado": "favor",
-   "nota": "Quem executava a sentença apresentou embargos de declaração e ganhou. A câmara corrigiu a omissão e aplicou o prazo de 10 anos, porque a condenação vinha de responsabilidade contratual. Como o tempo de suspensão e de prescrição não tinha vencido, a prescrição intercorrente foi afastada.",
-   "trecho": "A obrigação executada decorre de responsabilidade contratual, razão pela qual incide o prazo prescricional decenal do art. 205 do Código Civil"
-  },
-  "TJSC-321797629401173649051907954811": {
-   "quem": "reu",
-   "lado": "favor",
-   "nota": "O devedor recorreu e perdeu. Mesmo valendo o prazo de 3 anos na execução de reparação civil, a prescrição no curso do processo exige que o credor fique parado. Como o credor fez várias buscas para localizar e leiloar o caminhão penhorado, a prescrição foi afastada.",
-   "trecho": "PRESCRIÇÃO INTERCORRENTE QUE TEM POR PRESSUPOSTO A INÉRCIA DO CREDOR, CIRCUNSTÂNCIA NÃO EVIDENCIADA NO LITÍGIO EM EXAME."
-  },
   "TJSC-321797610380479449032017169387": {
    "quem": "reu",
    "lado": "contra",
    "nota": "Os réus recorreram e o tribunal reconheceu a prescrição de ofício. Para desfazer compromisso de compra e venda de imóvel, o prazo é de 10 anos desde a última parcela. Ação revisional anterior dos compradores e interpelação feita depois do prazo não interromperam nem reabriram a contagem.",
    "trecho": "PRESCRIÇÃO DA PRETENSÃO RESOLUTÓRIA RECONHECIDA DE OFÍCIO. PRAZO DECENAL COMPUTADO A PARTIR DO VENCIMENTO DA ÚLTIMA PRESTAÇÃO CONTRATUAL."
+  },
+  "STJ-1438416": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Em ação para receber valores de volta, o STJ manteve a contagem do prazo a partir de 2017, quando a pessoa soube que o imóvel tinha sido revendido a outro. O STJ não reexaminou as provas. A ementa não diz se a prescrição foi afastada.",
+   "trecho": "o termo inicial da prescrição da pretensão indenizatória ocorreu apenas em 2017 com a ciência da revenda do imóvel a terceiros"
+  },
+  "STJ-1494101": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pedia indenização por ato de cartório recorreu e perdeu. Ele soube da segunda venda do imóvel em 2013 e só entrou com a ação em novembro de 2019. A ação anulatória anterior, contra outras pessoas e julgada improcedente, não interrompeu nem adiou o prazo.",
+   "trecho": "o termo inicial não se desloca para o trânsito em julgado de ação anulatória anterior quando os fatos essenciais já eram conhecidos pelo autor"
+  },
+  "STJ-937363": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem pedia o fim de um contrato de intermediação imobiliária, com perdas e danos, recorreu e ganhou. O tribunal local tinha aplicado 3 anos. Para o STJ, contrato descumprido segue 10 anos, e os 3 anos valem só para dano fora de contrato.",
+   "trecho": "A expressão \"reparação civil\" no art. 206, § 3º, V, do Código Civil refere-se exclusivamente à responsabilidade civil extracontratual."
+  },
+  "STJ-000842096": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Pessoas acusadas de crimes e depois absolvidas pediram dano moral, recorreram e ganharam. O prazo de 3 anos só começou quando a ação penal terminou de vez, em 2009. Como a ação de indenização é de 2011, a prescrição foi afastada.",
+   "trecho": "com fluência da prescrição somente a partir do trânsito em julgado da sentença na ação penal"
+  },
+  "STJ-000914091": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A vítima que pedia reparação recorreu e ganhou. Como o fato era apurado em ação penal, os 3 anos só correram depois do fim dela, contado da publicação do último acórdão, em 22/4/2016. A ação de 22/4/2019 estava no prazo.",
+   "trecho": "o prazo prescricional para a reparação não tem seu curso iniciado enquanto pendente a demanda criminal"
+  },
+  "STJ-1526317": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O poder público, que cobrava ressarcimento de um convênio, recorreu e perdeu. O prazo é de 5 anos também quando é ele quem cobra. O convênio acabou em fevereiro de 2016 e a ação só entrou em dezembro de 2021.",
+   "trecho": "O prazo prescricional quinquenal previsto no Decreto 20.910/1932 aplica-se, por isonomia, às pretensões ressarcitórias ajuizadas pela Fazenda Pública"
+  },
+  "STJ-1509890": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A Segunda Seção acolheu o recurso contra a decisão que havia aplicado 3 anos. Quem pagou o tratamento porque o plano de saúde negou a cobertura tem 10 anos para pedir o reembolso, pois é descumprimento de contrato. Os 3 anos ficam para devolução por cláusula abusiva.",
+   "trecho": "A pretensão de reembolso de despesas médico-hospitalares decorrentes de negativa de cobertura por operadora de plano ou seguro de saúde decorre de responsabilidade contratual e se submete ao prazo prescricional decenal"
+  },
+  "STJ-000818754": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Quem era cobrado recorreu e ganhou. O STJ aplicou o prazo de 5 anos para cobrar dívida de valor certo que consta de documento particular, contado de quando o credor soube da lesão. Com isso, voltou a valer a sentença que reconheceu a prescrição.",
+   "trecho": "Tratando-se de dívida líquida constante de instrumento particular, a pretensão de cobrança prescreve no prazo de 5 (cinco) anos"
+  },
+  "STJ-949824": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A vendedora do imóvel recorreu e ganhou. Desfazer a venda por falta de pagamento, com retomada da posse, segue 10 anos, e não os 5 anos da cobrança. A ação revisional anterior interrompeu o prazo, que recomeçou em março de 2014. A ação de 2019 estava no prazo.",
+   "trecho": "O prazo prescricional foi interrompido pela ação revisional anteriormente ajuizada, voltando a fluir integralmente após o trânsito em julgado da respectiva sentença"
+  },
+  "STJ-955592": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem vendeu o imóvel recorreu e perdeu. O saldo devedor prescreveu em 5 anos. Para a Terceira Turma, o direito de desfazer a venda por falta de pagamento segue o mesmo prazo da cobrança: prescrita uma, cai a outra.",
+   "trecho": "sujeita-se ao mesmo prazo prescricional da pretensão de cobrança do crédito correspondente (art. 206, § 5º, I, do CC)"
+  },
+  "STJ-940354": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A vítima de acidente de moto recorreu e ganhou. O TJSC tinha contado os 3 anos do acidente ou do pagamento do conserto. Para o STJ, em lesão grave o prazo só começa quando a vítima sabe que a sequela é permanente, o que veio com o laudo de dezembro de 2009.",
+   "trecho": "não é razoável exigir que a vítima exerça sua pretensão antes de saber se a invalidez será permanente"
+  },
+  "STJ-000832689": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Em ação por erro médico, o STJ confirmou o prazo de 5 anos do Código de Defesa do Consumidor, contado de quando a vítima soube com clareza da invalidez e da sua extensão. Não reexaminou as provas. A ementa não diz quem recorreu nem se o prazo venceu.",
+   "trecho": "inclusive no que tange ao prazo de prescrição quinquenal previsto no art. 27 do Código de Defesa do Consumidor"
+  },
+  "STJ-941112": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pedia reparação recorreu e o recurso não foi conhecido. Ficou valendo a prescrição de 3 anos. O STJ disse que uma cláusula do contrato não pode mudar o dia em que o prazo de prescrição começa.",
+   "trecho": "A cláusula contratual de condição suspensiva não pode ser utilizada para alterar o termo inicial do prazo prescricional"
+  },
+  "STJ-949815": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem alegava prescrição recorreu e, nesse ponto, perdeu. Os 3 anos para pedir reparação pela compra em leilão anulada contaram do fim definitivo da ação que anulou o leilão, em 2013. Um protesto judicial em 2016 interrompeu o prazo. Só a multa processual foi afastada.",
+   "trecho": "A interrupção da prescrição ocorreu com o ajuizamento de protesto interruptivo em 23/05/2016"
+  },
+  "STJ-000904664": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem respondia pela obra recorreu e perdeu. Compradores de imóvel com defeitos de construção pediam reparo e indenização. O STJ manteve o prazo de 10 anos, por ser descumprimento de contrato, e não reexaminou as provas dos defeitos.",
+   "trecho": "nas demandas envolvendo responsabilidade civil por descumprimento contratual, a prescrição obedece ao prazo decenal"
+  },
+  "STJ-1382647": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O recurso que pedia o prazo de 3 anos foi negado. Para a Terceira Turma, quem sofreu dano individual com a usina hidrelétrica (cheias do Rio Madeira) é equiparado a consumidor e tem 5 anos. A prescrição ficou afastada.",
+   "trecho": "Atingidos por danos individuais relacionados à construção e impactos de usina hidrelétrica são consumidores por equiparação"
+  },
+  "STJ-000879374": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa que emprestou a marca a um parque aquático nunca inaugurado recorreu e perdeu. O pedido de devolução das parcelas segue 10 anos, porque os 5 anos do Código de Defesa do Consumidor valem só para dano causado por defeito do produto ou do serviço.",
+   "trecho": "a prescrição quinquenal prevista no art. 27 do CDC se aplica às demandas nas quais se discute a reparação de danos causados por fato do produto ou do serviço"
+  },
+  "STJ-1449859": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O segurado recorreu e perdeu. O STJ aplicou a regra já fixada: qualquer pedido entre segurado e seguradora por descumprimento do contrato de seguro prescreve em 1 ano, e não em 3 ou 5.",
+   "trecho": "é ânuo o prazo prescricional para o exercício de qualquer pretensão entre segurado e segurador baseada em inadimplemento de deveres derivados do contrato de seguro"
+  },
+  "STJ-940725": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Quem alegava a prescrição recorreu e ganhou em parte: a devolução da comissão de corretagem segue 3 anos (Tema 938), e não 10. O caso voltou ao tribunal local para definir quando o prazo começou, o que depende de quando a pessoa soube da lesão.",
+   "trecho": "é trienal o prazo prescricional aplicável à pretensão de restituição de valores pagos a título de comissão de corretagem"
+  },
+  "STJ-954605": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima de acidente processou direto a seguradora de quem causou o dano, recorreu e perdeu. Nesse caso o prazo é de 3 anos, da ciência do acidente. Ele ficou parado entre o aviso à seguradora e a negativa, mas mesmo assim venceu.",
+   "trecho": "A ação direta do terceiro prejudicado contra a seguradora, em seguro de responsabilidade civil, observa o prazo trienal"
+  },
+  "TJSC-321773947684638715432001851517": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pedia indenização por bens e herdeiros ocultados em inventário recorreu e perdeu. Por ser reparação de dano, o prazo é de 3 anos, contado de quando soube dos fatos, entre 2015 e 2018. Dizer que o ato continuava, sem fato novo, não afastou a prescrição.",
+   "trecho": "A mera alegação de continuidade do ilícito não afasta a prescrição quando ausentes fatos novos ou supervenientes."
+  },
+  "TJSC-321727811251253758574194265968": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pedia reparação de danos recorreu e perdeu. O prazo de 3 anos começou quando soube dos danos, em 13/05/2016, e recomeçou com a notificação enviada em 16/05/2016. A ação de 23/10/2019 chegou tarde.",
+   "trecho": "PRIMEIRA NOTIFICAÇÃO EXTRAJUDICIAL REMETIDA À RÉ EM 16/05/2016. INTERRUPÇÃO E REINÍCIO DA CONTAGEM DO PRAZO DE PRESCRIÇÃO."
+  },
+  "TJSC-321743540347629642503603273947": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu alegando prescrição e perdeu. Nesta decisão de abril de 2025, a câmara aplicou 3 anos a pedido de indenização por contrato descumprido, contados de quando a pessoa soube do descumprimento. O prazo não tinha passado.",
+   "trecho": "PRETENSÃO DE OBTER INDENIZAÇÃO EM RAZÃO DO INADIMPLEMENTO PACTUAL. PRAZO TRIENAL DO ART. 206 DO CÓDIGO CIVIL."
+  },
+  "TJSC-321693519862250595668484436683": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa ré recorreu e perdeu. Em ação para anular contrato bancário e pedir dano moral, a câmara afastou o prazo de 3 anos e aplicou o de 5 anos do Código de Defesa do Consumidor. A prescrição ficou afastada.",
+   "trecho": "DICÇÃO AO ART. 27 DO CÓDIGO DE DEFESA DO CONSUMIDOR. PRAZO QUINQUENAL QUE DEVE SER OBSERVADO."
+  },
+  "TJSC-321794923205077584353436202847": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem processava por contrato de implementos rodoviários descumprido recorreu e ganhou. Perdas e danos, lucros cessantes e enriquecimento sem causa ligados ao mesmo contrato seguem 10 anos, e não 3. A prescrição foi afastada e o processo continua.",
+   "trecho": "O pedido de enriquecimento sem causa, quando vinculado à relação contratual subjacente, não atrai automaticamente o prazo trienal"
+  },
+  "TJSC-321719957001052228260709202728": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem pedia de volta cobranças da máquina de cartão recorreu e afastou a prescrição: a cobrança indevida veio de um contrato, então o prazo é de 10 anos, e não 3. No fim, porém, o pedido foi negado, porque os cálculos não batiam com os contratos.",
+   "trecho": "COBRANÇA INDEVIDA DECORRENTE DE RELAÇÃO CONTRATUAL PRÉ-EXISTENTE. PRETENSÃO FUNDADA EM RESPONSABILIDADE CIVIL CONTRATUAL. PRAZO DECENAL."
+  },
+  "TJSC-321793722978752491925490674574": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O comprador de produto agrícola fora do prometido recorreu e ganhou. Mesmo tendo comprado de uma revendedora, o pedido contra o fabricante nasce da compra e segue 10 anos, e não 3. A sentença foi cassada para o caso ser julgado.",
+   "trecho": "A aquisição por intermédio de revendedora não altera essa natureza."
+  },
+  "TJSC-321782499437931768208619888489": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Advogados que retiveram cerca de 20% do dinheiro dos clientes, sem contrato que autorizasse, alegaram prescrição de 3 anos e perderam nesse ponto. A relação é de contrato, com prazo de 10 anos. A devolução foi mantida e o dano moral, afastado.",
+   "trecho": "A controvérsia sobre retenção de valores no âmbito de mandato possui natureza contratual e sujeita-se ao prazo prescricional decenal."
+  },
+  "TJSC-321797351119924560003475578953": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem queria rever um contrato bancário antigo recorreu e perdeu. O prazo é de 10 anos, contado da assinatura do contrato, e a renegociação posterior não muda essa data. A execução movida pelo banco também não suspendeu nem interrompeu o prazo.",
+   "trecho": "A execução em curso não suspende nem interrompe esse prazo."
+  },
+  "TJSC-321796990496845088113414924508": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Quem devia aluguéis de um caminhão recorreu e ganhou. Parcelas de valor certo em contrato escrito prescrevem em 5 anos, contados do vencimento de cada uma. A multa do contrato prescreveu junto e o processo foi encerrado.",
+   "trecho": "o prazo prescricional é contado separadamente a partir do vencimento de cada prestação"
+  },
+  "TJSC-321781627912884043148871294501": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa segurada recorreu e ganhou. O prazo de 1 ano só começa quando o segurado sabe da recusa definitiva e fica parado enquanto a seguradora analisa o pedido. A sentença que reconheceu a prescrição foi anulada para produzir provas.",
+   "trecho": "O pedido administrativo de pagamento da indenização suspende o curso do prazo prescricional até que o segurado tenha ciência da decisão da seguradora"
+  },
+  "TJSC-321792102016622595525571518068": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem negava ter feito o empréstimo consignado descontado do seu benefício recorreu e perdeu. O prazo é de 5 anos desde o último desconto, em 04/02/2017. Mesmo somando a pausa da pandemia, venceu em junho de 2022, e a ação só entrou em 2025.",
+   "trecho": "o prazo quinquenal iniciado em 04/02/2017 esgotou-se em junho de 2022, ao passo que a ação somente foi ajuizada em 05/11/2025"
+  },
+  "TJSC-321698239163117600893798286407": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A vítima de acidente que pedia complemento do DPVAT recorreu e ganhou. O prazo de 3 anos ficou suspenso durante a pandemia, por lei de 2020, e por isso não tinha vencido. O caso voltou para apurar o grau de invalidez.",
+   "trecho": "SUSPENSÃO DOS PRAZOS PRESCRICIONAIS DURANTE A PANDEMIA DO COVID-19. ACOLHIMENTO. SUSPENSÃO DO PRAZO TRIENAL."
+  },
+  "TJSC-321783422082014190217715621484": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A mulher acusada de furto e depois absolvida recorreu e, nesse ponto, ganhou. O prazo de 3 anos para pedir dano moral só começou com o fim definitivo do processo criminal. O caso voltou para produzir provas.",
+   "trecho": "PRAZO PRESCRICIONAL QUE SE INICIA APENAS COM O TRÂNSITO EM JULGADO DA SENTENÇA PENAL ABSOLUTÓRIA."
+  },
+  "TJSC-321692120392901465431699174075": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pedia dano moral recorreu e perdeu. O protesto, em 12/08/2009, interrompeu o prazo de 3 anos, que recomeçou nesse mesmo dia. A ação só entrou em 11/09/2014, tarde demais.",
+   "trecho": "PROTESTO QUE SE AFIGURA CAUSA DE INTERRUPÇÃO DO PRAZO. INÍCIO DO NOVO CÔMPUTO QUE OCORRE NA DATA DO ATO."
+  },
+  "TJSC-321763071294690714071434863585": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem pedia reparação recorreu e perdeu. Ele dizia que uma ação anterior tinha interrompido os 3 anos, mas ela foi encerrada por abandono dele próprio, sem julgamento do pedido. Nessa situação, a ação anterior não interrompe o prazo.",
+   "trecho": "A EXTINÇÃO DE AÇÃO ANTERIOR SEM RESOLUÇÃO DE MÉRITO, POR DESÍDIA DA PARTE AUTORA, NÃO INTERROMPE O PRAZO PRESCRICIONAL."
+  },
+  "TJSC-321689170541014236903296036646": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O paciente que pedia indenização por erro médico recorreu e perdeu. O prazo não é de 10 anos, e sim de 5, pelo Código de Defesa do Consumidor, contado de quando soube do dano. A ação entrou depois disso.",
+   "trecho": "MANEJO DA AÇÃO QUANDO DECORRIDOS MAIS DE CINCO ANOS DA CIÊNCIA INEQUÍVOCA."
+  },
+  "TJSC-321793880506197752964604498517": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem cobrava aluguéis de imóvel recorreu e perdeu nesse ponto. Aluguel prescreve em 3 anos, contados do vencimento de cada parcela. O abatimento combinado por causa de reforma não adiou o prazo. O recurso foi aceito só para afastar outro abatimento.",
+   "trecho": "estabelece o prazo trienal para a pretensão de cobrança de aluguéis. Em obrigação de trato sucessivo, cada parcela possui vencimento e termo inicial próprios."
+  },
+  "TJSC-321786040163344078669936614515": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa recorreu e ganhou. Nome negativado sem contrato anterior gera dano fora de contrato, com prazo de 3 anos, e não os 5 do Código de Defesa do Consumidor. A negativação é de 2014 e a ação, de 2018. A dívida continuou declarada inexigível.",
+   "trecho": "decorrente de negativação indevida sem relação contratual prévia submete-se ao prazo prescricional trienal"
+  },
+  "TJSC-321763576038083340414360104998": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Compradores de imóvel com defeitos de construção recorreram e perderam. A câmara aplicou 5 anos, do Código de Defesa do Consumidor, contados de quando souberam dos defeitos, em setembro de 2012. A ação só entrou em fevereiro de 2018.",
+   "trecho": "houve o decurso de mais de cinco anos entre a ciência do dano (setembro de 2012) e o ajuizamento da ação (fevereiro de 2018)"
+  },
+  "TJSC-321702589354465361519472668568": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco alegou prescrição em ação sobre cartão de crédito consignado e não foi atendido: a câmara aplicou 10 anos, contados da contratação, e não 3 nem 5. O cliente, que recorreu, perdeu no restante, porque o contrato assinado era claro.",
+   "trecho": "APLICÁVEL PRAZO DECENAL CONFORME ART. 205 DO CC. CONTAGEM A PARTIR DA DATA DE CONTRATAÇÃO ATÉ O AJUIZAMENTO DA DEMANDA."
+  },
+  "TJSC-321782308066263135229148321992": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Compradores de imóvel com defeitos de construção recorreram e perderam. O prazo é de 10 anos desde a entrega, em 2007. O inquérito civil do Ministério Público não interrompe o prazo de quem processa por conta própria.",
+   "trecho": "O inquérito civil não interrompe a prescrição da pretensão indenizatória individual por vícios construtivos"
   }
  },
  "resumo": {
-  "frase": "Em regra, o prazo é de 10 anos para cobranças e indenizações por descumprimento de contrato e de 3 anos para danos fora de contrato ou enriquecimento sem causa, salvo prazos especiais como 1 ano para seguro. A contagem começa na violação do direito ou, em situações específicas, quando a vítima toma ciência clara do dano.",
+  "frase": "Depende do caso. Em geral, são 10 anos para contrato descumprido, 5 para dívida de valor certo escrita em documento, 3 para dano fora de contrato e 1 para cobrar da sua seguradora. O prazo conta da violação do direito ou, em certos casos, de quando a pessoa soube do dano.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Descumprimento de contrato: 10 anos",
-    "texto": "Quando a cobrança ou indenização nasce de um contrato e não há prazo específico na lei, vale a regra geral de 10 anos (art. 205 do Código Civil), inclusive para desfazer o negócio com perdas e danos [STJ-000836326] [STJ-937461] [TJSC-321791929264341123387411539323]. Nos casos lidos, esse prazo valeu até em relação de consumo — já que os 5 anos do CDC se limitam a acidente de consumo —, em contrato verbal e em procuração [STJ-1478067] [TJSC-321797630292295406863990662760] [TJSC-321761169468751362812012968800]. Mas a ação ainda prescreve se passarem 10 anos desde a última parcela ou do fim do contrato [TJSC-321797610380479449032017169387] [TJSC-321795707952661720791814073585]; já no TJSC, uma obrigação de fazer para desmembrar imóveis e permitir escritura não foi atingida por esse prazo [TJSC-321797630292295406863988332529]."
+    "titulo": "Contrato descumprido: 10 anos",
+    "texto": "Quem pede indenização, ou o fim de um contrato que não foi cumprido, tem em regra 10 anos. Vale também para consumidor e para acordo de boca [STJ-000836326] [STJ-000879374] [TJSC-321797630292295406863990662760]. É o prazo para pedir ao plano de saúde o reembolso de tratamento negado [STJ-1509890] e para reaver dinheiro retido pelo advogado [TJSC-321782499437931768208619888489]. Para desfazer venda em parcelas, o TJSC conta da última delas [TJSC-321797610380479449032017169387]. Uma câmara de lá, porém, ainda usou 3 anos para contrato descumprido em abril de 2025 [TJSC-321743540347629642503603273947]."
    },
    {
-    "titulo": "Danos fora de contrato e prazos especiais",
-    "texto": "Para reparação civil fora de contrato e ressarcimento de enriquecimento sem causa, o prazo é de 3 anos (art. 206, § 3º, IV e V) [STJ-950059] [TJSC-321771523225388112777683693220]. Isso inclui benfeitorias sem cláusula contratual de indenização, como em comodato ou após encerrado o arrendamento [STJ-949503] [TJSC-321795707952661720791814073585]. Há regras próprias para certos casos: no TJSC, seguro residencial prescreveu em 1 ano [TJSC-321761949615727532474128028637] e o DPVAT seguiu 3 anos [TJSC-321756691280901978402657381426]; já em dano ambiental, uma decisão de 2022 do TJSC aplicou a imprescritibilidade (Tema 999 do STF) [TJSC-321756691280901978402678275234], enquanto o STJ aplicou 3 anos em ações individuais por danos ligados a hidrelétricas [STJ-937877] [STJ-1460314]."
+    "titulo": "Dívida em documento e dano ao consumidor: 5 anos",
+    "texto": "Dívida de valor certo escrita em documento prescreve em 5 anos [STJ-000818754]; se há parcelas, contados do vencimento de cada uma [TJSC-321796990496845088113414924508]. A taxa de condomínio segue essa regra (Tema 949 do STJ). Aluguel de imóvel é exceção: 3 anos [TJSC-321793880506197752964604498517]. Também são 5 anos para dano causado por defeito de produto ou serviço, como o erro médico [STJ-000832689] [TJSC-321689170541014236903296036646]. No TJSC, quem nega ter feito um empréstimo consignado teve 5 anos desde o último desconto [TJSC-321792102016622595525571518068]."
    },
    {
-    "titulo": "Quando o prazo começa a contar",
-    "texto": "Como regra objetiva, o prazo começa na data da violação do direito, como o mandado de reintegração de posse ou o vencimento da última parcela do contrato [STJ-000819056] [TJSC-321669664770204830927097181719] [TJSC-321797610380479449032017169387]. Porém, em circunstâncias peculiares — como fraudes, danos ambientais com efeito gradual ou obstáculos criados pelo devedor —, admite-se contar da ciência clara do dano e de seus efeitos, com prova concreta [STJ-1522727] [STJ-1460314] [STJ-1436346]. Mesmo assim, o STJ rejeitou prorrogar o prazo para sempre só porque terceiros seguem vendendo produto com imagem sem autorização [STJ-000858988], e no seguro a contagem variou entre a primeira recusa, o acidente ou o pagamento parcial [TJSC-321761949615727532474128028637] [TJSC-321756691280901978402657381426]."
+    "titulo": "Dano fora de contrato: 3 anos",
+    "texto": "São 3 anos para pedir reparação de dano sem contrato entre as partes, como acidente de trânsito e nome negativado sem contrato anterior [STJ-940354] [TJSC-321786040163344078669936614515]. O mesmo prazo vale para o enriquecimento sem causa, como obras feitas em imóvel emprestado [STJ-949503], e para reaver comissão de corretagem (Tema 938 do STJ) [STJ-940725]. Já a reparação de dano ambiental não prescreve, segundo o Tema 999 do STF, aplicado pelo TJSC [TJSC-321756691280901978402678275234]."
    },
    {
-    "titulo": "Prescrição no meio da execução",
-    "texto": "A prescrição intercorrente (quando a execução fica parada) segue o mesmo prazo da ação original (Súmula 150 do STF): 10 anos para condenação contratual e 3 anos para reparação civil fora de contrato [STJ-1478067] [TJSC-321796308748563152826362195610] [TJSC-321721331182188242094748502738]. A contagem começa após 1 ano de suspensão do processo [TJSC-321796308748563152826362195610] [TJSC-321796320563408107508702609147]. Nos casos lidos do TJSC, a execução foi mantida quando o credor fez buscas pelo bem penhorado [TJSC-321797629401173649051907954811], mas foi extinta quando ele não praticou ato útil por mais de 3 anos, pois meros registros do sistema não interrompem o prazo [TJSC-321796320563408107508702609147]."
+    "titulo": "Seguro: 1 ano para o segurado",
+    "texto": "O segurado tem 1 ano para cobrar da seguradora [STJ-1449859] [TJSC-321761949615727532474128028637]. O prazo fica parado enquanto ela analisa o pedido e volta a correr quando a pessoa sabe da recusa [TJSC-321781627912884043148871294501]. Pedir para a seguradora reconsiderar não para o prazo [TJSC-321761949615727532474128028637]. São 3 anos para o DPVAT [TJSC-321698239163117600893798286407] e para a vítima que processa direto a seguradora de quem causou o acidente [STJ-954605]."
    },
    {
-    "titulo": "O que interrompe ou impede a contagem",
-    "texto": "Nos casos lidos do TJSC, a prescrição foi interrompida pela citação válida em ação anterior de produção antecipada de provas, só voltando a correr após o fim daquela medida [TJSC-321748511079220384078495752530], e não correu enquanto os credores eram menores de 16 anos [TJSC-321761169468751362812012968800]. Por outro lado, pedido de reconsideração à seguradora não suspendeu nem interrompeu o prazo de 1 ano [TJSC-321761949615727532474128028637]. Também não interromperam a prescrição uma ação revisional anterior com finalidade diferente nem uma interpelação feita depois de o prazo já ter vencido [TJSC-321797610380479449032017169387]."
+    "titulo": "De quando o prazo conta",
+    "texto": "A regra é o dia em que o direito foi violado [STJ-000819056]. Em situações especiais, conta de quando a pessoa soube do dano: em lesão grave, de quando se confirma que a sequela é permanente [STJ-940354]. Se o fato também é apurado como crime, o prazo só corre depois do fim da ação penal [STJ-000914091] [TJSC-321783422082014190217715621484]. Mas quem já conhecia os fatos não ganha prazo novo por esperar outro processo [STJ-1494101]."
+   },
+   {
+    "titulo": "O que para ou reinicia o prazo",
+    "texto": "Interromperam a contagem: a citação do réu em ação anterior de produção de provas [TJSC-321748511079220384078495752530] e o protesto [STJ-949815] [TJSC-321692120392901465431699174075]. O prazo não correu contra menores de 16 anos [TJSC-321761169468751362812012968800] e parou na pandemia, de 12/06/2020 a 30/10/2020 [TJSC-321792102016622595525571518068]. Não interromperam: ação anterior abandonada pelo autor [TJSC-321763071294690714071434863585] e inquérito civil [TJSC-321782308066263135229148321992]. Uma cláusula do contrato também não muda o início do prazo [STJ-941112]."
+   },
+   {
+    "titulo": "Onde as decisões divergem",
+    "texto": "Para desfazer a venda de imóvel por falta de pagamento, uma turma do STJ aplicou 10 anos [STJ-949824]; outra disse que, se a cobrança já prescreveu em 5 anos, a venda não pode mais ser desfeita [STJ-955592]. Em dano de usina hidrelétrica, há decisão do STJ com 3 anos [STJ-937877] e com 5 [STJ-1382647]. Em defeito de obra, o STJ usa 10 anos [STJ-000904664]; no TJSC há decisões com 10 [TJSC-321782308066263135229148321992] e com 5 [TJSC-321763576038083340414360104998]. Em cartão de crédito consignado, uma câmara do TJSC usou 10 anos [TJSC-321702589354465361519472668568]."
    }
   ],
   "favor": [
-   "STJ-000836326",
-   "STJ-1478067",
-   "STJ-1460314",
+   "STJ-1509890",
+   "STJ-949824",
+   "STJ-940354",
+   "STJ-000842096",
    "TJSC-321797630292295406863990662760",
-   "TJSC-321748511079220384078495752530",
-   "TJSC-321797629401173649051907954811"
+   "TJSC-321781627912884043148871294501"
   ],
   "contra": [
+   "STJ-000818754",
+   "STJ-1449859",
    "STJ-949503",
-   "STJ-937877",
-   "TJSC-321771523225388112777683693220",
-   "TJSC-321761949615727532474128028637",
-   "TJSC-321796320563408107508702609147",
-   "TJSC-321797610380479449032017169387"
+   "TJSC-321796990496845088113414924508",
+   "TJSC-321786040163344078669936614515",
+   "TJSC-321792102016622595525571518068"
   ],
   "tribunais": {
-   "STJ": "Aplica 10 anos ao descumprimento de contrato — inclusive em relação de consumo e rescisão com perdas e danos [STJ-000836326] [STJ-1478067] [STJ-937461] — e 3 anos para danos fora de contrato e enriquecimento sem causa, como benfeitorias em comodato e ações individuais por danos de hidrelétrica [STJ-949503] [STJ-937877]. Parte da data da lesão como regra, mas admite contar da ciência clara do dano em casos peculiares, exigindo prova concreta [STJ-1460314].",
-   "TJSC": "Segue o mesmo critério: 10 anos para contratos, mesmo verbais ou na fase de execução [TJSC-321797630292295406863990662760] [TJSC-321796308748563152826362195610], e 3 anos para danos fora de contrato e enriquecimento sem causa [TJSC-321771523225388112777683693220]. Aplica prazos específicos, como 1 ano no seguro residencial [TJSC-321761949615727532474128028637], e na prescrição intercorrente exige inércia do credor após a suspensão [TJSC-321797629401173649051907954811].",
-   "relacao": "igual",
-   "comparacao": "Os dois tribunais aplicam as mesmas regras gerais: 10 anos para obrigações contratuais, 3 anos para danos fora de contrato e enriquecimento sem causa, e contagem a partir da violação ou da ciência clara do dano. As diferenças nos casos lidos refletem situações específicas de cada processo, como seguros, execuções e dano ambiental."
+   "STJ": "Aplica 10 anos a contrato descumprido, também em relação de consumo [STJ-000836326] [STJ-000879374], 5 a dívida de valor certo em documento [STJ-000818754], 3 a dano fora de contrato [STJ-950059] e 1 a pedido do segurado contra a seguradora [STJ-1449859]. Entendeu que ação revisional anterior interrompe o prazo para desfazer a venda [STJ-949824]. Em regra conta da violação do direito [STJ-000819056], mas em lesão grave esperou a confirmação da sequela [STJ-940354].",
+   "TJSC": "Usa os mesmos prazos: 10 anos para contrato, mesmo verbal [TJSC-321797630292295406863990662760], 5 para dívida em documento [TJSC-321796990496845088113414924508], 3 para nome negativado sem contrato [TJSC-321786040163344078669936614515] e 1 para o segurado [TJSC-321761949615727532474128028637]. Em defeito de obra, uma câmara aplicou 5 anos, contados de quando o comprador soube [TJSC-321763576038083340414360104998]. Outra negou que a ação revisional dos compradores interrompesse o prazo para desfazer a venda [TJSC-321797610380479449032017169387].",
+   "relacao": "parte",
+   "comparacao": "A regra geral é a mesma. A diferença aparece em pontos concretos: em defeito de obra, o STJ aplica 10 anos e há decisão do TJSC com 5; e, na venda de imóvel, o STJ entendeu que a ação revisional anterior interrompeu o prazo, enquanto uma câmara do TJSC decidiu o contrário em dezembro de 2026."
   }
  },
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
    "TJSC": {
-    "total": 869,
+    "total": 838,
     "placar": {
-     "negou": 416,
-     "aceitou": 139,
+     "negou": 402,
+     "aceitou": 125,
      "nao_identificado": 32,
-     "em_parte": 191,
-     "outro": 90,
+     "em_parte": 189,
+     "outro": 89,
      "nao_conheceu": 1
     }
    },
    "STJ": {
-    "total": 167,
+    "total": 163,
     "placar": {
      "aceitou": 39,
-     "negou": 88,
-     "em_parte": 16,
-     "nao_conheceu": 24
+     "negou": 85,
+     "em_parte": 15,
+     "nao_conheceu": 23,
+     "nao_identificado": 1
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 138,
+    "total": 142,
     "placar": {
-     "em_parte": 7,
-     "negou": 123,
+     "em_parte": 8,
+     "negou": 126,
      "aceitou": 5,
      "outro": 2,
      "nao_conheceu": 1
     }
    },
    "TJSC": {
-    "total": 66,
+    "total": 65,
     "placar": {
      "negou": 47,
-     "aceitou": 5,
+     "aceitou": 4,
      "em_parte": 3,
      "outro": 10,
      "nao_identificado": 1
@@ -277,10 +496,19 @@
    }
   },
   "precedentes": {
+   "Tema 999 do STF (repercussão geral)": "com tese",
+   "Súmula 229": "vigente",
    "Súmula 278": "vigente",
    "Súmula 547": "vigente",
    "Tema 574": "com tese (2013-04-24)",
-   "Tema 610": "com tese (2016-08-10)"
+   "Tema 610": "com tese (2016-08-10)",
+   "Tema 869": "com tese (2008-11-26)",
+   "Tema 883": "com tese (2015-04-08)",
+   "Tema 932": "com tese (2017-05-10)",
+   "Tema 938": "com tese (2016-08-24)",
+   "Tema 949": "com tese (2016-11-23)",
+   "Tema 1099": "com tese (2025-08-13)",
+   "Tema 1280": "com tese (2026-08-19)"
   }
  }
 }

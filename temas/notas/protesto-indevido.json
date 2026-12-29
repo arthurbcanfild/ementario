@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-27",
+ "feito": "2026-12-29",
  "notas": {
   "TJSC-321776956881384050759954182293": {
    "quem": "reu",
@@ -180,94 +180,314 @@
    "lado": "neutro",
    "nota": "O Órgão Especial julgou apenas um conflito de competência entre câmaras do tribunal, sem analisar o mérito do protesto. Definiu que ações em que a parte nega a própria dívida e a relação contratual ligada a duplicatas protestadas devem ser julgadas por Câmara de Direito Civil, e não Comercial.",
    "trecho": "A negativa da existência da relação contratual ou do débito representado por duplicatas protestadas atrai a competência das Câmaras de Direito Civil."
+  },
+  "STJ-1506709": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Título já pago foi protestado por banco que só cobrava em nome do credor. A condenação ficou com o credor que mandou cobrar, porque não se provou que o banco sabia do pagamento. O STJ manteve o dano moral presumido à empresa e não reexaminou as provas.",
+   "trecho": "relativa a protesto indevido de título já pago, em operação de endosso-mandato, com responsabilidade do endossante-mandante"
+  },
+  "STJ-927579": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O título foi protestado no próprio dia do vencimento, mas o pagamento foi feito em dia. O STJ manteve a condenação por dano moral e o cancelamento do protesto, sem reexaminar as provas. Só limitou os honorários do advogado a 20% da condenação.",
+   "trecho": "o protesto foi indevido, porquanto realizado na data de vencimento do título, tendo o pagamento sido efetuado tempestivamente"
+  },
+  "STJ-954744": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Um cheque com assinatura falsa, já sustado pelo banco, foi levado a protesto. O STJ manteve a condenação de quem protestou: o dano moral é presumido e não precisa de prova.",
+   "trecho": "manteve a condenação por protesto indevido de cheque cuja assinatura foi considerada falsa, já sustado/revogado pelo banco"
+  },
+  "STJ-929486": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco que ficou dono do título disse que só protestou para poder cobrar depois de quem lhe repassou o papel. Não adiantou: pela Súmula 475, quem recebe o título para si responde pelo protesto indevido. O recurso não foi conhecido.",
+   "trecho": "o endossatário que recebe título de crédito por endosso translativo responde pelos danos decorrentes de protesto indevido, conforme a Súmula 475 do STJ"
+  },
+  "STJ-000907095": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma empresa teve duplicatas protestadas sem dever e o tribunal estadual não tinha seguido a regra do STJ. O STJ deu razão à empresa: o dano moral pelo protesto indevido é presumido, mesmo para pessoa jurídica.",
+   "trecho": "o dano moral se configura in re ipsa, isto é, prescinde de prova, ainda que a prejudicada seja pessoa jurídica"
+  },
+  "STJ-930446": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O STJ tirou o banco da condenação de R$ 5.000,00 pelo protesto de uma fatura de R$ 417,06. Ele só cobrava em nome do credor e não sabia do problema. Exigir que revisasse cada negócio inviabilizaria a atividade. O credor que mandou cobrar continua responsável.",
+   "trecho": "não há registro nos autos de que a instituição bancária tenha tido ciência prévia de que o protesto não deveria ser realizado"
+  },
+  "STJ-1527285": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Duplicatas sem venda comprovada e sem aceite foram protestadas por quem as recebeu por repasse. O STJ manteve o cancelamento e o dano moral presumido, com base na Súmula 475, e não reexaminou as provas nem o valor.",
+   "trecho": "Mantida a premissa do protesto indevido, aplica-se a tese de dano moral in re ipsa, sendo o endossatário responsável, conforme a Súmula n. 475 do STJ"
+  },
+  "STJ-000865395": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dívida era devida, foi protestada e só depois paga. O STJ negou a indenização pela demora em limpar o nome: quem paga é que deve pedir a baixa no cartório, mesmo em relação de consumo. Não se provou que ela pediu a carta de anuência ou que o banco a negou.",
+   "trecho": "cabe ao devedor que paga posteriormente a dívida o ônus de providenciar a baixa do protesto em cartório"
+  },
+  "STJ-000864008": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O protesto era devido e a dívida foi paga depois. Sem prova de que o devedor pediu ao banco a carta de anuência, não houve indenização. O STJ repetiu que a baixa cabe ao devedor e não reexaminou as provas.",
+   "trecho": "é do devedor a responsabilidade pela baixa de protesto de dívida"
+  },
+  "STJ-960230": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Duplicatas sem causa foram protestadas. A empresa que as emitiu foi condenada, mas a empresa de factoring que as comprou ficou de fora, porque a Justiça estadual reconheceu sua boa-fé. O STJ manteve e não reexaminou as provas.",
+   "trecho": "a boa-fé da endossatária foi reconhecida a partir de elementos probatórios, o que impede a revisão em recurso especial"
+  },
+  "STJ-000850700": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Duplicata emitida em fraude foi protestada por quem só cobrava em nome de outro. A Justiça estadual viu culpa, porque não se conferiu se o título era regular. O STJ manteve a indenização de R$ 20.000,00, que não achou exagerada.",
+   "trecho": "por não ter-se certificado quanto à higidez da cártula"
+  },
+  "STJ-940932": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O credor protestou uma dívida já prescrita e foi condenado a pagar dano moral, com cancelamento dos protestos. O STJ manteve essa decisão, porque mudar a conclusão exigiria reexaminar as provas.",
+   "trecho": "reconheceu dano moral por protesto de dívida prescrita, ajustando o quantum sem majoração de honorários"
+  },
+  "STJ-949317": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem recebeu duplicatas sem lastro por repasse alegou boa-fé para não pagar. O STJ manteve a condenação solidária: a Súmula 475 não livra quem agiu com culpa. O dano moral foi presumido.",
+   "trecho": "A Súmula n. 475 do STJ não afasta a responsabilidade quando há culpa da endossatária."
+  },
+  "TJSC-321780939541002617955994152966": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O protesto era correto, mas a dívida foi paga em acordo e o banco não entregou a carta de anuência, mesmo depois de notificado. O tribunal viu falha do banco, reconheceu o dano moral sem prova de prejuízo e aumentou a indenização.",
+   "trecho": "A omissão injustificada da instituição financeira viola os deveres de boa-fé objetiva e cooperação"
+  },
+  "TJSC-321792681450640075676332901686": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Dívida paga em acordo depois do protesto. O tribunal negou a indenização: pelo Tema 725 do STJ, quem devia é que pede o cancelamento. Não havia protocolo nem pedido da carta de anuência, e o acordo dizia que essa tarefa era do devedor.",
+   "trecho": "legitimamente protestado o título, incumbe ao devedor, após a quitação da dívida, providenciar o cancelamento do protesto"
+  },
+  "TJSC-321719345009809687116527074079": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O tribunal reformou a sentença e tirou a indenização. O protesto era devido e o devedor, depois de pagar, não provou que pediu ao credor a declaração para cancelar o protesto.",
+   "trecho": "Não havendo provas de que o devedor tenha solicitado ao credor a declaração de anuência para o cancelamento do protesto"
+  },
+  "TJSC-321789404792805466444082726544": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A dívida foi paga e as empresas não provaram que entregaram a carta de anuência. O tribunal mandou cancelar o protesto, mas tirou o dano moral, porque a pessoa já tinha outras anotações no nome (Súmula 385).",
+   "trecho": "a existência de inscrições desabonadoras preexistentes em nome da parte autora afasta a presunção do dano moral"
+  },
+  "TJSC-321786624032668405464843601384": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O credor demorou e perdeu o direito de cobrar no processo, mas o protesto tinha sido regular. Por isso, o tribunal decidiu que o próprio devedor deve pedir o cancelamento e pagar as taxas do cartório, conforme o Tema 725 do STJ.",
+   "trecho": "RESPONSABILIDADE PELO CANCELAMENTO DESTE E PELO PAGAMENTO DOS CUSTOS CORRESPONDENTES QUE COMPETE AO EXECUTADO"
+  },
+  "TJSC-321787254804205191447933697388": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O protesto era de 2006 e o credor não cobrou nos cinco anos seguintes. Com a dívida prescrita, o tribunal mandou cancelar o protesto de vez, porque ele perdeu a finalidade.",
+   "trecho": "Esgotado o prazo prescricional sem providência do credor para satisfação do crédito, a manutenção do protesto perde sua finalidade jurídica"
+  },
+  "TJSC-321791556830483561769860751023": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Duplicatas sem venda comprovada. Foi condenado, junto com a emitente, o banco que ficou com os títulos como garantia e protestou em nome próprio. O outro banco, que só fazia a cobrança e não sabia do problema, não respondeu (Súmulas 475 e 476).",
+   "trecho": "QUEM ADQUIRE A TITULARIDADE DE TÍTULO CAUSAL ASSUME O RISCO DE SUA DESCONFORMIDADE COM O NEGÓCIO SUBJACENTE"
+  },
+  "TJSC-321781813436206895676742471081": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A dívida foi paga em acordo e o protesto continuou. O banco não provou que entregou a carta de anuência. O dano moral foi presumido e a indenização subiu de R$ 3.000,00 para R$ 10.000,00, o valor pedido.",
+   "trecho": "A manutenção do protesto após a quitação da dívida configura falha na prestação do serviço e enseja dano moral presumido (in re ipsa)"
+  },
+  "TJSC-321779475947167279501581249103": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O tribunal manteve a condenação do credor que levou 79 dias para entregar um documento válido para cancelar o protesto. Cancelar é tarefa do devedor, mas o credor tem o dever de colaborar e não prolongar o problema depois do pagamento.",
+   "trecho": "COMPETE AO CREDOR FORNECER PRONTAMENTE DOCUMENTO FORMALMENTE IDÔNEO AO CANCELAMENTO"
+  },
+  "TJSC-321789474417909762480003832655": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Os títulos foram pagos no prazo dado pelo cartório e mesmo assim protestados. A falha foi do cartório, então a empresa credora não paga dano moral. Pelo Tema 777 do STF, quem responde por erro de tabelião é o Estado.",
+   "trecho": "A falha que ensejou o protesto indevido deve ser atribuída ao serviço notarial"
+  },
+  "TJSC-321750967104733724702672517084": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma duplicata prescrita foi protestada. O tribunal negou a indenização: a dívida ainda existia e podia ser cobrada por outros meios, e não houve prova de pagamento nem de prejuízo concreto.",
+   "trecho": "O protesto de título prescrito não configura, por si só, ato ilícito, desde que subsista a dívida."
+  },
+  "TJSC-321771530104275440358425614002": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Quem emitiu cheques prescritos pediu indenização pelo protesto. O tribunal viu irregularidade formal, mas negou o dano moral, porque a dívida continuava válida e podia ser cobrada na Justiça.",
+   "trecho": "IRREGULARIDADE FORMAL QUE NÃO ENSEJA INDENIZAÇÃO QUANDO A DÍVIDA SUBJACENTE PERMANECE HÍGIDA E PASSÍVEL DE COBRANÇA"
+  },
+  "TJSC-321756734810454493017289884232": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Dois cheques foram protestados depois do prazo de seis meses para executá-los. O tribunal manteve a suspensão dos protestos e dispensou a garantia, porque o protesto já era visto como ilícito.",
+   "trecho": "TEM-SE POR DESNECESSÁRIA A EXIGÊNCIA DE CAUÇÃO PARA A SUSTAÇÃO DO ATO"
+  },
+  "TJSC-321748022819173712443549106263": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O título foi enviado ao cartório antes do pagamento, mas o protesto só saiu depois de quitada a dívida. O tribunal manteve a condenação: o credor que recebe deve agir para evitar o protesto. O dano moral é presumido.",
+   "trecho": "O protesto de título já quitado é ilícito, ainda que a remessa ao cartório tenha ocorrido antes do pagamento."
+  },
+  "TJSC-321726169080417135061961972849": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O banco dizia só cobrar em nome do credor, mas mandou a protesto título sem lastro e foi negligente. O tribunal manteve o dano moral presumido e aumentou a indenização para R$ 15.000,00.",
+   "trecho": "INSTITUIÇÃO FINANCEIRA QUE FOI NEGLIGENTE AO ENCAMINHAR O TÍTULO SEM LASTRO À PROTESTO"
+  },
+  "TJSC-321675956920336161768797328301": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O protesto indevido durou cerca de seis anos. O tribunal subiu a indenização de R$ 2.000,00 para R$ 10.000,00 e disse que registros negativos feitos depois não diminuem o dano.",
+   "trecho": "REGISTROS NEGATIVOS POSTERIORES NO NOME DA AUTORA QUE NÃO MINIMIZAM O ABALO MORAL SOFRIDO"
+  },
+  "TJSC-321676047388706349857509445177": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor se recusou sem motivo a enviar a carta de anuência e o protesto ficou 1 ano e 4 meses depois de paga a dívida. O tribunal manteve o dever de indenizar, mas reduziu o valor de R$ 10.000,00 para R$ 3.000,00.",
+   "trecho": "RECUSA INJUSTIFICADA DE ENVIO DE CARTA DE ANUÊNCIA"
+  },
+  "TJSC-321706120041726011849663472599": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O título foi enviado ao cartório, mas a pessoa não provou que o protesto chegou a ser feito. O tribunal negou o dano moral, porque o simples envio não basta, e mandou devolver a garantia dada no processo.",
+   "trecho": "MERO APONTAMENTO DO TÍTULO QUE NÃO ENSEJA ABALO ANÍMICO INDENIZÁVEL"
+  },
+  "TJSC-321786643317168846214477080583": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa pagou R$ 120,00 adiantado, por Pix, e mesmo assim foi protestada. O tribunal mudou a sentença e fixou R$ 10.000,00 de dano moral, presumido. Cabia à credora provar que a dívida ainda existia.",
+   "trecho": "a parte autora comprovou o pagamento antecipado do valor devido"
+  },
+  "TJSC-321754504176645592283796721974": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Sete títulos foram protestados por uma dívida feita com a assinatura falsificada da vítima. O tribunal manteve a indenização de R$ 10.000,00 e disse que ela já era menor do que costuma fixar.",
+   "trecho": "DÍVIDA CONTRAÍDA MEDIANTE FALSIFICAÇÃO DA ASSINATURA DO AUTOR"
+  },
+  "TJSC-321794240767668576842849224824": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Duplicatas sem venda comprovada foram cedidas e protestadas. A empresa que as emitiu responde, mesmo que outra tenha protestado. O tribunal deu dano moral e não aplicou a Súmula 385, porque a anotação anterior também era discutida na Justiça.",
+   "trecho": "A anotação efetivamente anterior também não impede o reconhecimento do dano quando sua regularidade é questionada em ação própria"
+  },
+  "TJSC-321789663039827292740842655418": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O juiz havia suspendido protestos de duplicatas sem pedir garantia. O tribunal manteve a suspensão, mas exigiu garantia, porque o STJ (Tema 902) a pede como regra. Se a dívida existe ou não será decidido depois.",
+   "trecho": "A sustação de protesto, como regra, deve ser condicionada à prestação de caução idônea, salvo hipótese excepcional devidamente fundamentada."
   }
  },
  "resumo": {
-  "frase": "Em regra, sim: o protesto indevido gera dano moral presumido, inclusive para pessoa jurídica, mas a indenização costuma ser afastada se já havia inscrição legítima anterior (Súmula 385) ou no caso de cheque prescrito ainda cobrável por outros meios. Respondem quem emitiu ou recebeu o título por endosso translativo (Súmula 475); já o banco que atua só por endosso-mandato só responde se extrapolar poderes ou agir com culpa própria (Súmula 476 e Tema 464).",
+  "frase": "Em regra, sim. Quem é protestado sem dever recebe dano moral sem precisar provar prejuízo, e isso vale para empresa. Responde quem mandou protestar. Mas, se a dívida era devida e foi paga depois, cabe a quem pagou cancelar o protesto. Outro protesto válido anterior costuma tirar a indenização.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Dano moral presumido, inclusive para empresas",
-    "texto": "Tanto o STJ quanto o TJSC aplicam a regra de que o protesto indevido dispensa prova do prejuízo, gerando dano moral automático para pessoa física [STJ-000918746] [TJSC-321772038416247503051704759063] e também para pessoa jurídica [STJ-000876409] [STJ-1472771] [TJSC-321797537129956753234522715407]. Nos casos lidos, isso valeu para duplicatas sem entrega da mercadoria [TJSC-321755721439739777550830890526], dívida já paga [TJSC-321779309692439248694176005986], protesto feito no próprio dia do vencimento após pedido de sustação [TJSC-321789150449880095196032265490] e cobrança de IPVA de carro vendido e não transferido [TJSC-321797629401173649051869203717]. Quando não se prova que o protesto foi irregular, porém, ele vale como cobrança legítima e não há indenização [TJSC-321797549065245429357520565080]."
+    "titulo": "Protesto sem dívida gera indenização",
+    "texto": "Quem é protestado sem dever recebe dano moral sem precisar provar prejuízo [STJ-000876409] [TJSC-321748022819173712443549106263], inclusive empresa [STJ-000907095] [STJ-1472771]. Foi assim com assinatura falsa no cheque [STJ-954744], produto entregue no lugar errado [TJSC-321755721439739777550830890526], conta já paga por Pix [TJSC-321786643317168846214477080583], protesto no dia do vencimento [STJ-927579] [TJSC-321789150449880095196032265490] e IPVA de carro vendido que o comprador não transferiu [TJSC-321797629401173649051869203717]. Também é errado o protesto que sai depois do pagamento, mesmo que o título tenha ido antes ao cartório [TJSC-321748022819173712443549106263]."
    },
    {
-    "titulo": "Inscrição anterior legítima (Súmula 385)",
-    "texto": "Se quem foi protestado já tinha outro protesto ou negativação legítima antes do ato discutido, o dano moral costuma ser afastado pela Súmula 385 do STJ, mesmo que a dívida seja anulada [TJSC-321756751293012884668807603071] [TJSC-321695305928618927408253131188]. Em um caso do TJSC, a empresa perdeu os R$ 8.000,00 de dano moral por ter protestos anteriores, mas manteve o reembolso de R$ 281,86 das custas de baixa [TJSC-321758211841600193551879628996]. Cabe a quem protestou provar a anotação anterior válida, sob pena de manter-se o dano moral [TJSC-321776956881384050759954182293] [TJSC-321772038416247503051704759063]. A regra também comporta exceção: o STJ manteve o afastamento da súmula quando as pendências anteriores eram de valor ínfimo diante do protesto de dezenas de títulos em poucos dias [STJ-1523934]."
+    "titulo": "Dívida paga depois do protesto: quem cancela",
+    "texto": "Se a dívida era devida, cabe a quem pagou pedir o cancelamento, salvo combinação clara em contrário (Tema 725 do STJ) [TJSC-321792681450640075676332901686] [STJ-000865395]. Ele também paga as taxas do cartório [TJSC-321786624032668405464843601384]. Para cancelar, precisa da carta de anuência, em que o credor concorda com a baixa. Sem prova de que pediu a carta, a indenização foi negada [STJ-000864008] [TJSC-321719345009809687116527074079]. Se o credor não a entrega [TJSC-321780939541002617955994152966] [TJSC-321676047388706349857509445177] ou demora, como em um atraso de 79 dias [TJSC-321779475947167279501581249103], ele é condenado."
    },
    {
-    "titulo": "Banco no endosso-mandato (Súmula 476)",
-    "texto": "Quando o banco ou cooperativa apenas cobra o título em nome do credor por endosso-mandato, só responde se extrapolar poderes ou agir com culpa própria, conforme a Súmula 476 e o Tema 464 do STJ [STJ-1505362] [STJ-1483002]. Sem prova de excesso ou negligência, a instituição financeira é excluída da condenação [TJSC-321718125142442981260519758554] [TJSC-321696966051591003799797219539] [STJ-000824243]. Nos casos lidos, porém, tanto o STJ quanto o TJSC condenaram bancos por culpa própria quando levaram a protesto duplicatas sem lastro comercial ou sem verificar minimamente a higidez do título [STJ-953475] [TJSC-321721324768411404883989937008] [TJSC-321772814893028915193123473187] [TJSC-321781282483520935481015326254]."
+    "titulo": "Quando já havia outro protesto",
+    "texto": "Quem já tinha protesto ou negativação válida antes costuma ficar sem dano moral (Súmula 385 do STJ) [TJSC-321756751293012884668807603071], mas o protesto errado é cancelado [TJSC-321789404792805466444082726544] e as taxas da baixa são devolvidas [TJSC-321758211841600193551879628996]. Quem protestou é que prova a anotação anterior [TJSC-321776956881384050759954182293]. A regra não valeu quando as pendências antigas eram de valor ínfimo, diante de dezenas de protestos em poucos dias [STJ-1523934], nem quando a anterior também era discutida na Justiça, com indícios de fraude [TJSC-321794240767668576842849224824]. Registro feito depois não conta [TJSC-321675956920336161768797328301]."
    },
    {
-    "titulo": "Endosso translativo, cessionária e dívida paga",
-    "texto": "Quem adquire o título por endosso translativo ou cessão de crédito assume o risco de sua regularidade e responde pelo protesto indevido de título com vício, conforme a Súmula 475 do STJ [STJ-000885451] [TJSC-321720713840887693660023280546]. Nos casos lidos, alegar boa-fé, confiança na emitente ou contrato genérico de cobrança não afastou a condenação quando havia endosso translativo na certidão ou falta de entrega da mercadoria [TJSC-321779309692439248694176005986] [STJ-1472771]. O dever de indenizar também foi mantido quando o protesto recaiu sobre dívida já quitada, inclusive por depósito em juízo [TJSC-321727299061735790020710915209] [TJSC-321779309692439248694176005986]."
+    "titulo": "Quem emitiu e quem comprou o título",
+    "texto": "Quem emite duplicata (título de venda ou serviço) sem prova do negócio responde, mesmo que outro a leve ao cartório [TJSC-321794240767668576842849224824]. Também responde quem ficou dono do título por repasse: assume o risco de ele ser irregular e depois pode cobrar de quem o repassou (Súmula 475 do STJ) [STJ-000885451] [STJ-929486] [TJSC-321791556830483561769860751023]. Ter confiado em quem emitiu não bastou como defesa [TJSC-321720713840887693660023280546]. Em um caso, porém, a compradora dos títulos ficou de fora, porque a Justiça estadual viu boa-fé e o STJ não reexaminou as provas [STJ-960230]."
    },
    {
-    "titulo": "Cheque prescrito e valores das condenações",
-    "texto": "Nos casos lidos do STJ, houve uma exceção importante ao dano moral automático: embora seja indevido protestar cheque prescrito, a Quarta Turma afastou a indenização por entender que não há dano moral quando o credor ainda dispõe de outros meios para cobrar a dívida [STJ-000885745]. Quando o dano moral é devido, os tribunais ajustam a quantia à gravidade do caso: no TJSC, condenações foram fixadas ou reduzidas para R$ 5.000,00 [TJSC-321781282483520935481015326254] [TJSC-321797629401173649051869203717], e também houve redução de uma condenação inicial de R$ 8.000,00 [TJSC-321772814893028915193123913496]. Já no STJ, manteve-se R$ 10.000,00 em caso que somou protesto indevido e cancelamento irregular de plano de saúde com recusa de atendimento médico [STJ-000918746]."
+    "titulo": "Banco que só faz a cobrança",
+    "texto": "O banco que só cobra em nome do credor (endosso-mandato) responde se passar dos poderes que recebeu ou tiver culpa, como quando já sabia do pagamento (Súmula 476 e Temas 463 e 464 do STJ) [STJ-1505362]. Há decisões nos dois sentidos sobre conferir o título. O STJ livrou um banco que não sabia do problema [STJ-930446] e condenou outros que protestaram sem prova da venda [STJ-953475]. O TJSC também livrou [TJSC-321718125142442981260519758554] e condenou [TJSC-321781282483520935481015326254] [TJSC-321726169080417135061961972849]. O credor que mandou cobrar continua responsável [STJ-1506709]."
+   },
+   {
+    "titulo": "Cheque ou dívida prescrita",
+    "texto": "Protestar cheque depois do prazo para executá-lo é errado [STJ-000885745] [TJSC-321756734810454493017289884232]. Mesmo assim, o dano moral foi negado quando a dívida ainda podia ser cobrada de outro jeito [STJ-000885745] [TJSC-321771530104275440358425614002] [TJSC-321750967104733724702672517084]. Em outro caso, em que a própria cobrança já estava prescrita, houve condenação, e o STJ não reexaminou as provas [STJ-940932]. O TJSC também mandou cancelar o protesto de uma dívida que o credor deixou prescrever [TJSC-321787254804205191447933697388]."
+   },
+   {
+    "titulo": "Valores e como suspender o protesto",
+    "texto": "Nos casos lidos, a indenização foi de R$ 3.000,00 [TJSC-321676047388706349857509445177] a R$ 20.000,00 [STJ-000850700], com casos de R$ 5.000,00 [TJSC-321797629401173649051869203717] e R$ 10.000,00 [TJSC-321786643317168846214477080583] [TJSC-321754504176645592283796721974]. O juiz pode suspender o protesto, em regra com garantia de quem pede (Tema 902 do STJ) [TJSC-321789663039827292740842655418], dispensada em um caso de cheque prescrito [TJSC-321756734810454493017289884232]. Só o envio ao cartório, sem protesto feito, não gerou dano moral [TJSC-321706120041726011849663472599]. Se o erro foi do cartório, a credora não paga: responde o Estado [TJSC-321789474417909762480003832655]."
    }
   ],
   "favor": [
+   "STJ-000907095",
+   "STJ-954744",
    "STJ-953475",
-   "STJ-000885451",
-   "STJ-000918746",
-   "TJSC-321779309692439248694176005986",
-   "TJSC-321789150449880095196032265490",
-   "TJSC-321781282483520935481015326254"
+   "TJSC-321786643317168846214477080583",
+   "TJSC-321748022819173712443549106263",
+   "TJSC-321780939541002617955994152966"
   ],
   "contra": [
+   "STJ-000865395",
+   "STJ-930446",
    "STJ-000885745",
-   "STJ-1505362",
-   "STJ-000824243",
-   "TJSC-321718125142442981260519758554",
+   "TJSC-321792681450640075676332901686",
    "TJSC-321758211841600193551879628996",
-   "TJSC-321797549065245429357520565080"
+   "TJSC-321706120041726011849663472599"
   ],
   "tribunais": {
-   "STJ": "Reconhece dano moral presumido no protesto indevido, inclusive para pessoa jurídica [STJ-000876409], e responsabiliza o endossatário translativo pela Súmula 475 [STJ-000885451]. No endosso-mandato, condena o banco só por excesso ou culpa própria, como negligência com duplicata sem lastro [STJ-953475], e mantém a isenção quando a origem afasta culpa [STJ-1505362]. Afastou o dano moral em protesto de cheque prescrito ainda cobrável por outros meios [STJ-000885745].",
-   "TJSC": "Aplica o dano moral presumido para pessoa física e jurídica, inclusive em dívida paga ou contrato sem poderes [TJSC-321779309692439248694176005986] [TJSC-321797537129956753234522715407]. No endosso-mandato, exclui o banco sem prova de excesso pela Súmula 476 [TJSC-321718125142442981260519758554], mas condena quando há culpa própria por não checar o lastro [TJSC-321781282483520935481015326254]. Afasta o dano moral pela Súmula 385 se há protestos anteriores legítimos [TJSC-321758211841600193551879628996].",
+   "STJ": "O dano moral é presumido, também para empresa [STJ-000907095] [STJ-1472771]. Quem ficou dono do título responde [STJ-000885451]; o banco que só cobra, apenas com culpa ou excesso [STJ-930446] [STJ-953475]. Quem paga depois de um protesto correto deve cuidar da baixa [STJ-000865395]. Protestar cheque prescrito que ainda podia ser cobrado não gerou dano moral [STJ-000885745].",
+   "TJSC": "Também presume o dano moral [TJSC-321748022819173712443549106263] e separa quem ficou dono do título de quem só cobra [TJSC-321791556830483561769860751023]. Nega indenização a quem pagou depois e não pediu a carta de anuência [TJSC-321792681450640075676332901686], mas condena o credor que não a entrega [TJSC-321780939541002617955994152966] ou demora [TJSC-321779475947167279501581249103]. Tira o dano moral se já havia outro protesto válido [TJSC-321758211841600193551879628996].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais seguem as mesmas regras: dano moral presumido inclusive para pessoa jurídica, responsabilidade no endosso translativo e exigência de culpa própria ou excesso no endosso-mandato. Nos casos lidos, o TJSC decide diretamente sobre provas e valor, enquanto o STJ costuma manter o exame de culpa feito na origem."
+   "comparacao": "Os dois seguem as mesmas regras. Nos casos lidos, o TJSC examinou as provas, como o pedido da carta de anuência e a conferência do título pelo banco, e ajustou valores. O STJ, em vários casos, manteve o que a Justiça estadual concluiu, sem reexaminar as provas."
   }
  },
  "retrato": {
   "ate": "2026-12-17",
   "tribunais": {
    "TJSC": {
-    "total": 1030,
+    "total": 1413,
     "placar": {
-     "negou": 555,
-     "aceitou": 102,
-     "em_parte": 204,
-     "nao_conheceu": 25,
-     "outro": 128,
-     "nao_identificado": 16
+     "nao_conheceu": 31,
+     "negou": 790,
+     "aceitou": 157,
+     "em_parte": 268,
+     "outro": 143,
+     "nao_identificado": 24
     }
    },
    "STJ": {
-    "total": 33,
+    "total": 37,
     "placar": {
-     "negou": 24,
-     "em_parte": 1,
-     "nao_conheceu": 6,
-     "aceitou": 2
+     "nao_conheceu": 7,
+     "negou": 25,
+     "aceitou": 3,
+     "outro": 1,
+     "em_parte": 1
     }
    }
   },
   "internos": {
    "TJSC": {
-    "total": 74,
+    "total": 95,
     "placar": {
-     "negou": 59,
-     "outro": 6,
-     "aceitou": 5,
-     "em_parte": 4
+     "negou": 75,
+     "nao_conheceu": 1,
+     "aceitou": 6,
+     "em_parte": 6,
+     "outro": 7
     }
    },
    "STJ": {
-    "total": 32,
+    "total": 38,
     "placar": {
-     "negou": 28,
+     "negou": 34,
      "em_parte": 1,
      "outro": 3
     }
@@ -280,7 +500,9 @@
    "Tema 463": "com tese (2011-09-28)",
    "Tema 464": "com tese (2011-09-28)",
    "Tema 465": "com tese (2011-09-28)",
-   "Tema 725": "com tese (2014-09-10)"
+   "Tema 725": "com tese (2014-09-10)",
+   "Tema 902": "com tese (2015-10-14)",
+   "Tema 945": "com tese (2016-04-27)"
   }
  }
 }

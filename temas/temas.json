@@ -10230,10 +10230,10 @@
  },
  {
   "slug": "prescricao-civil",
-  "titulo": "Prescrição de dívidas e indenizações civis",
+  "titulo": "Prazo para cobrar dívida ou pedir indenização",
   "area": "Civil",
-  "pergunta": "Qual é o prazo de prescrição para cobrar uma dívida ou indenização cível e quando ele começa a contar?",
-  "apelidos": "art. 205, art. 206, prazo trienal, prazo decenal, actio nata, responsabilidade contratual, extracontratual",
+  "pergunta": "Quanto tempo tenho para cobrar uma dívida ou pedir indenização, e de quando o prazo conta?",
+  "apelidos": "prescrição de dívidas e indenizações civis, prescrição civil, prazo para processar, dívida caducou, art. 205, art. 206, prazo trienal, prazo quinquenal, prazo decenal, actio nata, responsabilidade contratual, extracontratual",
   "pesquisa": "prescrição \"reparação civil\"",
   "tambem": [
    "prescrição \"prazo decenal\" contratual",
@@ -10242,7 +10242,7 @@
   ],
   "noTitulo": "prescric",
   "noTexto": "prescric|trienal|decenal|quinquenal|206|205",
-  "foraDoTitulo": "(?<!clausula )\\bpenal\\b|crime|fiscal|tributari|direito previdenciario|previdencia (?:privada|complementar)|acidentari|trabalhist|direito do trabalho",
+  "foraDoTitulo": "(?:cumprimento de sentenca|execu[ct]|executiv).*intercorrente|intercorrente.*(?:cumprimento de sentenca|execu[ct]|executiv)|direito penal|processual penal|processo penal|execucao penal|apelac(?:ao|oes) crimina|recurso em sentido estrito|pretensao punitiva|fiscal|tributari|improbidade|direito previdenciario|previdencia (?:privada|complementar)|acidentari|trabalhist|direito do trabalho",
   "lados": {
    "favor": "Afastaram a prescrição",
    "contra": "Reconheceram a prescrição"
@@ -10275,13 +10275,40 @@
    {
     "nome": "Interrupção ou suspensão",
     "regra": "interrupcao|suspensao|citacao valida|protesto"
+   },
+   {
+    "nome": "Seguro (1 ano) e DPVAT",
+    "regra": "seguradora|securitari|dpvat|\\banu[oa]\\b"
+   },
+   {
+    "nome": "Banco e empréstimo",
+    "regra": "consignad|emprestimo|bancari"
+   },
+   {
+    "nome": "Fato que também é crime",
+    "regra": "art(?:igo|\\.)? 200\\b|acao penal"
    }
   ],
   "sumulas": [
+   229,
    278
   ],
-  "temas": [],
-  "vigiar": "prescric.*reparacao civil|prazo prescricional.*contratual"
+  "temas": [
+   610,
+   869,
+   883,
+   932,
+   938,
+   949,
+   1099,
+   1280
+  ],
+  "vigiar": "prescric.*reparacao civil|prazo prescricional.*contratual",
+  "stf": {
+   "RG": [
+    999
+   ]
+  }
  },
  {
   "slug": "dano-estetico",
@@ -10639,15 +10666,19 @@
  },
  {
   "slug": "protesto-indevido",
-  "titulo": "Protesto indevido de título e dano moral",
+  "titulo": "Nome protestado em cartório por engano ou dívida paga",
   "area": "Civil",
-  "pergunta": "Protesto indevido em cartório gera dano moral automático e quem responde por ele?",
-  "apelidos": "cartório de protesto, sustação de protesto, título pago, Súmula 475, Súmula 476, endosso-mandato, dano moral in re ipsa",
+  "pergunta": "O protesto indevido em cartório dá direito a indenização? Quem responde e quem deve cancelar o protesto?",
+  "apelidos": "Protesto indevido de título e dano moral, cartório de protesto, sustação de protesto, título pago, Súmula 475, Súmula 476, endosso-mandato, dano moral in re ipsa, nome protestado, cancelar protesto, carta de anuência, dívida paga e protesto não baixado, Tema 725",
   "pesquisa": "\"protesto indevido\"",
   "tambem": [
    "\"protesto indevido\" \"dano moral\"",
    "\"protesto indevido\" \"endosso-mandato\"",
-   "\"protesto indevido\" \"Súmula 385\""
+   "\"protesto indevido\" \"Súmula 385\"",
+   "cancelamento do protesto após pagamento da dívida",
+   "protesto carta de anuência credor",
+   "manutenção do protesto após quitação",
+   "sustação de protesto caução"
   ],
   "noTitulo": "protesto",
   "noTexto": "protesto",
@@ -10666,24 +10697,32 @@
   },
   "recortes": [
    {
+    "nome": "Dívida paga e protesto não cancelado (Tema 725)",
+    "regra": "tema 725|carta de anuencia|(?:manutencao|baixa|cancelamento) (?:indevida )?(?:do|de) protesto|apos (?:a quitacao|o pagamento)|divida (?:ja )?(?:quitada|paga)"
+   },
+   {
     "nome": "Dano moral presumido (in re ipsa)",
     "regra": "in re ipsa|presumid|dispensa prova"
    },
    {
-    "nome": "Pessoa jurídica protestada",
+    "nome": "Empresa protestada",
     "regra": "pessoa juridica|honra objetiva|sumula 227"
    },
    {
-    "nome": "Inscrição anterior legítima (Súmula 385)",
-    "regra": "sumula 385|preexistente|anotacao anterior"
+    "nome": "Já havia outros protestos (Súmula 385)",
+    "regra": "sumula (?:n\\.? ?)?385|preexistente|anotacao anterior"
    },
    {
-    "nome": "Banco com endosso-mandato ou translativo",
-    "regra": "endosso.?mandato|endosso translativo|sumula 475|sumula 476"
+    "nome": "Banco que só cobra ou que comprou o título",
+    "regra": "endosso.?mandato|endosso translativo|sumula (?:n\\.? ?)?47[56]"
    },
    {
-    "nome": "Dívida já paga ou falta de baixa",
-    "regra": "quitad|paga|pagamento|cancelamento do protesto|baixa|tema 725"
+    "nome": "Duplicata sem venda ou sem entrega",
+    "regra": "sem lastro|sem causa|entrega da(?:s)? mercadoria|duplicata (?:fria|simulada)"
+   },
+   {
+    "nome": "Suspender o protesto (sustação)",
+    "regra": "sustacao|caucao"
    }
   ],
   "sumulas": [
@@ -10695,25 +10734,33 @@
    463,
    464,
    465,
-   725
+   725,
+   902,
+   945
   ],
   "vigiar": "protesto indevido"
  },
  {
   "slug": "enriquecimento-sem-causa",
-  "titulo": "Enriquecimento sem causa e restituição de valores",
+  "titulo": "Enriquecimento sem causa: pedir o dinheiro de volta",
   "area": "Civil",
-  "pergunta": "Quando alguém pode cobrar de volta um valor com base no enriquecimento sem causa?",
-  "apelidos": "art. 884 do Código Civil, enriquecimento ilícito, pagamento indevido, devolução de dinheiro, ação subsidiária",
+  "pergunta": "Quando dá para pedir de volta um valor que outra pessoa recebeu ou guardou sem ter direito?",
+  "apelidos": "Enriquecimento sem causa e restituição de valores, art. 884 do Código Civil, enriquecimento ilícito, pagamento indevido, devolução de dinheiro, ação subsidiária, Pix por engano, depósito por engano, pagamento em duplicidade, locupletamento ilícito",
   "pesquisa": "\"enriquecimento sem causa\"",
   "tambem": [
    "\"enriquecimento sem causa\" restituição devolução",
    "\"enriquecimento sem causa\" \"art. 884\"",
-   "\"enriquecimento sem causa\" prescrição"
+   "\"enriquecimento sem causa\" prescrição",
+   "\"enriquecimento sem causa\" subsidiário",
+   "transferência bancária por engano restituição",
+   "pix engano devolução do valor",
+   "pagamento em duplicidade restituição",
+   "depósito equivocado conta de terceiro devolução",
+   "\"pagamento indevido\" restituição"
   ],
-  "noTitulo": "enriquecimento sem causa|enriquecimento ilicito|restituicao de valores",
+  "noTitulo": "enriquecimento (?:sem causa|ilicito|indevido)|locupletamento|pagamentos? (?:feitos? |efetuados? |realizados? )?(?:indevidos?|em duplicidade|por (?:erro|engano))|(?:transferencia|deposito|\\bpix\\b|credito)[^.]{0,60}(?:engano|\\berro\\b|equivoc|errone)|valor creditado indevidamente|restituicao de valores (?:recebidos|pagos indevidamente|levantados)",
   "noTexto": "enriquecimento sem causa|art\\.? ?884|885|886",
-  "foraDoTitulo": "improbidade|(?<!clausula )\\bpenal\\b|crime|trabalhist|direito do trabalho|tributari|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
+  "foraDoTitulo": "improbidade|(?<!clausula )\\bpenal\\b|crime|trabalhist|direito do trabalho|tributari|direito previdenciario|^(?!.*enriquecimento sem causa).*previdencia (?:privada|complementar)|acidentari|revisional|acao de revisao|revisao (?:de|do) contrato|juros remuneratorios|taxas? (?:anual |anuais )?de juros|reserva de margem|\\brmc\\b|contratos? de cartao de credito|cartao de credito consignado|quantum|astreinte|horas extras|servidor",
   "lados": {
    "favor": "Reconheceram o direito à restituição",
    "contra": "Negaram a restituição"
@@ -10728,28 +10775,40 @@
   },
   "recortes": [
    {
-    "nome": "Caráter subsidiário (art. 886 do CC)",
-    "regra": "subsidiari|art\\.? ?886|outro meio|acao propria"
+    "nome": "Pix, depósito ou pagamento por engano",
+    "regra": "\\bpix\\b|por engano|por erro\\b|(?:deposito|transferencia|pagamento|credito)[^.]{0,50}(?:equivoc|errone|duplicidade)"
    },
    {
-    "nome": "Prescrição de 3 anos",
-    "regra": "prescric|trienal|tres anos|206,? ?§ ?3"
+    "nome": "Só cabe sem outra ação (caráter subsidiário)",
+    "regra": "subsidiari(?:a|o|edade)[^.]{0,60}(?:enriquecimento|art)|enriquecimento[^.]{0,120}subsidiari|art\\.? ?886"
    },
    {
-    "nome": "Existência de contrato ou causa jurídica",
+    "nome": "Prazo para cobrar",
+    "regra": "prescric|trienal|206,? ?§ ?3"
+   },
+   {
+    "nome": "Havia contrato ou outro motivo válido",
     "regra": "causa juridica|contrato valido|previsao contratual|justa causa"
    },
    {
-    "nome": "Transferência ou pagamento por engano",
-    "regra": "erro|engano|pix|transferencia|pagamento indevido|indebito"
+    "nome": "Uso de imóvel sem pagar",
+    "regra": "alugue(?:l|is)|taxa de (?:fruicao|ocupacao)|uso exclusivo"
    },
    {
-    "nome": "Serviço prestado sem contrato escrito",
-    "regra": "prestacao de servico|servico prestado|sem contrato|contraprestacao"
+    "nome": "Obra ou melhoria em terreno de outro",
+    "regra": "benfeitoria|acess(?:ao|oes)\\b|terreno alheio|solo alheio"
+   },
+   {
+    "nome": "Serviço prestado sem contrato",
+    "regra": "servicos? prestados?|sem contrato|ausencia de contrato|contratacao verbal"
    }
   ],
   "sumulas": [],
-  "temas": [],
+  "temas": [
+   560,
+   932,
+   938
+  ],
   "vigiar": "enriquecimento sem causa"
  },
  {
