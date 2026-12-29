@@ -1,0 +1,41 @@
+name: Base do TJMS (RepoJus)
+# O site do tribunal não responde às máquinas do GitHub: a base vem da RepoJus (André Badini, CC BY 4.0). Só à mão.
+# Para uma versão nova da RepoJus: trocar REVISAO pelo código dela, acrescentar o ano e conferir os números antes de publicar.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/tjms-repojus]
+    paths: [.github/workflows/coleta-tjms.yml]
+permissions:
+  contents: write
+concurrency: { group: coleta-TJMS, cancel-in-progress: false }
+jobs:
+  tjms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: "${{ github.token }}"
+      REVISAO: 1ad20aab4dfd178f95ca5a7a8b7c3563521fc0de
+      ANOS: 2021 2022 2023 2024 2025 2026
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q testes/test_regras.py
+      - run: pip install -q duckdb
+      - name: Baixar a RepoJus
+        run: |
+          mkdir -p "$RUNNER_TEMP/repojus" dados/bases
+          printf '%s\n' $ANOS | xargs -P 3 -I{} curl -sSfL --retry 4 -o "$RUNNER_TEMP/repojus/{}.parquet" \
+            "https://huggingface.co/datasets/andrebadini/repojus/resolve/$REVISAO/data/v3/p_tribunal%3DTJMS/p_ano%3D{}/part-00000.parquet"
+          ls -la "$RUNNER_TEMP/repojus"
+      - run: python3 -W ignore coleta/tjms_repojus.py dados/bases/TJMS.sqlite "$RUNNER_TEMP"/repojus/*.parquet
+      - run: python3 coleta/reprocessar.py dados/bases/TJMS.sqlite
+      - name: Conferir
+        run: |
+          python3 - <<'PY'
+          import sqlite3
+          c = sqlite3.connect("dados/bases/TJMS.sqlite")
+          n, de, ate, sem = c.execute("SELECT count(*), min(julgado), max(julgado), sum(resultado='nao_identificado') FROM acordaos").fetchone()
+          print(n, "acórdãos de", de, "a", ate, "| resultado não identificado:", sem)
+          assert n > 300000 and sem < n * 0.01, "números fora do esperado: não envio"
+          PY
+      - run: coleta/estado.sh enviar TJMS

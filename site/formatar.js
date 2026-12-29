@@ -7,7 +7,7 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.char
 // Cada tema tem a própria página, feita na montagem
 export const paginaTema = (slug) => `tema-${slug}.html`;
 export const processoBr = (p) => p.replace(/ (\d{4,8})$/, (_, n) => " " + Number(n).toLocaleString("pt-BR"));
-const RELATOR = { STJ: "Rel. Min.", STF: "Rel. Min.", TST: "Rel. Min.", TJSC: "Rel. Des.", TJDFT: "Rel. Des.", TJPR: "Rel. Des.", TJBA: "Rel. Des.", TJRR: "Rel. Des.", TRF2: "Rel. Des. Fed.", TRF4: "Rel. Des. Fed.", TRF6: "Rel. Des. Fed." };
+const RELATOR = { STJ: "Rel. Min.", STF: "Rel. Min.", TST: "Rel. Min.", TJSC: "Rel. Des.", TJDFT: "Rel. Des.", TJPR: "Rel. Des.", TJBA: "Rel. Des.", TJRR: "Rel. Des.", TJMS: "Rel. Des.", TRF2: "Rel. Des. Fed.", TRF4: "Rel. Des. Fed.", TRF6: "Rel. Des. Fed." };
 // Nas turmas recursais dos juizados quem relata é juiz ou juíza, não desembargador: fica só "Rel.".
 const cargo = (d) => (/recursa/i.test(d.orgao ?? "") ? undefined : RELATOR[d.tribunal]);
 
@@ -144,7 +144,7 @@ export const emSegredo = (d) => (d.processo ?? "").endsWith(" em segredo de just
 // Devolve a sigla, "" se o tribunal não está na base, ou null no número antigo, que não diz.
 export function tribunalDoNumero(n, siglas) {
   if (n.length !== 20) return null;
-  const ramo = n[13], tr = n.slice(14, 16), sigla = ramo === "5" ? "TST" : ramo === "4" ? `TRF${+tr}` : { "05": "TJBA", "07": "TJDFT", 16: "TJPR", 23: "TJRR", 24: "TJSC" }[ramo === "8" ? tr : ""];
+  const ramo = n[13], tr = n.slice(14, 16), sigla = ramo === "5" ? "TST" : ramo === "4" ? `TRF${+tr}` : { "05": "TJBA", "07": "TJDFT", 12: "TJMS", 16: "TJPR", 23: "TJRR", 24: "TJSC" }[ramo === "8" ? tr : ""];
   return siglas.includes(sigla) ? sigla : "";
 }
 // Em Santa Catarina, o número não diz se o processo está nas câmaras ou nas turmas recursais: procura nas duas.
