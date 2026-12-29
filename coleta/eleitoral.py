@@ -227,6 +227,41 @@ def de_outros(texto, indice):
     return {" ".join(k) for i in range(len(ps) - 2) for k in indice.get(tuple(ps[i:i + 3]), ()) if tuple(ps[i:i + len(k)]) == k}
 
 
+# "candidatura de Fulana de Tal", "esposa de Beltrano Tal", "Sicrano da Silva ME": gente que não é parte, e por isso não está na lista de nomes.
+_PISTA = re.compile(r"(?i)\b(?:(?:registro de )?candidatura d[eoa]|campanha d[eoa]|candidat[oa]s?|espos[oa](?: d[eoa])?|marido d[eoa]|mulher d[eoa]|filh[oa] d[eoa]|irm[ãa]o? d[eoa]|genro d[eoa]|nora d[eoa]|sogr[oa] d[eoa]|sobrinh[oa] d[eoa]|cunhad[oa] d[eoa]|união estável com|companheir[oa](?: d[eoa])?"
+                    r"|sr[ªa]?\.?|senhora?|caso(?: d[eoa])?|indicad[oa]s?,|pessoa d[eoa]|em nome d[eoa]|desfavor d[eoa]|testemunhas?|depoimento d[eoa]|assessora?|servidora?|vereadora?|(?:ex-?|vice-?)*prefeit[oa]|empresári[oa]|cabo eleitoral|eleitora?|empresa|(?:vice-?)?presidência(?: da República)?|nome omitido\]|(?:contra|por|com|e|e de)),? $")
+# Pista que só vem antes de gente: aqui vale também o nome que não está nas listas ("candidatura de Bartolomeu Landim").
+_PISTA_FORTE = re.compile(r"(?i)\b(?:candidatura d[eoa]|espos[oa] d[eoa]|marido d[eoa]|mulher d[eoa]|filh[oa] d[eoa]|irm[ãa]o? d[eoa]|união estável com|desfavor d[eoa]|terceir[oa] indicad[oa],|cassação do diploma d[eoa]|servidora?|(?:ex-?|vice-?)*prefeit[oa]|vereadora?|(?:pré-?)?candidat[oa]|R\$ [\d.,]+;|vice-?prefeit[oa],|prefeit[oa] municipal,|nome omitido\]\s?/?[A-Z]*,|/[A-Z]{2},) $")
+_FIRMA = re.compile(r"(?: |\s?-\s?)(?:ME|Me|EPP|MEI|EIRELI|Eireli|Epp)\b| \(R\$")
+_SOLTO = re.compile(r"\b[A-ZÀ-Ý][a-zà-ÿ'’]+(?: (?:d[aeo]s? |e )?[A-ZÀ-Ý][a-zà-ÿ'’]+){1,6}")
+_NAO_GENTE = re.compile(r"(?i)\b(?:" + "|".join("""tribuna\\w* regiona\\w* eleitora\\w* federa\\w* estadua\\w* distrita\\w* municip\\w* naciona\\w* brasileir\\w* público pública recurso agravo especial código lei leis súmula súmulas corte cortes justiça tesouro fundo secretári\\w* secretaria desembargador\\w* ministr\\w* juiz juíza relator\\w* plenário
+    resolução estado estados embargos ordinário autos conselho constitui\\w* emendas? processo regimento eleições eleição social trabalhista democr\\w* cristã\\w* republican\\w* progressistas liberal verde solidariedade podemos cidadania avante novo nova campanha financiamento centro casa civil penal poder executivo legislativo judiciário internet corregedor\\w*
+    turno turma seção sessão segundo primeir\\w* sistema tese dispositivo repercussão geral tema suplentes? senador governador\\w* prefeit\\w* vice cargo direitos humanos comando vermelho nossa senhora santa santo são san independência aplicação mandado segurança ação programa projeto operação escola avenida rua bairro povoado aldeia terra festa carnaval
+    super\\w* unid\\w* renovação saúde educação cultura agricultura desenvolvimento assistência meio ambiente convenção estatuto internacional americana artes construções comércio indústria combustíveis transportes propaganda marketing consultoria produções eventos soluções tecnologia pesquisa supermercado posto restaurante hotel cooperativa gestão
+    palácio palácios fazenda porto monte rio campo campos vila serra lagoa ilha barra morro cidade capital norte sul leste oeste minas gerais grande nacional presidente deputad\\w* vereador\\w* marechal coronel major professor doutor governo mural termo relatório balanço demonstrativo ata boletim diário biblioteca marco cantinho sociedade advogados""".split()) + r")\b|\bmaria da penha\b")
+
+
+def soltos(texto, cidades=frozenset(), julgadores=(), palavras=frozenset()):
+    """Nome completo de quem não é parte: só com uma pista por perto (o papel da pessoa antes, ou "ME" depois) e sem palavra de órgão, lugar ou julgador."""
+    juizes, achados = [(m.start("nome"), m.end("nome")) for m in _JULGADOR.finditer(texto)], set()
+
+    def troca(m):
+        antes, nome = texto[max(0, m.start() - 48):m.start()], m[0]
+        ps = [regras.sem_acento(p).lower() for p in nome.split() if p not in _LIGACAO]
+        firma = _FIRMA.match(texto, m.end())
+        inteiro = regras.sem_acento(nome).lower()
+        if not (firma or _PISTA.search(antes)) or _NAO_GENTE.search(nome) or _ENTIDADE.search(nome) or inteiro in cidades or re.match(r"/[A-Z]{2}\b| ?&| Ltda| LTDA", texto[m.end():]):
+            return nome
+        if any(a <= m.start() < b for a, b in juizes) or any(inteiro in j or j in inteiro for j in julgadores if " " in j) or all(regras._comum(p) for p in ps):
+            return nome
+        if not any(p in regras._PRENOMES or p in regras._SOBRENOMES for p in ps) and not (_PISTA_FORTE.search(antes) and not regras._comum(ps[0])):
+            return nome
+        achados.add(nome)
+        return OMITIDO
+    texto = _SOLTO.sub(troca, texto)
+    return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", OMITIDO, apagar(texto, achados, palavras, julgadores))
+
+
 _ROTULO = re.compile(r"(?P<rotulo>\b(?i:recorrentes?|recorrid[oa]s?|agravantes?|agravad[oa]s?|embargantes?|embargad[oa]s?|requerentes?|requerid[oa]s?|impetrantes?|impetrad[oa]s?|pacientes?|respons[áa]ve(?:l|is)|representantes?|representad[oa]s?|interessad[oa]s?|advogad[oa]s?(?: indicad[oa]s?)?)(?:\((?i:[oae]?s)\))? ?: ?)"
                      r"(?P<nome>[A-ZÀ-Ý][A-Za-zÀ-ÿ'’]+(?: (?:d[aeo]s?|D[AEO]S?|e|E|[A-ZÀ-Ý][A-Za-zÀ-ÿ'’]+)\b(?! ?:)){1,7})")
 
@@ -243,7 +278,7 @@ def _na_capa(m):
 
 def esconder(texto, gente, regra, cidades=frozenset(), palavras=frozenset(), julgadores=()):
     t, volta = guardar(texto, cidades)
-    return volta(regra(_ROTULO.sub(_na_capa, apagar(t, gente, palavras, julgadores))))
+    return volta(soltos(regra(_ROTULO.sub(_na_capa, apagar(t, gente, palavras, julgadores))), cidades, julgadores, palavras))
 
 
 # ----------------------------------------------------------------- decisão e resultado
@@ -251,10 +286,15 @@ _INICIO = re.compile(r"\b(?:ACORDAM|Acordam|RESOLVEM|Resolvem)\b|\bO Tribunal,? 
 _CORTE = re.compile(r"(?i),? ?nos termos d[oa]s? voto|,? ?vencid[oa]s?\b|[.;)]?\s*(?:participaram|acompanh(?:ou|aram)|votaram|composi[çc][ãa]o|presente[s]? o|o advogado|a advogada|os advogados|falou|falaram|ac[óo]rd[ãa]o publicado|impediment|suspei[çc]|afirmou|n[ãa]o integr|ausente|registrad[oa] a presen|redigir|lavrar|e, para constar)\b")
 
 
+_VOTACAO = re.compile(r"(?i)\b(?:à unanimidade|por unanimidade|por maioria)\b")
+
+
 def limpar_decisao(t):
     """Só a votação e o resultado."""
     t = arrumar(t)
     m = _INICIO.search(t)
+    if not m and "Secretaria Judiciária" in t[:200]:
+        m = _VOTACAO.search(t)  # certidão do TRE-SC: a capa inteira vem antes da votação
     t = t[m.start():] if m else t
     c = _CORTE.search(t, 40)
     return (t[:c.start()] if c else t).strip(" ,.;(")[:1200]
