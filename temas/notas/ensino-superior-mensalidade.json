@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-000825816": {
    "quem": null,
@@ -10,7 +10,7 @@
   "TJSC-321719858552708935150246453637": {
    "quem": null,
    "lado": "contra",
-   "nota": "Estudante e instituição de ensino recorreram em ação por atraso na emissão de diploma de ensino superior, e ambos perderam. O tribunal manteve a negativa de indenização por dano moral por não haver prova de abalo anímico, preservando a sucumbência recíproca.",
+   "nota": "Demora na emissão do diploma de curso superior. Estudante e faculdade recorreram, e os dois perderam. O TJSC manteve a negativa de dano moral porque não houve prova de abalo.",
    "trecho": "ATRASO NA EMISSÃO DE DIPLOMA DE ENSINO SUPERIOR. SENTENÇA QUE EXTINGUIU PARCIALMENTE O FEITO E JULGOU IMPROCEDENTE O PEDIDO DE INDENIZAÇÃO POR DANO MORAL."
   },
   "STJ-000910697": {
@@ -46,7 +46,7 @@
   "TJSC-321756761974392997819915774971": {
    "quem": "reu",
    "lado": "favor",
-   "nota": "A instituição de ensino recorreu e só conseguiu ajustar os juros de mora para contar da citação. O tribunal manteve o dano moral de R$ 10.000,00 porque o diploma só foi entregue 3 anos e 4 meses após a conclusão do curso — muito além dos 60 dias da Portaria 1.095/2018 do MEC —, apesar de o aluno ter enviado os documentos.",
+   "nota": "O diploma só foi entregue 3 anos e 4 meses depois do fim do curso, embora o aluno tivesse apresentado os documentos. O TJSC manteve R$ 10.000,00 de dano moral: o prazo da Portaria 1.095/2018 do MEC é de 60 dias a partir da colação de grau. A faculdade só conseguiu ajustar a data dos juros.",
    "trecho": "ENTREGA DO DIPLOMA DEPOIS DE 3 ANOS E 4 MESES DA CONCLUSÃO DO CURSO - INOBSERVÂNCIA DO PRAZO PREVISTO NO ARTIGO 18 DA PORTARIA Nº 1.095/2018 DO MEC - DANO MORAL CARACTERIZADO - MONTA DE R$ 10.000,00"
   },
   "STJ-000829905": {
@@ -180,90 +180,330 @@
    "lado": "favor",
    "nota": "A instituição de ensino recorreu e só conseguiu retirar a multa por embargos protelatórios. O tribunal manteve a devolução em dobro (Tema 929 do STJ): a autonomia universitária não dispensa cumprir cláusula que vincula o preço à carga horária cursada, e a faculdade revel não provou ter feito o recálculo.",
    "trecho": "A autonomia universitária não exime a instituição de ensino de observar a cláusula contratual que vincula o valor da contraprestação à carga horária efetivamente cursada"
+  },
+  "STJ-929339": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Aluno pagava mais que colegas de outro período do mesmo curso. O STJ mandou devolver o valor: a Lei 9.870/1999 só permite preço diferente entre calouros e veteranos se a faculdade provar, com planilha, que o custo mudou.",
+   "trecho": "a cobrança de mensalidades em valores distintos para calouros e veteranos de um mesmo curso, sem comprovação de custos, é abusiva e ilegal"
+  },
+  "STJ-000870699": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Mensalidade maior para os alunos do primeiro ano. O STJ aceitou a diferença porque ficou provado o aumento do custo com a mudança no método de ensino. A discussão sobre as planilhas não pôde ser reaberta.",
+   "trecho": "Comprovado o aumento do custo pela introdução de aprimoramentos no processo didático-pedagógico, é permitido o acréscimo na mensalidade escolar"
+  },
+  "STJ-1438660": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Contrato com multa de 30% sobre as parcelas que ainda iam vencer, para quem desiste depois do início do curso. O STJ não julgou se é abusiva: a origem achou a multa razoável, e mudar isso exigiria reexaminar as provas.",
+   "trecho": "controvérsia sobre cláusula penal de 30% incidente nas parcelas vincendas por desistência do curso após iniciado"
+  },
+  "STJ-957864": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cobrança de mensalidades de curso superior. O STJ confirmou que o prazo para cobrar é de cinco anos e manteve a dívida: não houve prescrição, e a aluna não provou que pagou.",
+   "trecho": "é quinquenal o prazo prescricional aplicável às pretensões decorrentes de contrato de prestação de serviços educacionais"
+  },
+  "STJ-1433458": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Faculdade recusou a rematrícula por dívida antiga, e a estudante perdeu. O STJ não reexaminou o contrato nem as provas de que a faculdade podia cobrar e de que a aluna sabia da dívida.",
+   "trecho": "recusa de rematrícula fundada em inadimplência pretérita"
+  },
+  "STJ-951337": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Aluno de Medicina tinha ganhado 20% de desconto pela pandemia. O STJ derrubou: a pandemia, sozinha, não autoriza rever o contrato, que previa ensino virtual, e as aulas práticas foram repostas.",
+   "trecho": "A pandemia, por si só, não autoriza revisão contratual em serviços educacionais; exige-se desequilíbrio econômico-financeiro concreto"
+  },
+  "STJ-955177": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Curso de Medicina com aulas remotas na pandemia. O STJ negou o recurso e disse que o desconto não é automático, mas que a falta de práticas presenciais pode, conforme o caso, justificar uma redução moderada da mensalidade.",
+   "trecho": "pode, a depender das circunstâncias do caso, justificar redução moderada da mensalidade"
+  },
+  "STJ-949607": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Faculdade cobrou do aluno a diferença entre a mensalidade e a parte paga pelo FIES. O STJ manteve a decisão que considerou a cobrança indevida e deu dano moral, sem reexaminar provas nem contrato.",
+   "trecho": "ilegitimidade da cobrança ao aluno da diferença entre o valor da semestralidade e a parcela financiada pelo FIES"
+  },
+  "STJ-942658": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Dívida do FIES cobrada sem razão. O STJ manteve o banco no processo: ele opera e cobra o financiamento e responde junto com a faculdade. A origem tinha cancelado a dívida, mas negado dano moral.",
+   "trecho": "é parte legítima para figurar no polo passivo das demandas envolvendo o FIES, uma vez que atua como agente financeiro"
+  },
+  "STJ-953131": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Faculdade fechou o curso de engenharia civil. O STJ retirou o dano moral de R$ 15.000,00: a universidade pode extinguir curso, e só indeniza se agir de forma abusiva. Ali houve aviso, devolução e opção de transferência.",
+   "trecho": "sendo devida a indenização apenas se demonstrada conduta desleal ou abusiva, o que não se verifica quando há prévia informação"
+  },
+  "STJ-1486876": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Curso vendido como presencial virou ensino a distância. O STJ manteve a decisão que viu falha no serviço e mandou devolver as mensalidades, sem reexaminar o contrato e as provas.",
+   "trecho": "consumidores matriculados em curso superior presencial que teve sua modalidade alterada para ensino a distância"
+  },
+  "STJ-1487246": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Faculdade cobrava mensalidades de curso superior oferecido sem credenciamento. O STJ manteve a decisão que acolheu a defesa de que ela própria não cumpriu o contrato, sem reexaminar as provas.",
+   "trecho": "demanda de cobrança de mensalidades de curso superior oferecido sem credenciamento perante o órgão competente"
+  },
+  "STJ-940267": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Aluna pediu à faculdade particular o diploma, o certificado e dano moral. O STJ só definiu onde o processo corre: na Justiça Federal, pelo Tema 1.154 do STF, mesmo que o pedido seja apenas de indenização.",
+   "trecho": "atrai a competência da Justiça Federal, conforme entendimento consolidado pelo STF e pelo STJ"
+  },
+  "STJ-000907860": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Demora excessiva para entregar o diploma de curso superior. O STJ manteve a condenação por dano moral e o valor, porque mudar isso exigiria reexaminar as provas.",
+   "trecho": "dano moral decorrente da demora excessiva na expedição do diploma de curso superior"
+  },
+  "TJSC-321775129893205953005864718278": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Faculdade cobrou mensalidade depois do trancamento e pôs o nome da pessoa no cadastro de devedores. O TJSC manteve o dano moral: o trancamento foi provado, e a faculdade não mostrou que faltava alguma formalidade.",
+   "trecho": "TRANCAMENTO DE MATRÍCULA COMPROVADO. AUSÊNCIA DE PROVA DE FORMALIDADE ESPECÍFICA OU DE LEGITIMIDADE DA COBRANÇA."
+  },
+  "TJSC-321781282382813554471678296239": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Aluno não se rematriculou nem foi às aulas e contestou as mensalidades de fevereiro a junho de 2023. O TJSC manteve a cobrança: pelo contrato, a obrigação segue até o cancelamento ou trancamento formal.",
+   "trecho": "a obrigação de pagamento subsiste enquanto não formalizado o cancelamento ou trancamento da matrícula, sendo irrelevante a ausência de frequência às aulas"
+  },
+  "TJSC-321789754869828930459405540134": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Aluna de Medicina desistiu antes do início das aulas, mas a faculdade demorou a concluir o cancelamento. O TJSC afastou mensalidade e multa e mandou devolver o que foi pago, menos a taxa administrativa da matrícula.",
+   "trecho": "O pedido de cancelamento de matrícula formulado antes do início das aulas afasta a exigibilidade de mensalidade e de multa contratual"
+  },
+  "TJSC-321751392046208895507653923435": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Matrícula cancelada antes do início das aulas, e a universidade ficou com a primeira mensalidade. O TJSC mandou devolver em dobro, porque negar o estorno mostrou má-fé. Dano moral foi negado por falta de prova de abalo.",
+   "trecho": "RESISTÊNCIA DO ESTORNO DO VALOR PELA DEMANDADA, NO ENTANTO, QUE REVELA MÁ-FÉ."
+  },
+  "TJSC-321776287005988501807201726424": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Anúncio prometia parcelas fixas de R$ 298,99, sem falar que parte do valor seria diluída nos meses seguintes. O TJSC mandou cumprir a oferta e devolver em dobro o que passou disso. Dano moral foi negado.",
+   "trecho": "O material publicitário apresentado indicava valores fixos promocionais, sem menção à diluição posterior das mensalidades."
+  },
+  "TJSC-321755803071177316580046346559": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Contrato que diluía as três primeiras mensalidades nas parcelas seguintes. O aluno cancelou e foi cobrado do restante. O TJSC manteve a cobrança: as cláusulas eram claras, ele aderiu, e não se provou propaganda enganosa.",
+   "trecho": "DIANTE DA CLAREZA DAS CLÁUSULAS CONTRATUAIS E DA ADESÃO EXPRESSA DO ALUNO"
+  },
+  "TJSC-321756745823684711188396408105": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Estudante desistiu do curso superior e contestou a multa por encerrar o contrato antes do fim. O TJSC manteve a cobrança: a multa estava prevista no contrato, e a dívida existe.",
+   "trecho": "COBRANÇA DE MULTA DEVIDAMENTE ESTABELECIDA EM CLÁUSULA CONTRATUAL. COBRANÇA REGULAR."
+  },
+  "TJSC-321745935616693526486965877483": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Contrato previa multa de 30% por atraso no pagamento. O TJSC reduziu para 2%, limite do Código de Defesa do Consumidor. A multa pode ser somada aos juros de atraso, se os dois estiverem no contrato.",
+   "trecho": "é nula a cláusula penal moratória que estipule percentual superior a 2% do valor da prestação inadimplida"
+  },
+  "TJSC-321734054497496351988805598731": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Aluno de Direito pediu mensalidade menor porque as aulas ficaram remotas na pandemia. O TJSC negou: a universidade não teve grande queda de custos, e o STF (ADPFs 706 e 713) barrou descontos iguais para todos sem olhar cada caso.",
+   "trecho": "DOCUMENTO QUE COMPROVA A AUSÊNCIA DE EXPRESSIVA REDUÇÃO DE CUSTOS PARA A UNIVERDADE NO PERÍODO DA PANDEMIA."
+  },
+  "TJSC-321764974141293661390975766195": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Mensalidades de setembro a dezembro de 2014 foram cobradas dentro dos cinco anos, mas a aluna só foi chamada ao processo quase cinco anos depois. O TJSC reconheceu a prescrição, porque cabia à faculdade informar o endereço certo.",
+   "trecho": "CITAÇÃO QUE SOMENTE OCORREU QUASE CINCO ANOS DEPOIS DO MANEJO DA DEMANDA."
+  },
+  "TJSC-321782492394045670827882010510": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Diploma de curso técnico retido por dívida. O TJSC disse que a retenção é proibida pela Lei 9.870/1999 e manteve a devolução da taxa do diploma, mas negou dano moral e material por falta de prova de prejuízo.",
+   "trecho": "A retenção indevida de diploma por inadimplência configura falha na prestação do serviço educacional, mas não enseja indenização por dano moral sem prova"
+  },
+  "TJSC-321684967225255593972710083870": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Aluno com mensalidades em atraso foi impedido de fazer provas. O TJSC mandou liberar o acesso e deu dano moral: a Lei 9.870/1999 proíbe suspender provas ou reter documentos por causa de dívida.",
+   "trecho": "é medida de rigor a determinação de que a instituição de ensino libere o acesso do aluno à realização das provas e avaliações"
+  },
+  "TJSC-321787257468639841947532277313": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Aluna de Medicina pagava mais que os veteranos. O TJSC manteve a igualação do preço, porque a faculdade não provou custo maior. A devolução ficou só no que saiu do bolso dela; a parte do FIES é ajustada no financiamento.",
+   "trecho": "A repetição do indébito alcança apenas os valores efetivamente desembolsados pela parte autora"
+  },
+  "TJSC-321776459614768116745301107656": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Faculdade encerrou o curso de Direito. O TJSC retirou o dano moral de R$ 10.000,00: ela avisou antes, ofereceu transferência com aproveitamento das matérias e manteve a bolsa.",
+   "trecho": "A autonomia universitária autoriza a extinção de cursos superiores, desde que exercida com prévia comunicação e observância da boa-fé."
+  },
+  "TJSC-321779986305839530945100321562": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Faculdade fechou de repente, sem aviso adequado. O TJSC manteve a devolução do que foi pago sem aula e o dano moral só para quem provou estar matriculado e em dia. A demora no diploma, sem prova de abalo, não gerou indenização.",
+   "trecho": "O encerramento abrupto de curso superior, sem comunicação prévia adequada, configura falha na prestação do serviço e ato ilícito indenizável."
+  },
+  "TJSC-321773851997875199743100099590": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Aluna estudou quatro anos em curso superior sem credenciamento no MEC, e o diploma não vale. O TJSC manteve a condenação das duas empresas, inclusive da que dizia só ceder o espaço, e o dano moral (Súmula 595 do STJ).",
+   "trecho": "INVESTIMENTO DE 4 ANOS DE ESTUDO EM CURSO COMPLETAMENTE INVÁLIDO."
+  },
+  "TJSC-321756716601992396255475003635": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Aluna do FIES foi reprovada e refez a matéria no semestre seguinte, fora do valor financiado. O TJSC aceitou a cobrança e a inscrição no cadastro de devedores: cabe ao estudante atualizar o contrato do FIES e conferir os valores.",
+   "trecho": "É dever do estudante proceder ao aditamento do contrato de financiamento estudantil (FIES)"
+  },
+  "TJSC-321756666202149546700037443381": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Aluno pagou duas mensalidades antes de o FIES sair, e a faculdade demorou a devolver. O valor voltou por acordo em audiência. O TJSC negou dano moral: o atraso, sem outra prova, foi só aborrecimento.",
+   "trecho": "DEVOLUÇÃO DOS VALORES REALIZADA MEDIANTE ACORDO REALIZADO EM AUDIÊNCIA."
+  },
+  "TJSC-321734027348032802325958468659": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Curso de Medicina cobrava mensalidade cheia de quem fazia só parte das matérias. O TJSC considerou a cobrança abusiva e manteve a multa de R$ 50.000,00 para o caso de a faculdade não cumprir a ordem.",
+   "trecho": "ABUSIVIDADE DA COBRANÇA DAS MENSALIDADES EM MODALIDADE FIXA (VALOR INTEGRAL SEM CONSIDERAR O NÚMERO DE DISCIPLINAS E A CARGA HORÁRIA EFETIVAMENTE CURSADAS)"
+  },
+  "TJSC-321790363943549245363296325089": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Faculdade negou bolsa do ProUni por erro na conta da renda: somou transferências entre parentes, benefício assistencial e verba de rescisão. O TJSC manteve o dano moral, pois a aluna perdeu o semestre e trocou de faculdade.",
+   "trecho": "O erro no cálculo da renda familiar, nestes moldes, resultou na negativa indevida da bolsa de estudos"
+  },
+  "TJSC-321684841053865309311398320058": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Aluna de Medicina se formou antes, na pandemia, e não quis pagar o último semestre. O TJSC negou: a lei não reduziu o curso, e ela escolheu a formatura antecipada sabendo das condições da faculdade.",
+   "trecho": "OPTANDO LIVREMENTE PELA FORMATURA ANTECIPADA, DECLAROU CIÊNCIA E ANUÊNCIA A TODAS AS CONDIÇÕES EXIGIDAS PELA INSTITUIÇÃO DE ENSINO"
+  },
+  "TJSC-321796916509538255210263238199": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Demora na entrega de diploma. O TJSC manteve o caso na Justiça Estadual: para ele, o Tema 1.154 do STF não se aplica quando se discute só a falha no serviço, e não o credenciamento, o curso ou a validade do diploma.",
+   "trecho": "MAS FALHA NA PRESTAÇÃO DO SERVIÇO DECORRENTE DA DEMORA NA DISPONIBILIZAÇÃO DO DOCUMENTO"
+  },
+  "TJSC-321755721439739777550831937102": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Pedido de colação de grau, diploma e dano moral contra faculdade particular. O TJSC anulou a sentença e mandou o processo para a Justiça Federal, pelo Tema 1.154 do STF.",
+   "trecho": "HIPÓTESE DOS AUTOS QUE VERSA SOBRE A COLAÇÃO DE GRAU, EXPEDIÇÃO DE DIPLOMA E CERTIFICADO DE CONCLUSÃO DE CURSO"
   }
  },
  "resumo": {
-  "frase": "A relação entre estudante e faculdade privada é de consumo, o que obriga a instituição a cumprir a oferta, informar com transparência, ajustar cobranças à carga horária pactuada e responder por curso irregular ou descredenciado (Súmula 595). Por outro lado, os tribunais validam a cobrança quando há matrícula sem cancelamento formal, admitem recusar rematrícula por inadimplência legítima ao fim do semestre e negam descontos automáticos sem prova de desequilíbrio.",
+  "frase": "Depende. Vale o preço anunciado, e curso irregular ou cobrança errada gera devolução. Mas a mensalidade corre até o cancelamento formal da matrícula, e quem deve pode ter a rematrícula negada no fim do semestre. Provas e documentos não podem ser retidos por dívida.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Mensalidades: vinculação à oferta, carga horária e cobrança regular",
-    "texto": "Nos casos lidos do TJSC, a autonomia universitária não autoriza cobrar acima do valor ofertado [TJSC-321789154218236866896423806143], exigir mensalidade fixa integral de quem aproveitou disciplinas de curso anterior [TJSC-321777907792605701707361679922] ou descumprir cláusula de recálculo pela carga horária cursada, com devolução em dobro quando há conduta contrária à boa-fé (Tema 929) [TJSC-321795292867913958501068574703] [TJSC-321779992715638165885783174465]. Sem prova da matrícula ou da inclusão de disciplinas extras, o acréscimo é cortado [TJSC-321756728604794027276634389102] [TJSC-inf5002339112023824012520261126]. Já quando há contratação e serviço disponibilizado sem trancamento ou cancelamento formal, STJ e TJSC mantêm a cobrança [STJ-1520496] [TJSC-321754936483100607778457456334], e o TJSC não presume ilegalidade na diferença entre calouros e veteranos antes da defesa da faculdade [TJSC-321797589793354068330260207314]."
+    "titulo": "Quanto a faculdade pode cobrar",
+    "texto": "Vale o preço anunciado [TJSC-321789154218236866896423806143]. Diluir parte do valor nas parcelas seguintes exige aviso claro [TJSC-321776287005988501807201726424]; com ele, a cobrança foi aceita [TJSC-321755803071177316580046346559]. Quem faz só parte das matérias paga proporcional [TJSC-321777907792605701707361679922] [TJSC-321734027348032802325958468659]. Cobrar mais do calouro que do veterano só com planilha que prove custo maior [STJ-929339] [TJSC-321787257468639841947532277313]; com a prova, o STJ aceitou [STJ-000870699]. Logo no início do processo, antes de ouvir a faculdade, o TJSC negou igualar o preço [TJSC-321797589793354068330260207314]. Cobrança indevida pode voltar em dobro [TJSC-321795292867913958501068574703] [TJSC-321779992715638165885783174465]."
    },
    {
-    "titulo": "Rematrícula, inadimplência, FIES e bolsas de estudo",
-    "texto": "Pela Lei 9.870/1999, o TJSC considera legítima a recusa de rematrícula ao fim do semestre quando há débito real [TJSC-321781282382813554471682140403] [TJSC-321779444946945217508339350286]. Mas a recusa é derrubada quando o débito nasce de cobrança indevida, erro de boletos da faculdade ou conduta contraditória envolvendo o FIES [TJSC-321774438349116448284338736126] [TJSC-321684370140321710469032811677] [STJ-000900529]. Em bolsas e FIES, o STJ manteve a restituição por falta de aviso claro sobre o prazo de bolsa de R$ 900,00 [STJ-1433447] e o TJSC mandou devolver em dobro diferença de bolsa UNIEDU de 98,29% calculada sobre valor defasado [TJSC-321774438349116448284338736126], mas negou cancelar mensalidades quando não se provou omissão da faculdade sobre restrição de programa público [TJSC-321795717631889988682276666870]."
+    "titulo": "Trancar, desistir ou cancelar",
+    "texto": "Faltar às aulas não encerra o contrato: sem pedido formal de cancelamento ou trancamento, a mensalidade continua [TJSC-321781282382813554471678296239] [STJ-1520496]. Se o trancamento foi provado, cobrar e pôr o nome no cadastro de devedores gerou dano moral [TJSC-321775129893205953005864718278]. Desistir antes do início das aulas afastou mensalidade e multa [TJSC-321789754869828930459405540134]. Depois do início, a multa prevista no contrato foi mantida [TJSC-321756745823684711188396408105]; o STJ não reviu uma de 30% sobre as parcelas que faltavam [STJ-1438660]."
    },
    {
-    "titulo": "Curso descredenciado ou irregular e transferência de alunos",
-    "texto": "Quando a faculdade é descredenciada pelo MEC e não transfere o aluno nem prova que as disciplinas foram aproveitadas em outra instituição, o STJ reconhece inadimplemento total e manda devolver todas as mensalidades pagas [STJ-000829905]. No TJSC, migrações sucessivas entre instituições que interromperam a graduação e tornaram a formação irregular geraram rescisão, restituição, dano moral e responsabilidade solidária de todas as rés da cadeia (Súmula 595) [TJSC-321778867243443238357980376849]."
+    "titulo": "Dívida, provas e rematrícula",
+    "texto": "Pela Lei 9.870/1999, a faculdade não pode barrar provas nem reter documentos de quem deve [TJSC-321684967225255593972710083870]. No fim do semestre, pode negar a rematrícula [TJSC-321781282382813554471682140403] [TJSC-321779444946945217508339350286], salvo se a dívida veio de cobrança errada ou de erro dela [TJSC-321774438349116448284338736126] [TJSC-321684370140321710469032811677]. O prazo para cobrar é de cinco anos [STJ-957864] e pode se perder se o aluno demora a ser chamado ao processo por falha da faculdade [TJSC-321764974141293661390975766195]. Multa por atraso: até 2% [TJSC-321745935616693526486965877483]."
    },
    {
-    "titulo": "Atraso na entrega do diploma e competência da Justiça Federal",
-    "texto": "O STJ, aplicando o Tema 1.154 do STF, afirma que compete à Justiça Federal julgar disputas contra faculdades privadas do Sistema Federal de Ensino sobre expedição ou atraso de diploma, histórico escolar e colação antecipada [STJ-000910697]. Nos casos lidos do TJSC, atraso de 3 anos e 4 meses (acima dos 60 dias da Portaria 1.095/2018 do MEC) e adiamento da colação na hora do evento geraram dano moral de R$ 10.000,00 e R$ 5.000,00 [TJSC-321756761974392997819915774971] [TJSC-321756647729471881078075112654]. Porém, outros julgados do TJSC afastaram o dano moral presumido no atraso do diploma quando não houve prova concreta de abalo, mesmo determinando a emissão do documento [TJSC-321719858552708935150246453637] [TJSC-321753298890040834496831831794]."
+    "titulo": "Diploma atrasado ou retido",
+    "texto": "O prazo é de 60 dias a partir da colação de grau, por portaria do MEC de 2018 [TJSC-321756761974392997819915774971]. Uma espera de 3 anos e 4 meses rendeu R$ 10.000,00 [TJSC-321756761974392997819915774971], mas sem prova de abalo o TJSC negou dano moral [TJSC-321719858552708935150246453637] [TJSC-321779986305839530945100321562]. Colação adiada só na hora da cerimônia rendeu R$ 5.000,00 [TJSC-321756647729471881078075112654]. Para o STJ, essa ação corre na Justiça Federal, mesmo por atraso [STJ-000910697] [STJ-940267]. O TJSC já seguiu isso [TJSC-321755721439739777550831937102], mas em dezembro de 2026 ficou com um caso só de demora [TJSC-321796916509538255210263238199]."
    },
    {
-    "titulo": "Redução de mensalidades na pandemia de Covid-19",
-    "texto": "No STJ, a redução das mensalidades de Medicina durante a pandemia não é automática: a 3ª Turma julgou improcedentes pedidos baseados em alegação genérica de menor custo do ensino remoto ou quando a faculdade provou gastos de adaptação e reposição das aulas práticas [STJ-958406] [STJ-929969]. Em sentido oposto, a mesma turma manteve o desconto quando a faculdade transferiu o curso (mais de 60% prático) para o remoto sem repor a prática presencial, com queda de custos e lucro substancial [STJ-000899541]."
+    "titulo": "Curso irregular, fechado ou alterado",
+    "texto": "A faculdade responde, mesmo sem culpa, por curso não reconhecido pelo MEC se não avisou o aluno antes (Súmula 595) [TJSC-321773851997875199743100099590]. Se foi descredenciada, não garantiu a transferência e o aluno não aproveitou as matérias, devolve o que ele pagou [STJ-000829905]. As empresas envolvidas respondem juntas [TJSC-321778867243443238357980376849]. Trocar aula presencial por ensino a distância também gerou devolução [STJ-1486876]. Fechar o curso, com aviso prévio e opção de transferência, não gera dano moral [STJ-953131] [TJSC-321776459614768116745301107656]; fechar de repente gerou [TJSC-321779986305839530945100321562]."
+   },
+   {
+    "titulo": "FIES, ProUni e bolsas",
+    "texto": "No FIES, cobrar do aluno a diferença entre a mensalidade e a parte financiada gerou dano moral [STJ-949607]. O banco que opera o contrato também pode ser processado [STJ-942658]. Já a matéria repetida, fora do valor financiado, foi cobrada da aluna, a quem cabe atualizar o contrato [TJSC-321756716601992396255475003635]. Negar ProUni por erro na conta da renda gerou dano moral [TJSC-321790363943549245363296325089]. Bolsa com prazo curto exige aviso claro [STJ-1433447]. Não conseguir bolsa pública não cancela as mensalidades, se não houver prova de que a faculdade enganou o aluno [TJSC-321795717631889988682276666870]."
+   },
+   {
+    "titulo": "Desconto por causa da pandemia",
+    "texto": "Não é automático: é preciso provar desequilíbrio no caso. O TJSC cita as ações em que o STF barrou descontos iguais para todos (ADPFs 706 e 713) [TJSC-321734054497496351988805598731]. Em Medicina, o STJ negou quando a faculdade repôs as aulas práticas [STJ-958406] [STJ-951337] e manteve o desconto quando ela não repôs e lucrou mais [STJ-000899541]. Admite redução moderada, conforme o caso [STJ-955177]. Quem escolheu se formar antes teve de pagar o último semestre [TJSC-321684841053865309311398320058]."
    }
   ],
   "favor": [
+   "STJ-929339",
    "STJ-000829905",
-   "STJ-000899541",
-   "TJSC-321774438349116448284338736126",
-   "TJSC-321756761974392997819915774971",
+   "STJ-949607",
    "TJSC-321789154218236866896423806143",
-   "TJSC-321777907792605701707361679922"
+   "TJSC-321777907792605701707361679922",
+   "TJSC-321775129893205953005864718278"
   ],
   "contra": [
    "STJ-958406",
-   "STJ-929969",
+   "STJ-953131",
    "STJ-1520496",
    "TJSC-321781282382813554471682140403",
-   "TJSC-321779444946945217508339350286",
+   "TJSC-321781282382813554471678296239",
    "TJSC-321719858552708935150246453637"
   ],
   "tribunais": {
-   "STJ": "Determina devolução integral das mensalidades quando a faculdade descredenciada pelo MEC não garante transferência nem aproveitamento das matérias [STJ-000829905]. Na pandemia, nega desconto automático em Medicina se houve custos extras e reposição prática [STJ-958406], mas mantém a redução quando a prática não foi reposta e houve desequilíbrio comprovado [STJ-000899541]. Em diploma e histórico, fixa competência da Justiça Federal (Tema 1.154) [STJ-000910697] e aplica Súmulas 5 e 7 em cobranças e FIES [STJ-1433447].",
-   "TJSC": "Pelo CDC, impõe o valor ofertado [TJSC-321789154218236866896423806143], manda ajustar mensalidades à carga horária cursada [TJSC-321777907792605701707361679922] e devolve em dobro cobranças indevidas em bolsas ou reajustes [TJSC-321774438349116448284338736126]. Valida a recusa de rematrícula quando há débito real [TJSC-321781282382813554471682140403]. No atraso de diploma, concede dano moral em demora longa como 3 anos e 4 meses, mas exige prova de abalo em outros casos [TJSC-321756761974392997819915774971].",
-   "relacao": "igual",
-   "comparacao": "Os dois tribunais aplicam o Código de Defesa do Consumidor aos contratos de ensino superior, protegendo o estudante contra falhas graves, cobranças sem transparência e cursos irregulares, mas exigindo prova concreta de desequilíbrio e mantendo cobranças quando o serviço foi disponibilizado sem cancelamento."
+   "STJ": "Só aceita preço diferente entre calouro e veterano com prova do custo [STJ-929339] [STJ-000870699]. Manda devolver as mensalidades quando a faculdade é descredenciada e não transfere o aluno [STJ-000829905], mas aceita fechar curso com aviso e opções [STJ-953131]. Não dá desconto automático pela pandemia [STJ-958406]. Envia à Justiça Federal as ações sobre diploma, inclusive por atraso [STJ-000910697]. Em vários casos lidos, não reexaminou provas nem contrato.",
+   "TJSC": "Faz valer o preço anunciado [TJSC-321789154218236866896423806143] e a cobrança proporcional às matérias [TJSC-321777907792605701707361679922]. Exige pedido formal para a mensalidade parar [TJSC-321781282382813554471678296239] e aceita negar a rematrícula por dívida real [TJSC-321781282382813554471682140403]. No atraso do diploma, pede prova do abalo, com exceções [TJSC-321719858552708935150246453637] [TJSC-321756761974392997819915774971], e em um caso de 2026 não enviou a ação à Justiça Federal [TJSC-321796916509538255210263238199].",
+   "relacao": "parte",
+   "comparacao": "Os dois seguem a mesma linha sobre preço de calouro e veterano, fim de curso, pandemia e cobrança até o cancelamento formal. A diferença lida está no diploma atrasado: o STJ manda a ação para a Justiça Federal, e o TJSC já fez isso, mas também já ficou com um caso em que só se discutia a demora."
   }
  },
  "retrato": {
-  "ate": "2026-12-17",
+  "ate": "2026-12-18",
   "tribunais": {
    "STJ": {
-    "total": 7,
+    "total": 56,
     "placar": {
-     "outro": 1,
-     "aceitou": 3,
-     "negou": 2,
-     "nao_conheceu": 1
+     "outro": 2,
+     "nao_conheceu": 18,
+     "negou": 22,
+     "aceitou": 12,
+     "em_parte": 2
     }
    },
    "TJSC": {
-    "total": 146,
+    "total": 742,
     "placar": {
-     "negou": 88,
-     "outro": 7,
-     "em_parte": 24,
-     "aceitou": 26,
-     "nao_identificado": 1
+     "negou": 486,
+     "aceitou": 92,
+     "outro": 43,
+     "em_parte": 101,
+     "nao_conheceu": 5,
+     "nao_identificado": 15
     }
    }
   },
   "internos": {
-   "TJSC": {
-    "total": 9,
+   "STJ": {
+    "total": 82,
     "placar": {
-     "negou": 9
+     "aceitou": 32,
+     "em_parte": 2,
+     "negou": 45,
+     "nao_conheceu": 2,
+     "outro": 1
     }
    },
-   "STJ": {
-    "total": 7,
+   "TJSC": {
+    "total": 89,
     "placar": {
-     "negou": 7
+     "em_parte": 2,
+     "negou": 81,
+     "outro": 3,
+     "aceitou": 2,
+     "nao_conheceu": 1
     }
    }
   },
