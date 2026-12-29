@@ -71,7 +71,7 @@ const diferenca = (t, estado) => (estado ? DIFERE[t.estados?.[estado]] && `${est
 export const listaTemas = (temas, inteiro = false, estado = "") => `<ul class="temas">${temas.map((t) => `<li><a href="${paginaTema(esc(t.slug))}"><b>${esc(t.titulo)}</b>${inteiro ? `<span>${esc(assuntos(t.assuntos, 90).replace(/^./, (c) => c.toUpperCase()))}</span>${diferenca(t, estado) ? `<small>${esc(diferenca(t, estado))}</small>` : ""}` : ""}</a></li>`).join("")}</ul>`;
 
 // Página de temas: as áreas e, embaixo, a lista da que está aberta. As outras ficam escondidas no HTML, e não de fora, para o buscador achar o link de cada tema.
-export const areaComTemas = (a, l, escondida = false, estado = "") => `<section class="area" data-area="${esc(a)}"${escondida ? " hidden" : ""}><h2 class="secao">${esc(a)}</h2>${listaTemas(l.filter((t) => t.area === a), true, estado)}</section>`;
+export const areaComTemas = (a, l, escondida = false, estado = "") => `<section class="area"${escondida ? " hidden" : ""}><h2 class="secao">${esc(a)}</h2>${listaTemas(l.filter((t) => t.area === a), true, estado)}</section>`;
 // A área aberta: com muitos temas, cada divisória abre a lista dela. `abertas`: as que já estavam abertas ao voltar para a página.
 export const pastaDaArea = (area, temas, estado = "", abertas = []) => separar(area, temas).map(([nome, l]) => nome
   ? `<details class="divisoria" data-divisoria="${esc(nome)}"${abertas.includes(nome) ? " open" : ""}><summary><h2>${esc(nome)}</h2><small>${l.length}<span class="so-leitor"> ${l.length === 1 ? "tema" : "temas"}</span></small></summary>${listaTemas(l, true, estado)}</details>`

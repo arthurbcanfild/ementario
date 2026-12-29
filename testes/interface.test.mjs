@@ -249,7 +249,7 @@ test("página do tema para os buscadores: título, assuntos, pergunta e resumo j
   const T = { slug: "a", titulo: "Voo & atraso", area: "Consumidor", pergunta: "Cabe $& indenização?", assuntos: ["Prova", "Dano $&"], dim: { tribunal: ["STJ", "TJSC"] }, mudou: [], leis: [], docs: [{ uid: "STJ-1", processo: "REsp 1234567", tribunal: "STJ", julgado: "2025-02-01", link: "https://exemplo/?a=1&b=2" }],
     texto: { frase: "Só com <prova>.", conclusivo: true, lidos: 3, de: ["STJ"], feito: "2026-12-01", pontos: [{ titulo: "Prova", texto: "Vale R$ 5.000,00 [STJ-1]. Outro [STJ-9]." }] } };
   const h = comResumo(paginaDoTema(fs.readFileSync("site/tema.html", "utf8"), T), T);
-  assert.ok(h.includes('id="titulo">Voo &#38; atraso</h1>') && h.includes('id="assuntos">Assuntos: prova e dano $&#38;.</p>') && h.includes('<h3 class="principal">Cabe $&#38; indenização?</h3><p class="frase">') && h.includes("Só com &#60;prova&#62;.") && h.includes('class="so-resumo"') && h.includes('<body data-area="Consumidor">'));
+  assert.ok(h.includes('id="titulo">Voo &#38; atraso</h1>') && h.includes('id="assuntos">Assuntos: prova e dano $&#38;.</p>') && h.includes('<h3 class="principal">Cabe $&#38; indenização?</h3><p class="frase">') && h.includes("Só com &#60;prova&#62;.") && h.includes('class="so-resumo"'));
   assert.match(h, /Vale R\$\u00a05\.000,00 \(<a class="cita"[^>]*>REsp 1\.234\.567, <span>01\/02\/2025<\/span><\/a>\)\. Outro\./); assert.ok(!/\[STJ-/.test(h)); assert.equal(citasDe(T).cita("STJ-9"), "");
   // cada tópico vem fechado, mas com o texto inteiro no HTML, para o buscador ler
   assert.match(h, /<details class="ponto"><summary><h3>Prova<\/h3><\/summary><p>Vale/); assert.ok(!h.includes('id="abrirPontos"'));
@@ -311,11 +311,18 @@ test("modo escuro: toda página escolhe a cor antes de carregar o estilo, e nenh
   for (const f of fs.readdirSync("site").filter((x) => x.endsWith(".html"))) { const h = fs.readFileSync(`site/${f}`, "utf8"); assert.ok(h.includes('<script src="cor.js"></script>\n<link rel="stylesheet" href="estilo.css">'), f); }
   const cor = fs.readFileSync("site/cor.js", "utf8"); assert.match(cor, /querySelector\("\.abas"\)\?\.prepend\(b\)/); assert.doesNotMatch(fs.readFileSync("site/estilo.css", "utf8"), /\.cor-topo \{[^}]*display: none/); // o botão fica no topo, também no celular
   const css = fs.readFileSync("site/estilo.css", "utf8"), semVariaveis = css.replace(/--[\w-]+:[^;}]*/g, "").replace("color: #0e2b2f", ""); assert.doesNotMatch(semVariaveis, /#[0-9a-f]{3,6}\b(?=[^{}]*\})|rgb\(/i);
-  const nomes = (b) => [...b.matchAll(/data-area="([^"]+)"\] \{/g)].map((m) => m[1]).sort(), [claro, escuro] = css.split("@media screen {"); assert.deepEqual(nomes(escuro.split("\n}\n")[0]), nomes(claro));
+// as pastas têm uma cor só: nenhuma área ganha cor própria
+  assert.doesNotMatch(css, /data-area=/); assert.equal([...css.matchAll(/--capa: #/g)].length, 2);
 });
 
 test("a lista de tribunais e as sugestões ficam por cima do que vem abaixo do topo", () => {
   // view-transition-name isola a camada do topo; sem z-index nela, um cartão posicionado mais abaixo cobria a lista
   const css = fs.readFileSync("site/estilo.css", "utf8"), regra = /\.topo \.capa \{([^}]*view-transition-name[^}]*)\}/.exec(css);
   assert.ok(regra); assert.match(regra[1], /position: relative/); assert.match(regra[1], /z-index: [1-9]/);
+});
+
+test("toda área dos temas tem desenho, e a falta de um não quebra a lista", async () => {
+  const { icone, temIcone } = await import("../site/icones.js"), temas = JSON.parse(fs.readFileSync("temas/temas.json", "utf8"));
+  for (const a of new Set(temas.map((t) => t.area))) assert.ok(temIcone(a), a);
+  assert.match(icone("Área nova", "caso-novo"), /<svg class="icone".*<path/);
 });

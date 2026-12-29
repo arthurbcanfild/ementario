@@ -43,7 +43,7 @@ export function ligarTrecho({ carregar, temas, contar, pesquisar, verMinuta, ver
     caixa.innerHTML = !texto ? "" : !achados.length ? `<p class="nota">${citados.length ? `Encontramos ${citados.length} ${citados.length === 1 ? "julgado citado" : "julgados citados"} no texto. Toque em Conferir abaixo para verificar na base.` : "Nenhum assunto reconhecido. Cole uma parte com os fatos, os pedidos ou os fundamentos."}</p>` :
       `<h3>Assuntos no seu trecho</h3><p class="nota">Toque nos que quer pesquisar. Com dois ou mais, aparecem primeiro os acórdãos que tratam de todos.</p>
       <div class="assuntos">${achados.map((a) => `<button type="button" data-t="${esc(a.texto)}" aria-pressed="${escolhidos.includes(a.texto)}">${esc(a.texto)}</button>`).join("")}</div>` +
-      prontos.map((t) => `<a class="tema-pronto" data-area="${esc(t.area)}" href="${paginaTema(esc(t.slug))}"><b>${esc(t.titulo)}</b>Tema pronto, com resumo e decisões dos dois lados</a>`).join("");
+      prontos.map((t) => `<a class="tema-pronto" href="${paginaTema(esc(t.slug))}"><b>${esc(t.titulo)}</b>Tema pronto, com resumo e decisões dos dois lados</a>`).join("");
     atualizarBotao();
   }
   async function abrir(texto) {

@@ -28,19 +28,18 @@ export function ligarMinuta({ buscar, buscador, cobertura, tribunaisSelecionados
     const novos = t.r?.total ? await t.r.pagina(t.docs.length, quantos) : []; t.docs.push(...novos); return novos;
   }
   const itens = (t, docs, de) => docs.map((d, i) => itemAcordao(d, destaques(d.ementa, t.r.consulta), de + i, { tam: 240, consulta: t.r.consulta })).join("");
-  const materia = (t) => Object.entries(t.r?.facetas.materia ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
   const resumo = (t) => { if (!t.r) return "Procurando…"; const { total, placar } = t.r; if (!total) return "Nenhum acórdão com tudo isso"; const [k] = chavesDe(placar).sort((a, b) => placar[b] - placar[a]);
     return `${num(total)} ${total === 1 ? "acórdão" : "acórdãos"}${total === 1 ? `, que ${RESULTADOS[k].placar[0]}` : `, ${porCento(placar[k], total)} ${RESULTADOS[k].placar[1]}`}`; };
   function dentro(t, i) {
     const q = consulta(t);
     return `<p class="rotulo" id="rot${i}">Assuntos usados na pesquisa</p><div class="assuntos" role="group" aria-labelledby="rot${i}">${opcoes(t).map((o) => `<button type="button" data-q="${esc(o.q)}" aria-pressed="${t.usa.has(o.q)}">${esc(o.rotulo)}</button>`).join("")}</div>` +
-      t.prontos.map((p) => `<a class="tema-pronto" data-area="${esc(p.area)}" target="_blank" href="${paginaTema(esc(p.slug))}"><b>${esc(p.titulo)}</b><span>Já há um tema pronto, com resumo e súmulas. <u>Ver o tema</u></span></a>`).join("") +
+      t.prontos.map((p) => `<a class="tema-pronto" target="_blank" href="${paginaTema(esc(p.slug))}"><b>${esc(p.titulo)}</b><span>Já há um tema pronto, com resumo e súmulas. <u>Ver o tema</u></span></a>`).join("") +
       (t.r?.total ? `${faixa(t.r.placar)}<ol class="lista">${itens(t, t.docs, 0)}</ol><div class="linha-botoes">${t.docs.length < t.r.total ? `<button class="botao" type="button" data-mais>Mostrar mais ${VEZ}</button>` : ""}<button class="botao leve" type="button" data-pesquisar>Filtrar na pesquisa</button></div>` :
         `<p>${q ? "Nenhum acórdão da base trata de tudo isso junto. Desmarque um dos assuntos." : "Marque ao menos um assunto."}</p>`);
   }
   function pintar(i) {
     const t = topicos[i], caixa = tela.querySelector(`[data-topico="${i}"]`); if (!caixa) return;
-    caixa.dataset.area = materia(t); caixa.querySelector("summary small").textContent = resumo(t); caixa.querySelector(".dentro").innerHTML = t.r ? dentro(t, i) : "";
+    caixa.querySelector("summary small").textContent = resumo(t); caixa.querySelector(".dentro").innerHTML = t.r ? dentro(t, i) : "";
   }
   const rotuloSituacao = {
     encontrado: ["Encontrado na base", "citacao-ok"],

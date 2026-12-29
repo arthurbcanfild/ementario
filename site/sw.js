@@ -19,6 +19,7 @@ const ESSENCIAIS = [
   "preferencias-leitura.js",
   "config.js",
   "formatar.js",
+  "icones.js",
   "guardados.js",
   "pecas.js",
   "comparacao-acordaos.js",

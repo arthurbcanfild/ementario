@@ -274,7 +274,7 @@ function desenharTema(r, n) {
       $("temaPronto").innerHTML = `<a class="relacionado" href="${url}">Tema relacionado · ${esc(tema.titulo)}</a>`;
       return;
     }
-    $("temaPronto").innerHTML = `<section class="tema-pronto" data-area="${esc(tema.area)}"><details><summary><b>Súmulas e teses sobre isso</b><span>${esc(l.map((x) => x.nome).join(" e "))}</span></summary>${l.map((x) => `<h2>${esc(x.nome)}</h2><p>${esc(resumo(x.texto))}</p>`).join("")}</details><a href="${url}">Ver o tema completo</a></section>`;
+    $("temaPronto").innerHTML = `<section class="tema-pronto"><details><summary><b>Súmulas e teses sobre isso</b><span>${esc(l.map((x) => x.nome).join(" e "))}</span></summary>${l.map((x) => `<h2>${esc(x.nome)}</h2><p>${esc(resumo(x.texto))}</p>`).join("")}</details><a href="${url}">Ver o tema completo</a></section>`;
   };
   caixa([]); return () => r.total && teses().then((l) => { const achou = tesesDaPesquisa(r.consulta.grupos, l); if (n === vez && achou.length) caixa(achou); }).catch(() => {}); // sem a lista de teses, fica só o tema
 }

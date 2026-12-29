@@ -5,7 +5,7 @@ import { esc, dataBr, processoBr, paginaTema, num } from "./formatar.js";
 import { $, recado, copiar } from "./pecas.js";
 import { docxPeca } from "./relatorio.js";
 import { montarPeca, textoDaPeca, lacunas, camposAtivos, camposDasPartes, camposDoJuizo, marcadosDeInicio, contagem, fraseDaContagem, valorDaCausa, emReais, lerValor, PRIORIDADES } from "./nucleo/peticao.js";
-import { htmlModelos } from "./modelos.js";
+import { htmlModelos, abasDoLado } from "./modelos.js";
 import "./guardados.js";
 
 const url = new URL(location.href), slug = (url.searchParams.get("t") ?? "").replace(/[^a-z0-9-]/g, ""), ficha = $("ficha"), folha = $("folha");
@@ -77,15 +77,30 @@ function argumento(a) {
 }
 function desenharFicha() {
   const L = M[lado], lidas = new Set(L.argumentos.flatMap((a) => [...a.aceitou, ...a.recusou])).size;
-  ficha.innerHTML = `${M.avisos?.length ? `<div class="aviso"><div><p>${esc(M.avisos[0])}</p>${M.avisos.length > 1 ? `<details><summary>${M.avisos.length > 2 ? `Mais ${M.avisos.length - 1} avisos` : "Mais um aviso"} sobre este caso</summary>${M.avisos.slice(1).map((x) => `<p>${esc(x)}</p>`).join("")}</details>` : ""}</div></div>` : ""}
-    <section aria-labelledby="hFatos"><h2 id="hFatos">Fatos</h2><p class="nota">Deixe em branco o que não souber. O espaço sai marcado em amarelo no Word.</p><div class="campos inteira" id="camposFatos"></div></section>
-    <section aria-labelledby="hArg"><h2 id="hArg">Argumentos</h2><p class="nota">Marque só o que combina com o seu caso. A contagem vem de ${num(lidas)} decisões do STJ e do TJSC lidas para este tema. Ela mostra o que já foi aceito, não o que vai acontecer.</p>${L.argumentos.map(argumento).join("")}<p><a href="${paginaTema(slug)}">Ver o tema completo, com números e todas as decisões</a></p></section>
-    <details class="ajuste" id="abaPartes"><summary>Partes, cidade e juízo<small></small></summary><div class="opcao" id="camposPartes"></div></details>
-    <details class="ajuste"><summary>Como citar as decisões</summary><div class="opcao campos inteira"><label><span>Cada decisão aparece com</span><select data-op="citacao">${[["trecho", "Trecho da ementa que decide o ponto"], ["ementa", "Ementa inteira"], ["referencia", "Só a referência"]].map(([k, n]) => `<option value="${k}" ${est.op.citacao === k ? "selected" : ""}>${n}</option>`).join("")}</select></label><label class="confere"><input type="checkbox" data-op="lista" ${est.op.lista ? "checked" : ""}><span>Lista em ABNT no fim, com o link oficial de cada decisão</span></label></div></details>
-    <details class="ajuste"><summary>Documentos para juntar</summary><ul class="opcao">${L.provas.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
+  $("argumentos").innerHTML = `${M.avisos?.length ? `<div class="aviso"><div><p>${esc(M.avisos[0])}</p>${M.avisos.length > 1 ? `<details><summary>${M.avisos.length > 2 ? `Mais ${M.avisos.length - 1} avisos` : "Mais um aviso"} sobre este caso</summary>${M.avisos.slice(1).map((x) => `<p>${esc(x)}</p>`).join("")}</details>` : ""}</div></div>` : ""}
+    <h2 id="hArg">Argumentos</h2><p class="nota">Marque só o que combina com o seu caso. A contagem vem de ${num(lidas)} decisões do STJ e do TJSC lidas para este tema. Ela mostra o que já foi aceito, não o que vai acontecer.</p>${L.argumentos.map(argumento).join("")}<p><a href="${paginaTema(slug)}">Ver o tema completo, com números e todas as decisões</a></p>${seguinte("argumentos")}`;
+  $("fatos").innerHTML = `<h2 id="hFatos">Fatos</h2><p class="nota">Deixe em branco o que não souber. O espaço sai marcado em amarelo no Word.</p><div class="campos inteira" id="camposFatos"></div>${seguinte("fatos")}`;
+  $("partes").innerHTML = `<h2 id="hPartes">Partes, cidade e juízo</h2><div id="camposPartes"></div>${seguinte("partes")}`;
+  $("peticao").innerHTML = `<h2>Documentos para juntar</h2><ul class="provas">${L.provas.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+    <h2>Como citar as decisões</h2><div class="campos inteira"><label><span>Cada decisão aparece com</span><select data-op="citacao">${[["trecho", "Trecho da ementa que decide o ponto"], ["ementa", "Ementa inteira"], ["referencia", "Só a referência"]].map(([k, n]) => `<option value="${k}" ${est.op.citacao === k ? "selected" : ""}>${n}</option>`).join("")}</select></label><label class="confere"><input type="checkbox" data-op="lista" ${est.op.lista ? "checked" : ""}><span>Lista em ABNT no fim, com o link oficial de cada decisão</span></label></div>
     <button class="botao texto" type="button" id="apagar">Apagar o que escrevi</button>`;
-  desenharFatos(); desenharPartes();
+  desenharFatos(); desenharPartes(); mostrarPasso();
 }
+
+// ---------- quatro passos, um de cada vez; o passo fica no endereço, para o "voltar" do celular funcionar
+const PASSOS = ["argumentos", "fatos", "partes", "peticao"], passoAtual = () => (PASSOS.includes(location.hash.slice(1)) ? location.hash.slice(1) : PASSOS[0]);
+const irPara = { argumentos: () => "Ir para os fatos", fatos: () => "Ir para as partes", partes: () => (lado === "autor" ? "Ver a petição" : "Ver a contestação") };
+function seguinte(p) { return `<button type="button" class="botao cheio seguinte" data-ir-para="${PASSOS[PASSOS.indexOf(p) + 1]}">${irPara[p]()}</button>`; }
+function mostrarPasso(rolar = false) {
+  const p = passoAtual(); document.body.dataset.passo = p;
+  for (const s of ficha.children) s.classList.toggle("fora-da-leitura", s.id !== p);
+  for (const a of $("passos").querySelectorAll("a")) { if (a.hash === `#${p}`) a.setAttribute("aria-current", "step"); else a.removeAttribute("aria-current"); }
+  if (irPara[p]) { $("seguir").textContent = irPara[p](); $("seguir").dataset.irPara = PASSOS[PASSOS.indexOf(p) + 1]; }
+  if (rolar) $("oficina").scrollIntoView();
+}
+function abrirPasso(p, rolar = true) { if (p !== passoAtual()) history.pushState(null, "", `#${p}`); mostrarPasso(rolar); }
+addEventListener("hashchange", () => slug && M && mostrarPasso(true));
+document.addEventListener("click", (e) => { const p = e.target.closest("[data-ir-para]")?.dataset.irPara; if (p) abrirPasso(p); });
 
 // ---------- a peça
 const TAG = { enderecamento: "p", acao: "p", h2: "h3", h3: "h4" };
@@ -99,8 +114,8 @@ function desenharPeca() {
   folha.innerHTML = blocos.map((b) => { const t = TAG[b.tipo] ?? "p"; return `<${t} class="b-${b.tipo}${b.solto ? " solto" : ""}${b.forte ? " forte" : ""}${b.quebra ? " quebra" : ""}">${b.pedacos.map(pedaco).join("")}</${t}>`; }).join("");
   const faltam = lacunas(blocos), n = faltam.size, partes = [...faltam].filter((x) => !M[lado].campos.some((c) => c.id === x)).length;
   $("faltam").textContent = n ? `${n === 1 ? "Falta 1 espaço" : `Faltam ${n} espaços`}. Toque no trecho amarelo para preencher.` : "Todos os espaços preenchidos. Leia inteira antes de usar.";
-  $("barraTexto").textContent = n ? (n === 1 ? "Falta 1 espaço" : `Faltam ${n} espaços`) : "Tudo preenchido";
-  const resumo = ficha.querySelector("#abaPartes summary small"); if (resumo) resumo.textContent = partes ? (partes === 1 ? "1 espaço em branco" : `${partes} espaços em branco`) : "Tudo preenchido";
+  $("barra").querySelector("small").textContent = n ? (n === 1 ? "Falta" : "Faltam") : $("tituloPeca").textContent; $("barraTexto").textContent = n ? (n === 1 ? "1 espaço" : `${n} espaços`) : "Tudo preenchido";
+  for (const [p, q] of [["fatos", n - partes], ["partes", partes]]) { const a = $("passos").querySelector(`[href="#${p}"]`); a.querySelector("span")?.remove(); if (q) a.insertAdjacentHTML("beforeend", `<span class="falta">${q}<span class="so-leitor"> em branco</span></span>`); }
   const soma = ficha.elements.valor_causa, total = valorDaCausa(M[lado], est.marcados, est.v, est.semResposta); if (soma && lerValor(est.v.valor_causa) === null) soma.placeholder = total === null ? "0,00" : emReais(total).replace("R$ ", "");
 }
 let relogio; const mudou = (ja = false) => { clearTimeout(relogio); relogio = setTimeout(() => { guardarEstado(); desenharPeca(); }, ja ? 0 : 180); };
@@ -129,7 +144,7 @@ ficha.addEventListener("click", (e) => {
 folha.addEventListener("click", (e) => {
   const id = e.target.closest("[data-ir]")?.dataset.ir, c = id && ficha.elements[id]; if (!c) return;
   e.preventDefault();
-  const d = c.closest("details"); if (d) d.open = true;
+  abrirPasso(c.closest("section").id, false);
   c.scrollIntoView({ block: "center" }); c.focus({ preventScroll: true });
 });
 const largo = matchMedia("(min-width: 60rem)");
@@ -141,26 +156,31 @@ $("baixar").onclick = () => {
   const u = URL.createObjectURL(new Blob([docxPeca(blocos)], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" })), a = Object.assign(document.createElement("a"), { href: u, download: `${lado === "autor" ? "peticao" : "contestacao"}-${slug}.docx` });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); recado("Baixado. O que falta está marcado em amarelo.");
 };
-$("verPeca").onclick = () => $("peca").scrollIntoView();
-new IntersectionObserver(([x]) => $("barra").classList.toggle("escondida", x.isIntersecting), { rootMargin: "0px 0px -80px" }).observe($("peca"));
 
 function abrirLado() {
-  $("lados").innerHTML = [["autor", "Quero pedir"], ["reu", "Vou me defender"]].map(([k, n]) => `<button type="button" data-lado="${k}" aria-pressed="${k === lado}">${n}<small>${esc(M[k].quem)}</small></button>`).join("");
-  $("tituloPeca").textContent = lado === "autor" ? "Sua petição" : "Sua contestação"; $("barra").querySelector("small").textContent = $("tituloPeca").textContent; $("verPeca").textContent = lado === "autor" ? "Ver a petição" : "Ver a contestação";
+  $("lados").innerHTML = abasDoLado(lado, (k) => M[k].quem);
+  $("tituloPeca").textContent = lado === "autor" ? "Sua petição" : "Sua contestação";
   abrirEstado(); desenharFicha(); desenharPeca();
 }
+const guardarLado = () => { url.searchParams.set("lado", lado); url.hash = location.hash; history.replaceState(null, "", url); $("voltar").href = `peticoes.html?lado=${lado}`; };
+$("modelos").addEventListener("click", (e) => {
+  const l = e.target.closest("button[data-lado]")?.dataset.lado; if (!l || l === lado) return;
+  lado = l; guardarLado();
+  for (const b of $("modelos").querySelectorAll("button[data-lado]")) b.setAttribute("aria-pressed", b.dataset.lado === l);
+  for (const u of $("modelos").querySelectorAll("[data-casos]")) u.hidden = u.dataset.casos !== l;
+});
 $("lados").addEventListener("click", (e) => {
   const l = e.target.closest("[data-lado]")?.dataset.lado; if (!l || l === lado) return;
-  guardarEstado(); lado = l; url.searchParams.set("lado", l); history.replaceState(null, "", url); abrirLado(); $("lados").querySelector(`[data-lado="${l}"]`).focus();
+  guardarEstado(); lado = l; guardarLado(); abrirLado(); $("lados").querySelector(`[data-lado="${l}"]`).focus();
 });
 
 try {
-  if (!slug) $("modelos").innerHTML = htmlModelos(await lerJson("peticoes/indice.json"));
+  if (!slug) $("modelos").innerHTML = htmlModelos(await lerJson("peticoes/indice.json"), lado);
   else {
     let T; [M, fontes, T] = await Promise.all([lerJson(`peticoes/${slug}.json`), lerJson("peticoes/fontes.json"), fonteWeb(CONFIG.dados).json(`entendimentos/${slug}.json`, true).catch((e) => { console.error(e); return null; })]);
     if (T) docs = new Map(T.docs.map((d) => [d.uid, d]));
-    document.body.dataset.area = M.area; document.body.classList.add("com-total"); document.title = `${M.titulo}: modelo de petição | ${CONFIG.nome}`;
-    $("titulo").textContent = M.titulo; $("descricao").textContent = M.frase; $("voltar").hidden = $("lados").hidden = $("oficina").hidden = $("barra").hidden = false; $("catalogo").hidden = true;
+    document.body.classList.add("com-total"); $("voltar").href = `peticoes.html?lado=${lado}`; document.title = `${M.titulo}: modelo de petição | ${CONFIG.nome}`;
+    $("titulo").textContent = M.titulo; $("descricao").textContent = M.frase; $("voltar").hidden = $("lados").hidden = $("oficina").hidden = $("barra").hidden = $("passos").hidden = false; $("catalogo").hidden = true;
     abrirLado(); if (!T) recado("As decisões não carregaram. A petição sai sem elas: recarregue a página.");
   }
 } catch (e) {

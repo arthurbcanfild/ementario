@@ -46,7 +46,7 @@ export const paginaDoTema = (modelo, t) => modelo.replace('<html lang="pt-BR">',
 // O buscador lê o HTML antes de rodar o JavaScript, e às vezes só ele: título, assuntos e resumo já vão escritos. A página troca pelo mesmo texto quando abre.
 const trocar = (html, de, para) => { if (html.split(de).length !== 2) throw new Error(`a página mudou e a montagem não achou: ${de}`); return html.replace(de, () => para); };
 export function comResumo(html, T) {
-  return [['<body>', `<body data-area="${esc(T.area)}">`], ['id="titulo"></h1>', `id="titulo">${esc(T.titulo)}</h1>`], ['id="assuntos"></p>', `id="assuntos">Assuntos: ${esc(assuntos(T.assuntos))}.</p>`],
+  return [['id="titulo"></h1>', `id="titulo">${esc(T.titulo)}</h1>`], ['id="assuntos"></p>', `id="assuntos">Assuntos: ${esc(assuntos(T.assuntos))}.</p>`],
     // o que fica acima do resumo já vem à vista, para o texto não pular
     ['id="area" hidden', 'id="area"'], ['id="compartilhar" hidden', 'id="compartilhar"'], ['aria-label="Partes desta página" hidden', 'aria-label="Partes desta página"'],
     ['<div id="carregando" class="carregando" role="status">', '<div id="carregando" class="carregando" role="status" hidden>'], ['<div id="tudo" hidden>', '<div id="tudo" class="so-resumo">'],

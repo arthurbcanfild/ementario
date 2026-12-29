@@ -15,6 +15,8 @@
 <link rel="modulepreload" href="nucleo/peticao.js">
 <link rel="modulepreload" href="nucleo/citar.js">
 <link rel="modulepreload" href="formatar.js">
+<link rel="modulepreload" href="modelos.js">
+<link rel="modulepreload" href="icones.js">
 <link rel="modulepreload" href="nucleo/texto.js">
 <link rel="modulepreload" href="guardados.js">
 </head>
@@ -24,10 +26,11 @@
   <div class="capa topo-conta"><div class="largura">
     <a href="peticoes.html" class="voltar" id="voltar" hidden>Todas as petições</a>
     <h1 id="titulo">Petições</h1>
-    <p id="descricao">Escolha o caso. O site junta a lei, as súmulas e as decisões. Você completa os fatos e baixa em Word.</p>
-    <div class="ordem lados-peticao" id="lados" role="group" aria-label="De que lado você está" hidden></div>
+    <p id="descricao">Escolha seu lado e o caso. O site junta a lei, as súmulas e as decisões. Você completa os fatos e baixa em Word.</p>
+    <div class="guias-pasta" id="lados" role="group" aria-label="De que lado você está" hidden></div>
   </div></div>
 </header>
+<nav class="partes passos" id="passos" aria-label="Passos da petição" hidden><div class="largura"><a href="#argumentos">Argumentos</a><a href="#fatos">Fatos</a><a href="#partes">Partes</a><a href="#peticao">Petição</a></div></nav>
 <main class="largura">
 <section id="catalogo"><div id="modelos"><p class="carregando">Carregando…</p></div>
   <div class="como-peticao">
@@ -41,7 +44,12 @@
   </div>
 </section>
 <div class="oficina" id="oficina" hidden>
-  <form id="ficha" autocomplete="off" novalidate></form>
+  <form id="ficha" autocomplete="off" novalidate>
+    <section id="argumentos" aria-labelledby="hArg"></section>
+    <section id="fatos" class="fora-da-leitura" aria-labelledby="hFatos"></section>
+    <section id="partes" class="fora-da-leitura" aria-labelledby="hPartes"></section>
+    <section id="peticao" class="fora-da-leitura" aria-label="Documentos e citações"></section>
+  </form>
   <section id="peca" aria-labelledby="tituloPeca">
     <div class="acoes-peca"><h2 id="tituloPeca">Sua petição</h2><p id="faltam" role="status"></p>
       <div class="acoes"><button type="button" class="botao cheio" id="baixar">Baixar em Word</button><button type="button" class="botao" id="copiar">Copiar texto</button><button type="button" class="botao leve" id="imprimir">Imprimir</button></div></div>
@@ -50,7 +58,7 @@
   </section>
 </div>
 </main>
-<div class="barra-total" id="barra" hidden><div class="largura"><span><small>Sua petição</small><b id="barraTexto"></b></span><button type="button" id="verPeca">Ver a petição</button></div></div>
+<div class="barra-total" id="barra" hidden><div class="largura"><span><small>Sua petição</small><b id="barraTexto"></b></span><button type="button" id="seguir">Ir para os fatos</button></div></div>
 <div class="recado" id="recado" role="status" hidden></div>
 <footer class="pe"><div class="largura">
   <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>

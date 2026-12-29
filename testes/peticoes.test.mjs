@@ -114,6 +114,9 @@ test("petição: o Word marca em amarelo o que falta e protege os sinais do text
 test("petições: a página publicada já traz a lista pronta e entra no mapa do site", async () => {
   const { comModelos, PAGINAS_PUBLICAS } = await import("../indexador/paginas.mjs"), l = JSON.parse(fs.readFileSync("site/peticoes/indice.json", "utf8")), h = comModelos(fs.readFileSync("site/peticoes.html", "utf8"), l);
   assert.equal([...h.matchAll(/href="peticoes\.html\?t=[a-z-]+&amp;lado=(?:autor|reu)"/g)].length, l.length * 2); assert.doesNotMatch(h, /<div id="modelos"><p class="carregando">/); assert.ok(PAGINAS_PUBLICAS.includes("peticoes.html"));
+  // duas abas, uma lista à vista por vez, e os quatro passos esperando o caso
+  assert.match(h, /data-lado="autor" aria-pressed="true"/); assert.match(h, /data-casos="reu" hidden/); assert.doesNotMatch(h, /data-casos="autor" hidden/);
+  for (const p of ["argumentos", "fatos", "partes", "peticao"]) assert.ok(h.includes(`href="#${p}"`) && h.includes(`<section id="${p}"`), p);
 });
 
 test("petições: a sigla do tribunal no nome do relator convocado sai em maiúsculas", async () => {

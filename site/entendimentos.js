@@ -6,6 +6,7 @@ import { emOrdem } from "./comparar.js";
 import { lerEstado, guardarEstado } from "./guardados.js";
 import { CONFIG, LUGAR } from "./config.js";
 import { esc, num } from "./formatar.js";
+import { icone } from "./icones.js";
 import { enderecoArtigo, filtrarCatalogoLegislacao, htmlListaDiplomas, htmlDetalheArtigo } from "./legislacao-catalogo.js";
 
 const p = new URLSearchParams(location.search);
@@ -51,7 +52,7 @@ function catalogo() {
   for (const t of temas) contagem.set(t.area, (contagem.get(t.area) ?? 0) + 1);
   const itens = [...contagem].sort(([a], [b]) => a.localeCompare(b, "pt-BR"));
   return `<nav class="indice-areas" aria-label="Áreas do direito">${itens.map(([area, n]) =>
-    `<a href="?area=${encodeURIComponent(area)}" data-area="${esc(area)}"><span>${esc(area)}</span><small>${n}<span class="so-leitor"> ${n === 1 ? "tema" : "temas"}</span></small></a>`
+    `<a href="?area=${encodeURIComponent(area)}">${icone(area)}<span>${esc(area)}</span><small>${n}<span class="so-leitor"> ${n === 1 ? "tema" : "temas"}</span></small></a>`
   ).join("")}</nav>`;
 }
 
@@ -62,10 +63,10 @@ async function garantirCatalogoLeg() {
   return catalogoLeg;
 }
 
-// A área escolhida abre como pasta: o nome e a cor dela no topo, e as divisórias abaixo.
+// A área escolhida abre como pasta: o nome e o desenho dela no topo, e as divisórias abaixo.
 function abrirPasta(area, n = 0) {
   if (area) document.body.dataset.area = area; else delete document.body.dataset.area;
-  $("voltarAreas").hidden = $("quantosArea").hidden = !area;
+  $("voltarAreas").hidden = $("quantosArea").hidden = $("desenhoArea").hidden = !area; $("desenhoArea").innerHTML = area ? icone(area) : "";
   $("modoTemas").hidden = $("preferencias").hidden = Boolean(area);
   $("quantosArea").textContent = area ? `${n} ${n === 1 ? "tema" : "temas"}` : "";
   document.title = area ? `${area}: temas | ${CONFIG.nome}` : TITULO;

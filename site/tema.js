@@ -276,7 +276,7 @@ try {
   porId = new Map(T.docs.map((d) => [d.uid, d]));
   // o link pode trazer os tribunais; sem isso, vale o estado escolhido antes ou o padrão
   const doLink = emOrdem(T.dim.tribunal.filter((s) => (p0.get("comparar") ?? "").split("-").includes(s))); est.comparar = doLink.length ? doLink : padraoDe(T.dim.tribunal, lerEstado());
-  document.title = `${T.titulo}: jurisprudência | ${CONFIG.nome}`; document.body.dataset.area = T.area; $("area").hidden = false; $("titulo").textContent = T.titulo; $("assuntos").textContent = `Assuntos: ${assuntos(T.assuntos)}.`; $("compartilhar").hidden = false;
+  document.title = `${T.titulo}: jurisprudência | ${CONFIG.nome}`; $("area").hidden = false; $("titulo").textContent = T.titulo; $("assuntos").textContent = `Assuntos: ${assuntos(T.assuntos)}.`; $("compartilhar").hidden = false;
   $("area").href = `entendimentos.html?area=${encodeURIComponent(T.area)}`;
   $("area").textContent = `Temas · ${T.area}`;
   $("tudo").hidden = $("partes").hidden = false; $("tudo").classList.remove("so-resumo"); $("carregando").hidden = true;
