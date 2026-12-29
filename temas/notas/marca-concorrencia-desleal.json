@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-1452064": {
    "quem": "reu",
@@ -180,93 +180,322 @@
    "lado": "favor",
    "nota": "O tribunal estadual reconheceu uso indevido da marca após a rescisão de contrato de revenda e fixou danos materiais, mas negou danos morais por falta de prova de abalo à honra. O STJ deu provimento parcial à titular: comprovada a infração marcária após o fim da autorização, o dano moral é presumido (in re ipsa).",
    "trecho": "configurada a infração marcária após a extinção da autorização de uso, o dano moral é aferível in re ipsa, dispensada a prova de perda de clientela, abalo de crédito ou publicidade negativa."
+  },
+  "STJ-000865657": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Um concorrente comprou o nome da outra empresa como palavra-chave de anúncio no Google. O STJ considerou isso concorrência desleal, com dano moral e prejuízo presumidos, e disse que o buscador também responde. Só limitou a ordem: a proibição vale para vender a palavra a concorrentes, não a qualquer empresa.",
+   "trecho": "A utilização de marca como palavra-chave para direcionar o consumidor do produto ou serviço para o link de seu concorrente configura-se como meio fraudulento para desvio de clientela"
+  },
+  "STJ-000883332": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A embalagem em lata spray imitava a do concorrente em cores, letras, tamanho e formato, e a perícia viu risco de confusão. O STJ manteve a condenação por concorrência desleal: copiar o visual do produto é ilícito quando pode confundir o consumidor.",
+   "trecho": "é necessário comprovar que a reprodução é capaz de confundir o consumidor"
+  },
+  "STJ-1488363": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma loja foi condenada por vender camisetas falsificadas, com dano moral de R$ 10.000,00 e danos materiais a calcular depois. O STJ manteve: o dano moral da empresa dona da marca é presumido. Sobre o uso da marca e os lucros cessantes, não reexaminou as provas.",
+   "trecho": "O dano moral decorrente de contrafação e concorrência desleal é aferível in re ipsa, prescindindo de comprovação específica de abalo"
+  },
+  "STJ-000836170": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Uma empresa pediu a anulação do registro da outra e a proibição de usar o nome. O STJ aceitou em parte o recurso da empresa acusada: o prazo para pedir a nulidade é de cinco anos desde a concessão do registro e já tinha passado. Com o registro valendo, o uso não podia ser proibido.",
+   "trecho": "a pretensão de se obter a declaração de nulidade de registro levado a efeito pelo INPI prescreve em cinco anos, contados da data da sua concessão"
+  },
+  "STJ-1488428": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma empresa foi condenada por usar a marca da concorrente como palavra-chave no Google Ads e disse que não tinha contratado a palavra. O STJ manteve a condenação: não reexaminou as provas e reafirmou que a prática é concorrência desleal, com dano moral e prejuízo presumidos.",
+   "trecho": "a utilização de marca registrada de concorrente como palavra-chave em serviços de busca na internet caracteriza concorrência desleal"
+  },
+  "STJ-1515338": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A dona de uma marca muito famosa de rede social tentou barrar marca parecida de biscoitos. O STJ permitiu as duas: a proteção em todos os ramos (alto renome) só vale depois que o INPI a reconhece e não atinge registros anteriores. Como os ramos nada tinham em comum, não havia confusão.",
+   "trecho": "Marcas de outros titulares, registradas em outras classes antes do deferimento do registro em questão, não devem ser canceladas nem ter seu registro anulado."
+  },
+  "STJ-956879": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Uma expressão comum, registrada como marca com desenho, foi usada por outra empresa em evento de empreendedorismo. O STJ manteve a improcedência: marca pouco original tem proteção menor e convive com parecidas quando os desenhos e os ramos são diferentes e não há confusão.",
+   "trecho": "Marcas evocativas e de uso comum, com baixa originalidade, têm proteção restrita e convivem com sinais semelhantes quando não há confusão no mercado"
+  },
+  "STJ-000859157": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O INPI tinha cancelado o registro de duas marcas de pisos por serem parecidas com as de outra fabricante. O STJ anulou o cancelamento: o som é parecido, mas o sentido, os logotipos e as embalagens são bem diferentes, e as palavras são comuns no ramo.",
+   "trecho": "é possível a convivência das marcas ECOPISO e ECOFLOOR com as marcas EUCAPISO e EUCAFLOOR, pois são suficientemente distintas"
+  },
+  "STJ-000843983": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A discussão era se tinha passado o prazo para processar quem copiou a embalagem do concorrente. Por maioria, o STJ disse que não: enquanto a imitação continua, o dano se renova. O prazo só atinge os fatos mais antigos, não os recentes.",
+   "trecho": "A utilização indevida de conjunto-imagem (trade dress), com embalagens semelhantes para produtos que exploram a mesma atividade econômica, configura ilícito continuado, que se renova periodicamente."
+  },
+  "STJ-1522050": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A autora pediu que sua marca deixasse de ser palavra-chave de anúncio pago. O STJ confirmou que o buscador que vende essa publicidade não pode exigir a lista de links e mandou julgar de novo o dano moral. Já para anúncios de terceiros dentro de um site de vendas, a indicação exata é necessária.",
+   "trecho": "No âmbito de links patrocinados, o provedor de pesquisa explora serviço publicitário pela comercialização de palavras-chave e ordenação de resultados pagos"
+  },
+  "STJ-1515430": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma marca de alto renome, reconhecida como famosa, era feita de palavra comum, e o tribunal estadual permitiu outra parecida no mesmo ramo. O STJ mudou a decisão: com o alto renome, o risco de confusão é presumido e a regra das marcas fracas não se aplica. A condenação da sentença voltou a valer.",
+   "trecho": "A excepcionalidade do regime das marcas de alto renome afasta a mitigação da exclusividade própria das marcas evocativas"
+  },
+  "STJ-000829584": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Um concorrente usou a marca registrada da outra empresa como palavra-chave de anúncio pago em site de busca. O STJ manteve a condenação: vender anúncio por palavra-chave é lícito, mas usar a marca do concorrente para isso confunde o consumidor e desvia clientes.",
+   "trecho": "Utilizar a marca de um concorrente como palavra-chave para direcionar o consumidor do produto ou serviço para o link do concorrente usurpador é capaz de causar confusão"
+  },
+  "STJ-1449182": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Duas empresas vizinhas, do mesmo ramo, usavam nomes parecidos. O STJ manteve a anulação da marca mais nova: o nome empresarial mais antigo pode barrar marca parecida quando o ramo e a região são os mesmos e há risco de confusão. Não reexaminou as provas.",
+   "trecho": "nome empresarial anterior impeça o uso ou registro de marca idêntica ou semelhante, em se tratando de empresas no mesmo ramo de atividade"
+  },
+  "STJ-1477547": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma plataforma de vendas foi condenada porque nela se vendiam produtos com símbolos e marcas de entidades esportivas sem autorização. O STJ manteve: a plataforma participava da venda, e por isso não valia a regra que protege quem só hospeda conteúdo de terceiros. Não reexaminou as provas.",
+   "trecho": "a responsabilidade reconhecida decorre da atuação comercial da plataforma inserida na cadeia de fornecimento"
+  },
+  "STJ-000918628": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O INPI declarou a caducidade (perda do registro) da marca da autora. O STJ manteve a indenização pelos danos materiais até a data dessa declaração: a caducidade só vale dali para a frente e não apaga o uso indevido anterior.",
+   "trecho": "A Segunda Seção do STJ pacificou o entendimento de que a declaração de caducidade de marca tem efeitos prospectivos (ex nunc)."
+  },
+  "TJSC-321681482965637651356279253788": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A ré usou no nome de uma balada expressões registradas por outra empresa, do mesmo ramo e com visual parecido. O TJSC manteve a proibição e a multa se usar de novo. Não adiantou alegar que o uso tinha sido cinco anos antes da ação.",
+   "trecho": "CONJUNTO PROBATÓRIO QUE DEMONSTRA A SEMELHANÇA DA IDENTIDADE VISUAL DA MARCA REGISTRADA, NO MESMO SEGMENTO DE ATIVIDADE."
+  },
+  "TJSC-321724794210669815077849202756": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A autora tinha registro de um nome formado por palavras comuns e quis proibir expressão quase igual usada por outras empresas. O TJSC negou: as palavras são de uso comum, os ramos são diferentes e não ficou provado que o nome já era famoso.",
+   "trecho": "ENUNCIAÇÃO SOB ANÁLISE FORMADA POR EXPRESSÕES DE USO COMUM."
+  },
+  "TJSC-321740075262008626750137949640": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma escola quis proibir outra de usar nome com o mesmo sentido, mas em inglês. O TJSC negou, embora as duas fossem do mesmo ramo: os idiomas e os logotipos eram diferentes e as escolas ficavam em regiões distantes.",
+   "trecho": "POSSIBILIDADE DE COEXISTÊNCIA DE AMBAS AS MARCAS, SEM QUALQUER CONFUSÃO AOS CONSUMIDORES"
+  },
+  "TJSC-321756659011298550109300242776": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A empresa registrou a marca em 2004 e quis tomar o endereço de internet igual, criado por outra em 2001. O TJSC negou: o endereço fica com quem pediu primeiro, salvo prova de má-fé, e a palavra era de uso comum.",
+   "trecho": "REGRA DA PRIMEIRA POSSE. NECESSIDADE DE ANÁLISE DE CARACTERIZAÇÃO DE MÁ-FÉ PELA RECORRIDA NO CASO CONCRETO."
+  },
+  "TJSC-321756716601992396255401063138": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Duas empresas do mesmo estado e do mesmo ramo usavam nome parecido, com palavra comum. O TJSC manteve a condenação: palavra comum só pode ser dividida quando não há risco de confusão, e aqui havia. Venceu quem tinha o registro mais antigo.",
+   "trecho": "deve-se conferir a proteção e exclusividade de uso do nome comercial àquela que possui registro anterior"
+  },
+  "TJSC-321682348237272432867763018927": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dona de uma marca pediu liminar para tirar do ar o endereço de internet com o mesmo nome. O TJSC negou: as duas empresas usavam o nome, cada uma no seu ramo, e o endereço de site fica com quem o registrou primeiro.",
+   "trecho": "DOMÍNIO DE INTERNET QUE, ADEMAIS, NÃO SE CONFUNDE COM A PRÓPRIA MARCA"
+  },
+  "TJSC-321688128404446584023799594289": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Uma marca de roupas ganhou em primeiro grau a exclusividade do nome. O TJSC mudou a sentença: o registro era do conjunto de nome e desenho, sem exclusividade sobre as palavras, e as empresas vendiam para públicos diferentes, uma no varejo e outra no atacado.",
+   "trecho": "REGISTRO QUE NÃO CONFERE O USO EXCLUSIVO DOS ELEMENTOS NOMINATIVOS."
+  },
+  "TJSC-321729020490444630131634337742": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma fabricante de bebida energética pediu liminar contra embalagem parecida em cores e sabores. O TJSC mandou a concorrente parar de vender assim até o julgamento final, com multa diária de R$ 1.000,00. A perícia ainda pode mudar a conclusão.",
+   "trecho": "DEMONSTRA SIMILARIDADE ENTRE OS PRODUTOS COMERCIALIZADOS PELAS PARTES. APTIDÃO PARA INDUZIR OS CONSUMIDORES A ERRO."
+  },
+  "TJSC-321679430361156868141240859626": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma vendedora de aipim acusou a concorrente de copiar a embalagem. O TJSC negou: a própria autora ajudou a criar a arte usada pela outra, as cores eram diferentes e as informações em comum são próprias desse produto.",
+   "trecho": "AUTORA QUE AUXILIOU NA PRODUÇÃO DA ARTE E EMBALAGEM UTILIZADA PELA DEMANDADA."
+  },
+  "TJSC-inf5031923502023824002020260210": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A dona de uma marca ganhou na sentença o endereço de internet com o mesmo nome. O TJSC mudou: o site fica com quem o registrou primeiro. O nome era comum, não houve prova de má-fé, e negociar endereços de internet é atividade permitida.",
+   "trecho": "AUSÊNCIA DE PROVA DE MÁ-FÉ, CONFUSÃO AO CONSUMIDOR, DESVIO DE CLIENTELA OU APROVEITAMENTO PARASITÁRIO"
+  },
+  "TJSC-321726186079588355063740705910": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Duas empresas de programas de gestão pública usavam a mesma sigla, em estados diferentes. O TJSC proibiu a mais nova: as duas atendiam o país todo, a autora tinha registro desde 2000 e o INPI negou o da outra. Dano moral e prejuízo foram presumidos.",
+   "trecho": "JUSTAMENTE PORQUE ATUAM NO MESMO RAMO DE ATIVIDADE, EM TODO O TERRITÓRIO NACIONAL"
+  },
+  "TJSC-321715299671048263992218740601": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A autora quis proibir marca parecida de empresa de São Paulo. O TJSC negou: a outra empresa tinha o registro mais antigo no INPI, com proteção no país todo, e não podia ser barrada por marca criada depois.",
+   "trecho": "CASO CONCRETO EM QUE A EMPRESA RÉ OBTEVE O REGISTRO DA SUA MARCA PERANTE O INPI COM PRECEDÊNCIA À AUTORA."
+  },
+  "TJSC-321751549460169929425505361717": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Golpistas criaram um site com o nome e a marca da empresa para emitir boletos falsos. O TJSC manteve a ordem para a empresa que registrou e hospedou o site tirá-lo do ar e informar o IP de quem o criou. Só colocou um teto na multa.",
+   "trecho": "DOCUMENTO A INDICAR A PRESTAÇÃO, TAMBÉM, DO SERVIÇO DE HOSPEDAGEM NO CASO CONCRETO, E O CONTROLE SOBRE SEU CONTEÚDO"
+  },
+  "TJSC-321796958349541378737547292392": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma corretora de seguros quis proibir associação de proteção patrimonial de usar palavra quase igual à sua marca. O TJSC negou: a palavra é comum, as atividades são próximas mas diferentes e não houve prova de confusão nem de desvio de clientes. Sem violação, não há dano moral.",
+   "trecho": "A semelhança parcial entre sinais não basta para caracterizar infração marcária quando ausente demonstração de colidência no mercado efetivamente disputado."
+  },
+  "TJSC-321797001450929024962796011668": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O dono de uma marca de cerveja processou fabricante que usava o mesmo nome. O TJSC negou: o rótulo trazia bem visível o nome da fabricante, o visual era outro, o uso começou cerca de cinco anos antes do pedido de registro do autor e ninguém provou confusão.",
+   "trecho": "O registro da marca não basta para caracterizar infração marcária, que exige a demonstração de risco de confusão ou associação indevida"
+  },
+  "TJSC-321774992712634886121497453542": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Uma empresa usou o nome da concorrente como palavra-chave de anúncio no Google Ads. O TJSC manteve o dano moral, que é presumido, e manteve também a obrigação do Google de ressarcir o anunciante pelos valores da condenação.",
+   "trecho": "PRÁTICA DE DIRECIONAMENTO DO CONSUMIDOR PARA O LINK DE EMPRESA CONCORRENTE QUE CONSISTE EM MEIO FRAUDULENTO PARA DESVIO DE CLIENTELA"
+  },
+  "TJSC-321755208470760047116958393243": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma corretora de seguros comprou o nome de concorrentes como palavra-chave de anúncio. O TJSC manteve a condenação do anunciante e do Google, que respondem juntos. O dano moral e o prejuízo são presumidos, sem prova concreta.",
+   "trecho": "O PROVEDOR DE PESQUISA RESPONDE SOLIDARIAMENTE PELOS DANOS DECORRENTES DA PRÁTICA"
+  },
+  "TJSC-321727372102012360828715524312": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "As empresas acusadas de copiar a embalagem alegaram fim do prazo de cinco anos. O TJSC disse que não: enquanto a cópia continua, o prazo recomeça. Mas mandou fazer nova perícia, porque a primeira comparou só as marcas, não o visual completo.",
+   "trecho": "TERMO \"A QUO\" QUE SE REINICIA DIARIAMENTE, ENQUANTO NÃO INTERROMPIDA A LESÃO"
+  },
+  "TJSC-321788014087566010837035211373": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma empresa vendia em marketplace e loja virtual usando a marca registrada de outra. O TJSC manteve a condenação por concorrência desleal: o dano moral é presumido e os lucros cessantes serão calculados pelo ganho de quem copiou.",
+   "trecho": "UTILIZAÇÃO INDEVIDA DE SIGNO DISTINTIVO ALHEIO EM MARKETPLACE E LOJA VIRTUAL."
+  },
+  "TJSC-321756720201621369855643468926": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Duas fabricantes de batata palha usavam o mesmo nome e embalagens com as mesmas cores. O TJSC proibiu a ré e fixou R$ 10.000,00 de dano moral. A alegação de uso mais antigo teria de ser levada ao INPI ou à Justiça Federal.",
+   "trecho": "ALÉM DAS EMBALAGENS DOS PRODUTOS TEREM DESIGN SEMELHANTE E SEREM COMPOSTAS PELAS MESMAS CORES"
   }
  },
  "resumo": {
-  "frase": "O uso de marca semelhante ou conjunto-imagem (trade dress) gera proibição e indenização quando há atuação no mesmo segmento ou em ramo afim com risco concreto de confusão ou associação indevida pelo consumidor, caso em que danos morais e lucros cessantes são presumidos (in re ipsa); já expressões fracas ou evocativas, diferenças globais ou atuação sem risco de confusão afastam a condenação. Pelo Tema 950, a Justiça Estadual julga a concorrência desleal entre particulares, mas proibir definitivamente o uso de marca registrada pela ré exige ação na Justiça Federal com o INPI.",
+  "frase": "Dá para proibir a marca ou o nome parecido quando há risco real de o cliente confundir as empresas, em geral do mesmo ramo. Provado o uso indevido, o prejuízo e o dano moral são presumidos. Se a marca é de palavra comum ou os ramos são diferentes, as duas podem conviver.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Risco de confusão, afinidade de ramo e conjunto marcário",
-    "texto": "Nos casos lidos, a proibição e a indenização exigem demonstrar risco concreto de confusão ou associação indevida avaliando os sinais de forma global, e não por uma palavra isolada [STJ-000911006] [STJ-1445357] [STJ-1475841]. A condenação prosperou quando a ré usou marca idêntica ou muito semelhante no mesmo ramo — como temperos, academias, produto anti-ronco ou após rescisão de revenda —, inclusive com divulgação digital superando a distância física [TJSC-321712935277171667474444275765] [TJSC-321797620956036394313225595385] [TJSC-321726852789428401653695782559] [STJ-1517598]. Por outro lado, mesmo havendo afinidade entre classes da Classificação de Nice ou marca anterior notória, o pedido foi negado quando os conjuntos tinham diferenças claras e não havia prova de confusão [STJ-1475841] [TJSC-321796313375179707704475725825]."
+    "titulo": "O que decide é o risco de confusão",
+    "texto": "Registrar a marca no INPI, o órgão federal de marcas, dá uso exclusivo no país. Mas isso não basta para proibir a outra: é preciso risco de o cliente trocar uma empresa pela outra ou achar que são ligadas [TJSC-321797001450929024962796011668] [TJSC-321796958349541378737547292392]. Compara-se o conjunto: nome, desenho, produto e ramo [STJ-1475841] [STJ-000859157]. A distância não salvou quem atendia o país todo ou anunciava na internet [TJSC-321726186079588355063740705910] [TJSC-321797620956036394313225595385]."
    },
    {
-    "titulo": "Marcas fracas ou evocativas, boa-fé anterior e ausência de reiteração",
-    "texto": "Expressões comuns, descritivas ou evocativas têm exclusividade mitigada e podem conviver com outros sinais se não causarem confusão ao consumidor [STJ-930704] [STJ-1521199] [TJSC-321781282632640465611194061488]. A violação também foi afastada nos casos lidos quando a ré já usava o sinal de boa-fé antes do registro da autora em estado distante e cessou o uso antes da ação [TJSC-321764882532562611091356972780], quando havia diferenciação gráfica e praças distintas [STJ-1445357] [STJ-000911006], ou quando houve apenas aproximação visual e anúncio isolado sem prova de dano ou prática reiterada [TJSC-321796936882087078258784511284] [TJSC-321773421032392375966858162697]."
+    "titulo": "Quem registrou primeiro e quem já usava",
+    "texto": "No mesmo ramo, venceu quem tinha o registro mais antigo [TJSC-321756716601992396255401063138] [TJSC-321715299671048263992218740601]. O nome da empresa vale no estado da junta comercial, e a marca vale no país. Mesmo assim, nome mais antigo pode barrar marca parecida, do mesmo ramo e região [STJ-1449182]. Quem já usava o nome de boa-fé se livrou quando não houve confusão [TJSC-321764882532562611091356972780] [TJSC-321797001450929024962796011668]. Tirar o registro do outro por uso anterior é assunto do INPI ou da Justiça Federal [TJSC-321756720201621369855643468926]. O prazo para pedir essa anulação é de cinco anos, contados da concessão do registro [STJ-000836170]."
    },
    {
-    "titulo": "Danos morais e materiais presumidos (in re ipsa)",
-    "texto": "Uma vez comprovado o uso indevido de marca ou a concorrência desleal, tanto o STJ quanto o TJSC presumem o dano moral à pessoa jurídica (in re ipsa), dispensando prova de queda de faturamento ou abalo concreto à reputação [STJ-1477552] [STJ-1517598] [TJSC-321756763418023965190120275360] [TJSC-321797620956036394313225595385]. Nos acórdãos lidos do TJSC, as condenações por dano moral ficaram em R$ 5.000,00 e R$ 10.000,00 [TJSC-321793914778975099675717987214] [TJSC-321726852789428401653695782559] [TJSC-321797620956036394313225595385]. Os danos materiais (lucros cessantes) também são presumidos e remetidos à liquidação pelos critérios mais favoráveis do art. 210 da Lei 9.279/1996 [STJ-1477552] [TJSC-321792672636479589555445667801] [TJSC-321793914778975099675717987214]."
+    "titulo": "Palavra comum protege menos",
+    "texto": "Marca feita de palavra comum, ou que só lembra o produto, é chamada de marca fraca. Ela pode ter de conviver com outras parecidas, se não houver confusão [STJ-956879] [STJ-930704] [TJSC-321724794210669815077849202756]. Se houver confusão no mesmo ramo, o uso é proibido mesmo com palavra comum [TJSC-321756716601992396255401063138]. Marca de alto renome, com fama reconhecida, escapa dessa regra, decidiu o STJ em 10/11/2026 [STJ-1515430]. Mas esse reconhecimento não derruba registros anteriores de outros ramos [STJ-1515338]."
    },
    {
-    "titulo": "Justiça Estadual ou Federal e efeito de registro da ré (Tema 950)",
-    "texto": "Pelo Tema 950 do STJ, ações de abstenção de uso de marca, trade dress e concorrência desleal entre particulares tramitam na Justiça Estadual quando não se pede a nulidade de registro no INPI — inclusive se a ré tiver apenas pedido de registro pendente [STJ-1488578] [STJ-954422] [TJSC-321781201085846094284267465646] [TJSC-321762460037857893107336693286]. Contudo, se a ré já possui registro válido concedido pelo INPI, a Justiça Estadual não pode impor abstenção definitiva que esvazie o registro federal, exigindo ação na Justiça Federal com o INPI [TJSC-321787940133674993649283852323]. Quando o registro da ré é obtido no curso da ação, ele não apaga o ilícito anterior, mas pode limitar a proibição dali em diante [STJ-1452064] [TJSC-321793817549815048625727974784]."
+    "titulo": "Anúncio no Google, loja virtual e endereço de site",
+    "texto": "Comprar o nome do concorrente como palavra-chave de anúncio pago é concorrência desleal [STJ-000829584] [STJ-1488428]. O buscador que vende o anúncio também responde [STJ-000865657] [TJSC-321755208470760047116958393243]. A proibição vale para vender a palavra a concorrentes, não a qualquer empresa [STJ-000865657]. Site de vendas foi condenado quando participava da venda [STJ-1477547]. Se só hospeda anúncio de terceiros, é preciso indicar o anúncio exato [STJ-1522050]. Já o endereço de site fica com quem o registrou primeiro, salvo prova de má-fé [TJSC-321756659011298550109300242776] [TJSC-inf5031923502023824002020260210]."
+   },
+   {
+    "titulo": "Embalagem e visual copiados",
+    "texto": "Imitar o conjunto de cores, letras e formato do produto (trade dress) também é proibido, se puder confundir o cliente [STJ-000883332] [TJSC-321756720201621369855643468926]. O TJSC chegou a tirar um produto do mercado por liminar, até o julgamento final [TJSC-321729020490444630131634337742]. O pedido foi negado quando a semelhança era só do tipo de produto ou apenas aproximada [TJSC-321679430361156868141240859626] [TJSC-321796936882087078258784511284]. A perícia deve olhar o visual inteiro, e não só a marca [TJSC-321727372102012360828715524312]."
+   },
+   {
+    "titulo": "Indenização sem prova do prejuízo",
+    "texto": "Provado o uso indevido, o dano moral da empresa é presumido: não precisa mostrar abalo nem queda nas vendas [STJ-1477552] [STJ-1517598] [TJSC-321755208470760047116958393243]. O lucro perdido também é presumido e calculado depois, pelo critério mais favorável à vítima [STJ-1477552]. Nos casos lidos do TJSC com valor informado, o dano moral ficou em R$ 5.000,00 ou R$ 10.000,00 [TJSC-321793914778975099675717987214] [TJSC-321797620956036394313225595385]. Sem violação da marca, não há indenização [TJSC-321796958349541378737547292392]."
+   },
+   {
+    "titulo": "Qual Justiça julga e qual o prazo",
+    "texto": "Briga entre empresas pelo uso da marca vai para a Justiça Estadual, se ninguém pede a anulação do registro (Tema 950 do STJ) [STJ-954422] [STJ-1488578]. Se a outra também tem registro válido, proibir de vez a marca dela é caso da Justiça Federal, com o INPI [TJSC-321787940133674993649283852323]. Barrar só o uso fora do que foi registrado fica na Estadual [STJ-950939]. Registro obtido depois não apaga o uso indevido anterior [STJ-1452064] [TJSC-321793817549815048625727974784]. O prazo é de cinco anos, mas se renova enquanto a cópia continua [TJSC-321727372102012360828715524312] [STJ-000843983]."
    }
   ],
   "favor": [
    "STJ-1477552",
+   "STJ-000865657",
    "STJ-1517598",
-   "TJSC-321792672636479589555445667801",
    "TJSC-321797620956036394313225595385",
-   "TJSC-321793914778975099675717987214",
-   "TJSC-321793817549815048625727974784"
+   "TJSC-321726186079588355063740705910",
+   "TJSC-321756720201621369855643468926"
   ],
   "contra": [
    "STJ-1475841",
-   "STJ-930704",
-   "STJ-000911006",
-   "TJSC-321796313375179707704475725825",
-   "TJSC-321764882532562611091356972780",
-   "TJSC-321781282632640465611194061488"
+   "STJ-956879",
+   "STJ-1515338",
+   "TJSC-321797001450929024962796011668",
+   "TJSC-321796958349541378737547292392",
+   "TJSC-321764882532562611091356972780"
   ],
   "tribunais": {
-   "STJ": "Nos casos lidos, o STJ reconhece dano moral in re ipsa e lucros cessantes a liquidar pelo art. 210 da Lei 9.279/1996 quando há uso indevido de marca [STJ-1477552] [STJ-1517598]. Afasta a infração quando a marca é fraca ou evocativa ou não há risco concreto de confusão no conjunto marcário [STJ-930704] [STJ-1475841], além de reafirmar a competência estadual do Tema 950 se não se discute nulidade do registro [STJ-1488578].",
-   "TJSC": "O TJSC condena por uso indevido quando há semelhança no mesmo ramo com risco de confusão, presumindo danos morais (fixados em R$ 5.000,00 ou R$ 10.000,00 nos casos lidos) e lucros cessantes em liquidação [TJSC-321793914778975099675717987214] [TJSC-321797620956036394313225595385]. Afasta o pedido diante de uso anterior de boa-fé ou conjuntos distintos [TJSC-321764882532562611091356972780] [TJSC-321796313375179707704475725825] e remete à Justiça Federal se a proibição esvaziar registro válido da ré [TJSC-321787940133674993649283852323].",
+   "STJ": "O STJ exige risco de confusão e aceita que marcas de palavra comum convivam [STJ-956879] [STJ-1475841]. Provado o uso indevido, presume o dano moral e o prejuízo [STJ-1477552]. Trata como concorrência desleal comprar o nome do rival para anúncio no Google e responsabiliza também o buscador [STJ-000865657]. Pelo Tema 950, a Justiça Estadual julga a briga quando ninguém pede a anulação do registro [STJ-954422].",
+   "TJSC": "O TJSC segue a mesma linha. Proíbe e condena quando há confusão no mesmo ramo, com dano moral presumido [TJSC-321797620956036394313225595385] [TJSC-321726186079588355063740705910]. Nega quando a palavra é comum, o ramo é outro ou o visual é bem diferente [TJSC-321796958349541378737547292392] [TJSC-321797001450929024962796011668]. Sobre endereço de site, só tira de quem registrou primeiro se houver prova de má-fé [TJSC-inf5031923502023824002020260210].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais aplicam a mesma orientação: exigem avaliação global do conjunto marcário e risco concreto de confusão, mitigam a proteção de marcas evocativas, presumem danos morais e lucros cessantes quando há uso indevido e dividem a competência entre Justiça Estadual e Federal conforme o Tema 950."
+   "comparacao": "Os dois tribunais pedem risco de confusão, protegem menos a marca de palavra comum e dispensam prova do prejuízo quando há uso indevido. Também concordam sobre anúncio no Google com o nome do concorrente. Nos casos lidos, a disputa por endereço de site apareceu só no TJSC, que aplica a regra do STJ."
   }
  },
  "retrato": {
   "ate": "2026-12-16",
   "tribunais": {
    "STJ": {
-    "total": 25,
+    "total": 65,
     "placar": {
-     "negou": 16,
-     "nao_conheceu": 3,
-     "aceitou": 2,
-     "em_parte": 4
+     "outro": 1,
+     "negou": 47,
+     "em_parte": 6,
+     "nao_conheceu": 6,
+     "aceitou": 5
     }
    },
    "TJSC": {
-    "total": 104,
+    "total": 212,
     "placar": {
-     "aceitou": 13,
-     "em_parte": 18,
-     "negou": 67,
-     "nao_conheceu": 1,
-     "outro": 5
+     "negou": 138,
+     "aceitou": 28,
+     "em_parte": 33,
+     "outro": 11,
+     "nao_identificado": 1,
+     "nao_conheceu": 1
     }
    }
   },
   "internos": {
-   "TJSC": {
-    "total": 10,
+   "STJ": {
+    "total": 35,
     "placar": {
-     "aceitou": 1,
-     "negou": 7,
-     "em_parte": 1,
-     "outro": 1
+     "negou": 31,
+     "aceitou": 2,
+     "outro": 1,
+     "nao_conheceu": 1
     }
    },
-   "STJ": {
-    "total": 15,
+   "TJSC": {
+    "total": 12,
     "placar": {
-     "negou": 15
+     "aceitou": 1,
+     "negou": 9,
+     "em_parte": 1,
+     "outro": 1
     }
    }
   },
   "precedentes": {
+   "Tema 1205 do STF (repercussão geral)": "sem tese",
+   "Súmula 143": "vigente",
    "Tema 950": "com tese (2017-12-13)"
   }
  }

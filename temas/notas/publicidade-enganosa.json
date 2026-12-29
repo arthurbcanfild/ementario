@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-924709": {
    "quem": "reu",
@@ -34,7 +34,7 @@
   "TJSC-321727383015692803139244386953": {
    "quem": "autor",
    "lado": "contra",
-   "nota": "A consumidora recorreu para rescindir contrato de consórcio e pedir indenização por propaganda enganosa. O tribunal manteve a improcedência porque o contrato deixava claro não haver garantia de contemplação, o que também foi avisado em ligação gravada.",
+   "nota": "Quem contratou o consórcio recorreu para sair do contrato e receber indenização por propaganda enganosa. O TJSC negou: o contrato deixava claro não haver garantia de contemplação, o que também foi avisado em ligação gravada.",
    "trecho": "CONTRATO DE CONSÓRCIO COM INFORMAÇÃO CLARA DE NÃO HAVER GARANTIA DE CONTEMPLAÇÃO. INFORMAÇÃO FORNECIDA EM LIGAÇÃO TELEFÔNICA GRAVADA"
   },
   "STJ-930889": {
@@ -160,7 +160,7 @@
   "TJSC-321796939525522613977740310921": {
    "quem": "autor",
    "lado": "contra",
-   "nota": "A consumidora recorreu pedindo anulação de consórcio sob alegação de promessa de carta contemplada de R$ 240.000,00 na primeira assembleia. O tribunal negou: o contrato tinha cláusulas destacadas sem garantia de contemplação e as provas não confirmaram promessa diferente.",
+   "nota": "Quem contratou o consórcio recorreu e pediu a anulação, dizendo que prometeram carta contemplada de R$ 240.000,00 na primeira assembleia. O TJSC negou: o contrato tinha cláusulas destacadas sem garantia de contemplação, e as provas não confirmaram promessa diferente.",
    "trecho": "NÃO SE CONFIGURA PROPAGANDA ENGANOSA OU VÍCIO DE CONSENTIMENTO QUANDO O CONTRATO DE CONSÓRCIO CONTÉM INFORMAÇÕES CLARAS E DESTACADAS ACERCA DA INEXISTÊNCIA DE GARANTIA DE CONTEMPLAÇÃO"
   },
   "TJSC-inf5004509512025824000620261124": {
@@ -180,90 +180,313 @@
    "lado": "favor",
    "nota": "A empresa recorreu em ação civil pública sobre publicidade enganosa por omissão na venda de celulares. O STJ manteve a condenação por danos materiais e morais aos consumidores, mas acolheu em parte o recurso para retirar o dano moral coletivo por falta de ofensa grave à coletividade.",
    "trecho": "afastar a condenação por dano moral coletivo, mantidas as demais conclusões do acórdão recorrido"
+  },
+  "STJ-942759": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma empresa reclamou de anúncio que comparava os produtos dela com os da concorrente. O STJ manteve a decisão que considerou o anúncio lícito: comparar é permitido, desde que seja verdade, objetivo e sem depreciar o outro. Não reexaminou as provas.",
+   "trecho": "A publicidade comparativa é permitida, desde que respeite os princípios da veracidade, objetividade e não seja abusiva ou depreciativa"
+  },
+  "STJ-930730": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A compradora recebeu apartamento diferente do decorado que visitou e pediu dano moral. O STJ não reexaminou as provas: a perícia mostrou que o imóvel seguia o projeto e o memorial descritivo, e o decorado, nesse caso, não obrigava a construtora.",
+   "trecho": "A perícia técnica concluiu que o imóvel foi entregue em conformidade com o projeto e memorial descritivo"
+  },
+  "STJ-953687": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O Ministério Público processou uma loja que vendia \"sem juros\" pelo mesmo preço do pagamento à vista. O STJ julgou o pedido improcedente: isso não é propaganda enganosa, desde que não haja cobrança escondida de juros e a oferta seja clara.",
+   "trecho": "A ausência de diferenciação de preços entre as modalidades à vista e a prazo não configura publicidade enganosa ou prática abusiva, desde que não haja cobrança oculta de encargos financeiros"
+  },
+  "STJ-1503745": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A faculdade anunciou parcelamento de mensalidade sem avisar com clareza que o curso de Medicina estava fora. O STJ manteve o reconhecimento da propaganda enganosa e não reexaminou as provas.",
+   "trecho": "nem se destacou a existência dessa restrição à época em que as autoras se submeteram ao processo seletivo"
+  },
+  "STJ-930544": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A administradora de consórcio fazia propaganda enganosa de forma repetida. O STJ manteve a devolução imediata do que foi pago e o dano moral: a espera prevista para quem desiste do consórcio (Tema 312) não vale quando a culpa é da empresa.",
+   "trecho": "Não há violação ao Tema 312 do STJ se a restituição imediata é determinada em razão de conduta ilícita, e não desistência do consumidor."
+  },
+  "STJ-000858462": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Um anúncio dizia que o ar-condicionado era \"silencioso\", e a perícia mostrou que não era. O STJ julgou a ação coletiva improcedente: a palavra pode ser só um exagero aceito na publicidade, e o dano moral coletivo exige ofensa grave.",
+   "trecho": "pode ser considerado mero puffing, ou seja, técnica publicitária de lícita utilização de exagero, para enaltecer certa característica do produto"
+  },
+  "STJ-000906587": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma instituição oferecia curso superior sem credenciamento no Ministério da Educação. O STJ reconheceu o dano moral coletivo, sem exigir prova de prejuízo, porque a prática abala a confiança no ensino. O valor será fixado pelo tribunal de origem.",
+   "trecho": "A oferta irregular de ensino superior, sem credenciamento e autorização do Ministério da Educação, compromete não apenas os consumidores diretamente lesados"
+  },
+  "STJ-948879": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A compradora disse que o imóvel entregue era diferente do decorado, mas as fotos não provavam isso e já tinham sido usadas em outros processos. O STJ não reexaminou as provas e manteve a derrota. Só tirou uma das multas do processo.",
+   "trecho": "as fotografias apresentadas pela autora não sustentavam suas alegações, além de terem sido utilizadas em outros processos"
+  },
+  "STJ-1509864": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Compradores de imóvel pediram indenização por falta de informação e propaganda enganosa, e a outra parte alegou que o caso já tinha sido julgado antes. O STJ não reexaminou as provas nem o material de propaganda e manteve a decisão de origem.",
+   "trecho": "ALEGADA OMISSÃO DE INFORMAÇÕES E PUBLICIDADE ENGANOSA. PRELIMINAR DE COISA JULGADA REJEITADA NA ORIGEM."
+  },
+  "STJ-000828598": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O comprador recebeu imóvel diferente do anunciado, e o tribunal estadual deu dano moral só por isso. O STJ tirou essa indenização: o descumprimento do contrato, sozinho, não gera dano moral. Seria preciso mostrar uma ofensa concreta à pessoa.",
+   "trecho": "O mero descumprimento contratual não enseja indenização por dano moral, devendo haver situação específica que justifique ofensa ao direito da personalidade"
+  },
+  "STJ-000910471": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A construtora anunciou piso de porcelanato em panfletos e no decorado, mas entregou acabamento muito inferior. O STJ manteve o dano moral: a propaganda levou à compra, e a diferença foi além de um simples aborrecimento.",
+   "trecho": "o acabamento efetivamente entregue em nada se assemelhou à publicidade veiculada, sendo de qualidade muito inferior"
+  },
+  "STJ-930875": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor lavou o celular com água, o aparelho estragou e ele alegou propaganda enganosa. O STJ não reexaminou as provas e manteve a derrota: o anúncio falava em resistência à água, não em aparelho à prova d'água, e a informação estava no site.",
+   "trecho": "não é impermeável. A submersão do aparelho em água para lavagem foi considerada utilização inadequada"
+  },
+  "STJ-956343": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Compradores receberam casas diferentes da casa modelo da propaganda. O STJ manteve a condenação das empresas em danos materiais e morais, sem reexaminar as provas. Mudou só a correção do valor, que passa a seguir a taxa Selic.",
+   "trecho": "ação de indenização por propaganda enganosa, com pedidos de danos morais e obrigação de fazer para adequação de imóveis a casa modelo"
+  },
+  "TJSC-321764255435271904735945628694": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A compradora quis desfazer a compra do imóvel dizendo que os defeitos foram escondidos. O TJSC negou: laudos dos bancos, feitos na época, não viram defeitos, e não houve prova de que os vendedores sabiam do problema.",
+   "trecho": "AUSÊNCIA DE PROVA DE CIÊNCIA PRÉVIA DOS RÉUS ACERCA DE DEFEITOS ESTRUTURAIS."
+  },
+  "TJSC-321780074823312259514531967738": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O vendedor prometeu crédito de consórcio em 40 a 60 dias, com entrada de R$ 44.658,87. O TJSC anulou o contrato, com devolução integral e imediata e R$ 10.000,00 de dano moral. Áudios provaram a promessa, e a cláusula do contrato dizendo o contrário não salvou a empresa.",
+   "trecho": "A gravação posterior de pós-venda/confirmatória não tem aptidão para \"purificar\" vício antecedente"
+  },
+  "TJSC-321792143866955646919942841084": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A aluna de Medicina disse que a faculdade a atraiu com a promessa de bolsa do governo estadual. O TJSC negou: o anúncio falava só na possibilidade da bolsa, e o contrato avisava que ela dependia de verba pública.",
+   "trecho": "PUBLICIDADE LIMITADA À DIVULGAÇÃO DA POSSIBILIDADE DE OBTENÇÃO DE BENEFÍCIO ESTATAL."
+  },
+  "TJSC-321722016330116493236528571788": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma empresa pediu liminar para parar um anúncio que comparava o produto dela com o da concorrente. O TJSC negou: a comparação é permitida, e não havia sinal de que o anúncio depreciasse a marca.",
+   "trecho": "AUSÊNCIA DE ELEMENTOS A DEMONSTRAR EVENTUAL CONCORRÊNCIA DESLEAL OU ATO QUE DENIGRA A MARCA OU IMAGEM DO PRODUTO DA AUTORA."
+  },
+  "TJSC-321763038278752511672518218290": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O cliente pediu que o banco cumprisse a taxa de 1,6% ao mês oferecida em conversa registrada em cartório, mas o juiz julgou como se fosse revisão comum de juros. O TJSC anulou a sentença e mandou ouvir testemunhas e julgar o pedido de cumprimento da oferta.",
+   "trecho": "NATUREZA DA AÇÃO QUE NÃO É REVISIONAL, MAS DE CUMPRIMENTO DE OFERTA."
+  },
+  "TJSC-321782835403859604745201324846": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A consumidora recebeu fotos de um carro e promessa de entrega rápida, mas o que assinou foi um consórcio. O TJSC deu também o dano moral: ela foi levada a acreditar que fechava outro negócio, o que vai além de um contrato descumprido.",
+   "trecho": "NEGOCIAÇÃO CONDUZIDA SOB A APARÊNCIA DE AQUISIÇÃO IMEDIATA DE VEÍCULO ESPECÍFICO"
+  },
+  "TJSC-321784546655469042363313284902": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O vendedor prometeu crédito do consórcio em prazo certo ou o dinheiro de volta. O TJSC manteve a anulação do contrato e a devolução das parcelas pagas. Negou o dano moral, por falta de prova de abalo concreto.",
+   "trecho": "A promessa de contemplação em prazo certo ou de restituição garantida, quando determinante para a contratação de consórcio, configura publicidade enganosa"
+  },
+  "TJSC-321787255149472159747313036661": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A operadora ofereceu, em vídeo, plano com internet residencial e não entregou. O TJSC manteve a queda da multa de fidelidade e a devolução simples dos valores, porque a oferta obriga a empresa. Negou o dano moral, por ser aborrecimento comum.",
+   "trecho": "o vídeo juntado aos autos indica que a oferta apresentada à consumidora incluía internet residencial"
+  },
+  "TJSC-321787929103629512617962107314": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador de curso pela internet recebeu mensagem dizendo que tinha ganhado um carro em sorteio, mas não levou o prêmio. O TJSC negou a indenização: a mensagem tem de ser lida junto com as regras da promoção, e a frustração sozinha não é dano moral.",
+   "trecho": "embora apto a gerar expectativa e possuidor de forte apelo publicitário, não comprova, isoladamente, a aquisição definitiva do direito ao prêmio"
+  },
+  "TJSC-321756666202149546700026395205": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Imóveis eram anunciados e vendidos sem o registro da incorporação, que a lei exige. O TJSC acolheu o recurso do Ministério Público e condenou o réu a pagar dano moral coletivo.",
+   "trecho": "VENDA DE IMÓVEIS SEM INCORPORAÇÃO IMOBILIÁRIA. DANO MORAL COLETIVO. POSSIBILIDADE."
+  },
+  "TJSC-321784730708568960882582482258": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Um carro usado foi anunciado como \"completo\", mas não tinha ar-condicionado. O TJSC viu sinais de propaganda enganosa, mas suspendeu a devolução imediata do dinheiro: a compradora fica com o carro até o julgamento final.",
+   "trecho": "VEÍCULO ANUNCIADO COMO \"COMPLETO\". AUSÊNCIA DE AR-CONDIÇÃO CONSTATADA APÓS A TRADIÇÃO."
+  },
+  "TJSC-321785496698811678175840492130": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A construtora ofereceu imóvel com empresa parceira para cuidar dos aluguéis, mas o serviço não veio. O TJSC reconheceu a oferta descumprida e mesmo assim negou o abatimento do preço: não houve prova de que o imóvel perdeu valor nem de gasto extra.",
+   "trecho": "Ausente demonstração de repercussão patrimonial mensurável, não se justifica a condenação ao abatimento proporcional do preço"
+  },
+  "TJSC-321730388639164123374418248276": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A loja cancelou a venda de uma geladeira comprada em promoção de Black Friday, sem justificar. O TJSC mandou cumprir a oferta e o contrato. Negou o dano moral, porque não houve prova de prejuízo fora do comum.",
+   "trecho": "AUSÊNCIA DE QUALQUER JUSTIFICATIVA COMPROVADA PARA O DESCUMPRIMENTO DA OBRIGAÇÃO."
+  },
+  "TJSC-321795783797663678636017104964": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O cliente disse que entrou no consórcio por promessa de crédito rápido. O TJSC não viu prova: as gravações falavam em estimativa, não em data certa, e a autenticidade delas não foi confirmada. A devolução ficou para o fim do grupo ou o sorteio da cota.",
+   "trecho": "as gravações apresentadas não revelam compromisso firme de contemplação em data determinada"
+  },
+  "TJSC-321782310734373937819542543358": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A loja cancelou a venda de geladeira com desconto de cerca de vinte por cento e alegou erro no anúncio. O TJSC disse que esse desconto não é erro evidente e que a oferta obriga. Como o cliente já tinha comprado outra, a loja paga a diferença de preço, sem dano moral.",
+   "trecho": "INEXISTÊNCIA DE DESPROPORCIONALIDADE EM DOSE SUFICIENTE PARA O AFASTAMENTO DA OBRIGAÇÃO POR ERRO NO ANÚNCIO."
+  },
+  "TJSC-321773954374261880972607395428": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A sentença mandou a loja entregar o celular vendido na Black Friday e depois cancelado. O consumidor recorreu só para ganhar também dano moral. O TJSC negou: perder a promoção é uma frustração comum, sem prova de abalo maior.",
+   "trecho": "apenas a frustração da expectativa de adquirir determinado produto em condições promocionais durante campanha comercial"
+  },
+  "TJSC-321776287005988501807201726424": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A faculdade anunciou mensalidade fixa de R$ 298,99 e não avisou que parte do valor seria só adiada para depois. O TJSC mandou cobrar o preço anunciado e devolver em dobro o que passou disso. Negou o dano moral.",
+   "trecho": "O material publicitário apresentado indicava valores fixos promocionais, sem menção à diluição posterior das mensalidades."
+  },
+  "TJSC-321751327299460875440102563615": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Uma escola divulgou de forma enganosa o número de alunos aprovados no vestibular. O TJSC aumentou o dano moral coletivo para R$ 30.000,00, porque a prática se repetiu três vezes.",
+   "trecho": "considerando a reiteração da conduta ilícita pela instituição de ensino em três oportunidades"
+  },
+  "TJSC-321784637790877087755637386021": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O vendedor de consórcio prometeu, em áudio, a liberação imediata do crédito. O TJSC anulou os contratos, mandou devolver tudo de imediato e fixou dano moral. A empresa não contestou os áudios.",
+   "trecho": "PROMESSA DE CONTEMPLAÇÃO IMEDIATA COMPROVADA POR ÁUDIOS PRÉ-CONTRATUAIS NÃO IMPUGNADOS."
+  },
+  "TJSC-321759752340777783398148247847": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A imagem do anúncio mostrava garagem com acesso de concreto, mas a casa foi entregue sem ele, enquanto a do vizinho veio igual ao anúncio. O TJSC mandou pagar o custo da obra. Negou o dano moral, porque o prejuízo foi só em dinheiro.",
+   "trecho": "RESIDÊNCIA VIZINHA À DO DEMANDANTE ENTREGUE EM CONFORMIDADE COM O ANÚNCIO."
+  },
+  "TJSC-321697749217654698301994641441": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente comprou colchão que teria 40 tipos de massagem e disse que o produto não cumpria o prometido. O TJSC negou: ela não provou o que o vendedor anunciou, e a reclamação no Procon, sozinha, não basta.",
+   "trecho": "RECLAMAÇÃO EFETUADA NO PROCON QUE NÃO SE MOSTRA SUFICIENTE PARA COMPROVAR A OCORRÊNCIA DE PROPAGANDA ENGANOSA."
+  },
+  "TJSC-321720557646834276373547689857": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Um consumidor vegano comprou e comeu alimento anunciado como vegano que tinha ingrediente de origem animal. O TJSC reconheceu a propaganda enganosa e deu dano moral, por desrespeito à liberdade de crença do consumidor.",
+   "trecho": "ALIMENTO ANUNCIADO AO MERCADO COMO VEGANO. COMPROVADA PRESENÇA DE INSUMOS DE ORIGEM ANIMAL."
   }
  },
  "resumo": {
-  "frase": "A empresa é obrigada a cumprir o que anuncia com clareza e responde quando omite ou distorce dado essencial do produto ou serviço, salvo em erro grosseiro de preço fácil de perceber ou quando não há prova da oferta descumprida. A indenização por dano moral não é automática e depende de prejuízo que ultrapasse a simples frustração comercial.",
+  "frase": "O cliente pode exigir o que foi anunciado com clareza, ou desfazer a compra e receber o dinheiro de volta. Isso não vale para erro de preço evidente, que qualquer pessoa notaria. Esconder informação importante também é propaganda enganosa. O dano moral não é automático.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Oferta precisa vincula o fornecedor",
-    "texto": "Quando a propaganda promete característica concreta do bem ou serviço, ela integra o contrato e obriga o fornecedor. Nos casos lidos, os tribunais mandaram entregar área verde prometida em condomínio com prazo de 10 anos para cobrar [STJ-953643], anularam venda de lote anunciado como condomínio fechado com devolução integral [STJ-930889] e condenaram fornecedora a pagar o custo de blindagem de R$ 123.500,00 anunciada em leilão de carro, mesmo com cláusula de venda no estado [TJSC-321772557345038575597445246622]."
+    "titulo": "Anúncio claro obriga a empresa",
+    "texto": "O que é anunciado com clareza passa a fazer parte do contrato (arts. 30 e 35 do Código de Defesa do Consumidor). O TJSC mandou a loja cumprir venda de geladeira da Black Friday que ela cancelou [TJSC-321730388639164123374418248276]. Em outro caso, o cliente já tinha comprado outra geladeira, e a loja teve de pagar a diferença entre o preço de mercado e o da oferta [TJSC-321782310734373937819542543358]. Cláusula de venda \"no estado\" não salvou quem leiloou como blindado um carro sem blindagem [TJSC-321772557345038575597445246622]."
    },
    {
-    "titulo": "Omissão de defeito ou restrição também é enganosa",
-    "texto": "Esconder informação essencial que mudaria a decisão de compra gera responsabilização. O TJSC reconheceu publicidade enganosa por omissão quando um carro anunciado como muito novo tinha colisão estrutural oculta, concedendo abatimento de 30% no preço [TJSC-321782318780186454099677575663], e quando imóveis vendidos para locação de curta temporada tinham restrições não informadas [TJSC-inf5004509512025824000620261124]. O STJ também manteve condenações por omissão em financiamento estudantil [STJ-1527691] e na divulgação de celulares [STJ-1527361]."
+    "titulo": "Erro evidente de preço não obriga",
+    "texto": "Se o erro salta aos olhos e a empresa age sem má-fé, ela não precisa vender por aquele preço. Foi o caso do plano de saúde anunciado por R$ 230,32, quando custava R$ 800,95 [STJ-960080], de um carro [TJSC-321738075106823420830389493683] e de produtos em loja virtual [TJSC-321772805039151363344226588777]. Desconto de cerca de vinte por cento não é erro evidente [TJSC-321782310734373937819542543358]. Falta de estoque avisada antes da compra também não gerou direito [TJSC-321783085209831433100482681151]."
    },
    {
-    "titulo": "Erro grosseiro de preço e falta de estoque afastam a obrigação",
-    "texto": "A vinculação da oferta não vale quando o preço anunciado mostra erro evidente que um consumidor comum perceberia e a empresa age sem má-fé. O STJ afastou a obrigação num plano de saúde anunciado por R$ 230,32 quando o preço real era R$ 800,95 [STJ-960080], e o TJSC decidiu igual em erro de precificação de veículo [TJSC-321738075106823420830389493683] e de loja virtual [TJSC-321772805039151363344226588777]. Também não houve propaganda enganosa quando a loja avisou a falta de estoque de um combo promocional antes de fechar a compra [TJSC-321783085209831433100482681151]."
+    "titulo": "Esconder informação também é enganar",
+    "texto": "Calar sobre algo que mudaria a decisão de compra é propaganda enganosa. O TJSC deu abatimento de 30% em carro \"muito novo\" que tinha sofrido batida [TJSC-321782318780186454099677575663]. Desfez a compra de imóvel vendido para aluguel de temporada, sem aviso das restrições [TJSC-inf5004509512025824000620261124]. Mandou cobrar a mensalidade anunciada pela faculdade e devolver em dobro o excesso [TJSC-321776287005988501807201726424]. O STJ manteve condenação por omissão na venda de celulares [STJ-1527361]."
    },
    {
-    "titulo": "Contrato claro e falta de prova levam à improcedência",
-    "texto": "Nos casos lidos no TJSC, pedidos de anulação de consórcio por suposta promessa de contemplação imediata foram negados quando o contrato e ligações gravadas deixavam claro que não havia garantia [TJSC-321731620772398342023600635176] [TJSC-321727383015692803139244386953] [TJSC-321796939525522613977740310921]. Também perderam consumidores que compraram item diferente do anunciado com parcelas claras no contrato [TJSC-321788540532113303382264462844], que não comprovaram oferta de R$ 33.000,00 [TJSC-321792678618119249378944232752] ou quando o serviço cumpriu o prometido [TJSC-321762446979619830405990889677]."
+    "titulo": "Imóvel diferente do anunciado",
+    "texto": "O STJ manteve a entrega de área verde prometida, com prazo de 10 anos para cobrar [STJ-953643], e a devolução de tudo a quem comprou lote anunciado como condomínio fechado [STJ-930889]. Piso muito inferior ao da propaganda gerou dano moral [STJ-000910471]. O comprador perdeu quando a perícia mostrou que o imóvel seguia o projeto, mesmo diferente do decorado [STJ-930730], e quando não provou perda de valor nem gasto extra [TJSC-321785496698811678175840492130]."
    },
    {
-    "titulo": "Dano moral depende da gravidade do prejuízo",
-    "texto": "Nem toda publicidade enganosa gera dano moral: o TJSC negou a indenização quando o prejuízo ficou apenas no campo financeiro, como na blindagem faltante [TJSC-321772557345038575597445246622] e na frustração de investimento imobiliário [TJSC-inf5004509512025824000620261124]. Já houve condenação de R$ 5.000,00 a R$ 20.000,00 quando houve indução deliberada em erro [TJSC-321785515755093554494911149867], perda do carro após falsa promessa de reduzir 50% da dívida [TJSC-321744144390871113836809606123], venda abusiva a idosos [TJSC-321797533638667371742558473905] ou vícios graves em imóvel [STJ-1433272]. Em ação coletiva, o STJ afastou o dano moral coletivo por falta de ofensa grave à sociedade [STJ-1527361]."
+    "titulo": "Consórcio e curso: a prova decide",
+    "texto": "Quem provou, com áudio, a promessa de receber logo o crédito do consórcio anulou o contrato e teve tudo de volta de imediato [TJSC-321780074823312259514531967738] [TJSC-321784637790877087755637386021]. Quem só alegou a promessa perdeu para o contrato claro [TJSC-321796939525522613977740310921] [TJSC-321731620772398342023600635176]. Oferecer curso superior sem credenciamento no MEC é ilegal [STJ-000906587]. Falar só na possibilidade de bolsa do governo não é promessa [TJSC-321792143866955646919942841084]."
+   },
+   {
+    "titulo": "\"Sem juros\", exagero e comparação",
+    "texto": "Vender \"sem juros\" pelo mesmo preço do pagamento à vista não é propaganda enganosa, se a oferta for clara e não houver juros escondidos, decidiu o STJ em 03/02/2026 [STJ-953687]. Chamar o ar-condicionado de \"silencioso\" pode ser exagero aceito [STJ-000858462]. Comparar com o concorrente é permitido, se for verdade e sem depreciar [STJ-942759]. Celular resistente à água não é celular à prova d'água, e quem o lavou perdeu [STJ-930875]."
+   },
+   {
+    "titulo": "Dano moral exige mais que frustração",
+    "texto": "Só não receber o que foi anunciado, em regra, não gera dano moral [STJ-000828598] [TJSC-321773954374261880972607395428]. Ele foi concedido em casos mais graves: R$ 5.000,00 a quem pensou comprar imóvel e assinou consórcio [TJSC-321785515755093554494911149867], R$ 15.000,00 pela perda do carro [TJSC-321744144390871113836809606123] e R$ 20.000,00 por colchão \"terapêutico\" vendido a idosos [TJSC-321797533638667371742558473905]. O dano moral coletivo já foi negado [STJ-1527361] e reconhecido [STJ-000906587] no STJ."
    }
   ],
   "favor": [
    "STJ-953643",
-   "STJ-930889",
-   "TJSC-321772557345038575597445246622",
+   "STJ-000910471",
+   "TJSC-321730388639164123374418248276",
    "TJSC-321782318780186454099677575663",
-   "TJSC-321744144390871113836809606123",
-   "TJSC-inf5004509512025824000620261124"
+   "TJSC-321780074823312259514531967738",
+   "TJSC-321776287005988501807201726424"
   ],
   "contra": [
    "STJ-960080",
-   "TJSC-321738075106823420830389493683",
+   "STJ-953687",
+   "STJ-930730",
    "TJSC-321772805039151363344226588777",
    "TJSC-321783085209831433100482681151",
-   "TJSC-321788540532113303382264462844",
    "TJSC-321796939525522613977740310921"
   ],
   "tribunais": {
-   "STJ": "Confirma a obrigação de cumprir oferta vinculante em imóveis, com devolução integral ou entrega do prometido no prazo de 10 anos [STJ-930889] [STJ-953643], mas afasta a vinculação quando há erro grosseiro de preço fácil de notar [STJ-960080]. Também limita o dano moral coletivo a ofensas graves [STJ-1527361] e, em vários casos, não revê se a propaganda foi enganosa por vedação ao reexame de provas [STJ-1433272].",
-   "TJSC": "Condena o fornecedor quando a oferta falsa ou a omissão de defeito ou restrição leva o consumidor a contratar, concedendo abatimento, restituição ou reparo [TJSC-321772557345038575597445246622] [TJSC-321782318780186454099677575663] [TJSC-inf5004509512025824000620261124]. Afasta a vinculação em erro grosseiro de preço [TJSC-321772805039151363344226588777] ou quando o contrato era claro e não se provou promessa diversa [TJSC-321796939525522613977740310921].",
+   "STJ": "O STJ mantém a obrigação de cumprir a oferta, com 10 anos de prazo no caso da área verde de condomínio [STJ-953643]. Afasta a obrigação se o erro de preço é evidente [STJ-960080]. O descumprimento sozinho não gera dano moral, mas a diferença grande no acabamento gerou [STJ-000828598] [STJ-000910471]. Quando o recurso pede nova análise das provas, vale o que o tribunal estadual decidiu [STJ-930730].",
+   "TJSC": "O TJSC manda cumprir a oferta, pagar a diferença ou devolver o dinheiro [TJSC-321730388639164123374418248276] [TJSC-321782310734373937819542543358]. Afasta a obrigação no erro evidente de preço [TJSC-321772805039151363344226588777]. Em consórcio, anula se houver prova da promessa e mantém o contrato se não houver [TJSC-321780074823312259514531967738] [TJSC-321796939525522613977740310921].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais seguem a mesma regra: a oferta clara vincula o fornecedor e a omissão relevante gera responsabilização, mas o erro grosseiro de preço sem má-fé afasta a obrigação. No STJ, boa parte dos recursos esbarra na proibição de reexaminar provas, deixando valer a avaliação feita na origem."
+   "comparacao": "Os dois tribunais seguem a mesma regra: anúncio claro obriga, erro evidente de preço não obriga, e o dano moral pede algo além da frustração. No STJ, boa parte dos recursos lidos para na proibição de reexaminar provas. O TJSC traz mais casos de loja, carro e consórcio."
   }
  },
  "retrato": {
   "ate": "2026-12-17",
   "tribunais": {
    "STJ": {
-    "total": 14,
+    "total": 32,
     "placar": {
-     "negou": 10,
-     "nao_conheceu": 3,
-     "aceitou": 1
+     "negou": 20,
+     "nao_conheceu": 5,
+     "aceitou": 5,
+     "outro": 1,
+     "em_parte": 1
     }
    },
    "TJSC": {
-    "total": 71,
+    "total": 168,
     "placar": {
-     "negou": 46,
-     "em_parte": 12,
-     "aceitou": 7,
-     "outro": 6
+     "negou": 112,
+     "em_parte": 31,
+     "aceitou": 12,
+     "outro": 11,
+     "nao_identificado": 2
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 12,
+    "total": 19,
     "placar": {
-     "negou": 11,
-     "aceitou": 1
+     "negou": 16,
+     "em_parte": 1,
+     "aceitou": 2
     }
    },
    "TJSC": {
-    "total": 5,
+    "total": 10,
     "placar": {
-     "negou": 4,
-     "em_parte": 1
+     "negou": 8,
+     "em_parte": 1,
+     "outro": 1
     }
    }
   },

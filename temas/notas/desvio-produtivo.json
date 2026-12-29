@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "TJSC-321712491389826470567744260905": {
    "quem": "autor",
@@ -52,7 +52,7 @@
   "TJSC-321684249479700976016415155376": {
    "quem": "autor",
    "lado": "contra",
-   "nota": "A cliente recorreu pedindo danos morais por juros abusivos em contratos bancários e perda de tempo útil, mas perdeu. O tribunal entendeu que excessividade contratual não gera abalo moral automático e que ligações infrutíferas sem prova de prejuízo configuram mero dissabor do cotidiano.",
+   "nota": "A cliente ganhou parte da ação sobre juros de contratos bancários e recorreu pedindo dano moral, também pela perda de tempo. O TJSC negou: juros excessivos não geram abalo moral por si sós, e não houve prova de prejuízo pelo tempo perdido.",
    "trecho": "ADEMAIS, INEXISTÊNCIA DE DANO PELA PERDA DE TEMPO ÚTIL DO CONSUMIDOR. AUSÊNCIA DE COMPROVAÇÃO DE PREJUÍZO. MERO DISSABOR."
   },
   "STJ-1439199": {
@@ -180,94 +180,329 @@
    "lado": "contra",
    "nota": "A consorciada apelou alegando ter sido induzida em erro na contratação e pedindo dano moral por desvio produtivo, mas perdeu. Como o contrato deixava claras as regras do consórcio e não se provou ato ilícito ou falha da administradora, o tribunal afastou a aplicação do desvio produtivo.",
    "trecho": "Igualmente inaplicável a teoria do desvio produtivo do consumidor, diante da ausência de comprovação de que o tempo despendido nas tentativas de solução administrativa da controvérsia decorreu de falha na prestação do serviço."
+  },
+  "STJ-000870944": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Julgamento que fixou o Tema 1.156, em 24/04/2024. O STJ decidiu que passar do prazo da lei na fila do banco não gera dano moral automático. O cliente perdeu porque não mostrou que prejuízo a espera causou.",
+   "trecho": "O simples descumprimento do prazo estabelecido em legislação específica para a prestação de serviço bancário não gera por si só dano moral in re ipsa"
+  },
+  "STJ-000887834": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Ação coletiva por espera excessiva em fila de banco. O STJ aplicou o Tema 1.156, acolheu o recurso do banco e julgou os pedidos improcedentes: não foi demonstrado que a demora ofendeu direitos dos consumidores a ponto de gerar dano moral coletivo.",
+   "trecho": "não foi demonstrado, no v. acórdão recorrido, que a afirmada demora em fila de banco seria capaz de configurar ofensa a direitos personalíssimos de consumidores"
+  },
+  "STJ-928519": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Pedido de dano moral coletivo por demora em fila de banco. O STJ aplicou o Tema 1.156 e manteve a negativa: não se demonstrou situação que causasse prejuízo efetivo aos consumidores. Não reexaminou as provas.",
+   "trecho": "não houve a demonstração de alguma situação fática em relação à espera na fila do banco apta a causar efetivo prejuízo aos consumidores"
+  },
+  "STJ-801148": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Ação coletiva contra bancos. Antes do Tema 1.156, em 22/02/2022, o STJ manteve dano moral coletivo de R$ 500.000,00 para cada banco, por caixas eletrônicos parados repetidas vezes, sobretudo sem dinheiro, e filas acima do limite da lei municipal.",
+   "trecho": "A inadequada prestação de serviços bancários, caracterizada pela reiterada existência de caixas eletrônicos inoperantes"
+  },
+  "STJ-000885514": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Ação coletiva por filas de banco. Em 30/09/2024, o STJ negou o recurso da ré e deixou de pé a condenação por danos morais em razão da espera excessiva e recorrente. Não reexaminou as provas.",
+   "trecho": "ficaram configurados os danos morais, em razão da espera excessiva e recorrente nas filas de banco"
+  },
+  "STJ-000828580": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Ação coletiva por espera em fila de agência acima do tempo da lei municipal. Antes do Tema 1.156, em 03/10/2022, o STJ manteve o dano moral coletivo de R$ 50.000,00, por entender que a espera excessiva pode gerar dano moral.",
+   "trecho": "Quando for excessiva, a espera por atendimento em fila de banco é capaz de ensejar reparação por dano moral"
+  },
+  "STJ-000872872": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Ação coletiva contra bancos por espera acima de 15 minutos, falta de banheiro para clientes e senha sem horário. O STJ afastou o dano moral coletivo: só esses fatos, sem outro indicativo, não passam do mero aborrecimento.",
+   "trecho": "não há como concluir que tais aspectos transcendam o mero aborrecimento para uma esfera de abalo de valores coletivos"
+  },
+  "STJ-000811138": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente pediu dano moral pela espera em fila de banco e perdeu. Para o STJ, em 21/03/2022, a espera só gera indenização quando é excessiva ou vem junto com outros constrangimentos, o que não ficou provado.",
+   "trecho": "a espera por atendimento em fila de banco somente é capaz de ensejar reparação por dano moral quando for excessiva ou associada a outros constrangimentos"
+  },
+  "STJ-959882": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Um município entrou com ação coletiva sobre o tempo de espera em filas de banco. O STJ manteve o uso da ação coletiva para apurar falha por excesso de espera, sem reexaminar as provas. A ementa não trata de dano moral.",
+   "trecho": "precedentes que admitem a via coletiva para apurar falha na prestação do serviço bancário por excesso de espera em filas"
+  },
+  "STJ-000854468": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Atraso na entrega de imóvel. O STJ manteve o dano moral porque a decisão estadual apontou circunstâncias excepcionais, com destaque para a perda do tempo útil do comprador. O simples atraso não bastaria. Não reexaminou as provas.",
+   "trecho": "notadamente a perda do tempo útil do consumidor, ensejaram ofensa à incolumidade psíquica e à dignidade do promitente comprador"
+  },
+  "STJ-951118": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor queria a volta de um plano de celular descontinuado e ganhou R$ 2.000,00 de dano moral pela perda de tempo. Pediu mais ao STJ, que não reexaminou as provas para rever esse valor.",
+   "trecho": "O acórdão recorrido manteve a condenação por danos morais no valor de R$ 2.000,00, com base na teoria do desvio produtivo"
+  },
+  "STJ-1521569": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Milhas usadas por terceiros em fraude. Os pontos foram devolvidos antes da ação, e a decisão estadual não viu falha da empresa nem dano moral. O STJ não reexaminou as provas e o pedido por perda de tempo ficou negado.",
+   "trecho": "concluiu pela ausência de falha na prestação e pela não ocorrência de danos morais indenizáveis"
+  },
+  "TJSC-321755203645366562206448882885": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente esperou cerca de uma hora na fila do banco, acima do tempo da lei municipal, e pediu indenização. O TJSC negou: houve desconforto, mas não elementos que mostrassem abalo moral.",
+   "trecho": "ESPERA EM FILA POR APROXIMADAMENTE UMA HORA. TEMPO SUPERIOR AO ESTABELECIDO EM LEI MUNICIPAL"
+  },
+  "TJSC-321740758223070758681743950593": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma pessoa idosa esperou quase duas horas na fila do banco, acima do tempo da lei municipal. O TJSC reconheceu a falha no serviço, mas negou o dano moral por falta de elementos que mostrassem abalo.",
+   "trecho": "ESPERA EM FILA POR QUASE DUAS HORAS. PESSOA IDOSA. TEMPO SUPERIOR AO PERMITIDO EM LEI MUNICIPAL"
+  },
+  "TJSC-321731674087257172189333154701": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente provou que esperou 1h29min no banco, quando a lei municipal previa 20 ou 40 minutos. O TJSC aplicou o Tema 1.156 e negou o dano moral: ficar sem almoço e chegar atrasada ao trabalho não bastou.",
+   "trecho": "não sendo suficiente a alegação de que a demora a impediu de almoçar e a fez chegar atrasada ao trabalho"
+  },
+  "TJSC-321796145521808647645190395740": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma pessoa com deficiência pediu prioridade no caixa eletrônico de um supermercado e ouviu não. O TJSC fixou R$ 3.000,00 de dano moral: o Tema 1.156 não impede a indenização quando a causa é a negativa de prioridade, e não só a demora.",
+   "trecho": "não afasta o dever de indenizar quando o dano decorre da negativa de atendimento prioritário a pessoa com deficiência"
+  },
+  "TJSC-321756751293012884669023041881": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O autor pediu dano moral por esperas em fila de banco, mas nem tinha ido à agência em todas as ocasiões que contou: quem foi atendido era seu procurador. O TJSC negou a indenização e manteve a multa por má-fé.",
+   "trecho": "AUTOR QUE SEQUER COMPARECEU À AGÊNCIA BANCÁRIA EM TODAS AS OCASIÕES NARRADAS NA EXORDIAL"
+  },
+  "TJSC-321771618156454077657633534482": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A seguradora demorou a pagar o seguro e pediu documentos sem motivo, repetidas vezes, a consumidores em sua maioria idosos, uma delas com déficit mental. O TJSC manteve o dano moral pela perda de tempo.",
+   "trecho": "EXIGÊNCIAS REITERADAS E DESCABIDAS DE DOCUMENTAÇÃO COMPLEMENTAR, SEM FUNDAMENTAÇÃO IDÔNEA"
+  },
+  "TJSC-321695837326335873985438626439": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A geladeira veio com defeito, foi trocada, e a segunda também deu problema. O TJSC manteve a devolução do dinheiro e o dano moral, pelo tempo gasto pelo cliente e pela demora da loja em resolver.",
+   "trecho": "AUTOR QUE DESPENDEU ESFORÇO E TEMPO ÚTIL BUSCANDO SOLUCIONAR O IMPASSE. INÉRCIA DA RÉ EM RESOLVER A QUESTÃO"
+  },
+  "TJSC-321686085689305679808903191189": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cliente cancelou telefone fixo e TV, e a empresa cortou também a internet e o celular. Ela tinha protocolos de 6 contatos em cerca de um mês e meio sobre o problema. O TJSC deu o dano moral pela perda de tempo.",
+   "trecho": "8 SE REFEREM AO IMBRÓGLIO E REFLETEM 6 CONTATAÇÕES DISTINTAS NUM INTERVALO DE CERCA DE UM MÊS E MEIO"
+  },
+  "TJSC-321793792721455780655301389183": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cliente pagou todo o contrato de turismo e ficou cerca de dezoito meses sem conseguir usar, apesar de várias tentativas de agendar e de reclamar no Procon. O TJSC fixou R$ 5.000,00 de dano moral.",
+   "trecho": "permaneceu por aproximadamente dezoito meses sem conseguir usufruir dos serviços contratados"
+  },
+  "TJSC-321745579271402702479455856239": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A operadora de telefonia fez ligações sem parar, de cobrança indevida e de vendas, e continuou mesmo depois de processada. O TJSC manteve o dano moral pela perda do tempo livre, mas reduziu o valor.",
+   "trecho": "NEGLIGÊNCIA QUE PERDUROU MESMO APÓS A CITAÇÃO E DA CONCESSÃO DE TUTELA DE URGÊNCIA NA PRESENTE DEMANDA"
+  },
+  "TJSC-321796326588227394945011130893": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente desistiu da operação bancária no prazo e pediu várias vezes que o banco a desfizesse, sem sucesso. O TJSC deu dano moral pelo gasto anormal de tempo e mandou devolver em dobro o que foi pago.",
+   "trecho": "EXERCÍCIO DO DIREITO DE ARREPENDIMENTO SEGUIDO DE REITERADAS E INFRUTÍFERAS TENTATIVAS DE SOLUÇÃO"
+  },
+  "TJSC-321792795051399657218200641775": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A faculdade não ofereceu supervisor para o estágio obrigatório, e o aluno tentou resolver sem sucesso até ir à Justiça. O TJSC manteve R$ 10.000,00 de dano moral; a perda de tempo entrou como reforço.",
+   "trecho": "A teoria do desvio produtivo do consumidor aplica-se ao caso como fundamento complementar"
+  },
+  "TJSC-321791552837301247218007452323": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A loja negou a garantia estendida de uma TV porque faltava a etiqueta com o número de série. O TJSC manteve a devolução do dinheiro e R$ 2.000,00 de dano moral, somando a recusa, a falta do aparelho e o tempo perdido.",
+   "trecho": "à perda do tempo útil e à necessidade de sucessivas providências para o reconhecimento do direito, ultrapassa o mero inadimplemento contratual"
+  },
+  "TJSC-321789057399187506737202837889": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Empréstimo com assinatura falsa, comprovada por perícia, gerou descontos por vários meses na aposentadoria. O TJSC manteve R$ 5.000,00 de dano moral, somando os descontos, a renda comprometida e o tempo perdido.",
+   "trecho": "O desconto indevido realizado por vários meses, o comprometimento injustificado da renda e a perda de tempo útil para solução do problema caracterizam abalo anímico"
+  },
+  "TJSC-321778252372367011093346238049": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Um carro novo passou por 22 consertos em cerca de três anos, sem solução. O TJSC manteve o dano moral e disse que, nesse caso, o próprio tempo perdido já é o dano, sem precisar provar sofrimento intenso.",
+   "trecho": "O dano moral decorrente do desvio produtivo prescinde de comprovação de abalo psíquico intenso, pois resulta da própria subtração injusta do tempo útil do consumidor"
+  },
+  "TJSC-321773927960308972401694840015": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Um golpista alugou um carro em nome da consumidora. A empresa já sabia da investigação policial e continuou mandando boletos, até contra ordem da Justiça. O TJSC deu dano moral, mesmo sem nome negativado.",
+   "trecho": "AUSÊNCIA DE NEGATIVAÇÃO QUE NÃO AFASTA O DANO EXTRAPATRIMONIAL. APLICAÇÃO DA TEORIA DO DESVIO PRODUTIVO DO CONSUMIDOR"
+  },
+  "TJSC-321742401707122278114111359366": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa combinou desfazer o contrato e devolver o dinheiro, mas não devolveu. A cliente ligou várias vezes, foi ao Procon, mandou notificação e e-mail. O TJSC deu o dano moral pela perda de tempo.",
+   "trecho": "DIVERSAS LIGAÇÕES TELEFÔNICAS, ALÉM DE DESLOCAMENTO AO PROCON, NOTIFICAÇÃO EXTRAJUDICIAL E TROCA DE E-MAIL"
+  },
+  "TJSC-321673024996428123471131015484": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Um falsário fez um financiamento em nome do autor, que tentou por anos cancelar e só conseguiu com ordem da Justiça. O TJSC manteve R$ 10.000,00 de dano moral pela perda de tempo.",
+   "trecho": "POR ANOS, TENTOU, EM VÃO, OBTER O CANCELAMENTO ADMINISTRATIVO DA CARTA DE CRÉDITO"
+  },
+  "TJSC-321775129893205953005865577661": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A operadora mudou a linha comercial de uma empresa. O TJSC negou o dano moral: a tese do tempo perdido foi criada para proteger pessoas, e a empresa precisa provar dano à sua reputação.",
+   "trecho": "CONCEBIDA PARA TUTELAR O CONSUMIDOR PESSOA NATURAL, CUJO TEMPO TEM NATUREZA EXISTENCIAL NÃO RECUPERÁVEL"
+  },
+  "TJSC-321790009649706421956193446416": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Descontos indevidos em benefício previdenciário, devolvidos em dobro. O TJSC negou o dano moral pela perda de tempo porque não havia prova de nenhum contato ou providência para resolver o caso com a empresa.",
+   "trecho": "Inexistindo prova de contatos, providências ou esforços concretos empreendidos pela parte autora para resolver administrativamente a controvérsia"
+  },
+  "TJSC-321782322684813728390222505511": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor já tinha ganhado o reembolso e pediu dano moral pelo tempo perdido. O TJSC negou: contratar advogado, juntar documentos e entrar com a ação não gera, sozinho, indenização.",
+   "trecho": "A simples necessidade de contratação de advogado, reunião de documentos e ajuizamento de demanda judicial não configura, por si só, dano moral indenizável"
+  },
+  "TJSC-321788983783196741008558595181": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cobrança indevida de serviços digitais, já devolvida em dobro. O TJSC negou o dano moral a uma pessoa idosa: os protocolos apresentados não mostravam gasto anormal de tempo nem mudança relevante na rotina.",
+   "trecho": "Os protocolos administrativos apresentados não demonstram dispêndio anormal de tempo, sucessão excessiva de diligências ou interferência relevante na rotina"
+  },
+  "TJSC-321760959130310124841418782694": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Golpistas contrataram em nome do cliente. Depois de avisado, o banco cancelou a operação e devolveu os valores. Para o TJSC, fazer boletim de ocorrência e reclamar são medidas esperadas nesse caso e não geram indenização.",
+   "trecho": "constituem medidas naturais e esperadas diante de alegação de fraude, não caracterizando desvio produtivo indenizável"
+  },
+  "TJSC-321728473029456155344578565089": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Passageiros pediram dano moral por atraso de voo de mais de 10 horas e pelo tempo perdido. O TJSC negou: esse atraso, sozinho, não bastou, e os outros fatos não mostraram o prejuízo.",
+   "trecho": "ATRASO DE VOO POR TEMPO INSUFICIENTE, POR SI, PARA GERAR ABALO ANÍMICO INDENIZÁVEL"
   }
  },
  "resumo": {
-  "frase": "A perda de tempo útil só gera dano moral em situações excepcionais, quando o consumidor comprova desgaste anormal e relevante em tentativas frustradas de resolver uma falha causada pelo fornecedor. A teoria vale apenas para relações de consumo e não cobre meros dissabores, contatos isolados ou o simples ajuizamento de ação judicial.",
+  "frase": "Só em casos fora do comum. É preciso provar que a empresa causou o problema e que você perdeu muito tempo em várias tentativas sem solução. Um contato, uma ida ao Procon ou entrar com a ação não bastam. Na fila do banco, passar do prazo da lei, sozinho, não gera dano moral.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Exige perda anormal de tempo, não sendo automática",
-    "texto": "Tanto o STJ quanto o TJSC afirmam que o desvio produtivo não se presume diante de qualquer descumprimento contratual ou cobrança indevida [STJ-957917] [TJSC-321781629120387207757635579942] [TJSC-321796932882322246900762599527]. É preciso provar desperdício substancial e anormal do tempo útil, com sucessivas tentativas frustradas ou resistência abusiva do fornecedor [TJSC-321712491389826470567744260905] [TJSC-321787258345255610377634232340]. Além disso, é indispensável demonstrar que o problema decorreu de falha na prestação do serviço [TJSC-321797549065245429357556323471] [STJ-1495687]."
+    "titulo": "Fila de banco: só o atraso não basta",
+    "texto": "Desde 24/04/2024 vale a tese do STJ (Tema 1.156): passar do prazo da lei na fila do banco não gera, por si só, dano moral [STJ-000870944]. O TJSC negou indenização por espera de cerca de uma hora [TJSC-321755203645366562206448882885], de quase duas horas, com pessoa idosa [TJSC-321740758223070758681743950593], e de 1h29min [TJSC-321731674087257172189333154701]. Mas deu R$ 3.000,00 à pessoa com deficiência que teve a prioridade negada no caixa eletrônico [TJSC-321796145521808647645190395740]."
    },
    {
-    "titulo": "Quando o dano moral por desvio produtivo foi reconhecido",
-    "texto": "Nos casos lidos, a condenação por perda de tempo útil foi mantida ou deferida diante de situações concretas que superaram claramente o mero aborrecimento. O STJ manteve condenações por atraso excepcional de oito anos [STJ-1521097] e de R$ 10.000,00 pelo tempo despendido na tentativa de migração de plano de saúde [STJ-925443]. No TJSC, houve reforma da sentença para indenizar consumidor que enfrentou imbróglios criados por instituição financeira sem solução na via administrativa [TJSC-321678215785770493803695649022]."
+    "titulo": "Fora da fila, só em caso excepcional",
+    "texto": "Perder tempo com problema causado pela empresa é o que os juízes chamam de \"desvio produtivo\". Para o STJ, em 04/05/2026, isso só gera dano moral em situação excepcional, com tentativas frustradas e conduta da empresa fora do razoável [STJ-957917]. O TJSC também pede tentativas repetidas e demoradas [TJSC-321787258345255610377634232340]. Em um caso, disse que, com 22 consertos no carro novo, o tempo perdido já era o dano, sem precisar provar sofrimento intenso [TJSC-321778252372367011093346238049]."
    },
    {
-    "titulo": "O que não basta: e-mails, Procon isolado e ação judicial",
-    "texto": "Nos casos lidos do TJSC, não bastaram para caracterizar desvio produtivo trocas de e-mail após falha na entrega [TJSC-321782652165983733104632773419], ligações infrutíferas [TJSC-321684249479700976016415155376], comparecimento ao Procon com audiência sem acordo [TJSC-321779583113387509843540961437] nem exigência de ida à agência baseada em sigilo bancário e LGPD [TJSC-321783536358112178077513058643]. O tribunal também rechaça a tese quando fundada apenas na consulta de débito, reunião de documentos e ajuizamento do processo [TJSC-321793992399891432184102606788] [TJSC-321797632656120554354484452364]."
+    "titulo": "Quando o consumidor ganhou",
+    "texto": "O TJSC deu dano moral a quem ficou cerca de dezoito meses sem conseguir usar um contrato de turismo pago [TJSC-321793792721455780655301389183], a quem tentou várias vezes desfazer operação no banco [TJSC-321796326588227394945011130893] e a quem levou anos para cancelar financiamento feito por falsário [TJSC-321673024996428123471131015484]. No STJ, sem reexame das provas, ficou de pé a condenação por atraso de oito anos [STJ-1521097] e pelo tempo gasto tentando mudar de plano de saúde [STJ-925443]."
    },
    {
-    "titulo": "Falhas em bancos, produtos e serviços sem prova de desgaste grave",
-    "texto": "A tese foi afastada sem prova de desgaste extraordinário em fraude bancária sem abalo à subsistência [STJ-957917], descontos indevidos de 3,90% da renda mensal abaixo do parâmetro de 10% do Tema 25 do TJSC [TJSC-321795456270093778188100917858], defeito em TV já ressarcido [TJSC-321788983783196741008559329937], desativação de conta em rede social [TJSC-321797611979333978977810781652] e extravio temporário de bagagem [TJSC-321797537129956753234416779546]. Quando já houve indenização de R$ 5.000,00 por negativação indevida, o TJSC negou indenização autônoma pelo desvio produtivo [TJSC-321781629120387207757635579942]."
+    "titulo": "Quando foi só aborrecimento",
+    "texto": "O TJSC negou dano moral a quem só trocou e-mails [TJSC-321782652165983733104632773419], só foi ao Procon e a uma audiência sem acordo [TJSC-321779583113387509843540961437] ou só consultou a dívida, juntou papéis e entrou com a ação [TJSC-321793992399891432184102606788]. Também negou quando o banco, avisado do golpe, devolveu o dinheiro [TJSC-321760959130310124841418782694] e por atraso de voo de mais de 10 horas, sem outros fatos que mostrassem o prejuízo [TJSC-321728473029456155344578565089]."
    },
    {
-    "titulo": "Limites: fora do consumo e na instância especial",
-    "texto": "O STJ firmou que a teoria do desvio produtivo não se aplica a relações jurídicas estritamente civis, sem vulnerabilidade consumerista [STJ-000829098]. Também reafirmou que invocar o desvio produtivo não supera a Súmula 7 do STJ quando a análise depende de rever as provas do atendimento e do tempo gasto [STJ-1439199] [STJ-1488885]. Além disso, a tese não é conhecida se só for suscitada no recurso [TJSC-321695414327517462187702696435] ou sem prequestionamento [STJ-1494169]."
+    "titulo": "O que guardar como prova",
+    "texto": "Guarde protocolos, e-mails, notificações e reclamações, com datas. Ajudaram a ganhar protocolos de 6 contatos em cerca de um mês e meio [TJSC-321686085689305679808903191189] e a soma de ligações, Procon, notificação e e-mail [TJSC-321742401707122278114111359366]. Sem prova de nenhum contato, o pedido foi negado [TJSC-321790009649706421956193446416]. Conte o tempo perdido já no começo do processo: o TJSC não examinou a tese levantada só no recurso [TJSC-321695414327517462187702696435]."
+   },
+   {
+    "titulo": "Valores e limites",
+    "texto": "Nos casos lidos, houve indenização de R$ 2.000,00 [STJ-951118] [TJSC-321791552837301247218007452323], R$ 5.000,00 [TJSC-321793792721455780655301389183] e R$ 10.000,00 [TJSC-321792795051399657218200641775] [STJ-925443]. A tese não vale fora da relação de consumo [STJ-000829098]. Empresa cliente precisa provar dano à sua reputação [TJSC-321775129893205953005865577661]. Quem já recebeu dano moral pelo mesmo problema não ganhou outro valor pelo tempo [TJSC-321781629120387207757635579942]."
+   },
+   {
+    "titulo": "Fila de banco em ação coletiva",
+    "texto": "Antes do Tema 1.156, o STJ manteve R$ 500.000,00 por banco, por caixas eletrônicos sem dinheiro e filas longas repetidas [STJ-801148]. Depois, negou o dano moral coletivo quando não se mostrou prejuízo real aos clientes, em 14/10/2024 [STJ-000887834] e 15/09/2025 [STJ-928519]. Mas, em 30/09/2024, deixou de pé condenação por espera excessiva e recorrente, sem reexaminar as provas [STJ-000885514]."
    }
   ],
   "favor": [
+   "TJSC-321793792721455780655301389183",
+   "TJSC-321778252372367011093346238049",
+   "TJSC-321742401707122278114111359366",
+   "TJSC-321686085689305679808903191189",
    "STJ-925443",
-   "STJ-1521097",
-   "TJSC-321678215785770493803695649022"
+   "TJSC-321796145521808647645190395740"
   ],
   "contra": [
-   "STJ-000829098",
-   "STJ-957917",
+   "STJ-000870944",
+   "TJSC-321731674087257172189333154701",
    "TJSC-321779583113387509843540961437",
-   "TJSC-321787258345255610377634232340",
-   "TJSC-321793992399891432184102606788",
-   "TJSC-321781629120387207757635579942"
+   "TJSC-321790009649706421956193446416",
+   "STJ-957917",
+   "STJ-000829098"
   ],
   "tribunais": {
-   "STJ": "Restringe a teoria do desvio produtivo às relações de consumo [STJ-000829098] e exige situação excepcional de tentativas frustradas fora da razoabilidade, sem dano moral presumido [STJ-957917]. Nos casos lidos, costuma manter o exame de provas da origem pela Súmula 7, tanto para confirmar condenações como de R$ 10.000,00 ou por atraso de oito anos [STJ-925443] [STJ-1521097] quanto para preservar a improcedência [STJ-1439199].",
-   "TJSC": "Reconhece o dano moral por desvio produtivo quando problemas criados pelo fornecedor não são resolvidos na via administrativa e consomem tempo útil além do mero dissabor [TJSC-321678215785770493803695649022]. Na maioria dos casos lidos, porém, afasta a indenização por falta de prova de desgaste anormal, rejeitando a tese para contatos isolados, audiência no Procon ou mero ajuizamento da ação [TJSC-321779583113387509843540961437] [TJSC-321793992399891432184102606788] [TJSC-321781629120387207757635579942].",
+   "STJ": "Fixou, em 24/04/2024, que passar do prazo na fila do banco não gera dano moral automático [STJ-000870944]. Fora da fila, aceita indenizar o tempo perdido só em situação excepcional [STJ-957917] e só em relação de consumo [STJ-000829098]. Quando o recurso pede nova análise das provas, mantém o que o tribunal do estado decidiu, tanto a condenação [STJ-925443] quanto a negativa [STJ-1439199].",
+   "TJSC": "Segue a tese do STJ sobre a fila de banco [TJSC-321731674087257172189333154701]. Nos outros casos, dá dano moral quando há prova de tentativas repetidas e sem solução [TJSC-321742401707122278114111359366] [TJSC-321796326588227394945011130893]. Nega quando há só reclamação simples, Procon ou processo [TJSC-321779583113387509843540961437] [TJSC-321787258345255610377634232340].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais adotam o mesmo critério restritivo: o desvio produtivo não é automático e exige prova de perda anormal e relevante de tempo útil causada por falha do fornecedor. Nos casos lidos, o TJSC avalia diretamente o desgaste em cada demanda, enquanto o STJ costuma manter o resultado da origem pela Súmula 7."
+   "comparacao": "Os dois exigem prova de perda de tempo fora do comum e não aceitam dano moral automático pela demora na fila do banco. A diferença está no papel de cada um: o TJSC examina as provas de cada caso, e o STJ não faz essa nova análise."
   }
  },
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
-   "TJSC": {
-    "total": 252,
+   "STJ": {
+    "total": 26,
     "placar": {
-     "negou": 184,
-     "em_parte": 46,
-     "aceitou": 10,
-     "nao_conheceu": 1,
-     "outro": 11
+     "aceitou": 1,
+     "em_parte": 4,
+     "negou": 9,
+     "nao_conheceu": 12
     }
    },
-   "STJ": {
-    "total": 18,
+   "TJSC": {
+    "total": 471,
     "placar": {
-     "negou": 5,
-     "nao_conheceu": 11,
-     "em_parte": 2
+     "negou": 314,
+     "em_parte": 100,
+     "aceitou": 23,
+     "nao_conheceu": 1,
+     "outro": 32,
+     "nao_identificado": 1
     }
    }
   },
   "internos": {
-   "TJSC": {
-    "total": 38,
+   "STJ": {
+    "total": 22,
     "placar": {
-     "outro": 2,
+     "negou": 19,
+     "em_parte": 1,
+     "aceitou": 1,
+     "outro": 1
+    }
+   },
+   "TJSC": {
+    "total": 63,
+    "placar": {
+     "outro": 4,
      "nao_conheceu": 1,
-     "negou": 30,
+     "negou": 53,
      "aceitou": 3,
      "em_parte": 2
     }
-   },
-   "STJ": {
-    "total": 12,
-    "placar": {
-     "negou": 11,
-     "outro": 1
-    }
    }
   },
-  "precedentes": {}
+  "precedentes": {
+   "Tema 272 do STF (repercussão geral)": "com tese",
+   "Tema 623 do STF (repercussão geral)": "com tese",
+   "Tema 1156": "com tese (2024-04-24)"
+  }
  }
 }
