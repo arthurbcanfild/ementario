@@ -81,6 +81,10 @@ def main():
             r = varas.resultado(varas.final(zlib.decompress(t).decode()), bool(varas.CRIME.search(resto[3] + " " + resto[1])))
         linhas.append((*resto, r, imp))
     indice, links = montar(linhas)
+    # nº da vara, do assunto e resultado de cada sentença contada, para indexador/argumentos.mjs. Fica ao lado da base, fora do site.
+    ligacao = [[i, v, na, indice["resultados"][r]] for v, ls in links.items() for i, na, cobranca, _, r in ls if not cobranca]
+    with open(a.base + ".ligacao.json", "w", encoding="utf-8") as f:
+        json.dump(ligacao, f)
     os.makedirs(a.saida, exist_ok=True)
     for nome, d in [("indice", indice), *links.items()]:
         with open(f"{a.saida}/{nome}.json", "w", encoding="utf-8") as f:

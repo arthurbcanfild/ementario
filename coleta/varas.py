@@ -128,7 +128,8 @@ def converter(bloco, assunto, com_texto=False):
 
 
 def abrir(arquivo):
-    con = sqlite3.connect(arquivo)
+    con = sqlite3.connect(arquivo, timeout=120)
+    con.execute("PRAGMA journal_mode=WAL")  # quem lê a base não trava a coleta
     con.executescript("""CREATE TABLE IF NOT EXISTS sentencas(id TEXT PRIMARY KEY, vara TEXT, assunto TEXT, classe TEXT, dia TEXT,
                            resultado TEXT, impressao TEXT, texto BLOB);
                          CREATE TABLE IF NOT EXISTS lidos(ini TEXT, fim TEXT, assunto TEXT, total INT, vieram INT, PRIMARY KEY(ini, fim, assunto));""")

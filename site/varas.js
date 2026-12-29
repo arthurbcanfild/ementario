@@ -1,5 +1,5 @@
 // Como decide cada vara: contagem das sentenças de primeiro grau do TJSC. O site só baixa os números; os links vêm quando a pessoa abre a lista.
-import { abrir, filtrar, resumo, agrupar, porcentos, CIVEL, CRIME, MINIMO } from "./nucleo/varas.js";
+import { abrir, filtrar, resumo, agrupar, argumentos, porcentos, CIVEL, CRIME, MINIMO } from "./nucleo/varas.js";
 import { esc, dataBr, num } from "./formatar.js";
 import "./guardados.js";
 
@@ -12,7 +12,7 @@ const LADOS = {
 };
 const OUTRAS = { "cobrança": "Cobrança de sentença ou de dívida", acordo: "Acordo", "extinto sem julgar": "Encerrado sem julgar o pedido", "prescrição ou decadência": "Prazo perdido (prescrição ou decadência)", "execução encerrada": "Dívida paga ou cobrança encerrada", "punibilidade extinta": "Punição extinta", pronunciou: "Mandou a júri", "queixa ou denúncia rejeitada": "Queixa ou denúncia rejeitada", arquivado: "Arquivado", "homologação": "Homologação", "não identificado": "O programa não soube ler" };
 const POUCAS_LINHAS = 8;
-let base, abertas = { civel: false, crime: false }, lista = { filtro: "", ate: 10 }, vez = 0;
+let base, abertas = { civel: false, crime: false }, lista = { filtro: "", ate: 10 }, vez = 0, ordem = "aceitos", todosArg = false;
 
 const escolhido = () => ({ comarca: campo("comarca").value === "" ? null : campo("comarca").value === ESTADO ? "" : campo("comarca").value, vara: campo("vara").value === "" ? null : +campo("vara").value, assunto: campo("assunto").value === "" ? null : +campo("assunto").value });
 const sentencas = (n) => `${num(n)} ${n === 1 ? "sentença" : "sentenças"}`;
@@ -61,11 +61,26 @@ function refazer() {
   $("resultado").innerHTML = `<div class="total-geral"><h2>${esc(onde)}</h2><p class="valor-total">${sentencas(r.total)}</p><p>${e.assunto == null ? "Todos os assuntos" : esc(base.assuntos[e.assunto])}, de ${dataBr(base.de)} a ${dataBr(base.ate)}.</p></div>
     ${r.total ? lados.map((l) => quadro(l, r, e)).join("") : "<p>Nenhuma sentença com esses filtros.</p>"}
     ${v && julgadas(linhas) >= MINIMO ? '<details class="ajuste" id="links"><summary>Consultar as sentenças</summary><div></div></details>' : ""}
-    ${lados.map((l) => quadroGrupos(l, linhas, e)).join("")}${quadroOutras(r)}
-    <details class="ajuste sem-impressao"><summary>O que estes números dizem, e o que não dizem</summary><ul class="simples"><li>O TJSC publica as sentenças de primeiro grau desde 24/11/2026 e vai incluir as antigas aos poucos. Processos em segredo não aparecem, e por isso quase não há família.</li><li>A conta é por vara, não por juiz. Ela mostra o que já foi decidido e não prevê o seu caso: cada processo tem as suas provas.</li><li>“Procedente” quer dizer que quem entrou com a ação ganhou. O pedido feito pelo réu na mesma ação não entra.</li><li>Um programa leu o resultado no final de cada sentença e pode errar. O assunto é o que o próprio tribunal registrou.</li><li>Com menos de ${MINIMO} sentenças julgadas, a proporção não aparece.</li></ul></details>`;
+    ${quadroArgumentos(e)}${lados.map((l) => quadroGrupos(l, linhas, e)).join("")}${quadroOutras(r)}
+    <details class="ajuste sem-impressao"><summary>O que estes números dizem, e o que não dizem</summary><ul class="simples"><li>O TJSC publica as sentenças de primeiro grau desde 24/11/2026 e vai incluir as antigas aos poucos. Processos em segredo não aparecem, e por isso quase não há família.</li><li>A conta é por vara, não por juiz. Ela mostra o que já foi decidido e não prevê o seu caso: cada processo tem as suas provas.</li><li>“Procedente” quer dizer que quem entrou com a ação ganhou. O pedido feito pelo réu na mesma ação não entra.</li><li>Um programa leu o resultado no final de cada sentença e pode errar. O assunto é o que o próprio tribunal registrou.</li><li>O argumento aparecer na sentença não prova que foi ele que decidiu: o juiz também cita o que rejeita. Só entram argumentos vistos em pelo menos 15 sentenças de 3 varas, lidos por um programa na parte em que o juiz fundamenta.</li><li>Com menos de ${MINIMO} sentenças julgadas, a proporção não aparece.</li></ul></details>`;
   for (const x of document.querySelectorAll("[data-vara],[data-assunto]")) x.onclick = (ev) => { ev.preventDefault(); if (x.dataset.vara) { const y = base.varas[x.dataset.vara]; campo("comarca").value = y.comarca || ESTADO; opcoesVara(escolhido()); campo("vara").value = x.dataset.vara; } else campo("assunto").value = x.dataset.assunto; mudou(); $("resultado").scrollIntoView({ block: "start" }); };
   for (const b of document.querySelectorAll("[data-todas]")) b.onclick = () => { abertas[b.dataset.todas] = true; const y = scrollY; refazer(); scrollTo(0, y); };
+  if ($("argumentos")) abrirArgumentos(e);
   if ($("links")) $("links").ontoggle = () => { if ($("links").open) abrirLinks(e); };
+}
+const ORDENS = { aceitos: "Mais aceitos", negados: "Mais negados", usados: "Mais usados" }, porAssunto = new Map();
+function quadroArgumentos(e) {
+  if (e.assunto == null) return '<section class="bloco-casos"><h2>Argumentos</h2><p>Escolha um assunto para ver quais argumentos aparecem mais quando o pedido é aceito e quando é negado.</p></section>';
+  return base.argumentos?.includes(e.assunto) ? `<section class="bloco-casos" id="argumentos"><h2>Argumentos e resultado</h2><div aria-live="polite"><p>Abrindo os argumentos…</p></div></section>` : '<section class="bloco-casos"><h2>Argumentos</h2><p>Este assunto ainda tem poucas sentenças para comparar argumentos.</p></section>';
+}
+async function abrirArgumentos(e) {
+  const caixa = $("argumentos").querySelector("div"); if (!porAssunto.has(e.assunto)) { try { const r = await fetch(`${pasta}argumentos/${e.assunto}.json`); if (!r.ok) throw new Error(r.status); porAssunto.set(e.assunto, await r.json()); } catch (x) { console.error(x); caixa.innerHTML = '<p class="aviso">Os argumentos não abriram. Confira a internet e recarregue a página.</p>'; return; } }
+  if (!caixa.isConnected) return; const lista = porAssunto.get(e.assunto), estado = resumo(filtrar(base, { assunto: e.assunto })), aqui = e.vara != null ? new Set([e.vara]) : e.comarca != null ? new Set(base.varas.filter((v) => v.comarca === e.comarca).map((v) => v.id)) : null, onde = e.vara != null ? "Nesta vara" : e.comarca ? "Nesta comarca" : "Nestas varas";
+  const lado = (l) => { const crime = l === "crime", a = argumentos(lista, crime, ordem, aqui); if (!a.length) return ""; const g = estado[l], media = Math.round((100 * (g.partes[0] + g.partes[1])) / g.n), sim = crime ? "terminaram em condenação" : "aceitaram o pedido";
+    return `<p>No estado todo, ${media}% das ${num(g.n)} sentenças ${crime ? "condenaram" : "aceitaram o pedido"}, por inteiro ou em parte. Veja como fica quando cada argumento aparece.</p><ul class="lista-varas lista-argumentos">${(todosArg ? a : a.slice(0, POUCAS_LINHAS)).map((x) => `<li><b>${esc(x.nome)}</b><span>${Math.round(100 * x.aceito)}% ${sim}</span>${faixa(l, x.partes)}<em>${sentencas(x.n)}, em ${num(x.varas)} varas${x.nAqui >= MINIMO ? `. ${onde}: ${num(x.aqui[0] + x.aqui[1])} de ${num(x.nAqui)}` : ""}</em></li>`).join("")}</ul>${a.length > POUCAS_LINHAS && !todosArg ? `<button class="botao" type="button" id="maisArg">Ver todos (${num(a.length)})</button>` : ""}`; };
+  caixa.innerHTML = `<div class="ordem-arg" role="group" aria-label="Ordem dos argumentos">${Object.entries(ORDENS).map(([k, n]) => `<button type="button" data-ordem="${k}" aria-pressed="${k === ordem}">${n}</button>`).join("")}</div>${estado.crime.n > estado.civel.n ? lado("crime") + lado("civel") : lado("civel") + lado("crime")}`;
+  for (const b of caixa.querySelectorAll("[data-ordem]")) b.onclick = () => { ordem = b.dataset.ordem; todosArg = false; abrirArgumentos(e).then(() => $("argumentos").querySelector(`[data-ordem=${ordem}]`).focus({ preventScroll: true })); };
+  if ($("maisArg")) $("maisArg").onclick = () => { todosArg = true; abrirArgumentos(e); };
 }
 const guardados = new Map();
 async function abrirLinks(e) {
@@ -79,7 +94,7 @@ async function abrirLinks(e) {
   $("tipo").onchange = (ev) => { lista = { filtro: ev.target.value, ate: 10 }; abrirLinks(e); };
   if ($("maisLinks")) $("maisLinks").onclick = () => { const de = lista.ate; lista.ate += 10; abrirLinks(e).then(() => caixa.querySelectorAll(".decisoes a")[de]?.focus({ preventScroll: true })); };
 }
-function mudou() { abertas = { civel: false, crime: false }; lista = { filtro: "", ate: 10 }; const e = escolhido(); opcoesVara(e); opcoesAssunto(escolhido()); refazer(); }
+function mudou() { todosArg = false; abertas = { civel: false, crime: false }; lista = { filtro: "", ate: 10 }; const e = escolhido(); opcoesVara(e); opcoesAssunto(escolhido()); refazer(); }
 
 conta.addEventListener("submit", (e) => e.preventDefault());
 campo("comarca").onchange = () => { campo("vara").value = ""; mudou(); }; campo("vara").onchange = mudou; campo("assunto").onchange = mudou;

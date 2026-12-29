@@ -30,3 +30,14 @@ export function porcentos(partes) {
   for (const i of x.map((v, i) => i).sort((a, b) => (x[b] - base[b]) - (x[a] - base[a]))) if (falta-- > 0) base[i]++;
   return base;
 }
+// Argumentos de um assunto. lista = [nome, 1 se é crime, [[nº da vara, aceito, em parte, negado], ...]]
+// "Aceito" soma o que foi aceito por inteiro e em parte. O argumento aparecer na sentença não quer dizer que foi ele que decidiu.
+export function argumentos(lista, crime, ordem = "aceitos", varas = null) {
+  const soma = (vs) => [1, 2, 3].map((i) => vs.reduce((s, v) => s + v[i], 0));
+  const l = lista.filter((x) => !!x[1] === crime).map(([nome, , vs]) => {
+    const partes = soma(vs), n = partes[0] + partes[1] + partes[2], aqui = varas ? soma(vs.filter((v) => varas.has(v[0]))) : null;
+    return { nome, n, partes, varas: vs.length, aceito: (partes[0] + partes[1]) / n, aqui, nAqui: aqui ? aqui[0] + aqui[1] + aqui[2] : 0 };
+  });
+  const por = { aceitos: (a, b) => b.aceito - a.aceito || b.n - a.n, negados: (a, b) => a.aceito - b.aceito || b.n - a.n, usados: (a, b) => b.n - a.n };
+  return l.sort(por[ordem] ?? por.usados);
+}
