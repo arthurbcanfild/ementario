@@ -130,6 +130,8 @@ export async function consolidarLegislacao(pasta = "dados/publicar", opts = {}) 
   catalogo.partesTotal = tribunais.flatMap(ids).length;
   catalogo.parcial = catalogo.partesProcessadas.length < catalogo.partesTotal;
   catalogo.tribunaisProcessados = tribunais.filter(t => ids(t).every(id => partesProcessadas.has(id))).map(t => t.sigla).sort();
+  const faltam = tribunais.flatMap(ids).filter((id) => !partesProcessadas.has(id));
+  if (faltam.length) console.log(`::warning::Catálogo de leis sem ${faltam.join(", ")}: não achei os arquivos dessa versão.`);
   const destino = path.join(pasta, "legislacao.json");
   fs.writeFileSync(destino, JSON.stringify(catalogo));
   console.log(`legislação: ${catalogo.diplomas.length} diplomas, ${catalogo.tribunaisProcessados.length} tribunais (${catalogo.partesProcessadas.length}/${catalogo.partesTotal} partes), ${(fs.statSync(destino).size / 1e3).toFixed(1)} KB`);
