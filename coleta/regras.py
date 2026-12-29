@@ -256,6 +256,8 @@ def materia(ementa, orgao="", classe="", leis="", permitidas=None):
 # -------------------------------------------------------- dados pessoais
 _CPF = re.compile(r"\b\d{3}\.?\d{3}\.?\d{3}-\d{2}\b")
 _RG = re.compile(r"\b(RG|CPF|CTPS|CNH|NIT|PIS/PASEP)((?:/MF)?\s*(?:n[.ºo°]*\s*)?:?\s*)[\d][\d.\-/xX]{4,}")
+# "conta corrente n. 1.234-5": número de conta de banco. A agência sozinha é pública; conta judicial e "prestação de contas n. <processo>" ficam.
+_CONTA = re.compile(r"(?i)\b(conta(?:[- ]?(?:corrente|poupan[çc]a|sal[aá]rio|banc[aá]ria|digital))?\s*(?:sob o )?(?:n[.ºo°]{1,3}|n[uú]mero)\s*(?:n[.ºo°]{1,3}\s*)?:?\s*)(?!\d{7}-\d{2}\.\d{4})\d[\d.\-/]{2,}[\dxX](?:-?[A-Z]\b)?")
 _EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
 _FONE = re.compile(r"\(\d{2}\)\s?9?\d{4}[-\s]?\d{4}\b")
 _NOME_P = r"(?:[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ][a-záâãàéêíóôõúçü]+|[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ]{3,}|[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ]\.)"
@@ -721,6 +723,7 @@ def esconder_pessoas(texto):
         return texto
     t = _CPF.sub("[dado omitido]", texto)
     t = _RG.sub(r"\1\2[dado omitido]", t)
+    t = _CONTA.sub(r"\1[dado omitido]", t)
     t = _EMAIL.sub("[dado omitido]", t)
     t = _FONE.sub("[dado omitido]", t)
     if "Pessoa" in t or "PESSOA" in t:

@@ -44,8 +44,12 @@ export function tokens(texto) {
   return saida;
 }
 
-// Fim dos títulos da ementa (antes da primeira tese numerada)
+// Fim dos títulos da ementa (antes da primeira tese numerada). "1.022", "ART. 1º", "§ 1º" e "TEMA 1.156" não são o item 1:
+// se só eles aparecem, valem os títulos até ali, e nunca menos de 300 letras
+const CITADO = /(?:§|,|\b(?:arts?|artigos?|n[º°]?|inc|incisos?|itens|item|temas?|s[uú]mulas?|lei|anexo|e))\.?$/i;
 export function fimDoTitulo(ementa) {
-  const m = /\s(?:1\s?[.\-–)º]|[Ii]\s?[.\-–)]|CASO EM EXAME|Caso em exame)\s?/.exec(ementa.slice(0, 1500));
-  return m && m.index > 25 ? m.index : Math.min(300, ementa.length);
+  const e = ementa.slice(0, 1500);
+  for (const { index: i } of e.matchAll(/\s(?:1\s?(?:[\-–)º]|\.(?!\d{3}(?!\d)))|[Ii]\s?[.\-–)]|CASO EM EXAME|Caso em exame)/g))
+    if (!CITADO.test(e.slice(Math.max(0, i - 12), i))) return i > 25 ? i : Math.min(300, ementa.length);
+  return Math.min(Math.max(300, e.search(/\s1(?:\.\d{3}|\s?º)/)), ementa.length);
 }
