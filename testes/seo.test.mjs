@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
 import { CONFIG } from "../site/config.js";
-import { OFICIAL } from "../site/oficial.js";
+import { OFICIAL, GOOGLE } from "../site/oficial.js";
 import { htmlInicio } from "../site/inicio.js";
 import { PAGINAS_PUBLICAS, comCartao, paginaDoTema, mapaDoSite } from "../indexador/paginas.mjs";
 import { trocar } from "../indexador/rapido.mjs";
@@ -67,7 +67,7 @@ test("SEO: publicação rápida gera todas as páginas, sitemap e canônicas coe
     }
     assert.equal(titulos.size,urls.length); assert.equal(descricoes.size,urls.length);
     assert.match(ler("index.html"),/Temas por área/);
-    if (CONFIG.google) assert.match(ler("index.html"),/name="google-site-verification"/);
+    for (const c of [GOOGLE,CONFIG.google].filter(Boolean)) assert.ok(ler("index.html").includes(`<meta name="google-site-verification" content="${c}">`));
     assert.match(ler("entendimentos.html"),/data-catalogo-estatico/);
     assert.match(ler("entendimentos.html"),/href="tema-guarda-exemplo.html"/);
     for(const f of ["pasta.html","tema.html","404.html"]) {
