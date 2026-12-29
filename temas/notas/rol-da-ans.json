@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-1478338": {
    "quem": "reu",
@@ -180,103 +180,337 @@
    "lado": "neutro",
    "nota": "O plano recorreu contra indenização de R$ 45.000,00 por descontinuidade de terapias de criança com autismo no redirecionamento à rede credenciada. O TJSC reduziu o valor para R$ 8.000,00 e frisou que o caso não tratava de procedimento fora do rol da ANS, mas de falha na rede credenciada.",
    "trecho": "A consulta ao NATJUS/SC não era indispensável, pois a controvérsia não envolvia procedimento não incluído no rol da ANS, mas a disponibilidade concreta da rede credenciada"
+  },
+  "STJ-1522900": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Plano de autogestão recorreu contra a ordem de pagar estimulação magnética transcraniana para depressão grave. A Segunda Seção devolveu o caso ao tribunal de origem: estar fora da lista da ANS não basta para recusar, e a receita do médico não basta para obrigar.",
+   "trecho": "A ausência de previsão no rol não autoriza, isoladamente, a recusa de cobertura, assim como a prescrição médica não impõe, por si só, o custeio irrestrito do tratamento."
+  },
+  "STJ-1522901": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O plano recorreu contra a ordem de pagar omalizumabe para asma grave. A Segunda Seção afastou a ideia de que a lista da ANS é só um exemplo e devolveu o caso ao tribunal de origem, para verificar a regra da época e os requisitos técnicos.",
+   "trecho": "A cobertura de tratamento não previsto no rol da ANS deve observar o regime jurídico temporalmente aplicável e os requisitos técnicos e científicos pertinentes."
+  },
+  "STJ-1526017": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a obrigação de pagar cirurgia por robô para câncer de próstata. A Segunda Seção manteve a cobertura: para o câncer há orientação própria do STJ, que não depende da discussão sobre a natureza da lista da ANS.",
+   "trecho": "É devida a cobertura de procedimento cirúrgico integrante do tratamento de neoplasia maligna, conforme a orientação específica do Superior Tribunal de Justiça"
+  },
+  "STJ-1522816": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O STJ anulou a sentença e o acórdão que mandaram o plano pagar tratamento fora da lista só com base no pedido do médico. O processo volta para nova prova, com consulta ao NATJUS, e a liminar que garante o tratamento continua valendo.",
+   "trecho": "É vedado fundamentar decisão judicial exclusivamente em prescrição, relatório ou laudo médico particular"
+  },
+  "STJ-1527357": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Paciente com paralisia cerebral. A Quarta Turma manteve a musicoterapia e retirou a equoterapia, por falta de prova científica suficiente nos termos da lei e da ADI 7.265 do STF.",
+   "trecho": "A equoterapia não possui, por ora, comprovação científica suficiente de eficácia e segurança nos termos exigidos pelo art. 10, § 13, da Lei 9.656/1998 e pela ADI 7.265/DF"
+  },
+  "STJ-954164": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O STJ tinha mandado os planos pagarem os exames PET-CT e PET scan, para câncer e outras doenças. Em novo recurso dos planos, a Quarta Turma voltou atrás e mandou o tribunal de origem julgar de novo, verificando os requisitos da ADI 7.265 do STF.",
+   "trecho": "O precedente do Supremo Tribunal Federal na ADI nº 7.265/DF impõe ao Poder Judiciário, ao apreciar pedido de cobertura de procedimento não incluído no rol da ANS, a verificação cumulativa"
+  },
+  "STJ-950391": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Tema 1316. A cláusula que exclui a bomba de insulina é inválida, mas a cobertura depende dos requisitos do STF em cada caso, como receita, falta de alternativa na lista e registro na Anvisa. A decisão baseada só na recomendação do médico foi desfeita.",
+   "trecho": "O sistema de infusão contínua de insulina não se enquadra nas exceções dos incisos VI e VII do art. 10 da Lei 9.656/98, sendo inválidas as cláusulas contratuais"
+  },
+  "STJ-1498521": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Tema 1479, julgado pela Segunda Seção em 14/10/2026. O plano não é obrigado a pagar canabidiol para uso em casa sem previsão em lei, norma ou contrato, e a autorização da Anvisa para importar não basta. O pedido do paciente foi negado.",
+   "trecho": "A autorização excepcional de importação concedida pela ANVISA para medicamento à base de canabidiol não descaracteriza sua condição de medicamento de uso domiciliar"
+  },
+  "STJ-953302": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Tema 1295. O tribunal estadual tinha limitado as terapias de paciente com autismo a dezoito sessões por ano, com base na lista da ANS e no contrato. A Segunda Seção retirou o limite e fixou que limitar o número de sessões é abusivo.",
+   "trecho": "É abusiva a limitação do número de sessões de terapia multidisciplinar - psicologia, fonoaudiologia, fisioterapia e terapia ocupacional - prescritas ao paciente com Transtorno do Espectro Autista"
+  },
+  "STJ-1504651": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Sensor contínuo de glicose. Para a Terceira Turma, é um dispositivo médico, não um remédio de uso em casa, e a lei não permite excluí-lo. Como está fora da lista da ANS, a cobertura depende dos requisitos do STF. O recurso foi aceito em parte.",
+   "trecho": "Não há autorização legal expressa à exclusão de cobertura pela operadora do plano de saúde do sensor contínuo de glicose."
+  },
+  "STJ-1488577": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Paciente pediu sensor de glicose para usar em casa e indenização. A Quarta Turma considerou válida a exclusão, porque o sensor só mede a glicose e não aplica remédio, e disse que o Tema 1316, da bomba de insulina, não se aplica. Também não houve dano moral.",
+   "trecho": "O sensor Freestyle Libre configura insumo de aferição e monitoramento de glicose de uso domiciliar, não caracterizando método de administração terapêutica"
+  },
+  "STJ-1515431": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Criança com autismo pediu canabidiol sem registro na Anvisa, mas com autorização para importar. A Terceira Turma mandou o plano pagar: a autorização mostra controle sanitário e afasta o Tema 990 do STJ.",
+   "trecho": "A autorização da ANVISA para importação para uso próprio evidencia controle sanitário e distingue a hipótese do Tema 990/STJ, impondo a cobertura"
+  },
+  "STJ-1515421": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Paciente com ansiedade e depressão usava canabidiol em casa. A Terceira Turma deu razão ao plano: a lei permite excluir remédio de uso domiciliar, e a Lei 14.454/2022 não mudou isso.",
+   "trecho": "não revogam nem afastam a exclusão legal autônoma de medicamentos de uso domiciliar prevista no inciso VI do caput"
+  },
+  "STJ-1527366": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Remédio importado com autorização excepcional da Anvisa. A Quarta Turma disse que a autorização não substitui o registro, mas mostra a segurança do produto. A ementa não deixa claro o resultado do pedido.",
+   "trecho": "constitui circunstância que, apesar de não substituir o registro, evidencia a segurança sanitária do fármaco"
+  },
+  "STJ-1497125": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a obrigação de pagar órtese craniana. A Segunda Seção manteve a cobertura: a órtese ou prótese que evita uma cirurgia deve ser paga, mesmo fora da lista da ANS.",
+   "trecho": "A cobertura de órtese ou prótese é obrigatória quando necessária para substituir cirurgia, mesmo que não conste do rol da ANS."
+  },
+  "STJ-1527738": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a cobertura do tratamento de paciente com autismo. A Quarta Turma manteve a obrigação de pagar as terapias, inclusive pelo método ABA, sem limite de sessões.",
+   "trecho": "É devida a cobertura do tratamento multidisciplinar para TEA incluindo o método ABA, com sessões ilimitadas"
+  },
+  "STJ-929212": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Paciente com autismo. Por votação dividida, a Quarta Turma manteve a musicoterapia e retirou a equoterapia, por falta de prova científica. A ementa lista as cinco exigências do STF na ADI 7.265.",
+   "trecho": "Recurso parcialmente provido para afastar a obrigatoriedade de cobertura de equoterapia, mantida a cobertura de musicoterapia."
+  },
+  "STJ-1505267": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a cobertura de equoterapia para paciente com autismo. A Terceira Turma manteve a obrigação, sem reexaminar as provas, e disse que a ADI 7.265 do STF não muda a posição do STJ sobre terapias para o autismo.",
+   "trecho": "Os parâmetros da ADI 7265/STF não afastam a jurisprudência desta Corte sobre a obrigatoriedade de custeio de terapias multidisciplinares a pacientes com TEA"
+  },
+  "STJ-952657": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Paciente com dermatite atópica grave pediu dupilumabe. A Quarta Turma mandou o plano pagar: o remédio entrou na lista da ANS, o que indica prova científica, e a injeção sob a pele foi tratada como uso em ambulatório.",
+   "trecho": "denota a comprovação científica de eficácia e impõe a cobertura obrigatória pela operadora"
+  },
+  "STJ-1477879": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Paciente transplantado de fígado pediu valganciclovir para tomar em casa. A Terceira Turma deu razão ao plano: a lei permite excluir remédio de uso domiciliar, com poucas exceções.",
+   "trecho": "Configura-se lícita a exclusão, na Saúde Suplementar, do fornecimento de medicamentos para tratamento domiciliar"
+  },
+  "TJSC-321797508962191120762951184570": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Consumidora pediu óleo de canabidiol para fibromialgia, dor crônica e ansiedade. O TJSC manteve a negativa com base no Tema 1479 do STJ: remédio de uso em casa pode ser excluído, e a autorização para importar não basta. Também faltou prova de eficácia.",
+   "trecho": "A autorização excepcional de importação pela ANVISA, de natureza sanitária, não é suficiente, por si só, para ampliar a cobertura contratual."
+  },
+  "TJSC-321796243570638795807915967483": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Homem com osteoporose pediu romosozumabe, fora das condições de uso da ANS e da bula. O TJSC deu razão ao plano: havia outro remédio adequado na lista, e as exigências do STF não foram cumpridas.",
+   "trecho": "A cobertura do medicamento romosozumabe fora das hipóteses da Diretriz de Utilização n. 65.15 da ANS exige o preenchimento cumulativo dos requisitos excepcionais fixados pelo STF na ADI 7.265."
+  },
+  "TJSC-321795797087762490549762447576": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Paciente pediu uma técnica nova para tratar o coração (ablação por campo pulsado), e o plano tinha autorizado a comum. O TJSC anulou a sentença, porque a consulta ao NATJUS é obrigatória e o juiz usou só os papéis do paciente.",
+   "trecho": "sendo nula a sentença que determina a cobertura com base unicamente na documentação particular juntada pelo autor"
+  },
+  "TJSC-321795787274575092032985980926": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Paciente com neuromielite óptica pediu rituximabe, uso não previsto na bula. A perícia confirmou as exigências do STF, e o TJSC manteve a cobertura, com relatório médico a cada seis meses.",
+   "trecho": "O emprego off-label de medicamento não se confunde com tratamento experimental, sendo possível a cobertura excepcional quando preenchidos os requisitos fixados pela ADI 7.265/DF."
+  },
+  "TJSC-321796308748563152826512870907": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Pedido de imunoglobulina para síndrome da pessoa rígida. As duas partes recorreram. O TJSC desfez a sentença por falta de avaliação técnica independente e manteve a liminar que garante o remédio até a nova decisão.",
+   "trecho": "A ausência de avaliação técnica independente sobre os requisitos fixados pelo STF para cobertura de tratamento não incorporado ao rol da ANS impõe a desconstituição da sentença"
+  },
+  "TJSC-321795440476620592035893537581": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Paciente pediu cirurgia de coluna com técnica e materiais específicos. A perícia mostrou que a técnica comum, prevista na lista da ANS, era adequada. O TJSC liberou o plano de pagar a técnica escolhida pelo médico.",
+   "trecho": "A prescrição do médico assistente e as vantagens atribuídas à técnica indicada não bastam para impor a cobertura excepcional."
+  },
+  "TJSC-321795796965173582099660311928": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Câncer de vias biliares, com remédio usado fora da bula. O TJSC anulou a sentença para fazer prova técnica sobre as exigências do STF e manteve a liminar que garante o tratamento. As duas partes tinham recorrido.",
+   "trecho": "não transforma a consulta ao NATJUS em requisito obrigatório de toda demanda relativa à saúde suplementar"
+  },
+  "TJSC-321778190243934609596773248386": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Paciente com dor crônica pediu canabidiol para usar em casa. O TJSC negou, em maio de 2026: o produto não tem registro na Anvisa, e a autorização para importar não obriga o plano a pagar. Também não houve dano moral.",
+   "trecho": "A AUTORIZAÇÃO EXCEPCIONAL DE IMPORTAÇÃO PELA AGÊNCIA NACIONAL DE VIGILÂNCIA SANITÁRIA NÃO IMPÕE O DEVER DE CUSTEIO PELO PLANO DE SAÚDE."
+  },
+  "TJSC-321787929103629512617962395738": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Paciente pediu sialoendoscopia, exame e tratamento das glândulas salivares. O TJSC reconheceu que ela funciona e tem registro, mas negou, porque não ficou provado que faltava alternativa adequada na lista da ANS.",
+   "trecho": "Não demonstrada a inexistência de alternativa terapêutica adequada prevista no rol da ANS, é indevida a imposição de cobertura excepcional do procedimento pleiteado."
+  },
+  "TJSC-321779817598195230217496322453": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Remédios contra o câncer fora das condições de uso da ANS. O TJSC manteve a cobertura porque os requisitos foram demonstrados: os tratamentos anteriores falharam e não havia outra opção eficaz na lista.",
+   "trecho": "INSUCESSO DAS TERAPIAS ANTERIORMENTE EMPREGADAS. AUSÊNCIA DE ALTERNATIVA TERAPÊUTICA EFICAZ INCORPORADA AO ROL."
+  },
+  "TJSC-321787338034405480085983047535": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a cobertura de musicoterapia para criança com autismo. O TJSC manteve a obrigação: a terapia não é experimental e faz parte de política do Ministério da Saúde.",
+   "trecho": "A musicoterapia não ostenta natureza experimental, mas constitui tratamento incluído na PNPIC do Ministério do Saúde"
+  },
+  "TJSC-321791225101607339294035920058": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O TJSC revogou a liminar que obrigava o plano a pagar sialendoscopia. O parecer do NATJUS foi desfavorável, o diagnóstico era incerto e havia alternativas na lista da ANS.",
+   "trecho": "REQUISITOS ESTABELECIDOS PELO STF NA ADI 7.265 NÃO PREENCHIDOS."
+  },
+  "TJSC-321793134529963186843799994713": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Pedido de tratamento de câncer com Lutécio-177. O TJSC anulou a sentença por conta própria: a nota técnica usada era de outro processo e de outro paciente, e não servia para verificar as exigências do STF.",
+   "trecho": "NOTA TÉCNICA CONSTANTE DOS AUTOS ELABORADA EM PROCESSO DIVERSO E PARA OUTRO PACIENTE."
+  },
+  "TJSC-321764682846373274910419814981": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Pedido de Eylia para doença da retina ligada à idade, fora das condições de uso da ANS. O TJSC mandou o plano pagar: havia prova científica, parecer favorável do NATJUS e recomendação da Conitec.",
+   "trecho": "É obrigatória a cobertura do medicamento Eylia para tratamento de degeneração macular relacionada à idade"
+  },
+  "TJSC-321796308748563152826497459414": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Câncer de laringe, com pedido de radioterapia mais precisa. O TJSC manteve a liminar até sair a nota do NATJUS: sem ela não dá para decidir de vez, mas o estado do paciente pede cautela.",
+   "trecho": "A ausência de nota técnica do NATJUS impede conclusão definitiva sobre a cobertura, mas não autoriza, por si só, a revogação imediata da tutela quando a situação clínica recomenda cautela."
+  },
+  "TJSC-321747942322836155055046253136": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Exame genético (exoma) pedido depois de exames comuns sem resposta. O TJSC mandou o plano devolver o valor pago e disse que as condições de uso da ANS não podem limitar o direito do paciente. Decisão de maio de 2025, anterior à ADI 7.265 do STF.",
+   "trecho": "As Diretrizes de Utilização (DUT) previstas pela ANS possuem natureza apenas organizativa, não podendo restringir o direito do paciente"
   }
  },
  "resumo": {
-  "frase": "A cobertura fora do rol da ANS é excepcional e depende dos cinco requisitos cumulativos da ADI 7.265 do STF, como prova científica de eficácia e segurança. Há decisões do STJ favoráveis a tratamentos oncológicos, mas é preciso verificar as normas aplicáveis e as circunstâncias de cada caso.",
+  "frase": "Só em alguns casos. Desde setembro de 2025, pela regra do STF, o plano só tem de pagar tratamento fora da lista da ANS quando cinco exigências são cumpridas juntas, como não haver opção adequada na lista e haver prova científica forte. A receita do médico não basta. No câncer, o STJ tem mandado cobrir.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Critérios técnicos da Lei 14.454/2022 e da ADI 7.265",
-    "texto": "A Lei 14.454/2022 ampliou as hipóteses de cobertura fora do rol, antes tratadas pela taxatividade mitigada do STJ. [STJ-940107] [TJSC-321763551934832685461867882267] [STJ-929618] [TJSC-321699980239359761767435716597] Na interpretação do STF na ADI 7.265, os cinco requisitos cumulativos são: prescrição por médico ou dentista habilitado; ausência de negativa expressa da ANS ou de proposta de atualização ainda em análise; inexistência de opção adequada no rol; evidência científica de alto nível de eficácia e segurança; registro na Anvisa. Na via judicial, exige-se também análise do pedido prévio à operadora e consulta técnica ao NATJUS, se disponível, ou a especialistas. Decisões do TJSC de 2026 já aplicam a ADI. [TJSC-321795801726790947896183933322] [TJSC-321797511866938199445374771484]"
+    "titulo": "A regra de hoje: cinco exigências juntas",
+    "texto": "Em 18/9/2025, na ADI 7.265, o STF exigiu tudo isto ao mesmo tempo: receita de médico ou dentista; ANS sem recusa expressa nem pedido de inclusão em análise; falta de opção adequada na lista; prova científica de alto nível; e registro na Anvisa [STJ-929212] [STJ-950391]. É preciso também ter pedido antes ao plano [STJ-950391]. Antes disso, o STJ já dizia, em 2022, que a lista era em regra fechada, com exceções [STJ-000833108]. A lei de 2022 que trata do assunto (Lei 14.454) vale também para contratos antigos [STJ-950391]."
    },
    {
-    "titulo": "Quando a prescrição médica não basta",
-    "texto": "O STJ tem cassado decisões estaduais que obrigaram o plano a custear tratamento fora do rol apenas com base na prescrição médica ou no fato de a doença ser coberta, sem analisar os critérios técnicos legais [STJ-948884] [STJ-1527647] [STJ-940107]. Quando há prova técnica clara de falta de evidência científica de eficácia, como ocorreu no caso de Neurofeedback, o STJ mantém a negativa da operadora [STJ-940449]. No TJSC, a falta de demonstração de necessidade e de registro sanitário também levou à exclusão de próteses mamárias de poliuretano, embora as cirurgias reparadoras pós-bariátrica tenham sido concedidas [TJSC-321797536357533240823510981225]."
+    "titulo": "A receita do médico, sozinha, não basta",
+    "texto": "O juiz não pode decidir só com a receita ou o laudo do médico do paciente [STJ-1522816] [STJ-1522900]. Ele deve ouvir o NATJUS, equipe técnica que apoia a Justiça, ou alguém com conhecimento da área [STJ-954164]. Sem isso, sentenças foram anuladas, mas a liminar que garantia o tratamento continuou valendo [STJ-1522816] [TJSC-321796308748563152826512870907]. Com perícia que confirma as exigências, o plano teve de pagar [TJSC-321795787274575092032985980926]."
    },
    {
-    "titulo": "Tratamento de câncer e uso off-label",
-    "texto": "Nos casos lidos do STJ sobre câncer, o tribunal considerou irrelevante discutir a natureza do rol para a cobertura dos medicamentos e da cirurgia robótica analisados [STJ-1520655] [STJ-000904455] [STJ-925523] [STJ-925516]. Isso não estabelece uma dispensa geral dos critérios aplicáveis a qualquer tratamento oncológico extrarrol. No TJSC, a cobertura de medicamento off-label ou fora de diretriz foi mantida em casos graves e urgentes, sem alternativa eficaz [TJSC-321769003535380539656020176789] [TJSC-321772823226883585524027397946] [TJSC-321795801726790947896183933322]."
+    "titulo": "Câncer: o STJ protege mais, mas há exceções",
+    "texto": "O STJ tem mandado cobrir remédio e cirurgia contra o câncer sem discutir a lista da ANS. Em 18/11/2026, manteve uma cirurgia de próstata por robô [STJ-1526017] [STJ-1520655] [STJ-926869]. Mas a Quarta Turma mandou julgar de novo um caso de exame PET-CT pelas regras do STF [STJ-954164]. O TJSC anulou sentenças para fazer prova técnica [TJSC-321795796965173582099660311928] [TJSC-321793134529963186843799994713] e, com as exigências provadas, mandou pagar remédio fora das condições da ANS [TJSC-321779817598195230217496322453]."
    },
    {
-    "titulo": "Diretrizes de utilização (DUT) e medicamentos domiciliares",
-    "texto": "Quando o procedimento já está no rol da ANS, cabe ao plano provar que o paciente não cumpre a diretriz de utilização [TJSC-321700681233042072339360812102] [TJSC-321783085209831433100482249038]. Mesmo fora da DUT, os tribunais obrigam o custeio em situações graves ou quando preenchidos os critérios de tratamento extrarrol [STJ-000843445] [TJSC-321795801726790947896183933322]. Quanto a remédios de uso domiciliar, o STJ admite a exclusão em regra, salvo antineoplásicos orais, medicação assistida ou fármacos já incluídos no rol da ANS [STJ-000917735] [STJ-1478338]; no TJSC, houve cobertura excepcional de medicamento domiciliar registrado na Anvisa para doença pulmonar crônica grave [TJSC-321764071535092763668018003853] e de internação domiciliar substitutiva [TJSC-321797688685344174843376605945]."
+    "titulo": "Remédio e aparelho para usar em casa",
+    "texto": "O plano pode recusar remédio de uso em casa, mesmo depois da lei de 2022 [STJ-1477879] [STJ-1515421]. As exceções são o remédio oral contra o câncer, a medicação assistida e o que a lista da ANS prevê para isso [STJ-000917735]. Remédio na veia, dado em hospital com supervisão, não conta como uso em casa [STJ-1478338]. O contrato não pode excluir a bomba de insulina, mas ela depende das exigências do STF [STJ-950391]. Sobre o sensor de glicose, as Turmas do STJ divergem [STJ-1488577] [STJ-1504651]. O TJSC já aceitou remédio em casa para doença pulmonar grave [TJSC-321764071535092763668018003853]."
    },
    {
-    "titulo": "Danos morais e consulta ao NATJUS",
-    "texto": "A recusa indevida de medicamento oncológico gerou indenização por dano moral quando agravou a angústia do paciente [STJ-926869], mas o STJ afastou o dano moral quando havia dúvida jurídica razoável sobre o contrato [STJ-000917677]. No TJSC, o juiz deve enfrentar o parecer do NATJUS, mas não fica vinculado a nota técnica desfavorável se houver prova clínica de risco e ausência de alternativa [TJSC-321795801726790947896183933322], podendo pedir complementação ao órgão antes da decisão final [TJSC-321797511866938199445374771484]."
+    "titulo": "Canabidiol e remédio sem registro na Anvisa",
+    "texto": "Em 14/10/2026, o STJ fixou que o plano não é obrigado a pagar canabidiol para uso em casa, salvo previsão em lei, norma ou contrato. A autorização da Anvisa para importar não basta [STJ-1498521]. O TJSC já aplica essa regra [TJSC-321797508962191120762951184570]. Mesmo assim, em 10/11/2026, a Terceira Turma mandou pagar o produto para uma criança com autismo [STJ-1515431]. O STJ também tem tese de que o plano não é obrigado a dar remédio sem registro na Anvisa (Tema 990)."
+   },
+   {
+    "titulo": "Terapias para autismo",
+    "texto": "Desde 11/3/2026, o STJ tem tese de que é abusivo limitar as sessões de psicologia, fonoaudiologia, fisioterapia e terapia ocupacional da pessoa com autismo [STJ-953302]. O método ABA também foi coberto [STJ-1527738]. A musicoterapia foi coberta nos casos lidos [STJ-929212] [TJSC-321787338034405480085983047535], mas o STJ ainda vai fixar tese sobre ela (Tema 1463). Na equoterapia, feita com cavalos, a Quarta Turma negou por falta de prova científica [STJ-929212] [STJ-1527357], e a Terceira manteve a cobertura [STJ-1505267]."
+   },
+   {
+    "titulo": "Quando o plano ganhou e quando pagou",
+    "texto": "O plano ganhou quando havia opção adequada na lista [TJSC-321787929103629512617962395738] [TJSC-321795440476620592035893537581] [TJSC-321796243570638795807915967483] ou faltava prova de que o tratamento funciona, como no Neurofeedback [STJ-940449]. Perdeu quando a órtese evitava uma cirurgia [STJ-1497125] e quando o item estava na lista e ele não provou que o paciente descumpria as condições de uso [TJSC-321700681233042072339360812102]. A recusa gerou dano moral em um caso de câncer [STJ-926869], mas não em outro, por dúvida razoável sobre o contrato [STJ-000917677]."
    }
   ],
   "favor": [
-   "STJ-1478338",
-   "STJ-1520655",
-   "STJ-925516",
-   "STJ-000843445",
-   "TJSC-321795801726790947896183933322",
-   "TJSC-321764071535092763668018003853"
+   "STJ-1526017",
+   "STJ-953302",
+   "STJ-1497125",
+   "STJ-952657",
+   "TJSC-321795787274575092032985980926",
+   "TJSC-321764682846373274910419814981"
   ],
   "contra": [
-   "STJ-940449"
+   "STJ-1498521",
+   "STJ-1477879",
+   "STJ-940449",
+   "TJSC-321796243570638795807915967483",
+   "TJSC-321795440476620592035893537581",
+   "TJSC-321787929103629512617962395738"
   ],
   "tribunais": {
-   "STJ": "Nos casos oncológicos lidos, concedeu cobertura de medicamentos e cirurgia robótica sem discutir a natureza do rol [STJ-1520655] [STJ-925516]. Em outros pedidos extrarrol, exigiu análise dos requisitos técnicos: negou Neurofeedback por falta de evidência científica [STJ-940449] e cassou acórdãos baseados apenas na prescrição médica [STJ-948884] [STJ-1527647].",
-   "TJSC": "Nos casos lidos, obrigou a cobertura fora do rol ou de diretrizes diante de urgência, falha de terapias anteriores ou omissão do plano em rebater a eficácia [TJSC-321764071535092763668018003853] [TJSC-321769003535380539656020176789] [TJSC-321772823226883585524027397946]. Nas decisões de fim de 2026, já aplica os parâmetros da ADI 7.265 do STF com consulta ao NATJUS, excluindo item sem registro sanitário comprovado [TJSC-321795801726790947896183933322] [TJSC-321797536357533240823510981225].",
+   "STJ": "Aplica as cinco exigências do STF e desfaz decisões baseadas só na receita do médico [STJ-1522816] [STJ-1527647]. Para o câncer, manteve a cobertura sem discutir a lista da ANS [STJ-1526017]. Deu razão ao plano em remédio e canabidiol de uso em casa [STJ-1477879] [STJ-1498521].",
+   "TJSC": "Também aplica as exigências do STF, com consulta ao NATJUS, e tem anulado sentenças sem prova técnica, inclusive em casos de câncer [TJSC-321795797087762490549762447576] [TJSC-321795796965173582099660311928]. Manda pagar quando a prova é boa [TJSC-321795787274575092032985980926] e nega quando há opção adequada na lista [TJSC-321795440476620592035893537581].",
    "relacao": "parte",
-   "comparacao": "Os dois tribunais têm decisões que admitem cobertura excepcional fora do rol mediante critérios técnicos. Há julgados com diferentes fundamentos e datas. A comparação deve considerar a ADI 7.265 do STF, que fixou requisitos cumulativos, e não tomar a urgência ou a prescrição isolada como suficientes."
+   "comparacao": "Os dois aplicam as exigências do STF e não aceitam só a receita do médico. A diferença aparece no câncer: o STJ tem mandado cobrir sem discutir a lista, com uma exceção lida sobre exame PET-CT, e o TJSC tem pedido prova técnica em alguns casos."
   }
  },
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
-   "TJSC": {
-    "total": 900,
+   "STJ": {
+    "total": 815,
     "placar": {
-     "negou": 525,
-     "nao_identificado": 23,
-     "aceitou": 138,
+     "aceitou": 123,
+     "nao_conheceu": 239,
+     "negou": 295,
      "em_parte": 152,
-     "outro": 60,
-     "nao_conheceu": 2
+     "nao_identificado": 3,
+     "outro": 3
     }
    },
-   "STJ": {
-    "total": 727,
+   "TJSC": {
+    "total": 1172,
     "placar": {
-     "negou": 272,
-     "em_parte": 138,
-     "aceitou": 98,
-     "nao_conheceu": 215,
-     "nao_identificado": 3,
-     "outro": 1
+     "negou": 672,
+     "aceitou": 216,
+     "nao_identificado": 25,
+     "em_parte": 183,
+     "outro": 73,
+     "nao_conheceu": 3
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 708,
+    "total": 800,
     "placar": {
-     "negou": 634,
-     "em_parte": 23,
-     "aceitou": 35,
-     "outro": 9,
-     "nao_identificado": 1,
-     "nao_conheceu": 6
+     "negou": 717,
+     "outro": 10,
+     "aceitou": 40,
+     "em_parte": 25,
+     "nao_conheceu": 7,
+     "nao_identificado": 1
     }
    },
    "TJSC": {
-    "total": 103,
+    "total": 125,
     "placar": {
-     "negou": 83,
-     "aceitou": 10,
-     "outro": 5,
+     "negou": 100,
      "em_parte": 4,
+     "outro": 8,
+     "aceitou": 12,
      "nao_conheceu": 1
     }
    }
   },
   "precedentes": {
    "ADI 7265 do STF": "com tese",
-   "Tema 1316": "com tese (2026-03-05)"
+   "Tema 990": "com tese (2018-11-08)",
+   "Tema 1295": "com tese (2026-03-11)",
+   "Tema 1316": "com tese (2026-03-05)",
+   "Tema 1463": "sem tese",
+   "Tema 1479": "com tese (2026-10-14)",
+   "Tema 1513": "sem tese"
   }
  }
 }

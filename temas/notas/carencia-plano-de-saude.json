@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-000840488": {
    "quem": "reu",
@@ -180,98 +180,326 @@
    "lado": "favor",
    "nota": "O plano recorreu contra condenação para custear cirurgia bariátrica urgente e pagar danos morais. O STJ negou provimento (Súmulas 5, 7, 83, 597 e 609): sem exames prévios nem má-fé, não cabe recusa por doença preexistente nem por carência em urgência; pelo Tema 1.365, a urgência concreta embasou o dano moral.",
    "trecho": "É ilícita a recusa de cobertura sob a alegação de doença preexistente se não houve exigência de exames médicos prévios à contratação ou demonstração inequívoca de má-fé do segurado"
+  },
+  "STJ-000910107": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recusou cirurgia de hérnia de disco dizendo que a doença já existia. O STJ manteve a cobertura: o plano não pediu exames antes de contratar, não provou má-fé, e os sintomas começaram depois do contrato.",
+   "trecho": "é ilícita a recusa de cobertura sob alegação de doença preexistente quando não há comprovação de má-fé do segurado nem exigência de exames médicos prévios à contratação"
+  },
+  "STJ-1488905": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recusou um parto no fim normal da gravidez, mesmo com portabilidade de carência. O STJ não reexaminou as provas e manteve a condenação, com dano moral.",
+   "trecho": "PORTABILIDADE DE CARÊNCIA CONTRATUAL. PARTO A TERMO. RECUSA DE COBERTURA. FALHA NA PRESTAÇÃO DO SERVIÇO."
+  },
+  "STJ-000815576": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recusou hemodiálise porque recontou a carência quando a pessoa mudou de plano. O STJ não reexaminou as provas e manteve a condenação, com dano moral. Decisão de 2022, anterior ao Tema 1365.",
+   "trecho": "Afastar a conclusão de que houve recontagem do prazo de carência na migração do plano de saúde demandaria o reexame do acervo fático dos autos"
+  },
+  "STJ-954355": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recusou tratamento de emergência por doença anterior ao contrato. O STJ manteve a obrigação: mesmo com cláusula que restringe a doença anterior, a urgência deve ser coberta depois de 24 horas.",
+   "trecho": "não pode o plano de saúde se recusar a arcar com tratamentos de urgência ou emergência ocorridos após 24 horas da assinatura do contrato"
+  },
+  "STJ-924395": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Caso de internação de urgência na carência, com limite de 12 horas. O STJ devolveu o processo ao tribunal de origem para esperar o julgamento do Tema 1314, que vai tratar desse assunto.",
+   "trecho": "A questão de direito objeto do recurso especial foi afetada à Segunda Seção como representativa de controvérsia a ser julgada sob o rito dos recursos repetitivos"
+  },
+  "STJ-000915654": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Recém-nascida em estado grave teve a UTI recusada por carência. O tribunal estadual tinha retirado o dano moral. O STJ devolveu a indenização de R$ 4.000,00, porque a recusa em emergência aumenta o sofrimento.",
+   "trecho": "a recusa indevida de cobertura por plano de saúde em situações de urgência ou emergência enseja danos morais, em virtude do agravamento do sofrimento físico e emocional"
+  },
+  "STJ-1516758": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O plano coletivo foi cancelado, e a Justiça estadual mandou oferecer plano individual sem nova carência. O STJ não examinou o recurso por motivos processuais, e a ordem foi mantida.",
+   "trecho": "assentando a obrigação de ofertar plano individual, sem novas carências e com compatibilidade de cobertura e regionalidade"
+  },
+  "STJ-953658": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano alegou carência para parar de pagar fototerapia que ele mesmo tinha autorizado no início. O STJ não reexaminou as provas e manteve o custeio, o reembolso e o dano moral de R$ 10.000,00.",
+   "trecho": "reconhecendo a vedação ao comportamento contraditório pela autorização inicial do tratamento, confirmou os danos morais"
+  },
+  "STJ-1507997": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Paciente pediu cirurgias reparadoras depois da bariátrica. O STJ manteve a recusa: a cláusula de carência é válida e só cede em urgência ou emergência, que o tribunal de origem não reconheceu. As provas não foram reexaminadas.",
+   "trecho": "É válida a cláusula de carência, flexibilizável apenas em urgência/emergência"
+  },
+  "STJ-000885006": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Paciente fez o parto na carência, com médico e hospital fora da rede e da área do contrato. O STJ manteve a decisão a favor do plano, porque não era caso de urgência ou emergência.",
+   "trecho": "não se tratava de hipótese de urgência/emergência a justificar o parto em período de carência"
+  },
+  "STJ-1438428": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Menor de idade teve recusada, por carência, a cirurgia de urgência de apendicite. O reembolso já estava garantido, e o STJ mandou pagar também o dano moral.",
+   "trecho": "O acórdão recorrido destoa da jurisprudência do Superior Tribunal de Justiça ao afastar os danos morais em recusa indevida de cobertura a beneficiário menor, em situação de urgência"
+  },
+  "STJ-930731": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Paciente pediu cirurgia bariátrica durante o prazo para doença que já existia. O STJ manteve a recusa: o relatório médico dizia só que ela estava apta para a cirurgia, sem mostrar urgência. As provas não foram reexaminadas.",
+   "trecho": "o relatório médico tão somente indicou que a recorrente estava apta à realização da cirurgia, não ficando comprovada situação de urgência ou emergência"
+  },
+  "STJ-000901986": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recusou cirurgia bariátrica na carência. Os relatórios médicos mostraram urgência, e o STJ manteve a cobertura e o dano moral, sem reexaminar as provas.",
+   "trecho": "é abusiva a negativa de cobertura por parte do plano de saúde, ainda que durante o período de carência contratual"
+  },
+  "STJ-1470657": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ anulou os julgamentos anteriores do caso e devolveu o processo ao tribunal estadual, para esperar o Tema 1314, sobre recusa por carência em urgência ou emergência.",
+   "trecho": "para tornar sem efeito os julgamentos anteriores e determinar a devolução dos autos ao tribunal estadual"
+  },
+  "TJSC-321796899556189639953893941555": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Paciente com dor súbita foi operado de pedra no canal da urina no mesmo dia e recebeu a cobrança. O TJSC cancelou a dívida: a restrição por doença anterior é válida, mas não afasta a cobertura de urgência.",
+   "trecho": "VALIDADE DA RESTRIÇÃO CONTRATUAL QUE NÃO AFASTA A OBRIGATORIEDADE DE CUSTEIO DOS ATENDIMENTOS DE URGÊNCIA OU EMERGÊNCIA, AINDA QUE RELACIONADOS A DOENÇA PREEXISTENTE."
+  },
+  "TJSC-321797013263990217760562790105": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Paciente declarou obesidade e pediu cirurgia bariátrica no prazo de restrição. O TJSC manteve a recusa: a cláusula é válida, autorizar exames não é autorizar a cirurgia, e não havia risco imediato.",
+   "trecho": "os documentos médicos indicaram recomendação cirúrgica, mas não demonstraram risco imediato de vida ou necessidade de intervenção imediata"
+  },
+  "TJSC-321796651993778438779518346991": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recusou a portabilidade porque faltava um documento com essa expressão. O TJSC manteve a cobertura sem nova carência: qualquer documento idôneo serve, e o tempo no plano anterior estava provado.",
+   "trecho": "Comprovada a sucessão contínua dos contratos e o cumprimento do prazo regulamentar, é abusiva a recusa da operadora em reconhecer a portabilidade de carências."
+  },
+  "TJSC-321796328489881344289886868891": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano restringiu a cobertura depois do contrato, dizendo que o paciente escondeu um problema no coração. O TJSC manteve a liminar da cirurgia: o silêncio do cliente não vale como aceite, e a fraude não estava provada.",
+   "trecho": "IMPOSSIBILIDADE DE RESTRIÇÃO UNILATERAL DA ASSISTÊNCIA COM BASE EM FRAUDE AINDA NÃO COMPROVADA."
+  },
+  "TJSC-321784049262733962451151929436": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Laudos dos próprios médicos mostraram que a paciente sabia da obesidade e não a declarou. O TJSC manteve o fim do contrato e a recusa da bariátrica, mesmo sem exames prévios, e negou dano moral.",
+   "trecho": "A comprovação inequívoca da má-fé e do dolo por omissão do segurado no preenchimento da declaração de saúde afasta a aplicação da Súmula 609 do STJ"
+  },
+  "TJSC-321742472885704881332156301095": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cobrança por tratamento do coração que o plano não pagou. O TJSC deu razão ao plano: a paciente tinha declarado doença cardíaca, a restrição pode durar até 24 meses e não houve prova de urgência.",
+   "trecho": "suspende a cobertura de procedimentos de alta complexidade por até 24 meses quando relacionados às doenças declaradas pelo beneficiário"
+  },
+  "TJSC-321761930536032277362636578454": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano pediu para não pagar a bariátrica porque a cliente não marcou obesidade na declaração. O TJSC negou: ela informou peso e altura, e o plano deveria ter pedido exame antes de contratar.",
+   "trecho": "OPERADORA QUE ESTAVA CIENTE DESSES INDÍCIOS E DEVERIA TER PROCEDIDO COM CAUTELA, EXIGINDO A REALIZAÇÃO DE EXAME MÉDICO."
+  },
+  "TJSC-321790953748767333995135699546": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O contrato restringia a cobertura de tumor no fígado. O TJSC revogou a liminar que mandava pagar o tratamento, porque o atestado era genérico e não mostrava que se tratava de outra doença.",
+   "trecho": "NEGATIVA EXTRAJUDICIAL, A PRIORI, HÍGIDA."
+  },
+  "TJSC-321786659541653687265284741444": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recusou cirurgia de redução do estômago por obesidade não declarada. O TJSC manteve a cobertura: a cliente informou o peso, e o plano não pediu exames nem provou má-fé. O dano moral foi retirado.",
+   "trecho": "OPERADORA QUE NÃO DEMONSTROU A REALIZAÇÃO DE EXAMES MÉDICOS PRÉVIOS NEM A MÁ-FÉ DA BENEFICIÁRIA."
+  },
+  "TJSC-321739204859234711558892048173": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Cliente que mudou de plano pediu para seguir o tratamento sem nova carência. O TJSC reconheceu esse direito em liminar, mas não mandou fornecer o remédio, porque faltou prova do pedido ao plano e da recusa.",
+   "trecho": "DIREITO À CONTINUIDADE DO TRATAMENTO SEM CUMPRIMENTO DE NOVOS PRAZOS DE CARÊNCIA EVIDENCIADO."
+  },
+  "TJSC-321756745823684711188415203130": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Antes da troca para um plano mais amplo, a operadora informou por e-mail que não haveria carência. O TJSC impediu a cobrança de novo prazo para o parto, mas retirou o dano moral.",
+   "trecho": "OPERADORA QUE NÃO PODE EXIGIR O CUMPRIMENTO DE CARÊNCIA DA AUTORA APÓS A FORMALIZAÇÃO DO CONTRATO"
+  },
+  "TJSC-321764786208622902691756285727": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cesariana feita antes dos 300 dias de carência. O TJSC deu razão ao plano: a gravidez era de risco pela idade, mas não houve complicação nem urgência, e a internação foi pedida mais de 15 dias antes.",
+   "trecho": "EXISTÊNCIA DE CLÁUSULA EXPRESSA DE CARÊNCIA DE 300 DIAS PARA COBERTURA DE PARTO CESARIANO."
+  },
+  "TJSC-321781813429924506697265016966": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Gestante de 36 semanas, com contrações e pressão alta, fez cesariana na carência. O TJSC cancelou a cobrança: complicação na gravidez é urgência, e não é preciso provar risco iminente de morte.",
+   "trecho": "não se exigindo, para tanto, demonstração de emergência absoluta ou risco iminente de morte quando o quadro obstétrico revela necessidade de atendimento hospitalar não eletivo"
+  },
+  "TJSC-321763145138517923899172134369": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recusou cesariana alegando os 300 dias de carência. O TJSC manteve o pagamento das despesas, porque o quadro era grave, mas retirou o dano moral por falta de prova de piora da saúde.",
+   "trecho": "Inequívoco o caráter emergencial do procedimento, porque fundamentais à época para evitar risco à paciente e ao bebê"
+  },
+  "TJSC-321695923524175985380491729069": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente cancelou o plano e contratou outro dois anos depois. O TJSC manteve a recusa da cesárea: era contrato novo, a carência valia e não houve prova de urgência.",
+   "trecho": "É lícita a cláusula de carência prevista em contrato de plano de saúde, a qual pode ser mitigada à ocorrência de situação de urgência ou emergência."
+  },
+  "TJSC-321714659340893095537498067364": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Criança pediu várias terapias durante a carência. O TJSC manteve a recusa da fonoaudiologia: a terapia era necessária, mas não era caso de urgência. Passado o prazo, a família pode pedir de novo ao plano.",
+   "trecho": "INDISCUTÍVEL NECESSIDADE DA TERAPIA À AUTORA, PORÉM DE NATUREZA ELETIVA E DE PRESTAÇÃO CONTINUADA."
+  },
+  "TJSC-321718731549617958982099542127": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Paciente não declarou obesidade grave que já conhecia e pediu cirurgia bariátrica. O TJSC manteve a recusa: como a pessoa sabia da doença, a Súmula 609 do STJ não se aplica.",
+   "trecho": "CONDIÇÃO CONHECIDA PELO BENEFICIÁRIO. PARTICULARIDADE QUE AFASTA A INCIDÊNCIA DA SÚMULA 609 DO SUPERIOR TRIBUNAL DE JUSTIÇA."
+  },
+  "TJSC-321740071533819657460386491025": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Paciente com doença na coluna assinou o termo de restrição de 24 meses. O TJSC deu razão ao plano: o próprio médico marcou a internação como não urgente e não explicou o risco imediato.",
+   "trecho": "ADEMAIS, PROFISSIONAL QUE ASSINALOU O CARÁTER DE INTERNAÇÃO COMO ELETIVO. URGÊNCIA DO PROCEDIMENTO CIRÚRGICO NÃO COMPROVADA."
+  },
+  "TJSC-321721147441840170255422165404": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Paciente pediu cirurgia bariátrica antes de 24 meses de contrato. O TJSC manteve a recusa, porque a obesidade já existia e não havia urgência, e também a multa por informação falsa no processo.",
+   "trecho": "NECESSIDADE DE OBSERVÂNCIA DO PRAZO CONTRATUAL DE CARÊNCIA DE 24 MESES."
+  },
+  "TJSC-321678309155331449323517142951": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O plano recusou procedimentos ligados a doença anterior ao contrato. O TJSC manteve a recusa, porque a cliente tinha concordado com a restrição temporária.",
+   "trecho": "RECUSA ASSENTADA EM CLÁUSULA DE COBERTURA PARCIAL TEMPORÁRIA."
+  },
+  "TJSC-321788281033347997574864722782": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recusou exames e cirurgia de refluxo por doença anterior. O TJSC manteve o reembolso, porque não ficou provado que a cliente já sabia da doença, mas retirou o dano moral.",
+   "trecho": "OPERADORA QUE NÃO DEMONSTROU O CONHECIMENTO PRÉVIO DA BENEFICIÁRIA ACERCA DA DOENÇA ALEGADAMENTE PREEXISTENTE."
   }
  },
  "resumo": {
-  "frase": "Em casos de urgência, emergência ou parto prematuro, o plano de saúde não pode negar cobertura após 24 horas da contratação, mesmo dentro da carência de 180 ou 300 dias ou de cobertura parcial temporária. A recusa por carência só se mantém quando o procedimento não é urgente, salvo se houve portabilidade ou falta de exame prévio exigido pela Súmula 609.",
+  "frase": "Em urgência ou emergência, não: passadas 24 horas da contratação, o plano tem de atender, mesmo na carência. Fora disso, pode recusar até o prazo do contrato acabar, como 300 dias para parto. Por doença que a pessoa já tinha, a recusa só vale em algumas condições.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Prazo máximo de 24 horas em urgência e emergência",
-    "texto": "Embora a cláusula de carência seja válida em geral, STJ e TJSC consideram abusiva a recusa de atendimento de urgência ou emergência depois de 24 horas da contratação, aplicando a Lei 9.656/1998 e a Súmula 597 do STJ [STJ-000867696] [STJ-1515417] [TJSC-321790958175395842595579143092]. Isso vale para internação hospitalar, cirurgias urgentes, câncer em quadro agudo, Covid-19 e internação psiquiátrica por surto com risco de suicídio [STJ-000868309] [TJSC-321789988840895573096771371705] [TJSC-321796144707532699180597455952]. Na internação psiquiátrica, o TJSC ressalvou apenas a coparticipação contratual de 50% após 30 dias, conforme o Tema 1.032 do STJ [TJSC-321796144707532699180597455952]."
+    "titulo": "Urgência e emergência: a espera é só de 24 horas",
+    "texto": "Carência é o tempo de espera do contrato, e ela é válida. Mas, em urgência ou emergência, só pode durar 24 horas depois da contratação (Súmula 597 do STJ) [STJ-000867696] [STJ-1515417] [TJSC-321790958175395842595579143092]. Nesses casos, não valeu a carência de 180 dias que o plano alegava [STJ-1515417] [TJSC-321790958175395842595579143092]. A regra foi aplicada também a câncer com risco de se espalhar [STJ-957164] e a surto com tentativa de suicídio [TJSC-321796144707532699180597455952]. O STJ ainda vai fixar tese sobre o assunto (Tema 1314), e há processos parados à espera dela [STJ-1470657] [STJ-924395]."
    },
    {
-    "titulo": "Proibição de limitar a internação a 12 horas",
-    "texto": "Nos casos lidos, tanto o STJ quanto o TJSC consideram abusiva a cláusula que restringe o atendimento emergencial às primeiras 12 horas durante a carência, invocando a Súmula 302 do STJ [STJ-000876663] [STJ-000873044] [TJSC-321785946751564017420102313606]. Superadas as 24 horas iniciais do contrato, a operadora deve custear integralmente a internação necessária à recuperação do paciente [STJ-000874616] [TJSC-321785946751564017420102313606]."
+    "titulo": "A internação não pode parar em 12 horas",
+    "texto": "É abusiva a cláusula que, na carência, cobre só as primeiras 12 horas do atendimento de urgência [STJ-000876663] [STJ-000873044]. A Súmula 302 do STJ proíbe limitar o tempo de internação, e isso foi aplicado a um caso de Covid-19 [STJ-000868309]. O TJSC cancelou a cobrança de uma internação de emergência feita com base nesse limite [TJSC-321785946751564017420102313606]. Na internação psiquiátrica, o contrato pode cobrar até metade das despesas depois de 30 dias por ano [TJSC-321796144707532699180597455952]."
    },
    {
-    "titulo": "Parto prematuro e falha na inclusão de gestante",
-    "texto": "Quando há parto prematuro ou cesariana de urgência por complicação gestacional, como trombofilia ou gestação gemelar com UTI neonatal, os tribunais afastam a carência de 300 dias e aplicam o limite de 24 horas [STJ-927279] [TJSC-321756745823684711188342725699]. Mesmo para parto a termo sem emergência médica, o TJSC suspendeu provisoriamente a carência obstétrica quando houve falha operacional reconhecida da operadora na inclusão tardia da beneficiária em plano empresarial [TJSC-321795455739818190391838551320]."
+    "titulo": "Parto: 300 dias, salvo urgência",
+    "texto": "O contrato pode exigir 300 dias de espera para o parto. Sem prova de urgência, o plano ganhou [TJSC-321764786208622902691756285727] [TJSC-321695923524175985380491729069] [STJ-000885006]. Com parto prematuro ou complicação na gravidez, valem as 24 horas [TJSC-321781813429924506697265016966] [TJSC-321756745823684711188342725699]. O STJ manteve a cobertura de uma cesariana de urgência [STJ-927279]. Uma liminar também suspendeu a carência porque o plano errou e incluiu a gestante com atraso [TJSC-321795455739818190391838551320]."
    },
    {
-    "titulo": "Doença preexistente, portabilidade e quando a recusa vale",
-    "texto": "A carência de 24 meses da cobertura parcial temporária (CPT) por doença preexistente também cai se surgir quadro de emergência com risco de vida [STJ-000840488] [TJSC-321687656257306384163610087044] [TJSC-321723823777809476506677872904]. Fora de urgência, a operadora só pode invocar doença preexistente se exigiu exames prévios ou provar má-fé do consumidor (Súmula 609 do STJ), não podendo impor nova carência ou CPT na portabilidade regular [STJ-1515392] [TJSC-321784649177247995004049990410] [TJSC-321777058220072863518066305110]. Por outro lado, o TJSC manteve a recusa quando a doença preexistente foi declarada sem urgência comprovada [TJSC-321694783593546763681010915664] e quando faltou prova de urgência ou de carência cumprida em cirurgias pós-bariátrica [TJSC-321797016504261910179659854186]."
+    "titulo": "Doença declarada: restrição de até 24 meses",
+    "texto": "Se a pessoa declara uma doença ao contratar, o plano pode deixar de cobrir por até 24 meses os procedimentos mais complexos ligados a ela [TJSC-321742472885704881332156301095] [TJSC-321797013263990217760562790105]. Nem esse prazo vale em urgência ou emergência, depois das primeiras 24 horas [STJ-954355] [TJSC-321796899556189639953893941555] [TJSC-321687656257306384163610087044]. Indicação de cirurgia sem risco imediato não foi tratada como urgência [STJ-930731] [TJSC-321740071533819657460386491025]."
    },
    {
-    "titulo": "Danos morais: critério mais estrito no TJSC",
-    "texto": "Nos casos lidos do STJ, a recusa abusiva em urgência ou emergência tem gerado dano moral mesmo sem prova de agravamento clínico específico [STJ-000885095] [STJ-957164] [STJ-1515417], embora o tribunal ressalve pelo Tema 1.365 que a recusa simples exige elementos concretos como a urgência [STJ-1515392]. Já no TJSC, várias câmaras afastaram os danos morais quando não houve agravamento da saúde ou interrupção do atendimento [TJSC-321756745823684711188342725699] [TJSC-321785946751564017420102313606] [TJSC-321777058220072863518066305110], concedendo quando a negativa agravou o sofrimento em neoplasia grave [TJSC-321784303536798406837867751234]."
+    "titulo": "Doença não declarada: exame antes ou má-fé",
+    "texto": "O plano só pode recusar por doença anterior se pediu exames antes de contratar ou se provar má-fé da pessoa (Súmula 609 do STJ) [STJ-000910107] [STJ-1515392]. Quando a cliente informou o peso, o TJSC não aceitou a alegação de obesidade escondida [TJSC-321761930536032277362636578454] [TJSC-321786659541653687265284741444]. Mas deu razão ao plano quando ficou provado que a pessoa sabia da doença e não contou [TJSC-321784049262733962451151929436] [TJSC-321718731549617958982099542127]."
+   },
+   {
+    "titulo": "Troca de plano e portabilidade",
+    "texto": "Quem troca de plano aproveitando os prazos já cumpridos (portabilidade) não tem nova carência, se seguiu as regras da ANS [TJSC-321796651993778438779518346991] [TJSC-321777058220072863518066305110]. Cabe ao plano provar que faltou algum requisito [TJSC-321784649177247995004049990410]. O STJ manteve a condenação de um plano que recusou parto nessa situação [STJ-1488905]. Já quem cancelou e contratou de novo dois anos depois teve de cumprir a carência [TJSC-321695923524175985380491729069]."
+   },
+   {
+    "titulo": "Dano moral pela recusa",
+    "texto": "No STJ, a recusa em urgência ou emergência tem gerado indenização [STJ-1515417] [STJ-1438428] [STJ-000915654]. Mas a simples recusa não basta: é preciso algo concreto, como a urgência e o estado do paciente (Tema 1365) [STJ-1515392]. O TJSC costuma exigir prova de que a saúde piorou ou de outra lesão concreta [TJSC-321763145138517923899172134369] [TJSC-321788281033347997574864722782]. Ele manteve a indenização de uma paciente com câncer grave [TJSC-321784303536798406837867751234]."
    }
   ],
   "favor": [
    "STJ-1515417",
-   "STJ-927279",
-   "STJ-000840488",
-   "STJ-1515392",
-   "TJSC-321687656257306384163610087044",
-   "TJSC-321796144707532699180597455952"
+   "STJ-954355",
+   "STJ-000910107",
+   "TJSC-321796899556189639953893941555",
+   "TJSC-321781813429924506697265016966",
+   "TJSC-321796651993778438779518346991"
   ],
   "contra": [
-   "TJSC-321694783593546763681010915664",
-   "TJSC-321797016504261910179659854186"
+   "STJ-930731",
+   "STJ-000885006",
+   "STJ-1507997",
+   "TJSC-321797013263990217760562790105",
+   "TJSC-321784049262733962451151929436",
+   "TJSC-321764786208622902691756285727"
   ],
   "tribunais": {
-   "STJ": "Afasta a carência após 24 horas da contratação em casos de urgência, emergência, parto prematuro e doença preexistente (Súmula 597), vedando também o limite de 12 horas de internação (Súmula 302) [STJ-000876663] [STJ-927279] [STJ-000840488]. Em 2026, reafirmou a Súmula 609 e concedeu dano moral pela recusa em urgência mesmo sem prova de agravamento clínico [STJ-1515417] [STJ-1515392].",
-   "TJSC": "Também limita a carência a 24 horas em emergências, partos prematuros e cirurgias com risco de vida, mesmo com CPT assinada, além de proteger a portabilidade [TJSC-321756745823684711188342725699] [TJSC-321687656257306384163610087044] [TJSC-321784649177247995004049990410]. Mantém a recusa quando não há urgência provada [TJSC-321694783593546763681010915664] e costuma exigir agravamento clínico para conceder dano moral [TJSC-321785946751564017420102313606].",
+   "STJ": "Afasta a carência em urgência ou emergência depois de 24 horas, mesmo por doença anterior ao contrato [STJ-954355] [STJ-000876663], e tem dado dano moral nesses casos [STJ-1515417]. Sem urgência provada, manteve a recusa [STJ-930731] [STJ-1507997].",
+   "TJSC": "Aplica as mesmas 24 horas em urgência [TJSC-321790958175395842595579143092] e protege quem fez portabilidade [TJSC-321796651993778438779518346991]. Mantém a recusa quando a doença foi declarada e não há urgência [TJSC-321797013263990217760562790105]. Para dano moral, costuma exigir piora da saúde ou lesão concreta [TJSC-321763145138517923899172134369].",
    "relacao": "parte",
-   "comparacao": "Os dois tribunais aplicam a mesma regra quanto à cobertura: após 24 horas, a carência e o limite de 12 horas caem em urgência, emergência e parto prematuro. A diferença nos casos lidos está no dano moral: o STJ o reconhece diante da recusa em risco iminente, enquanto o TJSC costuma exigir agravamento do quadro clínico."
+   "comparacao": "Os dois aplicam a mesma regra para a cobertura: em urgência, a carência cai depois de 24 horas; sem urgência, ela vale. A diferença está no dano moral. O STJ o reconheceu pela recusa em situação de urgência, e o TJSC costuma pedir prova de piora da saúde ou de outra lesão concreta."
   }
  },
  "retrato": {
-  "ate": "2026-12-09",
+  "ate": "2026-12-10",
   "tribunais": {
    "TJSC": {
-    "total": 148,
+    "total": 256,
     "placar": {
-     "em_parte": 32,
-     "negou": 97,
-     "outro": 6,
-     "aceitou": 11,
-     "nao_identificado": 2
+     "negou": 167,
+     "em_parte": 45,
+     "outro": 13,
+     "nao_identificado": 3,
+     "aceitou": 27,
+     "nao_conheceu": 1
     }
    },
    "STJ": {
-    "total": 30,
+    "total": 45,
     "placar": {
-     "negou": 13,
-     "em_parte": 4,
-     "aceitou": 4,
-     "nao_conheceu": 7,
+     "negou": 19,
+     "nao_conheceu": 11,
+     "em_parte": 8,
+     "aceitou": 5,
      "outro": 2
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 123,
+    "total": 142,
     "placar": {
-     "negou": 116,
+     "negou": 133,
      "aceitou": 3,
+     "outro": 2,
      "nao_conheceu": 2,
-     "outro": 2
+     "em_parte": 2
     }
    },
    "TJSC": {
-    "total": 13,
+    "total": 21,
     "placar": {
-     "negou": 11,
+     "negou": 18,
      "outro": 1,
-     "aceitou": 1
+     "aceitou": 1,
+     "em_parte": 1
     }
    }
   },
   "precedentes": {
+   "Súmula 302": "vigente",
+   "Súmula 597": "vigente",
    "Súmula 609": "vigente",
-   "Tema 1314": "sem tese"
+   "Tema 1314": "sem tese",
+   "Tema 1365": "com tese (2026-03-11)"
   }
  }
 }
