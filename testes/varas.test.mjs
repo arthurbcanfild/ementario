@@ -1,5 +1,5 @@
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
-import { abrir, filtrar, resumo, agrupar, argumentos, porcentos, MINIMO } from "../site/nucleo/varas.js";
+import { abrir, filtrar, resumo, agrupar, argumentos, porcentos, procurar, esclarecer, leiPorExtenso, assuntosCom, MINIMO } from "../site/nucleo/varas.js";
 const R = ["procedente", "procedente em parte", "improcedente", "condenou", "condenou em parte", "absolveu", "acordo"];
 const b = abrir({ resultados: R, assuntos: ["A", "B"], varas: [["1ª Vara", "Lages"], ["2ª Vara", "Lages"], ["Vara Estadual", ""]], conta: [[0, 0, 0, 0, 12], [0, 0, 0, 2, 4], [0, 0, 0, 6, 5], [0, 1, 1, 0, 30], [1, 0, 0, 2, 9], [2, 1, 0, 3, 20]] });
 test("cobrança e acordo não entram na proporção da vara", () => { const r = resumo(filtrar(b, { vara: 0 })); assert.deepEqual(r.civel, { n: 16, partes: [12, 0, 4] }); assert.equal(r.total, 51); assert.deepEqual(r.outras, [["cobrança", 30], ["acordo", 5]]); });
@@ -20,4 +20,15 @@ test("consequência, artigo que só diz que é consumo e lei municipal não vira
   const t = "É o relatório. Decido. Arts. 2º e 3º do CDC. Precatório do art. 100, § 1º, da CF. Aplica-se o art. 42, parágrafo único, do CDC. Isento de custas (art. 129 da Lei 8.213/1991). Art. 15 da Lei Complementar 55.";
   assert.deepEqual([...lerArg(t)], ["Art. 42, parágrafo único do CDC"]);
   const { SIGNIFICADO } = await import("../indexador/significados.mjs"); for (const [k, v] of Object.entries(SIGNIFICADO)) { assert.match(k, /^(Art\. |Súmula |Tema )/); assert.ok(v.length < 80, k); }
+});
+test("digitar acha por qualquer pedaço do nome, sem acento, por abreviação e por apelido", () => {
+  const varas = [["1ª Vara Cível", "Lages"], ["1ª Vara Criminal", "Lages"], ["Vara da Fazenda Pública, Exec. Fiscais e Reg. Públicos", "Lages"], ["Vara da Família", "Laguna"]].map(([nome, detalhe]) => ({ nome, detalhe })), v = (t) => procurar(t, varas).map((x) => x.nome);
+  assert.deepEqual(v("1a civel lages"), ["1ª Vara Cível"]); assert.deepEqual(v("execução fiscal"), ["Vara da Fazenda Pública, Exec. Fiscais e Reg. Públicos"]); assert.deepEqual(v("familia"), ["Vara da Família"]); assert.equal(v("lages").length, 3); assert.deepEqual(v("xyz"), []); assert.equal(v("").length, 4);
+  const b2 = abrir({ resultados: R, varas: [["V", "Lages"]], assuntos: ["Dano Moral por Protesto", "Indenização por Dano Moral", "Inclusão Indevida em Cadastro de Inadimplentes", "Atraso de vôo", "Leve (Criminal)"], conta: [[0, 0, 0, 0, 3], [0, 1, 0, 0, 90], [0, 2, 0, 0, 40], [0, 3, 0, 2, 20], [0, 4, 0, 3, 12]] });
+  const a = (t) => procurar(t, assuntosCom(b2, b2.linhas)).map((x) => x.nome);
+  assert.equal(a("dano moral")[0], "Indenização por Dano Moral", "o que tem poucas sentenças vem depois"); assert.deepEqual(a("nome sujo"), ["Inclusão Indevida em Cadastro de Inadimplentes"]); assert.deepEqual(a("avião"), ["Atraso de vôo"]); assert.deepEqual(a("lesão corporal"), ["Leve (Criminal)"]);
+  assert.equal(assuntosCom(b2, [...b2.linhas, { ...b2.linhas[0], resultado: "acordo", n: 5 }]).find((x) => x.nome === "Dano Moral por Protesto").total, 8, "a lista mostra todas as sentenças, como a página que ela abre"); assert.equal(esclarecer("Furto"), ""); assert.equal(leiPorExtenso("Art. 22 da Lei 12.965"), "Marco Civil da Internet"); assert.equal(leiPorExtenso("Art. 86 da Lei 8.213/1991"), "Benefícios do INSS"); assert.equal(leiPorExtenso("Art. 14 do CDC"), "");
+});
+test("os três campos são de digitar, com nome e lista ligada a cada um", () => {
+  const h = fs.readFileSync("site/varas.html", "utf8"); for (const n of ["Comarca", "Vara", "Assunto"]) { assert.match(h, new RegExp(`<label for="${n.toLowerCase()}">${n}</label>`)); assert.match(h, new RegExp(`id="${n.toLowerCase()}" type="text" role="combobox"[^>]*aria-controls="lista${n}"`)); assert.match(h, new RegExp(`id="lista${n}" role="listbox"`)); } assert.doesNotMatch(h, /<select/);
 });

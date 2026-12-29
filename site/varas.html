@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="estilo.css">
 <link rel="modulepreload" href="varas.js">
 <link rel="modulepreload" href="nucleo/varas.js">
+<link rel="modulepreload" href="escolher.js">
 <link rel="modulepreload" href="formatar.js">
 <link rel="modulepreload" href="config.js">
 <link rel="modulepreload" href="guardados.js">
@@ -23,17 +24,24 @@
   <div class="capa topo-conta"><div class="largura">
     <a href="calculos.html" class="voltar">Todos os cálculos</a>
     <h1>Como decide cada vara</h1>
-    <p>Sentenças do primeiro grau de Santa Catarina, por comarca e assunto.</p>
+    <p>Sentenças de primeiro grau de Santa Catarina: o que é aceito e com quais argumentos.</p>
   </div></div>
 </header>
-<main class="largura calculo valores">
+<main class="largura calculo valores varas">
 <form id="conta" autocomplete="off" novalidate>
-  <section><h2>O que você quer ver</h2>
-    <div class="campos inteira"><label><span>Comarca</span><select name="comarca"></select></label><label><span>Vara</span><select name="vara" disabled></select></label></div>
-    <div class="campos inteira"><label><span>Assunto</span><select name="assunto"></select></label></div>
-  </section>
+  <h2 class="so-leitor">O que você quer ver</h2>
+  <div class="digita" id="campoComarca"><label for="comarca">Comarca</label>
+    <div class="digita-linha"><input id="comarca" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="listaComarca" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Todas. Digite para achar"><button type="button" aria-label="Limpar a comarca" hidden></button></div>
+    <div class="digita-lista" hidden><div id="listaComarca" role="listbox" aria-label="Comarcas"></div><p class="nota" role="status" hidden></p></div></div>
+  <div class="digita" id="campoVara"><label for="vara">Vara</label>
+    <div class="digita-linha"><input id="vara" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="listaVara" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Todas. Digite para achar"><button type="button" aria-label="Limpar a vara" hidden></button></div>
+    <div class="digita-lista" hidden><div id="listaVara" role="listbox" aria-label="Varas"></div><p class="nota" role="status" hidden></p></div></div>
+  <div class="digita" id="campoAssunto"><label for="assunto">Assunto</label>
+    <div class="digita-linha"><input id="assunto" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="listaAssunto" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Todos. Digite para achar"><button type="button" aria-label="Limpar o assunto" hidden></button></div>
+    <div class="digita-lista" hidden><div id="listaAssunto" role="listbox" aria-label="Assuntos"></div><p class="nota" role="status" hidden></p></div></div>
 </form>
-<section id="resultado" aria-live="polite"></section>
+<section id="resultado"></section>
+<p id="lido" class="so-leitor" role="status"></p>
 </main>
 <footer class="pe"><div class="largura">
   <p>Bases públicas dos tribunais. Confira sempre no site oficial antes de citar.</p>
