@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-1517599": {
    "quem": "autor",
@@ -40,7 +40,7 @@
   "STJ-958130": {
    "quem": "reu",
    "lado": "favor",
-   "nota": "Negou o recurso contra a decretação liminar do divórcio, mantendo a dissolução imediata do casamento conforme a jurisprudência do STJ (Súmula 83/STJ). Questões de saúde ou financeiras alegadas pela ré não impedem o fim do vínculo, seguindo o processo apenas para partilha.",
+   "nota": "Negou o recurso da ré e manteve o divórcio decretado em caráter liminar, em caso no qual ela já havia sido citada. Questões de saúde ou financeiras não impedem o fim do casamento; o processo segue só para as questões de patrimônio.",
    "trecho": "insurgências fundadas em questões de saúde ou financeiras não possuem o condão de obstar a extinção do vínculo conjugal, devendo a lide prosseguir apenas quanto aos seus consectários patrimoniais."
   },
   "TJSC-321676043908627782316033819250": {
@@ -88,7 +88,7 @@
   "STJ-953653": {
    "quem": null,
    "lado": "contra",
-   "nota": "Não conheceu do recurso especial contra decisão que indeferiu o divórcio liminar em tutela de evidência. O STJ não examinou o mérito do pedido porque a parte deixou de juntar o inteiro teor dos acórdãos paradigmas para comprovar a divergência jurisprudencial.",
+   "nota": "Não conheceu do recurso contra decisão que indeferiu o divórcio liminar por tutela de evidência. O STJ não examinou se o divórcio cabia: faltou juntar o inteiro teor das decisões usadas para mostrar divergência entre tribunais.",
    "trecho": "mantendo decisão que indeferiu pedido liminar de divórcio com base na tutela de evidência, nos autos de ação de divórcio litigioso."
   },
   "TJSC-321775833224075037029734040431": {
@@ -136,7 +136,7 @@
   "STJ-1478472": {
    "quem": null,
    "lado": "favor",
-   "nota": "Deu parcial provimento ao recurso para afastar a extinção do processo pela morte do autor e permitir o julgamento do divórcio post mortem e da partilha. Como o divórcio é direito potestativo, prevalece a vontade expressada em vida de dissolver o casamento.",
+   "nota": "Conheceu em parte do recurso e, nessa parte, deu razão a quem recorreu: a morte do autor não encerra o processo sem antes julgar o divórcio e a partilha. Vale a vontade que ele manifestou em vida, e o outro cônjuge não passa a ser viúvo.",
    "trecho": "não se mostra adequada a extinção da ação de divórcio e, por conseguinte, da ação reconvencional, pela morte do autor sem antes se apreciar o pleito de dissolução do vínculo e partilha de bens"
   },
   "STJ-954367": {
@@ -151,18 +151,6 @@
    "nota": "Deu provimento ao agravo da autora para decretar o divórcio liminarmente por tutela provisória. Além de ser direito potestativo, o réu intimado no recurso não se opôs e a autora deixou a ele todos os bens adquiridos no casamento, inexistindo prejuízo.",
    "trecho": "JURISPRUDÊNCIA QUE RECONHECE A POSSIBILIDADE DE QUE POR VIA DE TUTELA PROVISÓRIA SEJA RECONHECIDO O FIM DO CASAMENTO."
   },
-  "TJSC-321791384337424297600798591780": {
-   "quem": "reu",
-   "lado": "neutro",
-   "nota": "Deu parcial provimento à apelação da ré em ação de extinção de condomínio de imóvel com usufruto vitalício fixado em acordo de divórcio. Permitiu a venda judicial apenas da nua-propriedade preservando o usufruto, sem tratar de divórcio liminar.",
-   "trecho": "USUFRUTO VITALÍCIO QUE NÃO IMPEDE A ALIENAÇÃO DA NUA-PROPRIEDADE. NECESSIDADE, TODAVIA, DE PRESERVAÇÃO DO DIREITO REAL DE USO E FRUIÇÃO DA USUFRUTUÁRIA."
-  },
-  "TJSC-321792759325720399646206842270": {
-   "quem": null,
-   "lado": "neutro",
-   "nota": "Cassou a sentença por cerceamento de defesa em ação de extinção de condomínio sobre benfeitoria partilhada em divórcio (50% para cada ex-cônjuge), determinando perícia para apurar o valor atual em vez do valor histórico. Não trata de divórcio liminar.",
-   "trecho": "a coisa julgada formada na ação de divórcio alcança a partilha da benfeitoria na proporção de 50% para cada ex-cônjuge, sem constituir obrigação pecuniária correspondente à metade da avaliação"
-  },
   "TJSC-321791463668671608619346721070": {
    "quem": "reu",
    "lado": "neutro",
@@ -172,7 +160,7 @@
   "STJ-1475266": {
    "quem": null,
    "lado": "favor",
-   "nota": "Deu parcial provimento ao recurso para afastar a extinção do processo pelo falecimento da ré e admitir o divórcio post mortem e a partilha com habilitação dos sucessores. Havendo manifestação inequívoca de vontade em vida, o direito potestativo deve ser reconhecido.",
+   "nota": "Conheceu em parte do recurso e, nessa parte, deu razão a quem recorreu: afastou a extinção do processo pela morte da ré e admitiu o divórcio depois da morte e a partilha, com os sucessores no lugar dela, porque a vontade de se divorciar tinha ficado clara em vida.",
    "trecho": "O divórcio, como direito potestativo após a EC n. 66/2010, admite decretação post mortem quando houver manifestação inequívoca de vontade em vida"
   },
   "STJ-1474599": {
@@ -180,31 +168,189 @@
    "lado": "neutro",
    "nota": "Negou provimento ao recurso em ação de divórcio com partilha sem discutir a decretação liminar do casamento. O recurso tratava apenas da juntada de documentos em réplica e exercício do contraditório, barrados pelas Súmulas n. 7 e 83 do STJ.",
    "trecho": "admite a juntada posterior de documentos quando assegurado o contraditório, e a pretensão recursal demanda revolvimento do conteúdo fático-probatório"
+  },
+  "STJ-000828993": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Negou o pedido de voltar a usar o sobrenome do ex-cônjuge, retirado por livre escolha no divórcio consensual de 1994. Não ficou provado erro naquele momento nem que a pessoa fosse conhecida por esse sobrenome.",
+   "trecho": "O simples fato de a parte não ter alterado os seus documentos pessoais até o momento não induz, por si só, à conclusão"
+  },
+  "STJ-000845019": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Negou o recurso em divórcio litigioso e aplicou a Súmula 197: o divórcio direto pode ser concedido sem que os bens sejam divididos antes.",
+   "trecho": "O divórcio direto pode ser concedido sem que haja prévia partilha dos bens"
+  },
+  "STJ-000867418": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Negou o pedido de tirar da ex-mulher o sobrenome de casada, usado por quase 20 anos. Perder o direito ao nome é exceção, e não regra, porque o nome faz parte da personalidade.",
+   "trecho": "a perda do direito ao uso do nome é exceção, e não regra"
+  },
+  "STJ-1478422": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os herdeiros podem propor ação rescisória, que desfaz sentença definitiva, contra a decisão que encerrou o divórcio sem julgamento por causa da morte do autor.",
+   "trecho": "Havendo o trânsito em julgado da sentença terminativa, têm os herdeiros legitimidade e interesse para propor a ação rescisória."
+  },
+  "STJ-930616": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Não conheceu do recurso em processo de separação judicial encerrado por causa da EC 66/2010. Não examinou o assunto: a decisão tinha base na Constituição, e faltou o recurso ao STF.",
+   "trecho": "Compete ao STF eventual reforma de acórdão recorrido cujos fundamentos possuem enfoque exclusivamente constitucional"
+  },
+  "STJ-000873229": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O réu concordou com o divórcio, pediu julgamento antecipado e depois morreu. O STJ manteve o divórcio: os herdeiros podem prosseguir, e a vontade dada em vida vale depois da morte. O divórcio não depende de culpa, motivo nem separação prévia.",
+   "trecho": "É possível o reconhecimento e validação da vontade do titular do direito mesmo após sua morte"
+  },
+  "STJ-941057": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Deu razão ao recurso e afastou a extinção do processo: a morte da autora durante o divórcio não acaba com a ação, e os sucessores podem continuar.",
+   "trecho": "O falecimento de um dos cônjuges no curso do processo de divórcio não implica a perda do objeto da ação"
+  },
+  "STJ-1444508": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Lembrou que a morte de um dos dois não encerra de imediato o divórcio, mas não conheceu do recurso, porque seria preciso reexaminar fatos e provas (Súmula 7).",
+   "trecho": "a morte de um dos cônjuges no curso do processo de divórcio não acarreta a imediata extinção do feito"
+  },
+  "STJ-000920065": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Não conheceu do recurso contra decisão que mandou dividir imóvel, em pedido feito mais de 17 anos depois da separação judicial. O direito à partilha de bens comuns não prescreve, e a decisão recorrida seguia o STJ.",
+   "trecho": "O direito à partilha de bens comuns não se sujeita à prescrição, por se tratar de direito potestativo"
+  },
+  "STJ-000912855": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Negou a tutela antecipada em homologação de divórcio decretado no exterior. Mesmo sendo direito potestativo, é preciso citar o outro cônjuge e ouvir o Ministério Público Federal; e a parte esperou mais de 7 anos para pedir.",
+   "trecho": "a participação da parte requerida no procedimento de homologação é indispensável para a realização do contraditório, sob pena de nulidade do feito"
+  },
+  "STJ-000884104": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Negou o recurso da ré, que alegava perda do prazo para a partilha pedida depois do divórcio. O divórcio não depende de dividir os bens antes (artigo 1.581 do Código Civil), e a partilha pode vir depois.",
+   "trecho": "a exemplo da prévia deliberação a respeito da divisão patrimonial, conforme expressamente autorizado pelo artigo 1.581 do Código Civil"
+  },
+  "STJ-1460182": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Em divórcio com partilha, o juiz excluiu um carro da divisão durante o processo. O STJ decidiu que isso resolve parte do pedido e pode ser atacado por agravo de instrumento.",
+   "trecho": "A deliberação que exclui bem do objeto da partilha resolve parcela do mérito e é recorrível por agravo de instrumento"
+  },
+  "TJSC-321790081633433507943965298839": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Negou o pedido de registrar na certidão de casamento a data da separação de fato. A lei não prevê essa averbação, e o divórcio já tinha sido decretado, sem bens a dividir.",
+   "trecho": "ROL LEGAL DE AVERBAÇÕES NO REGISTRO CIVIL DE CASAMENTO QUE NÃO CONTEMPLA A DATA DA SEPARAÇÃO DE FATO"
+  },
+  "TJSC-321722452400394067372232184053": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Negou o pedido de voltar a usar o nome de casada mais de vinte anos depois da separação e seis anos após a morte do ex-marido. Na dissolução do casamento, a lei prevê a retirada do sobrenome, não a volta.",
+   "trecho": "PRETENSÃO DE REASSUMIR O NOME DE CASADA, PASSADOS MAIS DE VINTE ANOS DA DISSOLUÇÃO DA SOCIEDADE CONJUGAL"
+  },
+  "TJSC-321756610806601666394161967970": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Negou o recurso do pai e manteve o julgamento antecipado parcial que decretou o divórcio, fixou a guarda com a mãe e alimentos de 20%. Não houve prejuízo à defesa: a prova oral ficou para o que ainda falta decidir.",
+   "trecho": "MAGISTRADO QUE ESTÁ AUTORIZADO A JULGAR DE FORMA ANTECIPADA, PARCIALMENTE O MÉRITO"
+  },
+  "TJSC-321677856070817387675978482368": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Em março de 2023, a 1ª Câmara não aceitou decretar o divórcio pedido pelo espólio do autor, que morreu durante o processo: a morte já acaba com o casamento, e faltaria interesse na decisão.",
+   "trecho": "AUSÊNCIA DE INTERESSE DE AGIR DO ESTADO-JUIZ NA DECRETAÇÃO DE DIVÓRCIO DE PESSOA JÁ FALECIDA"
+  },
+  "TJSC-321776437259671734845572540174": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O juiz decretou o divórcio enquanto o recurso corria, e esse pedido perdeu o objeto. O TJSC só deixou o pagamento das custas para o final do processo.",
+   "trecho": "A decretação superveniente do divórcio acarreta a perda do interesse recursal quanto ao pedido correspondente."
+  },
+  "TJSC-321790081633433507944015942642": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Deu razão à ré: o casal voltou a viver junto depois do divórcio definitivo, mas isso não refaz o casamento nem acaba com o direito de pedir a partilha, que é decidida à parte.",
+   "trecho": "A reconciliação posterior ao divórcio não acarreta perda do interesse processual quanto à partilha"
+  },
+  "TJSC-321669902033088261785003145527": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Em dezembro de 2022, a 1ª Câmara manteve a recusa do divórcio liminar por tutela de evidência: sem ouvir o réu, o artigo 311 do CPC só permite decidir nos casos dos incisos II e III.",
+   "trecho": "AO JUDICIÁRIO NÃO É DADO QUESTIONAR A CLARA VONTADE DO LEGISLATIVO"
+  },
+  "TJSC-321713524183830071726132918060": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Em abril de 2024, a 1ª Câmara decretou o divórcio liminar por tutela provisória, porque os fatos mostravam com clareza que o casal já estava separado. Negou o pedido de alimentos compensatórios.",
+   "trecho": "CIRCUNSTÂNCIAS FÁTICAS QUE DEMONSTRAM COM CLAREZA QUE AS PARTES ESTÃO SEPARADAS DE FATO"
+  },
+  "TJSC-321756716601992396255414165190": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A sentença tinha deixado de converter a separação judicial em divórcio. O TJSC fez a conversão, mandou averbar no registro e manteve o restante da partilha. Não era pedido liminar.",
+   "trecho": "DIREITO POTESTATIVO AO DIVÓRCIO. EXEGESE DO ART. 226, § 6º, DA CONSTITUIÇÃO FEDERAL"
+  },
+  "TJSC-321785241743612880408394170816": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O juiz julgou só o divórcio e a partilha e deixou a indenização para depois. A 9ª Câmara não aceitou a apelação da autora: contra essa decisão cabe apenas agravo de instrumento.",
+   "trecho": "CABIMENTO EXCLUSIVO DE AGRAVO DE INSTRUMENTO. INTELIGÊNCIA DO ART. 356, §5º, E ART. 1.015, INCISO II, DO CÓDIGO DE PROCESSO CIVIL"
+  },
+  "TJSC-321790018162675778197786109854": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Em união estável, o juiz reconheceu e dissolveu a relação por julgamento antecipado parcial. O TJSC aceitou a técnica, porque os documentos bastavam, e só mudou a data de início para 22/12/2016.",
+   "trecho": "O julgamento antecipado parcial do mérito é admissível quando a controvérsia está suficientemente instruída por prova documental"
+  },
+  "TJSC-321782488664228958517587433561": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Em dissolução de união estável, negou a quebra de sigilo bancário e fiscal pedida pela ré. O juiz também não quis declarar logo dissolvida a união, mas esse ponto ficou para outro recurso.",
+   "trecho": "indeferiu-se o julgamento antecipado parcial do mérito para fins de declarar dissolvida a união estável havida entre as partes"
+  },
+  "TJSC-inf5035932912023824000820261030": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Em união estável, o réu quis rediscutir na apelação um carro que já tinha ficado fora da partilha em julgamento parcial. O TJSC não aceitou: ele deveria ter usado antes o agravo de instrumento.",
+   "trecho": "O julgamento antecipado parcial do mérito possui natureza de decisão interlocutória de mérito e é impugnável por agravo de instrumento"
   }
  },
  "resumo": {
-  "frase": "Sim. Nos casos lidos, o STJ e decisões recentes do TJSC admitem decretar o divórcio logo no início do processo, antes da citação do outro cônjuge e antes da partilha de bens (Súmula 197 do STJ), bastando a certidão de casamento e a manifestação de vontade. O pedido liminar foi negado em homologação de divórcio estrangeiro no STJ e em decisões mais antigas do TJSC de 2022 e 2023.",
+  "frase": "Sim. Para o STJ, basta a vontade de um dos dois: o juiz pode decretar o divórcio no começo do processo, sem ouvir antes o outro e sem dividir os bens. Guarda, pensão e partilha ficam para depois. No TJSC houve decisões nos dois sentidos até 2023; as que lemos de 2024 em diante concedem.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Direito potestativo e julgamento antecipado parcial do mérito",
-    "texto": "A partir de precedente de março de 2025, a 3ª e a 4ª Turmas do STJ consolidaram que, após a EC 66/2010, o divórcio é direito potestativo e pode ser decretado logo no início do processo por julgamento antecipado parcial do mérito (arts. 355 e 356 do CPC), independentemente de citação prévia [STJ-000904254] [STJ-1504570] [STJ-1517599]. Bastam a certidão de casamento atualizada e a manifestação de vontade do cônjuge, ficando o contraditório e a instrução reservados às questões acessórias como guarda, alimentos e partilha de bens [STJ-000904254] [STJ-958853]. Questões de saúde ou financeiras do outro cônjuge não impedem a extinção imediata do vínculo [STJ-958130]."
+    "titulo": "Basta a vontade de um dos dois",
+    "texto": "Desde a Emenda Constitucional 66, de 2010, o divórcio é um direito potestativo: um pede, e o outro não tem como impedir. Bastam a certidão de casamento e o pedido, e o juiz pode decidir antes de ouvir o outro, segundo a 3ª e a 4ª Turmas do STJ (2025 e 2026) [STJ-000904254] [STJ-1504570] [STJ-1517599]. Não é preciso culpa, prazo nem separação antes [STJ-958130] [STJ-000873229]. Problemas de saúde ou de dinheiro do outro não impedem, em caso no qual ele já tinha sido citado [STJ-958130]."
    },
    {
-    "titulo": "Negativas no TJSC em 2022–2023 e alinhamento em 2026",
-    "texto": "No TJSC, câmaras já concediam o divórcio imediato desde 2022 por tutela de evidência ou provisória, inclusive quando o réu não se opôs e não havia prejuízo [TJSC-321756691280901978402770938742] [TJSC-321679055797151039542658877971] [TJSC-321727910386924429554658581127], e acórdão de abril de 2026 já aplica o julgamento antecipado parcial do mérito [TJSC-321775833224075037029734040431]. Porém, em decisões anteriores à consolidação do STJ de 2025, a 1ª Câmara do TJSC negou o pedido em 2023 por entender que o art. 311 do CPC restringe a tutela de evidência liminar aos incisos II e III [TJSC-321676043908627782316033819250] [TJSC-321678464914154803359820063207] [TJSC-321692301918064699280743648004]. Em 2022, a 4ª Câmara também exigiu citação prévia quando o divórcio era o único pedido da ação, sem filhos, bens ou alimentos, para evitar a extinção sumária do feito [TJSC-321756723802161983026167857665]."
+    "titulo": "Como se pede e qual recurso cabe",
+    "texto": "O juiz decide logo o divórcio, e o processo continua para o resto. O nome técnico é julgamento antecipado parcial do mérito (artigos 355 e 356 do CPC) [STJ-000904254] [STJ-1517599]. Contra essa decisão cabe agravo de instrumento, o recurso usado no meio do processo; a 9ª Câmara do TJSC não aceitou apelação em 2026 [TJSC-321785241743612880408394170816]. Se o juiz decreta o divórcio enquanto o recurso corre, o pedido perde o objeto [TJSC-321776437259671734845572540174]. Na união estável, a técnica valeu porque os documentos bastavam [TJSC-321790018162675778197786109854]."
    },
    {
-    "titulo": "Exceção na homologação de decisão estrangeira",
-    "texto": "O caráter potestativo do divórcio não dispensa a citação em todo tipo de procedimento. Na homologação de decisão estrangeira de divórcio, a Corte Especial do STJ negou o julgamento antecipado parcial ou tutela de evidência antes de citada a parte requerida por carta rogatória e ouvido o Ministério Público Federal, por serem exigências legais indispensáveis desse rito [STJ-943502]."
+    "titulo": "No TJSC, decisões nos dois sentidos até 2023",
+    "texto": "Entre dezembro de 2022 e agosto de 2023, a 1ª Câmara negou pedidos: sem ouvir o réu, a tutela de evidência (decisão rápida quando o direito está claro) só caberia nos incisos II e III do artigo 311 do CPC [TJSC-321669902033088261785003145527] [TJSC-321676043908627782316033819250] [TJSC-321692301918064699280743648004]. A mesma câmara concedeu em março de 2023 e abril de 2024 [TJSC-321679055797151039542658877971] [TJSC-321713524183830071726132918060]. A 4ª concedeu em julho de 2022 e, em agosto, exigiu citar antes o outro, porque o divórcio era o único pedido [TJSC-321756691280901978402770938742] [TJSC-321756723802161983026167857665]. A 2ª concedeu em setembro de 2024 e a 10ª, em abril de 2026 [TJSC-321727910386924429554658581127] [TJSC-321775833224075037029734040431]."
    },
    {
-    "titulo": "Divórcio post mortem quando um dos cônjuges morre no curso da ação",
-    "texto": "Com fundamento no mesmo caráter potestativo, o STJ tem admitido a decretação do divórcio mesmo quando o autor ou o réu falece antes da sentença, prosseguindo o processo com os sucessores para a partilha de bens [STJ-000882339] [STJ-000906694] [STJ-1475266] [STJ-1478472]. A 3ª Turma confirmou que o reconhecimento póstumo vale mesmo se o autor morrer antes da citação do outro cônjuge e sem consenso bilateral, pois o ajuizamento da ação já exterioriza a vontade inequívoca de não permanecer casado [STJ-1504820]."
+    "titulo": "Quando um dos dois morre no meio do processo",
+    "texto": "Para o STJ, se a vontade de se divorciar ficou clara em vida, a ação não acaba com a morte: os herdeiros podem continuar, e o divórcio pode ser decretado depois [STJ-000882339] [STJ-000873229] [STJ-941057]. Valeu até quando o autor morreu antes de o outro ser citado [STJ-1504820]. Se o processo já foi encerrado, os herdeiros podem propor ação rescisória, que desfaz decisão definitiva [STJ-1478422]. No TJSC, a 1ª Câmara negou em março de 2023, antes dessas decisões do STJ [TJSC-321677856070817387675978482368]."
    },
    {
-    "titulo": "Partilha de bens segue em separado e não prescreve",
-    "texto": "Decretado o divórcio antecipadamente, a partilha de bens continua sendo discutida na sequência do processo ou em ação própria [STJ-000904254] [TJSC-321681327239728138039947346995]. Nos casos lidos, tanto o STJ quanto o TJSC reafirmaram que o direito à partilha de bens comuns não está sujeito a prazo de prescrição [STJ-954367] [TJSC-321791463668671608619346721070], embora o TJSC tenha admitido afastar a divisão de imóvel quando um ex-cônjuge comprova usucapião extraordinária após longa separação de fato [TJSC-321791463668671608619346721070]."
+    "titulo": "A partilha pode ficar para depois",
+    "texto": "O divórcio pode sair sem dividir os bens antes. É o que diz a Súmula 197 do STJ [STJ-000845019], e o artigo 1.581 do Código Civil também permite [STJ-000884104]. O direito de pedir a partilha não prescreve: num caso, o pedido veio mais de 17 anos depois da separação [STJ-000920065] [STJ-954367]. A volta do casal também não impede [TJSC-321790081633433507944015942642]. Mas há risco em esperar: quem ficou sozinho no imóvel por mais de quinze anos ganhou a parte do outro por usucapião [TJSC-321791463668671608619346721070]."
+   },
+   {
+    "titulo": "Sobrenome de casado e registro no cartório",
+    "texto": "Perder o sobrenome de casado é exceção: o STJ manteve o nome usado por quase 20 anos [STJ-000867418]. Mas quem tirou o sobrenome no divórcio ou na separação não conseguiu voltar a usá-lo mais de vinte anos depois, no STJ e no TJSC [STJ-000828993] [TJSC-321722452400394067372232184053]. O divórcio pode ser averbado, isto é, anotado no registro de casamento, logo que decretado [TJSC-321775833224075037029734040431]. A data da separação de fato, não [TJSC-321790081633433507943965298839]."
+   },
+   {
+    "titulo": "Divórcio decretado em outro país",
+    "texto": "Aqui a regra é outra. Para o divórcio feito no exterior valer no Brasil, o STJ precisa homologar a decisão estrangeira. A Corte Especial negou, em maio e dezembro de 2025, fazer isso de forma antecipada: é preciso antes citar o outro cônjuge e ouvir o Ministério Público Federal [STJ-000912855] [STJ-943502]."
    }
   ],
   "favor": [
@@ -213,52 +359,60 @@
    "STJ-1504570",
    "STJ-1504820",
    "TJSC-321775833224075037029734040431",
-   "TJSC-321756691280901978402770938742"
+   "TJSC-321713524183830071726132918060"
   ],
   "contra": [
-   "STJ-943502",
+   "TJSC-321692301918064699280743648004",
+   "TJSC-321669902033088261785003145527",
    "TJSC-321756723802161983026167857665",
-   "TJSC-321676043908627782316033819250",
-   "TJSC-321678464914154803359820063207",
-   "TJSC-321692301918064699280743648004"
+   "TJSC-321677856070817387675978482368",
+   "STJ-943502"
   ],
   "tribunais": {
-   "STJ": "Nos acórdãos lidos, o STJ firmou que o divórcio é direito potestativo e pode ser decretado liminarmente por julgamento antecipado parcial do mérito sem prévia citação, prosseguindo o feito para partilha e demais pedidos [STJ-000904254] [STJ-1504570] [STJ-1517599]. Também admite o divórcio post mortem se houver vontade inequívoca em vida [STJ-1504820], mas exige citação prévia na homologação de decisão estrangeira [STJ-943502].",
-   "TJSC": "Nos casos lidos, o TJSC concede o divórcio imediato como direito potestativo, inclusive por julgamento antecipado parcial do mérito em decisão de abril de 2026 [TJSC-321775833224075037029734040431] [TJSC-321727910386924429554658581127]. Em decisões anteriores à definição do STJ de março de 2025, porém, houve negativas em 2023 pela limitação do art. 311 do CPC [TJSC-321676043908627782316033819250] e em 2022 quando o divórcio era o único pedido da ação [TJSC-321756723802161983026167857665].",
+   "STJ": "Nos casos lidos, a 3ª e a 4ª Turmas admitem decretar o divórcio no começo do processo, sem ouvir antes o outro cônjuge [STJ-000904254] [STJ-1504570] [STJ-1517599], e também depois da morte de um dos dois, se a vontade ficou clara em vida [STJ-1504820] [STJ-1475266]. A exceção é a homologação de divórcio estrangeiro, que exige citação [STJ-943502].",
+   "TJSC": "Nos casos lidos, houve decisões nos dois sentidos em 2022 e 2023, até dentro da mesma câmara [TJSC-321692301918064699280743648004] [TJSC-321679055797151039542658877971]. As de 2024 e 2026 que decidiram o ponto concederam o divórcio imediato [TJSC-321713524183830071726132918060] [TJSC-321727910386924429554658581127] [TJSC-321775833224075037029734040431].",
    "relacao": "igual",
-   "comparacao": "Atualmente ambos os tribunais admitem o divórcio imediato como direito potestativo por julgamento antecipado parcial do mérito. As negativas lidas no TJSC são de 2022 e 2023, anteriores ao precedente do STJ de março de 2025, e o acórdão catarinense de abril de 2026 já aplica a mesma técnica processual."
+   "comparacao": "Hoje os dois tribunais admitem o divórcio logo no começo do processo. As negativas do TJSC que lemos são de 2022 e 2023, anteriores às decisões do STJ de 2025 e 2026. O mesmo vale para o divórcio depois da morte: a negativa catarinense é de março de 2023, e as decisões do STJ são de 2024 em diante."
   }
  },
  "retrato": {
   "ate": "2026-11-10",
   "tribunais": {
    "STJ": {
-    "total": 15,
+    "total": 20,
     "placar": {
-     "aceitou": 5,
-     "negou": 5,
-     "em_parte": 3,
-     "nao_conheceu": 2
+     "negou": 6,
+     "em_parte": 4,
+     "aceitou": 6,
+     "nao_conheceu": 4
     }
    },
    "TJSC": {
-    "total": 21,
+    "total": 25,
     "placar": {
-     "negou": 7,
-     "aceitou": 7,
-     "em_parte": 7
+     "aceitou": 5,
+     "negou": 11,
+     "em_parte": 8,
+     "nao_conheceu": 1
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 5,
+    "total": 7,
     "placar": {
-     "negou": 5
+     "negou": 7
+    }
+   },
+   "TJSC": {
+    "total": 1,
+    "placar": {
+     "negou": 1
     }
    }
   },
   "precedentes": {
+   "Tema 1053 do STF (repercussão geral)": "com tese",
    "Súmula 197": "vigente"
   }
  }
