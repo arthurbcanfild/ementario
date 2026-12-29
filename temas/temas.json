@@ -11112,15 +11112,19 @@
   "slug": "divida-prescrita-serasa",
   "titulo": "Dívida prescrita: cobrança e Serasa",
   "area": "Consumidor",
-  "pergunta": "O credor pode cobrar extrajudicialmente ou exibir dívida prescrita em plataformas como Serasa Limpa Nome?",
-  "apelidos": "Serasa Limpa Nome, conta atrasada, dívida caducada, prescrição 5 anos, Tema 1264, score de crédito, dívida prescrita cobrança extrajudicial e serasa limpa nome",
+  "pergunta": "Dívida prescrita pode ser cobrada fora da Justiça ou aparecer no Serasa Limpa Nome?",
+  "apelidos": "Serasa Limpa Nome, conta atrasada, dívida caducada, dívida com mais de 5 anos, prescrição 5 anos, Tema 1264, score de crédito, Acordo Certo, nome negativado por dívida antiga, desconto em conta de dívida prescrita, dívida prescrita cobrança extrajudicial e serasa limpa nome",
   "pesquisa": "\"dívida prescrita\" \"cobrança extrajudicial\"",
   "tambem": [
    "\"dívida prescrita\" \"Serasa\" plataforma",
    "\"dívida prescrita\" \"dano moral\" cobrança",
-   "\"dívida prescrita\" \"Limpa Nome\""
+   "\"dívida prescrita\" \"Limpa Nome\"",
+   "\"Limpa Nome\" prescrição",
+   "\"Limpa Nome\" prescrita",
+   "\"Tema 1264\"",
+   "\"Tema 1.264\""
   ],
-  "noTitulo": "prescrit|serasa|limpa nome|cobranca extrajudicial|inexigibilidade",
+  "noTitulo": "prescrit|serasa|limpa nome|cobranca extrajudicial|inexigibilidade|prescricao d[ea] divida|tema (?:n\\.? ?)?1\\.?264",
   "noTexto": "divida prescrita|debito prescrito|limpa nome|plataforma|extrajudicial|tema 1264",
   "foraDoTitulo": "tributari|fiscal|(?<!clausula )\\bpenal\\b|crime|trabalhist|direito do trabalho|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
   "lados": {
@@ -11157,9 +11161,12 @@
     "regra": "cessao de credito|cessionari|fundo de investimento|fidc"
    }
   ],
-  "sumulas": [],
+  "sumulas": [
+   323
+  ],
   "temas": [
-   1264
+   1264,
+   929
   ],
   "vigiar": "divida prescrita|serasa limpa nome|cobranca extrajudicial.*prescrit"
  },
@@ -11671,8 +11678,8 @@
   "slug": "comissao-de-permanencia",
   "titulo": "Comissão de permanência no contrato do banco",
   "area": "Bancário",
-  "pergunta": "Quando a comissão de permanência é válida e com quais encargos ela não pode ser cumulada?",
-  "apelidos": "Súmula 30, Súmula 294, Súmula 296, Súmula 472, Tema 52, encargos de inadimplência, correção monetária, juros moratórios, multa, comissão de permanência e cumulação com outros encargos",
+  "pergunta": "Quando a comissão de permanência vale e com o que ela não pode ser somada?",
+  "apelidos": "encargo do atraso, juros por atraso no banco, dívida atrasada com o banco, taxa de remuneração, FACP, encargos de inadimplência, correção monetária, juros moratórios, multa, cumulação com outros encargos, cédula de crédito rural, Súmula 30, Súmula 294, Súmula 296, Súmula 472, Tema 52",
   "pesquisa": "\"comissão de permanência\"",
   "tambem": [
    "\"comissão de permanência\" \"Súmula 472\"",
@@ -11808,8 +11815,8 @@
   "slug": "prestacao-de-contas-banco",
   "titulo": "Exigir contas do banco",
   "area": "Bancário",
-  "pergunta": "Quando o correntista pode exigir prestação de contas do banco e o que precisa demonstrar na petição inicial?",
-  "apelidos": "Súmula 259, Tema 449, ação de exigir contas, art. 550 do CPC, pedido genérico, interesse de agir, conta-corrente, ação de exigir contas prestação de contas contra banco",
+  "pergunta": "Quando o cliente pode exigir na Justiça que o banco explique os lançamentos da conta?",
+  "apelidos": "Súmula 259, Súmula 477, Tema 449, Tema 528, Tema 908, Tema 1281, prestação de contas do banco, ação de exigir contas, art. 550 do CPC, pedido genérico, interesse de agir, conta-corrente, Fundo 157, ação de exigir contas prestação de contas contra banco",
   "pesquisa": "\"prestação de contas\" banco",
   "tambem": [
    "\"exigir contas\" banco",
@@ -11854,10 +11861,14 @@
    }
   ],
   "sumulas": [
-   259
+   259,
+   477
   ],
   "temas": [
-   449
+   449,
+   528,
+   908,
+   1281
   ],
   "vigiar": "prestacao de contas.*banco|exigir contas.*banco"
  },
