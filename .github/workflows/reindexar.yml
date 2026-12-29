@@ -48,11 +48,11 @@ jobs:
               { nome: "dados-3",   tribunais: "TRF2 TRF6", destino: "jurisprudencia-dados-3" },
               { nome: "dados-4",   tribunais: "TJSC-novo TJDFT@2022-2023 TJBA-2026", destino: "jurisprudencia-dados-4" },
               { nome: "dados-5",   tribunais: "TRF4-2023 TRF4-2025 TRF4-2026", destino: "jurisprudencia-dados-5" },
-              { nome: "dados-6",   tribunais: "TST-2022 TRSC TJSC-inicio TJRR", destino: "jurisprudencia-dados-6" },
+              { nome: "dados-6",   tribunais: "TST-2022 TRSC TJSC-inicio TJRR STJ-integras-2025 STJ-integras-2026", destino: "jurisprudencia-dados-6" },
               { nome: "dados-7",   tribunais: "TJDFT@2024-", destino: "jurisprudencia-dados-7" },
               { nome: "dados-8",   tribunais: "TJPR-2026 TJBA-2022", destino: "jurisprudencia-dados-8" },
               { nome: "dados-9",   tribunais: "TJBA-2023 TJPR-2024 TJPR-2023", destino: "jurisprudencia-dados-9" },
-              { nome: "dados-10",  tribunais: "TJPR-2025 TJPR-2022 TRF4-2024 TJPR-2021", destino: "jurisprudencia-dados-10" },
+              { nome: "dados-10",  tribunais: "TJPR-2025 TJPR-2022 TRF4-2024 TJPR-2021 STJ-integras-2022 STJ-integras-2023 STJ-integras-2024", destino: "jurisprudencia-dados-10" },
               { nome: "dados-11",  tribunais: "TJBA-2024 TJBA-2025", destino: "jurisprudencia-dados-11" },
             ];
             const filtro = (process.env.LOTES_FILTRO || "all").trim();
