@@ -1,10 +1,10 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-000874416": {
    "quem": "autor",
-   "lado": "contra",
-   "nota": "O consumidor recorreu contra a manutenção de dívida prescrita no Serasa Limpa Nome, mas o STJ negou o pedido. A turma entendeu que a plataforma serve apenas para facilitar acordos voluntários, com acesso sigiloso por login e senha, sem constituir cadastro negativo nem cobrança extrajudicial.",
+   "lado": "neutro",
+   "nota": "Em maio de 2024, a turma manteve a dívida prescrita no Serasa Limpa Nome, por entender que a plataforma não é cobrança nem cadastro negativo. Em agosto de 2024, a mesma turma aceitou novo recurso no processo e mandou esperar o Tema 1264; por isso, esta decisão ficou sem efeito.",
    "trecho": "sendo o acesso aos dados sigiloso obtido somente pelo credor e consumidor mediante login e senha próprios, não caracterizando, portanto, cobrança extrajudicial nem cadastro negativo."
   },
   "TJSC-321779977630975371594194866045": {
@@ -28,7 +28,7 @@
   "STJ-937448": {
    "quem": "autor",
    "lado": "favor",
-   "nota": "O consumidor recorreu ao STJ e conseguiu proibir a cobrança extrajudicial de dívida bancária prescrita. A Terceira Turma decidiu que o credor não pode cobrar o débito prescrito por telefone, e-mail, SMS ou WhatsApp, nem inscrever o devedor em cadastro que afete seu score de crédito.",
+   "nota": "O consumidor recorreu ao STJ e conseguiu proibir a cobrança fora da Justiça de dívida bancária prescrita. A Terceira Turma decidiu que o credor não pode cobrar por telefone, e-mail, SMS ou WhatsApp, nem pôr o nome do devedor em cadastro de inadimplentes, com efeito na nota de crédito (score).",
    "trecho": "Não é lícito ao credor efetuar qualquer cobrança extrajudicial da dívida prescrita, seja por meio de telefonemas, email, mensagens de texto de celular (SMS e Whatsapp)"
   },
   "TJSC-321693506923539665737532653923": {
@@ -180,99 +180,350 @@
    "lado": "neutro",
    "nota": "O banco recorreu tentando afastar suposta proibição de manter dívida prescrita no Serasa Limpa Nome, mas o tribunal não conheceu desse ponto por falta de interesse. A sentença só havia vedado cadastros públicos de inadimplentes, sem proibir a plataforma, dispensando sobrestamento pelo Tema 1264.",
    "trecho": "DESNECESSIDADE DE DEFINIR A LICITUDE DA COBRANÇA EXTRAJUDICIAL DE DÍVIDA PRESCRITA OU OS EFEITOS DE SUA INCLUSÃO EM PLATAFORMA DE RENEGOCIAÇÃO."
+  },
+  "STJ-000873107": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O consumidor ganhou só uma parte. O STJ declarou que a dívida prescrita não pode ser cobrada nem na Justiça nem fora dela. Mas não mandou tirar o nome do Serasa Limpa Nome, que é plataforma de acordo, não é cadastro negativo e não muda a nota de crédito (score).",
+   "trecho": "não implica a obrigação de retirada do nome do devedor da plataforma Serasa Limpa Nome, pois a mera inclusão não configura cobrança"
+  },
+  "STJ-000866165": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor recorreu e perdeu. O STJ confirmou que, passado o prazo de prescrição, ele não pode mais exigir a dívida, nem fora da Justiça.",
+   "trecho": "O reconhecimento da prescrição da pretensão impede o credor de exigir o débito extrajudicialmente."
+  },
+  "STJ-000876406": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor recorreu e perdeu. O tribunal estadual não viu prova de cobrança, e o STJ não reexaminou as provas. A dívida prescrita pode continuar no Serasa Limpa Nome, porque só aparecer ali não é cobrança.",
+   "trecho": "a prescrição da dívida não impõe a obrigação de retirada do nome do devedor da plataforma \"Serasa Limpa Nome\", já que a mera inclusão não configura cobrança"
+  },
+  "STJ-000872747": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor recorreu e perdeu. O STJ repetiu que a dívida prescrita não pode ser cobrada na Justiça nem fora dela.",
+   "trecho": "o reconhecimento da prescrição da pretensão impede tanto a cobrança judicial quanto a cobrança extrajudicial do débito"
+  },
+  "STJ-000857591": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Decisão que mudou o rumo do assunto na Terceira Turma. O credor recorreu e perdeu: a dívida prescrita ainda existe, mas não pode mais ser exigida. Cobrar por telefone ou mensagem também é exigir, mesmo fora do processo.",
+   "trecho": "Ao cobrar extrajudicialmente o devedor, o credor está, efetivamente, exercendo sua pretensão, ainda que fora do processo."
+  },
+  "STJ-924204": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor recorreu e perdeu. O STJ entendeu que a prescrição não obriga a tirar o nome do Serasa Limpa Nome, porque só aparecer na plataforma não é cobrança.",
+   "trecho": "a prescrição da dívida não impõe a obrigação de retirada do nome do devedor da plataforma \"Serasa Limpa Nome\", já que a mera inclusão não configura cobrança"
+  },
+  "STJ-000875809": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor recorreu e perdeu. Não ficou provada cobrança. Para o STJ, estar no portal Serasa Limpa Nome não é cobrança, nem indireta, e não muda a nota de crédito (score).",
+   "trecho": "A inclusão do nome do devedor no portal Serasa Limpa Nome não pode caracterizar, nem mesmo de forma indireta, cobrança extrajudicial nem impactar o seu score"
+  },
+  "STJ-1468973": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Pedido de esclarecimento rejeitado. Quem recorreu queria rediscutir a cobrança de dívida prescrita e o registro em plataforma de acordo. O STJ não viu falha e não decidiu nada de novo.",
+   "trecho": "A insurgência visa rediscutir a conclusão adotada sobre a cobrança extrajudicial de dívida prescrita e os efeitos da inscrição em plataforma de renegociação"
+  },
+  "STJ-000874718": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A dívida prescrita não pode ser cobrada, mas também não desaparece. O STJ não aceitou declarar que ela não existe nem que está paga.",
+   "trecho": "A inexigibilidade do débito, pela prescrição da pretensão, não extingue a dívida, sendo inviável o reconhecimento de inexistência do débito ou de quitação do saldo devedor."
+  },
+  "STJ-810418": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor recorreu e perdeu. O tribunal estadual concluiu que não houve negativação indevida, e o STJ não reexaminou as provas.",
+   "trecho": "Concluindo o Tribunal de origem pela inexistência de negativação indevida do nome do devedor"
+  },
+  "STJ-924279": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Decisão diferente das outras da mesma Turma: foi mantida a possibilidade de cobrar dívida prescrita fora da Justiça, sem meios abusivos. O consumidor não apresentou decisão em sentido contrário. O caso voltou para examinar o Serasa Limpa Nome.",
+   "trecho": "permite a cobrança extrajudicial de dívida prescrita, desde que não se utilize de meios vexatórios ou constrangedores"
+  },
+  "STJ-000890591": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dívida prescrita não pode ser cobrada, mas o dano moral foi negado. O nome estava só em plataforma de renegociação, e o STJ não reexaminou as provas sobre a falta de prejuízo.",
+   "trecho": "apenas em uma plataforma destinada à renegociação da dívida, não se evidenciando a ofensa a seus direitos da personalidade"
+  },
+  "STJ-1452480": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O processo continuou suspenso por causa do Tema 1264, mesmo com a discussão restrita aos honorários do advogado. O STJ disse que esse valor também depende do que for decidido no tema.",
+   "trecho": "a fixação dos honorários, como acessório, deve aguardar o parâmetro vinculante"
+  },
+  "STJ-1478332": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O processo continuou suspenso por causa do Tema 1264. Quem acha que o seu caso é diferente e não deveria parar precisa pedir isso ao próprio tribunal estadual, por recurso próprio, e não direto ao STJ.",
+   "trecho": "O pedido de afastamento do sobrestamento por distinguishing deve ser dirigido ao próprio Tribunal estadual"
+  },
+  "STJ-000867092": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ manteve a decisão e separou as coisas: cobrar dívida prescrita é ilegal, na Justiça e fora dela. Já o portal Serasa Limpa Nome é plataforma de renegociação, e não cobrança nem cadastro negativo.",
+   "trecho": "Uma vez prescrita a dívida, mostra-se ilícita sua cobrança não apenas em juízo, mas também nas vias extrajudiciais"
+  },
+  "TJSC-321691191263971116314281109252": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor perdeu. Em agosto de 2023, o tribunal aceitou a cobrança fora da Justiça de dívida prescrita e o registro no Serasa Limpa Nome.",
+   "trecho": "POSSIBILIDADE DE COBRANÇA EXTRAJUDICIAL DE DÉBITO PRESCRITO."
+  },
+  "TJSC-321701949347976725842679877344": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor perdeu. Para o tribunal, o Serasa Limpa Nome não restringe o crédito e a dívida prescrita pode aparecer ali.",
+   "trecho": "FERRAMENTA \"SERASA LIMPA NOME\" SEM CARÁTER DE RESTRIÇÃO CREDITÍCIA."
+  },
+  "TJSC-321715775631988037612871043878": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor citou as decisões de 2023 do STJ que proíbem a cobrança, mas perdeu. O tribunal disse que elas não são obrigatórias para os outros casos.",
+   "trecho": "DECISÕES QUE NÃO POSSUEM CARÁTER VINCULANTE."
+  },
+  "TJSC-321670612981060987316569502822": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor perdeu. Em dezembro de 2022, o tribunal entendia que a prescrição não impedia a cobrança fora da Justiça.",
+   "trecho": "PRESCRIÇÃO QUE NÃO AFASTA A POSSIBILIDADE DA COBRANÇA NA VIA EXTRAJUDICIAL."
+  },
+  "TJSC-321694012232909947142920671655": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Caso da plataforma Acordo Certo. O consumidor perdeu, porque o tribunal entendeu que ela não é restrição em órgão de proteção ao crédito.",
+   "trecho": "PLATAFORMA ACORDO CERTO QUE NÃO SE TRADUZ EM RESTRIÇÃO EM ÓRGÃO DE PROTEÇÃO AO CRÉDITO."
+  },
+  "TJSC-321756728604794027276617834798": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor perdeu. Em agosto de 2022, o tribunal entendia que a prescrição só impedia a cobrança na Justiça e que o credor ainda podia buscar o pagamento fora dela.",
+   "trecho": "PRESCRIÇÃO QUE INVIABILIZA A COBRANÇA JUDICIAL DA DÍVIDA, TODAVIA NÃO OBSTA A POSSIBILIDADE DE SATISFAÇÃO DA MONTA VIA EXTRAJUDICIAL"
+  },
+  "TJSC-321691007773144745425093460622": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor perdeu. A carta enviada pelo Serasa só avisava que a dívida tinha sido passada para outra empresa.",
+   "trecho": "COMUNICAÇÃO ENVIADA PELO SERASA NOTICIANDO A MERA CESSÃO DO CRÉDITO EM FAVOR DA REQUERIDA."
+  },
+  "TJSC-321699130625032333716787161584": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor perdeu. O tribunal entendeu que a plataforma de acordo não tem as características de um cadastro de inadimplentes.",
+   "trecho": "QUE A PLATAFORMA NÃO POSSUI CARACTERÍSTICAS DE CADASTRO DE INADIMPLENTES"
+  },
+  "TJSC-321699130625032333716787249696": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor perdeu. Não ficou provado que a cobrança era humilhante ou insistente.",
+   "trecho": "INEXISTÊNCIA DE COMPROVAÇÃO DE COBRANÇA VEXATÓRIA OU INSISTENTE."
+  },
+  "TJSC-321756720201621369855738946908": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor perdeu. Não houve restrição de crédito, pressão para pagar nem queda na nota de crédito (score).",
+   "trecho": "AUSÊNCIA DE RESTRIÇÃO AO CRÉDITO, COERÇÃO PARA PAGAMENTO OU DIMINUIÇÃO DA PONTUAÇÃO (SCORE)."
+  },
+  "TJSC-321694015665992609820444389096": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O tribunal reconheceu que a dívida estava prescrita, mas manteve o registro na plataforma e negou o dano moral.",
+   "trecho": "POSTULADO O RECONHECIMENTO DA PRESCRIÇÃO. TÓPICO INCONTROVERSO. RECURSO PROVIDO, NO PONTO."
+  },
+  "TJSC-321777567531856055052826737576": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A sentença foi anulada porque saiu durante a suspensão dos processos pelo Tema 1264 do STJ. O processo voltou ao primeiro grau para esperar a decisão.",
+   "trecho": "DETERMINANDO A SUSPENSÃO, SEM EXCEÇÃO, DE TODOS OS PROCESSOS QUE VERSEM SOBRE A MATÉRIA"
+  },
+  "TJSC-321713292469342451191739513322": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor conseguiu tirar a dívida prescrita do Serasa Limpa Nome, porque ela não pode ser cobrada na Justiça nem fora dela. O dano moral foi negado.",
+   "trecho": "DEVER DE EXCLUIR A INSCRIÇÃO RECONHECIDA."
+  },
+  "TJSC-321713292469342451191739620795": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O consumidor conseguiu tirar a dívida prescrita do Serasa Limpa Nome, com base nas decisões do STJ que proíbem a cobrança. O dano moral foi negado.",
+   "trecho": "DEVER DE EXCLUIR A INSCRIÇÃO RECONHECIDA."
+  },
+  "TJSC-321796308748563152826460453745": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O consumidor tinha duas ações sobre o mesmo débito: uma dizia que ele prescreveu, outra que ele não existe. O tribunal mandou julgar as duas juntas. A que nega a dívida não fica suspensa pelo Tema 1264.",
+   "trecho": "naquela ação, sustenta-se o decurso do prazo prescricional sobre dívida cuja existência não se contesta; nesta, nega-se a própria origem do débito"
+  },
+  "TJSC-321793453917015437817276371762": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A sentença foi anulada porque o processo deveria estar suspenso pelo Tema 1264. A suspensão vale mesmo quando a ação também pede para retirar o registro e receber dano moral.",
+   "trecho": "ainda que cumulada com pedidos de exclusão de registro restritivo e indenização por danos morais"
+  },
+  "TJSC-321769425907160476042412436590": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Negativação de verdade. O banco pôs o nome da cliente em cadastro de inadimplentes anos depois do prazo e sem provar o contrato. Ficou mantida a indenização de R$ 10.000,00, sem precisar provar o prejuízo.",
+   "trecho": "É ILÍCITA A INSCRIÇÃO DO NOME DO CONSUMIDOR EM CADASTRO RESTRITIVO DE CRÉDITO POR DÍVIDA PRESCRITA OU NÃO COMPROVADA PELO FORNECEDOR."
+  },
+  "TJSC-321754395439848426132624706867": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Dívida de aluguel com protesto e negativação feitos dentro dos cinco anos permitidos. Sem prova de que o registro passou desse prazo, a indenização foi retirada. A cobrança na Justiça, porém, já estava prescrita.",
+   "trecho": "inexistindo prova de manutenção por período superior ao permitido. Ausência de ato ilícito e de dano moral indenizável."
+  },
+  "TJSC-321785444059926427067390323085": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco voltou a descontar da conta um empréstimo mais de cinco anos depois da falta de pagamento. O tribunal mandou devolver em dobro e pagar R$ 3.000,00 de dano moral, porque os descontos tomaram parte importante da renda.",
+   "trecho": "É ilícita a retomada de descontos em conta bancária para satisfação de crédito já fulminado pela prescrição."
+  },
+  "TJSC-321787663685894477642071408290": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Descontos feitos em 2025 na conta da cliente por empréstimos vencidos em 2016 e 2017. O tribunal manteve a devolução em dobro e R$ 3.000,00 de dano moral, porque eles atingiram boa parte da aposentadoria ou benefício dela.",
+   "trecho": "A subsistência da dívida como obrigação natural não autoriza a utilização de mecanismos coercitivos de cobrança"
+  },
+  "TJSC-321791493286098146501699302530": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dívida prescrita já tinha sido retirada da plataforma pela sentença. O consumidor recorreu para receber dano moral e não conseguiu: faltou prova de divulgação, queda no score, crédito negado ou cobrança abusiva.",
+   "trecho": "A mera inclusão de dívida prescrita na plataforma de negociação não acarreta dano moral presumido, nos termos da Súmula 67 do TJSC"
+  },
+  "TJSC-321717799419307479634341407802": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dívida prescrita não pode ser cobrada nem fora da Justiça, mas só aparecer no Serasa Limpa Nome não é cobrança. O registro ficou e o dano moral foi negado, por falta de prova de cobrança.",
+   "trecho": "MERO LANÇAMENTO DE DÉBITOS NA PLATAFORMA DE NEGOCIAÇÃO QUE NÃO CONFIGURA, POR SI SÓ, O EXERCÍCIO DA PRETENSÃO DE COBRANÇA PELO CREDOR."
+  },
+  "TJSC-321719317763491798225255869915": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora pediu dano moral pela dívida prescrita no Serasa Limpa Nome e não conseguiu. O tribunal aplicou a sua Súmula 67: a dívida ainda existe, e o registro que não expõe o nome em público não gera indenização.",
+   "trecho": "O débito correspondente à dívida prescrita, embora judicialmente inexigível, continua a existir como obrigação natural."
+  },
+  "TJSC-321797632656120554354485644622": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dívida foi declarada inexistente e saiu da plataforma, mas o dano moral foi negado. A consumidora não provou negativação, crédito recusado nem queda no score.",
+   "trecho": "não há dano moral presumido, independentemente de a dívida ser prescrita ou inexistente"
+  },
+  "TJSC-321796408998387162128872816903": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Dívida que não existe tem de sair do Serasa Limpa Nome. O tribunal disse que isso é diferente da dívida que existe e só prescreveu. O dano moral foi negado, porque não houve prova de prejuízo concreto.",
+   "trecho": "a plataforma não pode manter registros destinados à negociação de débitos declarados inexistentes, situação distinta da permanência de dívida cuja pretensão de cobrança esteja prescrita"
   }
  },
  "resumo": {
-  "frase": "A questão ainda não está fechada: o STJ afetou o Tema 1264 para definir se a dívida prescrita pode ser exigida extrajudicialmente e exibida em plataformas de negociação. Nos casos lidos, a cobrança extrajudicial direta passou a ser proibida após virada no STJ, mas há decisões nos dois sentidos sobre manter a dívida no Serasa Limpa Nome, prevalecendo o afastamento de dano moral sem abuso ou impacto comprovado no crédito.",
+  "frase": "Ainda não há resposta final: o Tema 1264 do STJ está pendente. Decisões da Terceira Turma do STJ proíbem cobrar dívida prescrita, mesmo fora da Justiça, mas aceitam que ela fique no Serasa Limpa Nome. No TJSC há decisões nos dois sentidos. Nos casos lidos, só aparecer ali não deu dano moral.",
   "conclusivo": false,
   "pontos": [
    {
-    "titulo": "Questão pendente no Tema 1264 do STJ",
-    "texto": "Em maio de 2024, a Segunda Seção do STJ afetou o Tema 1264 ao rito dos recursos repetitivos para definir se a dívida prescrita pode ser exigida extrajudicialmente, inclusive mediante registro em plataformas de acordo ou renegociação [STJ-000875089] [STJ-000875090] [STJ-000875091]. Por causa dessa controvérsia ainda aberta, o TJSC manteve a suspensão do processo e negou tutela de urgência para impedir cobrança extrajudicial [TJSC-321790708229107893609395577206]. O sobrestamento, porém, não se aplica quando o consumidor nega a própria existência do contrato em vez de discutir prescrição [TJSC-321779977630975371594194866045] [TJSC-321797446739108887439548666158]."
+    "titulo": "O STJ ainda vai decidir: Tema 1264",
+    "texto": "Dívida prescrita é a que passou do prazo para ser cobrada na Justiça. Em 28/05/2024, a Segunda Seção do STJ separou três recursos para definir se ela pode ser exigida fora da Justiça, inclusive em plataformas de acordo [STJ-000875089] [STJ-000875090] [STJ-000875091]. Ainda não há decisão. Até lá, os processos sobre o assunto ficam suspensos [TJSC-321777567531856055052826737576] [STJ-1478332]. O TJSC anulou sentenças dadas durante a suspensão [TJSC-321777567531856055052826737576] [TJSC-321793453917015437817276371762]."
    },
    {
-    "titulo": "Virada contra a cobrança extrajudicial direta",
-    "texto": "Em julgamentos anteriores a outubro de 2023, tanto o STJ quanto o TJSC admitiam a cobrança extrajudicial de dívida prescrita desde que não fosse abusiva, entendendo que a prescrição atingia apenas a via judicial [STJ-000854241] [TJSC-321756761974392997819873325859] [TJSC-321695913448856563729420973206]. Depois disso, a Terceira Turma do STJ passou a proibir qualquer cobrança extrajudicial de dívida prescrita, inclusive por telefone, e-mail, SMS, WhatsApp ou apontamento que afete o score [STJ-000864669] [STJ-000869661] [STJ-937448]. Câmaras do TJSC passaram a seguir esse entendimento para declarar a inexigibilidade também fora da Justiça [TJSC-321734168851538255830798366005] [TJSC-321712754579087522755342451044]."
+    "titulo": "Quando o processo não fica parado",
+    "texto": "A suspensão vale para quem discute a prescrição. Se a discussão é se a dívida existe, e não se ela prescreveu, o processo pode seguir [TJSC-321796308748563152826460453745] [TJSC-321797446739108887439548666158]. Também foi julgado um recurso que só tratava de dano moral, porque a proibição de cobrar já estava decidida e o credor não recorreu [TJSC-321791493286098146501699302530]. Quem acha que o seu caso é diferente deve pedir isso ao próprio tribunal estadual [STJ-1478332]."
    },
    {
-    "titulo": "Divisão sobre manter a dívida no Serasa Limpa Nome",
-    "texto": "Sobre exibir a dívida prescrita em plataformas de acordo como o Serasa Limpa Nome, há decisões nos dois sentidos nos casos lidos. A Terceira Turma do STJ e diversas câmaras do TJSC permitiram a manutenção do registro, vendo a ferramenta como ambiente sigiloso de negociação voluntária sem caráter de cadastro negativo [STJ-000874416] [STJ-000905653] [TJSC-321787938238632430248947552881] [TJSC-321790768262821479886014013623]. Em sentido oposto, outras decisões do TJSC consideraram ilegal manter a dívida prescrita na plataforma e determinaram a exclusão do registro [TJSC-321715904836168598175688251721] [TJSC-321714153617799601712049799941] [TJSC-321712754579087522755342451044]."
+    "titulo": "Cobrar por telefone, mensagem ou carta",
+    "texto": "Em setembro de 2023, a Terceira Turma do STJ ainda aceitava a cobrança fora da Justiça [STJ-000854241]. Em 17/10/2023, ela mudou: prescrita a dívida, o credor não pode mais exigi-la [STJ-000857591]. Isso inclui telefonema, e-mail, SMS e WhatsApp [STJ-937448]. Há decisões do TJSC que seguem essa linha [TJSC-321734168851538255830798366005] [TJSC-321718302867778642737125243196]. Em sentido diferente, a Terceira Turma manteve em 2025 uma decisão que admitia a cobrança sem abuso [STJ-924279]."
    },
    {
-    "titulo": "Mero registro na plataforma não gera dano moral presumido",
-    "texto": "Mesmo quando mandam retirar a dívida prescrita do Serasa Limpa Nome, as decisões lidas do TJSC afastam a indenização por dano moral por falta de publicidade a terceiros, recusa de crédito ou prova de impacto no score [TJSC-321715904836168598175688251721] [TJSC-321734168851538255830798366005] [TJSC-321796938930719649767818307510]. Esse afastamento do dano moral presumido na plataforma também foi aplicado quando o débito cedido foi considerado inexistente [TJSC-321797446739108887439548666158], e o STJ manteve decisão estadual que negou dano moral pela cobrança de dívida prescrita por força da Súmula 7 [STJ-805051]."
+    "titulo": "Aparecer no Serasa Limpa Nome",
+    "texto": "É um site de acordo, visto só pelo credor e pelo consumidor, com senha. Para a Terceira Turma do STJ, a dívida prescrita pode ficar ali: isso não é cobrança nem negativação e não muda a nota de crédito, o score [STJ-000873107] [STJ-000905653]. Há decisões do TJSC iguais [TJSC-321790768262821479886014013623]. Outras mandaram retirar [TJSC-321715904836168598175688251721] [TJSC-321713292469342451191739513322]. Dívida que não existe tem de sair [TJSC-321796408998387162128872816903]. A prescrita não some: ainda pode ser paga por vontade própria [STJ-000873107]."
    },
    {
-    "titulo": "Quando a cobrança de dívida prescrita gera condenação",
-    "texto": "A condenação por dano moral e devolução em dobro aparece nos casos lidos quando há abuso concreto ou satisfação forçada da dívida prescrita. Em caso julgado no fim de 2026, o TJSC manteve a devolução em dobro (Tema 929) e o dano moral contra banco que reteve integralmente o saldo da conta corrente do consumidor mediante débito unilateral para quitar obrigação já prescrita [TJSC-321796958349541378737484662751]. No STJ, também ficou vedada a inscrição em cadastro que impacte o score de crédito do devedor [STJ-937448]."
+    "titulo": "Negativação de verdade é outra coisa",
+    "texto": "Negativar é pôr o nome em cadastro de inadimplentes. O registro pode ficar por até cinco anos (Súmula 323 do STJ) [TJSC-321754395439848426132624706867]. Um banco que negativou a cliente depois desse prazo, sem provar o contrato, foi condenado a pagar R$ 10.000,00 [TJSC-321769425907160476042412436590]. Já o protesto e a negativação feitos dentro dos cinco anos foram considerados regulares [TJSC-321754395439848426132624706867]. O STJ também proíbe usar esse cadastro para cobrar dívida prescrita [STJ-937448]."
+   },
+   {
+    "titulo": "Dano moral por estar na plataforma",
+    "texto": "Nos casos lidos, só aparecer na plataforma não deu indenização, mesmo quando o registro foi retirado [TJSC-321715904836168598175688251721] [TJSC-321797632656120554354485644622]. É o que diz a Súmula 67 do TJSC, para sites que não expõem o nome em público [TJSC-321719317763491798225255869915]. É preciso provar algo concreto, como crédito negado, queda no score, divulgação a outras pessoas ou cobrança abusiva [TJSC-321791493286098146501699302530]. Uma decisão de 2024 admitiu o dano sem prova de prejuízo quando há cobrança fora da Justiça, mas ali não ficou provada cobrança [TJSC-321717799419307479634341407802]."
+   },
+   {
+    "titulo": "Quando o credor é condenado",
+    "texto": "O banco não pode tirar da conta do cliente o valor de uma dívida prescrita. O TJSC mandou devolver em dobro e pagar dano moral quando o banco ficou com todo o saldo [TJSC-321796958349541378737484662751] ou descontou parte importante da renda [TJSC-321785444059926427067390323085] [TJSC-321787663685894477642071408290]. Para a devolução em dobro, não é preciso provar má intenção: basta que a cobrança contrarie a boa-fé (Tema 929 do STJ) [TJSC-321796958349541378737484662751]."
    }
   ],
   "favor": [
+   "STJ-000857591",
    "STJ-937448",
-   "STJ-000869661",
-   "STJ-000864669",
-   "TJSC-321796958349541378737484662751",
-   "TJSC-321715904836168598175688251721",
-   "TJSC-321712754579087522755342451044"
+   "STJ-000872747",
+   "TJSC-321713292469342451191739513322",
+   "TJSC-321769425907160476042412436590",
+   "TJSC-321796958349541378737484662751"
   ],
   "contra": [
-   "STJ-000874416",
-   "STJ-000854241",
+   "STJ-000876406",
+   "STJ-924279",
+   "STJ-000890591",
    "TJSC-321790768262821479886014013623",
-   "TJSC-321787938238632430248947552881",
-   "TJSC-321715020658203710022966668499",
-   "TJSC-321796938930719649767818307510"
+   "TJSC-321719317763491798225255869915",
+   "TJSC-321791493286098146501699302530"
   ],
   "tribunais": {
-   "STJ": "Após admitir cobrança extrajudicial em 2023 [STJ-000854241], a Terceira Turma passou a proibir qualquer cobrança extrajudicial de dívida prescrita, como telefonemas, e-mails, SMS, WhatsApp ou impacto no score [STJ-000869661] [STJ-937448]. Ainda assim, permitiu manter o débito no Serasa Limpa Nome como plataforma voluntária de acesso restrito [STJ-000874416] [STJ-000905653] e afetou o Tema 1264 para uniformizar a questão [STJ-000875089].",
-   "TJSC": "Há divisão entre câmaras sobre o Serasa Limpa Nome: algumas mantêm a oferta como obrigação natural em ambiente restrito [TJSC-321787938238632430248947552881] [TJSC-321790768262821479886014013623], enquanto outras determinam a exclusão da dívida prescrita [TJSC-321715904836168598175688251721] [TJSC-321712754579087522755342451044]. Em geral, afasta dano moral pelo mero registro na plataforma, mas condena quando há abuso como débito unilateral em conta [TJSC-321796958349541378737484662751].",
+   "STJ": "O Tema 1264 está pendente [STJ-000875089]. Enquanto isso, decisões da Terceira Turma dizem que a dívida prescrita não pode ser cobrada, nem fora da Justiça [STJ-000857591] [STJ-937448], mas pode ficar no Serasa Limpa Nome [STJ-000873107]. Uma decisão de 2025, da mesma Turma, manteve a permissão de cobrar sem abuso [STJ-924279].",
+   "TJSC": "Há decisões nos dois sentidos. Umas aceitam a dívida prescrita no Serasa Limpa Nome [TJSC-321790768262821479886014013623]; outras mandaram retirar [TJSC-321715904836168598175688251721] [TJSC-321713292469342451191739513322]. Só aparecer ali não deu dano moral [TJSC-321791493286098146501699302530]. Tirar o dinheiro da conta do cliente deu [TJSC-321796958349541378737484662751].",
    "relacao": "parte",
-   "comparacao": "Nos casos lidos, ambos enfrentam a pendência do Tema 1264 e rejeitam dano moral automático pelo mero registro no Serasa Limpa Nome. Diferem porque a Terceira Turma do STJ separa a proibição de cobrança extrajudicial da permissão da plataforma, enquanto no TJSC há câmaras que mandam excluir o registro da plataforma e outras que o mantêm."
+   "comparacao": "Os dois têm decisões que proíbem cobrar dívida prescrita fora da Justiça. A diferença está na plataforma: decisões da Terceira Turma do STJ aceitam que a dívida fique no Serasa Limpa Nome, e há decisões do TJSC que mandaram retirar, citando o próprio STJ. O Tema 1264 vai tratar das duas questões."
   }
  },
  "retrato": {
-  "ate": "2026-12-10",
+  "ate": "2026-12-17",
   "tribunais": {
    "TJSC": {
-    "total": 444,
+    "total": 774,
     "placar": {
+     "aceitou": 58,
      "nao_conheceu": 4,
-     "negou": 319,
-     "em_parte": 85,
-     "aceitou": 26,
-     "nao_identificado": 3,
-     "outro": 7
+     "negou": 566,
+     "em_parte": 131,
+     "nao_identificado": 4,
+     "outro": 11
     }
    },
    "STJ": {
-    "total": 8,
+    "total": 11,
     "placar": {
+     "em_parte": 1,
      "aceitou": 1,
-     "negou": 3,
+     "negou": 4,
      "outro": 3,
-     "em_parte": 1
+     "nao_conheceu": 2
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 12,
+    "total": 15,
     "placar": {
-     "negou": 12
+     "negou": 15
     }
    },
    "TJSC": {
-    "total": 67,
+    "total": 101,
     "placar": {
-     "negou": 59,
-     "aceitou": 1,
-     "em_parte": 5,
+     "em_parte": 9,
+     "negou": 80,
+     "aceitou": 10,
      "outro": 1,
      "nao_conheceu": 1
     }
    }
   },
   "precedentes": {
+   "Súmula 323": "vigente",
+   "Tema 929": "com tese (2026-09-15)",
    "Tema 1264": "sem tese"
   }
  }
