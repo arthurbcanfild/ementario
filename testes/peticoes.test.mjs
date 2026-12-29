@@ -8,19 +8,19 @@ const modelos = nomes.map((f) => ler(PASTA + f)), so = process.env.TEMA; // TEMA
 const LADOS = ["autor", "reu"], textoDe = (x) => (typeof x === "string" ? x : x.texto);
 
 for (const m of modelos.filter((x) => !so || x.slug === so)) test(`petição ${m.slug}: argumentos, decisões e campos conferem`, () => {
-  const notas = ler(`temas/notas/${m.slug}.json`).notas, erros = [], erro = (x) => erros.push(x);
+  const notas = ler(`temas/notas/${m.tema ?? m.slug}.json`).notas, erros = [], erro = (x) => erros.push(x);
   if (!nomes.includes(m.slug + ".json")) erro("o arquivo tem outro nome");
   for (const k of ["titulo", "area", "frase", "juizo"]) if (!m[k]) erro(`falta ${k}`);
-  if (!["jec", "vara"].includes(m.juizo)) erro("juizo precisa ser jec ou vara");
+  if (!["jec", "vara", "familia"].includes(m.juizo)) erro("juizo precisa ser jec, vara ou familia");
   if (!/^https:\/\//.test(m.modelo?.link ?? "")) erro("falta o link do modelo de base");
   for (const lado of LADOS) {
     const L = m[lado], onde = `${lado}: `, ids = new Set(L.argumentos.map((a) => a.id)), campos = new Set(L.campos.map((c) => c.id));
     if (L.argumentos.length < 3) erro(onde + "menos de 3 argumentos");
     if (ids.size !== L.argumentos.length || campos.size !== L.campos.length) erro(onde + "id repetido");
     if (!L.argumentos.some((a) => a.marcado)) erro(onde + "nenhum argumento já vem marcado");
-    for (const c of L.campos) { if (!["texto", "longo", "data", "valor"].includes(c.tipo)) erro(`${onde}campo ${c.id} com tipo ${c.tipo}`); if (["texto", "longo"].includes(c.tipo) && !c.ex) erro(`${onde}campo ${c.id} sem exemplo`); if (/^(autor|reu)_|^(comarca|vara|processo|advogado|valor_causa)$/.test(c.id)) erro(`${onde}campo ${c.id} usa nome reservado`); }
+    for (const c of L.campos) { if (!["texto", "longo", "data", "valor", "gastos"].includes(c.tipo)) erro(`${onde}campo ${c.id} com tipo ${c.tipo}`); if (["texto", "longo"].includes(c.tipo) && !c.ex) erro(`${onde}campo ${c.id} sem exemplo`); if (c.tipo === "gastos" && !(c.itens?.length > 1)) erro(`${onde}campo ${c.id} sem itens`); if (/^(autor|reu)\d?_|^(comarca|vara|processo|advogado|valor_causa)$/.test(c.id)) erro(`${onde}campo ${c.id} usa nome reservado`); }
     const textos = [...L.fatos.map(textoDe), ...L.pedidos.map(textoDe), ...L.argumentos.flatMap((a) => [...a.texto, ...(a.caso ?? []), ...(a.rebate ?? [])])], u = usados(textos);
-    for (const x of u) if (!campos.has(x)) erro(`${onde}{${x}} não está em campos`);
+    for (const x of u) if (!campos.has(x) && !(m.representado && x === "autor_rep_quem")) erro(`${onde}{${x}} não está em campos`);
     for (const x of campos) if (!u.has(x)) erro(`${onde}o campo ${x} não é usado em nenhum texto`);
     for (const x of [...L.fatos, ...L.pedidos]) if (x.se && !ids.has(x.se)) erro(`${onde}"se": ${x.se} não é um argumento`);
     for (const x of L.pedidos) if (/[.;]$/.test(textoDe(x))) erro(`${onde}pedido termina com pontuação: ${textoDe(x).slice(0, 50)}`);
@@ -129,4 +129,28 @@ test("petições: na defesa, a preliminar vem antes do mérito e a numeração s
   const t = monta(["valor", "citacao"]); assert.deepEqual(t.slice(1, 5), ["II. Da preliminar", "1. Da irregularidade da citação", "III. Do mérito", "2. Do excesso na cobrança"]); assert.ok(t.includes("IV. Dos pedidos"));
   assert.deepEqual(monta(["citacao"]).slice(1), ["II. Da preliminar", "1. Da irregularidade da citação", "III. Dos pedidos"]); assert.equal(monta(["valor"])[1], "II. Do mérito");
   for (const f of fs.readdirSync("site/peticoes")) { const x = JSON.parse(fs.readFileSync(`site/peticoes/${f}`, "utf8")); for (const a of x.autor?.argumentos ?? []) assert.ok(!a.preliminar, f); }
+});
+
+// ---------- família
+const PENSAO = JSON.parse(fs.readFileSync("site/peticoes/pensao-para-filho-menor.json", "utf8"));
+const familia = ({ lado = "autor", valores = {}, op = {}, tira = [] } = {}) => montarPeca({ modelo: PENSAO, lado, valores, marcados: new Set(PENSAO[lado].argumentos.map((a) => a.id).filter((x) => !tira.includes(x))), op: { filhos: 1, juizo: "familia", empresa: {}, advogado: true, citacao: "trecho", lista: true, ...op }, hoje: new Date(2026, 11, 29) });
+const corrido = (b) => (b.blocos ?? b).map((x) => x.pedacos.map((p) => p.t).join("")).join("\n");
+test("petição de família: segredo de justiça, vara, Ministério Público e quem representa a criança", () => {
+  const t = corrido(familia({ valores: { autor_nasc: "2018-05-10", autor_rep_quem: "sua mãe" } }));
+  assert.match(t, /^Ao Juízo da Vara da Família da Comarca/); assert.match(t, /Segredo de justiça: art\. 189, II/); assert.match(t, /, representada por sua mãe, \[/); assert.match(t, / vem propor a presente/); assert.match(t, /a intimação do Ministério Público, nos termos do art\. 178, II/); assert.match(t, /sob os cuidados de sua mãe/);
+  assert.match(corrido(familia({ valores: { autor_nasc: "2010-12-29" } })), /, assistida por /); assert.match(corrido(familia({ valores: { autor_nasc: "2010-12-30" } })), /, representada por /); // faz 16 anos no dia
+  const irmas = corrido(familia({ valores: { autor_nasc: "2018-05-10", autor2_nasc: "2010-02-01" }, op: { filhos: 2, defensoria: true } }));
+  assert.match(irmas, /; e \[nome da 2ª/); assert.match(irmas, /representadas ou assistidas, conforme a idade, por/); assert.match(irmas, /com assistência da Defensoria Pública, vêm propor/);
+});
+test("petição de família: gastos somados e causa de doze prestações", () => {
+  const t = corrido(familia({ valores: { gastos__0: "600", gastos__1: "350,00", valor_mensal: "960" } }));
+  assert.match(t, /R\$ 950,00, somando alimentação \(R\$ 600,00\) e moradia \(R\$ 350,00\)/); assert.match(t, /Dá-se à causa o valor de R\$ 11\.520,00/);
+});
+test("petição de família: a defesa também corre em segredo e não pede a intimação que é da inicial", () => {
+  const t = corrido(familia({ lado: "reu" })); assert.match(t, /CONTESTAÇÃO/i); assert.match(t, /Segredo de justiça/); assert.doesNotMatch(t, /intimação do Ministério Público|Dá-se à causa/);
+});
+test("petições: a lista separa por assunto, com um atalho para cada um, e nenhum caso some", async () => {
+  const { porAssunto, htmlModelos } = await import("../site/modelos.js"), l = JSON.parse(fs.readFileSync("site/peticoes/indice.json", "utf8")), g = porAssunto([...l, { slug: "x", titulo: "X", frase: "y", area: "Área nova" }]);
+  assert.equal(g.flatMap(([, c]) => c).length, l.length + 1); assert.equal(g[0][0], "Família"); assert.equal(g.at(-1)[0], "Área nova");
+  const h = htmlModelos(l); for (const [, a] of h.matchAll(/href="#([^"]+)"/g)) assert.equal(h.split(`id="${a}"`).length, 2, a);
 });

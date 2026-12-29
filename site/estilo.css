@@ -1491,18 +1491,29 @@ details.placar > summary.resumo-pesquisa, .resumo-pesquisa { display: flex; gap:
 .guias-pasta small { display: block; margin-top: .1rem; font-size: .9375rem; font-weight: 400; line-height: 1.3; color: var(--suave); }
 #modelos .guias-pasta { margin-top: 1.6rem; }
 .pasta-casos { background: var(--capa); padding: .6rem; border-radius: 0 .55rem .55rem .55rem; }
-.casos { list-style: none; margin: 0; padding: 0 1.1rem; background: var(--campo); } .casos[hidden] { display: none; }
+.casos { list-style: none; margin: 0; padding: 0 1.1rem; background: var(--campo); border-radius: .2rem; }
+/* a divisória é o próprio cartão da pasta aparecendo entre uma folha e outra */
+.pasta-casos .divisoria { margin: 0; padding: 1.15rem .5rem .55rem; font-size: 1.1875rem; line-height: 1.25; } .pasta-casos .divisoria:first-child { padding-top: .5rem; }
+.divisorias { display: flex; flex-wrap: wrap; gap: 0 1.3rem; padding: .1rem .5rem 0; } .divisorias a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; font-weight: 550; text-decoration: none; } .divisorias span { text-decoration: underline; text-underline-offset: .2em; } .divisorias small { font-size: .9375rem; color: var(--suave); font-variant-numeric: tabular-nums; }
 .casos li + li { border-top: 1px solid var(--linha); }
-.casos a { display: flex; gap: 1rem; padding: 1.05rem 0 1.1rem; color: var(--tinta); text-decoration: none; line-height: 1.45; }
-.casos b { display: block; font: 500 1.4375rem/1.2 var(--editorial); letter-spacing: -.02em; } .casos a:hover b { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; }
-.casos span > span { display: block; margin: .3rem 0 .35rem; color: var(--suave); } .casos small { font-size: .9375rem; font-weight: 550; color: var(--caneta); }
-@media (min-width: 60rem) { .casos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; padding: 0 1.6rem; } .casos li:nth-child(2) { border-top: 0; } }
+.casos a { display: flex; gap: 1rem; padding: .85rem 0 .9rem; color: var(--tinta); text-decoration: none; line-height: 1.45; }
+.casos b { display: block; font: 500 1.3125rem/1.2 var(--editorial); letter-spacing: -.02em; } .casos a:hover b { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; }
+.casos span > span { display: block; margin-top: .25rem; color: var(--suave); font-size: 1rem; line-height: 1.4; }
+@media (min-width: 60rem) { .casos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; padding: 0 1.6rem; } .casos li:nth-child(2) { border-top: 0; } .so-estreito { display: none; } }
 .como-peticao { max-width: 46rem; margin-top: 3rem; } .como-peticao li { margin-bottom: .6rem; line-height: 1.5; }
 .pagina-peticoes .topo-conta { border-bottom: 0; padding-bottom: 0; } .pagina-peticoes .topo { border-bottom: 0; } #lados { margin-top: 1.3rem; }
 /* a borda da pasta: os passos, com o que falta em cada um */
 .passos.partes { background: var(--capa); border-bottom: 0; } .passos.partes .largura { justify-content: flex-start; gap: clamp(.9rem, 4.6vw, 2.2rem); } .passos a { display: flex; align-items: center; gap: .35rem; min-height: 3rem; }
 .falta { min-width: 1.45rem; padding: 0 .35rem; border-radius: .2rem; background: var(--marca); color: var(--sobre-marca); font-size: .875rem; font-weight: 700; line-height: 1.45rem; text-align: center; font-variant-numeric: tabular-nums; }
 .seguinte { display: none; }
+/* a frase da petição, na letra da folha, embaixo do campo que ela usa */
+.frase-viva { margin: -.35rem 0 .3rem; padding: .7rem .85rem; background: var(--capa); border-radius: 0 0 .3rem .3rem; font: 400 1rem/1.5 Georgia, "Times New Roman", serif; overflow-wrap: anywhere; }
+.frase-viva mark { background: none; color: var(--caneta-forte); font-weight: 700; } .frase-viva mark.vazio { padding: 0 .5rem; border-radius: .15rem; background: var(--marca); color: var(--sobre-marca); }
+/* gastos: uma conta de caderno, com a soma embaixo */
+.gastos { border: 0; margin: 0; padding: 0; min-width: 0; } .gastos legend { padding: 0; font-weight: 600; } .gastos > p { margin: .25rem 0 .4rem; font-size: .9375rem; line-height: 1.4; color: var(--suave); }
+#ficha .gastos label { display: grid; grid-template-columns: 1fr 8.5rem; align-items: center; gap: .8rem; padding: .3rem 0; border-bottom: 1px solid var(--linha); } #ficha .gastos label span { margin: 0; font-weight: 400; } #ficha .gastos input { text-align: right; font-variant-numeric: tabular-nums; }
+#ficha .gastos .soma { display: flex; justify-content: space-between; margin: 0; padding: .7rem .8rem .5rem 0; color: var(--tinta); font-size: 1.0625rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#ficha .mais-filho { margin-top: 1rem; } #camposPartes > .ordem + .nota { margin-top: -.5rem; }
 .oficina { display: grid; gap: 2.5rem; margin-top: 0; scroll-margin-top: 4.2rem; }
 .oficina > * { min-width: 0; }
 #ficha > section { scroll-margin-top: 4.2rem; } #ficha > section > h2:not(:first-child) { margin-top: 2.2rem; } #ficha h2 { margin: 0 0 .3rem; } #ficha .nota { margin-top: 0; }
@@ -1520,7 +1531,7 @@ details.placar > summary.resumo-pesquisa, .resumo-pesquisa { display: flex; gap:
 .leis-peticao, .decisoes { list-style: none; margin: 0; padding: 0; } .leis-peticao summary { min-height: 2.5rem; display: flex; align-items: center; cursor: pointer; } .leis-peticao blockquote { margin: .2rem 0 .4rem; padding-left: .8rem; border-left: 3px solid var(--linha); line-height: 1.5; }
 .decisoes li { padding: .65rem 0; border-bottom: 1px solid var(--linha); line-height: 1.45; } .decisoes li > a { display: inline-block; padding: .3rem 0; font-size: .9375rem; } .decisoes .confere { margin: 0; padding: 0; font-weight: 400; } .decisoes .confere + a { margin-left: 2.05rem; } .decisoes span > span, .decisoes div > span { display: block; } .decisoes small { color: var(--suave); }
 .mais-decisoes > summary { min-height: 2.75rem; display: flex; align-items: center; color: var(--caneta); cursor: pointer; }
-.parte { border: 0; margin: 1.4rem 0 0; padding: 0; display: grid; gap: .9rem; justify-items: start; } .parte legend { font-weight: 650; font-size: 1.125rem; margin-bottom: .6rem; padding: 0; } .parte label { width: 100%; } .parte label span { display: block; font-weight: 600; margin-bottom: .25rem; }
+.parte { border: 0; margin: 1.4rem 0 0; padding: 0; display: grid; gap: .9rem; justify-items: start; } .parte legend { font: 500 1.375rem/1.25 var(--editorial); letter-spacing: -.015em; margin-bottom: .6rem; padding: 0; } .parte + .parte { margin-top: 2.2rem; } .parte input[type="date"] { display: block; } .parte label .fora { display: block; margin-top: .3rem; color: var(--sobre-marca); background: var(--marca); padding: .35rem .6rem; border-radius: .2rem; } .parte label { width: 100%; } .parte label span { display: block; font-weight: 600; margin-bottom: .25rem; }
 #camposPartes > .ordem { margin-block: .6rem 1rem; }
 #ficha .provas { margin: .5rem 0 0; padding-left: 1.2rem; line-height: 1.6; } #apagar { margin-top: 1.4rem; }
 #peca { position: relative; background: var(--capa); padding: 1.1rem clamp(.7rem, 3vw, 1.4rem) 1.2rem; border-radius: 0 .55rem .55rem .55rem; margin-top: .7rem; }
@@ -1541,7 +1552,7 @@ details.placar > summary.resumo-pesquisa, .resumo-pesquisa { display: flex; gap:
   .pagina-peticoes .oficina { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 3rem; align-items: start; margin-top: 2.2rem; }
   .pagina-peticoes #peca { position: sticky; top: 4rem; max-height: calc(100vh - 5rem); margin-top: 0; overflow: auto; border-radius: .55rem; } .pagina-peticoes #peca::before { display: none; }
 }
-@media (max-width: 34rem) { .guias-pasta button { flex: 1 1 0; padding-right: 1.25rem; } .pasta-casos { padding: .45rem; } .casos { padding: 0 .85rem; } .casos a { gap: .8rem; } .casos b { font-size: 1.3125rem; } .casos .icone { width: 1.6rem; height: 1.6rem; } }
+@media (max-width: 34rem) { .guias-pasta button { flex: 1 1 0; padding-right: 1.25rem; } .pasta-casos { padding: .45rem; } .casos { padding: 0 .85rem; } .casos a { gap: .8rem; } .casos b { font-size: 1.25rem; } .casos .icone { width: 1.6rem; height: 1.6rem; } }
 @media (max-width: 22.5rem) { .passos.partes .largura { gap: .5rem; } .passos.partes a { gap: .25rem; } .passos .falta { min-width: 1.3rem; padding: 0 .25rem; } }
 @media print { .pagina-peticoes #ficha, .pagina-peticoes .acoes-peca, .pagina-peticoes .topo, .pagina-peticoes .pe, .pagina-peticoes .barra-total { display: none !important; } .pagina-peticoes #peca { position: static; max-height: none; overflow: visible; background: none; padding: 0; } .pagina-peticoes #peca::before { display: none; } .folha-peca { page: peca; box-shadow: none; padding: 0; margin: 0; font-size: 12pt; } .folha-peca h3, .folha-peca h4, .folha-peca .b-p:has(+ .b-cita), .folha-peca .b-p:has(+ .b-item) { break-after: avoid; } .pagina-peticoes .recado { display: none !important; } .feito { color: inherit; } }
 @page peca { margin: 2.5cm 2cm 2cm 3cm; }

@@ -25,6 +25,7 @@ const CASOS = {
   "furto-estacionamento": '<rect x="4" y="4" width="24" height="24" rx="4"/><path d="M12 24V9h5a4.500 4.500 0 0 1 0 9h-5"/>',
   "golpe-e-fraude-bancaria": '<rect x="8" y="3" width="16" height="26" rx="2.800"/><path d="M16 9.500v8m0 4.500v.1"/>',
   "nome-negativado": '<rect x="3" y="6" width="26" height="20" rx="2.500"/><circle cx="11" cy="13.500" r="2.800"/><path d="M6.500 21.500a4.500 4.500 0 0 1 9 0M20 13.500l5 5m0-5-5 5"/>',
+  "pensao-para-filho-menor": '<circle cx="11" cy="8" r="4"/><path d="M4 28v-6.500a7 7 0 0 1 12.500-4.300M4 28h9"/><circle cx="23" cy="17" r="3"/><path d="M17.500 28v-1a5.500 5.500 0 0 1 11 0v1h-11Z"/>',
   "telefonia-cobranca": '<path d="M16 25v.1M11 20.500a7.500 7.500 0 0 1 10 0m-14.500-5a14 14 0 0 1 19 0M2.500 11a20 20 0 0 1 27 0"/>',
   "vicio-do-produto": '<rect x="6" y="3" width="20" height="26" rx="2.500"/><circle cx="16" cy="18.500" r="6.500"/><path d="M10 7.500h4m8 0v.1M16.500 12l-2.500 6h4l-2.500 7"/>',
 };

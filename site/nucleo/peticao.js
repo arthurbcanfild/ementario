@@ -16,21 +16,37 @@ export const PRIORIDADES = {
   deficiencia: ["Pessoa com deficiência", "pessoa com deficiência (art. 9º, VII, da Lei 13.146/2015)"],
 };
 // Leis que toda petição daqui pode citar: entram na conferência do texto oficial junto com as de cada tema
-export const FONTES_COMUNS = ["CPC 98", "CPC 99 §3", "CPC 1048 I", "CPC 344", "CPC 85", "CPC 319 VII", "CPC 292", "JEC 20", "STJ S481"];
+export const FONTES_COMUNS = ["CPC 98", "CPC 99 §3", "CPC 1048 I", "CPC 344", "CPC 85", "CPC 319 VII", "CPC 292", "CPC 189 II", "CPC 178 II", "JEC 20", "STJ S481"];
 
 // ---------- campos que toda petição tem
 const pessoa = (l) => [{ id: `${l}_nome`, nome: "Nome completo" }, { id: `${l}_civil`, nome: "Estado civil", ex: "solteira" }, { id: `${l}_profissao`, nome: "Profissão" }, { id: `${l}_doc`, nome: "CPF", teclado: "numeric" }, { id: `${l}_endereco`, nome: "Endereço com CEP" }, { id: `${l}_contato`, nome: "Telefone e e-mail" }];
 const empresa = (l) => [{ id: `${l}_nome`, nome: "Nome da empresa", falta: `nome da empresa ${l === "autor" ? "autora" : "ré"}` }, { id: `${l}_doc`, nome: "CNPJ", teclado: "numeric" }, { id: `${l}_endereco`, nome: "Endereço com CEP" }, { id: `${l}_contato`, nome: "E-mail ou telefone" }];
 const donos = (l, campos) => campos.map((c) => ({ tipo: "texto", parte: l, falta: `${c.nome.toLowerCase().replace("cpf", "CPF").replace("cnpj", "CNPJ").replace("cep", "CEP")} da parte ${l === "autor" ? "autora" : "ré"}`, ...c }));
+// Criança ou adolescente não entra sozinho: vem quem pede (um ou mais irmãos) e, depois, quem representa
+export const MAX_FILHOS = 6, idDoFilho = (i) => (i ? `autor${i + 1}` : "autor"), numFilhos = (op) => Math.min(MAX_FILHOS, Math.max(1, Number(op.filhos) || 1));
+const QUEM = [["sua mãe", "Mãe"], ["seu pai", "Pai"], ["sua avó", "Avó"], ["seu avô", "Avô"], ["sua guardiã", "Outra guardiã"], ["seu guardião", "Outro guardião"], ["sua tutora", "Tutora"], ["seu tutor", "Tutor"]];
+export const camposDoFilho = (i, n = 1) => { const p = idDoFilho(i), de = n > 1 ? ` da ${i + 1}ª criança ou adolescente` : " da criança ou adolescente"; return [
+  { id: `${p}_nome`, nome: "Nome completo", falta: `nome${de}` }, { id: `${p}_nasc`, nome: "Data de nascimento", tipo: "data", falta: `nascimento${de}`, ajuda: i ? undefined : "Este modelo serve até a véspera dos 18 anos." }, { id: `${p}_doc`, nome: "CPF", teclado: "numeric", falta: `CPF${de}` },
+].map((c) => ({ tipo: "texto", parte: "autor", ...c })); };
+const camposDeQuemRepresenta = () => [{ id: "autor_rep_quem", nome: "Quem cuida e assina é", tipo: "escolha", opcoes: QUEM, falta: "mãe, pai ou outra pessoa" }, ...pessoa("autor_rep")].map((c) => ({ tipo: "texto", parte: "autor", ...c, falta: c.falta ?? `${c.nome.replace(/^(?!CPF|CEP)./, (x) => x.toLowerCase())} de quem representa` }));
 export function camposDasPartes(op, lado) {
-  const de = (l) => donos(l, op.empresa[l] ? empresa(l) : pessoa(l));
+  const de = (l) => donos(l, op.empresa[l] ? empresa(l) : pessoa(l)), n = numFilhos(op);
+  if (op.representado && lado === "autor") return { autor: [...Array.from({ length: n }, (_, i) => camposDoFilho(i, n)).flat(), ...camposDeQuemRepresenta()], reu: de("reu") };
   return lado === "autor" ? { autor: de("autor"), reu: de("reu") } : { reu: de("reu"), autor: donos("autor", [{ id: "autor_nome", nome: "Nome" }]) };
+}
+// De 16 a 17 anos a pessoa é assistida; antes disso, representada (arts. 3º e 4º do Código Civil)
+export function anosCompletos(iso, hoje) { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso ?? ""); return m ? hoje.getFullYear() - m[1] - (hoje.getMonth() + 1 < +m[2] || (hoje.getMonth() + 1 === +m[2] && hoje.getDate() < +m[3]) ? 1 : 0) : null; }
+function qualificarFilhos(op, v, hoje) {
+  const n = numFilhos(op), ids = Array.from({ length: n }, (_, i) => idDoFilho(i)), s = n > 1 ? "s" : "", assistidas = ids.filter((p) => anosCompletos(v[`${p}_nasc`], hoje) >= 16).length;
+  const l = ids.map((p) => `{${p}_nome}, pessoa menor de idade nascida em {${p}_nasc}, com CPF nº {${p}_doc}`), como = !assistidas ? `representada${s}` : assistidas === n ? `assistida${s}` : "representadas ou assistidas, conforme a idade,";
+  return `${l.length > 1 ? `${l.slice(0, -1).join("; ")}; e ${l.at(-1)}` : l[0]}, ${como} por {autor_rep_quem}, {autor_rep_nome}, {autor_rep_civil}, {autor_rep_profissao}, com CPF nº {autor_rep_doc} e residência em {autor_rep_endereco}, {autor_rep_contato}`;
 }
 export const camposDoJuizo = (op, lado) => [
   { id: "comarca", nome: "Cidade (comarca)", tipo: "texto", ex: "Lages/SC", falta: "cidade" },
+  ...(op.juizo === "familia" ? [lado === "autor" ? { id: "vara", nome: "Vara", tipo: "texto", ex: "Vara da Família", ajuda: "Só mude se a cidade não tiver Vara da Família." } : { id: "vara", nome: "Vara onde está o processo", tipo: "texto", ex: "2ª Vara da Família", falta: "vara" }] : []),
   ...(op.juizo === "vara" ? [{ id: "vara", nome: "Número da vara, se já souber", tipo: "texto", ex: "2ª", falta: "nº da" }] : []),
   ...(lado === "reu" ? [{ id: "processo", nome: "Número do processo", tipo: "texto", teclado: "numeric", falta: "número do processo" }] : []),
-  ...(op.advogado ? [{ id: "advogado", nome: "Nome e OAB de quem assina", tipo: "texto", ex: "Nome completo, OAB/SC 00.000", falta: "nome e OAB" }] : []),
+  ...(op.advogado ? [op.defensoria ? { id: "advogado", nome: "Quem assina pela Defensoria", tipo: "texto", ex: "Nome completo e cargo", falta: "nome de quem assina pela Defensoria" } : { id: "advogado", nome: "Nome e OAB de quem assina", tipo: "texto", ex: "Nome completo, OAB/SC 00.000", falta: "nome e OAB" }] : []),
 ];
 
 // ---------- argumentos
@@ -50,8 +66,16 @@ export const usados = (textos) => new Set(textos.flatMap((t) => [...t.matchAll(/
 export const camposAtivos = (L, marcados, semResposta) => { const u = usados(textosAtivos(L, marcados, semResposta)); return L.campos.filter((c) => u.has(c.id)); };
 export function valorDaCausa(L, marcados, v, semResposta) {
   if (lerValor(v.valor_causa) !== null) return lerValor(v.valor_causa);
-  const l = camposAtivos(L, marcados, semResposta).filter((c) => c.soma).map((c) => lerValor(v[c.id])).filter((n) => n !== null);
+  const l = camposAtivos(L, marcados, semResposta).filter((c) => c.soma).map((c) => [lerValor(v[c.id]), c.soma === true ? 1 : c.soma]).filter(([n]) => n !== null).map(([n, vezes]) => n * vezes); // na pensão, a causa vale 12 meses
   return l.length ? l.reduce((s, n) => s + n, 0) : null;
+}
+
+// ---------- lista de gastos: cada item é um valor, e a soma sai sozinha
+export const idDoGasto = (c, i) => `${c.id}__${i}`;
+export function lerGastos(c, v) { const itens = c.itens.map((nome, i) => [nome, lerValor(v[idDoGasto(c, i)])]).filter(([, n]) => n > 0); return { itens, total: itens.reduce((s, [, n]) => s + n, 0) }; }
+function frasesDosGastos(c, v) {
+  const { itens, total } = lerGastos(c, v), l = itens.map(([nome, n]) => `${nome.charAt(0).toLowerCase()}${nome.slice(1)} (${emReais(n)})`); if (!l.length) return "";
+  return `${emReais(total)}${l.length > 1 ? `, somando ${l.slice(0, -1).join(", ")} e ${l.at(-1)}` : `, com ${l[0]}`}`;
 }
 
 // ---------- texto com lacunas: cada pedaço é { t } fixo ou { t, campo, vazio } preenchido pela pessoa
@@ -59,7 +83,7 @@ function pedacos(texto, campos, v) {
   return texto.split(/(\{\w+\})/).filter(Boolean).map((x) => {
     const id = /^\{(\w+)\}$/.exec(x)?.[1]; if (!id) return { t: x };
     const c = campos.get(id) ?? { nome: id }, bruto = String(v[id] ?? "").trim();
-    const n = c.tipo === "valor" ? lerValor(bruto) : null, t = c.tipo === "data" ? dataPorExtenso(bruto) : c.tipo === "valor" ? (n === null ? "" : emReais(n)) : bruto.replace(/\s*\n+\s*/g, "; ").replace(/[\s.;,]+$/, "");
+    const n = c.tipo === "valor" ? lerValor(bruto) : null, t = c.tipo === "gastos" ? frasesDosGastos(c, v) : c.tipo === "data" ? dataPorExtenso(bruto) : c.tipo === "valor" ? (n === null ? "" : emReais(n)) : bruto.replace(/\s*\n+\s*/g, "; ").replace(/[\s.;,]+$/, "");
     return t ? { t, campo: id } : { t: `[${c.falta ?? c.nome.charAt(0).toLowerCase() + c.nome.slice(1)}]`, campo: id, vazio: true };
   });
 }
@@ -91,18 +115,20 @@ const ROMANO = ["", "I", "II", "III", "IV", "V"];
 const comAte = (l) => l.map((x, i) => (i === l.length - 1 ? `${x}.` : i === l.length - 2 ? `${x}; e` : `${x};`));
 
 // Devolve os blocos da peça: { tipo, pedacos } e, nas decisões, o `uid`.
-export function montarPeca({ modelo, lado, valores = {}, marcados, citar = new Map(), semResposta = new Set(), docs = new Map(), fontes = {}, op, hoje = new Date() }) {
-  const L = modelo[lado], v = { ...valores }, B = [], partes = camposDasPartes(op, lado), autora = lado === "autor", vara = op.juizo === "vara";
+export function montarPeca({ modelo, lado, valores = {}, marcados, citar = new Map(), semResposta = new Set(), docs = new Map(), fontes = {}, op: opcoes, hoje = new Date() }) {
+  const op = { ...opcoes, representado: modelo.representado === "autor" }, L = modelo[lado], v = { ...valores }, B = [], partes = camposDasPartes(op, lado), autora = lado === "autor", familia = op.juizo === "familia", vara = op.juizo === "vara" || familia;
+  if (familia && autora && !String(v.vara ?? "").trim()) v.vara = "Vara da Família";
   const total = valorDaCausa(L, marcados, v, semResposta); v.valor_causa = total === null ? "" : emReais(total).replace("R$ ", "");
   const campos = new Map([...L.campos, ...camposDoJuizo(op, lado), ...partes.autor, ...partes.reu, { id: "valor_causa", nome: "Valor da causa", tipo: "valor", falta: "valor da causa" }].map((c) => [c.id, c]));
   const add = (tipo, texto, mais = {}) => B.push({ tipo, pedacos: pedacos(texto, campos, v), ...mais });
-  const quem = (l) => (op.empresa[l] ? `{${l}_nome}, com CNPJ nº {${l}_doc} e sede em {${l}_endereco}, {${l}_contato}` : `{${l}_nome}, {${l}_civil}, {${l}_profissao}, com CPF nº {${l}_doc} e residência em {${l}_endereco}, {${l}_contato}`);
-  const defesa = op.advogado ? ", com advogado(a) constituído(a) na procuração anexa," : ",";
-  add("enderecamento", vara ? "Ao Juízo da {vara} Vara Cível da Comarca de {comarca}" : "Ao Juizado Especial Cível da Comarca de {comarca}");
+  const quem = (l) => (l === "autor" && op.representado ? qualificarFilhos(op, v, hoje) : op.empresa[l] ? `{${l}_nome}, com CNPJ nº {${l}_doc} e sede em {${l}_endereco}, {${l}_contato}` : `{${l}_nome}, {${l}_civil}, {${l}_profissao}, com CPF nº {${l}_doc} e residência em {${l}_endereco}, {${l}_contato}`);
+  const defesa = op.advogado && op.defensoria ? ", com assistência da Defensoria Pública," : op.advogado ? ", com advogado(a) constituído(a) na procuração anexa," : ",";
+  add("enderecamento", familia ? "Ao Juízo da {vara} da Comarca de {comarca}" : vara ? "Ao Juízo da {vara} Vara Cível da Comarca de {comarca}" : "Ao Juizado Especial Cível da Comarca de {comarca}");
   if (!autora) add("p", "Processo nº {processo}", { solto: true });
+  if (familia) add("p", "Segredo de justiça: art. 189, II, do Código de Processo Civil", { solto: true, forte: true });
   if (PRIORIDADES[op.prioridade]) add("p", `Prioridade na tramitação: ${PRIORIDADES[op.prioridade][1]}`, { solto: true, forte: true });
   if (autora) {
-    add("p", `${quem("autor")}${defesa} vem propor a presente`); add("acao", L.acao); add("p", `contra ${quem("reu")}, pelos fatos e fundamentos a seguir.`);
+    add("p", `${quem("autor")}${defesa} ${op.representado && numFilhos(op) > 1 ? "vêm" : "vem"} propor a presente`); add("acao", L.acao); add("p", `contra ${quem("reu")}, pelos fatos e fundamentos a seguir.`);
   } else {
     add("p", `${quem("reu")}${defesa} vem, na ação proposta por {autor_nome}, apresentar sua`); add("acao", L.acao); add("p", "pelos fatos e fundamentos a seguir.");
   }
@@ -136,13 +162,15 @@ export function montarPeca({ modelo, lado, valores = {}, marcados, citar = new M
   const meus = L.pedidos.filter((x) => vale(x, marcados)), itens = [];
   if (op.gratuidade) itens.push(op.empresa[lado] ? "a gratuidade da justiça, nos termos do art. 98 do Código de Processo Civil e da Súmula 481 do Superior Tribunal de Justiça, conforme os documentos anexos" : "a gratuidade da justiça, nos termos dos arts. 98 e 99, § 3º, do Código de Processo Civil, por não ter condições de pagar as despesas do processo sem prejuízo do próprio sustento");
   if (PRIORIDADES[op.prioridade]) itens.push("a prioridade na tramitação do processo");
+  if (familia && autora) itens.push("a tramitação do processo em segredo de justiça, nos termos do art. 189, II, do Código de Processo Civil");
   itens.push(...meus.filter((x) => x.antes).map(textoDe));
-  if (autora) itens.push(vara ? "a citação da parte ré para apresentar contestação, sob pena de revelia, nos termos do art. 344 do Código de Processo Civil" : "a citação da parte ré para comparecer à audiência de conciliação, sob pena de serem reputados verdadeiros os fatos alegados, nos termos do art. 20 da Lei 9.099/1995");
+  if (autora) itens.push(L.citacao ? L.citacao : vara ? "a citação da parte ré para apresentar contestação, sob pena de revelia, nos termos do art. 344 do Código de Processo Civil" : "a citação da parte ré para comparecer à audiência de conciliação, sob pena de serem reputados verdadeiros os fatos alegados, nos termos do art. 20 da Lei 9.099/1995");
   itens.push(...meus.filter((x) => !x.antes).map(textoDe));
+  if (autora && op.representado) itens.push("a intimação do Ministério Público, nos termos do art. 178, II, do Código de Processo Civil");
   if (vara) itens.push(`a condenação da parte ${autora ? "ré" : "autora"} ao pagamento das custas processuais e dos honorários advocatícios, nos termos do art. 85 do Código de Processo Civil`);
   itens.push("a produção de provas por todos os meios admitidos, em especial documentos, depoimento pessoal e testemunhas");
   comAte(itens).forEach((t, i) => add("item", `${String.fromCharCode(97 + i)}) ${t}`));
-  if (autora && vara) add("p", `Nos termos do art. 319, VII, do Código de Processo Civil, a parte autora informa que ${op.conciliacao ? "tem" : "não tem"} interesse na audiência de conciliação.`);
+  if (autora && vara && !familia) add("p", `Nos termos do art. 319, VII, do Código de Processo Civil, a parte autora informa que ${op.conciliacao ? "tem" : "não tem"} interesse na audiência de conciliação.`);
   if (autora) add("p", "Dá-se à causa o valor de {valor_causa}.");
   add("p", "Nesses termos, pede deferimento.");
   add("centro", `{comarca}, ${dataPorExtenso(`${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}-${String(hoje.getDate()).padStart(2, "0")}`)}.`);

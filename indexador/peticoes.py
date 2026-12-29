@@ -13,6 +13,8 @@ LEIS = {
     "CBA": ("Código Brasileiro de Aeronáutica (Lei 7.565/1986)", "do Código Brasileiro de Aeronáutica", "https://www2.camara.leg.br/legin/fed/lei/1980-1987/lei-7565-19-dezembro-1986-368177-normaatualizada-pl.html"),
     "CTB": ("Código de Trânsito Brasileiro (Lei 9.503/1997)", "do CTB", "https://www2.camara.leg.br/legin/fed/lei/1997/lei-9503-23-setembro-1997-372348-normaatualizada-pl.html"),
     "LGPD": ("Lei Geral de Proteção de Dados (Lei 13.709/2018)", "da Lei 13.709/2018", "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html"),
+    "ECA": ("Estatuto da Criança e do Adolescente (Lei 8.069/1990)", "do Estatuto da Criança e do Adolescente", "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8069-13-julho-1990-372211-normaatualizada-pl.html"),
+    "ALIM": ("Lei de Alimentos (Lei 5.478/1968)", "da Lei 5.478/1968", "https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-5478-25-julho-1968-358589-normaatualizada-pl.html"),
 }
 _texto = {}
 
@@ -37,7 +39,7 @@ def artigo(pasta, sigla, num, partes):
     corpo = t[achados[0]:]  # o primeiro: os outros são de leis alteradas no fim do texto
     fim = re.search(r"\sArt\. \d[\d.]*(?:-[A-Z])?(?:º|°)?[.\s]|\s(?:CAPÍTULO|TÍTULO|LIVRO|SEÇÃO) [IVXLC]+\b|(?<=[.;)])\s(?:Seção|Subseção) [IVXLC]+\b", corpo[8:])
     corpo = corpo[: fim.start() + 8 if fim else 6000]
-    corpo = re.sub(r"\((?:\s*(?:[\"“]?(?:Caput|Artigo|Parágrafo|Inciso|Alínea)[^()]*|Vide[^()]*|Expressão[^()]*|VETADO))\)", "", corpo, flags=re.I)
+    corpo = re.sub(r"\((?:\s*(?:[\"“]?\s*(?:Caput|Artigo|Parágrafo|Inciso|Alínea)[^()]*|Vide[^()]*|Expressão[^()]*|VETADO))\)", "", corpo, flags=re.I)
     corpo = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s+", " ", corpo)).strip()
     corpo = re.sub(r"\s(?:[IVXLC]+|[a-z])\s?[-–)]\s*;", "", corpo)  # inciso vetado, que ficou vazio
     marcas = [(m.start(), re.sub(r"[\s.º°–-]", "", m[1]).replace("Parágrafoúnico", "pu")) for m in re.finditer(r"(?<=\s)(§ ?\d+(?:º|°|o)?(?:-[A-Z])?|Parágrafo único|[IVXLC]+ ?(?=[-–] ))", corpo) if re.search(r"(?:[.;:)”]|[;,] (?:e|ou))\s*$", corpo[: m.start()])]
@@ -86,7 +88,7 @@ def main(pasta):
     for f in sorted(glob.glob("site/peticoes/*.json")):
         d = json.load(open(f))
         if "slug" not in d: continue
-        indice.append({k: d[k] for k in ("slug", "titulo", "area", "frase")} | {"autor": d["autor"]["quem"], "reu": d["reu"]["quem"]})
+        indice.append({k: d[k] for k in ("slug", "titulo", "area", "frase")} | {"autor": d["autor"]["quem"], "reu": d["reu"]["quem"]} | ({"tema": d["tema"]} if "tema" in d else {}))
         for lado in ("autor", "reu"):
             for a in d[lado]["argumentos"]: chaves |= set(a["fontes"])
     saida, erros = {}, []
@@ -113,7 +115,7 @@ def conferir_trechos(pasta):
     for f in sorted(glob.glob("site/peticoes/*.json")):
         nome = f.rsplit("/", 1)[-1]
         if nome in ("indice.json", "fontes.json"): continue
-        m = json.load(open(f, encoding="utf-8")); ementas = {d["uid"]: junto(d["ementa"]) for d in json.load(open(f"{pasta}/{nome}", encoding="utf-8"))["docs"]}
+        m = json.load(open(f, encoding="utf-8")); ementas = {d["uid"]: junto(d["ementa"]) for d in json.load(open(f"{pasta}/{m.get('tema', m['slug'])}.json", encoding="utf-8"))["docs"]}
         for lado in ("autor", "reu"):
             for a in m[lado]["argumentos"]:
                 for uid, t in a["trechos"].items():

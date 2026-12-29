@@ -14,7 +14,9 @@ Cada modelo fica em `site/peticoes/<slug do tema>.json` e aproveita um tema que 
 { "slug", "titulo", "area", "frase" (uma frase: para que casos serve),
   "modelo": { "nome", "link" },            // de onde veio a ideia dos campos (TJDFT)
   "empresa": { "autor": false, "reu": true }, // quem costuma ser empresa
-  "juizo": "jec" ou "vara",
+  "juizo": "jec", "vara" ou "familia",
+  "tema": "slug",                         // só quando o modelo não tem o mesmo nome do tema de onde vêm as decisões
+  "representado": "autor",                 // só quando quem pede é criança ou adolescente
   "avisos": [ "prazo, exceção ou caso em que o modelo não serve; o primeiro fica sempre à vista, os outros abrem com um toque" ],
   "autor": { … }, "reu": { … } }
 ```
@@ -23,7 +25,9 @@ Cada lado (`autor` = quem entra com a ação; `reu` = quem se defende, peça `CO
 
 - `quem` e `outro`: como chamar cada parte na tela ("Passageiro", "Companhia aérea").
 - `acao`: nome da ação em maiúsculas.
-- `campos`: `{ id, nome, tipo, ex, ajuda, soma }`. `tipo` é `texto`, `longo`, `data` ou `valor`. `ex` é obrigatório em texto e longo e **mostra a gramática que a frase pede**. `soma: true` nos valores que entram no valor da causa. Não use os ids reservados (`autor_…`, `reu_…`, `comarca`, `vara`, `processo`, `advogado`, `valor_causa`).
+- `avisos`: os que só servem a este lado (prazo da defesa, por exemplo). Saem antes dos avisos do modelo.
+- `citacao`: pedido de citação próprio, quando a lei do assunto manda diferente do Código de Processo Civil.
+- `campos`: `{ id, nome, tipo, ex, ajuda, soma }`. `tipo` é `texto`, `longo`, `data`, `valor`, `escolha` (com `opcoes`: `[[valor, rótulo]]`) ou `gastos` (com `itens`: a pessoa preenche o valor de cada um e a peça traz a soma e a lista). `ex` é obrigatório em texto e longo e **mostra a gramática que a frase pede**. `soma: true` nos valores que entram no valor da causa; `soma: 12` multiplica (doze prestações da pensão). Não use os ids reservados (`autor_…`, `reu_…`, `comarca`, `vara`, `processo`, `advogado`, `valor_causa`).
 - `fatos`: parágrafos com `{campo}` no lugar do que muda. `{ "se": "id do argumento", "texto": "…" }` só entra se o argumento estiver marcado.
 - `argumentos`: de 4 a 7 por lado.
 - `pedidos`: frases que completam "a parte autora requer:", em minúscula e sem ponto no fim. Aceitam `se`. Pedido urgente leva `"antes": true`.
@@ -47,6 +51,14 @@ Cada argumento:
 - `aceitou` e `recusou`: UIDs das decisões lidas **que decidiram este ponto**, a favor e contra **este argumento** (não o tema). É daí que sai "aceito em 12 de 15 decisões lidas". Conte todas as que tratam do ponto, inclusive as contrárias. Decisão que não chegou ao ponto (só tratou de prova, prazo ou recurso) fica fora. Na defesa, o que recusa o argumento do réu é o que aceita o do autor.
 
 Na peça, a ordem de cada tópico é: norma e tese, súmula, julgados em recuo com a referência, caso concreto, resposta à posição contrária.
+
+## Família
+
+**Modelo de referência: `site/peticoes/pensao-para-filho-menor.json`.** Com `"juizo": "familia"`, o site já escreve a vara da família, o segredo de justiça (art. 189, II, do Código de Processo Civil), a assinatura por advogado(a) ou Defensoria e, na inicial, a intimação do Ministério Público. Com `"representado": "autor"`, escreve a qualificação de até seis irmãos e de quem os representa ou assiste, conforme a idade; `{autor_rep_quem}` traz "sua mãe", "seu pai" etc. As siglas de lei são `ALIM` (Lei 5.478/1968) e `ECA`.
+
+- Diga nos avisos quando o modelo não serve e o que procurar no lugar.
+- Lembre a Defensoria Pública e, se couber, a violência em casa.
+- O assunto novo entra em um grupo da lista em `ASSUNTOS`, no `site/modelos.js`.
 
 ## Como escrever
 
