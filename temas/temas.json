@@ -3856,7 +3856,7 @@
    "TJSC"
   ],
   "pergunta": "O que muda com a reforma tributária do consumo e o que os tribunais já decidiram sobre as novas regras?",
-  "apelidos": "reforma tributária, nova reforma tributária, reforma tributária do consumo, IBS, CBS, IVA dual, imposto sobre bens e serviços, contribuição sobre bens e serviços, imposto seletivo, novo sistema tributário, transição tributária, EC 132/2023, LC 214/2025, LC 227/2026, Comitê Gestor do IBS",
+  "apelidos": "reforma tributária, nova reforma tributária, reforma tributária do consumo, IBS, CBS, IVA dual, imposto sobre bens e serviços, contribuição sobre bens e serviços, imposto seletivo, novo sistema tributário, transição tributária, EC 132/2023, LC 214/2025, LC 227/2026, Comitê Gestor do IBS, carro para pessoa com deficiência, isenção para autista, agrotóxicos",
   "pesquisa": "\"reforma tributária\"",
   "filtros": {
    "de": "2023-12-20"
@@ -3914,7 +3914,7 @@
    {
     "nome": "ADIs 8.053 e 8.071 do STF",
     "desde": "2026-12-21",
-    "texto": "O relator homologou acordo com eficácia imediata: a cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo foi adiada para 1º/03/2027. Janeiro e fevereiro seguem em adaptação, com o regime de 2026. Em 22/12 houve destaque no julgamento virtual; o referendo do Plenário ainda não foi concluído. As obrigações fiscais aplicáveis continuam exigíveis.",
+    "texto": "O relator homologou acordo com eficácia imediata: a cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo foi adiada para 1º/03/2027. Janeiro e fevereiro seguem em adaptação, com o regime de 2026. Na noite de 21/12, um pedido de destaque levou a confirmação do acordo ao Plenário presencial, ainda sem data; até lá, o adiamento continua valendo. As obrigações fiscais aplicáveis continuam exigíveis.",
     "link": "https://noticias.stf.jus.br/postsnoticias/reforma-tributaria-stf-convoca-sessao-extraordinaria-para-analisar-acordo-que-adia-cobranca-de-novos-tributos/"
    },
    {
@@ -13272,8 +13272,8 @@
   "slug": "litigancia-de-ma-fe",
   "titulo": "Litigância de má-fé e multa processual",
   "area": "Processo civil",
-  "pergunta": "Quando o juiz pode condenar uma parte por litigância de má-fé e qual o limite da multa?",
-  "apelidos": "art. 80 do CPC, art. 81, alteração da verdade dos fatos, recurso protelatório, advocacia predatória, dolo, multa de 1% a 10%",
+  "pergunta": "Perdi a ação: posso ser multado por litigância de má-fé?",
+  "apelidos": "art. 80 do CPC, art. 81, alteração da verdade dos fatos, recurso protelatório, advocacia predatória, litigância predatória, litigância abusiva, dolo, multa de 1% a 10%, neguei o empréstimo e perdi, multa por mentir no processo, multa ao advogado, decisões inventadas por inteligência artificial, má-fé e justiça gratuita",
   "pesquisa": "\"litigância de má-fé\" \"art. 80\" CPC",
   "tambem": [
    "\"litigância de má-fé\" \"alteração da verdade dos fatos\"",
@@ -13284,16 +13284,16 @@
   "noTexto": "litigancia de ma.?fe|art\\.? ?80|art\\.? ?81",
   "foraDoTitulo": "trabalhist|direito do trabalho|(?<!clausula )\\bpenal\\b|crime|tributari|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
   "lados": {
-   "favor": "Aplicaram ou mantiveram a multa por má-fé",
-   "contra": "Afastaram ou reduziram a condenação por má-fé"
+   "favor": "Aplicaram ou mantiveram a multa",
+   "contra": "Negaram, retiraram ou reduziram a multa"
   },
   "partes": {
    "autor": "autor(?:a|es)?|consumidor(?:a|es)?|exequente",
    "reu": "reu|re|banco|empresa|seguradora|executad[oa]"
   },
   "nomes": {
-   "autor": "Autor da ação",
-   "reu": "Réu"
+   "autor": "Quem entrou com a ação",
+   "reu": "Quem foi processado"
   },
   "recortes": [
    {
@@ -13318,7 +13318,9 @@
    }
   ],
   "sumulas": [],
-  "temas": [],
+  "temas": [
+   1198
+  ],
   "vigiar": "litigancia de ma.?fe"
  },
  {
@@ -13380,8 +13382,8 @@
   "slug": "embargos-de-terceiro",
   "titulo": "Embargos de terceiro: bem de outro penhorado",
   "area": "Processo civil",
-  "pergunta": "Quando um terceiro pode levantar a penhora de imóvel ou veículo por embargos de terceiro e quem paga os honorários?",
-  "apelidos": "art. 674 do CPC, Súmula 84, Súmula 134, Súmula 195, Súmula 303, Tema 872, contrato de gaveta, meação do cônjuge, princípio da causalidade, embargos de terceiro posse imóvel não registrado meação e honorários",
+  "pergunta": "Penhoraram um bem meu por dívida de outra pessoa: consigo liberar?",
+  "apelidos": "art. 674 do CPC, Súmula 84, Súmula 134, Súmula 195, Súmula 303, Tema 872, contrato de gaveta, meação do cônjuge, princípio da causalidade, embargos de terceiro posse imóvel não registrado meação e honorários, penhora de bem de terceiro, bem de família, conta do cônjuge bloqueada, carro penhorado por dívida do antigo dono, prazo dos embargos de terceiro, art. 675 do CPC, Súmula 375",
   "pesquisa": "\"embargos de terceiro\" penhora",
   "tambem": [
    "\"embargos de terceiro\" \"Súmula 84\" posse",
@@ -13392,16 +13394,16 @@
   "noTexto": "embargos de terceiro|art\\.? ?674|sumula 84|sumula 303|tema 872",
   "foraDoTitulo": "trabalhist|direito do trabalho|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
   "lados": {
-   "favor": "Acolheram os embargos e levantaram a penhora",
-   "contra": "Rejeitaram os embargos ou mantiveram a constrição"
+   "favor": "Liberaram o bem de quem não devia",
+   "contra": "Mantiveram a penhora"
   },
   "partes": {
    "autor": "embargante|terceiro|possuidor|conjuge|comprador",
    "reu": "embargad[oa]|exequente|credor|banco|fazenda"
   },
   "nomes": {
-   "autor": "Terceiro embargante",
-   "reu": "Credor (embargado)"
+   "autor": "Quem teve o bem atingido",
+   "reu": "Credor"
   },
   "recortes": [
    {
@@ -13429,9 +13431,13 @@
    84,
    134,
    195,
-   303
+   251,
+   303,
+   375
   ],
   "temas": [
+   236,
+   290,
    872
   ],
   "vigiar": "embargos de terceiro"
@@ -13440,8 +13446,8 @@
   "slug": "principio-da-causalidade",
   "titulo": "Quem deu causa ao processo paga os honorários",
   "area": "Processo civil",
-  "pergunta": "Quando quem deu causa ao processo paga os honorários advocatícios mesmo com a extinção sem julgamento do mérito?",
-  "apelidos": "art. 85 do CPC, perda superveniente do objeto, desistência da ação, pagamento administrativo, sucumbência, causalidade, princípio da causalidade na condenação em honorários advocatícios",
+  "pergunta": "Quem paga os honorários do advogado quando o processo acaba sem julgamento do pedido?",
+  "apelidos": "art. 85 do CPC, perda superveniente do objeto, desistência da ação, pagamento administrativo, sucumbência, causalidade, princípio da causalidade na condenação em honorários advocatícios, quem paga o advogado, honorários de sucumbência, desisti do processo, execução fiscal extinta, prescrição intercorrente",
   "pesquisa": "\"princípio da causalidade\" honorários advocatícios",
   "tambem": [
    "\"princípio da causalidade\" \"perda superveniente do objeto\" honorários",
@@ -13452,16 +13458,16 @@
   "noTexto": "principio da causalidade|deu causa",
   "foraDoTitulo": "trabalhist|direito do trabalho|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
   "lados": {
-   "favor": "Condenaram o réu/parte contrária nos honorários pela causalidade",
-   "contra": "Afastaram a condenação ou imputaram honorários ao autor"
+   "favor": "Quem foi processado pagou os honorários",
+   "contra": "Quem processou pagou, ou ninguém pagou"
   },
   "partes": {
    "autor": "autor(?:a|es)?|exequente|embargante|consumidor",
    "reu": "reu|re|executad[oa]|fazenda|banco|empresa|estado|municipio"
   },
   "nomes": {
-   "autor": "Autor ou embargante",
-   "reu": "Réu ou exequente"
+   "autor": "Quem entrou com a ação",
+   "reu": "Quem foi processado"
   },
   "recortes": [
    {
@@ -13485,10 +13491,16 @@
     "regra": "ilegitimidade|cadastro|registro|inercia"
    }
   ],
-  "sumulas": [],
+  "sumulas": [
+   153,
+   303
+  ],
   "temas": [
+   143,
+   872,
    961,
-   1229
+   1229,
+   1413
   ],
   "vigiar": "principio da causalidade.*honorarios"
  },

@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-937755": {
    "quem": "reu",
@@ -106,7 +106,7 @@
   "TJSC-321759423738722975039165599577": {
    "quem": "autor",
    "lado": "favor",
-   "nota": "A credora apelou pedindo honorários após a execução ser extinta por perda do objeto com a recuperação judicial da devedora. O tribunal deu provimento e condenou a empresa executada nos honorários pela causalidade, arbitrados conforme o Tema 1.076 do STJ, mesmo que a execução fosse posterior ao pedido de recuperação.",
+   "nota": "A credora apelou pedindo honorários após a execução perder o objeto com a recuperação judicial da devedora. O tribunal deu provimento e condenou a empresa executada nos honorários pela causalidade, calculados conforme o Tema 1.076 do STJ.",
    "trecho": "Na hipótese em que a execução for extinta em virtude da aprovação do plano de recuperação judicial da parte devedora, os ônus sucumbenciais devem ser suportados pela parte executada"
   },
   "STJ-1523373": {
@@ -180,54 +180,358 @@
    "lado": "contra",
    "nota": "Uma das rés apelou só das custas e honorários em ação de acidente onde o autor perdeu cerca de 86% do valor pedido (danos morais rejeitados). O tribunal afastou o uso da causalidade para aliviar o autor, dividiu custas em 85% para o autor e 15% para os réus, manteve R$ 3.000,00 ao advogado do autor e fixou 15% ao da ré.",
    "trecho": "O princípio da causalidade também não afasta o decaimento, pois o pedido de danos morais foi trazido a juízo pelo autor e rejeitado."
+  },
+  "STJ-940474": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O autor de ação contra o plano de saúde morreu durante o processo, que acabou sem julgamento do pedido. O STJ manteve honorários de 10% sobre o valor da causa, porque foi a negativa de cobertura do tratamento que tornou a ação necessária.",
+   "trecho": "considerando que a recorrida deu causa à propositura da demanda ao negar a cobertura do tratamento pleiteado"
+  },
+  "STJ-000857972": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor recorreu dos honorários fixados nos embargos à execução, a defesa do devedor. O STJ manteve a condenação: o tribunal de origem concluiu, pelas provas, que foi o credor quem deu causa a uma execução indevida, e isso não se reexamina (Súmula 7).",
+   "trecho": "entendeu que quem teria dado causa à execução de forma indevida foi a ora embargada-agravante"
+  },
+  "STJ-000830701": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Ação de consignação em pagamento (depósito judicial do valor devido) encerrada sem julgamento do pedido, com o réu comparecendo por conta própria. O STJ disse que cabem honorários pelo princípio da causalidade, mas a ementa não informa quem pagou.",
+   "trecho": "EXTINÇÃO SEM RESOLUÇÃO DE MÉRITO. HONORÁRIOS ADVOCATÍCIOS. CABIMENTO. PRINCÍPIO DA CAUSALIDADE"
+  },
+  "STJ-000868655": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor pediu aumento dos honorários após a extinção da execução. O STJ negou: se a execução acaba por motivo que não é culpa do credor, nem caberia verba ao devedor. A que já havia foi mantida só para não piorar a situação de quem recorreu.",
+   "trecho": "a extinção da execução por motivo n ão imputável ao credor não afasta o princípio da causalidade em desfavor do devedor"
+  },
+  "STJ-000840547": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A autora de ação regressiva incluiu uma empresa no processo e depois fez acordo sem ela. O acordo foi homologado, e a autora discutiu quem pagaria os honorários dessa empresa. O STJ manteve a decisão de origem, baseada na causalidade, sem reexaminar provas.",
+   "trecho": "sem a participação de uma terceira que havia sido inserida no polo passivo pela recorrente, autora da ação originária"
+  },
+  "STJ-000825953": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Após acordo fora da Justiça e desistência, o processo acabou sem julgamento do pedido. O STJ manteve os honorários pela causalidade, sem rever provas, e aceitou a fixação por equidade porque o valor da causa era muito baixo. A ementa não diz quem pagou.",
+   "trecho": "ACORDO EXTRAJUDICIAL. DESISTÊNCIA. EXTINÇÃO DO FEITO SEM RESOLUÇÃO DO MÉRITO. HONORÁRIOS ADVOCATÍCIOS. CABIMENTO"
+  },
+  "STJ-1073869": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O processo contra a União acabou sem julgamento do pedido porque perdeu o objeto. O STJ manteve a União como responsável pelos honorários, pela causalidade, calculados nos percentuais da lei.",
+   "trecho": "sendo certo que a União deve arcar com os honorários advocatícios (princípio da causalidade)"
+  },
+  "STJ-1479382": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A União executou uma decisão de tribunal de contas que depois foi anulada pelo STF. Com isso, os embargos do devedor perderam o objeto. O STJ mandou a União pagar custas e honorários de 10% sobre o valor da causa, por ter cobrado com base em título anulado.",
+   "trecho": "A exequente que ajuizou execução fundada em título posteriormente anulado responde pelo pagamento das custas processuais e dos honorários advocatícios"
+  },
+  "STJ-939346": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A ação sobre um contrato acabou sem julgamento por perda do objeto. O réu tinha título de propriedade válido, perdido só depois, em ação rescisória. O STJ afastou a responsabilidade dele: a causa do processo se mede no momento em que a ação foi proposta.",
+   "trecho": "PERDA POSTERIOR POR AÇÃO RESCISÓRIA. EVENTO FUTURO E INCERTO. AUSÊNCIA DE CAUSALIDADE DO RÉU"
+  },
+  "STJ-1527297": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A execução acabou porque a dívida foi quitada dentro do plano de recuperação judicial. Os devedores queriam honorários do credor. O STJ negou: quem deu causa à cobrança foi quem devia, e rever isso exigiria reexame de provas.",
+   "trecho": "afastando honorários em favor dos executados por aplicação do princípio da causalidade"
+  },
+  "TJSC-321776966087542652699580596152": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A execução acabou sem julgamento depois que os embargos do devedor foram julgados. O curador especial, que defendia o devedor, pediu honorários também pelo trabalho na execução. O TJSC fixou essa verba adicional, porque houve trabalho próprio nela.",
+   "trecho": "inexistindo vedação à fixação de honorários sucumbenciais próprios da execução"
+  },
+  "TJSC-321722444126848107664892698753": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O autor de ação por remédio contra o câncer morreu durante o processo. O plano de saúde queria que a ação continuasse. O TJSC manteve a extinção, citou decisão que cobra os honorários do plano que negou o remédio e fixou honorários do recurso.",
+   "trecho": "FALECIMENTO DO AUTOR NO CURSO DA DEMANDA. SENTENÇA DE EXTINÇÃO"
+  },
+  "TJSC-321764701602061825442378722670": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O município cobrava IPTU de imóvel já desapropriado e só reconheceu o direito do morador depois da ação, que perdeu o objeto. O TJSC manteve a condenação do município em honorários de R$ 2.000,00: a conduta dele obrigou o contribuinte a ir à Justiça.",
+   "trecho": "O reconhecimento administrativo do direito do autor ocorreu apenas após a propositura da ação"
+  },
+  "TJSC-321781816821548541407040767337": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O banco desistiu da ação de cobrança depois da citação e recorreu para não pagar honorários. O TJSC negou: quem desiste depois de o réu ser citado paga, conforme o art. 90 do CPC.",
+   "trecho": "DESISTÊNCIA DA AÇÃO DEPOIS DO ATO DE CITAÇÃO. ÔNUS DA SUCUMBÊNCIA PELO DESISTENTE"
+  },
+  "TJSC-321790269705295458564638842377": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os embargos de terceiro perderam o objeto porque a execução acabou por prescrição. O credor recorreu dos honorários e perdeu: foi a penhora que obrigou o dono do imóvel a ir à Justiça, e o credor ainda defendeu a penhora no processo.",
+   "trecho": "RESPONDE PELAS CUSTAS E HONORÁRIOS A PARTE QUE DEU CAUSA À CONSTRIÇÃO E RESISTIU AO PEDIDO"
+  },
+  "TJSC-321778191641890134126936849753": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor entrou com duas execuções da mesma dívida, e a segunda foi extinta. Ele recorreu dos honorários de 10% sobre o valor da causa e perdeu: a repetição foi dele e obrigou o devedor a se defender.",
+   "trecho": "A litispendência decorreu da duplicidade de execuções ajuizadas pelo próprio exequente"
+  },
+  "TJSC-321787825749972800197502918196": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A execução fiscal acabou por ser antieconômica, e os embargos do devedor perderam o objeto. O devedor queria honorários do ente público. O TJSC negou: a cobrança tinha base em dívida regularmente inscrita, e a extinção veio de fato posterior.",
+   "trecho": "EXECUÇÃO FISCAL ORIGINÁRIA EXTINTA EM DECORRÊNCIA DO RECONHECIMENTO DA ANTIECONOMICIDADE DA DEMANDA"
+  },
+  "TJSC-321788207897450327257193239213": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dívida cobrada na execução fiscal já estava paga antes da ação, mas o ente público só reconheceu isso anos depois. O TJSC manteve a condenação dele em honorários de 10% sobre o crédito cobrado, porque obrigou o contribuinte a se defender.",
+   "trecho": "o débito exequendo havia sido quitado antes do ajuizamento da execução fiscal"
+  },
+  "TJSC-321776457481512279525082364690": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os inquilinos não substituíram a garantia do aluguel e só saíram do imóvel depois da ação de despejo. O TJSC manteve a condenação deles em custas e honorários: a ação era legítima, e a saída posterior não apaga quem deu causa ao processo.",
+   "trecho": "não sendo afastada a causalidade pela posterior perda do objeto decorrente da desocupação do imóvel"
+  },
+  "TJSC-321779467254072399350685477718": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O bloqueio do imóvel foi cancelado em outro processo, e os embargos de terceiro perderam o objeto. O TJSC retirou os honorários que a dona do imóvel pagaria, porque o outro lado não resistiu nem atuou no processo. Ela ficou só com as custas.",
+   "trecho": "revela-se indevida a condenação ao pagamento de honorários advocatícios, mantida, todavia, a responsabilidade da embargante pelas custas processuais"
+  },
+  "TJSC-321787327889248660154958139467": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A credora desistiu da busca e apreensão porque a devedora fez acordo e quitou a dívida depois da ação. O TJSC mandou a devedora pagar honorários de 10% sobre o valor da causa: foi a falta de pagamento que tornou o processo necessário.",
+   "trecho": "EXTINTA A AÇÃO POR DESISTÊNCIA APÓS ACORDO SUPERVENIENTE, OS ÔNUS SUCUMBENCIAIS SÃO ATRIBUÍDOS À PARTE QUE DEU CAUSA"
+  },
+  "TJSC-321756720201621369855789453532": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O contribuinte pagou o IPTU fora do processo, depois do ajuizamento da execução fiscal e antes da citação, sem incluir honorários. O TJSC atendeu ao município e condenou o contribuinte a pagar honorários, pela causalidade.",
+   "trecho": "PAGAMENTO EXTRAJUDICIAL DO DÉBITO, APÓS O AJUIZAMENTO DA DEMANDA E ANTES DE PERFECTIBILIZADA A CITAÇÃO"
+  },
+  "TJSC-321771965254442822964046061887": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A execução perdeu o objeto porque o contrato foi desfeito em outra ação por culpa do vendedor, que era o credor. O TJSC passou os honorários para ele: já era culpado quando iniciou a cobrança, feita indevidamente.",
+   "trecho": "percebe-se que a execução lastreada na avença foi ajuizada indevidamente, impondo-se a inversão dos ônus de sucumbência"
+  },
+  "TJSC-321771620595101926007989310612": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O morador pediu na Justiça a ligação de energia quando ainda não tinha alvará nem parecer ambiental. Com os documentos, a ligação saiu fora do processo. O TJSC passou custas e honorários para o autor, pois a recusa inicial da empresa se devia à falta de papéis.",
+   "trecho": "a ausência de documentação regular por parte do autor foi fator determinante para a resistência inicial da ré"
+  },
+  "TJSC-321797528754460349952273249312": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Em embargos de terceiro vencidos pela possuidora do imóvel, os outros envolvidos discutiram quem pagaria os honorários. O TJSC manteve a condenação de todos eles, de forma solidária, porque todos resistiram ao pedido.",
+   "trecho": "também resistiram aos embargos de terceiro"
+  },
+  "TJSC-321797508962191120762940303522": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O autor cobrou dívida já prescrita e só quis desistir depois da contestação. O TJSC manteve a prescrição e os honorários de 10% sobre o valor da causa contra ele: deu causa a uma ação sem futuro e obrigou o outro lado a se defender.",
+   "trecho": "O autor deu causa à demanda fundada em pretensão prescrita e houve efetiva atuação da curadoria especial"
+  },
+  "STJ-1505066": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Execução fiscal extinta porque a cobrança prescreveu no curso do processo. O STJ aplicou o Tema 1.229 e negou honorários contra a Fazenda, inclusive quando a prescrição é reconhecida em defesa do devedor.",
+   "trecho": "é incabível a fixação de honorários sucumbenciais em desfavor da Fazenda Pública quando a execução fiscal se extingue pelo reconhecimento da prescrição intercorrente"
+  },
+  "STJ-1515375": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor desistiu da execução porque o devedor não tinha bens para penhorar e foi condenado em honorários. A Quarta Turma do STJ inverteu a conta: nesse caso não se aplica sozinha a regra de que paga quem desiste, e o encargo recai sobre o devedor.",
+   "trecho": "não se impõe a condenação do exequente a honorários, devendo os ônus sucumbenciais recair sobre o executado"
+  },
+  "STJ-1521078": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O credor desistiu da execução depois que o devedor já tinha comparecido e apresentado defesa. O STJ manteve a condenação do credor em honorários, com base no art. 90 do CPC e na causalidade.",
+   "trecho": "acarreta a responsabilidade da parte desistente pelos honorários sucumbenciais, nos termos do art. 90 do CPC"
+  },
+  "STJ-1441891": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O Estado cobrou duas vezes o mesmo imposto e cancelou a dívida anos depois da defesa da empresa. O STJ aplicou o Tema 143 e mandou o Estado pagar honorários, fixados por equidade, porque a culpa pela execução foi só dele.",
+   "trecho": "a culpa pelo ajuizamento da execução fiscal foi exclusiva da Fazenda Estadual"
+  },
+  "STJ-1525522": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O município executou decisão de tribunal de contas que o próprio tribunal depois desfez por prescrição, e o cancelamento só veio após a defesa. O STJ manteve honorários contra o município: caiu o próprio título, e não se aplica a regra da prescrição intercorrente.",
+   "trecho": "não afasta a responsabilidade do exequente pela instauração de execução aparelhada com título viciado"
+  },
+  "STJ-1482407": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma empresa foi condenada em honorários na execução fiscal de ICMS extinta pelo cancelamento da dívida, por ter errado a própria escrituração. O STJ manteve a decisão, sem reexaminar o caso.",
+   "trecho": "ERRO DE ESCRITURAÇÃO DO CONTRIBUINTE. COBRANÇA LEGÍTIMA DO ESTADO"
+  },
+  "STJ-1438594": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador que não registrou a compra venceu os embargos de terceiro, mas ficou com os honorários. O STJ manteve: o credor concordou em liberar o imóvel na primeira oportunidade, e a penhora só ocorreu pela falta de registro.",
+   "trecho": "recaindo sobre o embargante que não providenciou o registro, salvo se comprovada resistência da parte embargada após ciência da alienação"
+  },
+  "STJ-957881": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Em embargos de terceiro, o credor concordou com o pedido depois de saber da venda do bem. O STJ manteve a decisão que o livrou dos honorários, pelo Tema 872 e pela Súmula 303, sem reexaminar se houve resistência.",
+   "trecho": "não oferecer resistência ao pedido de desconstituição da penhora, não deve suportar os ônus sucumbenciais"
+  },
+  "STJ-1464965": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O comprador livrou o imóvel do bloqueio, mas pagou honorários por não ter registrado a compra. O STJ manteve isso e só mudou o cálculo: como ele venceu a causa, o valor deve ser fixado por equidade, e não em percentual sobre o valor da causa.",
+   "trecho": "a condenação honorária ser imposta à parte materialmente vencedora dos embargos de terceiro"
+  },
+  "STJ-1478010": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os embargos de terceiro sobre contas bloqueadas perderam o objeto, e quem os propôs queria honorários do banco. O STJ manteve a negativa: a união estável não tinha registro público e faltou prova do esforço comum do casal.",
+   "trecho": "em embargos de terceiro extintos por perda superveniente do objeto, à luz do princípio da causalidade"
+  },
+  "STJ-000910211": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O credor entrou com execução de título que já estava prescrito. O STJ mandou o credor pagar honorários ao devedor, que precisou se defender. O tribunal separou esse caso da prescrição que ocorre com o processo já em andamento.",
+   "trecho": "não se trata de prescrição intercorrente, mas de execução ajuizada com base em título prescrito"
+  },
+  "TJSC-321796154430588055224484405833": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A execução fiscal acabou com o pagamento da dívida, e o município queria nova condenação em honorários. O TJSC lembrou que o Tema 1.413 do STJ manda o devedor pagar, mas negou porque os 10% já estavam incluídos no valor pago.",
+   "trecho": "O Tema Repetitivo n. 1.413 do STJ não afasta a vedação ao bis in idem na cobrança de honorários já incluídos no pagamento"
+  },
+  "TJSC-321790164176139549722323391953": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A execução fiscal foi extinta por ser antieconômica, e o devedor queria honorários do ente público. O TJSC negou: a dívida continua válida e a extinção não veio de erro na cobrança. O Tema 1.413 do STJ, que trata de quitação, não se aplica.",
+   "trecho": "a extinção da execução decorreu exclusivamente da antieconomicidade da cobrança"
+  },
+  "STJ-1505303": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A cobrança acabou porque o crédito entrou no plano de recuperação judicial da devedora, que pediu honorários aos credores. O STJ negou: a causa do processo foi a falta de pagamento, não a atuação de quem cobrou.",
+   "trecho": "A causa determinante foi o inadimplemento da devedora, não a atuação dos exequentes"
+  },
+  "TJSC-321778192027079501136966021082": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco desistiu da busca e apreensão antes da citação, mas o réu já tinha comparecido e apresentado defesa. Após determinação do STJ, o TJSC mudou sua decisão e condenou o banco em honorários de 10% sobre o valor da causa.",
+   "trecho": "O COMPARECIMENTO ESPONTÂNEO DO DEMANDADO, COM APRESENTAÇÃO DE DEFESA TÉCNICA, É SUFICIENTE"
+  },
+  "TJSC-321785442306528579457201099931": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A devedora desistiu dos embargos à execução antes de o outro lado ser citado. O TJSC retirou os honorários: sem citação e sem atuação do outro advogado, quem desiste não paga essa verba.",
+   "trecho": "EXTINÇÃO DO PROCESSO SEM RESOLUÇÃO DO MÉRITO POR ATO UNILATERAL DA AUTORA ANTES DA CITAÇÃO"
+  },
+  "TJSC-321795630544006929035254606832": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dívida fiscal foi cancelada depois da citação e da defesa do devedor. O TJSC manteve honorários contra o ente público, com base no Tema 143 do STJ: ele cobrou créditos depois declarados nulos e obrigou o outro lado a contratar advogado.",
+   "trecho": "ao promover a cobrança de créditos tributários posteriormente declarados nulos"
+  },
+  "TJSC-321795809548873474147653414714": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O município cancelou os débitos depois de o devedor ser citado e apresentar defesa. O TJSC condenou o município a pagar honorários de 10% sobre o valor dos débitos cancelados, seguindo o Tema 143 do STJ.",
+   "trecho": "O cancelamento administrativo dos débitos ocorreu após a citação do executado, a constituição de advogado"
+  },
+  "STJ-1515319": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O credor foi condenado em honorários porque a execução prescreveu pela demora em achar e citar o devedor. O STJ retirou a condenação: não achar o devedor é como não achar bens, e a execução acaba sem custas nem honorários.",
+   "trecho": "não há sentido em atribuir ao credor exequente o ônus sucumbencial pela impossibilidade de localização do executado"
+  },
+  "STJ-1460639": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A execução prescreveu pela demora em citar o devedor, e o credor foi condenado em honorários. O STJ retirou a condenação: desde a Lei 14.195/2021, a prescrição reconhecida no curso da execução encerra o processo sem ônus, se a sentença for posterior a 26/8/2021.",
+   "trecho": "proferida após 26/8/2021, impõe-se a isenção de ônus prevista no art. 921, § 5º, do CPC"
+  },
+  "STJ-956291": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A execução acabou porque a dívida prescreveu. O STJ não conheceu do recurso e reafirmou que, nesse caso, não cabem honorários contra o credor, pelo princípio da causalidade.",
+   "trecho": "INCABÍVEL A FIXAÇÃO DE HONORÁRIOS SUCUMBENCIAIS EM DESFAVOR DO CREDOR"
+  },
+  "TJSC-321796417201385964680074031177": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A execução fiscal prescreveu antes da citação por demora da própria Fazenda. O TJSC manteve honorários contra ela: o Tema 1.229 do STJ trata da prescrição intercorrente, e aqui a prescrição foi direta.",
+   "trecho": "sua extinção decorreu da perda da pretensão executiva no curso do processo, por fato imputável à própria Fazenda Pública"
+  },
+  "TJSC-321792532842535323960705926196": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A execução acabou por prescrição direta, e uma das devedoras queria que a credora pagasse custas e honorários. O TJSC negou, seguindo a orientação recente do STJ sobre o art. 921, § 5º, do CPC.",
+   "trecho": "AFASTOU A CONDENAÇÃO DA PARTE EXEQUENTE AO PAGAMENTO DAS CUSTAS PROCESSUAIS E DOS HONORÁRIOS ADVOCATÍCIOS"
+  },
+  "TJSC-321787940133674993649275249938": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A execução prescreveu pela demora em citar o devedor. O TJSC manteve a extinção sem honorários para ninguém: seguindo o STJ, tratou igual a falta de bens e a não localização do devedor, com sentença posterior a 26-8-2021.",
+   "trecho": "SENTENÇA EXTINTIVA PROFERIDA APÓS 26-8-2021. EXTINÇÃO SEM ÔNUS PARA AS PARTES"
   }
  },
  "resumo": {
-  "frase": "Mesmo quando o processo termina sem julgamento do mérito por perda superveniente do objeto, paga honorários advocatícios quem tornou a ação necessária, e não apenas quem formalmente perdeu. A regra tanto condena o réu que só cumpriu a obrigação depois do processo quanto poupa o credor na prescrição ou pune o autor que ajuizou ação desnecessária ou duplicada.",
+  "frase": "Paga os honorários do advogado quem tornou o processo necessário, mesmo sem julgamento do pedido. Se o réu só resolveu o problema depois da ação, paga ele. Se o autor entrou sem precisar ou desistiu depois da citação, paga o autor. Se a cobrança prescreveu no caminho, em regra ninguém paga.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Perda superveniente do objeto",
-    "texto": "Pelo art. 85, § 10, do CPC, a extinção sem mérito por perda superveniente do objeto não elimina os honorários: responde quem deu causa à ação [STJ-958320] [STJ-1523373]. Nos casos lidos, o réu pagou honorários quando desocupou o imóvel só depois do processo [TJSC-321692222517415501162397483712] [TJSC-321697048784508641468994620940], quando a negativa do plano de saúde gerou a ação encerrada pelo falecimento do paciente [TJSC-321688596795589623092563425973] ou quando a seguradora pediu a penhora que motivou embargos de terceiro encerrados por acordo [TJSC-321764260454557226806122554068]."
+    "titulo": "A regra: paga quem deu motivo ao processo",
+    "texto": "\"Causalidade\" é perguntar quem tornou o processo necessário. Quando a ação acaba porque o pedido perdeu a utilidade (\"perda do objeto\"), o art. 85, § 10, do CPC cobra os honorários de quem deu causa a ela [STJ-958320] [STJ-1523373]. O réu pagou quando só saiu do imóvel depois de processado [TJSC-321692222517415501162397483712] [TJSC-321697048784508641468994620940], quando o plano de saúde negou o tratamento e o paciente morreu durante a ação [STJ-940474] [TJSC-321688596795589623092563425973] e quando o município só reconheceu o direito com a ação já aberta [TJSC-321764701602061825442378722670]. Se a cobrança acaba porque a dívida entrou na recuperação judicial da devedora, o credor não paga [STJ-1505303] [STJ-1485851], e o TJSC cobrou da devedora [TJSC-321759423738722975039165599577] [TJSC-321753800077348804949280863701]."
    },
    {
-    "titulo": "Recuperação judicial do devedor",
-    "texto": "Quando a ação de cobrança, execução ou pedido de falência é extinto sem mérito porque o crédito foi incluído na recuperação judicial da devedora, o credor não pode ser condenado em honorários [STJ-1485851] [STJ-000908715]. Nos casos lidos no TJSC, os encargos sucumbenciais foram invertidos diretamente contra a empresa executada, mesmo quando a execução foi ajuizada após o processamento da recuperação [TJSC-321759423738722975039165599577] [TJSC-321753800077348804949280863701]."
+    "titulo": "Quando paga quem entrou com a ação",
+    "texto": "O autor paga se foi à Justiça sem necessidade ou sem razão. Isso ocorreu na renovação de aluguel já acertada em contrato assinado antes da citação [TJSC-321797248158056225320114589150], na cobrança repetida em dois processos [TJSC-321791556830483561769858071379], no pedido de ligação de energia sem os documentos exigidos [TJSC-321771620595101926007989310612] e na cobrança de dívida já prescrita [TJSC-321797508962191120762940303522]. A causa se mede no momento em que a ação foi proposta: o réu não paga por fato futuro e incerto que não provocou [STJ-939346]. E quem ganha só uma parte pequena do que pediu também paga: a causalidade não impede dividir a conta pelo que cada um perdeu [TJSC-321797528754460349952294727971]."
    },
    {
-    "titulo": "Prescrição intercorrente e desistência por falta de bens",
-    "texto": "Na execução extinta por prescrição intercorrente ou direta, a causalidade recai sobre o devedor inadimplente, impedindo condenar o credor em honorários — inclusive na execução fiscal com exceção de pré-executividade resistida pela Fazenda, conforme decidiu a Corte Especial do STJ [STJ-000919514] [STJ-937755] [TJSC-321788468483961630904519350084]. No TJSC, houve decisões atribuindo o ônus aos executados [TJSC-321694134852322991423593038668] [TJSC-321683817679942256683515857059], mas também decisões afastando qualquer condenação em honorários na prescrição e na desistência por falta de bens [TJSC-321788468483961630904519350084] [TJSC-321739487656482272938511906019]."
+    "titulo": "Desistência: antes e depois da citação",
+    "texto": "Quem desiste depois de o réu ser citado ou se defender paga os honorários (art. 90 do CPC) [STJ-1521078] [TJSC-321781816821548541407040767337] [TJSC-321778192027079501136966021082]. Antes da citação e sem defesa, o TJSC dispensou a verba [TJSC-321785442306528579457201099931]. Há exceções. Se o credor desiste porque o devedor não tem bens, ele não paga: o TJSC, em 2025, não fixou honorários para ninguém [TJSC-321739487656482272938511906019], e a Quarta Turma do STJ, em novembro de 2026, passou a conta para o devedor [STJ-1515375]. Se a desistência veio de acordo e pagamento feitos depois da ação, paga quem devia [TJSC-321787327889248660154958139467]."
    },
    {
-    "titulo": "Quando o autor paga os honorários",
-    "texto": "Os honorários ficam com o autor se ele ajuizou ação sem necessidade ou sem prova de resistência do réu, como na renovatória com aditivo negociado antes da citação [TJSC-321797248158056225320114589150], na inclusão de corré colaborativa em adjudicação compulsória [TJSC-321797611979333978977836072858], na produção antecipada de prova que podia esperar a ação principal [TJSC-321713217762639565483906319075] ou no cumprimento de sentença duplicado [TJSC-321791556830483561769858071379]. O autor também responde quando não prova acordo alegado [STJ-930365] ou omite baixa cadastral que gerou execução fiscal [TJSC-321717591896829961302604002866]."
+    "titulo": "Dívida que prescreveu",
+    "texto": "Prescrição intercorrente é a que ocorre com o processo já em andamento. Na execução fiscal, o STJ fixou em outubro de 2024 (Tema 1229) que ela não gera honorários contra a Fazenda, e em 2025 que isso vale mesmo se a Fazenda resistiu [STJ-000919514] [STJ-1505066]. Nas execuções comuns, se a sentença é posterior a 26/8/2021, o processo acaba sem ônus para ninguém, até quando o atraso foi para achar e citar o devedor (Lei 14.195/2021) [STJ-1460639] [STJ-1515319] [TJSC-321787940133674993649275249938]. É diferente se o título já estava prescrito quando a execução começou: aí paga o credor [STJ-000910211]. O TJSC também cobrou da Fazenda quando a execução fiscal prescreveu por demora dela em conseguir a citação [TJSC-321796417201385964680074031177]."
    },
    {
-    "titulo": "Limites do recurso ao STJ e sucumbência recíproca",
-    "texto": "No STJ, rever quem deu causa ao processo quando isso depende de fatos e provas esbarra na Súmula 7 [STJ-902423086] [STJ-930365] [STJ-1505551]. Já em ação julgada parcialmente procedente, o TJSC destacou que a causalidade não afasta a divisão proporcional das despesas pelo decaimento efetivo de cada parte, mantendo honorários ao réu vencedor nos pedidos rejeitados [TJSC-321797630292295406864025526465] [TJSC-321797528754460349952294727971]."
+    "titulo": "Execução fiscal paga ou cancelada",
+    "texto": "Quem paga o imposto depois que a execução fiscal foi aberta, ainda que antes da citação, também deve honorários: é a tese do Tema 1413 do STJ, de junho de 2026, e o TJSC já decidia assim [TJSC-321756720201621369855789453532]. Não se cobra de novo se a verba já entrou no pagamento [TJSC-321796154430588055224484405833]. Se é o poder público que cancela a dívida, vale o Tema 143: paga quem errou. Foi o ente público quando cobrou em dobro ou cancelou só depois da defesa [STJ-1441891] [STJ-1525522] [TJSC-321795630544006929035254606832], e a empresa quando o erro estava na escrituração dela [STJ-1482407]. Cobrar dívida que já estava paga também gera honorários contra o ente público [TJSC-321788207897450327257193239213]."
+   },
+   {
+    "titulo": "Bem de terceiro bloqueado por engano",
+    "texto": "Embargos de terceiro são a ação de quem não é parte no processo, mas teve um bem bloqueado. Pela Súmula 303 e pelo Tema 872 do STJ, paga quem causou o bloqueio. Costuma ser o comprador que não registrou a compra, mesmo quando ele vence [STJ-1438594] [STJ-1464965]. O credor paga se insiste no bloqueio depois de saber da venda [TJSC-321797630292295406864022580496]. A regra vale também quando esses embargos acabam sem julgamento: o credor pagou por ter pedido a penhora ou resistido [TJSC-321764260454557226806122554068] [TJSC-321790269705295458564638842377], e ninguém pagou quando ele não resistiu [TJSC-321779467254072399350685477718]."
    }
   ],
   "favor": [
    "STJ-958320",
-   "STJ-1523373",
+   "STJ-940474",
    "TJSC-321692222517415501162397483712",
    "TJSC-321697048784508641468994620940",
-   "TJSC-321688596795589623092563425973",
-   "TJSC-321759423738722975039165599577"
+   "TJSC-321764701602061825442378722670",
+   "TJSC-321756720201621369855789453532"
   ],
   "contra": [
    "STJ-000919514",
-   "STJ-930365",
-   "TJSC-321788468483961630904519350084",
+   "STJ-1521078",
+   "STJ-1441891",
    "TJSC-321797248158056225320114589150",
    "TJSC-321791556830483561769858071379",
-   "TJSC-321797611979333978977836072858"
+   "TJSC-321771620595101926007989310612"
   ],
   "tribunais": {
-   "STJ": "Aplica a causalidade na extinção sem mérito por perda superveniente do objeto, inclusive em ação cautelar e por falecimento do autor [STJ-958320] [STJ-1523373]. Afasta honorários contra o credor na recuperação judicial e na prescrição intercorrente em execução fiscal, mesmo se a Fazenda resistiu [STJ-1485851] [STJ-000919514], mas mantém condenação do autor se não revê fatos pela Súmula 7 [STJ-902423086] [STJ-930365].",
-   "TJSC": "Condena o réu quando a perda do objeto decorre de ato dele ou de sua recuperação judicial [TJSC-321692222517415501162397483712] [TJSC-321759423738722975039165599577]. Afasta honorários contra o credor na prescrição e na desistência por falta de bens [TJSC-321788468483961630904519350084] [TJSC-321739487656482272938511906019] e imputa a verba ao autor que propôs ação sem necessidade ou duplicada [TJSC-321797248158056225320114589150] [TJSC-321791556830483561769858071379].",
+   "STJ": "Cobra os honorários de quem deu causa à ação que perdeu o objeto [STJ-958320] [STJ-940474]. Livra o credor na prescrição intercorrente da execução fiscal (Tema 1229) [STJ-000919514], na recuperação judicial do devedor [STJ-1505303] e na desistência por falta de bens [STJ-1515375]. Se apontar o responsável depende de provas, não reexamina o caso [STJ-1505551].",
+   "TJSC": "Segue a mesma regra. Cobra do réu que só resolveu o problema depois de processado [TJSC-321692222517415501162397483712] [TJSC-321764701602061825442378722670] e do autor que entrou sem necessidade ou desistiu depois da citação [TJSC-321797248158056225320114589150] [TJSC-321781816821548541407040767337]. Na execução comum que prescreveu, seguiu o STJ e não fixou honorários para ninguém [TJSC-321787940133674993649275249938].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais seguem a mesma diretriz de impor honorários a quem tornou o processo necessário na perda do objeto e de poupar o credor na prescrição e na recuperação judicial. No STJ, porém, a discussão sobre quem de fato deu causa ao litígio costuma parar na Súmula 7."
+   "comparacao": "Os dois aplicam a mesma regra: paga quem tornou o processo necessário, e o credor fica livre quando a cobrança prescreve no caminho ou esbarra na recuperação judicial do devedor. Muda o papel: quando saber quem deu causa depende de provas, o STJ não reexamina, e vale a conclusão do tribunal de origem."
   }
  },
  "retrato": {
@@ -278,6 +582,9 @@
    }
   },
   "precedentes": {
+   "Súmula 153": "vigente",
+   "Súmula 303": "vigente",
+   "Tema 143": "com tese (2009-09-23)",
    "Tema 872": "com tese (2016-09-14)",
    "Tema 961": "com tese (2021-03-10)",
    "Tema 1229": "com tese (2024-10-09)",

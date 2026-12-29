@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STF-sjur582289": {
    "quem": null,
@@ -12,27 +12,39 @@
    "lado": "neutro",
    "nota": "O TJSC negou a liminar de creditamento de ICMS sobre insumos de laticínios: faltou prova suficiente da essencialidade, que exigia perícia, e a futura extinção do imposto em 2033 não demonstrou urgência por si só.",
    "trecho": "RISCO DECORRENTE DA FUTURA EXTINÇÃO DO ICMS SOMENTE EM 2033"
+  },
+  "STF-sjur559682": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O STF manteve os descontos de ICMS e de IPI para agrotóxicos e a regra da Emenda 132/2023 que permite imposto menor para insumos agropecuários. Para o tribunal, o IBS e a CBS foram criados para simplificar e ser neutros, sem a função de estimular ou desestimular produtos.",
+   "trecho": "a previsão de alíquotas diferenciadas visa manter a distribuição da carga tributária pré-reforma, não possuindo finalidade extrafiscal"
   }
  },
  "resumo": {
-  "frase": "A nova tributação do consumo está em transição. Os julgados encontrados resolvem questões pontuais sobre benefícios e tributos anteriores; ainda não permitem uma conclusão geral sobre a aplicação de todas as novas regras.",
+  "frase": "A mudança ainda está em transição e há poucas decisões. O STF já derrubou a exclusão automática de pessoas com deficiência leve e de autistas de nível 1 do benefício na compra de carro e manteve o imposto menor para insumos do campo. Ainda não há resposta geral dos tribunais sobre as novas regras.",
   "conclusivo": false,
   "pontos": [
    {
-    "titulo": "Benefício na compra de automóvel",
-    "texto": "O STF considerou inválida a exclusão prévia de pessoas com deficiência leve e de pessoas autistas de nível 1 baseada apenas nessa classificação. A redução das alíquotas não é automática: os demais requisitos legítimos continuam sujeitos à análise do caso. [STF-sjur582289]"
+    "titulo": "Compra de carro por pessoa com deficiência ou autismo",
+    "texto": "Em agosto de 2026, o STF considerou inválido deixar de fora, só pela classificação, quem tem deficiência leve ou autismo de nível 1. O benefício é a alíquota zero do IBS e da CBS, os dois tributos novos sobre o consumo. O direito não é automático: os outros requisitos da lei continuam sendo conferidos caso a caso. [STF-sjur582289]"
    },
    {
-    "titulo": "Condições e renovação do benefício",
-    "texto": "No mesmo julgamento, foram preservados os critérios objetivos que o STF considerou constitucionais. O tribunal também admitiu intervalos distintos para renovar o benefício de taxistas e de pessoas com deficiência ou autistas, devido às características do uso profissional do veículo. [STF-sjur582289]"
+    "titulo": "Prazo para usar o benefício de novo",
+    "texto": "No mesmo julgamento, o STF aceitou que o taxista possa trocar de carro com o benefício em prazo menor do que a pessoa com deficiência ou autismo. O motivo é o desgaste maior do carro usado no trabalho. Outros critérios objetivos da Lei Complementar 214/2025 também foram mantidos. [STF-sjur582289]"
+   },
+   {
+    "titulo": "Agrotóxicos e outros insumos do campo",
+    "texto": "Em dezembro de 2025, o STF manteve os descontos de ICMS e de IPI para agrotóxicos e a regra da Emenda 132/2023 que permite imposto menor para insumos agropecuários. Para o tribunal, o IBS e a CBS foram criados para simplificar e ser neutros, e não para estimular ou desestimular um produto. A decisão ressalva que isso não é carta branca e que o descumprimento da lei pode ser levado à Justiça. [STF-sjur559682]"
    },
    {
     "titulo": "Créditos de ICMS durante a transição",
-    "texto": "O TJSC não concedeu tutela provisória sobre créditos de ICMS relativos a insumos de uma indústria de laticínios. A essencialidade dos produtos precisava ser esclarecida por prova técnica, e a extinção do ICMS somente em 2033 não bastou para demonstrar urgência. A decisão não resolveu definitivamente o direito aos créditos. [TJSC-321765909120362596989727689394]"
+    "texto": "O TJSC negou uma liminar sobre créditos de ICMS na compra de insumos de uma indústria de laticínios. Faltava perícia para saber se os produtos eram essenciais, e o fim do ICMS só em 2033 não bastou para mostrar urgência. A decisão não resolveu de vez o direito aos créditos. [TJSC-321765909120362596989727689394]"
    }
   ],
   "favor": [],
-  "contra": []
+  "contra": [
+   "STF-sjur559682"
+  ]
  },
  "retrato": {
   "ate": "2026-08-03",
