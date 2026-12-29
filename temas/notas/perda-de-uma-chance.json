@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-27",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-000873818": {
    "quem": "autor",
@@ -154,7 +154,7 @@
   "TJSC-321773851734674822113051190143": {
    "quem": "autor",
    "lado": "contra",
-   "nota": "A candidata de concurso municipal recorreu contra a improcedência e ganhou dano moral de R$ 15.000,00 por discriminação de um jurado, mas perdeu quanto à perda de uma chance. O tribunal afastou essa tese porque, mesmo excluídas as notas do jurado parcial, não havia chance real de mudar o resultado.",
+   "nota": "Candidata trans num concurso municipal de rainha e princesa recorreu e ganhou dano moral de R$ 15.000,00 pela discriminação de um jurado. A perda de uma chance foi negada: mesmo sem as notas desse jurado, não havia chance séria e real de mudar o resultado.",
    "trecho": "Ausente probabilidade séria e real de alteração do resultado com a exclusão das notas do jurado impugnado, não se configuram os requisitos da responsabilidade pela perda de uma chance."
   },
   "TJSC-321797630292295406863976840484": {
@@ -177,70 +177,288 @@
   },
   "TJSC-321797366780568307996007151927": {
    "quem": "reu",
-   "lado": "contra",
+   "lado": "neutro",
    "nota": "A ré recorreu contra a condenação pela morte de paciente menor após procedimento odontológico, pedindo subsidiariamente limitar a reparação à perda de uma chance, mas perdeu nesse ponto. O tribunal afastou a teoria e manteve R$ 200.000,00 por genitor porque a demora no suporte contribuiu diretamente para o óbito.",
    "trecho": "A teoria da perda de uma chance terapêutica não substitui a responsabilidade pelo dano final quando demonstrada contribuição causal efetiva"
+  },
+  "STJ-000879566": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Compradores de um imóvel perderam um financiamento com juros menores porque as hipotecas não foram canceladas no tempo certo, e a taxa subiu. O STJ manteve a indenização pela perda de uma chance, porque ficou demonstrado que o resultado seria melhor para eles.",
+   "trecho": "demonstrado que o resultado seria favorável para os recorridos, aplicável a teoria da perda de uma chance e, via de consequência, procedente a pretensão ressarcitória"
+  },
+  "STJ-1521149": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Paciente com leucemia: não foi pedido um exame essencial, e a autorização do transplante demorou. O tribunal local reconheceu o erro médico, a perda de uma chance e a responsabilidade do plano de saúde. O STJ não reexaminou as provas nem o valor do dano moral (Súmula 7).",
+   "trecho": "A revisão das conclusões sobre erro médico, nexo causal, responsabilidade civil da operadora e aplicação da teoria da perda de uma chance demanda reexame de fatos e provas"
+  },
+  "STJ-959533": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Ação contra advogado por perda de uma chance. O STJ não reexaminou as provas e manteve a decisão local. Lembrou que perder um prazo não gera indenização automática: é preciso ver, no caso concreto, se o cliente tinha chance real de ganhar. A ementa não diz qual lado recorreu.",
+   "trecho": "A responsabilidade civil do advogado por perda de uma chance não é automática pela perda de prazo, exigindo a análise concreta da probabilidade real de êxito"
+  },
+  "STJ-1450664": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Ação contra advogado que perdeu o prazo de uma apelação. O STJ não reexaminou as provas (Súmula 7) e repetiu a regra: é preciso demonstrar que o recurso, se feito a tempo, tinha chance séria e real de sucesso. A ementa não diz qual lado recorreu.",
+   "trecho": "exigindo-se a demonstração de que o recurso, se interposto a tempo e modo, detinha séria e real probabilidade de êxito"
+  },
+  "STJ-1514796": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cliente de uma assessoria financeira conseguiu desfazer o contrato, com devolução em dobro e dano moral, mas não a indenização pela perda de uma chance. O STJ manteve: a oportunidade se perdeu porque o próprio cliente escolheu não pagar as parcelas, e não se provou chance séria de sucesso.",
+   "trecho": "não há perda de uma chance quando o próprio devedor, por decisão livre e consciente, opta pelo inadimplemento"
+  },
+  "STJ-951502": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Advogados perderam prazos, e os clientes foram condenados a pagar honorários acima do limite legal de 20%. O STJ manteve a condenação dos advogados a pagar o excesso: havia chance séria e real de baixar esse valor. O dano moral dado pelo tribunal local também ficou.",
+   "trecho": "a teoria da perda de uma chance incide quando há probabilidade séria e real de minoração da sucumbência"
+  },
+  "STJ-000910501": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma cirurgia indicada como urgente demorou sem justificativa, e o paciente ficou cego. O STJ ficou do lado do paciente: a perícia confirmou a chance perdida de estabilizar o olho. Basta ligar a demora à chance perdida, sem precisar provar que ela causou a cegueira.",
+   "trecho": "o nexo causal a ser demonstrado é aquele existente entre a conduta ilícita e a chance perdida, sendo desnecessário que esse nexo se estabeleça diretamente com o dano final"
+  },
+  "STJ-000877528": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Bebê de nove meses, já com doença no pulmão, teve pneumonia diagnosticada e não foi internado, contra a orientação do Ministério da Saúde. O STJ restabeleceu a condenação do Distrito Federal pela morte: com a internação, ela poderia ter sido evitada. Outro pedido dos pais foi negado.",
+   "trecho": "tivesse sido oportunamente internada na unidade hospitalar, sua morte poderia ter sido evitada"
+  },
+  "STJ-804226": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Advogados deixaram um processo correr quase três anos sem nenhuma defesa, e os clientes foram condenados a pagar R$ 947.904,20. O STJ viu 50% de chance de um resultado melhor e fixou a indenização em quinhentos mil reais. Retirou o dano moral, por não haver ofensa pessoal.",
+   "trecho": "retirou destes a chance real e séria de obterem uma prestação jurisdicional que lhes fosse mais favorável"
+  },
+  "STJ-959913": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Um advogado foi processado porque a cobrança trabalhista do cliente prescreveu. O STJ restabeleceu a sentença que negou a indenização: a renúncia do advogado não exige forma especial, basta provar que o cliente soube dela, e a chance perdida precisa ser séria, real e com probabilidade concreta.",
+   "trecho": "pressupõe que a oportunidade perdida seja séria, real e dotada de concreta probabilidade de êxito, afastando-se a reparação de expectativas meramente hipotéticas"
+  },
+  "STJ-000820867": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O atendente do SAMU recusou socorro a uma vítima de parada cardíaca, que morreu. O tribunal local tinha baixado a indenização para R$ 10 mil. O STJ partiu de 300 salários mínimos, aplicou os 20% de chance de sobreviver e fixou R$ 60 mil: o desconto pela chance só pode ser feito uma vez.",
+   "trecho": "Adotado o parâmetro inferior de 300 salários mínimos e aplicado o percentual de 20% pela chance de sobrevivência da vítima de ataque cardíaco, a indenização é fixada em R$ 60 mil."
+  },
+  "STJ-1475534": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Advogado foi negligente numa ação trabalhista: faltaram informação ao cliente e comparecimento à audiência. O STJ manteve a decisão local: há dano moral pela falha, mas não indenização pelo que se deixou de ganhar, porque não ficou demonstrada a probabilidade concreta de vencer aquela ação.",
+   "trecho": "reconhecida a culpa profissional, o dano material não foi comprovado de forma concreta"
+  },
+  "TJSC-321758833333682329457069960153": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Clínica processou advogados por não recorrerem sobre valores antigos. O TJSC entendeu que o prazo é de dez anos, mas já tinha passado, e a perda de uma chance não foi indenizada. Os advogados pagam os prejuízos de uma cobrança feita a mais e R$ 10.000,00 de dano moral, pela penhora de aparelhos.",
+   "trecho": "RESPONSABILIDADE CONTRATUAL DE ADVOGADOS. INCIDÊNCIA DO PRAZO DECENAL PREVISTO NO ART. 205 DO CC/2002"
+  },
+  "TJSC-321794935123747953533116113023": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Empresa culpou o ex-advogado por ter faltado a uma audiência trabalhista e sido condenada. O TJSC negou: ele avisou do fim do contrato cerca de quatro meses antes, e não ficou provado que as testemunhas mudariam o resultado, que também se apoiou em documentos.",
+   "trecho": "não houve comprovação objetiva de que a produção de prova oral conduziria, com probabilidade relevante, à improcedência ou significativa redução da condenação"
+  },
+  "TJSC-321782499437931768208623724668": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cliente culpou o advogado por não conseguir a aposentadoria. O TJSC negou: não se provou de quem foi a falha na entrega dos documentos, e a ação foi perdida por várias deficiências de prova. Ganhar depois outra ação, com pedido diferente, não mostra que a primeira daria certo.",
+   "trecho": "Êxito posterior em ação previdenciária com objeto diverso não demonstra, por si, que a demanda originária teria resultado favorável."
+  },
+  "TJSC-321783446082764944888967294717": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O Estado demorou a cumprir a ordem judicial de fazer uma cirurgia de câncer, e a paciente morreu. O TJSC manteve R$ 40.000,00 de dano moral: a perícia mostrou chance real de viver mais e melhor, mesmo sem dar para dizer que a demora causou a morte.",
+   "trecho": "O laudo pericial que reconhece a existência de chance real de prolongamento de sobrevida e melhora da qualidade de vida legitima a reparação civil"
+  },
+  "TJSC-321770829613190752484959153990": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Paciente do SUS morreu depois de uma cirurgia de vesícula. A operação foi correta, mas a reavaliação e a transferência demoraram. O TJSC manteve a condenação do Município e do hospital pela perda de uma chance e aumentou o dano moral do marido, que a sentença tinha fixado baixo.",
+   "trecho": "A falha no serviço médico-hospitalar reduziu significativamente as chances de evolução clínica favorável da paciente, caracterizando a perda de uma chance terapêutica"
+  },
+  "TJSC-321780079561196608724890358324": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A cliente já tinha ganhado o benefício da previdência, mas o advogado não fez a cobrança nem a avisou. O TJSC mandou pagar o prejuízo inteiro: não se pode exigir que ela fiscalize o trabalho dele. O prazo de dez anos conta de quando ela soube do dano. Não houve dano moral.",
+   "trecho": "não se pode exigir do mandante a fiscalização técnica contínua da atuação do advogado"
+  },
+  "TJSC-321766087169572514487742337243": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Demora em descobrir um glaucoma terminou em perda total da visão. O paciente pediu aumento do dano moral, mas o TJSC manteve o valor: a indenização cobre só a chance perdida de tratamento, porque a demora não foi a causa direta da cegueira.",
+   "trecho": "INDENIZAÇÃO LIMITADA À OPORTUNIDADE FRUSTRADA DE TRATAMENTO."
+  },
+  "TJSC-321793031002000668283656869708": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cliente disse que o advogado não avisou a tempo que era preciso outra ação para anular a doação de um imóvel. O TJSC negou: a falta de aviso não foi provada, e a chance de ganhar era incerta, porque não havia prova de que a cliente ajudou a pagar o imóvel.",
+   "trecho": "ausência de prova concreta acerca da participação econômica da parte autora afastam a probabilidade elevada de sucesso da demanda frustrada"
+  },
+  "TJSC-321674831657267189098927350112": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Construtor trocou serviço por um dos dois sobrados que faria no terreno e disse que perdeu a venda porque a dona escondeu um processo sobre o imóvel. O TJSC negou: não ficou demonstrada chance séria e real de vender o sobrado.",
+   "trecho": "CHANCE SÉRIA E REAL DE VENDA DO SOBRADO NÃO DEMONSTRADA NOS AUTOS."
+  },
+  "TJSC-321791384337424297600796590324": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Empresa disse que perdeu a venda de um imóvel porque um aviso de processo continuou na matrícula depois do fim da ação. O TJSC negou: não havia prova segura de que o negócio existia, de que era viável nem de que falhou por causa do aviso.",
+   "trecho": "AUSÊNCIA DE PROVA SEGURA ACERCA DA EFETIVA EXISTÊNCIA DO NEGÓCIO, DE SUA VIABILIDADE CONCRETA E DO NEXO CAUSAL"
+  },
+  "TJSC-321723560986347604558470269051": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O advogado deixou passar o prazo para cobrar do INSS um valor já ganho na Justiça. O TJSC manteve a indenização pela perda de uma chance, mas reduziu o valor: o cliente ficou décadas sem procurar notícias do processo e contribuiu para a perda.",
+   "trecho": "OCORRÊNCIA DA PRESCRIÇÃO QUE RETIROU DA PARTE AUTORA A CHANCE SÉRIA E REAL DE RECEBER OS VALORES RECONHECIDOS NA SENTENÇA TRANSITADA EM JULGADO."
+  },
+  "TJSC-321781642067212315488716104494": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Paciente cortou o dedo, foi bem atendido na urgência, mas saiu sem encaminhamento nem aviso de que precisava de especialista em até 30 dias. Ficou com sequela. O TJSC condenou o Município a pagar R$ 15.000,00 de dano moral e pensão de 1/3 do salário mínimo.",
+   "trecho": "A ausência de informação clara e de encaminhamento especializado configura falha do serviço público quando impede o acesso tempestivo ao tratamento indicado."
+  },
+  "TJSC-321787746604265635518856171606": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Paciente atendida por intoxicação com remédios morreu depois da alta. O TJSC negou a indenização: o tratamento da intoxicação foi correto, e a falha apontada pela perícia, em outro ponto do atendimento, não causou a morte nem diminuiu a chance de sobreviver.",
+   "trecho": "Demonstração de que a omissão estatal não deu causa à morte nem reduziu chance concreta de sobrevivência."
+  },
+  "TJSC-321771002929268277273468642117": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Depois de três idas ao posto de saúde, o paciente buscou atendimento particular, foi operado na hora e perdeu parte da função do coração. O TJSC manteve o dano moral: a doença já existia, mas o erro no diagnóstico diminuiu a chance de um resultado melhor na cirurgia.",
+   "trecho": "o erro de diagnóstico do corpo clínico do Município reduziu as chances do autor de obter atendimento imediato e diminuir ou eliminar a redução funcional do órgão"
+  },
+  "TJSC-321797514375151590248444733627": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Candidato foi eliminado de concurso porque o laboratório fez um exame toxicológico fora das exigências do edital. O TJSC manteve R$ 15.000,00 de dano moral e R$ 190,00 de gastos, mas não deu indenização pela chance de entrar na carreira, que precisa ser séria e demonstrada.",
+   "trecho": "A indenização pela perda de uma chance exige oportunidade séria, real e objetivamente demonstrável de obtenção da vantagem pretendida"
+  },
+  "TJSC-321796920897327262320982686512": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Recém-nascida ficou tempo demais em lugar sem estrutura, sem prova de que tentaram transferi-la a tempo. O réu dizia que o caso era só de perda de uma chance. O TJSC manteve a responsabilidade pelo dano final: a conduta contribuiu para a morte, e essa teoria não foi a base da condenação.",
+   "trecho": "A referência à redução das oportunidades terapêuticas não caracteriza aplicação autônoma da teoria da perda de uma chance quando a responsabilidade decorre de conduta culposa"
+  },
+  "TJSC-321796990496845088113402513349": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O advogado perdeu o prazo da ação trabalhista e deixou a cliente achar, por muito tempo, que havia processo. O TJSC negou a perda de uma chance: só o vínculo de emprego não mostra o que ela ganharia. Mas aumentou o dano moral de R$ 3.000,00 para R$ 10.000,00, pela quebra de confiança.",
+   "trecho": "A mera demonstração do vínculo empregatício não permite estimar as perspectivas de acolhimento das diversas parcelas que seriam postuladas na reclamação trabalhista"
+  },
+  "TJSC-321777548921005529403928343395": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Advogados tinham a procuração e os documentos, mas deixaram passar o prazo da ação trabalhista. O TJSC manteve a indenização de 50% do que se calcula que o cliente ganharia: os papéis da rescisão indicavam verbas não pagas. Não houve dano moral.",
+   "trecho": "Mostra-se adequada a fixação da indenização em percentual correspondente à probabilidade de êxito da demanda frustrada, estabelecida em 50%"
+  },
+  "TJSC-321783338044156299449922627302": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A portaria do prédio recebeu cartas da Justiça e não as entregou, e a empresa foi condenada sem se defender. O TJSC comparou com um processo parecido em que houve defesa e fez o condomínio pagar metade da diferença, R$ 12.780,93. O dano moral foi retirado.",
+   "trecho": "a reparação deve ser limitada a 50% da diferença apurada, isto é, a R$ 12.780,93, correspondente à oportunidade processual concretamente frustrada"
+  },
+  "TJSC-321751975784453058079443608291": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A faculdade demorou quase dois anos para entregar o diploma, e a ex-aluna perdeu a vaga para a qual já tinha sido aprovada. O TJSC manteve R$ 10.000,00 de dano moral e o pagamento do que ela deixou de ganhar, pela perda de uma chance profissional concreta.",
+   "trecho": "impediu a autora de assumir vaga para a qual aprovada em processo seletivo, configurando a perda de uma chance profissional concreta"
+  },
+  "TJSC-321690308403777325041699207219": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Candidato aprovado em primeiro lugar não foi nomeado porque o Município suspendeu o concurso depois de um acordo com o Ministério Público. O TJSC negou a indenização: a suspensão foi legítima e justificada, e só recebe salário quem de fato trabalha no cargo.",
+   "trecho": "REMUNERAÇÃO CONDICIONADA AO EFETIVO EXERCÍCIO DO CARGO, SOB PENA DE ENRIQUECIMENTO SEM CAUSA."
+  },
+  "TJSC-321760618866069687274629103563": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Candidata pagou a inscrição no prazo, mas o nome não estava na lista e ela não pôde fazer a prova. O TJSC manteve a falha da organizadora, mas negou a perda de uma chance: havia uma só vaga e vários candidatos, sem demonstração concreta de que ela passaria.",
+   "trecho": "AUSÊNCIA DE DEMONSTRAÇÃO CONCRETA DA PROBABILIDADE DE ÊXITO NO CERTAME, QUE OFERTAVA APENAS UMA VAGA E CONTAVA COM VÁRIOS CANDIDATOS."
+  },
+  "TJSC-321755035530984507898935098111": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Criança morreu num hospital do SUS sem cuidados intensivos e sem que se buscasse vaga de UTI. O TJSC manteve a condenação pela perda da chance de sobreviver, com pensão, mas reduziu o dano moral para R$ 50.000,00 para cada um dos pais, por se tratar de chance.",
+   "trecho": "A ausência de cuidados intensivos e de busca por leito de UTI configura falha técnica apta a ensejar indenização por perda de chance de sobrevivência."
   }
  },
  "resumo": {
-  "frase": "Cabe indenização quando a conduta culposa ou omissiva frustra uma oportunidade concreta e provável de obter um benefício ou evitar um prejuízo, não bastando mera expectativa ou possibilidade remota. O valor deve ser proporcional à chance perdida e inferior ao do resultado final, salvo quando a falha contribuiu diretamente para esse resultado.",
+  "frase": "Perder uma chance é ficar sem uma oportunidade de ganhar algo, ou de evitar um prejuízo, por falha de outra pessoa. Dá direito a indenização quando a chance era séria e real, apoiada em provas. Esperança distante não basta. Em regra, o valor é menor que o ganho ou o prejuízo final.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Chance séria e real, não mera expectativa",
-    "texto": "Nos dois tribunais, não basta perder uma possibilidade remota ou hipotética: é preciso provar probabilidade concreta de alcançar o resultado favorável [STJ-000873818] [TJSC-321774645263282379675046908322]. Nos casos lidos do TJSC sobre negócios e concursos, o pedido foi negado quando havia apenas tratativas sem aceite em vendas ou corretagem [TJSC-321792611792015229048980554469] [TJSC-321797630292295406863976840484], falta de cumprimento de requisito do edital [TJSC-321716304760239307288819038444] ou ausência de prova de que a exclusão de um jurado parcial mudaria o resultado [TJSC-321773851734674822113051190143]. Mesmo quando a perda de uma chance é afastada, pode caber dano moral por outro ilícito comprovado, como a discriminação na banca [TJSC-321773851734674822113051190143]."
+    "titulo": "O que é uma chance séria e real",
+    "texto": "A chance pode ser de ganhar algo ou de evitar um prejuízo [STJ-000879566]. Possibilidade remota não conta [STJ-000873818] [TJSC-321774645263282379675046908322]. Também não é preciso ter certeza do resultado [TJSC-321777548921005529403928343395], e a indenização já foi aceita com chance de 50% ou menos [TJSC-321766070054732594655879921476] [STJ-000820867]. Exemplo: compradores que perderam um financiamento com juros menores, porque as hipotecas do imóvel demoraram a ser canceladas, foram indenizados [STJ-000879566]."
    },
    {
-    "titulo": "Erro de advogado e perda de prazo",
-    "texto": "A perda de prazo ou a deserção de recurso pelo advogado não gera indenização automática: o cliente precisa demonstrar que a medida omitida tinha chance real de mudar o resultado [STJ-957049] [TJSC-321796401943089711154036531014]. A reparação foi afastada quando a jurisprudência da época era contrária ao recurso [STJ-957049], quando as provas já desfavoreciam o cliente [TJSC-321796401943089711154036531014] [TJSC-321797688685344174843389372129] ou quando o êxito era remoto [STJ-1508283] [TJSC-321797248158056225329673397866]. Por outro lado, o TJSC reconheceu a perda de uma chance quando havia oportunidade concreta de reformar a decisão ou reduzir condenação trabalhista, inclusive em ação de seguro profissional [TJSC-321719597224469796062889125934] [TJSC-321766070054732594655879921476] [TJSC-321790873094958212186658715572]."
+    "titulo": "Advogado que perdeu prazo",
+    "texto": "Perder o prazo não basta: é preciso mostrar que a ação ou o recurso tinha chance real [STJ-957049] [STJ-1450664] [TJSC-321796401943089711154036531014]. O pedido foi negado quando o STJ, na época, decidia contra a tese do cliente [STJ-957049] ou as provas já eram ruins para ele [TJSC-321796401943089711154036531014]. Foi aceito quando o processo ficou quase três anos sem defesa [STJ-804226], quando os documentos favoreciam o cliente [TJSC-321777548921005529403928343395] e quando o advogado não cobrou um valor já ganho na Justiça [TJSC-321780079561196608724890358324]."
    },
    {
-    "titulo": "Erro médico, diagnóstico e socorro",
-    "texto": "Na área da saúde, basta provar o nexo entre a falha — como atraso no diagnóstico, falta de internação imediata ou interrupção precoce de medicação — e a redução real da chance de cura ou melhora, sem precisar provar que o óbito ou a sequela seriam inevitavelmente evitados [STJ-000839507] [STJ-000906557] [TJSC-321789502740789211032976855582]. O STJ aplicou a mesma lógica à omissão no envio de ambulância a piloto acidentado, fixando R$ 30.000,00 [STJ-000870036], e manteve condenações por prontuários ausentes ou ilegíveis e demora na internação [STJ-949693] [STJ-000916490]. Já quando a perícia afirma que o atendimento foi adequado ou que não há como dizer que conduta anterior mudaria o quadro, a perda de uma chance é afastada [STJ-1057244] [STJ-1520446] [TJSC-321774645263282379675046908322]."
+    "titulo": "Erro médico e demora no atendimento",
+    "texto": "Basta provar que a falha tirou uma chance real de diagnóstico, cura ou melhora. Não é preciso provar que ela causou a morte ou a sequela [STJ-000839507] [STJ-000910501] [TJSC-321783446082764944888967294717]. Exemplos: não internar um bebê com pneumonia [STJ-000877528], suspender cedo um remédio [TJSC-321789502740789211032976855582] e dar alta sem encaminhar ao especialista [TJSC-321781642067212315488716104494]. A regra valeu também para a organizadora de uma corrida que não mandou a ambulância a um piloto [STJ-000870036]."
    },
    {
-    "titulo": "Valor proporcional e dano moral",
-    "texto": "A indenização deve corresponder à relevância da oportunidade frustrada, em valor inferior ao do dano final [TJSC-321789502740789211032976855582] [TJSC-321793483840756615890672906613]. Nos casos lidos de saúde, os danos morais variaram conforme a gravidade, indo de R$ 40.000,00 por falha na triagem de AVC no TJSC [TJSC-321793483840756615890672906613] a R$ 60.000,00 [STJ-942121], R$ 100.000,00 por autora [STJ-000916490] e R$ 170 mil [STJ-000906557] no STJ. Em caso de erro de advogado, o TJSC manteve indenização de 50% do prejuízo, admitindo reparação mesmo com chance igual ou inferior a 50%, mas negou dano moral por ver mero dissabor processual [TJSC-321766070054732594655879921476]."
+    "titulo": "Saúde: quando não é perda de uma chance",
+    "texto": "O pedido foi negado quando a perícia viu atendimento adequado [STJ-1520446], quando não dava para afirmar que o diagnóstico mais cedo mudaria a evolução [STJ-1057244] e quando a falha não diminuiu a chance de sobreviver [TJSC-321787746604265635518856171606]. Há também o caso inverso: se a falha ajudou a causar a morte, quem falhou responde pela morte, e não só pela chance [TJSC-321796920897327262320982686512]. Assim, o TJSC manteve R$ 200.000,00 para cada um dos pais de uma paciente [TJSC-321797366780568307996007151927]."
    },
    {
-    "titulo": "Limite frente ao dano final e papel da prova",
-    "texto": "O TJSC destacou que a teoria da perda de uma chance não pode ser usada pelo réu para reduzir a condenação quando a falha assistencial contribuiu efetivamente para a morte do paciente, mantendo a reparação integral de R$ 200.000,00 por genitor [TJSC-321797366780568307996007151927]. No STJ, a existência da chance real costuma ser definida pelas provas na origem e barrada pela Súmula 7 [STJ-957049] [STJ-937794], mas o tribunal afastou esse óbice para reverter uma condenação quando o próprio acórdão local registrava laudo pericial inconclusivo [STJ-1057244]."
+    "titulo": "Quanto se recebe",
+    "texto": "Paga-se a chance, não o ganho inteiro. Em casos de advogado, o TJSC usou 50% [TJSC-321777548921005529403928343395] [TJSC-321766070054732594655879921476], e o STJ fixou quinhentos mil reais para uma condenação de R$ 947.904,20 [STJ-804226]. Numa recusa de socorro do SAMU, o STJ aplicou os 20% de chance de sobreviver: R$ 60 mil [STJ-000820867]. Nos casos de saúde lidos, a indenização foi de R$ 15.000,00 [TJSC-321781642067212315488716104494] a R$ 170 mil [STJ-000906557]. Se o direito já estava ganho, o TJSC mandou pagar o prejuízo todo [TJSC-321780079561196608724890358324]."
+   },
+   {
+    "titulo": "Concurso, emprego e negócios",
+    "texto": "No TJSC, uma ex-aluna já aprovada que perdeu a vaga pela demora do diploma recebeu R$ 10.000,00 de dano moral e o que deixou de ganhar [TJSC-321751975784453058079443608291]. A chance foi negada a quem não pôde fazer a prova, com uma só vaga e vários candidatos [TJSC-321760618866069687274629103563], e a quem não cumpria o edital [TJSC-321716304760239307288819038444]. Mesmo sem a chance, pode haver dano moral [TJSC-321797514375151590248444733627] [TJSC-321773851734674822113051190143]. Nos negócios, conversas e propostas sem aceite não bastam [TJSC-321792611792015229048980554469] [TJSC-321797630292295406863976840484] [TJSC-321791384337424297600796590324]."
+   },
+   {
+    "titulo": "Dano moral e prazo contra o advogado",
+    "texto": "O erro do advogado não gera dano moral automático [STJ-804226] [TJSC-321777548921005529403928343395]. Mas o TJSC deu R$ 10.000,00 a uma cliente que ficou muito tempo achando que havia processo, mesmo negando a chance [TJSC-321796990496845088113402513349]. No TJSC, o prazo para processar o advogado é de dez anos [TJSC-321758833333682329457069960153] [TJSC-321766070054732594655879921476]. Já foi contado de quando a cliente soube do dano [TJSC-321780079561196608724890358324] e, em outro caso, do fim do processo [TJSC-321758833333682329457069960153]. O cliente não precisa fiscalizar o advogado o tempo todo [TJSC-321780079561196608724890358324], mas ficar décadas sem procurar notícias reduziu o valor num caso [TJSC-321723560986347604558470269051]."
    }
   ],
   "favor": [
+   "STJ-804226",
+   "STJ-000877528",
    "STJ-000870036",
-   "STJ-000916490",
-   "STJ-000839507",
-   "TJSC-321766070054732594655879921476",
-   "TJSC-321789502740789211032976855582",
-   "TJSC-321793483840756615890672906613"
+   "TJSC-321777548921005529403928343395",
+   "TJSC-321781642067212315488716104494",
+   "TJSC-321751975784453058079443608291"
   ],
   "contra": [
-   "STJ-000873818",
-   "STJ-1057244",
    "STJ-957049",
-   "TJSC-321774645263282379675046908322",
+   "STJ-1057244",
+   "STJ-1514796",
    "TJSC-321796401943089711154036531014",
-   "TJSC-321797366780568307996007151927"
+   "TJSC-321760618866069687274629103563",
+   "TJSC-321787746604265635518856171606"
   ],
   "tribunais": {
-   "STJ": "Exige prova de probabilidade concreta de êxito ou de comprometimento real da chance de diagnóstico e cura, sem precisar ligar a falha diretamente ao dano final [STJ-000839507] [STJ-000873818]. Reconheceu a indenização em falhas médicas e em omissão de socorro [STJ-000870036] [STJ-000916490], mas afastou a tese quando o laudo não confirmou que um diagnóstico anterior mudaria a evolução [STJ-1057244].",
-   "TJSC": "Segue a mesma exigência de chance séria, real e mensurável, negando indenização em meras tratativas comerciais, concursos sem requisito cumprido ou perda de prazo sem chance provável de sucesso [TJSC-321792611792015229048980554469] [TJSC-321716304760239307288819038444] [TJSC-321796401943089711154036531014]. Reconheceu a perda em atraso de tratamento e em erro de advogado com chance concreta, fixando valor menor que o dano final [TJSC-321793483840756615890672906613] [TJSC-321766070054732594655879921476].",
+   "STJ": "Exige chance séria e real [STJ-000873818] [STJ-959913]. Na saúde, basta ligar a falha à chance perdida, não à morte ou à sequela [STJ-000839507] [STJ-000910501]. Costuma não reexaminar as provas [STJ-957049] [STJ-1521149], mas já aumentou valores muito baixos [STJ-000916490] [STJ-000820867] e derrubou uma condenação porque o perito não pôde afirmar que o diagnóstico mais cedo mudaria a evolução [STJ-1057244].",
+   "TJSC": "Segue a mesma regra e nega quando há só expectativa [TJSC-321796401943089711154036531014] [TJSC-321791384337424297600796590324]. Reconhece a chance perdida em falhas do serviço público de saúde [TJSC-321783446082764944888967294717] [TJSC-321781642067212315488716104494] e em prazos perdidos por advogados, com indenização de 50% em alguns casos [TJSC-321777548921005529403928343395] [TJSC-321766070054732594655879921476]. Também julga casos de concurso, diploma e negócios [TJSC-321760618866069687274629103563] [TJSC-321751975784453058079443608291].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais aplicam a mesma regra: exigem chance séria e real e indenização proporcional à oportunidade perdida. Nos casos lidos, o TJSC analisa diretamente provas de saúde, advogados, negócios e concursos, enquanto o STJ costuma manter os fatos da origem e só reverte quando cabe reenquadramento jurídico."
+   "comparacao": "A regra é a mesma nos dois: a chance tem de ser séria e real, e a indenização acompanha o tamanho dela. O TJSC decide olhando as provas de cada caso. O STJ, em geral, não reexamina as provas, mas corrige valores muito baixos e condenações sem ligação entre a falha e a chance perdida."
   }
  },
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
    "TJSC": {
-    "total": 213,
+    "total": 228,
     "placar": {
-     "negou": 128,
+     "negou": 138,
      "aceitou": 14,
-     "em_parte": 42,
-     "outro": 28,
-     "nao_conheceu": 1
+     "em_parte": 45,
+     "outro": 29,
+     "nao_conheceu": 2
     }
    },
    "STJ": {
@@ -255,17 +473,17 @@
   },
   "internos": {
    "STJ": {
-    "total": 53,
+    "total": 48,
     "placar": {
-     "negou": 48,
+     "negou": 44,
      "aceitou": 3,
-     "outro": 2
+     "outro": 1
     }
    },
    "TJSC": {
-    "total": 55,
+    "total": 56,
     "placar": {
-     "negou": 43,
+     "negou": 44,
      "outro": 6,
      "em_parte": 4,
      "aceitou": 2
