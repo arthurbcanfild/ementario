@@ -1,0 +1,434 @@
+{
+ "feito": "2026-12-29",
+ "notas": {
+  "STJ-000818629": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discutia se a Tabela Price, sistema de parcelas fixas, gera juros sobre juros. O STJ não entrou nesse ponto: descobrir isso exige reexaminar provas e o contrato, o que ele não faz.",
+   "trecho": "Não cabe ao Superior Tribunal de Justiça aferir se há capitalização de juros com a utilização da Tabela Price"
+  },
+  "TJSC-321762434753838092886384867245": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem comprou o imóvel por contrato de gaveta, sem passar pelo banco, cobrou o seguro habitacional. O processo foi encerrado: ele não provou ligação com o financiamento nem a existência de seguro ligado ao SFH.",
+   "trecho": "NÃO DEMONSTROU VÍNCULO JURÍDICO COM O CONTRATO DE FINANCIAMENTO HABITACIONAL"
+  },
+  "STJ-000857042": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Sobrou saldo no fim do financiamento e o contrato não tinha a cobertura do FCVS, fundo que quitava essa sobra. O STJ manteve a conta com o mutuário e não reexaminou provas nem o contrato.",
+   "trecho": "sem cláusula de garantia de cobertura do FCVS, o saldo devedor residual deverá ser suportado pelo mutuário"
+  },
+  "TJSC-321782318780186454099678458512": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O segurado morreu em acidente de trânsito e a seguradora negou o seguro habitacional por embriaguez. A recusa não valeu e a indenização, limitada ao teto da apólice, foi mantida.",
+   "trecho": "EMBRIAGUEZ DO SEGURADO QUE NÃO EXIME A SEGURADORA DO PAGAMENTO DA INDENIZAÇÃO"
+  },
+  "STJ-1459495": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O FCVS deve quitar a sobra do saldo também no segundo financiamento, se o contrato é de até 05/12/1990. Limites criados por leis posteriores não atingem contratos antigos com cobertura do fundo.",
+   "trecho": "veda-se a aplicação retroativa de restrições legais à cobertura pelo FCVS quando os contratos foram celebrados em data anterior"
+  },
+  "TJSC-321788456691072709553279317386": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Briga entre quem comprou por contrato de gaveta e o antigo mutuário, que ganhou uma ação do seguro. O dinheiro ficou com o antigo mutuário: comprar o imóvel não transfere, sozinho, o direito à indenização.",
+   "trecho": "MERA AQUISIÇÃO DO IMÓVEL INSUFICIENTE PARA DEMONSTRAR A TRANSFERÊNCIA DA PRETENSÃO INDENIZATÓRIA"
+  },
+  "STJ-1505336": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A perícia comprovou invalidez total e permanente do mutuário. Ficaram mantidas a quitação do saldo devedor pelo seguro e a devolução das parcelas pagas depois da aposentadoria. O STJ não reexaminou as provas.",
+   "trecho": "a restituição simples das parcelas pagas indevidamente após a aposentadoria por invalidez"
+  },
+  "TJSC-321790711494483830249750154023": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dona atual comprou o imóvel depois da baixa da hipoteca e pediu o seguro do SFH. O processo foi encerrado: não havia prova de financiamento ativo, de seguro em vigor nem de concordância do banco.",
+   "trecho": "AQUISIÇÃO DO IMÓVEL POR MEIO DE COMPROMISSO DE COMPRA E VENDA, EM MOMENTO POSTERIOR AO CANCELAMENTO DA HIPOTECA REGISTRAL"
+  },
+  "STJ-929483": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A seguradora não queria pagar por defeito de construção. O STJ não aceitou o recurso: no seguro obrigatório do SFH, defeito estrutural tem cobertura. Ficam fora o dano causado pelo próprio segurado e o desgaste natural.",
+   "trecho": "os vícios estruturais de construção estão cobertos pelo seguro habitacional obrigatório vinculado ao Sistema Financeiro da Habitação"
+  },
+  "TJSC-321721317376388782515170203287": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Compradores por contrato de gaveta pediram o seguro por defeitos de construção. Os contratos eram de 1995, a venda foi em 2003 e não havia prova de concordância do agente financeiro. O processo foi encerrado sem exame do pedido.",
+   "trecho": "AUSÊNCIA DE PROVA DE ANUÊNCIA DO AGENTE FINANCIADOR. ILEGITIMIDADE ATIVA CONFIGURADA."
+  },
+  "STJ-930665": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Mutuários e banco recorreram e os dois perderam. Ficaram válidos a Tabela Price e o CES, um aumento da parcela, quando previstos no contrato. Também ficou afastada a cláusula que elevava os juros.",
+   "trecho": "reconhece a validade da aplicação do Sistema Price e do Coeficiente de Equiparação Salarial (CES) quando contratualmente previstos"
+  },
+  "TJSC-321764255435271904735942464007": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A perícia apontou risco de o imóvel desmoronar por defeito de construção. A cláusula que tirava a cobertura foi considerada abusiva. A seguradora paga o conserto e os aluguéis comprovados, mas não dano moral.",
+   "trecho": "LAUDO PERICIAL CONCLUSIVO ACERCA DE RISCO DE DESMORONAMENTO TOTAL DO IMÓVEL"
+  },
+  "STJ-931361": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Revisão de financiamento antigo. O STJ não aceitou o recurso: juros sobre juros valem se escritos no contrato, e saber se a Tabela Price os gerou depende de prova. O índice de 84,32% de março de 1990 foi mantido.",
+   "trecho": "a verificação da capitalização de juros decorrente da aplicação da Tabela Price envolve matéria fática"
+  },
+  "TJSC-321776956881384050759950235813": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Contrato do SFH de 1988. A 6ª Câmara Comercial proibiu a Tabela Price em contrato anterior à Lei 11.977/2009, sem depender de perícia, e mandou recalcular com juros simples. Os recursos dos dois lados foram negados.",
+   "trecho": "É vedado empregar a Tabela Price em contratos do SFH celebrados antes da Lei n. 11.977/2009"
+  },
+  "STJ-942119": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Contrato de 1980, sem cobertura do FCVS. No fim, sobrou saldo de R$ 103.032,54, que ficou para o mutuário. A alegação de prescrição não foi aceita, porque as ações na Justiça interromperam o prazo.",
+   "trecho": "o mutuário é responsável pela quitação do saldo devedor residual em contratos de financiamento habitacional que não contam com cobertura pelo FCVS"
+  },
+  "TJSC-321782503113891980049005562994": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Outro assunto: obrigação do Estado de desmembrar um terreno vendido por empresa pública extinta. O TJSC disse que não era contrato de gaveta nem financiamento do SFH.",
+   "trecho": "TEMA 522/STJ RESTRITO AO SISTEMA FINANCEIRO DE HABITAÇÃO"
+  },
+  "STJ-000904055": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O mutuário dizia que não podia sobrar saldo no fim do contrato. Perdeu: sem cobertura do FCVS, a cláusula que deixa essa sobra com ele é válida, como já fixado no Tema 835.",
+   "trecho": "atribui ao mutuário a responsabilidade pelo saldo devedor residual em contratos sem cobertura do FCVS"
+  },
+  "TJSC-321777482198244023172649883350": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Contrato de 1989. A Tabela Price não é ilegal só pelo nome, mas a perícia achou juros sobre juros indevidos e parcelas que não cobriam os juros. A troca por juros simples e a inexistência de saldo foram mantidas.",
+   "trecho": "CONCLUIU EXPRESSAMENTE PELA EXISTÊNCIA DE CAPITALIZAÇÃO DE JUROS E DE AMORTIZAÇÕES NEGATIVAS"
+  },
+  "STJ-1436378": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Cobrança do seguro obrigatório por defeito de construção. O STJ aceitou o recurso: a seguradora não pode negar cobertura a defeito estrutural do imóvel do SFH.",
+   "trecho": "não se admitindo a negativa para vícios estruturais de construção"
+  },
+  "TJSC-321795138152550421789853646165": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O operador de empilhadeira ficou incapaz de exercer a profissão. O contrato cobria esse caso, mesmo sem perda da autonomia. O seguro paga a parte dele no financiamento e devolve parcelas pagas depois da invalidez.",
+   "trecho": "CLÁUSULA QUE ASSEGURA O CAPITAL SEGURADO DIANTE DE QUADRO CLÍNICO IRREVERSÍVEL QUE INVIABILIZE O EXERCÍCIO DA ATIVIDADE PROFISSIONAL HABITUAL"
+  },
+  "STJ-1452231": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Seguro por invalidez do mutuário. O STJ aceitou o recurso e fixou que o prazo para cobrar a seguradora é de um ano. O caso voltou para novo julgamento com esse prazo.",
+   "trecho": "Incide o prazo prescricional de um ano nas pretensões de recebimento de valores oriundos do seguro habitacional obrigatório"
+  },
+  "TJSC-321768237896561482043366832167": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O seguro é obrigatório no SFH, mas o banco não pode impor a seguradora: é venda casada. O mutuário pode contratar outra e recebe de volta o que pagou a mais, depois de apresentar a nova apólice.",
+   "trecho": "NÃO PODE SER COMPELIDO A CONTRATAR A SEGURADORA INDICADA PELO AGENTE FINANCEIRO"
+  },
+  "STJ-937646": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Resultado dividido. O STJ restabeleceu a Tabela Price, porque seu uso não significa, sozinho, juros sobre juros, e aceitou a TR no saldo. Mas manteve fora o CES, aumento da parcela que não estava no contrato.",
+   "trecho": "a mera utilização da Tabela Price como sistema de amortização não implica, por si só, capitalização de juros"
+  },
+  "STJ-000912147": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Seguro obrigatório do SFH e defeito estrutural do imóvel. A cláusula que excluía a cobertura foi considerada abusiva, e a sentença favorável ao mutuário voltou a valer.",
+   "trecho": "deve ser declarada abusiva a cláusula de exclusão de cobertura. Sentença restabelecida."
+  },
+  "STJ-000917683": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A seguradora ganhou: o prazo para cobrar o seguro habitacional é de 1 ano, e não de 10. Ele conta de quando a pessoa sabe com certeza da invalidez permanente. O caso voltou para conferir as datas.",
+   "trecho": "O prazo prescricional para ações de cobrança de seguro habitacional é de 1 ano, contado da ciência inequívoca da invalidez permanente"
+  },
+  "STJ-1477594": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal de origem tinha negado o seguro por causa da cláusula que excluía defeito de construção. O STJ considerou a cláusula abusiva e fez valer de novo a sentença que mandou pagar.",
+   "trecho": "revelando-se abusiva a cláusula que exclui a cobertura para danos decorrentes de vícios de construção"
+  },
+  "STJ-939195": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Seguro habitacional por morte. O STJ anulou o acórdão e mandou julgar de novo com o prazo de um ano para cobrar a seguradora.",
+   "trecho": "determinando o retorno dos autos para novo julgamento, considerando o prazo prescricional de um ano"
+  },
+  "STJ-957379": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Defeito estrutural em imóvel do SFH. O STJ reconheceu a obrigação da seguradora de indenizar, sem precisar reexaminar provas, porque os fatos já estavam descritos na decisão de origem.",
+   "trecho": "impõe-se o reconhecimento da obrigação indenizatória securitária"
+  },
+  "TJSC-321741710032472685412967617407": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Discussão sobre os cálculos no cumprimento da sentença. As parcelas foram corrigidas certo, pelo plano ligado ao salário da categoria. Quanto à TR no saldo devedor, o recurso foi aceito só em parte.",
+   "trecho": "ATUALIZAÇÃO DAS PARCELAS QUE SE DEU COM BASE NO PLANO DE EQUIVALÊNCIA SALARIAL DA CATEGORIA PROFISSIONAL"
+  },
+  "STJ-936839": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Decidiu só quem pode entrar com a ação: o Ministério Público Federal pode propor ação coletiva em defesa de mutuários do SFH. O pedido em si não foi julgado.",
+   "trecho": "para reconhecer a legitimidade ativa do Ministério Público Federal"
+  },
+  "TJSC-321797629401173649051906554296": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O autor cobrou o seguro da empresa errada. O agente financeiro e o cadastro nacional de mutuários apontaram outra seguradora, que o autor não aceitou incluir. O pedido foi negado.",
+   "trecho": "INDICAÇÃO DA SEGURADORA NÃO ACEITA PELO AUTOR"
+  },
+  "TJSC-321796409445871379672764045587": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A 6ª Câmara Civil voltou atrás para seguir o Tema 572: não dá para afastar a Tabela Price sem perícia que mostre juros sobre juros. A sentença foi anulada e o caso voltou para reexame da prova.",
+   "trecho": "A utilização do sistema francês de amortização (Tabela Price) não permite concluir automaticamente pela ocorrência de capitalização indevida de juros"
+  },
+  "TJSC-321795783797663678635973967236": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Seguro por rachaduras e infiltrações em contratos de 1988 ligados à apólice pública. Como a Caixa mostrou interesse e não havia sentença em 26/11/2010, o caso foi para a Justiça Federal. O pedido não foi julgado.",
+   "trecho": "vinculados à apólice pública do ramo 66, relativos aos quatro imóveis objeto da demanda"
+  },
+  "TJSC-321795525309485006474823667811": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco insistiu que o seguro é obrigatório. O TJSC manteve a decisão: a obrigação existe, mas o banco não pode escolher a seguradora, e formulário padrão não prova escolha livre do mutuário.",
+   "trecho": "OBRIGATORIEDADE LEGAL DO SEGURO QUE NÃO AFASTA A VEDAÇÃO À IMPOSIÇÃO DA SEGURADORA PELO AGENTE FINANCEIRO"
+  },
+  "STJ-1513663": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem comprou por contrato de gaveta depois de 25/10/1996, sem concordância do banco, queria transferir e revisar o financiamento. O processo foi encerrado e o STJ não aceitou o recurso, por falhas na argumentação.",
+   "trecho": "a ilegitimidade ativa do cessionário, por cessão posterior a 25/10/1996 sem anuência do agente financeiro"
+  },
+  "STJ-937449": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem comprou imóvel já quitado pode cobrar o seguro por defeito de construção oculto que existia na vigência da apólice. A exigência de concordância do banco vale para financiamento ativo. O caso voltou para julgamento.",
+   "trecho": "A quitação do contrato de mútuo habitacional não acarreta, por si só, a extinção do contrato de seguro"
+  },
+  "STJ-000889091": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O mutuário queria a quitação antecipada pelo FCVS, prevista na Lei 10.150/2000. Perdeu, porque deixou de pagar as parcelas desde março de 2003, e a lei exige estar em dia até o pedido.",
+   "trecho": "ao adimplemento integral das parcelas devidas até o momento do requerimento da liquidação antecipada"
+  },
+  "STJ-1474887": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Seguro privado, fora do SFH. A cláusula que excluía defeito de construção foi considerada abusiva. O processo não precisou esperar os Temas 1.039 e 1.301, que tratam só do SFH.",
+   "trecho": "o Tema n. 1.039 do STJ não incide por se tratar de apólice privada desvinculada do SFH"
+  },
+  "STJ-000848376": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O processo ficou parado à espera do Tema 1.039, que vai definir de quando conta o prazo para cobrar a seguradora do SFH. O STJ lembrou que há decisões aceitando ação depois do fim do contrato.",
+   "trecho": "determinou a suspensão do processamento de todos os processos pendentes, individuais ou coletivos, que versem sobre a matéria objeto do Tema n. 1.039"
+  },
+  "TJSC-321706819301225658472994712069": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Sem FCVS, a sobra do saldo é do mutuário. Mas o banco não provou que havia sobra, depois de trocar seus sistemas de registro. Por isso, teve de liberar a hipoteca.",
+   "trecho": "EXISTÊNCIA DE SALDO RESIDUAL OU IMPEDIMENTO OUTRO NÃO DEMONSTRADA PELA INSTITUIÇÃO FINANCEIRA"
+  },
+  "TJSC-321698343496003386024664388364": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados ganharam em parte. A 5ª Câmara Comercial afastou a Tabela Price em todo o contrato, anterior a 2009, com devolução simples. Mas manteve o atraso e negou o parcelamento da sobra do saldo.",
+   "trecho": "AFASTAMENTO MANTIDO DURANTE TODA A CONTRATUALIDADE E NÃO SOMENTE EM RELAÇÃO AO SALDO DEVEDOR"
+  },
+  "TJSC-321678479439773907901329505938": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O mutuário pagou as 240 parcelas e pediu para declarar a dívida quitada. Perdeu: o contrato previa que podia sobrar saldo, e a cobertura do FCVS não tinha sido contratada.",
+   "trecho": "CLÁUSULAS CONTRATUAIS QUE PREVEEM A POSSIBILIDADE DE SALDO RESIDUAL MESMO APÓS A QUITAÇÃO DAS PARCELAS MENSAIS"
+  },
+  "TJSC-321790338087194028222711997798": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A 2ª Câmara Civil retomou o caso, que estava parado por causa de temas do STJ, e manteve a condenação da seguradora por defeitos de construção provados em perícia. A cláusula que excluía a cobertura foi afastada.",
+   "trecho": "não alcançando Apelação ainda pendente de julgamento pelo Tribunal local"
+  },
+  "TJSC-321785175725285147919511842113": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Para a 6ª Câmara Civil, o seguro acompanha o imóvel, e o dono atual pode cobrar por defeito de construção. O defeito que piora com o tempo renova o prazo para pedir. A seguradora foi condenada.",
+   "trecho": "O seguro habitacional possui natureza objetiva e acompanha o imóvel, conferindo legitimidade ativa aos atuais proprietários"
+  },
+  "TJSC-321783003605772654251491892716": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A 5ª Câmara Civil manteve a condenação da seguradora: a perícia ligou os danos a defeitos de construção que pioram com o tempo. O comprador atual pôde cobrar, porque o seguro acompanha o imóvel do SFH.",
+   "trecho": "O seguro habitacional acompanha o imóvel financiado pelo SFH, e confere legitimidade ativa ao adquirente atual"
+  },
+  "TJSC-321793389922579230250938795596": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Defeito de construção pode ter cobertura, mas é preciso provar. Aqui a perícia apontou também ampliações, falta de manutenção e ação do tempo, sem risco atual para a estrutura. O seguro foi negado.",
+   "trecho": "CONJUNTO PROBATÓRIO QUE NÃO PERMITE IDENTIFICAR, COM SEGURANÇA, QUAIS DOS PREJUÍZOS RECLAMADOS SÃO EFETIVAMENTE IMPUTÁVEIS ÀS FALHAS CONSTRUTIVAS"
+  },
+  "TJSC-321779273133520651115498358515": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O STJ mandou fazer perícia, e ela concluiu que não houve juros sobre juros. Com isso, a 2ª Câmara Comercial manteve a Tabela Price e negou a revisão do contrato.",
+   "trecho": "IMPOSSIBILIDADE DE PRESUMIR A ILEGALIDADE DA TABELA PRICE EM ABSTRATO"
+  },
+  "TJSC-321747326369582830262780359988": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco ganhou quase tudo: índice de 84,32% em abril de 1990, correção do saldo antes de abater a parcela e TR no saldo. As parcelas seguiram o plano ligado ao salário, como estava no contrato.",
+   "trecho": "SALDO DEVEDOR QUE DEVE SER CORRIGIDO ANTES DA AMORTIZAÇÃO. SÚMULA 450 DO STJ."
+  },
+  "TJSC-321787937364684334408830044068": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Seguro por defeito de construção com apólice pública. A Caixa entrou no processo e mostrou interesse, então o caso foi para a Justiça Federal, sem julgamento do pedido.",
+   "trecho": "a manifestação de interesse da Caixa desloca a competência para a Justiça Federal"
+  },
+  "TJSC-321716557356001469174454200376": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A 5ª Câmara Comercial afastou a Tabela Price em contrato anterior a 2009 e o CES, aumento da parcela sem previsão no contrato. Também tirou a cobrança do seguro, porque o mutuário pode escolher a seguradora.",
+   "trecho": "TABELA PRICE. MÉTODO DE AMORTIZAÇÃO QUE PRESSUPÕE CAPITALIZAÇÃO DE JUROS."
+  }
+ },
+ "resumo": {
+  "frase": "Em parte. Nos casos lidos, o seguro obrigatório do SFH cobriu morte, invalidez e defeito de construção provado. Já rever a dívida depende do contrato e, para o STJ, de prova dos juros sobre juros. A sobra do saldo no fim é paga por quem financiou, quando o contrato não tem o fundo que a cobre (FCVS).",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Tabela Price e juros sobre juros",
+    "texto": "Na Tabela Price, as parcelas são calculadas para ficar iguais, antes da correção. Para o STJ, usar esse sistema não significa, sozinho, cobrar juros sobre juros: é preciso olhar as provas e o contrato [STJ-937646] [STJ-931361]. No TJSC, as câmaras divergem. A 6ª Câmara Comercial proíbe a Price em contratos do SFH anteriores à Lei 11.977/2009 [TJSC-321776956881384050759950235813]. A 2ª Comercial e a 6ª Civil exigem perícia que mostre o excesso [TJSC-321779273133520651115498358515] [TJSC-321796409445871379672764045587]."
+   },
+   {
+    "titulo": "A sobra do saldo no fim do contrato",
+    "texto": "O FCVS é um fundo que quitava o saldo que sobrava depois da última parcela. Sem essa cobertura no contrato, a sobra é do mutuário [STJ-000904055], mesmo que ele tenha pago todas as parcelas [TJSC-321678479439773907901329505938]. Com a cobertura, o fundo quita até o segundo financiamento, se o contrato é de até 05/12/1990 [STJ-1459495]. Para a quitação antecipada, é preciso estar em dia [STJ-000889091]. Quando o banco não provou que havia sobra, teve de liberar a hipoteca [TJSC-321706819301225658472994712069]."
+   },
+   {
+    "titulo": "Seguro por defeito de construção",
+    "texto": "O STJ considera abusiva a cláusula que tira do seguro do SFH os defeitos estruturais da obra [STJ-1477594] [STJ-1436378]. O TJSC decide igual quando a perícia liga o dano à construção [TJSC-321783003605772654251491892716]. O pedido foi negado quando havia também ampliações e falta de manutenção [TJSC-321793389922579230250938795596]. O STJ ainda vai decidir, no Tema 1.301, sobre essa exclusão nas apólices ligadas ao FCVS."
+   },
+   {
+    "titulo": "Seguro por morte ou invalidez e o prazo",
+    "texto": "O seguro pagou o saldo, ou a parte do segurado nele, e devolveu parcelas pagas depois da invalidez [STJ-1505336] [TJSC-321795138152550421789853646165]. Embriaguez do segurado não livrou a seguradora [TJSC-321782318780186454099678458512]. O prazo para cobrar é curto: 1 ano, segundo o STJ [STJ-1452231], contado da certeza da invalidez [STJ-000917683]. Nos defeitos de construção, em seguro privado, a 6ª Câmara Civil do TJSC entendeu que o prazo se renova enquanto o dano piora [TJSC-321785175725285147919511842113]. O início desse prazo no SFH será definido pelo STJ no Tema 1.039 [STJ-000848376]."
+   },
+   {
+    "titulo": "Contrato de gaveta",
+    "texto": "É a compra do imóvel financiado sem passar pelo banco. Quem comprou depois de 25/10/1996, sem concordância do banco, teve o processo encerrado ao tentar rever o financiamento. O STJ não aceitou o recurso, por falhas na argumentação [STJ-1513663]. Para cobrar o seguro, há decisões nos dois sentidos no TJSC: uma exigiu a concordância [TJSC-321721317376388782515170203287] e outra disse que o seguro acompanha o imóvel [TJSC-321783003605772654251491892716]. O STJ liberou da exigência quem comprou imóvel já quitado [STJ-937449]. Depois, a 5ª Câmara Civil do TJSC negou o seguro a quem comprou após a baixa da hipoteca, por falta de prova de seguro em vigor [TJSC-321790711494483830249750154023]."
+   },
+   {
+    "titulo": "Seguradora imposta e Justiça certa",
+    "texto": "O seguro é obrigatório, mas o banco não pode impor a seguradora [TJSC-321768237896561482043366832167] [TJSC-321795525309485006474823667811]. Se o contrato é ligado à apólice pública e a Caixa mostra interesse, o caso pode ir para a Justiça Federal, conforme a data da ação e da sentença [TJSC-321795783797663678635973967236]."
+   }
+  ],
+  "favor": [
+   "STJ-1477594",
+   "STJ-1505336",
+   "STJ-937449",
+   "TJSC-321776956881384050759950235813",
+   "TJSC-321783003605772654251491892716",
+   "TJSC-321768237896561482043366832167"
+  ],
+  "contra": [
+   "STJ-000904055",
+   "STJ-000917683",
+   "STJ-1513663",
+   "TJSC-321779273133520651115498358515",
+   "TJSC-321678479439773907901329505938",
+   "TJSC-321793389922579230250938795596"
+  ],
+  "tribunais": {
+   "STJ": "Não presume ilegal a Tabela Price e deixa a sobra do saldo com o mutuário quando não há FCVS [STJ-937646] [STJ-000904055]. Garante o seguro para defeito estrutural de construção [STJ-1477594], mas aplica prazo de 1 ano para cobrar a seguradora em caso de invalidez ou morte [STJ-1452231] [STJ-939195].",
+   "TJSC": "Também cobre defeito de construção provado e deixa a sobra do saldo com o mutuário sem FCVS [TJSC-321783003605772654251491892716] [TJSC-321678479439773907901329505938]. Na Tabela Price, parte das câmaras a proíbe em contratos anteriores a 2009, sem depender de perícia [TJSC-321776956881384050759950235813], e parte exige a perícia [TJSC-321779273133520651115498358515].",
+   "relacao": "parte",
+   "comparacao": "Os dois concordam sobre o seguro por defeito de construção e sobre a sobra do saldo. Diferem na Tabela Price: o STJ exige prova de que houve juros sobre juros, e parte das câmaras do TJSC afasta o sistema em todo contrato do SFH anterior à Lei 11.977/2009."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "STJ": {
+    "total": 83,
+    "placar": {
+     "negou": 46,
+     "nao_conheceu": 15,
+     "em_parte": 6,
+     "aceitou": 15,
+     "outro": 1
+    }
+   },
+   "TJSC": {
+    "total": 235,
+    "placar": {
+     "negou": 103,
+     "aceitou": 42,
+     "em_parte": 29,
+     "outro": 31,
+     "nao_identificado": 28,
+     "nao_conheceu": 2
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 141,
+    "placar": {
+     "negou": 125,
+     "aceitou": 8,
+     "outro": 2,
+     "em_parte": 6
+    }
+   },
+   "TJSC": {
+    "total": 35,
+    "placar": {
+     "negou": 21,
+     "aceitou": 5,
+     "outro": 3,
+     "nao_identificado": 2,
+     "em_parte": 4
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 1011 do STF (repercussão geral)": "com tese",
+   "Súmula 31": "vigente",
+   "Súmula 199": "vigente",
+   "Súmula 327": "vigente",
+   "Súmula 422": "vigente",
+   "Súmula 450": "vigente",
+   "Súmula 454": "vigente",
+   "Súmula 473": "vigente",
+   "Súmula 586": "vigente",
+   "Tema 48": "com tese (2009-09-09)",
+   "Tema 49": "com tese (2009-09-09)",
+   "Tema 50": "com tese (2026-09-15)",
+   "Tema 51": "com tese (2026-09-15)",
+   "Tema 53": "com tese (2009-12-09)",
+   "Tema 54": "com tese (2009-12-09)",
+   "Tema 55": "com tese (2009-06-24)",
+   "Tema 323": "com tese (2009-11-25)",
+   "Tema 352": "com tese (2011-04-06)",
+   "Tema 426": "com tese (2011-09-21)",
+   "Tema 442": "com tese (2010-12-01)",
+   "Tema 520": "com tese (2013-04-25)",
+   "Tema 521": "com tese (2013-04-25)",
+   "Tema 522": "com tese (2013-04-25)",
+   "Tema 523": "com tese (2013-04-25)",
+   "Tema 572": "com tese (2014-12-03)",
+   "Tema 835": "com tese (2014-10-22)",
+   "Tema 1039": "sem tese",
+   "Tema 1301": "sem tese"
+  }
+ }
+}

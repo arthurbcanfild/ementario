@@ -1,0 +1,341 @@
+{
+ "feito": "2026-12-29",
+ "notas": {
+  "STJ-1465068": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor estava devendo e pediu indenização porque não foi avisado do registro. O STJ negou, por maioria: a cláusula do contrato que informa o envio de dados ao SCR basta. A regra muda se a dívida não existe ou se o registro negativo continua após o pagamento.",
+   "trecho": "A simples ausência de notificação prévia não confere ao consumidor o direito de ter excluída a anotação que lhe diz respeito"
+  },
+  "TJSC-321759508242450491909763058272": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor disse que o registro de prejuízo continuou após pagar a dívida e atrapalhou um financiamento. O TJSC negou: a anotação foi de período em que ele ainda devia e saiu após o pagamento, nos prazos do Banco Central.",
+   "trecho": "A manutenção da informação negativa durante o período de inadimplemento não configura ato ilícito, tampouco enseja reparação por danos morais"
+  },
+  "STJ-1503469": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A Segunda Seção do STJ fixou a regra para os outros processos: basta a cláusula no contrato avisando do envio ao SCR, e a falta de aviso prévio não dá direito a excluir o registro nem a indenização. Ficam de fora a dívida inexistente e o registro negativo mantido após o pagamento.",
+   "trecho": "ressalvadas a hipótese de inclusão de registros de caráter negativo por dívida inexistente ou no caso de manutenção do registro \"negativo\" após o pagamento da dívida"
+  },
+  "TJSC-321777571319582598453546272185": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O TJSC manteve a sentença que negou a indenização. O débito era exigível, o registro mostrava a situação real do contrato, e não ficou provado que a anotação continuou depois do pagamento.",
+   "trecho": "não comprovada a manutenção indevida de registro após a quitação da obrigação"
+  },
+  "STJ-958486": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Decisão anterior ao Tema 1482. O STJ deu razão à consumidora: informação de prejuízo no SCR restringe o crédito, o banco tinha de avisar antes por escrito, a autorização genérica no contrato não bastava, e o dano moral era presumido.",
+   "trecho": "A anuência genérica ao compartilhamento de dados no contrato inicial não supre o dever legal e regulamentar da instituição financeira de notificar previamente o consumidor"
+  },
+  "TJSC-321783011359568253553358064276": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Banco e consumidora recorreram e perderam. Ficou mantida a indenização de R$ 5.000,00 por registro indevido: a anotação sem dívida válida pode dificultar o crédito e gera dano moral.",
+   "trecho": "A inscrição indevida no SCR/SISBACEN possui aptidão para gerar restrições creditícias e enseja reparação moral quando desvinculada de obrigação válida"
+  },
+  "STJ-1480431": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Decisão de setembro de 2026, anterior ao Tema 1482. O STJ manteve a decisão favorável ao consumidor: tratou o SCR como cadastro que restringe o crédito e considerou presumido o dano pelo registro indevido e sem aviso.",
+   "trecho": "A inscrição indevida em cadastro negativo de crédito, por si só, configura dano in re ipsa (presumido)."
+  },
+  "TJSC-321786032703373691570680725340": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dívida foi declarada inexistente e o registro teve de ser retirado, mas o TJSC negou a indenização. O consumidor já tinha anotações negativas de outros bancos, que não contestou na ação. Aplicou a Súmula 385 do STJ.",
+   "trecho": "A existência de inscrição negativa preexistente e legítima afasta o dever de indenizar, nos termos da Súmula 385 do STJ."
+  },
+  "STJ-1515247": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O tribunal de origem concluiu que o registro foi regular e que houve a baixa após o pagamento. O STJ não conheceu do recurso, porque mudar isso exigiria reexaminar provas.",
+   "trecho": "de que foi regular o registro de informações no Sistema de Informações de Crédito (SCR) e de que houve a devida baixa após a quitação do débito"
+  },
+  "TJSC-321788449484504432274794365544": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor não negava a dívida e reclamava só da falta de aviso. O TJSC negou a exclusão e a indenização: o contrato já informava o envio de dados ao SCR, e a falta de aviso específico é só uma irregularidade formal.",
+   "trecho": "O DANO MORAL PRESSUPÕE INSCRIÇÃO INDEVIDA FUNDADA EM DÉBITO INEXISTENTE OU INEXIGÍVEL."
+  },
+  "STJ-1465072": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Decisão anterior ao Tema 1482. O STJ disse que cabia à instituição credora avisar o consumidor do registro negativo e que ela podia ser processada. O caso voltou ao tribunal de origem, sem decisão sobre a indenização.",
+   "trecho": "as instituições financeiras credoras das operações de crédito são responsáveis por comunicar o consumidor sobre a existência de registro negativo"
+  },
+  "TJSC-321795722711634472331853208192": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Decisão provisória. O TJSC manteve a ordem de retirar do SCR um débito de empréstimo descontado direto do benefício previdenciário, porque o banco não mostrou que havia atraso. Manteve a multa de R$ 200,00 por dia, até R$ 5.000,00.",
+   "trecho": "AUSÊNCIA DE DEMONSTRAÇÃO DA EFETIVA INADIMPLÊNCIA PELA INSTITUIÇÃO FINANCEIRA"
+  },
+  "STJ-1522915": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O STJ mudou a própria decisão e deu razão ao banco. O SCR é público e serve para fiscalizar o sistema financeiro, diferente de SPC e Serasa. O aviso ao cliente é cumprido por cláusula clara no contrato.",
+   "trecho": "é atendido por cláusula contratual clara inserida no momento da contratação"
+  },
+  "TJSC-321777570653625651793019928185": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O banco provou a dívida com o contrato e os extratos. O TJSC negou a indenização: a falta de aviso é infração administrativa, a ser apurada pelo Banco Central, e o contrato autorizava o registro.",
+   "trecho": "IRREGULARIDADE QUE CONFIGURA MERA INFRAÇÃO ADMINISTRATIVA, A SER APURADA PELO BANCO CENTRAL"
+  },
+  "STJ-1523996": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O STJ manteve a negativa de indenização. Basta um aviso, na hora de contratar, sem repetir a cada mês. O tribunal de origem não viu informação negativa nem prejuízo provado, e o STJ não reexaminou esse ponto.",
+   "trecho": "A legislação de regência não exige notificação a cada atualização mensal do SCR/SISBACEN"
+  },
+  "TJSC-321782492394045670827882621487": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor reclamou que o registro de dívida vencida continuou após pagar. O TJSC negou: a dívida existiu, e o sistema guarda o histórico das operações pelo prazo de até cinco anos.",
+   "trecho": "o sistema registra o histórico das operações de crédito e admite a manutenção dos dados pelo prazo regulamentar de até cinco anos"
+  },
+  "STJ-928570": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O registro negativo foi mantido de forma indevida. O STJ deu razão ao consumidor, considerou o dano moral presumido e apontou dez mil reais como valor adequado. A decisão é anterior ao Tema 1482.",
+   "trecho": "A inscrição indevida em cadastro negativo de crédito, por si só, configura dano in re ipsa (presumido)."
+  },
+  "TJSC-321788449484504432274795902795": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Outro caso em que o consumidor não negava a dívida. O TJSC negou a exclusão e a indenização: o contrato já avisava do envio de dados ao SCR, e a falta de novo aviso não torna o registro ilegal.",
+   "trecho": "RECONHECIDA A EXISTÊNCIA DA DÍVIDA E A REGULARIDADE MATERIAL DAS INFORMAÇÕES ENCAMINHADAS AO SCR, INEXISTE ATO ILÍCITO."
+  },
+  "STJ-952132": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O STJ aceitou o recurso do consumidor: a inscrição indevida no SCR pode restringir o crédito, gera dano moral presumido e dá direito a indenização.",
+   "trecho": "cuja essência importa em potencial restrição à concessão de crédito, configura dano moral in re ipsa e enseja o dever de indenizar"
+  },
+  "TJSC-321792695095298160617710384896": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco registrou uma dívida de R$ 165,49 de uma aposentada que pagava os empréstimos com desconto no benefício. Como não provou a origem do débito, o TJSC declarou que ele não existe e fixou indenização de R$ 2.500,00.",
+   "trecho": "encargo do qual não se desincumbiu ao não acostar cópia do contrato ou demonstrativo contábil de evolução da dívida"
+  },
+  "STJ-1445487": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O texto repete que o registro indevido no SCR gera dano moral presumido, mas o STJ não conheceu do recurso, e a ementa não diz quem recorreu nem o que ficou valendo no caso.",
+   "trecho": "Agravo conhecido para não conhecer do recurso especial."
+  },
+  "TJSC-321778011143493270098000982258": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora admitia a dívida e reclamava só da falta de aviso. O TJSC negou a exclusão e a indenização: descumprir a norma do Banco Central sobre o aviso é infração administrativa, e não gera dano moral.",
+   "trecho": "não se tratando de ato ilícito civil"
+  },
+  "STJ-936967": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O STJ aceitou em parte o recurso do consumidor: o SCR funciona como cadastro que restringe o crédito, e a inclusão indevida gera dano moral presumido.",
+   "trecho": "A inclusão indevida nesse cadastro, configura dano moral in re ipsa."
+  },
+  "TJSC-321756582799897593451070935818": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A sentença tinha dado razão à consumidora, e o TJSC a reformou. A dívida foi paga em junho de 2023, e o último registro era de maio de 2023. Não ficou provado que a anotação continuou depois do pagamento.",
+   "trecho": "NÃO COMPROVAÇÃO DE QUE A INSCRIÇÃO FOI MANTIDA APÓS A QUITAÇÃO OU DE QUE TENHA HAVIDO UM NOVO REGISTRO"
+  },
+  "STJ-1478841": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O STJ reviu a decisão e deu razão ao banco. A cláusula do contrato que informa o envio de dados ao SCR basta. A falta de aviso, sozinha, não dá direito a excluir o registro nem a indenização.",
+   "trecho": "é suficiente para fins de atendimento da prévia comunicação do consumidor"
+  },
+  "TJSC-321721987346184167476230021573": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Decisão provisória de 2024. O TJSC mandou retirar do SCR uma dívida que a autora não reconhecia, porque o registro funciona como lista de maus pagadores e podia atrapalhar os negócios dela.",
+   "trecho": "DÍVIDA NÃO RECONHECIDA PELA AUTORA"
+  },
+  "TJSC-321792702006230579898437218022": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O TJSC fixou indenização de R$ 5.000,00 pela falta de aviso, com base em decisão do STJ de maio de 2026. Essa condenação caiu em dezembro de 2026, quando a mesma câmara aplicou o novo entendimento do STJ.",
+   "trecho": "NO CASO CONCRETO, A INSTITUIÇÃO FINANCEIRA NÃO COMPROVOU A PRÉVIA COMUNICAÇÃO DA INSCRIÇÃO NO SCR"
+  },
+  "TJSC-321789074013280117868021949806": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Decisão de setembro de 2026, anterior ao Tema 1482. O TJSC fixou indenização de R$ 5.000,00 só porque o banco não provou o aviso prévio. O pedido de excluir o registro foi negado.",
+   "trecho": "A AUSÊNCIA DE NOTIFICAÇÃO PRÉVIA ENSEJA DANO MORAL PRESUMIDO, INDEPENDENTEMENTE DE PROVA DO PREJUÍZO."
+  },
+  "TJSC-321716925078849974592653426576": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Decisão provisória de 2024. O TJSC mandou retirar o registro porque o consumidor alegou que não foi avisado, e entendeu na época que o banco tinha o dever de avisar antes.",
+   "trecho": "DEVER DA INSTITUIÇÃO FINANCEIRA DE NOTIFICAR PREVIAMENTE O DEVEDOR"
+  },
+  "TJSC-321787859898520923630705870411": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Decisão de agosto de 2026, anterior ao Tema 1482. O TJSC fixou indenização de R$ 5.000,00 pela falta de aviso prévio e negou a exclusão do registro.",
+   "trecho": "A INSTITUIÇÃO FINANCEIRA NÃO COMPROVOU A PRÉVIA COMUNICAÇÃO DA INSCRIÇÃO NO SCR, EVIDENCIANDO FALHA NA PRESTAÇÃO DO SERVIÇO"
+  },
+  "TJSC-321797632656120554354483301248": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora negava a dívida, mas o banco mostrou os contratos eletrônicos e as faturas do cartão. O TJSC negou a indenização. Vender a dívida a outra empresa não significa que ela foi paga.",
+   "trecho": "essa circunstância não torna ilícito o registro de obrigação regularmente contratada e inadimplida"
+  },
+  "TJSC-321797550940758235879135267486": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor queria apagar o histórico de atraso depois de pagar. O TJSC negou: o pagamento não apaga o que foi lançado nos meses anteriores, e não ficou provado que a informação era falsa.",
+   "trecho": "A quitação superveniente do débito não apaga o histórico lançado no SCR em relação aos meses anteriores ao pagamento."
+  },
+  "TJSC-321797511866938199445231124751": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O TJSC só decidiu qual tipo de câmara deve julgar o caso e o enviou a uma câmara de direito comercial. Não analisou o registro nem a indenização.",
+   "trecho": "COMPETÊNCIA DAS CÂMARAS DE DIREITO COMERCIAL"
+  },
+  "TJSC-321797541630673598349122912373": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor reclamava da falta de aviso antes do registro. O TJSC negou: a falta de aviso não torna o registro ilegal nem gera dano moral.",
+   "trecho": "A ausência de notificação prévia acerca da inscrição no SCR não caracteriza ato ilícito ou dano moral indenizável."
+  },
+  "TJSC-321796939525522613977692939521": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O TJSC mudou a própria decisão e retirou a indenização que tinha dado pela falta de aviso, para seguir a nova regra do STJ. A dívida existia e estava vencida, e o registro não continuou após pagamento.",
+   "trecho": "O PRECEDENTE VINCULANTE SUPERVENIENTE AFASTOU A ILICITUDE FUNDADA EXCLUSIVAMENTE NA AUSÊNCIA DE NOTIFICAÇÃO PRÉVIA"
+  },
+  "TJSC-321795554053918783585302993842": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O banco registrou como vencida a dívida de um empréstimo que a Justiça já tinha declarado inexistente. O TJSC aumentou a indenização de R$ 3.000,00 para R$ 10.000,00, porque o registro se repetiu por oito meses.",
+   "trecho": "A anotação indevida de dívida inexistente no SCR configura dano moral presumido, independentemente da comprovação de recusa concreta de crédito."
+  },
+  "TJSC-321797340983127179701750700652": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A dívida registrada foi declarada inexistente, mas a sentença negou a indenização. O TJSC fixou R$ 7.000,00: dispensar o aviso prévio não autoriza registrar informação falsa. Não é preciso provar que um crédito foi recusado.",
+   "trecho": "DISPENSA DE NOTIFICAÇÃO QUE NÃO LEGITIMA INFORMAÇÃO DESABONADORA INVERÍDICA"
+  },
+  "TJSC-321796253120065766008867519952": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A dívida não existia, e a indenização era de R$ 5.000,00. O TJSC não aumentou o valor: só havia registro em um mês, sem prova de que continuou nem de crédito recusado.",
+   "trecho": "A elevação do quantum pressupõe circunstâncias agravantes concretamente demonstradas"
+  },
+  "TJSC-321796417511144865570927760680": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O consumidor admitia a dívida e reclamava só da falta de aviso. O TJSC aplicou o Tema 1482 do STJ e negou a exclusão e a indenização, mesmo sendo um registro negativo.",
+   "trecho": "a simples ausência de notificação prévia não confere direito à exclusão da anotação nem à indenização por danos morais"
+  }
+ },
+ "resumo": {
+  "frase": "Em regra, não. Registrar uma dívida que existe não gera indenização, e a simples falta de aviso prévio também não: é o que o STJ fixou em outubro de 2026. A indenização é possível quando a dívida não existe ou quando o registro negativo continua depois do pagamento.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "O que o STJ decidiu em 2026",
+    "texto": "O SCR é o sistema em que os bancos informam ao Banco Central as dívidas dos clientes. Em 21/10/2026, no Tema 1482, o STJ decidiu que basta o contrato informar que os dados serão enviados ao SCR. A falta de aviso prévio, sozinha, não dá direito a excluir o registro nem a indenização [STJ-1503469]."
+   },
+   {
+    "titulo": "Quando cabe indenização",
+    "texto": "A própria regra do STJ faz duas ressalvas: dívida que não existe e registro negativo mantido após o pagamento [STJ-1503469]. Depois dela, o TJSC manteve a condenação de um banco que registrou dívida de empréstimo já declarado inexistente pela Justiça [TJSC-321795554053918783585302993842]. Nesses casos, disse que não é preciso provar que um crédito foi recusado [TJSC-321797340983127179701750700652]."
+   },
+   {
+    "titulo": "Dívida paga: o que fica no histórico",
+    "texto": "O TJSC entende que pagar não apaga os meses anteriores, em que havia atraso [TJSC-321797550940758235879135267486], e que o histórico pode ficar no sistema por até cinco anos [TJSC-321782492394045670827882621487]. O consumidor precisa mostrar que o registro negativo continuou depois do pagamento: um pedido foi negado porque a última anotação era do mês anterior à quitação [TJSC-321756582799897593451070935818]."
+   },
+   {
+    "titulo": "Decisões antigas sobre a falta de aviso",
+    "texto": "Até o Tema 1482 havia decisões nos dois sentidos. Em maio de 2026, uma turma do STJ mandou indenizar pela falta de aviso [STJ-958486], e a 3ª Câmara de Direito Comercial do TJSC fez o mesmo em agosto e setembro [TJSC-321787859898520923630705870411] [TJSC-321789074013280117868021949806]. Também em setembro, essa câmara negou o pedido num caso em que o contrato já avisava do envio [TJSC-321788449484504432274794365544]. No STJ, a mesma turma já havia negado em agosto, por maioria [STJ-1465068]. Em dezembro de 2026, a câmara do TJSC voltou atrás num caso e retirou a indenização, para seguir a nova regra [TJSC-321796939525522613977692939521]."
+   },
+   {
+    "titulo": "Quem já tinha outro registro negativo",
+    "texto": "O TJSC negou a indenização mesmo com dívida inexistente, porque o consumidor tinha anotações negativas de outros bancos e não as contestou. Aplicou a Súmula 385 do STJ. O registro errado, ainda assim, teve de ser retirado [TJSC-321786032703373691570680725340]."
+   },
+   {
+    "titulo": "Prova e valor",
+    "texto": "É o banco que precisa mostrar de onde veio a dívida. Sem contrato nem demonstrativo, o débito foi declarado inexistente [TJSC-321792695095298160617710384896]. Com contrato eletrônico e faturas, o registro foi mantido [TJSC-321797632656120554354483301248]. No TJSC, as indenizações lidas vão de R$ 2.500,00 [TJSC-321792695095298160617710384896] a R$ 10.000,00, num caso em que o registro se repetiu por oito meses [TJSC-321795554053918783585302993842]."
+   }
+  ],
+  "favor": [
+   "TJSC-321795554053918783585302993842",
+   "TJSC-321797340983127179701750700652",
+   "TJSC-321792695095298160617710384896",
+   "TJSC-321796253120065766008867519952",
+   "STJ-952132",
+   "STJ-936967"
+  ],
+  "contra": [
+   "STJ-1503469",
+   "STJ-1522915",
+   "STJ-1523996",
+   "TJSC-321796939525522613977692939521",
+   "TJSC-321796417511144865570927760680",
+   "TJSC-321797550940758235879135267486"
+  ],
+  "tribunais": {
+   "STJ": "Desde o Tema 1482, de 21/10/2026, a falta de aviso prévio, sozinha, não gera indenização, e basta a cláusula no contrato [STJ-1503469] [STJ-1522915]. Ficam ressalvados a dívida inexistente e o registro negativo mantido após o pagamento [STJ-1503469]. Registro indevido no SCR já havia gerado dano moral presumido [STJ-952132].",
+   "TJSC": "Aplica o Tema 1482 e nega a indenização quando a dívida existe e só faltou o aviso [TJSC-321796417511144865570927760680] [TJSC-321796939525522613977692939521]. Quando a dívida não existe, reconhece dano moral presumido [TJSC-321797340983127179701750700652] [TJSC-321795554053918783585302993842].",
+   "relacao": "igual",
+   "comparacao": "Hoje os dois seguem a mesma regra. As decisões do TJSC que indenizavam só pela falta de aviso são anteriores ou não levaram em conta o Tema 1482 do STJ, de outubro de 2026, e se apoiavam em decisão anterior do próprio STJ."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "STJ": {
+    "total": 49,
+    "placar": {
+     "negou": 21,
+     "aceitou": 5,
+     "nao_conheceu": 19,
+     "em_parte": 4
+    }
+   },
+   "TJSC": {
+    "total": 1660,
+    "placar": {
+     "negou": 1098,
+     "aceitou": 176,
+     "em_parte": 201,
+     "outro": 153,
+     "nao_identificado": 11,
+     "nao_conheceu": 21
+    }
+   }
+  },
+  "internos": {
+   "TJSC": {
+    "total": 349,
+    "placar": {
+     "negou": 331,
+     "em_parte": 4,
+     "outro": 4,
+     "aceitou": 5,
+     "nao_conheceu": 5
+    }
+   },
+   "STJ": {
+    "total": 45,
+    "placar": {
+     "negou": 42,
+     "aceitou": 2,
+     "outro": 1
+    }
+   }
+  },
+  "precedentes": {
+   "Súmula 385": "vigente",
+   "Tema 922": "com tese (2016-04-27)",
+   "Tema 1482": "com tese (2026-10-21)"
+  }
+ }
+}

@@ -233,12 +233,12 @@
   "ate": "2026-12-18",
   "tribunais": {
    "TJSC": {
-    "total": 967,
+    "total": 1005,
     "placar": {
-     "outro": 240,
-     "negou": 365,
-     "em_parte": 315,
-     "aceitou": 32,
+     "outro": 253,
+     "negou": 377,
+     "em_parte": 326,
+     "aceitou": 34,
      "nao_identificado": 13,
      "nao_conheceu": 2
     }
@@ -255,9 +255,9 @@
   },
   "internos": {
    "STJ": {
-    "total": 55,
+    "total": 57,
     "placar": {
-     "negou": 48,
+     "negou": 50,
      "em_parte": 3,
      "aceitou": 2,
      "nao_conheceu": 1,
@@ -265,12 +265,12 @@
     }
    },
    "TJSC": {
-    "total": 60,
+    "total": 63,
     "placar": {
-     "outro": 10,
+     "outro": 9,
      "aceitou": 5,
-     "negou": 35,
-     "em_parte": 9,
+     "negou": 38,
+     "em_parte": 10,
      "nao_conheceu": 1
     }
    }
