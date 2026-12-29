@@ -101,7 +101,7 @@ Atualizado em 27/12/2026.
 4. ~~Contato para pedidos de remoção~~: preenchido em `site/config.js`.
 5. **Nome do site.** "Ementário" é provisório.
 6. **Ler alguns resumos** dos temas antes de divulgar o site.
-7. **Cadastrar o site no Google Search Console** (grátis, com a conta Google do dono): tipo "Prefixo do URL", endereço `https://projeto-jurisprudencia.fly.dev/`, opção "Tag HTML". O código entra em `google`, no `site/config.js`; depois de publicar, tocar em Verificar e enviar `sitemap.xml` em Sitemaps.
+7. ~~Cadastrar o site no Google Search Console~~: feito pelo dono em 29/12/2026, com o endereço do Fly verificado (código `GOOGLE` em `site/oficial.js`) e o `sitemap.xml` enviado. Daqui a alguns dias, olhar em "Páginas" quantas entraram no Google.
 
 ## Números reais
 
