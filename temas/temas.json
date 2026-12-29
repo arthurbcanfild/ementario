@@ -11479,20 +11479,28 @@
   "slug": "desvio-produtivo",
   "titulo": "Tempo perdido do consumidor (desvio produtivo)",
   "area": "Consumidor",
-  "pergunta": "Quando a perda de tempo útil para resolver um problema de consumo gera dano moral indenizável?",
-  "apelidos": "tempo útil, via crucis, call center, desgaste excessivo, dano moral por desvio produtivo, mero aborrecimento, teoria do desvio produtivo do consumidor perda de tempo útil",
+  "pergunta": "Quando perder tempo para resolver um problema causado pela empresa dá dano moral, e quando é só aborrecimento?",
+  "apelidos": "tempo útil, via crucis, call center, desgaste excessivo, dano moral por desvio produtivo, mero aborrecimento, teoria do desvio produtivo do consumidor perda de tempo útil, fila de banco, tempo de espera, demora no atendimento, perda de tempo",
   "pesquisa": "\"desvio produtivo\" consumidor",
   "tambem": [
    "\"desvio produtivo\" \"dano moral\"",
    "\"tempo útil\" consumidor \"dano moral\"",
-   "\"desvio produtivo do consumidor\""
+   "\"desvio produtivo do consumidor\"",
+   "espera excessiva em fila de banco dano moral",
+   "tempo de espera fila banco",
+   "espera atendimento banco dano moral",
+   "demora no atendimento bancário dano moral",
+   "\"fila de banco\"",
+   "\"Tema 1.156\"",
+   "espera em fila atendimento bancário lei municipal",
+   "descumprimento prazo legislação específica prestação serviço bancário dano moral"
   ],
-  "noTitulo": "desvio produtivo|tempo util|dano moral",
-  "noTexto": "desvio produtivo|tempo util",
-  "foraDoTitulo": "trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
+  "noTitulo": "desvio produtivo|tempo util|danos? mora(?:l|is)|(?:fila|espera)s?\\b[^.]{0,60}(?:banc|agencia)|(?:banc|agencia)[^.]{0,60}\\bfilas?\\b|bancarios\\. fila|atendimento bancario|repetitivo\\. tema (?:n[^\\d]{0,4})?$|artigos? 489 e\\s*$|acao civil publica",
+  "noTexto": "desvio produtivo|tempo produtivo|(?<!em )(?<!no )tempo util|(?:fila|tempo de espera|espera excessiva)[^.]{0,80}(?:banc|agencia)|(?:banc|agencia)[^.]{0,80}\\bfilas?\\b|tema (?:repetitivo )?(?:n[^\\d]{0,4})?1\\.?156|atendimento bancario[^.]{0,20}\\. espera",
+  "foraDoTitulo": "trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari|execucao fiscal|multa (?:administrativa|aplicada|fixa)|multa - procon|precatorio|saude publica",
   "lados": {
-   "favor": "Reconheceram o desvio produtivo com dano moral",
-   "contra": "Afastaram o desvio produtivo ou o dano moral"
+   "favor": "Deram dano moral pelo tempo perdido",
+   "contra": "Negaram dano moral pelo tempo perdido"
   },
   "partes": {
    "autor": "consumidor(?:a|es)?|cliente|autor(?:a|es)?",
@@ -11522,27 +11530,51 @@
    {
     "nome": "Indenização majorada ou reduzida",
     "regra": "majorac|reducao|quantum|proporcional|razoabil"
+   },
+   {
+    "nome": "Fila de banco",
+    "regra": "\\bfilas?\\b|tempo de espera"
    }
   ],
   "sumulas": [],
-  "temas": [],
-  "vigiar": "desvio produtivo"
+  "temas": [
+   1156
+  ],
+  "vigiar": "desvio produtivo",
+  "stf": {
+   "RG": [
+    272,
+    623
+   ]
+  }
  },
  {
   "slug": "publicidade-enganosa",
   "titulo": "Propaganda enganosa e oferta não cumprida",
   "area": "Consumidor",
-  "pergunta": "Quando a empresa é obrigada a cumprir o preço ou oferta anunciada e quando cabe indenização por propaganda enganosa?",
-  "apelidos": "art. 30 do CDC, art. 35, art. 37, vinculação à oferta, erro grosseiro de preço, propaganda enganosa, omissão de informação, publicidade enganosa e cumprimento forçado da oferta",
+  "pergunta": "Quando a empresa é obrigada a cumprir o preço ou a oferta anunciada, e quando a propaganda enganosa dá indenização?",
+  "apelidos": "art. 30 do CDC, art. 35, art. 37, vinculação à oferta, erro grosseiro de preço, propaganda enganosa, omissão de informação, publicidade enganosa e cumprimento forçado da oferta, Black Friday, preço errado, imóvel diferente do decorado, promessa de contemplação em consórcio, sem juros",
   "pesquisa": "\"publicidade enganosa\" consumidor",
   "tambem": [
    "\"cumprimento forçado da oferta\" \"art. 35\"",
    "oferta \"erro grosseiro\" preço consumidor",
-   "\"propaganda enganosa\" \"art. 37\" CDC"
+   "\"propaganda enganosa\" \"art. 37\" CDC",
+   "\"propaganda enganosa\" dano moral",
+   "\"publicidade enganosa\" imóvel",
+   "\"publicidade enganosa\" curso",
+   "\"publicidade enganosa\" veículo",
+   "\"publicidade enganosa\" consórcio promessa",
+   "vinculação da oferta consumidor preço",
+   "preço à vista a prazo mesmo valor consumidor informação",
+   "cancelamento unilateral compra promoção oferta consumidor",
+   "descumprimento de oferta consumidor dano moral",
+   "influenciador publicidade consumidor",
+   "\"publicidade enganosa\" medicamento suplemento",
+   "\"publicidade comparativa\""
   ],
-  "noTitulo": "publicidade enganosa|propaganda enganosa|oferta|vinculacao",
-  "noTexto": "publicidade enganosa|propaganda enganosa|art\\.? ?30|art\\.? ?35|art\\.? ?37|erro grosseiro",
-  "foraDoTitulo": "eleitoral|(?<!clausula )\\bpenal\\b|crime|tributari|trabalhist|direito do trabalho|direito previdenciario|previdencia (?:privada|complementar)|acidentari",
+  "noTitulo": "(?:publicidade|propaganda|anuncio)[^.]{0,40}(?:enganos|abusiv|omiss)|(?:enganos|abusiv)[^.]{0,20}(?:publicidade|propaganda)|\\bofertas?\\b|vinculacao (?:a|da) (?:oferta|proposta|publicidade)|art(?:igo)?s?\\.? ?(?:30|35|37)\\b[^.]{0,30}(?:cdc|consumidor)|influenciador|juros zero|sem juros|a prazo e a vista|preco (?:promocional|anunciado|errado|irrisorio)|erro (?:grosseiro|de preco|material)[^.]{0,40}(?:preco|anunci|site)|publicidade|propaganda",
+  "noTexto": "(?:publicidade|propaganda)[^.]{0,40}(?:enganos|omiss|abusiv)|enganosa|art(?:igo)?s?\\.? ?(?:30|35|37)\\b[^.]{0,60}(?:cdc|consumidor|lei (?:n[^\\d]{0,4})?8\\.?078)|erro grosseiro|vinculacao (?:a|da) oferta|oferta vincul|cumprimento forcado",
+  "foraDoTitulo": "eleitoral|(?<!clausula )\\bpenal\\b|crime|criminal|tributari|trabalhist|direito do trabalho|direito previdenciario|previdencia (?:privada|complementar)|acidentari|desapropriacao|servidao|execucao fiscal|concurso publico|licitac|improbidade|oferta (?:de|para) purga|direito autoral|direitos autorais|radiodifusao|perfil falso|direito administrativo",
   "lados": {
    "favor": "Condenaram o fornecedor ou obrigaram a cumprir a oferta",
    "contra": "Afastaram a propaganda enganosa ou a vinculação"
@@ -11575,6 +11607,14 @@
    {
     "nome": "Dano moral por propaganda enganosa",
     "regra": "dano moral|danos morais|mero aborrecimento"
+   },
+   {
+    "nome": "Consórcio com promessa de contemplação",
+    "regra": "consorcio"
+   },
+   {
+    "nome": "Cursos e faculdades",
+    "regra": "\\bcursos?\\b|faculdade|instituicao de ensino|servicos educacionais"
    }
   ],
   "sumulas": [],
@@ -14015,19 +14055,27 @@
  },
  {
   "slug": "marca-concorrencia-desleal",
-  "titulo": "Uso indevido de marca e concorrência desleal",
+  "titulo": "Marca ou nome copiado por outra empresa",
   "area": "Empresarial",
-  "pergunta": "Quando o uso de marca semelhante, domínio ou conjunto-imagem (trade dress) gera proibição de uso e indenização?",
-  "apelidos": "INPI, propriedade industrial, Lei 9.279/96, trade dress, conjunto-imagem, concorrência desleal, desvio de clientela, Tema 950, dano moral pessoa jurídica, uso indevido de marca nome empresarial e concorrência desleal",
+  "pergunta": "Quando dá para proibir outra empresa de usar marca ou nome parecido e receber indenização?",
+  "apelidos": "INPI, propriedade industrial, Lei 9.279/96, trade dress, conjunto-imagem, concorrência desleal, desvio de clientela, Tema 950, dano moral pessoa jurídica, uso indevido de marca nome empresarial e concorrência desleal, Uso indevido de marca e concorrência desleal, link patrocinado, Google Ads, embalagem copiada, nome de domínio, registro de marca",
   "pesquisa": "\"concorrência desleal\" marca INPI",
   "tambem": [
    "\"uso indevido de marca\" indenização \"dano moral\"",
    "\"trade dress\" \"concorrência desleal\" \"Tema 950\"",
-   "\"nome empresarial\" colidência marca \"concorrência desleal\""
+   "\"nome empresarial\" colidência marca \"concorrência desleal\"",
+   "abstenção de uso de marca registrada confusão consumidor",
+   "\"trade dress\" conjunto-imagem embalagem perícia",
+   "link patrocinado marca concorrente palavra-chave Google",
+   "nulidade de registro de marca INPI anterioridade",
+   "marca evocativa fraca convivência exclusividade mitigada",
+   "uso de marca danos materiais lucros cessantes presumidos",
+   "marca prescrição abstenção de uso indenização cinco anos",
+   "nome de domínio marca registrada internet"
   ],
-  "noTitulo": "marca|concorrencia desleal|trade dress|propriedade industrial|nome empresarial",
+  "noTitulo": "\\bmarcas?\\b|marcari|concorrencia (?:desleal|parasitaria)|trade.?dress|conjunto.?imagem|propriedade industrial|nome empresarial|links? patrocinad",
   "noTexto": "marca|inpi|concorrencia desleal|trade dress|9\\.?279|desvio de clientela|conjunto.?imagem",
-  "foraDoTitulo": "trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari|consumidor",
+  "foraDoTitulo": "trabalhist|direito do trabalho|tributari|(?<!clausula )\\bpenal\\b|crime|criminal|queixa.crime|direito previdenciario|previdencia (?:privada|complementar)|acidentari|direito do consumidor|cessao de uso d[ae] marca",
   "lados": {
    "favor": "Proibiram o uso ou condenaram por violação de marca",
    "contra": "Afastaram a violação de marca ou a concorrência desleal"
@@ -14062,11 +14110,18 @@
     "regra": "google|link patrocinado|palavra.?chave|dominio|internet"
    }
   ],
-  "sumulas": [],
+  "sumulas": [
+   143
+  ],
   "temas": [
    950
   ],
-  "vigiar": "uso indevido de marca|concorrencia desleal|trade dress"
+  "vigiar": "uso indevido de marca|concorrencia desleal|trade dress",
+  "stf": {
+   "RG": [
+    1205
+   ]
+  }
  },
  {
   "slug": "representacao-comercial",
