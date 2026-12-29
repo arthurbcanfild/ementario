@@ -108,7 +108,7 @@ test("outro estado que falte não tira o tema do site; faltando todos os TRFs do
 });
 test("partes do tema: sem a parte, ou com a regra antiga, o tribunal fica de fora e o site segue", async () => {
   const tema = { slug: "x", tribunais: ["STJ", "TRF"], recortes: [] }, cob = { tribunais: [{ sigla: "STJ", partes: [{}] }, { sigla: "TRF2", partes: [{ onde: "a/" }] }, { sigla: "TRF4", partes: [{ onde: "b/" }, { onde: "c/" }] }] }, pedidos = [];
-  const boa = { regra: regraDoTema(tema), total: 1 }, resposta = { "a/entendimentos/x.json": boa, "b/entendimentos/x.json": { ...boa, regra: "velha" } };
+  const boa = { regra: regraDoTema(tema), total: 1, linhas: [["TRF2", "", "", "", "", 0, 1]], docs: [], lidos: [] }, resposta = { "a/entendimentos/x.json": boa, "b/entendimentos/x.json": { ...boa, regra: "velha" } };
   const { partes, faltou } = await partesDeFora(cob, tema, async (u) => (pedidos.push(u), { ok: u in resposta, json: async () => resposta[u] }));
   assert.deepEqual(partes, [boa]); assert.deepEqual(faltou, ["TRF4"]); assert.equal(pedidos.length, 3);
 });

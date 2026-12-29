@@ -29,7 +29,7 @@ test("partes remotas: hidratar TJSC nÃ£o deve duplicar sua contagem num repositÃ
     ["TJSC", "", "", "", "", 0, 5], ["TJPR", "", "", "", "", 0, 2]],
     docs: [{ uid: "TJSC-1", tribunal: "TJSC" }, { uid: "TJPR-1", tribunal: "TJPR" }],
     lidos: ["TJSC-1", "TJPR-1"] };
-  const { partes } = await partesDeFora(cob, tema, async () => ({ ok: true, json: async () => p }), { soDonos: true });
+  const { partes } = await partesDeFora(cob, tema, async () => ({ ok: true, json: async () => p }));
   assert.equal(partes[0].total, 2);
   assert.deepEqual(partes[0].docs.map(d => d.uid), ["TJPR-1"]);
   assert.deepEqual(partes[0].lidos, ["TJPR-1"]);

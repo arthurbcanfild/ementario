@@ -42,20 +42,17 @@ export const regraDoTema = (x) => crypto.createHash("sha1").update(JSON.stringif
 // Tema que vive dos tribunais de fora (o BPC, dos TRFs): sem nenhum deles, a página enganaria. Outro estado que falte só fica de fora do quadro.
 export const incompleto = (faltou, partes) => !partes.length && faltou.some((t) => !outroEstado(t));
 // As partes do tema calculadas nos repositórios de dados. O que faltar é avisado e fica de fora até eles publicarem de novo.
-export async function partesDeFora(cob, tema, pegar = fetch, { soDonos = false } = {}) {
+export async function partesDeFora(cob, tema, pegar = fetch) {
   const partes = [], faltou = [], donos = cob.tribunais.filter((x) => doTema(tema, [x.sigla]).length);
   for (const onde of new Set(donos.flatMap(deFora))) {
     const siglas = donos.filter((x) => deFora(x).includes(onde)).map((x) => x.sigla), r = await pegar(`${onde}entendimentos/${tema.slug}.json`, { cache: "no-store" }).catch(() => null);
     const p = r?.ok ? await r.json() : null;
     if (p?.regra !== regraDoTema(tema)) { faltou.push(...siglas); console.log(`::warning::${tema.slug}: ${siglas.join(" e ")} de fora. ${onde} ${p ? "usa a regra antiga" : "ainda não tem este tema"}: publique de novo por lá.`); }
-    else if (soDonos) {
-      // Um repositório remoto pode agrupar TJSC e outros tribunais. Não conte de novo
-      // uma parte do TJSC que já foi hidratada localmente para esta montagem.
+    else {
+      // O repositório pode guardar também uma parte do TJSC ou do STJ, que nesta montagem já foi contada aqui: só entra o tribunal que mora lá.
       const linhas = p.linhas.filter(([t]) => siglas.includes(t));
-      partes.push({ ...p, linhas, total: linhas.reduce((n, l) => n + l[6], 0),
-        docs: p.docs.filter((d) => siglas.includes(d.tribunal)),
-        lidos: p.lidos?.filter((u) => siglas.includes(u.split("-")[0])) });
-    } else partes.push(p);
+      partes.push({ ...p, linhas, total: linhas.reduce((n, l) => n + l[6], 0), docs: p.docs.filter((d) => siglas.includes(d.tribunal)), lidos: p.lidos?.filter((u) => siglas.includes(u.split("-")[0])) });
+    }
   }
   return { partes, faltou: [...new Set(faltou)] };
 }
@@ -292,7 +289,7 @@ async function principal() {
       continue;
     }
     if (!incremental && args.length && !args.includes(tema.slug)) continue;
-    const n = notasDe(tema), { docs, consulta } = await acharTema(b, tema, n?.notas), { partes, faltou } = await partesDeFora(cob, tema, fetch, { soDonos: incremental });
+    const n = notasDe(tema), { docs, consulta } = await acharTema(b, tema, n?.notas), { partes, faltou } = await partesDeFora(cob, tema);
     if (incremental && faltou.some((t) => !outroEstado(t))) throw new Error(tema.slug + ": faltam partes essenciais (" + faltou.join(", ") + ")");
     if (incompleto(faltou, partes)) { console.log(`${tema.slug}: fora do site até ${faltou.join(" e ")} publicar a parte dele`); continue; }
     const mudou = mudancas(n?.retrato, docs, tema, prec); if (mudou.length) avisos.push(`${tema.titulo}: ${mudou.join("; ")}`);
