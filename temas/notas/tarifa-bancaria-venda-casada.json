@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "TJSC-321714141841589231630809743115": {
    "quem": "autor",
@@ -180,96 +180,387 @@
    "lado": "favor",
    "nota": "A instituição financeira recorreu e ganhou nos juros, mas perdeu quanto ao seguro prestamista e às assistências 24 horas. O tribunal manteve a venda casada (Tema 972), pois informar que é opcional não basta sem deixar clara a opção por outra seguradora.",
    "trecho": "A indicação de que a contratação era facultativa não basta quando o instrumento não informa, de forma clara e destacada, a possibilidade de contratação com seguradora diversa"
+  },
+  "STJ-000885481": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu e ganhou nesse ponto. A dívida era de uma empresa. O STJ aceitou a tarifa de abertura de crédito e a de emissão de carnê em contrato de pessoa jurídica, porque não há norma do governo que padronize as tarifas nesse caso.",
+   "trecho": "em contratos bancários firmados com pessoa jurídica. Ausência de norma padronizadora expedida pela autoridade monetária"
+  },
+  "STJ-000915396": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco perdeu. O contrato cobrava serviços de terceiros sem dizer quais eram e não havia prova de que foram prestados. O STJ não reexaminou as provas e manteve a cobrança como abusiva.",
+   "trecho": "abusividade da cláusula que prevê a cobrança de ressarcimento de serviços prestados por terceiros, sem a especificação do serviço"
+  },
+  "TJSC-321776196270725459357694630212": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu. A tarifa de cadastro foi cobrada no começo da relação com o banco, havia documentos da avaliação e do registro, e o seguro foi contratado em papel separado, sem sinal de imposição.",
+   "trecho": "A contratação do seguro prestamista foi realizada de forma facultativa em documento apartado"
+  },
+  "STJ-1473418": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Financiamento de veículo. O cliente recorreu e perdeu. As tarifas de avaliação e de registro valem, desde que o serviço exista e o preço não seja exagerado. O STJ não reexaminou as provas nem o contrato.",
+   "trecho": "ressalvados o controle de onerosidade e a vedação de cobrança por serviço não prestado"
+  },
+  "TJSC-321777482198244023172677224485": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Os dois lados recorreram, e cada um ganhou em parte em outros pontos. A tarifa de avaliação ficou porque o serviço foi feito, e a de abertura de crédito ficou porque o contrato era de uma empresa.",
+   "trecho": "TARIFA DE ABERTURA DE CRÉDITO. CONTRATO CELEBRADO POR PESSOA JURÍDICA. LEGALIDADE"
+  },
+  "TJSC-321790622120777526100370011435": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cliente recorreu e ganhou em parte. A opção pelo seguro já vinha marcada, a seguradora era do mesmo grupo do banco e a proposta separada não tinha assinatura. O tribunal viu venda casada e mandou devolver o valor de forma simples.",
+   "trecho": "contém campo previamente assinalado para a contratação do seguro"
+  },
+  "TJSC-321796155708320329505809325045": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente, que perdeu o carro na Justiça por falta de pagamento, disse que o seguro foi imposto. O tribunal negou: o contrato dizia que a iniciativa de contratar o seguro foi dela.",
+   "trecho": "O CONTRATO EXPRESSAMENTE ATRIBUIU AO EMITENTE A INICIATIVA DA CONTRATAÇÃO"
+  },
+  "STJ-000880697": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu. A tarifa de registro do contrato ficou porque houve prova do serviço, e o valor da tarifa de cadastro não foi considerado abusivo. O STJ não reexaminou as provas.",
+   "trecho": "PROVA DE QUE O SERVIÇO FOI EFETIVAMENTE PRESTADO"
+  },
+  "TJSC-321772114394311129551673873367": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu. A proposta do seguro dizia que ele era opcional, que a seguradora podia ser escolhida e que dava para cancelar com devolução proporcional. Por isso, não houve venda casada nem devolução.",
+   "trecho": "A inexistência de compulsoriedade do seguro afasta a caracterização de venda casada"
+  },
+  "STJ-000899271": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ repetiu que o consumidor não pode ser obrigado a contratar seguro com o banco ou com seguradora que ele indicar. O recurso foi negado por motivos processuais, e a ementa não deixa claro como ficou o seguro neste caso.",
+   "trecho": "o consumidor não pode ser compelido a contratar seguro com a instituição financeira ou com seguradora por ela indicada"
+  },
+  "TJSC-321772210215350717679756277521": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram e ganharam em parte. A tarifa de serviços de terceiros continuou afastada, porque o contrato não dizia qual serviço foi prestado. Já o encargo pela garantia de um fundo ficou, por estar no contrato e na lei.",
+   "trecho": "A tarifa de serviços de terceiros é indevida, ante a ausência de especificação do serviço efetivamente prestado"
+  },
+  "STJ-1473704": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu. As tarifas de registro e de avaliação valem quando o serviço é prestado. O imposto do empréstimo (IOF) também pode ser financiado junto. O STJ não reexaminou as provas.",
+   "trecho": "ressalvada a abusividade da cobrança por serviço não efetivamente prestado"
+  },
+  "TJSC-321772724580165262085319515961": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente recorreu e perdeu. O seguro foi contratado por vontade dela, o registro do contrato foi provado e a tarifa de cadastro foi cobrada no começo da relação. Sem cobrança abusiva, não há devolução.",
+   "trecho": "porquanto expressamente pactuada e demonstrada a ciência e voluntariedade da autora na contratação"
+  },
+  "STJ-1480333": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem devia recorreu na execução e perdeu. A tarifa de abertura de crédito é aceita quando quem toma o empréstimo é uma empresa.",
+   "trecho": "A cobrança da Tarifa de Abertura de Crédito (TAC) é admitida em contratos firmados por pessoa jurídica"
+  },
+  "TJSC-321776370709474726105980632063": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu e ganhou em parte. A \"tarifa de contratação\" é a mesma tarifa de abertura de crédito com outro nome. Como o contrato era de uma empresa e previa a cobrança, ela ficou.",
+   "trecho": "AINDA QUE DESIGNADA POR NOMENCLATURA DIVERSA, POSSUI O MESMO FATO GERADOR DA TARIFA DE ABERTURA DE CRÉDITO"
+  },
+  "STJ-931203": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem recorreu defendia que não houve venda casada do seguro e perdeu. O STJ não reexaminou as provas e lembrou que o prazo para pedir a devolução dos valores é de dez anos.",
+   "trecho": "a pretensão de ressarcimento por danos contratuais se submete à prescrição decenal"
+  },
+  "TJSC-321783696392863721034127819288": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram. O cliente ganhou na avaliação e no registro: o banco não provou que os serviços foram feitos. O seguro ficou, porque ele pôde escolher a seguradora.",
+   "trecho": "CASA BANCÁRIA QUE DEIXOU DE COMPROVAR O REGISTRO DO GRAVAME JUNTO AO ÓRGÃO DE TRÂNSITO COMPETENTE"
+  },
+  "TJSC-321783696392863721034130195967": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu. O banco demonstrou a avaliação do bem e o registro no órgão de trânsito, e as duas cobranças ficaram. O seguro nem chegou a ser cobrado.",
+   "trecho": "DESPESAS COM REGISTRO DO PACTO JUNTO AO ÓRGÃO DE TRÂNSITO. EFETIVA PRESTAÇÃO DE SERVIÇO COMPROVADA"
+  },
+  "TJSC-321784653218197187584465038857": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu e ganhou só na tarifa de avaliação, porque não havia prova do serviço. O valor volta de forma simples. Seguro, tarifa de cadastro e registro ficaram, e ele continuou em atraso.",
+   "trecho": "EM RELAÇÃO À TARIFA DE AVALIAÇÃO DO BEM, AUSENTE DEMONSTRAÇÃO DA EFETIVA REALIZAÇÃO DO SERVIÇO"
+  },
+  "TJSC-321785873382611406252532812018": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e ganhou em parte, por causa dos juros. As tarifas de cadastro, registro e avaliação ficaram, e o seguro também: a proposta era separada, assinada e dizia que ele era opcional.",
+   "trecho": "a proposta foi pactuada separadamente, com assinatura da parte autora, e o contrato prevê a opcionalidade da contratação"
+  },
+  "TJSC-321773172265849020830612027835": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu e ganhou na tarifa de avaliação do bem: sem prova do serviço, o valor deve ser devolvido de forma simples. As tarifas de registro e de cadastro ficaram.",
+   "trecho": "Ausente prova da efetiva prestação do serviço, a tarifa de avaliação do bem deve ser afastada"
+  },
+  "TJSC-321791497530495762542142939155": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente recorreu e ganhou só nos juros. O contrato dizia que o seguro não era necessário para conseguir o financiamento e que podia ser feito com outra seguradora. A avaliação do veículo foi provada.",
+   "trecho": "consignou a desnecessidade do seguro para a obtenção do financiamento e permitiu a contratação autônoma com outra seguradora"
+  },
+  "TJSC-321787844392599178561436775485": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu e ganhou em parte. Saíram a tarifa de abertura de crédito, em contrato posterior à norma que acabou com ela, e a anotação da garantia do veículo, em contrato posterior a 25/2/2011. A devolução é simples.",
+   "trecho": "É ABUSIVA POR REPRESENTAR CUSTO INERENTE À ATIVIDADE DA INSTITUIÇÃO FINANCEIRA"
+  },
+  "STJ-957965": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e ganhou só na parte dos juros. Para tirar o seguro, seria preciso provar que ele foi imposto, e ele foi contratado em documento separado. O STJ não reexaminou as provas.",
+   "trecho": "demanda prova de imposição ou condicionamento do crédito"
+  },
+  "TJSC-321777580645563336422858078398": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A cooperativa de crédito recorreu e ganhou. O registro do contrato foi provado, e a tarifa de abertura de crédito pode ser cobrada de empresa se estiver no contrato: a proibição só vale para pessoas físicas.",
+   "trecho": "a vedação normativa incide apenas sobre operações realizadas com pessoas físicas"
+  },
+  "TJSC-321794521510308162259221416242": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cliente recorreu e perdeu nesse ponto. A tarifa de cadastro vale quando está no contrato e é cobrada no começo da relação com o banco. Ela só ganhou na parte dos juros.",
+   "trecho": "A TARIFA DE CADASTRO É VÁLIDA QUANDO EXPRESSAMENTE CONTRATADA E COBRADA NO INÍCIO DO RELACIONAMENTO"
+  },
+  "TJSC-321797609767324635790680767794": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e só recuperou a tarifa de avaliação, porque havia termo de vistoria. O seguro e as assistências continuaram afastados: escrever que são opcionais e colher assinatura em papel separado não prova que o cliente pôde escolher.",
+   "trecho": "A previsão contratual de facultatividade e a assinatura de instrumento apartado não demonstram, por si sós, o exercício dessa liberdade"
+  },
+  "TJSC-321797538960663752816308499220": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco recorreu e ganhou. O seguro da dívida e o do carro ficaram. O cliente assinou propostas próprias, e a do seguro da dívida trazia a opção de não contratar.",
+   "trecho": "OPÇÃO EXPRESSA DE NÃO CONTRATAÇÃO OFERTADA AO CONSUMIDOR EM PROPOSTA DE ADESÃO PRÓPRIA"
+  },
+  "STJ-956265": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Ação coletiva contra a Caixa em programa de moradia com arrendamento. O STJ afastou a cláusula que obrigava a contratar o seguro da dívida com a própria instituição ou com seguradora que ela indicasse.",
+   "trecho": "É abusiva a cláusula que impõe contratação obrigatória de seguro prestamista"
+  },
+  "STJ-1522849": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu contra uma decisão do tribunal catarinense e perdeu, em novembro de 2026. O seguro vinculado ao contrato foi considerado venda casada, e o valor deve ser devolvido. O STJ não reexaminou as provas.",
+   "trecho": "reconhecendo a abusividade da contratação vinculada de seguro por configurar venda casada"
+  },
+  "STJ-1505234": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu. A cobrança de serviços de terceiros sem explicação é abusiva, mas, neste caso, o serviço estava descrito. O contrato era anterior à norma de 2011 que mudou a cobrança da comissão de quem intermedeia o empréstimo.",
+   "trecho": "é válida a cláusula de ressarcimento da comissão de correspondente bancário em contratos anteriores à Resolução CMN nº 3.954/2011"
+  },
+  "STJ-1474596": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu, em agosto de 2026. O seguro foi anulado por venda casada, e a devolução inclui os juros que o cliente pagou sobre o valor do seguro embutido na dívida. As provas não foram reexaminadas.",
+   "trecho": "a restituição integral, inclusive juros reflexos, foi fundamentada no princípio da reparação integral"
+  },
+  "STJ-950150": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A empresa recorreu e perdeu. O empréstimo era para tocar o negócio, e por isso o Código do Consumidor não foi aplicado. A tarifa de abertura de crédito e o seguro ficaram. O STJ não reexaminou as provas.",
+   "trecho": "O empréstimo tomado pela pessoa jurídica foi utilizado para fomento da sua atividade empresarial"
+  },
+  "STJ-937830": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os clientes recorreram e ganharam. O banco não juntou os contratos, e o STJ mandou tirar todas as tarifas sem previsão comprovada. Não é o consumidor que precisa provar o abuso nessa situação.",
+   "trecho": "exclusão de todas as tarifas e taxas bancárias cuja previsão contratual não ficou comprovada"
+  },
+  "STJ-953769": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. Sem prova de que o bem foi mesmo avaliado, a tarifa de avaliação é abusiva. O STJ não reexaminou o contrato nem as provas.",
+   "trecho": "A cobrança da tarifa de avaliação do bem exige prova da efetiva prestação do serviço"
+  },
+  "STJ-1448617": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Financiamento da casa própria. Quem recorreu defendia o seguro e perdeu. Sem prova concreta de que o cliente pôde escolher a seguradora, a ligação com a empresa do mesmo grupo é indevida. As provas não foram reexaminadas.",
+   "trecho": "ausente prova concreta dessa liberdade, caracteriza-se a vinculação indevida à seguradora do grupo econômico"
+  },
+  "STJ-1395087": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu nas tarifas. A de cadastro é aceita em contratos novos, e a de registro vale se o serviço foi feito e o preço não é exagerado. O STJ não reexaminou as provas.",
+   "trecho": "admite a cobrança de tarifa de cadastro em contratos posteriores à Resolução-CMN 3.518/2007"
+  },
+  "STJ-1469333": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu, em agosto de 2026. Os seguros foram contratados em documento separado, com informação clara de que eram opcionais. O STJ não reexaminou o contrato nem as provas.",
+   "trecho": "contratação opcional, em instrumento apartado, com informações claras e ausência de vício de consentimento"
+  },
+  "TJSC-321797340983127179701862925125": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e ganhou só na tarifa de registro, porque juntou o comprovante. A avaliação sem prova e o seguro que não dava opção de recusa continuaram afastados. A devolução é simples.",
+   "trecho": "CLÁUSULAS CONTRATUAIS QUE NÃO DEMONSTRAM A POSSIBILIDADE DE O CONSUMIDOR OPTAR PELA NÃO CONTRATAÇÃO DO ENCARGO"
+  },
+  "TJSC-321797457141956629220493116009": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu, em dezembro de 2026. Estar no contrato não basta: ele não provou a avaliação nem o registro. O tribunal mandou devolver em dobro, porque o contrato é de 2025.",
+   "trecho": "não bastando sua previsão contratual ou a obrigatoriedade jurídica do registro"
+  },
+  "TJSC-321795552512392494744125950277": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu e perdeu. A tarifa de cadastro foi cobrada uma vez só, no começo, mas custava R$ 3.600,00, ou 12% do dinheiro liberado. O tribunal considerou o valor desproporcional e tirou a cobrança.",
+   "trecho": "A tarifa de R$ 3.600,00 corresponde a 12% do crédito efetivamente disponibilizado"
+  },
+  "TJSC-321796835368364170711521217250": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu. Os seguros tinham propostas próprias, com aviso de que eram opcionais. E a retirada da tarifa de avaliação, já decidida antes, não apaga o atraso, por ser cobrança acessória.",
+   "trecho": "A abusividade de encargos acessórios não descaracteriza a mora"
+  },
+  "TJSC-321789132007257123024120325379": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem devia recorreu e ganhou em parte. Saiu a tarifa genérica de R$ 200,00, porque o contrato não dizia que serviço ela pagava, e saiu o seguro de R$ 1.993,14, sem prova de escolha. O atraso continuou valendo.",
+   "trecho": "O contrato não identifica o serviço remunerado nem o fato gerador da cobrança"
+  },
+  "TJSC-321776196270725459357689399214": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram e perderam. A tarifa só aparecia na planilha de custo total, sem explicar qual serviço pagava. O tribunal tirou a cobrança, e a cooperativa não provou o serviço.",
+   "trecho": "estando mencionada apenas em planilha de custo efetivo total, sem discriminação suficiente"
+  },
+  "TJSC-321797001450929024962829007180": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente recorreu e ganhou em parte. O contrato dizia que o seguro era opcional, mas não houve prova de que ele podia escolher a seguradora. A tarifa de registro também saiu, sem prova do serviço. A de cadastro ficou.",
+   "trecho": "inexistiu comprovação de possibilidade de escolha da seguradora, caracterizando venda casada"
+  },
+  "TJSC-321794942278532576323730498807": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O tribunal reviu o caso depois do Tema 929 do STJ. O seguro continuou anulado por venda casada, mas a devolução ficou simples: havia previsão no contrato e sinais de adesão, o que foi visto como engano justificável.",
+   "trecho": "A restituição do indébito é simples quando o fornecedor demonstra engano justificável nas circunstâncias concretas da cobrança"
+  },
+  "TJSC-321793906871369773374781291554": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram e ganharam em parte, em novembro de 2026. Os seguros e a tarifa de avaliação saíram, porque o banco não provou a livre escolha nem a vistoria. O tribunal mandou devolver em dobro, com base no Tema 929.",
+   "trecho": "É CABÍVEL A REPETIÇÃO DO INDÉBITO EM DOBRO, À LUZ DA TESE FIRMADA NO TEMA 929"
+  },
+  "TJSC-321797518428202550495143015280": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente recorreu e perdeu, em dezembro de 2026. O seguro foi contratado em proposta separada, que dizia ser opcional e deixava escolher a seguradora. Ela ser do mesmo grupo do banco não mudou o resultado.",
+   "trecho": "ainda que as seguradoras integrem o mesmo grupo econômico da instituição financeira"
   }
  },
  "resumo": {
-  "frase": "O seguro prestamista é venda casada quando o cliente não tem liberdade real para recusá-lo ou escolher outra seguradora (Tema 972), e tarifas de avaliação do bem e registro exigem previsão contratual e prova de que o serviço foi prestado (Tema 958). A tarifa de cadastro vale no início do relacionamento (Súmula 566), enquanto TAC e TEC só valem em contratos anteriores a 30/4/2008 (Súmula 565).",
+  "frase": "É abusivo obrigar o cliente a fazer o seguro ou não deixar que ele escolha a seguradora: isso é venda casada. Também cai a tarifa por serviço que o banco não prova ou não explica. Valem a tarifa de cadastro no começo da relação e as de avaliação e registro, se o serviço foi feito.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Seguro prestamista e venda casada",
-    "texto": "O seguro não é proibido em si, mas vira venda casada se o banco obriga a contratação ou restringe a escolha à seguradora do próprio grupo (Tema 972). Nos casos lidos, a cobrança caiu quando houve assinatura única junto ao contrato principal [TJSC-321773172592804495100628020326], falta de prova da opção de escolher outra seguradora [STJ-959879] [TJSC-321778844544676878287876204366] ou mera declaração de facultatividade sem informar a liberdade de escolha [TJSC-321797549065245429357610951075] [TJSC-321797526388281963329346465317]. Por outro lado, o seguro foi mantido quando havia proposta separada e clara sobre ser opcional e de livre escolha [TJSC-321777482198244023172652389270] [TJSC-321789474652951634032274792215] [STJ-1472332]."
+    "titulo": "O seguro não é obrigatório (Tema 972)",
+    "texto": "O seguro prestamista paga a dívida se o cliente morrer ou não puder trabalhar, por exemplo. O banco não pode obrigar o cliente a fazê-lo, nem com ele nem com a seguradora que ele indicar. Se obriga, é venda casada, e o valor pago deve voltar [STJ-1522849] [TJSC-321790622120777526100370011435]. A regra foi aplicada também ao seguro da casa própria [STJ-1448617] e a assistências vendidas junto, como a de 24 horas [TJSC-321797526388281963329346465317]."
    },
    {
-    "titulo": "Tarifa de avaliação do bem e registro de contrato",
-    "texto": "Pelo Tema 958, essas tarifas dependem de previsão expressa no contrato, prova de que o serviço foi prestado e ausência de valor excessivo. O TJSC manteve a tarifa de avaliação quando havia laudo de vistoria com identificação e fotos do veículo [TJSC-321777482198244023172652389270] [TJSC-321797616545900587481087152514], e manteve o registro quando comprovado o gravame no SNG/B3 ou no DETRAN/SC [TJSC-321777482198244023172652389270] [TJSC-321789474652951634032274792215]. Sem laudo ou documento que prove a vistoria, a cobrança da avaliação foi afastada [TJSC-321794335083833872879677809719] [TJSC-321778844544676878287876204366]."
+    "titulo": "O que mostra que houve escolha",
+    "texto": "É o ponto que mais muda o resultado. O seguro ficou quando havia proposta separada, com aviso de que era opcional e de que a seguradora podia ser outra [TJSC-321797518428202550495143015280] [TJSC-321789474652951634032274792215] [STJ-1469333]. Caiu quando a assinatura era uma só [TJSC-321773172592804495100628020326] ou quando nada mostrava que dava para escolher outra seguradora [TJSC-321797001450929024962829007180]. Para a Terceira Turma do STJ, assinar o contrato pronto não basta [STJ-959879]. A 6ª Câmara Comercial do TJSC disse o mesmo até do papel separado [TJSC-321797609767324635790680767794]."
    },
    {
-    "titulo": "Tarifa de cadastro, TAC e TEC",
-    "texto": "A tarifa de cadastro é aceita quando pactuada e cobrada uma única vez no início do relacionamento entre cliente e banco (Súmula 566 e Tema 620) [TJSC-321778844544676878287876204366] [TJSC-321792687416019439627657143933]. Já as tarifas de abertura de crédito (TAC) e emissão de carnê (TEC) só valem em contratos anteriores a 30/4/2008 (Súmula 565) [TJSC-321714141841589231630809743115]; em contratos posteriores, são ilegais [TJSC-321733938759310431597926589303]. Se a tarifa não foi cobrada no contrato, falta interesse para pedir revisão [TJSC-321790188599309821224893384766]."
+    "titulo": "Avaliação do bem e registro do contrato",
+    "texto": "Essas tarifas valem se estão no contrato, se o serviço foi feito e se o preço não é exagerado (Tema 958) [STJ-1473418]. Nos casos lidos, o banco precisou provar o serviço. A cobrança ficou com termo de vistoria e fotos do carro [TJSC-321797616545900587481087152514] ou com o comprovante do registro no órgão de trânsito [TJSC-321797340983127179701862925125]. Sem laudo ou sem registro, caiu, mesmo prevista no contrato [TJSC-321797457141956629220493116009] [STJ-953769]."
    },
    {
-    "titulo": "Devolução simples e efeitos sobre o atraso",
-    "texto": "Quando o seguro ou a tarifa é declarado indevido, os casos lidos no TJSC mandaram devolver ou compensar o valor de forma simples, sem dobro, por não haver prova de má-fé do banco [TJSC-321778844544676878287876204366] [TJSC-321791556830483561769856687879]. O TJSC também registrou que abusividade em encargos acessórios não afasta a mora do financiamento [TJSC-321789474652951634032274792215] nem gera dano moral por si só [TJSC-321770916428057486724090246779]."
+    "titulo": "Cadastro e abertura de crédito",
+    "texto": "A tarifa de cadastro pode ser cobrada no começo da relação com o banco (Súmula 566) [TJSC-321794521510308162259221416242]. Mas o valor pode ser revisto: uma de R$ 3.600,00, igual a 12% do dinheiro liberado, caiu [TJSC-321795552512392494744125950277]. Para a pessoa física, as de abertura de crédito (TAC) e de emissão de carnê (TEC) só valem em contratos anteriores a 30/4/2008 (Súmula 565) [TJSC-321714141841589231630809743115] [TJSC-321787844392599178561436775485]. Para empresa, valem se estiverem no contrato [STJ-000885481] [TJSC-321777580645563336422858078398], mas em 2024 uma câmara as tirou da dívida de uma empresa tratada como consumidora [TJSC-321733938759310431597926589303]."
    },
    {
-    "titulo": "Reexame de provas no STJ",
-    "texto": "Nos casos lidos do STJ, a discussão sobre venda casada no seguro prestamista raramente muda o que o tribunal estadual decidiu: revisar cláusulas e provas esbarra nas Súmulas 5 e 7, tanto quando o seguro foi mantido [STJ-931232] [STJ-939747] quanto quando foi derrubado [STJ-1450247] [STJ-1470232]. Em um caso, porém, o STJ afastou a Súmula 7 para aplicar o Tema 972 sobre fatos incontroversos e reconheceu venda casada [STJ-959879]."
+    "titulo": "Cobrança sem explicação",
+    "texto": "Tarifa de nome genérico, que não diz qual serviço paga, não pode ser cobrada [TJSC-321789132007257123024120325379]. O mesmo vale para “serviços de terceiros” sem especificação [STJ-000915396] [TJSC-321772210215350717679756277521]. Se o serviço estava descrito, a cobrança foi aceita [STJ-1505234]. E, se o banco não junta o contrato, saem as tarifas cuja previsão não ficou provada [STJ-937830]."
+   },
+   {
+    "titulo": "Como volta o dinheiro",
+    "texto": "Depois que o STJ julgou o Tema 929, em setembro de 2026, as câmaras do TJSC se dividem. Há devolução simples, porque a cobrança estava no contrato e só depois foi anulada [TJSC-321794942278532576323730498807] [TJSC-321797340983127179701862925125], e há devolução em dobro [TJSC-321793906871369773374781291554] [TJSC-321797457141956629220493116009]. O seguro pode voltar com os juros cobrados sobre ele [STJ-1474596], e o prazo para pedir é de dez anos [STJ-931203]. Tirar só a tarifa ou o seguro não apaga o atraso nas parcelas [TJSC-321796835368364170711521217250] nem gera, sozinho, dano moral [TJSC-321770916428057486724090246779]."
    }
   ],
   "favor": [
    "STJ-959879",
-   "STJ-1450247",
-   "TJSC-321773172592804495100628020326",
-   "TJSC-321778844544676878287876204366",
-   "TJSC-321794335083833872879677809719",
-   "TJSC-321733938759310431597926589303"
+   "STJ-1522849",
+   "STJ-937830",
+   "TJSC-321790622120777526100370011435",
+   "TJSC-321797457141956629220493116009",
+   "TJSC-321797001450929024962829007180"
   ],
   "contra": [
-   "STJ-931232",
-   "STJ-939747",
-   "TJSC-321777482198244023172652389270",
-   "TJSC-321789474652951634032274792215",
+   "STJ-1473418",
+   "STJ-1469333",
+   "STJ-000885481",
+   "TJSC-321797518428202550495143015280",
    "TJSC-321797616545900587481087152514",
-   "TJSC-321714141841589231630809743115"
+   "TJSC-321777580645563336422858078398"
   ],
   "tribunais": {
-   "STJ": "Aplica o Tema 972 para proibir a imposição de seguro prestamista com o banco ou seguradora indicada, mas, nos casos lidos, costuma manter a conclusão do tribunal estadual pelas Súmulas 5 e 7, seja para validar o seguro [STJ-931232] [STJ-939747], seja para reconhecer venda casada [STJ-1450247]. Quando os fatos são incontroversos e falta prova de livre escolha, afasta o óbice e reconhece a abusividade [STJ-959879].",
-   "TJSC": "Examina os documentos do contrato à luz dos Temas 958 e 972 e das Súmulas 565 e 566. Mantém tarifas de avaliação, registro e cadastro quando há vistoria, gravame e início de relacionamento [TJSC-321777482198244023172652389270] [TJSC-321792687416019439627657143933], e valida o seguro com proposta própria e opção clara de escolher outra seguradora [TJSC-321789474652951634032274792215]; sem essa prova ou sem laudo de avaliação, afasta a cobrança [TJSC-321778844544676878287876204366] [TJSC-321797526388281963329346465317].",
+   "STJ": "O seguro não pode ser imposto [STJ-1522849], e a tarifa de avaliação exige prova do serviço [STJ-953769]. Em maio de 2026, a Terceira Turma disse que a assinatura do cliente, sozinha, não prova a escolha do seguro [STJ-959879]. Fora disso, em geral não reexamina as provas e deixa valer o que o tribunal local viu no contrato, a favor do banco [STJ-1469333] ou do cliente [STJ-1448617].",
+   "TJSC": "Segue as mesmas regras e decide pelos documentos. Tira a tarifa sem prova do serviço [TJSC-321797457141956629220493116009] e mantém a que foi provada [TJSC-321797616545900587481087152514]. No seguro, há decisões que aceitam a proposta separada com aviso de que é opcional [TJSC-321797518428202550495143015280] e outras que pedem prova de que o cliente podia mesmo escolher outra seguradora [TJSC-321797609767324635790680767794].",
    "relacao": "igual",
-   "comparacao": "Os dois aplicam as mesmas regras dos Temas 958 e 972 e das Súmulas 565 e 566. A diferença nos casos lidos é de papel: o TJSC confere contrato, laudos e propostas de seguro para decidir cada cobrança, enquanto o STJ costuma barrar o reexame dessas provas pelas Súmulas 5 e 7."
+   "comparacao": "Os dois aplicam as mesmas regras, e o resultado muda conforme os documentos de cada contrato. É no TJSC que se vê o exame das provas, porque o STJ quase não volta a elas. A devolução em dobro, depois da decisão de setembro de 2026 do STJ, ainda tem respostas diferentes entre as câmaras do TJSC."
   }
  },
  "retrato": {
   "ate": "2026-12-17",
   "tribunais": {
-   "TJSC": {
-    "total": 3053,
+   "STJ": {
+    "total": 75,
     "placar": {
-     "negou": 1053,
-     "outro": 564,
-     "aceitou": 117,
-     "em_parte": 1292,
-     "nao_identificado": 24,
-     "nao_conheceu": 3
+     "em_parte": 6,
+     "nao_conheceu": 34,
+     "negou": 33,
+     "aceitou": 2
     }
    },
-   "STJ": {
-    "total": 35,
+   "TJSC": {
+    "total": 6575,
     "placar": {
-     "nao_conheceu": 17,
-     "em_parte": 4,
-     "negou": 13,
-     "aceitou": 1
+     "negou": 2451,
+     "aceitou": 240,
+     "outro": 1169,
+     "em_parte": 2638,
+     "nao_identificado": 64,
+     "nao_conheceu": 13
     }
    }
   },
   "internos": {
    "TJSC": {
-    "total": 226,
+    "total": 303,
     "placar": {
-     "negou": 189,
-     "outro": 15,
-     "em_parte": 16,
-     "nao_identificado": 1,
+     "negou": 263,
      "aceitou": 4,
-     "nao_conheceu": 1
+     "em_parte": 23,
+     "outro": 12,
+     "nao_identificado": 1
     }
    },
    "STJ": {
-    "total": 6,
+    "total": 28,
     "placar": {
-     "negou": 6
+     "negou": 28
     }
    }
   },
@@ -282,6 +573,7 @@
    "Tema 619": "com tese (2013-08-28)",
    "Tema 620": "com tese (2013-08-28)",
    "Tema 621": "com tese (2013-08-28)",
+   "Tema 929": "com tese (2026-09-15)",
    "Tema 958": "com tese (2018-11-28)",
    "Tema 972": "com tese (2018-12-12)",
    "Tema 1268": "com tese (2025-09-10)"

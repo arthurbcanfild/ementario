@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "TJSC-321774981248938755440292416391": {
    "quem": "reu",
@@ -180,71 +180,222 @@
    "lado": "neutro",
    "nota": "Em ação sobre abandono afetivo, o STJ rejeitou embargos de declaração e manteve o não conhecimento do recurso pela Súmula 182 do STJ, porque a parte não rebateu de forma específica a incidência da Súmula 7. A ementa não informa quem recorreu nem o resultado na origem.",
    "trecho": "o agravo em recurso especial limitou-se a alegações genéricas sobre a inaplicabilidade da Súmula 7/STJ, sem demonstrar como a controvérsia poderia ser resolvida sem reexame de fatos e provas."
+  },
+  "STJ-1448339": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Caso de herança. Alguém queria excluir um herdeiro por abandono afetivo. O STJ disse que esse motivo não está na lista da lei para tirar a herança de alguém por indignidade.",
+   "trecho": "abandono afetivo e interesse patrimonial não se enquadram nas hipóteses legais"
+  },
+  "TJSC-321740071533819657460386196409": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Abandonado pelos pais, o filho queria tirar todos os sobrenomes. Negado: a lei não permite ficar sem nenhum, e o sobrenome que ele usa é muito comum e não aponta para os pais.",
+   "trecho": "PRETENSÃO DE RETIRADA DE TODOS OS SOBRENOMES QUE NÃO ENCONTRA AMPARO LEGAL"
+  },
+  "STJ-000900905": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O filho, já adulto, conseguiu desfazer o vínculo de paternidade. Em 25 anos, o pai só conviveu com ele por alguns meses e não deu cuidado nem ajuda. O STJ manteve a decisão e disse que o crime do pai, sozinho, não bastaria.",
+   "trecho": "verifica-se a possibilidade de rompimento do vínculo de paternidade, ante o descumprimento do princípio constitucional da paternidade responsável"
+  },
+  "TJSC-321786898491572648330365571458": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O filho queria multa diária para obrigar o pai a cumprir as visitas. Negado: convívio não se impõe à força. O tribunal disse que o abandono se resolve com indenização ou medidas de proteção.",
+   "trecho": "O abandono afetivo ou o descumprimento do dever de cuidado resolve-se por vias indenizatórias ou protetivas"
+  },
+  "TJSC-321786968680295199257845290249": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A lei de 2025 diz que abandono afetivo é ato ilícito, mas não presume o dano. Aqui o laudo atribuiu o sofrimento das crianças à briga entre os pais e viu esforço de aproximação do pai. Indenização negada.",
+   "trecho": "A Lei n. 15.240/2025 explicita a ilicitude do abandono afetivo, mas não institui responsabilidade objetiva nem presunção de dano"
+  },
+  "TJSC-321676489024866514882619036400": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Caso de herança. A autora queria excluir um herdeiro por abandono afetivo. Negado: a lista de motivos da lei é fechada, e a falta de afeto não está nela.",
+   "trecho": "AUSÊNCIA DE AFETO QUE NÃO ENCONTRA CORRESPONDÊNCIA NA LEGISLAÇÃO PERTINENTE"
+  },
+  "TJSC-321785241743612880408417190393": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Depois da separação, o pai teve contato irregular com o filho por muito tempo, mas se reaproximou após ser citado. O laudo mostrou boa convivência hoje e não apontou dano. Indenização negada.",
+   "trecho": "MERA IRREGULARIDADE NO EXERCÍCIO DA PARENTALIDADE QUE NÃO ENSEJA INDENIZAÇÃO"
+  },
+  "STJ-000917632": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O pai quis negar a paternidade, e a filha pediu indenização. O tribunal local reconheceu o abandono afetivo e fixou a indenização. O STJ não analisou os recursos por falha técnica, e a decisão local ficou como estava.",
+   "trecho": "O Tribunal de origem deu provimento ao recurso da ré-reconvinte, reconhecendo o abandono afetivo e fixando indenização por danos morais"
+  },
+  "STJ-1450712": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Ficou de pé a decisão local que não viu prova para indenizar. O recurso tinha falhas, e o STJ não reexaminou os fatos.",
+   "trecho": "acerca da inexistência dos requisitos da responsabilidade civil por abandono afetivo demanda revolvimento do acervo fático-probatório"
+  },
+  "TJSC-321786898491572648330245913011": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Discussão sobre qual juiz julga. Em junho de 2026, o tribunal mandou a ação de indenização por abandono afetivo para a vara de família, porque ela depende dos deveres entre pai e filho.",
+   "trecho": "A ação de reparação civil por dano moral fundada em abandono afetivo possui natureza jurídico-familiar"
+  },
+  "TJSC-321786898491572648332792136396": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O filho quis tirar o sobrenome da mãe, que morreu quando ele era criança. O tribunal disse que essa perda não é abandono afetivo, que exige omissão voluntária e sem justificativa.",
+   "trecho": "O abandono afetivo pressupõe conduta omissiva voluntária e injustificada do genitor"
+  },
+  "TJSC-321785241743612880408511708999": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Mantida a indenização de R$ 15.000,00. O pai sabia do filho e não agiu para conviver com ele, e o laudo apontou o abandono. Barreiras criadas pela mãe e outros problemas da vida do filho pesaram no valor, mas não livraram o pai.",
+   "trecho": "OMISSÃO PROLONGADA E JURIDICAMENTE RELEVANTE NO EXERCÍCIO DO DEVER DE CUIDADO"
+  },
+  "TJSC-321786968680295199257262181119": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O tribunal retirou a multa que obrigava o pai a visitar os filhos, inclusive a parte já acumulada. A ausência vinha de falhas dos dois pais. Ainda é possível pedir indenização em outra ação.",
+   "trecho": "A convivência familiar constitui direito fundamental da criança, insuscetível de garantia mediante imposição de astreintes ao genitor não guardião"
+  },
+  "TJSC-321698675881359794582105011234": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O pai pediu pensão aos filhos que teria abandonado. O tribunal suspendeu a pensão provisória de 60% do salário mínimo, porque ele tem aposentadoria. O abandono ainda precisa ser provado no processo.",
+   "trecho": "CIRCUNSTÂNCIA EXCEPCIONAL DO ASCEDENTE EM SER AMPARADO PELA PROLE NÃO DEMONSTRADA DE PLANO"
+  },
+  "TJSC-321754494710171128722108564070": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O pedido de tirar o sobrenome do pai por abandono foi negado sem que a filha pudesse produzir provas. O tribunal anulou a sentença e mandou reabrir o caso.",
+   "trecho": "é imprescindível a devida instrução processual, com a demonstração concreta das razões invocadas"
+  },
+  "TJSC-321676038682438107716086772967": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A filha pediu indenização na ação em que o pai negava a paternidade. O prazo de 3 anos já tinha passado, contado da maioridade, em 2008. A ação do pai, apoiada em DNA, também não gerou dano moral.",
+   "trecho": "SIMPLES AJUIZAMENTO DE AÇÃO NEGATÓRIA QUE NÃO PODE SER VISTO COMO MOTIVO PARA A FIXAÇÃO DE QUALQUER INDENIZAÇÃO"
+  },
+  "TJSC-321790018162675778197851516529": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Indenização negada: havia contato esporádico, o pai trabalhava em outros estados e fotos mostravam momentos juntos. Não houve laudo provando dano à saúde mental da filha.",
+   "trecho": "ABANDONO AFETIVO QUE, EM REGRA, NÃO GERA DANO MORAL INDENIZÁVEL"
+  },
+  "TJSC-inf5014513812025824012520260626": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O tribunal aceita que o abandono afetivo permite tirar o sobrenome do pai, mas negou por falta de prova: declarações de familiares, sozinhas, não bastaram.",
+   "trecho": "sendo insuficientes para tal fim provas consubstanciadas apenas em declarações unilaterais de familiares"
+  },
+  "TJSC-321786898491572648339951755536": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O pai se mudou para cerca de 700 km de distância, e a cobrança das visitas quinzenais foi encerrada. Isso não acaba com o dever dele nem libera o abandono: é preciso pedir novas regras em outra ação.",
+   "trecho": "não implica a extinção do direito material à convivência familiar, a exoneração do dever parental ou a legitimação de eventual abandono afetivo"
+  },
+  "TJSC-321785241743612880409065697026": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Mantida a indenização aos filhos. As testemunhas bastaram para provar que o pai não convivia, não cuidava nem acompanhava a vida deles, sem precisar de estudo psicológico e social.",
+   "trecho": "AUSÊNCIA DE CONVIVÊNCIA, CUIDADO E ACOMPANHAMENTO DA VIDA DOS FILHOS. DEVER JURÍDICO DE CUIDADO VIOLADO"
+  },
+  "TJSC-inf5008423162022824001120260127": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Indenização negada: o laudo tinha limites no método, não se provou que o sofrimento veio da conduta do pai, e ele participou da vida da filha, ainda que pouco.",
+   "trecho": "exige demonstração robusta de conduta omissiva grave e dano psicológico inequívoco"
+  },
+  "TJSC-321756396859267761671621840651": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A câmara que recebeu o recurso disse que não podia julgar abandono afetivo e devolveu o caso. Não decidiu se havia direito à indenização.",
+   "trecho": "matéria afeita ao Direito das Famílias, não incluída entre aquelas atribuídas à competência da 1ª Câmara Especial"
+  },
+  "TJSC-321741967188486508088557288574": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Indenização negada: o afastamento foi curto, antes de a criança ter dois anos, e não se provou omissão. Para a 1ª Câmara Civil, afeto é dever moral e não pode ser exigido na Justiça.",
+   "trecho": "embora moralmente esperável não pode ser tido por juridicamente exigível"
+  },
+  "TJSC-321711572580763407671407596608": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A paternidade só foi declarada depois da maioridade do filho, e não se provou que o pai sabia do parentesco antes. Sem isso, não há dever de indenizar.",
+   "trecho": "AUSÊNCIA DE DEMONSTRAÇÃO DE QUE O PARENTESCO ERA DE CONHECIMENTO DO RÉU"
   }
  },
  "resumo": {
-  "frase": "O abandono afetivo gera dever de indenizar por dano moral quando ficam comprovados a omissão voluntária e relevante no dever de cuidado, o dano psicológico ao filho e o nexo causal, mesmo que o genitor pague pensão alimentícia. A simples falta de contato não basta, não se exige vínculo antes de o pai saber da paternidade e o pedido prescreve em três anos a partir da maioridade.",
+  "frase": "Quando o filho prova três coisas: que o pai ou a mãe deixou de cuidar dele, que houve dano e que uma coisa causou a outra. Pouco contato ou falta de carinho, sozinhos, não bastam. O prazo para pedir é de três anos depois da maioridade.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Requisitos da condenação e pagamento de pensão",
-    "texto": "A indenização por abandono afetivo exige prova de omissão relevante no dever de cuidado, dano à personalidade ou psicológico e nexo causal, e pagar pensão alimentícia não afasta automaticamente a responsabilidade [STJ-923984] [STJ-1478115] [TJSC-321786619979792694803837663033]. Nos casos lidos em que houve condenação, o STJ manteve R$ 10.000,00 em um processo [STJ-923984] e reduziu outra indenização de R$ 80.000,00 para R$ 50.000,00 considerando o suporte material prestado [STJ-1382648], enquanto o TJSC confirmou a condenação apoiada em laudo psicológico e estudo psicossocial [TJSC-321786619979792694803837663033]."
+    "titulo": "O que o filho precisa provar",
+    "texto": "A omissão no cuidado, o dano e a ligação entre os dois [STJ-923984]. Pagar pensão não livra quem deixou de cuidar [STJ-1478115]. Em uma condenação, pesaram o laudo psicológico e o estudo psicossocial, e brigas com a mãe não serviram de desculpa [TJSC-321786619979792694803837663033]. Em outra, as testemunhas bastaram [TJSC-321785241743612880409065697026]."
    },
    {
-    "titulo": "Quando o pedido de indenização é negado",
-    "texto": "A mera falta de contato frequente não configura ato ilícito sem prova de negligência grave e dano psicológico concreto [TJSC-321753202130775943047283746399]. Os tribunais também negam indenização quando não havia ciência da filiação antes do reconhecimento tardio ou judicial da paternidade [STJ-928332] [TJSC-321790081633433507943906703716] [TJSC-321786968680295199257272556909] [TJSC-321729786031834518442483092800] e quando houve adoção regular, que desliga os vínculos jurídicos com os pais biológicos [STJ-1498499]. O TJSC registrou ainda que a Lei 15.240/2025 não retroage e mantém os mesmos requisitos exigidos pelo STJ [TJSC-321786968680295199257272556909]."
+    "titulo": "Quando a indenização é negada",
+    "texto": "Foi negada quando havia contato, ainda que irregular, e o laudo não mostrou dano [TJSC-321785241743612880408417190393]; quando o sofrimento vinha mais da briga entre os pais [TJSC-321786968680295199257845290249]; e quando não se provou que o pai sabia do filho antes do processo [TJSC-321786968680295199257272556909] [TJSC-321711572580763407671407596608]. O STJ também não exige vínculo afetivo antes de a paternidade ser reconhecida [STJ-928332] e manteve negado o pedido de um filho adotado contra os pais biológicos, porque a adoção encerra esse vínculo [STJ-1498499]."
    },
    {
-    "titulo": "Prescrição de três anos após a maioridade",
-    "texto": "Por ter natureza patrimonial, o pedido de dano moral por abandono afetivo não é imprescritível e prescreve em três anos a contar da maioridade civil do filho [STJ-1478862] [STJ-928332] [TJSC-321699031219685780106475744250] [TJSC-321796839478760979808336802331]. Nos casos lidos do TJSC, uma ação posterior de reconhecimento ou investigação de paternidade não reabre nem desloca o início desse prazo [TJSC-321774981248938755440292416391] [TJSC-321763245652917058419714017839]."
+    "titulo": "Prazo de três anos",
+    "texto": "O prazo começa na maioridade do filho [STJ-1478862]. Uma decisão do TJSC fala também na data em que ele teve certeza do dano [TJSC-321796839478760979808336802331]. A ação para reconhecer a paternidade não abre prazo novo: filhos que tinham ganhado em primeiro grau perderam por isso [TJSC-321774981248938755440292416391]. Não adiantou dizer que esse direito não tem prazo [TJSC-321699031219685780106475744250]."
    },
    {
-    "titulo": "Exclusão do sobrenome paterno, mas não da filiação",
-    "texto": "Fora do pedido de indenização, o STJ tem aceitado o abandono afetivo como justo motivo para excluir o sobrenome paterno do registro civil, desde que não haja prejuízo a terceiros [STJ-1504575] [STJ-956301] [STJ-950490]. Contudo, o mesmo tribunal decidiu que o abandono afetivo não autoriza apagar a identificação do pai biológico do campo de filiação da certidão de nascimento quando não existe vício no registro ou adoção [STJ-1498498]."
+    "titulo": "A lei de 2025",
+    "texto": "A Lei 15.240/2025 passou a dizer que o abandono afetivo é ato ilícito, isto é, contrário à lei. Para a 10ª Câmara Civil do TJSC, isso não muda a prova exigida: o dano não é presumido [TJSC-321786968680295199257845290249]. A mesma câmara disse que a lei não vale para fatos anteriores a ela nem para quem já é adulto [TJSC-321786968680295199257272556909]. Antes da lei, em março de 2025, a 1ª Câmara Civil dizia que o afeto é dever moral e não pode ser exigido na Justiça [TJSC-321741967188486508088557288574]."
    },
    {
-    "titulo": "Divergência no TJSC sobre a vara competente",
-    "texto": "Nos casos lidos de 2026 no TJSC, houve divergência sobre qual vara julga a ação exclusivamente indenizatória por abandono afetivo: a 10ª Câmara de Direito Civil fixou a competência da Vara Cível, por ser pedido puramente patrimonial [TJSC-321786814631739698956753493658], enquanto a 4ª Câmara atribuiu o processo à Vara de Família, por envolver deveres do poder familiar [TJSC-321787334615632493715673922332]. Já para o pedido de retirada de sobrenome por abandono afetivo, a 10ª Câmara reconheceu a competência do juízo de família [TJSC-321790426352499139870555714767]."
+    "titulo": "Valores e qual vara julga",
+    "texto": "O STJ manteve R$ 10.000,00 para uma filha [STJ-923984] e baixou outra indenização de R$ 80.000,00 para R$ 50.000,00, considerando a ajuda material que era dada [STJ-1382648]. O TJSC manteve R$ 15.000,00 em um caso em que o sofrimento do filho tinha também outras causas [TJSC-321785241743612880408511708999]. Em Santa Catarina ainda há dúvida sobre onde entrar com a ação: em 2026, a 10ª Câmara mandou um caso para a vara cível [TJSC-321786814631739698956753493658] e outro para a de família [TJSC-321786898491572648330245913011], e a 4ª Câmara escolheu a de família [TJSC-321787334615632493715673922332]."
+   },
+   {
+    "titulo": "Além do dinheiro",
+    "texto": "O STJ autoriza tirar o sobrenome do pai por abandono afetivo, se isso não prejudicar outras pessoas [STJ-1504575] [STJ-956301], mas não apagar o nome dele da certidão [STJ-1498498]. Em um caso extremo, manteve o fim do próprio vínculo de paternidade, a pedido do filho adulto [STJ-000900905]. O abandono não está na lista de motivos para excluir um herdeiro por indignidade [STJ-1448339]. No TJSC, não se aceitou multa para obrigar o pai a visitar [TJSC-321786968680295199257262181119]."
    }
   ],
   "favor": [
    "STJ-923984",
    "STJ-1382648",
-   "TJSC-321786619979792694803837663033"
+   "TJSC-321786619979792694803837663033",
+   "TJSC-321785241743612880408511708999",
+   "TJSC-321785241743612880409065697026"
   ],
   "contra": [
-   "STJ-928332",
    "STJ-1478862",
-   "TJSC-321790081633433507943906703716",
-   "TJSC-321753202130775943047283746399",
-   "TJSC-321786968680295199257272556909",
+   "STJ-928332",
+   "TJSC-321785241743612880408417190393",
+   "TJSC-321786968680295199257845290249",
+   "TJSC-321711572580763407671407596608",
    "TJSC-321774981248938755440292416391"
   ],
   "tribunais": {
-   "STJ": "Admite indenização por dano moral quando comprovados omissão no dever de cuidado, dano à personalidade e nexo causal, mesmo havendo pagamento de pensão [STJ-923984] [STJ-1478115]. Manteve condenação de R$ 10.000,00 [STJ-923984] e reduziu outra de R$ 80.000,00 para R$ 50.000,00 considerando o suporte material prestado [STJ-1382648]. Nega o pedido antes do reconhecimento da paternidade e aplica prescrição de três anos a partir da maioridade [STJ-928332] [STJ-1478862].",
-   "TJSC": "Exige prova concreta de omissão relevante, dano psicológico e nexo causal, afirmando que pagar alimentos não afasta a condenação quando laudo e estudo psicossocial comprovam o prejuízo [TJSC-321786619979792694803837663033]. Nega a indenização por mera falta de contato [TJSC-321753202130775943047283746399], por paternidade reconhecida tardiamente [TJSC-321790081633433507943906703716] e quando passam mais de três anos da maioridade civil [TJSC-321774981248938755440292416391].",
+   "STJ": "Admite a indenização, se provados a omissão, o dano e a ligação entre eles [STJ-923984], mesmo que o pai pague pensão [STJ-1478115]. O prazo é de três anos depois da maioridade [STJ-1478862]. Não reexamina as provas, mas pode baixar o valor que achar exagerado [STJ-1382648].",
+   "TJSC": "Pede as mesmas provas. Condenou quando a omissão foi longa e o laudo mostrou o efeito no filho [TJSC-321786619979792694803837663033] [TJSC-321785241743612880408511708999]. Negou quando só havia contato irregular, sem dano provado [TJSC-321785241743612880408417190393]. Conta o prazo do mesmo jeito [TJSC-321774981248938755440292416391].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais aplicam os mesmos critérios: exigem prova de omissão relevante no dever de cuidado, dano psicológico e nexo causal, não dispensam o cuidado pelo pagamento de pensão, afastam o ilícito antes da ciência da paternidade e contam o prazo prescricional de três anos a partir da maioridade."
+   "comparacao": "Nos casos lidos, os dois admitem a indenização, pedem prova da omissão, do dano e da ligação entre eles e contam três anos a partir da maioridade. Os dois também dizem que pagar pensão não basta para livrar o pai ou a mãe."
   }
  },
  "retrato": {
   "ate": "2026-12-09",
   "tribunais": {
-   "TJSC": {
-    "total": 35,
+   "STJ": {
+    "total": 12,
     "placar": {
-     "outro": 3,
-     "negou": 28,
-     "aceitou": 4
+     "negou": 5,
+     "nao_conheceu": 3,
+     "aceitou": 2,
+     "em_parte": 2
     }
    },
-   "STJ": {
-    "total": 10,
+   "TJSC": {
+    "total": 39,
     "placar": {
-     "negou": 4,
-     "em_parte": 2,
-     "nao_conheceu": 2,
-     "aceitou": 2
+     "aceitou": 6,
+     "negou": 29,
+     "outro": 3,
+     "em_parte": 1
     }
    }
   },

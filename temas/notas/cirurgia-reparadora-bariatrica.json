@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "TJSC-321714652787446094034432044558": {
    "quem": null,
@@ -180,98 +180,337 @@
    "lado": "contra",
    "nota": "A paciente recorreu contra a negativa de mamoplastia redutora com prótese de silicone e de dano moral. O tribunal manteve a recusa: a junta médica apontou finalidade estética, a paciente não apresentou contraprova nem provou prejuízo funcional ou dermatite recorrente (Tema 1069 do STJ).",
    "trecho": "A junta médica instaurada com base na RN n. 424/2017 da ANS concluiu pelo caráter eminentemente estético da intervenção. A autora não produziu contraprova técnica suficiente"
+  },
+  "STJ-000916864": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre dano moral, e a paciente perdeu. O tribunal de origem viu um motivo razoável no contrato para a recusa e nenhum risco relevante à saúde. O STJ não reexaminou as provas.",
+   "trecho": "afasta a configuração de dano moral quando a recusa não é arbitrária e não compromete gravemente a saúde do beneficiário"
+  },
+  "TJSC-321718839516565798153392363545": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A paciente recorreu e ganhou. O tribunal mandou o plano autorizar e pagar já as cirurgias depois da bariátrica, por terem caráter reparador e funcional e por haver risco à saúde.",
+   "trecho": "PROCEDIMENTOS CIRÚRGICOS PÓS-BARIÁTRICA - CARÁTER REPARADOR E FUNCIONAL - COBERTURA OBRIGATÓRIA"
+  },
+  "STJ-941570": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Não dava para saber se a cirurgia era estética ou reparadora. O STJ considerou correta a decisão de devolver o processo para a produção de perícia médica.",
+   "trecho": "não foi possível precisar o caráter estético ou funcional/reparador do procedimento"
+  },
+  "TJSC-321721392119401371791056967888": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu, perdeu e foi multado. O médico indicou a cirurgia e não havia dúvida razoável sobre ser estética. O relator pensa diferente, mas seguiu o Tema 1069 do STJ.",
+   "trecho": "MANUTENÇÃO DE AUTORIZAÇÃO E CUSTEIO DOS PROCEDIMENTOS CIRÚRGICOS PRETENDIDOS, COM RESSALVA DE ENTENDIMENTO DIVERSO DO RELATOR"
+  },
+  "STJ-000917306": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre dano moral, e a paciente perdeu. O tribunal de origem não viu sofrimento a mais nem risco grave por causa da recusa, que se baseava no contrato e na lista da ANS. O STJ não reexaminou as provas.",
+   "trecho": "caracterizando controvérsia legítima e interpretativa, não sendo suficiente, por si só, para ensejar reparação moral"
+  },
+  "TJSC-321772643292317799325270422053": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a decisão de urgência e perdeu. Laudos do médico e do psicólogo mostraram a necessidade das cirurgias, e o plano recusou sem levar o caso a uma junta médica.",
+   "trecho": "A negativa administrativa não foi acompanhada de encaminhamento do caso à junta médica"
+  },
+  "STJ-1485857": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. A cirurgia de mama com prótese de silicone, indicada pelo médico, faz parte do tratamento da obesidade. O plano não pode recusar só por chamá-la de estética ou por causa da lista da ANS.",
+   "trecho": "Afasta-se a exclusão automática por suposta finalidade estética ou limitação do Rol da ANS"
+  },
+  "TJSC-321784049262733962451151349146": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. A perícia mostrou excesso de pele que causava infecções repetidas nas dobras das mamas. O plano deve pagar a cirurgia e a prótese de silicone, com a coparticipação de 50% do contrato. Dano moral negado.",
+   "trecho": "A perícia médica produzida nos autos atestou cabalmente a natureza estético-funcional e reparadora da cirurgia pleiteada"
+  },
+  "TJSC-321787847136252660630331250912": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Resultado dividido, por maioria. O plano paga a cirurgia de mama, porque não fez junta médica para contestar o médico, e as que já tinha autorizado. Não paga as demais: a perícia não achou excesso de pele nem perda de função.",
+   "trecho": "Presume-se o caráter reparador da cirurgia pós-bariátrica indicada pelo médico assistente quando a operadora não instaura junta médica"
+  },
+  "TJSC-321716416206207751439292731643": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Foi mantida a decisão de urgência que mandou o plano autorizar e pagar as cirurgias depois da bariátrica, por terem caráter reparador e funcional e por haver risco à saúde da paciente.",
+   "trecho": "é de ser mantida a tutela de urgência para determinar que a operadora do plano de saúde autorize e custeie os procedimentos necessários"
+  },
+  "STJ-1478317": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. As cirurgias reparadoras indicadas pelo médico têm cobertura obrigatória. O juiz pode dispensar mais provas quando as do processo bastam, e o STJ não reexaminou esse ponto.",
+   "trecho": "O cerceamento de defesa foi corretamente afastado, visto que o julgador é destinatário da prova"
+  },
+  "TJSC-321727984811977810372354819414": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu, perdeu e foi multado. O médico indicou a cirurgia e a perícia do processo apontou sequelas de cirurgia anterior. O relator pensa diferente, mas seguiu o Tema 1069 do STJ.",
+   "trecho": "APONTAMENTO TÉCNICO DE SEQUELAS RESTANTES DE PROCEDIMENTO CIRÚRGICO ANTERIOR"
+  },
+  "TJSC-321744135099415997885908664129": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu; a paciente recorreu e ganhou. O laudo do médico provou que as cirurgias eram reparadoras. Além de pagar as cirurgias, o plano foi condenado a R$ 10.000 por dano moral. A decisão é de abril de 2025.",
+   "trecho": "NEGATIVA DE COBERTURA QUE SUPERA O MERO INADIMPLEMENTO CONTRATUAL"
+  },
+  "STJ-000896688": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O recurso foi negado porque o tribunal de origem seguiu o Tema 1069. A ementa repete a tese, mas não diz quem recorreu nem o que tinha sido decidido sobre as cirurgias.",
+   "trecho": "O acórdão recorrido está em sintonia com a jurisprudência do STJ"
+  },
+  "TJSC-321777474074583903401708755787": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O plano deve pagar as cirurgias. A junta médica que ele montou deu parecer contrário, mas isso não obriga o juiz, e os laudos médico e psicológico mostraram a necessidade. Não houve dano moral, por falta de prova.",
+   "trecho": "O parecer da junta médica instaurada pela ré não vincula o julgador"
+  },
+  "STJ-1501390": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. A recusa foi considerada abusiva e a indenização foi mantida. Pelo Tema 1365, a recusa sozinha não gera dano moral, mas aqui o tribunal de origem viu mais do que isso. O STJ não reexaminou as provas.",
+   "trecho": "reconheceu abusiva a recusa de cobertura, concluindo que a situação ultrapassou mero inadimplemento contratual"
+  },
+  "TJSC-321784294974892099387015370275": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A paciente pediu a cirurgia em decisão de urgência e perdeu. Tinha passado muito tempo desde a bariátrica, e só a receita médica não provou que a cirurgia era reparadora. A questão ficou para depois das provas.",
+   "trecho": "A prescrição médica isoladamente não comprova o caráter reparador das cirurgias"
+  },
+  "TJSC-321752004873034191161044757884": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou. A própria médica da paciente, ouvida no processo, indicou que a cirurgia de mama com prótese era estética. A cláusula que exclui cirurgia estética foi considerada válida, e não houve dano moral.",
+   "trecho": "especialmente o depoimento da médica assistente, indicou que a mamoplastia pretendida possui natureza estética"
+  },
+  "TJSC-321795455739818190391870931497": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O plano recorreu e conseguiu anular a sentença. Havia dúvida razoável se parte das cirurgias era estética ou reparadora, e o juiz decidiu sem fazer a perícia pedida. O processo voltou para essa prova.",
+   "trecho": "a realização de prova pericial é necessária para a adequada solução da controvérsia"
+  },
+  "TJSC-321795797087762490549761240896": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A sentença já tinha mandado o plano pagar as cirurgias, e isso não foi discutido. A paciente pediu dano moral e perdeu: a recusa sozinha não basta, é preciso provar o prejuízo. O recurso só mudou os honorários do advogado.",
+   "trecho": "A recusa de cobertura por plano de saúde não gera, por si só, dano moral presumido"
+  },
+  "STJ-1501916": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A paciente recorreu e ganhou. Com indicação expressa do médico, a cirurgia de mama com prótese de silicone depois da bariátrica não é só estética, e o plano tem de pagar.",
+   "trecho": "não possui caráter meramente estético, mas natureza terapêutica indispensável à recuperação integral da saúde"
+  },
+  "STJ-936964": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ mandou o tribunal de origem julgar de novo o caso, seguindo o Tema 1069. Explicou que a junta médica tem três profissionais: o médico do paciente, o do plano e um desempatador escolhido pelos dois.",
+   "trecho": "deverá ser formada por três profissionais, quais sejam, o médico assistente do beneficiário, o da operadora e o desempatador"
+  },
+  "TJSC-321721728787165832256404586693": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Resultado dividido. O plano paga a retirada de excesso de pele dos braços e das costas e a cirurgia de mama. Não paga o implante de silicone nem o enxerto nos glúteos, considerados só estéticos nesta decisão de 2024.",
+   "trecho": "COLOCAÇÃO DE IMPLANTE DE SILICONE QUE TEM FINALIDADE PURAMENTE ESTÉTICA"
+  },
+  "STJ-000853919": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Julgamento que fixou o Tema 1069. O plano recorreu e perdeu: a cirurgia plástica reparadora ou funcional indicada pelo médico depois da bariátrica tem cobertura obrigatória. Se houver dúvida razoável, o plano pode pagar uma junta médica.",
+   "trecho": "é de cobertura obrigatória pelos planos de saúde a cirurgia plástica de caráter reparador ou funcional indicada pelo médico assistente"
+  },
+  "STJ-000918199": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A paciente recorreu e ganhou. A perícia ligou a flacidez, com risco de infecções, à perda de peso depois da bariátrica. O plano deve pagar a cirurgia de mama com a prótese, indicada pelo médico.",
+   "trecho": "o que caracteriza o caráter reparador da cirurgia mamária com prótese"
+  },
+  "STJ-1468526": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A paciente recorreu e ganhou a prótese mamária, que o tribunal de origem tinha excluído. Para o STJ, depois da bariátrica ela não é só estética. O pedido de dano moral não passou, porque exigia reexaminar as provas.",
+   "trecho": "é devida a cobertura de prótese mamária, em paciente pós-cirurgia bariátrica"
+  },
+  "STJ-959626": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A paciente recorreu e perdeu. A perícia concluiu que as cirurgias só melhorariam o contorno do corpo, sem necessidade médica nem perda de função. O plano não paga cirurgia só estética. O STJ não reexaminou as provas.",
+   "trecho": "demonstrado, no caso concreto, o escopo exclusivamente estético, aplica-se a exclusão de cobertura"
+  },
+  "STJ-000920627": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A paciente recorreu e perdeu. O tribunal de origem concluiu que as cirurgias eram estéticas, e o STJ não reexaminou as provas. Sem dano moral, porque havia dúvida razoável sobre o contrato.",
+   "trecho": "afastando-se, por conseguinte, as intervenções cirúrgicas com caráter eminentemente estético"
+  },
+  "STJ-1480167": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. As cirurgias foram reconhecidas como reparadoras, e o juiz podia dispensar a prova pedida. O STJ não reexaminou as provas.",
+   "trecho": "quanto à desnecessidade da prova requerida e ao caráter reparador/funcional dos procedimentos demanda reexame"
+  },
+  "STJ-1488627": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. Não fez junta médica nem trouxe prova técnica de que a cirurgia era só estética. Próteses ligadas à cirurgia também têm cobertura. A indenização de R$ 10.000,00 por dano moral foi mantida.",
+   "trecho": "próteses e materiais diretamente vinculados ao ato cirúrgico são de cobertura obrigatória"
+  },
+  "STJ-1429731": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a decisão de urgência que deu as cirurgias e perdeu. A junta médica só faz sentido se os juízes do caso viram dúvida. O STJ não reexaminou as provas.",
+   "trecho": "A junta médica pressupõe dúvida reconhecida nas instâncias ordinárias"
+  },
+  "TJSC-321793959863744730513313897073": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Resultado dividido. O plano paga as cirurgias que tiram o excesso de pele, inclusive a da mama sem implante. Não paga a prótese mamária nem o enxerto nos glúteos: o relatório médico não mostrou função para eles.",
+   "trecho": "O próprio relatório médico relaciona o implante apenas à perda de feminilidade decorrente da atrofia glandular mamária, sem indicar repercussão funcional"
+  },
+  "TJSC-321796583273372555224145387144": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A sentença foi anulada porque não respondeu às críticas da paciente contra a perícia. O tribunal não disse se o plano deve pagar. Mandou examinar cada procedimento separadamente.",
+   "trecho": "A cobertura dos procedimentos cirúrgicos pós-bariátricos deve ser examinada individualmente"
+  },
+  "TJSC-321751023961781341511215978797": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu: deve pagar as cirurgias, inclusive as próteses mamárias. A outra parte também perdeu: o plano não paga cinta modeladora, que é de uso em casa, e não houve dano moral.",
+   "trecho": "O plano de saúde deve fornecer todo e qualquer material e/ou medicamento necessário para o êxito dos procedimentos, inclusive as próteses mamárias"
+  },
+  "TJSC-321792092753728391655133748846": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Resultado dividido. O plano paga a cirurgia de mama com implante, porque a perícia viu lesão de pele nas dobras, mas pode escolher a marca. Não paga a dos braços, porque a perícia não achou perda de função nem infecção.",
+   "trecho": "PROCEDIMENTO DE NATUREZA ESTÉTICA. EXCLUSÃO DO DEVER DE COBERTURA"
+  },
+  "TJSC-321787073276006632379480651610": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Resultado dividido, em decisão de urgência. Ficou mantida só a cirurgia de abdome, que o plano já tinha autorizado. As de mama, glúteos com prótese e braços ficaram suspensas até as provas, por dúvida técnica e falta de risco imediato.",
+   "trecho": "subsiste dúvida técnica relevante quanto à finalidade e à extensão de parte dos procedimentos prescritos"
+  },
+  "TJSC-321789702820821991413993751830": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e derrubou a decisão de urgência. A junta médica discordou do médico da paciente, a bariátrica tinha mais de 10 anos e faltou parecer do NAT-Jus, órgão técnico que apoia os juízes, ou perícia.",
+   "trecho": "é vedada a concessão de tutela de urgência fundada unicamente em relatório médico particular da parte autora"
+  },
+  "TJSC-321785523540334621835756267442": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. A perícia mostrou que a cirurgia de mama com implante era reparadora. Para a câmara, os critérios do STF para tratamento fora da lista da ANS não se aplicam, porque a cirurgia continua o tratamento da obesidade.",
+   "trecho": "O fato de a intervenção produzir benefício estético secundário não descaracteriza sua finalidade predominantemente reparadora e funcional"
   }
  },
  "resumo": {
-  "frase": "Sim, quando a cirurgia tem caráter reparador ou funcional e indicação médica, por integrar o tratamento da obesidade mórbida (Tema 1069 do STJ). A cobertura é negada se ficar provado que o procedimento é apenas estético ou se a perda de peso não veio de cirurgia bariátrica.",
+  "frase": "Sim, quando a cirurgia é reparadora ou funcional e foi indicada pelo médico, porque ela faz parte do tratamento da obesidade. O plano não tem de pagar a cirurgia só estética. Laudos, junta médica e perícia costumam decidir qual é o caso.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Regra geral: caráter reparador ou funcional",
-    "texto": "Pelo Tema 1069 do STJ, o plano deve cobrir cirurgias plásticas reparadoras ou funcionais indicadas pelo médico após bariátrica, como retirada de excesso de pele nos braços, abdômen e mamas, mesmo fora do rol da ANS [STJ-949178] [STJ-1501797] [TJSC-321699813839732392119588013312] [TJSC-321770207009082755209834018682]. Por outro lado, o STJ manteve a recusa quando a paciente emagreceu apenas com dieta e exercícios, sem diagnóstico de obesidade mórbida nem cirurgia bariátrica [STJ-927616]."
+    "titulo": "Cirurgia reparadora: o plano paga",
+    "texto": "Em setembro de 2023, o STJ decidiu no Tema 1069 que o plano tem de pagar a cirurgia plástica reparadora ou funcional indicada pelo médico depois da bariátrica [STJ-000853919]. Não basta o plano dizer que é estética ou que está fora da lista da ANS, a agência dos planos de saúde [STJ-1485857]. No TJSC, pesaram as infecções repetidas nas dobras de pele [TJSC-321784049262733962451151349146], e em outro caso o plano teve de cobrir todas as cirurgias indicadas, e não só uma [TJSC-321770207009082755209834018682]. Quem emagreceu só com dieta e exercícios, sem bariátrica, não teve esse direito [STJ-927616]."
    },
    {
-    "titulo": "Junta médica, perícia e procedimentos estéticos",
-    "texto": "Havendo dúvida razoável sobre caráter estético, o Tema 1069 permite que o plano convoque junta médica às suas custas [STJ-949178]. No TJSC, a cobertura foi negada quando a perícia ou a junta médica apontou finalidade meramente estética, sem prejuízo funcional nem contraprova da paciente [TJSC-321778161760983013346700314731] [TJSC-321797273744024459797797537463]. Mas o TJSC dispensou perícia ou junta médica quando os documentos já comprovavam a natureza reparadora [TJSC-321720718862501447541004706473] [TJSC-321758115619521507843278193882]."
+    "titulo": "Só estética: o plano não paga",
+    "texto": "O STJ manteve a recusa quando a perícia disse que a cirurgia só melhoraria o contorno do corpo [STJ-959626]. No TJSC, a paciente perdeu quando a própria médica indicou que a cirurgia era estética [TJSC-321752004873034191161044757884] e quando não provou perda de função nem dermatite repetida [TJSC-321797273744024459797797537463]. Cada procedimento é visto em separado: em um caso, o plano teve de pagar a da mama, mas não a dos braços [TJSC-321792092753728391655133748846]."
    },
    {
-    "titulo": "Próteses, materiais e tecnologias específicas",
-    "texto": "O STJ manteve cobertura que incluía mamoplastia com implantes [STJ-1501797], e o TJSC autorizou mamoplastia com prótese e manteve prótese glútea e enxertia quando abrangidas pelo caráter reparador confirmado na perícia [TJSC-321683651022998512163611353353] [TJSC-321797526790468910671698481988]. Porém, o TJSC excluiu o equipamento Renuvion sem prova de imprescindibilidade [TJSC-321797526790468910671698481988] e próteses de poliuretano sem demonstração técnica nem registro sanitário confirmado [TJSC-321797536357533240823510981225]."
+    "titulo": "Se há dúvida: junta médica ou perícia",
+    "texto": "O plano que tem dúvida razoável pode chamar uma junta médica, desde que pague por ela, e o parecer não obriga o juiz [STJ-000853919]. O TJSC já mandou pagar mesmo com junta contrária, porque os laudos mostravam a necessidade [TJSC-321777474074583903401708755787]. Se o plano não faz a junta, isso pesa contra ele [STJ-1488627] [TJSC-321787847136252660630331250912]. A perícia foi dispensada quando os documentos bastavam [TJSC-321758115619521507843278193882], mas uma sentença dada sem ela, com dúvida séria, foi anulada [TJSC-321795455739818190391870931497]."
    },
    {
-    "titulo": "Liminar para operar antes da sentença",
-    "texto": "No TJSC, a tutela de urgência foi concedida quando havia complicações documentadas, como dermatites de repetição, dores ou grave prejuízo físico e psicológico [TJSC-321712681809288038257708597012] [TJSC-321797536357533240823510981225]. Mas o pedido urgente foi negado quando os laudos não provavam risco imediato à saúde ou havia dúvida técnica que exigia instrução probatória [TJSC-321715265543092916531231230736] [TJSC-321756709401972123254648388194]."
+    "titulo": "Prótese de silicone: ponto em disputa",
+    "texto": "Para o STJ, a cirurgia de mama com prótese, indicada pelo médico depois da bariátrica, não é só estética, e o plano tem de pagar [STJ-1501916] [STJ-1468526]. No TJSC, há decisões que mandam pagar, com base em perícia [TJSC-321785523540334621835756267442] [TJSC-321784049262733962451151349146]. Outra, de novembro de 2026, excluiu a prótese porque não ficou provada a função dela [TJSC-321793959863744730513313897073]. Material específico também precisa de prova: ficaram de fora próteses de poliuretano [TJSC-321797536357533240823510981225] e um aparelho usado na cirurgia [TJSC-321797526790468910671698481988]."
    },
    {
-    "titulo": "Dano moral pela recusa",
-    "texto": "Há decisões nos dois sentidos. O STJ manteve danos morais, inclusive de R$ 5.000,00, quando a recusa agravou a aflição psicológica da paciente [STJ-949178] [STJ-000898197] [STJ-954331], mas também afastou a indenização por considerar mera discussão de cláusula contratual [STJ-000917867]. Nos casos lidos do TJSC, o dano moral foi negado por falta de prova de agravamento da saúde ou sofrimento extraordinário [TJSC-321714652787446094034432044558] [TJSC-321770842288651951356278757508] [TJSC-321770207009082755209834018682]."
+    "titulo": "Pedido urgente nem todo juiz concede",
+    "texto": "O TJSC concedeu a cirurgia logo no início quando os laudos mostravam a necessidade ou complicações que continuavam [TJSC-321772643292317799325270422053] [TJSC-321797536357533240823510981225]. Negou quando havia só a receita médica e tinha passado muito tempo desde a bariátrica [TJSC-321784294974892099387015370275]. Em setembro de 2026, com junta médica contrária, exigiu perícia ou parecer do NAT-Jus, órgão técnico que apoia os juízes, com base na ADI 7.265 do STF, sobre tratamento fora da lista da ANS [TJSC-321789702820821991413993751830]. Outras decisões, já com perícia feita, disseram que esses critérios não se aplicavam ao caso [TJSC-321785523540334621835756267442] [TJSC-321792092753728391655133748846]."
+   },
+   {
+    "titulo": "Dano moral depende de prova",
+    "texto": "Pelo Tema 1365 do STJ, a recusa do plano, sozinha, não gera indenização: é preciso mostrar um prejuízo maior [STJ-1501390]. O STJ manteve indenizações de R$ 5.000,00 [STJ-949178] e R$ 10.000,00 [STJ-1488627] já fixadas nos casos, e manteve a negativa quando não houve risco relevante à saúde [STJ-000916864]. O TJSC deu R$ 10.000 em abril de 2025 [TJSC-321744135099415997885908664129], mas negou o pedido sem prova do prejuízo em fevereiro e em novembro de 2026 [TJSC-321770842288651951356278757508] [TJSC-321795797087762490549761240896]."
    }
   ],
   "favor": [
-   "STJ-949178",
-   "STJ-1501797",
-   "STJ-000898197",
-   "TJSC-321699813839732392119588013312",
-   "TJSC-321770207009082755209834018682",
-   "TJSC-321797536357533240823510981225"
+   "STJ-000853919",
+   "STJ-1501916",
+   "STJ-000918199",
+   "TJSC-321784049262733962451151349146",
+   "TJSC-321785523540334621835756267442",
+   "TJSC-321777474074583903401708755787"
   ],
   "contra": [
+   "STJ-959626",
    "STJ-927616",
-   "TJSC-321778161760983013346700314731",
    "TJSC-321797273744024459797797537463",
-   "TJSC-321715265543092916531231230736",
-   "TJSC-321756709401972123254648388194"
+   "TJSC-321752004873034191161044757884",
+   "TJSC-321778161760983013346700314731",
+   "TJSC-321784294974892099387015370275"
   ],
   "tribunais": {
-   "STJ": "Aplica o Tema 1069 para obrigar a cobertura de cirurgias reparadoras ou funcionais indicadas pelo médico após bariátrica, admitindo junta médica custeada pelo plano em caso de dúvida razoável [STJ-949178] [STJ-1501797]. Manteve a negativa quando o emagrecimento ocorreu sem bariátrica [STJ-927616] e barra pela Súmula 7 o reexame de laudos médicos [STJ-938213]. Nos danos morais, manteve indenizações por abalo psicológico [STJ-000898197], mas já afastou por discussão contratual [STJ-000917867].",
-   "TJSC": "Segue o Tema 1069 do STJ para determinar a cobertura integral das cirurgias reparadoras prescritas [TJSC-321770207009082755209834018682] [TJSC-321770842288651951356278757508], mas nega quando perícia ou junta médica aponta finalidade estética sem contraprova [TJSC-321778161760983013346700314731] [TJSC-321797273744024459797797537463]. Exige prova de urgência para liminar [TJSC-321715265543092916531231230736] e, nos casos lidos, afastou dano moral sem prova de abalo extraordinário [TJSC-321714652787446094034432044558].",
-   "relacao": "igual",
-   "comparacao": "Os dois tribunais aplicam o Tema 1069 do STJ: a cirurgia reparadora ou funcional pós-bariátrica é obrigatória, mas procedimentos puramente estéticos ficam fora. Nos casos lidos, o STJ manteve danos morais quando reconhecido abalo na origem, enquanto o TJSC tendeu a exigir prova de agravamento ou sofrimento extraordinário."
+   "STJ": "O plano tem de pagar a cirurgia reparadora ou funcional indicada pelo médico [STJ-000853919]. Isso inclui a prótese mamária depois da bariátrica, que não é vista como só estética [STJ-1501916] [STJ-1468526]. Quando a perícia mostra que a cirurgia é só estética, a recusa vale, e o STJ não reexamina as provas [STJ-959626].",
+   "TJSC": "Segue o Tema 1069 e manda pagar quando laudo ou perícia mostram o caráter reparador [TJSC-321784049262733962451151349146] [TJSC-321777474074583903401708755787], mas nega sem prova de problema de saúde ou de função [TJSC-321797273744024459797797537463]. Sobre a prótese mamária, as decisões variam: umas mandam pagar [TJSC-321785523540334621835756267442], e outra a excluiu [TJSC-321793959863744730513313897073].",
+   "relacao": "parte",
+   "comparacao": "A regra geral é a mesma: reparadora o plano paga, estética não. A diferença está na prótese mamária: o STJ aceita a indicação expressa do médico, e no TJSC há decisão de novembro de 2026 que exige prova da função dela e a deixa de fora."
   }
  },
  "retrato": {
   "ate": "2026-12-17",
   "tribunais": {
-   "TJSC": {
-    "total": 254,
+   "STJ": {
+    "total": 66,
     "placar": {
-     "negou": 138,
-     "aceitou": 64,
-     "em_parte": 32,
-     "outro": 13,
-     "nao_identificado": 6,
-     "nao_conheceu": 1
+     "negou": 34,
+     "nao_conheceu": 18,
+     "aceitou": 4,
+     "em_parte": 9,
+     "outro": 1
     }
    },
-   "STJ": {
-    "total": 29,
+   "TJSC": {
+    "total": 442,
     "placar": {
-     "negou": 17,
-     "nao_conheceu": 7,
-     "em_parte": 5
+     "negou": 255,
+     "nao_identificado": 12,
+     "aceitou": 96,
+     "outro": 21,
+     "em_parte": 57,
+     "nao_conheceu": 1
     }
    }
   },
   "internos": {
-   "TJSC": {
-    "total": 21,
+   "STJ": {
+    "total": 51,
     "placar": {
-     "negou": 17,
+     "negou": 46,
      "aceitou": 2,
-     "outro": 2
+     "em_parte": 1,
+     "nao_conheceu": 2
     }
    },
-   "STJ": {
-    "total": 24,
+   "TJSC": {
+    "total": 55,
     "placar": {
-     "negou": 22,
-     "em_parte": 1,
-     "nao_conheceu": 1
+     "negou": 43,
+     "aceitou": 5,
+     "outro": 3,
+     "nao_conheceu": 3,
+     "em_parte": 1
     }
    }
   },
   "precedentes": {
-   "Tema 1069": "com tese (2023-09-13)"
+   "Tema 1069": "com tese (2023-09-13)",
+   "Tema 1365": "com tese (2026-03-11)"
   }
  }
 }

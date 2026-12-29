@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-000862962": {
    "quem": "autor",
@@ -180,97 +180,283 @@
    "lado": "favor",
    "nota": "O plano recorreu contra decisão que determinou a cobertura de medicamento importado com autorização excepcional da ANVISA em regime de home care. O STJ negou o agravo (Súmulas 7, 83 e 211 do STJ), reafirmando que a autorização da ANVISA comprova segurança sanitária e que a medicação assistida em home care é obrigatória.",
    "trecho": "é lícita a exclusão, pelos planos de saúde, do fornecimento de medicamentos para tratamento domiciliar, ressalvadas as hipóteses de antineoplásicos orais (e correlacionados), medicação assistida"
+  },
+  "STJ-1493238": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Recurso contra a cobertura foi negado. A internação em casa que substitui a do hospital deve incluir os insumos (materiais) necessários. O STJ não reexaminou as provas sobre a necessidade do home care nem sobre o dano moral.",
+   "trecho": "deve abranger os insumos necessários para garantir a efetiva assistência médica ao beneficiário"
+  },
+  "TJSC-321713217762639565483911854667": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. O tratamento em casa só é obrigatório quando substitui a internação no hospital, e era o caso: o médico disse que a alta só viria depois de garantido o home care, e o plano já tinha autorizado uma parte.",
+   "trecho": "MÉDICO ASSISTENTE AFIRMA QUE A ALTA HOSPITALAR SÓ SE DARÁ APÓS ASSEGURADO O HOME CARE"
+  },
+  "TJSC-321787700698850155834014710925": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Estado recorreu e perdeu. O SUS deve dar home care a criança que depende de ventilação mecânica: a perícia mostrou que o tratamento é indispensável, não há equivalente na rede pública e a família não pode pagar. A União não precisa participar do processo.",
+   "trecho": "não afasta o dever estatal de fornecer tratamento judicialmente quando comprovadas a inexistência de alternativa terapêutica disponibilizada pelo SUS"
+  },
+  "TJSC-321789563335533274942562035880": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O poder público recorreu e perdeu. A perícia mostrou que o home care era indispensável, sem substituto na rede pública, e que faltava dinheiro para pagar. São cuidados técnicos de saúde, não trabalho comum de cuidador ou da família.",
+   "trecho": "Procedimentos técnicos indispensáveis à preservação da vida e da saúde não se confundem com cuidados ordinários atribuídos à família"
+  },
+  "STJ-000905760": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e ganhou só em parte. Continua obrigado a pagar o home care e os insumos necessários, mas a indenização por dano moral foi retirada: a recusa, sozinha, não gera dano moral.",
+   "trecho": "A recusa da cobertura de tratamento por operadora de plano de saúde, por si só, não configura dano moral indenizável"
+  },
+  "TJSC-321791556592823751239643781875": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O paciente recorreu e ganhou. O SC Saúde, plano de autogestão, deve pagar o home care: o regulamento não o exclui e a perícia apontou necessidade de enfermagem contínua e vigilância 24 horas. Também deu dano moral, pela grande vulnerabilidade do paciente.",
+   "trecho": "estão obrigados a assegurar a cobertura de tratamento domiciliar quando sua imprescindibilidade estiver demonstrada por prescrição médica e confirmada por prova pericial"
+  },
+  "STJ-1479590": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Decisão provisória do Rio de Janeiro manteve o home care para pessoa idosa que não sai da cama, mas tirou o cuidador de enfermagem 24 horas. O STJ não reviu o caso: a decisão era provisória e dependia de provas.",
+   "trecho": "com manutenção do home care e afastamento do custeio de cuidador de enfermagem 24 horas"
+  },
+  "STJ-800401": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. O home care é continuação do tratamento hospitalar previsto no contrato e não pode ser limitado. Em 2022, a turma reconheceu também dano moral pela recusa injustificada.",
+   "trecho": "constitui desdobramento do tratamento hospitalar contratualmente previsto, que não pode ser limitado pela operadora do plano de saúde"
+  },
+  "TJSC-321797439472928760118604518535": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O paciente com ELA avançada recorreu e ganhou. Estado e município devem fornecer home care com técnico de enfermagem, equipe e equipamentos. O parecer técnico do NatJus não obriga o juiz e deve ser lido junto com os laudos.",
+   "trecho": "é cabível a concessão de tutela de urgência para determinar o fornecimento de tratamento domiciliar especializado"
+  },
+  "STJ-931838": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discussão só sobre qual juiz julga o pedido de home care contra estado e município. Ficou na Justiça Estadual: a Justiça Federal já tinha afastado o interesse da União, e quem pede não é obrigado a incluí-la.",
+   "trecho": "não se encontra guarida legal à determinação de que a parte autora inclua a União no polo passivo da demanda"
+  },
+  "TJSC-321698847671305775097092685092": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou em parte. Não precisa pagar técnico de enfermagem em casa: não se provou necessidade de internação e os cuidados podem ser dados por cuidador ou família. Deve pagar fonoaudiologia (fora de casa) e hidroterapia.",
+   "trecho": "INDÍCIOS DE QUE A ASSISTÊNCIA PODE SER PRESTADA POR CUIDADOR OU MEMBRO DA FAMÍLIA, SEM A EXIGÊNCIA DE SERVIÇOS MÉDICOS DIÁRIOS"
+  },
+  "STJ-959376": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discussão só sobre qual juiz julga o pedido de home care contra município. Ficou na Justiça Estadual: o pedido não é de remédio, a responsabilidade é solidária e a pessoa escolhe de qual ente público cobrar.",
+   "trecho": "facultando-se à parte autora a escolha de qualquer deles para compor o polo passivo da demanda"
+  },
+  "TJSC-321743787907874199469852940849": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu contra a decisão de urgência e perdeu. A receita médica mostra necessidade de cuidados contínuos e especializados. A alta do hospital não acaba com essa necessidade, e cuidador particular não supre a exigência técnica.",
+   "trecho": "É abusiva a cláusula contratual de plano de saúde que exclui a cobertura de internação domiciliar (home care) indicada como alternativa à internação hospitalar por médico assistente"
+  },
+  "STJ-000838843": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. É abusiva a cláusula que proíbe a internação em casa como alternativa ao hospital. Em 2023, a turma manteve também dano moral de R$ 10.000,00 pela recusa.",
+   "trecho": "a indenização foi fixada em R$10.000,00 (dez mil reais), em decorrência da recusa indevida de cobertura da internação domiciliar"
+  },
+  "STJ-000848537": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano de autogestão recorreu e perdeu, em caso que envolvia cama hospitalar. A lista da ANS não muda a regra: proibir a internação em casa no lugar do hospital é abusivo, e os insumos que a pessoa teria no hospital entram.",
+   "trecho": "aqueles insumos a que ele faria jus acaso estivesse internado no hospital"
+  },
+  "TJSC-321756305056089660171941903390": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O paciente recorreu e recuperou a decisão de urgência: o plano deve pagar técnico de enfermagem 24 horas. Os laudos indicam cuidados contínuos, como o manejo da gastrostomia e a prevenção de infecções.",
+   "trecho": "necessidade de cuidados contínuos por técnico de enfermagem, inclusive para manejo de gastrostomia e prevenção de complicações infecciosas"
+  },
+  "STJ-939706": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O paciente recorreu e ganhou. O plano que cobre a internação em casa no lugar do hospital deve pagar também os insumos que a pessoa teria se estivesse internada.",
+   "trecho": "INTERNAÇÃO DOMICILIAR (HOME CARE). INSUMOS NECESSÁRIOS AO TRATAMENTO DE SAÚDE. COBERTURA OBRIGATÓRIA"
+  },
+  "TJSC-321671131410164694701657070379": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A família de um bebê com traqueostomia e ventilação mecânica recorreu e ganhou. O atendimento em casa continua a internação e reduz o risco de infecções, que poderiam ser fatais. A recusa do plano foi considerada ilegal.",
+   "trecho": "REPRESENTA UM DESDOBRAMENTO DA INTERNAÇÃO DOMICILIAR SUBSTITUTA À HOSPITALAR"
+  },
+  "TJSC-321719347591389864806910969949": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O município recorreu e ganhou em parte. Ele já atendia o paciente em casa e não se provou que isso era insuficiente, a não ser quanto ao fonoaudiólogo, que foi mantido. A família também tem obrigação de cuidar.",
+   "trecho": "MUNICÍPIO QUE JÁ REALIZA ATENDIMENTO MÉDICO DOMICILIAR AO AUTOR"
+  },
+  "TJSC-321785496698811678175829889605": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A paciente com ELA recorreu e ganhou em parte. O home care 24 horas já tinha sido concedido, mas o serviço falhava e faltavam profissionais e remédio. O plano deve restabelecer tudo e mostrar a escala da equipe.",
+   "trecho": "Demonstrada, em juízo de cognição sumária, a descontinuidade do tratamento domiciliar, cabe determinar o restabelecimento integral da assistência"
+  },
+  "TJSC-321796128237827684236206215274": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discussão só sobre qual juízo julga o pedido de remédio e internação em casa contra o SC Saúde. O pedido é de plano de saúde, não de saúde pública, e fica no juízo da comarca.",
+   "trecho": "possuem natureza de saúde suplementar e permanecem sob a competência dos juízos das comarcas"
+  },
+  "STJ-000858011": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Paciente com tetraplegia. O plano deve pagar o home care com os insumos, com limite: o custo por dia não pode passar do custo diário no hospital. A turma lista critérios, como casa adequada e indicação médica.",
+   "trecho": "haver condições estruturais da residência, (ii) real necessidade do atendimento domiciliar"
+  },
+  "STJ-000894096": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Só se discutiu o dano moral pela recusa do home care. O paciente perdeu: a recusa do plano não gera dano moral automático, e é preciso provar o prejuízo.",
+   "trecho": "se mostra indispensável a comprovação do efetivo prejuízo para que haja o dever de compensar"
+  },
+  "STJ-000895956": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Só se discutiu o dano moral pela recusa do home care. A indenização foi negada: a recusa, sozinha, é descumprimento do contrato e não gera dano moral.",
+   "trecho": "A recusa da cobertura de tratamento por operadora de plano de saúde, por si só, não configura dano moral indenizável"
+  },
+  "STJ-000826624": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Caso de home care malfeito, não de recusa. O plano perdeu: erro no uso do aparelho de aspiração pôs a paciente em grave risco, com quase quatro meses de internação. Foi mantida a indenização de R$ 100.000,00.",
+   "trecho": "houve falha na prestação de serviço de home care pela recorrente, o que resultou em sérias consequências à saúde da parte autora"
+  },
+  "TJSC-321795439581249471179792507766": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O plano recorreu e perdeu. A internação em casa no lugar do hospital não é tratamento fora da lista da ANS, e sim outra forma de cumprir cobertura obrigatória. Foi mantida enfermagem 12 horas por dia, com insumos e terapias.",
+   "trecho": "não constitui procedimento extra rol, mas modalidade de execução de cobertura já obrigatória"
+  },
+  "TJSC-321716928654036731323724154858": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Home care pedido na saúde pública foi negado. O tribunal aplicou decisão anterior: quem precisa só de cuidador, e não de profissional de saúde, não tem esse serviço na atenção domiciliar do Ministério da Saúde.",
+   "trecho": "ATENÇÃO DOMICILIAR INSTITUÍDA PELA PORTARIA N. 825/2016 DO MINISTÉRIO DA SAÚDE, QUE NÃO ENGLOBA O PROFISSIONAL REQUISITADO"
+  },
+  "TJSC-321747231996634791670561529915": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano recorreu e ganhou. A própria receita médica descrevia ajuda nas atividades do dia a dia, própria de cuidador, e não havia sinal de que a paciente precisasse de internação ou não pudesse ir ao ambulatório.",
+   "trecho": "próprias da função de cuidador, que não se confundem com atendimento prestado por profissional da saúde"
+  },
+  "TJSC-321720635859883441522427328999": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram. O plano deve pagar o home care do paciente com ELA, confirmado pela perícia, com enfermeiros e não cuidadores, e devolver tudo o que ele gastou desde a recusa. Também houve dano moral.",
+   "trecho": "LAUDO DO PERITO JUDICIAL QUE CONFIRMA A NECESSIDADE DE APLICAR O HOME CARE"
+  },
+  "TJSC-321729181446536153767831477735": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O paciente tetraplégico recorreu e perdeu. A perícia não indicou home care como indispensável, e a exclusão do contrato valeu. Ficou mantido só o cuidador, que a sentença já tinha concedido.",
+   "trecho": "Laudo pericial atestou a necessidade de cuidador, mas não indicou a imprescindibilidade de home care"
   }
  },
  "resumo": {
-  "frase": "O plano de saúde é obrigado a fornecer home care quando ele substitui uma internação hospitalar coberta e há prescrição médica; a cláusula que proíbe essa modalidade é considerada abusiva, ponto que o STJ afetou no Tema 1340. Já a simples assistência domiciliar, sem necessidade de internação hospitalar, ou o serviço de cuidador doméstico não têm cobertura obrigatória se excluídos do contrato.",
+  "frase": "O plano de saúde tem de pagar quando o tratamento em casa substitui a internação no hospital e há indicação médica. Não paga cuidador nem ajuda no dia a dia. Já o SUS foi obrigado quando o tratamento era indispensável, a rede pública não tinha outro igual e a família não podia pagar.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Internação domiciliar substitutiva vs. assistência domiciliar",
-    "texto": "O STJ e o TJSC consideram abusiva a cláusula que veda o home care quando ele substitui a internação hospitalar, como em casos de paralisia cerebral, coma vígil ou impossibilidade de locomoção sem maca ou ambulância [STJ-000865554] [STJ-000875919] [TJSC-321793403828768400002027249535] [TJSC-321727899393561209484203266736]. Se o caso for apenas de assistência domiciliar para conforto ou sem indicação de hospitalização, a cláusula de exclusão prevalece [STJ-952685] [TJSC-321724180181540959513403455436] [TJSC-321780083439849783005332188203]. Em abril de 2025, o STJ afetou a questão da cláusula excludente para julgamento repetitivo no Tema 1340 [STJ-000908948] [STJ-000908949] [STJ-000908950]."
+    "titulo": "Plano: paga se for no lugar do hospital",
+    "texto": "STJ e TJSC consideram abusiva a cláusula que proíbe a internação em casa (home care) quando ela substitui a do hospital [STJ-000865554] [TJSC-321793403828768400002027249535]. O STJ aplicou isso também a plano de autogestão, que é o mantido por empresa ou órgão público para o próprio grupo [STJ-000848537]. O TJSC obrigou o plano dos servidores do Estado, o SC Saúde, cujo regulamento não excluía o home care [TJSC-321791556592823751239643781875]. Atenção: em 2025, o STJ separou recursos para fixar uma tese única sobre essa cláusula, no Tema 1340, que na lista oficial ainda aparece sem decisão [STJ-000908948]."
    },
    {
-    "titulo": "Enfermagem técnica vs. cuidador doméstico",
-    "texto": "O plano não é obrigado a custear cuidador para tarefas cotidianas ou apoio familiar [TJSC-321764069334688598369206731110] [TJSC-321786636286706785414546628085]. Quando há necessidade de cuidados técnicos contínuos — como manejo de traqueostomia e gastrostomia com risco de asfixia —, o TJSC obrigou o fornecimento de técnico de enfermagem 24 horas [TJSC-321793403828768400002027249535] [TJSC-321797688685344174843376605945]. Mas, sem prova de que a enfermagem substitui internação hospitalar, negou pedidos liminares de equipe de enfermagem [TJSC-321796839478760979808308637239] [TJSC-321716820311065750433681098404]."
+    "titulo": "Plano: não paga cuidador nem simples apoio",
+    "texto": "A assistência domiciliar, que é o atendimento em casa sem substituir o hospital, depende do contrato. Em 2026, o STJ liberou o plano porque o contrato a excluía [STJ-952685]. O TJSC decide igual quando os cuidados são ajuda na rotina, que cuidador ou família podem dar [TJSC-321747231996634791670561529915] [TJSC-321786636286706785414546628085] [TJSC-321724180181540959513403455436]. Já a enfermagem foi garantida quando o cuidado é técnico e contínuo, como evitar que o paciente com traqueostomia sufoque [TJSC-321793403828768400002027249535] [TJSC-321797688685344174843376605945]. Um mesmo caso pode ter as duas respostas: enfermagem sim, cuidador não [TJSC-321764069334688598369206731110]."
    },
    {
-    "titulo": "Medicamentos, insumos e limite de custo",
-    "texto": "Em internação domiciliar substitutiva, o STJ obrigou o plano a cobrir todos os insumos a que o paciente teria direito no hospital, limitando o custo diário do home care ao custo diário hospitalar [STJ-000835675]. Também garantiu medicação assistida em home care, mesmo em solução oral ou importada com autorização excepcional da ANVISA [STJ-927891] [STJ-1527366] [TJSC-321762877024426906333255238250]. Fora da internação domiciliar substitutiva, o TJSC manteve a exclusão de remédios e insumos domiciliares [TJSC-321786636286706785414546628085] [TJSC-321780083439849783005332188203]."
+    "titulo": "Materiais e remédios",
+    "texto": "Se o home care é devido, o plano paga também os insumos (materiais e equipamentos) que a pessoa teria no hospital [STJ-939706] [STJ-1493238]. Em duas decisões de 2023, o STJ usou como limite o custo por dia no hospital [STJ-000835675] [STJ-000858011]. O remédio dado durante o home care entra, mesmo em solução oral [STJ-927891] ou importado com autorização especial da ANVISA [STJ-1527366] [TJSC-321762877024426906333255238250]. Fora da internação em casa, o TJSC negou insumos e remédios de uso domiciliar [TJSC-321786636286706785414546628085] [TJSC-321780083439849783005332188203]."
    },
    {
-    "titulo": "Planos de autogestão e distribuição das provas",
-    "texto": "Em planos de autogestão, o TJSC afastou o CDC (Súmula 608 do STJ) e manteve a exclusão contratual quando faltou prova de substituição à internação hospitalar ou a junta médica apontou inelegibilidade [TJSC-321689170541014236904387986067] [TJSC-321780083439849783005332188203]. Em decisão de saneamento, o TJSC também definiu que cabe ao paciente provar a indicação de internação domiciliar substitutiva e à operadora demonstrar que o atendimento ambulatorial é suficiente [TJSC-321796999743722217330912048259]."
+    "titulo": "O laudo decide",
+    "texto": "Quem pede tem de provar que o home care foi indicado no lugar da internação. O plano tem de mostrar os documentos que guarda e provar o que alega, por exemplo que o atendimento em clínica basta [TJSC-321796999743722217330912048259]. Ajudaram o paciente o médico dizer que a alta só viria com o home care garantido [TJSC-321713217762639565483911854667] e a impossibilidade de sair sem maca ou ambulância [TJSC-321727899393561209484203266736]. Pesaram contra o relatório que falava só em qualidade de vida [TJSC-321780083439849783005332188203], a perícia que afastou a internação [TJSC-321724180181540959513403455436] e, em dezembro de 2026, a falta do contrato e de prova de que a enfermagem substituiria o hospital [TJSC-321796839478760979808308637239]."
    },
    {
-    "titulo": "Pedidos de liminar",
-    "texto": "Nos casos lidos do TJSC, a liminar foi concedida quando relatórios médicos comprovaram dependência integral, cuidados técnicos contínuos ou impossibilidade de deslocamento [TJSC-321783085209831433100481338921] [TJSC-321727899393561209484203266736] [TJSC-321797688685344174843376605945]. Mas foi negada quando já havia assistência parcial com divergência médica a exigir perícia ou quando faltou prova de substituição à hospitalização [TJSC-321716820311065750433681098404] [TJSC-321796839478760979808308637239]."
+    "titulo": "SUS: a regra é outra",
+    "texto": "Contra o Estado ou o município não se discute contrato. O TJSC mandou fornecer quando a perícia mostrou que o home care era indispensável, que a rede pública não tinha substituto e que a família não podia pagar [TJSC-321787700698850155834014710925] [TJSC-321789563335533274942562035880]. Em decisão de urgência de dezembro de 2026, os laudos dos médicos do paciente prevaleceram sobre o parecer técnico do NatJus, que apoia os juízes [TJSC-321797439472928760118604518535]. Negou quando bastava um cuidador [TJSC-321716928654036731323724154858] e reduziu o pedido quando o município já atendia em casa [TJSC-321719347591389864806910969949]. Segundo o STJ, a pessoa pode escolher de qual ente público cobrar, sem incluir a União [STJ-959376] [STJ-931838]."
+   },
+   {
+    "titulo": "Dano moral não é automático",
+    "texto": "Para o STJ, a recusa do plano, sozinha, não gera indenização: é preciso provar um prejuízo maior [STJ-000905760] [STJ-000894096]. Em 2022 e 2023, ele havia mantido a indenização pela recusa injustificada [STJ-800401] [STJ-000838843]. O TJSC deu dano moral pela grande vulnerabilidade do paciente [TJSC-321791556592823751239643781875] e quando, além de negar, o plano descumpriu a ordem do juiz [TJSC-321720635859883441522427328999]. Home care malfeito é outra história: um erro que pôs a paciente em grave risco manteve indenização de R$ 100.000,00 [STJ-000826624]."
    }
   ],
   "favor": [
-   "STJ-000835675",
    "STJ-000865554",
+   "STJ-939706",
    "STJ-927891",
    "TJSC-321793403828768400002027249535",
-   "TJSC-321764069334688598369206731110",
-   "TJSC-321797688685344174843376605945"
+   "TJSC-321791556592823751239643781875",
+   "TJSC-321787700698850155834014710925"
   ],
   "contra": [
    "STJ-952685",
    "STJ-000862962",
-   "TJSC-321724180181540959513403455436",
-   "TJSC-321786636286706785414546628085",
+   "TJSC-321796839478760979808308637239",
    "TJSC-321780083439849783005332188203",
-   "TJSC-321689170541014236904387986067"
+   "TJSC-321724180181540959513403455436",
+   "TJSC-321716928654036731323724154858"
   ],
   "tribunais": {
-   "STJ": "Considera abusiva a cláusula que veda internação domiciliar como alternativa à hospitalar [STJ-000865554] [STJ-000875919] e garante insumos e medicação assistida, mesmo oral ou importada com autorização da ANVISA, limitando o custo diário ao da diária hospitalar [STJ-000835675] [STJ-927891] [STJ-1527366]. Mas valida a recusa quando se trata de simples assistência domiciliar excluída do contrato [STJ-952685]. Afetou o tema da cláusula de exclusão ao rito dos repetitivos no Tema 1340 [STJ-000908948].",
-   "TJSC": "Obriga o plano a fornecer home care com enfermagem, insumos e medicação assistida quando comprovada a substituição à internação hospitalar [TJSC-321793403828768400002027249535] [TJSC-321797688685344174843376605945] [TJSC-321762877024426906333255238250]. Nega quando perícia ou junta médica afasta a necessidade de hospitalização ou quando o pedido envolve cuidador doméstico ou simples fisioterapia domiciliar excluída do contrato [TJSC-321724180181540959513403455436] [TJSC-321786636286706785414546628085] [TJSC-321756709401972123254404627475].",
+   "STJ": "O plano tem de pagar a internação em casa que substitui a do hospital, com os insumos [STJ-939706] e os remédios [STJ-927891], e a cláusula que a proíbe é abusiva [STJ-000865554]. Não tem de pagar a simples assistência domiciliar excluída do contrato [STJ-952685]. Nos pedidos ao SUS, os casos lidos só trataram de qual juiz julga e de quem pode ser cobrado [STJ-959376].",
+   "TJSC": "Segue a mesma regra para o plano: manda pagar quando o cuidado é técnico e substitui a internação [TJSC-321797688685344174843376605945] [TJSC-321793403828768400002027249535] e nega quando cuidador ou família podem ajudar [TJSC-321747231996634791670561529915]. Contra o SUS, manda fornecer se o tratamento é indispensável e não há substituto na rede pública [TJSC-321789563335533274942562035880], e nega se basta um cuidador [TJSC-321716928654036731323724154858].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais seguem a mesma distinção: obrigam o plano a custear home care com insumos e medicação assistida quando substitui internação hospitalar, mas mantêm a negativa para simples assistência domiciliar ou cuidador doméstico. Nos casos lidos, o STJ também delimitou o teto do custo diário ao valor da internação em hospital."
+   "comparacao": "Para o plano, os dois aplicam a mesma regra: paga se o tratamento em casa substitui a internação, não paga se for só apoio no dia a dia. O TJSC julga também quando o SUS deve fornecer. Nos casos do STJ contra o poder público, a discussão foi só sobre qual juiz julga e quem pode ser cobrado."
   }
  },
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
    "STJ": {
-    "total": 49,
+    "total": 58,
     "placar": {
      "aceitou": 8,
-     "outro": 3,
-     "negou": 21,
-     "nao_conheceu": 13,
-     "em_parte": 4
+     "negou": 22,
+     "em_parte": 6,
+     "outro": 5,
+     "nao_conheceu": 17
     }
    },
    "TJSC": {
-    "total": 120,
+    "total": 168,
     "placar": {
-     "negou": 57,
-     "aceitou": 32,
-     "em_parte": 21,
      "nao_identificado": 6,
-     "outro": 4
+     "negou": 80,
+     "em_parte": 33,
+     "aceitou": 43,
+     "outro": 6
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 141,
+    "total": 165,
     "placar": {
-     "negou": 132,
+     "negou": 155,
      "aceitou": 5,
+     "nao_conheceu": 1,
      "em_parte": 2,
      "outro": 2
     }
    },
    "TJSC": {
-    "total": 23,
+    "total": 36,
     "placar": {
-     "negou": 12,
-     "aceitou": 3,
+     "negou": 21,
+     "aceitou": 4,
      "outro": 4,
-     "em_parte": 4
+     "em_parte": 6,
+     "nao_conheceu": 1
     }
    }
   },

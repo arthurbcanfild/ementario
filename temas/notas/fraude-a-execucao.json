@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "STJ-940118": {
    "quem": "autor",
@@ -180,101 +180,230 @@
    "lado": "contra",
    "nota": "A credora recorreu contra a liberação de um veículo, mas perdeu (e arcou com a sucumbência pelo Tema 872). Contrato particular, pagamento de parcelas e documentação provaram compra e entrega antes da averbação premonitória, afastando a fraude pela Súmula 375 do STJ.",
    "trecho": "A aquisição e a tradição do veículo, comprovadas por conjunto probatório coerente, afastam a fraude à execução quando anteriores à averbação premonitória."
+  },
+  "STJ-941694": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O contrato particular de compra era de 23.09.1996, mas só foi registrado em 03.06.1997. A penhora foi registrada antes, em 07.11.1996. Para o STJ, vale o registro: a venda não produz efeito contra o credor.",
+   "trecho": "A fraude à execução está configurada quando há registro de penhora anterior ao registro do contrato de compra e venda"
+  },
+  "STJ-951181": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ anulou o julgamento e mandou refazer. O tribunal local comparou os bens e a dívida com valores de datas diferentes, o que distorceu a conta para saber se o devedor tinha ficado sem patrimônio.",
+   "trecho": "ao comparar valores apurados em marcos temporais distintos sem homogeneização, distorceu a realidade patrimonial do devedor"
+  },
+  "TJSC-321778249684847440353266256286": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Resultado dividido. A doação do pai ao filho depois da citação foi fraude, e a penhora ficou. Outro imóvel foi liberado porque nunca pertenceu ao devedor: era da esposa e dos cunhados dele.",
+   "trecho": "um dos imóveis nunca foi de propriedade do devedor"
+  },
+  "STJ-1452127": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O imóvel foi vendido antes de o devedor ser citado e não havia nada anotado na matrícula. O tribunal local só presumiu a má-fé do comprador. O STJ reformou: sem registro, é o credor que precisa provar.",
+   "trecho": "o Tribunal de origem reconheceu a fraude à execução a partir de mera presunção de má-fé do terceiro adquirente"
+  },
+  "STJ-1501116": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Imóvel doado aos filhos com usufruto e que continuou sendo a casa da família. A proteção da moradia foi mantida, apesar da alegação de fraude. O caso voltou para definir quais partes do prédio são protegidas, pois há área comercial.",
+   "trecho": "não sendo a fraude à execução, por si, causa de afastamento da proteção legal"
+  },
+  "STJ-000851463": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Sem penhora nem execução anotada na matrícula, cabia ao credor provar que os compradores sabiam da dívida. O tribunal local disse que ele não provou, e o STJ não reexaminou as provas.",
+   "trecho": "não sendo cabível presunção de má-fé do adquirente a título oneroso"
+  },
+  "STJ-000899420": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A devedora, já sem patrimônio para pagar, doou imóvel aos filhos e ficou com o usufruto. A Segunda Seção do STJ, que uniformiza as turmas, reconheceu a fraude mesmo sem penhora registrada.",
+   "trecho": "O registro da penhora na matrícula do imóvel é dispensável para o reconhecimento de fraude à execução em hipóteses de doação entre ascendentes e descendentes"
+  },
+  "TJSC-321786368379286509214928721175": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O carro saiu do nome do devedor apesar da restrição anotada. O TJSC não declarou a fraude ainda: mandou descobrir quem é o dono atual e ouvi-lo antes de decidir.",
+   "trecho": "A declaração de fraude à execução pressupõe a identificação e a prévia intimação do terceiro adquirente"
+  },
+  "TJSC-321787327138189747384841708687": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa devedora, já intimada para pagar, vendeu imóvel bem abaixo do preço de mercado a outra empresa cujos sócios eram parentes dos seus. Fraude reconhecida, mesmo sem aviso na matrícula.",
+   "trecho": "O imóvel foi alienado por valor significativamente inferior ao declarado como de mercado"
+  },
+  "TJSC-321789132007257123024122344053": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A execução foi anotada na matrícula em 16/10/2023 e a venda, registrada em 22/11/2023. O TJSC reconheceu a fraude. Se o imóvel é moradia protegida, isso ainda será examinado pelo juiz.",
+   "trecho": "A alienação de bem após a averbação premonitória configura fraude à execução."
+  },
+  "STJ-000906621": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "A mãe devedora doou o imóvel ao filho, que diz morar lá antes e depois da doação. O STJ devolveu o caso: é preciso examinar se a casa continua protegida como moradia da família.",
+   "trecho": "afasta a alegada proteção legal do bem de família, razão pela qual devem os autos retornar à origem"
+  },
+  "STJ-951329": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Não havia penhora registrada antes da venda. O STJ devolveu o processo para o tribunal local verificar se existem provas da má-fé de quem comprou.",
+   "trecho": "impõe-se o retorno dos autos ao Tribunal de origem para verificar se há elementos idôneos que comprovem a má-fé do adquirente"
+  },
+  "TJSC-321778844544676878287869447344": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os devedores doaram imóvel a descendente durante a execução. O TJSC reconheceu a fraude no próprio processo, sem ação separada, sem prazo de decadência e sem penhora registrada antes.",
+   "trecho": "A ausência de averbação da penhora não impede o reconhecimento da fraude, especialmente em hipótese de doação entre familiares."
+  },
+  "STJ-952312": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O devedor doou imóvel à neta com o processo em andamento. O STJ reconheceu a fraude: entre familiares, saber do processo e ter o parentesco bastam para presumir a combinação, mesmo sem penhora registrada.",
+   "trecho": "a doação do imóvel à neta do executado configura evidente tentativa de blindagem patrimonial"
+  },
+  "TJSC-321797629401173649051873587421": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Sentença que via fraude em imóvel da partilha do divórcio foi anulada. A má-fé foi reconhecida sem ouvir as testemunhas pedidas por quem ficou com o bem. O caso volta para produzir a prova.",
+   "trecho": "RECONHECIMENTO DA MÁ-FÉ DA ADQUIRENTE COM BASE EM CIRCUNSTÂNCIAS FÁTICAS CONTROVERTIDAS"
+  },
+  "STJ-000898529": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Casa da família doada aos filhos e ainda usada como moradia. A Segunda Seção do STJ manteve a proteção: o credor não ganha nada com a declaração de fraude se o imóvel já não podia ser penhorado antes.",
+   "trecho": "apesar de ter sido doado em fraude à execução aos seus filhos, ainda é utilizado pela família como moradia"
+  },
+  "STJ-1439126": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Compra de parte de imóvel rural com penhora já registrada e sem prova de pagamento. A fraude foi mantida. O STJ não reexaminou as provas sobre a data da penhora e a boa-fé do comprador.",
+   "trecho": "afirmou a existência de penhora registrada à época da compra e a má-fé do adquirente"
+  },
+  "TJSC-321793377915605455179888934500": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Carro revendido mais de uma vez antes de haver restrição anotada. Mesmo que a primeira venda fosse fraude, isso não atinge sozinho o comprador seguinte. O credor precisava provar a má-fé dele.",
+   "trecho": "A ineficácia da alienação originária por fraude à execução não se estende automaticamente às alienações sucessivas."
+  },
+  "TJSC-321793041162737136543998191502": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem estava com o carro só mostrou o documento de licenciamento. Faltaram contrato, comprovante de pagamento e o nome do vendedor. Com sinais de esvaziamento do patrimônio, a fraude foi mantida.",
+   "trecho": "A titularidade registral do veículo não basta para demonstrar a eficácia da transferência perante os credores"
+  },
+  "TJSC-321788458059331283824058498898": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A venda do carro foi comunicada ao órgão de trânsito durante a execução e o comprador não respondeu à intimação. Para o TJSC, isso não prova má-fé: sem restrição anotada, a prova cabia ao credor.",
+   "trecho": "O silêncio também não equivale à confissão da fraude nem transfere ao adquirente o ônus de provar sua boa-fé."
   }
  },
  "resumo": {
-  "frase": "Pela Súmula 375 do STJ, a venda de bem pelo devedor só configura fraude à execução se já houver penhora ou execução averbada no registro do bem ou se o credor provar que o comprador agiu de má-fé. Sem averbação nem prova de má-fé, a boa-fé do comprador é presumida e a penhora é afastada.",
+  "frase": "É fraude quando a penhora ou o processo já estava anotado no registro do bem, ou quando se prova que o comprador agiu de má-fé. Sem anotação e sem essa prova, o comprador fica protegido (Súmula 375 do STJ). Na doação para a família, a má-fé pode ser presumida.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Sem registro prévio, a boa-fé do comprador é presumida",
-    "texto": "Quando não há penhora nem averbação da execução na matrícula do imóvel ou no órgão de trânsito na data da compra, o ônus de provar a má-fé do comprador é do credor [STJ-940118] [TJSC-321678990222075881614963747756]. Mesmo que o devedor já tenha sido citado ou soubesse da dívida, isso sozinho não atinge o terceiro de boa-fé [STJ-941958] [STJ-1448127]. O STJ e o TJSC também decidem que não pedir certidões negativas ou não pesquisar em todos os foros do país não prova, por si só, má-fé do comprador [STJ-940118] [STJ-000803728] [TJSC-321778258209482348554404091227]."
+    "titulo": "Primeiro, o que está no registro do bem",
+    "texto": "O credor pode anotar a execução, que é a cobrança na Justiça, na matrícula do imóvel ou no registro do carro. Se a anotação já existia, a venda feita depois é fraude e não vale contra ele, mesmo que o comprador alegue boa-fé [TJSC-321772558101410817637408704396] [TJSC-321789132007257123024122344053]. Isso alcançou até a parte do negócio que não tinha anotação, porque a compradora soube da dívida pelas outras duas matrículas da mesma escritura [TJSC-321792096162178234074913024138]."
    },
    {
-    "titulo": "Averbação prévia derruba a alegação de boa-fé",
-    "texto": "Se a penhora ou a averbação premonitória (art. 828 do CPC) já constava no registro do imóvel ou do veículo antes da venda, presume-se a fraude à execução e não cabe invocar boa-fé [TJSC-321772558101410817637408704396] [TJSC-321772724580165262085314767156] [TJSC-321714684064512112047663557950]. No TJSC, a fraude também alcançou uma matrícula sem averbação quando ela foi comprada na mesma escritura de outras duas que traziam o registro da execução [TJSC-321792096162178234074913024138]. Porém, a averbação não retroage contra quem comprova compra e posse ou entrega anteriores a ela [TJSC-321797630292295406864022580496] [TJSC-321797453093368828056310888953]."
+    "titulo": "Sem anotação, o credor tem de provar",
+    "texto": "Se nada estava anotado, a boa-fé de quem comprou é presumida, e cabe ao credor provar que ele sabia do processo [STJ-1452127] [STJ-940118]. Não pedir certidões de processos do vendedor, sozinho, não prova má-fé [STJ-1448127] [TJSC-321778258209482348554404091227]. A mesma proteção valeu para quem comprou um carro já revendido mais de uma vez [TJSC-321793377915605455179888934500]. Mas perdeu quem só mostrou o licenciamento do carro, sem contrato nem prova de pagamento [TJSC-321793041162737136543998191502]."
    },
    {
-    "titulo": "Vendas e doações entre familiares facilitam a prova de fraude",
-    "texto": "Mesmo sem registro de penhora, STJ e TJSC reconhecem fraude à execução quando o bem é transferido para parentes ou pessoas próximas com ciência da ação e intuito de esvaziar o patrimônio [TJSC-321781301450987882973002094729] [TJSC-321676403109171431983753433858]. Isso aconteceu na venda de carro à sogra que continuou na mesma casa [TJSC-321680725190259180966819559234], na transferência de imóvel de pai para filha em acordo familiar sem contrapartida comprovada [TJSC-321795697785774775795449913854] e no repasse de todos os bens à irmã e ao cônjuge, até antes da citação formal [STJ-000829170]. Por outro lado, não houve fraude quando netos herdaram imóvel diretamente por representação de pai já falecido [TJSC-321797528754460349952390715094]."
+    "titulo": "Doação ou venda para a família",
+    "texto": "Em fevereiro de 2025, a Segunda Seção do STJ, que uniformiza as turmas, decidiu que a penhora não precisa estar registrada quando pais doam aos filhos para escapar da dívida [STJ-000899420]. A regra valeu para a doação à neta [STJ-952312] e foi seguida pelo TJSC [TJSC-321778844544676878287869447344]. O TJSC também viu fraude na venda de carro à sogra [TJSC-321680725190259180966819559234] e na venda barata entre empresas de sócios parentes [TJSC-321787327138189747384841708687]. Não houve fraude quando os netos herdaram direto dos bisavós, porque o bem nunca foi do devedor [TJSC-321797528754460349952390715094]."
    },
    {
-    "titulo": "Intimação prévia obrigatória do comprador",
-    "texto": "Nos casos lidos do TJSC, antes de declarar a fraude à execução, o juiz precisa intimar o terceiro comprador ou donatário para apresentar embargos de terceiro em 15 dias (art. 792, § 4º, do CPC) [TJSC-321795787274575092032994597543]. Essa exigência vale mesmo quando há vínculo familiar com o devedor, e sua falta anula a decisão [TJSC-321778865772145906237603917904]; da mesma forma, o pedido do credor não pode ser rejeitado sem abrir esse contraditório [TJSC-321797609767324635790656469951]."
+    "titulo": "Quem comprou antes da anotação",
+    "texto": "A anotação não atinge quem prova que comprou e recebeu o bem antes dela, mesmo com contrato particular. O TJSC protegeu quem tinha a posse do imóvel desde 2009 [TJSC-321797630292295406864022580496] e quem pagou e recebeu o carro antes [TJSC-321797453093368828056310888953]. O STJ, porém, deu preferência à penhora registrada enquanto o contrato de compra, mesmo mais antigo, ainda não tinha ido ao cartório [STJ-941694]. O credor que insiste na penhora depois de saber da venda pode ter de pagar os custos do processo (Tema 872 do STJ) [TJSC-321784214661326802760840458587]."
    },
    {
-    "titulo": "Limites práticos: revenda posterior e honorários",
-    "texto": "Reconhecida a fraude, o bem pode ser penhorado enquanto permanecer com o beneficiário da transferência [TJSC-321788884174476188518120882100]. Se o comprador de má-fé revender o bem a um terceiro de boa-fé, o STJ decidiu que o credor não pode cobrar perdas e danos dele dentro da própria execução, precisando propor ação indenizatória separada [STJ-1518414]. Nos embargos de terceiro, o credor que insiste na penhora após saber da venda de boa-fé paga as custas e os honorários (Tema 872 do STJ) [TJSC-321784214661326802760840458587] [TJSC-321797630292295406864022580496]."
+    "titulo": "A casa da família pode continuar protegida",
+    "texto": "Se o imóvel já era a moradia da família antes da doação e continuou sendo depois, o STJ mantém a proteção contra a penhora, mesmo com a alegação de fraude [STJ-000898529] [STJ-1501116]. Há exceção: o TJSC negou a proteção em um caso em que a dívida incluía pensão por ato ilícito e a doação foi de má-fé [TJSC-321778249684847440353266256286]."
+   },
+   {
+    "titulo": "O comprador precisa ser ouvido",
+    "texto": "Antes de declarar a fraude, o juiz deve intimar quem comprou ou recebeu o bem, que tem 15 dias para se defender. O TJSC anulou decisões por falta desse aviso, mesmo com parentesco entre as partes [TJSC-321795787274575092032994597543] [TJSC-321778865772145906237603917904]. A fraude não cancela a venda: só permite penhorar o bem enquanto ele estiver com quem o recebeu [TJSC-321788884174476188518120882100]. Se já foi revendido a alguém de boa-fé, o credor precisa de outro processo para cobrar o prejuízo de quem revendeu [STJ-1518414]."
    }
   ],
   "favor": [
+   "STJ-000899420",
+   "STJ-952312",
    "STJ-000829170",
-   "STJ-1481061",
    "TJSC-321772558101410817637408704396",
    "TJSC-321795697785774775795449913854",
-   "TJSC-321680725190259180966819559234",
-   "TJSC-321792096162178234074913024138"
+   "TJSC-321787327138189747384841708687"
   ],
   "contra": [
+   "STJ-1452127",
    "STJ-940118",
-   "STJ-000803728",
-   "STJ-1448127",
+   "STJ-000898529",
    "TJSC-321778258209482348554404091227",
    "TJSC-321797630292295406864022580496",
-   "TJSC-321797453093368828056310888953"
+   "TJSC-321793377915605455179888934500"
   ],
   "tribunais": {
-   "STJ": "Aplica a Súmula 375: sem penhora registrada, presume a boa-fé do comprador e exige prova de má-fé pelo credor, sem cobrar pesquisa em todos os foros nem punir mera falta de certidões [STJ-940118] [STJ-1448127]. Reconhece fraude sem registro diante de má-fé provada ou repasse a familiares em conluio, até antes da citação [STJ-000829170] [STJ-1481061]. Em revenda a terceiro de boa-fé, exige ação própria para cobrar perdas e danos do adquirente de má-fé [STJ-1518414].",
-   "TJSC": "Segue a Súmula 375, protegendo quem comprou sem averbação ou antes da averbação premonitória, mesmo sem certidão negativa [TJSC-321778258209482348554404091227] [TJSC-321797453093368828056310888953]. Reconhece fraude quando há averbação prévia [TJSC-321772558101410817637408704396] ou transferência familiar com ciência da dívida [TJSC-321795697785774775795449913854]. Anula a declaração de fraude feita sem intimação prévia do terceiro adquirente [TJSC-321795787274575092032994597543].",
+   "STJ": "Exige penhora registrada ou prova de que o comprador agiu de má-fé, prova que cabe ao credor [STJ-1452127] [STJ-940118]. Desde fevereiro de 2025, a Segunda Seção dispensa o registro na doação de pais para filhos feita para fugir da dívida [STJ-000899420]. A casa que segue como moradia da família fica protegida, mesmo com alegação de fraude [STJ-000898529].",
+   "TJSC": "Aplica as mesmas regras: olha primeiro o registro do bem [TJSC-321772558101410817637408704396], cobra do credor a prova da má-fé [TJSC-321778258209482348554404091227] e presume a fraude na doação a descendente durante a execução [TJSC-321778844544676878287869447344]. Também anula a decisão quando quem recebeu o bem não foi ouvido antes [TJSC-321795787274575092032994597543].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais aplicam a mesma regra da Súmula 375 do STJ e do art. 792 do CPC: protegem o comprador quando não há averbação nem prova de má-fé, inclusive sem exigir certidões exaustivas, e reconhecem a fraude diante de averbação prévia ou transferência familiar com ciência da dívida."
+   "comparacao": "Nos casos lidos, os dois tribunais seguem a mesma regra: a fraude depende de anotação no registro do bem ou de prova da má-fé, que pode ser presumida na doação para a família feita para escapar da dívida. As diferenças de resultado vieram dos fatos de cada caso."
   }
  },
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
    "STJ": {
-    "total": 51,
+    "total": 95,
     "placar": {
-     "negou": 31,
-     "nao_conheceu": 12,
-     "em_parte": 5,
-     "aceitou": 3
+     "negou": 50,
+     "aceitou": 14,
+     "em_parte": 9,
+     "nao_conheceu": 21,
+     "outro": 1
     }
    },
    "TJSC": {
-    "total": 370,
+    "total": 629,
     "placar": {
-     "negou": 272,
-     "aceitou": 43,
-     "outro": 11,
-     "em_parte": 41,
-     "nao_conheceu": 1,
-     "nao_identificado": 2
+     "negou": 436,
+     "aceitou": 89,
+     "em_parte": 72,
+     "outro": 19,
+     "nao_conheceu": 3,
+     "nao_identificado": 10
     }
    }
   },
   "internos": {
    "TJSC": {
-    "total": 28,
+    "total": 66,
     "placar": {
-     "negou": 28
+     "negou": 63,
+     "aceitou": 1,
+     "outro": 2
     }
    },
    "STJ": {
-    "total": 39,
+    "total": 89,
     "placar": {
-     "negou": 35,
-     "aceitou": 2,
-     "em_parte": 1,
+     "negou": 83,
+     "em_parte": 2,
+     "aceitou": 3,
      "outro": 1
     }
    }
   },
   "precedentes": {
    "Súmula 375": "vigente",
+   "Tema 243": "com tese (2014-08-20)",
    "Tema 290": "com tese (2010-11-10)",
-   "Tema 444": "com tese (2019-05-08)"
+   "Tema 444": "com tese (2019-05-08)",
+   "Tema 872": "com tese (2016-09-14)"
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-28",
+ "feito": "2026-12-29",
  "notas": {
   "TJSC-321761068791190394132319074693": {
    "quem": "autor",
@@ -180,104 +180,369 @@
    "lado": "favor",
    "nota": "Os dois lados recorreram em caso de empréstimo consignado com assinatura falsificada em perícia. O recurso do autor não foi analisado por falta de regularização processual; o banco conseguiu afastar o dano moral, mas manteve-se a devolução em dobro pelo Tema 929.",
    "trecho": "Ausente demonstração de engano justificável, e constatada a falsidade da assinatura no contrato, mantém-se a repetição em dobro dos valores descontados."
+  },
+  "TJSC-321671116147470016851245264656": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Cobrança de dívida que já estava paga. O tribunal manteve a punição do art. 940 do Código Civil e só completou a decisão com a data de início dos juros e da correção.",
+   "trecho": "COBRANÇA DE DÍVIDA PAGA. APLICAÇÃO DA SANÇÃO PREVISTA NO ART. 940 DO CÓDIGO CIVIL."
+  },
+  "STJ-937746": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A pessoa dizia ter sido cobrada na Justiça por dívida paga. Não provou o pagamento integral nem a má-fé do credor, e o STJ não reexaminou as provas. O acórdão, anterior ao julgamento do Tema 929, ainda exigia má-fé também para o art. 42 do CDC.",
+   "trecho": "entendendo que não houve comprovação do pagamento integral da dívida renegociada nem má-fé do credor"
+  },
+  "TJSC-321709289716147959782023526012": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem foi cobrado tinha pagado a dívida ao antigo companheiro da credora. Como não ficou provada a má-fé dela, o tribunal negou a devolução em dobro do art. 940 do Código Civil, com base no Tema 622 do STJ.",
+   "trecho": "MÁ-FÉ DAQUELA INDEMONSTRADA. ELEMENTO IMPRESCINDÍVEL, CONFORME TESE FIRMADA EM JULGAMENTO REPETITIVO DO STJ (TEMA 622)."
+  },
+  "STJ-1514182": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco cobrou na Justiça uma dívida já extinta por compensação (acerto entre créditos dos dois lados). O STJ tratou isso como dívida paga e manteve a pena em dobro do art. 940 do Código Civil. A má-fé já tinha sido reconhecida antes, e o STJ não a reexaminou.",
+   "trecho": "configura-se a hipótese de demanda por dívida já paga, atraindo a sanção prevista na primeira parte do art. 940 do Código Civil"
+  },
+  "TJSC-321772724580165262085319006777": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Revisão de contrato de financiamento. As tarifas foram consideradas válidas, então não havia cobrança errada e nada a devolver, nem simples nem em dobro.",
+   "trecho": "É inviável a repetição do indébito, seja em dobro, seja na forma simples, quando não configurada cobrança indevida após a revisão judicial."
+  },
+  "STJ-1477822": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ não decidiu se a devolução seria em dobro: suspendeu o processo até o julgamento definitivo do Tema 929.",
+   "trecho": "para determinar a suspensão do processo até o julgamento definitivo do Tema 929/STJ"
+  },
+  "TJSC-321779398559761519463681873477": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Descontos indevidos em benefício previdenciário. Antes do julgamento do Tema 929, o tribunal mandou devolver em dobro o que foi cobrado depois de 30/03/2021 e de forma simples o anterior. O dano moral foi negado.",
+   "trecho": "parcelas posteriores a 30/03/2021 em dobro e anteriores, se houver, em forma simples"
+  },
+  "STJ-1477844": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Em busca e apreensão de bem financiado, o cliente pediu o dobro por dívida que dizia estar paga. A ação tinha sido aberta antes do pagamento e não se provou má-fé do credor, exigida pelo art. 940 do Código Civil. O STJ não reexaminou as provas.",
+   "trecho": "exige a demonstração de má-fé do credor para aplicação da penalidade do art. 940 do CC"
+  },
+  "STJ-954512": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Pedido de dobro por cobrança judicial de dívida já paga. O art. 940 do Código Civil exige prova da má-fé do credor (Tema 622), e o tribunal de origem não a encontrou. O STJ não reexaminou as provas.",
+   "trecho": "concluiu pela não demonstração de que a parte autora agiu com a intenção maliciosa de cobrar dívida sabidamente quitada"
+  },
+  "TJSC-321797523405303847790207697457": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Descontos na aposentadoria por contratos declarados inexistentes. A sentença mandava devolver de forma simples, e o tribunal mudou para em dobro, sem exigir prova de má-fé. As cobranças eram todas posteriores à decisão do STJ publicada em 2021.",
+   "trecho": "A violação da boa-fé objetiva impõe a restituição em dobro."
+  },
+  "STJ-936885": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O STJ retirou a multa do art. 940 do Código Civil porque o devedor nunca tinha pago a dívida cobrada. Sem pagamento anterior, ainda que parcial, essa pena não se aplica.",
+   "trecho": "A multa prevista no art. 940 do Código Civil não se aplica quando a dívida não foi paga, no todo ou em parte, pelo devedor."
+  },
+  "TJSC-321773339923170166538371477888": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Desconto de sindicato em benefício previdenciário sem autorização válida. Antes do julgamento do Tema 929, o tribunal mandou devolver em dobro o que foi descontado a partir de 30/03/2021 e de forma simples o anterior. Não houve dano moral.",
+   "trecho": "é devida a repetição em dobro dos valores indevidamente descontados a partir de 30/03/2021 (Tema 929/STJ)"
+  },
+  "TJSC-321784831039444936613111960828": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A linha de celular foi levada para outra operadora sem autorização válida, e as contas vieram acima da oferta. O tribunal manteve a devolução em dobro do que passou do valor ofertado e a indenização por dano moral pelo nome negativado.",
+   "trecho": "As cobranças superiores ao valor ofertado carecem de causa jurídica, ensejando restituição em dobro"
+  },
+  "STJ-000809116": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Cobrança a maior em telefonia. O tribunal de origem só tinha olhado se houve má-fé. O processo voltou para que ele examine se a conduta da empresa contrariou a boa-fé objetiva. O recurso contra essa ordem não foi conhecido.",
+   "trecho": "necessário o retorno dos autos à origem para novo julgamento do recurso dos embargos de declaração"
+  },
+  "TJSC-321792614285885430189602794536": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Empréstimo com assinatura falsa, comprovada por perito. O tribunal manteve a devolução em dobro, contada de 30/03/2021 em diante, sem exigir prova de má-fé. Manteve também o dano moral, pelo peso do desconto na renda.",
+   "trecho": "HIPÓTESE DE ENGANO JUSTIFICÁVEL NÃO VERIFICADA. DESNECESSIDADE DE COMPROVAÇÃO DA MÁ-FÉ."
+  },
+  "STJ-000920045": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Descontos de contrato fraudado. Em agosto de 2025, antes do Tema 929 ser julgado, a Terceira Turma mandou devolver de forma simples, porque a cobrança era anterior à decisão publicada em 2021. Também retirou o dano moral.",
+   "trecho": "a cobrança foi anterior à publicação do precedente, o que enseja a repetição na forma simples"
+  },
+  "STJ-000838890": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Parcelas de empréstimo descontadas da pensão sem autorização, de dezembro de 2013 a maio de 2017. O STJ disse que isso viola a boa-fé objetiva e manteve a devolução em dobro e os R$ 8.000,00 de dano moral.",
+   "trecho": "sem a autorização do consumidor, viola a boa-fé objetiva e, na forma do art. 42, parágrafo único, do CDC, enseja a repetição do indébito em dobro"
+  },
+  "TJSC-321740155676189167438560541666": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A pessoa cobrada na Justiça pediu a pena do art. 940 do Código Civil porque já tinha pago parte da dívida. O pedido foi negado, e o tribunal rejeitou o recurso que apontava falhas na decisão.",
+   "trecho": "RECURSO DA PARTE RÉ/RECONVINTE CONHECIDO E DESPROVIDO."
+  },
+  "TJSC-321787087532117750309715844001": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O seguro devia quitar o financiamento quando o cliente ficou inválido, mas as parcelas continuaram a ser cobradas. O tribunal mandou devolver em dobro o que foi pago depois da invalidez. O dano moral foi negado.",
+   "trecho": "A cobrança de parcelas após a ocorrência do evento coberto enseja repetição do indébito em dobro, ausente engano justificável."
+  },
+  "TJSC-321772729922693599855414918189": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Financiamento de veículo. O banco não provou que prestou o serviço cobrado na tarifa de registro do contrato, e o tribunal mandou devolver o valor, mas de forma simples.",
+   "trecho": "EM AÇÕES REVISIONAIS BANCÁRIAS, A RESTITUIÇÃO É, EM REGRA, SIMPLES."
+  },
+  "TJSC-321748371277809338610275917930": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A dívida já estava paga, com comprovante no processo, e o banco continuou pedindo o bloqueio de R$ 22.273,11. O tribunal viu má-fé e aplicou a pena em dobro do art. 940 do Código Civil.",
+   "trecho": "A persistência na execução judicial após a ciência inequívoca da quitação do débito caracteriza má-fé e legitima a sanção legal"
+  },
+  "TJSC-321794942278532576323721652420": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal reviu sua decisão por causa do Tema 929. Juros sobre juros cobrados sem estar no contrato voltam em dobro. Já o encargo de atraso que se apoiava em cláusula depois afastada volta de forma simples, por engano justificável.",
+   "trecho": "A cobrança fundada em cláusula contratual posteriormente afastada, na extensão da invalidade, admite restituição simples por engano justificável."
+  },
+  "TJSC-321741803632513273061357465360": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco não provou o refinanciamento que dizia ter sido confirmado por SMS. Em março de 2025, antes do Tema 929 ser julgado, a devolução em dobro foi mantida só para o que foi cobrado a partir de 30/03/2021.",
+   "trecho": "MODULAÇÃO DOS EFEITOS. APLICABILIDADE A CONTAR DE 30/03/2021."
+  },
+  "TJSC-321759423806055467348962506141": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A decisão anterior não tinha tratado da devolução em dobro. O tribunal corrigiu a falha e concedeu o dobro, dizendo que não é preciso investigar a intenção do fornecedor.",
+   "trecho": "SANANDO-SE A OMISSÃO QUANTO À DEVOLUÇÃO DOBRADA DE VALORES, COM EFEITOS INFRINGENTES"
+  },
+  "TJSC-321773407659307733635357130021": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Empréstimo não contratado, com desconto em benefício. A pedido do banco, e antes do Tema 929 ser julgado, o tribunal limitou o dobro aos descontos feitos depois de 30/03/2021. Os anteriores voltam de forma simples.",
+   "trecho": "determina restituição dobrada somente para descontos posteriores a 30/03/2021, salvo prova de má-fé"
+  },
+  "TJSC-321784203279177252701197532557": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma empresa foi processada por dívida que já tinha pagado, com prova clara do pagamento. O tribunal reconheceu a má-fé de quem cobrou e mandou pagar o dobro do que foi cobrado (art. 940 do Código Civil), sem exigir prova de prejuízo.",
+   "trecho": "OBRIGAÇÃO DE PAGAR AO DEVEDOR ORIGINAL O DOBRO DO QUE FOI COBRADO INDEVIDAMENTE."
+  },
+  "TJSC-321797630292295406864025526465": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A consumidora pagou por Pix a matrícula de um curso a um golpista. O tribunal negou o dobro, porque não houve cobrança errada feita pela escola. Manteve a devolução de 50% do valor, pela culpa dividida.",
+   "trecho": "pressupõe cobrança indevida pelo fornecedor e pagamento em excesso, o que não ocorreu, pois o valor foi desviado por terceiro estelionatário"
+  },
+  "TJSC-321797630292295406863959184834": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco dizia que a decisão tinha falhas sobre o Tema 929. O tribunal rejeitou o recurso e manteve a devolução em dobro, porque o banco não provou a contratação nem um engano justificável.",
+   "trecho": "concluiu que o Banco não comprovou circunstância apta a caracterizar engano justificável"
+  },
+  "TJSC-321797533638667371742566388287": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Assinaturas falsas em empréstimos. Só o banco recorreu, e foi mantido o dobro para descontos depois de 30/03/2021. Ter os documentos do cliente e pôr dinheiro na conta dele não prova engano justificável.",
+   "trecho": "o uso de documentos pessoais e a disponibilização de valores em conta da parte autora não bastam para caracterizar o engano justificável"
+  },
+  "STJ-000856902": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Cobrança errada de celular. Em 2023, a Primeira Turma manteve o dobro e disse que o corte de 30/03/2021 não valia para telefonia, por ser serviço público.",
+   "trecho": "cujo regime contratual público não está abarcado pela modulação dos efeitos da tese fixada por aquele Colegiado"
+  },
+  "STJ-000874878": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Taxa de emissão de boleto cobrada por bancos. Em junho de 2024, antes do Tema 929 ser julgado, a Corte Especial mandou devolver de forma simples o que foi cobrado até 30/3/2021 e em dobro o que veio depois.",
+   "trecho": "se a cobrança da taxa de emissão de boleto for efetuada em momento posterior a 30/3/2021, a devolução será em dobro"
+  },
+  "STJ-927574": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O banco cobrou juros e multa de servidores porque a prefeitura atrasou os salários. Em 2025, a Quarta Turma mandou devolver de forma simples: a dívida existia, o banco seguiu sua leitura do contrato e ainda valia o corte de 30/3/2021.",
+   "trecho": "impõe-se a reforma do acórdão recorrido para determinar a repetição simples do indébito"
+  },
+  "STJ-000820329": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cobrança errada de construtora em imóvel entregue com atraso. Em 2022, o STJ manteve a devolução simples, porque o erro veio de má interpretação do contrato e não ficou caracterizada a má-fé.",
+   "trecho": "a cobrança indevida decorreu da má interpretação do contrato"
+  },
+  "STJ-953763": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Depois de um acordo pago por inteiro, a execução continuou, com penhora e bloqueio de valores. O STJ manteve a pena do art. 940 do Código Civil: ela exige má-fé, já reconhecida antes e não reexaminada.",
+   "trecho": "A sanção do art. 940 do CC exige má-fé do credor, nos termos do Tema 622/STJ"
+  },
+  "STJ-957412": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Cheque cobrado por valor maior que o devido. O pedido do art. 940 do Código Civil foi negado porque o devedor não tinha feito pagamento indevido. O STJ não conheceu do recurso.",
+   "trecho": "o art. 940 do Código Civil autoriza a devolução em dobro apenas dos valores indevidamente pagos"
+  },
+  "TJSC-321797445368023185078151188872": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A decisão anterior só dava o dobro para descontos depois de 30.03.2021. O tribunal ajustou o texto ao Tema 929: o dobro é devido qualquer que seja a data do desconto, porque a regra foi fixada sem corte no tempo.",
+   "trecho": "REPETIÇÃO EM DOBRO DEVIDA INDEPENDENTEMENTE DA DATA DOS DESCONTOS."
+  },
+  "TJSC-321796836127326821912292230624": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa queria limitar o dobro aos pagamentos feitos depois de 30-3-2021. O tribunal manteve o dobro sem limite de data, porque o Tema 929 afastou esse corte também nos contratos privados.",
+   "trecho": "mantém a determinação de restituição em dobro, independentemente da data dos pagamentos indevidos"
+  },
+  "TJSC-321796990496845088113369338710": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Empréstimo sem prova de contratação. O dobro ficou só para descontos posteriores a 30/3/2021: a consumidora não recorreu desse limite, e o recurso era só do banco, que não pode sair pior do que entrou.",
+   "trecho": "A ausência de modulação temporal no precedente vinculante não autoriza a ampliação da condenação em prejuízo do único recorrente especial"
+  },
+  "TJSC-321796917240082452943337057552": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Juros de contratos bancários reduzidos pela Justiça. Como a cobrança estava prevista em cláusulas só depois invalidadas, o tribunal viu engano justificável, pelo Tema 929, e manteve a devolução simples.",
+   "trecho": "A posterior declaração de nulidade da cláusula contratual que fundamentou a cobrança configura hipótese de engano justificável, apta a afastar a repetição em dobro"
+  },
+  "TJSC-321796778892693809779454765541": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Seguro empurrado junto com o financiamento (venda casada). A cobrança estava no contrato e a cláusula só foi invalidada depois. Por isso, pelo Tema 929, a devolução continuou simples.",
+   "trecho": "a cobrança estava amparada em disposição contratual expressa, posteriormente invalidada por este Colegiado"
+  },
+  "TJSC-321796935403815779163544821956": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A compra no cartão foi cancelada, mas as parcelas continuaram a ser cobradas. O tribunal reviu sua decisão por causa do Tema 929 e voltou a mandar devolver em dobro, sem exigir prova de má-fé.",
+   "trecho": "Continuidade das cobranças após o cancelamento da compra. Ausência de demonstração de engano justificável pela instituição financeira."
+  },
+  "TJSC-321796327381367947105914476789": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Empréstimos em que o contrato nem informava a taxa de juros. Como a cobrança não tinha apoio no contrato e o banco não provou engano justificável, o tribunal mandou devolver em dobro o que foi pago a mais.",
+   "trecho": "A AUSÊNCIA DE SUPORTE CONTRATUAL PARA A EXIGÊNCIA, ALIADA À FALTA DE DEMONSTRAÇÃO DE ENGANO JUSTIFICÁVEL, AUTORIZA A DEVOLUÇÃO EM DOBRO"
+  },
+  "TJSC-321797609767324635790651212017": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Os juros do empréstimo passavam da média do mercado em cerca de 750% e foram reduzidos. A devolução ficou simples: havia divergência entre os tribunais sobre como medir o abuso, o que conta como engano justificável.",
+   "trecho": "em contexto de divergência jurisprudencial quanto aos critérios de aferição da abusividade, caracteriza engano justificável e afasta a devolução em dobro"
   }
  },
  "resumo": {
-  "frase": "Sim, se houve pagamento indevido e a cobrança violou a boa-fé objetiva, o Tema 929 do STJ prevê a restituição em dobro sem exigir prova de má-fé. O engano justificável pode afastar o dobro e levar à restituição simples. Sem pagamento indevido, não há valor a restituir.",
+  "frase": "Quando pagou uma cobrança errada feita sem a lealdade e o cuidado que a lei exige da empresa. Não é preciso provar que ela quis enganar. A devolução é simples, sem o dobro, se houve engano justificável, como cobrar por uma cláusula que só depois foi anulada.",
   "conclusivo": true,
   "pontos": [
    {
-    "titulo": "Não precisa provar má-fé (Tema 929)",
-    "texto": "Em setembro de 2026, a Corte Especial do STJ fixou no Tema 929 que a devolução em dobro vale tanto para contratos privados quanto para serviços públicos e independe da intenção do fornecedor: basta a cobrança contrariar a boa-fé objetiva [STJ-1507451]. A omissão ou recusa da empresa diante de reclamação prévia do consumidor já serve de indício suficiente, cabendo ao fornecedor provar que agiu com lealdade e cuidado [STJ-1507451]. Quando o tribunal estadual nega o dobro apenas por falta de prova de má-fé, o STJ manda reavaliar o caso sob esse critério [STJ-1507410]."
+    "titulo": "A regra de hoje (Tema 929)",
+    "texto": "Em setembro de 2026, o STJ decidiu no Tema 929 que o dobro do art. 42 do Código de Defesa do Consumidor não depende da intenção de quem cobrou. Basta a cobrança contrariar a boa-fé, que é o dever de agir com lealdade e cuidado. Vale para contratos privados e para serviços públicos. Se o cliente reclamou e a empresa ignorou ou recusou, isso já é indício a favor dele, e é ela que precisa provar que agiu certo [STJ-1507451]. Quando o tribunal local negou o dobro só por falta de prova de má-fé, o STJ mandou examinar de novo [STJ-1507410]."
    },
    {
-    "titulo": "Quando a devolução fica simples (engano justificável)",
-    "texto": "O Tema 929 ressalva que a devolução é simples quando há engano justificável, como divergência nos tribunais sobre a cobrança ou cláusula contratual declarada nula depois [STJ-1507451]. Aplicando essa exceção, o TJSC manteve a devolução simples para capitalização diária prevista em cédula de crédito bancário, enquanto mandou devolver em dobro no contrato de conta corrente que o banco se recusou a exibir [TJSC-321797340983127179701868127534]. Sem prova de pagamento em excesso ao empréstimo, não há quantia indevida demonstrada a ser restituída [TJSC-321677931989332065643929513508]."
+    "titulo": "Quando voltou em dobro",
+    "texto": "Nos casos lidos, voltaram em dobro os descontos de empréstimo com assinatura falsa [TJSC-321797630292295406863994426496], de seguro sem prova de contratação [TJSC-321796932882322246900762599527] e de telefone não contratado [TJSC-321782738688311539893705530785]. Também as parcelas de compra cancelada [TJSC-321796935403815779163544821956], a conta de água acima do devido [STJ-1452458] e o esgoto cobrado onde não havia rede [TJSC-321797523405303847790203971026]. Ter depositado o dinheiro na conta do cliente não livrou o banco [TJSC-321797533638667371742566388287]."
    },
    {
-    "titulo": "Contratos não provados, fraudes e serviços públicos",
-    "texto": "Nos casos lidos, a falta de prova válida da contratação afasta o engano justificável e gera devolução em dobro em empréstimos consignados [TJSC-321792698436777977328250812196] [TJSC-321797630292295406863994426496], seguro prestamista [TJSC-321796932882322246900762599527] e telefonia não contratada [TJSC-321782738688311539893705530785]. A mesma regra valeu para seguro vendido de forma enganosa na conta telefônica [STJ-000891406], tarifa de água cobrada a maior sem hidrômetro [STJ-1452458] e esgoto cobrado sem rede coletora por erro cadastral da concessionária [TJSC-321797523405303847790203971026]."
+    "titulo": "Quando a devolução é simples",
+    "texto": "Pelo Tema 929, há engano justificável quando os tribunais divergiam sobre aquela cobrança ou quando a cláusula do contrato só depois foi anulada [STJ-1507451]. Por isso, o TJSC mandou devolver sem o dobro juros que a Justiça reduziu [TJSC-321796917240082452943337057552] e o seguro imposto junto com o financiamento [TJSC-321796778892693809779454765541]. Se a cobrança nem estava no contrato, deu o dobro [TJSC-321794942278532576323721652420]. E, quando a tarifa era válida, não havia nada a devolver [TJSC-321772724580165262085319006777]."
    },
    {
-    "titulo": "Fim do corte pela data de 30/03/2021",
-    "texto": "Antes do Tema 929, decisões do STJ e do TJSC limitavam a dispensa de má-fé às cobranças feitas após 30/03/2021, deixando a devolução simples para valores anteriores sem prova de má-fé [STJ-000873370] [STJ-000906820] [TJSC-321756716601992396255230151918]; uma câmara do TJSC ainda exigiu prova de má-fé em outubro de 2025 [TJSC-321761068791190394132319074693]. Como o Tema 929 foi fixado em setembro de 2026 sem modulação, o TJSC passou a rever acórdãos em retratação para conceder o dobro mesmo em cobranças anteriores a 30/03/2021 [TJSC-321796144707532699180592459256]."
+    "titulo": "Cobranças antigas e a data de 30/03/2021",
+    "texto": "Antes do Tema 929, decisões do STJ e do TJSC só dispensavam a prova de má-fé, em contratos privados, para cobranças feitas depois de 30/03/2021 [STJ-000874878] [TJSC-321773407659307733635357130021]. A tese de setembro de 2026 não traz esse corte. Por isso, o TJSC já mandou devolver em dobro também o que foi cobrado antes [TJSC-321796144707532699180592459256] [TJSC-321797445368023185078151188872]. O corte continuou em um processo em que a consumidora não tinha recorrido dele [TJSC-321796990496845088113369338710]."
    },
    {
-    "titulo": "Devolução em dobro não garante dano moral automático",
-    "texto": "Nos casos lidos do TJSC julgados em 2026, o tribunal determinou a devolução em dobro sem conceder dano moral automático, exigindo prova de prejuízo concreto relevante ou comprometimento da subsistência, como em descontos de cerca de 5% ou 2,54% da renda (R$ 38,54) [TJSC-321795808674743861143095309669] [TJSC-321797613039776868019996965896] [TJSC-321796932882322246900762599527]. Já em decisões de 2023 sobre cartão consignado (RMC), câmaras comerciais do TJSC cumularam a devolução em dobro com dano moral [TJSC-321688572704750824349712846517] [TJSC-321689791582143336257564283949]."
+    "titulo": "Processado por dívida já paga",
+    "texto": "Aqui a regra é outra, a do art. 940 do Código Civil: quem cobra na Justiça uma dívida já paga pode ter de pagar o dobro, mas é preciso provar a má-fé dele [STJ-954512]. O dobro foi aplicado quando o credor insistiu na cobrança mesmo depois do pagamento [TJSC-321748371277809338610275917930] [STJ-953763]. Foi negado quando a má-fé não ficou provada [TJSC-321709289716147959782023526012] e quando o devedor nunca tinha pago a dívida [STJ-936885]."
+   },
+   {
+    "titulo": "O dano moral não vem junto",
+    "texto": "O dobro não garante indenização por dano moral. O TJSC negou esse pedido quando o desconto não comprometeu o sustento da pessoa [TJSC-321795808674743861143095309669] [TJSC-321792698436777977328250812196]. Manteve quando o desconto pesou na renda [TJSC-321792614285885430189602794536] ou quando o nome foi negativado [TJSC-321784831039444936613111960828]. O STJ manteve R$ 8.000,00 em um caso de descontos na pensão por mais de três anos [STJ-000838890]."
    }
   ],
   "favor": [
    "STJ-1507451",
    "STJ-1452458",
-   "STJ-000891406",
+   "STJ-000838890",
    "TJSC-321796144707532699180592459256",
-   "TJSC-321797523405303847790203971026",
-   "TJSC-321796932882322246900762599527"
+   "TJSC-321796935403815779163544821956",
+   "TJSC-321797630292295406863994426496"
   ],
   "contra": [
-   "STJ-000873370",
-   "STJ-000906820",
-   "TJSC-321761068791190394132319074693",
-   "TJSC-321756716601992396255230151918",
-   "TJSC-321677931989332065643929513508"
+   "STJ-936885",
+   "STJ-954512",
+   "TJSC-321796917240082452943337057552",
+   "TJSC-321796778892693809779454765541",
+   "TJSC-321797609767324635790651212017",
+   "TJSC-321772724580165262085319006777"
   ],
   "tribunais": {
-   "STJ": "Fixou no Tema 929 que a devolução em dobro independe de má-fé e vale para contratos privados e serviços públicos quando a cobrança viola a boa-fé objetiva, salvo engano justificável [STJ-1507451]. Manteve o dobro em fraude na conta telefônica [STJ-000891406] e cobrança indevida de água [STJ-1452458], e manda reavaliar quando a origem exige má-fé [STJ-1507410]. Decisões anteriores ao Tema 929 aplicavam o corte de 30/3/2021 [STJ-000873370].",
-   "TJSC": "Aplica o Tema 929 para conceder o dobro em empréstimos consignados, seguros não contratados e tarifas de esgoto sem rede, afastando o engano justificável sem prova válida [TJSC-321792698436777977328250812196] [TJSC-321797523405303847790203971026]. Já reviu casos antigos em retratação para retirar o corte de 30/03/2021 [TJSC-321796144707532699180592459256] e manteve restituição simples quando houve controvérsia jurídica sobre cláusula [TJSC-321797340983127179701868127534].",
+   "STJ": "Fixou no Tema 929, em setembro de 2026, que o dobro não depende da intenção de quem cobrou e que cláusula anulada depois é engano justificável [STJ-1507451]. Quando o tribunal local só procurou má-fé, mandou examinar de novo [STJ-1507410]. Até então, aplicava o corte de 30/03/2021 em contratos privados [STJ-000874878]. Para quem é processado por dívida já paga, continua a exigir má-fé [STJ-954512].",
+   "TJSC": "Aplica o Tema 929 e já reviu decisões antigas por causa dele, sem o corte de 30/03/2021 [TJSC-321796144707532699180592459256]. Devolve de forma simples quando a cobrança estava em cláusula invalidada depois [TJSC-321796917240082452943337057552]. Em outubro de 2025, antes da tese, uma câmara ainda exigia prova de má-fé [TJSC-321761068791190394132319074693]. Na dívida já paga, também exige má-fé [TJSC-321709289716147959782023526012].",
    "relacao": "igual",
-   "comparacao": "Os dois tribunais aplicam a mesma regra do Tema 929: devolução em dobro por violação à boa-fé objetiva, sem exigir prova de má-fé, salvo engano justificável. As decisões do TJSC que exigiam má-fé ou aplicavam o corte de 30/03/2021 são anteriores à tese de setembro de 2026, e o tribunal catarinense já ajusta esses casos em retratação."
+   "comparacao": "Os dois seguem a mesma regra desde setembro de 2026: dobro se a cobrança contraria a boa-fé, simples se houve engano justificável. As decisões do TJSC que exigiam má-fé ou limitavam o dobro a cobranças depois de 30/03/2021 seguem a regra anterior ou processos em que só a empresa recorreu."
   }
  },
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
-   "TJSC": {
-    "total": 7786,
+   "STJ": {
+    "total": 100,
     "placar": {
-     "negou": 2029,
-     "nao_identificado": 77,
-     "em_parte": 3703,
-     "outro": 1546,
-     "aceitou": 421,
-     "nao_conheceu": 10
+     "em_parte": 17,
+     "nao_conheceu": 28,
+     "aceitou": 6,
+     "negou": 47,
+     "outro": 2
     }
    },
-   "STJ": {
-    "total": 42,
+   "TJSC": {
+    "total": 20279,
     "placar": {
-     "negou": 19,
-     "em_parte": 11,
-     "nao_conheceu": 8,
-     "aceitou": 3,
-     "outro": 1
+     "em_parte": 9552,
+     "outro": 3765,
+     "negou": 5211,
+     "aceitou": 1405,
+     "nao_identificado": 243,
+     "nao_conheceu": 103
     }
    }
   },
   "internos": {
    "TJSC": {
-    "total": 598,
+    "total": 1552,
     "placar": {
-     "negou": 482,
-     "aceitou": 20,
-     "outro": 33,
-     "em_parte": 62,
-     "nao_conheceu": 1
+     "negou": 1176,
+     "aceitou": 91,
+     "em_parte": 174,
+     "outro": 87,
+     "nao_conheceu": 21,
+     "nao_identificado": 3
     }
    },
    "STJ": {
-    "total": 22,
+    "total": 93,
     "placar": {
-     "negou": 19,
-     "nao_conheceu": 1,
-     "em_parte": 1,
-     "aceitou": 1
+     "negou": 83,
+     "aceitou": 4,
+     "em_parte": 3,
+     "nao_conheceu": 3
     }
    }
   },
   "precedentes": {
    "Súmula 322": "vigente",
    "Tema 293": "com tese (2010-08-25)",
+   "Tema 622": "com tese (2015-11-25)",
    "Tema 929": "com tese (2026-09-15)",
    "Tema 954": "sem tese"
   }
