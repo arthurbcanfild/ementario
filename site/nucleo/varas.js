@@ -29,16 +29,17 @@ export function porcentos([todo, parte, nada]) { // o aceito (todo + parte) arre
   const n = todo + parte + nada; if (!n) return [0, 0, 0];
   const sim = Math.round((100 * (todo + parte)) / n), tudo = Math.min(sim, Math.round((100 * todo) / n)); return [tudo, sim - tudo, 100 - sim];
 }
-// Argumentos de um assunto. lista = [nome, 1 se é crime, [[nº da vara, aceito, em parte, negado], ...], o que diz (se houver)]
-// "Aceito" soma o que foi aceito por inteiro e em parte. O argumento aparecer na sentença não quer dizer que foi ele que decidiu.
-export function argumentos(lista, crime, ordem = "aceitos", varas = null) {
-  const soma = (vs) => [1, 2, 3].map((i) => vs.reduce((s, v) => s + v[i], 0));
-  const l = lista.filter((x) => !!x[1] === crime).map(([nome, , vs, diz = ""]) => {
-    const partes = soma(vs), n = partes[0] + partes[1] + partes[2], aqui = varas ? soma(vs.filter((v) => varas.has(v[0]))) : null;
-    return { nome, diz, n, partes, varas: vs.length, aceito: (partes[0] + partes[1]) / n, aqui, nAqui: aqui ? aqui[0] + aqui[1] + aqui[2] : 0 };
-  });
-  const por = { aceitos: (a, b) => b.aceito - a.aceito || b.n - a.n, negados: (a, b) => a.aceito - b.aceito || b.n - a.n, usados: (a, b) => b.n - a.n };
-  return l.sort(por[ordem] ?? por.usados);
+// Argumentos de um assunto, do mais citado para o menos. lista = [o que o juiz faz ("fala em ...") ou a lei, 1 se é crime, [[nº da vara, aceito, em parte, negado], ...], o que a lei diz (se houver)]. Com varas, conta só nelas
+export function argumentos(lista, crime, varas = null) {
+  return lista.filter((x) => !!x[1] === crime).map(([nome, , vs, diz = ""]) => {
+    const partes = [1, 2, 3].map((i) => vs.reduce((s, v) => s + (!varas || varas.has(v[0]) ? v[i] : 0), 0)), n = partes[0] + partes[1] + partes[2];
+    return { nome, diz, partes, n, aceito: n ? (partes[0] + partes[1]) / n : 0 };
+  }).filter((x) => x.n >= MINIMO).sort((a, b) => b.n - a.n);
+}
+// Os que mudam o resultado: a 5 pontos ou mais da média, e mais longe do que o acaso explicaria com essa quantidade de sentenças
+export function separar(itens, media) {
+  const longe = (x) => Math.abs(x.aceito - media) >= Math.max(0.05, 1.64 * Math.sqrt((media * (1 - media)) / x.n));
+  return { mais: itens.filter((x) => x.aceito > media && longe(x)).sort((a, b) => b.aceito - a.aceito || b.n - a.n), menos: itens.filter((x) => x.aceito < media && longe(x)).sort((a, b) => a.aceito - b.aceito || b.n - a.n), todos: itens };
 }
 
 // Nome do assunto como o tribunal registra, às vezes pela metade ("Leve (Criminal)"). Aqui vai o que falta para entender. Conferido nas próprias sentenças.

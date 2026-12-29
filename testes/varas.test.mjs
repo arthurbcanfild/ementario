@@ -1,5 +1,5 @@
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
-import { abrir, filtrar, resumo, agrupar, argumentos, porcentos, procurar, esclarecer, leiPorExtenso, assuntosCom, MINIMO } from "../site/nucleo/varas.js";
+import { abrir, filtrar, resumo, agrupar, argumentos, separar, porcentos, procurar, esclarecer, leiPorExtenso, assuntosCom, MINIMO } from "../site/nucleo/varas.js";
 const R = ["procedente", "procedente em parte", "improcedente", "condenou", "condenou em parte", "absolveu", "acordo"];
 const b = abrir({ resultados: R, assuntos: ["A", "B"], varas: [["1ª Vara", "Lages"], ["2ª Vara", "Lages"], ["Vara Estadual", ""]], conta: [[0, 0, 0, 0, 12], [0, 0, 0, 2, 4], [0, 0, 0, 6, 5], [0, 1, 1, 0, 30], [1, 0, 0, 2, 9], [2, 1, 0, 3, 20]] });
 test("cobrança e acordo não entram na proporção da vara", () => { const r = resumo(filtrar(b, { vara: 0 })); assert.deepEqual(r.civel, { n: 16, partes: [12, 0, 4] }); assert.equal(r.total, 51); assert.deepEqual(r.outras, [["cobrança", 30], ["acordo", 5]]); });
@@ -8,14 +8,24 @@ test("filtros por comarca, inclusive as varas do estado todo", () => { assert.eq
 test("as porcentagens somam 100", () => { for (const p of [[1, 1, 1], [2, 0, 1], [7, 11, 13]]) assert.equal(porcentos(p).reduce((a, c) => a + c), 100); assert.deepEqual(porcentos([0, 0, 0]), [0, 0, 0]);
   for (let t = 0; t < 12; t++) for (let q = 0; q < 12; q++) for (let n = 0; n < 12; n++) if (t + q + n) { const p = porcentos([t, q, n]), v = [t, q, n].map((x) => (100 * x) / (t + q + n)); assert.ok(p.every((x, i) => x >= 0 && Math.abs(x - v[i]) <= 1)); assert.equal(p[0] + p[1], Math.round(v[0] + v[1]), "a soma do aceito é a porcentagem das listas"); } });
 test("a página avisa os limites e não fala de juiz por juiz", () => { const s = fs.readFileSync("site/varas.js", "utf8"); assert.match(s, /por vara, não por juiz/); assert.match(s, /não prevê o seu caso/); });
-test("argumentos: ordem pelos mais aceitos e números da vara escolhida", () => {
-  const l = [["X", 0, [[0, 2, 2, 16], [1, 0, 0, 5]]], ["Y", 0, [[0, 9, 9, 2]]], ["Z", 1, [[0, 5, 5, 5]]]], a = argumentos(l, false, "aceitos", new Set([0]));
-  assert.deepEqual(a.map((x) => x.nome), ["Y", "X"]); assert.deepEqual(a[1].aqui, [2, 2, 16]); assert.equal(a[1].n, 25); assert.equal(argumentos(l, false, "negados")[0].nome, "X"); assert.equal(argumentos(l, true).length, 1);
+test("argumentos: contagem do estado e da vara escolhida, só com 10 sentenças ou mais", () => {
+  const l = [["X", 0, [[0, 2, 2, 16], [1, 0, 0, 5]]], ["Y", 0, [[1, 9, 9, 2]]], ["Z", 1, [[0, 5, 5, 5]]]];
+  assert.deepEqual(argumentos(l, false).map((x) => [x.nome, x.n]), [["X", 25], ["Y", 20]]); assert.deepEqual(argumentos(l, false, new Set([0])).map((x) => [x.nome, ...x.partes]), [["X", 2, 2, 16]]); assert.deepEqual(argumentos(l, false, new Set([1])).map((x) => x.nome), ["Y"], "5 sentenças é pouco"); assert.equal(argumentos(l, true).length, 1);
+});
+test("mais aceito e mais negado trazem só o que fica longe da média", () => {
+  const x = (nome, sim, n) => ({ nome, n, aceito: sim / n }), g = separar([x("sobe", 272, 313), x("igual", 210, 300), x("poucas", 13, 16), x("desce", 20, 80)], 0.68);
+  assert.deepEqual(g.mais.map((y) => y.nome), ["sobe"]); assert.deepEqual(g.menos.map((y) => y.nome), ["desce"]); assert.equal(g.todos.length, 4);
 });
 const { argumentos: lerArg, fundamentacao } = await import("../indexador/argumentos.mjs");
 test("lê o argumento na fundamentação, não no relatório, e deixa fora juros, custas e honorários", () => {
   const t = "A ré alegou culpa exclusiva do consumidor. É o relatório. Decido. Houve falha na prestação do serviço (art. 14 do CDC e Súmula 479 do STJ). Juros pelo art. 406 do Código Civil, Súmula 54 do STJ, custas pelo art. 85, § 2º, do CPC. Houve falha.";
-  assert.doesNotMatch(fundamentacao(t), /culpa exclusiva/); assert.deepEqual([...lerArg(t)].sort(), ["Art. 14 do CDC", "Falha na prestação do serviço", "Súmula 479 do STJ"]);
+  assert.doesNotMatch(fundamentacao(t), /culpa exclusiva/); assert.deepEqual([...lerArg(t)].sort(), ["Art. 14 do CDC", "fala em falha na prestação do serviço", "Súmula 479 do STJ"].sort());
+});
+test("cada argumento completa a frase 'Quando o juiz ...' e diz só o que o programa vê", async () => {
+  const { TESES } = await import("../indexador/argumentos.mjs"), le = (t) => [...lerArg(`É o relatório. Decido. ${t}`)]; for (const [n] of TESES) assert.match(n, /^(?:fala em|cita|discute|compara) /, n);
+  assert.deepEqual(le("A declaração goza de presunção relativa de veracidade."), []); assert.deepEqual(le("Encargos ilegais, à revelia da legislação consumerista."), []); assert.deepEqual(le("A ré não apresentou contestação. Decreto a sua revelia."), ["fala em réu que não se defendeu (revelia)"]);
+  assert.deepEqual(le("O réu não comprovou que já possuía relacionamento com o autor."), ["fala em falta de prova do réu"]); assert.deepEqual(le("A parte autora não comprovou a contratação."), ["fala em falta de prova de quem pediu"]); assert.deepEqual(le("A autora não comprovou a insuficiência de recursos."), []);
+  assert.deepEqual(le("juros moratórios e caracterização da mora em caso de inadimplemento contratual: as instituições financeiras"), []); assert.deepEqual(le("Não procede a exceção do contrato não cumprido."), ["fala em contrato que um dos lados não cumpriu"]);
 });
 test("consequência, artigo que só diz que é consumo e lei municipal não viram argumento; cada significado é curto", async () => {
   const t = "É o relatório. Decido. Arts. 2º e 3º do CDC. Precatório do art. 100, § 1º, da CF. Aplica-se o art. 42, parágrafo único, do CDC. Isento de custas (art. 129 da Lei 8.213/1991). Art. 15 da Lei Complementar 55.";
@@ -34,5 +44,5 @@ test("os três campos são de digitar, com nome e lista ligada a cada um", () =>
   const h = fs.readFileSync("site/varas.html", "utf8"); for (const n of ["Comarca", "Vara", "Assunto"]) { assert.match(h, new RegExp(`<label for="${n.toLowerCase()}">${n}</label>`)); assert.match(h, new RegExp(`id="${n.toLowerCase()}" type="text" role="combobox"[^>]*aria-controls="lista${n}"`)); assert.match(h, new RegExp(`id="lista${n}" role="listbox"`)); } assert.doesNotMatch(h, /<select/);
 });
 test("cada barra tem uma cor só, a porcentagem e a conta por escrito", () => {
-  const j = fs.readFileSync("site/varas.js", "utf8"); assert.match(j, /sim: "Pedido aceito", nao: "Pedido negado"/); assert.match(j, /Média deste assunto/); assert.doesNotMatch(j, /marca-estado|legenda-vara/);
+  const j = fs.readFileSync("site/varas.js", "utf8"); assert.match(j, /sim: "Pedido aceito", nao: "Pedido negado"/); assert.match(j, /Quando o juiz \$\{/); assert.match(j, /Ele pode ter concordado ou não com cada um/); assert.doesNotMatch(j, /Mais aceitos/); assert.doesNotMatch(j, /marca-estado|legenda-vara/);
 });
