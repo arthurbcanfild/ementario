@@ -19,13 +19,13 @@ test("mais aceito e mais negado trazem só o que fica longe da média", () => {
 const { argumentos: lerArg, fundamentacao } = await import("../indexador/argumentos.mjs");
 test("lê o argumento na fundamentação, não no relatório, e deixa fora juros, custas e honorários", () => {
   const t = "A ré alegou culpa exclusiva do consumidor. É o relatório. Decido. Houve falha na prestação do serviço (art. 14 do CDC e Súmula 479 do STJ). Juros pelo art. 406 do Código Civil, Súmula 54 do STJ, custas pelo art. 85, § 2º, do CPC. Houve falha.";
-  assert.doesNotMatch(fundamentacao(t), /culpa exclusiva/); assert.deepEqual([...lerArg(t)].sort(), ["Art. 14 do CDC", "fala em falha na prestação do serviço", "Súmula 479 do STJ"].sort());
+  assert.doesNotMatch(fundamentacao(t), /culpa exclusiva/); assert.deepEqual([...lerArg(t)].sort(), ["Art. 14 do CDC", "falha na prestação do serviço", "Súmula 479 do STJ"].sort());
 });
-test("cada argumento completa a frase 'Quando o juiz ...' e diz só o que o programa vê", async () => {
-  const { TESES } = await import("../indexador/argumentos.mjs"), le = (t) => [...lerArg(`É o relatório. Decido. ${t}`)]; for (const [n] of TESES) assert.match(n, /^(?:fala em|cita|discute|compara) /, n);
-  assert.deepEqual(le("A declaração goza de presunção relativa de veracidade."), []); assert.deepEqual(le("Encargos ilegais, à revelia da legislação consumerista."), []); assert.deepEqual(le("A ré não apresentou contestação. Decreto a sua revelia."), ["fala em réu que não se defendeu (revelia)"]);
-  assert.deepEqual(le("O réu não comprovou que já possuía relacionamento com o autor."), ["fala em falta de prova do réu"]); assert.deepEqual(le("A parte autora não comprovou a contratação."), ["fala em falta de prova de quem pediu"]); assert.deepEqual(le("A autora não comprovou a insuficiência de recursos."), []);
-  assert.deepEqual(le("juros moratórios e caracterização da mora em caso de inadimplemento contratual: as instituições financeiras"), []); assert.deepEqual(le("Não procede a exceção do contrato não cumprido."), ["fala em contrato que um dos lados não cumpriu"]);
+test("cada argumento completa 'Quando se discutiu ...' e não diz que o juiz concordou", async () => {
+  const { TESES } = await import("../indexador/argumentos.mjs"), le = (t) => [...lerArg(`É o relatório. Decido. ${t}`)]; for (const [n] of TESES) assert.doesNotMatch(n, /^(?:fala|discute|compara|aponta) |aceit|acolh/, n);
+  assert.deepEqual(le("A declaração goza de presunção relativa de veracidade."), []); assert.deepEqual(le("Encargos ilegais, à revelia da legislação consumerista."), []); assert.deepEqual(le("A ré não apresentou contestação. Decreto a sua revelia."), ["a falta de defesa do réu (revelia)"]);
+  assert.deepEqual(le("O réu não comprovou que já possuía relacionamento com o autor."), ["falta de prova do réu"]); assert.deepEqual(le("A parte autora não comprovou a contratação."), ["falta de prova de quem pediu"]); assert.deepEqual(le("A autora não comprovou a insuficiência de recursos."), []);
+  assert.deepEqual(le("juros moratórios e caracterização da mora em caso de inadimplemento contratual: as instituições financeiras"), []); assert.deepEqual(le("Não procede a exceção do contrato não cumprido."), ["o descumprimento do contrato por um dos lados"]);
 });
 test("consequência, artigo que só diz que é consumo e lei municipal não viram argumento; cada significado é curto", async () => {
   const t = "É o relatório. Decido. Arts. 2º e 3º do CDC. Precatório do art. 100, § 1º, da CF. Aplica-se o art. 42, parágrafo único, do CDC. Isento de custas (art. 129 da Lei 8.213/1991). Art. 15 da Lei Complementar 55.";
@@ -44,5 +44,5 @@ test("os três campos são de digitar, com nome e lista ligada a cada um", () =>
   const h = fs.readFileSync("site/varas.html", "utf8"); for (const n of ["Comarca", "Vara", "Assunto"]) { assert.match(h, new RegExp(`<label for="${n.toLowerCase()}">${n}</label>`)); assert.match(h, new RegExp(`id="${n.toLowerCase()}" type="text" role="combobox"[^>]*aria-controls="lista${n}"`)); assert.match(h, new RegExp(`id="lista${n}" role="listbox"`)); } assert.doesNotMatch(h, /<select/);
 });
 test("cada barra tem uma cor só, a porcentagem e a conta por escrito", () => {
-  const j = fs.readFileSync("site/varas.js", "utf8"); assert.match(j, /sim: "Pedido aceito", nao: "Pedido negado"/); assert.match(j, /Quando o juiz \$\{/); assert.match(j, /Ele pode ter concordado ou não com cada um/); assert.doesNotMatch(j, /Mais aceitos/); assert.doesNotMatch(j, /marca-estado|legenda-vara/);
+  const j = fs.readFileSync("site/varas.js", "utf8"); assert.match(j, /sim: "Pedido aceito", nao: "Pedido negado"/); assert.match(j, /Quando se discutiu \$\{/); assert.match(j, /não se o juiz concordou com o argumento/); assert.doesNotMatch(j, /Mais aceitos/); assert.doesNotMatch(j, /marca-estado|legenda-vara/);
 });
