@@ -41,6 +41,7 @@ Cada argumento:
 - `cite`: 2 ou 3 de `aceitou`, as que mais ajudam: ementa clara sobre o ponto, mais recentes, STJ e TJSC. **Leia a ementa inteira de cada uma antes de escolher.** Evite repetir a mesma em vários argumentos.
 - `trechos`: para cada UID de `cite`, a **cópia exata** da parte da ementa que decide o ponto (1 a 4 frases, até uns 700 caracteres). Corte no meio se marca com ` [...] `. Prefira a tese de julgamento ou o item numerado ao cabeçalho em maiúsculas. O site só usa o trecho se ele estiver, letra por letra, na ementa publicada.
 - `caso`: 1 ou 2 parágrafos que ligam a norma e os julgados aos fatos, com `{campos}`. O primeiro começa com "No caso concreto," (o site alterna a expressão entre os tópicos). O último fecha com a conclusão ("Logo, …", "Assim, …").
+- `preliminar`: `true` só na defesa, para falha do processo (citação, competência): o argumento sai em "Da preliminar", antes do mérito.
 - `rebate`: parágrafo que enfrenta a posição contrária ("Embora haja decisões que …, …"). Só quando houver uma diferença de verdade.
 - `contra`: aviso para a pessoa, fora da peça: o que derruba este argumento e como se preparar. Obrigatório se houver `recusou`.
 - `aceitou` e `recusou`: UIDs das decisões lidas **que decidiram este ponto**, a favor e contra **este argumento** (não o tema). É daí que sai "aceito em 12 de 15 decisões lidas". Conte todas as que tratam do ponto, inclusive as contrárias. Decisão que não chegou ao ponto (só tratou de prova, prazo ou recurso) fica fora. Na defesa, o que recusa o argumento do réu é o que aceita o do autor.

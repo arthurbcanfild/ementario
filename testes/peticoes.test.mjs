@@ -120,3 +120,10 @@ test("petições: a sigla do tribunal no nome do relator convocado sai em maiús
   const { citacao, referenciaAbnt, nomeRelator } = await import("../site/nucleo/citar.js"), d = { tribunal: "STJ", processo: "REsp 1.000.000", relator: "Fulano Fictício (Desembargador Convocado do Tjmg)", orgao: "Terceira Turma", julgado: "2025-01-02", ementa: "CIVIL.", link: "https://exemplo.invalid/" };
   assert.match(citacao(d), /Convocado do TJMG/); assert.match(referenciaAbnt(d, new Date(2026, 11, 29)), /Convocado do TJMG/); assert.equal(nomeRelator({}), ""); assert.equal(nomeRelator({ relator: "Maria Trfeldt" }), "Maria Trfeldt");
 });
+
+test("petições: na defesa, a preliminar vem antes do mérito e a numeração segue", () => {
+  const m = JSON.parse(fs.readFileSync("site/peticoes/despejo-e-aluguel.json", "utf8")), monta = (ids) => montarPeca({ modelo: m, lado: "reu", marcados: new Set(ids), op: { citacao: "trecho", juizo: "vara", empresa: {} }, hoje: new Date(2026, 11, 29) }).filter((b) => /^h[23]$/.test(b.tipo)).map((b) => b.pedacos.map((x) => x.t).join(""));
+  const t = monta(["valor", "citacao"]); assert.deepEqual(t.slice(1, 5), ["II. Da preliminar", "1. Da irregularidade da citação", "III. Do mérito", "2. Do excesso na cobrança"]); assert.ok(t.includes("IV. Dos pedidos"));
+  assert.deepEqual(monta(["citacao"]).slice(1), ["II. Da preliminar", "1. Da irregularidade da citação", "III. Dos pedidos"]); assert.equal(monta(["valor"])[1], "II. Do mérito");
+  for (const f of fs.readdirSync("site/peticoes")) { const x = JSON.parse(fs.readFileSync(`site/peticoes/${f}`, "utf8")); for (const a of x.autor?.argumentos ?? []) assert.ok(!a.preliminar, f); }
+});

@@ -109,9 +109,10 @@ export function montarPeca({ modelo, lado, valores = {}, marcados, citar = new M
   let n = 1; const transcritas = new Map(), citadas = new Map(), limpo = (x) => x.replace(/[{}]/g, "");
   add("h2", `${ROMANO[n++]}. ${autora ? "Dos fatos" : "Da síntese do pedido e dos fatos"}`);
   for (const x of L.fatos) if (vale(x, marcados)) add("p", textoDe(x));
-  const args = L.argumentos.filter((a) => marcados.has(a.id));
-  if (args.length) add("h2", `${ROMANO[n++]}. ${autora ? "Do direito" : "Do mérito"}`);
+  const marcou = L.argumentos.filter((a) => marcados.has(a.id)), previas = marcou.filter((a) => a.preliminar), args = [...previas, ...marcou.filter((a) => !a.preliminar)]; // na defesa, a falha do processo vem antes do mérito
   args.forEach((a, i) => {
+    if (previas.length && i === 0) add("h2", `${ROMANO[n++]}. ${previas.length > 1 ? "Das preliminares" : "Da preliminar"}`);
+    if (i === previas.length) add("h2", `${ROMANO[n++]}. ${autora ? "Do direito" : "Do mérito"}`);
     add("h3", `${i + 1}. ${a.topico}`, { arg: a.id });
     for (const t of a.texto) add("p", t);
     for (const k of a.transcreva ?? []) if (fontes[k]) add("cita", `“${fontes[k].texto.replace(/^["“]|["”]$/g, "")}” (${fontes[k].nome})`);
