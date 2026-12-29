@@ -1,5 +1,5 @@
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
-import { abrir, filtrar, resumo, agrupar, argumentos, porcentos, procurar, esclarecer, assuntosCom, MINIMO } from "../site/nucleo/varas.js";
+import { abrir, filtrar, resumo, agrupar, argumentos, porcentos, procurar, esclarecer, assuntosCom, fraseDoTema, temasDoAssunto, MINIMO } from "../site/nucleo/varas.js";
 const R = ["procedente", "procedente em parte", "improcedente", "condenou", "condenou em parte", "absolveu", "acordo"];
 const b = abrir({ resultados: R, assuntos: ["A", "B"], varas: [["1ª Vara", "Lages"], ["2ª Vara", "Lages"], ["Vara Estadual", ""]], conta: [[0, 0, 0, 0, 12], [0, 0, 0, 2, 4], [0, 0, 0, 6, 5], [0, 1, 1, 0, 30], [1, 0, 0, 2, 9], [2, 1, 0, 3, 20]] });
 test("cobrança e acordo não entram na proporção da vara", () => { const r = resumo(filtrar(b, { vara: 0 })); assert.deepEqual(r.civel, { n: 16, partes: [12, 0, 4] }); assert.equal(r.total, 51); assert.deepEqual(r.outras, [["cobrança", 30], ["acordo", 5]]); });
@@ -50,4 +50,20 @@ test("os dados publicados têm só número, assunto, data e resultado, e as cont
   const d = JSON.parse(fs.readFileSync("site/varas/indice.json", "utf8")), a = JSON.parse(fs.readFileSync("site/varas/argumentos.json", "utf8")); let total = 0;
   for (let v = 0; v < d.varas.length; v++) for (const l of JSON.parse(fs.readFileSync(`site/varas/${v}.json`, "utf8"))) { total++; if (l.length !== 5 || !/^\d+$/.test(l[0]) || !d.assuntos[l[1]] || !/^\d{4}-\d\d-\d\d$/.test(l[3]) || !d.resultados[l[4]] || l[3] < d.de || l[3] > d.ate) assert.fail(`linha estranha na vara ${v}`); }
   assert.equal(total, d.conta.reduce((s, l) => s + l[4], 0)); assert.deepEqual(a.nomes, ARGUMENTOS.map((x) => [x.nome, x.lado])); assert.ok(a.conta.every((l) => l.length === 5 && l.every(Number.isInteger) && a.nomes[l[0]] && d.assuntos[l[1]] && d.varas[l[2]]));
+});
+const { montar, ligar: ligarTemas, ASSUNTO_DO_TEMA } = await import("../indexador/temas-varas.mjs");
+test("temas e varas: o arquivo publicado é o que as contas dão, e cada tema leva a um assunto que existe", () => {
+  const d = JSON.parse(fs.readFileSync("site/varas/temas.json", "utf8")); assert.deepEqual(d, montar(), "rode node indexador/temas-varas.mjs"); assert.ok(Object.keys(d.temas).length > 50);
+  for (const x of Object.values(d.temas)) assert.ok(x.n >= MINIMO && x.sim <= x.n);
+  assert.throws(() => ligarTemas({ de: "", ate: "", resultados: R, assuntos: [], varas: [], conta: [] }, []), /tema não existe/); assert.ok(!("golpe-e-fraude-bancaria" in ASSUNTO_DO_TEMA), "o TJSC não tem assunto próprio para golpe: não se liga a outro parecido");
+});
+test("o cartão do tema diz o período e a conta, avisa quando são poucas e quando o assunto é mais amplo", () => {
+  const d = { de: "2026-11-24", ate: "2026-12-28" }, f = (x) => fraseDoTema(d, x);
+  assert.equal(f({ n: 325, sim: 225 }), "De 24/11 a 28/12/2026, quem entrou com a ação ganhou em 69% das 325 sentenças que julgaram o caso, no todo ou em parte. Escolha a comarca e a vara.");
+  assert.match(f({ n: 35, sim: 23 }), /ganhou em 23 das 35 sentenças que julgaram o caso, no todo ou em parte\. São poucas: use como exemplo\./); assert.match(f({ n: 14, sim: 14 }), /ganhou nas 14 sentenças/); assert.doesNotMatch(f({ n: 35, sim: 23 }), /%/);
+  assert.match(f({ n: 271, sim: 239, crime: true, nota: "todos os casos de tráfico" }), /o juiz condenou em 88% das 271 sentenças que julgaram o caso, no todo ou em parte\. A conta junta todos os casos de tráfico\./); assert.match(fraseDoTema({ de: "2026-11-24", ate: "2027-01-30" }, { n: 50, sim: 25 }), /^De 24\/11\/2026 a 30\/01\/2027,/);
+});
+test("a página das varas aponta de volta para os temas do assunto", () => {
+  const d = { temas: { a: { titulo: "A", assunto: "Seguro" }, b: { titulo: "B", assunto: "Seguro" }, c: { titulo: "C", assunto: "Cheque" } } };
+  assert.deepEqual(temasDoAssunto(d, "Seguro"), [{ slug: "a", titulo: "A" }, { slug: "b", titulo: "B" }]); assert.deepEqual(temasDoAssunto(null, "Seguro"), []);
 });

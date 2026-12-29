@@ -1,5 +1,5 @@
 // Como decide cada vara: contagem das sentenças de primeiro grau do TJSC. O site só baixa os números; os links vêm quando a pessoa abre a lista.
-import { abrir, filtrar, resumo, agrupar, argumentos, porcentos, procurar, assuntosCom, CIVEL, CRIME, MINIMO } from "./nucleo/varas.js";
+import { abrir, filtrar, resumo, agrupar, argumentos, porcentos, procurar, assuntosCom, temasDoAssunto, CIVEL, CRIME, MINIMO } from "./nucleo/varas.js";
 import { esc, dataBr, num } from "./formatar.js";
 import { campoDeEscolha } from "./escolher.js";
 import "./guardados.js";
@@ -16,7 +16,7 @@ const LADOS = {
 const OUTRAS = { "cobrança": "Cobrança de sentença ou de dívida", acordo: "Acordo", "extinto sem julgar": "Encerrado sem julgar o pedido", "prescrição ou decadência": "Prazo perdido (prescrição ou decadência)", "execução encerrada": "Dívida paga ou cobrança encerrada", "punibilidade extinta": "Punição extinta", pronunciou: "Mandou a júri", civel: "Julgadas em processos que não são de crime", crime: "Julgadas em processos de crime", "queixa ou denúncia rejeitada": "Queixa ou denúncia rejeitada", arquivado: "Arquivado", "homologação": "Homologação", "não identificado": "O programa não soube ler" };
 const POUCAS_LINHAS = 8;
 const e = { comarca: null, vara: null, assunto: null }; // o que está escolhido; comarca "" = varas do estado todo
-let base, campos, guia = "varas", abertas = new Set(), lista = { filtro: "", ate: 10 }, vez = 0;
+let base, temas, campos, guia = "varas", abertas = new Set(), lista = { filtro: "", ate: 10 }, vez = 0;
 
 const sentencas = (n) => `${num(n)} ${n === 1 ? "sentença" : "sentenças"}`;
 const nomeComarca = (c) => c || ESTADO_NOME;
@@ -72,6 +72,11 @@ function quadroOutras(r) {
 }
 
 /* ---------- a página */
+// O que os tribunais decidem sobre o mesmo assunto, quando há um tema pronto
+function ligacaoTemas() {
+  const l = e.assunto == null ? [] : temasDoAssunto(temas, base.assuntos[e.assunto]); if (!l.length) return "";
+  return `<div class="dos-temas"><p>O que os tribunais decidem sobre isso:</p><ul>${l.map((x) => `<li><a href="tema-${x.slug}.html">${esc(x.titulo)}</a></li>`).join("")}</ul></div>`;
+}
 let linhas, r, lados;
 function refazer() {
   linhas = filtrar(base, e); r = resumo(linhas); lados = (r.crime.n > r.civel.n ? ["crime", "civel"] : ["civel", "crime"]).filter((l) => r[l].n);
@@ -81,7 +86,7 @@ function refazer() {
   if (e.comarca != null) p.set("comarca", e.comarca || ESTADO); if (v) p.set("vara", v.nome); if (e.assunto != null) p.set("assunto", base.assuntos[e.assunto]); history.replaceState(null, "", p.size ? `?${p}` : location.pathname);
   $("resultado").innerHTML = `<header class="de-quem"><h2>${esc(titulo)}</h2><p>${v?.comarca ? `${esc(v.comarca)}. ` : ""}${e.assunto == null ? "Todos os assuntos" : esc(base.assuntos[e.assunto])}. ${sentencas(r.total)}, de ${dataBr(base.de)} a ${dataBr(base.ate)}.</p></header>
     ${lados.length ? lados.map((l) => quadro(l, r, e.comarca != null)).join("") : `<p>${r.total ? "Em nenhuma delas o juiz decidiu o pedido." : `Não há sentença deste assunto ${onde()} nesse período.`}</p>${!r.total && e.assunto != null ? '<p class="saidas"><button class="botao" type="button" id="semAssunto">Ver todos os assuntos</button><button class="botao" type="button" id="semLugar">Ver o estado todo</button></p>' : ""}`}
-    ${r.total ? '<div class="guias" role="tablist" aria-label="Ver por"></div><div id="painel" role="tabpanel" tabindex="-1"></div>' : ""}${quadroOutras(r)}
+    ${ligacaoTemas()}${r.total ? '<div class="guias" role="tablist" aria-label="Ver por"></div><div id="painel" role="tabpanel" tabindex="-1"></div>' : ""}${quadroOutras(r)}
     <details class="ajuste sem-impressao"><summary>O que estes números dizem, e o que não dizem</summary><ul class="simples"><li>O TJSC publica as sentenças de primeiro grau desde 24/11/2026 e vai incluir as antigas aos poucos. Processos em segredo não aparecem, e por isso quase não há família.</li><li>A conta é por vara, não por juiz. Ela mostra o que já foi decidido e não prevê o seu caso: cada processo tem as suas provas.</li><li>“Pedido aceito” quer dizer que quem entrou com a ação ganhou, no todo ou em parte. O pedido feito pelo réu na mesma ação não entra.</li><li>Um programa leu o resultado no final de cada sentença e pode errar. O assunto é o que o próprio tribunal registrou.</li><li>Nos argumentos, um programa procura a frase em que o juiz concorda ou não com cada um. Numa amostra de 286 frases conferidas, acertou cerca de 97%. O juiz nem sempre escreve por que afastou um argumento, então a porcentagem pode parecer maior do que é. Ser acolhido não garante o resultado: o juiz pode concordar com um argumento e negar o pedido por outro motivo.</li><li>Com menos de ${MINIMO} sentenças julgadas, a proporção não aparece.</li></ul></details>`;
   $("lido").textContent = `${titulo}: ${sentencas(r.total)}. ${lados.filter((l) => r[l].n >= MINIMO).map((l) => leitura(l, r[l].partes)).join(". ")}`;
   if (r.total) abrirGuia();
@@ -149,7 +154,8 @@ function mudou() { abertas = new Set(); lista = { filtro: "", ate: 10 }; refazer
 $("conta").addEventListener("submit", (ev) => ev.preventDefault());
 campos = Object.fromEntries(["Comarca", "Vara", "Assunto"].map((n) => { const k = n.toLowerCase(); return [k, campoDeEscolha($(`campo${n}`), { opcoes: (t) => (base ? OPCOES[k](t) : { grupos: [], recado: "Carregando…" }), aoEscolher: (x) => escolher(k, x) })]; }));
 try {
-  const x = await fetch(`${pasta}indice.json`); if (!x.ok) throw new Error(x.status); base = abrir(await x.json());
+  const [x, t] = await Promise.all([fetch(`${pasta}indice.json`), fetch(`${pasta}temas.json`).then((y) => (y.ok ? y.json() : null)).catch(() => null)]); temas = t; // sem os temas, a página segue sem o atalho
+  if (!x.ok) throw new Error(x.status); base = abrir(await x.json());
   const p = new URLSearchParams(location.search), c = p.get("comarca"), a = base.assuntos.indexOf(p.get("assunto"));
   if (c === ESTADO) e.comarca = ""; else if (c && base.varas.some((v) => v.comarca === c)) e.comarca = c;
   e.vara = base.varas.find((v) => v.nome === p.get("vara") && v.comarca === e.comarca)?.id ?? null; if (a >= 0) e.assunto = a;

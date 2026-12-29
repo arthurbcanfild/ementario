@@ -35,6 +35,15 @@ export function argumentos(d, b, { comarca = null, vara = null, assunto = null }
   return [...soma].filter(([, x]) => x.n >= minimo && (comarca != null || vara != null || x.varas.size > 2)).map(([id, x]) => ({ id, nome: d.nomes[id][0], lado: d.nomes[id][1], sim: x.sim, n: x.n, pct: Math.round((100 * x.sim) / x.n) })).sort((x, y) => y.sim / y.n - x.sim / x.n || y.n - x.n); // no estado, texto repetido de uma vara só não vira linha
 }
 
+// O que o cartão da página do tema diz. x = uma linha de varas/temas.json; d = o arquivo todo, que tem o período. Com poucas sentenças, a conta vai sem porcentagem.
+export const POUCAS = 40;
+export function fraseDoTema(d, x) {
+  const dia = (s) => s.split("-").reverse().join("/"), de = d.de.slice(0, 4) === d.ate.slice(0, 4) ? dia(d.de).slice(0, 5) : dia(d.de), poucas = x.n < POUCAS;
+  const quanto = poucas ? (x.sim === x.n ? `nas ${x.n}` : `em ${x.sim} das ${x.n}`) : `em ${Math.round((100 * x.sim) / x.n)}% das ${x.n.toLocaleString("pt-BR")}`;
+  return `De ${de} a ${dia(d.ate)}, ${x.crime ? "o juiz condenou" : "quem entrou com a ação ganhou"} ${quanto} sentenças que julgaram o caso, no todo ou em parte.${x.nota ? ` A conta junta ${x.nota}.` : ""}${poucas ? " São poucas: use como exemplo." : ""} Escolha a comarca e a vara.`;
+}
+export const temasDoAssunto = (d, assunto) => Object.entries(d?.temas ?? {}).filter(([, x]) => x.assunto === assunto).map(([slug, x]) => ({ slug, titulo: x.titulo }));
+
 // Nome do assunto como o tribunal registra, às vezes pela metade ("Leve (Criminal)"). Aqui vai o que falta para entender. Conferido nas próprias sentenças.
 const ESCLARECE = [[/^(Leve|Grave) \(Criminal\)$/, "Lesão corporal"], [/^(Oncológico|Padronizado|Não padronizado|Registrado na ANVISA)$/, "Medicamento"], [/^(Cirurgia|Urgência)$/, "Saúde"], [/^Urbano \(art\. 60\)$/, "Auxílio-doença"],
   [/^Comissão$/, "Corretagem"], [/^(Licenças|Pagamento em Pecúnia)$/, "Servidor público, licença-prêmio"], [/^Classificação e\/ou Preterição$/, "Concurso público"], [/^Destruição ou Degradação$/, "Dano ambiental"], [/^Imissão$/, "Imissão na posse"]];
