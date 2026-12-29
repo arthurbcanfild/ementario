@@ -33,5 +33,25 @@
   ],
   "favor": [],
   "contra": []
+ },
+ "retrato": {
+  "ate": "2026-08-03",
+  "tribunais": {
+   "STF": {
+    "total": 2,
+    "placar": {
+     "aceitou": 1,
+     "em_parte": 1
+    }
+   },
+   "TJSC": {
+    "total": 1,
+    "placar": {
+     "negou": 1
+    }
+   }
+  },
+  "internos": {},
+  "precedentes": {}
  }
 }

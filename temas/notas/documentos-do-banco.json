@@ -1,0 +1,360 @@
+{
+ "feito": "2026-12-29",
+ "notas": {
+  "STJ-000827850": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O STJ reconheceu que a cliente podia processar o banco para ver os documentos, já negados na via administrativa. Mas tirou a ordem de busca e apreensão: o banco entregou parte dos papéis, e ela não dizia qual documento faltava.",
+   "trecho": "Agravo interno a que se dá parcial provimento, para afastar a aplicação da medida de busca e apreensão."
+  },
+  "TJSC-321752148712353771388219235246": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recorreu da ordem de mostrar documentos numa ação de revisão de contrato e perdeu. O TJSC disse que, nesse tipo de ação, não é preciso provar pedido anterior ao banco. Se ele não entregar, o que a cliente alegou pode ser presumido verdadeiro.",
+   "trecho": "É LEGÍTIMA A DETERMINAÇÃO JUDICIAL DE EXIBIÇÃO DE DOCUMENTOS EM AÇÃO REVISIONAL DE CONTRATO BANCÁRIO"
+  },
+  "STJ-1465686": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente só indicou números de protocolo, sem mostrar o que pediu nem a recusa do banco. O processo foi extinto por falta de pedido prévio válido, e o STJ não conheceu do recurso, porque mudar isso exigiria reexaminar provas.",
+   "trecho": "não era possível identificar o conteúdo das solicitações nem comprovar a recusa da instituição financeira em prazo razoável"
+  },
+  "TJSC-321776943422671244509458777286": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco entregou contratos diferentes dos pedidos e recorreu. O TJSC manteve a ordem de entrega: a relação com o cliente era certa e o banco tem o dever de guardar o registro das operações.",
+   "trecho": "DEVER DA INSTITUIÇÃO FINANCEIRA DE MANTER REGISTRO DAS OPERAÇÕES REALIZADAS"
+  },
+  "STJ-1469369": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O pedido ao banco foi assinado por advogado sem procuração com poderes específicos. O TJSC considerou o pedido inválido e extinguiu a ação. O STJ não conheceu do recurso, sem reexaminar as provas.",
+   "trecho": "reconheceu a ausência de interesse de agir por invalidade do requerimento administrativo subscrito por advogado sem procuração com poderes específicos"
+  },
+  "TJSC-321780098647837264766875046262": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O banco já tinha entregado as cédulas rurais e os extratos em formato digital, e o TJSC considerou isso suficiente. Manteve, porém, as despesas do processo com o banco, que resistiu sem motivo a entregar antes da ação.",
+   "trecho": "SUFICIÊNCIA DOS DOCUMENTOS DIGITAIS, OS QUAIS ATENDEM À FINALIDADE DA PRODUÇÃO ANTECIPADA DE PROVAS"
+  },
+  "STJ-1478121": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco foi obrigado a mostrar contratos e extratos desde 2013, em 30 dias, sob pena de busca e apreensão, e recorreu. O STJ manteve: o custo do serviço só pode ser cobrado se houver previsão no contrato e autorização em norma.",
+   "trecho": "o pagamento do custo do serviço é exigível apenas quando houver previsão contratual e autorização normativa da autoridade monetária"
+  },
+  "TJSC-321781869696591874973656658066": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco não respondeu ao pedido por mais de 30 dias. O TJSC manteve a ordem de entregar os contratos e a condenação nos honorários do advogado do cliente. Juntar os papéis só no recurso foi tarde demais.",
+   "trecho": "O não atendimento do pedido administrativo por prazo superior a 30 dias configura resistência à pretensão e justifica o ajuizamento da demanda."
+  },
+  "STJ-000871720": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O STJ manteve a derrota de quem pediu os documentos. Disse que é preciso provar a relação com o banco e o pedido prévio não atendido, e que a falta de defesa do banco não faz tudo virar verdade. Não reexaminou as provas.",
+   "trecho": "A caraterização da revelia não induz a uma presunção absoluta de veracidade dos fatos narrados pelo autor"
+  },
+  "TJSC-321792156278449573711211668257": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma entidade de previdência queria os extratos da conta de uma beneficiária falecida. O TJSC manteve a extinção: o pedido deve ser dirigido ao espólio ou aos herdeiros, e não só ao banco. Apenas reduziu os honorários para R$ 1.500,00.",
+   "trecho": "deve ser dirigida ao espólio ou aos sucessores da beneficiária"
+  },
+  "STJ-952167": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O STJ manteve a ordem de mostrar os extratos das contas usadas na administração de um condomínio, com os dados de outros condomínios escondidos. Demonstrativo contábil não substitui extrato bancário.",
+   "trecho": "ao determinar a exibição de documentos comuns, com preservação do sigilo de terceiros"
+  },
+  "TJSC-321779997783003290946318394727": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco recusou os documentos antes da ação e perdeu. O TJSC manteve a condenação do banco nas despesas do processo e só mudou a forma de calcular os honorários do advogado.",
+   "trecho": "RECUSA DE APRESENTAÇÃO DOS DOCUMENTOS NA VIA ADMINISTRATIVA. RESISTÊNCIA DA CASA BANCÁRIA."
+  },
+  "STJ-1477405": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O banco havia sido punido por não mostrar contratos: o tribunal presumiu verdadeiro o que o cliente alegou. O STJ afastou a punição, porque os documentos não foram especificados nem houve intimação própria, com prazo.",
+   "trecho": "exige-se a individualização mínima dos documentos (art. 397 do CPC) e a prévia intimação específica com concessão de prazo"
+  },
+  "TJSC-321782851292010427865532125730": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O banco entregou os documentos na primeira manifestação no processo. Por isso, o TJSC livrou-o de pagar os honorários do advogado do cliente.",
+   "trecho": "AUSÊNCIA DE RESISTÊNCIA EM JUÍZO. PEDIDO DE EXIBIÇÃO ATENDIDO. DOCUMENTOS APRESENTADOS NA PRIMEIRA MANIFESTAÇÃO PROCESSUAL (CONTESTAÇÃO)."
+  },
+  "STJ-953754": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A discussão era sobre multa ao banco que não entregou os extratos. O STJ manteve a decisão que negou as multas: não se provou dolo ou culpa grave, e antes da multa diária é preciso tentar busca e apreensão ou outra medida.",
+   "trecho": "não foi demonstrada a adoção de prévia tentativa de busca e apreensão ou de outra medida coercitiva alternativa"
+  },
+  "TJSC-321788523956897400050348842821": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O banco entregou os contratos, e o cliente queria também os extratos analíticos da operação. O TJSC negou: o próprio cliente pode consultá-los. Também negou honorários, porque o pedido ao banco não detalhava bem os documentos.",
+   "trecho": "Não cabe compelir a instituição financeira à exibição de extratos analíticos quando tais informações podem ser obtidas pelo próprio consumidor."
+  },
+  "STJ-1470494": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O contrato foi entregue na defesa do banco, e o cliente queria receber honorários. O STJ não conheceu do recurso por falha na forma de recorrer, e ficou valendo a decisão que negou os honorários.",
+   "trecho": "reconhecendo a apresentação do documento na contestação, a inexistência de pretensão resistida e a ausência de litigiosidade, afastando honorários"
+  },
+  "TJSC-321797368970900809458045018717": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O cliente dizia ter ido à agência, mas sem protocolo, e o aviso de recebimento era de outra empresa. O TJSC extinguiu a ação por falta de pedido prévio comprovado. A entrega dos papéis durante o processo não corrigiu a falha.",
+   "trecho": "ALEGAÇÃO DE COMPARECIMENTO À AGÊNCIA DESACOMPANHADA DE PROTOCOLO OU OUTRO ELEMENTO COMPROBATÓRIO"
+  },
+  "STJ-000841386": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco descumpria desde 2003 a ordem de mostrar documentos. O STJ decidiu que o cálculo feito pelos clientes deve ser presumido correto. Se achar que há excesso, é o banco que precisa provar.",
+   "trecho": "se o devedor não fornece os documentos necessários para a confecção dos cálculos executivos, serão presumidos como corretos os cálculos apresentados pelo credor"
+  },
+  "TJSC-321686943830553283908908512163": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O TJSC negou o pedido para que o banco mostrasse extratos de contas de outras pessoas e manteve o banco fora do processo.",
+   "trecho": "PRETENSÃO QUE A CASA BANCÁRIA EXIBISSE EXTRATOS BANCÁRIOS DE CONTAS PERTENCENTES A TERCEIROS. IMPOSSIBILIDADE."
+  },
+  "STJ-1447613": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Um órgão público queria os extratos de pensionistas falecidos para descobrir quem sacou o dinheiro. O STJ dispensou o pedido prévio ao banco: como há sigilo de outras pessoas, só um juiz pode liberar.",
+   "trecho": "a obtenção de documentos bancários de terceiros protegidos por sigilo (LC n. 105/2001) demanda ordem judicial"
+  },
+  "TJSC-321719957001052228260706550568": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco negou os documentos fora da Justiça e, no processo, entregou só parte. O TJSC manteve a ordem, os honorários e a regra de que, se o banco não cumprir, o que o cliente alega pode ser presumido verdadeiro.",
+   "trecho": "PRETENSÃO RESISTIDA EM JUÍZO, ANTE A APRESENTAÇÃO APENAS PARCIAL DOS DOCUMENTOS SOLICITADOS"
+  },
+  "TJSC-321771934393231887512284870204": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco não respondeu à notificação do cliente e só mostrou os contratos na Justiça. O TJSC fixou honorários para o advogado do cliente e disse que a falta de pedido prévio não pode extinguir a ação sem dar chance de corrigir a petição.",
+   "trecho": "A exigência de comprovação de prévio requerimento administrativo não constitui condição da ação"
+  },
+  "TJSC-321774546463222845855844205905": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O TJSC manteve a condenação do banco nos honorários, porque ele só mostrou os contratos após intimação. Mas dispensou os extratos analíticos: os contratos já traziam valores, parcelas e encargos.",
+   "trecho": "apenas os apresentou após intimação judicial, atraindo a aplicação do princípio da causalidade"
+  },
+  "TJSC-321781651027303029619696842242": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O TJSC afastou, por ora, a multa diária contra o banco. A multa só cabe depois de tentar busca e apreensão ou medida parecida. O juiz também terá de analisar a alegação de que o contrato era com outra empresa.",
+   "trecho": "ASTREINTES QUE NÃO SÃO VEDADAS EM ABSTRATO, MAS POSSUEM CARÁTER SUBSIDIÁRIO E EXCEPCIONAL"
+  },
+  "TJSC-321790622120777526100375053003": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O banco ignorou o pedido do cliente e só entregou os contratos na defesa. O TJSC manteve as despesas do processo com o banco, mas retirou os honorários, porque não houve resistência na Justiça.",
+   "trecho": "os honorários advocatícios somente são devidos quando, além da recusa administrativa, houver resistência à pretensão em juízo"
+  },
+  "TJSC-321714161364651605602858760300": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco entregou só parte dos contratos, embora o cliente tivesse indicado quais queria. O TJSC mandou entregar todos, inteiros, sob pena de busca e apreensão, e fixou honorários.",
+   "trecho": "DETERMINADA A EXIBIÇÃO DOS CONTRATOS DE FORMA INTEGRAL, SOB PENA DE BUSCA E APREENSÃO"
+  },
+  "TJSC-321743790222476245159662561789": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A ação tinha sido extinta. O TJSC anulou a sentença: a cliente provou a relação com o banco, indicou o contrato e fez pedido com procuração específica e aviso de recebimento. Não era preciso reconhecer firma.",
+   "trecho": "PEDIDO ADMINISTRATIVO ACOMPANHADO DE PROCURAÇÃO COM PODERES ESPECÍFICOS COM O AVISO DE RECEBIMENTO"
+  },
+  "TJSC-321771965254442822964045561107": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O TJSC afirmou que mostrar documentos comuns ao cliente é dever do banco. Como ele ignorou o pedido anterior, paga as custas. Mas não paga honorários, porque entregou os papéis com a defesa.",
+   "trecho": "A exibição de documentos comuns às partes constitui dever decorrente das normas processuais e do dever de informação nas relações de consumo."
+  },
+  "TJSC-321779364766011281183274401285": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco recebeu a notificação e não entregou o contrato. O TJSC fixou honorários contra o banco, mesmo com a entrega feita depois, na Justiça. O pedido genérico de outros contratos não foi aceito.",
+   "trecho": "A juntada do contrato somente após a instauração do processo não elide a pretensão resistida que deu causa à demanda"
+  },
+  "TJSC-321797544439029631872027235207": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco disse que não achou um contrato de 2016, mas a ação era de 2024 e o prazo de dez anos de guarda não tinha passado. O TJSC manteve o dever de entregar e retirou a multa diária, porque antes é preciso tentar outra medida.",
+   "trecho": "LAPSO DECENAL DE GUARDA DOCUMENTAL NÃO IMPLEMENTADO"
+  },
+  "TJSC-321797629401173649051950862449": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Outro assunto. Um credor queria investigar os bens da outra parte por ofício a uma instituição financeira. O TJSC disse que isso não cabe nesse tipo de ação.",
+   "trecho": "NÍTIDA PRETENSÃO DO AUTOR DE PROMOVER INVESTIGAÇÕES SOBRE A SITUAÇÃO PATRIMONIAL DA RÉ"
+  },
+  "TJSC-321797611979333978976115822200": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Outro assunto. Trata dos documentos que uma empresa devedora deve mostrar para o juiz decidir se penhora parte do faturamento.",
+   "trecho": "A exibição de documentos destinados à avaliação da capacidade econômico-financeira da executada possui natureza instrutória"
+  },
+  "TJSC-321797630584369760182465015120": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco não entregou os contratos e quis se livrar da multa de R$ 100,00 por dia, com teto de R$ 10.000,00. O TJSC manteve a cobrança: a multa já era definitiva, e telas e registros internos não substituem o contrato.",
+   "trecho": "consistentes em trilhas de auditoria e espelhos de contrato, não suprem a exibição dos instrumentos contratuais"
+  },
+  "STJ-938611": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O tribunal de origem achou insuficiente a notificação enviada por e-mail ao banco. O STJ manteve a decisão, sem reexaminar as provas, e lembrou os requisitos: relação com o banco, pedido prévio não atendido e pagamento do custo.",
+   "trecho": "considerando insuficiente a mera notificação extrajudicial enviada por correio eletrônico ao banco"
+  },
+  "STJ-1474952": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A gestora de um plano de benefícios queria ver as análises internas de crédito do banco. O STJ manteve a recusa: são registros internos e sigilosos, que não fazem parte do título de crédito transferido.",
+   "trecho": "registros internos, subjetivos e sigilosos de concessão de crédito"
+  },
+  "STJ-1382428": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal de origem só havia mandado mostrar os contratos. O STJ foi além e mandou apresentar também as planilhas de evolução da dívida e os custos de captação, por serem de interesse comum das partes.",
+   "trecho": "impondo-se a apresentação de planilhas de evolução do saldo devedor e de custos de captação relacionadas à relação contratual"
+  },
+  "STJ-1480733": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Uma cliente com medida protetiva avisou o banco do risco na conta conjunta, e depois houve uma transferência alta. O STJ manteve a ordem de mostrar relatórios internos e a gravação da ligação, que só o banco possui.",
+   "trecho": "Há interesse de agir na tutela cautelar antecedente voltada à preservação de provas voláteis que se encontram sob custódia exclusiva do fornecedor"
+  },
+  "STJ-1476847": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A ação pedia os documentos de abertura de contas que teriam sido usadas num golpe e havia sido extinta. O STJ aceitou o pedido: só o banco tem os dados, e o acesso limitado ao cadastro, com controle do juiz, não viola o sigilo.",
+   "trecho": "O acesso a tais informações, quando limitado a dados cadastrais e submetido ao controle jurisdicional, não caracteriza quebra indevida de sigilo bancário."
+  },
+  "STJ-942648": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O banco já havia sido condenado a mostrar o contrato, e a discussão era sobre os honorários. O STJ não os aumentou e disse que eles só são devidos quando o banco resiste ao pedido.",
+   "trecho": "só são cabíveis honorários sucumbenciais nas ações de exibição de documentos quando há pretensão resistida da instituição financeira"
+  },
+  "STJ-1469663": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Havia sinais de ações em massa abusivas, e o juiz exigiu procuração específica com firma reconhecida. Como a exigência não foi cumprida, a ação foi extinta. O STJ manteve a decisão.",
+   "trecho": "reconhecendo indícios de litigância predatória"
+  },
+  "STJ-924212": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A discussão era só sobre honorários. O STJ não conheceu do recurso: eles só cabem quando o banco resiste, o que o tribunal de origem não viu no caso.",
+   "trecho": "Somente são cabíveis honorários advocatícios nas ações de exibição de documentos quando houver resistência da instituição financeira"
+  }
+ },
+ "resumo": {
+  "frase": "Sim. O cliente tem direito a cópia dos contratos e extratos da relação que teve com o banco. Na ação feita só para obter os papéis, porém, os tribunais costumam exigir prova de que ele pediu antes e não foi atendido em prazo razoável.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "O dever de entregar",
+    "texto": "O TJSC afirma que mostrar documentos comuns às partes é um dever do banco e faz parte do direito do consumidor à informação [TJSC-321771965254442822964045561107]. O STJ mandou entregar até planilhas de evolução da dívida e custos de captação, por serem de interesse comum [STJ-1382428]. Análises internas de crédito, sigilosas, ficaram de fora num pedido feito por quem recebeu o título de crédito [STJ-1474952]."
+   },
+   {
+    "titulo": "Peça antes e guarde a prova",
+    "texto": "Ações foram extintas quando havia só números de protocolo, sem mostrar o que foi pedido [STJ-1465686], ou a palavra do cliente de que foi à agência [TJSC-321797368970900809458045018717]. Num caso, o e-mail ao banco foi considerado insuficiente, e o STJ não reexaminou essa prova [STJ-938611]. Já o pedido com procuração específica, indicação do contrato e aviso de recebimento foi aceito pelo TJSC [TJSC-321743790222476245159662561789]. Em outro caso, o tribunal disse que, sem essa prova, o juiz deve dar chance de corrigir a petição antes de extinguir a ação [TJSC-321771934393231887512284870204]."
+   },
+   {
+    "titulo": "Quando o pedido prévio foi dispensado",
+    "texto": "O TJSC dispensou a prova do pedido quando os documentos foram exigidos dentro de uma ação de revisão do contrato [TJSC-321752148712353771388219235246]. O STJ dispensou quando os dados eram de outras pessoas, protegidos por sigilo, porque aí só o juiz pode liberar [STJ-1447613]. Também aceitou a ação de uma cliente com medida protetiva que já havia avisado o banco do risco [STJ-1480733]. E, no Tema 411, disse que o juiz pode mandar o banco mostrar extratos sem recusa anterior nem pagamento, se o cliente der indícios da conta e indicar os períodos."
+   },
+   {
+    "titulo": "Custo da cópia e prazo de guarda",
+    "texto": "O STJ diz que o banco só pode exigir o pagamento do custo se isso estiver no contrato e for autorizado por norma [STJ-1478121]. O TJSC não aceitou a desculpa de que o contrato não foi encontrado, porque os dez anos de guarda ainda não tinham passado [TJSC-321797544439029631872027235207]. Telas e registros internos também não substituem o contrato [TJSC-321797630584369760182465015120]."
+   },
+   {
+    "titulo": "Se o banco não entrega",
+    "texto": "O juiz pode mandar buscar e apreender os papéis [TJSC-321714161364651605602858760300] ou presumir verdadeiro o que o cliente alegou [TJSC-321752148712353771388219235246]. Para essa punição, o STJ exige que os documentos sejam especificados e que o banco seja intimado com prazo [STJ-1477405]. A Súmula 372 do STJ diz que não cabe multa, mas o Tema 1000, de 2021, passou a aceitar a multa depois de tentar busca e apreensão ou outra medida [STJ-953754]. Na produção antecipada de provas, câmaras do TJSC divergem: há quem exija essa tentativa [TJSC-321781651027303029619696842242] [TJSC-321797544439029631872027235207] e quem cite decisão do STJ que a dispensa [TJSC-321797630584369760182465015120]."
+   },
+   {
+    "titulo": "Quem paga o advogado",
+    "texto": "O STJ diz que o banco só paga honorários quando resiste ao pedido [STJ-942648]. No TJSC há decisões nos dois sentidos quando o banco ignora o pedido do cliente, mas entrega os papéis depois de processado: a 1ª Câmara de Direito Comercial mandou pagar [TJSC-321779364766011281183274401285], e a 6ª Câmara de Direito Comercial cobrou do banco só as custas [TJSC-321790622120777526100375053003]."
+   }
+  ],
+  "favor": [
+   "STJ-1478121",
+   "STJ-1382428",
+   "STJ-1476847",
+   "TJSC-321771965254442822964045561107",
+   "TJSC-321776943422671244509458777286",
+   "TJSC-321714161364651605602858760300"
+  ],
+  "contra": [
+   "STJ-1465686",
+   "STJ-938611",
+   "STJ-1469369",
+   "TJSC-321797368970900809458045018717",
+   "TJSC-321788523956897400050348842821",
+   "TJSC-321686943830553283908908512163"
+  ],
+  "tribunais": {
+   "STJ": "Manda entregar quando há relação com o banco e pedido prévio não atendido em prazo razoável [STJ-1478121]. Quando o tribunal de origem não viu prova válida desse pedido, o STJ deixou valer a derrota do cliente, sem reexaminar as provas [STJ-1465686] [STJ-938611]. Dispensa o pedido quando os dados são de terceiros e dependem de ordem do juiz [STJ-1447613].",
+   "TJSC": "Segue a mesma regra: manda o banco entregar os contratos pedidos [TJSC-321776943422671244509458777286] e extingue a ação sem prova do pedido prévio [TJSC-321797368970900809458045018717]. Dentro de uma ação de revisão do contrato, dispensou essa prova [TJSC-321752148712353771388219235246]. Negou extratos que o próprio cliente podia consultar [TJSC-321788523956897400050348842821].",
+   "relacao": "igual",
+   "comparacao": "Os dois reconhecem o direito aos documentos e, na ação feita só para obtê-los, pedem prova de que o banco foi procurado antes. As exceções lidas são de casos diferentes e não mostram desacordo entre eles."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "STJ": {
+    "total": 26,
+    "placar": {
+     "nao_conheceu": 7,
+     "negou": 12,
+     "aceitou": 4,
+     "em_parte": 3
+    }
+   },
+   "TJSC": {
+    "total": 5637,
+    "placar": {
+     "negou": 2669,
+     "aceitou": 1235,
+     "em_parte": 1038,
+     "outro": 321,
+     "nao_conheceu": 240,
+     "nao_identificado": 134
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 12,
+    "placar": {
+     "em_parte": 1,
+     "negou": 11
+    }
+   },
+   "TJSC": {
+    "total": 128,
+    "placar": {
+     "negou": 112,
+     "em_parte": 6,
+     "aceitou": 3,
+     "nao_conheceu": 7
+    }
+   }
+  },
+  "precedentes": {
+   "Súmula 372": "vigente",
+   "Tema 411": "com tese (2011-12-14)",
+   "Tema 648": "com tese (2014-12-10)",
+   "Tema 705": "com tese (2014-04-09)",
+   "Tema 1000": "com tese (2021-05-26)",
+   "Tema 1198": "com tese (2025-03-13)"
+  }
+ }
+}

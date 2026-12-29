@@ -1,0 +1,427 @@
+{
+ "feito": "2026-12-29",
+ "notas": {
+  "STJ-1472010": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O produtor queria alongar a dívida cobrada em execução. O tribunal de origem entendeu que ele não preencheu os requisitos. O STJ não conheceu do recurso: havia falhas na argumentação e mudar a conclusão exigiria reexaminar as provas.",
+   "trecho": "não há como modificar o entendimento firmado pela Corte local quanto ao não preenchimento dos requisitos para o alongamento da dívida"
+  },
+  "TJSC-321738859187655653903769917018": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A seguradora recorreu e ganhou. O agricultor perdeu o milho por causa da seca, mas tinha plantado em área diferente da informada na contratação do seguro. A recusa de pagar foi considerada válida.",
+   "trecho": "PLANTAÇÃO REALIZADA EM ÁREA DIVERSA DA INFORMADA PELO SEGURADO NA CONTRATAÇÃO DO SEGURO"
+  },
+  "STJ-1520785": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco prorrogou o vencimento por conta própria, só com carimbos, sem pedido nem assinatura dos devedores. A prorrogação não valeu. Contado o prazo do vencimento original, a cobrança estava prescrita (5 anos). A regra vale para os dois lados: alongar depende de pedido formal do produtor.",
+   "trecho": "os carimbos de prorrogação foram apostos unilateralmente pela instituição financeira, sem a assinatura dos mutuários"
+  },
+  "TJSC-321782408533899135280540376594": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco avisou tarde que o pequeno produtor estava fora do Proagro e errou nos laudos depois da perda da safra. A dívida foi declarada inexistente. O banco devolve em dobro o que cobrou e paga dano moral.",
+   "trecho": "ao notificar tardiamente a desclassificação do seguro, impossibilitando a contratação de proteção alternativa"
+  },
+  "STJ-930933": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discutiu só quem responde ao processo sobre alongamento (securitização) de dívida rural. O STJ tirou a União da ação e mandou o caso para a Justiça estadual: quem responde é o banco que emprestou.",
+   "trecho": "o responsável pelo alongamento das dívidas originárias de crédito rural é o agente financeiro contratante"
+  },
+  "TJSC-321784238627947063650992179708": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Os dois lados recorreram e a ordem de prorrogar a dívida foi mantida. Ficaram provados os eventos climáticos e a dificuldade de pagar, e o banco só fez críticas genéricas. As condições técnicas do novo prazo ficam com o banco.",
+   "trecho": "constitui direito subjetivo do devedor, não se tratando de mera liberalidade da instituição financeira"
+  },
+  "STJ-930788": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O recurso não foi conhecido, porque exigia reexaminar provas e contrato. O STJ lembrou que, na cédula rural, os juros podem subir no atraso, mas só até 12% ao ano.",
+   "trecho": "é possível a elevação dos juros incidentes na fase de inadimplência, respeitado o limite de 12% (doze por cento) ao ano"
+  },
+  "TJSC-321784741317804705903702870479": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor de uma cédula de produto rural financeira pediu o alongamento na defesa contra a execução. Perdeu: faltou pedido válido ao banco antes do vencimento, e o laudo feito só por ele não bastou para provar a quebra de safra.",
+   "trecho": "A mera alegação de quebra de safra, ainda que acompanhada de laudo unilateral, não basta para afastar a exigibilidade da obrigação nem a mora."
+  },
+  "STJ-1505308": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco defendia juros livres na cédula rural. Perdeu: se o Conselho Monetário Nacional não fixa um teto, vale o limite de 12% ao ano, mesmo com dinheiro de origem livre. A autorização genérica do Manual de Crédito Rural não afasta o limite.",
+   "trecho": "não havendo atuação do referido órgão, adota-se a limitação de 12% ao ano prevista no Decreto nº 22.626/1933"
+  },
+  "TJSC-321794521510308162259229363826": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor recorreu e perdeu. O contrato tinha outro nome (cédula de crédito bancário), mas o dinheiro foi para custeio rural. Com pedido feito antes ao banco e prova técnica da dificuldade temporária, o alongamento foi mantido.",
+   "trecho": "COMPROVADOS OS REQUISITOS LEGAIS E REGULAMENTARES, O ALONGAMENTO DA DÍVIDA RURAL CONSTITUI DIREITO DO DEVEDOR."
+  },
+  "STJ-953604": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco queria juros de antes da formalização do alongamento feito pela Lei 9.138/1995 (securitização). Perdeu: os juros de 3% ao ano só correm depois de apurado o saldo e formalizada a operação.",
+   "trecho": "Os juros remuneratórios de 3% ao ano, com capitalização anual, devem incidir apenas após a apuração do saldo devedor"
+  },
+  "TJSC-321795793249193967686024463922": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Cédula de crédito bancário usada para comprar bens da atividade rural, com recursos não controlados. O TJSC não aplicou o limite de 12% ao ano da cédula rural. Só tirou excessos do atraso: juros de mora capitalizados e multa calculada sobre eles.",
+   "trecho": "A destinação rural do financiamento não transforma, por si só, cédula de crédito bancário em cédula rural"
+  },
+  "STJ-1433827": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Mesmo caso do recurso em que o banco pedia juros de antes do alongamento. O STJ rejeitou os novos embargos e repetiu: os juros só correm depois de definido o débito e formalizada a operação.",
+   "trecho": "tais encargos somente incidem após a definição do débito a ser securitizado e a formalização da operação"
+  },
+  "TJSC-321684444769489330036842825341": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O contrato de crédito rural previa cobertura do Proagro contra mau tempo. A chuva em excesso destruiu o trigo e a parte ré não trouxe prova em contrário. A indenização foi mantida.",
+   "trecho": "SAFRA DE TRIGO. PERDA DECORRENTE DE CHUVA EXCESSIVA. FATO INCONTESTE. SEGURO DEVIDO."
+  },
+  "STJ-000823408": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O devedor de cédulas rurais conseguiu baixar a multa por atraso de 10% para 2%, porque os contratos são posteriores à lei de 1996. O STJ reafirmou o limite de juros de 12% ao ano quando o Conselho Monetário Nacional não fixa a taxa.",
+   "trecho": "é possível a redução da multa moratória de 10% para 2%, com fundamento na Lei nº 9.298/1996"
+  },
+  "TJSC-321717436040733932776241377524": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor pediu alongamento na defesa contra a execução, mas não provou ter feito o pedido ao banco nem os requisitos do Manual de Crédito Rural. Os juros capitalizados todo mês foram mantidos porque estavam escritos no contrato.",
+   "trecho": "AUSÊNCIA DE COMPROVAÇÃO DO REQUERIMENTO ADMINISTRATIVO JUNTO À INSTITUIÇÃO FINANCEIRA. PROVA IMPRESCINDÍVEL."
+  },
+  "STJ-938232": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O banco ganhou em parte. Na cédula rural, não pode cobrar comissão de permanência, mas pode cobrar no atraso juros de até 12% ao ano, mais 1% ao ano de mora, multa de 10% e correção monetária.",
+   "trecho": "a comissão de permanência é inexigível, mas a instituição financeira está autorizada a cobrar juros remuneratórios limitados a 12% ao ano"
+  },
+  "TJSC-321755208621987207576979869570": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os devedores queriam parar a execução. A carta enviada ao banco não falava da cédula que estava sendo cobrada, então não valeu como pedido de prorrogação. A execução continuou.",
+   "trecho": "NÃO FAZ REFERÊNCIA À CÉDULA RURAL PIGNORATÍCIA OBJETO DA AÇÃO DE EXECUÇÃO"
+  },
+  "STJ-940777": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O recurso foi aceito em parte para limitar os juros de mora da cédula rural a 1% ao ano. Usar o crédito rural para pagar dívida antiga não tira o valor do título.",
+   "trecho": "para limitar os juros de mora à taxa de 1% ao ano"
+  },
+  "TJSC-321761859165495848584337488889": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Resultado dividido. Os juros de 14,15% ao ano caíram para 12%, a capitalização diária sem taxa clara foi anulada e a mora, afastada. Mas o alongamento foi negado: o pedido só verbal ao banco não ficou provado.",
+   "trecho": "A alegação de pedido verbal, não corroborada por prova documental ou testemunhal, é insuficiente para afastar a exigibilidade do título."
+  },
+  "STJ-958986": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O produtor não provou que pediu a renegociação ao banco até 29 de dezembro de 2017, prazo da regra que invocava. O STJ não conheceu do recurso e disse que o alongamento é direito do devedor, mas não é automático.",
+   "trecho": "a ausência de comprovação de pedido administrativo formalizado até 29 de dezembro de 2017"
+  },
+  "TJSC-321772138971729273152257363081": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O pedido devia ser feito até 15 dias antes do vencimento. O produtor mandou e-mail no último dia, depois do horário comercial, e não provou as tentativas informais. A cobrança não foi suspensa nesta fase inicial.",
+   "trecho": "E-MAIL ENVIADO NA DATA LIMITE E APÓS O HORÁRIO COMERCIAL. TENTATIVAS INFORMAIS NÃO COMPROVADAS."
+  },
+  "TJSC-321782661398400955125600887356": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Outro assunto: assinatura falsa em cédula de produto rural e nome negativado. A dívida continuou inexistente e só o valor do dano moral foi reduzido. Não tratou de alongamento.",
+   "trecho": "A falsidade das assinaturas dos autores no título de crédito, comprovada por perícia grafotécnica"
+  },
+  "TJSC-321795189804945099333077310109": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O credor derrubou a liminar que suspendia a dívida. Para a 5ª Câmara Comercial, a cédula de produto rural financeira segue o combinado entre as partes, e não as regras de alongamento. Além disso, o pedido foi feito depois do vencimento.",
+   "trecho": "as Cédulas de Produto Rural não se submetem ao dirigismo contratual que marca a Cédula de Crédito Rural"
+  },
+  "TJSC-321729101498528146639444471530": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Venda de soja por cédula de produto rural. O produtor alegou falta de chuva, mas não provou, e a cobrança pela soja não entregue foi mantida. A multa do contrato, porém, caiu para 2% com base no Código de Defesa do Consumidor.",
+   "trecho": "EMBARGANTE QUE SUSTENTA A IMPOSSIBILIDADE DA ENTREGA DOS GRÃOS DE SOJA EM VIRTUDE DA AUSÊNCIA DE CHUVAS DURANTE A SAFRA DE 2020/2021. INACOLHIMENTO."
+  },
+  "TJSC-321778614311177448951267627556": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A execução foi suspensa até terminar a ação em que o produtor pede o alongamento. Pesaram o laudo técnico da perda da safra e o pedido feito antes de a dívida ficar em atraso. A garantia já dada no contrato bastou.",
+   "trecho": "FRUSTRAÇÃO DE SAFRA COMPROVADA POR LAUDO TÉCNICO. FATORES CLIMÁTICOS E BIOLÓGICOS ALHEIOS À VONTADE DO DEVEDOR."
+  },
+  "TJSC-321789074013280117868023011046": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Decisão provisória da 3ª Câmara Comercial. O piscicultor perdeu em média 58,5% da produção e só pediu a prorrogação depois do vencimento. O pedido tardio foi aceito porque o prejuízo só pôde ser medido após a venda. Cobrança e leilão ficaram suspensos.",
+   "trecho": "a peculiaridade do caso autoriza a flexibilização do requisito temporal"
+  },
+  "TJSC-321773776912747258904113796191": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Resultado dividido. A cédula de produto rural com liquidação financeira não segue o regime do crédito rural, então não vale o limite de 12% ao ano. Mas a capitalização diária sem taxa informada foi retirada, e a mora, afastada.",
+   "trecho": "A Cédula de Produto Rural com liquidação financeira não se submete ao regime jurídico do crédito rural"
+  },
+  "TJSC-321773778145156333734130007907": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A 4ª Câmara Comercial cassou a liminar do produtor. O pedido ao banco veio depois do vencimento, o laudo era só dele e os contratos passavam do limite de valor da Lei 9.138/1995.",
+   "trecho": "Os contratos discutidos possuem valores superiores ao limite previsto no art. 5º da Lei n. 9.138/1995"
+  },
+  "TJSC-321781201085846094284267568454": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A liminar que limpava o nome das devedoras foi revogada. Não havia prova de pedido de prorrogação feito ao banco antes do vencimento, e isso bastou, sem discutir o clima nem os laudos.",
+   "trecho": "evidenciando-se, em análise sumária, que a solicitação ocorreu posteriormente ao inadimplemento"
+  },
+  "TJSC-321797549065245429357530981024": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco demorava a responder ao pedido de alongamento e a entregar os contratos. Foi mantida a ordem para analisar o pedido e fornecer os documentos em 10 dias, sob multa. A decisão não garantiu o alongamento em si.",
+   "trecho": "ao direito da parte agravada de obter resposta conclusiva ao requerimento administrativo"
+  },
+  "TJSC-321797541630673598349148792237": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A suspensão provisória da dívida rural foi estendida aos avalistas e fiadores, e os registros de crédito devem mostrar que a cobrança está suspensa. Isso não livra os garantidores da dívida.",
+   "trecho": "A providência não exonera os garantidores, apenas preserva a utilidade da medida deferida em favor do agravante."
+  },
+  "TJSC-321797549065245429357535067445": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O pedido formal ao banco só foi feito depois do atraso e da execução, e não havia prova do pedido verbal anterior. A execução e os registros de inadimplência continuaram nesta fase.",
+   "trecho": "inexistindo elementos suficientes à comprovação da alegada solicitação verbal anterior"
+  },
+  "TJSC-321797551013183858718924943606": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "As renegociações juntavam dívidas rurais e pessoais. Por isso, o TJSC não aplicou as regras do crédito rural ao conjunto. O recurso só mudou o índice de comparação dos juros de um dos contratos.",
+   "trecho": "NÃO HÁ FUNDAMENTO PARA ATRIBUIR NATUREZA RURAL INTEGRAL ÀS OPERAÇÕES RENEGOCIADAS"
+  },
+  "STJ-1468541": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal de origem negou o alongamento porque o contrato era posterior a 1995. A Quarta Turma do STJ afastou esse motivo: a data, sozinha, não impede. O caso voltou para verificar se os requisitos estão presentes.",
+   "trecho": "o alongamento da dívida rural é direito do devedor e não pode ser afastado por óbice exclusivamente temporal"
+  },
+  "STJ-938786": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O pedido foi feito mais de um ano depois do vencimento e era o terceiro, com os dois acordos anteriores descumpridos. A Quarta Turma negou o alongamento e disse que a lei de 2021 não vale para pedido feito antes dela.",
+   "trecho": "exigindo o Manual de Crédito Rural que o requerimento seja feito até a data do vencimento da obrigação"
+  },
+  "STJ-1483005": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O banco emitiu uma cédula de crédito bancário só para refinanciar dívida rural (Pronamp). Para a Terceira Turma do STJ, isso não muda a natureza rural da dívida, e os juros de mora ficam limitados a 1% ao ano.",
+   "trecho": "não desnatura a causa da obrigação, impondo a preservação do regime jurídico próprio do crédito rural"
+  },
+  "STJ-1476544": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Busca e apreensão com discussão sobre alongamento. O STJ não reexaminou as provas nem a decisão provisória. Lembrou que o direito depende de prova concreta da natureza rural da dívida e dos requisitos do Manual de Crédito Rural.",
+   "trecho": "desde que comprovados, de forma concreta, a natureza rural da operação, as hipóteses do MCR e o cumprimento dos requisitos legais e regulamentares"
+  },
+  "STJ-958832": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O produtor pedia uma decisão urgente para prorrogar a dívida e limpar o nome. O pedido foi negado na origem por falta de prova da perda da safra. O STJ não reexaminou as provas e manteve a negativa.",
+   "trecho": "ausência de probabilidade do direito para alongamento da dívida rural"
+  },
+  "STJ-951240": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor pediu alongamento na defesa contra a execução, sem provar que tinha pedido antes ao banco e recebido negativa. O STJ disse que isso é exigido e não reexaminou as provas.",
+   "trecho": "depende do preenchimento de requisitos normativos, inclusive requerimento administrativo prévio e sua negativa"
+  },
+  "STJ-1478026": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O limite de 1% ao ano para os juros de mora vale para a cédula de crédito rural, mas não para a cédula de produto rural (CPR), que segue o combinado. Foi mantida a taxa de 1% ao mês.",
+   "trecho": "é específica das cédulas de crédito rural, não se aplicando às cédulas de produto rural"
+  },
+  "STJ-930028": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O agricultor cobrava o seguro pela safra perdida na seca. A Terceira Turma aplicou o Código de Defesa do Consumidor ao seguro agrícola e passou para a seguradora a tarefa de provar (inversão do ônus da prova).",
+   "trecho": "O Código de Defesa do Consumidor é aplicável aos contratos de seguro agrícola"
+  },
+  "STJ-810184": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A seguradora tentou não pagar a perda das lavouras de arroz e soja pelo mau tempo. O STJ manteve a indenização: a falta de aviso formal não justifica a recusa quando a perda é notória ou a própria seguradora fez vistoria.",
+   "trecho": "não autoriza a seguradora a recusar o pagamento da indenização pelo simples fato de o segurado não ter comunicado o sinistro"
+  },
+  "STJ-1475194": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor sustentava que o alongamento não dependia de pedido ao banco. O STJ manteve a negativa: é preciso ter feito o pedido antes e recebido uma recusa, além de cumprir os outros requisitos.",
+   "trecho": "o alongamento da dívida de crédito rural pressupõe preenchimento dos requisitos normativos, inclusive requerimento administrativo prévio e sua negativa"
+  },
+  "STJ-955367": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Havia decreto municipal de emergência por causa da estiagem, mas o produtor não provou que a lavoura dele ficava na área atingida. O alongamento foi negado e o STJ não reexaminou as provas.",
+   "trecho": "não demonstrou documentalmente que a lavoura se localizava em área efetivamente atingida pela estiagem"
+  },
+  "TJSC-321776377542182351176715279446": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A 5ª Câmara Comercial reformou a sentença e concedeu o alongamento. O limite de valor da Lei 9.138/1995 só vale para operações até junho de 1995. O produtor provou queda de preços, morte de animais, perda de 50% do milho e o pedido ao banco.",
+   "trecho": "DISPOSITIVO RESTRITO A OPERAÇÕES REALIZADAS ATÉ JUNHO DE 1995."
+  },
+  "TJSC-321794347290098078371008452371": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A 4ª Câmara Comercial negou o alongamento porque a soma das operações do produtor passava de R$ 200.000,00, limite que conta por pessoa e não por contrato. Mas reconheceu que o imóvel rural da família não pode ser penhorado.",
+   "trecho": "LIMITAÇÃO ESTABELECIDA POR EMITENTE, E NÃO POR INSTRUMENTO CONTRATUAL."
+  },
+  "TJSC-321787940133674993649278224902": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O produtor de gado não provou a ligação entre os prejuízos, aquela operação e a dificuldade de pagar. A 5ª Câmara Comercial esclareceu que o limite de R$ 200.000,00 da Lei 9.138/1995 não foi o motivo da negativa.",
+   "trecho": "NÃO CONSTITUI FUNDAMENTO DETERMINANTE DA IMPROCEDÊNCIA"
+  },
+  "TJSC-321786128954590885589261244080": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O produtor pediu o alongamento antes do vencimento e o banco, em vez de responder, entrou com a execução. O silêncio valeu como recusa. Com laudo da dificuldade temporária e da capacidade futura de pagar, o direito foi mantido.",
+   "trecho": "AUSÊNCIA DE RESPOSTA SEGUIDA DO AJUIZAMENTO DA EXECUÇÃO. RECUSA INEQUÍVOCA CARACTERIZADA."
+  },
+  "TJSC-321780334043192079361582127837": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O financiamento de tratores foi tratado como crédito rural, apesar do nome bancário do contrato. A prorrogação com dois anos de carência foi mantida. O produtor queria 20 ou 10 anos, mas não pode escolher o prazo sozinho.",
+   "trecho": "PRORROGAÇÃO COM CARÊNCIA DE DOIS ANOS CORRETAMENTE DEFERIDA"
+  },
+  "TJSC-321781262163790093068907452940": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor perdeu. A cédula era bancária, mas o dinheiro foi para a atividade rural. Com pedido ao banco, laudos e extratos, o alongamento foi reconhecido e a execução, extinta. A dívida continua, só muda a forma de cobrar.",
+   "trecho": "EXTINÇÃO QUE NÃO IMPORTA REMISSÃO DA DÍVIDA, MAS APENAS READEQUAÇÃO DA FORMA DE COBRANÇA."
+  },
+  "TJSC-321776444555909256863920772535": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O produtor queria a renegociação especial da Resolução 5.123/2024 do Conselho Monetário Nacional. Perdeu, porque ela exige pagamentos em dia até 30-12-2023 e ele tinha confessado parcelas em atraso.",
+   "trecho": "condiciona o alongamento compulsório da dívida rural à comprovação de adimplência até 30-12-2023"
+  }
+ },
+ "resumo": {
+  "frase": "Sim. Alongar a dívida de crédito rural é direito do produtor, e não favor do banco, mas não é automático. Nos casos lidos, pesou ter feito o pedido formal ao banco antes do vencimento e provar a perda e a dificuldade de pagar.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "É direito, mas depende de prova",
+    "texto": "O STJ diz que o alongamento é direito do devedor, desde que cumpridas as regras do Manual de Crédito Rural [STJ-958986]. O contrato ser posterior a 1995 não impede, por si só [STJ-1468541]. No TJSC, ajudaram laudos, extratos e prova de queda de preços ou de seca [TJSC-321781262163790093068907452940] [TJSC-321776377542182351176715279446]. Decreto de emergência sem prova de que a lavoura foi atingida não bastou, em caso em que o STJ não reexaminou as provas [STJ-955367]. No TJSC, também não bastou laudo feito só pelo devedor [TJSC-321784741317804705903702870479]."
+   },
+   {
+    "titulo": "O pedido ao banco vem antes do vencimento",
+    "texto": "O STJ exige pedido prévio ao banco e a recusa dele [STJ-951240] [STJ-1475194]. Pedido feito mais de um ano depois do vencimento foi negado [STJ-938786]. No TJSC, não valeram o e-mail enviado no último dia, fora do horário comercial [TJSC-321772138971729273152257363081], nem o pedido só verbal, sem prova [TJSC-321761859165495848584337488889]. Se o banco não responde e parte para a execução, o silêncio vale como recusa [TJSC-321786128954590885589261244080]. Uma decisão provisória aceitou pedido posterior, porque a perda só pôde ser medida depois da venda da produção [TJSC-321789074013280117868023011046]."
+   },
+   {
+    "titulo": "O tipo de contrato faz diferença",
+    "texto": "Cédula de crédito bancário feita só para refinanciar dívida rural continua com as regras do crédito rural, segundo o STJ [STJ-1483005]. O TJSC também olhou o destino do dinheiro, e não o nome do contrato [TJSC-321780334043192079361582127837]. Mas negou as regras rurais em renegociação que juntava dívidas pessoais [TJSC-321797551013183858718924943606] e em financiamento com recursos não controlados [TJSC-321795793249193967686024463922]. A cédula de produto rural (CPR) ficou de fora do alongamento em decisão provisória do TJSC [TJSC-321795189804945099333077310109]."
+   },
+   {
+    "titulo": "O limite de R$ 200 mil divide o TJSC",
+    "texto": "A Lei 9.138/1995 traz um limite de R$ 200.000,00. A 4ª Câmara de Direito Comercial negou o alongamento porque a soma dos contratos do produtor passava disso [TJSC-321794347290098078371008452371]. A 5ª Câmara decidiu o contrário em outro caso: o limite só vale para operações feitas até junho de 1995 [TJSC-321776377542182351176715279446]. Os acórdãos do STJ lidos não trataram desse limite."
+   },
+   {
+    "titulo": "Juros e multa da cédula rural",
+    "texto": "Se o Conselho Monetário Nacional não fixa a taxa, os juros da cédula rural ficam limitados a 12% ao ano [STJ-1505308]. No atraso, o banco pode somar 1% ao ano de mora [STJ-940777], mas não comissão de permanência, que é outro encargo do atraso [STJ-938232]. O limite da mora não vale para a CPR, em que foi mantido 1% ao mês [STJ-1478026]. A multa caiu para 2% em contratos posteriores à lei de 1996 [STJ-000823408], embora outro acórdão tenha falado em 10% [STJ-938232]."
+   },
+   {
+    "titulo": "Seguro agrícola e Proagro",
+    "texto": "O STJ aplica o Código de Defesa do Consumidor ao seguro agrícola e admite passar à seguradora a tarefa de provar [STJ-930028]. O TJSC mandou pagar a perda do trigo por chuva em excesso [TJSC-321684444769489330036842825341] e condenou o banco que avisou tarde que o produtor estava fora do Proagro [TJSC-321782408533899135280540376594]. Por outro lado, aceitou a recusa quando o plantio foi feito em área diferente da informada [TJSC-321738859187655653903769917018]."
+   }
+  ],
+  "favor": [
+   "STJ-1468541",
+   "STJ-1483005",
+   "TJSC-321776377542182351176715279446",
+   "TJSC-321786128954590885589261244080",
+   "TJSC-321784238627947063650992179708",
+   "TJSC-321794521510308162259229363826"
+  ],
+  "contra": [
+   "STJ-938786",
+   "STJ-958986",
+   "STJ-1475194",
+   "TJSC-321794347290098078371008452371",
+   "TJSC-321784741317804705903702870479",
+   "TJSC-321776444555909256863920772535"
+  ],
+  "tribunais": {
+   "STJ": "Diz que alongar a dívida rural é direito do devedor, mas exige pedido prévio ao banco e prova dos requisitos do Manual de Crédito Rural [STJ-1475194] [STJ-938786]. O contrato ser posterior a 1995 não impede, sozinho, o alongamento [STJ-1468541]. Quando a discussão é sobre provas, não reexamina o que o tribunal de origem concluiu [STJ-955367].",
+   "TJSC": "Também trata o alongamento como direito, se houver pedido ao banco antes do vencimento e prova da dificuldade temporária [TJSC-321794521510308162259229363826] [TJSC-321786128954590885589261244080]. Sem prova de pedido a tempo, já derrubou decisão provisória favorável ao produtor [TJSC-321781201085846094284267568454]. As câmaras divergem sobre o limite de R$ 200.000,00 [TJSC-321794347290098078371008452371] [TJSC-321776377542182351176715279446].",
+   "relacao": "igual",
+   "comparacao": "Os dois tratam o alongamento como direito condicionado: é preciso pedir antes ao banco e provar a dificuldade. A discussão sobre o limite de R$ 200.000,00 apareceu só entre câmaras do TJSC, que também tem uma decisão provisória aceitando pedido feito depois do vencimento em caso excepcional."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "STJ": {
+    "total": 50,
+    "placar": {
+     "nao_conheceu": 10,
+     "em_parte": 4,
+     "negou": 31,
+     "aceitou": 5
+    }
+   },
+   "TJSC": {
+    "total": 563,
+    "placar": {
+     "aceitou": 82,
+     "negou": 314,
+     "outro": 46,
+     "em_parte": 112,
+     "nao_conheceu": 7,
+     "nao_identificado": 2
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 29,
+    "placar": {
+     "negou": 26,
+     "em_parte": 1,
+     "outro": 1,
+     "aceitou": 1
+    }
+   },
+   "TJSC": {
+    "total": 96,
+    "placar": {
+     "negou": 71,
+     "aceitou": 5,
+     "outro": 12,
+     "em_parte": 4,
+     "nao_conheceu": 4
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 1290 do STF (repercussão geral)": "sem tese",
+   "Súmula 16": "vigente",
+   "Súmula 93": "vigente",
+   "Súmula 298": "vigente",
+   "Tema 255": "com tese (2009-12-09)",
+   "Tema 267": "com tese (2009-11-25)",
+   "Tema 639": "com tese (2014-10-22)",
+   "Tema 654": "com tese (2014-02-26)",
+   "Tema 919": "com tese (2016-08-10)",
+   "Tema 1406": "com tese (2026-09-02)"
+  }
+ }
+}

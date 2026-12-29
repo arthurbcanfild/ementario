@@ -1,0 +1,367 @@
+{
+ "feito": "2026-12-29",
+ "notas": {
+  "STJ-000826372": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A vítima ficou inválida em acidente de trabalho com trator e ganhou. No Tema 1111, o STJ decidiu que acidente de trabalho pode ser coberto e que veículo agrícola capaz de andar em via pública também entra. Colheitadeira de grande porte fica fora.",
+   "trecho": "os sinistros que envolvem veículos agrícolas passíveis de transitar pelas vias públicas terrestres estão cobertos"
+  },
+  "TJSC-321684759042572840482633951038": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O seguro obrigatório do veículo não estava pago. O TJSC manteve a indenização, porque essa falta não tira o direito de receber.",
+   "trecho": "CIRCUNSTÂNCIA QUE NÃO AFASTA O DIREITO À PERCEPÇÃO DA INDENIZAÇÃO SECURITÁRIA"
+  },
+  "STJ-930786": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A seguradora ganhou. A vítima perdeu o uso de um braço, e não de um braço e uma perna. O valor cai de 100% para 70% do teto, seguindo a tabela da lei.",
+   "trecho": "limitar o valor da indenização a ser paga a título de seguro DPVAT relativo ao membro superior a 70% do teto indenizatório"
+  },
+  "TJSC-321698239163117600893808390696": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A seguradora queria prova de que as despesas médicas já tinham sido pagas e perdeu nesse ponto. Bastam a prova do acidente e as notas dos gastos. Ela só conseguiu mudar os honorários.",
+   "trecho": "DESNECESSIDADE DE COMPROVAR O EFETIVO DESEMBOLSO"
+  },
+  "STJ-957029": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Indenização por morte. O tribunal de origem tinha mandado pagar tudo a um herdeiro, mesmo havendo companheira. O STJ mudou: cada um só pode cobrar a sua parte.",
+   "trecho": "cada herdeiro possui direito apenas à sua cota-parte da indenização"
+  },
+  "TJSC-321698788840089691590927741286": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O TJSC manteve a correção monetária devida à vítima. A seguradora tem 30 dias para pagar depois de receber os documentos, e a análise médica interna não suspende esse prazo.",
+   "trecho": "não suspende o interregno de pagamento, que deve ser realizado dentro de 30 dias da entrega da documentação"
+  },
+  "STJ-000826373": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Outro julgamento do Tema 1111, também com trator. O seguro paga sem discutir culpa. O veículo pode até estar parado, desde que tenha contribuído de forma importante para o dano.",
+   "trecho": "independentemente de culpa ou da identificação do causador do dano"
+  },
+  "TJSC-321706802867804481533882160840": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima queria receber o valor integral e perdeu. A perícia do processo definiu o grau da invalidez, e não houve prova capaz de derrubar essa conclusão.",
+   "trecho": "GRAU DE INVALIDEZ ATESTADO POR LAUDO MÉDICO PERICIAL PRODUZIDO EM JUÍZO"
+  },
+  "STJ-1474652": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A seguradora ganhou. A conta tem duas etapas: primeiro a tabela, depois o grau da perda. Para a perna, 70% do teto; com perda média de 50%, o resultado é 35% do teto, menos o que já foi pago.",
+   "trecho": "a indenização corresponde a 35% do teto legal"
+  },
+  "TJSC-321733434954150943013910180533": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima fazia trabalho braçal e queria um valor maior pela lesão na mão. Perdeu: a conta olha a perda física, equivalente a 7% da tabela, e não o efeito na profissão. Esse valor já tinha sido pago.",
+   "trecho": "CONSEQUÊNCIA SUBJETIVA QUE NÃO INFLUI NO VALOR INDENITÁRIO"
+  },
+  "STJ-805022": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A vítima era o próprio dono do veículo e estava com o seguro atrasado. O STJ manteve o direito à indenização, com base na Súmula 257.",
+   "trecho": "a indenização é devida, ainda que a vítima seja o proprietário do veículo, inadimplente"
+  },
+  "TJSC-321741639576961696544313701056": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A seguradora dizia que o acidente com veículo agrícola não era coberto. Perdeu: o veículo podia andar em via pública e contribuiu de forma importante para o dano, como exige o Tema 1111.",
+   "trecho": "O AUTOMOTOR CONTRIBUIU SUBSTANCIALMENTE PARA A OCORRÊNCIA DO DANO"
+  },
+  "STJ-956337": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Indenização por morte, em ação de R$ 13.500,00. O STJ disse que um herdeiro não pode receber tudo sozinho: o pagamento é feito por parte. A prova da união estável não foi reexaminada.",
+   "trecho": "Não há solidariedade ativa entre beneficiários do DPVAT"
+  },
+  "TJSC-321779469749382846570936036720": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima perdeu o prazo. Quem já recebeu e quer a diferença tem três anos a partir desse pagamento. Ela recebeu em março de 2022 e só entrou com a ação em agosto de 2025. Continuar em tratamento não mudou a contagem.",
+   "trecho": "O pagamento administrativo não interrompe a prescrição"
+  },
+  "STJ-000908513": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Ação contra quem causou o dano. O STJ mandou descontar o DPVAT do valor fixado pelo juiz, mesmo sem prova de que a vítima recebeu o seguro.",
+   "trecho": "independentemente da comprovação de que a vítima recebeu o referido seguro"
+  },
+  "TJSC-321671188266244715589747885150": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima queria a indenização integral e perdeu. A perícia apontou lesão de 75% no joelho, o que corresponde a 18,75% da tabela.",
+   "trecho": "LAUDO PERICIAL QUE ATESTOU LESÕES NO JOELHO ESQUERDO EM 75%"
+  },
+  "STJ-929952": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Indenização por morte. A seguradora questionou a companheira por causa da idade dela na data do acidente e perdeu. O STJ manteve o pagamento porque a união estável foi provada, em situação que tratou como excepcional.",
+   "trecho": "entre os quais se incluem o cônjuge ou companheiro, bem como eventuais herdeiros do segurado"
+  },
+  "TJSC-321680728683190338178362494728": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A vítima ganhou só uma parte. O TJSC mandou reembolsar a cadeira de banho, que tinha receita médica. Os outros materiais, sem receita, e os gastos com higiene ficaram de fora.",
+   "trecho": "REEMBOLSO DEVIDO APENAS À CADEIRA DE BANHO"
+  },
+  "STJ-000917196": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Ação contra quem causou o acidente. O STJ repetiu que o valor do DPVAT é descontado da indenização fixada pelo juiz, sem precisar provar que a vítima recebeu.",
+   "trecho": "o valor do seguro obrigatório DPVAT deve ser deduzido da indenização judicialmente fixada"
+  },
+  "TJSC-321686325459538483095234425458": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A seguradora atacou a perícia e perdeu. O exame feito no processo confirmou a invalidez permanente, e o cálculo seguiu a tabela da lei.",
+   "trecho": "PROVA PERICIAL ATESTANDO O QUADRO DE INVALIDEZ PERMANENTE DO DEMANDANTE"
+  },
+  "STJ-927740": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O carro da vítima foi atingido por uma bomba. A seguradora perdeu: o seguro pode cobrir veículo parado se ele for a causa determinante e a vítima não tiver provocado o fato. O STJ não reexaminou as provas da invalidez.",
+   "trecho": "excepcionalmente é cabível a indenização securitária nos casos em que o veículo esteja parado ou estacionado"
+  },
+  "TJSC-321688308703042271084549216863": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Acidente com trator estacionado. O TJSC manteve a indenização, porque o veículo contribuiu de forma importante para o dano. A lesão antiga no mesmo membro já tinha sido considerada na perícia.",
+   "trecho": "AINDA QUE ESTACIONADO, CONTRIBUIU SUBSTANCIALMENTE PARA A OCORRÊNCIA DO DANO"
+  },
+  "TJSC-321731516449952099242663794323": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A sentença contou o prazo da data do acidente. O TJSC mudou: os três anos começaram com o laudo médico de agosto de 2020, quando a vítima soube que a invalidez era permanente. O caso volta para a perícia.",
+   "trecho": "inicia-se na data da ciência inequívoca da invalidez permanente"
+  },
+  "TJSC-321773931252382497043036466782": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Ação da mãe de uma ciclista que morreu contra quem causou o acidente. O TJSC reduziu a indenização para R$ 18.000,00 e autorizou descontar o DPVAT, sem prova de que foi recebido.",
+   "trecho": "deve ser deduzido da indenização judicialmente fixada, independentemente de prova do efetivo recebimento"
+  },
+  "TJSC-321714764037498116778910945943": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A seguradora alegou perda do prazo e perdeu, porque os três anos contam de quando a vítima sabe que a invalidez é permanente. Ela só conseguiu que a conta usasse o salário mínimo da época do acidente.",
+   "trecho": "INDENIZAÇÃO QUE DEVE OBSERVAR O SALÁRIO MÍNIMO VIGENTE À ÉPOCA DO SINISTRO"
+  },
+  "TJSC-321671052352327227542703388360": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O TJSC aceitou o recurso da vítima sobre o prazo. Saber quando ela teve certeza da invalidez permanente depende de mais provas, a produzir no processo.",
+   "trecho": "NECESSÁRIO APROFUNDAMENTO DA PROVA"
+  },
+  "TJSC-321679055797151039542657283728": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A seguradora contestou o reembolso de despesas médicas e perdeu nesse ponto, porque os documentos eram suficientes. O recurso só mudou os juros e a correção.",
+   "trecho": "PROVA SUFICIENTE DAS DESPESAS MÉDICAS CUJO REEMBOLSO SE PRETENDE"
+  },
+  "TJSC-321729069763393130360400562709": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A vítima já tinha ganhado a diferença e queria a correção desde o acidente. Conseguiu: a seguradora pagou menos do que devia na época, e por isso a correção conta daquela data.",
+   "trecho": "a correção monetária nas indenizações do seguro DPVAT deve incidir desde o evento danoso"
+  },
+  "TJSC-321676566754974776450796508898": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O boletim de ocorrência só foi feito meses depois do acidente. O TJSC mandou reembolsar as despesas assim mesmo, porque prontuários e exames confirmavam o acidente e a lesão.",
+   "trecho": "COMUNICAÇÃO DO INFORTÚNIO À AUTORIDADE POLICIAL MESES APÓS O ACIDENTE"
+  },
+  "TJSC-321677513656062139580610622812": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Durante uma entrega, a porta do veículo parado fechou com o vento e amputou um dedo da vítima. O TJSC reconheceu o direito ao seguro, porque o veículo foi a causa determinante.",
+   "trecho": "NÃO OBSTANTE ESTAR PARADO, FOI A CAUSA DETERMINANTE PARA O SINISTRO"
+  },
+  "TJSC-321797529706615097416560858224": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Ação da família contra quem causou a morte. O TJSC autorizou descontar o DPVAT sem prova do recebimento, mas só de danos do mesmo tipo: o dano moral fica fora do desconto.",
+   "trecho": "vedados o abatimento em duplicidade e sua incidência sobre a indenização por danos morais"
+  },
+  "TJSC-321796840126619811937079359112": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima queria mais e perdeu. A perícia chegou a 6,25% do valor do seguro, menos do que já tinha sido pago. Como o pagamento saiu em menos de 30 dias, também não há correção.",
+   "trecho": "O pagamento administrativo realizado no prazo legal afasta a incidência de correção monetária"
+  },
+  "TJSC-321796057514997643642858816522": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Discussão sobre a conta do desconto do DPVAT em uma condenação por dano moral já definitiva. O TJSC mandou o setor de cálculos do fórum explicar e, se preciso, corrigir os valores.",
+   "trecho": "tem por finalidade impedir a duplicidade indenizatória"
+  },
+  "STJ-1514992": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O pneu de um caminhão explodiu durante a troca e feriu a vítima. O recurso da seguradora foi negado: o STJ cobre o caso em que o veículo é a causa determinante, mesmo parado.",
+   "trecho": "o veículo é causa determinante do dano pessoal, inclusive quando parado"
+  },
+  "STJ-955576": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima entrou direto na Justiça, sem pedir o seguro antes à seguradora. O processo foi encerrado sem análise do direito, e o STJ manteve.",
+   "trecho": "pela necessidade de prévio requerimento administrativo para caracterização do interesse de agir"
+  },
+  "STJ-000834002": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ repetiu que o prazo começa com o laudo médico, salvo quando a invalidez é evidente desde o acidente. Não reexaminou as provas para dizer qual era o caso.",
+   "trecho": "Somente nas hipóteses de notória invalidez permanente é que ocorre a presunção relativa da ciência do beneficiário"
+  },
+  "STJ-1503762": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Ação contra quem causou o acidente. O STJ mandou descontar o DPVAT, mesmo sem prova de recebimento, mas apenas da parte de danos materiais.",
+   "trecho": "deduzir os valores do seguro DPVAT, apenas em relação à condenação por danos materiais"
+  },
+  "TJSC-321713465134102574539854780465": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O reembolso de despesas médicas foi negado porque o autor não provou que os gastos vinham do acidente de trânsito.",
+   "trecho": "Ausente comprovação do nexo causal entre o acidente de trânsito sofrido pelo autor e as respectivas despesas médicas"
+  },
+  "TJSC-321780403658828201270288347226": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A vítima queria a diferença do seguro, mas faltou mais de uma vez à perícia sem justificar. Sem essa prova, perdeu. Ter justiça gratuita não dispensa de comparecer.",
+   "trecho": "O não comparecimento injustificado à perícia médica configura preclusão da prova pericial"
+  },
+  "TJSC-321669579588631821948121406925": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A seguradora pagou tudo ao filho do falecido, de boa-fé e com os documentos que tinha. O TJSC negou novo pagamento à companheira, que pode cobrar a parte dela de quem recebeu.",
+   "trecho": "VALIDADE DO PAGAMENTO FEITO DE BOA-FÉ AO CREDOR PUTATIVO"
+  },
+  "TJSC-321723140729069703334423567382": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A seguradora ganhou: não há correção monetária quando ela paga em até 30 dias depois de receber os documentos. A decisão de agosto de 2024 aplicou a Lei Complementar 207/2024, que chama o seguro de SPVAT.",
+   "trecho": "a correção monetária só será aplicável na hipótese de descumprimento ou cumprimento extemporâneo do prazo de 30 (trinta) dias"
+  }
+ },
+ "resumo": {
+  "frase": "Em regra, sim, quando um veículo causou o acidente e houve morte, invalidez permanente ou despesa médica, sem discutir de quem foi a culpa. O valor da invalidez depende do grau da lesão, e o prazo para cobrar é de três anos. As decisões lidas não dizem se acidentes recentes têm cobertura: a lei do DPVAT foi revogada em 2024, e é preciso conferir a data do acidente.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Que acidente dá direito",
+    "texto": "É preciso que um veículo terrestre tenha causado o acidente e que haja dano à pessoa, sem discutir culpa [STJ-000826373]. O Tema 1111 do STJ incluiu acidente de trabalho e trator que pode andar em via pública [STJ-000826372]. O veículo pode estar parado, se foi a causa determinante, como na explosão de um pneu durante a troca [STJ-1514992] ou na porta que amputou um dedo [TJSC-321677513656062139580610622812]."
+   },
+   {
+    "titulo": "Seguro não pago",
+    "texto": "A falta de pagamento do seguro obrigatório não tira o direito à indenização. É o que diz a Súmula 257 do STJ, aplicada pelo TJSC [TJSC-321684759042572840482633951038]. Para o STJ, isso vale mesmo quando a vítima é o próprio dono do veículo que não pagou [STJ-805022]."
+   },
+   {
+    "titulo": "Quanto se recebe por invalidez",
+    "texto": "A conta tem duas etapas: primeiro a parte do corpo na tabela da lei, depois o grau da perda. Uma perda média na perna deu 35% do teto [STJ-1474652], e uma lesão leve no quadril deu 6,25% [TJSC-321796840126619811937079359112]. Para o TJSC, o efeito na profissão não aumenta o valor [TJSC-321733434954150943013910180533]. Quem falta à perícia sem justificar pode perder a causa [TJSC-321780403658828201270288347226]."
+   },
+   {
+    "titulo": "Prazo e pedido antes da ação",
+    "texto": "O prazo é de três anos. Ele conta de quando a vítima sabe que a invalidez é permanente, o que costuma depender de laudo [TJSC-321731516449952099242663794323] [STJ-000834002]. Quem já recebeu e quer a diferença conta da data desse pagamento [TJSC-321779469749382846570936036720]. Em um caso de 2026, o STJ manteve o fim do processo de quem não tinha feito o pedido antes à seguradora [STJ-955576]."
+   },
+   {
+    "titulo": "Morte e despesas médicas",
+    "texto": "Na morte, cada beneficiário cobra só a sua parte [STJ-957029] [STJ-956337]. Se a seguradora pagou de boa-fé a um herdeiro, a companheira pode ter de cobrar dele [TJSC-321669579588631821948121406925]. As despesas médicas são reembolsadas com notas, ainda que a conta não esteja paga [TJSC-321698239163117600893808390696], mas é preciso provar que vieram do acidente [TJSC-321713465134102574539854780465]."
+   },
+   {
+    "titulo": "Desconto e correção",
+    "texto": "Se a vítima também processa quem causou o acidente, o DPVAT é descontado dessa indenização, mesmo sem prova de que foi recebido [STJ-000908513]. O STJ [STJ-1503762] e uma câmara do TJSC [TJSC-321797529706615097416560858224] deixaram o dano moral fora do desconto, mas outra câmara o descontou em ação de dano moral por morte [TJSC-321773931252382497043036466782]. A seguradora tem 30 dias para pagar depois de receber os documentos; se atrasa, deve correção [TJSC-321698788840089691590927741286], e se paga no prazo, não deve [TJSC-321723140729069703334423567382]."
+   }
+  ],
+  "favor": [
+   "STJ-000826372",
+   "STJ-805022",
+   "STJ-1514992",
+   "TJSC-321677513656062139580610622812",
+   "TJSC-321731516449952099242663794323",
+   "TJSC-321698239163117600893808390696"
+  ],
+  "contra": [
+   "STJ-1474652",
+   "STJ-957029",
+   "STJ-955576",
+   "TJSC-321779469749382846570936036720",
+   "TJSC-321780403658828201270288347226",
+   "TJSC-321713465134102574539854780465"
+  ],
+  "tribunais": {
+   "STJ": "Cobre acidente com trator e acidente de trabalho [STJ-000826372], veículo parado que causou o dano [STJ-1514992] e o dono que não pagou o seguro [STJ-805022]. Calcula a invalidez em duas etapas [STJ-1474652] e paga a cada herdeiro só a parte dele [STJ-957029].",
+   "TJSC": "Segue o Tema 1111 em acidente com veículo agrícola [TJSC-321741639576961696544313701056] e com veículo parado [TJSC-321677513656062139580610622812]. Não nega o seguro por falta de pagamento [TJSC-321684759042572840482633951038], calcula a invalidez pela tabela e pela perícia [TJSC-321706802867804481533882160840] e conta três anos para cobrar a diferença [TJSC-321779469749382846570936036720].",
+   "relacao": "igual",
+   "comparacao": "Nos casos lidos, o TJSC aplica as súmulas e os temas do STJ sobre quem tem direito, cálculo da invalidez, prazo e desconto do DPVAT em outra indenização. Só o desconto sobre o dano moral variou: uma câmara do TJSC o aceitou em um caso de morte, em março de 2026."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "STJ": {
+    "total": 29,
+    "placar": {
+     "aceitou": 9,
+     "em_parte": 7,
+     "negou": 11,
+     "outro": 1,
+     "nao_conheceu": 1
+    }
+   },
+   "TJSC": {
+    "total": 607,
+    "placar": {
+     "em_parte": 126,
+     "nao_identificado": 14,
+     "negou": 330,
+     "aceitou": 105,
+     "outro": 31,
+     "nao_conheceu": 1
+    }
+   }
+  },
+  "internos": {
+   "TJSC": {
+    "total": 7,
+    "placar": {
+     "negou": 7
+    }
+   },
+   "STJ": {
+    "total": 24,
+    "placar": {
+     "negou": 21,
+     "em_parte": 1,
+     "outro": 2
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 771 do STF (repercussão geral)": "com tese",
+   "Tema 1477 do STF (repercussão geral)": "com tese",
+   "Súmula 246": "vigente",
+   "Súmula 257": "vigente",
+   "Súmula 405": "vigente",
+   "Súmula 426": "vigente",
+   "Súmula 470": "cancelada",
+   "Súmula 474": "vigente",
+   "Súmula 540": "vigente",
+   "Súmula 544": "vigente",
+   "Súmula 573": "vigente",
+   "Súmula 580": "vigente",
+   "Tema 197": "com tese (2009-10-28)",
+   "Tema 542": "com tese (2013-05-22)",
+   "Tema 606": "com tese (2013-09-11)",
+   "Tema 668": "com tese (2014-06-11)",
+   "Tema 875": "com tese (2014-06-11)",
+   "Tema 883": "com tese (2015-04-08)",
+   "Tema 898": "com tese (2015-05-27)",
+   "Tema 1111": "com tese (2022-09-28)"
+  }
+ }
+}
