@@ -108,7 +108,8 @@ jobs:
           if [ "$MODO" = "completo" ]; then
             leg=$(curl -fsS https://projeto-jurisprudencia.fly.dev/dados/STF/indice.json | jq -r '.leg // 0')
             [ "$leg" = "1" ] || { echo "::error::Índice STF no Fly sem leg=1 (leg=$leg)."; exit 1; }
-            curl -fsS https://projeto-jurisprudencia.fly.dev/dados/legislacao.json | jq -e '.parcial == false and (.partesProcessadas | length) == 31' >/dev/null
-            curl -fsS https://projeto-jurisprudencia.fly.dev/dados/citacoes/meta.json | jq -e '.parcial == false and (.partesProcessadas | length) == 31' >/dev/null
-            echo "Fly.io confirmado com 31/31 partes, leg=1, legislacao.json e citacoes/ completos!" | tee -a "$GITHUB_STEP_SUMMARY"
+            partes=$(curl -fsS https://projeto-jurisprudencia.fly.dev/dados/cobertura.json | jq '[.tribunais[].partes[]] | length')
+            curl -fsS https://projeto-jurisprudencia.fly.dev/dados/legislacao.json | jq -e --argjson n "$partes" '.parcial == false and (.partesProcessadas | length) == $n' >/dev/null
+            curl -fsS https://projeto-jurisprudencia.fly.dev/dados/citacoes/meta.json | jq -e --argjson n "$partes" '.parcial == false and (.partesProcessadas | length) == $n' >/dev/null
+            echo "Fly.io confirmado com $partes/$partes partes, leg=1, legislacao.json e citacoes/ completos!" | tee -a "$GITHUB_STEP_SUMMARY"
           fi

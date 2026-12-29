@@ -4,7 +4,7 @@ name: Publicar dados (chamado pelos repositórios de dados)
 on:
   workflow_call:
     inputs:
-      tribunais: { type: string, required: true, description: "Siglas separadas por espaço. TST pega TST-2024, TST-2025...; sem elas, a base única. TJDFT@2022-2023 ou TJDFT@2024- publica só esses anos." }
+      tribunais: { type: string, required: true, description: "Siglas separadas por espaço. TST pega TST-2024, TST-2025...; sem elas, a base única. TJDFT@2022-2023 ou TJDFT@2024- publica só esses anos; com bases por ano (STJ-integras@2025-), escolhe as bases." }
 jobs:
   recesso: { uses: arthurbcanfild/projeto-jurisprudencia/.github/workflows/recesso.yml@main }
   publicar:
@@ -25,7 +25,12 @@ jobs:
           for t in $TRIBUNAIS; do
             anos=""; case "$t" in *@*) anos=${t#*@}; t=${t%@*};; esac
             # com bases por ano (TST-2026), a base única antiga (TST) fica de fora, para não contar duas vezes
-            achou=$(grep -E "^$t-20[0-9]{2}$" <<<"$nomes" || grep -E "^$t(-|$)" <<<"$nomes" || true); [ -n "$achou" ] || { echo "::error::Não há base de $t na release."; exit 1; }
+            achou=$(grep -E "^$t-20[0-9]{2}$" <<<"$nomes" || true)
+            if [ -z "$achou" ]; then achou=$(grep -E "^$t(-|$)" <<<"$nomes" || true)
+            elif [ -n "$anos" ]; then
+              achou=$(awk -F- -v a="$anos" '{ n = split(a, l, "-"); ate = n < 2 ? l[1] : l[2] == "" ? 9999 : l[2]; if ($NF + 0 >= l[1] + 0 && $NF + 0 <= ate + 0) print }' <<<"$achou"); anos=""
+            fi
+            [ -n "$achou" ] || { echo "::error::Não há base de $t na release."; exit 1; }
             for p in $achou; do
               GITHUB_REPOSITORY=$PROJETO coleta/estado.sh baixar "$p"
               [ -z "$anos" ] || python3 coleta/recortar.py "dados/bases/$p.sqlite" "$anos"

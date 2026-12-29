@@ -77,7 +77,8 @@ if __name__ == '__main__':
     raiz = Path(os.environ.get('SAIDA_DADOS') or 'dados/pronto/dados')
     caminho = raiz / 'cobertura.json'
     cobertura = json.loads(caminho.read_bytes())
-    partes = [p for t in cobertura['tribunais'] for p in t['partes']]
+    # a parte que ficou no repositório de dados (baixar.py) não está nesta imagem
+    partes = [p for t in cobertura['tribunais'] for p in t['partes'] if not p.get('onde')]
     with ProcessPoolExecutor(max_workers=3) as pool:
         list(pool.map(empacotar, [raiz / p['id'] for p in partes]))
     for p in partes:

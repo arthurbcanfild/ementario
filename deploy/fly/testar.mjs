@@ -8,10 +8,12 @@ const ler = (rota, headers) => fetch(new URL(rota, raiz), { headers });
 const resposta = await ler("dados/cobertura.json");
 assert.equal(resposta.status, 200);
 const { tribunais } = await resposta.json();
+const longe = [];
 for (const t of tribunais) {
   for (const p of t.partes) {
-    assert.ok(!p.onde);
-    const dir = "dados/" + p.id + "/";
+    // Ano antigo que não coube na imagem: a página lê do repositório de dados, com a mesma conferência.
+    if (p.onde) { assert.match(p.onde, /^https:\/\/arthurbcanfild\.github\.io\/jurisprudencia-dados-\d+\/$/); longe.push(p.id); }
+    const dir = (p.onde ?? "dados/") + p.id + "/";
     const ind = await (await ler(dir + "indice.json")).json();
     assert.equal(ind.versao, p.versao);
     assert.equal(ind.n, p.n);
@@ -21,6 +23,7 @@ for (const t of tribunais) {
     assert.equal((await trecho.arrayBuffer()).byteLength, 32);
   }
 }
+console.log("partes nos repositórios de dados:", longe.join(", ") || "nenhuma");
 assert.equal((await ler("dados/inexistente.bin")).status, 404);
 const base = "dados/" + tribunais[0].partes[0].id + "/";
 assert.equal((await ler(base + "texto-0.bin", { Range: "bytes=9999999999-" })).status, 416);
@@ -70,7 +73,7 @@ for (const [siglas, texto] of [[["TJSC"], '"guarda compartilhada"'], [["STJ", "S
 const todasPartes = tribunais.flatMap((t) => t.partes.map((p) => ({ sigla: t.sigla, ...p })));
 const siglasComLeg = [];
 for (const t of tribunais) {
-  const ind0 = await (await ler(`dados/${t.partes[0].id}/indice.json`)).json();
+  const ind0 = await (await ler(`${t.partes[0].onde ?? "dados/"}${t.partes[0].id}/indice.json`)).json();
   if (ind0.leg === 1) siglasComLeg.push(t.sigla);
 }
 if (siglasComLeg.length) {
