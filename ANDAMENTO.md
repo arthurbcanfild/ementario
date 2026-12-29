@@ -109,7 +109,7 @@ Atualizado em 29/12/2026.
 2. ~~Publicar~~: feito em 26/12/2026.
 3. ~~Juntar o primeiro pedido de alterações na `main`~~: feito em 26/12/2026. O agendamento semanal já vale.
 4. ~~Contato para pedidos de remoção~~: preenchido em `site/config.js`.
-5. **Nome do site.** "Ementário" é provisório.
+5. **Endereço do site.** O nome é Ementário, confirmado pelo dono em 29/12/2026. Falta escolher o endereço, que ainda é projeto-jurisprudencia.fly.dev: ementario.fly.dev (sem dono aparente em 29/12) ou domínio próprio, que é pago. Trocar uma vez só, por causa do Google. O repositório não muda de nome: os repositórios de dados chamam a rotina dele pelo endereço.
 6. **Ler alguns resumos** dos temas antes de divulgar o site.
 7. ~~Cadastrar o site no Google Search Console~~: feito pelo dono em 29/12/2026, com o endereço do Fly verificado (código `GOOGLE` em `site/oficial.js`) e o `sitemap.xml` enviado. Daqui a alguns dias, olhar em "Páginas" quantas entraram no Google.
 
@@ -298,6 +298,8 @@ Testes feitos em 26/12/2026.
 ## Decisões
 - O limite de 1 GB é de cada site do GitHub Pages. Tribunal que não couber aqui vai para outro repositório de dados, e a pesquisa junta tudo. Com muitos tribunais, só os principais abrem sozinhos ("padrao": false nos outros).
 - Índice estático, lido em pedaços pelo navegador: não há servidor para pagar nem para cair.
+- **Tamanho da imagem do Fly (29/12/2026):** cabe perto de 8 GB e estava em 7,3. Bahia, Paraná, DF e Roraima somavam 3,8 GB dos 7,1 de dados. Agora todo TJ de fora de SC fica só no repositório de dados, e a página lê de lá. Teste no navegador com cinco pesquisas (TJPR, TJBA, TJDFT): mesmos totais; a primeira leva até uns segundos a mais, as seguintes empatam. Vale a partir da próxima publicação completa.
+- **Tribunal com captcha (29/12/2026):** quem responde é o dono, no Chrome dele, e a conversa ligada ao Chrome continua pela página, devagar. Se o site pedir de novo a cada busca ou página, para e fica pendente. Antes, ver se o tribunal já está na RepoJus.
 - **Súmulas, temas e teses:** `coleta/precedentes.sh` baixa as três listas, e o site publica as que usou em `dados/precedentes/`. Se a fonte recusar (em 26/12/2026 o STJ respondeu 403 e derrubou uma montagem), vale a cópia que está no ar (ou a de `coleta/reserva/`), com aviso na execução e a data certa na página do tema.
 - TJSC: teto de 480 mil acórdãos, os mais recentes (`maximo` em `indexador/tribunais.json`). Hoje a base tem 453.040 e cabe inteira; o site fica com cerca de 700 MB dos 1.000. Baixar o teto tira os mais antigos e derruba os resumos que os citam.
 

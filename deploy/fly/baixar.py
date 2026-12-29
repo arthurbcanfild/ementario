@@ -15,9 +15,15 @@ if not RAIZ.endswith('/'):
 SAIDA = Path(os.environ.get('SAIDA_DADOS') or 'dados/pronto/dados')
 ORIGEM_LOCAL = Path(RAIZ) if not re.match(r'^https?://', RAIZ) else None
 CHECKSUMS = {}
-# A máquina do Fly aceita uma imagem de uns 8 GB, e a base inteira já passa disso. Estes anos antigos, de tribunal que não vem marcado
-# na pesquisa, ficam só no repositório de dados: a página os lê de lá, como já faz a cópia do GitHub Pages.
-SO_NO_GITHUB = set((os.environ.get('SO_NO_GITHUB') or 'TJBA-2022 TJBA-2023').split())
+# A máquina do Fly aceita uma imagem de uns 8 GB. Os estados que não abrem marcados na pesquisa (todo TJ, menos o de SC) ficam só no
+# repositório de dados: a página os lê de lá, como já faz a cópia do GitHub Pages. Assim, estado novo não pesa na imagem.
+# SO_NO_GITHUB acrescenta outras pastas à lista, pelo nome (ex.: "TST-2022 TRF2").
+SO_NO_GITHUB = set((os.environ.get('SO_NO_GITHUB') or '').split())
+
+
+def fica_no_github(nome):
+    sigla = nome.split('-')[0]
+    return nome in SO_NO_GITHUB or (sigla.startswith('TJ') and sigla != 'TJSC')
 
 
 def validar_checksum(relativo, caminho):
@@ -77,7 +83,7 @@ def parte(p):
     ind = obter(base + 'indice.json', pasta / 'indice.json', relativo=f'{nome}/indice.json')
     if ind['n'] != p['n'] or ind['versao'] != p['versao']:
         raise ValueError(f'{nome}: o índice mudou. Aguarde a atualização da cobertura.')
-    if nome in SO_NO_GITHUB and 'onde' in p:
+    if fica_no_github(nome) and 'onde' in p:
         shutil.rmtree(pasta)
         print(nome, 'fica no repositório de dados', flush=True)
         return
