@@ -22,6 +22,7 @@ import tjba
 import tjms_repojus
 import tjmt_repojus
 import tjsc
+from tjmt_repojus import colar_letra, depois_do_titulo, sem_cabecalho
 
 VERSAO = 1  # muda quando mudam as regras de nomes daqui: as bases se refazem
 # pagina: a pesquisa do tribunal, para quando a fonte não dá um link que abra a decisão no navegador; abre: começo do link que abre
@@ -160,7 +161,15 @@ def achar_ementa(corpo):
     voto = _COMECO_DO_VOTO.search(corpo)
     for m in _EMENTA.finditer(corpo):
         f = _FIM.search(corpo, m.end())
-        texto = regras.juntar(corpo[m.end():f.start() if f else len(corpo)]).lstrip(" :.–-")
+        bruto = corpo[m.end():f.start() if f else len(corpo)]
+        limpo = sem_cabecalho(bruto)
+        texto = regras.juntar(limpo).lstrip(" :.–-")
+        if limpo != bruto and len(texto) < 60 and f and re.match(rf"\s*{_ACORDAO}[ \t]*:?[ \t]*\n", corpo[f.start():]):
+            # Espírito Santo: "EMENTA", o cabeçalho, "ACÓRDÃO" e só então a ementa
+            g = _FIM.search(corpo, f.end())
+            depois = regras.juntar(sem_cabecalho(corpo[f.end():g.start() if g else len(corpo)])).lstrip(" :.–-")
+            if len(depois) >= 60 and _JURIDICO.search(depois[:160]) and not re.match(r"(?i)acorda|vistos|decis[ãa]o", depois):
+                return f.end(), depois
         if _TOPO.match(texto) and _EMENTA.search(corpo, m.end(), f.start() if f else len(corpo)):
             continue  # é o cabeçalho; a ementa vem no próximo título
         if (m.start() > 2500 or voto and m.start() > voto.start()) and citada(corpo, m.start()):
@@ -174,6 +183,12 @@ def achar_ementa(corpo):
             return m.start(), texto
     onde, texto = sem_titulo(corpo)
     return (onde, texto) if texto else depois_do_voto(corpo)
+
+
+def so_cabecalho(ementa):
+    """Sobrou só o cabeçalho do processo: classe, número e partes, sem uma frase de ementa."""
+    fim = max((m.end() for m in re.finditer(r"(?i)\b(?:apela(?:nte|d[oa])|ap[td][eoa]|agrava(?:nte|d[oa])|recorr(?:ente|id[oa])|embarga(?:nte|d[oa])|paciente|coator|relatora?|advogad[oa]|requer(?:ente|id[oa])|sentencia(?:nte|d[oa])|impetra(?:nte|d[oa]))s?(?:\(\w+\))? ?:", ementa)), default=0)
+    return bool(fim) and not re.search(r"[a-zà-ÿA-ZÀ-Ý]{4,}\.\s+[A-ZÀ-Ý\d]", ementa[fim:]) and bool(re.search(r"(?i)^\W*(?:estado d|poder jud|tribunal|gabinete|apela|agrava|embarga|recorr|pacient)|\d{7} ?-? ?\d\d", ementa[:fim]))
 
 
 def ata_propria(sigla, texto):
@@ -220,6 +235,9 @@ def separar(sigla, texto):
         onde, ementa = achar_ementa(corpo)
     if sigla == "TJPI":  # o próprio site repete no fim de quem é o acórdão
         ementa = re.sub(r"\s*\(TJPI - [^()]{20,300}\)\s*$", "", ementa)
+    ementa = colar_letra(depois_do_titulo(ementa))
+    if len(ementa) < 400 and so_cabecalho(ementa):
+        ementa = ""
     ementa = _ASSINATURA.sub("", re.sub(r"\s*_{5,}\s*", " ", ementa)).strip()
     if _SEM_EMENTA.search(ementa):
         ementa = ""

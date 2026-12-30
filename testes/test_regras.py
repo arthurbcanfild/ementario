@@ -1042,6 +1042,25 @@ class TemasPendentesDoSTJ(unittest.TestCase):
         for t, v in casos.items():
             self.assertEqual(suspende(t), v, t)
 
+    def test_repojus_cabecalho_repetido(self):
+        import repojus
+        from tjmt_repojus import colar_letra, depois_do_titulo, sem_cabecalho
+        self.assertEqual([colar_letra(x) for x in ("D IREITO CIVIL.", "A GRAVO DE INSTRUMENTO.", "A AÇÃO PENAL.")], ["DIREITO CIVIL.", "AGRAVO DE INSTRUMENTO.", "A AÇÃO PENAL."])
+        ementa = "APELAÇÃO CRIMINAL. FURTO QUALIFICADO TENTADO.\nRECURSO DA DEFESA IMPROVIDO.\n1. A materialidade está comprovada pelas provas orais.\n"
+        cab = "ESTADO DO ESPÍRITO SANTO\nPODER JUDICIÁRIO - TRIBUNAL DE JUSTIÇA\n2ª Câmara Criminal\nGabinete do Des. Fulano\n\nAPELAÇÃO CRIMINAL (417)\n\nNº\n0000001-13.2013.8.08.0048\n\nAPELANTE: MARIA SIQUEIRA LOPES\n\nAPELADO: MINISTÉRIO PÚBLICO\n\n"
+        # Espírito Santo: "EMENTA", o cabeçalho, "ACÓRDÃO" e só então a ementa
+        _, achada, _ = repojus.separar("TJES", f"{cab}EMENTA\n\n{cab}ACÓRDÃO\n\n{ementa}\nVitória, 8 de maio de 2024\n\nACÓRDÃO\nDecisão\n: À unanimidade, negar provimento ao recurso.\nÓrgão julgador vencedor\n: X\nRELATÓRIO\nTexto.\nVOTO\nTexto.")
+        self.assertTrue(achada.startswith("APELAÇÃO CRIMINAL. FURTO"), achada[:120])
+        for antes in (cab, cab + "EMENTA\n", "APELAÇÃO CÍVEL\nPROCESSO Nº 0000001-13.2013.8.14.0301\nADVOGADO: FULANO DE TAL - OAB/PA 1\nRELATORA: DES. BELTRANA\n"):
+            self.assertTrue(regras.juntar(sem_cabecalho(antes + ementa)).startswith("APELAÇÃO CRIMINAL. FURTO"))
+        # sem cabeçalho no começo, nada muda, mesmo com vara, relator ou outra ementa no meio
+        for t in (ementa, "CONFLITO NEGATIVO DE COMPETÊNCIA ENTRE O JUÍZO DA\n4ª VARA DE EXECUÇÃO FISCAL\nE O DA 6ª VARA. PROCEDÊNCIA.\n"):
+            self.assertEqual(sem_cabecalho(t), t)
+        t = "EMBARGOS DE DECLARAÇÃO. OMISSÃO. INEXISTÊNCIA. O acórdão teve a seguinte redação: EMENTA: AGRAVO DE INSTRUMENTO. " + "Texto do julgado. " * 5
+        self.assertEqual(depois_do_titulo(t), t)
+        self.assertTrue(repojus.so_cabecalho("APELAÇÃO CÍVEL Nº 0000001-49.2011.8.08.0024 APTE: [nome omitido] RELATOR: DES. FULANO DE TAL"))
+        self.assertFalse(repojus.so_cabecalho("APELAÇÃO CÍVEL. PRELIMINAR SUSCITADA PELO APELANTE: REJEITADA. RECURSO DESPROVIDO."))
+
     def test_repojus_varios_tribunais(self):
         import repojus
         corpo = "APELAÇÃO CÍVEL. PLANO DE SAÚDE. NEGATIVA DE CIRURGIA. RECURSO DE MARIA SIQUEIRA LOPES DESPROVIDO. Comarca de {cidade}, Estado d{estado}."
