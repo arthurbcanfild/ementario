@@ -16,7 +16,7 @@ import eleitoral
 import regras
 import regras_tj
 
-VERSAO = 1  # aumentar quando as regras deste arquivo mudarem
+VERSAO = 2  # aumentar quando as regras deste arquivo mudarem
 PAGINA = "https://jurisprudencia.stm.jus.br/"
 # perda de posto e patente: o tribunal julga a conduta do oficial, não o crime
 _ADMINISTRATIVO = re.compile(r"(?i)conselho de justifica|declara[çc][ãa]o de indignidade")
@@ -49,6 +49,44 @@ _NAO_CONHECIMENTO = re.compile(r"preliminar[^.;]{0,60}\bnao conhecimento[^.;]{0,
 _JULGOU = re.compile(r"\b(?:des|im|nao )?provi(?:d[oa]|mento)|\bdenega|\bconcedid|\brejeitad[oa]s?\b[^.]*\bembargos|embargos[^.;]{0,40}(?:rejeitad|acolhid)|\bnegad[oa] provimento|merito")
 
 
+# No STM a ementa quase sempre fecha com a sorte de cada recurso: "Negado provimento ao apelo defensivo. Apelo ministerial provido. Unânime."
+_R = r"(?:recursos?(?: (?:de apelacao|em sentido estrito|inominado|de oficio|especial|extraordinario))?|apelos?|apelac(?:ao|oes)|agravos?(?: (?:internos?|regimenta(?:l|is)))?|embargos(?: (?:de declaracao|infringentes(?: e de nulidade)?|de nulidade))?|aclaratorios|declaratorios|correic(?:ao|oes)(?: parcia(?:l|is))?(?: militar)?|ordem(?: de habeas corpus)?|habeas corpus|writ|pleitos?|provimento|desaforamento|remessa)"
+_VOTOS = re.compile(r"\(?\b(?:decisao |votacao )?(?:(?:por|a) )?(?:unanimidade|unanim\w*|maioria)(?: de votos)?\)?|\bdecisao (?:unanime|majoritaria)")
+_SORTE = [(r, re.compile(p)) for r, p in (
+    ("nao_conheceu", r"\bnao (?:se )?conhec|\bnao conhecimento|\bnega(?:do)? seguimento"),
+    ("em_parte", r"\b(?:provi|acolh|conced|defer)\w*,? (?:parcial|em parte)|\bparcial(?:mente)?,? (?:provi|acolh|conced|defer|e integral provi)"),
+    ("negou", r"\bdesprov|\bimprov|\bnao (?:provi|acolh|conced|defer)|\bneg(?:a|ado|ar|ou|ada)\b(?:-se|-lhe)?|\brejei|\bdenega|\bindefer|\bprovimento negado|\bdesacolh"),
+    ("aceitou", r"\bprovi(?:do|da|dos|das|mento)\b|\bacolh(?:id|iment)|\bconce(?:did|ssao)|\bdefer(?:id|iment)"))]
+_NAO_FECHA = re.compile(r"\bpreliminar|\bquestao de ordem|\bprejudicial|\bpedidos?\b|\btese|\bacordao que|\bdecisao que|\bquando\b|\bobsta|\bpode\b|\bmonocratica\b|\bcautelar|\bliminar"
+                        r"|\binviave|\bimpossive|\bimpossibilita|\bimpede|\bpermita|\bexige|\bretrata\b|\bsignificaria|\bensejar?\b|\bilegalidade|\bde oficio (?:exige|pel)|\bproposto de oficio|\bcorpus de oficio")
+_NUMERO = re.compile(r"^(?:[ivx]{1,5}|\d{1,2})\s*[.\-–)]*\s+(?=\w)")
+
+
+def _fecho(t):
+    """O resultado escrito nas últimas frases, ou None quando elas não o dizem com clareza."""
+    achou, vistas, pulou = [], 0, False
+    for f in reversed([x.strip(" .;-–:") for x in re.split(r"[.;](?:\s|$)", t)]):
+        f = re.sub(r"\bcorreic(ao|oes) parcia(?:l|is)(?: militar)?", r"correic\1", _NUMERO.sub("", re.sub(r"\s+", " ", _VOTOS.sub("", f)))).strip(" ,.;-–:")
+        f = re.sub(r"(?<=provido o recurso ministerial) para .*|(?<=provido o recurso defensivo) para .*", "", f)
+        if len(f) < 5:
+            continue
+        if achou and not pulou and len(f) < 110 and re.match(r"imposicao|(?:sentenca|condenac|absolvic|pena)\w* ", f):
+            pulou = True  # "Imposição de pena acessória." entre a sorte de um recurso e a do outro
+            continue
+        if len(f) > 170 or _NAO_FECHA.search(f) or not re.search(r"\b" + _R + r"\b", f):
+            break
+        # "negado provimento ao apelo da defesa e provido o do Ministério Público": cada pedaço tem a sua sorte
+        f = re.sub(r"\bconhecid[oa]s?(?: (?:em parte|parcialmente))?(?:,? (?:e|mas),?)?|\b(?:parcialmente|em parte) conhecid[oa]s?(?:,? (?:e|mas),?)?|\bna parte conhecida,?|\bno merito,?|\bpara .*$|\bsem efeitos? .*$|\bcom efeitos? .*$", " ", f)
+        sortes = [s for s in (next((r for r, p in _SORTE if p.search(x)), None) for x in re.split(r"(?:,| e) (?=(?:nao |parcial(?:mente)? |integral )?(?:provi|desprovi|negado|negar|rejei|acolh|defer|indefer|recurso|apelo)|(?:o |ao )?(?:recurso|apelo|ministerial|defensivo))", f)) if s]
+        if not sortes:
+            break
+        achou += sortes
+        vistas += 1
+        if vistas == 4:
+            break
+    return None if not achou else achou[0] if len(set(achou)) == 1 else "outro"
+
+
 def resultado(ementa, classe=""):
     t = regras.sem_acento(ementa).lower()
     corte = _FIM_DO_VOTO.search(t)
@@ -57,6 +95,8 @@ def resultado(ementa, classe=""):
         # o fim da ementa manda; o título só vale quando o fim não diz. Preliminar rejeitada não é o resultado
         limpo = re.sub(r"(?:primeira |segunda |terceira |quarta )?(?:preliminar|questao de ordem)[^.]*\.(?: (?:rejeicao|rejeitada|indeferid\w+|unanime|decisao [^.]*)\.)*", " ", t)
         return next((r for onde in (limpo[-450:], limpo[-1200:], limpo[:900]) for r, regra in _POSTO if regra.search(onde)), "outro")
+    if fecho := _fecho(t):
+        return fecho
     if _NAO_CONHECIMENTO.search(t[-500:]) and not _JULGOU.search(t[-500:]):
         return "nao_conheceu"
     r = regras_tj.resultado(ementa)

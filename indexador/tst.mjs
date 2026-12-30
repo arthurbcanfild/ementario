@@ -11,6 +11,8 @@ const RECURSO = /\b(?:agravos?|recursos?|embargos|apelos?)\b/;
 const FIM = /\b(?:(nao (?:se )?(?:conhec(?!\w* d[eo]s? conflito)|merec\w+ conhec)|nao conhecid)|((?:parcial(?:mente)? |em parte )(?:provi|(?:conhecid[oa]s?,? )?e,?(?: nessa parte,)? provi)|\bprovid[oa]s? (?:parcialmente|em parte)|parcial provimento)|(neg(?:a|ar|ado|ou|o)(?:-se|-lhe)?(?: se)?(?: lhe)? (?:seguimento|provimento)|(?:nao|e nao|des|im) ?provi(?:d|m)|desprovi|nao merec\w+ provimento|retratacao nao exercid|embargos (?:de declaracao |declaratorios )?(?:(?:de que se conhece|conhecidos)(?: e|,? mas)? )?(?:rejeitados|nao acolhidos))|(provid[oa]s?\b|d(?:a|ar|ado|ou|eu)(?:-se|-lhe)?(?: se)?(?: lhe)? (?:integral )?provimento))/g;
 // "prejudicado o exame da transcendência" é jeito de negar, não de deixar sem julgar
 const NAO_JULGOU = /(?<!transcendencia[ .:–-]{1,4})(?:analise|exame) prejudicad|prejudicad[oa]s? [oa]s? (?:analise|exame)(?! d[aeo]s? (?:\w+ d[aeo] )?transcendencia)|nao se analisa/;
+// "RECURSOS DE REVISTA DO RECLAMANTE E DA RECLAMADA. ANÁLISE CONJUNTA"
+const DOS_DOIS = /\b(?:agravos|recursos|embargos)\b[^.;:]{0,60}? d[oa]s? [^.;:]{3,60}? e d[oa]s? |analise conjunta/;
 const conclusoes = (t) => [...t.matchAll(FIM)].map((f) => (f[1] ? "nao_conheceu" : f[2] ? "em_parte" : f[3] ? "negou" : "aceitou"));
 
 export function secoes(ementa) {
@@ -43,5 +45,5 @@ export function doAssunto(classe, ementa, noTitulo, foraDoTitulo, partes) {
   if (/retratacao nao exercid/.test(meus.map((i) => S[i].titulo).join(" ") + (dono?.titulo ?? ""))) resultado = "negou";
   const trechos = []; let antes = -1;
   for (const i of meus) { const r = S.slice(0, i + 1).findLastIndex((s) => RECURSO.test(s.titulo)); if (r >= 0 && r !== i && r !== antes) trechos.push(ementa.slice(S[r].de, S[r].de + S[r].titulo.length).trim()); antes = r; trechos.push(ementa.slice(S[i].de, S[i].ate).trim()); }
-  return { texto: trechos.join(" [...] "), resultado, quem: dono ? quemCivel(classe, dono.titulo, partes) : null };
+  return { texto: trechos.join(" [...] "), resultado, quem: dono && !DOS_DOIS.test(dono.titulo) ? quemCivel(classe, dono.titulo, partes) : null };
 }
