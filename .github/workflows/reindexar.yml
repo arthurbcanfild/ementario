@@ -15,7 +15,7 @@ on:
         default: validar
         options: [validar, publicar_intermediarios]
       lotes:
-        description: "all (todos os 11 lotes / 31 partes) ou nome de um lote específico (ex.: principal, dados-9)"
+        description: "all (todos os lotes) ou nome de um lote específico (ex.: principal, dados-9)"
         type: string
         default: "all"
       referencia_cobertura:
@@ -54,6 +54,9 @@ jobs:
               { nome: "dados-9",   tribunais: "TJBA-2023 TJPR-2024 TJPR-2023", destino: "jurisprudencia-dados-9" },
               { nome: "dados-10",  tribunais: "TJPR-2025 TJPR-2022 TRF4-2024 TJPR-2021 STJ-integras-2022 STJ-integras-2023 STJ-integras-2024", destino: "jurisprudencia-dados-10" },
               { nome: "dados-11",  tribunais: "TJBA-2024 TJBA-2025", destino: "jurisprudencia-dados-11" },
+              { nome: "dados-12",  tribunais: "TJCE TJRO TJAC", destino: "jurisprudencia-dados-12" },
+              { nome: "dados-13",  tribunais: "TJPE TJRN TJES", destino: "jurisprudencia-dados-13" },
+              { nome: "dados-14",  tribunais: "TJMT TJPA TJPI", destino: "jurisprudencia-dados-14" },
             ];
             const filtro = (process.env.LOTES_FILTRO || "all").trim();
             const sel = filtro === "all" ? todos : todos.filter((x) => filtro.split(/[\s,]+/).includes(x.nome));

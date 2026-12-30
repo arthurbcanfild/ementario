@@ -42,9 +42,9 @@ class SoNoGithub(unittest.TestCase):
         self.assertFalse((Path(self.pasta.name) / "TJBA-2022").exists())
 
     def test_so_os_outros_estados_e_os_da_lista_ficam_fora(self):
-        fora = [n for n in ("TJBA-2022", "TJPR-2026", "TJRR", "TJMS", "TJDFT-2024ahoje", "TST-2022", "TJSC", "TJSC-novo", "TRSC", "STJ",
+        fora = [n for n in ("TJBA-2022", "TJPR-2026", "TJRR", "TJMS", "TJCE", "TJMT", "TJDFT-2024ahoje", "TST-2022", "TJSC", "TJSC-novo", "TRSC", "STJ",
                             "STJ-integras-2025", "TST-2026", "TRF4-2024", "TRESC", "TSE") if baixar.fica_no_github(n)]
-        self.assertEqual(fora, ["TJBA-2022", "TJPR-2026", "TJRR", "TJMS", "TJDFT-2024ahoje", "TST-2022"])
+        self.assertEqual(fora, ["TJBA-2022", "TJPR-2026", "TJRR", "TJMS", "TJCE", "TJMT", "TJDFT-2024ahoje", "TST-2022"])
 
     def test_versao_diferente_ainda_reprova(self):
         with self.assertRaises(ValueError):
