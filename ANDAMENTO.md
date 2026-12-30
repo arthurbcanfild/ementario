@@ -281,7 +281,11 @@ Testes feitos em 26/12/2026.
 | TRF6 (Minas Gerais) | Publicado em 26/12/2026 (`coleta/trf6.py`): 126.287 de 126.299, quase tudo de 2025 em diante. Mesma pesquisa do TRF4. |
 | TRF3 | A página abre pelo trawl, mas a pesquisa devolveu zero resultado para qualquer busca em 26/12/2026. Tentar de novo. |
 | TRF1, TRF5, TNU | O portal do CJF e o do TRF5 derrubam a conexão da nuvem antes de abrir a página. O trawl não resolve isso. |
-| TRTs | A pesquisa nacional (Falcão, do CSJT) abre e traz a ementa, mas só entrega 10 por página e não mostra mais de 10 mil por busca. Falta achar o filtro de data. |
+| TRT12 (Santa Catarina) | Importador pronto (`coleta/djen.py`), base ainda fora do site. O Falcão bloqueia quem pede muito; os acórdãos vêm do arquivo diário do Diário de Justiça Eletrônico Nacional (CNJ): 988 dias baixados em 30/12/2026 sem recusa, 74.794 acórdãos com ementa desde maio de 2024. Rito sumaríssimo dispensa ementa e fica de fora. |
+| OAB/SC (Tribunal de Ética e Disciplina) | Importador pronto (`coleta/oabsc.py`), base ainda fora do site: 2.056 decisões de 31/03/2022 a 25/09/2026, sem as iniciais das partes nem a cidade. Falta a área "Ética da advocacia" na tela. |
+| MT, CE, PE, RO, RN, ES, PA, PI e AC | Importador pronto (`coleta/repojus.py`), pela base aberta RepoJus, ainda fora do site. Falta conferir as bases e escolher o repositório de dados de cada uma. |
+| Outros tribunais no Diário do CNJ | Amostra de 10/12/2026: TRF3 e Maranhão têm acórdãos com ementa desde 2022; SE, AL, TO, RJ, MG, GO, SP e TRF5, em geral desde 2025. No RS quase só vêm juizados. AM, PB e TRF1 quase não publicam acórdão ali. |
+| Demais TRTs | A pesquisa nacional (Falcão, do CSJT) só entrega 10 por página e bloqueia por horas. O caminho é o mesmo do TRT12. |
 | TJTO | Em coleta (`coleta/tjto.py`), cerca de 50 mil por ano, com as turmas recursais. O filtro de data da página não funciona, mas a caixa de pesquisa aceita o intervalo de julgamento. Só publicar depois de conferir a base completa e uma amostra dos casos delicados. |
 | TJPA | A página abre, mas a consulta de acórdãos devolveu erro do próprio site em todas as tentativas. |
 | TJRJ | A página abre e usa reCAPTCHA. Contagem não feita. |
