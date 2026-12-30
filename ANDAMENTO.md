@@ -155,7 +155,7 @@ Busca por significado com modelo pequeno e gratuito: testada e descartada. Acert
 
 | Hospedagem | Preço | Limite |
 |---|---|---|
-| **GitHub Pages** (escolhida) | R$ 0 | 1 GB por site e 100 GB de tráfego por mês; exige repositório público. Na prática, aceitou 870 MB e recusou 983 MB (medidos com `du -sm`); a montagem para em 930 |
+| **GitHub Pages** (escolhida) | R$ 0 | 1 GB por site e 100 GB de tráfego por mês; exige repositório público. Na prática, aceitou 870 MB e recusou 983 MB (medidos com `du -sm`); a montagem para em 930. Em 30/12/2026 deu 960 e não publicou: o STF passou a ser lido do `jurisprudencia-dados-6` (42 MB a menos) |
 | Cloudflare Pages | US$ 0 | Exige criar conta. Até 25 MB por arquivo e [não entrega pedaços de arquivo](https://developers.cloudflare.com/pages/configuration/serving-pages/), de que a busca depende: seria preciso refazer o índice em arquivos pequenos |
 | Cloudflare R2 | US$ 0 até 10 GB; depois US$ 0,015 por GB ao mês (US$ 0,0185 para contas novas a partir de 01/01/2027) | Exige criar conta. 20 GB custariam cerca de US$ 0,19 ao mês, além das leituras acima de 10 milhões por mês |
 | Hugging Face | US$ 0, sem garantia de espaço público | Exige criar conta. Leitura em pedaços não testada |
