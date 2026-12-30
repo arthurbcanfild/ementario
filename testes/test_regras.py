@@ -1044,7 +1044,8 @@ class TemasPendentesDoSTJ(unittest.TestCase):
 
     def test_repojus_cabecalho_repetido(self):
         import repojus
-        from tjmt_repojus import depois_do_titulo, sem_cabecalho
+        from tjmt_repojus import colar_letra, depois_do_titulo, sem_cabecalho
+        self.assertEqual([colar_letra(x) for x in ("D IREITO CIVIL.", "A GRAVO DE INSTRUMENTO.", "A AÇÃO PENAL.")], ["DIREITO CIVIL.", "AGRAVO DE INSTRUMENTO.", "A AÇÃO PENAL."])
         ementa = "APELAÇÃO CRIMINAL. FURTO QUALIFICADO TENTADO.\nRECURSO DA DEFESA IMPROVIDO.\n1. A materialidade está comprovada pelas provas orais.\n"
         cab = "ESTADO DO ESPÍRITO SANTO\nPODER JUDICIÁRIO - TRIBUNAL DE JUSTIÇA\n2ª Câmara Criminal\nGabinete do Des. Fulano\n\nAPELAÇÃO CRIMINAL (417)\n\nNº\n0000001-13.2013.8.08.0048\n\nAPELANTE: MARIA SIQUEIRA LOPES\n\nAPELADO: MINISTÉRIO PÚBLICO\n\n"
         # Espírito Santo: "EMENTA", o cabeçalho, "ACÓRDÃO" e só então a ementa

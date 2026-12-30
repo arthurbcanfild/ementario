@@ -89,7 +89,7 @@ def ata(decisao):
 
 # O gabinete repete o cabeçalho do processo antes da ementa: classe e número, câmara, partes, advogados, relator.
 _ROTULO_CAB = re.compile(r"(?i)^\W*(?:[\wº°ª.]+ )?(?:ap(?:ela(?:nte|d[oa])|te|d[oa])|ag(?:rava(?:nte|d[oa])|v(?:te|d[oa]))|recorr(?:ente|id[oa])|recte|recd[oa]|embarga(?:nte|d[oa])|embte|embd[oa]|pacientes?|impetra(?:nte|d[oa])|autoridade|coator|requer(?:ente|id[oa])|reqte|reqd[oa]"
-                         r"|suscita(?:nte|d[oa])|autora?|r[ée]us?|r[ée]|advogad[oa]|adv|defensora?|procuradora?|promotora?|relatora?|revisora?|redatora?|magistrad[oa]|ju[íi]za?|origem|ju[íi]zo|comarca|vara|classe|[óo]rg[ãa]o|expediente|interessad[oa]|terceir[oa]|custos|processo|n[úu]mero|represent\w+|v[íi]tima"
+                         r"|suscita(?:nte|d[oa])|autora?|r[ée]us?|r[ée]|a?dvogad[oa]|adv|defensora?|procuradora?|promotora?|relatora?|revisora?|redatora?|magistrad[oa]|ju[íi]za?|origem|ju[íi]zo|comarca|vara|classe|[óo]rg[ãa]o|expediente|interessad[oa]|terceir[oa]|custos|processo|n[úu]mero|represent\w+|v[íi]tima"
                          r"|assistente|litisconsorte|polo|partes?|assunto|data|sess[ãa]o|a p ?te|a pdo|relat\.?)(?:s\b|\(\w+\)|/| |\.|\b)[^:.;]{0,60}:")
 _LINHA_CAB = re.compile(r"(?i)^\W*(?:(?:governo do )?estado d[eoa] [\wÀ-ÿ ]{3,25}$|poder judici[áa]rio|(?:egr[ée]gio )?tribunal de justi[çc]a|gabinete d|rua |avenida |av\. |pra[çc]a |cep\b|(?:\d+ª|primeira|segunda|terceira|quarta|quinta|sexta|[úu]nica) (?:c[âa]mara|turma|se[çc][ãa]o|vara)\b[^.]{0,70}$|turma recursal[^.]{0,60}$"
                         r"|n[º°o.]{1,3} *$)|\b\d{7} ?- ?\d\d ?\. ?\d{4}|^[^.:]{4,60}\(\d{2,5}\)\W*(?:n[º°o.]*)?$|\bCEP\W{1,3}\d\d")
@@ -125,6 +125,11 @@ def sem_cabecalho(bruto):
 
 _PARTE_OU_JUIZ = re.compile(r"(?i)\b(?:a ?p ?t ?e|a ?p ?d ?[oa]|embt ?e|embd ?[oa]|agvt ?e|agvd ?[oa]|(?:apel|agrav|embarg|suscit|impetr)(?:ante|ad[oa])|recorr(?:ente|id[oa])|requer(?:ente|id[oa])|paciente|interessad[oa]|sentencia(?:nte|d[oa])|advogad[oa]|relator[ae]?|[óo]rg[ãa]o|origem|autora?|r[ée]u?|procuradora?(?: de justi[çc]a)?)s?(?:\(\w+\))* ?:")
 _TITULO_EMENTA = re.compile(r"\bE ?M ?E ?N ?T ?A\b\W+(?=[\wÀ-ÿ])|\bEmenta ?[:.]\W*")
+
+
+def colar_letra(ementa):
+    """"D IREITO CIVIL", "A PELAÇÃO": a fonte quebra a linha depois da primeira letra."""
+    return re.sub(r"^([A-ZÀ-Ý]) (?=(?:GRAVO|PELA[ÇC]|IREITO|ECURSO|MBARGOS|ABEAS|ROCESS|DMINISTRATIV|ONSUMIDOR|ONSTITUCIONAL|ENAL|IVIL|RIBUT[ÁA]RI|REVIDENCI[ÁA]RI|ANDADO|EMESSA|EEXAME|ONFLITO)\w*)", r"\1", ementa)
 
 
 def depois_do_titulo(ementa):
@@ -171,7 +176,7 @@ def separar(texto):
     if _PARTE_OU_JUIZ.search(ementa, 0, 260) or re.match(r"(?i)\W*(?:estado d|poder judici|tribunal de justi|gabinete)", ementa):
         limpa = regras.sem_rotulo(regras.juntar(sem_cabecalho(corpo[:f.start()] if f else corpo)))
         ementa = limpa if len(limpa) >= 60 else ementa
-    ementa = ementa.lstrip(" :.–-")
+    ementa = colar_letra(ementa.lstrip(" :.–-"))
     ementa = re.sub(r"^MENTA\W+", "", ementa)
     cauda = _CAUDA.search(ementa, 200)
     if cauda:

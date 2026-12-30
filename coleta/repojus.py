@@ -22,7 +22,7 @@ import tjba
 import tjms_repojus
 import tjmt_repojus
 import tjsc
-from tjmt_repojus import depois_do_titulo, sem_cabecalho
+from tjmt_repojus import colar_letra, depois_do_titulo, sem_cabecalho
 
 VERSAO = 1  # muda quando mudam as regras de nomes daqui: as bases se refazem
 # pagina: a pesquisa do tribunal, para quando a fonte não dá um link que abra a decisão no navegador; abre: começo do link que abre
@@ -235,7 +235,7 @@ def separar(sigla, texto):
         onde, ementa = achar_ementa(corpo)
     if sigla == "TJPI":  # o próprio site repete no fim de quem é o acórdão
         ementa = re.sub(r"\s*\(TJPI - [^()]{20,300}\)\s*$", "", ementa)
-    ementa = depois_do_titulo(ementa)
+    ementa = colar_letra(depois_do_titulo(ementa))
     if len(ementa) < 400 and so_cabecalho(ementa):
         ementa = ""
     ementa = _ASSINATURA.sub("", re.sub(r"\s*_{5,}\s*", " ", ementa)).strip()
