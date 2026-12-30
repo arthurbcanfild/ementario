@@ -1,5 +1,6 @@
 // Lê pedaços dos arquivos do índice pela internet (cabeçalho Range). Endereço completo é de tribunal guardado em outro site de dados.
 // O índice de cada tribunal (endereço com "?v=", que muda quando a base muda) fica guardado no aparelho: na próxima visita, ele não é baixado de novo.
+import { inflar } from "./nucleo/inflar.js";
 const GAVETA = "ementario.indice", caminho = (url) => new URL(url, location.href).href.split("?")[0];
 const doAparelho = (url) => Promise.race([(async () => (await caches.open(GAVETA)).match(url, { ignoreVary: true }))().catch(() => {}), new Promise((k) => setTimeout(k, 500))]); // navegador que não deixa guardar ou demora: baixa
 async function noAparelho(url, r) {
@@ -49,8 +50,14 @@ export function fonteWeb(raiz, espera = 3000) {
     const tem = await doAparelho(url); if (tem) return new Uint8Array(await tem.arrayBuffer());
     const { b } = await pegar(url); noAparelho(url, new Response(b)); return b;
   };
+  const semGuardar = async (n) => (await pegar(endereco(n), { cache: "no-cache" })).b, abrir = (b) => JSON.parse(new TextDecoder().decode(b));
   return {
-    json: async (n, novo = n === "cobertura.json") => JSON.parse(new TextDecoder().decode(novo ? (await pegar(endereco(n), { cache: "no-cache" })).b : await comGaveta(endereco(n)))),
+    json: async (n, novo = n === "cobertura.json") => abrir(novo ? await semGuardar(n) : await comGaveta(endereco(n))),
+    // A página pronta de um tema: compactada (.bin) ou, em publicação antiga, em .json. Sem nenhum dos dois, o erro é o 404 do .json.
+    tema: async (slug) => {
+      let b; try { b = await semGuardar(`entendimentos/${slug}.bin`); } catch (e) { if (e.status !== 404) throw e; return abrir(await semGuardar(`entendimentos/${slug}.json`)); }
+      return abrir(await inflar(b));
+    },
     // tira do aparelho o índice daquela pasta
     async esquecer(n) { try { const g = await caches.open(GAVETA), c = caminho(endereco(n)); for (const k of await g.keys()) if (k.url.startsWith(c)) await g.delete(k); } catch { /* não havia nada guardado */ } },
     async ler(n, ini, tam) {

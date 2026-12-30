@@ -224,7 +224,7 @@ try {
   if (!slug) $("modelos").innerHTML = htmlModelos(await lerJson("peticoes/indice.json"), lado);
   else {
     let T; const pedido = lerJson(`peticoes/${slug}.json`); // o modelo diz de que tema vêm as decisões: um tema serve a mais de uma petição
-    [M, fontes, T] = await Promise.all([pedido, lerJson("peticoes/fontes.json"), pedido.then((m) => fonteWeb(CONFIG.dados).json(`entendimentos/${m.tema ?? slug}.json`, true).catch((e) => { console.error(e); return null; }))]);
+    [M, fontes, T] = await Promise.all([pedido, lerJson("peticoes/fontes.json"), pedido.then((m) => fonteWeb(CONFIG.dados).tema(m.tema ?? slug).catch((e) => { console.error(e); return null; }))]);
     if (T) docs = new Map(T.docs.map((d) => [d.uid, d]));
     document.body.classList.add("com-total"); $("voltar").href = `peticoes.html?lado=${lado}`; document.title = `${M.titulo}: modelo de petição | ${CONFIG.nome}`;
     $("titulo").textContent = M.titulo; $("descricao").textContent = M.frase; $("voltar").hidden = $("lados").hidden = $("oficina").hidden = $("barra").hidden = $("passos").hidden = false; $("catalogo").hidden = true;
