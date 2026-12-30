@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000892685": {
    "quem": "defesa",
@@ -486,6 +486,18 @@
    "lado": "contra",
    "nota": "O tribunal negou a redução, porque conversas no celular do réu mostraram que ele se dedicava à venda de drogas. Mesmo assim, a pena caiu por outros motivos, já que a quantidade apreendida não era expressiva, e ele saiu da prisão para o regime aberto.",
    "trecho": "demonstrada por elementos concretos, a exemplo de diálogos extraídos do aparelho celular do réu"
+  },
+  "STJ-1512107": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O STJ atendeu ao Ministério Público e tirou a redução: a condenação por um fato anterior, mesmo definitiva só depois do novo crime, conta como mau antecedente, e quem tem mau antecedente não pode receber o desconto.",
+   "trecho": "A presença de maus antecedentes obsta, por vedação legal, o reconhecimento da causa especial de diminuição"
+  },
+  "STJ-417237074": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A redução continuou negada por dois motivos: condenação por fato do dia anterior, que ficou definitiva meses depois do crime julgado, e envio repetido de drogas pelos Correios, visto como sinal de dedicação ao crime.",
+   "trecho": "embora não caracterize reincidência, configura maus antecedentes e impede o reconhecimento da minorante"
   }
  },
  "resumo": {
@@ -494,7 +506,7 @@
   "pontos": [
    {
     "titulo": "O que é exigido",
-    "texto": "São quatro exigências, todas ao mesmo tempo: ser primário, ter bons antecedentes, não se dedicar a crimes e não integrar organização criminosa [STJ-928391]. Réus reincidentes ficaram sem a redução [STJ-000897780] [STJ-000906176]. Também ficou sem ela quem foi condenado no mesmo processo por associação para o tráfico, porque isso foi visto como dedicação ao crime [STJ-000894488] [STJ-1528409]."
+    "texto": "São quatro exigências, todas ao mesmo tempo: ser primário, ter bons antecedentes, não se dedicar a crimes e não integrar organização criminosa [STJ-928391]. Réus reincidentes ficaram sem a redução [STJ-000897780] [STJ-000906176]. Também ficou sem ela quem foi condenado no mesmo processo por associação para o tráfico, porque isso foi visto como dedicação ao crime [STJ-000894488] [STJ-1528409]; se essa condenação basta, sozinha, para negar é o que o STJ vai decidir no Tema 1508. Condenação por fato anterior conta como mau antecedente e impediu a redução, mesmo definitiva só depois do novo crime [STJ-1512107] [STJ-417237074]. O que vale, porém, é a situação na data da sentença: pelo Tema 1502, de novembro de 2026, a condenação que só fica definitiva mais tarde não tira a redução já reconhecida."
    },
    {
     "titulo": "Quantidade de droga",
@@ -547,51 +559,106 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-26",
+  "ate": "2026-12-17",
   "tribunais": {
    "TJSC": {
-    "total": 1521,
+    "total": 3264,
     "placar": {
-     "negou": 863,
-     "em_parte": 309,
-     "outro": 78,
-     "aceitou": 143,
-     "nao_conheceu": 67,
-     "nao_identificado": 61
+     "negou": 1807,
+     "em_parte": 757,
+     "outro": 221,
+     "aceitou": 271,
+     "nao_conheceu": 139,
+     "nao_identificado": 69
     }
    },
    "STJ": {
-    "total": 860,
+    "total": 986,
     "placar": {
-     "negou": 394,
-     "aceitou": 158,
-     "em_parte": 128,
-     "outro": 12,
-     "nao_conheceu": 167,
+     "nao_conheceu": 207,
+     "negou": 465,
+     "em_parte": 133,
+     "aceitou": 165,
+     "outro": 15,
      "nao_identificado": 1
+    }
+   },
+   "TJDFT": {
+    "total": 3508,
+    "placar": {
+     "negou": 1657,
+     "em_parte": 1522,
+     "outro": 166,
+     "aceitou": 157,
+     "nao_identificado": 1,
+     "nao_conheceu": 5
+    }
+   },
+   "TJBA": {
+    "total": 1328,
+    "placar": {
+     "em_parte": 423,
+     "negou": 697,
+     "aceitou": 111,
+     "outro": 74,
+     "nao_conheceu": 19,
+     "nao_identificado": 4
+    }
+   },
+   "TJPR": {
+    "total": 4877,
+    "placar": {
+     "negou": 2970,
+     "aceitou": 506,
+     "em_parte": 986,
+     "outro": 249,
+     "nao_identificado": 81,
+     "nao_conheceu": 85
+    }
+   },
+   "TJRR": {
+    "total": 412,
+    "placar": {
+     "em_parte": 85,
+     "aceitou": 73,
+     "negou": 217,
+     "nao_conheceu": 11,
+     "outro": 20,
+     "nao_identificado": 6
+    }
+   },
+   "TJMS": {
+    "total": 4445,
+    "placar": {
+     "negou": 2372,
+     "aceitou": 408,
+     "em_parte": 1168,
+     "outro": 402,
+     "nao_conheceu": 93,
+     "nao_identificado": 2
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 5967,
+    "total": 8625,
     "placar": {
-     "negou": 5562,
-     "aceitou": 116,
-     "em_parte": 118,
-     "nao_identificado": 4,
-     "nao_conheceu": 103,
-     "outro": 64
+     "negou": 8023,
+     "nao_conheceu": 272,
+     "aceitou": 124,
+     "outro": 76,
+     "em_parte": 126,
+     "nao_identificado": 4
     }
    },
    "TJSC": {
-    "total": 75,
+    "total": 163,
     "placar": {
-     "nao_conheceu": 20,
-     "negou": 41,
-     "em_parte": 1,
-     "outro": 3,
-     "aceitou": 10
+     "nao_conheceu": 31,
+     "negou": 103,
+     "aceitou": 17,
+     "em_parte": 4,
+     "outro": 8
     }
    }
   },
@@ -604,7 +671,9 @@
    "Tema 1154": "com tese (2026-06-18)",
    "Tema 1241": "com tese (2026-06-18)",
    "Tema 1336": "com tese (2025-06-05)",
-   "Tema 1381": "sem tese"
+   "Tema 1381": "sem tese",
+   "Tema 1502": "com tese (2026-11-11)",
+   "Tema 1508": "sem tese"
   }
  }
 }

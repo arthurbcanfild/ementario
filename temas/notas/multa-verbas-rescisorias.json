@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "TST-3b44bd1f42e35e8682f0852155fbf697": {
    "quem": "reu",
@@ -331,26 +331,27 @@
     "total": 1293,
     "placar": {
      "aceitou": 211,
-     "em_parte": 7,
+     "em_parte": 8,
      "negou": 743,
      "nao_conheceu": 327,
      "nao_identificado": 2,
-     "outro": 3
+     "outro": 2
     }
    }
   },
   "internos": {
    "TST": {
-    "total": 1774,
+    "total": 1773,
     "placar": {
-     "nao_conheceu": 375,
      "negou": 1378,
+     "nao_conheceu": 374,
      "aceitou": 20,
      "em_parte": 1
     }
    }
   },
   "precedentes": {
+   "Tema 1046 do STF (repercussão geral)": "com tese",
    "Tema 52 do TST (recurso repetitivo)": "com tese",
    "Tema 71 do TST (recurso repetitivo)": "com tese",
    "Tema 120 do TST (recurso repetitivo)": "com tese",

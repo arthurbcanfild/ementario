@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000811546": {
    "quem": "defesa",
@@ -324,6 +324,24 @@
    "lado": "contra",
    "nota": "Agressão à ex-companheira que não quis reatar. O tribunal manteve a pena acima do mínimo porque o réu golpeou a cabeça da vítima com um pedaço de madeira e agiu por sentimento de posse, motivos que vão além do que já faz parte do crime.",
    "trecho": "O emprego de pedaço de madeira para golpear a cabeça da vítima evidencia reprovabilidade superior à inerente ao tipo"
+  },
+  "STJ-1526003": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O aumento da pena foi mantido: a condenação por fato anterior ao crime julgado pode contar como mau antecedente, mesmo que só tenha ficado definitiva depois.",
+   "trecho": "condenação por fato anterior ao delito em julgamento, ainda que com trânsito em julgado posterior, pode ser valorada como maus antecedentes"
+  },
+  "STJ-1515293": {
+   "quem": "mp",
+   "lado": "contra",
+   "nota": "O STJ devolveu o aumento em um feminicídio: para dizer que a personalidade é ruim não é preciso laudo, e os depoimentos no júri mostravam réu violento em casa e ameaças anteriores.",
+   "trecho": "A valoração negativa da personalidade não está condicionada à elaboração de laudo psicológico ou psiquiátrico"
+  },
+  "STJ-1452433": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "O aumento pela personalidade foi mantido sem laudo técnico, com base em fatos do processo: desprezo pela morte da vítima e uso anterior de arma depois de discussões em família.",
+   "trecho": "sendo desnecessária a realização de laudo técnico, conforme jurisprudência consolidada do STJ"
   }
  },
  "resumo": {
@@ -332,7 +350,7 @@
   "pontos": [
    {
     "titulo": "O que foi aceito para aumentar",
-    "texto": "A pena-base é a primeira etapa do cálculo da pena. Nos casos lidos, valeram como motivo a premeditação e o prejuízo de cerca de R$ 350.000,00 em um estelionato [STJ-000897204], o desvio de alto valor de dinheiro público [STJ-000857593] e a frieza e a brutalidade em um homicídio [TJSC-inf5041057132024824003820260827]. Também pesou cometer novo crime em liberdade provisória [STJ-000847518], cumprindo pena [STJ-1528361] ou foragido [TJSC-inf5083755802026824000020261127]. O STJ fixou duas regras sobre isso: a premeditação pode contar, mas não de forma automática (Tema 1318, de maio de 2025), e também conta a vítima de homicídio ter deixado filho menor de idade (Tema 1394, de maio de 2026)."
+    "texto": "A pena-base é a primeira etapa do cálculo da pena. Nos casos lidos, valeram como motivo a premeditação e o prejuízo de cerca de R$ 350.000,00 em um estelionato [STJ-000897204], o desvio de alto valor de dinheiro público [STJ-000857593] e a frieza e a brutalidade em um homicídio [TJSC-inf5041057132024824003820260827]. Também pesou cometer novo crime em liberdade provisória [STJ-000847518], cumprindo pena [STJ-1528361] ou foragido [TJSC-inf5083755802026824000020261127]. O STJ fixou duas regras sobre isso: a premeditação pode contar, mas não de forma automática (Tema 1318, de maio de 2025), e também conta a vítima de homicídio ter deixado filho menor de idade (Tema 1394, de maio de 2026). Para dizer que a personalidade do réu é ruim, o STJ aceitou fatos provados no processo, sem laudo de especialista [STJ-1515293] [STJ-1452433], mas ainda vai fixar a regra geral no Tema 1481."
    },
    {
     "titulo": "O que não foi aceito",
@@ -340,7 +358,7 @@
    },
    {
     "titulo": "Processos e condenações anteriores",
-    "texto": "Inquéritos e processos em andamento não podem aumentar a pena, pela Súmula 444 do STJ e pelo Tema 129 do STF [STJ-1442181], nem condenações por fatos posteriores [STJ-936909]. Já a condenação por fato anterior conta como mau antecedente, mesmo que só tenha ficado definitiva depois do novo crime [STJ-000811546] [TJSC-321750109298572118722290136761]. Desde junho de 2021, pelo Tema 1077, ela não pode ser usada para dizer que a personalidade ou a conduta social do réu é ruim [STJ-000811546] [STJ-959405]. O TJSC, porém, não aplicou esse entendimento a penas que já eram definitivas, em decisões de 2023 e 2024 [TJSC-321695939885851767112203949657] [TJSC-321727366727446576927538553893]."
+    "texto": "Inquéritos e processos em andamento não podem aumentar a pena, pela Súmula 444 do STJ e pelo Tema 129 do STF [STJ-1442181], nem condenações por fatos posteriores [STJ-936909]. Já a condenação por fato anterior conta como mau antecedente, mesmo que só tenha ficado definitiva depois do novo crime [STJ-000811546] [TJSC-321750109298572118722290136761] [STJ-1526003]; o STJ vai confirmar ou mudar isso no Tema 1505, ainda sem tese. Desde junho de 2021, pelo Tema 1077, ela não pode ser usada para dizer que a personalidade ou a conduta social do réu é ruim [STJ-000811546] [STJ-959405]. O TJSC, porém, não aplicou esse entendimento a penas que já eram definitivas, em decisões de 2023 e 2024 [TJSC-321695939885851767112203949657] [TJSC-321727366727446576927538553893]."
    },
    {
     "titulo": "Condenações muito antigas",
@@ -389,67 +407,102 @@
   "ate": "2026-12-17",
   "tribunais": {
    "STJ": {
-    "total": 1124,
+    "total": 1379,
     "placar": {
-     "nao_conheceu": 358,
-     "negou": 382,
-     "em_parte": 192,
-     "aceitou": 169,
+     "nao_conheceu": 477,
+     "negou": 469,
+     "aceitou": 185,
+     "em_parte": 220,
      "nao_identificado": 2,
-     "outro": 21
-    }
-   },
-   "TJDFT": {
-    "total": 4295,
-    "placar": {
-     "negou": 2233,
-     "em_parte": 1790,
-     "outro": 169,
-     "aceitou": 102,
-     "nao_conheceu": 1
+     "outro": 26
     }
    },
    "TJSC": {
-    "total": 1995,
+    "total": 2622,
     "placar": {
-     "em_parte": 695,
-     "negou": 946,
-     "aceitou": 126,
-     "nao_conheceu": 54,
-     "outro": 142,
-     "nao_identificado": 32
+     "em_parte": 932,
+     "negou": 1261,
+     "aceitou": 166,
+     "nao_conheceu": 62,
+     "nao_identificado": 43,
+     "outro": 158
+    }
+   },
+   "TJDFT": {
+    "total": 12308,
+    "placar": {
+     "em_parte": 5938,
+     "negou": 5538,
+     "aceitou": 415,
+     "outro": 405,
+     "nao_conheceu": 12
+    }
+   },
+   "TJBA": {
+    "total": 1450,
+    "placar": {
+     "em_parte": 542,
+     "aceitou": 90,
+     "outro": 73,
+     "negou": 728,
+     "nao_conheceu": 16,
+     "nao_identificado": 1
+    }
+   },
+   "TJPR": {
+    "total": 7904,
+    "placar": {
+     "nao_identificado": 118,
+     "negou": 4505,
+     "aceitou": 507,
+     "em_parte": 2314,
+     "nao_conheceu": 76,
+     "outro": 384
+    }
+   },
+   "TJRR": {
+    "total": 852,
+    "placar": {
+     "negou": 335,
+     "aceitou": 98,
+     "em_parte": 383,
+     "nao_identificado": 2,
+     "outro": 32,
+     "nao_conheceu": 2
+    }
+   },
+   "TJMS": {
+    "total": 4664,
+    "placar": {
+     "em_parte": 1973,
+     "negou": 1941,
+     "outro": 429,
+     "aceitou": 304,
+     "nao_identificado": 3,
+     "nao_conheceu": 14
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 5515,
+    "total": 7369,
     "placar": {
-     "negou": 5178,
-     "em_parte": 120,
-     "aceitou": 63,
-     "nao_conheceu": 84,
-     "outro": 67,
+     "negou": 6952,
+     "nao_conheceu": 128,
+     "em_parte": 133,
+     "aceitou": 69,
+     "outro": 84,
      "nao_identificado": 3
     }
    },
-   "TJDFT": {
-    "total": 149,
-    "placar": {
-     "aceitou": 69,
-     "negou": 54,
-     "em_parte": 25,
-     "nao_conheceu": 1
-    }
-   },
    "TJSC": {
-    "total": 97,
+    "total": 109,
     "placar": {
-     "em_parte": 5,
-     "aceitou": 14,
-     "negou": 65,
+     "aceitou": 17,
+     "em_parte": 8,
+     "negou": 72,
      "outro": 8,
-     "nao_identificado": 2,
+     "nao_identificado": 1,
      "nao_conheceu": 3
     }
    }
@@ -470,7 +523,9 @@
    "Tema 1262": "com tese (2025-08-13)",
    "Tema 1318": "com tese (2025-05-08)",
    "Tema 1351": "julgado, tese por publicar",
-   "Tema 1394": "com tese (2026-05-07)"
+   "Tema 1394": "com tese (2026-05-07)",
+   "Tema 1481": "sem tese",
+   "Tema 1505": "sem tese"
   }
  }
 }

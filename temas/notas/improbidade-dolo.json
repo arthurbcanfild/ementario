@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000854691": {
    "quem": "reu",
@@ -492,6 +492,12 @@
    "lado": "favor",
    "nota": "O acusado de enriquecer de forma ilícita perdeu: a intenção já estava reconhecida, e o STJ não reexamina provas. O prazo de prescrição durante o processo não cai mais pela metade, e o limite total de 20 anos não tinha passado.",
    "trecho": "O prazo de 8 anos previsto no caput não se reinicia pela metade"
+  },
+  "STJ-1513415": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Em um caso de \"rachadinha\", o STJ tirou o dano moral coletivo e fixou que a multa é individual. Também exigiu prova de intenção específica e de vantagem indevida para condenar por enriquecimento ilícito.",
+   "trecho": "O dano moral coletivo em improbidade administrativa não é automático e somente se reconhece excepcionalmente"
   }
  },
  "resumo": {
@@ -508,7 +514,7 @@
    },
    {
     "titulo": "O prejuízo também precisa ser provado",
-    "texto": "Quando a acusação é de prejuízo aos cofres públicos, não vale mais presumir a perda: ela tem de ser real [STJ-000905738] [STJ-000886959] [STJ-000919575]. Em outros tipos de acusação, essa prova foi dispensada: em caso de enriquecimento ilícito [STJ-1526145] e em caso sobre regras de convênio [STJ-000915370]. Ser absolvido da improbidade não encerra tudo: dois acórdãos admitiram que o próprio processo possa ser convertido em ação só para cobrar o prejuízo [STJ-931965] [STJ-941794]."
+    "texto": "Quando a acusação é de prejuízo aos cofres públicos, não vale mais presumir a perda: ela tem de ser real [STJ-000905738] [STJ-000886959] [STJ-000919575]. Em outros tipos de acusação, essa prova foi dispensada: em caso de enriquecimento ilícito [STJ-1526145] e em caso sobre regras de convênio [STJ-000915370]. Ser absolvido da improbidade não encerra tudo: dois acórdãos admitiram que o próprio processo possa ser convertido em ação só para cobrar o prejuízo [STJ-931965] [STJ-941794]. O dano moral coletivo também não é automático: a Segunda Turma do STJ só o admite em casos excepcionais, com prova de lesão grave [STJ-1513415]. Quando ele cabe nesse tipo de ação é o que o STJ vai definir no Tema 1501."
    },
    {
     "titulo": "Condutas que saíram da lei",
@@ -556,48 +562,100 @@
   "ate": "2026-12-17",
   "tribunais": {
    "TJSC": {
-    "total": 868,
+    "total": 1009,
     "placar": {
-     "negou": 466,
-     "aceitou": 156,
-     "em_parte": 116,
-     "outro": 100,
-     "nao_identificado": 18,
-     "nao_conheceu": 12
+     "aceitou": 193,
+     "negou": 542,
+     "nao_conheceu": 24,
+     "em_parte": 136,
+     "outro": 92,
+     "nao_identificado": 22
     }
    },
    "STJ": {
-    "total": 86,
+    "total": 97,
     "placar": {
-     "aceitou": 13,
-     "em_parte": 19,
-     "outro": 14,
-     "negou": 24,
-     "nao_conheceu": 14,
+     "aceitou": 14,
+     "outro": 16,
+     "em_parte": 20,
+     "negou": 27,
+     "nao_conheceu": 18,
      "nao_identificado": 2
+    }
+   },
+   "TJDFT": {
+    "total": 148,
+    "placar": {
+     "negou": 88,
+     "em_parte": 21,
+     "aceitou": 23,
+     "nao_identificado": 2,
+     "outro": 14
+    }
+   },
+   "TJBA": {
+    "total": 145,
+    "placar": {
+     "negou": 95,
+     "aceitou": 32,
+     "em_parte": 12,
+     "nao_conheceu": 1,
+     "outro": 5
+    }
+   },
+   "TJPR": {
+    "total": 1773,
+    "placar": {
+     "negou": 1050,
+     "outro": 157,
+     "aceitou": 372,
+     "em_parte": 168,
+     "nao_identificado": 22,
+     "nao_conheceu": 4
+    }
+   },
+   "TJRR": {
+    "total": 53,
+    "placar": {
+     "aceitou": 9,
+     "negou": 33,
+     "nao_identificado": 7,
+     "em_parte": 3,
+     "outro": 1
+    }
+   },
+   "TJMS": {
+    "total": 274,
+    "placar": {
+     "aceitou": 60,
+     "negou": 162,
+     "outro": 22,
+     "em_parte": 27,
+     "nao_identificado": 1,
+     "nao_conheceu": 2
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 584,
+    "total": 1098,
     "placar": {
-     "negou": 435,
-     "outro": 27,
-     "aceitou": 70,
-     "em_parte": 37,
-     "nao_conheceu": 13,
+     "negou": 862,
+     "outro": 36,
+     "aceitou": 108,
+     "em_parte": 47,
+     "nao_conheceu": 43,
      "nao_identificado": 2
     }
    },
    "TJSC": {
-    "total": 136,
+    "total": 199,
     "placar": {
-     "negou": 116,
-     "aceitou": 7,
-     "outro": 8,
+     "negou": 169,
+     "aceitou": 10,
+     "outro": 9,
+     "em_parte": 9,
      "nao_identificado": 1,
-     "em_parte": 3,
      "nao_conheceu": 1
     }
    }
@@ -615,7 +673,8 @@
    "Tema 1213": "com tese (2024-05-22)",
    "Tema 1257": "com tese (2025-02-06)",
    "Tema 1284": "com tese (2025-06-11)",
-   "Tema 1397": "sem tese"
+   "Tema 1397": "sem tese",
+   "Tema 1501": "sem tese"
   }
  }
 }

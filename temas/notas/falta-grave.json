@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000816548": {
    "quem": "defesa",
@@ -444,6 +444,12 @@
    "lado": "contra",
    "nota": "O preso ganhou em parte. A falta por agredir outro interno foi mantida, com base em relatos, imagens e perícia. A perda de dias remidos caiu de 1/3 para 1/4, porque o juiz não justificou o máximo com fatos do caso.",
    "trecho": "PERDA DE 1/3 DOS DIAS REMIDOS SEM FUNDAMENTAÇÃO CONCRETA"
+  },
+  "TJSC-321788284301782134765206341402": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A presa deixou de comparecer todo mês ao juízo, levou falta grave e perdeu a prisão domiciliar. O prazo para novos benefícios passou a contar do dia em que ela voltou ao presídio, e não da data em que o benefício foi retirado.",
+   "trecho": "o efetivo reingresso no sistema prisional mediante cumprimento do mandado de prisão constitui a data-base"
   }
  },
  "resumo": {
@@ -456,7 +462,7 @@
    },
    {
     "titulo": "Tornozeleira e prisão domiciliar",
-    "texto": "Em novembro de 2026, o STJ confirmou que sair da área permitida pela tornozeleira é falta grave [STJ-1527172]. No mesmo mês, decidiu que mudar de endereço sem avisar o juiz também é, mesmo para quem está em situação de rua; a condição da pessoa só pode pesar na escolha da punição [STJ-1518544]. No TJSC, nos casos lidos de março a maio de 2025, quem violou as regras da tornozeleira teve a contagem da pena interrompida no dia da violação [TJSC-321743019226649702778820878028] [TJSC-321743526081786171722759708324] [TJSC-321748374476942651910353965526]. Em um deles, o relator ficou vencido [TJSC-321747740796856043507249669214]. Em dezembro de 2026, o tribunal estava dividido: um colegiado manteve 200 dias fora da conta da pena [TJSC-321797532626014576899751016640], enquanto a Primeira Câmara Criminal limitou o desconto a 5 dias, um por violação provada [TJSC-321797369682278175548879596906], e, em outro caso, disse que a lei não prevê essa interrupção automática, salvo fuga [TJSC-321797274021847294328545207885]. O STJ ainda vai decidir a questão para todos os casos, no Tema 1440 [TJSC-321797532626014576899751016640]."
+    "texto": "Em novembro de 2026, o STJ confirmou que sair da área permitida pela tornozeleira é falta grave [STJ-1527172]. No mesmo mês, decidiu que mudar de endereço sem avisar o juiz também é, mesmo para quem está em situação de rua; a condição da pessoa só pode pesar na escolha da punição [STJ-1518544]. No TJSC, nos casos lidos de março a maio de 2025, quem violou as regras da tornozeleira teve a contagem da pena interrompida no dia da violação [TJSC-321743019226649702778820878028] [TJSC-321743526081786171722759708324] [TJSC-321748374476942651910353965526]. Em um deles, o relator ficou vencido [TJSC-321747740796856043507249669214]. Em dezembro de 2026, o tribunal estava dividido: um colegiado manteve 200 dias fora da conta da pena [TJSC-321797532626014576899751016640], enquanto a Primeira Câmara Criminal limitou o desconto a 5 dias, um por violação provada [TJSC-321797369682278175548879596906], e, em outro caso, disse que a lei não prevê essa interrupção automática, salvo fuga [TJSC-321797274021847294328545207885]. O STJ ainda vai decidir a questão para todos os casos, no Tema 1440 [TJSC-321797532626014576899751016640]. Quando a prisão domiciliar é retirada por falta grave, o TJSC contou o prazo de novos benefícios a partir da volta ao presídio [TJSC-321788284301782134765206341402]. Se o tempo em casa descumprindo as regras vale como pena cumprida é outra questão que o STJ vai decidir, no Tema 1506."
    },
    {
     "titulo": "Novo crime durante a pena",
@@ -508,24 +514,24 @@
  "retrato": {
   "ate": "2026-12-17",
   "tribunais": {
-   "STJ": {
-    "total": 80,
-    "placar": {
-     "nao_conheceu": 29,
-     "aceitou": 12,
-     "negou": 36,
-     "outro": 3
-    }
-   },
    "TJSC": {
-    "total": 2946,
+    "total": 2951,
     "placar": {
      "em_parte": 311,
-     "negou": 1765,
+     "negou": 1769,
      "aceitou": 605,
      "nao_conheceu": 116,
      "outro": 104,
-     "nao_identificado": 45
+     "nao_identificado": 46
+    }
+   },
+   "STJ": {
+    "total": 96,
+    "placar": {
+     "nao_conheceu": 33,
+     "aceitou": 12,
+     "negou": 48,
+     "outro": 3
     }
    },
    "TJDFT": {
@@ -539,19 +545,20 @@
     }
    },
    "TJBA": {
-    "total": 65,
+    "total": 130,
     "placar": {
-     "negou": 44,
-     "aceitou": 11,
-     "nao_conheceu": 5,
-     "em_parte": 5
+     "negou": 94,
+     "aceitou": 17,
+     "nao_conheceu": 6,
+     "em_parte": 10,
+     "outro": 3
     }
    },
    "TJPR": {
     "total": 4574,
     "placar": {
-     "negou": 2819,
-     "outro": 188,
+     "negou": 2818,
+     "outro": 189,
      "em_parte": 316,
      "aceitou": 1091,
      "nao_conheceu": 131,
@@ -559,35 +566,45 @@
     }
    },
    "TJRR": {
-    "total": 114,
+    "total": 118,
     "placar": {
-     "negou": 84,
-     "aceitou": 21,
+     "negou": 85,
+     "aceitou": 23,
      "nao_conheceu": 3,
-     "em_parte": 3,
      "outro": 2,
+     "em_parte": 4,
      "nao_identificado": 1
+    }
+   },
+   "TJMS": {
+    "total": 395,
+    "placar": {
+     "negou": 307,
+     "aceitou": 52,
+     "em_parte": 7,
+     "outro": 13,
+     "nao_conheceu": 16
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 625,
+    "total": 1139,
     "placar": {
-     "negou": 600,
+     "negou": 1066,
      "aceitou": 7,
-     "nao_conheceu": 11,
-     "outro": 4,
+     "nao_conheceu": 57,
+     "outro": 6,
      "em_parte": 3
     }
    },
    "TJSC": {
-    "total": 30,
+    "total": 31,
     "placar": {
-     "negou": 21,
+     "negou": 22,
      "em_parte": 3,
-     "outro": 1,
      "aceitou": 4,
+     "outro": 1,
      "nao_conheceu": 1
     }
    }
@@ -611,7 +628,8 @@
    "Tema 1195": "com tese (2025-12-10)",
    "Tema 1320": "sem tese",
    "Tema 1347": "com tese (2025-11-12)",
-   "Tema 1440": "sem tese"
+   "Tema 1440": "sem tese",
+   "Tema 1506": "sem tese"
   }
  }
 }

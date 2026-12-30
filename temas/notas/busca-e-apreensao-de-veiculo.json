@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000845621": {
    "quem": "reu",
@@ -324,6 +324,30 @@
    "lado": "contra",
    "nota": "O banco recorreu e ganhou. Depois da apreensão e dos cinco dias sem o pagamento de toda a dívida, o bloqueio do veículo no sistema de trânsito deve ser retirado, sem esperar a citação do devedor.",
    "trecho": "inicia-se o prazo de cinco dias para o pagamento integral da dívida"
+  },
+  "TJSC-321794498449121392606802214511": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O aviso de atraso por e-mail foi aceito: o contrato permitia essa forma, o endereço era o informado pelo devedor e havia prova técnica da entrega. A apreensão do veículo pôde seguir.",
+   "trecho": "há autorização contratual expressa para essa modalidade de comunicação e prova técnica da entrega da notificação no endereço eletrônico"
+  },
+  "STJ-1517439": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O STJ aceitou o aviso mandado ao endereço do contrato, mesmo devolvido com a anotação \"não procurado\", e atendeu ao recurso do banco.",
+   "trecho": "sendo desnecessária a prova do recebimento, inclusive quando o AR retorna com não procurado"
+  },
+  "STJ-1519294": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Foi mantida a decisão contra o banco em um caso de aviso devolvido como \"não procurado\": o tribunal local não viu prova do envio ao endereço do contrato, e o STJ não reexamina provas.",
+   "trecho": "exige-se, pelo menos, a comprovação de que houve o envio de correspondência ao endereço do seu domicílio"
+  },
+  "STJ-1522018": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O processo discutia juros sobre juros por dia sem a taxa diária no contrato. O STJ suspendeu o caso e o devolveu ao tribunal de origem, até decidir a questão no Tema 1474.",
+   "trecho": "definição sobre a necessidade de indicação expressa da taxa diária para capitalização de juros"
   }
  },
  "resumo": {
@@ -332,7 +356,7 @@
   "pontos": [
    {
     "titulo": "O aviso de atraso",
-    "texto": "Sem prova do atraso, a chamada mora, não há apreensão (Súmula 72). Desde agosto de 2023, com o Tema 1132, basta provar que o aviso foi enviado ao endereço do contrato, e não importa se voltou como \"ausente\", \"mudou-se\" ou \"não procurado\" [STJ-957799] [STJ-1527287]. Em fevereiro de 2023, antes disso, o TJSC não aceitou o aviso devolvido como \"ausente\" [TJSC-321677255335630152723010247243]; nos casos lidos de 2024, aceitou [TJSC-321706797361542157872916456052] [TJSC-321733397149843474211587702426]. O aviso também pode ir por e-mail, se o endereço eletrônico estiver no contrato e houver prova de recebimento [STJ-000910799], e não precisa dizer o valor da dívida (Súmula 245) [TJSC-321718906850814221110465105515]."
+    "texto": "Sem prova do atraso, a chamada mora, não há apreensão (Súmula 72). Desde agosto de 2023, com o Tema 1132, basta provar que o aviso foi enviado ao endereço do contrato, e não importa se voltou como \"ausente\" ou \"mudou-se\" [STJ-957799]. No \"não procurado\", o STJ aceitou o aviso em vários casos [STJ-1527287] [STJ-1517439], mas em novembro de 2026 a Terceira Turma manteve uma decisão que o recusou [STJ-1519294]; o STJ vai resolver isso no Tema 1511. O TJSC, que em fevereiro de 2023 não aceitou o aviso devolvido como \"ausente\" [TJSC-321677255335630152723010247243], passou a aceitar [TJSC-321706797361542157872916456052] [TJSC-321733397149843474211587702426]. O aviso também pode ir por e-mail ao endereço que o devedor pôs no contrato [STJ-000910799] [TJSC-321794498449121392606802214511]: pelo Tema 1488, de novembro de 2026, basta provar que o sistema de destino aceitou a mensagem, mesmo que ela não seja lida. Ele não precisa dizer o valor da dívida (Súmula 245) [TJSC-321718906850814221110465105515]."
    },
    {
     "titulo": "Quando faltou algo ao banco",
@@ -344,7 +368,7 @@
    },
    {
     "titulo": "Juros abusivos afastam o atraso",
-    "texto": "Se o contrato tinha juros abusivos, o STJ entende que o atraso não vale, e o devedor não precisa depositar nada antes [STJ-937367]. O mesmo foi decidido quando havia juros sobre juros por dia sem a taxa diária informada [STJ-1479085]. O TJSC exigia o depósito da parte da dívida que o devedor reconhecia, pela Súmula 66 do próprio tribunal [TJSC-321678970501366458335389556751] [TJSC-321711488371833081792567837576], mas revogou essa súmula, como registra uma decisão de março de 2025 [TJSC-321741803504921858721341647401]. Taxa acima da média do mercado, mas sem diferença grande, não foi considerada abusiva [TJSC-321732792936602910539150874909] [TJSC-321744295207836383934332985606]."
+    "texto": "Se o contrato tinha juros abusivos, o STJ entende que o atraso não vale, e o devedor não precisa depositar nada antes [STJ-937367]. O mesmo foi decidido quando havia juros sobre juros por dia sem a taxa diária informada [STJ-1479085], ponto que o STJ ainda vai definir no Tema 1474 [STJ-1522018]. O TJSC exigia o depósito da parte da dívida que o devedor reconhecia, pela Súmula 66 do próprio tribunal [TJSC-321678970501366458335389556751] [TJSC-321711488371833081792567837576], mas revogou essa súmula, como registra uma decisão de março de 2025 [TJSC-321741803504921858721341647401]. Taxa acima da média do mercado, mas sem diferença grande, não foi considerada abusiva [TJSC-321732792936602910539150874909] [TJSC-321744295207836383934332985606]."
    },
    {
     "titulo": "Venda do carro e prestação de contas",
@@ -386,48 +410,103 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-24",
+  "ate": "2026-12-18",
   "tribunais": {
    "STJ": {
-    "total": 185,
+    "total": 259,
     "placar": {
-     "negou": 63,
-     "aceitou": 60,
-     "em_parte": 21,
-     "nao_conheceu": 41
+     "em_parte": 28,
+     "nao_conheceu": 49,
+     "aceitou": 97,
+     "negou": 84,
+     "outro": 1
     }
    },
    "TJSC": {
-    "total": 3202,
+    "total": 5466,
     "placar": {
-     "em_parte": 578,
-     "negou": 1456,
-     "aceitou": 834,
-     "nao_conheceu": 83,
-     "outro": 193,
-     "nao_identificado": 58
+     "em_parte": 1042,
+     "aceitou": 1267,
+     "negou": 2676,
+     "nao_conheceu": 121,
+     "outro": 298,
+     "nao_identificado": 62
+    }
+   },
+   "TJDFT": {
+    "total": 7549,
+    "placar": {
+     "negou": 4850,
+     "aceitou": 2322,
+     "em_parte": 260,
+     "outro": 99,
+     "nao_conheceu": 17,
+     "nao_identificado": 1
+    }
+   },
+   "TJBA": {
+    "total": 2141,
+    "placar": {
+     "aceitou": 497,
+     "negou": 1454,
+     "em_parte": 147,
+     "outro": 28,
+     "nao_conheceu": 10,
+     "nao_identificado": 5
+    }
+   },
+   "TJPR": {
+    "total": 10154,
+    "placar": {
+     "negou": 6036,
+     "em_parte": 1379,
+     "aceitou": 2145,
+     "outro": 348,
+     "nao_identificado": 141,
+     "nao_conheceu": 105
+    }
+   },
+   "TJRR": {
+    "total": 229,
+    "placar": {
+     "aceitou": 55,
+     "negou": 143,
+     "em_parte": 13,
+     "nao_identificado": 14,
+     "outro": 3,
+     "nao_conheceu": 1
+    }
+   },
+   "TJMS": {
+    "total": 2398,
+    "placar": {
+     "negou": 1201,
+     "aceitou": 1032,
+     "em_parte": 123,
+     "outro": 31,
+     "nao_conheceu": 11
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 153,
+    "total": 280,
     "placar": {
-     "negou": 138,
+     "negou": 246,
+     "aceitou": 26,
      "em_parte": 3,
-     "aceitou": 9,
-     "outro": 2,
-     "nao_conheceu": 1
+     "nao_conheceu": 3,
+     "outro": 2
     }
    },
    "TJSC": {
-    "total": 235,
+    "total": 762,
     "placar": {
-     "aceitou": 35,
-     "negou": 157,
-     "em_parte": 14,
-     "outro": 13,
-     "nao_conheceu": 14,
+     "aceitou": 53,
+     "negou": 619,
+     "em_parte": 35,
+     "outro": 35,
+     "nao_conheceu": 18,
      "nao_identificado": 2
     }
    }
@@ -441,7 +520,10 @@
    "Tema 1040": "com tese (2021-09-16)",
    "Tema 1132": "com tese (2023-08-09)",
    "Tema 1279": "com tese (2025-08-07)",
-   "Tema 1348": "sem tese"
+   "Tema 1348": "sem tese",
+   "Tema 1474": "sem tese",
+   "Tema 1488": "com tese (2026-11-11)",
+   "Tema 1511": "sem tese"
   }
  }
 }

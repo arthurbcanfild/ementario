@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-1163401": {
    "quem": "reu",
@@ -386,51 +386,102 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-24",
+  "ate": "2026-12-17",
   "tribunais": {
-   "STJ": {
-    "total": 211,
+   "TJSC": {
+    "total": 753,
     "placar": {
-     "negou": 85,
-     "em_parte": 35,
-     "aceitou": 57,
+     "negou": 378,
+     "aceitou": 173,
+     "nao_identificado": 16,
+     "em_parte": 145,
+     "nao_conheceu": 12,
+     "outro": 29
+    }
+   },
+   "STJ": {
+    "total": 291,
+    "placar": {
+     "em_parte": 49,
      "outro": 8,
-     "nao_conheceu": 25,
+     "negou": 126,
+     "aceitou": 72,
+     "nao_conheceu": 35,
      "nao_identificado": 1
     }
    },
-   "TJSC": {
-    "total": 318,
+   "TJDFT": {
+    "total": 507,
     "placar": {
-     "negou": 138,
-     "aceitou": 79,
-     "nao_identificado": 11,
-     "nao_conheceu": 5,
-     "em_parte": 70,
-     "outro": 15
+     "negou": 293,
+     "aceitou": 146,
+     "outro": 6,
+     "em_parte": 61,
+     "nao_conheceu": 1
+    }
+   },
+   "TJBA": {
+    "total": 244,
+    "placar": {
+     "aceitou": 71,
+     "negou": 127,
+     "em_parte": 35,
+     "outro": 9,
+     "nao_conheceu": 1,
+     "nao_identificado": 1
+    }
+   },
+   "TJPR": {
+    "total": 1441,
+    "placar": {
+     "negou": 874,
+     "em_parte": 191,
+     "aceitou": 294,
+     "outro": 59,
+     "nao_conheceu": 9,
+     "nao_identificado": 14
+    }
+   },
+   "TJRR": {
+    "total": 4,
+    "placar": {
+     "em_parte": 1,
+     "aceitou": 3
+    }
+   },
+   "TJMS": {
+    "total": 299,
+    "placar": {
+     "negou": 184,
+     "aceitou": 69,
+     "em_parte": 37,
+     "nao_conheceu": 1,
+     "outro": 7,
+     "nao_identificado": 1
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 285,
+    "total": 505,
     "placar": {
-     "negou": 253,
-     "aceitou": 16,
-     "em_parte": 8,
-     "outro": 5,
+     "negou": 464,
+     "aceitou": 20,
+     "em_parte": 10,
+     "outro": 8,
      "nao_conheceu": 2,
      "nao_identificado": 1
     }
    },
    "TJSC": {
-    "total": 40,
+    "total": 158,
     "placar": {
-     "negou": 23,
-     "aceitou": 8,
-     "outro": 3,
-     "em_parte": 5,
-     "nao_identificado": 1
+     "negou": 127,
+     "outro": 8,
+     "em_parte": 10,
+     "aceitou": 10,
+     "nao_conheceu": 1,
+     "nao_identificado": 2
     }
    }
   },
@@ -442,7 +493,8 @@
    "Tema 1051": "com tese (2020-12-09)",
    "Tema 1145": "com tese (2022-06-22)",
    "Tema 1250": "com tese (2026-08-19)",
-   "Tema 1391": "com tese (2026-05-13)"
+   "Tema 1391": "com tese (2026-05-13)",
+   "Tema 1510": "sem tese"
   }
  }
 }
