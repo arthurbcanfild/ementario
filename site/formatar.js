@@ -7,7 +7,7 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.char
 // Cada tema tem a própria página, feita na montagem
 export const paginaTema = (slug) => `tema-${slug}.html`;
 export const processoBr = (p) => p.replace(/ (\d{4,8})$/, (_, n) => " " + Number(n).toLocaleString("pt-BR"));
-const RELATOR = { STJ: "Rel. Min.", STF: "Rel. Min.", TST: "Rel. Min.", TSE: "Rel. Min.", STM: "Rel. Min.", TRESC: "Rel.", TJSC: "Rel. Des.", TJDFT: "Rel. Des.", TJPR: "Rel. Des.", TJBA: "Rel. Des.", TJRR: "Rel. Des.", TJMS: "Rel. Des.", TJMT: "Rel. Des.", TJCE: "Rel. Des.", TJPE: "Rel. Des.", TJRO: "Rel. Des.", TJRN: "Rel. Des.", TJES: "Rel. Des.", TJPA: "Rel. Des.", TJPI: "Rel. Des.", TJAC: "Rel. Des.", TRF2: "Rel. Des. Fed.", TRF4: "Rel. Des. Fed.", TRF6: "Rel. Des. Fed." };
+const RELATOR = { STJ: "Rel. Min.", STF: "Rel. Min.", TST: "Rel. Min.", TSE: "Rel. Min.", STM: "Rel. Min.", TRESC: "Rel.", TJSC: "Rel. Des.", TJDFT: "Rel. Des.", TJPR: "Rel. Des.", TJBA: "Rel. Des.", TJRR: "Rel. Des.", TJMS: "Rel. Des.", TJMT: "Rel. Des.", TJCE: "Rel. Des.", TJPE: "Rel. Des.", TJRO: "Rel. Des.", TJRN: "Rel. Des.", TJES: "Rel. Des.", TJPA: "Rel. Des.", TJPI: "Rel. Des.", TJAC: "Rel. Des.", TRT12: "Rel. Des.", TRF2: "Rel. Des. Fed.", TRF4: "Rel. Des. Fed.", TRF6: "Rel. Des. Fed." };
 // Nas turmas recursais dos juizados quem relata é juiz ou juíza, não desembargador: fica só "Rel.".
 const cargo = (d) => (/recursa/i.test(d.orgao ?? "") ? undefined : RELATOR[d.tribunal]);
 
@@ -15,7 +15,7 @@ const cargo = (d) => (/recursa/i.test(d.orgao ?? "") ? undefined : RELATOR[d.tri
 export const quando = (d) => `${d.soPublicacao ? "publicado" : "julgado"} em ${dataBr(d.julgado)}`;
 // TRSC é sigla nossa, para separar os juizados das câmaras: na citação vale a do tribunal, e o órgão diz a turma recursal
 // Por dentro, a sigla não pode ter hífen (ele separa as partes do identificador); na tela, vale a escrita de todo mundo.
-export const siglaBr = (s) => (s === "TRESC" ? "TRE-SC" : s);
+export const siglaBr = (s) => (s === "TRESC" ? "TRE-SC" : s === "TRT12" ? "TRT-12" : s);
 export function citacao(d) {
   const partes = [d.tribunal === "TRSC" ? "TJSC" : siglaBr(d.tribunal), processoBr(d.processo), `${cargo(d) ?? "Rel."} ${d.relator}`, d.orgao, quando(d)];
   if (d.publicado && !d.soPublicacao) partes.push(`publicado em ${dataBr(d.publicado)}`);
@@ -152,9 +152,9 @@ export const emSegredo = (d) => (d.processo ?? "").endsWith(" em segredo de just
 // Devolve a sigla, "" se o tribunal não está na base, ou null no número antigo, que não diz.
 export function tribunalDoNumero(n, siglas) {
   if (n.length !== 20) return null;
-  const ramo = n[13], tr = n.slice(14, 16), sigla = ramo === "5" ? "TST" : ramo === "7" ? "STM" : ramo === "4" ? `TRF${+tr}` : ramo === "6" ? (tr === "24" ? "TRESC" : "TSE") : { "01": "TJAC", "05": "TJBA", "06": "TJCE", "07": "TJDFT", "08": "TJES", 11: "TJMT", 12: "TJMS", 14: "TJPA", 16: "TJPR", 17: "TJPE", 18: "TJPI", 20: "TJRN", 22: "TJRO", 23: "TJRR", 24: "TJSC" }[ramo === "8" ? tr : ""];
+  const ramo = n[13], tr = n.slice(14, 16), sigla = ramo === "5" ? (tr === "12" && siglas.includes("TRT12") ? "TRT12" : "TST") : ramo === "7" ? "STM" : ramo === "4" ? `TRF${+tr}` : ramo === "6" ? (tr === "24" ? "TRESC" : "TSE") : { "01": "TJAC", "05": "TJBA", "06": "TJCE", "07": "TJDFT", "08": "TJES", 11: "TJMT", 12: "TJMS", 14: "TJPA", 16: "TJPR", 17: "TJPE", 18: "TJPI", 20: "TJRN", 22: "TJRO", 23: "TJRR", 24: "TJSC" }[ramo === "8" ? tr : ""];
   return siglas.includes(sigla) ? sigla : "";
 }
-// Em Santa Catarina, o número não diz se o processo está nas câmaras ou nas turmas recursais: procura nas duas. E o eleitoral que sobe ao TSE leva o mesmo número.
-const JUNTO = { TJSC: "TRSC", TRESC: "TSE" };
+// Em Santa Catarina, o número não diz se o processo está nas câmaras ou nas turmas recursais: procura nas duas. E o eleitoral que sobe ao TSE, ou o trabalhista que sobe ao TST, leva o mesmo número.
+const JUNTO = { TJSC: "TRSC", TRESC: "TSE", TRT12: "TST" };
 export const comJuizados = (sigla, tribunais) => [sigla, ...(tribunais.some((t) => t.sigla === JUNTO[sigla]) ? [JUNTO[sigla]] : [])];

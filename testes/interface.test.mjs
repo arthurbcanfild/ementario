@@ -91,6 +91,12 @@ test("assunto de trabalho e tribunal pelo número do processo", () => {
   const E = [...S, "TSE", "TRESC"]; assert.deepEqual([n("624"), n("600"), n("626")].map((x) => tribunalDoNumero(x, E)), ["TRESC", "TSE", "TSE"]);
   assert.deepEqual(comJuizados("TRESC", E.map((sigla) => ({ sigla }))), ["TRESC", "TSE"]); assert.deepEqual(comJuizados("TJSC", [{ sigla: "TJSC" }, { sigla: "TRSC" }]), ["TJSC", "TRSC"]);
 });
+test("TRT de Santa Catarina: número, citação e referência", () => {
+  const n = "00000010220255120007", T = ["TST", "TRT12", "TJSC"], d = { tribunal: "TRT12", processo: "Recurso Ordinário Trabalhista 0000001-02.2025.5.12.0007", relator: "Fulano de Tal", orgao: "3ª Turma", julgado: "2025-03-05", ementa: "HORAS EXTRAS. Prova.", link: "https://x" };
+  assert.equal(tribunalDoNumero(n, T), "TRT12"); assert.equal(tribunalDoNumero(n, ["TST"]), "TST"); assert.equal(tribunalDoNumero("00000010220255020007", T), "TST");
+  assert.deepEqual(comJuizados("TRT12", T.map((sigla) => ({ sigla }))), ["TRT12", "TST"]);
+  assert.match(citacao(d), /TRT-12, .*Rel\. Des\. Fulano de Tal/); assert.match(referenciaAbnt(d), /^BRASIL\. Tribunal Regional do Trabalho \(12\. Região, 3\. Turma\)/);
+});
 test("Justiça Eleitoral: citação e referência com a sigla e a classe por extenso", () => {
   const d = (tribunal, processo) => ({ tribunal, processo, relator: "Fulano de Tal", orgao: "Plenário", julgado: "2026-12-10", ementa: "Eleições 2024. Propaganda antecipada. Multa.", link: "https://x" });
   assert.match(citacao(d("TRESC", "Recurso Eleitoral 0600001-02.2024.6.24.0001")), /TRE-SC, /); assert.match(citacao(d("TSE", "AgR-REspEl 0600001-02.2024.6.26.0001")), /TSE, AgR-REspEl .*Rel\. Min\. Fulano/);
