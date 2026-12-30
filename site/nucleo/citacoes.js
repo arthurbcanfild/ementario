@@ -40,12 +40,12 @@ const CLASSE_MAP = {
   "agravo de instrumento em recurso de revista": "AIRR",
 };
 
-const TRIBUNAIS_SIGLAS = ["STF", "STJ", "TST", "TSE", "TRESC", "STM", "TJSC", "TRSC", "TJPR", "TJDFT", "TJBA", "TJRR", "TJMS", "TJSP", "TJRJ", "TJMG", "TJRS", "TRF1", "TRF2", "TRF3", "TRF4", "TRF5", "TRF6", "TNU"];
-const TRIBUNAL_PROXIMO_G = new RegExp(`\\b(${TRIBUNAIS_SIGLAS.join("|")}|Superior Tribunal de Justi[çc]a|Supremo Tribunal Federal|Tribunal Superior do Trabalho|Tribunal Superior Eleitoral|TRE[-/]SC)\\b`, "gi");
+const TRIBUNAIS_SIGLAS = ["STF", "STJ", "TST", "TRT12", "TSE", "TRESC", "STM", "TJSC", "TRSC", "TJPR", "TJDFT", "TJBA", "TJRR", "TJMS", "TJMT", "TJCE", "TJPE", "TJRO", "TJRN", "TJES", "TJPA", "TJPI", "TJAC", "TJSP", "TJRJ", "TJMG", "TJRS", "TRF1", "TRF2", "TRF3", "TRF4", "TRF5", "TRF6", "TNU"];
+const TRIBUNAL_PROXIMO_G = new RegExp(`\\b(${TRIBUNAIS_SIGLAS.join("|")}|Superior Tribunal de Justi[çc]a|Supremo Tribunal Federal|Tribunal Superior do Trabalho|Tribunal Superior Eleitoral|TRE[-/]SC|TRT[- ]?(?:12|SC))\\b`, "gi");
 
 function normalizarTribunalTexto(s) {
   if (!s) return "";
-  const u = String(s).trim().toUpperCase().replace(/^TRE[-/ ]SC$/, "TRESC");
+  const u = String(s).trim().toUpperCase().replace(/^TRE[-/ ]SC$/, "TRESC").replace(/^TRT[- ]?(?:12|SC)$/, "TRT12");
   if (TRIBUNAIS_SIGLAS.includes(u)) return u === "TRSC" ? "TJSC" : u;
   if (/SUPERIOR TRIBUNAL DE JUSTI/i.test(u)) return "STJ";
   if (/SUPREMO TRIBUNAL FEDERAL/i.test(u)) return "STF";

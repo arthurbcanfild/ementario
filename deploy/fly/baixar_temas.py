@@ -45,7 +45,7 @@ def baixar_catalogo(base, esperado):
         raise ValueError('Catálogo de temas inválido')
 
     def baixar_tema(t):
-        detalhe = baixar.auxiliar('entendimentos/' + t['slug'] + '.json')
+        detalhe = baixar.tema(t['slug'], indice.get('compactado'))
         if detalhe.get('slug') != t['slug'] or detalhe.get('total') != t['total']:
             raise ValueError(f"Tema inconsistente: {t['slug']}")
 

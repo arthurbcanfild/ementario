@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { CONFIG } from "../site/config.js";
 import { doTema } from "./temas.mjs";
+import { desfazer } from "./compactar_temas.mjs";
 
 const ler = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 export function selecionarTemas(antes, depois, arquivos) {
@@ -45,6 +46,7 @@ function principal(sha, site = "dados/pronto") {
   try {
     console.log(`Reutilizando a cobertura publicada; ${slugs.length} tema(s) para recalcular.`);
     preparar("preparar");
+    if (ler(path.join(tmp, "entendimentos/indice.json")).compactado) desfazer(tmp); // a conta usa o .json; a montagem compacta de novo no fim
     execFileSync("node", ["indexador/temas.mjs", "--atualizar", ...slugs], { env, stdio: "inherit" });
     const notas = slugs.filter(s => fs.existsSync("temas/notas/" + s + ".json"));
     // Mesmo validador da montagem completa, sem conferir temas que não mudaram.

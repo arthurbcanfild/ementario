@@ -4,14 +4,11 @@ import { tokens } from "./texto.js";
 import { GRUPOS, CODIGOS } from "./sinonimos.js";
 import { interpretarConsultaLegislacao, tokenLegislacao, decomporIdLegislacao, diplomaPorId, extrairLegislacao, expandirHierarquia } from "./legislacao.js";
 import { identidadeDoProcesso } from "./citacoes.js";
+import { inflar } from "./inflar.js";
 
 const DIA0 = Date.UTC(2015, 0, 1);
 const K1 = 1.2, B = 0.5, PESO_TITULO = 3;
 
-async function inflar(bytes) {
-  const s = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-  return new Uint8Array(await new Response(s).arrayBuffer());
-}
 const paraTexto = (b) => new TextDecoder().decode(b);
 const util = (texto) => tokens(texto).filter((k) => !k.vazia);
 // palavras comuns na fala, que não ajudam a achar o assunto

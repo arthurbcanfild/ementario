@@ -122,6 +122,15 @@ def auxiliar_opcional(arq):
         return None
 
 
+def tema(slug, compactado):
+    """A página pronta de um tema, no formato em que o Pages a publicou. O arquivo vai para a imagem do mesmo jeito."""
+    if not compactado:
+        return auxiliar('entendimentos/' + slug + '.json')
+    arq = 'entendimentos/' + slug + '.bin'
+    auxiliar(arq)
+    return json.loads(zlib.decompress((SAIDA / arq).read_bytes(), -15))
+
+
 def baixar_citacoes():
     meta = auxiliar_opcional('citacoes/meta.json')
     if not meta:
@@ -159,15 +168,17 @@ def montar():
         raise ValueError('O catálogo no Pages não corresponde ao checkout; aguarde a publicação dos temas')
     extras = ['assuntos.json', 'entendimentos/a-decidir.json', 'entendimentos/teses.json',
               'precedentes/STF.json', 'precedentes/STJ.json', 'precedentes/TST.json']
-    for tema in indice['temas']:
-        if not re.fullmatch('[a-z0-9-]+', tema['slug']):
+    for t in indice['temas']:
+        if not re.fullmatch('[a-z0-9-]+', t['slug']):
             raise ValueError('Nome de tema inválido')
-        extras.append('entendimentos/' + tema['slug'] + '.json')
     with ThreadPoolExecutor(max_workers=6) as pool:
         for _ in pool.map(parte, partes):
             pass
         for _ in pool.map(auxiliar, extras):
             pass
+        for t, detalhe in zip(indice['temas'], pool.map(lambda t: tema(t['slug'], indice.get('compactado')), indice['temas'])):
+            if detalhe.get('slug') != t['slug']:
+                raise ValueError(f"Tema inconsistente: {t['slug']}")
     auxiliar_opcional('legislacao.json')
     baixar_citacoes()
     if auxiliar('entendimentos/indice.json') != indice:

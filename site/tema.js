@@ -1,4 +1,4 @@
-// Página de um tema: lê um arquivo pronto (dados/entendimentos/<tema>.json), sem baixar o índice da pesquisa.
+// Página de um tema: lê um arquivo pronto (dados/entendimentos/<tema>.bin, compactado), sem baixar o índice da pesquisa.
 import { fonteWeb } from "./fonte_web.js";
 import { CONFIG, RESULTADOS } from "./config.js";
 import { resumoDoTema, citasDe, escRS } from "./resumo.js";
@@ -284,7 +284,7 @@ function mostrarParte(rolar = false) {
 }
 
 try {
-  T = slug ? await fonteWeb(CONFIG.dados).json(`entendimentos/${slug}.json`, true).catch((e) => { throw e.status === 404 ? Object.assign(new Error("tema"), { semTema: true }) : e; }) : null;
+  T = slug ? await fonteWeb(CONFIG.dados).tema(slug).catch((e) => { throw e.status === 404 ? Object.assign(new Error("tema"), { semTema: true }) : e; }) : null;
   if (!T) throw Object.assign(new Error("tema"), { semTema: true });
   porId = new Map(T.docs.map((d) => [d.uid, d]));
   // o link pode trazer os tribunais; sem isso, vale o estado escolhido antes ou o padrão

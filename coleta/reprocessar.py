@@ -14,10 +14,13 @@ import sys
 import time
 
 import base
+import djen
 import eleitoral
 import militar
+import oabsc
 import regras
 import regras_tj
+import repojus
 import superiores
 import tjba
 import tjdft
@@ -28,7 +31,7 @@ import tjto
 import trf4
 
 LOTE = 20000
-NO_CRIMINAL = {"TRF4", "TJPR", "TJDFT", "STF"}  # TJBA, TJTO, TJRR e TJMS já aplicam a mesma regra dentro de tjba.esconder
+NO_CRIMINAL = {"TRF4", "TJPR", "TJDFT", "STF"}  # TJBA, TJTO, TJRR, TJMS e os da RepoJus já aplicam a mesma regra dentro de tjba.esconder
 
 
 RAIZ = pathlib.Path(__file__).parent
@@ -83,6 +86,8 @@ def refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado, proces
 def _refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado, processo):
     if processo.endswith(regras.SEGREDO):
         ementa, decisao = regras.esconder_em_segredo(ementa), regras.esconder_em_segredo(decisao, "[parte]")
+    if tribunal in repojus.TRIBUNAIS:  # guarda os nomes de cidade antes de esconder os de gente
+        return repojus.refazer(tribunal, ementa, decisao, orgao, classe)
     if tribunal == "STJ":
         return regras.esconder_pessoas(ementa), regras.esconder_na_decisao(decisao, ementa) if decisao else decisao, materia, resultado
     e, decisao = regras_tj.esconder(regras.sem_rotulo(ementa)), regras.esconder_na_decisao(decisao, ementa) if decisao else decisao
@@ -105,6 +110,10 @@ def _refazer(tribunal, classe, orgao, ementa, decisao, materia, resultado, proce
         return eleitoral.refazer(regras.sem_rotulo(ementa), decisao)
     if tribunal == "STM":
         return militar.refazer(regras.sem_rotulo(ementa), classe)
+    if tribunal in djen.TRIBUNAIS:
+        return djen.refazer(ementa, decisao)
+    if tribunal == "OABSC":
+        return oabsc.refazer(ementa, decisao)
     if tribunal in ("STF", "TST"):
         return e, decisao, *superiores.classificar(e, decisao, orgao, classe, tribunal)
     return e, decisao, regras_tj.materia(e, orgao, classe, tjsc.competencia(orgao)), regras_tj.resultado(e)
@@ -127,8 +136,11 @@ def main(arquivo):
     if DECRETADO and (n := tirar_citacoes(con)):
         print(f"{n} acórdãos citavam um desses processos: número retirado do texto")
     regra = f"e{regras.ESCONDE}" + (f"b{tjba.VERSAO}" if con.execute("SELECT 1 FROM acordaos WHERE tribunal IN ('TJBA','TJTO','TJRR','TJMS') LIMIT 1").fetchone() else "")
+    regra += f"p{repojus.VERSAO}b{tjba.VERSAO}" if con.execute("SELECT 1 FROM acordaos WHERE tribunal IN ({}) LIMIT 1".format(",".join("?" * len(repojus.TRIBUNAIS))), [*repojus.TRIBUNAIS]).fetchone() else ""
     regra += f"j{eleitoral.VERSAO}" if con.execute("SELECT 1 FROM acordaos WHERE tribunal IN ('TSE','TRESC') LIMIT 1").fetchone() else ""
     regra += f"m{militar.VERSAO}" if con.execute("SELECT 1 FROM acordaos WHERE tribunal='STM' LIMIT 1").fetchone() else ""
+    regra += f"d{djen.VERSAO}b{tjba.VERSAO}" if con.execute("SELECT 1 FROM acordaos WHERE tribunal='TRT12' LIMIT 1").fetchone() else ""
+    regra += f"o{oabsc.VERSAO}" if con.execute("SELECT 1 FROM acordaos WHERE tribunal='OABSC' LIMIT 1").fetchone() else ""
     marca = "{}{}#{}#{}".format(versao(), regra, *con.execute("SELECT count(*), max(rowid) FROM acordaos").fetchone())
     if con.execute("SELECT versao FROM feito WHERE nome='regras'").fetchone() == (marca,):
         print("nada a fazer")

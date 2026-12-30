@@ -25,6 +25,7 @@ import regras
 import regras_tj
 import tjba
 import tjms_repojus
+import tjmt_repojus
 import tjrr
 import tjto
 import tjpr
@@ -598,6 +599,32 @@ Campo Grande, 5 de março de 2024
         self.assertEqual((r["orgao"], r["julgado"]), ("1ª Câmara Criminal", "2024-03-05"))
         self.assertIsNone(tjms_repojus.converter(linha("sem nada"))[0])
 
+    def test_nome_do_estado_nao_e_gente(self):
+        for t in ("O próprio Estado de Mato Grosso do Sul não deu causa ao óbito da menor", "RECURSO DO ESTADO DE MATO GROSSO – CRIANÇA", "A criança mora em Mato Grosso do Sul, no Brasil",
+                  "RECURSO DO ESTADO DE MATO GROSSO DO SUL DIALETICIDADE REJEITADA. CRIANÇA. O Estado de Mato Grosso do Sul recorre"):
+            self.assertEqual(regras.esconder_em_segredo(t), t)
+        for t in ("A criança Zuleide Fictoni Prado mora em Mato Grosso do Sul", "ESTADO DE MATO GROSSO DO SUL E ZULEIDE FICTONI PRADO, MÃE DA CRIANÇA", "O autor Zuleide Mato Grosso, pai da criança"):
+            self.assertNotRegex(regras.esconder_em_segredo(t), "(?i)zuleide|fictoni|prado")
+        # cidade com nome de gente: fica depois de "Município de", sai quando é a parte
+        self.assertEqual(tjms_repojus.apagar("Município de Coronel Fictício Teste e Coronel Fictício Teste", ["Coronel Fictício de Teste"]), "Município de Coronel Fictício Teste e [nome omitido]")
+
+    def test_tjmt_da_repojus(self):
+        def converter(ementa, partes="JOSE BRASIL DE SOUSA - CPF: 000.000.000-00 (APELANTE), BANCO EXEMPLO S.A. (APELADO)", decisao="POR UNANIMIDADE, PROVEU PARCIALMENTE O RECURSO"):
+            texto = f"Classe:\n\nAPELAÇÃO CÍVEL (198)\nAssunto:\n\n[Contratos]\nParte(s):\n\n[{partes}]\n\nA C Ó R D Ã O\nVistos, a Câmara proferiu a seguinte decisão: {decisao}\n\nE\n\nM\n\nE\n\nN\n\nT\n\nA\n\n{ementa}\n\nR E L A T Ó R I O\nTexto do relatório."
+            return tjmt_repojus.converter(("1000000-00.2024.8.11.0000", "acordao", "ANTONIA SIQUEIRA GONCALVES", "Terceira Câmara de Direito Privado", "2024-05-08", None, texto, "https://jurisprudencia.tjmt.jus.br/consulta?documento=1"))[0]
+        base_ = "APELAÇÃO CÍVEL – CONTRATO BANCÁRIO – JUROS ABUSIVOS – RECURSO DE JOSÉ BRASIL DE SOUSA PROVIDO EM PARTE. Vara Cível da Comarca de Vera, Estado de Mato Grosso."
+        r = converter(base_)
+        self.assertEqual((r["uid"], r["resultado"], r["classe"]), ("TJMT-1", "em_parte", "Apelação Cível"))
+        self.assertNotRegex(r["ementa"], "(?i)brasil|sousa|relat[óo]rio|^E M")
+        self.assertIn("Comarca de Vera, Estado de Mato Grosso", r["ementa"])
+        cauda = " É o entendimento consolidado desta Câmara sobre a matéria, sem divergência." * 2
+        r = converter(base_ + cauda + " TERCEIRA CÂMARA DE DIREITO PRIVADO AGRAVO DE INSTRUMENTO No 1000000-00.2024.8.11.0000 AGRAVANTE: FULANO DE TAL")
+        self.assertTrue(r["ementa"].endswith("divergência."))
+        self.assertIsNone(converter("Vide Súmula do Julgamento proferida pela Turma."))
+        r = converter(base_, decisao="POR UNANIMIDADE, CONHECEU DO RECURSO E NEGOU-LHE PROVIMENTO. Recurso Inominado n. 1000000-75.2020.8.11.0094 Origem: Juizado de Vera Parte Recorrente(s): FULANO FICTO")
+        self.assertEqual((r["decisao"], r["resultado"]), ("POR UNANIMIDADE, CONHECEU DO RECURSO E NEGOU-LHE PROVIMENTO", "negou"))
+        self.assertIsNone(converter("RECURSO DE APELAÇÃO. O réu recorre e pede a reforma da sentença. É o relatório. Decido."))
+
     def test_tjba(self):
         cabeca = "PODER JUDICIÁRIO TRIBUNAL DE JUSTIÇA DO ESTADO DA BAHIA Segunda Câmara Cível Processo: APELAÇÃO CÍVEL n. 8000001-02.2025.8.05.0001 Órgão Julgador: Segunda Câmara Cível APELANTE: %s Advogado(s): JOANA ADVOGADA FICTA APELADO: BANCO FICTO S/A e outros Advogado(s):JOSE OUTRO FICTO ACORDÃO "
         texto = "EMENTA: APELAÇÃO CÍVEL. PLANO DE SAÚDE. NEGATIVA DE COBERTURA. A consumidora Zuleide Fictoni Prado sofreu dano. RECURSO PROVIDO. ACÓRDÃO Vistos, relatados e discutidos, ACORDAM os Desembargadores, à unanimidade, em CONHECER E DAR PROVIMENTO ao recurso de Zuleide Fictoni Prado, nos termos do voto."
@@ -1014,6 +1041,53 @@ class TemasPendentesDoSTJ(unittest.TestCase):
             "Após a determinação de suspensão do processamento dos recursos especiais, o Ministro Relator proferiu nova decisão.": "", "": "", None: ""}
         for t, v in casos.items():
             self.assertEqual(suspende(t), v, t)
+
+    def test_repojus_varios_tribunais(self):
+        import repojus
+        corpo = "APELAÇÃO CÍVEL. PLANO DE SAÚDE. NEGATIVA DE CIRURGIA. RECURSO DE MARIA SIQUEIRA LOPES DESPROVIDO. Comarca de {cidade}, Estado d{estado}."
+        citada = "Nesse sentido, a jurisprudência:\n\nEMENTA: APELAÇÃO CÍVEL. OUTRO PROCESSO, QUE NADA TEM COM ESTE. RECURSO PROVIDO.\n(TJXX, Relator Fulano, julgado em 01/01/2020)\n"
+        orgao, relator = "1ª Câmara Cível", "CARLOS EXEMPLO DA SILVA"
+
+        def r(sigla, texto, url, julgado="2024-05-08", publicado="2024-05-10", orgao=orgao, relator=relator):
+            return repojus.converter(sigla, ("0000001-00.2024.8.00.0001", "APELAÇÃO CÍVEL", relator, orgao, julgado, publicado, texto, url))
+        ac = "ACÓRDÃO\nVistos, relatados e discutidos estes autos, acordam os Desembargadores da 1ª Câmara Cível do Tribunal de Justiça do Estado d{estado}, por unanimidade, em conhecer e negar provimento ao recurso, nos termos do voto do Relator.\n"
+        partes = "Apelante: MARIA SIQUEIRA LOPES\nApelado: BANCO EXEMPLO S.A.\n"
+        voto = "RELATÓRIO\nTexto.\nVOTO\n" + "Texto do voto. " * 200 + citada
+
+        def monta(modelo, cidade, estado):
+            return modelo.replace("{E}", corpo).replace("{cidade}", cidade).replace("{estado}", estado)
+        casos = {
+            "TJCE": (monta(f"Processo: 1 - Apelação\n{partes}\nEMENTA: {{E}}\n\n{ac}\n{voto}", "Sobral", "o Ceará"), "https://x/#id=1_2"),
+            "TJPE": (monta(f"{partes}INTEIRO TEOR\nRelator: X\nRelatório:\n{voto}\nEmenta:\n{partes}EMENTA: {{E}}\nACÓRDÃO\nVistos.\nProclamação da decisão:\nÀ unanimidade de votos, negou-se provimento ao recurso\nMagistrados: [A]", "Olinda", "e Pernambuco"), "https://x#chave=9"),
+            "TJRO": (monta(f"Polo Ativo:\nMARIA SIQUEIRA LOPES\nPolo Passivo:\nBANCO EXEMPLO S.A.\n{voto}\nÉ como voto.\n\nEMENTA\n\n{{E}}\n\nACÓRDÃO\n\nVistos, acordam os Magistrados da 1ª Câmara Cível do Tribunal de Justiça do Estado de Rondônia, na conformidade da ata de julgamentos e das notas taquigráficas, em,\nRECURSO CONHECIDO E NAO PROVIDO A UNANIMIDADE, NOS TERMOS DO VOTO DO RELATOR.\n\nPorto Velho, 8 de maio de 2024", "Vilhena", "e Rondônia"), "https://x#id_processo_documento=7"),
+            "TJRN": (monta(f"Polo ativo\nMARIA SIQUEIRA LOPES\nAdvogado(s)\n:\nX\nPolo passivo\nBANCO EXEMPLO S.A.\nEMENTA\n: {{E}}\n{ac}{voto}", "Mossoró", "o Rio Grande do Norte"), "https://x/#hit=ab-C_1"),
+            "TJES": (monta(f"ESTADO DO ESPÍRITO SANTO\n{partes}EMENTA\nESTADO DO ESPÍRITO SANTO\nPODER JUDICIÁRIO\nGabinete\n{partes}RELATOR: X\nEMENTA: {{E}}\n______________\nACÓRDÃO\nDecisão\n: À unanimidade, conhecer e negar provimento ao recurso, nos termos do voto do Relator.\nÓrgão julgador vencedor\n: X\n{voto}", "Serra", "o Espírito Santo"), "https://x/#id=5&core=pje2g"),
+            "TJPA": (monta(f"{partes}EMENTA\n{{E}}\n{ac}{voto}", "Marabá", "o Pará"), "https://jurisprudencia.tjpa.jus.br/documento/33"),
+            "TJPI": (monta(f"Ementa\nEMENTA: {{E}}\n(TJPI -\nAPELAÇÃO CÍVEL\n1 -\nRelator: X -\n1ª Câmara\n- Data 19/04/2023\n)\nAcórdão\n{partes}EMENTA\n{{E}}\n{ac}{voto}", "Picos", "o Piauí"), "https://jurisprudencia.tjpi.jus.br/jurisprudences/44/public"),
+            "TJAC": (monta(f"Apelante\n: Maria Siqueira Lopes.\nApelado\n: Banco Exemplo S.A.\nAssunto\n: Contratos\n________________________\n{{E}}\nPara conferir o original, acesse o site https://x e código Y.\nEste documento é cópia do original.\nfls. 2\nVistos, relatados, ACORDAM os Desembargadores da 1ª Câmara Cível do Tribunal de Justiça do Estado do Acre, à unanimidade, negar provimento ao recurso, nos termos do voto.\n{voto}", "Xapuri", "o Acre"), "https://esaj.tjac.jus.br/cposg5/show.do?processo.codigo=P1&processo.foro=900"),
+        }
+        self.assertEqual(set(casos) | {"TJMT"}, set(repojus.TRIBUNAIS))
+        cidades = dict(TJCE="Sobral, Estado do Ceará", TJPE="Olinda, Estado de Pernambuco", TJRO="Vilhena, Estado de Rondônia", TJRN="Mossoró, Estado do Rio Grande do Norte", TJES="Serra, Estado do Espírito Santo", TJPA="Marabá, Estado do Pará", TJPI="Picos, Estado do Piauí", TJAC="Xapuri, Estado do Acre")
+        for sigla, (texto, url) in casos.items():
+            with self.subTest(sigla):
+                reg, motivo = r(sigla, texto, url)
+                self.assertIsNone(motivo)
+                self.assertTrue(reg["ementa"].startswith("APELAÇÃO CÍVEL. PLANO DE SAÚDE."), reg["ementa"][:90])
+                self.assertIn(f"Comarca de {cidades[sigla]}.", reg["ementa"])  # cidade e Estado não são gente
+                self.assertTrue(reg["ementa"].endswith("."), reg["ementa"][-80:])
+                self.assertNotIn("SIQUEIRA", reg["ementa"] + (reg["decisao"] or ""))
+                self.assertNotIn("OUTRO PROCESSO", reg["ementa"])
+                self.assertEqual(reg["resultado"], "negou")
+                self.assertRegex(reg["decisao"], "(?i)n[ãe]o provido|negar provimento|negou-se provimento")
+                self.assertEqual(repojus.refazer(sigla, reg["ementa"], reg["decisao"], reg["orgao"], reg["classe"]), (reg["ementa"], reg["decisao"], reg["materia"], reg["resultado"]))  # rodar de novo não muda
+        self.assertEqual(r("TJPA", *casos["TJPA"])[0]["link"], "https://jurisprudencia.tjpa.jus.br/documento/33")
+        self.assertEqual(r("TJAC", *casos["TJAC"])[0]["uid"], "TJAC-P1-2024-05-08")
+        sem_data = r("TJPI", *casos["TJPI"], julgado="")[0]
+        self.assertEqual((sem_data["julgado"], sem_data["publicado"]), ("", "2024-05-10"))  # o site diz "publicado em"
+        # só a ementa de outro processo, transcrita no voto: melhor ficar de fora
+        self.assertIsNone(r("TJCE", f"{partes}ACÓRDÃO: Vistos.\n{voto}", "https://x/#id=1_3")[0])
+        self.assertIsNone(r("TJES", f"{partes}EMENTA\nVOTO SERVINDO COMO EMENTA.\n{ac}{voto}", "https://x/#id=6", orgao="Turma Recursal - 1ª Turma")[0])
+        self.assertEqual([repojus.resultado_da_ata(x) for x in ("PRELIMINARES REJEITADAS. NO MÉRITO, RECURSO PROVIDO", "RECURSO CONHECIDO E PARCIALMENTE PROVIDO", "RECURSO DO AUTOR PROVIDO E DO RÉU NÃO PROVIDO")], ["aceitou", "em_parte", "nao_identificado"])
 
     def test_tema_da_relevancia_vem_sem_tipo(self):
         from precedentes_stj import ler_temas

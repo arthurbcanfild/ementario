@@ -68,7 +68,8 @@ def apagar(texto, nomes):
     for n in sorted(nomes, key=len, reverse=True):
         p = [x for x in n.split() if x.lower() not in ("de", "da", "do", "das", "dos", "e")]
         if len(p) > 2:
-            texto = re.sub(r"(?i)(?<![\wÀ-ÿ])" + r"\s+(?:(?:d[aeo]s?|e)\s+)?".join(map(re.escape, p)) + r"(?![\wÀ-ÿ])", "[nome omitido]", texto)
+            texto = re.sub(r"(?i)(?<![\wÀ-ÿ])" + r"\s+(?:(?:d[aeo]s?|e)\s+)?".join(map(re.escape, p)) + r"(?![\wÀ-ÿ])",
+                           lambda m: m[0] if tjba._DE_LUGAR.search(m.string[max(0, m.start() - 26):m.start()]) else "[nome omitido]", texto)
     return texto
 
 
