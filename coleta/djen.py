@@ -8,6 +8,7 @@ Uso: python3 coleta/djen.py baixar TRT12 PASTA [--desde AAAA-MM-DD]
 """
 import argparse
 import datetime
+import difflib
 import glob
 import gzip
 import html
@@ -184,6 +185,8 @@ def separar(texto):
     sessao = re.search(r"(?i)sess[ãa]o[^.]{0,80}?\b(\d{1,2})\s?[º°]?\s+de\s+([a-zç]+)\s+de\s+(20\d\d)", ultimo)
     mes = sessao and _MESES.get(regras.sem_acento(sessao[2]).lower())
     dia = f"{sessao[3]}-{mes:02}-{int(sessao[1]):02}" if mes else None
+    # ressalva de quem votou, no meio do resultado
+    decisao = re.sub(r"(?<=\.) (?:[OA]s? )(?:Exm[oa]s?\.? )?(?:Desembargador|Ju[ií]z)[^.]*\.", "", decisao)
     return _TITULO_DE_JUIZ.sub("", regras.juntar(nome)).strip(" ,.-"), ementa, decisao[:1].upper() + decisao[1:], dia, _PARTE.split(regras.juntar(topo[:rotulos[0].start()]))[1:]
 
 
@@ -193,7 +196,18 @@ _MESES = {m: i for i, m in enumerate("janeiro fevereiro marco abril maio junho j
 def refazer(ementa, decisao):
     e = regras.esconder_pessoas(tjba.esconder(regras.sem_rotulo(ementa), None, "Trabalho")[0])
     d = regras.esconder_na_decisao(decisao, ementa) if decisao else decisao
-    return e, d, *superiores.classificar(e, d, "", "", "TST")
+    materia, resultado = superiores.classificar(e, d, "", "", "TST")
+    if resultado == "nao_identificado" and re.search(r"(?i)acolh[êe]-los parcialmente|ju[íi]zo de adequa[çc]", d or ""):
+        resultado = "outro"  # só esclarece ou só reexamina, sem mexer no que foi decidido
+    return e, d, materia, resultado
+
+
+def _orgao(x):
+    """A turma que julgou. Às vezes o diário traz o gabinete ou o setor que publicou; o acórdão diz a turma."""
+    o = x["nomeOrgao"]
+    if not re.search(r"(?i)turma|pleno|se[çc][ãa]o|n[úu]cleo", o) and (m := re.search(r"(?i)acordam?\s+(?:os\s+)?membros\s+d[aeo]\s+(\d+ª\s+Turma|Tribunal Pleno|Se[çc][ãa]o Especializada \d)", texto_limpo(x["texto"]))):
+        o = regras.juntar(m[1])
+    return tjba.titulo(o) if o.isupper() else o
 
 
 def converter(sigla, x):
@@ -207,18 +221,21 @@ def converter(sigla, x):
     if len(ementa) > 12000:
         return None, "ementa longa demais: o corte falhou"
     publicado = x["data_disponibilizacao"][:10]
-    if dia and not "2015" < dia <= publicado:
+    # a sessão é de poucas semanas antes; quando o texto erra o ano, vale só a data da publicação
+    if dia and not (datetime.date.fromisoformat(publicado) - datetime.timedelta(200)).isoformat() < dia <= publicado:
         dia = None
     pessoas = [d["nome"] for d in x["destinatarios"] if d.get("nome")]
     if any(tjba._INICIAIS.match(n.strip()) for n in pessoas):
         return None, "partes só com iniciais: corre em sigilo"
     advogados = [a["advogado"]["nome"] for a in x.get("destinatarioadvogados") or [] if (a.get("advogado") or {}).get("nome")]
     nomes = repojus.gente([n for c in cabecalho for n in re.split(r",\s*", c)] + pessoas + advogados)
+    # "OI S.A. - EM RECUPERAÇÃO JUDICIAL" e "MASSA FALIDA DE": a condição da empresa não é nome de gente
+    nomes = {n for n in nomes if not re.search(r"(?i)recupera|judicia|fal[iêe]nc?i|massa|liquida[çc]|extin", n)}
     decisao = superiores.so_a_decisao(repojus.apagar(decisao, nomes), ementa)
     e, d, materia, resultado = refazer(repojus.apagar(ementa, nomes), decisao)
     classe = tjba.titulo(x["nomeClasse"].upper())
     processo = f"{classe} {x['numeroprocessocommascara']}"
-    return dict(uid=f"{sigla}-{x['id']}", chave=base.chave(sigla, processo, dia or "", ementa), tribunal=sigla, processo=processo, classe=classe, orgao=tjba.titulo(x["nomeOrgao"]) if x["nomeOrgao"].isupper() else x["nomeOrgao"],
+    return dict(uid=f"{sigla}-{x['id']}", chave=base.chave(sigla, processo, dia or "", ementa), tribunal=sigla, processo=processo, classe=classe, orgao=_orgao(x),
                 relator=tjba.titulo(relator.upper()), julgado=dia or "", publicado=publicado, ementa=e, decisao=d or None, materia=materia, resultado=resultado, link=x["link"],
                 fonte="Diário de Justiça Eletrônico Nacional (CNJ)"), None
 
@@ -230,13 +247,19 @@ def _dia(a):
 
 
 def acertar_relatores(con):
-    """O mesmo nome vem com e sem acento: fica a forma acentuada."""
-    formas = {}
-    for (r,) in con.execute("SELECT DISTINCT relator FROM acordaos"):
-        formas.setdefault(regras.sem_acento(r).lower(), []).append(r)
-    for f in formas.values():
-        certo = max(f, key=lambda r: (sum(ord(c) > 127 for c in r), r))
-        con.executemany("UPDATE acordaos SET relator=? WHERE relator=?", [(certo, r) for r in f if r != certo])
+    """O mesmo nome vem com e sem acento, com o título colado ou com erro de digitação: fica a forma acentuada de quem mais aparece."""
+    claro = lambda r: re.sub(r"[^a-z ]", " ", regras.sem_acento(r).lower())
+    vezes, formas = {}, {}
+    for r, n in con.execute("SELECT relator, count(*) FROM acordaos GROUP BY 1"):
+        vezes[claro(r)] = vezes.get(claro(r), 0) + n
+        formas.setdefault(claro(r), []).append(r)
+    certos = {k: max(f, key=lambda r: (sum(ord(c) > 127 for c in r), r)) for k, f in formas.items()}
+    conhecidos = [k for k, n in vezes.items() if n >= 30]
+    for k, f in formas.items():
+        dono = k
+        if vezes[k] < 30:
+            dono = next((c for c in conhecidos if c in k), None) or next(iter(difflib.get_close_matches(k, conhecidos, 1, 0.88)), k)
+        con.executemany("UPDATE acordaos SET relator=? WHERE relator=?", [(certos[dono], r) for r in f if r != certos[dono]])
 
 
 def importar(sigla, pasta, destino):

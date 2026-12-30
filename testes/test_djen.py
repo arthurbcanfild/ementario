@@ -63,6 +63,23 @@ class Trt12(unittest.TestCase):
         d = djen.separar_dia([a, b, {"tipoDocumento": "Notificação", "texto": "x", "numero_processo": "1"}])
         self.assertEqual((len(d), [x["nome"] for x in d[0]["destinatarios"]]), (1, ["MARCELO SOUZA PEREIRA", "LOJA DE TESTE LTDA"]))
 
+    def test_empresa_em_recuperacao(self):
+        r = djen.converter("TRT12", acordao("EMPRESA EM RECUPERAÇÃO JUDICIAL. GARANTIA DO JUÍZO. A garantia integral é exigida da empresa em recuperação judicial.",
+                                            destinatarios=[{"nome": "LOJA DE TESTE S.A. - EM RECUPERACAO JUDICIAL"}, {"nome": "MARCELO SOUZA PEREIRA"}]))[0]
+        self.assertNotIn("omitido", r["ementa"])
+
+    def test_ano_errado_na_sessao(self):
+        x = acordao(); x["texto"] = x["texto"].replace(f"5 de março de {ANO}", f"5 de março de {ANO - 1}")
+        r = djen.converter("TRT12", x)[0]
+        self.assertEqual((r["julgado"], r["publicado"]), ("", f"{ANO}-03-11"))
+
+    def test_ressalva_no_meio(self):
+        r = djen.converter("TRT12", acordao(decidiu="NEGAR-LHE PROVIMENTO. O Desembargador do Trabalho Fulano de Tal acompanha com ressalvas"))[0]
+        self.assertTrue(r["decisao"].endswith("NEGAR-LHE PROVIMENTO."), r["decisao"])
+
+    def test_turma_do_acordao(self):
+        self.assertEqual(djen.converter("TRT12", acordao(nomeOrgao="OJ de Análise de Recurso"))[0]["orgao"], "3ª Turma")
+
     def test_reprocessar_nao_muda(self):
         import reprocessar
         r = djen.converter("TRT12", acordao())[0]
