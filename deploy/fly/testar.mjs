@@ -48,9 +48,7 @@ if (process.env.VALIDAR_TEMAS === "1") {
   }
   // Primeira e última página do catálogo, mais uma do meio.
   for (const t of new Set([temas[0], temas.at(-1), temas[Math.floor(temas.length / 2)]])) {
-    const detalhe = await ler("dados/entendimentos/" + t.slug + ".json");
-    assert.equal(detalhe.status, 200);
-    const dados = await detalhe.json();
+    const dados = await fonteWeb(new URL("dados/", raiz).href, 15000).tema(t.slug);
     assert.equal(dados.slug, t.slug); assert.equal(dados.total, t.total);
     assert.equal((await ler(paginaTema(t.slug))).status, 200);
   }

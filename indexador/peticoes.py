@@ -1,7 +1,7 @@
 """Monta site/peticoes/indice.json e fontes.json (o texto oficial de cada artigo e súmula que as petições citam).
 Uso: python3 indexador/peticoes.py PASTA_DAS_LEIS   (HTML das leis baixado do site da Câmara, um arquivo por sigla: CDC.html, CC.html…)
 As súmulas e temas vêm de dados/precedentes. Nada é digitado: o que não for achado aqui, para com erro."""
-import glob, html, json, re, sys
+import glob, html, json, os, re, sys, zlib
 
 LEIS = {
     "CDC": ("Código de Defesa do Consumidor (Lei 8.078/1990)", "do CDC", "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8078-11-setembro-1990-365086-normaatualizada-pl.html"),
@@ -109,13 +109,20 @@ def main(pasta):
     print(len(indice), "modelos,", len(saida), "leis e súmulas")
 
 
+def ler_tema(pasta, slug):
+    """A página pronta de um tema, compactada (.bin) ou em .json."""
+    if os.path.exists(f"{pasta}/{slug}.bin"):
+        return json.loads(zlib.decompress(open(f"{pasta}/{slug}.bin", "rb").read(), -15))
+    return json.load(open(f"{pasta}/{slug}.json", encoding="utf-8"))
+
+
 def conferir_trechos(pasta):
     """Cada trecho citado precisa estar, letra por letra, na ementa publicada em entendimentos/<slug>.json."""
     junto, ruins, total = (lambda t: re.sub(r"\s+", " ", t).strip()), 0, 0
     for f in sorted(glob.glob("site/peticoes/*.json")):
         nome = f.rsplit("/", 1)[-1]
         if nome in ("indice.json", "fontes.json"): continue
-        m = json.load(open(f, encoding="utf-8")); ementas = {d["uid"]: junto(d["ementa"]) for d in json.load(open(f"{pasta}/{m.get('tema', m['slug'])}.json", encoding="utf-8"))["docs"]}
+        m = json.load(open(f, encoding="utf-8")); ementas = {d["uid"]: junto(d["ementa"]) for d in ler_tema(pasta, m.get("tema", m["slug"]))["docs"]}
         for lado in ("autor", "reu"):
             for a in m[lado]["argumentos"]:
                 for uid, t in a["trechos"].items():

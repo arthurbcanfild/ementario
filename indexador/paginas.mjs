@@ -1,5 +1,5 @@
 // Prepara as páginas para publicar: cartão do link (WhatsApp, redes, buscadores), um endereço próprio para cada tema, com o resumo já escrito, e o mapa do site.
-import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url";
+import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url"; import { inflateRawSync } from "node:zlib";
 import { CONFIG } from "../site/config.js"; import { OFICIAL, GOOGLE } from "../site/oficial.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { listaTemas } from "../site/pecas.js"; import { htmlModelos } from "../site/modelos.js"; import { htmlInicio, htmlNumeros } from "../site/inicio.js";
 
 // Mesma lista de páginas públicas para a montagem e o sitemap. Pasta e modelo de tema não são indexáveis.
@@ -129,12 +129,18 @@ export function montarEnunciados(cjf, outras, foruns = null) {
   return { atualizado: [cjf?.atualizado, ...Object.values(outras ?? {}).map((o) => o?.atualizado)].filter(Boolean).sort().at(-1) ?? "", fontesForuns: novos.fontes, itens: itens.concat(novos.itens) };
 }
 
+// A página pronta de um tema, compactada (indexador/compactar_temas.mjs) ou não.
+export function lerTema(dados, slug) {
+  const f = path.join(dados, "entendimentos", slug), b = fs.existsSync(f + ".bin") ? inflateRawSync(fs.readFileSync(f + ".bin")) : fs.readFileSync(f + ".json");
+  return JSON.parse(b.toString("utf8"));
+}
+
 export function publicarPaginas(pasta = "dados/pronto") {
   const ler = (f) => fs.readFileSync(path.join(pasta, f), "utf8"), gravar = (f, h) => fs.writeFileSync(path.join(pasta, f), h);
   const modelo = ler("tema.html"), { temas } = JSON.parse(ler("dados/entendimentos/indice.json")), cobertura = JSON.parse(ler("dados/cobertura.json")), modelos = JSON.parse(ler("peticoes/indice.json"));
   const mapa = [];
   for (const t of temas) {
-    const f = paginaTema(t.slug), T = JSON.parse(ler(`dados/entendimentos/${t.slug}.json`));
+    const f = paginaTema(t.slug), T = lerTema(path.join(pasta, "dados"), t.slug);
     gravar(f, comCartao(comResumo(paginaDoTema(modelo, T), T), f, { tema: T }));
     mapa.push([f]);
   }
