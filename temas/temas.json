@@ -1958,7 +1958,8 @@
   },
   "partes": {
    "autor": "consumidor(?:a|es)?|cliente|titular|mutuari[oa]s?|correntista|aposentad[oa]|pensionista|segurad[oa]",
-   "reu": "bancos?|casa bancaria|instituic(?:ao|oes) (?:financeira|bancaria)s?|financeira"
+   "reu": "bancos?|casa bancaria|instituic(?:ao|oes) (?:financeira|bancaria)s?|financeira",
+   "invertido": "^(?!.{0,400}(?:(?:acao|demanda|pretensao)(?: civil| ordinaria)? (?:de |ordinaria )?(?:repactuacao|revis|declarat|obrigacao|indeniz|repeticao|anulat|inexist|restituicao|exigir|exibicao|prestacao|consignacao)|revisional)).{0,600}(?:busca e apreensao|monitoria|acao de cobranca|execucao de titulo)"
   },
   "nomes": {
    "autor": "Consumidor",
@@ -3026,7 +3027,8 @@
   },
   "partes": {
    "autor": "locador(?:a|es)?|proprietari[oa]s?|administradora|imobiliaria",
-   "reu": "locatari[oa]s?|inquilin[oa]s?|fiador(?:a|es)?"
+   "reu": "locatari[oa]s?|inquilin[oa]s?|fiador(?:a|es)?",
+   "invertido": "^.{0,260}acao de (?:indenizacao|obrigacao|revisao|restituicao|consignacao)"
   },
   "nomes": {
    "autor": "Proprietário",
@@ -4918,7 +4920,8 @@
   },
   "partes": {
    "autor": "alimentand[oa]s?|exequentes?|net[oa]s?|credor[ae]?s?",
-   "reu": "alimentantes?|avos?|avo patern[oa]|avo matern[oa]|executad[oa]s?|demandad[oa]s?"
+   "reu": "alimentantes?|avos?|avo patern[oa]|avo matern[oa]|executad[oa]s?|demandad[oa]s?",
+   "invertido": "^.{0,600}exonera"
   },
   "nomes": {
    "autor": "Quem pede a pensão",
@@ -7076,7 +7079,8 @@
   },
   "partes": {
    "autor": "consumidor(?:a|es)?|cliente|titular|autor(?:a|es)?|devedor(?:a|es)?|mutuari[oa]s?",
-   "reu": "bancos?|instituic(?:ao|oes) financeiras?|financeira|credor(?:a|es)?|cooperativa"
+   "reu": "bancos?|instituic(?:ao|oes) financeiras?|financeira|credor(?:a|es)?|cooperativa",
+   "invertido": "^(?!.{0,400}(?:(?:acao|demanda|pretensao)(?: civil| ordinaria)? (?:de |ordinaria )?(?:repactuacao|revis|declarat|obrigacao|indeniz|repeticao|anulat|inexist|restituicao|exigir|exibicao|prestacao|consignacao)|revisional)).{0,600}(?:busca e apreensao|monitoria|acao de cobranca|execucao de titulo)"
   },
   "nomes": {
    "autor": "Quem deve",
@@ -7796,7 +7800,8 @@
   },
   "partes": {
    "autor": "devedor(?:a)?(?: fiduciante)?|fiduciante|mutuari[oa]|autor(?:a)?|comprador(?:a)?",
-   "reu": "banco|credor(?:a)?(?: fiduciari[oa])?|instituicao financeira|cooperativa|caixa|re\\b|reu|arrematante|incorporadora"
+   "reu": "banco|credor(?:a)?(?: fiduciari[oa])?|instituicao financeira|cooperativa|caixa|re\\b|reu|arrematante|incorporadora",
+   "invertido": "^.{0,400}(?:imissao (?:de|na) posse|reintegracao (?:de|na) posse)"
   },
   "nomes": {
    "autor": "Quem financiou",
@@ -10984,7 +10989,8 @@
   },
   "partes": {
    "autor": "consumidor(?:a|es)?|autor(?:a|es)?|cliente",
-   "reu": "banco|instituicao financeira|fornecedor|empresa|operadora|concessionaria|seguradora"
+   "reu": "banco|instituicao financeira|fornecedor|empresa|operadora|concessionaria|seguradora",
+   "invertido": "^(?!.{0,400}(?:(?:acao|demanda|pretensao)(?: civil| ordinaria)? (?:de |ordinaria )?(?:repactuacao|revis|declarat|obrigacao|indeniz|repeticao|anulat|inexist|restituicao|exigir|exibicao|prestacao|consignacao)|revisional)).{0,600}(?:busca e apreensao|monitoria|acao de cobranca|execucao de titulo)"
   },
   "nomes": {
    "autor": "Consumidor",
@@ -11349,7 +11355,8 @@
   },
   "partes": {
    "autor": "consumidor(?:a|es)?|usuario|condominio|autor(?:a|es)?",
-   "reu": "concessionaria|companhia|casan|samae|empresa|municipio|autarquia"
+   "reu": "concessionaria|companhia|casan|samae|empresa|municipio|autarquia",
+   "invertido": "^(?!.{0,400}(?:(?:acao|demanda|pretensao)(?: civil| ordinaria)? (?:de |ordinaria )?(?:repactuacao|revis|declarat|obrigacao|indeniz|repeticao|anulat|inexist|restituicao|exigir|exibicao|prestacao|consignacao)|revisional)).{0,600}(?:busca e apreensao|monitoria|acao de cobranca|execucao de titulo)"
   },
   "nomes": {
    "autor": "Consumidor ou condomínio",
@@ -11756,7 +11763,8 @@
   },
   "partes": {
    "autor": "consumidor(?:a|es)?|mutuari|financiado|autor(?:a|es)?",
-   "reu": "banco|instituicao financeira|financeira|seguradora|cooperativa"
+   "reu": "banco|instituicao financeira|financeira|seguradora|cooperativa",
+   "invertido": "^(?!.{0,400}(?:(?:acao|demanda|pretensao)(?: civil| ordinaria)? (?:de |ordinaria )?(?:repactuacao|revis|declarat|obrigacao|indeniz|repeticao|anulat|inexist|restituicao|exigir|exibicao|prestacao|consignacao)|revisional)).{0,600}(?:busca e apreensao|monitoria|acao de cobranca|execucao de titulo)"
   },
   "nomes": {
    "autor": "Consumidor",
@@ -11844,7 +11852,8 @@
   },
   "partes": {
    "autor": "consumidor(?:a|es)?|mutuari|devedor(?:a|es)?|autor(?:a|es)?",
-   "reu": "banco|instituicao financeira|financeira|cooperativa"
+   "reu": "banco|instituicao financeira|financeira|cooperativa",
+   "invertido": "^(?!.{0,400}(?:(?:acao|demanda|pretensao)(?: civil| ordinaria)? (?:de |ordinaria )?(?:repactuacao|revis|declarat|obrigacao|indeniz|repeticao|anulat|inexist|restituicao|exigir|exibicao|prestacao|consignacao)|revisional)).{0,600}(?:busca e apreensao|monitoria|acao de cobranca|execucao de titulo)"
   },
   "nomes": {
    "autor": "Cliente ou devedor",
@@ -11925,7 +11934,8 @@
   },
   "partes": {
    "autor": "consumidor(?:a|es)?|devedor(?:a|es)?|mutuari|autor(?:a|es)?",
-   "reu": "banco|instituicao financeira|financeira|cooperativa"
+   "reu": "banco|instituicao financeira|financeira|cooperativa",
+   "invertido": "^(?!.{0,400}(?:(?:acao|demanda|pretensao)(?: civil| ordinaria)? (?:de |ordinaria )?(?:repactuacao|revis|declarat|obrigacao|indeniz|repeticao|anulat|inexist|restituicao|exigir|exibicao|prestacao|consignacao)|revisional)).{0,600}(?:busca e apreensao|monitoria|acao de cobranca|execucao de titulo)"
   },
   "nomes": {
    "autor": "Cliente ou devedor",
@@ -12062,7 +12072,8 @@
   },
   "partes": {
    "autor": "correntista|cliente|consumidor(?:a|es)?|autor(?:a|es)?",
-   "reu": "banco|instituicao financeira|cooperativa"
+   "reu": "banco|instituicao financeira|cooperativa",
+   "invertido": "^(?!.{0,400}(?:(?:acao|demanda|pretensao)(?: civil| ordinaria)? (?:de |ordinaria )?(?:repactuacao|revis|declarat|obrigacao|indeniz|repeticao|anulat|inexist|restituicao|exigir|exibicao|prestacao|consignacao)|revisional)).{0,600}(?:busca e apreensao|monitoria|acao de cobranca|execucao de titulo)"
   },
   "nomes": {
    "autor": "Correntista",
@@ -12887,7 +12898,8 @@
   },
   "partes": {
    "autor": "filh[oa]|autor(?:a|es)?|menor",
-   "reu": "pai|mae|genitor(?:a)?|reu|re"
+   "reu": "pai|mae|genitor(?:a)?|reu|re",
+   "invertido": "^.{0,600}(?:negatoria|anulatoria de (?:registro|paternidade))"
   },
   "nomes": {
    "autor": "Filho",

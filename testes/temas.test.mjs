@@ -200,3 +200,24 @@ test("título do acórdão: número de artigo ou de tema com milhar não é o it
   assert.ok(tituloServe(stj, /489 e$/, /sumula 7/), "o corte antigo continua valendo para o que já entrava");
   assert.ok(!tituloServe(stj, /plano de saude/, /sumula 7/));
 });
+
+test("quem recorreu: recurso dos dois lados não vai para um só, e recurso já julgado antes não conta", () => {
+  // no crime
+  assert.equal(quemCriminal("Apelação Criminal", "TRÁFICO. RECURSOS DOS RÉUS E DO MINISTÉRIO PÚBLICO. Pena mantida."), null);
+  assert.equal(quemCriminal("Apelação Criminal", "I. Caso em exame. Apelações criminais interpostas pelo Ministério Público e por dois acusados contra sentença condenatória."), null);
+  assert.equal(quemCriminal("Embargos de Declaração Criminal", "DIREITO PENAL. EMBARGOS DE DECLARAÇÃO. Embargos de declaração opostos pelo Ministério Público contra acórdão que deu parcial provimento à apelação interposta pelo réu."), "mp");
+  assert.equal(quemCriminal("AgRg no HC", "Agravo regimental interposto contra decisão que deu provimento ao agravo ministerial. A defesa sustenta falta de provas."), "defesa");
+  assert.equal(quemCriminal("HC", "A ordem anterior caiu no recurso interposto pelo Ministério Público. Habeas corpus denegado."), "defesa");
+  assert.equal(quemCriminal("Apelação Criminal", "Ausência de recurso ministerial quanto à pena. Recurso da defesa provido."), "defesa");
+  // fora do crime
+  const banco = { autor: "consumidor(?:a|es)?|autor(?:a)?", reu: "banco|instituicao financeira", invertido: "acao de cobranca" };
+  assert.equal(quemCivel("Apelação", "INDENIZAÇÃO. RECURSOS DA AUTORA, DO BANCO E DA CONSTRUTORA. Dano moral.", banco), null);
+  assert.equal(quemCivel("Apelação", "Apelações cíveis interpostas pela parte ré e pela parte autora contra sentença.", banco), null);
+  assert.equal(quemCivel("Apelação", "RECURSO DA AUTORA DESPROVIDO. RECURSO DA CEDENTE PROVIDO.", banco), null);
+  assert.equal(quemCivel("Apelação", "INDENIZAÇÃO. INSURGÊNCIA DA AUTORA. RECURSO DA AUTORA PROVIDO.", banco), "autor");
+  assert.equal(quemCivel("Apelação", "AÇÃO DE COBRANÇA. INSURGÊNCIA DA RÉ. Juros mantidos.", banco), "autor", "na cobrança, a ré é a consumidora");
+  assert.equal(quemCivel("Apelação", "AÇÃO DE COBRANÇA. INSURGÊNCIA DA PARTE AUTORA. Juros mantidos.", banco), "reu", "na cobrança, quem entrou com a ação é o banco");
+  const penhora = { autor: "executad[oa]|devedor(?:a)?", reu: "exequente|credor(?:a)?" };
+  assert.equal(quemCivel("Agravo de Instrumento", "PENHORA. INSURGÊNCIA DO EXECUTADO. Valor liberado.", penhora), "autor");
+  assert.equal(quemCivel("Agravo de Instrumento", "PENHORA. RECURSO DA PARTE EXEQUENTE. Bloqueio mantido.", penhora), "reu");
+});
