@@ -44,6 +44,16 @@ class Militar(unittest.TestCase):
             ("CONSELHO DE JUSTIFICAÇÃO. Julgado improcedente, para considerar o oficial justificado das condutas do libelo.", "Conselho de Justificação", "negou")):
             self.assertEqual(m.resultado(ementa, classe), r, ementa)
 
+    def test_resultado_no_fim_da_ementa(self):
+        for ementa, r in (
+            ("APELAÇÃO. DEFESA E MINISTÉRIO PÚBLICO MILITAR. Tese afastada. Negado provimento aos apelos defensivo e ministerial. Decisão unânime.", "negou"),
+            ("APELAÇÃO. DESERÇÃO. Desprovido o recurso da defesa. Provido o apelo ministerial. Decisão por maioria.", "outro"),
+            ("APELAÇÃO. FURTO. A atenuante não autoriza o provimento do pedido. Apelo parcialmente provido. Unanimidade.", "em_parte"),
+            ("CORREIÇÃO PARCIAL. ERRO DE PROCEDIMENTO. Correição parcial deferida. Decisão unânime.", "aceitou"),
+            ("EMBARGOS DE DECLARAÇÃO. OMISSÃO. Embargos de declaração conhecidos e rejeitados. Unânime.", "negou"),
+            ("AGRAVO INTERNO. PRAZO. Agravo interno não conhecido. Decisão unânime.", "nao_conheceu")):
+            self.assertEqual(m.resultado(ementa, "Apelação Criminal"), r, ementa)
+
     def test_base_pronta_nao_muda_ao_reprocessar(self):
         with tempfile.TemporaryDirectory() as d:
             with open(f"{d}/stm.csv", "w", encoding="utf-8", newline="") as f:

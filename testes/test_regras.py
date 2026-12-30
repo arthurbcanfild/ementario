@@ -311,6 +311,33 @@ class Resultado(unittest.TestCase):
         self.assertEqual(d, "por unanimidade, negar provimento ao recurso")
 
 
+    def test_escrita_dos_tribunais(self):
+        for ementa, r in (
+            ("RECURSO INOMINADO. CONSUMIDOR. Sentença mantida pelos próprios fundamentos, conforme o artigo 46 da Lei 9.099/95.Recurso improvido.", "negou"),
+            ("RECURSO INOMINADO. DANO MORAL. SENTENÇA DE ORIGEM MANTIDA POR SEUS TERMOS. ART. 46 DA LEI 9.099/95.", "negou"),
+            ("EMBARGOS DE DECLARAÇÃO. OMISSÃO. NÃO OCORRÊNCIA. RECURSONÃO CONHECIDO.", "nao_conheceu"),
+            ("APELAÇÃO CÍVEL. EMPRÉSTIMO. Não há vício e o pedido de danos morais fica afastado.- Apelo conhecido e não provido.", "negou"),
+            ("EMBARGOS DE DECLARAÇÃO. REDISCUSSÃO. EMBARGOS CONHECIDOS E REJEITADOS.", "negou")):
+            self.assertEqual(regras_tj.resultado(ementa), r, ementa)
+
+    def test_bahia_decide_no_meio_do_texto(self):
+        fim = " Sem custas e honorários. Salvador, data registrada no sistema. Juíza Relatora"
+        for meio, r in (
+            ("Ante o exposto, decido, monocraticamente, CONHECER e NEGAR PROVIMENTO ao recurso interposto, condenando ao pagamento de custas.", "negou"),
+            ("Ante o exposto, decido monocraticamente CONHECER e DAR PARCIAL PROVIMENTO ao recurso interposto, para declarar a inexigibilidade dos débitos.", "em_parte"),
+            ("Ante o exposto, decido negar seguimento ao recurso, por ser intempestivo.", "negou"),
+            ("Assim, voto no sentido de conhecer e dar provimento ao recurso, para reduzir o valor.", "aceitou")):
+            self.assertEqual(tjba.classificar("RECURSO INOMINADO. SERVIÇO ESSENCIAL. " + meio + fim, None, "Primeira Turma Recursal", "Recurso Inominado")[1], r, meio)
+
+    def test_nome_que_nao_e_de_parte(self):
+        for t in ("Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP) contra a decisão",
+                  "(TJPR - 11ª Câmara Cível - Rel.: Des.(a) Lenice Fictícia, 7ª Câmara Cível, j. 29.03.2020)"):
+            self.assertEqual(regras_tj.esconder(t), t)
+        self.assertEqual(regras.devolver("PESQUISAS EDUCACIONAIS [nome omitido] - INEP"), "PESQUISAS EDUCACIONAIS ANÍSIO TEIXEIRA - INEP")
+        self.assertEqual(tjba.pessoas(["Mato Grosso do Sul", "Fulana Fictoni Prado"]), {"Fulana Fictoni Prado"})
+        self.assertEqual(tjba.apagar("o Município de Coronel Fictício e o autor Coronel Fictício", ["Coronel Fictício"]), "o Município de Coronel Fictício e o autor [nome omitido]")
+
+
 class Materia(unittest.TestCase):
     def test_ramos(self):
         for esperado, texto in (
