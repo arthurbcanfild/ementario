@@ -40,6 +40,9 @@ _CAUDA = re.compile(r"\b(?:ESTADO DE MATO GROSSO\W+PODER JUDICI[ÁA]RIO|(?:PODER
                     r"|(?:PRIMEIRA|SEGUNDA|TERCEIRA|QUARTA|QUINTA) C[ÂA]MARA (?:DE DIREITO (?:PRIVADO|P[ÚU]BLICO(?: E COLETIVO)?)|CRIMINAL)\W+(?:RECURSO|AGRAVO|APELA|EMBARGOS|HABEAS|REMESSA|MANDADO|CONFLITO)[^;]{0,80}?\d{6}"
                     # ou o relatório inteiro: "R E L A T Ó R I O EXMO. SR. DES. ... Egrégia Câmara: Trata-se de"
                     r"|(?<!\bI\. )(?<!\b1\. )R ?[Ee] ?[Ll] ?[Aa] ?[Tt] ?[ÓóOo] ?[Rr] ?[Ii] ?[Oo]\b\W*(?:EXM|Ex[ma]|DES\b|Des\b|(?i:egr[ée]gi|colend|eminente|ilustre|srs?\b|senhor|trata-se|cuida-se|vistos)))")
+# o que vem depois da decisão: dados do processo, composição da turma e fala do Ministério Público
+_SOBRA = re.compile(r"(?i)\s*(?:\bO REPRESENTANTE DO MINIST[ÉE]RIO P[ÚU]BLICO, D|\bParte Recorrente|\bRecorrentes?(?:\(s\))? ?:|\bOrigem ?:|\bData d[oe] julgamento ?:|\bRelator[a]?(?:\(a\))? ?: ?|"
+                    r"\b(?:recurso inominado|recurso c[íi]vel|apela[çc][ãa]o(?: criminal| c[íi]vel)?|embargos de declara[çc][ãa]o|agravo(?: de instrumento| interno)?|mandado de seguran[çc]a|habeas corpus)(?: c[íi]vel| criminal)? ?(?:n[.º°o]* ?|: ?)\d{7}-)")
 _CIDADES = """Acorizal|Água Boa|Alta Floresta|Alto Araguaia|Alto Boa Vista|Alto Garças|Alto Paraguai|Alto Taquari|Apiacás|Araguaiana|Araguainha|Araputanga|Arenápolis|Aripuanã|Barão de Melgaço|Barra do Bugres|Barra do Garças|Bom Jesus do Araguaia|Brasnorte|Cáceres|Campinápolis|Campo Novo do Parecis|Campo Verde|Campos de Júlio|Canabrava do Norte|Canarana|Carlinda|Castanheira|Chapada dos Guimarães|Cláudia|Cocalinho|Colíder|Colniza|Comodoro|Confresa|Conquista D'Oeste|Cotriguaçu|Cuiabá|Curvelândia|Denise|Diamantino|Dom Aquino|Feliz Natal|Figueirópolis D'Oeste|Gaúcha do Norte|General Carneiro|Glória D'Oeste|Guarantã do Norte|Guiratinga|Indiavaí|Ipiranga do Norte|Itanhangá|Itaúba|Itiquira|Jaciara|Jangada|Jauru|Juara|Juína|Juruena|Juscimeira|Lambari D'Oeste|Lucas do Rio Verde|Luciara|Marcelândia|Matupá|Mirassol D'Oeste|Nobres|Nortelândia|Nossa Senhora do Livramento|Nova Bandeirantes|Nova Brasilândia|Nova Canaã do Norte|Nova Guarita|Nova Lacerda|Nova Marilândia|Nova Maringá|Nova Monte Verde|Nova Mutum|Nova Nazaré|Nova Olímpia|Nova Santa Helena|Nova Ubiratã|Nova Xavantina|Novo Horizonte do Norte|Novo Mundo|Novo Santo Antônio|Novo São Joaquim|Paranaíta|Paranatinga|Pedra Preta|Peixoto de Azevedo|Planalto da Serra|Poconé|Pontal do Araguaia|Ponte Branca|Pontes e Lacerda|Porto Alegre do Norte|Porto dos Gaúchos|Porto Esperidião|Porto Estrela|Poxoréu|Poxoréo|Primavera do Leste|Querência|Reserva do Cabaçal|Ribeirão Cascalheira|Ribeirãozinho|Rio Branco|Rondolândia|Rondonópolis|Rosário Oeste|Salto do Céu|Santa Carmem|Santa Cruz do Xingu|Santa Rita do Trivelato|Santa Terezinha|Santo Afonso|Santo Antônio do Leste|Santo Antônio de Leverger|Santo Antônio do Leverger|São Félix do Araguaia|São José do Povo|São José do Rio Claro|São José do Xingu|São José dos Quatro Marcos|São Pedro da Cipa|Sapezal|Serra Nova Dourada|Sinop|Sorriso|Tabaporã|Tangará da Serra|Tapurah|Terra Nova do Norte|Tesouro|Torixoréu|União do Sul|Vale de São Domingos|Várzea Grande|Vera|Vila Bela da Santíssima Trindade|Vila Rica"""
 _VAZIA = re.compile(r"(?i)^\W*(?:vide s[úu]mula|s[úu]mula d[eo] julgamento|r e l a t|relat[óo]rio|dispensad[oa]|voto\b)")
 
@@ -119,7 +122,13 @@ def separar(texto):
     cauda = _CAUDA.search(ementa, 200)
     if cauda:
         ementa = ementa[:cauda.start()].rstrip()
-    return classe, nomes, "" if _VAZIA.search(ementa) else ementa, regras.juntar(decisao)
+    if re.search(r"(?i)\b[ée] o (?:breve |sucinto |suficiente |necess[áa]rio )?relat[óo]rio\s*[.,;:]", ementa):
+        return classe, nomes, "", ""  # o corte falhou: veio o relatório, com nomes e fatos do processo
+    decisao = regras.juntar(decisao)
+    for corte in (_CAUDA, _SOBRA):
+        if (m := corte.search(decisao, 8)):
+            decisao = decisao[:m.start()].rstrip(" .;,-") + "."
+    return classe, nomes, "" if _VAZIA.search(ementa) else ementa, decisao
 
 
 def converter(r):

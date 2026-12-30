@@ -621,6 +621,9 @@ Campo Grande, 5 de março de 2024
         r = converter(base_ + cauda + " TERCEIRA CÂMARA DE DIREITO PRIVADO AGRAVO DE INSTRUMENTO No 1000000-00.2024.8.11.0000 AGRAVANTE: FULANO DE TAL")
         self.assertTrue(r["ementa"].endswith("divergência."))
         self.assertIsNone(converter("Vide Súmula do Julgamento proferida pela Turma."))
+        r = converter(base_, decisao="POR UNANIMIDADE, CONHECEU DO RECURSO E NEGOU-LHE PROVIMENTO. Recurso Inominado n. 1000000-75.2020.8.11.0094 Origem: Juizado de Vera Parte Recorrente(s): FULANO FICTO")
+        self.assertEqual((r["decisao"], r["resultado"]), ("POR UNANIMIDADE, CONHECEU DO RECURSO E NEGOU-LHE PROVIMENTO", "negou"))
+        self.assertIsNone(converter("RECURSO DE APELAÇÃO. O réu recorre e pede a reforma da sentença. É o relatório. Decido."))
 
     def test_tjba(self):
         cabeca = "PODER JUDICIÁRIO TRIBUNAL DE JUSTIÇA DO ESTADO DA BAHIA Segunda Câmara Cível Processo: APELAÇÃO CÍVEL n. 8000001-02.2025.8.05.0001 Órgão Julgador: Segunda Câmara Cível APELANTE: %s Advogado(s): JOANA ADVOGADA FICTA APELADO: BANCO FICTO S/A e outros Advogado(s):JOSE OUTRO FICTO ACORDÃO "
