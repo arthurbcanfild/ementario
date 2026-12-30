@@ -9,7 +9,7 @@ from pathlib import Path
 import regras
 from regras import juntar, sem_acento
 
-VERSAO = 6  # aumentar quando estas regras mudarem: coleta/reprocessar.py refaz a base
+VERSAO = 7  # aumentar quando estas regras mudarem: coleta/reprocessar.py refaz a base
 
 # o que vem depois disto fala de outros processos
 _CAUDA = re.compile(r"(?:dispositivos?|legislacao|normas?)(?: \w+)? (?:relevantes? )?citad[oa]s?|jurisprudencias? (?:\w+ )?(?:relevantes? )?citadas?|(?:precedentes|doutrina)(?: \w+)? citad[oa]s?|ementa (?:elaborada|redigida|produzida)|_{4,}|\* ?\* ?\*")
@@ -18,7 +18,7 @@ _TESE = re.compile(r"teses? (?:de|do) julgamento|teses? (?:fixada|firmada|juridi
 _CASO = re.compile(r"\b(?:i|1)\s?[.\-–)]+\s?(?:do )?caso em exame|\bcaso em exame\b")
 
 _RECURSO = (r"(?:recursos?|apelos?|apelac\w+|agravos?|embargos|aclaratorios?|declaratorios|insurgencias?|inconformismos?|irresignac\w+|reclamos?|reclamac\w+|ordem|writ|habeas corpus"
-            r"|remessas?|reexames?|seguranca|mandado|mandamus|pedidos?|impugnac\w+|incidentes?|correic\w+|revis(?:ao|ional)(?: criminal)?|pretens(?:ao|oes)|conflito|excecao|agr(?:avo)?s?|pleitos?|suspeicao|preliminar|rebeldia)")
+            r"|remessas?|reexames?|seguranca|mandado|mandamus|pedidos?|impugnac\w+|incidentes?|correic\w+|revis(?:ao|ional)(?: criminal)?|pretens(?:ao|oes)|conflito|excecao|agr(?:avo)?s?|pleitos?|suspeicao|preliminar|rebeldia|impetracao)")
 _RECURSAL = re.compile(r"\b(?:recursos?|apelos?|apelac\w+|agravos?|embargos|aclaratorios?|declaratorios|insurgencias?|inconformismos?|irresignac\w+|reclamos?|remessas?|reexames?)\b")
 _NEGA = r"desprovi\w+|improvi\w+|\bnao (?:provid|acolhid|concedid)\w*|\bnao (?:provimento|acolhimento)|rejei?ti?ad\w+|rejeicao|denegad\w+|denegacao|\bdenego\b|\brejeito (?:os|ambos|estes)\b[^.;]{0,20} ?(?:embargos|aclaratorios)|desacolhid\w+|desacolhimento|neg(?:ado|a-se|ar|ou|o|a)(?:-lhes?)? (?:seguimento e )?provimento|improceden\w+|indeferid\w+|inacolhid\w+|provimento negado"
 _PARTE = (r"(?:parcialmente|em parte|parcial) (?:provid|acolhid|concedid|procedente|provimento|acolhimento|reformad)\w*|(?:provid|acolhid|concedid|procedente)\w*,? (?:parcialmente|em parte)\b|(?:provimento|acolhimento)(?:,? (?:parcial|em parte))|parcial(?:mente)? provimento"
@@ -40,7 +40,7 @@ _FRASE = re.compile(r"(?<=\))\s(?=(?:recursos?|apelos?|aclaratorios|embargos) )|
 _CONSEQUENCIA = re.compile(r"((?:provid|acolhid|rejeitad|concedid|denegad|conhecid)\w*(?:,? (?:parcialmente|em parte))?),? (?:para|a fim de|julgando|com (?:a )?(?:reforma|rejeicao|a consequente)|e,? no merito,? julgar|e julgad|declarando|reformando|determinando|extinguindo|apenas para|tao somente para)\b(?:(?!(?:,| e) (?:recursos?|apelos?|reclamos?|insurgencia|desprovid|provid) ?).)*")
 _PRELIMINAR = re.compile(r"(?:(?:nao )?(?:acolhid|rejeitad|afastad|conhecid)\w+ (?:as|a) (?:preliminar(?:es)?|prefacia(?:l|is)|prejudicia(?:l|is))|(?:as|a)? ?(?:preliminar(?:es)?|prefacia(?:l|is))[^,;.]{0,30}(?:rejeitad|afastad|nao acolhid)\w+),?(?: e,?)?")
 _RETRATACAO = re.compile(r"juizo de (?:retratacao|adequacao|conformacao|readequacao)[^.;]{0,30} (?:negativ|positiv|nao exercid|exercid)")
-_SECO = re.compile(r"(?:conhecimento e |parcial )?(?:desprovimento|improvimento|provimento(?: parcial)?|rejeicao|acolhimento(?: parcial)?|nao conhecimento|nao provimento|denegacao)")
+_SECO = re.compile(r"(?:conhecimento e |parcial )?(?:desprovimento|improvimento|provimento(?: parcial)?|rejeicao|acolhimento(?: parcial)?|nao conhecimento|nao provimento|denegacao|rejeitados|acolhidos|(?:conhecidos,? e |nao )(?:rejeitados|acolhidos|conhecidos))")
 
 
 _DIRETA = re.compile(r"(?:" + _RECURSO + r")\b[^,;]{0,60}?(?:conhecid\w+,? (?:e,? )?)?(?:nao |parcialmente )?(?:provid|desprovid|improvid|acolhid|rejeitad|denegad|concedid|conhecid)\w+(?: em parte| parcialmente)?")
@@ -52,10 +52,30 @@ _EMBARGOS = re.compile(r"\W*(?:(?:processual )?civil[ .\-]+)?(?:(?:segundos |nov
 _AGRAVO_INTERNO = re.compile(r"\W*(?:direito[^.]{0,60}\. ?)?agravo (?:interno|regimental)")
 
 
+# escrita da fonte que escondia o resultado: palavra grudada ou partida, ponto duplo, erro de digitação, espaço que falta
+_SORTE = r"(?:conhecid|provid|desprovid|improvid|rejeitad|acolhid|nao ?conhecid|nao ?provid)[oa]s?"
+_ESCRITA = tuple((re.compile(a), b) for a, b in (
+    (r"\b(?:r e j e i t a d o s)\b", "rejeitados"), (r"\b(rejeita|desprovi|provi|conheci|acolhi)-\s?(d[oa]s?)\b", r"\1\2"),
+    (r"\b(?:recuros|recuso|reurso|recusro|rercurso|recurs)\b(?= (?:conhecid|provid|desprov|improv|nao |parcial|especial|inominad))", "recurso"),
+    (r"\b(?:desperovid|despovid|desprvid|desprivid|dessprovid|desprovd|deprovid|desporvid)i?([oa]s?)\b", r"desprovid\1"), (r"\bimprovdi?([oa]s?)\b", r"improvid\1"),
+    (r"\b(recursos?|apelos?|embargos|agravos?|aclaratorios)(?=" + _SORTE + r"\b)", r"\1 "), (r"\bnao(?=(?:conhecid|provid|acolhid)[oa]s?\b)", "nao "),
+    (r"\be(?=(?:provid|desprovid|improvid|rejeitad|acolhid)[oa]s?\b)", "e "),
+    (r"(?<=[a-z0-9)])\.\.(?=\s|$)", "."),
+    (r"(?<=[a-z0-9)\]])\.(?=(?:\d{1,2}\.\s?)?(?:recursos?|apelos?|apelac(?:ao|oes)|embargos|agravos?|aclaratorios|rejeitados)\b)", ". "),
+    (r"(?<=[a-z]{4})(?<!art)(?<!arts) (?=(?:recursos?|apelos?) (?:parcialmente |nao )?(?:conhecid|provid|desprovid|improvid)[oa]s?(?:,? e (?:parcialmente |nao )?(?:provid|desprovid|improvid)[oa]s?)?\W*$)", ". "),
+))
+
+
+def _arrumar(t):
+    for r, por in _ESCRITA:
+        t = r.sub(por, t)
+    return t
+
+
 def _titulo_antigo(ementa):
     """Cabeçalho em maiúsculas das ementas antigas, antes do texto corrido."""
     m = re.search(r"(?:\b\w*[a-zà-ú]{3,}\w*\b[^A-ZÀ-Ú]{0,12}){3}", juntar(ementa))
-    return sem_acento(juntar(ementa)[:m.start()]).lower() if m and m.start() > 40 else ""
+    return _arrumar(sem_acento(juntar(ementa)[:m.start()]).lower()) if m and m.start() > 40 else ""
 
 
 def _eventos(frase):
@@ -141,7 +161,7 @@ def _no_fim(texto, janela, sozinho=False, direto=False):
 
 def partes(ementa):
     """(título, dispositivo, corpo) sem acento, sem a lista de citações do fim."""
-    b = sem_acento(juntar(ementa)).lower()
+    b = _arrumar(sem_acento(juntar(ementa)).lower())
     d = None
     for d in _DISPOSITIVO.finditer(b):
         pass  # vale o último
@@ -200,6 +220,9 @@ def resultado(ementa):
     if (re.match(r"\W*(?:processual civil|embargos de declaracao)\W", corpo) and re.search(r"os embargos de declaracao|^\W*embargos de declaracao", corpo)
             and re.search(vicio + r"[^.]{0,60}\b(?:inocorren|inexisten|ausen)|\b(?:inexistencia|ausencia|inocorrencia) d[aeo] (?:qualquer )?" + vicio, corpo[:400])
             and re.search(r"rediscuss|rediscutir", corpo[:700]) and not re.search(r"efeitos? (?:infringente|modificativo)|\bacolhidos\b|acolhimento parcial|parcial acolhimento", corpo)):
+        return "negou"
+    # juizados: a turma adota a sentença como acórdão
+    if re.search(r"sentenca (?:de origem |recorrida )?(?:mantida|confirmada) (?:por seus|pelos) (?:proprios )?(?:termos|fundamentos)|(?:mant\w+|confirm\w+) (?:a |da )?sentenca[^.;]{0,30} pelos (?:seus )?proprios fundamentos", corpo[-600:]) and re.search(r"9\.?099", corpo):
         return "negou"
     # agravo interno em que só se diz que a decisão agravada fica como está
     if _AGRAVO_INTERNO.match(corpo) and fs and re.fullmatch(r"(?:manutencao da )?decisao(?: (?:agravada|monocratica|unipessoal|recorrida))?(?: mantida| que se mantem)?", fs[-1]) and re.search("mant|manut", fs[-1]):
@@ -266,8 +289,8 @@ _MESES = r"(?:janeiro|fevereiro|março|(?<=de )marco|abril|maio|junho|julho|agos
 _CIDADES = "|".join(re.escape(c) for c in sorted((Path(__file__).parent / "cidades_sc.txt").read_text("utf-8").split("\n"), key=len, reverse=True) if c)
 # trechos que ficam como estão: julgadores, autores de livros, lugares em citações, cidades e meses
 _MANTER = re.compile("|".join((
-    r"(?i:\brel(?:ator)?(?:\(a\)|[aª])?(?![A-Za-zÀ-ÿ])\.?ª?(?:\s*\(a\))?\s*:?\s*(?:p/\s*(?:o\s*)?ac[óo]rd[ãa]o\s*:?\s*)?(?:o |a )?(?:(?:designad[oa](?:\s*\([ao]\))?|des(?:embargador)?(?:\(a\)|[aª])?\.?ª?|min(?:istr[oa])?(?:\(a\)|[aª])?\.?ª?|ju[ií]za?|substitut[oa]|convocad[oa]|de direito|de segundo grau|de 2[ºo] grau|em)\s*:?\s*)*)" + _NOME_LIVRE,
-    r"(?i:\b(?:desembargador(?:a|es)?|des(?:a|ª)?\.|min(?:a|ª)?\.|ministr[oa]|ju[ií]za?(?: de direito)?(?: (?:substitut[oa]|convocad[oa]))?)\s+)" + _NOME_LIVRE,
+    r"(?i:\brel(?:ator)?(?:\(a\)|[aª])?(?![A-Za-zÀ-ÿ])\.?ª?(?:\s*\(a\))?\s*:?\s*(?:p/\s*(?:o\s*)?ac[óo]rd[ãa]o\s*:?\s*)?(?:o |a )?(?:(?:designad[oa](?:\s*\([ao]\))?|des(?:embargador)?(?:\(a\)|[aª])?\.?ª?(?:\(a\))?|min(?:istr[oa])?(?:\(a\)|[aª])?\.?ª?(?:\(a\))?|ju[ií]za?|substitut[oa]|convocad[oa]|de direito|de segundo grau|de 2[ºo] grau|em)\s*:?\s*)*)" + _NOME_LIVRE,
+    r"(?i:\b(?:desembargador(?:a|es)?(?:\(a\))?|des(?:a|ª)?\.(?:\(a\))?|min(?:a|ª)?\.(?:\(a\))?|ministr[oa]|ju[ií]za?(?: de direito)?(?: (?:substitut[oa]|convocad[oa]))?)\s+)" + _NOME_LIVRE,
     r"(?i:\b(?:leciona|ensina|elucida|assevera|preleciona|esclarece|li[çc](?:ão|ões) d[eo]|magist[ée]rio d[eo]|escólio d[eo]|doutrina(?:dor)?(?: d[eo])?|professor(?:a|es)?|obra d[eo])\s+)" + _NOME_LIVRE + r"(?:(?:,| e) " + _NOME_LIVRE + r"){0,3}",
     r"\b(?!(?:ST[JF]|T[JR][A-Z]{1,3}|CNJ),)[A-ZÀ-Ü]{3,}(?: [A-ZÀ-Ü]{3,})?, (?!(?:Min|Des|Rel|Ministr\w+)\b)(?:[A-ZÀ-Ü][a-zà-ü]+(?: d[aeo]s?)? ?){1,5}\.(?= [\"“A-ZÀ-Ü])",
     r"(?i:\bmunic[íi]pio de (?:" + _CIDADES + r")(?![\wÀ-ÿ]))",
@@ -329,4 +352,4 @@ def esconder(texto):
     t = re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t)
     while "\ue000" in t:  # um trecho guardado pode conter outro
         t = re.sub("\ue000(\\d+)\ue001", lambda m: guarda[int(m[1])], t)
-    return t
+    return regras.devolver(t)

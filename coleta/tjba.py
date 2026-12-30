@@ -56,6 +56,12 @@ _INSTITUICAO = re.compile(r"(?i)\b(?:banco|fundo|investimentos?|institui[çc][ã
                           r"|faculdade|hospital|igreja|secret[áa]ri[oa]|governador|prefeit\w+|presidente|diretor\w*|comandante|superintend\w+|departamento|servi[çc]os|com[ée]rcio|comercio|ind[úu]stria|industria|transportes?|tecnologia|participa[çc][õo]es|participacoes|brasil|bahia|holding|financeira|cr[ée]dito|credito|energia|eletricidade|juiz\w*|ju[ií]zo|vara|tribunal|pol[ií]cia|clube|col[ée]gio|escola|cart[ãa]o|pagamentos?|sociedade|cons[óo]rcio|consorcio|planos?|sa[úu]de|saude|viagens|linhas|a[ée]reas|loja\w*|digital|online|internet|solu[çc][õo]es)\b")
 
 
+# lugar ou patrono de instituição que sobra sozinho no cabeçalho
+_LUGAR = re.compile(r"(?i)(?:governo d[oe] )?(?:acre|alagoas|amap[áa]|amazonas|cear[áa]|distrito federal|esp[íi]rito santo|goi[áa]s|maranh[ãa]o|mato grosso(?: do sul)?|minas gerais|par[áa]|para[íi]ba|paran[áa]|pernambuco|piau[íi]"
+                    r"|rio de janeiro|rio grande do (?:norte|sul)|rond[ôo]nia|roraima|santa catarina|s[ãa]o paulo|sergipe|tocantins|campo grande|cuiab[áa]|an[íi]sio teixeira)(?: ?/ ?[a-z]{2})?")
+_DE_LUGAR = re.compile(r"(?i)\b(?:munic[íi]pio|comarca|estado|cidade|prefeitura(?: municipal)?|foro|distrito) d[aeo] $")
+
+
 def pedir(ini, fim, pagina):
     filtro = {"assunto": "", "orgaos": [], "relatores": [], "classes": [], "segundoGrau": True, "turmasRecursais": True, "tipoAcordaos": True, "tipoDecisoesMonocraticas": False,
               "ordenadoPor": "dataPublicacao", "dataInicial": f"{ini}T03:00:00.000Z", "dataFinal": f"{fim}T03:00:00.000Z"}
@@ -155,18 +161,19 @@ def pessoas(campos):
     for c in campos:
         for n in re.split(r"(?i)[;,/]| e outr[oa]s?\b|\(|\)| [-–¿] | registrado | representad[oa]|\bRE[AL]{1,2}TORA?\b|\bDECIS[ÃA]O\b|\bADVOGAD[OA]\b|\bJU[ÍI]ZA?\b|\bV[OÓ]TO\b|\bRECURSOS?\b", c):
             n = regras.juntar(n).strip(" .:-–")
-            if 5 <= len(n) <= 90 and " " in n and not _INSTITUICAO.search(n) and not re.search(r"\d", n) and not re.search(r"(?<![\wÀ-ÿ])(?!(?:d[aeo]s?|e)\b)[a-zà-ÿ]{2,}", n if not n.islower() else ""):
+            if 5 <= len(n) <= 90 and " " in n and not _INSTITUICAO.search(n) and not _LUGAR.fullmatch(n) and not re.search(r"\d", n) and not re.search(r"(?<![\wÀ-ÿ])(?!(?:d[aeo]s?|e)\b)[a-zà-ÿ]{2,}", n if not n.islower() else ""):
                 r.add(n)
     return r
 
 
 def apagar(texto, nomes):
     for n in sorted(nomes, key=len, reverse=True):
-        texto = re.sub(r"(?i)(?<![\wÀ-ÿ])" + r"\s+".join(map(re.escape, n.split())) + r"(?![\wÀ-ÿ])", "[nome omitido]", texto)
+        # "Município de Coronel Fulano": aí é o lugar
+        texto = re.sub(r"(?i)(?<![\wÀ-ÿ])" + r"\s+".join(map(re.escape, n.split())) + r"(?![\wÀ-ÿ])", lambda m: m[0] if _DE_LUGAR.search(m.string[max(0, m.start() - 26):m.start()]) else "[nome omitido]", texto)
     return texto
 
 
-VERSAO = 1  # aumente ao mudar esconder() ou no_cabecalho(): as bases destes tribunais são revistas
+VERSAO = 2  # aumente ao mudar esconder() ou no_cabecalho(): as bases destes tribunais são revistas
 _OMITIDO = "[nome omitido]"
 _TESE = re.compile(r"(?i)[a-zà-ÿ]{3}(?:[çc][ãa]o|[çc][õo]es|mentos?|dades?|[êe]ncias?)\b")  # "1ª APELANTE: RECONHECIMENTO DA ATENUANTE"
 
@@ -220,6 +227,9 @@ def decidir(resto):
 
 _FORMULA = re.compile(r"Vistos,? (?:relatados )?e discutidos[^.]{0,60}\.|Julgamento (?:em segunda inst[âa]ncia,? )?conforme[\s\S]{0,420}?(?:ac[óo]rd[ãa]o|verbis)\b|[“\"]O julgamento em segunda[\s\S]{0,330}?ac[óo]rd[ãa]o")
 _DECIDIRAM = re.compile(r"(?i)decidi(?:ram|u)[^.]{0,60}? (?:pel[oa] |conhecer e )?(?:(improvimento|desprovimento|n[ãa]o provimento|negar(?:-lhe)? provimento)|(provimento parcial|(?:dar )?parcial provimento)|(?<=pelo )provimento)\b(?! (?:do recurso )?em parte)")
+# "decido, monocraticamente, CONHECER e NEGAR PROVIMENTO ao recurso"
+_DECIDO = re.compile(r"(?i)\b(?:decido|voto|entendo|julgo)\b[^.“\"]{0,60}?\b(?:(negar(?:-lhes?)? (?:seguimento|provimento)|rejeitar os embargos)|(dar(?:-lhes?)? (?:parcial provimento|provimento (?:em parte|parcial))))\b"
+                     r"|\b(?:decido|voto|entendo|julgo)\b[^.“\"]{0,60}?\bdar(?:-lhes?)? provimento\b(?! (?:ao recurso )?(?:em parte|parcial))")
 _EU_VOTO = re.compile(r"(?<![“\"])\b(?:(NEGO(?:-LHES?)? (?:SEGUIMENTO|PROVIMENTO)|nego(?:-lhes?)? provimento|(?:REJEITO|rejeito) (?i:os (?:presentes )?(?:embargos|aclarat[óo]rios)))|(DOU(?:-LHES?)? (?:PARCIAL PROVIMENTO|PROVIMENTO (?:EM PARTE|PARCIAL))|dou(?:-lhes?)? (?:parcial provimento|provimento (?:em parte|parcial)))|DOU(?:-LHES?)? PROVIMENTO|dou(?:-lhes?)? provimento)\b")
 _ACORDO = re.compile(r"(?i)homolog\w+ [^.]{0,60}(?:acordo|transa[çc][ãa]o|desist[êe]ncia)|(?:acordo|transa[çc][ãa]o|desist[êe]ncia)[^.]{0,60} homolog|art(?:igo)?\.? ?487, ?(?:inc(?:iso)?\.? ?)?III|extingo a via recursal")
 
@@ -233,7 +243,7 @@ def classificar(ementa, decisao, orgao, classe):
     materia, resultado = _classificar(ementa, decisao, orgao, classe)
     if resultado == "nao_identificado":
         # o voto do relator no meio do texto, antes das notas de rodapé: vale o último
-        votou = _DECIDIRAM.search(ementa) or next(reversed(list(_EU_VOTO.finditer(ementa))), None)
+        votou = _DECIDIRAM.search(ementa) or next(reversed(list(_DECIDO.finditer(ementa))), None) or next(reversed(list(_EU_VOTO.finditer(ementa))), None)
         resultado = ("negou" if votou[1] else "em_parte" if votou[2] else "aceitou") if votou else "outro" if _ACORDO.search(ementa) else resultado
     return materia, resultado
 
