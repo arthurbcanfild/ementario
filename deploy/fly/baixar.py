@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import zlib
 
-RAIZ = os.environ.get('ORIGEM_DADOS') or 'https://arthurbcanfild.github.io/projeto-jurisprudencia/dados/'
+RAIZ = os.environ.get('ORIGEM_DADOS') or 'https://arthurbcanfild.github.io/ementario/dados/'
 if not RAIZ.endswith('/'):
     RAIZ += '/'
 SAIDA = Path(os.environ.get('SAIDA_DADOS') or 'dados/pronto/dados')

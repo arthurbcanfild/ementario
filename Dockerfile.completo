@@ -6,8 +6,8 @@ RUN apk add --no-cache curl
 WORKDIR /build
 COPY deploy/fly/baixar.py .
 COPY deploy/fly/compactar.py .
-ADD https://arthurbcanfild.github.io/projeto-jurisprudencia/dados/cobertura.json /build/versao.json
-ADD https://arthurbcanfild.github.io/projeto-jurisprudencia/dados/entendimentos/indice.json /build/temas.json
+ADD https://arthurbcanfild.github.io/ementario/dados/cobertura.json /build/versao.json
+ADD https://arthurbcanfild.github.io/ementario/dados/entendimentos/indice.json /build/temas.json
 ARG VERSAO_DADOS=primeira
 ARG ORIGEM_DADOS=""
 ARG FONTES_TEMAS=""
@@ -22,7 +22,7 @@ COPY indexador/paginas.mjs indexador/
 COPY coleta/ coleta/
 COPY site/ site/
 # Uma origem temporária é trocada pelo endereço público na inicialização.
-RUN sed -i 's|https://arthurbcanfild.github.io/projeto-jurisprudencia/|https://ementario.invalid/|g' site/config.js
+RUN sed -i 's|https://arthurbcanfild.github.io/ementario/|https://ementario.invalid/|g' site/config.js
 COPY --from=indices /build/dados/pronto/dados/cobertura.json dados/pronto/dados/
 COPY --from=indices /build/dados/pronto/dados/entendimentos/ dados/pronto/dados/entendimentos/
 COPY LICENSE LICENSE-RESUMOS dados/pronto/

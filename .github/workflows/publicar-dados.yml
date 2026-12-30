@@ -6,17 +6,17 @@ on:
     inputs:
       tribunais: { type: string, required: true, description: "Siglas separadas por espaço. TST pega TST-2024, TST-2025...; sem elas, a base única. TJDFT@2022-2023 ou TJDFT@2024- publica só esses anos; com bases por ano (STJ-integras@2025-), escolhe as bases." }
 jobs:
-  recesso: { uses: arthurbcanfild/projeto-jurisprudencia/.github/workflows/recesso.yml@main }
+  recesso: { uses: arthurbcanfild/ementario/.github/workflows/recesso.yml@main }
   publicar:
     needs: recesso
     if: needs.recesso.outputs.parado != 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     environment: { name: github-pages, url: "${{ steps.p.outputs.page_url || steps.p2.outputs.page_url }}" }
-    env: { GH_TOKEN: "${{ github.token }}", NODE_OPTIONS: --max-old-space-size=12000, PROJETO: arthurbcanfild/projeto-jurisprudencia, TRIBUNAIS: "${{ inputs.tribunais }}" }
+    env: { GH_TOKEN: "${{ github.token }}", NODE_OPTIONS: --max-old-space-size=12000, PROJETO: arthurbcanfild/ementario, TRIBUNAIS: "${{ inputs.tribunais }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { repository: arthurbcanfild/projeto-jurisprudencia }
+        with: { repository: arthurbcanfild/ementario }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - name: Baixar as bases
@@ -50,7 +50,7 @@ jobs:
           tam=$(du -sm dados/publicar | cut -f1); echo "Índice de $TRIBUNAIS: $tam MB" | tee -a "$GITHUB_STEP_SUMMARY"
           node -e 'for (const t of JSON.parse(require("fs").readFileSync("dados/publicar/cobertura.json")).tribunais) console.log(`- ${t.sigla}: ${t.n} acórdãos, de ${t.de} a ${t.ate}`)' | tee -a "$GITHUB_STEP_SUMMARY"
           [ "$tam" -lt 930 ] || { echo "::error::$tam MB: a hospedagem já recusou 983. Divida em mais repositórios."; exit 1; }
-          echo '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Dados do Ementário</title><p>Aqui ficam só os arquivos de dados. <a href="https://arthurbcanfild.github.io/projeto-jurisprudencia/">Abrir a pesquisa</a></p>' > dados/publicar/index.html
+          echo '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Dados do Ementário</title><p>Aqui ficam só os arquivos de dados. <a href="https://arthurbcanfild.github.io/ementario/">Abrir a pesquisa</a></p>' > dados/publicar/index.html
       - name: Guardar intermediários versionados (fora do Pages)
         uses: actions/upload-artifact@v4
         with:

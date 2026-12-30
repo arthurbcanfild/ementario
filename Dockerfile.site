@@ -1,6 +1,6 @@
 FROM nginx:alpine
 
-LABEL org.opencontainers.image.source="https://github.com/arthurbcanfild/projeto-jurisprudencia"
+LABEL org.opencontainers.image.source="https://github.com/arthurbcanfild/ementario"
 
 COPY deploy/site.nginx.conf /etc/nginx/conf.d/default.conf
 COPY dados/pronto/ /usr/share/nginx/html/

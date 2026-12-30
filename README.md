@@ -2,7 +2,7 @@
 
 **Acesse o Ementário em [projeto-jurisprudencia.fly.dev](https://projeto-jurisprudencia.fly.dev/).**
 
-O [endereço anterior no GitHub Pages](https://arthurbcanfild.github.io/projeto-jurisprudencia/) continua disponível.
+O [endereço anterior no GitHub Pages](https://arthurbcanfild.github.io/ementario/) continua disponível.
 
 Site público, sem login e sem anúncios, para pesquisar acórdãos dos últimos 5 anos. A busca roda no navegador e lê só os pedaços do índice de que precisa, então não há servidor de busca nem IA paga: o resultado vem direto da base.
 
@@ -54,7 +54,7 @@ O Fly.io serve a imagem completa, com todos os índices públicos, por meio do N
 
 ### Imagem complementar do GitHub Container Registry
 
-Depois que o Pages é publicado na `main`, o workflow usa **o mesmo artefato** para publicar `ghcr.io/arthurbcanfild/projeto-jurisprudencia:latest` e uma tag `run-NUMERO` no GHCR. A imagem contém apenas o site pronto (`dados/pronto`) e Nginx: não leva as bases SQLite, não refaz a coleta e não executa o servidor MCP. Tribunais guardados nos outros repositórios de dados continuam sendo lidos dos respectivos GitHub Pages.
+Depois que o Pages é publicado na `main`, o workflow usa **o mesmo artefato** para publicar `ghcr.io/arthurbcanfild/ementario:latest` e uma tag `run-NUMERO` no GHCR. A imagem contém apenas o site pronto (`dados/pronto`) e Nginx: não leva as bases SQLite, não refaz a coleta e não executa o servidor MCP. Tribunais guardados nos outros repositórios de dados continuam sendo lidos dos respectivos GitHub Pages.
 
 Para montar e conferir localmente, depois de `npm run montar`:
 
