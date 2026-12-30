@@ -221,3 +221,10 @@ test("quem recorreu: recurso dos dois lados não vai para um só, e recurso já 
   assert.equal(quemCivel("Agravo de Instrumento", "PENHORA. INSURGÊNCIA DO EXECUTADO. Valor liberado.", penhora), "autor");
   assert.equal(quemCivel("Agravo de Instrumento", "PENHORA. RECURSO DA PARTE EXEQUENTE. Bloqueio mantido.", penhora), "reu");
 });
+
+test("TST: recurso dos dois lados e sindicato das empresas", () => {
+  const p = JSON.parse(fs.readFileSync("temas/temas.json", "utf8")).find((t) => t.slug === "escala-de-trabalho").partes, ver = (e) => doAssunto("RR", e, /escala/, null, p).quem;
+  assert.equal(ver("RECURSOS DE REVISTA DO RECLAMANTE E DA RECLAMADA. MATÉRIA COMUM. ESCALA 12X36. Vale a norma coletiva. Recurso de revista não conhecido."), null);
+  assert.equal(ver("RECURSO ORDINÁRIO DO SINDICATO PATRONAL. ESCALA 4X2. A cláusula passa dos limites. Recurso ordinário desprovido."), "reu");
+  assert.equal(ver("RECURSO DE REVISTA DO SINDICATO AUTOR. ESCALA 4X2. A cláusula passa dos limites. Recurso de revista provido."), "autor");
+});

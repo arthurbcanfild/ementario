@@ -7957,8 +7957,8 @@
    "contra": "Livraram o poder público"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -8033,8 +8033,8 @@
    "contra": "Não responsabilizaram"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -8131,8 +8131,8 @@
    "contra": "Não reconheceram"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -8244,8 +8244,8 @@
    "contra": "Consideraram cargo de confiança, sem hora extra"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -8342,8 +8342,8 @@
    "contra": "Mantiveram a escala da empresa"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -8458,8 +8458,8 @@
    "contra": "Reduziram ou negaram o pagamento"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -8558,8 +8558,8 @@
    "contra": "Negaram o adicional"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -8685,8 +8685,8 @@
    "contra": "Negaram o adicional"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -8807,8 +8807,8 @@
    "contra": "Validaram a norma coletiva"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -8922,8 +8922,8 @@
    "contra": "Livraram os sócios"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -9012,8 +9012,8 @@
    "contra": "Não reconheceram"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -9098,8 +9098,8 @@
    "contra": "Negaram o dano moral"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -9215,8 +9215,8 @@
    "contra": "Não responsabilizaram"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -9328,8 +9328,8 @@
    "contra": "Negaram a justiça gratuita"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -9434,8 +9434,8 @@
    "contra": "Mantiveram a cobrança do trabalhador"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -9522,8 +9522,8 @@
    "contra": "Reconheceram a prescrição"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -9598,8 +9598,8 @@
    "contra": "Não reconheceram"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -9676,8 +9676,8 @@
    "contra": "Mantiveram a justa causa"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -9770,8 +9770,8 @@
    "contra": "Negaram a estabilidade"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -9857,8 +9857,8 @@
    "contra": "Não reconheceram"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -9965,8 +9965,8 @@
    "contra": "Não reconheceram"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -10046,8 +10046,8 @@
    "contra": "Negaram a diferença"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
@@ -10145,8 +10145,8 @@
    "contra": "Afastaram a multa"
   },
   "partes": {
-   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?:[- ](?:autor|reclamante))?|espolio",
-   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade"
+   "autor": "reclamantes?|empregad[oa]s?|trabalhador(?:a|es|as)?|obreir[oa]s?|sindicato(?! (?:patronal|das (?:empresas|industrias)|do comercio))(?:[- ](?:autor|reclamante))?|espolio",
+   "reu": "reclamad[oa]s?|empregador(?:a|es)?|empresas?|bancos?|tomador(?:a|es)?(?: de servicos)?|primeir[oa] (?:reclamad[oa]|re)|segund[oa] (?:reclamad[oa]|re|reu)|terceir[oa] reclamad[oa]|petrobras|petroleo brasileiro|correios|ect|caixa economica|cef|entes? public[oa]s?|municipio|estado|uniao|administracao publica|distrito federal|fazenda publica|autarquia|fundacao|universidade|sindicato (?:patronal|das (?:empresas|industrias)|do comercio)"
   },
   "nomes": {
    "autor": "Trabalhador",
