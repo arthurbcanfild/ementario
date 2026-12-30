@@ -10,7 +10,7 @@ COPY package.json ./
 COPY indexador/paginas.mjs indexador/
 COPY coleta/ coleta/
 COPY site/ site/
-RUN sed -i 's|https://arthurbcanfild.github.io/projeto-jurisprudencia/|https://ementario.invalid/|g' site/config.js
+RUN sed -i 's|https://arthurbcanfild.github.io/ementario/|https://ementario.invalid/|g' site/config.js
 # Gera as páginas usando o MESMO snapshot que a pesquisa vai servir.
 COPY --from=dados /srv/www/dados/cobertura.json dados/pronto/dados/
 COPY --from=dados /srv/www/dados/entendimentos/ dados/pronto/dados/entendimentos/

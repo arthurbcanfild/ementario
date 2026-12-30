@@ -49,7 +49,7 @@ jobs:
           set -o pipefail
           fontes=$(node --input-type=module -e 'import { assinaturaTemas } from "./indexador/temas.mjs"; console.log(assinaturaTemas())')
           [[ "$fontes" =~ ^[0-9a-f]{64}$ ]] || exit 1
-          publicado=$(curl -fsS --retry 3 --max-time 60 https://arthurbcanfild.github.io/projeto-jurisprudencia/dados/entendimentos/indice.json | jq -er '.fontesSHA256')
+          publicado=$(curl -fsS --retry 3 --max-time 60 https://arthurbcanfild.github.io/ementario/dados/entendimentos/indice.json | jq -er '.fontesSHA256')
           [ "$publicado" = "$fontes" ] || { echo "::error::O catálogo do Pages ainda não corresponde ao Git. Aguarde a publicação dos temas."; exit 1; }
           echo "fontes=$fontes" >> "$GITHUB_OUTPUT"
       - name: Deploy completo no Fly.io (Dockerfile.completo)

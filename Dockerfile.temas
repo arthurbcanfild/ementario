@@ -22,7 +22,7 @@ COPY package.json ./
 COPY indexador/paginas.mjs indexador/
 COPY coleta/ coleta/
 COPY site/ site/
-RUN sed -i 's|https://arthurbcanfild.github.io/projeto-jurisprudencia/|https://ementario.invalid/|g' site/config.js
+RUN sed -i 's|https://arthurbcanfild.github.io/ementario/|https://ementario.invalid/|g' site/config.js
 COPY --from=dados /srv/www/dados/cobertura.json dados/pronto/dados/
 COPY --from=catalogo /build/dados/pronto/dados/entendimentos/ dados/pronto/dados/entendimentos/
 COPY LICENSE LICENSE-RESUMOS dados/pronto/

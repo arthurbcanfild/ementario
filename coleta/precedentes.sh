@@ -2,7 +2,7 @@
 # Baixa as listas de súmulas, temas e teses (STJ, STF e TST). O site publica as listas que usou (dados/precedentes/): quando a fonte recusa
 # ou não responde, vale a última que está no ar ou, sem ela, a guardada em coleta/reserva/, com a data dela na página. Assim uma recusa não segura a montagem.
 set -euo pipefail
-cd "$(dirname "$0")/.."; no_ar=${PRECEDENTES_NO_AR:-https://arthurbcanfild.github.io/projeto-jurisprudencia/dados/precedentes}; mkdir -p dados/precedentes
+cd "$(dirname "$0")/.."; no_ar=${PRECEDENTES_NO_AR:-https://arthurbcanfild.github.io/ementario/dados/precedentes}; mkdir -p dados/precedentes
 uma() {
   local t=$1 arq=dados/precedentes/$1.json dia
   if [ "${SO_COPIA:-}" != "1" ] && python3 "coleta/precedentes_${t,,}.py" "$arq"; then return 0; fi
