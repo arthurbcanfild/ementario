@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000817358": {
    "quem": "defesa",
@@ -402,6 +402,24 @@
    "lado": "neutro",
    "nota": "O acórdão não julgou se as provas bastam para condenar, e sim a prisão antes do julgamento. O tribunal a manteve porque o acusado teria agredido e enforcado a companheira e já tinha condenação recente do júri, ainda não definitiva.",
    "trecho": "cessadas apenas com a fuga da ofendida para a casa de vizinhos"
+  },
+  "STJ-1515306": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "O STJ tirou um aumento de pena: a lesão contra a mulher por ser mulher já traz a violência de gênero no próprio crime, e contar isso de novo seria punir duas vezes pelo mesmo motivo.",
+   "trecho": "de modo que a mesma circunstância não pode ser novamente agravada"
+  },
+  "STJ-1503858": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "A acusação queria somar o aumento por violência doméstica à lesão contra a mulher por ser mulher. O STJ negou, porque os dois punem a mesma circunstância.",
+   "trecho": "recai na mesma circunstância fático-normativa"
+  },
+  "TJSC-321797511237182208880041054976": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "A condenação por lesão contra a mulher foi mantida, mas o tribunal tirou o aumento por violência doméstica, que já faz parte desse crime. A indenização mínima continuou valendo.",
+   "trecho": "quando a violência doméstica e de gênero já constitui elementar do delito previsto no art. 129, § 13"
   }
  },
  "resumo": {
@@ -430,7 +448,7 @@
    },
    {
     "titulo": "Pena e indenização",
-    "texto": "Pela Súmula 588, a prisão não pode ser trocada por outra pena quando houve violência ou ameaça grave, nem quando a pena é curta [STJ-1470715] [TJSC-321755259590814686402312913973]. A indenização por dano moral não exige prova do sofrimento, mas a acusação ou a vítima tem de pedir (Tema 983) [STJ-1441287] [TJSC-321697558019406588112774908864]; nos casos lidos, os valores foram de R$ 800,00 a R$ 2.000,00 [TJSC-321747231237906972270555846998] [STJ-000900807]. A pena pode cair se o réu confessou, mesmo com ressalvas [STJ-000897153]. A suspensão da pena apareceu em um caso [STJ-1441287] e foi negada em outro, por condenações antigas [TJSC-321751405176499252058195277139]."
+    "texto": "Pela Súmula 588, a prisão não pode ser trocada por outra pena quando houve violência ou ameaça grave, nem quando a pena é curta [STJ-1470715] [TJSC-321755259590814686402312913973]. A indenização por dano moral não exige prova do sofrimento, mas a acusação ou a vítima tem de pedir (Tema 983) [STJ-1441287] [TJSC-321697558019406588112774908864]; nos casos lidos, os valores foram de R$ 800,00 a R$ 2.000,00 [TJSC-321747231237906972270555846998] [STJ-000900807]. A pena pode cair se o réu confessou, mesmo com ressalvas [STJ-000897153]. A suspensão da pena apareceu em um caso [STJ-1441287] e foi negada em outro, por condenações antigas [TJSC-321751405176499252058195277139]. Na lesão contra a mulher por ser mulher (art. 129, § 13, do Código Penal), o STJ [STJ-1515306] [STJ-1503858] e o TJSC [TJSC-321797511237182208880041054976] tiraram o aumento por violência doméstica, que já faz parte desse crime; o STJ ainda vai fixar a regra no Tema 1498."
    }
   ],
   "favor": [
@@ -461,46 +479,101 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-19",
+  "ate": "2026-12-18",
   "tribunais": {
    "STJ": {
-    "total": 66,
+    "total": 100,
     "placar": {
-     "nao_conheceu": 14,
-     "aceitou": 13,
-     "negou": 32,
-     "em_parte": 6,
-     "outro": 1
+     "negou": 50,
+     "nao_conheceu": 21,
+     "aceitou": 20,
+     "em_parte": 7,
+     "outro": 2
     }
    },
    "TJSC": {
-    "total": 572,
+    "total": 1297,
     "placar": {
-     "negou": 331,
-     "aceitou": 33,
-     "em_parte": 197,
-     "outro": 8,
-     "nao_identificado": 2,
+     "negou": 758,
+     "aceitou": 72,
+     "em_parte": 434,
+     "outro": 23,
+     "nao_identificado": 3,
+     "nao_conheceu": 7
+    }
+   },
+   "TJDFT": {
+    "total": 7209,
+    "placar": {
+     "negou": 4502,
+     "em_parte": 2166,
+     "aceitou": 457,
+     "outro": 79,
+     "nao_conheceu": 4,
+     "nao_identificado": 1
+    }
+   },
+   "TJBA": {
+    "total": 420,
+    "placar": {
+     "negou": 296,
+     "em_parte": 74,
+     "aceitou": 31,
+     "outro": 17,
+     "nao_conheceu": 2
+    }
+   },
+   "TJPR": {
+    "total": 17232,
+    "placar": {
+     "negou": 11632,
+     "em_parte": 2961,
+     "outro": 413,
+     "aceitou": 1609,
+     "nao_identificado": 401,
+     "nao_conheceu": 216
+    }
+   },
+   "TJRR": {
+    "total": 451,
+    "placar": {
+     "negou": 345,
+     "em_parte": 78,
+     "nao_identificado": 7,
+     "aceitou": 17,
+     "outro": 3,
      "nao_conheceu": 1
+    }
+   },
+   "TJMS": {
+    "total": 98,
+    "placar": {
+     "aceitou": 10,
+     "em_parte": 32,
+     "negou": 49,
+     "outro": 6,
+     "nao_identificado": 1
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 311,
+    "total": 488,
     "placar": {
-     "negou": 293,
+     "negou": 463,
      "aceitou": 7,
      "outro": 6,
      "nao_identificado": 1,
-     "nao_conheceu": 3,
+     "nao_conheceu": 10,
      "em_parte": 1
     }
    },
    "TJSC": {
-    "total": 1,
+    "total": 17,
     "placar": {
-     "negou": 1
+     "negou": 15,
+     "em_parte": 1,
+     "aceitou": 1
     }
    }
   },
@@ -517,7 +590,9 @@
    "Tema 1189": "com tese (2023-06-14)",
    "Tema 1197": "com tese (2024-06-12)",
    "Tema 1249": "com tese (2024-11-13)",
-   "Tema 1333": "com tese (2025-08-07)"
+   "Tema 1333": "com tese (2025-08-07)",
+   "Tema 1498": "sem tese",
+   "Tema 1503": "sem tese"
   }
  }
 }

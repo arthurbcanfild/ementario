@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000835583": {
    "quem": null,
@@ -360,6 +360,30 @@
    "lado": "contra",
    "nota": "O pedido foi negado. Quem ganha mais de R$ 5.000,00 precisa mostrar que as custas prejudicam o sustento, mesmo passando pouco desse valor. Não ter muitos bens e ter dependente, sozinhos, não provaram a falta de dinheiro.",
    "trecho": "A PROXIMIDADE DOS RENDIMENTOS COM ESSE PATAMAR NÃO RESTABELECE A PRESUNÇÃO DE INSUFICIÊNCIA ECONÔMICA"
+  },
+  "STJ-1521163": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A pessoa não juntou os documentos pedidos e ficou sem a gratuidade. O benefício dado depois não volta atrás para dispensar uma taxa de recurso que já era devida.",
+   "trecho": "opera efeitos ex nunc, não retroagindo para alcançar encargos processuais anteriores ao pedido"
+  },
+  "TJSC-321797445974500048578745785574": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A gratuidade pedida depois valeu só para as despesas dali em diante. A taxa do recurso anterior, que não tinha sido paga, continuou devida, e o recurso não foi aceito.",
+   "trecho": "A gratuidade da justiça pode ser deferida para as despesas processuais posteriores ao requerimento, sem alcançar o preparo já devido"
+  },
+  "STJ-1521075": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A Terceira Turma não aceitou a ideia de que o silêncio do juiz vale como concessão: quem recorre precisa mostrar que a gratuidade foi dada.",
+   "trecho": "não há deferimento tácito por ausência de manifestação"
+  },
+  "STJ-1450558": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A gratuidade já tinha sido negada mais de uma vez, então não houve concessão pelo silêncio. A Quarta Turma lembrou uma decisão da Corte Especial que admite isso quando o juiz nada diz sobre o pedido.",
+   "trecho": "o precedente da Corte Especial que admite deferimento tácito pressupõe silêncio do Judiciário quanto ao pedido"
   }
  },
  "resumo": {
@@ -392,7 +416,7 @@
    },
    {
     "titulo": "Quando pedir, adiar ou parcelar",
-    "texto": "O pedido pode ser feito a qualquer tempo [STJ-000881047], mas não apaga o que já era devido antes [STJ-957103]. Se a declaração não foi contrariada, o STJ diz que o juiz deve dar o benefício inteiro, e não só adiar o pagamento [STJ-957103]. Em um caso com documentos insuficientes, o TJSC negou a gratuidade, mas deixou pagar no fim [TJSC-321715702192294827905795259519]. Parcelar também exige prova de que a pessoa não pode pagar [STJ-1526618]."
+    "texto": "O pedido pode ser feito a qualquer tempo [STJ-000881047], mas só vale dali para a frente: pelo Tema 1494 do STJ, de novembro de 2026, não alcança o que já tinha sido fixado antes do pedido [STJ-1521163] [TJSC-321797445974500048578745785574]. Se a declaração não foi contrariada, o STJ diz que o juiz deve dar o benefício inteiro, e não só adiar o pagamento [STJ-957103]. Em um caso com documentos insuficientes, o TJSC negou a gratuidade, mas deixou pagar no fim [TJSC-321715702192294827905795259519]. Parcelar também exige prova de que a pessoa não pode pagar [STJ-1526618]. E se o juiz não responde ao pedido? A Terceira Turma diz que o silêncio não vale como concessão [STJ-1521075]; a Quarta lembrou uma decisão da Corte Especial que admite isso [STJ-1450558]. O STJ vai resolver no Tema 1504."
    }
   ],
   "favor": [
@@ -428,50 +452,105 @@
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
-   "TJSC": {
-    "total": 7856,
+   "STJ": {
+    "total": 535,
     "placar": {
-     "negou": 3779,
-     "em_parte": 1320,
-     "aceitou": 1992,
-     "outro": 420,
-     "nao_identificado": 207,
-     "nao_conheceu": 138
+     "nao_conheceu": 252,
+     "negou": 207,
+     "aceitou": 40,
+     "em_parte": 30,
+     "nao_identificado": 1,
+     "outro": 5
     }
    },
-   "STJ": {
-    "total": 339,
+   "TJSC": {
+    "total": 11259,
     "placar": {
-     "em_parte": 25,
-     "nao_conheceu": 150,
-     "negou": 121,
-     "aceitou": 37,
-     "outro": 5,
-     "nao_identificado": 1
+     "negou": 5400,
+     "em_parte": 1816,
+     "aceitou": 3257,
+     "nao_identificado": 210,
+     "outro": 369,
+     "nao_conheceu": 207
+    }
+   },
+   "TJDFT": {
+    "total": 13233,
+    "placar": {
+     "negou": 7456,
+     "aceitou": 4062,
+     "em_parte": 1302,
+     "outro": 262,
+     "nao_identificado": 8,
+     "nao_conheceu": 143
+    }
+   },
+   "TJBA": {
+    "total": 5721,
+    "placar": {
+     "negou": 2978,
+     "aceitou": 1770,
+     "em_parte": 762,
+     "outro": 90,
+     "nao_conheceu": 91,
+     "nao_identificado": 30
+    }
+   },
+   "TJPR": {
+    "total": 30597,
+    "placar": {
+     "aceitou": 10861,
+     "negou": 15690,
+     "nao_identificado": 245,
+     "em_parte": 2876,
+     "nao_conheceu": 255,
+     "outro": 670
+    }
+   },
+   "TJRR": {
+    "total": 484,
+    "placar": {
+     "negou": 326,
+     "nao_identificado": 14,
+     "aceitou": 69,
+     "em_parte": 56,
+     "outro": 11,
+     "nao_conheceu": 8
+    }
+   },
+   "TJMS": {
+    "total": 6140,
+    "placar": {
+     "negou": 3731,
+     "aceitou": 1578,
+     "em_parte": 660,
+     "outro": 123,
+     "nao_conheceu": 46,
+     "nao_identificado": 2
     }
    }
   },
   "internos": {
-   "TJSC": {
-    "total": 4577,
+   "STJ": {
+    "total": 1422,
     "placar": {
-     "negou": 4063,
-     "aceitou": 172,
-     "outro": 166,
-     "em_parte": 79,
-     "nao_conheceu": 80,
-     "nao_identificado": 17
+     "negou": 1274,
+     "nao_conheceu": 42,
+     "outro": 43,
+     "aceitou": 35,
+     "em_parte": 27,
+     "nao_identificado": 1
     }
    },
-   "STJ": {
-    "total": 625,
+   "TJSC": {
+    "total": 5894,
     "placar": {
-     "aceitou": 20,
-     "negou": 539,
-     "em_parte": 22,
-     "outro": 25,
-     "nao_conheceu": 18,
-     "nao_identificado": 1
+     "negou": 5226,
+     "outro": 205,
+     "nao_conheceu": 94,
+     "em_parte": 116,
+     "aceitou": 228,
+     "nao_identificado": 25
     }
    }
   },
@@ -481,7 +560,9 @@
    "Tema 871": "com tese (2014-05-14)",
    "Tema 1044": "com tese (2021-10-21)",
    "Tema 1178": "com tese (2025-09-17)",
-   "Tema 1424": "com tese (2026-06-23)"
+   "Tema 1424": "com tese (2026-06-23)",
+   "Tema 1494": "com tese (2026-11-18)",
+   "Tema 1504": "sem tese"
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000860618": {
    "quem": null,
@@ -324,6 +324,18 @@
    "lado": "contra",
    "nota": "A consumidora recorreu e perdeu. Não se provou fraude nas transferências por Pix que ela contestava, então a cobrança ficou. Ela também já tinha restrições e protestos anteriores, e não se mostrou uma inscrição nova só por essa dívida.",
    "trecho": "os documentos apresentados pela própria autora revelam restrições e protestos anteriores"
+  },
+  "TJSC-321796958349541378737445737614": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A pessoa pediu indenização porque não foi avisada do registro no sistema do Banco Central (SCR). O pedido foi negado: a dívida existia, e a falta de aviso, sozinha, não gera dano moral.",
+   "trecho": "A existência do débito afasta a pretensão de exclusão do registro e de reparação civil"
+  },
+  "TJSC-321780142969580761871525642743": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A dívida já estava prescrita e aparecia no Serasa Limpa Nome. O tribunal negou a indenização: a plataforma serve para negociar e não é cadastro de devedores.",
+   "trecho": "A plataforma Serasa Limpa Nome não se equipara a cadastro restritivo de crédito"
   }
  },
  "resumo": {
@@ -344,11 +356,11 @@
    },
    {
     "titulo": "Cobrança errada, mas sem nome sujo",
-    "texto": "Para o STJ, a cobrança indevida, sozinha, não gera dano moral presumido: é preciso que o nome tenha ido para o cadastro ou que haja outra consequência grave [STJ-958949]. Nesse caso, de telefonia, a indenização foi retirada, mas a devolução em dobro do que foi cobrado continuou valendo. Em outro, a consumidora ficou sem indenização porque não se provou que o nome dela tinha sido negativado [STJ-927588]."
+    "texto": "Para o STJ, a cobrança indevida, sozinha, não gera dano moral presumido: é preciso que o nome tenha ido para o cadastro ou que haja outra consequência grave [STJ-958949]. Nesse caso, de telefonia, a indenização foi retirada, mas a devolução em dobro do que foi cobrado continuou valendo. Em outro, a consumidora ficou sem indenização porque não se provou que o nome dela tinha sido negativado [STJ-927588]. Já a dívida prescrita que aparece em plataforma de negociação, como o Serasa Limpa Nome, não deu indenização em um caso do TJSC [TJSC-321780142969580761871525642743]; se essa cobrança é permitida é o que o STJ vai decidir no Tema 1264."
    },
    {
     "titulo": "Aviso antes da inscrição",
-    "texto": "A falta de aviso prévio, tarefa de quem mantém o cadastro [TJSC-321671122558344102400443499737], também dá direito a indenização, salvo se já existia outra inscrição regular [STJ-1528547]; o avalista, que garante a dívida de outra pessoa, também deve ser avisado [STJ-1526921]. Basta provar o envio da carta ao endereço, sem aviso de recebimento [STJ-1521630]. O e-mail vale, desde que provados o envio e a entrega [STJ-1516916]. Há decisão em outro sentido: em abril de 2026, em caso sobre o sistema do Banco Central (SCR), a Terceira Turma negou indenização por falta de aviso, porque a dívida existia [STJ-956834]."
+    "texto": "A falta de aviso prévio, tarefa de quem mantém o cadastro [TJSC-321671122558344102400443499737], também dá direito a indenização, salvo se já existia outra inscrição regular [STJ-1528547]; o avalista, que garante a dívida de outra pessoa, também deve ser avisado [STJ-1526921]. Basta provar o envio da carta ao endereço, sem aviso de recebimento [STJ-1521630]. O e-mail vale, desde que provados o envio e a entrega [STJ-1516916]. No sistema do Banco Central (SCR), a regra é outra: pelo Tema 1482 do STJ, de outubro de 2026, basta o contrato dizer que os dados serão enviados. A falta de aviso, sozinha, não dá indenização nem tira o registro [STJ-956834] [TJSC-321796958349541378737445737614], salvo se a dívida não existe ou já foi paga."
    },
    {
     "titulo": "Valor da indenização",
@@ -372,7 +384,7 @@
    "STJ-956834"
   ],
   "tribunais": {
-   "STJ": "Negativação errada gera indenização sem que a pessoa precise provar prejuízo [STJ-1527347]. Cobrança errada que não leva o nome ao cadastro, sozinha, não dá esse direito automático [STJ-958949]. A falta de aviso antes da inscrição também gera indenização, salvo se já havia outra anotação regular [STJ-1528547]. Mas, em caso do sistema do Banco Central (SCR), a Terceira Turma negou o pedido porque a dívida existia [STJ-956834].",
+   "STJ": "Negativação errada gera indenização sem que a pessoa precise provar prejuízo [STJ-1527347]. Cobrança errada que não leva o nome ao cadastro, sozinha, não dá esse direito automático [STJ-958949]. A falta de aviso antes da inscrição também gera indenização, salvo se já havia outra anotação regular [STJ-1528547]. No sistema do Banco Central (SCR), a falta de aviso, sozinha, não dá indenização (Tema 1482) [STJ-956834].",
    "TJSC": "Também dispensa a prova do prejuízo quando a dívida não existe ou já foi paga, e cabe à empresa mostrar de onde veio a dívida [TJSC-321753893076395411570665711638] [TJSC-321757618082809046799645706915]. Nega a indenização a quem já tinha outra anotação legítima [TJSC-321719930601067914078974418529], mas não quando ela já tinha sido retirada antes [TJSC-321706301459349397158695911927]. Quem diz que pagou e não prova perde [TJSC-321671122558344102400443499737].",
    "relacao": "igual",
    "comparacao": "Os dois aplicam a mesma regra: nome sujo por dívida que não existe dá indenização sem prova do prejuízo, e outra anotação legítima anterior costuma impedir o pagamento. O que muda é o assunto: nos casos lidos, o STJ discutiu mais o valor e o aviso antes da inscrição; o TJSC, se a dívida existia ou já estava paga."
@@ -385,48 +397,105 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-24",
+  "ate": "2026-12-18",
   "tribunais": {
-   "STJ": {
-    "total": 152,
+   "TJSC": {
+    "total": 8379,
     "placar": {
-     "nao_conheceu": 60,
-     "aceitou": 21,
-     "negou": 61,
+     "negou": 4497,
+     "em_parte": 1718,
+     "nao_identificado": 70,
+     "aceitou": 1009,
+     "outro": 1011,
+     "nao_conheceu": 74
+    }
+   },
+   "STJ": {
+    "total": 212,
+    "placar": {
+     "nao_conheceu": 81,
+     "negou": 93,
+     "aceitou": 28,
      "nao_identificado": 1,
      "em_parte": 9
     }
    },
-   "TJSC": {
-    "total": 4579,
+   "TJDFT": {
+    "total": 4426,
     "placar": {
-     "negou": 2435,
-     "em_parte": 884,
-     "outro": 595,
-     "nao_identificado": 65,
-     "aceitou": 562,
-     "nao_conheceu": 38
+     "negou": 2882,
+     "em_parte": 912,
+     "aceitou": 401,
+     "outro": 214,
+     "nao_conheceu": 15,
+     "nao_identificado": 2
+    }
+   },
+   "TJBA": {
+    "total": 53392,
+    "placar": {
+     "negou": 33976,
+     "aceitou": 6606,
+     "em_parte": 9664,
+     "outro": 2250,
+     "nao_conheceu": 55,
+     "nao_identificado": 841
+    }
+   },
+   "TJPR": {
+    "total": 20861,
+    "placar": {
+     "negou": 12270,
+     "outro": 681,
+     "em_parte": 3900,
+     "aceitou": 3862,
+     "nao_conheceu": 108,
+     "nao_identificado": 40
+    }
+   },
+   "TJRR": {
+    "total": 273,
+    "placar": {
+     "em_parte": 33,
+     "aceitou": 15,
+     "negou": 197,
+     "nao_identificado": 24,
+     "outro": 1,
+     "nao_conheceu": 3
+    }
+   },
+   "TJMS": {
+    "total": 6248,
+    "placar": {
+     "aceitou": 807,
+     "negou": 3877,
+     "em_parte": 1108,
+     "outro": 440,
+     "nao_identificado": 2,
+     "nao_conheceu": 14
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 156,
+    "total": 243,
     "placar": {
-     "negou": 143,
-     "outro": 4,
+     "negou": 228,
      "aceitou": 3,
-     "em_parte": 6
+     "outro": 4,
+     "nao_conheceu": 1,
+     "em_parte": 7
     }
    },
    "TJSC": {
-    "total": 229,
+    "total": 573,
     "placar": {
-     "negou": 185,
-     "aceitou": 22,
-     "nao_conheceu": 3,
-     "outro": 8,
-     "em_parte": 11
+     "negou": 468,
+     "aceitou": 41,
+     "em_parte": 29,
+     "outro": 21,
+     "nao_conheceu": 5,
+     "nao_identificado": 9
     }
    }
   },
@@ -450,7 +519,9 @@
    "Tema 793": "com tese (2014-11-12)",
    "Tema 806": "com tese (2014-11-12)",
    "Tema 922": "com tese (2016-04-27)",
-   "Tema 1026": "com tese (2021-02-24)"
+   "Tema 1026": "com tese (2021-02-24)",
+   "Tema 1264": "sem tese",
+   "Tema 1482": "com tese (2026-10-21)"
   }
  }
 }

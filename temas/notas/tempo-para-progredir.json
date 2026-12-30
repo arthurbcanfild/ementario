@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000899198": {
    "quem": "defesa",
@@ -448,7 +448,7 @@
    },
    {
     "titulo": "De quando o prazo começa a contar",
-    "texto": "O nome técnico é data-base. A soma das penas por uma nova condenação não zera o prazo (Tema 1006) [TJSC-321772558902554269396356182783]: para quem já progrediu, vale a data da última progressão, e não a da primeira prisão [STJ-1439294] [TJSC-321783017469117021812979565329]; para quem foi solto e preso de novo, o STJ usou a última prisão [STJ-000899198]. A data da progressão é o dia em que o preso completou os requisitos, e não o da decisão do juiz (Tema 1165) [TJDFT-1c0f0e7f-362b-43c1-bbc1-905553b1fb21]. Há divergência quando ele volta à prisão por causa da nova condenação: em abril de 2026, a 1ª Câmara Criminal do TJSC não usou a data dessa prisão [TJSC-321777566221345156841399203231]; em dezembro, a 4ª Câmara usou [TJSC-321797538962523730936254219309]. Para quem perdeu o livramento condicional, o TJSC contou o prazo da volta à prisão [TJSC-321797366366429647875292768302]."
+    "texto": "O nome técnico é data-base. A soma das penas por uma nova condenação não zera o prazo (Tema 1006) [TJSC-321772558902554269396356182783]: para quem já progrediu, vale a data da última progressão, e não a da primeira prisão [STJ-1439294] [TJSC-321783017469117021812979565329]; para quem foi solto e preso de novo, o STJ usou a última prisão [STJ-000899198], questão que ele ainda vai fixar no Tema 1457. A data da progressão é o dia em que o preso completou os requisitos, e não o da decisão do juiz (Tema 1165) [TJDFT-1c0f0e7f-362b-43c1-bbc1-905553b1fb21]. Há divergência quando ele volta à prisão por causa da nova condenação: em abril de 2026, a 1ª Câmara Criminal do TJSC não usou a data dessa prisão [TJSC-321777566221345156841399203231]; em dezembro, a 4ª Câmara usou [TJSC-321797538962523730936254219309]. Para quem perdeu o livramento condicional, o TJSC contou o prazo da volta à prisão [TJSC-321797366366429647875292768302]."
    }
   ],
   "favor": [
@@ -485,53 +485,84 @@
   "ate": "2026-12-17",
   "tribunais": {
    "STJ": {
-    "total": 22,
+    "total": 24,
     "placar": {
-     "negou": 18,
+     "negou": 20,
      "aceitou": 2,
      "outro": 1,
      "nao_conheceu": 1
     }
    },
-   "TJDFT": {
-    "total": 76,
+   "TJSC": {
+    "total": 632,
     "placar": {
-     "negou": 64,
-     "em_parte": 4,
-     "aceitou": 6,
+     "em_parte": 56,
+     "negou": 391,
+     "aceitou": 153,
+     "nao_conheceu": 28,
+     "outro": 3,
+     "nao_identificado": 1
+    }
+   },
+   "TJDFT": {
+    "total": 240,
+    "placar": {
+     "negou": 206,
+     "em_parte": 14,
+     "aceitou": 18,
      "nao_conheceu": 2
     }
    },
-   "TJSC": {
-    "total": 406,
+   "TJBA": {
+    "total": 28,
     "placar": {
-     "negou": 209,
-     "aceitou": 127,
-     "em_parte": 42,
-     "nao_conheceu": 24,
-     "outro": 3,
-     "nao_identificado": 1
+     "negou": 22,
+     "aceitou": 3,
+     "outro": 1,
+     "em_parte": 2
+    }
+   },
+   "TJPR": {
+    "total": 851,
+    "placar": {
+     "negou": 517,
+     "em_parte": 49,
+     "aceitou": 254,
+     "outro": 9,
+     "nao_conheceu": 15,
+     "nao_identificado": 7
+    }
+   },
+   "TJRR": {
+    "total": 4,
+    "placar": {
+     "negou": 4
+    }
+   },
+   "TJMS": {
+    "total": 138,
+    "placar": {
+     "aceitou": 18,
+     "negou": 113,
+     "outro": 1,
+     "em_parte": 3,
+     "nao_conheceu": 3
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 133,
+    "total": 215,
     "placar": {
-     "negou": 128,
-     "aceitou": 5
-    }
-   },
-   "TJDFT": {
-    "total": 3,
-    "placar": {
-     "negou": 3
+     "negou": 208,
+     "aceitou": 5,
+     "nao_conheceu": 2
     }
    },
    "TJSC": {
-    "total": 3,
+    "total": 4,
     "placar": {
-     "negou": 3
+     "negou": 4
     }
    }
   },
@@ -548,7 +579,8 @@
    "Tema 1196": "com tese (2024-05-22)",
    "Tema 1208": "com tese (2023-10-17)",
    "Tema 1354": "com tese (2026-06-18)",
-   "Tema 1374": "com tese (2026-08-12)"
+   "Tema 1374": "com tese (2026-08-12)",
+   "Tema 1457": "sem tese"
   }
  }
 }

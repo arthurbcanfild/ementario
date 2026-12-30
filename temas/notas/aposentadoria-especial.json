@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000813266": {
    "quem": null,
@@ -392,7 +392,7 @@
   "pontos": [
    {
     "titulo": "A lista de atividades não é fechada",
-    "texto": "Os regulamentos trazem exemplos, não uma lista completa. Um trabalho fora da lista pode contar, se for prejudicial e permanente [STJ-1493634]. Por isso a exposição à tensão elétrica pode valer mesmo depois de 5/3/1997, como no caso em que ela foi provada [STJ-956048]. Quando um tribunal ignorou esse argumento em um caso de vibração, o STJ devolveu o processo para nova resposta, sem dizer se o tempo era especial [STJ-000848743]."
+    "texto": "Os regulamentos trazem exemplos, não uma lista completa. Um trabalho fora da lista pode contar, se for prejudicial e permanente [STJ-1493634]. Por isso a exposição à tensão elétrica pode valer mesmo depois de 5/3/1997, como no caso em que ela foi provada [STJ-956048]. Esse ponto está em aberto: o STJ vai decidir no Tema 1475 e, até lá, mandou suspender os processos sobre ele em todo o país. Quando um tribunal ignorou esse argumento em um caso de vibração, o STJ devolveu o processo para nova resposta, sem dizer se o tempo era especial [STJ-000848743]."
    },
    {
     "titulo": "É preciso provar contato habitual e permanente",
@@ -442,41 +442,88 @@
   "ate": "2026-11-26",
   "tribunais": {
    "TJSC": {
-    "total": 39,
+    "total": 91,
     "placar": {
-     "outro": 6,
-     "negou": 22,
-     "aceitou": 5,
-     "nao_identificado": 2,
-     "em_parte": 4
+     "negou": 49,
+     "aceitou": 12,
+     "outro": 13,
+     "em_parte": 14,
+     "nao_identificado": 3
     }
    },
    "STJ": {
-    "total": 66,
+    "total": 116,
     "placar": {
-     "negou": 20,
-     "nao_conheceu": 33,
+     "negou": 46,
+     "nao_conheceu": 50,
      "outro": 4,
-     "em_parte": 4,
-     "aceitou": 5
+     "aceitou": 12,
+     "em_parte": 4
+    }
+   },
+   "TJDFT": {
+    "total": 209,
+    "placar": {
+     "negou": 164,
+     "aceitou": 26,
+     "em_parte": 11,
+     "nao_conheceu": 2,
+     "outro": 6
+    }
+   },
+   "TJBA": {
+    "total": 64,
+    "placar": {
+     "negou": 55,
+     "em_parte": 3,
+     "nao_identificado": 1,
+     "aceitou": 3,
+     "outro": 2
+    }
+   },
+   "TJPR": {
+    "total": 831,
+    "placar": {
+     "em_parte": 102,
+     "negou": 524,
+     "aceitou": 127,
+     "nao_identificado": 14,
+     "outro": 54,
+     "nao_conheceu": 10
+    }
+   },
+   "TJRR": {
+    "total": 7,
+    "placar": {
+     "negou": 7
+    }
+   },
+   "TJMS": {
+    "total": 48,
+    "placar": {
+     "aceitou": 5,
+     "negou": 30,
+     "outro": 6,
+     "em_parte": 7
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 188,
+    "total": 545,
     "placar": {
-     "aceitou": 9,
-     "negou": 170,
-     "outro": 4,
-     "em_parte": 4,
-     "nao_conheceu": 1
+     "aceitou": 10,
+     "negou": 510,
+     "em_parte": 8,
+     "nao_conheceu": 13,
+     "outro": 4
     }
    },
    "TJSC": {
-    "total": 11,
+    "total": 42,
     "placar": {
-     "negou": 10,
+     "negou": 40,
+     "aceitou": 1,
      "outro": 1
     }
    }
@@ -494,7 +541,8 @@
    "Tema 1090": "com tese (2025-04-09)",
    "Tema 1124": "com tese (2025-10-08)",
    "Tema 1291": "com tese (2025-09-10)",
-   "Tema 1366": "sem tese"
+   "Tema 1366": "sem tese",
+   "Tema 1475": "sem tese"
   }
  }
 }

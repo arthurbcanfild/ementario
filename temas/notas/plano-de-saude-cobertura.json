@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000832102": {
    "quem": "reu",
@@ -468,6 +468,30 @@
    "lado": "favor",
    "nota": "Paciente com mutação genética que aumenta o risco de câncer de mama recorreu e ganhou, com urgência, materiais para a cirurgia preventiva. O plano dos servidores do DF tinha aprovado a cirurgia, mas não esses itens. O médico explicou para que servia cada um.",
    "trecho": "os relatórios apresentados contêm justificativas individualizadas para a utilização dos materiais, não se limitando à indicação genérica de marcas ou produtos"
+  },
+  "STJ-1515421": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O plano não precisou pagar um remédio à base de canabidiol para uso em casa: a lei deixa esse tipo de remédio de fora, e a autorização da Anvisa para importar não obriga a cobertura.",
+   "trecho": "O fármaco à base de canabidiol prescrito para uso domiciliar não se enquadra nas exceções legais"
+  },
+  "TJSC-321796323665413320861902317080": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O pedido de remédio para uso em casa foi negado: a receita do médico e a autorização para importar mostram que o uso é permitido, mas não obrigam o plano a pagar.",
+   "trecho": "não cria obrigação de custeio para a operadora nem amplia o objeto do contrato"
+  },
+  "STJ-1487820": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O STJ manteve a obrigação de cobrir a internação em casa no lugar da hospitalar, com os materiais necessários, também em plano administrado pela própria entidade (autogestão).",
+   "trecho": "reconhece a abusividade de cláusula que veda internação domiciliar como alternativa à hospitalar"
+  },
+  "STJ-1504651": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O sensor contínuo de glicose não é remédio de uso em casa nem órtese, e a lei não autoriza a recusa automática. Como não está na lista da ANS, a cobertura depende dos requisitos para tratamento fora da lista.",
+   "trecho": "Não há autorização legal expressa à exclusão de cobertura pela operadora do plano de saúde do sensor contínuo de glicose"
   }
  },
  "resumo": {
@@ -484,7 +508,7 @@
    },
    {
     "titulo": "Remédio para usar em casa",
-    "texto": "O plano pode recusar, com exceções: remédio oral contra o câncer, medicação do atendimento em casa (home care) e o que a ANS incluiu na lista para esse uso [STJ-000917766]. Por isso foi aceita a recusa de uma pasta de canabidiol pedida para autismo [STJ-000916166]. Já uma injeção para enxaqueca teve de ser paga, porque a aplicação exige supervisão profissional [STJ-927868]. Pelo Tema 990, o plano não é obrigado a fornecer remédio sem registro na Anvisa; em um exame feito com remédio nessa situação, o STJ mandou julgar de novo [STJ-939817]."
+    "texto": "O plano pode recusar, com exceções: remédio oral contra o câncer, medicação do atendimento em casa (home care) e o que a ANS incluiu na lista para esse uso [STJ-000917766]. O canabidiol para uso em casa também pode ser recusado: pelo Tema 1479 do STJ, de outubro de 2026, a autorização para importar não obriga o plano a pagar [STJ-1515421] [STJ-000916166] [TJSC-321796323665413320861902317080]. Já uma injeção para enxaqueca teve de ser paga, porque a aplicação exige supervisão profissional [STJ-927868]. Pelo Tema 990, o plano não é obrigado a fornecer remédio sem registro na Anvisa; em um exame feito com remédio nessa situação, o STJ mandou julgar de novo [STJ-939817]."
    },
    {
     "titulo": "Autismo e terapias especiais",
@@ -492,7 +516,7 @@
    },
    {
     "titulo": "Internação em casa, materiais, urgência e doença anterior",
-    "texto": "O contrato não pode proibir a internação em casa como alternativa ao hospital [STJ-000913289] [STJ-000846687]. Próteses e materiais ligados a uma cirurgia coberta devem ser pagos [STJ-1495721] [STJ-1527905]; os que não têm ligação com cirurgia podem ser recusados [STJ-000858017] [TJSC-321738328619780628239225097926]. Em urgência com risco de vida, o plano teve de pagar um implante no coração mesmo sem o paciente cumprir a idade exigida pela ANS [STJ-1526709]. Se o plano provar que o paciente escondeu de má-fé uma doença que já tinha, o contrato pode ser desfeito, como em um caso do TJSC [TJSC-321709324208151728385716674779]."
+    "texto": "O contrato não pode proibir a internação em casa como alternativa ao hospital [STJ-000913289] [STJ-000846687] [STJ-1487820], entendimento que o STJ ainda vai confirmar ou mudar no Tema 1340. Próteses e materiais ligados a uma cirurgia coberta devem ser pagos [STJ-1495721] [STJ-1527905]; os que não têm ligação com cirurgia podem ser recusados [STJ-000858017] [TJSC-321738328619780628239225097926]. Em urgência com risco de vida, o plano teve de pagar um implante no coração mesmo sem o paciente cumprir a idade exigida pela ANS [STJ-1526709]. Se o plano provar que o paciente escondeu de má-fé uma doença que já tinha, o contrato pode ser desfeito, como em um caso do TJSC [TJSC-321709324208151728385716674779]. No sensor de glicose para diabetes, a Terceira Turma disse em outubro de 2026 que a recusa não é automática e que valem os requisitos de tratamento fora da lista [STJ-1504651]; a regra geral virá no Tema 1513, ainda sem tese."
    },
    {
     "titulo": "Indenização por danos morais",
@@ -531,69 +555,104 @@
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
-   "TJDFT": {
-    "total": 4305,
+   "TJSC": {
+    "total": 2891,
     "placar": {
-     "negou": 2703,
-     "aceitou": 518,
-     "outro": 400,
-     "em_parte": 664,
-     "nao_identificado": 5,
+     "outro": 201,
+     "negou": 1726,
+     "nao_identificado": 71,
+     "aceitou": 407,
+     "em_parte": 471,
      "nao_conheceu": 15
     }
    },
-   "TJSC": {
-    "total": 2447,
+   "STJ": {
+    "total": 1926,
     "placar": {
-     "negou": 1451,
-     "outro": 218,
-     "aceitou": 317,
-     "em_parte": 379,
-     "nao_identificado": 70,
-     "nao_conheceu": 12
+     "nao_conheceu": 609,
+     "em_parte": 266,
+     "negou": 741,
+     "aceitou": 288,
+     "nao_identificado": 4,
+     "outro": 18
     }
    },
-   "STJ": {
-    "total": 1385,
+   "TJDFT": {
+    "total": 11197,
     "placar": {
-     "negou": 551,
-     "em_parte": 228,
+     "negou": 7287,
+     "aceitou": 1458,
+     "em_parte": 1682,
+     "outro": 725,
+     "nao_conheceu": 34,
+     "nao_identificado": 11
+    }
+   },
+   "TJBA": {
+    "total": 13956,
+    "placar": {
+     "aceitou": 1235,
+     "negou": 9205,
+     "outro": 864,
+     "em_parte": 2379,
+     "nao_identificado": 256,
+     "nao_conheceu": 17
+    }
+   },
+   "TJPR": {
+    "total": 8104,
+    "placar": {
+     "em_parte": 1746,
+     "negou": 4470,
+     "aceitou": 1347,
+     "outro": 484,
+     "nao_conheceu": 30,
+     "nao_identificado": 27
+    }
+   },
+   "TJRR": {
+    "total": 276,
+    "placar": {
+     "em_parte": 23,
+     "negou": 199,
+     "aceitou": 28,
+     "outro": 14,
+     "nao_identificado": 12
+    }
+   },
+   "TJMS": {
+    "total": 1502,
+    "placar": {
+     "negou": 1000,
      "aceitou": 198,
-     "nao_conheceu": 387,
-     "outro": 17,
-     "nao_identificado": 4
+     "em_parte": 191,
+     "outro": 110,
+     "nao_identificado": 1,
+     "nao_conheceu": 2
     }
    }
   },
   "internos": {
-   "TJDFT": {
-    "total": 469,
-    "placar": {
-     "outro": 61,
-     "negou": 354,
-     "em_parte": 33,
-     "aceitou": 21
-    }
-   },
    "STJ": {
-    "total": 1802,
+    "total": 3700,
     "placar": {
-     "negou": 1653,
-     "aceitou": 63,
-     "outro": 25,
-     "em_parte": 43,
-     "nao_conheceu": 17,
+     "negou": 3413,
+     "aceitou": 102,
+     "outro": 47,
+     "nao_conheceu": 77,
+     "em_parte": 60,
      "nao_identificado": 1
     }
    },
    "TJSC": {
-    "total": 290,
+    "total": 346,
     "placar": {
-     "outro": 23,
-     "negou": 227,
-     "em_parte": 15,
+     "outro": 25,
+     "negou": 271,
+     "em_parte": 17,
      "nao_conheceu": 5,
-     "aceitou": 20
+     "aceitou": 23,
+     "nao_identificado": 5
     }
    }
   },
@@ -620,11 +679,14 @@
    "Tema 1295": "com tese (2026-03-11)",
    "Tema 1314": "sem tese",
    "Tema 1316": "com tese (2026-03-05)",
+   "Tema 1340": "sem tese",
    "Tema 1359": "julgado, tese por publicar",
    "Tema 1365": "com tese (2026-03-11)",
    "Tema 1375": "sem tese",
    "Tema 1463": "sem tese",
-   "Tema 1467": "sem tese"
+   "Tema 1467": "sem tese",
+   "Tema 1479": "com tese (2026-10-14)",
+   "Tema 1513": "sem tese"
   }
  }
 }

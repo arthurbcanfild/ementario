@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000820496": {
    "quem": "defesa",
@@ -385,52 +385,106 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-26",
+  "ate": "2026-12-17",
   "tribunais": {
-   "STJ": {
-    "total": 66,
+   "TJSC": {
+    "total": 1156,
     "placar": {
-     "negou": 34,
-     "aceitou": 19,
-     "nao_conheceu": 9,
-     "outro": 3,
-     "em_parte": 1
+     "aceitou": 128,
+     "negou": 879,
+     "nao_conheceu": 58,
+     "em_parte": 65,
+     "nao_identificado": 13,
+     "outro": 13
     }
    },
-   "TJSC": {
-    "total": 468,
+   "STJ": {
+    "total": 87,
     "placar": {
-     "aceitou": 50,
-     "negou": 359,
+     "negou": 45,
+     "nao_conheceu": 13,
+     "aceitou": 22,
+     "em_parte": 3,
+     "outro": 4
+    }
+   },
+   "TJDFT": {
+    "total": 891,
+    "placar": {
+     "negou": 791,
+     "aceitou": 39,
+     "em_parte": 43,
+     "nao_conheceu": 11,
+     "outro": 7
+    }
+   },
+   "TJBA": {
+    "total": 405,
+    "placar": {
+     "negou": 320,
      "em_parte": 20,
-     "nao_conheceu": 17,
-     "nao_identificado": 13,
-     "outro": 9
+     "aceitou": 30,
+     "outro": 8,
+     "nao_conheceu": 26,
+     "nao_identificado": 1
+    }
+   },
+   "TJPR": {
+    "total": 1952,
+    "placar": {
+     "negou": 1384,
+     "outro": 39,
+     "aceitou": 349,
+     "em_parte": 102,
+     "nao_conheceu": 68,
+     "nao_identificado": 10
+    }
+   },
+   "TJRR": {
+    "total": 100,
+    "placar": {
+     "negou": 69,
+     "em_parte": 4,
+     "aceitou": 24,
+     "nao_identificado": 1,
+     "nao_conheceu": 2
+    }
+   },
+   "TJMS": {
+    "total": 486,
+    "placar": {
+     "negou": 372,
+     "aceitou": 38,
+     "em_parte": 47,
+     "nao_identificado": 4,
+     "outro": 11,
+     "nao_conheceu": 14
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 752,
+    "total": 1241,
     "placar": {
-     "negou": 732,
-     "nao_conheceu": 6,
-     "aceitou": 11,
+     "negou": 1210,
+     "nao_conheceu": 16,
+     "aceitou": 12,
      "outro": 1,
      "nao_identificado": 1,
      "em_parte": 1
     }
    },
    "TJSC": {
-    "total": 1,
+    "total": 12,
     "placar": {
-     "negou": 1
+     "negou": 12
     }
    }
   },
   "precedentes": {
    "Tema 423 do STF (repercussão geral)": "com tese",
-   "Tema 993": "com tese (2018-08-22)"
+   "Tema 993": "com tese (2018-08-22)",
+   "Tema 1506": "sem tese"
   }
  }
 }

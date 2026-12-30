@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-1437514": {
    "quem": null,
@@ -288,6 +288,18 @@
    "lado": "neutro",
    "nota": "O acórdão tratou só do lugar da ação. A cobrança pode correr no foro escolhido na convenção, onde fica o imóvel, mesmo que o devedor more em outra região. A decisão que encerrou o processo foi anulada.",
    "trecho": "a demanda pode ser proposta no foro do lugar em que a obrigação deve ser satisfeita"
+  },
+  "STJ-955417": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O condomínio não pôde cobrar do morador os honorários previstos na convenção além dos que o juiz fixa no processo: seria pagar duas vezes pelo mesmo serviço.",
+   "trecho": "É inadmissível repassar ao devedor condominial honorários advocatícios convencionais como perdas e danos"
+  },
+  "TJSC-321795708108308010233670535092": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O tribunal tirou da cobrança os honorários que o condomínio paga ao próprio advogado para entrar com a ação. Só podem entrar os da cobrança feita fora da Justiça, se a convenção permitir.",
+   "trecho": "admitida apenas a cobrança daqueles decorrentes de efetiva atuação extrajudicial, nos termos e limites da convenção condominial"
   }
  },
  "resumo": {
@@ -313,6 +325,10 @@
    {
     "titulo": "Prazo de cinco anos",
     "texto": "O condomínio tem cinco anos para cobrar cada cota, contados do dia seguinte ao vencimento (Tema 949) [TJSC-321794242624929746922465544638] [TJSC-321797613039776868019972184823]. No TJSC, processar a pessoa errada não parou esse prazo [TJSC-321785184334584519020149857390], nem a demora causada por endereços errados [TJSC-321747049139605988581387954785]; quando a demora foi da Justiça, a cobrança continuou [TJSC-321792531386980952650543645088]. Há decisão em outro sentido: um tribunal estadual aceitou que a ação contra a dona anterior também valia contra a nova dona, e o STJ não chegou a examinar esse ponto [STJ-1517410]."
+   },
+   {
+    "titulo": "Honorários do advogado do condomínio",
+    "texto": "O que o condomínio paga ao próprio advogado para entrar com a ação não pode ser cobrado do morador, decidiram a Terceira Turma do STJ em abril de 2026 [STJ-955417] e o TJSC em novembro [TJSC-321795708108308010233670535092]. O TJSC só aceita incluir os honorários da cobrança feita fora da Justiça, nos limites da convenção. O STJ ainda vai fixar a regra geral no Tema 1478."
    },
    {
     "titulo": "O que estes casos não respondem",
@@ -351,65 +367,96 @@
  "retrato": {
   "ate": "2026-12-18",
   "tribunais": {
-   "TJDFT": {
-    "total": 812,
-    "placar": {
-     "negou": 405,
-     "aceitou": 240,
-     "em_parte": 124,
-     "outro": 41,
-     "nao_identificado": 1,
-     "nao_conheceu": 1
-    }
-   },
    "TJSC": {
-    "total": 841,
+    "total": 1048,
     "placar": {
-     "negou": 437,
-     "aceitou": 235,
-     "em_parte": 103,
-     "outro": 39,
+     "em_parte": 139,
+     "negou": 559,
+     "aceitou": 286,
      "nao_identificado": 19,
-     "nao_conheceu": 8
+     "outro": 35,
+     "nao_conheceu": 10
     }
    },
    "STJ": {
-    "total": 132,
+    "total": 183,
     "placar": {
-     "nao_conheceu": 20,
-     "negou": 71,
-     "aceitou": 24,
-     "em_parte": 12,
-     "outro": 5
+     "em_parte": 18,
+     "nao_conheceu": 33,
+     "aceitou": 29,
+     "negou": 97,
+     "outro": 6
+    }
+   },
+   "TJDFT": {
+    "total": 2298,
+    "placar": {
+     "aceitou": 691,
+     "em_parte": 314,
+     "negou": 1184,
+     "outro": 103,
+     "nao_identificado": 3,
+     "nao_conheceu": 3
+    }
+   },
+   "TJBA": {
+    "total": 1224,
+    "placar": {
+     "negou": 870,
+     "outro": 34,
+     "em_parte": 144,
+     "aceitou": 158,
+     "nao_conheceu": 11,
+     "nao_identificado": 7
+    }
+   },
+   "TJPR": {
+    "total": 2476,
+    "placar": {
+     "em_parte": 268,
+     "aceitou": 701,
+     "negou": 1373,
+     "outro": 94,
+     "nao_conheceu": 26,
+     "nao_identificado": 14
+    }
+   },
+   "TJRR": {
+    "total": 3,
+    "placar": {
+     "aceitou": 2,
+     "negou": 1
+    }
+   },
+   "TJMS": {
+    "total": 128,
+    "placar": {
+     "aceitou": 43,
+     "negou": 70,
+     "outro": 4,
+     "em_parte": 10,
+     "nao_conheceu": 1
     }
    }
   },
   "internos": {
    "TJSC": {
-    "total": 159,
+    "total": 179,
     "placar": {
-     "negou": 139,
-     "em_parte": 2,
-     "aceitou": 10,
+     "negou": 158,
+     "aceitou": 11,
      "nao_identificado": 1,
-     "outro": 7
-    }
-   },
-   "TJDFT": {
-    "total": 82,
-    "placar": {
-     "aceitou": 6,
-     "negou": 68,
-     "em_parte": 7,
-     "outro": 1
+     "outro": 7,
+     "em_parte": 2
     }
    },
    "STJ": {
-    "total": 116,
+    "total": 185,
     "placar": {
-     "negou": 109,
-     "aceitou": 4,
-     "outro": 2,
+     "negou": 172,
+     "outro": 4,
+     "nao_conheceu": 3,
+     "aceitou": 5,
      "em_parte": 1
     }
    }
@@ -421,7 +468,8 @@
    "Tema 949": "com tese (2016-11-23)",
    "Tema 1266": "sem tese",
    "Tema 1349": "sem tese",
-   "Tema 1391": "com tese (2026-05-13)"
+   "Tema 1391": "com tese (2026-05-13)",
+   "Tema 1478": "sem tese"
   }
  }
 }

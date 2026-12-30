@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "TST-38a3382e46d50b0f72dc8719bb3ab0cc": {
    "quem": "autor",
@@ -316,22 +316,22 @@
   "ate": "2026-12-15",
   "tribunais": {
    "TST": {
-    "total": 4574,
+    "total": 4573,
     "placar": {
      "nao_conheceu": 681,
      "aceitou": 1002,
-     "negou": 2778,
-     "em_parte": 108,
-     "outro": 3,
-     "nao_identificado": 2
+     "negou": 2777,
+     "em_parte": 109,
+     "nao_identificado": 2,
+     "outro": 2
     }
    }
   },
   "internos": {
    "TST": {
-    "total": 6273,
+    "total": 6274,
     "placar": {
-     "negou": 5763,
+     "negou": 5764,
      "aceitou": 155,
      "nao_conheceu": 315,
      "em_parte": 30,
@@ -341,6 +341,7 @@
    }
   },
   "precedentes": {
+   "Tema 1046 do STF (repercussão geral)": "com tese",
    "Súmula 338 do TST": "com tese",
    "OJ 233 da SDI-1 do TST": "com tese",
    "OJ 332 da SDI-1 do TST": "com tese",

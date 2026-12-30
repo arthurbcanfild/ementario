@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000804719": {
    "quem": "defesa",
@@ -352,61 +352,92 @@
   "ate": "2026-12-18",
   "tribunais": {
    "STJ": {
-    "total": 46,
+    "total": 54,
     "placar": {
-     "aceitou": 9,
-     "negou": 21,
+     "aceitou": 15,
+     "negou": 20,
      "nao_conheceu": 4,
-     "outro": 8,
-     "em_parte": 4
-    }
-   },
-   "TJDFT": {
-    "total": 820,
-    "placar": {
-     "em_parte": 333,
-     "aceitou": 36,
-     "outro": 48,
-     "negou": 402,
-     "nao_conheceu": 1
+     "outro": 10,
+     "em_parte": 5
     }
    },
    "TJSC": {
-    "total": 411,
+    "total": 490,
     "placar": {
-     "negou": 190,
-     "em_parte": 142,
-     "aceitou": 36,
-     "outro": 38,
+     "negou": 227,
+     "em_parte": 168,
+     "aceitou": 47,
+     "outro": 42,
      "nao_conheceu": 3,
-     "nao_identificado": 2
+     "nao_identificado": 3
+    }
+   },
+   "TJDFT": {
+    "total": 1706,
+    "placar": {
+     "em_parte": 784,
+     "negou": 771,
+     "aceitou": 75,
+     "outro": 74,
+     "nao_conheceu": 2
+    }
+   },
+   "TJBA": {
+    "total": 168,
+    "placar": {
+     "em_parte": 83,
+     "negou": 68,
+     "outro": 8,
+     "aceitou": 9
+    }
+   },
+   "TJPR": {
+    "total": 2692,
+    "placar": {
+     "em_parte": 882,
+     "negou": 1427,
+     "aceitou": 176,
+     "outro": 154,
+     "nao_identificado": 46,
+     "nao_conheceu": 7
+    }
+   },
+   "TJRR": {
+    "total": 107,
+    "placar": {
+     "em_parte": 39,
+     "aceitou": 7,
+     "negou": 50,
+     "outro": 8,
+     "nao_identificado": 3
+    }
+   },
+   "TJMS": {
+    "total": 459,
+    "placar": {
+     "aceitou": 67,
+     "outro": 36,
+     "em_parte": 156,
+     "negou": 200
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 168,
+    "total": 197,
     "placar": {
-     "negou": 156,
-     "nao_conheceu": 3,
+     "negou": 184,
      "aceitou": 3,
+     "nao_conheceu": 4,
      "em_parte": 3,
      "outro": 2,
      "nao_identificado": 1
     }
    },
-   "TJDFT": {
-    "total": 31,
-    "placar": {
-     "aceitou": 9,
-     "negou": 17,
-     "em_parte": 5
-    }
-   },
    "TJSC": {
-    "total": 17,
+    "total": 19,
     "placar": {
-     "negou": 13,
+     "negou": 15,
      "aceitou": 2,
      "nao_conheceu": 1,
      "outro": 1
@@ -416,7 +447,9 @@
   "precedentes": {
    "Tema 983": "com tese (2018-02-28)",
    "Tema 1110": "com tese (2022-05-25)",
-   "Tema 1389": "sem tese"
+   "Tema 1337": "sem tese",
+   "Tema 1389": "sem tese",
+   "Tema 1480": "sem tese"
   }
  }
 }

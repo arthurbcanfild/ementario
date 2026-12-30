@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000865972": {
    "quem": null,
@@ -366,6 +366,24 @@
    "lado": "favor",
    "nota": "O Ministério Público perdeu. O preso ganhou dias pela aprovação parcial no ENEM de 2018, mesmo já tendo ganhado pelo ENCCEJA de 2020. A turma seguiu o Tema 1.357 do STJ: cada aprovação é um esforço próprio.",
    "trecho": "cada aprovação representa esforço educacional autônomo"
+  },
+  "TJSC-321793911658700268165275417600": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "O preso já tinha ganhado dias pelo ENCCEJA do ensino médio e ganhou mais 60 por passar em três áreas do ENEM, sem o acréscimo de um terço. O grupo de câmaras fez valer o voto que tinha ficado vencido.",
+   "trecho": "Aprovação em três das cinco áreas de conhecimento do ENEM PPL/2025 que assegura 60 dias de remição"
+  },
+  "TJSC-321797366366429647875320108259": {
+   "quem": "mp",
+   "lado": "favor",
+   "nota": "O Ministério Público queria cortar parte dos dias porque as áreas dos dois exames se repetiam. O tribunal manteve 60 dias pelo ENCCEJA e 60 pelo ENEM, sem o acréscimo de um terço, porque o ensino médio não foi concluído.",
+   "trecho": "As aprovações parciais do apenado justificam a manutenção dos 60 dias de remição por cada exame"
+  },
+  "TJSC-321794405501291519988986497869": {
+   "quem": "defesa",
+   "lado": "contra",
+   "nota": "A presa já tinha ganhado 80 dias por quatro áreas do ENEM de 2023. Passar de novo em duas dessas áreas em 2024 não deu novo desconto.",
+   "trecho": "A repetição das mesmas áreas de conhecimento não configura novo fato gerador capaz de justificar o abatimento adicional da pena"
   }
  },
  "resumo": {
@@ -378,11 +396,11 @@
    },
    {
     "titulo": "Quantos dias valem o ENEM e o ENCCEJA",
-    "texto": "Nos casos lidos, o ENEM completo valeu 100 dias, 20 por área [STJ-1528309] [STJ-1503307]. É preciso tirar pelo menos 450 pontos em cada área e 500 na redação [STJ-1524317]. O ENCCEJA completo vale 100 dias no ensino médio [STJ-1452327] e 133 no fundamental [STJ-000916100]. Quem conclui o nível durante a pena ganha mais 1/3, o que dá 133 no médio [STJ-1452327] e 177 no fundamental [TJSC-321759231085375630259392567587]; quem já tinha concluído antes não ganha esse acréscimo [STJ-000916100]."
+    "texto": "O ENEM completo vale 100 dias, 20 por área [STJ-1528309] [STJ-1503307]. Quem passa só em parte também ganha: pelo Tema 1270 do STJ, de outubro de 2026, são 20 dias por área com pelo menos 450 pontos, e mais 20 pela redação com pelo menos 500 [STJ-1524317]. No TJSC, três áreas valeram 60 dias [TJSC-321793911658700268165275417600]. O ENCCEJA completo vale 100 dias no ensino médio [STJ-1452327] e 133 no fundamental [STJ-000916100]. Quem conclui o nível durante a pena ganha mais 1/3, o que dá 133 no médio [STJ-1452327] e 177 no fundamental [TJSC-321759231085375630259392567587]; quem já tinha concluído antes [STJ-000916100] ou passou só em parte [TJSC-321797366366429647875320108259] não ganha esse acréscimo."
    },
    {
     "titulo": "Já tinha diploma ou já ganhou dias por estudo",
-    "texto": "Desde 18 de junho de 2026, vale o Tema 1357 do STJ: o ENEM e o ENCCEJA diminuem a pena mesmo de quem já tinha concluído aquele nível antes da prisão, mas repetir o mesmo exame não conta de novo [STJ-1452327]. Quem já ganhou dias pelo ENCCEJA também ganha pelo ENEM [STJ-1528309] [STJ-1528413]. Já as aulas e o ENCCEJA do mesmo nível não se somam, decidiu a Sexta Turma em novembro de 2026 [STJ-1518456]; um ano antes, a Quinta Turma tinha deixado somar [STJ-938813]. Antes do Tema 1357, havia decisões contra o ENEM de quem já tinha o ensino médio no próprio STJ [STJ-000849032] [STJ-000898686] e no TJSC [TJSC-321721948058763766859428091457]."
+    "texto": "Desde 18 de junho de 2026, vale o Tema 1357 do STJ: o ENEM e o ENCCEJA diminuem a pena mesmo de quem já tinha concluído aquele nível antes da prisão, mas repetir o mesmo exame não conta de novo [STJ-1452327] [TJSC-321794405501291519988986497869]. Quem já ganhou dias pelo ENCCEJA também ganha pelo ENEM [STJ-1528309] [STJ-1528413], e o TJSC passou a decidir assim no fim de 2026 [TJSC-321793911658700268165275417600] [TJSC-321797366366429647875320108259]. Já as aulas e o ENCCEJA do mesmo nível não se somam, decidiu a Sexta Turma em novembro de 2026 [STJ-1518456]; um ano antes, a Quinta Turma tinha deixado somar [STJ-938813]. Antes do Tema 1357, havia decisões contra o ENEM de quem já tinha o ensino médio no próprio STJ [STJ-000849032] [STJ-000898686] e no TJSC [TJSC-321721948058763766859428091457]."
    },
    {
     "titulo": "Curso a distância",
@@ -415,59 +433,108 @@
   ],
   "tribunais": {
    "STJ": "Aceita o ENEM e o ENCCEJA mesmo de quem já tinha concluído aquele nível de ensino, e fixou isso em junho de 2026, no Tema 1357 [STJ-1452327]. Quem já ganhou dias pelo ENCCEJA também ganha pelo ENEM [STJ-1528413]. Curso a distância só conta se fizer parte do projeto pedagógico do presídio [STJ-1528425], e o trabalho externo precisa ser fiscalizado e bem provado [STJ-1524573].",
-   "TJSC": "Desconta a leitura até 12 livros a cada 12 meses [TJSC-321724331678452582330043844517] e o trabalho externo bem provado [TJSC-321752607113388282164182586847]. Nos casos lidos de 2024 a fevereiro de 2026, negou dias pelo ENEM a quem já tinha o ensino médio [TJSC-321732009499849339827521985507] ou já tinha ganhado pelo ENCCEJA [TJSC-inf8000789262025824003820260227]. Em junho de 2025, uma câmara já somou os dois exames, seguindo o STJ [TJSC-321748948642738555661009987080].",
-   "relacao": "parte",
-   "comparacao": "As contas de dias são as mesmas. A diferença foi no ENEM de quem já tinha o ensino médio ou já tinha ganhado dias pelo ENCCEJA: o STJ já vinha aceitando, e o TJSC negou em casos lidos até fevereiro de 2026. Todos são anteriores ao Tema 1357, de junho de 2026, que os tribunais devem seguir."
+   "TJSC": "Desconta a leitura até 12 livros a cada 12 meses [TJSC-321724331678452582330043844517] e o trabalho externo bem provado [TJSC-321752607113388282164182586847]. Entre 2024 e fevereiro de 2026, negou dias pelo ENEM a quem já tinha o ensino médio [TJSC-321732009499849339827521985507]. Depois do Tema 1357, somou os dias do ENEM e do ENCCEJA em casos de novembro e dezembro de 2026 [TJSC-321793911658700268165275417600] [TJSC-321797366366429647875320108259].",
+   "relacao": "igual",
+   "comparacao": "Hoje a regra é a mesma. Antes havia uma diferença: o STJ já aceitava o ENEM de quem tinha o ensino médio ou já tinha ganhado dias pelo ENCCEJA, e o TJSC negou em casos lidos até fevereiro de 2026. Depois do Tema 1357, de junho de 2026, os casos lidos do TJSC passaram a somar os dois exames."
   },
   "estados": {
    "TJDFT": {
     "texto": "O ENEM completo vale 100 dias, mesmo para quem já tinha o ensino médio [TJDFT-17be17d3-8c25-41ac-ac6f-54b0dc632316], e soma com os dias do ENCCEJA [TJDFT-2b00d76d-8e93-47c5-8e0c-266aded928a6]. A aprovação parcial vale 20 dias por área, e na redação foi exigida nota mínima de 500 [TJDFT-4c9f8f66-02df-4c46-93cf-07c5b7191803]. Curso a distância conta se houver prova de que o estudo foi feito [TJDFT-61bf6dcb-f76f-4dff-962d-2d1c66898d5e]. Os casos lidos não tratam de quanto valem o trabalho e a leitura.",
-    "relacao": "parte",
-    "comparacao": "Nos casos lidos desde junho de 2025, o TJDFT soma os dias do ENEM e do ENCCEJA; o TJSC negou essa soma em decisões de 2024 a fevereiro de 2026, embora uma câmara já a aceitasse em junho de 2025."
+    "relacao": "igual",
+    "comparacao": null
    }
   }
  },
  "retrato": {
-  "ate": "2026-11-26",
+  "ate": "2026-12-17",
   "tribunais": {
-   "STJ": {
-    "total": 80,
+   "TJSC": {
+    "total": 2042,
     "placar": {
-     "outro": 20,
-     "negou": 17,
-     "nao_conheceu": 22,
-     "em_parte": 8,
-     "aceitou": 13
+     "aceitou": 655,
+     "negou": 1074,
+     "em_parte": 190,
+     "nao_conheceu": 99,
+     "outro": 21,
+     "nao_identificado": 3
     }
    },
-   "TJSC": {
-    "total": 960,
+   "STJ": {
+    "total": 105,
     "placar": {
-     "negou": 573,
-     "aceitou": 248,
-     "em_parte": 105,
-     "nao_conheceu": 29,
+     "negou": 24,
+     "outro": 22,
+     "em_parte": 9,
+     "nao_conheceu": 28,
+     "aceitou": 22
+    }
+   },
+   "TJDFT": {
+    "total": 1351,
+    "placar": {
+     "negou": 996,
+     "aceitou": 299,
+     "em_parte": 50,
      "outro": 2,
-     "nao_identificado": 3
+     "nao_conheceu": 4
+    }
+   },
+   "TJBA": {
+    "total": 49,
+    "placar": {
+     "negou": 36,
+     "em_parte": 3,
+     "aceitou": 9,
+     "nao_identificado": 1
+    }
+   },
+   "TJPR": {
+    "total": 1158,
+    "placar": {
+     "aceitou": 289,
+     "negou": 744,
+     "em_parte": 95,
+     "nao_identificado": 10,
+     "nao_conheceu": 7,
+     "outro": 13
+    }
+   },
+   "TJRR": {
+    "total": 64,
+    "placar": {
+     "negou": 28,
+     "em_parte": 11,
+     "aceitou": 25
+    }
+   },
+   "TJMS": {
+    "total": 403,
+    "placar": {
+     "negou": 241,
+     "aceitou": 113,
+     "em_parte": 45,
+     "outro": 2,
+     "nao_conheceu": 2
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 316,
+    "total": 538,
     "placar": {
-     "negou": 297,
-     "aceitou": 10,
-     "em_parte": 3,
-     "nao_conheceu": 5,
+     "negou": 507,
+     "aceitou": 14,
+     "em_parte": 5,
+     "nao_conheceu": 11,
      "outro": 1
     }
    },
    "TJSC": {
-    "total": 9,
+    "total": 51,
     "placar": {
-     "negou": 8,
-     "aceitou": 1
+     "negou": 47,
+     "em_parte": 1,
+     "aceitou": 3
     }
    }
   },
@@ -477,6 +544,7 @@
    "Tema 917": "com tese (2015-05-13)",
    "Tema 1120": "com tese (2022-09-14)",
    "Tema 1236": "com tese (2025-11-06)",
+   "Tema 1270": "com tese (2026-10-08)",
    "Tema 1278": "com tese (2025-08-13)",
    "Tema 1357": "com tese (2026-06-18)"
   }

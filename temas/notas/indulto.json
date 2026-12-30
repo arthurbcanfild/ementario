@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000886898": {
    "quem": "defesa",
@@ -324,6 +324,12 @@
    "lado": "contra",
    "nota": "O Ministério Público ganhou. Roubo de 2018 com arma de fogo e vítima privada da liberdade já era crime hediondo quando os decretos saíram, e é essa data que conta. A proibição vale também para a multa.",
    "trecho": "a natureza hedionda do crime é aferida na data de edição do decreto presidencial"
+  },
+  "TJSC-321795625961166616121847321656": {
+   "quem": "defesa",
+   "lado": "favor",
+   "nota": "O perdão foi concedido em crime contra o patrimônio sem violência: a defesa pela Defensoria Pública e a multa no valor mínimo indicam falta de dinheiro, e isso dispensa a reparação do prejuízo.",
+   "trecho": "não se exige demonstração complementar de hipossuficiência, nem reparação prévia do dano para a concessão do indulto"
   }
  },
  "resumo": {
@@ -348,7 +354,7 @@
    },
    {
     "titulo": "Furto e outros crimes contra o patrimônio",
-    "texto": "Nos casos sem violência ou ameaça, os decretos de 2023 a 2025 pedem a reparação do prejuízo, com exceções para quem não pode pagar. No de 2023, o STJ negou a quem não reparou nem provou falta de dinheiro [STJ-000901635]. No de 2024, o TJSC dispensou a reparação para uma pessoa defendida pela Defensoria Pública [TJSC-321748458011207667259121981706]. No de 2025, a Sexta Turma do STJ foi mais rígida em novembro de 2026: não basta ser presumido sem dinheiro, é preciso ter mostrado, no prazo, alguma atitude para reparar o prejuízo [STJ-1528429] [STJ-1528416] [STJ-1527167]."
+    "texto": "Nos casos sem violência ou ameaça, os decretos de 2023 a 2025 pedem a reparação do prejuízo, com exceções para quem não pode pagar. No de 2023, o STJ negou a quem não reparou nem provou falta de dinheiro [STJ-000901635]. No de 2024, o TJSC dispensou a reparação para uma pessoa defendida pela Defensoria Pública [TJSC-321748458011207667259121981706]. No de 2025, a Sexta Turma do STJ foi mais rígida em novembro de 2026: não basta ser presumido sem dinheiro, é preciso ter mostrado, no prazo, alguma atitude para reparar o prejuízo [STJ-1528429] [STJ-1528416] [STJ-1527167]. No mesmo mês, o TJSC continuou dispensando a reparação de quem é defendido pela Defensoria Pública [TJSC-321795625961166616121847321656]. O STJ vai decidir essa divergência no Tema 1499, ainda sem tese."
    },
    {
     "titulo": "Redução da pena e multa",
@@ -385,48 +391,100 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-26",
+  "ate": "2026-12-17",
   "tribunais": {
    "STJ": {
-    "total": 96,
+    "total": 133,
     "placar": {
-     "aceitou": 22,
-     "nao_conheceu": 16,
-     "negou": 54,
+     "aceitou": 28,
+     "negou": 78,
+     "nao_conheceu": 23,
      "outro": 4
     }
    },
    "TJSC": {
-    "total": 2570,
+    "total": 3552,
     "placar": {
-     "negou": 1696,
-     "aceitou": 387,
-     "em_parte": 337,
-     "nao_conheceu": 104,
-     "outro": 17,
+     "aceitou": 587,
+     "negou": 2315,
+     "em_parte": 456,
+     "nao_conheceu": 127,
+     "outro": 38,
      "nao_identificado": 29
+    }
+   },
+   "TJDFT": {
+    "total": 2681,
+    "placar": {
+     "em_parte": 318,
+     "negou": 1818,
+     "aceitou": 521,
+     "outro": 7,
+     "nao_conheceu": 15,
+     "nao_identificado": 2
+    }
+   },
+   "TJBA": {
+    "total": 93,
+    "placar": {
+     "aceitou": 18,
+     "negou": 60,
+     "nao_conheceu": 7,
+     "em_parte": 7,
+     "outro": 1
+    }
+   },
+   "TJPR": {
+    "total": 4594,
+    "placar": {
+     "negou": 2727,
+     "aceitou": 1324,
+     "outro": 86,
+     "em_parte": 323,
+     "nao_identificado": 40,
+     "nao_conheceu": 94
+    }
+   },
+   "TJRR": {
+    "total": 72,
+    "placar": {
+     "aceitou": 28,
+     "negou": 39,
+     "outro": 3,
+     "em_parte": 1,
+     "nao_conheceu": 1
+    }
+   },
+   "TJMS": {
+    "total": 619,
+    "placar": {
+     "negou": 425,
+     "aceitou": 141,
+     "em_parte": 37,
+     "nao_conheceu": 9,
+     "outro": 7
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 595,
+    "total": 1311,
     "placar": {
-     "negou": 550,
-     "aceitou": 21,
+     "negou": 1213,
+     "aceitou": 46,
      "em_parte": 4,
-     "outro": 12,
-     "nao_conheceu": 8
+     "outro": 15,
+     "nao_conheceu": 33
     }
    },
    "TJSC": {
-    "total": 60,
+    "total": 87,
     "placar": {
-     "nao_conheceu": 4,
-     "em_parte": 1,
-     "negou": 52,
-     "aceitou": 2,
-     "outro": 1
+     "nao_conheceu": 5,
+     "negou": 72,
+     "aceitou": 3,
+     "outro": 5,
+     "em_parte": 2
     }
    }
   },
@@ -438,7 +496,8 @@
    "Tema 709": "com tese (2014-02-12)",
    "Tema 1195": "com tese (2025-12-10)",
    "Tema 1277": "com tese (2025-02-06)",
-   "Tema 1336": "com tese (2025-06-05)"
+   "Tema 1336": "com tese (2025-06-05)",
+   "Tema 1499": "sem tese"
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000893821": {
    "quem": "defesa",
@@ -385,7 +385,7 @@
   }
  },
  "retrato": {
-  "ate": "2026-11-26",
+  "ate": "2026-12-17",
   "tribunais": {
    "STJ": {
     "total": 47,
@@ -397,33 +397,82 @@
     }
    },
    "TJSC": {
-    "total": 251,
+    "total": 431,
     "placar": {
-     "em_parte": 37,
-     "aceitou": 30,
-     "negou": 169,
+     "negou": 299,
+     "em_parte": 64,
+     "aceitou": 48,
+     "outro": 10,
      "nao_identificado": 8,
-     "outro": 6,
+     "nao_conheceu": 2
+    }
+   },
+   "TJDFT": {
+    "total": 1301,
+    "placar": {
+     "negou": 997,
+     "aceitou": 203,
+     "em_parte": 72,
+     "outro": 27,
+     "nao_identificado": 1,
      "nao_conheceu": 1
+    }
+   },
+   "TJBA": {
+    "total": 40,
+    "placar": {
+     "negou": 31,
+     "outro": 2,
+     "aceitou": 2,
+     "nao_conheceu": 4,
+     "em_parte": 1
+    }
+   },
+   "TJPR": {
+    "total": 3236,
+    "placar": {
+     "negou": 2327,
+     "em_parte": 371,
+     "aceitou": 386,
+     "outro": 87,
+     "nao_identificado": 48,
+     "nao_conheceu": 17
+    }
+   },
+   "TJRR": {
+    "total": 110,
+    "placar": {
+     "nao_identificado": 4,
+     "negou": 91,
+     "aceitou": 8,
+     "em_parte": 7
+    }
+   },
+   "TJMS": {
+    "total": 6,
+    "placar": {
+     "negou": 4,
+     "aceitou": 1,
+     "em_parte": 1
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 270,
+    "total": 271,
     "placar": {
-     "negou": 261,
+     "negou": 262,
      "nao_conheceu": 4,
-     "em_parte": 2,
-     "aceitou": 3
+     "aceitou": 3,
+     "em_parte": 2
     }
    },
    "TJSC": {
-    "total": 5,
+    "total": 9,
     "placar": {
+     "negou": 5,
      "aceitou": 3,
-     "nao_conheceu": 1,
-     "negou": 1
+     "nao_conheceu": 1
     }
    }
   },
@@ -436,7 +485,8 @@
    "Súmula 605": "vigente",
    "Tema 992": "com tese (2018-06-13)",
    "Tema 1269": "com tese (2025-10-08)",
-   "Tema 1361": "sem tese"
+   "Tema 1361": "sem tese",
+   "Tema 1509": "sem tese"
   }
  }
 }

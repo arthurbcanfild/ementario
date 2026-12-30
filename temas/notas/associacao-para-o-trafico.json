@@ -1,5 +1,5 @@
 {
- "feito": "2026-12-26",
+ "feito": "2026-12-30",
  "notas": {
   "STJ-000830512": {
    "quem": "mp",
@@ -316,7 +316,7 @@
    },
    {
     "titulo": "Efeito na pena do tráfico",
-    "texto": "Ser condenado por associação impede a redução de pena do chamado tráfico privilegiado, dada a quem é primário e não se dedica ao crime [STJ-000885643] [TJSC-321781279597980439041293242470]. Com a absolvição, a redução pode voltar a ser possível [STJ-000895689] [STJ-000872900]. Mas não é automática: o TJSC a negou quando outros fatos mostravam dedicação ao tráfico [TJSC-321795102064580655891271990008] [TJSC-321785451012408037558134873184]."
+    "texto": "Ser condenado por associação impede a redução de pena do chamado tráfico privilegiado, dada a quem é primário e não se dedica ao crime [STJ-000885643] [TJSC-321781279597980439041293242470]. Se essa condenação basta, sozinha, para negar a redução é o que o STJ vai decidir no Tema 1508, ainda sem tese. Com a absolvição, a redução pode voltar a ser possível [STJ-000895689] [STJ-000872900]. Mas não é automática: o TJSC a negou quando outros fatos mostravam dedicação ao tráfico [TJSC-321795102064580655891271990008] [TJSC-321785451012408037558134873184]."
    }
   ],
   "favor": [
@@ -352,68 +352,103 @@
   "ate": "2026-12-17",
   "tribunais": {
    "STJ": {
-    "total": 91,
+    "total": 113,
     "placar": {
-     "negou": 52,
-     "nao_conheceu": 12,
-     "aceitou": 15,
-     "em_parte": 11,
+     "negou": 64,
+     "aceitou": 16,
+     "nao_conheceu": 20,
+     "em_parte": 12,
      "outro": 1
     }
    },
    "TJSC": {
-    "total": 567,
+    "total": 668,
     "placar": {
-     "negou": 253,
-     "em_parte": 123,
-     "nao_conheceu": 12,
+     "negou": 301,
+     "em_parte": 162,
      "aceitou": 25,
-     "outro": 129,
-     "nao_identificado": 25
+     "nao_conheceu": 14,
+     "outro": 148,
+     "nao_identificado": 18
     }
    },
    "TJDFT": {
-    "total": 78,
+    "total": 144,
     "placar": {
-     "negou": 24,
-     "em_parte": 33,
-     "outro": 17,
-     "aceitou": 4
+     "negou": 61,
+     "aceitou": 7,
+     "outro": 22,
+     "em_parte": 53,
+     "nao_conheceu": 1
+    }
+   },
+   "TJBA": {
+    "total": 102,
+    "placar": {
+     "negou": 56,
+     "em_parte": 25,
+     "outro": 15,
+     "aceitou": 5,
+     "nao_conheceu": 1
+    }
+   },
+   "TJPR": {
+    "total": 1235,
+    "placar": {
+     "negou": 692,
+     "outro": 169,
+     "aceitou": 59,
+     "em_parte": 276,
+     "nao_conheceu": 18,
+     "nao_identificado": 21
+    }
+   },
+   "TJRR": {
+    "total": 51,
+    "placar": {
+     "em_parte": 17,
+     "outro": 4,
+     "negou": 29,
+     "aceitou": 1
+    }
+   },
+   "TJMS": {
+    "total": 450,
+    "placar": {
+     "negou": 193,
+     "outro": 79,
+     "em_parte": 160,
+     "aceitou": 16,
+     "nao_conheceu": 2
     }
    }
   },
   "internos": {
    "STJ": {
-    "total": 572,
+    "total": 952,
     "placar": {
-     "negou": 547,
-     "em_parte": 10,
+     "negou": 917,
+     "em_parte": 11,
+     "nao_conheceu": 8,
      "aceitou": 5,
-     "nao_conheceu": 2,
-     "outro": 5,
-     "nao_identificado": 3
-    }
-   },
-   "TJDFT": {
-    "total": 7,
-    "placar": {
-     "negou": 7
+     "outro": 9,
+     "nao_identificado": 2
     }
    },
    "TJSC": {
-    "total": 15,
+    "total": 16,
     "placar": {
-     "negou": 10,
-     "nao_conheceu": 2,
+     "negou": 11,
+     "nao_conheceu": 3,
      "aceitou": 1,
-     "outro": 1,
      "em_parte": 1
     }
    }
   },
   "precedentes": {
    "Tema 1355": "com tese (2026-06-10)",
-   "Tema 1374": "com tese (2026-08-12)"
+   "Tema 1374": "com tese (2026-08-12)",
+   "Tema 1508": "sem tese"
   }
  }
 }
