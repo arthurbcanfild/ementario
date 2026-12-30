@@ -1,0 +1,82 @@
+"""Diário de Justiça Eletrônico Nacional: separar o acórdão do TRT12 e esconder as partes. Nomes inventados."""
+import datetime
+import json
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "coleta"))
+import base
+import djen
+
+ANO = datetime.date.today().year - 1
+N = "\u00a0 \u00a0 "
+
+
+def acordao(ementa="HORAS EXTRAS. CONTROLE DE JORNADA. É do empregador o ônus de provar a jornada quando tem mais de vinte empregados.", decidiu="NEGAR-LHE PROVIMENTO", relator="DESEMBARGADORA DO TRABALHO JULGADORA DE TÁL",
+            aviso="JULGADORA DE TAL ROT", depois="VISTOS, relatados e discutidos estes autos de RECURSO ORDINÁRIO, provenientes da 1ª Vara do Trabalho de Lages, SC.", **k):
+    t = (f"<p>PODER JUDICIÁRIO JUSTIÇA DO TRABALHO TRIBUNAL REGIONAL DO TRABALHO DA 12ª REGIÃO 3ª TURMA Relatora: {aviso} 0000001-02.{ANO}.5.12.0007 RECORRENTE: MARCELO SOUZA PEREIRA RECORRIDO: LOJA DE TESTE LTDA "
+         f"PODER JUDICIÁRIO  JUSTIÇA DO TRABALHO  PROCESSO nº 0000001-02.{ANO}.5.12.0007 (ROT)  RECORRENTE: MARCELO SOUZA PEREIRA  RECORRIDO: LOJA DE TESTE LTDA  RELATORA: {relator} {N}{ementa}{N}{depois} VOTO Conheço. "
+         f"ACORDAM os membros da 3ª Turma do Tribunal Regional do Trabalho da 12ª Região, por unanimidade, CONHECER DO RECURSO. No mérito, por igual votação, {decidiu}. Custas inalteradas. Intimem-se. "
+         f"Participaram do julgamento realizado na sessão do dia 5 de março de {ANO}, sob a Presidência de Outra Pessoa. FLORIANOPOLIS/SC, 10 de março de {ANO}. SERVIDORA QUALQUER</p>")
+    return {"id": 55, "nomeOrgao": "3ª Turma", "numero_processo": f"0000001022{ANO}", "numeroprocessocommascara": f"0000001-02.{ANO}.5.12.0007", "link": "https://pje.trt12.jus.br/x", "nomeClasse": "RECURSO ORDINáRIO TRABALHISTA",
+            "data_disponibilizacao": f"{ANO}-03-11", "destinatarios": [{"nome": "MARCELO SOUZA PEREIRA"}], "destinatarioadvogados": [], "motivo_cancelamento": None, "tipoDocumento": "Acórdão", "texto": t, **k}
+
+
+class Trt12(unittest.TestCase):
+    def test_registro(self):
+        r, motivo = djen.converter("TRT12", acordao())
+        self.assertIsNone(motivo)
+        self.assertEqual((r["uid"], r["processo"], r["relator"], r["julgado"], r["publicado"], r["materia"], r["resultado"]),
+                         ("TRT12-55", f"Recurso Ordinário Trabalhista 0000001-02.{ANO}.5.12.0007", "Julgadora de Tál", f"{ANO}-03-05", f"{ANO}-03-11", "Trabalho", "negou"))
+        self.assertTrue(r["ementa"].startswith("HORAS EXTRAS.") and r["ementa"].endswith("vinte empregados."), r["ementa"])
+        self.assertEqual(r["decisao"], "Por unanimidade, CONHECER DO RECURSO. No mérito, por igual votação, NEGAR-LHE PROVIMENTO.")
+
+    def test_fim_da_ementa(self):
+        for depois in ("R E L A T Ó R I O Consta dos autos.", "RELATÓRIOO autor recorre.", "EMBARGOS DE DECLARAÇÃO, sendo embargante a ré.", "Trata-se de recurso da ré.", "VISTO, relatado e discutido este processo."):
+            r = djen.converter("TRT12", acordao(depois=depois))[0]
+            self.assertTrue(r and r["ementa"].endswith("vinte empregados."), (depois, r and r["ementa"]))
+
+    def test_relatoria(self):
+        for aviso in ("JULGADORA DE TAL", "JULGADORA DE TAL AIAP", "JULGADORA DE TAL TutCautAnt"):  # sem a sigla da classe, o último sobrenome não pode sumir
+            self.assertEqual(djen.converter("TRT12", acordao(aviso=aviso))[0]["relator"], "Julgadora de Tál", aviso)
+        r = djen.converter("TRT12", acordao(relator="VENCIDO DE TAL  REDATORA DESIGNADA: JUÍZA DO TRABALHO CONVOCADA JULGADORA DE TAL"))[0]
+        self.assertEqual((r["relator"], r["ementa"][:12]), ("Julgadora de Tal", "HORAS EXTRAS"))
+
+    def test_nome_da_parte_some(self):
+        r = djen.converter("TRT12", acordao("VÍNCULO DE EMPREGO. Não ficou provado que Marcelo Souza Pereira trabalhava com subordinação na loja.", "NEGAR PROVIMENTO AO RECURSO DE MARCELO SOUZA PEREIRA"))[0]
+        self.assertNotIn("pereira", json.dumps([r["ementa"], r["decisao"]], ensure_ascii=False).lower())
+
+    def test_resultado(self):
+        for d, esperado in (("DAR-LHE PROVIMENTO para condenar a ré ao pagamento de horas extras", "aceitou"), ("DAR-LHE PROVIMENTO PARCIAL para excluir a multa", "em_parte"), ("REJEITÁ-LOS", "negou")):
+            self.assertEqual(djen.converter("TRT12", acordao(decidiu=d))[0]["resultado"], esperado, d)
+
+    def test_fica_de_fora(self):
+        self.assertIn("dispensada", djen.converter("TRT12", acordao("Ementa dispensada, nos termos do art. 895, § 1º, IV, da CLT."))[1])
+        self.assertIn("despacho", djen.converter("TRT12", acordao(texto="Tomar ciência da intimação."))[1])
+        self.assertIn("sigilo", djen.converter("TRT12", acordao(destinatarios=[{"nome": "M. S. P."}]))[1])
+        self.assertIn("cancelada", djen.converter("TRT12", acordao(motivo_cancelamento="erro"))[1])
+
+    def test_uma_vez_por_acordao(self):
+        a, b = acordao(), acordao(id=56, destinatarios=[{"nome": "LOJA DE TESTE LTDA"}])
+        b["texto"] = b["texto"].replace("SERVIDORA QUALQUER", "OUTRA SERVIDORA")
+        d = djen.separar_dia([a, b, {"tipoDocumento": "Notificação", "texto": "x", "numero_processo": "1"}])
+        self.assertEqual((len(d), [x["nome"] for x in d[0]["destinatarios"]]), (1, ["MARCELO SOUZA PEREIRA", "LOJA DE TESTE LTDA"]))
+
+    def test_reprocessar_nao_muda(self):
+        import reprocessar
+        r = djen.converter("TRT12", acordao())[0]
+        campos = [r[c] for c in ("ementa", "decisao", "materia", "resultado")]
+        self.assertEqual(list(reprocessar.refazer("TRT12", r["classe"], r["orgao"], *campos, r["processo"])), campos)
+
+    def test_relator_com_e_sem_acento(self):
+        con = base.abrir(":memory:")
+        for i, nome in enumerate(("Helio de Tal", "Hélio de Tal", "Outra Pessoa")):
+            r = djen.converter("TRT12", acordao(id=i))[0] | {"relator": nome, "chave": str(i)}
+            base.gravar(con, r)
+        djen.acertar_relatores(con)
+        self.assertEqual(sorted(x[0] for x in con.execute("SELECT relator FROM acordaos")), ["Hélio de Tal", "Hélio de Tal", "Outra Pessoa"])
+
+
+if __name__ == "__main__":
+    unittest.main()
