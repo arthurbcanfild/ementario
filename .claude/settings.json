@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(findmnt *)",
+      "Bash(lsblk *)",
+      "Bash(systemd-inhibit --list --no-pager)",
+      "Bash(kscreen-doctor -o)",
+      "Bash(flatpak list *)",
+      "Bash(systemctl is-active *)",
+      "Bash(7z l *)",
+      "Bash(systemctl --user is-active *)",
+      "Bash(rpm -qa)",
+      "Bash(getfacl *)",
+      "Bash(claude --version)",
+      "Bash(systemctl --failed --no-legend)",
+      "Bash(ratbagctl list)",
+      "Bash(lspci)",
+      "Bash(flatpak remote-ls *)",
+      "Bash(flatpak info *)"
+    ]
+  }
+}
