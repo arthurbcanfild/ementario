@@ -23,6 +23,7 @@ import tjms_repojus
 import tjmt_repojus
 import tjsc
 
+VERSAO = 1  # muda quando mudam as regras de nomes daqui: as bases se refazem
 # pagina: a pesquisa do tribunal, para quando a fonte não dá um link que abra a decisão no navegador; abre: começo do link que abre
 TRIBUNAIS = {
     "TJMT": dict(uf="MT", estado="mato grosso", pagina=tjmt_repojus.SITE),
