@@ -891,6 +891,10 @@ _ALCUNHA = re.compile(r"(?i:(?<![\wÀ-ÿ])((?:vulgo|alcunhas?|apelidos?|apelidad
 _APOSTROFO = re.compile(r"\[nome omitido\]['’´`][A-ZÀ-Ý][A-Za-zÀ-ÿ]+")
 
 
+# "Mato" e "Grosso" passam por nome e sobrenome; depois destas palavras, é o Estado
+_MATO_GROSSO = re.compile(r"(?i)(?<![\wÀ-ÿ])((?:estado|justi[çc]a) d[aeo] |em )(mato grosso(?: do sul)?)(?![\wÀ-ÿ])")
+
+
 def esconder_em_segredo(t, marca="[nome omitido]"):
     """`marca`: o que o texto usa no lugar do nome ("[parte]" nas decisões)."""
     if not t:
@@ -900,6 +904,12 @@ def esconder_em_segredo(t, marca="[nome omitido]"):
     t = re.sub(r"([A-ZÀ-Ü]{4,})(?=[a-zà-ÿ]{2})(?!sps?\b)", r"\1 ", t)  # "SOBRENOMEem": o espaço some em algumas ementas
     t = _USUARIO.sub("[dado omitido]", t)
     achados, citados, dos_julgadores = set(), set(), {x for j in _JULGADORES for x in j.split()}
+    estados = []
+
+    def guardar(m):
+        estados.append(m[2])
+        return m[1] + chr(0xE100 + len(estados) - 1)
+    t = _MATO_GROSSO.sub(guardar, t)
 
     def nome(partes):
         limpas = [p for p in partes if p.lower() not in _LIGA]
@@ -912,7 +922,7 @@ def esconder_em_segredo(t, marca="[nome omitido]"):
             partes.pop(0)
         while partes and (partes[-1].lower() in _LIGA or _NAO_NOME.fullmatch(partes[-1]) or not _forte(partes[-1]) and sem_acento(partes[-1]).lower() not in _SOBRENOMES | _PRENOMES):
             partes.pop()
-        if " ".join(partes).lower() == "maria da penha" or not nome(partes):
+        if " ".join(partes).lower() in ("maria da penha", "mato grosso", "mato grosso do sul") or not nome(partes):  # a lei e os Estados não são gente
             return m[0]
         achado = re.search(r"\s".join(map(re.escape, partes)), m[0])
         inicio = m.start() + achado.start()  # o cargo pode estar na própria sequência: "Relator Ministro Fulano de Tal"
@@ -976,7 +986,8 @@ def esconder_em_segredo(t, marca="[nome omitido]"):
     t = _esconder_solto_em_segredo(t)
     t = _S_ENTRE.sub(lambda m: m[0] if _NAO_NOME.fullmatch(m[1]) or _S_FICA.fullmatch(m[1]) else "[nome omitido]", t)
     t = _APOSTROFO.sub("[nome omitido]", _ALCUNHA.sub(lambda m: f"{m[1]}{m[2] or ''}[nome omitido]{m[3] or ''}", t))
-    return re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t).replace("[nome omitido]", marca)
+    t = re.sub(r"\[nome omitido\](?: (?:d[aeo]s? )?\[nome omitido\])+", "[nome omitido]", t).replace("[nome omitido]", marca)
+    return re.sub("[\ue100-\uf8ff]", lambda m: estados[ord(m[0]) - 0xE100] if ord(m[0]) - 0xE100 < len(estados) else m[0], t)
 
 
 _DEPOIS_DE_ALCUNHA = re.compile(r"(?i)(?<![\wÀ-ÿ])(?:vulgo|alcunhas?|apelidos?|apelidad[oa]s?)(?: (?:de|por|como|era|é|seria))?,?:? $")

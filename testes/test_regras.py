@@ -598,6 +598,15 @@ Campo Grande, 5 de março de 2024
         self.assertEqual((r["orgao"], r["julgado"]), ("1ª Câmara Criminal", "2024-03-05"))
         self.assertIsNone(tjms_repojus.converter(linha("sem nada"))[0])
 
+    def test_nome_do_estado_nao_e_gente(self):
+        for t in ("O próprio Estado de Mato Grosso do Sul não deu causa ao óbito da menor", "RECURSO DO ESTADO DE MATO GROSSO – CRIANÇA", "A criança mora em Mato Grosso do Sul, no Brasil",
+                  "RECURSO DO ESTADO DE MATO GROSSO DO SUL DIALETICIDADE REJEITADA. CRIANÇA. O Estado de Mato Grosso do Sul recorre"):
+            self.assertEqual(regras.esconder_em_segredo(t), t)
+        for t in ("A criança Zuleide Fictoni Prado mora em Mato Grosso do Sul", "ESTADO DE MATO GROSSO DO SUL E ZULEIDE FICTONI PRADO, MÃE DA CRIANÇA", "O autor Zuleide Mato Grosso, pai da criança"):
+            self.assertNotRegex(regras.esconder_em_segredo(t), "(?i)zuleide|fictoni|prado")
+        # cidade com nome de gente: fica depois de "Município de", sai quando é a parte
+        self.assertEqual(tjms_repojus.apagar("Município de Coronel Fictício Teste e Coronel Fictício Teste", ["Coronel Fictício de Teste"]), "Município de Coronel Fictício Teste e [nome omitido]")
+
     def test_tjba(self):
         cabeca = "PODER JUDICIÁRIO TRIBUNAL DE JUSTIÇA DO ESTADO DA BAHIA Segunda Câmara Cível Processo: APELAÇÃO CÍVEL n. 8000001-02.2025.8.05.0001 Órgão Julgador: Segunda Câmara Cível APELANTE: %s Advogado(s): JOANA ADVOGADA FICTA APELADO: BANCO FICTO S/A e outros Advogado(s):JOSE OUTRO FICTO ACORDÃO "
         texto = "EMENTA: APELAÇÃO CÍVEL. PLANO DE SAÚDE. NEGATIVA DE COBERTURA. A consumidora Zuleide Fictoni Prado sofreu dano. RECURSO PROVIDO. ACÓRDÃO Vistos, relatados e discutidos, ACORDAM os Desembargadores, à unanimidade, em CONHECER E DAR PROVIMENTO ao recurso de Zuleide Fictoni Prado, nos termos do voto."
