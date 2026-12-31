@@ -1,5 +1,5 @@
 // Comparação entre tribunais num tema: as contas saem do cubo do tema e o texto, da leitura. Puro, para poder testar.
-import { num, esc, siglaBr } from "./formatar.js";
+import { num, esc, siglaBr, doTribunal } from "./formatar.js";
 import { faixa, porCento, NOMES_QUEM } from "./pecas.js";
 import { CONFIG, LUGAR, outroEstado } from "./config.js";
 
@@ -55,8 +55,8 @@ export function quadroTribunais(T, comCitas, escolhidos = padraoDe(T.dim.tribuna
   const poucos = siglas.filter((s) => contas[s].total < MINIMO), quem = poucos.length ? [] : quemComparar(contas);
   if (T.semComparacao && !X && siglas.join() === daBase.join()) return `<h2>${siglas.map(siglaBr).join(" e ")} lado a lado</h2>${marcar}<p>${esc(T.semComparacao)} Por isso não há comparação.</p>${dosOutros()}`;
   const varios = siglas.length > 2;
-  if (poucos.length && !siglas.some(textoDe) && !varios) return `<h2>${siglas.map(siglaBr).join(" e ")} lado a lado</h2>${marcar}<p>A base tem só ${poucos.map((s) => `${num(contas[s].total)} ${contas[s].total === 1 ? "acórdão" : "acórdãos"} do ${siglaBr(s)}`).join(" e ")} neste assunto. É pouco para comparar.</p>${dosOutros()}`;
-  function botao(s, c) { return `<button class="ler" type="button" data-tribunal="${esc(s)}">Ver os ${num(c.total)} acórdãos do ${esc(siglaBr(s))}, de ${c.de} a ${c.ate}</button>`; }
+  if (poucos.length && !siglas.some(textoDe) && !varios) return `<h2>${siglas.map(siglaBr).join(" e ")} lado a lado</h2>${marcar}<p>A base tem só ${poucos.map((s) => `${num(contas[s].total)} ${contas[s].total === 1 ? "acórdão" : "acórdãos"} ${doTribunal(s)}`).join(" e ")} neste assunto. É pouco para comparar.</p>${dosOutros()}`;
+  function botao(s, c) { return `<button class="ler" type="button" data-tribunal="${esc(s)}">Ver os ${num(c.total)} acórdãos ${esc(doTribunal(s))}, de ${c.de} a ${c.ate}</button>`; }
   function dosOutros() { return outros.length ? `<details class="dobra outros-estados"><summary>${outros.length > 4 ? `Ver os outros ${outros.length} estados` : `Ver outros estados: ${outros.map(esc).join(", ")}`}${emQue()}</summary><div class="tribunais-linhas">${outros.map(linha).join("")}</div></details>` : ""; }
   // fechado, já diz em que o estado difere; com muitos, manda abrir, e cada linha diz o seu
   function emQue() { return diferem.length > 2 ? ` <small>${diferem.slice(0, -1).map(esc).join(", ")} e ${esc(diferem.at(-1))} diferem do ${CONFIG.estado}. Abra para ver em quê.</small>` : diferem.map((s) => ` <small>${relacaoDe(estados[s], `${esc(s)}: `)}</small>`).join(""); }
@@ -67,7 +67,7 @@ export function quadroTribunais(T, comCitas, escolhidos = padraoDe(T.dim.tribuna
     return `<details class="linha-tribunal"><summary><b>${esc(siglaBr(s))}</b><small>${esc(NOMES_TRIBUNAL[s] ?? "")}</small><span class="aceitou">${c.total < MINIMO ? "poucos casos" : `<b>${porCento(aceitos(c.placar), c.total)}</b> aceitos`}</span><span class="de">de ${num(c.total)}</span>${faixa(c.placar)}${e?.relacao ? `<span class="relacao">${relacaoDe(e)}</span>` : ""}</summary>
       <div>${oQueDecide(s)}${q.length ? porQuem(c, q, true) : ""}${botao(s, c)}</div></details>`;
   }
-  function oQueDecide(s) { const e = estados[s], texto = textoDe(s); return `${texto ? `<p>${comCitas(texto)}</p>` : `<p class="nota">Ainda sem resumo deste tribunal. Os números são da base.</p>`}${e ? `<p class="nota">Leitura de ${num(e.lidos)} acórdãos do ${esc(siglaBr(s))}.</p>` : ""}`; }
+  function oQueDecide(s) { const e = estados[s], texto = textoDe(s); return `${texto ? `<p>${comCitas(texto)}</p>` : `<p class="nota">Ainda sem resumo deste tribunal. Os números são da base.</p>`}${e ? `<p class="nota">Leitura de ${num(e.lidos)} acórdãos ${esc(doTribunal(s))}.</p>` : ""}`; }
   function porQuem(c, quem, titulo) { return `${titulo ? `<p class="titulo-quem">Aceitos, por quem recorreu</p>` : ""}<ul class="porquem">${quem.map((q) => `<li><span>${esc(nome(q))}</span><b>${porCento(aceitos(c.quem[q].placar), c.quem[q].total)}</b><small>de ${num(c.quem[q].total)}</small></li>`).join("")}</ul>`; }
   function folha(s, quem) {
     const c = contas[s];

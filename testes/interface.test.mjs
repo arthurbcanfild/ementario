@@ -8,7 +8,7 @@ import { interpretar } from "../site/nucleo/busca.js";
 import { porTribunal, quemComparar, quadroTribunais, padraoDe, botoesTribunais } from "../site/comparar.js";
 import { prepararAssuntos, assuntosDoTrecho, temasDoTrecho } from "../site/trecho.js";
 import { separarTopicos, ehTitulo, citacoesDoTexto, esconderDados } from "../site/peca.js";
-import { assuntos, perguntaMinuta, tribunalDoNumero, comJuizados, citacao, referenciaAbnt } from "../site/formatar.js";
+import { assuntos, perguntaMinuta, tribunalDoNumero, comJuizados, citacao, referenciaAbnt, doTribunal } from "../site/formatar.js";
 
 const semHtml = (h) => h.replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, x) => String.fromCharCode(x));
 
@@ -104,6 +104,7 @@ test("Justiça Eleitoral: citação e referência com a sigla e a classe por ext
   assert.match(referenciaAbnt(d("TSE", "Ref-Rp 0600001-02.2024.6.00.0000")), /Referendo na Representação/); assert.match(referenciaAbnt(d("TSE", "ED-PC-PP 0600001-02.2024.6.00.0000")), /Embargos de Declaração na Prestação de Contas Anual 0600001/); assert.match(referenciaAbnt(d("TSE", "AgR-RO-El 0600001-02.2024.6.26.0001")), /Agravo Regimental no Recurso Ordinário Eleitoral/);
   assert.match(referenciaAbnt(d("TRESC", "Recurso Eleitoral 0600001-02.2024.6.24.0001")), /^SANTA CATARINA\. Tribunal Regional Eleitoral de Santa Catarina/);
   assert.match(citacao(d("OABSC", "Representação 12/2024")), /^\(OAB\/SC, Representação 12\/2024, Rel\. Fulano/); assert.match(referenciaAbnt(d("OABSC", "Representação 12/2024")), /^ORDEM DOS ADVOGADOS DO BRASIL\. Tribunal de Ética e Disciplina de Santa Catarina/);
+  assert.deepEqual(["OABSC", "TJSC", "TRT12"].map(doTribunal), ["da OAB/SC", "do TJSC", "do TRT-12"]);
   const m = d("STM", "Apelação Criminal 7000001-02.2024.7.10.0010"); assert.match(citacao(m), /STM, Apelação Criminal .*Rel\. Min\. Fulano/); assert.match(referenciaAbnt(m), /^BRASIL\. Superior Tribunal Militar/); assert.equal(tribunalDoNumero("70000010220247100010", ["STM", "TSE"]), "STM");
 });
 
