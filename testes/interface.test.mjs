@@ -170,7 +170,11 @@ test("tribunais à escolha: cada combinação mostra só o que foi escrito sobre
   const tres = ver("STJ", "TJSC", "TJPR"); assert.ok(tres.startsWith("O que cada tribunal decide") && tres.includes("STJ e TJSC: diferem em um ponto") && tres.includes("Diferem no prazo.") && tres.includes("Ver outros estados: TJDFT"));
   const um = ver("TJPR"); assert.ok(um.startsWith("Comparar tribunais") && um.includes("Marque mais um tribunal") && um.includes("Defesa100%de 200"));
   assert.deepEqual([padraoDe(dim.tribunal), padraoDe(dim.tribunal, "TJPR"), padraoDe(dim.tribunal, "TJBA"), padraoDe(["TRF6", "STJ", "TRF2"], "TJPR"), padraoDe(["TST"], "TJPR")], [["STJ", "TJSC"], ["STJ", "TJPR"], ["STJ", "TJSC"], ["STJ", "TRF2", "TRF6"], ["TST"]]);
-  assert.equal(botoesTribunais(["TST"], ["TST"]), ""); assert.deepEqual([...botoesTribunais(dim.tribunal, ["STJ"]).matchAll(/data-comparar="(\w+)" aria-pressed="(\w+)"/g)].map((m) => m[1] + m[2]), ["STJtrue", "TJSCfalse", "TJDFTfalse", "TJPRfalse"]);
+  assert.equal(botoesTribunais(["TST"], ["TST"]), ""); assert.deepEqual([...botoesTribunais(dim.tribunal, ["STJ"]).matchAll(/data-comparar="(\w+)" aria-pressed="(\w+)"/g)].map((m) => m[1] + m[2]), ["STJtrue", "TJSCfalse"]);
+  // os estados que não entraram ficam numa lista pelo nome; o escolhido vira botão e sai da lista; o de base nunca some
+  const naLista = (h) => [...h.matchAll(/<li><button type="button" data-comparar="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual(naLista(botoesTribunais(["STJ", "TJSC", "TJRR", "TJAC", "TJDFT"], ["STJ", "TJSC"])), ["TJAC", "TJDFT", "TJRR"]); const comPR = botoesTribunais(dim.tribunal, ["STJ", "TJPR"]);
+  assert.deepEqual(naLista(comPR), ["TJDFT"]); assert.ok(comPR.includes('data-comparar="TJPR" aria-pressed="true"') && comPR.includes('data-comparar="TJSC" aria-pressed="false"')); assert.ok(!botoesTribunais(["STJ", "TRF2", "TRF4", "TRF6"], ["STJ"]).includes("<details"));
 });
 test("assuntos do tema: uma frase curta, com sigla e nome próprio como são", () => {
   assert.equal(assuntos(["Dúvida leva ao júri?", "FGTS", "Justiça Federal ou Estadual"]), "dúvida leva ao júri, FGTS e Justiça Federal ou Estadual");

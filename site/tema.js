@@ -68,9 +68,13 @@ function marcar(e) {
   // com um estado só na tela, ele vale também para os outros temas
   const estados = l.filter((x) => x.startsWith("TJ")), meu = estados[0] === CONFIG.estado ? "" : estados[0];
   if (estados.length === 1 && l.length > 1 && meu !== lerEstado()) { guardarEstado(meu); recado(`Os outros temas também vão abrir com o ${estados[0]}.`); }
-  desenharTribunais(); desenharFiltros(); refazer(); $(e.currentTarget.id).querySelector(`[data-comparar="${s}"]`).focus({ preventScroll: true });
+  desenharTribunais(); desenharFiltros(); refazer(); const b = $(e.currentTarget.id).querySelector(`[data-comparar="${s}"]`), lista = b.closest("details"); (lista ? lista.querySelector("summary") : b).focus({ preventScroll: true });
 }
 for (const x of ["marcar", "tribunais"]) $(x).addEventListener("click", marcar);
+// a lista de estados fecha ao tocar fora dela ou com Esc
+const fecharEstados = (menos) => { for (const d of document.querySelectorAll(".mais-estados[open]")) if (d !== menos) d.open = false; };
+document.addEventListener("click", (e) => fecharEstados(e.target.closest?.(".mais-estados")));
+document.addEventListener("keydown", (e) => { const d = e.key === "Escape" && document.querySelector(".mais-estados[open]"); if (d) { d.open = false; d.querySelector("summary").focus(); } });
 $("tribunais").addEventListener("click", (e) => {
   const b = e.target.closest("[data-tribunal]"); if (!b) return;
   est.tribunal = b.dataset.tribunal; est.orgao = ""; desenharFiltros(); refazer(); location.hash = "acordaos";

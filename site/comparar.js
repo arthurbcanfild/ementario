@@ -33,8 +33,14 @@ const POSICAO = { STJ: 0, TSE: 0, [CONFIG.estado]: 1, TRESC: 1 };
 export const emOrdem = (siglas) => [...siglas].sort((a, b) => (POSICAO[a] ?? 2) - (POSICAO[b] ?? 2) || (a < b ? -1 : 1));
 // Sem escolha da pessoa, o STJ e o estado de base. Com um estado escolhido (`meu`), ele entra no lugar do de base, se o tema tiver.
 export const padraoDe = (siglas, meu = "") => emOrdem(meu && siglas.includes(meu) ? siglas.filter((s) => s === meu || !s.startsWith("TJ")) : siglas.filter((s) => !outroEstado(s)));
-// Os botões para marcar os tribunais que entram nas contas, na comparação e na lista
-export const botoesTribunais = (siglas, escolhidos) => (siglas.length < 2 ? "" : `<div class="marcar" role="group" aria-label="Tribunais que aparecem nesta página"><span>Comparar</span>${emOrdem(siglas).map((s) => `<button type="button" data-comparar="${esc(s)}" aria-pressed="${escolhidos.includes(s)}" title="${esc(LUGAR[s] ?? "")}">${esc(siglaBr(s))}</button>`).join("")}</div>`);
+// Os tribunais que entram nas contas, na comparação e na lista. Os de base e os já escolhidos são botões; os outros estados ficam numa lista pelo nome, que só abre quando a pessoa pede.
+export function botoesTribunais(siglas, escolhidos) {
+  if (siglas.length < 2) return "";
+  const naLista = siglas.filter((s) => outroEstado(s) && !escolhidos.includes(s)), nome = (s) => LUGAR[s] ?? s;
+  const botao = (s) => `<button type="button" data-comparar="${esc(s)}" aria-pressed="${escolhidos.includes(s)}" title="${esc(nome(s))}">${esc(siglaBr(s))}</button>`;
+  const lista = naLista.sort((a, b) => nome(a).localeCompare(nome(b), "pt-BR")).map((s) => `<li><button type="button" data-comparar="${esc(s)}" aria-label="Comparar com ${esc(nome(s))}, ${esc(siglaBr(s))}">${esc(nome(s))} <small>${esc(siglaBr(s))}</small></button></li>`).join("");
+  return `<div class="marcar" role="group" aria-label="Tribunais que aparecem nesta página"><span>Comparar</span>${emOrdem(siglas.filter((s) => !naLista.includes(s))).map(botao).join("")}${lista ? `<details class="mais-estados"><summary>Outro estado</summary><ul>${lista}</ul></details>` : ""}</div>`;
+}
 
 export function quadroTribunais(T, comCitas, escolhidos = padraoDe(T.dim.tribunal)) {
   const todas = porTribunal(T), ordem = emOrdem(Object.keys(todas)), estados = T.texto?.estados ?? {}, daBase = padraoDe(ordem);
@@ -51,7 +57,7 @@ export function quadroTribunais(T, comCitas, escolhidos = padraoDe(T.dim.tribuna
   const varios = siglas.length > 2;
   if (poucos.length && !siglas.some(textoDe) && !varios) return `<h2>${siglas.map(siglaBr).join(" e ")} lado a lado</h2>${marcar}<p>A base tem só ${poucos.map((s) => `${num(contas[s].total)} ${contas[s].total === 1 ? "acórdão" : "acórdãos"} do ${siglaBr(s)}`).join(" e ")} neste assunto. É pouco para comparar.</p>${dosOutros()}`;
   function botao(s, c) { return `<button class="ler" type="button" data-tribunal="${esc(s)}">Ver os ${num(c.total)} acórdãos do ${esc(siglaBr(s))}, de ${c.de} a ${c.ate}</button>`; }
-  function dosOutros() { return outros.length ? `<details class="dobra outros-estados"><summary>Ver outros estados: ${outros.map(esc).join(", ")}${emQue()}</summary><div class="tribunais-linhas">${outros.map(linha).join("")}</div></details>` : ""; }
+  function dosOutros() { return outros.length ? `<details class="dobra outros-estados"><summary>${outros.length > 4 ? `Ver os outros ${outros.length} estados` : `Ver outros estados: ${outros.map(esc).join(", ")}`}${emQue()}</summary><div class="tribunais-linhas">${outros.map(linha).join("")}</div></details>` : ""; }
   // fechado, já diz em que o estado difere; com muitos, manda abrir, e cada linha diz o seu
   function emQue() { return diferem.length > 2 ? ` <small>${diferem.slice(0, -1).map(esc).join(", ")} e ${esc(diferem.at(-1))} diferem do ${CONFIG.estado}. Abra para ver em quê.</small>` : diferem.map((s) => ` <small>${relacaoDe(estados[s], `${esc(s)}: `)}</small>`).join(""); }
   function relacaoDe(e, antes = "") { const r = `${RELACAO_ESTADO[e.relacao]} ${CONFIG.estado}.`; return `<b>${antes}${antes ? r[0].toLowerCase() + r.slice(1) : r}</b>${e.comparacao ? ` ${esc(e.comparacao)}` : ""}`; }
