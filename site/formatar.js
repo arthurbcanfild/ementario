@@ -16,6 +16,8 @@ export const quando = (d) => `${d.soPublicacao ? "publicado" : "julgado"} em ${d
 // TRSC é sigla nossa, para separar os juizados das câmaras: na citação vale a do tribunal, e o órgão diz a turma recursal
 // Por dentro, a sigla não pode ter hífen (ele separa as partes do identificador); na tela, vale a escrita de todo mundo.
 export const siglaBr = (s) => (s === "TRESC" ? "TRE-SC" : s === "TRT12" ? "TRT-12" : s === "OABSC" ? "OAB/SC" : s);
+// "do TJSC", "da OAB/SC"
+export const doTribunal = (s) => `${s === "OABSC" ? "da" : "do"} ${siglaBr(s)}`;
 export function citacao(d) {
   const partes = [d.tribunal === "TRSC" ? "TJSC" : siglaBr(d.tribunal), processoBr(d.processo), `${cargo(d) ?? "Rel."} ${d.relator}`, d.orgao, quando(d)];
   if (d.publicado && !d.soPublicacao) partes.push(`publicado em ${dataBr(d.publicado)}`);

@@ -30,7 +30,7 @@ import repojus
 import superiores
 import tjba
 
-VERSAO = 1  # aumentar quando as regras deste arquivo mudarem
+VERSAO = 2  # aumentar quando as regras deste arquivo mudarem
 API = "https://comunicaapi.pje.jus.br/api/v1/caderno"
 AGENTE = {"User-Agent": "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"}
 FILAS = 4
@@ -143,6 +143,10 @@ _TITULO_DE_JUIZ = re.compile(r"(?i)\b(?:exm[oa]\.?|desembargador(?:a|\(a\))?|des
 _PARTE = re.compile(r"(?:RECORR|AGRAV|EMBARG|IMPETR|AUTOR|R[ÉE]US?|SUSCIT|REQUER|TERCEIR|LITISCONS|CUSTOS|ADVOGAD)[A-ZÀ-Ü()/ ]{0,24}:")
 
 
+# depois do resultado: custas (só quando abre a frase), quem participou e o aviso do diário
+_RESTO = re.compile(r"(?i)\bparticiparam\b|\bintimem-se\b|(?:(?<=[.;:])|\n)\s*(?:sem )?custas\b|intimado\(s\)|conte[úu]do meramente informativo|(?-i:[A-ZÀ-Ü][A-ZÀ-Ü ]{3,40}/[A-Z]{2}, \d{1,2} de )")
+
+
 def _nome_no_comeco(resto, esperado):
     """O nome de quem relatou, com os títulos. O aviso no alto traz o mesmo nome, em geral sem acento, e diz onde ele acaba."""
     linha = resto.split("\n", 1)[0]
@@ -177,11 +181,16 @@ def separar(texto):
     ementa = re.sub(r"^(?:E ?M ?E ?N ?T ?A)\b\W*", "", ementa)
     if len(ementa) < 30:
         return "sem ementa"
+    if len(ementa) < 130 and re.search(r"(?i)\bsem ementa\b|dispensad|processo sumar[ií]ssimo|895, ?§ ?1", ementa):
+        return "rito sumaríssimo, ementa dispensada por lei"
     if not nome:
         return "relatoria sem separação da ementa"
-    ultimo = t[acordam[-1].start():]
-    decisao = re.split(r"(?i)\bparticiparam\b|\bintimem-se\b|\bcustas\b", ultimo, maxsplit=1)[0]
-    decisao = re.sub(r"^ACORDAM?\s+(?:os|as)?[^,]{0,140}?Regi[ãa]o\s*,\s*", "", regras.juntar(decisao))
+    # "ACORDAM, ainda, por maioria, condenar em multa": o resultado do recurso está no anterior
+    inicio = next((m.start() for m in reversed(acordam) if not re.match(r"ACORDAM?\W+(?:ainda|também|outrossim)\b", t[m.start():])), acordam[-1].start())
+    ultimo = t[inicio:]
+    decisao = _RESTO.split(ultimo, maxsplit=1)[0]
+    decisao = re.sub(r"^(?i:ACORDAM?\s+(?:os|as)?[^,]{0,140}?Regi[ãa]o)\s*,\s*", "", regras.juntar(decisao))
+    decisao = re.sub(r"^ACORDAM?\b,? (?:os|as) .{0,330}?(?=\b(?:por|[àa]) (?:unanimidade|maioria)\b)", "", decisao)
     sessao = re.search(r"(?i)sess[ãa]o[^.]{0,80}?\b(\d{1,2})\s?[º°]?\s+de\s+([a-zç]+)\s+de\s+(20\d\d)", ultimo)
     mes = sessao and _MESES.get(regras.sem_acento(sessao[2]).lower())
     dia = f"{sessao[3]}-{mes:02}-{int(sessao[1]):02}" if mes else None
@@ -193,13 +202,108 @@ def separar(texto):
 _MESES = {m: i for i, m in enumerate("janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro".split(), 1)}
 
 
+_NOME = r"[A-ZÀ-Ü][\wà-ÿ'’]+(?:\s+(?:(?:d[aeo]s?|e)\s+)?[A-ZÀ-Ü][\wà-ÿ'’]+){1,6}"
+_CARGO = r"(?:Desembargador|Ju[ií]z|Magistrad)"
+_TITULO = r"(?:(?:,?\s+|\s?-\s?)(?:d[oa] Trabalho|Federal|Convocad[oa]s?|Relator(?:as|es|a)?|Revisor(?:a|es)?|Titular(?:es)?|Substitut[oa]s?|Presidente))*"
+_QUEM_JULGOU = re.compile(rf"\b({_CARGO}(?:a|o)?{_TITULO},?\s+)({_NOME})|\b({_CARGO}(?:es|as|os){_TITULO},?\s+)({_NOME}(?:(?:,| e|, e)\s+{_NOME})*)")
+
+_PEDIU = re.compile(r"\b(?:AUTOR(?:A|ES|AS)?|R[ÉE]U?S?|RECLAMAD[OA]S?|RECLAMANTES?|EXECUTAD[OA]S?|EXEQUENTES?|EMBARGANTES?|PARTES?)\s+e,?\s+(?:REJEIT[ÁA]|ACOLH[ÊE])-L[OA]S?\b")
+
+
+def _guardar_julgadores(texto, regra):
+    """"Vencido o Desembargador do Trabalho Fulano de Tal": quem julgou não é parte, e o nome fica como veio.
+    O mesmo vale para "opostos pelo AUTOR e REJEITÁ-LOS", que a busca de nomes em maiúsculas engolia inteiro."""
+    nomes = []
+
+    def guardar(m):
+        nomes.append(m[2] or m[4] if m.re is _QUEM_JULGOU else m[0])
+        return (m[1] or m[3] if m.re is _QUEM_JULGOU else "") + chr(0xE100 + len(nomes) - 1)
+    novo = regra(_PEDIU.sub(guardar, _QUEM_JULGOU.sub(guardar, texto)))
+    novo = re.sub(r"\[parte\](?:\.?[A-Z]\.)+", "[parte]", novo)  # resto das iniciais: "[parte].N.J.S."
+    return re.sub("[\ue100-\uf000]", lambda m: nomes[ord(m[0]) - 0xE100], novo)
+
+
+_NEGA = re.compile(r"\bneg(?:ar|a|ou|aram)(?:-se)?(?:[- ]?lhes?)?,?(?: integral| total)? provimento")
+_PARTE_SIM = re.compile(r"\b(?:dar|da|deu|deram)(?:-se)?(?:[- ]?lhes?)?,? (?:parcial(?:mente)? provimento|provimento,? (?:parcial|em parte)|em parte,? provimento)|\bprove(?:r|-l[oa]s?),? (?:parcialmente|em parte)")
+_TODO = re.compile(r"\b(?:dar|da|deu|deram)(?:-se)?(?:[- ]?lhes?)?,?(?: integral| total)? provimento(?!,? (?:parcial|em parte))|\bprove(?:r|-l[oa]s?)\b(?!,? (?:parcialmente|em parte))")
+_NAO_CONHECE = re.compile(r"\bnao (?:se )?conhecer? d[oa]s? (?:\w+ )?(?:recursos?|agravos?|embargos|apelos?)\b(?![^.;]{0,90}\b(?:quanto|topicos?|no tocante|em relacao|no ponto|na parte|no que|no aspecto|pedidos?)\b)")
+_REJEITA_EMB = re.compile(r"\brejeita-l[oa]s?\b|\brejeitar (?:os|ambos os|integralmente os) (?:embargos|declaratorios|d[aeo]s?\b|opost)|\brejeitar embargos")
+_ACOLHE_EMB = re.compile(r"\bacolhe-l[oa]s?\b|\bacolher(?: parcialmente| em parte)?,? (?:os|ambos os|integralmente os) (?:embargos|declaratorios|d[aeo]s?\b|opost)|\bacolher embargos")
+_SO_ESCLARECE = re.compile(r"esclarec|fundament|erros? materia|prequestion|integrar|complement|explicit|retific|sanar|suprir|corrig")
+
+
+def desfecho(decisao):
+    """O resultado pelos verbos que o TRT12 usa no fim do acórdão. As preliminares não contam: "rejeitar a preliminar e dar provimento" aceitou.
+    None quando o texto não traz nenhum desses verbos."""
+    d = re.sub(r"\([^()]*\)", " ", regras.sem_acento(regras.juntar(decisao)).lower().replace("–", "-"))
+    d = regras.juntar(re.sub(r"\s+([,.;])", r"\1", d))
+    achou = {n for n, x in (("negou", _NEGA), ("em_parte", _PARTE_SIM), ("aceitou", _TODO)) if x.search(d)}
+    if achou:
+        if _NAO_CONHECE.search(d) and "negou" not in achou:
+            return "outro"  # o recurso de um não foi conhecido e o do outro foi aceito
+        return "em_parte" if achou == {"em_parte", "aceitou"} else achou.pop() if len(achou) == 1 else "outro"
+    rejeita, acolhe = _REJEITA_EMB.search(d), _ACOLHE_EMB.search(d)
+    if rejeita or acolhe:
+        if not acolhe:
+            return "negou"
+        muda = re.search(r"modificativ|infringent", d) and not re.search(r"\b(?:sem|nao)\b[^.;]{0,70}(?:modificativ|infringent)", d)
+        if rejeita or not muda and (_SO_ESCLARECE.search(d) or re.search(r"modificativ|infringent", d)):
+            return "outro"  # só esclarece, sem mexer no que foi decidido
+        return "em_parte" if re.search(r"parcialmente|em parte", d[acolhe.start():acolhe.end() + 20]) else "aceitou"
+    if m := re.search(r"\b(?:conceder|denegar)\b(,? (?:parcialmente|em parte),?)? (?:em definitivo )?(parcialmente )?a (?:ordem|seguranca)(,? (?:parcialmente|em parte))?", d):
+        return "negou" if m[0].startswith("denegar") or d[:m.start()].endswith("nao ") else "em_parte" if m[1] or m[2] or m[3] else "aceitou"
+    if _NAO_CONHECE.search(d):
+        return "nao_conheceu"
+    if re.search(r"\bacolher (?:a |de oficio a )?(?:preliminar|prefacial|arguicao)[^.;]{0,60}\b(?:nulidade|cerce)|\b(?:para|e) declarar a nulidade d[oa] (?:sentenca|julgad|decisao|process)", d) and "de oficio" not in d:
+        return "aceitou"
+    if re.search(r"\bnulidade\b|\banula", d) and "de oficio" in d:
+        return "outro"  # o tribunal anulou por conta própria, sem dar razão ao recurso
+    return None
+
+
+def _so_a_decisao(texto):
+    """Fica o resultado, sem quem presidiu ou faltou. Passa de 600 letras só quando o resultado vem depois disso."""
+    frases = re.split(r"(?<=[.;])\s+(?=[A-ZÀ-Ü])", regras.juntar(texto))
+    d = " ".join([f for f in frases if desfecho(f) or not superiores._VOTACAO.search(f)] or frases[:1]).lstrip(" ,.;")
+    d = regras.juntar(re.sub(r",? nos termos do voto d[oa] [^.,;]*", "", d))
+    if len(d) <= 600:
+        return d
+    certo = desfecho(d)
+    for fim in [m.end() for m in re.finditer(r"[.;](?=\s)|,(?=\s)|\S(?=\s)", d) if m.end() >= 600 and (m.end() < 640 or m[0] in ".;,")] + [len(d)]:
+        if desfecho(d[:fim]) == certo:
+            return d[:fim][:3000]
+    return d[:3000]
+
+
+_ONZE = re.compile(r"(?<![\d./-])\d{11}(?![\d/-]|\.\d)")  # CPF sem pontos no nome da empresa de uma pessoa só
+
+
 def refazer(ementa, decisao):
-    e = regras.esconder_pessoas(tjba.esconder(regras.sem_rotulo(ementa), None, "Trabalho")[0])
-    d = regras.esconder_na_decisao(decisao, ementa) if decisao else decisao
+    e = _ONZE.sub("[dado omitido]", regras.esconder_pessoas(tjba.esconder(regras.sem_rotulo(ementa), None, "Trabalho")[0]))
+    d = _ONZE.sub("[dado omitido]", _guardar_julgadores(decisao, lambda t: regras.esconder_na_decisao(t, ementa))) if decisao else decisao
     materia, resultado = superiores.classificar(e, d, "", "", "TST")
-    if resultado == "nao_identificado" and re.search(r"(?i)acolh[êe]-los parcialmente|ju[íi]zo de adequa[çc]", d or ""):
-        resultado = "outro"  # só esclarece ou só reexamina, sem mexer no que foi decidido
-    return e, d, materia, resultado
+    return e, d, materia, desfecho(d or "") or resultado
+
+
+def apagar_parecidos(texto, nomes):
+    """A decisão às vezes traz o nome da parte pela metade ou com uma letra trocada: "ANA DE TAL" por "ANA DE TALL SOUZA"."""
+    limpo = regras.sem_acento(texto).lower()
+    if len(limpo) != len(texto):
+        return texto
+    cortes = []
+    for n in nomes:
+        p = [x for x in regras.sem_acento(n).lower().split() if x not in ("de", "da", "do", "das", "dos", "e")]
+        if len(p) < 2 or p[0] not in limpo or p[1] not in limpo or len(p[1]) < 3:
+            continue
+        for m in re.finditer(rf"(?<!\w){re.escape(p[0])}\s+(?:(?:d[aeo]s?|e)\s+)?{re.escape(p[1])}\d*(?!\w)", limpo):
+            fim, iguais = m.end(), 2
+            while (x := re.match(r"\s+(?:(?:d[aeo]s?|e|D[AEO]S?|E)\s+)?([A-ZÀ-Ü][\wÀ-ÿ]+)", texto[fim:])) and difflib.get_close_matches(re.sub(r"\d", "", regras.sem_acento(x[1]).lower()), p[2:], 1, 0.8):
+                fim, iguais = fim + x.end(), iguais + 1
+            if texto[m.start()].isupper() and (iguais > 2 or not x):  # "Carlos Alberto" seguido de outro sobrenome é outra pessoa
+                cortes.append((m.start(), fim))
+    for a, b in sorted(set(cortes), reverse=True):
+        texto = texto[:a] + "[nome omitido]" + texto[b:]
+    return texto
 
 
 def _orgao(x):
@@ -228,11 +332,12 @@ def converter(sigla, x):
     if any(tjba._INICIAIS.match(n.strip()) for n in pessoas):
         return None, "partes só com iniciais: corre em sigilo"
     advogados = [a["advogado"]["nome"] for a in x.get("destinatarioadvogados") or [] if (a.get("advogado") or {}).get("nome")]
-    nomes = repojus.gente([n for c in cabecalho for n in re.split(r",\s*", c)] + pessoas + advogados)
+    # "FULANA DE TAL 01234567890" e "12.345.678 FULANA DE TAL": empresa de uma pessoa só leva o nome dela
+    nomes = repojus.gente([regras.juntar(re.sub(r"\d[\d./-]{5,}", " ", n)) for c in cabecalho for n in re.split(r",\s*", c)] + [regras.juntar(re.sub(r"\d[\d./-]{5,}", " ", n)) for n in pessoas + advogados])
     # "OI S.A. - EM RECUPERAÇÃO JUDICIAL" e "MASSA FALIDA DE": a condição da empresa não é nome de gente
     nomes = {n for n in nomes if not re.search(r"(?i)recupera|judicia|fal[iêe]nc?i|massa|liquida[çc]|extin", n)}
-    decisao = superiores.so_a_decisao(repojus.apagar(decisao, nomes), ementa)
-    e, d, materia, resultado = refazer(repojus.apagar(ementa, nomes), decisao)
+    sem_nomes = lambda t: apagar_parecidos(repojus.apagar(t, nomes), nomes)
+    e, d, materia, resultado = refazer(sem_nomes(ementa), _so_a_decisao(sem_nomes(decisao)))
     classe = tjba.titulo(x["nomeClasse"].upper())
     processo = f"{classe} {x['numeroprocessocommascara']}"
     return dict(uid=f"{sigla}-{x['id']}", chave=base.chave(sigla, processo, dia or "", ementa), tribunal=sigla, processo=processo, classe=classe, orgao=_orgao(x),

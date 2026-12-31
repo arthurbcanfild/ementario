@@ -80,6 +80,56 @@ class Trt12(unittest.TestCase):
     def test_turma_do_acordao(self):
         self.assertEqual(djen.converter("TRT12", acordao(nomeOrgao="OJ de Análise de Recurso"))[0]["orgao"], "3ª Turma")
 
+    def test_preliminar_nao_muda_o_resultado(self):
+        for d, esperado in (("REJEITAR a preliminar de nulidade e NEGAR-LHE PROVIMENTO", "negou"),
+                            ("ACOLHER a preliminar de não conhecimento do tópico 3 e DAR-LHE PROVIMENTO PARCIAL para excluir a multa", "em_parte"),
+                            ("CONCEDER a justiça gratuita à ré e DAR-LHE PROVIMENTO para afastar a sucessão", "aceitou"),
+                            ("NEGAR PROVIMENTO AO RECURSO DA RÉ. Sem divergência, DAR PROVIMENTO PARCIAL AO RECURSO DO AUTOR", "outro"),
+                            ("ACOLHÊ-LOS PARCIALMENTE para prestar esclarecimentos", "outro"),
+                            ("ACOLHÊ-LOS para suprir a omissão, sem, contudo, conferir efeito modificativo ao julgado", "outro"),
+                            ("ACOLHÊ-LOS para, sanando a omissão, conferir efeito modificativo ao julgado e excluir a multa", "aceitou")):
+            self.assertEqual(djen.converter("TRT12", acordao(decidiu=d))[0]["resultado"], esperado, d)
+
+    def test_resultado_depois_das_custas_ou_longe(self):
+        r = djen.converter("TRT12", acordao(decidiu="rejeitar o pedido de isenção do pagamento de custas; sem divergência, NEGAR-LHE PROVIMENTO"))[0]
+        self.assertEqual((r["resultado"], r["decisao"].endswith("NEGAR-LHE PROVIMENTO.")), ("negou", True))
+        r = djen.converter("TRT12", acordao(decidiu="DAR PROVIMENTO PARCIAL AO RECURSO DA RÉ para " + "excluir parcela da condenação; " * 30 + "NEGAR PROVIMENTO AO RECURSO DO AUTOR"))[0]
+        self.assertEqual(r["resultado"], "outro")
+        self.assertIn("NEGAR PROVIMENTO AO RECURSO DO AUTOR", r["decisao"])
+        self.assertLess(len(djen.converter("TRT12", acordao(decidiu="DAR-LHE PROVIMENTO para " + "incluir parcela na condenação; " * 60))[0]["decisao"]), 650)
+
+    def test_multa_em_segundo_acordam(self):
+        x = acordao(); x["texto"] = x["texto"].replace("Custas inalteradas.", "ACORDAM, ainda, por maioria, CONDENAR a agravante em multa.")
+        self.assertEqual(djen.converter("TRT12", x)[0]["resultado"], "negou")
+
+    def test_quem_julgou_continua(self):
+        d = "por maioria, vencido o Desembargador do Trabalho Norberto Exemplo de Moura Filardi, NEGAR-LHE PROVIMENTO AO RECURSO DE MARCELO SOUZA PEREIRA"
+        r = djen.converter("TRT12", acordao(decidiu=d))[0]["decisao"]
+        self.assertIn("Norberto Exemplo de Moura Filardi", r)
+        self.assertNotIn("MARCELO", r)
+        r = djen.converter("TRT12", acordao(decidiu="vencido o Exmo. Juiz do Trabalho-Convocado Anselmo Exemplo Dalponte, NEGAR-LHE PROVIMENTO"))[0]["decisao"]
+        self.assertIn("Anselmo Exemplo Dalponte", r)
+
+    def test_rejeitar_nao_some_com_o_nome(self):
+        r = djen.converter("TRT12", acordao(decidiu="CONHECER DOS EMBARGOS DE DECLARAÇÃO OPOSTOS PELA RECLAMADA e REJEITÁ-LOS"))[0]
+        self.assertTrue(r["decisao"].endswith("OPOSTOS PELA RECLAMADA e REJEITÁ-LOS."), r["decisao"])
+
+    def test_seguranca_e_nulidade(self):
+        for d, esperado in (("NÃO CONCEDER a segurança pleiteada", "negou"), ("CONCEDER PARCIALMENTE a segurança", "em_parte"), ("CONCEDER A SEGURANÇA para liberar os valores", "aceitou"),
+                            ("declarar, de ofício, a nulidade do processo desde a sentença", "outro"), ("ACOLHER a preliminar de nulidade processual por cerceamento de defesa e determinar o retorno dos autos", "aceitou")):
+            self.assertEqual(djen.converter("TRT12", acordao(decidiu=d))[0]["resultado"], esperado, d)
+
+    def test_nome_da_parte_pela_metade_ou_com_cpf(self):
+        partes = [{"nome": "BERENICE PRADO CARDOZO LUZ"}, {"nome": "RENATA KLAUS 01234567890"}, {"nome": "12.345.678 HELGA BERG SOUTO"}, {"nome": "CARLOS ALBERTO DE TESTE"}]
+        r = djen.converter("TRT12", acordao(destinatarios=partes, decidiu="incluir a sócia BERENICE PRADO CARDOSO, a empresa RENATA KLAUS 01234567890 e a ré (HELGA BERG SOUTO) e NEGAR-LHE PROVIMENTO, na linha do Ministro Carlos Alberto Reis de Paula"))[0]["decisao"]
+        for x in ("BERENICE", "CARDOSO", "KLAUS", "01234567890", "HELGA", "SOUTO"):
+            self.assertNotIn(x, r)
+
+    def test_sem_ementa_e_aviso_do_diario(self):
+        self.assertIn("dispensada", djen.converter("TRT12", acordao("Sem ementa (Processo sumaríssimo de alçada)."))[1])
+        x = acordao(); x["texto"] = x["texto"].replace("Custas inalteradas. Intimem-se. Participaram", "FLORIANOPOLIS/SC, 10 de março de 2026. Intimado(s) / Citado(s) - LOJA Conteúdo meramente informativo. Participaram")
+        self.assertTrue(djen.converter("TRT12", x)[0]["decisao"].endswith("NEGAR-LHE PROVIMENTO."))
+
     def test_reprocessar_nao_muda(self):
         import reprocessar
         r = djen.converter("TRT12", acordao())[0]
