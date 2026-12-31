@@ -7,7 +7,7 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.char
 // Cada tema tem a própria página, feita na montagem
 export const paginaTema = (slug) => `tema-${slug}.html`;
 export const processoBr = (p) => p.replace(/ (\d{4,8})$/, (_, n) => " " + Number(n).toLocaleString("pt-BR"));
-const RELATOR = { STJ: "Rel. Min.", STF: "Rel. Min.", TST: "Rel. Min.", TSE: "Rel. Min.", STM: "Rel. Min.", TRESC: "Rel.", TJSC: "Rel. Des.", TJDFT: "Rel. Des.", TJPR: "Rel. Des.", TJBA: "Rel. Des.", TJRR: "Rel. Des.", TJMS: "Rel. Des.", TJMT: "Rel. Des.", TJCE: "Rel. Des.", TJPE: "Rel. Des.", TJRO: "Rel. Des.", TJRN: "Rel. Des.", TJES: "Rel. Des.", TJPA: "Rel. Des.", TJPI: "Rel. Des.", TJAC: "Rel. Des.", TRT12: "Rel. Des.", TRF2: "Rel. Des. Fed.", TRF4: "Rel. Des. Fed.", TRF6: "Rel. Des. Fed." };
+const RELATOR = { STJ: "Rel. Min.", STF: "Rel. Min.", TST: "Rel. Min.", TSE: "Rel. Min.", STM: "Rel. Min.", TRESC: "Rel.", OABSC: "Rel.", TJSC: "Rel. Des.", TJDFT: "Rel. Des.", TJPR: "Rel. Des.", TJBA: "Rel. Des.", TJRR: "Rel. Des.", TJMS: "Rel. Des.", TJMT: "Rel. Des.", TJCE: "Rel. Des.", TJPE: "Rel. Des.", TJRO: "Rel. Des.", TJRN: "Rel. Des.", TJES: "Rel. Des.", TJPA: "Rel. Des.", TJPI: "Rel. Des.", TJAC: "Rel. Des.", TRT12: "Rel. Des.", TRF2: "Rel. Des. Fed.", TRF4: "Rel. Des. Fed.", TRF6: "Rel. Des. Fed." };
 // Nas turmas recursais dos juizados quem relata é juiz ou juíza, não desembargador: fica só "Rel.".
 const cargo = (d) => (/recursa/i.test(d.orgao ?? "") ? undefined : RELATOR[d.tribunal]);
 
@@ -15,7 +15,7 @@ const cargo = (d) => (/recursa/i.test(d.orgao ?? "") ? undefined : RELATOR[d.tri
 export const quando = (d) => `${d.soPublicacao ? "publicado" : "julgado"} em ${dataBr(d.julgado)}`;
 // TRSC é sigla nossa, para separar os juizados das câmaras: na citação vale a do tribunal, e o órgão diz a turma recursal
 // Por dentro, a sigla não pode ter hífen (ele separa as partes do identificador); na tela, vale a escrita de todo mundo.
-export const siglaBr = (s) => (s === "TRESC" ? "TRE-SC" : s === "TRT12" ? "TRT-12" : s);
+export const siglaBr = (s) => (s === "TRESC" ? "TRE-SC" : s === "TRT12" ? "TRT-12" : s === "OABSC" ? "OAB/SC" : s);
 export function citacao(d) {
   const partes = [d.tribunal === "TRSC" ? "TJSC" : siglaBr(d.tribunal), processoBr(d.processo), `${cargo(d) ?? "Rel."} ${d.relator}`, d.orgao, quando(d)];
   if (d.publicado && !d.soPublicacao) partes.push(`publicado em ${dataBr(d.publicado)}`);
