@@ -59,7 +59,7 @@
   "aviso": "acórdãos de janeiro de 2022 a dezembro de 2026. Acórdão sem ementa ficou de fora. Os mais novos não entram sozinhos: dependem de uma nova versão da base RepoJus. Os nomes das partes foram escondidos."},
  "TJES": {"nome": "Tribunal de Justiça do Espírito Santo", "fonte": "RepoJus, de André Badini, com os acórdãos do site do TJES", "url": "https://huggingface.co/datasets/andrebadini/repojus", "licenca": "CC BY 4.0", "padrao": false,
   "onde": ["https://arthurbcanfild.github.io/jurisprudencia-dados-13/"],
-  "aviso": "acórdãos de janeiro de 2022 a dezembro de 2026. @ES@ Acórdão sem ementa ficou de fora. Os mais novos não entram sozinhos: dependem de uma nova versão da base RepoJus. Os nomes das partes foram escondidos."},
+  "aviso": "acórdãos de janeiro de 2022 a julho de 2026, que está incompleto. Em 2022 há poucos. Acórdão sem ementa ficou de fora. Os mais novos não entram sozinhos: dependem de uma nova versão da base RepoJus. Os nomes das partes foram escondidos."},
  "TJAC": {"nome": "Tribunal de Justiça do Acre", "fonte": "RepoJus, de André Badini, com os acórdãos do site do TJAC", "url": "https://huggingface.co/datasets/andrebadini/repojus", "licenca": "CC BY 4.0", "padrao": false,
   "onde": ["https://arthurbcanfild.github.io/jurisprudencia-dados-12/"],
   "aviso": "acórdãos de janeiro de 2022 a dezembro de 2026. Acórdão sem ementa ficou de fora. Os mais novos não entram sozinhos: dependem de uma nova versão da base RepoJus. Os nomes das partes foram escondidos."},
