@@ -1,0 +1,393 @@
+{
+ "feito": "2026-12-31",
+ "notas": {
+  "STJ-410944635": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal estadual disse que o devedor perdeu a chance de reclamar da conta já aprovada. O STJ mudou isso: havia erro evidente, a conta não batia com a sentença, e esse tipo de erro pode ser corrigido a qualquer tempo.",
+   "trecho": "a correção não se sujeita à preclusão e não viola a coisa julgada"
+  },
+  "STJ-1477815": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ manteve o fim da cobrança por pagamento, sem reexaminar as provas. Repetiu que erro de conta pode ser corrigido a qualquer tempo, até para descontar valores já pagos.",
+   "trecho": "Erro material de cálculo não preclui nem faz coisa julgada; pode ser corrigido a qualquer tempo, inclusive para deduzir valores pagos"
+  },
+  "STJ-352142677": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ separou duas situações: erro de conta pode ser corrigido até sem pedido, mas os critérios fixados na sentença não podem ser rediscutidos se ninguém reclamou a tempo. Não reexaminou as provas do caso.",
+   "trecho": "Os critérios de cálculo definidos no título executivo judicial, se não impugnados no momento oportuno, ficam acobertados pela preclusão"
+  },
+  "STJ-940181": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A Terceira Turma disse, de forma ampla, que a cobrança a mais pode ser revista a qualquer tempo e que o juiz pode mandar refazer a conta. Deu razão a quem recorreu.",
+   "trecho": "podendo o magistrado ordenar o recálculo do montante devido a qualquer tempo, não se sujeitando à preclusão"
+  },
+  "STJ-1448476": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A conta já aprovada tinha erro evidente na data final do cálculo. O STJ manteve a correção, porque erro de soma ou de dado não fica protegido pela demora em reclamar.",
+   "trecho": "a correção de erro de cálculo evidente, decorrente de inexatidão material ou de erro aritmético, não se sujeita à preclusão nem à coisa julgada"
+  },
+  "STJ-1483904": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A conta contra o poder público incluía anos que a sentença não cobria, e parte já tinha sido requisitada para pagamento. O STJ manteve a correção e a devolução do que passou do devido.",
+   "trecho": "o excesso de execução decorreu de erro material quanto ao período considerado, com inclusão de anos não abrangidos pelo título"
+  },
+  "STJ-1499784": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O Estado concordou com a conta que já trazia os juros e só reclamou na hora de pagar. O STJ disse que mudar o critério dos juros não é corrigir erro de soma, e a reclamação veio tarde.",
+   "trecho": "submetem-se à preclusão quando não impugnados no momento oportuno"
+  },
+  "STJ-1481109": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor questionou índices e encargos meses depois da planilha, sem ter usado a defesa própria. O STJ manteve a conta: chamar isso de erro de cálculo não reabre o prazo.",
+   "trecho": "não se converte em erro material pela só afirmação da parte"
+  },
+  "STJ-1521022": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor chamou de erro material uma discussão sobre a atualização da dívida. A Terceira Turma disse que esse assunto tinha prazo para ser levantado e não reexaminou as provas.",
+   "trecho": "a controvérsia versa parâmetros de atualização e composição do débito, sujeitos à impugnação tempestiva, sob pena de preclusão"
+  },
+  "STJ-000880140": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A devedora concordou expressamente com a conta aprovada pelo juiz e depois quis trocar os encargos pela taxa Selic. O STJ não deixou, porque ela não recorreu no momento certo.",
+   "trecho": "A decisão judicial que homologa os cálculos, com a concordância do devedor, está sujeita à preclusão"
+  },
+  "STJ-929047": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A discussão era se a indenização seria calculada sobre o valor atualizado ou o preço de compra do imóvel, de R$ 50.500,00. O STJ manteve o preço de compra, por seguir a sentença, e não reexaminou as provas.",
+   "trecho": "o acórdão recorrido observou os parâmetros fixados no título executivo"
+  },
+  "STJ-184279007": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem recorreu dizia que a conta do contador judicial não respeitava a sentença. O tribunal de origem não viu cobrança a mais, e o STJ manteve, sem reexaminar as provas.",
+   "trecho": "EXCESSO DE EXECUÇÃO NÃO VERIFICADO PELA CORTE DE ORIGEM"
+  },
+  "STJ-1382689": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor alegou cobrança a mais sem dizer o valor certo nem juntar a conta. O STJ disse que a falha não pode ser corrigida depois e que essa parte da defesa não deve ser examinada.",
+   "trecho": "constitui vício insanável, sendo vedada a abertura de prazo para emenda à petição inicial"
+  },
+  "STJ-000906827": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O credor queria barrar a defesa por falta da planilha. O STJ aceitou a defesa: a planilha pode ser dispensada quando descobrir o excesso depende de uma prova ou de uma providência no processo.",
+   "trecho": "pode ser dispensada quando a verificação do excesso de execução depender da produção de determinada prova"
+  },
+  "STJ-1520390": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A defesa era feita por curador nomeado pela Justiça. O STJ dispensou a planilha, porque exigi-la impediria a defesa. O mesmo vale para advogado nomeado e defensor público.",
+   "trecho": "deve ser afastada quando o executado é assistido por advogado dativo, curador especial ou defensor público"
+  },
+  "STJ-000900210": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O devedor disse o valor que achava certo, mas não juntou planilha. O STJ mandou julgar de novo: ela pode ser dispensada, por exceção, quando a conta é simples ou o valor aparece nos cálculos do próprio credor.",
+   "trecho": "quando não haja necessidade de elaboração qualificada de cálculos"
+  },
+  "STJ-1480247": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor de cotas de condomínio pediu que o contador judicial fizesse a conta. A defesa foi recusada por não dizer o valor certo nem trazer o cálculo, e o STJ manteve, sem reexaminar as provas.",
+   "trecho": "ausência de indicação do valor que o embargante entende correto e da memória de cálculo discriminada e atualizada"
+  },
+  "STJ-1509092": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Na cobrança contra o poder público, o STJ disse que mandar a conta ao contador judicial é uma escolha do juiz. Quem alega valor a mais tem de mostrar juros, correção e o valor certo.",
+   "trecho": "O envio dos autos à contadoria judicial constitui faculdade do juízo"
+  },
+  "STJ-942710": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Quem recorreu apontava erro na conta do contador judicial. Ela foi mantida, porque se presume certa e não havia prova específica de erro. O STJ não reexaminou as provas.",
+   "trecho": "gozam de presunção de veracidade, não havendo prova específica de erro em sua elaboração"
+  },
+  "STJ-1526089": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O contador judicial chegou a um valor menor que o indicado pelo próprio devedor. O STJ manteve a conta, porque ela só ajustou a dívida ao que a sentença mandava.",
+   "trecho": "ajustam a quantia devida aos parâmetros do título exequendo não caracteriza julgamento extra ou ultra petita"
+  },
+  "STJ-1525629": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A conta do credor estava alta, e ele depois aceitou o valor certo. Mesmo assim, o STJ manteve a obrigação de ele pagar o advogado do devedor, calculada sobre o que foi cortado.",
+   "trecho": "A posterior concordância do credor com os cálculos corretos não afasta a sucumbência"
+  },
+  "STJ-954573": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O juiz mandou fazer nova conta, sem aceitar nem rejeitar a defesa. O STJ disse que ainda não era hora de o credor pagar o advogado do devedor, porque nada tinha sido cortado da dívida.",
+   "trecho": "tendo sido determinada a apresentação de nova memória de cálculo com posterior conclusão dos autos"
+  },
+  "STJ-1477443": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A conta somava a multa de 10% por falta de pagamento antes de calcular os 10% do advogado. O STJ mandou calcular os 10% do advogado só sobre a dívida, sem a multa.",
+   "trecho": "vedada a soma da multa à base de cálculo dos honorários da fase de cumprimento de sentença"
+  },
+  "TJSC-321796928975002950261573876456": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O banco devedor indicou um valor maior que o devido, e a credora queria mantê-lo. O TJSC deixou corrigir, porque a conta não seguia a sentença, e manteve o cálculo do contador judicial.",
+   "trecho": "nem impede a correção de erro material aferível pelo confronto entre a memória de cálculo e o título"
+  },
+  "TJSC-321796939525522613977737177673": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A conta da credora contava 12 e 14 parcelas pagas em dois contratos, mas só 4 de cada tinham sido pagas. O TJSC disse que isso pode ser corrigido a qualquer tempo, mesmo sem defesa no prazo.",
+   "trecho": "TRATA-SE, PORTANTO, DE ERRO MATERIAL PASSÍVEL DE CORREÇÃO A QUALQUER TEMPO"
+  },
+  "TJSC-321795012306756749017432791319": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A conta somava o IPCA e a taxa Selic no mesmo período. O TJSC mandou corrigir, mesmo sem reclamação na defesa. Não deixou mudar a base dos honorários, já fixada na sentença.",
+   "trecho": "A alegada sobreposição de índices na memória de cálculo configura erro de cálculo"
+  },
+  "TJSC-321797261483723077726111628424": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A conta aprovada deixou de fora um crédito da parte credora, e a cobrança tinha sido encerrada. O TJSC mandou refazer o cálculo, mesmo ela tendo concordado antes, porque a conta não seguia a sentença.",
+   "trecho": "pode ser corrigido ainda que tenha havido concordância da parte com a conta"
+  },
+  "TJSC-321797688685344174843378126330": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor de condomínio queria trocar a fração usada na conta. O TJSC disse que isso é discussão sobre o critério da dívida, e não erro de soma, e manteve o valor sem mandar ao contador.",
+   "trecho": "DIVERGÊNCIA SOBRE O CRITÉRIO JURÍDICO DA OBRIGAÇÃO - ERRO ARITMÉTICO NÃO CARACTERIZADO"
+  },
+  "TJSC-321797609767324635790702402991": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A devedora só questionou o tamanho da dívida depois do prazo, quando teve dinheiro bloqueado. O TJSC disse que o bloqueio não reabre essa discussão e que não havia erro evidente de conta.",
+   "trecho": "não permite rediscutir os critérios de formação do crédito nem reabre o prazo para a impugnação"
+  },
+  "TJSC-321794951311265693143218577356": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor perdeu o prazo e tentou discutir a dívida depois do bloqueio de valores. O TJSC manteve a conta: o caso era de critérios, e não de erro de soma que se corrige a qualquer tempo.",
+   "trecho": "CONSTRIÇÃO SUPERVENIENTE QUE NÃO RESTITUI OPORTUNIDADE DEFENSIVA JÁ EXAURIDA"
+  },
+  "TJSC-321793362914611991241047766015": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor reclamou da conta por simples pedido, depois do prazo, e o contador trocou os critérios. O TJSC desfez a troca: só erro de soma pode ser corrigido a qualquer tempo.",
+   "trecho": "Somente o erro material ou aritmético pode ser corrigido a qualquer tempo"
+  },
+  "TJSC-321780083439849783005331983633": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Quem recorreu dizia que o valor de partida da conta estava errado e pedia desconto de um crédito de aluguéis. O TJSC disse que isso não é erro de soma, que o prazo passou, e aplicou multa de 5% do valor da causa.",
+   "trecho": "NÃO CONFIGURA MERO ERRO DE SOMA, TRANSCRIÇÃO OU OPERAÇÃO MATEMÁTICA"
+  },
+  "TJSC-321791994630227173164424536656": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A conta contra o INSS usou uma renda inicial maior que a do benefício. O INSS tinha reclamado antes de o juiz aprovar o cálculo. O TJSC reconheceu o excesso e mandou o contador refazer.",
+   "trecho": "A adoção de RMI superior à implantada configura excesso de execução"
+  },
+  "TJSC-321752182148462752819755152174": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A sentença mandava contar só a diferença de ações de telefonia, mas a conta usou todas. O TJSC mandou corrigir, porque o cálculo não pode ir além do que foi decidido.",
+   "trecho": "A ELABORAÇÃO DE CÁLCULO COM BASE NA TOTALIDADE DAS AÇÕES VIOLA A COISA JULGADA"
+  },
+  "TJSC-321797434973249626497001013346": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A conta do credor cobrava juros sobre juros, e o TJSC manteve o corte. Mas mandou usar o INPC e os juros de 1% ao mês fixados na decisão, e pôs de volta a multa e os honorários por falta de pagamento.",
+   "trecho": "MEMÓRIA DE CÁLCULO QUE CONTEMPLA INCIDÊNCIA DE JUROS SOBRE JUROS"
+  },
+  "TJSC-321756647729471881077961357801": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A defesa foi barrada por falta de planilha. O TJSC aceitou e reconheceu a cobrança a mais, porque a devedora disse o valor certo e os papéis do próprio credor mostravam o erro.",
+   "trecho": "ALEGAÇÃO DEMONSTRADA PELOS DOCUMENTOS APRESENTADOS PELO PRÓPRIO EXEQUENTE"
+  },
+  "TJSC-321756745823684711188513464930": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A devedora indicou o valor cobrado a mais e o valor certo, com uma tabela do plano de saúde. O TJSC dispensou a planilha completa nesse caso e mandou examinar a defesa.",
+   "trecho": "DEMONSTRATIVO DISCRIMINADO E ATUALIZADO DE SEU CÁLCULO DISPENSÁVEL, NO CASO"
+  },
+  "TJSC-321782478987402290646483875311": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O devedor deu um valor estimado, com planilhas que não batiam com ele. O TJSC recusou a defesa sem examinar a conta. Depositar parte do valor não resolveu a falha.",
+   "trecho": "A MERA INDICAÇÃO DE VALOR ESTIMADO, DESACOMPANHADA DE MEMÓRIA DE CÁLCULO"
+  },
+  "TJSC-321797630584369760182482809930": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A devedora juntou conta tirando toda a taxa Selic, prevista no contrato. O TJSC examinou os pedidos e não viu cobrança a mais. Lembrou que a falta de planilha só prejudica a alegação de valor a mais.",
+   "trecho": "SANÇÃO DO § 4º QUE ALCANÇA APENAS A ALEGAÇÃO DE EXCESSO"
+  },
+  "TJSC-321791894947192595943826302630": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A executada disse o valor certo, juntou a conta e apontou que o contrato já tinha sido quitado em 2018. O TJSC anulou a recusa e mandou o contador judicial conferir antes de nova decisão.",
+   "trecho": "Cumpridas essas exigências formais, a impugnação deve ser apreciada em seu conteúdo"
+  },
+  "TJSC-321796347299714587276710289533": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Credor e devedor calcularam a taxa Selic de modos diferentes. O TJSC desfez a decisão e mandou o contador judicial conferir, porque os papéis não permitiam saber qual conta estava certa.",
+   "trecho": "Embora facultativa, a providência revela-se necessária diante da dúvida objetiva"
+  },
+  "TJSC-321797629401173649051935796071": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A conta incluía descontos posteriores ao fim da cobrança e não abatia o que a consumidora tinha recebido. O TJSC manteve o corte, com saldo de R$ 135,24, sem precisar do contador judicial.",
+   "trecho": "CÁLCULOS DA EXEQUENTE QUE CONSIDERARAM DESCONTOS POSTERIORES À COMPROVADA CESSAÇÃO DA COBRANÇA"
+  },
+  "TJSC-321797615829462134063612234180": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O devedor trouxe um cálculo diferente do feito pelo contador judicial. O TJSC manteve a conta oficial: ter outro resultado não basta, é preciso mostrar onde está o erro.",
+   "trecho": "EXIGE DEMONSTRAÇÃO CONCRETA DE ERRO NOS CRITÉRIOS, ÍNDICES, MARCOS TEMPORAIS OU OPERAÇÕES ARITMÉTICAS"
+  },
+  "TJSC-321774472026227948467567183265": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O contador judicial apontou cobrança a mais, e o credor discordou. O TJSC manteve o corte, porque ele só trouxe críticas gerais e planilhas próprias, sem provar erro.",
+   "trecho": "sendo insuficiente a simples contraposição de planilhas unilaterais elaboradas por assistente da própria parte"
+  },
+  "TJSC-321796298885727522243686256084": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Parte da cobrança era excessiva. O TJSC tirou o excesso da conta dos honorários e mandou o credor pagar ao advogado da devedora 10% da diferença entre o cobrado e o devido.",
+   "trecho": "O proveito econômico corresponde à diferença entre o valor exigido no cumprimento de sentença e o efetivamente apurado"
+  },
+  "TJSC-321796159170357968529598769125": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Na cobrança de tarifa de água, o credor somou só os meses favoráveis a ele. O TJSC reconheceu o excesso e deu ao advogado da empresa 10% do valor cobrado a mais.",
+   "trecho": "configura excesso de execução a conta formada apenas pelas diferenças favoráveis ao consumidor"
+  }
+ },
+ "resumo": {
+  "frase": "Dá, mas é preciso reclamar no prazo da defesa, dizer o valor certo e juntar a planilha. Erro evidente de soma, ou cobrança de algo que a sentença claramente não deu, pode ser corrigido depois. Já a discussão sobre juros, índices e método se perde para quem não reclama a tempo.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Diga o valor certo e mostre a conta",
+    "texto": "Não basta dizer que está caro. Quem é cobrado tem de informar, na defesa, o valor que acha certo e juntar a planilha. Sem isso, a alegação de valor a mais não é examinada, e a falha não pode ser corrigida depois [STJ-1382689]. Valor estimado ou planilhas que não batem também não servem [TJSC-321782478987402290646483875311]. Cumprida a exigência, o juiz tem de examinar os argumentos [TJSC-321791894947192595943826302630]."
+   },
+   {
+    "titulo": "Quando a planilha pode ser dispensada",
+    "texto": "É exceção. O STJ admite quando o devedor diz o valor certo e a conta é simples ou aparece nos cálculos do próprio credor [STJ-000900210], e o TJSC já aceitou um caso assim [TJSC-321756647729471881077961357801]. Também quando descobrir o excesso depende de prova ou de providência no processo [STJ-000906827]. E vale para quem é defendido por advogado nomeado, curador ou defensor público [STJ-1520390]. Pedir que o contador judicial faça a conta não substituiu essa obrigação, em caso que o STJ manteve sem reexaminar as provas [STJ-1480247]."
+   },
+   {
+    "titulo": "Erro evidente pode ser corrigido depois",
+    "texto": "Erro de soma ou de dado pode ser corrigido mesmo com a conta já aprovada pelo juiz [STJ-410944635] [STJ-1448476]. Foi assim com parcelas que não tinham sido pagas [TJSC-321796939525522613977737177673], anos que a sentença não cobria [STJ-1483904] e, no TJSC, dois índices somados no mesmo período [TJSC-321795012306756749017432791319]. Em um caso, a favor da credora, nem a concordância anterior dela impediu a correção de conta que não seguia a sentença [TJSC-321797261483723077726111628424]."
+   },
+   {
+    "titulo": "Juros, índices e método têm prazo",
+    "texto": "Trocar o critério da conta não é corrigir erro de soma. Quem não reclama no prazo perde a discussão [STJ-1499784] [STJ-1481109] [TJSC-321793362914611991241047766015]. Concordar com o cálculo pesa contra [STJ-000880140]. O bloqueio de dinheiro não reabre o prazo [TJSC-321797609767324635790702402991] [TJSC-321794951311265693143218577356]. Em 2025, a Terceira Turma do STJ disse de modo mais amplo que a cobrança a mais pode ser revista a qualquer tempo [STJ-940181], sem explicar que erro havia no caso. Em 2026, a mesma turma voltou a separar erro evidente e critério [STJ-1521022]."
+   },
+   {
+    "titulo": "A conta tem de seguir a sentença",
+    "texto": "O cálculo não pode dar mais nem menos do que foi decidido. O TJSC corrigiu conta que usou todas as ações quando a sentença mandava usar a diferença [TJSC-321752182148462752819755152174], somou só os meses favoráveis ao credor [TJSC-321796159170357968529598769125] ou cobrou juros sobre juros [TJSC-321797434973249626497001013346]. Pelo mesmo motivo, o devedor não consegue mudar o que já ficou decidido [TJSC-321797688685344174843378126330]."
+   },
+   {
+    "titulo": "Contador judicial e honorários",
+    "texto": "O juiz pode mandar o contador judicial conferir a conta, mas não é obrigado [STJ-1509092] [TJSC-321797629401173649051935796071]. O cálculo dele se presume certo, e quem discorda tem de mostrar o erro [STJ-942710] [TJSC-321797615829462134063612234180]. Se o excesso é reconhecido, o credor paga o advogado do devedor, com base no que foi cortado (Tema 410 do STJ) [STJ-1525629] [TJSC-321796298885727522243686256084]. Se a conta ainda vai ser refeita, é cedo para isso [STJ-954573]."
+   }
+  ],
+  "favor": [
+   "STJ-410944635",
+   "STJ-000900210",
+   "STJ-1520390",
+   "TJSC-321796939525522613977737177673",
+   "TJSC-321752182148462752819755152174",
+   "TJSC-321791894947192595943826302630"
+  ],
+  "contra": [
+   "STJ-1382689",
+   "STJ-1499784",
+   "STJ-1481109",
+   "TJSC-321797609767324635790702402991",
+   "TJSC-321782478987402290646483875311",
+   "TJSC-321797615829462134063612234180"
+  ],
+  "tribunais": {
+   "STJ": "Recusa a alegação sem valor certo e sem planilha [STJ-1382689], com exceções, como a defesa por curador [STJ-1520390]. Deixa corrigir erro evidente a qualquer tempo [STJ-410944635], mas não a troca de juros e índices fora do prazo [STJ-1499784]. Em 2025, a Terceira Turma falou de modo mais amplo [STJ-940181], mas em 2026 aplicou essa separação [STJ-1521022].",
+   "TJSC": "Também exige valor e planilha [TJSC-321782478987402290646483875311] e dispensa a conta completa quando o erro aparece nos papéis do credor [TJSC-321756647729471881077961357801]. Corrige o que passa da sentença [TJSC-321796939525522613977737177673] e recusa a discussão de critérios fora do prazo [TJSC-321797609767324635790702402991]. Exige prova de erro contra a conta do contador judicial [TJSC-321797615829462134063612234180].",
+   "relacao": "igual",
+   "comparacao": "Os dois separam o erro evidente, que pode ser corrigido depois, da discussão de juros, índices e método, que tem prazo. Também pedem valor certo e planilha, com exceções. A diferença lida está dentro do STJ: em 2025, a Terceira Turma falou em revisão a qualquer tempo; em 2026, seguiu a separação."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-18",
+  "tribunais": {
+   "STJ": {
+    "total": 161,
+    "placar": {
+     "negou": 90,
+     "nao_conheceu": 43,
+     "aceitou": 16,
+     "outro": 1,
+     "em_parte": 11
+    }
+   },
+   "TJSC": {
+    "total": 4843,
+    "placar": {
+     "aceitou": 444,
+     "negou": 3017,
+     "em_parte": 1105,
+     "nao_identificado": 44,
+     "nao_conheceu": 107,
+     "outro": 126
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 290,
+    "placar": {
+     "negou": 271,
+     "nao_conheceu": 4,
+     "aceitou": 6,
+     "outro": 4,
+     "em_parte": 5
+    }
+   },
+   "TJSC": {
+    "total": 459,
+    "placar": {
+     "negou": 372,
+     "em_parte": 26,
+     "outro": 31,
+     "nao_conheceu": 5,
+     "aceitou": 22,
+     "nao_identificado": 3
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 1360 do STF (repercussão geral)": "com tese",
+   "Súmula 519": "vigente",
+   "Tema 178": "com tese (2009-09-23)",
+   "Tema 249": "com tese (2010-11-10)",
+   "Tema 408": "com tese (2011-08-01)",
+   "Tema 410": "com tese (2011-08-01)",
+   "Tema 671": "com tese (2014-05-14)",
+   "Tema 672": "com tese (2014-05-14)",
+   "Tema 673": "com tese (2014-05-07)"
+  }
+ }
+}

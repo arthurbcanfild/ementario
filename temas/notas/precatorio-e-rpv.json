@@ -1,0 +1,474 @@
+{
+ "feito": "2026-12-31",
+ "notas": {
+  "STJ-000830264": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Pessoa idosa já tinha recebido parte do precatório antes da fila, até 30 salários mínimos. A lei local aumentou o limite, e o STJ permitiu receber o complemento pelo mesmo motivo, a idade, dentro do valor autorizado.",
+   "trecho": "trata apenas de complementação do valor anteriormente recebido, com base no mesmo motivo - idade"
+  },
+  "TJSC-321686930174233212217470529514": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O governo pagou por precatório menos do que devia. O tribunal permitiu cobrar o saldo por RPV, porque ele cabe no limite e isso não é dividir a dívida para fugir da fila.",
+   "trecho": "INADIMPLEMENTO PARCIAL DO DÉBITO QUE AUTORIZA A EXPEDIÇÃO DE RPV COMPLEMENTAR"
+  },
+  "STJ-000845249": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Honorários combinados em contrato entre advogado e cliente não podem ser pagos em RPV separada, porque não vêm da condenação. O advogado pode pedir que a parte dele seja reservada, juntando o contrato antes do pagamento.",
+   "trecho": "Os honorários contratuais, todavia, como não decorrem da condenação, não podem ser objeto de RPV"
+  },
+  "TJSC-321756659011298550109445991656": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Cobrança de servidores estaduais por RPV. O tribunal trocou o índice de correção pelo IPCA-E, mas negou novos honorários pela cobrança, por ser dívida de pequeno valor. A decisão é de 2022.",
+   "trecho": "MONTANTE EXEQUENDO ENQUADRADO NO LIMITE PARA QUITAÇÃO ATRAVÉS DE REQUISIÇÃO DE PEQUENO VALOR (RPV)"
+  },
+  "STJ-000860799": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O pedido para separar os honorários do contrato veio depois de expedido o precatório. O STJ negou: o contrato precisa ser juntado antes, e não cabe RPV nem precatório só para esses honorários.",
+   "trecho": "mas não a expedição autônoma de requisição de pequeno valor ou precatório"
+  },
+  "TJSC-321769627601532622348908847384": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Servidor pediu que o saldo da dívida, vindo da atualização da conta, fosse pago por RPV. O tribunal aceitou, mesmo com o principal pago por precatório, porque o saldo cabe no limite.",
+   "trecho": "não configura fracionamento indevido da execução, admitindo-se a expedição de RPV para quitação de saldo residual"
+  },
+  "STJ-000905267": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discutia se era possível tomar dinheiro público para pagar precatório. O STJ mudou a decisão anterior para aplicar o regime especial da Emenda 62/2009, como decidiu o STF. Não tratou de RPV.",
+   "trecho": "determinando-se a aplicação da EC n. 62/2009 ao caso dos autos"
+  },
+  "TJSC-321775062202109487758770171775": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Pagamento de perito em ação de acidente de trabalho. O juiz já tinha escolhido a RPV, e o recurso não foi examinado por falta de interesse.",
+   "trecho": "REPUTA ADEQUADA A EXPEDIÇÃO DE RPV ELETRÔNICA PARA O PAGAMENTO DO ESTIPÊNDIO"
+  },
+  "STJ-1104373": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discutia juros entre a expedição do precatório e o vencimento. O STJ não examinou o ponto, porque a decisão de origem se baseou na Constituição.",
+   "trecho": "circunstância que torna inviável o exame da matéria em sede de recurso especial"
+  },
+  "TJSC-321685387228902948565709121780": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Vários autores no mesmo processo. O tribunal manteve o pagamento separado, uma RPV para cada um, porque a parte de cada autor não passa do limite da lei estadual.",
+   "trecho": "PAGAMENTO INDIVIDUALIZADO A CADA UM DOS LITISCONSORTES ATIVOS POR MEIO DE REQUISIÇÃO DE PEQUENO VALOR - RPV"
+  },
+  "STJ-188334002": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Pessoa com doença ligada ao trabalho conseguiu preferência para receber o precatório. O STJ manteve e não reexaminou as provas sobre a doença.",
+   "trecho": "ficou demonstrado que as patologias são doenças relacionadas ao longo do tempo de trabalho (Moléstias Profissionais)"
+  },
+  "TJSC-321756716601992396255471758017": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Os donos em comum de um imóvel tomado pelo poder público não puderam dividir o valor em RPVs: pelo total, o caso é de precatório. Já os honorários do advogado puderam ser pagos separados.",
+   "trecho": "CONDÔMINOS DO IMÓVEL QUE SÃO LITISCONSORTES ATIVOS NECESSÁRIOS. CRÉDITO SUBMETIDO AO REGIME DE PRECATÓRIOS"
+  },
+  "STJ-351905818": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contribuinte ganhou mandado de segurança (ação rápida contra ato de autoridade) sobre imposto. O STJ não permitiu usar esse processo para receber por precatório ou RPV os valores antigos.",
+   "trecho": "é inviável a via do precatório ou requisição de pequeno valor"
+  },
+  "TJSC-321764866834264147890223124635": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Servidor estadual cobrou o que faltou depois da atualização da conta. O tribunal permitiu RPV para o saldo, que sozinho cabe no limite, mesmo com o principal pago por precatório.",
+   "trecho": "não configura fracionamento indevido da execução, admitindo-se a expedição de RPV para quitação de saldo residual"
+  },
+  "STJ-959870": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ vai decidir, em julgamento que servirá para todos, se dá para expedir precatório ou RPV, com saque bloqueado, antes do fim da cobrança. Mandou parar os recursos sobre o assunto.",
+   "trecho": "Definir se é possível a expedição de precatório ou requisição de pequeno valor (RPV), com ordem de restrição ao saque"
+  },
+  "TJSC-321781290708246702541878507995": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O Município pagou o precatório dentro do prazo da Constituição. O tribunal afastou os juros, inclusive no tempo entre o pagamento e a liberação do dinheiro.",
+   "trecho": "o pagamento do precatório dentro do prazo constitucional afasta a mora do devedor"
+  },
+  "STJ-000840706": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Honorários combinados em contrato não geram RPV própria. O advogado pode pedir a separação da sua parte se juntar o contrato antes. O STJ não reexaminou as provas sobre a data em que isso foi feito.",
+   "trecho": "porquanto os honorários contratuais não decorrem da condenação em si"
+  },
+  "TJSC-321782928130529631914227549471": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O tribunal manteve a RPV para pagar o saldo que surgiu da atualização da conta. Entendeu que o Tema 28 do STF não impede, se o saldo sozinho não passa do limite.",
+   "trecho": "A expedição de RPV complementar, decorrente de atualização dos consectários legais, não configura fracionamento indevido da execução"
+  },
+  "STJ-178050547": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O STJ rejeitou novo recurso e manteve o direito da pessoa idosa ao complemento do adiantamento do precatório, porque a lei local aumentou o limite.",
+   "trecho": "sem extrapolar o valor permitido"
+  },
+  "TJSC-321756689006023508122236552395": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Empresa estadual de água pediu para pagar por precatório. O tribunal aceitou: a decisão final veio depois da lei estadual que baixou o limite da RPV para 10 salários mínimos, e a dívida passa disso.",
+   "trecho": "IMPOSITIVO O ADIMPLEMENTO MEDIANTE PRECATÓRIO, OBSERVADA A ORDEM CRONOLÓGICA"
+  },
+  "STJ-186481833": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Pessoa com doença ligada ao trabalho teve reconhecida a preferência no precatório. O STJ manteve a decisão e não reexaminou as provas sobre a doença.",
+   "trecho": "não cabe ao Poder Judiciário emitir juízo de valor sobre a moléstia apresentada"
+  },
+  "TJSC-321756726034571125646094750696": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O governo cumpriu a ordem de implantar uma gratificação e não contestou. Sem precatório nem RPV a pagar, o tribunal negou honorários pela fase de cobrança.",
+   "trecho": "DESNECESSIDADE DE EXPEDIÇÃO DE PRECATÓRIO OU REQUISIÇÃO DE PEQUENO VALOR"
+  },
+  "TJSC-321764866834264147890224989244": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Outro servidor estadual na mesma situação: o saldo da atualização da conta pode ser pago por RPV, se sozinho não passa do limite.",
+   "trecho": "não configura fracionamento indevido da execução, admitindo-se a expedição de RPV para quitação de saldo residual"
+  },
+  "STJ-000887254": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Pessoa com doença grave tinha conseguido a tomada de dinheiro público para receber o precatório. O STJ mudou a decisão: isso só cabe nos casos escritos na Constituição, como quebra da ordem da fila ou falta de verba no orçamento.",
+   "trecho": "ainda que se trate de pagamento de crédito a portador de moléstia grave"
+  },
+  "TJSC-321733274289971682986986275487": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O prazo para pagar a RPV é de dois meses, contados em dias corridos. O tribunal aceitou o recurso do credor e reconheceu a correção do valor entre a data da conta e a expedição da RPV.",
+   "trecho": "o prazo para o pagamento do requisitório é de dois meses (art. 49), que deve ser contado em dias corridos (art. 80)"
+  },
+  "TJSC-321756716601992396255309080737": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Segurado do INSS cobrou o saldo do auxílio-acidente. Como o que falta é menor que 60 salários mínimos, o tribunal permitiu a RPV, mesmo com o primeiro pagamento feito por precatório.",
+   "trecho": "Existindo saldo remanescente em valor inferior a 60 salários-mínimos a ser percebido pelo credor, é possível a expedição de RPV"
+  },
+  "TJSC-321762967274081766330525571017": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Servidor estadual pode receber por RPV o saldo que surgiu da atualização da conta, mesmo que o principal tenha sido pago por precatório.",
+   "trecho": "não configura fracionamento indevido da execução, admitindo-se a expedição de RPV para quitação de saldo residual"
+  },
+  "TJSC-321693328728989789419980476551": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O tribunal refez a conta para que os juros só contem depois do prazo que a Constituição dá para pagar o precatório. Também disse que os índices podem mudar até o fim da execução.",
+   "trecho": "JUROS DE MORA QUE DEVEM INCIDIR SOMENTE APÓS O CHAMADO \"PERÍODO DE GRAÇA\""
+  },
+  "TJSC-321734483990791005933834702297": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O governo contou o prazo da RPV em dias úteis e pagou atrasado. O prazo é de dois meses corridos, então o tribunal mandou pagar honorários. A regra é a das cobranças anteriores ao Tema 1190 do STJ.",
+   "trecho": "Requisitório pago extemporaneamente, em razão do cômputo do prazo em dias úteis. Honorários advocatícios devidos"
+  },
+  "TJSC-321762967274081766330525693593": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Mais um caso de servidor estadual: a RPV para o saldo foi aceita, porque o valor que falta, sozinho, cabe no limite e veio só da atualização da conta.",
+   "trecho": "não configura fracionamento indevido da execução, admitindo-se a expedição de RPV para quitação de saldo residual"
+  },
+  "TJSC-321797447126178388630048155969": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Honorários cobrados da companhia estadual de água por RPV. O tribunal mandou refazer a conta, porque o contrato mandava usar a Selic. Não discutiu o direito à RPV.",
+   "trecho": "não implica a extensão automática dos critérios de atualização próprios das condenações impostas à Fazenda Pública"
+  },
+  "TJSC-321797368139105893807391185875": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Estado não queria pagar o saldo por RPV. O tribunal manteve a RPV: a Constituição proíbe dividir a dívida de propósito, e não pagar o que faltou depois de corrigida a conta, se couber no limite.",
+   "trecho": "A vedação constitucional alcança o fracionamento artificial do crédito para manipulação do regime de pagamento"
+  },
+  "TJSC-321797386202811641256109041621": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Precatórios foram cancelados e as novas RPVs ficaram só com o saldo. O tribunal mandou apurar o que foi mesmo pago, porque precatório cancelado sem pagamento não apaga a dívida.",
+   "trecho": "O cancelamento de precatório, sem o correspondente pagamento, não extingue o crédito nele inscrito"
+  },
+  "TJSC-321794500442909031397062622519": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Terra tomada para rodovia. Pela Emenda 136/2025, depois de expedido o precatório vale só o IPCA dentro do prazo de pagamento. Se atrasar, somam-se juros simples de 2% ao ano, com o limite da Selic.",
+   "trecho": "Durante o período de graça constitucional, incide somente a atualização monetária pelo IPCA"
+  },
+  "TJSC-321789573419769981790412971169": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O INSS queria pagar por precatório. O tribunal manteve a RPV: vale a lei da data em que a decisão ficou definitiva e o salário mínimo da data da expedição. O valor ficou abaixo do limite.",
+   "trecho": "o valor a ser considerado é o do salário mínimo vigente na data da expedição da requisição"
+  },
+  "TJSC-321782480681389858366651776714": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A RPV tinha sido pedida com conta antiga. O Estado mostrou que, com juros e correção até a expedição, a dívida passa do limite. O tribunal mandou pagar por precatório.",
+   "trecho": "O limite da requisição de pequeno valor deve ser aferido com base no valor atualizado do crédito na data da expedição da requisição"
+  },
+  "TJSC-321775841446088613220525337662": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A dívida atualizada passava de 60 salários mínimos na data da expedição. O tribunal mandou pagar por precatório, salvo se o credor abrir mão do que passa do limite.",
+   "trecho": "o pagamento deve ocorrer por precatório, ressalvada a renúncia do excedente pelo credor"
+  },
+  "TJSC-321764161191163345545724952190": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O credor queria receber por RPV o saldo que surgiu da troca do índice. A Terceira Câmara negou: o principal foi por precatório, e o saldo tem de seguir o mesmo caminho, porque vale o total da dívida.",
+   "trecho": "É vedado o pagamento do saldo complementar por meio de RPV quando o valor principal da execução foi inscrito em precatório"
+  },
+  "TJSC-321772634333597159754187594931": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "Uma parte já tinha sido paga por RPV. Somada ao saldo, a dívida passa de 10 salários mínimos, então o que falta vai por precatório. O Estado queria a devolução da parte já paga, e o tribunal negou.",
+   "trecho": "Não cabe determinar a devolução do valor recebido por RPV"
+  },
+  "TJSC-321782252431794653682716120474": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O INSS conseguiu trocar a RPV por precatório: atualizada até a data certa, a dívida passava de 60 salários mínimos. A conta usada antes parava em 2015.",
+   "trecho": "o teto deve observar o salário mínimo vigente na data da expedição da requisição"
+  },
+  "TJSC-321756647729471881078050094228": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Benefício por acidente. O tribunal manteve a RPV para o valor da segurada e outra para os honorários do advogado, porque cada um, sozinho, não passa de 60 salários mínimos.",
+   "trecho": "individualmente não ultrapassa 60 salários mínimos"
+  },
+  "STJ-1495540": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A pessoa abriu mão do que passava do limite já no pedido, para receber por RPV. Como a cobrança começou antes de 1º/7/2024, o STJ manteve os honorários, mesmo sem contestação do governo.",
+   "trecho": "seria cabível a fixação de honorários advocatícios nos cumprimentos de sentença contra o Estado, ainda que não impugnados"
+  },
+  "STJ-1485160": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O STJ negou juros no prazo que a Constituição dá para pagar o precatório, mesmo que a sentença falasse em juros até o efetivo pagamento.",
+   "trecho": "não afasta a aplicação da Súmula Vinculante 17"
+  },
+  "STJ-949677": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O STJ mudou decisão anterior e tirou os juros do prazo que a Constituição dá para pagar. Se o governo atrasar, os juros começam depois desse prazo.",
+   "trecho": "a fluência dos juros inicia-se após o 'período de graça'"
+  },
+  "STJ-1460793": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Precatório parcelado e não pago. O STJ manteve a tomada de dinheiro público para pagar, porque o STF a aceita nesse regime de parcelamento, previsto no art. 78 das regras transitórias da Constituição.",
+   "trecho": "firmou a tese da constitucionalidade do sequestro de verbas públicas nas hipóteses do § 4º do art. 78 do ADCT"
+  },
+  "STJ-335825460": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O governo pagou precatórios mais novos antes de outros mais antigos. O STJ manteve a tomada de dinheiro público para pagar quem foi passado para trás na fila.",
+   "trecho": "permite o sequestro em casos como o dos autos"
+  },
+  "STJ-000920293": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discutia a tomada de dinheiro público para pagar precatório depois da Emenda 62/2009. O STJ manteve sua decisão, que já aplicava a emenda. Não tratou de RPV.",
+   "trecho": "mantendo a compreensão de aplicação ao caso dos autos da EC n. 62/2009"
+  },
+  "STJ-954680": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O pedido de nova RPV, com base na Lei 13.463/2017, tem prazo de cinco anos, contado do aviso ao credor. É a regra do Tema 1141.",
+   "trecho": "tem, como termo inicial, a notificação do credor"
+  },
+  "STJ-370901331": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Discutia honorários na cobrança paga por RPV. O STJ manteve a decisão de origem, que seguia o Tema 1190: sem contestação do governo, não há honorários nas cobranças iniciadas depois de 1/7/2024.",
+   "trecho": "a tese repetitiva deve ser aplicada apenas nos cumprimentos de sentença iniciados após a publicação deste acórdão"
+  },
+  "STJ-238995795": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O tribunal de origem permitiu pagar os honorários por RPV, separados do precatório do cliente. O STJ manteve, porque o recurso não atacou todos os fundamentos, e não examinou o tema a fundo.",
+   "trecho": "independentemenet do precatório relativo ao pagamento da parte exequente"
+  },
+  "STJ-217786458": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A cobrança foi feita só em nome da cliente. Como os advogados não entraram como credores, o STJ não deixou separar os honorários da condenação para pagar por RPV.",
+   "trecho": "sem que os advogados credores também constassem do polo ativo"
+  },
+  "STJ-000814679": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O STJ não deixou pagar os honorários por RPV, separados do precatório, porque a execução foi aberta só em nome da credora principal, sem o advogado.",
+   "trecho": "porquanto a execução apenas foi ajuizada em nome da credora principal"
+  },
+  "STJ-347329909": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O cliente abriu mão do que passava do limite para receber por RPV. O STJ decidiu que isso não reduz os honorários do advogado, que só ele pode dispensar.",
+   "trecho": "somente atinge a verba honorária se o causídico anuir com tal deliberação"
+  },
+  "STJ-1456299": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Imposto pago a mais, reconhecido em mandado de segurança. O contribuinte pode compensar ou receber por precatório ou RPV, neste caso só o que é posterior ao pedido. Devolução em dinheiro direto pelo governo não pode.",
+   "trecho": "a restituição pela via do precatório ou requisição de pequeno valor, neste caso limitados os valores ao período posterior à data da impetração"
+  },
+  "TJSC-321761067523895887511446326472": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Cobrança individual de sentença coletiva, paga por RPV e sem contestação. O tribunal mandou o Estado pagar honorários de 10%, porque o Tema 1190 do STJ não vale para esse tipo de cobrança.",
+   "trecho": "A tese firmada no Tema 1.190/STJ não se aplica aos cumprimentos individuais de sentença coletiva"
+  }
+ },
+ "resumo": {
+  "frase": "Sim, se a dívida atualizada couber no limite da RPV (requisição de pequeno valor), que cada governo fixa em lei. Nos casos lidos, eram 60 salários mínimos para o INSS e 10 para o Estado de Santa Catarina. Acima disso, vai para a fila do precatório, salvo se a pessoa abrir mão do que passa.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Como se mede o limite",
+    "texto": "Vale a lei da data em que a decisão ficou definitiva e o salário mínimo do dia em que a RPV é expedida [TJSC-321789573419769981790412971169]. A dívida entra na conta com juros e correção até esse dia [TJSC-321782480681389858366651776714]. Se passar, a pessoa pode abrir mão do excesso para ficar na RPV [TJSC-321775841446088613220525337662]. Para o INSS, o TJSC aplicou 60 salários mínimos [TJSC-321782252431794653682716120474]; para o Estado, 10 [TJSC-321772634333597159754187594931]. O limite de 10 vale para decisões que ficaram definitivas depois da Lei estadual 15.945/2013 [TJSC-321756689006023508122236552395]."
+   },
+   {
+    "titulo": "Vários credores no mesmo processo",
+    "texto": "Quando cada autor tem o seu próprio crédito, o limite é visto por pessoa, e cada um pode ter sua RPV [TJSC-321685387228902948565709121780]. Isso não valeu para os donos em comum de um imóvel tomado pelo poder público: contou o valor total, e o pagamento foi por precatório [TJSC-321756716601992396255471758017]."
+   },
+   {
+    "titulo": "Saldo que aparece depois",
+    "texto": "Às vezes a conta é corrigida e falta uma parte. No TJSC há decisões nos dois sentidos. A Segunda Câmara de Direito Público aceitou RPV para o saldo que cabe no limite, em dezembro de 2026 [TJSC-321797368139105893807391185875]; a Primeira também [TJSC-321769627601532622348908847384]. A Terceira negou, porque o principal foi por precatório [TJSC-321764161191163345545724952190], e mandou somar a parte já paga ao saldo para ver o limite [TJSC-321772634333597159754187594931]."
+   },
+   {
+    "titulo": "Honorários do advogado",
+    "texto": "Os honorários da condenação podem ser pagos em RPV própria, separados do valor do cliente [TJSC-321756647729471881078050094228]. Mas o STJ exige que o advogado também apareça como credor na cobrança [STJ-000814679]. Já os honorários combinados em contrato não têm RPV própria [STJ-000845249]: o advogado junta o contrato antes da expedição para reservar sua parte [STJ-000860799]. Se o cliente abre mão de valores, isso não atinge o advogado [STJ-347329909]. Se a cobrança começou depois de 1/7/2024 e o governo não contesta, não há novos honorários [STJ-370901331]."
+   },
+   {
+    "titulo": "Prazo, juros e atraso",
+    "texto": "A RPV deve ser paga em dois meses corridos [TJSC-321734483990791005933834702297]. No precatório, não há juros durante o prazo que a Constituição dá para pagar, mesmo que a sentença diga o contrário [STJ-949677]. Para estados e municípios, depois da Emenda 136/2025, esse prazo tem só correção pelo IPCA; no atraso, somam-se juros de 2% ao ano, com o limite da Selic [TJSC-321794500442909031397062622519]."
+   },
+   {
+    "titulo": "Preferência na fila e tomada de dinheiro",
+    "texto": "Idosos e pessoas com doença grave podem receber uma parte antes dos outros [STJ-000830264] [STJ-188334002]. Se a lei aumenta esse limite, dá para pedir o complemento [STJ-000830264]. Para pagar precatório, tomar dinheiro da conta pública (sequestro) só cabe nos casos escritos na Constituição, e a doença grave não basta [STJ-000887254]. O STJ aceitou quando o governo pagou precatórios mais novos antes dos mais antigos [STJ-335825460]."
+   }
+  ],
+  "favor": [
+   "TJSC-321797368139105893807391185875",
+   "TJSC-321789573419769981790412971169",
+   "TJSC-321685387228902948565709121780",
+   "TJSC-321756647729471881078050094228",
+   "STJ-347329909",
+   "STJ-335825460"
+  ],
+  "contra": [
+   "TJSC-321782480681389858366651776714",
+   "TJSC-321782252431794653682716120474",
+   "TJSC-321764161191163345545724952190",
+   "STJ-000814679",
+   "STJ-000845249",
+   "STJ-949677"
+  ],
+  "tribunais": {
+   "STJ": "Cuida mais dos honorários, dos juros e da fila. Não dá RPV própria aos honorários combinados em contrato [STJ-000845249] e exige que o advogado apareça como credor para separar os da condenação [STJ-217786458]. Nega juros no prazo que a Constituição dá para pagar [STJ-949677]. Ainda vai decidir se a RPV pode sair, com saque bloqueado, antes do fim da cobrança, no Tema 1444 [STJ-959870].",
+   "TJSC": "Mede o limite pela dívida atualizada até a expedição [TJSC-321782480681389858366651776714] e pela lei da data da decisão definitiva [TJSC-321789573419769981790412971169]. Aceita separar os honorários da condenação [TJSC-321756716601992396255471758017] e nega juros quando o precatório é pago no prazo [TJSC-321781290708246702541878507995]. Entre suas câmaras, há divergência sobre a RPV para o saldo: a Segunda aceita [TJSC-321797368139105893807391185875] e a Terceira nega [TJSC-321764161191163345545724952190].",
+   "relacao": "igual",
+   "comparacao": "Combinam no que ambos julgaram nos casos lidos: não há juros no prazo que a Constituição dá para pagar, e os honorários da condenação podem ser separados do valor do cliente. A divergência sobre o saldo é entre câmaras do TJSC; não lemos decisão do STJ sobre esse ponto."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-16",
+  "tribunais": {
+   "STJ": {
+    "total": 39,
+    "placar": {
+     "aceitou": 16,
+     "outro": 13,
+     "em_parte": 5,
+     "negou": 5
+    }
+   },
+   "TJSC": {
+    "total": 169,
+    "placar": {
+     "negou": 46,
+     "aceitou": 96,
+     "nao_conheceu": 1,
+     "em_parte": 22,
+     "outro": 2,
+     "nao_identificado": 2
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 108,
+    "placar": {
+     "negou": 92,
+     "aceitou": 11,
+     "em_parte": 2,
+     "outro": 1,
+     "nao_conheceu": 2
+    }
+   },
+   "TJSC": {
+    "total": 116,
+    "placar": {
+     "outro": 1,
+     "negou": 111,
+     "aceitou": 3,
+     "em_parte": 1
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 18 do STF (repercussão geral)": "com tese",
+   "Tema 28 do STF (repercussão geral)": "com tese",
+   "Tema 96 do STF (repercussão geral)": "com tese",
+   "Tema 253 do STF (repercussão geral)": "com tese",
+   "Tema 361 do STF (repercussão geral)": "com tese",
+   "Tema 450 do STF (repercussão geral)": "com tese",
+   "Tema 598 do STF (repercussão geral)": "com tese",
+   "Tema 755 do STF (repercussão geral)": "com tese",
+   "Tema 792 do STF (repercussão geral)": "com tese",
+   "Tema 831 do STF (repercussão geral)": "com tese",
+   "Tema 1037 do STF (repercussão geral)": "com tese",
+   "Tema 1156 do STF (repercussão geral)": "com tese",
+   "Tema 1231 do STF (repercussão geral)": "com tese",
+   "Tema 1326 do STF (repercussão geral)": "com tese",
+   "Tema 1335 do STF (repercussão geral)": "com tese",
+   "Tema 1360 do STF (repercussão geral)": "com tese",
+   "Súmula Vinculante 17 do STF": "com tese",
+   "Súmula Vinculante 47 do STF": "com tese",
+   "Súmula 144": "vigente",
+   "Súmula 311": "vigente",
+   "Súmula 406": "vigente",
+   "Súmula 461": "vigente",
+   "Tema 2": "com tese (2012-05-16)",
+   "Tema 19": "com tese (2009-04-22)",
+   "Tema 120": "com tese (2009-08-12)",
+   "Tema 211": "com tese (2010-02-24)",
+   "Tema 228": "com tese (2010-02-10)",
+   "Tema 291": "com tese (2009-12-02)",
+   "Tema 292": "com tese (2009-12-02)",
+   "Tema 608": "com tese (2013-10-09)",
+   "Tema 721": "com tese (2014-02-26)",
+   "Tema 905": "com tese (2018-02-22)",
+   "Tema 1141": "com tese (2023-10-25)",
+   "Tema 1190": "com tese (2024-06-20)",
+   "Tema 1217": "com tese (2024-05-22)",
+   "Tema 1418": "sem tese",
+   "Tema 1444": "sem tese",
+   "Tema 1446": "sem tese",
+   "Tema 1458": "sem tese"
+  }
+ }
+}

@@ -1,0 +1,454 @@
+{
+ "feito": "2026-12-31",
+ "notas": {
+  "STJ-1513830": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contrato que escolheu a Justiça de outro país. Como o réu alegou isso na defesa e o caso podia ser julgado aqui ou fora, o STJ manteve a escolha, e a Justiça brasileira não julga.",
+   "trecho": "quando houver cláusula de eleição de foro exclusivo estrangeiro, arguida pelo réu na contestação"
+  },
+  "TJSC-321756763418023965190110018201": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Consumidor abriu o processo onde mora. O tribunal afastou a cidade do contrato, porque ele tinha menos conhecimento técnico e menos dinheiro que a empresa. A decisão é de 2022.",
+   "trecho": "CIRCUNSTÂNCIA ESTA APTA A ASSEGURAR AO HIPOSSUFICIENTE O PROCESSAMENTO DA LIDE NA COMARCA DA SUA RESIDÊNCIA"
+  },
+  "STJ-330768850": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Duas empresas escolheram Brasília no contrato. A ação é anterior à Lei 14.879/2024, então o juiz não podia recusar o caso por conta própria. O processo ficou na cidade escolhida.",
+   "trecho": "prorrogando-se a competência relativa - pelo foro de eleição - em razão da inércia da contraparte"
+  },
+  "TJSC-321765492304467217685327067030": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Contrato de franquia que escolheu uma cidade sem ligação com as partes nem com o negócio. O tribunal manteve a cobrança no lugar onde as franquias funcionavam, com base na Lei 14.879/2024.",
+   "trecho": "ELEGERAM FORO SEM QUALQUER VÍNCULO COM O NEGÓCIO JURÍDICO, TAMPOUCO COM O DOMICÍLIO DOS CONTRATANTES"
+  },
+  "STJ-939013": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contrato entre empresas. Para derrubar a cláusula, o STJ exige três coisas juntas: contrato de adesão (pronto, sem negociação), parte mais frágil e dificuldade de acesso à Justiça. Aqui faltaram, e a cláusula valeu.",
+   "trecho": "depende do preenchimento de três requisitos concomitantes"
+  },
+  "TJSC-321785512320837481234549883138": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Compra de veículo. O tribunal disse que ser consumidor não basta para derrubar a cláusula. Sem prova de fragilidade ou de dificuldade de acesso à Justiça, valeu a cidade do contrato.",
+   "trecho": "A existência de relação de consumo não implica, por si só, a nulidade da cláusula de eleição de foro"
+  },
+  "STJ-939851": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contrato entre escritório de advocacia e banco. O STJ fez valer a cláusula: a diferença de tamanho entre as partes, sozinha, não mostra fragilidade, e esse contrato não é de consumo.",
+   "trecho": "A mera desigualdade de porte econômico entre as partes não caracteriza, por si só, hipossuficiência econômica"
+  },
+  "TJSC-321689197301706765955397969490": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contrato de adesão. Quem recorreu não mostrou fragilidade nem como o processo na cidade escolhida atrapalharia. A cláusula foi mantida.",
+   "trecho": "Não demonstrada a hipossuficiência da parte recorrente"
+  },
+  "STJ-940200": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Cobrança aberta na cidade do devedor. O juiz mandou o caso para a cidade escolhida na regra do condomínio sem ninguém pedir. O STJ não aceitou: a outra parte é que precisa alegar.",
+   "trecho": "não autoriza o declínio de competência de ofício, sendo necessária a arguição pela parte contrária"
+  },
+  "TJSC-321779393823644471753007718057": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Transporte marítimo. A cláusula que escolhia Londres e a que escolhia Santos não valeram, porque os documentos não tinham assinatura da empresa interessada. A escolha precisa ser expressa e por escrito.",
+   "trecho": "VALIDADE DA CLÁUSULA DE ELEIÇÃO DE FORO QUE PRESSUPÕE PACTUAÇÃO EXPRESSA E POR ESCRITO"
+  },
+  "STJ-953043": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contrato entre empresas. Sem prova de abuso ou de dificuldade, a cláusula valeu. O STJ disse ainda que, em caso de consumo, só o consumidor pode pedir para afastar a cidade do contrato, e não a empresa.",
+   "trecho": "a prerrogativa de afastar o foro de eleição é exclusiva do consumidor, não podendo ser invocada pelo fornecedor"
+  },
+  "TJSC-321784072024958344153518241312": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Candidato eliminado de seleção pública abriu a ação onde mora. A regra do edital que mandava processar na capital não valeu, porque a lei deixa processar o Estado na cidade do autor.",
+   "trecho": "A cláusula editalícia de eleição de foro não restringe prerrogativa processual legalmente assegurada ao jurisdicionado"
+  },
+  "STJ-1488506": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Empresas de tamanhos diferentes, uma delas em recuperação judicial (plano para evitar a falência). O STJ manteve a cláusula: nenhum desses pontos, sozinho, prova dificuldade de acesso à Justiça.",
+   "trecho": "O estado de recuperação judicial não gera presunção de hipossuficiência financeira"
+  },
+  "TJSC-321785512320837481234545092830": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Associado de proteção veicular. O tribunal viu relação de consumo e afastou a cláusula, que só aparecia no estatuto, sem destaque no contrato. O processo ficou onde o consumidor mora.",
+   "trecho": "É abusiva a cláusula de eleição de foro inserida em contrato de adesão, por remissão genérica a estatuto social"
+  },
+  "STJ-294857106": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O STJ explicou a Lei 14.879/2024: a cidade escolhida precisa ter ligação com a casa ou sede de uma das partes ou com o local da obrigação. Sem isso, o juiz pode recusar por conta própria, nas ações abertas depois de 4/6/2024.",
+   "trecho": "tem-se a superação parcial da Súmula 33/STJ"
+  },
+  "TJSC-321756745823684711188329821393": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Despejo de imóvel residencial. A cidade do contrato fica a cerca de 12 km da cidade do imóvel. O tribunal manteve a escolha, porque o juiz não podia recusar o caso sem pedido. A decisão é de 2022.",
+   "trecho": "COMARCAS CONTÍGUAS CUJAS SEDES DISTAM CERCA DE 12 KM"
+  },
+  "STJ-922199": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Cliente abriu ação contra banco onde mora, e o juiz mandou o caso para a cidade do contrato. Como o cliente não recorreu na hora, perdeu a chance de discutir, e valeu a cidade escolhida.",
+   "trecho": "sem interposição de recurso, implica a preclusão da discussão sobre a competência territorial"
+  },
+  "TJSC-321782318780186454099674868313": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Obra contratada entre empresas. O tribunal fez valer a cidade do contrato, porque não houve prova de abuso. A perícia no local da obra não foi motivo para afastar a cláusula.",
+   "trecho": "A conveniência instrutória decorrente da eventual realização de prova pericial no local da obra não afasta a cláusula"
+  },
+  "STJ-956897": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contrato de transporte e entrega entre empresas. A cláusula escolhia a cidade da unidade que fazia o serviço, e o STJ a manteve, porque não houve prova de abuso nem de dificuldade.",
+   "trecho": "a cláusula de eleição de foro em contratos empresariais goza de presunção de validade e eficácia"
+  },
+  "TJSC-321783705643013918925105126305": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Não havia discussão sobre cláusula. O consumidor preferiu abrir a ação na cidade da empresa, e não na sua. O tribunal respeitou: abrir em casa é um direito, não uma obrigação.",
+   "trecho": "A opção do consumidor pelo foro do domicílio do réu impede o declínio de ofício da competência"
+  },
+  "STJ-958095": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contrato de telefonia entre empresas. O STJ fez valer a cidade do contrato: ser de adesão ou haver diferença de tamanho não basta. Pesaram o alto valor do negócio e a especialização das empresas.",
+   "trecho": "somente poderá ser afastada se demonstrada a hipossuficiência ou a concreta dificuldade de acesso ao Poder Judiciário"
+  },
+  "TJSC-321698675881359794582129969685": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contrato para construir poço. O tribunal disse que ser relação de consumo não basta. Sem prova de prejuízo para a defesa do consumidor, a cláusula valeu.",
+   "trecho": "PREJUÍZO À DEFESA DOS INTERESSES DO CONSUMIDOR EM JUÍZO NÃO DEMONSTRADO"
+  },
+  "STJ-1460681": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contrato de crédito bancário. O tribunal de origem tinha derrubado a cláusula sem examinar o caso de perto. O STJ aceitou o recurso contra isso: é preciso mostrar abuso ou dificuldade especial.",
+   "trecho": "afastou a cláusula de eleição de foro sem analisar, concretamente, a sua validade"
+  },
+  "STJ-928665": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Contrato marítimo entre empresa brasileira e companhia estrangeira, com escolha de Londres. O STJ reformou a decisão do TJSC e encerrou o processo no Brasil: ser menor não prova que a empresa não consegue litigar lá. Houve voto contrário.",
+   "trecho": "Sendo válida a cláusula de eleição de foro para Londres, impõe-se reconhecer a incompetência da justiça brasileira"
+  },
+  "STJ-1528045": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Transporte marítimo internacional entre empresas. O STJ manteve a Justiça estrangeira escolhida no contrato. A diferença de tamanho não prova fragilidade.",
+   "trecho": "A diferença de porte econômico entre sociedades empresárias não caracteriza hipossuficiência apta a repelir o foro eleito"
+  },
+  "TJSC-321756676577860071300960581203": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contrato com escola. A cidade escolhida era a do próprio consumidor na época, que depois se mudou. O tribunal manteve a cláusula, porque o processo é eletrônico e a prova é de documentos.",
+   "trecho": "MUDANÇA DE DOMICÍLIO POSTERIORMENTE PARA A COMARCA DO JUÍZO SUSCITANTE. IRRELEVÂNCIA"
+  },
+  "TJSC-321756709401972123254680981650": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O juiz mandou o processo para a cidade do contrato sem que ninguém pedisse. O tribunal não aceitou, e o caso ficou onde foi aberto. A decisão é de 2022 e não examinou se a cláusula era boa.",
+   "trecho": "não pode o magistrado julgar-se incompetente de ofício, à luz da Súmula 33 do STJ"
+  },
+  "TJSC-321788540532113303382147679993": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Consumidor idoso e aposentado, com contrato de adesão que escolhia cidade de outro estado. O tribunal afastou a cláusula: idade, pouca renda e distância mostraram dificuldade real, mesmo com processo eletrônico.",
+   "trecho": "A tramitação eletrônica não elimina integralmente os ônus decorrentes do processamento da demanda em outro Estado"
+  },
+  "STJ-000838945": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Consumidores que moram no Brasil contrataram clube de hospedagem no México. O STJ permitiu o processo aqui e afastou a cidade do contrato, pela dificuldade de reclamar na Justiça de outro país.",
+   "trecho": "a justiça brasileira pode declarar nulo o foro de eleição diante do prejuízo e da dificuldade de o consumidor acionar a autoridade judiciária estrangeira"
+  },
+  "TJSC-321775669609489262602475894612": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Pequenos produtores rurais, em economia familiar, cobrados por cooperativa de grande porte. O tribunal viu fragilidade, aplicou as regras do consumidor e mandou o caso para a cidade deles.",
+   "trecho": "IMPOSIÇÃO DE LITÍGIO EM COMARCA DISTANTE QUE DIFICULTA O EXERCÍCIO DO DIREITO DE DEFESA"
+  },
+  "TJSC-321797457141956629220490873850": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Cobrança entre empresas. A cidade escolhida tinha ligação com uma das partes, e os devedores não mostraram dificuldade de se defender. A cláusula valeu.",
+   "trecho": "o foro eleito possui vínculo com uma das partes contratantes"
+  },
+  "TJSC-321797361977931065662545354566": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contrato entre empresas de mais de R$ 9 milhões. A cidade escolhida era a da empresa contratada, como pede a Lei 14.879/2024. Dizer que o contrato era de adesão não bastou.",
+   "trecho": "O foro eleito guarda pertinência com o domicílio da contratada e atende ao art. 63, § 1º, do Código de Processo Civil"
+  },
+  "TJSC-321796917240082452943327087114": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Os devedores queriam levar o caso para a cidade do contrato. O tribunal manteve o processo na cidade da empresa cobrada, porque isso não atrapalhou a defesa dela.",
+   "trecho": "A eleição contratual de foro não impede o ajuizamento da demanda no domicílio da pessoa jurídica ré"
+  },
+  "STJ-417230666": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Contrato de crédito para estudo que escolheu cidade sem ligação com as partes nem com o local da obrigação. O STJ manteve a recusa do juiz, feita sem pedido, com base na Lei 14.879/2024.",
+   "trecho": "o ajuizamento em juízo aleatório configura prática abusiva que autoriza a declinação de competência de ofício"
+  },
+  "STJ-952070": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "A ação é anterior à Lei 14.879/2024. O STJ disse que a regra nova não volta no tempo e manteve o processo onde foi aberto. A ementa não examina a cláusula em si.",
+   "trecho": "não se aplica às demandas ajuizadas antes de sua vigência"
+  },
+  "STJ-952060": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O contrato escolheu a cidade da sede de quem cobra. O STJ manteve a escolha: há ligação com uma das partes, e o juiz não podia mandar o caso para a cidade do devedor sem pedido.",
+   "trecho": "afasta a aleatoriedade ou abusividade na escolha do foro"
+  },
+  "STJ-1470583": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A Lei 14.879/2024 vale para as ações abertas depois de 4/6/2024, mesmo que o contrato seja mais antigo. O STJ manteve o afastamento de cidade escolhida sem ligação com o caso.",
+   "trecho": "independentemente da data da celebração da convenção processual"
+  },
+  "STJ-956387": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "O contrato com o banco escolheu Brasília, onde fica o banco. O STJ manteve: há ligação com uma das partes e não havia sinal de dificuldade de acesso à Justiça.",
+   "trecho": "Não há abusividade em cláusula de eleição de foro vinculada ao domicílio de uma das partes"
+  },
+  "STJ-943023": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contrato bancário de adesão. O STJ manteve a cidade do contrato, porque o tribunal de origem não viu fragilidade nem prejuízo. O STJ não reexaminou as provas.",
+   "trecho": "a cláusula de eleição de foro em contrato de adesão é válida quando não obsta o acesso à justiça"
+  },
+  "STJ-954565": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Empréstimo de empresa para tocar o negócio. As regras do consumidor não valeram, e ficou mantido o envio do caso para a cidade do contrato.",
+   "trecho": "é afastada em contratos de mútuo bancário destinados ao fomento da atividade empresarial"
+  },
+  "STJ-958137": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Pessoa que investia por corretora. O valor alto das operações não tirou a proteção de consumidor. A cidade escolhida ficava a mais de 430 quilômetros, e a cláusula foi afastada. O STJ não reexaminou as provas.",
+   "trecho": "da distância superior a quatrocentos e trinta quilômetros entre seu domicílio e o foro eleito"
+  },
+  "STJ-956406": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Proteção veicular feita por associação. Para a Quarta Turma do STJ, isso não é seguro nem relação de consumo. Por isso valeu a cidade escolhida.",
+   "trecho": "Afastado o Código de Defesa do Consumidor, prevalece o pacto de eleição de foro firmado entre particulares"
+  },
+  "STJ-939488": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Não havia cláusula em discussão. Consumidora que mora em São Paulo abriu a ação em Brasília, sem ligação com o caso. O STJ manteve o envio para a cidade dela: o consumidor também não pode escolher qualquer lugar.",
+   "trecho": "não legitima a escolha de foro completamente desprovido de conexão com a lide"
+  },
+  "STJ-1475523": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Empresa que revendia material didático foi tratada como consumidora, por ser mais frágil. A cláusula caiu, e o caso ficou na cidade dela. O STJ não reexaminou as provas.",
+   "trecho": "quanto à aplicação do CDC a pessoa jurídica vulnerável e ao afastamento de cláusula de eleição de foro em relações de consumo"
+  },
+  "STJ-1493204": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Contrato de 2007. O STJ usou as regras da época e manteve a cláusula, porque a ação foi proposta antes de 4/6/2024, segundo o texto da decisão. O título da ementa diz o contrário sobre essa data.",
+   "trecho": "aplica-se o regime do CPC/1973 (art. 111), reputando-se válida a cláusula nos parâmetros então vigentes"
+  },
+  "TJSC-321795455713131302837904593176": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Associados de proteção veicular cobraram o prejuízo na cidade onde moram. O tribunal viu relação de consumo e não aplicou a cidade do estatuto, mesmo com o processo eletrônico.",
+   "trecho": "A cláusula estatutária de eleição do foro da sede da associação não prevalece no caso concreto"
+  },
+  "TJSC-321787226214134695697318559961": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Contrato anterior à Lei 14.879/2024, com ação posterior: vale a lei nova. Laços da empresa com terceiros na cidade escolhida não bastaram, e o caso foi para a cidade de quem é cobrado.",
+   "trecho": "Vínculos indiretos decorrentes de estrutura empresarial, relação de franquia, serviços administrativos prestados por terceiros"
+  },
+  "TJSC-321787090128929122219988428570": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A cidade escolhida não era a de nenhuma das partes nem a do pagamento. Ter assinado o contrato ali não bastou. Mas o processo não acaba por isso: deve ser enviado ao juiz certo.",
+   "trecho": "impõe a remessa dos autos ao juízo competente, não autorizando a extinção do processo sem resolução do mérito"
+  },
+  "TJSC-321792511619853524409470845103": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Ação contra banco para rever contrato. A cidade escolhida é a do banco, então tem ligação com uma das partes. Sem prova de dificuldade, a cláusula valeu.",
+   "trecho": "A atuação nacional da instituição financeira e a predisposição da cláusula não bastam, por si sós, para invalidar a eleição de foro"
+  },
+  "TJSC-321791306331688655542525243701": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empresa que cobra tinha uma filial na cidade escolhida, mas a filial não participou do contrato. O tribunal não aceitou a cláusula e mandou o caso para a cidade dos devedores.",
+   "trecho": "A mera existência de filial da parte exequente na comarca eleita não valida, por si só, a cláusula de eleição de foro"
+  },
+  "TJSC-321793389347787687510515735569": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Transportadora contratou rastreamento da frota. A cidade do contrato era a da empresa contratada. A distância não bastou, e a transportadora não provou fragilidade.",
+   "trecho": "A mera distância geográfica do foro eleito ou a conveniência do ajuizamento em outro local não constituem fundamento suficiente"
+  },
+  "TJSC-321786108685073292067133312130": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Não havia cláusula em discussão. O consumidor abriu a ação na capital, sem ligação com o caso. O tribunal mandou para a cidade onde ele mora, com base na Lei 14.879/2024.",
+   "trecho": "encontra limite na existência de vínculo objetivo entre a demanda e a comarca eleita"
+  },
+  "TJSC-321776370709474726105987826594": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Cobrança em que a cidade do contrato não era a das partes nem a da obrigação. O tribunal afastou a cláusula e deixou o caso na cidade de quem é cobrado. As duas partes concordavam com isso.",
+   "trecho": "A CLÁUSULA DE ELEIÇÃO DE FORO QUE NÃO GUARDA PERTINÊNCIA COM O DOMICÍLIO DAS PARTES OU COM O LOCAL DA OBRIGAÇÃO É ABUSIVA E INEFICAZ"
+  },
+  "TJSC-321795712999519123669488037890": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A cidade escolhida era a da empresa ré. Quem processou pagou as custas e não provou dificuldade. Como o processo é eletrônico, o tribunal manteve a cláusula.",
+   "trecho": "A natureza adesiva do instrumento, por si só, não invalida a cláusula de eleição de foro"
+  },
+  "TJSC-321782825466402373903311228870": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Clientes de advogado, uma idosa e outra com sequelas de AVC. O tribunal afastou a cidade do contrato, em outro estado, porque a dificuldade delas ficou comprovada.",
+   "trecho": "CIRCUNSTÂNCIAS QUE EVIDENCIAM DIFICULDADE CONCRETA PARA O EXERCÍCIO DO DIREITO DE AÇÃO"
+  },
+  "STJ-367030435": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Proteção veicular. O STJ manteve a decisão de origem, que via relação de consumo, sem reexaminar as provas nem o contrato. A ementa não explica o que ficou decidido sobre a cláusula.",
+   "trecho": "Não cabe, em recurso especial, reexaminar matéria fático-probatória e a interpretação de cláusulas contratuais"
+  },
+  "TJSC-321794590074108970968531039443": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "Caso que o STJ mandou julgar de novo. O tribunal viu relação de consumo na proteção veicular, mesmo sem fim de lucro, e afastou a cidade do contrato, que ficava em outro estado.",
+   "trecho": "NATUREZA COOPERATIVA E AUSÊNCIA DE FINALIDADE LUCRATIVA QUE NÃO AFASTAM A INCIDÊNCIA DOS ARTS. 2º E 3º DO CDC"
+  },
+  "TJSC-321790894723685754938958597317": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Associada de proteção veicular. O tribunal viu relação de consumo e não aceitou a cláusula que só estava no estatuto, sem prova de que ela a conhecia. O caso ficou na cidade dela.",
+   "trecho": "não se mostrando suficiente a mera remissão genérica ao estatuto social sem demonstração de ciência específica"
+  }
+ },
+ "resumo": {
+  "frase": "Dá, em dois casos principais: quando a cidade escolhida não tem ligação com as partes nem com o negócio, para ações abertas depois de 4/6/2024, ou quando a pessoa prova que é a parte mais frágil ou que terá dificuldade real de acesso à Justiça. Fora disso, a cláusula vale.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "A cidade precisa ter ligação com o caso",
+    "texto": "A Lei 14.879/2024 exige ligação com a casa ou sede de uma das partes ou com o local da obrigação. Sem isso, o juiz pode mandar o caso para outra cidade mesmo sem pedido [STJ-294857106]. Ter uma filial no lugar não bastou [TJSC-321791306331688655542525243701], nem ter assinado o contrato ali [TJSC-321787090128929122219988428570]. A cidade da sede do banco foi aceita [STJ-956387] [TJSC-321792511619853524409470845103]."
+   },
+   {
+    "titulo": "Desde quando vale a regra nova",
+    "texto": "Ela vale para ações abertas depois de 4/6/2024, mesmo que o contrato seja mais antigo [STJ-1470583] [TJSC-321787226214134695697318559961]. Nas ações anteriores, se a outra parte não reclamou, o processo fica onde está [STJ-330768850]. Nelas, segue a Súmula 33 do STJ: o juiz não recusa o caso por causa da cidade sem que alguém peça [STJ-952070]."
+   },
+   {
+    "titulo": "Consumidor",
+    "texto": "Ser consumidor, sozinho, não derruba a cláusula [TJSC-321785512320837481234549883138] [STJ-943023]. É preciso mostrar fragilidade ou dificuldade concreta. Contaram a favor: ser idoso e aposentado, com a cidade em outro estado [TJSC-321788540532113303382147679993]; ter sequelas de doença [TJSC-321782825466402373903311228870]; morar a mais de 430 quilômetros [STJ-958137]. O consumidor também não pode abrir a ação em lugar sem ligação com o caso [STJ-939488]."
+   },
+   {
+    "titulo": "Contrato entre empresas",
+    "texto": "Sem prova de abuso ou dificuldade, a cláusula vale. Ser contrato de adesão (pronto, sem negociação) ou uma empresa ser menor que a outra não basta [STJ-958095]. Uma decisão do STJ exige três coisas juntas: contrato de adesão, parte mais frágil e dificuldade de acesso à Justiça [STJ-939013]. Estar em recuperação judicial também não [STJ-1488506]. Há exceção quando a empresa ou o produtor prova que é mais frágil: caiu a cláusula contra pequenos produtores rurais [TJSC-321775669609489262602475894612] e contra uma empresa tratada como consumidora [STJ-1475523]."
+   },
+   {
+    "titulo": "Proteção veicular",
+    "texto": "Não há acordo. Em 22/4/2026, a Quarta Turma do STJ disse que a associação de proteção veicular não tem relação de consumo com o associado e manteve a cidade escolhida [STJ-956406]. Três semanas antes, a mesma turma tinha mantido uma decisão que via relação de consumo, sem reexaminar as provas [STJ-367030435]. O TJSC, em decisões até novembro de 2026, vê relação de consumo e deixa o processo onde o associado mora [TJSC-321795455713131302837904593176] [TJSC-321790894723685754938958597317]."
+   },
+   {
+    "titulo": "Justiça de outro país",
+    "texto": "Quando o caso pode ser julgado aqui ou fora e o réu alega a cláusula na defesa, o STJ mantém a Justiça estrangeira escolhida [STJ-1513830], também entre empresas de tamanhos diferentes [STJ-1528045]. Para consumidores que moram no Brasil, ele afastou a cláusula e deixou o processo correr aqui [STJ-000838945]. No TJSC, a escolha de Londres não valeu porque o documento não estava assinado [TJSC-321779393823644471753007718057]."
+   }
+  ],
+  "favor": [
+   "STJ-417230666",
+   "STJ-294857106",
+   "STJ-958137",
+   "TJSC-321788540532113303382147679993",
+   "TJSC-321787226214134695697318559961",
+   "TJSC-321795455713131302837904593176"
+  ],
+  "contra": [
+   "STJ-956387",
+   "STJ-1488506",
+   "STJ-956406",
+   "TJSC-321785512320837481234549883138",
+   "TJSC-321792511619853524409470845103",
+   "TJSC-321795712999519123669488037890"
+  ],
+  "tribunais": {
+   "STJ": "Trata a cláusula como válida e só a afasta com prova de abuso, fragilidade ou dificuldade especial de acesso à Justiça [STJ-1460681] [STJ-958095]. Com a Lei 14.879/2024, também não aceita cidade sem ligação com o caso [STJ-417230666]. Na proteção veicular por associação, a Quarta Turma, em 22/4/2026, não viu relação de consumo e manteve a cláusula [STJ-956406].",
+   "TJSC": "Segue a mesma regra: sem prova de dificuldade, a cláusula fica, mesmo em contrato de adesão [TJSC-321795712999519123669488037890]. Afasta a cidade sem ligação com as partes ou com a obrigação [TJSC-321787226214134695697318559961]. Na proteção veicular, vê relação de consumo e deixa o processo na cidade do associado [TJSC-321785512320837481234545092830] [TJSC-321794590074108970968531039443].",
+   "relacao": "parte",
+   "comparacao": "Combinam na regra geral e na aplicação da Lei 14.879/2024. Diferem na proteção veicular por associação: em 22/4/2026, a Quarta Turma do STJ não viu relação de consumo e manteve a cidade do contrato; as câmaras do TJSC lidas, mesmo depois disso, veem consumo e ficam com a cidade do associado."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-16",
+  "tribunais": {
+   "STJ": {
+    "total": 148,
+    "placar": {
+     "outro": 46,
+     "negou": 51,
+     "aceitou": 12,
+     "em_parte": 11,
+     "nao_conheceu": 27,
+     "nao_identificado": 1
+    }
+   },
+   "TJSC": {
+    "total": 506,
+    "placar": {
+     "aceitou": 168,
+     "negou": 225,
+     "nao_identificado": 15,
+     "outro": 60,
+     "em_parte": 36,
+     "nao_conheceu": 2
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 161,
+    "placar": {
+     "negou": 156,
+     "aceitou": 3,
+     "nao_conheceu": 1,
+     "outro": 1
+    }
+   },
+   "TJSC": {
+    "total": 67,
+    "placar": {
+     "negou": 53,
+     "outro": 5,
+     "aceitou": 9
+    }
+   }
+  },
+  "precedentes": {
+   "Súmula 33": "vigente"
+  }
+ }
+}

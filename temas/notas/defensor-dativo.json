@@ -1,0 +1,416 @@
+{
+ "feito": "2026-12-31",
+ "notas": {
+  "STJ-000809119": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O advogado nomeado pediu ao STJ honorários pelo recurso. O STJ negou o recurso e disse que quem paga é o Estado, por isso o pedido deve ser feito no tribunal de origem.",
+   "trecho": "O arbitramento de honorários ao defensor dativo é de responsabilidade do Estado"
+  },
+  "STJ-000836396": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O STJ separou o Tema 1181 para decidir se o Estado que não participou do processo fica preso ao valor que o juiz fixou para o dativo. Neste acórdão ainda não há resposta.",
+   "trecho": "definir se os efeitos da coisa julgada da sentença que fixa os honorários de defensor dativo se estendem ou não ao ente federativo"
+  },
+  "STJ-000893216": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O pagamento do dativo se parece com o honorário contratado e não se confunde com o que a parte vencida paga. Por isso o advogado pode receber os dois.",
+   "trecho": "É devido o direito à cumulação de verba honorária fixada pela atuação do causídico como defensor dativo"
+  },
+  "STJ-1496723": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O tribunal tinha reduzido o valor, por achá-lo alto para um habeas corpus e um júri em cerca de cinco meses. O STJ manteve: a tabela da OAB não obriga e ele não reexaminou as provas.",
+   "trecho": "HONORÁRIOS DE DEFENSOR DATIVO. TABELAS DA OAB NÃO VINCULATIVAS."
+  },
+  "STJ-000833353": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A tabela feita só pela OAB não obriga o juiz (Tema 984). O STJ não mudou o valor, porque ele não era irrisório nem exagerado e as provas não podiam ser reexaminadas.",
+   "trecho": "DEFENSOR DATIVO. VALORES PREVISTOS NA TABELA DA OAB. NÃO VINCULATIVOS."
+  },
+  "STJ-000898229": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O valor ficou abaixo do que a tabela da OAB prevê para a peça feita, sem levar a tabela em conta. Ela não obriga, mas serve de referência: o STJ mandou reavaliar os honorários com explicação.",
+   "trecho": "TABELA OAB. INEXISTÊNCIA DE VINCULAÇÃO."
+  },
+  "STJ-927333": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O dativo foi nomeado no primeiro grau e o próprio tribunal o intimou para apresentar o recurso. Como o trabalho foi feito, ele tem direito a receber também por essa fase.",
+   "trecho": "TRABALHO EFETIVAMENTE REALIZADO. DIREITO À REMUNERAÇÃO."
+  },
+  "STJ-000897656": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Caso do Paraná, onde havia uma resolução conjunta do Estado sobre o assunto. O STJ mandou usar os valores mínimos da tabela da OAB. É anterior à decisão da Corte Especial de 2/4/2025.",
+   "trecho": "os honorários devidos ao defensor dativo devem ser fixados de acordo com os valores mínimos estabelecidos na tabela da Ordem dos Advogados do Brasil"
+  },
+  "STJ-164724655": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O Estado tinha sido condenado a pagar o dativo, e a discussão era sobre uma apelação fora do prazo. O STJ não analisou a questão, porque ela não foi tratada no tribunal de origem.",
+   "trecho": "CONDENAÇÃO DO ESTADO AO PAGAMENTO DE HONORÁRIOS ADVOCATÍCIOS. DEFENSOR DATIVO."
+  },
+  "STJ-000871917": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O dativo que recorre só para aumentar os próprios honorários não precisa pagar o preparo, que é a taxa do recurso. A Corte Especial decidiu por votação dividida.",
+   "trecho": "RECURSO INTERPOSTO PELO ADVOGADO DATIVO EXCLUSIVAMENTE PARA MAJORAÇÃO DOS SEUS HONORÁRIOS. PREPARO. DESNECESSIDADE NA HIPÓTESE."
+  },
+  "STJ-000908527": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A Corte Especial derrubou decisão que havia elevado o valor para o da tabela da OAB. O Tema 984 é obrigatório: essa tabela só serve de referência, e o juiz pode fixar outro valor explicando o motivo.",
+   "trecho": "DEFENSOR DATIVO. TEMA REPETITIVO 984/STJ. EFEITO VINCULANTE. NECESSIDADE DE OBSERVÂNCIA."
+  },
+  "TJSC-321724361007820951093780343675": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O tribunal esqueceu de fixar os honorários do advogado nomeado que respondeu ao recurso. Corrigiu e fixou pela tabela do próprio TJSC, com pagamento pelo sistema de assistência gratuita.",
+   "trecho": "ACOLHIMENTO DOS ACLARATÓRIOS PARA FIXAR HONORÁRIOS ADVOCATÍCIOS"
+  },
+  "TJSC-321729786031834518442479994847": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O dativo tentou cobrar do cliente honorários combinados em contrato. Foi negado: a função é pública, o valor é fixado pelo juiz e quem paga é o Estado.",
+   "trecho": "É vedado ao advogado dativo cobrar honorários contratuais do cliente"
+  },
+  "TJSC-321783539198647324607688272075": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A curadora especial, nomeada para defender réus citados por edital, tinha ficado sem pagamento. O tribunal corrigiu e fixou a verba pela Resolução CM 5/2019 do TJSC.",
+   "trecho": "VERBA REMUNERATÓRIA PRÓPRIA E AUTÔNOMA"
+  },
+  "TJSC-321796401943089711154038888993": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O dativo respondeu ao recurso e o tribunal não tinha fixado o pagamento. Corrigiu: R$ 272,74 pela Resolução CM 5/2019, verba separada da que a parte vencida paga.",
+   "trecho": "A remuneração do defensor dativo pela atuação em segundo grau possui fundamento próprio e não se confunde com os honorários sucumbenciais"
+  },
+  "TJSC-321716408430778716938584024512": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Ação de remédio. O Estado e o Município conseguiram afastar o pagamento em dobro: o dativo não soma o honorário de quem ganha a causa com o pagamento pela nomeação.",
+   "trecho": "IMPOSSIBILIDADE DO PAGAMENTO DE HONORÁRIOS DE SUCUMBÊNCIA CUMULADOS COM HONORÁRIOS PARA O DEFENSOR DATIVO. ACOLHIMENTO."
+  },
+  "TJSC-321736447015883625169970054553": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A defensora nomeada respondeu ao recurso e tem de receber por isso. O tribunal corrigiu a falha e fixou o valor pela Resolução 5/2019 do TJSC.",
+   "trecho": "REMUNERAÇÃO DEVIDA EM RAZÃO DA APRESENTAÇÃO DE CONTRARRAZÕES RECURSAIS."
+  },
+  "TJSC-321741806702663964611780867442": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado nomeado respondeu ao recurso, e o tribunal não havia fixado o pagamento. Corrigiu e fixou pela tabela da Resolução CM 5/2019, a ser paga pelo sistema de assistência gratuita.",
+   "trecho": "ACOLHIMENTO DOS ACLARATÓRIOS PARA FIXAR HONORÁRIOS ADVOCATÍCIOS A SEREM PAGOS PELO SISTEMA AJG."
+  },
+  "TJSC-321759440765970921330750233250": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "As partes fizeram acordo e a defensora nomeada queria manter o honorário de quem ganha a causa. Perdeu nesse ponto, mas o tribunal fixou R$ 3.000,00 a cargo do Estado, olhando a tabela da OAB/SC.",
+   "trecho": "FIXAÇÃO DE HONORÁRIOS ASSISTENCIAIS."
+  },
+  "TJSC-321778707765141102581120727016": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O juiz tinha dado ao dativo só o honorário pago pela parte vencida. O tribunal mandou somar a verba paga pelo Estado, porque uma não substitui a outra.",
+   "trecho": "HONORÁRIOS ASSISTENCIAIS (DEVIDOS PELO ESTADO COMO REMUNERAÇÃO DO MÚNUS PÚBLICO)"
+  },
+  "TJSC-321781609763812076395625791739": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O tribunal tinha aumentado o honorário pago pelo vencido, mas esqueceu a verba própria da curadora especial pelo trabalho no recurso. Corrigiu e fixou o valor.",
+   "trecho": "considerada a atuação efetiva da curadora especial na fase recursal, impõe-se a fixação de honorários dativos"
+  },
+  "TJSC-321786131162098893329432155136": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada nomeada atuou também no recurso. O tribunal corrigiu a falha e completou o pagamento pela tabela da Resolução CM 9/2022.",
+   "trecho": "CABIMENTO DA COMPLEMENTAÇÃO DA VERBA"
+  },
+  "TJSC-321756741872166880927814690856": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O Estado se livrou de pagar honorários como parte vencida. Mesmo assim, o dativo recebe pela nomeação, seja qual for o resultado da causa.",
+   "trecho": "é imperativo o arbitramento de honorários assistenciais em seu favor, a despeito do resultado da demanda"
+  },
+  "TJSC-321788471764778138444860704702": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O dativo respondeu ao recurso e pediu pagamento por isso. O tribunal fixou a verba, separada do honorário que a parte vencida paga.",
+   "trecho": "Os honorários sucumbenciais recursais não se confundem com a remuneração devida ao defensor dativo"
+  },
+  "TJSC-321756758394928679959494792789": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O juiz não tinha fixado nada. O tribunal deu o mínimo da tabela do TJSC, porque a advogada só fez uma petição, e disse que a tabela da OAB não obriga.",
+   "trecho": "os parâmetros que prevalecem para a fixação da verba remuneratória ao advogado dativo são aqueles definidos pela Resolução n. 05/2019"
+  },
+  "TJSC-321789061843226632006735523282": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Faltou fixar o pagamento do defensor nomeado pelo recurso. O tribunal corrigiu e aplicou o valor da tabela da Resolução CM 5/2019 do TJSC.",
+   "trecho": "APLICAÇÃO DO VALOR DISPOSTO NO ANEXO ÚNICO DA RESOLUÇÃO CM-TJSC N. 5/2019"
+  },
+  "TJSC-321790179716900324793960216401": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Ação de remédio. O Estado conseguiu tirar a verba da nomeação: para a câmara, somar com o honorário da causa é pagar duas vezes. Ficou só este, em R$ 1.000,00.",
+   "trecho": "IMPOSSIBILIDADE DE CUMULAÇÃO COM HONORÁRIOS SUCUMBENCIAIS."
+  },
+  "TJSC-321779968231106696164638020504": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Faltou fixar o pagamento da defensora nomeada pelo recurso. O tribunal corrigiu e aplicou o valor da tabela da Resolução CM 5/2019 do TJSC.",
+   "trecho": "APLICAÇÃO DO VALOR DISPOSTO NO ANEXO ÚNICO DA RESOLUÇÃO CM-TJSC N. 5/2019"
+  },
+  "TJSC-321787848321303279199686766136": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A defensora tinha recebido o máximo da tabela do TJSC, R$ 490,93, pelo recurso. Como o trabalho foi além do comum, o tribunal aumentou o valor, por votação dividida.",
+   "trecho": "MAJORAÇÃO DA VERBA COM BASE NO ARTIGO 8º, § 4º, DA RESOLUÇÃO CM N. 5/2019. CABIMENTO."
+  },
+  "TJSC-321793388435551905781204896401": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Mesmo sem condenação da parte vencida, a dativa recebe pela nomeação. Pelo trabalho fora do comum, o tribunal usou a regra que permite até três vezes o máximo da tabela, em valor único, sem acréscimo separado pelo recurso.",
+   "trecho": "A REMUNERAÇÃO DATIVA DECORRE DA NOMEAÇÃO JUDICIAL PARA PRESTAR ASSISTÊNCIA JURÍDICA"
+  },
+  "TJSC-321797613039776868019981988915": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O defensor nomeado pediu pagamento pelo trabalho no tribunal e o pedido não foi respondido. O tribunal corrigiu e fixou o valor pela tabela da Resolução CM 5/2023.",
+   "trecho": "OMISSÃO NO QUE SE REFERE À FIXAÇÃO DE HONORÁRIOS ASSISTENCIAIS AO DEFENSOR DATIVO"
+  },
+  "TJSC-321797611979333978977859542611": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada nomeada já tinha honorários pagos por quem perdeu, mas não os da nomeação. O tribunal fixou também estes, porque são verbas diferentes.",
+   "trecho": "HONORÁRIOS DATIVOS NÃO ARBITRADOS. VERBA DISTINTA DOS HONORÁRIOS DE SUCUMBÊNCIA."
+  },
+  "TJSC-321797537593760772674856038306": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Processo do júri. O dativo respondeu ao recurso do Ministério Público e deve receber por essa etapa, ainda que o resultado tenha sido contrário ao cliente.",
+   "trecho": "constitui atividade processual autônoma e remunerável, independentemente do resultado do julgamento"
+  },
+  "TJSC-321797609337325004870031324004": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente perdeu a causa, mas a dativa recebe: R$ 1.072,03 pelo primeiro grau e R$ 490,93 pela apelação, conforme a tabela do TJSC.",
+   "trecho": "a verba decorre do desempenho de encargo público"
+  },
+  "STJ-000863362": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado de núcleo de prática jurídica de faculdade, quando nomeado pelo juiz, também recebe do Estado. Ser pago pela faculdade não tira esse direito.",
+   "trecho": "possui direito aos honorários remuneratórios fixados pelo juiz e pagos pelo Estado"
+  },
+  "STJ-333590575": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Uma norma do Paraná só paga o dativo por habeas corpus quando ele não é o defensor de todo o processo. O STJ não mudou isso e disse que o pedido por atuação no STJ se faz no Estado de origem.",
+   "trecho": "A fixação de honorários devidos ao advogado dativo, por atuação no âmbito do STJ, é de competência do Estado de origem"
+  },
+  "STJ-000845042": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O curador especial pediu que o STJ fixasse o que o Estado lhe deve. O STJ respondeu que não pode fazer isso em recurso especial.",
+   "trecho": "para arbitrar honorários contratuais devidos pelo Estados aos advogados dativos"
+  },
+  "STJ-1435130": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O dativo pediu pagamento pelo trabalho feito no STJ. O tribunal disse que a conta é do Estado e que o pedido deve ser feito na origem.",
+   "trecho": "deve ser pleiteada na origem, por ser de responsabilidade do Estado"
+  },
+  "STJ-370899849": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Mesmo havendo regra estadual própria para pagar o dativo, ele pode somar esse valor com o honorário que a parte vencida paga, porque são verbas de natureza diferente.",
+   "trecho": "sendo juridicamente possível a cumulação dessas verbas"
+  },
+  "STJ-1448410": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O tribunal de origem negou a soma das duas verbas com base em lei estadual de Santa Catarina. O STJ não analisou o assunto, porque não interpreta lei local.",
+   "trecho": "demandaria a interpretação da legislação local referida pelo acórdão recorrido"
+  },
+  "TJSC-321790890388858189758469971708": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Ação de remédio. O Estado dizia que era pagamento em dobro, mas perdeu: a verba da nomeação, de R$ 1.072,03, soma com o honorário da causa. O acórdão diz que a lei estadual contrária foi declarada inconstitucional.",
+   "trecho": "As verbas possuem títulos jurídicos distintos e podem ser cumuladas."
+  },
+  "TJSC-321738861202923902763554453027": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O dativo queria somar o honorário da causa com o da nomeação e usar a tabela da OAB. Perdeu nos dois pontos: ficou só com o da causa, fixado pelo juiz.",
+   "trecho": "Não há razão para acumulação. Mantêm-se apenas os honorários sucumbenciais."
+  },
+  "TJSC-321797609940952883477696130327": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A câmara registrou que as câmaras de Direito Público não aceitavam somar as duas verbas, mas mudou para seguir o STJ. O Estado perdeu o recurso.",
+   "trecho": "Todavia, tal posicionamento destoa da orientação jurisprudencial da Corte Superior"
+  },
+  "TJSC-321764757288486408549033147807": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A advogada atuou em um só ato, em defesa de vítima de violência doméstica. Não valeu a tabela da OAB: recebe de um terço à metade do mínimo da tabela do TJSC.",
+   "trecho": "A remuneração da defensora nomeada não está vinculada à tabela de honorários divulgada pela OAB/SC"
+  },
+  "TJSC-321785506185702817926647222226": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O dativo pediu aumento pela tabela da OAB. Foi negado: vale a tabela do TJSC e não houve trabalho fora do comum. Também não recebeu por esse recurso, que era só do interesse dele.",
+   "trecho": "INEXISTÊNCIA DE COMPROVAÇÃO DE ATIVIDADE EXTRAORDINÁRIA A JUSTIFICAR REMUNERAÇÃO DIVERSA."
+  },
+  "TJSC-321789657526650109189249366891": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O processo acabou cedo e o dativo só fez a resposta à acusação. Ficaram mantidos R$ 265,00, metade do valor mínimo da tabela do TJSC.",
+   "trecho": "Honorários arbitrados em R$ 265,00, correspondentes a exatamente metade do valor mínimo de referência."
+  },
+  "TJSC-321756732367712933566763866398": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O prazo de cinco anos para cobrar do Estado conta do dia em que o dativo soube que o pagamento foi negado na via administrativa, e não da data em que o valor foi fixado.",
+   "trecho": "não se contabiliza da data da formação dos títulos, mas da ciência da negativa de pagamento administrativo"
+  },
+  "TJSC-321712784614083441438552691430": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Processo criminal. A tabela da OAB é só referência, enquanto a tabela do TJSC, da Resolução 5/2019, obriga, conforme a quarta tese do Tema 984 do STJ.",
+   "trecho": "DE CARÁTER VINCULANTE, NOS TERMOS DA TESE N. 4 DO TEMA 984/STJ."
+  },
+  "TJSC-321746026611805672694186927542": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O dativo queria receber logo. Como atuou em todo o processo, o pagamento só sai depois da decisão final, sem mais recurso.",
+   "trecho": "PAGAMENTO DEVIDO APÓS O TRÂNSITO EM JULGADO NOS CASOS EM QUE O CAUSÍDICO ATUOU DURANTE TODO O PROCESSO."
+  },
+  "TJSC-321714151649127979992367854915": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "O dativo cobrou valores já fixados em processos encerrados. O juiz havia reduzido as quantias, mas o tribunal disse que não se muda nessa fase o que já ficou definitivo.",
+   "trecho": "vedada, portanto, na fase da cobrança, a alteração do valor fixado a título de verba advocatícia"
+  },
+  "TJSC-321695930127560794341174096905": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "O sistema de pagamento do TJSC tem limite de valor. Para a câmara, isso não impede o dativo de cobrar o que faltar em execução própria.",
+   "trecho": "LIMITAÇÃO DO IMPORTE A SER COBRADO MEDIANTE SISTEMA AJG QUE NÃO OBSTA A COBRANÇA DO SALDO DEVEDOR MEDIANTE EXECUÇÃO PRÓPRIA."
+  }
+ },
+ "resumo": {
+  "frase": "Em regra, o Estado tem de pagar o advogado que o juiz nomeia para quem não pode contratar um. Mas a tabela da OAB não obriga: serve só de referência. Em Santa Catarina, os casos lidos seguem em geral a tabela do próprio TJSC. Em caso lido, o advogado não pôde cobrar do cliente.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Quem paga é o Estado, não o cliente",
+    "texto": "Advogado dativo é o particular que o juiz nomeia quando não há defensor público. O pagamento cabe ao Estado, por lei federal [STJ-000809119] [STJ-000863362], mesmo se o cliente perder a causa [TJSC-321756741872166880927814690856] [TJSC-321797609337325004870031324004]. O TJSC não deixou o advogado cobrar do cliente honorários combinados em contrato [TJSC-321729786031834518442479994847]. Vale também para quem trabalha em núcleo de prática jurídica de faculdade [STJ-000863362] e para o curador especial, nomeado para defender o réu que não foi achado [TJSC-321783539198647324607688272075]."
+   },
+   {
+    "titulo": "A tabela da OAB é só referência",
+    "texto": "No Tema 984, sobre processos criminais, o STJ decidiu que a tabela feita só pela OAB não obriga o juiz. Em 2/4/2025, a Corte Especial reforçou isso e derrubou decisão que havia aplicado o valor da OAB [STJ-000908527]. A tabela criada por acordo com o poder público e a do próprio tribunal obrigam [STJ-000908527]. Mas o juiz não pode ignorar a referência: o STJ mandou refazer um valor sem explicação [STJ-000898229]. Em dezembro de 2024, antes da Corte Especial, uma turma mandou seguir os mínimos da OAB no Paraná [STJ-000897656]."
+   },
+   {
+    "titulo": "Em Santa Catarina, vale a tabela do TJSC",
+    "texto": "O TJSC usa a tabela da sua Resolução CM 5/2019, com atualizações [TJSC-321724361007820951093780343675] [TJSC-321712784614083441438552691430] [TJSC-321764757288486408549033147807]. Em dezembro de 2026, fixou R$ 1.072,03 pelo primeiro grau e R$ 490,93 pela apelação [TJSC-321797609337325004870031324004]. Por um só ato, a verba cai para um terço ou metade do mínimo [TJSC-321764757288486408549033147807], como nos R$ 265,00 de um processo que acabou cedo [TJSC-321789657526650109189249366891]. Trabalho muito acima do comum pode render mais [TJSC-321787848321303279199686766136], até três vezes o máximo da tabela [TJSC-321793388435551905781204896401]."
+   },
+   {
+    "titulo": "Somar com o honorário de quem ganha a causa",
+    "texto": "Quem perde a ação paga honorários ao advogado do vencedor. O STJ deixa o dativo somar essa verba com a que o Estado paga pela nomeação [STJ-000893216] [STJ-370899849]. No TJSC há divisão. Uma câmara cível somou [TJSC-321778707765141102581120727016]. Nas de Direito Público, uma recusou em setembro de 2026, com base na Lei Complementar estadual 155/1997 [TJSC-321790179716900324793960216401], e outra aceitou em outubro, para seguir o STJ [TJSC-321797609940952883477696130327]. Outro julgado diz que essa lei foi declarada inconstitucional e não impede a soma [TJSC-321790890388858189758469971708]."
+   },
+   {
+    "titulo": "Trabalho no recurso também é pago",
+    "texto": "O dativo recebe por recorrer ou por responder ao recurso do outro lado [STJ-927333] [TJSC-321797537593760772674856038306]. Se o tribunal esquecer, pode corrigir depois, a pedido [TJSC-321796401943089711154038888993] [TJSC-321788471764778138444860704702]. Uma câmara, porém, fixou valor único, sem acréscimo pelo recurso [TJSC-321793388435551905781204896401], e outra nada pagou por recurso feito só no interesse do advogado [TJSC-321785506185702817926647222226]. O STJ não fixa a verba por atuação nele: manda pedir na origem [STJ-1435130] [STJ-333590575]."
+   },
+   {
+    "titulo": "Na hora de receber",
+    "texto": "No TJSC, quem atuou no processo todo só recebe depois da decisão final [TJSC-321746026611805672694186927542]. O prazo de cinco anos para cobrar conta de quando o advogado soube que o pagamento foi negado [TJSC-321756732367712933566763866398]. Valor já definitivo não foi reduzido na cobrança [TJSC-321714151649127979992367854915]. O STJ ainda vai decidir, no Tema 1181, se isso vale para o Estado que não participou do processo [STJ-000836396]. Para recorrer só do valor, o dativo não paga a taxa do recurso [STJ-000871917]."
+   }
+  ],
+  "favor": [
+   "STJ-000893216",
+   "STJ-927333",
+   "STJ-370899849",
+   "TJSC-321797609337325004870031324004",
+   "TJSC-321797609940952883477696130327",
+   "TJSC-321756741872166880927814690856"
+  ],
+  "contra": [
+   "STJ-000908527",
+   "STJ-1496723",
+   "TJSC-321790179716900324793960216401",
+   "TJSC-321764757288486408549033147807",
+   "TJSC-321789657526650109189249366891",
+   "TJSC-321712784614083441438552691430"
+  ],
+  "tribunais": {
+   "STJ": "O Estado paga, mas a tabela feita só pela OAB é referência, não obrigação [STJ-000908527] [STJ-000833353]. O dativo pode somar essa verba com os honorários pagos por quem perdeu a causa [STJ-000893216] [STJ-370899849]. Em junho de 2026, deixou valer uma recusa da soma baseada em lei estadual de Santa Catarina, porque não interpreta lei local [STJ-1448410].",
+   "TJSC": "Também não se prende à tabela da OAB: aplica a sua própria, da Resolução CM 5/2019 [TJSC-321712784614083441438552691430] [TJSC-321764757288486408549033147807]. Sobre somar as duas verbas, as câmaras divergem: há quem aceite [TJSC-321778707765141102581120727016] [TJSC-321797609940952883477696130327] e quem recuse [TJSC-321790179716900324793960216401].",
+   "relacao": "parte",
+   "comparacao": "Os dois concordam que o Estado paga e que a tabela da OAB só serve de referência. A diferença está em somar essa verba com o honorário pago por quem perde a causa: o STJ aceita, e no TJSC uma câmara de Direito Público ainda recusava em setembro de 2026."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-18",
+  "tribunais": {
+   "STJ": {
+    "total": 11,
+    "placar": {
+     "outro": 2,
+     "em_parte": 2,
+     "aceitou": 4,
+     "nao_conheceu": 1,
+     "negou": 2
+    }
+   },
+   "TJSC": {
+    "total": 346,
+    "placar": {
+     "negou": 135,
+     "em_parte": 109,
+     "aceitou": 70,
+     "nao_identificado": 4,
+     "outro": 23,
+     "nao_conheceu": 5
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 44,
+    "placar": {
+     "negou": 41,
+     "outro": 2,
+     "nao_conheceu": 1
+    }
+   },
+   "TJSC": {
+    "total": 494,
+    "placar": {
+     "nao_identificado": 5,
+     "aceitou": 269,
+     "outro": 62,
+     "negou": 110,
+     "em_parte": 25,
+     "nao_conheceu": 23
+    }
+   }
+  },
+  "precedentes": {
+   "Tema 305 do STF (repercussão geral)": "com tese",
+   "Tema 978 do STF (repercussão geral)": "com tese",
+   "Tema 984": "com tese (2019-10-23)",
+   "Tema 1181": "sem tese"
+  }
+ }
+}
