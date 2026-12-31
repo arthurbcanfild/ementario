@@ -8,6 +8,7 @@ const AREAS = {
   "Criminal": '<g transform="rotate(40 16 16)"><rect x="6" y="4" width="14" height="13" rx="1"/><path d="M8 2h10M8 19h10M20 9h10v3H20M10 5v11"/></g><path d="M3 29h15M5 26h11"/>',
   "Eleitoral": '<path d="M4 17h24v11H4V17Zm3 0 3-5h12l3 5M13 17h6M12 12V4h8v8M14 7.500l1.500 1.500L18 6.500"/>',
   "Empresarial": '<path d="M5 15v13h22V15M6 5h20l3 7a3.300 3.300 0 0 1-6.500 1 3.300 3.300 0 0 1-6.500 0 3.300 3.300 0 0 1-6.500 0A3.300 3.300 0 0 1 3 12l3-7Zm6 23v-7h8v7"/>',
+  "Ética da advocacia": '<path d="M4 6q7-2 12 2 5-4 12-2v18q-7-2-12 2-5-4-12-2V6Zm12 2v18M20 13l2 2 3.500-4M7.500 12h5m-5 5h5"/>',
   "Execução penal": '<rect x="5" y="4" width="22" height="24" rx="2"/><path d="M12.300 4v24M19.700 4v24M5 16h7.300m7.400 0H27"/>',
   "Família e sucessões": '<circle cx="9.500" cy="9" r="4"/><circle cx="22.500" cy="9" r="4"/><circle cx="16" cy="19" r="2.700"/><path d="M2.500 27v-3a7 7 0 0 1 8.500-6.800M29.500 27v-3a7 7 0 0 0-8.500-6.800M10.500 29a5.500 5.500 0 0 1 11 0"/>',
   "Imobiliário": '<path d="M3 15.500 16 5l13 10.500M7 13v15h18V13M13 28v-8h6v8"/>',

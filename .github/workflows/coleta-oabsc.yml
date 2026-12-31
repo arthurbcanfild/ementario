@@ -1,0 +1,29 @@
+name: Coleta da OAB/SC
+# O ementário do Tribunal de Ética e Disciplina: uma página por vez, com pausa. Com a base já completa, para na primeira página conhecida.
+on:
+  schedule: [{ cron: "11 0 * * 1" }]   # domingo, 21h11 em Brasília, antes de o site ser montado
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: coleta-OABSC, cancel-in-progress: false }
+jobs:
+  oabsc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -W ignore -m unittest -q testes/test_regras.py testes/test_oabsc.py
+      - run: coleta/estado.sh baixar OABSC
+      - run: python3 coleta/oabsc.py dados/bases/OABSC.sqlite
+      - run: python3 -W ignore coleta/reprocessar.py dados/bases/OABSC.sqlite
+      - name: Conferir
+        run: |
+          python3 - <<'PY'
+          import sqlite3
+          c = sqlite3.connect("dados/bases/OABSC.sqlite")
+          n, de, ate, sem = c.execute("SELECT count(*), min(julgado), max(julgado), sum(resultado='nao_identificado') FROM acordaos").fetchone()
+          print("OABSC", n, "decisões de", de, "a", ate, "| resultado não identificado:", sem)
+          assert n >= 1900, "menos decisões do que o esperado: não envio"
+          PY
+      - run: coleta/estado.sh enviar OABSC

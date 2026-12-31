@@ -18,7 +18,7 @@ import base
 import regras
 import regras_tj
 
-VERSAO = 1  # aumentar quando as regras deste arquivo mudarem
+VERSAO = 2  # aumentar quando as regras deste arquivo mudarem
 SITE = "https://oab-sc.org.br/ted-ementarios"
 AGENTE = "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"
 PAUSA = 2
@@ -117,6 +117,7 @@ _ASSINATURA = re.compile(r"[A-ZÀ-Ý][\wÀ-ÿ ]{3,30}, \d{1,2}[º°]? de [a-zç]
 def esconder(ementa):
     ementa = re.sub(r"\b(E\. ?A\. ?)?O\. ?A\. ?B\b\.?", lambda m: "EAOAB" if m[1] else "OAB", ementa)  # a sigla com pontos parece iniciais de pessoa
     ementa = _ASSINATURA.sub("", _CABECALHO.sub("", ementa)).strip()
+    ementa = re.sub(r"\b\d{7}-\d\d\.\d{4}\.\d\.\d\d\.\d{4}\b", "[número omitido]", ementa)  # o processo na Justiça levaria ao cliente
     return regras.esconder_no_criminal(regras_tj.esconder(regras._esconder_iniciais(ementa, sempre=True)))
 
 

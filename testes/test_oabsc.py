@@ -78,6 +78,11 @@ class Oab(unittest.TestCase):
         self.assertEqual([x["information"] for x in oabsc.itens(pagina)], [t, "curto"])
         self.assertRaises(ValueError, oabsc.itens, "<html>em manutenção</html>")
 
+    def test_numero_do_processo_na_justica(self):
+        e = oabsc.esconder("ABANDONO DOS AUTOS N. 5000000-11.2021.8.24.0005. REPRESENTAÇÃO 12/2024 PROCEDENTE.")
+        self.assertIn("AUTOS N. [número omitido]", e)
+        self.assertIn("12/2024", e)
+
 
 if __name__ == "__main__":
     unittest.main()

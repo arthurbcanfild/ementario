@@ -99,6 +99,19 @@ Tema com `"tribunais": ["TSE","TRESC"]`. No lugar do STJ e do TJSC, `resumo.trib
 - Texto neutro: nada de nome de candidato, político, partido, coligação, instituto de pesquisa ou cidade. Escreva "um candidato a prefeito", "o partido", "a emissora". Não comente a disputa.
 - Explique em poucas palavras o que for técnico: AIJE é a investigação por abuso; AIME, a ação contra o mandato; DRAP, o registro da chapa; FEFC, o fundo eleitoral.
 
+## Temas da OAB/SC (área Ética da advocacia)
+
+Tema com `"tribunais": ["OABSC"]`: decisões do Tribunal de Ética e Disciplina da OAB de Santa Catarina, cerca de 2 mil, de 2022 a 2026. O que muda:
+
+- Não é um tribunal da Justiça. Escreva "a OAB/SC", "as turmas do Tribunal de Ética". "Recurso" só quando for recurso mesmo, embargos ou revisão.
+- `"area": "Ética da advocacia"`, `"sumulas": []`, `"temas": []`; `stf.RG` só se a tese do STF for mesmo do assunto (anuidade: Tema 732). `"lados": {"favor": "Puniram o advogado", "contra": "Não puniram o advogado"}`, `"nomes": {"autor": "Quem reclamou", "reu": "O advogado"}`, `"partes": {"autor": "representantes?|cliente|constituinte", "reu": "representad[oa]s?|advogad[oa]s?"}`.
+- "Aceitou" quer dizer representação procedente (o advogado foi punido); "negou", improcedente. `quem`: na representação, `"autor"`, mesmo quando a própria OAB abriu o processo; em embargos, revisão ou recurso do advogado, `"reu"`.
+- Não escreva `resumo.tribunais` nem `estados`. Se as turmas divergem, é um ponto do resumo, com os dois lados e o número de cada turma.
+- As ementas são curtas, às vezes sem título em maiúsculas, e muitas só citam o inciso do art. 34 do Estatuto da Advocacia. Diga em palavras simples o que o inciso proíbe e depois o número. Não complete de memória artigo, provimento, pena ou posição do Conselho Federal que a ementa não traz.
+- O leitor é tanto o cliente que quer reclamar quanto o advogado que se defende: texto neutro, sem nome, iniciais, cidade ou escritório.
+
+Planejados: dinheiro-do-cliente, advogado-que-abandona-o-processo, advogado-que-perde-o-prazo, propaganda-de-advogado, cobranca-de-honorarios-na-oab, ofensa-e-falta-de-respeito-do-advogado, anuidade-da-oab, conduta-incompativel-e-crime-do-advogado, advogado-contra-o-proprio-cliente, prazo-do-processo-na-oab, prova-contra-o-advogado e penas-da-oab.
+
 ## Lei nova
 
 Quando uma lei recente muda a resposta do tema, ponha a lei no campo `leis` do tema, em `temas/temas.json`. Ele vira o aviso "A lei mudou em ..." no alto do resumo:
