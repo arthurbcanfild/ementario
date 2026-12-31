@@ -147,6 +147,10 @@ jobs:
           node indexador/citacoes.mjs dados/pronto/dados
           # Garante que nenhum arquivo intermediário local vá para o GitHub Pages.
           find dados/pronto/dados -mindepth 2 \( -name citacoes-extracao.bin -o -name legislacao.json \) -delete
+      # Último passo que mexe nos dados: tudo antes daqui trabalha com o .json. Na publicação rápida, o que já veio compactado fica como está.
+      - name: Compactar as páginas dos temas
+        shell: bash   # com pipefail: se a compactação falhar, nada é publicado
+        run: node indexador/compactar_temas.mjs dados/pronto/dados | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Conferir o tamanho
         run: |
           mb=$(du -sm dados/pronto | cut -f1); echo "site inteiro: $mb MB (a hospedagem gratuita já recusou 983)" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -169,8 +169,8 @@ test("pedido parado: pede de novo, e vale o primeiro que responder", async () =>
 });
 test("pedido só lento não é jogado fora, e erro repetido chega a quem pediu", async () => {
   const { fonteWeb } = await import("../site/fonte_web.js"), http = await import("node:http"), vistos = [];
-  const s = http.createServer((q, r) => { vistos.push(q.url); if (decodeURIComponent(q.url).startsWith("/falta")) { r.writeHead(500); r.end(); } else if (vistos.length === 1) setTimeout(() => { r.writeHead(206); r.end("abc"); }, 150); }); // só o primeiro responde
-  await new Promise((k) => s.listen(0, "127.0.0.1", k)); const f = fonteWeb(`http://127.0.0.1:${s.address().port}/`, 60);
+  const s = http.createServer((q, r) => { vistos.push(q.url); if (decodeURIComponent(q.url).startsWith("/falta")) { r.writeHead(500); r.end(); } else if (vistos.length === 1) setTimeout(() => { r.writeHead(206); r.end("abc"); }, 400); }); // só o primeiro responde, no meio entre o segundo pedido (200 ms) e o terceiro (600 ms)
+  await new Promise((k) => s.listen(0, "127.0.0.1", k)); const f = fonteWeb(`http://127.0.0.1:${s.address().port}/`, 200);
   try {
     assert.equal(new TextDecoder().decode(await f.ler("x.bin", 0, 3)), "abc"); assert.deepEqual(vistos, ["/x.bin?p=0-3", "/x%2Ebin?p=0-3"]);
     vistos.length = 0; await assert.rejects(f.json("falta.json"), /HTTP 500/); assert.equal(vistos.length, 3);
