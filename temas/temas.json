@@ -21631,5 +21631,815 @@
    ]
   },
   "vigiar": "execuc(?:ao|oes) fisca(?:l|is).{0,200}(?:baixo valor|pequeno valor|interesse de agir)|resolucao (?:cnj )?(?:n\\S* )?547"
+ },
+ {
+  "slug": "dinheiro-do-cliente",
+  "titulo": "Advogado que fica com o dinheiro do cliente",
+  "area": "Ética da advocacia",
+  "pergunta": "O que acontece com o advogado que não repassa o dinheiro do cliente?",
+  "apelidos": "advogado não me pagou, alvará, locupletamento, prestação de contas, apropriação, retenção, repasse, advogado sacou o dinheiro, denúncia na OAB, art. 34 XX e XXI do Estatuto da Advocacia",
+  "tribunais": [
+   "OABSC"
+  ],
+  "pesquisa": "locupletamento prestação de contas",
+  "tambem": [
+   "prestação de contas",
+   "prestar contas",
+   "locupletamento",
+   "retenção valores",
+   "apropriação valores",
+   "repasse valores",
+   "alvará cliente",
+   "devolução valores"
+  ],
+  "filtros": {},
+  "noTexto": "locuplet|prestacao de contas|prest(?:ar|ou|a|ando) contas|(?:retenc|retev|reter|retid|repass|apropria)\\w*.{0,60}(?:valor|quantia|dinheiro|verba|credito|numerario|montante)|(?:valor|quantia|dinheiro|verba|credito|numerario|montante)\\w*.{0,60}(?:retid|repass|apropria|retenc)",
+  "lados": {
+   "favor": "Puniram o advogado",
+   "contra": "Não puniram o advogado"
+  },
+  "partes": {
+   "autor": "representantes?|cliente|constituinte",
+   "reu": "representad[oa]s?|advogad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem reclamou",
+   "reu": "O advogado"
+  },
+  "recortes": [
+   {
+    "nome": "Alvará ou dinheiro do processo",
+    "regra": "alvara|levantamento|deposito judicial|precatorio|\\brpv\\b|acordo judicial"
+   },
+   {
+    "nome": "Devolveu depois",
+    "regra": "devoluc|devolv|restitui|ressarc|pagamento (?:posterior|tardio)|repasse tardio|posterior(?:mente)? (?:pag|quit|repass)|quitac"
+   },
+   {
+    "nome": "Descontou honorários",
+    "regra": "honorario|compensac"
+   },
+   {
+    "nome": "Recebeu e não fez o serviço",
+    "regra": "nao (?:ajuiz|ingress|propos|realiz|prest|execut)|sem (?:ajuizar|ingressar|prestar)|ausencia de (?:contraprestacao|prestacao de servico)|servicos? nao prestad"
+   },
+   {
+    "nome": "Não achou o cliente",
+    "regra": "contato com o cliente|localiza|consignac|paradeiro|endereco"
+   },
+   {
+    "nome": "Suspensão até pagar",
+    "regra": "ate (?:a |que |o |satisfa)?\\w* ?(?:efetiva |integral |satisfac|prestac|pagament|quitac|devoluc|preste|pague)|perdur|prorrog"
+   },
+   {
+    "nome": "Falta de prova",
+    "regra": "falta de prova|ausencia de prova|insuficiencia de prova|onus da prova|in dubio|nao comprovad"
+   }
+  ],
+  "sumulas": [],
+  "temas": []
+ },
+ {
+  "slug": "advogado-que-abandona-o-processo",
+  "titulo": "Advogado que abandona o processo",
+  "area": "Ética da advocacia",
+  "pergunta": "O advogado que larga o processo ou some pode ser punido?",
+  "apelidos": "advogado sumiu, não responde, abandono da causa, desídia, renúncia, deixou o cliente sem defesa, multa do art. 265 do CPP, art. 34 XI do Estatuto da Advocacia, falta de informação",
+  "tribunais": [
+   "OABSC"
+  ],
+  "pesquisa": "abandono da causa",
+  "tambem": [
+   "abandono processo",
+   "abandono",
+   "desídia",
+   "inércia advogado",
+   "renúncia mandato",
+   "negligência advogado",
+   "falta de informação cliente"
+  ],
+  "filtros": {},
+  "noTexto": "abandon|desidia|deixa\\w* de (?:informar|comunicar|atender|responder|dar andamento)|renuncia (?:ao|do|de) mandato|inercia",
+  "noTitulo": "abandon|desidia|inercia|negligen|renuncia|descaso|informac",
+  "lados": {
+   "favor": "Puniram o advogado",
+   "contra": "Não puniram o advogado"
+  },
+  "partes": {
+   "autor": "representantes?|cliente|constituinte",
+   "reu": "representad[oa]s?|advogad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem reclamou",
+   "reu": "O advogado"
+  },
+  "recortes": [
+   {
+    "nome": "Processo criminal",
+    "regra": "criminal|\\bcpp\\b|codigo de processo penal|\\bjuri\\b|defesa previa|alegacoes finais|denunciad"
+   },
+   {
+    "nome": "Renúncia ao mandato",
+    "regra": "renunci"
+   },
+   {
+    "nome": "Não foi à audiência",
+    "regra": "audiencia|sessao do juri"
+   },
+   {
+    "nome": "Não deu notícias",
+    "regra": "informac|comunicac|contato|andamento|satisfac"
+   },
+   {
+    "nome": "Dativo ou nomeado",
+    "regra": "dativ|nomead|assistencia judiciaria"
+   },
+   {
+    "nome": "Cliente não ajudou",
+    "regra": "document\\w* (?:necessari|solicitad|nao)|nao (?:fornec|entreg|apresent)\\w* (?:os |a )?document|culpa do cliente|colaborac"
+   },
+   {
+    "nome": "Prejuízo ao cliente",
+    "regra": "prejuizo|culpa grave"
+   }
+  ],
+  "sumulas": [],
+  "temas": []
+ },
+ {
+  "slug": "advogado-que-perde-o-prazo",
+  "titulo": "Advogado que perde o prazo ou não entra com a ação",
+  "area": "Ética da advocacia",
+  "pergunta": "O advogado é punido quando perde o prazo ou não entra com a ação?",
+  "apelidos": "perda de prazo, recurso fora do prazo, não ajuizou a ação, ação prescrita, prejuízo por culpa grave, erro do advogado, art. 34 IX do Estatuto da Advocacia, obrigação de meio, processo que nunca foi aberto",
+  "tribunais": [
+   "OABSC"
+  ],
+  "pesquisa": "perda de prazo",
+  "tambem": [
+   "culpa grave",
+   "prejuízo cliente",
+   "recurso intempestivo",
+   "ajuizamento ação",
+   "não ajuizou",
+   "obrigação de meio",
+   "deserção",
+   "revelia contestação",
+   "audiência ausência advogado",
+   "prazo recurso",
+   "não interposição recurso"
+  ],
+  "filtros": {},
+  "noTexto": "culpa grave|per(?:da|der|deu) (?:d[eo]s? |o |os )?prazos?|(?:recurso|contestac|apelac|defesa)\\w*.{0,50}(?:intempestiv|fora do prazo|nao (?:interpost|apresentad|protocolad))|deserc|revelia|decurso d[eo] prazo|nao (?:ajuiz|interp|ingress|propos|protocol)\\w*|(?:sem|deixa\\w* de|ausencia de|falta de|nao) (?:o )?(?:ajuiza|interpo|ingress|propos|protocol)\\w*|obrigacao (?:do advogado )?(?:e )?de meio",
+  "lados": {
+   "favor": "Puniram o advogado",
+   "contra": "Não puniram o advogado"
+  },
+  "partes": {
+   "autor": "representantes?|cliente|constituinte",
+   "reu": "representad[oa]s?|advogad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem reclamou",
+   "reu": "O advogado"
+  },
+  "recortes": [
+   {
+    "nome": "Não entrou com a ação",
+    "regra": "nao (?:ajuiz|ingress|propos|distribu)|(?:sem|deixa\\w* de|ausencia de|falta de) (?:o )?(?:ajuiza|ingress|propo|propos)\\w*"
+   },
+   {
+    "nome": "Não recorreu ou recorreu tarde",
+    "regra": "recurs|apelac|agravo"
+   },
+   {
+    "nome": "Não apresentou defesa",
+    "regra": "contestac|revelia|embargos|defesa previa|impugnac"
+   },
+   {
+    "nome": "Faltou à audiência",
+    "regra": "audiencia"
+   },
+   {
+    "nome": "Mentiu sobre o andamento",
+    "regra": "inverid|falsa informac|informac\\w* fals|mentir|omiti|engan|ludibri|induz"
+   },
+   {
+    "nome": "Ganhar não é obrigação",
+    "regra": "obrigacao (?:do advogado )?(?:e )?de meio|resultado"
+   },
+   {
+    "nome": "Prejuízo provado",
+    "regra": "prejuizo"
+   }
+  ],
+  "sumulas": [],
+  "temas": []
+ },
+ {
+  "slug": "propaganda-de-advogado",
+  "titulo": "Propaganda de advogado e busca de clientes",
+  "area": "Ética da advocacia",
+  "pergunta": "Que propaganda a OAB/SC proíbe ao advogado?",
+  "apelidos": "publicidade na advocacia, redes sociais, Instagram, Google Ads, captação de clientela, angariar clientes, mercantilização, Provimento 205/2021, panfleto, consulta grátis, art. 34 III e IV do Estatuto da Advocacia",
+  "tribunais": [
+   "OABSC"
+  ],
+  "pesquisa": "publicidade captação de clientela",
+  "tambem": [
+   "publicidade",
+   "propaganda",
+   "captação clientela",
+   "captação causas",
+   "angariação",
+   "angariar",
+   "mercantilização",
+   "Provimento 205/2021"
+  ],
+  "filtros": {},
+  "noTexto": "publicidade|propagand|captac\\w* .{0,25}(?:client|causa)|angari|mercantil|oferta de servico",
+  "lados": {
+   "favor": "Puniram o advogado",
+   "contra": "Não puniram o advogado"
+  },
+  "partes": {
+   "autor": "representantes?|cliente|constituinte",
+   "reu": "representad[oa]s?|advogad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem reclamou",
+   "reu": "O advogado"
+  },
+  "recortes": [
+   {
+    "nome": "Redes sociais e internet",
+    "regra": "rede\\w* socia|instagram|facebook|internet|\\bsites?\\b|google|tiktok|youtube|virtual|online|digital"
+   },
+   {
+    "nome": "Mensagem ou ligação para quem não é cliente",
+    "regra": "whats|mensage|telefon|\\bsms\\b|e-?mail|ligac|correspondenc|carta"
+   },
+   {
+    "nome": "Terceiro que busca clientes",
+    "regra": "terceir|agenciador|interpost|intermedi|despachante|captador|indicac"
+   },
+   {
+    "nome": "Junto com outra atividade",
+    "regra": "imobiliaria|contab|outra atividade|associac|sindicato|empresa|assessoria"
+   },
+   {
+    "nome": "Preço, promessa ou resultado",
+    "regra": "promoc|gratuit|preco|valores? (?:promoc|modic)|promessa|resultado|garantia"
+   },
+   {
+    "nome": "Provimento 205/2021",
+    "regra": "205/2021|205 ?/ ?21"
+   }
+  ],
+  "sumulas": [],
+  "temas": []
+ },
+ {
+  "slug": "cobranca-de-honorarios-na-oab",
+  "titulo": "Briga por honorários na OAB",
+  "area": "Ética da advocacia",
+  "pergunta": "A OAB pune o advogado que cobra honorários demais?",
+  "apelidos": "honorários abusivos, contrato de honorários, percentual, advogado cobrou a mais, 30%, 50%, cota litis, desconto sem combinar, devolver honorários, cobrança em dobro",
+  "tribunais": [
+   "OABSC"
+  ],
+  "pesquisa": "honorários contratuais",
+  "tambem": [
+   "honorários",
+   "honorários abusivos",
+   "honorários percentual",
+   "contrato de honorários",
+   "honorários retenção",
+   "honorários sucumbência"
+  ],
+  "filtros": {},
+  "noTexto": "honorario",
+  "noTitulo": "honorario",
+  "lados": {
+   "favor": "Puniram o advogado",
+   "contra": "Não puniram o advogado"
+  },
+  "partes": {
+   "autor": "representantes?|cliente|constituinte",
+   "reu": "representad[oa]s?|advogad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem reclamou",
+   "reu": "O advogado"
+  },
+  "recortes": [
+   {
+    "nome": "Cobrança acima do justo",
+    "regra": "abusiv|exorbitant|excessiv|imoderad|lesao|desproporcion|vantagem"
+   },
+   {
+    "nome": "Percentual e ganho da causa",
+    "regra": "\\d+ ?%|por cento|percentual|quota litis|cota litis|exito"
+   },
+   {
+    "nome": "Sem contrato escrito",
+    "regra": "sem contrato|ausencia de contrato|contrato verbal|contrato escrito|falta de contrato|inexist\\w+ de contrato"
+   },
+   {
+    "nome": "Descontou do valor do cliente",
+    "regra": "retenc|retev|descont|compensac|abat"
+   },
+   {
+    "nome": "Recebeu e não fez o serviço",
+    "regra": "nao (?:ajuiz|ingress|propos|realiz|prest|execut)|sem (?:ajuizar|ingressar|prestar)|contraprestac"
+   },
+   {
+    "nome": "Divisão entre advogados",
+    "regra": "partilha|divisao|entre (?:advogad|coleg)|socied|repasse ao advogado|rateio"
+   },
+   {
+    "nome": "Caso para a Justiça",
+    "regra": "poder judiciario|via (?:propria|judicial|adequada)|esfera (?:civel|judicial)|materia (?:civel|contratual)|incompeten"
+   }
+  ],
+  "sumulas": [],
+  "temas": []
+ },
+ {
+  "slug": "ofensa-e-falta-de-respeito-do-advogado",
+  "titulo": "Ofensa e falta de respeito do advogado",
+  "area": "Ética da advocacia",
+  "pergunta": "O advogado pode ser punido por ofender alguém?",
+  "apelidos": "xingamento, urbanidade, injúria, desrespeito ao juiz, ofensa em petição, briga entre advogados, imunidade profissional, linguagem agressiva, grosseria, acusação de crime, art. 34 XV do Estatuto da Advocacia",
+  "tribunais": [
+   "OABSC"
+  ],
+  "pesquisa": "urbanidade",
+  "tambem": [
+   "ofensa",
+   "ofensas",
+   "injúria",
+   "difamação",
+   "calúnia",
+   "linguagem",
+   "imputação crime",
+   "desrespeito",
+   "imunidade profissional",
+   "agressão"
+  ],
+  "filtros": {},
+  "noTexto": "urbanidade|injuri|difama|calunia|lhaneza|linguagem|imunidade|ataques? pessoa|agressoes verba|(?:palavras?|expressoes|manifestac\\w+|mensagens|conteudo|termos) (?:\\w+ )?(?:ofensiv|injurios|desrespeitos|jocos|de baixo)|ofens\\w* (?:pessoa|verba|proferid|em petic|a (?:magistrad|coleg|advogad|honra|juiz))",
+  "lados": {
+   "favor": "Puniram o advogado",
+   "contra": "Não puniram o advogado"
+  },
+  "partes": {
+   "autor": "representantes?|cliente|constituinte",
+   "reu": "representad[oa]s?|advogad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem reclamou",
+   "reu": "O advogado"
+  },
+  "recortes": [
+   {
+    "nome": "Contra outro advogado",
+    "regra": "coleg|outr[oa] advogad|entre advogad|advogado (?:da parte )?(?:advers|contrari)"
+   },
+   {
+    "nome": "Contra juiz, promotor ou servidor",
+    "regra": "magistrad|juiz|juiza|promotor|servidor|delegad|autoridade|policial|desembargador"
+   },
+   {
+    "nome": "Contra a outra parte ou cliente",
+    "regra": "parte (?:advers|contrari)|cliente|ex-cliente|contraparte"
+   },
+   {
+    "nome": "Escrito no processo",
+    "regra": "petic|peca|autos|manifestac|contestac"
+   },
+   {
+    "nome": "Mensagem ou rede social",
+    "regra": "whats|mensage|rede\\w* socia|facebook|instagram|e-?mail|audio"
+   },
+   {
+    "nome": "Acusou de crime sem autorização",
+    "regra": "imputac|autorizacao (?:escrita|expressa|do)"
+   },
+   {
+    "nome": "Imunidade do advogado",
+    "regra": "imunidade|inviolab|liberdade de expressao|exercicio regular|calor"
+   }
+  ],
+  "sumulas": [],
+  "temas": []
+ },
+ {
+  "slug": "advogado-suspenso-ou-sem-registro",
+  "titulo": "Advogado suspenso ou sem registro que continua atuando",
+  "area": "Ética da advocacia",
+  "pergunta": "O que acontece com quem advoga suspenso ou sem registro na OAB?",
+  "apelidos": "advogado suspenso trabalhando, exercício ilegal da advocacia, inscrição suplementar, advogado de outro estado, falso advogado, bacharel sem OAB, estagiário, emprestar o nome, assinar por outro, art. 34 I do Estatuto da Advocacia",
+  "tribunais": [
+   "OABSC"
+  ],
+  "pesquisa": "exercício advocacia suspenso",
+  "tambem": [
+   "advogado suspenso",
+   "suspenso quadros OAB",
+   "inscrição suplementar",
+   "não inscrito",
+   "facilitar exercício",
+   "exercício irregular",
+   "exercício ilegal profissão",
+   "estagiário",
+   "impedido exercer",
+   "excluído quadros",
+   "exercício profissão suspensão"
+  ],
+  "filtros": {},
+  "noTexto": "(?:enquanto|quando|estando|durante|apesar de|advogad[oa]|profissional) (?:\\w+ ){0,5}(?:suspens[oa]|impedid[oa]|licenciad[oa]|excluid[oa])|suspens[oa] d(?:o|os|e|a) (?:exercicio|quadros?|profiss|advogar)|inscric(?:ao|oes) suplementar|(?:exercicio|exercer|atuac\\w+) (?:\\w+ ){0,3}(?:ilegal|irregular|habitual)|(?:nao|sem) inscri\\w+|facilit\\w+ (?:d?o |a )?(?:\\w+ )?exercicio|estagiari",
+  "noTitulo": "suspens[oa]\\b|inscri|exercicio|licenciad|impedid|excluid|estagiari|exercer",
+  "lados": {
+   "favor": "Puniram o advogado",
+   "contra": "Não puniram o advogado"
+  },
+  "partes": {
+   "autor": "representantes?|cliente|constituinte",
+   "reu": "representad[oa]s?|advogad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem reclamou",
+   "reu": "O advogado"
+  },
+  "recortes": [
+   {
+    "nome": "Trabalhou enquanto estava suspenso",
+    "regra": "(?:enquanto|quando|estando|durante|apesar de|mesmo|advogad[oa]|vigencia) (?:\\w+ ){0,5}suspens"
+   },
+   {
+    "nome": "Mais de cinco processos em outro estado",
+    "regra": "suplementar|cinco (?:processos|causas|acoes)|5 (?:\\w+ )?(?:processos|causas|acoes)"
+   },
+   {
+    "nome": "Deixou pessoa sem registro atuar",
+    "regra": "facilit|nao inscrit|estagiari|bachare"
+   },
+   {
+    "nome": "Cargo ou função que impede de advogar",
+    "regra": "impediment|incompatibilidade|servidor|cargo|funcao publica"
+   },
+   {
+    "nome": "Assinatura ou senha de outro",
+    "regra": "assinatur|senha|certificado|token|login"
+   },
+   {
+    "nome": "Não sabia da suspensão",
+    "regra": "desconhec|ciencia|cienci|notificac|publicac"
+   },
+   {
+    "nome": "Já tinha sido punido",
+    "regra": "reinciden|antecedent"
+   }
+  ],
+  "sumulas": [],
+  "temas": []
+ },
+ {
+  "slug": "conduta-incompativel-e-crime-do-advogado",
+  "titulo": "Advogado que comete crime ou age mal",
+  "area": "Ética da advocacia",
+  "pergunta": "O advogado que comete crime perde a inscrição na OAB?",
+  "apelidos": "crime infamante, conduta incompatível, inidoneidade moral, exclusão da OAB, falsificação de documento, tráfico, estelionato, condenação criminal, art. 34 XXV, XXVII e XXVIII do Estatuto da Advocacia",
+  "tribunais": [
+   "OABSC"
+  ],
+  "pesquisa": "conduta incompatível com a advocacia",
+  "tambem": [
+   "conduta incompatível",
+   "crime infamante",
+   "inidoneidade moral",
+   "condenação criminal",
+   "falsificação",
+   "falsidade documento",
+   "estelionato",
+   "tráfico",
+   "fraude",
+   "crime advogado"
+  ],
+  "filtros": {},
+  "noTexto": "incompativel com a advocacia|conduta incompativel|infamante|inidone|idoneidade|condenac\\w* (?:criminal|penal)|falsific|falsidade|fraud|estelionat|trafico|crime|organizacao criminosa",
+  "noTitulo": "incompativel|infamante|inidone|idoneidade|crim|falsific|falsidade|falsa|fraud|estelionat|trafico",
+  "lados": {
+   "favor": "Puniram o advogado",
+   "contra": "Não puniram o advogado"
+  },
+  "partes": {
+   "autor": "representantes?|cliente|constituinte",
+   "reu": "representad[oa]s?|advogad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem reclamou",
+   "reu": "O advogado"
+  },
+  "recortes": [
+   {
+    "nome": "Documento ou assinatura falsa",
+    "regra": "fals|adulter|montagem"
+   },
+   {
+    "nome": "Golpe ou fraude",
+    "regra": "estelionat|fraud|golpe|simulad|ardil"
+   },
+   {
+    "nome": "Droga, preso e crime organizado",
+    "regra": "trafico|droga|presidi|penitenc|organizac\\w* criminos|faccao|celular"
+   },
+   {
+    "nome": "Violência",
+    "regra": "homicid|violencia|lesao corporal|agress|ameac|estupr|sexual|arma"
+   },
+   {
+    "nome": "Sem condenação definitiva",
+    "regra": "transito em julgado|presuncao de inocencia|independencia (?:das|entre)|esfera|acao penal em"
+   },
+   {
+    "nome": "Exclusão da OAB",
+    "regra": "exclusao"
+   },
+   {
+    "nome": "Repetiu a conduta",
+    "regra": "reiterad|habitual|incontinencia|escandal"
+   }
+  ],
+  "sumulas": [],
+  "temas": []
+ },
+ {
+  "slug": "advogado-contra-o-proprio-cliente",
+  "titulo": "Advogado contra o próprio cliente ou ex-cliente",
+  "area": "Ética da advocacia",
+  "pergunta": "O advogado pode atuar contra quem já foi seu cliente?",
+  "apelidos": "conflito de interesses, patrocínio infiel, tergiversação, advogado dos dois lados, segredo profissional, sigilo, ex-cliente, acordo com a parte contrária, art. 34 VII e VIII do Estatuto da Advocacia",
+  "tribunais": [
+   "OABSC"
+  ],
+  "pesquisa": "conflito de interesses",
+  "tambem": [
+   "patrocínio infiel",
+   "tergiversação",
+   "patrocínio simultâneo",
+   "ex-cliente",
+   "contra cliente",
+   "sigilo profissional",
+   "segredo profissional",
+   "parte adversa",
+   "parte contrária",
+   "acordo autorização cliente"
+  ],
+  "filtros": {},
+  "noTexto": "conflitos? de interesse|patrocinio (?:infiel|simultane)|tergivers|contra (?:o |a |os )?(?:seu |sua |propri[oa] |antig[oa] )?(?:ex-?)? ?(?:cliente|constituinte)|sigilo (?:profission|entre)|segredo profission|parte adversa|ambas as partes|partes (?:opostas|adversas|contrarias)|acordo sem (?:a )?(?:autorizac|anuenc|consentiment|cienc)",
+  "lados": {
+   "favor": "Puniram o advogado",
+   "contra": "Não puniram o advogado"
+  },
+  "partes": {
+   "autor": "representantes?|cliente|constituinte",
+   "reu": "representad[oa]s?|advogad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem reclamou",
+   "reu": "O advogado"
+  },
+  "recortes": [
+   {
+    "nome": "Contra ex-cliente",
+    "regra": "ex-?cliente|ex cliente|antig[oa] cliente|ex-constituinte"
+   },
+   {
+    "nome": "Dos dois lados ao mesmo tempo",
+    "regra": "ambas as partes|simultane|partes (?:opostas|adversas|contrarias)|ambos os|tergivers"
+   },
+   {
+    "nome": "Segredo do cliente",
+    "regra": "sigil|segredo"
+   },
+   {
+    "nome": "Acordo sem o cliente saber",
+    "regra": "acordo|autorizac|anuenc|consentiment"
+   },
+   {
+    "nome": "Conversa com a parte que já tem advogado",
+    "regra": "entendimento|parte adversa|advogado (?:constituid|contrari)"
+   },
+   {
+    "nome": "Família, empresa e condomínio",
+    "regra": "divorcio|familia|empresa|socied|condomin|inventario"
+   }
+  ],
+  "sumulas": [],
+  "temas": []
+ },
+ {
+  "slug": "prazo-do-processo-na-oab",
+  "titulo": "Prazo para a OAB punir o advogado",
+  "area": "Ética da advocacia",
+  "pergunta": "Em quanto tempo a denúncia contra o advogado prescreve na OAB?",
+  "apelidos": "prescrição, cinco anos, três anos, processo parado, prescrição intercorrente, denúncia antiga, art. 43 do Estatuto da Advocacia, Súmula 1/2011 do Conselho Federal, arquivamento",
+  "tribunais": [
+   "OABSC"
+  ],
+  "pesquisa": "prescrição da pretensão punitiva",
+  "tambem": [
+   "prescrição",
+   "prescrição intercorrente",
+   "prescrição quinquenal",
+   "prescrição interrupção"
+  ],
+  "filtros": {},
+  "noTexto": "prescri",
+  "noTitulo": "prescri",
+  "lados": {
+   "favor": "Puniram o advogado",
+   "contra": "Não puniram o advogado"
+  },
+  "partes": {
+   "autor": "representantes?|cliente|constituinte",
+   "reu": "representad[oa]s?|advogad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem reclamou",
+   "reu": "O advogado"
+  },
+  "recortes": [
+   {
+    "nome": "Cinco anos",
+    "regra": "cinco anos|05 anos|5 \\(cinco\\)|5 anos|quinquen"
+   },
+   {
+    "nome": "Parado por três anos",
+    "regra": "intercorrente|tres anos|03 anos|3 \\(tres\\)|3 anos|paralis"
+   },
+   {
+    "nome": "Quando começa a contar",
+    "regra": "termo inicial|constatac|data (?:do|da|em que)|conheciment|protocol|inicio d[ao]"
+   },
+   {
+    "nome": "O que zera o prazo",
+    "regra": "interrup|interromp|notificac|instaurac|decisao condenatoria"
+   },
+   {
+    "nome": "Súmula 1/2011 do Conselho Federal",
+    "regra": "sumula"
+   }
+  ],
+  "sumulas": [],
+  "temas": []
+ },
+ {
+  "slug": "prova-contra-o-advogado",
+  "titulo": "Que prova é preciso para punir o advogado",
+  "area": "Ética da advocacia",
+  "pergunta": "A palavra do cliente basta para punir o advogado na OAB?",
+  "apelidos": "falta de provas, ônus da prova, in dubio pro reo, palavra contra palavra, print de WhatsApp, testemunha, gravação, presunção de inocência, denúncia improcedente, desistência da denúncia",
+  "tribunais": [
+   "OABSC"
+  ],
+  "pesquisa": "ausência de provas",
+  "tambem": [
+   "ônus da prova",
+   "in dubio pro reo",
+   "falta de provas",
+   "insuficiência de provas",
+   "insuficiência probatória",
+   "presunção de inocência",
+   "prints WhatsApp",
+   "gravação",
+   "ata notarial",
+   "não comprovação",
+   "prova representante improcedência"
+  ],
+  "filtros": {},
+  "noTexto": "(?:falta|ausencia|insuficien\\w+|inexistencia|carencia|fragilidade)(?: absoluta| total)? (?:de |das? |dos? )?(?:qualquer |minim\\w+ )?(?:prova|elemento|comprovac|lastro|suporte|acervo|conjunto|indici)|onus d[aeo]s? (?:prova|parte|representa)|onus probat|in dubio|presuncao de inocencia|nao (?:ha|houve|existe\\w*|comprovad\\w+|provad\\w+|demonstrad\\w+).{0,20}(?:prova|comprovac|autoria|materialidade)?|prints?\\b|insuficiencia probat|ata notarial|gravac",
+  "noTitulo": "prov|onus|in dubio|inocencia|duvida|print|gravac|indici",
+  "lados": {
+   "favor": "Puniram o advogado",
+   "contra": "Não puniram o advogado"
+  },
+  "partes": {
+   "autor": "representantes?|cliente|constituinte",
+   "reu": "representad[oa]s?|advogad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem reclamou",
+   "reu": "O advogado"
+  },
+  "recortes": [
+   {
+    "nome": "Quem acusa tem de provar",
+    "regra": "onus"
+   },
+   {
+    "nome": "Na dúvida, não pune",
+    "regra": "in dubio|presuncao de inocencia|duvida"
+   },
+   {
+    "nome": "Mensagem, print e gravação",
+    "regra": "whats|\\bprints?\\b|gravac|audio|ata notarial|mensage"
+   },
+   {
+    "nome": "Testemunha e depoimento",
+    "regra": "testemunh|depoiment|oitiva"
+   },
+   {
+    "nome": "Documento que basta",
+    "regra": "document"
+   },
+   {
+    "nome": "Advogado que não se defendeu",
+    "regra": "revel|defensor dativo|silencio|nao apresentou defesa"
+   },
+   {
+    "nome": "Quem reclamou desistiu",
+    "regra": "desistenc|retratac|acordo|conciliac"
+   }
+  ],
+  "sumulas": [],
+  "temas": []
+ },
+ {
+  "slug": "penas-da-oab",
+  "titulo": "Que castigo o advogado recebe na OAB",
+  "area": "Ética da advocacia",
+  "pergunta": "Qual pena o advogado recebe quando a OAB o condena?",
+  "apelidos": "censura, advertência, suspensão, exclusão, multa, reincidência, atenuantes, primário, 30 dias, anuidades de multa, TAC, ajustamento de conduta, dosimetria, arts. 35 a 40 do Estatuto da Advocacia",
+  "tribunais": [
+   "OABSC"
+  ],
+  "pesquisa": "penalidade censura suspensão",
+  "tambem": [
+   "pena de censura",
+   "pena de suspensão",
+   "censura advertência",
+   "suspensão exercício profissional",
+   "reincidência",
+   "exclusão quadros",
+   "multa anuidades",
+   "atenuantes",
+   "dosimetria",
+   "termo de ajustamento de conduta",
+   "advertência ofício reservado"
+  ],
+  "filtros": {},
+  "noTexto": "pena de (?:censura|suspens|exclus|multa|advert)|penalidade|censura|suspens\\w* (?:de |por |pelo |do exercicio|d[ao]s? atividade)|exclusao d[aeo]s? (?:quadro|inscric|oab)|advertencia|dosimetria|reinciden|ajustamento de conduta|sancao",
+  "noTitulo": "pena|censura|suspens|exclus|multa|advertenc|dosimetria|reinciden|ajustamento|sancao|atenuant",
+  "lados": {
+   "favor": "Puniram o advogado",
+   "contra": "Não puniram o advogado"
+  },
+  "partes": {
+   "autor": "representantes?|cliente|constituinte",
+   "reu": "representad[oa]s?|advogad[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem reclamou",
+   "reu": "O advogado"
+  },
+  "recortes": [
+   {
+    "nome": "Advertência ou censura",
+    "regra": "advertenc|censura"
+   },
+   {
+    "nome": "Suspensão",
+    "regra": "suspens"
+   },
+   {
+    "nome": "Suspensão até pagar",
+    "regra": "ate (?:a |o |que )?(?:efetiv|integral|satisfac|quitac|pagament|prestac)|perdur|prorrog"
+   },
+   {
+    "nome": "Multa",
+    "regra": "multa"
+   },
+   {
+    "nome": "Exclusão",
+    "regra": "exclusao|exclui"
+   },
+   {
+    "nome": "Já tinha sido punido",
+    "regra": "reinciden|antecedent|maus antecedentes"
+   },
+   {
+    "nome": "Atenuantes",
+    "regra": "atenuant|primari|ausencia de antecedent"
+   },
+   {
+    "nome": "Acordo para não punir",
+    "regra": "ajustamento|\\btac\\b"
+   }
+  ],
+  "sumulas": [],
+  "temas": []
  }
 ]

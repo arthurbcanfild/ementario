@@ -1,0 +1,337 @@
+{
+ "feito": "2026-12-31",
+ "notas": {
+  "OABSC-8263": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado foi contratado, não fez o serviço e ainda usou outra pessoa para conseguir clientes. O descuido causou prejuízo, e a pena foi de censura.",
+   "trecho": "evidenciam os prejuízos ao cliente decorrente da desídia profissional"
+  },
+  "OABSC-8803": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O problema não foi largar o processo. Depois de renunciar, o advogado voltou a atuar, fez acordo sem autorização e recebeu dinheiro que não era dele. Foi punido por isso.",
+   "trecho": "Comete infração ética advogado que após a renúncia do mandato, atua nos autos, efetuando acordo com a parte adversa, sem qualquer autorização da parte que outrora representava, inclusive"
+  },
+  "OABSC-9460": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado foi pago, não fez o serviço, não respondeu ao cliente e não devolveu o dinheiro. Pegou 30 dias de suspensão, até prestar contas.",
+   "trecho": "deixa de atender as tentativas de contato do cliente, e se recusa a dar qualquer satisfação bem como prestar contas e devolver o valor recebido, comete as infrações descritas no art. 34"
+  },
+  "OABSC-9513": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O advogado repassou dinheiro sem explicar os valores à cliente e não respondeu quando foi chamado. A punição, de 30 dias de suspensão, foi por falta de prestação de contas, não por abandono.",
+   "trecho": "AUSÊNCIA DE ESCLARECIMENTO FORMAL À CLIENTE"
+  },
+  "OABSC-9754": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O advogado disse que o cliente não entregou os documentos. O cliente tinha de provar o abandono, e o advogado, que cobrou os papéis. Sem prova do abandono, não houve punição.",
+   "trecho": "REPRESENTANTE COMPROVAR O ABANDONO DA CAUSA E REPRESENTADO COMPROVAR A COBRANÇA DOS DOCUMENTOS DO REPRESENTANTE"
+  },
+  "OABSC-8053": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado saiu do processo sem avisar o juiz, e a sentença virou definitiva sem chance de recurso. Isso foi tratado como abandono, com advertência.",
+   "trecho": "AUSÊNCIA DE COMUNICAÇÃO AO JUÍZO ACERCA DA RENÚNCIA AO MANDATO, fato que implicou no trânsito em julgado da sentença, sem possibilidade de recurso, conduta do advogado que tipifica o"
+  },
+  "OABSC-8266": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A ementa só afirma a regra: abandonar processo que está sob seus cuidados é infração.",
+   "trecho": "Advogado que abandona causa sob seu patrocínio comente infração disciplinar capitulada no artigo 34, XI, do EAOAB"
+  },
+  "OABSC-8524": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O descuido do advogado prejudicou o cliente, e ele ainda ficou com valores. Por ter punições anteriores, pegou 90 dias de suspensão, até prestar contas.",
+   "trecho": "PENA DE SUSPENSÃO PELO PRAZO DE 90 (NOVENTA) DIAS PERDURANDO ATÉ A EFETIVA PRESTAÇÃO DE CONTAS, DIANTE DOS MAUS ANTECEDENTES DO REPRESENTADO"
+  },
+  "OABSC-8909": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado entrou com uma execução sem ter documento que permitisse a cobrança, e o cliente pagou as custas e os honorários. A turma viu descuido grave.",
+   "trecho": "ingresso de Ação de Execução sem título Líquido, Certo e Exigível, requisitos indispensáveis ao processo"
+  },
+  "OABSC-9387": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A discussão era se o advogado abandonou o processo ou se o cliente não entregou documentos. Faltou prova do abandono, e o relator não pode buscar prova contra o advogado.",
+   "trecho": "IMPOSSIBILIDADE DO RELATOR DILIGENCIAR PROVA PARA PREJUDICAR O REPRESENTADO"
+  },
+  "OABSC-9480": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado deixou passar vários prazos, e o processo foi encerrado por abandono. Como não tinha punição anterior, a censura virou advertência reservada.",
+   "trecho": "deixa transcorrer prazos processuais reiteradamente, resultando na extinção do processo judicial sob seu patrocínio por abandono da causa"
+  },
+  "OABSC-7951": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado recebeu honorários e o dinheiro das custas, mas não cuidou do inventário nem abriu as outras ações combinadas. Também não devolveu os valores.",
+   "trecho": "NEGATIVA DE RESTITUIÇÃO DOS VALORES RECEBIDOS"
+  },
+  "OABSC-8952": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Processos do Juizado foram arquivados por descuido do advogado. A pena foi de censura e multa.",
+   "trecho": "PROCESSOS DO JUIZADO ESPECIAL CÍVEL ARQUIVADOS POR NEGLIGÊNCIA DO ADVOGADO"
+  },
+  "OABSC-9395": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado renunciou e, nos dez dias seguintes, deixou de fazer um ato para o qual já tinha sido chamado. Também não provou que avisou o cliente. Censura, em ofício reservado.",
+   "trecho": "Comete infração disciplinar o advogado que renuncia ao mandato e deixa de realizar ato processual do qual já fora intimado anteriormente, no curso dos 10 dias após a renúncia"
+  },
+  "OABSC-9562": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os advogados entraram com a ação errada, abandonaram a causa e não contaram fatos importantes à cliente. Advertência reservada.",
+   "trecho": "Omissão de informações relevantes à cliente e inércia em atos processuais essenciais"
+  },
+  "OABSC-9592": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Mesmo depois de chamado pelo juiz, o advogado não deu andamento, e o processo foi encerrado sem decisão sobre o pedido.",
+   "trecho": "Configura infração ética advogado que abandona a causa, mesmo após intimações para dar o devido andamento, culminando com sentença de extinção sem julgamento do mérito"
+  },
+  "OABSC-7940": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Ignorar várias vezes os chamados do juiz mostra abandono da causa e leva à punição.",
+   "trecho": "A OMISSÃO CONTUMAZ DO ADVOGADO NO ATENDIMENTO DE INTIMAÇÕES JUDICIAIS DENOTA ABANDONO DE CAUSA, A MOTIVAR REPRIMENDA DISCIPLINAR"
+  },
+  "OABSC-8218": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente reclamou de descuido e de assédio. As provas não bastaram, e o advogado não foi punido.",
+   "trecho": "Provas insuficientes e não comprovação da desídia"
+  },
+  "OABSC-8469": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado foi chamado pelo juiz, não agiu e também não renunciou. O processo foi encerrado por abandono, e isso é infração.",
+   "trecho": "não pratica os atos processuais necessários acarretando a extinção do feito pelo abandono da causa e nem apresenta renúncia aos poderes recebidos, incide na prática de ato infracional"
+  },
+  "OABSC-8972": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado entrou com a ação errada, não prestou contas e demorou para abrir a certa. Sem punição anterior, recebeu advertência reservada.",
+   "trecho": "Advogado que ingressa com ação judicial errada, não presta contas ao cliente e demora, de forma injustificada, para ajuizar a ação competente e contratada, comete a infração disciplinar de"
+  },
+  "OABSC-9341": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Faltou pagar as custas da ação e do recurso, e a cliente ficou sem notícias. A pena foi de censura, por maioria.",
+   "trecho": "AUSÊNCIA DE COMUNICAÇÃO COM A CLIENTE"
+  },
+  "OABSC-9590": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O próprio juiz criminal avisou a OAB do suposto abandono. A turma viu zelo da defesa: o crime prescreveu, o que ajudou o cliente, e não havia prova de abandono.",
+   "trecho": "Inexistência de prova do abandono"
+  },
+  "OABSC-9900": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Avisar só o juiz da renúncia não basta: é preciso provar que o cliente soube. A infração existe mesmo sem prejuízo e mesmo com briga por honorários. Advertência.",
+   "trecho": "A renúncia ao mandato deve ser inequivocamente comunicada ao constituinte, não sendo suficiente a mera comunicação ao Juízo"
+  },
+  "OABSC-8987": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Deixar o processo ao desamparo, sem motivo justo, é a infração do inciso XI do art. 34 do Estatuto.",
+   "trecho": "O advogado que deixa ao abandono ou ao desamparo as causas sob seu patrocínio, sem justo motivo, comete a infração disciplinar prevista no inciso XI do artigo 34 da Lei 8.906/94"
+  },
+  "OABSC-9301": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado não foi à sessão do júri e não provou que o cliente sabia da renúncia. Foi punido por abandono.",
+   "trecho": "O advogado que renuncia ao mandato, deixa ao desamparo os feitos, sem motivo justo e bem como sem comprovada ciência do constituinte comete infração ética, preceituado nos artigos 34"
+  },
+  "OABSC-9358": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado foi pago e não apresentou a defesa do cliente. Teve chance de devolver o dinheiro e não devolveu. Suspensão de 30 dias, até devolver.",
+   "trecho": "Advogado que, mesmo contratado e remunerado, deixou de realizar a defesa do cliente"
+  },
+  "OABSC-9788": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado deixou de fazer atos essenciais, e a cliente perdeu a ação. Como era reincidente, foi suspenso por 30 dias.",
+   "trecho": "ADVOGADO QUE DEIXA DE PRATICAR ATOS PROCESSUAIS INDISPENSÁVEIS À DEFESA DOS INTERESSES DA CONSTITUINTE"
+  },
+  "OABSC-7882": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A ação foi ganha em parte, mas o advogado não pediu o cumprimento da sentença. Isso também é abandono. Por ser reincidente, foi suspenso.",
+   "trecho": "Deixar, sem justo motivo, de requerer o Cumprimento de Sentença que julgou parcialmente procedente a ação caracteriza abandono de causa pelo Advogado"
+  },
+  "OABSC-8625": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A ementa é curta: o descuido não foi provado, e a reclamação foi arquivada.",
+   "trecho": "DESÍDIA NÃO COMPROVADA. EXTINÇÃO DA REPRESENTAÇÃO COM ARQUIVAMENTO"
+  },
+  "OABSC-9232": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado recebeu para fazer um inventário e só emitiu guias de imposto. Descumpriu o acordo de devolver o dinheiro. Reincidente, pegou 60 dias de suspensão, até devolver.",
+   "trecho": "deixou de ingressar com inventário judicial, limitando-se à emissão de guias tributárias"
+  },
+  "OABSC-8986": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada não respondeu aos chamados do juiz nem deu explicação. Como já tinha punição definitiva, foi suspensa por 30 dias.",
+   "trecho": "Existência de condenação disciplinar anterior com trânsito em julgado autoriza a suspensão da advogada pelo prazo de 30 dias, na forma do art. 37, I, do Estatuto da Advocacia e da OAB"
+  },
+  "OABSC-9402": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O dever de acompanhar e informar vai até o cumprimento da sentença. O advogado não avisou o cliente da sentença, não recorreu e ficou parado. Censura em ofício reservado.",
+   "trecho": "O exercício profissional da advocacia é pautado no dever de acompanhar e informar o cliente durante toda a tramitação do processo, incluindo a fase de cumprimento da sentença"
+  },
+  "OABSC-8323": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado apresentou a contestação e depois não fez mais nada, sem renunciar. Isso é abandono sem justo motivo.",
+   "trecho": "não pratica os demais atos processuais sem apresentar renúncia aos poderes recebidos incide no ato infracional disciplinar tipificado no artigo 34, XI, do EOAB, que corresponde ao abandono"
+  },
+  "OABSC-9074": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado foi pago, não contestou a ação no prazo e renunciou tarde. Foi suspenso até devolver o dinheiro corrigido.",
+   "trecho": "deixa de cumprir a obrigação essencial de apresentar contestação no prazo legal e renuncia intempestivamente ao mandato, expondo o cliente a prejuízos processuais, incorre em infração"
+  },
+  "OABSC-9173": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado foi chamado mais de uma vez para regularizar a procuração e apresentar as alegações finais, e deixou o prazo passar.",
+   "trecho": "após intimado por mais de uma vez para regularizar representação processual e apresentar alegações finais, deixa o prazo decorrer sem qualquer manifestação, caracterizando o abandono"
+  },
+  "OABSC-9162": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Chamado e avisado pelo juiz, o advogado não apresentou as razões do recurso do cliente e não explicou o motivo. Foi punido por abandono.",
+   "trecho": "deixa de apresentar as razões recursais de seu cliente no prazo legal, sem qualquer justificativa plausível, abandona a causa, violando os artigos 15 do Código de Ética e Disciplina e 34"
+  },
+  "OABSC-9211": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado não pagou as custas do recurso, e o cliente teve de pagar honorários ao outro lado. Descuido grave, com advertência reservada.",
+   "trecho": "ausência do recolhimento das custas e preparo para interposição de recurso, causando a condenação da parte ao pagamento de honorários sucumbenciais"
+  },
+  "OABSC-9411": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os advogados ficaram parados e não renunciaram, o que é abandono. Mas o dano da cliente, uma penhora, não veio dessa falha. Advertência reservada.",
+   "trecho": "INÉRCIA DOS PROCURADORES EM PROCESSO JUDICIAL"
+  },
+  "OABSC-9599": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A renúncia só vale quando o cliente fica sabendo. O advogado entrou com ação contra a cliente que ainda representava. A briga por honorários, sozinha, é assunto da Justiça. Advertência.",
+   "trecho": "A renúncia ao mandato somente se aperfeiçoa com a ciência inequívoca do mandante, não podendo o advogado abandonar a causa enquanto não comprovado o efetivo conhecimento da cliente acerca"
+  },
+  "OABSC-9903": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado inventou andamentos e alvarás e não fez o que foi contratado. As mensagens bastaram como prova, sem contrato escrito. Recebeu a suspensão máxima, de 12 meses.",
+   "trecho": "REITERADA PRESTAÇÃO DE INFORMAÇÕES FALSAS SOBRE ANDAMENTOS PROCESSUAIS E EXPEDIÇÃO DE ALVARÁS"
+  },
+  "OABSC-9896": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado faltou de propósito à audiência. A turma não viu abandono da causa, mas puniu, por maioria, por deixar o cliente desamparado. Advertência.",
+   "trecho": "NÃO CONFIGURAÇÃO DO ABANDONO DA CAUSA"
+  },
+  "OABSC-9890": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado faltou à audiência sem motivo e não avisou a cliente. Não foi abandono, mas houve descuido grave: censura e multa de três anuidades.",
+   "trecho": "AUSÊNCIA INJUSTIFICADA DO ADVOGADO À AUDIÊNCIA DE INSTRUÇÃO"
+  },
+  "OABSC-9875": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "As partes desfizeram o contrato, e o dinheiro voltou com pequeno atraso. A turma não viu má intenção nem descuido grave.",
+   "trecho": "DEVOLUÇÃO DO VALOR PACTUADO COM BREVE ATRASO"
+  },
+  "OABSC-9880": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O processo foi encerrado porque o advogado ficou parado, com prejuízo para o cliente. A pena foi de censura.",
+   "trecho": "EXTINÇÃO DO FEITO SEM RESOLUÇÃO DO MÉRITO POR INÉRCIA PROCESSUAL"
+  },
+  "OABSC-9879": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Não houve abandono nem prejuízo real à cliente, que ainda pediu o arquivamento da reclamação.",
+   "trecho": "AUSÊNCIA DE PREJUÍZO EFETIVO A CLIENTE"
+  }
+ },
+ "resumo": {
+  "frase": "Sim. Nos casos lidos, a OAB/SC pune o advogado que deixa o processo parado, ignora os chamados do juiz ou sai sem avisar o cliente. A pena mais leve é a advertência reservada, e a suspensão aparece para quem já foi punido ou ficou com o dinheiro. Sem prova do abandono, não há punição.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "O que conta como abandono",
+    "texto": "O Estatuto da Advocacia proíbe abandonar a causa sem justo motivo (art. 34, XI). Nos casos lidos, isso foi reconhecido quando o advogado ignorou os chamados do juiz [OABSC-9592] [OABSC-7940] [OABSC-9173] e o processo foi encerrado por isso [OABSC-9480] [OABSC-8469]. Também quando parou depois da primeira defesa, sem renunciar [OABSC-8323], e quando não pediu o cumprimento da sentença que o cliente ganhou [OABSC-7882] [OABSC-9402]."
+   },
+   {
+    "titulo": "Para sair, é preciso avisar o cliente",
+    "texto": "O advogado pode renunciar, mas a saída só vale quando o cliente fica sabendo. Avisar só o juiz não basta [OABSC-9900] [OABSC-9599]. Também foi punido quem não avisou o juiz e deixou a sentença virar definitiva [OABSC-8053]. Um advogado que parou de agir nos dez dias depois da renúncia recebeu censura [OABSC-9395]. Outro faltou ao júri sem provar que o cliente sabia da saída [OABSC-9301]."
+   },
+   {
+    "titulo": "Faltar à audiência ou sumir",
+    "texto": "Em dois casos de setembro de 2026, faltar à audiência sem avisar não foi visto como abandono da causa, mas o advogado foi punido mesmo assim: um por deixar o cliente desamparado [OABSC-9896], outro por descuido grave [OABSC-9890]. Não responder ao cliente pesa contra o advogado [OABSC-9460] [OABSC-9341]. Quem inventou andamentos de processo recebeu a suspensão máxima, de 12 meses [OABSC-9903]."
+   },
+   {
+    "titulo": "Qual é a pena",
+    "texto": "Para quem nunca foi punido, a censura costuma virar advertência em ofício reservado [OABSC-9480] [OABSC-8972] [OABSC-9411]. Já houve censura com multa [OABSC-8952] [OABSC-9890]. Quem já tinha punição foi suspenso por 30 dias [OABSC-9788] [OABSC-8986]. Quem recebeu e não trabalhou foi suspenso até devolver o dinheiro [OABSC-9358] [OABSC-9232] [OABSC-9074]."
+   },
+   {
+    "titulo": "Quando o advogado não é punido",
+    "texto": "Cabe ao cliente provar o abandono. Se o advogado diz que faltaram documentos, ele deve provar que os pediu [OABSC-9754] [OABSC-9387]. Sem prova, a reclamação foi rejeitada [OABSC-8218] [OABSC-8625]. Também não houve punição quando a demora ajudou o cliente num processo criminal [OABSC-9590] ou quando o contrato foi desfeito e o dinheiro voltou com pequeno atraso [OABSC-9875]."
+   },
+   {
+    "titulo": "É preciso ter prejuízo?",
+    "texto": "Aqui os casos lidos não são iguais. Em setembro de 2026, a 2ª Turma puniu a renúncia sem aviso mesmo sem prejuízo material [OABSC-9900]. No mesmo mês, a 1ª Turma citou a falta de prejuízo real entre os motivos para rejeitar uma reclamação, em que a própria cliente pediu o arquivamento [OABSC-9879]. Quando há prejuízo por descuido grave, a falta entra também em outra regra do Estatuto (art. 34, IX) [OABSC-9562] [OABSC-9880]."
+   }
+  ],
+  "favor": [
+   "OABSC-9900",
+   "OABSC-9480",
+   "OABSC-9592",
+   "OABSC-9402",
+   "OABSC-9903",
+   "OABSC-9301"
+  ],
+  "contra": [
+   "OABSC-9754",
+   "OABSC-9590",
+   "OABSC-8218",
+   "OABSC-9875",
+   "OABSC-9879"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-09-25",
+  "tribunais": {
+   "OABSC": {
+    "total": 254,
+    "placar": {
+     "aceitou": 156,
+     "nao_identificado": 3,
+     "negou": 78,
+     "em_parte": 15,
+     "outro": 2
+    }
+   }
+  },
+  "internos": {},
+  "precedentes": {}
+ }
+}
