@@ -20464,5 +20464,1172 @@
    "uso de inteligência artificial rotulagem"
   ],
   "semComparacao": "O TRE-SC tem só três acórdãos sobre o assunto na base, e o TSE concentra as decisões de 2026."
+ },
+ {
+  "slug": "linha-de-energia-no-terreno",
+  "titulo": "Linha de energia no terreno",
+  "area": "Administrativo",
+  "pergunta": "Quem tem rede de energia passando no terreno recebe indenização, e de quanto?",
+  "apelidos": "servidão administrativa, servidão de passagem, Celesc, torre de alta tensão, linha de transmissão, poste no terreno, fio de luz, faixa de domínio, faixa de segurança, percentual do valor da terra, laudo, juros compensatórios, tirar o poste, construir embaixo da rede",
+  "pesquisa": "servidão administrativa energia elétrica indenização",
+  "tambem": [
+   "servidão administrativa linha de transmissão",
+   "constituição de servidão administrativa laudo pericial",
+   "servidão administrativa juros compensatórios",
+   "rede de energia elétrica imóvel particular indenização",
+   "linha de transmissão construção faixa de servidão demolição",
+   "servidão administrativa imissão provisória na posse depósito",
+   "remoção de poste terreno particular",
+   "rede elétrica propriedade particular remoção",
+   "servidão administrativa prescrição rede elétrica"
+  ],
+  "filtros": {},
+  "noTitulo": "servidao (?:administrativa|de (?:passagem|eletroduto)|publica)|linhas? de transmissao|(?:faixa|area) de (?:servidao|seguranca)|\\bpostes?\\b|torres?\\b|(?=[^]*rede (?:de (?:energia|distribuicao|alta tensao)|eletrica))(?=[^]*(?:remocao|deslocamento|realocacao|retirada|particular|terreno|propriedade))",
+  "noTexto": "energia|eletric|linhas? de transmissao|celesc|\\bpostes?\\b|servidao administrativa[^]{0,300}juros compensatorios",
+  "foraDoTitulo": "(?<!clausula )\\bpenal\\b|crime|trabalhist|gasoduto|telecomunicac|telefonia|adutora|esgotamento|esgoto sanitario|acidente|\\bmorte\\b|\\bobito\\b|furto|\\biss\\b|icms|execucao fiscal|passagem forcada|\\bligacao\\b|securitari|regressiva|sub-?rogac|interrupc|suspensao do fornecimento|fornecimento de energia|rescisao|licitac|multa ambiental|\\bitbi\\b|incendio|arrendamento|petrobras",
+  "lados": {
+   "favor": "Deram razão ao dono do terreno",
+   "contra": "Deram razão à empresa de energia"
+  },
+  "partes": {
+   "autor": "proprietari[oa]s?|expropriad[oa]s?|possuidor(?:a|es)?|particular(?:es)?",
+   "reu": "concessionaria|expropriante|celesc|empresa de energia|transmissora|companhia",
+   "invertido": "(?:constituicao|instituicao|constitutiva|implantacao) d[eao]s? servidao"
+  },
+  "nomes": {
+   "autor": "Dono do terreno",
+   "reu": "Empresa de energia"
+  },
+  "recortes": [
+   {
+    "nome": "Percentual e laudo do perito",
+    "regra": "percentual|laudo|pericia|perito|coeficiente"
+   },
+   {
+    "nome": "Juros compensatórios",
+    "regra": "juros compensatorios"
+   },
+   {
+    "nome": "Entrada da empresa antes do pagamento",
+    "regra": "imissao (?:provisoria|na posse|liminar)|deposito previo|avaliacao previa"
+   },
+   {
+    "nome": "Prazo para pedir",
+    "regra": "prescric|decadenc"
+   },
+   {
+    "nome": "Construção embaixo da rede",
+    "regra": "demolic|demolitori|edificac|construcao|faixa de seguranca|reintegracao"
+   },
+   {
+    "nome": "Mudança do poste ou da rede",
+    "regra": "remocao|deslocamento|realoca|retirada"
+   },
+   {
+    "nome": "Desvalorização do resto do terreno",
+    "regra": "desvaloriza|remanescente|depreciac"
+   },
+   {
+    "nome": "Honorários do advogado",
+    "regra": "honorarios"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [
+   56
+  ],
+  "temas": [
+   282,
+   472,
+   1072,
+   1298
+  ],
+  "stf": {},
+  "vigiar": "servidao administrativa|linhas? de transmissao"
+ },
+ {
+  "slug": "regras-do-condominio",
+  "titulo": "Regras do condomínio e da associação de moradores",
+  "area": "Imobiliário",
+  "pergunta": "Quando valem as multas, proibições e taxas impostas pelo condomínio ou pela associação de moradores?",
+  "apelidos": "multa de condomínio, regimento interno, convenção, morador antissocial, expulsar morador, cachorro no apartamento, animal de estimação, Airbnb, aluguel por temporada, assembleia, síndico, obra na fachada, varanda, garagem, área comum, associação de moradores",
+  "pesquisa": "condomínio multa convenção regimento interno",
+  "tambem": [
+   "condômino antissocial",
+   "condomínio animal de estimação",
+   "condomínio locação por temporada",
+   "condomínio plataforma digital hospedagem",
+   "condomínio alteração de fachada",
+   "assembleia condominial nulidade quórum",
+   "condomínio multa direito de defesa",
+   "associação de moradores taxa não associado",
+   "condomínio obra irregular área comum"
+  ],
+  "filtros": {},
+  "noTitulo": "(?=[^]*condomin)(?=[^]*(?:\\bmultas?\\b(?! (?:diaria|cominatoria|contratual|do art))|penalidade|convenc|regiment|regulament|assemble|antissocial|anti-social|fachada|anima(?:l|is)\\b|cachorr|\\bpets?\\b|temporada|airbnb|hospedagem|curta|garagem|areas? comu(?:m|ns)|proib|\\bobras?\\b|envidracamento|sacada))|(?=[^]*(?:associacao|loteamento|associativa))(?=[^]*(?:taxas?|contribuic|mensalidade|nao associad|associativa))",
+  "noTexto": "convenc|regiment|regulament|assembleia|antissocial|anti-social|fachada|1\\.?336|1\\.?337|associacao de (?:moradores|proprietarios)|nao associad|area comum|anima(?:l|is) (?:de estimacao|domestic)",
+  "foraDoTitulo": "(?<!clausula )\\bpenal\\b|\\bcrimes?\\b|trabalhist|hidrometro|tarifa|extincao de condominio|condominio\\. extincao|vicios? (?:construtivos?|de construcao)|penhora|\\bfurto|tributari|desapropriac|fornecimento de (?:energia|gas|glp|agua)|incorporac|construtora|arbitramento de alugue|inventario|execucao fiscal|securitari|uniao estavel|conflito (?:negativo )?de competencia|^(?![^]*(?:associa|convenc|regiment|infrac|antissocial|penalidade|assembl|contumaz|inadimplencia reiterada))[^]*(?:taxas?|cotas?|quotas?|despesas?|debitos?|contribuic\\w+) (?:de )?condomin",
+  "lados": {
+   "favor": "Valeu a regra, a multa ou a taxa",
+   "contra": "Afastaram a regra, a multa ou a taxa"
+  },
+  "partes": {
+   "autor": "condominio|associacao",
+   "reu": "condomin[oa]s?|proprietari[oa]s?|morador(?:a|es)?|locatari[oa]s?",
+   "invertido": "anulatoria|nulidade|inexistencia|inexigibilidade|declaratoria|anulacao"
+  },
+  "nomes": {
+   "autor": "Condomínio ou associação",
+   "reu": "Morador ou proprietário"
+  },
+  "recortes": [
+   {
+    "nome": "Multa e direito de defesa",
+    "regra": "\\bmultas?\\b"
+   },
+   {
+    "nome": "Morador antissocial",
+    "regra": "antissocial|anti-social|1\\.?337|expuls"
+   },
+   {
+    "nome": "Animais",
+    "regra": "\\banima(?:l|is)\\b|cachorr|\\bcaes\\b|\\bpets?\\b"
+   },
+   {
+    "nome": "Airbnb e aluguel por temporada",
+    "regra": "airbnb|temporada|plataforma|curt[ao] (?:prazo|periodo|duracao)"
+   },
+   {
+    "nome": "Obra e fachada",
+    "regra": "fachada|\\bobras?\\b|sacada|envidracamento"
+   },
+   {
+    "nome": "Assembleia e votação",
+    "regra": "assembleia|quorum"
+   },
+   {
+    "nome": "Garagem e área comum",
+    "regra": "garagem|areas? comu(?:m|ns)"
+   },
+   {
+    "nome": "Taxa de associação de moradores",
+    "regra": "associacao de moradores|nao associad|\\b882\\b|\\b492\\b"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [
+   260
+  ],
+  "temas": [
+   882,
+   1443
+  ],
+  "stf": {
+   "RG": [
+    492
+   ]
+  },
+  "vigiar": "convencao (?:de|do) condominio|associac\\w+ de moradores|condomino antissocial"
+ },
+ {
+  "slug": "acidente-de-onibus",
+  "titulo": "Passageiro ferido em ônibus ou aplicativo",
+  "area": "Consumidor",
+  "pergunta": "A empresa de transporte paga pelo acidente com o passageiro?",
+  "apelidos": "queda dentro do ônibus, freada brusca, porta do ônibus, assalto no ônibus, Uber, 99, táxi, trem, metrô, van, excursão, assédio no transporte, Súmula 187 do STF, contrato de transporte",
+  "pesquisa": "transporte de passageiros acidente responsabilidade objetiva",
+  "tambem": [
+   "acidente ônibus passageiro indenização",
+   "queda interior do coletivo passageira",
+   "contrato de transporte cláusula de incolumidade",
+   "assalto ônibus indenização",
+   "importunação sexual transporte coletivo",
+   "assalto transporte coletivo",
+   "transporte por aplicativo acidente passageiro",
+   "transporte coletivo culpa de terceiro fortuito interno",
+   "acidente trem passageiro",
+   "transporte ferroviário passageiro indenização",
+   "Uber responsabilidade passageiro danos"
+  ],
+  "filtros": {},
+  "noTitulo": "passageir|transporte (?:coletivo|rodoviario|ferroviario|publico|urbano|escolar|de pessoas|interestadual|intermunicipal|por aplicativo|remunerado|oneroso)|contrato de transporte|\\bonibus\\b|\\bcoletivo\\b|metro(?:viari|politan)|ferroviari|\\bmetro\\b|\\btrem\\b|empresa de transporte|\\buber\\b|aplicativo de transporte|incolumidade",
+  "noTexto": "passageir|usuari[oa]s?|transporte (?:publico )?coletivo",
+  "foraDoTitulo": "\\bpenal\\b|\\bcrime|aereo|aeronave|\\bvoo|bagagem|tributari|\\bicms\\b|\\biss(?:qn)?\\b|licitac|apreens|auto(?:s)? de infracao|obrigacao de (?:nao )?fazer|acao de cobranca|seguro de veiculo|motorista de aplicativo|por passageiros? contra|regressiva|protecao veicular|inconstitucional|atraso (?:na|no|de|da)|taxi(?:sta)? impedid|homicidio|delito|mandado de seguranca|parceria para transporte|impossibilidade de embarque|(?:problemas?|pane) mecanic|viagem interrompida|bloqueio de rodovia|ciclista|faixa de pedestre|em via publica\\. onibus|concurso publico|licenca|\\brecusa de transporte|clandestin|previdenci|auxilio|dpvat|trabalhista|descredenciamento|descadastr|motorista parceiro|gratuidade|passe livre|tarifa|carga",
+  "lados": {
+   "favor": "Mandaram a empresa indenizar",
+   "contra": "Livraram a empresa"
+  },
+  "partes": {
+   "autor": "passageir[oa]s?|vitimas?|familiares|consumidor(?:a|es)?",
+   "reu": "transportadora|empresa|concessionaria|segurador[ae]s?|municipio|companhia"
+  },
+  "nomes": {
+   "autor": "Passageiro ou família",
+   "reu": "Empresa ou seguradora"
+  },
+  "recortes": [
+   {
+    "nome": "Queda ou freada dentro do ônibus",
+    "regra": "\\bqueda|\\bcaiu\\b|frea(?:da|gem|r )|solavanco|quebra-?molas|lombada|embarque|desembarque|\\bportas?\\b"
+   },
+   {
+    "nome": "Culpa de outro motorista",
+    "regra": "(?:culpa|fato)[^.;]{0,30}terceir|sumula 187|735"
+   },
+   {
+    "nome": "Assalto ou violência no transporte",
+    "regra": "assalt|\\broub|assedio|arma de fogo|pedra|importunacao|estupro"
+   },
+   {
+    "nome": "Uber, 99 e outros aplicativos",
+    "regra": "aplicativo|\\buber\\b|\\b99\\b|plataforma"
+   },
+   {
+    "nome": "Trem e metrô",
+    "regra": "\\btrem\\b|metro(?:viari|politan)|\\bmetro\\b|ferrovi|\\bestacao\\b"
+   },
+   {
+    "nome": "Culpa do passageiro",
+    "regra": "culpa (?:exclusiva|concorrente)[^.;]{0,40}(?:vitima|passageir|autora?|consumidor)|culpa concorrente|cinto de seguranca"
+   },
+   {
+    "nome": "Seguradora e desconto do DPVAT",
+    "regra": "segurador|dpvat|seguro obrigatorio"
+   },
+   {
+    "nome": "Pensão, morte e sequelas",
+    "regra": "pensao|pensionamento|\\bmorte\\b|falecimento|obito|estetic"
+   }
+  ],
+  "enunciados": [
+   356
+  ],
+  "sumulas": [
+   145
+  ],
+  "temas": [],
+  "stf": {},
+  "vigiar": "transporte (?:coletivo|rodoviario|terrestre|de pessoas|de passageiros)[^.]{0,120}(?:indeniz|responsab|acidente)|(?:acidente|dano)[^.]{0,80}passageir"
+ },
+ {
+  "slug": "pequena-propriedade-rural",
+  "titulo": "Sítio da família: pode ser penhorado?",
+  "area": "Processo civil",
+  "pergunta": "A pequena propriedade rural pode ser penhorada?",
+  "apelidos": "roça, terra, chácara, lavoura, agricultor, módulo fiscal, Tema 1234, Tema 961, hipoteca do sítio, cédula rural, art. 833, VIII, do CPC, impenhorabilidade de imóvel rural",
+  "pesquisa": "pequena propriedade rural impenhorabilidade",
+  "tambem": [
+   "imóvel rural quatro módulos fiscais penhora",
+   "pequena propriedade rural hipoteca garantia",
+   "pequena propriedade rural exploração familiar ônus da prova",
+   "propriedade rural trabalhada pela família penhora",
+   "Tema 1234 propriedade rural",
+   "Tema 961 propriedade rural",
+   "imóvel rural art. 833, VIII impenhorabilidade",
+   "pequena propriedade rural alienação fiduciária"
+  ],
+  "filtros": {},
+  "noTitulo": "propriedade rural|imovel rural|modulos? (?:fisca|rura)|impenhorab|gleba",
+  "noTexto": "pequena propriedade rural|pequena propriedade[^.;]{0,30}rural|(?:833|649)[^.;]{0,8}viii|propriedade rural[^.;]{0,60}impenhor",
+  "foraDoTitulo": "\\bpenal\\b|previdenci|aposentadoria|usucapiao|\\bitr\\b|desapropria",
+  "lados": {
+   "favor": "Protegeram o sítio",
+   "contra": "Permitiram a penhora"
+  },
+  "partes": {
+   "autor": "executad[oa]s?|devedor(?:a|es)?|agricultor(?:a|es)?",
+   "reu": "exequentes?|credor(?:a|es)?|bancos?|instituicao financeira|cooperativa|fazenda|uniao|estado"
+  },
+  "nomes": {
+   "autor": "Dono do sítio",
+   "reu": "Quem cobra"
+  },
+  "recortes": [
+   {
+    "nome": "Prova de que a família trabalha",
+    "regra": "onus|(?:prova|comprov|demonstr)[a-z]*[^.;]{0,80}(?:famil|explora|trabalh|subsist)|1\\.?234"
+   },
+   {
+    "nome": "Tamanho: até 4 módulos fiscais",
+    "regra": "modulos?|961"
+   },
+   {
+    "nome": "Dado em garantia ou hipoteca",
+    "regra": "hipotec|garantia (?:real|hipotecaria)|dad[oa] em garantia"
+   },
+   {
+    "nome": "Alienação fiduciária",
+    "regra": "alienacao fiduciaria|fiduciari|9\\.?514"
+   },
+   {
+    "nome": "Mais de um terreno",
+    "regra": "(?:mais de um|outr[oa]s?|vari[oa]s|demais) (?:imove(?:l|is)|terrenos?|propriedades?)|continu[oa]s|contigu"
+   },
+   {
+    "nome": "Família não mora no local",
+    "regra": "(?:moradia|resid)[a-z]*"
+   },
+   {
+    "nome": "Terra arrendada",
+    "regra": "arrenda|parceria (?:agricola|rural)|locac"
+   },
+   {
+    "nome": "Proteção pedida tarde",
+    "regra": "preclus|ordem publica|a qualquer tempo|coisa julgada"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [
+   1234
+  ],
+  "stf": {
+   "RG": [
+    961
+   ]
+  },
+  "vigiar": "pequena propriedade rural|imove(?:l|is) rura(?:l|is)[^.]{0,80}penhor"
+ },
+ {
+  "slug": "penhora-do-faturamento",
+  "titulo": "Penhora do faturamento e das quotas da empresa",
+  "area": "Processo civil",
+  "pergunta": "A empresa pode ter parte do faturamento penhorada?",
+  "apelidos": "penhora de vendas, percentual da receita, maquininha, recebíveis de cartão, cotas sociais, quotas do sócio, máquinas, administrador judicial, Tema 769, art. 866 do CPC",
+  "pesquisa": "penhora sobre faturamento da empresa",
+  "tambem": [
+   "penhora faturamento percentual",
+   "penhora faturamento esgotamento excepcional",
+   "Tema 769 penhora faturamento",
+   "penhora de quotas sociais sócio",
+   "penhora recebíveis cartão de crédito",
+   "penhora máquinas equipamentos empresa impenhorabilidade",
+   "penhora faturamento administrador",
+   "penhora créditos operadoras de cartão",
+   "penhora de cotas sociais affectio societatis"
+  ],
+  "filtros": {},
+  "noTitulo": "faturamento|(?:quotas?|cotas?)(?: (?:sociais|social|de sociedade|societari|do socio|de socio|da sociedade|pertencentes|de capital))|recebiveis|cart(?:ao|oes) de credito|administradoras? de cart|penhora[^;]{0,60}(?:\\bmaquin|\\bequipament|\\breceita)|penhora[^.;]{0,40}credito|receita bruta",
+  "noTexto": "penhora",
+  "foraDoTitulo": "\\bpenal\\b|\\bcrime|improbidade|bem de familia|poupanca|salari|execucao de alimentos|fundos? de investimento|consorcio|rosto dos autos|precatori|\\bpis\\b|cofins",
+  "lados": {
+   "favor": "Permitiram a penhora",
+   "contra": "Negaram ou reduziram a penhora"
+  },
+  "partes": {
+   "autor": "exequentes?|credor(?:a|es)?|bancos?|instituicao financeira|cooperativa|fazenda|uniao|estado|municipio",
+   "reu": "executad[oa]s?|devedor(?:a|es)?|empresa|soci[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem cobra",
+   "reu": "Empresa ou sócio devedor"
+  },
+  "recortes": [
+   {
+    "nome": "Percentual do faturamento",
+    "regra": "faturamento[^.;]{0,120}(?:percentual|%|por cento)|(?:percentual|%|por cento)[^.;]{0,120}faturamento"
+   },
+   {
+    "nome": "Procurar outros bens antes",
+    "regra": "esgota|exauri|outros bens|inexistencia de (?:outros )?bens|excepcional|ordem (?:legal|preferencial|de preferencia)"
+   },
+   {
+    "nome": "Quotas do sócio",
+    "regra": "(?:quotas?|cotas?) (?:sociais|social|do socio|societari|de)|affectio"
+   },
+   {
+    "nome": "Vendas no cartão",
+    "regra": "cart(?:ao|oes)|recebiveis"
+   },
+   {
+    "nome": "Máquinas e equipamentos",
+    "regra": "maquin|equipament"
+   },
+   {
+    "nome": "Dívida de imposto",
+    "regra": "execuc(?:ao|oes) fisca|divida ativa|fazenda"
+   },
+   {
+    "nome": "Risco de parar a empresa",
+    "regra": "inviabili|continuidade|atividade empresarial|menor onerosidade|preservacao da empresa|menos gravos"
+   },
+   {
+    "nome": "Administrador e prestação de contas",
+    "regra": "administrador|depositari|plano de (?:administracao|pagamento)"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [
+   769,
+   1409
+  ],
+  "stf": {},
+  "vigiar": "penhora[^.]{0,60}(?:faturamento|quotas? socia|cotas? socia|recebiveis)|faturamento[^.]{0,60}penhora"
+ },
+ {
+  "slug": "prazo-e-feriado",
+  "titulo": "Prazo perdido, feriado e sistema fora do ar",
+  "area": "Processo civil",
+  "pergunta": "Recurso entregue fora do prazo ainda pode ser aceito?",
+  "apelidos": "recurso intempestivo, intempestividade, perdi o prazo, recurso atrasado, feriado local, Lei 14.939/2024, comprovação do feriado, ponto facultativo, carnaval, Corpus Christi, sistema fora do ar, indisponibilidade do eproc, justa causa, art. 223, art. 1.003 § 6º do CPC, doença do advogado, devolução do prazo, reabertura do prazo, dias úteis, contagem do prazo, intimação",
+  "pesquisa": "intempestividade recurso feriado local comprovação",
+  "tambem": [
+   "feriado local Lei 14.939/2024 comprovação",
+   "feriado local comprovação posterior intempestividade",
+   "indisponibilidade do sistema prorrogação do prazo recurso",
+   "justa causa doença do advogado prazo recursal",
+   "devolução do prazo justa causa art. 223",
+   "recurso intempestivo sistema eproc prazo",
+   "intempestividade recurso intimação eletrônica prazo",
+   "suspensão do expediente forense comprovação recurso",
+   "apelação intempestiva prazo quinze dias úteis",
+   "intempestividade ponto facultativo",
+   "reabertura do prazo recursal nulidade da intimação",
+   "agravo de instrumento intempestivo pedido de reconsideração"
+  ],
+  "filtros": {},
+  "noTitulo": "tempestiv|feriado|(?:restituicao|devolucao|reabertura|prorrogacao|suspensao|perda) d[eo]s? prazos?|justa causa|indisponibilidade d[oe] sistema|prazo recursal|fora do prazo",
+  "noTexto": "intempestiv|tempestividade|feriado|prazo recursal|justa causa",
+  "foraDoTitulo": "\\bpenal\\b|criminal|crime|habeas corpus|trafico|trabalhist|contestacao intempestiva|revelia|estelionato|homicidio|roubo|\\bcpp\\b|roubo|furto|despedida|demissao|exclusao de (?:associado|socio)|improbidade|deserc|protetiv",
+  "lados": {
+   "favor": "Aceitaram o recurso ou reabriram o prazo",
+   "contra": "Mantiveram a perda do prazo"
+  },
+  "partes": {
+   "autor": "recorrente|apelante|agravante|embargante",
+   "reu": "recorrid[oa]|apelad[oa]|agravad[oa]|embargad[oa]"
+  },
+  "nomes": {
+   "autor": "Quem perdeu o prazo",
+   "reu": "Outro lado"
+  },
+  "recortes": [
+   {
+    "nome": "Feriado local",
+    "regra": "feriado|ponto facultativo|14\\.?939|1\\.?003,? ?§ ?6"
+   },
+   {
+    "nome": "Lei 14.939/2024",
+    "regra": "14\\.?939"
+   },
+   {
+    "nome": "Sistema fora do ar",
+    "regra": "indisponibilidade|instabilidade|fora do ar|falha (?:no|do) sistema|problemas? tecnicos?"
+   },
+   {
+    "nome": "Doença e outras justificativas",
+    "regra": "justa causa|atestado|doenca|enfermidade|art\\.? ?223|problemas? de saude|forca maior"
+   },
+   {
+    "nome": "Falha ou dúvida na intimação",
+    "regra": "intimacao|diario (?:da justica|de justica)|publicacao|djen"
+   },
+   {
+    "nome": "Prazo mostrado pelo sistema",
+    "regra": "data (?:informada|sugerida|final|indicada|constante)[^.;]{0,40}sistema|boa.fe|confianca|informac[^.;]{0,30}(?:sistema|eproc|projudi|pje|tribunal)|evento"
+   },
+   {
+    "nome": "Pedido de reconsideração e embargos",
+    "regra": "reconsideracao|embargos de declaracao (?:intempestivos|nao conhecidos)|interrup"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [
+   1180
+  ],
+  "stf": {},
+  "vigiar": "feriado local|comprovacao d[oe] feriado|14\\.939|indisponibilidade do sistema|(?:in)?tempestividade d[oe]s? recurso"
+ },
+ {
+  "slug": "agravo-de-instrumento",
+  "titulo": "Que decisões aceitam recurso na hora",
+  "area": "Processo civil",
+  "pergunta": "Quando cabe agravo de instrumento contra uma decisão do juiz no meio do processo?",
+  "apelidos": "agravo de instrumento, art. 1.015 do CPC, rol taxativo, taxatividade mitigada, Tema 988, decisão interlocutória, recurso contra decisão no meio do processo, recorrer antes da sentença, preliminar de apelação, Tema 1022, recuperação judicial, indeferimento de prova, competência, valor da causa, urgência",
+  "pesquisa": "agravo de instrumento cabimento art. 1.015 taxatividade mitigada",
+  "tambem": [
+   "agravo de instrumento rol taxativo art. 1.015 não conhecimento",
+   "taxatividade mitigada urgência inutilidade apelação Tema 988",
+   "agravo de instrumento indeferimento de prova pericial art. 1.015",
+   "agravo de instrumento competência taxatividade mitigada",
+   "agravo de instrumento cabimento recuperação judicial Tema 1022",
+   "agravo de instrumento cabimento cumprimento de sentença art. 1.015 parágrafo único",
+   "agravo de instrumento valor da causa rol art. 1.015",
+   "agravo de instrumento ilegitimidade passiva rejeição cabimento",
+   "agravo de instrumento prescrição mérito do processo cabimento art. 1.015",
+   "agravo de instrumento ônus da prova cabimento art. 1.015",
+   "agravo de instrumento despacho sem conteúdo decisório"
+  ],
+  "filtros": {},
+  "noTitulo": "1\\.?015|taxativ|cabimento d[eo] (?:recurso de )?agravo de instrumento|agravo de instrumento[^.;]{0,30}(?:nao cabimento|descabimento|cabimento|incabivel|cabivel)|(?:des)?cabimento|incabivel|988|1\\.?022\\b.{0,30}(?:recuperacao|repetitivo)|rol legal|decisao (?:nao )?(?:agravavel|recorrivel)",
+  "noTexto": "1\\.?015|taxatividade mitigada|tema (?:repetitivo )?(?:n\\.? ?)?(?:988|1\\.?022)",
+  "foraDoTitulo": "\\bpenal\\b(?! por)|criminal|crime|habeas corpus|trabalhist|rol da ans|\\bans\\b|plano de saude",
+  "lados": {
+   "favor": "Cabe agravo de instrumento",
+   "contra": "Não cabe agravo de instrumento"
+  },
+  "partes": {
+   "autor": "agravante|recorrente",
+   "reu": "agravad[oa]|recorrid[oa]"
+  },
+  "nomes": {
+   "autor": "Quem recorreu da decisão",
+   "reu": "Outro lado"
+  },
+  "recortes": [
+   {
+    "nome": "Urgência (Tema 988)",
+    "regra": "taxatividade mitigada|988|urgencia|inutilidade"
+   },
+   {
+    "nome": "Provas",
+    "regra": "prova (?:pericial|testemunhal|oral|documental|emprestada)|producao (?:de|da) provas?|pericia|onus da prova|quesito|perito"
+   },
+   {
+    "nome": "Competência do juízo",
+    "regra": "competencia|foro"
+   },
+   {
+    "nome": "Execução e cumprimento de sentença",
+    "regra": "execucao|cumprimento de sentenca|liquidacao|paragrafo unico"
+   },
+   {
+    "nome": "Recuperação judicial e falência",
+    "regra": "recuperacao judicial|falencia|falimentar|1\\.?022"
+   },
+   {
+    "nome": "Valor da causa e custas",
+    "regra": "valor da causa|gratuidade|justica gratuita|custas"
+   },
+   {
+    "nome": "Prescrição, partes e outros pedidos de mérito",
+    "regra": "prescric|decadencia|ilegitimidade|legitimidade|litisconsor|intervencao de terceiro|merito do processo"
+   },
+   {
+    "nome": "Despacho ou recurso errado",
+    "regra": "despacho|conteudo decisorio|erro grosseiro|fungibilidade"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [
+   988,
+   1022,
+   1267,
+   1281
+  ],
+  "stf": {},
+  "vigiar": "agravo de instrumento.*(?:cabi|1\\.015|recorr)|art\\.? ?1\\.015"
+ },
+ {
+  "slug": "conta-errada-na-execucao",
+  "titulo": "Conta errada na cobrança da sentença",
+  "area": "Processo civil",
+  "pergunta": "A conta da cobrança está com valor a mais: ainda dá para corrigir?",
+  "apelidos": "excesso de execução, cálculo errado, erro de cálculo, erro material, planilha, memória de cálculo, contadoria judicial, impugnação ao cumprimento de sentença, art. 525 § 4º, art. 524, embargos à execução, art. 917, valor incontroverso, coisa julgada, juros e correção diferentes da sentença, homologação dos cálculos, preclusão",
+  "pesquisa": "excesso de execução cumprimento de sentença impugnação cálculo",
+  "tambem": [
+   "excesso de execução demonstrativo discriminado valor que entende correto",
+   "erro de cálculo preclusão coisa julgada execução",
+   "excesso de execução contadoria judicial cálculos",
+   "cumprimento de sentença critérios de cálculo coisa julgada título executivo",
+   "excesso de execução rejeição liminar art. 525",
+   "excesso de execução embargos à execução memória de cálculo art. 917",
+   "cálculos homologados erro material preclusão",
+   "excesso de execução matéria de ordem pública",
+   "contadoria judicial presunção cálculos cumprimento de sentença",
+   "impugnação ao cumprimento de sentença acolhida parcialmente honorários excesso"
+  ],
+  "filtros": {},
+  "noTitulo": "excesso (?:de|na) (?:execucao|cobranca)|erros? (?:material )?(?:de|no|nos|do) calculos?|contadoria|contador judicial|calculos? (?:homologad|do contador|da contadoria|judicia|apresentad)|homologacao d[eo]s? calculos?|(?:planilha|memoria|demonstrativo) (?:discriminad[oa] )?(?:e atualizad[oa] )?d[eo]s? (?:calculos?|debito)|criterios? de calculo|valor que (?:entende|reputa)",
+  "noTexto": "excesso de execucao|calculo|contadoria",
+  "foraDoTitulo": "\\bpenal\\b(?! por)|(?:criminal)|crime|habeas corpus|trabalhist|pre\\W{0,3}executi?vi?dade|execucao fiscal|monitoria|busca e apreensao",
+  "lados": {
+   "favor": "Corrigiram a conta ou mandaram conferir",
+   "contra": "Mantiveram a conta cobrada"
+  },
+  "partes": {
+   "autor": "executad[oa]s?|devedor(?:a|es)?|impugnante|embargante",
+   "reu": "exequentes?|credor(?:a|es)?|impugnad[oa]|embargad[oa]"
+  },
+  "nomes": {
+   "autor": "Quem está sendo cobrado",
+   "reu": "Quem cobra"
+  },
+  "recortes": [
+   {
+    "nome": "Falta da conta com o valor certo",
+    "regra": "valor (?:que )?(?:entende|reputa|correto|considera)|demonstrativo discriminado|art\\.? ?525,? ?§ ?[45]|917,? ?§ ?[34]|rejeicao liminar|535,? ?§ ?2|475-?l"
+   },
+   {
+    "nome": "Conta tem de seguir a sentença",
+    "regra": "coisa julgada|titulo (?:executivo )?judicial|fidelidade"
+   },
+   {
+    "nome": "Erro de conta e preclusão",
+    "regra": "erros? (?:material|de calculo|aritmetico)|preclus|ordem publica"
+   },
+   {
+    "nome": "Contador judicial e perícia",
+    "regra": "contadoria|contador|pericia|perito"
+   },
+   {
+    "nome": "Juros e correção",
+    "regra": "juros|correcao monetaria|selic|\\btr\\b|ipca|inpc"
+   },
+   {
+    "nome": "Honorários de advogado",
+    "regra": "honorarios|sucumbencia"
+   },
+   {
+    "nome": "Cobrança contra o governo",
+    "regra": "fazenda publica|precatorio|\\brpv\\b|municipio|estado de|inss|uniao"
+   },
+   {
+    "nome": "Contrato, cheque e outros títulos",
+    "regra": "embargos (?:a|do) execu|titulo (?:executivo )?extrajudicial|cedula de credito|917"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [
+   519
+  ],
+  "temas": [
+   408,
+   410,
+   672,
+   673
+  ],
+  "stf": {
+   "RG": [
+    1360
+   ]
+  },
+  "vigiar": "excesso de execucao|erro de calculo|contadoria judicial|memoria de calculo"
+ },
+ {
+  "slug": "juros-e-correcao-da-condenacao",
+  "titulo": "Juros e correção da condenação",
+  "area": "Processo civil",
+  "pergunta": "A Selic vale como juros e correção da condenação?",
+  "apelidos": "Selic, INPC, IPCA, IPCA-E, TR, juros de 1% ao mês, juros de mora, correção monetária, atualização do valor, art. 406 do Código Civil, Lei 14.905/2024, consectários legais, dívida da Fazenda Pública, EC 113, dano moral desde quando",
+  "pesquisa": "juros de mora correção monetária taxa Selic condenação",
+  "tambem": [
+   "taxa Selic art. 406 Código Civil Lei 14.905/2024",
+   "Tema 1368 Selic juros de mora",
+   "consectários legais Selic INPC juros 1% ao mês",
+   "consectários legais Fazenda Pública Tema 905 Tema 810",
+   "Emenda Constitucional 113/2021 Selic Fazenda Pública",
+   "Emenda Constitucional 136/2025 Selic juros",
+   "juros de mora termo inicial evento danoso Súmula 54",
+   "correção monetária arbitramento dano moral Súmula 362",
+   "consectários legais matéria de ordem pública alteração de ofício"
+  ],
+  "filtros": {},
+  "noTitulo": "selic|consectari|juros (?:de mora|moratorios|legais)|correcao monetaria|atualizacao monetaria|encargos moratorios|14\\.?905|1\\.?368|\\bec (?:n\\. )?1(?:13|36)",
+  "noTexto": "^(?=[^]*juros)(?=[^]*(?:selic|correcao monetaria|14\\.?905|termo inicial|ipca|inpc))",
+  "foraDoTitulo": "(?<!clausula )\\bpenal\\b|poupanca|expurgo|revisional|juros remuneratorios|abusiv|capitalizac|comissao de permanencia|imposto de renda|\\birpj\\b|\\bcsll\\b|\\bpis\\b|execucao fiscal|cedula|contratos? bancarios?|precatorio|improbidade|desapropria|falencia|recuperacao judicial|eletrobras|emprestimo compulsorio|fgts",
+  "lados": {
+   "favor": "Aplicaram a Selic",
+   "contra": "Valeu outro índice ou taxa"
+  },
+  "partes": {
+   "autor": "exequentes?|credor(?:a|es)?|autor(?:a|es)?|parte autora|consumidor(?:a|es)?|segurad[oa]s?|servidor(?:a|es)?",
+   "reu": "executad[oa]s?|devedor(?:a|es)?|re|reu|reus|fazenda publica|estado(?: de santa catarina)?|municipio|uniao|inss|autarquia|banco|seguradora|concessionaria|requerid[oa]"
+  },
+  "nomes": {
+   "autor": "Quem recebe",
+   "reu": "Quem paga"
+  },
+  "recortes": [
+   {
+    "nome": "Dívida entre particulares",
+    "regra": "\\b406\\b|14\\.?905|1\\.?368"
+   },
+   {
+    "nome": "Poder público condenado",
+    "regra": "fazenda publica|1o?-f|9\\.?494|\\b905\\b|\\b810\\b|emenda constitucional|\\bec (?:n\\. ?)?1\\d\\d"
+   },
+   {
+    "nome": "Emenda 136 de 2025",
+    "regra": "136/2025|\\bec (?:n\\. ?|n ?)?136|1\\.?484|1\\.?457"
+   },
+   {
+    "nome": "Desde quando contam os juros",
+    "regra": "termo (?:inicial|a quo)|evento danoso|sumula (?:n\\. ?)?54|a partir da citacao|desde a citacao"
+   },
+   {
+    "nome": "Correção do dano moral",
+    "regra": "\\b362\\b|arbitramento"
+   },
+   {
+    "nome": "Sentença final já dizia outro índice",
+    "regra": "coisa julgada|transito em julgado|1\\.?170|1\\.?361|titulo (?:executivo|judicial)"
+   },
+   {
+    "nome": "Juiz mudou sem ninguém pedir",
+    "regra": "de oficio|ex officio|ordem publica|reformatio in pejus"
+   },
+   {
+    "nome": "Benefício do INSS",
+    "regra": "previdenciari|\\binss\\b|acidentari"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [
+   43,
+   54,
+   204,
+   362
+  ],
+  "temas": [
+   112,
+   176,
+   235,
+   905,
+   1368,
+   1426
+  ],
+  "stf": {
+   "RG": [
+    810,
+    1170,
+    1361,
+    1419,
+    1457,
+    1484
+   ]
+  },
+  "vigiar": "\\bselic\\b[^.]{0,120}(?:condenac|civil|fazenda publica|juros de mora)|juros (?:de mora|moratorios)[^.]{0,120}(?:condenac|fazenda publica|termo inicial|citacao|evento danoso)|consectarios legais"
+ },
+ {
+  "slug": "precatorio-e-rpv",
+  "titulo": "Precatório e pequeno valor (RPV)",
+  "area": "Administrativo",
+  "pergunta": "Dá para receber do poder público por RPV, sem esperar a fila do precatório?",
+  "apelidos": "requisição de pequeno valor, fila do precatório, dívida do governo, dívida do estado, dívida da prefeitura, art. 100 da Constituição, sequestro de verba, prioridade por idade ou doença, fracionamento, honorários separados, juros do precatório",
+  "pesquisa": "requisição de pequeno valor RPV precatório",
+  "tambem": [
+   "precatório requisição de pequeno valor limite",
+   "RPV limite lei municipal",
+   "RPV lei estadual limite trânsito em julgado",
+   "fracionamento de precatório vedação saldo complementar",
+   "honorários sucumbenciais RPV autônoma",
+   "honorários contratuais destaque RPV",
+   "precatório juros de mora período de graça",
+   "precatório preferência idoso",
+   "precatório doença grave",
+   "precatório sequestro de verbas",
+   "RPV sequestro prazo de pagamento"
+  ],
+  "filtros": {},
+  "noTitulo": "precatorio|\\brpv\\b|pequeno valor",
+  "noTexto": "precatorio|requisic(?:ao|oes) de pequeno valor|\\brpv\\b",
+  "foraDoTitulo": "(?<!clausula )\\bpenal\\b|furto|execucao fiscal|fundef|fundeb|improbidade|imposto de renda|penhora|compensac|art\\. 295|responsabilidade do cedente|pro soluto",
+  "lados": {
+   "favor": "Deram razão a quem recebe",
+   "contra": "Deram razão ao poder público"
+  },
+  "partes": {
+   "autor": "exequentes?|credor(?:a|es)?|autor(?:a|es)?|parte exequente|advogad[oa]s?|cessionari[oa]|impetrantes?|segurad[oa]|servidor(?:a|es)?",
+   "reu": "executad[oa]|fazenda publica|estado(?: de santa catarina)?|municipio|uniao|inss|autarquia|ente publico|devedor"
+  },
+  "nomes": {
+   "autor": "Quem recebe",
+   "reu": "Poder público"
+  },
+  "recortes": [
+   {
+    "nome": "Limite do pequeno valor",
+    "regra": "teto|limite|\\b87 do adct|salarios minimos|1\\.?231|\\b792\\b"
+   },
+   {
+    "nome": "Dividir a dívida",
+    "regra": "fracionamento|fracionar|\\b18\\b do stf|litiscons|individualiz"
+   },
+   {
+    "nome": "Honorários do advogado separados",
+    "regra": "honorarios (?:advocaticios )?(?:sucumbenciais|contratuais)|vinculante (?:n\\. ?)?47|destaque"
+   },
+   {
+    "nome": "Honorários na cobrança",
+    "regra": "1\\.?190|fixacao de honorarios|arbitramento de honorarios|85, ?§ ?7"
+   },
+   {
+    "nome": "Juros e correção até o pagamento",
+    "regra": "juros|correcao monetaria|selic"
+   },
+   {
+    "nome": "Prioridade por idade ou doença",
+    "regra": "doenca grave|idos[oa]|superprefer|preferencia"
+   },
+   {
+    "nome": "Bloqueio por falta de pagamento",
+    "regra": "sequestro|bloqueio"
+   },
+   {
+    "nome": "Venda do precatório",
+    "regra": "cessao|cession"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [
+   144,
+   311
+  ],
+  "temas": [
+   291,
+   292,
+   608,
+   1141,
+   1190,
+   1217,
+   1418,
+   1444,
+   1458
+  ],
+  "stf": {
+   "RG": [
+    18,
+    28,
+    96,
+    253,
+    361,
+    450,
+    598,
+    755,
+    792,
+    831,
+    1037,
+    1156,
+    1231,
+    1326,
+    1335,
+    1360
+   ],
+   "SV": [
+    17,
+    47
+   ]
+  },
+  "vigiar": "precatorio|requisic(?:ao|oes) de pequeno valor|\\brpv\\b"
+ },
+ {
+  "slug": "foro-e-competencia",
+  "titulo": "Cláusula de foro: em que cidade o processo corre",
+  "area": "Processo civil",
+  "pergunta": "Dá para derrubar a cláusula do contrato que escolhe a cidade do processo?",
+  "apelidos": "foro de eleição, cláusula de foro, comarca competente, onde entrar com a ação, art. 63 do CPC, Lei 14.879/2024, domicílio do réu, domicílio do consumidor, foro aleatório, competência territorial, contrato de adesão",
+  "pesquisa": "cláusula de eleição de foro validade",
+  "tambem": [
+   "foro de eleição contrato de adesão",
+   "foro de eleição relação de consumo",
+   "foro de eleição Lei 14.879/2024",
+   "foro de eleição abusividade domicílio do consumidor",
+   "foro de eleição contrato empresarial",
+   "foro aleatório Lei 14.879/2024",
+   "foro de eleição Súmula 33 de ofício",
+   "foro de eleição hipossuficiência",
+   "foro de eleição estrangeiro"
+  ],
+  "filtros": {},
+  "noTitulo": "eleicao de foro|eleicao do foro|foro (?:de eleicao|eleito|contratual|aleatorio)|14\\.?879|competencia (?:territorial|relativa)|incompetencia (?:territorial|relativa)|escolha (?:aleatoria|do foro|de foro)",
+  "noTexto": "eleicao (?:de|do) foro|foro (?:de eleicao|eleito|contratual)|14\\.?879",
+  "foraDoTitulo": "(?<!clausula )\\bpenal\\b|crime|prerrogativa de funcao|execucao fiscal|infancia|\\bguarda\\b|alimentos|divorcio|inventario|previdenciari|trabalhista|improbidade|violencia|sentenca coletiva|arbitragem|arbitral",
+  "lados": {
+   "favor": "Afastaram o foro do contrato",
+   "contra": "Fizeram valer o foro do contrato"
+  },
+  "partes": {
+   "autor": "exequentes?|autor(?:a|es)?|parte autora|requerente|consumidor(?:a|es)?|excepto",
+   "reu": "executad[oa]s?|reu|re|reus|requerid[oa]|parte (?:re|requerida)|excipiente|banco|seguradora|franqueadora"
+  },
+  "nomes": {
+   "autor": "Quem abriu o processo",
+   "reu": "Quem foi processado"
+  },
+  "recortes": [
+   {
+    "nome": "Lei 14.879 de 2024",
+    "regra": "14\\.?879"
+   },
+   {
+    "nome": "Contrato com consumidor",
+    "regra": "consumidor|consumo|consumerista|\\bcdc\\b"
+   },
+   {
+    "nome": "Contrato de adesão",
+    "regra": "adesao"
+   },
+   {
+    "nome": "Contrato entre empresas",
+    "regra": "empresari|interempresari|franquia|representacao comercial|distribuicao|fornecimento"
+   },
+   {
+    "nome": "Escolha de cidade sem ligação",
+    "regra": "aleatori|abusiv|sem (?:qualquer )?(?:vinculo|relacao|pertinencia)"
+   },
+   {
+    "nome": "Juiz mudou sem ninguém pedir",
+    "regra": "de oficio|ex officio|sumula (?:n\\. ?)?33"
+   },
+   {
+    "nome": "Foro em outro país",
+    "regra": "estrangeir|internacional"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [
+   33
+  ],
+  "temas": [],
+  "stf": {},
+  "vigiar": "eleicao de foro|foro de eleicao|14\\.?879"
+ },
+ {
+  "slug": "defensor-dativo",
+  "titulo": "Advogado dativo: quem paga e quanto",
+  "area": "Processo civil",
+  "pergunta": "O Estado tem de pagar o advogado dativo pela tabela da OAB?",
+  "apelidos": "defensor dativo, advogado nomeado pelo juiz, advogado de graça, curador especial, honorários do dativo, tabela da OAB, assistência judiciária, falta de defensoria",
+  "pesquisa": "honorários defensor dativo tabela OAB",
+  "tambem": [
+   "defensor dativo honorários Estado pagamento",
+   "advogado dativo honorários resolução majoração",
+   "defensor dativo honorários recursais",
+   "curador especial honorários dativo",
+   "execução honorários advogado dativo Estado",
+   "Tema 984 defensor dativo",
+   "defensor nomeado remuneração assistência judiciária",
+   "dativo honorários coisa julgada Estado não participou",
+   "assistente judiciário AJG honorários valor"
+  ],
+  "filtros": {},
+  "noTitulo": "^(?=.*(?:honorari|remunerac|verba))(?=.*(?:dativ|nomead|assistente judiciari|curador(?:a|ia)? especial))(?=.*(?:984|tabela|\\boab\\b|embargos de declaracao|agravo interno|responsabilidade do estado|22, § 1)|(?!.*(?:trafico|furto|roubo|estupro|homicidio|socioeducativ|medidas? protetiva|\\bcrimes?\\b|execucao penal|lesao corporal|ameaca|maria da penha|agravo de execucao)))",
+  "noTexto": "(?:honorari|remunerac|verba).{0,300}(?:dativ|nomead|curador)|(?:dativ|nomead|curador).{0,300}(?:honorari|remunerac|verba)",
+  "foraDoTitulo": "intimacao pessoal|absol[vu]|dosimetria|autoria|materialidade|insurgencia defensiva|recurso defensivo|recurso da defesa|sentenca condenatoria|desclassificac|regime inicial|regime prisional|insuficiencia (?:de provas|probatoria)|pena-base|pronuncia|execucao penal|citacao (?:por edital|editalicia)|negativa geral|busca (?:pessoal|domiciliar)|inventariante",
+  "lados": {
+   "favor": "Garantiram ou aumentaram o pagamento",
+   "contra": "Negaram ou não aumentaram o pagamento"
+  },
+  "partes": {
+   "autor": "advogad[oa]|defensor(?:a)?|curador(?:a)?|causidic[oa]",
+   "reu": "estado|ente publico|fazenda",
+   "invertido": "embargos a execucao|impugnacao"
+  },
+  "nomes": {
+   "autor": "Advogado dativo",
+   "reu": "Estado"
+  },
+  "recortes": [
+   {
+    "nome": "Tabela da OAB",
+    "regra": "tabela.{0,60}(?:oab|ordem dos advogados|conselho seccional)|tema (?:n\\. )?984"
+   },
+   {
+    "nome": "Tabela do tribunal",
+    "regra": "resolucao (?:cm|n|gp|do conselho|conjunta)"
+   },
+   {
+    "nome": "Processo criminal",
+    "regra": "penal|criminal|\\breu\\b.{0,40}crime"
+   },
+   {
+    "nome": "Honorários pelo recurso",
+    "regra": "honorarios recursais|atuacao (?:em grau recursal|nesta instancia|na fase recursal|em segund)|contrarrazo"
+   },
+   {
+    "nome": "Curador especial",
+    "regra": "curador(?:a)? especial"
+   },
+   {
+    "nome": "Estado que não participou",
+    "regra": "coisa julgada|nao (?:foi parte|participou|integrou)|1\\.?181"
+   },
+   {
+    "nome": "Somar com os honorários da causa",
+    "regra": "cumula"
+   },
+   {
+    "nome": "Cobrança do Estado",
+    "regra": "execucao de honorarios|embargos a execucao|cumprimento de sentenca|acao de cobranca|titulo executivo"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [],
+  "temas": [
+   984,
+   1181
+  ],
+  "stf": {
+   "RG": [
+    305,
+    978
+   ]
+  },
+  "vigiar": "\\bdativ[oa]s?\\b|advogado nomeado"
+ },
+ {
+  "slug": "prova-antes-do-processo",
+  "titulo": "Pedir prova antes do processo",
+  "area": "Processo civil",
+  "pergunta": "Dá para pedir documento ou perícia ao juiz antes de abrir o processo principal?",
+  "apelidos": "produção antecipada de provas, antecipação de prova, artigo 381 do CPC, perícia antes da ação, exibição de documento, ação de exibição, vistoria, prova antecipada, ação preparatória",
+  "pesquisa": "produção antecipada de provas interesse de agir",
+  "tambem": [
+   "produção antecipada de prova art. 381",
+   "ação de exibição de documentos autônoma cabimento",
+   "produção antecipada de provas honorários sucumbência",
+   "produção antecipada de provas recurso cabimento 382",
+   "produção antecipada de provas perícia vistoria",
+   "produção antecipada de provas exibição de documentos",
+   "produção antecipada de prova prescrição interrupção",
+   "ação autônoma exibição de documentos procedimento comum",
+   "produção antecipada de provas competência prevenção"
+  ],
+  "filtros": {},
+  "noTitulo": "(?:producao|medida|acao|cautelar).{0,20}antecipada de prova|antecipacao d[ea] prova|prova antecipada|exibicao de documento|acao de exibicao|acao exibitoria",
+  "noTexto": "^(?![\\s\\S]*(?:financeira|instituic(?:ao|oes) bancaria|bancari|1\\.?349\\.?453|tema (?:n\\.? ?)?648|camaras de direito comercial|\\bcontratos\\b|avenca|custo efetivo|exibicao d[eo] contrato|pasep|microfilm|emprestimo|cedula de credito|contrato de financiamento|\\bbanco\\b|casa bancaria|consignad))[\\s\\S]*(?:antecipada d[ea]s? prova|antecipacao d[ea] prova|exibicao)",
+  "foraDoTitulo": "conflito (?:negativo )?(?:de )?competencia|\\bpenal\\b|criminal|habeas corpus|bancari|\\bbanco\\b|instituic(?:ao|oes) financeira|acao revisional|cedula|consignado|poupanca|366 do cpp|estupro|depoimento especial",
+  "lados": {
+   "favor": "Admitiram o pedido de prova",
+   "contra": "Negaram ou limitaram o pedido"
+  },
+  "partes": {
+   "autor": "requerente|autor(?:a|es|as)?|promovente",
+   "reu": "re|reu|rea|requerid[oa]s?"
+  },
+  "nomes": {
+   "autor": "Quem pede a prova",
+   "reu": "Quem tem de entregar"
+  },
+  "recortes": [
+   {
+    "nome": "Perícia ou vistoria",
+    "regra": "pericia|pericial|vistoria"
+   },
+   {
+    "nome": "Entrega de documentos",
+    "regra": "exibicao"
+   },
+   {
+    "nome": "Pedido feito antes, fora da Justiça",
+    "regra": "requerimento (?:administrativo|previo|extrajudicial)|pedido (?:administrativo|previo|extrajudicial)|previa? (?:solicitacao|notificacao|requerimento|pedido)|notificacao extrajudicial"
+   },
+   {
+    "nome": "Quem paga os honorários",
+    "regra": "honorari|sucumb"
+   },
+   {
+    "nome": "Defesa e recurso",
+    "regra": "382|irrecorr|cabimento d[eo] (?:recurso|agravo|apelacao)"
+   },
+   {
+    "nome": "Prazo para processar",
+    "regra": "prescri|decadenc"
+   },
+   {
+    "nome": "Multa ou busca dos papéis",
+    "regra": "astreinte|multa cominatoria|busca e apreensao|multa diaria|372"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [
+   389
+  ],
+  "temas": [
+   42,
+   43,
+   915,
+   1000
+  ],
+  "stf": {},
+  "vigiar": "producao antecipada d[ea] prova(?!.*366)|exibicao de documento"
+ },
+ {
+  "slug": "execucao-fiscal-de-pequeno-valor",
+  "titulo": "Execução fiscal de valor baixo",
+  "area": "Tributário",
+  "pergunta": "O juiz pode encerrar a cobrança de imposto porque o valor é baixo?",
+  "apelidos": "execução fiscal de pequeno valor, valor irrisório, dívida ativa pequena, IPTU atrasado, falta de interesse de agir, R$ 10 mil, protesto da dívida, Tema 1184, Resolução 547 do CNJ",
+  "pesquisa": "execução fiscal baixo valor extinção interesse de agir",
+  "tambem": [
+   "execução fiscal Tema 1184 STF",
+   "execução fiscal Resolução CNJ 547",
+   "execução fiscal pequeno valor extinção de ofício",
+   "execução fiscal valor irrisório extinção",
+   "execução fiscal lei municipal valor mínimo ajuizamento",
+   "execução fiscal protesto prévio conciliação interesse de agir",
+   "execução fiscal Súmula 452",
+   "conselho profissional execução fiscal valor mínimo anuidades",
+   "execução fiscal baixo valor sem movimentação útil"
+  ],
+  "filtros": {},
+  "noTitulo": "^(?=.*(?:execuc(?:ao|oes) fisca|executivo fiscal|execucoes))(?=.*(?:(?:baixo|pequeno|infimo|reduzido|diminuto|minimo) valor|valor (?:da (?:causa|divida|execucao) )?(?:irrisorio|infimo|minimo|baixo|reduzido|inferior|antieconomico|diminuto)|antieconom|1\\.?184|1\\.?428|547|452|12\\.514))",
+  "noTexto": "(?:baixo|pequeno|infimo|reduzido|diminuto|minimo) valor|valor (?:irrisorio|infimo|minimo|baixo|reduzido|inferior|antieconomico)|1\\.?184|547",
+  "foraDoTitulo": "requisicao de pequeno valor|\\brpv\\b|penhora|habeas corpus|insignificancia|bloqueio",
+  "lados": {
+   "favor": "Permitiram encerrar a cobrança",
+   "contra": "Mandaram a cobrança seguir"
+  },
+  "partes": {
+   "autor": "executad[oa]|contribuinte|devedor(?:a)?",
+   "reu": "municipio|estado|uniao|fazenda|conselho|exequente|autarquia",
+   "invertido": "execuc(?:ao|oes) fisca"
+  },
+  "nomes": {
+   "autor": "Quem deve",
+   "reu": "Quem cobra"
+  },
+  "recortes": [
+   {
+    "nome": "Tema 1184 do STF",
+    "regra": "1\\.?184"
+   },
+   {
+    "nome": "Resolução 547 do CNJ",
+    "regra": "547"
+   },
+   {
+    "nome": "Protesto e conciliação antes",
+    "regra": "protesto|conciliacao|solucao administrativa"
+   },
+   {
+    "nome": "Processo parado há um ano",
+    "regra": "movimentacao util|sem (?:citacao|bens penhoraveis)|bens penhoraveis"
+   },
+   {
+    "nome": "Lei do município",
+    "regra": "lei (?:complementar )?(?:municipal|local|estadual)|legislacao (?:municipal|local)|competencia constitucional|autonomia"
+   },
+   {
+    "nome": "Conselho profissional",
+    "regra": "conselho (?:regional|profissional|de fiscalizacao)|conselhos|12\\.514|anuidade"
+   },
+   {
+    "nome": "Juiz agiu sem ouvir o credor",
+    "regra": "decisao surpresa|previa intimacao|contraditorio|de oficio"
+   }
+  ],
+  "enunciados": [],
+  "sumulas": [
+   452
+  ],
+  "temas": [
+   125,
+   212,
+   612
+  ],
+  "stf": {
+   "RG": [
+    109,
+    292,
+    1184,
+    1428
+   ]
+  },
+  "vigiar": "execuc(?:ao|oes) fisca(?:l|is).{0,200}(?:baixo valor|pequeno valor|interesse de agir)|resolucao (?:cnj )?(?:n\\S* )?547"
  }
 ]

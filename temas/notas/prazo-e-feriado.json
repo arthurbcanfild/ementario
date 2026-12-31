@@ -1,0 +1,407 @@
+{
+ "feito": "2026-12-31",
+ "notas": {
+  "STJ-000904328": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A Corte Especial decidiu, por maioria, que a Lei 14.939/2024 vale também para recursos feitos antes dela. Quem não provou o feriado local ao recorrer deve ter chance de corrigir, enquanto o tribunal ainda puder julgar o caso e a questão não estiver encerrada.",
+   "trecho": "estarão obrigados a determinar a correção do vício"
+  },
+  "STJ-956443": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O recurso tinha sido recusado porque o feriado de Carnaval não foi provado na hora. A Corte Especial aplicou a Lei 14.939/2024 a recurso anterior a ela, contou os três dias de Carnaval de 2023 e aceitou o recurso.",
+   "trecho": "A comprovação de feriado local pode ser realizada em momento posterior à interposição do recurso, desde que não haja coisa julgada formal sobre a questão."
+  },
+  "STJ-1512516": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem recorreu conseguiu que o recurso fosse aceito. A Primeira Seção aplicou a Lei 14.939/2024 a um recurso anterior a ela e mandou a turma continuar o julgamento.",
+   "trecho": "a Lei 14.939/2024 deve ser aplicada imediatamente a todos os recursos ainda pendentes de julgamento, ainda que interpostos antes de sua vigência formal"
+  },
+  "STJ-922233": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O recurso tinha sido barrado por falta de prova do feriado local. A Corte Especial mandou a turma examinar de novo, porque a prova pode ser corrigida em todos os processos em curso.",
+   "trecho": "permitir a regularização da comprovação deficiente da tempestividade a todos os processos em curso"
+  },
+  "STJ-417236450": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem recorreu foi avisado para provar a suspensão do prazo em 5 dias e não fez nada. A prova juntada depois não foi aceita, porque não havia motivo justo para o novo atraso.",
+   "trecho": "não aproveitada a oportunidade, opera-se a preclusão temporal, sendo inviável reabrir prazo por juntada extemporânea"
+  },
+  "STJ-1523746": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem recorreu apresentou documentos para provar que o fórum esteve fechado, mas eles foram considerados insuficientes. O recurso continuou fora do prazo, mesmo com a regra da Lei 14.939/2024.",
+   "trecho": "Não sendo suficiente a documentação apresentada para comprovar a alegada suspensão dos prazos processuais, mantém-se o reconhecimento da intempestividade"
+  },
+  "STJ-408187331": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem recorreu recebeu 5 dias úteis para provar o feriado local ou o fechamento do fórum e deixou o prazo passar. A turma manteve o recurso como atrasado.",
+   "trecho": "deixa de apresentar qualquer documento comprobatório no prazo assinalado"
+  },
+  "STJ-1519304": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os atos oficiais que provavam a suspensão nos dias 27, 28 e 29 de março de 2024 já estavam no processo. A turma corrigiu o próprio erro e aceitou o recurso, feito no último dia do prazo.",
+   "trecho": "tem aplicação imediata e admite o saneamento posterior do vício decorrente da ausência de comprovação do feriado local"
+  },
+  "STJ-1474971": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "Quem era cobrado contestou a apelação do credor. O sistema falhou no meio do prazo, e isso não dá dias a mais. Contados os feriados, o prazo acabou em 11/5/2023, e a apelação, de 15/5/2023, ficou fora.",
+   "trecho": "A prorrogação só se aplica quando a falha coincide com o primeiro ou o último dia do prazo"
+  },
+  "STJ-958077": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O sistema ficou fora do ar no primeiro dia do prazo de defesa. O STJ passou o início para o dia útil seguinte e aceitou a defesa, que tinha sido tratada como atrasada.",
+   "trecho": "aplica-se tanto na hipótese de o evento ocorrer no termo inicial quanto no termo final do prazo"
+  },
+  "STJ-1447706": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O sistema falhou no meio do prazo, e o recurso continuou fora do prazo. A Corte Especial não examinou o novo recurso, por maioria, e disse que a falha só estende o prazo se cair no primeiro ou no último dia.",
+   "trecho": "a indisponibilidade do sistema eletrônico somente prorroga o prazo recursal quando coincidir com o seu primeiro ou último dia"
+  },
+  "STJ-000875799": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem recorreu não provou na hora que o sistema tinha ficado fora do ar. A Segunda Seção permitiu juntar depois o documento oficial, como o relatório de interrupções do tribunal, porque a parte não controla esse registro.",
+   "trecho": "Admite-se a comprovação da instabilidade do sistema eletrônico, com a juntada de documento oficial, em momento posterior ao ato de interposição do recurso."
+  },
+  "STJ-924532": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A tela do sistema do tribunal mostrava uma data final errada, e o recurso veio um dia depois do prazo legal. A Corte Especial aceitou, porque o erro foi do tribunal e estava provado com a tela que identificava o processo.",
+   "trecho": "O erro de informação do sistema eletrônico do Tribunal quanto ao prazo recursal não pode ser imputado à parte recorrente"
+  },
+  "STJ-927247": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem recorreu disse que o sistema do tribunal errou a contagem, mas não trouxe prova idônea. A Corte Especial disse que imagens de tela ou tiradas da internet não bastam e manteve o recurso como atrasado.",
+   "trecho": "A mera apresentação de prints de tela ou imagens extraídas da internet não é suficiente para comprovar erro na informação do prazo recursal"
+  },
+  "STJ-1521562": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O recurso veio um dia depois do prazo. A certidão errada em que a parte se apoiou foi feita depois do protocolo, então não a enganou. Avisada para provar feriado ou suspensão, ela não provou.",
+   "trecho": "não houve indução a erro por informação oficial prévia determinante da prática do ato"
+  },
+  "STJ-000906009": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O advogado juntou atestado médico para explicar o atraso. A Corte Especial não aceitou, porque faltou provar que ele não podia trabalhar de jeito nenhum nem passar o caso a outro advogado.",
+   "trecho": "a doença do advogado só caracteriza justa causa para devolução do prazo se impossibilitar totalmente o exercício da profissão ou o substabelecimento do mandato"
+  },
+  "STJ-000919967": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Uma certidão do tribunal errou sobre o fim do prazo, e o processo em papel foi mandado para a primeira instância. Como isso impediu o recurso, o STJ devolveu o prazo.",
+   "trecho": "resta caracterizada a justa causa a autorizar a restituição do prazo"
+  },
+  "STJ-1480567": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A busca de publicações pelo número da OAB não funcionava no diário eletrônico, e o advogado não soube da decisão. A turma anulou a intimação (o aviso oficial) e reabriu o prazo.",
+   "trecho": "impõe-se o reconhecimento da nulidade da intimação e a renovação do ato, com a consequente reabertura do prazo recursal"
+  },
+  "STJ-000914083": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A parte pediu ao juiz que mudasse de ideia, e só depois recorreu. O recurso ficou fora do prazo, porque pedido de reconsideração não faz o prazo parar.",
+   "trecho": "o pedido de reconsideração não tem o condão de interromper o prazo recursal"
+  },
+  "STJ-955525": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Houve publicação no diário, dirigida a outra parte com os mesmos advogados, e aviso pelo portal do processo eletrônico. O STJ contou o prazo pelo portal e aceitou a apelação da empresa cadastrada.",
+   "trecho": "coexistindo publicação em DJ-e e intimação pelo portal, prevalece a forma especial do art. 5º da Lei n. 11.419/2006"
+  },
+  "STJ-936980": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O prazo de 15 dias úteis acabou em 12/4/2024 e o recurso só veio em 24/5/2024. A Segunda Seção não o examinou.",
+   "trecho": "o agravo interno é intempestivo, uma vez que foi protocolado aos 24/05/2024"
+  },
+  "STJ-000875995": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Decisão de junho de 2024, antes da Lei 14.939/2024: a Corte Especial recusou a prova posterior do feriado de Corpus Christi, que é feriado local, e manteve o recurso como atrasado.",
+   "trecho": "O dia de Corpus Christi é feriado local, portanto."
+  },
+  "STJ-959894": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A parte quis descontar um feriado da cidade onde o processo começou. A Corte Especial recusou: em recurso contra decisão do próprio STJ, feito pela internet, vale o calendário do STJ.",
+   "trecho": "obedecem o calendário próprio do STJ"
+  },
+  "STJ-1474649": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O sistema do tribunal informou errado a data da publicação e o prazo. O STJ disse que isso é motivo justo para o atraso e mandou o tribunal estadual rever a decisão que tinha recusado a apelação.",
+   "trecho": "capaz de induzir a parte em erro quanto ao termo final do prazo recursal, caracteriza justa causa"
+  },
+  "TJSC-321786368379286509214931596615": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A parte seguiu o prazo mostrado no Eproc e passou dos 5 dias da lei. A câmara disse que o prazo da lei vale mais do que a informação do sistema e não examinou o recurso.",
+   "trecho": "A indicação de prazo no sistema Eproc não afasta o dever do procurador de observar a legislação processual vigente."
+  },
+  "TJSC-321786624312228764524002356453": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A defesa contra a execução veio fora do prazo, com atestado médico do advogado. O TJSC não devolveu o prazo: faltou provar que ele não podia trabalhar de forma alguma nem passar o caso a um colega.",
+   "trecho": "A simples apresentação de atestado médico não configura justa causa para restituição do prazo"
+  },
+  "TJSC-321793371048171909908589030722": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O único advogado do credor sofreu acidente de moto, foi operado e ficou afastado. O TJSC devolveu os 7 dias úteis que faltavam para apelar e disse que o juiz não pode exigir, de forma genérica, a troca do advogado.",
+   "trecho": "Não cabe ao Estado-Juiz impor, de forma genérica, a substituição do patrono"
+  },
+  "TJSC-321762216885841565821842356000": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A decisão foi publicada em nome de advogado errado. Sem aviso válido, o prazo nem começou: o TJSC encerrou a cobrança e mandou publicar de novo, com novo prazo para recorrer.",
+   "trecho": "A ausência de intimação válida impede o início do prazo recursal"
+  },
+  "TJSC-321790280875126310235703149975": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A decisão saiu em nome de advogados que não representavam mais a parte. O advogado certo abriu o processo no sistema, mas não o conteúdo da decisão. O TJSC reabriu o prazo.",
+   "trecho": "O simples acesso à autuação ou à capa processual no sistema eletrônico não se confunde com o acesso ao conteúdo do ato jurisdicional"
+  },
+  "TJSC-321774459220586372885553408073": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A única advogada da parte ficou afastada por motivo médico durante todo o prazo de resposta ao recurso. O TJSC anulou o julgamento e reabriu o prazo.",
+   "trecho": "AFASTAMENTO MÉDICO DA ÚNICA PATRONA DO RECORRIDO DURANTE TODO O PRAZO PROCESSUAL. JUSTA CAUSA COMPROVADA."
+  },
+  "TJSC-321796319475251147573125257798": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A parte disse que registros do sistema a fizeram crer que o prazo tinha parado. O TJSC manteve o atraso: a informação surgiu depois do fim do prazo e não foi a causa dele.",
+   "trecho": "A informação disponibilizada após o encerramento do prazo recursal não possui aptidão para justificar a intempestividade já configurada."
+  },
+  "TJSC-321797510840592659251484476594": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A sentença saiu em audiência, mas o próprio juízo mandou novos avisos depois, e o sistema indicou outro período para recorrer. O TJSC manteve a apelação como aceita, por causa da confiança gerada pela Justiça.",
+   "trecho": "As comunicações oficiais realizadas pelo Poder Judiciário são aptas, nas circunstâncias concretas, a gerar legítima expectativa quanto ao termo inicial do prazo recursal."
+  },
+  "TJSC-321793041162737136544000088772": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O sistema mostrava um prazo em curso, mas sem dizer que era o dos embargos de declaração, que é de 5 dias úteis. O TJSC admite que o erro do sistema pode justificar atraso, mas não viu erro nesse caso.",
+   "trecho": "A indicação genérica de prazo no sistema eletrônico, sem identificação expressa de sua vinculação aos embargos de declaração, não é suficiente"
+  },
+  "TJSC-321792512198971523408649586167": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O Eproc mostrou sozinho um prazo maior que os 5 dias da lei. A câmara tratou isso como informação genérica, e não como erro que engana a parte, e não examinou o recurso.",
+   "trecho": "MERA INFORMAÇÃO DE CARÁTER GENÉRICO QUE NÃO AFASTA O ÔNUS DE OBSERVÂNCIA DO PRAZO LEGAL"
+  },
+  "TJSC-321790891850221268108629529154": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O único advogado estava gravemente doente, mas praticou atos em processos durante o afastamento. O TJSC não devolveu o prazo, por falta de prova de que ele não podia trabalhar nem passar o caso adiante.",
+   "trecho": "A prática de atos processuais pelo próprio patrono durante o período de afastamento médico evidencia a inexistência de incapacidade total"
+  },
+  "TJSC-321790963482550660066157526090": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O recurso veio um dia depois do prazo, com a alegação de que o sistema travou. Sem imagem de tela, certidão ou outra prova da falha, o TJSC manteve o atraso.",
+   "trecho": "A mera afirmação de travamento do sistema, desacompanhada de prova mínima, não comprova justa causa."
+  },
+  "TJSC-321741867494341815388386944666": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O sistema encerrou o prazo antes da hora e mandou nova intimação. O TJSC aceitou o recurso, porque o erro foi do sistema, e não de contagem do advogado.",
+   "trecho": "erro no lançamento no sistema eletrônico de encerramento de um prazo ainda em curso e expedição de nova intimação"
+  },
+  "TJSC-321730842036257654822061243030": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada estava no fim da gravidez e provou com atestados que não podia trabalhar. O TJSC devolveu o prazo para apelar e lembrou que a advogada que dá à luz ou adota tem 30 dias de suspensão.",
+   "trecho": "ATESTADOS ANTERIORES AO NASCIMENTO DO FILHO QUE TAMBÉM COMPROVAM A IMPOSSIBILIDADE DE TRABALHAR."
+  },
+  "TJSC-321709066646236891708722536714": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O Eproc informou prazo errado para apresentar a lista de testemunhas. O TJSC disse que a parte pode confiar nos dados do sistema, reabriu o prazo para os dois lados e marcou nova audiência.",
+   "trecho": "PRESUNÇÃO DE VERACIDADE E CONFIABILIDADE DOS DADOS LANÇADOS NO SISTEMA ELETRÔNICO"
+  },
+  "TJSC-321789415169451968213785164037": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Um dos advogados adoeceu, mas havia outro com procuração no processo. O TJSC não reabriu o prazo, mesmo com a alegação de que o segundo não cuidava do caso no dia a dia.",
+   "trecho": "A existência de mandatário com poderes de representação afasta, em princípio, a configuração da justa causa"
+  },
+  "TJSC-321790950696173201554798639515": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Um banco pediu ao juiz que revisse a decisão e só depois recorreu. O TJSC manteve o recurso como atrasado, porque esse pedido não para o prazo, e aplicou multa de 2% sobre o valor da causa.",
+   "trecho": "O pedido de reconsideração de decisão interlocutória não interrompe nem suspende o prazo para a interposição do recurso cabível."
+  },
+  "TJSC-321795717456243544936085799019": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A parte pediu esclarecimentos ao juiz (embargos de declaração) um dia depois do prazo. Como esse pedido veio atrasado, não parou o prazo do recurso seguinte, que também ficou fora.",
+   "trecho": "Embargos de declaração intempestivos não produzem o efeito interruptivo previsto no artigo 1.026 do Código de Processo Civil"
+  },
+  "TJSC-321757674535279031655556114840": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A parte quis descontar os dias 19 e 20 de junho de 2025. O TJSC explicou que a suspensão pela falha prevista nos sistemas da OAB só valia para prazos que acabassem nesses dias, o que não era o caso.",
+   "trecho": "RESTRINGE A SUSPENSÃO JÁ MENCIONADA, APENAS AOS PRAZOS QUE ENCERRASSEM NAS MENCIONADAS DATAS"
+  },
+  "TJSC-321715775631988037612871430246": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Decisão de maio de 2024, antes da Lei 14.939/2024: a devedora não provou que o fórum fechou na segunda-feira de Carnaval, tratada como feriado local, e a defesa ficou fora do prazo.",
+   "trecho": "SEGUNDA-FEIRA DE CARNAVAL CONSIDERA-SE FERIADO LOCAL."
+  },
+  "TJSC-321696979419574645201213873493": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Decisão de outubro de 2023, antes da Lei 14.939/2024: o município não provou o feriado local ao recorrer nem quando o relator pediu. A apelação ficou fora do prazo.",
+   "trecho": "o Poder Público não demonstrou tal evento no ato processual correspondente, tampouco assim o fez quando intimado pelo relator"
+  },
+  "TJSC-321792773782964128236919944991": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A advogada disse que um temporal derrubou sua internet. O TJSC não aceitou: notícia genérica sobre o tempo não prova a falha, e internet particular não é o sistema da Justiça.",
+   "trecho": "A alegação de falha em serviço privado de internet contratado pelo procurador da parte não configura justa causa"
+  },
+  "TJSC-321789164029994051388573006853": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A apelação entrou 13 segundos depois do fim do prazo. Sem prova de falha do sistema, o TJSC não a aceitou e disse que a lei não prevê tolerância.",
+   "trecho": "ainda que por poucos segundos, caracteriza a intempestividade do recurso na ausência de demonstração de falha do sistema ou de justa causa"
+  },
+  "TJSC-321786035951345740869818959714": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A apelação foi aceita porque o TJSC descontou os dias de Carnaval em que o fórum não funcionou. A câmara observou que o prazo diferente mostrado no Eproc não muda a contagem da lei.",
+   "trecho": "considerada a suspensão do expediente forense no período de Carnaval"
+  },
+  "TJSC-321796409445871379672812828457": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O sistema registrou a sentença com o resultado errado, e o advogado não recorreu. O TJSC não reabriu o prazo, porque o texto completo da sentença estava disponível.",
+   "trecho": "situação não configurada quando o erro do sistema não obsta o acesso ao teor da decisão"
+  }
+ },
+ "resumo": {
+  "frase": "Em regra, não. Ele só é aceito quando algo mudou o prazo ou impediu o recurso: feriado, sistema da Justiça fora do ar, aviso malfeito ou imprevisto grave, tudo com prova. Quem esqueceu de provar o feriado local tem de receber uma chance de corrigir, se o caso ainda não foi encerrado (Lei 14.939/2024).",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Feriado local: a regra de hoje",
+    "texto": "O feriado deve ser provado já no recurso. Se faltar a prova, a Lei 14.939, de 30/7/2024, manda o tribunal dar chance de corrigir e permite dispensá-la se a informação já estiver no processo. Em 5/2/2025, o STJ estendeu isso aos recursos anteriores à lei, se a questão ainda não estiver encerrada [STJ-000904328] [STJ-956443] [STJ-1512516]. Antes, a prova posterior era recusada [STJ-000875995]. Mas perde o recurso quem não responde no prazo dado, de 5 dias nos casos lidos [STJ-417236450] [STJ-408187331], ou traz documento insuficiente [STJ-1523746]."
+   },
+   {
+    "titulo": "Sistema da Justiça fora do ar",
+    "texto": "A falha só dá mais prazo se cair no primeiro ou no último dia [STJ-1447706] [STJ-958077]. No meio do prazo, não conta [STJ-1474971] [TJSC-321757674535279031655556114840]. É preciso provar com documento oficial, que pode vir depois do recurso [STJ-000875799]. Só dizer que o sistema travou não basta [TJSC-321790963482550660066157526090]. Queda da internet do advogado também não serve [TJSC-321792773782964128236919944991]. Sem falha provada, 13 segundos de atraso já bastaram para perder [TJSC-321789164029994051388573006853]."
+   },
+   {
+    "titulo": "O sistema mostrou a data errada",
+    "texto": "Para a Corte Especial do STJ, erro provado do sistema na data do prazo perdoa o atraso. A tela que identificava processo, partes e recurso serviu de prova [STJ-924532]. Dias antes, a mesma Corte disse que só prints ou imagens da internet não bastam [STJ-927247]. O erro tem de ser anterior ao recurso [STJ-1521562]. No TJSC há decisões que aceitam [TJSC-321709066646236891708722536714] [TJSC-321741867494341815388386944666] [TJSC-321797510840592659251484476594] e outras, sobre os 5 dias dos embargos de declaração, que mandam seguir a lei mesmo com data diferente no Eproc [TJSC-321786368379286509214931596615] [TJSC-321792512198971523408649586167]. O mais seguro é contar pela lei."
+   },
+   {
+    "titulo": "Advogado doente ou acidentado",
+    "texto": "Atestado sozinho não basta. É preciso provar que o advogado não podia trabalhar nem passar o caso a um colega [STJ-000906009] [TJSC-321786624312228764524002356453]. Não conseguiu quem tinha outro advogado no processo [TJSC-321789415169451968213785164037] ou trabalhou durante o afastamento [TJSC-321790891850221268108629529154]. O prazo foi devolvido quando o único advogado foi operado após um acidente [TJSC-321793371048171909908589030722] e quando a advogada estava no fim da gravidez [TJSC-321730842036257654822061243030]."
+   },
+   {
+    "titulo": "Aviso da decisão com defeito",
+    "texto": "O prazo não corre se a decisão saiu em nome do advogado errado e o certo não soube dela [TJSC-321762216885841565821842356000] [TJSC-321790280875126310235703149975]. Também foi reaberto quando a busca pelo número da OAB não funcionava no diário eletrônico [STJ-1480567]. Se há publicação no diário e aviso pelo portal do processo, conta o do portal [STJ-955525], como diz o Tema 1180 do STJ. Já o registro errado do resultado no andamento não reabriu o prazo, pois a sentença podia ser lida [TJSC-321796409445871379672812828457]."
+   },
+   {
+    "titulo": "O que não faz o prazo parar",
+    "texto": "Pedir ao juiz que reveja a decisão não para o prazo do recurso [STJ-000914083], e insistir nisso já rendeu multa [TJSC-321790950696173201554798639515]. Pedido de esclarecimento (embargos de declaração) feito com atraso também não para [TJSC-321795717456243544936085799019]. Em recurso contra decisão do próprio STJ, feriado da cidade de origem não conta [STJ-959894]. O prazo comum é de 15 dias úteis [STJ-936980]; o dos embargos de declaração, de 5 [TJSC-321793041162737136544000088772]."
+   }
+  ],
+  "favor": [
+   "STJ-000904328",
+   "STJ-924532",
+   "STJ-000875799",
+   "TJSC-321793371048171909908589030722",
+   "TJSC-321790280875126310235703149975",
+   "TJSC-321741867494341815388386944666"
+  ],
+  "contra": [
+   "STJ-417236450",
+   "STJ-1447706",
+   "STJ-000906009",
+   "TJSC-321786368379286509214931596615",
+   "TJSC-321789164029994051388573006853",
+   "TJSC-321790963482550660066157526090"
+  ],
+  "tribunais": {
+   "STJ": "Deixa provar o feriado local depois do recurso, até nos casos anteriores à Lei 14.939/2024 [STJ-000904328], mas não perdoa quem ignora o aviso para provar [STJ-417236450]. Sistema fora do ar só estende o prazo no primeiro ou no último dia [STJ-1447706]. Data errada informada pelo sistema do tribunal, se provada, justifica o atraso [STJ-924532].",
+   "TJSC": "Devolve o prazo quando o aviso foi malfeito [TJSC-321790280875126310235703149975] ou o único advogado não podia trabalhar [TJSC-321793371048171909908589030722]. Exige prova da falha do sistema [TJSC-321790963482550660066157526090]. Sobre a data errada no Eproc, há câmaras que perdoam o atraso [TJSC-321709066646236891708722536714] [TJSC-321741867494341815388386944666] e outras que não, nos embargos de declaração [TJSC-321786368379286509214931596615] [TJSC-321792512198971523408649586167].",
+   "relacao": "parte",
+   "comparacao": "Combinam sobre doença do advogado, falha do sistema e pedido de reconsideração. Diferem na data errada mostrada pelo sistema: o STJ perdoa o atraso se o erro for provado; no TJSC, há câmaras que mandam seguir só a lei nos embargos de declaração. As do TJSC que cobraram prova do feriado local são anteriores à Lei 14.939/2024."
+  }
+ },
+ "retrato": {
+  "ate": "2026-12-17",
+  "tribunais": {
+   "STJ": {
+    "total": 191,
+    "placar": {
+     "negou": 75,
+     "aceitou": 29,
+     "nao_conheceu": 76,
+     "outro": 3,
+     "em_parte": 7,
+     "nao_identificado": 1
+    }
+   },
+   "TJSC": {
+    "total": 198,
+    "placar": {
+     "negou": 74,
+     "nao_conheceu": 45,
+     "aceitou": 25,
+     "outro": 26,
+     "em_parte": 26,
+     "nao_identificado": 2
+    }
+   }
+  },
+  "internos": {
+   "STJ": {
+    "total": 8777,
+    "placar": {
+     "negou": 7912,
+     "outro": 129,
+     "nao_conheceu": 576,
+     "aceitou": 131,
+     "em_parte": 27,
+     "nao_identificado": 2
+    }
+   },
+   "TJSC": {
+    "total": 196,
+    "placar": {
+     "nao_conheceu": 30,
+     "negou": 152,
+     "aceitou": 6,
+     "outro": 4,
+     "em_parte": 3,
+     "nao_identificado": 1
+    }
+   }
+  },
+  "precedentes": {
+   "Súmula 216": "vigente",
+   "Tema 697": "com tese (2014-05-14)",
+   "Tema 1180": "com tese (2026-11-04)"
+  }
+ }
+}
