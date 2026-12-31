@@ -1,0 +1,338 @@
+{
+ "feito": "2026-12-31",
+ "notas": {
+  "OABSC-8046": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado atuou ao mesmo tempo para quem cobrava e para quem devia. Reincidente, foi suspenso por 30 dias.",
+   "trecho": "ATUAÇÃO PARA EXEQUENTE E EXECUTADO – CARACTARIZAÇÃO - REINCIDÊNCIA EM INFRAÇÃO DISCIPLINAR – SUSPENSÃO DE 30 DIAS"
+  },
+  "OABSC-8273": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada falou com o cliente do outro lado sem o advogado dele saber. Isso é proibido.",
+   "trecho": "é dever do advogado se abster de entender-se diretamente com a parte adversa que tenha patrono constituído, sem o assentimento dele"
+  },
+  "OABSC-8505": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado entrou com ação contra o próprio cliente sem antes sair do processo dele. Reincidente, 30 dias de suspensão, por maioria.",
+   "trecho": "INGRESSO DE AÇÃO CONTRA CLIENTE – VIOLAÇÃO AO ARTIGO 33 DO EAOAB e 54 CED/OAB - REINCIDÊNCIA - APLICAÇÃO DO ARTIGO 37, INCISO II DO EOAB – SUSPENSÃO 30 DIAS"
+  },
+  "OABSC-8551": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado propôs acordo direto à outra parte, que tinha advogado. Advertência, por haver atenuante.",
+   "trecho": "ENTENDIMENTO COM A PARTE CONTRÁRIA. PROPOSTA DE ACORDO"
+  },
+  "OABSC-8807": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A pessoa era cliente do escritório de contabilidade do advogado, não de advocacia. Ele podia atuar contra ela.",
+   "trecho": "Não há violação ética ao profissional advogado que atua contra ex-cliente de seu escritório de contabilidade"
+  },
+  "OABSC-8959": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O cliente dispensou o advogado, que continuou no mesmo inventário pelos outros herdeiros e usou contra ele fatos que ouviu em confiança. Foi punido.",
+   "trecho": "O Advogado que tendo mandato revogado pelo ex-cliente, mas continua advogando em processo de inventário no interesse dos demais herdeiros, levantando fatos contra o ex-constituinte, incorre"
+  },
+  "OABSC-9023": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os advogados só foram a uma audiência de conciliação. Não houve prova de quebra de segredo nem de uso de informação privilegiada.",
+   "trecho": "somente participaram de audiência de conciliação, não existindo qualquer impedimento para tanto, de modo que não restou configurado patrocínio infiel"
+  },
+  "OABSC-9067": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado comprou o crédito do cliente e pediu na Justiça em nome dos dois. A compra não se completou, mas houve conflito de interesses. Censura.",
+   "trecho": "a infração por conflito de interesses ao postular em juízo em nome de cessionário e cedente"
+  },
+  "OABSC-9657": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado cuidava dos dois lados numa ação trabalhista, com um acordo feito para fraudar a Previdência. Foi suspenso.",
+   "trecho": "O patrocínio simultâneo de partes em polos opostos de demanda trabalhista, aliado à formulação de acordo com vícios estruturais destinados a fraudar encargos previdenciários e direitos de"
+  },
+  "OABSC-9704": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Não ficou provado que o advogado atuou contra o ex-cliente de forma conflitante nem que quebrou o segredo.",
+   "trecho": "Ausente demonstração inequívoca de atuação conflitante, quebra de sigilo profissional ou atuação dolosa em prejuízo de ex-cliente, impõe-se a improcedência da representação, diante da"
+  },
+  "OABSC-8127": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O advogado era contratado por uma empresa imobiliária e abriu ação em nome do cliente dela. Depois atuou contra ele. A turma não viu vínculo direto entre os dois.",
+   "trecho": "INEXISTÊNCIA DE VÍNCULO PROFISSIONAL DIRETO ENTRE O REPRESENTANTE E O REPRESENTADO"
+  },
+  "OABSC-8344": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O advogado pode atuar contra ex-cliente, desde que guarde o segredo do que soube. Decisão por maioria.",
+   "trecho": "Não incide em falha ética o advogado que patrocina causa contra ex-cliente, desde que resguardado o sigilo profissional"
+  },
+  "OABSC-8366": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Tratar direto com a outra parte, sabendo que ela tem advogado, é infração mesmo que o acordo não saia.",
+   "trecho": "o advogado que trata diretamente com parte adversa sabidamente representada por advogado, independentemente de obter êxito em acordo"
+  },
+  "OABSC-8431": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado usou informações do trabalho para concorrer com o próprio cliente e as divulgou. Censura.",
+   "trecho": "para concorrer com o seu constituinte"
+  },
+  "OABSC-8680": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Não havia prova de que o advogado atuou dos dois lados nem de que captou clientes.",
+   "trecho": "INEXISTÊNCIA DE PROVA DE CAPTAÇÃO IRREGULAR DE CLIENTES E DE PATROCÍNIO SIMULTÂNEO"
+  },
+  "OABSC-9069": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Passado bastante tempo e sem usar nada do que soube antes, o advogado pode atuar contra ex-cliente.",
+   "trecho": "A assunção de causa contra ex-cliente, decorrido considerável lapso temporal, sem que se utilize de qualquer informação relativa à contratação pretérita, não implica em infração"
+  },
+  "OABSC-9599": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado processou uma cliente que ainda representava. A renúncia só vale quando o cliente fica sabendo. Advertência reservada.",
+   "trecho": "Configura infração ético-disciplinar o ajuizamento de ação judicial contra cliente que ainda se encontra sob o patrocínio do próprio advogado, sem a efetiva cessação do vínculo"
+  },
+  "OABSC-9859": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O advogado defendia a empresa num processo e atuava contra ela em outro. A turma não viu conflito nem prejuízo.",
+   "trecho": "Atuações que não trouxeram prejuízo ao Representante"
+  },
+  "OABSC-8018": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Eram processos diferentes, e não havia prova de que os advogados receberam e usaram informação secreta.",
+   "trecho": "necessitada de provas mínimas de que os representados receberam informações sigilosas e as utilizaram de forma indevida - INFRAÇÃO AO ARTIGO 34 DA LEI N. 8.906/1994 NÃO CONSTATADA"
+  },
+  "OABSC-9209": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A atuação dos advogados foi técnica e justificada, e o conflito de interesses não ficou configurado.",
+   "trecho": "Advogados que tecnicamente e justificadamente atuaram em processos judiciais supostamente em que haveria conflito de interesses opostos – não configuração"
+  },
+  "OABSC-9252": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado contou em vídeo nas redes detalhes de processo em segredo, com o nome das partes. Tirou do ar e pediu desculpas. Advertência reservada.",
+   "trecho": "A divulgação, por advogado, de vídeo em rede social e grupos de mensagens contendo detalhes de processo que tramita em segredo de justiça, inclusive com identificação das partes"
+  },
+  "OABSC-9379": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado representou primeiro quem abriu a ação e depois quem era processado, no mesmo processo. Censura.",
+   "trecho": "Advogado que representa inicialmente a parte autora e, posteriormente, a parte requerida na mesma demanda judicial, com posições antagônicas"
+  },
+  "OABSC-9684": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado entrou num processo em que todos já tinham advogado e apresentou acordo sem avisar os colegas. Advertência reservada.",
+   "trecho": "O advogado que ingressa em processo judicial no qual todas as partes já possuem patrono constituído, sem prévio conhecimento destes, e estabelece entendimento com a parte adversa sem"
+  },
+  "OABSC-7971": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O segredo aqui é entre advogados: um usou no processo as mensagens trocadas com o colega do outro lado. Censura, em ofício reservado.",
+   "trecho": "QUEBRA DE SIGILO PROFISSIONAL ENTRE ADVOGADOS"
+  },
+  "OABSC-8281": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A acusação de atuar dos dois lados nem foi julgada: o cliente demorou mais de cinco anos para reclamar desde que soube dos fatos.",
+   "trecho": "A parte interessada decai do direito representação em 05 (cinco) anos, contados da data em que tomou conhecimento dos fatos tidos por infracionais, uma vez que o advogado não pode"
+  },
+  "OABSC-8434": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os processos eram ligados pelos mesmos fatos. Nesse caso, atuar contra ex-cliente é infração mesmo sem quebrar o segredo, porque o advogado teve informação privilegiada.",
+   "trecho": "ainda que resguardado o sigilo profissional, por caracterizar o contato com informações privilegiadas"
+  },
+  "OABSC-9128": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada atuou para lados com interesses opostos, em processos diferentes que ela mesma ajudou a formar. Advertência.",
+   "trecho": "Patrocínio sucessivo/simultâneo realizado, ainda que em processos distintos, em cuja formação havia colaborado e intervindo, configurando conflito de interesses e violação aos princípios"
+  },
+  "OABSC-9191": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O próprio cliente contou, no depoimento, uma história diferente da reclamação. Sem prova firme, não há pena.",
+   "trecho": "confessa que os fatos foram distintos do alegado em sua representação"
+  },
+  "OABSC-9320": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Consulta: o advogado não pode defender clientes e, ao mesmo tempo, dar consultoria à empresa que compra os créditos deles. Cláusula no contrato não resolve; é preciso escolher.",
+   "trecho": "configura conflito de interesses estrutural e insanável"
+  },
+  "OABSC-9565": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Basta provar o contato direto com a parte que já tinha advogado. Não é preciso prejuízo nem acordo fechado. Censura, que pode virar advertência.",
+   "trecho": "Afastamento da necessidade de demonstração de prejuízo concreto ou vantagem indevida, bastando a comprovação do contato direto sem anuência do advogado constituído"
+  },
+  "OABSC-7871": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado atuava a favor do cliente num processo e contra ele em outro. Mesmo sem prejuízo nem quebra de segredo, isso fere a confiança. Advertência.",
+   "trecho": "Advogar simultaneamente contra e a favor de cliente, fere a relação de lealdade e a confiança de seu cliente, ainda que não se identifique prejuízo objetivo ao mesmo ou quebra do dever de"
+  },
+  "OABSC-8822": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O texto da ementa diz que não houve infração, porque atuar contra a cliente no divórcio não a prejudicou. Mas o resultado registrado é de procedência, então o caso não serve de exemplo.",
+   "trecho": "Atuações que não trouxeram prejuízo à Representante"
+  },
+  "OABSC-9394": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Os advogados tinham procuração do filho contra o pai e, pouco depois, processaram o filho. Foram punidos também pela quebra de segredo.",
+   "trecho": "OBTIVERAM DELE PROCURAÇÃO PARA ATUAÇÃO EM PROCESSO CONTRA O PAI E EM SEGUIDA AJUIZARAM AÇÃO CONTRA O FILHO, ISTO NUM CURTO INTERREGNO DE TEMPO, ADICIONADO A INFRAÇÃO DISCIPLINAR DE SIGILO"
+  },
+  "OABSC-8230": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Propor acordo direto à parte que tem advogado é infração mesmo quando foi ela quem procurou.",
+   "trecho": "ainda que procurada por esta, que tenha procurador constituído, sem a ciência ou anuência deste"
+  },
+  "OABSC-8239": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado fez acordo sem a cliente saber e ainda perdoou a multa que o devedor pagaria a ela. Reincidente: dois meses de suspensão e multa.",
+   "trecho": "O advogado que formula acordo com a parte adversa em processo judicial sem autorização e ciência da cliente, e ainda, isentando a outra parte do pagamento de multa, causando-lhe prejuízos"
+  },
+  "OABSC-9369": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado protocolou acordo com a outra parte sem o advogado dela saber. Advertência, por não ter punição anterior.",
+   "trecho": "protocola petição de acordo com a parte contrária, a revelia de seu procurador, estando configurada a infração prevista no art. 34, inciso VIII, da Lei 8.906/94 – EAOAB"
+  },
+  "OABSC-9818": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada usou, contra a ex-cliente, mensagens do tempo em que a defendia. O segredo continua depois do fim do contrato. Advertência reservada, por maioria.",
+   "trecho": "ainda que encerrado o mandato"
+  },
+  "OABSC-9366": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado juntou no processo mensagens com o colega sobre um acordo, sem autorização. Foi vista quebra de segredo. Censura.",
+   "trecho": "A juntada, em processo judicial, de mensagens privadas trocadas via aplicativo de mensagens entre advogados, relativas a tratativas de acordo extrajudicial, sem a anuência dos"
+  },
+  "OABSC-8177": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado fez acordo com a outra parte, que já tinha advogado no processo. Advertência reservada.",
+   "trecho": "REALIZAÇÃO DE ACORDO COM PARTE ADVERSA COM PROCURADOR CONSTITUÍDO"
+  },
+  "OABSC-9850": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "O advogado sacou, por erro do cartório, dinheiro que era da outra parte e só devolveu um pedaço. Suspensão de 60 dias, até acertar tudo.",
+   "trecho": "LEVANTAMENTO DE VALORES PERTENCENTES À PARTE ADVERSA, POR ERRO CARTORIAL, PROVOCADO POR PETIÇÃO DO REPRESENTADO"
+  },
+  "OABSC-9832": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado falou direto com a outra parte sem autorização do advogado dela. Advertência reservada.",
+   "trecho": "É vedado ao advogado estabelecer contato direto com a parte adversa, sem ciência e autorização do advogado contrário, a vista disso, julgar procedente a representação, para imputar ao"
+  },
+  "OABSC-9830": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A acusação era de atrasar o processo e quebrar segredo. Não havia prova nenhuma.",
+   "trecho": "SUPOSTA VIOLAÇÃO AOS PRECEITOS ÉTICO DISCIPLINARES"
+  },
+  "OABSC-9840": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado ajudou o casal num divórcio amigável e depois defendeu um contra o outro. Também juntou imagens íntimas sem necessidade. Censura, sem troca por advertência.",
+   "trecho": "POSTERIOR PATROCÍNIO DE DIVÓRCIO LITIGIOSO EM FACE DE UMA DAS PARTES"
+  },
+  "OABSC-9827": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado atuou contra antiga cliente em assuntos ligados aos que cuidou para ela. Mesmo sem prova de uso de segredo, houve conflito. O assédio não foi provado. Censura.",
+   "trecho": "DEVERES DE LEALDADE E CONFIANÇA QUE SUBSISTEM AO TÉRMINO DO MANDATO"
+  },
+  "OABSC-9801": {
+   "quem": null,
+   "lado": "neutro",
+   "nota": "Consulta: o advogado que foi empregado de uma empresa pode atuar contra ela depois. Não há prazo de espera, mas não pode usar informação privilegiada.",
+   "trecho": "INEXISTÊNCIA DE IMPEDIMENTO LEGAL AUTOMÁTICO OU DE PERÍODO DE QUARENTENA"
+  }
+ },
+ "resumo": {
+  "frase": "Depende da ligação entre os casos. Nos casos lidos, a OAB/SC aceitou que o advogado atue contra ex-cliente em assunto diferente e sem usar o que soube antes. Puniu quando o assunto era ligado, quando houve quebra de segredo ou quando ainda defendia a pessoa.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Contra quem já foi cliente",
+    "texto": "Pode, se o segredo for guardado [OABSC-8344]. Em outro caso, pesou também o tempo que já tinha passado [OABSC-9069]. Não pode no mesmo processo [OABSC-8959] nem em assunto ligado ao que cuidou antes. Nesse caso, houve punição mesmo sem prova de quebra de segredo [OABSC-8434] [OABSC-9827]. Também foi punido quem ajudou um casal no divórcio amigável e depois defendeu um contra o outro [OABSC-9840]."
+   },
+   {
+    "titulo": "Contra quem ainda é cliente",
+    "texto": "Processar a pessoa que ainda se representa é infração [OABSC-8505]. A saída só vale quando o cliente fica sabendo [OABSC-9599]. Defender e atacar o mesmo cliente em processos diferentes dividiu as turmas: a 7ª puniu com advertência em 2022, porque isso fere a confiança [OABSC-7871], e a 8ª, em 2026, não viu infração quando não houve prejuízo [OABSC-9859]."
+   },
+   {
+    "titulo": "Dos dois lados do mesmo processo",
+    "texto": "Atuar para quem cobra e para quem deve levou à suspensão [OABSC-8046], assim como cuidar dos dois lados de uma ação trabalhista com acordo combinado para fraudar a Previdência [OABSC-9657]. Trocar de lado no meio do processo também foi punido [OABSC-9379]."
+   },
+   {
+    "titulo": "O segredo não acaba com o contrato",
+    "texto": "A advogada que usou mensagens antigas contra a ex-cliente recebeu advertência [OABSC-9818]. Também houve punição por contar em vídeo detalhes de processo em segredo [OABSC-9252] e por usar informações do trabalho para concorrer com o cliente [OABSC-8431]. Quem acusa precisa mostrar que a informação secreta existia e foi usada [OABSC-9023] [OABSC-8018]."
+   },
+   {
+    "titulo": "Falar direto com a parte que tem advogado",
+    "texto": "É proibido tratar com a outra parte sem o advogado dela saber (art. 34, VIII, do Estatuto da Advocacia). Vale mesmo sem acordo fechado [OABSC-8366] [OABSC-9565] e mesmo que ela tenha procurado [OABSC-8230]. A pena costuma ser advertência [OABSC-8551] [OABSC-9369] [OABSC-9832]. Fazer acordo sem o próprio cliente saber é mais grave: houve dois meses de suspensão, em caso de reincidente [OABSC-8239]."
+   },
+   {
+    "titulo": "Respostas a consultas",
+    "texto": "A OAB/SC respondeu que o advogado não pode defender clientes e, ao mesmo tempo, dar consultoria à empresa que compra os créditos deles [OABSC-9320]. Já o advogado que foi empregado de uma empresa pode atuar contra ela, sem prazo de espera, desde que não use informação privilegiada [OABSC-9801]."
+   }
+  ],
+  "favor": [
+   "OABSC-8959",
+   "OABSC-8434",
+   "OABSC-9379",
+   "OABSC-9818",
+   "OABSC-8239",
+   "OABSC-9840"
+  ],
+  "contra": [
+   "OABSC-8344",
+   "OABSC-9069",
+   "OABSC-9859",
+   "OABSC-8807",
+   "OABSC-9023",
+   "OABSC-8018"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-08-28",
+  "tribunais": {
+   "OABSC": {
+    "total": 116,
+    "placar": {
+     "aceitou": 63,
+     "negou": 42,
+     "em_parte": 4,
+     "outro": 5,
+     "nao_conheceu": 2
+    }
+   }
+  },
+  "internos": {},
+  "precedentes": {}
+ }
+}

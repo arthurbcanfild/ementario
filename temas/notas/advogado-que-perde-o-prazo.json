@@ -1,0 +1,337 @@
+{
+ "feito": "2026-12-31",
+ "notas": {
+  "OABSC-8012": {
+   "quem": "reu",
+   "lado": "neutro",
+   "nota": "O próprio advogado punido recorreu fora do prazo. A turma tratou o pedido como revisão e negou, porque não achou erro de julgamento nem prova falsa.",
+   "trecho": "NÃO CONSTATADO ERRO DE JULGAMENTO OU FALSA PROVA"
+  },
+  "OABSC-8081": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Para punir, é preciso descuido grave do advogado. Aqui faltou prova do descuido e do prejuízo.",
+   "trecho": "Não havendo prova de culpa grave e de prejuízo, deve ser afastada a infração"
+  },
+  "OABSC-8249": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada não entrou com a ação e mandou documentos falsos para enganar o cliente. Como era reincidente, foi suspensa.",
+   "trecho": "a advogada não ajuizou a ação para a qual fora contratada, vindo, inclusive, a remeter documentos forjados para ludibriar o cliente, resta caracterizada a infração ético-disciplinar, por"
+  },
+  "OABSC-8338": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O advogado não apresentou o recurso administrativo, mas continuou acompanhando o cliente em outros atos. A turma viu defesa dos direitos dele, e não abandono.",
+   "trecho": "O CAUSIDICO ACOMPANHOU O CLIENTE EM ATOS EXTRAJUDICIAIS POSTERIORMENTE A NÃO INTERPOSIÇÃO DE RECURSO ADMINISTRATIVO, REALIZANDO, PORTANTO, A DEFESA DE SEUS DIREITOS"
+  },
+  "OABSC-8459": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado perdeu o prazo e não provou que o cliente sabia. Foi punido por descuido grave e abandono da causa.",
+   "trecho": "PERDA DE PRAZO PROCESSUAL. AUSÊNCIA DE COMPROVAÇÃO DE CIÊNCIA DO REPRESENTANTE"
+  },
+  "OABSC-8737": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado admitiu que perdeu o prazo do recurso. A pena foi de censura, trocada por advertência.",
+   "trecho": "PERDA DO PRAZO PARA INTERPOSIÇÃO DE RECURSO – CONFISSÃO – INFRAÇÃO AO INCISO IX DO ARTIGO 34 DO ESTATUTO – CENSURA CONVERTIDA EM ADVERTÊNCIA"
+  },
+  "OABSC-9106": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada entregou a contestação fora do prazo, e a cliente ficou sem defesa no processo. As outras queixas não foram provadas. Censura, sem troca por advertência por causa de infrações anteriores.",
+   "trecho": "apresentar contestação fora do prazo legal em ação de remoção de inventariante caracterizou grave infração éƟca, ensejando a revelia da cliente, com prejuízo processual direto, nos termos"
+  },
+  "OABSC-9336": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "A punição foi por outro motivo: manter vínculo com um advogado excluído da OAB. No repasse do dinheiro, feito em menos de 30 dias, não houve abuso.",
+   "trecho": "MANUTENÇÃO DE VÍNCULO PROFISSIONAL COM ADVOGADO EXCLUÍDO"
+  },
+  "OABSC-9341": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada não pagou as custas, e por isso a ação e o recurso não andaram. A cliente ficou sem notícias. Censura, por maioria.",
+   "trecho": "FALTA RECOLHIMENTO CUSTAS FINAIS OCASIONANDO A DESERÇÃO"
+  },
+  "OABSC-7829": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O recurso ao STJ foi apresentado fora do prazo, mas ninguém mostrou que ele mudaria o resultado. O advogado não promete ganhar a causa, e não houve punição.",
+   "trecho": "FALTA DE DEMONSTRAÇÃO QUE O APELO EXTREMO, SE INTERPOSTO A TEMPO E MODO, MUDARIA O RESULTADO DA DEMANDA"
+  },
+  "OABSC-7938": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A infração exige descuido grave. Sem prova dele e do prejuízo, a reclamação foi rejeitada.",
+   "trecho": "A infração prevista no inciso IX do art. 34 da Lei 8.906/94 exige culpa grave na conduta do advogado para ser aplicada"
+  },
+  "OABSC-8888": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada recebeu honorários e custas, não entrou com a ação e mentiu para a cliente. Foram 90 dias de suspensão e multa de três anuidades, também por punições anteriores.",
+   "trecho": "mesmo recebendo os valores respectivos, inclusive a título de custas processuais, resta caracterizada a infração ético-disciplinar pelo locupletamento indevido"
+  },
+  "OABSC-9200": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O advogado não foi contratado para recorrer e avisou o cliente do prazo. Sem contratação e sem o dinheiro das custas, ele não é obrigado a recorrer.",
+   "trecho": "Inexistência de obrigação legal ou ética de interpor recurso quando não contratado e sem pagamento das custas judiciais para recorrer e quando o profissional entende não haver viabilidade"
+  },
+  "OABSC-9204": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado foi contratado por aplicativo e não contestou a ação. O cliente ficou sem defesa. Como era reincidente, a censura virou suspensão.",
+   "trecho": "deixa de apresentar a peça contestatória, ocorrendo a revelia, causando prejuízos ao cliente, transgride a norma prevista no artigo 15 do Código de Ética e Disciplina, passível de punição"
+  },
+  "OABSC-8242": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado foi contratado e deixou o direito do cliente prescrever sem entrar com a ação. Isso causou prejuízo e foi punido.",
+   "trecho": "TRANSCURSO DE PRAZO PRESCRICIONAL SEM O AJUIZAMENTO DA AÇÃO"
+  },
+  "OABSC-8890": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Não houve prejuízo à cliente nem descuido grave do advogado.",
+   "trecho": "AUSÊNCIA DE PREJUIZO À REPRESENTANTE"
+  },
+  "OABSC-9511": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado perdeu o prazo do recurso e ainda não prestou contas. Suspensão de 30 dias, até pagar a dívida, por maioria.",
+   "trecho": "PERDA DE PRAZO RECURSAL. CARACTERIZAÇÃO DE INFRAÇÃO AO ART. 34, IX, XX E XXI DO EAOAB"
+  },
+  "OABSC-9549": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O advogado teria perdido o prazo da defesa, mas as mensagens não provaram que ele foi contratado para aquele processo. Não se pune por suposição.",
+   "trecho": "Ausente prova minimamente segura de que o representado tenha sido contratado para atuar especificamente nos autos n. [número omitido], assumindo o dever profissional de apresentar"
+  },
+  "OABSC-9762": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O advogado contestou a ação no prazo, e a Justiça já tinha negado a indenização pedida contra ele. A turma exigiu descuido grave e prejuízo real, os dois juntos.",
+   "trecho": "INFRAÇÃO DO INCISO IX QUE EXIGE A COEXISTÊNCIA DE CULPA GRAVE E PREJUÍZO EFETIVO CONCRETO"
+  },
+  "OABSC-8179": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O advogado tem de trabalhar bem, não de garantir o resultado. Quem reclama precisa provar, e não provou.",
+   "trecho": "OBRIGAÇÃO DO ADVOGADO É DE MEIO E NÃO DE RESULTADO"
+  },
+  "OABSC-8260": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Houve perda de prazo num processo criminal, mas sem intenção e sem prejuízo concreto. O advogado foi absolvido.",
+   "trecho": "A ausência de dolo e prejuízo concreto ao cliente, devidamente demonstrados"
+  },
+  "OABSC-8781": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O recurso foi apresentado sem o pagamento da taxa, e a cliente teve de pagar honorários. É descuido grave, com advertência.",
+   "trecho": "INTERPOSIÇÃO DE RECURSO SEM RECOLHIMENTO DO PREPARO RECURSAL"
+  },
+  "OABSC-8912": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Os advogados provaram que repassaram o dinheiro e prestaram contas. Não ficou provado descuido grave nem prejuízo.",
+   "trecho": "Culpa grave não verificada e ausência de provas da materialidade"
+  },
+  "OABSC-9539": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O cliente disse que pagou e a ação não foi aberta. Faltou prova, a ação foi aberta depois e não houve prejuízo.",
+   "trecho": "AÇÃO PROPOSTA POSTERIORMENTE. AUSÊNCIA DE PREJUÍZO DA PARTE"
+  },
+  "OABSC-7976": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Mesmo entendimento de outro caso: o advogado não garante o resultado, e quem reclama tem de provar o que diz.",
+   "trecho": "É do representante o ônus de provas os fatos alegados, sendo que, não o fazendo, a representação deve ser julgada improcedente"
+  },
+  "OABSC-8383": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Quem faltou à audiência trabalhista foi o próprio cliente. A culpa do advogado não foi provada.",
+   "trecho": "Representante que não compareceu a audiência trabalhista"
+  },
+  "OABSC-8824": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A ementa só diz que a advogada prejudicou o cliente por descuido grave e que era reincidente. Não conta qual foi a falha.",
+   "trecho": "Comete infração ética-disciplinar advogado que prejudica, por culpa grave, interesse confiado ao seu patrocínio"
+  },
+  "OABSC-9402": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado não provou que avisou o cliente da sentença, não recorreu e não pediu o cumprimento. Censura, em ofício reservado.",
+   "trecho": "A ausência de ciência do cliente sobre a sentença, a falta de interposição de recurso de interesse da parte e a inércia do patrono em relação ao cumprimento da sentença de parcial"
+  },
+  "OABSC-9532": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada tinha procuração e perdeu o prazo. Por ser reincidente, pegou 30 dias de suspensão. O pedido de devolver honorários foi negado por falta de prova.",
+   "trecho": "NEGLIGÊNCIA PROFISSIONAL – PERDA DE PRAZO PROCESSUAL – PROCURAÇÃO REGULARMENTE OUTORGADA – DEVERES DE ZELO, DILIGÊNCIA E LEALDADE VIOLADOS – CONFIGURAÇÃO DE INFRAÇÃO DISCIPLINAR (ART. 34"
+  },
+  "OABSC-8845": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado perdeu prazos e faltou a atos do processo. A pena foi de censura, com possível troca por advertência.",
+   "trecho": "atos de negligência processual, incluindo perda de prazos, ausência em atos processuais no patrocínio dos interesses do cliente"
+  },
+  "OABSC-8869": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada recebeu honorários e não entrou com a ação de revisão. Foi suspensa até prestar contas e pagar toda a dívida.",
+   "trecho": "O não ajuizamento de ação contratada, sem justificativa configura a infração disciplinar prevista no art. 34, inciso IX, XX e XXI do Estatuto da Advocacia"
+  },
+  "OABSC-8535": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado não contou aos clientes que a sentença foi contrária e não recorreu. Como era reincidente, foi suspenso.",
+   "trecho": "não comunicou aos clientes sobre a prolação de uma sentença desfavorável, bem como, a não interposição de recurso de apelação, causando prejuízos, resta caracterizada culpa grave, sendo"
+  },
+  "OABSC-8900": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada entrou com a ação no lugar errado e prejudicou o cliente. Reincidente, pegou 30 dias de suspensão e multa de uma anuidade.",
+   "trecho": "propõe ação em foro incompetente e prejudica, por culpa grave, interesse confiado ao seu patrocínio"
+  },
+  "OABSC-9743": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Foi uma série de erros num processo trabalhista: defesa mal preparada, prazo de recurso perdido e recurso errado. A cliente não foi avisada. Censura.",
+   "trecho": "SUCESSÃO DE ERROS TÉCNICOS GROSSEIROS EM RECLAMAÇÃO TRABALHISTA, INCLUINDO INSTRUÇÃO DEFICIENTE DA CONTESTAÇÃO, PERDA DE PRAZO RECURSAL E INTERPOSIÇÃO DE RECURSO INCABÍVEL"
+  },
+  "OABSC-7842": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada demorou três anos para entrar com a ação e não dava notícias. Reincidente, foi suspensa por 30 dias.",
+   "trecho": "demora três anos para ajuizar a ação contratada, não dando informações ao cliente"
+  },
+  "OABSC-9732": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A advogada perdeu o prazo da defesa e depois garantiu ao cliente que a tinha apresentado. Foi suspensa por 30 dias.",
+   "trecho": "deixa transcorrer prazo essencial sem manifestação, ocasionando revelia e confissão, e, posteriormente, assegura ao cliente que a defesa havia sido protocolada e que o processo ainda"
+  },
+  "OABSC-8439": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado não avisou a cliente de que a justificativa foi negada nem da ordem de prisão. Ela foi presa, e ele não cuidou da soltura.",
+   "trecho": "não ter informado a sua cliente acerca do indeferimento da justificativa por ele apresentada nos autos da execução no qual ela figurava como ré, o que resultou na sua prisão"
+  },
+  "OABSC-8844": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado não é obrigado a recorrer, mas tem de avisar da sentença, explicar por que não recorre e dar tempo para o cliente procurar outro. Recebeu advertência reservada.",
+   "trecho": "tem o dever de informar seu cliente sobre todos os atos processuais, especialmente as decisões judiciais proferidas, e explicar os motivos pelos quais acredita que não seja o caso de"
+  },
+  "OABSC-9378": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado foi contratado para contestar uma cobrança e deixou o prazo passar. Censura, que pode virar advertência porque ele não tinha punição.",
+   "trecho": "deixa transcorrer o prazo sem qualquer providência, ocasionando prejuízo à cliente"
+  },
+  "OABSC-9909": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A queixa-crime tinha falhas técnicas que impediram o processo de seguir. O advogado também cobrou despesas que não existiam. Suspensão de 180 dias e multa.",
+   "trecho": "AJUIZAMENTO DE QUEIXA-CRIME COM VÍCIOS TÉCNICOS QUE IMPEDIRAM SEU REGULAR PROSSEGUIMENTO"
+  },
+  "OABSC-9906": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado foi pago, nunca abriu a ação e inventou andamentos por mais de quinze meses. Seis meses de suspensão, até devolver o dinheiro, e multa.",
+   "trecho": "FORJAMENTO DE ANDAMENTOS E ASTREINTES INEXISTENTES. CONFIGURAÇÃO DAS INFRAÇÕES PREVISTAS NO ARTIGO 34, INCISOS IX, XX, XXI E XXV, DA LEI Nº 8.906/1994"
+  },
+  "OABSC-9890": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado faltou à audiência sem motivo e não avisou a cliente. Descuido grave, com censura e multa de três anuidades.",
+   "trecho": "FALTA DE COMUNICAÇÃO À CONSTITUINTE. CULPA GRAVE"
+  },
+  "OABSC-9875": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "As partes desfizeram o contrato, e o dinheiro voltou com pequeno atraso. Não houve má intenção nem descuido grave.",
+   "trecho": "AUSÊNCIA DE DOLO OU CULPA GRAVE"
+  },
+  "OABSC-9880": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O processo foi encerrado porque o advogado ficou parado, e o cliente saiu prejudicado. Censura.",
+   "trecho": "PREJUÍZO AO CONSTITUINTE CONFIGURADO POR CULPA GRAVE"
+  },
+  "OABSC-9848": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O advogado prejudicou o cliente por descuido grave e ficou com o dinheiro do alvará. Foram 90 dias de suspensão, até acertar as contas, e multa por ser reincidente.",
+   "trecho": "PREJUDICAR INTERESSE CONFIADO POR CULPA GRAVE"
+  }
+ },
+ "resumo": {
+  "frase": "Pode ser punido, mas não em todo caso. Nos casos lidos, a OAB/SC em geral exige descuido grave e prejuízo ao cliente. Perder a causa não basta. Mentir sobre o andamento ou não avisar da sentença pesa contra o advogado.",
+  "conclusivo": true,
+  "pontos": [
+   {
+    "titulo": "Descuido grave e prejuízo",
+    "texto": "O Estatuto da Advocacia proíbe prejudicar o cliente por descuido grave (art. 34, IX). Várias decisões exigem as duas coisas: o descuido grave e o prejuízo [OABSC-8081] [OABSC-7938] [OABSC-9762]. Por isso, uma perda de prazo em processo criminal não foi punida, pois não houve intenção nem dano concreto [OABSC-8260]. Em outro caso, o recurso atrasou, mas ninguém mostrou que ele mudaria o resultado [OABSC-7829]."
+   },
+   {
+    "titulo": "Prazo perdido que levou à punição",
+    "texto": "Foram punidos advogados que perderam o prazo da defesa e deixaram o cliente sem resposta no processo [OABSC-9106] [OABSC-9204] [OABSC-9732], que perderam o prazo do recurso [OABSC-8737] [OABSC-9511] ou o de contestar uma cobrança [OABSC-9378]. Recorrer sem pagar a taxa do recurso também conta [OABSC-9341] [OABSC-8781]."
+   },
+   {
+    "titulo": "Contratado que não entrou com a ação",
+    "texto": "Deixar o direito do cliente prescrever sem abrir a ação foi punido [OABSC-8242]. Demorar três anos também [OABSC-7842]. Quando o advogado recebeu e não abriu a ação, a pena foi de suspensão, às vezes até devolver o dinheiro [OABSC-8888] [OABSC-8869] [OABSC-9906]. Se a ação foi aberta depois e não houve prejuízo, a reclamação foi rejeitada [OABSC-9539]."
+   },
+   {
+    "titulo": "Não é obrigado a recorrer, mas tem de avisar",
+    "texto": "O advogado pode achar que não vale a pena recorrer. Mas precisa contar ao cliente o resultado, explicar o motivo e dar tempo para ele procurar outro [OABSC-8844]. Quem escondeu a sentença contrária foi punido [OABSC-9402] [OABSC-8535]. Já quem avisou do prazo, e não tinha sido contratado para o recurso, não foi [OABSC-9200]."
+   },
+   {
+    "titulo": "Perder a causa não é infração",
+    "texto": "O advogado se obriga a trabalhar bem, não a ganhar [OABSC-7829] [OABSC-8179] [OABSC-7976]. Cabe a quem reclama provar a falha. Sem prova de que o advogado foi contratado para aquele processo, não há punição [OABSC-9549]. Também não houve quando o próprio cliente faltou à audiência [OABSC-8383]."
+   },
+   {
+    "titulo": "Qual é a pena",
+    "texto": "Sem punição anterior, costuma ser censura trocada por advertência [OABSC-8844] [OABSC-9378]. Quem já foi punido recebeu suspensão de 30 dias [OABSC-9532] [OABSC-8900] [OABSC-7842]. Mentir sobre o processo agrava a situação: houve suspensão em todos os casos lidos em que o advogado inventou andamentos ou garantiu ter feito o que não fez [OABSC-8249] [OABSC-8888] [OABSC-9732] [OABSC-9906]."
+   }
+  ],
+  "favor": [
+   "OABSC-8242",
+   "OABSC-9732",
+   "OABSC-8844",
+   "OABSC-8535",
+   "OABSC-8781",
+   "OABSC-9106"
+  ],
+  "contra": [
+   "OABSC-7829",
+   "OABSC-8260",
+   "OABSC-9762",
+   "OABSC-9200",
+   "OABSC-9549",
+   "OABSC-9539"
+  ]
+ },
+ "retrato": {
+  "ate": "2026-09-25",
+  "tribunais": {
+   "OABSC": {
+    "total": 179,
+    "placar": {
+     "negou": 57,
+     "aceitou": 109,
+     "em_parte": 11,
+     "outro": 2
+    }
+   }
+  },
+  "internos": {},
+  "precedentes": {}
+ }
+}

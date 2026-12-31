@@ -110,7 +110,9 @@ Tema com `"tribunais": ["OABSC"]`: decisões do Tribunal de Ética e Disciplina 
 - As ementas são curtas, às vezes sem título em maiúsculas, e muitas só citam o inciso do art. 34 do Estatuto da Advocacia. Diga em palavras simples o que o inciso proíbe e depois o número. Não complete de memória artigo, provimento, pena ou posição do Conselho Federal que a ementa não traz.
 - O leitor é tanto o cliente que quer reclamar quanto o advogado que se defende: texto neutro, sem nome, iniciais, cidade ou escritório.
 
-Planejados: dinheiro-do-cliente, advogado-que-abandona-o-processo, advogado-que-perde-o-prazo, propaganda-de-advogado, cobranca-de-honorarios-na-oab, ofensa-e-falta-de-respeito-do-advogado, anuidade-da-oab, conduta-incompativel-e-crime-do-advogado, advogado-contra-o-proprio-cliente, prazo-do-processo-na-oab, prova-contra-o-advogado e penas-da-oab.
+Escritos em 31/12/2026: dinheiro-do-cliente, advogado-que-abandona-o-processo, advogado-que-perde-o-prazo, propaganda-de-advogado, cobranca-de-honorarios-na-oab, ofensa-e-falta-de-respeito-do-advogado, advogado-suspenso-ou-sem-registro, conduta-incompativel-e-crime-do-advogado, advogado-contra-o-proprio-cliente, prazo-do-processo-na-oab, prova-contra-o-advogado e penas-da-oab. Um tema sobre dívida de anuidade não dá: só uma das 2.056 decisões trata disso (OABSC-8167); as outras que falam em "anuidade" medem a multa.
+
+Quando a ementa diz uma coisa e o resultado registrado diz outra ("improcedência" no texto, "procedente" no resultado), a nota fica neutra e avisa que o caso não serve de exemplo.
 
 ## Lei nova
 
