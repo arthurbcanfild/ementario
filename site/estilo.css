@@ -369,6 +369,12 @@ dialog::backdrop { background: var(--fundo-janela); }
 .marcar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .5rem 0 1rem; } .marcar span { color: var(--suave); font-size: 1rem; margin-right: .15rem; }
 .marcar button { min-height: 2.75rem; padding: .3rem .85rem; border: 1.5px solid var(--linha); border-radius: .3rem; background: var(--papel); font-weight: 600; }
 .marcar button[aria-pressed=true] { background: var(--capa); border-color: var(--capa); } .marcar button[aria-pressed=true]::before { content: "✓"; margin-right: .4rem; }
+/* a lista de estados abre por cima da página, na largura da fileira */
+.marcar { position: relative; } .mais-estados > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: .3rem .85rem; border: 1.5px solid var(--linha); border-radius: .3rem; list-style: none; cursor: pointer; font-weight: 600; }
+.mais-estados > summary::-webkit-details-marker { display: none; } .mais-estados > summary:hover { background: var(--mesa); }
+.mais-estados > ul { position: absolute; z-index: 6; left: 0; top: calc(100% + .35rem); width: min(100%, 34rem); max-height: min(62dvh, 31rem); overflow-y: auto; margin: 0; padding: .35rem; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 .35rem; background: var(--papel); border: 1px solid var(--linha); border-radius: .4rem; box-shadow: 0 .5rem 1.5rem var(--sombra); }
+@media (max-width: 30rem) { .marcar:has(.mais-estados) > span { display: none; } }
+.mais-estados li { margin: 0; } .marcar .mais-estados li button { display: block; width: 100%; padding: .4rem .6rem; border: 0; background: none; color: var(--tinta); font-weight: 400; text-align: left; line-height: 1.25; } .marcar .mais-estados li button:hover { background: var(--mesa); } .mais-estados li small { display: block; color: var(--suave); }
 .opcoes-temas { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.6rem; margin-top: .4rem; }
 .do-estado { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; min-height: 2.75rem; } .do-estado select { min-height: 2.75rem; max-width: 100%; border: 1.5px solid var(--tinta); border-radius: .3rem; background: var(--papel); padding: 0 .6rem; font-weight: 600; }
 .so-diferem { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; font-size: 1rem; } .so-diferem input { width: 1.2rem; height: 1.2rem; accent-color: var(--caneta); flex: none; }
