@@ -80,7 +80,7 @@ Os textos das decisões são públicos, não estão sob essas licenças e perten
 
 - STJ: [Portal de Dados Abertos](https://dadosabertos.web.stj.jus.br/), licença CC-BY.
 - TJSC: [pesquisa pública de jurisprudência](https://busca.tjsc.jus.br/jurisprudencia/).
-- TJMS: [RepoJus](https://huggingface.co/datasets/andrebadini/repojus), de André Badini, licença CC BY 4.0, adaptada (só a ementa e a decisão, com os nomes das partes escondidos).
+- TJMS, TJMT, TJCE, TJPE, TJPA, TJRN, TJPI, TJRO, TJES e TJAC: [RepoJus](https://huggingface.co/datasets/andrebadini/repojus), de André Badini, licença CC BY 4.0, adaptada (só a ementa e a decisão, com os nomes das partes escondidos).
 - STF: [pesquisa pública de jurisprudência](https://jurisprudencia.stf.jus.br/pages/search).
 - TJDFT: [pesquisa pública de jurisprudência](https://jurisdf.tjdft.jus.br/).
 - TJPR: [pesquisa pública de jurisprudência](https://portal.tjpr.jus.br/jurisprudencia/).
