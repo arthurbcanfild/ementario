@@ -87,6 +87,57 @@ def ata(decisao):
     return re.sub(r"(?i)\b(?:proveu|proveram)\b", "deu provimento a", re.sub(r"(?i)\b(?:desproveu|desproveram|improveu)\b", "negou provimento a", d))
 
 
+# O gabinete repete o cabeçalho do processo antes da ementa: classe e número, câmara, partes, advogados, relator.
+_ROTULO_CAB = re.compile(r"(?i)^\W*(?:[\wº°ª.]+ )?(?:ap(?:ela(?:nte|d[oa])|te|d[oa])|ag(?:rava(?:nte|d[oa])|v(?:te|d[oa]))|recorr(?:ente|id[oa])|recte|recd[oa]|embarga(?:nte|d[oa])|embte|embd[oa]|pacientes?|impetra(?:nte|d[oa])|autoridade|coator|requer(?:ente|id[oa])|reqte|reqd[oa]"
+                         r"|suscita(?:nte|d[oa])|autora?|r[ée]us?|r[ée]|a?dvogad[oa]|adv|defensora?|procuradora?|promotora?|relatora?|revisora?|redatora?|magistrad[oa]|ju[íi]za?|origem|ju[íi]zo|comarca|vara|classe|[óo]rg[ãa]o|expediente|interessad[oa]|terceir[oa]|custos|processo|n[úu]mero|represent\w+|v[íi]tima"
+                         r"|assistente|litisconsorte|polo|partes?|assunto|data|sess[ãa]o|a p ?te|a pdo|relat\.?)(?:s\b|\(\w+\)|/| |\.|\b)[^:.;]{0,60}:")
+_LINHA_CAB = re.compile(r"(?i)^\W*(?:(?:governo do )?estado d[eoa] [\wÀ-ÿ ]{3,25}$|poder judici[áa]rio|(?:egr[ée]gio )?tribunal de justi[çc]a|gabinete d|rua |avenida |av\. |pra[çc]a |cep\b|(?:\d+ª|primeira|segunda|terceira|quarta|quinta|sexta|[úu]nica) (?:c[âa]mara|turma|se[çc][ãa]o|vara)\b[^.]{0,70}$|turma recursal[^.]{0,60}$"
+                        r"|n[º°o.]{1,3} *$)|\b\d{7} ?- ?\d\d ?\. ?\d{4}|^[^.:]{4,60}\(\d{2,5}\)\W*(?:n[º°o.]*)?$|\bCEP\W{1,3}\d\d")
+_CARA_DE_EMENTA = re.compile(r"(?i)^\W*(?:ementa\W*)?(?:direito|(?:processo|processual|penal|civil|constitucional|administrativo|tribut[áa]rio|previdenci[áa]rio|consumidor|apela[çc]|agravo|recurso|embargos|habeas|mandado|a[çc][ãa]o|conflito|revis|remessa|reexame)\b)[^:]*?[.–-](?:\s|$)")
+
+
+def sem_cabecalho(bruto):
+    """O texto a partir de onde a ementa começa mesmo. Sem cabeçalho repetido, devolve o que recebeu."""
+    linhas, ultima, longe, certeza, primeira = bruto.splitlines(True), -1, 0, False, True
+    for i, linha in enumerate(linhas[:80]):
+        t = linha.strip()
+        if not t:
+            continue
+        if len(t) > 220:
+            break
+        if _ROTULO_CAB.search(t) or _LINHA_CAB.search(t):
+            ultima, longe = i, 0
+            certeza = certeza or primeira or bool(_ROTULO_CAB.search(t) or re.search(r"\d{7} ?- ?\d\d", t))
+            primeira = False
+            continue
+        primeira = False
+        if re.match(r"(?i)\W*e ?m ?e ?n ?t ?a\b", t) or _CARA_DE_EMENTA.search(t):
+            break
+        longe += 1
+        if longe > 4:
+            break
+    if ultima < 0 or not certeza:  # "o juízo da / 4ª Vara de Execução", quebrado em duas linhas, é a própria ementa
+        return bruto
+    resto = "".join(linhas[ultima + 1:])
+    titulo = re.match(r"(?i)(?:[^\n]{0,90}\n\s*){0,4}?[ \t]*e ?m ?e ?n ?t ?a\b\W*", resto)
+    return resto[titulo.end():] if titulo else resto
+
+
+_PARTE_OU_JUIZ = re.compile(r"(?i)\b(?:a ?p ?t ?e|a ?p ?d ?[oa]|embt ?e|embd ?[oa]|agvt ?e|agvd ?[oa]|(?:apel|agrav|embarg|suscit|impetr)(?:ante|ad[oa])|recorr(?:ente|id[oa])|requer(?:ente|id[oa])|paciente|interessad[oa]|sentencia(?:nte|d[oa])|advogad[oa]|relator[ae]?|[óo]rg[ãa]o|origem|autora?|r[ée]u?|procuradora?(?: de justi[çc]a)?)s?(?:\(\w+\))* ?:")
+_TITULO_EMENTA = re.compile(r"\bE ?M ?E ?N ?T ?A\b\W+(?=[\wÀ-ÿ])|\bEmenta ?[:.]\W*")
+
+
+def colar_letra(ementa):
+    """"D IREITO CIVIL", "A PELAÇÃO": a fonte quebra a linha depois da primeira letra."""
+    return re.sub(r"^([A-ZÀ-Ý]) (?=(?:GRAVO|PELA[ÇC]|IREITO|ECURSO|MBARGOS|ABEAS|ROCESS|DMINISTRATIV|ONSUMIDOR|ONSTITUCIONAL|ENAL|IVIL|RIBUT[ÁA]RI|REVIDENCI[ÁA]RI|ANDADO|EMESSA|EEXAME|ONFLITO)\w*)", r"\1", ementa)
+
+
+def depois_do_titulo(ementa):
+    """Já em uma linha só: cabeçalho com partes ou relator e, depois dele, o título "EMENTA"."""
+    m = _TITULO_EMENTA.search(ementa, 0, 1500)
+    return ementa[m.end():] if m and len(ementa) - m.end() >= 60 and _PARTE_OU_JUIZ.search(ementa, 0, min(m.start(), 300)) and not re.search(r"(?i)(?:nesse|neste) sentido|precedente|jurisprud", ementa[:m.start()]) else ementa
+
+
 def separar(texto):
     """(classe, nomes das partes, ementa, decisão)."""
     c, p, d = _CLASSE.search(texto, 0, 3000), _PARTES.search(texto), _DECISAO.search(texto)
@@ -112,12 +163,20 @@ def separar(texto):
         ms = list(_CAMPO.finditer(corpo, 0, dentro[-1].start()))
         nomes += [(regras.juntar(corpo[a.end():b.start()])[:200], False) for a, b in zip(ms, ms[1:]) if re.match(r"(?i)\s*(?:recorr|embarg|apela|agrav|impetrante|paciente)", a[0])]
         corpo = corpo[dentro[-1].end():]
+    # turmas recursais: "EMENTA", o cabeçalho inteiro e só então "SÚMULA DO JULGAMENTO", com a ementa embaixo
+    s = re.search(r"(?m)^\s*S[ÚU]MULA D[OE] JULGAMENTO\W*$", corpo[:2500])
+    if s and _PARTE_OU_JUIZ.search(corpo, 0, s.start()) and len(regras.juntar(sem_cabecalho(corpo[:s.start()]))) < 60:
+        corpo = corpo[s.end():]
     f = _FIM.search(corpo, 40)
     ementa = regras.sem_rotulo(re.sub(r"^\W*(?:E M E N T A\W*)+", "", regras.juntar(corpo[:f.start()] if f else corpo)))
+    ementa = depois_do_titulo(ementa)
     cab = _ANTES_DA_EMENTA.search(ementa) or _CABECALHO.search(ementa)
     if cab and len(ementa) - cab.end() > 60:
         ementa = ementa[cab.end():]
-    ementa = ementa.lstrip(" :.–-")
+    if _PARTE_OU_JUIZ.search(ementa, 0, 260) or re.match(r"(?i)\W*(?:estado d|poder judici|tribunal de justi|gabinete)", ementa):
+        limpa = regras.sem_rotulo(regras.juntar(sem_cabecalho(corpo[:f.start()] if f else corpo)))
+        ementa = limpa if len(limpa) >= 60 else ementa
+    ementa = colar_letra(ementa.lstrip(" :.–-"))
     ementa = re.sub(r"^MENTA\W+", "", ementa)
     cauda = _CAUDA.search(ementa, 200)
     if cauda:
