@@ -5,7 +5,7 @@ import { fimDoTitulo } from "../site/nucleo/texto.js";
 import { quemCriminal, quemCivel, donoDoRecurso } from "../site/nucleo/quem.js";
 import { classeBr } from "../indexador/classes.mjs";
 import { doAssunto, secoes } from "../indexador/tst.mjs";
-import { orientacoesDoTema, fontesDoQuadro, mudancas, vigiados, retrato, escolherLeitura, doTema, tituloServe, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades } from "../indexador/temas.mjs";
+import { orientacoesDoTema, fontesDoQuadro, mudancas, vigiados, retrato, escolherLeitura, doTema, tituloServe, contarParte, juntarPartes, partesDeFora, incompleto, textoDaPagina, regraDoTema, acharTema, semAguardando, precedentesDoTema, novidades, poucoDeQuem } from "../indexador/temas.mjs";
 
 const temas = JSON.parse(fs.readFileSync("temas/temas.json"));
 
@@ -227,4 +227,11 @@ test("TST: recurso dos dois lados e sindicato das empresas", () => {
   assert.equal(ver("RECURSOS DE REVISTA DO RECLAMANTE E DA RECLAMADA. MATÉRIA COMUM. ESCALA 12X36. Vale a norma coletiva. Recurso de revista não conhecido."), null);
   assert.equal(ver("RECURSO ORDINÁRIO DO SINDICATO PATRONAL. ESCALA 4X2. A cláusula passa dos limites. Recurso ordinário desprovido."), "reu");
   assert.equal(ver("RECURSO DE REVISTA DO SINDICATO AUTOR. ESCALA 4X2. A cláusula passa dos limites. Recurso de revista provido."), "autor");
+});
+
+test("quem recorreu: as ementas do TRT-12, que quase nunca dizem, não escondem o quadro do TST", () => {
+  const dim = { tribunal: ["TST", "TRT12"], quem: ["", "autor"] }, l = (t, q, n) => [t, 0, 0, 0, q, 0, n];
+  assert.equal(poucoDeQuem({ dim, cubo: [l(0, 1, 40), l(0, 0, 60), l(1, 0, 900)] }), false);
+  assert.equal(poucoDeQuem({ dim, cubo: [l(0, 1, 10), l(0, 0, 90), l(1, 1, 900)] }), true);
+  assert.equal(poucoDeQuem({ dim, cubo: [l(1, 1, 5), l(1, 0, 95)] }), true);
 });

@@ -29,7 +29,7 @@ const DESENHO = { igual: [0, 0], parte: [0, 5], diferente: [0, 11] };
 const desenho = (r) => (DESENHO[r] ? `<svg viewBox="0 0 34 16" width="34" height="16" aria-hidden="true"><rect x="0" y="0" width="22" height="6.500" fill="var(--r-aceitou)"/><rect x="${DESENHO[r][1]}" y="9" width="22" height="6.500" fill="var(--r-nc)"/></svg>` : "");
 
 // STJ, o estado de base e os demais em ordem alfabética
-const POSICAO = { STJ: 0, TSE: 0, [CONFIG.estado]: 1, TRESC: 1 };
+const POSICAO = { STJ: 0, TSE: 0, TST: 0, [CONFIG.estado]: 1, TRESC: 1, TRT12: 1 };
 export const emOrdem = (siglas) => [...siglas].sort((a, b) => (POSICAO[a] ?? 2) - (POSICAO[b] ?? 2) || (a < b ? -1 : 1));
 // Sem escolha da pessoa, o STJ e o estado de base. Com um estado escolhido (`meu`), ele entra no lugar do de base, se o tema tiver.
 export const padraoDe = (siglas, meu = "") => emOrdem(meu && siglas.includes(meu) ? siglas.filter((s) => s === meu || !s.startsWith("TJ")) : siglas.filter((s) => !outroEstado(s)));
@@ -54,7 +54,7 @@ export function quadroTribunais(T, comCitas, escolhidos = padraoDe(T.dim.tribuna
   if (siglas.length < 2) return `<h2>Comparar tribunais</h2>${marcar}<p class="nota">Marque mais um tribunal para comparar.</p><div class="tribunais-lado">${siglas.map((s) => folha(s, quemComparar({ [s]: contas[s], _: contas[s] }))).join("")}</div>${dosOutros()}`;
   const poucos = siglas.filter((s) => contas[s].total < MINIMO), quem = poucos.length ? [] : quemComparar(contas);
   if (T.semComparacao && !X && siglas.join() === daBase.join()) return `<h2>${siglas.map(siglaBr).join(" e ")} lado a lado</h2>${marcar}<p>${esc(T.semComparacao)} Por isso não há comparação.</p>${dosOutros()}`;
-  const varios = siglas.length > 2;
+  const varios = siglas.length > 2, superior = ["STJ", "TSE", "TST"].find((s) => siglas.includes(s));
   if (poucos.length && !siglas.some(textoDe) && !varios) return `<h2>${siglas.map(siglaBr).join(" e ")} lado a lado</h2>${marcar}<p>A base tem só ${poucos.map((s) => `${num(contas[s].total)} ${contas[s].total === 1 ? "acórdão" : "acórdãos"} ${doTribunal(s)}`).join(" e ")} neste assunto. É pouco para comparar.</p>${dosOutros()}`;
   function botao(s, c) { return `<button class="ler" type="button" data-tribunal="${esc(s)}">Ver os ${num(c.total)} acórdãos ${esc(doTribunal(s))}, de ${c.de} a ${c.ate}</button>`; }
   function dosOutros() { return outros.length ? `<details class="dobra outros-estados"><summary>${outros.length > 4 ? `Ver os outros ${outros.length} estados` : `Ver outros estados: ${outros.map(esc).join(", ")}`}${emQue()}</summary><div class="tribunais-linhas">${outros.map(linha).join("")}</div></details>` : ""; }
@@ -86,5 +86,5 @@ export function quadroTribunais(T, comCitas, escolhidos = padraoDe(T.dim.tribuna
   return `<h2>${varios ? "O que cada tribunal decide" : `${siglas.map(siglaBr).join(" e ")} lado a lado`}</h2>
     ${marcar}${veredito()}
     ${varios ? `<div class="tribunais-linhas">${siglas.map(linha).join("")}</div>` : `<div class="tribunais-lado">${siglas.map((s) => folha(s, quem)).join("")}</div>`}${dosOutros()}
-    <p class="nota">O percentual mostra o que aconteceu com os recursos, não qual tribunal é mais favorável${siglas.includes("STJ") ? ": o STJ recebe casos do país inteiro e, em regra, não reexamina provas" : siglas.includes("TSE") ? ": o TSE recebe casos do país inteiro e, em regra, não reexamina provas" : ""}.${quem.length || varios ? " Por quem recorreu, valem só os casos em que a ementa deixa claro." : ""}</p>`;
+    <p class="nota">O percentual mostra o que aconteceu com os recursos, não qual tribunal é mais favorável${superior ? `: o ${superior} recebe casos do país inteiro e, em regra, não reexamina provas` : ""}.${siglas.includes("TRT12") && siglas.includes("TST") ? " No TRT-12, o resultado é o do recurso inteiro; no TST, só o deste assunto." : ""}${quem.length || varios ? " Por quem recorreu, valem só os casos em que a ementa deixa claro." : ""}</p>`;
 }

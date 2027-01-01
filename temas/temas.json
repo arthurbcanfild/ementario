@@ -7947,7 +7947,8 @@
   "pergunta": "Quando o governo responde pelo que a empresa terceirizada não pagou?",
   "apelidos": "culpa in vigilando, ente público, responsabilidade subsidiária, Súmula 331, Tema 1118, fiscalização do contrato, prefeitura, Estado",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "responsabilidade subsidiária ente público fiscalização",
   "noTitulo": "responsabilidade subsidiaria|responsabilidade (?:do|da) (?:ente|administracao|poder)|in vigilando|terceirizac",
@@ -8022,7 +8023,8 @@
   "pergunta": "A empresa que contrata terceirizados responde pelas dívidas com o trabalhador?",
   "apelidos": "tomador de serviços, atividade-fim, dono da obra, empreiteira, facção, transporte de cargas, Súmula 331, Tema 725",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "terceirização licitude atividade-fim",
   "noTitulo": "terceirizac|don[oa] da obra|tomador(?:a|es)? de servicos?|contrato de (?:faccao|empreitada|transporte|franquia)|pluralidade de tomador|responsabilidade subsidiaria",
@@ -8120,7 +8122,8 @@
   "pergunta": "Quem precisa provar as horas extras: o trabalhador ou a empresa?",
   "apelidos": "cartão de ponto, controle de jornada, ponto britânico, trabalho externo, motorista, vendedor externo, home office, Súmula 338",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "horas extras ônus da prova cartões de ponto",
   "noTitulo": "hora(?:s)? extra|jornada|cart(?:ao|oes)|controles? de|trabalho externo|atividade externa|teletrabalho|registros? de",
@@ -8233,7 +8236,8 @@
   "pergunta": "Quando o gerente ou o bancário com cargo de confiança perde o direito a horas extras?",
   "apelidos": "bancário, gerente, art. 62, art. 224, gratificação de função, sétima e oitava horas, coordenador, supervisor",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "cargo de confiança horas extras",
   "noTitulo": "cargo de (?:confianca|gestao)|funcao de confianca|bancari[oa]|artigo 224|art\\. 224|\\b62, ii\\b|gerente",
@@ -8332,10 +8336,11 @@
   "pergunta": "Quantas folgas por semana o trabalhador tem, e quando a folga é paga em dobro?",
   "apelidos": "fim da escala 6x1, escala 6x2, 5x1, 4x2, folga semanal, descanso semanal remunerado, DSR, repouso, trabalho no domingo, 40 horas, 42 horas, Emenda Constitucional 141",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "escala repouso semanal remunerado sétimo dia domingo pagamento em dobro",
-  "noTitulo": "(?:^|[^\\d/])[4-6] ?x ?[1-3](?![\\dx/])|(?:repouso|descanso|folga)s?[^.]{0,20} semana[^.]{0,120}(?:setimo|sete dias|domingo|consecutiv|em dobro|dobra)|(?:setimo|7\\S{0,2}) dia (?:consecutivo|de trabalho)|domingos?\\b",
+  "noTitulo": "(?:^|[^\\d/])[4-6] ?x ?[1-3](?![\\dx/])|(?:repouso|descanso|folga)s?[^.]{0,20} semana[^.]{0,120}(?:setimo|sete dias|domingo|consecutiv|em dobro|dobra)|(?:setimo|7\\S{0,2}) dia (?:consecutivo|de trabalho)|domingos?\\b|apos (?:o )?(?:setimo|sete) dias?\\b|folga dominical|escala de folga",
   "foraDoTitulo": "12 ?x ?36|comissionist|professor|insalubr|multa|embargos de declaracao protelat",
   "lados": {
    "favor": "Reconheceram folga ou pagamento ao trabalhador",
@@ -8419,7 +8424,8 @@
    "repouso semanal após o sétimo dia consecutivo",
    "descanso semanal domingo mulher art. 386",
    "trabalho aos domingos comércio Lei 10.101",
-   "folga aos domingos a cada três semanas"
+   "folga aos domingos a cada três semanas",
+   "repouso semanal domingo três semanas"
   ],
   "leis": [
    {
@@ -8449,7 +8455,8 @@
   "pergunta": "O que a empresa paga quando corta o intervalo para almoço?",
   "apelidos": "intervalo intrajornada, art. 71, hora de almoço, Súmula 437, reforma trabalhista, pausa",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "intervalo intrajornada supressão pagamento",
   "noTitulo": "intervalo intrajornada|intervalos intrajornada|intervalo para (?:repouso|refeicao|almoco|descanso)",
@@ -8548,7 +8555,8 @@
   "pergunta": "Quem tem direito ao adicional de insalubridade?",
   "apelidos": "limpeza de banheiro, lixo, hospital, enfermagem, EPI, agente de saúde, calor, frio, ruído, NR 15",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "adicional de insalubridade",
   "noTitulo": "insalubr",
@@ -8676,7 +8684,8 @@
   "pergunta": "Quem tem direito ao adicional de periculosidade?",
   "apelidos": "risco de vida, eletricista, motoboy, vigilante, inflamáveis, combustível, posto, NR 16, 30%",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "adicional de periculosidade",
   "noTitulo": "periculos",
@@ -8796,7 +8805,8 @@
   "pergunta": "O acordo ou a convenção coletiva pode reduzir direito do trabalhador?",
   "apelidos": "negociado sobre o legislado, Tema 1046, sindicato, convenção coletiva, turno de revezamento, horas de trajeto",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "norma coletiva validade Tema 1046",
   "noTitulo": "norma coletiva|negociacao coletiva|(?:acordo|convencao) coletiv[oa]|1\\.?046|negociado sobre o legislado|instrumento coletivo",
@@ -8911,7 +8921,8 @@
   "pergunta": "Quando os sócios pagam a dívida trabalhista da empresa?",
   "apelidos": "desconsideração da personalidade jurídica, IDPJ, teoria menor, sócio retirante, execução, penhora, incidente de desconsideração da personalidade jurídica",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "desconsideração da personalidade jurídica execução sócio",
   "noTitulo": "desconsideracao|soci[oa]s?\\b|teoria (?:menor|maior)|administrador|diretor",
@@ -9002,7 +9013,8 @@
   "pergunta": "Quando uma empresa responde pela dívida trabalhista de outra do mesmo grupo?",
   "apelidos": "responsabilidade solidária, empresas do mesmo grupo, Tema 1232, sucessão, execução, art. 2º da CLT",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "grupo econômico responsabilidade solidária",
   "noTitulo": "grupo economico|1\\.?232",
@@ -9088,7 +9100,8 @@
   "pergunta": "O que a Justiça do Trabalho aceita como dano moral?",
   "apelidos": "assédio moral, assédio sexual, humilhação, metas, revista de bolsa, transporte de valores, atraso de salário, banheiro",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "indenização por dano moral empregado",
   "noTitulo": "dano(?:s)? mora(?:l|is)|danos? extrapatrimonia|assedio",
@@ -9205,7 +9218,8 @@
   "pergunta": "Quando a empresa indeniza o acidente ou a doença do trabalho?",
   "apelidos": "doença ocupacional, LER, coluna, concausa, pensão, atividade de risco, morte, CAT, estabilidade",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "acidente de trabalho responsabilidade civil do empregador",
   "noTitulo": "acidente (?:de|do|no|de percurso|de trajeto)|doenca (?:ocupacional|profissional|do trabalho)|acidentari|pensao (?:mensal|vitalicia)|concausa",
@@ -9318,7 +9332,8 @@
   "pergunta": "Basta declarar que não pode pagar para ter justiça gratuita?",
   "apelidos": "gratuidade, declaração de pobreza, custas, 40% do teto do INSS, empresa sem dinheiro, sindicato, Súmula 463",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "justiça gratuita declaração de hipossuficiência",
   "noTitulo": "justica gratuita|gratuidade|assistencia judiciaria|hipossuficien",
@@ -9423,12 +9438,13 @@
   "pergunta": "O trabalhador com justiça gratuita paga honorários ao advogado da empresa?",
   "apelidos": "honorários de sucumbência, ADI 5766, art. 791-A, suspensão da cobrança, sucumbência recíproca",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "honorários sucumbenciais beneficiário justiça gratuita ADI 5766",
   "noTitulo": "honorarios (?:advocaticios|de sucumbencia|sucumbenciais|de advogado|assistenciais)|791-a|5\\.?766|sucumbencia",
   "noTexto": "791-a|5\\.?766|sucumb",
-  "foraDoTitulo": "periciais|contratuais|embargos de terceiro|acao rescisoria",
+  "foraDoTitulo": "periciais|contratuais|embargos de terceiro|acao rescisoria|^(?!.*(?:gratuidade|gratuita|hipossuf|suspens|exigibilidade|compensacao|deducao|5\\.?766)).*(?:(?:cumprimento|execucao) (?:individual |provisoria |definitiva )*(?:de|da) (?:sentenca|acao).{0,80}honorarios|honorarios.{0,60}(?:fase de|na|em) (?:execucao|cumprimento))",
   "lados": {
    "favor": "Decidiram a favor do trabalhador",
    "contra": "Mantiveram a cobrança do trabalhador"
@@ -9513,7 +9529,8 @@
   "pergunta": "A dívida trabalhista prescreve se o processo ficar parado?",
   "apelidos": "prescrição intercorrente, art. 11-A, dois anos, execução parada, credor inerte, Súmula 114",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "prescrição intercorrente execução",
   "noTitulo": "prescricao intercorrente|11-a\\b",
@@ -9588,11 +9605,12 @@
   "pergunta": "Quando o trabalhador pode sair e receber tudo como se fosse demitido?",
   "apelidos": "justa causa do patrão, art. 483, FGTS não depositado, atraso de salário, pedido de demissão",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "rescisão indireta do contrato de trabalho",
   "noTitulo": "rescisao indireta|artigo 483|art\\. 483|falta grave (?:do|patronal)",
-  "foraDoTitulo": "multa|gestante",
+  "foraDoTitulo": "(?:multa|gestante).*rescisao indireta|^(?!.*rescisao indireta).*(?:multa|gestante)",
   "lados": {
    "favor": "Reconheceram a rescisão indireta",
    "contra": "Não reconheceram"
@@ -9666,7 +9684,8 @@
   "pergunta": "Quando a justa causa é mantida e quando ela cai?",
   "apelidos": "falta grave, abandono de emprego, improbidade, desídia, atestado falso, insubordinação, art. 482",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "justa causa falta grave empregado",
   "noTitulo": "justa causa|falta grave|abandono de emprego|improbidade|desidia|insubordinacao",
@@ -9760,7 +9779,8 @@
   "pergunta": "A empregada demitida grávida tem direito a voltar ou a receber?",
   "apelidos": "grávida, gravidez, licença-maternidade, contrato de experiência, temporário, pedido de demissão, recusa de voltar, Súmula 244",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "estabilidade provisória da gestante",
   "noTitulo": "gestante|gravidez|gravida",
@@ -9847,7 +9867,8 @@
   "pergunta": "Quando o autônomo, o PJ ou o motorista de aplicativo é empregado?",
   "apelidos": "pejotização, Uber, iFood, motorista, entregador, corretor, representante comercial, diarista, carteira assinada",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "vínculo de emprego reconhecimento subordinação",
   "noTitulo": "vinculo (?:de emprego|empregaticio)|relacao de emprego|pejotiz|aplicativo|plataforma digita",
@@ -9955,7 +9976,8 @@
   "pergunta": "Demitir empregado doente é discriminação?",
   "apelidos": "HIV, câncer, doença grave, reintegração, Súmula 443, estigma, depressão",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "dispensa discriminatória doença grave estigma",
   "noTitulo": "discriminat|discriminacao|estigma|sumula (?:n[.o ]*)?443",
@@ -10036,7 +10058,8 @@
   "pergunta": "Quando dá para receber o mesmo salário do colega?",
   "apelidos": "mesma função, paradigma, art. 461, acúmulo de função, desvio de função, plano de cargos",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "equiparação salarial paradigma",
   "noTitulo": "equiparacao salarial|desvio de funcao|acumulo de func",
@@ -10136,10 +10159,11 @@
   "pergunta": "Quando a empresa paga multa por não acertar a rescisão no prazo?",
   "apelidos": "art. 477, art. 467, verbas rescisórias, dez dias, acerto, homologação, TRCT",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "multa do artigo 477 § 8º da CLT",
-  "noTitulo": "(?:multas?|penalidade)[^.]{0,80}(?:467|477)|(?:467|477)[^.]{0,40}multa",
+  "noTitulo": "(?:multas?|penalidade)(?:arts?\\.|[^.]){0,80}\\b(?:467|477)\\b|\\b(?:467|477)\\b[^.]{0,40}multa|parcelamento (?:d[ao]s? )?(?:verbas? )?rescis|verbas rescisorias\\. parcelamento",
   "lados": {
    "favor": "Aplicaram a multa",
    "contra": "Afastaram a multa"

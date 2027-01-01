@@ -150,5 +150,27 @@ class Trt12(unittest.TestCase):
         self.assertEqual(sorted(x[0] for x in con.execute("SELECT relator FROM acordaos")), ["Hélio de Tal", "Hélio de Tal", "Outra Pessoa"])
 
 
+class NomeDepoisDoPapel(unittest.TestCase):
+    """Nomes inventados. O que sobrava na decisão do TRT-12 depois de "sócio", "funcionária", "executado" ou "espólio de"."""
+    def d(self, t):
+        return djen._esconder_por_papel(t, "[parte]")
+
+    def test_pessoa_sai(self):
+        for antes, depois in (
+            ("salário da funcionária Joana ao período", "salário da funcionária [parte] ao período"),
+            ("excluir o executado Zuleidino do polo", "excluir o executado [parte] do polo"),
+            ("os sócios ZULEIDINO PRATES DE LIMA e [parte] do polo", "os sócios [parte] e [parte] do polo"),
+            ("os sócios ZULEIDINO PRATELLI E PAVTESTE HOLDING S.A. do polo", "os sócios [parte] E PAVTESTE HOLDING S.A. do polo"),
+            ("AGRAVO (Espólios de Zuleidino Prates Pratelli e de [parte]).", "AGRAVO (Espólios de [parte] e de [parte])."),
+            ("E DE [parte]´AVIS PRATELLI. Por", "E DE [parte]. Por"),
+        ):
+            self.assertEqual(self.d(antes), depois)
+
+    def test_orgao_empresa_e_palavra_comum_ficam(self):
+        for t in ("recurso do réu, Município de Navegantes", "recurso da executada Fundação de Previdência", "AGRAVO DA PRIMEIRA EXECUTADA. No mérito",
+                  "inclusão do sócio Sr. [parte] no polo", "(SÓCIO DA EMPRESA) e acrescer", "réu Banco do Brasil", "O trabalhador Bombeiro Civil tem jornada"):
+            self.assertEqual(self.d(t), t)
+
+
 if __name__ == "__main__":
     unittest.main()

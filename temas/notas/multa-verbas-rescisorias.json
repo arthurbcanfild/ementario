@@ -276,6 +276,282 @@
    "lado": "favor",
    "nota": "Os patrões recorreram e perderam. O vínculo de um empregado doméstico foi reconhecido na Justiça e terminou em 18/07/2019. Para a turma, depois da Lei Complementar 150/2015, a multa do art. 477 também vale para o doméstico.",
    "trecho": "as disposições do artigo 477, §§ 6º e 8º, da CLT passaram a ser aplicáveis aos empregados domésticos"
+  },
+  "TRT12-465055860": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "Caso de empregado doméstico. A 5ª Turma não aplicou a multa do art. 477 da CLT, por falta de previsão na lei: punição se interpreta de forma restrita. O Pleno do TST ainda vai decidir essa questão (Tema 297).",
+   "trecho": "é inaplicável ao trabalho doméstico, por ausência de amparo legal"
+  },
+  "TRT12-633910550": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa faliu depois da demissão, mas o juiz da falência fixou o início dos efeitos dela em data anterior à saída. Para a 1ª Turma, nesse caso vale a Súmula 388 do TST, e a multa do art. 477 foi retirada.",
+   "trecho": "não é aplicável nos casos em que o termo legal da falência for fixado pelo Juízo competente, com efeitos retroativos"
+  },
+  "TRT12-141485300": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A falência veio depois da demissão, mas com efeitos voltando a uma data anterior. Para a 2ª Turma, a empresa já estava em estado de falência quando o contrato acabou, e as multas dos arts. 467 e 477 não são devidas.",
+   "trecho": "considerando o termo inicial fixado com efeitos retroativos, são indevidas as multas previstas nos artigos 467 e 477"
+  },
+  "TRT12-98639892": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A massa falida conseguiu tirar as duas multas. A falência foi decretada depois da demissão, mas a data de início dos efeitos dela foi fixada antes da saída do empregado.",
+   "trecho": "quando é fixado pelo Juízo Falimentar o termo legal em momento anterior, significa que os efeitos da falência foram estendidos a data pretérita"
+  },
+  "TRT12-490372682": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou as multas dos arts. 467 e 477. Para a 3ª Turma, se a falência só foi decretada depois da demissão, a empresa deve as duas.",
+   "trecho": "Nos casos em que a decretação da falência ocorreu somente após a rescisão contratual, tem jus o empregado ao recebimento das multas"
+  },
+  "TRT12-181066628": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa falida recorreu e conseguiu tirar as multas dos arts. 467 e 477, com base na Súmula 388 do TST.",
+   "trecho": "a massa falida não está sujeita à penalidade do art. 467 e à multa do § 8º do art. 477 da CLT"
+  },
+  "TRT12-820279816": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa, em recuperação judicial, recorreu e perdeu. Ela continua administrando os seus bens, ao contrário da falida. As multas foram mantidas com base no Tema 139 do TST.",
+   "trecho": "não retira da empresa a posse e a livre administração de seus ativos ordinários"
+  },
+  "TRT12-531698868": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa, em recuperação judicial, recorreu e perdeu. A dispensa das multas dos arts. 467 e 477 vale só para a empresa falida.",
+   "trecho": "Portanto, a recuperação judicial não enseja a isenção das referidas multas"
+  },
+  "TRT12-634042000": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa dizia que a recuperação judicial tirava dela a liberdade de usar os bens. A 3ª Turma manteve as multas dos arts. 467 e 477: nenhuma lei ou súmula dá essa isenção.",
+   "trecho": "não há nenhuma previsão em lei, ou mesmo em Súmula, que a isenta das multas"
+  },
+  "TRT12-722418189": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa alegou força maior, por causa de tarifas impostas ao produto dela, e perdeu. Para a 2ª Turma, isso é risco do negócio. Também não ajuda estar em recuperação judicial. As duas multas foram mantidas.",
+   "trecho": "insere-se no risco inerente à atividade econômica, não se configurando como força maior"
+  },
+  "TRT12-817218553": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou. Cabe à empresa provar que entregou os documentos da rescisão no prazo. Ela não provou, e deve a multa do art. 477. A decisão foi por maioria.",
+   "trecho": "Incumbe ao empregador comprovar a entrega tempestiva dos documentos rescisórios"
+  },
+  "TRT12-640714524": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A trabalhadora ganhou a multa do art. 477. Para a 4ª Turma, basta o atraso em uma das duas coisas: no pagamento ou na entrega dos documentos da rescisão.",
+   "trecho": "ou na entrega dos documentos referentes à rescisão contratual é devida a multa"
+  },
+  "TRT12-664612353": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e perdeu. Pagou o acerto no prazo, mas atrasou as guias da rescisão. A multa do art. 477 foi mantida com base no Tema 127 do TST.",
+   "trecho": "Comprovado o atraso na entrega das guias rescisórias, impõe-se a manutenção da condenação"
+  },
+  "TRT12-143462567": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou. A empresa não provou que entregou no prazo os documentos e a chave para sacar o FGTS. Pagar o dinheiro em dia não evita a multa do art. 477.",
+   "trecho": "a entrega da chave de conectividade é parte da formalidade rescisória"
+  },
+  "TRT12-140395312": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A trabalhadora perdeu. Recebeu os documentos com atraso, mas o dinheiro no prazo. Pelo tipo de saída, ela não tinha FGTS a sacar nem seguro-desemprego. Para a 2ª Turma, em 2024, o atraso não causou prejuízo.",
+   "trecho": "É uma questão de bom senso e razoabilidade"
+  },
+  "TRT12-702509237": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. Pagou no prazo e chamou a empregada por escrito, com dia e hora, para pegar as guias, e ela não foi. Para a 3ª Turma, a demora não foi da empresa, e o caso é diferente do Tema 127 do TST.",
+   "trecho": "A inércia injustificada desta em comparecer para o recebimento caracteriza mora da credora"
+  },
+  "TRT12-636324150": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A trabalhadora perdeu. Não ficou provado que os documentos da rescisão atrasaram por culpa da empresa. Sem isso, não há a multa do art. 477.",
+   "trecho": "Não comprovado o atraso na entrega dos documentos referentes à rescisão contratual por culpa do empregador"
+  },
+  "TRT12-658197273": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa pagou só uma parte do acerto no prazo e completou depois. Perdeu: para a 3ª Turma, completar mais tarde não evita a multa do art. 477, porque o valor já era devido na saída.",
+   "trecho": "A complementação posterior de valores rescisórios não elide a incidência da multa do art. 477"
+  },
+  "TRT12-87101848": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e perdeu. Ela pagou um complemento do acerto fora do prazo, e para a 1ª Turma isso gera a multa do art. 477.",
+   "trecho": "pagamento complementar das verbas rescisórias fora do prazo legal enseja a incidência da multa"
+  },
+  "TRT12-643026420": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O acerto foi pago no prazo, e a diferença só apareceu na Justiça. A 5ª Turma aplicou o Tema 164 do TST: isso, sozinho, não gera a multa do art. 477.",
+   "trecho": "O pagamento parcial ou a menor das verbas rescisórias, no prazo legal, em razão do reconhecimento de diferenças em juízo, por si só, não enseja"
+  },
+  "TRT12-640715812": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. O acerto saiu no prazo e só depois a Justiça reconheceu diferenças. Para a 3ª Turma, a multa do art. 477 é só para quem não paga no prazo.",
+   "trecho": "A circunstância de haver diferenças de verbas reconhecidas em Juízo não enseja a multa em apreço"
+  },
+  "TRT12-108808096": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu. A empresa provou por comprovante de pix que pagou o acerto, e não houve a multa do art. 477.",
+   "trecho": "Comprovada a quitação das verbas rescisórias por documento convincente da realização do \"pix\""
+  },
+  "TRT12-262687029": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa ganhou. A 3ª Turma seguiu decisão do TST sobre como contar os dez dias: se o aviso da dispensa foi numa sexta, sábado ou domingo, o prazo começa no dia útil seguinte.",
+   "trecho": "o termo inicial do prazo referido no artigo 477, § 6º, da CLT é o dia útil subsequente"
+  },
+  "TRT12-771067673": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou. A Justiça reconheceu a rescisão indireta (saída por falta grave da empresa), e a 3ª Turma aplicou a multa do art. 477, pelo Tema 52 do TST.",
+   "trecho": "é devida em caso de reconhecimento de rescisão indireta, conforme Tema 52 do TST"
+  },
+  "TRT12-498650449": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A 3ª Turma voltou atrás no mesmo processo. Depois da tese do Tema 52 do TST, mudou a decisão anterior e aplicou a multa do art. 477, porque a Justiça reconheceu a rescisão indireta.",
+   "trecho": "Reconhecida em juízo a rescisão indireta do contrato de trabalho é devida a multa prevista no artigo 477"
+  },
+  "TRT12-322361966": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou a multa do art. 477. A justa causa foi derrubada na Justiça, e a 4ª Turma aplicou o Tema 71 do TST.",
+   "trecho": "\"é devida a multa prevista no art. 477, § 8º, da CLT no caso de reversão da dispensa por justa causa em juízo\""
+  },
+  "TRT12-134573074": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e perdeu. O vínculo de emprego só foi reconhecido na Justiça, mas isso não livra da multa do art. 477 (Súmula 462 do TST). Só o atraso causado pelo empregado livraria.",
+   "trecho": "a circunstância de a relação de emprego ter sido reconhecida apenas em juízo não tem o condão de afastar"
+  },
+  "TRT12-592116674": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu a multa do art. 467. O vínculo só foi reconhecido na Justiça, e havia discussão séria sobre as verbas. A 1ª Turma seguiu o Tema 120 do TST.",
+   "trecho": "afasta a incidência da multa do art. 467 da CLT (Tese Jurídica nº 120)"
+  },
+  "TRT12-612464989": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou a multa do art. 467 sobre o período sem registro. A empresa registrou tarde e, no processo, não negou que ele era empregado. Por isso o Tema 120 do TST não a protegeu.",
+   "trecho": "o registro tardio do contrato torna incontroversas as verbas rescisórias decorrentes do período contratual reconhecido"
+  },
+  "TRT12-351809894": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou a multa do art. 467. A empresa não se defendeu no processo. Com isso, as verbas da rescisão deixaram de ser discutidas, e ela não as pagou na primeira audiência.",
+   "trecho": "estas tornam-se incontroversas e não quitadas em primeira audiência"
+  },
+  "TRT12-224288632": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A trabalhadora ganhou as duas multas. A empresa não pagou as verbas que ninguém discutia, nem no prazo de dez dias nem na primeira audiência.",
+   "trecho": "Não havendo o pagamento das verbas rescisórias incontroversas no prazo legal, tampouco em primeira audiência"
+  },
+  "TRT12-474577277": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa conseguiu tirar a multa do art. 467. Havia discussão clara sobre quem deveria pagar as verbas da rescisão, e a multa só pune quem não paga o que ninguém discute.",
+   "trecho": "A existência de clara controvérsia quanto à responsabilidade pelo pagamento das verbas rescisórias devidas"
+  },
+  "TRT12-744033476": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu a multa do art. 467. Ela só cabe quando não há discussão sobre a verba da rescisão, e aqui havia.",
+   "trecho": "só é devido quando há incontrovérsia sobre a parcela rescisória"
+  },
+  "TRT12-190569176": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A multa do art. 477 é calculada sobre todas as verbas de natureza salarial, e não só sobre o salário-base. A 2ª Turma decidiu assim em 2024.",
+   "trecho": "é composta pelas verbas de natureza salarial"
+  },
+  "TRT12-243936385": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador ganhou também a multa prevista na norma coletiva. Para a 4ª Turma, ela pode se somar à multa do art. 477, mesmo que a norma só repita a lei.",
+   "trecho": "mesmo que a norma coletiva seja mera repetição de texto legal"
+  },
+  "TRT12-201944623": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O patrão recorreu e se livrou da multa do art. 477 na 4ª Turma, por maioria, em novembro de 2024. Para ela, essa multa não vale para o empregado doméstico, que tem lei própria.",
+   "trecho": "É inviável a extensão do disposto no art. 477, § 8º, da CLT ao trabalhador doméstico"
+  },
+  "TRT12-157783633": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Quem trabalhava como empregado doméstico ganhou a multa do art. 467 na 3ª Turma, por maioria, em setembro de 2024. A lei dos domésticos manda usar a CLT no que ela não trata.",
+   "trecho": "A multa do art. 467 da Norma Consolidada é devida ao empregado doméstico"
+  },
+  "TRT12-758081890": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa faliu depois da demissão e perdeu neste ponto na 4ª Turma, em outubro de 2026. As duas multas ficaram: o que conta é o dia em que a falência foi decretada, mesmo que os efeitos dela voltem a uma data anterior.",
+   "trecho": "O marco temporal para a incidência da referida isenção é a efetiva decretação da falência"
+  },
+  "TRT12-121867618": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A 4ª Turma manteve a multa do art. 477, em julho de 2024. Concordar em receber o acerto em parcelas não é abrir mão da multa, que não fazia parte do acordo.",
+   "trecho": "A anuência do trabalhador com o parcelamento das verbas rescisórias não implica em renúncia ao direito ao pagamento da multa"
+  },
+  "TRT12-137475059": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A 1ª Turma manteve a multa do art. 477, em agosto de 2024. Um acordo individual por escrito para parcelar o acerto não a afasta, porque a pessoa depende desse dinheiro para viver depois da saída.",
+   "trecho": "visando ao parcelamento das verbas rescisórias, não afasta a incidência da multa do § 8º do art. 477 da CLT"
+  },
+  "TRT12-104538005": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa recorreu e perdeu na 1ª Turma, em julho de 2024. Parcelar o acerto já é descumprir o prazo. A multa do art. 477 vale mesmo que as parcelas tenham sido pagas em dia e que o sindicato tenha ajudado no acordo.",
+   "trecho": "Não há previsão legal para o parcelamento das verbas rescisórias"
+  },
+  "TRT12-807653163": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador perdeu na 1ª Turma, em novembro de 2026. A rescisão indireta foi reconhecida, mas a empresa já o tinha dispensado durante o processo e pagado tudo no prazo. Sem nada em atraso, não há a multa do art. 477.",
+   "trecho": "Atendidas integralmente as obrigações legais decorrentes da rescisão contratual, resta descaracterizada qualquer mora patronal"
+  },
+  "TST-8ad14fec3f180ee88c3e39d55eac8b0e": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa falida ganhou na Quinta Turma, em setembro de 2026. A demissão veio antes da falência, mas os efeitos dela foram fixados a partir de data anterior à saída. Por isso, a multa do art. 477 caiu.",
+   "trecho": "TERMO INICIAL DA FALÊNCIA FIXADO DE FORMA RETROATIVA À DATA DA RESCISÃO DO CONTRATO DE TRABALHO"
+  },
+  "TST-89dd6d6f9ac394e09ca781bb1abd8ed6": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A empresa perdeu neste ponto na Primeira Turma, em maio de 2026. A falência veio depois da demissão, e a multa do art. 477 ficou. Fixar os efeitos da falência em data anterior não ajuda a empresa.",
+   "trecho": "não beneficiando o falido a fixação do termo legal de falência em data retroativa"
+  },
+  "TST-408135efa73c5ac6404e9ea3eea1ea7c": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O patrão recorreu e perdeu na Sétima Turma, em outubro de 2025. Como o contrato começou depois da lei dos domésticos de 2015, a multa do art. 477 vale para o empregado doméstico.",
+   "trecho": "previu expressamente a utilização subsidiária da CLT ao trabalhador doméstico"
+  },
+  "TST-ef09c652d15d36ba4c2a2c75b873325c": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A empregada doméstica ganhou neste ponto na Oitava Turma, em dezembro de 2025. Como o contrato terminou depois da lei dos domésticos de 2015, valem as multas dos arts. 467 e 477.",
+   "trecho": "CONTRATO DE TRABALHO EXTINTO NA VIGÊNCIA DA LEI COMPLEMENTAR Nº 150/2015"
   }
  },
  "resumo": {
@@ -292,7 +568,7 @@
    },
    {
     "titulo": "Quando a saída foi discutida na Justiça",
-    "texto": "A multa do art. 477 também é devida quando a Justiça derruba a justa causa (Tema 71) [TST-6f985fde25611e96391151a069a04121] ou reconhece a rescisão indireta, a saída por falta grave da empresa (Tema 52) [TST-d304380c431c68234a77ad26e52a3175]. Vale também quando o vínculo de emprego só é reconhecido na Justiça (Tema 168 e Súmula 462) [TST-584d87259c5014e3b194d06561299800]. A empresa se livra se ficar provado que o próprio empregado causou o atraso [TST-b187c147aa5d8c8a7fa0240173b5a03]."
+    "texto": "A multa do art. 477 também é devida quando a Justiça derruba a justa causa (Tema 71) [TST-6f985fde25611e96391151a069a04121] ou reconhece a rescisão indireta, a saída por falta grave da empresa (Tema 52) [TST-d304380c431c68234a77ad26e52a3175]. Vale também quando o vínculo de emprego só é reconhecido na Justiça (Tema 168 e Súmula 462) [TST-584d87259c5014e3b194d06561299800]. A empresa se livra se ficar provado que o próprio empregado causou o atraso [TST-b187c147aa5d8c8a7fa0240173b5a03]. No TRT-12, não houve multa quando a empresa já tinha dispensado a pessoa e pagado tudo no prazo, durante o processo [TRT12-807653163]."
    },
    {
     "titulo": "A outra multa: art. 467",
@@ -300,11 +576,15 @@
    },
    {
     "titulo": "Empresa em crise, morte e doméstico",
-    "texto": "Empresa em recuperação judicial paga as duas multas (Tema 139) [TST-24b4f055658367956af35843626d0584] [TST-9e76379e3d322606e7ac8adc8686cd37]. Empresa falida não paga (Súmula 388), a não ser que a dispensa tenha ocorrido antes de a falência ser decretada [TST-5779a33f6b026d769ed8bf7879edcbdf]. Se o contrato acabou pela morte do empregado, não há a multa do art. 477 (Tema 238) [TST-3b44bd1f42e35e8682f0852155fbf697]. Para o empregado doméstico, a Sexta Turma já aplicou essa multa [TST-f424afacd38b75979f8b90ca111180c8], mas o Pleno ainda vai decidir a questão (Tema 297) [TST-932c568a216955cc6dc4fb8de78746ed]."
+    "texto": "Empresa em recuperação judicial paga as duas multas (Tema 139) [TST-24b4f055658367956af35843626d0584] [TST-9e76379e3d322606e7ac8adc8686cd37]. Empresa falida não paga (Súmula 388), a não ser que a dispensa tenha ocorrido antes de a falência ser decretada [TST-5779a33f6b026d769ed8bf7879edcbdf]. Se os efeitos da falência foram fixados em data anterior à saída, a Quinta Turma tirou a multa do art. 477 [TST-8ad14fec3f180ee88c3e39d55eac8b0e], e a Primeira manteve [TST-89dd6d6f9ac394e09ca781bb1abd8ed6]. Se o contrato acabou pela morte do empregado, não há a multa do art. 477 (Tema 238) [TST-3b44bd1f42e35e8682f0852155fbf697]. Para o empregado doméstico, a Sexta, a Sétima e a Oitava Turmas já aplicaram essa multa [TST-f424afacd38b75979f8b90ca111180c8] [TST-408135efa73c5ac6404e9ea3eea1ea7c] [TST-ef09c652d15d36ba4c2a2c75b873325c], mas o Pleno ainda vai decidir (Tema 297) [TST-932c568a216955cc6dc4fb8de78746ed]."
    },
    {
     "titulo": "Acerto parcelado",
     "texto": "Se um acordo coletivo com o sindicato previu o parcelamento, não há a multa do art. 477. A SDI-1, que uniformiza as turmas, mudou a posição anterior do TST nesse ponto, seguindo o Tema 1046 do STF [TST-7cc43fb8b5ce11815509a458b8297665]. A Oitava Turma também afastou as multas quando o parcelamento estava em acordo aprovado pela Justiça [TST-d69c025e1ba31807a7e9fbefbcd9b61c]. Mas parcelar e não cumprir não protege a empresa: a multa foi mantida pela Terceira Turma [TST-4eb047481ca9e2e30c6fd05752a6cdc] e pela Oitava, que ainda a somou à multa do acordo particular [TST-7d876e49e39cf1a613b04328930521ff]."
+   },
+   {
+    "titulo": "No TRT-12: falência, parcelamento e guias não buscadas",
+    "texto": "Se a falência foi decretada depois da demissão, as decisões se dividem. A 3ª e a 4ª Turmas mandaram pagar as duas multas [TRT12-490372682] [TRT12-758081890]. A 1ª, em 2026, e a 2ª, em 2024, as afastaram quando os efeitos da falência foram fixados em data anterior à saída [TRT12-633910550] [TRT12-141485300]. Acordo direto com o empregado para parcelar não tira a multa do art. 477 [TRT12-137475059] [TRT12-121867618]. A empresa precisa provar que entregou os documentos no prazo [TRT12-817218553]. Mas a 3ª tirou a multa quando a empregada foi chamada por escrito para buscar as guias e não foi [TRT12-702509237]."
    }
   ],
   "favor": [
@@ -313,7 +593,9 @@
    "TST-d304380c431c68234a77ad26e52a3175",
    "TST-6f985fde25611e96391151a069a04121",
    "TST-ab252451c7eed873b3d84231cb5fa38b",
-   "TST-bff1d4e1d93f0148ba3f58cb24234da6"
+   "TST-bff1d4e1d93f0148ba3f58cb24234da6",
+   "TRT12-817218553",
+   "TRT12-490372682"
   ],
   "contra": [
    "TST-3b44bd1f42e35e8682f0852155fbf697",
@@ -321,32 +603,59 @@
    "TST-7cc43fb8b5ce11815509a458b8297665",
    "TST-b0ea8551cec6d4fd76466fd04228617c",
    "TST-e7e2066aeed5ddddb3389e8ea66e68f0",
-   "TST-894826fe4683636b51411a7a9d344753"
-  ]
+   "TST-894826fe4683636b51411a7a9d344753",
+   "TRT12-465055860",
+   "TRT12-702509237"
+  ],
+  "tribunais": {
+   "TST": "A multa do art. 477 vale para quem atrasa o pagamento ou, desde a reforma, os documentos [TST-4c79e74aa2227c800abf3f8b73872744]. Vale também na rescisão indireta [TST-d304380c431c68234a77ad26e52a3175] e na recuperação judicial [TST-24b4f055658367956af35843626d0584]. Diferença reconhecida só na Justiça não gera multa [TST-68d7ab4044f8bceee3922e997cec8343]. Turmas já aplicaram a multa ao doméstico, mas o Pleno vai decidir [TST-f424afacd38b75979f8b90ca111180c8] [TST-932c568a216955cc6dc4fb8de78746ed].",
+   "TRT12": "O TRT-12 segue as mesmas teses: atraso nos documentos [TRT12-664612353], rescisão indireta [TRT12-498650449], recuperação judicial [TRT12-820279816] e diferença reconhecida só na Justiça [TRT12-643026420]. Para o empregado doméstico, a 4ª e a 5ª Turmas negaram a multa do art. 477 [TRT12-201944623] [TRT12-465055860], mas a 3ª deu a do art. 467 [TRT12-157783633].",
+   "relacao": "parte",
+   "comparacao": "A regra é a mesma, e o TRT-12 aplica as teses do TST. A diferença está no empregado doméstico: nos casos lidos, duas turmas do TRT-12 negaram a multa do art. 477, e três do TST já a aplicaram. O Pleno do TST ainda vai decidir (Tema 297). Na falência decretada depois da demissão, há decisões dos dois lados nos dois tribunais."
+  }
  },
  "retrato": {
   "ate": "2026-12-15",
   "tribunais": {
-   "TST": {
-    "total": 1293,
+   "TRT12": {
+    "total": 509,
     "placar": {
-     "aceitou": 211,
-     "em_parte": 8,
-     "negou": 743,
-     "nao_conheceu": 327,
+     "outro": 93,
+     "negou": 142,
+     "em_parte": 237,
+     "aceitou": 36,
+     "nao_identificado": 1
+    }
+   },
+   "TST": {
+    "total": 3021,
+    "placar": {
+     "aceitou": 525,
+     "negou": 1728,
+     "nao_conheceu": 740,
+     "em_parte": 16,
      "nao_identificado": 2,
-     "outro": 2
+     "outro": 10
     }
    }
   },
   "internos": {
    "TST": {
-    "total": 1773,
+    "total": 4465,
     "placar": {
-     "negou": 1378,
-     "nao_conheceu": 374,
-     "aceitou": 20,
-     "em_parte": 1
+     "negou": 3530,
+     "nao_conheceu": 870,
+     "aceitou": 53,
+     "em_parte": 8,
+     "outro": 4
+    }
+   },
+   "TRT12": {
+    "total": 5,
+    "placar": {
+     "outro": 3,
+     "aceitou": 1,
+     "negou": 1
     }
    }
   },

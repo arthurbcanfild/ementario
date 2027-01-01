@@ -252,6 +252,11 @@ export function juntarPartes(partes) {
 }
 
 // O resumo do alto é do STJ e do estado de base; o de cada outro estado diz quantos acórdãos dele foram lidos e só vai se os números dele também forem.
+// A ementa do TRT-12 quase nunca diz quem recorreu: ele não entra na conta que decide se o tema mostra esse quadro.
+export function poucoDeQuem({ dim, cubo }) {
+  const soma = (l) => l.reduce((s, x) => s + x[6], 0), semTRT = cubo.filter(([t]) => dim.tribunal[t] !== "TRT12"), l = semTRT.length ? semTRT : cubo;
+  return soma(l.filter((x) => dim.quem[x[4]])) < soma(l) / 3;
+}
 export function textoDaPagina({ resumo: { estados, ...resumo }, feito, notas }, tribunais) {
   const de = Object.keys(notas).map((u) => u.split("-")[0]), base = de.filter((t) => !outroEstado(t));
   return { ...resumo, feito, lidos: base.length, de: [...new Set(base)], estados: Object.fromEntries(Object.entries(estados ?? {}).filter(([t]) => tribunais.includes(t)).map(([t, e]) => [t, { ...e, lidos: de.filter((x) => x === t).length }])) };
@@ -297,7 +302,7 @@ async function principal() {
     if (incremental && faltou.some((t) => !outroEstado(t))) throw new Error(tema.slug + ": faltam partes essenciais (" + faltou.join(", ") + ")");
     if (incompleto(faltou, partes)) { console.log(`${tema.slug}: fora do site até ${faltou.join(" e ")} publicar a parte dele`); continue; }
     const mudou = mudancas(n?.retrato, docs, tema, prec); if (mudou.length) avisos.push(`${tema.titulo}: ${mudou.join("; ")}`);
-    const J = juntarPartes([contarParte(docs, tema, n), ...partes]), { contas } = J, sabe = J.total - (contas["não identificado"]?.total ?? 0), quemPoucos = sabe < J.total / 3, quem = {};
+    const J = juntarPartes([contarParte(docs, tema, n), ...partes]), { contas } = J, quemPoucos = poucoDeQuem(J), quem = {};
     if (!quemPoucos) for (const [k, v] of Object.entries(contas)) if (k !== "não identificado") quem[k] = v;
     const base = { slug: tema.slug, titulo: tema.titulo, area: tema.area, pergunta: tema.pergunta, assuntos: tema.recortes.map((x) => x.nome), pesquisa: tema.pesquisa, total: J.total, de: J.de, ate: J.ate, resumo: !!n, placar: J.placar, nomes: tema.nomes ?? null, leis: tema.leis ?? [], relacao: n?.resumo.tribunais?.relacao ?? null };
     const texto = n ? textoDaPagina(n, J.dim.tribunal) : null, estados = Object.fromEntries(Object.entries(texto?.estados ?? {}).map(([s, e]) => [s, e.relacao]));

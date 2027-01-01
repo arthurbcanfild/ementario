@@ -87,6 +87,18 @@ Tema com `"tribunais": ["TST"]` só tem acórdãos do TST: não escreva `tribuna
 - Diga sempre para qual período vale a regra, quando a ementa separar antes e depois de 11/11/2017.
 - Fale em "trabalhador", "empresa", "poder público". Explique em poucas palavras o que for técnico ("agravo", "recurso de revista" quase nunca precisam aparecer).
 
+### TST e TRT-12 lado a lado
+
+Tema com `"tribunais": ["TST","TRT12"]` também tem acórdãos do TRT da 12ª Região (Santa Catarina), de 2024 em diante. No lugar do STJ e do TJSC, `resumo.tribunais` traz `"TST"` e `"TRT12"` (no texto, escreva "TRT-12"). Para ler só os do TRT-12: `node indexador/temas.mjs --ler <slug> 24 TRT12`. O que muda:
+
+- A ementa do TRT-12 é curta e costuma tratar de um assunto só, mas `decisao` e `resultado` são do recurso inteiro. O `lado` vem do que **a ementa** decide sobre o assunto do tema. Se ela só enuncia a regra, sem dizer como o caso terminou, e a `decisao` também não diz, o `lado` é `neutro`.
+- "DAR PROVIMENTO PARCIAL" pode ser de outro assunto: só use a `decisao` quando ela disser o que mudou neste assunto.
+- `quem`: preencha só quando a ementa ou a `decisao` deixarem claro de quem é o recurso e ele for um só. Os dois lados recorreram: `null`.
+- Agravo de petição (AP) é o recurso da execução; recurso ordinário (ROT) é o da sentença. O TRT-12 examina provas; o TST, em regra, não.
+- `comparacao` diz onde os dois batem e onde diferem na regra. Diferença só de percentual, ou porque o TST não chegou a examinar o assunto, não é divergência.
+- Súmula e tese do próprio TRT-12 não estão na lista oficial do site: cite o número só quando estiver na ementa citada, escrito como "Súmula 48 do TRT-12", sem completar o texto de memória.
+- Acórdão do TRT-12 anterior a uma decisão do STF ou a uma tese do TST pode estar superado: olhe as datas antes de dizer que os tribunais divergem.
+
 ## Temas da Justiça Eleitoral (área Eleitoral)
 
 Tema com `"tribunais": ["TSE","TRESC"]`. No lugar do STJ e do TJSC, `resumo.tribunais` traz `"TSE"` e `"TRESC"` (no texto, escreva "TRE-SC"). O que muda na leitura:

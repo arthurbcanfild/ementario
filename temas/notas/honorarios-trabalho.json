@@ -253,12 +253,6 @@
    "nota": "O tribunal regional admitia cobrar os honorários de indenizações por dano moral e de até 30% das verbas que passassem do teto do INSS. A 6ª Turma proibiu descontar do que o trabalhador ganhar em qualquer processo.",
    "trecho": "o acórdão recorrido deixa de afastar expressamente a possibilidade de pagamento dos honorários com créditos obtidos em outros processos"
   },
-  "TST-93b5f350d0117a90fb7345c7db7db27c": {
-   "quem": "reu",
-   "lado": "favor",
-   "nota": "A empresa queria honorários dos trabalhadores na fase de cobrança e perdeu. Ficou valendo a decisão que negou: a ação era anterior à reforma trabalhista. O TST disse que não podia rever esse ponto.",
-   "trecho": "o Tribunal Regional entendeu pela impossibilidade de condenação dos exequentes ao pagamento de honorários advocatícios sucumbenciais"
-  },
   "TST-2cf8562c05c31c393938f1d76e549a3d": {
    "quem": null,
    "lado": "neutro",
@@ -270,6 +264,174 @@
    "lado": "favor",
    "nota": "O trabalhador ganhou e ficou livre dos honorários. Em maio de 2022, a 1ª Turma entendia que, depois da decisão do STF, quem tem justiça gratuita nem podia ser condenado. A turma mudou de posição depois.",
    "trecho": "resultou na impossibilidade da condenação do beneficiário da justiça gratuita em honorários sucumbenciais"
+  },
+  "TRT12-810311842": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A Primeira Turma esclareceu que os honorários nunca podem ser descontados do que o trabalhador ganhou na Justiça. A cobrança fica suspensa por dois anos e, sem prova de que ele já pode pagar, a dívida acaba.",
+   "trecho": "a vedação à compensação de honorários advocatícios com créditos judiciais é absoluta"
+  },
+  "TRT12-594993623": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador conseguiu a justiça gratuita no recurso. A Primeira Turma manteve a condenação em honorários, mas suspendeu a cobrança por dois anos.",
+   "trecho": "sujeitando-se, contudo, à condição suspensiva de exigibilidade por dois anos"
+  },
+  "TRT12-775550814": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O trabalhador recorreu e conseguiu suspender a cobrança. Para a Segunda Turma, ele pode ser condenado, mas o advogado da empresa precisa mostrar, em dois anos, que a situação dele mudou.",
+   "trecho": "devendo o credor demonstrar que houve mudança da situação econômica do devedor nesse lapso"
+  },
+  "TRT12-463171252": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A Quarta Turma suspendeu a cobrança dos honorários e proibiu qualquer desconto do que o trabalhador tem a receber, nesse ou em outro processo.",
+   "trecho": "a condição suspensiva de exigibilidade se aplica ao beneficiário da justiça gratuita de forma indiscriminada, afastando-se qualquer dedução"
+  },
+  "TRT12-763306048": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O Núcleo de Justiça 4.0 suspendeu a cobrança dos honorários e proibiu o desconto direto do que o trabalhador ganhou no processo.",
+   "trecho": "sendo vedado o desconto direto imediato sobre créditos obtidos no processo"
+  },
+  "TRT12-725379868": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "Na fase de cobrança, a vara tinha mandado descontar R$ 3.219,04 de honorários do que a trabalhadora ia receber. A Terceira Turma proibiu o desconto: a dívida existe, mas não pode ser cobrada assim.",
+   "trecho": "A agravante não rediscute a obrigação de pagar honorários sucumbenciais, já estabelecida no título executivo, mas sim o modo de sua cobrança"
+  },
+  "TRT12-697438016": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A decisão final de 2024 mandava descontar os honorários do que o trabalhador ganhou. A Terceira Turma afastou o desconto, porque o STF já tinha derrubado essa regra antes.",
+   "trecho": "desde que o precedente vinculante seja anterior ao trânsito em julgado"
+  },
+  "TRT12-262576763": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O processo terminou depois da decisão do STF. Por isso, a Quinta Turma tirou dos cálculos o desconto dos honorários e deixou a cobrança suspensa.",
+   "trecho": "é inviável deduzir dos créditos do trabalhador os honorários sucumbenciais devidos aos procuradores da ré"
+  },
+  "TRT12-674036680": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O advogado da empresa quis cobrar porque o trabalhador recebe R$ 3.550,69 do INSS e tem moto de 1997 e carro de 2014. Para a Terceira Turma, isso não prova que ele já pode pagar.",
+   "trecho": "não comprova, por si só, a cessação da hipossuficiência exigida para o levantamento da condição suspensiva"
+  },
+  "TRT12-673738461": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Quem cobrava apontou bens e renda que o trabalhador já tinha antes de ganhar a justiça gratuita. A Terceira Turma não aceitou: é preciso provar que a situação mudou depois.",
+   "trecho": "A mera existência de bens, sem comprovação de disponibilidade financeira superveniente e efetiva, não autoriza a revogação"
+  },
+  "TRT12-454807211": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "A Quarta Turma devolveu a justiça gratuita ao trabalhador. Os imóveis e o veículo eram de antes do benefício, e os honorários valiam cerca de dez vezes o salário dele.",
+   "trecho": "A indicação de bens ou vínculos empregatícios já existentes à época da sentença concessiva não autoriza a revogação do benefício"
+  },
+  "TRT12-768599388": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "Receber dinheiro em outro processo não acaba com a justiça gratuita nem libera a cobrança. O Núcleo de Justiça 4.0 disse que quem cobra precisa provar que o trabalhador já pode pagar.",
+   "trecho": "O recebimento de créditos em outro processo não gera a revogação automática do benefício da justiça gratuita"
+  },
+  "TRT12-784230401": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "A Quinta Turma manteve a cobrança suspensa em outubro de 2026: o credor não provou que o trabalhador deixou de precisar da justiça gratuita.",
+   "trecho": "Não demonstrada pelo credor que deixou de existir a situação de insuficiência de recursos"
+  },
+  "TRT12-778259575": {
+   "quem": "autor",
+   "lado": "favor",
+   "nota": "O pedido principal foi negado, mas o segundo, feito para o caso de o primeiro não passar, foi aceito. Para a Terceira Turma, a trabalhadora não perdeu e não deve honorários, pela Tese 5 do TRT-12.",
+   "trecho": "apenas sobre as verbas postuladas na inicial julgadas totalmente improcedentes"
+  },
+  "TRT12-743625820": {
+   "quem": null,
+   "lado": "favor",
+   "nota": "A Quinta Turma aplicou o Tema 242 do TST: o trabalhador só deve honorários sobre pedido negado por inteiro, e não sobre pedido aceito em parte.",
+   "trecho": "sendo indevidos honorários de sucumbência, pela parte reclamante, sobre pedidos julgados parcialmente procedentes"
+  },
+  "TRT12-737409375": {
+   "quem": "reu",
+   "lado": "favor",
+   "nota": "O trabalhador desistiu do processo antes da defesa da empresa. A Quarta Turma disse que ele não deve honorários. Meses antes, a mesma turma tinha admitido a condenação em processo encerrado sem julgamento do pedido.",
+   "trecho": "sendo o autor beneficiário da justiça gratuita (ADI 5766/STF), descabe a condenação em honorários advocatícios"
+  },
+  "TRT12-813903201": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O advogado da empresa provou que o trabalhador deixou de precisar da justiça gratuita. Em novembro de 2026, a Quinta Turma retirou o benefício e mandou cobrar os honorários.",
+   "trecho": "há que se determinar o prosseguimento da execução da verba honorária sucumbencial devida aos procuradores da ré"
+  },
+  "TRT12-415224125": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A Quarta Turma retirou a justiça gratuita e liberou a cobrança: quem cobrava mostrou que o trabalhador passou a ter dinheiro para pagar a dívida.",
+   "trecho": "deixou de ser hipossuficiente, passando a dispor de recursos para pagar a dívida"
+  },
+  "TRT12-697812758": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A sentença tinha livrado o trabalhador dos honorários por ter justiça gratuita. O município recorreu, e a Segunda Turma o condenou em 15% do valor da causa, com a cobrança suspensa.",
+   "trecho": "não exime o beneficiário da condenação ao pagamento de honorários advocatícios sucumbenciais"
+  },
+  "TRT12-188984025": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "A empresa recorreu, e a Quinta Turma condenou o trabalhador em honorários, mesmo com justiça gratuita. A cobrança ficou suspensa, sem desconto do que ele ganhou.",
+   "trecho": "O beneficiário da justiça gratuita não está dispensado do pagamento de honorários sucumbenciais"
+  },
+  "TRT12-775616358": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "Para o Núcleo de Justiça 4.0, o STF só proibiu reter na hora o que o trabalhador ganhou. Ele ainda pode ser condenado em honorários, com a cobrança suspensa por dois anos.",
+   "trecho": "remanescendo plenamente hígida a possibilidade de fixação da verba honorária sucumbencial"
+  },
+  "TRT12-669059002": {
+   "quem": null,
+   "lado": "contra",
+   "nota": "A Terceira Turma manteve a condenação em honorários de quem tem justiça gratuita. Com a cobrança suspensa, isso não fere a Constituição.",
+   "trecho": "não há empecilho para condenação dos beneficiários de justiça gratuita ao pagamento de honorários de sucumbência"
+  },
+  "TRT12-108815126": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O processo terminou antes da decisão do STF, e a sentença mandava descontar os honorários. Em 2024, a Terceira Turma manteve o desconto, para respeitar a decisão final.",
+   "trecho": "deve ser observado o comando exequendo, sob pena de ofensa à coisa julgada material"
+  },
+  "TRT12-474581777": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A decisão final era anterior à do STF e dizia o contrário dela. A Quarta Turma a manteve, e o trabalhador perdeu o recurso.",
+   "trecho": "Prevalece a coisa julgada quando o título exequendo é proferido em data anterior"
+  },
+  "TRT12-697786706": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "A sentença mandou descontar os honorários do que a trabalhadora ganhou, e ela não recorreu na hora. Em agosto de 2026, a Segunda Turma disse que já não dava para discutir isso na fase de cobrança.",
+   "trecho": "É vedada a rediscussão, na fase de execução, de questões já decididas e acobertadas pela coisa julgada"
+  },
+  "TRT12-307902614": {
+   "quem": "autor",
+   "lado": "contra",
+   "nota": "O trabalhador não provou que precisava da justiça gratuita. Sem ela, a Primeira Turma deixou descontar os honorários do que ele ganhou no processo.",
+   "trecho": "é permitida em caso de sucumbência recíproca e ausência de comprovação de hipossuficiência para a justiça gratuita"
+  },
+  "TRT12-697189397": {
+   "quem": "reu",
+   "lado": "contra",
+   "nota": "O processo acabou sem julgamento do pedido. Mesmo assim, a Primeira Turma condenou a trabalhadora em honorários, porque foi ela quem abriu o processo.",
+   "trecho": "a sucumbência compreende, também, as hipóteses de extinção do processo sem resolução de mérito"
+  },
+  "TRT12-605915405": {
+   "quem": "autor",
+   "lado": "neutro",
+   "nota": "Aqui quem paga é a empresa. O processo é de antes da reforma trabalhista, e o sindicato agia em nome dos trabalhadores. A Primeira Turma deu honorários ao sindicato.",
+   "trecho": "são devidos os honorários advocatícios nas causas em que o ente sindical atua como substituto processual"
   }
  },
  "resumo": {
@@ -299,6 +461,10 @@
    {
     "titulo": "Processos abertos antes de 11/11/2017",
     "texto": "A regra de que quem perde paga só vale para processos abertos a partir de 11/11/2017 [TST-afa1e8eb87e2d2e43f7b40a34965a256]. Nos mais antigos ela não se aplica, nem quando a sentença saiu depois dessa data [TST-afa1e8eb87e2d2e43f7b40a34965a256]; neles, a 6ª Turma só manda a empresa pagar honorários quando o trabalhador teve a assistência do sindicato e não podia pagar o processo [TST-199d1145543084c77b64177a5491b489] [TST-786d796aba16227a8cf4b5a1810ad283]. A Súmula 219, que dizia isso, foi cancelada, mas a turma mantém a exigência para esses processos com base em uma tese obrigatória do Pleno do TST [TST-199d1145543084c77b64177a5491b489]."
+   },
+   {
+    "titulo": "No TRT-12: quando a decisão final já mandou descontar",
+    "texto": "O que pesa é a data. Se o processo terminou antes da decisão do STF, a Terceira e a Quarta Turmas mantiveram o que a decisão final mandava [TRT12-108815126] [TRT12-474581777]. Se terminou depois, a Terceira e a Quinta proibiram o desconto [TRT12-697438016] [TRT12-262576763]. A Segunda manteve o desconto em agosto de 2026 porque a trabalhadora não tinha recorrido da sentença, sem falar em datas [TRT12-697786706]. Para liberar a cobrança, não serve apontar bens que o trabalhador já tinha quando ganhou a justiça gratuita [TRT12-454807211] [TRT12-673738461]."
    }
   ],
   "favor": [
@@ -307,7 +473,9 @@
    "TST-3e0a0852f274bec68be847fba89623a9",
    "TST-48f1be44a73af2dc5252309b61a8c97d",
    "TST-eaf1bdfc13fafd3109bab2fb3fdc862f",
-   "TST-e1b5a538e0fa7c86543ea0f6589b59e9"
+   "TST-e1b5a538e0fa7c86543ea0f6589b59e9",
+   "TRT12-725379868",
+   "TRT12-768599388"
   ],
   "contra": [
    "TST-9536ccc6fb609754e6072029f081084d",
@@ -315,34 +483,62 @@
    "TST-55d6e4f6a94a5287a1391e403b28b5ce",
    "TST-7bbe627777c0e321110569071b57ab61",
    "TST-97d7f83b5c2dc17c05f52239a2822881",
-   "TST-6b6c75efded45e715c1c88b668705d5f"
-  ]
+   "TST-6b6c75efded45e715c1c88b668705d5f",
+   "TRT12-813903201",
+   "TRT12-697812758"
+  ],
+  "tribunais": {
+   "TST": "O trabalhador com justiça gratuita pode ser condenado, mas a cobrança fica suspensa por dois anos [TST-9536ccc6fb609754e6072029f081084d]. Os honorários não podem ser descontados do que ele ganhou nesse ou em outro processo [TST-15fc5fd44ea49239f6eeeea87a7fcca8] [TST-3e0a0852f274bec68be847fba89623a9]. Quem cobra precisa provar, nesse prazo, que ele já pode pagar; sem isso, a dívida acaba [TST-4d56876ec8f01f8d93b3390e1c50be06].",
+   "TRT12": "Decide do mesmo modo: condena, suspende a cobrança por dois anos e proíbe o desconto do que o trabalhador ganhou [TRT12-810311842] [TRT12-775550814]. Ter recebido dinheiro em outro processo não libera a cobrança; quem cobra precisa provar que a situação mudou [TRT12-768599388]. Quando essa prova aparece, a cobrança segue: foi o que decidiu a Quinta Turma em novembro de 2026 [TRT12-813903201]. Também condena se o processo acaba sem julgamento [TRT12-697189397], mas a Quarta Turma não condenou quem desistiu antes da defesa [TRT12-737409375].",
+   "relacao": "igual",
+   "comparacao": "Seguem a mesma decisão do STF, de 2021: o trabalhador com justiça gratuita pode ser condenado, mas a cobrança fica suspensa por dois anos e não sai do que ele ganhou no processo. Também concordam que ele só deve sobre pedido negado por inteiro. No TRT-12, a dúvida surge quando a decisão final já tinha mandado descontar."
+  }
  },
  "retrato": {
   "ate": "2026-12-15",
   "tribunais": {
-   "TST": {
-    "total": 15099,
+   "TRT12": {
+    "total": 1542,
     "placar": {
-     "aceitou": 3900,
-     "nao_conheceu": 2724,
+     "em_parte": 657,
+     "outro": 323,
+     "negou": 414,
+     "aceitou": 146,
+     "nao_conheceu": 2
+    }
+   },
+   "TST": {
+    "total": 15045,
+    "placar": {
+     "aceitou": 3896,
+     "nao_conheceu": 2717,
      "em_parte": 3392,
-     "negou": 5045,
-     "outro": 36,
+     "negou": 5004,
+     "outro": 34,
      "nao_identificado": 2
     }
    }
   },
   "internos": {
    "TST": {
-    "total": 10203,
+    "total": 10152,
     "placar": {
-     "negou": 7401,
+     "negou": 7356,
      "em_parte": 395,
-     "aceitou": 858,
-     "nao_conheceu": 1435,
+     "aceitou": 857,
+     "nao_conheceu": 1430,
      "outro": 110,
      "nao_identificado": 4
+    }
+   },
+   "TRT12": {
+    "total": 38,
+    "placar": {
+     "outro": 13,
+     "em_parte": 8,
+     "negou": 11,
+     "aceitou": 5,
+     "nao_conheceu": 1
     }
    }
   },
