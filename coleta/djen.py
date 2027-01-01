@@ -30,7 +30,7 @@ import repojus
 import superiores
 import tjba
 
-VERSAO = 4  # aumentar quando as regras deste arquivo mudarem
+VERSAO = 5  # aumentar quando as regras deste arquivo mudarem
 API = "https://comunicaapi.pje.jus.br/api/v1/caderno"
 AGENTE = {"User-Agent": "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"}
 FILAS = 4
@@ -312,8 +312,8 @@ def _esconder_por_papel(texto, marca, na_decisao=True):
 
 
 def refazer(ementa, decisao):
-    e = _ONZE.sub("[dado omitido]", _guardar_julgadores(regras.sem_rotulo(ementa), lambda t: regras.esconder_pessoas(tjba.esconder(t, None, "Trabalho")[0])))
-    d = _ONZE.sub("[dado omitido]", _guardar_julgadores(decisao, lambda t: regras.esconder_na_decisao(t, ementa))) if decisao else decisao
+    e = _ONZE.sub("[dado omitido]", _guardar_julgadores(regras.sem_rotulo(ementa), lambda t: _esconder_por_papel(regras.esconder_pessoas(tjba.esconder(t, None, "Trabalho")[0]), "[nome omitido]", False)))
+    d = _ONZE.sub("[dado omitido]", _guardar_julgadores(decisao, lambda t: _esconder_por_papel(regras.esconder_na_decisao(t, ementa), "[parte]"))) if decisao else decisao
     materia, resultado = superiores.classificar(e, d, "", "", "TST")
     return e, d, materia, desfecho(d or "") or resultado
 

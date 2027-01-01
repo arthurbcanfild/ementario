@@ -5,9 +5,9 @@ import { CONFIG, LUGAR, outroEstado } from "./config.js";
 
 export const NOMES_TRIBUNAL = { STJ: "Superior Tribunal de Justiça", TJSC: "Tribunal de Justiça de Santa Catarina", STF: "Supremo Tribunal Federal", TST: "Tribunal Superior do Trabalho", TRT12: "Tribunal Regional do Trabalho da 12ª Região (Santa Catarina)", TSE: "Tribunal Superior Eleitoral", STM: "Superior Tribunal Militar", TRESC: "Tribunal Regional Eleitoral de Santa Catarina", OABSC: "Tribunal de Ética e Disciplina da OAB de Santa Catarina", TJDFT: "Tribunal de Justiça do Distrito Federal e dos Territórios", TJPR: "Tribunal de Justiça do Paraná", TJBA: "Tribunal de Justiça da Bahia", TJRR: "Tribunal de Justiça de Roraima", TJMS: "Tribunal de Justiça de Mato Grosso do Sul", TJMT: "Tribunal de Justiça de Mato Grosso", TJCE: "Tribunal de Justiça do Ceará", TJPE: "Tribunal de Justiça de Pernambuco", TJRO: "Tribunal de Justiça de Rondônia", TJRN: "Tribunal de Justiça do Rio Grande do Norte", TJES: "Tribunal de Justiça do Espírito Santo", TJPA: "Tribunal de Justiça do Pará", TJPI: "Tribunal de Justiça do Piauí", TJAC: "Tribunal de Justiça do Acre",
   TRF2: "Justiça Federal: RJ e ES", TRF4: "Justiça Federal: PR, SC e RS", TRF6: "Justiça Federal: MG" };
-export const RELACAO = { igual: "Aplicam a mesma regra", parte: "Diferem em um ponto", diferente: "Decidem de forma diferente" };
+export const RELACAO = { igual: "Aplicam a mesma regra", parte: "Diferem em parte", diferente: "Decidem de forma diferente" };
 // como outro estado se compara com o de base
-export const RELACAO_ESTADO = { igual: "Mesma regra do", parte: "Difere em um ponto do", diferente: "Decide diferente do" };
+export const RELACAO_ESTADO = { igual: "Mesma regra do", parte: "Difere em parte do", diferente: "Decide diferente do" };
 // menos que isto não representa o tribunal: o quadro diz que é pouco em vez de mostrar percentual
 export const MINIMO = 30;
 const aceitos = (p) => (p.aceitou ?? 0) + (p.em_parte ?? 0);
