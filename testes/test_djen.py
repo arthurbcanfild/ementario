@@ -166,6 +166,12 @@ class NomeDepoisDoPapel(unittest.TestCase):
         ):
             self.assertEqual(self.d(antes), depois)
 
+    def test_a_regra_vale_no_caminho_de_verdade(self):
+        """A regra já existiu sem ninguém chamar: aqui se confere pela função que a coleta e o reprocessamento usam."""
+        e, d, _, _ = djen.refazer("EXECUÇÃO. Ocultação de bens do executado Zuleidino, comprovada.", "Por unanimidade, NEGAR PROVIMENTO ao recurso para limitar o salário-substituição da funcionária Joana ao período.")
+        self.assertIn("executado [nome omitido]", e)
+        self.assertIn("funcionária [parte] ao", d)
+
     def test_orgao_empresa_e_palavra_comum_ficam(self):
         for t in ("recurso do réu, Município de Navegantes", "recurso da executada Fundação de Previdência", "AGRAVO DA PRIMEIRA EXECUTADA. No mérito",
                   "inclusão do sócio Sr. [parte] no polo", "(SÓCIO DA EMPRESA) e acrescer", "réu Banco do Brasil", "O trabalhador Bombeiro Civil tem jornada"):

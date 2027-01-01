@@ -64,8 +64,8 @@ export function aceitosEm(placar) {
 // Áreas em botões, com a cor de cada uma. `aberta`: a área escolhida.
 const areasDe = (temas) => [...new Set(temas.map((t) => t.area))];
 export const gradeAreas = (temas, aberta = "") => `<div class="areas" role="group" aria-label="Áreas">${areasDe(temas).map((a) => `<button type="button" data-area="${esc(a)}" aria-pressed="${a === aberta}">${esc(a)}</button>`).join("")}</div>`;
-const DIFEREM = { parte: "diferem em um ponto", diferente: "decidem de forma diferente" };
-const DIFERE = { parte: `difere em um ponto do ${CONFIG.estado}`, diferente: `decide diferente do ${CONFIG.estado}` };
+const DIFEREM = { parte: "diferem em parte", diferente: "decidem de forma diferente" };
+const DIFERE = { parte: `difere em parte do ${CONFIG.estado}`, diferente: `decide diferente do ${CONFIG.estado}` };
 // os dois tribunais que o tema compara, quando não são o STJ e o de base
 const PAR = { Eleitoral: "TSE e TRE-SC", Trabalhista: "TST e TRT-12" };
 const diferenca = (t, estado) => (estado ? DIFERE[t.estados?.[estado]] && `${estado} ${DIFERE[t.estados[estado]]}` : DIFEREM[t.relacao] && `${PAR[t.area] ?? `STJ e ${CONFIG.estado}`} ${DIFEREM[t.relacao]}`);

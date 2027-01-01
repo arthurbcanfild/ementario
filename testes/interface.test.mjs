@@ -126,7 +126,7 @@ test("comparação entre tribunais: soma certo e só compara quem recorreu com c
   const c = porTribunal(CUBO); assert.deepEqual([c.TJSC.total, c.TJSC.de, c.TJSC.ate, c.STJ.total, c.STJ.de], [150, "2023", "2025", 105, "2025"]);
   assert.deepEqual(c.TJSC.placar, { negou: 60, aceitou: 90 }); assert.deepEqual(quemComparar(c), ["defesa"]);
   const h = semHtml(quadroTribunais({ ...CUBO, texto: { tribunais: { STJ: "Diz isto.", TJSC: "Diz <b>aquilo</b>.", relacao: "parte", comparacao: "Diferem no prazo." } } }, (t) => t.replaceAll("<", "&#60;")));
-  assert.ok(h.indexOf("STJ e TJSC lado a lado") === 0 && h.includes("Diferem em um ponto") && h.includes("60% dos recursos") && h.includes("Defesa40%de 100") && h.includes("Defesa10%de 100"));
+  assert.ok(h.indexOf("STJ e TJSC lado a lado") === 0 && h.includes("Diferem em parte") && h.includes("60% dos recursos") && h.includes("Defesa40%de 100") && h.includes("Defesa10%de 100"));
   assert.ok(!/feitos? por IA/.test(h)); assert.ok(!h.includes("Ministério Público"));
 });
 test("comparação na Justiça Eleitoral: TSE primeiro, com o nome TRE-SC e o aviso de que o TSE não reexamina provas", () => {
@@ -136,10 +136,10 @@ test("comparação na Justiça Eleitoral: TSE primeiro, com o nome TRE-SC e o av
 test("TST e TRT-12: o TST vem primeiro, com o aviso de que o resultado do TRT-12 é do recurso inteiro", () => {
   assert.deepEqual(emOrdem(["TRT12", "TST"]), ["TST", "TRT12"]); assert.deepEqual(padraoDe(["TRT12", "TST"], "TJPR"), ["TST", "TRT12"]);
   const T = { ...CUBO, dim: { ...CUBO.dim, tribunal: ["TRT12", "TST"] }, texto: { tribunais: { TST: "Diz isto.", TRT12: "Diz aquilo.", relacao: "parte", comparacao: "Diferem na prova." } } }, h = semHtml(quadroTribunais(T, String));
-  assert.ok(h.startsWith("TST e TRT-12 lado a lado") && h.includes("Diferem em um ponto") && h.includes("o TST recebe casos do país inteiro") && h.includes("No TRT-12, o resultado é o do recurso inteiro"));
+  assert.ok(h.startsWith("TST e TRT-12 lado a lado") && h.includes("Diferem em parte") && h.includes("o TST recebe casos do país inteiro") && h.includes("No TRT-12, o resultado é o do recurso inteiro"));
   assert.ok(!semHtml(quadroTribunais(T, String, ["TST"])).includes("No TRT-12, o resultado"));
   const t = { slug: "a", titulo: "A", assuntos: ["x"], relacao: "parte" };
-  assert.ok(listaTemas([{ ...t, area: "Trabalhista" }], true).includes("TST e TRT-12 diferem em um ponto") && listaTemas([{ ...t, area: "Civil" }], true).includes("STJ e TJSC diferem em um ponto"));
+  assert.ok(listaTemas([{ ...t, area: "Trabalhista" }], true).includes("TST e TRT-12 diferem em parte") && listaTemas([{ ...t, area: "Civil" }], true).includes("STJ e TJSC diferem em parte"));
 });
 test("comparação entre tribunais: não aparece com um tribunal só e avisa quando a base é pequena", () => {
   assert.equal(quadroTribunais({ dim: { ...CUBO.dim, tribunal: ["STJ"] }, cubo: [[0, 0, 0, 0, 0, 0, 50]] }, String), "");
@@ -164,11 +164,11 @@ test("outros estados: STJ e TJSC seguem lado a lado, e os demais ficam guardados
 test("outros estados com resumo: mostra se a regra é a do TJSC, o texto e quantos foram lidos", () => {
   const dim = { ...CUBO.dim, tribunal: [...CUBO.dim.tribunal, "TJDFT"] }, cubo = [...CUBO.cubo, [2, 0, 0, 0, 0, 0, 100]], ver = (e) => semHtml(quadroTribunais({ dim, cubo, texto: { estados: { TJDFT: e } } }, String));
   const p = ver({ texto: "Decide assim.", relacao: "parte", comparacao: "Exige mais prova.", lidos: 14 });
-  assert.ok(p.includes("Ver outros estados: TJDFT TJDFT: difere em um ponto do TJSC. Exige mais prova.") && p.includes("Difere em um ponto do TJSC. Exige mais prova.") && p.includes("Decide assim.") && p.includes("Leitura de 14 acórdãos do TJDFT.") && !p.includes("IA"));
+  assert.ok(p.includes("Ver outros estados: TJDFT TJDFT: difere em parte do TJSC. Exige mais prova.") && p.includes("Difere em parte do TJSC. Exige mais prova.") && p.includes("Decide assim.") && p.includes("Leitura de 14 acórdãos do TJDFT.") && !p.includes("IA"));
   const i = ver({ texto: "Decide assim.", relacao: "igual", lidos: 14 }); assert.ok(i.includes("Mesma regra do TJSC.") && !i.includes("ifere") && !i.includes("Ainda sem resumo"));
   // a diferença aparece sem abrir a linha do tribunal; com mais de dois estados diferentes, o aviso fechado só diz quais
   const E = { texto: "Decide.", relacao: "parte", comparacao: "Exige prova.", lidos: 9 }, D = { ...dim, tribunal: [...dim.tribunal, "TJPR", "TJBA"] }, c3 = [...cubo, [3, 0, 0, 0, 0, 0, 100], [4, 0, 0, 0, 0, 0, 100]];
-  const h = quadroTribunais({ dim: D, cubo: c3, texto: { estados: { TJDFT: E, TJPR: E, TJBA: E } } }, String); assert.ok(semHtml(h).includes("diferem do TJSC. Abra para ver em quê.")); assert.equal(h.match(/<span class="relacao"><b>Difere em um ponto do TJSC\.<\/b> Exige prova\.<\/span><\/summary>/g).length, 3);
+  const h = quadroTribunais({ dim: D, cubo: c3, texto: { estados: { TJDFT: E, TJPR: E, TJBA: E } } }, String); assert.ok(semHtml(h).includes("diferem do TJSC. Abra para ver em quê.")); assert.equal(h.match(/<span class="relacao"><b>Difere em parte do TJSC\.<\/b> Exige prova\.<\/span><\/summary>/g).length, 3);
 });
 test("tribunais à escolha: cada combinação mostra só o que foi escrito sobre ela", () => {
   const dim = { ...CUBO.dim, tribunal: [...CUBO.dim.tribunal, "TJDFT", "TJPR"] }, cubo = [...CUBO.cubo, [2, 0, 0, 0, 0, 0, 100], [3, 0, 0, 1, 0, 0, 200]];
@@ -177,7 +177,7 @@ test("tribunais à escolha: cada combinação mostra só o que foi escrito sobre
   const pr = ver("STJ", "TJPR"); assert.ok(pr.startsWith("STJ e TJPR lado a lado") && antesDosOutros(pr).includes("Ainda sem resumo deste tribunal") && !antesDosOutros(pr).includes("Diferem no prazo") && pr.includes("Ver outros estados: TJSC, TJDFT") && pr.includes("Diz aquilo."));
   const df = ver("STJ", "TJDFT"); assert.ok(df.includes("Ainda não há texto comparando STJ e TJDFT") && antesDosOutros(df).includes("Decide assim.") && antesDosOutros(df).includes("Leitura de 14 acórdãos do TJDFT."));
   const sc = ver("TJSC", "TJDFT"); assert.ok(sc.startsWith("TJSC e TJDFT lado a lado") && sc.includes("Decidem de forma diferente") && sc.includes("Exige mais prova.") && !sc.includes("o STJ recebe casos"));
-  const tres = ver("STJ", "TJSC", "TJPR"); assert.ok(tres.startsWith("O que cada tribunal decide") && tres.includes("STJ e TJSC: diferem em um ponto") && tres.includes("Diferem no prazo.") && tres.includes("Ver outros estados: TJDFT"));
+  const tres = ver("STJ", "TJSC", "TJPR"); assert.ok(tres.startsWith("O que cada tribunal decide") && tres.includes("STJ e TJSC: diferem em parte") && tres.includes("Diferem no prazo.") && tres.includes("Ver outros estados: TJDFT"));
   const um = ver("TJPR"); assert.ok(um.startsWith("Comparar tribunais") && um.includes("Marque mais um tribunal") && um.includes("Defesa100%de 200"));
   assert.deepEqual([padraoDe(dim.tribunal), padraoDe(dim.tribunal, "TJPR"), padraoDe(dim.tribunal, "TJBA"), padraoDe(["TRF6", "STJ", "TRF2"], "TJPR"), padraoDe(["TST"], "TJPR")], [["STJ", "TJSC"], ["STJ", "TJPR"], ["STJ", "TJSC"], ["STJ", "TRF2", "TRF6"], ["TST"]]);
   assert.equal(botoesTribunais(["TST"], ["TST"]), ""); assert.deepEqual([...botoesTribunais(dim.tribunal, ["STJ"]).matchAll(/data-comparar="(\w+)" aria-pressed="(\w+)"/g)].map((m) => m[1] + m[2]), ["STJtrue", "TJSCfalse"]);
