@@ -8921,7 +8921,8 @@
   "pergunta": "Quando os sócios pagam a dívida trabalhista da empresa?",
   "apelidos": "desconsideração da personalidade jurídica, IDPJ, teoria menor, sócio retirante, execução, penhora, incidente de desconsideração da personalidade jurídica",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "desconsideração da personalidade jurídica execução sócio",
   "noTitulo": "desconsideracao|soci[oa]s?\\b|teoria (?:menor|maior)|administrador|diretor",
@@ -9012,7 +9013,8 @@
   "pergunta": "Quando uma empresa responde pela dívida trabalhista de outra do mesmo grupo?",
   "apelidos": "responsabilidade solidária, empresas do mesmo grupo, Tema 1232, sucessão, execução, art. 2º da CLT",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "grupo econômico responsabilidade solidária",
   "noTitulo": "grupo economico|1\\.?232",
@@ -9330,7 +9332,8 @@
   "pergunta": "Basta declarar que não pode pagar para ter justiça gratuita?",
   "apelidos": "gratuidade, declaração de pobreza, custas, 40% do teto do INSS, empresa sem dinheiro, sindicato, Súmula 463",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "justiça gratuita declaração de hipossuficiência",
   "noTitulo": "justica gratuita|gratuidade|assistencia judiciaria|hipossuficien",
@@ -9435,12 +9438,13 @@
   "pergunta": "O trabalhador com justiça gratuita paga honorários ao advogado da empresa?",
   "apelidos": "honorários de sucumbência, ADI 5766, art. 791-A, suspensão da cobrança, sucumbência recíproca",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "honorários sucumbenciais beneficiário justiça gratuita ADI 5766",
   "noTitulo": "honorarios (?:advocaticios|de sucumbencia|sucumbenciais|de advogado|assistenciais)|791-a|5\\.?766|sucumbencia",
   "noTexto": "791-a|5\\.?766|sucumb",
-  "foraDoTitulo": "periciais|contratuais|embargos de terceiro|acao rescisoria",
+  "foraDoTitulo": "periciais|contratuais|embargos de terceiro|acao rescisoria|^(?!.*(?:gratuidade|gratuita|hipossuf|suspens|exigibilidade|compensacao|deducao|5\\.?766)).*(?:(?:cumprimento|execucao) (?:individual |provisoria |definitiva )*(?:de|da) (?:sentenca|acao).{0,80}honorarios|honorarios.{0,60}(?:fase de|na|em) (?:execucao|cumprimento))",
   "lados": {
    "favor": "Decidiram a favor do trabalhador",
    "contra": "Mantiveram a cobrança do trabalhador"
@@ -9525,7 +9529,8 @@
   "pergunta": "A dívida trabalhista prescreve se o processo ficar parado?",
   "apelidos": "prescrição intercorrente, art. 11-A, dois anos, execução parada, credor inerte, Súmula 114",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "prescrição intercorrente execução",
   "noTitulo": "prescricao intercorrente|11-a\\b",

@@ -30,7 +30,7 @@ import repojus
 import superiores
 import tjba
 
-VERSAO = 3  # aumentar quando as regras deste arquivo mudarem
+VERSAO = 4  # aumentar quando as regras deste arquivo mudarem
 API = "https://comunicaapi.pje.jus.br/api/v1/caderno"
 AGENTE = {"User-Agent": "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"}
 FILAS = 4
@@ -276,6 +276,39 @@ def _so_a_decisao(texto):
 
 
 _ONZE = re.compile(r"(?<![\d./-])\d{11}(?![\d/-]|\.\d)")  # CPF sem pontos no nome da empresa de uma pessoa só
+
+
+_GENTE = r"executad[oa]s?|exequentes?|s[óo]ci[oa]s?(?: retirantes?)?|c[ôo]njuges?|espos[oa]|vi[úu]v[oa]|herdeir[oa]s?|filh[oa]s?|funcion[áa]ri[oa]s?|empregad[oa]s?|trabalhador(?:a|es|as)?|paradigmas?|colegas?|testemunhas?|menor|senhora?|[Ss]r(?:\(?a\)?)?\.?|inventariante"
+_LADO = r"autor(?:a|es|as)?|r[ée]us?|reclamad[oa]s?|reclamantes?|agravad[oa]s?|agravantes?|recorrid[oa]s?|recorrentes?|embargantes?|embargad[oa]s?"
+_MI, _MA, _LIGA = r"[A-ZÀ-Ü][a-zà-ÿ'’]+", r"[A-ZÀ-Ü][A-ZÀ-Ü'’´]+", r"(?:\s+(?:[Dd][aeoAEO]s?|D[AEO]S|[Ee]))?\s+"
+_APOS_PAPEL = re.compile(rf"(?<![\wÀ-ÿ])((?:{_GENTE}|{_LADO}),?\s+[\"“]?)({_MI}(?:{_LIGA}{_MI})*|{_MA}(?:{_LIGA}{_MA})*)(?![\wÀ-ÿ])")
+_APOS_MAIUSC = re.compile(rf"(?<![\wÀ-ÿ])((?:{_GENTE.upper()}|{_LADO.upper()}),?\s+[\"“]?)({_MA}(?:{_LIGA}{_MA})+)(?![\wÀ-ÿ])")
+_ESPOLIO = re.compile(rf"(?i:(\besp[óo]lios?\s+d[eo]s?\s+))({_MI}(?:{_LIGA}{_MI})*|{_MA}(?:{_LIGA}{_MA})*)(?![\wÀ-ÿ])")
+_COLADO = re.compile(rf"(\[parte\])\s?[´'’`]{_MA}(?:{_LIGA}{_MA})*")
+_EMPRESA = re.compile(r"(?i)\b(?:ltda|eireli|me|epp|cia|s\.? ?/?a|banco|unibanco|ind[úu]strias?|com[ée]rcio|servi[çc]os?|sindicato|munic[íi]pio|estado|uni[ãa]o|funda[çc][ãa]o|associa[çc][ãa]o|cooperativa|cons[óo]rcio|instituto|companhia|brasil|hospital|caixa|massa|sociedade|grupo|clube|conselho|correios|minist[ée]rio|engenharia|advogad[oa]s?|bombeiro|pcds?|nossa)\b")
+
+
+_SO_GENTE = re.compile(rf"(?:{_GENTE}|esp[óo]lio)", re.I)
+
+
+def _esconder_por_papel(texto, marca, na_decisao=True):
+    """O nome que sobrou logo depois do papel da pessoa: "a funcionária Fulana", "o executado FULANO DE TAL", "espólio de Fulano".
+    Depois de sócio, funcionário ou paradigma vem gente; depois de autor ou réu pode vir empresa, e aí o primeiro nome tem de ser de gente."""
+    def de_gente(nome, resto, folga):
+        p = [x for x in re.split(r"[^a-z]+", regras.sem_acento(nome).lower()) if x and x not in ("de", "da", "do", "das", "dos", "e")]
+        if not p or re.match(r"(?i)(?:d[aeo]s?|e|sra?)(?!\w)", nome) or _EMPRESA.search(nome + re.match(r"[^,;:()]{0,40}", resto)[0].split(". ")[0]) or regras.sem_acento(nome).lower() in regras._JULGADORES:
+            return False
+        return p[0] in regras._PRENOMES or (folga or len(p) > 1) and not any(x in regras._COMUNS for x in p)
+
+    def troca(m):
+        folga = bool(_SO_GENTE.match(m[1]))
+        if de_gente(m[2], m.string[m.end():], folga):
+            return m[1] + marca
+        antes, e, depois = re.split(r"(\s+e\s+)", m[2], maxsplit=1, flags=re.I) if re.search(r"\s+e\s+", m[2], re.I) else (m[2], "", "")
+        return m[1] + marca + e + depois if e and de_gente(antes, "", folga) else m[0]  # "os sócios FULANO DE TAL E EMPRESA LTDA"
+    texto = _ESPOLIO.sub(troca, _COLADO.sub(r"\1", texto))
+    texto = _APOS_PAPEL.sub(troca, texto)
+    return _APOS_MAIUSC.sub(troca, texto) if na_decisao else texto
 
 
 def refazer(ementa, decisao):
