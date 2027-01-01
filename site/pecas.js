@@ -66,7 +66,9 @@ const areasDe = (temas) => [...new Set(temas.map((t) => t.area))];
 export const gradeAreas = (temas, aberta = "") => `<div class="areas" role="group" aria-label="Áreas">${areasDe(temas).map((a) => `<button type="button" data-area="${esc(a)}" aria-pressed="${a === aberta}">${esc(a)}</button>`).join("")}</div>`;
 const DIFEREM = { parte: "diferem em um ponto", diferente: "decidem de forma diferente" };
 const DIFERE = { parte: `difere em um ponto do ${CONFIG.estado}`, diferente: `decide diferente do ${CONFIG.estado}` };
-const diferenca = (t, estado) => (estado ? DIFERE[t.estados?.[estado]] && `${estado} ${DIFERE[t.estados[estado]]}` : DIFEREM[t.relacao] && `${t.area === "Eleitoral" ? "TSE e TRE-SC" : "STJ e TJSC"} ${DIFEREM[t.relacao]}`);
+// os dois tribunais que o tema compara, quando não são o STJ e o de base
+const PAR = { Eleitoral: "TSE e TRE-SC", Trabalhista: "TST e TRT-12" };
+const diferenca = (t, estado) => (estado ? DIFERE[t.estados?.[estado]] && `${estado} ${DIFERE[t.estados[estado]]}` : DIFEREM[t.relacao] && `${PAR[t.area] ?? `STJ e ${CONFIG.estado}`} ${DIFEREM[t.relacao]}`);
 // `inteiro`: com os assuntos de cada tema e o aviso de diferença entre os tribunais (com `estado`, a dele com o de base)
 export const listaTemas = (temas, inteiro = false, estado = "") => `<ul class="temas">${temas.map((t) => `<li><a href="${paginaTema(esc(t.slug))}"><b>${esc(t.titulo)}</b>${inteiro ? `<span>${esc(assuntos(t.assuntos, 90).replace(/^./, (c) => c.toUpperCase()))}</span>${diferenca(t, estado) ? `<small>${esc(diferenca(t, estado))}</small>` : ""}` : ""}</a></li>`).join("")}</ul>`;
 

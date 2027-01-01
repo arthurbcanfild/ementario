@@ -170,7 +170,7 @@ function desenhar() {
   const lista = filtrarTemas(temas, est).filter(t => filtrou || !est.area || t.area === est.area);
   lista.sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
   const areas = [...new Set(lista.map(t => t.area))].sort((a, b) => a.localeCompare(b, "pt-BR"));
-  const par = est.estado ? `${est.estado} e ${CONFIG.estado}` : `STJ e ${CONFIG.estado}`;
+  const par = est.estado ? `${est.estado} e ${CONFIG.estado}` : "os tribunais";
   $("caixaDif").hidden = !temas.some(t => difere(t, est.estado)) && !est.dif;
   $("nomeDif").textContent = `Só onde ${par} diferem`;
   $("filtrosTemas").textContent = est.dif ? ` · Divergências entre ${par}` : est.estado ? ` · ${par}` : "";

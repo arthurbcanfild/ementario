@@ -5,7 +5,7 @@ import fs from "node:fs"; import path from "node:path";
 import { listaTemas, empilhar, fimDoVerbete, itensDaEmenta, ementaInteira, barraPlacar, aceitosEm, tarjaDe, teseDaEmenta, listaTribunais, nomeDaEscolha, ondeProcurou } from "../site/pecas.js";
 import { sugerir, temaDaPesquisa, tesesDaPesquisa, corrigir, assuntoDeTrabalho, assuntoEleitoral, filtrarTemas } from "../site/sugestoes.js";
 import { interpretar } from "../site/nucleo/busca.js";
-import { porTribunal, quemComparar, quadroTribunais, padraoDe, botoesTribunais } from "../site/comparar.js";
+import { porTribunal, quemComparar, quadroTribunais, padraoDe, emOrdem, botoesTribunais } from "../site/comparar.js";
 import { prepararAssuntos, assuntosDoTrecho, temasDoTrecho } from "../site/trecho.js";
 import { separarTopicos, ehTitulo, citacoesDoTexto, esconderDados } from "../site/peca.js";
 import { assuntos, perguntaMinuta, tribunalDoNumero, comJuizados, citacao, referenciaAbnt, doTribunal } from "../site/formatar.js";
@@ -132,6 +132,14 @@ test("comparação entre tribunais: soma certo e só compara quem recorreu com c
 test("comparação na Justiça Eleitoral: TSE primeiro, com o nome TRE-SC e o aviso de que o TSE não reexamina provas", () => {
   const h = semHtml(quadroTribunais({ ...CUBO, dim: { ...CUBO.dim, tribunal: ["TRESC", "TSE"] }, texto: { tribunais: { TSE: "Diz isto.", TRESC: "Diz aquilo.", relacao: "igual", comparacao: "Seguem a mesma regra." } } }, String));
   assert.equal(h.indexOf("TSE e TRE-SC lado a lado"), 0); assert.ok(!h.includes("TRESC") && h.includes("o TSE recebe casos do país inteiro") && !h.includes("STJ"));
+});
+test("TST e TRT-12: o TST vem primeiro, com o aviso de que o resultado do TRT-12 é do recurso inteiro", () => {
+  assert.deepEqual(emOrdem(["TRT12", "TST"]), ["TST", "TRT12"]); assert.deepEqual(padraoDe(["TRT12", "TST"], "TJPR"), ["TST", "TRT12"]);
+  const T = { ...CUBO, dim: { ...CUBO.dim, tribunal: ["TRT12", "TST"] }, texto: { tribunais: { TST: "Diz isto.", TRT12: "Diz aquilo.", relacao: "parte", comparacao: "Diferem na prova." } } }, h = semHtml(quadroTribunais(T, String));
+  assert.ok(h.startsWith("TST e TRT-12 lado a lado") && h.includes("Diferem em um ponto") && h.includes("o TST recebe casos do país inteiro") && h.includes("No TRT-12, o resultado é o do recurso inteiro"));
+  assert.ok(!semHtml(quadroTribunais(T, String, ["TST"])).includes("No TRT-12, o resultado"));
+  const t = { slug: "a", titulo: "A", assuntos: ["x"], relacao: "parte" };
+  assert.ok(listaTemas([{ ...t, area: "Trabalhista" }], true).includes("TST e TRT-12 diferem em um ponto") && listaTemas([{ ...t, area: "Civil" }], true).includes("STJ e TJSC diferem em um ponto"));
 });
 test("comparação entre tribunais: não aparece com um tribunal só e avisa quando a base é pequena", () => {
   assert.equal(quadroTribunais({ dim: { ...CUBO.dim, tribunal: ["STJ"] }, cubo: [[0, 0, 0, 0, 0, 0, 50]] }, String), "");

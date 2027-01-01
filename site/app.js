@@ -153,7 +153,7 @@ function desenharAvisos(r, novos = 0) {
   if (novos) p.push(novos === 1 ? "1 acórdão novo neste assunto. Ele vem primeiro." : `${num(novos)} acórdãos novos neste assunto. Eles vêm primeiro.`);
   if (r.ampliada && r.total) p.push("Nenhum acórdão tinha todas as palavras. Estes têm a maior parte delas.");
   const trabalho = tst && !estado.t.includes("TST") && !numero && (assuntoDeTrabalho(estado.q) || temaDaPesquisa(estado.q, temas)?.area === "Trabalhista");
-  if (trabalho) p.push(`Assunto de trabalho? Quem mais julga é o TST. <button class="ler" type="button" data-incluir="TST">Incluir o TST</button>`);
+  if (trabalho) { const trt = ts.some((t) => t.sigla === "TRT12") && !estado.t.includes("TRT12"); p.push(`Assunto de trabalho? Quem mais julga é a Justiça do Trabalho. <button class="ler" type="button" data-incluir="TST${trt ? " TRT12" : ""}">Incluir o TST${trt ? " e o TRT-12" : ""}</button>`); }
   const deEleicao = ["TSE", "TRESC"].filter((s) => ts.some((t) => t.sigla === s)), eleitoral = deEleicao.length && !deEleicao.some((s) => estado.t.includes(s)) && !numero && (assuntoEleitoral(estado.q) || temaDaPesquisa(estado.q, temas)?.area === "Eleitoral");
   if (eleitoral) p.push(`Assunto de eleição? Quem mais julga é a Justiça Eleitoral. <button class="ler" type="button" data-incluir="${deEleicao.join(" ")}">Incluir o TSE${deEleicao.length > 1 ? " e o TRE-SC" : ""}</button>`);
   aviso(p.map((x) => `<p>${x}</p>`).join("") + (r.total || trabalho || eleitoral || numero || !r.consulta.grupos.length ? "" : ondeProcurou(ts, estado.t)));
