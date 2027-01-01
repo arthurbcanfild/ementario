@@ -8553,7 +8553,8 @@
   "pergunta": "Quem tem direito ao adicional de insalubridade?",
   "apelidos": "limpeza de banheiro, lixo, hospital, enfermagem, EPI, agente de saúde, calor, frio, ruído, NR 15",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "adicional de insalubridade",
   "noTitulo": "insalubr",
@@ -8681,7 +8682,8 @@
   "pergunta": "Quem tem direito ao adicional de periculosidade?",
   "apelidos": "risco de vida, eletricista, motoboy, vigilante, inflamáveis, combustível, posto, NR 16, 30%",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "adicional de periculosidade",
   "noTitulo": "periculos",
@@ -9094,7 +9096,8 @@
   "pergunta": "O que a Justiça do Trabalho aceita como dano moral?",
   "apelidos": "assédio moral, assédio sexual, humilhação, metas, revista de bolsa, transporte de valores, atraso de salário, banheiro",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "indenização por dano moral empregado",
   "noTitulo": "dano(?:s)? mora(?:l|is)|danos? extrapatrimonia|assedio",
@@ -9211,7 +9214,8 @@
   "pergunta": "Quando a empresa indeniza o acidente ou a doença do trabalho?",
   "apelidos": "doença ocupacional, LER, coluna, concausa, pensão, atividade de risco, morte, CAT, estabilidade",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "acidente de trabalho responsabilidade civil do empregador",
   "noTitulo": "acidente (?:de|do|no|de percurso|de trajeto)|doenca (?:ocupacional|profissional|do trabalho)|acidentari|pensao (?:mensal|vitalicia)|concausa",
@@ -9766,7 +9770,8 @@
   "pergunta": "A empregada demitida grávida tem direito a voltar ou a receber?",
   "apelidos": "grávida, gravidez, licença-maternidade, contrato de experiência, temporário, pedido de demissão, recusa de voltar, Súmula 244",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "estabilidade provisória da gestante",
   "noTitulo": "gestante|gravidez|gravida",
@@ -9961,7 +9966,8 @@
   "pergunta": "Demitir empregado doente é discriminação?",
   "apelidos": "HIV, câncer, doença grave, reintegração, Súmula 443, estigma, depressão",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "dispensa discriminatória doença grave estigma",
   "noTitulo": "discriminat|discriminacao|estigma|sumula (?:n[.o ]*)?443",
