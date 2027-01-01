@@ -8120,7 +8120,8 @@
   "pergunta": "Quem precisa provar as horas extras: o trabalhador ou a empresa?",
   "apelidos": "cartão de ponto, controle de jornada, ponto britânico, trabalho externo, motorista, vendedor externo, home office, Súmula 338",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "horas extras ônus da prova cartões de ponto",
   "noTitulo": "hora(?:s)? extra|jornada|cart(?:ao|oes)|controles? de|trabalho externo|atividade externa|teletrabalho|registros? de",
@@ -8233,7 +8234,8 @@
   "pergunta": "Quando o gerente ou o bancário com cargo de confiança perde o direito a horas extras?",
   "apelidos": "bancário, gerente, art. 62, art. 224, gratificação de função, sétima e oitava horas, coordenador, supervisor",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "cargo de confiança horas extras",
   "noTitulo": "cargo de (?:confianca|gestao)|funcao de confianca|bancari[oa]|artigo 224|art\\. 224|\\b62, ii\\b|gerente",
@@ -8332,10 +8334,11 @@
   "pergunta": "Quantas folgas por semana o trabalhador tem, e quando a folga é paga em dobro?",
   "apelidos": "fim da escala 6x1, escala 6x2, 5x1, 4x2, folga semanal, descanso semanal remunerado, DSR, repouso, trabalho no domingo, 40 horas, 42 horas, Emenda Constitucional 141",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "escala repouso semanal remunerado sétimo dia domingo pagamento em dobro",
-  "noTitulo": "(?:^|[^\\d/])[4-6] ?x ?[1-3](?![\\dx/])|(?:repouso|descanso|folga)s?[^.]{0,20} semana[^.]{0,120}(?:setimo|sete dias|domingo|consecutiv|em dobro|dobra)|(?:setimo|7\\S{0,2}) dia (?:consecutivo|de trabalho)|domingos?\\b",
+  "noTitulo": "(?:^|[^\\d/])[4-6] ?x ?[1-3](?![\\dx/])|(?:repouso|descanso|folga)s?[^.]{0,20} semana[^.]{0,120}(?:setimo|sete dias|domingo|consecutiv|em dobro|dobra)|(?:setimo|7\\S{0,2}) dia (?:consecutivo|de trabalho)|domingos?\\b|apos (?:o )?(?:setimo|sete) dias?\\b|folga dominical|escala de folga",
   "foraDoTitulo": "12 ?x ?36|comissionist|professor|insalubr|multa|embargos de declaracao protelat",
   "lados": {
    "favor": "Reconheceram folga ou pagamento ao trabalhador",
@@ -8419,7 +8422,8 @@
    "repouso semanal após o sétimo dia consecutivo",
    "descanso semanal domingo mulher art. 386",
    "trabalho aos domingos comércio Lei 10.101",
-   "folga aos domingos a cada três semanas"
+   "folga aos domingos a cada três semanas",
+   "repouso semanal domingo três semanas"
   ],
   "leis": [
    {
@@ -8449,7 +8453,8 @@
   "pergunta": "O que a empresa paga quando corta o intervalo para almoço?",
   "apelidos": "intervalo intrajornada, art. 71, hora de almoço, Súmula 437, reforma trabalhista, pausa",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "intervalo intrajornada supressão pagamento",
   "noTitulo": "intervalo intrajornada|intervalos intrajornada|intervalo para (?:repouso|refeicao|almoco|descanso)",
@@ -8796,7 +8801,8 @@
   "pergunta": "O acordo ou a convenção coletiva pode reduzir direito do trabalhador?",
   "apelidos": "negociado sobre o legislado, Tema 1046, sindicato, convenção coletiva, turno de revezamento, horas de trajeto",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "norma coletiva validade Tema 1046",
   "noTitulo": "norma coletiva|negociacao coletiva|(?:acordo|convencao) coletiv[oa]|1\\.?046|negociado sobre o legislado|instrumento coletivo",
@@ -10036,7 +10042,8 @@
   "pergunta": "Quando dá para receber o mesmo salário do colega?",
   "apelidos": "mesma função, paradigma, art. 461, acúmulo de função, desvio de função, plano de cargos",
   "tribunais": [
-   "TST"
+   "TST",
+   "TRT12"
   ],
   "pesquisa": "equiparação salarial paradigma",
   "noTitulo": "equiparacao salarial|desvio de funcao|acumulo de func",
