@@ -30,7 +30,7 @@ import repojus
 import superiores
 import tjba
 
-VERSAO = 2  # aumentar quando as regras deste arquivo mudarem
+VERSAO = 3  # aumentar quando as regras deste arquivo mudarem
 API = "https://comunicaapi.pje.jus.br/api/v1/caderno"
 AGENTE = {"User-Agent": "Mozilla/5.0 (compatible; coletor-jurisprudencia/0.1)"}
 FILAS = 4
@@ -279,7 +279,7 @@ _ONZE = re.compile(r"(?<![\d./-])\d{11}(?![\d/-]|\.\d)")  # CPF sem pontos no no
 
 
 def refazer(ementa, decisao):
-    e = _ONZE.sub("[dado omitido]", regras.esconder_pessoas(tjba.esconder(regras.sem_rotulo(ementa), None, "Trabalho")[0]))
+    e = _ONZE.sub("[dado omitido]", _guardar_julgadores(regras.sem_rotulo(ementa), lambda t: regras.esconder_pessoas(tjba.esconder(t, None, "Trabalho")[0])))
     d = _ONZE.sub("[dado omitido]", _guardar_julgadores(decisao, lambda t: regras.esconder_na_decisao(t, ementa))) if decisao else decisao
     materia, resultado = superiores.classificar(e, d, "", "", "TST")
     return e, d, materia, desfecho(d or "") or resultado
@@ -314,6 +314,12 @@ def _orgao(x):
     return tjba.titulo(o) if o.isupper() else o
 
 
+def _numero(x):
+    """Desde setembro de 2026 o diário manda o número sem os pontos, e o campo com eles vem vazio."""
+    n = re.sub(r"\D", "", x.get("numeroprocessocommascara") or x.get("numero_processo") or "")
+    return f"{n[:7]}-{n[7:9]}.{n[9:13]}.{n[13]}.{n[14:16]}.{n[16:]}" if len(n) == 20 else None
+
+
 def converter(sigla, x):
     """Devolve (registro, motivo): sem registro, o motivo diz por que ficou de fora."""
     if x.get("motivo_cancelamento"):
@@ -321,6 +327,8 @@ def converter(sigla, x):
     partes = separar(x["texto"])
     if isinstance(partes, str):
         return None, partes
+    if not _numero(x):
+        return None, "sem número do processo"
     relator, ementa, decisao, dia, cabecalho = partes
     if len(ementa) > 12000:
         return None, "ementa longa demais: o corte falhou"
@@ -339,7 +347,7 @@ def converter(sigla, x):
     sem_nomes = lambda t: apagar_parecidos(repojus.apagar(t, nomes), nomes)
     e, d, materia, resultado = refazer(sem_nomes(ementa), _so_a_decisao(sem_nomes(decisao)))
     classe = tjba.titulo(x["nomeClasse"].upper())
-    processo = f"{classe} {x['numeroprocessocommascara']}"
+    processo = f"{classe} {_numero(x)}"
     return dict(uid=f"{sigla}-{x['id']}", chave=base.chave(sigla, processo, dia or "", ementa), tribunal=sigla, processo=processo, classe=classe, orgao=_orgao(x),
                 relator=tjba.titulo(relator.upper()), julgado=dia or "", publicado=publicado, ementa=e, decisao=d or None, materia=materia, resultado=resultado, link=x["link"],
                 fonte="Diário de Justiça Eletrônico Nacional (CNJ)"), None

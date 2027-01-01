@@ -46,7 +46,7 @@ function lerEndereco() {
   const legs = [...p.getAll("leg"), ...p.getAll("legislacao")].map((x) => x.trim().toUpperCase()).filter(Boolean);
   if (legs.length) f.legislacao = [...new Set(legs)];
   if (f.legislacao?.length > 1 && p.get("legModo") === "qualquer") f.legModo = "qualquer";
-  if (/^[A-Z]{2,5}\d?$/.test(p.get("tribunal") ?? "")) f.tribunal = [p.get("tribunal")];
+  if (/^[A-Z]{2,5}\d{0,2}$/.test(p.get("tribunal") ?? "")) f.tribunal = [p.get("tribunal")];
   for (const k of ["de", "ate"]) if (/^\d{4}-\d\d-\d\d$/.test(p.get(k) ?? "")) f[k] = p.get(k);
   const ord = p.get("ordem");
   return { q: p.get("q") ?? "", t: p.getAll("t"), filtros: f, ordem: ord === "recentes" || ord === "citacoes" ? ord : "relevancia" };
