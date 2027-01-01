@@ -130,6 +130,11 @@ class Trt12(unittest.TestCase):
         x = acordao(); x["texto"] = x["texto"].replace("Custas inalteradas. Intimem-se. Participaram", "FLORIANOPOLIS/SC, 10 de março de 2026. Intimado(s) / Citado(s) - LOJA Conteúdo meramente informativo. Participaram")
         self.assertTrue(djen.converter("TRT12", x)[0]["decisao"].endswith("NEGAR-LHE PROVIMENTO."))
 
+    def test_numero_sem_pontos(self):
+        r = djen.converter("TRT12", acordao(numeroprocessocommascara=None, numero_processo=f"000000102{ANO}5120007"))[0]
+        self.assertEqual(r["processo"], f"Recurso Ordinário Trabalhista 0000001-02.{ANO}.5.12.0007")
+        self.assertIn("sem número", djen.converter("TRT12", acordao(numeroprocessocommascara=None, numero_processo=""))[1])
+
     def test_reprocessar_nao_muda(self):
         import reprocessar
         r = djen.converter("TRT12", acordao())[0]
