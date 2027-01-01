@@ -1,11 +1,16 @@
 // Exportação e importação local (JSON) dos cadernos e decisões de Minha pasta, com mesclagem segura.
 import { lerPasta, CORES_TRECHO, trechosDe } from "./guardados.js";
 import { CHAVE_COLECOES, lerColecoes, pesquisasDe, enderecoPesquisa } from "./colecoes.js";
+import { RESULTADOS } from "./config.js";
 
 export const FORMATO_BACKUP = "ementario-pasta", VERSAO_BACKUP = 1;
 const CHAVE_PASTA = "ementario.pasta";
 const CAMPOS_DOC = ["uid", "tribunal", "processo", "orgao", "relator", "julgado", "publicado", "soPublicacao", "materia", "resultado", "decisao", "ementa", "link", "nota", "colecao", "trechos"];
 const normal = (s) => String(s ?? "").trim().normalize("NFKC").toLocaleLowerCase("pt-BR");
+
+// O arquivo pode vir de outra pessoa: data, link e resultado fora do formato não entram.
+const DATA = /^(?:\d{4}-\d{2}-\d{2})?$/;
+const FORMATOS = { julgado: (v) => DATA.test(v), publicado: (v) => DATA.test(v), link: (v) => /^https?:\/\//i.test(v), resultado: (v) => Object.hasOwn(RESULTADOS, v) };
 
 const limparDoc = (d) => {
   if (!d || typeof d !== "object" || typeof d.uid !== "string" || !d.uid || typeof d.processo !== "string" || !d.processo || typeof d.ementa !== "string" || !d.ementa) return null;
@@ -13,6 +18,7 @@ const limparDoc = (d) => {
   for (const k of CAMPOS_DOC) {
     if (d[k] === undefined || d[k] === null) continue;
     if (k === "nota" && typeof d[k] !== "string") continue;
+    if (FORMATOS[k] && !(typeof d[k] === "string" && FORMATOS[k](d[k]))) continue;
     if (k === "trechos") {
       const ts = trechosDe(d).slice(0, 50).map((t) => ({
         id: t.id, texto: t.texto.slice(0, 2000), cor: t.cor,
