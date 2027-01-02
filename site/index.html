@@ -68,7 +68,7 @@
         <span class="com-ajuda"><button class="abrir-trecho" id="abrirTrecho" type="button">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="1.5"/><path d="M8 4.5H5.5A1.5 1.5 0 0 0 4 6v14a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 20V6a1.5 1.5 0 0 0-1.5-1.5H16M8 12h8m-8 4h5"/></svg>
           Colar minuta
-        </button><button class="ajuda-icone" type="button" data-ajuda="Cole um trecho ou importe um arquivo para identificar assuntos e conferir julgados citados." aria-label="Ajuda: Colar minuta">?</button></span>
+        </button><button class="ajuda-icone" type="button" data-ajuda="Cole um parágrafo para ver decisões parecidas, com recurso aceito e negado. Com a minuta inteira, pesquise cada tópico e confira os julgados citados." aria-label="Ajuda: Colar minuta">?</button></span>
         <button type="button" id="porLei" aria-haspopup="dialog" aria-controls="dialogLei">Lei e artigo</button>
       </div>
       <p id="numerosBase" class="numeros-base"></p>
@@ -191,16 +191,17 @@
 <dialog id="folhaTrecho" aria-label="Pesquisar pela minuta ou por um trecho"><div class="folha">
   <header><h2>Pesquisar pela minuta</h2><button class="botao leve" type="button" data-fechar>Fechar</button></header>
   <div class="corpo">
+    <label class="rotulo" for="trecho">Cole um parágrafo ou a minuta inteira</label>
+    <p class="nota" id="comoTrecho">Com um parágrafo, você vê decisões parecidas. Com a minuta, o site separa os tópicos.</p>
+    <textarea id="trecho" class="campo" rows="6" autocomplete="off" spellcheck="false" aria-describedby="comoTrecho privado" placeholder="Exemplo: o banco pediu a busca e apreensão do carro, mas ele está registrado em nome de outra pessoa e não há prova da venda."></textarea>
+    <p class="nota" id="privado">O texto e o arquivo não saem do seu aparelho.</p>
     <div class="minuta-arquivo">
-      <label class="botao leve escolher-arquivo"><input type="file" id="arquivoTrecho" accept=".pdf,.docx,.txt,image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="so-leitor">Importar PDF, Word (.docx) ou imagem</label>
+      <label class="botao leve escolher-arquivo"><input type="file" id="arquivoTrecho" accept=".pdf,.docx,.txt,image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="so-leitor">Abrir PDF, Word ou imagem</label>
       <div id="lendoTrecho" role="status" hidden><p id="lendoTrechoTexto"></p><progress id="lendoTrechoQuanto" max="1" value="0"></progress></div>
     </div>
-    <label class="rotulo" for="trecho">Ou cole a minuta inteira ou só um parágrafo</label>
-    <textarea id="trecho" class="campo" rows="6" autocomplete="off" spellcheck="false" aria-describedby="privado"></textarea>
-    <p class="nota" id="privado">O texto e o arquivo não saem do seu aparelho: nada é enviado nem guardado.</p>
     <div id="achadosTrecho" aria-live="polite"></div>
   </div>
-  <footer><button class="botao leve" type="button" id="conferirTrecho" hidden>Conferir julgados citados</button><button class="botao leve" type="button" id="parecidasTrecho" hidden>Ver decisões parecidas</button><button class="botao cheio" type="button" id="verTrecho" disabled>Escolha um assunto</button></footer>
+  <footer><button class="botao leve" type="button" id="conferirTrecho" hidden>Conferir julgados citados</button><button class="botao cheio" type="button" id="verTrecho" disabled>Ver decisões parecidas</button></footer>
 </div></dialog>
 <div class="recado" id="recado" role="status" hidden></div>
 <footer class="pe"><div class="largura">

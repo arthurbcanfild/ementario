@@ -6,7 +6,7 @@ import { extrairJulgadosCitados, conferirJulgados } from "./conferir-citacoes.js
 import { $, copiar, recado, itemAcordao, atosDoAcordao, faixa, chavesDe, porCento } from "./pecas.js";
 import { esc, num, paginaTema, perguntaMinuta } from "./formatar.js";
 import { RESULTADOS } from "./config.js";
-import { LADOS } from "./relacionados.js";
+import { LADOS, EXPLICA_LADOS, htmlLados, trocarLado, emComum } from "./relacionados.js";
 
 const POUCOS = 30, VEZ = 3, NA_IA = 4; // com menos que POUCOS acórdãos, não soma outro assunto sozinho
 
@@ -99,15 +99,15 @@ export function ligarMinuta({ buscar, buscador, cobertura, tribunaisSelecionados
   async function abrirParecidas(texto) {
     const n = ++rodada; minuta = texto; topicos = []; citadosDocs = []; soParecidas = true;
     tela.innerHTML = `<div class="linha-titulo"><h2 class="secao">Decisões parecidas com o seu texto</h2><button class="botao leve" type="button" data-sair>Fechar</button></div>
-      <div class="aviso"><p><b>O site compara palavras, artigos e súmulas. Ele não entende a sua tese.</b> O resultado é o do recurso, não de quem ganhou a causa. Leia cada decisão antes de citar.</p><p>O texto continua só no seu aparelho e some quando você fecha ou recarrega a página.</p></div>
+      <p class="nota">O site compara palavras, artigos e súmulas, mas não entende a sua tese. Leia cada decisão antes de citar.</p><p class="nota">${EXPLICA_LADOS}</p>
       <div id="corpoParecidas"><p class="nota" role="status">Procurando decisões parecidas…</p></div>`;
     mostrar(true);
     try {
       const { decisoesParecidas } = await import("./nucleo/recomendacoes.js"), r = await decisoesParecidas({ ementa: texto }, buscador, { limite: 5, tribunais: tribunaisSelecionados() });
       if (n !== rodada) return;
       citadosDocs = LADOS.flatMap(([k]) => r[k].map((x) => x.doc)); let i = 0;
-      $("corpoParecidas").innerHTML = !citadosDocs.length ? '<p class="nota">Nada parecido o bastante. Cole um trecho maior, com os fatos e o pedido, ou escolha outros tribunais.</p>' :
-        LADOS.filter(([k]) => k !== "outros" || r[k].length).map(([k, nome]) => `<section data-citacao-box><h3>${nome}</h3>${r[k].length ? `<ol class="lista">${r[k].map((x) => itemAcordao(x.doc, [], i++, { tam: 260, nota: x.motivos.length ? `<p class="jur-rel-motivos">Em comum: ${esc(x.motivos.join(" · "))}</p>` : "" })).join("")}</ol>` : '<p class="nota">Nenhuma parecida o bastante deste lado.</p>'}</section>`).join("");
+      $("corpoParecidas").innerHTML = !citadosDocs.length ? '<p class="nota">Nenhuma decisão parecida. Cole um trecho maior, com os fatos e o pedido, ou escolha outros tribunais.</p>' :
+        `<div data-citacao-box>${htmlLados(r, (lista) => `<ol class="lista">${lista.map((x) => itemAcordao(x.doc, [], i++, { tam: 260, nota: emComum(x.motivos) })).join("")}</ol>`)}</div>`;
     } catch (e) { if (n !== rodada) return; console.error(e); $("corpoParecidas").innerHTML = '<p class="nota">Não carregou agora. Confira a conexão e tente de novo.</p>'; }
   }
   async function abrirCitacoes(texto, listaCitados) {
@@ -138,6 +138,7 @@ export function ligarMinuta({ buscar, buscador, cobertura, tribunaisSelecionados
 
   tela.addEventListener("click", async (e) => {
     if (e.target.closest("[data-sair]")) return aoSair();
+    if (trocarLado(e)) return;
     if (e.target.closest("[data-ia]")) return levar();
     if (e.target.closest("[data-rodar-conferencia]")) {
       const cob = cobertura?.(), citados = extrairJulgadosCitados(minuta, (cob?.tribunais ?? []).map((t) => t.sigla));

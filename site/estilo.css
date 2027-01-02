@@ -238,7 +238,9 @@ dialog::backdrop { background: var(--fundo-janela); }
 .folha header, .folha footer { padding: .8rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
 .folha header { background: var(--capa); } .folha header h2 { margin: 0; font: 500 1.4rem/1.2 var(--editorial); letter-spacing: -.02em; } .folha header .botao { border-color: var(--tinta); color: var(--tinta); background: none; }
 .folha footer { border-top: 1px solid var(--linha); }
-#folhaTrecho footer { flex-wrap: wrap; }
+#folhaTrecho footer { flex-wrap: wrap; } #folhaTrecho .rotulo { margin: 0; } #comoTrecho { margin: .15rem 0 .6rem; } #folhaTrecho .minuta-arquivo { margin: .7rem 0 0; }
+#folhaTrecho .corpo { padding-top: 1rem; } #trecho { scroll-margin-top: 7rem; }
+#verTrecho:disabled { background: var(--mesa); border-color: var(--linha); color: var(--suave); cursor: default; }
 .corpo { overflow: auto; padding: 0 1rem 1rem; }
 .filtro { border-bottom: 1px solid var(--linha); }
 .filtro ul { list-style: none; margin: 0 0 .8rem; padding: 0; max-height: 17rem; overflow: auto; }
@@ -1221,10 +1223,17 @@ mark.marca-pessoal { border-bottom:2px solid currentColor; }
 .jur-rel-lista li > div { display: grid; gap: 2px; min-width: 0; }
 .jur-rel-lista li b { font-size: .98rem; overflow-wrap: anywhere; }
 .jur-rel-lista li small { color: var(--suave); font-size: .88rem; }
-.jur-rel-grupo { margin-top: 1rem; }
+.por-assunto { margin-top: 1rem; } .por-assunto > summary { display: flex; align-items: center; width: fit-content; min-height: 2.75rem; color: var(--caneta); font-weight: 600; }
+/* As duas abas têm a cor do resultado, a mesma das tarjas: a cor não depende de ler o texto, nem o texto da cor. */
+.lados-abas { display: flex; margin: 1rem 0 0; border-bottom: 1px solid var(--linha); }
+.lados-abas button { --lado: var(--r-nc); flex: 1 1 0; min-height: 3rem; padding: .35rem .5rem; border: 0; border-bottom: 4px solid transparent; margin-bottom: -1px; background: transparent; color: var(--suave); font-size: 1rem; font-weight: 600; line-height: 1.25; }
+.lados-abas [data-lado=aceitou] { --lado: var(--r-aceitou); } .lados-abas [data-lado=negou] { --lado: var(--r-negou); }
+.lados-abas button[aria-pressed=true] { color: var(--tinta); border-bottom-color: var(--lado); background: color-mix(in srgb, var(--lado) 9%, var(--papel)); }
+.lados-abas button:hover { color: var(--tinta); } .lados-abas small { font-size: 1rem; font-weight: 400; }
+@media (min-width: 40rem) { .lados-abas button { flex: 0 1 auto; padding-inline: 1.1rem; } }
 @media (min-width: 40rem) { .jur-rel-lista .botao { flex: none; white-space: nowrap; } }
 .jur-rel-ementa { font-size: .92rem; overflow-wrap: anywhere; }
-.jur-rel-motivos { color: var(--caneta); font-size: .9rem; font-weight: 500; }
+.jur-rel-motivos { margin: .15rem 0 0; color: var(--caneta); font-size: .9rem; font-weight: 500; }
 @media (max-width: 40rem) {
   .jur-rel-lista li { flex-direction: column; align-items: flex-start; gap: var(--espaco-2); }
 }

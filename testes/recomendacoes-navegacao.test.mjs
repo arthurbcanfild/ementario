@@ -134,8 +134,9 @@ test("decisões parecidas: separa por resultado, mostra o que há em comum e ign
   assert.equal(pontuarSemelhanca(docA, { ...docA, uid: "STJ-3", processo: "EDcl no REsp 1900300" }), null);
 
   const html = htmlRecomendacoes(lados);
-  assert.match(html, /não de quem ganhou a causa/); assert.match(html, /Em comum: /); assert.match(html, /Recurso aceito, no todo ou em parte/);
-  assert.match(html, /Nenhuma parecida o bastante deste lado/);
+  assert.match(html, /se o banco recorreu e perdeu, está em Recurso negado/); assert.match(html, /Em comum: /);
+  assert.match(html, /data-lado="aceitou" aria-pressed="true">Recurso aceito <small>2</); assert.match(html, /data-painel-lado="negou" hidden><p class="nota">Nenhuma decisão parecida com recurso negado/);
+  assert.match(htmlRecomendacoes({ aceitou: [], negou: lados.aceitou, outros: [] }), /data-lado="negou" aria-pressed="true"/, "sem aceito, abre no negado");
   assert.match(htmlRecomendacoes({ aceitou: [], negou: [] }), /Nenhuma decisão parecida/);
   // o número do botão segue a lista que o leitor usa para abrir
   const rel = await carregarJurisprudenciaRelacionada(tjsc0, buscador, { tribunais: ["STJ", "TJSC"] });
