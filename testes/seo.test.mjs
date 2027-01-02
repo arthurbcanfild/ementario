@@ -14,7 +14,7 @@ const html = f => fs.readFileSync("site/" + f, "utf8");
 const tema = { slug:"guarda-exemplo", titulo:'Guarda & "visitas" </script>', area:"Civil", pergunta:"Como fica a guarda?", assuntos:["Prova"], dim:{tribunal:["TJSC"]}, mudou:[], leis:[], docs:[], texto:{frase:"Resumo de teste.",conclusivo:true,lidos:1,de:["TJSC"],feito:"2026-12-01",pontos:[]} };
 
 test("SEO: metadados próprios, dados estruturados seguros e trilha da página", () => {
-  const f = "tema-guarda-exemplo.html", h = comCartao(paginaDoTema(html("tema.html"),tema),f,{tema});
+  const f = "tema-guarda-exemplo.html", h = comCartao(paginaDoTema(html("tema.html"),tema),f,{tema,contador:""});
   const { "@context": contexto, "@graph": g } = ld(h);
   assert.equal(contexto,"https://schema.org");
   assert.equal(g[0].url,OFICIAL);

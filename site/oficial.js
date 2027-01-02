@@ -4,4 +4,4 @@ export const OFICIAL = "https://projeto-jurisprudencia.fly.dev/";
 // O código que o Google Search Console dá para provar que este endereço é nosso. O da cópia no GitHub Pages fica em `google`, no config.js: os dois vão na página inicial.
 export const GOOGLE = "-5z4lb-KMlsvIvXgY0rcD0blslFagXvjONR-yKKX1t0";
 // O nome da conta no GoatCounter, que conta as visitas sem cookies. Vazio, o site não conta nada. Ao preencher, liberar o endereço em deploy/fly/nginx.conf (img-src).
-export const CONTADOR = "";
+export const CONTADOR = "tuco";
