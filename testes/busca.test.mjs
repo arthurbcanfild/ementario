@@ -51,6 +51,11 @@ test("súmula, tema, artigo e lei: o número só vale junto da palavra, com ou s
   const g = interpretar("art. 14 do CDC Lei 8.078/90 Tema 1.069").grupos; assert.deepEqual(g.map((x) => x.rotulo), ["art. 14", "CDC", "Lei 8.078", "Tema 1.069"]);
   assert.ok(g[0].alts.some((a) => a.ts.join(" ") === "artig 14") && g[2].alts.some((a) => a.des.join() === "0,2"));
 });
+test("sinônimos de 2027 valem na pesquisa e não mudam os Temas", () => {
+  const alts = (modo) => interpretar("taxas condominiais", modo).grupos.flatMap((g) => g.alts.map((a) => a.ts.join(" ")));
+  assert.ok(alts(true).length >= 5); assert.ok(alts(true).some((a) => a.startsWith("cot"))); assert.ok(!alts("temas").some((a) => a.startsWith("cot")));
+  assert.deepEqual(interpretar("plano de saúde", "temas"), interpretar("plano de saúde", true));
+});
 test("sinônimos encontram o nome novo do benefício; aspas não", async () => {
   assert.equal((await busca("auxílio-doença", { tribunais: ["STJ"] })).total, 2);
   assert.equal((await busca('"auxílio-doença"', { tribunais: ["STJ"] })).total, 1);

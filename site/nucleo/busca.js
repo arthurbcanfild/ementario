@@ -1,7 +1,7 @@
 // Motor de busca. Não sabe de onde vêm os bytes: recebe um leitor
 // ler(caminho, inicio, tamanho) -> Uint8Array e json(caminho) -> objeto.
 import { tokens } from "./texto.js";
-import { GRUPOS, CODIGOS } from "./sinonimos.js";
+import { GRUPOS, CODIGOS, SO_NA_PESQUISA } from "./sinonimos.js";
 import { interpretarConsultaLegislacao, tokenLegislacao, decomporIdLegislacao, diplomaPorId, extrairLegislacao, expandirHierarquia } from "./legislacao.js";
 import { identidadeDoProcesso } from "./citacoes.js";
 import { inflar } from "./inflar.js";
@@ -82,8 +82,8 @@ function interpretarLado(consulta, comSinonimos) {
     for (let i = 0; i < ts.length;) {
       let usado = 0;
       if (comSinonimos) for (let n = Math.min(maiorExpressao, ts.length - i); n > 0; n--) {
-        const gs = EXPRESSOES.get(ts.slice(i, i + n).map((k) => k.t).join(" "));
-        if (!gs) continue;
+        const gs = (EXPRESSOES.get(ts.slice(i, i + n).map((k) => k.t).join(" ")) ?? []).filter((g) => comSinonimos !== "temas" || !SO_NA_PESQUISA.has(g));
+        if (!gs.length) continue;
         const proprio = livre.slice(ts[i].i, ts[i + n - 1].f), alts = new Map();
         for (const e of [proprio, ...gs.flat()]) { const a = alternativa(e); alts.set(a.ts.join(" "), alts.get(a.ts.join(" ")) ?? a); }
         // expressão de duas palavras: soltas também valem ("guarda deve ser compartilhada"), com peso menor
@@ -370,6 +370,40 @@ export class Buscador {
       }
     }
     return doc;
+  }
+
+  // Acórdãos que mais repetem um conjunto de palavras com peso ([[termo, peso], ...]), sem exigir todas. É a base de "Decisões parecidas".
+  // `grupos` separa as listas por resultado: { aceitou: ["aceitou", "em_parte"], ... }; devolve os `n` melhores de cada uma.
+  // `limiteBytes` segura o que é baixado: listas de palavras comuns demais ficam de fora.
+  async parecidos(pesos, { tribunais = [], grupos = { todos: null }, n = 20, limiteBytes = 6e5 } = {}) {
+    const ts = await this.abrir(tribunais, true), N = ts.reduce((s, t) => s + t.n, 0);
+    // cada palavra é lida em todas as partes de cada tribunal: com muitas partes, menos palavras, para não pesar no celular
+    const maximo = ts.length <= 4 ? 12 : ts.length <= 8 ? 10 : 8; pesos = pesos.slice(0, maximo + 3);
+    const termos = (await Promise.all(pesos.map(async ([t, w]) => {
+      const es = (await Promise.all(ts.map((x) => x.termo(t)))).filter(Boolean), df = es.reduce((s, e) => s + e[0], 0);
+      return { t, w, df, bytes: es.reduce((s, e) => s + Math.abs(e[3]), 0), idf: Math.log(1 + (N - df + 0.5) / (df + 0.5)) };
+    }))).filter((x) => x.df).sort((a, b) => b.w * b.idf - a.w * a.idf);
+    const usados = []; let bytes = 0;
+    for (const x of termos) if (usados.length < maximo && (bytes + x.bytes <= limiteBytes || !usados.length)) { usados.push(x); bytes += x.bytes; }
+    const nomes = Object.keys(grupos), melhores = nomes.map(() => []);
+    await Promise.all(ts.map(async (t) => {
+      const [listas] = await Promise.all([Promise.all(usados.map((x) => t.lista(x.t))), t.abrir()]), s = new Float32Array(t.n), c = t.col;
+      listas.forEach((l, k) => { if (l) for (let i = 0; i < l.docs.length; i++) {
+        const d = l.docs[i], f = (l.tf[i] >> 4) * PESO_TITULO + (l.tf[i] & 15), q = c.tam[d] / 5;
+        s[d] += usados[k].w * usados[k].idf * f * (K1 + 1) / (f + K1 * (1 - B + B * (q * q) / t.media));
+      } });
+      const res = t.listasNomes.resultado;
+      nomes.forEach((nome, k) => {
+        const serve = grupos[nome] ? res.map((r) => grupos[nome].includes(r)) : null, l = [];
+        let corte = 0; // mantém só os n melhores desta parte, sem ordenar a base inteira
+        for (let d = 0; d < t.n; d++) if (s[d] > corte && (!serve || serve[c.resultado[d]])) {
+          l.push({ t, d, s: s[d] });
+          if (l.length >= n * 4) { l.sort((a, b) => b.s - a.s); l.length = n; corte = l[n - 1].s; }
+        }
+        melhores[k].push(...l);
+      });
+    }));
+    return Object.fromEntries(await Promise.all(nomes.map(async (nome, k) => [nome, await Promise.all(melhores[k].sort((a, b) => b.s - a.s).slice(0, n).map(async (h) => ({ ...(await h.t.texto(h.d)), pontos: h.s })))])));
   }
 
   // filtros: {tribunal:[], materia:[], resultado:[], orgao:[], relator:[], classe:[], legislacao:[], de:"AAAA-MM-DD", ate}

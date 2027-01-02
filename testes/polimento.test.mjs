@@ -74,7 +74,6 @@ test("pasta preserva todas as ações, agrupadas; guias têm etapas visuais", ()
   assert.equal((pagina.match(/class="pasta-menu"/g)??[]).length,1);
   assert.match(js,/\$\("selecaoCaderno"\)\.hidden = !colecoes\.length/);
   assert.match(pagina,/class="pasta-menu"/);
-  assert.match(html("index.html"),/class="guia-visual"/);
   assert.match(html("ia.html"),/id="sem-conexao"/);
   assert.equal((html("calculos.html").match(/data-ajuda=/g)??[]).length,7);
 });

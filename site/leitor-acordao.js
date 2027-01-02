@@ -1,5 +1,5 @@
 import { itemAcordao, atosDoAcordao, recado, $ } from "./pecas.js";
-import { htmlSecaoRelacionadaVazia, carregarJurisprudenciaRelacionada } from "./relacionados.js";
+import { htmlSecaoRelacionadaVazia, carregarJurisprudenciaRelacionada, trocarLado } from "./relacionados.js";
 
 // O painel usa os mesmos documentos e ações da lista; carrega jurisprudência relacionada sob demanda.
 export function ligarLeitor(documentos, marcasDe, { buscador = null, tribunais = () => [], compararDe = () => "", aoComparar = () => {}, consultaDe = () => ({}) } = {}) {
@@ -60,7 +60,7 @@ export function ligarLeitor(documentos, marcasDe, { buscador = null, tribunais =
     if (!alvo) return;
     const vez = ++cargaVez;
     box.dataset.carregado = "1";
-    alvo.innerHTML = '<p class="nota">Buscando referências, citações recebidas e decisões relacionadas…</p>';
+    alvo.innerHTML = '<p class="nota">Procurando decisões parecidas e citadas…</p>';
     try {
       const res = await carregarJurisprudenciaRelacionada(d, buscador, { tribunais: tribunais() });
       if (vez !== cargaVez || !alvo.isConnected) return;
@@ -74,6 +74,7 @@ export function ligarLeitor(documentos, marcasDe, { buscador = null, tribunais =
     }
   }, true);
   corpo.addEventListener("click", async (e) => {
+    if (trocarLado(e)) return;
     if (e.target.closest("[data-voltar-leitor]")) {
       const ant = pilha.pop();
       if (!ant) return;
