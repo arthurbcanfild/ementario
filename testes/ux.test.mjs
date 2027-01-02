@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { htmlFiltros, lerFiltros } from "../site/filtros.js";
 import { jaViuGuia, marcarGuiaVisto, CHAVE_GUIA, CENAS } from "../site/guia.js";
-import { itemAcordao } from "../site/pecas.js";
+import { itemAcordao } from "../site/pecas.js"; import { decisaoAberta } from "../site/decisao.js";
 
 const tribunais = [{ sigla: "TJSC" }, { sigla: "STJ" }, { sigla: "TST", padrao: false }];
 const estado = { t: [], filtros: { tribunal: ["TJSC"] } };
@@ -42,16 +42,16 @@ test("guia: cada cena leva a uma ferramenta que existe, e o exemplo não parece 
 });
 test("leitor mostra todo o texto e preserva ações; lista mantém trecho", () => {
   const d = { uid: "teste", tribunal: "TJSC", processo: "Apelação 123", resultado: "negou", ementa: "Texto de exemplo. ".repeat(100) + "Final da ementa.", materia: "Civil", julgado: "2025-01-01", link: "https://example.com" };
-  const curta = itemAcordao(d, [], 0, { painel: true }), inteira = itemAcordao(d, [], 0, { completa: true });
+  const curta = itemAcordao(d, [], 0, { painel: true }), inteira = decisaoAberta(d, [], 0);
   assert.match(curta, /aria-controls="leitorAcordao"/); assert.doesNotMatch(curta, /Final da ementa/);
   assert.match(inteira, /Final da ementa/); assert.doesNotMatch(inteira, /data-a="inteira"/); assert.match(inteira, /data-a="guardar"/); assert.match(inteira, /data-a="abnt"/);
 });
 
-test("lista da pesquisa: Mais, nomes completos nos botões e nada disso no leitor", () => {
+test("lista da pesquisa: Mais, nomes completos nos botões e outro no leitor", () => {
   const d = { uid: "t", tribunal: "TJSC", processo: "Apelação 123", resultado: "negou", ementa: "Exemplo.", materia: "Civil", julgado: "2025-01-01", link: "https://example.com" };
   const semTags = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-  const lista = itemAcordao(d, [], 0, { painel: true }), leitor = itemAcordao(d, [], 0, { completa: true });
-  assert.match(lista, /data-a="mais" aria-expanded="false" aria-label="Mais ações"/); assert.doesNotMatch(leitor, /data-a="mais"/);
+  const lista = itemAcordao(d, [], 0, { painel: true }), leitor = decisaoAberta(d, [], 0);
+  assert.match(lista, /data-a="mais" aria-expanded="false" aria-label="Mais ações"/); assert.doesNotMatch(leitor, /aria-label="Mais ações"/);
   assert.match(semTags(lista), /Copiar ementa/); assert.match(semTags(lista), /Ler ementa/); assert.match(lista, /Abrir no TJSC/);
   const css = fs.readFileSync(new URL("../site/estilo.css", import.meta.url), "utf8");
   assert.match(css, /\.desfecho-meta:has\(\.desfecho-motivos\):not\(:has\(\.desfecho-lado\)\)/, "o lado vencedor e o aviso de lei continuam à vista");

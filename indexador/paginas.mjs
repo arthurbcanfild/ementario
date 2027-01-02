@@ -1,6 +1,6 @@
 // Prepara as páginas para publicar: cartão do link (WhatsApp, redes, buscadores), um endereço próprio para cada tema, com o resumo já escrito, e o mapa do site.
 import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url"; import { inflateRawSync } from "node:zlib";
-import { CONFIG } from "../site/config.js"; import { OFICIAL, GOOGLE, CONTADOR } from "../site/oficial.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { listaTemas } from "../site/pecas.js"; import { htmlModelos, htmlResumoModelo, paginaPeticao } from "../site/modelos.js"; import { htmlInicio, htmlNumeros } from "../site/inicio.js";
+import { CONFIG } from "../site/config.js"; import { OFICIAL, GOOGLE, CONTADOR } from "../site/oficial.js"; import { dividirResumos } from "../site/resumo-decisao.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { listaTemas } from "../site/pecas.js"; import { htmlModelos, htmlResumoModelo, paginaPeticao } from "../site/modelos.js"; import { htmlInicio, htmlNumeros } from "../site/inicio.js";
 
 // Mesma lista de páginas públicas para a montagem e o sitemap. Pasta e modelo de tema não são indexáveis.
 export const PAGINAS_PUBLICAS = Object.freeze(["index.html", "entendimentos.html", "peticoes.html", "sumulas.html", "calculos.html", "calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "prazos.html", "execucao-penal.html", "varas.html", "a-decidir.html", "cobertura.html", "sobre.html", "ia.html"]);
@@ -145,12 +145,15 @@ export function lerTema(dados, slug) {
 export function publicarPaginas(pasta = "dados/pronto") {
   const ler = (f) => fs.readFileSync(path.join(pasta, f), "utf8"), gravar = (f, h) => fs.writeFileSync(path.join(pasta, f), h);
   const modelo = ler("tema.html"), { temas } = JSON.parse(ler("dados/entendimentos/indice.json")), cobertura = JSON.parse(ler("dados/cobertura.json")), modelos = JSON.parse(ler("peticoes/indice.json"));
-  const mapa = [];
+  const mapa = [], lidos = [];
   for (const t of temas) {
     const f = paginaTema(t.slug), T = lerTema(path.join(pasta, "dados"), t.slug);
+    lidos.push({ slug: t.slug, titulo: T.titulo, docs: (T.docs ?? []).filter((d) => d.nota) });
     gravar(f, comCartao(comResumo(paginaDoTema(modelo, T), T), f, { tema: T }));
     mapa.push([f]);
   }
+  fs.mkdirSync(path.join(pasta, "resumos"), { recursive: true });
+  dividirResumos(lidos).forEach((x, i) => gravar(`resumos/${i}.json`, JSON.stringify(x)));
   const daPeticao = ler("peticoes.html"), comTema = new Set(temas.map((t) => t.slug));
   for (const { slug } of modelos) {
     const f = paginaPeticao(slug), m = JSON.parse(ler(`peticoes/${slug}.json`)), t = m.tema ?? slug;

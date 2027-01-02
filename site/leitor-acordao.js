@@ -1,4 +1,5 @@
-import { itemAcordao, atosDoAcordao, recado, $ } from "./pecas.js";
+import { atosDoAcordao, recado, $ } from "./pecas.js";
+import { decisaoAberta, htmlResumo } from "./decisao.js"; import { resumosDaDecisao } from "./resumo-decisao.js";
 import { htmlSecaoRelacionadaVazia, carregarJurisprudenciaRelacionada, trocarLado } from "./relacionados.js";
 
 // O painel usa os mesmos documentos e ações da lista; carrega jurisprudência relacionada sob demanda.
@@ -18,8 +19,9 @@ export function ligarLeitor(documentos, marcasDe, { buscador = null, tribunais =
     const voltar = pilha.length ? `<div class="leitor-voltar"><button type="button" class="botao leve" data-voltar-leitor>← Voltar ao acórdão anterior</button></div>` : "";
     const marcas = docExtra ? [] : marcasDe(d);
     const idItem = docExtra ? "extra" : indice;
-    corpo.innerHTML = `${voltar}<ol class="lista">${itemAcordao(d, marcas, idItem, { completa: true, comparar: compararDe(d), ...(docExtra ? {} : consultaDe()) })}</ol>${htmlSecaoRelacionadaVazia()}`;
-    corpo.querySelector(".detalhes").before(corpo.querySelector(".atos"));
+    corpo.innerHTML = `${voltar}${decisaoAberta(d, marcas, idItem, { comparar: compararDe(d), depois: htmlSecaoRelacionadaVazia(), ...(docExtra ? {} : consultaDe()) })}`;
+    const resumo = corpo.querySelector(".decisao-resumo");
+    resumosDaDecisao(d.uid).then((l) => { if (resumo.isConnected && l.length) { resumo.innerHTML = htmlResumo(l); resumo.hidden = false; } });
     atualizarNavegacao();
     corpo.scrollTop = 0;
   }
