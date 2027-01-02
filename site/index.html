@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="estilo.css">
 <script type="module" async src="base.js"></script>
 <link rel="modulepreload" href="base.js">
+<link rel="modulepreload" href="decisao.js">
+<link rel="modulepreload" href="resumo-decisao.js">
 <link rel="modulepreload" href="nucleo/busca.js">
 <link rel="modulepreload" href="nucleo/legislacao.js">
 <link rel="modulepreload" href="nucleo/citacoes.js">
@@ -158,13 +160,13 @@
 </div></dialog>
 <dialog id="leitorAcordao" aria-labelledby="tituloLeitor">
   <div class="folha leitor-folha">
-    <header><h2 id="tituloLeitor">Ementa</h2><div class="leitura-acoes"><button class="botao leve" type="button" data-preferencias-leitura aria-haspopup="dialog">Aa Leitura</button><button class="botao leve" type="button" data-fechar>Fechar</button></div></header>
+    <header><h2 id="tituloLeitor">Decisão</h2><div class="leitura-acoes"><button class="botao leve" type="button" data-preferencias-leitura aria-haspopup="dialog">Aa Leitura</button><button class="botao leve" type="button" data-fechar>Fechar</button></div></header>
     <div class="navegacao-leitor">
       <button type="button" class="botao leve" id="anteriorLeitor">← Anterior</button>
       <p id="posicaoLeitor" aria-live="polite"></p>
       <button type="button" class="botao leve" id="proximoLeitor">Próximo →</button>
     </div>
-    <div class="corpo" id="corpoLeitor" tabindex="0" aria-label="Leitura da ementa"></div>
+    <div class="corpo" id="corpoLeitor" tabindex="0" aria-label="Leitura da decisão"></div>
     <div class="recado leitor-recado" id="recadoLeitor" role="status" hidden></div>
   </div>
 </dialog>

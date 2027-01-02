@@ -591,6 +591,12 @@ footer.pe p { max-width: none; }
   .opcoes-busca { gap: .2rem 1rem; }
   .abrir-trecho::before { margin-right: .55rem; }
 }
+/* no tablet, o menu inteiro não cabe ao lado do nome: desce para a linha de baixo */
+@media (min-width: 48.01rem) and (max-width: 75rem) {
+  .topo .cabeca.largura { flex-wrap: wrap; row-gap: .5rem; padding-block: 1rem 0; }
+  .topo .abas { order: 1; flex: 0 0 100%; } .topo .nome { margin-right: auto; }
+}
+@media (min-width: 48.01rem) and (max-width: 51rem) { .topo .abas { gap: .9rem; } }
 @media (max-width: 48rem) {
   .topo .cabeca.largura { flex-direction: column; position: relative; align-items: flex-start; gap: .35rem; padding-block: 1rem 0; }
   .nome { font-size: 1.35rem; }
@@ -920,16 +926,44 @@ body:has(#leitorAcordao[open]) { overflow: hidden; }
 .navegacao-leitor { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--espaco-2); align-items: center; padding: var(--espaco-2) var(--espaco-6); border-bottom: 1px solid var(--linha); }
 .navegacao-leitor p { margin: 0; color: var(--suave); text-align: center; font-size: var(--texto-ui); line-height: 1.25; }
 .leitor-folha .corpo { flex: 1; padding: var(--espaco-6); overscroll-behavior: contain; }
-.leitor-folha .lista, .leitor-folha .lista > li { margin: 0; padding: 0; border: none; }
-.leitor-folha .lista h3 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); overflow-wrap: anywhere; }
-.leitor-folha .lista .atos { margin: var(--espaco-4) 0; }
-.leitor-folha .ementa { margin-top: var(--espaco-4); }
+/* Ficha (quem julgou, quando e o que fazer) e texto. Empilhados no celular, lado a lado quando cabe. */
+.decisao h3 { margin: 0 0 var(--espaco-3); font-size: 1.375rem; line-height: 1.25; overflow-wrap: anywhere; }
+.decisao dl { margin: 0 0 var(--espaco-3); display: grid; gap: .3rem; }
+.decisao dl > div { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: var(--espaco-2); line-height: 1.4; }
+.decisao dt { color: var(--suave); } .decisao dd { margin: 0; overflow-wrap: anywhere; }
+.decisao-atos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espaco-2); margin-top: var(--espaco-4); }
+.decisao-atos .botao { justify-content: center; text-align: center; padding-inline: .25rem; }
+.decisao-atos [data-a=mais]::after { content: ""; display: inline-block; width: .4rem; height: .4rem; margin: 0 0 .15rem .45rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.decisao-atos [data-a=mais][aria-expanded=true]::after { transform: translateY(.2rem) rotate(225deg); }
+.decisao-mais { margin-top: var(--espaco-2); border-top: 1px solid var(--linha); }
+.decisao-mais > button { display: block; width: 100%; min-height: 2.75rem; padding: .4rem 0; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--caneta); font-size: 1rem; font-weight: 600; text-align: left; text-decoration: none; }
+.decisao-mais > button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.decisao-mais > .comparar-decisao span { display: none; } .decisao-mais > .comparar-decisao[aria-pressed=true]::after { content: " para comparar"; }
+.decisao-texto { margin-top: var(--espaco-6); }
+.decisao-texto h4 { margin: 0 0 var(--espaco-2); font: 500 1.375rem/1.25 var(--editorial); letter-spacing: -.01em; }
+.decisao-texto > section { margin-bottom: var(--espaco-6); max-width: var(--leitura-largura); }
+.decisao-resumo > p { margin: 0 0 var(--espaco-2); font-size: var(--leitura-tamanho); line-height: 1.55; }
+.decisao-resumo > .decisao-de { margin-bottom: var(--espaco-4); font-size: 1rem; color: var(--suave); }
+.decisao-tese { padding: var(--espaco-4); background: var(--mesa); border-radius: var(--raio-painel); }
+.decisao-tese :is(p, ol) { margin: 0; font-size: var(--leitura-tamanho); line-height: 1.55; overflow-wrap: anywhere; }
+.decisao-tese ol { padding-left: 1.5rem; } .decisao-tese li + li { margin-top: var(--espaco-2); }
+.decisao .citacoes-meta { flex-wrap: nowrap; align-items: center; } .decisao .citacoes-meta:has([open]) { flex-wrap: wrap; }
+.decisao-dispositivo { margin-bottom: var(--espaco-6); }
+@media (min-width: 65rem) {
+  .leitor-folha #corpoLeitor { padding: 0; }
+  .decisao { display: grid; grid-template-columns: 21rem minmax(0, 1fr); min-height: 100%; }
+  .decisao-ficha { background: var(--mesa); }
+  /* fica à vista enquanto o texto corre; se "Mais" não couber na tela, rola sozinha */
+  .decisao-fixa { position: sticky; top: 0; padding: var(--espaco-6); max-height: calc(100dvh - 8.5rem); overflow-y: auto; }
+  .decisao h3 { font-size: 1.125rem; }
+  .decisao-ficha .botao:not(.cheio) { background: var(--papel); }
+  .decisao-texto { margin: 0; padding: var(--espaco-6) var(--espaco-8); min-width: 0; }
+}
 .leitor-folha .leitor-recado { position: absolute; bottom: var(--espaco-4); }
-@media (min-width: 65rem) { #leitorAcordao { width: min(48rem, 60vw); } }
+@media (min-width: 65rem) { #leitorAcordao { width: min(68rem, 88vw); } }
 @media (max-width: 40rem) {
   .leitor-folha header, .navegacao-leitor, .leitor-folha .corpo { padding-inline: var(--espaco-4); }
   .navegacao-leitor .botao { padding-inline: var(--espaco-2); }
-  .leitor-folha .lista .atos { display: flex; }
   .primeira-visita .linha-botoes { width: 100%; }
 }
 @media print { .filtros-laterais, .primeira-visita, .navegacao-leitor { display: none !important; } .grade-resultados { display: block !important; } }
@@ -1001,7 +1035,7 @@ body:has(#leitorAcordao[open]) { overflow: hidden; }
 :root[data-leitura-espaco=amplo] { --leitura-espaco: 1.95; }
 :root[data-leitura-largura=estreita] { --leitura-largura: 52ch; }
 :root[data-leitura-largura=ampla] { --leitura-largura: 100%; }
-.lista .detalhes:not([hidden]) ~ .ementa, .comparacao-ementa .ementa, .amostra-leitura, .sumula-texto {
+.lista .detalhes:not([hidden]) ~ .ementa, .decisao :is(.ementa, .decisao-dispositivo), .comparacao-ementa .ementa, .amostra-leitura, .sumula-texto {
   font-size: var(--leitura-tamanho); line-height: var(--leitura-espaco); max-width: var(--leitura-largura); overflow-wrap: anywhere;
 }
 .leitura-acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--espaco-2); }
