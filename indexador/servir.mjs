@@ -5,6 +5,7 @@ const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", "
 http.createServer((q, r) => {
   let p = decodeURIComponent(new URL(q.url, "http://x").pathname); if (p.endsWith("/")) p += "index.html";
   if (/^\/tema-[a-z0-9-]+\.html$/.test(p)) p = "/tema.html"; // no ar, cada tema tem a própria página, feita na montagem
+  if (/^\/peticao-[a-z0-9-]+\.html$/.test(p)) p = "/peticoes.html";
   const [raiz, rel] = p.startsWith("/dados/") ? [dados, p.slice(7)] : [site, p.slice(1)], arq = path.resolve(raiz, rel);
   if (!arq.startsWith(raiz + path.sep) || !fs.existsSync(arq) || !fs.statSync(arq).isFile()) { r.writeHead(404).end("não encontrado"); return; }
   const t = fs.statSync(arq).size, h = { "Content-Type": TIPOS[path.extname(arq)] ?? "application/octet-stream", "Accept-Ranges": "bytes" }, m = /bytes=(\d+)-(\d+)/.exec(q.headers.range ?? "");

@@ -2,9 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
 import { CONFIG } from "../site/config.js";
-import { OFICIAL, GOOGLE } from "../site/oficial.js";
+import { OFICIAL, GOOGLE, CONTADOR } from "../site/oficial.js";
 import { htmlInicio, htmlNumeros } from "../site/inicio.js";
 import { PAGINAS_PUBLICAS, comCartao, paginaDoTema, mapaDoSite } from "../indexador/paginas.mjs";
+import { esc } from "../site/formatar.js";
+import { visita } from "../site/contador.js";
 import { trocar } from "../indexador/rapido.mjs";
 
 const ld = h => JSON.parse(/<script type="application\/ld\+json">([^<]*)<\/script>/.exec(h)[1]);
@@ -46,7 +48,15 @@ test("SEO: publicação rápida gera todas as páginas, sitemap e canônicas coe
     trocar(pasta);
     const ler = f => fs.readFileSync(path.join(pasta,f),"utf8");
     const urls = [...ler("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-    assert.equal(urls.length,PAGINAS_PUBLICAS.length+1);
+    const modelos = JSON.parse(fs.readFileSync("site/peticoes/indice.json","utf8"));
+    assert.equal(urls.length,PAGINAS_PUBLICAS.length+1+modelos.length);
+    for (const m of modelos) {
+      const f=`peticao-${m.slug}.html`, h=ler(f), completo=JSON.parse(fs.readFileSync(`site/peticoes/${m.slug}.json`,"utf8"));
+      assert.ok(urls.includes(OFICIAL+f),f); assert.ok(h.includes(`data-peticao="${m.slug}"`)); assert.ok(h.includes(`<h1 id="titulo">${esc(m.titulo)}</h1>`));
+      for (const k of ["autor","reu"]) for (const a of completo[k].argumentos) assert.ok(h.includes(`<b>${esc(a.titulo)}</b>`),a.titulo);
+      assert.deepEqual(ld(h)["@graph"][2].itemListElement.map(i=>i.name),[CONFIG.nome,"Petições",m.titulo]);
+      assert.doesNotMatch(h,/href="tema-/); // este site de teste só tem um tema, e nenhum modelo pode apontar para página que não existe
+    }
     assert.equal(new Set(urls).size,urls.length);
     assert.ok(urls.includes(OFICIAL+"calculos.html"));
     assert.ok(urls.includes(OFICIAL+"sumulas.html"));
@@ -81,4 +91,17 @@ test("SEO: publicação rápida gera todas as páginas, sitemap e canônicas coe
     assert.ok(ler("404.html").includes(`<base href="${new URL(CONFIG.endereco).pathname}">`));
     assert.doesNotMatch(mapaDoSite([["sobre.html","inválido"]]),/<lastmod>/);
   } finally {fs.rmSync(pasta,{recursive:true,force:true});}
+});
+
+test("contador: nunca leva a pesquisa, só conta no site publicado e vem desligado sem conta", () => {
+  const v = (endereco, origem) => visita({ endereco, origem });
+  assert.deepEqual(v(OFICIAL + "?q=guarda+de+fulano#pesquisa", "https://www.google.com/search?q=segredo"), { p: "/index.html", r: "https://www.google.com" });
+  assert.deepEqual(v(CONFIG.endereco + "peticao-atraso-de-voo.html?lado=reu"), { p: "/peticao-atraso-de-voo.html" });
+  assert.deepEqual(v(OFICIAL + "pensao.html", OFICIAL + "?q=segredo"), { p: "/pensao.html" }); assert.deepEqual(v(OFICIAL + "pensao.html", "javascript:x"), { p: "/pensao.html" });
+  assert.equal(v("http://127.0.0.1:8080/index.html"), null); assert.equal(v(OFICIAL + "nome-de-alguem/%3Cx%3E"), null);
+  const pagina = (contador) => comCartao(html("pensao.html"), "pensao.html", { contador });
+  assert.doesNotMatch(pagina(""), /contador\.js/); assert.match(pagina("teste"), /<script type="module" src="contador\.js"><\/script>/);
+  assert.match(html("sobre.html"), /id="avisoContador" hidden/);
+  // com a conta preenchida, a política de segurança precisa deixar sair só para ela
+  if (CONTADOR) assert.ok(/img-src ([^;]+)/.exec(fs.readFileSync("deploy/fly/nginx.conf", "utf8"))[1].includes(`https://${CONTADOR}.goatcounter.com`));
 });

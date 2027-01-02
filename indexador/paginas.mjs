@@ -1,6 +1,6 @@
 // Prepara as páginas para publicar: cartão do link (WhatsApp, redes, buscadores), um endereço próprio para cada tema, com o resumo já escrito, e o mapa do site.
 import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url"; import { inflateRawSync } from "node:zlib";
-import { CONFIG } from "../site/config.js"; import { OFICIAL, GOOGLE } from "../site/oficial.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { listaTemas } from "../site/pecas.js"; import { htmlModelos } from "../site/modelos.js"; import { htmlInicio, htmlNumeros } from "../site/inicio.js";
+import { CONFIG } from "../site/config.js"; import { OFICIAL, GOOGLE, CONTADOR } from "../site/oficial.js"; import { esc, assuntos, paginaTema } from "../site/formatar.js"; import { resumoDoTema } from "../site/resumo.js"; import { listaTemas } from "../site/pecas.js"; import { htmlModelos, htmlResumoModelo, paginaPeticao } from "../site/modelos.js"; import { htmlInicio, htmlNumeros } from "../site/inicio.js";
 
 // Mesma lista de páginas públicas para a montagem e o sitemap. Pasta e modelo de tema não são indexáveis.
 export const PAGINAS_PUBLICAS = Object.freeze(["index.html", "entendimentos.html", "peticoes.html", "sumulas.html", "calculos.html", "calculadora.html", "pensao.html", "juros.html", "dano-moral.html", "prazos.html", "execucao-penal.html", "varas.html", "a-decidir.html", "cobertura.html", "sobre.html", "ia.html"]);
@@ -12,7 +12,7 @@ const titulo = (h) => decodificar(/<title>([^<]*)<\/title>/.exec(h)[1]);
 const descricao = (h) => decodificar(/<meta name="description" content="([^"]*)">/.exec(h)?.[1] ?? "");
 // JSON em HTML: mesmo se algum título tiver "<" ou "</script>", não pode fechar o elemento.
 const jsonLd = (objeto) => JSON.stringify(objeto).replace(/[<>&]/g, c => "\\u" + c.charCodeAt(0).toString(16).padStart(4,"0"));
-export function dadosEstruturados(arquivo, nome, resumo, tema = null) {
+export function dadosEstruturados(arquivo, nome, resumo, tema = null, peticao = null) {
   const url = endereco(arquivo), siteId = OFICIAL + "#site";
   const grafo = [{ "@type": "WebSite", "@id": siteId, url: OFICIAL, name: CONFIG.nome, inLanguage: "pt-BR" },
     { "@type": COLECOES.has(arquivo) ? "CollectionPage" : "WebPage", "@id": url + "#pagina", url, name: nome, description: resumo, inLanguage: "pt-BR", isPartOf: { "@id": siteId }, isAccessibleForFree: true }];
@@ -20,21 +20,22 @@ export function dadosEstruturados(arquivo, nome, resumo, tema = null) {
     const caminho = [[CONFIG.nome, "index.html"]];
     if (tema || arquivo === "a-decidir.html" || arquivo === "sumulas.html") caminho.push(["Temas", "entendimentos.html"]);
     else if (CALCULOS.has(arquivo)) caminho.push(["Cálculos", "calculos.html"]);
-    caminho.push([tema?.titulo ?? nome, arquivo]);
+    else if (peticao) caminho.push(["Petições", "peticoes.html"]);
+    caminho.push([tema?.titulo ?? peticao?.titulo ?? nome, arquivo]);
     const id = url + "#caminho";
     grafo[1].breadcrumb = { "@id": id };
     grafo.push({ "@type": "BreadcrumbList", "@id": id, itemListElement: caminho.map(([name, f], i) => ({ "@type": "ListItem", position: i + 1, name, item: endereco(f) })) });
   }
   return { "@context": "https://schema.org", "@graph": grafo };
 }
-export function comCartao(html, arquivo, { tema = null, indexavel = true } = {}) {
+export function comCartao(html, arquivo, { tema = null, peticao = null, indexavel = true, contador = CONTADOR } = {}) {
   const url = endereco(arquivo), t = titulo(html).replace(` | ${CONFIG.nome}`, ""), d = descricao(html), imagem = endereco("cartao.png");
   return html.replace("</head>", () => `<link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(CONFIG.nome)}"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}">
 <meta property="og:image" content="${esc(imagem)}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ementário — pesquisa de jurisprudência">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(t)}"><meta name="twitter:description" content="${esc(d)}"><meta name="twitter:image" content="${esc(imagem)}"><meta name="twitter:image:alt" content="Ementário — pesquisa de jurisprudência">
-${indexavel ? `<script type="application/ld+json">${jsonLd(dadosEstruturados(arquivo,t,d,tema))}</script>` : '<meta name="robots" content="noindex">'}
+${indexavel ? `<script type="application/ld+json">${jsonLd(dadosEstruturados(arquivo,t,d,tema,peticao))}</script>` : '<meta name="robots" content="noindex">'}${contador ? '\n<script type="module" src="contador.js"></script>' : ""}
 </head>`);
 }
 // A pergunta é útil para a busca, sem inventar uma conclusão jurídica ou prometer resultado.
@@ -57,6 +58,12 @@ export function comResumo(html, T) {
 export const comTemas = (html, temas) => trocar(html, '<div id="temas"><p class="carregando">Carregando…</p></div>', `<div id="temas">${[...new Set(temas.map(t => t.area))].sort((a,b) => a.localeCompare(b,"pt-BR")).map(area =>
   `<details class="dobra" data-catalogo-estatico><summary>${esc(area)}</summary>${listaTemas(temas.filter(t => t.area === area), true)}</details>`).join("")}</div>`);
 export const comModelos = (html, modelos) => trocar(html, '<div id="modelos"><p class="carregando">Carregando…</p></div>', `<div id="modelos">${htmlModelos(modelos)}</div>`);
+// Cada modelo de petição em página própria: título, descrição e os argumentos dos dois lados já escritos.
+export const paginaDaPeticao = (modelo, m, tema = "") => [['<html lang="pt-BR">', `<html lang="pt-BR" data-peticao="${esc(m.slug)}">`], ['<h1 id="titulo">Petições</h1>', `<h1 id="titulo">${esc(m.titulo)}</h1>`],
+  ['<div id="modelos"><p class="carregando">Carregando…</p></div>', `<div id="modelos">${htmlResumoModelo(m, tema)}</div>`], ['id="voltar" hidden', 'id="voltar"']].reduce((h, [de, para]) => trocar(h, de, para), modelo)
+  .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(m.titulo)}: modelo de petição | ${esc(CONFIG.nome)}</title>`)
+  .replace(/(<meta name="description" content=")[^"]*/, (_, a) => `${a}${esc(`${m.frase} Modelo grátis de petição inicial e de contestação, com lei e decisões, para baixar em Word.`)}`)
+  .replace(/(<p id="descricao">)[^<]*/, (_, a) => a + esc(m.frase));
 export const comInicio = (html, temas, cobertura) => trocar(trocar(html, '<section id="inicio"></section>', `<section id="inicio">${htmlInicio(temas)}</section>`),
   '<p id="numerosBase" class="numeros-base"></p>', `<p id="numerosBase" class="numeros-base">${htmlNumeros(cobertura.tribunais)}</p>`);
 // Sitemap: datas opcionais, somente quando representam a mudança da página; a data global da base não é lastmod de todos os temas.
@@ -144,11 +151,18 @@ export function publicarPaginas(pasta = "dados/pronto") {
     gravar(f, comCartao(comResumo(paginaDoTema(modelo, T), T), f, { tema: T }));
     mapa.push([f]);
   }
+  const daPeticao = ler("peticoes.html"), comTema = new Set(temas.map((t) => t.slug));
+  for (const { slug } of modelos) {
+    const f = paginaPeticao(slug), m = JSON.parse(ler(`peticoes/${slug}.json`)), t = m.tema ?? slug;
+    gravar(f, comCartao(paginaDaPeticao(daPeticao, m, comTema.has(t) ? paginaTema(t) : ""), f, { peticao: m }));
+    mapa.push([f]);
+  }
   for (const f of PAGINAS_PUBLICAS) {
     let html = ler(f);
     if (f === "index.html") html = provaDoGoogle(comInicio(html, temas, cobertura));
     else if (f === "entendimentos.html") html = comTemas(html, temas);
     else if (f === "peticoes.html") html = comModelos(html, modelos);
+    else if (f === "sobre.html" && CONTADOR) html = trocar(html, 'id="avisoContador" hidden', 'id="avisoContador"');
     gravar(f, comCartao(html, f));
   }
   for (const f of ["pasta.html", "tema.html"]) gravar(f, comCartao(ler(f), f, { indexavel: false }));
@@ -162,6 +176,6 @@ export function publicarPaginas(pasta = "dados/pronto") {
   gravar("config.js", ler("config.js").replaceAll(CONFIG.endereco, OFICIAL));
   // a hospedagem mostra esta página em qualquer endereço que não existe: os links precisam partir da raiz desta cópia do site
   gravar("404.html", ler("404.html").replace("<head>", `<head>\n<base href="${new URL(CONFIG.endereco).pathname}">`));
-  console.log(`páginas: ${temas.length} temas com endereço próprio e ${mapa.length + PAGINAS_PUBLICAS.length} endereços no mapa do site`);
+  console.log(`páginas: ${temas.length} temas e ${modelos.length} petições com endereço próprio e ${mapa.length + PAGINAS_PUBLICAS.length} endereços no mapa do site`);
 }
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) publicarPaginas(process.argv[2]);
