@@ -8,7 +8,7 @@ import { montarPeca, textoDaPeca, lacunas, camposAtivos, camposDasPartes, campos
 import { htmlModelos, abasDoLado } from "./modelos.js";
 import "./guardados.js";
 
-const url = new URL(location.href), slug = (url.searchParams.get("t") ?? "").replace(/[^a-z0-9-]/g, ""), ficha = $("ficha"), folha = $("folha");
+const url = new URL(location.href), slug = (url.searchParams.get("t") ?? document.documentElement.dataset.peticao ?? /\/peticao-([a-z0-9-]+)\.html$/.exec(url.pathname)?.[1] ?? "").replace(/[^a-z0-9-]/g, ""), ficha = $("ficha"), folha = $("folha");
 const DECISOES = 4; // quantas decisões aparecem antes do "ver todas"
 let lado = url.searchParams.get("lado") === "reu" ? "reu" : "autor", M, fontes, docs = new Map(), blocos = [], est;
 

@@ -198,7 +198,7 @@ function ligarFerramenta() { const f = ferramentaDe(T.slug); if (f) $("resumo").
 async function ligarPeticao() {
   try {
     const r = await fetch("peticoes/indice.json"), m = r.ok && (await r.json()).find((x) => (x.tema ?? x.slug) === T.slug); if (!m) return;
-    porCartao($("resumo"), "afterend", `peticoes.html?t=${m.slug}`, "Monte a petição deste tema", "Inicial ou contestação com a lei, as súmulas e as decisões. Você completa os fatos e baixa em Word.");
+    porCartao($("resumo"), "afterend", `peticao-${m.slug}.html`, "Monte a petição deste tema", "Inicial ou contestação com a lei, as súmulas e as decisões. Você completa os fatos e baixa em Word.");
   } catch { /* sem a lista, a página segue sem o atalho */ }
 }
 // Os cartões que chegam depois acompanham o Resumo: se a pessoa já abriu outra parte, entram escondidos

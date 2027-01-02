@@ -1,7 +1,7 @@
 // Service Worker leve: mantém calculadoras, índices/taxas e Minha pasta funcionando offline.
 // Nunca intercepta os índices pesados de jurisprudência (/dados/) nem pedidos com Range.
 const PREFIXO_CACHE = "ementario-offline-";
-const CACHE = PREFIXO_CACHE + "v22";
+const CACHE = PREFIXO_CACHE + "v23";
 const ESSENCIAIS = [
   "./",
   "calculos.html",
@@ -107,6 +107,8 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req, { ignoreSearch: req.mode === "navigate" }))
+      .catch(async () => (await caches.match(req, { ignoreSearch: req.mode === "navigate" }))
+        // sem internet, um modelo nunca aberto usa a página geral, que lê o assunto pelo endereço
+        ?? (/\/peticao-[a-z0-9-]+\.html$/.test(url.pathname) ? caches.match("peticoes.html") : undefined) ?? Response.error())
   );
 });
