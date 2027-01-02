@@ -10,7 +10,8 @@ import { fonteLocal } from "../indexador/fonte_local.mjs";
 import { consolidarCitacoes } from "../indexador/citacoes.mjs";
 import { seloCitacoes } from "../site/pecas.js";
 import { carregarJurisprudenciaRelacionada, htmlCitacoesRecebidas, htmlRecomendacoes } from "../site/relacionados.js";
-import { pontuarSemelhanca, recomendarRelacionadas } from "../site/nucleo/recomendacoes.js";
+import { pontuarSemelhanca, decisoesParecidas, perfilDaDecisao, termosDeBusca } from "../site/nucleo/recomendacoes.js";
+import { raridade } from "../site/nucleo/raridade.js";
 
 const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "nav-rec-"));
 const arq = path.join(pasta, "base.sqlite");
@@ -120,28 +121,47 @@ test("navegação jurisprudencial no leitor: distingue ligação confirmada de b
   assert.equal(recMulti.n, 1);
 });
 
-test("recomendações multi-sinal: sugere decisões pertinentes com motivos legíveis, ignora mesmo processo e não usa popularidade", async () => {
-  const r = await buscador.buscar("1900100", { tribunais: ["STJ"] });
-  const stj0 = (await r.pagina(0, 10)).find((d) => d.uid === "STJ-0");
-  assert.ok(stj0);
-  const recs = await recomendarRelacionadas(stj0, buscador, { tribunais: ["STJ", "TJSC"], limite: 5 });
+test("decisões parecidas: separa por resultado, mostra o que há em comum e ignora o mesmo processo", async () => {
+  const r = await buscador.buscar("5000100-11.2025.8.24.0001", { tribunais: ["TJSC"] }), [tjsc0] = await r.pagina(0, 1);
+  const lados = await decisoesParecidas(tjsc0, buscador, { tribunais: ["STJ", "TJSC"] });
+  const uids = (k) => lados[k].map((x) => x.doc.uid);
+  assert.deepEqual(uids("aceitou").sort(), ["STJ-0", "STJ-1"]);
+  assert.ok(![...uids("aceitou"), ...uids("negou")].some((u) => ["TJSC-0", "TJSC-2"].includes(u)), "nem a própria decisão, nem a de outro assunto");
+  assert.ok(lados.aceitou[0].motivos.some((m) => /Art\. 226 do CPP/.test(m)));
+  assert.ok(lados.aceitou.every((x) => ["aceitou", "em_parte"].includes(x.doc.resultado)) && lados.negou.every((x) => x.doc.resultado === "negou"));
 
-  // Deve recomendar STJ-1 e TJSC-0 (art. 226 CPP + reconhecimento fotográfico), e NÃO o caso de consumidor TJSC-2
-  const uids = recs.map((x) => x.doc.uid);
-  assert.ok(uids.includes("STJ-1"));
-  assert.ok(uids.includes("TJSC-0"));
-  assert.ok(!uids.includes("TJSC-2"));
-  assert.ok(recs[0].motivos.some((m) => /Art\. 226 do CPP/.test(m)));
-
-  // Não recomenda outro acórdão do mesmíssimo processo (EDcl do próprio REsp)
   const docA = { uid: "STJ-2", tribunal: "STJ", processo: "REsp 1900300", ementa: "PENAL. TRÁFICO PRIVILEGIADO. art. 33, § 4º, da Lei 11.343/06.", materia: "Criminal" };
-  const docMesmoProc = { uid: "STJ-3", tribunal: "STJ", processo: "EDcl no REsp 1900300", ementa: "PENAL. TRÁFICO PRIVILEGIADO. art. 33, § 4º, da Lei 11.343/06.", materia: "Criminal" };
-  assert.equal(pontuarSemelhanca(docA, docMesmoProc), null);
+  assert.equal(pontuarSemelhanca(docA, { ...docA, uid: "STJ-3", processo: "EDcl no REsp 1900300" }), null);
 
-  // Texto de exibição alerta que decisões relacionadas podem ter conclusões jurídicas diferentes
-  const htmlRec = htmlRecomendacoes(recs);
-  assert.match(htmlRec, /conclusões jurídicas diferentes/);
-  assert.match(htmlRec, /Decisão relacionada ·/);
+  const html = htmlRecomendacoes(lados);
+  assert.match(html, /não de quem ganhou a causa/); assert.match(html, /Em comum: /); assert.match(html, /Recurso aceito, no todo ou em parte/);
+  assert.match(html, /Nenhuma parecida o bastante deste lado/);
+  assert.match(htmlRecomendacoes({ aceitou: [], negou: [] }), /Nenhuma decisão parecida/);
+  // o número do botão segue a lista que o leitor usa para abrir
+  const rel = await carregarJurisprudenciaRelacionada(tjsc0, buscador, { tribunais: ["STJ", "TJSC"] });
+  assert.deepEqual([...rel.html.matchAll(/data-abrir-rec="(\d+)"/g)].map((m) => +m[1]), rel.recomendadas.map((_, i) => i));
+});
+
+test("decisões parecidas com um texto colado, sem número nem tribunal", async () => {
+  const lados = await decisoesParecidas({ ementa: "O acusado foi apontado apenas por reconhecimento fotográfico feito na delegacia, sem seguir o procedimento do art. 226 do CPP." }, buscador, { tribunais: ["STJ", "TJSC"] });
+  assert.ok(lados.aceitou.some((x) => x.doc.uid === "STJ-0")); assert.ok(lados.negou.some((x) => x.doc.uid === "TJSC-0"));
+  assert.deepEqual(await decisoesParecidas({ ementa: "Recurso conhecido e desprovido." }, buscador, { tribunais: ["TJSC"] }), { aceitou: [], negou: [], outros: [] });
+});
+
+test("texto colado: nome de pessoa não entra na comparação", () => {
+  const texto = "Requerente JOÃO ZYLBERKAN e Maria Wuttkowski pedem usucapião do imóvel. Zylberkan mora ali há vinte anos, com posse mansa e pacífica.";
+  const termos = termosDeBusca(perfilDaDecisao({ ementa: texto })).map(([t]) => t);
+  for (const t of termos) assert.ok(!/zylberk|wuttkow/.test(t), t);
+  assert.ok(termos.some((t) => t.startsWith("usucap")) && termos.some((t) => t.startsWith("pacif")));
+});
+
+test("palavra rara vale mais que palavra repetida, e frase pronta não conta", () => {
+  const perfil = perfilDaDecisao({ ementa: "APELAÇÃO CÍVEL. AUXÍLIO-ACIDENTE. NÃO COMPARECIMENTO À PERÍCIA. SENTENÇA DE IMPROCEDÊNCIA. SENTENÇA MANTIDA. PREQUESTIONAMENTO. JULGADOR QUE NÃO ESTÁ OBRIGADO A ANALISAR EXAUSTIVAMENTE TODOS OS DISPOSITIVOS. RECURSO CONHECIDO E DESPROVIDO." });
+  const termos = termosDeBusca(perfil).map(([t]) => t);
+  assert.ok(termos.indexOf("compareciment") >= 0 && termos.indexOf("compareciment") < 4);
+  for (const t of ["recurs", "exaustivament", "prequestionament"]) assert.ok(!termos.includes(t), t);
+  assert.ok(!termos.includes("sentenc") || termos.indexOf("sentenc") > termos.indexOf("compareciment"), "a repetida fica depois da rara");
+  assert.ok(raridade("recurs") < 1 && raridade("compareciment") > 4 && raridade("palavrainexistente") >= raridade("compareciment"));
 });
 
 test("compatibilidade sem pasta citacoes/: busca e leitor degradam graciosamente sem erros", async () => {

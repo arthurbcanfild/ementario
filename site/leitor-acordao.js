@@ -60,7 +60,7 @@ export function ligarLeitor(documentos, marcasDe, { buscador = null, tribunais =
     if (!alvo) return;
     const vez = ++cargaVez;
     box.dataset.carregado = "1";
-    alvo.innerHTML = '<p class="nota">Buscando referências, citações recebidas e decisões relacionadas…</p>';
+    alvo.innerHTML = '<p class="nota">Buscando referências, citações recebidas e decisões parecidas…</p>';
     try {
       const res = await carregarJurisprudenciaRelacionada(d, buscador, { tribunais: tribunais() });
       if (vez !== cargaVez || !alvo.isConnected) return;

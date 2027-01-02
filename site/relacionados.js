@@ -1,17 +1,16 @@
 // Seção expansível "Jurisprudência relacionada" do leitor de acórdãos:
 // 1. Referências citadas (dispositivos legais, súmulas/temas e precedentes com ligação confirmada ou busca aproximada)
 // 2. Citações recebidas (diferenciando acórdão vs processo e tribunal processado vs não processado)
-// 3. Decisões relacionadas (recomendações multi-sinal locais com motivos explícitos)
+// 3. Decisões parecidas, separadas pelo que aconteceu com o recurso, com o que há em comum
 import { esc, num, dataBr, processoBr, siglaBr } from "./formatar.js";
 import { RESULTADOS } from "./config.js";
 import { extrairLegislacao } from "./nucleo/legislacao.js";
 import { extrairCitacoes } from "./nucleo/citacoes.js";
-import { recomendarRelacionadas } from "./nucleo/recomendacoes.js";
 
 export function htmlSecaoRelacionadaVazia() {
   return `<details class="jur-relacionada" data-jur-relacionada>
     <summary>Jurisprudência relacionada</summary>
-    <div class="jur-rel-corpo" data-jur-rel-corpo><p class="nota">Abra para consultar dispositivos legais, precedentes citados, citações recebidas e decisões relacionadas.</p></div>
+    <div class="jur-rel-corpo" data-jur-rel-corpo><p class="nota">Abra para consultar dispositivos legais, precedentes citados, citações recebidas e decisões parecidas.</p></div>
   </details>`;
 }
 
@@ -59,16 +58,21 @@ export function htmlCitacoesRecebidas(rec) {
     ${lista ? `<ul class="jur-rel-lista">${lista}</ul>` : ""}`;
 }
 
-export function htmlRecomendacoes(itens) {
-  if (!itens.length) return '<p class="nota">Nenhuma decisão relacionada encontrada neste recorte.</p>';
-  return `<p class="nota">Sugestões baseadas em dispositivos legais, súmulas, precedentes e termos em comum. Decisões relacionadas podem adotar conclusões jurídicas diferentes.</p>
-    <ul class="jur-rel-lista">${itens.map(({ doc, motivos }, idx) => {
+// Os dois lados do recurso, para quem escreve a peça ver o que pesou em cada um; o que não teve lado (não conhecido) vem por último, só se houver. O número em data-abrir-rec segue a ordem da tela.
+export const LADOS = [["aceitou", "Recurso aceito, no todo ou em parte"], ["negou", "Recurso negado"], ["outros", "Recurso não analisado, ou outro desfecho"]];
+const comecoDaEmenta = (e) => { const t = String(e ?? "").replace(/\s+/g, " ").trim(); return t.length <= 170 ? t : `${t.slice(0, 170).replace(/\s+\S*$/, "")}…`; };
+export function htmlRecomendacoes(lados) {
+  let idx = 0;
+  if (!LADOS.some(([k]) => lados?.[k]?.length)) return '<p class="nota">Nenhuma decisão parecida o bastante neste recorte.</p>';
+  return `<p class="nota">Escolhidas pelas palavras, artigos e súmulas em comum. Leia antes de citar: o caso pode ser diferente. O resultado é o do recurso, não de quem ganhou a causa.</p>
+    ${LADOS.filter(([k]) => k !== "outros" || lados[k]?.length).map(([k, nome]) => `<div class="jur-rel-grupo"><h4>${nome}</h4>${lados[k]?.length ? `<ul class="jur-rel-lista">${lados[k].map(({ doc, motivos }) => {
       const resNome = RESULTADOS[doc.resultado]?.nome ?? "";
       return `<li><div><b>${esc(siglaBr(doc.tribunal))} · ${esc(processoBr(doc.processo))}</b>
-        <span class="jur-rel-motivos">Decisão relacionada · ${esc(motivos.join(" · "))}</span>
-        <small>${[doc.julgado && dataBr(doc.julgado), resNome, doc.orgao].filter(Boolean).join(" · ")}</small></div>
-        <button type="button" class="botao leve" data-abrir-rec="${idx}">Abrir no leitor</button></li>`;
-    }).join("")}</ul>`;
+        <small>${[doc.julgado && dataBr(doc.julgado), resNome, doc.orgao].filter(Boolean).map(esc).join(" · ")}</small>
+        <span class="jur-rel-ementa">${esc(comecoDaEmenta(doc.ementa))}</span>
+        ${motivos.length ? `<span class="jur-rel-motivos">Em comum: ${esc(motivos.join(" · "))}</span>` : ""}</div>
+        <button type="button" class="botao leve" data-abrir-rec="${idx++}">Abrir no leitor</button></li>`;
+    }).join("")}</ul>` : '<p class="nota">Nenhuma parecida o bastante deste lado.</p>'}</div>`).join("")}`;
 }
 
 // Carrega sob demanda todo o conteúdo da seção "Jurisprudência relacionada" para um acórdão aberto.
@@ -78,19 +82,21 @@ export async function carregarJurisprudenciaRelacionada(doc, buscador, { tribuna
   const sumulasTemas = cits.filter((c) => c.tipo === "sumula" || c.tipo === "sumula_vinculante" || c.tipo === "tema").slice(0, 10);
   const procs = cits.filter((c) => c.tipo === "processo").slice(0, 10);
 
-  const [precedentesResolvidos, recebidas, recomendadas] = await Promise.all([
+  const [precedentesResolvidos, recebidas, parecidas] = await Promise.all([
     Promise.all(procs.map(async (p) => {
       const entry = buscador ? await buscador.grafoCitacoes(p.id).catch(() => null) : null;
       if (entry?.alvos?.length) return { ...p, confirmado: true, alvo: entry.alvos[0] };
       return { ...p, confirmado: false };
     })),
     buscador ? buscador.citacoesRecebidas(doc).catch(() => ({ processado: false })) : { processado: false },
-    buscador ? recomendarRelacionadas(doc, buscador, { limite: 5, tribunais }).catch(() => []) : [],
+    // a tabela de palavras só é baixada aqui, quando alguém abre a seção
+    buscador ? import("./nucleo/recomendacoes.js").then((m) => m.decisoesParecidas(doc, buscador, { limite: 4, tribunais })).catch(() => ({})) : {},
   ]);
 
   const html = `
     <section class="jur-rel-bloco"><h3>Referências citadas</h3>${htmlReferenciasCitadas(dispositivos, sumulasTemas, precedentesResolvidos)}</section>
     <section class="jur-rel-bloco"><h3>Citações recebidas</h3>${htmlCitacoesRecebidas(recebidas)}</section>
-    <section class="jur-rel-bloco"><h3>Decisões relacionadas</h3>${htmlRecomendacoes(recomendadas)}</section>`;
+    <section class="jur-rel-bloco"><h3>Decisões parecidas</h3>${htmlRecomendacoes(parecidas)}</section>`;
+  const recomendadas = LADOS.flatMap(([k]) => parecidas[k] ?? []);
   return { html, recomendadas, recebidas, dispositivos, sumulasTemas, precedentesResolvidos };
 }

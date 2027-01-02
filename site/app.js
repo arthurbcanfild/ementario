@@ -499,7 +499,12 @@ function verCitacoes(texto, citados) {
   if (!history.state?.minuta) history.pushState({ minuta: true }, "", location.pathname);
   pesquisar(false); $("inicio").hidden = $("acompanhados").hidden = $("recentes").hidden = true; document.body.classList.add("com-busca"); minuta.abrirCitacoes(texto, citados); atualizarGuia(false); scrollTo(0, 0);
 }
-const abrirTrecho = ligarTrecho({ temas: () => temas, verMinuta, verCitacoes, siglas: () => (cobertura?.tribunais ?? []).map((t) => t.sigla), pesquisar: (q) => irPara(q),
+function verParecidas(texto) {
+  estado = { q: "", t: estado.t, filtros: {}, ordem: "relevancia" }; vez++; naTela = "";
+  if (!history.state?.minuta) history.pushState({ minuta: true }, "", location.pathname);
+  pesquisar(false); $("inicio").hidden = $("acompanhados").hidden = $("recentes").hidden = true; document.body.classList.add("com-busca"); minuta.abrirParecidas(texto); atualizarGuia(false); scrollTo(0, 0);
+}
+const abrirTrecho = ligarTrecho({ temas: () => temas, verMinuta, verCitacoes, verParecidas, siglas: () => (cobertura?.tribunais ?? []).map((t) => t.sigla), pesquisar: (q) => irPara(q),
   carregar: assuntos,
   contar: (q) => buscador.buscar(q, { tribunais: estado.t }).then((r) => r.total) });
 $("busca").addEventListener("submit", (e) => {

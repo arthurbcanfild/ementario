@@ -6,12 +6,13 @@ import { extrairJulgadosCitados, conferirJulgados } from "./conferir-citacoes.js
 import { $, copiar, recado, itemAcordao, atosDoAcordao, faixa, chavesDe, porCento } from "./pecas.js";
 import { esc, num, paginaTema, perguntaMinuta } from "./formatar.js";
 import { RESULTADOS } from "./config.js";
+import { LADOS } from "./relacionados.js";
 
 const POUCOS = 30, VEZ = 3, NA_IA = 4; // com menos que POUCOS acórdãos, não soma outro assunto sozinho
 
 export function ligarMinuta({ buscar, buscador, cobertura, tribunaisSelecionados = () => [], pesquisar, aoSair }) {
   const tela = $("minuta");
-  let minuta = "", topicos = [], citadosDocs = [], rodada = 0;
+  let minuta = "", topicos = [], citadosDocs = [], rodada = 0, soParecidas = false; // citadosDocs: os acórdãos dos cartões que não são de tópico
   const opcoes = (t) => [...t.assuntos.map((x) => ({ rotulo: x, q: x })), ...t.citacoes];
   const consulta = (t) => opcoes(t).filter((o) => t.usa.has(o.q)).map((o) => o.q).join(" ");
 
@@ -94,8 +95,23 @@ export function ligarMinuta({ buscar, buscador, cobertura, tribunaisSelecionados
     if (n !== rodada) return;
     destino.innerHTML = htmlResultadoCitacoes(resultados);
   }
+  // Decisões parecidas com o texto colado: a comparação é feita aqui no aparelho, com o índice público
+  async function abrirParecidas(texto) {
+    const n = ++rodada; minuta = texto; topicos = []; citadosDocs = []; soParecidas = true;
+    tela.innerHTML = `<div class="linha-titulo"><h2 class="secao">Decisões parecidas com o seu texto</h2><button class="botao leve" type="button" data-sair>Fechar</button></div>
+      <div class="aviso"><p><b>O site compara palavras, artigos e súmulas. Ele não entende a sua tese.</b> O resultado é o do recurso, não de quem ganhou a causa. Leia cada decisão antes de citar.</p><p>O texto continua só no seu aparelho e some quando você fecha ou recarrega a página.</p></div>
+      <div id="corpoParecidas"><p class="nota" role="status">Procurando decisões parecidas…</p></div>`;
+    mostrar(true);
+    try {
+      const { decisoesParecidas } = await import("./nucleo/recomendacoes.js"), r = await decisoesParecidas({ ementa: texto }, buscador, { limite: 5, tribunais: tribunaisSelecionados() });
+      if (n !== rodada) return;
+      citadosDocs = LADOS.flatMap(([k]) => r[k].map((x) => x.doc)); let i = 0;
+      $("corpoParecidas").innerHTML = !citadosDocs.length ? '<p class="nota">Nada parecido o bastante. Cole um trecho maior, com os fatos e o pedido, ou escolha outros tribunais.</p>' :
+        LADOS.filter(([k]) => k !== "outros" || r[k].length).map(([k, nome]) => `<section data-citacao-box><h3>${nome}</h3>${r[k].length ? `<ol class="lista">${r[k].map((x) => itemAcordao(x.doc, [], i++, { tam: 260, nota: x.motivos.length ? `<p class="jur-rel-motivos">Em comum: ${esc(x.motivos.join(" · "))}</p>` : "" })).join("")}</ol>` : '<p class="nota">Nenhuma parecida o bastante deste lado.</p>'}</section>`).join("");
+    } catch (e) { if (n !== rodada) return; console.error(e); $("corpoParecidas").innerHTML = '<p class="nota">Não carregou agora. Confira a conexão e tente de novo.</p>'; }
+  }
   async function abrirCitacoes(texto, listaCitados) {
-    const n = ++rodada; minuta = texto; topicos = []; citadosDocs = [];
+    const n = ++rodada; soParecidas = false; minuta = texto; topicos = []; citadosDocs = [];
     const cob = cobertura?.();
     const citados = listaCitados?.length ? listaCitados : extrairJulgadosCitados(texto, (cob?.tribunais ?? []).map((t) => t.sigla));
     tela.innerHTML = `<div class="linha-titulo"><h2 class="secao">Conferência de julgados citados</h2><button class="botao leve" type="button" data-sair>Fechar</button></div>
@@ -106,7 +122,7 @@ export function ligarMinuta({ buscar, buscador, cobertura, tribunaisSelecionados
     await rodarConferencia($("corpoConferencia"), citados, n);
   }
   async function abrir(texto, escolhidos) {
-    const n = ++rodada; minuta = texto; topicos = escolhidos.map((t) => ({ ...t, usa: new Set(), docs: [], r: null, vez: 0 })); citadosDocs = [];
+    const n = ++rodada; soParecidas = false; minuta = texto; topicos = escolhidos.map((t) => ({ ...t, usa: new Set(), docs: [], r: null, vez: 0 })); citadosDocs = [];
     const cob = cobertura?.(), citados = extrairJulgadosCitados(texto, (cob?.tribunais ?? []).map((t) => t.sigla));
     const blocoCitados = citados.length ? `<details class="topico" data-conferir-bloco><summary><b>Conferir ${citados.length} ${citados.length === 1 ? "julgado citado" : "julgados citados"} na minuta</b><small>Verifique na base</small></summary><div class="dentro" id="corpoConferenciaInline"><button class="botao cheio" type="button" data-rodar-conferencia>Conferir agora</button></div></details>` : "";
     tela.innerHTML = `<div class="linha-titulo"><h2 class="secao">${topicos.length === 1 ? "1 tópico da sua minuta" : `${topicos.length} tópicos da sua minuta`}</h2><button class="botao leve" type="button" data-sair>Fechar a minuta</button></div>
@@ -165,5 +181,5 @@ export function ligarMinuta({ buscar, buscador, cobertura, tribunaisSelecionados
     $("copiarIa").onclick = () => copiar(perguntaMinuta($("minutaIa").value, lista.map((t) => ({ titulo: t.titulo, assuntos: opcoes(t).filter((o) => t.usa.has(o.q)).map((o) => o.rotulo), total: t.r.total, placar: t.r.placar, docs: t.docs.slice(0, NA_IA) }))), "Copiado. Agora cole na sua IA.");
     $("folhaIa").showModal();
   }
-  return { abrir, abrirCitacoes, mostrar, aberta: () => !tela.hidden, refazer: () => (topicos.length ? abrir(minuta, topicos) : abrirCitacoes(minuta)), tem: () => !!topicos.length || !!minuta, esquecer: () => { rodada++; minuta = ""; topicos = []; citadosDocs = []; tela.replaceChildren(); mostrar(false); } };
+  return { abrir, abrirCitacoes, abrirParecidas, mostrar, aberta: () => !tela.hidden, refazer: () => (soParecidas ? abrirParecidas(minuta) : topicos.length ? abrir(minuta, topicos) : abrirCitacoes(minuta)), tem: () => !!topicos.length || !!minuta, esquecer: () => { rodada++; soParecidas = false; minuta = ""; topicos = []; citadosDocs = []; tela.replaceChildren(); mostrar(false); } };
 }

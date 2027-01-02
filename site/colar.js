@@ -12,13 +12,16 @@ export const ehTrecho = (t) => t.length > LONGO;
 // Fatos, pedidos, nome da peça e endereçamento raramente têm tese para pesquisar: começam desmarcados
 const SEM_TESE = /^(?:d?[ao]s? ?)?(?:breve |s[íi]ntese |resumo )*(?:d[ao]s? )?(?:fatos?|pedidos?|requerimentos?(?: finais)?|come[çc]o da pe[çc]a|relat[óo]rio|conclus[ãa]o|tempestividade|alega[çc][õo]es finais|(?:contra)?raz[õo]es|contesta[çc][ãa]o|memoriais|r[ée]plica)\b/i;
 
-export function ligarTrecho({ carregar, temas, contar, pesquisar, verMinuta, verCitacoes, siglas = () => [] }) {
-  const janela = $("folhaTrecho"), campo = $("trecho"), caixa = $("achadosTrecho"), ver = $("verTrecho"), conferir = $("conferirTrecho");
+export function ligarTrecho({ carregar, temas, contar, pesquisar, verMinuta, verCitacoes, verParecidas, siglas = () => [] }) {
+  const janela = $("folhaTrecho"), campo = $("trecho"), caixa = $("achadosTrecho"), ver = $("verTrecho"), conferir = $("conferirTrecho"), parecidas = $("parecidasTrecho");
   const arq = $("arquivoTrecho"), lendo = $("lendoTrecho"), lendoTexto = $("lendoTrechoTexto"), lendoQuanto = $("lendoTrechoQuanto");
   let por = null, achados = [], escolhidos = [], topicos = [], citados = [], vez = 0, espera;
   const consulta = () => escolhidos.join(" "), marcados = () => topicos.filter((t) => t.marcado);
+  // Na peça inteira, a comparação usa só os tópicos marcados: fatos, pedidos e endereçamento atrapalhariam
+  const paraComparar = () => (topicos.length ? marcados().map((t) => `${t.titulo}. ${t.texto}`).join("\n") : campo.value).trim();
   async function atualizarBotao() {
     const n = ++vez;
+    if (parecidas) parecidas.hidden = !ehTrecho(paraComparar());
     if (conferir) {
       conferir.hidden = !citados.length;
       conferir.textContent = citados.length === 1 ? "Conferir 1 julgado citado" : `Conferir ${citados.length} julgados citados`;
@@ -47,8 +50,9 @@ export function ligarTrecho({ carregar, temas, contar, pesquisar, verMinuta, ver
     atualizarBotao();
   }
   async function abrir(texto) {
-    if (typeof texto === "string") { campo.value = texto; escolhidos = []; }
+    if (typeof texto === "string") { campo.value = texto; escolhidos = []; topicos = []; }
     if (!janela.open) janela.showModal();
+    if (parecidas) parecidas.hidden = !ehTrecho(paraComparar()); // não depende da lista de assuntos
     campo.focus();
     try { por ??= prepararAssuntos(await carregar()); desenhar(); if (typeof texto === "string" && topicos.length) { campo.blur(); caixa.scrollIntoView(); } } catch (e) { console.error(e); caixa.innerHTML = `<p class="nota">Não carregou a lista de assuntos. Feche e tente de novo.</p>`; }
   }
@@ -83,6 +87,7 @@ export function ligarTrecho({ carregar, temas, contar, pesquisar, verMinuta, ver
   caixa.addEventListener("change", (e) => { const i = e.target.dataset.i; if (i !== undefined) { topicos[i].marcado = e.target.checked; atualizarBotao(); } });
   ver.onclick = () => { janela.close(); if (topicos.length) verMinuta(campo.value.trim(), marcados()); else pesquisar(consulta()); };
   if (conferir) conferir.onclick = () => { janela.close(); verCitacoes?.(campo.value.trim(), citados); };
+  if (parecidas) parecidas.onclick = () => { const t = paraComparar(); janela.close(); verParecidas?.(t); };
   $("abrirTrecho").onclick = () => abrir();
   // quem cola um parágrafo inteiro no campo da pesquisa também chega aqui
   $("q").addEventListener("paste", (e) => { const t = e.clipboardData?.getData("text") ?? ""; if (ehTrecho(t)) { e.preventDefault(); abrir(t); } });
