@@ -62,7 +62,7 @@ export async function partesDeFora(cob, tema, pegar = fetch) {
 async function acharLidos(b, tema, notas, tribunais, achados) {
   for (const [uid, x] of Object.entries(notas ?? {})) {
     if (achados.has(uid) || !tribunais.includes(uid.split("-")[0]) || !x.trecho) continue;
-    const r = await b.buscar(x.trecho.toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim(), { tribunais: [uid.split("-")[0]], filtros: tema.filtros ?? {} });
+    const r = await b.buscar(x.trecho.toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim(), { tribunais: [uid.split("-")[0]], filtros: tema.filtros ?? {}, sinonimos: "temas" });
     const d = (await r.pagina(0, 100)).find((y) => y.uid === uid); if (d) achados.set(uid, { d, pos: 1e6 + achados.size });
   }
 }
@@ -85,7 +85,7 @@ export async function acharTema(b, tema, notas) {
   const tribunais = doTema(tema, cob.tribunais.filter((x) => (b.web ? !outroEstado(x.sigla) : !deFora(x).length)).map((x) => x.sigla));
   if (!tribunais.length) return { docs: [], consulta: null };
   for (const q of [tema.pesquisa, ...(tema.tambem ?? [])]) {
-    const r = await b.buscar(q, { tribunais, filtros: tema.filtros ?? {} }); consulta ??= r.consulta;
+    const r = await b.buscar(q, { tribunais, filtros: tema.filtros ?? {}, sinonimos: "temas" }); consulta ??= r.consulta;
     if (r.ampliada) { console.log(`  ${tema.slug}: "${q}" só achou por aproximação; não usada`); continue; }
     for (let i = 0; i < r.total; i += 400) (await r.pagina(i, 400)).forEach((d, j) => { const a = achados.get(d.uid); if (!a) achados.set(d.uid, { d, pos: i + j }); else a.pos = Math.min(a.pos, i + j); });
   }

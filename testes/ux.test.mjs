@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { htmlFiltros, lerFiltros } from "../site/filtros.js";
-import { jaViuGuia, marcarGuiaVisto, CHAVE_GUIA } from "../site/guia.js";
+import { jaViuGuia, marcarGuiaVisto, CHAVE_GUIA, CENAS } from "../site/guia.js";
 import { itemAcordao } from "../site/pecas.js";
 
 const tribunais = [{ sigla: "TJSC" }, { sigla: "STJ" }, { sigla: "TST", padrao: false }];
@@ -27,6 +27,18 @@ test("guia é persistente e tolera navegador sem armazenamento", () => {
   assert.equal(jaViuGuia(storage), false); marcarGuiaVisto(storage); assert.equal(m.get(CHAVE_GUIA), "1"); assert.equal(jaViuGuia(storage), true);
   const negado = {getItem() {throw Error()}, setItem() {throw Error()}};
   assert.equal(jaViuGuia(negado), false); assert.doesNotThrow(() => marcarGuiaVisto(negado));
+});
+test("guia: cada cena leva a uma ferramenta que existe, e o exemplo não parece dado real", () => {
+  const inicio = fs.readFileSync("site/index.html", "utf8"), css = fs.readFileSync("site/estilo.css", "utf8");
+  for (const { nome, titulo, texto, acao, palco } of CENAS) {
+    assert.ok(nome && titulo && texto.length < 190 && acao.texto, nome);
+    if (acao.href) assert.ok(fs.existsSync(`site/${acao.href}`), acao.href); else assert.ok(acao.q || inicio.includes(`id="${acao.abre}"`), nome);
+    assert.doesNotMatch(palco, /\d{7}-?\d{2}|\d+ (?:acórdãos|decisões)|TJ[A-Z]{2}|\bSTJ\b/, nome); // sem processo, contagem ou tribunal inventado
+  }
+  assert.match(inicio, /<span>Exemplo<\/span>/);
+  for (const id of ["listaGuia", "palcoGuia", "textoGuia", "acaoGuia", "repetirGuia", "voltarGuia", "seguirGuia"]) assert.ok(inicio.includes(`id="${id}"`), id);
+  // as animações do guia só existem para quem não pediu menos movimento
+  const fora = css.replace(/@media \(prefers-reduced-motion: no-preference\) \{\n[\s\S]*?\n\}/g, ""); assert.doesNotMatch(fora, /animation: g-/);
 });
 test("leitor mostra todo o texto e preserva ações; lista mantém trecho", () => {
   const d = { uid: "teste", tribunal: "TJSC", processo: "Apelação 123", resultado: "negou", ementa: "Texto de exemplo. ".repeat(100) + "Final da ementa.", materia: "Civil", julgado: "2025-01-01", link: "https://example.com" };

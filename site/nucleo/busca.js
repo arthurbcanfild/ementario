@@ -1,7 +1,7 @@
 // Motor de busca. Não sabe de onde vêm os bytes: recebe um leitor
 // ler(caminho, inicio, tamanho) -> Uint8Array e json(caminho) -> objeto.
 import { tokens } from "./texto.js";
-import { GRUPOS, CODIGOS } from "./sinonimos.js";
+import { GRUPOS, CODIGOS, SO_NA_PESQUISA } from "./sinonimos.js";
 import { interpretarConsultaLegislacao, tokenLegislacao, decomporIdLegislacao, diplomaPorId, extrairLegislacao, expandirHierarquia } from "./legislacao.js";
 import { identidadeDoProcesso } from "./citacoes.js";
 import { inflar } from "./inflar.js";
@@ -82,8 +82,8 @@ function interpretarLado(consulta, comSinonimos) {
     for (let i = 0; i < ts.length;) {
       let usado = 0;
       if (comSinonimos) for (let n = Math.min(maiorExpressao, ts.length - i); n > 0; n--) {
-        const gs = EXPRESSOES.get(ts.slice(i, i + n).map((k) => k.t).join(" "));
-        if (!gs) continue;
+        const gs = (EXPRESSOES.get(ts.slice(i, i + n).map((k) => k.t).join(" ")) ?? []).filter((g) => comSinonimos !== "temas" || !SO_NA_PESQUISA.has(g));
+        if (!gs.length) continue;
         const proprio = livre.slice(ts[i].i, ts[i + n - 1].f), alts = new Map();
         for (const e of [proprio, ...gs.flat()]) { const a = alternativa(e); alts.set(a.ts.join(" "), alts.get(a.ts.join(" ")) ?? a); }
         // expressão de duas palavras: soltas também valem ("guarda deve ser compartilhada"), com peso menor

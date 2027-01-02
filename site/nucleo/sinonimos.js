@@ -1,6 +1,7 @@
 // Sinônimos jurídicos: cada linha é um grupo de expressões equivalentes.
 // Escrita normal, com acento; a busca normaliza.
-export const GRUPOS = `
+const ler = (texto) => texto.trim().split("\n").map((l) => l.split("|").map((x) => x.trim()).filter(Boolean)).filter((g) => g.length > 1);
+const DESDE_O_INICIO = ler(`
 INSS | Instituto Nacional do Seguro Social | autarquia previdenciária
 plano de saúde | operadora de saúde | seguro saúde | operadora de plano de saúde
 pensão alimentícia | alimentos | prestação alimentícia | obrigação alimentar | verba alimentar | pensão de alimentos
@@ -76,7 +77,30 @@ golpe do pix | pix
 horas extras | jornada extraordinária | sobrejornada
 justa causa | dispensa por justa causa
 vínculo de emprego | vínculo empregatício | relação de emprego
-`.trim().split("\n").map((l) => l.split("|").map((x) => x.trim()).filter(Boolean)).filter((g) => g.length > 1);
+`);
+
+// Entraram em 01/01/2027, medidos um a um. Valem na pesquisa, mas não ao montar os Temas: lá o conjunto de decisões já foi
+// lido e conferido, e o de condomínio, por exemplo, perderia mais da metade delas.
+const FORA_DOS_TEMAS = ler(`
+taxa de condomínio | cotas condominiais | despesas condominiais | contribuição condominial | taxas condominiais
+penhora on-line | SISBAJUD | BACENJUD | bloqueio de ativos financeiros
+multa diária | astreintes | multa cominatória
+tutela de urgência | tutela antecipada | antecipação de tutela
+ANPP | acordo de não persecução penal
+sursis processual | suspensão condicional do processo
+roubo majorado | roubo circunstanciado
+embriaguez ao volante | capacidade psicomotora alterada | art. 306 do CTB
+litigância predatória | litigância abusiva | advocacia predatória | demanda predatória
+visitas | regime de convivência | direito de convivência
+destituição do poder familiar | perda do poder familiar
+superendividamento | repactuação de dívidas
+cartão de crédito consignado | reserva de margem consignável | RMC
+ISS | ISSQN | imposto sobre serviços
+home care | internação domiciliar | atendimento domiciliar
+loteamento irregular | loteamento clandestino | parcelamento irregular do solo
+paternidade socioafetiva | filiação socioafetiva
+`);
+export const GRUPOS = [...DESDE_O_INICIO, ...FORA_DOS_TEMAS], SO_NA_PESQUISA = new Set(FORA_DOS_TEMAS);
 
 // Códigos e leis pela sigla. Ficam à parte: ajudam a achar, mas não são assunto para sugerir.
 // "CC" e "CP" sozinhos ficam de fora: também querem dizer outras coisas.
